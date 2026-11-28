@@ -536,3 +536,146 @@ impl State {
             "scope":"single-class two-path merge; shared mean clock, not velocity-resolved kinetic or city acceptance"})
     }
 }
+
+/// Actual admission and readiness of two independent entry cohorts in free flow.
+pub fn free_flow_pulses(h: f64, mode: ClockMode) -> Result<Vec<f64>> {
+    if ![0.25, 0.5, 1.].contains(&h) {
+        return Err("pulse grid".into());
+    }
+    let mut r = Road::new();
+    let mut t = 0.;
+    let mut exits = Vec::new();
+    let rates = Rates {
+        alpha: 0.4,
+        nu: 0.,
+        tau: 2.,
+        target: 1.,
+    };
+    while t < 30. {
+        if t == 0. || t == 3. {
+            r.admit(
+                Mark {
+                    mass: 0.125,
+                    birth: t,
+                    route: 0,
+                },
+                100.,
+                mode,
+                t,
+            )?;
+        }
+        let (m, dx) = advance_clock(r.mobility, rates, 10., h)?;
+        r.mobility = m;
+        r.clock += dx;
+        t += h;
+        for _ in r.drain(mode, t, 1.)? {
+            exits.push(t);
+        }
+    }
+    Ok(exits)
+}
+#[cfg(test)]
+mod network_tests {
+    use super::*;
+    fn config() -> Config {
+        Config {
+            h: 1.,
+            eta: 0.8,
+            mode: ClockMode::Dynamic,
+            adaptive: true,
+            incident: true,
+            source_rate: 1.,
+        }
+    }
+    #[test]
+    fn actual_freeflow_pulses_not_sealed() {
+        for h in [1., 0.5, 0.25] {
+            for mode in [ClockMode::Dynamic, ClockMode::FrozenEntry] {
+                assert_eq!(free_flow_pulses(h, mode).unwrap(), [10., 13.]);
+            }
+        }
+    }
+    #[test]
+    fn causal_choice_does_not_use_hidden_observation() {
+        let mut a = State::new(config()).unwrap();
+        a.time = 60.;
+        a.observations.push(Observation {
+            stamp: 10.,
+            route: 0,
+            mass: 1.,
+            age: 30.,
+        });
+        let mut b = a.clone();
+        b.observations.push(Observation {
+            stamp: 50.,
+            route: 0,
+            mass: 1.,
+            age: 1e6,
+        });
+        a.choose();
+        b.choose();
+        assert_eq!(a.choices, b.choices);
+        assert_eq!(a.choices[0].latest, Some(10.));
+    }
+    #[test]
+    fn positive_marks_and_quota() {
+        let mut q = VecDeque::from([Parcel {
+            mark: Mark {
+                mass: 2.,
+                birth: 7.,
+                route: 0,
+            },
+            due: 1.,
+        }]);
+        let no = drain_prefix(&mut q, 0., 1.).unwrap();
+        assert!(no.is_empty());
+        let a = drain_prefix(&mut q, 1., 0.75).unwrap();
+        assert_eq!(a[0].mass, 0.75);
+        assert_eq!(q[0].mark.mass, 1.25);
+        assert_eq!(
+            a[0].mass * a[0].birth + q[0].mark.mass * q[0].mark.birth,
+            14.
+        );
+    }
+    #[test]
+    fn actual_network_conservation_and_overload() {
+        let mut x = State::new(config()).unwrap();
+        x.run_until(900.).unwrap();
+        assert!((x.ledger.released - 300.).abs() < 1e-8);
+        let mut over = config();
+        over.source_rate = 4.;
+        let mut y = State::new(over).unwrap();
+        y.run_until(900.).unwrap();
+        assert!((y.ledger.released - 1200.).abs() < 1e-8);
+        assert!(y.ledger.completed.iter().sum::<f64>() < 1200.);
+        assert!(
+            y.pending.iter().map(pending_mass).sum::<f64>()
+                + y.roads.iter().map(Road::stock).sum::<f64>()
+                > 0.
+        );
+    }
+    #[test]
+    fn actual_checkpoint_continuation() {
+        let mut a = State::new(config()).unwrap();
+        a.run_until(180.).unwrap();
+        let bytes = serde_json::to_vec(&a).unwrap();
+        let mut b: State = serde_json::from_slice(&bytes).unwrap();
+        a.run_until(900.).unwrap();
+        b.run_until(900.).unwrap();
+        // Numerical equality of semantic ledger, not a byte-wire claim.
+        let a = a.receipt();
+        let b = b.receipt();
+        for k in [
+            "released",
+            "completed",
+            "completed_birth_veh_s",
+            "completed_age_veh_s",
+            "pending",
+            "active",
+        ] {
+            let x = a[k].as_f64().unwrap();
+            let y = b[k].as_f64().unwrap();
+            assert!((x - y).abs() < 1e-8 * x.abs().max(1.), "{k}: {x} != {y}");
+        }
+    }
+}
