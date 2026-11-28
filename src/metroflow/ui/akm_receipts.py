@@ -151,3 +151,27 @@ def read_akm_terminal_synthesis(path: str | Path, *, expected_sha256: str | None
             raise ValueError(f"invalid AKM terminal synthesis {key}")
     return AKMDecisionView(data["schema"], data["status"], data["model_identity"],
                            data["scope"], digest, data)
+
+
+def read_gcm_lab(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+    """Present native research-only receipt without inferring scientific or release status."""
+    raw = Path(path).read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest != expected_sha256:
+        raise ValueError("GCM receipt digest mismatch")
+    data = json.loads(raw, parse_constant=_reject_nonfinite)
+    if not isinstance(data, dict) or data.get("schema") != "metroflow_gcm_lab_v0":
+        raise ValueError("unsupported GCM schema")
+    if data.get("model_identity") != "gcm-gap-clock-lab-v0":
+        raise ValueError("invalid GCM identity")
+    if data.get("status") not in {"EXECUTED_FOR_RESEARCH", "PARTIAL_RESEARCH"}:
+        raise ValueError("unsupported GCM status")
+    cases=data.get("cases")
+    if not isinstance(cases,list) or len(cases)!=32 or not all(isinstance(c,dict) for c in cases):
+        raise ValueError("invalid GCM matrix")
+    reached=sum(c.get("status")=="EXECUTED_FOR_RESEARCH" for c in cases)
+    if reached!=data.get("reached_cases") or (reached==32)!=(data["status"]=="EXECUTED_FOR_RESEARCH"):
+        raise ValueError("inconsistent GCM execution status")
+    if not isinstance(data.get("scope"),str) or not data["scope"]:
+        raise ValueError("missing GCM scope")
+    return AKMDecisionView(data["schema"],data["status"],data["model_identity"],data["scope"],digest,data)
