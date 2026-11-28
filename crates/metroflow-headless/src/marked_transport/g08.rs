@@ -612,3 +612,197 @@ mod scientific_tests {
         assert!(execute(b"{}").is_err());
     }
 }
+
+fn witness(arm: Arm) -> Result<Value> {
+    if !arm.dynamic() {
+        return Err("dynamic witness only".into());
+    }
+    let mut rows = vec![];
+    for fast_birth in [0, 128] {
+        let mut c = Cell::new(100, 1, 1, None)?;
+        c.clock = Some(Clock::new(arm));
+        let mark = |birth, speed| Mark {
+            birth,
+            route: 0,
+            class: 0,
+            speed,
+        };
+        let mut w = Work::default();
+        c.admit(
+            &[
+                (mark(128 - fast_birth, 5), 160),
+                (mark(fast_birth, 15), 160),
+            ],
+            128,
+            1,
+            arm.model(),
+            Backend::Direct,
+            &mut w,
+        )?;
+        c.full_check()?;
+        for t in 128..288 {
+            let occ = c.occupied;
+            let cap = c.cap;
+            c.clock.as_mut().unwrap().advance(t, 1, occ, cap, false)?;
+            promote(&mut c, t + 1)?;
+        }
+        let exit = c.take(288, 320, u64::MAX)?;
+        c.full_check()?;
+        let mass = exit.iter().map(|x| x.1).sum::<u64>();
+        let birth = exit.iter().map(|(m, n)| m.birth * n).sum::<u64>();
+        rows.push(json!({"fast_birth_ticks":fast_birth,"exited_mass_quanta":mass,"exited_birth_tick_quanta":birth,
+            "exited_personless_vehicle_mass":mass as f64/Q as f64,"birth_moment_veh_s":birth as f64/(Q*TICKS) as f64,"exited":exit}));
+    }
+    Ok(json!({"arm":arm,"admission_tick":128,"check_tick":288,"rows":rows}))
+}
+fn full_mean(p: &Physical) -> Option<f64> {
+    (p.released > 0 && p.completed == p.released)
+        .then(|| p.completed_age_tick_quanta as f64 / (p.completed * TICKS) as f64)
+}
+fn compare(kind: &str, a: &Case, b: &Case) -> Value {
+    let x = &a.physical;
+    let y = &b.physical;
+    json!({"kind":kind,
+        "reference":{"arm":a.arm,"config":x.config},
+        "comparison":{"arm":b.arm,"config":y.config},
+        "released_quanta":x.released,"reference_completed_quanta":x.completed,"comparison_completed_quanta":y.completed,
+        "reference_full_mean_s":full_mean(x),"comparison_full_mean_s":full_mean(y),
+        "arrival_w1_s":arrival_w1(x,y),"marked_w1_s":marked_w1(x,y)})
+}
+pub fn summarize(raw: &[u8]) -> Result<Value> {
+    let d: Value = serde_json::from_slice(raw).map_err(|e| e.to_string())?;
+    if d["schema"] != "metroflow_akm2_g08_v0"
+        || d["model_identity"] != "akm2-g08-matched-conditional-marked-clock-v0"
+        || d["status"] != "EXECUTED_FOR_RESEARCH"
+        || d["reached"] != 168
+        || d["reference_parity_count"] != 72
+        || d["reference_parity_failures"] != 0
+        || d["reference_sha256"] != ARCHIVE_SHA
+    {
+        return Err("summary requires matched matrix".into());
+    }
+    let cases = d["cases"]
+        .as_array()
+        .ok_or("missing cases")?
+        .iter()
+        .map(|r| serde_json::from_value::<Case>(r["case"].clone()).map_err(|e| e.to_string()))
+        .collect::<Result<Vec<_>>>()?;
+    let lookup = |g, k, j, a| -> Result<&Case> {
+        let x: Vec<_> = cases
+            .iter()
+            .filter(|r| {
+                r.arm == a
+                    && r.physical.config.geometry == g
+                    && r.physical.config.segments == k
+                    && r.physical.config.step_ticks == j
+            })
+            .collect();
+        if x.len() != 1 {
+            return Err("missing or ambiguous scientific case".into());
+        }
+        Ok(x[0])
+    };
+    let mut physical = vec![];
+    let mut time = vec![];
+    let mut space = vec![];
+    for g in [Geometry::Pulse, Geometry::Merge] {
+        for k in [1, 2, 4] {
+            for j in [8, 4, 2, 1] {
+                let p = lookup(g, k, j, Arm::P1Eta8)?;
+                for (label, arm) in [
+                    ("active_vs_static", Arm::P3Static),
+                    ("marked_vs_mean", Arm::P2Eta8),
+                    ("gap_shape_p1", Arm::P1Eta0),
+                ] {
+                    physical.push(compare(label, p, lookup(g, k, j, arm)?));
+                }
+                physical.push(compare(
+                    "gap_shape_p2",
+                    lookup(g, k, j, Arm::P2Eta8)?,
+                    lookup(g, k, j, Arm::P2Eta0)?,
+                ));
+            }
+            for a in ARMS {
+                let r = lookup(g, k, 1, a)?;
+                for j in [8, 4, 2] {
+                    time.push(compare("time", r, lookup(g, k, j, a)?));
+                }
+            }
+        }
+        for j in [8, 4, 2, 1] {
+            for a in ARMS {
+                let r = lookup(g, 4, j, a)?;
+                for k in [1, 2] {
+                    space.push(compare("space", r, lookup(g, k, j, a)?));
+                }
+            }
+        }
+    }
+    let f = lookup(Geometry::Merge, 1, 1, Arm::P1Eta8)?;
+    let adjacent = marked_w1(
+        &f.physical,
+        &lookup(Geometry::Merge, 1, 2, Arm::P1Eta8)?.physical,
+    );
+    let active = marked_w1(
+        &f.physical,
+        &lookup(Geometry::Merge, 1, 1, Arm::P3Static)?.physical,
+    );
+    let marked = marked_w1(
+        &f.physical,
+        &lookup(Geometry::Merge, 1, 1, Arm::P2Eta8)?.physical,
+    );
+    let separated = match (adjacent, active, marked) {
+        (Some(e), Some(a), Some(m)) => a > e && m > e,
+        _ => false,
+    };
+    let wp = witness(Arm::P1Eta8)?;
+    let wm = witness(Arm::P2Eta8)?;
+    let mark_check = wp["rows"][0]["exited_mass_quanta"] == 160
+        && wp["rows"][1]["exited_mass_quanta"] == 160
+        && wp["rows"][0]["birth_moment_veh_s"] == 0.
+        && wp["rows"][1]["birth_moment_veh_s"] == 4.
+        && wm["rows"][0]["exited_birth_tick_quanta"] == wm["rows"][1]["exited_birth_tick_quanta"];
+    let positive = cases
+        .iter()
+        .flat_map(|x| &x.clocks)
+        .all(|x| x.min_u >= FLOOR - 1e-12 && x.min_p >= FLOOR - 1e-12 && x.min_increment > 0);
+    let active_response = f.clocks.iter().any(|x| x.min_u < 1. && x.max_nu_per_s > 0.);
+    let selected = if positive && active_response && mark_check && separated {
+        "P1"
+    } else {
+        "NONE"
+    };
+    let mut rows = vec![];
+    for c in &cases {
+        let p = &c.physical;
+        rows.push(json!({"arm":c.arm,"config":p.config,"released_quanta":p.released,"completed_quanta":p.completed,
+            "pending_quanta":p.samples.last().ok_or("missing sample")?.pending,"resident_quanta":p.samples.last().unwrap().resident,
+            "full_mean_s":full_mean(p),"conditional_mean_s":(p.completed>0).then(||p.completed_age_tick_quanta as f64/(p.completed*TICKS) as f64),
+            "peak_rows":p.peak_rows,"max_occupied":p.max_occupied,"checked_ticks":p.checked_ticks,
+            "clock_updates":c.clocks.iter().map(|x|x.updates).sum::<u64>(),
+            "threshold_divisions":c.work.divisions,"promoted_rows":c.clocks.iter().map(|x|x.promoted_rows).sum::<u64>(),
+            "min_u":c.clocks.iter().map(|x|x.min_u).reduce(f64::min),"max_nu_per_s":c.clocks.iter().map(|x|x.max_nu_per_s).reduce(f64::max)}));
+    }
+    let drained = cases
+        .iter()
+        .filter(|c| c.physical.released == c.physical.completed)
+        .count();
+    Ok(
+        json!({"schema":"metroflow_akm2_g08_summary_v0","source_sha256":digest(raw),"reference_sha256":ARCHIVE_SHA,
+        "scope":"local matched scientific comparison, no common continuum spatial limit or original-city/release admission",
+        "case_count":cases.len(),"drained_count":drained,"reference_parity_count":72,
+        "physical_comparisons":physical,"time_comparisons":time,"space_comparisons":space,
+        "cases":rows,"checked_ticks":cases.iter().map(|c|c.physical.checked_ticks).sum::<u64>(),
+        "clock_updates":cases.iter().flat_map(|c|&c.clocks).map(|c|c.updates).sum::<u64>(),
+        "witness_p1":wp,"witness_p2":wm,
+        "precommitted_discriminator":{"merge_k":1,"fine_step_ticks":1,"adjacent_step_ticks":2,
+            "p1_adjacent_marked_w1_s":adjacent,"p1_vs_p3_marked_w1_s":active,"p1_vs_p2_marked_w1_s":marked,
+            "positive_clock":positive,"active_response":active_response,"d13_mark_check":mark_check,"effects_exceed_adjacent_difference":separated},
+        "proposed_candidate":selected,
+        "candidate_identity":if selected=="P1"{Some("akm2-p1-conditional-marked-clock-eta8-v0")}else{None},
+        "candidate_scope":"positive preferred-speed/birth/class/route marks, shared gap-conditioned mobility, G05 delayed credit; not full P1 leader dynamics or physical continuous speed at cell boundary",
+        "known_negative_evidence":["G04 ordered local joint law insufficient without leader order","D13 birth-speed loss in mean closure",
+            "G05 spatial ladder no common PDE limit","G05 certified backend not consistent speedup","G06 original service shortage independent","G07 same slow stock under tested policies"],
+        "original_v03":"BLOCKED_UNCHANGED"}),
+    )
+}
