@@ -125,12 +125,15 @@ fn check(g:&Graph,owners:&[Owner],t:f64)->CoreResult<()>{
     Ok(())
 }
 fn physical_step(g:&Graph,owners:&mut Vec<Owner>,p:&mut Physical,t:f64)->CoreResult<()>{
+    physical_step_with_incident(g,owners,p,t,true)
+}
+fn physical_step_with_incident(g:&Graph,owners:&mut Vec<Owner>,p:&mut Physical,t:f64,incident:bool)->CoreResult<()>{
     check(g,owners,t)?;
     let before=stock(owners)?;
     let mut send=[0.;E];let mut recv=[0.;E];let mut metres=[0.;E];
     for i in 0..E{
         if g.installed[i]{
-            send[i]=CAP[i];if !no_entry(i,t){recv[i]=CAP[i];metres[i]=(storage(i)-before[i]).max(0.)*5./L[i];}
+            send[i]=CAP[i];if !(incident&&no_entry(i,t)){recv[i]=CAP[i];metres[i]=(storage(i)-before[i]).max(0.)*5./L[i];}
         }
     }
     let s0=send;let r0=recv;let m0=metres;
