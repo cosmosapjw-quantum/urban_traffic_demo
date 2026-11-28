@@ -560,3 +560,55 @@ pub fn execute(archive: &[u8]) -> Result<Value> {
         "cases":rows,"original_transport_ticks":0,"original_v03":"BLOCKED_UNCHANGED"}),
     )
 }
+
+#[cfg(test)]
+mod scientific_tests {
+    use super::*;
+    #[test]
+    fn all_vacuum_pulse_arrivals_match_analytic_lattice_and_birth() {
+        for j in [8, 4, 2, 1] {
+            for k in [1, 2, 4] {
+                let p = run(Geometry::Pulse, j, k, Arm::P1Vacuum).unwrap();
+                assert_eq!(p.physical.released, p.physical.completed);
+                for x in &p.physical.completions {
+                    assert_eq!(
+                        x.tick - x.mark.birth,
+                        delay(100 * TICKS, k * j, x.mark.speed).unwrap() * k * j
+                    );
+                }
+                let m = run(Geometry::Pulse, j, k, Arm::P2Vacuum).unwrap();
+                for x in &m.physical.completions {
+                    assert_eq!(
+                        x.tick - x.mark.birth,
+                        delay(100 * TICKS, k * j, 10).unwrap() * k * j
+                    );
+                }
+            }
+        }
+    }
+    #[test]
+    fn full_clock_sample_and_invariant_at_positive_occupancy() {
+        let p = run(Geometry::Merge, 8, 1, Arm::P1Eta8).unwrap();
+        assert!(p
+            .clocks
+            .iter()
+            .all(|c| c.updates == p.physical.checked_ticks));
+        assert!(p
+            .clocks
+            .iter()
+            .all(|c| c.min_increment >= S / 6 - 1 && c.max_increment <= S / 2));
+        for c in p.clocks {
+            assert!(c
+                .samples
+                .windows(2)
+                .all(|w| w[0].clock_after <= w[1].clock_before));
+            for a in c.samples {
+                assert_eq!(a.clock_before + a.increment, a.clock_after);
+            }
+        }
+    }
+    #[test]
+    fn refuse_wrong_reference_source() {
+        assert!(execute(b"{}").is_err());
+    }
+}
