@@ -451,3 +451,97 @@ mod fixture_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod science_tests {
+    use super::*;
+    use crate::kinetics::Kinetics;
+    #[test]
+    fn actual_covariance_witness_and_hazard_derivative() {
+        let p = Params::default();
+        let a = observables(&Scenario::Alternating.initial(), p, Leader::Ordered).unwrap();
+        let b = observables(&Scenario::Clustered.initial(), p, Leader::Ordered).unwrap();
+        let c = observables(&Scenario::Swapped.initial(), p, Leader::Ordered).unwrap();
+        assert_eq!(
+            [a.gap_variance_m2, b.gap_variance_m2, c.gap_variance_m2],
+            [4.; 3]
+        );
+        assert_eq!(
+            [
+                a.gap_variance_rate_m2_per_s,
+                b.gap_variance_rate_m2_per_s,
+                c.gap_variance_rate_m2_per_s
+            ],
+            [-4., -2., 4.]
+        );
+        assert!((a.hazard_per_s - b.hazard_per_s).abs() < 1e-15);
+        assert!((a.hazard_rate_per_s2 - 2. * b.hazard_rate_per_s2).abs() < 1e-15);
+        assert!((a.hazard_rate_per_s2 + c.hazard_rate_per_s2).abs() < 1e-15);
+        let a = observables(&Scenario::Alternating.initial(), p, Leader::Annealed).unwrap();
+        let b = observables(&Scenario::Clustered.initial(), p, Leader::Annealed).unwrap();
+        assert_eq!(a, b);
+    }
+    #[test]
+    fn uniform_relaxation_matches_existing_frozen_characteristic() {
+        let p = Params::default();
+        let kin = Kinetics {
+            preferred_mps: p.cap_mps,
+            response_s: p.tau_s,
+            accel_mps2: p.cap_mps / p.tau_s,
+            brake_mps2: p.cap_mps / p.tau_s,
+            entry_mps: 1.,
+        };
+        let (_, expected) = kin.characteristic(1., 2.5, 3.);
+        for l in [Leader::Ordered, Leader::Annealed] {
+            let mut y = State {
+                h_m: vec![10.; 4],
+                v_mps: vec![1.; 4],
+            };
+            for _ in 0..48 {
+                y = ssprk2(&y, p, l, 0.0625, 40.).unwrap().0;
+            }
+            assert_eq!(y.h_m, vec![10.; 4]);
+            assert!((mean(&y.v_mps) - expected).abs() < 0.001);
+            let u = State {
+                h_m: vec![10.; 4],
+                v_mps: vec![2.5; 4],
+            };
+            assert_eq!(ssprk2(&u, p, l, 0.5, 40.).unwrap().0, u);
+        }
+    }
+    #[test]
+    fn physical_cone_including_saturated_target_and_invalid_input() {
+        let p = Params::default();
+        for l in [Leader::Ordered, Leader::Annealed] {
+            let mut y = State {
+                h_m: vec![0., 25., 12., 1.],
+                v_mps: vec![0., 6., 6., 0.],
+            };
+            for _ in 0..80 {
+                let (next, check) = ssprk2(&y, p, l, 0.25, 38.).unwrap();
+                assert!(check.min_slack_m >= -1e-10);
+                assert!(check.max_abs_accel_mps2 <= 8. + 1e-9);
+                y = next;
+            }
+            let bad = State {
+                h_m: vec![1., 10.],
+                v_mps: vec![2., 2.],
+            };
+            assert!(ssprk2(&bad, p, l, 0.25, 11.).is_err());
+        }
+    }
+    #[test]
+    fn nonzero_mode_phase_distinguishes_ordered_and_mixed() {
+        let p = Params::default();
+        let y = Scenario::Cosine.initial();
+        let g = y.h_m.iter().sum();
+        let mut o = y.clone();
+        let mut a = y;
+        for _ in 0..128 {
+            o = ssprk2(&o, p, Leader::Ordered, 0.0625, g).unwrap().0;
+            a = ssprk2(&a, p, Leader::Annealed, 0.0625, g).unwrap().0;
+        }
+        assert!(first_mode(&o.h_m)[1].abs() > 0.1);
+        assert!(first_mode(&a.h_m)[1].abs() < 1e-10);
+    }
+}
