@@ -866,3 +866,214 @@ mod science_tests {
         assert!(g.advance(&n, &obs, 7200., 25, &[]).is_err());
     }
 }
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct Paired {
+    cutoff_s: u32,
+    better: usize,
+    worse: usize,
+    same: usize,
+    gain_veh_s: f64,
+    harm_veh_s: f64,
+    net_delta_veh_s: f64,
+    max_harm_s: f64,
+    max_gain_s: f64,
+    reference_completed: usize,
+    comparison_completed: usize,
+    reference_only_completed: usize,
+    comparison_only_completed: usize,
+}
+fn paired(a: &FastRun, b: &FastRun, h: u32) -> CoreResult<Paired> {
+    if a.births != b.births || a.requested != b.requested || a.config.seed != b.config.seed {
+        return Err(bad("unmatched owner population"));
+    }
+    let (mut better, mut worse, mut same, mut ac, mut bc, mut ao, mut bo) = (0, 0, 0, 0, 0, 0, 0);
+    let (mut gain, mut harm, mut max_harm, mut max_gain) = (0f64, 0f64, 0f64, 0f64);
+    for ((&birth, &x), &y) in a.births.iter().zip(&a.done).zip(&b.done) {
+        let ca = x.is_some_and(|x| x <= h as f64);
+        let cb = y.is_some_and(|x| x <= h as f64);
+        ac += usize::from(ca);
+        bc += usize::from(cb);
+        ao += usize::from(ca && !cb);
+        bo += usize::from(cb && !ca);
+        let age = |d: Option<f64>| d.unwrap_or(h as f64).min(h as f64) - birth as f64;
+        let delta = age(y) - age(x);
+        if delta < 0. {
+            better += 1;
+            gain -= delta;
+            max_gain = max_gain.max(-delta);
+        } else if delta > 0. {
+            worse += 1;
+            harm += delta;
+            max_harm = max_harm.max(delta);
+        } else {
+            same += 1;
+        }
+    }
+    let net = harm - gain;
+    let aa = access_score(a.requested, &a.births, &a.done, h)?;
+    let bb = access_score(b.requested, &b.births, &b.done, h)?;
+    if net != bb.restricted_exposure_veh_s - aa.restricted_exposure_veh_s
+        || better + worse + same != a.births.len()
+    {
+        return Err(bad("paired exposure mismatch"));
+    }
+    Ok(Paired {
+        cutoff_s: h,
+        better,
+        worse,
+        same,
+        gain_veh_s: gain,
+        harm_veh_s: harm,
+        net_delta_veh_s: net,
+        max_harm_s: max_harm,
+        max_gain_s: max_gain,
+        reference_completed: ac,
+        comparison_completed: bc,
+        reference_only_completed: ao,
+        comparison_only_completed: bo,
+    })
+}
+fn coverage(r: &FastRun) -> serde_json::Value {
+    use serde_json::json;
+    let origin: Vec<_> = r
+        .medium
+        .iter()
+        .filter(|m| m.time_s < CUTOFF)
+        .map(|m| &m.origin)
+        .collect();
+    let boundaries: Vec<_> = r
+        .medium
+        .iter()
+        .filter(|m| m.time_s < CUTOFF)
+        .flat_map(|m| m.boundaries.iter().map(|b| &b.snapshot))
+        .collect();
+    let totals = |xs: Vec<&DecisionObservation>| {
+        let n = xs.iter().map(|x| x.costs.len()).sum::<usize>();
+        let got = xs
+            .iter()
+            .flat_map(|x| &x.costs)
+            .filter(|x| x.is_delivered())
+            .count();
+        json!({"snapshots":xs.len(),"key_slots":n,"delivered":got,"fraction":(n>0).then(||got as f64/n as f64)})
+    };
+    json!({"origin":totals(origin),"boundary":totals(boundaries)})
+}
+pub fn summarize(raw: &[u8]) -> CoreResult<serde_json::Value> {
+    use serde_json::{json, Value};
+    let data: Value = serde_json::from_slice(raw).map_err(|e| CoreError::value(e.to_string()))?;
+    if data["schema"] != "metroflow_akm2_g07_v0"
+        || data["model_identity"] != "akm2-g07-finite-information-luti-v0"
+        || data["status"] != "EXECUTED_FOR_RESEARCH"
+        || data["fast_cases_reached"] != 32
+        || data["slow_cases_reached"] != 4
+    {
+        return Err(bad("summary requires completed matrix"));
+    }
+    let runs: Vec<FastRun> = data["fast"]
+        .as_array()
+        .ok_or_else(|| bad("fast cases absent"))?
+        .iter()
+        .map(|r| {
+            serde_json::from_value(r["run"].clone()).map_err(|e| CoreError::value(e.to_string()))
+        })
+        .collect::<CoreResult<_>>()?;
+    if runs.len() != 32 {
+        return Err(bad("matrix size"));
+    }
+    let lookup = |cfg: FastConfig| -> CoreResult<&FastRun> {
+        let x: Vec<_> = runs.iter().filter(|r| r.config == cfg).collect();
+        if x.len() != 1 {
+            return Err(bad("missing or ambiguous case"));
+        }
+        Ok(x[0])
+    };
+    let mut comparisons = vec![];
+    let mut push_pair = |kind: &str, a: &FastRun, b: &FastRun| -> CoreResult<()> {
+        comparisons.push(json!({"kind":kind,"reference":a.config,"comparison":b.config,
+            "restricted_600":paired(a,b,CUTOFF)?,"restricted_1800":paired(a,b,END)?,
+            "access_delta":b.access.realized-a.access.realized,
+            "effective_cost_delta_s":match (a.access.effective_cost_s,b.access.effective_cost_s){(Some(x),Some(y))=>Some(y-x),_=>None},
+            "all_road_supported_drained":a.final_access.unfinished_supported==0&&b.final_access.unfinished_supported==0}));
+        Ok(())
+    };
+    for a in &runs {
+        let c = a.config;
+        if !c.bypass {
+            push_pair("bypass", a, lookup(FastConfig { bypass: true, ..c })?)?;
+        }
+        if !c.incident {
+            push_pair(
+                "incident",
+                a,
+                lookup(FastConfig {
+                    incident: true,
+                    ..c
+                })?,
+            )?;
+        }
+        if !c.reroute {
+            push_pair("reroute", a, lookup(FastConfig { reroute: true, ..c })?)?;
+        }
+        if c.information == InformationArm::Wide {
+            for arm in [
+                InformationArm::Narrow,
+                InformationArm::Fast,
+                InformationArm::ShortMemory,
+            ] {
+                let kind = match arm {
+                    InformationArm::Narrow => "radius",
+                    InformationArm::Fast => "latency",
+                    _ => "age",
+                };
+                push_pair(
+                    kind,
+                    a,
+                    lookup(FastConfig {
+                        information: arm,
+                        ..c
+                    })?,
+                )?;
+            }
+        }
+    }
+    if comparisons.len() != 72 {
+        return Err(bad("paired comparison cardinality"));
+    }
+    let fast_rows:Vec<_>=runs.iter().map(|r|json!({"config":r.config,"access":r.access,"final_access":r.final_access,
+        "coverage":coverage(r),"reroutes":r.reroutes.len(),"peak_storage":r.physical.peak_storage,
+        "blocked_steps":r.physical.blocked_steps,"cutoff_pending":r.cutoff_sample.pending,"cutoff_on_road":r.cutoff_sample.on_road,
+        "conditional_threshold_eligible":r.access.conditional_mean_s.is_some_and(|x|x<=LIMIT),
+        "realized_threshold_eligible":r.access.effective_cost_s.is_some_and(|x|x<=LIMIT)})).collect();
+    let mut slow_rows = vec![];
+    for c in data["slow"].as_array().ok_or_else(|| bad("slow missing"))? {
+        let r: SlowRun = serde_json::from_value(c["run"].clone())
+            .map_err(|e| CoreError::value(e.to_string()))?;
+        slow_rows.push(json!({"config":r.config,"status":r.status,"cumulative_requested":r.cumulative_requested,
+            "cumulative_supported":r.cumulative_supported,"cumulative_unavailable":r.cumulative_unavailable,
+            "cumulative_completed":r.cumulative_completed,"final_growth":r.growth,
+            "epochs":r.epochs.iter().map(|e|json!({"index":e.index,"requested":e.requested,"supported":e.supported,"unavailable":e.unavailable,
+                "access":e.traffic.access,"final_access":e.traffic.final_access,"access_used":e.access_used,
+                "growth_before":e.growth_before,"growth_after":e.growth_after})).collect::<Vec<_>>()}));
+    }
+    let mut aggregates = vec![];
+    for kind in ["bypass", "incident", "reroute", "radius", "latency", "age"] {
+        let x: Vec<_> = comparisons.iter().filter(|x| x["kind"] == kind).collect();
+        let net: Vec<_> = x
+            .iter()
+            .map(|r| r["restricted_1800"]["net_delta_veh_s"].as_f64().unwrap())
+            .collect();
+        aggregates.push(json!({"kind":kind,"pairs":x.len(),"net_gain_pairs":net.iter().filter(|&&n|n<0.).count(),
+            "net_harm_pairs":net.iter().filter(|&&n|n>0.).count(),"net_tie_pairs":net.iter().filter(|&&n|n==0.).count(),
+            "owner_better":x.iter().map(|r|r["restricted_1800"]["better"].as_u64().unwrap()).sum::<u64>(),
+            "owner_worse":x.iter().map(|r|r["restricted_1800"]["worse"].as_u64().unwrap()).sum::<u64>(),
+            "owner_same":x.iter().map(|r|r["restricted_1800"]["same"].as_u64().unwrap()).sum::<u64>()}));
+    }
+    Ok(
+        json!({"schema":"metroflow_akm2_g07_summary_v0","source_sha256":hash(raw),
+        "scope":"matched synthetic owner comparisons and authored slow policy outcomes, not empirical causality or original-city acceptance",
+        "fast_count":runs.len(),"slow_count":slow_rows.len(),"comparisons":comparisons,"aggregate_comparisons":aggregates,
+        "fast":fast_rows,"slow":slow_rows,"threshold_disagreement_fast_count":fast_rows.iter().filter(|r|r["conditional_threshold_eligible"]!=r["realized_threshold_eligible"]).count(),
+        "all_fast_road_supported_drained":runs.iter().all(|r|r.final_access.unfinished_supported==0)}),
+    )
+}

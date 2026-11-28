@@ -11,12 +11,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let value=pool.install(||->Result<serde_json::Value,Box<dyn std::error::Error+Send+Sync>>{
         match args.as_slice(){
             []=>Ok(g07::execute()?),
+            [flag,path] if flag=="--summary"=>Ok(g07::summarize(&std::fs::read(path)?)?),
             [x] if x=="--legacy"=>{
                 let (a,r)=akm_d07::execute(akm_d07::Config{interarrival_s:4,bypass:true,reroute:true,seed:7},1800,None)?;
                 let (b,s)=akm_d08::execute(akm_d08::Config{bypass:true,endogenous:true,seed:7},3,None)?;
                 Ok(json!({"d07_checkpoint_sha256":sha(&a),"d08_checkpoint_sha256":sha(&b),"d07":r,"d08":s}))
             }
-            _=>Err("usage: metroflow-akm2-g07 [--legacy]".into())
+            _=>Err("usage: metroflow-akm2-g07 [--legacy | --summary RECEIPT]".into())
         }
     }).map_err(|e|e.to_string())?;
     println!("{}", serde_json::to_string(&value)?);
