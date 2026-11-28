@@ -1,0 +1,263 @@
+# MetroFlow AKM 2.0.0 연구 정본 및 유한 연구계획
+2026-11-29 | Active Kinetic Mesoscopy, second scientific epoch
+
+## 0. 권위와 종료 경계
+사용자의 새 연구 요청에 따라 이 문서가 이후 과학연구 방향·순서·판정의 정본이다. 기존 docs/akm/RESEARCH_SSOT_KO.md v1.0.0과 D13 terminal 결과는 변경하지 않고 역사적 연구 증거로 보존한다. 기존 docs/v1/PLAN.json v1.1.55는 제품 수용·릴리스의 유일한 정본이다. V03 8GiB/7200s, 원본 100k·3도시×3회24h/3회 refinement, 물리·재현성 기준을 변경하지 않는다. 새 연구의 성공은 제품 수용과 분리한다. 현재 V1 19/21 scoped, 5/21 accepted, 24h0/9, refinement0/3, V03 BLOCKED (기존 기록). 새 원본 도시는 실행하지 않았다. main merge/full CI/release는 별도 사용자 승인.
+
+## 1. North Star: 원래 일곱 관찰의 회복
+최초 0492364 PRD/traffic/routing, 6524500 constitution, 2026-10-24의 AXIOMATIC_FOUNDATIONS_KO.md v0.1 원문을 복구하였다. Library source identities와 Git history는 artifacts/akm2_gap_clock_20261129/R01_*에 있다. A1 연속 (s,v) 및 물리 경계, A2 유형·목적·행동, A3 공간·시간상 유한한 정보, A4 분포와 모멘트, A5 gap/leader/pair 상관, A6 환경의 기계적·행동적·가치 함수 구분, A7 상하향 인과 결합이 연구의 근본 조건이다. p'=alpha(1-p)-nu*p 및 density-square hazard는 선택한 조건부 폐쇄식이며 공리 자체가 아니다. 원문 자료에 근거한 초기 연구: 자기구동 차량의 미시 생성법칙 → 양의 kinetic 분포와 관측 → 같은 생성법칙의 조건부 first-passage time → 지연 정보 하의 legal routing → 접근성 및 지연 개발 → 미래 수요/환경. 100k급 집계 구현은 목표의 일부이며 개별 차량 위치 전수 적분은 production 기본 해법이 아니다.
+
+Q1: 유한 반응·gap/leader 상관이 정상 flux와 비평형 응답·혼잡을 어떻게 결정하는가?
+Q2: 어떤 속도/출발/순서 표지를 보존해야 유한 공급·저장·도달시간이 재현되는가?
+Q3: 실제 completed passage와 유한 정보가 경로 선택 및 인프라 개입을 어떻게 바꾸는가?
+Q4: 접근성–활동–입지–미래 수요의 지연 feedback은 어떤 물리적 조건에서 성립하는가?
+Q5: 위 모형을 합법적 다차종 네트워크·100k·24h로 확장할 때 정확도/비용/미지원 수요가 어떻게 바뀌는가?
+비목표: 모든 물리 현상의 무조건적 안전성/보정/해석, 무근거 MIPS나 운동량 보존, 새로운 파일·commit·tick 수를 성과로 간주, 릴리스 통과를 위한 수요 삭제·한계 완화·mode 몰래 대체, GPU/RL/UI 미관 우선.
+
+## 2. 적대감사 결론: blocker의 범위가 곧 연구의 범위는 아니다
+| 발견 | 무엇을 막는가 | 금지할 확대해석 및 우회 |
+|---|---|---|
+| V03 resource/record/event/history/guard | 해당 solver의 원본 수용 및 계산 확장 | 이론/국소/다른 closure 탐색을 막지 않는다. exact lineage는 bounded reference로, old checkpoint 보존 |
+| D05 A moment cone 실패, refinement 차이 | 해당 수치 run과 whole-network 정확도 | kinetic generator의 positivity 정리를 부정하지 않는다. positive quadrature/marked transport를 별도 비교 |
+| D05 B receiving peak gap | projected queue 해당 물리 진단 | 다른 누적 경계 표현이나 정확한 wave supply 가능성을 배제하지 않는다 |
+| D09 D sealed-cohort 7s bias | arbitrary-arrival free-flow consistency | 모든 mesoscopy no-go 아님. independent characteristic/cumulative measure로 우회 |
+| D09 fixed service owner shortage | 원본 전체 수요의 서비스 가능성 | 원본 registry에서 47884.03508925/120000 person trips 미완료 하계. 24 single-run buses×40=960 vs30000 intents. 일반 교통 물리와 별개. 다른 수요/서비스 시나리오는 별도 identity, 원본 acceptance credit 없음 |
+| D09 actual26310s | 당시 assistant-chosen session slice 종료 | resource failure/7200s 불가능성 증거가 아니다 |
+| D11 NO_CANDIDATE 및 D13 | AKM v1 A/B/D 승격 종료 | 새 epoch 명시 승인으로 새 과학 가설 구성. old decision 그대로 유지 |
+2026-11-16~29 first-parent 제목 집계 611개 중 V03 261개; 제목만으로 연구시간/가치/실제 목적을 정량 판정할 수 없다. 반복된 표현 연구가 실제 parity/복구/공유·한정 물리 결과를 낸 점을 인정한다. 문제는 exact frontier를 과학 목표 자체로 승격시키는 scheduler였다. 이 문서는 blocker를 claim-scoped로 제한하되 실제 도시 실행/서비스를 버리지 않는다.
+
+## 3. 수학적 모델 및 분기
+상세 유도와 R01–R10, 문헌/재사용/반례는 THEORY_R01_R10_KO.md. 
+P1 positive gap/leader/velocity/mark quadrature: velocity/mark flux를 보존하는 conditional generator 및 pair closure; 기존 gap_viability/KCMB의 연속 특성, D13 mark 반례 재사용. 
+P2 GCM shared dynamic characteristic clock (현재 구현된 첫 lab): gap shape eta, occupancy phi=N/K, g=ell(1-phi)/phi, two-point h=g(1±eta). nu=nu_bg+beta phi^2(1+x^2)/(1-x^2)^2, x=(1-phi)eta; eta=0은 원래 제곱밀도 hazard. Gap law는 authored conditional distribution, 자체 동역학 미해결. 기존 Mobility::advance로 frozen finite response 및 integral clock xi=integral Uu dt. 각 entry cohort due=xi(entry)+L; 유한 공급/저장 및 marked FIFO prefix에서 실현 flow. Birth timestamp/route를 보존. 공통 속도 field는 conditional mean closure, 개별 first-passage·속도 상관·node 간 개별 연속가속을 보장하지 않음. Whole-link storage는 공간 shock/finite backward wave를 해상하지 않는다. 
+P3 cumulative rank/marked boundary transport: 기존 suffix/rank/owner/finite storage를 재사용하되 physical count flux와 arrival/age observables 및 backward supply를 구분한다. LTM-like candidate requires matched FD/wave assumptions.
+P4 Mori–Zwanzig-style finite memory는 탐색 기록에 보존하되 이번 epoch의 별도 solver로 자동 활성화하지 않는다.
+P5 service feasibility는 물리 transport와 독립 lane. 원본 fixed registry, 가능한 service time/OD/mode compatibility, capacity-cut lower bound; 신규 서비스 공급/활동 law는 명시적 별도 연구 scenario. 질량 보존·미지원 수요 명시.
+현재 P2는 exploratory, production default는 이전 exact native. P1/P3의 물리적 대안 가치가 남아 있다. 최대 세 transport 후보(P1/P2/P3); 새 family 추가는 연구 epoch를 명시적으로 재정의할 때만. P5는 transport 후보 개수에 넣지 않는다.
+
+## 4. 현재 실제 증거 및 남은 취약점
+새 Rust module crates/metroflow-headless/src/gap_clock.rs, CLI metroflow-gcm-lab, Python frontend read_gcm_lab. 이전 active_kinetic::Mobility::advance 및 kinetics::Kinetics::passage 실제 재사용. native science, Python only display/serialization or explicitly independent oracle. 이전 solver/checkpoint와 동일 model identity로 간주하지 않는다.
+- R07 exact rational gap 272 cases; C03 independent RK4 108 frozen rate/duration cases. At phi=.5, eta0/.8 nu=.2/.328798 s^-1, equilibrium u=.666667/.548849. Equal-gap limit and positive gap correction derived and tested.
+- C07/C08 local harmonic response 24 runs: eta0/.8, omega .05/.2/1, amp1e-4/.2, 512/1024 steps per period, 16 cycles. Fine linear max relative error1.57646e-6. Finite amplitude .2, omega=.2 loop area .0615975→.0341479 for eta0→.8. Smaller loop area despite lower stationary mobility; not thermodynamic entropy production or self-organized oscillation.
+- Native free-flow independent pulse readiness 10/13s at h1/.5/.25, old sealed continuum counterexample 10/20. New dynamic clock is not arbitrary heterogeneous speed first passage; exact existing Kinetics yields mean 40/3s for 5/15m/s at100m vs inverse mean10s.
+- Synthetic single-class 3-link two-path merge with 300veh release/incident120–200s and actual finite storage. 32 h/eta/mode/policy arms; initial31/32, one binary64 sub-ULP split blocked (C07 retained). C08 underfill fix leaves quota unused, no mass pruning, 6.50521e-19 veh total deferred quota in that arm. 32/32 now horizon900, all 300veh completed within numerical tolerance. Max mass residual2.84217e-12veh, birth2.54659e-10veh*s, quota excess4.44089e-16veh. At h=.25 fixed route Dynamic eta0/.8 mean123.404948/130.914510s, FrozenEntry115.652385/123.825490s. Difference is model-sensitive physics, not validation against real world. Finest adjacent Dynamic mean gaps .3615–.6483%, matched sampled cumulative completion gaps .1667–.2641% demand. Frozen mean gaps1.4048–1.9494%, completion gaps .9417–1.2%. Only time-grid ladder, not spatial/gap/velocity convergence theorem.
+- Adaptive source choice observes completed trip ages with lag40s and cadence20s; initial static prior may change source shares, no finite spatial radius, no moving-cohort reroute, no original network integration. Adaptive vs fixed means differ and small; no Braess/welfare claim. Overload actual1200 release,556.45 completed,579.95 pending,63.6 active; no hidden deletion. Current support/work scans live rows and completion history; bounded fixture, not claim of 100k scaling. Peak rows up to2218 in fine standard cases; global bound not proved. Arrival marks preserve birth first moment, not velocity-birth joint.
+- C06 same-identity JSON in-memory checkpoint at180 to900: numerical ledger continuation, not byte-identical serialized state or durable full-city replay. Final CLI receipt repeated byte-identical from fresh execution. 31 prior successful matrix cases unchanged after surgical numerical repair (excluding added metrics). Independent 1485 sampled ledger checks; not independent generation of network trajectories or every per-tick state. 
+- Original PLAN/AKM1 bytes preserved, exact V03 untouched. Headless regression40 and Python14 scoped tests, no full CI/main merge. Native subagent unavailable. RED/GREEN recorded for gap law, sub-ULP allocation and presentation; remaining tests-after not labelled TDD. Actual raw logs and evidence authoritative. 
+Evidence: artifacts/akm2_gap_clock_20261129/C09_lab.json (Rust summary and raw), C09_independent.json, C07_lab.json negative, C08_repair.md, C09_headless.log, C09_front_green.log; docs/akm2/THEORY_R01_R10_KO.md.
+
+## 5. Anti-drift & anti-local-minima watchdog (한 번의 짧은 기록)
+AD1 purpose: each research unit states original Q and A1–A7 relation, one physical observable/derived claim and discriminating experiment or proof. Explicitly distinguish a product, a scientific model, and a data structure. If only record reduction/tick/commit count, classify reference engineering, not physics progress. 
+AD2 semantics: freeze model, units, geometry/demand/seed and observable population/time/closure before comparison. Preserve all persons/veh/cargo and source/active/pending/completed obligations, legal topology, nonanticipative information, finite physical storage/supply, valid restart identity. Distinguish actual individual vs mean, mark/owner vs aggregate, byte identity vs semantic/physical equivalence. Failure of one closure does not rule out all.
+ALM1 science lane is default; old exact V03 reference/guard optimization may take at most 15% of epoch work time in principle unless explicitly requested or justified by a concrete discriminator. Record actual elapsed scope when available; do not invent fraction when not measured, do not add a timing gate. Prefer direct scientific experiment/derivation over audit packaging. One bounded old reference run only if it resolves named uncertainty. 
+ALM2 same failed operation: at most one diagnostic retry; no blind loop. At most two differentiated attempts per future scientific node, each with explicit mechanism and finite matrix. An actual new theorem/physical result/repair that fixes the diagnosed defect is progress, not equivalent retry. When exhausted, STOPPED with evidence and a positive next action; independent lanes remain eligible. Never reset attempts by relabeling failure, raising cap, changing demand, or moving to the next tick. No backwards edges. If the first attempt gives a decisive negative or sufficient scoped answer, close early. 
+ALM3 review bound: one primary verification plus at most one risk-justified independent check, no recursively auditing reports. When two process-only cycles produce no science/implementation, stop meta work, preserve and return to shortest executable research unit. No mandatory R/C loop just to fill a quota.
+Record once per node: original question, exact blocker scope (what it blocks/doesn't block), positive physical output and units, negative findings, code/receipt identity, next bounded action. Distinguish model/numerical/implementation/resource/environment/service-supply; mark nonblocking hardening as backlog. Maintain claim admission separate from exploration permission: uncertainty can remain in exploratory result, not in acceptance. This watchdog is not a new DAG node or extra release gate.
+
+## 6. Finite DAG and continuation rules
+DAG JSON below is the only machine-readable scientific scheduling authority of AKM2. Generated DAG.dot/mmd are views. One ready node default; two independent nodes with disjoint mutable files if helpful. G04/G05/G06/G07 are independent scientific routes. A service failure cannot block local kinetic research. G08 selects at most one integration candidate or none, with physical/observable evidence, no runtime-only ranking. G09 requires an explicit selected identity in G08; if none, mark G09 STOPPED and G10 BLOCKED_TERMINAL, no automatic new candidate. G09 can use clearly authored alternative service scenario while preserving original unmet ledger; cannot certify original city acceptance. G10 scale and holdout is research only, not 3x3 release. G11 terminal synthesis consumes terminal prerequisites, no automatic research restart. The V1 PLAN stays separate; no release campaign launched by this DAG.
+At most 20 attempts in current finite epoch. Terminated nodes stay terminal. Scoped status is not global validation. For STOPPED or BLOCKED_TERMINAL retain evidence even if predecessor did not pass. If a current prerequisite makes a descendant impossible, close it with reason and proceed to terminal decision, don't create new gate.
+
+<!-- AKM2_DAG_BEGIN -->
+```json
+{
+  "plan_id": "METROFLOW-AKM2",
+  "version": "2.0.0",
+  "baseline": "c98f29078bc19611b43eeda03fdeddf0508042eb",
+  "release_authority": "docs/v1/PLAN.json",
+  "maximum_candidates": 3,
+  "maximum_work_in_progress": 2,
+  "max_reference_work_fraction": 0.15,
+  "maximum_total_attempts": 20,
+  "nodes": [
+    {
+      "id": "G00",
+      "name": "원동기·blocker 재정초",
+      "requires": [],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "history",
+      "attempts_used": 1,
+      "max_attempts": 1,
+      "deliverable": "원문 A1–A7 및 Git 계보 복구, blocker scope 감사",
+      "claim_gate": "정본/제품 수용 분리, old negatives 보존",
+      "evidence": "artifacts/akm2_gap_clock_20261129/R01_library_sources.md"
+    },
+    {
+      "id": "G01",
+      "name": "Gap-conditioned local kinetic response",
+      "requires": [
+        "G00"
+      ],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "kinetic",
+      "attempts_used": 1,
+      "max_attempts": 1,
+      "deliverable": "등간격 극한, gap hazard 및 강제 비평형 응답",
+      "claim_gate": "정확 산술/국소 응답; 경험적 보정 미주장",
+      "evidence": "artifacts/akm2_gap_clock_20261129/C09_lab.json"
+    },
+    {
+      "id": "G02",
+      "name": "Dynamic marked characteristic transport",
+      "requires": [
+        "G00",
+        "G01"
+      ],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "transport",
+      "attempts_used": 1,
+      "max_attempts": 1,
+      "deliverable": "두 pulse, finite storage, marked split, 32-case lab",
+      "claim_gate": "동일 입력 자유류 및 보존; 미해결 속도 상관 명시",
+      "evidence": "artifacts/akm2_gap_clock_20261129/C09_lab.json"
+    },
+    {
+      "id": "G03",
+      "name": "인과적 source policy와 연구 frontend",
+      "requires": [
+        "G02"
+      ],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "policy",
+      "attempts_used": 1,
+      "max_attempts": 1,
+      "deliverable": "실제 완료 관측의 40s lag, fixed/adaptive paired comparison",
+      "claim_gate": "미래정보 불사용 및 원본 도시와 구별",
+      "evidence": "artifacts/akm2_gap_clock_20261129/C09_independent.json"
+    },
+    {
+      "id": "G04",
+      "name": "동역학적 gap/leader correlation",
+      "requires": [
+        "G01"
+      ],
+      "requires_terminal": [],
+      "status": "READY",
+      "lane": "kinetic",
+      "attempts_used": 0,
+      "max_attempts": 2,
+      "deliverable": "기존 gap_viability 및 conditional distribution을 이용해 적어도 두 gap dynamics 가설, 동일 f1 다른 G 및 비균질 perturbation 판별",
+      "claim_gate": "양성/단위/제동범위, local response와 nonlocal wave 관측; 불안정/안전 과대해석 금지"
+    },
+    {
+      "id": "G05",
+      "name": "Velocity/birth/순서 보존 수송",
+      "requires": [
+        "G02"
+      ],
+      "requires_terminal": [],
+      "status": "READY",
+      "lane": "transport",
+      "attempts_used": 0,
+      "max_attempts": 2,
+      "deliverable": "P1 양의 joint quadrature 또는 P3 marked cumulative 비교, D13 witness와 자유류/혼잡 곡선, complexity ladder",
+      "claim_gate": "같은 source/geometry에서 birth/age/first-passage, finite backward supply 및 class footprints; no mass prune"
+    },
+    {
+      "id": "G06",
+      "name": "독립 서비스·활동 가능성",
+      "requires": [
+        "G00"
+      ],
+      "requires_terminal": [],
+      "status": "READY",
+      "lane": "service",
+      "attempts_used": 0,
+      "max_attempts": 2,
+      "deliverable": "원본 owner registry와 capacity bound, 저비용 feasibility certificate; 명시적 별도 authored multimodal scenario 최대1",
+      "claim_gate": "원본 미지원 수요/parent obligation 불변; alternative identity 및 person/veh/cargo ledger"
+    },
+    {
+      "id": "G07",
+      "name": "경로와 지연 LUTI 과학 연구",
+      "requires": [
+        "G03"
+      ],
+      "requires_terminal": [],
+      "status": "READY",
+      "lane": "policy",
+      "attempts_used": 0,
+      "max_attempts": 2,
+      "deliverable": "D07/D08 및 기존 routing/lagged_growth 재사용, 정보 radius/age/latency와 paired bottleneck/bypass/activity experiments",
+      "claim_gate": "same-input interventions, strict lag, gains/harms, pending obligations; original-city claim 금지"
+    },
+    {
+      "id": "G08",
+      "name": "제한된 후보 통합 선택",
+      "requires": [
+        "G02"
+      ],
+      "requires_terminal": [
+        "G04",
+        "G05"
+      ],
+      "status": "PLANNED",
+      "lane": "decision",
+      "attempts_used": 0,
+      "max_attempts": 2,
+      "deliverable": "P1/P2/P3 scoped Pareto/claim matrix, choose one or none",
+      "claim_gate": "physical observables, known counterexamples, accuracy/complexity, no runtime-only selection"
+    },
+    {
+      "id": "G09",
+      "name": "선택 모형의 다차종·서비스 결합",
+      "requires": [
+        "G06",
+        "G07",
+        "G08"
+      ],
+      "requires_terminal": [],
+      "status": "PLANNED",
+      "lane": "integration",
+      "attempts_used": 0,
+      "max_attempts": 2,
+      "deliverable": "명시적 선택 identity, 실제 native owner/route/service 및 두 slow epochs, 원본 unsupported ledger 또는 별도 authored scenario",
+      "claim_gate": "no selected candidate => STOPPED; finite physical/replay tests, no source deletion"
+    },
+    {
+      "id": "G10",
+      "name": "Held-out 및 규모 ladder",
+      "requires": [
+        "G09"
+      ],
+      "requires_terminal": [],
+      "status": "PLANNED",
+      "lane": "scaling",
+      "attempts_used": 0,
+      "max_attempts": 2,
+      "deliverable": "독립 geometry/weekday/scale와 time/space/velocity refinement, measured RSS/wall; bounded city trial only if physical scope warrants",
+      "claim_gate": "명시한 common-domain scope, unchanged original caps for original city, no proxy acceptance"
+    },
+    {
+      "id": "G11",
+      "name": "최종 과학 판정 및 종료",
+      "requires": [
+        "G03"
+      ],
+      "requires_terminal": [
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10"
+      ],
+      "status": "PLANNED",
+      "lane": "decision",
+      "attempts_used": 0,
+      "max_attempts": 2,
+      "deliverable": "종합 Q1–Q5, 후보/실패/계산 범위·backup, 다음 연구 승인 여부",
+      "claim_gate": "all paths terminal; no automatic epoch, no release claim"
+    }
+  ]
+}
+```
+<!-- AKM2_DAG_END -->
+
+## 7. 재현 및 인계
+Rust 실행: cargo run --offline --release -q -p metroflow-headless --bin metroflow-gcm-lab. Python은 frontend/독립 oracle/계획 rendering만 담당. python tools/akm2_plan.py validate/render/next. 기존 tools/akm_plan.py는 v1 역사 검증 전용. 새 READY 노드를 선택하며 제품 V1 PLAN의 positive_next_action을 연구 scheduler로 사용하지 않는다.
