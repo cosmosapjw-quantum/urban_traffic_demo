@@ -253,3 +253,126 @@ mod clock_tests {
         assert!(c.value < 100 * S && c.value >= 100 * S / 3);
     }
 }
+
+/// Admission binds a preferred-speed mark to a clock threshold, not to a
+/// forecast physical timestamp. The original integer credit ledger owns mass.
+pub(super) fn admit(
+    c: &mut Cell,
+    rows: &[(Mark, u64)],
+    t: u64,
+    model: SpeedModel,
+    w: &mut Work,
+) -> Result<()> {
+    let clock = c.clock.as_ref().ok_or("missing dynamic clock")?;
+    if model != clock.arm.model() {
+        return Err("clock/model identity mismatch".into());
+    }
+    let mut footprint = 0u64;
+    let mut staged = Vec::with_capacity(rows.len());
+    for &(m, n) in rows {
+        if n == 0 || m.birth > t || m.speed == 0 {
+            return Err("invalid admitted mark".into());
+        }
+        let used = m.footprint()?.checked_mul(n).ok_or("footprint overflow")?;
+        footprint = footprint.checked_add(used).ok_or("footprint overflow")?;
+        let due = clock
+            .value
+            .checked_add(threshold(c.length, c.segments, model.speed(m.speed))?)
+            .ok_or("clock due overflow")?;
+        staged.push((due, m, n));
+    }
+    if footprint > c.available {
+        return Err("admission exceeds matured credit".into());
+    }
+    let clock = c.clock.as_mut().unwrap();
+    c.available -= footprint;
+    c.occupied += footprint;
+    for (due, m, n) in staged {
+        *clock.travel.entry((due, m)).or_default() += n;
+        c.mass += n;
+        c.birth += m.birth as u128 * n as u128;
+        clock.admitted_rows += 1;
+    }
+    w.calls += 1;
+    w.divisions += rows.len() as u64;
+    w.output_rows += rows.len() as u64;
+    c.check()
+}
+/// Promote all crossed thresholds at the same physical tick, then use the
+/// existing readiness FIFO ordering. No transport mass changes here.
+pub(super) fn promote(c: &mut Cell, t: u64) -> Result<()> {
+    let Some(clock) = &mut c.clock else {
+        return Ok(());
+    };
+    while let Some((&key, &n)) = clock.travel.first_key_value() {
+        if key.0 > clock.value {
+            break;
+        }
+        clock.travel.pop_first();
+        *c.ready.entry((t, key.1)).or_default() += n;
+        clock.promoted_rows += 1;
+    }
+    c.check()
+}
+#[cfg(test)]
+mod marked_tests {
+    use super::*;
+    #[test]
+    fn d13_birth_speed_and_credit_promotion() {
+        let mut a = Cell::new(100, 1, 1, None).unwrap();
+        a.clock = Some(Clock::new(Arm::P1Eta8));
+        let mut b = a.clone();
+        let mark = |birth, speed| Mark {
+            birth,
+            route: 0,
+            class: 0,
+            speed,
+        };
+        let mut w = Work::default();
+        a.admit(
+            &[(mark(0, 5), 160), (mark(128, 15), 160)],
+            128,
+            1,
+            SpeedModel::Exact,
+            Backend::Direct,
+            &mut w,
+        )
+        .unwrap();
+        b.admit(
+            &[(mark(128, 5), 160), (mark(0, 15), 160)],
+            128,
+            1,
+            SpeedModel::Exact,
+            Backend::Direct,
+            &mut w,
+        )
+        .unwrap();
+        a.full_check().unwrap();
+        b.full_check().unwrap();
+        assert_eq!(a.birth, b.birth);
+        assert_eq!(a.mass, b.mass);
+        for c in [&mut a, &mut b] {
+            promote(c, 128).unwrap();
+            assert!(c.ready.is_empty());
+            for t in (128..288).step_by(1) {
+                let occ = c.occupied;
+                let cap = c.cap;
+                c.clock
+                    .as_mut()
+                    .unwrap()
+                    .advance(t, 1, occ, cap, false)
+                    .unwrap();
+                promote(c, t + 1).unwrap();
+            }
+            c.full_check().unwrap();
+        }
+        let x = a.take(288, 320, u64::MAX).unwrap();
+        let y = b.take(288, 320, u64::MAX).unwrap();
+        assert_eq!(x, vec![(mark(128, 15), 160)]);
+        assert_eq!(y, vec![(mark(0, 15), 160)]);
+        a.full_check().unwrap();
+        b.full_check().unwrap();
+        assert_eq!(a.inflight, b.inflight);
+        assert_eq!(a.occupied, b.occupied);
+    }
+}

@@ -193,7 +193,7 @@ impl SpeedModel {
         }
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 struct Cell {
     length: u64,
     segments: u64,
@@ -207,6 +207,7 @@ struct Cell {
     birth: u128,
     ready: BTreeMap<(u64, Mark), u64>,
     credits: BTreeMap<u64, u64>,
+    clock: Option<g08::Clock>,
 }
 impl Cell {
     fn new(length: u64, segments: u64, step: u64, next: Option<usize>) -> Result<Self> {
@@ -231,6 +232,7 @@ impl Cell {
             birth: 0,
             ready: BTreeMap::new(),
             credits: BTreeMap::new(),
+            clock: None,
         })
     }
     fn check(&self) -> Result<()> {
@@ -244,7 +246,11 @@ impl Cell {
         let mut occ = 0;
         let mut mass = 0;
         let mut birth = 0u128;
-        for ((_, m), n) in &self.ready {
+        for ((_, m), n) in self
+            .ready
+            .iter()
+            .chain(self.clock.iter().flat_map(|c| c.travel.iter()))
+        {
             occ += m.footprint()? * n;
             mass += n;
             birth += m.birth as u128 * (*n as u128);
@@ -278,6 +284,9 @@ impl Cell {
         backend: Backend,
         w: &mut Work,
     ) -> Result<()> {
+        if self.clock.is_some() {
+            return g08::admit(self, rows, t, model, w);
+        }
         // Private preflight, then commit; preserve every original mark and exact mass.
         let mut footprint = 0u64;
         for &(m, n) in rows {
