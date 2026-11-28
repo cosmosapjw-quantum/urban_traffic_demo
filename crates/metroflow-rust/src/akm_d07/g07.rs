@@ -507,3 +507,287 @@ pub fn fast(c: FastConfig, requested: usize) -> CoreResult<FastRun> {
         medium: log,
     })
 }
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum GrowthMetric {
+    ConditionalMean,
+    RealizedEffective,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+struct SlowConfig {
+    information: InformationArm,
+    metric: GrowthMetric,
+}
+const INITIAL: u64 = 180;
+const INFLOW: u64 = 25;
+const ADD: u64 = 50;
+const LIMIT: f64 = 100.;
+fn growth() -> CoreResult<Growth> {
+    Growth::new(
+        CITY,
+        vec![Block {
+            id: "home".into(),
+            residents: INITIAL,
+            housing_capacity: INITIAL,
+        }],
+        vec![Entry {
+            id: "home-entry".into(),
+            block: "home".into(),
+            city_identity: CITY.into(),
+            node: "s".into(),
+            construction_length_m: 25.,
+            capacity_veh_s: 1.,
+        }],
+        vec![Site {
+            block: "home".into(),
+            entry_id: "home-entry".into(),
+            added_capacity: ADD,
+            priority: 0,
+        }],
+        25.,
+        SLOW,
+        LIMIT,
+    )
+}
+fn access_for_growth(
+    city: &str,
+    index: usize,
+    f: &FastRun,
+    metric: GrowthMetric,
+) -> CoreResult<Accessibility> {
+    let offset = index as f64 * SLOW;
+    let stamp = offset + CUTOFF as f64;
+    // Identity depends only on the observed prefix, not future completed ages.
+    let cutoff_done: Vec<_> = f
+        .done
+        .iter()
+        .map(|x| x.filter(|t| *t <= CUTOFF as f64))
+        .collect();
+    let digest = hash(
+        &serde_json::to_vec(&(f.config, f.requested, &f.births, &cutoff_done, &f.access))
+            .map_err(|e| CoreError::value(e.to_string()))?,
+    );
+    let rows: Vec<_> = f
+        .births
+        .iter()
+        .zip(&cutoff_done)
+        .enumerate()
+        .filter_map(|(id, (&birth, &done))| {
+            done.map(|d| {
+                (
+                    "home".into(),
+                    Observation {
+                        key: Key {
+                            kind: "route".into(),
+                            id: "home-to-job".into(),
+                            class: "car".into(),
+                        },
+                        seconds: d - birth as f64,
+                        stamp_s: stamp,
+                        start_s: offset + birth as f64,
+                        end_s: offset + d,
+                        mass_veh: 1.,
+                        sensor_xy: [0., 0.],
+                        source: "completed_G07_owner".into(),
+                        version: digest.clone(),
+                        population: format!("G07-epoch-{index}-owner-{id}"),
+                        measure: "completed birth-to-sink mean seconds".into(),
+                    },
+                )
+            })
+        })
+        .collect();
+    let conditional = compile_accessibility(city, &rows, stamp)?;
+    if rows.len() != f.access.completed {
+        return Err(bad("growth completed population mismatch"));
+    }
+    match (f.access.conditional_mean_s, conditional.costs.as_slice()) {
+        (None, []) => {}
+        (Some(m), [(block, x)]) if block == "home" && (*x - m).abs() < 1e-10 => {}
+        _ => return Err(bad("growth conditional mean mismatch")),
+    }
+    match metric {
+        GrowthMetric::ConditionalMean => Ok(conditional),
+        GrowthMetric::RealizedEffective => Ok(Accessibility {
+            city_identity: city.into(),
+            stamp_s: stamp,
+            costs: f
+                .access
+                .effective_cost_s
+                .map(|x| vec![("home".into(), x)])
+                .unwrap_or_default(),
+            source_version: format!("G07-realized-access-v0:{digest}"),
+        }),
+    }
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct SlowEpoch {
+    index: usize,
+    start_s: f64,
+    city_identity: String,
+    growth_before: GrowthState,
+    growth_after: Option<GrowthState>,
+    requested: usize,
+    supported: usize,
+    unavailable: usize,
+    traffic: FastRun,
+    access_used: Accessibility,
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct SlowRun {
+    config: SlowConfig,
+    status: String,
+    error: Option<String>,
+    epochs: Vec<SlowEpoch>,
+    growth: GrowthState,
+    cumulative_requested: usize,
+    cumulative_supported: usize,
+    cumulative_unavailable: usize,
+    cumulative_completed: usize,
+}
+fn slow(c: SlowConfig) -> CoreResult<SlowRun> {
+    let g = growth()?;
+    let mut s = g.initial();
+    let mut epochs = vec![];
+    let mut error = None;
+    let (mut requested, mut supported, mut unavailable, mut completed) = (0, 0, 0, 0);
+    for i in 0..3 {
+        let city = g.materialized_identity(&s)?;
+        let p = s.allocations.iter().sum::<u64>() as usize;
+        if p + s.pending_increment as usize
+            != (s.original_residents + s.requested_increment) as usize
+        {
+            return Err(bad("resident ledger"));
+        }
+        let cfg = FastConfig {
+            bypass: true,
+            incident: true,
+            reroute: true,
+            information: c.information,
+            seed: 7,
+        };
+        let tr = match fast(cfg, p) {
+            Ok(x) => x,
+            Err(e) => {
+                error = Some(format!("fast epoch {i}: {e:?}"));
+                break;
+            }
+        };
+        let score = access_for_growth(&city, i, &tr, c.metric)?;
+        let drained = tr.final_sample.completed == tr.births.len()
+            && tr.final_sample.pending == 0
+            && tr.final_sample.on_road == 0;
+        let after = if i < 2 && drained {
+            Some(g.advance(&s, &score, (i + 1) as f64 * SLOW, INFLOW, &[])?)
+        } else {
+            None
+        };
+        requested += p;
+        supported += tr.births.len();
+        unavailable += p - tr.births.len();
+        completed += tr.final_sample.completed;
+        epochs.push(SlowEpoch {
+            index: i,
+            start_s: i as f64 * SLOW,
+            city_identity: city,
+            growth_before: s.clone(),
+            growth_after: after.clone(),
+            requested: p,
+            supported: tr.births.len(),
+            unavailable: p - tr.births.len(),
+            traffic: tr,
+            access_used: score,
+        });
+        if !drained {
+            error = Some(format!(
+                "undrained road-supported epoch {i}; no stock reset"
+            ));
+            break;
+        }
+        if let Some(next) = after {
+            s = next;
+        }
+    }
+    g.check(&s)?;
+    if requested != supported + unavailable || completed > supported {
+        return Err(bad("cumulative activity ledger"));
+    }
+    Ok(SlowRun {
+        config: c,
+        status: if error.is_none() && epochs.len() == 3 {
+            "EXECUTED_FOR_RESEARCH"
+        } else {
+            "PARTIAL_RESEARCH"
+        }
+        .into(),
+        error,
+        epochs,
+        growth: s,
+        cumulative_requested: requested,
+        cumulative_supported: supported,
+        cumulative_unavailable: unavailable,
+        cumulative_completed: completed,
+    })
+}
+
+pub fn execute() -> CoreResult<serde_json::Value> {
+    use serde_json::json;
+    let mut cases = vec![];
+    for bypass in [false, true] {
+        for incident in [false, true] {
+            for reroute in [false, true] {
+                for information in ARMS {
+                    let c = FastConfig {
+                        bypass,
+                        incident,
+                        reroute,
+                        information,
+                        seed: 7,
+                    };
+                    match fast(c, INITIAL as usize) {
+                        Ok(r) => {
+                            cases.push(json!({"status":"EXECUTED_FOR_RESEARCH","config":c,"run":r}))
+                        }
+                        Err(e) => cases
+                            .push(json!({"status":"BLOCKED","config":c,"error":format!("{e:?}")})),
+                    }
+                }
+            }
+        }
+    }
+    let mut slow_cases = vec![];
+    for information in [InformationArm::Wide, InformationArm::Narrow] {
+        for metric in [
+            GrowthMetric::ConditionalMean,
+            GrowthMetric::RealizedEffective,
+        ] {
+            let c = SlowConfig {
+                information,
+                metric,
+            };
+            match slow(c) {
+                Ok(r) => slow_cases.push(json!({"status":r.status,"config":c,"run":r})),
+                Err(e) => {
+                    slow_cases.push(json!({"status":"BLOCKED","config":c,"error":format!("{e:?}")}))
+                }
+            }
+        }
+    }
+    let reached = cases
+        .iter()
+        .filter(|r| r["status"] == "EXECUTED_FOR_RESEARCH")
+        .count();
+    let slow_reached = slow_cases
+        .iter()
+        .filter(|r| r["status"] == "EXECUTED_FOR_RESEARCH")
+        .count();
+    Ok(
+        json!({"schema":"metroflow_akm2_g07_v0","model_identity":"akm2-g07-finite-information-luti-v0",
+        "scope":"bounded authored D07 owner transport with spatial causal information and G06-inspired separate unavailable activity; existing Growth stock owner; not original city, multimodal service or release",
+        "status":if reached==32&&slow_reached==4{"EXECUTED_FOR_RESEARCH"}else{"PARTIAL_RESEARCH"},
+        "fast_cases_reached":reached,"slow_cases_reached":slow_reached,
+        "constants":{"cutoff_s":CUTOFF,"end_s":END,"scale_s":SCALE,"slow_epoch_s":SLOW,"growth_threshold_s":LIMIT,
+            "initial_residents":INITIAL,"external_increment":INFLOW,"housing_add":ADD,"jobs":JOBS,"propagation_mps":10.},
+        "fast":cases,"slow":slow_cases,"original_transport_ticks":0,"original_v03":"BLOCKED_UNCHANGED"}),
+    )
+}
