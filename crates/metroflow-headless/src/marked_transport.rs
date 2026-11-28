@@ -610,3 +610,276 @@ mod fixture_tests {
         }
     }
 }
+
+struct Run {
+    cfg: Config,
+    backend: Backend,
+    work: Work,
+    cells: Vec<Cell>,
+    pending: Vec<VecDeque<(Mark, u64)>>,
+    pending_mass: u64,
+    pending_birth: u128,
+    released: BTreeMap<Mark, u64>,
+    released_mass: u64,
+    released_birth: u128,
+    completed: BTreeMap<(u64, Mark), u64>,
+    completed_mass: u64,
+    completed_birth: u128,
+    completed_age: u128,
+    samples: Vec<Sample>,
+    peak_rows: usize,
+    max_occupied: Vec<u64>,
+    checked_ticks: u64,
+}
+impl Run {
+    fn new(cfg: Config, backend: Backend) -> Result<Self> {
+        let cells = cfg.cells()?;
+        let max_occupied = vec![0; cells.len()];
+        let pending = cfg.source_cells().iter().map(|_| VecDeque::new()).collect();
+        Ok(Self {
+            cfg,
+            backend,
+            work: Work::default(),
+            cells,
+            pending,
+            pending_mass: 0,
+            pending_birth: 0,
+            released: BTreeMap::new(),
+            released_mass: 0,
+            released_birth: 0,
+            completed: BTreeMap::new(),
+            completed_mass: 0,
+            completed_birth: 0,
+            completed_age: 0,
+            samples: Vec::new(),
+            peak_rows: 0,
+            max_occupied,
+            checked_ticks: 0,
+        })
+    }
+    fn release(&mut self, t: u64) {
+        for (m, n) in self.cfg.releases(t) {
+            *self.released.entry(m).or_default() += n;
+            self.released_mass += n;
+            self.released_birth += m.birth as u128 * n as u128;
+            self.pending[m.route as usize].push_back((m, n));
+            self.pending_mass += n;
+            self.pending_birth += m.birth as u128 * n as u128;
+        }
+    }
+    fn sample(&self, t: u64) -> Sample {
+        Sample {
+            tick: t,
+            released: self.released_mass,
+            completed: self.completed_mass,
+            pending: self.pending_mass,
+            resident: self.cells.iter().map(|x| x.mass).sum(),
+            released_birth: self.released_birth,
+            completed_birth: self.completed_birth,
+            pending_birth: self.pending_birth,
+            resident_birth: self.cells.iter().map(|x| x.birth).sum(),
+            credits: self
+                .cells
+                .iter()
+                .map(|x| [x.available, x.occupied, x.inflight])
+                .collect(),
+        }
+    }
+    fn check(&mut self, t: u64) -> Result<()> {
+        let x = self.sample(t);
+        if x.released != x.completed + x.pending + x.resident
+            || x.released_birth != x.completed_birth + x.pending_birth + x.resident_birth
+        {
+            return Err("global integer mark ledger mismatch".into());
+        }
+        for (i, c) in self.cells.iter().enumerate() {
+            c.check()?;
+            self.max_occupied[i] = self.max_occupied[i].max(c.occupied);
+        }
+        self.peak_rows = self.peak_rows.max(
+            self.pending.iter().map(VecDeque::len).sum::<usize>()
+                + self
+                    .cells
+                    .iter()
+                    .map(|c| c.ready.len() + c.credits.len())
+                    .sum::<usize>(),
+        );
+        self.checked_ticks += 1;
+        if t % self.cfg.sample_stride() == 0 {
+            for c in &self.cells {
+                c.full_check()?;
+            }
+            self.samples.push(x);
+        }
+        Ok(())
+    }
+    fn receive(&mut self, i: usize, rows: &[(Mark, u64)], t: u64) -> Result<()> {
+        if rows.is_empty() {
+            return Ok(());
+        }
+        self.cells[i].admit(
+            rows,
+            t,
+            self.cfg.step_ticks,
+            self.cfg.model,
+            self.backend,
+            &mut self.work,
+        )
+    }
+    fn step(&mut self, t: u64) -> Result<()> {
+        for c in &mut self.cells {
+            c.mature(t)?;
+        }
+        self.release(t);
+        let mut recv = vec![self.cfg.nominal_quota(); self.cells.len()];
+        // Each receiver has one total admission quota for this tick. Released credit
+        // travels backward; no immediate reuse of departure space.
+        for i in (0..self.cells.len()).rev() {
+            let q = self.cfg.sending_quota(i, t);
+            if let Some(j) = self.cells[i].next {
+                let offer = q.min(recv[j]);
+                let credit = self.cells[j].available;
+                let rows = self.cells[i].take(t, offer, credit)?;
+                let n = rows.iter().map(|x| x.1).sum::<u64>();
+                if n > offer {
+                    return Err("shared receiver quota exceeded".into());
+                }
+                recv[j] -= n;
+                self.receive(j, &rows, t)?;
+            } else {
+                for (m, n) in self.cells[i].take(t, q, u64::MAX)? {
+                    *self.completed.entry((t, m)).or_default() += n;
+                    self.completed_mass += n;
+                    self.completed_birth += m.birth as u128 * n as u128;
+                    self.completed_age += (t - m.birth) as u128 * n as u128;
+                }
+            }
+        }
+        for (r, i) in self.cfg.source_cells().into_iter().enumerate() {
+            let mut quota = recv[i];
+            let mut credit = self.cells[i].available;
+            let mut rows = Vec::new();
+            while quota > 0 {
+                let Some(&(m, n)) = self.pending[r].front() else {
+                    break;
+                };
+                let ell = m.footprint()?;
+                let k = n.min(quota).min(credit / ell);
+                if k == 0 {
+                    break;
+                }
+                if k == n {
+                    self.pending[r].pop_front();
+                } else {
+                    self.pending[r].front_mut().unwrap().1 -= k;
+                }
+                quota -= k;
+                credit -= ell * k;
+                self.pending_mass -= k;
+                self.pending_birth -= m.birth as u128 * k as u128;
+                rows.push((m, k));
+            }
+            self.receive(i, &rows, t)?;
+        }
+        self.check(t)
+    }
+    fn finish(mut self) -> Result<(Physical, Work)> {
+        let horizon = self.cfg.horizon();
+        for t in (0..horizon).step_by(self.cfg.step_ticks as usize) {
+            self.step(t)?;
+        }
+        for c in &self.cells {
+            c.full_check()?;
+        }
+        self.samples.push(self.sample(horizon));
+        let mut actual = BTreeMap::<Mark, u64>::new();
+        let mut remaining = Vec::new();
+        let mut inflight_credit = Vec::new();
+        for q in &self.pending {
+            for &(m, n) in q {
+                *actual.entry(m).or_default() += n;
+                remaining.push(Residual {
+                    cell: None,
+                    due: None,
+                    mark: m,
+                    mass: n,
+                });
+            }
+        }
+        for (i, c) in self.cells.iter().enumerate() {
+            for (&(due, m), &n) in &c.ready {
+                *actual.entry(m).or_default() += n;
+                remaining.push(Residual {
+                    cell: Some(i),
+                    due: Some(due),
+                    mark: m,
+                    mass: n,
+                });
+            }
+            for (&due, &n) in &c.credits {
+                inflight_credit.push((i, due, n));
+            }
+        }
+        let mut completions = Vec::new();
+        for ((tick, m), n) in self.completed {
+            *actual.entry(m).or_default() += n;
+            completions.push(Completion {
+                tick,
+                mark: m,
+                mass: n,
+            });
+        }
+        if actual != self.released {
+            return Err("per-mark final conservation".into());
+        }
+        Ok((
+            Physical {
+                config: self.cfg,
+                horizon_ticks: horizon,
+                samples: self.samples,
+                completions,
+                remaining,
+                inflight_credit,
+                released: self.released_mass,
+                completed: self.completed_mass,
+                completed_age_tick_quanta: self.completed_age,
+                released_birth_tick_quanta: self.released_birth,
+                completed_birth_tick_quanta: self.completed_birth,
+                peak_rows: self.peak_rows,
+                max_occupied: self.max_occupied,
+                checked_ticks: self.checked_ticks,
+            },
+            self.work,
+        ))
+    }
+}
+pub fn simulate(cfg: Config, backend: Backend) -> Result<(Physical, Work)> {
+    Run::new(cfg, backend)?.finish()
+}
+/// Completion-measure W1 in seconds, only for drained identical total source mass.
+pub fn arrival_w1(a: &Physical, b: &Physical) -> Option<f64> {
+    if a.released == 0
+        || a.released != b.released
+        || a.completed != a.released
+        || b.completed != b.released
+    {
+        return None;
+    }
+    let mut delta = BTreeMap::<u64, i128>::new();
+    for x in &a.completions {
+        *delta.entry(x.tick).or_default() += x.mass as i128;
+    }
+    for x in &b.completions {
+        *delta.entry(x.tick).or_default() -= x.mass as i128;
+    }
+    let (mut prev, mut c, mut area) = (0u64, 0i128, 0u128);
+    for (t, d) in delta {
+        area += (t - prev) as u128 * c.unsigned_abs();
+        c += d;
+        prev = t;
+    }
+    if c != 0 {
+        return None;
+    }
+    Some(area as f64 / (a.released as f64 * TICKS as f64))
+}
