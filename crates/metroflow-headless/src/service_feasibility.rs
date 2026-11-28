@@ -1236,3 +1236,112 @@ mod paired_tests {
         assert!(receipt(&raw, b"{}").is_err());
     }
 }
+
+/// Deterministic diagnostic report from the native certificate, not a new scenario.
+pub fn summarize(raw: &[u8]) -> Result<Value> {
+    let r: Value = serde_json::from_slice(raw).map_err(|e| e.to_string())?;
+    if r["schema"] != "metroflow_akm2_g06_v0"
+        || r["model_identity"] != "akm2-g06-static-service-certificate-v0"
+        || r["status"] != "VERIFIED_SCOPED"
+        || r["manifest_sha256"] != SOURCE_SHA
+        || r["quanta_per_person"] != Q
+    {
+        return Err("summary receipt identity mismatch".into());
+    }
+    let o: OriginalProof =
+        serde_json::from_value(r["original"].clone()).map_err(|e| e.to_string())?;
+    let a: Alternative =
+        serde_json::from_value(r["alternative"].clone()).map_err(|e| e.to_string())?;
+    let stages = [
+        ("demand", o.bus_person_demand_q),
+        (
+            "aggregate_seats",
+            o.run_capacity_q.min(o.bus_person_demand_q),
+        ),
+        ("od_only", o.od_only_ceiling_q),
+        ("profile_start_only", o.start_only_ceiling_q),
+        (
+            "declared_ready_all_later",
+            o.declared_ready_all_later_ceiling_q,
+        ),
+        (
+            "native_fixed_assignment",
+            o.original_fixed_capacity_ceiling_q,
+        ),
+        ("native_parent_aware", o.parent_aware_fixed_ceiling_q),
+    ];
+    let mut losses = Vec::new();
+    for w in stages.windows(2) {
+        let loss = w[0].1.checked_sub(w[1].1).ok_or("nested ceiling order")?;
+        losses.push(
+            json!({"from":w[0].0,"to":w[1].0,"loss_q":loss,"loss_person_trips":persons(loss)}),
+        );
+    }
+    let unmet = o.bus_person_demand_q - o.parent_aware_fixed_ceiling_q;
+    let recovered = sum(losses.iter().map(|x| x["loss_q"].as_u64().unwrap()))?;
+    if unmet != recovered {
+        return Err("telescoping loss mismatch".into());
+    }
+    let assigned_runs = o.per_run.iter().filter(|x| x.direct_assigned_q > 0).count();
+    let binding = o
+        .per_run
+        .iter()
+        .filter(|x| x.direct_assigned_q > x.capacity_q)
+        .count();
+    let mut prefix = Vec::new();
+    let mut running = 0u64;
+    for (i, g) in a.selected_groups.iter().enumerate() {
+        running = add(running, g.matched_pair_q)?;
+        if [1, 2, 4, 8, 12].contains(&(i + 1)) {
+            prefix.push(json!({"pair_budget":i+1,"optimal_activity_mass_q_under_restricted_contract":running,
+                "conditional_trip_mass_q":mul(2,running)?,"conditional_trip_persons":persons(mul(2,running)?)}));
+        }
+    }
+    let mut min_out_slack = u64::MAX;
+    let mut min_return_slack = u64::MAX;
+    let mut min_day_slack = u64::MAX;
+    let mut max_nominal_cost = 0f64;
+    let mut cohorts = 0;
+    for g in &a.selected_groups {
+        max_nominal_cost = max_nominal_cost
+            .max(g.outward.nominal_cost_s)
+            .max(g.home.nominal_cost_s);
+        for p in &g.allocations {
+            min_out_slack = min_out_slack.min(
+                g.outward
+                    .departure_s
+                    .checked_sub(p.out_ready_s)
+                    .ok_or("negative outward slack")?,
+            );
+            min_return_slack = min_return_slack.min(
+                g.home
+                    .departure_s
+                    .checked_sub(p.return_ready_s)
+                    .ok_or("negative return slack")?,
+            );
+            min_day_slack = min_day_slack.min(
+                DAY.checked_sub(p.return_complete_s)
+                    .ok_or("negative end-of-day slack")?,
+            );
+            cohorts += 1;
+        }
+    }
+    Ok(
+        json!({"schema":"metroflow_akm2_g06_summary_v0","source_sha256":format!("{:x}",Sha256::digest(raw)),
+        "scope":"telescoping nested static upper bounds, separate authored paired certificate; not measured traffic completion",
+        "quanta_per_person":Q,
+        "ceiling_stages":stages.iter().map(|(id,q)|json!({"id":id,"mass_q":q,"person_trips":persons(*q)})).collect::<Vec<_>>(),
+        "nonoverlapping_loss_decomposition":losses,"bus_uncompleted_lower_bound_person":persons(unmet),
+        "original_direct_supported_leg_count":o.original_direct_supported_legs,
+        "original_assigned_runs":assigned_runs,"original_capacity_binding_runs":binding,
+        "original_direct_seat_utilization_fraction":o.original_fixed_capacity_ceiling_q as f64/o.run_capacity_q as f64,
+        "original_parent_aware_seat_utilization_upper_fraction":o.parent_aware_fixed_ceiling_q as f64/o.run_capacity_q as f64,
+        "original_full_chain_ceiling_person":persons(o.full_bus_activity_chain_ceiling_q),
+        "alternative_pair_prefix_values":prefix,"alternative_assigned_cohort_count":cohorts,
+        "alternative_added_seat_utilization_fraction":a.conditional_bus_completed_trip_q as f64/a.added_seat_capacity_q as f64,
+        "alternative_unallocated_person_trips":persons(a.unallocated_bus_trip_q),
+        "alternative_min_outward_slack_s":min_out_slack,"alternative_min_return_slack_s":min_return_slack,
+        "alternative_min_end_of_day_slack_s":min_day_slack,"alternative_max_nominal_route_cost_s":max_nominal_cost,
+        "alternative_prefix_scope":"mathematical prefixes of the same one authored scenario, not additional executed service scenarios"}),
+    )
+}
