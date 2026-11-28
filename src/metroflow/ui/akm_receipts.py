@@ -175,3 +175,28 @@ def read_gcm_lab(path: str | Path, *, expected_sha256: str | None = None) -> AKM
     if not isinstance(data.get("scope"),str) or not data["scope"]:
         raise ValueError("missing GCM scope")
     return AKMDecisionView(data["schema"],data["status"],data["model_identity"],data["scope"],digest,data)
+
+
+def read_g04_pair_lab(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+    """Present the native finite experiment; do not recalculate physics or acceptance."""
+    raw = Path(path).read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest != expected_sha256:
+        raise ValueError("G04 receipt digest mismatch")
+    data = json.loads(raw, parse_constant=_reject_nonfinite)
+    if not isinstance(data, dict) or data.get("schema") != "metroflow_akm2_g04_v0":
+        raise ValueError("unsupported G04 schema")
+    if data.get("model_identity") != "akm2-g04-ordered-pair-v0":
+        raise ValueError("G04 model identity mismatch")
+    groups = [data.get("trajectories"), data.get("mode_cases")]
+    if not all(isinstance(g,list) and len(g)==n and all(isinstance(x,dict) and
+               x.get("status") in {"EXECUTED_FOR_RESEARCH","BLOCKED"} for x in g)
+               for g,n in zip(groups,[40,12])):
+        raise ValueError("invalid G04 experiment matrix")
+    reached = sum(x["status"]=="EXECUTED_FOR_RESEARCH" for g in groups for x in g)
+    expected = "EXECUTED_FOR_RESEARCH" if reached==52 else "PARTIAL_RESEARCH"
+    if data.get("status") != expected or data.get("reached_cases") != reached:
+        raise ValueError("inconsistent G04 experiment status")
+    if not isinstance(data.get("scope"),str) or not data["scope"]:
+        raise ValueError("missing G04 scope")
+    return AKMDecisionView(data["schema"],data["status"],data["model_identity"],data["scope"],digest,data)

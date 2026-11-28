@@ -1,0 +1,23 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________ test_native_g04_roundtrip ___________________________
+
+    def test_native_g04_roundtrip():
+        raw=PATH.read_bytes()
+>       view=read_g04_pair_lab(PATH,expected_sha256=hashlib.sha256(raw).hexdigest())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/v1/test_g04_frontend.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/cosmosapjw/urban_traffic_v03_bottleneck_theory_20261123/artifacts/akm2_g04_pair_dynamics_20261129/C08_lab.json')
+expected_sha256 = '524206ab1c917bbf3a80df61f68cc4ebb928967f8436da82c12f6d6cbc267bbe'
+
+    def read_g04_pair_lab(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+>       raise ValueError("G04 receipt unsupported")
+E       ValueError: G04 receipt unsupported
+
+src/metroflow/ui/akm_receipts.py:181: ValueError
+=========================== short test summary info ============================
+FAILED tests/v1/test_g04_frontend.py::test_native_g04_roundtrip - ValueError:...
+1 failed, 2 deselected in 0.23s
