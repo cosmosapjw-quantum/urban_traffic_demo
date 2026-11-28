@@ -1,0 +1,15 @@
+docs/akm2/RESEARCH_SSOT_KO.md: OK
+docs/v1/PLAN.json: OK
+docs/akm/RESEARCH_SSOT_KO.md: OK
+docs/akm2/G04_PAIR_DYNAMICS_20261129_KO.md: OK
+docs/akm2/G05_CERTIFIED_MARKED_TRANSPORT_20261129_KO.md: OK
+crates/metroflow-rust/src/v1_calendar.rs: OK
+crates/metroflow-rust/src/v1_engine.rs: OK
+crates/metroflow-rust/src/v1_journey.rs: OK
+crates/metroflow-rust/src/v1_akm_engine.rs: OK
+crates/metroflow-headless/src/gap_clock.rs: OK
+crates/metroflow-headless/src/pair_dynamics.rs: OK
+crates/metroflow-headless/src/marked_transport.rs: OK
+artifacts/akm_d09_city_pilot_20261128/S03_support.json: OK
+artifacts/akm_d09_final_cohort_20261128/S08_support.json: OK
+artifacts/akm2_g06_service_certificate_20261129/valley-original.manifest.json: OK

@@ -1,0 +1,26 @@
+{
+  "status": "SEMANTIC_IDENTITY",
+  "excluded": [
+    "wall_s"
+  ],
+  "calendar_legs": 918450,
+  "unsupported_legs": 610820,
+  "terminal": {
+    "optimistic_completion_ceiling": [
+      72115.96491075,
+      57601.02129515,
+      998.825
+    ],
+    "requested": [
+      120000.0,
+      58801.0,
+      1000.0
+    ],
+    "time_s": 86400.0,
+    "uncompleted_lower_bound": [
+      47884.03508925,
+      1199.97870485,
+      1.175000000000003
+    ]
+  }
+}
