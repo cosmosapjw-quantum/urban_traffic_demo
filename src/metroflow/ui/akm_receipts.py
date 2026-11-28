@@ -200,3 +200,27 @@ def read_g04_pair_lab(path: str | Path, *, expected_sha256: str | None = None) -
     if not isinstance(data.get("scope"),str) or not data["scope"]:
         raise ValueError("missing G04 scope")
     return AKMDecisionView(data["schema"],data["status"],data["model_identity"],data["scope"],digest,data)
+
+
+def read_g05_lab(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+    """Read the actual native marked-transport receipt; no physical fallback."""
+    raw=Path(path).read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest!=expected_sha256:
+        raise ValueError("G05 receipt digest mismatch")
+    data=json.loads(raw,parse_constant=_reject_nonfinite)
+    if not isinstance(data,dict) or data.get("schema")!="metroflow_akm2_g05_v0":
+        raise ValueError("unsupported G05 schema")
+    if data.get("model_identity")!="akm2-g05-marked-credit-v0":
+        raise ValueError("G05 identity mismatch")
+    cases=data.get("cases")
+    if not isinstance(cases,list) or len(cases)!=96 or not all(isinstance(x,dict) and
+        x.get("status") in {"EXECUTED_FOR_RESEARCH","BLOCKED"} for x in cases):
+        raise ValueError("invalid G05 matrix")
+    reached=sum(x["status"]=="EXECUTED_FOR_RESEARCH" for x in cases)
+    if data.get("case_pairs_reached")!=reached or data.get("status")!=(
+        "EXECUTED_FOR_RESEARCH" if reached==96 else "PARTIAL_RESEARCH"):
+        raise ValueError("G05 status mismatch")
+    if not isinstance(data.get("scope"),str) or not data["scope"]:
+        raise ValueError("missing G05 scope")
+    return AKMDecisionView(data["schema"],data["status"],data["model_identity"],data["scope"],digest,data)

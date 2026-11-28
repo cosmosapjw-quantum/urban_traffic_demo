@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/urban_traffic_v03_bottleneck_theory_20261123/artifacts/akm2_g05_certified_transport_20261129/C09_independent.py", line 132, in <module>
+    if t in sample_by:check(t)
+                      ^^^^^^^^
+  File "/home/cosmosapjw/urban_traffic_v03_bottleneck_theory_20261123/artifacts/akm2_g05_certified_transport_20261129/C09_independent.py", line 109, in check
+    assert actual==x['credits'], (t,actual,x['credits'])
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2240, [[0, 31875, 125], [0, 19275, 28725], [0, 13802, 11798]], [[0, 31880, 120], [0, 19272, 28728], [2, 13800, 11798]])
