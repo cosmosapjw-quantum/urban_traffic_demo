@@ -275,3 +275,32 @@ def read_g07_lab(path: str | Path, *, expected_sha256: str | None = None) -> AKM
     if not isinstance(data.get("scope"),str) or not data["scope"]:
         raise ValueError("missing G07 scope")
     return AKMDecisionView(data["schema"],data["status"],data["model_identity"],data["scope"],digest,data)
+
+
+def read_g08_selection(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+    """Present the native comparison proposal without product/production promotion."""
+    raw=Path(path).read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest!=expected_sha256:
+        raise ValueError("G08 summary digest mismatch")
+    data=json.loads(raw,parse_constant=_reject_nonfinite)
+    if not isinstance(data,dict) or data.get("schema")!="metroflow_akm2_g08_summary_v0":
+        raise ValueError("unsupported G08 summary")
+    if ("status" in data or data.get("original_v03")!="BLOCKED_UNCHANGED"
+        or data.get("case_count")!=168 or data.get("reference_parity_count")!=72
+        or not isinstance(data.get("cases"),list) or len(data["cases"])!=168):
+        raise ValueError("G08 summary scope mismatch")
+    candidate=data.get("proposed_candidate")
+    expected={"P1":"akm2-p1-conditional-marked-clock-eta8-v0","NONE":None}
+    if candidate not in expected or data.get("candidate_identity")!=expected[candidate]:
+        raise ValueError("G08 proposal identity mismatch")
+    checks=data.get("precommitted_discriminator")
+    if not isinstance(checks,dict):
+        raise ValueError("missing G08 discriminator")
+    flags=[checks.get(k) for k in ("positive_clock","active_response","d13_mark_check","effects_exceed_adjacent_difference")]
+    if not all(isinstance(x,bool) for x in flags) or (candidate=="P1")!=all(flags):
+        raise ValueError("inconsistent native G08 proposal")
+    if not isinstance(data.get("scope"),str) or not data["scope"]:
+        raise ValueError("missing G08 scope")
+    status="PROPOSED_RESEARCH_CANDIDATE" if candidate=="P1" else "NO_CANDIDATE"
+    return AKMDecisionView(data["schema"],status,"akm2-g08-matched-conditional-marked-clock-v0",data["scope"],digest,data)
