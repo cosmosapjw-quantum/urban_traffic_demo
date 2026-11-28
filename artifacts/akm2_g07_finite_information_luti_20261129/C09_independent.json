@@ -1,0 +1,18 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "score_checks": 88,
+  "sample_checks": 1320,
+  "passage_checks": 25969,
+  "delivered_key_checks": 27194,
+  "snapshot_checks": 4159,
+  "source_decision_checks": 3960,
+  "completed_report_checks": 6029,
+  "owner_checks": 6844,
+  "windows": 44,
+  "closure_report_checks": 74,
+  "reroute_checks": 462,
+  "paired_owner_checks": 21600,
+  "paired_comparisons": 72,
+  "slow_transition_checks": 8,
+  "scope": "independent receipt arithmetic, completed passage reports, spatial latest-selection, source logit/rank, actual reroute prefix and matched ledgers; closure affected count and full road trajectories not independently regenerated"
+}

@@ -247,3 +247,31 @@ def read_g06_service(path: str | Path, *, expected_sha256: str | None = None) ->
         or not isinstance(data.get("scope"),str) or not data["scope"]):
         raise ValueError("invalid G06 certificate structure")
     return AKMDecisionView(data["schema"],data["status"],data["model_identity"],data["scope"],digest,data)
+
+
+def read_g07_lab(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+    """Present G07 native experiment receipts, including a partial execution."""
+    raw=Path(path).read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest!=expected_sha256:
+        raise ValueError("G07 receipt digest mismatch")
+    data=json.loads(raw,parse_constant=_reject_nonfinite)
+    if not isinstance(data,dict) or data.get("schema")!="metroflow_akm2_g07_v0":
+        raise ValueError("unsupported G07 schema")
+    if (data.get("model_identity")!="akm2-g07-finite-information-luti-v0"
+        or data.get("original_transport_ticks")!=0
+        or data.get("original_v03")!="BLOCKED_UNCHANGED"):
+        raise ValueError("G07 identity or research scope mismatch")
+    groups=[data.get("fast"),data.get("slow")]
+    if not all(isinstance(g,list) and len(g)==n and all(isinstance(x,dict)
+        and x.get("status") in {"EXECUTED_FOR_RESEARCH","PARTIAL_RESEARCH","BLOCKED"} for x in g)
+        for g,n in zip(groups,[32,4])):
+        raise ValueError("invalid G07 experiment matrix")
+    reached=[sum(x["status"]=="EXECUTED_FOR_RESEARCH" for x in g) for g in groups]
+    expected="EXECUTED_FOR_RESEARCH" if reached==[32,4] else "PARTIAL_RESEARCH"
+    if (data.get("status")!=expected or
+        reached!=[data.get("fast_cases_reached"),data.get("slow_cases_reached")]):
+        raise ValueError("inconsistent G07 status")
+    if not isinstance(data.get("scope"),str) or not data["scope"]:
+        raise ValueError("missing G07 scope")
+    return AKMDecisionView(data["schema"],data["status"],data["model_identity"],data["scope"],digest,data)
