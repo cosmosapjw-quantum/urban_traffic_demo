@@ -236,3 +236,150 @@ mod route_tests {
         assert!(pair(&a, &b).is_err());
     }
 }
+
+fn luti_arm(v: &Value, b: bool, e: bool) -> Result<Value, String> {
+    if v["schema"] != "akm_d08_luti_v1"
+        || v["status"] != "EXECUTED_FOR_REVIEW"
+        || v["config"]["bypass"] != b
+        || v["config"]["endogenous"] != e
+        || v["config"]["seed"] != 7
+        || num(v, "/time_s")? != 9000.
+        || v["slow_updates"] != 2
+    {
+        return Err("D08 scope mismatch".into());
+    }
+    let epochs = rows(v, "/epochs")?;
+    if epochs.len() != 3 || v["completed_epochs"] != 3 {
+        return Err("D08 epoch count".into());
+    }
+    let (mut n, mut stock) = (0., 0.);
+    let mut observations = Vec::new();
+    for (k, r) in epochs.iter().enumerate() {
+        let start = 3600. * k as f64;
+        let stamp = num(r, "/access/stamp_s")?;
+        if r["index"] != k
+            || num(r, "/start_s")? != start
+            || stamp != start + 1800.
+            || r["access"]["city_identity"] != r["city_identity"]
+        {
+            return Err("D08 access identity/clock".into());
+        }
+        let requested = num(r, "/activity/residents_requested")?;
+        let placed = num(r, "/activity/residents_placed")?;
+        let pending = num(r, "/activity/residents_pending")?;
+        let trips = num(r, "/activity/work_trips")?;
+        let inactive = num(r, "/activity/inactive_placed")?;
+        if requested != 150. + 25. * k as f64
+            || requested != placed + pending
+            || placed != trips + inactive
+            || placed > num(r, "/activity/housing")?
+            || trips > num(r, "/activity/jobs")?
+            || num(r, "/traffic/completed")? != trips
+            || num(r, "/traffic/pending")? != 0.
+            || num(r, "/traffic/road")? != 0.
+        {
+            return Err("D08 physical/stock ledger".into());
+        }
+        let births = rows(r, "/activity/births")?;
+        let done = rows(r, "/traffic/done")?;
+        if births.len() != trips as usize || done.len() != births.len() || trips <= 0. {
+            return Err("D08 age arrays".into());
+        }
+        let mut s = 0.;
+        for (x, y) in births.iter().zip(done) {
+            let birth = x.as_f64().ok_or("birth type")?;
+            let exit = y.as_f64().ok_or("done type")?;
+            if !birth.is_finite() || !exit.is_finite() || birth < 0. || exit < birth || exit > 1800.
+            {
+                return Err("D08 age chronology".into());
+            }
+            s += exit - birth;
+        }
+        if !close(s, num(r, "/traffic/stock_veh_s")?)
+            || !close(s / trips, num(r, "/traffic/mean_s")?)
+        {
+            return Err("D08 age stock mismatch".into());
+        }
+        if k < 2 {
+            let g = &r["growth_after"];
+            if num(g, "/consumed_access_stamp_s")? != stamp
+                || num(g, "/epoch_s")? != start + 3600.
+                || stamp >= num(g, "/epoch_s")?
+                || !close(
+                    num(g, "/allocations/0")?,
+                    num(&epochs[k + 1], "/activity/residents_placed")?,
+                )
+                || !close(
+                    num(g, "/pending_increment")?,
+                    num(&epochs[k + 1], "/activity/residents_pending")?,
+                )
+            {
+                return Err("D08 lag or growth transition mismatch".into());
+            }
+        } else if !r["growth_after"].is_null() {
+            return Err("D08 unexpected final growth".into());
+        }
+        n += trips;
+        stock += s;
+        observations.push(
+            json!({"epoch":k,"access_stamp_s":stamp,"requested":requested,"placed":placed,
+            "pending":pending,"trips":trips,"inactive":inactive,"stock_veh_s":s}),
+        );
+    }
+    Ok(json!({"trips":n,"stock_veh_s":stock,"weighted_mean_s":stock/n,"epochs":observations}))
+}
+fn luti(root: &Path) -> Result<Value, String> {
+    let mut arms = Vec::new();
+    for b in [false, true] {
+        for e in [false, true] {
+            let path = format!(
+                "artifacts/akm_d08_rust_luti_20261128/S05_b{}_e{}.json",
+                b as u8, e as u8
+            );
+            arms.push(luti_arm(&pinned(root, &path)?, b, e)?);
+        }
+    }
+    let n = arms
+        .iter()
+        .map(|v| num(v, "/trips"))
+        .collect::<Result<Vec<_>, _>>()?;
+    let s = arms
+        .iter()
+        .map(|v| num(v, "/stock_veh_s"))
+        .collect::<Result<Vec<_>, _>>()?;
+    let m0 = s[2] / n[2];
+    let m1 = s[3] / n[3];
+    let extensive = (n[3] - n[2]) * m0;
+    let intensive = n[3] * (m1 - m0);
+    if !close(extensive + intensive, s[3] - s[2]) {
+        return Err("D08 decomposition identity".into());
+    }
+    Ok(
+        json!({"scope":"drained one-origin synthetic D08; changed departure profiles; not causal elasticities",
+        "arm_order":["00","01","10","11"],"arms":arms,
+        "interaction_trips":n[3]-n[2]-n[1]+n[0],"interaction_veh_s":s[3]-s[2]-s[1]+s[0],
+        "bypass_endogenous_vs_frozen":{"delta_trips":n[3]-n[2],"delta_stock_veh_s":s[3]-s[2],
+        "extensive_veh_s":extensive,"intensive_veh_s":intensive}}),
+    )
+}
+#[cfg(test)]
+mod luti_tests {
+    use super::*;
+    #[test]
+    fn actual_factorial_and_lag() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let r = luti(&root).unwrap();
+        assert_eq!(r["interaction_trips"], 75.0);
+        assert_eq!(r["interaction_veh_s"], -2018.0);
+        assert_eq!(r["bypass_endogenous_vs_frozen"]["extensive_veh_s"], 5180.0);
+        assert!(close(
+            r["bypass_endogenous_vs_frozen"]["intensive_veh_s"]
+                .as_f64()
+                .unwrap(),
+            -7198.
+        ));
+        let mut bad = pinned(&root, "artifacts/akm_d08_rust_luti_20261128/S05_b1_e1.json").unwrap();
+        bad["epochs"][0]["growth_after"]["consumed_access_stamp_s"] = json!(3600.);
+        assert!(luti_arm(&bad, true, true).is_err());
+    }
+}
