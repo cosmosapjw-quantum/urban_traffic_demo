@@ -211,12 +211,18 @@ At most 20 attempts in current finite epoch. Terminated nodes stay terminal. Sco
         "G04",
         "G05"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED_SCOPED",
       "lane": "decision",
-      "attempts_used": 0,
+      "attempts_used": 1,
       "max_attempts": 2,
       "deliverable": "P1/P2/P3 scoped Pareto/claim matrix, choose one or none",
-      "claim_gate": "physical observables, known counterexamples, accuracy/complexity, no runtime-only selection"
+      "claim_gate": "physical observables, known counterexamples, accuracy/complexity, no runtime-only selection",
+      "evidence": "artifacts/akm2_g08_marked_clock_selection_20261129/C10_DECISION.json",
+      "selected_candidate": "P1",
+      "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+      "last_attempt_result": "P1_CONDITIONAL_MARKED_CLOCK_SELECTED_FOR_SCOPED_INTEGRATION",
+      "scope": "same G05 boundaries, 168 matched cases, 72 reference parity, 167 drained; conditional gap shape and preferred-speed marks, not full pair/leader closure or release",
+      "next_action": "G09 use explicit selected identity; actual route/service owner and two lagged epochs; preserve original unmet ledger, separate authored scenario; no candidate or release switch."
     },
     {
       "id": "G09",
@@ -295,3 +301,6 @@ G06 VERIFIED_SCOPED, attempts1/2. [G06 report](G06_SERVICE_CERTIFICATE_20261129_
 
 ## 12. 2026-11-29 G07: 유한 정보, realized accessibility 및 lagged growth
 G07 VERIFIED_SCOPED, attempts1/2. [G07 report](G07_FINITE_INFORMATION_LUTI_20261129_KO.md). Finite causal spatial radius/latency/age using D07 Information and actual ready boundary positions, independent bypass/incident/reroute arms, existing D07 physical kernel and D08 Growth. Realized A_H=sum_completed exp(-age/120)/N, explicit unavailable/unfinished and censor upper, Jensen bounds/reversal, same-owner restricted exposure harm/gain, strict prior stamp. R07 1944/14400/4096/512 finite checks. 32 fast arms150 supported/30 unavailable each and12 slow windows, all drain supported by1800; 72 paired comparisons. Bypass16/16 net gains, incident16/16 harms, reroute4 gain4 harm8 tie; wide incident no bypass reroute +772 veh*s vs bypass -183. Narrow source coverage0 while boundary receives; wider/faster information no universal improvement. Four slow arms identical stock180->205->230, cumulative615 requests/511 completed supported/104 unavailable per arm; both metrics below100s at both updates, no retuning. Eight fast threshold disagreements, no additional slow trajectories. Independent27194 delivered key checks,25969 passages,462 reroutes,21600 paired owner-cutoff differences,8 growth transitions. Legacy D07/D08 representative replay checkpoint SHA equal; D07 source wrapper changed, all other pinned predecessors byte-identical. Native334 passed2 ignored, headless61, frontend23. Native matrix/summary byte replay. Original V03 unchanged, no actual city/service integration; G08 eligible next, no selected candidate. AD/ALM and limitations in report.
+
+## 13. 2026-11-29 G08: 조건부 marked clock 후보 선택
+G08 VERIFIED_SCOPED, attempts1/2. [G08 report](G08_MARKED_CLOCK_SELECTION_20261129_KO.md). Selected P1 / akm2-p1-conditional-marked-clock-eta8-v0 for G09 research only, not full P1 gap/leader closure. P1 v*u_e, P2 10*u_e on same G05 delayed credit boundaries, P3 original fixed speed; GCM frozen mobility and two-gap shape eta, footprint phi not empirical pair gap. Invariant p,u in[1/3,1]; positive integer clock1e9 units/s, vacuum discrete equivalence and exact mark/storage ledgers. R07 528/3348/3288 exact cases. 168 matched Rust runs,167 drained; P1Eta8 Merge k4 dt.5 0.875veh resident at900s retained; no full mean or W1 for incomplete arms. 72 prior G05 parity checks,604800 ticks,3477600 clock updates. Fine k1 dt.0625 P1Eta8 mean285.550390625s vs P2Eta8 248.21494921875 vs P3 191.4486764323; adjacent marked W1 .4840651042 vs physical effects46.1740924479/96.4360097656s. Active D13 fast birth moments0/4veh*s, same marginals. P1 selected by predeclared physical discriminator, not runtime; G04 leader dynamics, intercell velocity continuity, spatial limit, actual owner/multimodal integration unresolved. Independent738273 completion records,4956 sampled ledgers,24696 clock samples,328 distances+6 refusals,1 coarse active merge4310 exact completion records. Rust69/Python25 tests. V1/AKM1 unchanged, original V03 no new tick. G09 READY by dependencies, explicit selected identity and obligations in C10_DECISION.json; no automatic integration.

@@ -1,0 +1,1 @@
+{"status": "VALID_SCIENCE_PLAN_NOT_RELEASE", "nodes": 12, "scoped_or_accepted": 9, "terminal": 9, "attempts_used": 9, "attempts_limit": 20, "ready": ["G09"], "next": ["G09"]}

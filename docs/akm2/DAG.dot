@@ -17,7 +17,7 @@ digraph AKM2 {
   G00 -> G06;
   G07 [label="G07 경로와 지연 LUTI 과학 연구 [VERIFIED_SCOPED]"];
   G03 -> G07;
-  G08 [label="G08 제한된 후보 통합 선택 [PLANNED]"];
+  G08 [label="G08 제한된 후보 통합 선택 [VERIFIED_SCOPED]"];
   G02 -> G08;
   G04 -> G08 [style=dashed,label="terminal"];
   G05 -> G08 [style=dashed,label="terminal"];

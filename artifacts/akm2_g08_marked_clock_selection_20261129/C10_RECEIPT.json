@@ -1,0 +1,102 @@
+{
+  "status": "G08_VERIFIED_SCOPED_NOT_RELEASE",
+  "baseline": "ed59baf16197a7b3e0679f283d155c361eb605fb",
+  "branch": "research/akm2-g08-marked-clock-selection-20261129",
+  "stage_commits_before_C10": [
+    "0f0950497c297372c36b98f363c6564e37527678 R01 Lock candidate space and original authority",
+    "38d3f5fe8c102236778afa5bf035236a068c788c R02 Ground actual scientific evidence and literature",
+    "64f57ab24013468fd2ba7557af67bab44846e0ea R03 Define common comparison and candidate semantics",
+    "c1b85482aa5e73ebddaf2772746a38437b57230d R04 Prove positive clock and characteristic formula",
+    "f4a1f658850b05101831b85236ab0774d317d2dd R05 Prove marked information and conditional equivalence",
+    "0db1ab31836d5ebb1221e09c6a535702ac6339a5 R06 Prove supply and mark conservation, distinguish model switching",
+    "c53f704bfcaa86fc268e46a4e17d681ee3d04f98 R07 Finite independent math checks",
+    "ff6abd8879a5a1223dd7d48cd1444129f5bcfaf6 R08 Precommit non-runtime candidate rule",
+    "aecbefd55b76eaaf5317e3c3e8a070690f14a5c5 R09 Freeze runnable comparison",
+    "dd422da39e8c72615bb4e438c217b6571767d144 R10 Seal theory and decision boundary",
+    "80de081edb262a9da532f963cfeb84d9e905d932 C01 Bind completed G08 theory and existing headless baseline",
+    "c146b845637737cd2e6829baf34107f62cb64c63 C02 Implement monotone fixed-point clock and exact threshold after RED",
+    "182c1e8300919cc09cb2b177d3acacedc686c032 C03 Attach positive clock threshold measure to existing exact credit owner",
+    "40d4718dd266c00419e9fa1b0da3646a413278f7 C04 Reuse G05 physical transitions with causal dynamic readiness and residuals",
+    "cf2189e54575fe91724e23ee11cc562a8b5361f0 C05 Implement native matched candidate matrix with archived reference binding",
+    "d241930aa9659a255b24acc841dbfa132e6dcb06 C06 Verify vacuum arrival law, active clock bounds and source rejection",
+    "13a41a05df45878eb6613342fb49d854e42feaf3 C07 Execute 168 matched scientific cases including all reference controls",
+    "71f2a1cb2c5de3996dd2f62ac7a73e1c747f73e2 C08 Evaluate physical differences against adjacent time refinement and frozen selection rule",
+    "08f36a4aca106427ba29b9f13698840e80961ec9 C09 Independently verify marks clocks and merge replay; native proposal presentation"
+  ],
+  "stage_C10": "this commit",
+  "theory": 10,
+  "coding": 10,
+  "dag": {
+    "status": "VALID_SCIENCE_PLAN_NOT_RELEASE",
+    "nodes": 12,
+    "scoped_or_accepted": 9,
+    "terminal": 9,
+    "attempts_used": 9,
+    "attempts_limit": 20,
+    "ready": [
+      "G09"
+    ],
+    "next": [
+      "G09"
+    ]
+  },
+  "decision": {
+    "schema": "metroflow_akm2_g08_decision_v0",
+    "status": "SELECTED_FOR_SCOPED_INTEGRATION_NOT_RELEASE",
+    "selected_candidate": "P1",
+    "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+    "source_sha256": "cee9bdc139413898f5e93e29faccdf57a466f0fee0102bb66aefa35e0576bbb2",
+    "summary_sha256": "16d85f4bd8bf4bf1b15ca5535ca545665cc7c497f8bfd0c07e531ea68f9009a4",
+    "independent_sha256": "9fa57d95dbb1da7bc9669b11a15aa96b537fca31b793c4f629195777c66232ad",
+    "source_base": "ed59baf16197a7b3e0679f283d155c361eb605fb",
+    "scope": "conditional preferred-speed marked clock, eta=.8, G05 delayed footprint-credit boundary; same identity for G09 research",
+    "remaining_obligations": [
+      "no dynamic leader/pair closure",
+      "no intercell velocity continuity or strict entry FIFO",
+      "no common spatial continuum limit",
+      "no actual multimodal service/owner integration",
+      "coarse k4 dt.5 incomplete retained"
+    ],
+    "alternatives": {
+      "P2": "mean active comparator; speed mark not used for readiness",
+      "P3": "fixed velocity reference; active response absent"
+    },
+    "original_v03": "BLOCKED_UNCHANGED",
+    "next_node": "G09",
+    "release_accepted": false
+  },
+  "independent": {
+    "status": "VERIFIED_SCOPED",
+    "ticks": 604800,
+    "completion_records": 738273,
+    "sample_ledgers": 4956,
+    "old_reference_parity": 72,
+    "clock_updates": 3477600,
+    "clock_sample_checks": 24696,
+    "distance_checks": 328,
+    "censored_distance_refusals": 6,
+    "undrained": [
+      {
+        "arm": "P1Eta8",
+        "config": {
+          "geometry": "Merge",
+          "model": "Exact",
+          "segments": 4,
+          "step_ticks": 8
+        },
+        "released": 96000,
+        "completed": 95720,
+        "remaining": 280
+      }
+    ],
+    "max_sample_increment_difference_units": 0,
+    "independent_active_merge_replays": 1,
+    "independent_active_merge_completion_records": 4310,
+    "scope": "all archived exact marks, sampled clocks and quantile distances, one independent active coarse merge replay; not all trajectories independently generated"
+  },
+  "original_v03": "BLOCKED_UNCHANGED",
+  "native_subagent": "NOT_RUN_NO_TOOL",
+  "backup_destination": "/home/cosmosapjw/research_backups/metroflow_akm2_g08_marked_clock_selection_20261129",
+  "backup_verification": "separate local receipt",
+  "next_action": "G09 selected scoped P1, no automatic execution"
+}
