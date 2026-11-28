@@ -224,3 +224,26 @@ def read_g05_lab(path: str | Path, *, expected_sha256: str | None = None) -> AKM
     if not isinstance(data.get("scope"),str) or not data["scope"]:
         raise ValueError("missing G05 scope")
     return AKMDecisionView(data["schema"],data["status"],data["model_identity"],data["scope"],digest,data)
+
+
+def read_g06_service(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+    """Display the actual native static certificate, not transport or assignment."""
+    raw=Path(path).read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest!=expected_sha256:
+        raise ValueError("G06 receipt digest mismatch")
+    data=json.loads(raw,parse_constant=_reject_nonfinite)
+    if not isinstance(data,dict) or data.get("schema")!="metroflow_akm2_g06_v0":
+        raise ValueError("unsupported G06 schema")
+    if (data.get("model_identity")!="akm2-g06-static-service-certificate-v0"
+        or data.get("status")!="VERIFIED_SCOPED"
+        or data.get("manifest_sha256")!="2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3"
+        or data.get("original_transport_ticks")!=0
+        or data.get("original_v03")!="BLOCKED_UNCHANGED"):
+        raise ValueError("G06 source or scientific status mismatch")
+    if (not isinstance(data.get("original"),dict)
+        or not isinstance(data.get("alternative"),dict)
+        or data["alternative"].get("scenario_identity")!="akm2-g06-paired-service-24-v0"
+        or not isinstance(data.get("scope"),str) or not data["scope"]):
+        raise ValueError("invalid G06 certificate structure")
+    return AKMDecisionView(data["schema"],data["status"],data["model_identity"],data["scope"],digest,data)

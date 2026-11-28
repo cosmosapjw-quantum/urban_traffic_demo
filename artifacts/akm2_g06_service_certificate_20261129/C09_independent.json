@@ -1,0 +1,19 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "reconstructed_bus_cohorts": 153036,
+  "calendar_legs": 918450,
+  "positive_interzonal_od_groups": 50794,
+  "exact_cut_certificates": 16,
+  "fixed_run_checks": 24,
+  "original_path_checks": 24,
+  "added_path_checks": 24,
+  "paired_cohort_checks": 36,
+  "exact_bus_parent_ceiling": "449403/800000",
+  "exact_alternative_pair_mass": "309966/3125",
+  "min_slacks_s": [
+    3141,
+    6750,
+    6741
+  ],
+  "scope": "independent exact decimal factor reconstruction, suffix min cut, parent and timetable witnesses; native census for car/freight; no physical road evolution"
+}
