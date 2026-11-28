@@ -43,7 +43,7 @@ digraph AKM {
   D10 -> D11 [style=dashed,label="terminal"];
   D12 [label="D12 기존 V03와 승인된 candidate의 수용 [STOPPED]"];
   D11 -> D12;
-  D13 [label="D13 연구 종료 및 통합 심사 [READY]"];
+  D13 [label="D13 연구 종료 및 통합 심사 [VERIFIED_SCOPED]"];
   D11 -> D13;
   D12 -> D13 [style=dashed,label="terminal"];
 }

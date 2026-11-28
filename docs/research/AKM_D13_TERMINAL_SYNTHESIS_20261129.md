@@ -1,0 +1,29 @@
+# AKM D13: Terminal scientific synthesis, 2026-11-29
+
+Baseline 5a4dcde9652620c38dca2a244d3f91239ed756b4. AKM SSOT v1.0.0 is the research authority, original V1 PLAN v1.1.55 the unchanged release authority. D13 is one finite synthesis attempt: no new city trajectory, candidate, holdout, release acceptance, or retry of stopped D09. Original 0492364 PRD/spec/traffic/routing and 6524500 constitution identities are in S01_history. Their objective is a 100k-city active mesoscopic model with delayed transport-accessibility-development coupling, not packet proliferation or clock progress as an end in itself.
+
+## Scientific disposition
+| Question | Established within declared scope | Unresolved |
+|---|---|---|
+| Q1 | Frozen local PDMP moment cone, mean .4, variance .12; archived 200s sample mean .399183 and variance .119801; periodic response relative error 1.39393e-6 | Empirical calibration, density-dependent nonlinear network wave stability |
+| Q2 | Positive local maps, finite supply, original support/refinement negatives; new marked-transport identifiability witness | A joint space/time refinement, B receiving diagnostic, D free-flow consistency; ordered/joint transport closure |
+| Q3 | Nine native D07 receipts, six matched owner comparisons; non-Pareto average improvement | Original-city routing coupling and general welfare |
+| Q4 | Four D08 arms, twelve drained windows; strict lag and activity ledger, deterministic factorial contrast | Full-city feedback, realistic demand behavior and empirical causal inference |
+| Q5 | Original native calendar/owner adapter and actual scoped checkpoint recovery | Original service support, all-demand 24h, replay and holdout |
+
+D13 adds a precise counterexample: with equal masses M/2 at speeds l<h and birth timestamps a<d, swap the timestamps between speeds. Both states share six conditional moments and B, but for velocity-selective transfer c*u the outgoing birth moment difference is c M (h-l)(d-a)/2. Any deterministic predictor of that observable using only the retained state has worst-case error >= half the gap. Rust existing react and split_velocity_selected exercised across 400 dyadic pairs, max gap4 and minimax error2 veh*s at M=1. Exact rational oracle agrees. Local frozen reaction closure is not sufficient for marked transport. The witness is a per-transfer information obstruction, not a universal no-go, proof of global nonvanishing discretization error, or license to add a candidate. Literature comparison: Borsche & Klar (2024) DOI10.1137/23M1583065, nonlocal hierarchy and invariant domains under their specific assumptions; Jin (2015) DOI10.1016/j.trb.2014.12.006, cumulative-flow LTM with triangular FD and junctions. Neither theorem transfers automatically to AKM. Contextual LUTI sources and exact derivation in S02_theory.md.
+
+D07: gap2 reroute vs bypass 300 owners, 153 better,128 worse,19 same, gain14740/harm3891 veh*s, net -10849 veh*s, max individual harm62s. Gap4: 14 better/33 worse/103 same, net -84 veh*s; gap8 reroute vs bypass 19 better/0 worse/56 same, net -1065 veh*s. Gap8 bypass vs baseline harms2 with max107s despite negative mean change. Exact pairing is by owner ID and birth; no empirical welfare conclusion.
+
+D08: 00 and 01 each 450 trips,34761 veh*s; 10:450,31080; 11:525,29062. Interaction +75 trips,-2018 veh*s. Against fixed activity with bypass, extensive term +5180 and intensive term -7198 veh*s, algebraic decomposition only; birth profiles and routing differ, not isolated causal effect of new trips. Access stamps1800/5400/9000s, growth3600/7200s. Independent owner differences1050 and LUTI trip ages1875 (not distinct people or new runs). Source array and ledger verification in Rust plus Fraction oracle.
+
+## Terminal decision
+A, B and D stay nonaccepted; C reference remains. D11 selected none; D12 STOPPED with zero acceptance attempts; D10 BLOCKED_TERMINAL and unrun. D09 last actual time26310s was session-sliced, not a resource-limit proof; earlier support bound47884.03508925 unserved person trips/day applies to original fixed registry. V1 remains 19/21 scoped implemented,5/21 accepted,V03 BLOCKED, original full-day0/9 and refinement0/3 historical. Default exact Rust simulation is unchanged. Research closure is not product completion.
+
+D13 VERIFIED_SCOPED means terminal synthesis complete. All 14 AKM nodes terminal, no automatic next node. New hypotheses require a new explicitly approved research scope/version; do not silently reopen D05 or D09, change caps or demand, launch D12, merge main or run full CI.
+
+If a later research epoch is approved, candidate construction should start from (i) independently validated reachable mode/service support with fixed demands, (ii) transport state retaining an observable-sufficient joint mark/velocity or ordered measure, (iii) matched free-flow arrival and congested receiving tests before city execution, (iv) explicit finite complexity and original release limits. These are design recommendations, not a selected or implemented model. Preserve positive local operators, native legal graph/owners, lagged accessibility and old checkpoint wires. AD1 original mechanism, AD2 distinct scopes/physical ledgers; ALM1 no new exact ticks, ALM2 no reopened stopped node. No time-fraction measurement.
+
+## Reproducibility
+cargo run --offline -q -p metroflow-headless --bin metroflow-akm-d13 -- .
+The Rust binary reads pinned archives and emits terminal evidence; Python frontend reads only, no compute fallback; Python Fraction oracle independently recomputes finite diagnostics. Headless31 tests and Python12 scoped tests passed; S03 scalar witness and S07 frontend RED/GREEN, other new archive checks tests-after. No independent subagent, full CI, city trajectory regeneration or release merge. See S06_synthesis.json, S08_independent.json, S08_review.md, S01_inputs.sha256.

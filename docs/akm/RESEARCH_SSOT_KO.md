@@ -175,6 +175,10 @@ Original fresh Valley25430 matched comparison: old953296 -> new371733 support (i
 
 D11 VERIFIED_SCOPED, attempts1/2. A/B/D finite archived comparison executed in Rust (no new simulation). A 22/24 reached, two moment-cone stops, selective finest adjacent gap43.2832%; B matched AM mean gap0.003218% but receiving abs gap0.028614 >0.02; D original service deficit and 7s free-flow counterexample retained, 61.0055% support reduction not physical parity. No common-domain total Pareto ranking; UNKNOWN not PASS; no compensation by runtime. Rust-native decision reproduced byte-identically; independent Fraction oracle on raw data; read-only Python frontend. D11 selected **NO_CANDIDATE**; scoped local/causal/LUTI results remain. D12 STOPPED zero attempts, no approved candidate and no acceptance campaign. D13 READY for terminal synthesis, not auto-executed here. D09/D10 unchanged. Original V1 PLAN byte-identical; default Rust exact unchanged, no full CI/main merge, no universal no-go. AD1/AD2 archived scope preserved; ALM1 zero new exact ticks/cap changes; ALM2 no reopening stopped node. Evidence: [D11 report](../research/AKM_D11_CANDIDATE_DECISION_20261128.md), `artifacts/akm_d11_decision_20261128/S06_decision.json`, S08 independent audit. CAUTION_RESEARCH_ONLY.
 
+## 6.9. 2026-11-29 D13: 최종 과학 종합 및 종료
+
+D13 VERIFIED_SCOPED, attempts1/2. Existing Rust kinetic react and split_velocity_selected executed on400 equal-mass two-atom pairs: same six moments and total birth B, but velocity-selective outgoing birth differs by c M (h-l)(d-a)/2; deterministic retained-state predictor has half-gap worst-case lower bound. Max gap4/minimax2 veh*s for M=1 within tested grid. This per-transfer witness does not prove general transport impossibility or global dt error. Nine D07 raw receipts recomputed,1050 paired owner differences; gap2 reroute improves153/harms128, gain14740/harm3891 veh*s. Four D08 arms and12 windows with1875 trip ages independently checked, interaction+75 trips/-2018 veh*s, extensive+5180/intensive-7198 veh*s; algebraic, not causal elasticity. Local Q1 stationary/response evidence and D09/D11 negatives retained. Rust backend and Python frontend only; independent Fraction oracle; headless31 and Python12 scoped tests. Original PLAN byte-identical, 19/21 scoped,5/21 accepted, V03 BLOCKED, original24h0/9 and refinement0/3 historical. No new city simulation, holdout, full CI, main merge or approved candidate. AD1/AD2 scientific observable and scope identities preserved; ALM1 zero new exact ticks; ALM2 no reopen. Native subagent unavailable. **AKM v1.0.0 research DAG terminal, no automatic next node**. New epoch/contract requires explicit decision, without overwriting negatives. Evidence [D13 report](../research/AKM_D13_TERMINAL_SYNTHESIS_20261129.md), `artifacts/akm_d13_synthesis_20261129/S06_synthesis.json`, S08 oracle. CAUTION_RESEARCH_ONLY.
+
 ## 7. 유한 DAG: 정의와 종료
 
 D00–D03은 이번 재정초의 실측 범위에 대해 VERIFIED_SCOPED. D04–D10은 유한 science/implementation 실험. D11은 성공뿐 아니라 실패가 담긴 terminal evidence로 decision. 후보가 없다는 근거 있는 decision 자체는 D11 VERIFIED_SCOPED로 기록하며, D12는 STOPPED reason으로 종료해 D13을 활성화한다. D12는 candidate가 선택되고 사용자 승인으로 release candidate contract가 명시된 경우에만 기존 V03 전체 수용시험; 기존 3×3/3 matched refinement와 외부 limits 변경 없음. D13은 결과·통합심사 및 사용자 결정 기록으로 닫는다. 선택되지 않거나 실패한 dependency 때문에 실행할 수 없는 노드는 정확한 terminal reason과 evidence로 STOPPED/BLOCKED_TERMINAL (환경이 재개되면 새 승인된 계획) 처리. 종료까지 진행하기 위한 terminal dependency는 성공 dependency와 다르다. D11이 실행된 뒤 후보를 재생성하거나 D05로 역행하는 edge가 없다. 모든 노드는 최대 시도 횟수(실행된 차별 가설 단위, 하위 반복 횟수는 사전 기록)를 소비한다. D00–D03 각 1회 이미 소비. D04–D13 합 20회 이하의 추가 시도, global max 24회. 한 시도에 사용할 finite run matrix를 먼저 고정하고, resource failure 후 동일 run blind repeat는 최대 1회이며 같은 시도 예산에서 소모한다. V03 9+3 실행은 D12의 명시된 하나의 캠페인으로 취급(실패 시 예산 내 한 후보의 추가 캠페인만, 승인 없는 재시작 금지). 사용자가 새 연구 범위를 요청하면 버전을 변경하며 기존 종료 결과를 덮어쓰지 않는다.
@@ -443,13 +447,18 @@ D00–D03은 이번 재정초의 실측 범위에 대해 VERIFIED_SCOPED. D04–
       "requires_terminal": [
         "D12"
       ],
-      "status": "READY",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "Q1-Q5",
       "deliverable": "final evidence/negative results/decision, source-backed comparison, preserve checkpoints; integration/full CI only user-approved",
       "claim_gate": "no open automatic cycle, no final release claim without existing PLAN acceptance; explicitly close or request user decision",
-      "prior_findings": "D11 verified scoped decision selected none; D12 STOPPED zero attempts; preserve all negative and scoped positive evidence. No automatic new cycle or release claim."
+      "prior_findings": "D11 verified scoped decision selected none; D12 STOPPED zero attempts; preserve all negative and scoped positive evidence. No automatic new cycle or release claim.",
+      "evidence": "artifacts/akm_d13_synthesis_20261129/S06_synthesis.json",
+      "last_attempt_evidence": "artifacts/akm_d13_synthesis_20261129/S06_synthesis.json",
+      "last_attempt_result": "TERMINAL_RESEARCH_NO_CANDIDATE",
+      "scope": "finite scientific synthesis Q1-Q5, marked-flux witness and archived paired routing/LUTI diagnostics; no model acceptance or new city simulation",
+      "next_action": "NONE; AKM v1.0.0 terminal. Explicit new research scope/version and user decision required before any new candidate or research cycle."
     }
   ]
 }
