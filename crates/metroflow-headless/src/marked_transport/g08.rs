@@ -376,3 +376,88 @@ mod marked_tests {
         assert_eq!(a.occupied, b.occupied);
     }
 }
+
+pub(super) fn advance_cell(
+    c: &mut Cell,
+    t: u64,
+    step: u64,
+    pre_occupied: u64,
+    sample: bool,
+) -> Result<()> {
+    c.clock
+        .as_mut()
+        .ok_or("missing clock on dynamic cell")?
+        .advance(t, step, pre_occupied, c.cap, sample)
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Case {
+    pub arm: Arm,
+    pub physical: Physical,
+    pub work: Work,
+    pub clocks: Vec<ClockReceipt>,
+}
+pub fn run(geometry: Geometry, step_ticks: u64, segments: u64, arm: Arm) -> Result<Case> {
+    let cfg = Config {
+        geometry,
+        step_ticks,
+        segments,
+        model: arm.model(),
+    };
+    let mut r = Run::new(cfg, Backend::Direct)?;
+    if arm.dynamic() {
+        for c in &mut r.cells {
+            c.clock = Some(Clock::new(arm));
+        }
+    }
+    let (physical, work, clocks) = r.finish_with_clocks()?;
+    Ok(Case {
+        arm,
+        physical,
+        work,
+        clocks,
+    })
+}
+fn equivalent(a: &Physical, b: &Physical) -> bool {
+    // Peak row counts are representation-specific. All other physical fields,
+    // including every completion and sampled state, must match exactly.
+    let mut a = a.clone();
+    let mut b = b.clone();
+    a.peak_rows = 0;
+    b.peak_rows = 0;
+    a == b
+}
+#[cfg(test)]
+mod integration_tests {
+    use super::*;
+    #[test]
+    fn vacuum_and_static_have_same_physics_at_shared_boundaries() {
+        for g in [Geometry::Pulse, Geometry::Merge] {
+            let a = run(g, 8, 1, Arm::P1Vacuum).unwrap();
+            let b = run(g, 8, 1, Arm::P3Static).unwrap();
+            assert!(equivalent(&a.physical, &b.physical));
+            let c = run(g, 8, 1, Arm::P2Vacuum).unwrap();
+            let (d, _) = simulate(
+                Config {
+                    geometry: g,
+                    step_ticks: 8,
+                    segments: 1,
+                    model: SpeedModel::Mean,
+                },
+                Backend::Direct,
+            )
+            .unwrap();
+            assert!(equivalent(&c.physical, &d));
+        }
+    }
+    #[test]
+    fn active_has_separate_marked_measure_and_exact_ledger() {
+        let a = run(Geometry::Merge, 8, 1, Arm::P1Eta8).unwrap();
+        assert_eq!(a.physical.released, 300 * Q);
+        assert_eq!(
+            a.physical.released,
+            a.physical.completed + a.physical.remaining.iter().map(|x| x.mass).sum::<u64>()
+        );
+        assert!(a.clocks.iter().any(|x| x.min_u < 0.99));
+        assert!(a.clocks.iter().all(|x| x.min_u >= FLOOR - 1e-12));
+    }
+}

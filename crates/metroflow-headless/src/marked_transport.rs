@@ -710,7 +710,11 @@ impl Run {
                 + self
                     .cells
                     .iter()
-                    .map(|c| c.ready.len() + c.credits.len())
+                    .map(|c| {
+                        c.ready.len()
+                            + c.credits.len()
+                            + c.clock.as_ref().map_or(0, |x| x.travel.len())
+                    })
                     .sum::<usize>(),
         );
         self.checked_ticks += 1;
@@ -736,8 +740,14 @@ impl Run {
         )
     }
     fn step(&mut self, t: u64) -> Result<()> {
+        let pre = self
+            .cells
+            .first()
+            .is_some_and(|c| c.clock.is_some())
+            .then(|| self.cells.iter().map(|c| c.occupied).collect::<Vec<_>>());
         for c in &mut self.cells {
             c.mature(t)?;
+            g08::promote(c, t)?;
         }
         self.release(t);
         let mut recv = vec![self.cfg.nominal_quota(); self.cells.len()];
@@ -790,9 +800,25 @@ impl Run {
             }
             self.receive(i, &rows, t)?;
         }
-        self.check(t)
+        self.check(t)?;
+        if let Some(pre) = pre {
+            for (c, occ) in self.cells.iter_mut().zip(pre) {
+                g08::advance_cell(
+                    c,
+                    t,
+                    self.cfg.step_ticks,
+                    occ,
+                    t % self.cfg.sample_stride() == 0,
+                )?;
+            }
+        }
+        Ok(())
     }
-    fn finish(mut self) -> Result<(Physical, Work)> {
+    fn finish(self) -> Result<(Physical, Work)> {
+        let (p, w, _) = self.finish_with_clocks()?;
+        Ok((p, w))
+    }
+    fn finish_with_clocks(mut self) -> Result<(Physical, Work, Vec<g08::ClockReceipt>)> {
         let horizon = self.cfg.horizon();
         for t in (0..horizon).step_by(self.cfg.step_ticks as usize) {
             self.step(t)?;
@@ -824,6 +850,17 @@ impl Run {
                     mark: m,
                     mass: n,
                 });
+            }
+            if let Some(clock) = &c.clock {
+                for (&(_, m), &n) in &clock.travel {
+                    *actual.entry(m).or_default() += n;
+                    remaining.push(Residual {
+                        cell: Some(i),
+                        due: None,
+                        mark: m,
+                        mass: n,
+                    });
+                }
             }
             for (&due, &n) in &c.credits {
                 inflight_credit.push((i, due, n));
@@ -859,6 +896,10 @@ impl Run {
                 checked_ticks: self.checked_ticks,
             },
             self.work,
+            self.cells
+                .iter()
+                .filter_map(|c| c.clock.as_ref().map(|x| x.receipt()))
+                .collect(),
         ))
     }
 }
