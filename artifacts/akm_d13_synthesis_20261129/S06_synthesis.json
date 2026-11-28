@@ -1,0 +1,380 @@
+{
+  "candidate_selected": null,
+  "d09_physical_clock_s": 26310.0,
+  "kinetic": {
+    "prior_rational_pushforwards": 1024,
+    "prior_rk4_cases": 96,
+    "response_max_relative_error": 1.393932858469043e-6,
+    "sample_at_200s": [
+      0.39964,
+      0.3991830216649355,
+      0.27914832347941165
+    ],
+    "sample_variance_200s": 0.11980123869386328,
+    "scope": "frozen homogeneous PDMP and small periodic perturbation, not network stability/calibration",
+    "stationary_mean": 0.4,
+    "stationary_variance": 0.12
+  },
+  "luti": {
+    "arm_order": [
+      "00",
+      "01",
+      "10",
+      "11"
+    ],
+    "arms": [
+      {
+        "epochs": [
+          {
+            "access_stamp_s": 1800.0,
+            "epoch": 0,
+            "inactive": 0.0,
+            "pending": 0.0,
+            "placed": 150.0,
+            "requested": 150.0,
+            "stock_veh_s": 11587.0,
+            "trips": 150.0
+          },
+          {
+            "access_stamp_s": 5400.0,
+            "epoch": 1,
+            "inactive": 0.0,
+            "pending": 25.0,
+            "placed": 150.0,
+            "requested": 175.0,
+            "stock_veh_s": 11587.0,
+            "trips": 150.0
+          },
+          {
+            "access_stamp_s": 9000.0,
+            "epoch": 2,
+            "inactive": 0.0,
+            "pending": 50.0,
+            "placed": 150.0,
+            "requested": 200.0,
+            "stock_veh_s": 11587.0,
+            "trips": 150.0
+          }
+        ],
+        "stock_veh_s": 34761.0,
+        "trips": 450.0,
+        "weighted_mean_s": 77.24666666666667
+      },
+      {
+        "epochs": [
+          {
+            "access_stamp_s": 1800.0,
+            "epoch": 0,
+            "inactive": 0.0,
+            "pending": 0.0,
+            "placed": 150.0,
+            "requested": 150.0,
+            "stock_veh_s": 11587.0,
+            "trips": 150.0
+          },
+          {
+            "access_stamp_s": 5400.0,
+            "epoch": 1,
+            "inactive": 0.0,
+            "pending": 25.0,
+            "placed": 150.0,
+            "requested": 175.0,
+            "stock_veh_s": 11587.0,
+            "trips": 150.0
+          },
+          {
+            "access_stamp_s": 9000.0,
+            "epoch": 2,
+            "inactive": 0.0,
+            "pending": 50.0,
+            "placed": 150.0,
+            "requested": 200.0,
+            "stock_veh_s": 11587.0,
+            "trips": 150.0
+          }
+        ],
+        "stock_veh_s": 34761.0,
+        "trips": 450.0,
+        "weighted_mean_s": 77.24666666666667
+      },
+      {
+        "epochs": [
+          {
+            "access_stamp_s": 1800.0,
+            "epoch": 0,
+            "inactive": 0.0,
+            "pending": 0.0,
+            "placed": 150.0,
+            "requested": 150.0,
+            "stock_veh_s": 10360.0,
+            "trips": 150.0
+          },
+          {
+            "access_stamp_s": 5400.0,
+            "epoch": 1,
+            "inactive": 25.0,
+            "pending": 0.0,
+            "placed": 175.0,
+            "requested": 175.0,
+            "stock_veh_s": 10360.0,
+            "trips": 150.0
+          },
+          {
+            "access_stamp_s": 9000.0,
+            "epoch": 2,
+            "inactive": 50.0,
+            "pending": 0.0,
+            "placed": 200.0,
+            "requested": 200.0,
+            "stock_veh_s": 10360.0,
+            "trips": 150.0
+          }
+        ],
+        "stock_veh_s": 31080.0,
+        "trips": 450.0,
+        "weighted_mean_s": 69.06666666666666
+      },
+      {
+        "epochs": [
+          {
+            "access_stamp_s": 1800.0,
+            "epoch": 0,
+            "inactive": 0.0,
+            "pending": 0.0,
+            "placed": 150.0,
+            "requested": 150.0,
+            "stock_veh_s": 10360.0,
+            "trips": 150.0
+          },
+          {
+            "access_stamp_s": 5400.0,
+            "epoch": 1,
+            "inactive": 0.0,
+            "pending": 0.0,
+            "placed": 175.0,
+            "requested": 175.0,
+            "stock_veh_s": 8717.0,
+            "trips": 175.0
+          },
+          {
+            "access_stamp_s": 9000.0,
+            "epoch": 2,
+            "inactive": 0.0,
+            "pending": 0.0,
+            "placed": 200.0,
+            "requested": 200.0,
+            "stock_veh_s": 9985.0,
+            "trips": 200.0
+          }
+        ],
+        "stock_veh_s": 29062.0,
+        "trips": 525.0,
+        "weighted_mean_s": 55.35619047619048
+      }
+    ],
+    "bypass_endogenous_vs_frozen": {
+      "delta_stock_veh_s": -2018.0,
+      "delta_trips": 75.0,
+      "extensive_veh_s": 5180.0,
+      "intensive_veh_s": -7197.999999999997
+    },
+    "interaction_trips": 75.0,
+    "interaction_veh_s": -2018.0,
+    "scope": "drained one-origin synthetic D08; changed departure profiles; not causal elasticities"
+  },
+  "marked_transport": {
+    "cases": 400,
+    "claim": "conditional mark nonidentifiability, not global no-go",
+    "existing_kernel": "split_velocity_selected; local react projection equal",
+    "max_exact_birth_flux_gap_veh_s": 4.0,
+    "max_minimax_error_veh_s": 2.0,
+    "scope": "equal-mass same-drive atoms, velocity selection c*u; no city run"
+  },
+  "model_identity": "akm-d13-evidence-synthesis-v1",
+  "new_city_simulations": 0,
+  "next": "NO_AUTOMATIC_NODE; new scientific scope requires explicit user decision",
+  "original_full_day_campaign": "NOT_RUN_THIS_EPOCH_0_OF_9_HISTORICAL",
+  "original_plan_accepted_nodes": 5,
+  "original_plan_implemented_nodes": 19,
+  "original_plan_sha256": "80f64cb836782f1557f70eece21a1431e7e9f5aefdc0c208758ccef30b143313",
+  "original_plan_total_nodes": 21,
+  "original_plan_version": "1.1.55",
+  "original_v03_status": "BLOCKED",
+  "prior_candidate_matrix": [
+    {
+      "candidate": "A",
+      "eligible": false,
+      "gates": {
+        "independent_holdout": "UNKNOWN",
+        "original_full_day": "UNKNOWN",
+        "original_full_day_replay": "UNKNOWN",
+        "original_service_support": "UNKNOWN",
+        "physical_refinement": "FAIL"
+      },
+      "negative_or_missing": [
+        "joint refinement fails; two numerical stops; original service/full-day/holdout not established"
+      ],
+      "positive_scoped": [
+        "positive local moments, conservative fixed support, synthetic zero-allocation runs"
+      ]
+    },
+    {
+      "candidate": "B",
+      "eligible": false,
+      "gates": {
+        "independent_holdout": "UNKNOWN",
+        "original_full_day": "UNKNOWN",
+        "original_full_day_replay": "UNKNOWN",
+        "original_service_support": "UNKNOWN",
+        "physical_refinement": "FAIL"
+      },
+      "negative_or_missing": [
+        "receiving peak diagnostic fails; archive not original calendar or original replay"
+      ],
+      "positive_scoped": [
+        "projected archive full-day vehicle run; matched AM mean stable"
+      ]
+    },
+    {
+      "candidate": "D",
+      "eligible": false,
+      "gates": {
+        "independent_holdout": "UNKNOWN",
+        "original_full_day": "UNKNOWN",
+        "original_full_day_replay": "UNKNOWN",
+        "original_service_support": "FAIL",
+        "physical_refinement": "FAIL"
+      },
+      "negative_or_missing": [
+        "sealed-cohort free-flow bias; fixed original service shortage; session-sliced city, not resource failure",
+        "no original full-day split/direct or independent holdout"
+      ],
+      "positive_scoped": [
+        "reserved bus fixture and owner/replay; smaller matched-prefix support; actual city checkpoint recovery",
+        "D07/D08 synthetic causal/LUTI results retained in their own identities"
+      ]
+    }
+  ],
+  "prior_support_bound_person_trips": 47884.03508925,
+  "questions": [
+    {
+      "disposition": "SCOPED_LOCAL",
+      "id": "Q1",
+      "retained": "frozen PDMP moments, stationary variance, periodic response",
+      "unresolved": "calibration, nonlinear network wave stability"
+    },
+    {
+      "disposition": "SCOPED_NEGATIVE_AND_POSITIVE",
+      "id": "Q2",
+      "retained": "positive local maps, finite supply, marked-flux identifiability witness",
+      "unresolved": "joint refinement, ordered/marked closure, city spillback"
+    },
+    {
+      "disposition": "SCOPED_SYNTHETIC",
+      "id": "Q3",
+      "retained": "paired routing gains and harms, finite information",
+      "unresolved": "original city coupling, welfare and general effects"
+    },
+    {
+      "disposition": "SCOPED_SYNTHETIC",
+      "id": "Q4",
+      "retained": "strict lag, activity and travel stock decomposition",
+      "unresolved": "empirical calibration, full-city feedback"
+    },
+    {
+      "disposition": "NONACCEPTANCE",
+      "id": "Q5",
+      "retained": "original owner/checkpoint prefix evidence and preparation",
+      "unresolved": "fixed support deficit, full-day replay and holdout"
+    }
+  ],
+  "routing": {
+    "comparisons": [
+      {
+        "bypass_vs_baseline": {
+          "better": 150,
+          "gain_veh_s": 7365.0,
+          "harm_fraction": 0.0,
+          "harm_veh_s": 0.0,
+          "max_harm_s": 0.0,
+          "mean_delta_s": -24.55,
+          "n": 300,
+          "net_veh_s": -7365.0,
+          "same": 150,
+          "worse": 0
+        },
+        "gap_s": 2,
+        "reroute_vs_bypass": {
+          "better": 153,
+          "gain_veh_s": 14740.0,
+          "harm_fraction": 0.4266666666666667,
+          "harm_veh_s": 3891.0,
+          "max_harm_s": 62.0,
+          "mean_delta_s": -36.163333333333334,
+          "n": 300,
+          "net_veh_s": -10849.0,
+          "same": 19,
+          "worse": 128
+        }
+      },
+      {
+        "bypass_vs_baseline": {
+          "better": 65,
+          "gain_veh_s": 1143.0,
+          "harm_fraction": 0.0,
+          "harm_veh_s": 0.0,
+          "max_harm_s": 0.0,
+          "mean_delta_s": -7.62,
+          "n": 150,
+          "net_veh_s": -1143.0,
+          "same": 85,
+          "worse": 0
+        },
+        "gap_s": 4,
+        "reroute_vs_bypass": {
+          "better": 14,
+          "gain_veh_s": 162.0,
+          "harm_fraction": 0.22,
+          "harm_veh_s": 78.0,
+          "max_harm_s": 6.0,
+          "mean_delta_s": -0.56,
+          "n": 150,
+          "net_veh_s": -84.0,
+          "same": 103,
+          "worse": 33
+        }
+      },
+      {
+        "bypass_vs_baseline": {
+          "better": 28,
+          "gain_veh_s": 341.0,
+          "harm_fraction": 0.02666666666666667,
+          "harm_veh_s": 108.0,
+          "max_harm_s": 107.0,
+          "mean_delta_s": -3.1066666666666665,
+          "n": 75,
+          "net_veh_s": -233.0,
+          "same": 45,
+          "worse": 2
+        },
+        "gap_s": 8,
+        "reroute_vs_bypass": {
+          "better": 19,
+          "gain_veh_s": 1065.0,
+          "harm_fraction": 0.0,
+          "harm_veh_s": 0.0,
+          "max_harm_s": 0.0,
+          "mean_delta_s": -14.2,
+          "n": 75,
+          "net_veh_s": -1065.0,
+          "same": 56,
+          "worse": 0
+        }
+      }
+    ],
+    "scope": "same owner id and birth, drained synthetic D07, not city welfare"
+  },
+  "schema": "akm_d13_terminal_synthesis_v1",
+  "scope": "finite research synthesis; no new city trajectories or release",
+  "status": "TERMINAL_RESEARCH_NO_CANDIDATE"
+}

@@ -4,7 +4,18 @@ use serde_json::{json, Value};
 fn marked_gap(l: f64, h: f64, a: f64, d: f64, c: f64) -> f64 {
     c * (h - l) * (d - a) / 2.0
 }
-fn main() {}
+fn main() -> Result<(), String> {
+    let args: Vec<_> = std::env::args_os().collect();
+    if args.len() != 2 {
+        return Err("usage: metroflow-akm-d13 REPO_ROOT".into());
+    }
+    let result = synthesis(Path::new(&args[1]))?;
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&result).map_err(|e| e.to_string())?
+    );
+    Ok(())
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -381,5 +392,155 @@ mod luti_tests {
         let mut bad = pinned(&root, "artifacts/akm_d08_rust_luti_20261128/S05_b1_e1.json").unwrap();
         bad["epochs"][0]["growth_after"]["consumed_access_stamp_s"] = json!(3600.);
         assert!(luti_arm(&bad, true, true).is_err());
+    }
+}
+
+fn kinetics(root: &Path) -> Result<Value, String> {
+    let base = "artifacts/active_kinetic_meso_20261128";
+    let micro = pinned(root, &format!("{base}/R07_micro_pdmp.json"))?;
+    let resp = pinned(root, &format!("{base}/R07_response_oracle.json"))?;
+    let oracle = pinned(root, &format!("{base}/R07_independent_oracle.json"))?;
+    if micro["schema"] != "akm_micro_pdmp_v1"
+        || num(&micro, "/rates/target")? != 1.
+        || oracle["status"] != "PASS"
+    {
+        return Err("Q1 scope mismatch".into());
+    }
+    let alpha = num(&micro, "/rates/alpha")?;
+    let nu = num(&micro, "/rates/nu")?;
+    let tau = num(&micro, "/rates/tau")?;
+    if alpha <= 0. || nu <= 0. || tau <= 0. {
+        return Err("stationary beta prerequisites".into());
+    }
+    let p = alpha / (alpha + nu);
+    let variance = p * (1. - p) / (1. + (alpha + nu) * tau);
+    if !close(p, num(&micro, "/stationary_mean")?)
+        || !close(variance, num(&micro, "/stationary_variance")?)
+    {
+        return Err("Q1 stationary mismatch".into());
+    }
+    let m = rows(&micro, "/results")?;
+    if m.len() != 2
+        || num(&m[1], "/time_s")? != 200.
+        || m.iter()
+            .any(|r| r["within_joint_hoeffding_plus_numerical_tolerance"] != true)
+    {
+        return Err("Q1 micro scope".into());
+    }
+    let mut mx: f64 = 0.;
+    for x in rows(&resp, "/results")? {
+        let a = x["expected"].as_array().ok_or("complex expected")?;
+        let b = x["measured"].as_array().ok_or("complex measured")?;
+        if a.len() != 2 || b.len() != 2 {
+            return Err("complex response shape".into());
+        }
+        let (ar, ai, br, bi) = (
+            a[0].as_f64().ok_or("ar")?,
+            a[1].as_f64().ok_or("ai")?,
+            b[0].as_f64().ok_or("br")?,
+            b[1].as_f64().ok_or("bi")?,
+        );
+        let den = ar.hypot(ai);
+        if den <= 0. {
+            return Err("zero response".into());
+        }
+        let err = (ar - br).hypot(ai - bi) / den;
+        if !close(err, num(x, "/relative_error")?) {
+            return Err("Q1 response recompute mismatch".into());
+        }
+        mx = mx.max(err);
+    }
+    Ok(
+        json!({"scope":"frozen homogeneous PDMP and small periodic perturbation, not network stability/calibration",
+        "stationary_mean":p,"stationary_variance":variance,"sample_at_200s":m[1]["micro_means_sigma_u_u2"],
+        "sample_variance_200s":num(&m[1],"/sample_variance")?,"response_max_relative_error":mx,
+        "prior_rational_pushforwards":oracle["rational_pushforwards"],"prior_rk4_cases":oracle["rk4_mean_cases"]}),
+    )
+}
+fn synthesis(root: &Path) -> Result<Value, String> {
+    let local = kinetics(root)?;
+    let mark = marked_discriminator()?;
+    let route = routing(root)?;
+    let growth = luti(root)?;
+    let d04 = pinned(
+        root,
+        "artifacts/akm_observables_owners_20261128/S09_audit.json",
+    )?;
+    let d05 = pinned(root, "artifacts/akm_d05_final_20261128/S09_audit.json")?;
+    let d07 = pinned(
+        root,
+        "artifacts/akm_d07_causal_routing_20261128/S09_audit.json",
+    )?;
+    let d08 = pinned(root, "artifacts/akm_d08_rust_luti_20261128/S09_audit.json")?;
+    let d09 = pinned(
+        root,
+        "artifacts/akm_d09_final_cohort_20261128/S09_audit.json",
+    )?;
+    let d11 = pinned(
+        root,
+        "artifacts/akm_d11_decision_20261128/S06_decision.json",
+    )?;
+    if d04["status"] != "VERIFIED_SCOPED"
+        || d05["status"] != "D05_FINAL_SELECTION_VERIFIED_SCOPED_NOT_RELEASE"
+        || d07["status"] != "D07_VERIFIED_SCOPED_SYNTHETIC_NOT_RELEASE"
+        || d08["status"] != "D08_VERIFIED_SCOPED_LAGGED_LUTI_AND_NATIVE_ENTRY_NOT_RELEASE"
+        || d09["status"] != "D09_FINAL_ATTEMPT_NOT_ACCEPTED"
+        || d11["status"] != "NO_CANDIDATE_RESEARCH_DECISION"
+        || d11.get("candidate_selected").is_none()
+        || !d11["candidate_selected"].is_null()
+        || d11["original_release"] != "UNCHANGED_BLOCKED"
+        || rows(&d11, "/candidate_matrix")?.len() != 3
+        || rows(&d11, "/candidate_matrix")?
+            .iter()
+            .any(|r| r["eligible"] != false)
+    {
+        return Err("terminal predecessor evidence changed".into());
+    }
+    let raw = fs::read(root.join("docs/v1/PLAN.json")).map_err(|e| e.to_string())?;
+    let plan_hash = format!("{:x}", Sha256::digest(&raw));
+    if plan_hash != "80f64cb836782f1557f70eece21a1431e7e9f5aefdc0c208758ccef30b143313" {
+        return Err("original PLAN changed".into());
+    }
+    let plan: Value = serde_json::from_slice(&raw).map_err(|e| e.to_string())?;
+    let nodes = rows(&plan, "/nodes")?;
+    let v03 = nodes
+        .iter()
+        .find(|n| n["id"] == "V03")
+        .ok_or("V03 missing")?;
+    if v03["status"] != "BLOCKED" {
+        return Err("V03 authority mismatch".into());
+    }
+    let q = vec![
+        json!({"id":"Q1","disposition":"SCOPED_LOCAL","retained":"frozen PDMP moments, stationary variance, periodic response","unresolved":"calibration, nonlinear network wave stability"}),
+        json!({"id":"Q2","disposition":"SCOPED_NEGATIVE_AND_POSITIVE","retained":"positive local maps, finite supply, marked-flux identifiability witness","unresolved":"joint refinement, ordered/marked closure, city spillback"}),
+        json!({"id":"Q3","disposition":"SCOPED_SYNTHETIC","retained":"paired routing gains and harms, finite information","unresolved":"original city coupling, welfare and general effects"}),
+        json!({"id":"Q4","disposition":"SCOPED_SYNTHETIC","retained":"strict lag, activity and travel stock decomposition","unresolved":"empirical calibration, full-city feedback"}),
+        json!({"id":"Q5","disposition":"NONACCEPTANCE","retained":"original owner/checkpoint prefix evidence and preparation","unresolved":"fixed support deficit, full-day replay and holdout"}),
+    ];
+    Ok(
+        json!({"schema":"akm_d13_terminal_synthesis_v1","status":"TERMINAL_RESEARCH_NO_CANDIDATE",
+        "model_identity":"akm-d13-evidence-synthesis-v1","scope":"finite research synthesis; no new city trajectories or release",
+        "candidate_selected":null,"questions":q,"kinetic":local,"marked_transport":mark,"routing":route,"luti":growth,
+        "prior_candidate_matrix":d11["candidate_matrix"],"d09_physical_clock_s":d11["d"]["last_actual_time_s"],
+        "prior_support_bound_person_trips":d11["d"]["parent_profile_uncompleted_lower_bound"],
+        "original_plan_sha256":plan_hash,"original_v03_status":v03["status"],"original_plan_version":plan["version"],
+        "original_plan_implemented_nodes":plan["implementation_progress"]["completed_count"],
+        "original_plan_total_nodes":nodes.len(),"original_plan_accepted_nodes":nodes.iter().filter(|n|n["status"]=="ACCEPTED").count(),
+        "original_full_day_campaign":"NOT_RUN_THIS_EPOCH_0_OF_9_HISTORICAL","new_city_simulations":0,
+        "next":"NO_AUTOMATIC_NODE; new scientific scope requires explicit user decision"}),
+    )
+}
+#[cfg(test)]
+mod synthesis_tests {
+    use super::*;
+    #[test]
+    fn terminal_does_not_promote_any_candidate() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let x = synthesis(&root).unwrap();
+        assert_eq!(x["questions"].as_array().unwrap().len(), 5);
+        assert_eq!(x["original_v03_status"], "BLOCKED");
+        assert!(x["candidate_selected"].is_null());
+        assert_eq!(x["new_city_simulations"], 0);
+        assert!(pinned(&root, "docs/akm/RESEARCH_SSOT_KO.md").is_err());
     }
 }
