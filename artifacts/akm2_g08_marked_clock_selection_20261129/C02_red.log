@@ -1,0 +1,52 @@
+warning: unused imports: `Mobility`, `Rates`, `advance_clock`, and `gap_hazard`
+ --> crates/metroflow-headless/src/marked_transport/g08.rs:4:30
+  |
+4 | ...inetic::{Mobility,Rates},gap_clock::{advance_clock,gap_hazard}};
+  |             ^^^^^^^^ ^^^^^              ^^^^^^^^^^^^^ ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `FLOOR` is never used
+ --> crates/metroflow-headless/src/marked_transport/g08.rs:6:7
+  |
+6 | const FLOOR:f64=1./3.;
+  |       ^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `dynamic`, `model`, `beta`, and `eta` are never used
+  --> crates/metroflow-headless/src/marked_transport/g08.rs:12:8
+   |
+11 | impl Arm{
+   | -------- methods in this implementation
+12 |     fn dynamic(self)->bool{self!=Self::P3Static}
+   |        ^^^^^^^
+13 |     fn model(self)->SpeedModel{
+   |        ^^^^^
+...
+16 |     fn beta(self)->f64{if matches!(self,Self::P1Vacuum|Self::P2Vacuum|Se...
+   |        ^^^^
+17 |     fn eta(self)->f64{if matches!(self,Self::P1Eta8|Self::P2Eta8){0.8}el...
+   |        ^^^
+
+
+running 1 test
+marked_transport::g08::threshold_tests::vacuum_threshold_equals_g05_discrete_readiness --- FAILED
+
+failures:
+
+---- marked_transport::g08::threshold_tests::vacuum_threshold_equals_g05_discrete_readiness stdout ----
+
+thread 'marked_transport::g08::threshold_tests::vacuum_threshold_equals_g05_discrete_readiness' (99576) panicked at crates/metroflow-headless/src/marked_transport/g08.rs:30:13:
+assertion `left == right` failed
+  left: 0
+ right: 1280
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    marked_transport::g08::threshold_tests::vacuum_threshold_equals_g05_discrete_readiness
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 49 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

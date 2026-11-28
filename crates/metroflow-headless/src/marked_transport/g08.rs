@@ -1,0 +1,255 @@
+//! G08 research comparison: positive preferred-speed atoms on a conditional
+//! shared mobility clock, and matched mean/static comparators.
+use super::*;
+use crate::{
+    active_kinetic::{Mobility, Rates},
+    gap_clock::{advance_clock, gap_hazard},
+};
+pub const S: u64 = 1_000_000_000;
+const FLOOR: f64 = 1. / 3.;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Arm {
+    P3Static,
+    P1Vacuum,
+    P2Vacuum,
+    P1Eta0,
+    P1Eta8,
+    P2Eta0,
+    P2Eta8,
+}
+pub const ARMS: [Arm; 7] = [
+    Arm::P3Static,
+    Arm::P1Vacuum,
+    Arm::P2Vacuum,
+    Arm::P1Eta0,
+    Arm::P1Eta8,
+    Arm::P2Eta0,
+    Arm::P2Eta8,
+];
+impl Arm {
+    fn dynamic(self) -> bool {
+        self != Self::P3Static
+    }
+    fn model(self) -> SpeedModel {
+        match self {
+            Self::P2Vacuum | Self::P2Eta0 | Self::P2Eta8 => SpeedModel::Mean,
+            _ => SpeedModel::Exact,
+        }
+    }
+    fn beta(self) -> f64 {
+        if matches!(self, Self::P1Vacuum | Self::P2Vacuum | Self::P3Static) {
+            0.
+        } else {
+            0.8
+        }
+    }
+    fn eta(self) -> f64 {
+        if matches!(self, Self::P1Eta8 | Self::P2Eta8) {
+            0.8
+        } else {
+            0.
+        }
+    }
+}
+fn threshold(length: u64, k: u64, v: u64) -> Result<u64> {
+    if length == 0 || k == 0 || v == 0 {
+        return Err("nonpositive threshold input".into());
+    }
+    let num = length.checked_mul(S).ok_or("clock threshold overflow")?;
+    let den = k.checked_mul(v).ok_or("clock denominator overflow")?;
+    Ok(num.div_ceil(den))
+}
+#[cfg(test)]
+mod threshold_tests {
+    use super::*;
+    #[test]
+    fn vacuum_threshold_equals_g05_discrete_readiness() {
+        for l in [80, 100, 150] {
+            for k in [1, 2, 4] {
+                for j in [1, 2, 4, 8] {
+                    for v in 1..32 {
+                        let dt = j * S / TICKS;
+                        assert_eq!(
+                            threshold(l, k, v).unwrap().div_ceil(dt),
+                            delay(l * TICKS, k * j, v).unwrap()
+                        );
+                    }
+                }
+            }
+        }
+        assert!(threshold(100, 1, 0).is_err());
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct ClockSample {
+    pub tick: u64,
+    pub pre_occupied: u64,
+    pub phi: f64,
+    pub nu_per_s: f64,
+    pub p: f64,
+    pub u: f64,
+    pub next_p: f64,
+    pub next_u: f64,
+    pub clock_before: u64,
+    pub increment: u64,
+    pub clock_after: u64,
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct TravelResidual {
+    pub due_clock: u64,
+    pub mark: Mark,
+    pub mass: u64,
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct ClockReceipt {
+    pub arm: Arm,
+    pub clock: u64,
+    pub p: f64,
+    pub u: f64,
+    pub updates: u64,
+    pub min_p: f64,
+    pub min_u: f64,
+    pub min_increment: u64,
+    pub max_increment: u64,
+    pub max_nu_per_s: f64,
+    pub admitted_rows: u64,
+    pub promoted_rows: u64,
+    pub samples: Vec<ClockSample>,
+    pub travelling: Vec<TravelResidual>,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub(super) struct Clock {
+    arm: Arm,
+    pub(super) travel: BTreeMap<(u64, Mark), u64>,
+    value: u64,
+    m: Mobility,
+    updates: u64,
+    min_p: f64,
+    min_u: f64,
+    min_increment: u64,
+    max_increment: u64,
+    max_nu: f64,
+    admitted_rows: u64,
+    promoted_rows: u64,
+    samples: Vec<ClockSample>,
+}
+impl Clock {
+    pub(super) fn new(arm: Arm) -> Self {
+        Self {
+            arm,
+            travel: BTreeMap::new(),
+            value: 0,
+            m: Mobility { p: 1., u: 1. },
+            updates: 0,
+            min_p: 1.,
+            min_u: 1.,
+            min_increment: u64::MAX,
+            max_increment: 0,
+            max_nu: 0.,
+            admitted_rows: 0,
+            promoted_rows: 0,
+            samples: vec![],
+        }
+    }
+    fn advance(&mut self, t: u64, step: u64, occupied: u64, cap: u64, sample: bool) -> Result<()> {
+        if cap == 0 || occupied > cap || !matches!(step, 1 | 2 | 4 | 8) {
+            return Err("invalid environment".into());
+        }
+        let h = step as f64 / TICKS as f64;
+        let phi = occupied as f64 / cap as f64;
+        let nu = gap_hazard(phi, self.arm.eta(), 0., self.arm.beta())?;
+        let r = Rates {
+            alpha: 0.4,
+            nu,
+            tau: 2.,
+            target: 1.,
+        };
+        let (next, di) = advance_clock(self.m, r, 1., h)?;
+        if ![next.p, next.u]
+            .iter()
+            .all(|x| x.is_finite() && *x >= FLOOR - 1e-12 && *x <= 1. + 1e-12)
+            || di < h * FLOOR - 1e-12
+            || di > h + 1e-12
+            || nu > self.arm.beta() + 1e-12
+        {
+            return Err("conditional clock invariant".into());
+        }
+        let increment = (di * S as f64).round() as u64;
+        if increment == 0 || increment > step * S / TICKS {
+            return Err("nonmonotone or excessive quantized clock".into());
+        }
+        let after = self.value.checked_add(increment).ok_or("clock overflow")?;
+        if sample {
+            self.samples.push(ClockSample {
+                tick: t,
+                pre_occupied: occupied,
+                phi,
+                nu_per_s: nu,
+                p: self.m.p,
+                u: self.m.u,
+                next_p: next.p,
+                next_u: next.u,
+                clock_before: self.value,
+                increment,
+                clock_after: after,
+            });
+        }
+        self.value = after;
+        self.m = next;
+        self.updates += 1;
+        self.min_p = self.min_p.min(next.p);
+        self.min_u = self.min_u.min(next.u);
+        self.min_increment = self.min_increment.min(increment);
+        self.max_increment = self.max_increment.max(increment);
+        self.max_nu = self.max_nu.max(nu);
+        Ok(())
+    }
+    pub(super) fn receipt(&self) -> ClockReceipt {
+        ClockReceipt {
+            arm: self.arm,
+            clock: self.value,
+            p: self.m.p,
+            u: self.m.u,
+            updates: self.updates,
+            min_p: self.min_p,
+            min_u: self.min_u,
+            min_increment: self.min_increment,
+            max_increment: self.max_increment,
+            max_nu_per_s: self.max_nu,
+            admitted_rows: self.admitted_rows,
+            promoted_rows: self.promoted_rows,
+            samples: self.samples.clone(),
+            travelling: self
+                .travel
+                .iter()
+                .map(|(&(due_clock, mark), &mass)| TravelResidual {
+                    due_clock,
+                    mark,
+                    mass,
+                })
+                .collect(),
+        }
+    }
+}
+#[cfg(test)]
+mod clock_tests {
+    use super::*;
+    #[test]
+    fn stationary_vacuum_and_active_bound() {
+        let mut c = Clock::new(Arm::P1Vacuum);
+        for t in 0..16 {
+            c.advance(t, 1, 100, 100, true).unwrap();
+        }
+        assert_eq!(c.value, S);
+        assert_eq!(c.m.p, 1.);
+        assert_eq!(c.m.u, 1.);
+        let mut c = Clock::new(Arm::P1Eta8);
+        for t in 0..1600 {
+            c.advance(t, 1, 100, 100, false).unwrap();
+        }
+        assert!((c.m.p - FLOOR).abs() < 1e-12 && (c.m.u - FLOOR).abs() < 1e-12);
+        assert!(c.value < 100 * S && c.value >= 100 * S / 3);
+    }
+}
