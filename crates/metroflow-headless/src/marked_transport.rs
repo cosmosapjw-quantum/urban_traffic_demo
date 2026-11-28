@@ -883,3 +883,139 @@ pub fn arrival_w1(a: &Physical, b: &Physical) -> Option<f64> {
     }
     Some(area as f64 / (a.released as f64 * TICKS as f64))
 }
+
+/// Mark-conditioned arrival W1, averaged over matched original mark masses.
+/// Unlike marginal W1, this couples only within each birth/route/class/speed mark.
+pub fn marked_w1(a: &Physical, b: &Physical) -> Option<f64> {
+    if a.released == 0
+        || a.released != b.released
+        || a.completed != a.released
+        || b.completed != b.released
+    {
+        return None;
+    }
+    let mut delta = BTreeMap::<Mark, BTreeMap<u64, i128>>::new();
+    for x in &a.completions {
+        *delta.entry(x.mark).or_default().entry(x.tick).or_default() += x.mass as i128;
+    }
+    for x in &b.completions {
+        *delta.entry(x.mark).or_default().entry(x.tick).or_default() -= x.mass as i128;
+    }
+    let mut area = 0u128;
+    for (_, d) in delta {
+        let (mut prev, mut c) = (0u64, 0i128);
+        for (t, n) in d {
+            area += (t - prev) as u128 * c.unsigned_abs();
+            c += n;
+            prev = t;
+        }
+        if c != 0 {
+            return None;
+        }
+    }
+    Some(area as f64 / (a.released as f64 * TICKS as f64))
+}
+#[cfg(test)]
+mod science_tests {
+    use super::*;
+    use crate::kinetics::Kinetics;
+    #[test]
+    fn pulse_actual_first_passage_and_backend_identity() {
+        let kin = Kinetics {
+            preferred_mps: 15.,
+            response_s: 2.,
+            accel_mps2: 2.,
+            brake_mps2: 4.,
+            entry_mps: 0.,
+        };
+        let expected =
+            (kin.passage(5., 5., 100.).unwrap().0 + kin.passage(15., 15., 100.).unwrap().0) / 2.;
+        assert!((expected - 40. / 3.).abs() < 1e-12);
+        for j in [1, 2, 4, 8] {
+            for k in [1, 2, 4] {
+                let cfg = Config {
+                    geometry: Geometry::Pulse,
+                    step_ticks: j,
+                    segments: k,
+                    model: SpeedModel::Exact,
+                };
+                let (a, _) = simulate(cfg, Backend::Direct).unwrap();
+                let (b, _) = simulate(cfg, Backend::Certified).unwrap();
+                assert_eq!(a, b);
+                assert_eq!(a.completed, a.released);
+                let mean = a.completed_age_tick_quanta as f64 / (a.completed * TICKS) as f64;
+                assert!(
+                    mean >= expected - 1e-12
+                        && mean < expected + (k * j) as f64 / TICKS as f64 + 1e-12
+                );
+                for x in &a.completions {
+                    assert_eq!(
+                        x.tick - x.mark.birth,
+                        delay(100 * TICKS, k * j, x.mark.speed).unwrap() * k * j
+                    );
+                }
+                let mean_cfg = Config {
+                    model: SpeedModel::Mean,
+                    ..cfg
+                };
+                let (m, _) = simulate(mean_cfg, Backend::Direct).unwrap();
+                assert!(marked_w1(&a, &m).unwrap() >= arrival_w1(&a, &m).unwrap() - 1e-12);
+            }
+        }
+    }
+    #[test]
+    fn real_merge_exact_conservation_and_backend_identity() {
+        let cfg = Config {
+            geometry: Geometry::Merge,
+            step_ticks: 4,
+            segments: 2,
+            model: SpeedModel::Exact,
+        };
+        let (a, _) = simulate(cfg, Backend::Direct).unwrap();
+        let (b, _) = simulate(cfg, Backend::Certified).unwrap();
+        assert_eq!(a, b);
+        assert_eq!(a.released, 300 * Q);
+        assert_eq!(a.checked_ticks, 3600);
+        assert_eq!(
+            a.samples.last().unwrap().released,
+            a.samples.last().unwrap().pending + a.samples.last().unwrap().resident + a.completed
+        );
+        assert!(a
+            .max_occupied
+            .iter()
+            .zip(cfg.cells().unwrap())
+            .all(|(&n, c)| n <= c.cap));
+        if a.completed != a.released {
+            assert!(arrival_w1(&a, &b).is_none());
+        } else {
+            assert_eq!(marked_w1(&a, &b), Some(0.));
+        }
+    }
+    #[test]
+    fn class_footprint_not_vehicle_count() {
+        let mut c = Cell::new(100, 1, 1, None).unwrap();
+        let mut w = Work::default();
+        let m = Mark {
+            birth: 0,
+            route: 0,
+            class: 1,
+            speed: 10,
+        };
+        c.admit(
+            &[(m, 4000)],
+            0,
+            1,
+            SpeedModel::Exact,
+            Backend::Direct,
+            &mut w,
+        )
+        .unwrap();
+        assert_eq!(c.available, 0);
+        assert_eq!(c.occupied, 100 * Q);
+        assert!(c
+            .admit(&[(m, 1)], 0, 1, SpeedModel::Exact, Backend::Direct, &mut w)
+            .is_err());
+        assert_eq!(c.mass, 4000);
+        c.full_check().unwrap();
+    }
+}
