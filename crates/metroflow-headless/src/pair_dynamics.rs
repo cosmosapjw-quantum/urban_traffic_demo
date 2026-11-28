@@ -307,3 +307,147 @@ mod invariant_tests {
         }
     }
 }
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq)]
+pub enum Scenario {
+    Alternating,
+    Clustered,
+    Swapped,
+    Cosine,
+    Pulse,
+}
+pub const SCENARIOS: [Scenario; 5] = [
+    Scenario::Alternating,
+    Scenario::Clustered,
+    Scenario::Swapped,
+    Scenario::Cosine,
+    Scenario::Pulse,
+];
+pub const STEPS: [f64; 4] = [0.5, 0.25, 0.125, 0.0625];
+impl Scenario {
+    pub fn initial(self) -> State {
+        match self {
+            Self::Alternating => State {
+                h_m: vec![12., 8., 12., 8.],
+                v_mps: vec![3., 2., 3., 2.],
+            },
+            Self::Clustered => State {
+                h_m: vec![12., 12., 8., 8.],
+                v_mps: vec![3., 3., 2., 2.],
+            },
+            Self::Swapped => State {
+                h_m: vec![12., 8., 12., 8.],
+                v_mps: vec![2., 3., 2., 3.],
+            },
+            Self::Cosine => State {
+                h_m: (0..32)
+                    .map(|i| 10. + 2. * (std::f64::consts::TAU * i as f64 / 32.).cos())
+                    .collect(),
+                v_mps: vec![2.5; 32],
+            },
+            Self::Pulse => {
+                let mut h = vec![10.; 32];
+                h[0] = 14.;
+                h[1] = 6.;
+                State {
+                    h_m: h,
+                    v_mps: vec![2.5; 32],
+                }
+            }
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Eigenmode {
+    pub n: usize,
+    pub mode: usize,
+    pub k: f64,
+    pub lambda_re: f64,
+    pub lambda_im: f64,
+    pub v_coeff_re: f64,
+    pub v_coeff_im: f64,
+    pub phase_speed_mps: f64,
+}
+impl Eigenmode {
+    pub fn new(p: Params, n: usize, mode: usize) -> Result<Self> {
+        // Restrict the validation fixture to strictly positive sin(k), safe branch.
+        if !p.valid()
+            || n < 3
+            || mode == 0
+            || mode >= n.div_ceil(2)
+            || 10. >= p.target_s * p.cap_mps
+        {
+            return Err("invalid linear eigenmode fixture".into());
+        }
+        let k = std::f64::consts::TAU * mode as f64 / n as f64;
+        let a = 1. + 4. * p.tau_s / p.target_s * (k.cos() - 1.);
+        let b = 4. * p.tau_s / p.target_s * k.sin();
+        let root_re = ((a.hypot(b) + a) / 2.).sqrt();
+        if root_re <= 0. {
+            return Err("invalid complex square root".into());
+        }
+        let root_im = b / (2. * root_re);
+        let lr = (root_re - 1.) / (2. * p.tau_s);
+        let li = root_im / (2. * p.tau_s);
+        let ar = 1. + p.tau_s * lr;
+        let ai = p.tau_s * li;
+        let den = p.target_s * (ar * ar + ai * ai);
+        Ok(Self {
+            n,
+            mode,
+            k,
+            lambda_re: lr,
+            lambda_im: li,
+            v_coeff_re: ar / den,
+            v_coeff_im: -ai / den,
+            phase_speed_mps: 10. / p.target_s - (p.ell_m + 10.) * li / k,
+        })
+    }
+    pub fn state(self, p: Params, t: f64) -> State {
+        let amp = 0.1 * (self.lambda_re * t).exp();
+        let phases: Vec<_> = (0..self.n)
+            .map(|i| self.k * i as f64 + self.lambda_im * t)
+            .collect();
+        State {
+            h_m: phases.iter().map(|&x| 10. + amp * x.cos()).collect(),
+            v_mps: phases
+                .iter()
+                .map(|&x| {
+                    10. / p.target_s + amp * (self.v_coeff_re * x.cos() - self.v_coeff_im * x.sin())
+                })
+                .collect(),
+        }
+    }
+}
+pub fn first_mode(h: &[f64]) -> [f64; 2] {
+    let g = mean(h);
+    let n = h.len() as f64;
+    let mut out = [0.; 2];
+    for (i, &x) in h.iter().enumerate() {
+        let k = std::f64::consts::TAU * i as f64 / n;
+        out[0] += (x - g) * k.cos();
+        out[1] += (x - g) * k.sin();
+    }
+    [2. * out[0] / n, 2. * out[1] / n]
+}
+#[cfg(test)]
+mod fixture_tests {
+    use super::*;
+    #[test]
+    fn frozen_fixtures_and_mode_equation() {
+        let p = Params::default();
+        for s in SCENARIOS {
+            let y = s.initial();
+            y.checked(p).unwrap();
+            assert!((mean(&y.h_m) - 10.).abs() < 1e-12);
+        }
+        for m in [1, 4, 8] {
+            let e = Eigenmode::new(p, 32, m).unwrap();
+            let r = e.lambda_re;
+            let i = e.lambda_im;
+            assert!((p.tau_s * (r * r - i * i) + r - (e.k.cos() - 1.) / p.target_s).abs() < 1e-12);
+            assert!((2. * p.tau_s * r * i + i - e.k.sin() / p.target_s).abs() < 1e-12);
+            e.state(p, 0.).checked(p).unwrap();
+        }
+    }
+}
