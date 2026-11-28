@@ -1,0 +1,69 @@
+{
+  "status": "G06_VERIFIED_SCOPED_NOT_RELEASE",
+  "baseline": "06bf65eb5f61e2a4e9c41cc98ff3bc38566a1544",
+  "branch": "research/akm2-g06-service-certificate-20261129",
+  "stage_commits_before_C10": [
+    "2ca3fcd388855ec16774142aaf9912e92d6c7011 R01 Freeze original Valley declaration and G06 feasibility scope",
+    "9972e3ccfdca4ad2b35d338e56d83512168f7354 R02 Bind literature and original native admission",
+    "1d55d341e7ecf5d93bbb3d11d08588bd48996e0a R03 Define exact intent measure and service graph",
+    "3eb5750bdd9ad9d36518106e8f3c3f223629cff2 R04 Prove nested timetable cut and constructive optimizer",
+    "d50eae3dfa04599f01779178ea8aa86666e99307 R05 Prove parent obligation and directed-coverage obstructions",
+    "121d207f27dd1cdd559aaaf6e62ab5e3f9e24db1 R06 Construct a separate paired service counterfactual",
+    "35d5c6542c9ec3ca8c57bcb98152bd795bcccc8f R07 Exact finite checks before implementation",
+    "1105a576a61d3b2c2cb4226a2c99c95edb5d8254 R08 Converge on scoped claims and alternatives",
+    "cd6e4d48bdda47c5b7f45213aa5cc13ffd9744f6 R09 Freeze computational contract",
+    "4e77a1ec526e28e60aab9a169b2230e83e2cc5c7 R10 Seal theory and begin coding after publication",
+    "ae0829558a969ac69c26c77f486c62f32744ec78 C01 Rebuild original native service census and lock theory-to-code contract",
+    "f55a29b06cc47785b0aff20f6cd25e5b7cd95af2 C02 Implement and test exact chronological suffix cut certificate",
+    "2eed1cbe76bac8edcba5ad830ece30e7c9572510 C03 Reconstruct exact original intent and timetable identities in Rust",
+    "22b917c3d349cfb169aea7bc4377d7de1890e4a2 C04 Certify original nested service graphs and parent-constrained bound",
+    "55d40a335e671eb7b26a5f7f3069f6a78a9c891c C05 Construct legal paired service certificate and native G06 entry point",
+    "cc1e637182350b195973b3c3ffc297c3c7804853 C06 Verify paired parent timing, legal turns, exact cuts and malformed inputs",
+    "4f5d487258a9ded8707358e5c1c7eb948ed4411b C07 Execute original service certificate and single authored paired-service scenario",
+    "16fcef1ddb3af9579960e902d48be374e2395840 C08 Measure disjoint static deficits and paired timetable margins; verify replay",
+    "747c289f2c431526cec48e24ad355c3735bf997c C09 Independently verify original exact source cuts and all paired schedules; add read-only frontend"
+  ],
+  "stage_C10": "this commit",
+  "theory": 10,
+  "coding": 10,
+  "dag": {
+    "status": "VALID_SCIENCE_PLAN_NOT_RELEASE",
+    "nodes": 12,
+    "scoped_or_accepted": 7,
+    "terminal": 7,
+    "attempts_used": 7,
+    "attempts_limit": 20,
+    "ready": [
+      "G07",
+      "G08"
+    ],
+    "next": [
+      "G07",
+      "G08"
+    ]
+  },
+  "independent": {
+    "status": "VERIFIED_SCOPED",
+    "reconstructed_bus_cohorts": 153036,
+    "calendar_legs": 918450,
+    "positive_interzonal_od_groups": 50794,
+    "exact_cut_certificates": 16,
+    "fixed_run_checks": 24,
+    "original_path_checks": 24,
+    "added_path_checks": 24,
+    "paired_cohort_checks": 36,
+    "exact_bus_parent_ceiling": "449403/800000",
+    "exact_alternative_pair_mass": "309966/3125",
+    "min_slacks_s": [
+      3141,
+      6750,
+      6741
+    ],
+    "scope": "independent exact decimal factor reconstruction, suffix min cut, parent and timetable witnesses; native census for car/freight; no physical road evolution"
+  },
+  "original_v03": "BLOCKED_UNCHANGED",
+  "native_subagent": "NOT_RUN_NO_TOOL",
+  "backup_destination": "/home/cosmosapjw/research_backups/metroflow_akm2_g06_service_certificate_20261129",
+  "backup_verification": "separate local receipt",
+  "next_action": "G07 first; G08 independently eligible, no automatic candidate admission"
+}

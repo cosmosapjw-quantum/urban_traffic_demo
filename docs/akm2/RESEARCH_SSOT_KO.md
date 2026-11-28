@@ -172,12 +172,16 @@ At most 20 attempts in current finite epoch. Terminated nodes stay terminal. Sco
         "G00"
       ],
       "requires_terminal": [],
-      "status": "READY",
+      "status": "VERIFIED_SCOPED",
       "lane": "service",
-      "attempts_used": 0,
+      "attempts_used": 1,
       "max_attempts": 2,
       "deliverable": "원본 owner registry와 capacity bound, 저비용 feasibility certificate; 명시적 별도 authored multimodal scenario 최대1",
-      "claim_gate": "원본 미지원 수요/parent obligation 불변; alternative identity 및 person/veh/cargo ledger"
+      "claim_gate": "원본 미지원 수요/parent obligation 불변; alternative identity 및 person/veh/cargo ledger",
+      "evidence": "artifacts/akm2_g06_service_certificate_20261129/C08_summary.json",
+      "last_attempt_result": "ORIGINAL_DIRECT_SERVICE_CUT_AND_CONDITIONAL_PAIRED_WITNESS_VERIFIED",
+      "scope": "original fixed manifest; exact bus OD/time/parent upper and native owner census; one separate authored service-level paired scenario, no dynamic city or release",
+      "next_action": "G07 causal routing/LUTI next; G08 independently eligible; retain original unmet ledger and do not auto-promote alternative service."
     },
     {
       "id": "G07",
@@ -281,3 +285,6 @@ G04 VERIFIED_SCOPED, 1/2 attempts. [G04 report](G04_PAIR_DYNAMICS_20261129_KO.md
 
 ## 10. 2026-11-29 G05: 인증형 marked transport와 donor meta-architecture
 G05 VERIFIED_SCOPED, attempts1/2. [G05 report](G05_CERTIFIED_MARKED_TRANSPORT_20261129_KO.md). M01–M10 preceding donor theory (VigilODE/Quartz pinned source, no donor mutation), then R01–R10 and C01–C10. Exact monotone readiness interval certificate, deterministic split/direct fallback, same-state induction, B=8 bounded extra divisions; physical closure distinct from arithmetic backend. Integer mass/birth/class/route conservation and delayed footprint credits A+O+D=K, ready-time FIFO with overtaking, no LWR equivalence. 96 paired physical configurations, 192 executions, all drained, canonical receipts equal, 345600 exact ledger ticks per backend. 32 probes, 29376/63699/4096 exact theory checks, independent2832 sampled ledgers/446521 completion records/208 quantile comparisons and1 coarse merge replay. Free pulse exact13.34375 vs common speed10s; merge dt.0625,k1 exact191.448676 vs mean177.994880s, marked W1 18.934868s; no full GCM equivalence. Spatial/velocity model errors remain, Bin2 not monotone vs Bin4. Probe divisions5120→1404, but exact merge577594→614451; four matched timing pairs inconsistent benefit. Direct protected reference, no speed-only promotion; optional Certified where warranted. 55 headless/19 Python tests; no new original-city run; V1 unchanged. G06/G07 READY; G08 eligible by terminal dependencies; no automatic candidate selection. AD/ALM scope and failed oracle retained.
+
+## 11. 2026-11-29 G06: 원본 서비스 cut과 별도 paired service witness
+G06 VERIFIED_SCOPED, attempts1/2. [G06 report](G06_SERVICE_CERTIFICATE_20261129_KO.md). Original Valley exact manifest recovered; actual native owner census rerun matches D09 apart from wall_s. 918450 legs, 120000 person-trip, 58801 vehicle-equivalent, 1000kg; bus30000 and24x40 seats. Exact decimal factorized bus measure, Q=16000000000/person. Proved tight ordered timetable suffix cut by greedy last-idle argument; 729 exact brute cases and1280 top-K exchange checks. Four one-way direct ODs no reverse; all bus return and full chain ceiling0. OD/declared-ready/fixed direct upper1.6769625 across18 legs and12 assigned runs, zero capacity-binding runs; parent upper0.56175375, exact uncompleted lower29999.43824625. Native original all-mode lower47884.03508925 person trips/1199.97870485 vehicle-equivalent/1.175kg; no overlapping deficit sum. One separate authored paired scenario akm2-g06-paired-service-24-v0, original runs retained unused in witness, 12 new dedicated pairs, 24 added carriers, fixed dep43200/75600 and authored ride3600s, original legal paths, 36 cohorts, 99.18912 activity mass/198.37824 conditional trips and29801.62176 unallocated; other modes unchanged/unassessed, no road-time or full fleet feasibility guarantee. Exact independent reconstruction of153036 bus cohorts,50794 interzonal groups,16 cuts,24 fixed run checks,48 legal paths and36 paired cohort witnesses. 61 headless and21 frontend tests. Native raw/summary byte replay. No new original V03 tick or acceptance; G07 READY and G08 eligible independently. AD/ALM in report, prior V1/AKM1/G04/G05 bytes unchanged.

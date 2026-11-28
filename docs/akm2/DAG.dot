@@ -13,7 +13,7 @@ digraph AKM2 {
   G01 -> G04;
   G05 [label="G05 Velocity/birth/순서 보존 수송 [VERIFIED_SCOPED]"];
   G02 -> G05;
-  G06 [label="G06 독립 서비스·활동 가능성 [READY]"];
+  G06 [label="G06 독립 서비스·활동 가능성 [VERIFIED_SCOPED]"];
   G00 -> G06;
   G07 [label="G07 경로와 지연 LUTI 과학 연구 [READY]"];
   G03 -> G07;
