@@ -461,3 +461,102 @@ mod integration_tests {
         assert!(a.clocks.iter().all(|x| x.min_u >= FLOOR - 1e-12));
     }
 }
+
+const ARCHIVE_SHA: &str = "22298f9d45c3416da18b10d8ed25cb43563a95912aefbb25a78b34e01be07c7f";
+
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+fn digest(raw: &[u8]) -> String {
+    format!("{:x}", Sha256::digest(raw))
+}
+#[derive(Deserialize)]
+struct OldCase {
+    status: String,
+    physical: Physical,
+}
+#[derive(Deserialize)]
+struct OldLab {
+    schema: String,
+    case_pairs_reached: usize,
+    cases: Vec<OldCase>,
+}
+fn read_archive(raw: &[u8]) -> Result<OldLab> {
+    if digest(raw) != ARCHIVE_SHA {
+        return Err("G05 archive identity mismatch".into());
+    }
+    let a: OldLab = serde_json::from_slice(raw).map_err(|e| e.to_string())?;
+    if a.schema != "metroflow_akm2_g05_v0"
+        || a.case_pairs_reached != 96
+        || a.cases.len() != 96
+        || a.cases.iter().any(|x| x.status != "EXECUTED_FOR_RESEARCH")
+    {
+        return Err("G05 reference scope mismatch".into());
+    }
+    Ok(a)
+}
+pub fn execute(archive: &[u8]) -> Result<Value> {
+    let old = read_archive(archive)?;
+    let mut rows = vec![];
+    let mut parity_count = 0;
+    let mut parity_failures = 0;
+    for geometry in [Geometry::Pulse, Geometry::Merge] {
+        for step_ticks in [8, 4, 2, 1] {
+            for segments in [1, 2, 4] {
+                for arm in ARMS {
+                    let config = Config {
+                        geometry,
+                        step_ticks,
+                        segments,
+                        model: arm.model(),
+                    };
+                    match run(geometry, step_ticks, segments, arm) {
+                        Ok(c) => {
+                            let parity =
+                                if matches!(arm, Arm::P3Static | Arm::P1Vacuum | Arm::P2Vacuum) {
+                                    let matches: Vec<_> = old
+                                        .cases
+                                        .iter()
+                                        .filter(|x| x.physical.config == config)
+                                        .collect();
+                                    if matches.len() != 1 {
+                                        return Err("ambiguous old case".into());
+                                    }
+                                    let same = equivalent(&matches[0].physical, &c.physical);
+                                    parity_count += 1;
+                                    parity_failures += usize::from(!same);
+                                    Some(same)
+                                } else {
+                                    None
+                                };
+                            let p = &c.physical;
+                            let full_mean =
+                                (p.completed == p.released && p.completed > 0).then(|| {
+                                    p.completed_age_tick_quanta as f64
+                                        / (p.completed * TICKS) as f64
+                                });
+                            let conditional_mean = (p.completed > 0).then(|| {
+                                p.completed_age_tick_quanta as f64 / (p.completed * TICKS) as f64
+                            });
+                            rows.push(json!({"status":"EXECUTED_FOR_RESEARCH","arm":arm,"config":config,"old_g05_physical_parity":parity,
+                    "full_mean_age_s":full_mean,"conditional_mean_age_s":conditional_mean,"case":c}));
+                        }
+                        Err(e) => rows
+                            .push(json!({"status":"BLOCKED","arm":arm,"config":config,"error":e})),
+                    }
+                }
+            }
+        }
+    }
+    let reached = rows
+        .iter()
+        .filter(|x| x["status"] == "EXECUTED_FOR_RESEARCH")
+        .count();
+    Ok(
+        json!({"schema":"metroflow_akm2_g08_v0","model_identity":"akm2-g08-matched-conditional-marked-clock-v0",
+        "scope":"matched G05 boundary physics; conditional preferred-speed marked clock versus mean and static calendar; no dynamic leader closure, original city or release",
+        "status":if reached==168&&parity_count==72&&parity_failures==0{"EXECUTED_FOR_RESEARCH"}else{"PARTIAL_RESEARCH"},
+        "reached":reached,"reference_sha256":ARCHIVE_SHA,"reference_parity_count":parity_count,"reference_parity_failures":parity_failures,
+        "clock_units_per_s":S,"quanta_per_vehicle":Q,"ticks_per_second":TICKS,
+        "cases":rows,"original_transport_ticks":0,"original_v03":"BLOCKED_UNCHANGED"}),
+    )
+}
