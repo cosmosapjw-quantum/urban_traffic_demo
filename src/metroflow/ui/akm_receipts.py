@@ -126,3 +126,28 @@ def read_akm_decision(path: str | Path, *, expected_sha256: str | None = None) -
             raise ValueError(f"invalid AKM decision {key}")
     return AKMDecisionView(data["schema"], data["status"], data["model_identity"],
                            data["scope"], digest, data)
+
+
+def read_akm_terminal_synthesis(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+    """Render the Rust terminal receipt; never infer transport or release status."""
+    raw = Path(path).read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest != expected_sha256:
+        raise ValueError("AKM terminal synthesis digest mismatch")
+    data = json.loads(raw, parse_constant=_reject_nonfinite)
+    if not isinstance(data, dict) or data.get("schema") != "akm_d13_terminal_synthesis_v1":
+        raise ValueError("unsupported AKM terminal synthesis schema")
+    if (data.get("status") != "TERMINAL_RESEARCH_NO_CANDIDATE"
+            or "candidate_selected" not in data or data["candidate_selected"] is not None
+            or data.get("original_v03_status") != "BLOCKED"):
+        raise ValueError("unsupported AKM terminal synthesis status")
+    questions = data.get("questions")
+    if (not isinstance(questions, list)
+            or not all(isinstance(q, dict) for q in questions)
+            or [q.get("id") for q in questions] != ["Q1", "Q2", "Q3", "Q4", "Q5"]):
+        raise ValueError("invalid AKM terminal question sequence")
+    for key in ("model_identity", "scope"):
+        if not isinstance(data.get(key), str) or not data[key]:
+            raise ValueError(f"invalid AKM terminal synthesis {key}")
+    return AKMDecisionView(data["schema"], data["status"], data["model_identity"],
+                           data["scope"], digest, data)
