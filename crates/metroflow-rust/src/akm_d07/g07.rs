@@ -292,3 +292,218 @@ mod spatial_tests {
         assert!(!get(&short, 81., "s").is_delivered());
     }
 }
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct BoundaryObservation {
+    node: String,
+    owners: Vec<usize>,
+    snapshot: DecisionObservation,
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct Medium {
+    time_s: u32,
+    graph_id: String,
+    installed: [bool; E],
+    published: Vec<Report>,
+    origin: DecisionObservation,
+    source: Decision,
+    boundaries: Vec<BoundaryObservation>,
+}
+fn medium(w: &mut World, c: FastConfig, info: &Information) -> CoreResult<Medium> {
+    let t = w.time as f64;
+    let model = route_model(w.graph.installed, w.graph.version)?;
+    let published = publications(w, c)?;
+    w.cursor = w.physical.passages.len();
+    let old = info.advance(&info.initial(), t, &w.reports)?;
+    let st = info.advance(&old, t, &published)?;
+    w.reports = st.reports().to_vec();
+    let origin = delivered(info, &st, &w.graph, "s", "origin")?;
+    let (_, decision) = model.decide(
+        &model.initial(),
+        &origin,
+        &Boundary {
+            time_s: t,
+            node: "s".into(),
+            incoming: None,
+        },
+        &pref(),
+        "d",
+        None,
+        &[
+            "approach".into(),
+            "bridge".into(),
+            "upper_exit".into(),
+            "exit".into(),
+        ],
+    )?;
+    let mut boundaries = vec![];
+    if c.reroute {
+        // One snapshot per actual ready boundary position, not one global view
+        // passed to every traveler. Prefix/partial crossing protected by old operator.
+        for node in ["x", "u", "v", "z"] {
+            let ids: Vec<_> = w
+                .owners
+                .iter()
+                .filter(|o| {
+                    o.phase == 1
+                        && o.cross == 0.
+                        && o.last_reroute.is_none_or(|s| t - s >= 40.)
+                        && o.route.as_ref().is_some_and(|r| {
+                            let i = idx(&r.links[r.position]).unwrap();
+                            HEAD[i] == node && o.distance >= L[i] && r.position + 1 < r.links.len()
+                        })
+                })
+                .map(|o| o.id)
+                .collect();
+            if ids.is_empty() {
+                continue;
+            }
+            let obs = delivered(info, &st, &w.graph, node, "en_route")?;
+            for &i in &ids {
+                if let Some(r) = try_reroute(&w.graph, &model, &mut w.owners[i], &obs, t)? {
+                    w.reroutes.push(r);
+                }
+            }
+            boundaries.push(BoundaryObservation {
+                node: node.into(),
+                owners: ids,
+                snapshot: obs,
+            });
+        }
+    }
+    for o in w.owners.iter_mut().filter(|x| x.route.is_none()) {
+        choose(&w.graph, o, &decision, c.seed)?;
+    }
+    w.source = Some(decision.clone());
+    Ok(Medium {
+        time_s: w.time,
+        graph_id: w.graph.id.clone(),
+        installed: w.graph.installed,
+        published,
+        origin,
+        source: decision,
+        boundaries,
+    })
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct FastRun {
+    config: FastConfig,
+    requested: usize,
+    births: Vec<u32>,
+    done: Vec<Option<f64>>,
+    access: AccessScore,
+    final_access: AccessScore,
+    cutoff_sample: Sample,
+    final_sample: Sample,
+    physical: Physical,
+    owners: Vec<Owner>,
+    graph_events: Vec<GraphEvent>,
+    reroutes: Vec<Reroute>,
+    samples: Vec<Sample>,
+    medium: Vec<Medium>,
+}
+fn births_for(p: usize) -> CoreResult<Vec<u32>> {
+    let n = (p * 5 / 6).min(JOBS as usize);
+    if n == 0 || n > MAX {
+        return Err(bad("activity support outside laboratory"));
+    }
+    Ok((0..n as u32).map(|i| CUTOFF * i / n as u32).collect())
+}
+pub fn fast(c: FastConfig, requested: usize) -> CoreResult<FastRun> {
+    if !(1..=360).contains(&requested) {
+        return Err(bad("G07 bounded activity population"));
+    }
+    let births = births_for(requested)?;
+    // Legacy World.config.reroute is not the new policy; only private
+    // storage/physical checks and operators are shared. No legacy wire emitted.
+    let mut w = World::new(Config {
+        interarrival_s: 4,
+        bypass: c.bypass,
+        reroute: false,
+        seed: c.seed,
+    })?;
+    let info = spatial_information(c.information)?;
+    let mut log = vec![];
+    let mut cutoff = None;
+    w.check_schedule(Some(&births))?;
+    while w.time < END {
+        let t = w.time;
+        if c.bypass && t == 300 {
+            w.graph_events
+                .push(w.graph.edit(&mut w.owners, t as f64, BYPASS, true)?);
+        }
+        if c.bypass && t == 540 && w.graph.installed[BYPASS] {
+            w.graph_events
+                .push(w.graph.edit(&mut w.owners, t as f64, BYPASS, false)?);
+        }
+        if t % 20 == 0 {
+            log.push(medium(&mut w, c, &info)?);
+        }
+        if births.binary_search(&t).is_ok() {
+            let mut o = initial_owner(w.owners.len(), t as f64);
+            choose(
+                &w.graph,
+                &mut o,
+                w.source
+                    .as_ref()
+                    .ok_or_else(|| bad("source decision absent"))?,
+                c.seed,
+            )?;
+            w.owners.push(o);
+        }
+        physical_step_with_incident(
+            &w.graph,
+            &mut w.owners,
+            &mut w.physical,
+            t as f64,
+            c.incident,
+        )?;
+        w.time += 1;
+        if w.time % 60 == 0 {
+            w.samples.push(w.sample()?);
+        }
+        if w.time == CUTOFF {
+            let done: Vec<_> = w.owners.iter().map(|o| o.done).collect();
+            let score = access_score(requested, &births, &done, CUTOFF)?;
+            let sample = w.sample()?;
+            if score.completed != sample.completed
+                || score.unfinished_supported != sample.pending + sample.on_road
+                || score.restricted_exposure_veh_s != w.physical.stock_integral
+            {
+                return Err(bad("online cutoff ledger"));
+            }
+            cutoff = Some((score, sample));
+        }
+    }
+    if c.bypass && w.graph.installed[BYPASS] {
+        w.graph_events
+            .push(w.graph.edit(&mut w.owners, END as f64, BYPASS, false)?);
+    }
+    w.check_schedule(Some(&births))?;
+    let (access, cutoff_sample) = cutoff.ok_or_else(|| bad("cutoff absent"))?;
+    let done: Vec<_> = w.owners.iter().map(|o| o.done).collect();
+    let final_access = access_score(requested, &births, &done, END)?;
+    let final_sample = w.sample()?;
+    if access != access_score(requested, &births, &done, CUTOFF)?
+        || final_access.restricted_exposure_veh_s != w.physical.stock_integral
+        || final_sample.completed + final_sample.pending + final_sample.on_road != births.len()
+    {
+        return Err(bad("final activity and online cutoff differ"));
+    }
+    Ok(FastRun {
+        config: c,
+        requested,
+        births,
+        done,
+        access,
+        final_access,
+        cutoff_sample,
+        final_sample,
+        physical: w.physical,
+        owners: w.owners,
+        graph_events: w.graph_events,
+        reroutes: w.reroutes,
+        samples: w.samples,
+        medium: log,
+    })
+}
