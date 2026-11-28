@@ -713,3 +713,426 @@ mod original_tests {
         assert!(p.original_direct_assigned_q > p.parent_aware_fixed_ceiling_q);
     }
 }
+
+const PAIR_LIMIT: usize = 12;
+const OUT_DEP: u64 = 43200;
+const HOME_DEP: u64 = 75600;
+const RIDE: u64 = 3600;
+const DAY: u64 = 86400;
+const SEATS_Q: u64 = 40 * Q;
+
+impl Source {
+    /// Exact declared directed-arc/turn topology, with stored nominal cost.
+    /// Cost is a route metric, not a guarantee of realized travel time.
+    pub fn path_cost(&self, od: &Od, path: &[String]) -> Result<f64> {
+        let o = self
+            .service_nodes
+            .get(&od.0)
+            .ok_or("missing source service node")?;
+        let d = self
+            .service_nodes
+            .get(&od.1)
+            .ok_or("missing destination service node")?;
+        let first = path.first().ok_or("empty road path")?;
+        let last = path.last().ok_or("empty road path")?;
+        if &self.arcs.get(first).ok_or("unknown first arc")?.0 != o
+            || &self.arcs.get(last).ok_or("unknown last arc")?.1 != d
+        {
+            return Err("route endpoint mismatch".into());
+        }
+        for p in path.windows(2) {
+            let a = self.arcs.get(&p[0]).ok_or("unknown arc")?;
+            let b = self.arcs.get(&p[1]).ok_or("unknown arc")?;
+            if a.1 != b.0
+                || !self
+                    .turns
+                    .get(&p[0])
+                    .is_some_and(|x| x.binary_search(&p[1]).is_ok())
+            {
+                return Err("illegal road turn".into());
+            }
+        }
+        let mut cost = 0.;
+        for arc in path {
+            cost += *self.costs.get(arc).ok_or("missing route cost")?;
+        }
+        if !cost.is_finite() {
+            return Err("nonfinite route cost".into());
+        }
+        Ok(cost)
+    }
+    pub fn original_path_checks(&self) -> Result<Vec<Value>> {
+        if self.declared_paths.len() != self.runs.len() {
+            return Err("original path/run count mismatch".into());
+        }
+        self.runs.iter().map(|r|{
+            let path=self.declared_paths.get(&r.slot.id).ok_or("missing original run path")?;
+            Ok(json!({"id":r.slot.id,"od":r.od,"path":path,"nominal_cost_s":self.path_cost(&r.od,path)?}))
+        }).collect()
+    }
+    /// Deterministic shortest-hop path in the graph of legal directed arcs.
+    /// Lexicographic order is inherited from BTreeMap and sorted turn lists.
+    pub fn path(&self, od: &Od) -> Result<Option<Vec<String>>> {
+        let o = self
+            .service_nodes
+            .get(&od.0)
+            .ok_or("missing source service node")?;
+        let d = self
+            .service_nodes
+            .get(&od.1)
+            .ok_or("missing destination service node")?;
+        if o == d {
+            return Ok(None);
+        }
+        let mut todo = VecDeque::new();
+        let mut pred = BTreeMap::<String, Option<String>>::new();
+        for (id, (a, _)) in &self.arcs {
+            if a == o {
+                todo.push_back(id.clone());
+                pred.insert(id.clone(), None);
+            }
+        }
+        while let Some(id) = todo.pop_front() {
+            if &self.arcs[&id].1 == d {
+                let mut path = vec![id.clone()];
+                let mut key = id;
+                while let Some(parent) = pred[&key].clone() {
+                    key = parent;
+                    path.push(key.clone());
+                }
+                path.reverse();
+                self.path_cost(od, &path)?;
+                return Ok(Some(path));
+            }
+            if let Some(turns) = self.turns.get(&id) {
+                for j in turns {
+                    if !pred.contains_key(j) {
+                        pred.insert(j.clone(), Some(id.clone()));
+                        todo.push_back(j.clone());
+                    }
+                }
+            }
+        }
+        Ok(None)
+    }
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct PairedAllocation {
+    pub cohort_id: u64,
+    pub outward_leg: String,
+    pub return_leg: String,
+    pub mass_q: u64,
+    pub purpose: String,
+    pub out_ready_s: u64,
+    pub out_complete_s: u64,
+    pub return_ready_s: u64,
+    pub return_complete_s: u64,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct PairedRun {
+    pub id: String,
+    pub od: Od,
+    pub departure_s: u64,
+    pub scheduled_ride_s: u64,
+    pub capacity_q: u64,
+    pub path: Vec<String>,
+    pub nominal_cost_s: f64,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct PairedGroup {
+    pub od: Od,
+    pub demand_q: u64,
+    pub matched_pair_q: u64,
+    pub outward: PairedRun,
+    pub home: PairedRun,
+    pub allocations: Vec<PairedAllocation>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Considered {
+    pub od: Od,
+    pub demand_q: u64,
+    pub reward_upper_q: u64,
+    pub decision: String,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Alternative {
+    pub scenario_identity: String,
+    pub scope: String,
+    pub declared_original_runs: usize,
+    pub original_run_ids_unused_in_witness: Vec<String>,
+    pub added_runs: usize,
+    pub total_declared_runs: usize,
+    pub added_seat_capacity_q: u64,
+    pub positive_interzonal_groups: usize,
+    pub considered_groups: Vec<Considered>,
+    pub selected_groups: Vec<PairedGroup>,
+    pub full_activity_chain_mass_q: u64,
+    pub conditional_bus_completed_trip_q: u64,
+    pub unallocated_bus_trip_q: u64,
+    pub unused_added_seat_capacity_q: u64,
+    pub same_bus_demand_q: u64,
+}
+fn paired_times(c: &Cohort, dwell: u64) -> Result<[u64; 4]> {
+    let out_ready = add(c.outward[1], c.origin_access_s)?;
+    let out_complete = add(add(OUT_DEP, RIDE)?, c.destination_access_s)?;
+    let home_ready = add(
+        c.home[1].max(add(out_complete, dwell)?),
+        c.destination_access_s,
+    )?;
+    let home_complete = add(add(HOME_DEP, RIDE)?, c.origin_access_s)?;
+    Ok([out_ready, out_complete, home_ready, home_complete])
+}
+pub fn alternative_certificate(s: &Source) -> Result<Alternative> {
+    let mut groups = BTreeMap::<Od, Vec<&Cohort>>::new();
+    for c in &s.cohorts {
+        if !c.intrazonal && c.origin != c.destination {
+            groups
+                .entry((c.origin.clone(), c.destination.clone()))
+                .or_default()
+                .push(c);
+        }
+    }
+    let count = groups.len();
+    let mut ranked = groups
+        .into_iter()
+        .map(|(od, cs)| Ok((sum(cs.iter().map(|c| c.mass_q))?, od, cs)))
+        .collect::<Result<Vec<_>>>()?;
+    ranked.sort_by(|a, b| b.0.min(SEATS_Q).cmp(&a.0.min(SEATS_Q)).then(a.1.cmp(&b.1)));
+    let mut selected = Vec::new();
+    let mut considered = Vec::new();
+    for (demand, od, cs) in ranked {
+        if selected.len() == PAIR_LIMIT {
+            break;
+        }
+        let reward = mul(2, demand.min(SEATS_Q))?;
+        let times = cs
+            .iter()
+            .map(|c| paired_times(c, s.dwell_s))
+            .collect::<Result<Vec<_>>>()?;
+        let mut record = Considered {
+            od: od.clone(),
+            demand_q: demand,
+            reward_upper_q: reward,
+            decision: String::new(),
+        };
+        if times
+            .iter()
+            .any(|x| x[0] > OUT_DEP || x[2] > HOME_DEP || x[3] > DAY)
+        {
+            record.decision = "TIME_WINDOW_NOT_ADMITTED".into();
+            considered.push(record);
+            continue;
+        }
+        let reverse = (od.1.clone(), od.0.clone());
+        let Some(forward_path) = s.path(&od)? else {
+            record.decision = "NO_FORWARD_LEGAL_PATH".into();
+            considered.push(record);
+            continue;
+        };
+        let Some(reverse_path) = s.path(&reverse)? else {
+            record.decision = "NO_RETURN_LEGAL_PATH".into();
+            considered.push(record);
+            continue;
+        };
+        let forward_cost = s.path_cost(&od, &forward_path)?;
+        let reverse_cost = s.path_cost(&reverse, &reverse_path)?;
+        if forward_cost > RIDE as f64 || reverse_cost > RIDE as f64 {
+            record.decision = "NOMINAL_ROUTE_COST_EXCEEDS_AUTHORED_DURATION".into();
+            considered.push(record);
+            continue;
+        }
+        let id = format!("g06-paired-{:02}", selected.len() + 1);
+        let matched = demand.min(SEATS_Q);
+        let mut left = matched;
+        let mut allocation = Vec::new();
+        for (c, t) in cs.iter().zip(times) {
+            if left == 0 {
+                break;
+            }
+            let mass = left.min(c.mass_q);
+            left -= mass;
+            allocation.push(PairedAllocation {
+                cohort_id: c.id,
+                outward_leg: format!("c{}:out", c.id),
+                return_leg: format!("c{}:home", c.id),
+                mass_q: mass,
+                purpose: c.purpose.clone(),
+                out_ready_s: t[0],
+                out_complete_s: t[1],
+                return_ready_s: t[2],
+                return_complete_s: t[3],
+            });
+        }
+        if left != 0 {
+            return Err("paired allocation mass missing".into());
+        }
+        selected.push(PairedGroup {
+            od: od.clone(),
+            demand_q: demand,
+            matched_pair_q: matched,
+            outward: PairedRun {
+                id: format!("{id}:out"),
+                od: od.clone(),
+                departure_s: OUT_DEP,
+                scheduled_ride_s: RIDE,
+                capacity_q: SEATS_Q,
+                path: forward_path,
+                nominal_cost_s: forward_cost,
+            },
+            home: PairedRun {
+                id: format!("{id}:home"),
+                od: reverse,
+                departure_s: HOME_DEP,
+                scheduled_ride_s: RIDE,
+                capacity_q: SEATS_Q,
+                path: reverse_path,
+                nominal_cost_s: reverse_cost,
+            },
+            allocations: allocation,
+        });
+        record.decision = "ADMITTED".into();
+        considered.push(record);
+    }
+    let mass = sum(selected.iter().map(|x| x.matched_pair_q))?;
+    let complete = mul(2, mass)?;
+    let demand = mul(2, sum(s.cohorts.iter().map(|x| x.mass_q))?)?;
+    let added = selected.len() * 2;
+    let seats = mul(added as u64, SEATS_Q)?;
+    if complete > demand || complete > seats {
+        return Err("paired allocation bound".into());
+    }
+    Ok(Alternative{scenario_identity:"akm2-g06-paired-service-24-v0".into(),
+        scope:"authored dedicated noninteracting carriers with fixed scheduled ride times; same original demand, original runs unused in this witness, no road simulation or release credit".into(),
+        declared_original_runs:s.runs.len(),original_run_ids_unused_in_witness:s.runs.iter().map(|r|r.slot.id.clone()).collect(),
+        added_runs:added,total_declared_runs:s.runs.len()+added,added_seat_capacity_q:seats,
+        positive_interzonal_groups:count,considered_groups:considered,selected_groups:selected,
+        full_activity_chain_mass_q:mass,conditional_bus_completed_trip_q:complete,
+        unallocated_bus_trip_q:demand-complete,unused_added_seat_capacity_q:seats-complete,same_bus_demand_q:demand})
+}
+
+fn close(a: f64, b: f64) -> Result<()> {
+    if a.is_finite() && b.is_finite() && (a - b).abs() <= 1e-7 {
+        Ok(())
+    } else {
+        Err(format!("native support comparison differs: {a} vs {b}"))
+    }
+}
+fn num(v: &Value, p: &str) -> Result<f64> {
+    v.pointer(p)
+        .and_then(Value::as_f64)
+        .ok_or_else(|| format!("missing native numeric field {p}"))
+}
+fn persons(q: u64) -> f64 {
+    q as f64 / Q as f64
+}
+pub fn receipt(manifest: &[u8], native_raw: &[u8]) -> Result<Value> {
+    let s = read_source(manifest)?;
+    let native: Value = serde_json::from_slice(native_raw).map_err(|e| e.to_string())?;
+    if native["schema"] != "akm_d09_support_v1"
+        || native["status"] != "EXECUTED_FOR_REVIEW"
+        || native["manifest_sha256"] != SOURCE_SHA
+        || native["executable_sha256"]
+            != "45490cf4c73867f96a221bf99a2f8c8354e08935a5a4eb700f4c1dafc38e035a"
+        || native["calendar_legs"] != s.calendar_legs
+        || native["unsupported_legs"] != 610820
+    {
+        return Err("native census identity or schema mismatch".into());
+    }
+    let original = original_certificate(&s)?;
+    let paths = s.original_path_checks()?;
+    let alt = alternative_certificate(&s)?;
+    let bus = persons(original.bus_person_demand_q);
+    let bus_ceiling = persons(original.parent_aware_fixed_ceiling_q);
+    let car = 12. * bus / 5.;
+    let noncar = 3. * bus / 5.;
+    let noncar_ceiling = 3. * persons(s.noncar_intrazonal_bus_equivalent_q) / 5.;
+    let mut direct_bus = 0.;
+    let mut direct_bus_loss = 0.;
+    let mut direct_car_loss = 0.;
+    let mut direct_noncar_loss = 0.;
+    let mut freight_veh = 0.;
+    let mut freight_kg = 0.;
+    let mut direct_bus_zero_legs = 0.;
+    for g in native["groups"].as_array().ok_or("native groups missing")? {
+        match g["mode"].as_str() {
+            Some("\"bus\"") => {
+                direct_bus += num(g, "/amounts/0")?;
+                direct_bus_loss += num(g, "/direct_uncompleted_lower_bound/0")?;
+                direct_bus_zero_legs += num(g, "/zero_direct_support_legs")?;
+            }
+            Some("\"car\"") => direct_car_loss += num(g, "/direct_uncompleted_lower_bound/0")?,
+            Some("\"noncar\"") => {
+                direct_noncar_loss += num(g, "/direct_uncompleted_lower_bound/0")?
+            }
+            Some("\"freight\"") => {
+                freight_veh += num(g, "/amounts/1")? - num(g, "/direct_uncompleted_lower_bound/1")?;
+                freight_kg += num(g, "/amounts/2")? - num(g, "/direct_uncompleted_lower_bound/2")?;
+            }
+            _ => return Err("unknown native mode".into()),
+        }
+    }
+    close(direct_bus, bus)?;
+    close(
+        direct_bus - direct_bus_loss,
+        persons(original.original_direct_assigned_q),
+    )?;
+    close(
+        direct_bus_zero_legs,
+        (original.bus_leg_count - original.original_direct_supported_legs) as f64,
+    )?;
+    close(direct_car_loss, 0.)?;
+    close(direct_noncar_loss, noncar - noncar_ceiling)?;
+    let terminal = native["windows"]
+        .as_array()
+        .and_then(|x| x.last())
+        .ok_or("native terminal window")?;
+    close(num(terminal, "/time_s")?, DAY as f64)?;
+    let cargo = s.cargo_millikg as f64 / 1000.;
+    let requested = [
+        car + bus + noncar,
+        car / 1.25 + bus / 25. + cargo / 1000.,
+        cargo,
+    ];
+    let ceiling = [
+        car + bus_ceiling + noncar_ceiling,
+        car / 1.25 + bus_ceiling / 25. + freight_veh,
+        freight_kg,
+    ];
+    let unmet: [f64; 3] = std::array::from_fn(|i| requested[i] - ceiling[i]);
+    for i in 0..3 {
+        close(requested[i], num(terminal, &format!("/requested/{i}"))?)?;
+        close(
+            ceiling[i],
+            num(terminal, &format!("/optimistic_completion_ceiling/{i}"))?,
+        )?;
+        close(
+            unmet[i],
+            num(terminal, &format!("/uncompleted_lower_bound/{i}"))?,
+        )?;
+    }
+    Ok(
+        json!({"schema":"metroflow_akm2_g06_v0","model_identity":"akm2-g06-static-service-certificate-v0",
+        "status":"VERIFIED_SCOPED","scope":"static original service upper bound and separate authored paired-service feasible allocation; no transport tick, no product release",
+        "manifest_sha256":SOURCE_SHA,"native_census_sha256":format!("{:x}",Sha256::digest(native_raw)),
+        "city_identity":s.city_identity,"schedule_identity":s.schedule_identity,"static_identity":s.static_identity,
+        "quanta_per_person":Q,"calendar_legs":s.calendar_legs,"source_unsupported_legs_native":native["unsupported_legs"],
+        "original":original,"original_route_checks":paths,"alternative":alt,
+        "original_all_mode_bound":{"requested":requested,"optimistic_completion_ceiling":ceiling,"uncompleted_lower_bound":unmet,
+            "units":["person-trip","vehicle-equivalent intent","kg cargo"],"car_person_requested":car,"bus_person_requested":bus,
+            "noncar_person_requested":noncar,"car_person_ceiling":car,"bus_person_ceiling":bus_ceiling,
+            "noncar_person_ceiling":noncar_ceiling,"freight_vehicle_ceiling":freight_veh,"freight_cargo_ceiling_kg":freight_kg,
+            "scope":"capacity/parent necessary upper bound, not realized completion"},
+        "alternative_unassessed_other_modes":{"car_person_requested":car,"car_vehicle_equivalent_requested":car/1.25,
+            "noncar_person_requested":noncar,"noncar_vehicle_equivalent_requested":0.,
+            "freight_cargo_requested_kg":cargo,"freight_vehicle_equivalent_requested":cargo/1000.,
+            "status":"UNCHANGED_DEMAND_NOT_ASSIGNED_BY_THIS_CERTIFICATE"},
+        "alternative_bus_intent_ledger":{"requested_person_trips":bus,
+            "conditional_assigned_person_trips":persons(alt.conditional_bus_completed_trip_q),
+            "unallocated_person_trips":persons(alt.unallocated_bus_trip_q),
+            "requested_vehicle_equivalent":bus/25.,
+            "conditional_assigned_vehicle_equivalent":persons(alt.conditional_bus_completed_trip_q)/25.,
+            "unallocated_vehicle_equivalent":persons(alt.unallocated_bus_trip_q)/25.,
+            "physical_runs_are_separate":true},
+        "native_support_reproduced":true,"original_transport_ticks":0,"original_v03":"BLOCKED_UNCHANGED"}),
+    )
+}
