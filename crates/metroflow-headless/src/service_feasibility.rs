@@ -125,3 +125,377 @@ mod cut_tests {
         assert_eq!(c.unserved_q, 5);
     }
 }
+
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+pub const SOURCE_SHA: &str = "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3";
+type Profile = Vec<(f64, f64, f64)>;
+type Target = (usize, usize, usize, f64, f64, bool, Vec<(usize, f64)>);
+type ActivityRow = (
+    String,
+    String,
+    Option<String>,
+    Option<String>,
+    Vec<(f64, f64)>,
+    Vec<(f64, f64)>,
+    f64,
+);
+#[derive(Deserialize)]
+struct Calendar {
+    config: Vec<f64>,
+    homes: Vec<(usize, f64, u64)>,
+    targets: Vec<Target>,
+    modes: Vec<(usize, usize, f64, f64, bool)>,
+    labels: Vec<String>,
+    constants: Vec<usize>,
+    laws: Vec<(usize, usize, usize, usize)>,
+    profiles: Vec<Profile>,
+    freight: Vec<(String, usize, f64)>,
+    city_identity: String,
+    schedule_identity: String,
+}
+#[derive(Deserialize)]
+struct Static {
+    activities: Vec<ActivityRow>,
+    intrazonal_laws: Vec<(String, Vec<(f64, f64)>)>,
+    corridors: Vec<(String, String, String, f64, f64, f64)>,
+    corridor_routes: Vec<(String, Vec<String>)>,
+    route_arcs: Vec<(String, String, String)>,
+    route_costs: Vec<(String, f64)>,
+    allowed_turns: Vec<(String, String)>,
+    city_identity: String,
+    schedule_identity: String,
+    identity: String,
+}
+#[derive(Deserialize)]
+struct Manifest {
+    schema: String,
+    calendar: Calendar,
+    #[serde(rename = "static")]
+    static_data: Static,
+}
+#[derive(Clone, Debug)]
+struct Activity {
+    block: String,
+    service: String,
+    native_max: f64,
+    conservative_max_s: u64,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Cohort {
+    pub id: u64,
+    pub origin: String,
+    pub destination: String,
+    pub purpose: String,
+    pub mass_q: u64,
+    pub outward: [u64; 2],
+    pub home: [u64; 2],
+    pub out_ready_s: u64,
+    pub home_ready_s: u64,
+    pub origin_access_s: u64,
+    pub destination_access_s: u64,
+    pub intrazonal: bool,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct OriginalRun {
+    pub od: Od,
+    pub slot: Slot,
+}
+#[derive(Clone, Debug)]
+pub struct Source {
+    pub cohorts: Vec<Cohort>,
+    pub runs: Vec<OriginalRun>,
+    pub noncar_intrazonal_bus_equivalent_q: u64,
+    pub noncar_interzonal_legs: u64,
+    pub calendar_legs: u64,
+    pub cargo_millikg: u64,
+    pub dwell_s: u64,
+    pub city_identity: String,
+    pub schedule_identity: String,
+    pub static_identity: String,
+    pub service_nodes: BTreeMap<String, String>,
+    arcs: BTreeMap<String, (String, String)>,
+    costs: BTreeMap<String, f64>,
+    turns: BTreeMap<String, Vec<String>>,
+    declared_paths: BTreeMap<String, Vec<String>>,
+}
+fn integer(x: f64) -> Result<u64> {
+    if !x.is_finite() || x < 0. || x > 1e12 || x.fract() != 0. {
+        return Err("nonintegral frozen declaration".into());
+    }
+    Ok(x as u64)
+}
+fn ceil_second(x: f64) -> Result<u64> {
+    integer(x.ceil())
+}
+fn mul(a: u64, b: u64) -> Result<u64> {
+    a.checked_mul(b)
+        .ok_or_else(|| "mass product overflow".into())
+}
+fn window(profiles: &[Profile], i: usize) -> Result<[u64; 2]> {
+    let p = profiles.get(i).ok_or("missing profile")?;
+    if p.len() != 1 || p[0].2 != 1.0 || p[0].0 >= p[0].1 {
+        return Err("non-single-window passenger profile".into());
+    }
+    Ok([integer(p[0].0)?, integer(p[0].1)?])
+}
+pub fn read_source(raw: &[u8]) -> Result<Source> {
+    if format!("{:x}", Sha256::digest(raw)) != SOURCE_SHA {
+        return Err("original manifest SHA256 mismatch".into());
+    }
+    let x: Manifest = serde_json::from_slice(raw).map_err(|e| e.to_string())?;
+    let c = x.calendar;
+    let s = x.static_data;
+    if x.schema != "metroflow_native_declaration_v1"
+        || c.city_identity != s.city_identity
+        || c.schedule_identity != s.schedule_identity
+        || c.config != vec![100000., 0.2, 0., 3600., 1000.]
+        || c.constants.len() != 8
+        || c.constants[0] != 0
+    {
+        return Err("frozen schema or binding mismatch".into());
+    }
+    let label = |i: usize| c.labels.get(i).ok_or_else(|| "missing label".to_string());
+    let expected = [
+        ("\"car\"", 0.6, 1.25, false),
+        ("\"bus\"", 0.25, 25., false),
+        ("\"noncar\"", 0.15, 1., true),
+    ];
+    if c.modes.len() != 3 {
+        return Err("frozen mode count".into());
+    }
+    for (m, ex) in c.modes.iter().zip(expected) {
+        if label(m.0)?.as_str() != ex.0 || (m.2, m.3, m.4) != (ex.1, ex.2, ex.3) {
+            return Err("frozen mode identity".into());
+        }
+    }
+    let mut activities = BTreeMap::new();
+    let mut nodes = BTreeMap::new();
+    for (name, block, _, service, _, law, max) in s.activities {
+        let service = service.ok_or("missing declared service node")?;
+        if law.is_empty()
+            || !max.is_finite()
+            || max < 0.
+            || law
+                .iter()
+                .any(|(t, p)| !t.is_finite() || *t < 0. || !p.is_finite() || *p < 0.)
+        {
+            return Err("invalid access law".into());
+        }
+        let bound = law.iter().map(|x| x.0).fold(max, f64::max);
+        if let Some(old) = nodes.insert(block.clone(), service.clone()) {
+            if old != service {
+                return Err("multiple service nodes in one block".into());
+            }
+        }
+        if activities
+            .insert(
+                name,
+                Activity {
+                    block,
+                    service,
+                    native_max: max,
+                    conservative_max_s: ceil_second(bound)?,
+                },
+            )
+            .is_some()
+        {
+            return Err("duplicate activity".into());
+        }
+    }
+    let static_laws: BTreeSet<_> = s.intrazonal_laws.iter().map(|x| x.0.as_str()).collect();
+    let mut laws = BTreeSet::new();
+    for (h, d, p, l) in &c.laws {
+        if *l == 0 || !static_laws.contains(label(*l)?.as_str()) || !laws.insert((*h, *d, *p)) {
+            return Err("intrazonal law identity mismatch".into());
+        }
+    }
+    let mut cohorts = Vec::new();
+    let mut next_cohort = 0u64;
+    let mut intra = 0u64;
+    let mut noncar_interzonal_legs = 0u64;
+    let mut calendar_legs = 0u64;
+    let home_total = sum(c
+        .homes
+        .iter()
+        .map(|x| integer(x.1))
+        .collect::<Result<Vec<_>>>()?)?;
+    if home_total != 100000 {
+        return Err("population factor mismatch".into());
+    }
+    for &(h, hm, stationary) in &c.homes {
+        let home = activities.get(label(h)?).ok_or("missing home activity")?;
+        for (purpose, po, pr, total, support, external, ds) in &c.targets {
+            if *external || integer(*support)? != 40000 {
+                return Err("unsupported factorized domain".into());
+            }
+            let dest_total = sum(ds
+                .iter()
+                .map(|x| integer(x.1))
+                .collect::<Result<Vec<_>>>()?)?;
+            if dest_total != 40000 {
+                return Err("destination factor sum mismatch".into());
+            }
+            let outward = window(&c.profiles, *po)?;
+            let back = window(&c.profiles, *pr)?;
+            let total = integer(*total)?;
+            for &(d, dm) in ds {
+                let n = mul(mul(total, integer(hm)?)?, integer(dm)?)?;
+                if n == 0 {
+                    continue;
+                }
+                let dest = activities
+                    .get(label(d)?)
+                    .ok_or("missing destination activity")?;
+                if home.service.is_empty() || dest.service.is_empty() {
+                    return Err("empty service node".into());
+                }
+                let intrazonal = laws.contains(&(h, d, *purpose));
+                if intrazonal {
+                    intra = add(intra, mul(2, n)?)?;
+                } else {
+                    noncar_interzonal_legs = add(noncar_interzonal_legs, 2)?;
+                }
+                // Native mode iteration is car, bus, noncar. Cohort identity is
+                // incremented for each positive mode and skips stationary IDs.
+                let id = add(next_cohort, 1)?;
+                cohorts.push(Cohort {
+                    id,
+                    origin: home.block.clone(),
+                    destination: dest.block.clone(),
+                    purpose: label(*purpose)?.clone(),
+                    mass_q: n,
+                    outward,
+                    home: back,
+                    out_ready_s: ceil_second(outward[1] as f64 + home.native_max)?,
+                    home_ready_s: ceil_second(back[1] as f64 + dest.native_max)?,
+                    origin_access_s: home.conservative_max_s,
+                    destination_access_s: dest.conservative_max_s,
+                    intrazonal,
+                });
+                next_cohort = add(next_cohort, 3)?;
+                calendar_legs = add(calendar_legs, 6)?;
+            }
+        }
+        next_cohort = add(next_cohort, stationary)?;
+    }
+    let freight_count = c.freight.len() as u64;
+    let mut cargo = 0u64;
+    for (_, _, kg) in c.freight {
+        let x = kg * 1000.;
+        if !x.is_finite() || x < 0. || (x - x.round()).abs() > 1e-8 {
+            return Err("freight lattice mismatch".into());
+        }
+        cargo = add(cargo, integer(x.round())?)?;
+    }
+    calendar_legs = add(calendar_legs, freight_count)?;
+    let mut runs = Vec::new();
+    let mut ids = BTreeSet::new();
+    let mut times = BTreeSet::new();
+    for (id, o, d, t, seats, _) in s.corridors {
+        let dep = integer(t)?;
+        let cap = mul(integer(seats)?, Q)?;
+        if !nodes.contains_key(&o)
+            || !nodes.contains_key(&d)
+            || !ids.insert(id.clone())
+            || !times.insert((o.clone(), d.clone(), dep))
+        {
+            return Err("invalid/duplicate frozen service run".into());
+        }
+        runs.push(OriginalRun {
+            od: (o, d),
+            slot: Slot {
+                id,
+                departure_s: dep,
+                capacity_q: cap,
+            },
+        });
+    }
+    runs.sort_by(|a, b| {
+        a.od.cmp(&b.od)
+            .then(a.slot.departure_s.cmp(&b.slot.departure_s))
+    });
+    let mut arcs = BTreeMap::new();
+    for (id, o, d) in s.route_arcs {
+        if arcs.insert(id, (o, d)).is_some() {
+            return Err("duplicate road arc".into());
+        }
+    }
+    let mut costs = BTreeMap::new();
+    for (id, cost) in s.route_costs {
+        if !cost.is_finite()
+            || cost < 0.
+            || !arcs.contains_key(&id)
+            || costs.insert(id, cost).is_some()
+        {
+            return Err("invalid road cost".into());
+        }
+    }
+    if costs.len() != arcs.len() {
+        return Err("missing arc costs".into());
+    }
+    let mut turns = BTreeMap::<String, Vec<String>>::new();
+    for (a, b) in s.allowed_turns {
+        if arcs.get(&a).ok_or("unknown turn arc")?.1 != arcs.get(&b).ok_or("unknown turn arc")?.0 {
+            return Err("disconnected turn".into());
+        }
+        turns.entry(a).or_default().push(b);
+    }
+    for t in turns.values_mut() {
+        t.sort();
+        t.dedup();
+    }
+    let declared_paths = s.corridor_routes.into_iter().collect();
+    let source = Source {
+        cohorts,
+        runs,
+        noncar_intrazonal_bus_equivalent_q: intra,
+        noncar_interzonal_legs,
+        calendar_legs,
+        cargo_millikg: cargo,
+        dwell_s: integer(c.config[3])?,
+        city_identity: c.city_identity,
+        schedule_identity: c.schedule_identity,
+        static_identity: s.identity,
+        service_nodes: nodes,
+        arcs,
+        costs,
+        turns,
+        declared_paths,
+    };
+    if source.calendar_legs != 918450
+        || source.cohorts.len() != 153036
+        || source.runs.len() != 24
+        || source.cargo_millikg != 1_000_000
+        || mul(2, sum(source.cohorts.iter().map(|x| x.mass_q))?)? != mul(30000, Q)?
+    {
+        return Err("original factorized source totals differ".into());
+    }
+    Ok(source)
+}
+#[cfg(test)]
+fn fixture() -> Vec<u8> {
+    std::fs::read(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../artifacts/akm2_g06_service_certificate_20261129/valley-original.manifest.json"
+    ))
+    .unwrap()
+}
+#[cfg(test)]
+mod source_tests {
+    use super::*;
+    #[test]
+    fn frozen_factorized_source_and_invalid_identity() {
+        let raw = fixture();
+        let s = read_source(&raw).unwrap();
+        assert_eq!(s.cohorts.len(), 153036);
+        assert_eq!(
+            sum(s.runs.iter().map(|x| x.slot.capacity_q)).unwrap(),
+            960 * Q
+        );
+        assert_eq!(s.noncar_interzonal_legs, 304764);
+        let mut bad = raw;
+        bad.push(b' ');
+        assert!(read_source(&bad).is_err());
+    }
+}
