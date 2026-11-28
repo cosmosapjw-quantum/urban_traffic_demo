@@ -154,12 +154,16 @@ At most 20 attempts in current finite epoch. Terminated nodes stay terminal. Sco
         "G02"
       ],
       "requires_terminal": [],
-      "status": "READY",
+      "status": "VERIFIED_SCOPED",
       "lane": "transport",
-      "attempts_used": 0,
+      "attempts_used": 1,
       "max_attempts": 2,
       "deliverable": "P1 양의 joint quadrature 또는 P3 marked cumulative 비교, D13 witness와 자유류/혼잡 곡선, complexity ladder",
-      "claim_gate": "같은 source/geometry에서 birth/age/first-passage, finite backward supply 및 class footprints; no mass prune"
+      "claim_gate": "같은 source/geometry에서 birth/age/first-passage, finite backward supply 및 class footprints; no mass prune",
+      "evidence": "artifacts/akm2_g05_certified_transport_20261129/C08_summary.json",
+      "last_attempt_result": "MARKED_CREDIT_TRANSPORT_AND_EXACT_CERTIFIED_BACKEND_VERIFIED_SCOPED",
+      "scope": "finite positive velocity/birth/class/route measure, delayed footprint-credit supply, 96 matched discrete cases; no full GCM, pair closure, LWR equivalence or release",
+      "next_action": "G06 and G07 independently; G08 candidate comparison now eligible after G04/G05 terminal. No performance-only promotion."
     },
     {
       "id": "G06",
@@ -274,3 +278,6 @@ Rust 실행: cargo run --offline --release -q -p metroflow-headless --bin metrof
 
 ## 9. 2026-11-29 G04: 동역학적 gap/leader 연구
 G04 VERIFIED_SCOPED, 1/2 attempts. [G04 report](G04_PAIR_DYNAMICS_20261129_KO.md). Ordered OVM and annealed mean-leader reference: exact S'=2 Cov(h,w-v), neighbor hierarchy, same local joint (h,v) but different ordered derivative -4/-2m²/s. Pair-source quotient-rule extension derived, source law unresolved. Conditional invariant cone tau<=s0(1-s0/T) and SSPRK2 proved; finite Fourier stability and long-wave speed -ell/T, known OVM dispersion attribution. 10368 exact cone cases and 96 discriminant checks, 605 numerical spectral cases evaluated. 40 trajectories and12 exact-mode runs native Rust, 52/52; min observed order1.999449, fine max scaled error6.41065e-6, max gap-sum drift2.84217e-13m. Cosine sine projection at8s ordered-.678927m vs annealed2.5934e-16m; same density, distinct variance/hazard. Independent840 observations,10 RK4 reruns and12 complex modes; max fine final gap/speed errors5.04571e-5m/1.20139e-5m/s. Passive AKM response separate, not physical feedback. Scoped headless47, Python17 tests. G05/G06/G07 independently READY; no production candidate admission, no city retry or release gate change. AD/ALM in report; exact source/receipt identity and old AKM1 preserved, V1 PLAN byte-identical.
+
+## 10. 2026-11-29 G05: 인증형 marked transport와 donor meta-architecture
+G05 VERIFIED_SCOPED, attempts1/2. [G05 report](G05_CERTIFIED_MARKED_TRANSPORT_20261129_KO.md). M01–M10 preceding donor theory (VigilODE/Quartz pinned source, no donor mutation), then R01–R10 and C01–C10. Exact monotone readiness interval certificate, deterministic split/direct fallback, same-state induction, B=8 bounded extra divisions; physical closure distinct from arithmetic backend. Integer mass/birth/class/route conservation and delayed footprint credits A+O+D=K, ready-time FIFO with overtaking, no LWR equivalence. 96 paired physical configurations, 192 executions, all drained, canonical receipts equal, 345600 exact ledger ticks per backend. 32 probes, 29376/63699/4096 exact theory checks, independent2832 sampled ledgers/446521 completion records/208 quantile comparisons and1 coarse merge replay. Free pulse exact13.34375 vs common speed10s; merge dt.0625,k1 exact191.448676 vs mean177.994880s, marked W1 18.934868s; no full GCM equivalence. Spatial/velocity model errors remain, Bin2 not monotone vs Bin4. Probe divisions5120→1404, but exact merge577594→614451; four matched timing pairs inconsistent benefit. Direct protected reference, no speed-only promotion; optional Certified where warranted. 55 headless/19 Python tests; no new original-city run; V1 unchanged. G06/G07 READY; G08 eligible by terminal dependencies; no automatic candidate selection. AD/ALM scope and failed oracle retained.
