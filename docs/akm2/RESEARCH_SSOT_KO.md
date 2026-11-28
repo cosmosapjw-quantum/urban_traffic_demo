@@ -190,12 +190,16 @@ At most 20 attempts in current finite epoch. Terminated nodes stay terminal. Sco
         "G03"
       ],
       "requires_terminal": [],
-      "status": "READY",
+      "status": "VERIFIED_SCOPED",
       "lane": "policy",
-      "attempts_used": 0,
+      "attempts_used": 1,
       "max_attempts": 2,
       "deliverable": "D07/D08 및 기존 routing/lagged_growth 재사용, 정보 radius/age/latency와 paired bottleneck/bypass/activity experiments",
-      "claim_gate": "same-input interventions, strict lag, gains/harms, pending obligations; original-city claim 금지"
+      "claim_gate": "same-input interventions, strict lag, gains/harms, pending obligations; original-city claim 금지",
+      "evidence": "artifacts/akm2_g07_finite_information_luti_20261129/C08_summary.json",
+      "last_attempt_result": "FINITE_INFORMATION_AND_CENSORED_ACCESS_WITH_LAGGED_GROWTH_VERIFIED_SCOPED",
+      "scope": "44 synthetic one-way owner windows, 72 matched comparisons, finite spatial information and strict prior-epoch growth; same stock outcomes in slow metric arms; no original city or multimodal integration",
+      "next_action": "G08 bounded candidate choice based on physical observables and known negative evidence; no automatic integration or release."
     },
     {
       "id": "G08",
@@ -288,3 +292,6 @@ G05 VERIFIED_SCOPED, attempts1/2. [G05 report](G05_CERTIFIED_MARKED_TRANSPORT_20
 
 ## 11. 2026-11-29 G06: 원본 서비스 cut과 별도 paired service witness
 G06 VERIFIED_SCOPED, attempts1/2. [G06 report](G06_SERVICE_CERTIFICATE_20261129_KO.md). Original Valley exact manifest recovered; actual native owner census rerun matches D09 apart from wall_s. 918450 legs, 120000 person-trip, 58801 vehicle-equivalent, 1000kg; bus30000 and24x40 seats. Exact decimal factorized bus measure, Q=16000000000/person. Proved tight ordered timetable suffix cut by greedy last-idle argument; 729 exact brute cases and1280 top-K exchange checks. Four one-way direct ODs no reverse; all bus return and full chain ceiling0. OD/declared-ready/fixed direct upper1.6769625 across18 legs and12 assigned runs, zero capacity-binding runs; parent upper0.56175375, exact uncompleted lower29999.43824625. Native original all-mode lower47884.03508925 person trips/1199.97870485 vehicle-equivalent/1.175kg; no overlapping deficit sum. One separate authored paired scenario akm2-g06-paired-service-24-v0, original runs retained unused in witness, 12 new dedicated pairs, 24 added carriers, fixed dep43200/75600 and authored ride3600s, original legal paths, 36 cohorts, 99.18912 activity mass/198.37824 conditional trips and29801.62176 unallocated; other modes unchanged/unassessed, no road-time or full fleet feasibility guarantee. Exact independent reconstruction of153036 bus cohorts,50794 interzonal groups,16 cuts,24 fixed run checks,48 legal paths and36 paired cohort witnesses. 61 headless and21 frontend tests. Native raw/summary byte replay. No new original V03 tick or acceptance; G07 READY and G08 eligible independently. AD/ALM in report, prior V1/AKM1/G04/G05 bytes unchanged.
+
+## 12. 2026-11-29 G07: 유한 정보, realized accessibility 및 lagged growth
+G07 VERIFIED_SCOPED, attempts1/2. [G07 report](G07_FINITE_INFORMATION_LUTI_20261129_KO.md). Finite causal spatial radius/latency/age using D07 Information and actual ready boundary positions, independent bypass/incident/reroute arms, existing D07 physical kernel and D08 Growth. Realized A_H=sum_completed exp(-age/120)/N, explicit unavailable/unfinished and censor upper, Jensen bounds/reversal, same-owner restricted exposure harm/gain, strict prior stamp. R07 1944/14400/4096/512 finite checks. 32 fast arms150 supported/30 unavailable each and12 slow windows, all drain supported by1800; 72 paired comparisons. Bypass16/16 net gains, incident16/16 harms, reroute4 gain4 harm8 tie; wide incident no bypass reroute +772 veh*s vs bypass -183. Narrow source coverage0 while boundary receives; wider/faster information no universal improvement. Four slow arms identical stock180->205->230, cumulative615 requests/511 completed supported/104 unavailable per arm; both metrics below100s at both updates, no retuning. Eight fast threshold disagreements, no additional slow trajectories. Independent27194 delivered key checks,25969 passages,462 reroutes,21600 paired owner-cutoff differences,8 growth transitions. Legacy D07/D08 representative replay checkpoint SHA equal; D07 source wrapper changed, all other pinned predecessors byte-identical. Native334 passed2 ignored, headless61, frontend23. Native matrix/summary byte replay. Original V03 unchanged, no actual city/service integration; G08 eligible next, no selected candidate. AD/ALM and limitations in report.

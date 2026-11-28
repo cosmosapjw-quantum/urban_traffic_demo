@@ -1,0 +1,66 @@
+{
+  "status": "G07_VERIFIED_SCOPED_NOT_RELEASE",
+  "baseline": "905feda62200e199815c0a271e8a98d32b67c364",
+  "branch": "research/akm2-g07-finite-information-luti-20261129",
+  "stage_commits_before_C10": [
+    "0cf49650b9ff97517511d6b5f9f126a41e8ce2e8 R01 Bind G07 authority and unchanged physical reference",
+    "7eb1285d2eb30a57fd98667b5cea4cbd66e2a659 R02 Read actual donor code and primary literature context",
+    "5e02035d0cf1a70b554a362e9ca6682df2c729dd R03 Define causal finite information and physical state",
+    "da3fdcb703fcdf75be16069b48f30930670862ae R04 Derive availability-conditioned realized accessibility and censor bounds",
+    "4ea9b3d2090fd5c49f447ebee94850ca9126cdf2 R05 Prove selection bias and gain-harm identities",
+    "692a188f2499cdc908ce5ab4322e9ef1f97c6b31 R06 Prove nonanticipation and delayed stock invariants",
+    "b85673f9e202678d3e3657dffc12164849959984 R07 Run independent finite proof witnesses",
+    "29201f1639ac63ea60b4510587d08071cdbd4fb5 R08 Choose experiment and adversarial scope",
+    "a04d93e18097bc6ba8aad29061b70963180563f0 R09 Freeze fast and slow experiment contracts",
+    "7597b3c9d1295690f99e94ef627b1793974bace4 R10 Seal proofs and computational contract before implementation",
+    "8c388a4610b82f87d4ed984421346f72be02dce6 C01 Lock completed theory and verify existing causal traffic baseline",
+    "915acf55ba034cbc21a9332d092c40cb475f94dc C02 Implement completion-aware accessibility and restricted exposure after RED",
+    "8195fe97280034ebe0f6fbad4c24c8db3f9ed320 C03 Bind actual spatial information channel and independent incident parameter",
+    "dc8ce37cee3ee13899589a57a830083720013d53 C04 Connect finite-location policy to existing physical step and live cutoff",
+    "22a685ae9f1c76864cf5df48be4d6be47ff3e7a1 C05 Couple actual fast windows to prior-epoch Growth and native executable",
+    "c210ba764568a72a5df104b62a3231da0e47e7d2 C06 Verify causal, censor and growth invariants and exact legacy replay",
+    "f17ac81e0fa44cf180477e265df84a34da9ad95f C07 Execute preregistered finite-information and lagged activity matrix",
+    "fd101161bda239dd132bc187da30af74fc7b888a C08 Quantify all matched gains harms and slow policy outcomes; verify replay",
+    "282fb023b50f2422590b2120ad2ab421617e5230 C09 Independently audit all causal observations and owner comparisons; read-only frontend"
+  ],
+  "stage_C10": "this commit",
+  "theory": 10,
+  "coding": 10,
+  "dag": {
+    "status": "VALID_SCIENCE_PLAN_NOT_RELEASE",
+    "nodes": 12,
+    "scoped_or_accepted": 8,
+    "terminal": 8,
+    "attempts_used": 8,
+    "attempts_limit": 20,
+    "ready": [
+      "G08"
+    ],
+    "next": [
+      "G08"
+    ]
+  },
+  "independent": {
+    "status": "VERIFIED_SCOPED",
+    "score_checks": 88,
+    "sample_checks": 1320,
+    "passage_checks": 25969,
+    "delivered_key_checks": 27194,
+    "snapshot_checks": 4159,
+    "source_decision_checks": 3960,
+    "completed_report_checks": 6029,
+    "owner_checks": 6844,
+    "windows": 44,
+    "closure_report_checks": 74,
+    "reroute_checks": 462,
+    "paired_owner_checks": 21600,
+    "paired_comparisons": 72,
+    "slow_transition_checks": 8,
+    "scope": "independent receipt arithmetic, completed passage reports, spatial latest-selection, source logit/rank, actual reroute prefix and matched ledgers; closure affected count and full road trajectories not independently regenerated"
+  },
+  "original_v03": "BLOCKED_UNCHANGED",
+  "native_subagent": "NOT_RUN_NO_TOOL",
+  "backup_destination": "/home/cosmosapjw/research_backups/metroflow_akm2_g07_finite_information_luti_20261129",
+  "backup_verification": "separate local receipt",
+  "next_action": "G08 candidate selection or none; no automatic G09"
+}
