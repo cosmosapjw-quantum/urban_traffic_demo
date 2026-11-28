@@ -1,0 +1,1 @@
+{"status": "PASS", "gap_cases": 272, "max_normalized_gap_increment": 0.30682502339936846, "free_flow_ready_s": [10, 13], "mixed_speed_mean_first_passage_s": "40/3", "scope": "exact rational finite grid and simple clock; no global proof"}
