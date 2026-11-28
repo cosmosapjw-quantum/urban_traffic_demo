@@ -181,3 +181,129 @@ pub fn observables(y: &State, p: Params, leader: Leader) -> Result<Observables> 
         hazard_rate_per_s2: hazard_dot * inv,
     })
 }
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Diagnostics {
+    pub min_gap_m: f64,
+    pub min_slack_m: f64,
+    pub min_v_mps: f64,
+    pub max_v_mps: f64,
+    pub max_abs_accel_mps2: f64,
+    pub max_gap_sum_error_m: f64,
+}
+impl Diagnostics {
+    pub fn from_state(y: &State, p: Params, expected: f64) -> Result<Self> {
+        y.checked(p)?;
+        let err = (y.h_m.iter().sum::<f64>() - expected).abs();
+        if !expected.is_finite() || expected < 0. || err > 1e-9 * expected.max(1.) {
+            return Err("gap sum conservation".into());
+        }
+        let min_gap = y.h_m.iter().copied().fold(f64::INFINITY, f64::min);
+        let min_slack = y
+            .h_m
+            .iter()
+            .zip(&y.v_mps)
+            .map(|(&h, &v)| h - p.cone_s * v)
+            .fold(f64::INFINITY, f64::min);
+        let min_v = y.v_mps.iter().copied().fold(f64::INFINITY, f64::min);
+        let max_v = y.v_mps.iter().copied().fold(0., f64::max);
+        let accel = y
+            .h_m
+            .iter()
+            .zip(&y.v_mps)
+            .map(|(&h, &v)| ((p.target(h) - v) / p.tau_s).abs())
+            .fold(0., f64::max);
+        if accel > p.cap_mps / p.tau_s + 1e-9 {
+            return Err("acceleration bound".into());
+        }
+        Ok(Self {
+            min_gap_m: min_gap,
+            min_slack_m: min_slack,
+            min_v_mps: min_v,
+            max_v_mps: max_v,
+            max_abs_accel_mps2: accel,
+            max_gap_sum_error_m: err,
+        })
+    }
+    pub fn include(&mut self, b: Self) {
+        self.min_gap_m = self.min_gap_m.min(b.min_gap_m);
+        self.min_slack_m = self.min_slack_m.min(b.min_slack_m);
+        self.min_v_mps = self.min_v_mps.min(b.min_v_mps);
+        self.max_v_mps = self.max_v_mps.max(b.max_v_mps);
+        self.max_abs_accel_mps2 = self.max_abs_accel_mps2.max(b.max_abs_accel_mps2);
+        self.max_gap_sum_error_m = self.max_gap_sum_error_m.max(b.max_gap_sum_error_m);
+    }
+}
+fn euler(y: &State, p: Params, leader: Leader, dt: f64) -> Result<State> {
+    let f = y.rhs(p, leader)?;
+    let out = State {
+        h_m: y
+            .h_m
+            .iter()
+            .zip(&f.h_m)
+            .map(|(&x, &dx)| x + dt * dx)
+            .collect(),
+        v_mps: y
+            .h_m
+            .iter()
+            .zip(&y.v_mps)
+            .map(|(&h, &v)| (1. - dt / p.tau_s) * v + (dt / p.tau_s) * p.target(h))
+            .collect(),
+    };
+    out.checked(p)?;
+    Ok(out)
+}
+pub fn ssprk2(
+    y: &State,
+    p: Params,
+    leader: Leader,
+    dt: f64,
+    expected: f64,
+) -> Result<(State, Diagnostics)> {
+    if !p.valid() || !dt.is_finite() || dt <= 0. || dt > p.max_dt() {
+        return Err("step outside proved invariant bound".into());
+    }
+    let mut checks = Diagnostics::from_state(y, p, expected)?;
+    let y1 = euler(y, p, leader, dt)?;
+    checks.include(Diagnostics::from_state(&y1, p, expected)?);
+    let y2 = euler(&y1, p, leader, dt)?;
+    checks.include(Diagnostics::from_state(&y2, p, expected)?);
+    let out = State {
+        h_m: y
+            .h_m
+            .iter()
+            .zip(&y2.h_m)
+            .map(|(&x, &z)| 0.5 * x + 0.5 * z)
+            .collect(),
+        v_mps: y
+            .v_mps
+            .iter()
+            .zip(&y2.v_mps)
+            .map(|(&x, &z)| 0.5 * x + 0.5 * z)
+            .collect(),
+    };
+    checks.include(Diagnostics::from_state(&out, p, expected)?);
+    Ok((out, checks))
+}
+#[cfg(test)]
+mod invariant_tests {
+    use super::*;
+    #[test]
+    fn exact_cone_boundary_and_reject_invalid_step() {
+        let p = Params::default();
+        let y = State {
+            h_m: vec![0., 6., 12.],
+            v_mps: vec![0., 3., 6.],
+        };
+        for l in [Leader::Ordered, Leader::Annealed] {
+            let (x, d) = ssprk2(&y, p, l, p.max_dt(), 18.).unwrap();
+            assert!(x
+                .h_m
+                .iter()
+                .zip(x.v_mps)
+                .all(|(&h, v)| h >= p.cone_s * v - 1e-10));
+            assert!(d.max_gap_sum_error_m < 1e-10);
+            assert!(ssprk2(&y, p, l, 1., 18.).is_err());
+        }
+    }
+}
