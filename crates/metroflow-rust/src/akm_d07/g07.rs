@@ -791,3 +791,78 @@ pub fn execute() -> CoreResult<serde_json::Value> {
         "fast":cases,"slow":slow_cases,"original_transport_ticks":0,"original_v03":"BLOCKED_UNCHANGED"}),
     )
 }
+
+#[cfg(test)]
+mod science_tests {
+    use super::*;
+    #[test]
+    fn observed_prefix_is_independent_of_future_completion() {
+        let b = [0, 50, 90];
+        let a = access_score(4, &b, &[Some(60.), None, None], 100).unwrap();
+        let z = access_score(4, &b, &[Some(60.), Some(101.), Some(150.)], 100).unwrap();
+        assert_eq!(a, z);
+        assert_eq!(a.unavailable, 1);
+        assert_eq!(a.unfinished_supported, 2);
+        let final_score = access_score(4, &b, &[Some(60.), Some(101.), Some(150.)], 200).unwrap();
+        assert!(a.realized <= final_score.realized && final_score.realized <= a.eventual_upper);
+        assert!(access_score(2, &[0, 50, 90], &[None, None, None], 100).is_err());
+        let none = access_score(3, &[0, 50], &[None, None], 100).unwrap();
+        assert_eq!(none.conditional_mean_s, None);
+        assert_eq!(none.effective_cost_s, None);
+    }
+    #[test]
+    fn fast_physical_and_owner_ledger() {
+        let c = FastConfig {
+            bypass: true,
+            incident: true,
+            reroute: true,
+            information: InformationArm::Narrow,
+            seed: 7,
+        };
+        let r = fast(c, 180).unwrap();
+        assert_eq!(r.births.len(), 150);
+        assert_eq!(r.access.requested, 180);
+        assert_eq!(r.access.unavailable, 30);
+        assert_eq!(r.access.completed + r.access.unfinished_supported, 150);
+        assert_eq!(
+            r.final_sample.completed + r.final_sample.pending + r.final_sample.on_road,
+            150
+        );
+        assert!(r.physical.peak_storage <= 1. + 1e-8);
+        assert!(r
+            .medium
+            .iter()
+            .all(|m| m.origin.costs.iter().all(|c| !c.is_delivered())));
+        assert!(r.medium.iter().flat_map(|m| &m.boundaries).any(|b| b
+            .snapshot
+            .costs
+            .iter()
+            .any(|c| c.is_delivered())));
+    }
+    #[test]
+    fn strict_growth_lag_and_distinct_estimands() {
+        let c = FastConfig {
+            bypass: true,
+            incident: true,
+            reroute: true,
+            information: InformationArm::Wide,
+            seed: 7,
+        };
+        let r = fast(c, 180).unwrap();
+        let g = growth().unwrap();
+        let init = g.initial();
+        let city = g.materialized_identity(&init).unwrap();
+        let obs = access_for_growth(&city, 0, &r, GrowthMetric::ConditionalMean).unwrap();
+        let eff = access_for_growth(&city, 0, &r, GrowthMetric::RealizedEffective).unwrap();
+        assert_eq!(obs.stamp_s, 600.);
+        assert_eq!(eff.stamp_s, 600.);
+        assert_eq!(eff.costs[0].1, r.access.effective_cost_s.unwrap());
+        assert_eq!(obs.costs[0].1, r.access.conditional_mean_s.unwrap());
+        let mut future = obs.clone();
+        future.stamp_s = 3600.;
+        assert!(g.advance(&init, &future, 3600., 25, &[]).is_err());
+        let n = g.advance(&init, &obs, 3600., 25, &[]).unwrap();
+        assert_eq!(n.allocations.iter().sum::<u64>() + n.pending_increment, 205);
+        assert!(g.advance(&n, &obs, 7200., 25, &[]).is_err());
+    }
+}

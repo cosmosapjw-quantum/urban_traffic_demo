@@ -1,0 +1,14 @@
+{
+  "d07": {
+    "archive": "artifacts/akm_d07_causal_routing_20261128/S06_4_reroute.json",
+    "checkpoint_sha256": "518e903376da11541fa656bd56515eac1b1f3f90692c4946dd1a5a8e23e21bdf",
+    "semantic_receipt": true,
+    "wire_byte_identity": true
+  },
+  "d08": {
+    "archive": "artifacts/akm_d08_rust_luti_20261128/S05_b1_e1.json",
+    "checkpoint_sha256": "a088e720d468ce1f3e28e61e5a74534d69ef5e55ba5038ddd26f91d5b97fa66b",
+    "semantic_receipt": true,
+    "wire_byte_identity": true
+  }
+}
