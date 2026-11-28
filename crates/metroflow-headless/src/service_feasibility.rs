@@ -1136,3 +1136,103 @@ pub fn receipt(manifest: &[u8], native_raw: &[u8]) -> Result<Value> {
         "native_support_reproduced":true,"original_transport_ticks":0,"original_v03":"BLOCKED_UNCHANGED"}),
     )
 }
+
+#[cfg(test)]
+mod paired_tests {
+    use super::*;
+    #[test]
+    fn alternate_paired_mass_and_legal_paths() {
+        let s = read_source(&fixture()).unwrap();
+        assert_eq!(s.original_path_checks().unwrap().len(), 24);
+        let a = alternative_certificate(&s).unwrap();
+        assert_eq!(a.added_runs, 24);
+        assert_eq!(a.total_declared_runs, 48);
+        assert_eq!(a.selected_groups.len(), 12);
+        assert_eq!(
+            a.conditional_bus_completed_trip_q,
+            2 * a.full_activity_chain_mass_q
+        );
+        assert_eq!(
+            a.same_bus_demand_q,
+            a.conditional_bus_completed_trip_q + a.unallocated_bus_trip_q
+        );
+        assert!(a.full_activity_chain_mass_q > 0);
+        let mut seen = BTreeSet::new();
+        for g in a.selected_groups {
+            assert_eq!(
+                g.matched_pair_q,
+                sum(g.allocations.iter().map(|x| x.mass_q)).unwrap()
+            );
+            assert!(
+                g.matched_pair_q <= g.outward.capacity_q && g.matched_pair_q <= g.home.capacity_q
+            );
+            assert!(s.path_cost(&g.outward.od, &g.outward.path).unwrap() <= RIDE as f64);
+            assert!(s.path_cost(&g.home.od, &g.home.path).unwrap() <= RIDE as f64);
+            for x in g.allocations {
+                assert!(seen.insert(x.cohort_id));
+                assert!(
+                    x.out_ready_s <= OUT_DEP
+                        && x.return_ready_s <= HOME_DEP
+                        && x.return_complete_s <= DAY
+                );
+                assert!(x.return_ready_s >= x.out_complete_s + s.dwell_s);
+            }
+        }
+    }
+    #[test]
+    fn exact_cut_edge_cases() {
+        let empty = suffix_certificate(
+            &[Demand {
+                ready_s: 99,
+                mass_q: 5,
+            }],
+            &[],
+        )
+        .unwrap();
+        assert_eq!((empty.served_q, empty.cut_q), (0, 0));
+        let s = vec![
+            Slot {
+                id: "a".into(),
+                departure_s: 10,
+                capacity_q: 2,
+            },
+            Slot {
+                id: "b".into(),
+                departure_s: 10,
+                capacity_q: 3,
+            },
+        ];
+        let d = vec![
+            Demand {
+                ready_s: 10,
+                mass_q: 4,
+            },
+            Demand {
+                ready_s: 11,
+                mass_q: 9,
+            },
+        ];
+        let x = suffix_certificate(&d, &s).unwrap();
+        assert_eq!((x.served_q, x.cut_q, x.unserved_q), (4, 4, 9));
+        assert!(suffix_certificate(&d, &[s[0].clone(), s[0].clone()]).is_err());
+        assert!(suffix_certificate(
+            &[
+                Demand {
+                    ready_s: 0,
+                    mass_q: u64::MAX
+                },
+                Demand {
+                    ready_s: 0,
+                    mass_q: 1
+                }
+            ],
+            &s
+        )
+        .is_err());
+    }
+    #[test]
+    fn malformed_native_census_refused() {
+        let raw = fixture();
+        assert!(receipt(&raw, b"{}").is_err());
+    }
+}
