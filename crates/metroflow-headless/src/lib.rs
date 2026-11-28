@@ -11,3 +11,5 @@ pub mod active_kinetic;
 pub mod active_network;
 
 pub mod gap_clock;
+
+pub mod pair_dynamics;
