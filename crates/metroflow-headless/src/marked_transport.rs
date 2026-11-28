@@ -417,3 +417,196 @@ mod credit_tests {
         assert_eq!(y, vec![(m(0, 15), 160)]);
     }
 }
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub enum Geometry {
+    Pulse,
+    Merge,
+}
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Config {
+    pub geometry: Geometry,
+    pub step_ticks: u64,
+    pub segments: u64,
+    pub model: SpeedModel,
+}
+impl Config {
+    fn valid(self) -> bool {
+        matches!(self.step_ticks, 1 | 2 | 4 | 8) && matches!(self.segments, 1 | 2 | 4)
+    }
+    fn horizon(self) -> u64 {
+        match self.geometry {
+            Geometry::Pulse => 60 * TICKS,
+            Geometry::Merge => 900 * TICKS,
+        }
+    }
+    fn sample_stride(self) -> u64 {
+        match self.geometry {
+            Geometry::Pulse => 5 * TICKS,
+            Geometry::Merge => 20 * TICKS,
+        }
+    }
+    fn source_cells(self) -> Vec<usize> {
+        match self.geometry {
+            Geometry::Pulse => vec![0],
+            Geometry::Merge => vec![0, self.segments as usize],
+        }
+    }
+    fn cells(self) -> Result<Vec<Cell>> {
+        if !self.valid() {
+            return Err("invalid fixture config".into());
+        }
+        let k = self.segments as usize;
+        match self.geometry {
+            Geometry::Pulse => (0..k)
+                .map(|i| {
+                    Cell::new(
+                        100,
+                        self.segments,
+                        self.step_ticks,
+                        if i + 1 < k { Some(i + 1) } else { None },
+                    )
+                })
+                .collect(),
+            Geometry::Merge => (0..3 * k)
+                .map(|i| {
+                    let group = i / k;
+                    let length = [100, 150, 80][group];
+                    let next = if i % k + 1 < k {
+                        Some(i + 1)
+                    } else if group < 2 {
+                        Some(2 * k)
+                    } else {
+                        None
+                    };
+                    Cell::new(length, self.segments, self.step_ticks, next)
+                })
+                .collect(),
+        }
+    }
+    // At physical timestamps t in base ticks; not a continuous-time release interpolation.
+    pub fn releases(self, t: u64) -> Vec<(Mark, u64)> {
+        let mut rows = Vec::new();
+        match self.geometry {
+            Geometry::Pulse if t == 0 || t == 3 * TICKS => {
+                for speed in [5, 15] {
+                    rows.push((
+                        Mark {
+                            birth: t,
+                            route: 0,
+                            class: 0,
+                            speed,
+                        },
+                        40,
+                    ));
+                }
+            }
+            Geometry::Merge if t % TICKS == 0 && t < 300 * TICKS => {
+                for route in [0, 1] {
+                    for (class, speed) in [(0, 5), (0, 15), (1, 7), (1, 13)] {
+                        rows.push((
+                            Mark {
+                                birth: t,
+                                route,
+                                class,
+                                speed,
+                            },
+                            40,
+                        ));
+                    }
+                }
+            }
+            _ => {}
+        }
+        rows
+    }
+    fn nominal_quota(self) -> u64 {
+        match self.geometry {
+            Geometry::Pulse => 160 * self.step_ticks,
+            Geometry::Merge => 24 * self.step_ticks,
+        }
+    }
+    fn sending_quota(self, i: usize, t: u64) -> u64 {
+        // Only trunk downstream exit has prescribed incident. Entrance supply changes through credits.
+        if self.geometry == Geometry::Merge
+            && i + 1 == 3 * self.segments as usize
+            && (120 * TICKS..200 * TICKS).contains(&t)
+        {
+            7 * self.step_ticks
+        } else {
+            self.nominal_quota()
+        }
+    }
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Sample {
+    pub tick: u64,
+    pub released: u64,
+    pub completed: u64,
+    pub pending: u64,
+    pub resident: u64,
+    pub released_birth: u128,
+    pub completed_birth: u128,
+    pub pending_birth: u128,
+    pub resident_birth: u128,
+    pub credits: Vec<[u64; 3]>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Completion {
+    pub tick: u64,
+    pub mark: Mark,
+    pub mass: u64,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Residual {
+    pub cell: Option<usize>,
+    pub due: Option<u64>,
+    pub mark: Mark,
+    pub mass: u64,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Physical {
+    pub config: Config,
+    pub horizon_ticks: u64,
+    pub samples: Vec<Sample>,
+    pub completions: Vec<Completion>,
+    pub remaining: Vec<Residual>,
+    pub inflight_credit: Vec<(usize, u64, u64)>,
+    pub released: u64,
+    pub completed: u64,
+    pub completed_age_tick_quanta: u128,
+    pub released_birth_tick_quanta: u128,
+    pub completed_birth_tick_quanta: u128,
+    pub peak_rows: usize,
+    pub max_occupied: Vec<u64>,
+    pub checked_ticks: u64,
+}
+#[cfg(test)]
+mod fixture_tests {
+    use super::*;
+    #[test]
+    fn source_identity_and_class_geometry() {
+        for step in [1, 2, 4, 8] {
+            for k in [1, 2, 4] {
+                let c = Config {
+                    geometry: Geometry::Merge,
+                    step_ticks: step,
+                    segments: k,
+                    model: SpeedModel::Exact,
+                };
+                assert_eq!(
+                    c.cells().unwrap().iter().map(|x| x.cap).sum::<u64>(),
+                    330 * Q
+                );
+                let m = (0..c.horizon())
+                    .step_by(step as usize)
+                    .flat_map(|t| c.releases(t))
+                    .map(|(_, n)| n)
+                    .sum::<u64>();
+                assert_eq!(m, 300 * Q);
+                assert_eq!(c.sending_quota(3 * k as usize - 1, 120 * TICKS), 7 * step);
+                assert_eq!(c.sending_quota(0, 120 * TICKS), 24 * step);
+            }
+        }
+    }
+}
