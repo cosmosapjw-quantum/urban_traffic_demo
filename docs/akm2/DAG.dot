@@ -9,7 +9,7 @@ digraph AKM2 {
   G01 -> G02;
   G03 [label="G03 인과적 source policy와 연구 frontend [VERIFIED_SCOPED]"];
   G02 -> G03;
-  G04 [label="G04 동역학적 gap/leader correlation [READY]"];
+  G04 [label="G04 동역학적 gap/leader correlation [VERIFIED_SCOPED]"];
   G01 -> G04;
   G05 [label="G05 Velocity/birth/순서 보존 수송 [READY]"];
   G02 -> G05;

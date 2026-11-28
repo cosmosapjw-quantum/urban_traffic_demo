@@ -1,0 +1,146 @@
+{
+  "status": "G04_VERIFIED_SCOPED_NOT_RELEASE",
+  "baseline": "83b997b749e21918f89a33ab73384bc979b65c31",
+  "branch": "research/akm2-g04-pair-dynamics-20261129",
+  "stage_commits_before_C10": [
+    "f1b7cfa3db049e60822fe0137958d117f17b5265 R01 Bind G04 to original axioms and finite AKM2 scope",
+    "723ccd6ca7cb0aec01a61df88b6b08523a9e39d2 R02 Verify OVM primary equations and distinguish reusable kinetic results",
+    "1100991b6097aefc8c34b5ef971bf3d3f8dd8e91 R03 Define finite ordered and annealed gap generators and observables",
+    "00f5016cb816e66f7b98fa975eb4690fb1e4765d R04 Derive exact pair covariance hierarchy and same-marginal counterexample",
+    "37990f7bb18f434d268a25c9fa9d2bfc79f88efc R05 Prove conditional invariant cone and positivity-preserving SSPRK2",
+    "379b36f3afd9533f86fcea984b53290aa6460e84 R06 Prove finite-ring spectrum, stability and backward long-wave speed",
+    "0718f0dc1328a1166fdc97dc42bd24bdc59fbaaf R07 Cross-check exact cone and covariance identities and finite spectral signs",
+    "4184a91be5954923d97a4c5a5248543a43e13f5e R08 Bound the scientific conclusion and retain ordered and mean-leader alternatives",
+    "eb23626598d36b3bc3fb5b6e4570ef06828ba82c R09 Freeze ordered-pair, mean-leader and exact-mode computational contract",
+    "78803f692e7d5a29ffcbe9554af233d6b71bebd7 R10 Seal theory track before executable coding track",
+    "264507fb464ad59d4ab4b2742a609f190b640e71 C01 Bind coding to completed theory and verify preserved GCM baseline",
+    "2a9f0400284244929248726916a6563e9ac1cb53 C02 Implement ordered and annealed pair generators with exact observable maps",
+    "adab68d6a7759410c3b3e7ec14fb94043f20b12f C03 Implement invariant-domain SSPRK2 and stage-wise physical diagnostics",
+    "667e66ed8ac600d7901533a6674eec7832165aa4 C04 Encode frozen witness, pulse and analytic eigenmode fixtures",
+    "bc8f2e0afd174496280a9031544b9f977d3827b1 C05 Connect native pair dynamics to existing gap hazard and passive AKM response",
+    "f1636a6551a1f9dcdcdc7947c71bf65b9f8098f3 C06 Validate actual covariance witness, frozen characteristic and spatial phase",
+    "70f3162c805ca85da341c1c060231fa1a9e195da C07 Execute the frozen 40 trajectory and 12 eigenmode Rust matrix",
+    "e549523ccc3b5f12e70a4cfe77fa3c7f2e20446c C08 Measure refinement, mode convergence and matched correlation diagnostics in Rust",
+    "e86253497701977fce92ff73e5c8e2cb1755c463 C09 Independently verify all sample observables and RK4 trajectories; add read-only frontend"
+  ],
+  "stage_C10": "this commit: final decision and preservation",
+  "theory": 10,
+  "coding": 10,
+  "dag": {
+    "status": "VALID_SCIENCE_PLAN_NOT_RELEASE",
+    "nodes": 12,
+    "scoped_or_accepted": 5,
+    "terminal": 5,
+    "attempts_used": 5,
+    "attempts_limit": 20,
+    "ready": [
+      "G05",
+      "G06",
+      "G07"
+    ],
+    "next": [
+      "G05",
+      "G06"
+    ]
+  },
+  "matrix_cases": 52,
+  "independent": {
+    "status": "VERIFIED_SCOPED",
+    "sampled_observables": 840,
+    "independent_rk4_runs": 10,
+    "independent_exact_modes": 12,
+    "max_final_gap_error_m": 5.045712529927471e-05,
+    "max_final_speed_error_mps": 1.2013949141298497e-05,
+    "max_passive_p_error": 1.4188132335668513e-08,
+    "max_passive_u_error": 2.9710093163437534e-08,
+    "max_gap_bound_violation": 1.1893496067966642e-17,
+    "rk4_comparisons": [
+      {
+        "scenario": "Alternating",
+        "leader": "Ordered",
+        "max_gap_error_m": 1.494359125331357e-08,
+        "max_speed_error_mps": 9.733787553756201e-09,
+        "passive_p_error": 1.8415491354062397e-10,
+        "passive_u_error": 1.5153607257900603e-09
+      },
+      {
+        "scenario": "Alternating",
+        "leader": "Annealed",
+        "max_gap_error_m": 1.4029887438482547e-06,
+        "max_speed_error_mps": 4.6765819261551655e-07,
+        "passive_p_error": 6.477856029363238e-10,
+        "passive_u_error": 3.5227349926003626e-09
+      },
+      {
+        "scenario": "Clustered",
+        "leader": "Ordered",
+        "max_gap_error_m": 4.7937616580284725e-05,
+        "max_speed_error_mps": 1.1629921508937713e-05,
+        "passive_p_error": 1.4188132335668513e-08,
+        "passive_u_error": 2.9710093163437534e-08
+      },
+      {
+        "scenario": "Clustered",
+        "leader": "Annealed",
+        "max_gap_error_m": 1.4029887438482547e-06,
+        "max_speed_error_mps": 4.6765819261551655e-07,
+        "passive_p_error": 6.477856029363238e-10,
+        "passive_u_error": 3.5227349926003626e-09
+      },
+      {
+        "scenario": "Swapped",
+        "leader": "Ordered",
+        "max_gap_error_m": 6.29267074003792e-08,
+        "max_speed_error_mps": 2.225496187335807e-08,
+        "passive_p_error": 4.0735148587600634e-10,
+        "passive_u_error": 3.7910344863334444e-09
+      },
+      {
+        "scenario": "Swapped",
+        "leader": "Annealed",
+        "max_gap_error_m": 2.3382767881940936e-06,
+        "max_speed_error_mps": 7.793925562715742e-07,
+        "passive_p_error": 9.865920302942754e-10,
+        "passive_u_error": 3.2645994796354216e-09
+      },
+      {
+        "scenario": "Cosine",
+        "leader": "Ordered",
+        "max_gap_error_m": 2.896958392284432e-06,
+        "max_speed_error_mps": 7.234707326553291e-07,
+        "passive_p_error": 1.7481055492041264e-09,
+        "passive_u_error": 1.5479687531794184e-09
+      },
+      {
+        "scenario": "Cosine",
+        "leader": "Annealed",
+        "max_gap_error_m": 1.8706327598039252e-06,
+        "max_speed_error_mps": 6.235253762199022e-07,
+        "passive_p_error": 4.0082326346890795e-10,
+        "passive_u_error": 1.7218934056373314e-09
+      },
+      {
+        "scenario": "Pulse",
+        "leader": "Ordered",
+        "max_gap_error_m": 5.045712529927471e-05,
+        "max_speed_error_mps": 1.2013949141298497e-05,
+        "passive_p_error": 3.845161078430692e-09,
+        "passive_u_error": 5.88768422904451e-09
+      },
+      {
+        "scenario": "Pulse",
+        "leader": "Annealed",
+        "max_gap_error_m": 3.741265535595062e-06,
+        "max_speed_error_mps": 1.2470507479989124e-06,
+        "passive_p_error": 2.0045487492126313e-10,
+        "passive_u_error": 8.550222752035097e-10
+      }
+    ],
+    "scope": "same authored finite dynamics, independent algorithm and exact complex formula; no empirical or city verification"
+  },
+  "original_v03": "BLOCKED_UNCHANGED",
+  "native_subagent": "NOT_RUN_NO_TOOL",
+  "backup_destination": "/home/cosmosapjw/research_backups/metroflow_akm2_g04_pair_dynamics_20261129",
+  "backup_verification": "separate local receipt after push",
+  "next_action": "G05 first; G06/G07 independently ready"
+}

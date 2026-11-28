@@ -136,12 +136,16 @@ At most 20 attempts in current finite epoch. Terminated nodes stay terminal. Sco
         "G01"
       ],
       "requires_terminal": [],
-      "status": "READY",
+      "status": "VERIFIED_SCOPED",
       "lane": "kinetic",
-      "attempts_used": 0,
+      "attempts_used": 1,
       "max_attempts": 2,
       "deliverable": "기존 gap_viability 및 conditional distribution을 이용해 적어도 두 gap dynamics 가설, 동일 f1 다른 G 및 비균질 perturbation 판별",
-      "claim_gate": "양성/단위/제동범위, local response와 nonlocal wave 관측; 불안정/안전 과대해석 금지"
+      "claim_gate": "양성/단위/제동범위, local response와 nonlocal wave 관측; 불안정/안전 과대해석 금지",
+      "evidence": "artifacts/akm2_g04_pair_dynamics_20261129/C08_lab.json",
+      "last_attempt_result": "ORDERED_PAIR_REFERENCE_AND_ANNEALED_DISCRIMINATED",
+      "scope": "finite source-free ring; exact gap/covariance identities, conditional invariant cone, finite Fourier spectrum, 52 Rust cases; not production or full-network closure",
+      "next_action": "G05 independently: preserve velocity/birth/ordering; use G04 correlation witness as design guidance, not new dependency."
     },
     {
       "id": "G05",
@@ -267,3 +271,6 @@ Rust 실행: cargo run --offline --release -q -p metroflow-headless --bin metrof
 - G05: D13의 동일 speed marginals/다른 birth coupling과 free-flow 5/15m/s heterogeneous first passage를 판별량으로 사용한다. P1 joint positive velocity/birth/gap quadrature 및 P3 marked cumulative boundary 후보 중 실제 구현 가능한 하나를 먼저 선택하고 P2와 같은 1-link/merge 입력에서 arrival curve, class storage, marked flux, blocked supply를 비교한다. 독립 공간·속도·시간 해상도 ladder; fixed physical source profile. 모든 완료질량이 같을 때만 arrival-measure W1/mean 비교; 미완료는 별도 mass and censored horizon 기록. 두 번째 후보/시도는 관측 가능한 실패 원인이 다를 때만. G04/G05 결과를 G08이 비교하며 어느 하나의 불확실성도 다른 독립 lane을 막지 않는다.
 - G06: original service feasibility는 24h solver 선행 없이 fixed eligible intent/run time-capacity graph의 낙관적 flow/cut bound로 진단한다. Parent/return constraint를 무시한 upper bound는 필요조건일 뿐. 새 transit/noncar law는 별도 authored scenario와 explicit mode identity를 주고 원본 unmet ledger를 비교한다. 초기 PRD의 transit 범위와 후속 제품계약의 강화는 구별하되 PLAN을 몰래 수정하지 않는다.
 - G07: 기존 causal routing 및 lagged_growth의 실제 code reuse. Physical bypass/incident arm과 finite-information policy arm을 분리하고 동일 birth/owner에서 gain/harm·queue/age를 계산한다. Slow accessibility는 completed/availability-conditioned observable과 pending을 분리하여 다음 epoch에만 작용하게 한다. 초기 source-only logit의 한계(공간 radius 없음, moving reroute 없음)를 해결하는 작은 별도 실험.
+
+## 9. 2026-11-29 G04: 동역학적 gap/leader 연구
+G04 VERIFIED_SCOPED, 1/2 attempts. [G04 report](G04_PAIR_DYNAMICS_20261129_KO.md). Ordered OVM and annealed mean-leader reference: exact S'=2 Cov(h,w-v), neighbor hierarchy, same local joint (h,v) but different ordered derivative -4/-2m²/s. Pair-source quotient-rule extension derived, source law unresolved. Conditional invariant cone tau<=s0(1-s0/T) and SSPRK2 proved; finite Fourier stability and long-wave speed -ell/T, known OVM dispersion attribution. 10368 exact cone cases and 96 discriminant checks, 605 numerical spectral cases evaluated. 40 trajectories and12 exact-mode runs native Rust, 52/52; min observed order1.999449, fine max scaled error6.41065e-6, max gap-sum drift2.84217e-13m. Cosine sine projection at8s ordered-.678927m vs annealed2.5934e-16m; same density, distinct variance/hazard. Independent840 observations,10 RK4 reruns and12 complex modes; max fine final gap/speed errors5.04571e-5m/1.20139e-5m/s. Passive AKM response separate, not physical feedback. Scoped headless47, Python17 tests. G05/G06/G07 independently READY; no production candidate admission, no city retry or release gate change. AD/ALM in report; exact source/receipt identity and old AKM1 preserved, V1 PLAN byte-identical.
