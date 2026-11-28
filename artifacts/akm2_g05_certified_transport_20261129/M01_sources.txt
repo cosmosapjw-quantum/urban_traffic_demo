@@ -1,0 +1,18 @@
+aea1ee2116005221f6921aa1b652f430202caa2e
+14b44328bfc72d352d42db1ee869d9531ceb31ec
+eb36f6f593343daee29ae53874274649a5689593 8f1595c069b97d5b8f42e159b732742ce4f64ea0 research: publish VR1A measured same-semidiscrete baseline
+VigilODE docs/agent/solver_consolidation_20261108/ADAPTIVE_PORTFOLIO_ROUTER_SPEC_KO.md c566ec49c3bc557189955ae8759715e8dcf7e47b
+VigilODE crates/vigilode/src/unified/router.rs f576de4ffbe01db89495b813e9065ea4cb6df39e
+VigilODE crates/vigilode/src/unified/analyzer.rs f759754ef14479cbae2e5873da41a420437ff170
+VigilODE crates/vigilode/src/unified/fallback.rs e3f8d721da0f285728e40bcf9cb28ec4812dbfd9
+b2b5696b8727fb3633ccf79e829ba17c4daa52bb 44222efbbec35f55a2f14e910814e380f0a193b1 research(origin70 C10): policy-dependent geometric value of computation
+Quartz src/mcts/gvoc.rs 2d8b19f5a64c8aaa66e833a1bd53e45507f807a8
+Quartz src/mcts/quartz.rs 0ff803231638809a1e94062a7498cfb9c5312716
+Quartz phase15_strategy_revision_v2.md 86caf257e95111be12ec7fb4847a2936e697ff39
+Quartz docs/research/quartz_origin70_gvoc_20261129/stages/R05.md eed853fdd3a2a15f9e1b4744ce5ce9ee150bd91f
+Quartz docs/research/quartz_origin70_gvoc_20261129/stages/C10.md db4f06f9eba7738351473dd29e949973631fddb8
+f8cc371410ca0e24b0947cda3d6772787efddc7a
+7c78e214c9558bcb1023854e55025f1c554aadee
+rustc 1.99.0 (b940084d7 2026-09-28)
+cargo 1.99.0 (5f94df478 2026-08-27)
+Python 3.12.3
