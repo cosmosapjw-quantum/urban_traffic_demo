@@ -234,13 +234,24 @@ impl Road {
             .map(|p| p.mark.mass)
             .sum()
     }
-    fn drain(&mut self, mode: ClockMode, t: f64, quota: f64) -> Result<Vec<Mark>> {
+    fn drain(
+        &mut self,
+        mode: ClockMode,
+        t: f64,
+        quota: f64,
+        unused: &mut f64,
+    ) -> Result<Vec<Mark>> {
         let c = self.cutoff(mode, t);
-        drain_prefix(&mut self.queue, c, quota)
+        drain_prefix(&mut self.queue, c, quota, unused)
     }
 }
 /// Positive, birth-homogeneous splitting. Never discard small nonzero remainders.
-fn drain_prefix(q: &mut VecDeque<Parcel>, cutoff: f64, mut quota: f64) -> Result<Vec<Mark>> {
+fn drain_prefix(
+    q: &mut VecDeque<Parcel>,
+    cutoff: f64,
+    mut quota: f64,
+    unused: &mut f64,
+) -> Result<Vec<Mark>> {
     if !quota.is_finite() || quota < 0. {
         return Err("invalid quota".into());
     }
@@ -257,8 +268,14 @@ fn drain_prefix(q: &mut VecDeque<Parcel>, cutoff: f64, mut quota: f64) -> Result
         } else {
             mark.mass = quota;
             let remaining = front.mark.mass - quota;
-            if remaining >= front.mark.mass || remaining <= 0. {
-                return Err("unrepresentable positive split".into());
+            if remaining == front.mark.mass {
+                // Quota is an upper bound, not mandatory service. Do not invent a
+                // representable transfer or remove stock when subtraction rounds back.
+                *unused += quota;
+                break;
+            }
+            if remaining <= 0. || remaining > front.mark.mass {
+                return Err("invalid positive split".into());
             }
             front.mark.mass = remaining;
             quota = 0.;
@@ -301,6 +318,8 @@ struct Metrics {
     max_mass_error: f64,
     max_birth_error: f64,
     peak_ready: f64,
+    roundoff_unused_veh: f64,
+    max_quota_excess_veh: f64,
 }
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq)]
 pub struct Sample {
@@ -468,6 +487,14 @@ impl State {
         }
         Ok(())
     }
+    fn check_quota(&mut self, actual: f64, quota: f64) -> Result<()> {
+        let excess = (actual - quota).max(0.);
+        self.metrics.max_quota_excess_veh = self.metrics.max_quota_excess_veh.max(excess);
+        if !actual.is_finite() || excess > 1e-9 {
+            return Err("actual quota excess".into());
+        }
+        Ok(())
+    }
     pub fn step(&mut self) -> Result<()> {
         let cfg = self.config;
         let t = self.time;
@@ -490,7 +517,9 @@ impl State {
         let ready = self.roads.each_ref().map(|r| r.ready(cfg.mode, end));
         self.metrics.peak_ready = self.metrics.peak_ready.max(ready.iter().sum());
         let sink = ready[2].min(trunk_cap * cfg.h);
-        let outgoing = self.roads[2].drain(cfg.mode, end, sink)?;
+        let outgoing =
+            self.roads[2].drain(cfg.mode, end, sink, &mut self.metrics.roundoff_unused_veh)?;
+        self.check_quota(outgoing.iter().map(|m| m.mass).sum(), sink)?;
         for m in outgoing {
             self.complete(m, end);
         }
@@ -499,15 +528,33 @@ impl State {
         let room = (LENGTH[2] / FOOTPRINT - old[2]).max(0.);
         let supply = (trunk_cap * cfg.h).min(room);
         let factor = if sum > 0. { (supply / sum).min(1.) } else { 0. };
+        let mut trunk_in = 0.;
         for i in 0..2 {
-            let transfers = self.roads[i].drain(cfg.mode, end, offer[i] * factor)?;
+            let assigned = offer[i] * factor;
+            let transfers = self.roads[i].drain(
+                cfg.mode,
+                end,
+                assigned,
+                &mut self.metrics.roundoff_unused_veh,
+            )?;
+            let actual = transfers.iter().map(|m| m.mass).sum();
+            self.check_quota(actual, assigned)?;
+            trunk_in += actual;
             for m in transfers {
                 self.roads[2].admit(m, LENGTH[2], cfg.mode, end)?;
             }
         }
+        self.check_quota(trunk_in, supply)?;
         for i in 0..2 {
             let room = (LENGTH[i] / FOOTPRINT - old[i]).max(0.);
-            let admit = drain_prefix(&mut self.pending[i], 0., (CAP * cfg.h).min(room))?;
+            let assigned = (CAP * cfg.h).min(room);
+            let admit = drain_prefix(
+                &mut self.pending[i],
+                0.,
+                assigned,
+                &mut self.metrics.roundoff_unused_veh,
+            )?;
+            self.check_quota(admit.iter().map(|m| m.mass).sum(), assigned)?;
             for m in admit {
                 self.roads[i].admit(m, LENGTH[i], cfg.mode, end)?;
             }
@@ -568,7 +615,7 @@ pub fn free_flow_pulses(h: f64, mode: ClockMode) -> Result<Vec<f64>> {
         r.mobility = m;
         r.clock += dx;
         t += h;
-        for _ in r.drain(mode, t, 1.)? {
+        for _ in r.drain(mode, t, 1., &mut 0.)? {
             exits.push(t);
         }
     }
@@ -627,15 +674,31 @@ mod network_tests {
             },
             due: 1.,
         }]);
-        let no = drain_prefix(&mut q, 0., 1.).unwrap();
+        let no = drain_prefix(&mut q, 0., 1., &mut 0.).unwrap();
         assert!(no.is_empty());
-        let a = drain_prefix(&mut q, 1., 0.75).unwrap();
+        let a = drain_prefix(&mut q, 1., 0.75, &mut 0.).unwrap();
         assert_eq!(a[0].mass, 0.75);
         assert_eq!(q[0].mark.mass, 1.25);
         assert_eq!(
             a[0].mass * a[0].birth + q[0].mark.mass * q[0].mark.birth,
             14.
         );
+    }
+    #[test]
+    fn quota_below_representable_split_retains_stock() {
+        let mut q = VecDeque::from([Parcel {
+            mark: Mark {
+                mass: 1.,
+                birth: 2.,
+                route: 0,
+            },
+            due: 0.,
+        }]);
+        let mut unused = 0.;
+        let sent = drain_prefix(&mut q, 0., 1e-20, &mut unused).unwrap();
+        assert_eq!(unused, 1e-20);
+        assert!(sent.is_empty());
+        assert_eq!(q[0].mark.mass, 1.);
     }
     #[test]
     fn actual_network_conservation_and_overload() {

@@ -1,0 +1,19 @@
+
+running 1 test
+gap_clock::network_tests::quota_below_representable_split_retains_stock --- FAILED
+
+failures:
+
+---- gap_clock::network_tests::quota_below_representable_split_retains_stock stdout ----
+
+thread 'gap_clock::network_tests::quota_below_representable_split_retains_stock' (3723992) panicked at crates/metroflow-headless/src/gap_clock.rs:643:48:
+called `Result::unwrap()` on an `Err` value: "unrepresentable positive split"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    gap_clock::network_tests::quota_below_representable_split_retains_stock
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 27 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`
