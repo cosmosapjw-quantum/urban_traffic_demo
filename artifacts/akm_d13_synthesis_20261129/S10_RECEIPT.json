@@ -1,0 +1,33 @@
+{
+  "status": "AKM_V1_TERMINAL_RESEARCH_NO_CANDIDATE",
+  "baseline": "5a4dcde9652620c38dca2a244d3f91239ed756b4",
+  "branch": "research/akm-d13-synthesis-20261129",
+  "stages_01_09": [
+    "7ffce642400fea5a240c0954ba601328e351a0b2 S01 Lock terminal D13 scope and source identities",
+    "7fc3e88d437b2f27626cd234eee4706eba377261 S02 Derive marked transport identifiability and intervention contrasts",
+    "54ca05d7fe590d2a440b00569ad9b720b1e28a22 S03 Test marked-flux identifiability against reused Rust kinetic kernel",
+    "371ae4179fc847dbff5dc9c9c59a41078a43c435 S04 Recompute paired routing harms and gains from nine native owner receipts",
+    "9490a3bbcdea2e51a9588dd3dca22712f8319d60 S05 Derive and recompute lagged LUTI factorial stock and activity contrasts",
+    "9b5eb03f3cc492d1af75452f896d28ed320b1739 S06 Execute native Q1-Q5 terminal synthesis without promotion",
+    "53265b9bf1137897ed1cf61fe1f1051ff17d5cd4 S07 Present terminal scientific evidence through read-only Python frontend",
+    "0d2f762b5ad8b2458f935eb3950fa9619937fd44 S08 Independently validate finite witness, owner contrasts and native regression",
+    "2b1d21ed2774dc56a77ef7a8c09d65a71ba37926 S09 Close finite AKM research DAG with scoped synthesis and no candidate"
+  ],
+  "stage_10": "this commit: terminal reproducibility and preservation handoff",
+  "scope": "finite local witness and archived evidence synthesis, not new city simulation or acceptance",
+  "native_replay": "byte-identical",
+  "dag": {
+    "status": "VALID_RESEARCH_PLAN_NOT_RELEASE",
+    "nodes": 14,
+    "scoped_or_accepted": 11,
+    "terminal": 14,
+    "attempts_used": 14,
+    "attempts_limit": 24,
+    "ready": [],
+    "next": []
+  },
+  "original_plan_sha256": "80f64cb836782f1557f70eece21a1431e7e9f5aefdc0c208758ccef30b143313",
+  "backup_destination": "/home/cosmosapjw/research_backups/metroflow_akm_d13_synthesis_20261129",
+  "backup_verification": "separate local receipt after final push; not attested by this commit",
+  "next_action": "NONE. Explicit new scope/version required before new research; no automatic cycle or release."
+}
