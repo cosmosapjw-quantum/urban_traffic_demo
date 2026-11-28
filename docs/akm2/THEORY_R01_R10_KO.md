@@ -42,3 +42,9 @@ Native Rust module and headless CLI; use existing Mobility, Kinetics. For each h
 
 ## R10. Transition
 Execute C01–C10 as bounded science-first construction. Separate scientific claims (Q1–Q5), new lab results, old product readiness. New finite plan selects one or two independent nodes per turn; no next tick competition. User-approved new epoch does not authorize release/main/CI. No native subagents exposed; serial implementation and independent algorithm checks. Preserve original source identities, terminal v1 and failure checkpoints. No recursive audit.
+
+## R5–R6 인계 보강: 임의 양의 gap measure의 closure error와 동역학
+Let H be a nonnegative gap random variable, mean g, variance V finite, with footprint ell>0. Define F(h)=ell²/(ell+h)². F''(h)=6ell²/(ell+h)^4. Taylor with integral remainder around g gives F(H)-F(g)-F'(g)(H-g) between 0 and 3(H-g)²/ell². Taking expectation:
+  0 <= E[F(H)]-F(g) <= min(3 V/ell², 1-F(g)).
+If support H<=Hmax, the lower bound strengthens to 3ell² V/(ell+Hmax)^4. Multiplying by beta gives a conditional hazard error interval in s^-1 for the chosen law, independent of the two-point ansatz. No guarantee that all realistic traffic obeys this hazard. This bound is derived, and the finite exact cases below are checked, not claimed novel.
+For continuous differentiable pair trajectories (gap derivative w-v, finite integrable moments and fixed pair weights during the local interval), d E[h]/dt=E[w-v] and d Var(h)/dt=2 Cov(h,w-v). This is the actual next hierarchy obligation. The static shape eta is not a dynamical law; evolving variance alone needs its covariance, and pair replacements/merges require additional source terms. Evolve g,V rather than differentiating eta=sqrt(V)/g at vacuum/zero variance. This connects original A5 to a testable new gap dynamics instead of repeating the V03 guard. G04 should reuse the old gap-viability conditional characteristic as a micro oracle.
