@@ -499,3 +499,217 @@ mod source_tests {
         assert!(read_source(&bad).is_err());
     }
 }
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct FixedRun {
+    pub id: String,
+    pub od: Od,
+    pub departure_s: u64,
+    pub capacity_q: u64,
+    pub direct_assigned_q: u64,
+    pub outward_assigned_q: u64,
+    pub return_assigned_q: u64,
+    pub optimistic_served_q: u64,
+    pub parent_aware_served_q: u64,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct OdProof {
+    pub od: Od,
+    pub demand_q: u64,
+    pub od_only: Cut,
+    pub start_only: Cut,
+    pub declared_ready_all_later: Cut,
+    pub outward_declared_ready: Cut,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct OriginalProof {
+    pub bus_person_demand_q: u64,
+    pub run_capacity_q: u64,
+    pub bus_leg_count: u64,
+    pub directed_od_count: usize,
+    pub reverse_od_count: usize,
+    pub od_compatible_q: u64,
+    pub od_incompatible_q: u64,
+    pub od_only_ceiling_q: u64,
+    pub start_only_ceiling_q: u64,
+    pub declared_ready_all_later_ceiling_q: u64,
+    pub original_direct_assigned_q: u64,
+    pub original_fixed_capacity_ceiling_q: u64,
+    pub original_direct_supported_legs: u64,
+    pub original_return_assigned_q: u64,
+    pub parent_aware_relaxed_ceiling_q: u64,
+    pub parent_aware_fixed_ceiling_q: u64,
+    pub full_bus_activity_chain_ceiling_q: u64,
+    pub return_completion_ceiling_q: u64,
+    pub per_od: Vec<OdProof>,
+    pub per_run: Vec<FixedRun>,
+}
+pub fn original_certificate(s: &Source) -> Result<OriginalProof> {
+    let mut per_od_slots = BTreeMap::<Od, Vec<Slot>>::new();
+    for r in &s.runs {
+        per_od_slots
+            .entry(r.od.clone())
+            .or_default()
+            .push(r.slot.clone());
+    }
+    let reverse = per_od_slots
+        .keys()
+        .filter(|(o, d)| per_od_slots.contains_key(&(d.clone(), o.clone())))
+        .count();
+    if reverse != 0 {
+        return Err("parent-zero proof does not apply to registry with reverse OD".into());
+    }
+    // Per compatible OD, build exact aggregated demands for the three
+    // nested graphs and the parent-aware outward graph.
+    type Batches = [BTreeMap<u64, u64>; 4];
+    let mut per_od: BTreeMap<Od, Batches> = per_od_slots
+        .keys()
+        .cloned()
+        .map(|x| (x, std::array::from_fn(|_| BTreeMap::new())))
+        .collect();
+    let mut fixed = s
+        .runs
+        .iter()
+        .map(|r| {
+            (
+                r.slot.id.clone(),
+                FixedRun {
+                    id: r.slot.id.clone(),
+                    od: r.od.clone(),
+                    departure_s: r.slot.departure_s,
+                    capacity_q: r.slot.capacity_q,
+                    direct_assigned_q: 0,
+                    outward_assigned_q: 0,
+                    return_assigned_q: 0,
+                    optimistic_served_q: 0,
+                    parent_aware_served_q: 0,
+                },
+            )
+        })
+        .collect::<BTreeMap<_, _>>();
+    let mut supported_legs = 0u64;
+    let mut compatible = 0u64;
+    let demand = mul(2, sum(s.cohorts.iter().map(|x| x.mass_q))?)?;
+    for c in &s.cohorts {
+        for (od, start, ready, is_return) in [
+            (
+                (c.origin.clone(), c.destination.clone()),
+                c.outward[0],
+                c.out_ready_s,
+                false,
+            ),
+            (
+                (c.destination.clone(), c.origin.clone()),
+                c.home[0],
+                c.home_ready_s,
+                true,
+            ),
+        ] {
+            let Some(slots) = per_od_slots.get(&od) else {
+                continue;
+            };
+            compatible = add(compatible, c.mass_q)?;
+            let a = per_od.get_mut(&od).ok_or("missing OD bins")?;
+            for (k, t) in [(0, 0), (1, start), (2, ready)] {
+                let n = a[k].entry(t).or_default();
+                *n = add(*n, c.mass_q)?;
+            }
+            if !is_return {
+                let n = a[3].entry(ready).or_default();
+                *n = add(*n, c.mass_q)?;
+            }
+            if let Some(first) = slots.iter().find(|r| r.departure_s >= ready) {
+                supported_legs = add(supported_legs, 1)?;
+                let x = fixed.get_mut(&first.id).ok_or("missing fixed run")?;
+                x.direct_assigned_q = add(x.direct_assigned_q, c.mass_q)?;
+                if is_return {
+                    x.return_assigned_q = add(x.return_assigned_q, c.mass_q)?;
+                } else {
+                    x.outward_assigned_q = add(x.outward_assigned_q, c.mass_q)?;
+                }
+            }
+        }
+    }
+    let mut proofs = Vec::new();
+    for (od, a) in per_od {
+        let slots = &per_od_slots[&od];
+        let cert = |k: usize| {
+            let batches = a[k]
+                .iter()
+                .map(|(&ready_s, &mass_q)| Demand { ready_s, mass_q })
+                .collect::<Vec<_>>();
+            suffix_certificate(&batches, slots)
+        };
+        let od_only = cert(0)?;
+        let start_only = cert(1)?;
+        let declared_ready_all_later = cert(2)?;
+        let outward_declared_ready = cert(3)?;
+        if od_only.served_q < start_only.served_q
+            || start_only.served_q < declared_ready_all_later.served_q
+            || declared_ready_all_later.served_q < outward_declared_ready.served_q
+        {
+            return Err("nested graph ceiling order violated".into());
+        }
+        proofs.push(OdProof {
+            od,
+            demand_q: od_only.demand_q,
+            od_only,
+            start_only,
+            declared_ready_all_later,
+            outward_declared_ready,
+        });
+    }
+    let mut per_run = fixed.into_values().collect::<Vec<_>>();
+    per_run.sort_by(|a, b| a.od.cmp(&b.od).then(a.departure_s.cmp(&b.departure_s)));
+    for r in &mut per_run {
+        r.optimistic_served_q = r.direct_assigned_q.min(r.capacity_q);
+        r.parent_aware_served_q = r.outward_assigned_q.min(r.capacity_q);
+    }
+    let fixed_ceiling = sum(per_run.iter().map(|r| r.optimistic_served_q))?;
+    let parent_fixed = sum(per_run.iter().map(|r| r.parent_aware_served_q))?;
+    let relaxed = sum(proofs.iter().map(|r| r.declared_ready_all_later.served_q))?;
+    let parent_relaxed = sum(proofs.iter().map(|r| r.outward_declared_ready.served_q))?;
+    let capacity = sum(per_run.iter().map(|r| r.capacity_q))?;
+    if fixed_ceiling > relaxed || parent_fixed > parent_relaxed || compatible > demand {
+        return Err("original ceiling consistency".into());
+    }
+    Ok(OriginalProof {
+        bus_person_demand_q: demand,
+        run_capacity_q: capacity,
+        bus_leg_count: mul(2, s.cohorts.len() as u64)?,
+        directed_od_count: per_od_slots.len(),
+        reverse_od_count: reverse,
+        od_compatible_q: compatible,
+        od_incompatible_q: demand - compatible,
+        od_only_ceiling_q: sum(proofs.iter().map(|r| r.od_only.served_q))?,
+        start_only_ceiling_q: sum(proofs.iter().map(|r| r.start_only.served_q))?,
+        declared_ready_all_later_ceiling_q: relaxed,
+        original_direct_assigned_q: sum(per_run.iter().map(|r| r.direct_assigned_q))?,
+        original_fixed_capacity_ceiling_q: fixed_ceiling,
+        original_direct_supported_legs: supported_legs,
+        original_return_assigned_q: sum(per_run.iter().map(|r| r.return_assigned_q))?,
+        parent_aware_relaxed_ceiling_q: parent_relaxed,
+        parent_aware_fixed_ceiling_q: parent_fixed,
+        full_bus_activity_chain_ceiling_q: 0,
+        return_completion_ceiling_q: 0,
+        per_od: proofs,
+        per_run,
+    })
+}
+#[cfg(test)]
+mod original_tests {
+    use super::*;
+    #[test]
+    fn source_parent_and_temporal_ceiling() {
+        let s = read_source(&fixture()).unwrap();
+        let p = original_certificate(&s).unwrap();
+        assert_eq!(p.bus_person_demand_q, 30000 * Q);
+        assert_eq!(p.run_capacity_q, 960 * Q);
+        assert_eq!(p.directed_od_count, 4);
+        assert_eq!(p.reverse_od_count, 0);
+        assert_eq!(p.original_direct_supported_legs, 18);
+        assert_eq!(p.return_completion_ceiling_q, 0);
+        assert_eq!(p.parent_aware_fixed_ceiling_q, 8_988_060_000);
+        assert!(p.original_direct_assigned_q > p.parent_aware_fixed_ceiling_q);
+    }
+}
