@@ -155,3 +155,265 @@ mod reserve_tests {
         assert!(schedule(&[0], 1600, 1, Backend::Certified, &mut b).is_err());
     }
 }
+
+use std::collections::{BTreeMap, VecDeque};
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Mark {
+    pub birth: u64,
+    pub route: u8,
+    pub class: u8,
+    pub speed: u64,
+}
+impl Mark {
+    fn footprint(self) -> Result<u64> {
+        match self.class {
+            0 => Ok(5),
+            1 => Ok(8),
+            _ => Err("unknown class".into()),
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub enum SpeedModel {
+    Exact,
+    Bin2,
+    Bin4,
+    Mean,
+}
+impl SpeedModel {
+    pub fn speed(self, v: u64) -> u64 {
+        match self {
+            Self::Exact => v,
+            Self::Mean => 10,
+            Self::Bin2 | Self::Bin4 => {
+                let b = if self == Self::Bin2 { 2 } else { 4 };
+                let lo = v / b * b;
+                (if v - lo > b / 2 { lo + b } else { lo }).max(1)
+            }
+        }
+    }
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct Cell {
+    length: u64,
+    segments: u64,
+    cap: u64,
+    next: Option<usize>,
+    back_delay: u64,
+    available: u64,
+    occupied: u64,
+    inflight: u64,
+    mass: u64,
+    birth: u128,
+    ready: BTreeMap<(u64, Mark), u64>,
+    credits: BTreeMap<u64, u64>,
+}
+impl Cell {
+    fn new(length: u64, segments: u64, step: u64, next: Option<usize>) -> Result<Self> {
+        if length == 0
+            || !matches!(segments, 1 | 2 | 4)
+            || !matches!(step, 1 | 2 | 4 | 8)
+            || length * Q % segments != 0
+        {
+            return Err("invalid cell geometry".into());
+        }
+        let cap = length * Q / segments;
+        Ok(Self {
+            length,
+            segments,
+            cap,
+            next,
+            back_delay: delay(length * TICKS, segments * step, 5)? * step,
+            available: cap,
+            occupied: 0,
+            inflight: 0,
+            mass: 0,
+            birth: 0,
+            ready: BTreeMap::new(),
+            credits: BTreeMap::new(),
+        })
+    }
+    fn check(&self) -> Result<()> {
+        if self.available + self.occupied + self.inflight != self.cap {
+            return Err("credit conservation".into());
+        }
+        Ok(())
+    }
+    fn full_check(&self) -> Result<()> {
+        self.check()?;
+        let mut occ = 0;
+        let mut mass = 0;
+        let mut birth = 0u128;
+        for ((_, m), n) in &self.ready {
+            occ += m.footprint()? * n;
+            mass += n;
+            birth += m.birth as u128 * (*n as u128);
+        }
+        if occ != self.occupied
+            || mass != self.mass
+            || birth != self.birth
+            || self.credits.values().sum::<u64>() != self.inflight
+        {
+            return Err("cell stored measure mismatch".into());
+        }
+        Ok(())
+    }
+    fn mature(&mut self, t: u64) -> Result<()> {
+        while let Some((&due, &n)) = self.credits.first_key_value() {
+            if due > t {
+                break;
+            }
+            self.credits.pop_first();
+            self.inflight -= n;
+            self.available += n;
+        }
+        self.check()
+    }
+    fn admit(
+        &mut self,
+        rows: &[(Mark, u64)],
+        t: u64,
+        step: u64,
+        model: SpeedModel,
+        backend: Backend,
+        w: &mut Work,
+    ) -> Result<()> {
+        // Private preflight, then commit; preserve every original mark and exact mass.
+        let mut footprint = 0u64;
+        for &(m, n) in rows {
+            if n == 0 || m.birth > t || m.speed == 0 {
+                return Err("invalid admitted mark".into());
+            }
+            footprint = footprint
+                .checked_add(m.footprint()?.checked_mul(n).ok_or("footprint overflow")?)
+                .ok_or("footprint overflow")?;
+        }
+        if footprint > self.available {
+            return Err("admission exceeds matured credit".into());
+        }
+        let speeds: Vec<_> = rows.iter().map(|(m, _)| model.speed(m.speed)).collect();
+        let times = schedule(
+            &speeds,
+            self.length * TICKS,
+            self.segments * step,
+            backend,
+            w,
+        )?;
+        let due: Vec<_> = times
+            .iter()
+            .map(|&n| {
+                n.checked_mul(step)
+                    .and_then(|d| t.checked_add(d))
+                    .ok_or("due overflow")
+            })
+            .collect::<std::result::Result<_, _>>()?;
+        self.available -= footprint;
+        self.occupied += footprint;
+        for ((m, n), due) in rows.iter().zip(due) {
+            *self.ready.entry((due, *m)).or_default() += n;
+            self.mass += n;
+            self.birth += m.birth as u128 * (*n as u128);
+        }
+        self.check()
+    }
+    fn take(&mut self, t: u64, mut quota: u64, mut credit: u64) -> Result<Vec<(Mark, u64)>> {
+        let mut out = Vec::new();
+        while quota > 0 {
+            let Some((&key, &n)) = self.ready.first_key_value() else {
+                break;
+            };
+            let (due, m) = key;
+            if due > t {
+                break;
+            }
+            let ell = m.footprint()?;
+            let k = n.min(quota).min(credit / ell);
+            if k == 0 {
+                break;
+            }
+            if k == n {
+                self.ready.pop_first();
+            } else {
+                *self.ready.get_mut(&key).ok_or("missing head")? -= k;
+            }
+            let used = k * ell;
+            quota -= k;
+            credit -= used;
+            self.occupied -= used;
+            self.inflight += used;
+            self.mass -= k;
+            self.birth -= m.birth as u128 * k as u128;
+            *self.credits.entry(t + self.back_delay).or_default() += used;
+            out.push((m, k));
+        }
+        self.check()?;
+        Ok(out)
+    }
+}
+#[cfg(test)]
+mod credit_tests {
+    use super::*;
+    #[test]
+    fn exact_marked_credit_delay() {
+        let mut x = Cell::new(100, 1, 1, None).unwrap();
+        let m = Mark {
+            birth: 0,
+            route: 0,
+            class: 0,
+            speed: 10,
+        };
+        let mut w = Work::default();
+        x.admit(
+            &[(m, 6400)],
+            0,
+            1,
+            SpeedModel::Exact,
+            Backend::Certified,
+            &mut w,
+        )
+        .unwrap();
+        assert_eq!(x.available, 0);
+        assert!(x.take(159, 6400, u64::MAX).unwrap().is_empty());
+        assert_eq!(x.take(160, 6400, u64::MAX).unwrap(), vec![(m, 6400)]);
+        assert_eq!(x.available, 0);
+        x.mature(479).unwrap();
+        assert_eq!(x.available, 0);
+        x.mature(480).unwrap();
+        assert_eq!(x.available, x.cap);
+        x.full_check().unwrap();
+    }
+    #[test]
+    fn d13_fast_birth_mark_changes_exit() {
+        let mut a = Cell::new(100, 1, 1, None).unwrap();
+        let mut b = a.clone();
+        let mut w = Work::default();
+        let m = |birth, speed| Mark {
+            birth,
+            route: 0,
+            class: 0,
+            speed,
+        };
+        a.admit(
+            &[(m(0, 5), 160), (m(128, 15), 160)],
+            128,
+            1,
+            SpeedModel::Exact,
+            Backend::Direct,
+            &mut w,
+        )
+        .unwrap();
+        b.admit(
+            &[(m(128, 5), 160), (m(0, 15), 160)],
+            128,
+            1,
+            SpeedModel::Exact,
+            Backend::Direct,
+            &mut w,
+        )
+        .unwrap();
+        let x = a.take(288, 320, u64::MAX).unwrap();
+        let y = b.take(288, 320, u64::MAX).unwrap();
+        assert_eq!(x, vec![(m(128, 15), 160)]);
+        assert_eq!(y, vec![(m(0, 15), 160)]);
+    }
+}
