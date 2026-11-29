@@ -1,0 +1,7 @@
+{
+  "duplicate": "continuous.bin.zst",
+  "retained": "evening_resume.bin.zst",
+  "raw_sha256": "5f0ee4eab077cdfadfc03402412b799280cd5259fc8d32e5f002b2ec5d952035",
+  "duplicate_compressed_sha256": "b921ddbf6e4ab5ab4299213a48e185c9572d2f98641a640e15af0303eb3ba6ce",
+  "retained_compressed_sha256": "b921ddbf6e4ab5ab4299213a48e185c9572d2f98641a640e15af0303eb3ba6ce"
+}

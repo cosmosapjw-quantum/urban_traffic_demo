@@ -1,0 +1,1 @@
+Initial comparison failed on ring_slots at32400; Delay::slots() returns Vec capacity. Independent decode grows capacity, not length or content. All canonical hashes and checkpoint bytes matched; distinguish allocation diagnostic from semantic state. No physics rerun or source change.
