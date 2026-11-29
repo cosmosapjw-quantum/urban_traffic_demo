@@ -1188,3 +1188,64 @@ pub fn benchmark() -> Result<serde_json::Value> {
         "original_v03":"BLOCKED_UNCHANGED","release_accepted":false}),
     )
 }
+
+#[cfg(test)]
+mod matrix_tests {
+    use super::*;
+    #[test]
+    fn finite_matrix_matches_registered_inputs_and_preserves_marks() {
+        let m = matrix().unwrap();
+        assert_eq!(m.runs.len(), 112);
+        assert_eq!(m.cases.iter().filter(|s| s.heldout).count(), 3);
+        for r in &m.runs {
+            assert_eq!(r.samples.len(), 33);
+            assert_eq!(r.samples.last().unwrap().t, 32.);
+            assert_eq!(r.marks.len(), r.graph.owners.len());
+            assert!(r.diag.min_slack >= -1e-10);
+            let sc = m.cases.iter().find(|s| s.name == r.scenario).unwrap();
+            for (i, x) in r.marks.iter().enumerate() {
+                assert_eq!(
+                    (x.owner, x.atom, x.birth_s, x.route),
+                    (i, sc.types[i], -((i % 4) as i64), i % 2)
+                );
+                assert_eq!(
+                    x.arrival_s,
+                    r.samples.last().unwrap().state.arrival[x.group]
+                );
+            }
+        }
+        let s = summarize(&m).unwrap();
+        assert_eq!(s["runs"], 112);
+        assert_eq!(s["original_transport_ticks"], 0);
+        assert_eq!(s["comparison_rows"].as_array().unwrap().len(), 28);
+    }
+    #[test]
+    fn group_linear_spectral_mode_against_existing_eigenmode() {
+        let p = Params::default();
+        for mode in [1, 4, 8] {
+            let eig = crate::pair_dynamics::Eigenmode::new(p, 32, mode).unwrap();
+            let g = Graph::new(&vec![6; 32], Arm::Ordered).unwrap();
+            // Perturb initial state; the per-type displacement identity is
+            // only for authored IC. Here use the generator stages directly.
+            let y = eig.state(p, 0.);
+            let expected = eig.state(p, 8.);
+            let (mut h, mut v) = (y.h_m, y.v_mps);
+            let dt = 0.0625;
+            let mut b = Scratch::new(h.len());
+            for _ in 0..128 {
+                Scratch::fill(&g, &h, &v, dt, &mut b.h1, &mut b.v1, Backend::Reused);
+                Scratch::fill(&g, &b.h1, &b.v1, dt, &mut b.h2, &mut b.v2, Backend::Reused);
+                for i in 0..h.len() {
+                    h[i] = 0.5 * h[i] + 0.5 * b.h2[i];
+                    v[i] = 0.5 * v[i] + 0.5 * b.v2[i];
+                }
+            }
+            let err = h
+                .iter()
+                .zip(expected.h_m)
+                .map(|(a, b)| (a - b).abs())
+                .fold(0f64, f64::max);
+            assert!(err < 1e-5, "mode {mode}: {err}");
+        }
+    }
+}
