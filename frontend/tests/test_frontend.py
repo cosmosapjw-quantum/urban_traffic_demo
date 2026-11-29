@@ -156,3 +156,18 @@ class FrontendTests(unittest.TestCase):
         self.assertEqual(view["full"]["time_s"], 86400)
         self.assertFalse(view["release_accepted"])
         self.assertEqual(view["original_v03"], "BLOCKED_UNCHANGED")
+
+    def test_k13_heldout_full_day_preserves_unsupported_and_fixed_policy(self):
+        root = Path(__file__).resolve().parents[2] / "artifacts/akm3_k13_heldout_cities_20261130/runs"
+        for city, links, bus in (("river_weekday_s17", 3158, 1006141920000), ("coastal_weekend_s41", 2696, 0)):
+            with self.subTest(city=city):
+                receipt = read_receipt(root / city / "RECEIPT.json")
+                view = presentation(receipt)
+                self.assertTrue(view["research_full_day_verified"])
+                self.assertEqual(view["full"]["time_s"], 86400)
+                self.assertEqual(view["full"]["plan"]["links"], links)
+                self.assertEqual(view["terminal_ledger"], receipt.payload["terminal_ledger"])
+                self.assertEqual(view["terminal_ledger"]["person_by_mode"]["bus"]["completed_q"], bus)
+                self.assertGreater(view["terminal_ledger"]["person_total"]["unsupported_q"], 0)
+                self.assertFalse(view["release_accepted"])
+                self.assertEqual(view["original_v03"], "BLOCKED_UNCHANGED")

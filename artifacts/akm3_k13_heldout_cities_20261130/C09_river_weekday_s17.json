@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "case": "river_weekday_s17",
+  "scope": "independent streaming source/graph/registry/plan and terminal state audit, not dynamics integration",
+  "source_census": {
+    "positive": 848868,
+    "source_bus_q": 480000000000000,
+    "source_car_q": 1152000000000000,
+    "source_noncar_q": 288000000000000,
+    "source_cargo_g": 1000000,
+    "cargo_supported_g": 999850,
+    "cargo_unassessed_g": 150,
+    "cargo_unassessed_rows": 1,
+    "car_intrazonal_q": 4268654784000,
+    "car_supported_q": 1146798725472000,
+    "car_cohorts": 847011,
+    "car_no_route_q": 932619744000,
+    "bus_supported_q": 1006141920000,
+    "bus_cohorts": 30,
+    "car_unassessed_q": 5201274528000,
+    "bus_unassessed_q": 478993858080000,
+    "noncar_unassessed_q": 288000000000000
+  },
+  "routes": 1694642,
+  "owners": 847041,
+  "events": 8472762,
+  "event_counts": {
+    "Dispatch": 1694642,
+    "Arrive": 1694642,
+    "Board": 1694142,
+    "Alight": 1694142,
+    "LegComplete": 1694082,
+    "Load": 556,
+    "Deliver": 556
+  },
+  "ring_entries": 976534,
+  "canonical_bytes": 846042671,
+  "terminal_ledger_exact": true,
+  "rank": {
+    "delivered": 4599642877888000,
+    "dispatched": 4599642877888000,
+    "live": 0,
+    "pending": 0
+  },
+  "person_times_conditional_completed": {
+    "car": {
+      "weight": 1146798725472000,
+      "weighted_mean_s": 756.7462076945258,
+      "weighted_p50_s": 741.75,
+      "weighted_p95_s": 1139.25,
+      "max_s": 1962.0
+    },
+    "bus": {
+      "weight": 1006141920000,
+      "weighted_mean_s": 13120.080219687099,
+      "weighted_p50_s": 12995.5,
+      "weighted_p95_s": 27504.125,
+      "max_s": 27572.25
+    }
+  },
+  "carrier_times_conditional_completed": {
+    "car": {
+      "weight": 4587194901888000,
+      "weighted_mean_s": 341.80119884706824,
+      "weighted_p50_s": 331.0,
+      "weighted_p95_s": 643.0,
+      "max_s": 1088.75
+    },
+    "bus": {
+      "weight": 12288000000000,
+      "weighted_mean_s": 198.783203125,
+      "weighted_p50_s": 216.375,
+      "weighted_p95_s": 509.125,
+      "max_s": 509.5
+    },
+    "truck": {
+      "weight": 159976000000,
+      "weighted_mean_s": 480.29637883182477,
+      "weighted_p50_s": 506.5,
+      "weighted_p95_s": 763.375,
+      "max_s": 914.875
+    }
+  },
+  "carrier_excess_over_discrete_free_delay_lower_bound": {
+    "car": {
+      "weight": 4587194901888000,
+      "weighted_mean_s": 1.4417778971553887,
+      "weighted_p50_s": 0.75,
+      "weighted_p95_s": 5.25,
+      "max_s": 33.375
+    },
+    "bus": {
+      "weight": 12288000000000,
+      "weighted_mean_s": 7.796875,
+      "weighted_p50_s": 5.375,
+      "weighted_p95_s": 21.375,
+      "max_s": 26.75
+    },
+    "truck": {
+      "weight": 159976000000,
+      "weighted_mean_s": 0.12824423663549533,
+      "weighted_p50_s": 0.125,
+      "weighted_p95_s": 0.125,
+      "max_s": 2.375
+    }
+  },
+  "independent_dynamics": false
+}

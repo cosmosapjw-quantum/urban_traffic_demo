@@ -1,0 +1,21 @@
+{
+  "original_campaign_binary_sha256": {
+    "metroflow": "95beec9f310f50e2e78c61bb184561ec6e774ca0b61dbb2798b05f9963f9f37c",
+    "metroflow-akm3-k12": "33cfb3f9616c21d963fd7ec868378df64f987b1f9eae43a00b284f33baececbb"
+  },
+  "rebuild_binary_sha256": {
+    "metroflow": "b19b2fb509a211d5e259c0acd1c2c4280823985c65391f03608754495ecabdd2",
+    "metroflow-akm3-k12": "f09997c673d952a835efdb34e089b74dcd9c26ed6ec8e9f04a0d8e0cdd8452f6"
+  },
+  "original_bytes_retained": true,
+  "binary_bytes_identical": false,
+  "scope": "Original executed campaign binary separately retained; rebuilt predecessor regression receipts verified, not a second heldout full day.",
+  "rust_tests": 147,
+  "frontend_tests": 14,
+  "independent_total": {
+    "owners": 1254199,
+    "routes": 2509459,
+    "events": 12546298,
+    "ring_entries": 1809052
+  }
+}
