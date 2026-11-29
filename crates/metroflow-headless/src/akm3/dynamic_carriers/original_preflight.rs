@@ -1037,3 +1037,5 @@ mod codec_tests {
         fs::remove_file(p).unwrap();
     }
 }
+
+mod terminal;
