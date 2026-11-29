@@ -1,0 +1,12 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "calendar_pairs": 4096,
+  "full_storage_pairs": 57,
+  "chain_cases": 12288,
+  "finite_volume_cone_cases": 3993,
+  "ceil_counterexample": [
+    3,
+    4
+  ],
+  "shock_speed": "-5/3"
+}
