@@ -863,3 +863,328 @@ mod observation_tests {
         );
     }
 }
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct MatrixReceipt {
+    pub schema: String,
+    pub status: String,
+    pub model_identity: String,
+    pub scope: String,
+    pub types: Vec<Atom>,
+    pub cases: Vec<Scenario>,
+    pub horizon_s: u64,
+    pub distance_m: f64,
+    pub runs: Vec<Run>,
+    pub original_transport_ticks: u64,
+    pub original_v03: String,
+    pub release_accepted: bool,
+}
+pub fn matrix() -> Result<MatrixReceipt> {
+    let cases = scenarios();
+    let mut runs = vec![];
+    for sc in &cases {
+        for arm in ARMS {
+            for dt in STEPS {
+                runs.push(run(sc, arm, dt)?);
+            }
+        }
+    }
+    Ok(MatrixReceipt{schema:"metroflow_akm3_k01_matrix_v0".into(),status:"EXECUTED_FOR_RESEARCH".into(),model_identity:ID.into(),
+        scope:"fixed single-lane cyclic owners, no insertion or network transport; passive hazard clock not P1 feedback".into(),
+        types:TYPES.to_vec(),cases,horizon_s:HORIZON,distance_m:DISTANCE,runs,
+        original_transport_ticks:0,original_v03:"BLOCKED_UNCHANGED".into(),release_accepted:false})
+}
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Error {
+    pub gap_variance: f64,
+    pub flux: f64,
+    pub hazard: f64,
+    pub arrival: Option<f64>,
+    pub both_completed: usize,
+    pub reference_only: usize,
+    pub comparison_only: usize,
+    pub both_unfinished: usize,
+    pub owner_arrival_mae_s: Option<f64>,
+    pub max_owner_arrival_error_s: Option<f64>,
+}
+pub fn errors(a: &Run, b: &Run) -> Result<Error> {
+    if a.scenario != b.scenario
+        || a.samples.len() != b.samples.len()
+        || a.marks.len() != b.marks.len()
+        || a.graph.ring_length_m != b.graph.ring_length_m
+    {
+        return Err("unmatched comparison".into());
+    }
+    let (mut gv, mut fl, mut hz) = (0., 0., 0.);
+    let g = a.samples[0].obs.mean_gap;
+    let f = a.marks.len() as f64 / a.graph.ring_length_m * 6.;
+    for (x, y) in a.samples.iter().zip(&b.samples) {
+        if x.t != y.t {
+            return Err("time samples mismatch".into());
+        }
+        gv += (x.obs.gap_variance - y.obs.gap_variance).abs() / (g * g);
+        fl += (x.obs.flow_veh_s - y.obs.flow_veh_s).abs() / f;
+        hz += (x.obs.hazard - y.obs.hazard).abs() / 0.8;
+    }
+    let (mut both, mut onlya, mut onlyb, mut neither) = (0, 0, 0, 0);
+    let (mut e, mut maxe) = (0., 0f64);
+    for (x, y) in a.marks.iter().zip(&b.marks) {
+        if (x.owner, x.atom, x.birth_s, x.route, x.class_length_m)
+            != (y.owner, y.atom, y.birth_s, y.route, y.class_length_m)
+        {
+            return Err("owner mark mismatch".into());
+        }
+        match (x.arrival_s, y.arrival_s) {
+            (Some(u), Some(v)) => {
+                both += 1;
+                e += (u - v).abs();
+                maxe = maxe.max((u - v).abs());
+            }
+            (Some(_), None) => onlya += 1,
+            (None, Some(_)) => onlyb += 1,
+            _ => neither += 1,
+        }
+    }
+    let n = a.samples.len() as f64;
+    let mae = (both > 0).then(|| e / both as f64);
+    Ok(Error {
+        gap_variance: gv / n,
+        flux: fl / n,
+        hazard: hz / n,
+        arrival: mae.map(|x| x / HORIZON as f64),
+        both_completed: both,
+        reference_only: onlya,
+        comparison_only: onlyb,
+        both_unfinished: neither,
+        owner_arrival_mae_s: mae,
+        max_owner_arrival_error_s: (both > 0).then_some(maxe),
+    })
+}
+pub fn summarize(m: &MatrixReceipt) -> Result<serde_json::Value> {
+    use serde_json::json;
+    if m.schema != "metroflow_akm3_k01_matrix_v0"
+        || m.model_identity != ID
+        || m.runs.len() != 112
+        || m.cases != scenarios()
+        || m.types != TYPES
+        || m.original_transport_ticks != 0
+        || m.release_accepted
+    {
+        return Err("matrix identity mismatch".into());
+    }
+    let find = |name: &str, arm: Arm, dt: f64| {
+        m.runs
+            .iter()
+            .find(|x| x.scenario == name && x.arm == arm && x.dt == dt)
+            .ok_or("matrix arm missing")
+    };
+    let mut comparisons = vec![];
+    let mut aggregates = [[0.; 4]; 4];
+    let mut complete = [true; 4];
+    let mut held = 0;
+    for sc in &m.cases {
+        let reference = find(&sc.name, Arm::Ordered, 0.0625)?;
+        for (idx, (arm, dt)) in [
+            (Arm::Ordered, 0.125),
+            (Arm::Annealed, 0.0625),
+            (Arm::Local, 0.0625),
+            (Arm::Context, 0.0625),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let r = find(&sc.name, arm, dt)?;
+            let e = errors(reference, r)?;
+            if sc.heldout {
+                if idx == 0 {
+                    held += 1;
+                }
+                aggregates[idx][0] += e.gap_variance;
+                aggregates[idx][1] += e.flux;
+                aggregates[idx][2] += e.hazard;
+                if let Some(a) = e.arrival {
+                    aggregates[idx][3] += a;
+                } else {
+                    complete[idx] = false;
+                }
+                complete[idx] &= e.both_completed == r.marks.len();
+            }
+            comparisons.push(json!({"scenario":sc.name,"heldout":sc.heldout,"arm":arm,"dt":dt,"groups":r.graph.types.len(),
+                "equitable":r.graph.equitable,"owners":r.marks.len(),"error":e,
+                "final_obs":r.samples.last().ok_or("no samples")?.obs,
+                "initial_obs":r.samples[0].obs,"final_passive":r.samples.last().unwrap().passive,
+                "static_eta8_hazard":r.static_eta8_hazard,"static_eta8_final":r.static_eta8_final}));
+        }
+    }
+    if held != 3 {
+        return Err("heldout cardinality".into());
+    }
+    for x in &mut aggregates {
+        for z in x {
+            *z /= held as f64;
+        }
+    }
+    let pass = |i: usize| {
+        complete[0]
+            && complete[1]
+            && complete[i]
+            && [0, 1, 3]
+                .iter()
+                .all(|&j| aggregates[1][j] - aggregates[i][j] > aggregates[0][j])
+    };
+    let score = |i: usize| aggregates[i][0] + aggregates[i][1] + aggregates[i][3];
+    let (local, context) = (pass(2), pass(3));
+    let selected = match (local, context) {
+        (true, true) => {
+            if score(3) < score(2) {
+                Some("Context")
+            } else {
+                Some("Local")
+            }
+        }
+        (true, false) => Some("Local"),
+        (false, true) => Some("Context"),
+        _ => None,
+    };
+    let mut gap = 0f64;
+    let mut slack = f64::INFINITY;
+    let mut dx = 0f64;
+    let mut arrivals = 0;
+    let mut all = 0;
+    for r in &m.runs {
+        gap = gap.max(r.diag.max_gap_sum_error);
+        slack = slack.min(r.diag.min_slack);
+        dx = dx.max(r.diag.max_displacement_identity_error);
+        arrivals += r.marks.iter().filter(|x| x.arrival_s.is_some()).count();
+        all += r.marks.len();
+    }
+    Ok(
+        json!({"schema":"metroflow_akm3_k01_summary_v0","status":if selected.is_some(){"DISCRIMINATOR_PASSED_SCOPED"}else{"NO_CANDIDATE_PASSED"},
+        "model_identity":ID,"scope":m.scope,"runs":m.runs.len(),"samples":m.runs.iter().map(|r|r.samples.len()).sum::<usize>(),
+        "owner_requests":all,"owner_arrivals":arrivals,"max_gap_sum_error_m":gap,"min_cone_slack_m":slack,"max_displacement_identity_error_m":dx,
+        "heldout_cases":held,"metric_order":["gap_variance/g0^2","flux/(rho*6)","hazard/.8","owner_arrival_mae/32"],
+        "aggregates":[{"arm":"OrderedAdjacent","errors":aggregates[0],"all_matched":complete[0]},
+            {"arm":"Annealed","errors":aggregates[1],"all_matched":complete[1]},
+            {"arm":"Local","errors":aggregates[2],"all_matched":complete[2],"gate":local},
+            {"arm":"Context","errors":aggregates[3],"all_matched":complete[3],"gate":context}],
+        "selected":selected,"comparison_rows":comparisons,"selection_rule":"each gap variance, flux, arrival improvement over Annealed exceeds ordered adjacent discrepancy; lower sum selects when both pass",
+        "original_v03":"BLOCKED_UNCHANGED","original_transport_ticks":0,"release_accepted":false}),
+    )
+}
+
+fn owner_digest(g: &Graph, s: &State) -> String {
+    use sha2::{Digest, Sha256};
+    let mut h = Sha256::new();
+    for &a in &g.owners {
+        for x in [s.h[a], s.v[a], s.d[a]] {
+            h.update(x.to_bits().to_le_bytes());
+        }
+        match s.arrival[a] {
+            Some(t) => {
+                h.update([1]);
+                h.update(t.to_bits().to_le_bytes());
+            }
+            None => h.update([0]),
+        }
+    }
+    format!("{:x}", h.finalize())
+}
+pub fn benchmark() -> Result<serde_json::Value> {
+    use serde_json::json;
+    use std::time::Instant;
+    let types = [0, 2, 1, 3].repeat(8192);
+    let dt = 0.0625;
+    let ticks = (HORIZON as f64 / dt) as usize;
+    let modes = [
+        ("ordered_allocated", Arm::Ordered, Backend::Allocated, 1),
+        ("ordered_reused", Arm::Ordered, Backend::Reused, 1),
+        ("ordered_rayon4", Arm::Ordered, Backend::Rayon, 4),
+        ("equitable_context", Arm::Context, Backend::Reused, 1),
+    ];
+    let mut trials = vec![];
+    let mut digest = None;
+    for rep in 0..3 {
+        for k in 0..modes.len() {
+            let (name, arm, backend, workers) = modes[(k + rep) % modes.len()];
+            let total = Instant::now();
+            let setup = Instant::now();
+            let g = Graph::new(&types, arm)?;
+            let mut s = State::new(&g);
+            let mut b = Scratch::new(s.h.len());
+            let pool = if workers > 1 {
+                Some(
+                    rayon::ThreadPoolBuilder::new()
+                        .num_threads(workers)
+                        .build()
+                        .map_err(|e| e.to_string())?,
+                )
+            } else {
+                None
+            };
+            let setup_s = setup.elapsed().as_secs_f64();
+            if arm == Arm::Context && !g.equitable {
+                return Err("benchmark quotient not exact".into());
+            }
+            let mut times = Vec::with_capacity(ticks);
+            let mut obs_s = 0.;
+            let mut diag = s.check(&g)?;
+            let mut eval = || -> Result<()> {
+                for j in 0..ticks {
+                    let t = Instant::now();
+                    let d = step(&g, &mut s, &mut b, j as f64 * dt, dt, backend)?;
+                    times.push(t.elapsed().as_secs_f64());
+                    diag.add(d);
+                    if (j + 1) % 16 == 0 {
+                        let t = Instant::now();
+                        std::hint::black_box(observe(&g, &s)?);
+                        obs_s += t.elapsed().as_secs_f64();
+                    }
+                }
+                Ok(())
+            };
+            if let Some(pool) = &pool {
+                pool.install(&mut eval)?;
+            } else {
+                eval()?;
+            }
+            let t = Instant::now();
+            let hash = owner_digest(&g, &s);
+            let final_obs = observe(&g, &s)?;
+            let final_hash_and_obs_s = t.elapsed().as_secs_f64();
+            if let Some(expected) = &digest {
+                if expected != &hash {
+                    return Err("matched benchmark owner bytes differ".into());
+                }
+            } else {
+                digest = Some(hash.clone());
+            }
+            let sum = times.iter().sum::<f64>();
+            times.sort_by(f64::total_cmp);
+            let p50 = times[(times.len() * 50).div_ceil(100) - 1];
+            let p95 = times[(times.len() * 95).div_ceil(100) - 1];
+            let graph_vec_bytes = std::mem::size_of::<usize>()
+                * (g.owners.capacity()
+                    + g.types.capacity()
+                    + g.weights.capacity()
+                    + g.offsets.capacity()
+                    + g.columns.capacity()
+                    + g.edge_counts.capacity());
+            let state_vec_bytes = 8 * (s.h.capacity() + s.v.capacity() + s.d.capacity())
+                + std::mem::size_of::<Option<f64>>() * s.arrival.capacity();
+            let scratch_bytes = b.capacity_bytes();
+            trials.push(json!({"name":name,"repetition":rep,"order":k,"arm":arm,"backend":backend,"workers":workers,
+                "owners":g.owners.len(),"groups":g.types.len(),"edges":g.columns.len(),"equitable":g.equitable,"ticks":ticks,
+                "setup_s":setup_s,"step_sum_s":sum,"sample_observe_s":obs_s,"final_hash_and_observe_s":final_hash_and_obs_s,"wall_s":total.elapsed().as_secs_f64(),
+                "tick_p50_s":p50,"tick_p95_s":p95,"graph_vec_capacity_bytes":graph_vec_bytes,"state_vec_capacity_bytes":state_vec_bytes,"scratch_vec_capacity_bytes":scratch_bytes,
+                "explicit_temporary_stage_vec_constructions":if backend==Backend::Allocated{6*ticks}else{0},
+                "owner_state_sha256":hash,"final_obs":final_obs,"diag":diag}));
+        }
+    }
+    Ok(
+        json!({"schema":"metroflow_akm3_k01_benchmark_v0","status":"MATCHED_OWNER_STATE_BYTES","scope":"one fixed connected 32768-owner ring, repeated four-atom motif; no source/network or city benchmark",
+        "dt":dt,"horizon_s":HORIZON,"distance_m":DISTANCE,"trials":trials,"reference_owner_digest":digest,
+        "timing_scope":"graph and state setup, step including invariant checks and passage, 1s sampled observations, final owner digest; excludes JSON serialization",
+        "allocation_scope":"explicit stage Vec construction count and capacity accounting, not allocator call census or Rayon internal allocations",
+        "original_v03":"BLOCKED_UNCHANGED","release_accepted":false}),
+    )
+}
