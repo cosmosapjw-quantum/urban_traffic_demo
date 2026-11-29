@@ -587,3 +587,279 @@ mod step_tests {
         assert!(a.arrival.iter().all(Option::is_some));
     }
 }
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Observables {
+    pub mean_gap: f64,
+    pub gap_variance: f64,
+    pub gap_variance_rate: f64,
+    pub flow_veh_s: f64,
+    pub mean_speed: f64,
+    pub hazard: f64,
+    pub hazard_rate: f64,
+    pub lag1_gap_product: f64,
+    pub lag2_gap_product: f64,
+    pub pair_product_rate: f64,
+    pub lifted_leader_residual_max_mps: f64,
+    pub first_mode: [f64; 2],
+}
+pub fn observe(g: &Graph, s: &State) -> Result<Observables> {
+    let n = g.owners.len() as f64;
+    let avg = |v: &[f64]| {
+        g.weights
+            .iter()
+            .zip(v)
+            .map(|(&m, &x)| m as f64 * x)
+            .sum::<f64>()
+            / n
+    };
+    let mean = avg(&s.h);
+    let speed = avg(&s.v);
+    let mut var = 0.;
+    let mut vd = 0.;
+    let mut haz = 0.;
+    let mut hd = 0.;
+    let deriv: Vec<_> = (0..s.h.len())
+        .map(|i| g.leader_at(i, &s.v) - s.v[i])
+        .collect();
+    for i in 0..s.h.len() {
+        let m = g.weights[i] as f64;
+        let x = s.h[i] - mean;
+        var += m * x * x;
+        vd += m * 2. * x * deriv[i];
+        let e = TYPES[g.types[i]].ell;
+        let f = e / (e + s.h[i]);
+        haz += m * 0.8 * f * f;
+        hd -= m * 1.6 * f * f * deriv[i] / (e + s.h[i]);
+    }
+    let (mut lag1, mut lag2, mut pr, mut residual) = (0., 0., 0., 0f64);
+    let mut h = Vec::with_capacity(g.owners.len());
+    for (i, &a) in g.owners.iter().enumerate() {
+        let b = g.owners[(i + 1) % g.owners.len()];
+        let c = g.owners[(i + 2) % g.owners.len()];
+        h.push(s.h[a]);
+        lag1 += s.h[a] * s.h[b];
+        lag2 += s.h[a] * s.h[c];
+        pr += deriv[a] * s.h[b] + s.h[a] * deriv[b];
+        residual = residual.max((g.leader_at(a, &s.v) - s.v[b]).abs());
+    }
+    Ok(Observables {
+        mean_gap: mean,
+        gap_variance: var / n,
+        gap_variance_rate: vd / n,
+        flow_veh_s: n / g.ring_length_m * speed,
+        mean_speed: speed,
+        hazard: haz / n,
+        hazard_rate: hd / n,
+        lag1_gap_product: lag1 / n,
+        lag2_gap_product: lag2 / n,
+        pair_product_rate: pr / n,
+        lifted_leader_residual_max_mps: residual,
+        first_mode: crate::pair_dynamics::first_mode(&h),
+    })
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Sample {
+    pub t: f64,
+    pub state: State,
+    pub obs: Observables,
+    pub passive: crate::active_kinetic::Mobility,
+    pub passive_clock_s: f64,
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct OwnerMark {
+    pub owner: usize,
+    pub group: usize,
+    pub atom: usize,
+    pub birth_s: i64,
+    pub route: usize,
+    pub class_length_m: f64,
+    pub arrival_s: Option<f64>,
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Run {
+    pub scenario: String,
+    pub heldout: bool,
+    pub arm: Arm,
+    pub dt: f64,
+    pub graph: Graph,
+    pub samples: Vec<Sample>,
+    pub marks: Vec<OwnerMark>,
+    pub diag: Diagnostic,
+    pub static_eta8_hazard: f64,
+    pub static_eta8_final: crate::active_kinetic::Mobility,
+    pub passive_hazard_only: bool,
+}
+fn passive(
+    m: crate::active_kinetic::Mobility,
+    nu: f64,
+    dt: f64,
+) -> Result<(crate::active_kinetic::Mobility, f64)> {
+    crate::gap_clock::advance_clock(
+        m,
+        crate::active_kinetic::Rates {
+            alpha: 0.4,
+            nu,
+            tau: 2.,
+            target: 1.,
+        },
+        1.,
+        dt,
+    )
+}
+pub fn run(sc: &Scenario, arm: Arm, dt: f64) -> Result<Run> {
+    if !STEPS.contains(&dt) {
+        return Err("unregistered time grid".into());
+    }
+    let g = Graph::new(&sc.types, arm)?;
+    let mut s = State::new(&g);
+    let mut b = Scratch::new(s.h.len());
+    let mut diag = s.check(&g)?;
+    let mut m = crate::active_kinetic::Mobility { p: 1., u: 1. };
+    let mut fixed = m;
+    let mut clock = 0.;
+    let phi = sc.types.iter().map(|&i| TYPES[i].ell).sum::<f64>() / g.ring_length_m;
+    let static_nu = crate::gap_clock::gap_hazard(phi, 0.8, 0., 0.8)?;
+    let mut samples = vec![];
+    let ticks = (HORIZON as f64 / dt) as usize;
+    let stride = (1. / dt) as usize;
+    for j in 0..=ticks {
+        if j % stride == 0 {
+            samples.push(Sample {
+                t: j as f64 * dt,
+                state: s.clone(),
+                obs: observe(&g, &s)?,
+                passive: m,
+                passive_clock_s: clock,
+            });
+        }
+        if j == ticks {
+            break;
+        }
+        let nu = g
+            .weights
+            .iter()
+            .enumerate()
+            .map(|(i, &n)| {
+                let e = TYPES[g.types[i]].ell;
+                let q = e / (e + s.h[i]);
+                n as f64 * 0.8 * q * q
+            })
+            .sum::<f64>()
+            / g.owners.len() as f64;
+        let (next, dx) = passive(m, nu, dt)?;
+        m = next;
+        clock += dx;
+        fixed = passive(fixed, static_nu, dt)?.0;
+        diag.add(step(
+            &g,
+            &mut s,
+            &mut b,
+            j as f64 * dt,
+            dt,
+            Backend::Reused,
+        )?);
+    }
+    let marks = g
+        .owners
+        .iter()
+        .enumerate()
+        .map(|(i, &a)| OwnerMark {
+            owner: i,
+            group: a,
+            atom: sc.types[i],
+            birth_s: -((i % 4) as i64),
+            route: i % 2,
+            class_length_m: TYPES[sc.types[i]].ell,
+            arrival_s: s.arrival[a],
+        })
+        .collect();
+    Ok(Run {
+        scenario: sc.name.clone(),
+        heldout: sc.heldout,
+        arm,
+        dt,
+        graph: g,
+        samples,
+        marks,
+        diag,
+        static_eta8_hazard: static_nu,
+        static_eta8_final: fixed,
+        passive_hazard_only: true,
+    })
+}
+#[cfg(test)]
+mod observation_tests {
+    use super::*;
+    #[test]
+    fn one_point_and_pair_nonclosure_witnesses() {
+        let cases = scenarios();
+        for (i, rate) in [(0, -4.), (1, -2.)] {
+            let r = run(&cases[i], Arm::Ordered, 0.5).unwrap();
+            assert_eq!(r.samples[0].obs.gap_variance_rate, rate);
+        }
+        let a = run(&cases[4], Arm::Ordered, 0.5).unwrap();
+        let b = run(&cases[5], Arm::Ordered, 0.5).unwrap();
+        assert_eq!(
+            a.samples[0].obs.lag1_gap_product,
+            b.samples[0].obs.lag1_gap_product
+        );
+        assert_eq!(
+            (
+                a.samples[0].obs.lag2_gap_product,
+                b.samples[0].obs.lag2_gap_product
+            ),
+            (96., 100.)
+        );
+        assert_eq!(
+            (
+                a.samples[0].obs.pair_product_rate,
+                b.samples[0].obs.pair_product_rate
+            ),
+            (0., 1.)
+        );
+        let q = run(&cases[4], Arm::Context, 0.5).unwrap();
+        assert!(q.graph.equitable && q.marks.iter().all(|x| x.arrival_s.is_some()));
+    }
+    #[test]
+    fn shared_generator_constant_speed_and_vacuum_reference() {
+        let sc = Scenario {
+            name: "constant".into(),
+            types: vec![0; 8],
+            heldout: false,
+        };
+        let r = run(&sc, Arm::Context, 0.5).unwrap();
+        assert!(r.marks.iter().all(|m| m.arrival_s == Some(10.)));
+        let mut work = crate::marked_transport::Work::default();
+        assert_eq!(
+            crate::marked_transport::schedule(
+                &[2],
+                40,
+                1,
+                crate::marked_transport::Backend::Direct,
+                &mut work
+            )
+            .unwrap(),
+            vec![20]
+        );
+        let k = crate::kinetics::Kinetics {
+            preferred_mps: 2.,
+            response_s: 0.75,
+            accel_mps2: 8.,
+            brake_mps2: 8.,
+            entry_mps: 2.,
+        };
+        assert_eq!(k.passage(2., 2., 20.).unwrap(), (10., 2.));
+        let vacuum = crate::gap_clock::gap_hazard(0., 0.8, 0., 0.8).unwrap();
+        assert_eq!(
+            passive(
+                crate::active_kinetic::Mobility { p: 1., u: 1. },
+                vacuum,
+                0.5
+            )
+            .unwrap()
+            .1,
+            0.5
+        );
+    }
+}
