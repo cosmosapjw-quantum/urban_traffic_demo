@@ -1,6 +1,13 @@
 use _metroflow_rust::akm_g09::g10;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a: Vec<_> = std::env::args().skip(1).collect();
+    if a.len() == 2 && a[0] == "--summary" {
+        println!(
+            "{}",
+            serde_json::to_string(&g10::summarize(std::path::Path::new(&a[1]))?)?
+        );
+        return Ok(());
+    }
     if a.len() < 4 {
         return Err(
             "usage: metroflow-akm2-g10 G06 G08 G09 heldout|stress P|scale D THREADS".into(),

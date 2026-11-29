@@ -908,3 +908,267 @@ mod matrix_tests {
         assert!(bind(b"{}", b"{}", b"{}").is_err());
     }
 }
+
+fn window_summary(w: &HeldWindow) -> Value {
+    let d = &w.data;
+    let f = &d.fleet;
+    let last = f.samples.last().unwrap();
+    let mut groups = BTreeMap::<String, (usize, usize, f64)>::new();
+    for p in &d.persons {
+        let name = match p.mode {
+            Mode::Car => format!("car-v{}", preferred(p.id)),
+            Mode::Bus => "bus-v7".into(),
+            Mode::Noncar => "noncar".into(),
+        };
+        for l in [&p.out, &p.home] {
+            let x = groups.entry(name.clone()).or_default();
+            x.0 += 1;
+            if let Some(t) = l.done_tick.filter(|&t| t < H * TICKS) {
+                x.1 += 1;
+                x.2 += (t - l.request_tick) as f64 / TICKS as f64;
+            }
+        }
+    }
+    let mark_groups: Vec<_> = groups
+        .into_iter()
+        .map(|(id, (n, c, s))| {
+            json!({"mark_group":id,"requested":n,"completed_at_cutoff":c,
+        "completed_mean_age_s":(c>0).then(||s/c as f64)})
+        })
+        .collect();
+    json!({"spec":w.spec,"population":d.population,"cutoff_completion_upper":w.cutoff_completion_upper,"final_completion_upper":w.final_completion_upper,
+        "access":d.access,"final_access":d.final_access,"leg_status":d.leg_status,"completed_chains":d.completed_chains,
+        "bus_completed_chains":d.bus_completed_chains,"away_count_if_drained":w.location_ledger_valid.then(||d.final_away.len()),
+        "drained":f.drained,"credit_drained":f.credit_drained,"pending_carriers":last.pending,"resident_carriers":last.resident,
+        "released_carriers":last.released,"completed_carriers":last.completed,"peak_rows":f.peak_rows,
+        "passages":f.passages.len(),"checked_ticks":f.checked_ticks,"clock_updates":f.clocks.iter().map(|c|c.updates).sum::<u64>(),
+        "min_u":f.clocks.iter().map(|c|c.min_u).reduce(f64::min),
+        "max_end_mobility_deviation":f.clocks.iter().map(|x|(1.-x.p).abs().max((1.-x.u).abs())).fold(0f64,f64::max),
+        "mark_groups":mark_groups})
+}
+fn matched_prefix(a: &HeldWindow, b: &HeldWindow) -> Result<Value> {
+    if a.data.population != b.data.population || a.spec.profile != b.spec.profile {
+        return Err("unmatched prefix population".into());
+    }
+    let n = 2 * a.data.population;
+    let (mut both, mut only_a, mut only_b, mut gain_count, mut harm_count, mut same) =
+        (0usize, 0usize, 0usize, 0usize, 0usize, 0usize);
+    let (mut bound, mut diff, mut abs_age, mut max_age) = (0f64, 0f64, 0f64, 0f64);
+    for (p, q) in a.data.persons.iter().zip(&b.data.persons) {
+        if p.id != q.id {
+            return Err("owner mismatch".into());
+        }
+        for (x, y) in [(&p.out, &q.out), (&p.home, &q.home)] {
+            if x.request_tick != y.request_tick {
+                return Err("request identity mismatch".into());
+            }
+            let u = x.done_tick.filter(|&t| t < H * TICKS);
+            let v = y.done_tick.filter(|&t| t < H * TICKS);
+            match (u, v) {
+                (Some(c), Some(d)) => {
+                    let dx = c.abs_diff(d) as f64 / TICKS as f64;
+                    both += 1;
+                    bound += (dx / 120.).min(1.);
+                    abs_age += dx;
+                    max_age = max_age.max(dx);
+                }
+                (Some(_), None) => {
+                    only_a += 1;
+                    bound += 1.;
+                }
+                (None, Some(_)) => {
+                    only_b += 1;
+                    bound += 1.;
+                }
+                _ => {}
+            }
+            let score = |l: &Leg, z: Option<u64>| {
+                z.map_or(0., |t| {
+                    (-((t - l.request_tick) as f64 / TICKS as f64) / 120.).exp()
+                })
+            };
+            let d = score(y, v) - score(x, u);
+            diff += d;
+            if d > 0. {
+                gain_count += 1;
+            } else if d < 0. {
+                harm_count += 1;
+            } else {
+                same += 1;
+            }
+        }
+    }
+    let aa = a.data.access.realized;
+    let bb = b.data.access.realized;
+    let delta = bb - aa;
+    if (diff / n as f64 - delta).abs() > 1e-12 || delta.abs() > bound / n as f64 + 1e-12 {
+        return Err("score bound violated".into());
+    }
+    let effective_delta = match (
+        a.data.access.effective_cost_s,
+        b.data.access.effective_cost_s,
+    ) {
+        (Some(x), Some(y)) => Some(y - x),
+        _ => None,
+    };
+    let effective_bound = (aa.min(bb) > 0.).then(|| 120. * delta.abs() / aa.min(bb));
+    if let (Some(x), Some(y)) = (effective_delta, effective_bound) {
+        if x.abs() > y + 1e-10 {
+            return Err("effective cost bound".into());
+        }
+    }
+    let ar: BTreeMap<_, _> = a
+        .data
+        .dispatches
+        .iter()
+        .filter(|d| d.mode == Mode::Car)
+        .map(|d| (d.carrier, d.route))
+        .collect();
+    let br: BTreeMap<_, _> = b
+        .data
+        .dispatches
+        .iter()
+        .filter(|d| d.mode == Mode::Car)
+        .map(|d| (d.carrier, d.route))
+        .collect();
+    let routes = ar
+        .iter()
+        .filter(|(i, x)| br.get(i).is_some_and(|y| *x != y))
+        .count();
+    Ok(
+        json!({"reference":a.spec,"comparison":b.spec,"population":a.data.population,"requested":n,
+        "both_completed":both,"reference_only_completed":only_a,"comparison_only_completed":only_b,
+        "mean_abs_common_completed_age_delta_s":(both>0).then(||abs_age/both as f64),"max_abs_common_completed_age_delta_s":max_age,
+        "score_gain_legs":gain_count,"score_harm_legs":harm_count,"score_same_legs":same,
+        "score_delta":delta,"score_abs_bound":bound/n as f64,"effective_cost_delta_s":effective_delta,
+        "effective_cost_abs_bound_s":effective_bound,"matched_car_route_changes":routes}),
+    )
+}
+fn read_file(dir: &std::path::Path, name: &str) -> Result<(Value, String)> {
+    let raw = std::fs::read(dir.join(format!("C07_{name}.json"))).map_err(|e| e.to_string())?;
+    let v = serde_json::from_slice(&raw).map_err(|e| e.to_string())?;
+    Ok((v, digest(&raw)))
+}
+fn measured(dir: &std::path::Path, name: &str) -> Result<Value> {
+    let exit = std::fs::read_to_string(dir.join(format!("C07_{name}_exit.txt")))
+        .map_err(|e| e.to_string())?;
+    let raw = std::fs::read_to_string(dir.join(format!("C07_{name}_runtime.log")))
+        .map_err(|e| e.to_string())?;
+    let get = |needle: &str| {
+        raw.lines()
+            .find(|x| x.contains(needle))
+            .and_then(|x| x.rsplit_once(": ").map(|x| x.1.trim()))
+            .ok_or_else(|| format!("missing resource {needle}"))
+    };
+    let wall = get("Elapsed (wall clock)")?
+        .split(':')
+        .try_fold(0f64, |a, x| x.parse::<f64>().map(|n| 60. * a + n))
+        .map_err(|e| e.to_string())?;
+    let rss = get("Maximum resident set size")?
+        .parse::<u64>()
+        .map_err(|e| e.to_string())?;
+    let rc = exit.trim().parse::<i32>().map_err(|e| e.to_string())?;
+    Ok(json!({"wall_s":wall,"peak_rss_kib":rss,"exit_code":rc}))
+}
+pub fn summarize(dir: &std::path::Path) -> Result<Value> {
+    let (raw, sha) = read_file(dir, "heldout")?;
+    if raw["schema"] != "metroflow_akm2_g10_heldout_v0"
+        || raw["reached"] != 14
+        || raw["binding"]["model_identity"] != road::IDENTITY
+    {
+        return Err("G10 heldout summary scope".into());
+    }
+    let cases = raw["cases"]
+        .as_array()
+        .ok_or("missing cases")?
+        .iter()
+        .map(|x| serde_json::from_value::<HeldCase>(x["case"].clone()).map_err(|e| e.to_string()))
+        .collect::<Result<Vec<_>>>()?;
+    if cases.len() != 14 || cases.iter().any(|c| c.epochs.len() != 3) {
+        return Err("heldout shape".into());
+    }
+    let mut held = vec![];
+    let mut comparisons = vec![];
+    for c in &cases {
+        held.push(json!({"spec":c.spec,"status":c.status,"epochs":c.epochs.iter().map(|e|json!({"index":e.index,"window":window_summary(&e.window),
+            "before":e.before,"after":e.after,"observed":e.observed})).collect::<Vec<_>>(),"final_growth":c.final_growth,
+            "cumulative_requested":c.cumulative_requested,"cumulative_completed":c.cumulative_completed,"cumulative_unmet":c.cumulative_unmet,"final_away":c.final_away}));
+        let base = Spec::baseline(c.spec.profile, 19);
+        if c.spec != base {
+            let r = cases
+                .iter()
+                .find(|x| x.spec == base)
+                .ok_or("reference missing")?;
+            comparisons.push(matched_prefix(&r.epochs[0].window, &c.epochs[0].window)?);
+        }
+    }
+    let mut stress = vec![];
+    for n in [48, 192, 768, 3072] {
+        let name = format!("stress_{n}");
+        let (r, sha) = read_file(dir, &name)?;
+        if r["status"] != "EXECUTED_FOR_RESEARCH"
+            || r["population"] != n
+            || r["binding"] != raw["binding"]
+        {
+            return Err("stress scope mismatch".into());
+        }
+        let w: HeldWindow =
+            serde_json::from_value(r["window"].clone()).map_err(|e| e.to_string())?;
+        stress.push(json!({"population":n,"source_sha256":sha,"window":window_summary(&w),"resources":measured(dir,&name)?}));
+    }
+    let mut scale = vec![];
+    let mut previous = vec![];
+    let mut serial_compare = vec![];
+    for n in [1, 16, 128, 512, 2048] {
+        let name = format!("scale_{n}");
+        let (r, sha) = read_file(dir, &name)?;
+        if r["status"] != "EXECUTED_FOR_RESEARCH"
+            || r["district_count"] != n
+            || r["districts_reached"] != n
+            || r["threads"] != 4
+            || r["binding"] != raw["binding"]
+        {
+            return Err("product scope mismatch".into());
+        }
+        let rows: Vec<District> =
+            serde_json::from_value(r["districts"].clone()).map_err(|e| e.to_string())?;
+        if rows.len() != n
+            || rows[..previous.len()] != previous[..]
+            || rows
+                .iter()
+                .enumerate()
+                .any(|(i, d)| d.index != i || !d.drained || d.full_receipt_sha256.is_none())
+        {
+            return Err("product prefix identity".into());
+        }
+        if n == 16 {
+            serial_compare = rows.clone();
+        }
+        previous = rows;
+        scale.push(json!({"districts":n,"residents":r["residents"],"directed_links":r["directed_links"],"requested":r["requested"],"completed":r["completed"],
+            "access":r["access"],"carriers":r["carriers"],"passages":r["passages"],"checked_ticks":r["checked_ticks"],"clock_updates":r["clock_updates"],
+            "max_component_peak_rows":r["max_component_peak_rows"],"all_drained":r["all_drained"],"source_sha256":sha,"resources":measured(dir,&name)?}));
+    }
+    let (serial, ssha) = read_file(dir, "scale_16_serial")?;
+    let rows: Vec<District> =
+        serde_json::from_value(serial["districts"].clone()).map_err(|e| e.to_string())?;
+    if serial["threads"] != 1 || rows != serial_compare {
+        return Err("serial/parallel semantic identity".into());
+    }
+    let grow = cases
+        .iter()
+        .filter(|c| {
+            c.final_growth.allocations.iter().sum::<u64>() == 72
+                && c.final_growth.pending_increment == 0
+        })
+        .count();
+    Ok(
+        json!({"schema":"metroflow_akm2_g10_summary_v0","binding":raw["binding"],"status":"EXECUTED_FOR_RESEARCH",
+        "scope":"authored held-out and fixed corridor; product workload only, no connected-city scale or original V03 acceptance",
+        "heldout_source_sha256":sha,"heldout_resources":measured(dir,"heldout")?,"heldout_cases":held,"heldout_count":cases.len(),
+        "heldout_windows":cases.iter().map(|c|c.epochs.len()).sum::<usize>(),"growth_updates":cases.iter().flat_map(|c|&c.epochs).filter(|e|e.after.is_some()).count(),
+        "positive_growth_cases":grow,"refinement_comparisons":comparisons,"stress":stress,"scale":scale,
+        "serial_parallel":{"districts":16,"rows_equal":true,"serial_sha256":ssha,"serial_resources":measured(dir,"scale_16_serial")?},
+        "scale_prefix_identity":true,"original_v03":"BLOCKED_UNCHANGED"}),
+    )
+}
