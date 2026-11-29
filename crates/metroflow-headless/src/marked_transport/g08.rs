@@ -165,6 +165,9 @@ impl Clock {
         c.conditional_scratch = Some(crate::akm3::coupled::Scratch::new(4));
         c
     }
+    pub(super) fn probability(&self) -> f64 {
+        self.m.p
+    }
     fn value_for(&self, m: Mark) -> Result<u64> {
         match &self.conditional {
             Some(c) => Ok(c.clocks[super::k02::group(m)?]),

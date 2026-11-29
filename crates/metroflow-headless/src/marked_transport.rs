@@ -647,6 +647,7 @@ struct Run {
     checked_ticks: u64,
     incident_enabled: bool,
     post_clock: bool,
+    gate: Option<Vec<k03::GateCell>>,
 }
 impl Run {
     fn new(cfg: Config, backend: Backend) -> Result<Self> {
@@ -674,6 +675,7 @@ impl Run {
             checked_ticks: 0,
             incident_enabled: true,
             post_clock: false,
+            gate: None,
         })
     }
     fn release(&mut self, t: u64) {
@@ -740,6 +742,9 @@ impl Run {
         if rows.is_empty() {
             return Ok(());
         }
+        if let Some(gates) = &mut self.gate {
+            return gates[i].admit(&mut self.cells[i], rows, t, self.cfg.step_ticks);
+        }
         self.cells[i].admit(
             rows,
             t,
@@ -773,6 +778,9 @@ impl Run {
                 let offer = q.min(recv[j]);
                 let credit = self.cells[j].available;
                 let rows = self.cells[i].take(t, offer, credit)?;
+                if let Some(gates) = &mut self.gate {
+                    gates[i].record_take(t, &rows);
+                }
                 let n = rows.iter().map(|x| x.1).sum::<u64>();
                 if n > offer {
                     return Err("shared receiver quota exceeded".into());
@@ -780,7 +788,11 @@ impl Run {
                 recv[j] -= n;
                 self.receive(j, &rows, t)?;
             } else {
-                for (m, n) in self.cells[i].take(t, q, u64::MAX)? {
+                let rows = self.cells[i].take(t, q, u64::MAX)?;
+                if let Some(gates) = &mut self.gate {
+                    gates[i].record_take(t, &rows);
+                }
+                for (m, n) in rows {
                     *self.completed.entry((t, m)).or_default() += n;
                     self.completed_mass += n;
                     self.completed_birth += m.birth as u128 * n as u128;
@@ -837,6 +849,10 @@ impl Run {
         for t in (0..horizon).step_by(self.cfg.step_ticks as usize) {
             self.step(t)?;
         }
+        self.finish_after_steps()
+    }
+    fn finish_after_steps(mut self) -> Result<(Physical, Work, Vec<g08::ClockReceipt>)> {
+        let horizon = self.cfg.horizon();
         for c in &self.cells {
             c.full_check()?;
         }
@@ -1086,5 +1102,6 @@ mod science_tests {
 
 pub mod g08;
 pub mod k02;
+pub mod k03;
 
 pub mod g09;
