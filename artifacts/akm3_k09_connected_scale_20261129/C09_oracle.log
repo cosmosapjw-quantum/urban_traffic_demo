@@ -1,0 +1,6 @@
+VERIFIED n1000-dt4-stress0 {'road_owner_checks': 510, 'walk_checks': 90, 'path_checks': 1488, 'events': 6504, 'cut_checks': 6, 'snapshot_checks': 3, 'rank_partition_checks': 1488}
+VERIFIED n10000-dt4-stress0 {'road_owner_checks': 5100, 'walk_checks': 900, 'path_checks': 8814, 'events': 48696, 'cut_checks': 6, 'snapshot_checks': 3, 'rank_partition_checks': 8814}
+VERIFIED n30000-dt4-stress0 {'road_owner_checks': 15300, 'walk_checks': 2700, 'path_checks': 23412, 'events': 139092, 'cut_checks': 6, 'snapshot_checks': 3, 'rank_partition_checks': 23412}
+VERIFIED n100000-dt4-stress0 {'road_owner_checks': 51000, 'walk_checks': 9000, 'path_checks': 74260, 'events': 454988, 'cut_checks': 6, 'snapshot_checks': 3, 'rank_partition_checks': 148520, 'checkpoint_checks': 1}
+VERIFIED n100000-dt4-stress1 {'road_owner_checks': 51000, 'walk_checks': 9000, 'path_checks': 74260, 'events': 438313, 'cut_checks': 6, 'snapshot_checks': 3, 'span_checks': 12012, 'rank_partition_checks': 148520, 'checkpoint_checks': 1}
+VERIFIED n1000-dt2-stress0 {'road_owner_checks': 510, 'walk_checks': 90, 'path_checks': 1488, 'events': 6504, 'cut_checks': 6, 'snapshot_checks': 3, 'rank_partition_checks': 1488}

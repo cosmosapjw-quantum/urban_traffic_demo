@@ -1,0 +1,131 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "source": {
+    "source_calendar_legs": 918450,
+    "person_legs": [
+      72000,
+      30000,
+      18000
+    ],
+    "vehicle_equivalent": 58801,
+    "cargo_g": 1000000,
+    "source_links": 1586
+  },
+  "arms": 6,
+  "checks": {
+    "road_owner_checks": 123420,
+    "walk_checks": 21780,
+    "path_checks": 183722,
+    "events": 1094097,
+    "cut_checks": 36,
+    "snapshot_checks": 18,
+    "rank_partition_checks": 332242,
+    "checkpoint_checks": 2,
+    "span_checks": 12012
+  },
+  "cases": [
+    {
+      "name": "n1000-dt4-stress0",
+      "checks": {
+        "road_owner_checks": 510,
+        "walk_checks": 90,
+        "path_checks": 1488,
+        "events": 6504,
+        "cut_checks": 6,
+        "snapshot_checks": 3,
+        "rank_partition_checks": 1488
+      },
+      "physical_sha": "f3bc0613a3307c351ce3e42a21e01de8231eceef302ca67ca4575d98a6913ead",
+      "atom_reference": {
+        "name": "k09-authored-n1000-dt4-stressfalse",
+        "step": 4,
+        "atom_transfers": 67031040,
+        "active_steps": 203428,
+        "idle_steps": 199772,
+        "events": 6504,
+        "mixed_steps": 17723,
+        "checkpoint_checked": 0,
+        "state_sha": "f3bc0613a3307c351ce3e42a21e01de8231eceef302ca67ca4575d98a6913ead"
+      }
+    },
+    {
+      "name": "n10000-dt4-stress0",
+      "checks": {
+        "road_owner_checks": 5100,
+        "walk_checks": 900,
+        "path_checks": 8814,
+        "events": 48696,
+        "cut_checks": 6,
+        "snapshot_checks": 3,
+        "rank_partition_checks": 8814
+      },
+      "physical_sha": "69531bf90b89b56d6dc4d1fa08005053c93fd784b6fcbf2d05a09379e71230fa",
+      "atom_reference": null
+    },
+    {
+      "name": "n30000-dt4-stress0",
+      "checks": {
+        "road_owner_checks": 15300,
+        "walk_checks": 2700,
+        "path_checks": 23412,
+        "events": 139092,
+        "cut_checks": 6,
+        "snapshot_checks": 3,
+        "rank_partition_checks": 23412
+      },
+      "physical_sha": "1bf1c33a7b69bdcdc263b8f40adc84e89ee34b4735e65cfcd829cd9787afc752",
+      "atom_reference": null
+    },
+    {
+      "name": "n100000-dt4-stress0",
+      "checks": {
+        "road_owner_checks": 51000,
+        "walk_checks": 9000,
+        "path_checks": 74260,
+        "events": 454988,
+        "cut_checks": 6,
+        "snapshot_checks": 3,
+        "rank_partition_checks": 148520,
+        "checkpoint_checks": 1
+      },
+      "physical_sha": "c14b1bc1b3f8f1f1cfe097a74887d5fa92d020ca707c37aa7e0de13ae0f04992",
+      "atom_reference": null
+    },
+    {
+      "name": "n100000-dt4-stress1",
+      "checks": {
+        "road_owner_checks": 51000,
+        "walk_checks": 9000,
+        "path_checks": 74260,
+        "events": 438313,
+        "cut_checks": 6,
+        "snapshot_checks": 3,
+        "span_checks": 12012,
+        "rank_partition_checks": 148520,
+        "checkpoint_checks": 1
+      },
+      "physical_sha": "d1a3e1b3de5985f733104bdd27452fbec3e8ab68c1922438aa4e456e5a633526",
+      "atom_reference": null
+    },
+    {
+      "name": "n1000-dt2-stress0",
+      "checks": {
+        "road_owner_checks": 510,
+        "walk_checks": 90,
+        "path_checks": 1488,
+        "events": 6504,
+        "cut_checks": 6,
+        "snapshot_checks": 3,
+        "rank_partition_checks": 1488
+      },
+      "physical_sha": "c6bde3348e9f3dd5afe8ab540ce7c3eff363003060f297d5c51e995bb949d5d9",
+      "atom_reference": null
+    }
+  ],
+  "refinement": {
+    "matched_road_person_leg_times": 1020,
+    "max_abs_tick_difference": 2,
+    "mean_abs_tick_difference": 0.5882352941176471,
+    "same_completion": true
+  }
+}

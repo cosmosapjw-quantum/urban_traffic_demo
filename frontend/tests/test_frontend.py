@@ -110,3 +110,14 @@ class FrontendTests(unittest.TestCase):
         self.assertEqual(view["growth"], receipt.payload["growth"])
         self.assertEqual(view["growth"][0]["final_growth"]["allocations"], [3, 7])
         self.assertFalse(view["release_accepted"])
+
+    def test_k09_connected_scale_residual_and_snapshot_receipt(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "artifacts/akm3_k09_connected_scale_20261129/runs/n100000-dt4-stress1.summary.json"
+        receipt = read_receipt(path)
+        view = presentation(receipt)
+        self.assertEqual(view["resident_count"], 100000)
+        self.assertTrue(view["connected_crossing_gate"])
+        self.assertEqual(view["snapshots"], receipt.payload["snapshots"])
+        self.assertGreater(view["snapshots"][-1]["active_runs"], 0)
+        self.assertFalse(view["release_accepted"])
