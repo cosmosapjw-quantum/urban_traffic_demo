@@ -1,0 +1,1 @@
+Initial R07 run failed: Fraction(float, int) TypeError; input totals verified integer, cast to int before exact Fraction construction. No assertion weakened.
