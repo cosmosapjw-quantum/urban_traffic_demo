@@ -6,6 +6,7 @@ use std::collections::BTreeSet;
 
 pub const IDENTITY: &str = "akm2-p1-conditional-marked-clock-eta8-v0";
 pub const LENGTH: [u64; 12] = [150, 60, 60, 130, 130, 80, 150, 60, 60, 130, 130, 80];
+pub const COMPACT_LENGTH: [u64; 12] = [80, 40, 40, 80, 80, 40, 80, 40, 40, 80, 80, 40];
 pub const TAIL: [&str; 12] = ["s", "x", "u", "x", "v", "z", "x", "u", "z", "v", "z", "d"];
 pub const HEAD: [&str; 12] = ["x", "u", "z", "v", "z", "d", "s", "x", "u", "x", "v", "z"];
 pub const IDS: [&str; 12] = [
@@ -119,11 +120,27 @@ pub struct Fleet {
     peak_rows: usize,
     checked: u64,
     shared_class_ticks: u64,
+    segments: usize,
+    paths: Vec<Vec<usize>>,
+    incident: Option<(u64, u64)>,
+    macro_passages: Vec<Passage>,
+    macro_entered: BTreeMap<Mark, u64>,
 }
 impl Fleet {
     pub fn new(step: u64) -> Result<Self> {
-        if !matches!(step, 1 | 2 | 4 | 8) {
-            return Err("invalid fleet step".into());
+        Self::with_geometry(step, 1, false, Some((80, 160)))
+    }
+    pub fn with_geometry(
+        step: u64,
+        segments: usize,
+        compact: bool,
+        incident: Option<(u64, u64)>,
+    ) -> Result<Self> {
+        if !matches!(step, 1 | 2 | 4 | 8)
+            || !matches!(segments, 1 | 2 | 4)
+            || incident.is_some_and(|(a, b)| a >= b || b > 1800)
+        {
+            return Err("invalid fleet layout".into());
         }
         for p in PATHS {
             for w in p.windows(2) {
@@ -132,12 +149,26 @@ impl Fleet {
                 }
             }
         }
+        let lengths = if compact { COMPACT_LENGTH } else { LENGTH };
         let mut cells = Vec::new();
-        for l in LENGTH {
-            let mut c = Cell::new(l, 1, step, None)?;
-            c.clock = Some(Clock::new(Arm::P1Eta8));
-            cells.push(c);
+        for l in lengths {
+            if l % segments as u64 != 0 || l / (segments as u64) < 8 {
+                return Err("atomic carrier cannot fit cell".into());
+            }
+            for _ in 0..segments {
+                let mut c = Cell::new(l, segments as u64, step, None)?;
+                c.clock = Some(Clock::new(Arm::P1Eta8));
+                cells.push(c);
+            }
         }
+        let paths = PATHS
+            .iter()
+            .map(|p| {
+                p.iter()
+                    .flat_map(|&i| (0..segments).map(move |j| i * segments + j))
+                    .collect()
+            })
+            .collect();
         Ok(Self {
             step,
             next_tick: 0,
@@ -148,11 +179,23 @@ impl Fleet {
             passages: vec![],
             samples: vec![],
             work: Work::default(),
-            max_occupied: vec![0; 12],
+            max_occupied: vec![0; 12 * segments],
             peak_rows: 0,
             checked: 0,
             shared_class_ticks: 0,
+            segments,
+            paths,
+            incident,
+            macro_passages: vec![],
+            macro_entered: BTreeMap::new(),
         })
+    }
+    pub fn macro_passages(&self) -> &[Passage] {
+        if self.segments == 1 {
+            &self.passages
+        } else {
+            &self.macro_passages
+        }
     }
     pub fn passages(&self) -> &[Passage] {
         &self.passages
@@ -196,7 +239,7 @@ impl Fleet {
                 if *n != Q
                     || o.done.is_some()
                     || o.entered.is_none()
-                    || PATHS[m.route as usize][o.position] != i
+                    || self.paths[m.route as usize][o.position] != i
                     || !seen.insert(*m)
                 {
                     return Err("road owner invariant".into());
@@ -210,6 +253,12 @@ impl Fleet {
             if !seen.contains(&m) {
                 return Err("owner not accounted".into());
             }
+        }
+        if self.segments > 1
+            && self.macro_entered.len()
+                != self.cells.iter().map(|c| c.mass / Q).sum::<u64>() as usize
+        {
+            return Err("macro entry owner mismatch".into());
         }
         if seen.len() != self.ids.len() {
             return Err("owner identity count".into());
@@ -275,13 +324,16 @@ impl Fleet {
         }
         let mut arrivals = Vec::new();
         if t % TICKS == 0 {
-            let mut recv = [true; 12];
-            let mut send = [true; 12];
-            if (80 * TICKS..160 * TICKS).contains(&t) {
-                recv[1] = false;
+            let mut recv = vec![true; self.cells.len()];
+            let mut send = vec![true; self.cells.len()];
+            if self
+                .incident
+                .is_some_and(|(a, b)| (a * TICKS..b * TICKS).contains(&t))
+            {
+                recv[self.segments] = false;
             }
             // Fixed ascending edge priority; positive threshold prevents relay.
-            for i in 0..12 {
+            for i in 0..self.cells.len() {
                 let Some((&(due, m), &n)) = self.cells[i].ready.first_key_value() else {
                     continue;
                 };
@@ -293,10 +345,10 @@ impl Fleet {
                 }
                 let owner = self.owners.get(&m).ok_or("missing carrier owner")?;
                 let pos = owner.position;
-                if PATHS[m.route as usize][pos] != i {
+                if self.paths[m.route as usize][pos] != i {
                     return Err("occupied route mismatch".into());
                 }
-                let next = PATHS[m.route as usize].get(pos + 1).copied();
+                let next = self.paths[m.route as usize].get(pos + 1).copied();
                 let room = next.map_or(u64::MAX, |j| self.cells[j].available);
                 if !can_transfer(m, room, send[i], next.is_none_or(|j| recv[j]))? {
                     continue;
@@ -314,8 +366,23 @@ impl Fleet {
                     entered: o.entered.ok_or("missing entry")?,
                     exited: t,
                 });
+                if self.segments > 1 && i % self.segments == self.segments - 1 {
+                    let entered = self.macro_entered.remove(&m).ok_or("missing macro entry")?;
+                    self.macro_passages.push(Passage {
+                        id: o.id,
+                        mark: m,
+                        edge: i / self.segments,
+                        entered,
+                        exited: t,
+                    });
+                    if next.is_some() {
+                        self.macro_entered.insert(m, t);
+                    }
+                }
                 if let Some(j) = next {
-                    if HEAD[i] != TAIL[j] {
+                    if j / self.segments != i / self.segments
+                        && HEAD[i / self.segments] != TAIL[j / self.segments]
+                    {
                         return Err("illegal carrier turn".into());
                     }
                     self.cells[j].admit(
@@ -335,9 +402,9 @@ impl Fleet {
                 }
             }
             let mut retained = VecDeque::new();
-            let mut blocked = [false; 12];
+            let mut blocked = vec![false; self.cells.len()];
             while let Some(m) = self.pending.pop_front() {
-                let i = PATHS[m.route as usize][0];
+                let i = self.paths[m.route as usize][0];
                 if blocked[i] || !can_transfer(m, self.cells[i].available, true, recv[i])? {
                     blocked[i] = true;
                     retained.push_back(m);
@@ -353,6 +420,9 @@ impl Fleet {
                 )?;
                 recv[i] = false;
                 self.owners.get_mut(&m).unwrap().entered = Some(t);
+                if self.segments > 1 {
+                    self.macro_entered.insert(m, t);
+                }
             }
             self.pending = retained;
         }
@@ -475,5 +545,36 @@ mod fleet_tests {
         assert!(f.step(0, &[r, r]).is_err());
         assert_eq!(f.next_tick(), 0);
         assert!(f.owners.is_empty());
+    }
+}
+
+#[cfg(test)]
+mod layout_tests {
+    use super::*;
+    #[test]
+    fn compact_subdivision_keeps_physical_length_and_macro_passage() {
+        let mut f = Fleet::with_geometry(8, 4, true, None).unwrap();
+        let rs = [Release {
+            id: 0,
+            route: 0,
+            class: 1,
+            speed: 7,
+        }];
+        for t in (0..600 * TICKS).step_by(8) {
+            f.step(t, if t == 0 { &rs } else { &[] }).unwrap();
+        }
+        let r = f.report().unwrap();
+        assert!(r.drained && r.credit_drained);
+        assert_eq!(r.clocks.len(), 48);
+        assert_eq!(r.passages.len(), 16);
+        assert_eq!(f.macro_passages().len(), 4);
+        assert_eq!(
+            f.macro_passages()
+                .iter()
+                .map(|x| x.edge)
+                .collect::<Vec<_>>(),
+            vec![0, 1, 2, 5]
+        );
+        assert_eq!(r.samples[0].credits[0].iter().sum::<u64>(), 80 * Q / 4);
     }
 }
