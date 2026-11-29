@@ -737,6 +737,9 @@ fn save_state(s: &State, path: &Path) -> Result<(String, u64, u64)> {
     Ok((format!("{:x}", h), n, n + 48))
 }
 fn load_state(input: &Input, identity: &str, path: &Path) -> Result<State> {
+    if input.name == HELDOUT_MODEL {
+        return heldout_codec::load(input, identity, path);
+    }
     let mut f = File::open(path).map_err(io_error)?;
     let mut magic = [0; 8];
     let mut b = [0; 8];
@@ -936,6 +939,36 @@ pub fn execute_prefix_with_cut(
     optimized: bool,
     cut20: Option<&Path>,
 ) -> Result<Value> {
+    execute_with_cuts(
+        p, end_s, checkpoint, prior, progress, optimized, cut20, None,
+    )
+}
+/// Same finite-rank transition, preserve exact 8h and 20h checkpoints for
+/// held-out full runs. Prefix/replay may omit both.
+pub fn execute_heldout_prefix(
+    p: PreflightPlan,
+    end_s: u64,
+    checkpoint: &Path,
+    prior: Option<&Path>,
+    progress: &Path,
+    cut20: Option<&Path>,
+    cut8: Option<&Path>,
+) -> Result<Value> {
+    if p.road.name != HELDOUT_MODEL {
+        return Err("heldout instance required".into());
+    }
+    execute_with_cuts(p, end_s, checkpoint, prior, progress, true, cut20, cut8)
+}
+fn execute_with_cuts(
+    p: PreflightPlan,
+    end_s: u64,
+    checkpoint: &Path,
+    prior: Option<&Path>,
+    progress: &Path,
+    optimized: bool,
+    cut20: Option<&Path>,
+    cut8: Option<&Path>,
+) -> Result<Value> {
     let begin = Instant::now();
     let cap = address_cap()?;
     if cut20.is_some_and(|c| {
@@ -951,7 +984,18 @@ pub fn execute_prefix_with_cut(
     {
         return Err("preflight output or horizon".into());
     }
+    if cut8.is_some_and(|c| {
+        c.exists()
+            || c == checkpoint
+            || c == progress
+            || cut20 == Some(c)
+            || prior.is_some()
+            || end_s != 86400
+    }) {
+        return Err("invalid 8h cut output".into());
+    }
     let x = &p.road;
+    let compressed = x.name == HELDOUT_MODEL;
     let plan = plan_receipt(&p)?;
     let identity = string(&plan["input_sha"])?.to_owned();
     let t = Instant::now();
@@ -1025,14 +1069,27 @@ pub fn execute_prefix_with_cut(
         let at_cut = target == 72000 * HZ && cut20.is_some();
         let save = target == end || target == 28800 * HZ || target == 61200 * HZ || at_cut;
         let (digest, n, file_bytes) = if save {
-            let v = save_state(&state, checkpoint)?;
+            let v = if compressed {
+                heldout_codec::save(&state, checkpoint)?
+            } else {
+                save_state(&state, checkpoint)?
+            };
             last_checkpoint = target;
             if at_cut {
                 retain_cut(checkpoint, cut20.unwrap())?;
             }
+            if target == 28800 * HZ {
+                if let Some(path) = cut8 {
+                    retain_cut(checkpoint, path)?;
+                }
+            }
             v
         } else {
-            let (h, n) = state_digest(&state)?;
+            let (h, n) = if compressed {
+                heldout_codec::digest(&state)?
+            } else {
+                state_digest(&state)?
+            };
             (h, n, 0)
         };
         let checkpoint_or_digest_s = clock.elapsed().as_secs_f64();
@@ -1086,7 +1143,11 @@ pub fn recover(p: PreflightPlan, cp: &Path) -> Result<Value> {
     let plan = plan_receipt(&p)?;
     let identity = string(&plan["input_sha"])?;
     let state = load_state(&p.road, identity, cp)?;
-    let (h, n) = state_digest(&state)?;
+    let (h, n) = if p.road.name == HELDOUT_MODEL {
+        heldout_codec::digest(&state)?
+    } else {
+        state_digest(&state)?
+    };
     let snap = snapshot(&p, &state, identity, h, n)?;
     Ok(
         json!({"schema":"metroflow_akm3_k11_recovery_v0","model_identity":p.road.name,"status":"RECOVERED_WEIGHTED_ONLY","plan":plan,"snapshot":snap,"wall_s":begin.elapsed().as_secs_f64(),"address_space_limit_bytes":cap,"peak_rss_bytes":proc_bytes("VmHWM:"),"peak_as_bytes":proc_bytes("VmPeak:"),"release_accepted":false,"original_transport_ticks":0}),
@@ -1164,7 +1225,11 @@ pub fn recover_terminal(p: PreflightPlan, cp: &Path) -> Result<Value> {
     let identity = string(&plan["input_sha"])?;
     let s = load_state(&p.road, identity, cp)?;
     let l = terminal::ledger(&p, &s)?;
-    let (h, n) = state_digest(&s)?;
+    let (h, n) = if p.road.name == HELDOUT_MODEL {
+        heldout_codec::digest(&s)?
+    } else {
+        state_digest(&s)?
+    };
     let snap = snapshot(&p, &s, identity, h, n)?;
     Ok(
         json!({"schema":"metroflow_akm3_k12_terminal_recovery_v0","status":"RECOVERED_FULL_DAY_RESEARCH_ONLY","model_identity":p.road.name,
@@ -1201,3 +1266,5 @@ mod heldout_registry_tests {
         assert_eq!(g["groups"].as_array().unwrap().len(), 0);
     }
 }
+
+mod heldout_codec;
