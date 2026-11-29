@@ -12,7 +12,7 @@ digraph AKM3 {
   K03 -> K04;
   K05 [label="K05 공통 owner 상태 및 보존형 junction·checkpoint [VERIFIED_SCOPED]"];
   K04 -> K05;
-  K06 [label="K06 실제 서비스 registry와 multi-modal 활동 가능성 [PLANNED]"];
+  K06 [label="K06 실제 서비스 registry와 multi-modal 활동 가능성 [VERIFIED_SCOPED]"];
   K05 -> K06;
   K07 [label="K07 동역학적 다차종·환승·화물 결합 [PLANNED]"];
   K06 -> K07;

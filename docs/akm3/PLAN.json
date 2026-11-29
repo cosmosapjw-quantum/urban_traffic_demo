@@ -144,8 +144,8 @@
         "K05"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "원본 서비스 부족을 어떤 합법적인 시간표/환승 구조로 해소할 수 있는가?",
       "theory": "G06 exact static upper unchanged; time-expanded graph with departure/arrival, capacity, walking access, dwell and parent, directed legality, vehicle reuse and cargo ledger. Cut upper vs conditional witness vs actual dynamic completion. Fixed original run and separate corrected registry, never change original mode weights silently.",
@@ -154,7 +154,8 @@
       "optimization": "compressed time-expanded adjacency, sorted event sweeps, cohort batching with exact labels, streaming OD group, avoid Cartesian materialization.",
       "gate": "legal timed assignment with exact seat/fleet and parent, original ceiling reproduced, distinct new registry hash; no assumption that schedule implies travel completion.",
       "failure": "service-supply vs physical/numerical. Unsupported stays explicit. If no feasible new registry retain original and run original incomplete accounting, no release promotion.",
-      "python_port": "city/transit_builder.py,transit_schema.py,v1/services.py,v1/release_services.py,demand/trips.py"
+      "python_port": "city/transit_builder.py,transit_schema.py,v1/services.py,v1/release_services.py,demand/trips.py",
+      "evidence": "artifacts/akm3_k06_timetable_20261129/C10_DISPOSITION.json"
     },
     {
       "id": "K07",

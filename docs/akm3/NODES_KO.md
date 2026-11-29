@@ -74,7 +74,7 @@
 
 ## K06 실제 서비스 registry와 multi-modal 활동 가능성
 - 선행: K05; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/2
 - 연구 질문: 원본 서비스 부족을 어떤 합법적인 시간표/환승 구조로 해소할 수 있는가?
 - 이론 및 증명: G06 exact static upper unchanged; time-expanded graph with departure/arrival, capacity, walking access, dwell and parent, directed legality, vehicle reuse and cargo ledger. Cut upper vs conditional witness vs actual dynamic completion. Fixed original run and separate corrected registry, never change original mode weights silently.
 - 구현: Rust v1_area,v1_calendar,v1_journey,service_feasibility plus new timetable graph and deterministic capacity assignment. Native city/manifest generator. All original unsupported records preserved.
