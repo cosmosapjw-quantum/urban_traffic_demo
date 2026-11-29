@@ -283,3 +283,39 @@ mod delay_tests {
         assert!(Delay::new(150, 8, 4, 100, HistoryMode::Ring).is_ok());
     }
 }
+#[cfg(test)]
+mod composition_tests {
+    use super::*;
+    fn chain(k: usize, step: u64, mode: HistoryMode) -> Vec<(u64, u64)> {
+        let horizon = 1600;
+        let mut d = (0..k)
+            .map(|_| Delay::new(100, k, step, horizon, mode).unwrap())
+            .collect::<Vec<_>>();
+        let mut result = vec![];
+        for t in 0..horizon {
+            let b = d.iter().map(|x| x.budgets().unwrap()).collect::<Vec<_>>();
+            let mut f = vec![0; k + 1];
+            f[0] = b[0].1.min(if t % 17 < 13 { 800 } else { 0 });
+            for i in 1..k {
+                f[i] = b[i - 1].0.min(b[i].1);
+            }
+            f[k] = b[k - 1]
+                .0
+                .min(if (200..900).contains(&t) { 0 } else { 800 });
+            for i in 0..k {
+                d[i].commit(f[i], f[i + 1]).unwrap();
+            }
+            result.push((d[0].now.a, d[k - 1].now.b));
+        }
+        result
+    }
+    #[test]
+    fn homogeneous_partition_is_exact_even_during_spillback() {
+        for step in [1, 2, 4] {
+            let a = chain(1, step, HistoryMode::Full);
+            for k in [1, 2, 4, 8] {
+                assert_eq!(a, chain(k, step, HistoryMode::Ring));
+            }
+        }
+    }
+}
