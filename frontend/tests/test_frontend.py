@@ -31,3 +31,15 @@ class FrontendTests(unittest.TestCase):
 
     def test_no_scientific_python_import(self):
         self.assertFalse({"numpy", "jax", "torch", "metroflow", "_metroflow_rust"} & sys.modules.keys())
+
+    def test_actual_k01_readonly_discriminator(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "artifacts/akm3_k01_order_conditional_20261129/C07_summary.json"
+        raw = path.read_bytes()
+        receipt = read_receipt(path, hashlib.sha256(raw).hexdigest())
+        view = presentation(receipt)
+        self.assertEqual(view["selected"], "Context")
+        self.assertEqual(view["runs"], 112)
+        self.assertEqual(view["aggregates"], receipt.payload["aggregates"])
+        self.assertFalse(view["release_accepted"])
+        self.assertEqual(view["original_v03"], "BLOCKED_UNCHANGED")

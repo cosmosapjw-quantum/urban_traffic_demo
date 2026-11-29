@@ -1,0 +1,57 @@
+{
+  "sha256": "f6eb8ab5ea0f16e4021d1bf4dd0b11b19d338c97c24f385e5ce63029cca9297b",
+  "schema": "metroflow_akm3_k01_summary_v0",
+  "status": "DISCRIMINATOR_PASSED_SCOPED",
+  "scope": "fixed single-lane cyclic owners, no insertion or network transport; passive hazard clock not P1 feedback",
+  "model_identity": "akm3-k01-fixed-order-conditional-v0",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "release_accepted": false,
+  "selected": "Context",
+  "runs": 112,
+  "owner_requests": 2688,
+  "owner_arrivals": 2688,
+  "aggregates": [
+    {
+      "all_matched": true,
+      "arm": "OrderedAdjacent",
+      "errors": [
+        3.924222340376221e-06,
+        2.5710482042174774e-06,
+        4.771968797672491e-07,
+        3.1395592587188555e-06
+      ]
+    },
+    {
+      "all_matched": true,
+      "arm": "Annealed",
+      "errors": [
+        0.010335283090290685,
+        0.00038497874957388773,
+        0.0013232514493324882,
+        0.020371070694031657
+      ]
+    },
+    {
+      "all_matched": true,
+      "arm": "Local",
+      "errors": [
+        0.010615685833445842,
+        0.0003174720866488396,
+        0.0014331931093556013,
+        0.019267550963376606
+      ],
+      "gate": false
+    },
+    {
+      "all_matched": true,
+      "arm": "Context",
+      "errors": [
+        0.0039017454042802042,
+        5.7598733701880236e-05,
+        0.0005971273937236523,
+        0.004614207887551296
+      ],
+      "gate": true
+    }
+  ]
+}

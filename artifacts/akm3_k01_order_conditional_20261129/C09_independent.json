@@ -1,0 +1,323 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "scalar_checks": 187774,
+  "sample_observations": 3696,
+  "cone_states": 80640,
+  "group_steps": 243840,
+  "marked_arrivals": 2688,
+  "runs": 112,
+  "rk4_grid_comparisons": 28,
+  "independent_micro_replays": 7,
+  "max_same_law_absolute_difference": 1.9895196601282805e-13,
+  "ordered_independent_reference": "RK4 dt=1/128s, sampled at integer seconds; linear event interpolation",
+  "convergence": [
+    {
+      "scenario": "alternating",
+      "dt": 0.5,
+      "max_gap_m": 0.014533469029998969,
+      "max_speed_mps": 0.010478456967041083,
+      "max_distance_m": 0.007266734514992379,
+      "max_arrival_s": 0.0002418472551894979
+    },
+    {
+      "scenario": "alternating",
+      "dt": 0.25,
+      "max_gap_m": 0.003560380758264259,
+      "max_speed_mps": 0.0021467150968010884,
+      "max_distance_m": 0.0017801903791321294,
+      "max_arrival_s": 3.631671125070568e-05
+    },
+    {
+      "scenario": "alternating",
+      "dt": 0.125,
+      "max_gap_m": 0.0008875006725830303,
+      "max_speed_mps": 0.0004833518491280664,
+      "max_distance_m": 0.000443750336290627,
+      "max_arrival_s": 6.832224092256922e-06
+    },
+    {
+      "scenario": "alternating",
+      "dt": 0.0625,
+      "max_gap_m": 0.0002205565267736631,
+      "max_speed_mps": 0.00011454430669077809,
+      "max_distance_m": 0.0001102782633806143,
+      "max_arrival_s": 1.4752132404538543e-06
+    },
+    {
+      "scenario": "clustered",
+      "dt": 0.5,
+      "max_gap_m": 0.013043418137970164,
+      "max_speed_mps": 0.009520825845771075,
+      "max_distance_m": 0.009701631615822492,
+      "max_arrival_s": 0.003061395967030478
+    },
+    {
+      "scenario": "clustered",
+      "dt": 0.25,
+      "max_gap_m": 0.0031965611598874233,
+      "max_speed_mps": 0.001898683076698493,
+      "max_distance_m": 0.002377001105209331,
+      "max_arrival_s": 0.0007606749633772836
+    },
+    {
+      "scenario": "clustered",
+      "dt": 0.125,
+      "max_gap_m": 0.0007890241955141875,
+      "max_speed_mps": 0.00042472344479893565,
+      "max_distance_m": 0.000585296877641639,
+      "max_arrival_s": 0.0001894244396485334
+    },
+    {
+      "scenario": "clustered",
+      "dt": 0.0625,
+      "max_gap_m": 0.0001958593624884486,
+      "max_speed_mps": 0.00010054308709372961,
+      "max_distance_m": 0.00014508180380978786,
+      "max_arrival_s": 4.736467658617016e-05
+    },
+    {
+      "scenario": "pulse",
+      "dt": 0.5,
+      "max_gap_m": 0.07999645420979995,
+      "max_speed_mps": 0.04298275112756578,
+      "max_distance_m": 0.042030436095353174,
+      "max_arrival_s": 0.004327911535546569
+    },
+    {
+      "scenario": "pulse",
+      "dt": 0.25,
+      "max_gap_m": 0.016180962747574412,
+      "max_speed_mps": 0.009113960971369295,
+      "max_distance_m": 0.008647896481388084,
+      "max_arrival_s": 0.0009954516621384357
+    },
+    {
+      "scenario": "pulse",
+      "dt": 0.125,
+      "max_gap_m": 0.0036320208852060887,
+      "max_speed_mps": 0.002124175959129282,
+      "max_distance_m": 0.0019522696343092782,
+      "max_arrival_s": 0.0002377926431194055
+    },
+    {
+      "scenario": "pulse",
+      "dt": 0.0625,
+      "max_gap_m": 0.0008602614452861701,
+      "max_speed_mps": 0.0005122671209516483,
+      "max_distance_m": 0.0004633657567372218,
+      "max_arrival_s": 5.8228572390461864e-05
+    },
+    {
+      "scenario": "mixed_periodic",
+      "dt": 0.5,
+      "max_gap_m": 0.047534592765364536,
+      "max_speed_mps": 0.07051532729336918,
+      "max_distance_m": 0.041323143331026824,
+      "max_arrival_s": 0.003744104851383767
+    },
+    {
+      "scenario": "mixed_periodic",
+      "dt": 0.25,
+      "max_gap_m": 0.008348137104935205,
+      "max_speed_mps": 0.011362691340698117,
+      "max_distance_m": 0.006886604898469706,
+      "max_arrival_s": 0.0008998129943993405
+    },
+    {
+      "scenario": "mixed_periodic",
+      "dt": 0.125,
+      "max_gap_m": 0.0017754803044898182,
+      "max_speed_mps": 0.0023303791705457932,
+      "max_distance_m": 0.0014400468955058088,
+      "max_arrival_s": 0.00022376675806423663
+    },
+    {
+      "scenario": "mixed_periodic",
+      "dt": 0.0625,
+      "max_gap_m": 0.00041127571405397134,
+      "max_speed_mps": 0.0005316673946391681,
+      "max_distance_m": 0.000331789425898954,
+      "max_arrival_s": 5.5976320978423644e-05
+    },
+    {
+      "scenario": "pair_a",
+      "dt": 0.5,
+      "max_gap_m": 0.013043418137970164,
+      "max_speed_mps": 0.009520825845771075,
+      "max_distance_m": 0.009701631615822492,
+      "max_arrival_s": 0.003061395967030478
+    },
+    {
+      "scenario": "pair_a",
+      "dt": 0.25,
+      "max_gap_m": 0.0031965611598874233,
+      "max_speed_mps": 0.001898683076698493,
+      "max_distance_m": 0.002377001105209331,
+      "max_arrival_s": 0.0007606749633772836
+    },
+    {
+      "scenario": "pair_a",
+      "dt": 0.125,
+      "max_gap_m": 0.0007890241955141875,
+      "max_speed_mps": 0.00042472344479893565,
+      "max_distance_m": 0.000585296877641639,
+      "max_arrival_s": 0.0001894244396485334
+    },
+    {
+      "scenario": "pair_a",
+      "dt": 0.0625,
+      "max_gap_m": 0.0001958593624884486,
+      "max_speed_mps": 0.00010054308709372961,
+      "max_distance_m": 0.00014508180380978786,
+      "max_arrival_s": 4.736467658617016e-05
+    },
+    {
+      "scenario": "pair_b",
+      "dt": 0.5,
+      "max_gap_m": 0.01618023419200476,
+      "max_speed_mps": 0.010507608401659319,
+      "max_distance_m": 0.009309833936743672,
+      "max_arrival_s": 0.003030959528839361
+    },
+    {
+      "scenario": "pair_b",
+      "dt": 0.25,
+      "max_gap_m": 0.003877721044153404,
+      "max_speed_mps": 0.002161973498167935,
+      "max_distance_m": 0.002254856717096132,
+      "max_arrival_s": 0.0007253005710872173
+    },
+    {
+      "scenario": "pair_b",
+      "dt": 0.125,
+      "max_gap_m": 0.0009546064721686065,
+      "max_speed_mps": 0.00048806697343239946,
+      "max_distance_m": 0.0005481347020932503,
+      "max_arrival_s": 0.00017827280222881825
+    },
+    {
+      "scenario": "pair_b",
+      "dt": 0.0625,
+      "max_gap_m": 0.000237607109461635,
+      "max_speed_mps": 0.00011584127362818109,
+      "max_distance_m": 0.00013482142979803768,
+      "max_arrival_s": 4.4066462034919596e-05
+    },
+    {
+      "scenario": "mixed_holdout",
+      "dt": 0.5,
+      "max_gap_m": 0.08166099099767443,
+      "max_speed_mps": 0.09810923998848065,
+      "max_distance_m": 0.06756725573719358,
+      "max_arrival_s": 0.011061138122059333
+    },
+    {
+      "scenario": "mixed_holdout",
+      "dt": 0.25,
+      "max_gap_m": 0.01633765897382844,
+      "max_speed_mps": 0.018684431451054806,
+      "max_distance_m": 0.01271186021821702,
+      "max_arrival_s": 0.0026982323828335097
+    },
+    {
+      "scenario": "mixed_holdout",
+      "dt": 0.125,
+      "max_gap_m": 0.004131557140347297,
+      "max_speed_mps": 0.004476725454319208,
+      "max_distance_m": 0.002792908039950248,
+      "max_arrival_s": 0.0006758885970477024
+    },
+    {
+      "scenario": "mixed_holdout",
+      "dt": 0.0625,
+      "max_gap_m": 0.0010253317716717447,
+      "max_speed_mps": 0.0010703224972443692,
+      "max_distance_m": 0.0007042422246676949,
+      "max_arrival_s": 0.00016920289824717827
+    }
+  ],
+  "heldout_aggregates": {
+    "OrderedAdjacent": [
+      3.924222340376152e-06,
+      2.5710482042059527e-06,
+      4.771968797675995e-07,
+      3.1395592587150968e-06
+    ],
+    "Annealed": [
+      0.010335283090290685,
+      0.00038497874957389185,
+      0.0013232514493324889,
+      0.020371070694031657
+    ],
+    "Local": [
+      0.010615685833445845,
+      0.00031747208664884306,
+      0.0014331931093556,
+      0.01926755096337661
+    ],
+    "Context": [
+      0.0039017454042802042,
+      5.759873370187674e-05,
+      0.000597127393723653,
+      0.004614207887551296
+    ]
+  },
+  "heldout_rk4_diagnostic": {
+    "OrderedAdjacent": [
+      5.202097828906859e-06,
+      3.3439746664545275e-06,
+      6.341312206126118e-07,
+      4.176835540800732e-06
+    ],
+    "Annealed": [
+      0.010336560864925329,
+      0.0003842748633130022,
+      0.0013234082876066396,
+      0.020370858343527087
+    ],
+    "Local": [
+      0.010616963608080489,
+      0.0003175639354662254,
+      0.0014333499476297505,
+      0.01926743566948257
+    ],
+    "Context": [
+      0.0039030183032885374,
+      5.825416033851149e-05,
+      0.0005972843280644915,
+      0.004614101098633661
+    ]
+  },
+  "bench_owner_digest": "44ff53689bf71499fbe07026b000fae201c1c3efde97c699c2844589a7fab897",
+  "bench_medians": {
+    "equitable_context": {
+      "wall_s": 0.022118408,
+      "step_sum_s": 0.00012650600000000054,
+      "sample_observe_s": 0.020138182000000004,
+      "tick_p50_s": 2.3e-07,
+      "tick_p95_s": 3.21e-07
+    },
+    "ordered_allocated": {
+      "wall_s": 0.807281996,
+      "step_sum_s": 0.7717800690000001,
+      "sample_observe_s": 0.028980852999999997,
+      "tick_p50_s": 0.001447732,
+      "tick_p95_s": 0.001868594
+    },
+    "ordered_rayon4": {
+      "wall_s": 0.710742706,
+      "step_sum_s": 0.6762423030000004,
+      "sample_observe_s": 0.028834976,
+      "tick_p50_s": 0.001297285,
+      "tick_p95_s": 0.001492938
+    },
+    "ordered_reused": {
+      "wall_s": 0.752676711,
+      "step_sum_s": 0.7186018739999999,
+      "sample_observe_s": 0.027454931999999998,
+      "tick_p50_s": 0.001395401,
+      "tick_p95_s": 0.001460696
+    }
+  },
+  "scope": "all112 independent SSPRK2 trajectory and passive response checks, seven independent ordered RK4 trajectories, matched gate and exact motif digest; no network solver"
+}
