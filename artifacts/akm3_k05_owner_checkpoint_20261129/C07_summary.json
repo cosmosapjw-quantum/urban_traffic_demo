@@ -1,0 +1,1008 @@
+{
+  "model_identity": "akm3-k05-owner-span-checkpoint-v0",
+  "network_runs": 18,
+  "original_transport_ticks": 0,
+  "original_v03": "BLOCKED_UNCHANGED",
+  "owner_gate": true,
+  "parallel_equal": true,
+  "physical_horizon_s": 120,
+  "red_discriminator": true,
+  "release_accepted": false,
+  "restart_gate": true,
+  "schema": "metroflow_akm3_k05_matrix_v0",
+  "scope": "registered fixed directed K04 footprint-rank network; passive velocity mark, not continuous kinetic closure or person trajectory",
+  "spatial_groups": 6,
+  "status": "OWNER_REPRESENTATION_EXACT_SCOPED",
+  "network_rows": [
+    {
+      "spec": {
+        "red": false,
+        "segments": 1,
+        "step": 1,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "528ae2df055ff1e2aa99956081f4dc40ba2069ed277ffb9b22e37be2081ac7d4",
+      "checkpoints": [
+        [
+          256,
+          27687
+        ],
+        [
+          640,
+          30284
+        ],
+        [
+          1280,
+          29989
+        ],
+        [
+          3808,
+          30023
+        ]
+      ],
+      "compact_peak_queue_bytes": 1824,
+      "atoms_peak_queue_bytes": 1406976,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 2,
+        "step": 1,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "528ae2df055ff1e2aa99956081f4dc40ba2069ed277ffb9b22e37be2081ac7d4",
+      "checkpoints": [
+        [
+          256,
+          28869
+        ],
+        [
+          640,
+          31076
+        ],
+        [
+          1280,
+          30708
+        ],
+        [
+          3808,
+          30742
+        ]
+      ],
+      "compact_peak_queue_bytes": 3072,
+      "atoms_peak_queue_bytes": 2224128,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 4,
+        "step": 1,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "528ae2df055ff1e2aa99956081f4dc40ba2069ed277ffb9b22e37be2081ac7d4",
+      "checkpoints": [
+        [
+          256,
+          30361
+        ],
+        [
+          640,
+          32666
+        ],
+        [
+          1280,
+          32136
+        ],
+        [
+          3808,
+          32170
+        ]
+      ],
+      "compact_peak_queue_bytes": 4416,
+      "atoms_peak_queue_bytes": 2285568,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 1,
+        "step": 2,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "85562706b9cc089ead767be42023783e69879d482486ab644887e87aaf56ee29",
+      "checkpoints": [
+        [
+          256,
+          20683
+        ],
+        [
+          640,
+          21971
+        ],
+        [
+          1280,
+          21659
+        ],
+        [
+          3808,
+          21698
+        ]
+      ],
+      "compact_peak_queue_bytes": 1824,
+      "atoms_peak_queue_bytes": 1437696,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 2,
+        "step": 2,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "85562706b9cc089ead767be42023783e69879d482486ab644887e87aaf56ee29",
+      "checkpoints": [
+        [
+          256,
+          21654
+        ],
+        [
+          640,
+          22721
+        ],
+        [
+          1280,
+          22370
+        ],
+        [
+          3808,
+          22414
+        ]
+      ],
+      "compact_peak_queue_bytes": 3072,
+      "atoms_peak_queue_bytes": 2285568,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 4,
+        "step": 2,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "85562706b9cc089ead767be42023783e69879d482486ab644887e87aaf56ee29",
+      "checkpoints": [
+        [
+          256,
+          23050
+        ],
+        [
+          640,
+          24269
+        ],
+        [
+          1280,
+          23778
+        ],
+        [
+          3808,
+          23832
+        ]
+      ],
+      "compact_peak_queue_bytes": 4416,
+      "atoms_peak_queue_bytes": 2408448,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 1,
+        "step": 4,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "cac984311392805b8d27b60705d0ffb078a63c8d6ae12af602d47fb95479d470",
+      "checkpoints": [
+        [
+          256,
+          17172
+        ],
+        [
+          640,
+          17852
+        ],
+        [
+          1280,
+          17495
+        ],
+        [
+          3808,
+          17529
+        ]
+      ],
+      "compact_peak_queue_bytes": 1824,
+      "atoms_peak_queue_bytes": 1499136,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 2,
+        "step": 4,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "cac984311392805b8d27b60705d0ffb078a63c8d6ae12af602d47fb95479d470",
+      "checkpoints": [
+        [
+          256,
+          18010
+        ],
+        [
+          640,
+          18576
+        ],
+        [
+          1280,
+          18201
+        ],
+        [
+          3808,
+          18235
+        ]
+      ],
+      "compact_peak_queue_bytes": 3072,
+      "atoms_peak_queue_bytes": 2408448,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 4,
+        "step": 4,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "cac984311392805b8d27b60705d0ffb078a63c8d6ae12af602d47fb95479d470",
+      "checkpoints": [
+        [
+          256,
+          19367
+        ],
+        [
+          640,
+          20031
+        ],
+        [
+          1280,
+          19605
+        ],
+        [
+          3808,
+          19639
+        ]
+      ],
+      "compact_peak_queue_bytes": 4416,
+      "atoms_peak_queue_bytes": 2654208,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 1,
+        "step": 1,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "74ced524d13c59258f0710c5fa35c1ed1ef368900757e1a9ab6edee8dda2ef7a",
+      "checkpoints": [
+        [
+          256,
+          27686
+        ],
+        [
+          640,
+          30028
+        ],
+        [
+          1280,
+          30403
+        ],
+        [
+          3808,
+          30074
+        ]
+      ],
+      "compact_peak_queue_bytes": 2208,
+      "atoms_peak_queue_bytes": 1800192,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 2,
+        "step": 1,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "74ced524d13c59258f0710c5fa35c1ed1ef368900757e1a9ab6edee8dda2ef7a",
+      "checkpoints": [
+        [
+          256,
+          28868
+        ],
+        [
+          640,
+          30862
+        ],
+        [
+          1280,
+          31120
+        ],
+        [
+          3808,
+          30793
+        ]
+      ],
+      "compact_peak_queue_bytes": 3648,
+      "atoms_peak_queue_bytes": 2617344,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 4,
+        "step": 1,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "74ced524d13c59258f0710c5fa35c1ed1ef368900757e1a9ab6edee8dda2ef7a",
+      "checkpoints": [
+        [
+          256,
+          30360
+        ],
+        [
+          640,
+          32363
+        ],
+        [
+          1280,
+          32657
+        ],
+        [
+          3808,
+          32221
+        ]
+      ],
+      "compact_peak_queue_bytes": 5376,
+      "atoms_peak_queue_bytes": 2875392,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 1,
+        "step": 2,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "ca5ad26c90609615dd8aa4105eca54cb560d18e5ccc7ce7106795e4ff31575fc",
+      "checkpoints": [
+        [
+          256,
+          20682
+        ],
+        [
+          640,
+          22028
+        ],
+        [
+          1280,
+          22067
+        ],
+        [
+          3808,
+          21746
+        ]
+      ],
+      "compact_peak_queue_bytes": 2208,
+      "atoms_peak_queue_bytes": 1830912,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 2,
+        "step": 2,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "ca5ad26c90609615dd8aa4105eca54cb560d18e5ccc7ce7106795e4ff31575fc",
+      "checkpoints": [
+        [
+          256,
+          21653
+        ],
+        [
+          640,
+          22795
+        ],
+        [
+          1280,
+          22813
+        ],
+        [
+          3808,
+          22462
+        ]
+      ],
+      "compact_peak_queue_bytes": 3648,
+      "atoms_peak_queue_bytes": 2678784,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 4,
+        "step": 2,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "ca5ad26c90609615dd8aa4105eca54cb560d18e5ccc7ce7106795e4ff31575fc",
+      "checkpoints": [
+        [
+          256,
+          23049
+        ],
+        [
+          640,
+          24254
+        ],
+        [
+          1280,
+          24329
+        ],
+        [
+          3808,
+          23880
+        ]
+      ],
+      "compact_peak_queue_bytes": 5376,
+      "atoms_peak_queue_bytes": 2998272,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 1,
+        "step": 4,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "2b0b067215222d532a86edcbe8a2caaf7fef2211a18a0fc56e3f6dab62f40524",
+      "checkpoints": [
+        [
+          256,
+          17171
+        ],
+        [
+          640,
+          18032
+        ],
+        [
+          1280,
+          17902
+        ],
+        [
+          3808,
+          17573
+        ]
+      ],
+      "compact_peak_queue_bytes": 2208,
+      "atoms_peak_queue_bytes": 1892352,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 2,
+        "step": 4,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "2b0b067215222d532a86edcbe8a2caaf7fef2211a18a0fc56e3f6dab62f40524",
+      "checkpoints": [
+        [
+          256,
+          18009
+        ],
+        [
+          640,
+          18762
+        ],
+        [
+          1280,
+          18606
+        ],
+        [
+          3808,
+          18279
+        ]
+      ],
+      "compact_peak_queue_bytes": 3648,
+      "atoms_peak_queue_bytes": 2801664,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 4,
+        "step": 4,
+        "topology": 1
+      },
+      "ledger": [
+        {
+          "cargo_g": 14700,
+          "count": 5095,
+          "owners": 1,
+          "people": 0,
+          "rank": 1019
+        },
+        {
+          "cargo_g": 12300,
+          "count": 6655,
+          "owners": 1,
+          "people": 0,
+          "rank": 1331
+        },
+        {
+          "cargo_g": 172200,
+          "count": 343906,
+          "owners": 46,
+          "people": 80,
+          "rank": 44426
+        }
+      ],
+      "trace_sha256": "2b0b067215222d532a86edcbe8a2caaf7fef2211a18a0fc56e3f6dab62f40524",
+      "checkpoints": [
+        [
+          256,
+          19366
+        ],
+        [
+          640,
+          20201
+        ],
+        [
+          1280,
+          20080
+        ],
+        [
+          3808,
+          19683
+        ]
+      ],
+      "compact_peak_queue_bytes": 5376,
+      "atoms_peak_queue_bytes": 3244032,
+      "atom_equal": true,
+      "parallel_equal": true,
+      "restart_equal": true
+    }
+  ]
+}
