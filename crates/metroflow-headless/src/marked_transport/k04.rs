@@ -573,3 +573,189 @@ mod tests {
         }
     }
 }
+
+#[derive(Serialize, Deserialize)]
+pub struct Matrix {
+    pub schema: String,
+    pub model_identity: String,
+    pub finite_volume: Vec<crate::akm3::finite_volume::FvRun>,
+    pub network: Vec<NetworkRun>,
+}
+pub fn matrix() -> Result<Matrix> {
+    let mut fv = Vec::new();
+    let mut network = Vec::new();
+    for name in ["free", "congested", "shock"] {
+        for step in [1, 2, 4] {
+            for k in [1, 2, 4, 8] {
+                fv.push(crate::akm3::finite_volume::riemann(name, k, step)?);
+            }
+        }
+    }
+    for case in CASES {
+        for step in [1, 2, 4] {
+            for k in [1, 2, 4, 8] {
+                network.push(run(case, k, step, HistoryMode::Ring)?);
+            }
+        }
+    }
+    Ok(Matrix {
+        schema: "metroflow_akm3_k04_matrix_v0".into(),
+        model_identity: ID.into(),
+        finite_volume: fv,
+        network,
+    })
+}
+fn w1(a: &Physical, b: &Physical) -> Result<Option<f64>> {
+    if a.completed_count != a.released_count || b.completed_count != b.released_count {
+        return Ok(None);
+    }
+    if a.released_count != b.released_count || a.released_count == 0 {
+        return Err("incompatible demand".into());
+    }
+    let mut changes = BTreeMap::<Mark, BTreeMap<u64, i128>>::new();
+    for (p, sign) in [(a, 1i128), (b, -1i128)] {
+        for c in &p.completions {
+            *changes
+                .entry(c.mark)
+                .or_default()
+                .entry(c.tick)
+                .or_default() += sign * c.rank as i128 * factor(c.mark)? as i128;
+        }
+    }
+    let mut integral = 0u128;
+    for row in changes.values() {
+        let mut prev = 0;
+        let mut level = 0i128;
+        for (&t, &delta) in row {
+            integral += (t - prev) as u128 * level.unsigned_abs();
+            level += delta;
+            prev = t;
+        }
+        if level != 0 {
+            return Err("per-mark terminal count discrepancy".into());
+        }
+    }
+    Ok(Some(
+        integral as f64 / (BASE_TICKS * a.released_count) as f64,
+    ))
+}
+fn digest(p: &Physical) -> Result<String> {
+    Ok(format!(
+        "{:x}",
+        Sha256::digest(serde_json::to_vec(p).map_err(|e| e.to_string())?)
+    ))
+}
+pub fn summary(m: &Matrix) -> Result<serde_json::Value> {
+    use serde_json::json;
+    if m.schema != "metroflow_akm3_k04_matrix_v0"
+        || m.model_identity != ID
+        || m.network.len() != 60
+        || m.finite_volume.len() != 36
+    {
+        return Err("unregistered matrix".into());
+    }
+    let mut rows = Vec::new();
+    let mut groups = Vec::new();
+    let mut temporal = Vec::new();
+    let mut all_exact = true;
+    let mut fine_drained = true;
+    let lookup = |c, step, k| -> Result<&NetworkRun> {
+        let mut it = m
+            .network
+            .iter()
+            .filter(|r| r.case == c && r.step_ticks == step && r.segments == k);
+        let r = it.next().ok_or("missing network arm")?;
+        if it.next().is_some() {
+            return Err("duplicate arm".into());
+        }
+        Ok(r)
+    };
+    for case in CASES {
+        let fine = lookup(case, 1, 1)?;
+        fine_drained &= fine.physical.completed_count == fine.physical.released_count;
+        temporal.push(json!({"case":case,"mid_to_fine_marked_w1_s":w1(&lookup(case,2,1)?.physical,&fine.physical)?,"coarse_to_fine_marked_w1_s":w1(&lookup(case,4,1)?.physical,&fine.physical)?}));
+        for step in [1, 2, 4] {
+            let base = lookup(case, step, 1)?;
+            let mut exact = true;
+            for k in [1, 2, 4, 8] {
+                let r = lookup(case, step, k)?;
+                let p = &r.physical;
+                exact &= p == &base.physical;
+                rows.push(json!({"case":case,"step_ticks":step,"segments":k,"released_veh":p.released_count as f64/MASS_PER_VEH as f64,"completed_veh":p.completed_count as f64/MASS_PER_VEH as f64,
+                    "pending_veh":p.pending_count as f64/MASS_PER_VEH as f64,"resident_veh":p.resident_count as f64/MASS_PER_VEH as f64,"completed_only_mean_age_s":if p.completed_count>0{Some(p.completed_age_tick_count as f64/(BASE_TICKS*p.completed_count)as f64)}else{None},
+                    "history_bytes":r.history_bytes,"cell_ticks":r.cell_ticks,"peak_cell_rows":r.peak_cell_rows,"boundary_sha256":p.boundary_sha256,
+                    "physical_sha256":digest(p)?,"peak_occupied_m":p.peak_occupied.iter().map(|x|*x as f64/RANK_PER_M as f64).collect::<Vec<_>>(),
+                    "peak_eligible_m":p.peak_eligible.iter().map(|x|*x as f64/RANK_PER_M as f64).collect::<Vec<_>>() }));
+            }
+            all_exact &= exact;
+            groups.push(json!({"case":case,"step_ticks":step,"all_four_equal":exact}));
+        }
+    }
+    let mut fv_ok = true;
+    let mut max_mass = 0f64;
+    for name in ["free", "congested", "shock"] {
+        for step in [1, 2, 4] {
+            for k in [1, 2, 4, 8] {
+                let mut it = m
+                    .finite_volume
+                    .iter()
+                    .filter(|r| r.name == name && r.cells == k && r.step_ticks == step);
+                let r = it.next().ok_or("missing FV arm")?;
+                if it.next().is_some() {
+                    return Err("duplicate FV arm".into());
+                }
+                let speed = match name {
+                    "free" => 10.,
+                    "congested" => -5.,
+                    _ => -5. / 3.,
+                };
+                fv_ok &= (r.shock_speed_mps - speed).abs() < 1e-12
+                    && r.min_density >= 0.
+                    && r.max_density <= 1.
+                    && r.cfl <= 1.
+                    && r.mass_error_m < 1e-10;
+                max_mass = max_mass.max(r.mass_error_m);
+            }
+        }
+    }
+    let selected = all_exact && fv_ok && fine_drained;
+    Ok(
+        json!({"schema":"metroflow_akm3_k04_summary_v0","status":if selected{"SCOPED_SUPPLY_SELECTED"}else{"BOUNDED_P1_FALLBACK"},
+        "model_identity":ID,"scope":"initially empty homogeneous aligned first-order footprint rank supply; not general kinetic closure",
+        "selected":if selected{ID}else{P1},"general_kinetic_baseline":P1,"candidate_selected":selected,"spatial_exact":all_exact,"fine_drained":fine_drained,
+        "finite_volume_gate":fv_ok,"fv_runs":36,"network_runs":60,"rank_per_m":RANK_PER_M,"mass_per_veh":MASS_PER_VEH,"base_ticks":BASE_TICKS,
+        "max_fv_mass_error_m":max_mass,"spatial_groups":groups,"temporal_comparisons":temporal,"network_rows":rows,
+        "finite_volume_rows":m.finite_volume,"original_v03":"BLOCKED_UNCHANGED","original_transport_ticks":0,"release_accepted":false}),
+    )
+}
+pub fn benchmark() -> Result<serde_json::Value> {
+    use serde_json::json;
+    use std::time::Instant;
+    let mut rows = Vec::new();
+    let mut expected = None;
+    for pair in 0..3 {
+        for mode in if pair % 2 == 0 {
+            [HistoryMode::Full, HistoryMode::Ring]
+        } else {
+            [HistoryMode::Ring, HistoryMode::Full]
+        } {
+            let t = Instant::now();
+            let r = run(Case::MergeIncident, 8, 1, mode)?;
+            let elapsed = t.elapsed().as_secs_f64();
+            let d = digest(&r.physical)?;
+            if let Some(ref e) = expected {
+                if e != &d {
+                    return Err("benchmark physical discrepancy".into());
+                }
+            } else {
+                expected = Some(d.clone())
+            }
+            rows.push(json!({"pair":pair,"mode":mode,"wall_s":elapsed,"history_slots":r.history_slots,"history_bytes":r.history_bytes,"cell_ticks":r.cell_ticks,
+            "peak_cell_rows":r.peak_cell_rows,"physical_sha256":d,"completed_count":r.physical.completed_count}));
+        }
+    }
+    Ok(
+        json!({"schema":"metroflow_akm3_k04_bench_v0","status":"EXACT_HISTORY_REPRESENTATION","same_physics":true,
+        "scope":"actual fine k8 merge_incident; kernel and receipt construction, excludes JSON serialization/digest; history allocation only","trials":rows,"release_accepted":false}),
+    )
+}
