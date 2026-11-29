@@ -423,6 +423,31 @@ impl State {
                 return Err("owner rank not conserved".into());
             }
         }
+        // Every owner must form a contiguous prefix from sink back to source.
+        // A checksum and unordered interval census alone cannot certify FIFO order.
+        let mut cursors = self
+            .progress
+            .iter()
+            .map(|p| p.delivered)
+            .collect::<Vec<_>>();
+        for q in self.queues.iter().rev().chain(self.pending.iter()) {
+            for p in q {
+                if p.lo != cursors[p.owner] {
+                    return Err("owner path order mismatch".into());
+                }
+                cursors[p.owner] = p.hi;
+            }
+        }
+        for (i, o) in self.owners.iter().enumerate() {
+            let want = if self.progress[i].released.is_some() {
+                o.rank
+            } else {
+                0
+            };
+            if cursors[i] != want {
+                return Err("owner path cursor mismatch".into());
+            }
+        }
         Ok(())
     }
     fn step(&mut self, s: &mut Scratch, pool: Option<&rayon::ThreadPool>) -> Result<()> {
@@ -829,4 +854,136 @@ mod integration_tests {
         }
         fs::remove_dir(dir).unwrap();
     }
+}
+
+pub fn resume_from(
+    spec: Scenario,
+    mode: Representation,
+    threads: usize,
+    path: &Path,
+) -> Result<Run> {
+    if ![1, 2, 4].contains(&threads) {
+        return Err("unregistered thread count".into());
+    }
+    let begin = Instant::now();
+    let mut state = State::load(path, spec, mode)?;
+    let pool = if threads == 1 {
+        None
+    } else {
+        Some(
+            rayon::ThreadPoolBuilder::new()
+                .num_threads(threads)
+                .build()
+                .map_err(|e| e.to_string())?,
+        )
+    };
+    let mut s = Scratch::new(5 * spec.segments);
+    while state.tick < HORIZON {
+        state.step(&mut s, pool.as_ref())?;
+        if state.tick % 128 == 0 {
+            state.validate()?;
+        }
+    }
+    let physical = state.physical()?;
+    Ok(Run {
+        spec,
+        mode,
+        threads,
+        physical,
+        wall_s: begin.elapsed().as_secs_f64(),
+        peak_queue_bytes: s.peak_slots * std::mem::size_of::<Span>(),
+        transfers: s.transfers,
+        checkpoints: vec![],
+    })
+}
+pub fn matrix(dir: &Path) -> Result<serde_json::Value> {
+    let mut rows = Vec::new();
+    let mut spatial_groups = 0;
+    for red in [false, true] {
+        for step in [1, 2, 4] {
+            let mut reference: Option<Physical> = None;
+            for k in [1, 2, 4] {
+                let spec = Scenario::registered(red, k, step);
+                let compact = run(spec, Representation::Compact, 1, None)?;
+                let atoms = run(spec, Representation::Atoms, 1, None)?;
+                let parallel = run(spec, Representation::Compact, 2, None)?;
+                let restart = run(spec, Representation::Compact, 1, Some(dir))?;
+                if compact.physical != atoms.physical
+                    || compact.physical != parallel.physical
+                    || compact.physical != restart.physical
+                {
+                    return Err(format!("K05 same-law mismatch {red}/{k}/{step}"));
+                }
+                if let Some(p) = &reference {
+                    if *p != compact.physical {
+                        return Err(format!("K05 partition mismatch {red}/{k}/{step}"));
+                    }
+                } else {
+                    reference = Some(compact.physical.clone());
+                }
+                if restart.checkpoints.len() != 4 {
+                    return Err("missing restart checks".into());
+                }
+                rows.push(serde_json::json!({"spec":spec,"physical":compact.physical,
+                    "compact_peak_queue_bytes":compact.peak_queue_bytes,"atoms_peak_queue_bytes":atoms.peak_queue_bytes,
+                    "compact_transfers":compact.transfers,"atoms_transfers":atoms.transfers,
+                    "checkpoints":restart.checkpoints,"atom_equal":true,"parallel_equal":true,"restart_equal":true}));
+            }
+            spatial_groups += 1;
+        }
+    }
+    let red_trace = rows
+        .iter()
+        .find(|r| r["spec"]["red"] == true && r["spec"]["segments"] == 1 && r["spec"]["step"] == 1)
+        .ok_or("missing red")?;
+    let clear_trace = rows
+        .iter()
+        .find(|r| r["spec"]["red"] == false && r["spec"]["segments"] == 1 && r["spec"]["step"] == 1)
+        .ok_or("missing clear")?;
+    let changed = red_trace["physical"]["trace_sha256"] != clear_trace["physical"]["trace_sha256"];
+    if !changed {
+        return Err("red/clear control did not discriminate".into());
+    }
+    Ok(
+        serde_json::json!({"schema":"metroflow_akm3_k05_matrix_v0","status":"OWNER_REPRESENTATION_EXACT_SCOPED","scope":"registered fixed directed K04 footprint-rank network; passive velocity mark, not continuous kinetic closure or person trajectory",
+       "model_identity":ID,"release_accepted":false,"original_v03":"BLOCKED_UNCHANGED","original_transport_ticks":0,
+       "physical_horizon_s":HORIZON/BASE_TICKS,"network_runs":rows.len(),"spatial_groups":spatial_groups,"owner_gate":true,"restart_gate":true,
+       "parallel_equal":true,"red_discriminator":changed,"network_rows":rows}),
+    )
+}
+pub fn benchmark() -> Result<serde_json::Value> {
+    let spec = Scenario::registered(true, 4, 1);
+    let mut trials = Vec::new();
+    let mut reference: Option<Physical> = None;
+    for pair in 0..3 {
+        let arms = if pair % 2 == 0 {
+            [
+                (Representation::Atoms, 1),
+                (Representation::Compact, 1),
+                (Representation::Compact, 2),
+            ]
+        } else {
+            [
+                (Representation::Compact, 2),
+                (Representation::Compact, 1),
+                (Representation::Atoms, 1),
+            ]
+        };
+        for (mode, threads) in arms {
+            let r = run(spec, mode, threads, None)?;
+            if let Some(p) = &reference {
+                if *p != r.physical {
+                    return Err("benchmark different physics".into());
+                }
+            } else {
+                reference = Some(r.physical.clone());
+            }
+            trials.push(serde_json::json!({"pair":pair,"mode":mode,"threads":threads,"wall_s":r.wall_s,
+              "peak_queue_bytes":r.peak_queue_bytes,"transfer_operations":r.transfers,"trace_sha256":r.physical.trace_sha256}));
+        }
+    }
+    Ok(
+        serde_json::json!({"schema":"metroflow_akm3_k05_bench_v0","status":"SAME_PHYSICS","model_identity":ID,"scope":"actual registered red merge-diverge k4 dt1, run incl initialization/validation/trace and canonical final physical result, excluding JSON/IO; queue buffer capacity only",
+        "same_physics":true,"release_accepted":false,"trials":trials}),
+    )
 }

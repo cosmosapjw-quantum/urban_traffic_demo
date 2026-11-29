@@ -41,6 +41,7 @@ def presentation(receipt: NativeReceipt) -> dict[str, Any]:
             "candidate_selected", "network_comparisons",
             "local_runs", "local_gate", "split_time_error_s", "split_speed_error_mps", "carry_jump_mps", "reset_max_jump_mps", "reset_max_time_delta_s", "max_relative_distance_residual", "parent_holds", "general_network_baseline", "network_rows", "gate_admissions",
             "general_kinetic_baseline", "spatial_exact", "fine_drained", "finite_volume_gate",
-            "fv_runs", "spatial_groups", "temporal_comparisons", "max_fv_mass_error_m", "finite_volume_rows")
+            "fv_runs", "spatial_groups", "temporal_comparisons", "max_fv_mass_error_m", "finite_volume_rows",
+            "owner_gate", "restart_gate", "parallel_equal", "red_discriminator", "original_transport_ticks")
     return {"sha256": receipt.sha256, **{key: receipt.payload[key] for key in keys
                                       if key in receipt.payload}}
