@@ -143,3 +143,16 @@ class FrontendTests(unittest.TestCase):
         self.assertEqual(view["phases"][-1]["runs"]["planned"], 28)
         self.assertFalse(view["release_accepted"])
         self.assertEqual(view["original_v03"], "BLOCKED_UNCHANGED")
+
+    def test_k12_full_day_does_not_hide_unsupported_demand(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "artifacts/akm3_k12_valley_full_day_20261130/runs/RECEIPT.json"
+        receipt = read_receipt(path)
+        view = presentation(receipt)
+        self.assertEqual(view["status"], "VERIFIED_SCOPED_FULL_DAY")
+        self.assertTrue(view["research_full_day_verified"])
+        self.assertEqual(view["terminal_ledger"], receipt.payload["terminal_ledger"])
+        self.assertGreater(view["terminal_ledger"]["person_total"]["unsupported_q"], 0)
+        self.assertEqual(view["full"]["time_s"], 86400)
+        self.assertFalse(view["release_accepted"])
+        self.assertEqual(view["original_v03"], "BLOCKED_UNCHANGED")

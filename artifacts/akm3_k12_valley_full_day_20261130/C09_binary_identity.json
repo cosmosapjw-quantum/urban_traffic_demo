@@ -1,0 +1,11 @@
+{
+  "original_control": "6336d4ae4915ee35e0eee06e56ea471c077f96420daa611dc6446ae9d8dbb306",
+  "original_worker": "884ae85642d17a09286ff1b0714dac193d683d279c730ee19a6dbcc2778dc458",
+  "original_control_path": "target/release/deps/metroflow-570777eb69d416d4",
+  "original_worker_path": "target/release/deps/metroflow_akm3_k12-15b8918cb07a6b36",
+  "workspace_rebuild_control": "5d0342ace3d45255e701de5432e97a38acf71ab17fdc300341b6f71d9819fc4d",
+  "workspace_rebuild_worker": "c8f3731aa06353d30f21cff15b4eb2159f71094608e081cb371900df7e03b118",
+  "byte_identity": false,
+  "semantic_suffix_and_recovery_exact": true,
+  "reason": "different multi-package build invocation; original bytes retained; no source change in execution path"
+}

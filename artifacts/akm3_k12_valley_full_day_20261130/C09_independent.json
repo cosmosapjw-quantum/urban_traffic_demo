@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "scope": "independent source and all legal route reconstruction, exact rational laws, final checkpoint and terminal obligation partition; no second dynamics integration",
+  "source_positive_cohorts": 153036,
+  "source_calendar_legs": 918450,
+  "links": 1586,
+  "turns": 3314,
+  "runs": 304672,
+  "checkpoint": {
+    "name": "full",
+    "step": 4,
+    "sha256": "f828e1e7d67ae263504bc87cce598c21d0d68e35e59ec469c9d801d033390f4b",
+    "tick": 2764800,
+    "runs": 304672,
+    "owners": 152220,
+    "events": 1523272,
+    "event_counts": {
+      "Dispatch": 304672,
+      "Arrive": 304672,
+      "Board": 304512,
+      "Alight": 304512,
+      "LegComplete": 304440,
+      "Load": 232,
+      "Deliver": 232
+    },
+    "ring_entries": 459940,
+    "rank": {
+      "delivered": 4581659038112000,
+      "dispatched": 4581659038112000,
+      "live": 0,
+      "pending": 0,
+      "road_entered": 84269062589536000,
+      "road_exited": 84269062589536000
+    }
+  },
+  "terminal_ledger_exact": true,
+  "phase_hashes_equal": 9,
+  "full_trajectory_steps": 691200,
+  "person_times_conditional_completed": {
+    "Car": {
+      "records": 304368,
+      "weight": 1141918806528000,
+      "min_s": 194.0,
+      "max_s": 1765.0,
+      "weighted_mean_s": 688.7238618009658,
+      "weighted_p50_s": 665.875,
+      "weighted_p95_s": 1107.0
+    },
+    "Bus": {
+      "records": 72,
+      "weight": 3174051840000,
+      "min_s": 5743.5,
+      "max_s": 27982.0,
+      "weighted_mean_s": 13160.869802022515,
+      "weighted_p50_s": 12999.0,
+      "weighted_p95_s": 27568.375
+    }
+  },
+  "carrier_times_conditional_completed": {
+    "car": {
+      "records": 304368,
+      "weight": 4567675226112000,
+      "min_s": 9.375,
+      "max_s": 778.875,
+      "weighted_mean_s": 287.6937677410137,
+      "weighted_p50_s": 291.0,
+      "weighted_p95_s": 520.0
+    },
+    "bus": {
+      "records": 72,
+      "weight": 13824000000000,
+      "min_s": 15.5,
+      "max_s": 573.5,
+      "weighted_mean_s": 237.46354166666666,
+      "weighted_p50_s": 191.0,
+      "weighted_p95_s": 571.0
+    },
+    "truck": {
+      "records": 232,
+      "weight": 159812000000,
+      "min_s": 16.375,
+      "max_s": 716.125,
+      "weighted_mean_s": 344.19478199384275,
+      "weighted_p50_s": 348.125,
+      "weighted_p95_s": 550.25
+    }
+  },
+  "carrier_excess_over_discrete_free_delay_lower_bound": {
+    "car": {
+      "records": 304368,
+      "weight": 4567675226112000,
+      "min_s": 0.125,
+      "max_s": 100.0,
+      "weighted_mean_s": 3.9231277410844116,
+      "weighted_p50_s": 2.25,
+      "weighted_p95_s": 13.375
+    },
+    "bus": {
+      "records": 72,
+      "weight": 13824000000000,
+      "min_s": 2.25,
+      "max_s": 26.75,
+      "weighted_mean_s": 6.970486111111111,
+      "weighted_p50_s": 5.375,
+      "weighted_p95_s": 16.0
+    },
+    "truck": {
+      "records": 232,
+      "weight": 159812000000,
+      "min_s": 0.125,
+      "max_s": 0.875,
+      "weighted_mean_s": 0.14915963757414963,
+      "weighted_p50_s": 0.125,
+      "weighted_p95_s": 0.25
+    }
+  },
+  "time_scope": "Person release-to-egress weighted by person q; carrier dispatch-to-tail-arrival weighted by rank per class. Excess above sum link forward delays includes serialization/queue effects, not pure congestion. All statistics conditional on supported completed obligations.",
+  "independent_dynamics": false
+}

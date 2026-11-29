@@ -1,0 +1,3 @@
+target/release/metroflow: FAILED
+target/release/metroflow-akm3-k12: FAILED
+sha256sum: WARNING: 2 computed checksums did NOT match
