@@ -1,0 +1,164 @@
+{
+  "schema": "metroflow_akm3_k10_selection_v0",
+  "status": "SELECTED_SCOPED",
+  "selected": "combined",
+  "threads": 1,
+  "reason": "Choose conservative exact scalar fused+empty-skip+immutable digest reuse unless SIMD consistently improves window and confirmation; measured native window gain, full I/O timing reported separately, no claim robust end-to-end speedup unless both original and confirmation support it. Parallel snapshot only has two independent tasks, no general scaling.",
+  "confirmation": {
+    "baseline": {
+      "total_median_s": 3.8867495549999997,
+      "window_median_s": 2.0985729969999998,
+      "simulation_median_s": 0.524396749
+    },
+    "combined": {
+      "total_median_s": 3.561457164,
+      "window_median_s": 1.6370450650000001,
+      "simulation_median_s": 0.4118298330000001
+    },
+    "simd": {
+      "total_median_s": 3.73287226,
+      "window_median_s": 1.692276535,
+      "simulation_median_s": 0.4586369659999999
+    }
+  },
+  "main": {
+    "False": {
+      "baseline": {
+        "stress": false,
+        "variant": "baseline",
+        "threads": 1,
+        "total_median_s": 3.887263873,
+        "window_median_s": 2.087886696,
+        "rss_max_kib": 127972,
+        "economy_medians": {
+          "simulation_s": 0.5373270060000002,
+          "snapshot_s": 0.42082887199999996,
+          "physical_s": 0.182011817,
+          "checkpoint_s": 0.74141531,
+          "initialization_s": 0.201854518,
+          "step_p50_ns": 1693,
+          "step_p95_ns": 5250,
+          "step_p99_ns": 7584
+        },
+        "executed_steps": 403200,
+        "skipped_steps": 0,
+        "budget_reads": 27417600,
+        "simd_budget_lanes": 0
+      },
+      "combined": {
+        "stress": false,
+        "variant": "combined",
+        "threads": 1,
+        "total_median_s": 3.122320565,
+        "window_median_s": 1.618858453,
+        "rss_max_kib": 126940,
+        "economy_medians": {
+          "simulation_s": 0.4108272609999999,
+          "snapshot_s": 0.293569676,
+          "physical_s": 0.024696968,
+          "checkpoint_s": 0.565266938,
+          "initialization_s": 0.186131748,
+          "step_p50_ns": 1543,
+          "step_p95_ns": 4709,
+          "step_p99_ns": 7955
+        },
+        "executed_steps": 262369,
+        "skipped_steps": 140831,
+        "budget_reads": 8920546,
+        "simd_budget_lanes": 0
+      },
+      "simd": {
+        "stress": false,
+        "variant": "simd",
+        "threads": 1,
+        "total_median_s": 3.271179716,
+        "window_median_s": 1.699648728,
+        "rss_max_kib": 126836,
+        "economy_medians": {
+          "simulation_s": 0.4180949679999999,
+          "snapshot_s": 0.289235696,
+          "physical_s": 0.024811495,
+          "checkpoint_s": 0.681614221,
+          "initialization_s": 0.192900903,
+          "step_p50_ns": 1593,
+          "step_p95_ns": 4769,
+          "step_p99_ns": 7014
+        },
+        "executed_steps": 262369,
+        "skipped_steps": 140831,
+        "budget_reads": 8920546,
+        "simd_budget_lanes": 8395808
+      }
+    },
+    "True": {
+      "baseline": {
+        "stress": true,
+        "variant": "baseline",
+        "threads": 1,
+        "total_median_s": 3.634663022,
+        "window_median_s": 2.127521219,
+        "rss_max_kib": 126856,
+        "economy_medians": {
+          "simulation_s": 0.5952378389999998,
+          "snapshot_s": 0.455207599,
+          "physical_s": 0.177714142,
+          "checkpoint_s": 0.622098208,
+          "initialization_s": 0.18926572,
+          "step_p50_ns": 2334,
+          "step_p95_ns": 5230,
+          "step_p99_ns": 7333
+        },
+        "executed_steps": 403200,
+        "skipped_steps": 0,
+        "budget_reads": 27417600,
+        "simd_budget_lanes": 0
+      },
+      "combined": {
+        "stress": true,
+        "variant": "combined",
+        "threads": 1,
+        "total_median_s": 3.850296083,
+        "window_median_s": 1.640856113,
+        "rss_max_kib": 126464,
+        "economy_medians": {
+          "simulation_s": 0.4253493839999999,
+          "snapshot_s": 0.27490365,
+          "physical_s": 0.026512816,
+          "checkpoint_s": 0.729854839,
+          "initialization_s": 0.178938332,
+          "step_p50_ns": 1403,
+          "step_p95_ns": 4529,
+          "step_p99_ns": 8366
+        },
+        "executed_steps": 299875,
+        "skipped_steps": 103325,
+        "budget_reads": 10195750,
+        "simd_budget_lanes": 0
+      },
+      "simd": {
+        "stress": true,
+        "variant": "simd",
+        "threads": 1,
+        "total_median_s": 3.610446773,
+        "window_median_s": 1.6676992259999999,
+        "rss_max_kib": 126552,
+        "economy_medians": {
+          "simulation_s": 0.47173736999999993,
+          "snapshot_s": 0.265376872,
+          "physical_s": 0.023997242,
+          "checkpoint_s": 0.781551308,
+          "initialization_s": 0.209158886,
+          "step_p50_ns": 1523,
+          "step_p95_ns": 5710,
+          "step_p99_ns": 8065
+        },
+        "executed_steps": 299875,
+        "skipped_steps": 103325,
+        "budget_reads": 10195750,
+        "simd_budget_lanes": 9596000
+      }
+    }
+  },
+  "full_io_gain_both_main": false,
+  "full_io_gain_stress_confirm": true
+}

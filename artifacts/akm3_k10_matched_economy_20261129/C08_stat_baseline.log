@@ -1,0 +1,12 @@
+
+ Performance counter stats for 'target/release/metroflow native k10 run artifacts/akm2_g06_service_certificate_20261129/valley-original.manifest.json artifacts/akm3_k08_passage_luti_20261129/C07_matrix.json artifacts/akm3_k09_connected_scale_20261129/C07_matrix.json 100000 4 true baseline 1 - -':
+
+          1,425.96 msec task-clock
+     6,546,353,817      cycles
+    13,487,045,368      instructions
+        44,843,171      cache-misses
+
+       1.432081029 seconds time elapsed
+
+       1.234860000 seconds user
+       0.195045000 seconds sys

@@ -1,0 +1,99 @@
+000000000009bbb0 <metroflow_headless::akm3::dynamic_carriers::budget_simd::four>:
+   9bbb0:	41 57                	push   %r15
+   9bbb2:	41 56                	push   %r14
+   9bbb4:	53                   	push   %rbx
+   9bbb5:	48 89 fb             	mov    %rdi,%rbx
+   9bbb8:	c5 fa 6f 06          	vmovdqu (%rsi),%xmm0
+   9bbbc:	c5 fa 6f 4e 08       	vmovdqu 0x8(%rsi),%xmm1
+   9bbc1:	c5 fa 6f 56 10       	vmovdqu 0x10(%rsi),%xmm2
+   9bbc6:	c4 e3 f9 22 46 28 01 	vpinsrq $0x1,0x28(%rsi),%xmm0,%xmm0
+   9bbcd:	c5 fa 6f 5e 50       	vmovdqu 0x50(%rsi),%xmm3
+   9bbd2:	c4 e3 61 02 5e 70 0c 	vpblendd $0xc,0x70(%rsi),%xmm3,%xmm3
+   9bbd9:	c4 e3 f1 22 4e 30 01 	vpinsrq $0x1,0x30(%rsi),%xmm1,%xmm1
+   9bbe0:	c5 fa 6f 66 18       	vmovdqu 0x18(%rsi),%xmm4
+   9bbe5:	c5 fa 6f 6e 58       	vmovdqu 0x58(%rsi),%xmm5
+   9bbea:	c4 e3 51 02 6e 78 0c 	vpblendd $0xc,0x78(%rsi),%xmm5,%xmm5
+   9bbf1:	c4 e3 7d 38 c3 01    	vinserti128 $0x1,%xmm3,%ymm0,%ymm0
+   9bbf7:	c4 e3 e9 22 56 38 01 	vpinsrq $0x1,0x38(%rsi),%xmm2,%xmm2
+   9bbfe:	c5 fa 6f 5e 60       	vmovdqu 0x60(%rsi),%xmm3
+   9bc03:	c4 e3 61 02 9e 80 00 	vpblendd $0xc,0x80(%rsi),%xmm3,%xmm3
+   9bc0a:	00 00 0c
+   9bc0d:	c4 e3 d9 22 66 40 01 	vpinsrq $0x1,0x40(%rsi),%xmm4,%xmm4
+   9bc14:	c4 e3 75 38 cd 01    	vinserti128 $0x1,%xmm5,%ymm1,%ymm1
+   9bc1a:	c5 fa 6f 6e 68       	vmovdqu 0x68(%rsi),%xmm5
+   9bc1f:	c4 e3 51 02 ae 88 00 	vpblendd $0xc,0x88(%rsi),%xmm5,%xmm5
+   9bc26:	00 00 0c
+   9bc29:	c4 e3 6d 38 db 01    	vinserti128 $0x1,%xmm3,%ymm2,%ymm3
+   9bc2f:	c4 e3 5d 38 e5 01    	vinserti128 $0x1,%xmm5,%ymm4,%ymm4
+   9bc35:	c4 e2 7d 59 15 9a f0 	vpbroadcastq -0x90f66(%rip),%ymm2        # acd8 <anon.343eef749c2707041af493a4da28e256.89.llvm.8091882798221151680+0x8>
+   9bc3c:	f6 ff
+   9bc3e:	c5 fd ef ea          	vpxor  %ymm2,%ymm0,%ymm5
+   9bc42:	c5 f5 ef f2          	vpxor  %ymm2,%ymm1,%ymm6
+   9bc46:	c4 e2 4d 37 ed       	vpcmpgtq %ymm5,%ymm6,%ymm5
+   9bc4b:	c5 e5 ef f2          	vpxor  %ymm2,%ymm3,%ymm6
+   9bc4f:	c5 dd ef fa          	vpxor  %ymm2,%ymm4,%ymm7
+   9bc53:	c4 e2 45 37 f6       	vpcmpgtq %ymm6,%ymm7,%ymm6
+   9bc58:	c5 d5 eb ee          	vpor   %ymm6,%ymm5,%ymm5
+   9bc5c:	c4 e2 7d 0f ed       	vtestpd %ymm5,%ymm5
+   9bc61:	74 5d                	je     9bcc0 <metroflow_headless::akm3::dynamic_carriers::budget_simd::four+0x110>
+   9bc63:	c5 f8 77             	vzeroupper
+   9bc66:	ff 15 bc ca 09 00    	call   *0x9cabc(%rip)        # 138728 <_DYNAMIC+0x2b0>
+   9bc6c:	41 be 1e 00 00 00    	mov    $0x1e,%r14d
+   9bc72:	41 bf 01 00 00 00    	mov    $0x1,%r15d
+   9bc78:	bf 1e 00 00 00       	mov    $0x1e,%edi
+   9bc7d:	be 01 00 00 00       	mov    $0x1,%esi
+   9bc82:	ff 15 e8 c9 09 00    	call   *0x9c9e8(%rip)        # 138670 <_DYNAMIC+0x1f8>
+   9bc88:	48 85 c0             	test   %rax,%rax
+   9bc8b:	0f 84 cb 00 00 00    	je     9bd5c <metroflow_headless::akm3::dynamic_carriers::budget_simd::four+0x1ac>
+   9bc91:	c5 f8 10 05 62 3b f7 	vmovups -0x8c49e(%rip),%xmm0        # f7fb <anon.a3c2dd6cf6757e8eb76b2c55a55df2f6.24.llvm.233809281408819331+0x97>
+   9bc98:	ff
+   9bc99:	c5 f8 11 40 0e       	vmovups %xmm0,0xe(%rax)
+   9bc9e:	c5 fa 6f 05 47 3b f7 	vmovdqu -0x8c4b9(%rip),%xmm0        # f7ed <anon.a3c2dd6cf6757e8eb76b2c55a55df2f6.24.llvm.233809281408819331+0x89>
+   9bca5:	ff
+   9bca6:	c5 fa 7f 00          	vmovdqu %xmm0,(%rax)
+   9bcaa:	48 c7 43 08 1e 00 00 	movq   $0x1e,0x8(%rbx)
+   9bcb1:	00
+   9bcb2:	48 89 43 10          	mov    %rax,0x10(%rbx)
+   9bcb6:	b8 18 00 00 00       	mov    $0x18,%eax
+   9bcbb:	e9 8c 00 00 00       	jmp    9bd4c <metroflow_headless::akm3::dynamic_carriers::budget_simd::four+0x19c>
+   9bcc0:	c5 fa 6f 6e 20       	vmovdqu 0x20(%rsi),%xmm5
+   9bcc5:	c5 fa 6f 76 70       	vmovdqu 0x70(%rsi),%xmm6
+   9bcca:	c4 e3 d1 22 6e 48 01 	vpinsrq $0x1,0x48(%rsi),%xmm5,%xmm5
+   9bcd1:	c4 e3 49 02 b6 90 00 	vpblendd $0xc,0x90(%rsi),%xmm6,%xmm6
+   9bcd8:	00 00 0c
+   9bcdb:	c4 e3 55 38 ee 01    	vinserti128 $0x1,%xmm6,%ymm5,%ymm5
+   9bce1:	c5 fd fb c1          	vpsubq %ymm1,%ymm0,%ymm0
+   9bce5:	c5 e5 fb cc          	vpsubq %ymm4,%ymm3,%ymm1
+   9bce9:	c5 fd ef da          	vpxor  %ymm2,%ymm0,%ymm3
+   9bced:	c5 d5 ef e2          	vpxor  %ymm2,%ymm5,%ymm4
+   9bcf1:	c4 e2 65 37 dc       	vpcmpgtq %ymm4,%ymm3,%ymm3
+   9bcf6:	c4 e3 7d 4c c5 30    	vpblendvb %ymm3,%ymm5,%ymm0,%ymm0
+   9bcfc:	c5 f5 ef d2          	vpxor  %ymm2,%ymm1,%ymm2
+   9bd00:	c4 e2 6d 37 d4       	vpcmpgtq %ymm4,%ymm2,%ymm2
+   9bd05:	c4 e3 75 4c cd 20    	vpblendvb %ymm2,%ymm5,%ymm1,%ymm1
+   9bd0b:	c4 e3 7d 39 ca 01    	vextracti128 $0x1,%ymm1,%xmm2
+   9bd11:	c4 e3 fd 00 c9 60    	vpermq $0x60,%ymm1,%ymm1
+   9bd17:	c4 e3 fd 00 d8 d4    	vpermq $0xd4,%ymm0,%ymm3
+   9bd1d:	c4 e3 65 02 c9 cc    	vpblendd $0xcc,%ymm1,%ymm3,%ymm1
+   9bd23:	c5 fe 7f 4b 08       	vmovdqu %ymm1,0x8(%rbx)
+   9bd28:	c4 e3 7d 39 c0 01    	vextracti128 $0x1,%ymm0,%xmm0
+   9bd2e:	c5 f9 6c ca          	vpunpcklqdq %xmm2,%xmm0,%xmm1
+   9bd32:	c5 fa 7f 4b 28       	vmovdqu %xmm1,0x28(%rbx)
+   9bd37:	c4 e3 f9 16 43 38 01 	vpextrq $0x1,%xmm0,0x38(%rbx)
+   9bd3e:	c4 c3 f9 16 d6 01    	vpextrq $0x1,%xmm2,%r14
+   9bd44:	b8 40 00 00 00       	mov    $0x40,%eax
+   9bd49:	45 31 ff             	xor    %r15d,%r15d
+   9bd4c:	4c 89 34 03          	mov    %r14,(%rbx,%rax,1)
+   9bd50:	4c 89 3b             	mov    %r15,(%rbx)
+   9bd53:	5b                   	pop    %rbx
+   9bd54:	41 5e                	pop    %r14
+   9bd56:	41 5f                	pop    %r15
+   9bd58:	c5 f8 77             	vzeroupper
+   9bd5b:	c3                   	ret
+   9bd5c:	bf 01 00 00 00       	mov    $0x1,%edi
+   9bd61:	be 1e 00 00 00       	mov    $0x1e,%esi
+   9bd66:	ff 15 cc c9 09 00    	call   *0x9c9cc(%rip)        # 138738 <_DYNAMIC+0x2c0>
+   9bd6c:	cc                   	int3
+   9bd6d:	cc                   	int3
+   9bd6e:	cc                   	int3
+   9bd6f:	cc                   	int3
