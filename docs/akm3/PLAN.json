@@ -44,8 +44,8 @@
         "K00"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "어떤 leader/gap 상태가 실제 first passage 및 비평형 응답을 결정하는가?",
       "theory": "f(x,v,v*,b,c,r), directed pair G(h,v,w,v*,...)의 양의 측도. ∂t f+v∂x f+∂v(af)=Q[G]+R; G의 BBGKY형 세쌍 의존성과 junction source를 분리. 폐쇄 후보는 order-resolved conditional quadrature 또는 양의 Markov pair transition. G04 same-local-joint witness 재현. 정확한 moments와 조건부 positivity/invariant cone, Fourier mode 및 vacuum 극한을 유도. 차원 m,s,veh; bounded acceleration. 임의의 gap source/entropy claim 금지.",
@@ -54,7 +54,8 @@
       "optimization": "SoA vs AoS, lane-local gather, preallocated quadrature, indexed Rayon block. 비교량은 same equations/achieved error; memory and allocations.",
       "gate": "양의 질량 및 admissible state, G04 order 차이 재현, held-out gap/flux/arrival 관측 개선이 timestep discrepancy보다 큼; 실패 시 제한된 P1 유지와 정직한 omission.",
       "failure": "MODEL_INSUFFICIENT vs NUMERICAL vs IMPLEMENTATION. 최대2 differentiated attempts; 실패하면 K02는 명시적 terminal dependency로 제한 후보 사용 여부 판정.",
-      "python_port": "periodic_gap.py, gap_transport.py, foundation_kinetics.py, active_meso.py; 원본 oracle 대조, 필요한 operator Rust 구현"
+      "python_port": "periodic_gap.py, gap_transport.py, foundation_kinetics.py, active_meso.py; 원본 oracle 대조, 필요한 operator Rust 구현",
+      "evidence": "artifacts/akm3_k01_order_conditional_20261129/C10_DISPOSITION.json"
     },
     {
       "id": "K02",

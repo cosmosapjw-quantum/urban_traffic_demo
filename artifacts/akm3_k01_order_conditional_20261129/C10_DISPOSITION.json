@@ -1,0 +1,23 @@
+{
+  "schema": "metroflow_akm3_k01_disposition_v0",
+  "status": "VERIFIED_SCOPED",
+  "model_identity": "akm3-k01-fixed-order-conditional-v0",
+  "selected_arm": "Context",
+  "selected_identity": "akm3-k01-fixed-order-conditional-v0:Context",
+  "attempt": 1,
+  "raw_sha256": "4a8d5cc51afb8876927d3cacad934e4f01effb785a1dbcb8e93a6e3344140cb3",
+  "summary_sha256": "f6eb8ab5ea0f16e4021d1bf4dd0b11b19d338c97c24f385e5ce63029cca9297b",
+  "benchmark_sha256": "8c87f73a6aafeac31a0a4f5bb518cfa6c8b4650b3cc6f085ecfc47f8c6ff8faa",
+  "independent_sha256": "77b042067783354cae42d72b915d03fcdea48a2ba1a2934b031de25b8b49656f",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "original_transport_ticks": 0,
+  "release_accepted": false,
+  "scope": "fixed-order conditional ring, exact only equitable, no network or P1 feedback",
+  "next": "K02",
+  "unresolved": [
+    "evolving higher hierarchy/source renewal",
+    "actual velocity and mobility coupling",
+    "continuous-state grouping and non-equitable error",
+    "shared network and 24h"
+  ]
+}

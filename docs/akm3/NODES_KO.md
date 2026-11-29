@@ -14,7 +14,7 @@
 
 ## K01 순서 의존 kinetic 생성법칙
 - 선행: K00; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/2
 - 연구 질문: 어떤 leader/gap 상태가 실제 first passage 및 비평형 응답을 결정하는가?
 - 이론 및 증명: f(x,v,v*,b,c,r), directed pair G(h,v,w,v*,...)의 양의 측도. ∂t f+v∂x f+∂v(af)=Q[G]+R; G의 BBGKY형 세쌍 의존성과 junction source를 분리. 폐쇄 후보는 order-resolved conditional quadrature 또는 양의 Markov pair transition. G04 same-local-joint witness 재현. 정확한 moments와 조건부 positivity/invariant cone, Fourier mode 및 vacuum 극한을 유도. 차원 m,s,veh; bounded acceleration. 임의의 gap source/entropy claim 금지.
 - 구현: 기존 pair_dynamics,active_kinetic,gap_clock,marked_transport를 실제 소비하는 공통 generator trait 및 positive SoA atoms. 새 module은 proposed crates/metroflow-headless/src/akm3/pair.rs.
