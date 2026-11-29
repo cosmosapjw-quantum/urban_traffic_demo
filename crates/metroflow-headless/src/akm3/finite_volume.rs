@@ -130,3 +130,156 @@ mod fv_tests {
         }
     }
 }
+
+/// Endpoint cumulative totals in exact rank quanta. Index is step end n.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Totals {
+    pub a: u64,
+    pub b: u64,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum HistoryMode {
+    Full,
+    Ring,
+}
+#[derive(Clone, Debug)]
+pub struct Delay {
+    pub f: usize,
+    pub b: usize,
+    pub k: u64,
+    pub c: u64,
+    hist: Vec<Totals>,
+    mode: HistoryMode,
+    n: usize,
+    pub now: Totals,
+}
+impl Delay {
+    pub fn new(
+        length: u64,
+        segments: usize,
+        step: u64,
+        horizon: usize,
+        mode: HistoryMode,
+    ) -> Result<Self> {
+        if ![1, 2, 4, 8].contains(&segments)
+            || ![1, 2, 4].contains(&step)
+            || length == 0
+            || length > 100000
+            || horizon > 1000000
+        {
+            return Err("unsupported delay geometry".into());
+        }
+        let num = length * BASE_TICKS;
+        let fd = 10 * step * segments as u64;
+        let bd = 5 * step * segments as u64;
+        if num % fd != 0 || num % bd != 0 || length * RANK_PER_M % segments as u64 != 0 {
+            return Err("nonaligned spatial/time delay".into());
+        }
+        let f = (num / fd) as usize;
+        let b = (num / bd) as usize;
+        let k = length * RANK_PER_M / segments as u64;
+        let c = 200 * step;
+        if f == 0 || b == 0 || k != c * (f + b) as u64 {
+            return Err("invalid triangle delay identity".into());
+        }
+        let slots = match mode {
+            HistoryMode::Full => horizon + 1,
+            HistoryMode::Ring => f.max(b) + 1,
+        };
+        Ok(Self {
+            f,
+            b,
+            k,
+            c,
+            hist: vec![Totals::default(); slots],
+            mode,
+            n: 0,
+            now: Totals::default(),
+        })
+    }
+    fn at(&self, t: usize, delay: usize) -> Result<Totals> {
+        if t <= delay {
+            return Ok(Totals::default());
+        }
+        let j = t - delay;
+        if j > self.n || self.n - j >= self.hist.len() {
+            return Err("history out of range".into());
+        }
+        Ok(self.hist[j % self.hist.len()])
+    }
+    pub fn budgets(&self) -> Result<(u64, u64)> {
+        let t = self.n + 1;
+        let d = self
+            .at(t, self.f)?
+            .a
+            .checked_sub(self.now.b)
+            .ok_or("negative eligibility")?;
+        let s = self
+            .k
+            .checked_add(self.at(t, self.b)?.b)
+            .and_then(|x| x.checked_sub(self.now.a))
+            .ok_or("negative vacancy")?;
+        Ok((self.c.min(d), self.c.min(s)))
+    }
+    pub fn commit(&mut self, enter: u64, leave: u64) -> Result<()> {
+        let (d, s) = self.budgets()?;
+        if enter > s || leave > d {
+            return Err("violated old-state budgets".into());
+        }
+        let a = self.now.a.checked_add(enter).ok_or("A overflow")?;
+        let b = self.now.b.checked_add(leave).ok_or("B overflow")?;
+        if b > a || a - b > self.k {
+            return Err("rank cone".into());
+        }
+        self.n += 1;
+        if self.mode == HistoryMode::Full && self.n >= self.hist.len() {
+            return Err("full history horizon".into());
+        }
+        let i = self.n % self.hist.len();
+        self.now = Totals { a, b };
+        self.hist[i] = self.now;
+        Ok(())
+    }
+    pub fn occupied(&self) -> u64 {
+        self.now.a - self.now.b
+    }
+    pub fn eligible(&self) -> Result<u64> {
+        self.at(self.n, self.f)?
+            .a
+            .checked_sub(self.now.b)
+            .ok_or("negative front".into())
+    }
+    pub fn vacancy(&self) -> Result<u64> {
+        self.k
+            .checked_add(self.at(self.n, self.b)?.b)
+            .and_then(|x| x.checked_sub(self.now.a))
+            .ok_or("negative matured vacancy".into())
+    }
+    pub fn slots(&self) -> usize {
+        self.hist.capacity()
+    }
+}
+#[cfg(test)]
+mod delay_tests {
+    use super::*;
+    #[test]
+    fn full_storage_does_not_destroy_ready_front() {
+        let mut d = Delay::new(10, 1, 4, 100, HistoryMode::Ring).unwrap();
+        for _ in 0..100 {
+            let (_, s) = d.budgets().unwrap();
+            d.commit(s, 0).unwrap();
+        }
+        assert_eq!(d.occupied(), d.k);
+        let (s, r) = d.budgets().unwrap();
+        assert_eq!(s, d.c);
+        assert_eq!(r, 0);
+        d.commit(0, s).unwrap();
+        assert_eq!(d.occupied(), d.k - s);
+    }
+    #[test]
+    fn reject_non_aligned_geometry() {
+        assert!(Delay::new(150, 8, 8, 100, HistoryMode::Ring).is_err());
+        assert!(Delay::new(101, 8, 4, 100, HistoryMode::Ring).is_err());
+        assert!(Delay::new(150, 8, 4, 100, HistoryMode::Ring).is_ok());
+    }
+}
