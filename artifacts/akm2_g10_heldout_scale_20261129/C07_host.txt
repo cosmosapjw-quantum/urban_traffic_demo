@@ -1,0 +1,9 @@
+2026-11-29T09:48:53+09:00
+Linux cosmosapjw 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+24
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        17Gi        10Gi        93Mi       3.4Gi        13Gi
+Swap:           71Gi        33Gi        38Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  915G  683G  186G  79% /
+cleanup_at_measurement_start VERIFIED
