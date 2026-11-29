@@ -865,7 +865,12 @@ impl State {
         Ok(())
     }
     fn validate(&self, input: &Input) -> Result<()> {
-        if self.input_sha != sha(input)?
+        self.validate_against(input, &sha(input)?)
+    }
+    // The caller may reuse the digest of the exact immutable input that was
+    // validated at session initialization. Never accept an external digest.
+    fn validate_against(&self, input: &Input, identity: &str) -> Result<()> {
+        if self.input_sha != identity
             || self.tick > input.horizon
             || self.tick % input.step != 0
             || self.ds.len() != input.edges.len()
@@ -1258,6 +1263,11 @@ pub struct Physical {
 }
 fn physical(input: &Input, s: &State) -> Result<Physical> {
     s.validate(input)?;
+    physical_verified(input, s, sha(s)?)
+}
+// Used only immediately after a successful validation/digest of this same
+// immutable state. Retains all ledger assembly and consistency checks.
+fn physical_verified(input: &Input, s: &State, digest: String) -> Result<Physical> {
     let (mut bus, mut car) = (ModeLedger::default(), ModeLedger::default());
     for (i, p) in input.people.iter().enumerate() {
         let x = &s.people[i];
@@ -1318,7 +1328,7 @@ fn physical(input: &Input, s: &State) -> Result<Physical> {
     Ok(Physical {
         tick: s.tick,
         input_sha: s.input_sha.clone(),
-        state_sha: sha(s)?,
+        state_sha: digest,
         runs: s.runs.clone(),
         people: s.people.clone(),
         cargo: s.cargo.clone(),

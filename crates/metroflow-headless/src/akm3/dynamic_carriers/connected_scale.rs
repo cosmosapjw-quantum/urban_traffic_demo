@@ -589,6 +589,15 @@ pub struct Snapshot {
 }
 fn snap(p: &Plan, s: &State, walks: &[WalkReceipt], final_inclusive: bool) -> Result<Snapshot> {
     s.validate(&p.road)?;
+    snap_verified(p, s, walks, final_inclusive, sha(s)?)
+}
+fn snap_verified(
+    p: &Plan,
+    s: &State,
+    walks: &[WalkReceipt],
+    final_inclusive: bool,
+    digest: String,
+) -> Result<Snapshot> {
     let t = s.tick;
     let complete = |a: u64| if final_inclusive { a <= t } else { a < t };
     let mut modes = BTreeMap::<Mode, ModeCount>::new();
@@ -739,7 +748,7 @@ fn snap(p: &Plan, s: &State, walks: &[WalkReceipt], final_inclusive: bool) -> Re
         cargo_loaded_g: cg[1],
         cargo_delivered_g: cg[2],
         bridges,
-        state_sha256: sha(s)?,
+        state_sha256: digest,
         road_totals: s.ds.iter().map(|d| [d.now.a, d.now.b]).collect(),
     })
 }

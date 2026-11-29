@@ -123,6 +123,30 @@ fn skip_target(
     }
     Some(next)
 }
+fn snapshot(
+    p: &Plan,
+    s: &State,
+    walks: &[WalkReceipt],
+    final_inclusive: bool,
+    identity: &str,
+    o: Options,
+    ec: &mut EconomyWork,
+) -> Result<Snapshot> {
+    if !o.reuse_hash {
+        return snap(p, s, walks, final_inclusive);
+    }
+    ec.reused_input_hashes += 1;
+    let digest = if o.parallel_snapshot {
+        ec.parallel_snapshot_tasks += 2;
+        let (valid, digest) = rayon::join(|| s.validate_against(&p.road, identity), || sha(s));
+        valid?;
+        digest?
+    } else {
+        s.validate_against(&p.road, identity)?;
+        sha(s)?
+    };
+    snap_verified(p, s, walks, final_inclusive, digest)
+}
 pub fn execute_economy(
     p: Plan,
     o: Options,
@@ -130,6 +154,13 @@ pub fn execute_economy(
     resume: Option<&Path>,
     sample: bool,
 ) -> Result<Economy> {
+    if !matches!(o.threads, 1 | 2 | 4 | 8)
+        || (!o.parallel_snapshot && o.threads != 1)
+        || (o.simd && !o.fused)
+        || (o.parallel_snapshot && !o.reuse_hash)
+    {
+        return Err("invalid K10 option contract".into());
+    }
     let begin = Instant::now();
     p.check()?;
     let input = &p.road;
@@ -139,6 +170,7 @@ pub fn execute_economy(
     } else {
         State::new(input)?
     };
+    let identity = state.input_sha.clone();
     let resumed_from = resume.map(|_| state.tick);
     let am = secs(4 * 3600);
     let pm = secs(10 * 3600);
@@ -160,7 +192,7 @@ pub fn execute_economy(
     while state.tick < input.horizon {
         if state.tick == am || state.tick == pm {
             let t = Instant::now();
-            snapshots.push(snap(&p, &state, &walks, false)?);
+            snapshots.push(snapshot(&p, &state, &walks, false, &identity, o, &mut ec)?);
             ec.snapshot_s += t.elapsed().as_secs_f64();
             if state.tick == am {
                 if let Some(path) = checkpoint {
@@ -195,10 +227,23 @@ pub fn execute_economy(
         (loop_start.elapsed().as_secs_f64() - ec.snapshot_s - ec.checkpoint_s).max(0.);
     let t = Instant::now();
     state.settle_indexed(input, scratch.manifest.as_mut().unwrap())?;
-    snapshots.push(snap(&p, &state, &walks, true)?);
+    snapshots.push(snapshot(&p, &state, &walks, true, &identity, o, &mut ec)?);
     ec.snapshot_s += t.elapsed().as_secs_f64();
     let t = Instant::now();
-    let output = physical(input, &state)?;
+    let output = if o.reuse_hash {
+        ec.reused_final_state_hash = true;
+        physical_verified(
+            input,
+            &state,
+            snapshots
+                .last()
+                .ok_or("missing final snapshot")?
+                .state_sha256
+                .clone(),
+        )?
+    } else {
+        physical(input, &state)?
+    };
     ec.physical_s = t.elapsed().as_secs_f64();
     if ec.executed_steps + ec.skipped_steps != work.steps {
         return Err("logical tick accounting".into());
@@ -263,9 +308,33 @@ mod exact {
             assert_eq!(a.physical, b.execution.physical);
             assert_eq!(
                 serde_json::to_value(a.snapshots).unwrap(),
-                serde_json::to_value(b.execution.snapshots).unwrap()
+                serde_json::to_value(&b.execution.snapshots).unwrap()
             );
             assert!(b.economy.skipped_steps > 0 && b.economy.jump_count > 0);
+            assert!(b.economy.reused_final_state_hash);
+            let v = if stress { "parallel" } else { "simd" };
+            let opts = Options::named(v, if stress { 2 } else { 1 }).unwrap();
+            let pool = rayon::ThreadPoolBuilder::new()
+                .num_threads(opts.threads)
+                .build()
+                .unwrap();
+            let c = pool
+                .install(|| {
+                    execute_economy(
+                        build_with_freight(cfg, &[("test".into(), 1000)]).unwrap(),
+                        opts,
+                        None,
+                        None,
+                        false,
+                    )
+                })
+                .unwrap();
+            assert_eq!(b.execution.physical, c.execution.physical);
+            assert_eq!(
+                serde_json::to_value(&b.execution.snapshots).unwrap(),
+                serde_json::to_value(&c.execution.snapshots).unwrap()
+            );
+
             assert_eq!(
                 b.economy.executed_steps + b.economy.skipped_steps,
                 a.work.steps
