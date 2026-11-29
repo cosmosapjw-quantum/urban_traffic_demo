@@ -50,7 +50,7 @@
 
 ## K04 공통 공간극한을 갖는 공급·저장 모형
 - 선행: K03; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/2
 - 연구 질문: 내부 cell을 추가해도 물리적 공급법칙이 일관되는가?
 - 이론 및 증명: Define physical density by footprint and conserved marked flux; discrete cell-average conservation m_i^{n+1}=m_i^n+F_{i-1/2}-F_{i+1/2}+S_i. Interface Riemann or cumulative rank supply derived from same stated constitutive law. CFL/local event causality and positivity; finite backward wave, receiving, node storage, no same-tick relay; physical lane boundaries fixed while refinement artificial cells must not add integer gates. Exact continuum claim only under proved assumptions; compare CTM/LTM reference not import theorem.
 - 구현: Use G05 credit, v1_road/v1_kcmb_node, K03 state; proposed finite_volume.rs. separate physical geometry vs discretization. derive and test common physical source and shared node flux allocation.

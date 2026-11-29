@@ -8,7 +8,7 @@ digraph AKM3 {
   K01 -> K02;
   K03 [label="K03 구간 경계의 실제 속도·가속도 연속성 [VERIFIED_SCOPED]"];
   K02 -> K03;
-  K04 [label="K04 공통 공간극한을 갖는 공급·저장 모형 [PLANNED]"];
+  K04 [label="K04 공통 공간극한을 갖는 공급·저장 모형 [VERIFIED_SCOPED]"];
   K03 -> K04;
   K05 [label="K05 공통 owner 상태 및 보존형 junction·checkpoint [PLANNED]"];
   K04 -> K05;

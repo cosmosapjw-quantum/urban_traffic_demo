@@ -104,8 +104,8 @@
         "K03"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "내부 cell을 추가해도 물리적 공급법칙이 일관되는가?",
       "theory": "Define physical density by footprint and conserved marked flux; discrete cell-average conservation m_i^{n+1}=m_i^n+F_{i-1/2}-F_{i+1/2}+S_i. Interface Riemann or cumulative rank supply derived from same stated constitutive law. CFL/local event causality and positivity; finite backward wave, receiving, node storage, no same-tick relay; physical lane boundaries fixed while refinement artificial cells must not add integer gates. Exact continuum claim only under proved assumptions; compare CTM/LTM reference not import theorem.",
@@ -114,7 +114,8 @@
       "optimization": "fixed geometry CSR, reusable node flux buffers, sparse active lists, contiguous owner spans; no per-split heap growth. Match physical error before speed comparison.",
       "gate": "capacity and positivity exact, common boundary flux and mass ledger; demonstrate refinement observable behavior relative to analytic/reference and document unresolved continuum hypotheses. No gate for every proof beyond scoped experiment.",
       "failure": "if refinement changes physical law mark model change, do not label converged; retain negative and stop candidate if cannot support K05.",
-      "python_port": "flow/engine.py,pure_traffic/ctm.py,active_suffix/*,v1/transport.py,v1/nodes.py"
+      "python_port": "flow/engine.py,pure_traffic/ctm.py,active_suffix/*,v1/transport.py,v1/nodes.py",
+      "evidence": "artifacts/akm3_k04_aligned_rank_supply_20261129/C10_DISPOSITION.json"
     },
     {
       "id": "K05",
