@@ -253,12 +253,18 @@ At most 20 attempts in current finite epoch. Terminated nodes stay terminal. Sco
         "G09"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
+      "status": "VERIFIED_SCOPED",
       "lane": "scaling",
-      "attempts_used": 0,
+      "attempts_used": 1,
       "max_attempts": 2,
       "deliverable": "독립 geometry/weekday/scale와 time/space/velocity refinement, measured RSS/wall; bounded city trial only if physical scope warrants",
-      "claim_gate": "명시한 common-domain scope, unchanged original caps for original city, no proxy acceptance"
+      "claim_gate": "명시한 common-domain scope, unchanged original caps for original city, no proxy acceptance",
+      "evidence": "artifacts/akm2_g10_heldout_scale_20261129/C10_DISPOSITION.json",
+      "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+      "scenario_identity": "akm2-g10-compact-district-v0",
+      "last_attempt_result": "HELDOUT_POSITIVE_LAGGED_GROWTH_FIXED_CORRIDOR_SATURATION_AND_INDEPENDENT_PRODUCT_SCALE_MEASURED",
+      "scope": "14 heldout cases,42 windows,28 growth updates; stress3072 incomplete781 pending42 resident; 2048 separate districts98304 residents actual compact workload, not connected city; no original V03 or release",
+      "next_action": "G11 final scientific synthesis with limitations and original negative evidence; no automatic further research or release."
     },
     {
       "id": "G11",
@@ -313,3 +319,6 @@ G08 VERIFIED_SCOPED, attempts1/2. [G08 report](G08_MARKED_CLOCK_SELECTION_202611
 
 ## 14. 2026-11-29 G09: 선택된 P1의 실제 service/owner/routing/LUTI 결합
 G09 VERIFIED_SCOPED, attempts1/2. [G09 report](G09_P1_ACTIVITY_INTEGRATION_20261129_KO.md). Selected identity akm2-p1-conditional-marked-clock-eta8-v0 unchanged, authored scenario akm2-g09-bidirectional-activity-90-v0. Existing P1 Clock/G05 Cell, whole-carrier integer-second slots, physical cars/buses with separate passengers, seat/parent constraints, actual completed-car passage Information/Routing and prior-prefix G07 access/Growth. Persistent away IDs block new trips, old unmet retained, no teleport. 12 cases x3 windows all road/credits drained; 24 actual lagged updates, all final90 residents+24 pending no development at fixed120s. Paired408/540 completed across3 windows,22 bus chains each, away2/4/6; OutOnly300/540, zero bus chains, away24/30/30. Fine Wide A .28628/.28656/.28688 vs .26045/.24108/.23100; service effects larger than radius/time discrepancies in this finite matrix, no empirical/continuum claim. 3402 carriers,13608 passages,475200 ticks,5702400 clock updates,60 matched epoch comparisons. Independent3240 person records,4248 assignments,162 slots,12960 clock samples,38880 information keys,10800 matched leg checks,1 coarse road replay384 exact passages. Native339 passed2 ignored/headless72/Python27; G08 full168-case byte replay. Original G06 source and unmet ledger unchanged; no original V03 ticks, no product acceptance. G10 READY, no automatic execution; full leader closure/continuity/spatial limit/real multimodal/cargo/held-out scaling unresolved.
+
+## 15. 2026-11-29 G10: held-out 및 scale ladder
+G10 VERIFIED_SCOPED, attempts1/2. [G10 report](G10_HELDOUT_SCALE_20261129_KO.md). Same selected P1 and new compact district, authored weekday/weekend, macro passage across explicit internal gates, time/space/velocity sensitivity. 14 cases x3 windows all drain,28 lagged growth updates, all P48->60->72 at unchanged120s; G09 negative retained. First weekday E fine84.012s, dt.5 delta-.194s, k4+11.422s, Bin2+4.686s; no common PDE limit. Fixed corridor P48/192/768/3072 cutoff80/240/748/752, final80/240/808/1464; last781 pending42 resident, no reset, no full city. Separate actual independent district scale1/16/128/512/2048, largest98304 residents and196608 requests/163840 completed, 88473600 clock updates,4.71s/16024KiB, compact hashed receipt per component; not connected100k city. Serial/parallel16 and prefixes exact; all native raw replay byte-identical. Independent46 windows,27310 passages,25200 clock samples,69300 info keys,2705 compact product rows,1 coarse fixed-dispatch replay216 passages. Native344 passed2 ignored/headless73/frontend29; old G09 entire12-case raw identity. Original V03 untouched, G06 unmet preserved. User cleanup:602 exact temp duplicates, inactive incremental cache,21 lossless archives11089 files;42625523712 estimated net bytes released, full local manifests, no unique deletion. G11 READY by dependencies; no automatic execution, no release.
