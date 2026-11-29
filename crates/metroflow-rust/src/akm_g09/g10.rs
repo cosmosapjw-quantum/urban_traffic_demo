@@ -850,3 +850,61 @@ pub fn scale(g06: &[u8], g08: &[u8], g09: &[u8], count: usize, threads: usize) -
         "districts":rows}),
     )
 }
+
+#[cfg(test)]
+mod matrix_tests {
+    use super::*;
+    #[test]
+    fn held_case_executes_actual_prior_epoch_updates() {
+        let c = case_for(Spec {
+            step_ticks: 8,
+            ..Spec::baseline(Profile::Weekend, 19)
+        })
+        .unwrap();
+        assert_eq!(c.status, "EXECUTED_FOR_RESEARCH");
+        assert_eq!(c.epochs.len(), 3);
+        assert_eq!(
+            c.final_growth.allocations.iter().sum::<u64>() + c.final_growth.pending_increment,
+            72
+        );
+        for e in &c.epochs {
+            assert!(e.window.data.fleet.drained && e.window.data.fleet.credit_drained);
+            assert_eq!(e.observed.stamp_s, (e.index as u64 * SLOW + H) as f64);
+            if let Some(n) = &e.after {
+                assert!(n.consumed_access_stamp_s < n.epoch_s);
+            }
+        }
+    }
+    #[test]
+    fn held_velocity_arms_are_explicit_and_keep_person_ledger() {
+        let w = window_for(
+            Spec {
+                step_ticks: 8,
+                velocity: Velocity::Bin4,
+                ..Spec::baseline(Profile::Weekday, 19)
+            },
+            48,
+            &BTreeSet::new(),
+        )
+        .unwrap();
+        assert!(w.data.fleet.drained);
+        for (id, v) in &w.original_preferred_speed {
+            let d = w.data.dispatches.iter().find(|d| d.carrier == *id).unwrap();
+            assert_eq!(d.speed, Velocity::Bin4.represent(*v));
+        }
+        assert!(w
+            .data
+            .dispatches
+            .iter()
+            .filter(|d| d.mode == Mode::Bus)
+            .all(|d| d.speed == 7));
+    }
+    #[test]
+    fn independent_district_digest_and_source_refusal() {
+        let a = district(0);
+        let b = district(0);
+        assert_eq!(a, b);
+        assert!(a.drained && a.full_receipt_sha256.is_some());
+        assert!(bind(b"{}", b"{}", b"{}").is_err());
+    }
+}
