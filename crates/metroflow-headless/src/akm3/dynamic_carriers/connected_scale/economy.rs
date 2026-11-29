@@ -149,6 +149,7 @@ pub fn execute_economy(
     let mut scratch = Scratch::new(input.edges.len());
     scratch.manifest = Some(manifest_index::ManifestIndex::new(input, &state)?);
     scratch.fused_budgets = o.fused;
+    scratch.simd_budgets = o.simd && budget_simd::available();
     let mut work = Work::default();
     let mut ec = EconomyWork::default();
     let mut snapshots = vec![];
@@ -203,7 +204,12 @@ pub fn execute_economy(
         return Err("logical tick accounting".into());
     }
     ec.budget_reads = ec.executed_steps * input.edges.len() as u64 * if o.fused { 1 } else { 2 };
-    ec.scalar_budget_lanes = ec.executed_steps * input.edges.len() as u64;
+    ec.simd_budget_lanes = if scratch.simd_budgets {
+        ec.executed_steps * (input.edges.len() / 4 * 4) as u64
+    } else {
+        0
+    };
+    ec.scalar_budget_lanes = ec.executed_steps * input.edges.len() as u64 - ec.simd_budget_lanes;
     latency(&mut ec, &mut samples);
     let index_work = scratch.manifest.unwrap().work;
     let wall = begin.elapsed().as_secs_f64();

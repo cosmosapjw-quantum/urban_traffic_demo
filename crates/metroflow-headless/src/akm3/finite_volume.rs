@@ -207,6 +207,18 @@ impl Delay {
         }
         Ok(self.hist[j % self.hist.len()])
     }
+    pub(crate) fn budget_operands(&self) -> Result<[u64; 5]> {
+        let t = self.n + 1;
+        Ok([
+            self.at(t, self.f)?.a,
+            self.now.b,
+            self.k
+                .checked_add(self.at(t, self.b)?.b)
+                .ok_or("budget storage overflow")?,
+            self.now.a,
+            self.c,
+        ])
+    }
     pub fn budgets(&self) -> Result<(u64, u64)> {
         let t = self.n + 1;
         let d = self

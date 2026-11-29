@@ -417,6 +417,7 @@ struct Scratch {
     arrivals: Vec<usize>,
     manifest: Option<manifest_index::ManifestIndex>,
     fused_budgets: bool,
+    simd_budgets: bool,
 }
 impl Scratch {
     fn new(n: usize) -> Self {
@@ -431,6 +432,7 @@ impl Scratch {
             arrivals: Vec::new(),
             manifest: None,
             fused_budgets: false,
+            simd_budgets: false,
         }
     }
 }
@@ -740,8 +742,13 @@ impl State {
         }
         let n = self.ds.len();
         s.arrivals.clear();
+        if s.simd_budgets {
+            budget_simd::fill(&self.ds, &mut s.budget, true)?;
+        }
         for i in 0..n {
-            s.budget[i] = self.ds[i].budgets()?;
+            if !s.simd_budgets {
+                s.budget[i] = self.ds[i].budgets()?;
+            }
             (s.send[i], s.recv[i]) = s.budget[i];
             s.enter[i] = 0;
             s.leave[i] = 0;
@@ -2080,3 +2087,5 @@ pub use routed::{execute_routed, LinkPassage, PassagePolicy, RouteChange, Routed
 mod manifest_index;
 
 pub mod connected_scale;
+
+mod budget_simd;
