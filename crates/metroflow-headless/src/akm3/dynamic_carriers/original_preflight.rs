@@ -3,6 +3,7 @@ use super::*;
 use crate::service_feasibility as source;
 use serde_json::{json, Value};
 pub const MODEL: &str = "akm3-k11-valley-weighted-rank-v0";
+pub const HELDOUT_MODEL: &str = "akm3-k13-source-weighted-rank-v0";
 const K06: &str = "a511ba481344f6dcaf27ff6f0517344a80ca4ddc386f942c29d44a76399c5fba";
 const K10: &str = "c0f28d1b1987edf199570e58bb5a4206984504e37beb9c8a864efea95bea29f0";
 const DAY: u64 = 86400 * HZ;
@@ -38,6 +39,8 @@ pub struct PreflightPlan {
     pub source_city: String,
     pub k06_sha: String,
     pub k10_sha: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub heldout_registry: Option<Value>,
 }
 fn array(v: &Value) -> Result<&Vec<Value>> {
     v.as_array().ok_or("source array".into())
@@ -67,7 +70,7 @@ struct Graph {
     turns: BTreeSet<(usize, usize)>,
 }
 impl Graph {
-    fn new(m: &Value, step: u64) -> Result<Self> {
+    fn new(m: &Value, step: u64, source_sha: &str) -> Result<Self> {
         let st = &m["static"];
         let ids = array(&st["link_ids"])?;
         let rows = array(&st["groups"])?;
@@ -130,7 +133,13 @@ impl Graph {
         for a in starts.iter_mut().chain(adjacency.iter_mut()) {
             a.sort_unstable_by(|&i, &j| edges[i].id.cmp(&edges[j].id));
         }
-        if edges.len() != 1586 || nodes.len() != 549 || turns.len() != 3314 {
+        let expected = match source_sha {
+            source::SOURCE_SHA => (1586, 549, 3314),
+            source::RIVER_SHA => (3158, 992, 7442),
+            source::COASTAL_SHA => (2696, 849, 6348),
+            _ => return Err("unregistered graph".into()),
+        };
+        if (edges.len(), nodes.len(), turns.len()) != expected {
             return Err("source graph census".into());
         }
         Ok(Self {
@@ -263,16 +272,59 @@ fn leg(rides: Vec<usize>, release: u64, access_in: u64, access_out: u64, dwell_b
     }
 }
 pub fn build(manifest: &[u8], k06: &[u8], k10: &[u8], step: u64) -> Result<PreflightPlan> {
+    build_inner(manifest, k06, k10, step, false)
+}
+/// Only two registered held-out sources; exact same rank and cohort laws.
+pub fn build_heldout(manifest: &[u8], k06: &[u8], k10: &[u8], step: u64) -> Result<PreflightPlan> {
+    build_inner(manifest, k06, k10, step, true)
+}
+fn build_inner(
+    manifest: &[u8],
+    k06: &[u8],
+    k10: &[u8],
+    step: u64,
+    heldout: bool,
+) -> Result<PreflightPlan> {
     if !matches!(step, 2 | 4) || hash_bytes(k06) != K06 || hash_bytes(k10) != K10 {
         return Err("preflight input identity".into());
     }
-    let s = source::read_source(manifest)?;
+    let source_sha = hash_bytes(manifest);
+    let s = if heldout {
+        if !matches!(source_sha.as_str(), source::RIVER_SHA | source::COASTAL_SHA) {
+            return Err("heldout source not registered".into());
+        }
+        source::read_registered_source(manifest)?
+    } else {
+        source::read_source(manifest)?
+    };
     let m: Value = serde_json::from_slice(manifest).map_err(|e| e.to_string())?;
     let k: Value = serde_json::from_slice(k06).map_err(|e| e.to_string())?;
-    let mut graph = Graph::new(&m, step)?;
+    let mut graph = Graph::new(&m, step, &source_sha)?;
+    let heldout_registry = if heldout {
+        Some(crate::akm3::timetable::transfer_robust_registry(&s, &m)?)
+    } else {
+        None
+    };
+    let registry_sha = if let Some(v) = &heldout_registry {
+        sha(v)?
+    } else {
+        K06.into()
+    };
+    let bus_q = sum(s.cohorts.iter().map(|x| x.mass_q))?
+        .checked_mul(2)
+        .ok_or("source bus total overflow")?;
+    if bus_q % 5 != 0 {
+        return Err("source mode lattice".into());
+    }
+    let car_q = bus_q.checked_mul(12).ok_or("source car total overflow")? / 5;
+    let noncar_q = bus_q.checked_mul(3).ok_or("source noncar total overflow")? / 5;
     let topology_sha = sha(&(&graph.nodes, &graph.edges, &graph.turns))?;
     let mut road = Input {
-        name: MODEL.into(),
+        name: if heldout {
+            HELDOUT_MODEL.into()
+        } else {
+            MODEL.into()
+        },
         absolute_start: 0,
         horizon: DAY,
         step,
@@ -283,8 +335,8 @@ pub fn build(manifest: &[u8], k06: &[u8], k10: &[u8], step: u64) -> Result<Prefl
         people: vec![],
         cargo: vec![],
         incidents: vec![],
-        original_source_sha256: Some(source::SOURCE_SHA.into()),
-        original_registry_sha256: Some(K06.into()),
+        original_source_sha256: Some(source_sha),
+        original_registry_sha256: Some(registry_sha),
         original_bus_unassessed_trip_q: 0,
         original_cargo_unassessed_g: 0,
         weighted: Some(WeightedLaw {
@@ -296,15 +348,15 @@ pub fn build(manifest: &[u8], k06: &[u8], k10: &[u8], step: u64) -> Result<Prefl
     let mut c = Census {
         source_population: 100000,
         source_calendar_legs: s.calendar_legs,
-        source_car_q: 72000 * Q,
-        source_bus_q: 30000 * Q,
-        source_noncar_q: 18000 * Q,
+        source_car_q: car_q,
+        source_bus_q: bus_q,
+        source_noncar_q: noncar_q,
         source_cargo_g: s.cargo_millikg,
         car_supported_q: 0,
         car_unassessed_q: 0,
         bus_supported_q: 0,
         bus_unassessed_q: 0,
-        noncar_unassessed_q: 18000 * Q,
+        noncar_unassessed_q: noncar_q,
         cargo_supported_g: 0,
         cargo_unassessed_g: 0,
         car_cohorts: 0,
@@ -413,7 +465,9 @@ pub fn build(manifest: &[u8], k06: &[u8], k10: &[u8], step: u64) -> Result<Prefl
     if arm["arm"] != "RobustRed" {
         return Err("K06 registry arm".into());
     }
-    let registry = &arm["receipt"]["registry"];
+    let registry = heldout_registry
+        .as_ref()
+        .unwrap_or(&arm["receipt"]["registry"]);
     let mut bus_ids = BTreeSet::new();
     let mut fleet = BTreeMap::new();
     for g in array(&registry["groups"])? {
@@ -541,6 +595,7 @@ pub fn build(manifest: &[u8], k06: &[u8], k10: &[u8], step: u64) -> Result<Prefl
         source_city: s.city_identity,
         k06_sha: K06.into(),
         k10_sha: K10.into(),
+        heldout_registry,
     })
 }
 pub fn plan_receipt(p: &PreflightPlan) -> Result<Value> {
@@ -559,9 +614,14 @@ pub fn plan_receipt(p: &PreflightPlan) -> Result<Value> {
     if car_rank != 4 * p.census.car_supported_q {
         return Err("weighted car rank census".into());
     }
-    Ok(
-        json!({"schema":"metroflow_akm3_k11_plan_v0","model_identity":MODEL,"input_sha":sha(x)?,"topology_sha":p.topology_sha,"source_city":p.source_city,"source_schedule":p.source_schedule,"source_sha":x.original_source_sha256,"step":x.step,"horizon":x.horizon,"rank_per_m":Q,"nodes":x.stops.len(),"links":x.edges.len(),"links_on_routes":used.len(),"carrier_groups":x.vehicle_ids.len(),"runs":x.trips.len(),"person_cohorts":x.people.len(),"cargo_rows":x.cargo.len(),"car_rank":car_rank,"census":p.census,"scope":"source-derived weighted cohorts, alternative bus service, original modes unassessed separately; not V03"}),
-    )
+    let mut receipt = json!({"schema":"metroflow_akm3_k11_plan_v0","model_identity":x.name,"input_sha":sha(x)?,"topology_sha":p.topology_sha,"source_city":p.source_city,"source_schedule":p.source_schedule,"source_sha":x.original_source_sha256,"step":x.step,"horizon":x.horizon,"rank_per_m":Q,"nodes":x.stops.len(),"links":x.edges.len(),"links_on_routes":used.len(),"carrier_groups":x.vehicle_ids.len(),"runs":x.trips.len(),"person_cohorts":x.people.len(),"cargo_rows":x.cargo.len(),"car_rank":car_rank,"census":p.census,"scope":"source-derived weighted cohorts, alternative bus service, original modes unassessed separately; not V03"});
+    if let Some(v) = &p.heldout_registry {
+        receipt["schema"] = json!("metroflow_akm3_k13_plan_v0");
+        receipt["law_identity"] = json!(MODEL);
+        receipt["heldout_registry"] = v.clone();
+        receipt["registry_sha256"] = json!(x.original_registry_sha256);
+    }
+    Ok(receipt)
 }
 #[cfg(test)]
 mod tests {
@@ -1014,7 +1074,7 @@ pub fn execute_prefix_with_cut(
         return Err("prefix logical step census".into());
     }
     Ok(
-        json!({"schema":"metroflow_akm3_k11_preflight_v0","model_identity":MODEL,"status":"WEIGHTED_PREFIX_EXECUTED_SCOPED","plan":plan,
+        json!({"schema":"metroflow_akm3_k11_preflight_v0","model_identity":x.name,"status":"WEIGHTED_PREFIX_EXECUTED_SCOPED","plan":plan,
  "start_s":start as f64/HZ as f64,"time_s":end_s,"optimized":optimized,"init_s":init_s,"state_init_or_load_s":load_s,"phases":rows,"logical_steps":work.steps,"executed_steps":executed,"skipped_steps":skipped,
  "road_work":work,"index_work":sc.manifest.unwrap().work,"wall_s":begin.elapsed().as_secs_f64(),"peak_rss_bytes":proc_bytes("VmHWM:"),"peak_as_bytes":proc_bytes("VmPeak:"),"address_space_limit_bytes":cap,
  "original_v03":"BLOCKED_UNCHANGED","release_accepted":false,"original_transport_ticks":0,"python_runtime_dependency":"none","scope":"distinct source-derived weighted research closure; original noncar/intrazonal/unserved bus remain unassessed"}),
@@ -1029,7 +1089,7 @@ pub fn recover(p: PreflightPlan, cp: &Path) -> Result<Value> {
     let (h, n) = state_digest(&state)?;
     let snap = snapshot(&p, &state, identity, h, n)?;
     Ok(
-        json!({"schema":"metroflow_akm3_k11_recovery_v0","model_identity":MODEL,"status":"RECOVERED_WEIGHTED_ONLY","plan":plan,"snapshot":snap,"wall_s":begin.elapsed().as_secs_f64(),"address_space_limit_bytes":cap,"peak_rss_bytes":proc_bytes("VmHWM:"),"peak_as_bytes":proc_bytes("VmPeak:"),"release_accepted":false,"original_transport_ticks":0}),
+        json!({"schema":"metroflow_akm3_k11_recovery_v0","model_identity":p.road.name,"status":"RECOVERED_WEIGHTED_ONLY","plan":plan,"snapshot":snap,"wall_s":begin.elapsed().as_secs_f64(),"address_space_limit_bytes":cap,"peak_rss_bytes":proc_bytes("VmHWM:"),"peak_as_bytes":proc_bytes("VmPeak:"),"release_accepted":false,"original_transport_ticks":0}),
     )
 }
 fn retain_cut(checkpoint: &Path, cut: &Path) -> Result<()> {
@@ -1107,9 +1167,37 @@ pub fn recover_terminal(p: PreflightPlan, cp: &Path) -> Result<Value> {
     let (h, n) = state_digest(&s)?;
     let snap = snapshot(&p, &s, identity, h, n)?;
     Ok(
-        json!({"schema":"metroflow_akm3_k12_terminal_recovery_v0","status":"RECOVERED_FULL_DAY_RESEARCH_ONLY","model_identity":MODEL,
+        json!({"schema":"metroflow_akm3_k12_terminal_recovery_v0","status":"RECOVERED_FULL_DAY_RESEARCH_ONLY","model_identity":p.road.name,
       "snapshot":snap,"terminal_ledger":l,"plan":plan,"time_s":86400,"wall_s":begin.elapsed().as_secs_f64(),
       "address_space_limit_bytes":cap,"peak_rss_bytes":proc_bytes("VmHWM:"),"peak_as_bytes":proc_bytes("VmPeak:"),
       "original_v03":"BLOCKED_UNCHANGED","original_transport_ticks":0,"release_accepted":false,"python_runtime_dependency":"none"}),
     )
+}
+
+#[cfg(test)]
+mod heldout_registry_tests {
+    use super::*;
+    #[test]
+    fn frozen_generator_reproduces_valley_and_weekend_rejects_late_window() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../artifacts");
+        let m = root.join("akm3_k11_original_preflight_20261130/manifests");
+        let raw = fs::read(m.join("valley_weekday_s7.dt10.json")).unwrap();
+        let s = source::read_registered_source(&raw).unwrap();
+        let v: Value = serde_json::from_slice(&raw).unwrap();
+        let generated = crate::akm3::timetable::transfer_robust_registry(&s, &v).unwrap();
+        let k: Value = serde_json::from_slice(
+            &fs::read(root.join("akm3_k06_timetable_20261129/C07_matrix.json")).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(
+            generated["groups"],
+            k["arms"][1]["receipt"]["registry"]["groups"]
+        );
+        let raw = fs::read(m.join("coastal_weekend_s41.dt10.json")).unwrap();
+        let s = source::read_registered_source(&raw).unwrap();
+        let v: Value = serde_json::from_slice(&raw).unwrap();
+        let g = crate::akm3::timetable::transfer_robust_registry(&s, &v).unwrap();
+        assert_eq!(g["selected_before_split"], 0);
+        assert_eq!(g["groups"].as_array().unwrap().len(), 0);
+    }
 }

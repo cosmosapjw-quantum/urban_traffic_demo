@@ -1029,3 +1029,65 @@ mod full_tests {
         );
     }
 }
+
+/// Reapply the exact G06 ranking and K06 RobustRed timetable construction
+/// to a pinned source. No retuning or replacements for split-path failures.
+/// The predicted delay fields are metadata only; actual K07 arrivals control boarding.
+pub fn transfer_robust_registry(source: &Source, manifest: &Value) -> Result<Value> {
+    let mut arcs = BTreeMap::new();
+    for a in array(&manifest["static"]["route_arcs"])? {
+        arcs.insert(
+            str_at(&a[0])?.to_owned(),
+            (str_at(&a[1])?.to_owned(), str_at(&a[2])?.to_owned()),
+        );
+    }
+    let alt = g06::alternative_certificate(source)?;
+    let mut reasons = BTreeMap::<String, u64>::new();
+    for a in &alt.considered_groups {
+        *reasons.entry(a.decision.clone()).or_default() += 1;
+    }
+    let mut groups = Vec::new();
+    let mut rejected = Vec::new();
+    let d = delay(true)?;
+    for (i, a) in alt.selected_groups.iter().enumerate() {
+        let g = match split_paths(source, a, &arcs) {
+            Ok(g) => g,
+            Err(e) => {
+                rejected.push(json!({"od":a.od,"reason":e}));
+                continue;
+            }
+        };
+        let prefix = format!("k06-g{:02}", i + 1);
+        let endpoints = [
+            (g.od.0.clone(), g.hub.clone()),
+            (g.hub.clone(), g.od.1.clone()),
+            (g.od.1.clone(), g.hub.clone()),
+            (g.hub.clone(), g.od.0.clone()),
+        ];
+        let dep = [43200, 45060, 75600, 77460];
+        let mut connections = Vec::new();
+        for j in 0..4 {
+            let vehicle = format!("{prefix}-{}", if j == 0 || j == 3 { "A" } else { "B" });
+            connections.push(conn(
+                source,
+                format!("{prefix}-{j}"),
+                vehicle,
+                endpoints[j].clone(),
+                dep[j],
+                1800,
+                d.max_ticks,
+                40 * Q,
+                0,
+                g.paths[j].clone(),
+            )?);
+        }
+        groups.push(GroupRegistry {
+            od: g.od,
+            hub: g.hub,
+            connections,
+        });
+    }
+    Ok(
+        json!({"schema":"metroflow_akm3_k13_robust_transfer_v0","law":"G06 rank then K06 RobustRed split; no replacements","groups":groups,"positive_interzonal_groups":alt.positive_interzonal_groups,"considered_decisions":reasons,"selected_before_split":alt.selected_groups.len(),"split_rejected":rejected,"delay":d}),
+    )
+}
