@@ -284,8 +284,8 @@
         "K12"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "Valley 결과가 독립 원본 도시에서도 성립하는가?",
       "theory": "Same model/version and units, topology/demand held-out; no retuning. Source registry and feasibility may differ; compare conditional and all-demand metrics with censoring.",
@@ -294,7 +294,8 @@
       "optimization": "only preselected measured backend, record per-case wall/RSS, load imbalance and actual phases; no reuse of outcome across different seed.",
       "gate": "both actual full-day receipts or typed terminal failures; no claim universal scaling.",
       "failure": "no cap change or city substitution; failure is bounded evidence.",
-      "python_port": "no Python scientific fallback"
+      "python_port": "no Python scientific fallback",
+      "evidence": "artifacts/akm3_k13_heldout_cities_20261130/C10_DISPOSITION.json"
     },
     {
       "id": "K14",

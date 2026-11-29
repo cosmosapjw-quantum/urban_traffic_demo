@@ -26,7 +26,7 @@ digraph AKM3 {
   K10 -> K11;
   K12 [label="K12 최초 실제 연결 100k · 86400초 run [VERIFIED_SCOPED]"];
   K11 -> K12;
-  K13 [label="K13 독립 원본 도시·weekday/weekend 24h 확장 [PLANNED]"];
+  K13 [label="K13 독립 원본 도시·weekday/weekend 24h 확장 [VERIFIED_SCOPED]"];
   K12 -> K13;
   K14 [label="K14 원본 V03 3×3 재현·refinement 및 제품 검토 [PLANNED]"];
   K13 -> K14;

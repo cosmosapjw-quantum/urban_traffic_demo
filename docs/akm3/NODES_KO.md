@@ -158,7 +158,7 @@
 
 ## K13 독립 원본 도시·weekday/weekend 24h 확장
 - 선행: K12; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/2
 - 연구 질문: Valley 결과가 독립 원본 도시에서도 성립하는가?
 - 이론 및 증명: Same model/version and units, topology/demand held-out; no retuning. Source registry and feasibility may differ; compare conditional and all-demand metrics with censoring.
 - 구현: Reuse K12 native campaign, river/coastal original fixed matrix; retain scope for separately authored service change.
