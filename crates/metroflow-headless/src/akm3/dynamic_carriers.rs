@@ -1,5 +1,5 @@
 //! K07 mesoscopic footprint flow and indivisible carrier manifests.
-use crate::akm3::finite_volume::{Delay, HistoryMode, BASE_TICKS, RANK_PER_M};
+use crate::akm3::finite_volume::{Delay, HistoryMode, RankLaw, BASE_TICKS, RANK_PER_M};
 use crate::akm3::owner_checkpoint::{append, take, Representation, Span};
 use crate::marked_transport::Result;
 use serde::{Deserialize, Serialize};
@@ -106,6 +106,13 @@ pub struct Incident {
     pub from: u64,
     pub until: u64,
 }
+/// Separate source-derived weighted lattice; absent for all historical K07–K10 inputs.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct WeightedLaw {
+    pub rank_per_m: u64,
+    pub link_laws: Vec<RankLaw>,
+    pub run_ranks: Vec<u64>,
+}
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub struct Input {
     pub name: String,
@@ -123,6 +130,8 @@ pub struct Input {
     pub original_registry_sha256: Option<String>,
     pub original_bus_unassessed_trip_q: u64,
     pub original_cargo_unassessed_g: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub weighted: Option<WeightedLaw>,
 }
 fn sha<T: Serialize>(x: &T) -> Result<String> {
     Ok(format!(
@@ -136,11 +145,34 @@ fn sum(xs: impl IntoIterator<Item = u64>) -> Result<u64> {
     })
 }
 impl Input {
+    fn rank(&self, i: usize) -> u64 {
+        self.weighted
+            .as_ref()
+            .map_or_else(|| self.trips[i].class.rank(), |w| w.run_ranks[i])
+    }
+    fn make_delay(&self, i: usize) -> Result<Delay> {
+        if let Some(w) = &self.weighted {
+            Delay::from_rank_law(w.link_laws[i])
+        } else {
+            Delay::new(
+                self.edges[i].length_m,
+                1,
+                self.step,
+                (self.horizon / self.step) as usize,
+                HistoryMode::Ring,
+            )
+        }
+    }
     fn check(&self) -> Result<()> {
         if !matches!(self.step, 1 | 2 | 4)
             || self.horizon == 0
             || self.horizon % self.step != 0
-            || self.horizon / self.step > 1_000_000
+            || self.horizon / self.step
+                > if self.weighted.is_some() {
+                    1_500_000
+                } else {
+                    1_000_000
+                }
             || self.stops.is_empty()
             || self.edges.is_empty()
             || self.trips.is_empty()
@@ -160,17 +192,27 @@ impl Input {
         {
             return Err("duplicate or empty identity".into());
         }
-        for e in &self.edges {
+        if let Some(w) = &self.weighted {
+            if w.rank_per_m != Q
+                || w.link_laws.len() != self.edges.len()
+                || w.run_ranks.len() != self.trips.len()
+                || w.run_ranks.contains(&0)
+            {
+                return Err("weighted lattice shape".into());
+            }
+            let total = sum(w.run_ranks.iter().copied())?;
+            for law in &w.link_laws {
+                law.check()?;
+                total
+                    .checked_add(law.k)
+                    .ok_or("weighted cumulative overflow bound")?;
+            }
+        }
+        for (i, e) in self.edges.iter().enumerate() {
             if e.from >= self.stops.len() || e.to >= self.stops.len() || e.from == e.to {
                 return Err("edge endpoint".into());
             }
-            Delay::new(
-                e.length_m,
-                1,
-                self.step,
-                (self.horizon / self.step) as usize,
-                HistoryMode::Ring,
-            )?;
+            self.make_delay(i)?;
         }
         let mut fleet = BTreeMap::<usize, Class>::new();
         for r in &self.trips {
@@ -440,19 +482,7 @@ impl State {
     fn new(input: &Input) -> Result<Self> {
         input.check()?;
         let n = input.edges.len();
-        let ds = input
-            .edges
-            .iter()
-            .map(|e| {
-                Delay::new(
-                    e.length_m,
-                    1,
-                    input.step,
-                    (input.horizon / input.step) as usize,
-                    HistoryMode::Ring,
-                )
-            })
-            .collect::<Result<_>>()?;
+        let ds = (0..n).map(|i| input.make_delay(i)).collect::<Result<_>>()?;
         let mut vs = vec![
             Vehicle {
                 at: None,
@@ -639,7 +669,7 @@ impl State {
             Span {
                 owner: r,
                 lo: 0,
-                hi: trip.class.rank(),
+                hi: input.rank(r),
             },
             Representation::Compact,
         )?;
@@ -655,7 +685,7 @@ impl State {
         let trip = &input.trips[r];
         let st = &mut self.runs[r];
         if st.status != RunStatus::Active
-            || !terminal(st.delivered, trip.class.rank())?
+            || !terminal(st.delivered, input.rank(r))?
             || self.vehicles[trip.vehicle].active != Some(r)
         {
             return Err("premature or duplicate carrier arrival".into());
@@ -805,7 +835,7 @@ impl State {
                         return Err("nonprefix terminal rank".into());
                     }
                     st.delivered = p.hi;
-                    if terminal(st.delivered, input.trips[p.owner].class.rank())? {
+                    if terminal(st.delivered, input.rank(p.owner))? {
                         s.arrivals.push(p.owner);
                     }
                 }
@@ -894,19 +924,27 @@ impl State {
             .zip(&self.pending)
             .enumerate()
         {
-            d.validate_ring(
-                input.edges[i].length_m,
-                1,
-                input.step,
-                (input.horizon / input.step) as usize,
-                (self.tick / input.step) as usize,
-            )?;
+            if let Some(w) = &input.weighted {
+                d.validate_rank_law(
+                    w.link_laws[i],
+                    (input.horizon / input.step) as usize,
+                    (self.tick / input.step) as usize,
+                )?;
+            } else {
+                d.validate_ring(
+                    input.edges[i].length_m,
+                    1,
+                    input.step,
+                    (input.horizon / input.step) as usize,
+                    (self.tick / input.step) as usize,
+                )?;
+            }
             for (queue, pending) in [(q, false), (p, true)] {
                 let mut prior: Option<Span> = None;
                 for (ordinal, &x) in queue.iter().enumerate() {
                     let r = input.trips.get(x.owner).ok_or("unknown rank owner")?;
                     if x.lo >= x.hi
-                        || x.hi > r.class.rank()
+                        || x.hi > input.rank(x.owner)
                         || self.runs[x.owner].status != RunStatus::Active
                         || if pending {
                             r.path[0] != i
@@ -942,7 +980,7 @@ impl State {
         let mut active = vec![None; self.vehicles.len()];
         for (i, r) in self.runs.iter().enumerate() {
             let p = &input.trips[i];
-            let rank = p.class.rank();
+            let rank = input.rank(i);
             if r.delivered > rank {
                 return Err("delivered rank".into());
             }
@@ -1587,6 +1625,7 @@ pub fn small(name: &str, step: u64) -> Result<Input> {
         original_registry_sha256: None,
         original_bus_unassessed_trip_q: 0,
         original_cargo_unassessed_g: 0,
+        weighted: None,
     };
     x.check()?;
     Ok(x)
@@ -1783,6 +1822,7 @@ pub fn valley(manifest: &[u8], k06: &[u8]) -> Result<Input> {
         original_registry_sha256: Some(string(&r["registry_sha256"])?.into()),
         original_bus_unassessed_trip_q: 0,
         original_cargo_unassessed_g: 0,
+        weighted: None,
     };
     let mut selected = BTreeSet::new();
     for (g, a) in array(&registry["groups"])?
@@ -2099,3 +2139,47 @@ mod manifest_index;
 pub mod connected_scale;
 
 mod budget_simd;
+
+#[cfg(test)]
+mod weighted_integration {
+    use super::*;
+    #[test]
+    fn weighted_carriers_preserve_owner_and_old_state_flux() {
+        let mut x = small("robust_red", 4).unwrap();
+        let a = execute(&x, CalendarMode::Indexed, None, None).unwrap();
+        let factor = 17;
+        let link_laws = x
+            .edges
+            .iter()
+            .map(|e| {
+                let d = Delay::new(
+                    e.length_m,
+                    1,
+                    x.step,
+                    (x.horizon / x.step) as usize,
+                    HistoryMode::Ring,
+                )
+                .unwrap();
+                RankLaw {
+                    f: d.f,
+                    b: d.b,
+                    c: d.c * factor,
+                    k: d.k * factor,
+                }
+            })
+            .collect();
+        let run_ranks = x.trips.iter().map(|r| r.class.rank() * factor).collect();
+        x.weighted = Some(WeightedLaw {
+            rank_per_m: Q,
+            link_laws,
+            run_ranks,
+        });
+        let b = execute(&x, CalendarMode::Indexed, None, None).unwrap();
+        assert_eq!(a.physical.events, b.physical.events);
+        assert_eq!(a.physical.people, b.physical.people);
+        assert_eq!(a.physical.cargo, b.physical.cargo);
+        for (a, b) in a.physical.road_totals.iter().zip(&b.physical.road_totals) {
+            assert_eq!([a[0] * factor, a[1] * factor], *b);
+        }
+    }
+}

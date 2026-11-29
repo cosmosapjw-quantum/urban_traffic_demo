@@ -244,6 +244,7 @@ fn build_with_freight(config: Config, freight: &[(String, u64)]) -> Result<Plan>
         original_registry_sha256: None,
         original_bus_unassessed_trip_q: 30000 * Q,
         original_cargo_unassessed_g: 1_000_000,
+        weighted: None,
     };
     let mut residents = Vec::with_capacity(n);
     let mut bus_groups = BTreeMap::<(usize, usize, Purpose), Vec<usize>>::new();

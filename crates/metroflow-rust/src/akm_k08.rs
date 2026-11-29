@@ -446,6 +446,7 @@ fn make_input(residents: &[Resident], cfg: Config) -> Result<(Input, BTreeSet<(u
             original_registry_sha256: None,
             original_bus_unassessed_trip_q: 0,
             original_cargo_unassessed_g: 0,
+            weighted: None,
         },
         turns,
     ))

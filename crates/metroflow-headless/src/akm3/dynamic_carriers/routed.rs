@@ -202,6 +202,9 @@ pub fn execute_routed(
 ) -> Result<RoutedRun> {
     let begin = Instant::now();
     input.check()?;
+    if input.weighted.is_some() {
+        return Err("weighted policy rerouting not registered".into());
+    }
     for (i, r) in input.trips.iter().enumerate() {
         if !legal(input, i, &r.path, turns) {
             return Err("illegal initial route".into());
