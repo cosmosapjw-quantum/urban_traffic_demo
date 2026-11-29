@@ -35,6 +35,9 @@ def presentation(receipt: NativeReceipt) -> dict[str, Any]:
     keys = ("schema", "status", "scope", "model_identity", "scenario_identity",
             "original_v03", "release_accepted", "physical_horizon_s", "time_s",
             "nodes", "terminal", "ready", "next", "selected", "runs",
-            "owner_requests", "owner_arrivals", "aggregates")
+            "owner_requests", "owner_arrivals", "aggregates",
+            "ring_runs", "network_runs", "ring_gate", "ring_aggregates",
+            "all_fine_network_drained", "network_discriminator",
+            "candidate_selected", "network_comparisons")
     return {"sha256": receipt.sha256, **{key: receipt.payload[key] for key in keys
                                       if key in receipt.payload}}

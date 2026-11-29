@@ -43,3 +43,18 @@ class FrontendTests(unittest.TestCase):
         self.assertEqual(view["aggregates"], receipt.payload["aggregates"])
         self.assertFalse(view["release_accepted"])
         self.assertEqual(view["original_v03"], "BLOCKED_UNCHANGED")
+
+    def test_k02_preserves_negative_selection_and_censored_comparison(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "artifacts/akm3_k02_coupled_clock_20261129/C07_summary.json"
+        raw = path.read_bytes()
+        receipt = read_receipt(path, hashlib.sha256(raw).hexdigest())
+        view = presentation(receipt)
+        self.assertEqual(view["status"], "BOUNDED_P1_FALLBACK")
+        self.assertEqual(view["selected"], "akm2-p1-conditional-marked-clock-eta8-v0")
+        self.assertTrue(view["ring_gate"])
+        self.assertFalse(view["all_fine_network_drained"])
+        self.assertFalse(view["candidate_selected"])
+        self.assertIsNone(view["network_comparisons"][1]["conditional_vs_original_marked_w1_s"])
+        self.assertEqual(view["network_runs"], 36)
+        self.assertFalse(view["release_accepted"])

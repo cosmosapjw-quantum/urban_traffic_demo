@@ -1,0 +1,288 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "scalar_checks": 1310115,
+  "ring_samples": 2079,
+  "cone_states": 973728,
+  "ring_mark_checks": 1512,
+  "ring_replays": 63,
+  "independent_rk4": 7,
+  "global_samples": 1260,
+  "network_ledgers": 36,
+  "events": 7881,
+  "cell_samples": 1692,
+  "cell_ticks": 305760,
+  "cell_replays": 42,
+  "network_event_replays": 18,
+  "w1_checks": 15,
+  "max_same_law_absolute_difference": 1.4551915228366852e-11,
+  "max_clock_delta_units": 0,
+  "rk4": [
+    {
+      "scenario": "alternating",
+      "max_gap_m": 0.00020624204825203662,
+      "max_speed_mps": 0.00019850730218928803,
+      "max_distance_m": 0.00016892902374632257,
+      "max_p": 1.157655642625155e-05,
+      "max_arrival_s": 8.600140001036038e-06
+    },
+    {
+      "scenario": "clustered",
+      "max_gap_m": 0.00014138735519431123,
+      "max_speed_mps": 0.00018578036736771608,
+      "max_distance_m": 0.0001718544106932285,
+      "max_p": 1.1111296627119849e-05,
+      "max_arrival_s": 4.4022755396611046e-05
+    },
+    {
+      "scenario": "pulse",
+      "max_gap_m": 0.0008550313575401702,
+      "max_speed_mps": 0.0006144981080828948,
+      "max_distance_m": 0.00047324460242093025,
+      "max_p": 1.0918381955105083e-05,
+      "max_arrival_s": 5.22002560785495e-05
+    },
+    {
+      "scenario": "mixed_periodic",
+      "max_gap_m": 0.00035974388980264393,
+      "max_speed_mps": 0.0006962004154500434,
+      "max_distance_m": 0.0003030756454043271,
+      "max_p": 1.7010330052413813e-05,
+      "max_arrival_s": 5.968954793544867e-05
+    },
+    {
+      "scenario": "pair_a",
+      "max_gap_m": 0.0001413873551872058,
+      "max_speed_mps": 0.00018578036736816017,
+      "max_distance_m": 0.0001718544106932285,
+      "max_p": 1.1111296627119849e-05,
+      "max_arrival_s": 4.4022755396611046e-05
+    },
+    {
+      "scenario": "pair_b",
+      "max_gap_m": 0.00021900424088805437,
+      "max_speed_mps": 0.00019974718592763452,
+      "max_distance_m": 0.00018403108762399256,
+      "max_p": 1.1263563305830004e-05,
+      "max_arrival_s": 4.283862676146555e-05
+    },
+    {
+      "scenario": "mixed_holdout",
+      "max_gap_m": 0.0008278373388463933,
+      "max_speed_mps": 0.001172633064614459,
+      "max_distance_m": 0.00068857627700325,
+      "max_p": 1.5976515615689912e-05,
+      "max_arrival_s": 0.00019744405578769886
+    }
+  ],
+  "deadlocks": [
+    {
+      "name": "pulse",
+      "law": "Conditional",
+      "step": 1,
+      "first_absorbing_ticks": [
+        null
+      ],
+      "completed": 160,
+      "released": 160
+    },
+    {
+      "name": "pulse",
+      "law": "Conditional",
+      "step": 2,
+      "first_absorbing_ticks": [
+        null
+      ],
+      "completed": 160,
+      "released": 160
+    },
+    {
+      "name": "pulse",
+      "law": "Conditional",
+      "step": 4,
+      "first_absorbing_ticks": [
+        null
+      ],
+      "completed": 160,
+      "released": 160
+    },
+    {
+      "name": "pulse",
+      "law": "Annealed",
+      "step": 1,
+      "first_absorbing_ticks": [
+        null
+      ],
+      "completed": 160,
+      "released": 160
+    },
+    {
+      "name": "pulse",
+      "law": "Annealed",
+      "step": 2,
+      "first_absorbing_ticks": [
+        null
+      ],
+      "completed": 160,
+      "released": 160
+    },
+    {
+      "name": "pulse",
+      "law": "Annealed",
+      "step": 4,
+      "first_absorbing_ticks": [
+        null
+      ],
+      "completed": 160,
+      "released": 160
+    },
+    {
+      "name": "merge_incident",
+      "law": "Conditional",
+      "step": 1,
+      "first_absorbing_ticks": [
+        687,
+        1149,
+        null
+      ],
+      "completed": 168,
+      "released": 96000
+    },
+    {
+      "name": "merge_incident",
+      "law": "Conditional",
+      "step": 2,
+      "first_absorbing_ticks": [
+        900,
+        1162,
+        null
+      ],
+      "completed": 400,
+      "released": 96000
+    },
+    {
+      "name": "merge_incident",
+      "law": "Conditional",
+      "step": 4,
+      "first_absorbing_ticks": [
+        764,
+        1128,
+        null
+      ],
+      "completed": 336,
+      "released": 96000
+    },
+    {
+      "name": "merge_incident",
+      "law": "Annealed",
+      "step": 1,
+      "first_absorbing_ticks": [
+        785,
+        1226,
+        null
+      ],
+      "completed": 680,
+      "released": 96000
+    },
+    {
+      "name": "merge_incident",
+      "law": "Annealed",
+      "step": 2,
+      "first_absorbing_ticks": [
+        2404,
+        1726,
+        null
+      ],
+      "completed": 880,
+      "released": 96000
+    },
+    {
+      "name": "merge_incident",
+      "law": "Annealed",
+      "step": 4,
+      "first_absorbing_ticks": [
+        940,
+        1144,
+        null
+      ],
+      "completed": 840,
+      "released": 96000
+    },
+    {
+      "name": "merge_clear",
+      "law": "Conditional",
+      "step": 1,
+      "first_absorbing_ticks": [
+        687,
+        1149,
+        null
+      ],
+      "completed": 168,
+      "released": 96000
+    },
+    {
+      "name": "merge_clear",
+      "law": "Conditional",
+      "step": 2,
+      "first_absorbing_ticks": [
+        900,
+        1162,
+        null
+      ],
+      "completed": 400,
+      "released": 96000
+    },
+    {
+      "name": "merge_clear",
+      "law": "Conditional",
+      "step": 4,
+      "first_absorbing_ticks": [
+        764,
+        1128,
+        null
+      ],
+      "completed": 336,
+      "released": 96000
+    },
+    {
+      "name": "merge_clear",
+      "law": "Annealed",
+      "step": 1,
+      "first_absorbing_ticks": [
+        785,
+        1226,
+        null
+      ],
+      "completed": 680,
+      "released": 96000
+    },
+    {
+      "name": "merge_clear",
+      "law": "Annealed",
+      "step": 2,
+      "first_absorbing_ticks": [
+        2404,
+        1726,
+        null
+      ],
+      "completed": 880,
+      "released": 96000
+    },
+    {
+      "name": "merge_clear",
+      "law": "Annealed",
+      "step": 4,
+      "first_absorbing_ticks": [
+        940,
+        1144,
+        null
+      ],
+      "completed": 840,
+      "released": 96000
+    }
+  ],
+  "benchmark_medians": {
+    "Scan": 0.035401563,
+    "Indexed": 0.01419098
+  },
+  "scope": "all63 ring SSPRK replays, seven independent RK4; all36 integer ledgers; 18 conditional/annealed network event-journal replays incl independent continuous field, threshold readiness, FIFO and exact credits; old P1 raw replay separate; not independent greedy network re-simulation"
+}

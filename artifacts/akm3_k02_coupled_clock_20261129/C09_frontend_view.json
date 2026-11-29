@@ -1,0 +1,74 @@
+{
+  "sha256": "6b521c43ab39915ece3b75553bacb55c48092ef33136459f3e5d02cf6e4108bb",
+  "schema": "metroflow_akm3_k02_summary_v0",
+  "status": "BOUNDED_P1_FALLBACK",
+  "scope": "actual coupled ring and existing G05 supply kernel; authored mass-interval renewal, not physical owner adjacency or velocity continuity",
+  "model_identity": "akm3-k02-active-gap-group-clock-v0",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "release_accepted": false,
+  "selected": "akm2-p1-conditional-marked-clock-eta8-v0",
+  "ring_runs": 63,
+  "network_runs": 36,
+  "ring_gate": true,
+  "ring_aggregates": [
+    {
+      "arm": "OrderedAdjacent",
+      "errors": [
+        3.227014724102889e-06,
+        5.9776528712317594e-06,
+        3.8860054456691813e-07,
+        2.8408367257088765e-06
+      ]
+    },
+    {
+      "arm": "Annealed",
+      "errors": [
+        0.011318481544235103,
+        0.001139577747007975,
+        0.0014214324241133827,
+        0.025064087899369397
+      ]
+    },
+    {
+      "arm": "Context",
+      "errors": [
+        0.0037383612794298134,
+        0.00034138268429700273,
+        0.0005785544714825673,
+        0.005769153052891048
+      ]
+    }
+  ],
+  "all_fine_network_drained": false,
+  "network_discriminator": false,
+  "candidate_selected": false,
+  "network_comparisons": [
+    {
+      "conditional_adjacent_marked_w1_s": 0.0625,
+      "conditional_vs_annealed_marked_w1_s": 0.0,
+      "conditional_vs_original_arrival_w1_s": 0.046875,
+      "conditional_vs_original_marked_w1_s": 0.046875,
+      "conditional_vs_post_marked_w1_s": 0.046875,
+      "name": "pulse",
+      "original_vs_post_marked_w1_s": 0.0
+    },
+    {
+      "conditional_adjacent_marked_w1_s": null,
+      "conditional_vs_annealed_marked_w1_s": null,
+      "conditional_vs_original_arrival_w1_s": null,
+      "conditional_vs_original_marked_w1_s": null,
+      "conditional_vs_post_marked_w1_s": null,
+      "name": "merge_incident",
+      "original_vs_post_marked_w1_s": 0.31327278645833334
+    },
+    {
+      "conditional_adjacent_marked_w1_s": null,
+      "conditional_vs_annealed_marked_w1_s": null,
+      "conditional_vs_original_arrival_w1_s": null,
+      "conditional_vs_original_marked_w1_s": null,
+      "conditional_vs_post_marked_w1_s": null,
+      "name": "merge_clear",
+      "original_vs_post_marked_w1_s": 0.22291145833333334
+    }
+  ]
+}
