@@ -1,0 +1,73 @@
+{
+  "g06_archived_byte_identical": true,
+  "g06_rebuilt_discrete_exact": true,
+  "float_delta": [
+    {
+      "path": "/alternative/selected_groups/6/home/nominal_cost_s",
+      "historical": 464.965778504191,
+      "rebuilt": 464.96577850419106,
+      "absolute_delta": 5.684341886080802e-14
+    },
+    {
+      "path": "/alternative/selected_groups/7/outward/nominal_cost_s",
+      "historical": 464.965778504191,
+      "rebuilt": 464.96577850419106,
+      "absolute_delta": 5.684341886080802e-14
+    },
+    {
+      "path": "/original_all_mode_bound/freight_vehicle_ceiling",
+      "historical": 0.9988249999999995,
+      "rebuilt": 0.9988249999999996,
+      "absolute_delta": 1.1102230246251565e-16
+    },
+    {
+      "path": "/original_route_checks/12/nominal_cost_s",
+      "historical": 358.7750385192258,
+      "rebuilt": 358.77503851922575,
+      "absolute_delta": 5.684341886080802e-14
+    },
+    {
+      "path": "/original_route_checks/13/nominal_cost_s",
+      "historical": 358.7750385192258,
+      "rebuilt": 358.77503851922575,
+      "absolute_delta": 5.684341886080802e-14
+    },
+    {
+      "path": "/original_route_checks/14/nominal_cost_s",
+      "historical": 358.7750385192258,
+      "rebuilt": 358.77503851922575,
+      "absolute_delta": 5.684341886080802e-14
+    },
+    {
+      "path": "/original_route_checks/15/nominal_cost_s",
+      "historical": 358.7750385192258,
+      "rebuilt": 358.77503851922575,
+      "absolute_delta": 5.684341886080802e-14
+    },
+    {
+      "path": "/original_route_checks/16/nominal_cost_s",
+      "historical": 358.7750385192258,
+      "rebuilt": 358.77503851922575,
+      "absolute_delta": 5.684341886080802e-14
+    },
+    {
+      "path": "/original_route_checks/17/nominal_cost_s",
+      "historical": 358.7750385192258,
+      "rebuilt": 358.77503851922575,
+      "absolute_delta": 5.684341886080802e-14
+    }
+  ],
+  "k05_physical_exact": {
+    "false": {
+      "max_ticks": 270,
+      "complete": 46,
+      "trace_sha256": "528ae2df055ff1e2aa99956081f4dc40ba2069ed277ffb9b22e37be2081ac7d4"
+    },
+    "true": {
+      "max_ticks": 846,
+      "complete": 46,
+      "trace_sha256": "74ced524d13c59258f0710c5fa35c1ed1ef368900757e1a9ab6edee8dda2ef7a"
+    }
+  },
+  "source_parser_note": "G06 predates explicit serde_json float_roundtrip introduced in K04; rebuilt difference confined to 9 nominal/float ceiling fields; no physical/assignment changes. Historical binary reproduces byte identity."
+}

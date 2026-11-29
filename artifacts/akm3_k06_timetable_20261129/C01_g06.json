@@ -1,0 +1,3568 @@
+{
+  "alternative": {
+    "added_runs": 24,
+    "added_seat_capacity_q": 15360000000000,
+    "conditional_bus_completed_trip_q": 3174051840000,
+    "considered_groups": [
+      {
+        "decision": "ADMITTED",
+        "demand_q": 224571600000,
+        "od": [
+          "130",
+          "235"
+        ],
+        "reward_upper_q": 449143200000
+      },
+      {
+        "decision": "ADMITTED",
+        "demand_q": 148919400000,
+        "od": [
+          "104",
+          "235"
+        ],
+        "reward_upper_q": 297838800000
+      },
+      {
+        "decision": "ADMITTED",
+        "demand_q": 145008000000,
+        "od": [
+          "85",
+          "235"
+        ],
+        "reward_upper_q": 290016000000
+      },
+      {
+        "decision": "ADMITTED",
+        "demand_q": 140675040000,
+        "od": [
+          "130",
+          "65"
+        ],
+        "reward_upper_q": 281350080000
+      },
+      {
+        "decision": "ADMITTED",
+        "demand_q": 136899000000,
+        "od": [
+          "94",
+          "235"
+        ],
+        "reward_upper_q": 273798000000
+      },
+      {
+        "decision": "ADMITTED",
+        "demand_q": 121825800000,
+        "od": [
+          "230",
+          "235"
+        ],
+        "reward_upper_q": 243651600000
+      },
+      {
+        "decision": "ADMITTED",
+        "demand_q": 114827160000,
+        "od": [
+          "104",
+          "130"
+        ],
+        "reward_upper_q": 229654320000
+      },
+      {
+        "decision": "ADMITTED",
+        "demand_q": 114686880000,
+        "od": [
+          "130",
+          "104"
+        ],
+        "reward_upper_q": 229373760000
+      },
+      {
+        "decision": "ADMITTED",
+        "demand_q": 111811200000,
+        "od": [
+          "85",
+          "130"
+        ],
+        "reward_upper_q": 223622400000
+      },
+      {
+        "decision": "ADMITTED",
+        "demand_q": 111720840000,
+        "od": [
+          "130",
+          "85"
+        ],
+        "reward_upper_q": 223441680000
+      },
+      {
+        "decision": "ADMITTED",
+        "demand_q": 109233000000,
+        "od": [
+          "9",
+          "235"
+        ],
+        "reward_upper_q": 218466000000
+      },
+      {
+        "decision": "ADMITTED",
+        "demand_q": 106848000000,
+        "od": [
+          "7",
+          "235"
+        ],
+        "reward_upper_q": 213696000000
+      }
+    ],
+    "declared_original_runs": 24,
+    "full_activity_chain_mass_q": 1587025920000,
+    "original_run_ids_unused_in_witness": [
+      "fixed-ring:2:0",
+      "fixed-ring:2:1",
+      "fixed-ring:2:2",
+      "fixed-ring:2:3",
+      "fixed-ring:2:4",
+      "fixed-ring:2:5",
+      "fixed-ring:3:0",
+      "fixed-ring:3:1",
+      "fixed-ring:3:2",
+      "fixed-ring:3:3",
+      "fixed-ring:3:4",
+      "fixed-ring:3:5",
+      "fixed-ring:1:0",
+      "fixed-ring:1:1",
+      "fixed-ring:1:2",
+      "fixed-ring:1:3",
+      "fixed-ring:1:4",
+      "fixed-ring:1:5",
+      "fixed-ring:0:0",
+      "fixed-ring:0:1",
+      "fixed-ring:0:2",
+      "fixed-ring:0:3",
+      "fixed-ring:0:4",
+      "fixed-ring:0:5"
+    ],
+    "positive_interzonal_groups": 50794,
+    "same_bus_demand_q": 480000000000000,
+    "scenario_identity": "akm2-g06-paired-service-24-v0",
+    "scope": "authored dedicated noninteracting carriers with fixed scheduled ride times; same original demand, original runs unused in this witness, no road simulation or release credit",
+    "selected_groups": [
+      {
+        "allocations": [
+          {
+            "cohort_id": 65775,
+            "mass_q": 149714400000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32850,
+            "outward_leg": "c65775:out",
+            "purpose": "\"work\"",
+            "return_complete_s": 79650,
+            "return_leg": "c65775:home",
+            "return_ready_s": 68650
+          },
+          {
+            "cohort_id": 66477,
+            "mass_q": 18714300000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32850,
+            "outward_leg": "c66477:out",
+            "purpose": "\"school\"",
+            "return_complete_s": 79650,
+            "return_leg": "c66477:home",
+            "return_ready_s": 57850
+          },
+          {
+            "cohort_id": 67179,
+            "mass_q": 56142900000,
+            "out_complete_s": 47050,
+            "out_ready_s": 40050,
+            "outward_leg": "c67179:out",
+            "purpose": "\"service\"",
+            "return_complete_s": 79650,
+            "return_leg": "c67179:home",
+            "return_ready_s": 50900
+          }
+        ],
+        "demand_q": 224571600000,
+        "home": {
+          "capacity_q": 640000000000,
+          "departure_s": 75600,
+          "id": "g06-paired-01:home",
+          "nominal_cost_s": 418.3498667749812,
+          "od": [
+            "235",
+            "130"
+          ],
+          "path": [
+            "s:g6:24>g6:25|1",
+            "s:g6:23>g6:24|1",
+            "s:g6:23>g7:23|0",
+            "s:g7:23>g8:23|0",
+            "s:g8:23>g9:23|0",
+            "s:g10:23>g9:23|1",
+            "s:g10:22>g10:23|1",
+            "b:g10:20>g10:22|1",
+            "s:g10:19>g10:20|1",
+            "s:g10:18>g10:19|1",
+            "s:g10:18>g11:18|0",
+            "s:g11:18>g12:18|0",
+            "s:g12:18>g13:18|0",
+            "s:g13:18>g14:18|0",
+            "s:g14:18>g15:18|0",
+            "s:g15:18>g16:18|0",
+            "s:g16:18>g17:18|0",
+            "s:g17:18>g18:18|0",
+            "s:g18:18>g19:18|0",
+            "s:g19:18>g20:18|0",
+            "s:g20:18>g21:18|0",
+            "s:g21:18>g22:18|0",
+            "s:g22:18>g23:18|0",
+            "s:g23:17>g23:18|1",
+            "s:g23:17>g24:17|0",
+            "s:g24:17>g25:17|0",
+            "s:g25:16>g25:17|1",
+            "s:g25:16>g26:16|0",
+            "s:g26:16>g27:16|0"
+          ],
+          "scheduled_ride_s": 3600
+        },
+        "matched_pair_q": 224571600000,
+        "od": [
+          "130",
+          "235"
+        ],
+        "outward": {
+          "capacity_q": 640000000000,
+          "departure_s": 43200,
+          "id": "g06-paired-01:out",
+          "nominal_cost_s": 418.34986677498114,
+          "od": [
+            "130",
+            "235"
+          ],
+          "path": [
+            "s:g26:16>g27:16|1",
+            "s:g25:16>g26:16|1",
+            "s:g25:16>g25:17|0",
+            "s:g24:17>g25:17|1",
+            "s:g23:17>g24:17|1",
+            "s:g23:17>g23:18|0",
+            "s:g22:18>g23:18|1",
+            "s:g21:18>g22:18|1",
+            "s:g20:18>g21:18|1",
+            "s:g19:18>g20:18|1",
+            "s:g18:18>g19:18|1",
+            "s:g17:18>g18:18|1",
+            "s:g16:18>g17:18|1",
+            "s:g15:18>g16:18|1",
+            "s:g14:18>g15:18|1",
+            "s:g13:18>g14:18|1",
+            "s:g12:18>g13:18|1",
+            "s:g11:18>g12:18|1",
+            "s:g10:18>g11:18|1",
+            "s:g10:18>g10:19|0",
+            "s:g10:19>g10:20|0",
+            "b:g10:20>g10:22|0",
+            "s:g10:22>g10:23|0",
+            "s:g10:23>g9:23|0",
+            "s:g8:23>g9:23|1",
+            "s:g7:23>g8:23|1",
+            "s:g6:23>g7:23|1",
+            "s:g6:23>g6:24|0",
+            "s:g6:24>g6:25|0"
+          ],
+          "scheduled_ride_s": 3600
+        }
+      },
+      {
+        "allocations": [
+          {
+            "cohort_id": 10967,
+            "mass_q": 99279600000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32668,
+            "outward_leg": "c10967:out",
+            "purpose": "\"work\"",
+            "return_complete_s": 79468,
+            "return_leg": "c10967:home",
+            "return_ready_s": 68650
+          },
+          {
+            "cohort_id": 11669,
+            "mass_q": 12409950000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32668,
+            "outward_leg": "c11669:out",
+            "purpose": "\"school\"",
+            "return_complete_s": 79468,
+            "return_leg": "c11669:home",
+            "return_ready_s": 57850
+          },
+          {
+            "cohort_id": 12371,
+            "mass_q": 37229850000,
+            "out_complete_s": 47050,
+            "out_ready_s": 39868,
+            "outward_leg": "c12371:out",
+            "purpose": "\"service\"",
+            "return_complete_s": 79468,
+            "return_leg": "c12371:home",
+            "return_ready_s": 50900
+          }
+        ],
+        "demand_q": 148919400000,
+        "home": {
+          "capacity_q": 640000000000,
+          "departure_s": 75600,
+          "id": "g06-paired-02:home",
+          "nominal_cost_s": 304.66027058008274,
+          "od": [
+            "235",
+            "104"
+          ],
+          "path": [
+            "s:g6:24>g6:25|1",
+            "s:g6:23>g6:24|1",
+            "s:g6:23>g7:23|0",
+            "s:g7:23>g7:24|0",
+            "s:g7:24>g8:24|0",
+            "s:g8:24>g9:24|0",
+            "s:g10:24>g9:24|1",
+            "s:g10:24>g11:24|0",
+            "s:g11:24>g12:24|0",
+            "s:g12:24>g13:24|0",
+            "s:g13:24>g14:24|0",
+            "s:g14:24>g15:24|0",
+            "s:g15:24>g16:24|0",
+            "s:g16:24>g17:24|0",
+            "s:g17:24>g18:24|0",
+            "s:g18:24>g19:24|0",
+            "s:g19:24>g20:24|0",
+            "s:g20:24>g21:24|0",
+            "s:g21:24>g22:24|0",
+            "s:g22:24>g23:24|0"
+          ],
+          "scheduled_ride_s": 3600
+        },
+        "matched_pair_q": 148919400000,
+        "od": [
+          "104",
+          "235"
+        ],
+        "outward": {
+          "capacity_q": 640000000000,
+          "departure_s": 43200,
+          "id": "g06-paired-02:out",
+          "nominal_cost_s": 264.12286469186387,
+          "od": [
+            "104",
+            "235"
+          ],
+          "path": [
+            "s:g22:24>g23:24|1",
+            "s:g21:24>g22:24|1",
+            "s:g20:24>g21:24|1",
+            "s:g19:24>g20:24|1",
+            "s:g18:24>g19:24|1",
+            "s:g17:24>g18:24|1",
+            "s:g16:24>g17:24|1",
+            "s:g15:24>g16:24|1",
+            "s:g14:24>g15:24|1",
+            "s:g13:24>g14:24|1",
+            "s:g12:24>g13:24|1",
+            "s:g11:24>g12:24|1",
+            "s:g10:24>g11:24|1",
+            "s:g10:23>g10:24|1",
+            "s:g10:23>g9:23|0",
+            "s:g8:23>g9:23|1",
+            "s:g7:23>g8:23|1",
+            "s:g6:23>g7:23|1",
+            "s:g6:23>g6:24|0",
+            "s:g6:24>g6:25|0"
+          ],
+          "scheduled_ride_s": 3600
+        }
+      },
+      {
+        "allocations": [
+          {
+            "cohort_id": 432567,
+            "mass_q": 96672000000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32710,
+            "outward_leg": "c432567:out",
+            "purpose": "\"work\"",
+            "return_complete_s": 79510,
+            "return_leg": "c432567:home",
+            "return_ready_s": 68650
+          },
+          {
+            "cohort_id": 433269,
+            "mass_q": 12084000000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32710,
+            "outward_leg": "c433269:out",
+            "purpose": "\"school\"",
+            "return_complete_s": 79510,
+            "return_leg": "c433269:home",
+            "return_ready_s": 57850
+          },
+          {
+            "cohort_id": 433971,
+            "mass_q": 36252000000,
+            "out_complete_s": 47050,
+            "out_ready_s": 39910,
+            "outward_leg": "c433971:out",
+            "purpose": "\"service\"",
+            "return_complete_s": 79510,
+            "return_leg": "c433971:home",
+            "return_ready_s": 50900
+          }
+        ],
+        "demand_q": 145008000000,
+        "home": {
+          "capacity_q": 640000000000,
+          "departure_s": 75600,
+          "id": "g06-paired-03:home",
+          "nominal_cost_s": 289.4517459000922,
+          "od": [
+            "235",
+            "85"
+          ],
+          "path": [
+            "s:g6:25>g6:26|0",
+            "s:g6:26>g7:26|0",
+            "s:g7:26>g8:26|0",
+            "s:g8:26>g9:26|0",
+            "s:g10:26>g9:26|1",
+            "s:g10:26>g10:27|0",
+            "s:g10:27>g10:28|0",
+            "s:g10:28>g11:28|0",
+            "s:g11:28>g12:28|0",
+            "s:g12:28>g13:28|0",
+            "s:g13:28>g14:28|0",
+            "s:g14:28>g15:28|0",
+            "s:g15:28>g16:28|0",
+            "s:g16:28>g17:28|0",
+            "s:g17:28>g18:28|0",
+            "s:g18:28>g19:28|0",
+            "s:g19:27>g19:28|1",
+            "s:g19:27>g20:27|0"
+          ],
+          "scheduled_ride_s": 3600
+        },
+        "matched_pair_q": 145008000000,
+        "od": [
+          "85",
+          "235"
+        ],
+        "outward": {
+          "capacity_q": 640000000000,
+          "departure_s": 43200,
+          "id": "g06-paired-03:out",
+          "nominal_cost_s": 289.45174590009213,
+          "od": [
+            "85",
+            "235"
+          ],
+          "path": [
+            "s:g19:27>g20:27|1",
+            "s:g19:27>g19:28|0",
+            "s:g18:28>g19:28|1",
+            "s:g17:28>g18:28|1",
+            "s:g16:28>g17:28|1",
+            "s:g15:28>g16:28|1",
+            "s:g14:28>g15:28|1",
+            "s:g13:28>g14:28|1",
+            "s:g12:28>g13:28|1",
+            "s:g11:28>g12:28|1",
+            "s:g10:28>g11:28|1",
+            "s:g10:27>g10:28|1",
+            "s:g10:26>g10:27|1",
+            "s:g10:26>g9:26|0",
+            "s:g8:26>g9:26|1",
+            "s:g7:26>g8:26|1",
+            "s:g6:26>g7:26|1",
+            "s:g6:25>g6:26|1"
+          ],
+          "scheduled_ride_s": 3600
+        }
+      },
+      {
+        "allocations": [
+          {
+            "cohort_id": 65940,
+            "mass_q": 93783360000,
+            "out_complete_s": 47069,
+            "out_ready_s": 32850,
+            "outward_leg": "c65940:out",
+            "purpose": "\"work\"",
+            "return_complete_s": 79650,
+            "return_leg": "c65940:home",
+            "return_ready_s": 68669
+          },
+          {
+            "cohort_id": 66642,
+            "mass_q": 11722920000,
+            "out_complete_s": 47069,
+            "out_ready_s": 32850,
+            "outward_leg": "c66642:out",
+            "purpose": "\"school\"",
+            "return_complete_s": 79650,
+            "return_leg": "c66642:home",
+            "return_ready_s": 57869
+          },
+          {
+            "cohort_id": 67344,
+            "mass_q": 35168760000,
+            "out_complete_s": 47069,
+            "out_ready_s": 40050,
+            "outward_leg": "c67344:out",
+            "purpose": "\"service\"",
+            "return_complete_s": 79650,
+            "return_leg": "c67344:home",
+            "return_ready_s": 50938
+          }
+        ],
+        "demand_q": 140675040000,
+        "home": {
+          "capacity_q": 640000000000,
+          "departure_s": 75600,
+          "id": "g06-paired-04:home",
+          "nominal_cost_s": 265.07668251605867,
+          "od": [
+            "65",
+            "130"
+          ],
+          "path": [
+            "s:g18:15>g19:15|0",
+            "s:g19:14>g19:15|1",
+            "s:g19:14>g20:14|0",
+            "s:g20:14>g20:15|0",
+            "s:g20:15>g21:15|0",
+            "s:g21:15>g22:15|0",
+            "s:g22:15>g23:15|0",
+            "s:g23:15>g24:15|0",
+            "s:g24:15>g25:15|0",
+            "s:g25:15>g25:16|0",
+            "s:g25:16>g26:16|0",
+            "s:g26:16>g27:16|0"
+          ],
+          "scheduled_ride_s": 3600
+        },
+        "matched_pair_q": 140675040000,
+        "od": [
+          "130",
+          "65"
+        ],
+        "outward": {
+          "capacity_q": 640000000000,
+          "departure_s": 43200,
+          "id": "g06-paired-04:out",
+          "nominal_cost_s": 265.07668251605867,
+          "od": [
+            "130",
+            "65"
+          ],
+          "path": [
+            "s:g26:16>g27:16|1",
+            "s:g25:16>g26:16|1",
+            "s:g25:15>g25:16|1",
+            "s:g24:15>g25:15|1",
+            "s:g23:15>g24:15|1",
+            "s:g22:15>g23:15|1",
+            "s:g21:15>g22:15|1",
+            "s:g20:15>g21:15|1",
+            "s:g20:14>g20:15|1",
+            "s:g19:14>g20:14|1",
+            "s:g19:14>g19:15|0",
+            "s:g18:15>g19:15|1"
+          ],
+          "scheduled_ride_s": 3600
+        }
+      },
+      {
+        "allocations": [
+          {
+            "cohort_id": 449431,
+            "mass_q": 91266000000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32734,
+            "outward_leg": "c449431:out",
+            "purpose": "\"work\"",
+            "return_complete_s": 79534,
+            "return_leg": "c449431:home",
+            "return_ready_s": 68650
+          },
+          {
+            "cohort_id": 450133,
+            "mass_q": 11408250000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32734,
+            "outward_leg": "c450133:out",
+            "purpose": "\"school\"",
+            "return_complete_s": 79534,
+            "return_leg": "c450133:home",
+            "return_ready_s": 57850
+          },
+          {
+            "cohort_id": 450835,
+            "mass_q": 34224750000,
+            "out_complete_s": 47050,
+            "out_ready_s": 39934,
+            "outward_leg": "c450835:out",
+            "purpose": "\"service\"",
+            "return_complete_s": 79534,
+            "return_leg": "c450835:home",
+            "return_ready_s": 50900
+          }
+        ],
+        "demand_q": 136899000000,
+        "home": {
+          "capacity_q": 640000000000,
+          "departure_s": 75600,
+          "id": "g06-paired-05:home",
+          "nominal_cost_s": 269.1362759076833,
+          "od": [
+            "235",
+            "94"
+          ],
+          "path": [
+            "s:g6:25>g6:26|0",
+            "s:g6:26>g7:26|0",
+            "s:g7:26>g8:26|0",
+            "s:g8:26>g9:26|0",
+            "s:g10:26>g9:26|1",
+            "s:g10:26>g10:27|0",
+            "s:g10:27>g10:28|0",
+            "s:g10:28>g11:28|0",
+            "s:g11:28>g12:28|0",
+            "s:g12:28>g13:28|0",
+            "s:g13:28>g14:28|0",
+            "s:g14:28>g15:28|0",
+            "s:g15:28>g16:28|0",
+            "s:g16:28>g17:28|0",
+            "s:g17:28>g18:28|0",
+            "s:g18:28>g19:28|0",
+            "s:g19:28>g20:28|0",
+            "s:g20:28>g21:28|0"
+          ],
+          "scheduled_ride_s": 3600
+        },
+        "matched_pair_q": 136899000000,
+        "od": [
+          "94",
+          "235"
+        ],
+        "outward": {
+          "capacity_q": 640000000000,
+          "departure_s": 43200,
+          "id": "g06-paired-05:out",
+          "nominal_cost_s": 269.1362759076832,
+          "od": [
+            "94",
+            "235"
+          ],
+          "path": [
+            "s:g20:28>g21:28|1",
+            "s:g19:28>g20:28|1",
+            "s:g18:28>g19:28|1",
+            "s:g17:28>g18:28|1",
+            "s:g16:28>g17:28|1",
+            "s:g15:28>g16:28|1",
+            "s:g14:28>g15:28|1",
+            "s:g13:28>g14:28|1",
+            "s:g12:28>g13:28|1",
+            "s:g11:28>g12:28|1",
+            "s:g10:28>g11:28|1",
+            "s:g10:27>g10:28|1",
+            "s:g10:26>g10:27|1",
+            "s:g10:26>g9:26|0",
+            "s:g8:26>g9:26|1",
+            "s:g7:26>g8:26|1",
+            "s:g6:26>g7:26|1",
+            "s:g6:25>g6:26|1"
+          ],
+          "scheduled_ride_s": 3600
+        }
+      },
+      {
+        "allocations": [
+          {
+            "cohort_id": 274467,
+            "mass_q": 81217200000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32859,
+            "outward_leg": "c274467:out",
+            "purpose": "\"work\"",
+            "return_complete_s": 79659,
+            "return_leg": "c274467:home",
+            "return_ready_s": 68650
+          },
+          {
+            "cohort_id": 275169,
+            "mass_q": 10152150000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32859,
+            "outward_leg": "c275169:out",
+            "purpose": "\"school\"",
+            "return_complete_s": 79659,
+            "return_leg": "c275169:home",
+            "return_ready_s": 57850
+          },
+          {
+            "cohort_id": 275871,
+            "mass_q": 30456450000,
+            "out_complete_s": 47050,
+            "out_ready_s": 40059,
+            "outward_leg": "c275871:out",
+            "purpose": "\"service\"",
+            "return_complete_s": 79659,
+            "return_leg": "c275871:home",
+            "return_ready_s": 50900
+          }
+        ],
+        "demand_q": 121825800000,
+        "home": {
+          "capacity_q": 640000000000,
+          "departure_s": 75600,
+          "id": "g06-paired-06:home",
+          "nominal_cost_s": 211.3138501176466,
+          "od": [
+            "235",
+            "230"
+          ],
+          "path": [
+            "s:g6:24>g6:25|1",
+            "s:g6:23>g6:24|1",
+            "s:g6:23>g7:23|0",
+            "s:g7:23>g8:23|0",
+            "s:g8:23>g9:23|0",
+            "s:g10:23>g9:23|1",
+            "s:g10:22>g10:23|1",
+            "b:g10:20>g10:22|1",
+            "s:g10:19>g10:20|1",
+            "s:g10:18>g10:19|1",
+            "s:g10:18>g9:18|0",
+            "s:g8:18>g9:18|1",
+            "s:g7:18>g8:18|1",
+            "s:g6:18>g7:18|1",
+            "s:g5:18>g6:18|1"
+          ],
+          "scheduled_ride_s": 3600
+        },
+        "matched_pair_q": 121825800000,
+        "od": [
+          "230",
+          "235"
+        ],
+        "outward": {
+          "capacity_q": 640000000000,
+          "departure_s": 43200,
+          "id": "g06-paired-06:out",
+          "nominal_cost_s": 226.67198353594765,
+          "od": [
+            "230",
+            "235"
+          ],
+          "path": [
+            "s:g5:18>g5:19|0",
+            "s:g5:19>g6:19|0",
+            "s:g6:19>g7:19|0",
+            "s:g7:19>g7:20|0",
+            "s:g7:20>g8:20|0",
+            "s:g8:20>g9:20|0",
+            "s:g10:20>g9:20|1",
+            "b:g10:20>g10:22|0",
+            "s:g10:22>g10:23|0",
+            "s:g10:23>g9:23|0",
+            "s:g8:23>g9:23|1",
+            "s:g7:23>g8:23|1",
+            "s:g6:23>g7:23|1",
+            "s:g6:23>g6:24|0",
+            "s:g6:24>g6:25|0"
+          ],
+          "scheduled_ride_s": 3600
+        }
+      },
+      {
+        "allocations": [
+          {
+            "cohort_id": 10640,
+            "mass_q": 76551440000,
+            "out_complete_s": 47250,
+            "out_ready_s": 32668,
+            "outward_leg": "c10640:out",
+            "purpose": "\"work\"",
+            "return_complete_s": 79468,
+            "return_leg": "c10640:home",
+            "return_ready_s": 68850
+          },
+          {
+            "cohort_id": 11342,
+            "mass_q": 9568930000,
+            "out_complete_s": 47250,
+            "out_ready_s": 32668,
+            "outward_leg": "c11342:out",
+            "purpose": "\"school\"",
+            "return_complete_s": 79468,
+            "return_leg": "c11342:home",
+            "return_ready_s": 58050
+          },
+          {
+            "cohort_id": 12044,
+            "mass_q": 28706790000,
+            "out_complete_s": 47250,
+            "out_ready_s": 39868,
+            "outward_leg": "c12044:out",
+            "purpose": "\"service\"",
+            "return_complete_s": 79468,
+            "return_leg": "c12044:home",
+            "return_ready_s": 51300
+          }
+        ],
+        "demand_q": 114827160000,
+        "home": {
+          "capacity_q": 640000000000,
+          "departure_s": 75600,
+          "id": "g06-paired-07:home",
+          "nominal_cost_s": 464.96577850419106,
+          "od": [
+            "130",
+            "104"
+          ],
+          "path": [
+            "s:g27:16>g27:17|0",
+            "s:g27:17>g27:18|0",
+            "s:g27:18>g28:18|0",
+            "s:g28:18>g29:18|0",
+            "s:g29:18>g30:18|0",
+            "s:g30:18>g30:19|0",
+            "s:g30:19>g31:19|0",
+            "s:g31:19>g32:19|0",
+            "s:g32:19>g32:20|0",
+            "s:g32:20>g33:20|0",
+            "s:g33:20>g34:20|0",
+            "b:g34:20>g34:22|0",
+            "s:g33:22>g34:22|1",
+            "s:g32:22>g33:22|1",
+            "s:g31:22>g32:22|1",
+            "s:g30:22>g31:22|1",
+            "s:g30:22>g30:23|0",
+            "s:g29:23>g30:23|1",
+            "s:g28:23>g29:23|1",
+            "s:g28:23>g28:24|0",
+            "s:g27:24>g28:24|1",
+            "s:g26:24>g27:24|1",
+            "s:g25:24>g26:24|1",
+            "s:g24:24>g25:24|1",
+            "s:g23:24>g24:24|1"
+          ],
+          "scheduled_ride_s": 3600
+        },
+        "matched_pair_q": 114827160000,
+        "od": [
+          "104",
+          "130"
+        ],
+        "outward": {
+          "capacity_q": 640000000000,
+          "departure_s": 43200,
+          "id": "g06-paired-07:out",
+          "nominal_cost_s": 464.96577850419095,
+          "od": [
+            "104",
+            "130"
+          ],
+          "path": [
+            "s:g23:24>g24:24|0",
+            "s:g24:24>g25:24|0",
+            "s:g25:24>g26:24|0",
+            "s:g26:24>g27:24|0",
+            "s:g27:24>g28:24|0",
+            "s:g28:23>g28:24|1",
+            "s:g28:23>g29:23|0",
+            "s:g29:23>g30:23|0",
+            "s:g30:22>g30:23|1",
+            "s:g30:22>g31:22|0",
+            "s:g31:22>g32:22|0",
+            "s:g32:22>g33:22|0",
+            "s:g33:22>g34:22|0",
+            "b:g34:20>g34:22|1",
+            "s:g33:20>g34:20|1",
+            "s:g32:20>g33:20|1",
+            "s:g32:19>g32:20|1",
+            "s:g31:19>g32:19|1",
+            "s:g30:19>g31:19|1",
+            "s:g30:18>g30:19|1",
+            "s:g29:18>g30:18|1",
+            "s:g28:18>g29:18|1",
+            "s:g27:18>g28:18|1",
+            "s:g27:17>g27:18|1",
+            "s:g27:16>g27:17|1"
+          ],
+          "scheduled_ride_s": 3600
+        }
+      },
+      {
+        "allocations": [
+          {
+            "cohort_id": 65364,
+            "mass_q": 76457920000,
+            "out_complete_s": 47068,
+            "out_ready_s": 32850,
+            "outward_leg": "c65364:out",
+            "purpose": "\"work\"",
+            "return_complete_s": 79650,
+            "return_leg": "c65364:home",
+            "return_ready_s": 68668
+          },
+          {
+            "cohort_id": 66066,
+            "mass_q": 9557240000,
+            "out_complete_s": 47068,
+            "out_ready_s": 32850,
+            "outward_leg": "c66066:out",
+            "purpose": "\"school\"",
+            "return_complete_s": 79650,
+            "return_leg": "c66066:home",
+            "return_ready_s": 57868
+          },
+          {
+            "cohort_id": 66768,
+            "mass_q": 28671720000,
+            "out_complete_s": 47068,
+            "out_ready_s": 40050,
+            "outward_leg": "c66768:out",
+            "purpose": "\"service\"",
+            "return_complete_s": 79650,
+            "return_leg": "c66768:home",
+            "return_ready_s": 50936
+          }
+        ],
+        "demand_q": 114686880000,
+        "home": {
+          "capacity_q": 640000000000,
+          "departure_s": 75600,
+          "id": "g06-paired-08:home",
+          "nominal_cost_s": 464.96577850419095,
+          "od": [
+            "104",
+            "130"
+          ],
+          "path": [
+            "s:g23:24>g24:24|0",
+            "s:g24:24>g25:24|0",
+            "s:g25:24>g26:24|0",
+            "s:g26:24>g27:24|0",
+            "s:g27:24>g28:24|0",
+            "s:g28:23>g28:24|1",
+            "s:g28:23>g29:23|0",
+            "s:g29:23>g30:23|0",
+            "s:g30:22>g30:23|1",
+            "s:g30:22>g31:22|0",
+            "s:g31:22>g32:22|0",
+            "s:g32:22>g33:22|0",
+            "s:g33:22>g34:22|0",
+            "b:g34:20>g34:22|1",
+            "s:g33:20>g34:20|1",
+            "s:g32:20>g33:20|1",
+            "s:g32:19>g32:20|1",
+            "s:g31:19>g32:19|1",
+            "s:g30:19>g31:19|1",
+            "s:g30:18>g30:19|1",
+            "s:g29:18>g30:18|1",
+            "s:g28:18>g29:18|1",
+            "s:g27:18>g28:18|1",
+            "s:g27:17>g27:18|1",
+            "s:g27:16>g27:17|1"
+          ],
+          "scheduled_ride_s": 3600
+        },
+        "matched_pair_q": 114686880000,
+        "od": [
+          "130",
+          "104"
+        ],
+        "outward": {
+          "capacity_q": 640000000000,
+          "departure_s": 43200,
+          "id": "g06-paired-08:out",
+          "nominal_cost_s": 464.96577850419106,
+          "od": [
+            "130",
+            "104"
+          ],
+          "path": [
+            "s:g27:16>g27:17|0",
+            "s:g27:17>g27:18|0",
+            "s:g27:18>g28:18|0",
+            "s:g28:18>g29:18|0",
+            "s:g29:18>g30:18|0",
+            "s:g30:18>g30:19|0",
+            "s:g30:19>g31:19|0",
+            "s:g31:19>g32:19|0",
+            "s:g32:19>g32:20|0",
+            "s:g32:20>g33:20|0",
+            "s:g33:20>g34:20|0",
+            "b:g34:20>g34:22|0",
+            "s:g33:22>g34:22|1",
+            "s:g32:22>g33:22|1",
+            "s:g31:22>g32:22|1",
+            "s:g30:22>g31:22|1",
+            "s:g30:22>g30:23|0",
+            "s:g29:23>g30:23|1",
+            "s:g28:23>g29:23|1",
+            "s:g28:23>g28:24|0",
+            "s:g27:24>g28:24|1",
+            "s:g26:24>g27:24|1",
+            "s:g25:24>g26:24|1",
+            "s:g24:24>g25:24|1",
+            "s:g23:24>g24:24|1"
+          ],
+          "scheduled_ride_s": 3600
+        }
+      },
+      {
+        "allocations": [
+          {
+            "cohort_id": 432240,
+            "mass_q": 74540800000,
+            "out_complete_s": 47250,
+            "out_ready_s": 32710,
+            "outward_leg": "c432240:out",
+            "purpose": "\"work\"",
+            "return_complete_s": 79510,
+            "return_leg": "c432240:home",
+            "return_ready_s": 68850
+          },
+          {
+            "cohort_id": 432942,
+            "mass_q": 9317600000,
+            "out_complete_s": 47250,
+            "out_ready_s": 32710,
+            "outward_leg": "c432942:out",
+            "purpose": "\"school\"",
+            "return_complete_s": 79510,
+            "return_leg": "c432942:home",
+            "return_ready_s": 58050
+          },
+          {
+            "cohort_id": 433644,
+            "mass_q": 27952800000,
+            "out_complete_s": 47250,
+            "out_ready_s": 39910,
+            "outward_leg": "c433644:out",
+            "purpose": "\"service\"",
+            "return_complete_s": 79510,
+            "return_leg": "c433644:home",
+            "return_ready_s": 51300
+          }
+        ],
+        "demand_q": 111811200000,
+        "home": {
+          "capacity_q": 640000000000,
+          "departure_s": 75600,
+          "id": "g06-paired-09:home",
+          "nominal_cost_s": 556.6157413188625,
+          "od": [
+            "130",
+            "85"
+          ],
+          "path": [
+            "s:g27:16>g27:17|0",
+            "s:g27:17>g27:18|0",
+            "s:g27:18>g28:18|0",
+            "s:g28:18>g29:18|0",
+            "s:g29:18>g30:18|0",
+            "s:g30:18>g30:19|0",
+            "s:g30:19>g31:19|0",
+            "s:g31:19>g32:19|0",
+            "s:g32:19>g32:20|0",
+            "s:g32:20>g33:20|0",
+            "s:g33:20>g34:20|0",
+            "b:g34:20>g34:22|0",
+            "s:g33:22>g34:22|1",
+            "s:g32:22>g33:22|1",
+            "s:g31:22>g32:22|1",
+            "s:g30:22>g31:22|1",
+            "s:g30:22>g30:23|0",
+            "s:g29:23>g30:23|1",
+            "s:g28:23>g29:23|1",
+            "s:g28:23>g28:24|0",
+            "s:g27:24>g28:24|1",
+            "s:g26:24>g27:24|1",
+            "s:g25:24>g26:24|1",
+            "s:g24:24>g25:24|1",
+            "s:g23:24>g24:24|1",
+            "s:g22:24>g23:24|1",
+            "s:g21:24>g22:24|1",
+            "s:g20:24>g21:24|1",
+            "s:g20:24>g20:25|0",
+            "s:g20:25>g20:26|0",
+            "s:g20:26>g20:27|0"
+          ],
+          "scheduled_ride_s": 3600
+        },
+        "matched_pair_q": 111811200000,
+        "od": [
+          "85",
+          "130"
+        ],
+        "outward": {
+          "capacity_q": 640000000000,
+          "departure_s": 43200,
+          "id": "g06-paired-09:out",
+          "nominal_cost_s": 556.6157413188624,
+          "od": [
+            "85",
+            "130"
+          ],
+          "path": [
+            "s:g20:26>g20:27|1",
+            "s:g20:25>g20:26|1",
+            "s:g20:24>g20:25|1",
+            "s:g20:24>g21:24|0",
+            "s:g21:24>g22:24|0",
+            "s:g22:24>g23:24|0",
+            "s:g23:24>g24:24|0",
+            "s:g24:24>g25:24|0",
+            "s:g25:24>g26:24|0",
+            "s:g26:24>g27:24|0",
+            "s:g27:24>g28:24|0",
+            "s:g28:23>g28:24|1",
+            "s:g28:23>g29:23|0",
+            "s:g29:23>g30:23|0",
+            "s:g30:22>g30:23|1",
+            "s:g30:22>g31:22|0",
+            "s:g31:22>g32:22|0",
+            "s:g32:22>g33:22|0",
+            "s:g33:22>g34:22|0",
+            "b:g34:20>g34:22|1",
+            "s:g33:20>g34:20|1",
+            "s:g32:20>g33:20|1",
+            "s:g32:19>g32:20|1",
+            "s:g31:19>g32:19|1",
+            "s:g30:19>g31:19|1",
+            "s:g30:18>g30:19|1",
+            "s:g29:18>g30:18|1",
+            "s:g28:18>g29:18|1",
+            "s:g27:18>g28:18|1",
+            "s:g27:17>g27:18|1",
+            "s:g27:16>g27:17|1"
+          ],
+          "scheduled_ride_s": 3600
+        }
+      },
+      {
+        "allocations": [
+          {
+            "cohort_id": 66006,
+            "mass_q": 74480560000,
+            "out_complete_s": 47110,
+            "out_ready_s": 32850,
+            "outward_leg": "c66006:out",
+            "purpose": "\"work\"",
+            "return_complete_s": 79650,
+            "return_leg": "c66006:home",
+            "return_ready_s": 68710
+          },
+          {
+            "cohort_id": 66708,
+            "mass_q": 9310070000,
+            "out_complete_s": 47110,
+            "out_ready_s": 32850,
+            "outward_leg": "c66708:out",
+            "purpose": "\"school\"",
+            "return_complete_s": 79650,
+            "return_leg": "c66708:home",
+            "return_ready_s": 57910
+          },
+          {
+            "cohort_id": 67410,
+            "mass_q": 27930210000,
+            "out_complete_s": 47110,
+            "out_ready_s": 40050,
+            "outward_leg": "c67410:out",
+            "purpose": "\"service\"",
+            "return_complete_s": 79650,
+            "return_leg": "c67410:home",
+            "return_ready_s": 51020
+          }
+        ],
+        "demand_q": 111720840000,
+        "home": {
+          "capacity_q": 640000000000,
+          "departure_s": 75600,
+          "id": "g06-paired-10:home",
+          "nominal_cost_s": 556.6157413188624,
+          "od": [
+            "85",
+            "130"
+          ],
+          "path": [
+            "s:g20:26>g20:27|1",
+            "s:g20:25>g20:26|1",
+            "s:g20:24>g20:25|1",
+            "s:g20:24>g21:24|0",
+            "s:g21:24>g22:24|0",
+            "s:g22:24>g23:24|0",
+            "s:g23:24>g24:24|0",
+            "s:g24:24>g25:24|0",
+            "s:g25:24>g26:24|0",
+            "s:g26:24>g27:24|0",
+            "s:g27:24>g28:24|0",
+            "s:g28:23>g28:24|1",
+            "s:g28:23>g29:23|0",
+            "s:g29:23>g30:23|0",
+            "s:g30:22>g30:23|1",
+            "s:g30:22>g31:22|0",
+            "s:g31:22>g32:22|0",
+            "s:g32:22>g33:22|0",
+            "s:g33:22>g34:22|0",
+            "b:g34:20>g34:22|1",
+            "s:g33:20>g34:20|1",
+            "s:g32:20>g33:20|1",
+            "s:g32:19>g32:20|1",
+            "s:g31:19>g32:19|1",
+            "s:g30:19>g31:19|1",
+            "s:g30:18>g30:19|1",
+            "s:g29:18>g30:18|1",
+            "s:g28:18>g29:18|1",
+            "s:g27:18>g28:18|1",
+            "s:g27:17>g27:18|1",
+            "s:g27:16>g27:17|1"
+          ],
+          "scheduled_ride_s": 3600
+        },
+        "matched_pair_q": 111720840000,
+        "od": [
+          "130",
+          "85"
+        ],
+        "outward": {
+          "capacity_q": 640000000000,
+          "departure_s": 43200,
+          "id": "g06-paired-10:out",
+          "nominal_cost_s": 556.6157413188625,
+          "od": [
+            "130",
+            "85"
+          ],
+          "path": [
+            "s:g27:16>g27:17|0",
+            "s:g27:17>g27:18|0",
+            "s:g27:18>g28:18|0",
+            "s:g28:18>g29:18|0",
+            "s:g29:18>g30:18|0",
+            "s:g30:18>g30:19|0",
+            "s:g30:19>g31:19|0",
+            "s:g31:19>g32:19|0",
+            "s:g32:19>g32:20|0",
+            "s:g32:20>g33:20|0",
+            "s:g33:20>g34:20|0",
+            "b:g34:20>g34:22|0",
+            "s:g33:22>g34:22|1",
+            "s:g32:22>g33:22|1",
+            "s:g31:22>g32:22|1",
+            "s:g30:22>g31:22|1",
+            "s:g30:22>g30:23|0",
+            "s:g29:23>g30:23|1",
+            "s:g28:23>g29:23|1",
+            "s:g28:23>g28:24|0",
+            "s:g27:24>g28:24|1",
+            "s:g26:24>g27:24|1",
+            "s:g25:24>g26:24|1",
+            "s:g24:24>g25:24|1",
+            "s:g23:24>g24:24|1",
+            "s:g22:24>g23:24|1",
+            "s:g21:24>g22:24|1",
+            "s:g20:24>g21:24|1",
+            "s:g20:24>g20:25|0",
+            "s:g20:25>g20:26|0",
+            "s:g20:26>g20:27|0"
+          ],
+          "scheduled_ride_s": 3600
+        }
+      },
+      {
+        "allocations": [
+          {
+            "cohort_id": 440999,
+            "mass_q": 72822000000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32650,
+            "outward_leg": "c440999:out",
+            "purpose": "\"work\"",
+            "return_complete_s": 79450,
+            "return_leg": "c440999:home",
+            "return_ready_s": 68650
+          },
+          {
+            "cohort_id": 441701,
+            "mass_q": 9102750000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32650,
+            "outward_leg": "c441701:out",
+            "purpose": "\"school\"",
+            "return_complete_s": 79450,
+            "return_leg": "c441701:home",
+            "return_ready_s": 57850
+          },
+          {
+            "cohort_id": 442403,
+            "mass_q": 27308250000,
+            "out_complete_s": 47050,
+            "out_ready_s": 39850,
+            "outward_leg": "c442403:out",
+            "purpose": "\"service\"",
+            "return_complete_s": 79450,
+            "return_leg": "c442403:home",
+            "return_ready_s": 50900
+          }
+        ],
+        "demand_q": 109233000000,
+        "home": {
+          "capacity_q": 640000000000,
+          "departure_s": 75600,
+          "id": "g06-paired-11:home",
+          "nominal_cost_s": 163.15072878279412,
+          "od": [
+            "235",
+            "9"
+          ],
+          "path": [
+            "s:g6:24>g6:25|1",
+            "s:g6:23>g6:24|1",
+            "s:g6:23>g7:23|0",
+            "s:g7:23>g8:23|0",
+            "s:g8:23>g9:23|0",
+            "s:g10:23>g9:23|1",
+            "s:g10:22>g10:23|1",
+            "b:g10:20>g10:22|1",
+            "s:g10:19>g10:20|1",
+            "s:g10:18>g10:19|1",
+            "s:g10:18>g9:18|0",
+            "s:g8:18>g9:18|1"
+          ],
+          "scheduled_ride_s": 3600
+        },
+        "matched_pair_q": 109233000000,
+        "od": [
+          "9",
+          "235"
+        ],
+        "outward": {
+          "capacity_q": 640000000000,
+          "departure_s": 43200,
+          "id": "g06-paired-11:out",
+          "nominal_cost_s": 182.07690045424545,
+          "od": [
+            "9",
+            "235"
+          ],
+          "path": [
+            "s:g8:18>g8:19|0",
+            "s:g8:19>g8:20|0",
+            "s:g8:20>g9:20|0",
+            "s:g10:20>g9:20|1",
+            "b:g10:20>g10:22|0",
+            "s:g10:22>g10:23|0",
+            "s:g10:23>g9:23|0",
+            "s:g8:23>g9:23|1",
+            "s:g7:23>g8:23|1",
+            "s:g6:23>g7:23|1",
+            "s:g6:23>g6:24|0",
+            "s:g6:24>g6:25|0"
+          ],
+          "scheduled_ride_s": 3600
+        }
+      },
+      {
+        "allocations": [
+          {
+            "cohort_id": 398839,
+            "mass_q": 71232000000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32646,
+            "outward_leg": "c398839:out",
+            "purpose": "\"work\"",
+            "return_complete_s": 79446,
+            "return_leg": "c398839:home",
+            "return_ready_s": 68650
+          },
+          {
+            "cohort_id": 399541,
+            "mass_q": 8904000000,
+            "out_complete_s": 47050,
+            "out_ready_s": 32646,
+            "outward_leg": "c399541:out",
+            "purpose": "\"school\"",
+            "return_complete_s": 79446,
+            "return_leg": "c399541:home",
+            "return_ready_s": 57850
+          },
+          {
+            "cohort_id": 400243,
+            "mass_q": 26712000000,
+            "out_complete_s": 47050,
+            "out_ready_s": 39846,
+            "outward_leg": "c400243:out",
+            "purpose": "\"service\"",
+            "return_complete_s": 79446,
+            "return_leg": "c400243:home",
+            "return_ready_s": 50900
+          }
+        ],
+        "demand_q": 106848000000,
+        "home": {
+          "capacity_q": 640000000000,
+          "departure_s": 75600,
+          "id": "g06-paired-12:home",
+          "nominal_cost_s": 163.15072878279412,
+          "od": [
+            "235",
+            "7"
+          ],
+          "path": [
+            "s:g6:24>g6:25|1",
+            "s:g6:23>g6:24|1",
+            "s:g6:23>g7:23|0",
+            "s:g7:23>g8:23|0",
+            "s:g8:23>g9:23|0",
+            "s:g10:23>g9:23|1",
+            "s:g10:22>g10:23|1",
+            "b:g10:20>g10:22|1",
+            "s:g10:19>g10:20|1",
+            "s:g10:18>g10:19|1",
+            "s:g10:18>g9:18|0",
+            "s:g8:18>g9:18|1"
+          ],
+          "scheduled_ride_s": 3600
+        },
+        "matched_pair_q": 106848000000,
+        "od": [
+          "7",
+          "235"
+        ],
+        "outward": {
+          "capacity_q": 640000000000,
+          "departure_s": 43200,
+          "id": "g06-paired-12:out",
+          "nominal_cost_s": 182.07690045424545,
+          "od": [
+            "7",
+            "235"
+          ],
+          "path": [
+            "s:g8:18>g8:19|0",
+            "s:g8:19>g8:20|0",
+            "s:g8:20>g9:20|0",
+            "s:g10:20>g9:20|1",
+            "b:g10:20>g10:22|0",
+            "s:g10:22>g10:23|0",
+            "s:g10:23>g9:23|0",
+            "s:g8:23>g9:23|1",
+            "s:g7:23>g8:23|1",
+            "s:g6:23>g7:23|1",
+            "s:g6:23>g6:24|0",
+            "s:g6:24>g6:25|0"
+          ],
+          "scheduled_ride_s": 3600
+        }
+      }
+    ],
+    "total_declared_runs": 48,
+    "unallocated_bus_trip_q": 476825948160000,
+    "unused_added_seat_capacity_q": 12185948160000
+  },
+  "alternative_bus_intent_ledger": {
+    "conditional_assigned_person_trips": 198.37824,
+    "conditional_assigned_vehicle_equivalent": 7.9351296,
+    "physical_runs_are_separate": true,
+    "requested_person_trips": 30000.0,
+    "requested_vehicle_equivalent": 1200.0,
+    "unallocated_person_trips": 29801.62176,
+    "unallocated_vehicle_equivalent": 1192.0648704
+  },
+  "alternative_unassessed_other_modes": {
+    "car_person_requested": 72000.0,
+    "car_vehicle_equivalent_requested": 57600.0,
+    "freight_cargo_requested_kg": 1000.0,
+    "freight_vehicle_equivalent_requested": 1.0,
+    "noncar_person_requested": 18000.0,
+    "noncar_vehicle_equivalent_requested": 0.0,
+    "status": "UNCHANGED_DEMAND_NOT_ASSIGNED_BY_THIS_CERTIFICATE"
+  },
+  "calendar_legs": 918450,
+  "city_identity": "e87e3defce20e14760d08ba405b84ebc033856a0ce630467c96761de2bcd8393",
+  "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "model_identity": "akm2-g06-static-service-certificate-v0",
+  "native_census_sha256": "0e01df89f037aa9b3b9ee376628a0f8d11d632042058aee7558326237a97ad0d",
+  "native_support_reproduced": true,
+  "original": {
+    "bus_leg_count": 306072,
+    "bus_person_demand_q": 480000000000000,
+    "declared_ready_all_later_ceiling_q": 26831400000,
+    "directed_od_count": 4,
+    "full_bus_activity_chain_ceiling_q": 0,
+    "od_compatible_q": 26831400000,
+    "od_incompatible_q": 479973168600000,
+    "od_only_ceiling_q": 26831400000,
+    "original_direct_assigned_q": 26831400000,
+    "original_direct_supported_legs": 18,
+    "original_fixed_capacity_ceiling_q": 26831400000,
+    "original_return_assigned_q": 17843340000,
+    "parent_aware_fixed_ceiling_q": 8988060000,
+    "parent_aware_relaxed_ceiling_q": 8988060000,
+    "per_od": [
+      {
+        "declared_ready_all_later": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:2:0",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:2:1",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:2:2",
+              "served_q": 212760000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:2:3",
+              "served_q": 55200000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:2:4",
+              "served_q": 18400000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:2:5",
+              "served_q": 147200000
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 433560000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 433560000,
+          "demand_q": 433560000,
+          "served_q": 433560000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3839566440000
+        },
+        "demand_q": 433560000,
+        "od": [
+          "134",
+          "221"
+        ],
+        "od_only": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:2:0",
+              "served_q": 433560000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:2:1",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:2:2",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:2:3",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:2:4",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:2:5",
+              "served_q": 0
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 433560000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 433560000,
+          "demand_q": 433560000,
+          "served_q": 433560000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3839566440000
+        },
+        "outward_declared_ready": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:2:0",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:2:1",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:2:2",
+              "served_q": 212760000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:2:3",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:2:4",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:2:5",
+              "served_q": 0
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 212760000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 212760000,
+          "demand_q": 212760000,
+          "served_q": 212760000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3839787240000
+        },
+        "start_only": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:2:0",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:2:1",
+              "served_q": 159570000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:2:2",
+              "served_q": 53190000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:2:3",
+              "served_q": 73600000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:2:4",
+              "served_q": 147200000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:2:5",
+              "served_q": 0
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 433560000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 433560000,
+          "demand_q": 433560000,
+          "served_q": 433560000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3839566440000
+        }
+      },
+      {
+        "declared_ready_all_later": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:3:0",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:3:1",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:3:2",
+              "served_q": 105600000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:3:3",
+              "served_q": 26325000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:3:4",
+              "served_q": 8775000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:3:5",
+              "served_q": 70200000
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 210900000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 210900000,
+          "demand_q": 210900000,
+          "served_q": 210900000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3839789100000
+        },
+        "demand_q": 210900000,
+        "od": [
+          "221",
+          "79"
+        ],
+        "od_only": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:3:0",
+              "served_q": 210900000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:3:1",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:3:2",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:3:3",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:3:4",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:3:5",
+              "served_q": 0
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 210900000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 210900000,
+          "demand_q": 210900000,
+          "served_q": 210900000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3839789100000
+        },
+        "outward_declared_ready": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:3:0",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:3:1",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:3:2",
+              "served_q": 105600000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:3:3",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:3:4",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:3:5",
+              "served_q": 0
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 105600000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 105600000,
+          "demand_q": 105600000,
+          "served_q": 105600000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3839894400000
+        },
+        "start_only": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:3:0",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:3:1",
+              "served_q": 79200000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:3:2",
+              "served_q": 26400000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:3:3",
+              "served_q": 35100000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:3:4",
+              "served_q": 70200000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:3:5",
+              "served_q": 0
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 210900000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 210900000,
+          "demand_q": 210900000,
+          "served_q": 210900000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3839789100000
+        }
+      },
+      {
+        "declared_ready_all_later": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:1:0",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:1:1",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:1:2",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:1:3",
+              "served_q": 4379310000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:1:4",
+              "served_q": 1459770000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:1:5",
+              "served_q": 11678160000
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 17517240000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 17517240000,
+          "demand_q": 17517240000,
+          "served_q": 17517240000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3822482760000
+        },
+        "demand_q": 17517240000,
+        "od": [
+          "45",
+          "134"
+        ],
+        "od_only": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:1:0",
+              "served_q": 17517240000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:1:1",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:1:2",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:1:3",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:1:4",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:1:5",
+              "served_q": 0
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 17517240000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 17517240000,
+          "demand_q": 17517240000,
+          "served_q": 17517240000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3822482760000
+        },
+        "outward_declared_ready": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:1:0",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:1:1",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:1:2",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:1:3",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:1:4",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:1:5",
+              "served_q": 0
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 0,
+          "cut_late_capacity_q": 0,
+          "cut_q": 0,
+          "demand_q": 0,
+          "served_q": 0,
+          "unserved_q": 0,
+          "unused_capacity_q": 3840000000000
+        },
+        "start_only": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:1:0",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:1:1",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:1:2",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:1:3",
+              "served_q": 5839080000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:1:4",
+              "served_q": 11678160000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:1:5",
+              "served_q": 0
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 17517240000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 17517240000,
+          "demand_q": 17517240000,
+          "served_q": 17517240000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3822482760000
+        }
+      },
+      {
+        "declared_ready_all_later": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:0:0",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:0:1",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:0:2",
+              "served_q": 8669700000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:0:3",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:0:4",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:0:5",
+              "served_q": 0
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 8669700000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 8669700000,
+          "demand_q": 8669700000,
+          "served_q": 8669700000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3831330300000
+        },
+        "demand_q": 8669700000,
+        "od": [
+          "79",
+          "45"
+        ],
+        "od_only": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:0:0",
+              "served_q": 8669700000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:0:1",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:0:2",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:0:3",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:0:4",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:0:5",
+              "served_q": 0
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 8669700000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 8669700000,
+          "demand_q": 8669700000,
+          "served_q": 8669700000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3831330300000
+        },
+        "outward_declared_ready": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:0:0",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:0:1",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:0:2",
+              "served_q": 8669700000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:0:3",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:0:4",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:0:5",
+              "served_q": 0
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 8669700000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 8669700000,
+          "demand_q": 8669700000,
+          "served_q": 8669700000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3831330300000
+        },
+        "start_only": {
+          "allocations": [
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 21600,
+              "id": "fixed-ring:0:0",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 32400,
+              "id": "fixed-ring:0:1",
+              "served_q": 6502275000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 43200,
+              "id": "fixed-ring:0:2",
+              "served_q": 2167425000
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 54000,
+              "id": "fixed-ring:0:3",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 64800,
+              "id": "fixed-ring:0:4",
+              "served_q": 0
+            },
+            {
+              "capacity_q": 640000000000,
+              "departure_s": 75600,
+              "id": "fixed-ring:0:5",
+              "served_q": 0
+            }
+          ],
+          "capacity_q": 3840000000000,
+          "cut_after_s": 75600,
+          "cut_early_demand_q": 8669700000,
+          "cut_late_capacity_q": 0,
+          "cut_q": 8669700000,
+          "demand_q": 8669700000,
+          "served_q": 8669700000,
+          "unserved_q": 0,
+          "unused_capacity_q": 3831330300000
+        }
+      }
+    ],
+    "per_run": [
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 21600,
+        "direct_assigned_q": 0,
+        "id": "fixed-ring:2:0",
+        "od": [
+          "134",
+          "221"
+        ],
+        "optimistic_served_q": 0,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 32400,
+        "direct_assigned_q": 0,
+        "id": "fixed-ring:2:1",
+        "od": [
+          "134",
+          "221"
+        ],
+        "optimistic_served_q": 0,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 43200,
+        "direct_assigned_q": 212760000,
+        "id": "fixed-ring:2:2",
+        "od": [
+          "134",
+          "221"
+        ],
+        "optimistic_served_q": 212760000,
+        "outward_assigned_q": 212760000,
+        "parent_aware_served_q": 212760000,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 54000,
+        "direct_assigned_q": 55200000,
+        "id": "fixed-ring:2:3",
+        "od": [
+          "134",
+          "221"
+        ],
+        "optimistic_served_q": 55200000,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 55200000
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 64800,
+        "direct_assigned_q": 18400000,
+        "id": "fixed-ring:2:4",
+        "od": [
+          "134",
+          "221"
+        ],
+        "optimistic_served_q": 18400000,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 18400000
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 75600,
+        "direct_assigned_q": 147200000,
+        "id": "fixed-ring:2:5",
+        "od": [
+          "134",
+          "221"
+        ],
+        "optimistic_served_q": 147200000,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 147200000
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 21600,
+        "direct_assigned_q": 0,
+        "id": "fixed-ring:3:0",
+        "od": [
+          "221",
+          "79"
+        ],
+        "optimistic_served_q": 0,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 32400,
+        "direct_assigned_q": 0,
+        "id": "fixed-ring:3:1",
+        "od": [
+          "221",
+          "79"
+        ],
+        "optimistic_served_q": 0,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 43200,
+        "direct_assigned_q": 105600000,
+        "id": "fixed-ring:3:2",
+        "od": [
+          "221",
+          "79"
+        ],
+        "optimistic_served_q": 105600000,
+        "outward_assigned_q": 105600000,
+        "parent_aware_served_q": 105600000,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 54000,
+        "direct_assigned_q": 26325000,
+        "id": "fixed-ring:3:3",
+        "od": [
+          "221",
+          "79"
+        ],
+        "optimistic_served_q": 26325000,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 26325000
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 64800,
+        "direct_assigned_q": 8775000,
+        "id": "fixed-ring:3:4",
+        "od": [
+          "221",
+          "79"
+        ],
+        "optimistic_served_q": 8775000,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 8775000
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 75600,
+        "direct_assigned_q": 70200000,
+        "id": "fixed-ring:3:5",
+        "od": [
+          "221",
+          "79"
+        ],
+        "optimistic_served_q": 70200000,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 70200000
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 21600,
+        "direct_assigned_q": 0,
+        "id": "fixed-ring:1:0",
+        "od": [
+          "45",
+          "134"
+        ],
+        "optimistic_served_q": 0,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 32400,
+        "direct_assigned_q": 0,
+        "id": "fixed-ring:1:1",
+        "od": [
+          "45",
+          "134"
+        ],
+        "optimistic_served_q": 0,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 43200,
+        "direct_assigned_q": 0,
+        "id": "fixed-ring:1:2",
+        "od": [
+          "45",
+          "134"
+        ],
+        "optimistic_served_q": 0,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 54000,
+        "direct_assigned_q": 4379310000,
+        "id": "fixed-ring:1:3",
+        "od": [
+          "45",
+          "134"
+        ],
+        "optimistic_served_q": 4379310000,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 4379310000
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 64800,
+        "direct_assigned_q": 1459770000,
+        "id": "fixed-ring:1:4",
+        "od": [
+          "45",
+          "134"
+        ],
+        "optimistic_served_q": 1459770000,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 1459770000
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 75600,
+        "direct_assigned_q": 11678160000,
+        "id": "fixed-ring:1:5",
+        "od": [
+          "45",
+          "134"
+        ],
+        "optimistic_served_q": 11678160000,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 11678160000
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 21600,
+        "direct_assigned_q": 0,
+        "id": "fixed-ring:0:0",
+        "od": [
+          "79",
+          "45"
+        ],
+        "optimistic_served_q": 0,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 32400,
+        "direct_assigned_q": 0,
+        "id": "fixed-ring:0:1",
+        "od": [
+          "79",
+          "45"
+        ],
+        "optimistic_served_q": 0,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 43200,
+        "direct_assigned_q": 8669700000,
+        "id": "fixed-ring:0:2",
+        "od": [
+          "79",
+          "45"
+        ],
+        "optimistic_served_q": 8669700000,
+        "outward_assigned_q": 8669700000,
+        "parent_aware_served_q": 8669700000,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 54000,
+        "direct_assigned_q": 0,
+        "id": "fixed-ring:0:3",
+        "od": [
+          "79",
+          "45"
+        ],
+        "optimistic_served_q": 0,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 64800,
+        "direct_assigned_q": 0,
+        "id": "fixed-ring:0:4",
+        "od": [
+          "79",
+          "45"
+        ],
+        "optimistic_served_q": 0,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 0
+      },
+      {
+        "capacity_q": 640000000000,
+        "departure_s": 75600,
+        "direct_assigned_q": 0,
+        "id": "fixed-ring:0:5",
+        "od": [
+          "79",
+          "45"
+        ],
+        "optimistic_served_q": 0,
+        "outward_assigned_q": 0,
+        "parent_aware_served_q": 0,
+        "return_assigned_q": 0
+      }
+    ],
+    "return_completion_ceiling_q": 0,
+    "reverse_od_count": 0,
+    "run_capacity_q": 15360000000000,
+    "start_only_ceiling_q": 26831400000
+  },
+  "original_all_mode_bound": {
+    "bus_person_ceiling": 0.56175375,
+    "bus_person_requested": 30000.0,
+    "car_person_ceiling": 72000.0,
+    "car_person_requested": 72000.0,
+    "freight_cargo_ceiling_kg": 998.824999999999,
+    "freight_vehicle_ceiling": 0.9988249999999996,
+    "noncar_person_ceiling": 115.40315700000001,
+    "noncar_person_requested": 18000.0,
+    "optimistic_completion_ceiling": [
+      72115.96491074999,
+      57601.02129515,
+      998.824999999999
+    ],
+    "requested": [
+      120000.0,
+      58801.0,
+      1000.0
+    ],
+    "scope": "capacity/parent necessary upper bound, not realized completion",
+    "uncompleted_lower_bound": [
+      47884.035089250014,
+      1199.9787048500002,
+      1.1750000000009777
+    ],
+    "units": [
+      "person-trip",
+      "vehicle-equivalent intent",
+      "kg cargo"
+    ]
+  },
+  "original_route_checks": [
+    {
+      "id": "fixed-ring:2:0",
+      "nominal_cost_s": 204.436493433043,
+      "od": [
+        "134",
+        "221"
+      ],
+      "path": [
+        "s:g27:24>g28:24|0",
+        "s:g28:24>g29:24|0",
+        "s:g29:24>g30:24|0",
+        "s:g30:24>g31:24|0",
+        "s:g31:24>g32:24|0",
+        "s:g32:24>g33:24|0",
+        "s:g33:24>g34:24|0",
+        "s:g34:23>g34:24|1",
+        "s:g34:23>g35:23|0",
+        "s:g35:23>g36:23|0",
+        "s:g36:23>g37:23|0",
+        "s:g37:23>g38:23|0",
+        "s:g38:23>g39:23|0",
+        "s:g39:23>g40:23|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:2:1",
+      "nominal_cost_s": 204.436493433043,
+      "od": [
+        "134",
+        "221"
+      ],
+      "path": [
+        "s:g27:24>g28:24|0",
+        "s:g28:24>g29:24|0",
+        "s:g29:24>g30:24|0",
+        "s:g30:24>g31:24|0",
+        "s:g31:24>g32:24|0",
+        "s:g32:24>g33:24|0",
+        "s:g33:24>g34:24|0",
+        "s:g34:23>g34:24|1",
+        "s:g34:23>g35:23|0",
+        "s:g35:23>g36:23|0",
+        "s:g36:23>g37:23|0",
+        "s:g37:23>g38:23|0",
+        "s:g38:23>g39:23|0",
+        "s:g39:23>g40:23|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:2:2",
+      "nominal_cost_s": 204.436493433043,
+      "od": [
+        "134",
+        "221"
+      ],
+      "path": [
+        "s:g27:24>g28:24|0",
+        "s:g28:24>g29:24|0",
+        "s:g29:24>g30:24|0",
+        "s:g30:24>g31:24|0",
+        "s:g31:24>g32:24|0",
+        "s:g32:24>g33:24|0",
+        "s:g33:24>g34:24|0",
+        "s:g34:23>g34:24|1",
+        "s:g34:23>g35:23|0",
+        "s:g35:23>g36:23|0",
+        "s:g36:23>g37:23|0",
+        "s:g37:23>g38:23|0",
+        "s:g38:23>g39:23|0",
+        "s:g39:23>g40:23|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:2:3",
+      "nominal_cost_s": 204.436493433043,
+      "od": [
+        "134",
+        "221"
+      ],
+      "path": [
+        "s:g27:24>g28:24|0",
+        "s:g28:24>g29:24|0",
+        "s:g29:24>g30:24|0",
+        "s:g30:24>g31:24|0",
+        "s:g31:24>g32:24|0",
+        "s:g32:24>g33:24|0",
+        "s:g33:24>g34:24|0",
+        "s:g34:23>g34:24|1",
+        "s:g34:23>g35:23|0",
+        "s:g35:23>g36:23|0",
+        "s:g36:23>g37:23|0",
+        "s:g37:23>g38:23|0",
+        "s:g38:23>g39:23|0",
+        "s:g39:23>g40:23|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:2:4",
+      "nominal_cost_s": 204.436493433043,
+      "od": [
+        "134",
+        "221"
+      ],
+      "path": [
+        "s:g27:24>g28:24|0",
+        "s:g28:24>g29:24|0",
+        "s:g29:24>g30:24|0",
+        "s:g30:24>g31:24|0",
+        "s:g31:24>g32:24|0",
+        "s:g32:24>g33:24|0",
+        "s:g33:24>g34:24|0",
+        "s:g34:23>g34:24|1",
+        "s:g34:23>g35:23|0",
+        "s:g35:23>g36:23|0",
+        "s:g36:23>g37:23|0",
+        "s:g37:23>g38:23|0",
+        "s:g38:23>g39:23|0",
+        "s:g39:23>g40:23|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:2:5",
+      "nominal_cost_s": 204.436493433043,
+      "od": [
+        "134",
+        "221"
+      ],
+      "path": [
+        "s:g27:24>g28:24|0",
+        "s:g28:24>g29:24|0",
+        "s:g29:24>g30:24|0",
+        "s:g30:24>g31:24|0",
+        "s:g31:24>g32:24|0",
+        "s:g32:24>g33:24|0",
+        "s:g33:24>g34:24|0",
+        "s:g34:23>g34:24|1",
+        "s:g34:23>g35:23|0",
+        "s:g35:23>g36:23|0",
+        "s:g36:23>g37:23|0",
+        "s:g37:23>g38:23|0",
+        "s:g38:23>g39:23|0",
+        "s:g39:23>g40:23|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:3:0",
+      "nominal_cost_s": 562.9528241773688,
+      "od": [
+        "221",
+        "79"
+      ],
+      "path": [
+        "s:g39:23>g40:23|1",
+        "s:g38:23>g39:23|1",
+        "s:g37:23>g38:23|1",
+        "s:g36:23>g37:23|1",
+        "s:g35:23>g36:23|1",
+        "s:g34:23>g35:23|1",
+        "s:g34:23>g34:24|0",
+        "s:g33:24>g34:24|1",
+        "s:g32:24>g33:24|1",
+        "s:g31:24>g32:24|1",
+        "s:g30:24>g31:24|1",
+        "s:g29:24>g30:24|1",
+        "s:g28:24>g29:24|1",
+        "s:g27:24>g28:24|1",
+        "s:g26:24>g27:24|1",
+        "s:g25:24>g26:24|1",
+        "s:g24:24>g25:24|1",
+        "s:g23:24>g24:24|1",
+        "s:g22:24>g23:24|1",
+        "s:g21:24>g22:24|1",
+        "s:g20:24>g21:24|1",
+        "s:g19:24>g20:24|1",
+        "s:g18:24>g19:24|1",
+        "s:g17:24>g18:24|1",
+        "s:g16:24>g17:24|1",
+        "s:g15:24>g16:24|1",
+        "s:g14:24>g15:24|1",
+        "s:g13:24>g14:24|1",
+        "s:g12:24>g13:24|1",
+        "s:g11:24>g12:24|1",
+        "s:g10:24>g11:24|1",
+        "s:g10:23>g10:24|1",
+        "s:g10:23>g9:23|0",
+        "s:g8:23>g9:23|1",
+        "s:g7:23>g8:23|1",
+        "s:g6:23>g7:23|1",
+        "s:g5:23>g6:23|1",
+        "s:g4:23>g5:23|1",
+        "s:g3:23>g4:23|1",
+        "s:g2:23>g3:23|1",
+        "s:g1:23>g2:23|1"
+      ]
+    },
+    {
+      "id": "fixed-ring:3:1",
+      "nominal_cost_s": 562.9528241773688,
+      "od": [
+        "221",
+        "79"
+      ],
+      "path": [
+        "s:g39:23>g40:23|1",
+        "s:g38:23>g39:23|1",
+        "s:g37:23>g38:23|1",
+        "s:g36:23>g37:23|1",
+        "s:g35:23>g36:23|1",
+        "s:g34:23>g35:23|1",
+        "s:g34:23>g34:24|0",
+        "s:g33:24>g34:24|1",
+        "s:g32:24>g33:24|1",
+        "s:g31:24>g32:24|1",
+        "s:g30:24>g31:24|1",
+        "s:g29:24>g30:24|1",
+        "s:g28:24>g29:24|1",
+        "s:g27:24>g28:24|1",
+        "s:g26:24>g27:24|1",
+        "s:g25:24>g26:24|1",
+        "s:g24:24>g25:24|1",
+        "s:g23:24>g24:24|1",
+        "s:g22:24>g23:24|1",
+        "s:g21:24>g22:24|1",
+        "s:g20:24>g21:24|1",
+        "s:g19:24>g20:24|1",
+        "s:g18:24>g19:24|1",
+        "s:g17:24>g18:24|1",
+        "s:g16:24>g17:24|1",
+        "s:g15:24>g16:24|1",
+        "s:g14:24>g15:24|1",
+        "s:g13:24>g14:24|1",
+        "s:g12:24>g13:24|1",
+        "s:g11:24>g12:24|1",
+        "s:g10:24>g11:24|1",
+        "s:g10:23>g10:24|1",
+        "s:g10:23>g9:23|0",
+        "s:g8:23>g9:23|1",
+        "s:g7:23>g8:23|1",
+        "s:g6:23>g7:23|1",
+        "s:g5:23>g6:23|1",
+        "s:g4:23>g5:23|1",
+        "s:g3:23>g4:23|1",
+        "s:g2:23>g3:23|1",
+        "s:g1:23>g2:23|1"
+      ]
+    },
+    {
+      "id": "fixed-ring:3:2",
+      "nominal_cost_s": 562.9528241773688,
+      "od": [
+        "221",
+        "79"
+      ],
+      "path": [
+        "s:g39:23>g40:23|1",
+        "s:g38:23>g39:23|1",
+        "s:g37:23>g38:23|1",
+        "s:g36:23>g37:23|1",
+        "s:g35:23>g36:23|1",
+        "s:g34:23>g35:23|1",
+        "s:g34:23>g34:24|0",
+        "s:g33:24>g34:24|1",
+        "s:g32:24>g33:24|1",
+        "s:g31:24>g32:24|1",
+        "s:g30:24>g31:24|1",
+        "s:g29:24>g30:24|1",
+        "s:g28:24>g29:24|1",
+        "s:g27:24>g28:24|1",
+        "s:g26:24>g27:24|1",
+        "s:g25:24>g26:24|1",
+        "s:g24:24>g25:24|1",
+        "s:g23:24>g24:24|1",
+        "s:g22:24>g23:24|1",
+        "s:g21:24>g22:24|1",
+        "s:g20:24>g21:24|1",
+        "s:g19:24>g20:24|1",
+        "s:g18:24>g19:24|1",
+        "s:g17:24>g18:24|1",
+        "s:g16:24>g17:24|1",
+        "s:g15:24>g16:24|1",
+        "s:g14:24>g15:24|1",
+        "s:g13:24>g14:24|1",
+        "s:g12:24>g13:24|1",
+        "s:g11:24>g12:24|1",
+        "s:g10:24>g11:24|1",
+        "s:g10:23>g10:24|1",
+        "s:g10:23>g9:23|0",
+        "s:g8:23>g9:23|1",
+        "s:g7:23>g8:23|1",
+        "s:g6:23>g7:23|1",
+        "s:g5:23>g6:23|1",
+        "s:g4:23>g5:23|1",
+        "s:g3:23>g4:23|1",
+        "s:g2:23>g3:23|1",
+        "s:g1:23>g2:23|1"
+      ]
+    },
+    {
+      "id": "fixed-ring:3:3",
+      "nominal_cost_s": 562.9528241773688,
+      "od": [
+        "221",
+        "79"
+      ],
+      "path": [
+        "s:g39:23>g40:23|1",
+        "s:g38:23>g39:23|1",
+        "s:g37:23>g38:23|1",
+        "s:g36:23>g37:23|1",
+        "s:g35:23>g36:23|1",
+        "s:g34:23>g35:23|1",
+        "s:g34:23>g34:24|0",
+        "s:g33:24>g34:24|1",
+        "s:g32:24>g33:24|1",
+        "s:g31:24>g32:24|1",
+        "s:g30:24>g31:24|1",
+        "s:g29:24>g30:24|1",
+        "s:g28:24>g29:24|1",
+        "s:g27:24>g28:24|1",
+        "s:g26:24>g27:24|1",
+        "s:g25:24>g26:24|1",
+        "s:g24:24>g25:24|1",
+        "s:g23:24>g24:24|1",
+        "s:g22:24>g23:24|1",
+        "s:g21:24>g22:24|1",
+        "s:g20:24>g21:24|1",
+        "s:g19:24>g20:24|1",
+        "s:g18:24>g19:24|1",
+        "s:g17:24>g18:24|1",
+        "s:g16:24>g17:24|1",
+        "s:g15:24>g16:24|1",
+        "s:g14:24>g15:24|1",
+        "s:g13:24>g14:24|1",
+        "s:g12:24>g13:24|1",
+        "s:g11:24>g12:24|1",
+        "s:g10:24>g11:24|1",
+        "s:g10:23>g10:24|1",
+        "s:g10:23>g9:23|0",
+        "s:g8:23>g9:23|1",
+        "s:g7:23>g8:23|1",
+        "s:g6:23>g7:23|1",
+        "s:g5:23>g6:23|1",
+        "s:g4:23>g5:23|1",
+        "s:g3:23>g4:23|1",
+        "s:g2:23>g3:23|1",
+        "s:g1:23>g2:23|1"
+      ]
+    },
+    {
+      "id": "fixed-ring:3:4",
+      "nominal_cost_s": 562.9528241773688,
+      "od": [
+        "221",
+        "79"
+      ],
+      "path": [
+        "s:g39:23>g40:23|1",
+        "s:g38:23>g39:23|1",
+        "s:g37:23>g38:23|1",
+        "s:g36:23>g37:23|1",
+        "s:g35:23>g36:23|1",
+        "s:g34:23>g35:23|1",
+        "s:g34:23>g34:24|0",
+        "s:g33:24>g34:24|1",
+        "s:g32:24>g33:24|1",
+        "s:g31:24>g32:24|1",
+        "s:g30:24>g31:24|1",
+        "s:g29:24>g30:24|1",
+        "s:g28:24>g29:24|1",
+        "s:g27:24>g28:24|1",
+        "s:g26:24>g27:24|1",
+        "s:g25:24>g26:24|1",
+        "s:g24:24>g25:24|1",
+        "s:g23:24>g24:24|1",
+        "s:g22:24>g23:24|1",
+        "s:g21:24>g22:24|1",
+        "s:g20:24>g21:24|1",
+        "s:g19:24>g20:24|1",
+        "s:g18:24>g19:24|1",
+        "s:g17:24>g18:24|1",
+        "s:g16:24>g17:24|1",
+        "s:g15:24>g16:24|1",
+        "s:g14:24>g15:24|1",
+        "s:g13:24>g14:24|1",
+        "s:g12:24>g13:24|1",
+        "s:g11:24>g12:24|1",
+        "s:g10:24>g11:24|1",
+        "s:g10:23>g10:24|1",
+        "s:g10:23>g9:23|0",
+        "s:g8:23>g9:23|1",
+        "s:g7:23>g8:23|1",
+        "s:g6:23>g7:23|1",
+        "s:g5:23>g6:23|1",
+        "s:g4:23>g5:23|1",
+        "s:g3:23>g4:23|1",
+        "s:g2:23>g3:23|1",
+        "s:g1:23>g2:23|1"
+      ]
+    },
+    {
+      "id": "fixed-ring:3:5",
+      "nominal_cost_s": 562.9528241773688,
+      "od": [
+        "221",
+        "79"
+      ],
+      "path": [
+        "s:g39:23>g40:23|1",
+        "s:g38:23>g39:23|1",
+        "s:g37:23>g38:23|1",
+        "s:g36:23>g37:23|1",
+        "s:g35:23>g36:23|1",
+        "s:g34:23>g35:23|1",
+        "s:g34:23>g34:24|0",
+        "s:g33:24>g34:24|1",
+        "s:g32:24>g33:24|1",
+        "s:g31:24>g32:24|1",
+        "s:g30:24>g31:24|1",
+        "s:g29:24>g30:24|1",
+        "s:g28:24>g29:24|1",
+        "s:g27:24>g28:24|1",
+        "s:g26:24>g27:24|1",
+        "s:g25:24>g26:24|1",
+        "s:g24:24>g25:24|1",
+        "s:g23:24>g24:24|1",
+        "s:g22:24>g23:24|1",
+        "s:g21:24>g22:24|1",
+        "s:g20:24>g21:24|1",
+        "s:g19:24>g20:24|1",
+        "s:g18:24>g19:24|1",
+        "s:g17:24>g18:24|1",
+        "s:g16:24>g17:24|1",
+        "s:g15:24>g16:24|1",
+        "s:g14:24>g15:24|1",
+        "s:g13:24>g14:24|1",
+        "s:g12:24>g13:24|1",
+        "s:g11:24>g12:24|1",
+        "s:g10:24>g11:24|1",
+        "s:g10:23>g10:24|1",
+        "s:g10:23>g9:23|0",
+        "s:g8:23>g9:23|1",
+        "s:g7:23>g8:23|1",
+        "s:g6:23>g7:23|1",
+        "s:g5:23>g6:23|1",
+        "s:g4:23>g5:23|1",
+        "s:g3:23>g4:23|1",
+        "s:g2:23>g3:23|1",
+        "s:g1:23>g2:23|1"
+      ]
+    },
+    {
+      "id": "fixed-ring:1:0",
+      "nominal_cost_s": 358.77503851922575,
+      "od": [
+        "45",
+        "134"
+      ],
+      "path": [
+        "s:g15:18>g15:19|1",
+        "s:g14:18>g15:18|1",
+        "s:g13:18>g14:18|1",
+        "s:g12:18>g13:18|1",
+        "s:g11:18>g12:18|1",
+        "s:g10:18>g11:18|1",
+        "s:g10:18>g10:19|0",
+        "s:g10:19>g10:20|0",
+        "b:g10:20>g10:22|0",
+        "s:g10:22>g10:23|0",
+        "s:g10:23>g10:24|0",
+        "s:g10:24>g11:24|0",
+        "s:g11:24>g12:24|0",
+        "s:g12:24>g13:24|0",
+        "s:g13:24>g14:24|0",
+        "s:g14:24>g15:24|0",
+        "s:g15:24>g16:24|0",
+        "s:g16:24>g17:24|0",
+        "s:g17:24>g18:24|0",
+        "s:g18:24>g19:24|0",
+        "s:g19:24>g20:24|0",
+        "s:g20:24>g21:24|0",
+        "s:g21:24>g22:24|0",
+        "s:g22:24>g23:24|0",
+        "s:g23:24>g24:24|0",
+        "s:g24:24>g25:24|0",
+        "s:g25:24>g26:24|0",
+        "s:g26:24>g27:24|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:1:1",
+      "nominal_cost_s": 358.77503851922575,
+      "od": [
+        "45",
+        "134"
+      ],
+      "path": [
+        "s:g15:18>g15:19|1",
+        "s:g14:18>g15:18|1",
+        "s:g13:18>g14:18|1",
+        "s:g12:18>g13:18|1",
+        "s:g11:18>g12:18|1",
+        "s:g10:18>g11:18|1",
+        "s:g10:18>g10:19|0",
+        "s:g10:19>g10:20|0",
+        "b:g10:20>g10:22|0",
+        "s:g10:22>g10:23|0",
+        "s:g10:23>g10:24|0",
+        "s:g10:24>g11:24|0",
+        "s:g11:24>g12:24|0",
+        "s:g12:24>g13:24|0",
+        "s:g13:24>g14:24|0",
+        "s:g14:24>g15:24|0",
+        "s:g15:24>g16:24|0",
+        "s:g16:24>g17:24|0",
+        "s:g17:24>g18:24|0",
+        "s:g18:24>g19:24|0",
+        "s:g19:24>g20:24|0",
+        "s:g20:24>g21:24|0",
+        "s:g21:24>g22:24|0",
+        "s:g22:24>g23:24|0",
+        "s:g23:24>g24:24|0",
+        "s:g24:24>g25:24|0",
+        "s:g25:24>g26:24|0",
+        "s:g26:24>g27:24|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:1:2",
+      "nominal_cost_s": 358.77503851922575,
+      "od": [
+        "45",
+        "134"
+      ],
+      "path": [
+        "s:g15:18>g15:19|1",
+        "s:g14:18>g15:18|1",
+        "s:g13:18>g14:18|1",
+        "s:g12:18>g13:18|1",
+        "s:g11:18>g12:18|1",
+        "s:g10:18>g11:18|1",
+        "s:g10:18>g10:19|0",
+        "s:g10:19>g10:20|0",
+        "b:g10:20>g10:22|0",
+        "s:g10:22>g10:23|0",
+        "s:g10:23>g10:24|0",
+        "s:g10:24>g11:24|0",
+        "s:g11:24>g12:24|0",
+        "s:g12:24>g13:24|0",
+        "s:g13:24>g14:24|0",
+        "s:g14:24>g15:24|0",
+        "s:g15:24>g16:24|0",
+        "s:g16:24>g17:24|0",
+        "s:g17:24>g18:24|0",
+        "s:g18:24>g19:24|0",
+        "s:g19:24>g20:24|0",
+        "s:g20:24>g21:24|0",
+        "s:g21:24>g22:24|0",
+        "s:g22:24>g23:24|0",
+        "s:g23:24>g24:24|0",
+        "s:g24:24>g25:24|0",
+        "s:g25:24>g26:24|0",
+        "s:g26:24>g27:24|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:1:3",
+      "nominal_cost_s": 358.77503851922575,
+      "od": [
+        "45",
+        "134"
+      ],
+      "path": [
+        "s:g15:18>g15:19|1",
+        "s:g14:18>g15:18|1",
+        "s:g13:18>g14:18|1",
+        "s:g12:18>g13:18|1",
+        "s:g11:18>g12:18|1",
+        "s:g10:18>g11:18|1",
+        "s:g10:18>g10:19|0",
+        "s:g10:19>g10:20|0",
+        "b:g10:20>g10:22|0",
+        "s:g10:22>g10:23|0",
+        "s:g10:23>g10:24|0",
+        "s:g10:24>g11:24|0",
+        "s:g11:24>g12:24|0",
+        "s:g12:24>g13:24|0",
+        "s:g13:24>g14:24|0",
+        "s:g14:24>g15:24|0",
+        "s:g15:24>g16:24|0",
+        "s:g16:24>g17:24|0",
+        "s:g17:24>g18:24|0",
+        "s:g18:24>g19:24|0",
+        "s:g19:24>g20:24|0",
+        "s:g20:24>g21:24|0",
+        "s:g21:24>g22:24|0",
+        "s:g22:24>g23:24|0",
+        "s:g23:24>g24:24|0",
+        "s:g24:24>g25:24|0",
+        "s:g25:24>g26:24|0",
+        "s:g26:24>g27:24|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:1:4",
+      "nominal_cost_s": 358.77503851922575,
+      "od": [
+        "45",
+        "134"
+      ],
+      "path": [
+        "s:g15:18>g15:19|1",
+        "s:g14:18>g15:18|1",
+        "s:g13:18>g14:18|1",
+        "s:g12:18>g13:18|1",
+        "s:g11:18>g12:18|1",
+        "s:g10:18>g11:18|1",
+        "s:g10:18>g10:19|0",
+        "s:g10:19>g10:20|0",
+        "b:g10:20>g10:22|0",
+        "s:g10:22>g10:23|0",
+        "s:g10:23>g10:24|0",
+        "s:g10:24>g11:24|0",
+        "s:g11:24>g12:24|0",
+        "s:g12:24>g13:24|0",
+        "s:g13:24>g14:24|0",
+        "s:g14:24>g15:24|0",
+        "s:g15:24>g16:24|0",
+        "s:g16:24>g17:24|0",
+        "s:g17:24>g18:24|0",
+        "s:g18:24>g19:24|0",
+        "s:g19:24>g20:24|0",
+        "s:g20:24>g21:24|0",
+        "s:g21:24>g22:24|0",
+        "s:g22:24>g23:24|0",
+        "s:g23:24>g24:24|0",
+        "s:g24:24>g25:24|0",
+        "s:g25:24>g26:24|0",
+        "s:g26:24>g27:24|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:1:5",
+      "nominal_cost_s": 358.77503851922575,
+      "od": [
+        "45",
+        "134"
+      ],
+      "path": [
+        "s:g15:18>g15:19|1",
+        "s:g14:18>g15:18|1",
+        "s:g13:18>g14:18|1",
+        "s:g12:18>g13:18|1",
+        "s:g11:18>g12:18|1",
+        "s:g10:18>g11:18|1",
+        "s:g10:18>g10:19|0",
+        "s:g10:19>g10:20|0",
+        "b:g10:20>g10:22|0",
+        "s:g10:22>g10:23|0",
+        "s:g10:23>g10:24|0",
+        "s:g10:24>g11:24|0",
+        "s:g11:24>g12:24|0",
+        "s:g12:24>g13:24|0",
+        "s:g13:24>g14:24|0",
+        "s:g14:24>g15:24|0",
+        "s:g15:24>g16:24|0",
+        "s:g16:24>g17:24|0",
+        "s:g17:24>g18:24|0",
+        "s:g18:24>g19:24|0",
+        "s:g19:24>g20:24|0",
+        "s:g20:24>g21:24|0",
+        "s:g21:24>g22:24|0",
+        "s:g22:24>g23:24|0",
+        "s:g23:24>g24:24|0",
+        "s:g24:24>g25:24|0",
+        "s:g25:24>g26:24|0",
+        "s:g26:24>g27:24|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:0:0",
+      "nominal_cost_s": 250.40561554776062,
+      "od": [
+        "79",
+        "45"
+      ],
+      "path": [
+        "s:g1:23>g2:23|0",
+        "s:g2:23>g3:23|0",
+        "s:g3:23>g4:23|0",
+        "s:g4:23>g5:23|0",
+        "s:g5:23>g6:23|0",
+        "s:g6:23>g7:23|0",
+        "s:g7:23>g8:23|0",
+        "s:g8:23>g9:23|0",
+        "s:g10:23>g9:23|1",
+        "s:g10:22>g10:23|1",
+        "b:g10:20>g10:22|1",
+        "s:g10:19>g10:20|1",
+        "s:g10:18>g10:19|1",
+        "s:g10:18>g11:18|0",
+        "s:g11:18>g12:18|0",
+        "s:g12:18>g13:18|0",
+        "s:g13:18>g14:18|0",
+        "s:g14:18>g15:18|0",
+        "s:g15:18>g15:19|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:0:1",
+      "nominal_cost_s": 250.40561554776062,
+      "od": [
+        "79",
+        "45"
+      ],
+      "path": [
+        "s:g1:23>g2:23|0",
+        "s:g2:23>g3:23|0",
+        "s:g3:23>g4:23|0",
+        "s:g4:23>g5:23|0",
+        "s:g5:23>g6:23|0",
+        "s:g6:23>g7:23|0",
+        "s:g7:23>g8:23|0",
+        "s:g8:23>g9:23|0",
+        "s:g10:23>g9:23|1",
+        "s:g10:22>g10:23|1",
+        "b:g10:20>g10:22|1",
+        "s:g10:19>g10:20|1",
+        "s:g10:18>g10:19|1",
+        "s:g10:18>g11:18|0",
+        "s:g11:18>g12:18|0",
+        "s:g12:18>g13:18|0",
+        "s:g13:18>g14:18|0",
+        "s:g14:18>g15:18|0",
+        "s:g15:18>g15:19|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:0:2",
+      "nominal_cost_s": 250.40561554776062,
+      "od": [
+        "79",
+        "45"
+      ],
+      "path": [
+        "s:g1:23>g2:23|0",
+        "s:g2:23>g3:23|0",
+        "s:g3:23>g4:23|0",
+        "s:g4:23>g5:23|0",
+        "s:g5:23>g6:23|0",
+        "s:g6:23>g7:23|0",
+        "s:g7:23>g8:23|0",
+        "s:g8:23>g9:23|0",
+        "s:g10:23>g9:23|1",
+        "s:g10:22>g10:23|1",
+        "b:g10:20>g10:22|1",
+        "s:g10:19>g10:20|1",
+        "s:g10:18>g10:19|1",
+        "s:g10:18>g11:18|0",
+        "s:g11:18>g12:18|0",
+        "s:g12:18>g13:18|0",
+        "s:g13:18>g14:18|0",
+        "s:g14:18>g15:18|0",
+        "s:g15:18>g15:19|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:0:3",
+      "nominal_cost_s": 250.40561554776062,
+      "od": [
+        "79",
+        "45"
+      ],
+      "path": [
+        "s:g1:23>g2:23|0",
+        "s:g2:23>g3:23|0",
+        "s:g3:23>g4:23|0",
+        "s:g4:23>g5:23|0",
+        "s:g5:23>g6:23|0",
+        "s:g6:23>g7:23|0",
+        "s:g7:23>g8:23|0",
+        "s:g8:23>g9:23|0",
+        "s:g10:23>g9:23|1",
+        "s:g10:22>g10:23|1",
+        "b:g10:20>g10:22|1",
+        "s:g10:19>g10:20|1",
+        "s:g10:18>g10:19|1",
+        "s:g10:18>g11:18|0",
+        "s:g11:18>g12:18|0",
+        "s:g12:18>g13:18|0",
+        "s:g13:18>g14:18|0",
+        "s:g14:18>g15:18|0",
+        "s:g15:18>g15:19|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:0:4",
+      "nominal_cost_s": 250.40561554776062,
+      "od": [
+        "79",
+        "45"
+      ],
+      "path": [
+        "s:g1:23>g2:23|0",
+        "s:g2:23>g3:23|0",
+        "s:g3:23>g4:23|0",
+        "s:g4:23>g5:23|0",
+        "s:g5:23>g6:23|0",
+        "s:g6:23>g7:23|0",
+        "s:g7:23>g8:23|0",
+        "s:g8:23>g9:23|0",
+        "s:g10:23>g9:23|1",
+        "s:g10:22>g10:23|1",
+        "b:g10:20>g10:22|1",
+        "s:g10:19>g10:20|1",
+        "s:g10:18>g10:19|1",
+        "s:g10:18>g11:18|0",
+        "s:g11:18>g12:18|0",
+        "s:g12:18>g13:18|0",
+        "s:g13:18>g14:18|0",
+        "s:g14:18>g15:18|0",
+        "s:g15:18>g15:19|0"
+      ]
+    },
+    {
+      "id": "fixed-ring:0:5",
+      "nominal_cost_s": 250.40561554776062,
+      "od": [
+        "79",
+        "45"
+      ],
+      "path": [
+        "s:g1:23>g2:23|0",
+        "s:g2:23>g3:23|0",
+        "s:g3:23>g4:23|0",
+        "s:g4:23>g5:23|0",
+        "s:g5:23>g6:23|0",
+        "s:g6:23>g7:23|0",
+        "s:g7:23>g8:23|0",
+        "s:g8:23>g9:23|0",
+        "s:g10:23>g9:23|1",
+        "s:g10:22>g10:23|1",
+        "b:g10:20>g10:22|1",
+        "s:g10:19>g10:20|1",
+        "s:g10:18>g10:19|1",
+        "s:g10:18>g11:18|0",
+        "s:g11:18>g12:18|0",
+        "s:g12:18>g13:18|0",
+        "s:g13:18>g14:18|0",
+        "s:g14:18>g15:18|0",
+        "s:g15:18>g15:19|0"
+      ]
+    }
+  ],
+  "original_transport_ticks": 0,
+  "original_v03": "BLOCKED_UNCHANGED",
+  "quanta_per_person": 16000000000,
+  "schedule_identity": "61bf90204d22e3442c565f3f62b8ef4cba7d7be3e74b1d33e6c8bcf96208c920",
+  "schema": "metroflow_akm2_g06_v0",
+  "scope": "static original service upper bound and separate authored paired-service feasible allocation; no transport tick, no product release",
+  "source_unsupported_legs_native": 610820,
+  "static_identity": "b9ae726dc88fce21a5c51ec590a42c83c7dc8c317e97040b791dfdcbcdf9224d",
+  "status": "VERIFIED_SCOPED"
+}
