@@ -896,4 +896,4 @@ mod window_tests {
 }
 
 mod economy;
-pub use economy::{execute_economy, Economy, Options as EconomyOptions};
+pub use economy::{execute_economy, execute_economy_probed, Economy, Options as EconomyOptions};

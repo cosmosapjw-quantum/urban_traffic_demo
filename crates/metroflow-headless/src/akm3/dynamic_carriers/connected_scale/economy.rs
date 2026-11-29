@@ -73,6 +73,7 @@ pub struct EconomyWork {
     pub snapshot_s: f64,
     pub checkpoint_s: f64,
     pub physical_s: f64,
+    pub hot_loop_alloc_realloc_requested_bytes: Option<[u64; 3]>,
 }
 #[derive(Debug, Serialize)]
 pub struct Economy {
@@ -154,6 +155,16 @@ pub fn execute_economy(
     resume: Option<&Path>,
     sample: bool,
 ) -> Result<Economy> {
+    execute_economy_probed(p, o, checkpoint, resume, sample, None)
+}
+pub fn execute_economy_probed(
+    p: Plan,
+    o: Options,
+    checkpoint: Option<&Path>,
+    resume: Option<&Path>,
+    sample: bool,
+    probe: Option<fn() -> [u64; 3]>,
+) -> Result<Economy> {
     if !matches!(o.threads, 1 | 2 | 4 | 8)
         || (!o.parallel_snapshot && o.threads != 1)
         || (o.simd && !o.fused)
@@ -188,9 +199,12 @@ pub fn execute_economy(
     let mut checkpoint_bytes = None;
     let mut samples = Vec::with_capacity(if sample { 4096 } else { 0 });
     ec.initialization_s = begin.elapsed().as_secs_f64();
+    let loop_alloc = probe.map(|f| f());
+    let mut excluded = [0u64; 3];
     let loop_start = Instant::now();
     while state.tick < input.horizon {
         if state.tick == am || state.tick == pm {
+            let before = probe.map(|f| f());
             let t = Instant::now();
             snapshots.push(snapshot(&p, &state, &walks, false, &identity, o, &mut ec)?);
             ec.snapshot_s += t.elapsed().as_secs_f64();
@@ -199,6 +213,12 @@ pub fn execute_economy(
                     let t = Instant::now();
                     checkpoint_bytes = Some(save(&state, input, path)?);
                     ec.checkpoint_s += t.elapsed().as_secs_f64();
+                }
+            }
+            if let (Some(a), Some(f)) = (before, probe) {
+                let b = f();
+                for i in 0..3 {
+                    excluded[i] += b[i] - a[i];
                 }
             }
         }
@@ -225,6 +245,12 @@ pub fn execute_economy(
     }
     ec.simulation_s =
         (loop_start.elapsed().as_secs_f64() - ec.snapshot_s - ec.checkpoint_s).max(0.);
+    if let (Some(a), Some(f)) = (loop_alloc, probe) {
+        let b = f();
+        ec.hot_loop_alloc_realloc_requested_bytes =
+            Some(std::array::from_fn(|i| b[i] - a[i] - excluded[i]));
+    }
+
     let t = Instant::now();
     state.settle_indexed(input, scratch.manifest.as_mut().unwrap())?;
     snapshots.push(snapshot(&p, &state, &walks, true, &identity, o, &mut ec)?);
