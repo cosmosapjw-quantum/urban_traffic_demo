@@ -591,3 +591,449 @@ mod tests {
         assert!(r["links_on_routes"].as_u64().unwrap() > 1000);
     }
 }
+
+use std::io::{BufReader, BufWriter, Seek, SeekFrom};
+const MAGIC: &[u8; 8] = b"MFK11ST1";
+const MAX_CHECKPOINT: u64 = 512 * 1024 * 1024;
+struct DigestWriter<W> {
+    inner: W,
+    h: Sha256,
+    n: u64,
+}
+impl<W: Write> Write for DigestWriter<W> {
+    fn write(&mut self, b: &[u8]) -> std::io::Result<usize> {
+        if self.n.saturating_add(b.len() as u64) > MAX_CHECKPOINT {
+            return Err(std::io::Error::other("K11 state byte cap"));
+        }
+        let n = self.inner.write(b)?;
+        self.h.update(&b[..n]);
+        self.n += n as u64;
+        Ok(n)
+    }
+    fn flush(&mut self) -> std::io::Result<()> {
+        self.inner.flush()
+    }
+}
+struct DigestReader<R> {
+    inner: R,
+    h: Sha256,
+    n: u64,
+}
+impl<R: Read> Read for DigestReader<R> {
+    fn read(&mut self, b: &mut [u8]) -> std::io::Result<usize> {
+        let n = self.inner.read(b)?;
+        self.h.update(&b[..n]);
+        self.n += n as u64;
+        Ok(n)
+    }
+}
+fn io_error(e: std::io::Error) -> String {
+    e.to_string()
+}
+fn state_digest(s: &State) -> Result<(String, u64)> {
+    let mut w = DigestWriter {
+        inner: std::io::sink(),
+        h: Sha256::new(),
+        n: 0,
+    };
+    serde_json::to_writer(&mut w, s).map_err(|e| e.to_string())?;
+    Ok((format!("{:x}", w.h.finalize()), w.n))
+}
+fn save_state(s: &State, path: &Path) -> Result<(String, u64, u64)> {
+    let tmp = path.with_extension(format!("stage.{}", std::process::id()));
+    let f = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&tmp)
+        .map_err(io_error)?;
+    let mut file = BufWriter::with_capacity(65536, f);
+    file.write_all(MAGIC)
+        .and_then(|_| file.write_all(&[0u8; 40]))
+        .map_err(io_error)?;
+    let mut w = DigestWriter {
+        inner: &mut file,
+        h: Sha256::new(),
+        n: 0,
+    };
+    serde_json::to_writer(&mut w, s).map_err(|e| e.to_string())?;
+    w.flush().map_err(io_error)?;
+    let n = w.n;
+    let h = w.h.finalize();
+    file.seek(SeekFrom::Start(8))
+        .and_then(|_| file.write_all(&n.to_le_bytes()))
+        .and_then(|_| file.write_all(&h))
+        .and_then(|_| file.flush())
+        .map_err(io_error)?;
+    file.get_ref().sync_all().map_err(io_error)?;
+    drop(file);
+    fs::rename(&tmp, path).map_err(io_error)?;
+    File::open(
+        path.parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or(Path::new(".")),
+    )
+    .and_then(|f| f.sync_all())
+    .map_err(io_error)?;
+    Ok((format!("{:x}", h), n, n + 48))
+}
+fn load_state(input: &Input, identity: &str, path: &Path) -> Result<State> {
+    let mut f = File::open(path).map_err(io_error)?;
+    let mut magic = [0; 8];
+    let mut b = [0; 8];
+    let mut expected = [0; 32];
+    f.read_exact(&mut magic)
+        .and_then(|_| f.read_exact(&mut b))
+        .and_then(|_| f.read_exact(&mut expected))
+        .map_err(io_error)?;
+    let n = u64::from_le_bytes(b);
+    if &magic != MAGIC || n > MAX_CHECKPOINT || f.metadata().map_err(io_error)?.len() != n + 48 {
+        return Err("K11 checkpoint framing or bound".into());
+    }
+    let mut r = DigestReader {
+        inner: BufReader::with_capacity(65536, f.take(n)),
+        h: Sha256::new(),
+        n: 0,
+    };
+    let state: State = serde_json::from_reader(&mut r).map_err(|e| e.to_string())?;
+    if r.n != n || r.h.finalize().as_slice() != expected {
+        return Err("K11 checkpoint payload digest".into());
+    }
+    state.validate_against(input, identity)?;
+    Ok(state)
+}
+fn proc_bytes(key: &str) -> Option<u64> {
+    let raw = fs::read_to_string("/proc/self/status").ok()?;
+    raw.lines()
+        .find_map(|l| l.strip_prefix(key))?
+        .split_whitespace()
+        .next()?
+        .parse::<u64>()
+        .ok()?
+        .checked_mul(1024)
+}
+pub fn address_cap() -> Result<u64> {
+    let raw = fs::read_to_string("/proc/self/limits").map_err(io_error)?;
+    let cap = raw
+        .lines()
+        .find_map(|l| l.strip_prefix("Max address space"))
+        .ok_or("address space limit absent")?
+        .split_whitespace()
+        .next()
+        .ok_or("address space limit")?
+        .parse::<u64>()
+        .map_err(|_| "finite address space cap required")?;
+    if cap > 6 * 1024u64.pow(3) {
+        return Err("K11 research requires <=6GiB AS".into());
+    }
+    Ok(cap)
+}
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
+struct OwnerLedger {
+    supported_q: u64,
+    completed_q: u64,
+    scheduled_q: u64,
+    scheduled_incomplete_q: u64,
+    future_q: u64,
+    waiting_owner_q: u64,
+    onboard_owner_q: u64,
+    egress_owner_q: u64,
+    done_owner_q: u64,
+    complete_chain_q: u64,
+}
+fn owner_ledger(x: &Input, s: &State, class: Class) -> Result<OwnerLedger> {
+    let mut l = OwnerLedger::default();
+    for (p, z) in x
+        .people
+        .iter()
+        .zip(&s.people)
+        .filter(|(p, _)| p.class == class)
+    {
+        l.supported_q += p.q * p.legs.len() as u64;
+        l.completed_q += p.q * z.completed.len() as u64;
+        l.scheduled_q += p.q * p.legs.iter().filter(|leg| leg.release < s.tick).count() as u64;
+        l.complete_chain_q += p.q * (z.completed.len() / 2) as u64;
+        *match z.phase {
+            Phase::Waiting { .. } => &mut l.waiting_owner_q,
+            Phase::On { .. } => &mut l.onboard_owner_q,
+            Phase::Egress { .. } => &mut l.egress_owner_q,
+            Phase::Done => &mut l.done_owner_q,
+        } += p.q;
+    }
+    l.scheduled_incomplete_q = l
+        .scheduled_q
+        .checked_sub(l.completed_q)
+        .ok_or("completion before request")?;
+    l.future_q = l
+        .supported_q
+        .checked_sub(l.scheduled_q)
+        .ok_or("schedule mass")?;
+    if 2 * sum([
+        l.waiting_owner_q,
+        l.onboard_owner_q,
+        l.egress_owner_q,
+        l.done_owner_q,
+    ])? != l.supported_q
+    {
+        return Err("owner stock partition".into());
+    }
+    Ok(l)
+}
+fn snapshot(
+    p: &PreflightPlan,
+    s: &State,
+    identity: &str,
+    digest: String,
+    bytes: u64,
+) -> Result<Value> {
+    let x = &p.road;
+    let car = owner_ledger(x, s, Class::Car)?;
+    let bus = owner_ledger(x, s, Class::Bus)?;
+    if car.supported_q != p.census.car_supported_q || bus.supported_q != p.census.bus_supported_q {
+        return Err("source and physical owner stock".into());
+    }
+    let mut counts = [0u64; 6];
+    let (mut dispatched, mut delivered) = (0u64, 0u64);
+    for (i, r) in s.runs.iter().enumerate() {
+        counts[match r.status {
+            RunStatus::Planned => 0,
+            RunStatus::Active => 1,
+            RunStatus::Done => 2,
+            RunStatus::Cancelled => 3,
+            RunStatus::Disabled => 4,
+        }] += 1;
+        if r.actual_depart.is_some() {
+            counts[5] += 1;
+            dispatched += x.rank(i);
+        }
+        delivered += r.delivered;
+    }
+    let live = sum(s.ds.iter().map(Delay::occupied))?;
+    let pending = sum(s.pending.iter().flat_map(|q| q.iter()).map(|p| p.len()))?;
+    if dispatched != sum([live, pending, delivered])? || counts[5] != counts[1] + counts[2] {
+        return Err("weighted rank stock partition".into());
+    }
+    let mut cg = [0u64; 3];
+    for (c, z) in x.cargo.iter().zip(&s.cargo) {
+        cg[match z {
+            CargoState::Waiting => 0,
+            CargoState::On { .. } => 1,
+            CargoState::Delivered { .. } => 2,
+        }] += c.grams;
+    }
+    if sum(cg)? != p.census.cargo_supported_g {
+        return Err("cargo source partition".into());
+    }
+    let a = sum(s.ds.iter().map(|d| d.now.a))?;
+    let b = sum(s.ds.iter().map(|d| d.now.b))?;
+    if a.checked_sub(b) != Some(live) {
+        return Err("road aggregate partition".into());
+    }
+    Ok(
+        json!({"tick":s.tick,"time_s":s.tick as f64/HZ as f64,"state_sha256":digest,"canonical_state_bytes":bytes,"input_sha256":identity,
+ "car":car,"bus":bus,"source_unassessed_q":{"car":p.census.car_unassessed_q,"bus":p.census.bus_unassessed_q,"noncar":p.census.noncar_unassessed_q},
+ "cargo":{"waiting_g":cg[0],"loaded_g":cg[1],"delivered_g":cg[2],"unassessed_g":p.census.cargo_unassessed_g},
+ "runs":{"planned":counts[0],"active":counts[1],"done":counts[2],"cancelled":counts[3],"disabled":counts[4],"dispatched":counts[5]},
+ "rank":{"dispatched":dispatched,"delivered":delivered,"live":live,"pending":pending,"road_entered":a,"road_exited":b},
+ "links_used":s.ds.iter().filter(|d|d.now.a>0).count(),"links_occupied":s.ds.iter().filter(|d|d.occupied()>0).count(),
+ "events":s.events.len(),"span_rows":s.queues.iter().chain(s.pending.iter()).map(|q|q.len()).sum::<usize>(),"ring_slots":s.ds.iter().map(Delay::slots).sum::<usize>()}),
+    )
+}
+fn next_empty(input: &Input, s: &State, cal: &[usize], sc: &Scratch, target: u64) -> Option<u64> {
+    if s.queues.iter().any(|q| !q.is_empty()) || s.pending.iter().any(|q| !q.is_empty()) {
+        return None;
+    }
+    let mut next = target;
+    if let Some(&r) = cal.get(s.cursor) {
+        next = next.min(input.trips[r].depart);
+    }
+    if let Some((due, _)) = sc.manifest.as_ref()?.due.first_key_value() {
+        next = next.min(*due);
+    }
+    if next <= s.tick || next % input.step != 0 || (next - s.tick) / input.step < 8 {
+        return None;
+    }
+    Some(next)
+}
+pub fn execute_prefix(
+    p: PreflightPlan,
+    end_s: u64,
+    checkpoint: &Path,
+    prior: Option<&Path>,
+    progress: &Path,
+    optimized: bool,
+) -> Result<Value> {
+    let begin = Instant::now();
+    let cap = address_cap()?;
+    if checkpoint.exists()
+        || progress.exists()
+        || prior.is_some_and(|p| p == checkpoint)
+        || end_s > 86400
+        || end_s == 0
+    {
+        return Err("preflight output or horizon".into());
+    }
+    let x = &p.road;
+    let plan = plan_receipt(&p)?;
+    let identity = string(&plan["input_sha"])?.to_owned();
+    let t = Instant::now();
+    let mut state = if let Some(path) = prior {
+        load_state(x, &identity, path)?
+    } else {
+        State::new(x)?
+    };
+    let start = state.tick;
+    let end = end_s * HZ;
+    let load_s = t.elapsed().as_secs_f64();
+    if start >= end || end % x.step != 0 {
+        return Err("prefix clock".into());
+    }
+    let cal = order(x);
+    let mut sc = Scratch::new(x.edges.len());
+    sc.manifest = Some(manifest_index::ManifestIndex::new(x, &state)?);
+    sc.fused_budgets = optimized;
+    let mut work = Work::default();
+    let mut executed = 0u64;
+    let mut skipped = 0u64;
+    let mut rows = vec![];
+    let mut phase_file = BufWriter::new(
+        OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(progress)
+            .map_err(io_error)?,
+    );
+    let mut targets = [
+        21600u64, 25200, 28800, 32400, 39600, 57600, 61200, 64800, 72000, 86400,
+    ]
+    .into_iter()
+    .map(|t| t * HZ)
+    .filter(|&t| start < t && t < end)
+    .collect::<Vec<_>>();
+    targets.push(end);
+    let init_s = begin.elapsed().as_secs_f64();
+    let mut last_checkpoint = 0u64;
+    for target in targets {
+        let phase_start = state.tick;
+        let clock = Instant::now();
+        let a = executed;
+        let b = skipped;
+        while state.tick < target {
+            if optimized {
+                if let Some(next) = next_empty(x, &state, &cal, &sc, target) {
+                    let n = (next - state.tick) / x.step;
+                    for d in &mut state.ds {
+                        d.advance_empty(n as usize)?;
+                    }
+                    state.tick = next;
+                    work.steps += n;
+                    skipped += n;
+                    continue;
+                }
+            }
+            state.step(x, &cal, CalendarMode::Indexed, &mut sc, &mut work)?;
+            executed += 1;
+        }
+        // At prefix endpoints preserve the exact pre-settle state, not an inclusive
+        // completion adjustment that would alter the continuation.
+        if state.tick == DAY {
+            state.settle_indexed(x, sc.manifest.as_mut().unwrap())?;
+        }
+        let advance_s = clock.elapsed().as_secs_f64();
+        let clock = Instant::now();
+        state.validate_against(x, &identity)?;
+        let validation_s = clock.elapsed().as_secs_f64();
+        let clock = Instant::now();
+        let save = target == end || target == 28800 * HZ || target == 61200 * HZ;
+        let (digest, n, file_bytes) = if save {
+            let v = save_state(&state, checkpoint)?;
+            last_checkpoint = target;
+            v
+        } else {
+            let (h, n) = state_digest(&state)?;
+            (h, n, 0)
+        };
+        let checkpoint_or_digest_s = clock.elapsed().as_secs_f64();
+        let mut snap = snapshot(&p, &state, &identity, digest, n)?;
+        let obj = snap.as_object_mut().unwrap();
+        for (k, v) in [
+            ("phase_start_s", json!(phase_start as f64 / HZ as f64)),
+            ("advance_s", json!(advance_s)),
+            ("validation_s", json!(validation_s)),
+            ("checkpoint_or_digest_s", json!(checkpoint_or_digest_s)),
+            ("checkpoint_bytes", json!(file_bytes)),
+            ("executed_steps", json!(executed - a)),
+            ("skipped_steps", json!(skipped - b)),
+            ("peak_rss_bytes", json!(proc_bytes("VmHWM:"))),
+            ("peak_as_bytes", json!(proc_bytes("VmPeak:"))),
+        ] {
+            obj.insert(k.into(), v);
+        }
+        serde_json::to_writer(&mut phase_file, &snap).map_err(|e| e.to_string())?;
+        phase_file
+            .write_all(b"\n")
+            .and_then(|_| phase_file.flush())
+            .map_err(io_error)?;
+        phase_file.get_ref().sync_all().map_err(io_error)?;
+        eprintln!(
+            "K11 phase {:.0}s: advance {:.3}s, state bytes {}, used links {}, active runs {}",
+            target as f64 / HZ as f64,
+            advance_s,
+            n,
+            snap["links_used"],
+            snap["runs"]["active"]
+        );
+        rows.push(snap);
+    }
+    if work.steps != executed + skipped
+        || work.steps != (end - start) / x.step
+        || last_checkpoint != end
+    {
+        return Err("prefix logical step census".into());
+    }
+    Ok(
+        json!({"schema":"metroflow_akm3_k11_preflight_v0","model_identity":MODEL,"status":"WEIGHTED_PREFIX_EXECUTED_SCOPED","plan":plan,
+ "start_s":start as f64/HZ as f64,"time_s":end_s,"optimized":optimized,"init_s":init_s,"state_init_or_load_s":load_s,"phases":rows,"logical_steps":work.steps,"executed_steps":executed,"skipped_steps":skipped,
+ "road_work":work,"index_work":sc.manifest.unwrap().work,"wall_s":begin.elapsed().as_secs_f64(),"peak_rss_bytes":proc_bytes("VmHWM:"),"peak_as_bytes":proc_bytes("VmPeak:"),"address_space_limit_bytes":cap,
+ "original_v03":"BLOCKED_UNCHANGED","release_accepted":false,"original_transport_ticks":0,"python_runtime_dependency":"none","scope":"distinct source-derived weighted research closure; original noncar/intrazonal/unserved bus remain unassessed"}),
+    )
+}
+pub fn recover(p: PreflightPlan, cp: &Path) -> Result<Value> {
+    let begin = Instant::now();
+    let cap = address_cap()?;
+    let plan = plan_receipt(&p)?;
+    let identity = string(&plan["input_sha"])?;
+    let state = load_state(&p.road, identity, cp)?;
+    let (h, n) = state_digest(&state)?;
+    let snap = snapshot(&p, &state, identity, h, n)?;
+    Ok(
+        json!({"schema":"metroflow_akm3_k11_recovery_v0","model_identity":MODEL,"status":"RECOVERED_WEIGHTED_ONLY","plan":plan,"snapshot":snap,"wall_s":begin.elapsed().as_secs_f64(),"address_space_limit_bytes":cap,"peak_rss_bytes":proc_bytes("VmHWM:"),"peak_as_bytes":proc_bytes("VmPeak:"),"release_accepted":false,"original_transport_ticks":0}),
+    )
+}
+#[cfg(test)]
+mod codec_tests {
+    use super::*;
+    #[test]
+    fn framed_stream_exact_and_rejects_corruption() {
+        let x = small("robust_red", 4).unwrap();
+        let mut s = State::new(&x).unwrap();
+        let c = order(&x);
+        let mut sc = Scratch::new(x.edges.len());
+        let mut w = Work::default();
+        while s.tick < 12 * HZ {
+            s.step(&x, &c, CalendarMode::Indexed, &mut sc, &mut w)
+                .unwrap();
+        }
+        let p = std::env::temp_dir().join(format!("k11-codec-{}.bin", std::process::id()));
+        let (digest, n, bytes) = save_state(&s, &p).unwrap();
+        assert_eq!(state_digest(&s).unwrap(), (digest.clone(), n));
+        assert_eq!(sha(&s).unwrap(), digest);
+        assert_eq!(bytes, n + 48);
+        assert_eq!(s, load_state(&x, &s.input_sha, &p).unwrap());
+        let mut f = OpenOptions::new().write(true).open(&p).unwrap();
+        f.seek(SeekFrom::Start(16)).unwrap();
+        f.write_all(&[0; 32]).unwrap();
+        f.sync_all().unwrap();
+        assert!(load_state(&x, &s.input_sha, &p).is_err());
+        fs::remove_file(p).unwrap();
+    }
+}
