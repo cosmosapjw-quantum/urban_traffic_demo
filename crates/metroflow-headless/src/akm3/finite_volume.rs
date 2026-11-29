@@ -142,7 +142,7 @@ pub enum HistoryMode {
     Full,
     Ring,
 }
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub struct Delay {
     pub f: usize,
     pub b: usize,
@@ -240,6 +240,50 @@ impl Delay {
         self.hist[i] = self.now;
         Ok(())
     }
+
+    /// Validate a decoded bounded history against the fixed K04 geometry.
+    /// This checks structural and local recurrence constraints, not authenticity.
+    pub fn validate_ring(
+        &self,
+        length: u64,
+        segments: usize,
+        step: u64,
+        horizon: usize,
+        n: usize,
+    ) -> Result<()> {
+        let expected = Self::new(length, segments, step, horizon, HistoryMode::Ring)?;
+        if self.mode != HistoryMode::Ring
+            || self.f != expected.f
+            || self.b != expected.b
+            || self.k != expected.k
+            || self.c != expected.c
+            || self.n != n
+            || n > horizon
+            || self.hist.len() != expected.hist.len()
+            || self.hist[n % self.hist.len()] != self.now
+        {
+            return Err("delay checkpoint geometry or clock mismatch".into());
+        }
+        let start = n.saturating_sub(self.hist.len() - 1);
+        let mut previous: Option<Totals> = None;
+        for j in start..=n {
+            let x = self.hist[j % self.hist.len()];
+            if x.a < x.b || x.a - x.b > self.k || (j == 0 && x != Totals::default()) {
+                return Err("delay checkpoint cone".into());
+            }
+            if let Some(p) = previous {
+                if x.a < p.a || x.b < p.b || x.a - p.a > self.c || x.b - p.b > self.c {
+                    return Err("delay checkpoint increments".into());
+                }
+            }
+            previous = Some(x);
+        }
+        if n < self.hist.len() - 1 && self.hist[n + 1..].iter().any(|x| *x != Totals::default()) {
+            return Err("delay checkpoint unused slots".into());
+        }
+        self.budgets()?;
+        Ok(())
+    }
     pub fn occupied(&self) -> u64 {
         self.now.a - self.now.b
     }
@@ -317,5 +361,26 @@ mod composition_tests {
                 assert_eq!(a, chain(k, step, HistoryMode::Ring));
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod checkpoint_tests {
+    use super::*;
+    #[test]
+    fn ring_checkpoint_roundtrip_and_reject_corruption() {
+        let mut d = Delay::new(10, 1, 4, 100, HistoryMode::Ring).unwrap();
+        for _ in 0..40 {
+            let (a, b) = d.budgets().unwrap();
+            d.commit(b, a).unwrap();
+        }
+        let j = serde_json::to_vec(&d).unwrap();
+        let restored: Delay = serde_json::from_slice(&j).unwrap();
+        restored.validate_ring(10, 1, 4, 100, 40).unwrap();
+        assert_eq!(d, restored);
+        let mut invalid = restored.clone();
+        invalid.now.a += 1;
+        assert!(invalid.validate_ring(10, 1, 4, 100, 40).is_err());
+        assert!(restored.validate_ring(20, 1, 4, 100, 40).is_err());
     }
 }
