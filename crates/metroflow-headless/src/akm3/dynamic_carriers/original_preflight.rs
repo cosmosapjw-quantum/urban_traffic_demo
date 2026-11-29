@@ -1039,3 +1039,22 @@ mod codec_tests {
 }
 
 mod terminal;
+
+/// Separate final-state decode and exhaustive obligation accounting.  No
+/// advancement, no new model, and never an original V03 release verdict.
+pub fn recover_terminal(p: PreflightPlan, cp: &Path) -> Result<Value> {
+    let begin = Instant::now();
+    let cap = address_cap()?;
+    let plan = plan_receipt(&p)?;
+    let identity = string(&plan["input_sha"])?;
+    let s = load_state(&p.road, identity, cp)?;
+    let l = terminal::ledger(&p, &s)?;
+    let (h, n) = state_digest(&s)?;
+    let snap = snapshot(&p, &s, identity, h, n)?;
+    Ok(
+        json!({"schema":"metroflow_akm3_k12_terminal_recovery_v0","status":"RECOVERED_FULL_DAY_RESEARCH_ONLY","model_identity":MODEL,
+      "snapshot":snap,"terminal_ledger":l,"plan":plan,"time_s":86400,"wall_s":begin.elapsed().as_secs_f64(),
+      "address_space_limit_bytes":cap,"peak_rss_bytes":proc_bytes("VmHWM:"),"peak_as_bytes":proc_bytes("VmPeak:"),
+      "original_v03":"BLOCKED_UNCHANGED","original_transport_ticks":0,"release_accepted":false,"python_runtime_dependency":"none"}),
+    )
+}
