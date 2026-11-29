@@ -86,7 +86,7 @@
 
 ## K07 동역학적 다차종·환승·화물 결합
 - 선행: K06; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/2
 - 연구 질문: 실제 carrier 도착에서 사람·화물·다음 leg가 인과적으로 발전하는가?
 - 이론 및 증명: Persistent owner DAG, readiness=max(parent actual arrival+dwell,scheduled release), distinct stock location/in-flight, capacity/transfer constraints. No double boarding, teleport, same-tick feedback. Actual arrival event only completion; chain J and leg A separately.
 - 구현: Extend G09 service ownership to general K05 network; use native v1_journey, G07/G11 metrics, event queue; no Python drivers.

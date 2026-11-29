@@ -14,7 +14,7 @@ digraph AKM3 {
   K04 -> K05;
   K06 [label="K06 실제 서비스 registry와 multi-modal 활동 가능성 [VERIFIED_SCOPED]"];
   K05 -> K06;
-  K07 [label="K07 동역학적 다차종·환승·화물 결합 [PLANNED]"];
+  K07 [label="K07 동역학적 다차종·환승·화물 결합 [VERIFIED_SCOPED]"];
   K06 -> K07;
   K08 [label="K08 실제 passage 기반 routing·활동·도시발전 [PLANNED]"];
   K07 -> K08;

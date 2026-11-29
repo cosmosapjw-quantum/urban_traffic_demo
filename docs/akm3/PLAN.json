@@ -164,8 +164,8 @@
         "K06"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "실제 carrier 도착에서 사람·화물·다음 leg가 인과적으로 발전하는가?",
       "theory": "Persistent owner DAG, readiness=max(parent actual arrival+dwell,scheduled release), distinct stock location/in-flight, capacity/transfer constraints. No double boarding, teleport, same-tick feedback. Actual arrival event only completion; chain J and leg A separately.",
@@ -174,7 +174,8 @@
       "optimization": "batched manifests, sparse departure heap/calendar cursor, event-triggered owner activation, reuse seat blocks, deterministic indexed proposals.",
       "gate": "exact passenger/carrier/cargo ledgers; actual transfer chain and nonzero bus/cargo completion where supported; every incomplete owner retained; original structural unsupported separate.",
       "failure": "no reschedule/implicit completion. If particular mode unsupported report and do not claim full multi-modal acceptance.",
-      "python_port": "v1/journey.py,v1/release_runtime.py,v1/release_driver.py,sim/step.py,environment/demand.py"
+      "python_port": "v1/journey.py,v1/release_runtime.py,v1/release_driver.py,sim/step.py,environment/demand.py",
+      "evidence": "artifacts/akm3_k07_dynamic_carriers_20261129/C10_DISPOSITION.json"
     },
     {
       "id": "K08",
