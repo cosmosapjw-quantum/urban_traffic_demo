@@ -862,8 +862,27 @@ pub fn execute_prefix(
     progress: &Path,
     optimized: bool,
 ) -> Result<Value> {
+    execute_prefix_with_cut(p, end_s, checkpoint, prior, progress, optimized, None)
+}
+/// Same physical transition; optionally retain the committed 20h checkpoint
+/// during a fresh full-day execution. Later writes atomically replace the live
+/// checkpoint inode, not the cut.
+pub fn execute_prefix_with_cut(
+    p: PreflightPlan,
+    end_s: u64,
+    checkpoint: &Path,
+    prior: Option<&Path>,
+    progress: &Path,
+    optimized: bool,
+    cut20: Option<&Path>,
+) -> Result<Value> {
     let begin = Instant::now();
     let cap = address_cap()?;
+    if cut20.is_some_and(|c| {
+        c.exists() || c == checkpoint || c == progress || prior.is_some() || end_s != 86400
+    }) {
+        return Err("invalid full-day cut output contract".into());
+    }
     if checkpoint.exists()
         || progress.exists()
         || prior.is_some_and(|p| p == checkpoint)
@@ -943,10 +962,14 @@ pub fn execute_prefix(
         state.validate_against(x, &identity)?;
         let validation_s = clock.elapsed().as_secs_f64();
         let clock = Instant::now();
-        let save = target == end || target == 28800 * HZ || target == 61200 * HZ;
+        let at_cut = target == 72000 * HZ && cut20.is_some();
+        let save = target == end || target == 28800 * HZ || target == 61200 * HZ || at_cut;
         let (digest, n, file_bytes) = if save {
             let v = save_state(&state, checkpoint)?;
             last_checkpoint = target;
+            if at_cut {
+                retain_cut(checkpoint, cut20.unwrap())?;
+            }
             v
         } else {
             let (h, n) = state_digest(&state)?;
@@ -1009,9 +1032,41 @@ pub fn recover(p: PreflightPlan, cp: &Path) -> Result<Value> {
         json!({"schema":"metroflow_akm3_k11_recovery_v0","model_identity":MODEL,"status":"RECOVERED_WEIGHTED_ONLY","plan":plan,"snapshot":snap,"wall_s":begin.elapsed().as_secs_f64(),"address_space_limit_bytes":cap,"peak_rss_bytes":proc_bytes("VmHWM:"),"peak_as_bytes":proc_bytes("VmPeak:"),"release_accepted":false,"original_transport_ticks":0}),
     )
 }
+fn retain_cut(checkpoint: &Path, cut: &Path) -> Result<()> {
+    fs::hard_link(checkpoint, cut).map_err(io_error)?;
+    File::open(
+        cut.parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or(Path::new(".")),
+    )
+    .and_then(|f| f.sync_all())
+    .map_err(io_error)
+}
 #[cfg(test)]
 mod codec_tests {
     use super::*;
+    #[test]
+    fn immutable_cut_survives_atomic_replacement() {
+        let x = small("robust_red", 4).unwrap();
+        let mut s = State::new(&x).unwrap();
+        let p = std::env::temp_dir().join(format!("k12-main-{}.bin", std::process::id()));
+        let q = std::env::temp_dir().join(format!("k12-cut-{}.bin", std::process::id()));
+        save_state(&s, &p).unwrap();
+        retain_cut(&p, &q).unwrap();
+        assert!(retain_cut(&p, &q).is_err());
+        let original = fs::read(&q).unwrap();
+        let c = order(&x);
+        let mut sc = Scratch::new(x.edges.len());
+        let mut w = Work::default();
+        s.step(&x, &c, CalendarMode::Indexed, &mut sc, &mut w)
+            .unwrap();
+        save_state(&s, &p).unwrap();
+        assert_eq!(fs::read(&q).unwrap(), original);
+        assert_ne!(fs::read(&p).unwrap(), original);
+        assert_eq!(load_state(&x, &s.input_sha, &q).unwrap().tick, 0);
+        fs::remove_file(p).unwrap();
+        fs::remove_file(q).unwrap();
+    }
     #[test]
     fn framed_stream_exact_and_rejects_corruption() {
         let x = small("robust_red", 4).unwrap();
