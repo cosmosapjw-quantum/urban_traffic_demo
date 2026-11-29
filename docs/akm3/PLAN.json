@@ -84,8 +84,8 @@
         "K02"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "구간 이동 시 preferred speed와 actual speed를 혼동하지 않는 transfer가 가능한가?",
       "theory": "Carry (v_actual,v_pref,b,class,route,owner); at boundary v+ = v− (unless explicit modeled instantaneous collision law); relaxation v(t)=v*+(v0-v*)exp(-t/τ), exact frozen distance v*h+τ(v0-v*)(1-exp(-h/τ)); root of monotone integral with u>=0; stop case finite/infinite reach. Positivity, bounded acceleration and splitting/replay, no artificial re-initialization.",
@@ -94,7 +94,8 @@
       "optimization": "stable expm1, safeguarded Newton/bisection, cached coefficients; vectorized brackets and shared hazard, bounded workspace. Count all probes.",
       "gate": "no spurious velocity jump, actual distance and mass ledger, vacuum and frozen analytic limits. At least three dt values and error compared to independent reference; not assert global continuum.",
       "failure": "If stop/no arrival mark as residual, no forced positive speed; typed failures and preserve prior P1.",
-      "python_port": "v1/kinetics.py, ordered_lane.py, packet_network.py; adapt current Rust owner rather than translating obsolete engine line-by-line"
+      "python_port": "v1/kinetics.py, ordered_lane.py, packet_network.py; adapt current Rust owner rather than translating obsolete engine line-by-line",
+      "evidence": "artifacts/akm3_k03_velocity_transfer_20261129/C10_DISPOSITION.json"
     },
     {
       "id": "K04",

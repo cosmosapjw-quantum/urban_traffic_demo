@@ -6,7 +6,7 @@ digraph AKM3 {
   K00 -> K01;
   K02 [label="K02 P1과 pair closure의 동일 생성법칙 결합 [VERIFIED_SCOPED]"];
   K01 -> K02;
-  K03 [label="K03 구간 경계의 실제 속도·가속도 연속성 [PLANNED]"];
+  K03 [label="K03 구간 경계의 실제 속도·가속도 연속성 [VERIFIED_SCOPED]"];
   K02 -> K03;
   K04 [label="K04 공통 공간극한을 갖는 공급·저장 모형 [PLANNED]"];
   K03 -> K04;

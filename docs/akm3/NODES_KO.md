@@ -38,7 +38,7 @@
 
 ## K03 구간 경계의 실제 속도·가속도 연속성
 - 선행: K02; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/2
 - 연구 질문: 구간 이동 시 preferred speed와 actual speed를 혼동하지 않는 transfer가 가능한가?
 - 이론 및 증명: Carry (v_actual,v_pref,b,class,route,owner); at boundary v+ = v− (unless explicit modeled instantaneous collision law); relaxation v(t)=v*+(v0-v*)exp(-t/τ), exact frozen distance v*h+τ(v0-v*)(1-exp(-h/τ)); root of monotone integral with u>=0; stop case finite/infinite reach. Positivity, bounded acceleration and splitting/replay, no artificial re-initialization.
 - 구현: Reuse marked owner+credit and K02 generator. proposed velocity_transfer.rs. Use reference root solver, optional certified interval/bin only if same readiness; no per-vehicle full position production default.

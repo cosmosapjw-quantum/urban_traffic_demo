@@ -1,0 +1,28 @@
+{
+  "schema": "metroflow_akm3_k03_disposition_v0",
+  "status": "VERIFIED_SCOPED",
+  "decision": "BOUNDED_P1_FALLBACK",
+  "model_identity": "akm3-k03-frozen-entry-physical-stop-v0",
+  "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+  "candidate_selected": false,
+  "attempt": 1,
+  "local_gate": true,
+  "all_fine_network_drained": false,
+  "failure_classification": "MANDATORY_STOP_FROZEN_ENTRY_FINITE_HORIZON_NON_DRAINAGE",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "original_transport_ticks": 0,
+  "release_accepted": false,
+  "scope": "verified local velocity characteristic; rejected general-network mandatory-stop candidate; bounded P1 reference",
+  "next": "K04",
+  "unresolved": [
+    "common physical spatial supply and storage limit",
+    "moving junction transfer under receiving constraint",
+    "dynamic within-link target and closure coupling",
+    "acceleration continuity at physical transitions",
+    "original city 24h"
+  ],
+  "raw_sha256": "9316a301b2237eaada0893aa7af59197a9851df33216c95f5da36bd6cb51a118",
+  "summary_sha256": "02813a894b2e51374165adc9d642d4e3b1092033898cb615b65f74897d629a6f",
+  "benchmark_sha256": "deeb693d8ab5c446de709696c96c5c6efa49dffac732e2f90f73729297cdd198",
+  "independent_sha256": "a1633d747d3478c41bb9808d326a3e30987bae00b9a0bb6e74e6e086134ccc5d"
+}
