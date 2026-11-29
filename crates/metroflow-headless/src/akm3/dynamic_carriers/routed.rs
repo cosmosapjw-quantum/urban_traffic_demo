@@ -299,3 +299,35 @@ mod routed_tests {
         );
     }
 }
+
+#[cfg(test)]
+mod adversarial_route_tests {
+    use super::*;
+    struct Invalid;
+    impl PassagePolicy for Invalid {
+        fn observe(&mut self, _: &Input, _: &LinkPassage) -> Result<()> {
+            Ok(())
+        }
+        fn choose(
+            &mut self,
+            _: &Input,
+            _: usize,
+            _: usize,
+            _: u64,
+            _: &[usize],
+        ) -> Result<Option<Vec<usize>>> {
+            Ok(Some(vec![usize::MAX]))
+        }
+    }
+    #[test]
+    fn real_routed_kernel_rejects_nonphysical_replacement() {
+        let x = small("robust_red", 4).unwrap();
+        let turns = x
+            .trips
+            .iter()
+            .flat_map(|r| r.path.windows(2).map(|p| (p[0], p[1])))
+            .collect();
+        let e = execute_routed(&x, &turns, &mut Invalid).unwrap_err();
+        assert!(e.contains("illegal replacement"));
+    }
+}

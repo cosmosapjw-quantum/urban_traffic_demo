@@ -21,7 +21,6 @@ use std::{
 type Result<T> = std::result::Result<T, String>;
 const HZ: u64 = 32;
 const Q: u64 = 16_000_000_000;
-const SCALE: f64 = 120.;
 const CUTOFF: u32 = 100;
 const END: u64 = 260;
 const SLOW: u64 = 300;
@@ -990,5 +989,40 @@ mod growth_tests {
                 > g[0]["traffic"]["residents"].as_array().unwrap().len()
         );
         assert!(g.iter().all(|x| x["traffic"]["end_ready"] == true));
+    }
+}
+
+#[cfg(test)]
+mod causal_growth_tests {
+    use super::*;
+    #[test]
+    fn future_completions_do_not_enter_growth_receipt_and_same_stamp_rejected() {
+        let mut e = epoch(
+            &initial_residents(),
+            cfg(true, true, InfoArm::Wide),
+            CacheMode::Cached,
+            "prefix-test",
+        )
+        .unwrap();
+        let model = growth_model().unwrap();
+        let state = model.initial();
+        let a = growth_access(&model, &state, &e, 0).unwrap();
+        for p in e.raw["physical"]["people"].as_array_mut().unwrap() {
+            for t in p["completed"].as_array_mut().unwrap() {
+                if t.as_u64().unwrap() > CUTOFF as u64 * HZ {
+                    *t = json!(t.as_u64().unwrap() + HZ);
+                }
+            }
+        }
+        assert_eq!(a, growth_access(&model, &state, &e, 0).unwrap());
+        let mut same = a.clone();
+        same.stamp_s = SLOW as f64;
+        assert!(model.advance(&state, &same, SLOW as f64, 2, &[]).is_err());
+        let first = model.advance(&state, &a, SLOW as f64, 2, &[]).unwrap();
+        let mut reused = a.clone();
+        reused.city_identity = model.materialized_identity(&first).unwrap();
+        assert!(model
+            .advance(&first, &reused, 2. * SLOW as f64, 2, &[])
+            .is_err());
     }
 }

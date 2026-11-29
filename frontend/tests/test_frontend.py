@@ -100,3 +100,13 @@ class FrontendTests(unittest.TestCase):
         self.assertEqual(view["network_rows"][3]["bus"]["completed_chain_q"], 0)
         self.assertGreater(view["network_rows"][8]["original_bus_unassessed_trip_q"], 0)
         self.assertFalse(view["release_accepted"])
+
+    def test_k08_paired_harm_gain_and_growth_receipt(self):
+        root = Path(__file__).resolve().parents[2]
+        receipt = read_receipt(root / "artifacts/akm3_k08_passage_luti_20261129/C07_summary.json")
+        view = presentation(receipt)
+        self.assertEqual(view["status"], "PASSAGE_LUTI_SCOPED")
+        self.assertTrue(view["recurrent_gain"] and view["stale_harm"] and view["growth_gate"])
+        self.assertEqual(view["growth"], receipt.payload["growth"])
+        self.assertEqual(view["growth"][0]["final_growth"]["allocations"], [3, 7])
+        self.assertFalse(view["release_accepted"])
