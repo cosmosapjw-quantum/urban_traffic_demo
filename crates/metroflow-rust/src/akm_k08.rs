@@ -617,3 +617,378 @@ mod paired_tests {
         assert!(rows.iter().all(|r| r["epoch"]["end_ready"] == true));
     }
 }
+
+fn growth_model() -> Result<Growth> {
+    let city = "k08-authored-stock-v0";
+    core(Growth::new(
+        city,
+        vec![
+            Block {
+                id: "O".into(),
+                residents: 4,
+                housing_capacity: 4,
+            },
+            Block {
+                id: "Z".into(),
+                residents: 2,
+                housing_capacity: 2,
+            },
+        ],
+        vec![
+            Entry {
+                id: "O-entry".into(),
+                block: "O".into(),
+                city_identity: city.into(),
+                node: "O".into(),
+                construction_length_m: 20.,
+                capacity_veh_s: 1.,
+            },
+            Entry {
+                id: "Z-entry".into(),
+                block: "Z".into(),
+                city_identity: city.into(),
+                node: "Z".into(),
+                construction_length_m: 20.,
+                capacity_veh_s: 1.,
+            },
+        ],
+        vec![
+            Site {
+                block: "Z".into(),
+                entry_id: "Z-entry".into(),
+                added_capacity: 8,
+                priority: 2,
+            },
+            Site {
+                block: "O".into(),
+                entry_id: "O-entry".into(),
+                added_capacity: 8,
+                priority: 1,
+            },
+        ],
+        40.,
+        SLOW as f64,
+        LIMIT,
+    ))
+}
+fn allocations(residents: &[Resident]) -> Vec<u64> {
+    ["O", "Z"]
+        .iter()
+        .map(|b| residents.iter().filter(|p| p.home == *b).count() as u64)
+        .collect()
+}
+fn growth_access(
+    g: &Growth,
+    s: &GrowthState,
+    e: &Epoch,
+    epoch_index: usize,
+) -> Result<Accessibility> {
+    let prefix = e.raw["physical"]["people"]
+        .as_array()
+        .ok_or("person states")?
+        .iter()
+        .map(|p| {
+            p["completed"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter_map(|x| x.as_u64())
+                .filter(|&t| t <= CUTOFF as u64 * HZ)
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    let access = vec![
+        ("O".to_owned(), &e.metrics["O"].outward),
+        ("Z".to_owned(), &e.metrics["Z"].outward),
+    ];
+    let source_version = sha(&(
+        &e.graph_id,
+        &e.raw["residents"],
+        &e.raw["input"]["trips"],
+        &prefix,
+        &access,
+        CUTOFF,
+    ))?;
+    Ok(Accessibility {
+        city_identity: core(g.materialized_identity(s))?,
+        stamp_s: (epoch_index as u64 * SLOW + CUTOFF as u64) as f64,
+        costs: access
+            .into_iter()
+            .filter_map(|(b, a)| a.effective_cost_s.map(|x| (b, x)))
+            .collect(),
+        source_version,
+    })
+}
+fn slow(with_bypass: bool) -> Result<Value> {
+    let g = growth_model()?;
+    let mut s = g.initial();
+    let mut people = initial_residents();
+    let mut waiting = VecDeque::<u64>::new();
+    let mut rows = vec![];
+    let mut previous_graph: Option<(String, Vec<String>)> = None;
+    let mut cumulative_requested = 0u64;
+    let mut cumulative_completed = 0u64;
+    let mut blocked = None;
+    for i in 0..3 {
+        if allocations(&people) != s.allocations || waiting.len() as u64 != s.pending_increment {
+            return Err("persistent resident/pending mismatch".into());
+        }
+        let c = cfg(with_bypass && i == 1, true, InfoArm::Wide);
+        let version = format!(
+            "slow-epoch-{i}-{}",
+            if c.bypass { "bypass" } else { "base" }
+        );
+        let e = epoch(&people, c, CacheMode::Cached, &version)?;
+        let edge_ids = e.raw["input"]["edges"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|a| a["id"].as_str().unwrap().to_owned())
+            .collect::<Vec<_>>();
+        let topology = if let Some((old, ids)) = &previous_graph {
+            if old == &e.graph_id {
+                return Err("epoch graph identity not invalidated".into());
+            }
+            json!({"previous":old,"next":e.graph_id,"added":edge_ids.iter().filter(|x|!ids.contains(x)).collect::<Vec<_>>(),"removed":ids.iter().filter(|x|!edge_ids.contains(x)).collect::<Vec<_>>(),"old_graph_drained":true,"new_cache_initial":true})
+        } else {
+            json!({"previous":null,"next":e.graph_id,"added":[],"removed":[],"old_graph_drained":true,"new_cache_initial":true})
+        };
+        previous_graph = Some((e.graph_id.clone(), edge_ids));
+        let a = growth_access(&g, &s, &e, i)?;
+        cumulative_requested += (people.len() * 2) as u64;
+        cumulative_completed += e.metrics["ALL"].end_completed_legs as u64;
+        let mut next = None;
+        let mut residents_next = None;
+        let mut pending_next = None;
+        let mut admitted = vec![];
+        let mut moved = None;
+        if i < 2 {
+            if !e.quiescent {
+                blocked = Some(format!(
+                    "epoch {i} undrained or resident away; retain last valid owner state"
+                ));
+            } else {
+                let now = (i as u64 + 1) as f64 * SLOW as f64;
+                let mut future = people.clone();
+                let mut pending = waiting.clone();
+                pending.extend([6 + 2 * i as u64, 7 + 2 * i as u64]);
+                let preview = core(g.advance(&s, &a, now, 2, &[]))?;
+                for (j, home) in ["O", "Z"].into_iter().enumerate() {
+                    let n = preview.allocations[j]
+                        .checked_sub(s.allocations[j])
+                        .ok_or("unexpected preview migration")?;
+                    for _ in 0..n {
+                        let id = pending.pop_front().ok_or("missing pending entrant")?;
+                        let p = Resident {
+                            id,
+                            home: home.into(),
+                        };
+                        admitted.push(p.clone());
+                        future.push(p);
+                    }
+                }
+                let mut moves = vec![];
+                if a.costs.iter().any(|(b, v)| b == "Z" && *v <= LIMIT)
+                    && preview.allocations[1] < 2 + preview.added[1]
+                    && s.allocations[0] > 1
+                {
+                    if let Some(p) = future
+                        .iter_mut()
+                        .filter(|p| {
+                            p.id != 0 && p.home == "O" && people.iter().any(|x| x.id == p.id)
+                        })
+                        .min_by_key(|p| p.id)
+                    {
+                        moved = Some(p.id);
+                        p.home = "Z".into();
+                        moves.push(Move {
+                            origin: "O".into(),
+                            destination: "Z".into(),
+                            persons: 1,
+                        });
+                    }
+                }
+                let after = core(g.advance(&s, &a, now, 2, &moves))?;
+                future.sort_by_key(|x| x.id);
+                if allocations(&future) != after.allocations
+                    || pending.len() as u64 != after.pending_increment
+                    || future.len() + pending.len() != 6 + 2 * (i + 1)
+                    || future
+                        .iter()
+                        .map(|x| x.id)
+                        .chain(pending.iter().copied())
+                        .collect::<BTreeSet<_>>()
+                        .len()
+                        != future.len() + pending.len()
+                {
+                    return Err("resident identity and stock transition mismatch".into());
+                }
+                for p in &people {
+                    let q = future
+                        .iter()
+                        .find(|x| x.id == p.id)
+                        .ok_or("old resident disappeared")?;
+                    if p.home != q.home && moved != Some(p.id) {
+                        return Err("implicit relocation".into());
+                    }
+                }
+                next = Some(after);
+                residents_next = Some(future);
+                pending_next = Some(pending);
+            }
+        }
+        rows.push(json!({"index":i,"epoch_start_s":i as u64*SLOW,"topology":topology,"traffic":e.raw,"access_used":a,"growth_before":s,"growth_after":next,
+   "pending_ids_before":waiting,"pending_ids_after":pending_next,"admitted":admitted,"moved_resident":moved,"residents_after":residents_next}));
+        if let Some(v) = next {
+            s = v;
+            people = residents_next.unwrap();
+            waiting = pending_next.unwrap();
+        }
+        if blocked.is_some() {
+            break;
+        }
+    }
+    core(g.check(&s))?;
+    Ok(
+        json!({"name":if with_bypass{"AddRemove"}else{"NoBypassControl"},"status":if blocked.is_none(){"EXECUTED_SCOPED"}else{"BLOCKED_RETAINED"},
+ "error":blocked,"epochs":rows,"final_growth":s,"final_residents":people,"pending_ids":waiting,"cumulative_requested_legs":cumulative_requested,"cumulative_completed_legs":cumulative_completed}),
+    )
+}
+fn pin(k07: &[u8]) -> Result<()> {
+    if format!("{:x}", Sha256::digest(k07))
+        != "4c8beb3e55b7d1380066dd455e33bb56097ee97567ff228958859b585cec21b7"
+    {
+        return Err("K07 predecessor matrix identity".into());
+    }
+    Ok(())
+}
+pub fn matrix(k07: &[u8]) -> Result<Value> {
+    pin(k07)?;
+    let pair = pair_rows(CacheMode::Cached)?;
+    let growth = vec![slow(true)?, slow(false)?];
+    let v = |i: usize| {
+        pair[i]["epoch"]["total_outward_elapsed_ticks"]
+            .as_u64()
+            .unwrap()
+    };
+    let c = |i: usize| pair[i]["epoch"]["changes"].as_array().unwrap().len();
+    let recurrent_gain = v(2) < v(1) && c(2) > 0;
+    let stale_harm = v(5) > v(4) && c(5) > 0;
+    let narrow_fixed = v(3) == v(1) && c(3) == 0;
+    let topology = growth[0]["epochs"].as_array().unwrap();
+    let growth_gate = growth
+        .iter()
+        .all(|x| x["status"] == "EXECUTED_SCOPED" && x["epochs"].as_array().unwrap().len() == 3)
+        && topology
+            .get(1)
+            .is_some_and(|x| x["topology"]["added"].as_array().unwrap().len() == 2)
+        && topology
+            .get(2)
+            .is_some_and(|x| x["topology"]["removed"].as_array().unwrap().len() == 2)
+        && topology.get(1).is_some_and(|x| {
+            x["moved_resident"].is_number()
+                && x["growth_after"]["allocations"][0].as_u64()
+                    < x["growth_before"]["allocations"][0].as_u64()
+                && x["growth_after"]["allocations"][1].as_u64()
+                    > x["growth_before"]["allocations"][1].as_u64()
+        })
+        && growth[0]["cumulative_requested_legs"].as_u64()
+            > growth[1]["cumulative_requested_legs"].as_u64();
+    Ok(
+        json!({"schema":"metroflow_akm3_k08_matrix_v0","model_identity":ID,"scope":"actual K07 aligned authored connected roads, finite tail report and boundary route consumer, drained topology add/remove, lagged residential stock/demand; no original city",
+ "status":if recurrent_gain&&stale_harm&&narrow_fixed&&growth_gate{"PASSAGE_LUTI_SCOPED"}else{"PARTIAL_RETAINED"},"release_accepted":false,"original_v03":"BLOCKED_UNCHANGED","original_transport_ticks":0,
+ "pairs":pair,"growth":growth,"recurrent_gain":recurrent_gain,"stale_harm":stale_harm,"narrow_fixed":narrow_fixed,"growth_gate":growth_gate,"latency_s":2.,"propagation_mps":100.,"age_s":180.,"wide_radius_m":1000.,"narrow_radius_m":5.,"cutoff_s":CUTOFF,"growth_limit_s":LIMIT,"slow_epoch_s":SLOW}),
+    )
+}
+fn compact_epoch(x: &Value) -> Value {
+    json!({"config":x["config"],"graph_id":x["graph_id"],"population":x["residents"].as_array().unwrap().len(),"links":x["input"]["edges"].as_array().unwrap().len(),
+ "actual_passages":x["passages"].as_array().unwrap().len(),"reroutes":x["changes"].as_array().unwrap().len(),"decisions":x["choices"].as_array().unwrap().len(),"metrics":x["metrics"],
+ "total_outward_elapsed_ticks":x["total_outward_elapsed_ticks"],"end_ready":x["end_ready"],"physical_sha":x["physical"]["state_sha"]})
+}
+pub fn summary(raw: &[u8]) -> Result<Value> {
+    let m: Value = serde_json::from_slice(raw).map_err(|e| e.to_string())?;
+    if m["model_identity"] != ID || m["release_accepted"] != false {
+        return Err("K08 matrix identity".into());
+    }
+    let pairs = m["pairs"]
+        .as_array()
+        .ok_or("pairs")?
+        .iter()
+        .map(|x| json!({"name":x["name"],"epoch":compact_epoch(&x["epoch"])}))
+        .collect::<Vec<_>>();
+    let growth=m["growth"].as_array().ok_or("growth")?.iter().map(|g|{
+  let epochs=g["epochs"].as_array().unwrap().iter().map(|x|json!({"index":x["index"],"epoch_start_s":x["epoch_start_s"],"topology":x["topology"],"traffic":compact_epoch(&x["traffic"]),
+  "growth_before":x["growth_before"],"growth_after":x["growth_after"],"access_used":x["access_used"],"admitted":x["admitted"],"moved_resident":x["moved_resident"],"pending_ids_after":x["pending_ids_after"]})).collect::<Vec<_>>();
+  json!({"name":g["name"],"status":g["status"],"error":g["error"],"epochs":epochs,"final_growth":g["final_growth"],"pending_ids":g["pending_ids"],"cumulative_requested_legs":g["cumulative_requested_legs"],"cumulative_completed_legs":g["cumulative_completed_legs"]})
+ }).collect::<Vec<_>>();
+    Ok(
+        json!({"schema":"metroflow_akm3_k08_summary_v0","model_identity":ID,"scope":m["scope"],"status":m["status"],"release_accepted":false,"original_v03":m["original_v03"],"original_transport_ticks":0,"pairs":pairs,"growth":growth,
+ "recurrent_gain":m["recurrent_gain"],"stale_harm":m["stale_harm"],"narrow_fixed":m["narrow_fixed"],"growth_gate":m["growth_gate"],"cutoff_s":m["cutoff_s"],"growth_limit_s":m["growth_limit_s"],"slow_epoch_s":m["slow_epoch_s"]}),
+    )
+}
+fn semantic(mut x: Value) -> Value {
+    let m = x.as_object_mut().unwrap();
+    for k in ["graph_builds", "cache_hits", "cache_misses"] {
+        m.remove(k);
+    }
+    for c in x["choices"].as_array_mut().unwrap() {
+        c["decision"].as_object_mut().unwrap().remove("cache_hit");
+    }
+    x
+}
+pub fn bench(k07: &[u8]) -> Result<Value> {
+    pin(k07)?;
+    let mut trials = vec![];
+    let mut reference = None;
+    for pair in 0..3 {
+        for mode in if pair % 2 == 0 {
+            [CacheMode::Rebuilt, CacheMode::Cached]
+        } else {
+            [CacheMode::Cached, CacheMode::Rebuilt]
+        } {
+            let e = epoch(
+                &initial_residents(),
+                cfg(true, true, InfoArm::Wide),
+                mode,
+                "bench-bypass-v1",
+            )?;
+            let hash = sha(&semantic(e.raw))?;
+            if let Some(h) = &reference {
+                if h != &hash {
+                    return Err("cached/rebuilt semantic mismatch".into());
+                }
+            } else {
+                reference = Some(hash.clone());
+            }
+            trials.push(json!({"pair":pair,"mode":mode,"wall_s":e.wall_s,"graph_builds":e.graph_builds,"semantic_sha256":hash}));
+        }
+    }
+    Ok(
+        json!({"schema":"metroflow_akm3_k08_bench_v0","status":"EXACT_SAME_DECISIONS_AND_PHYSICS","same_physics":true,"scope":"full authored epoch, shared cached route model vs rebuild each actual decision, same observations and physical result; excludes JSON export","trials":trials}),
+    )
+}
+#[cfg(test)]
+mod growth_tests {
+    use super::*;
+    #[test]
+    fn actual_lagged_topology_stock_and_future_demand() {
+        let v = slow(true).unwrap();
+        let g = v["epochs"].as_array().unwrap();
+        assert_eq!(g.len(), 3);
+        assert_eq!(g[1]["topology"]["added"], json!(["XB", "BD"]));
+        assert_eq!(g[2]["topology"]["removed"], json!(["XB", "BD"]));
+        assert!(
+            g[1]["growth_after"]["allocations"][0].as_u64()
+                < g[1]["growth_before"]["allocations"][0].as_u64()
+        );
+        assert!(
+            g[1]["growth_after"]["allocations"][1].as_u64()
+                > g[1]["growth_before"]["allocations"][1].as_u64()
+        );
+        assert!(
+            g[2]["traffic"]["residents"].as_array().unwrap().len()
+                > g[0]["traffic"]["residents"].as_array().unwrap().len()
+        );
+        assert!(g.iter().all(|x| x["traffic"]["end_ready"] == true));
+    }
+}
