@@ -1,0 +1,230 @@
+{
+  "plan_id": "METROFLOW-AKM2",
+  "version": "2.0.0",
+  "baseline": "c98f29078bc19611b43eeda03fdeddf0508042eb",
+  "release_authority": "docs/v1/PLAN.json",
+  "maximum_candidates": 3,
+  "maximum_work_in_progress": 2,
+  "max_reference_work_fraction": 0.15,
+  "maximum_total_attempts": 20,
+  "nodes": [
+    {
+      "id": "G00",
+      "name": "원동기·blocker 재정초",
+      "requires": [],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "history",
+      "attempts_used": 1,
+      "max_attempts": 1,
+      "deliverable": "원문 A1–A7 및 Git 계보 복구, blocker scope 감사",
+      "claim_gate": "정본/제품 수용 분리, old negatives 보존",
+      "evidence": "artifacts/akm2_gap_clock_20261129/R01_library_sources.md"
+    },
+    {
+      "id": "G01",
+      "name": "Gap-conditioned local kinetic response",
+      "requires": [
+        "G00"
+      ],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "kinetic",
+      "attempts_used": 1,
+      "max_attempts": 1,
+      "deliverable": "등간격 극한, gap hazard 및 강제 비평형 응답",
+      "claim_gate": "정확 산술/국소 응답; 경험적 보정 미주장",
+      "evidence": "artifacts/akm2_gap_clock_20261129/C09_lab.json"
+    },
+    {
+      "id": "G02",
+      "name": "Dynamic marked characteristic transport",
+      "requires": [
+        "G00",
+        "G01"
+      ],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "transport",
+      "attempts_used": 1,
+      "max_attempts": 1,
+      "deliverable": "두 pulse, finite storage, marked split, 32-case lab",
+      "claim_gate": "동일 입력 자유류 및 보존; 미해결 속도 상관 명시",
+      "evidence": "artifacts/akm2_gap_clock_20261129/C09_lab.json"
+    },
+    {
+      "id": "G03",
+      "name": "인과적 source policy와 연구 frontend",
+      "requires": [
+        "G02"
+      ],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "policy",
+      "attempts_used": 1,
+      "max_attempts": 1,
+      "deliverable": "실제 완료 관측의 40s lag, fixed/adaptive paired comparison",
+      "claim_gate": "미래정보 불사용 및 원본 도시와 구별",
+      "evidence": "artifacts/akm2_gap_clock_20261129/C09_independent.json"
+    },
+    {
+      "id": "G04",
+      "name": "동역학적 gap/leader correlation",
+      "requires": [
+        "G01"
+      ],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "kinetic",
+      "attempts_used": 1,
+      "max_attempts": 2,
+      "deliverable": "기존 gap_viability 및 conditional distribution을 이용해 적어도 두 gap dynamics 가설, 동일 f1 다른 G 및 비균질 perturbation 판별",
+      "claim_gate": "양성/단위/제동범위, local response와 nonlocal wave 관측; 불안정/안전 과대해석 금지",
+      "evidence": "artifacts/akm2_g04_pair_dynamics_20261129/C08_lab.json",
+      "last_attempt_result": "ORDERED_PAIR_REFERENCE_AND_ANNEALED_DISCRIMINATED",
+      "scope": "finite source-free ring; exact gap/covariance identities, conditional invariant cone, finite Fourier spectrum, 52 Rust cases; not production or full-network closure",
+      "next_action": "G05 independently: preserve velocity/birth/ordering; use G04 correlation witness as design guidance, not new dependency."
+    },
+    {
+      "id": "G05",
+      "name": "Velocity/birth/순서 보존 수송",
+      "requires": [
+        "G02"
+      ],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "transport",
+      "attempts_used": 1,
+      "max_attempts": 2,
+      "deliverable": "P1 양의 joint quadrature 또는 P3 marked cumulative 비교, D13 witness와 자유류/혼잡 곡선, complexity ladder",
+      "claim_gate": "같은 source/geometry에서 birth/age/first-passage, finite backward supply 및 class footprints; no mass prune",
+      "evidence": "artifacts/akm2_g05_certified_transport_20261129/C08_summary.json",
+      "last_attempt_result": "MARKED_CREDIT_TRANSPORT_AND_EXACT_CERTIFIED_BACKEND_VERIFIED_SCOPED",
+      "scope": "finite positive velocity/birth/class/route measure, delayed footprint-credit supply, 96 matched discrete cases; no full GCM, pair closure, LWR equivalence or release",
+      "next_action": "G06 and G07 independently; G08 candidate comparison now eligible after G04/G05 terminal. No performance-only promotion."
+    },
+    {
+      "id": "G06",
+      "name": "독립 서비스·활동 가능성",
+      "requires": [
+        "G00"
+      ],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "service",
+      "attempts_used": 1,
+      "max_attempts": 2,
+      "deliverable": "원본 owner registry와 capacity bound, 저비용 feasibility certificate; 명시적 별도 authored multimodal scenario 최대1",
+      "claim_gate": "원본 미지원 수요/parent obligation 불변; alternative identity 및 person/veh/cargo ledger",
+      "evidence": "artifacts/akm2_g06_service_certificate_20261129/C08_summary.json",
+      "last_attempt_result": "ORIGINAL_DIRECT_SERVICE_CUT_AND_CONDITIONAL_PAIRED_WITNESS_VERIFIED",
+      "scope": "original fixed manifest; exact bus OD/time/parent upper and native owner census; one separate authored service-level paired scenario, no dynamic city or release",
+      "next_action": "G07 causal routing/LUTI next; G08 independently eligible; retain original unmet ledger and do not auto-promote alternative service."
+    },
+    {
+      "id": "G07",
+      "name": "경로와 지연 LUTI 과학 연구",
+      "requires": [
+        "G03"
+      ],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "policy",
+      "attempts_used": 1,
+      "max_attempts": 2,
+      "deliverable": "D07/D08 및 기존 routing/lagged_growth 재사용, 정보 radius/age/latency와 paired bottleneck/bypass/activity experiments",
+      "claim_gate": "same-input interventions, strict lag, gains/harms, pending obligations; original-city claim 금지",
+      "evidence": "artifacts/akm2_g07_finite_information_luti_20261129/C08_summary.json",
+      "last_attempt_result": "FINITE_INFORMATION_AND_CENSORED_ACCESS_WITH_LAGGED_GROWTH_VERIFIED_SCOPED",
+      "scope": "44 synthetic one-way owner windows, 72 matched comparisons, finite spatial information and strict prior-epoch growth; same stock outcomes in slow metric arms; no original city or multimodal integration",
+      "next_action": "G08 bounded candidate choice based on physical observables and known negative evidence; no automatic integration or release."
+    },
+    {
+      "id": "G08",
+      "name": "제한된 후보 통합 선택",
+      "requires": [
+        "G02"
+      ],
+      "requires_terminal": [
+        "G04",
+        "G05"
+      ],
+      "status": "VERIFIED_SCOPED",
+      "lane": "decision",
+      "attempts_used": 1,
+      "max_attempts": 2,
+      "deliverable": "P1/P2/P3 scoped Pareto/claim matrix, choose one or none",
+      "claim_gate": "physical observables, known counterexamples, accuracy/complexity, no runtime-only selection",
+      "evidence": "artifacts/akm2_g08_marked_clock_selection_20261129/C10_DECISION.json",
+      "selected_candidate": "P1",
+      "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+      "last_attempt_result": "P1_CONDITIONAL_MARKED_CLOCK_SELECTED_FOR_SCOPED_INTEGRATION",
+      "scope": "same G05 boundaries, 168 matched cases, 72 reference parity, 167 drained; conditional gap shape and preferred-speed marks, not full pair/leader closure or release",
+      "next_action": "G09 use explicit selected identity; actual route/service owner and two lagged epochs; preserve original unmet ledger, separate authored scenario; no candidate or release switch."
+    },
+    {
+      "id": "G09",
+      "name": "선택 모형의 다차종·서비스 결합",
+      "requires": [
+        "G06",
+        "G07",
+        "G08"
+      ],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "integration",
+      "attempts_used": 1,
+      "max_attempts": 2,
+      "deliverable": "명시적 선택 identity, 실제 native owner/route/service 및 두 slow epochs, 원본 unsupported ledger 또는 별도 authored scenario",
+      "claim_gate": "no selected candidate => STOPPED; finite physical/replay tests, no source deletion",
+      "evidence": "artifacts/akm2_g09_p1_activity_integration_20261129/C10_DISPOSITION.json",
+      "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+      "scenario_identity": "akm2-g09-bidirectional-activity-90-v0",
+      "last_attempt_result": "P1_ACTUAL_CARRIER_PARENT_CAUSAL_ROUTE_AND_LAGGED_GROWTH_INTEGRATED_SCOPED",
+      "scope": "12 authored cases,36 drained vehicle/credit windows,24 prior-epoch growth transitions with no development, real car/bus service and persistent away resident ledger; no original city or release",
+      "next_action": "G10 held-out and scale using selected P1 identity; preserve unmet, measure actual scale and accuracy; no original release promotion."
+    },
+    {
+      "id": "G10",
+      "name": "Held-out 및 규모 ladder",
+      "requires": [
+        "G09"
+      ],
+      "requires_terminal": [],
+      "status": "VERIFIED_SCOPED",
+      "lane": "scaling",
+      "attempts_used": 1,
+      "max_attempts": 2,
+      "deliverable": "독립 geometry/weekday/scale와 time/space/velocity refinement, measured RSS/wall; bounded city trial only if physical scope warrants",
+      "claim_gate": "명시한 common-domain scope, unchanged original caps for original city, no proxy acceptance",
+      "evidence": "artifacts/akm2_g10_heldout_scale_20261129/C10_DISPOSITION.json",
+      "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+      "scenario_identity": "akm2-g10-compact-district-v0",
+      "last_attempt_result": "HELDOUT_POSITIVE_LAGGED_GROWTH_FIXED_CORRIDOR_SATURATION_AND_INDEPENDENT_PRODUCT_SCALE_MEASURED",
+      "scope": "14 heldout cases,42 windows,28 growth updates; stress3072 incomplete781 pending42 resident; 2048 separate districts98304 residents actual compact workload, not connected city; no original V03 or release",
+      "next_action": "G11 final scientific synthesis with limitations and original negative evidence; no automatic further research or release."
+    },
+    {
+      "id": "G11",
+      "name": "최종 과학 판정 및 종료",
+      "requires": [
+        "G03"
+      ],
+      "requires_terminal": [
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10"
+      ],
+      "status": "PLANNED",
+      "lane": "decision",
+      "attempts_used": 0,
+      "max_attempts": 2,
+      "deliverable": "종합 Q1–Q5, 후보/실패/계산 범위·backup, 다음 연구 승인 여부",
+      "claim_gate": "all paths terminal; no automatic epoch, no release claim"
+    }
+  ]
+}
