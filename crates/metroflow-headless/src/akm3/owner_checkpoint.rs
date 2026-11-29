@@ -17,7 +17,7 @@ pub enum Representation {
     Compact,
     Atoms,
 }
-fn append(q: &mut VecDeque<Span>, p: Span, mode: Representation) -> Result<()> {
+pub(crate) fn append(q: &mut VecDeque<Span>, p: Span, mode: Representation) -> Result<()> {
     if p.lo >= p.hi {
         return Err("empty span".into());
     }
@@ -43,7 +43,7 @@ fn append(q: &mut VecDeque<Span>, p: Span, mode: Representation) -> Result<()> {
     }
     Ok(())
 }
-fn take(q: &mut VecDeque<Span>, k: u64) -> Result<Span> {
+pub(crate) fn take(q: &mut VecDeque<Span>, k: u64) -> Result<Span> {
     let p = q.front_mut().ok_or("empty queue")?;
     if k == 0 || k > p.len() {
         return Err("invalid take".into());

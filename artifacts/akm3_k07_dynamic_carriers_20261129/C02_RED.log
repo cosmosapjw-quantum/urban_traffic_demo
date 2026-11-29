@@ -1,0 +1,72 @@
+warning: unused imports: `Deserialize` and `Serialize`
+ --> crates/metroflow-headless/src/akm3/dynamic_carriers.rs:3:13
+  |
+3 | use serde::{Serialize,Deserialize};
+  |             ^^^^^^^^^ ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `Delay`, `HistoryMode`, and `RANK_PER_M`
+ --> crates/metroflow-headless/src/akm3/dynamic_carriers.rs:4:34
+  |
+4 | use crate::akm3::finite_volume::{Delay,HistoryMode,RANK_PER_M,BASE_TICKS};
+  |                                  ^^^^^ ^^^^^^^^^^^ ^^^^^^^^^^
+
+warning: unused imports: `Representation`, `Span`, `append`, and `take`
+ --> crates/metroflow-headless/src/akm3/dynamic_carriers.rs:5:37
+  |
+5 | use crate::akm3::owner_checkpoint::{Span,Representation,append,take};
+  |                                     ^^^^ ^^^^^^^^^^^^^^ ^^^^^^ ^^^^
+
+warning: unused imports: `BTreeMap`, `BTreeSet`, and `VecDeque`
+ --> crates/metroflow-headless/src/akm3/dynamic_carriers.rs:6:24
+  |
+6 | use std::collections::{VecDeque,BTreeMap,BTreeSet};
+  |                        ^^^^^^^^ ^^^^^^^^ ^^^^^^^^
+
+warning: unused imports: `Digest` and `Sha256`
+ --> crates/metroflow-headless/src/akm3/dynamic_carriers.rs:7:12
+  |
+7 | use sha2::{Digest,Sha256};
+  |            ^^^^^^ ^^^^^^
+
+warning: constant `HZ` is never used
+ --> crates/metroflow-headless/src/akm3/dynamic_carriers.rs:8:7
+  |
+8 | const HZ:u64=BASE_TICKS;
+  |       ^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `CHANGE` is never used
+ --> crates/metroflow-headless/src/akm3/dynamic_carriers.rs:9:7
+  |
+9 | const CHANGE:u64=5*HZ;
+  |       ^^^^^^
+
+warning: constant `Q` is never used
+  --> crates/metroflow-headless/src/akm3/dynamic_carriers.rs:10:7
+   |
+10 | const Q:u64=16_000_000_000;
+   |       ^
+
+
+running 2 tests
+. 1/2
+akm3::dynamic_carriers::terminal_tests::partial_rank_cannot_release_manifest --- FAILED
+
+failures:
+
+---- akm3::dynamic_carriers::terminal_tests::partial_rank_cannot_release_manifest stdout ----
+
+thread 'akm3::dynamic_carriers::terminal_tests::partial_rank_cannot_release_manifest' (1849936) panicked at crates/metroflow-headless/src/akm3/dynamic_carriers.rs:21:51:
+assertion failed: !terminal(799, 800).unwrap()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    akm3::dynamic_carriers::terminal_tests::partial_rank_cannot_release_manifest
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 99 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`
