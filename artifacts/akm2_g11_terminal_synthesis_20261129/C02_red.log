@@ -1,0 +1,120 @@
+warning: unused import: `json`
+ --> crates/metroflow-headless/src/terminal_synthesis.rs:3:18
+  |
+3 | use serde_json::{json, Value};
+  |                  ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BTreeMap` and `BTreeSet`
+ --> crates/metroflow-headless/src/terminal_synthesis.rs:5:24
+  |
+5 | use std::collections::{BTreeMap, BTreeSet};
+  |                        ^^^^^^^^  ^^^^^^^^
+
+warning: unused import: `std::path::Path`
+ --> crates/metroflow-headless/src/terminal_synthesis.rs:6:5
+  |
+6 | use std::path::Path;
+  |     ^^^^^^^^^^^^^^^
+
+warning: constant `T` is never used
+ --> crates/metroflow-headless/src/terminal_synthesis.rs:9:7
+  |
+9 | const T: f64 = 120.;
+  |       ^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `DWELL` is never used
+  --> crates/metroflow-headless/src/terminal_synthesis.rs:10:7
+   |
+10 | const DWELL: u64 = 60 * TICKS;
+   |       ^^^^^
+
+warning: constant `END` is never used
+  --> crates/metroflow-headless/src/terminal_synthesis.rs:12:7
+   |
+12 | const END: u64 = 1800 * TICKS;
+   |       ^^^
+
+warning: constant `ID` is never used
+  --> crates/metroflow-headless/src/terminal_synthesis.rs:13:7
+   |
+13 | const ID: &str = "akm2-p1-conditional-marked-clock-eta8-v0";
+   |       ^^
+
+warning: struct `Dispatch` is never constructed
+  --> crates/metroflow-headless/src/terminal_synthesis.rs:32:8
+   |
+32 | struct Dispatch {
+   |        ^^^^^^^^
+
+warning: struct `Window` is never constructed
+  --> crates/metroflow-headless/src/terminal_synthesis.rs:42:8
+   |
+42 | struct Window {
+   |        ^^^^^^
+
+warning: function `near` is never used
+  --> crates/metroflow-headless/src/terminal_synthesis.rs:52:4
+   |
+52 | fn near(a: f64, b: f64) -> bool {
+   |    ^^^^
+
+warning: function `val` is never used
+  --> crates/metroflow-headless/src/terminal_synthesis.rs:55:4
+   |
+55 | fn val(v: &Value) -> Result<f64> {
+   |    ^^^
+
+warning: function `uint` is never used
+  --> crates/metroflow-headless/src/terminal_synthesis.rs:60:4
+   |
+60 | fn uint(v: &Value) -> Result<u64> {
+   |    ^^^^
+
+warning: function `arr` is never used
+  --> crates/metroflow-headless/src/terminal_synthesis.rs:63:4
+   |
+63 | fn arr(v: &Value) -> Result<&Vec<Value>> {
+   |    ^^^
+
+warning: function `require` is never used
+  --> crates/metroflow-headless/src/terminal_synthesis.rs:66:4
+   |
+66 | fn require(b: bool, msg: &str) -> Result<()> {
+   |    ^^^^^^^
+
+warning: function `hash` is never used
+  --> crates/metroflow-headless/src/terminal_synthesis.rs:73:4
+   |
+73 | fn hash(x: &[u8]) -> String {
+   |    ^^^^
+
+warning: function `benefit` is never used
+  --> crates/metroflow-headless/src/terminal_synthesis.rs:76:4
+   |
+76 | fn benefit(l: &Leg, h: u64) -> Result<Option<f64>> {
+   |    ^^^^^^^
+
+
+running 2 tests
+. 1/2
+terminal_synthesis::chain_tests::equal_leg_score_different_chain_and_exact_gap --- FAILED
+
+failures:
+
+---- terminal_synthesis::chain_tests::equal_leg_score_different_chain_and_exact_gap stdout ----
+
+thread 'terminal_synthesis::chain_tests::equal_leg_score_different_chain_and_exact_gap' (456000) panicked at crates/metroflow-headless/src/terminal_synthesis.rs:131:57:
+called `Result::unwrap()` on an `Err` value: "chain not implemented"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    terminal_synthesis::chain_tests::equal_leg_score_different_chain_and_exact_gap
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 61 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

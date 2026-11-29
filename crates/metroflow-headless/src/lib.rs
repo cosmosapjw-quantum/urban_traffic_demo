@@ -17,3 +17,5 @@ pub mod pair_dynamics;
 pub mod marked_transport;
 
 pub mod service_feasibility;
+
+pub mod terminal_synthesis;
