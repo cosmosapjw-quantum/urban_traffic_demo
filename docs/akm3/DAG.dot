@@ -10,7 +10,7 @@ digraph AKM3 {
   K02 -> K03;
   K04 [label="K04 공통 공간극한을 갖는 공급·저장 모형 [VERIFIED_SCOPED]"];
   K03 -> K04;
-  K05 [label="K05 공통 owner 상태 및 보존형 junction·checkpoint [PLANNED]"];
+  K05 [label="K05 공통 owner 상태 및 보존형 junction·checkpoint [VERIFIED_SCOPED]"];
   K04 -> K05;
   K06 [label="K06 실제 서비스 registry와 multi-modal 활동 가능성 [PLANNED]"];
   K05 -> K06;

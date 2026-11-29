@@ -124,8 +124,8 @@
         "K04"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "상태 압축·재개에도 route/class/birth/velocity/obligation이 동일하게 남는가?",
       "theory": "Mass/person/cargo distinct; mark-conditioned measure pushforward; rank/interval compression only if sufficient state exact or controlled projection with error. At junction one immutable pre-state proposal, shared cap constraints, deterministic commit. Define live/retired ownership and bounded checkpoint transients.",
@@ -134,7 +134,8 @@
       "optimization": "compact indices/CSR, arena/free list, rank spans, bounded streaming history, no full history scan per tick; track unique allocation and scratch peak, hot-loop zero heap as target not assumed.",
       "gate": "all obligations/owner/cargo/footprint conserved, deterministic thread/serial and continuous/restart equivalence in tested domain; measured peak working state; no lossy deletion.",
       "failure": "if exact representation blows up use proved bounded projection under separate identity; retain old checkpoint, no cap increase.",
-      "python_port": "v1/fifo_rank.py, active_suffix/interval.py, v1/checkpoint.py, sim/replay.py"
+      "python_port": "v1/fifo_rank.py, active_suffix/interval.py, v1/checkpoint.py, sim/replay.py",
+      "evidence": "artifacts/akm3_k05_owner_checkpoint_20261129/C10_DISPOSITION.json"
     },
     {
       "id": "K06",

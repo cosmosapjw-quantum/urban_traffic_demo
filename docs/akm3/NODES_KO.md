@@ -62,7 +62,7 @@
 
 ## K05 공통 owner 상태 및 보존형 junction·checkpoint
 - 선행: K04; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/2
 - 연구 질문: 상태 압축·재개에도 route/class/birth/velocity/obligation이 동일하게 남는가?
 - 이론 및 증명: Mass/person/cargo distinct; mark-conditioned measure pushforward; rank/interval compression only if sufficient state exact or controlled projection with error. At junction one immutable pre-state proposal, shared cap constraints, deterministic commit. Define live/retired ownership and bounded checkpoint transients.
 - 구현: Reuse v1_journey,v1_stage,v1_history,v1_ready_rank,v1_parallel,v1_trace, marked_fifo and actual K04 flux. Stable checkpoint schema+hash+atomic commit; no Python state authority.
