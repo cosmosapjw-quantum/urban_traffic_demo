@@ -45,6 +45,7 @@ def presentation(receipt: NativeReceipt) -> dict[str, Any]:
             "owner_gate", "restart_gate", "parallel_equal", "red_discriminator", "original_transport_ticks",
             "arms", "schedule_gate", "fleet_gate", "cut_gate", "k05_delays",
             "original_parent_aware_fixed_ceiling_q", "original_full_bus_activity_chain_ceiling_q", "source_cohorts", "original_registry_sha256", "quanta_per_person", "carrier_gate", "checkpoint_gate", "base_ticks_per_second",
-            "pairs", "growth", "recurrent_gain", "stale_harm", "narrow_fixed", "growth_gate", "cutoff_s", "growth_limit_s", "slow_epoch_s")
+            "pairs", "growth", "recurrent_gain", "stale_harm", "narrow_fixed", "growth_gate", "cutoff_s", "growth_limit_s", "slow_epoch_s",
+            "config", "topology_sha256", "nodes", "links", "districts", "physical_vehicles", "road_runs", "road_people", "resident_count", "source_freight_rows", "snapshots", "work", "index_work", "physical_sha256", "input_sha256", "indexed", "resumed_from", "checkpoint_bytes", "connected_crossing_gate", "original_manifest_sha256", "original_unassessed_person_legs", "original_unassessed_cargo_g")
     return {"sha256": receipt.sha256, **{key: receipt.payload[key] for key in keys
                                       if key in receipt.payload}}

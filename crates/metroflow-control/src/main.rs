@@ -58,6 +58,7 @@ const BACKENDS: &[(&str, &str)] = &[
     ("k06", "metroflow-akm3-k06"),
     ("k07", "metroflow-akm3-k07"),
     ("k08", "metroflow-akm3-k08"),
+    ("k09", "metroflow-akm3-k09"),
 ];
 fn print(v: &Value) -> Result<()> {
     println!(
