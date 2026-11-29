@@ -350,3 +350,172 @@ mod renewal_tests {
         assert_eq!(f.p, 1.);
     }
 }
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RingSample {
+    pub t: f64,
+    pub field: Field,
+    pub d: Vec<f64>,
+    pub arrivals: Vec<Option<f64>>,
+    pub obs: super::pair::Observables,
+    pub nu: f64,
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RingRun {
+    pub scenario: String,
+    pub heldout: bool,
+    pub arm: super::pair::Arm,
+    pub dt: f64,
+    pub beta: f64,
+    pub graph: super::pair::Graph,
+    pub samples: Vec<RingSample>,
+    pub marks: Vec<super::pair::OwnerMark>,
+    pub checks: Check,
+    pub max_distance_gap_error: f64,
+}
+fn cross(v0: f64, v1: f64, dt: f64, remaining: f64) -> f64 {
+    let mut lo = 0.;
+    let mut hi = 1.;
+    for _ in 0..48 {
+        let s = 0.5 * (lo + hi);
+        let x = dt * s * ((1. - 0.5 * s) * v0 + 0.5 * s * v1);
+        if x >= remaining {
+            hi = s;
+        } else {
+            lo = s;
+        }
+    }
+    hi * dt
+}
+pub fn ring(
+    sc: &super::pair::Scenario,
+    arm: super::pair::Arm,
+    dt: f64,
+    beta: f64,
+) -> Result<RingRun> {
+    use super::pair::{Generator, Graph, State, TYPES};
+    if ![0.25, 0.125, 0.0625].contains(&dt) {
+        return Err("unregistered coupled ring grid".into());
+    }
+    let g = Graph::new(&sc.types, arm)?;
+    let state = State::new(&g);
+    let n = g.weights.iter().map(|&x| x as u64).collect::<Vec<_>>();
+    let par = (0..n.len()).map(|i| g.params_at(i)).collect::<Vec<_>>();
+    let mut f = Field {
+        h: state.h,
+        v: state.v,
+        p: 1.,
+    };
+    let mut d = state.d;
+    let mut arrival = state.arrival;
+    let mut scratch = Scratch::new(n.len());
+    let mut samples = vec![];
+    let mut q = inspect(&f.h, &f.v, f.p, &n, &par, beta, g.initial_gap_sum_m)?;
+    let mut max_error = 0f64;
+    let mut oldv = vec![0.; n.len()];
+    for j in 0..=(32. / dt) as usize {
+        let t = j as f64 * dt;
+        if j % (1. / dt) as usize == 0 {
+            let state = State {
+                h: f.h.clone(),
+                v: f.v.clone(),
+                d: d.clone(),
+                arrival: arrival.clone(),
+            };
+            // All observable kinematics use the actual velocity. K01's
+            // observe depends only on h,v and graph, not its acceleration law.
+            samples.push(RingSample {
+                t,
+                field: f.clone(),
+                d: d.clone(),
+                arrivals: arrival.clone(),
+                obs: super::pair::observe(&g, &state)?,
+                nu: hazard(&f.h, &n, &par, beta),
+            });
+        }
+        if t == 32. {
+            break;
+        }
+        oldv.copy_from_slice(&f.v);
+        q.merge(advance(
+            &mut f,
+            &n,
+            &par,
+            &|i, v| g.leader_at(i, v),
+            beta,
+            dt,
+            &mut scratch,
+        )?);
+        for i in 0..n.len() {
+            let old = d[i];
+            d[i] += scratch.dx[i];
+            if arrival[i].is_none() && d[i] >= 20. {
+                arrival[i] = Some(t + cross(oldv[i], scratch.v1[i], dt, 20. - old));
+            }
+        }
+        for i in 0..n.len() {
+            let e = (f.h[i] - TYPES[g.types[i]].h - (g.leader_at(i, &d) - d[i])).abs();
+            max_error = max_error.max(e);
+            if e > 1e-8 * (1. + d[i]) {
+                return Err("coupled distance identity".into());
+            }
+        }
+    }
+    let marks = g
+        .owners
+        .iter()
+        .enumerate()
+        .map(|(i, &a)| super::pair::OwnerMark {
+            owner: i,
+            group: a,
+            atom: sc.types[i],
+            birth_s: -((i % 4) as i64),
+            route: i % 2,
+            class_length_m: TYPES[sc.types[i]].ell,
+            arrival_s: arrival[a],
+        })
+        .collect();
+    Ok(RingRun {
+        scenario: sc.name.clone(),
+        heldout: sc.heldout,
+        arm,
+        dt,
+        beta,
+        graph: g,
+        samples,
+        marks,
+        checks: q,
+        max_distance_gap_error: max_error,
+    })
+}
+#[cfg(test)]
+mod ring_tests {
+    use super::*;
+    #[test]
+    fn beta_zero_recovers_k01_and_active_equitable_lift() {
+        use super::super::pair::{scenarios, Arm};
+        for sc in scenarios() {
+            let a = ring(&sc, Arm::Ordered, 0.125, 0.).unwrap();
+            let b = super::super::pair::run(&sc, Arm::Ordered, 0.125).unwrap();
+            for (x, y) in a.samples.iter().zip(&b.samples) {
+                assert_eq!(x.field.h, y.state.h);
+                assert_eq!(x.field.v, y.state.v);
+                assert_eq!(x.d, y.state.d);
+                assert_eq!(x.arrivals, y.state.arrival);
+            }
+            let c = ring(&sc, Arm::Context, 0.125, BETA).unwrap();
+            let o = ring(&sc, Arm::Ordered, 0.125, BETA).unwrap();
+            if c.graph.equitable {
+                for (x, y) in c.samples.iter().zip(&o.samples) {
+                    for (i, &a) in c.graph.owners.iter().enumerate() {
+                        assert!(
+                            (x.field.h[a] - y.field.h[i]).abs() < 1e-12
+                                && (x.field.v[a] - y.field.v[i]).abs() < 1e-12
+                                && (x.d[a] - y.d[i]).abs() < 1e-12
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
