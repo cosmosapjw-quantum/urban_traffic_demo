@@ -1,0 +1,369 @@
+{
+  "status": "K02_VERIFIED_SCOPED_BOUNDED_P1_FALLBACK_NOT_RELEASE",
+  "baseline": "91b19ea760fcca3d8e5b8b985a4043807141d80c",
+  "branch": "research/akm3-k02-coupled-clock-20261129",
+  "stage_commits_before_C10": [
+    "19ffc28d6deca2d424d914e34437603f47aaa948 R01 Bind K02 and original purpose",
+    "44b1627a396af693d9495f70864873dc2169b73a R02 Read theory sources and native consumers",
+    "5c5f81f5c7c072febe06cecd97bfb57dcfb8f074 R03 Define one physical velocity and positive active law",
+    "8659de0987d828981c7162477d4cb6f2e0d5530c R04 Prove invariant cone and exact limits",
+    "153b5ebbfa1acbe4b611ec4b326b9d2937aa05e0 R05 Derive exact finite renewal and group clocks",
+    "1a30f4f6fdce37a3b4b8418c5c536ae57e74407c R06 Prove source balance, exact threshold and observability conditions",
+    "13dfc8eca8381f3b04f8241e6a0b4e3ce286d683 R07 Execute independent finite exact proof checks",
+    "daf149350a2cb133d3d2042928744992d0df89de R08 Freeze science and selection contract",
+    "aee8c63061f341f90982587ea5ff6e7d494e6610 R09 Freeze Rust consumer and matched cost experiment",
+    "672150a00d244d75b8f0acb5ea7c64a18689c911 R10 Seal theory before implementation",
+    "3c5c1c8f175506d6103a2e570aa97433e831f38e C01 Verify frozen coupled generator theory and native baseline",
+    "736573fe04b79076d8a7d89431671c498e70706d C02 Implement single active-velocity SSPRK2 generator after behavioral RED",
+    "de970274258ec1bdf1021247c57b20de4e3b5597 C03 Derive executable stationary weighted source renewal and gap cone",
+    "24a57a81b182797659e41f0ffefa54287d5af1a2 C04 Consume K01 Context graph in active coupled ring and recover beta-zero reference",
+    "20a35613387c64b0af80c4b7f316e49f8d7e4b9b C05 Integrate group clocks into existing marked credit transport and retain original P1",
+    "d8dd424a488b7a504135882048db039c7fb64dab C06 Build registered coupled ring and physical network matrix with indexed comparison",
+    "5279d24ada66a1c547f2efcb7ce2b82ff33e6fa6 C07 Execute frozen 63 coupled rings and 36 shared-credit network cases",
+    "b85dee33d1b76fbf96b5413f8966d40cb5c485ee C08 Measure matched scan-index promotion economy and deterministic matrix replay",
+    "86b856098ca70bb468ae001ff7adf11b6958f160 C09 Independently verify coupled dynamics and absorbing congestion; preserve legacy P1 and frontend"
+  ],
+  "stage_C10": "this commit",
+  "theory": 10,
+  "coding": 10,
+  "dag": {
+    "attempts_limit": 30,
+    "attempts_used": 3,
+    "automatic_restart": false,
+    "next": [
+      "K03"
+    ],
+    "nodes": 16,
+    "original_v03": "BLOCKED_UNCHANGED",
+    "ready": [
+      "K03"
+    ],
+    "release_accepted": false,
+    "scoped_or_accepted": 3,
+    "status": "VALID_SCIENCE_PLAN_NOT_RELEASE",
+    "terminal": 3,
+    "version": "3.0.0"
+  },
+  "disposition": {
+    "schema": "metroflow_akm3_k02_disposition_v0",
+    "status": "VERIFIED_SCOPED",
+    "decision": "BOUNDED_P1_FALLBACK",
+    "model_identity": "akm3-k02-active-gap-group-clock-v0",
+    "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+    "candidate_selected": false,
+    "attempt": 1,
+    "ring_gate": true,
+    "all_fine_network_drained": false,
+    "network_discriminator": false,
+    "failure_classification": "OPEN_RENEWAL_READINESS_STORAGE_ABSORBING_STATE",
+    "raw_sha256": "855e47e2f06f23ee74b7ca91c3dfc2364654eb57740c68c3c0a08cb320b857a2",
+    "summary_sha256": "6b521c43ab39915ece3b75553bacb55c48092ef33136459f3e5d02cf6e4108bb",
+    "benchmark_sha256": "80b0218a90ee03d112a312ceaef0be663d0836b0c55e2d440322e037c8d019d0",
+    "independent_sha256": "7d861d27eb8d7d0fd9d58e7ae0954065e94652ef9487e909e5fcb0ecb536315e",
+    "original_v03": "BLOCKED_UNCHANGED",
+    "original_transport_ticks": 0,
+    "release_accepted": false,
+    "scope": "coupled ring and authored open network discrimination; candidate rejected for open network; bounded original P1 reference",
+    "next": "K03",
+    "unresolved": [
+      "renewal and ready-front liveness",
+      "continuous velocity transfer",
+      "spatial refinement and shared supply",
+      "original city 24h"
+    ]
+  },
+  "independent": {
+    "status": "VERIFIED_SCOPED",
+    "scalar_checks": 1310115,
+    "ring_samples": 2079,
+    "cone_states": 973728,
+    "ring_mark_checks": 1512,
+    "ring_replays": 63,
+    "independent_rk4": 7,
+    "global_samples": 1260,
+    "network_ledgers": 36,
+    "events": 7881,
+    "cell_samples": 1692,
+    "cell_ticks": 305760,
+    "cell_replays": 42,
+    "network_event_replays": 18,
+    "w1_checks": 15,
+    "max_same_law_absolute_difference": 1.4551915228366852e-11,
+    "max_clock_delta_units": 0,
+    "rk4": [
+      {
+        "scenario": "alternating",
+        "max_gap_m": 0.00020624204825203662,
+        "max_speed_mps": 0.00019850730218928803,
+        "max_distance_m": 0.00016892902374632257,
+        "max_p": 1.157655642625155e-05,
+        "max_arrival_s": 8.600140001036038e-06
+      },
+      {
+        "scenario": "clustered",
+        "max_gap_m": 0.00014138735519431123,
+        "max_speed_mps": 0.00018578036736771608,
+        "max_distance_m": 0.0001718544106932285,
+        "max_p": 1.1111296627119849e-05,
+        "max_arrival_s": 4.4022755396611046e-05
+      },
+      {
+        "scenario": "pulse",
+        "max_gap_m": 0.0008550313575401702,
+        "max_speed_mps": 0.0006144981080828948,
+        "max_distance_m": 0.00047324460242093025,
+        "max_p": 1.0918381955105083e-05,
+        "max_arrival_s": 5.22002560785495e-05
+      },
+      {
+        "scenario": "mixed_periodic",
+        "max_gap_m": 0.00035974388980264393,
+        "max_speed_mps": 0.0006962004154500434,
+        "max_distance_m": 0.0003030756454043271,
+        "max_p": 1.7010330052413813e-05,
+        "max_arrival_s": 5.968954793544867e-05
+      },
+      {
+        "scenario": "pair_a",
+        "max_gap_m": 0.0001413873551872058,
+        "max_speed_mps": 0.00018578036736816017,
+        "max_distance_m": 0.0001718544106932285,
+        "max_p": 1.1111296627119849e-05,
+        "max_arrival_s": 4.4022755396611046e-05
+      },
+      {
+        "scenario": "pair_b",
+        "max_gap_m": 0.00021900424088805437,
+        "max_speed_mps": 0.00019974718592763452,
+        "max_distance_m": 0.00018403108762399256,
+        "max_p": 1.1263563305830004e-05,
+        "max_arrival_s": 4.283862676146555e-05
+      },
+      {
+        "scenario": "mixed_holdout",
+        "max_gap_m": 0.0008278373388463933,
+        "max_speed_mps": 0.001172633064614459,
+        "max_distance_m": 0.00068857627700325,
+        "max_p": 1.5976515615689912e-05,
+        "max_arrival_s": 0.00019744405578769886
+      }
+    ],
+    "deadlocks": [
+      {
+        "name": "pulse",
+        "law": "Conditional",
+        "step": 1,
+        "first_absorbing_ticks": [
+          null
+        ],
+        "completed": 160,
+        "released": 160
+      },
+      {
+        "name": "pulse",
+        "law": "Conditional",
+        "step": 2,
+        "first_absorbing_ticks": [
+          null
+        ],
+        "completed": 160,
+        "released": 160
+      },
+      {
+        "name": "pulse",
+        "law": "Conditional",
+        "step": 4,
+        "first_absorbing_ticks": [
+          null
+        ],
+        "completed": 160,
+        "released": 160
+      },
+      {
+        "name": "pulse",
+        "law": "Annealed",
+        "step": 1,
+        "first_absorbing_ticks": [
+          null
+        ],
+        "completed": 160,
+        "released": 160
+      },
+      {
+        "name": "pulse",
+        "law": "Annealed",
+        "step": 2,
+        "first_absorbing_ticks": [
+          null
+        ],
+        "completed": 160,
+        "released": 160
+      },
+      {
+        "name": "pulse",
+        "law": "Annealed",
+        "step": 4,
+        "first_absorbing_ticks": [
+          null
+        ],
+        "completed": 160,
+        "released": 160
+      },
+      {
+        "name": "merge_incident",
+        "law": "Conditional",
+        "step": 1,
+        "first_absorbing_ticks": [
+          687,
+          1149,
+          null
+        ],
+        "completed": 168,
+        "released": 96000
+      },
+      {
+        "name": "merge_incident",
+        "law": "Conditional",
+        "step": 2,
+        "first_absorbing_ticks": [
+          900,
+          1162,
+          null
+        ],
+        "completed": 400,
+        "released": 96000
+      },
+      {
+        "name": "merge_incident",
+        "law": "Conditional",
+        "step": 4,
+        "first_absorbing_ticks": [
+          764,
+          1128,
+          null
+        ],
+        "completed": 336,
+        "released": 96000
+      },
+      {
+        "name": "merge_incident",
+        "law": "Annealed",
+        "step": 1,
+        "first_absorbing_ticks": [
+          785,
+          1226,
+          null
+        ],
+        "completed": 680,
+        "released": 96000
+      },
+      {
+        "name": "merge_incident",
+        "law": "Annealed",
+        "step": 2,
+        "first_absorbing_ticks": [
+          2404,
+          1726,
+          null
+        ],
+        "completed": 880,
+        "released": 96000
+      },
+      {
+        "name": "merge_incident",
+        "law": "Annealed",
+        "step": 4,
+        "first_absorbing_ticks": [
+          940,
+          1144,
+          null
+        ],
+        "completed": 840,
+        "released": 96000
+      },
+      {
+        "name": "merge_clear",
+        "law": "Conditional",
+        "step": 1,
+        "first_absorbing_ticks": [
+          687,
+          1149,
+          null
+        ],
+        "completed": 168,
+        "released": 96000
+      },
+      {
+        "name": "merge_clear",
+        "law": "Conditional",
+        "step": 2,
+        "first_absorbing_ticks": [
+          900,
+          1162,
+          null
+        ],
+        "completed": 400,
+        "released": 96000
+      },
+      {
+        "name": "merge_clear",
+        "law": "Conditional",
+        "step": 4,
+        "first_absorbing_ticks": [
+          764,
+          1128,
+          null
+        ],
+        "completed": 336,
+        "released": 96000
+      },
+      {
+        "name": "merge_clear",
+        "law": "Annealed",
+        "step": 1,
+        "first_absorbing_ticks": [
+          785,
+          1226,
+          null
+        ],
+        "completed": 680,
+        "released": 96000
+      },
+      {
+        "name": "merge_clear",
+        "law": "Annealed",
+        "step": 2,
+        "first_absorbing_ticks": [
+          2404,
+          1726,
+          null
+        ],
+        "completed": 880,
+        "released": 96000
+      },
+      {
+        "name": "merge_clear",
+        "law": "Annealed",
+        "step": 4,
+        "first_absorbing_ticks": [
+          940,
+          1144,
+          null
+        ],
+        "completed": 840,
+        "released": 96000
+      }
+    ],
+    "benchmark_medians": {
+      "Scan": 0.035401563,
+      "Indexed": 0.01419098
+    },
+    "scope": "all63 ring SSPRK replays, seven independent RK4; all36 integer ledgers; 18 conditional/annealed network event-journal replays incl independent continuous field, threshold readiness, FIFO and exact credits; old P1 raw replay separate; not independent greedy network re-simulation"
+  },
+  "native_subagent": "UNAVAILABLE_DIRECT_AND_INDEPENDENT_ORACLE",
+  "backup_destination": "/home/cosmosapjw/research_backups/metroflow_akm3_k02_coupled_clock_20261129",
+  "backup_verification": "local restore receipt after C10",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "original_transport_ticks": 0,
+  "release_accepted": false
+}

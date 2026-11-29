@@ -26,7 +26,7 @@
 
 ## K02 P1과 pair closure의 동일 생성법칙 결합
 - 선행: K01; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/2
 - 연구 질문: 새 pair law가 P1의 실제 이동도와 수송을 바꾸는가?
 - 이론 및 증명: p,u response를 conditional expectation of same generator로 연결; ν=β∫F(h)dG normalized; gap source가 바뀌면 positivity와 measure normalization 확인. P1 eta 고정 극한, ν bounds와 finite response; stationary flux와 nonlinear response의 조건부 정리. Source mixing과 order evolution 구분.
 - 구현: G08 Clock, G04 reference, G05 marks reuse; physical law ID 분리. one actual consumer, no duplicate simulator. Retain P1 fallback as explicit reference, never silent switch.

@@ -64,8 +64,8 @@
         "K01"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "새 pair law가 P1의 실제 이동도와 수송을 바꾸는가?",
       "theory": "p,u response를 conditional expectation of same generator로 연결; ν=β∫F(h)dG normalized; gap source가 바뀌면 positivity와 measure normalization 확인. P1 eta 고정 극한, ν bounds와 finite response; stationary flux와 nonlinear response의 조건부 정리. Source mixing과 order evolution 구분.",
@@ -74,7 +74,8 @@
       "optimization": "fused local moment/hazard and response, eliminate scans over finished owners, SIMD for admissible same-mode atoms, compare exact or specified numerical tolerance.",
       "gate": "동일 생성법칙으로 hazard와 first passage 산출, joint state consistency와 actual physical discriminator; choose at most one closure or bounded original P1 with documented limits.",
       "failure": "No new unsupported full closure claim. If new closure fails retain scoped reference only; downstream continuity needs explicit model identity, no silent admission.",
-      "python_port": "active_meso.py, v1/kinetics.py, pure_traffic/fluid_reference.py"
+      "python_port": "active_meso.py, v1/kinetics.py, pure_traffic/fluid_reference.py",
+      "evidence": "artifacts/akm3_k02_coupled_clock_20261129/C10_DISPOSITION.json"
     },
     {
       "id": "K03",
