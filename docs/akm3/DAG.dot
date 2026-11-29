@@ -18,7 +18,7 @@ digraph AKM3 {
   K06 -> K07;
   K08 [label="K08 실제 passage 기반 routing·활동·도시발전 [VERIFIED_SCOPED]"];
   K07 -> K08;
-  K09 [label="K09 상호작용하는 연결 도시의 단계적 규모 확장 [PLANNED]"];
+  K09 [label="K09 상호작용하는 연결 도시의 단계적 규모 확장 [VERIFIED_SCOPED]"];
   K08 -> K09;
   K10 [label="K10 동일오차 계산경제: 벡터화·병렬화·경량화 [PLANNED]"];
   K09 -> K10;

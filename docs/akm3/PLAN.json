@@ -204,8 +204,8 @@
         "K08"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "한 도로망의 공유 공급과 owner가 실제 대규모로 동작하는가?",
       "theory": "Single connected directed graph and cross-district trips, not product-domain replicas. Flow balance cuts and shared bottleneck; capacity/route and finite communication. Preserve original factorized OD and all modes. Separate scalable authored graph identity from original release manifest.",
@@ -214,7 +214,8 @@
       "optimization": "SoA layout, compressed dictionaries, one active graph, static vs dynamic residency, spatial partition with boundary proposal/commit, no replicated simulation masquerade.",
       "gate": "actual linked 100k window reaches declared end or typed failure, exact ledgers and relevant refinement; measure bytes/time, no extrapolated 24h pass.",
       "failure": "retain last valid state and bottleneck attribution, no shrinking original demand/relax cap. K10 only if useful scoped performance evidence.",
-      "python_port": "city/generator_v2.py,scalable_*.py,terrain_city/*,map/*; reuse atlas modules and port missing consumer-specific geometry"
+      "python_port": "city/generator_v2.py,scalable_*.py,terrain_city/*,map/*; reuse atlas modules and port missing consumer-specific geometry",
+      "evidence": "artifacts/akm3_k09_connected_scale_20261129/C10_DISPOSITION.json"
     },
     {
       "id": "K10",

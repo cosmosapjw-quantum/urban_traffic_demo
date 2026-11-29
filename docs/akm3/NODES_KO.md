@@ -110,7 +110,7 @@
 
 ## K09 상호작용하는 연결 도시의 단계적 규모 확장
 - 선행: K08; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/2
 - 연구 질문: 한 도로망의 공유 공급과 owner가 실제 대규모로 동작하는가?
 - 이론 및 증명: Single connected directed graph and cross-district trips, not product-domain replicas. Flow balance cuts and shared bottleneck; capacity/route and finite communication. Preserve original factorized OD and all modes. Separate scalable authored graph identity from original release manifest.
 - 구현: Reuse atlas_generate/v1_prepare_city/v1_calendar, actual integrated state with general graph. Native input and checkpoint. No return to Python generator.
