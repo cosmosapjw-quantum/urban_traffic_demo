@@ -118,6 +118,8 @@ pub struct ClockReceipt {
     pub promoted_rows: u64,
     pub samples: Vec<ClockSample>,
     pub travelling: Vec<TravelResidual>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub conditional: Option<super::k02::GroupReceipt>,
 }
 #[derive(Clone, Debug, PartialEq)]
 pub(super) struct Clock {
@@ -134,6 +136,8 @@ pub(super) struct Clock {
     admitted_rows: u64,
     promoted_rows: u64,
     samples: Vec<ClockSample>,
+    conditional: Option<super::k02::GroupClock>,
+    conditional_scratch: Option<crate::akm3::coupled::Scratch>,
 }
 impl Clock {
     pub(super) fn new(arm: Arm) -> Self {
@@ -151,11 +155,56 @@ impl Clock {
             admitted_rows: 0,
             promoted_rows: 0,
             samples: vec![],
+            conditional: None,
+            conditional_scratch: None,
         }
+    }
+    pub(super) fn new_conditional(law: super::k02::Law, mode: super::k02::Promotion) -> Self {
+        let mut c = Self::new(Arm::P1Eta8);
+        c.conditional = Some(super::k02::GroupClock::new(law, mode));
+        c.conditional_scratch = Some(crate::akm3::coupled::Scratch::new(4));
+        c
+    }
+    fn value_for(&self, m: Mark) -> Result<u64> {
+        match &self.conditional {
+            Some(c) => Ok(c.clocks[super::k02::group(m)?]),
+            None => Ok(self.value),
+        }
+    }
+    pub(super) fn record_take(&mut self, t: u64, m: Mark, n: u64) -> Result<()> {
+        if let Some(c) = &mut self.conditional {
+            c.taken(t, m, n)?;
+        }
+        Ok(())
+    }
+    pub(super) fn check_groups(&self, ready: &BTreeMap<(u64, Mark), u64>) -> Result<()> {
+        if let Some(c) = &self.conditional {
+            c.check_mass(&self.travel, ready)?;
+        }
+        Ok(())
     }
     fn advance(&mut self, t: u64, step: u64, occupied: u64, cap: u64, sample: bool) -> Result<()> {
         if cap == 0 || occupied > cap || !matches!(step, 1 | 2 | 4 | 8) {
             return Err("invalid environment".into());
+        }
+        if let Some(c) = &mut self.conditional {
+            c.advance(
+                t,
+                step,
+                occupied,
+                cap,
+                sample,
+                self.conditional_scratch
+                    .as_mut()
+                    .ok_or("missing conditional scratch")?,
+            )?;
+            // Legacy scalar clock is not defined for this law. The conditional
+            // receipt owns all physical state; no false scalar advancement.
+            self.updates += 1;
+            self.min_p = self.min_p.min(c.field.p);
+            self.max_nu = self.max_nu.max(c.checks.max_nu);
+            self.min_increment = 0;
+            return Ok(());
         }
         let h = step as f64 / TICKS as f64;
         let phi = occupied as f64 / cap as f64;
@@ -230,6 +279,7 @@ impl Clock {
                     mass,
                 })
                 .collect(),
+            conditional: self.conditional.as_ref().map(|c| c.receipt()),
         }
     }
 }
@@ -276,7 +326,7 @@ pub(super) fn admit(
         let used = m.footprint()?.checked_mul(n).ok_or("footprint overflow")?;
         footprint = footprint.checked_add(used).ok_or("footprint overflow")?;
         let due = clock
-            .value
+            .value_for(m)?
             .checked_add(threshold(c.length, c.segments, model.speed(m.speed))?)
             .ok_or("clock due overflow")?;
         staged.push((due, m, n));
@@ -289,6 +339,9 @@ pub(super) fn admit(
     c.occupied += footprint;
     for (due, m, n) in staged {
         *clock.travel.entry((due, m)).or_default() += n;
+        if let Some(k) = &mut clock.conditional {
+            k.added(t, m, n, due)?;
+        }
         c.mass += n;
         c.birth += m.birth as u128 * n as u128;
         clock.admitted_rows += 1;
@@ -304,6 +357,17 @@ pub(super) fn promote(c: &mut Cell, t: u64) -> Result<()> {
     let Some(clock) = &mut c.clock else {
         return Ok(());
     };
+    if let Some(k) = &mut clock.conditional {
+        for key in k.crossed(&clock.travel)? {
+            let n = clock
+                .travel
+                .remove(&key)
+                .ok_or("conditional index lost row")?;
+            *c.ready.entry((t, key.1)).or_default() += n;
+            clock.promoted_rows += 1;
+        }
+        return c.check();
+    }
     while let Some((&key, &n)) = clock.travel.first_key_value() {
         if key.0 > clock.value {
             break;

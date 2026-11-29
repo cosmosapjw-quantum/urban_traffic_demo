@@ -26,6 +26,7 @@ impl Check {
         self.max_nu = self.max_nu.max(o.max_nu);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
 pub struct Scratch {
     h1: Vec<f64>,
     v1: Vec<f64>,

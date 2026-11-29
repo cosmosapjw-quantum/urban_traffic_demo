@@ -255,6 +255,9 @@ impl Cell {
             mass += n;
             birth += m.birth as u128 * (*n as u128);
         }
+        if let Some(clock) = &self.clock {
+            clock.check_groups(&self.ready)?;
+        }
         if occ != self.occupied
             || mass != self.mass
             || birth != self.birth
@@ -352,6 +355,9 @@ impl Cell {
             self.inflight += used;
             self.mass -= k;
             self.birth -= m.birth as u128 * k as u128;
+            if let Some(clock) = &mut self.clock {
+                clock.record_take(t, m, k)?;
+            }
             *self.credits.entry(t + self.back_delay).or_default() += used;
             out.push((m, k));
         }
@@ -639,6 +645,8 @@ struct Run {
     peak_rows: usize,
     max_occupied: Vec<u64>,
     checked_ticks: u64,
+    incident_enabled: bool,
+    post_clock: bool,
 }
 impl Run {
     fn new(cfg: Config, backend: Backend) -> Result<Self> {
@@ -664,6 +672,8 @@ impl Run {
             peak_rows: 0,
             max_occupied,
             checked_ticks: 0,
+            incident_enabled: true,
+            post_clock: false,
         })
     }
     fn release(&mut self, t: u64) {
@@ -754,7 +764,11 @@ impl Run {
         // Each receiver has one total admission quota for this tick. Released credit
         // travels backward; no immediate reuse of departure space.
         for i in (0..self.cells.len()).rev() {
-            let q = self.cfg.sending_quota(i, t);
+            let q = if self.incident_enabled {
+                self.cfg.sending_quota(i, t)
+            } else {
+                self.cfg.nominal_quota()
+            };
             if let Some(j) = self.cells[i].next {
                 let offer = q.min(recv[j]);
                 let credit = self.cells[j].available;
@@ -807,7 +821,7 @@ impl Run {
                     c,
                     t,
                     self.cfg.step_ticks,
-                    occ,
+                    if self.post_clock { c.occupied } else { occ },
                     t % self.cfg.sample_stride() == 0,
                 )?;
             }
@@ -1071,5 +1085,6 @@ mod science_tests {
 }
 
 pub mod g08;
+pub mod k02;
 
 pub mod g09;
