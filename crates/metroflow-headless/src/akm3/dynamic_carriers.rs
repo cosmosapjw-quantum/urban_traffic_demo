@@ -658,6 +658,17 @@ impl State {
         s: &mut Scratch,
         w: &mut Work,
     ) -> Result<()> {
+        self.step_inner(input, calendar, mode, s, w, None)
+    }
+    fn step_inner(
+        &mut self,
+        input: &Input,
+        calendar: &[usize],
+        mode: CalendarMode,
+        s: &mut Scratch,
+        w: &mut Work,
+        mut routed: Option<&mut routed::Session<'_>>,
+    ) -> Result<()> {
         self.settle(input)?;
         let t = self.tick;
         let end = t.checked_add(input.step).ok_or("tick overflow")?;
@@ -696,7 +707,14 @@ impl State {
         for i in 0..n {
             while s.send[i] > 0 {
                 let p = *self.queues[i].front().ok_or("eligible rank missing")?;
-                let path = &input.trips[p.owner].path;
+                if let Some(r) = routed.as_deref_mut() {
+                    r.consider(input, p, i, t, self.runs[p.owner].delivered)?;
+                }
+                let path = if let Some(r) = routed.as_deref() {
+                    &r.paths[p.owner]
+                } else {
+                    &input.trips[p.owner].path
+                };
                 let pos = path
                     .iter()
                     .position(|&x| x == i)
@@ -713,7 +731,13 @@ impl State {
                 s.send[i] -= q;
                 s.leave[i] += q;
                 w.transfer_operations += 1;
+                if let Some(r) = routed.as_deref_mut() {
+                    r.exit(input, p, i, end)?;
+                }
                 if let Some(j) = dest {
+                    if let Some(r) = routed.as_deref_mut() {
+                        r.enter(input, p, j, end)?;
+                    }
                     s.recv[j] -= q;
                     s.enter[j] += q;
                     append(&mut s.staged[j], p, Representation::Compact)?;
@@ -739,6 +763,9 @@ impl State {
                 s.recv[i] -= q;
                 s.enter[i] += q;
                 w.transfer_operations += 1;
+                if let Some(r) = routed.as_deref_mut() {
+                    r.enter(input, p, i, end)?;
+                }
                 append(&mut s.staged[i], p, Representation::Compact)?;
             }
         }
@@ -766,6 +793,9 @@ impl State {
             w.mixed_class_steps += 1;
         }
         self.tick = end;
+        if let Some(r) = routed.as_deref_mut() {
+            r.publish(input)?;
+        }
         for &r in &s.arrivals {
             self.arrive(input, r)?;
         }
@@ -2000,3 +2030,4 @@ mod checkpoint_adversarial_tests {
 }
 
 mod routed;
+pub use routed::{execute_routed, LinkPassage, PassagePolicy, RouteChange, RoutedRun};
