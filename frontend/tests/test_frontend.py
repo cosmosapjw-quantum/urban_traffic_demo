@@ -58,3 +58,17 @@ class FrontendTests(unittest.TestCase):
         self.assertIsNone(view["network_comparisons"][1]["conditional_vs_original_marked_w1_s"])
         self.assertEqual(view["network_runs"], 36)
         self.assertFalse(view["release_accepted"])
+
+    def test_k03_preserves_local_success_and_network_failure(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "artifacts/akm3_k03_velocity_transfer_20261129/C07_summary.json"
+        receipt = read_receipt(path)
+        view = presentation(receipt)
+        self.assertEqual(view["status"], "BOUNDED_P1_FALLBACK")
+        self.assertEqual(view["selected"], "akm2-p1-conditional-marked-clock-eta8-v0")
+        self.assertTrue(view["local_gate"])
+        self.assertFalse(view["all_fine_network_drained"])
+        self.assertFalse(view["candidate_selected"])
+        self.assertEqual(view["network_comparisons"], receipt.payload["network_comparisons"])
+        self.assertEqual(view["network_runs"], 18)
+        self.assertFalse(view["release_accepted"])

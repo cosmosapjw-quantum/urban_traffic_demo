@@ -1,0 +1,373 @@
+{
+  "all_fine_network_drained": false,
+  "candidate_selected": false,
+  "carry_jump_mps": 0.0,
+  "gate_admissions": 123228,
+  "general_network_baseline": "akm2-p1-conditional-marked-clock-eta8-v0",
+  "local_gate": true,
+  "local_runs": 76,
+  "max_relative_distance_residual": 1.0237499736831524e-12,
+  "model_identity": "akm3-k03-frozen-entry-physical-stop-v0",
+  "network_comparisons": [
+    {
+      "gate_adjacent_marked_w1_s": 0.015625,
+      "gate_coarse_marked_w1_s": 0.015625,
+      "gate_vs_p1_arrival_w1_s": 4.1875,
+      "gate_vs_p1_marked_w1_s": 4.1875,
+      "name": "pulse"
+    },
+    {
+      "gate_adjacent_marked_w1_s": null,
+      "gate_coarse_marked_w1_s": null,
+      "gate_vs_p1_arrival_w1_s": null,
+      "gate_vs_p1_marked_w1_s": null,
+      "name": "merge_incident"
+    },
+    {
+      "gate_adjacent_marked_w1_s": null,
+      "gate_coarse_marked_w1_s": null,
+      "gate_vs_p1_arrival_w1_s": null,
+      "gate_vs_p1_marked_w1_s": null,
+      "name": "merge_clear"
+    }
+  ],
+  "network_rows": [
+    {
+      "completed_veh": 0.5,
+      "cost": {
+        "hits": 0,
+        "probes": 0,
+        "requests": 0,
+        "solves": 0
+      },
+      "drained": true,
+      "law": "P1Pre",
+      "mean_completed_age_s": 13.421875,
+      "name": "pulse",
+      "peak_rows": 4,
+      "pending_veh": 0.0,
+      "released_veh": 0.5,
+      "resident_veh": 0.0,
+      "step_ticks": 1
+    },
+    {
+      "completed_veh": 0.5,
+      "cost": {
+        "hits": 0,
+        "probes": 0,
+        "requests": 0,
+        "solves": 0
+      },
+      "drained": true,
+      "law": "P1Pre",
+      "mean_completed_age_s": 13.4375,
+      "name": "pulse",
+      "peak_rows": 4,
+      "pending_veh": 0.0,
+      "released_veh": 0.5,
+      "resident_veh": 0.0,
+      "step_ticks": 2
+    },
+    {
+      "completed_veh": 0.5,
+      "cost": {
+        "hits": 0,
+        "probes": 0,
+        "requests": 0,
+        "solves": 0
+      },
+      "drained": true,
+      "law": "P1Pre",
+      "mean_completed_age_s": 13.5,
+      "name": "pulse",
+      "peak_rows": 4,
+      "pending_veh": 0.0,
+      "released_veh": 0.5,
+      "resident_veh": 0.0,
+      "step_ticks": 4
+    },
+    {
+      "completed_veh": 0.5,
+      "cost": {
+        "hits": 0,
+        "probes": 172,
+        "requests": 4,
+        "solves": 4
+      },
+      "drained": true,
+      "law": "GateStop",
+      "mean_completed_age_s": 17.609375,
+      "name": "pulse",
+      "peak_rows": 4,
+      "pending_veh": 0.0,
+      "released_veh": 0.5,
+      "resident_veh": 0.0,
+      "step_ticks": 1
+    },
+    {
+      "completed_veh": 0.5,
+      "cost": {
+        "hits": 0,
+        "probes": 172,
+        "requests": 4,
+        "solves": 4
+      },
+      "drained": true,
+      "law": "GateStop",
+      "mean_completed_age_s": 17.625,
+      "name": "pulse",
+      "peak_rows": 4,
+      "pending_veh": 0.0,
+      "released_veh": 0.5,
+      "resident_veh": 0.0,
+      "step_ticks": 2
+    },
+    {
+      "completed_veh": 0.5,
+      "cost": {
+        "hits": 0,
+        "probes": 172,
+        "requests": 4,
+        "solves": 4
+      },
+      "drained": true,
+      "law": "GateStop",
+      "mean_completed_age_s": 17.625,
+      "name": "pulse",
+      "peak_rows": 4,
+      "pending_veh": 0.0,
+      "released_veh": 0.5,
+      "resident_veh": 0.0,
+      "step_ticks": 4
+    },
+    {
+      "completed_veh": 300.0,
+      "cost": {
+        "hits": 0,
+        "probes": 0,
+        "requests": 0,
+        "solves": 0
+      },
+      "drained": true,
+      "law": "P1Pre",
+      "mean_completed_age_s": 285.550390625,
+      "name": "merge_incident",
+      "peak_rows": 3136,
+      "pending_veh": 0.0,
+      "released_veh": 300.0,
+      "resident_veh": 0.0,
+      "step_ticks": 1
+    },
+    {
+      "completed_veh": 300.0,
+      "cost": {
+        "hits": 0,
+        "probes": 0,
+        "requests": 0,
+        "solves": 0
+      },
+      "drained": true,
+      "law": "P1Pre",
+      "mean_completed_age_s": 285.91690755208333,
+      "name": "merge_incident",
+      "peak_rows": 2469,
+      "pending_veh": 0.0,
+      "released_veh": 300.0,
+      "resident_veh": 0.0,
+      "step_ticks": 2
+    },
+    {
+      "completed_veh": 300.0,
+      "cost": {
+        "hits": 0,
+        "probes": 0,
+        "requests": 0,
+        "solves": 0
+      },
+      "drained": true,
+      "law": "P1Pre",
+      "mean_completed_age_s": 286.5761640625,
+      "name": "merge_incident",
+      "peak_rows": 2085,
+      "pending_veh": 0.0,
+      "released_veh": 300.0,
+      "resident_veh": 0.0,
+      "step_ticks": 4
+    },
+    {
+      "completed_veh": 288.834375,
+      "cost": {
+        "hits": 4754,
+        "probes": 1106519,
+        "requests": 30487,
+        "solves": 25733
+      },
+      "drained": false,
+      "law": "GateStop",
+      "mean_completed_age_s": 317.1391909290575,
+      "name": "merge_incident",
+      "peak_rows": 3239,
+      "pending_veh": 0.0,
+      "released_veh": 300.0,
+      "resident_veh": 11.165625,
+      "step_ticks": 1
+    },
+    {
+      "completed_veh": 288.428125,
+      "cost": {
+        "hits": 2670,
+        "probes": 726184,
+        "requests": 19558,
+        "solves": 16888
+      },
+      "drained": false,
+      "law": "GateStop",
+      "mean_completed_age_s": 317.2186270951385,
+      "name": "merge_incident",
+      "peak_rows": 2590,
+      "pending_veh": 0.0,
+      "released_veh": 300.0,
+      "resident_veh": 11.571875,
+      "step_ticks": 2
+    },
+    {
+      "completed_veh": 287.8,
+      "cost": {
+        "hits": 1380,
+        "probes": 499101,
+        "requests": 12987,
+        "solves": 11607
+      },
+      "drained": false,
+      "law": "GateStop",
+      "mean_completed_age_s": 317.3765527275886,
+      "name": "merge_incident",
+      "peak_rows": 2149,
+      "pending_veh": 0.0,
+      "released_veh": 300.0,
+      "resident_veh": 12.2,
+      "step_ticks": 4
+    },
+    {
+      "completed_veh": 300.0,
+      "cost": {
+        "hits": 0,
+        "probes": 0,
+        "requests": 0,
+        "solves": 0
+      },
+      "drained": true,
+      "law": "P1Pre",
+      "mean_completed_age_s": 282.183013671875,
+      "name": "merge_clear",
+      "peak_rows": 3147,
+      "pending_veh": 0.0,
+      "released_veh": 300.0,
+      "resident_veh": 0.0,
+      "step_ticks": 1
+    },
+    {
+      "completed_veh": 300.0,
+      "cost": {
+        "hits": 0,
+        "probes": 0,
+        "requests": 0,
+        "solves": 0
+      },
+      "drained": true,
+      "law": "P1Pre",
+      "mean_completed_age_s": 282.65548958333335,
+      "name": "merge_clear",
+      "peak_rows": 2505,
+      "pending_veh": 0.0,
+      "released_veh": 300.0,
+      "resident_veh": 0.0,
+      "step_ticks": 2
+    },
+    {
+      "completed_veh": 300.0,
+      "cost": {
+        "hits": 0,
+        "probes": 0,
+        "requests": 0,
+        "solves": 0
+      },
+      "drained": true,
+      "law": "P1Pre",
+      "mean_completed_age_s": 283.4186041666667,
+      "name": "merge_clear",
+      "peak_rows": 2068,
+      "pending_veh": 0.0,
+      "released_veh": 300.0,
+      "resident_veh": 0.0,
+      "step_ticks": 4
+    },
+    {
+      "completed_veh": 289.125,
+      "cost": {
+        "hits": 4420,
+        "probes": 1024002,
+        "requests": 28234,
+        "solves": 23814
+      },
+      "drained": false,
+      "law": "GateStop",
+      "mean_completed_age_s": 316.52701780696066,
+      "name": "merge_clear",
+      "peak_rows": 3127,
+      "pending_veh": 0.0,
+      "released_veh": 300.0,
+      "resident_veh": 10.875,
+      "step_ticks": 1
+    },
+    {
+      "completed_veh": 288.8375,
+      "cost": {
+        "hits": 2568,
+        "probes": 712295,
+        "requests": 19133,
+        "solves": 16565
+      },
+      "drained": false,
+      "law": "GateStop",
+      "mean_completed_age_s": 316.63993189293285,
+      "name": "merge_clear",
+      "peak_rows": 2551,
+      "pending_veh": 0.0,
+      "released_veh": 300.0,
+      "resident_veh": 11.1625,
+      "step_ticks": 2
+    },
+    {
+      "completed_veh": 288.11875,
+      "cost": {
+        "hits": 1446,
+        "probes": 488953,
+        "requests": 12817,
+        "solves": 11371
+      },
+      "drained": false,
+      "law": "GateStop",
+      "mean_completed_age_s": 316.78995748280875,
+      "name": "merge_clear",
+      "peak_rows": 2150,
+      "pending_veh": 0.0,
+      "released_veh": 300.0,
+      "resident_veh": 11.88125,
+      "step_ticks": 4
+    }
+  ],
+  "network_runs": 18,
+  "original_v03": "BLOCKED_UNCHANGED",
+  "parent_holds": 4,
+  "release_accepted": false,
+  "reset_max_jump_mps": 7.023190471009759,
+  "reset_max_time_delta_s": 3.332219389905461,
+  "schema": "metroflow_akm3_k03_summary_v0",
+  "scope": "free transfer local characteristics; physical mandatory stop gate at all real exits of unrefined G05 pulse/merge; frozen entry target; not general junction",
+  "selected": "akm2-p1-conditional-marked-clock-eta8-v0",
+  "sha256": "02813a894b2e51374165adc9d642d4e3b1092033898cb615b65f74897d629a6f",
+  "split_speed_error_mps": 4.440892098500626e-14,
+  "split_time_error_s": 6.302514066192089e-12,
+  "status": "BOUNDED_P1_FALLBACK"
+}
