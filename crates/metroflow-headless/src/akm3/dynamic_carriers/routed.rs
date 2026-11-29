@@ -190,6 +190,7 @@ pub struct RoutedRun {
     pub passages: Vec<LinkPassage>,
     pub changes: Vec<RouteChange>,
     pub unfinished_tail_entries: usize,
+    pub quiescent: bool,
     pub wall_s: f64,
 }
 /// Execute the actual K07 road and manifest transition with an optional boundary consumer.
@@ -241,7 +242,15 @@ pub fn execute_routed(
     if result.active_runs == 0 && !session.entries.is_empty() {
         return Err("drained road retains tail entries".into());
     }
+    let quiescent = state
+        .ds
+        .iter()
+        .all(|d| d.occupied() == 0 && d.vacancy().ok() == Some(d.k))
+        && state.pending.iter().all(|p| p.is_empty())
+        && session.entries.is_empty()
+        && result.active_runs == 0;
     Ok(RoutedRun {
+        quiescent,
         input: input.clone(),
         final_input,
         physical: result,

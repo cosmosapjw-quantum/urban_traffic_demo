@@ -295,3 +295,325 @@ impl PassagePolicy for Policy {
         Ok(Some(chosen))
     }
 }
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Resident {
+    pub id: u64,
+    pub home: String,
+}
+fn initial_residents() -> Vec<Resident> {
+    (0..6)
+        .map(|id| Resident {
+            id,
+            home: if id < 4 { "O" } else { "Z" }.into(),
+        })
+        .collect()
+}
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Config {
+    pub bypass: bool,
+    pub recurring: bool,
+    pub information: InfoArm,
+}
+fn make_input(residents: &[Resident], cfg: Config) -> Result<(Input, BTreeSet<(usize, usize)>)> {
+    if residents.is_empty()
+        || residents.len() > 16
+        || residents
+            .iter()
+            .any(|r| r.id > 19 || !matches!(r.home.as_str(), "O" | "Z"))
+        || residents
+            .iter()
+            .map(|r| r.id)
+            .collect::<BTreeSet<_>>()
+            .len()
+            != residents.len()
+    {
+        return Err("authored population outside schedule domain".into());
+    }
+    let stops = ["O", "X", "A", "D", "Z", "B"].map(str::to_owned).to_vec();
+    let mut edges = vec![];
+    for (id, from, to, length_m) in [
+        ("OX", 0, 1, 40),
+        ("ZX", 4, 1, 40),
+        ("XA", 1, 2, 20),
+        ("AD", 2, 3, 20),
+        ("DX", 3, 1, 40),
+        ("XO", 1, 0, 40),
+        ("XZ", 1, 4, 40),
+        ("XB", 1, 5, 60),
+        ("BD", 5, 3, 60),
+    ]
+    .into_iter()
+    .take(if cfg.bypass { 9 } else { 7 })
+    {
+        edges.push(road::Edge {
+            id: id.into(),
+            from,
+            to,
+            length_m,
+            original_length_bits: None,
+        });
+    }
+    let mut turns = BTreeSet::from([(0, 2), (1, 2), (2, 3), (4, 5), (4, 6)]);
+    if cfg.bypass {
+        turns.extend([(0, 7), (1, 7), (7, 8)]);
+    }
+    let mut trips = vec![];
+    let mut people = vec![];
+    let mut vehicle_ids = vec![];
+    for (i, r) in residents.iter().enumerate() {
+        let o = r.home == "O";
+        let from = if o { 0 } else { 4 };
+        let depart = if r.id == 0 { 0 } else { 60 + 2 * r.id };
+        let home = 170 + 2 * r.id;
+        if depart >= CUTOFF as u64 || home + 20 >= END {
+            return Err("resident schedule outside horizon".into());
+        }
+        let id = format!("r{:03}", r.id);
+        vehicle_ids.push(id.clone());
+        let out = trips.len();
+        trips.push(road::Trip {
+            id: format!("{id}-out"),
+            vehicle: i,
+            class: road::Class::Car,
+            path: vec![if o { 0 } else { 1 }, 2, 3],
+            from,
+            to: 3,
+            depart: depart * HZ,
+            seats_q: Q,
+            cargo_g: 0,
+            enabled: true,
+        });
+        trips.push(road::Trip {
+            id: format!("{id}-home"),
+            vehicle: i,
+            class: road::Class::Car,
+            path: vec![4, if o { 5 } else { 6 }],
+            from: 3,
+            to: from,
+            depart: home * HZ,
+            seats_q: Q,
+            cargo_g: 0,
+            enabled: true,
+        });
+        people.push(road::Person {
+            id: id.clone(),
+            class: road::Class::Car,
+            q: Q,
+            legs: vec![
+                road::Leg {
+                    rides: vec![out],
+                    release: depart * HZ,
+                    access_in: 0,
+                    access_out: HZ,
+                    dwell_before: 0,
+                },
+                road::Leg {
+                    rides: vec![out + 1],
+                    release: home * HZ,
+                    access_in: 0,
+                    access_out: HZ,
+                    dwell_before: 5 * HZ,
+                },
+            ],
+        });
+    }
+    let mut incidents = vec![road::Incident {
+        edge: 3,
+        from: 0,
+        until: 50 * HZ,
+    }];
+    if cfg.recurring {
+        incidents.push(road::Incident {
+            edge: 3,
+            from: 60 * HZ,
+            until: 120 * HZ,
+        });
+    }
+    Ok((
+        Input {
+            name: "k08-authored-connected-city".into(),
+            absolute_start: 0,
+            horizon: END * HZ,
+            step: 4,
+            stops,
+            edges,
+            vehicle_ids,
+            trips,
+            people,
+            cargo: vec![],
+            incidents,
+            original_source_sha256: None,
+            original_registry_sha256: None,
+            original_bus_unassessed_trip_q: 0,
+            original_cargo_unassessed_g: 0,
+        },
+        turns,
+    ))
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Metrics {
+    pub outward: AccessScore,
+    pub chains_cutoff: usize,
+    pub chains_end: usize,
+    pub end_completed_legs: usize,
+}
+fn metrics(
+    residents: &[Resident],
+    input: &Input,
+    p: &road::Physical,
+    block: Option<&str>,
+) -> Result<Metrics> {
+    let ids = residents
+        .iter()
+        .enumerate()
+        .filter(|(_, r)| block.is_none_or(|b| b == r.home))
+        .map(|(i, _)| i)
+        .collect::<Vec<_>>();
+    if ids.is_empty() {
+        return Err("empty access support".into());
+    }
+    let births = ids
+        .iter()
+        .map(|&i| (input.trips[2 * i].depart / HZ) as u32)
+        .collect::<Vec<_>>();
+    let done = ids
+        .iter()
+        .map(|&i| p.people[i].completed.first().map(|&t| t as f64 / HZ as f64))
+        .collect::<Vec<_>>();
+    let score = core(access_score(ids.len(), &births, &done, CUTOFF))?;
+    let chains_cutoff = ids
+        .iter()
+        .filter(|&&i| {
+            p.people[i]
+                .completed
+                .get(1)
+                .is_some_and(|&t| t <= CUTOFF as u64 * HZ)
+        })
+        .count();
+    let chains_end = ids
+        .iter()
+        .filter(|&&i| p.people[i].completed.len() == 2)
+        .count();
+    let end_completed_legs = ids.iter().map(|&i| p.people[i].completed.len()).sum();
+    Ok(Metrics {
+        outward: score,
+        chains_cutoff,
+        chains_end,
+        end_completed_legs,
+    })
+}
+struct Epoch {
+    raw: Value,
+    metrics: BTreeMap<String, Metrics>,
+    quiescent: bool,
+    graph_id: String,
+    wall_s: f64,
+    graph_builds: u64,
+}
+fn epoch(residents: &[Resident], cfg: Config, cache: CacheMode, version: &str) -> Result<Epoch> {
+    let begin = Instant::now();
+    let (x, turns) = make_input(residents, cfg)?;
+    let mut policy = Policy::new(&x, &turns, cfg.information, cache, version)?;
+    let r = road::execute_routed(&x, &turns, &mut policy)?;
+    let mut ms = BTreeMap::new();
+    ms.insert("ALL".into(), metrics(residents, &x, &r.physical, None)?);
+    for b in ["O", "Z"] {
+        ms.insert(b.into(), metrics(residents, &x, &r.physical, Some(b))?);
+    }
+    let mut total_out_ticks = 0u64;
+    let mut all_completed = true;
+    for (i, person) in r.physical.people.iter().enumerate() {
+        if let Some(&t) = person.completed.first() {
+            total_out_ticks = total_out_ticks
+                .checked_add(t - x.trips[2 * i].depart)
+                .ok_or("outward elapsed overflow")?;
+        } else {
+            all_completed = false;
+        }
+    }
+    let end_ready = r.quiescent
+        && r.physical.people.iter().all(|p| p.completed.len() == 2)
+        && r.physical
+            .vehicles
+            .iter()
+            .zip(residents)
+            .all(|(v, o)| v.active.is_none() && v.at.is_some_and(|i| x.stops[i] == o.home));
+    let graph = policy.model.graph_id.clone();
+    let graph_builds = policy.builds;
+    let raw = json!({"config":cfg,"version":version,"residents":residents,"graph_id":graph,"turns":turns,"input":r.input,"final_input":r.final_input,
+ "physical":r.physical,"work":r.work,"passages":r.passages,"changes":r.changes,"reports":policy.reports,"choices":policy.choices,"metrics":ms,
+ "quiescent":r.quiescent,"end_ready":end_ready,"all_outward_completed":all_completed,"total_outward_elapsed_ticks":total_out_ticks,
+ "graph_builds":graph_builds,"cache_hits":policy.rs.hits,"cache_misses":policy.rs.misses});
+    Ok(Epoch {
+        raw,
+        metrics: ms,
+        quiescent: end_ready,
+        graph_id: graph,
+        wall_s: begin.elapsed().as_secs_f64(),
+        graph_builds,
+    })
+}
+fn cfg(bypass: bool, recurring: bool, information: InfoArm) -> Config {
+    Config {
+        bypass,
+        recurring,
+        information,
+    }
+}
+fn pairs() -> [(&'static str, Config); 6] {
+    [
+        ("NoBypassFixed", cfg(false, true, InfoArm::Fixed)),
+        ("BypassFixed", cfg(true, true, InfoArm::Fixed)),
+        ("BypassWide", cfg(true, true, InfoArm::Wide)),
+        ("BypassNarrow", cfg(true, true, InfoArm::Narrow)),
+        ("StaleFixed", cfg(true, false, InfoArm::Fixed)),
+        ("StaleWide", cfg(true, false, InfoArm::Wide)),
+    ]
+}
+fn pair_rows(cache: CacheMode) -> Result<Vec<Value>> {
+    pairs()
+        .iter()
+        .map(|(name, c)| {
+            let e = epoch(
+                &initial_residents(),
+                *c,
+                cache,
+                if c.bypass {
+                    "paired-bypass-v1"
+                } else {
+                    "paired-base-v1"
+                },
+            )?;
+            Ok(json!({"name":name,"epoch":e.raw}))
+        })
+        .collect()
+}
+#[cfg(test)]
+mod paired_tests {
+    use super::*;
+    #[test]
+    fn actual_causal_route_harm_and_gain() {
+        let rows = pair_rows(CacheMode::Cached).unwrap();
+        let out = |i: usize| {
+            rows[i]["epoch"]["total_outward_elapsed_ticks"]
+                .as_u64()
+                .unwrap()
+        };
+        let changes = |i: usize| rows[i]["epoch"]["changes"].as_array().unwrap().len();
+        assert!(changes(2) > 0 && changes(5) > 0 && changes(3) == 0);
+        assert!(
+            out(2) < out(1),
+            "recurrent wide {:?} fixed {:?}",
+            out(2),
+            out(1)
+        );
+        assert!(
+            out(5) > out(4),
+            "stale wide {:?} fixed {:?}",
+            out(5),
+            out(4)
+        );
+        assert!(rows.iter().all(|r| r["epoch"]["end_ready"] == true));
+    }
+}
