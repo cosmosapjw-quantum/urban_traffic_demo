@@ -1,0 +1,37 @@
+use serde_json::Value;
+use sha2::{Digest, Sha256};
+use std::path::Path;
+pub mod compare;
+pub mod inventory;
+pub mod plan;
+pub type Result<T> = std::result::Result<T, String>;
+pub fn require(ok: bool, msg: &str) -> Result<()> {
+    if ok {
+        Ok(())
+    } else {
+        Err(msg.to_owned())
+    }
+}
+pub fn sha(bytes: &[u8]) -> String {
+    format!("{:x}", Sha256::digest(bytes))
+}
+pub fn file_sha(path: &Path) -> Result<String> {
+    use std::io::Read;
+    let mut f = std::fs::File::open(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let mut h = Sha256::new();
+    let mut b = [0u8; 65536];
+    loop {
+        let n = f.read(&mut b).map_err(|e| e.to_string())?;
+        if n == 0 {
+            break;
+        }
+        h.update(&b[..n]);
+    }
+    Ok(format!("{:x}", h.finalize()))
+}
+pub fn read_json(path: &Path) -> Result<Value> {
+    serde_json::from_reader(std::io::BufReader::new(
+        std::fs::File::open(path).map_err(|e| format!("{}: {e}", path.display()))?,
+    ))
+    .map_err(|e| format!("{}: {e}", path.display()))
+}

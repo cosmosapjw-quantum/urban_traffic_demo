@@ -198,6 +198,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "metroflow-control"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+]
+
+[[package]]
 name = "metroflow-headless"
 version = "0.1.0"
 dependencies = [

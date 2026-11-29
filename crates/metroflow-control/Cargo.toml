@@ -1,0 +1,14 @@
+[package]
+name = "metroflow-control"
+version = "0.1.0"
+edition = "2021"
+description = "Native MetroFlow control, scientific plan and receipt verification"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+
+[[bin]]
+name = "metroflow"
+path = "src/main.rs"
