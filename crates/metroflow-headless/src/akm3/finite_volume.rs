@@ -284,6 +284,24 @@ impl Delay {
         self.budgets()?;
         Ok(())
     }
+    /// Exact zero-flux advance of a validated empty ring; no future event may
+    /// introduce rank during the interval. Full history is not supported here.
+    pub(crate) fn advance_empty(&mut self, steps: usize) -> Result<()> {
+        if self.mode != HistoryMode::Ring || self.occupied() != 0 || self.budgets()?.0 != 0 {
+            return Err("empty ring advance precondition".into());
+        }
+        let end = self.n.checked_add(steps).ok_or("ring clock overflow")?;
+        let len = self.hist.len();
+        if steps >= len {
+            self.hist.fill(self.now);
+        } else {
+            for j in 1..=steps {
+                self.hist[(self.n + j) % len] = self.now;
+            }
+        }
+        self.n = end;
+        Ok(())
+    }
     pub fn occupied(&self) -> u64 {
         self.now.a - self.now.b
     }
@@ -382,5 +400,32 @@ mod checkpoint_tests {
         invalid.now.a += 1;
         assert!(invalid.validate_ring(10, 1, 4, 100, 40).is_err());
         assert!(restored.validate_ring(20, 1, 4, 100, 40).is_err());
+    }
+}
+
+#[cfg(test)]
+mod bulk_empty_tests {
+    use super::*;
+    #[test]
+    fn bulk_empty_preserves_exact_ring_after_actual_flow() {
+        let mut d = Delay::new(20, 1, 4, 10000, HistoryMode::Ring).unwrap();
+        d.commit(100, 0).unwrap();
+        assert!(d.advance_empty(20).is_err());
+        while d.occupied() > 0 {
+            let (send, _) = d.budgets().unwrap();
+            d.commit(0, send).unwrap();
+        }
+        // Empty, but delayed receiving vacancy is not yet mature.
+        assert!(d.vacancy().unwrap() < d.k);
+        for advance in [0usize, 1, 2, 17, 32, 33, 100, 1000] {
+            let mut a = d.clone();
+            let mut b = d.clone();
+            for _ in 0..advance {
+                a.commit(0, 0).unwrap();
+            }
+            b.advance_empty(advance).unwrap();
+            assert_eq!(a, b, "jump {advance}");
+            assert_eq!(a.budgets().unwrap(), b.budgets().unwrap());
+        }
     }
 }
