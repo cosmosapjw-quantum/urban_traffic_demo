@@ -1,0 +1,19 @@
+
+running 1 test
+akm3::finite_volume::weighted_law_tests::exact_projection_respects_storage_and_travel_bound --- FAILED
+
+failures:
+
+---- akm3::finite_volume::weighted_law_tests::exact_projection_respects_storage_and_travel_bound stdout ----
+
+thread 'akm3::finite_volume::weighted_law_tests::exact_projection_respects_storage_and_travel_bound' (2665122) panicked at crates/metroflow-headless/src/akm3/finite_volume.rs:469:77:
+called `Result::unwrap()` on an `Err` value: "heterogeneous projection not implemented"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    akm3::finite_volume::weighted_law_tests::exact_projection_respects_storage_and_travel_bound
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 118 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

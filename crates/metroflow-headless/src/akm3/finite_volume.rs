@@ -197,6 +197,19 @@ impl Delay {
             now: Totals::default(),
         })
     }
+    pub(crate) fn from_rank_law(law: RankLaw) -> Result<Self> {
+        law.check()?;
+        Ok(Self {
+            f: law.f,
+            b: law.b,
+            k: law.k,
+            c: law.c,
+            hist: vec![Totals::default(); law.f.max(law.b) + 1],
+            mode: HistoryMode::Ring,
+            n: 0,
+            now: Totals::default(),
+        })
+    }
     fn at(&self, t: usize, delay: usize) -> Result<Totals> {
         if t <= delay {
             return Ok(Totals::default());
@@ -275,6 +288,20 @@ impl Delay {
         n: usize,
     ) -> Result<()> {
         let expected = Self::new(length, segments, step, horizon, HistoryMode::Ring)?;
+        self.validate_rank_law(
+            RankLaw {
+                f: expected.f,
+                b: expected.b,
+                k: expected.k,
+                c: expected.c,
+            },
+            horizon,
+            n,
+        )
+    }
+    pub(crate) fn validate_rank_law(&self, law: RankLaw, horizon: usize, n: usize) -> Result<()> {
+        law.check()?;
+        let expected = law;
         if self.mode != HistoryMode::Ring
             || self.f != expected.f
             || self.b != expected.b
@@ -282,7 +309,7 @@ impl Delay {
             || self.c != expected.c
             || self.n != n
             || n > horizon
-            || self.hist.len() != expected.hist.len()
+            || self.hist.len() != expected.f.max(expected.b) + 1
             || self.hist[n % self.hist.len()] != self.now
         {
             return Err("delay checkpoint geometry or clock mismatch".into());
@@ -450,5 +477,79 @@ mod bulk_empty_tests {
             assert_eq!(a, b, "jump {advance}");
             assert_eq!(a.budgets().unwrap(), b.budgets().unwrap());
         }
+    }
+}
+
+/// Explicit heterogeneous triangular rank projection, distinct from K04's
+/// aligned homogeneous law. All quantities refer to the chosen integer lattice.
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct RankLaw {
+    pub f: usize,
+    pub b: usize,
+    pub c: u64,
+    pub k: u64,
+}
+impl RankLaw {
+    pub fn project(row: &[f64; 6], step: u64, rank_per_m: u64) -> Result<Self> {
+        if ![1, 2, 4].contains(&step)
+            || rank_per_m == 0
+            || row
+                .iter()
+                .any(|x| !x.is_finite() || *x <= 0. || *x > 100000.)
+        {
+            return Err("heterogeneous law domain".into());
+        }
+        // Exact rational arithmetic on the binary64 source numbers. Avoid
+        // accidental upward rounding of a capacity/storage floor.
+        fn dyadic(x: f64) -> Result<(u128, u128)> {
+            let bits = x.to_bits();
+            let exp = ((bits >> 52) & 2047) as i32 - 1023 - 52;
+            let mant = (bits & ((1u64 << 52) - 1)) | (1u64 << 52);
+            if !(-80..=0).contains(&exp) {
+                return Err("projection dyadic range".into());
+            }
+            Ok((mant as u128, 1u128 << (-exp)))
+        }
+        let (ln, ld) = dyadic(row[0])?;
+        let (vn, vd) = dyadic(row[1])?;
+        let f = (ln * vd * BASE_TICKS as u128).div_ceil(ld * vn * step as u128);
+        let b = (ln * BASE_TICKS as u128).div_ceil(ld * 5 * step as u128);
+        let (cn, cd) = dyadic(row[2].min(row[3]))?;
+        let (kn, kd) = dyadic(row[4])?;
+        let c = (cn * 5 * step as u128 * rank_per_m as u128 / (cd * BASE_TICKS as u128))
+            .min(kn * rank_per_m as u128 / kd / (f + b));
+        let k = c * (f + b);
+        if f == 0 || b == 0 || f.max(b) > 100000 || c == 0 || k > u64::MAX as u128 {
+            return Err("projected law outside bounded rank domain".into());
+        }
+        Ok(Self {
+            f: f as usize,
+            b: b as usize,
+            c: c as u64,
+            k: k as u64,
+        })
+    }
+    pub(crate) fn check(self) -> Result<()> {
+        if self.f == 0
+            || self.b == 0
+            || self.f.max(self.b) > 100000
+            || self.c == 0
+            || self.c.checked_mul((self.f + self.b) as u64) != Some(self.k)
+        {
+            return Err("invalid weighted triangular law".into());
+        }
+        Ok(())
+    }
+}
+#[cfg(test)]
+mod weighted_law_tests {
+    use super::*;
+    #[test]
+    fn exact_projection_respects_storage_and_travel_bound() {
+        let law = RankLaw::project(&[123.5, 10., 0.5, 0.5, 247., 1.], 4, 16_000_000_000).unwrap();
+        assert_eq!((law.f, law.b), (99, 198));
+        assert_eq!(law.c, 5_000_000_000);
+        assert_eq!(law.k, 1_485_000_000_000);
+        assert!(RankLaw::project(&[0., 10., 1., 1., 100., 1.], 4, 16_000_000_000).is_err());
     }
 }
