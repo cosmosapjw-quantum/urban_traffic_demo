@@ -1,0 +1,19 @@
+
+running 1 test
+service_feasibility::heldout_source_tests::original_sources_keep_distinct_exact_census --- FAILED
+
+failures:
+
+---- service_feasibility::heldout_source_tests::original_sources_keep_distinct_exact_census stdout ----
+
+thread 'service_feasibility::heldout_source_tests::original_sources_keep_distinct_exact_census' (3076280) panicked at crates/metroflow-headless/src/service_feasibility.rs:1361:48:
+called `Result::unwrap()` on an `Err` value: "original manifest SHA256 mismatch"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    service_feasibility::heldout_source_tests::original_sources_keep_distinct_exact_census
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 125 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

@@ -243,13 +243,22 @@ pub fn read_source(raw: &[u8]) -> Result<Source> {
     if format!("{:x}", Sha256::digest(raw)) != SOURCE_SHA {
         return Err("original manifest SHA256 mismatch".into());
     }
+    parse_registered(raw, SOURCE_SHA)
+}
+fn parse_registered(raw: &[u8], identity: &str) -> Result<Source> {
+    let (fraction, cohort_count, leg_count, bus_legs) = match identity {
+        SOURCE_SHA => (0.2, 153036, 918450, 30000),
+        RIVER_SHA => (0.2, 848868, 5093765, 30000),
+        COASTAL_SHA => (0.4, 408212, 2449750, 25000),
+        _ => return Err("unregistered frozen source SHA".into()),
+    };
     let x: Manifest = serde_json::from_slice(raw).map_err(|e| e.to_string())?;
     let c = x.calendar;
     let s = x.static_data;
     if x.schema != "metroflow_native_declaration_v1"
         || c.city_identity != s.city_identity
         || c.schedule_identity != s.schedule_identity
-        || c.config != vec![100000., 0.2, 0., 3600., 1000.]
+        || c.config != vec![100000., fraction, 0., 3600., 1000.]
         || c.constants.len() != 8
         || c.constants[0] != 0
     {
@@ -463,11 +472,11 @@ pub fn read_source(raw: &[u8]) -> Result<Source> {
         turns,
         declared_paths,
     };
-    if source.calendar_legs != 918450
-        || source.cohorts.len() != 153036
+    if source.calendar_legs != leg_count
+        || source.cohorts.len() != cohort_count
         || source.runs.len() != 24
         || source.cargo_millikg != 1_000_000
-        || mul(2, sum(source.cohorts.iter().map(|x| x.mass_q))?)? != mul(30000, Q)?
+        || mul(2, sum(source.cohorts.iter().map(|x| x.mass_q))?)? != mul(bus_legs, Q)?
     {
         return Err("original factorized source totals differ".into());
     }
@@ -1344,4 +1353,40 @@ pub fn summarize(raw: &[u8]) -> Result<Value> {
         "alternative_min_end_of_day_slack_s":min_day_slack,"alternative_max_nominal_route_cost_s":max_nominal_cost,
         "alternative_prefix_scope":"mathematical prefixes of the same one authored scenario, not additional executed service scenarios"}),
     )
+}
+
+/// Source-specific byte identities, not interchangeable city labels.
+pub const RIVER_SHA: &str = "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f";
+pub const COASTAL_SHA: &str = "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a";
+pub fn read_registered_source(raw: &[u8]) -> Result<Source> {
+    let h = format!("{:x}", Sha256::digest(raw));
+    parse_registered(raw, &h)
+}
+#[cfg(test)]
+mod heldout_source_tests {
+    use super::*;
+    #[test]
+    fn original_sources_keep_distinct_exact_census() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../artifacts/akm3_k11_original_preflight_20261130/manifests");
+        for (name, cohorts, legs, bus) in [
+            ("river_weekday_s17", 848868, 5093765, 30000),
+            ("coastal_weekend_s41", 408212, 2449750, 25000),
+        ] {
+            let raw = std::fs::read(root.join(format!("{name}.dt10.json"))).unwrap();
+            let s = read_registered_source(&raw).unwrap();
+            assert_eq!(s.cohorts.len(), cohorts);
+            assert_eq!(s.calendar_legs, legs);
+            assert_eq!(
+                2 * sum(s.cohorts.iter().map(|x| x.mass_q)).unwrap(),
+                bus * Q
+            );
+            assert_eq!(s.cargo_millikg, 1000000);
+            assert_eq!(s.runs.len(), 24);
+            assert!(read_source(&raw).is_err());
+            let mut bad = raw;
+            bad.push(b' ');
+            assert!(read_registered_source(&bad).is_err());
+        }
+    }
 }
