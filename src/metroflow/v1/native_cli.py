@@ -14,6 +14,16 @@ import sys
 
 NATIVE_COMMANDS = {
     "city": "metroflow-native-city",
+    "calendar-audit": "metroflow-calendar-audit",
+    "gcm": "metroflow-gcm-lab",
+    "g04": "metroflow-akm2-g04",
+    "g05": "metroflow-akm2-g05",
+    "g06": "metroflow-akm2-g06",
+    "g07": "metroflow-akm2-g07",
+    "g08": "metroflow-akm2-g08",
+    "g09": "metroflow-akm2-g09",
+    "g10": "metroflow-akm2-g10",
+    "g11": "metroflow-akm2-g11",
     "atlas": "metroflow-atlas-generate",
     "prepare-frozen": "metroflow-frozen-prepare",
     "run": "metroflow-native-run",

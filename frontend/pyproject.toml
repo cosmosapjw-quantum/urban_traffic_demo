@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metroflow-frontend"
+version = "3.0.0"
+description = "Read-only frontend for native MetroFlow scientific receipts"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+metroflow-ui = "metroflow_frontend.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -19,7 +19,8 @@ libc = { version = "0.2", optional = true }
 lzma-rust2 = { version = "0.25", default-features = false, features = ["std","xz"], optional = true }
 
 [features]
-default = ["python-extension"]
+# AKM3: native scientific development is the default; PyO3 is explicit legacy compatibility.
+default = ["akm-research"]
 python-extension = ["dep:pyo3", "pyo3/extension-module"]
 native-cli = ["dep:serde", "dep:serde_json", "dep:sha2", "dep:libc", "dep:lzma-rust2"]
 akm-research = ["native-cli", "dep:metroflow-headless"]

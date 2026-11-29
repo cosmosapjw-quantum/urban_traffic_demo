@@ -3,27 +3,37 @@
 Metroflow는 결정론적 합성 도시, mesoscopic link/node flow, 동적 경로 탐색,
 active agents, replay 및 지연 도시발전 연구용 프로토타입이다.
 
-**현재 실행 권위 (2026-11-28): Rust backend / Python frontend.** 연구 순서는
-`docs/akm/RESEARCH_SSOT_KO.md`, 원래 수용 조건은 `docs/v1/PLAN.json`이 정한다.
-과거 Python/NumPy/JAX 구현은 비교 oracle과 역사적 연구 자료이며 신규 생산/과학 계산
-경로의 fallback이 아니다. 원본 100k 전체 도시 수용시험은 아직 검증되지 않았다.
+**현재 실행 권위 (AKM 3.0.0, 2026-11-29): Rust backend, Python frontend only.**
+과학 정본은 [AKM3 SSOT](docs/akm3/RESEARCH_SSOT_KO.md) 및 [native DAG](docs/akm3/PLAN.json)이다.
+[상세 노드 계획](docs/akm3/NODES_KO.md), [Rust 전환 현황](docs/akm3/MIGRATION_KO.md).
+원래 제품 수용은 docs/v1/PLAN.json이며 AKM1/2는 불변 역사 자료다.
+연결100000명 86400초, 7200s/8GiB 목표; 현재 V03 BLOCKED, 실제 24h 미완주.
+새 AKM3 통합 도시 solver는 연구 예정이며 기존 exact Rust가 manifest 기본 실행이다.
 
 ```sh
-cargo build --release -p metroflow-rust --no-default-features --features akm-research --bins
-export METROFLOW_NATIVE_BIN_DIR="$PWD/target/release"
-# Python launcher only forwards args and returns the Rust process result.
-PYTHONPATH=src python -m metroflow.v1 native city generate scenarios/v1/release_matrix.json valley_weekday_s7 4 10 run-city corridor valley 8000 42
-PYTHONPATH=src python -m metroflow.v1 run --manifest run-city/manifest.json --until 10 --threads 4 --checkpoint run-city/state.bin --out run-city/run.json
-# Bounded D08 research: bypass, endogenous demand, seed, epochs, threads.
-PYTHONPATH=src python -m metroflow.v1 native d08 1 1 7 3 4 - - d08.bin d08.json
+# Default build has no Python extension feature.
+cargo build --release --workspace --bins
+export PATH="$PWD/target/release:$PATH"
+metroflow plan validate --root .
+metroflow plan next --root .
+metroflow native list
+metroflow native city generate scenarios/v1/release_matrix.json valley_weekday_s7 4 10 run-city corridor valley 8000 42
+metroflow native calendar-audit run-city/manifest.json
+metroflow run --manifest run-city/manifest.json --until 10 --threads 4 --checkpoint run-city/state.bin --out run-city/run.json
+# G11 archived terminal analysis (not a new trajectory).
+metroflow native g11 .
+# Optional standalone Python frontend, standard library only.
+python -m pip install ./frontend
+metroflow-ui run-city/run.json
 ```
 
-`run --manifest` defaults to the existing exact Rust engine; `--engine interface`
-is explicitly research-only AKM. Missing Rust binary fails closed. Historical
-`run --scenario` and other Python scientific commands require
-`METROFLOW_ENABLE_PYTHON_ORACLE=1`. Existing reference API names remain lazy
-imports for compatibility. This does not claim all old Python application entry
-points have been migrated.
+No native command calls Python or silently falls back to Python science. Missing
+backend binaries fail closed. Old Python/NumPy/JAX/Torch code in src/metroflow
+and tools is preserved for compatibility, reference comparisons and explicit
+oracles; root Python package is historical, not the new active frontend.
+Use `METROFLOW_ENABLE_PYTHON_ORACLE=1` for opted-in legacy CLI science.
+Historical extension build: `maturin develop --manifest-path crates/metroflow-rust/Cargo.toml --no-default-features --features python-extension`.
+Do not infer complete feature migration or Rust language share from native CLI coverage.
 
 ## Historical implementation notes (2026-07 onward; not current backend authority)
 

@@ -1,7 +1,7 @@
 [project]
 name = "metroflow"
 version = "0.0.2"
-description = "Deterministic synthetic urban traffic research simulator"
+description = "Historical MetroFlow compatibility and explicit Python research oracles"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

@@ -1,0 +1,7 @@
+{
+  "sha256": "da742d34733faa29bc86aaf339afaa24bc6f26a8df680f5fb8275f6e15877180",
+  "schema": "metroflow_akm3_calendar_audit_v1",
+  "status": "VERIFIED_SCOPED",
+  "scope": "native manifest request measure; no actual transport completion; not old synthetic Python fixture identity",
+  "original_v03": "BLOCKED_UNCHANGED"
+}

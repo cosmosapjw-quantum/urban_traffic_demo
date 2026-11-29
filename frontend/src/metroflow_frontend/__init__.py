@@ -1,0 +1,39 @@
+"""Standalone standard-library-only MetroFlow frontend.
+
+All scientific quantities and statuses originate in Rust receipts.
+"""
+from dataclasses import dataclass
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+
+def _reject(token: str):
+    raise ValueError(f"nonfinite receipt token: {token}")
+
+
+@dataclass(frozen=True)
+class NativeReceipt:
+    sha256: str
+    payload: dict[str, Any]
+
+
+def read_receipt(path: str | Path, expected_sha256: str | None = None) -> NativeReceipt:
+    raw = Path(path).read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest != expected_sha256:
+        raise ValueError("receipt digest mismatch")
+    data = json.loads(raw, parse_constant=_reject)
+    if not isinstance(data, dict):
+        raise ValueError("native receipt must be a JSON object")
+    return NativeReceipt(digest, data)
+
+
+def presentation(receipt: NativeReceipt) -> dict[str, Any]:
+    """Select display fields verbatim; do not infer a scientific verdict."""
+    keys = ("schema", "status", "scope", "model_identity", "scenario_identity",
+            "original_v03", "release_accepted", "physical_horizon_s", "time_s",
+            "nodes", "terminal", "ready", "next")
+    return {"sha256": receipt.sha256, **{key: receipt.payload[key] for key in keys
+                                      if key in receipt.payload}}
