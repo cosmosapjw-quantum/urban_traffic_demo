@@ -1,0 +1,35 @@
+warning: unused imports: `Deserialize` and `Serialize`
+ --> crates/metroflow-headless/src/akm3/finite_volume.rs:2:13
+  |
+2 | use serde::{Deserialize, Serialize};
+  |             ^^^^^^^^^^^  ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `crate::marked_transport::Result`
+ --> crates/metroflow-headless/src/akm3/finite_volume.rs:3:5
+  |
+3 | use crate::marked_transport::Result;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+running 1 test
+akm3::finite_volume::flux_tests::flux_distinguishes_free_and_receiving --- FAILED
+
+failures:
+
+---- akm3::finite_volume::flux_tests::flux_distinguishes_free_and_receiving stdout ----
+
+thread 'akm3::finite_volume::flux_tests::flux_distinguishes_free_and_receiving' (1308026) panicked at crates/metroflow-headless/src/akm3/finite_volume.rs:18:9:
+assertion `left == right` failed
+  left: 0.0
+ right: 2.0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    akm3::finite_volume::flux_tests::flux_distinguishes_free_and_receiving
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 82 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`
