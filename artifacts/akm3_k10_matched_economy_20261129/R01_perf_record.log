@@ -1,0 +1,2 @@
+[ perf record: Woken up 2 times to write data ]
+[ perf record: Captured and wrote 0.050 MB /tmp/k10-profile.yErDPV/perf.data (1250 samples) ]
