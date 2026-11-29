@@ -110,3 +110,253 @@ mod characteristic_tests {
         }
     }
 }
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub enum Mode {
+    Free,
+    Stop,
+}
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Plan {
+    pub mode: Mode,
+    pub limits: Limits,
+    pub length_m: f64,
+    pub initial_v_mps: f64,
+    pub target_mps: f64,
+    pub root_lo_s: f64,
+    pub free_s: f64,
+    pub brake_s: f64,
+    pub arrival_s: f64,
+    pub brake_start_v_mps: f64,
+    pub exit_v_mps: f64,
+    pub distance_residual_m: f64,
+    pub probes: u64,
+}
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq)]
+#[serde(tag = "kind")]
+pub enum Outcome {
+    Reached { plan: Plan },
+    Unreachable { limit_m: f64 },
+    Infeasible { min_stop_m: f64 },
+}
+impl Outcome {
+    pub fn reached(self) -> Result<Plan> {
+        match self {
+            Self::Reached { plan } => Ok(plan),
+            _ => Err("typed nonarrival".into()),
+        }
+    }
+}
+pub fn passage(l: Limits, v0: f64, w: f64, length: f64, mode: Mode) -> Result<Outcome> {
+    characteristic(l, v0, w, 0.)?;
+    if !length.is_finite() || length < 0. {
+        return Err("invalid length".into());
+    }
+    let stop = mode == Mode::Stop;
+    let initial = v0 * v0 / (2. * l.brake_mps2);
+    if !initial.is_finite() {
+        return Err("stop distance overflow".into());
+    }
+    if stop && length < initial {
+        return Ok(Outcome::Infeasible {
+            min_stop_m: initial,
+        });
+    }
+    let sat = ((v0 - l.brake_mps2 * l.tau_s) / l.brake_mps2).max(0.);
+    if w == 0. && length > 0. && !(stop && length == initial) {
+        let m = characteristic(l, v0, 0., sat)?;
+        let limit = m.distance_m + l.tau_s * m.speed_mps;
+        if !limit.is_finite() {
+            return Err("limit overflow".into());
+        }
+        if length >= limit {
+            return Ok(Outcome::Unreachable { limit_m: limit });
+        }
+    }
+    let mut probes = 0;
+    let val = |t: f64| -> Result<(f64, Motion)> {
+        let m = characteristic(l, v0, w, t)?;
+        let d = m.distance_m
+            + if stop {
+                m.speed_mps * m.speed_mps / (2. * l.brake_mps2)
+            } else {
+                0.
+            };
+        if !d.is_finite() {
+            return Err("root overflow".into());
+        }
+        Ok((d, m))
+    };
+    let (mut lo, mut hi) = (0., 0.);
+    if length != 0. && !(stop && length == initial) {
+        hi = (length / v0.max(w)).max(1.);
+        let mut bracketed = false;
+        for _ in 0..256 {
+            probes += 1;
+            if val(hi)?.0 >= length {
+                bracketed = true;
+                break;
+            }
+            lo = hi;
+            hi *= 2.;
+            if !hi.is_finite() {
+                break;
+            }
+        }
+        if !bracketed {
+            return Err("root not bracketed".into());
+        }
+        for _ in 0..128 {
+            if hi - lo <= 1e-12 * hi.max(1.) {
+                break;
+            }
+            let m = lo + (hi - lo) / 2.;
+            if m == lo || m == hi {
+                break;
+            }
+            probes += 1;
+            if val(m)?.0 >= length {
+                hi = m
+            } else {
+                lo = m
+            }
+        }
+        if hi - lo > 1e-12 * hi.max(1.) {
+            return Err("root tolerance unresolved".into());
+        }
+    }
+    let (d, m) = val(hi)?;
+    probes += 1;
+    let bt = if stop { m.speed_mps / l.brake_mps2 } else { 0. };
+    let residual = d - length;
+    if residual.abs() > 1e-8 * length.max(1.) || !(hi + bt).is_finite() {
+        return Err("passage residual".into());
+    }
+    Ok(Outcome::Reached {
+        plan: Plan {
+            mode,
+            limits: l,
+            length_m: length,
+            initial_v_mps: v0,
+            target_mps: w,
+            root_lo_s: lo,
+            free_s: hi,
+            brake_s: bt,
+            arrival_s: hi + bt,
+            brake_start_v_mps: m.speed_mps,
+            exit_v_mps: if stop { 0. } else { m.speed_mps },
+            distance_residual_m: residual,
+            probes,
+        },
+    })
+}
+impl Plan {
+    /// Reconstruct the analytic trajectory, including finite braking and physical hold.
+    /// For Stop, final position retains measured root residual (no hidden teleport).
+    pub fn state(self, t: f64) -> Result<Motion> {
+        if !t.is_finite() || t < 0. {
+            return Err("invalid time".into());
+        }
+        if self.mode == Mode::Free && t > self.arrival_s {
+            return Err("past free boundary".into());
+        }
+        if t <= self.free_s {
+            return characteristic(self.limits, self.initial_v_mps, self.target_mps, t);
+        }
+        let m = characteristic(
+            self.limits,
+            self.initial_v_mps,
+            self.target_mps,
+            self.free_s,
+        )?;
+        let s = (t - self.free_s).min(self.brake_s);
+        let v = if t >= self.arrival_s {
+            0.
+        } else {
+            (m.speed_mps - self.limits.brake_mps2 * s).max(0.)
+        };
+        Ok(Motion {
+            distance_m: m.distance_m + s * (m.speed_mps + v) * 0.5,
+            speed_mps: v,
+            accel_mps2: if t >= self.arrival_s {
+                0.
+            } else {
+                -self.limits.brake_mps2
+            },
+        })
+    }
+}
+#[cfg(test)]
+mod root_tests {
+    use super::*;
+    #[test]
+    fn finite_stop_and_degenerate_reach() {
+        let p = passage(LIMITS, 0., 10., 100., Mode::Stop)
+            .unwrap()
+            .reached()
+            .unwrap();
+        assert!(p.brake_s > 0. && p.exit_v_mps == 0.);
+        let before = p.state(p.free_s).unwrap();
+        assert_eq!(before.speed_mps, p.brake_start_v_mps);
+        let after = p.state(p.arrival_s + 12.).unwrap();
+        assert_eq!(after.speed_mps, 0.);
+        assert!((after.distance_m - 100.).abs() < 1e-8);
+        assert!(matches!(
+            passage(LIMITS, 5., 0., 10., Mode::Free).unwrap(),
+            Outcome::Unreachable { limit_m: 10. }
+        ));
+        assert!(matches!(
+            passage(LIMITS, 5., 0., 20., Mode::Stop).unwrap(),
+            Outcome::Unreachable { limit_m: 10. }
+        ));
+        assert!(matches!(
+            passage(LIMITS, 10., 0., 5., Mode::Stop).unwrap(),
+            Outcome::Infeasible { .. }
+        ));
+        let x = passage(LIMITS, 10., 0., 12.5, Mode::Stop)
+            .unwrap()
+            .reached()
+            .unwrap();
+        assert_eq!(x.free_s, 0.);
+        assert_eq!(x.arrival_s, 2.5);
+        assert_eq!(
+            passage(LIMITS, 0., 0., 0., Mode::Stop)
+                .unwrap()
+                .reached()
+                .unwrap()
+                .arrival_s,
+            0.
+        );
+        assert!(matches!(
+            passage(LIMITS, 0., 0., 1., Mode::Free).unwrap(),
+            Outcome::Unreachable { .. }
+        ));
+    }
+    #[test]
+    fn root_bound_and_braking_envelope() {
+        for v in [0., 1., 5., 10., 20.] {
+            for w in [0., 1., 5., 15.] {
+                for l in [0., 1., 5., 20., 100.] {
+                    for mode in [Mode::Free, Mode::Stop] {
+                        if let Outcome::Reached { plan: p } =
+                            passage(LIMITS, v, w, l, mode).unwrap()
+                        {
+                            assert!(p.distance_residual_m.abs() <= 1e-8 * l.max(1.));
+                            assert!(p.state(p.arrival_s).unwrap().speed_mps >= 0.);
+                            if mode == Mode::Stop {
+                                for i in 0..=32 {
+                                    let t = p.arrival_s * i as f64 / 32.;
+                                    let m = p.state(t).unwrap();
+                                    assert!(
+                                        m.distance_m + m.speed_mps * m.speed_mps / 8.
+                                            <= l + 1e-8 * l.max(1.)
+                                    );
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
