@@ -98,7 +98,7 @@
 
 ## K08 실제 passage 기반 routing·활동·도시발전
 - 선행: K07; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/2
 - 연구 질문: 정보와 인프라 변화가 미래 수요를 어떻게 바꾸는가?
 - 이론 및 증명: Finite causal reports s+latency+d/c<=t, age limit; legal path-size logit and boundary-only reroute with prefix/owner preserve. Lagged A,J diagnostics, growth consumes earlier stamp, P+pending conservation. Define topology mutation atomic and invalidate caches. Keep actual observation versus prior distinct.
 - 구현: Reuse causal,causal_routing,lagged_growth,akm_d07,g07,akm_g09/g10,g11; add general route consumer and city growth state. Native snapshot frontend.

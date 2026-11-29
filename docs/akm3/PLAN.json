@@ -184,8 +184,8 @@
         "K07"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "정보와 인프라 변화가 미래 수요를 어떻게 바꾸는가?",
       "theory": "Finite causal reports s+latency+d/c<=t, age limit; legal path-size logit and boundary-only reroute with prefix/owner preserve. Lagged A,J diagnostics, growth consumes earlier stamp, P+pending conservation. Define topology mutation atomic and invalidate caches. Keep actual observation versus prior distinct.",
@@ -194,7 +194,8 @@
       "optimization": "cached legal adjacency, bounded K paths, incremental invalidation, SIMD cost scoring, read-only shared graph, deterministic route parallelism.",
       "gate": "strict causality and path legality, actual topology/stock and future demand feedback, matched paired ledger; no welfare universality.",
       "failure": "no future leakage or dropped demand; negative effect is valid; scope unmodeled urban calibration.",
-      "python_port": "routing/*,sim/routing_runtime.py,landuse/evolution.py,city/growth_*,learning/* (only required behavioral features)"
+      "python_port": "routing/*,sim/routing_runtime.py,landuse/evolution.py,city/growth_*,learning/* (only required behavioral features)",
+      "evidence": "artifacts/akm3_k08_passage_luti_20261129/C10_DISPOSITION.json"
     },
     {
       "id": "K09",
