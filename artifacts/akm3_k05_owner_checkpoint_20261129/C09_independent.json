@@ -1,0 +1,264 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "oracle": "full absolute-history individual atom reference; native fresh process resumes",
+  "arms": 18,
+  "cases": [
+    {
+      "spec": {
+        "red": false,
+        "segments": 1,
+        "step": 1,
+        "topology": 1
+      },
+      "cell_ticks": 19200,
+      "atom_transfers": 179035,
+      "checkpoint_ring_slots": 2580,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "528ae2df055ff1e2aa99956081f4dc40ba2069ed277ffb9b22e37be2081ac7d4"
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 2,
+        "step": 1,
+        "topology": 1
+      },
+      "cell_ticks": 38400,
+      "atom_transfers": 313644,
+      "checkpoint_ring_slots": 2600,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "528ae2df055ff1e2aa99956081f4dc40ba2069ed277ffb9b22e37be2081ac7d4"
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 4,
+        "step": 1,
+        "topology": 1
+      },
+      "cell_ticks": 76800,
+      "atom_transfers": 581531,
+      "checkpoint_ring_slots": 2640,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "528ae2df055ff1e2aa99956081f4dc40ba2069ed277ffb9b22e37be2081ac7d4"
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 1,
+        "step": 2,
+        "topology": 1
+      },
+      "cell_ticks": 9600,
+      "atom_transfers": 179035,
+      "checkpoint_ring_slots": 1300,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "85562706b9cc089ead767be42023783e69879d482486ab644887e87aaf56ee29"
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 2,
+        "step": 2,
+        "topology": 1
+      },
+      "cell_ticks": 19200,
+      "atom_transfers": 313644,
+      "checkpoint_ring_slots": 1320,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "85562706b9cc089ead767be42023783e69879d482486ab644887e87aaf56ee29"
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 4,
+        "step": 2,
+        "topology": 1
+      },
+      "cell_ticks": 38400,
+      "atom_transfers": 581531,
+      "checkpoint_ring_slots": 1360,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "85562706b9cc089ead767be42023783e69879d482486ab644887e87aaf56ee29"
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 1,
+        "step": 4,
+        "topology": 1
+      },
+      "cell_ticks": 4800,
+      "atom_transfers": 179035,
+      "checkpoint_ring_slots": 660,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "cac984311392805b8d27b60705d0ffb078a63c8d6ae12af602d47fb95479d470"
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 2,
+        "step": 4,
+        "topology": 1
+      },
+      "cell_ticks": 9600,
+      "atom_transfers": 313644,
+      "checkpoint_ring_slots": 680,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "cac984311392805b8d27b60705d0ffb078a63c8d6ae12af602d47fb95479d470"
+    },
+    {
+      "spec": {
+        "red": false,
+        "segments": 4,
+        "step": 4,
+        "topology": 1
+      },
+      "cell_ticks": 19200,
+      "atom_transfers": 581531,
+      "checkpoint_ring_slots": 720,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "cac984311392805b8d27b60705d0ffb078a63c8d6ae12af602d47fb95479d470"
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 1,
+        "step": 1,
+        "topology": 1
+      },
+      "cell_ticks": 19200,
+      "atom_transfers": 179035,
+      "checkpoint_ring_slots": 2580,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "74ced524d13c59258f0710c5fa35c1ed1ef368900757e1a9ab6edee8dda2ef7a"
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 2,
+        "step": 1,
+        "topology": 1
+      },
+      "cell_ticks": 38400,
+      "atom_transfers": 313644,
+      "checkpoint_ring_slots": 2600,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "74ced524d13c59258f0710c5fa35c1ed1ef368900757e1a9ab6edee8dda2ef7a"
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 4,
+        "step": 1,
+        "topology": 1
+      },
+      "cell_ticks": 76800,
+      "atom_transfers": 581531,
+      "checkpoint_ring_slots": 2640,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "74ced524d13c59258f0710c5fa35c1ed1ef368900757e1a9ab6edee8dda2ef7a"
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 1,
+        "step": 2,
+        "topology": 1
+      },
+      "cell_ticks": 9600,
+      "atom_transfers": 179035,
+      "checkpoint_ring_slots": 1300,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "ca5ad26c90609615dd8aa4105eca54cb560d18e5ccc7ce7106795e4ff31575fc"
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 2,
+        "step": 2,
+        "topology": 1
+      },
+      "cell_ticks": 19200,
+      "atom_transfers": 313644,
+      "checkpoint_ring_slots": 1320,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "ca5ad26c90609615dd8aa4105eca54cb560d18e5ccc7ce7106795e4ff31575fc"
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 4,
+        "step": 2,
+        "topology": 1
+      },
+      "cell_ticks": 38400,
+      "atom_transfers": 581531,
+      "checkpoint_ring_slots": 1360,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "ca5ad26c90609615dd8aa4105eca54cb560d18e5ccc7ce7106795e4ff31575fc"
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 1,
+        "step": 4,
+        "topology": 1
+      },
+      "cell_ticks": 4800,
+      "atom_transfers": 179035,
+      "checkpoint_ring_slots": 660,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "2b0b067215222d532a86edcbe8a2caaf7fef2211a18a0fc56e3f6dab62f40524"
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 2,
+        "step": 4,
+        "topology": 1
+      },
+      "cell_ticks": 9600,
+      "atom_transfers": 313644,
+      "checkpoint_ring_slots": 680,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "2b0b067215222d532a86edcbe8a2caaf7fef2211a18a0fc56e3f6dab62f40524"
+    },
+    {
+      "spec": {
+        "red": true,
+        "segments": 4,
+        "step": 4,
+        "topology": 1
+      },
+      "cell_ticks": 19200,
+      "atom_transfers": 581531,
+      "checkpoint_ring_slots": 720,
+      "fresh_process_resumes": 4,
+      "partition_checks": 5,
+      "trace_sha256": "2b0b067215222d532a86edcbe8a2caaf7fef2211a18a0fc56e3f6dab62f40524"
+    }
+  ],
+  "cell_ticks": 470400,
+  "atom_transfers": 6445260,
+  "checkpoint_ring_slots": 27720,
+  "fresh_process_resumes": 72,
+  "partition_checks": 90
+}
