@@ -1,0 +1,18 @@
+{
+  "attempts_limit": 30,
+  "attempts_used": 12,
+  "automatic_restart": false,
+  "next": [
+    "K12"
+  ],
+  "nodes": 16,
+  "original_v03": "BLOCKED_UNCHANGED",
+  "ready": [
+    "K12"
+  ],
+  "release_accepted": false,
+  "scoped_or_accepted": 12,
+  "status": "VALID_SCIENCE_PLAN_NOT_RELEASE",
+  "terminal": 12,
+  "version": "3.0.0"
+}

@@ -134,7 +134,7 @@
 
 ## K11 24h 사전실행 및 checkpoint 경제
 - 선행: K10; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/2
 - 연구 질문: 실제 daily active-state worst case가 기존 예산에 들어가는가?
 - 이론 및 증명: 86400/7200=12× physical/wall target. Uniform 10s gives8640 steps and .8333s average incl all overhead; .0625s requires1,382,400 steps and .005208s. These are budget arithmetic not predicted runtime. Sample peak windows and bound/sum actual work; adaptive multirate only where causal and error certified.
 - 구현: Native campaign/receipt, resource limiter 6GiB accounting/8GiB AS/RSS/7200s, compact restart, progress journal, preserve final/unique failure only. Prepare original three manifests exact hashes; separate AKM3 authored model/campaign identity.

@@ -244,8 +244,8 @@
         "K10"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "실제 daily active-state worst case가 기존 예산에 들어가는가?",
       "theory": "86400/7200=12× physical/wall target. Uniform 10s gives8640 steps and .8333s average incl all overhead; .0625s requires1,382,400 steps and .005208s. These are budget arithmetic not predicted runtime. Sample peak windows and bound/sum actual work; adaptive multirate only where causal and error certified.",
@@ -254,7 +254,8 @@
       "optimization": "profile active-row/event/route/cache/checkpoint, stream compression, rate-limited observations, bounded event scheduler, no accumulated giant repeated raw dumps.",
       "gate": "one actual preflight/prefix with preserved input and credible measured resource margin; if blocked classify and choose one distinct repair. No requirement to prove eventual success from prefix.",
       "failure": "resource/blocker receipt and recoverable checkpoint; not a new gate for every tick. Original exact historical reference time budget ≤15% except actual selected city objective.",
-      "python_port": "tools/run_v1_acceptance.py,run_v1_local_acceptance.py; native v03-campaign and AKM3 distinct campaign"
+      "python_port": "tools/run_v1_acceptance.py,run_v1_local_acceptance.py; native v03-campaign and AKM3 distinct campaign",
+      "evidence": "artifacts/akm3_k11_original_preflight_20261130/C10_DISPOSITION.json"
     },
     {
       "id": "K12",

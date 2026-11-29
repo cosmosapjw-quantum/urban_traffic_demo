@@ -1,0 +1,9 @@
+{
+  "matched_completed_leg_records": 20852,
+  "matched_completed_person_equivalent": 9640.216482,
+  "max_abs_completion_time_delta_s": 15.4375,
+  "median_abs_delta_s": 0.5625,
+  "p95_abs_delta_s": 1.25,
+  "mass_weighted_mean_abs_delta_s": 0.6052734774312302,
+  "scope": "matched completed owner-leg only; censored remainder is not silently matched; no convergence tolerance"
+}
