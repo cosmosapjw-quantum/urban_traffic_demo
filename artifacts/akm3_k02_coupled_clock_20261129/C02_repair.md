@@ -1,0 +1,1 @@
+Initial post-RED test overasserted v(t)<v(0); increasing gap increases the target. Corrected only that unproved absolute inequality; retained p decrease, cone, displacement identity and matched beta=0 speed inequality. Generator unchanged.
