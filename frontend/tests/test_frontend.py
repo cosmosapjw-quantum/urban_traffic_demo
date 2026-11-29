@@ -121,3 +121,13 @@ class FrontendTests(unittest.TestCase):
         self.assertEqual(view["snapshots"], receipt.payload["snapshots"])
         self.assertGreater(view["snapshots"][-1]["active_runs"], 0)
         self.assertFalse(view["release_accepted"])
+
+    def test_k10_exact_simd_economy_receipt(self):
+        root = Path(__file__).resolve().parents[2]
+        receipt = read_receipt(root / "artifacts/akm3_k10_matched_economy_20261129/C06_tracer.json")
+        view = presentation(receipt)
+        self.assertTrue(view["same_physics"])
+        self.assertEqual(view["snapshots"], receipt.payload["snapshots"])
+        self.assertGreater(view["economy"]["skipped_steps"], 0)
+        self.assertEqual(view["economy"], receipt.payload["economy"])
+        self.assertFalse(view["release_accepted"])
