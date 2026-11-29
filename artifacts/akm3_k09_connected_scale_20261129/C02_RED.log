@@ -1,0 +1,43 @@
+warning: field `work` is never read
+ --> crates/metroflow-headless/src/akm3/dynamic_carriers/manifest_index.rs:7:53
+  |
+5 | pub(super) struct ManifestIndex{
+  |                   ------------- field in this struct
+6 |  pub(super) riders:Vec<Vec<usize>>,pub(super) cargo:Vec<Vec<usize>>,
+7 |  pub(super) due:BTreeMap<u64,Vec<usize>>,pub(super) work:IndexWork,
+  |                                                     ^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `insert_due` and `take_due` are never used
+  --> crates/metroflow-headless/src/akm3/dynamic_carriers/manifest_index.rs:21:16
+   |
+ 9 | impl ManifestIndex{
+   | ------------------ methods in this implementation
+...
+21 |  pub(super) fn insert_due(&mut self,due:u64,i:usize){self.due.entry(due)...
+   |                ^^^^^^^^^^
+22 |  pub(super) fn take_due(&mut self,t:u64)->Result<Vec<usize>>{
+   |                ^^^^^^^^
+
+
+running 1 test
+akm3::dynamic_carriers::manifest_index::tests::all_return_ride_candidates_preserve_scan_order --- FAILED
+
+failures:
+
+---- akm3::dynamic_carriers::manifest_index::tests::all_return_ride_candidates_preserve_scan_order stdout ----
+
+thread 'akm3::dynamic_carriers::manifest_index::tests::all_return_ride_candidates_preserve_scan_order' (2038698) panicked at crates/metroflow-headless/src/akm3/dynamic_carriers/manifest_index.rs:35:4:
+assertion `left == right` failed: run 2
+  left: []
+ right: [0, 1, 2, 3, 4, 5]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    akm3::dynamic_carriers::manifest_index::tests::all_return_ride_candidates_preserve_scan_order
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`
