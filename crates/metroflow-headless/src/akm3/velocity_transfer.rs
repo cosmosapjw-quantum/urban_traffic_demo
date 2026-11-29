@@ -360,3 +360,187 @@ mod root_tests {
         }
     }
 }
+
+use crate::marked_transport::Mark;
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Leg {
+    pub plan: Plan,
+    pub entry_s: f64,
+    pub exit_s: f64,
+    pub hold_s: f64,
+    pub parent_leg: Option<usize>,
+    pub velocity_jump_mps: f64,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Route {
+    pub scenario: String,
+    pub owner: usize,
+    pub mark: Mark,
+    pub mass: u64,
+    pub initial_v_mps: f64,
+    pub split: usize,
+    pub reset: bool,
+    pub legs: Vec<Leg>,
+    pub arrival_s: f64,
+    pub travel_s: f64,
+    pub exit_v_mps: f64,
+}
+fn route(
+    name: &str,
+    owner: usize,
+    mark: Mark,
+    v0: f64,
+    reset: bool,
+    segments: &[(f64, f64, Mode, f64)],
+) -> Result<Route> {
+    let mut legs = vec![];
+    let mut t = mark.birth as f64 / 16.;
+    let mut v = v0;
+    for (i, &(len, w, mode, hold)) in segments.iter().enumerate() {
+        let input = if reset && i > 0 { w } else { v };
+        let p = passage(LIMITS, input, w, len, mode)?.reached()?;
+        let exit = t + p.arrival_s;
+        if hold > 0. && mode != Mode::Stop {
+            return Err("hold requires physical stop".into());
+        }
+        legs.push(Leg {
+            plan: p,
+            entry_s: t,
+            exit_s: exit,
+            hold_s: hold,
+            parent_leg: i.checked_sub(1),
+            velocity_jump_mps: (input - v).abs(),
+        });
+        t = exit + hold;
+        v = p.exit_v_mps;
+    }
+    Ok(Route {
+        scenario: name.into(),
+        owner,
+        mark,
+        mass: 40,
+        initial_v_mps: v0,
+        split: segments.len(),
+        reset,
+        legs,
+        arrival_s: t,
+        travel_s: t - mark.birth as f64 / 16.,
+        exit_v_mps: v,
+    })
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct LimitCase {
+    pub name: String,
+    pub mode: Mode,
+    pub v0: f64,
+    pub target: f64,
+    pub length: f64,
+    pub outcome: Outcome,
+}
+pub fn local_matrix() -> Result<(Vec<Route>, Vec<LimitCase>)> {
+    let mut out = vec![];
+    for (i, u) in [5, 7, 13, 15].into_iter().enumerate() {
+        let m = Mark {
+            birth: 16 * i as u64,
+            route: (i % 2) as u8,
+            class: if i == 1 || i == 2 { 1 } else { 0 },
+            speed: u,
+        };
+        let u = u as f64;
+        for v in [0., 0.9 * u] {
+            for k in [1, 2, 4, 8] {
+                for reset in [false, true] {
+                    out.push(route(
+                        "homogeneous",
+                        i,
+                        m,
+                        v,
+                        reset,
+                        &vec![(100. / k as f64, 0.6 * u, Mode::Free, 0.); k],
+                    )?);
+                }
+            }
+        }
+        for reset in [false, true] {
+            out.push(route(
+                "discontinuous",
+                i,
+                m,
+                0.,
+                reset,
+                &[
+                    (60., 0.8 * u, Mode::Free, 0.),
+                    (40., 0.3 * u, Mode::Free, 0.),
+                ],
+            )?);
+        }
+        out.push(route(
+            "parent_stop_hold_restart",
+            i,
+            m,
+            0.,
+            false,
+            &[
+                (60., 0.8 * u, Mode::Stop, 12.),
+                (40., 0.3 * u, Mode::Free, 0.),
+            ],
+        )?);
+    }
+    let mut limits = vec![];
+    for (name, mode, v, w, len) in [
+        ("unreachable", Mode::Free, 5., 0., 20.),
+        ("asymptote", Mode::Free, 5., 0., 10.),
+        ("stop_asymptote", Mode::Stop, 5., 0., 10.),
+        ("infeasible_stop", Mode::Stop, 10., 0., 5.),
+        ("immediate_brake", Mode::Stop, 10., 0., 12.5),
+        ("zero_length", Mode::Stop, 0., 0., 0.),
+        ("finite_coast", Mode::Free, 5., 0., 5.),
+        ("stationary_residual", Mode::Free, 0., 0., 1.),
+    ] {
+        limits.push(LimitCase {
+            name: name.into(),
+            mode,
+            v0: v,
+            target: w,
+            length: len,
+            outcome: passage(LIMITS, v, w, len, mode)?,
+        })
+    }
+    Ok((out, limits))
+}
+#[cfg(test)]
+mod route_tests {
+    use super::*;
+    #[test]
+    fn local_transfer_and_parent_hold() {
+        let (rows, _) = local_matrix().unwrap();
+        assert_eq!(rows.len(), 76);
+        for r in &rows {
+            if !r.reset {
+                assert!(r.legs.iter().all(|l| l.velocity_jump_mps == 0.));
+                if r.scenario == "homogeneous" {
+                    let a = rows
+                        .iter()
+                        .find(|x| {
+                            x.scenario == r.scenario
+                                && x.owner == r.owner
+                                && x.initial_v_mps == r.initial_v_mps
+                                && x.split == 1
+                                && !x.reset
+                        })
+                        .unwrap();
+                    assert!((a.travel_s - r.travel_s).abs() < 1e-8);
+                    assert!((a.exit_v_mps - r.exit_v_mps).abs() < 1e-8);
+                }
+                if r.scenario == "parent_stop_hold_restart" {
+                    assert_eq!(r.legs[0].plan.exit_v_mps, r.legs[1].plan.initial_v_mps);
+                    assert_eq!(r.legs[1].entry_s, r.legs[0].exit_s + 12.);
+                    assert_eq!(r.legs[1].parent_leg, Some(0));
+                }
+            }
+        }
+        assert!(rows
+            .iter()
+            .any(|r| r.reset && r.legs.iter().any(|l| l.velocity_jump_mps > 0.)));
+    }
+}
