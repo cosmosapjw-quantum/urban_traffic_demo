@@ -1,7 +1,7 @@
 digraph AKM3 {
   rankdir=LR;
   node [shape=box];
-  K00 [label="K00 Rust 실행 권위 및 기준선 고정 [PLANNED]"];
+  K00 [label="K00 Rust 실행 권위 및 기준선 고정 [VERIFIED_SCOPED]"];
   K01 [label="K01 순서 의존 kinetic 생성법칙 [PLANNED]"];
   K00 -> K01;
   K02 [label="K02 P1과 pair closure의 동일 생성법칙 결합 [PLANNED]"];

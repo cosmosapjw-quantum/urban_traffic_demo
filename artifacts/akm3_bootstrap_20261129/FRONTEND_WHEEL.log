@@ -1,0 +1,13 @@
+Processing /tmp/metroflow-akm3-smoke.OBjRC0/frontend
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: metroflow-frontend
+  Building wheel for metroflow-frontend (pyproject.toml): started
+  Building wheel for metroflow-frontend (pyproject.toml): finished with status 'done'
+  Created wheel for metroflow-frontend: filename=metroflow_frontend-3.0.0-py3-none-any.whl size=2846 sha256=5d22a39caf212adf4a0ea0d41603789154bfbe2e9024741563b223f2262fc1b0
+  Stored in directory: /tmp/pip-ephem-wheel-cache-kmspcsxm/wheels/6b/96/cd/ff242a082d888695561e2f822067dc98e3123ec9353caccdf8
+Successfully built metroflow-frontend
+Processing /tmp/metroflow-akm3-smoke.OBjRC0/wheels/metroflow_frontend-3.0.0-py3-none-any.whl
+Installing collected packages: metroflow-frontend
+Successfully installed metroflow-frontend-3.0.0
+STDLIB_ONLY_FRONTEND=PASS

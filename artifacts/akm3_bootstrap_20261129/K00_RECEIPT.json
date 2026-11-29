@@ -1,0 +1,132 @@
+{
+  "schema": "metroflow_akm3_k00_receipt_v1",
+  "status": "VERIFIED_SCOPED",
+  "scope": "Rust-first active native bootstrap and scoped ports, not full legacy Python migration",
+  "akm2_baseline": "bcbc8cee059fea5e298246087b38c1e150b71527",
+  "current_model_research_baseline": "akm2-p1-conditional-marked-clock-eta8-v0",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "release_accepted": false,
+  "original_transport_ticks": 0,
+  "new_akm3_city_solver": "NOT_IMPLEMENTED",
+  "legacy_full_port": "INCOMPLETE",
+  "default_native_build": "PASS",
+  "native_aliases_built": 42,
+  "tests": {
+    "metroflow_rust_passed": 346,
+    "metroflow_rust_ignored": 2,
+    "headless_passed": 77,
+    "control_passed": 4,
+    "legacy_frontend_passed": 36,
+    "isolated_frontend_passed": 3,
+    "explicit_legacy_extension_cargo_check": "PASS",
+    "legacy_extension_wheel": "NOT_RUN",
+    "isolated_frontend_wheel_install": "PASS"
+  },
+  "calendar": {
+    "legs": 918450,
+    "profiles": 7,
+    "independent_checks": 5574,
+    "max_abs_delta": 3.637978807091713e-12,
+    "median_scalar_over_grouped": 11.062574515229544,
+    "scope": "12 same intervals including grouping cost, not full solver"
+  },
+  "legacy_report": "REPORT_MATCH_SCOPED",
+  "historical_checkpoint": "NOT_AVAILABLE",
+  "fixture_replay": true,
+  "inventory_groups": [
+    {
+      "bytes": 284039,
+      "files": 42,
+      "language": "Python",
+      "newline_count": 5770,
+      "role": "archived_independent_oracle"
+    },
+    {
+      "bytes": 1378183,
+      "files": 183,
+      "language": "Python",
+      "newline_count": 30592,
+      "role": "historical_tool_or_oracle_needs_consumer_review"
+    },
+    {
+      "bytes": 3482,
+      "files": 3,
+      "language": "Python",
+      "newline_count": 97,
+      "role": "isolated_frontend"
+    },
+    {
+      "bytes": 17593,
+      "files": 3,
+      "language": "Python",
+      "newline_count": 380,
+      "role": "legacy_cli_adapter_with_oracle"
+    },
+    {
+      "bytes": 3722257,
+      "files": 249,
+      "language": "Python",
+      "newline_count": 92315,
+      "role": "legacy_science_or_support_not_certified_ported"
+    },
+    {
+      "bytes": 141301,
+      "files": 13,
+      "language": "Python",
+      "newline_count": 3787,
+      "role": "legacy_ui_needs_consumer_review"
+    },
+    {
+      "bytes": 21408,
+      "files": 1,
+      "language": "Python",
+      "newline_count": 388,
+      "role": "receipt_presentation"
+    },
+    {
+      "bytes": 2246277,
+      "files": 327,
+      "language": "Python",
+      "newline_count": 57629,
+      "role": "reference_or_regression_test"
+    },
+    {
+      "bytes": 9367,
+      "files": 1,
+      "language": "Rust",
+      "newline_count": 321,
+      "role": "historical_tool_or_oracle_needs_consumer_review"
+    },
+    {
+      "bytes": 2248687,
+      "files": 124,
+      "language": "Rust",
+      "newline_count": 53469,
+      "role": "rust_source"
+    }
+  ],
+  "protected_source_check": "PASS",
+  "native_subagents": "UNAVAILABLE",
+  "full_ci": "NOT_RUN",
+  "remote_workflow": "NOT_RUN",
+  "main_merge": "NOT_RUN",
+  "release": "NOT_RUN",
+  "evidence": {
+    "CALENDAR_VALLEY.json": "da742d34733faa29bc86aaf339afaa24bc6f26a8df680f5fb8275f6e15877180",
+    "CALENDAR_INDEPENDENT.json": "88a1189b39a12f56d7062058567da02ec3f04f0dddad51602d37c384dde91bd2",
+    "LANGUAGE_INVENTORY.json": "52695305b2cfb3f728ff36089c6791953e27775c6a4f09182177bfb787832dfb",
+    "NATIVE_REPORT_PARITY.json": "7edcaedaf8c05acb879f3eb33f145e0e68e06390390e24ff8193e491120adbd9",
+    "NATIVE_FIXTURE_REPLAY.json": "6849bc57b05af4ea787e85936ad5aa104ba1fbb57692a78a5d9a8b0209671f0a",
+    "NATIVE_CAPABILITIES.json": "cba853b3e1092e0b5217371528e6a1fe47aab27adeae700d3a5e69d2c3114144",
+    "PROTECTED_VERIFY.log": "57fc2c97c1dbf93f76c6ab350981d70e3184c3fbc5ee252ca9c1850207144eed",
+    "WORKSPACE_LIB_TESTS.log": "2e877e5c0d535fc677f1eb0364403d168cdd9b9f831644004c1de966715fc1a8",
+    "HEADLESS_TESTS.log": "30005a4d7de113a91d60a333eddafae60fd4d3915158b0d451bc0db0a6e6f322",
+    "CONTROL_TESTS.log": "2aca0efe8432f71c2ef9f116b75171c86c16b35f40df442744c9368ac7823e83",
+    "LEGACY_FRONTEND_TESTS.log": "18b6902709d70069539ab16366ed63fe71798bc62bb2c3dc787db845d95766c7",
+    "FRONTEND_UNIT.log": "921b60a7fd52e978fbb551cacd29df2d6708879400278e1fcc70fceeb0c6f8e0",
+    "FRONTEND_WHEEL.log": "b729e04d010fc15e4a3f7c6caaba1ea6dcfc68503b773afe69e2b95d1ecb067e",
+    "NATIVE_DEFAULT_BUILD.log": "954bc6e69d5caecf2aa00a9bbcc4e91da87d07f8164317374e1b64de8ecde741",
+    "DEFAULT_FEATURE_TREE.txt": "0646fc8bad7ad7d8991c59a5b90acc46433bb2928e35534fea2271612383f2dd"
+  },
+  "next": "K01"
+}

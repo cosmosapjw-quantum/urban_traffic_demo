@@ -24,8 +24,8 @@
       "title": "Rust 실행 권위 및 기준선 고정",
       "requires": [],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 1,
       "question": "어떤 실행과 데이터가 현재 실제 Rust에 속하는가?",
       "theory": "기존 AKM2 identity와 원본 제품계약을 분리. 이동/보존 법칙은 변경하지 않는다.",
@@ -34,7 +34,8 @@
       "optimization": "측정/입력 경로에서 Python 계산을 제거하고 비교기는 Rust로 이식. 기존 구현을 재사용.",
       "gate": "실제 Rust 경로/테스트/입력 SHA 증거; 아직 미이식 Python 계산은 별도 표기. 이 노드는 전체 레거시 완전 포팅을 뜻하지 않는다.",
       "failure": "실행/패키징/소스 누락을 정확히 분류; K01은 native 기반이 확보되면 진행, 미이식 기능은 소비 노드에 할당.",
-      "python_port": "legacy Python scheduler·measurement·CLI; 활성 제어/계획/비교기부터 전환"
+      "python_port": "legacy Python scheduler·measurement·CLI; 활성 제어/계획/비교기부터 전환",
+      "evidence": "artifacts/akm3_bootstrap_20261129/K00_RECEIPT.json"
     },
     {
       "id": "K01",

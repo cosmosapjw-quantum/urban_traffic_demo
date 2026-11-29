@@ -2,7 +2,7 @@
 
 ## K00 Rust 실행 권위 및 기준선 고정
 - 선행: 없음; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/1
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/1
 - 연구 질문: 어떤 실행과 데이터가 현재 실제 Rust에 속하는가?
 - 이론 및 증명: 기존 AKM2 identity와 원본 제품계약을 분리. 이동/보존 법칙은 변경하지 않는다.
 - 구현: metroflow-control native CLI와 Rust DAG, 원래 native entrypoint 연계, 별도 stdlib-only frontend, Python 전체 파일별 inventory 및 포팅 backlog.

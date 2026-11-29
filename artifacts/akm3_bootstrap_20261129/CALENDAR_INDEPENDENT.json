@@ -1,0 +1,11 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "method": "Fraction marginal-product oracle, frozen Valley only",
+  "legs": 918450,
+  "profiles": 7,
+  "bins": 1824,
+  "scalar_checks": 5574,
+  "max_absolute_difference": 3.637978807091713e-12,
+  "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "transport_run": false
+}
