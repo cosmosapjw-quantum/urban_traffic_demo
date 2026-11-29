@@ -130,3 +130,8 @@ required-features = ["akm-research"]
 name = "metroflow-akm2-g10"
 path = "src/bin/metroflow-akm2-g10.rs"
 required-features = ["akm-research"]
+
+[[bin]]
+name = "metroflow-calendar-audit"
+path = "src/bin/metroflow-calendar-audit.rs"
+required-features = ["native-cli"]

@@ -1399,3 +1399,6 @@ pub use v1_engine::{run_akm_native,akm_support_audit};
 
 #[cfg(feature="akm-research")]
 pub mod akm_g09;
+
+#[cfg(feature="native-cli")]
+pub mod akm3_calendar_audit;

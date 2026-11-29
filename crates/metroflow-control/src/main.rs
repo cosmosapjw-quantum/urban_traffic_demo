@@ -9,6 +9,7 @@ use std::{
 };
 const BACKENDS: &[(&str, &str)] = &[
     ("city", "metroflow-native-city"),
+    ("calendar-audit", "metroflow-calendar-audit"),
     ("atlas", "metroflow-atlas-generate"),
     ("atlas-parity", "metroflow-atlas-parity"),
     ("prepare-frozen", "metroflow-frozen-prepare"),
