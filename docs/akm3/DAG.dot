@@ -24,7 +24,7 @@ digraph AKM3 {
   K09 -> K10;
   K11 [label="K11 24h 사전실행 및 checkpoint 경제 [VERIFIED_SCOPED]"];
   K10 -> K11;
-  K12 [label="K12 최초 실제 연결 100k · 86400초 run [PLANNED]"];
+  K12 [label="K12 최초 실제 연결 100k · 86400초 run [VERIFIED_SCOPED]"];
   K11 -> K12;
   K13 [label="K13 독립 원본 도시·weekday/weekend 24h 확장 [PLANNED]"];
   K12 -> K13;

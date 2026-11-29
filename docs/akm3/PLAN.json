@@ -264,8 +264,8 @@
         "K11"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "선택된 AKM3 모형으로 실제 하루를 끝낼 수 있는가?",
       "theory": "Run completion != every trip completed; exact full ledger includes unsupported/unreleased/active/pending/completed, physical carrier and people separately, final state validity. Original Valley case/input preserved; if alternative service identity used label as research variant not product.",
@@ -274,7 +274,8 @@
       "optimization": "carry K10 accepted optimizations only; measure full elapsed incl prepare/IO/replay separately per existing PLAN accounting; preserve actual cap.",
       "gate": "end time exactly86400, complete ledger, legal network, cap, source/receipt identities and resume proof. If physically unmet still execution result, not full product acceptance.",
       "failure": "failure preserved with physical clock/resource/ledger/last valid checkpoint. Do not invent 24h success. On failure K13 dependent terminal classification; final synthesis still runs.",
-      "python_port": "no Python orchestration or state; migrate any discovered production dependency before run"
+      "python_port": "no Python orchestration or state; migrate any discovered production dependency before run",
+      "evidence": "artifacts/akm3_k12_valley_full_day_20261130/C10_DISPOSITION.json"
     },
     {
       "id": "K13",

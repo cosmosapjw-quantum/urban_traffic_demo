@@ -146,7 +146,7 @@
 
 ## K12 최초 실제 연결 100k · 86400초 run
 - 선행: K11; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/2
 - 연구 질문: 선택된 AKM3 모형으로 실제 하루를 끝낼 수 있는가?
 - 이론 및 증명: Run completion != every trip completed; exact full ledger includes unsupported/unreleased/active/pending/completed, physical carrier and people separately, final state validity. Original Valley case/input preserved; if alternative service identity used label as research variant not product.
 - 구현: Use actual native integrated solver and native supervised runner, original manifest and optional one distinctly authored service alternative only. Fixed time target, input SHA, final checkpoint and deterministic replay.
