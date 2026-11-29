@@ -759,3 +759,153 @@ fn original(d: &BTreeMap<String, Value>) -> Result<Value> {
         "scope":"necessary static support ceilings under original direct registry, nonnegative ages; not observed city access or completion"}),
     )
 }
+
+fn evidence(d: &BTreeMap<String, Value>) -> Result<Value> {
+    let gcm = input(d, GCM, "C09_lab.json")?;
+    let g04 = input(d, G04, "C08_lab.json")?;
+    let g05 = input(d, G05, "C08_summary.json")?;
+    let g07 = input(d, G07, "C08_summary.json")?;
+    let g08 = input(d, G08, "C08_summary.json")?;
+    let sel = input(d, G08, "C10_DECISION.json")?;
+    let g09 = input(d, G09, "C08_summary.json")?;
+    let g10 = input(d, G10, "C08_summary.json")?;
+    let old = input(d, "akm_d13_synthesis_20261129", "S06_synthesis.json")?;
+    let plan = d.get("docs/v1/PLAN.json").ok_or("missing PLAN")?;
+    let dag = input(d, G11, "R01_DAG_BASE.json")?;
+    require(
+        dag["version"] == "2.0.0"
+            && arr(&dag["nodes"])?.len() == 12
+            && arr(&dag["nodes"])?[..11]
+                .iter()
+                .all(|x| x["status"] == "VERIFIED_SCOPED")
+            && dag["nodes"][11]["status"] == "PLANNED",
+        "G11 baseline scheduling",
+    )?;
+    require(
+        plan["version"] == "1.1.55"
+            && arr(&plan["nodes"])?
+                .iter()
+                .any(|n| n["id"] == "V03" && n["status"] == "BLOCKED"),
+        "original V03 authority",
+    )?;
+    require(
+        old["candidate_selected"].is_null() && old["status"] == "TERMINAL_RESEARCH_NO_CANDIDATE",
+        "AKM1 negative changed",
+    )?;
+    require(
+        gcm["reached_cases"] == 32 && g04["reached_cases"] == 52 && g05["paired_case_count"] == 96,
+        "local evidence shape",
+    )?;
+    require(
+        sel["selected_identity"] == ID
+            && g08["candidate_identity"] == ID
+            && g08["case_count"] == 168
+            && g08["drained_count"] == 167
+            && g08["reference_parity_count"] == 72,
+        "selected P1 identity",
+    )?;
+    require(
+        g09["model_identity"] == ID
+            && g10["binding"]["model_identity"] == ID
+            && g09["window_count"] == 36
+            && g10["heldout_windows"] == 42,
+        "integration identity",
+    )?;
+    require(
+        g09["original_v03"] == "BLOCKED_UNCHANGED" && g10["original_v03"] == "BLOCKED_UNCHANGED",
+        "original release separation",
+    )?;
+    require(
+        g07["fast_count"] == 32 && g07["slow_count"] == 4,
+        "G07 scope",
+    )?;
+    let p = &g08["precommitted_discriminator"];
+    require(
+        val(&p["p1_vs_p2_marked_w1_s"])? > val(&p["p1_adjacent_marked_w1_s"])?
+            && val(&p["p1_vs_p3_marked_w1_s"])? > val(&p["p1_adjacent_marked_w1_s"])?,
+        "P1 discriminator",
+    )?;
+    let w = arr(&g04["summary"]["witnesses"])?;
+    let ordered = |scenario: &str| -> Result<f64> {
+        let x = w
+            .iter()
+            .find(|x| x["leader"] == "Ordered" && x["scenario"] == scenario)
+            .ok_or("missing ordered witness")?;
+        val(&x["initial_variance_rate_m2_per_s"])
+    };
+    let x = ordered("Alternating")?;
+    let y = ordered("Clustered")?;
+    require(x != y, "lost ordered witness")?;
+    let stress = &g10["stress"][3]["window"];
+    let scale = &g10["scale"][4];
+    require(
+        stress["pending_carriers"] == 781
+            && stress["resident_carriers"] == 42
+            && scale["residents"] == 98304
+            && scale["districts"] == 2048,
+        "scale evidence scope",
+    )?;
+    let product = input(d, G10, "C07_scale_2048.json")?;
+    require(
+        product["districts_reached"] == 2048
+            && arr(&product["districts"])?.len() == 2048
+            && product["residents"] == scale["residents"]
+            && product["completed"] == scale["completed"]
+            && product["requested"] == scale["requested"],
+        "product compact ledger",
+    )?;
+    Ok(
+        json!({"Q1":{"disposition":"PARTIAL_CONDITIONAL","gap_phi_half":gcm["gap_law"][3],
+        "local_linear_error":gcm["summary"]["max_fine_linear_response_relative_error"],"ordered_variance_rate_m2_per_s":[x,y],"unresolved":"evolving joint leader/gap law; continuum/calibration"},
+      "Q2":{"disposition":"SCOPED_P1_RESEARCH_CANDIDATE","candidate_identity":ID,"g05_exact_work":g05["network_work"][1]["rows"][0],
+        "marked_discriminator":p,"d13_birth_witness":g08["witness_p1"],"undrained_g08":1,"unresolved":"space, entry FIFO, velocity continuity, actual connected network"},
+      "Q3":{"disposition":"SCOPED_CAUSAL_POLICY","comparisons":g07["aggregate_comparisons"],"unresolved":"general endogenous routing welfare; en-route integration into P1"},
+      "Q4":{"disposition":"SCOPED_ACTIVITY_AND_LAGGED_STOCK","g07_threshold_disagreements":g07["threshold_disagreement_fast_count"],
+        "g09_windows":g09["window_count"],"g10_windows":g10["heldout_windows"],"g10_positive_growth_cases":g10["positive_growth_cases"],
+        "unresolved":"empirical activity and land-use calibration, full multimodal transfer/service, cargo"},
+      "Q5":{"disposition":"SCOPED_SATURATION_AND_PRODUCT_ONLY","stress":stress,"largest_independent_product":scale,
+        "unresolved":"connected 100k, 24h and release refinement; no claim of general impossibility"},
+      "original_product":{"plan_version":plan["version"],"plan_sha256":old["original_plan_sha256"],"v03":"BLOCKED","historical_implemented":old["original_plan_implemented_nodes"],
+        "historical_accepted":old["original_plan_accepted_nodes"],"historical_total":old["original_plan_total_nodes"],"historical_full_day":"0/9","historical_refinement":"0/3"},
+      "axioms":[{"id":"A1","status":"PARTIAL","limit":"positive characteristic within cells, no intercell continuous velocity"},{"id":"A2","status":"SCOPED","limit":"authored car/bus/noncar and work/home, no full modes/cargo"},{"id":"A3","status":"SCOPED","limit":"finite delivered info, source-only integrated"},{"id":"A4","status":"SCOPED","limit":"positive marked measure, no general kinetic continuum"},{"id":"A5","status":"PARTIAL","limit":"ordered ring witness, no evolved network pair closure"},{"id":"A6","status":"PARTIAL","limit":"authored mechanical mobility, behavior and access separately; no general value potential"},{"id":"A7","status":"SCOPED","limit":"actual lagged stock/demand in authored laboratory"}],
+      "old_AKM1_status":old["status"],"old_candidate_matrix":old["prior_candidate_matrix"]}),
+    )
+}
+pub fn synthesize(root: &Path) -> Result<Value> {
+    let (data, sources) = load(root)?;
+    let rows = windows(&data)?;
+    let paired = comparisons(&rows)?;
+    let original = original(&data)?;
+    let findings = evidence(&data)?;
+    let groups:Vec<_>=["G09","G10_HELDOUT","G10_STRESS"].iter().map(|&label|{
+        let r:Vec<_>=rows.iter().filter(|x|x.dataset==label).collect();
+        json!({"dataset":label,"windows":r.len(),"persons":r.iter().map(|x|x.at_end.score.population).sum::<usize>(),
+            "completed_legs":r.iter().map(|x|x.at_end.score.completed_legs).sum::<usize>(),
+            "complete_chains":r.iter().map(|x|x.at_end.score.complete_chains).sum::<usize>(),
+            "out_only":r.iter().map(|x|x.at_end.score.out_only).sum::<usize>(),
+            "eligible_bus_parents":r.iter().map(|x|x.at_end.return_cut.eligible_parents).sum::<usize>(),
+            "capacity_deficit":r.iter().map(|x|x.at_end.return_cut.capacity_deficit).sum::<usize>(),
+            "timing_deficit":r.iter().map(|x|x.at_end.return_cut.timing_deficit).sum::<usize>(),
+            "policy_gap":r.iter().map(|x|x.at_end.return_cut.policy_gap).sum::<usize>(),
+            "boarded_not_completed":r.iter().map(|x|x.at_end.return_cut.boarded_not_completed).sum::<usize>(),
+            "bus_completed_returns":r.iter().map(|x|x.at_end.return_cut.completed).sum::<usize>(),
+            "growth_updates":r.iter().filter(|x|x.growth.is_some()).count(),
+            "leg_eligible_updates":r.iter().filter(|x|x.growth.as_ref().is_some_and(|g|g.actual_leg_eligible)).count(),
+            "chain_eligible_updates_retrospective":r.iter().filter(|x|x.growth.as_ref().is_some_and(|g|g.retrospective_chain_eligible)).count(),
+            "actual_positive_stock_updates":r.iter().filter(|x|x.growth.as_ref().is_some_and(|g|g.placed_after>g.placed_before)).count(),
+            "scope":"sum over repeated authored alternative windows, not unique people"})
+    }).collect();
+    require(
+        rows.iter().filter(|r| r.growth.is_some()).count() == 52,
+        "growth update count",
+    )?;
+    Ok(
+        json!({"schema":"metroflow_akm2_g11_terminal_v0","status":"TERMINAL_RESEARCH_SCOPED_P1_NOT_RELEASE",
+        "model_identity":ID,"scope":"terminal synthesis and derived observation on pinned actual G09/G10 owner receipts, no new transport trajectory or release",
+        "source_count":sources.len(),"sources":sources,"original":original,"scientific_findings":findings,"windows":rows,"group_totals":groups,
+        "matched_service_comparisons":paired,"window_count":82,"score_observations":164,"new_transport_ticks":0,"original_v03":"BLOCKED_UNCHANGED",
+        "candidate_selected_for_research":"P1","release_accepted":false,"automatic_next":false,
+        "remaining":["evolved leader pair closure","intercell continuous velocity","common spatial continuum","real connected multimodal city and cargo","empirical calibration","original V03 24h/refinement/replay"],
+        "next":"NO_AUTOMATIC_NODE; new scientific epoch or release requires separate explicit decision"}),
+    )
+}
