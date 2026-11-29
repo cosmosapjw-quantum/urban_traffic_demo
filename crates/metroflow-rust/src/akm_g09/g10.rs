@@ -282,3 +282,226 @@ mod contract_tests {
         }
     }
 }
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct HeldWindow {
+    pub spec: Spec,
+    pub data: Window,
+    pub macro_passages: Vec<road::Passage>,
+    pub original_preferred_speed: Vec<(u64, u64)>,
+    pub location_ledger_valid: bool,
+    pub cutoff_completion_upper: usize,
+    pub final_completion_upper: usize,
+}
+pub fn window_for(spec: Spec, population: usize, away: &BTreeSet<u64>) -> Result<HeldWindow> {
+    if !spec.valid()
+        || population == 0
+        || population > 3072
+        || population % 6 != 0
+        || away.iter().any(|&i| i >= population as u64)
+    {
+        return Err("G10 held-out domain".into());
+    }
+    let cfg = spec.config();
+    let (_, _, out, home, incident) = spec.profile.schedule();
+    let mut ps = (0..population as u64)
+        .map(|i| person_for(i, population, away.contains(&i), spec.profile))
+        .collect::<Vec<_>>();
+    let mut fleet = Fleet::with_geometry(spec.step_ticks, spec.segments, true, incident)?;
+    let model = routing_for()?;
+    let info = info_for()?;
+    let mut state = info.initial();
+    let mut cursor = 0;
+    let mut all_reports = vec![];
+    let mut ds = Vec::<Dispatch>::new();
+    let mut by_id = BTreeMap::new();
+    let mut original = vec![];
+    let mut cutoff = None;
+    for t in (0..END * TICKS).step_by(spec.step_ticks as usize) {
+        if t == H * TICKS {
+            cutoff = Some(score(&ps, H)?);
+        }
+        let mut releases = vec![];
+        if t % TICKS == 0 {
+            let mut incoming = vec![];
+            if t % (20 * TICKS) == 0 {
+                incoming = publications(&fleet, cursor, t, &model.graph_id)?;
+                cursor = fleet.macro_passages().len();
+                all_reports.extend(incoming.clone());
+            }
+            state = core(info.advance(&state, t as f64 / TICKS as f64, &incoming))?;
+            for back in [false, true] {
+                let ids = candidates(&ps, Mode::Car, back, t, 1);
+                if let Some(&id) = ids.first() {
+                    let carrier = 2 * id + u64::from(back);
+                    let (route, choice) =
+                        choose_for(&model, &info, &state, carrier, back, t, spec.seed)?;
+                    let v = preferred(id);
+                    let speed = spec.velocity.represent(v);
+                    let d = Dispatch {
+                        carrier,
+                        back,
+                        mode: Mode::Car,
+                        tick: t,
+                        route,
+                        speed,
+                        seats: 1,
+                        riders: ids,
+                        done_tick: None,
+                        route_decision: Some(choice),
+                    };
+                    assign(&mut ps, &d)?;
+                    releases.push(Release {
+                        id: carrier,
+                        route,
+                        class: 0,
+                        speed,
+                    });
+                    if by_id.insert(carrier, ds.len()).is_some() {
+                        return Err("duplicate compact car".into());
+                    }
+                    original.push((carrier, v));
+                    ds.push(d);
+                }
+                let slots = if back { &home } else { &out };
+                if let Some(i) = slots.iter().position(|&s| s == t / TICKS) {
+                    let carrier = 10000 + i as u64 + 3 * u64::from(back);
+                    let route = if back { 2 } else { 0 };
+                    let riders = candidates(&ps, Mode::Bus, back, t, SEATS);
+                    let d = Dispatch {
+                        carrier,
+                        back,
+                        mode: Mode::Bus,
+                        tick: t,
+                        route,
+                        speed: 7,
+                        seats: SEATS,
+                        riders,
+                        done_tick: None,
+                        route_decision: None,
+                    };
+                    assign(&mut ps, &d)?;
+                    releases.push(Release {
+                        id: carrier,
+                        route,
+                        class: 1,
+                        speed: 7,
+                    });
+                    if by_id.insert(carrier, ds.len()).is_some() {
+                        return Err("duplicate compact bus".into());
+                    }
+                    ds.push(d);
+                }
+            }
+        }
+        for a in fleet.step(t, &releases)? {
+            let i = *by_id.get(&a.id).ok_or("missing compact dispatch")?;
+            arrive(&mut ps, &mut ds[i], a.tick)?;
+        }
+    }
+    let macro_passages = if spec.segments > 1 {
+        fleet.macro_passages().to_vec()
+    } else {
+        vec![]
+    };
+    let report = fleet.report()?;
+    let access = cutoff.ok_or("missing cutoff")?;
+    if access != score(&ps, H)? {
+        return Err("future completion changed G10 prefix".into());
+    }
+    let final_access = score(&ps, END)?;
+    let upper = cut_upper(population, H)?;
+    let final_upper = cut_upper(population, END)?;
+    if access.completed > upper || final_access.completed > final_upper {
+        return Err("necessary completion cut violated".into());
+    }
+    let mut leg_status = BTreeMap::new();
+    let mut mode_completed = BTreeMap::new();
+    for p in &ps {
+        for back in [false, true] {
+            *leg_status.entry(reason(p, back).to_owned()).or_default() += 1;
+            if leg(p, back).done_tick.is_some() {
+                *mode_completed.entry(format!("{:?}", p.mode)).or_default() += 1;
+            }
+        }
+    }
+    if leg_status.values().sum::<usize>() != 2 * population
+        || final_access.completed != mode_completed.values().sum::<usize>()
+        || report.carriers.len() != ds.len()
+    {
+        return Err("G10 activity ledger mismatch".into());
+    }
+    for c in &report.carriers {
+        let d = &ds[*by_id.get(&c.id).ok_or("orphan compact carrier")?];
+        if c.done != d.done_tick
+            || c.mark.birth != d.tick
+            || c.mark.route != d.route
+            || c.mark.speed != d.speed
+            || c.mark.class != if d.mode == Mode::Car { 0 } else { 1 }
+        {
+            return Err("G10 physical/dispatch mismatch".into());
+        }
+    }
+    let final_away = ps
+        .iter()
+        .filter(|p| is_away(p))
+        .map(|p| p.id)
+        .collect::<Vec<_>>();
+    let chains = ps
+        .iter()
+        .filter(|p| p.out.done_tick.is_some() && p.home.done_tick.is_some())
+        .count();
+    let bus_chains = ps
+        .iter()
+        .filter(|p| p.mode == Mode::Bus && p.out.done_tick.is_some() && p.home.done_tick.is_some())
+        .count();
+    let location_ledger_valid = report.drained;
+    let w = Window {
+        config: cfg,
+        population,
+        persons: ps,
+        dispatches: ds,
+        reports: all_reports,
+        fleet: report,
+        access,
+        final_access,
+        final_away,
+        completed_chains: chains,
+        bus_completed_chains: bus_chains,
+        leg_status,
+        mode_completed,
+    };
+    Ok(HeldWindow {
+        spec,
+        data: w,
+        macro_passages,
+        original_preferred_speed: original,
+        location_ledger_valid,
+        cutoff_completion_upper: upper,
+        final_completion_upper: final_upper,
+    })
+}
+#[cfg(test)]
+mod held_tests {
+    use super::*;
+    #[test]
+    fn actual_compact_weekday_and_weekend() {
+        for profile in [Profile::Weekday, Profile::Weekend] {
+            let w = window_for(
+                Spec {
+                    step_ticks: 8,
+                    segments: 2,
+                    ..Spec::baseline(profile, 19)
+                },
+                48,
+                &BTreeSet::new(),
+            )
+            .unwrap();
+            assert!(w.data.fleet.drained && w.data.fleet.credit_drained);
+            assert!(w.data.bus_completed_chains > 0);
+            assert_eq!(w.data.fleet.passages.len(), 8 * w.data.fleet.carriers.len());
+            assert_eq!(w.macro_passages.len(), 4 * w.data.fleet.carriers.len());
+            assert_eq!(w.data.access.requested, 96);
+        }
+    }
+}
