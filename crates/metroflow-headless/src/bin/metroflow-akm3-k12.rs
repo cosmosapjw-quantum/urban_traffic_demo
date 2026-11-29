@@ -10,6 +10,8 @@ use std::{
     time::{Duration, Instant},
 };
 type Result<T> = std::result::Result<T, String>;
+#[path = "metroflow-akm3-k12/heldout.rs"]
+mod heldout;
 const CAP: u64 = 6 * 1024u64.pow(3);
 const RSS: u64 = 8 * 1024u64.pow(3);
 const WALL: u64 = 7200;
@@ -452,6 +454,9 @@ fn main() -> Result<()> {
             &path(5),
             &path(6),
         )?,
+        "probe-heldout" | "campaign-heldout" | "worker-heldout" | "refine-heldout" => {
+            heldout::dispatch(mode, &a)?
+        }
         _ => return Err("K12 usage or arguments".into()),
     };
     println!("{}", serde_json::to_string(&r).map_err(err)?);
