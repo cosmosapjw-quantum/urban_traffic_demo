@@ -1,0 +1,70 @@
+[
+  {
+    "path": "artifacts/akm3_k11_original_preflight_20261130/manifests/coastal_weekend_s41.dt10.json",
+    "sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+    "case": "coastal_weekend_s41",
+    "step": 10.0,
+    "city": "dabc78e1c5c574f492dd8b009af0348b4c22bf5efc5f5c5983d8e6b16d7250d5",
+    "schedule": "c4e09dd03fa152304fd4d74ecd585e54299a513c0eae31873a67ed6a2f615fee",
+    "calendar": {
+      "calendar_legs": 2449750,
+      "cargo_kg": 1000.0,
+      "persons": 100000.0,
+      "vehicles": 49001.0
+    },
+    "links": 2696,
+    "prepare_s": 0.166174096,
+    "rss": 346816512
+  },
+  {
+    "path": "artifacts/akm3_k11_original_preflight_20261130/manifests/river_weekday_s17.dt10.json",
+    "sha256": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+    "case": "river_weekday_s17",
+    "step": 10.0,
+    "city": "85d1c4351f39ded22781779f16bbbbb454bc29e73c500b18c030cd523c7bb088",
+    "schedule": "0eb9a13b0878b39793c1d50033d9898c8728a0cb4446536607d8982aeba5f225",
+    "calendar": {
+      "calendar_legs": 5093765,
+      "cargo_kg": 1000.0,
+      "persons": 120000.0,
+      "vehicles": 58801.0
+    },
+    "links": 3158,
+    "prepare_s": 0.468597183,
+    "rss": 696901632
+  },
+  {
+    "path": "artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json",
+    "sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+    "case": "valley_weekday_s7",
+    "step": 10.0,
+    "city": "e87e3defce20e14760d08ba405b84ebc033856a0ce630467c96761de2bcd8393",
+    "schedule": "61bf90204d22e3442c565f3f62b8ef4cba7d7be3e74b1d33e6c8bcf96208c920",
+    "calendar": {
+      "calendar_legs": 918450,
+      "cargo_kg": 1000.0,
+      "persons": 120000.0,
+      "vehicles": 58801.0
+    },
+    "links": 1586,
+    "prepare_s": 0.403675264,
+    "rss": 144502784
+  },
+  {
+    "path": "artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt5.json",
+    "sha256": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+    "case": "valley_weekday_s7",
+    "step": 5.0,
+    "city": "e87e3defce20e14760d08ba405b84ebc033856a0ce630467c96761de2bcd8393",
+    "schedule": "61bf90204d22e3442c565f3f62b8ef4cba7d7be3e74b1d33e6c8bcf96208c920",
+    "calendar": {
+      "calendar_legs": 918450,
+      "cargo_kg": 1000.0,
+      "persons": 120000.0,
+      "vehicles": 58801.0
+    },
+    "links": 1586,
+    "prepare_s": 0.409479954,
+    "rss": 144859136
+  }
+]
