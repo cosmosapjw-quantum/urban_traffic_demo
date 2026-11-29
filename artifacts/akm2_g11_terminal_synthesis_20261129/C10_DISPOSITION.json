@@ -1,0 +1,23 @@
+{
+  "schema": "metroflow_akm2_g11_disposition_v0",
+  "status": "TERMINAL_RESEARCH_SCOPED_P1_NOT_RELEASE",
+  "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+  "raw_sha256": "f13627464bb8938262300d46c493c2206dfb4d861dd598dc0b401f40afa0e00e",
+  "summary_sha256": "8b55929d96c10bcf75db7afed7a2af19677ae7fe9b945da8b4c522b23f883b67",
+  "independent_sha256": "1e98d914010c73fc4e753943ddd9d4049d451e83b8d0d6308f5970add1b107b3",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "release_accepted": false,
+  "automatic_next": false,
+  "window_count": 82,
+  "score_observations": 164,
+  "attempts_used": 12,
+  "remaining": [
+    "evolved leader pair closure",
+    "intercell continuous velocity",
+    "common spatial continuum",
+    "real connected multimodal city and cargo",
+    "empirical calibration",
+    "original V03 24h/refinement/replay"
+  ],
+  "next": "NO_AUTOMATIC_NODE; separate explicit authorization required for a new epoch or release"
+}

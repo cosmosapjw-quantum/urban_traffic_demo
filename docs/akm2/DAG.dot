@@ -27,7 +27,7 @@ digraph AKM2 {
   G08 -> G09;
   G10 [label="G10 Held-out 및 규모 ladder [VERIFIED_SCOPED]"];
   G09 -> G10;
-  G11 [label="G11 최종 과학 판정 및 종료 [PLANNED]"];
+  G11 [label="G11 최종 과학 판정 및 종료 [VERIFIED_SCOPED]"];
   G03 -> G11;
   G04 -> G11 [style=dashed,label="terminal"];
   G05 -> G11 [style=dashed,label="terminal"];

@@ -281,12 +281,17 @@ At most 20 attempts in current finite epoch. Terminated nodes stay terminal. Sco
         "G09",
         "G10"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED_SCOPED",
       "lane": "decision",
-      "attempts_used": 0,
+      "attempts_used": 1,
       "max_attempts": 2,
       "deliverable": "종합 Q1–Q5, 후보/실패/계산 범위·backup, 다음 연구 승인 여부",
-      "claim_gate": "all paths terminal; no automatic epoch, no release claim"
+      "claim_gate": "all paths terminal; no automatic epoch, no release claim",
+      "evidence": "artifacts/akm2_g11_terminal_synthesis_20261129/C10_DISPOSITION.json",
+      "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+      "last_attempt_result": "TERMINAL_RESEARCH_SCOPED_P1_NOT_RELEASE",
+      "scope": "final Q1–Q5/A1–A7 synthesis; 82 archived owner windows,164 chain/leg observations, conditional return cuts and52 retrospective growth checks; no new transport or release",
+      "next_action": "NO_AUTOMATIC_NODE; finite epoch terminated; separate explicit authorization for new research or release"
     }
   ]
 }
@@ -322,3 +327,6 @@ G09 VERIFIED_SCOPED, attempts1/2. [G09 report](G09_P1_ACTIVITY_INTEGRATION_20261
 
 ## 15. 2026-11-29 G10: held-out 및 scale ladder
 G10 VERIFIED_SCOPED, attempts1/2. [G10 report](G10_HELDOUT_SCALE_20261129_KO.md). Same selected P1 and new compact district, authored weekday/weekend, macro passage across explicit internal gates, time/space/velocity sensitivity. 14 cases x3 windows all drain,28 lagged growth updates, all P48->60->72 at unchanged120s; G09 negative retained. First weekday E fine84.012s, dt.5 delta-.194s, k4+11.422s, Bin2+4.686s; no common PDE limit. Fixed corridor P48/192/768/3072 cutoff80/240/748/752, final80/240/808/1464; last781 pending42 resident, no reset, no full city. Separate actual independent district scale1/16/128/512/2048, largest98304 residents and196608 requests/163840 completed, 88473600 clock updates,4.71s/16024KiB, compact hashed receipt per component; not connected100k city. Serial/parallel16 and prefixes exact; all native raw replay byte-identical. Independent46 windows,27310 passages,25200 clock samples,69300 info keys,2705 compact product rows,1 coarse fixed-dispatch replay216 passages. Native344 passed2 ignored/headless73/frontend29; old G09 entire12-case raw identity. Original V03 untouched, G06 unmet preserved. User cleanup:602 exact temp duplicates, inactive incremental cache,21 lossless archives11089 files;42625523712 estimated net bytes released, full local manifests, no unique deletion. G11 READY by dependencies; no automatic execution, no release.
+
+## 16. 2026-11-29 G11: AKM2 최종 과학적 종합과 종료
+G11 VERIFIED_SCOPED, attempts1/2. [G11 terminal report](G11_TERMINAL_SYNTHESIS_20261129_KO.md). Final selected conditional P1 remains research-only; earlier sections are historical inception/intermediate state, not a new schedule. New realized chain score J=sum sqrt(x_i y_i)/P, exact A-J=sum(sqrt(x_i)-sqrt(y_i))²/(2P), nonidentifiability witness, actual-parent suffix cut and disjoint capacity/timing/policy/transport deficit. Native 40 pinned sources,82 archived windows/164 observations, G09 return deficits180 capacity+36 timing, G10 heldout42 timing, stress16 timing; all82 final boards reach conditional cut, no global optimum. G09 fine Wide paired J=.276069 all epochs, out-only J=.226707 despite declining A; 18 paired descriptive completion-quality decompositions. G09 0/24 and G10 28/28 growth eligibility unchanged under retrospective chain score, no new policy trajectory. Original bus score upper149801/8000000000, chain0 under unchanged direct registry, original all-mode person ceiling fraction.60096637425625, unmet/source preserved. Independent656 overall+mode groups,7196 cut values,52 growth checks,36 decompositions. Headless77/Python31 passed; byte replay. Q1/Q2 partial or scoped, Q3/Q4 scoped causal activity, Q5 fixed corridor saturation and independent product only. All12 nodes terminal,12/20 attempts used, no READY, NO_AUTOMATIC_NODE. V1 PLAN/AKM1/old negatives unchanged, original V03 BLOCKED, zero city ticks, no full CI/main merge/release. New epoch or product acceptance only with separate explicit authorization.
