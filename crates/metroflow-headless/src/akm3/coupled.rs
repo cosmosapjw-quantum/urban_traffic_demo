@@ -203,3 +203,150 @@ mod tests {
         assert!(z.v[0] > f.v[0]);
     }
 }
+
+/// Ordered mass-interval shift: a balanced, authored conditional graph,
+/// not recovered actual vehicle adjacency.
+pub fn overlaps(n: [u64; 4]) -> [[u64; 4]; 4] {
+    let total = n.iter().sum::<u64>();
+    let delta = 320.min(total / 2);
+    let mut starts = [0; 5];
+    for i in 0..4 {
+        starts[i + 1] = starts[i] + n[i];
+    }
+    std::array::from_fn(|i| {
+        std::array::from_fn(|j| {
+            let a = starts[i] + delta;
+            let b = starts[i + 1] + delta;
+            [0, total]
+                .into_iter()
+                .map(|k| {
+                    b.min(starts[j + 1] + k)
+                        .saturating_sub(a.max(starts[j] + k))
+                })
+                .sum()
+        })
+    })
+}
+pub const ROAD_PARAMS: [Params; 4] = [
+    Params {
+        ell_m: 5.,
+        cap_mps: 5.,
+        target_s: 1.,
+        tau_s: 0.25,
+        cone_s: 0.5,
+    },
+    Params {
+        ell_m: 8.,
+        cap_mps: 7.,
+        target_s: 1.,
+        tau_s: 0.25,
+        cone_s: 0.5,
+    },
+    Params {
+        ell_m: 8.,
+        cap_mps: 13.,
+        target_s: 1.,
+        tau_s: 0.25,
+        cone_s: 0.5,
+    },
+    Params {
+        ell_m: 5.,
+        cap_mps: 15.,
+        target_s: 1.,
+        tau_s: 0.25,
+        cone_s: 0.5,
+    },
+];
+pub fn renew(f: &mut Field, old: [u64; 4], new: [u64; 4], free: u64) -> Result<f64> {
+    let m = new.iter().sum::<u64>();
+    if m == 0 {
+        f.h.fill(0.);
+        f.v.fill(0.);
+        return Ok(0.);
+    }
+    let g = free as f64 / m as f64;
+    for i in 0..4 {
+        if new[i] == 0 {
+            f.h[i] = 0.;
+        } else if old[i] == 0 {
+            f.h[i] = g;
+        }
+    }
+    let total = gap(&f.h, &new);
+    let mut change = 0f64;
+    for i in 0..4 {
+        let prev = f.v[i];
+        if new[i] == 0 {
+            f.h[i] = 0.;
+            f.v[i] = 0.;
+            continue;
+        }
+        f.h[i] = if total > 0. {
+            f.h[i] * (free as f64 / total)
+        } else {
+            g
+        };
+        let p = ROAD_PARAMS[i];
+        f.v[i] = if old[i] == 0 {
+            f.p * p.target(f.h[i])
+        } else {
+            prev.min(f.h[i] / p.cone_s).min(p.cap_mps)
+        };
+        if old[i] > 0 {
+            change = change.max((prev - f.v[i]).abs());
+        }
+    }
+    inspect(&f.h, &f.v, f.p, &new, &ROAD_PARAMS, BETA, free as f64)?;
+    Ok(change)
+}
+pub fn block_leader(n: [u64; 4], c: &[[u64; 4]; 4], annealed: bool, i: usize, v: &[f64]) -> f64 {
+    if n[i] == 0 {
+        return 0.;
+    }
+    if annealed {
+        return n.iter().zip(v).map(|(&w, &x)| w as f64 * x).sum::<f64>()
+            / n.iter().sum::<u64>() as f64;
+    }
+    c[i].iter().zip(v).map(|(&w, &x)| w as f64 * x).sum::<f64>() / n[i] as f64
+}
+#[cfg(test)]
+mod renewal_tests {
+    use super::*;
+    #[test]
+    fn mass_circle_matches_discrete_translation_and_renewal() {
+        for a in 0..4 {
+            for b in 0..4 {
+                for c in 0..4 {
+                    for d in 0..4 {
+                        let n = [a, b, c, d];
+                        let m = n.iter().sum::<u64>();
+                        let x = overlaps(n);
+                        let owners: Vec<_> = n
+                            .iter()
+                            .enumerate()
+                            .flat_map(|(i, &w)| std::iter::repeat_n(i, w as usize))
+                            .collect();
+                        let mut want = [[0; 4]; 4];
+                        for (i, &v) in owners.iter().enumerate() {
+                            want[v][owners[(i + (320.min(m / 2)) as usize) % owners.len()]] += 1;
+                        }
+                        assert_eq!(x, want);
+                    }
+                }
+            }
+        }
+        let mut f = Field {
+            h: vec![0.; 4],
+            v: vec![0.; 4],
+            p: 1.,
+        };
+        renew(&mut f, [0; 4], [40, 20, 0, 0], 500).unwrap();
+        let before = f.v.clone();
+        let impulse = renew(&mut f, [40, 20, 0, 0], [40, 20, 40, 0], 0).unwrap();
+        assert_eq!(f.h, vec![0.; 4]);
+        assert_eq!(f.v, vec![0.; 4]);
+        assert_eq!(impulse, before.into_iter().fold(0f64, f64::max));
+        renew(&mut f, [40, 20, 40, 0], [0; 4], 500).unwrap();
+        assert_eq!(f.p, 1.);
+    }
+}
