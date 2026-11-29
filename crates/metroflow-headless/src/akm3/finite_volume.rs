@@ -222,7 +222,18 @@ impl Delay {
         Ok((self.c.min(d), self.c.min(s)))
     }
     pub fn commit(&mut self, enter: u64, leave: u64) -> Result<()> {
-        let (d, s) = self.budgets()?;
+        let budget = self.budgets()?;
+        self.commit_from_old_budget(enter, leave, budget)
+    }
+    /// Internal only: budget must be obtained from this exact unchanged Delay
+    /// at the current step, before any queue proposal or incident restriction.
+    pub(crate) fn commit_from_old_budget(
+        &mut self,
+        enter: u64,
+        leave: u64,
+        budget: (u64, u64),
+    ) -> Result<()> {
+        let (d, s) = budget;
         if enter > s || leave > d {
             return Err("violated old-state budgets".into());
         }

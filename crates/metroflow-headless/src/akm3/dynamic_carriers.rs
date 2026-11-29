@@ -416,6 +416,7 @@ struct Scratch {
     departures: Vec<usize>,
     arrivals: Vec<usize>,
     manifest: Option<manifest_index::ManifestIndex>,
+    fused_budgets: bool,
 }
 impl Scratch {
     fn new(n: usize) -> Self {
@@ -429,6 +430,7 @@ impl Scratch {
             departures: Vec::new(),
             arrivals: Vec::new(),
             manifest: None,
+            fused_budgets: false,
         }
     }
 }
@@ -822,7 +824,11 @@ impl State {
             while let Some(p) = s.staged[i].pop_front() {
                 append(&mut self.queues[i], p, Representation::Compact)?;
             }
-            self.ds[i].commit(s.enter[i], s.leave[i])?;
+            if s.fused_budgets {
+                self.ds[i].commit_from_old_budget(s.enter[i], s.leave[i], s.budget[i])?;
+            } else {
+                self.ds[i].commit(s.enter[i], s.leave[i])?;
+            }
         }
         w.peak_queue_slots = w.peak_queue_slots.max(
             self.queues

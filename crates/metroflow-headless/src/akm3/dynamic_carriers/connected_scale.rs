@@ -885,3 +885,6 @@ mod window_tests {
         assert_eq!(e.snapshots[2].stationary, 400);
     }
 }
+
+mod economy;
+pub use economy::{execute_economy, Economy, Options as EconomyOptions};
