@@ -1,0 +1,15 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "owner_records": 9840,
+  "score_groups": 656,
+  "person_score_records": 39360,
+  "enumerated_cut_values": 7196,
+  "seat_cuts": 164,
+  "parent_observations": 3052,
+  "whole_observations": 164,
+  "growth_checks": 52,
+  "matched_decompositions": 36,
+  "pinned_sources": 40,
+  "original_bus_fraction": "149801/8000000000",
+  "scope": "all archived person score and integer cut enumeration; no independent regeneration of transport trajectories, no production admission"
+}

@@ -364,3 +364,25 @@ def read_g10_summary(path: str | Path, *, expected_sha256: str | None = None) ->
     if not isinstance(data.get("scope"),str) or not data["scope"]:
         raise ValueError("missing G10 scope")
     return AKMDecisionView(data["schema"],data["status"],binding["model_identity"],data["scope"],digest,data)
+
+
+def read_g11_summary(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+    """Present the native terminal scientific summary, with no numerical fallback."""
+    raw=Path(path).read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest!=expected_sha256:
+        raise ValueError("G11 summary digest mismatch")
+    d=json.loads(raw,parse_constant=_reject_nonfinite)
+    if not isinstance(d,dict) or d.get("schema")!="metroflow_akm2_g11_summary_v0":
+        raise ValueError("unsupported G11 summary")
+    if (d.get("status")!="TERMINAL_RESEARCH_SCOPED_P1_NOT_RELEASE"
+        or d.get("model_identity")!="akm2-p1-conditional-marked-clock-eta8-v0"
+        or d.get("candidate_selected_for_research")!="P1"
+        or d.get("original_v03")!="BLOCKED_UNCHANGED"
+        or d.get("release_accepted") is not False or d.get("automatic_next") is not False
+        or d.get("new_transport_ticks")!=0
+        or d.get("window_count")!=82 or d.get("score_observations")!=164):
+        raise ValueError("G11 terminal scope mismatch")
+    if not isinstance(d.get("scope"),str) or not d["scope"]:
+        raise ValueError("missing G11 scope")
+    return AKMDecisionView(d["schema"],d["status"],d["model_identity"],d["scope"],digest,d)
