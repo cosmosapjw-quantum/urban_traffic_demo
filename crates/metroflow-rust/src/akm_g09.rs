@@ -839,3 +839,69 @@ pub fn execute(g06: &[u8], g08: &[u8]) -> Result<Value> {
         "original_unsupported_legs":service["source_unsupported_legs_native"],"original_transport_ticks":0,"original_v03":"BLOCKED_UNCHANGED"}),
     )
 }
+
+#[cfg(test)]
+mod integration_tests {
+    use super::*;
+    #[test]
+    fn real_bus_arrival_drives_riders_and_shared_road() {
+        let c = Config {
+            service: Service::Paired,
+            information: InfoArm::Wide,
+            step_ticks: 8,
+            seed: 7,
+        };
+        let w = window(c, 90, &BTreeSet::new()).unwrap();
+        assert!(w.fleet.drained && w.fleet.credit_drained && w.fleet.shared_class_ticks > 0);
+        assert_eq!(
+            w.dispatches.iter().filter(|d| d.mode == Mode::Bus).count(),
+            6
+        );
+        assert!(w.bus_completed_chains > 0 && w.bus_completed_chains <= 24);
+        assert_eq!(w.leg_status.values().sum::<usize>(), 180);
+        for p in &w.persons {
+            if let Some(t) = p.home.done_tick {
+                assert!(p.home.dispatch_tick.unwrap() >= p.out.done_tick.unwrap() + DWELL);
+                assert!(t >= p.home.dispatch_tick.unwrap());
+            }
+        }
+        assert!(w
+            .dispatches
+            .iter()
+            .filter_map(|d| d.route_decision.as_ref())
+            .any(|d| d.snapshot.costs.iter().any(|x| x.is_delivered())));
+    }
+    #[test]
+    fn no_return_service_keeps_away_residents_across_slow_updates() {
+        let c = Config {
+            service: Service::OutOnly,
+            information: InfoArm::Narrow,
+            step_ticks: 8,
+            seed: 7,
+        };
+        let r = case(c).unwrap();
+        assert_eq!(r.status, "EXECUTED_FOR_RESEARCH");
+        assert_eq!(r.epochs.len(), 3);
+        assert!(r.epochs[0].after.is_some() && r.epochs[1].after.is_some());
+        let first = &r.epochs[0].window;
+        assert!(!first.final_away.is_empty());
+        for &i in &first.final_away {
+            let p = &r.epochs[1].window.persons[i as usize];
+            assert!(p.initial_away && p.out.carrier.is_none() && p.home.carrier.is_none());
+            assert!(r.final_away.contains(&i));
+        }
+        assert!(r.epochs.iter().all(|e| e.window.bus_completed_chains == 0));
+        assert_eq!(
+            r.cumulative_requested,
+            r.cumulative_completed + r.cumulative_unmet
+        );
+        assert_eq!(
+            r.final_growth.allocations.iter().sum::<u64>() + r.final_growth.pending_increment,
+            114
+        );
+    }
+    #[test]
+    fn refuse_wrong_original_and_candidate_identity() {
+        assert!(execute(b"{}", b"{}").is_err());
+    }
+}
