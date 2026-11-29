@@ -1,0 +1,19 @@
+
+running 1 test
+akm3::dynamic_carriers::routed::tests::a_partial_span_cannot_change_the_route --- FAILED
+
+failures:
+
+---- akm3::dynamic_carriers::routed::tests::a_partial_span_cannot_change_the_route stdout ----
+
+thread 'akm3::dynamic_carriers::routed::tests::a_partial_span_cannot_change_the_route' (1924205) panicked at crates/metroflow-headless/src/akm3/dynamic_carriers/routed.rs:13:9:
+assertion failed: !full_span(Span { owner: 0, lo: 0, hi: rank - 1 }, rank, 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    akm3::dynamic_carriers::routed::tests::a_partial_span_cannot_change_the_route
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 107 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

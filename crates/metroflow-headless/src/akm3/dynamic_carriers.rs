@@ -1998,3 +1998,5 @@ mod checkpoint_adversarial_tests {
         assert!(x.check().is_err());
     }
 }
+
+mod routed;
