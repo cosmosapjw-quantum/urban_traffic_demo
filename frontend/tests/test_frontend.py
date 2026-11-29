@@ -131,3 +131,15 @@ class FrontendTests(unittest.TestCase):
         self.assertGreater(view["economy"]["skipped_steps"], 0)
         self.assertEqual(view["economy"], receipt.payload["economy"])
         self.assertFalse(view["release_accepted"])
+
+    def test_k11_weighted_prefix_preserves_unassessed_demand(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "artifacts/akm3_k11_original_preflight_20261130/runs/evening_resume.json"
+        receipt = read_receipt(path)
+        view = presentation(receipt)
+        self.assertEqual(view["phases"], receipt.payload["phases"])
+        self.assertEqual(view["plan"]["links"], 1586)
+        self.assertGreater(view["phases"][-1]["source_unassessed_q"]["bus"], 0)
+        self.assertEqual(view["phases"][-1]["runs"]["planned"], 28)
+        self.assertFalse(view["release_accepted"])
+        self.assertEqual(view["original_v03"], "BLOCKED_UNCHANGED")

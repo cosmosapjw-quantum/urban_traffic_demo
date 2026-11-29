@@ -1,0 +1,7 @@
+K11_HARDENED_MORNING_CHECKPOINT_BYTE_IDENTICAL
+K07_MATRIX_AND 4 EARLY_CHECKPOINTS_BYTE_IDENTICAL
+K08_MATRIX_BYTE_IDENTICAL
+K09_REFERENCE_KEYS ['checkpoint_bytes', 'config', 'connected_crossing_gate', 'districts', 'index_work', 'indexed', 'input_sha256', 'links', 'model_identity', 'nodes', 'original_manifest_sha256', 'original_transport_ticks', 'original_unassessed_cargo_g', 'original_unassessed_person_legs', 'original_v03', 'physical_sha256', 'physical_vehicles', 'release_accepted', 'resident_count', 'resumed_from', 'road_people', 'road_runs', 'schema', 'scope', 'snapshots', 'source_freight_rows', 'status', 'topology_sha256', 'work']
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+KeyError: 'raw_sha256'

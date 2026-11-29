@@ -510,16 +510,24 @@ impl RankLaw {
             }
             Ok((mant as u128, 1u128 << (-exp)))
         }
+        let mul = |a: u128, b: u128| {
+            a.checked_mul(b)
+                .ok_or_else(|| "projection arithmetic outside bounded domain".to_owned())
+        };
         let (ln, ld) = dyadic(row[0])?;
         let (vn, vd) = dyadic(row[1])?;
-        let f = (ln * vd * BASE_TICKS as u128).div_ceil(ld * vn * step as u128);
-        let b = (ln * BASE_TICKS as u128).div_ceil(ld * 5 * step as u128);
+        let f = mul(mul(ln, vd)?, BASE_TICKS as u128)?.div_ceil(mul(mul(ld, vn)?, step as u128)?);
+        let b = mul(ln, BASE_TICKS as u128)?.div_ceil(mul(mul(ld, 5)?, step as u128)?);
+        if f == 0 || b == 0 || f.max(b) > 100000 {
+            return Err("projected delay outside bounded rank domain".into());
+        }
         let (cn, cd) = dyadic(row[2].min(row[3]))?;
         let (kn, kd) = dyadic(row[4])?;
-        let c = (cn * 5 * step as u128 * rank_per_m as u128 / (cd * BASE_TICKS as u128))
-            .min(kn * rank_per_m as u128 / kd / (f + b));
-        let k = c * (f + b);
-        if f == 0 || b == 0 || f.max(b) > 100000 || c == 0 || k > u64::MAX as u128 {
+        let c = (mul(mul(mul(cn, 5)?, step as u128)?, rank_per_m as u128)?
+            / mul(cd, BASE_TICKS as u128)?)
+        .min(mul(kn, rank_per_m as u128)? / kd / (f + b));
+        let k = mul(c, f + b)?;
+        if c == 0 || k > u64::MAX as u128 {
             return Err("projected law outside bounded rank domain".into());
         }
         Ok(Self {
@@ -544,6 +552,13 @@ impl RankLaw {
 #[cfg(test)]
 mod weighted_law_tests {
     use super::*;
+    #[test]
+    fn extreme_dyadic_projection_is_error_not_panic() {
+        let result = std::panic::catch_unwind(|| {
+            RankLaw::project(&[100., 2f64.powi(-28), 1., 1., 100., 1.], 4, 16_000_000_000)
+        });
+        assert!(result.is_ok_and(|r| r.is_err()));
+    }
     #[test]
     fn exact_projection_respects_storage_and_travel_bound() {
         let law = RankLaw::project(&[123.5, 10., 0.5, 0.5, 247., 1.], 4, 16_000_000_000).unwrap();
