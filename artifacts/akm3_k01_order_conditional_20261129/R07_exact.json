@@ -1,0 +1,13 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "binary_partition_cases": 1016,
+  "equitable_lifts": 64,
+  "lag2": [
+    "96",
+    "100"
+  ],
+  "pair_rate": [
+    "0",
+    "1"
+  ]
+}
