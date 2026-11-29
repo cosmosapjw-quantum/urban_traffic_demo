@@ -121,6 +121,7 @@ pub struct Fleet {
     checked: u64,
     shared_class_ticks: u64,
     segments: usize,
+    max_speed: u64,
     paths: Vec<Vec<usize>>,
     incident: Option<(u64, u64)>,
     macro_passages: Vec<Passage>,
@@ -184,6 +185,7 @@ impl Fleet {
             checked: 0,
             shared_class_ticks: 0,
             segments,
+            max_speed: if compact { 16 } else { 15 },
             paths,
             incident,
             macro_passages: vec![],
@@ -273,7 +275,7 @@ impl Fleet {
             if t % TICKS != 0
                 || r.route as usize >= PATHS.len()
                 || r.speed == 0
-                || r.speed > 15
+                || r.speed > self.max_speed
                 || r.class > 1
             {
                 return Err("invalid authored carrier release".into());
