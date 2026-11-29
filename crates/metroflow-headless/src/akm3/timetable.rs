@@ -92,3 +92,162 @@ mod cuts {
         assert!(!transfer(1000, 1000));
     }
 }
+
+use std::collections::{BTreeMap, BTreeSet};
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Connection {
+    pub id: String,
+    pub vehicle: String,
+    pub from: String,
+    pub to: String,
+    pub depart: u64,
+    pub scheduled_arrive: u64,
+    pub arrive: u64,
+    pub seat_q: u64,
+    pub cargo_g: u64,
+    pub path: Vec<String>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Fleet {
+    pub vehicle: String,
+    pub initial_stop: String,
+    pub final_stop: String,
+    pub runs: usize,
+}
+fn validate_fleet(runs: &[Connection]) -> Result<Vec<Fleet>> {
+    let mut ids = BTreeSet::new();
+    let mut fleets = BTreeMap::<&str, Vec<&Connection>>::new();
+    for r in runs {
+        if !ids.insert(&r.id)
+            || r.id.is_empty()
+            || r.vehicle.is_empty()
+            || r.from == r.to
+            || r.path.is_empty()
+            || r.depart >= r.scheduled_arrive
+            || r.scheduled_arrive > r.arrive
+            || r.arrive > DAY
+            || r.seat_q > 0 && r.cargo_g > 0
+        {
+            return Err("invalid connection identity, time or units".into());
+        }
+        fleets.entry(&r.vehicle).or_default().push(r);
+    }
+    let mut out = Vec::new();
+    for (vehicle, mut rs) in fleets {
+        rs.sort_by_key(|r| (r.depart, &r.id));
+        for ab in rs.windows(2) {
+            if ab[0].to != ab[1].from || !transfer(ab[0].arrive, ab[1].depart) {
+                return Err(format!("fleet discontinuity {vehicle}"));
+            }
+        }
+        out.push(Fleet {
+            vehicle: vehicle.into(),
+            initial_stop: rs[0].from.clone(),
+            final_stop: rs.last().unwrap().to.clone(),
+            runs: rs.len(),
+        });
+    }
+    Ok(out)
+}
+fn connection_pair(a: &Connection, b: &Connection) -> bool {
+    a.to == b.from && transfer(a.arrive, b.depart)
+}
+fn ticks(s: u64) -> Result<u64> {
+    s.checked_mul(HZ).ok_or_else(|| "clock overflow".into())
+}
+fn readiness(
+    c: &Cohort,
+    rs: &[Connection],
+    dwell_s: u64,
+) -> Result<(Eligible, Option<u64>, Option<u64>)> {
+    if ![2, 4].contains(&rs.len()) || rs[0].from != c.origin || rs[1].to != c.destination {
+        return Err("wrong outward path".into());
+    }
+    let start = ticks(
+        c.outward[1]
+            .checked_add(c.origin_access_s)
+            .ok_or("access overflow")?,
+    )?;
+    let out_end = rs[1]
+        .arrive
+        .checked_add(ticks(c.destination_access_s)?)
+        .ok_or("arrival overflow")?;
+    let outbound = start <= rs[0].depart && connection_pair(&rs[0], &rs[1]) && out_end <= DAY;
+    if rs.len() == 2 {
+        return Ok((
+            Eligible {
+                id: c.id,
+                mass: c.mass_q,
+                outbound,
+                full: false,
+            },
+            outbound.then_some(out_end),
+            None,
+        ));
+    }
+    if rs[2].from != c.destination || rs[3].to != c.origin {
+        return Err("wrong return path".into());
+    }
+    let ready = ticks(c.home[1])?
+        .max(
+            out_end
+                .checked_add(ticks(dwell_s)?.max(1))
+                .ok_or("parent overflow")?,
+        )
+        .checked_add(ticks(c.destination_access_s)?)
+        .ok_or("return access overflow")?;
+    let final_end = rs[3]
+        .arrive
+        .checked_add(ticks(c.origin_access_s)?)
+        .ok_or("final access overflow")?;
+    let full = outbound
+        && ready <= rs[2].depart
+        && rs[2].depart > out_end
+        && connection_pair(&rs[2], &rs[3])
+        && final_end <= DAY;
+    Ok((
+        Eligible {
+            id: c.id,
+            mass: c.mass_q,
+            outbound,
+            full,
+        },
+        outbound.then_some(out_end),
+        full.then_some(final_end),
+    ))
+}
+#[cfg(test)]
+mod event_tests {
+    use super::*;
+    fn run(id: &str, from: &str, to: &str, dep: u64, arr: u64) -> Connection {
+        Connection {
+            id: id.into(),
+            vehicle: "v".into(),
+            from: from.into(),
+            to: to.into(),
+            depart: dep,
+            scheduled_arrive: arr,
+            arrive: arr,
+            seat_q: Q,
+            cargo_g: 0,
+            path: vec!["arc".into()],
+        }
+    }
+    #[test]
+    fn vehicle_reuse_requires_location_and_turnaround() {
+        let a = run("a", "x", "h", 0, 1000);
+        let mut b = run("b", "h", "x", 1160, 1500);
+        assert_eq!(validate_fleet(&[a.clone(), b.clone()]).unwrap()[0].runs, 2);
+        b.depart = 1159;
+        assert!(validate_fleet(&[a.clone(), b.clone()]).is_err());
+        b.depart = 1160;
+        b.from = "z".into();
+        assert!(validate_fleet(&[a, b]).is_err());
+    }
+    #[test]
+    fn same_stop_and_strict_lag() {
+        let a = run("a", "x", "h", 0, 1000);
+        assert!(connection_pair(&a, &run("b", "h", "z", 1160, 1500)));
+        assert!(!connection_pair(&a, &run("c", "z", "x", 1160, 1500)));
+    }
+}
