@@ -1396,3 +1396,6 @@ pub use v1_journey::allocation_probe_delay_cell;
 pub use v1_road::{allocation_probe_moment_dictionary,allocation_probe_direct_code_reuse};
 #[cfg(feature="akm-research")]
 pub use v1_engine::{run_akm_native,akm_support_audit};
+
+#[cfg(feature="akm-research")]
+pub mod akm_g09;
