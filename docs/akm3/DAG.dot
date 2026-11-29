@@ -20,7 +20,7 @@ digraph AKM3 {
   K07 -> K08;
   K09 [label="K09 상호작용하는 연결 도시의 단계적 규모 확장 [VERIFIED_SCOPED]"];
   K08 -> K09;
-  K10 [label="K10 동일오차 계산경제: 벡터화·병렬화·경량화 [PLANNED]"];
+  K10 [label="K10 동일오차 계산경제: 벡터화·병렬화·경량화 [VERIFIED_SCOPED]"];
   K09 -> K10;
   K11 [label="K11 24h 사전실행 및 checkpoint 경제 [PLANNED]"];
   K10 -> K11;

@@ -122,7 +122,7 @@
 
 ## K10 동일오차 계산경제: 벡터화·병렬화·경량화
 - 선행: K09; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/2
 - 연구 질문: 24h 목표에서 실제 지배 비용을 줄일 수 있는가?
 - 이론 및 증명: Distinguish representation equivalence from approximation. Matched-error baseline, use exact same input and physical observables; cost W includes preparation, synchronization, failed probes, checkpoint, IO. Budget decomposition peak static+live+scratch+IO; no sum of incomparable peak times.
 - 구현: Rust profiles/bench harness and actual K09 backend. SIMD architecture-dispatched scalar fallback, Rayon fixed workers and deterministic reductions, arena/SoA, incremental indices, event coalescing only certified, bounded caches and streamed logs. Avoid false sharing/nested pools.
