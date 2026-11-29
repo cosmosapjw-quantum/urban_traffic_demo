@@ -390,3 +390,1111 @@ fn departures(
     }
     Ok(())
 }
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+struct State {
+    input_sha: String,
+    tick: u64,
+    cursor: usize,
+    ds: Vec<Delay>,
+    queues: Vec<VecDeque<Span>>,
+    pending: Vec<VecDeque<Span>>,
+    runs: Vec<RunState>,
+    people: Vec<PersonState>,
+    cargo: Vec<CargoState>,
+    vehicles: Vec<Vehicle>,
+    events: Vec<Event>,
+}
+struct Scratch {
+    budget: Vec<(u64, u64)>,
+    send: Vec<u64>,
+    recv: Vec<u64>,
+    enter: Vec<u64>,
+    leave: Vec<u64>,
+    staged: Vec<VecDeque<Span>>,
+    departures: Vec<usize>,
+    arrivals: Vec<usize>,
+}
+impl Scratch {
+    fn new(n: usize) -> Self {
+        Self {
+            budget: vec![(0, 0); n],
+            send: vec![0; n],
+            recv: vec![0; n],
+            enter: vec![0; n],
+            leave: vec![0; n],
+            staged: vec![VecDeque::new(); n],
+            departures: Vec::new(),
+            arrivals: Vec::new(),
+        }
+    }
+}
+impl State {
+    fn new(input: &Input) -> Result<Self> {
+        input.check()?;
+        let n = input.edges.len();
+        let ds = input
+            .edges
+            .iter()
+            .map(|e| {
+                Delay::new(
+                    e.length_m,
+                    1,
+                    input.step,
+                    (input.horizon / input.step) as usize,
+                    HistoryMode::Ring,
+                )
+            })
+            .collect::<Result<_>>()?;
+        let mut vs = vec![
+            Vehicle {
+                at: None,
+                active: None,
+                ready: 0
+            };
+            input.vehicle_ids.len()
+        ];
+        for i in order(input) {
+            let r = &input.trips[i];
+            if vs[r.vehicle].at.is_none() {
+                vs[r.vehicle].at = Some(r.from);
+            }
+        }
+        let people = input
+            .people
+            .iter()
+            .map(|p| {
+                Ok(PersonState {
+                    leg: 0,
+                    ride: 0,
+                    phase: Phase::Waiting {
+                        ready: p.legs[0]
+                            .release
+                            .checked_add(p.legs[0].access_in)
+                            .ok_or("initial access overflow")?
+                            .saturating_sub(input.absolute_start),
+                    },
+                    completed: vec![],
+                })
+            })
+            .collect::<Result<_>>()?;
+        let s = Self {
+            input_sha: sha(input)?,
+            tick: 0,
+            cursor: 0,
+            ds,
+            queues: vec![VecDeque::new(); n],
+            pending: vec![VecDeque::new(); n],
+            runs: vec![RunState::default(); input.trips.len()],
+            people,
+            cargo: vec![CargoState::Waiting; input.cargo.len()],
+            vehicles: vs,
+            events: vec![],
+        };
+        s.validate(input)?;
+        Ok(s)
+    }
+    fn event(&mut self, tick: u64, kind: Kind, run: usize, owner: Option<usize>) {
+        self.events.push(Event {
+            tick,
+            kind,
+            run,
+            owner,
+        });
+    }
+    fn settle(&mut self, input: &Input) -> Result<()> {
+        let t = self.tick;
+        for i in 0..self.people.len() {
+            let p = &input.people[i];
+            let st = &mut self.people[i];
+            if let Phase::Egress { due } = st.phase {
+                if due > t {
+                    continue;
+                }
+                if due != t {
+                    return Err("missed egress clock".into());
+                }
+                let r = *p.legs[st.leg].rides.last().ok_or("empty completed leg")?;
+                st.completed.push(t);
+                st.leg += 1;
+                st.ride = 0;
+                if st.leg == p.legs.len() {
+                    st.phase = Phase::Done;
+                } else {
+                    let l = &p.legs[st.leg];
+                    let abs = t
+                        .checked_add(input.absolute_start)
+                        .ok_or("absolute clock overflow")?;
+                    st.phase = Phase::Waiting {
+                        ready: next_ready(l.release, abs, l.dwell_before, l.access_in)?
+                            .checked_sub(input.absolute_start)
+                            .ok_or("relative readiness underflow")?,
+                    };
+                }
+                self.event(t, Kind::LegComplete, r, Some(i));
+            }
+        }
+        Ok(())
+    }
+    fn dispatch(&mut self, input: &Input, r: usize) -> Result<()> {
+        let trip = &input.trips[r];
+        let t = self.tick;
+        if trip.depart != t || self.runs[r].status != RunStatus::Planned {
+            return Err("duplicate or wrong departure".into());
+        }
+        if !trip.enabled {
+            self.runs[r].status = RunStatus::Disabled;
+            self.event(t, Kind::Disabled, r, None);
+            return Ok(());
+        }
+        let v = self.vehicles[trip.vehicle];
+        if v.at != Some(trip.from) || v.active.is_some() || v.ready > t {
+            self.runs[r].status = RunStatus::Cancelled;
+            self.event(t, Kind::Cancelled, r, None);
+            return Ok(());
+        }
+        self.vehicles[trip.vehicle] = Vehicle {
+            at: None,
+            active: Some(r),
+            ready: 0,
+        };
+        self.runs[r].status = RunStatus::Active;
+        self.runs[r].actual_depart = Some(t);
+        self.event(t, Kind::Dispatch, r, None);
+        let mut seats = trip.seats_q;
+        for i in 0..self.people.len() {
+            let st = &mut self.people[i];
+            let p = &input.people[i];
+            if let Phase::Waiting { ready } = st.phase {
+                if ready <= t && p.legs[st.leg].rides[st.ride] == r && p.q <= seats {
+                    seats -= p.q;
+                    st.phase = Phase::On { run: r };
+                    self.runs[r].boarded.push(i);
+                    self.event(t, Kind::Board, r, Some(i));
+                }
+            }
+        }
+        let mut cargo = trip.cargo_g;
+        let abs = t
+            .checked_add(input.absolute_start)
+            .ok_or("cargo clock overflow")?;
+        for i in 0..self.cargo.len() {
+            let c = &input.cargo[i];
+            if self.cargo[i] == CargoState::Waiting
+                && c.run == r
+                && c.ready <= abs
+                && c.grams <= cargo
+            {
+                cargo -= c.grams;
+                self.cargo[i] = CargoState::On { run: r };
+                self.runs[r].loaded.push(i);
+                self.event(t, Kind::Load, r, Some(i));
+            }
+        }
+        append(
+            &mut self.pending[trip.path[0]],
+            Span {
+                owner: r,
+                lo: 0,
+                hi: trip.class.rank(),
+            },
+            Representation::Compact,
+        )?;
+        Ok(())
+    }
+    fn arrive(&mut self, input: &Input, r: usize) -> Result<()> {
+        let t = self.tick;
+        let trip = &input.trips[r];
+        let st = &mut self.runs[r];
+        if st.status != RunStatus::Active
+            || !terminal(st.delivered, trip.class.rank())?
+            || self.vehicles[trip.vehicle].active != Some(r)
+        {
+            return Err("premature or duplicate carrier arrival".into());
+        }
+        st.status = RunStatus::Done;
+        st.actual_arrival = Some(t);
+        self.vehicles[trip.vehicle] = Vehicle {
+            at: Some(trip.to),
+            active: None,
+            ready: t.checked_add(CHANGE).ok_or("turnaround overflow")?,
+        };
+        let ps = st.boarded.clone();
+        let cs = st.loaded.clone();
+        self.event(t, Kind::Arrive, r, None);
+        for i in ps {
+            let st = &mut self.people[i];
+            let l = &input.people[i].legs[st.leg];
+            if st.phase != (Phase::On { run: r }) || l.rides[st.ride] != r {
+                return Err("person manifest mismatch".into());
+            }
+            st.ride += 1;
+            if st.ride == l.rides.len() {
+                st.phase = Phase::Egress {
+                    due: t.checked_add(l.access_out).ok_or("egress overflow")?,
+                };
+            } else {
+                st.phase = Phase::Waiting {
+                    ready: t.checked_add(CHANGE).ok_or("transfer overflow")?,
+                };
+            }
+            self.event(t, Kind::Alight, r, Some(i));
+        }
+        for i in cs {
+            if self.cargo[i] != (CargoState::On { run: r }) {
+                return Err("cargo manifest mismatch".into());
+            }
+            self.cargo[i] = CargoState::Delivered { tick: t };
+            self.event(t, Kind::Deliver, r, Some(i));
+        }
+        Ok(())
+    }
+    fn step(
+        &mut self,
+        input: &Input,
+        calendar: &[usize],
+        mode: CalendarMode,
+        s: &mut Scratch,
+        w: &mut Work,
+    ) -> Result<()> {
+        self.settle(input)?;
+        let t = self.tick;
+        let end = t.checked_add(input.step).ok_or("tick overflow")?;
+        if end > input.horizon {
+            return Err("past horizon".into());
+        }
+        departures(
+            input,
+            calendar,
+            &mut self.cursor,
+            t,
+            mode,
+            &mut s.departures,
+            w,
+        )?;
+        for &r in &s.departures {
+            self.dispatch(input, r)?;
+        }
+        let n = self.ds.len();
+        s.arrivals.clear();
+        for i in 0..n {
+            s.budget[i] = self.ds[i].budgets()?;
+            (s.send[i], s.recv[i]) = s.budget[i];
+            s.enter[i] = 0;
+            s.leave[i] = 0;
+            if !s.staged[i].is_empty() {
+                return Err("staging leak".into());
+            }
+        }
+        for x in &input.incidents {
+            if x.from <= t && t < x.until {
+                s.recv[x.edge] = 0;
+            }
+        }
+        // Physical directed edges share one old-state receiving budget. Staged pieces never send this step.
+        for i in 0..n {
+            while s.send[i] > 0 {
+                let p = *self.queues[i].front().ok_or("eligible rank missing")?;
+                let path = &input.trips[p.owner].path;
+                let pos = path
+                    .iter()
+                    .position(|&x| x == i)
+                    .ok_or("owner route mismatch")?;
+                let dest = path.get(pos + 1).copied();
+                let mut q = s.send[i].min(p.len());
+                if let Some(j) = dest {
+                    q = q.min(s.recv[j]);
+                }
+                if q == 0 {
+                    break;
+                }
+                let p = take(&mut self.queues[i], q)?;
+                s.send[i] -= q;
+                s.leave[i] += q;
+                w.transfer_operations += 1;
+                if let Some(j) = dest {
+                    s.recv[j] -= q;
+                    s.enter[j] += q;
+                    append(&mut s.staged[j], p, Representation::Compact)?;
+                } else {
+                    let st = &mut self.runs[p.owner];
+                    if p.lo != st.delivered || st.status != RunStatus::Active {
+                        return Err("nonprefix terminal rank".into());
+                    }
+                    st.delivered = p.hi;
+                    if terminal(st.delivered, input.trips[p.owner].class.rank())? {
+                        s.arrivals.push(p.owner);
+                    }
+                }
+            }
+        }
+        for i in 0..n {
+            while let Some(p) = self.pending[i].front().copied() {
+                let q = s.recv[i].min(p.len());
+                if q == 0 {
+                    break;
+                }
+                let p = take(&mut self.pending[i], q)?;
+                s.recv[i] -= q;
+                s.enter[i] += q;
+                w.transfer_operations += 1;
+                append(&mut s.staged[i], p, Representation::Compact)?;
+            }
+        }
+        for i in 0..n {
+            while let Some(p) = s.staged[i].pop_front() {
+                append(&mut self.queues[i], p, Representation::Compact)?;
+            }
+            self.ds[i].commit(s.enter[i], s.leave[i])?;
+        }
+        w.peak_queue_slots = w.peak_queue_slots.max(
+            self.queues
+                .iter()
+                .chain(self.pending.iter())
+                .chain(s.staged.iter())
+                .map(|q| q.capacity())
+                .sum(),
+        );
+        if self.queues.iter().any(|q| {
+            let mut classes = 0u8;
+            for p in q {
+                classes |= 1u8 << (input.trips[p.owner].class as u8);
+            }
+            classes.count_ones() > 1
+        }) {
+            w.mixed_class_steps += 1;
+        }
+        self.tick = end;
+        for &r in &s.arrivals {
+            self.arrive(input, r)?;
+        }
+        w.steps += 1;
+        Ok(())
+    }
+    fn validate(&self, input: &Input) -> Result<()> {
+        if self.input_sha != sha(input)?
+            || self.tick > input.horizon
+            || self.tick % input.step != 0
+            || self.ds.len() != input.edges.len()
+            || self.queues.len() != self.ds.len()
+            || self.pending.len() != self.ds.len()
+            || self.runs.len() != input.trips.len()
+            || self.people.len() != input.people.len()
+            || self.cargo.len() != input.cargo.len()
+            || self.vehicles.len() != input.vehicle_ids.len()
+        {
+            return Err("state identity/shape/clock".into());
+        }
+        if self.cursor != input.trips.iter().filter(|r| r.depart < self.tick).count() {
+            return Err("checkpoint departure cursor".into());
+        }
+        let mut intervals = vec![Vec::<(u64, u64)>::new(); self.runs.len()];
+        for (i, ((d, q), p)) in self
+            .ds
+            .iter()
+            .zip(&self.queues)
+            .zip(&self.pending)
+            .enumerate()
+        {
+            d.validate_ring(
+                input.edges[i].length_m,
+                1,
+                input.step,
+                (input.horizon / input.step) as usize,
+                (self.tick / input.step) as usize,
+            )?;
+            if sum(q.iter().map(|x| x.len()))? != d.occupied() {
+                return Err("road queue/rank mismatch".into());
+            }
+            for (queue, pending) in [(q, false), (p, true)] {
+                let mut prior: Option<Span> = None;
+                for &x in queue {
+                    let r = input.trips.get(x.owner).ok_or("unknown rank owner")?;
+                    if x.lo >= x.hi
+                        || x.hi > r.class.rank()
+                        || self.runs[x.owner].status != RunStatus::Active
+                        || if pending {
+                            r.path[0] != i
+                        } else {
+                            !r.path.contains(&i)
+                        }
+                    {
+                        return Err("rank interval placement".into());
+                    }
+                    if prior.is_some_and(|y| y.owner == x.owner && y.hi == x.lo) {
+                        return Err("noncanonical adjacent spans".into());
+                    }
+                    intervals[x.owner].push((x.lo, x.hi));
+                    prior = Some(x);
+                }
+            }
+        }
+        let mut live_people = vec![None; self.people.len()];
+        let mut live_cargo = vec![None; self.cargo.len()];
+        let mut active = vec![None; self.vehicles.len()];
+        for (i, r) in self.runs.iter().enumerate() {
+            let p = &input.trips[i];
+            let rank = p.class.rank();
+            if r.delivered > rank {
+                return Err("delivered rank".into());
+            }
+            let fired = p.depart < self.tick;
+            if fired == (r.status == RunStatus::Planned) {
+                return Err("run clock/status".into());
+            }
+            match r.status {
+                RunStatus::Active | RunStatus::Done => {
+                    if r.actual_depart != Some(p.depart) || !p.enabled {
+                        return Err("run dispatch identity".into());
+                    }
+                    if r.delivered > 0 {
+                        intervals[i].push((0, r.delivered));
+                    }
+                    intervals[i].sort_unstable();
+                    let mut cursor = 0;
+                    for &(a, b) in &intervals[i] {
+                        if a != cursor || a >= b {
+                            return Err("run rank gap/overlap".into());
+                        }
+                        cursor = b;
+                    }
+                    if cursor != rank {
+                        return Err("run rank not conserved".into());
+                    }
+                    if r.status == RunStatus::Done {
+                        if !terminal(r.delivered, rank)?
+                            || !r
+                                .actual_arrival
+                                .is_some_and(|a| a > p.depart && a <= self.tick)
+                        {
+                            return Err("invalid completed carrier".into());
+                        }
+                    } else {
+                        if r.delivered == rank
+                            || r.actual_arrival.is_some()
+                            || active[p.vehicle].replace(i).is_some()
+                        {
+                            return Err("active fleet mismatch".into());
+                        }
+                    }
+                }
+                _ => {
+                    if r.delivered != 0
+                        || !intervals[i].is_empty()
+                        || r.actual_depart.is_some()
+                        || r.actual_arrival.is_some()
+                        || !r.boarded.is_empty()
+                        || !r.loaded.is_empty()
+                    {
+                        return Err("undispatched rank/manifest".into());
+                    }
+                }
+            }
+            let mut ids = BTreeSet::new();
+            let mut mass = 0u64;
+            for &j in &r.boarded {
+                let o = input.people.get(j).ok_or("unknown rider")?;
+                if !ids.insert(j) || !o.legs.iter().any(|l| l.rides.contains(&i)) {
+                    return Err("duplicate or wrong rider".into());
+                }
+                mass = mass.checked_add(o.q).ok_or("seat overflow")?;
+                if r.status == RunStatus::Active && live_people[j].replace(i).is_some() {
+                    return Err("double boarding".into());
+                }
+            }
+            if mass > p.seats_q {
+                return Err("seat capacity".into());
+            }
+            ids.clear();
+            let mut mass = 0u64;
+            for &j in &r.loaded {
+                let o = input.cargo.get(j).ok_or("unknown cargo")?;
+                if !ids.insert(j) || o.run != i {
+                    return Err("duplicate or wrong cargo".into());
+                }
+                mass = mass.checked_add(o.grams).ok_or("cargo overflow")?;
+                if r.status == RunStatus::Active && live_cargo[j].replace(i).is_some() {
+                    return Err("double cargo load".into());
+                }
+            }
+            if mass > p.cargo_g {
+                return Err("cargo capacity".into());
+            }
+        }
+        for (i, v) in self.vehicles.iter().enumerate() {
+            if v.active != active[i]
+                || v.at.is_some() == v.active.is_some()
+                || v.at.is_some_and(|x| x >= input.stops.len())
+            {
+                return Err("vehicle exclusive location".into());
+            }
+        }
+        for (i, p) in self.people.iter().enumerate() {
+            let o = &input.people[i];
+            if p.completed.len() != p.leg
+                || p.leg > o.legs.len()
+                || p.completed.windows(2).any(|x| x[0] >= x[1])
+                || p.completed.iter().any(|&t| t > self.tick)
+            {
+                return Err("leg completion ledger".into());
+            }
+            for (l, &t) in o.legs.iter().zip(&p.completed) {
+                let r = &self.runs[*l.rides.last().unwrap()];
+                if !r
+                    .actual_arrival
+                    .is_some_and(|a| a.checked_add(l.access_out) == Some(t))
+                {
+                    return Err("leg credited without actual final ride".into());
+                }
+            }
+            match p.phase {
+                Phase::Done => {
+                    if p.leg != o.legs.len() || live_people[i].is_some() {
+                        return Err("done person state".into());
+                    }
+                }
+                Phase::On { run } => {
+                    if live_people[i] != Some(run)
+                        || o.legs.get(p.leg).and_then(|l| l.rides.get(p.ride)).copied() != Some(run)
+                    {
+                        return Err("inflight person state".into());
+                    }
+                }
+                Phase::Waiting { .. } => {
+                    if live_people[i].is_some()
+                        || o.legs
+                            .get(p.leg)
+                            .and_then(|l| l.rides.get(p.ride))
+                            .is_none()
+                    {
+                        return Err("waiting person state".into());
+                    }
+                }
+                Phase::Egress { due } => {
+                    if live_people[i].is_some()
+                        || due < self.tick
+                        || o.legs.get(p.leg).is_none_or(|l| l.rides.len() != p.ride)
+                    {
+                        return Err("egress person state".into());
+                    }
+                }
+            }
+        }
+        for (i, c) in self.cargo.iter().enumerate() {
+            match *c {
+                CargoState::On { run } => {
+                    if live_cargo[i] != Some(run) || input.cargo[i].run != run {
+                        return Err("inflight cargo".into());
+                    }
+                }
+                CargoState::Waiting => {
+                    if live_cargo[i].is_some() {
+                        return Err("waiting cargo loaded".into());
+                    }
+                }
+                CargoState::Delivered { tick } => {
+                    if live_cargo[i].is_some()
+                        || self.runs[input.cargo[i].run].actual_arrival != Some(tick)
+                        || !self.runs[input.cargo[i].run].loaded.contains(&i)
+                    {
+                        return Err("cargo credited without actual arrival".into());
+                    }
+                }
+            }
+        }
+        if self.events.windows(2).any(|e| e[0].tick > e[1].tick)
+            || self
+                .events
+                .iter()
+                .any(|e| e.tick > self.tick || e.run >= self.runs.len())
+        {
+            return Err("event order".into());
+        }
+        Ok(())
+    }
+}
+use std::{
+    fs::{self, File, OpenOptions},
+    io::{Read, Write},
+    path::Path,
+    time::Instant,
+};
+#[derive(Serialize, Deserialize)]
+struct Envelope {
+    schema: String,
+    input_sha: String,
+    payload_sha: String,
+    payload: String,
+}
+fn hash_bytes(b: &[u8]) -> String {
+    format!("{:x}", Sha256::digest(b))
+}
+fn save(s: &State, input: &Input, path: &Path) -> Result<u64> {
+    s.validate(input)?;
+    let b = serde_json::to_vec(s).map_err(|e| e.to_string())?;
+    let envelope = Envelope {
+        schema: ID.into(),
+        input_sha: sha(input)?,
+        payload_sha: hash_bytes(&b),
+        payload: String::from_utf8(b).map_err(|e| e.to_string())?,
+    };
+    let raw = serde_json::to_vec(&envelope).map_err(|e| e.to_string())?;
+    if raw.len() > 64 * 1024 * 1024 {
+        return Err("checkpoint size limit".into());
+    }
+    let tmp = path.with_extension(format!("tmp.{}", std::process::id()));
+    let mut f = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&tmp)
+        .map_err(|e| e.to_string())?;
+    f.write_all(&raw)
+        .and_then(|_| f.sync_all())
+        .map_err(|e| e.to_string())?;
+    fs::rename(&tmp, path).map_err(|e| e.to_string())?;
+    File::open(
+        path.parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or(Path::new(".")),
+    )
+    .and_then(|f| f.sync_all())
+    .map_err(|e| e.to_string())?;
+    Ok(raw.len() as u64)
+}
+fn load(input: &Input, path: &Path) -> Result<State> {
+    input.check()?;
+    let mut raw = Vec::new();
+    File::open(path)
+        .map_err(|e| e.to_string())?
+        .take(64 * 1024 * 1024 + 1)
+        .read_to_end(&mut raw)
+        .map_err(|e| e.to_string())?;
+    if raw.len() > 64 * 1024 * 1024 {
+        return Err("checkpoint size limit".into());
+    }
+    let e: Envelope = serde_json::from_slice(&raw).map_err(|e| e.to_string())?;
+    if e.schema != ID
+        || e.input_sha != sha(input)?
+        || e.payload_sha != hash_bytes(e.payload.as_bytes())
+    {
+        return Err("checkpoint identity/digest".into());
+    }
+    let s: State = serde_json::from_str(&e.payload).map_err(|e| e.to_string())?;
+    s.validate(input)?;
+    Ok(s)
+}
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ModeLedger {
+    pub owner_q: u64,
+    pub waiting_q: u64,
+    pub onboard_q: u64,
+    pub egress_q: u64,
+    pub done_q: u64,
+    pub requested_leg_q: u64,
+    pub completed_leg_q: u64,
+    pub completed_chain_q: u64,
+}
+fn add(x: &mut u64, v: u64) -> Result<()> {
+    *x = x.checked_add(v).ok_or("ledger overflow")?;
+    Ok(())
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Physical {
+    pub tick: u64,
+    pub input_sha: String,
+    pub state_sha: String,
+    pub runs: Vec<RunState>,
+    pub people: Vec<PersonState>,
+    pub cargo: Vec<CargoState>,
+    pub vehicles: Vec<Vehicle>,
+    pub events: Vec<Event>,
+    pub road_totals: Vec<[u64; 2]>,
+    pub queues: Vec<Vec<Span>>,
+    pub pending: Vec<Vec<Span>>,
+    pub bus: ModeLedger,
+    pub car: ModeLedger,
+    pub requested_cargo_g: u64,
+    pub delivered_cargo_g: u64,
+    pub loaded_cargo_g: u64,
+    pub waiting_cargo_g: u64,
+    pub completed_runs: u64,
+    pub active_runs: u64,
+    pub cancelled_runs: u64,
+    pub disabled_runs: u64,
+}
+fn physical(input: &Input, s: &State) -> Result<Physical> {
+    s.validate(input)?;
+    let (mut bus, mut car) = (ModeLedger::default(), ModeLedger::default());
+    for (i, p) in input.people.iter().enumerate() {
+        let x = &s.people[i];
+        let l = if p.class == Class::Bus {
+            &mut bus
+        } else {
+            &mut car
+        };
+        add(&mut l.owner_q, p.q)?;
+        add(
+            match x.phase {
+                Phase::Waiting { .. } => &mut l.waiting_q,
+                Phase::On { .. } => &mut l.onboard_q,
+                Phase::Egress { .. } => &mut l.egress_q,
+                Phase::Done => &mut l.done_q,
+            },
+            p.q,
+        )?;
+        add(
+            &mut l.requested_leg_q,
+            p.q.checked_mul(p.legs.len() as u64)
+                .ok_or("leg mass overflow")?,
+        )?;
+        add(
+            &mut l.completed_leg_q,
+            p.q.checked_mul(x.completed.len() as u64)
+                .ok_or("leg mass overflow")?,
+        )?;
+        add(
+            &mut l.completed_chain_q,
+            p.q.checked_mul((x.completed.len() / 2) as u64)
+                .ok_or("chain mass overflow")?,
+        )?;
+    }
+    for l in [&bus, &car] {
+        if sum([l.waiting_q, l.onboard_q, l.egress_q, l.done_q])? != l.owner_q
+            || l.completed_leg_q > l.requested_leg_q
+        {
+            return Err("person stock balance".into());
+        }
+    }
+    let mut g = [0u64; 3];
+    for (i, c) in input.cargo.iter().enumerate() {
+        add(
+            &mut g[match s.cargo[i] {
+                CargoState::Waiting => 0,
+                CargoState::On { .. } => 1,
+                CargoState::Delivered { .. } => 2,
+            }],
+            c.grams,
+        )?;
+    }
+    let requested = sum(input.cargo.iter().map(|c| c.grams))?;
+    if sum(g)? != requested {
+        return Err("cargo stock balance".into());
+    }
+    let count = |status: RunStatus| s.runs.iter().filter(|r| r.status == status).count() as u64;
+    Ok(Physical {
+        tick: s.tick,
+        input_sha: s.input_sha.clone(),
+        state_sha: sha(s)?,
+        runs: s.runs.clone(),
+        people: s.people.clone(),
+        cargo: s.cargo.clone(),
+        vehicles: s.vehicles.clone(),
+        events: s.events.clone(),
+        road_totals: s.ds.iter().map(|d| [d.now.a, d.now.b]).collect(),
+        queues: s
+            .queues
+            .iter()
+            .map(|q| q.iter().copied().collect())
+            .collect(),
+        pending: s
+            .pending
+            .iter()
+            .map(|q| q.iter().copied().collect())
+            .collect(),
+        bus,
+        car,
+        requested_cargo_g: requested,
+        delivered_cargo_g: g[2],
+        loaded_cargo_g: g[1],
+        waiting_cargo_g: g[0],
+        completed_runs: count(RunStatus::Done),
+        active_runs: count(RunStatus::Active),
+        cancelled_runs: count(RunStatus::Cancelled),
+        disabled_runs: count(RunStatus::Disabled),
+    })
+}
+#[derive(Debug, Serialize)]
+pub struct Run {
+    pub input: Input,
+    pub physical: Physical,
+    pub work: Work,
+    pub wall_s: f64,
+    pub checkpoint: Option<(u64, u64)>,
+}
+pub fn execute(
+    input: &Input,
+    mode: CalendarMode,
+    checkpoint: Option<(&Path, u64)>,
+    resume: Option<&Path>,
+) -> Result<Run> {
+    let begin = Instant::now();
+    let mut state = if let Some(p) = resume {
+        load(input, p)?
+    } else {
+        State::new(input)?
+    };
+    if checkpoint.is_some_and(|(_, t)| t <= state.tick || t >= input.horizon || t % input.step != 0)
+    {
+        return Err("checkpoint time outside execution".into());
+    }
+    let calendar = order(input);
+    let mut s = Scratch::new(input.edges.len());
+    let mut work = Work::default();
+    let mut cp = None;
+    while state.tick < input.horizon {
+        state.step(input, &calendar, mode, &mut s, &mut work)?;
+        if state.tick % (300 * HZ) == 0 {
+            state.validate(input)?;
+        }
+        if let Some((path, t)) = checkpoint {
+            if state.tick == t {
+                let bytes = save(&state, input, path)?;
+                cp = Some((t, bytes));
+            }
+        }
+    }
+    state.settle(input)?;
+    let p = physical(input, &state)?;
+    Ok(Run {
+        input: input.clone(),
+        physical: p,
+        work,
+        wall_s: begin.elapsed().as_secs_f64(),
+        checkpoint: cp,
+    })
+}
+pub fn small(name: &str, step: u64) -> Result<Input> {
+    let red = matches!(
+        name,
+        "robust_red" | "tight_red" | "scarce_red" | "outonly_red"
+    );
+    if !matches!(
+        name,
+        "robust_clear" | "robust_red" | "tight_clear" | "tight_red" | "scarce_red" | "outonly_red"
+    ) {
+        return Err("unregistered small arm".into());
+    }
+    let tight = matches!(name, "tight_clear" | "tight_red");
+    let outonly = name == "outonly_red";
+    let seats = if name == "scarce_red" { 2 } else { 6 } * Q;
+    let stops = ["O", "X", "H", "D", "Z"].map(str::to_owned).to_vec();
+    let edges = [
+        (0, 1),
+        (4, 1),
+        (1, 2),
+        (2, 3),
+        (3, 2),
+        (2, 1),
+        (1, 0),
+        (1, 4),
+    ]
+    .into_iter()
+    .enumerate()
+    .map(|(i, (from, to))| Edge {
+        id: format!("edge-{i}"),
+        from,
+        to,
+        length_m: 20,
+        original_length_bits: None,
+    })
+    .collect::<Vec<_>>();
+    let vehicle_ids = ["bus-A", "bus-B", "car", "truck"]
+        .map(str::to_owned)
+        .to_vec();
+    let mut trips = Vec::new();
+    let mut cargo = Vec::new();
+    let mut incidents = Vec::new();
+    for epoch in 0..2 {
+        let b = epoch * 260;
+        let offset = trips.len();
+        let mut push = |id: &str,
+                        v: usize,
+                        class: Class,
+                        path: Vec<usize>,
+                        depart: u64,
+                        seats_q: u64,
+                        cargo_g: u64,
+                        enabled: bool| {
+            let from = edges[path[0]].from;
+            let to = edges[*path.last().unwrap()].to;
+            trips.push(Trip {
+                id: format!("e{epoch}-{id}"),
+                vehicle: v,
+                class,
+                path,
+                from,
+                to,
+                depart: (b + depart) * HZ,
+                seats_q,
+                cargo_g,
+                enabled,
+            });
+        };
+        push("bus-out-A", 0, Class::Bus, vec![0, 2], 10, seats, 0, true);
+        push(
+            "bus-out-B",
+            1,
+            Class::Bus,
+            vec![3],
+            if tight { 30 } else { 100 },
+            seats,
+            0,
+            true,
+        );
+        push(
+            "bus-home-B",
+            1,
+            Class::Bus,
+            vec![4],
+            150,
+            seats,
+            0,
+            !outonly,
+        );
+        push(
+            "bus-home-A",
+            0,
+            Class::Bus,
+            vec![5, 6],
+            190,
+            seats,
+            0,
+            !outonly,
+        );
+        push("car-out", 2, Class::Car, vec![1, 2, 3], 10, Q, 0, true);
+        push("car-home", 2, Class::Car, vec![4, 5, 7], 150, Q, 0, true);
+        push(
+            "truck-out",
+            3,
+            Class::Truck,
+            vec![0, 2, 3],
+            10,
+            0,
+            100_000,
+            true,
+        );
+        push(
+            "truck-home",
+            3,
+            Class::Truck,
+            vec![4, 5, 6],
+            150,
+            0,
+            0,
+            true,
+        );
+        cargo.push(Cargo {
+            id: format!("cargo-{epoch}"),
+            grams: 30_000 + epoch * 10_000,
+            run: offset + 6,
+            ready: b * HZ,
+        });
+        if red {
+            incidents.push(Incident {
+                edge: 2,
+                from: (b + 8) * HZ,
+                until: (b + 55) * HZ,
+            });
+        }
+    }
+    let people = (0..7)
+        .map(|i| {
+            let mut legs = Vec::new();
+            for epoch in 0..2 {
+                let o = 8 * epoch;
+                let b = 260 * epoch as u64;
+                let car = i == 6;
+                legs.push(Leg {
+                    rides: if car { vec![o + 4] } else { vec![o, o + 1] },
+                    release: (b + if i == 5 { 11 } else { 0 }) * HZ,
+                    access_in: 0,
+                    access_out: HZ,
+                    dwell_before: if epoch == 0 { 0 } else { 20 * HZ },
+                });
+                legs.push(Leg {
+                    rides: if car { vec![o + 5] } else { vec![o + 2, o + 3] },
+                    release: (b + 140) * HZ,
+                    access_in: 0,
+                    access_out: HZ,
+                    dwell_before: 20 * HZ,
+                });
+            }
+            Person {
+                id: format!("person-{i}"),
+                class: if i == 6 { Class::Car } else { Class::Bus },
+                q: Q,
+                legs,
+            }
+        })
+        .collect();
+    let x = Input {
+        name: name.into(),
+        absolute_start: 0,
+        horizon: 520 * HZ,
+        step,
+        stops,
+        edges,
+        vehicle_ids,
+        trips,
+        people,
+        cargo,
+        incidents,
+        original_source_sha256: None,
+        original_registry_sha256: None,
+        original_bus_unassessed_trip_q: 0,
+        original_cargo_unassessed_g: 0,
+    };
+    x.check()?;
+    Ok(x)
+}
+#[cfg(test)]
+mod run_tests {
+    use super::*;
+    #[test]
+    fn actual_shared_road_and_missed_transfer() {
+        let a = execute(
+            &small("robust_red", 4).unwrap(),
+            CalendarMode::Indexed,
+            None,
+            None,
+        )
+        .unwrap();
+        let b = execute(
+            &small("tight_red", 4).unwrap(),
+            CalendarMode::Indexed,
+            None,
+            None,
+        )
+        .unwrap();
+        assert!(a.physical.bus.completed_chain_q > 0);
+        assert!(a.physical.delivered_cargo_g > 0);
+        assert!(a.work.mixed_class_steps > 0);
+        assert_eq!(b.physical.bus.completed_chain_q, 0);
+        let c = execute(
+            &small("robust_red", 4).unwrap(),
+            CalendarMode::Scan,
+            None,
+            None,
+        )
+        .unwrap();
+        assert_eq!(a.physical, c.physical);
+    }
+    #[test]
+    fn checkpoint_inflight_exact() {
+        let x = small("robust_red", 4).unwrap();
+        let path =
+            std::env::temp_dir().join(format!("metroflow-k07-test-{}.json", std::process::id()));
+        let a = execute(&x, CalendarMode::Indexed, Some((&path, 12 * HZ)), None).unwrap();
+        let state = load(&x, &path).unwrap();
+        assert!(state.vehicles.iter().any(|x| x.active.is_some()));
+        assert!(state
+            .people
+            .iter()
+            .any(|x| matches!(x.phase, Phase::On { .. })));
+        let b = execute(&x, CalendarMode::Indexed, None, Some(&path)).unwrap();
+        assert_eq!(a.physical, b.physical);
+        let wrong = small("robust_clear", 4).unwrap();
+        assert!(load(&wrong, &path).is_err());
+        std::fs::remove_file(path).unwrap();
+    }
+}
