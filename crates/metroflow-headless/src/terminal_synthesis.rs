@@ -336,3 +336,326 @@ mod cut_tests {
         assert_eq!(suffix_max(&[1, 1, 2], &[(1, 1), (1, 2)]), 2);
     }
 }
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct Observation {
+    cutoff_s: u64,
+    score: Score,
+    by_mode: BTreeMap<String, Score>,
+    return_cut: SeatCut,
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct GrowthCheck {
+    observed_stamp_s: f64,
+    update_s: f64,
+    placed_before: u64,
+    placed_after: u64,
+    pending_before: u64,
+    pending_after: u64,
+    actual_leg_eligible: bool,
+    retrospective_chain_eligible: bool,
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct WindowResult {
+    dataset: String,
+    spec: Value,
+    epoch: usize,
+    at_cutoff: Observation,
+    at_end: Observation,
+    pending_carriers: u64,
+    resident_carriers: u64,
+    physical_drained: bool,
+    growth: Option<GrowthCheck>,
+}
+fn observe(w: &Window, h: u64) -> Result<Observation> {
+    let score = chain_score(&w.persons, h)?;
+    require(w.population == score.population, "population mismatch")?;
+    let old = if h == H { &w.access } else { &w.final_access };
+    require(
+        uint(&old["requested"])? == 2 * w.population as u64
+            && uint(&old["completed"])? == score.completed_legs as u64
+            && near(val(&old["realized"])?, score.leg_score),
+        "archived leg score mismatch",
+    )?;
+    if h == END {
+        require(
+            w.completed_chains == score.complete_chains,
+            "chain count mismatch",
+        )?;
+    }
+    let mut groups = BTreeMap::new();
+    for m in ["Car", "Bus", "Noncar"] {
+        let ps: Vec<_> = w.persons.iter().filter(|p| p.mode == m).cloned().collect();
+        if !ps.is_empty() {
+            groups.insert(m.to_owned(), chain_score(&ps, h)?);
+        }
+    }
+    require(
+        groups.values().map(|s| s.population).sum::<usize>() == w.population,
+        "unknown mode",
+    )?;
+    require(
+        groups.values().map(|s| s.completed_legs).sum::<usize>() == score.completed_legs,
+        "mode leg ledger mismatch",
+    )?;
+    require(
+        groups.values().map(|s| s.complete_chains).sum::<usize>() == score.complete_chains,
+        "mode chain ledger mismatch",
+    )?;
+    require(
+        near(
+            groups
+                .values()
+                .map(|s| s.chain_score * s.population as f64)
+                .sum::<f64>()
+                / w.population as f64,
+            score.chain_score,
+        ),
+        "weighted mode chain mismatch",
+    )?;
+    let return_cut = cut(w, h)?;
+    require(
+        groups.get("Bus").map_or(0, |s| s.complete_chains) == return_cut.completed,
+        "bus arrival and chain ledger mismatch",
+    )?;
+    if h == END {
+        require(
+            w.bus_completed_chains == return_cut.completed,
+            "archived bus chain count",
+        )?;
+    }
+    Ok(Observation {
+        cutoff_s: h / TICKS,
+        score,
+        by_mode: groups,
+        return_cut,
+    })
+}
+fn analyze_window(
+    dataset: &str,
+    spec: &Value,
+    index: usize,
+    raw: &Value,
+    epoch: Option<&Value>,
+) -> Result<WindowResult> {
+    let w: Window = serde_json::from_value(raw.clone()).map_err(|e| e.to_string())?;
+    require(w.persons.len() == w.population, "person cardinality")?;
+    let ds: BTreeMap<_, _> = w.dispatches.iter().map(|d| (d.carrier, d)).collect();
+    require(ds.len() == w.dispatches.len(), "duplicate physical carrier")?;
+    for (i, p) in w.persons.iter().enumerate() {
+        require(p.id == i as u64, "owner identity")?;
+        for (back, l) in [(false, &p.out), (true, &p.home)] {
+            if let Some(c) = l.carrier {
+                let d = ds.get(&c).ok_or("missing physical carrier")?;
+                require(
+                    d.back == back
+                        && d.mode == p.mode
+                        && d.riders.contains(&p.id)
+                        && l.dispatch_tick == Some(d.tick)
+                        && l.done_tick == d.done_tick
+                        && l.request_tick <= d.tick,
+                    "leg carrier mismatch",
+                )?;
+                if back {
+                    require(
+                        p.out
+                            .done_tick
+                            .is_some_and(|x| x.checked_add(DWELL).is_some_and(|t| t <= d.tick)),
+                        "parent dwell constraint",
+                    )?;
+                }
+            } else {
+                require(
+                    l.dispatch_tick.is_none() && l.done_tick.is_none(),
+                    "completion without carrier",
+                )?;
+            }
+            if l.unsupported.is_some() {
+                require(l.carrier.is_none(), "unsupported carrier")?;
+            }
+        }
+        if p.initial_away {
+            require(
+                p.out.carrier.is_none() && p.home.carrier.is_none(),
+                "prior away reset",
+            )?;
+        }
+    }
+    for d in &w.dispatches {
+        require(
+            d.riders.len() <= d.seats
+                && d.riders.iter().collect::<BTreeSet<_>>().len() == d.riders.len(),
+            "invalid manifest",
+        )?;
+        for &id in &d.riders {
+            let p = w
+                .persons
+                .get(id as usize)
+                .ok_or("manifest person missing")?;
+            let l = if d.back { &p.home } else { &p.out };
+            require(
+                p.mode == d.mode && l.carrier == Some(d.carrier),
+                "orphan manifest rider",
+            )?;
+        }
+    }
+    let at_cutoff = observe(&w, H)?;
+    let at_end = observe(&w, END)?;
+    let last = arr(&w.fleet["samples"])?
+        .last()
+        .ok_or("missing final fleet state")?;
+    let pending = uint(&last["pending"])?;
+    let resident = uint(&last["resident"])?;
+    let released = uint(&last["released"])?;
+    let completed = uint(&last["completed"])?;
+    require(
+        released == pending + resident + completed && released == ds.len() as u64,
+        "physical carrier ledger",
+    )?;
+    let drained = pending + resident == 0;
+    require(w.fleet["drained"] == drained, "fleet drain mismatch")?;
+    let growth = if let Some(e) = epoch.filter(|x| !x["after"].is_null()) {
+        let before = &e["before"];
+        let after = &e["after"];
+        let pb = arr(&before["allocations"])?
+            .iter()
+            .map(uint)
+            .collect::<Result<Vec<_>>>()?
+            .iter()
+            .sum::<u64>();
+        let pa = arr(&after["allocations"])?
+            .iter()
+            .map(uint)
+            .collect::<Result<Vec<_>>>()?
+            .iter()
+            .sum::<u64>();
+        let qb = uint(&before["pending_increment"])?;
+        let qa = uint(&after["pending_increment"])?;
+        let stamp = val(&e["observed"]["stamp_s"])?;
+        let update = val(&after["epoch_s"])?;
+        require(
+            stamp < update && drained && pb == w.population as u64 && pb + qb + 12 == pa + qa,
+            "growth ledger or lag mismatch",
+        )?;
+        let a = at_cutoff.score.leg_effective_s;
+        let j = at_cutoff.score.chain_effective_s;
+        let actual = a.is_some_and(|x| x <= 120.);
+        let hypothetical = j.is_some_and(|x| x <= 120.);
+        require(!hypothetical || actual, "chain threshold implication")?;
+        require(
+            near(
+                val(&e["observed"]["costs"][0][1])?,
+                a.ok_or("no finite archived cost")?,
+            ),
+            "growth not bound to leg prefix",
+        )?;
+        Some(GrowthCheck {
+            observed_stamp_s: stamp,
+            update_s: update,
+            placed_before: pb,
+            placed_after: pa,
+            pending_before: qb,
+            pending_after: qa,
+            actual_leg_eligible: actual,
+            retrospective_chain_eligible: hypothetical,
+        })
+    } else {
+        None
+    };
+    Ok(WindowResult {
+        dataset: dataset.into(),
+        spec: spec.clone(),
+        epoch: index,
+        at_cutoff,
+        at_end,
+        pending_carriers: pending,
+        resident_carriers: resident,
+        physical_drained: drained,
+        growth,
+    })
+}
+
+#[path = "terminal_synthesis_pins.rs"]
+mod pins;
+fn load(root: &Path) -> Result<(BTreeMap<String, Value>, Vec<Value>)> {
+    let mut data = BTreeMap::new();
+    let mut sources = vec![];
+    for &(p, expected) in pins::PINS {
+        let raw = std::fs::read(root.join(p)).map_err(|e| format!("{p}: {e}"))?;
+        require(
+            hash(&raw) == expected,
+            &format!("source identity mismatch: {p}"),
+        )?;
+        sources.push(json!({"path":p,"sha256":expected,"bytes":raw.len()}));
+        if p.ends_with(".json") {
+            data.insert(
+                p.into(),
+                serde_json::from_slice(&raw).map_err(|e| format!("{p}: {e}"))?,
+            );
+        }
+    }
+    Ok((data, sources))
+}
+fn input<'a>(d: &'a BTreeMap<String, Value>, folder: &str, file: &str) -> Result<&'a Value> {
+    d.get(&format!("artifacts/{folder}/{file}"))
+        .ok_or_else(|| format!("missing input {folder}/{file}"))
+}
+const GCM: &str = "akm2_gap_clock_20261129";
+const G04: &str = "akm2_g04_pair_dynamics_20261129";
+const G05: &str = "akm2_g05_certified_transport_20261129";
+const G06: &str = "akm2_g06_service_certificate_20261129";
+const G07: &str = "akm2_g07_finite_information_luti_20261129";
+const G08: &str = "akm2_g08_marked_clock_selection_20261129";
+const G09: &str = "akm2_g09_p1_activity_integration_20261129";
+const G10: &str = "akm2_g10_heldout_scale_20261129";
+const G11: &str = "akm2_g11_terminal_synthesis_20261129";
+fn windows(d: &BTreeMap<String, Value>) -> Result<Vec<WindowResult>> {
+    let mut out = vec![];
+    for (folder, file, label, n) in [
+        (G09, "C07_lab.json", "G09", 12),
+        (G10, "C07_heldout.json", "G10_HELDOUT", 14),
+    ] {
+        let raw = input(d, folder, file)?;
+        require(arr(&raw["cases"])?.len() == n, "case matrix shape")?;
+        for c in arr(&raw["cases"])? {
+            require(
+                c["status"] == "EXECUTED_FOR_RESEARCH",
+                "unreached held-out case",
+            )?;
+            let spec = if label == "G09" {
+                &c["config"]
+            } else {
+                &c["spec"]
+            };
+            let epochs = arr(&c["case"]["epochs"])?;
+            require(epochs.len() == 3, "epoch cardinality")?;
+            for (i, e) in epochs.iter().enumerate() {
+                let raw = if label == "G09" {
+                    &e["window"]
+                } else {
+                    &e["window"]["data"]
+                };
+                let w = analyze_window(label, spec, i, raw, Some(e))?;
+                require(w.physical_drained, "unexpected held-out undrained")?;
+                out.push(w);
+            }
+        }
+    }
+    for n in [48, 192, 768, 3072] {
+        let raw = input(d, G10, &format!("C07_stress_{n}.json"))?;
+        require(
+            raw["population"] == n && raw["status"] == "EXECUTED_FOR_RESEARCH",
+            "stress shape",
+        )?;
+        let w = analyze_window(
+            "G10_STRESS",
+            &raw["window"]["spec"],
+            0,
+            &raw["window"]["data"],
+            None,
+        )?;
+        out.push(w);
+    }
+    require(out.len() == 82, "window count")?;
+    Ok(out)
+}
