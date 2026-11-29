@@ -333,3 +333,60 @@ mod state_tests {
         assert_eq!(next_ready(0, 100, 0, 0).unwrap(), 101);
     }
 }
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub enum CalendarMode {
+    Scan,
+    Indexed,
+}
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct Work {
+    pub departure_checks: u64,
+    pub transfer_operations: u64,
+    pub mixed_class_steps: u64,
+    pub peak_queue_slots: usize,
+    pub steps: u64,
+}
+fn order(input: &Input) -> Vec<usize> {
+    let mut a = (0..input.trips.len()).collect::<Vec<_>>();
+    a.sort_by_key(|&i| (input.trips[i].depart, i));
+    a
+}
+fn departures(
+    input: &Input,
+    order: &[usize],
+    cursor: &mut usize,
+    t: u64,
+    mode: CalendarMode,
+    out: &mut Vec<usize>,
+    work: &mut Work,
+) -> Result<()> {
+    out.clear();
+    match mode {
+        CalendarMode::Scan => {
+            for &i in order {
+                work.departure_checks += 1;
+                if input.trips[i].depart == t {
+                    out.push(i);
+                }
+            }
+            *cursor += out.len();
+        }
+        CalendarMode::Indexed => {
+            while *cursor < order.len() {
+                work.departure_checks += 1;
+                let i = order[*cursor];
+                let due = input.trips[i].depart;
+                if due > t {
+                    break;
+                }
+                if due < t {
+                    return Err("skipped calendar event".into());
+                }
+                out.push(i);
+                *cursor += 1;
+            }
+        }
+    }
+    Ok(())
+}
