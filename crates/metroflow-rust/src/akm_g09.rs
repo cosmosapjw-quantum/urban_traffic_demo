@@ -905,3 +905,226 @@ mod integration_tests {
         assert!(execute(b"{}", b"{}").is_err());
     }
 }
+
+fn epoch_summary(e: &Epoch) -> Value {
+    let w = &e.window;
+    let mut bus = vec![];
+    for back in [false, true] {
+        let ds: Vec<_> = w
+            .dispatches
+            .iter()
+            .filter(|d| d.mode == Mode::Bus && d.back == back)
+            .collect();
+        bus.push(json!({"back":back,"runs":ds.len(),"seats":ds.iter().map(|d|d.seats).sum::<usize>(),
+            "boarded":ds.iter().map(|d|d.riders.len()).sum::<usize>(),
+            "completed_riders":ds.iter().filter(|d|d.done_tick.is_some()).map(|d|d.riders.len()).sum::<usize>(),
+            "dispatches":ds.iter().map(|d|json!({"carrier":d.carrier,"dispatch_tick":d.tick,"done_tick":d.done_tick,"riders":d.riders})).collect::<Vec<_>>()}));
+    }
+    let choices = w
+        .dispatches
+        .iter()
+        .filter_map(|d| d.route_decision.as_ref())
+        .collect::<Vec<_>>();
+    let n = choices
+        .iter()
+        .map(|d| d.snapshot.costs.len())
+        .sum::<usize>();
+    let delivered = choices
+        .iter()
+        .flat_map(|d| &d.snapshot.costs)
+        .filter(|x| x.is_delivered())
+        .count();
+    let mut routes = [0usize; 4];
+    for d in &w.dispatches {
+        if d.mode == Mode::Car {
+            routes[d.route as usize] += 1;
+        }
+    }
+    json!({"index":e.index,"population":w.population,"requested":2*w.population,"access":w.access,"final_access":w.final_access,
+        "completed_chains":w.completed_chains,"bus_completed_chains":w.bus_completed_chains,"away_count":w.final_away.len(),
+        "leg_status":w.leg_status,"mode_completed":w.mode_completed,"bus":bus,"car_route_counts":routes,
+        "route_decisions":choices.len(),"delivered_keys":delivered,"decision_key_slots":n,
+        "information_fraction":(n>0).then(||delivered as f64/n as f64),
+        "vehicle_count":w.fleet.carriers.len(),"passages":w.fleet.passages.len(),"shared_class_time_s":w.fleet.shared_class_ticks as f64*w.config.step_ticks as f64/TICKS as f64,
+        "checked_ticks":w.fleet.checked_ticks,"clock_updates":w.fleet.clocks.iter().map(|x|x.updates).sum::<u64>(),
+        "peak_rows":w.fleet.peak_rows,"min_u":w.fleet.clocks.iter().map(|x|x.min_u).reduce(f64::min),
+        "max_end_mobility_deviation":w.fleet.clocks.iter().map(|x|(1.-x.p).abs().max((1.-x.u).abs())).fold(0f64,f64::max),
+        "before":e.before,"after":e.after,"observed":e.observed})
+}
+fn matched(a: &Epoch, b: &Epoch) -> Value {
+    let p = &a.window.persons;
+    let q = &b.window.persons;
+    let common = p.len().min(q.len());
+    let mut better = 0;
+    let mut worse = 0;
+    let mut same = 0;
+    let mut a_only = 0;
+    let mut b_only = 0;
+    let (mut gain, mut harm, mut sum_age, mut max_age) = (0f64, 0f64, 0f64, 0f64);
+    let mut both = 0;
+    let mut route_changes = 0;
+    let aa = a
+        .window
+        .dispatches
+        .iter()
+        .map(|d| (d.carrier, d.route))
+        .collect::<BTreeMap<_, _>>();
+    let bb = b
+        .window
+        .dispatches
+        .iter()
+        .map(|d| (d.carrier, d.route))
+        .collect::<BTreeMap<_, _>>();
+    for (&id, &r) in &aa {
+        if id < 10000 && bb.get(&id).is_some_and(|x| *x != r) {
+            route_changes += 1;
+        }
+    }
+    for (x, y) in p.iter().zip(q) {
+        assert_eq!(x.id, y.id);
+        for (u, v) in [(&x.out, &y.out), (&x.home, &y.home)] {
+            assert_eq!(u.request_tick, v.request_tick);
+            let c = u.done_tick.filter(|&t| t < H * TICKS);
+            let d = v.done_tick.filter(|&t| t < H * TICKS);
+            a_only += usize::from(c.is_some() && d.is_none());
+            b_only += usize::from(c.is_none() && d.is_some());
+            let contribution = |l: &Leg| {
+                l.done_tick.filter(|&t| t < H * TICKS).map_or(0., |t| {
+                    (-((t - l.request_tick) as f64 / TICKS as f64) / 120.).exp()
+                })
+            };
+            let delta = contribution(v) - contribution(u);
+            if delta > 0. {
+                better += 1;
+                gain += delta;
+            } else if delta < 0. {
+                worse += 1;
+                harm -= delta;
+            } else {
+                same += 1;
+            }
+            if let (Some(c), Some(d)) = (c, d) {
+                let diff = (d as f64 - c as f64) / TICKS as f64;
+                both += 1;
+                sum_age += diff;
+                max_age = max_age.max(diff.abs());
+            }
+        }
+    }
+    json!({"epoch":a.index,"reference_population":p.len(),"comparison_population":q.len(),"common_residents":common,
+        "same_request_population":p.len()==q.len(),"matched_leg_count":2*common,"reference_only_completed":a_only,"comparison_only_completed":b_only,
+        "score_better_legs":better,"score_worse_legs":worse,"score_same_legs":same,"score_gain_sum":gain,"score_harm_sum":harm,
+        "common_population_score_delta":(gain-harm)/(2*common) as f64,
+        "aggregate_access_delta":b.window.access.realized-a.window.access.realized,
+        "both_completed_legs":both,"both_completed_mean_age_delta_s":(both>0).then(||sum_age/both as f64),"both_completed_max_abs_age_delta_s":max_age,
+        "matched_car_route_changes":route_changes,"reference_away":a.window.final_away.len(),"comparison_away":b.window.final_away.len()})
+}
+pub fn summarize(raw: &[u8]) -> Result<Value> {
+    let d: Value = serde_json::from_slice(raw).map_err(|e| e.to_string())?;
+    if d["schema"] != "metroflow_akm2_g09_v0"
+        || d["model_identity"] != road::IDENTITY
+        || d["scenario_identity"] != SCENARIO
+        || d["status"] != "EXECUTED_FOR_RESEARCH"
+        || d["cases_reached"] != 12
+        || d["original_transport_ticks"] != 0
+        || d["original_service_sha256"] != G06_SHA
+        || d["selection_sha256"] != G08_SHA
+    {
+        return Err("G09 summary requires complete bound matrix".into());
+    }
+    let cases = d["cases"]
+        .as_array()
+        .ok_or("missing cases")?
+        .iter()
+        .map(|x| serde_json::from_value::<Case>(x["case"].clone()).map_err(|e| e.to_string()))
+        .collect::<Result<Vec<_>>>()?;
+    if cases.len() != 12 || cases.iter().any(|x| x.epochs.len() != 3) {
+        return Err("incomplete cases".into());
+    }
+    let lookup = |cfg: Config| -> Result<&Case> {
+        let x: Vec<_> = cases.iter().filter(|x| x.config == cfg).collect();
+        if x.len() != 1 {
+            return Err("missing or duplicate case".into());
+        }
+        Ok(x[0])
+    };
+    let mut pairs = vec![];
+    let mut push = |kind: &str, a: &Case, b: &Case| {
+        for (x, y) in a.epochs.iter().zip(&b.epochs) {
+            pairs.push(json!({"kind":kind,"reference":a.config,"comparison":b.config,"matched":matched(x,y)}));
+        }
+    };
+    for a in &cases {
+        let c = a.config;
+        if c.service == Service::OutOnly {
+            push(
+                "service",
+                a,
+                lookup(Config {
+                    service: Service::Paired,
+                    ..c
+                })?,
+            );
+        }
+        if c.information == InfoArm::Narrow {
+            push(
+                "radius",
+                a,
+                lookup(Config {
+                    information: InfoArm::Wide,
+                    ..c
+                })?,
+            );
+        }
+        if c.step_ticks == 1 {
+            for step_ticks in [4, 8] {
+                push("time", a, lookup(Config { step_ticks, ..c })?);
+            }
+        }
+    }
+    if pairs.len() != 60 {
+        return Err("comparison cardinality".into());
+    }
+    let rows:Vec<_>=cases.iter().map(|x|json!({"config":x.config,"status":x.status,
+        "cumulative_requested":x.cumulative_requested,"cumulative_completed":x.cumulative_completed,
+        "cumulative_unmet":x.cumulative_unmet,"final_away_count":x.final_away.len(),
+        "final_growth":x.final_growth,"epochs":x.epochs.iter().map(epoch_summary).collect::<Vec<_>>()})).collect();
+    let windows: Vec<_> = cases
+        .iter()
+        .flat_map(|x| &x.epochs)
+        .map(|x| &x.window)
+        .collect();
+    let all_drain = windows
+        .iter()
+        .all(|w| w.fleet.drained && w.fleet.credit_drained);
+    let both = windows.iter().all(|w| {
+        w.fleet.shared_class_ticks > 0
+            || w.dispatches
+                .iter()
+                .filter(|d| d.mode == Mode::Bus)
+                .all(|d| d.riders.is_empty())
+    });
+    let positive = cases
+        .iter()
+        .filter(|x| x.config.service == Service::Paired)
+        .all(|x| x.epochs.iter().all(|e| e.window.bus_completed_chains > 0));
+    let updates = cases
+        .iter()
+        .flat_map(|x| &x.epochs)
+        .filter(|e| e.after.is_some())
+        .count();
+    Ok(
+        json!({"schema":"metroflow_akm2_g09_summary_v0","source_sha256":digest(raw),"model_identity":road::IDENTITY,"scenario_identity":SCENARIO,
+        "scope":"actual selected P1 carrier and passenger integration in authored finite network; no original city or release",
+        "cases":rows,"case_count":cases.len(),"window_count":windows.len(),"growth_updates":updates,
+        "comparisons":pairs,"all_carriers_and_credits_drained":all_drain,"both_classes_co_resident_or_empty_bus":both,
+        "paired_positive_bus_chains":positive,"checked_ticks":windows.iter().map(|w|w.fleet.checked_ticks).sum::<u64>(),
+        "clock_updates":windows.iter().flat_map(|w|&w.fleet.clocks).map(|c|c.updates).sum::<u64>(),
+        "physical_carriers":windows.iter().map(|w|w.fleet.carriers.len()).sum::<usize>(),"physical_passages":windows.iter().map(|w|w.fleet.passages.len()).sum::<usize>(),
+        "requested_legs":windows.iter().map(|w|2*w.population).sum::<usize>(),
+        "completed_legs":windows.iter().map(|w|w.final_access.completed).sum::<usize>(),
+        "max_peak_rows":windows.iter().map(|w|w.fleet.peak_rows).max(),
+        "max_end_mobility_deviation":windows.iter().flat_map(|w|&w.fleet.clocks).map(|x|(1.-x.p).abs().max((1.-x.u).abs())).fold(0f64,f64::max),
+        "original_v03":"BLOCKED_UNCHANGED"}),
+    )
+}
