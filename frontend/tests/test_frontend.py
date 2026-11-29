@@ -72,3 +72,18 @@ class FrontendTests(unittest.TestCase):
         self.assertEqual(view["network_comparisons"], receipt.payload["network_comparisons"])
         self.assertEqual(view["network_runs"], 18)
         self.assertFalse(view["release_accepted"])
+
+    def test_k04_scoped_supply_not_general_kinetics(self):
+        root = Path(__file__).resolve().parents[2]
+        receipt = read_receipt(root / "artifacts/akm3_k04_aligned_rank_supply_20261129/C07_summary.json")
+        view = presentation(receipt)
+        self.assertEqual(view["status"], "SCOPED_SUPPLY_SELECTED")
+        self.assertEqual(view["selected"], "akm3-k04-aligned-footprint-rank-v0")
+        self.assertEqual(view["general_kinetic_baseline"], "akm2-p1-conditional-marked-clock-eta8-v0")
+        self.assertTrue(view["spatial_exact"])
+        self.assertTrue(view["fine_drained"])
+        self.assertTrue(view["finite_volume_gate"])
+        self.assertEqual(view["network_runs"], 60)
+        self.assertEqual(view["fv_runs"], 36)
+        self.assertEqual(view["spatial_groups"], receipt.payload["spatial_groups"])
+        self.assertFalse(view["release_accepted"])

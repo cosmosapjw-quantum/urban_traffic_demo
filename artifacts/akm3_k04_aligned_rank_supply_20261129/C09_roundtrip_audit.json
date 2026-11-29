@@ -1,0 +1,488 @@
+{
+  "status": "FLOAT_DECODE_ONLY",
+  "float_differences": 80,
+  "max_abs_difference": 1.1102230246251565e-16,
+  "all_nonfloat_fields_exact": true,
+  "differences": [
+    {
+      "path": "/network_rows/1/clock_min_p",
+      "archived": 0.9893422345047564,
+      "roundtrip": 0.9893422345047563,
+      "abs_delta": 1.1102230246251565e-16
+    },
+    {
+      "path": "/network_rows/4/clock_min_p",
+      "archived": 0.9893422345047564,
+      "roundtrip": 0.9893422345047563,
+      "abs_delta": 1.1102230246251565e-16
+    },
+    {
+      "path": "/network_rows/6/clock_min_p",
+      "archived": 0.9988579174050856,
+      "roundtrip": 0.9988579174050857,
+      "abs_delta": 1.1102230246251565e-16
+    },
+    {
+      "path": "/network_rows/8/clock_min_p",
+      "archived": 0.9988183625448284,
+      "roundtrip": 0.9988183625448283,
+      "abs_delta": 1.1102230246251565e-16
+    },
+    {
+      "path": "/network_rows/11/clock_min_p",
+      "archived": 0.9989249343081112,
+      "roundtrip": 0.9989249343081111,
+      "abs_delta": 1.1102230246251565e-16
+    },
+    {
+      "path": "/network_rows/22/max_projection_mps",
+      "archived": 0.012612185067690317,
+      "roundtrip": 0.012612185067690315,
+      "abs_delta": 1.734723475976807e-18
+    },
+    {
+      "path": "/network_rows/23/max_projection_mps",
+      "archived": 0.014666895104205768,
+      "roundtrip": 0.014666895104205767,
+      "abs_delta": 1.734723475976807e-18
+    },
+    {
+      "path": "/network_rows/34/max_projection_mps",
+      "archived": 0.012612185067690317,
+      "roundtrip": 0.012612185067690315,
+      "abs_delta": 1.734723475976807e-18
+    },
+    {
+      "path": "/network_rows/35/max_projection_mps",
+      "archived": 0.014666895104205768,
+      "roundtrip": 0.014666895104205767,
+      "abs_delta": 1.734723475976807e-18
+    },
+    {
+      "path": "/ring_aggregates/0/errors/0",
+      "archived": 3.227014724102889e-06,
+      "roundtrip": 3.227014724103477e-06,
+      "abs_delta": 5.882643818681116e-19
+    },
+    {
+      "path": "/ring_aggregates/0/errors/1",
+      "archived": 5.9776528712317594e-06,
+      "roundtrip": 5.97765287123164e-06,
+      "abs_delta": 1.1943164556285635e-19
+    },
+    {
+      "path": "/ring_aggregates/0/errors/2",
+      "archived": 3.8860054456691813e-07,
+      "roundtrip": 3.8860054456586675e-07,
+      "abs_delta": 1.0513796457794003e-18
+    },
+    {
+      "path": "/ring_aggregates/0/errors/3",
+      "archived": 2.8408367257088765e-06,
+      "roundtrip": 2.840836725708877e-06,
+      "abs_delta": 4.235164736271502e-22
+    },
+    {
+      "path": "/ring_aggregates/1/errors/1",
+      "archived": 0.001139577747007975,
+      "roundtrip": 0.0011395777470079732,
+      "abs_delta": 1.734723475976807e-18
+    },
+    {
+      "path": "/ring_aggregates/1/errors/2",
+      "archived": 0.0014214324241133827,
+      "roundtrip": 0.001421432424113382,
+      "abs_delta": 6.505213034913027e-19
+    },
+    {
+      "path": "/ring_aggregates/1/errors/3",
+      "archived": 0.025064087899369397,
+      "roundtrip": 0.025064087899369394,
+      "abs_delta": 3.469446951953614e-18
+    },
+    {
+      "path": "/ring_aggregates/2/errors/0",
+      "archived": 0.0037383612794298134,
+      "roundtrip": 0.003738361279429813,
+      "abs_delta": 4.336808689942018e-19
+    },
+    {
+      "path": "/ring_aggregates/2/errors/1",
+      "archived": 0.00034138268429700273,
+      "roundtrip": 0.00034138268429700165,
+      "abs_delta": 1.0842021724855044e-18
+    },
+    {
+      "path": "/ring_aggregates/2/errors/2",
+      "archived": 0.0005785544714825673,
+      "roundtrip": 0.0005785544714825659,
+      "abs_delta": 1.4094628242311558e-18
+    },
+    {
+      "path": "/ring_aggregates/2/errors/3",
+      "archived": 0.005769153052891048,
+      "roundtrip": 0.005769153052891044,
+      "abs_delta": 4.336808689942018e-18
+    },
+    {
+      "path": "/ring_rows/0/errors/1",
+      "archived": 3.6028209177141335e-06,
+      "roundtrip": 3.6028209177162362e-06,
+      "abs_delta": 2.1027592915588006e-18
+    },
+    {
+      "path": "/ring_rows/0/errors/2",
+      "archived": 5.405062379257897e-08,
+      "roundtrip": 5.40506237920533e-08,
+      "abs_delta": 5.256699705549989e-19
+    },
+    {
+      "path": "/ring_rows/1/errors/1",
+      "archived": 0.00011394236865299058,
+      "roundtrip": 0.00011394236865298848,
+      "abs_delta": 2.100641709190665e-18
+    },
+    {
+      "path": "/ring_rows/1/errors/2",
+      "archived": 0.00018119637095572735,
+      "roundtrip": 0.00018119637095572632,
+      "abs_delta": 1.0299920638612292e-18
+    },
+    {
+      "path": "/ring_rows/3/errors/0",
+      "archived": 1.1947254660747498e-06,
+      "roundtrip": 1.194725466074753e-06,
+      "abs_delta": 3.1763735522036263e-21
+    },
+    {
+      "path": "/ring_rows/3/errors/1",
+      "archived": 3.6604487403184995e-06,
+      "roundtrip": 3.6604487403121917e-06,
+      "abs_delta": 6.307854358202775e-18
+    },
+    {
+      "path": "/ring_rows/3/errors/3",
+      "archived": 2.7317688588018862e-06,
+      "roundtrip": 2.7317688587880085e-06,
+      "abs_delta": 1.3877787807814457e-17
+    },
+    {
+      "path": "/ring_rows/4/errors/1",
+      "archived": 7.124500468322905e-05,
+      "roundtrip": 7.124500468322695e-05,
+      "abs_delta": 2.100641709190665e-18
+    },
+    {
+      "path": "/ring_rows/4/errors/3",
+      "archived": 0.01636234881988788,
+      "roundtrip": 0.016362348819887892,
+      "abs_delta": 1.3877787807814457e-17
+    },
+    {
+      "path": "/ring_rows/6/errors/0",
+      "archived": 4.2634260845829144e-07,
+      "roundtrip": 4.2634260845827434e-07,
+      "abs_delta": 1.7099477622696188e-20
+    },
+    {
+      "path": "/ring_rows/6/errors/1",
+      "archived": 3.534944492047185e-06,
+      "roundtrip": 3.5349444920408772e-06,
+      "abs_delta": 6.307854358202775e-18
+    },
+    {
+      "path": "/ring_rows/6/errors/3",
+      "archived": 8.856299907131909e-07,
+      "roundtrip": 8.856299907097215e-07,
+      "abs_delta": 3.469446951953614e-18
+    },
+    {
+      "path": "/ring_rows/6/final_flux",
+      "archived": 0.1363608876250096,
+      "roundtrip": 0.13636088762500959,
+      "abs_delta": 2.7755575615628914e-17
+    },
+    {
+      "path": "/ring_rows/7/errors/1",
+      "archived": 1.5790665598412618e-05,
+      "roundtrip": 1.5790665598406313e-05,
+      "abs_delta": 6.305313259361012e-18
+    },
+    {
+      "path": "/ring_rows/7/errors/3",
+      "archived": 0.0020125965623116566,
+      "roundtrip": 0.0020125965623117104,
+      "abs_delta": 5.377642775528102e-17
+    },
+    {
+      "path": "/ring_rows/8/errors/0",
+      "archived": 0.00010015145578903578,
+      "roundtrip": 0.00010015145578903577,
+      "abs_delta": 1.3552527156068805e-20
+    },
+    {
+      "path": "/ring_rows/8/errors/1",
+      "archived": 7.602962698877337e-06,
+      "roundtrip": 7.6029626988731325e-06,
+      "abs_delta": 4.204671550170347e-18
+    },
+    {
+      "path": "/ring_rows/8/errors/3",
+      "archived": 0.0008366686877663895,
+      "roundtrip": 0.0008366686877664276,
+      "abs_delta": 3.8163916471489756e-17
+    },
+    {
+      "path": "/ring_rows/9/errors/0",
+      "archived": 4.256192487895771e-06,
+      "roundtrip": 4.2561924878958334e-06,
+      "abs_delta": 6.268043809681823e-20
+    },
+    {
+      "path": "/ring_rows/9/errors/1",
+      "archived": 8.638637727859854e-06,
+      "roundtrip": 8.638637727857468e-06,
+      "abs_delta": 2.3852447794681098e-18
+    },
+    {
+      "path": "/ring_rows/9/errors/2",
+      "archived": 5.106580278453536e-07,
+      "roundtrip": 5.10658027847982e-07,
+      "abs_delta": 2.628343235330094e-18
+    },
+    {
+      "path": "/ring_rows/9/errors/3",
+      "archived": 2.607778316288112e-06,
+      "roundtrip": 2.607778316274234e-06,
+      "abs_delta": 1.3877787807814457e-17
+    },
+    {
+      "path": "/ring_rows/10/errors/0",
+      "archived": 0.003322943148766709,
+      "roundtrip": 0.0033229431487667087,
+      "abs_delta": 4.336808689942018e-19
+    },
+    {
+      "path": "/ring_rows/10/errors/1",
+      "archived": 0.00037330543532873166,
+      "roundtrip": 0.00037330543532872824,
+      "abs_delta": 3.415236843329339e-18
+    },
+    {
+      "path": "/ring_rows/10/errors/2",
+      "archived": 0.0003854958980100527,
+      "roundtrip": 0.0003854958980100574,
+      "abs_delta": 4.716279450311944e-18
+    },
+    {
+      "path": "/ring_rows/10/errors/3",
+      "archived": 0.03072091296145462,
+      "roundtrip": 0.030720912961454627,
+      "abs_delta": 6.938893903907228e-18
+    },
+    {
+      "path": "/ring_rows/11/errors/0",
+      "archived": 5.980999459260104e-18,
+      "roundtrip": 6.835427953440118e-18,
+      "abs_delta": 8.544284941800144e-19
+    },
+    {
+      "path": "/ring_rows/11/errors/1",
+      "archived": 5.957636180122367e-17,
+      "roundtrip": 5.83848345651992e-17,
+      "abs_delta": 1.1915272360244704e-18
+    },
+    {
+      "path": "/ring_rows/11/errors/2",
+      "archived": 3.154042683594195e-17,
+      "roundtrip": 3.1014753055342915e-17,
+      "abs_delta": 5.256737805990351e-19
+    },
+    {
+      "path": "/ring_rows/11/final_flux",
+      "archived": 0.10663383544576188,
+      "roundtrip": 0.10663383544576187,
+      "abs_delta": 1.3877787807814457e-17
+    },
+    {
+      "path": "/ring_rows/11/final_nu",
+      "archived": 0.114863346778829,
+      "roundtrip": 0.11486334677882899,
+      "abs_delta": 1.3877787807814457e-17
+    },
+    {
+      "path": "/ring_rows/12/errors/0",
+      "archived": 1.1947254660815092e-06,
+      "roundtrip": 1.1947254660815132e-06,
+      "abs_delta": 4.0234064994579266e-21
+    },
+    {
+      "path": "/ring_rows/12/errors/3",
+      "archived": 2.731768858829642e-06,
+      "roundtrip": 2.731768858815764e-06,
+      "abs_delta": 1.3877787807814457e-17
+    },
+    {
+      "path": "/ring_rows/13/errors/2",
+      "archived": 0.00012353869244881446,
+      "roundtrip": 0.000123538692448815,
+      "abs_delta": 5.421010862427522e-19
+    },
+    {
+      "path": "/ring_rows/13/errors/3",
+      "archived": 0.016362348819887892,
+      "roundtrip": 0.016362348819887906,
+      "abs_delta": 1.3877787807814457e-17
+    },
+    {
+      "path": "/ring_rows/14/errors/0",
+      "archived": 8.725470170148434e-18,
+      "roundtrip": 8.783310713319971e-18,
+      "abs_delta": 5.784054317153707e-20
+    },
+    {
+      "path": "/ring_rows/14/errors/1",
+      "archived": 1.13545536609391e-16,
+      "roundtrip": 1.1564823173178715e-16,
+      "abs_delta": 2.1026951223961403e-18
+    },
+    {
+      "path": "/ring_rows/14/errors/2",
+      "archived": 4.257957622852163e-17,
+      "roundtrip": 4.4156597570318724e-17,
+      "abs_delta": 1.5770213417970929e-18
+    },
+    {
+      "path": "/ring_rows/15/errors/0",
+      "archived": 9.333097929006112e-07,
+      "roundtrip": 9.333097929006366e-07,
+      "abs_delta": 2.5305109299222223e-20
+    },
+    {
+      "path": "/ring_rows/15/errors/1",
+      "archived": 3.6357245784150938e-06,
+      "roundtrip": 3.6357245784108883e-06,
+      "abs_delta": 4.205518583117601e-18
+    },
+    {
+      "path": "/ring_rows/15/errors/2",
+      "archived": 1.4454332577127058e-07,
+      "roundtrip": 1.4454332577021922e-07,
+      "abs_delta": 1.0513531759997986e-18
+    },
+    {
+      "path": "/ring_rows/15/errors/3",
+      "archived": 1.517204280019474e-06,
+      "roundtrip": 1.517204280026413e-06,
+      "abs_delta": 6.938893903907228e-18
+    },
+    {
+      "path": "/ring_rows/16/errors/1",
+      "archived": 0.0003516210505433622,
+      "roundtrip": 0.000351621050543358,
+      "abs_delta": 4.174178364069192e-18
+    },
+    {
+      "path": "/ring_rows/16/errors/2",
+      "archived": 0.0006379637439372132,
+      "roundtrip": 0.0006379637439372142,
+      "abs_delta": 9.75781955236954e-19
+    },
+    {
+      "path": "/ring_rows/17/errors/1",
+      "archived": 0.00019681326836822687,
+      "roundtrip": 0.00019681326836822267,
+      "abs_delta": 4.20128341838133e-18
+    },
+    {
+      "path": "/ring_rows/17/errors/2",
+      "archived": 0.0003675955408042417,
+      "roundtrip": 0.0003675955408042427,
+      "abs_delta": 1.0299920638612292e-18
+    },
+    {
+      "path": "/ring_rows/17/errors/3",
+      "archived": 0.009140639694188381,
+      "roundtrip": 0.009140639694188378,
+      "abs_delta": 3.469446951953614e-18
+    },
+    {
+      "path": "/ring_rows/18/errors/0",
+      "archived": 7.5530089133265456e-06,
+      "roundtrip": 7.553008913328282e-06,
+      "abs_delta": 1.7364175418713157e-18
+    },
+    {
+      "path": "/ring_rows/18/errors/1",
+      "archived": 1.0636785294862857e-05,
+      "roundtrip": 1.0636785294866706e-05,
+      "abs_delta": 3.848917712323541e-18
+    },
+    {
+      "path": "/ring_rows/18/errors/2",
+      "archived": 8.412799302710449e-07,
+      "roundtrip": 8.412799302689422e-07,
+      "abs_delta": 2.1026534124403938e-18
+    },
+    {
+      "path": "/ring_rows/18/errors/3",
+      "archived": 4.273537038277514e-06,
+      "roundtrip": 4.273537038284453e-06,
+      "abs_delta": 6.938893903907228e-18
+    },
+    {
+      "path": "/ring_rows/19/errors/0",
+      "archived": 0.028934120939397477,
+      "roundtrip": 0.02893412093939748,
+      "abs_delta": 3.469446951953614e-18
+    },
+    {
+      "path": "/ring_rows/19/errors/1",
+      "archived": 0.0029958671857972805,
+      "roundtrip": 0.00299586718579728,
+      "abs_delta": 4.336808689942018e-19
+    },
+    {
+      "path": "/ring_rows/19/errors/2",
+      "archived": 0.00350279483595412,
+      "roundtrip": 0.0035027948359541167,
+      "abs_delta": 3.469446951953614e-18
+    },
+    {
+      "path": "/ring_rows/19/errors/3",
+      "archived": 0.039064145687685355,
+      "roundtrip": 0.03906414568768534,
+      "abs_delta": 1.3877787807814457e-17
+    },
+    {
+      "path": "/ring_rows/19/final_nu",
+      "archived": 0.09898861287913507,
+      "roundtrip": 0.09898861287913509,
+      "abs_delta": 1.3877787807814457e-17
+    },
+    {
+      "path": "/ring_rows/20/errors/0",
+      "archived": 0.008787843089525614,
+      "roundtrip": 0.008787843089525613,
+      "abs_delta": 1.734723475976807e-18
+    },
+    {
+      "path": "/ring_rows/20/errors/1",
+      "archived": 0.0008273347845226677,
+      "roundtrip": 0.0008273347845226665,
+      "abs_delta": 1.1926223897340549e-18
+    },
+    {
+      "path": "/ring_rows/20/errors/2",
+      "archived": 0.0013680678736434175,
+      "roundtrip": 0.0013680678736434106,
+      "abs_delta": 6.938893903907228e-18
+    },
+    {
+      "path": "/ring_rows/20/errors/3",
+      "archived": 0.00816681946448475,
+      "roundtrip": 0.00816681946448474,
+      "abs_delta": 1.0408340855860843e-17
+    }
+  ]
+}
