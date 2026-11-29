@@ -1,3 +1,13 @@
+# MetroFlow 실행 지침
+
+## 현재 권위: AKM 3.0.0 (2026-11-29 사용자 승인)
+- **docs/akm3/RESEARCH_SSOT_KO.md + docs/akm3/PLAN.json**이 유일한 현재 과학 연구 규약과 DAG다. Rust `metroflow plan validate/next --root .`를 사용한다. 아래 AKM1/2 지시들은 역사적 기록이며 현재 순서가 아니다.
+- 목표: 연결100000명 도시 86400초 실제 run, 7200s/8GiB 기존 제한과 원본 V1 PLAN을 그대로 유지. 원본 제품 V03 BLOCKED, 별도 release 승인.
+- 새 계산/입력 준비/실행/계측/연구계획은 Rust; Python frontend 및 명시적 독립 oracle만. 각 연구 노드에 측정된 vectorization/parallelism/compactness/optimization과 same-error proof를 포함한다. Python legacy는 과학적 참조, 자동 fallback 아님. 원본 AKM1/2 및 V1 evidence 불변.
+- 다음 실제 노드는 AKM3 native DAG에서 읽는다. 이력 재사용, stage별 게시와 compact restore, unique negative preservation. 자동 epoch/release 금지.
+
+---
+
 # MetroFlow V1 실행 지침
 
 2026-11-28 사용자 결정: `docs/akm/RESEARCH_SSOT_KO.md` v1.0.0이 과학연구의 방향·순서·유한 DAG·anti-drift/anti-local-minima 중단 규칙의 정본이다. `docs/v1/PLAN.json`은 V1 제품/수용/릴리스의 규범 실행계획으로 유지한다. 두 권위의 범위를 혼동하지 않는다. `python tools/v1_plan.py render`로 상세 문서·DAG·PR 작업표를 생성하고, `validate`와 `next`로 기준과 다음 노드를 확인한다.
