@@ -212,6 +212,7 @@ impl Input {
             let mut used = BTreeSet::new();
             for l in &p.legs {
                 if l.rides.is_empty()
+                    || l.access_out % self.step != 0
                     || l.rides.iter().any(|&i| {
                         i >= self.trips.len() || !used.insert(i) || self.trips[i].class != p.class
                     })
@@ -803,9 +804,6 @@ impl State {
                 (input.horizon / input.step) as usize,
                 (self.tick / input.step) as usize,
             )?;
-            if sum(q.iter().map(|x| x.len()))? != d.occupied() {
-                return Err("road queue/rank mismatch".into());
-            }
             for (queue, pending) in [(q, false), (p, true)] {
                 let mut prior: Option<Span> = None;
                 for &x in queue {
@@ -827,6 +825,10 @@ impl State {
                     intervals[x.owner].push((x.lo, x.hi));
                     prior = Some(x);
                 }
+            }
+            // Check range before subtraction, including malformed restored state.
+            if sum(q.iter().map(|x| x.hi - x.lo))? != d.occupied() {
+                return Err("road queue/rank mismatch".into());
             }
         }
         let mut live_people = vec![None; self.people.len()];
@@ -860,6 +862,24 @@ impl State {
                     }
                     if cursor != rank {
                         return Err("run rank not conserved".into());
+                    }
+                    let mut next = r.delivered;
+                    for &edge in p.path.iter().rev() {
+                        for span in self.queues[edge].iter().filter(|x| x.owner == i) {
+                            if span.lo != next {
+                                return Err("run FIFO rank order".into());
+                            }
+                            next = span.hi;
+                        }
+                    }
+                    for span in self.pending[p.path[0]].iter().filter(|x| x.owner == i) {
+                        if span.lo != next {
+                            return Err("pending rank order".into());
+                        }
+                        next = span.hi;
+                    }
+                    if next != rank {
+                        return Err("ordered rank partition".into());
                     }
                     if r.status == RunStatus::Done {
                         if !terminal(r.delivered, rank)?
@@ -938,7 +958,39 @@ impl State {
             {
                 return Err("leg completion ledger".into());
             }
-            for (l, &t) in o.legs.iter().zip(&p.completed) {
+            for (j, (l, &t)) in o.legs.iter().zip(&p.completed).enumerate() {
+                let first = &self.runs[l.rides[0]];
+                let ready = if j == 0 {
+                    l.release
+                        .checked_add(l.access_in)
+                        .ok_or("access overflow")?
+                        .saturating_sub(input.absolute_start)
+                } else {
+                    next_ready(
+                        l.release,
+                        p.completed[j - 1]
+                            .checked_add(input.absolute_start)
+                            .ok_or("clock overflow")?,
+                        l.dwell_before,
+                        l.access_in,
+                    )?
+                    .checked_sub(input.absolute_start)
+                    .ok_or("ready underflow")?
+                };
+                if first.actual_depart.is_none_or(|d| d < ready)
+                    || l.rides.iter().any(|&r| {
+                        self.runs[r].status != RunStatus::Done || !self.runs[r].boarded.contains(&i)
+                    })
+                    || l.rides.windows(2).any(|r| {
+                        self.runs[r[0]]
+                            .actual_arrival
+                            .and_then(|a| a.checked_add(CHANGE))
+                            .zip(self.runs[r[1]].actual_depart)
+                            .is_none_or(|(a, d)| d < a)
+                    })
+                {
+                    return Err("completed leg lacks causal ride manifest".into());
+                }
                 let r = &self.runs[*l.rides.last().unwrap()];
                 if !r
                     .actual_arrival
@@ -1895,4 +1947,54 @@ pub fn bench(manifest: &[u8], k06: &[u8]) -> Result<Value> {
     Ok(
         json!({"schema":"metroflow_akm3_k07_bench_v0","status":"EXACT_SAME_PHYSICS","same_physics":true,"scope":"actual original-derived two OD and two cargo subset, full model window incl init and final state, excludes source construction and output JSON","trials":trials}),
     )
+}
+
+#[cfg(test)]
+mod checkpoint_adversarial_tests {
+    use super::*;
+    fn state_at(input: &Input, end: u64) -> State {
+        let mut s = State::new(input).unwrap();
+        let mut scratch = Scratch::new(input.edges.len());
+        let mut w = Work::default();
+        let calendar = order(input);
+        while s.tick < end {
+            s.step(
+                input,
+                &calendar,
+                CalendarMode::Indexed,
+                &mut scratch,
+                &mut w,
+            )
+            .unwrap();
+        }
+        s
+    }
+    #[test]
+    fn malformed_interval_is_typed_error() {
+        let x = small("robust_red", 4).unwrap();
+        let mut s = state_at(&x, 12 * HZ);
+        let span = s.queues.iter_mut().find_map(|q| q.front_mut()).unwrap();
+        span.lo = span.hi + 1;
+        assert!(matches!(
+            std::panic::catch_unwind(|| s.validate(&x)),
+            Ok(Err(_))
+        ));
+    }
+    #[test]
+    fn completed_leg_requires_all_ride_manifests() {
+        let x = small("robust_red", 4).unwrap();
+        let mut s = state_at(&x, x.horizon);
+        s.settle(&x).unwrap();
+        assert!(!s.people[0].completed.is_empty());
+        s.runs[x.people[0].legs[0].rides[0]]
+            .boarded
+            .retain(|&i| i != 0);
+        assert!(s.validate(&x).is_err());
+    }
+    #[test]
+    fn unaligned_egress_rejected_at_input() {
+        let mut x = small("robust_red", 4).unwrap();
+        x.people[0].legs[0].access_out = 1;
+        assert!(x.check().is_err());
+    }
 }

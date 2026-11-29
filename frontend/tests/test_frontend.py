@@ -87,3 +87,16 @@ class FrontendTests(unittest.TestCase):
         self.assertEqual(view["fv_runs"], 36)
         self.assertEqual(view["spatial_groups"], receipt.payload["spatial_groups"])
         self.assertFalse(view["release_accepted"])
+
+    def test_k07_actual_carrier_arrival_receipt_and_residual(self):
+        root = Path(__file__).resolve().parents[2]
+        receipt = read_receipt(root / "artifacts/akm3_k07_dynamic_carriers_20261129/C07_summary.json")
+        view = presentation(receipt)
+        self.assertEqual(view["status"], "DYNAMIC_CARRIER_MANIFEST_SCOPED")
+        self.assertTrue(view["carrier_gate"])
+        self.assertTrue(view["checkpoint_gate"])
+        self.assertEqual(view["network_runs"], 9)
+        self.assertEqual(view["network_rows"], receipt.payload["network_rows"])
+        self.assertEqual(view["network_rows"][3]["bus"]["completed_chain_q"], 0)
+        self.assertGreater(view["network_rows"][8]["original_bus_unassessed_trip_q"], 0)
+        self.assertFalse(view["release_accepted"])

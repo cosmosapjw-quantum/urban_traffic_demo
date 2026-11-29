@@ -1,0 +1,117 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "representation": "individual rank atoms, sparse absolute cumulative history, independent event evolution; exact idle skipping",
+  "arms": 9,
+  "source": {
+    "source_cohorts": 153036,
+    "source_freight": 234,
+    "legal_selected_paths": 12,
+    "original_edges": 109
+  },
+  "cases": [
+    {
+      "name": "robust_clear",
+      "step": 4,
+      "atom_transfers": 737280,
+      "active_steps": 580,
+      "idle_steps": 3580,
+      "events": 148,
+      "mixed_steps": 210,
+      "checkpoint_checked": 0,
+      "state_sha": "1c4b919388ee10c6f5cab1ce6f503e41ae8f3fb63a053419b964cd3dd8f4ccc8"
+    },
+    {
+      "name": "robust_red",
+      "step": 4,
+      "atom_transfers": 737280,
+      "active_steps": 1268,
+      "idle_steps": 2892,
+      "events": 148,
+      "mixed_steps": 898,
+      "checkpoint_checked": 1,
+      "state_sha": "5893505befb46bc9a8f6d3000bd59c64960551741f9b22d081b1664b2e5218ad"
+    },
+    {
+      "name": "tight_clear",
+      "step": 4,
+      "atom_transfers": 737280,
+      "active_steps": 580,
+      "idle_steps": 3580,
+      "events": 148,
+      "mixed_steps": 210,
+      "checkpoint_checked": 0,
+      "state_sha": "c10fff80901abf7c1876deb3f2628e656cdfa65deffe24ffceca2d50e1fefaff"
+    },
+    {
+      "name": "tight_red",
+      "step": 4,
+      "atom_transfers": 737280,
+      "active_steps": 1196,
+      "idle_steps": 2964,
+      "events": 58,
+      "mixed_steps": 898,
+      "checkpoint_checked": 0,
+      "state_sha": "a042c1567e6acacbd582d910504fe1818715e73d604987625edd50e45727d931"
+    },
+    {
+      "name": "scarce_red",
+      "step": 4,
+      "atom_transfers": 737280,
+      "active_steps": 1268,
+      "idle_steps": 2892,
+      "events": 88,
+      "mixed_steps": 898,
+      "checkpoint_checked": 0,
+      "state_sha": "d148303102e8763abe741e6b2967189b90ccea9df9c4e7638f8a7e5c51572770"
+    },
+    {
+      "name": "outonly_red",
+      "step": 4,
+      "atom_transfers": 506880,
+      "active_steps": 1074,
+      "idle_steps": 3086,
+      "events": 67,
+      "mixed_steps": 502,
+      "checkpoint_checked": 0,
+      "state_sha": "2ba529b526fde99140affb600354979c790094687d21da1555e74ea769861aaf"
+    },
+    {
+      "name": "robust_red",
+      "step": 1,
+      "atom_transfers": 737280,
+      "active_steps": 5060,
+      "idle_steps": 11580,
+      "events": 148,
+      "mixed_steps": 3598,
+      "checkpoint_checked": 0,
+      "state_sha": "f38abeb41bdb0e65324e80bd31932977931b3e5dd9f92381ffb0bf4c10d7dc5c"
+    },
+    {
+      "name": "robust_red",
+      "step": 2,
+      "atom_transfers": 737280,
+      "active_steps": 2532,
+      "idle_steps": 5788,
+      "events": 148,
+      "mixed_steps": 1798,
+      "checkpoint_checked": 0,
+      "state_sha": "bc60d53f0e1fa2b2ca41a811dea5b99c88e4f7e0de04f815b3a54b3b0eeb3f47"
+    },
+    {
+      "name": "valley_k06_first2_groups_first2_cargo",
+      "step": 4,
+      "atom_transfers": 3256320,
+      "active_steps": 24432,
+      "idle_steps": 321168,
+      "events": 90,
+      "mixed_steps": 944,
+      "checkpoint_checked": 1,
+      "state_sha": "dc1a7f8cffac59efbd794ba20ebb329678b0243069e01cdfa35120a3b3f05907"
+    }
+  ],
+  "atom_transfers": 8924160,
+  "active_steps": 37990,
+  "idle_steps": 357530,
+  "events": 1043,
+  "checkpoint_checked": 2
+}
