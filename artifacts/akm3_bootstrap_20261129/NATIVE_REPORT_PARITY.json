@@ -1,0 +1,39 @@
+{
+  "absolute_tolerance": 2e-9,
+  "checkpoint": {
+    "historical_receipt_hashes_not_revalidated": [
+      "b4149d316e08d935b152801d6d1893ba6530cbc16c4c102abdd22c34db70c8d4",
+      "51e6964e5f1f98da48235c0fd1347f4a4bb1eb9f2720c0167365c0bf2212e7b9"
+    ],
+    "native_exists": false,
+    "oracle_exists": false,
+    "status": "NOT_AVAILABLE"
+  },
+  "counts": {
+    "exact_other_leaves": 172,
+    "failures": [],
+    "max_absolute_delta": 4.440892098500626e-16,
+    "max_relative_delta": 4.440892098500626e-16,
+    "numeric_leaves": 43,
+    "total_failures": 0
+  },
+  "full_campaign": "NOT_RUN",
+  "historical_python_evolution_s": 78.47771504000411,
+  "historical_rust_evolution_s": 1.1625611759955063,
+  "historical_speedup": 67.50415948890027,
+  "python_runtime_dependency": "none",
+  "relative_tolerance": 2e-10,
+  "schema": "metroflow_native_matched_report_v1",
+  "scope": "archived matched 256-leg prefix; report comparison and checkpoint only when bytes actually available; not new performance or full-day evidence",
+  "sources": [
+    {
+      "path": "artifacts/v1_rust_runtime_20261116/matched-prefix-python_oracle.json",
+      "sha256": "22ad0c5689226c4c2de423869dd96f88d8dfceaa7be00143a22ef6c08c85c37d"
+    },
+    {
+      "path": "artifacts/v1_rust_runtime_20261116/matched-prefix-rust.json",
+      "sha256": "21593db23f04145effb59fb07d2fb0876867d5bf9299d38d53702b0bbe60db86"
+    }
+  ],
+  "status": "REPORT_MATCH_SCOPED"
+}

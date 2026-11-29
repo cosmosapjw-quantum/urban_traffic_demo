@@ -1,3 +1,256 @@
-fn main() {
-    eprintln!("native control bootstrap");
+//! First-party native control entry point. All physical calculation stays in
+//! the existing Rust backends. No Python subprocess or implicit fallback.
+use metroflow_control::{compare, inventory, plan, require, Result};
+use serde_json::{json, Value};
+use std::{
+    collections::BTreeMap,
+    path::{Path, PathBuf},
+    process::{Command, ExitCode},
+};
+const BACKENDS: &[(&str, &str)] = &[
+    ("city", "metroflow-native-city"),
+    ("atlas", "metroflow-atlas-generate"),
+    ("atlas-parity", "metroflow-atlas-parity"),
+    ("prepare-frozen", "metroflow-frozen-prepare"),
+    ("run", "metroflow-native-run"),
+    ("akm", "metroflow-akm-native"),
+    ("d07", "metroflow-akm-d07"),
+    ("d08", "metroflow-akm-d08"),
+    ("support", "metroflow-akm-support"),
+    ("feedback", "metroflow-feedback-audit"),
+    ("next-epoch", "metroflow-next-epoch"),
+    ("restored", "metroflow-restored-generate"),
+    ("campaign", "metroflow-v03-campaign"),
+    ("frozen-road-audit", "metroflow-frozen-road-audit"),
+    ("causal-bottleneck", "metroflow-causal-bottleneck"),
+    ("geometry-bench", "metroflow-geometry-bench"),
+    ("zero-alloc-bench", "metroflow-zero-alloc-bench"),
+    ("marked-diverge", "metroflow-marked-diverge"),
+    ("headless", "metroflow-headless"),
+    ("prepare", "metroflow-prepare"),
+    ("verify", "metroflow-verify"),
+    ("active-city", "metroflow-active-city"),
+    ("active-city-observed", "metroflow-active-city-observed"),
+    ("active-lab", "metroflow-active-lab"),
+    ("active-micro", "metroflow-active-micro"),
+    ("d05", "metroflow-akm-d05-lab"),
+    ("d05-factorial", "metroflow-akm-d05-factorial"),
+    ("d11", "metroflow-akm-d11"),
+    ("d13", "metroflow-akm-d13"),
+    ("discriminators", "metroflow-akm-discriminators"),
+    ("backend-audit", "metroflow-backend-audit"),
+    ("preflight-bench", "metroflow-preflight-bench"),
+    ("gcm", "metroflow-gcm-lab"),
+    ("g04", "metroflow-akm2-g04"),
+    ("g05", "metroflow-akm2-g05"),
+    ("g06", "metroflow-akm2-g06"),
+    ("g07", "metroflow-akm2-g07"),
+    ("g08", "metroflow-akm2-g08"),
+    ("g09", "metroflow-akm2-g09"),
+    ("g10", "metroflow-akm2-g10"),
+    ("g11", "metroflow-akm2-g11"),
+];
+fn print(v: &Value) -> Result<()> {
+    println!(
+        "{}",
+        serde_json::to_string_pretty(v).map_err(|e| e.to_string())?
+    );
+    Ok(())
+}
+fn binary_dir() -> Result<PathBuf> {
+    if let Some(p) = std::env::var_os("METROFLOW_NATIVE_BIN_DIR") {
+        return Ok(p.into());
+    }
+    Ok(std::env::current_exe()
+        .map_err(|e| e.to_string())?
+        .parent()
+        .ok_or("no executable directory")?
+        .to_path_buf())
+}
+fn backend(dir: &Path, alias: &str) -> Result<PathBuf> {
+    let (_, name) = BACKENDS
+        .iter()
+        .find(|(k, _)| *k == alias)
+        .ok_or_else(|| format!("unknown native backend {alias}"))?;
+    Ok(dir.join(name))
+}
+fn launch(dir: &Path, alias: &str, args: &[String]) -> Result<u8> {
+    let exe = backend(dir, alias)?;
+    if !exe.is_file() {
+        eprintln!(
+            "Rust backend {} unavailable; no Python fallback.",
+            exe.display()
+        );
+        return Ok(127);
+    }
+    match Command::new(&exe).args(args).status() {
+        Ok(s) => {
+            if let Some(c) = s.code() {
+                Ok(c.clamp(0, 255) as u8)
+            } else {
+                #[cfg(unix)]
+                {
+                    use std::os::unix::process::ExitStatusExt;
+                    return Ok((128 + s.signal().unwrap_or(0)).clamp(0, 255) as u8);
+                }
+                #[cfg(not(unix))]
+                {
+                    Ok(1)
+                }
+            }
+        }
+        Err(e) => {
+            eprintln!(
+                "Rust backend {} could not execute: {e}; no Python fallback.",
+                exe.display()
+            );
+            Ok(126)
+        }
+    }
+}
+fn root_arg(a: &[String]) -> Result<PathBuf> {
+    match a {
+        [] => Ok(PathBuf::from(".")),
+        [k, v] if k == "--root" => Ok(v.into()),
+        _ => Err("expected [--root REPO]".into()),
+    }
+}
+fn list(dir: &Path) -> Value {
+    json!({"schema":"metroflow_native_capabilities_v1","control_language":"Rust","python_runtime_dependency":"none",
+        "plan_authority":"docs/akm3/PLAN.json","release_authority":"docs/v1/PLAN.json","default_manifest_engine":"exact",
+        "akm3_integrated_city_solver":"NOT_IMPLEMENTED","original_v03":"BLOCKED_UNCHANGED","frontend":"optional Python display only",
+        "backends":BACKENDS.iter().map(|(k,v)|json!({"alias":k,"binary":v,"present":dir.join(v).is_file()})).collect::<Vec<_>>()})
+}
+fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
+    let mut m = BTreeMap::<&str, &str>::new();
+    let keys = [
+        "--manifest",
+        "--until",
+        "--threads",
+        "--checkpoint",
+        "--out",
+        "--engine",
+        "--resume",
+        "--prior-receipt",
+        "--source-sha256",
+    ];
+    for a in args.chunks(2) {
+        require(a.len()==2&&keys.contains(&a[0].as_str()),"invalid manifest argument; use --manifest --until --checkpoint --out [--threads --engine --resume --prior-receipt --source-sha256]")?;
+        require(
+            m.insert(a[0].as_str(), a[1].as_str()).is_none(),
+            "duplicate manifest argument",
+        )?;
+    }
+    let get = |k: &str| m.get(k).copied().ok_or_else(|| format!("missing {k}"));
+    let manifest = get("--manifest")?;
+    let until = get("--until")?;
+    let chk = get("--checkpoint")?;
+    let out = get("--out")?;
+    let end = until.parse::<f64>().map_err(|_| "invalid --until")?;
+    require(end.is_finite() && end >= 0., "invalid physical horizon")?;
+    let threads = m.get("--threads").copied().unwrap_or("1");
+    require(
+        threads.parse::<usize>().is_ok_and(|n| n > 0),
+        "invalid thread count",
+    )?;
+    let engine = m.get("--engine").copied().unwrap_or("exact");
+    require(
+        ["exact", "akm", "hybrid", "interface", "pilot", "cohort"].contains(&engine),
+        "unknown or not implemented engine; AKM3 integrated city is planned",
+    )?;
+    let resume = m.get("--resume").copied();
+    let prior = m.get("--prior-receipt").copied();
+    let source = m.get("--source-sha256").copied();
+    let mut argv = Vec::<String>::new();
+    let alias = if engine == "exact" {
+        require(
+            resume.is_some() == prior.is_some() && source.is_none(),
+            "exact resume requires --resume and --prior-receipt",
+        )?;
+        argv.extend([manifest, until, threads, out, chk].map(str::to_owned));
+        if let (Some(r), Some(p)) = (resume, prior) {
+            argv.extend([p, r].map(str::to_owned));
+        }
+        "run"
+    } else {
+        require(
+            prior.is_none() && resume.is_some() == source.is_some(),
+            "AKM resume requires --resume and --source-sha256",
+        )?;
+        let prefix = if engine == "akm" {
+            String::new()
+        } else {
+            format!("{engine}-")
+        };
+        argv.push(format!(
+            "{prefix}{}",
+            if resume.is_some() { "resume" } else { "fresh" }
+        ));
+        argv.extend(
+            [
+                manifest,
+                resume.unwrap_or("-"),
+                source.unwrap_or("-"),
+                until,
+                threads,
+                chk,
+                out,
+            ]
+            .map(str::to_owned),
+        );
+        "akm"
+    };
+    launch(dir, alias, &argv)
+}
+fn run() -> Result<u8> {
+    let mut a: Vec<_> = std::env::args().skip(1).collect();
+    let mut dir = binary_dir()?;
+    if a.first().is_some_and(|x| x == "--bin-dir") {
+        require(a.len() >= 3, "--bin-dir requires a path and command")?;
+        dir = PathBuf::from(a.remove(1));
+        a.remove(0);
+    }
+    match a.first().map(String::as_str) {
+        None | Some("help" | "--help" | "-h") => {
+            println!("metroflow [--bin-dir DIR] capabilities\nmetroflow plan validate|next|render [--root REPO]\nmetroflow native list|ALIAS [ARGS...]\nmetroflow run --manifest FILE --until SECONDS --checkpoint FILE --out FILE [--threads N --engine exact|akm|hybrid|interface|pilot|cohort]\nmetroflow inventory [--root REPO]\nmetroflow compare-v1-report DIRECTORY");
+            Ok(0)
+        }
+        Some("capabilities") if a.len() == 1 => {
+            print(&list(&dir))?;
+            Ok(0)
+        }
+        Some("plan") if a.len() >= 2 => {
+            let r = plan::command(&root_arg(&a[2..])?, &a[1])?;
+            print(&r)?;
+            Ok(0)
+        }
+        Some("inventory") => {
+            print(&inventory::audit(&root_arg(&a[1..])?)?)?;
+            Ok(0)
+        }
+        Some("compare-v1-report") if a.len() == 2 => {
+            let r = compare::matched_report(Path::new(&a[1]))?;
+            print(&r)?;
+            Ok(if r["status"] == "FAILED" { 2 } else { 0 })
+        }
+        Some("native") if a.len() >= 2 => {
+            if a[1] == "list" && a.len() == 2 {
+                print(&list(&dir))?;
+                Ok(0)
+            } else {
+                launch(&dir, &a[1], &a[2..])
+            }
+        }
+        Some("run") => manifest(&dir, &a[1..]),
+        _ => Err("unknown command; metroflow --help".into()),
+    }
+}
+fn main() -> ExitCode {
+    match run() {
+        Ok(c) => ExitCode::from(c),
+        Err(e) => {
+            eprintln!("{e}");
+            ExitCode::from(2)
+        }
+    }
 }

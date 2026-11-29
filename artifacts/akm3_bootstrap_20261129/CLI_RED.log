@@ -1,0 +1,37 @@
+
+running 3 tests
+missing_child_fails_closed --- FAILED
+native_plan_and_comparison_use_real_sources --- FAILED
+native_passthrough_and_manifest_do_not_invoke_python --- FAILED
+
+failures:
+
+---- missing_child_fails_closed stdout ----
+
+thread 'missing_child_fails_closed' (713131) panicked at crates/metroflow-control/tests/cli.rs:18:5:
+assertion `left == right` failed
+  left: Some(0)
+ right: Some(127)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- native_plan_and_comparison_use_real_sources stdout ----
+
+thread 'native_plan_and_comparison_use_real_sources' (713133) panicked at crates/metroflow-control/tests/cli.rs:8:63:
+called `Result::unwrap()` on an `Err` value: Error("EOF while parsing a value", line: 1, column: 0)
+
+---- native_passthrough_and_manifest_do_not_invoke_python stdout ----
+
+thread 'native_passthrough_and_manifest_do_not_invoke_python' (713132) panicked at crates/metroflow-control/tests/cli.rs:32:5:
+assertion `left == right` failed
+  left: Some(0)
+ right: Some(37)
+
+
+failures:
+    missing_child_fails_closed
+    native_passthrough_and_manifest_do_not_invoke_python
+    native_plan_and_comparison_use_real_sources
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-control --test cli`

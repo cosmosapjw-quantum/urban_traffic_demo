@@ -1,0 +1,107 @@
+use std::{path::PathBuf, process::Command};
+fn root() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../..")
+        .canonicalize()
+        .unwrap()
+}
+fn cli(args: &[&str]) -> std::process::Output {
+    Command::new(env!("CARGO_BIN_EXE_metroflow"))
+        .args(args)
+        .output()
+        .unwrap()
+}
+#[test]
+fn native_plan_and_comparison_use_real_sources() {
+    let root = root();
+    let s = root.to_str().unwrap();
+    let r = cli(&["plan", "next", "--root", s]);
+    assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
+    let x: serde_json::Value = serde_json::from_slice(&r.stdout).unwrap();
+    assert_eq!(x["nodes"], 16);
+    assert_eq!(x["release_accepted"], false);
+    let dir = root.join("artifacts/v1_rust_runtime_20261116");
+    let r = cli(&["compare-v1-report", dir.to_str().unwrap()]);
+    assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
+    let x: serde_json::Value = serde_json::from_slice(&r.stdout).unwrap();
+    assert_eq!(x["status"], "REPORT_MATCH_SCOPED");
+    assert_eq!(x["checkpoint"]["status"], "NOT_AVAILABLE");
+    assert_eq!(x["counts"]["total_failures"], 0);
+}
+#[test]
+fn missing_child_fails_closed() {
+    let p = root().join("docs/akm3");
+    let r = cli(&["--bin-dir", p.to_str().unwrap(), "native", "g11", "."]);
+    assert_eq!(r.status.code(), Some(127));
+    assert!(String::from_utf8_lossy(&r.stderr).contains("no Python fallback"));
+}
+#[cfg(unix)]
+#[test]
+fn native_passthrough_and_manifest_do_not_invoke_python() {
+    use std::{fs, os::unix::fs::PermissionsExt};
+    let p = std::env::temp_dir().join(format!("metroflow-control-cli-test-{}", std::process::id()));
+    fs::create_dir(&p).unwrap();
+    for name in ["metroflow-akm-native", "metroflow-native-run"] {
+        let f = p.join(name);
+        fs::write(&f, "#!/bin/sh\nprintf '%s\\n' \"$@\"\nexit 37\n").unwrap();
+        fs::set_permissions(f, fs::Permissions::from_mode(0o700)).unwrap();
+    }
+    let bin = p.to_str().unwrap();
+    let a = cli(&[
+        "--bin-dir",
+        bin,
+        "run",
+        "--manifest",
+        "m.json",
+        "--until",
+        "86400",
+        "--threads",
+        "4",
+        "--checkpoint",
+        "s.bin",
+        "--out",
+        "r.json",
+        "--engine",
+        "cohort",
+    ]);
+    assert_eq!(a.status.code(), Some(37));
+    assert_eq!(
+        String::from_utf8_lossy(&a.stdout),
+        "cohort-fresh\nm.json\n-\n-\n86400\n4\ns.bin\nr.json\n"
+    );
+    let a = cli(&[
+        "--bin-dir",
+        bin,
+        "run",
+        "--manifest",
+        "m.json",
+        "--until",
+        "10",
+        "--checkpoint",
+        "s.bin",
+        "--out",
+        "r.json",
+    ]);
+    assert_eq!(a.status.code(), Some(37));
+    assert_eq!(
+        String::from_utf8_lossy(&a.stdout),
+        "m.json\n10\n1\nr.json\ns.bin\n"
+    );
+    let a = cli(&[
+        "--bin-dir",
+        bin,
+        "run",
+        "--manifest",
+        "m.json",
+        "--until",
+        "10",
+        "--checkpoint",
+        "s.bin",
+        "--out",
+        "r.json",
+        "--resume",
+        "old.bin",
+    ]);
+    assert_eq!(a.status.code(), Some(2));
+    fs::remove_dir_all(p).unwrap();
+}

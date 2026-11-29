@@ -228,7 +228,7 @@ pub fn views(p: &Plan) -> Result<Vec<(&'static str, String)>> {
     Ok(vec![
         ("DAG.dot", dot),
         ("DAG.mmd", mer),
-        ("NODES_KO.md", md),
+        ("NODES_KO.md", format!("{}\n", md.trim_end())),
     ])
 }
 pub fn command(root: &Path, mode: &str) -> Result<Value> {
