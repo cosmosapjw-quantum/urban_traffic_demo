@@ -233,12 +233,18 @@ At most 20 attempts in current finite epoch. Terminated nodes stay terminal. Sco
         "G08"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
+      "status": "VERIFIED_SCOPED",
       "lane": "integration",
-      "attempts_used": 0,
+      "attempts_used": 1,
       "max_attempts": 2,
       "deliverable": "명시적 선택 identity, 실제 native owner/route/service 및 두 slow epochs, 원본 unsupported ledger 또는 별도 authored scenario",
-      "claim_gate": "no selected candidate => STOPPED; finite physical/replay tests, no source deletion"
+      "claim_gate": "no selected candidate => STOPPED; finite physical/replay tests, no source deletion",
+      "evidence": "artifacts/akm2_g09_p1_activity_integration_20261129/C10_DISPOSITION.json",
+      "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+      "scenario_identity": "akm2-g09-bidirectional-activity-90-v0",
+      "last_attempt_result": "P1_ACTUAL_CARRIER_PARENT_CAUSAL_ROUTE_AND_LAGGED_GROWTH_INTEGRATED_SCOPED",
+      "scope": "12 authored cases,36 drained vehicle/credit windows,24 prior-epoch growth transitions with no development, real car/bus service and persistent away resident ledger; no original city or release",
+      "next_action": "G10 held-out and scale using selected P1 identity; preserve unmet, measure actual scale and accuracy; no original release promotion."
     },
     {
       "id": "G10",
@@ -304,3 +310,6 @@ G07 VERIFIED_SCOPED, attempts1/2. [G07 report](G07_FINITE_INFORMATION_LUTI_20261
 
 ## 13. 2026-11-29 G08: 조건부 marked clock 후보 선택
 G08 VERIFIED_SCOPED, attempts1/2. [G08 report](G08_MARKED_CLOCK_SELECTION_20261129_KO.md). Selected P1 / akm2-p1-conditional-marked-clock-eta8-v0 for G09 research only, not full P1 gap/leader closure. P1 v*u_e, P2 10*u_e on same G05 delayed credit boundaries, P3 original fixed speed; GCM frozen mobility and two-gap shape eta, footprint phi not empirical pair gap. Invariant p,u in[1/3,1]; positive integer clock1e9 units/s, vacuum discrete equivalence and exact mark/storage ledgers. R07 528/3348/3288 exact cases. 168 matched Rust runs,167 drained; P1Eta8 Merge k4 dt.5 0.875veh resident at900s retained; no full mean or W1 for incomplete arms. 72 prior G05 parity checks,604800 ticks,3477600 clock updates. Fine k1 dt.0625 P1Eta8 mean285.550390625s vs P2Eta8 248.21494921875 vs P3 191.4486764323; adjacent marked W1 .4840651042 vs physical effects46.1740924479/96.4360097656s. Active D13 fast birth moments0/4veh*s, same marginals. P1 selected by predeclared physical discriminator, not runtime; G04 leader dynamics, intercell velocity continuity, spatial limit, actual owner/multimodal integration unresolved. Independent738273 completion records,4956 sampled ledgers,24696 clock samples,328 distances+6 refusals,1 coarse active merge4310 exact completion records. Rust69/Python25 tests. V1/AKM1 unchanged, original V03 no new tick. G09 READY by dependencies, explicit selected identity and obligations in C10_DECISION.json; no automatic integration.
+
+## 14. 2026-11-29 G09: 선택된 P1의 실제 service/owner/routing/LUTI 결합
+G09 VERIFIED_SCOPED, attempts1/2. [G09 report](G09_P1_ACTIVITY_INTEGRATION_20261129_KO.md). Selected identity akm2-p1-conditional-marked-clock-eta8-v0 unchanged, authored scenario akm2-g09-bidirectional-activity-90-v0. Existing P1 Clock/G05 Cell, whole-carrier integer-second slots, physical cars/buses with separate passengers, seat/parent constraints, actual completed-car passage Information/Routing and prior-prefix G07 access/Growth. Persistent away IDs block new trips, old unmet retained, no teleport. 12 cases x3 windows all road/credits drained; 24 actual lagged updates, all final90 residents+24 pending no development at fixed120s. Paired408/540 completed across3 windows,22 bus chains each, away2/4/6; OutOnly300/540, zero bus chains, away24/30/30. Fine Wide A .28628/.28656/.28688 vs .26045/.24108/.23100; service effects larger than radius/time discrepancies in this finite matrix, no empirical/continuum claim. 3402 carriers,13608 passages,475200 ticks,5702400 clock updates,60 matched epoch comparisons. Independent3240 person records,4248 assignments,162 slots,12960 clock samples,38880 information keys,10800 matched leg checks,1 coarse road replay384 exact passages. Native339 passed2 ignored/headless72/Python27; G08 full168-case byte replay. Original G06 source and unmet ledger unchanged; no original V03 ticks, no product acceptance. G10 READY, no automatic execution; full leader closure/continuity/spatial limit/real multimodal/cargo/held-out scaling unresolved.

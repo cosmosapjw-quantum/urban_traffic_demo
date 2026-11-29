@@ -21,7 +21,7 @@ digraph AKM2 {
   G02 -> G08;
   G04 -> G08 [style=dashed,label="terminal"];
   G05 -> G08 [style=dashed,label="terminal"];
-  G09 [label="G09 선택 모형의 다차종·서비스 결합 [PLANNED]"];
+  G09 [label="G09 선택 모형의 다차종·서비스 결합 [VERIFIED_SCOPED]"];
   G06 -> G09;
   G07 -> G09;
   G08 -> G09;
