@@ -909,3 +909,101 @@ pub fn synthesize(root: &Path) -> Result<Value> {
         "next":"NO_AUTOMATIC_NODE; new scientific epoch or release requires separate explicit decision"}),
     )
 }
+
+pub fn summarize(raw: &[u8]) -> Result<Value> {
+    let d: Value = serde_json::from_slice(raw).map_err(|e| e.to_string())?;
+    require(
+        d["schema"] == "metroflow_akm2_g11_terminal_v0"
+            && d["status"] == "TERMINAL_RESEARCH_SCOPED_P1_NOT_RELEASE"
+            && d["model_identity"] == ID
+            && d["automatic_next"] == false
+            && d["release_accepted"] == false
+            && d["original_v03"] == "BLOCKED_UNCHANGED",
+        "invalid terminal scope",
+    )?;
+    let rows: Vec<WindowResult> =
+        serde_json::from_value(d["windows"].clone()).map_err(|e| e.to_string())?;
+    require(
+        rows.len() == 82 && arr(&d["matched_service_comparisons"])?.len() == 18,
+        "terminal shape",
+    )?;
+    let mut extrema = vec![];
+    for label in ["G09", "G10_HELDOUT", "G10_STRESS"] {
+        let r: Vec<_> = rows.iter().filter(|r| r.dataset == label).collect();
+        let gaps: Vec<_> = r
+            .iter()
+            .map(|r| r.at_cutoff.score.leg_score - r.at_cutoff.score.chain_score)
+            .collect();
+        let costs: Vec<_> = r
+            .iter()
+            .filter_map(|r| {
+                Some(r.at_cutoff.score.chain_effective_s? - r.at_cutoff.score.leg_effective_s?)
+            })
+            .collect();
+        extrema.push(json!({"dataset":label,"windows":r.len(),"min_score_gap":gaps.iter().copied().reduce(f64::min),
+            "max_score_gap":gaps.iter().copied().reduce(f64::max),"max_effective_cost_gap_s":costs.iter().copied().reduce(f64::max),
+            "all_final_boarding_reaches_conditional_upper":r.iter().all(|r|r.at_end.return_cut.policy_gap==0),
+            "nonzero_timing_loss_windows":r.iter().filter(|r|r.at_end.return_cut.timing_deficit>0).count(),
+            "nonzero_capacity_loss_windows":r.iter().filter(|r|r.at_end.return_cut.capacity_deficit>0).count()}));
+    }
+    let selected: Vec<_> = rows
+        .iter()
+        .filter(|r| match r.dataset.as_str() {
+            "G09" => r.spec["information"] == "Wide" && r.spec["step_ticks"] == 1,
+            "G10_HELDOUT" => {
+                r.spec["segments"] == 1
+                    && r.spec["step_ticks"] == 1
+                    && r.spec["velocity"] == "Exact"
+            }
+            "G10_STRESS" => true,
+            _ => false,
+        })
+        .map(|r| {
+            json!({"dataset":r.dataset,"spec":r.spec,"epoch":r.epoch,
+            "score":r.at_cutoff.score,"final_score":r.at_end.score,"bus_cut":r.at_end.return_cut,
+            "growth":r.growth,"pending":r.pending_carriers,"resident":r.resident_carriers})
+        })
+        .collect();
+    let cmp = arr(&d["matched_service_comparisons"])?;
+    let ranges = |key: &str| -> Result<Value> {
+        let xs: Vec<_> = cmp.iter().map(|r| val(&r[key])).collect::<Result<_>>()?;
+        Ok(
+            json!({"min":xs.iter().copied().reduce(f64::min),"max":xs.iter().copied().reduce(f64::max)}),
+        )
+    };
+    let decomposition = |key: &str| -> Result<Value> {
+        let mut n = 0;
+        let (mut c, mut q) = (0., 0.);
+        for x in cmp {
+            let y = &x[key];
+            if !y.is_null() {
+                n += 1;
+                c += val(&y["completion_component"])?;
+                q += val(&y["quality_component"])?;
+            }
+        }
+        Ok(
+            json!({"comparisons":n,"completion_component_sum":c,"quality_component_sum":q,"total_sum":c+q,"scope":"sum of descriptive paired contrasts; not independent population or causal attribution"}),
+        )
+    };
+    Ok(
+        json!({"schema":"metroflow_akm2_g11_summary_v0","source_sha256":hash(raw),"status":d["status"],"model_identity":ID,"scope":d["scope"],
+        "window_count":rows.len(),"score_observations":164,"source_count":d["source_count"],"groups":d["group_totals"],
+        "original":d["original"],"scientific_findings":d["scientific_findings"],"extrema":extrema,"representatives":selected,
+        "matched":{"comparisons":cmp.len(),"leg_delta_range":ranges("leg_delta")?,"chain_delta_range":ranges("chain_delta")?,
+            "leg_decomposition":decomposition("leg_decomposition")?,"chain_decomposition":decomposition("chain_decomposition")?},
+        "candidate_selected_for_research":"P1","original_v03":"BLOCKED_UNCHANGED","new_transport_ticks":0,"release_accepted":false,"automatic_next":false,"next":d["next"],"remaining":d["remaining"]}),
+    )
+}
+#[cfg(test)]
+mod decomposition_tests {
+    use super::*;
+    #[test]
+    fn symmetric_change_does_not_impute_undefined_quality() {
+        assert!(quality_delta(0., None, 0.5, Some(0.5)).unwrap().is_null());
+        let x = quality_delta(0.5, Some(0.8), 0.75, Some(0.6)).unwrap();
+        assert!(near(val(&x["total"]).unwrap(), 0.05));
+        assert!(near(val(&x["completion_component"]).unwrap(), 0.175));
+        assert!(near(val(&x["quality_component"]).unwrap(), -0.125));
+    }
+}

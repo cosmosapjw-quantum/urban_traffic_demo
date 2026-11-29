@@ -1,0 +1,1671 @@
+{
+  "automatic_next": false,
+  "candidate_selected_for_research": "P1",
+  "extrema": [
+    {
+      "all_final_boarding_reaches_conditional_upper": true,
+      "dataset": "G09",
+      "max_effective_cost_gap_s": 16.68076521982772,
+      "max_score_gap": 0.033814274979824865,
+      "min_score_gap": 0.004296419501403442,
+      "nonzero_capacity_loss_windows": 12,
+      "nonzero_timing_loss_windows": 18,
+      "windows": 36
+    },
+    {
+      "all_final_boarding_reaches_conditional_upper": true,
+      "dataset": "G10_HELDOUT",
+      "max_effective_cost_gap_s": 5.478900420966198,
+      "max_score_gap": 0.020164116957486433,
+      "min_score_gap": 0.0012766412439774166,
+      "nonzero_capacity_loss_windows": 0,
+      "nonzero_timing_loss_windows": 14,
+      "windows": 42
+    },
+    {
+      "all_final_boarding_reaches_conditional_upper": true,
+      "dataset": "G10_STRESS",
+      "max_effective_cost_gap_s": 2.9171731555226756,
+      "max_score_gap": 0.004065312387234565,
+      "min_score_gap": 0.0002882789996637748,
+      "nonzero_capacity_loss_windows": 0,
+      "nonzero_timing_loss_windows": 2,
+      "windows": 4
+    }
+  ],
+  "groups": [
+    {
+      "actual_positive_stock_updates": 0,
+      "boarded_not_completed": 0,
+      "bus_completed_returns": 396,
+      "capacity_deficit": 180,
+      "chain_eligible_updates_retrospective": 0,
+      "complete_chains": 2016,
+      "completed_legs": 4248,
+      "dataset": "G09",
+      "eligible_bus_parents": 612,
+      "growth_updates": 24,
+      "leg_eligible_updates": 0,
+      "out_only": 216,
+      "persons": 3240,
+      "policy_gap": 0,
+      "scope": "sum over repeated authored alternative windows, not unique people",
+      "timing_deficit": 36,
+      "windows": 36
+    },
+    {
+      "actual_positive_stock_updates": 28,
+      "boarded_not_completed": 0,
+      "bus_completed_returns": 784,
+      "capacity_deficit": 0,
+      "chain_eligible_updates_retrospective": 28,
+      "complete_chains": 2044,
+      "completed_legs": 4130,
+      "dataset": "G10_HELDOUT",
+      "eligible_bus_parents": 826,
+      "growth_updates": 28,
+      "leg_eligible_updates": 28,
+      "out_only": 42,
+      "persons": 2520,
+      "policy_gap": 0,
+      "scope": "sum over repeated authored alternative windows, not unique people",
+      "timing_deficit": 42,
+      "windows": 42
+    },
+    {
+      "actual_positive_stock_updates": 0,
+      "boarded_not_completed": 0,
+      "bus_completed_returns": 72,
+      "capacity_deficit": 0,
+      "chain_eligible_updates_retrospective": 0,
+      "complete_chains": 1263,
+      "completed_legs": 2592,
+      "dataset": "G10_STRESS",
+      "eligible_bus_parents": 88,
+      "growth_updates": 0,
+      "leg_eligible_updates": 0,
+      "out_only": 66,
+      "persons": 4080,
+      "policy_gap": 0,
+      "scope": "sum over repeated authored alternative windows, not unique people",
+      "timing_deficit": 16,
+      "windows": 4
+    }
+  ],
+  "matched": {
+    "chain_decomposition": {
+      "comparisons": 18,
+      "completion_component_sum": 1.8122554260117343,
+      "quality_component_sum": -0.9286564814161103,
+      "scope": "sum of descriptive paired contrasts; not independent population or causal attribution",
+      "total_sum": 0.8835989445956239
+    },
+    "chain_delta_range": {
+      "max": 0.049471386430021275,
+      "min": 0.048616527600809506
+    },
+    "comparisons": 18,
+    "leg_decomposition": {
+      "comparisons": 18,
+      "completion_component_sum": 1.4885242213317527,
+      "quality_component_sum": -0.7295440171287496,
+      "scope": "sum of descriptive paired contrasts; not independent population or causal attribution",
+      "total_sum": 0.758980204203003
+    },
+    "leg_delta_range": {
+      "max": 0.056012810938583235,
+      "min": 0.025506826978821284
+    }
+  },
+  "model_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+  "new_transport_ticks": 0,
+  "next": "NO_AUTOMATIC_NODE; new scientific epoch or release requires separate explicit decision",
+  "original": {
+    "all_person_leg_score_upper": 0.6009663742562499,
+    "bus_chain_score_upper": 0.0,
+    "bus_leg_score_upper": 0.000018725125,
+    "bus_parent_ceiling_q": 8988060000,
+    "bus_person_demand_q": 480000000000000,
+    "conditional_alternative_separate": {
+      "conditional_assigned_person_trips": 198.37824,
+      "conditional_assigned_vehicle_equivalent": 7.9351296,
+      "physical_runs_are_separate": true,
+      "requested_person_trips": 30000.0,
+      "requested_vehicle_equivalent": 1200.0,
+      "unallocated_person_trips": 29801.62176,
+      "unallocated_vehicle_equivalent": 1192.0648704
+    },
+    "hypothetical_bus_effective_cost_lower_s_T120": 1306.277322361902,
+    "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+    "original_all_mode_bound": {
+      "bus_person_ceiling": 0.56175375,
+      "bus_person_requested": 30000.0,
+      "car_person_ceiling": 72000.0,
+      "car_person_requested": 72000.0,
+      "freight_cargo_ceiling_kg": 998.824999999999,
+      "freight_vehicle_ceiling": 0.9988249999999996,
+      "noncar_person_ceiling": 115.403157,
+      "noncar_person_requested": 18000.0,
+      "optimistic_completion_ceiling": [
+        72115.96491074999,
+        57601.02129515,
+        998.824999999999
+      ],
+      "requested": [
+        120000.0,
+        58801.0,
+        1000.0
+      ],
+      "scope": "capacity/parent necessary upper bound, not realized completion",
+      "uncompleted_lower_bound": [
+        47884.035089250014,
+        1199.9787048500002,
+        1.1750000000009777
+      ],
+      "units": [
+        "person-trip",
+        "vehicle-equivalent intent",
+        "kg cargo"
+      ]
+    },
+    "original_calendar_legs": 918450,
+    "quanta_per_person": 16000000000,
+    "scope": "necessary static support ceilings under original direct registry, nonnegative ages; not observed city access or completion",
+    "unsupported_legs": 610820
+  },
+  "original_v03": "BLOCKED_UNCHANGED",
+  "release_accepted": false,
+  "remaining": [
+    "evolved leader pair closure",
+    "intercell continuous velocity",
+    "common spatial continuum",
+    "real connected multimodal city and cargo",
+    "empirical calibration",
+    "original V03 24h/refinement/replay"
+  ],
+  "representatives": [
+    {
+      "bus_cut": {
+        "absent_return_service": false,
+        "arrival_upper": 22,
+        "boarded": 22,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 24,
+        "completed": 22,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 22,
+        "eligible_parents": 24,
+        "policy_gap": 0,
+        "seat_capacity": 24,
+        "timing_deficit": 2
+      },
+      "dataset": "G09",
+      "epoch": 0,
+      "final_score": {
+        "chain_completion": 0.7444444444444445,
+        "chain_effective_s": 154.4525545266238,
+        "chain_quality": 0.3708388897539677,
+        "chain_score": 0.2760689512612871,
+        "complete_chains": 67,
+        "completed_legs": 136,
+        "imbalance_loss": 0.007466569467792906,
+        "leg_completion": 0.7555555555555555,
+        "leg_effective_s": 150.09604298504604,
+        "leg_quality": 0.3788941528235727,
+        "leg_score": 0.28627558213336607,
+        "neither": 21,
+        "oneway_loss": 0.0027400614042859864,
+        "out_only": 2,
+        "population": 90
+      },
+      "growth": {
+        "actual_leg_eligible": false,
+        "observed_stamp_s": 1000.0,
+        "pending_after": 12,
+        "pending_before": 0,
+        "placed_after": 90,
+        "placed_before": 90,
+        "retrospective_chain_eligible": false,
+        "update_s": 3600.0
+      },
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.7444444444444445,
+        "chain_effective_s": 154.4525545266238,
+        "chain_quality": 0.3708388897539677,
+        "chain_score": 0.2760689512612871,
+        "complete_chains": 67,
+        "completed_legs": 136,
+        "imbalance_loss": 0.007466569467792906,
+        "leg_completion": 0.7555555555555555,
+        "leg_effective_s": 150.09604298504604,
+        "leg_quality": 0.3788941528235727,
+        "leg_score": 0.28627558213336607,
+        "neither": 21,
+        "oneway_loss": 0.0027400614042859864,
+        "out_only": 2,
+        "population": 90
+      },
+      "spec": {
+        "information": "Wide",
+        "seed": 7,
+        "service": "Paired",
+        "step_ticks": 1
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": false,
+        "arrival_upper": 22,
+        "boarded": 22,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 24,
+        "completed": 22,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 22,
+        "eligible_parents": 24,
+        "policy_gap": 0,
+        "seat_capacity": 24,
+        "timing_deficit": 2
+      },
+      "dataset": "G09",
+      "epoch": 1,
+      "final_score": {
+        "chain_completion": 0.7444444444444445,
+        "chain_effective_s": 154.4525545266238,
+        "chain_quality": 0.3708388897539677,
+        "chain_score": 0.2760689512612871,
+        "complete_chains": 67,
+        "completed_legs": 136,
+        "imbalance_loss": 0.007466569467792906,
+        "leg_completion": 0.7555555555555555,
+        "leg_effective_s": 149.97530764661136,
+        "leg_quality": 0.3792755606119921,
+        "leg_score": 0.28656375690683844,
+        "neither": 21,
+        "oneway_loss": 0.0030282361777583923,
+        "out_only": 2,
+        "population": 90
+      },
+      "growth": {
+        "actual_leg_eligible": false,
+        "observed_stamp_s": 4600.0,
+        "pending_after": 24,
+        "pending_before": 12,
+        "placed_after": 90,
+        "placed_before": 90,
+        "retrospective_chain_eligible": false,
+        "update_s": 7200.0
+      },
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.7444444444444445,
+        "chain_effective_s": 154.4525545266238,
+        "chain_quality": 0.3708388897539677,
+        "chain_score": 0.2760689512612871,
+        "complete_chains": 67,
+        "completed_legs": 136,
+        "imbalance_loss": 0.007466569467792906,
+        "leg_completion": 0.7555555555555555,
+        "leg_effective_s": 149.97530764661136,
+        "leg_quality": 0.3792755606119921,
+        "leg_score": 0.28656375690683844,
+        "neither": 21,
+        "oneway_loss": 0.0030282361777583923,
+        "out_only": 2,
+        "population": 90
+      },
+      "spec": {
+        "information": "Wide",
+        "seed": 7,
+        "service": "Paired",
+        "step_ticks": 1
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": false,
+        "arrival_upper": 22,
+        "boarded": 22,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 24,
+        "completed": 22,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 22,
+        "eligible_parents": 24,
+        "policy_gap": 0,
+        "seat_capacity": 24,
+        "timing_deficit": 2
+      },
+      "dataset": "G09",
+      "epoch": 2,
+      "final_score": {
+        "chain_completion": 0.7444444444444445,
+        "chain_effective_s": 154.4525545266238,
+        "chain_quality": 0.3708388897539677,
+        "chain_score": 0.2760689512612871,
+        "complete_chains": 67,
+        "completed_legs": 136,
+        "imbalance_loss": 0.007466569467792906,
+        "leg_completion": 0.7555555555555555,
+        "leg_effective_s": 149.84201562030387,
+        "leg_quality": 0.3796970814076807,
+        "leg_score": 0.2868822392858032,
+        "neither": 21,
+        "oneway_loss": 0.0033467185567231323,
+        "out_only": 2,
+        "population": 90
+      },
+      "growth": null,
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.7444444444444445,
+        "chain_effective_s": 154.4525545266238,
+        "chain_quality": 0.3708388897539677,
+        "chain_score": 0.2760689512612871,
+        "complete_chains": 67,
+        "completed_legs": 136,
+        "imbalance_loss": 0.007466569467792906,
+        "leg_completion": 0.7555555555555555,
+        "leg_effective_s": 149.84201562030387,
+        "leg_quality": 0.3796970814076807,
+        "leg_score": 0.2868822392858032,
+        "neither": 21,
+        "oneway_loss": 0.0033467185567231323,
+        "out_only": 2,
+        "population": 90
+      },
+      "spec": {
+        "information": "Wide",
+        "seed": 7,
+        "service": "Paired",
+        "step_ticks": 1
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": true,
+        "arrival_upper": 0,
+        "boarded": 0,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 24,
+        "capacity_upper": 0,
+        "completed": 0,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 0,
+        "eligible_parents": 24,
+        "policy_gap": 0,
+        "seat_capacity": 0,
+        "timing_deficit": 0
+      },
+      "dataset": "G09",
+      "epoch": 0,
+      "final_score": {
+        "chain_completion": 0.5,
+        "chain_effective_s": 178.09178804065192,
+        "chain_quality": 0.4534133699640822,
+        "chain_score": 0.2267066849820411,
+        "complete_chains": 45,
+        "completed_legs": 114,
+        "imbalance_loss": 0.004296419501403486,
+        "leg_completion": 0.6333333333333333,
+        "leg_effective_s": 161.43930047217825,
+        "leg_quality": 0.4112437800813813,
+        "leg_score": 0.26045439405154147,
+        "neither": 21,
+        "oneway_loss": 0.029451289568096856,
+        "out_only": 24,
+        "population": 90
+      },
+      "growth": {
+        "actual_leg_eligible": false,
+        "observed_stamp_s": 1000.0,
+        "pending_after": 12,
+        "pending_before": 0,
+        "placed_after": 90,
+        "placed_before": 90,
+        "retrospective_chain_eligible": false,
+        "update_s": 3600.0
+      },
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.5,
+        "chain_effective_s": 178.09178804065192,
+        "chain_quality": 0.4534133699640822,
+        "chain_score": 0.2267066849820411,
+        "complete_chains": 45,
+        "completed_legs": 114,
+        "imbalance_loss": 0.004296419501403486,
+        "leg_completion": 0.6333333333333333,
+        "leg_effective_s": 161.43930047217825,
+        "leg_quality": 0.4112437800813813,
+        "leg_score": 0.26045439405154147,
+        "neither": 21,
+        "oneway_loss": 0.029451289568096856,
+        "out_only": 24,
+        "population": 90
+      },
+      "spec": {
+        "information": "Wide",
+        "seed": 7,
+        "service": "OutOnly",
+        "step_ticks": 1
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": true,
+        "arrival_upper": 0,
+        "boarded": 0,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 6,
+        "capacity_upper": 0,
+        "completed": 0,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 0,
+        "eligible_parents": 6,
+        "policy_gap": 0,
+        "seat_capacity": 0,
+        "timing_deficit": 0
+      },
+      "dataset": "G09",
+      "epoch": 1,
+      "final_score": {
+        "chain_completion": 0.5,
+        "chain_effective_s": 178.09178804065192,
+        "chain_quality": 0.4534133699640822,
+        "chain_score": 0.2267066849820411,
+        "complete_chains": 45,
+        "completed_legs": 96,
+        "imbalance_loss": 0.004296419501403486,
+        "leg_completion": 0.5333333333333333,
+        "leg_effective_s": 170.71678916803526,
+        "leg_quality": 0.4520189160708762,
+        "leg_score": 0.24107675523780064,
+        "neither": 39,
+        "oneway_loss": 0.010073650754356036,
+        "out_only": 6,
+        "population": 90
+      },
+      "growth": {
+        "actual_leg_eligible": false,
+        "observed_stamp_s": 4600.0,
+        "pending_after": 24,
+        "pending_before": 12,
+        "placed_after": 90,
+        "placed_before": 90,
+        "retrospective_chain_eligible": false,
+        "update_s": 7200.0
+      },
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.5,
+        "chain_effective_s": 178.09178804065192,
+        "chain_quality": 0.4534133699640822,
+        "chain_score": 0.2267066849820411,
+        "complete_chains": 45,
+        "completed_legs": 96,
+        "imbalance_loss": 0.004296419501403486,
+        "leg_completion": 0.5333333333333333,
+        "leg_effective_s": 170.71678916803526,
+        "leg_quality": 0.4520189160708762,
+        "leg_score": 0.24107675523780064,
+        "neither": 39,
+        "oneway_loss": 0.010073650754356036,
+        "out_only": 6,
+        "population": 90
+      },
+      "spec": {
+        "information": "Wide",
+        "seed": 7,
+        "service": "OutOnly",
+        "step_ticks": 1
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": true,
+        "arrival_upper": 0,
+        "boarded": 0,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 0,
+        "completed": 0,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 0,
+        "eligible_parents": 0,
+        "policy_gap": 0,
+        "seat_capacity": 0,
+        "timing_deficit": 0
+      },
+      "dataset": "G09",
+      "epoch": 2,
+      "final_score": {
+        "chain_completion": 0.5,
+        "chain_effective_s": 178.09178804065192,
+        "chain_quality": 0.4534133699640822,
+        "chain_score": 0.2267066849820411,
+        "complete_chains": 45,
+        "completed_legs": 90,
+        "imbalance_loss": 0.004296419501403486,
+        "leg_completion": 0.5,
+        "leg_effective_s": 175.83889550740554,
+        "leg_quality": 0.4620062089668891,
+        "leg_score": 0.23100310448344455,
+        "neither": 45,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 90
+      },
+      "growth": null,
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.5,
+        "chain_effective_s": 178.09178804065192,
+        "chain_quality": 0.4534133699640822,
+        "chain_score": 0.2267066849820411,
+        "complete_chains": 45,
+        "completed_legs": 90,
+        "imbalance_loss": 0.004296419501403486,
+        "leg_completion": 0.5,
+        "leg_effective_s": 175.83889550740554,
+        "leg_quality": 0.4620062089668891,
+        "leg_score": 0.23100310448344455,
+        "neither": 45,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 90
+      },
+      "spec": {
+        "information": "Wide",
+        "seed": 7,
+        "service": "OutOnly",
+        "step_ticks": 1
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": false,
+        "arrival_upper": 16,
+        "boarded": 16,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 16,
+        "completed": 16,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 16,
+        "eligible_parents": 16,
+        "policy_gap": 0,
+        "seat_capacity": 24,
+        "timing_deficit": 0
+      },
+      "dataset": "G10_HELDOUT",
+      "epoch": 0,
+      "final_score": {
+        "chain_completion": 0.8333333333333334,
+        "chain_effective_s": 84.96530566703785,
+        "chain_quality": 0.5911280271116269,
+        "chain_score": 0.49260668925968915,
+        "complete_chains": 40,
+        "completed_legs": 80,
+        "imbalance_loss": 0.003928140524238635,
+        "leg_completion": 0.8333333333333334,
+        "leg_effective_s": 84.01219768021662,
+        "leg_quality": 0.5958417957407134,
+        "leg_score": 0.4965348297839278,
+        "neither": 8,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 48
+      },
+      "growth": {
+        "actual_leg_eligible": true,
+        "observed_stamp_s": 1000.0,
+        "pending_after": 0,
+        "pending_before": 0,
+        "placed_after": 60,
+        "placed_before": 48,
+        "retrospective_chain_eligible": true,
+        "update_s": 3600.0
+      },
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.8333333333333334,
+        "chain_effective_s": 84.96530566703785,
+        "chain_quality": 0.5911280271116269,
+        "chain_score": 0.49260668925968915,
+        "complete_chains": 40,
+        "completed_legs": 80,
+        "imbalance_loss": 0.003928140524238635,
+        "leg_completion": 0.8333333333333334,
+        "leg_effective_s": 84.01219768021662,
+        "leg_quality": 0.5958417957407134,
+        "leg_score": 0.4965348297839278,
+        "neither": 8,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 48
+      },
+      "spec": {
+        "profile": "Weekday",
+        "seed": 19,
+        "segments": 1,
+        "step_ticks": 1,
+        "velocity": "Exact"
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": false,
+        "arrival_upper": 20,
+        "boarded": 20,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 20,
+        "completed": 20,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 20,
+        "eligible_parents": 20,
+        "policy_gap": 0,
+        "seat_capacity": 24,
+        "timing_deficit": 0
+      },
+      "dataset": "G10_HELDOUT",
+      "epoch": 1,
+      "final_score": {
+        "chain_completion": 0.8333333333333334,
+        "chain_effective_s": 85.55921233401213,
+        "chain_quality": 0.5882096309947388,
+        "chain_score": 0.4901746924956157,
+        "complete_chains": 50,
+        "completed_legs": 100,
+        "imbalance_loss": 0.0053466006039362855,
+        "leg_completion": 0.8333333333333334,
+        "leg_effective_s": 84.25739438156407,
+        "leg_quality": 0.5946255517194621,
+        "leg_score": 0.4955212930995518,
+        "neither": 10,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 60
+      },
+      "growth": {
+        "actual_leg_eligible": true,
+        "observed_stamp_s": 4600.0,
+        "pending_after": 0,
+        "pending_before": 0,
+        "placed_after": 72,
+        "placed_before": 60,
+        "retrospective_chain_eligible": true,
+        "update_s": 7200.0
+      },
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.8333333333333334,
+        "chain_effective_s": 85.55921233401213,
+        "chain_quality": 0.5882096309947388,
+        "chain_score": 0.4901746924956157,
+        "complete_chains": 50,
+        "completed_legs": 100,
+        "imbalance_loss": 0.0053466006039362855,
+        "leg_completion": 0.8333333333333334,
+        "leg_effective_s": 84.25739438156407,
+        "leg_quality": 0.5946255517194621,
+        "leg_score": 0.4955212930995518,
+        "neither": 10,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 60
+      },
+      "spec": {
+        "profile": "Weekday",
+        "seed": 19,
+        "segments": 1,
+        "step_ticks": 1,
+        "velocity": "Exact"
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": false,
+        "arrival_upper": 20,
+        "boarded": 20,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 24,
+        "completed": 20,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 20,
+        "eligible_parents": 24,
+        "policy_gap": 0,
+        "seat_capacity": 24,
+        "timing_deficit": 4
+      },
+      "dataset": "G10_HELDOUT",
+      "epoch": 2,
+      "final_score": {
+        "chain_completion": 0.7777777777777778,
+        "chain_effective_s": 99.9428382803472,
+        "chain_quality": 0.5590353569951821,
+        "chain_score": 0.4348052776629195,
+        "complete_chains": 56,
+        "completed_legs": 116,
+        "imbalance_loss": 0.005381302783077262,
+        "leg_completion": 0.8055555555555556,
+        "leg_effective_s": 94.5579481751767,
+        "leg_quality": 0.5645311061630747,
+        "leg_score": 0.4547611688535879,
+        "neither": 12,
+        "oneway_loss": 0.014574588407591222,
+        "out_only": 4,
+        "population": 72
+      },
+      "growth": null,
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.7777777777777778,
+        "chain_effective_s": 99.9428382803472,
+        "chain_quality": 0.5590353569951821,
+        "chain_score": 0.4348052776629195,
+        "complete_chains": 56,
+        "completed_legs": 116,
+        "imbalance_loss": 0.005381302783077262,
+        "leg_completion": 0.8055555555555556,
+        "leg_effective_s": 94.5579481751767,
+        "leg_quality": 0.5645311061630747,
+        "leg_score": 0.4547611688535879,
+        "neither": 12,
+        "oneway_loss": 0.014574588407591222,
+        "out_only": 4,
+        "population": 72
+      },
+      "spec": {
+        "profile": "Weekday",
+        "seed": 19,
+        "segments": 1,
+        "step_ticks": 1,
+        "velocity": "Exact"
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": false,
+        "arrival_upper": 16,
+        "boarded": 16,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 16,
+        "completed": 16,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 16,
+        "eligible_parents": 16,
+        "policy_gap": 0,
+        "seat_capacity": 24,
+        "timing_deficit": 0
+      },
+      "dataset": "G10_HELDOUT",
+      "epoch": 0,
+      "final_score": {
+        "chain_completion": 0.8333333333333334,
+        "chain_effective_s": 75.56401836957313,
+        "chain_quality": 0.6393018251552848,
+        "chain_score": 0.5327515209627374,
+        "complete_chains": 40,
+        "completed_legs": 80,
+        "imbalance_loss": 0.0022309536982694895,
+        "leg_completion": 0.8333333333333334,
+        "leg_effective_s": 75.06255483187826,
+        "leg_quality": 0.6419789695932079,
+        "leg_score": 0.5349824746610066,
+        "neither": 8,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 48
+      },
+      "growth": {
+        "actual_leg_eligible": true,
+        "observed_stamp_s": 1000.0,
+        "pending_after": 0,
+        "pending_before": 0,
+        "placed_after": 60,
+        "placed_before": 48,
+        "retrospective_chain_eligible": true,
+        "update_s": 3600.0
+      },
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.8333333333333334,
+        "chain_effective_s": 75.56401836957313,
+        "chain_quality": 0.6393018251552848,
+        "chain_score": 0.5327515209627374,
+        "complete_chains": 40,
+        "completed_legs": 80,
+        "imbalance_loss": 0.0022309536982694895,
+        "leg_completion": 0.8333333333333334,
+        "leg_effective_s": 75.06255483187826,
+        "leg_quality": 0.6419789695932079,
+        "leg_score": 0.5349824746610066,
+        "neither": 8,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 48
+      },
+      "spec": {
+        "profile": "Weekend",
+        "seed": 19,
+        "segments": 1,
+        "step_ticks": 1,
+        "velocity": "Exact"
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": false,
+        "arrival_upper": 20,
+        "boarded": 20,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 20,
+        "completed": 20,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 20,
+        "eligible_parents": 20,
+        "policy_gap": 0,
+        "seat_capacity": 24,
+        "timing_deficit": 0
+      },
+      "dataset": "G10_HELDOUT",
+      "epoch": 1,
+      "final_score": {
+        "chain_completion": 0.8333333333333334,
+        "chain_effective_s": 73.34455202702728,
+        "chain_quality": 0.6512360910657717,
+        "chain_score": 0.5426967425548098,
+        "complete_chains": 50,
+        "completed_legs": 100,
+        "imbalance_loss": 0.0013282186261346011,
+        "leg_completion": 0.8333333333333334,
+        "leg_effective_s": 73.05121783860744,
+        "leg_quality": 0.6528299534171333,
+        "leg_score": 0.5440249611809445,
+        "neither": 10,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 60
+      },
+      "growth": {
+        "actual_leg_eligible": true,
+        "observed_stamp_s": 4600.0,
+        "pending_after": 0,
+        "pending_before": 0,
+        "placed_after": 72,
+        "placed_before": 60,
+        "retrospective_chain_eligible": true,
+        "update_s": 7200.0
+      },
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.8333333333333334,
+        "chain_effective_s": 73.34455202702728,
+        "chain_quality": 0.6512360910657717,
+        "chain_score": 0.5426967425548098,
+        "complete_chains": 50,
+        "completed_legs": 100,
+        "imbalance_loss": 0.0013282186261346011,
+        "leg_completion": 0.8333333333333334,
+        "leg_effective_s": 73.05121783860744,
+        "leg_quality": 0.6528299534171333,
+        "leg_score": 0.5440249611809445,
+        "neither": 10,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 60
+      },
+      "spec": {
+        "profile": "Weekend",
+        "seed": 19,
+        "segments": 1,
+        "step_ticks": 1,
+        "velocity": "Exact"
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": false,
+        "arrival_upper": 20,
+        "boarded": 20,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 22,
+        "completed": 20,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 20,
+        "eligible_parents": 22,
+        "policy_gap": 0,
+        "seat_capacity": 24,
+        "timing_deficit": 2
+      },
+      "dataset": "G10_HELDOUT",
+      "epoch": 2,
+      "final_score": {
+        "chain_completion": 0.7777777777777778,
+        "chain_effective_s": 83.21498670469222,
+        "chain_quality": 0.6426572183931759,
+        "chain_score": 0.4998445031946924,
+        "complete_chains": 56,
+        "completed_legs": 114,
+        "imbalance_loss": 0.0029479693009506107,
+        "leg_completion": 0.7916666666666666,
+        "leg_effective_s": 80.85387788196773,
+        "leg_quality": 0.643928576875189,
+        "leg_score": 0.5097767900261913,
+        "neither": 14,
+        "oneway_loss": 0.0069843175305483235,
+        "out_only": 2,
+        "population": 72
+      },
+      "growth": null,
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.7777777777777778,
+        "chain_effective_s": 83.21498670469222,
+        "chain_quality": 0.6426572183931759,
+        "chain_score": 0.4998445031946924,
+        "complete_chains": 56,
+        "completed_legs": 114,
+        "imbalance_loss": 0.0029479693009506107,
+        "leg_completion": 0.7916666666666666,
+        "leg_effective_s": 80.85387788196773,
+        "leg_quality": 0.643928576875189,
+        "leg_score": 0.5097767900261913,
+        "neither": 14,
+        "oneway_loss": 0.0069843175305483235,
+        "out_only": 2,
+        "population": 72
+      },
+      "spec": {
+        "profile": "Weekend",
+        "seed": 19,
+        "segments": 1,
+        "step_ticks": 1,
+        "velocity": "Exact"
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": false,
+        "arrival_upper": 16,
+        "boarded": 16,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 16,
+        "completed": 16,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 16,
+        "eligible_parents": 16,
+        "policy_gap": 0,
+        "seat_capacity": 24,
+        "timing_deficit": 0
+      },
+      "dataset": "G10_STRESS",
+      "epoch": 0,
+      "final_score": {
+        "chain_completion": 0.8333333333333334,
+        "chain_effective_s": 84.78930973352323,
+        "chain_quality": 0.5919956309255228,
+        "chain_score": 0.4933296924379356,
+        "complete_chains": 40,
+        "completed_legs": 80,
+        "imbalance_loss": 0.004008641445684005,
+        "leg_completion": 0.8333333333333334,
+        "leg_effective_s": 83.81816786535744,
+        "leg_quality": 0.5968060006603437,
+        "leg_score": 0.49733833388361975,
+        "neither": 8,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 48
+      },
+      "growth": null,
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.8333333333333334,
+        "chain_effective_s": 84.78930973352323,
+        "chain_quality": 0.5919956309255228,
+        "chain_score": 0.4933296924379356,
+        "complete_chains": 40,
+        "completed_legs": 80,
+        "imbalance_loss": 0.004008641445684005,
+        "leg_completion": 0.8333333333333334,
+        "leg_effective_s": 83.81816786535744,
+        "leg_quality": 0.5968060006603437,
+        "leg_score": 0.49733833388361975,
+        "neither": 8,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 48
+      },
+      "spec": {
+        "profile": "Weekday",
+        "seed": 19,
+        "segments": 1,
+        "step_ticks": 8,
+        "velocity": "Exact"
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": false,
+        "arrival_upper": 24,
+        "boarded": 24,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 24,
+        "completed": 24,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 24,
+        "eligible_parents": 24,
+        "policy_gap": 0,
+        "seat_capacity": 24,
+        "timing_deficit": 0
+      },
+      "dataset": "G10_STRESS",
+      "epoch": 0,
+      "final_score": {
+        "chain_completion": 0.625,
+        "chain_effective_s": 171.82381733216152,
+        "chain_quality": 0.38218078804831657,
+        "chain_score": 0.23886299253019783,
+        "complete_chains": 120,
+        "completed_legs": 240,
+        "imbalance_loss": 0.004065312387234579,
+        "leg_completion": 0.625,
+        "leg_effective_s": 169.79867048003285,
+        "leg_quality": 0.38868528786789186,
+        "leg_score": 0.2429283049174324,
+        "neither": 72,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 192
+      },
+      "growth": null,
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.625,
+        "chain_effective_s": 171.82381733216152,
+        "chain_quality": 0.38218078804831657,
+        "chain_score": 0.23886299253019783,
+        "complete_chains": 120,
+        "completed_legs": 240,
+        "imbalance_loss": 0.004065312387234579,
+        "leg_completion": 0.625,
+        "leg_effective_s": 169.79867048003285,
+        "leg_quality": 0.38868528786789186,
+        "leg_score": 0.2429283049174324,
+        "neither": 72,
+        "oneway_loss": 0.0,
+        "out_only": 0,
+        "population": 192
+      },
+      "spec": {
+        "profile": "Weekday",
+        "seed": 19,
+        "segments": 1,
+        "step_ticks": 8,
+        "velocity": "Exact"
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": false,
+        "arrival_upper": 16,
+        "boarded": 16,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 24,
+        "completed": 16,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 16,
+        "eligible_parents": 24,
+        "policy_gap": 0,
+        "seat_capacity": 24,
+        "timing_deficit": 8
+      },
+      "dataset": "G10_STRESS",
+      "epoch": 0,
+      "final_score": {
+        "chain_completion": 0.5208333333333334,
+        "chain_effective_s": 349.8505119079533,
+        "chain_quality": 0.10402794161753104,
+        "chain_score": 0.05418121959246408,
+        "complete_chains": 400,
+        "completed_legs": 808,
+        "imbalance_loss": 0.00112083121219237,
+        "leg_completion": 0.5260416666666666,
+        "leg_effective_s": 347.02650675112017,
+        "leg_quality": 0.1054505980070155,
+        "leg_score": 0.05547140832660711,
+        "neither": 360,
+        "oneway_loss": 0.0001693575219505977,
+        "out_only": 8,
+        "population": 768
+      },
+      "growth": null,
+      "pending": 0,
+      "resident": 0,
+      "score": {
+        "chain_completion": 0.4427083333333333,
+        "chain_effective_s": 350.1649435830168,
+        "chain_quality": 0.12206555030157014,
+        "chain_score": 0.05403943633142428,
+        "complete_chains": 340,
+        "completed_legs": 748,
+        "imbalance_loss": 0.001110947897049106,
+        "leg_completion": 0.4869791666666667,
+        "leg_effective_s": 347.2477704274941,
+        "leg_quality": 0.11369936256885022,
+        "leg_score": 0.055369220834309875,
+        "neither": 360,
+        "oneway_loss": 0.0002188366058364534,
+        "out_only": 68,
+        "population": 768
+      },
+      "spec": {
+        "profile": "Weekday",
+        "seed": 19,
+        "segments": 1,
+        "step_ticks": 8,
+        "velocity": "Exact"
+      }
+    },
+    {
+      "bus_cut": {
+        "absent_return_service": false,
+        "arrival_upper": 16,
+        "boarded": 16,
+        "boarded_not_completed": 0,
+        "capacity_deficit": 0,
+        "capacity_upper": 24,
+        "completed": 16,
+        "conditional_on_actual_parent_and_run_times": true,
+        "dispatch_upper": 16,
+        "eligible_parents": 24,
+        "policy_gap": 0,
+        "seat_capacity": 24,
+        "timing_deficit": 8
+      },
+      "dataset": "G10_STRESS",
+      "epoch": 0,
+      "final_score": {
+        "chain_completion": 0.22884114583333337,
+        "chain_effective_s": 527.7286768619526,
+        "chain_quality": 0.05377149572840996,
+        "chain_score": 0.012305130695661524,
+        "complete_chains": 703,
+        "completed_legs": 1464,
+        "imbalance_loss": 0.00024393196635221173,
+        "leg_completion": 0.23828125,
+        "leg_effective_s": 524.9917453329879,
+        "leg_quality": 0.05283255898889207,
+        "leg_score": 0.012589008196571938,
+        "neither": 2311,
+        "oneway_loss": 0.00003994553455820872,
+        "out_only": 58,
+        "population": 3072
+      },
+      "growth": null,
+      "pending": 781,
+      "resident": 42,
+      "score": {
+        "chain_completion": 0.11067708333333331,
+        "chain_effective_s": 527.9951150368128,
+        "chain_quality": 0.11093389281448744,
+        "chain_score": 0.012277839699520092,
+        "complete_chains": 340,
+        "completed_legs": 752,
+        "imbalance_loss": 0.0002417986382867916,
+        "leg_completion": 0.12239583333333331,
+        "leg_effective_s": 525.2101294783777,
+        "leg_quality": 0.1026678634146086,
+        "leg_score": 0.012566118699183866,
+        "neither": 2660,
+        "oneway_loss": 0.00004648036137700301,
+        "out_only": 72,
+        "population": 3072
+      },
+      "spec": {
+        "profile": "Weekday",
+        "seed": 19,
+        "segments": 1,
+        "step_ticks": 8,
+        "velocity": "Exact"
+      }
+    }
+  ],
+  "schema": "metroflow_akm2_g11_summary_v0",
+  "scientific_findings": {
+    "Q1": {
+      "disposition": "PARTIAL_CONDITIONAL",
+      "gap_phi_half": {
+        "nu_equal": 0.2,
+        "nu_spread": 0.32879818594104315,
+        "phi": 0.5,
+        "u_equal": 0.6666666666666666,
+        "u_spread": 0.5488487865588052
+      },
+      "local_linear_error": 1.5764603270746611e-6,
+      "ordered_variance_rate_m2_per_s": [
+        -4.0,
+        -2.0
+      ],
+      "unresolved": "evolving joint leader/gap law; continuum/calibration"
+    },
+    "Q2": {
+      "candidate_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+      "d13_birth_witness": {
+        "admission_tick": 128,
+        "arm": "P1Eta8",
+        "check_tick": 288,
+        "rows": [
+          {
+            "birth_moment_veh_s": 0.0,
+            "exited": [
+              [
+                {
+                  "birth": 0,
+                  "class": 0,
+                  "route": 0,
+                  "speed": 15
+                },
+                160
+              ]
+            ],
+            "exited_birth_tick_quanta": 0,
+            "exited_mass_quanta": 160,
+            "exited_personless_vehicle_mass": 0.5,
+            "fast_birth_ticks": 0
+          },
+          {
+            "birth_moment_veh_s": 4.0,
+            "exited": [
+              [
+                {
+                  "birth": 128,
+                  "class": 0,
+                  "route": 0,
+                  "speed": 15
+                },
+                160
+              ]
+            ],
+            "exited_birth_tick_quanta": 20480,
+            "exited_mass_quanta": 160,
+            "exited_personless_vehicle_mass": 0.5,
+            "fast_birth_ticks": 128
+          }
+        ]
+      },
+      "disposition": "SCOPED_P1_RESEARCH_CANDIDATE",
+      "g05_exact_work": {
+        "certified_better_count": 0,
+        "certified_divisions": 614451,
+        "certified_partition_moves": 702,
+        "certified_probe_divisions": 37741,
+        "certified_rows": 884,
+        "certified_scan_visits": 107833,
+        "direct_better_count": 12,
+        "direct_divisions": 577594,
+        "model": "Exact"
+      },
+      "marked_discriminator": {
+        "active_response": true,
+        "adjacent_step_ticks": 2,
+        "d13_mark_check": true,
+        "effects_exceed_adjacent_difference": true,
+        "fine_step_ticks": 1,
+        "merge_k": 1,
+        "p1_adjacent_marked_w1_s": 0.48406510416666665,
+        "p1_vs_p2_marked_w1_s": 46.174092447916664,
+        "p1_vs_p3_marked_w1_s": 96.436009765625,
+        "positive_clock": true
+      },
+      "undrained_g08": 1,
+      "unresolved": "space, entry FIFO, velocity continuity, actual connected network"
+    },
+    "Q3": {
+      "comparisons": [
+        {
+          "kind": "bypass",
+          "net_gain_pairs": 16,
+          "net_harm_pairs": 0,
+          "net_tie_pairs": 0,
+          "owner_better": 897,
+          "owner_same": 1503,
+          "owner_worse": 0,
+          "pairs": 16
+        },
+        {
+          "kind": "incident",
+          "net_gain_pairs": 0,
+          "net_harm_pairs": 16,
+          "net_tie_pairs": 0,
+          "owner_better": 0,
+          "owner_same": 1480,
+          "owner_worse": 920,
+          "pairs": 16
+        },
+        {
+          "kind": "reroute",
+          "net_gain_pairs": 4,
+          "net_harm_pairs": 4,
+          "net_tie_pairs": 8,
+          "owner_better": 175,
+          "owner_same": 1970,
+          "owner_worse": 255,
+          "pairs": 16
+        },
+        {
+          "kind": "radius",
+          "net_gain_pairs": 6,
+          "net_harm_pairs": 2,
+          "net_tie_pairs": 0,
+          "owner_better": 33,
+          "owner_same": 1104,
+          "owner_worse": 63,
+          "pairs": 8
+        },
+        {
+          "kind": "latency",
+          "net_gain_pairs": 2,
+          "net_harm_pairs": 6,
+          "net_tie_pairs": 0,
+          "owner_better": 76,
+          "owner_same": 1078,
+          "owner_worse": 46,
+          "pairs": 8
+        },
+        {
+          "kind": "age",
+          "net_gain_pairs": 5,
+          "net_harm_pairs": 3,
+          "net_tie_pairs": 0,
+          "owner_better": 32,
+          "owner_same": 1049,
+          "owner_worse": 119,
+          "pairs": 8
+        }
+      ],
+      "disposition": "SCOPED_CAUSAL_POLICY",
+      "unresolved": "general endogenous routing welfare; en-route integration into P1"
+    },
+    "Q4": {
+      "disposition": "SCOPED_ACTIVITY_AND_LAGGED_STOCK",
+      "g07_threshold_disagreements": 8,
+      "g09_windows": 36,
+      "g10_positive_growth_cases": 14,
+      "g10_windows": 42,
+      "unresolved": "empirical activity and land-use calibration, full multimodal transfer/service, cargo"
+    },
+    "Q5": {
+      "disposition": "SCOPED_SATURATION_AND_PRODUCT_ONLY",
+      "largest_independent_product": {
+        "access": 0.515585862886241,
+        "all_drained": true,
+        "carriers": 110592,
+        "checked_ticks": 7372800,
+        "clock_updates": 88473600,
+        "completed": 163840,
+        "directed_links": 24576,
+        "districts": 2048,
+        "max_component_peak_rows": 46,
+        "passages": 442368,
+        "requested": 196608,
+        "residents": 98304,
+        "resources": {
+          "exit_code": 0,
+          "peak_rss_kib": 16024,
+          "wall_s": 4.71
+        },
+        "source_sha256": "ac0fad18ef78cdf4cc0569d4d579175885fef9df09c4aae47f844fc087c99ee2"
+      },
+      "stress": {
+        "access": {
+          "completed": 752,
+          "conditional_mean_s": 451.92686170212767,
+          "cutoff_s": 1000,
+          "effective_cost_s": 525.2101294783777,
+          "eventual_upper": 0.013876809616200086,
+          "realized": 0.01256611869918386,
+          "requested": 6144,
+          "restricted_exposure_veh_s": 3880205.0,
+          "supported": 5120,
+          "unavailable": 1024,
+          "unfinished_supported": 4368
+        },
+        "away_count_if_drained": null,
+        "bus_completed_chains": 16,
+        "checked_ticks": 3600,
+        "clock_updates": 43200,
+        "completed_carriers": 1430,
+        "completed_chains": 703,
+        "credit_drained": false,
+        "cutoff_completion_upper": 2048,
+        "drained": false,
+        "final_access": {
+          "completed": 1464,
+          "conditional_mean_s": 832.7752732240438,
+          "cutoff_s": 1800,
+          "effective_cost_s": 524.9917453329879,
+          "eventual_upper": 0.012590466076291685,
+          "realized": 0.012589008196571938,
+          "requested": 6144,
+          "restricted_exposure_veh_s": 7088722.0,
+          "supported": 5120,
+          "unavailable": 1024,
+          "unfinished_supported": 3656
+        },
+        "final_completion_upper": 3120,
+        "leg_status": {
+          "CARRIER_NOT_COMPLETED": 823,
+          "COMPLETED": 1464,
+          "NONCAR_UNSUPPORTED": 1024,
+          "NOT_DISPATCHED": 26,
+          "NO_SEAT_OR_MISSED_SLOT": 1008,
+          "PARENT_NOT_COMPLETED": 1799
+        },
+        "mark_groups": [
+          {
+            "completed_at_cutoff": 40,
+            "completed_mean_age_s": 255.825,
+            "mark_group": "bus-v7",
+            "requested": 2048
+          },
+          {
+            "completed_at_cutoff": 121,
+            "completed_mean_age_s": 451.8842975206611,
+            "mark_group": "car-v11",
+            "requested": 512
+          },
+          {
+            "completed_at_cutoff": 122,
+            "completed_mean_age_s": 457.27868852459017,
+            "mark_group": "car-v13",
+            "requested": 510
+          },
+          {
+            "completed_at_cutoff": 120,
+            "completed_mean_age_s": 457.8666666666667,
+            "mark_group": "car-v15",
+            "requested": 510
+          },
+          {
+            "completed_at_cutoff": 110,
+            "completed_mean_age_s": 487.74545454545455,
+            "mark_group": "car-v5",
+            "requested": 512
+          },
+          {
+            "completed_at_cutoff": 117,
+            "completed_mean_age_s": 468.6837606837607,
+            "mark_group": "car-v7",
+            "requested": 514
+          },
+          {
+            "completed_at_cutoff": 122,
+            "completed_mean_age_s": 456.7049180327869,
+            "mark_group": "car-v9",
+            "requested": 514
+          },
+          {
+            "completed_at_cutoff": 0,
+            "completed_mean_age_s": null,
+            "mark_group": "noncar",
+            "requested": 1024
+          }
+        ],
+        "max_end_mobility_deviation": 0.521471713665876,
+        "min_u": 0.3333333478724469,
+        "passages": 5782,
+        "peak_rows": 986,
+        "pending_carriers": 781,
+        "population": 3072,
+        "released_carriers": 2253,
+        "resident_carriers": 42,
+        "spec": {
+          "profile": "Weekday",
+          "seed": 19,
+          "segments": 1,
+          "step_ticks": 8,
+          "velocity": "Exact"
+        }
+      },
+      "unresolved": "connected 100k, 24h and release refinement; no claim of general impossibility"
+    },
+    "axioms": [
+      {
+        "id": "A1",
+        "limit": "positive characteristic within cells, no intercell continuous velocity",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A2",
+        "limit": "authored car/bus/noncar and work/home, no full modes/cargo",
+        "status": "SCOPED"
+      },
+      {
+        "id": "A3",
+        "limit": "finite delivered info, source-only integrated",
+        "status": "SCOPED"
+      },
+      {
+        "id": "A4",
+        "limit": "positive marked measure, no general kinetic continuum",
+        "status": "SCOPED"
+      },
+      {
+        "id": "A5",
+        "limit": "ordered ring witness, no evolved network pair closure",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A6",
+        "limit": "authored mechanical mobility, behavior and access separately; no general value potential",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A7",
+        "limit": "actual lagged stock/demand in authored laboratory",
+        "status": "SCOPED"
+      }
+    ],
+    "old_AKM1_status": "TERMINAL_RESEARCH_NO_CANDIDATE",
+    "old_candidate_matrix": [
+      {
+        "candidate": "A",
+        "eligible": false,
+        "gates": {
+          "independent_holdout": "UNKNOWN",
+          "original_full_day": "UNKNOWN",
+          "original_full_day_replay": "UNKNOWN",
+          "original_service_support": "UNKNOWN",
+          "physical_refinement": "FAIL"
+        },
+        "negative_or_missing": [
+          "joint refinement fails; two numerical stops; original service/full-day/holdout not established"
+        ],
+        "positive_scoped": [
+          "positive local moments, conservative fixed support, synthetic zero-allocation runs"
+        ]
+      },
+      {
+        "candidate": "B",
+        "eligible": false,
+        "gates": {
+          "independent_holdout": "UNKNOWN",
+          "original_full_day": "UNKNOWN",
+          "original_full_day_replay": "UNKNOWN",
+          "original_service_support": "UNKNOWN",
+          "physical_refinement": "FAIL"
+        },
+        "negative_or_missing": [
+          "receiving peak diagnostic fails; archive not original calendar or original replay"
+        ],
+        "positive_scoped": [
+          "projected archive full-day vehicle run; matched AM mean stable"
+        ]
+      },
+      {
+        "candidate": "D",
+        "eligible": false,
+        "gates": {
+          "independent_holdout": "UNKNOWN",
+          "original_full_day": "UNKNOWN",
+          "original_full_day_replay": "UNKNOWN",
+          "original_service_support": "FAIL",
+          "physical_refinement": "FAIL"
+        },
+        "negative_or_missing": [
+          "sealed-cohort free-flow bias; fixed original service shortage; session-sliced city, not resource failure",
+          "no original full-day split/direct or independent holdout"
+        ],
+        "positive_scoped": [
+          "reserved bus fixture and owner/replay; smaller matched-prefix support; actual city checkpoint recovery",
+          "D07/D08 synthetic causal/LUTI results retained in their own identities"
+        ]
+      }
+    ],
+    "original_product": {
+      "historical_accepted": 5,
+      "historical_full_day": "0/9",
+      "historical_implemented": 19,
+      "historical_refinement": "0/3",
+      "historical_total": 21,
+      "plan_sha256": "80f64cb836782f1557f70eece21a1431e7e9f5aefdc0c208758ccef30b143313",
+      "plan_version": "1.1.55",
+      "v03": "BLOCKED"
+    }
+  },
+  "scope": "terminal synthesis and derived observation on pinned actual G09/G10 owner receipts, no new transport trajectory or release",
+  "score_observations": 164,
+  "source_count": 40,
+  "source_sha256": "f13627464bb8938262300d46c493c2206dfb4d861dd598dc0b401f40afa0e00e",
+  "status": "TERMINAL_RESEARCH_SCOPED_P1_NOT_RELEASE",
+  "window_count": 82
+}
