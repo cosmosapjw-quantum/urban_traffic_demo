@@ -201,3 +201,138 @@ mod chain_tests {
         assert!(chain_score(&[p], H).is_err());
     }
 }
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct SeatCut {
+    eligible_parents: usize,
+    seat_capacity: usize,
+    capacity_upper: usize,
+    dispatch_upper: usize,
+    arrival_upper: usize,
+    boarded: usize,
+    completed: usize,
+    capacity_deficit: usize,
+    timing_deficit: usize,
+    policy_gap: usize,
+    boarded_not_completed: usize,
+    absent_return_service: bool,
+    conditional_on_actual_parent_and_run_times: bool,
+}
+fn suffix_max(ready: &[u64], runs: &[(u64, usize)]) -> usize {
+    let mut r = ready.to_vec();
+    r.sort_unstable();
+    let mut s = runs.to_vec();
+    s.sort_unstable();
+    let (mut available, mut assigned, mut pos) = (0usize, 0usize, 0usize);
+    for (t, c) in s {
+        while pos < r.len() && r[pos] <= t {
+            available += 1;
+            pos += 1;
+        }
+        let n = available.min(c);
+        available -= n;
+        assigned += n;
+    }
+    assigned
+}
+fn cut(w: &Window, h: u64) -> Result<SeatCut> {
+    let mut ready = BTreeMap::new();
+    for p in &w.persons {
+        if p.mode == "Bus" && p.out.done_tick.is_some_and(|d| d < h) {
+            require(!p.initial_away, "prior away completed outward")?;
+            require(
+                p.home
+                    .unsupported
+                    .as_deref()
+                    .is_none_or(|s| s == "NO_RETURN_SERVICE"),
+                "unexpected return support",
+            )?;
+            ready.insert(
+                p.id,
+                p.home.request_tick.max(
+                    p.out
+                        .done_tick
+                        .unwrap()
+                        .checked_add(DWELL)
+                        .ok_or("dwell overflow")?,
+                ),
+            );
+        }
+    }
+    let mut runs = vec![];
+    let mut arriving = vec![];
+    let mut riders = BTreeSet::new();
+    let mut completed = 0;
+    for d in w
+        .dispatches
+        .iter()
+        .filter(|d| d.mode == "Bus" && d.back && d.tick < h)
+    {
+        require(d.riders.len() <= d.seats, "seat overflow")?;
+        runs.push((d.tick, d.seats));
+        let done = d.done_tick.is_some_and(|t| t < h);
+        if done {
+            arriving.push((d.tick, d.seats));
+        }
+        for i in &d.riders {
+            require(
+                ready.get(i).is_some_and(|&r| r <= d.tick) && riders.insert(*i),
+                "invalid return boarding",
+            )?;
+            let p = w.persons.get(*i as usize).ok_or("rider absent")?;
+            require(
+                p.id == *i
+                    && p.home.carrier == Some(d.carrier)
+                    && p.home.dispatch_tick == Some(d.tick)
+                    && p.home.done_tick == d.done_tick,
+                "return carrier identity",
+            )?;
+            if done {
+                completed += 1;
+            }
+        }
+    }
+    let n = ready.len();
+    let r: Vec<_> = ready.values().copied().collect();
+    let c = runs.iter().map(|x| x.1).sum::<usize>();
+    let e = n.min(c);
+    let m = suffix_max(&r, &runs);
+    let a = suffix_max(&r, &arriving);
+    let b = riders.len();
+    require(
+        m <= e && b <= m && completed <= b && completed <= a,
+        "return cut violated",
+    )?;
+    if h == END {
+        require(
+            b == m,
+            "chronological boarding not optimal on frozen ready history",
+        )?;
+    }
+    Ok(SeatCut {
+        eligible_parents: n,
+        seat_capacity: c,
+        capacity_upper: e,
+        dispatch_upper: m,
+        arrival_upper: a,
+        boarded: b,
+        completed,
+        capacity_deficit: n - e,
+        timing_deficit: e - m,
+        policy_gap: m - b,
+        boarded_not_completed: b - completed,
+        absent_return_service: runs.is_empty(),
+        conditional_on_actual_parent_and_run_times: true,
+    })
+}
+#[cfg(test)]
+mod cut_tests {
+    use super::*;
+    #[test]
+    fn suffix_cut_distinguishes_total_seats_and_timing() {
+        assert_eq!(suffix_max(&[1, 3, 3, 9], &[(2, 2), (4, 2)]), 3);
+        assert_eq!(suffix_max(&[5], &[]), 0);
+        assert_eq!(suffix_max(&[], &[(0, 10)]), 0);
+        assert_eq!(suffix_max(&[1, 1, 2], &[(1, 1), (1, 2)]), 2);
+    }
+}
