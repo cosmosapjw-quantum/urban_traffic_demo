@@ -251,3 +251,93 @@ mod event_tests {
         assert!(!connection_pair(&a, &run("c", "z", "x", 1160, 1500)));
     }
 }
+
+use crate::service_feasibility::Od;
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub enum Lookup {
+    Scan,
+    Indexed,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Work {
+    pub inspected: usize,
+    pub matched_entries: usize,
+}
+/// Group only declared ODs; preserve source cohort order.
+fn gather<'a>(cs: &'a [Cohort], ods: &[Od], mode: Lookup) -> Result<(Vec<Vec<&'a Cohort>>, Work)> {
+    let mut lookup = BTreeMap::<(&str, &str), usize>::new();
+    for (j, (o, d)) in ods.iter().enumerate() {
+        if lookup.insert((o.as_str(), d.as_str()), j).is_some() {
+            return Err("duplicate group".into());
+        }
+    }
+    let mut out = vec![Vec::new(); ods.len()];
+    let mut work = Work {
+        inspected: 0,
+        matched_entries: 0,
+    };
+    match mode {
+        Lookup::Scan => {
+            for (j, (o, d)) in ods.iter().enumerate() {
+                for c in cs {
+                    work.inspected += 1;
+                    if !c.intrazonal && &c.origin == o && &c.destination == d {
+                        out[j].push(c);
+                        work.matched_entries += 1;
+                    }
+                }
+            }
+        }
+        Lookup::Indexed => {
+            for c in cs {
+                work.inspected += 1;
+                if !c.intrazonal {
+                    if let Some(&j) = lookup.get(&(c.origin.as_str(), c.destination.as_str())) {
+                        out[j].push(c);
+                        work.matched_entries += 1;
+                    }
+                }
+            }
+        }
+    }
+    Ok((out, work))
+}
+#[cfg(test)]
+mod grouping_tests {
+    use super::*;
+    #[test]
+    fn index_preserves_exact_original_cohort_order() {
+        let make = |id, origin: &str, destination: &str, intrazonal| Cohort {
+            id,
+            origin: origin.into(),
+            destination: destination.into(),
+            purpose: "test".into(),
+            mass_q: 1,
+            outward: [0, 1],
+            home: [2, 3],
+            out_ready_s: 1,
+            home_ready_s: 3,
+            origin_access_s: 0,
+            destination_access_s: 0,
+            intrazonal,
+        };
+        let cs = [
+            make(0, "a", "b", false),
+            make(1, "b", "a", false),
+            make(2, "a", "b", true),
+            make(3, "a", "b", false),
+        ];
+        let ods = vec![("a".into(), "b".into()), ("b".into(), "a".into())];
+        let (a, aw) = gather(&cs, &ods, Lookup::Scan).unwrap();
+        let (b, bw) = gather(&cs, &ods, Lookup::Indexed).unwrap();
+        let ids = |x: Vec<Vec<&Cohort>>| {
+            x.iter()
+                .map(|v| v.iter().map(|r| r.id).collect::<Vec<_>>())
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(ids(a), ids(b));
+        assert_eq!(aw.inspected, 8);
+        assert_eq!(bw.inspected, 4);
+        assert_eq!(bw.matched_entries, 3);
+    }
+}
