@@ -304,3 +304,31 @@ def read_g08_selection(path: str | Path, *, expected_sha256: str | None = None) 
         raise ValueError("missing G08 scope")
     status="PROPOSED_RESEARCH_CANDIDATE" if candidate=="P1" else "NO_CANDIDATE"
     return AKMDecisionView(data["schema"],status,"akm2-g08-matched-conditional-marked-clock-v0",data["scope"],digest,data)
+
+
+def read_g09_lab(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+    """Display actual G09 carrier/passenger receipt without numerical fallback."""
+    raw=Path(path).read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest!=expected_sha256:
+        raise ValueError("G09 receipt digest mismatch")
+    data=json.loads(raw,parse_constant=_reject_nonfinite)
+    if not isinstance(data,dict) or data.get("schema")!="metroflow_akm2_g09_v0":
+        raise ValueError("unsupported G09 schema")
+    if (data.get("model_identity")!="akm2-p1-conditional-marked-clock-eta8-v0"
+        or data.get("scenario_identity")!="akm2-g09-bidirectional-activity-90-v0"
+        or data.get("original_service_sha256")!="f1099411bba2b56e0c1672b2c5e6db162d5aeded9a4bbb125fbba7c9464f5175"
+        or data.get("selection_sha256")!="fb235eef34cade199862140db4edafb1f53ba3dbf0a5433142299bf78931e201"
+        or data.get("original_transport_ticks")!=0 or data.get("original_v03")!="BLOCKED_UNCHANGED"):
+        raise ValueError("G09 identity or scope mismatch")
+    cases=data.get("cases")
+    if not isinstance(cases,list) or len(cases)!=12 or not all(isinstance(x,dict)
+        and x.get("status") in {"EXECUTED_FOR_RESEARCH","PARTIAL_RESEARCH","BLOCKED"} for x in cases):
+        raise ValueError("invalid G09 matrix")
+    reached=sum(x["status"]=="EXECUTED_FOR_RESEARCH" for x in cases)
+    if data.get("cases_reached")!=reached or data.get("status")!=(
+        "EXECUTED_FOR_RESEARCH" if reached==12 else "PARTIAL_RESEARCH"):
+        raise ValueError("inconsistent G09 execution status")
+    if not isinstance(data.get("scope"),str) or not data["scope"]:
+        raise ValueError("missing G09 scope")
+    return AKMDecisionView(data["schema"],data["status"],data["model_identity"],data["scope"],digest,data)

@@ -1,0 +1,23 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_g09_native_payload ____________________________
+
+    def test_g09_native_payload():
+        raw=PATH.read_bytes()
+>       view=read_g09_lab(PATH,expected_sha256=hashlib.sha256(raw).hexdigest())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/v1/test_g09_frontend.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/cosmosapjw/urban_traffic_v03_bottleneck_theory_20261123/artifacts/akm2_g09_p1_activity_integration_20261129/C07_lab.json')
+expected_sha256 = '899880f597fb67346b57f49f67bd8cd7c09859f375b564fa86085c4799a6f3a6'
+
+    def read_g09_lab(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+>       raise ValueError("G09 receipt unsupported")
+E       ValueError: G09 receipt unsupported
+
+src/metroflow/ui/akm_receipts.py:310: ValueError
+=========================== short test summary info ============================
+FAILED tests/v1/test_g09_frontend.py::test_g09_native_payload - ValueError: G...
+1 failed, 1 deselected in 2.82s
