@@ -120,3 +120,8 @@ required-features = ["akm-research"]
 name = "metroflow-akm2-g07"
 path = "src/bin/metroflow-akm2-g07.rs"
 required-features = ["akm-research"]
+
+[[bin]]
+name = "metroflow-akm2-g09"
+path = "src/bin/metroflow-akm2-g09.rs"
+required-features = ["akm-research"]
