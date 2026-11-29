@@ -505,3 +505,348 @@ mod held_tests {
         }
     }
 }
+
+fn growth_for() -> Result<Growth> {
+    core(Growth::new(
+        CITY,
+        vec![Block {
+            id: "home".into(),
+            residents: P0 as u64,
+            housing_capacity: P0 as u64,
+        }],
+        vec![Entry {
+            id: "home-entry".into(),
+            block: "home".into(),
+            city_identity: CITY.into(),
+            node: "s".into(),
+            construction_length_m: 25.,
+            capacity_veh_s: 1.,
+        }],
+        vec![Site {
+            block: "home".into(),
+            entry_id: "home-entry".into(),
+            added_capacity: 24,
+            priority: 0,
+        }],
+        25.,
+        SLOW as f64,
+        THRESHOLD,
+    ))
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct HeldEpoch {
+    index: usize,
+    city_identity: String,
+    before: GrowthState,
+    after: Option<GrowthState>,
+    observed: Accessibility,
+    window: HeldWindow,
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct HeldCase {
+    spec: Spec,
+    status: String,
+    error: Option<String>,
+    epochs: Vec<HeldEpoch>,
+    final_growth: GrowthState,
+    cumulative_requested: usize,
+    cumulative_completed: usize,
+    cumulative_unmet: usize,
+    final_away: Vec<u64>,
+}
+fn case_for(spec: Spec) -> Result<HeldCase> {
+    let g = growth_for()?;
+    let mut s = g.initial();
+    let mut away = BTreeSet::new();
+    let mut epochs = vec![];
+    let mut error = None;
+    let (mut requested, mut completed) = (0, 0);
+    for index in 0..3 {
+        let city = core(g.materialized_identity(&s))?;
+        let p = s.allocations.iter().sum::<u64>() as usize;
+        let w = match window_for(spec, p, &away) {
+            Ok(x) => x,
+            Err(e) => {
+                error = Some(format!("epoch {index}: {e}"));
+                break;
+            }
+        };
+        requested += 2 * p;
+        completed += w.data.final_access.completed;
+        let prefix = w
+            .data
+            .persons
+            .iter()
+            .flat_map(|p| {
+                [&p.out, &p.home].into_iter().map(move |l| {
+                    (
+                        p.id,
+                        l.request_tick,
+                        &l.unsupported,
+                        l.done_tick.filter(|&x| x < H * TICKS),
+                    )
+                })
+            })
+            .collect::<Vec<_>>();
+        let source = digest(
+            &serde_json::to_vec(&(spec, index, &prefix, &w.data.access))
+                .map_err(|e| e.to_string())?,
+        );
+        let observed = Accessibility {
+            city_identity: city.clone(),
+            stamp_s: (index as u64 * SLOW + H) as f64,
+            costs: w
+                .data
+                .access
+                .effective_cost_s
+                .map(|x| vec![("home".into(), x)])
+                .unwrap_or_default(),
+            source_version: format!("G10-realized-person-leg-v0:{source}"),
+        };
+        let drained = w.data.fleet.drained && w.data.fleet.credit_drained;
+        let next = if index < 2 && drained {
+            Some(core(g.advance(
+                &s,
+                &observed,
+                ((index + 1) as u64 * SLOW) as f64,
+                INFLOW,
+                &[],
+            ))?)
+        } else {
+            None
+        };
+        if drained {
+            away = w.data.final_away.iter().copied().collect();
+        }
+        epochs.push(HeldEpoch {
+            index,
+            city_identity: city,
+            before: s.clone(),
+            after: next.clone(),
+            observed,
+            window: w,
+        });
+        if !drained {
+            error = Some(format!(
+                "epoch {index}: undrained vehicles/credit; no reset or new growth"
+            ));
+            break;
+        }
+        if let Some(n) = next {
+            s = n;
+        }
+    }
+    core(g.check(&s))?;
+    Ok(HeldCase {
+        spec,
+        status: if error.is_none() && epochs.len() == 3 {
+            "EXECUTED_FOR_RESEARCH"
+        } else {
+            "PARTIAL_RESEARCH"
+        }
+        .into(),
+        error,
+        epochs,
+        final_growth: s,
+        cumulative_requested: requested,
+        cumulative_completed: completed,
+        cumulative_unmet: requested - completed,
+        final_away: away.into_iter().collect(),
+    })
+}
+fn bind(g06: &[u8], g08: &[u8], g09: &[u8]) -> Result<Value> {
+    if digest(g06) != G06_SHA || digest(g08) != G08_SHA || digest(g09) != G09_SHA {
+        return Err("G10 predecessor SHA mismatch".into());
+    }
+    let a: Value = serde_json::from_slice(g06).map_err(|e| e.to_string())?;
+    let b: Value = serde_json::from_slice(g08).map_err(|e| e.to_string())?;
+    let c: Value = serde_json::from_slice(g09).map_err(|e| e.to_string())?;
+    if a["original_v03"] != "BLOCKED_UNCHANGED"
+        || b["selected_identity"] != road::IDENTITY
+        || c["selected_identity"] != road::IDENTITY
+        || c["status"] != "INTEGRATED_SCOPED_NOT_RELEASE"
+    {
+        return Err("G10 predecessor semantics".into());
+    }
+    Ok(
+        json!({"model_identity":road::IDENTITY,"scenario_identity":CITY,"original_service_sha256":G06_SHA,"selection_sha256":G08_SHA,
+        "integration_sha256":G09_SHA,"original_all_mode_bound":a["original_all_mode_bound"],
+        "original_unsupported_legs":a["source_unsupported_legs_native"],"original_transport_ticks":0,"original_v03":"BLOCKED_UNCHANGED"}),
+    )
+}
+fn specs(profile: Profile) -> [Spec; 7] {
+    let x = Spec::baseline(profile, 19);
+    [
+        x,
+        Spec { step_ticks: 4, ..x },
+        Spec { step_ticks: 8, ..x },
+        Spec { segments: 2, ..x },
+        Spec { segments: 4, ..x },
+        Spec {
+            velocity: Velocity::Bin2,
+            ..x
+        },
+        Spec {
+            velocity: Velocity::Bin4,
+            ..x
+        },
+    ]
+}
+pub fn heldout(g06: &[u8], g08: &[u8], g09: &[u8]) -> Result<Value> {
+    let binding = bind(g06, g08, g09)?;
+    let mut cases = vec![];
+    for profile in [Profile::Weekday, Profile::Weekend] {
+        for spec in specs(profile) {
+            match case_for(spec) {
+                Ok(x) => cases.push(json!({"status":x.status,"spec":spec,"case":x})),
+                Err(e) => cases.push(json!({"status":"BLOCKED","spec":spec,"error":e})),
+            }
+        }
+    }
+    let reached = cases
+        .iter()
+        .filter(|x| x["status"] == "EXECUTED_FOR_RESEARCH")
+        .count();
+    Ok(
+        json!({"schema":"metroflow_akm2_g10_heldout_v0","binding":binding,
+        "scope":"new compact geometry and synthetic weekday/weekend; same selected P1 mobility; space and velocity sensitivity not common continuum/backend equivalence",
+        "status":if reached==14{"EXECUTED_FOR_RESEARCH"}else{"PARTIAL_RESEARCH"},"reached":reached,"cases":cases,
+        "constants":{"cutoff_s":H,"end_s":END,"slow_s":SLOW,"initial":P0,"inflow":INFLOW,"threshold_s":THRESHOLD,"dwell_s":DWELL/TICKS,
+            "ticks_per_s":TICKS,"seat_capacity":SEATS,"lengths":road::COMPACT_LENGTH,"xy":XY}}),
+    )
+}
+pub fn stress(g06: &[u8], g08: &[u8], g09: &[u8], population: usize) -> Result<Value> {
+    let binding = bind(g06, g08, g09)?;
+    if ![48, 192, 768, 3072].contains(&population) {
+        return Err("stress population not in preregistered ladder".into());
+    }
+    let spec = Spec {
+        step_ticks: 8,
+        ..Spec::baseline(Profile::Weekday, 19)
+    };
+    let result = window_for(spec, population, &BTreeSet::new());
+    Ok(match result {
+        Ok(w) => {
+            json!({"schema":"metroflow_akm2_g10_stress_v0","binding":binding,"population":population,"status":"EXECUTED_FOR_RESEARCH",
+            "scope":"fixed corridor/slots/horizon; incomplete state retained; no further epoch","window":w})
+        }
+        Err(e) => {
+            json!({"schema":"metroflow_akm2_g10_stress_v0","binding":binding,"population":population,"status":"BLOCKED","error":e})
+        }
+    })
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct District {
+    index: usize,
+    spec: Spec,
+    status: String,
+    error: Option<String>,
+    requested: usize,
+    completed: usize,
+    cutoff_completed: usize,
+    access: f64,
+    carriers: usize,
+    passages: usize,
+    checked_ticks: u64,
+    clock_updates: u64,
+    peak_rows: usize,
+    away: usize,
+    drained: bool,
+    full_receipt_sha256: Option<String>,
+}
+fn district(index: usize) -> District {
+    let spec = Spec {
+        step_ticks: 8,
+        ..Spec::baseline(
+            if index % 2 == 0 {
+                Profile::Weekday
+            } else {
+                Profile::Weekend
+            },
+            1000 + index as u64,
+        )
+    };
+    match window_for(spec, P0, &BTreeSet::new()) {
+        Ok(w) => {
+            let hash = serde_json::to_vec(&w).map(|x| digest(&x));
+            let x = &w.data;
+            District {
+                index,
+                spec,
+                status: if hash.is_ok() {
+                    "EXECUTED_FOR_RESEARCH"
+                } else {
+                    "BLOCKED"
+                }
+                .into(),
+                error: hash.as_ref().err().map(ToString::to_string),
+                requested: 2 * P0,
+                completed: x.final_access.completed,
+                cutoff_completed: x.access.completed,
+                access: x.access.realized,
+                carriers: x.fleet.carriers.len(),
+                passages: x.fleet.passages.len(),
+                checked_ticks: x.fleet.checked_ticks,
+                clock_updates: x.fleet.clocks.iter().map(|c| c.updates).sum(),
+                peak_rows: x.fleet.peak_rows,
+                away: x.final_away.len(),
+                drained: x.fleet.drained && x.fleet.credit_drained,
+                full_receipt_sha256: hash.ok(),
+            }
+        }
+        Err(e) => District {
+            index,
+            spec,
+            status: "BLOCKED".into(),
+            error: Some(e),
+            requested: 2 * P0,
+            completed: 0,
+            cutoff_completed: 0,
+            access: 0.,
+            carriers: 0,
+            passages: 0,
+            checked_ticks: 0,
+            clock_updates: 0,
+            peak_rows: 0,
+            away: 0,
+            drained: false,
+            full_receipt_sha256: None,
+        },
+    }
+}
+pub fn scale(g06: &[u8], g08: &[u8], g09: &[u8], count: usize, threads: usize) -> Result<Value> {
+    let binding = bind(g06, g08, g09)?;
+    if ![1, 16, 128, 512, 2048].contains(&count)
+        || !matches!(threads, 1 | 4)
+        || threads == 1 && count != 16
+    {
+        return Err("scale domain".into());
+    }
+    let pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(threads)
+        .build()
+        .map_err(|e| e.to_string())?;
+    let rows: Vec<_> = pool.install(|| (0..count).into_par_iter().map(district).collect());
+    let reached = rows
+        .iter()
+        .filter(|x| x.status == "EXECUTED_FOR_RESEARCH")
+        .count();
+    let complete = reached == count;
+    let sum_access = rows
+        .iter()
+        .map(|x| x.access * x.requested as f64)
+        .sum::<f64>();
+    Ok(
+        json!({"schema":"metroflow_akm2_g10_product_v0","binding":binding,
+        "scope":"independent district workload product, each component actually executed; not connected city or synthetic multiplication of one receipt",
+        "status":if complete{"EXECUTED_FOR_RESEARCH"}else{"PARTIAL_RESEARCH"},
+        "threads":threads,"district_count":count,"districts_reached":reached,"residents":count*P0,"directed_links":count*12,
+        "requested":count*2*P0,"completed":complete.then(||rows.iter().map(|x|x.completed).sum::<usize>()),
+        "cutoff_completed":complete.then(||rows.iter().map(|x|x.cutoff_completed).sum::<usize>()),
+        "access":complete.then(||sum_access/(count*2*P0) as f64),
+        "carriers":rows.iter().map(|x|x.carriers).sum::<usize>(),"passages":rows.iter().map(|x|x.passages).sum::<usize>(),
+        "checked_ticks":rows.iter().map(|x|x.checked_ticks).sum::<u64>(),"clock_updates":rows.iter().map(|x|x.clock_updates).sum::<u64>(),
+        "max_component_peak_rows":rows.iter().map(|x|x.peak_rows).max(),"all_drained":rows.iter().all(|x|x.drained),
+        "districts":rows}),
+    )
+}
