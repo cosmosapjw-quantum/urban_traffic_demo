@@ -2072,3 +2072,5 @@ mod routed;
 pub use routed::{execute_routed, LinkPassage, PassagePolicy, RouteChange, RoutedRun};
 
 mod manifest_index;
+
+pub mod connected_scale;
