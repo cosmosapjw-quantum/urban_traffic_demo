@@ -659,3 +659,103 @@ fn windows(d: &BTreeMap<String, Value>) -> Result<Vec<WindowResult>> {
     require(out.len() == 82, "window count")?;
     Ok(out)
 }
+
+fn quality_delta(p: f64, q: Option<f64>, r: f64, s: Option<f64>) -> Result<Value> {
+    if let (Some(q), Some(s)) = (q, s) {
+        let count = (r - p) * (s + q) / 2.;
+        let quality = (s - q) * (r + p) / 2.;
+        require(
+            near(count + quality, r * s - p * q),
+            "bilinear decomposition",
+        )?;
+        Ok(json!({"completion_component":count,"quality_component":quality,"total":r*s-p*q}))
+    } else {
+        Ok(Value::Null)
+    }
+}
+fn comparisons(rows: &[WindowResult]) -> Result<Vec<Value>> {
+    let mut out = vec![];
+    for a in rows
+        .iter()
+        .filter(|w| w.dataset == "G09" && w.spec["service"] == "OutOnly")
+    {
+        let b = rows
+            .iter()
+            .find(|w| {
+                w.dataset == "G09"
+                    && w.spec["service"] == "Paired"
+                    && w.spec["information"] == a.spec["information"]
+                    && w.spec["step_ticks"] == a.spec["step_ticks"]
+                    && w.epoch == a.epoch
+            })
+            .ok_or("paired comparator absent")?;
+        let x = &a.at_cutoff.score;
+        let y = &b.at_cutoff.score;
+        require(
+            x.population == y.population,
+            "unmatched comparison population",
+        )?;
+        let leg = quality_delta(
+            x.leg_completion,
+            x.leg_quality,
+            y.leg_completion,
+            y.leg_quality,
+        )?;
+        let chain = quality_delta(
+            x.chain_completion,
+            x.chain_quality,
+            y.chain_completion,
+            y.chain_quality,
+        )?;
+        if !leg.is_null() {
+            require(
+                near(val(&leg["total"])?, y.leg_score - x.leg_score),
+                "leg decomposition mismatch",
+            )?;
+        }
+        if !chain.is_null() {
+            require(
+                near(val(&chain["total"])?, y.chain_score - x.chain_score),
+                "chain decomposition mismatch",
+            )?;
+        }
+        out.push(json!({"reference":a.spec,"comparison":b.spec,"epoch":a.epoch,"population":x.population,
+            "leg_delta":y.leg_score-x.leg_score,"chain_delta":y.chain_score-x.chain_score,"leg_decomposition":leg,"chain_decomposition":chain,
+            "scope":"same requested IDs; history/location may differ; descriptive, not causal attribution"}));
+    }
+    require(out.len() == 18, "paired comparison count")?;
+    Ok(out)
+}
+fn original(d: &BTreeMap<String, Value>) -> Result<Value> {
+    let r = input(d, G06, "C07_service.json")?;
+    let o = &r["original"];
+    let b = &r["original_all_mode_bound"];
+    let q = uint(&r["quanta_per_person"])?;
+    let n = uint(&o["bus_person_demand_q"])?;
+    let c = uint(&o["parent_aware_fixed_ceiling_q"])?;
+    require(
+        q > 0
+            && n > 0
+            && c <= n
+            && uint(&o["full_bus_activity_chain_ceiling_q"])? == 0
+            && uint(&o["reverse_od_count"])? == 0,
+        "original service bound",
+    )?;
+    let upper = val(&b["optimistic_completion_ceiling"][0])?;
+    let requested = val(&b["requested"][0])?;
+    let lower = val(&b["uncompleted_lower_bound"][0])?;
+    require(
+        near(upper + lower, requested) && near(c as f64 / q as f64, val(&b["bus_person_ceiling"])?),
+        "original unit ledger",
+    )?;
+    let bus = c as f64 / n as f64;
+    Ok(
+        json!({"manifest_sha256":r["manifest_sha256"],"original_calendar_legs":r["calendar_legs"],
+        "unsupported_legs":r["source_unsupported_legs_native"],"original_all_mode_bound":b,
+        "bus_person_demand_q":n,"bus_parent_ceiling_q":c,"quanta_per_person":q,
+        "bus_leg_score_upper":bus,"bus_chain_score_upper":0.,"all_person_leg_score_upper":upper/requested,
+        "hypothetical_bus_effective_cost_lower_s_T120":(bus>0.).then(||-T*bus.ln()),
+        "conditional_alternative_separate":r["alternative_bus_intent_ledger"],
+        "scope":"necessary static support ceilings under original direct registry, nonnegative ages; not observed city access or completion"}),
+    )
+}
