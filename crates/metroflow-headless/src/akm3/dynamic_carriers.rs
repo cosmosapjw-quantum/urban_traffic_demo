@@ -1498,3 +1498,401 @@ mod run_tests {
         std::fs::remove_file(path).unwrap();
     }
 }
+
+use crate::service_feasibility as g06;
+use serde_json::{json, Value};
+const K06_SHA: &str = "a511ba481344f6dcaf27ff6f0517344a80ca4ddc386f942c29d44a76399c5fba";
+fn array(v: &Value) -> Result<&Vec<Value>> {
+    v.as_array().ok_or("expected array".into())
+}
+fn string(v: &Value) -> Result<&str> {
+    v.as_str().ok_or("expected string".into())
+}
+fn int(v: &Value) -> Result<u64> {
+    v.as_u64().ok_or("expected integer".into())
+}
+fn node_id(xs: &mut Vec<String>, s: &str) -> usize {
+    if let Some(i) = xs.iter().position(|x| x == s) {
+        i
+    } else {
+        let i = xs.len();
+        xs.push(s.into());
+        i
+    }
+}
+fn add_valley_trip(
+    input: &mut Input,
+    s: &g06::Source,
+    raw: &Value,
+    arcs: &BTreeMap<String, (String, String, f64)>,
+    class: Class,
+) -> Result<usize> {
+    let p = array(&raw["path"])?
+        .iter()
+        .map(|a| Ok(string(a)?.to_owned()))
+        .collect::<Result<Vec<_>>>()?;
+    let od = (
+        string(&raw["from"])?.to_owned(),
+        string(&raw["to"])?.to_owned(),
+    );
+    // Existing Source checks exact directed endpoints and allowed turns.
+    s.path_cost(&od, &p)?;
+    let mut path = Vec::new();
+    for a in p {
+        let (o, d, length) = arcs.get(&a).ok_or("unknown source road arc")?;
+        if !length.is_finite() || *length <= 0. || *length > 99990. {
+            return Err("original length outside aligned domain".into());
+        }
+        let from = node_id(&mut input.stops, o);
+        let to = node_id(&mut input.stops, d);
+        let len = ((*length / 10.).ceil() as u64) * 10;
+        let edge = if let Some(i) = input.edges.iter().position(|x| x.id == a) {
+            i
+        } else {
+            let i = input.edges.len();
+            input.edges.push(Edge {
+                id: a,
+                from,
+                to,
+                length_m: len,
+                original_length_bits: Some(length.to_bits()),
+            });
+            i
+        };
+        path.push(edge);
+    }
+    let from = input.edges[path[0]].from;
+    let to = input.edges[*path.last().unwrap()].to;
+    let vehicle = node_id(&mut input.vehicle_ids, string(&raw["vehicle"])?);
+    let r = Trip {
+        id: string(&raw["id"])?.to_owned(),
+        vehicle,
+        class,
+        path,
+        from,
+        to,
+        depart: int(&raw["depart"])?
+            .checked_sub(input.absolute_start)
+            .ok_or("departure before window")?,
+        seats_q: int(&raw["seat_q"])?,
+        cargo_g: int(&raw["cargo_g"])?,
+        enabled: true,
+    };
+    let i = input.trips.len();
+    input.trips.push(r);
+    Ok(i)
+}
+pub fn valley(manifest: &[u8], k06: &[u8]) -> Result<Input> {
+    if hash_bytes(k06) != K06_SHA {
+        return Err("K06 matrix identity".into());
+    }
+    let source = g06::read_source(manifest)?;
+    let m: Value = serde_json::from_slice(manifest).map_err(|e| e.to_string())?;
+    let cert: Value = serde_json::from_slice(k06).map_err(|e| e.to_string())?;
+    let arm = &cert["arms"][1];
+    if arm["arm"] != "RobustRed" {
+        return Err("unexpected K06 registered arm".into());
+    }
+    let r = &arm["receipt"];
+    let registry = &r["registry"];
+    let st = &m["static"];
+    let ids = array(&st["link_ids"])?;
+    let groups = array(&st["groups"])?;
+    if ids.len() != groups.len() {
+        return Err("source geometry shape".into());
+    }
+    let lengths = ids
+        .iter()
+        .zip(groups)
+        .map(|(id, g)| {
+            Ok((
+                string(id)?.to_owned(),
+                g[0].as_f64().ok_or("source length")?,
+            ))
+        })
+        .collect::<Result<BTreeMap<_, _>>>()?;
+    let mut arcs = BTreeMap::new();
+    for a in array(&st["route_arcs"])? {
+        let id = string(&a[0])?.to_owned();
+        arcs.insert(
+            id.clone(),
+            (
+                string(&a[1])?.into(),
+                string(&a[2])?.into(),
+                *lengths.get(&id).ok_or("source arc geometry")?,
+            ),
+        );
+    }
+    let mut input = Input {
+        name: "valley_k06_first2_groups_first2_cargo".into(),
+        absolute_start: 43200 * HZ,
+        horizon: 43200 * HZ,
+        step: 4,
+        stops: vec![],
+        edges: vec![],
+        vehicle_ids: vec![],
+        trips: vec![],
+        people: vec![],
+        cargo: vec![],
+        incidents: vec![],
+        original_source_sha256: Some(g06::SOURCE_SHA.into()),
+        original_registry_sha256: Some(string(&r["registry_sha256"])?.into()),
+        original_bus_unassessed_trip_q: 0,
+        original_cargo_unassessed_g: 0,
+    };
+    let mut selected = BTreeSet::new();
+    for (g, a) in array(&registry["groups"])?
+        .iter()
+        .zip(array(&r["passenger"]["groups"])?)
+        .take(2)
+    {
+        let od = (
+            string(&g["od"][0])?.to_owned(),
+            string(&g["od"][1])?.to_owned(),
+        );
+        let mut rides = Vec::new();
+        for x in array(&g["connections"])? {
+            rides.push(add_valley_trip(&mut input, &source, x, &arcs, Class::Bus)?);
+        }
+        if rides.len() != 4 {
+            return Err("missing fixed K06 round trip".into());
+        }
+        let cs = source
+            .cohorts
+            .iter()
+            .filter(|c| !c.intrazonal && c.origin == od.0 && c.destination == od.1)
+            .collect::<Vec<_>>();
+        if sum(cs.iter().map(|c| c.mass_q))? != int(&a["demand_q"])?
+            || cs.len() != int(&a["cohort_count"])? as usize
+        {
+            return Err("source cohort group mismatch".into());
+        }
+        for c in cs {
+            if !selected.insert(c.id) {
+                return Err("duplicate selected source cohort".into());
+            }
+            input.people.push(Person {
+                id: format!("c{}", c.id),
+                class: Class::Bus,
+                q: c.mass_q,
+                legs: vec![
+                    Leg {
+                        rides: rides[..2].to_vec(),
+                        release: c.outward[1] * HZ,
+                        access_in: c.origin_access_s * HZ,
+                        access_out: c.destination_access_s * HZ,
+                        dwell_before: 0,
+                    },
+                    Leg {
+                        rides: rides[2..].to_vec(),
+                        release: c.home[1] * HZ,
+                        access_in: c.destination_access_s * HZ,
+                        access_out: c.origin_access_s * HZ,
+                        dwell_before: source.dwell_s * HZ,
+                    },
+                ],
+            });
+        }
+    }
+    if input.people.len() != 6 {
+        return Err("unexpected selected source cohorts".into());
+    }
+    // Keep all four K06 freight connections for the first two actual requests.
+    for x in array(&registry["freight_connections"])?.iter().take(4) {
+        add_valley_trip(&mut input, &source, x, &arcs, Class::Truck)?;
+    }
+    if input.trips.len() != 12 {
+        return Err("subset run count".into());
+    }
+    for row in array(&r["freight"]["rows"])? {
+        if let Some(id) = row["loaded_run"].as_str() {
+            if let Some(run) = input.trips.iter().position(|x| x.id == id) {
+                let req = &row["request"];
+                let grams = int(&req["grams"])?;
+                if grams != int(&row["assigned_g"])? {
+                    return Err("source cargo allocation mismatch".into());
+                }
+                input.cargo.push(Cargo {
+                    id: string(&req["id"])?.into(),
+                    grams,
+                    run,
+                    ready: 57600 * HZ,
+                });
+            }
+        }
+    }
+    if input.cargo.len() != 2 || sum(input.cargo.iter().map(|x| x.grams))? != 70400 {
+        return Err("subset cargo mass".into());
+    }
+    // Additional explicitly authored empty car shares the first source path; not counted in original demand.
+    let mut bg = input.trips[0].clone();
+    bg.id = "authored-empty-background-car".into();
+    bg.vehicle = input.vehicle_ids.len();
+    bg.class = Class::Car;
+    bg.seats_q = 0;
+    input.vehicle_ids.push(bg.id.clone());
+    input.trips.push(bg);
+    let selected_trip = sum(input.people.iter().map(|p| 2 * p.q))?;
+    input.original_bus_unassessed_trip_q = (30000 * Q)
+        .checked_sub(selected_trip)
+        .ok_or("source bus mass")?;
+    input.original_cargo_unassessed_g = source
+        .cargo_millikg
+        .checked_sub(sum(input.cargo.iter().map(|c| c.grams))?)
+        .ok_or("source cargo mass")?;
+    input.check()?;
+    Ok(input)
+}
+fn stable_run(run: Run) -> Value {
+    json!({"input":run.input,"physical":run.physical,"work":run.work,"checkpoint":run.checkpoint})
+}
+pub fn matrix(manifest: &[u8], k06: &[u8], cpdir: &Path) -> Result<Value> {
+    fs::create_dir_all(cpdir).map_err(|e| e.to_string())?;
+    let mut rows = Vec::new();
+    let mut configs = vec![
+        ("robust_clear", 4),
+        ("robust_red", 4),
+        ("tight_clear", 4),
+        ("tight_red", 4),
+        ("scarce_red", 4),
+        ("outonly_red", 4),
+        ("robust_red", 1),
+        ("robust_red", 2),
+    ];
+    for (name, step) in configs.drain(..) {
+        let x = small(name, step)?;
+        let checkpoint = if name == "robust_red" && step == 4 {
+            Some((cpdir.join("small_inflight.json"), 12 * HZ))
+        } else {
+            None
+        };
+        let run = execute(
+            &x,
+            CalendarMode::Indexed,
+            checkpoint.as_ref().map(|(p, t)| (p.as_path(), *t)),
+            None,
+        )?;
+        if let Some((p, _)) = &checkpoint {
+            let st = load(&x, p)?;
+            if !st.vehicles.iter().any(|x| x.active.is_some())
+                || !st
+                    .people
+                    .iter()
+                    .any(|x| matches!(x.phase, Phase::On { .. }))
+                || !st.cargo.iter().any(|x| matches!(x, CargoState::On { .. }))
+            {
+                return Err("checkpoint lacks active manifests".into());
+            }
+            let other = execute(&x, CalendarMode::Indexed, None, Some(p))?;
+            if other.physical != run.physical {
+                return Err("small restart mismatch".into());
+            }
+            fs::write(
+                cpdir.join("small_input.json"),
+                serde_json::to_vec(&x).map_err(|e| e.to_string())?,
+            )
+            .map_err(|e| e.to_string())?;
+        }
+        rows.push(stable_run(run));
+    }
+    let x = valley(manifest, k06)?;
+    let p = cpdir.join("valley_inflight.json");
+    let run = execute(&x, CalendarMode::Indexed, Some((&p, HZ)), None)?;
+    let st = load(&x, &p)?;
+    if !st.vehicles.iter().any(|x| x.active.is_some())
+        || !st
+            .people
+            .iter()
+            .any(|x| matches!(x.phase, Phase::On { .. }))
+    {
+        return Err("Valley checkpoint lacks live riders".into());
+    }
+    let other = execute(&x, CalendarMode::Indexed, None, Some(&p))?;
+    if other.physical != run.physical {
+        return Err("Valley restart mismatch".into());
+    }
+    fs::write(
+        cpdir.join("valley_input.json"),
+        serde_json::to_vec(&x).map_err(|e| e.to_string())?,
+    )
+    .map_err(|e| e.to_string())?;
+    rows.push(stable_run(run));
+    let v = |i: usize, field: &str| rows[i]["physical"]["bus"][field].as_u64().unwrap();
+    if !(v(0, "completed_chain_q") > 0
+        && v(1, "completed_chain_q") > 0
+        && v(2, "completed_chain_q") > 0
+        && v(3, "completed_chain_q") == 0
+        && v(4, "completed_chain_q") > 0
+        && v(4, "completed_chain_q") < v(1, "completed_chain_q")
+        && v(5, "completed_chain_q") == 0)
+    {
+        return Err(format!(
+            "registered discrimination failed {:?}",
+            (0..6)
+                .map(|i| v(i, "completed_chain_q"))
+                .collect::<Vec<_>>()
+        ));
+    }
+    if rows
+        .iter()
+        .any(|r| r["physical"]["delivered_cargo_g"].as_u64().unwrap() == 0)
+        || rows[1]["work"]["mixed_class_steps"].as_u64().unwrap() == 0
+        || v(8, "completed_chain_q") == 0
+    {
+        return Err("missing actual shared/bus/cargo witness".into());
+    }
+    Ok(
+        json!({"schema":"metroflow_akm3_k07_matrix_v0","model_identity":ID,"status":"DYNAMIC_CARRIER_MANIFEST_SCOPED","scope":"aligned rank footprint network, authored synthetic lab and original-derived two OD/two cargo subset; actual tail arrivals, no original city run",
+ "original_v03":"BLOCKED_UNCHANGED","release_accepted":false,"original_transport_ticks":0,"quanta_per_person":Q,"base_ticks_per_second":HZ,
+ "original_all_mode_scope":{"bus_person_trips":30000,"car_person_trips_unassessed":72000,"noncar_person_trips_unassessed":18000,"cargo_requested_g":1000000},
+ "carrier_gate":true,"owner_gate":true,"checkpoint_gate":true,"network_runs":rows.len(),"network_rows":rows}),
+    )
+}
+pub fn summary(raw: &[u8]) -> Result<Value> {
+    let m: Value = serde_json::from_slice(raw).map_err(|e| e.to_string())?;
+    if m["schema"] != "metroflow_akm3_k07_matrix_v0"
+        || m["model_identity"] != ID
+        || m["release_accepted"] != false
+    {
+        return Err("matrix identity".into());
+    }
+    let mut rows = Vec::new();
+    for r in array(&m["network_rows"])? {
+        let x = &r["input"];
+        let p = &r["physical"];
+        rows.push(json!({"name":x["name"],"step":x["step"],"horizon":x["horizon"],"absolute_start":x["absolute_start"],"input_sha":p["input_sha"],"state_sha":p["state_sha"],
+  "edges":array(&x["edges"])?.len(),"physical_vehicles":array(&x["vehicle_ids"])?.len(),"run_count":array(&x["trips"])?.len(),"bus":p["bus"],"car":p["car"],"requested_cargo_g":p["requested_cargo_g"],"delivered_cargo_g":p["delivered_cargo_g"],"waiting_cargo_g":p["waiting_cargo_g"],"loaded_cargo_g":p["loaded_cargo_g"],
+  "completed_runs":p["completed_runs"],"active_runs":p["active_runs"],"cancelled_runs":p["cancelled_runs"],"disabled_runs":p["disabled_runs"],"mixed_class_steps":r["work"]["mixed_class_steps"],"checkpoint":r["checkpoint"],
+  "original_bus_unassessed_trip_q":x["original_bus_unassessed_trip_q"],"original_cargo_unassessed_g":x["original_cargo_unassessed_g"]}));
+    }
+    Ok(
+        json!({"schema":"metroflow_akm3_k07_summary_v0","model_identity":ID,"status":m["status"],"scope":m["scope"],"original_v03":m["original_v03"],"release_accepted":false,"original_transport_ticks":0,
+ "owner_gate":m["owner_gate"],"carrier_gate":m["carrier_gate"],"checkpoint_gate":m["checkpoint_gate"],"network_runs":m["network_runs"],"quanta_per_person":Q,"base_ticks_per_second":HZ,"network_rows":rows}),
+    )
+}
+pub fn bench(manifest: &[u8], k06: &[u8]) -> Result<Value> {
+    let x = valley(manifest, k06)?;
+    let mut trials = Vec::new();
+    let mut reference = None;
+    for pair in 0..3 {
+        for mode in if pair % 2 == 0 {
+            [CalendarMode::Scan, CalendarMode::Indexed]
+        } else {
+            [CalendarMode::Indexed, CalendarMode::Scan]
+        } {
+            let r = execute(&x, mode, None, None)?;
+            let hash = sha(&r.physical)?;
+            if let Some(p) = &reference {
+                if p != &hash {
+                    return Err("same-model calendar mismatch".into());
+                }
+            } else {
+                reference = Some(hash.clone());
+            }
+            trials.push(json!({"pair":pair,"mode":mode,"wall_s":r.wall_s,"work":r.work,"physical_sha256":hash}));
+        }
+    }
+    Ok(
+        json!({"schema":"metroflow_akm3_k07_bench_v0","status":"EXACT_SAME_PHYSICS","same_physics":true,"scope":"actual original-derived two OD and two cargo subset, full model window incl init and final state, excludes source construction and output JSON","trials":trials}),
+    )
+}
