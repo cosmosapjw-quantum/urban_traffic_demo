@@ -415,6 +415,7 @@ struct Scratch {
     staged: Vec<VecDeque<Span>>,
     departures: Vec<usize>,
     arrivals: Vec<usize>,
+    manifest: Option<manifest_index::ManifestIndex>,
 }
 impl Scratch {
     fn new(n: usize) -> Self {
@@ -427,6 +428,7 @@ impl Scratch {
             staged: vec![VecDeque::new(); n],
             departures: Vec::new(),
             arrivals: Vec::new(),
+            manifest: None,
         }
     }
 }
@@ -504,40 +506,62 @@ impl State {
         });
     }
     fn settle(&mut self, input: &Input) -> Result<()> {
-        let t = self.tick;
         for i in 0..self.people.len() {
-            let p = &input.people[i];
-            let st = &mut self.people[i];
-            if let Phase::Egress { due } = st.phase {
-                if due > t {
-                    continue;
-                }
-                if due != t {
-                    return Err("missed egress clock".into());
-                }
-                let r = *p.legs[st.leg].rides.last().ok_or("empty completed leg")?;
-                st.completed.push(t);
-                st.leg += 1;
-                st.ride = 0;
-                if st.leg == p.legs.len() {
-                    st.phase = Phase::Done;
-                } else {
-                    let l = &p.legs[st.leg];
-                    let abs = t
-                        .checked_add(input.absolute_start)
-                        .ok_or("absolute clock overflow")?;
-                    st.phase = Phase::Waiting {
-                        ready: next_ready(l.release, abs, l.dwell_before, l.access_in)?
-                            .checked_sub(input.absolute_start)
-                            .ok_or("relative readiness underflow")?,
-                    };
-                }
-                self.event(t, Kind::LegComplete, r, Some(i));
-            }
+            self.settle_one(input, i)?;
         }
         Ok(())
     }
-    fn dispatch(&mut self, input: &Input, r: usize) -> Result<()> {
+    fn settle_indexed(
+        &mut self,
+        input: &Input,
+        index: &mut manifest_index::ManifestIndex,
+    ) -> Result<()> {
+        for i in index.take_due(self.tick)? {
+            if self.people[i].phase != (Phase::Egress { due: self.tick }) {
+                return Err("indexed egress mismatch".into());
+            }
+            self.settle_one(input, i)?;
+        }
+        Ok(())
+    }
+    fn settle_one(&mut self, input: &Input, i: usize) -> Result<()> {
+        let t = self.tick;
+        let p = &input.people[i];
+        let st = &mut self.people[i];
+        if let Phase::Egress { due } = st.phase {
+            if due > t {
+                return Ok(());
+            }
+            if due != t {
+                return Err("missed egress clock".into());
+            }
+            let r = *p.legs[st.leg].rides.last().ok_or("empty completed leg")?;
+            st.completed.push(t);
+            st.leg += 1;
+            st.ride = 0;
+            if st.leg == p.legs.len() {
+                st.phase = Phase::Done;
+            } else {
+                let l = &p.legs[st.leg];
+                let abs = t
+                    .checked_add(input.absolute_start)
+                    .ok_or("absolute clock overflow")?;
+                st.phase = Phase::Waiting {
+                    ready: next_ready(l.release, abs, l.dwell_before, l.access_in)?
+                        .checked_sub(input.absolute_start)
+                        .ok_or("relative readiness underflow")?,
+                };
+            }
+            self.event(t, Kind::LegComplete, r, Some(i));
+        }
+        Ok(())
+    }
+    fn dispatch(
+        &mut self,
+        input: &Input,
+        r: usize,
+        mut index: Option<&mut manifest_index::ManifestIndex>,
+    ) -> Result<()> {
         let trip = &input.trips[r];
         let t = self.tick;
         if trip.depart != t || self.runs[r].status != RunStatus::Planned {
@@ -563,7 +587,14 @@ impl State {
         self.runs[r].actual_depart = Some(t);
         self.event(t, Kind::Dispatch, r, None);
         let mut seats = trip.seats_q;
-        for i in 0..self.people.len() {
+        let n = index
+            .as_ref()
+            .map_or(self.people.len(), |x| x.riders[r].len());
+        if let Some(x) = index.as_deref_mut() {
+            x.work.rider_checks += n as u64;
+        }
+        for j in 0..n {
+            let i = index.as_ref().map_or(j, |x| x.riders[r][j]);
             let st = &mut self.people[i];
             let p = &input.people[i];
             if let Phase::Waiting { ready } = st.phase {
@@ -579,7 +610,14 @@ impl State {
         let abs = t
             .checked_add(input.absolute_start)
             .ok_or("cargo clock overflow")?;
-        for i in 0..self.cargo.len() {
+        let n = index
+            .as_ref()
+            .map_or(self.cargo.len(), |x| x.cargo[r].len());
+        if let Some(x) = index.as_deref_mut() {
+            x.work.cargo_checks += n as u64;
+        }
+        for j in 0..n {
+            let i = index.as_ref().map_or(j, |x| x.cargo[r][j]);
             let c = &input.cargo[i];
             if self.cargo[i] == CargoState::Waiting
                 && c.run == r
@@ -603,7 +641,12 @@ impl State {
         )?;
         Ok(())
     }
-    fn arrive(&mut self, input: &Input, r: usize) -> Result<()> {
+    fn arrive(
+        &mut self,
+        input: &Input,
+        r: usize,
+        mut index: Option<&mut manifest_index::ManifestIndex>,
+    ) -> Result<()> {
         let t = self.tick;
         let trip = &input.trips[r];
         let st = &mut self.runs[r];
@@ -631,9 +674,11 @@ impl State {
             }
             st.ride += 1;
             if st.ride == l.rides.len() {
-                st.phase = Phase::Egress {
-                    due: t.checked_add(l.access_out).ok_or("egress overflow")?,
-                };
+                let due = t.checked_add(l.access_out).ok_or("egress overflow")?;
+                st.phase = Phase::Egress { due };
+                if let Some(x) = index.as_deref_mut() {
+                    x.insert_due(due, i);
+                }
             } else {
                 st.phase = Phase::Waiting {
                     ready: t.checked_add(CHANGE).ok_or("transfer overflow")?,
@@ -669,7 +714,11 @@ impl State {
         w: &mut Work,
         mut routed: Option<&mut routed::Session<'_>>,
     ) -> Result<()> {
-        self.settle(input)?;
+        if let Some(index) = s.manifest.as_mut() {
+            self.settle_indexed(input, index)?;
+        } else {
+            self.settle(input)?;
+        }
         let t = self.tick;
         let end = t.checked_add(input.step).ok_or("tick overflow")?;
         if end > input.horizon {
@@ -685,7 +734,7 @@ impl State {
             w,
         )?;
         for &r in &s.departures {
-            self.dispatch(input, r)?;
+            self.dispatch(input, r, s.manifest.as_mut())?;
         }
         let n = self.ds.len();
         s.arrivals.clear();
@@ -797,7 +846,7 @@ impl State {
             r.publish(input)?;
         }
         for &r in &s.arrivals {
-            self.arrive(input, r)?;
+            self.arrive(input, r, s.manifest.as_mut())?;
         }
         w.steps += 1;
         Ok(())
@@ -819,7 +868,7 @@ impl State {
         if self.cursor != input.trips.iter().filter(|r| r.depart < self.tick).count() {
             return Err("checkpoint departure cursor".into());
         }
-        let mut intervals = vec![Vec::<(u64, u64)>::new(); self.runs.len()];
+        let mut intervals = vec![Vec::<(usize, usize, u64, u64)>::new(); self.runs.len()];
         for (i, ((d, q), p)) in self
             .ds
             .iter()
@@ -836,7 +885,7 @@ impl State {
             )?;
             for (queue, pending) in [(q, false), (p, true)] {
                 let mut prior: Option<Span> = None;
-                for &x in queue {
+                for (ordinal, &x) in queue.iter().enumerate() {
                     let r = input.trips.get(x.owner).ok_or("unknown rank owner")?;
                     if x.lo >= x.hi
                         || x.hi > r.class.rank()
@@ -852,7 +901,16 @@ impl State {
                     if prior.is_some_and(|y| y.owner == x.owner && y.hi == x.lo) {
                         return Err("noncanonical adjacent spans".into());
                     }
-                    intervals[x.owner].push((x.lo, x.hi));
+                    let pos = if pending {
+                        0
+                    } else {
+                        r.path
+                            .iter()
+                            .position(|&e| e == i)
+                            .ok_or("rank route position")?
+                            + 1
+                    };
+                    intervals[x.owner].push((pos, ordinal, x.lo, x.hi));
                     prior = Some(x);
                 }
             }
@@ -879,34 +937,15 @@ impl State {
                     if r.actual_depart != Some(p.depart) || !p.enabled {
                         return Err("run dispatch identity".into());
                     }
-                    if r.delivered > 0 {
-                        intervals[i].push((0, r.delivered));
-                    }
-                    intervals[i].sort_unstable();
-                    let mut cursor = 0;
-                    for &(a, b) in &intervals[i] {
-                        if a != cursor || a >= b {
-                            return Err("run rank gap/overlap".into());
-                        }
-                        cursor = b;
-                    }
-                    if cursor != rank {
-                        return Err("run rank not conserved".into());
-                    }
+                    intervals[i].sort_unstable_by_key(|&(pos, ordinal, _, _)| {
+                        (std::cmp::Reverse(pos), ordinal)
+                    });
                     let mut next = r.delivered;
-                    for &edge in p.path.iter().rev() {
-                        for span in self.queues[edge].iter().filter(|x| x.owner == i) {
-                            if span.lo != next {
-                                return Err("run FIFO rank order".into());
-                            }
-                            next = span.hi;
+                    for &(_, _, lo, hi) in &intervals[i] {
+                        if lo != next || hi <= lo {
+                            return Err("ordered rank partition gap/overlap".into());
                         }
-                    }
-                    for span in self.pending[p.path[0]].iter().filter(|x| x.owner == i) {
-                        if span.lo != next {
-                            return Err("pending rank order".into());
-                        }
-                        next = span.hi;
+                        next = hi;
                     }
                     if next != rank {
                         return Err("ordered rank partition".into());

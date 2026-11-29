@@ -76,3 +76,34 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod equivalence {
+    use super::*;
+    #[test]
+    fn indexed_actual_step_matches_every_state_and_egress_order() {
+        for name in ["robust_red", "tight_red", "scarce_red", "outonly_red"] {
+            let x = small(name, 4).unwrap();
+            let mut a = State::new(&x).unwrap();
+            let mut b = State::new(&x).unwrap();
+            let mut sa = Scratch::new(x.edges.len());
+            let mut sb = Scratch::new(x.edges.len());
+            sb.manifest = Some(ManifestIndex::new(&x, &b).unwrap());
+            let cal = order(&x);
+            let mut wa = Work::default();
+            let mut wb = Work::default();
+            while a.tick < x.horizon {
+                a.step(&x, &cal, CalendarMode::Indexed, &mut sa, &mut wa)
+                    .unwrap();
+                b.step(&x, &cal, CalendarMode::Indexed, &mut sb, &mut wb)
+                    .unwrap();
+                assert_eq!(a, b, "{name} tick {}", a.tick);
+            }
+            a.settle(&x).unwrap();
+            b.settle_indexed(&x, sb.manifest.as_mut().unwrap()).unwrap();
+            assert_eq!(a, b);
+            assert!(sb.manifest.as_ref().unwrap().due.is_empty());
+            assert_eq!(physical(&x, &a).unwrap(), physical(&x, &b).unwrap());
+        }
+    }
+}
