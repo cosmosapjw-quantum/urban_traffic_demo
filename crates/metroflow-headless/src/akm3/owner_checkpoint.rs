@@ -104,3 +104,47 @@ mod prefix_tests {
         assert_eq!(q[1].owner, 1);
     }
 }
+
+use crate::akm3::finite_volume::Delay;
+use rayon::prelude::*;
+/// Parallelism is read-only: indexed budgets are written to disjoint slots.
+/// Allocation and physical ownership commit remain canonical and serial.
+fn budgets(ds: &[Delay], out: &mut [(u64, u64)], pool: Option<&rayon::ThreadPool>) -> Result<()> {
+    if ds.len() != out.len() {
+        return Err("budget shape".into());
+    }
+    if let Some(pool) = pool {
+        pool.install(|| {
+            ds.par_iter()
+                .zip(out.par_iter_mut())
+                .try_for_each(|(d, o)| {
+                    *o = d.budgets()?;
+                    Ok::<(), String>(())
+                })
+        })
+    } else {
+        for (d, o) in ds.iter().zip(out) {
+            *o = d.budgets()?;
+        }
+        Ok(())
+    }
+}
+#[cfg(test)]
+mod budget_tests {
+    use super::*;
+    use crate::akm3::finite_volume::HistoryMode;
+    #[test]
+    fn parallel_budgets_equal() {
+        let ds = (0..12)
+            .map(|_| Delay::new(10, 1, 4, 100, HistoryMode::Ring).unwrap())
+            .collect::<Vec<_>>();
+        let (mut a, mut b) = (vec![(0, 0); 12], vec![(0, 0); 12]);
+        let pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(2)
+            .build()
+            .unwrap();
+        budgets(&ds, &mut a, None).unwrap();
+        budgets(&ds, &mut b, Some(&pool)).unwrap();
+        assert_eq!(a, b);
+    }
+}
