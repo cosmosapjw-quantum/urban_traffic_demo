@@ -332,3 +332,35 @@ def read_g09_lab(path: str | Path, *, expected_sha256: str | None = None) -> AKM
     if not isinstance(data.get("scope"),str) or not data["scope"]:
         raise ValueError("missing G09 scope")
     return AKMDecisionView(data["schema"],data["status"],data["model_identity"],data["scope"],digest,data)
+
+
+def read_g10_summary(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+    """Present native held-out and independent-product results, never release credit."""
+    raw=Path(path).read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest!=expected_sha256:
+        raise ValueError("G10 summary digest mismatch")
+    data=json.loads(raw,parse_constant=_reject_nonfinite)
+    if not isinstance(data,dict) or data.get("schema")!="metroflow_akm2_g10_summary_v0":
+        raise ValueError("unsupported G10 summary")
+    binding=data.get("binding")
+    if (not isinstance(binding,dict)
+        or binding.get("model_identity")!="akm2-p1-conditional-marked-clock-eta8-v0"
+        or binding.get("scenario_identity")!="akm2-g10-compact-district-v0"
+        or binding.get("original_transport_ticks")!=0
+        or binding.get("original_v03")!="BLOCKED_UNCHANGED"
+        or data.get("original_v03")!="BLOCKED_UNCHANGED"
+        or data.get("status")!="EXECUTED_FOR_RESEARCH"
+        or data.get("heldout_count")!=14 or data.get("heldout_windows")!=42
+        or data.get("scale_prefix_identity") is not True):
+        raise ValueError("G10 identity or research scope mismatch")
+    scale=data.get("scale")
+    stress=data.get("stress")
+    if (not isinstance(scale,list) or not all(isinstance(x,dict) for x in scale)
+        or [x.get("districts") for x in scale]!=[1,16,128,512,2048]
+        or not isinstance(stress,list) or not all(isinstance(x,dict) for x in stress)
+        or [x.get("population") for x in stress]!=[48,192,768,3072]):
+        raise ValueError("G10 ladder shape mismatch")
+    if not isinstance(data.get("scope"),str) or not data["scope"]:
+        raise ValueError("missing G10 scope")
+    return AKMDecisionView(data["schema"],data["status"],binding["model_identity"],data["scope"],digest,data)
