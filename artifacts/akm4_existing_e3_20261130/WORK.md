@@ -27,3 +27,6 @@ Valley original registered manifest (K09 profile/freight only); one authored con
 
 ## R10: handoff
 Implement child of K09 connected_scale, reuse real K07 indexed/fused transition, exact empty-road advance, existing authored walk law and source freight, daily activation and bypass adapter. Preserve old native consumers and original caps. C1 baseline, C2/C3 concrete state and execution, C4 fixed work contract, C5 tests and Rust runner, C6 native dispatch, C7 actual 1k/100k factorial, C8 independent audit, C9 regression, C10 disposition/backup. All stage receipts append to this evidence log, no scheduler node changes.
+
+## C1: actual baseline
+Cycle09 backup matrix byte-identical; rebuilt old K09 normal 1k dt1/8s physical/input/topology and all snapshots equal archived original K09 summary. Source and all fixed DAG hashes pinned. No new nodes.
