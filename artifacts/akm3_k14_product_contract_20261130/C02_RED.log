@@ -1,0 +1,19 @@
+
+running 1 test
+akm3::product_review::tests::exact_original_slot_and_nontransfer --- FAILED
+
+failures:
+
+---- akm3::product_review::tests::exact_original_slot_and_nontransfer stdout ----
+
+thread 'akm3::product_review::tests::exact_original_slot_and_nontransfer' (3392295) panicked at crates/metroflow-headless/src/akm3/product_review.rs:34:22:
+assertion failed: eligible(&a)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    akm3::product_review::tests::exact_original_slot_and_nontransfer
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 128 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

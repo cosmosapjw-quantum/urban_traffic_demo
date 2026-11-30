@@ -11,3 +11,5 @@ pub mod owner_checkpoint;
 pub mod timetable;
 
 pub mod dynamic_carriers;
+
+pub mod product_review;
