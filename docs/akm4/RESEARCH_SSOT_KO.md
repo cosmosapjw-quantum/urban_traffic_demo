@@ -6,3 +6,6 @@ The first cycle ledger docs/akm4/PLAN.json is closed and immutable at bcb59a6d87
 
 ## Explicit continuation (cycle 03, 2026-11-30)
 Cycle 02 closed at e69899055e052c9cc31b5afd26b6f18f235bee69; its ledger and cycle01 remain immutable. The user explicitly requests R1–R10 followed by C1–C10. ACTIVE_CYCLE=03 points to docs/akm4/cycles/03/PLAN.json. Original AKM4 proposal and all V03 product targets unchanged. Native selector update at C6. No automatic restart.
+
+## Explicit continuation (cycle 04, 2026-11-30)
+Cycle 03 closed at 1848cafc7a3f44439e74d70bfd55145ec4c11bc1. Previous ledgers remain immutable. User explicitly requests another R1–R10 followed by C1–C10. ACTIVE_CYCLE=04 points to docs/akm4/cycles/04/PLAN.json, native selector update at C6. Scope: certified affine free-branch marked rank compression and event-time observation; independent original-source support-cause census and original logical-row consumer counterexample. Original AKM4 proposal and all V03 targets unchanged. No automatic restart.
