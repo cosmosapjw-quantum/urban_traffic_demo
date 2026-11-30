@@ -1,0 +1,2905 @@
++ CARGO_BUILD_JOBS=6
++ cargo test --locked --offline -p metroflow-headless --lib
+warning: unused import: `std::collections::BTreeSet`
+ --> crates/metroflow-headless/src/akm4_footprint/midpoint.rs:3:5
+  |
+3 | use std::collections::BTreeSet;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib test) generated 2 warnings (run `cargo fix --lib -p metroflow-headless --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (target/debug/deps/metroflow_headless-686820abf50f6775)
+
+running 179 tests
+test access::tests::repeated_atoms_invalid_and_dyadic ... ok
+test active_kinetic::tests::selective_velocity_flux_carries_moving_mass_not_stopped_mass ... ok
+test active_network::tests::residual_donor_recovers_stranded_receiving_capacity ... ok
+test active_kinetic::tests::finite_characteristic_drift_distance_matches_integral ... ok
+test akm3::coupled::renewal_tests::mass_circle_matches_discrete_translation_and_renewal ... ok
+test akm3::coupled::tests::active_target_changes_actual_velocity_once ... ok
+test active_kinetic::tests::drive_switch_and_finite_speed_response_are_distinct ... ok
+test akm3::dynamic_carriers::akm4_service::shared::tests::seats_are_reused_on_disjoint_intervals ... ok
+test akm3::dynamic_carriers::akm4_service::shared::ready::source_e2::tests::causal_return_max_uses_two_windows ... ok
+test active_kinetic::tests::conditional_means_and_cone ... ok
+test active_network::tests::refined_geometry_and_policy_identity ... ok
+test akm3::dynamic_carriers::akm4_service::tests::earliest_common_pair ... ok
+test active_network::tests::physical_source_spillback_and_mixture ... ok
+test akm3::dynamic_carriers::akm4_service::shared::ready::tests::earliest_gate_includes_all_assigned_and_grid ... ok
+test active_kinetic::tests::velocity_flux_cone_and_exact_first_two_outgoing_moments ... ok
+test akm3::dynamic_carriers::akm4_service::shared::tests::one_segment_reduces_to_prior ... ok
+test akm3::dynamic_carriers::connected_scale::coupled_day::tests::no_source_is_not_accessible_and_half_qualifies ... ok
+test akm3::dynamic_carriers::budget_simd::tests::actual_history_scalar_and_auto_equal ... ok
+test akm3::dynamic_carriers::budget_simd::tests::unsigned_extreme_and_negative_lane ... ok
+test akm3::dynamic_carriers::checkpoint_adversarial_tests::malformed_interval_is_typed_error ... ok
+test akm3::dynamic_carriers::checkpoint_adversarial_tests::unaligned_egress_rejected_at_input ... ok
+test akm3::dynamic_carriers::manifest_index::tests::all_return_ride_candidates_preserve_scan_order ... ok
+test akm3::dynamic_carriers::connected_scale::coupled_day::active_restart::tests::registered_cut_rejects_unsupported ... ok
+test active_network::tests::conservation_storage_clock_and_restart ... ok
+test akm3::dynamic_carriers::connected_scale::coupled_day::tests::activation_preserves_master_and_capacity ... ok
+test akm3::dynamic_carriers::original_preflight::terminal::tests::waiting_is_not_completion_and_parent_is_not_released ... ok
+test akm3::dynamic_carriers::connected_scale::construction::native_registry_all_modes_and_actual_connected_paths ... ok
+test akm3::dynamic_carriers::connected_scale::coupled_day::tests::future_outcomes_do_not_enter_noon_access ... ok
+test akm3::dynamic_carriers::akm4_service::tests::earliest_invalid_and_overflow ... ok
+test akm3::dynamic_carriers::routed::tests::a_partial_span_cannot_change_the_route ... ok
+test akm3::dynamic_carriers::routed::adversarial_route_tests::real_routed_kernel_rejects_nonphysical_replacement ... ok
+test akm3::dynamic_carriers::original_preflight::codec_tests::framed_stream_exact_and_rejects_corruption ... ok
+test akm3::dynamic_carriers::state_tests::source_and_parent_strict ... ok
+test akm3::dynamic_carriers::terminal_tests::partial_rank_cannot_release_manifest ... ok
+test akm3::dynamic_carriers::original_preflight::codec_tests::immutable_cut_survives_atomic_replacement ... ok
+test akm3::dynamic_carriers::original_preflight::heldout_codec::tests::compressed_state_matches_legacy_canonical_and_rejects_corruption ... ok
+test akm3::dynamic_carriers::terminal_tests::readiness_uses_actual_not_prediction ... ok
+test akm3::dynamic_carriers::connected_scale::coupled_day::heldout::tests::weekend_registry_and_clock ... ok
+test akm3::dynamic_carriers::akm4_service::tests::empty_jump_and_indexed_manifest_match_existing_full_step_reference ... ok
+test akm3::dynamic_carriers::checkpoint_adversarial_tests::completed_leg_requires_all_ride_manifests ... ok
+test akm3::finite_volume::bulk_empty_tests::bulk_empty_preserves_exact_ring_after_actual_flow ... ok
+test akm3::finite_volume::checkpoint_tests::ring_checkpoint_roundtrip_and_reject_corruption ... ok
+test akm3::finite_volume::delay_tests::full_storage_does_not_destroy_ready_front ... ok
+test akm3::finite_volume::flux_tests::flux_distinguishes_free_and_receiving ... ok
+test akm3::finite_volume::weighted_law_tests::exact_projection_respects_storage_and_travel_bound ... ok
+test akm3::finite_volume::delay_tests::reject_non_aligned_geometry ... ok
+test akm3::finite_volume::fv_tests::bounded_and_conservative_fv ... ok
+test akm3::finite_volume::weighted_law_tests::extreme_dyadic_projection_is_error_not_panic ... ok
+test akm3::owner_checkpoint::prefix_tests::coalesce_same_owner_only_and_split ... ok
+test akm3::pair::graph_tests::exact_directed_counts_and_context_certificate ... ok
+test akm3::owner_checkpoint::budget_tests::parallel_budgets_equal ... ok
+test akm3::pair::matrix_tests::group_linear_spectral_mode_against_existing_eigenmode ... ok
+test akm3::dynamic_carriers::run_tests::checkpoint_inflight_exact ... ok
+test akm3::pair::observation_tests::shared_generator_constant_speed_and_vacuum_reference ... ok
+test akm3::dynamic_carriers::routed::routed_tests::observation_only_route_consumer_preserves_physics ... ok
+test akm3::pair::step_tests::homogeneous_reference_and_exact_equitable_lift ... ok
+test akm3::pair::observation_tests::one_point_and_pair_nonclosure_witnesses ... ok
+test akm3::pair::step_tests::same_arithmetic_backend_and_monotone_passage ... ok
+test akm3::product_review::tests::exact_original_slot_and_nontransfer ... ok
+test akm3::finite_volume::composition_tests::homogeneous_partition_is_exact_even_during_spillback ... ok
+test akm3::product_review::validation_tests::native_ledger_and_replay_fail_closed ... ok
+test akm3::dynamic_carriers::run_tests::actual_shared_road_and_missed_transfer ... ok
+test akm3::timetable::cuts::minimum_change_rejects_too_tight ... ok
+test akm3::timetable::cuts::fixed_cut_matches_exact_and_out_only ... ok
+test akm3::timetable::event_tests::same_stop_and_strict_lag ... ok
+test akm3::dynamic_carriers::weighted_integration::weighted_carriers_preserve_owner_and_old_state_flux ... ok
+test akm3::timetable::grouping_tests::index_preserves_exact_original_cohort_order ... ok
+test akm3::timetable::event_tests::vehicle_reuse_requires_location_and_turnaround ... ok
+test akm3::velocity_transfer::characteristic_tests::exact_flow_composition_and_historical_kinetics ... ok
+test akm3::velocity_transfer::root_tests::finite_stop_and_degenerate_reach ... ok
+test akm3::velocity_transfer::characteristic_tests::rest_tiny_time_has_positive_distance_and_exact_scale ... ok
+test akm3::velocity_transfer::root_tests::root_bound_and_braking_envelope ... ok
+test akm3::velocity_transfer::route_tests::local_transfer_and_parent_hold ... ok
+test akm4_adaptive_split::remerge::tests::singleton_metadata_is_not_physical ... ok
+test akm4_adaptive_split::tests::brake_on_interaction ... ok
+test akm4_adaptive_split::tests::free_block_stays_exact ... ok
+test akm4_adaptive_split::remerge::tests::fragmented_free_rejoins ... ok
+test akm4_footprint::midpoint::tests::atomic_cdf_never_smoothed ... ok
+test akm4_footprint::midpoint::tests::free_and_stationary_second_order ... ok
+test akm4_footprint::midpoint::tests::midpoint_uses_coupled_gap ... ok
+test akm4_adaptive_split::tests::split_and_censor ... ok
+test akm4_footprint::tests::actual_k04_offer_conservation ... ok
+test akm4_adaptive_split::remerge::tests::actual_interaction_exact ... ok
+test akm3::dynamic_carriers::manifest_index::equivalence::indexed_actual_step_matches_every_state_and_egress_order ... ok
+test akm4_footprint::tests::exact_dyadic_boundary ... ok
+test akm4_footprint::tests::input_rejects ... ok
+test akm4_footprint::tests::malformed_resealed_length_rejected_before_rank_arithmetic ... ok
+test akm4_footprint::tests::partial_merge_drains_and_shares ... ok
+test akm4_footprint::tests::partial_space_not_whole_link ... ok
+test akm4_marked_rank::tests::archived_receipt_bytes_must_be_pinned ... ok
+test akm4_marked_rank::tests::block_boundary_prefix ... ok
+test akm4_marked_rank::tests::event_root_bracket ... ok
+test akm3::owner_checkpoint::integration_tests::checkpoint_and_tamper ... ok
+test akm4_marked_rank::tests::rejects_nonfree_blocks ... ok
+test akm4_marked_rank::tests::rank_exact_and_dense ... ok
+test akm3::product_review::frontier_tests::actual_historical_recovery_binds_original_manifest ... ok
+test gap_clock::integral_tests::stationary_freeflow_and_vacuum ... ok
+test gap_clock::local_tests::equal_gap_and_dispersion ... ok
+test akm3::coupled::ring_tests::beta_zero_recovers_k01_and_active_equitable_lift ... ok
+test gap_clock::network_tests::actual_freeflow_pulses_not_sealed ... ok
+test gap_clock::integral_tests::frozen_clock_matches_independent_rk4 ... ok
+test gap_clock::network_tests::causal_choice_does_not_use_hidden_observation ... ok
+test gap_clock::network_tests::positive_marks_and_quota ... ok
+test gap_clock::network_tests::quota_below_representable_split_retains_stock ... ok
+test akm4_footprint::midpoint::tests::safe_event_merge_and_censoring ... ok
+test access::tests::exact_marginals_900_cases ... ok
+test gap_clock::network_tests::actual_checkpoint_continuation ... ok
+test marked_transport::credit_tests::d13_fast_birth_mark_changes_exit ... ok
+test kinetics::tests::passage_residual_and_limiting_cases ... ok
+test marked_transport::credit_tests::exact_marked_credit_delay ... ok
+test marked_transport::g08::clock_tests::stationary_vacuum_and_active_bound ... ok
+test marked_transport::fixture_tests::source_identity_and_class_geometry ... ok
+test akm4_footprint::tests::blocked_and_closed_partition ... ok
+test input::tests::parser_fail_closed ... ok
+test marked_transport::g08::marked_tests::d13_birth_speed_and_credit_promotion ... ok
+test gap_clock::network_tests::actual_network_conservation_and_overload ... ok
+test marked_transport::g08::scientific_tests::refuse_wrong_reference_source ... ok
+test marked_transport::g08::threshold_tests::vacuum_threshold_equals_g05_discrete_readiness ... ok
+test marked_transport::g09::fleet_tests::reject_duplicate_carrier_before_mutation ... ok
+test akm4_footprint::tests::checkpoint_and_exact_terminal_skip ... ok
+test marked_transport::g09::gate_tests::atomic_bus_cannot_use_car_footprint_or_partial_credit ... ok
+test marked_transport::g09::fleet_tests::two_carrier_classes_share_selected_clock_and_complete ... ok
+test akm3::owner_checkpoint::integration_tests::compact_atoms_and_partition_agree ... ok
+test marked_transport::k02::consumer_tests::actual_pulse_uses_group_threshold_and_preserves_old_p1 ... ok
+test marked_transport::k03::tests::exact_cached_physical_stop_pulse ... ok
+test marked_transport::reserve_tests::uniform_certified_and_budget ... ok
+test marked_transport::schedule_tests::certificate_is_not_mean_speed ... ok
+test marked_transport::science_tests::class_footprint_not_vehicle_count ... ok
+test marked_transport::g08::scientific_tests::all_vacuum_pulse_arrivals_match_analytic_lattice_and_birth ... ok
+test marked_transport::g09::layout_tests::compact_subdivision_keeps_physical_length_and_macro_passage ... ok
+test marked_transport::g08::integration_tests::active_has_separate_marked_measure_and_exact_ledger ... ok
+test pair_dynamics::invariant_tests::exact_cone_boundary_and_reject_invalid_step ... ok
+test pair_dynamics::science_tests::actual_covariance_witness_and_hazard_derivative ... ok
+test pair_dynamics::fixture_tests::frozen_fixtures_and_mode_equation ... ok
+test pair_dynamics::science_tests::nonzero_mode_phase_distinguishes_ordered_and_mixed ... ok
+test pair_dynamics::science_tests::uniform_relaxation_matches_existing_frozen_characteristic ... ok
+test pair_dynamics::tests::ordered_and_annealed_witness ... ok
+test pair_dynamics::science_tests::physical_cone_including_saturated_target_and_invalid_input ... ok
+test preflight::tests::vector_matches_scalar ... ok
+test queue::tests::active_zero_hazard_recovers_old_queue_and_positive_hazard_delays ... ok
+test marked_transport::g08::scientific_tests::full_clock_sample_and_invariant_at_positive_occupancy ... ok
+test queue::tests::mirrored_ranks ... ok
+test service_feasibility::cut_tests::suffix_cut_is_constructive_and_sharp ... ok
+test prepare::tests::typed_fixture_roundtrip_and_budget ... ok
+test queue::tests::mixed_constraints_and_replay ... ok
+test marked_transport::science_tests::pulse_actual_first_passage_and_backend_identity ... ok
+test service_feasibility::paired_tests::exact_cut_edge_cases ... ok
+test kinetics::tests::indexed_route_parallel_replay ... ok
+test marked_transport::g08::integration_tests::vacuum_and_static_have_same_physics_at_shared_boundaries ... ok
+test terminal_synthesis::chain_tests::empty_and_return_without_outward_rejected ... ok
+test terminal_synthesis::chain_tests::equal_leg_score_different_chain_and_exact_gap ... ok
+test terminal_synthesis::cut_tests::suffix_cut_distinguishes_total_seats_and_timing ... ok
+test terminal_synthesis::decomposition_tests::symmetric_change_does_not_impute_undefined_quality ... ok
+test two_speed::node::tests::residual_recovers_maximum_not_just_proportional ... ok
+test akm4_marked_rank::tests::source_partition_and_refinement ... ok
+test akm3::dynamic_carriers::connected_scale::coupled_day::tests::e5_registered_intermediate_populations ... ok
+test two_speed::reaction_tests::exact_stationary_and_semigroup ... ok
+test akm3::dynamic_carriers::connected_scale::coupled_day::heldout::tests::actual_original_geometry_has_all_district_pairs ... ok
+test marked_transport::science_tests::real_merge_exact_conservation_and_backend_identity ... ok
+test akm3::pair::matrix_tests::finite_matrix_matches_registered_inputs_and_preserves_marks ... ok
+test akm3::product_review::crosswalk_tests::actual_frozen_crosswalk_not_product ... ok
+test akm3::dynamic_carriers::akm4_service::shared::ready::source_e2::tests::actual_ground_and_original_reservation_source ... ok
+test service_feasibility::paired_tests::malformed_native_census_refused ... ok
+test service_feasibility::source_tests::frozen_factorized_source_and_invalid_identity ... ok
+test service_feasibility::original_tests::source_parent_and_temporal_ceiling ... ok
+test service_feasibility::paired_tests::alternate_paired_mass_and_legal_paths ... ok
+test marked_transport::k04::tests::marked_physical_partition_exact ... ok
+test akm3::timetable::full_tests::registered_real_source_discriminates ... ok
+test akm3::dynamic_carriers::akm4_service::tests::actual_coastal_same_owner_schedule ... ok
+test akm3::dynamic_carriers::akm4_service::shared::tests::source_plan_exact_caps ... ok
+test service_feasibility::heldout_source_tests::original_sources_keep_distinct_exact_census ... ok
+test akm3::dynamic_carriers::akm4_service::shared::ready::tests::initial_actual_source_gate_matches_max ... ok
+test akm3::dynamic_carriers::akm4_service::shared::ready::tests::exact_empty_jump_prefix ... ok
+test two_speed::parity_tests::all_frozen_legacy_trajectories_and_kernel_replay ... ok
+test akm3::dynamic_carriers::original_preflight::heldout_registry_tests::frozen_generator_reproduces_valley_and_weekend_rejects_late_window ... ok
+test akm3::dynamic_carriers::connected_scale::window_tests::actual_window_and_walk_stock ... ok
+test akm3::dynamic_carriers::connected_scale::coupled_day::active_restart::tests::actual_active_state_checkpoint_is_written ... ok
+test akm3::dynamic_carriers::original_preflight::tests::graph_and_rank_weights_preserve_frozen_source ... ok
+test akm3::dynamic_carriers::connected_scale::economy::exact::fused_and_empty_skip_same_actual_window ... ok
+
+test result: ok. 179 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.35s
+
++ cargo test --locked --offline -p metroflow-headless --bin metroflow-akm4-junction --bin metroflow-akm4-corridor
+   Compiling metroflow-headless v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-headless)
+warning: unused import: `std::collections::BTreeSet`
+ --> crates/metroflow-headless/src/akm4_footprint/midpoint.rs:3:5
+  |
+3 | use std::collections::BTreeSet;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib) generated 2 warnings (run `cargo fix --lib -p metroflow-headless` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.49s
+     Running unittests src/bin/metroflow-akm4-corridor.rs (target/debug/deps/metroflow_akm4_corridor-cfdf8799a8267589)
+
+running 4 tests
+test additional::partition_observation_is_not_physics ... ok
+test additional::refine_front_vs_analytic ... ok
+test tests::packed_open_drains_closed_does_not ... ok
+test additional::invalid_and_replay ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/bin/metroflow-akm4-junction.rs (target/debug/deps/metroflow_akm4_junction-c280c304361488bc)
+
+running 6 tests
+test tests::invalid_inputs ... ok
+test tests::metric_atom_and_censor ... ok
+test tests::checkpoint_replay_and_resealed_tamper ... ok
+test tests::reopening_and_fifo_block ... ok
+test tests::merge_open_drain ... ok
+test tests::diverge_and_mixed ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
++ cargo test --locked --offline -p metroflow-control
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running unittests src/lib.rs (target/debug/deps/metroflow_control-ee2eafb5fac33d76)
+
+running 14 tests
+test terminal::tests::distinct_source_days_not_cumulative_counts ... ok
+test compare::tests::same_tolerance_and_shape_as_historical_comparator ... ok
+test terminal::pin_tests::rejects_wrong_bytes_and_parent_traversal ... ok
+test terminal::tests::exact_partitions_and_merge ... ok
+test plan4::tests::cycle02_cannot_reuse_old_stage_or_unpin_parent ... ok
+test plan4::tests::cycle05_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle03_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle06_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle04_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::rejects_promotion_skipped_stage_and_changed_targets ... ok
+test plan4::tests::cycle08_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle07_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle09_requires_immutable_parent_and_own_evidence ... ok
+test terminal::day_tests::actual_valley_and_negative_clock_or_replay ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running unittests src/main.rs (target/debug/deps/metroflow-10d687ef52c21849)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-akm3-k15.rs (target/debug/deps/metroflow_akm3_k15-fdb0674dc6ba52af)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-09463dc0ccdfe3db)
+
+running 12 tests
+test missing_child_fails_closed ... ok
+test native_passthrough_and_manifest_do_not_invoke_python ... ok
+test native_plan_and_comparison_use_real_sources ... ok
+test akm4_cycle02_historical_and_parent_readable ... ok
+test akm4_active_ledger_is_scoped_and_not_release ... ok
+test akm4_cycle03_historical_and_earlier_cycles_readable ... ok
+test akm4_cycle06_historical_and_prior_readable ... ok
+test akm4_cycle04_historical_and_prior_readable ... ok
+test akm4_cycle05_historical_and_prior_readable ... ok
+test akm4_cycle07_historical_and_prior_readable ... ok
+test akm4_cycle08_historical_and_prior_readable ... ok
+test akm4_cycle09_active_and_prior_readable ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+   Doc-tests metroflow_control
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
++ PYTHONPATH=frontend/src
++ python3 -m unittest discover -s frontend/tests
+.................Rust backend metroflow unavailable; no Python fallback.
+.
+----------------------------------------------------------------------
+Ran 18 tests in 0.014s
+
+OK
++ for filt in 'akm_e4::tests' 'causal::tests' 'causal_routing::tests' 'akm_k08::'
++ CARGO_BUILD_JOBS=6
++ cargo test --release --locked --offline -p metroflow-rust --features akm-research --lib akm_e4::tests
+   Compiling metroflow-headless v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-headless)
+warning: unused import: `std::collections::BTreeSet`
+ --> crates/metroflow-headless/src/akm4_footprint/midpoint.rs:3:5
+  |
+3 | use std::collections::BTreeSet;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib) generated 2 warnings (run `cargo fix --lib -p metroflow-headless` to apply 1 suggestion)
+   Compiling metroflow-rust v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-rust)
+warning: unused import: `CoreError`
+ --> crates/metroflow-rust/src/v1_lineage_shadow.rs:6:25
+  |
+6 | use crate::core_error::{CoreError,CoreResult};
+  |                         ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `CoreError`
+  --> crates/metroflow-rust/src/v1_timed_incoming.rs:13:25
+   |
+13 | use crate::core_error::{CoreError,CoreResult};
+   |                         ^^^^^^^^^
+
+warning: unnecessary parentheses around closure body
+    --> crates/metroflow-rust/src/v1_road.rs:8213:34
+     |
+8213 |   ...   let actual=(0..3).map(|i|(
+     |  ________________________________^
+8214 | | ...       incoming[i].descriptor_capacity()*std::mem::size_of::<Vec<Part>>()
+     | |__________^
+8215 |   ...       +marks[i].chunks.capacity()*std::mem::size_of::<Vec<Mark>>()
+     |  _______________________________________________________________________^
+8216 | | ...   )).sum();
+     | |_______^
+     |
+     = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+     |
+8213 ~         let actual=(0..3).map(|i|incoming[i].descriptor_capacity()*std::mem::size_of::<Vec<Part>>()
+8214 ~             +marks[i].chunks.capacity()*std::mem::size_of::<Vec<Mark>>()).sum();
+     |
+
+warning: unused imports: `AgentBatchResult` and `FlowBatchResult`
+  --> crates/metroflow-rust/src/lib.rs:37:14
+   |
+37 | use common::{AgentBatchResult, FlowBatchResult};
+   |              ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused imports: `compute_multi_destination_dynamic_potentials_impl` and `compute_ranked_route_candidates_batch_impl`
+  --> crates/metroflow-rust/src/lib.rs:43:5
+   |
+43 |     compute_multi_destination_dynamic_potentials_impl, compute_next_link...
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+44 |     compute_ranked_route_candidates_batch_impl, compute_ranked_route_can...
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `BTreeSet`
+  --> crates/metroflow-rust/src/atlas_portals.rs:14:29
+   |
+14 |     collections::{BTreeMap, BTreeSet},
+   |                             ^^^^^^^^
+
+warning: unused import: `terrain_validation::Landscape`
+ --> crates/metroflow-rust/src/atlas_generate.rs:7:5
+  |
+7 |     terrain_validation::Landscape,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::BTreeMap`
+  --> crates/metroflow-rust/src/atlas_generate.rs:81:9
+   |
+81 |     use std::collections::BTreeMap;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `atlas_generate`
+ --> crates/metroflow-rust/src/next_epoch.rs:4:5
+  |
+4 |     atlas_generate,
+  |     ^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::BTreeSet`
+  --> crates/metroflow-rust/src/phase_runtime.rs:14:5
+   |
+14 | use std::collections::BTreeSet;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `rows`
+    --> crates/metroflow-rust/src/v1_road.rs:5394:17
+     |
+5394 |             let rows=stats.cell_parts.saturating_add(stats.pending_par...
+     |                 ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `n`
+    --> crates/metroflow-rust/src/v1_road.rs:6460:13
+     |
+6460 |         let n=parts.len();
+     |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: function `compute_multi_destination_dynamic_potentials_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:912:15
+    |
+912 | pub(crate) fn compute_multi_destination_dynamic_potentials_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `compute_ranked_route_candidates_batch_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:974:15
+    |
+974 | pub(crate) fn compute_ranked_route_candidates_batch_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `cached_destinations` and `potential_builds` are never used
+   --> crates/metroflow-rust/src/v1_routing.rs:268:8
+    |
+268 |     fn cached_destinations(&self) -> Vec<String> {
+    |        ^^^^^^^^^^^^^^^^^^^
+...
+276 |     fn potential_builds(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: type alias `Row` is never used
+ --> crates/metroflow-rust/src/v1_calendar.rs:9:6
+  |
+9 | type Row = (
+  |      ^^^
+
+warning: fields `cohort`, `released`, and `completed` are never read
+   --> crates/metroflow-rust/src/v1_calendar.rs:151:16
+    |
+149 | pub(crate) struct Leg {
+    |                   --- fields in this struct
+150 |     pub(crate) id: u64,
+151 |     pub(crate) cohort: u64,
+    |                ^^^^^^
+...
+156 |     pub(crate) released: f64,
+    |                ^^^^^^^^
+157 |     pub(crate) completed: f64,
+    |                ^^^^^^^^^
+    |
+    = note: `Leg` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: methods `key_existing` and `key` are never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:210:8
+    |
+194 | impl NativeCalendar {
+    | ------------------- methods in this implementation
+...
+210 |     fn key_existing(&self, text: &str) -> Option<u64> {
+    |        ^^^^^^^^^^^^
+...
+227 |     fn key(&mut self, text: &str) -> u64 {
+    |        ^^^
+
+warning: multiple methods are never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:303:8
+    |
+303 |     fn binding(&self) -> (String, String) {
+    |        ^^^^^^^
+...
+327 |     fn label(&self, index: usize) -> CoreResult<String> {
+    |        ^^^^^
+...
+380 |     fn profile(&self, index: usize) -> CoreResult<Vec<(f64, f64, f64)>> {
+    |        ^^^^^^^
+...
+391 |     fn append(&mut self, rows: Vec<Row>) -> CoreResult<usize> {
+    |        ^^^^^^
+...
+540 |     fn leg(&self, index: usize) -> CoreResult<Row> {
+    |        ^^^
+...
+571 |     fn requested_totals(&self, start_s: f64, end_s: f64) -> CoreResult<...
+    |        ^^^^^^^^^^^^^^^^
+...
+604 |     fn initial_ledger_totals(&self) -> (f64, f64) {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+...
+615 |     fn storage_report(&self) -> (usize, usize, usize, usize, usize) {
+    |        ^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: type alias `PartRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:71:6
+   |
+71 | type PartRow = (usize, usize, f64, f64, Option<f64>, Option<f64>);
+   |      ^^^^^^^
+
+warning: type alias `PacketRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:72:6
+   |
+72 | type PacketRow = (f64, Vec<PartRow>);
+   |      ^^^^^^^^^
+
+warning: type alias `CellRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:73:6
+   |
+73 | type CellRow = (Vec<f64>, Vec<PacketRow>, Vec<(usize, f64)>);
+   |      ^^^^^^^
+
+warning: type alias `StateRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:74:17
+   |
+74 | pub(crate) type StateRow = (
+   |                 ^^^^^^^^
+
+warning: method `pack_parts` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:1081:8
+     |
+1080 | impl RoadDecodeBudget {
+     | --------------------- method in this implementation
+1081 |     fn pack_parts(&mut self, parts: Vec<Part>) -> CoreResult<PacketPar...
+     |        ^^^^^^^^^^
+
+warning: multiple methods are never used
+    --> crates/metroflow-rust/src/v1_road.rs:3503:19
+     |
+3457 | impl V1Road {
+     | ----------- methods in this implementation
+...
+3503 |     pub(crate) fn summary(&self) -> (&[f64; 7], &[[f64; 5]]) {
+     |                   ^^^^^^^
+...
+3661 |     pub(crate) fn read_state<R: Read>(&self,r:&mut R)->CoreResult<Road...
+     |                   ^^^^^^^^^^
+3662 |     pub(crate) fn read_state_codec<R:Read>(&self,r:&mut R,compact:bool...
+     |                   ^^^^^^^^^^^^^^^^
+...
+3805 |     pub(crate) fn arc_committed_snapshot_union(&self, supplied: &RoadS...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3882 |     pub(crate) fn event_resolution_stats(&self) -> (u64, f64, f64, f64) {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+5676 |     fn row(&self) -> StateRow {
+     |        ^^^
+...
+5701 |     fn row_packets(
+     |        ^^^^^^^^^^^
+...
+5735 |     fn from_row(&self, row: StateRow) -> CoreResult<RoadState> {
+     |        ^^^^^^^^
+
+warning: multiple methods are never used
+    --> crates/metroflow-rust/src/v1_road.rs:5883:8
+     |
+5883 |     fn storage_limits(&self) -> (Option<usize>, usize, usize, Option<u...
+     |        ^^^^^^^^^^^^^^
+...
+5896 |     fn event_resolution_diagnostics(&self) -> (u64, f64, f64, f64) {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+5904 |     fn storage_layout_bytes(&self) -> (usize, usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^^^
+...
+5917 |     fn packet_storage_counts(&self) -> (usize, usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^^^^
+...
+5980 |     fn snapshot(&self) -> StateRow {
+     |        ^^^^^^^^
+...
+5988 |     fn restore(&mut self, row: StateRow) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+6000 |     fn reset(&mut self, t: f64) -> CoreResult<()> {
+     |        ^^^^^
+...
+6049 |     fn registry_sizes(&self) -> (usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- methods in this implementation
+
+warning: method `get` is never used
+  --> crates/metroflow-rust/src/v1_moment_dict.rs:72:19
+   |
+65 | impl MomentDict{
+   | --------------- method in this implementation
+...
+72 |     pub(super) fn get(&self,i:usize)->&(f64,f64){&self.values[self.codes...
+   |                   ^^^
+
+warning: type alias `JourneyLeg` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:30:17
+   |
+30 | pub(crate) type JourneyLeg = (String, f64, Option<usize>, f64, Profile, ...
+   |                 ^^^^^^^^^^
+
+warning: type alias `BusMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:31:17
+   |
+31 | pub(crate) type BusMeta = (usize, f64, f64, f64, f64, Law); // leg, cale...
+   |                 ^^^^^^^
+
+warning: type alias `FreightMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:32:17
+   |
+32 | pub(crate) type FreightMeta = (usize, f64, f64, Law);
+   |                 ^^^^^^^^^^^
+
+warning: fields `stage_capacity`, `dense_capacity_bytes`, `stage_mass`, and `ready_now` are never read
+   --> crates/metroflow-rust/src/v1_journey.rs:128:9
+    |
+126 | pub(crate) struct JourneyDebug {
+    |                   ------------ fields in this struct
+127 |     pub counts: [usize; 4],
+128 |     pub stage_capacity: [usize; 3],
+    |         ^^^^^^^^^^^^^^
+129 |     pub dense_capacity_bytes: usize,
+    |         ^^^^^^^^^^^^^^^^^^^^
+130 |     pub stage_mass: [f64; 3],
+    |         ^^^^^^^^^^
+131 |     pub ready_now: [usize; 3],
+    |         ^^^^^^^^^
+    |
+    = note: `JourneyDebug` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `start_s` and `before` are never read
+   --> crates/metroflow-rust/src/v1_journey.rs:156:9
+    |
+155 | pub(crate) struct JourneyAttempt {
+    |                   -------------- fields in this struct
+156 |     pub start_s: f64,
+    |         ^^^^^^^
+157 |     pub end_s: f64,
+158 |     pub before: [usize; 4],
+    |         ^^^^^^
+    |
+    = note: `JourneyAttempt` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: function `journey_decoded_storage_upper_bytes` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:207:15
+    |
+207 | pub(crate) fn journey_decoded_storage_upper_bytes(s: &Journey) -> usize {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type alias `JourneyRow` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:328:6
+    |
+328 | type JourneyRow = (
+    |      ^^^^^^^^^^
+
+warning: method `sources` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:514:19
+    |
+423 | impl NativeServiceCore {
+    | ---------------------- method in this implementation
+...
+514 |     pub(crate) fn sources(&self) -> (&[Source], &[Source]) {
+    |                   ^^^^^^^
+
+warning: methods `snapshot`, `storage_accounting`, `road_events`, `restore`, and `abort` are never used
+   --> crates/metroflow-rust/src/v1_journey.rs:787:8
+    |
+787 |     fn snapshot(&self) -> Service {
+    |        ^^^^^^^^
+...
+796 |     fn storage_accounting(&self) -> (usize, usize, usize) {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+808 |     fn road_events(&self) -> Vec<EventRow> {
+    |        ^^^^^^^^^^^
+...
+817 |     fn restore(&mut self, state: Service) -> CoreResult<()> {
+    |        ^^^^^^^
+...
+829 |     fn abort(&mut self) {
+    |        ^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: methods `owned_time`, `owned_phase_metrics`, `storage_budget`, and `last_attempt` are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1287:19
+     |
+ 989 | impl NativeJourneyCore {
+     | ---------------------- methods in this implementation
+...
+1287 |     pub(crate) fn owned_time(&self) -> f64 {
+     |                   ^^^^^^^^^^
+...
+1293 |     pub(crate) fn owned_phase_metrics(&self) -> &JourneyPhaseMetrics {
+     |                   ^^^^^^^^^^^^^^^^^^^
+...
+1342 |     pub(crate) fn storage_budget(&self) -> Option<usize> {
+     |                   ^^^^^^^^^^^^^^
+...
+1359 |     pub(crate) fn last_attempt(&self) -> Option<&JourneyAttempt> {
+     |                   ^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1994:8
+     |
+1994 |     fn new(
+     |        ^^^
+...
+2041 |     fn snapshot(&self) -> JourneyRow {
+     |        ^^^^^^^^
+...
+2060 |     fn storage_accounting(&self) -> (usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^
+...
+2072 |     fn decoded_storage_upper_bytes(&self) -> usize {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+2082 |     fn advance_metrics(&self) -> (Vec<f64>, usize) {
+     |        ^^^^^^^^^^^^^^^
+...
+2090 |     fn queue_storage(&self) -> ([usize; 4], [usize; 3]) {
+     |        ^^^^^^^^^^^^^
+...
+2105 |     fn restore(&mut self, row: JourneyRow) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+2129 |     fn abort(&mut self) {
+     |        ^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- associated items in this implementation
+
+warning: method `shared_prefix_rows` is never used
+   --> crates/metroflow-rust/src/v1_history.rs:622:8
+    |
+296 | impl ReceiptHistory {
+    | ------------------- method in this implementation
+...
+622 |     fn shared_prefix_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: struct `NativeReceiptHistory` is never constructed
+   --> crates/metroflow-rust/src/v1_history.rs:655:12
+    |
+655 | pub struct NativeReceiptHistory {
+    |            ^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_history.rs:663:8
+    |
+663 |     fn new(rows: Vec<Receipt>) -> CoreResult<Self> {
+    |        ^^^
+...
+674 |     fn append(&mut self, time: f64, fraction: f64) -> CoreResult<()> {
+    |        ^^^^^^
+...
+685 |     fn fork(&self) -> Self {
+    |        ^^^^
+...
+696 |     fn snapshot(&self) -> Vec<Receipt> {
+    |        ^^^^^^^^
+...
+705 |     fn total(&self) -> f64 {
+    |        ^^^^^
+...
+714 |     fn eligible(&self, dwell: f64, now: f64) -> CoreResult<f64> {
+    |        ^^^^^^^^
+...
+726 |     fn valid_at(&self, now: f64) -> bool {
+    |        ^^^^^^^^
+...
+744 |     fn storage_shape(&self) -> (usize, usize, usize) {
+    |        ^^^^^^^^^^^^^
+...
+757 |     fn shared_prefix_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+766 |     fn storage_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^
+...
+774 |     fn decoded_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+782 |     fn decoded_final_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+790 |     fn append_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: method `to_vec` is never used
+   --> crates/metroflow-rust/src/v1_stage.rs:233:19
+    |
+ 74 | impl StageQueue {
+    | --------------- method in this implementation
+...
+233 |     pub(crate) fn to_vec(&self) -> Vec<Access> {
+    |                   ^^^^^^
+
+warning: struct `NativeStageQueue` is never constructed
+   --> crates/metroflow-rust/src/v1_stage.rs:419:12
+    |
+419 | pub struct NativeStageQueue {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_stage.rs:434:8
+    |
+434 |     fn new(rows: Vec<Access>) -> CoreResult<Self> {
+    |        ^^^
+...
+445 |     fn fork(&self) -> Self {
+    |        ^^^^
+...
+455 |     fn append(&mut self, row: Access) -> CoreResult<()> {
+    |        ^^^^^^
+...
+467 |     fn snapshot(&self) -> Vec<Access> {
+    |        ^^^^^^^^
+...
+475 |     fn retire_due(&mut self, deadline: f64) -> CoreResult<Vec<Access>> {
+    |        ^^^^^^^^^^
+...
+488 |     fn due_count(&self, deadline: f64) -> CoreResult<usize> {
+    |        ^^^^^^^^^
+...
+499 |     fn append_upper_bytes(&self, additional: usize) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+507 |     fn decoded_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+515 |     fn storage_shape(&self) -> (usize, usize, usize, usize) {
+    |        ^^^^^^^^^^^^^
+...
+528 |     fn shared_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: method `model_identity` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:578:8
+    |
+578 |     fn model_identity(&self) -> String {
+    |        ^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- method in this implementation
+
+warning: fields `storage_policy`, `journey_storage_bytes`, `totals`, `passenger_available`, `freight_cargo`, and `estimated_bytes` are never read
+   --> crates/metroflow-rust/src/v1_engine.rs:587:5
+    |
+584 | pub struct NativeWholeEngine {
+    |            ----------------- fields in this struct
+...
+587 |     storage_policy: String,
+    |     ^^^^^^^^^^^^^^
+588 |     road_storage_bytes: Option<usize>,
+589 |     journey_storage_bytes: Option<usize>,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+...
+602 |     totals: [f64; 3],
+    |     ^^^^^^
+...
+606 |     passenger_available: Vec<f64>,
+    |     ^^^^^^^^^^^^^^^^^^^
+607 |     freight_cargo: Vec<f64>,
+    |     ^^^^^^^^^^^^^
+...
+611 |     estimated_bytes: usize,
+    |     ^^^^^^^^^^^^^^^
+
+warning: methods `identity`, `native_threads`, `snapshot`, `check`, and `sample_legs` are never used
+    --> crates/metroflow-rust/src/v1_engine.rs:1513:8
+     |
+1513 |     fn identity(&self) -> String {
+     |        ^^^^^^^^
+...
+1521 |     fn native_threads(&self) -> usize {
+     |        ^^^^^^^^^^^^^^
+...
+1637 |     fn snapshot(&self) -> NativeWholeState {
+     |        ^^^^^^^^
+...
+1645 |     fn check(&self, state: &NativeWholeState) -> CoreResult<()> {
+     |        ^^^^^
+...
+1853 |     fn sample_legs(
+     |        ^^^^^^^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- methods in this implementation
+
+warning: `metroflow-rust` (lib test) generated 47 warnings (run `cargo fix --lib -p metroflow-rust --tests` to apply 12 suggestions)
+    Finished `release` profile [optimized] target(s) in 1m 04s
+     Running unittests src/lib.rs (target/release/deps/_metroflow_rust-af8af01951911249)
+
+running 2 tests
+test akm_e4::tests::canonical_quantile_uses_bypass_probability ... ok
+test akm_e4::tests::stable_report_clock_and_quantile ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 351 filtered out; finished in 0.00s
+
++ for filt in 'akm_e4::tests' 'causal::tests' 'causal_routing::tests' 'akm_k08::'
++ CARGO_BUILD_JOBS=6
++ cargo test --release --locked --offline -p metroflow-rust --features akm-research --lib causal::tests
+warning: unused import: `std::collections::BTreeSet`
+ --> crates/metroflow-headless/src/akm4_footprint/midpoint.rs:3:5
+  |
+3 | use std::collections::BTreeSet;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib) generated 2 warnings (run `cargo fix --lib -p metroflow-headless` to apply 1 suggestion)
+warning: unused import: `CoreError`
+ --> crates/metroflow-rust/src/v1_lineage_shadow.rs:6:25
+  |
+6 | use crate::core_error::{CoreError,CoreResult};
+  |                         ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `CoreError`
+  --> crates/metroflow-rust/src/v1_timed_incoming.rs:13:25
+   |
+13 | use crate::core_error::{CoreError,CoreResult};
+   |                         ^^^^^^^^^
+
+warning: unnecessary parentheses around closure body
+    --> crates/metroflow-rust/src/v1_road.rs:8213:34
+     |
+8213 |   ...   let actual=(0..3).map(|i|(
+     |  ________________________________^
+8214 | | ...       incoming[i].descriptor_capacity()*std::mem::size_of::<Vec<Part>>()
+     | |__________^
+8215 |   ...       +marks[i].chunks.capacity()*std::mem::size_of::<Vec<Mark>>()
+     |  _______________________________________________________________________^
+8216 | | ...   )).sum();
+     | |_______^
+     |
+     = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+     |
+8213 ~         let actual=(0..3).map(|i|incoming[i].descriptor_capacity()*std::mem::size_of::<Vec<Part>>()
+8214 ~             +marks[i].chunks.capacity()*std::mem::size_of::<Vec<Mark>>()).sum();
+     |
+
+warning: unused imports: `AgentBatchResult` and `FlowBatchResult`
+  --> crates/metroflow-rust/src/lib.rs:37:14
+   |
+37 | use common::{AgentBatchResult, FlowBatchResult};
+   |              ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused imports: `compute_multi_destination_dynamic_potentials_impl` and `compute_ranked_route_candidates_batch_impl`
+  --> crates/metroflow-rust/src/lib.rs:43:5
+   |
+43 |     compute_multi_destination_dynamic_potentials_impl, compute_next_link...
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+44 |     compute_ranked_route_candidates_batch_impl, compute_ranked_route_can...
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `BTreeSet`
+  --> crates/metroflow-rust/src/atlas_portals.rs:14:29
+   |
+14 |     collections::{BTreeMap, BTreeSet},
+   |                             ^^^^^^^^
+
+warning: unused import: `terrain_validation::Landscape`
+ --> crates/metroflow-rust/src/atlas_generate.rs:7:5
+  |
+7 |     terrain_validation::Landscape,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::BTreeMap`
+  --> crates/metroflow-rust/src/atlas_generate.rs:81:9
+   |
+81 |     use std::collections::BTreeMap;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `atlas_generate`
+ --> crates/metroflow-rust/src/next_epoch.rs:4:5
+  |
+4 |     atlas_generate,
+  |     ^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::BTreeSet`
+  --> crates/metroflow-rust/src/phase_runtime.rs:14:5
+   |
+14 | use std::collections::BTreeSet;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `rows`
+    --> crates/metroflow-rust/src/v1_road.rs:5394:17
+     |
+5394 |             let rows=stats.cell_parts.saturating_add(stats.pending_par...
+     |                 ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `n`
+    --> crates/metroflow-rust/src/v1_road.rs:6460:13
+     |
+6460 |         let n=parts.len();
+     |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: function `compute_multi_destination_dynamic_potentials_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:912:15
+    |
+912 | pub(crate) fn compute_multi_destination_dynamic_potentials_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `compute_ranked_route_candidates_batch_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:974:15
+    |
+974 | pub(crate) fn compute_ranked_route_candidates_batch_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `cached_destinations` and `potential_builds` are never used
+   --> crates/metroflow-rust/src/v1_routing.rs:268:8
+    |
+268 |     fn cached_destinations(&self) -> Vec<String> {
+    |        ^^^^^^^^^^^^^^^^^^^
+...
+276 |     fn potential_builds(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: type alias `Row` is never used
+ --> crates/metroflow-rust/src/v1_calendar.rs:9:6
+  |
+9 | type Row = (
+  |      ^^^
+
+warning: fields `cohort`, `released`, and `completed` are never read
+   --> crates/metroflow-rust/src/v1_calendar.rs:151:16
+    |
+149 | pub(crate) struct Leg {
+    |                   --- fields in this struct
+150 |     pub(crate) id: u64,
+151 |     pub(crate) cohort: u64,
+    |                ^^^^^^
+...
+156 |     pub(crate) released: f64,
+    |                ^^^^^^^^
+157 |     pub(crate) completed: f64,
+    |                ^^^^^^^^^
+    |
+    = note: `Leg` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: methods `key_existing` and `key` are never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:210:8
+    |
+194 | impl NativeCalendar {
+    | ------------------- methods in this implementation
+...
+210 |     fn key_existing(&self, text: &str) -> Option<u64> {
+    |        ^^^^^^^^^^^^
+...
+227 |     fn key(&mut self, text: &str) -> u64 {
+    |        ^^^
+
+warning: multiple methods are never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:303:8
+    |
+303 |     fn binding(&self) -> (String, String) {
+    |        ^^^^^^^
+...
+327 |     fn label(&self, index: usize) -> CoreResult<String> {
+    |        ^^^^^
+...
+380 |     fn profile(&self, index: usize) -> CoreResult<Vec<(f64, f64, f64)>> {
+    |        ^^^^^^^
+...
+391 |     fn append(&mut self, rows: Vec<Row>) -> CoreResult<usize> {
+    |        ^^^^^^
+...
+540 |     fn leg(&self, index: usize) -> CoreResult<Row> {
+    |        ^^^
+...
+571 |     fn requested_totals(&self, start_s: f64, end_s: f64) -> CoreResult<...
+    |        ^^^^^^^^^^^^^^^^
+...
+604 |     fn initial_ledger_totals(&self) -> (f64, f64) {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+...
+615 |     fn storage_report(&self) -> (usize, usize, usize, usize, usize) {
+    |        ^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: type alias `PartRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:71:6
+   |
+71 | type PartRow = (usize, usize, f64, f64, Option<f64>, Option<f64>);
+   |      ^^^^^^^
+
+warning: type alias `PacketRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:72:6
+   |
+72 | type PacketRow = (f64, Vec<PartRow>);
+   |      ^^^^^^^^^
+
+warning: type alias `CellRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:73:6
+   |
+73 | type CellRow = (Vec<f64>, Vec<PacketRow>, Vec<(usize, f64)>);
+   |      ^^^^^^^
+
+warning: type alias `StateRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:74:17
+   |
+74 | pub(crate) type StateRow = (
+   |                 ^^^^^^^^
+
+warning: method `pack_parts` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:1081:8
+     |
+1080 | impl RoadDecodeBudget {
+     | --------------------- method in this implementation
+1081 |     fn pack_parts(&mut self, parts: Vec<Part>) -> CoreResult<PacketPar...
+     |        ^^^^^^^^^^
+
+warning: multiple methods are never used
+    --> crates/metroflow-rust/src/v1_road.rs:3503:19
+     |
+3457 | impl V1Road {
+     | ----------- methods in this implementation
+...
+3503 |     pub(crate) fn summary(&self) -> (&[f64; 7], &[[f64; 5]]) {
+     |                   ^^^^^^^
+...
+3661 |     pub(crate) fn read_state<R: Read>(&self,r:&mut R)->CoreResult<Road...
+     |                   ^^^^^^^^^^
+3662 |     pub(crate) fn read_state_codec<R:Read>(&self,r:&mut R,compact:bool...
+     |                   ^^^^^^^^^^^^^^^^
+...
+3805 |     pub(crate) fn arc_committed_snapshot_union(&self, supplied: &RoadS...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3882 |     pub(crate) fn event_resolution_stats(&self) -> (u64, f64, f64, f64) {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+5676 |     fn row(&self) -> StateRow {
+     |        ^^^
+...
+5701 |     fn row_packets(
+     |        ^^^^^^^^^^^
+...
+5735 |     fn from_row(&self, row: StateRow) -> CoreResult<RoadState> {
+     |        ^^^^^^^^
+
+warning: multiple methods are never used
+    --> crates/metroflow-rust/src/v1_road.rs:5883:8
+     |
+5883 |     fn storage_limits(&self) -> (Option<usize>, usize, usize, Option<u...
+     |        ^^^^^^^^^^^^^^
+...
+5896 |     fn event_resolution_diagnostics(&self) -> (u64, f64, f64, f64) {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+5904 |     fn storage_layout_bytes(&self) -> (usize, usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^^^
+...
+5917 |     fn packet_storage_counts(&self) -> (usize, usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^^^^
+...
+5980 |     fn snapshot(&self) -> StateRow {
+     |        ^^^^^^^^
+...
+5988 |     fn restore(&mut self, row: StateRow) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+6000 |     fn reset(&mut self, t: f64) -> CoreResult<()> {
+     |        ^^^^^
+...
+6049 |     fn registry_sizes(&self) -> (usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- methods in this implementation
+
+warning: method `get` is never used
+  --> crates/metroflow-rust/src/v1_moment_dict.rs:72:19
+   |
+65 | impl MomentDict{
+   | --------------- method in this implementation
+...
+72 |     pub(super) fn get(&self,i:usize)->&(f64,f64){&self.values[self.codes...
+   |                   ^^^
+
+warning: type alias `JourneyLeg` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:30:17
+   |
+30 | pub(crate) type JourneyLeg = (String, f64, Option<usize>, f64, Profile, ...
+   |                 ^^^^^^^^^^
+
+warning: type alias `BusMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:31:17
+   |
+31 | pub(crate) type BusMeta = (usize, f64, f64, f64, f64, Law); // leg, cale...
+   |                 ^^^^^^^
+
+warning: type alias `FreightMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:32:17
+   |
+32 | pub(crate) type FreightMeta = (usize, f64, f64, Law);
+   |                 ^^^^^^^^^^^
+
+warning: fields `stage_capacity`, `dense_capacity_bytes`, `stage_mass`, and `ready_now` are never read
+   --> crates/metroflow-rust/src/v1_journey.rs:128:9
+    |
+126 | pub(crate) struct JourneyDebug {
+    |                   ------------ fields in this struct
+127 |     pub counts: [usize; 4],
+128 |     pub stage_capacity: [usize; 3],
+    |         ^^^^^^^^^^^^^^
+129 |     pub dense_capacity_bytes: usize,
+    |         ^^^^^^^^^^^^^^^^^^^^
+130 |     pub stage_mass: [f64; 3],
+    |         ^^^^^^^^^^
+131 |     pub ready_now: [usize; 3],
+    |         ^^^^^^^^^
+    |
+    = note: `JourneyDebug` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `start_s` and `before` are never read
+   --> crates/metroflow-rust/src/v1_journey.rs:156:9
+    |
+155 | pub(crate) struct JourneyAttempt {
+    |                   -------------- fields in this struct
+156 |     pub start_s: f64,
+    |         ^^^^^^^
+157 |     pub end_s: f64,
+158 |     pub before: [usize; 4],
+    |         ^^^^^^
+    |
+    = note: `JourneyAttempt` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: function `journey_decoded_storage_upper_bytes` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:207:15
+    |
+207 | pub(crate) fn journey_decoded_storage_upper_bytes(s: &Journey) -> usize {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type alias `JourneyRow` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:328:6
+    |
+328 | type JourneyRow = (
+    |      ^^^^^^^^^^
+
+warning: method `sources` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:514:19
+    |
+423 | impl NativeServiceCore {
+    | ---------------------- method in this implementation
+...
+514 |     pub(crate) fn sources(&self) -> (&[Source], &[Source]) {
+    |                   ^^^^^^^
+
+warning: methods `snapshot`, `storage_accounting`, `road_events`, `restore`, and `abort` are never used
+   --> crates/metroflow-rust/src/v1_journey.rs:787:8
+    |
+787 |     fn snapshot(&self) -> Service {
+    |        ^^^^^^^^
+...
+796 |     fn storage_accounting(&self) -> (usize, usize, usize) {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+808 |     fn road_events(&self) -> Vec<EventRow> {
+    |        ^^^^^^^^^^^
+...
+817 |     fn restore(&mut self, state: Service) -> CoreResult<()> {
+    |        ^^^^^^^
+...
+829 |     fn abort(&mut self) {
+    |        ^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: methods `owned_time`, `owned_phase_metrics`, `storage_budget`, and `last_attempt` are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1287:19
+     |
+ 989 | impl NativeJourneyCore {
+     | ---------------------- methods in this implementation
+...
+1287 |     pub(crate) fn owned_time(&self) -> f64 {
+     |                   ^^^^^^^^^^
+...
+1293 |     pub(crate) fn owned_phase_metrics(&self) -> &JourneyPhaseMetrics {
+     |                   ^^^^^^^^^^^^^^^^^^^
+...
+1342 |     pub(crate) fn storage_budget(&self) -> Option<usize> {
+     |                   ^^^^^^^^^^^^^^
+...
+1359 |     pub(crate) fn last_attempt(&self) -> Option<&JourneyAttempt> {
+     |                   ^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1994:8
+     |
+1994 |     fn new(
+     |        ^^^
+...
+2041 |     fn snapshot(&self) -> JourneyRow {
+     |        ^^^^^^^^
+...
+2060 |     fn storage_accounting(&self) -> (usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^
+...
+2072 |     fn decoded_storage_upper_bytes(&self) -> usize {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+2082 |     fn advance_metrics(&self) -> (Vec<f64>, usize) {
+     |        ^^^^^^^^^^^^^^^
+...
+2090 |     fn queue_storage(&self) -> ([usize; 4], [usize; 3]) {
+     |        ^^^^^^^^^^^^^
+...
+2105 |     fn restore(&mut self, row: JourneyRow) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+2129 |     fn abort(&mut self) {
+     |        ^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- associated items in this implementation
+
+warning: method `shared_prefix_rows` is never used
+   --> crates/metroflow-rust/src/v1_history.rs:622:8
+    |
+296 | impl ReceiptHistory {
+    | ------------------- method in this implementation
+...
+622 |     fn shared_prefix_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: struct `NativeReceiptHistory` is never constructed
+   --> crates/metroflow-rust/src/v1_history.rs:655:12
+    |
+655 | pub struct NativeReceiptHistory {
+    |            ^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_history.rs:663:8
+    |
+663 |     fn new(rows: Vec<Receipt>) -> CoreResult<Self> {
+    |        ^^^
+...
+674 |     fn append(&mut self, time: f64, fraction: f64) -> CoreResult<()> {
+    |        ^^^^^^
+...
+685 |     fn fork(&self) -> Self {
+    |        ^^^^
+...
+696 |     fn snapshot(&self) -> Vec<Receipt> {
+    |        ^^^^^^^^
+...
+705 |     fn total(&self) -> f64 {
+    |        ^^^^^
+...
+714 |     fn eligible(&self, dwell: f64, now: f64) -> CoreResult<f64> {
+    |        ^^^^^^^^
+...
+726 |     fn valid_at(&self, now: f64) -> bool {
+    |        ^^^^^^^^
+...
+744 |     fn storage_shape(&self) -> (usize, usize, usize) {
+    |        ^^^^^^^^^^^^^
+...
+757 |     fn shared_prefix_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+766 |     fn storage_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^
+...
+774 |     fn decoded_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+782 |     fn decoded_final_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+790 |     fn append_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: method `to_vec` is never used
+   --> crates/metroflow-rust/src/v1_stage.rs:233:19
+    |
+ 74 | impl StageQueue {
+    | --------------- method in this implementation
+...
+233 |     pub(crate) fn to_vec(&self) -> Vec<Access> {
+    |                   ^^^^^^
+
+warning: struct `NativeStageQueue` is never constructed
+   --> crates/metroflow-rust/src/v1_stage.rs:419:12
+    |
+419 | pub struct NativeStageQueue {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_stage.rs:434:8
+    |
+434 |     fn new(rows: Vec<Access>) -> CoreResult<Self> {
+    |        ^^^
+...
+445 |     fn fork(&self) -> Self {
+    |        ^^^^
+...
+455 |     fn append(&mut self, row: Access) -> CoreResult<()> {
+    |        ^^^^^^
+...
+467 |     fn snapshot(&self) -> Vec<Access> {
+    |        ^^^^^^^^
+...
+475 |     fn retire_due(&mut self, deadline: f64) -> CoreResult<Vec<Access>> {
+    |        ^^^^^^^^^^
+...
+488 |     fn due_count(&self, deadline: f64) -> CoreResult<usize> {
+    |        ^^^^^^^^^
+...
+499 |     fn append_upper_bytes(&self, additional: usize) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+507 |     fn decoded_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+515 |     fn storage_shape(&self) -> (usize, usize, usize, usize) {
+    |        ^^^^^^^^^^^^^
+...
+528 |     fn shared_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: method `model_identity` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:578:8
+    |
+578 |     fn model_identity(&self) -> String {
+    |        ^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- method in this implementation
+
+warning: fields `storage_policy`, `journey_storage_bytes`, `totals`, `passenger_available`, `freight_cargo`, and `estimated_bytes` are never read
+   --> crates/metroflow-rust/src/v1_engine.rs:587:5
+    |
+584 | pub struct NativeWholeEngine {
+    |            ----------------- fields in this struct
+...
+587 |     storage_policy: String,
+    |     ^^^^^^^^^^^^^^
+588 |     road_storage_bytes: Option<usize>,
+589 |     journey_storage_bytes: Option<usize>,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+...
+602 |     totals: [f64; 3],
+    |     ^^^^^^
+...
+606 |     passenger_available: Vec<f64>,
+    |     ^^^^^^^^^^^^^^^^^^^
+607 |     freight_cargo: Vec<f64>,
+    |     ^^^^^^^^^^^^^
+...
+611 |     estimated_bytes: usize,
+    |     ^^^^^^^^^^^^^^^
+
+warning: methods `identity`, `native_threads`, `snapshot`, `check`, and `sample_legs` are never used
+    --> crates/metroflow-rust/src/v1_engine.rs:1513:8
+     |
+1513 |     fn identity(&self) -> String {
+     |        ^^^^^^^^
+...
+1521 |     fn native_threads(&self) -> usize {
+     |        ^^^^^^^^^^^^^^
+...
+1637 |     fn snapshot(&self) -> NativeWholeState {
+     |        ^^^^^^^^
+...
+1645 |     fn check(&self, state: &NativeWholeState) -> CoreResult<()> {
+     |        ^^^^^
+...
+1853 |     fn sample_legs(
+     |        ^^^^^^^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- methods in this implementation
+
+warning: `metroflow-rust` (lib test) generated 47 warnings (run `cargo fix --lib -p metroflow-rust --tests` to apply 12 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running unittests src/lib.rs (target/release/deps/_metroflow_rust-af8af01951911249)
+
+running 1 test
+test causal::tests::nonanticipation_and_atomic_history ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 352 filtered out; finished in 0.00s
+
++ for filt in 'akm_e4::tests' 'causal::tests' 'causal_routing::tests' 'akm_k08::'
++ CARGO_BUILD_JOBS=6
++ cargo test --release --locked --offline -p metroflow-rust --features akm-research --lib causal_routing::tests
+warning: unused import: `std::collections::BTreeSet`
+ --> crates/metroflow-headless/src/akm4_footprint/midpoint.rs:3:5
+  |
+3 | use std::collections::BTreeSet;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib) generated 2 warnings (run `cargo fix --lib -p metroflow-headless` to apply 1 suggestion)
+warning: unused import: `CoreError`
+ --> crates/metroflow-rust/src/v1_lineage_shadow.rs:6:25
+  |
+6 | use crate::core_error::{CoreError,CoreResult};
+  |                         ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `CoreError`
+  --> crates/metroflow-rust/src/v1_timed_incoming.rs:13:25
+   |
+13 | use crate::core_error::{CoreError,CoreResult};
+   |                         ^^^^^^^^^
+
+warning: unnecessary parentheses around closure body
+    --> crates/metroflow-rust/src/v1_road.rs:8213:34
+     |
+8213 |   ...   let actual=(0..3).map(|i|(
+     |  ________________________________^
+8214 | | ...       incoming[i].descriptor_capacity()*std::mem::size_of::<Vec<Part>>()
+     | |__________^
+8215 |   ...       +marks[i].chunks.capacity()*std::mem::size_of::<Vec<Mark>>()
+     |  _______________________________________________________________________^
+8216 | | ...   )).sum();
+     | |_______^
+     |
+     = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+     |
+8213 ~         let actual=(0..3).map(|i|incoming[i].descriptor_capacity()*std::mem::size_of::<Vec<Part>>()
+8214 ~             +marks[i].chunks.capacity()*std::mem::size_of::<Vec<Mark>>()).sum();
+     |
+
+warning: unused imports: `AgentBatchResult` and `FlowBatchResult`
+  --> crates/metroflow-rust/src/lib.rs:37:14
+   |
+37 | use common::{AgentBatchResult, FlowBatchResult};
+   |              ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused imports: `compute_multi_destination_dynamic_potentials_impl` and `compute_ranked_route_candidates_batch_impl`
+  --> crates/metroflow-rust/src/lib.rs:43:5
+   |
+43 |     compute_multi_destination_dynamic_potentials_impl, compute_next_link...
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+44 |     compute_ranked_route_candidates_batch_impl, compute_ranked_route_can...
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `BTreeSet`
+  --> crates/metroflow-rust/src/atlas_portals.rs:14:29
+   |
+14 |     collections::{BTreeMap, BTreeSet},
+   |                             ^^^^^^^^
+
+warning: unused import: `terrain_validation::Landscape`
+ --> crates/metroflow-rust/src/atlas_generate.rs:7:5
+  |
+7 |     terrain_validation::Landscape,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::BTreeMap`
+  --> crates/metroflow-rust/src/atlas_generate.rs:81:9
+   |
+81 |     use std::collections::BTreeMap;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `atlas_generate`
+ --> crates/metroflow-rust/src/next_epoch.rs:4:5
+  |
+4 |     atlas_generate,
+  |     ^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::BTreeSet`
+  --> crates/metroflow-rust/src/phase_runtime.rs:14:5
+   |
+14 | use std::collections::BTreeSet;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `rows`
+    --> crates/metroflow-rust/src/v1_road.rs:5394:17
+     |
+5394 |             let rows=stats.cell_parts.saturating_add(stats.pending_par...
+     |                 ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `n`
+    --> crates/metroflow-rust/src/v1_road.rs:6460:13
+     |
+6460 |         let n=parts.len();
+     |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: function `compute_multi_destination_dynamic_potentials_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:912:15
+    |
+912 | pub(crate) fn compute_multi_destination_dynamic_potentials_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `compute_ranked_route_candidates_batch_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:974:15
+    |
+974 | pub(crate) fn compute_ranked_route_candidates_batch_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `cached_destinations` and `potential_builds` are never used
+   --> crates/metroflow-rust/src/v1_routing.rs:268:8
+    |
+268 |     fn cached_destinations(&self) -> Vec<String> {
+    |        ^^^^^^^^^^^^^^^^^^^
+...
+276 |     fn potential_builds(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: type alias `Row` is never used
+ --> crates/metroflow-rust/src/v1_calendar.rs:9:6
+  |
+9 | type Row = (
+  |      ^^^
+
+warning: fields `cohort`, `released`, and `completed` are never read
+   --> crates/metroflow-rust/src/v1_calendar.rs:151:16
+    |
+149 | pub(crate) struct Leg {
+    |                   --- fields in this struct
+150 |     pub(crate) id: u64,
+151 |     pub(crate) cohort: u64,
+    |                ^^^^^^
+...
+156 |     pub(crate) released: f64,
+    |                ^^^^^^^^
+157 |     pub(crate) completed: f64,
+    |                ^^^^^^^^^
+    |
+    = note: `Leg` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: methods `key_existing` and `key` are never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:210:8
+    |
+194 | impl NativeCalendar {
+    | ------------------- methods in this implementation
+...
+210 |     fn key_existing(&self, text: &str) -> Option<u64> {
+    |        ^^^^^^^^^^^^
+...
+227 |     fn key(&mut self, text: &str) -> u64 {
+    |        ^^^
+
+warning: multiple methods are never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:303:8
+    |
+303 |     fn binding(&self) -> (String, String) {
+    |        ^^^^^^^
+...
+327 |     fn label(&self, index: usize) -> CoreResult<String> {
+    |        ^^^^^
+...
+380 |     fn profile(&self, index: usize) -> CoreResult<Vec<(f64, f64, f64)>> {
+    |        ^^^^^^^
+...
+391 |     fn append(&mut self, rows: Vec<Row>) -> CoreResult<usize> {
+    |        ^^^^^^
+...
+540 |     fn leg(&self, index: usize) -> CoreResult<Row> {
+    |        ^^^
+...
+571 |     fn requested_totals(&self, start_s: f64, end_s: f64) -> CoreResult<...
+    |        ^^^^^^^^^^^^^^^^
+...
+604 |     fn initial_ledger_totals(&self) -> (f64, f64) {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+...
+615 |     fn storage_report(&self) -> (usize, usize, usize, usize, usize) {
+    |        ^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: type alias `PartRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:71:6
+   |
+71 | type PartRow = (usize, usize, f64, f64, Option<f64>, Option<f64>);
+   |      ^^^^^^^
+
+warning: type alias `PacketRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:72:6
+   |
+72 | type PacketRow = (f64, Vec<PartRow>);
+   |      ^^^^^^^^^
+
+warning: type alias `CellRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:73:6
+   |
+73 | type CellRow = (Vec<f64>, Vec<PacketRow>, Vec<(usize, f64)>);
+   |      ^^^^^^^
+
+warning: type alias `StateRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:74:17
+   |
+74 | pub(crate) type StateRow = (
+   |                 ^^^^^^^^
+
+warning: method `pack_parts` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:1081:8
+     |
+1080 | impl RoadDecodeBudget {
+     | --------------------- method in this implementation
+1081 |     fn pack_parts(&mut self, parts: Vec<Part>) -> CoreResult<PacketPar...
+     |        ^^^^^^^^^^
+
+warning: multiple methods are never used
+    --> crates/metroflow-rust/src/v1_road.rs:3503:19
+     |
+3457 | impl V1Road {
+     | ----------- methods in this implementation
+...
+3503 |     pub(crate) fn summary(&self) -> (&[f64; 7], &[[f64; 5]]) {
+     |                   ^^^^^^^
+...
+3661 |     pub(crate) fn read_state<R: Read>(&self,r:&mut R)->CoreResult<Road...
+     |                   ^^^^^^^^^^
+3662 |     pub(crate) fn read_state_codec<R:Read>(&self,r:&mut R,compact:bool...
+     |                   ^^^^^^^^^^^^^^^^
+...
+3805 |     pub(crate) fn arc_committed_snapshot_union(&self, supplied: &RoadS...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3882 |     pub(crate) fn event_resolution_stats(&self) -> (u64, f64, f64, f64) {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+5676 |     fn row(&self) -> StateRow {
+     |        ^^^
+...
+5701 |     fn row_packets(
+     |        ^^^^^^^^^^^
+...
+5735 |     fn from_row(&self, row: StateRow) -> CoreResult<RoadState> {
+     |        ^^^^^^^^
+
+warning: multiple methods are never used
+    --> crates/metroflow-rust/src/v1_road.rs:5883:8
+     |
+5883 |     fn storage_limits(&self) -> (Option<usize>, usize, usize, Option<u...
+     |        ^^^^^^^^^^^^^^
+...
+5896 |     fn event_resolution_diagnostics(&self) -> (u64, f64, f64, f64) {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+5904 |     fn storage_layout_bytes(&self) -> (usize, usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^^^
+...
+5917 |     fn packet_storage_counts(&self) -> (usize, usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^^^^
+...
+5980 |     fn snapshot(&self) -> StateRow {
+     |        ^^^^^^^^
+...
+5988 |     fn restore(&mut self, row: StateRow) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+6000 |     fn reset(&mut self, t: f64) -> CoreResult<()> {
+     |        ^^^^^
+...
+6049 |     fn registry_sizes(&self) -> (usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- methods in this implementation
+
+warning: method `get` is never used
+  --> crates/metroflow-rust/src/v1_moment_dict.rs:72:19
+   |
+65 | impl MomentDict{
+   | --------------- method in this implementation
+...
+72 |     pub(super) fn get(&self,i:usize)->&(f64,f64){&self.values[self.codes...
+   |                   ^^^
+
+warning: type alias `JourneyLeg` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:30:17
+   |
+30 | pub(crate) type JourneyLeg = (String, f64, Option<usize>, f64, Profile, ...
+   |                 ^^^^^^^^^^
+
+warning: type alias `BusMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:31:17
+   |
+31 | pub(crate) type BusMeta = (usize, f64, f64, f64, f64, Law); // leg, cale...
+   |                 ^^^^^^^
+
+warning: type alias `FreightMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:32:17
+   |
+32 | pub(crate) type FreightMeta = (usize, f64, f64, Law);
+   |                 ^^^^^^^^^^^
+
+warning: fields `stage_capacity`, `dense_capacity_bytes`, `stage_mass`, and `ready_now` are never read
+   --> crates/metroflow-rust/src/v1_journey.rs:128:9
+    |
+126 | pub(crate) struct JourneyDebug {
+    |                   ------------ fields in this struct
+127 |     pub counts: [usize; 4],
+128 |     pub stage_capacity: [usize; 3],
+    |         ^^^^^^^^^^^^^^
+129 |     pub dense_capacity_bytes: usize,
+    |         ^^^^^^^^^^^^^^^^^^^^
+130 |     pub stage_mass: [f64; 3],
+    |         ^^^^^^^^^^
+131 |     pub ready_now: [usize; 3],
+    |         ^^^^^^^^^
+    |
+    = note: `JourneyDebug` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `start_s` and `before` are never read
+   --> crates/metroflow-rust/src/v1_journey.rs:156:9
+    |
+155 | pub(crate) struct JourneyAttempt {
+    |                   -------------- fields in this struct
+156 |     pub start_s: f64,
+    |         ^^^^^^^
+157 |     pub end_s: f64,
+158 |     pub before: [usize; 4],
+    |         ^^^^^^
+    |
+    = note: `JourneyAttempt` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: function `journey_decoded_storage_upper_bytes` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:207:15
+    |
+207 | pub(crate) fn journey_decoded_storage_upper_bytes(s: &Journey) -> usize {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type alias `JourneyRow` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:328:6
+    |
+328 | type JourneyRow = (
+    |      ^^^^^^^^^^
+
+warning: method `sources` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:514:19
+    |
+423 | impl NativeServiceCore {
+    | ---------------------- method in this implementation
+...
+514 |     pub(crate) fn sources(&self) -> (&[Source], &[Source]) {
+    |                   ^^^^^^^
+
+warning: methods `snapshot`, `storage_accounting`, `road_events`, `restore`, and `abort` are never used
+   --> crates/metroflow-rust/src/v1_journey.rs:787:8
+    |
+787 |     fn snapshot(&self) -> Service {
+    |        ^^^^^^^^
+...
+796 |     fn storage_accounting(&self) -> (usize, usize, usize) {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+808 |     fn road_events(&self) -> Vec<EventRow> {
+    |        ^^^^^^^^^^^
+...
+817 |     fn restore(&mut self, state: Service) -> CoreResult<()> {
+    |        ^^^^^^^
+...
+829 |     fn abort(&mut self) {
+    |        ^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: methods `owned_time`, `owned_phase_metrics`, `storage_budget`, and `last_attempt` are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1287:19
+     |
+ 989 | impl NativeJourneyCore {
+     | ---------------------- methods in this implementation
+...
+1287 |     pub(crate) fn owned_time(&self) -> f64 {
+     |                   ^^^^^^^^^^
+...
+1293 |     pub(crate) fn owned_phase_metrics(&self) -> &JourneyPhaseMetrics {
+     |                   ^^^^^^^^^^^^^^^^^^^
+...
+1342 |     pub(crate) fn storage_budget(&self) -> Option<usize> {
+     |                   ^^^^^^^^^^^^^^
+...
+1359 |     pub(crate) fn last_attempt(&self) -> Option<&JourneyAttempt> {
+     |                   ^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1994:8
+     |
+1994 |     fn new(
+     |        ^^^
+...
+2041 |     fn snapshot(&self) -> JourneyRow {
+     |        ^^^^^^^^
+...
+2060 |     fn storage_accounting(&self) -> (usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^
+...
+2072 |     fn decoded_storage_upper_bytes(&self) -> usize {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+2082 |     fn advance_metrics(&self) -> (Vec<f64>, usize) {
+     |        ^^^^^^^^^^^^^^^
+...
+2090 |     fn queue_storage(&self) -> ([usize; 4], [usize; 3]) {
+     |        ^^^^^^^^^^^^^
+...
+2105 |     fn restore(&mut self, row: JourneyRow) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+2129 |     fn abort(&mut self) {
+     |        ^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- associated items in this implementation
+
+warning: method `shared_prefix_rows` is never used
+   --> crates/metroflow-rust/src/v1_history.rs:622:8
+    |
+296 | impl ReceiptHistory {
+    | ------------------- method in this implementation
+...
+622 |     fn shared_prefix_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: struct `NativeReceiptHistory` is never constructed
+   --> crates/metroflow-rust/src/v1_history.rs:655:12
+    |
+655 | pub struct NativeReceiptHistory {
+    |            ^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_history.rs:663:8
+    |
+663 |     fn new(rows: Vec<Receipt>) -> CoreResult<Self> {
+    |        ^^^
+...
+674 |     fn append(&mut self, time: f64, fraction: f64) -> CoreResult<()> {
+    |        ^^^^^^
+...
+685 |     fn fork(&self) -> Self {
+    |        ^^^^
+...
+696 |     fn snapshot(&self) -> Vec<Receipt> {
+    |        ^^^^^^^^
+...
+705 |     fn total(&self) -> f64 {
+    |        ^^^^^
+...
+714 |     fn eligible(&self, dwell: f64, now: f64) -> CoreResult<f64> {
+    |        ^^^^^^^^
+...
+726 |     fn valid_at(&self, now: f64) -> bool {
+    |        ^^^^^^^^
+...
+744 |     fn storage_shape(&self) -> (usize, usize, usize) {
+    |        ^^^^^^^^^^^^^
+...
+757 |     fn shared_prefix_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+766 |     fn storage_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^
+...
+774 |     fn decoded_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+782 |     fn decoded_final_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+790 |     fn append_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: method `to_vec` is never used
+   --> crates/metroflow-rust/src/v1_stage.rs:233:19
+    |
+ 74 | impl StageQueue {
+    | --------------- method in this implementation
+...
+233 |     pub(crate) fn to_vec(&self) -> Vec<Access> {
+    |                   ^^^^^^
+
+warning: struct `NativeStageQueue` is never constructed
+   --> crates/metroflow-rust/src/v1_stage.rs:419:12
+    |
+419 | pub struct NativeStageQueue {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_stage.rs:434:8
+    |
+434 |     fn new(rows: Vec<Access>) -> CoreResult<Self> {
+    |        ^^^
+...
+445 |     fn fork(&self) -> Self {
+    |        ^^^^
+...
+455 |     fn append(&mut self, row: Access) -> CoreResult<()> {
+    |        ^^^^^^
+...
+467 |     fn snapshot(&self) -> Vec<Access> {
+    |        ^^^^^^^^
+...
+475 |     fn retire_due(&mut self, deadline: f64) -> CoreResult<Vec<Access>> {
+    |        ^^^^^^^^^^
+...
+488 |     fn due_count(&self, deadline: f64) -> CoreResult<usize> {
+    |        ^^^^^^^^^
+...
+499 |     fn append_upper_bytes(&self, additional: usize) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+507 |     fn decoded_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+515 |     fn storage_shape(&self) -> (usize, usize, usize, usize) {
+    |        ^^^^^^^^^^^^^
+...
+528 |     fn shared_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: method `model_identity` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:578:8
+    |
+578 |     fn model_identity(&self) -> String {
+    |        ^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- method in this implementation
+
+warning: fields `storage_policy`, `journey_storage_bytes`, `totals`, `passenger_available`, `freight_cargo`, and `estimated_bytes` are never read
+   --> crates/metroflow-rust/src/v1_engine.rs:587:5
+    |
+584 | pub struct NativeWholeEngine {
+    |            ----------------- fields in this struct
+...
+587 |     storage_policy: String,
+    |     ^^^^^^^^^^^^^^
+588 |     road_storage_bytes: Option<usize>,
+589 |     journey_storage_bytes: Option<usize>,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+...
+602 |     totals: [f64; 3],
+    |     ^^^^^^
+...
+606 |     passenger_available: Vec<f64>,
+    |     ^^^^^^^^^^^^^^^^^^^
+607 |     freight_cargo: Vec<f64>,
+    |     ^^^^^^^^^^^^^
+...
+611 |     estimated_bytes: usize,
+    |     ^^^^^^^^^^^^^^^
+
+warning: methods `identity`, `native_threads`, `snapshot`, `check`, and `sample_legs` are never used
+    --> crates/metroflow-rust/src/v1_engine.rs:1513:8
+     |
+1513 |     fn identity(&self) -> String {
+     |        ^^^^^^^^
+...
+1521 |     fn native_threads(&self) -> usize {
+     |        ^^^^^^^^^^^^^^
+...
+1637 |     fn snapshot(&self) -> NativeWholeState {
+     |        ^^^^^^^^
+...
+1645 |     fn check(&self, state: &NativeWholeState) -> CoreResult<()> {
+     |        ^^^^^
+...
+1853 |     fn sample_legs(
+     |        ^^^^^^^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- methods in this implementation
+
+warning: `metroflow-rust` (lib test) generated 47 warnings (run `cargo fix --lib -p metroflow-rust --tests` to apply 12 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running unittests src/lib.rs (target/release/deps/_metroflow_rust-af8af01951911249)
+
+running 3 tests
+test causal_routing::tests::unavailable_not_unreachable ... ok
+test causal_routing::tests::tie_resource_and_path_size ... ok
+test causal_routing::tests::choices_cache_and_occupied_suffix ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 350 filtered out; finished in 0.00s
+
++ for filt in 'akm_e4::tests' 'causal::tests' 'causal_routing::tests' 'akm_k08::'
++ CARGO_BUILD_JOBS=6
++ cargo test --release --locked --offline -p metroflow-rust --features akm-research --lib akm_k08::
+warning: unused import: `std::collections::BTreeSet`
+ --> crates/metroflow-headless/src/akm4_footprint/midpoint.rs:3:5
+  |
+3 | use std::collections::BTreeSet;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib) generated 2 warnings (run `cargo fix --lib -p metroflow-headless` to apply 1 suggestion)
+warning: unused import: `CoreError`
+ --> crates/metroflow-rust/src/v1_lineage_shadow.rs:6:25
+  |
+6 | use crate::core_error::{CoreError,CoreResult};
+  |                         ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `CoreError`
+  --> crates/metroflow-rust/src/v1_timed_incoming.rs:13:25
+   |
+13 | use crate::core_error::{CoreError,CoreResult};
+   |                         ^^^^^^^^^
+
+warning: unnecessary parentheses around closure body
+    --> crates/metroflow-rust/src/v1_road.rs:8213:34
+     |
+8213 |   ...   let actual=(0..3).map(|i|(
+     |  ________________________________^
+8214 | | ...       incoming[i].descriptor_capacity()*std::mem::size_of::<Vec<Part>>()
+     | |__________^
+8215 |   ...       +marks[i].chunks.capacity()*std::mem::size_of::<Vec<Mark>>()
+     |  _______________________________________________________________________^
+8216 | | ...   )).sum();
+     | |_______^
+     |
+     = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+     |
+8213 ~         let actual=(0..3).map(|i|incoming[i].descriptor_capacity()*std::mem::size_of::<Vec<Part>>()
+8214 ~             +marks[i].chunks.capacity()*std::mem::size_of::<Vec<Mark>>()).sum();
+     |
+
+warning: unused imports: `AgentBatchResult` and `FlowBatchResult`
+  --> crates/metroflow-rust/src/lib.rs:37:14
+   |
+37 | use common::{AgentBatchResult, FlowBatchResult};
+   |              ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused imports: `compute_multi_destination_dynamic_potentials_impl` and `compute_ranked_route_candidates_batch_impl`
+  --> crates/metroflow-rust/src/lib.rs:43:5
+   |
+43 |     compute_multi_destination_dynamic_potentials_impl, compute_next_link...
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+44 |     compute_ranked_route_candidates_batch_impl, compute_ranked_route_can...
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `BTreeSet`
+  --> crates/metroflow-rust/src/atlas_portals.rs:14:29
+   |
+14 |     collections::{BTreeMap, BTreeSet},
+   |                             ^^^^^^^^
+
+warning: unused import: `terrain_validation::Landscape`
+ --> crates/metroflow-rust/src/atlas_generate.rs:7:5
+  |
+7 |     terrain_validation::Landscape,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::BTreeMap`
+  --> crates/metroflow-rust/src/atlas_generate.rs:81:9
+   |
+81 |     use std::collections::BTreeMap;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `atlas_generate`
+ --> crates/metroflow-rust/src/next_epoch.rs:4:5
+  |
+4 |     atlas_generate,
+  |     ^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::BTreeSet`
+  --> crates/metroflow-rust/src/phase_runtime.rs:14:5
+   |
+14 | use std::collections::BTreeSet;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `rows`
+    --> crates/metroflow-rust/src/v1_road.rs:5394:17
+     |
+5394 |             let rows=stats.cell_parts.saturating_add(stats.pending_par...
+     |                 ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `n`
+    --> crates/metroflow-rust/src/v1_road.rs:6460:13
+     |
+6460 |         let n=parts.len();
+     |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: function `compute_multi_destination_dynamic_potentials_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:912:15
+    |
+912 | pub(crate) fn compute_multi_destination_dynamic_potentials_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `compute_ranked_route_candidates_batch_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:974:15
+    |
+974 | pub(crate) fn compute_ranked_route_candidates_batch_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `cached_destinations` and `potential_builds` are never used
+   --> crates/metroflow-rust/src/v1_routing.rs:268:8
+    |
+268 |     fn cached_destinations(&self) -> Vec<String> {
+    |        ^^^^^^^^^^^^^^^^^^^
+...
+276 |     fn potential_builds(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: type alias `Row` is never used
+ --> crates/metroflow-rust/src/v1_calendar.rs:9:6
+  |
+9 | type Row = (
+  |      ^^^
+
+warning: fields `cohort`, `released`, and `completed` are never read
+   --> crates/metroflow-rust/src/v1_calendar.rs:151:16
+    |
+149 | pub(crate) struct Leg {
+    |                   --- fields in this struct
+150 |     pub(crate) id: u64,
+151 |     pub(crate) cohort: u64,
+    |                ^^^^^^
+...
+156 |     pub(crate) released: f64,
+    |                ^^^^^^^^
+157 |     pub(crate) completed: f64,
+    |                ^^^^^^^^^
+    |
+    = note: `Leg` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: methods `key_existing` and `key` are never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:210:8
+    |
+194 | impl NativeCalendar {
+    | ------------------- methods in this implementation
+...
+210 |     fn key_existing(&self, text: &str) -> Option<u64> {
+    |        ^^^^^^^^^^^^
+...
+227 |     fn key(&mut self, text: &str) -> u64 {
+    |        ^^^
+
+warning: multiple methods are never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:303:8
+    |
+303 |     fn binding(&self) -> (String, String) {
+    |        ^^^^^^^
+...
+327 |     fn label(&self, index: usize) -> CoreResult<String> {
+    |        ^^^^^
+...
+380 |     fn profile(&self, index: usize) -> CoreResult<Vec<(f64, f64, f64)>> {
+    |        ^^^^^^^
+...
+391 |     fn append(&mut self, rows: Vec<Row>) -> CoreResult<usize> {
+    |        ^^^^^^
+...
+540 |     fn leg(&self, index: usize) -> CoreResult<Row> {
+    |        ^^^
+...
+571 |     fn requested_totals(&self, start_s: f64, end_s: f64) -> CoreResult<...
+    |        ^^^^^^^^^^^^^^^^
+...
+604 |     fn initial_ledger_totals(&self) -> (f64, f64) {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+...
+615 |     fn storage_report(&self) -> (usize, usize, usize, usize, usize) {
+    |        ^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: type alias `PartRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:71:6
+   |
+71 | type PartRow = (usize, usize, f64, f64, Option<f64>, Option<f64>);
+   |      ^^^^^^^
+
+warning: type alias `PacketRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:72:6
+   |
+72 | type PacketRow = (f64, Vec<PartRow>);
+   |      ^^^^^^^^^
+
+warning: type alias `CellRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:73:6
+   |
+73 | type CellRow = (Vec<f64>, Vec<PacketRow>, Vec<(usize, f64)>);
+   |      ^^^^^^^
+
+warning: type alias `StateRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:74:17
+   |
+74 | pub(crate) type StateRow = (
+   |                 ^^^^^^^^
+
+warning: method `pack_parts` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:1081:8
+     |
+1080 | impl RoadDecodeBudget {
+     | --------------------- method in this implementation
+1081 |     fn pack_parts(&mut self, parts: Vec<Part>) -> CoreResult<PacketPar...
+     |        ^^^^^^^^^^
+
+warning: multiple methods are never used
+    --> crates/metroflow-rust/src/v1_road.rs:3503:19
+     |
+3457 | impl V1Road {
+     | ----------- methods in this implementation
+...
+3503 |     pub(crate) fn summary(&self) -> (&[f64; 7], &[[f64; 5]]) {
+     |                   ^^^^^^^
+...
+3661 |     pub(crate) fn read_state<R: Read>(&self,r:&mut R)->CoreResult<Road...
+     |                   ^^^^^^^^^^
+3662 |     pub(crate) fn read_state_codec<R:Read>(&self,r:&mut R,compact:bool...
+     |                   ^^^^^^^^^^^^^^^^
+...
+3805 |     pub(crate) fn arc_committed_snapshot_union(&self, supplied: &RoadS...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3882 |     pub(crate) fn event_resolution_stats(&self) -> (u64, f64, f64, f64) {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+5676 |     fn row(&self) -> StateRow {
+     |        ^^^
+...
+5701 |     fn row_packets(
+     |        ^^^^^^^^^^^
+...
+5735 |     fn from_row(&self, row: StateRow) -> CoreResult<RoadState> {
+     |        ^^^^^^^^
+
+warning: multiple methods are never used
+    --> crates/metroflow-rust/src/v1_road.rs:5883:8
+     |
+5883 |     fn storage_limits(&self) -> (Option<usize>, usize, usize, Option<u...
+     |        ^^^^^^^^^^^^^^
+...
+5896 |     fn event_resolution_diagnostics(&self) -> (u64, f64, f64, f64) {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+5904 |     fn storage_layout_bytes(&self) -> (usize, usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^^^
+...
+5917 |     fn packet_storage_counts(&self) -> (usize, usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^^^^
+...
+5980 |     fn snapshot(&self) -> StateRow {
+     |        ^^^^^^^^
+...
+5988 |     fn restore(&mut self, row: StateRow) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+6000 |     fn reset(&mut self, t: f64) -> CoreResult<()> {
+     |        ^^^^^
+...
+6049 |     fn registry_sizes(&self) -> (usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- methods in this implementation
+
+warning: method `get` is never used
+  --> crates/metroflow-rust/src/v1_moment_dict.rs:72:19
+   |
+65 | impl MomentDict{
+   | --------------- method in this implementation
+...
+72 |     pub(super) fn get(&self,i:usize)->&(f64,f64){&self.values[self.codes...
+   |                   ^^^
+
+warning: type alias `JourneyLeg` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:30:17
+   |
+30 | pub(crate) type JourneyLeg = (String, f64, Option<usize>, f64, Profile, ...
+   |                 ^^^^^^^^^^
+
+warning: type alias `BusMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:31:17
+   |
+31 | pub(crate) type BusMeta = (usize, f64, f64, f64, f64, Law); // leg, cale...
+   |                 ^^^^^^^
+
+warning: type alias `FreightMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:32:17
+   |
+32 | pub(crate) type FreightMeta = (usize, f64, f64, Law);
+   |                 ^^^^^^^^^^^
+
+warning: fields `stage_capacity`, `dense_capacity_bytes`, `stage_mass`, and `ready_now` are never read
+   --> crates/metroflow-rust/src/v1_journey.rs:128:9
+    |
+126 | pub(crate) struct JourneyDebug {
+    |                   ------------ fields in this struct
+127 |     pub counts: [usize; 4],
+128 |     pub stage_capacity: [usize; 3],
+    |         ^^^^^^^^^^^^^^
+129 |     pub dense_capacity_bytes: usize,
+    |         ^^^^^^^^^^^^^^^^^^^^
+130 |     pub stage_mass: [f64; 3],
+    |         ^^^^^^^^^^
+131 |     pub ready_now: [usize; 3],
+    |         ^^^^^^^^^
+    |
+    = note: `JourneyDebug` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `start_s` and `before` are never read
+   --> crates/metroflow-rust/src/v1_journey.rs:156:9
+    |
+155 | pub(crate) struct JourneyAttempt {
+    |                   -------------- fields in this struct
+156 |     pub start_s: f64,
+    |         ^^^^^^^
+157 |     pub end_s: f64,
+158 |     pub before: [usize; 4],
+    |         ^^^^^^
+    |
+    = note: `JourneyAttempt` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: function `journey_decoded_storage_upper_bytes` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:207:15
+    |
+207 | pub(crate) fn journey_decoded_storage_upper_bytes(s: &Journey) -> usize {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type alias `JourneyRow` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:328:6
+    |
+328 | type JourneyRow = (
+    |      ^^^^^^^^^^
+
+warning: method `sources` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:514:19
+    |
+423 | impl NativeServiceCore {
+    | ---------------------- method in this implementation
+...
+514 |     pub(crate) fn sources(&self) -> (&[Source], &[Source]) {
+    |                   ^^^^^^^
+
+warning: methods `snapshot`, `storage_accounting`, `road_events`, `restore`, and `abort` are never used
+   --> crates/metroflow-rust/src/v1_journey.rs:787:8
+    |
+787 |     fn snapshot(&self) -> Service {
+    |        ^^^^^^^^
+...
+796 |     fn storage_accounting(&self) -> (usize, usize, usize) {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+808 |     fn road_events(&self) -> Vec<EventRow> {
+    |        ^^^^^^^^^^^
+...
+817 |     fn restore(&mut self, state: Service) -> CoreResult<()> {
+    |        ^^^^^^^
+...
+829 |     fn abort(&mut self) {
+    |        ^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: methods `owned_time`, `owned_phase_metrics`, `storage_budget`, and `last_attempt` are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1287:19
+     |
+ 989 | impl NativeJourneyCore {
+     | ---------------------- methods in this implementation
+...
+1287 |     pub(crate) fn owned_time(&self) -> f64 {
+     |                   ^^^^^^^^^^
+...
+1293 |     pub(crate) fn owned_phase_metrics(&self) -> &JourneyPhaseMetrics {
+     |                   ^^^^^^^^^^^^^^^^^^^
+...
+1342 |     pub(crate) fn storage_budget(&self) -> Option<usize> {
+     |                   ^^^^^^^^^^^^^^
+...
+1359 |     pub(crate) fn last_attempt(&self) -> Option<&JourneyAttempt> {
+     |                   ^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1994:8
+     |
+1994 |     fn new(
+     |        ^^^
+...
+2041 |     fn snapshot(&self) -> JourneyRow {
+     |        ^^^^^^^^
+...
+2060 |     fn storage_accounting(&self) -> (usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^
+...
+2072 |     fn decoded_storage_upper_bytes(&self) -> usize {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+2082 |     fn advance_metrics(&self) -> (Vec<f64>, usize) {
+     |        ^^^^^^^^^^^^^^^
+...
+2090 |     fn queue_storage(&self) -> ([usize; 4], [usize; 3]) {
+     |        ^^^^^^^^^^^^^
+...
+2105 |     fn restore(&mut self, row: JourneyRow) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+2129 |     fn abort(&mut self) {
+     |        ^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- associated items in this implementation
+
+warning: method `shared_prefix_rows` is never used
+   --> crates/metroflow-rust/src/v1_history.rs:622:8
+    |
+296 | impl ReceiptHistory {
+    | ------------------- method in this implementation
+...
+622 |     fn shared_prefix_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: struct `NativeReceiptHistory` is never constructed
+   --> crates/metroflow-rust/src/v1_history.rs:655:12
+    |
+655 | pub struct NativeReceiptHistory {
+    |            ^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_history.rs:663:8
+    |
+663 |     fn new(rows: Vec<Receipt>) -> CoreResult<Self> {
+    |        ^^^
+...
+674 |     fn append(&mut self, time: f64, fraction: f64) -> CoreResult<()> {
+    |        ^^^^^^
+...
+685 |     fn fork(&self) -> Self {
+    |        ^^^^
+...
+696 |     fn snapshot(&self) -> Vec<Receipt> {
+    |        ^^^^^^^^
+...
+705 |     fn total(&self) -> f64 {
+    |        ^^^^^
+...
+714 |     fn eligible(&self, dwell: f64, now: f64) -> CoreResult<f64> {
+    |        ^^^^^^^^
+...
+726 |     fn valid_at(&self, now: f64) -> bool {
+    |        ^^^^^^^^
+...
+744 |     fn storage_shape(&self) -> (usize, usize, usize) {
+    |        ^^^^^^^^^^^^^
+...
+757 |     fn shared_prefix_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+766 |     fn storage_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^
+...
+774 |     fn decoded_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+782 |     fn decoded_final_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+790 |     fn append_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: method `to_vec` is never used
+   --> crates/metroflow-rust/src/v1_stage.rs:233:19
+    |
+ 74 | impl StageQueue {
+    | --------------- method in this implementation
+...
+233 |     pub(crate) fn to_vec(&self) -> Vec<Access> {
+    |                   ^^^^^^
+
+warning: struct `NativeStageQueue` is never constructed
+   --> crates/metroflow-rust/src/v1_stage.rs:419:12
+    |
+419 | pub struct NativeStageQueue {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_stage.rs:434:8
+    |
+434 |     fn new(rows: Vec<Access>) -> CoreResult<Self> {
+    |        ^^^
+...
+445 |     fn fork(&self) -> Self {
+    |        ^^^^
+...
+455 |     fn append(&mut self, row: Access) -> CoreResult<()> {
+    |        ^^^^^^
+...
+467 |     fn snapshot(&self) -> Vec<Access> {
+    |        ^^^^^^^^
+...
+475 |     fn retire_due(&mut self, deadline: f64) -> CoreResult<Vec<Access>> {
+    |        ^^^^^^^^^^
+...
+488 |     fn due_count(&self, deadline: f64) -> CoreResult<usize> {
+    |        ^^^^^^^^^
+...
+499 |     fn append_upper_bytes(&self, additional: usize) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+507 |     fn decoded_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+515 |     fn storage_shape(&self) -> (usize, usize, usize, usize) {
+    |        ^^^^^^^^^^^^^
+...
+528 |     fn shared_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: method `model_identity` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:578:8
+    |
+578 |     fn model_identity(&self) -> String {
+    |        ^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- method in this implementation
+
+warning: fields `storage_policy`, `journey_storage_bytes`, `totals`, `passenger_available`, `freight_cargo`, and `estimated_bytes` are never read
+   --> crates/metroflow-rust/src/v1_engine.rs:587:5
+    |
+584 | pub struct NativeWholeEngine {
+    |            ----------------- fields in this struct
+...
+587 |     storage_policy: String,
+    |     ^^^^^^^^^^^^^^
+588 |     road_storage_bytes: Option<usize>,
+589 |     journey_storage_bytes: Option<usize>,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+...
+602 |     totals: [f64; 3],
+    |     ^^^^^^
+...
+606 |     passenger_available: Vec<f64>,
+    |     ^^^^^^^^^^^^^^^^^^^
+607 |     freight_cargo: Vec<f64>,
+    |     ^^^^^^^^^^^^^
+...
+611 |     estimated_bytes: usize,
+    |     ^^^^^^^^^^^^^^^
+
+warning: methods `identity`, `native_threads`, `snapshot`, `check`, and `sample_legs` are never used
+    --> crates/metroflow-rust/src/v1_engine.rs:1513:8
+     |
+1513 |     fn identity(&self) -> String {
+     |        ^^^^^^^^
+...
+1521 |     fn native_threads(&self) -> usize {
+     |        ^^^^^^^^^^^^^^
+...
+1637 |     fn snapshot(&self) -> NativeWholeState {
+     |        ^^^^^^^^
+...
+1645 |     fn check(&self, state: &NativeWholeState) -> CoreResult<()> {
+     |        ^^^^^
+...
+1853 |     fn sample_legs(
+     |        ^^^^^^^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- methods in this implementation
+
+warning: `metroflow-rust` (lib test) generated 47 warnings (run `cargo fix --lib -p metroflow-rust --tests` to apply 12 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running unittests src/lib.rs (target/release/deps/_metroflow_rust-af8af01951911249)
+
+running 3 tests
+test akm_k08::causal_growth_tests::future_completions_do_not_enter_growth_receipt_and_same_stamp_rejected ... ok
+test akm_k08::paired_tests::actual_causal_route_harm_and_gain ... ok
+test akm_k08::growth_tests::actual_lagged_topology_stock_and_future_demand ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 350 filtered out; finished in 0.04s
+
++ CARGO_BUILD_JOBS=6
++ cargo build --release --locked --offline -p metroflow-headless --bin metroflow-akm4-e2 --bin metroflow-akm4-ready-dispatch
+warning: unused import: `std::collections::BTreeSet`
+ --> crates/metroflow-headless/src/akm4_footprint/midpoint.rs:3:5
+  |
+3 | use std::collections::BTreeSet;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib) generated 2 warnings (run `cargo fix --lib -p metroflow-headless` to apply 1 suggestion)
+   Compiling metroflow-headless v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-headless)
+    Finished `release` profile [optimized] target(s) in 0.48s
++ sha256sum -c artifacts/akm4_existing_e2_20261130/PLAN_PINS.txt
+docs/akm4/ACTIVE_CYCLE: OK
+docs/akm4/PLAN.json: OK
+docs/akm4/cycles/02/PLAN.json: OK
+docs/akm4/cycles/03/PLAN.json: OK
+docs/akm4/cycles/04/PLAN.json: OK
+docs/akm4/cycles/05/PLAN.json: OK
+docs/akm4/cycles/06/PLAN.json: OK
+docs/akm4/cycles/07/PLAN.json: OK
+docs/akm4/cycles/08/PLAN.json: OK
+docs/akm4/cycles/09/PLAN.json: OK
+docs/akm4/PLAN.proposed.json: OK
+docs/akm4/RESEARCH_PLAN_KO.md: OK
+docs/v1/PLAN.json: OK
+scenarios/v1/release_matrix.json: OK
+docs/akm3/PLAN.json: OK
+docs/akm3/RESEARCH_SSOT_KO.md: OK
++ sha256sum -c artifacts/akm4_existing_e2_20261130/CONTEXT_PINS.txt
+artifacts/akm4_existing_e1_20261130/C10_DISPOSITION.json: OK
+artifacts/akm4_ready_dispatch_20261130/C10_DISPOSITION.json: OK
+artifacts/akm4_ready_dispatch_20261130/C07_matrix.json: OK
+artifacts/akm4_shared_service_20261130/C10_DISPOSITION.json: OK
+artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json: OK
+artifacts/akm3_k11_original_preflight_20261130/manifests/river_weekday_s17.dt10.json: OK
+artifacts/akm3_k11_original_preflight_20261130/manifests/coastal_weekend_s41.dt10.json: OK
+artifacts/akm3_k06_timetable_20261129/C07_matrix.json: OK
+artifacts/akm3_k10_matched_economy_20261129/C10_DISPOSITION.json: OK
+crates/metroflow-rust/src/v1_area.rs: OK
+crates/metroflow-rust/src/v1_prepare_city.rs: OK
+crates/metroflow-rust/src/v1_engine.rs: OK
++ git diff --check e05aed5915670c3e18241c04632c4c312ebcadb9
++ git diff --exit-code e05aed5915670c3e18241c04632c4c312ebcadb9 HEAD -- frontend src docs/v1 scenarios/v1 docs/akm3 crates/metroflow-rust
++ target/release/metroflow plan validate --root .
+{
+  "automatic_start": false,
+  "cycle_id": "09",
+  "plan_id": "METROFLOW-AKM4",
+  "ready": [],
+  "release_accepted": false,
+  "scoped_completed": 20,
+  "status": "LEDGER_VALIDATED_ONLY",
+  "total": 20,
+  "version": "4.0.0"
+}
