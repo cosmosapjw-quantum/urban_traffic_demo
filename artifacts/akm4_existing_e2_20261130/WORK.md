@@ -24,3 +24,6 @@ Three pinned original source cases Valley weekday7/River weekday17/Coastal weeke
 
 ## R10: implementation handoff
 Use existing ready/shared children, preserve old public APIs, add E2 scoped native consumer. C1 old matrix replay; C2-C4 source/observer/measurement contract; C5 focused RED/GREEN; C6 native registry; C7 six actual full mixed arms, C8 independent checks, C9 regression and C10 disposition, independent backup and safe dedup. No DAG mutation.
+
+## C1: actual parent baseline
+Backed Cycle07 causal dispatch matrix exact archived bytes; protected plans and source/context hashes pass.
