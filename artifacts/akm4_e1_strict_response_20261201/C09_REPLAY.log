@@ -1,0 +1,37 @@
+ORIGINAL_E1_MATRIX_BYTE_IDENTITY
+PRIOR_CONDITIONAL_MATRIX_BYTE_IDENTITY
+PRIOR_K04_MATRIX_BYTE_IDENTITY
+E1_PYTHON_FRONTEND_NATIVE_BYTE_IDENTITY
+docs/akm4/ACTIVE_CYCLE: OK
+docs/akm4/PLAN.json: OK
+docs/akm4/cycles/02/PLAN.json: OK
+docs/akm4/cycles/03/PLAN.json: OK
+docs/akm4/cycles/04/PLAN.json: OK
+docs/akm4/cycles/05/PLAN.json: OK
+docs/akm4/cycles/06/PLAN.json: OK
+docs/akm4/cycles/07/PLAN.json: OK
+docs/akm4/cycles/08/PLAN.json: OK
+docs/akm4/cycles/09/PLAN.json: OK
+docs/akm4/PLAN.proposed.json: OK
+docs/akm4/RESEARCH_PLAN_KO.md: OK
+docs/v1/PLAN.json: OK
+scenarios/v1/release_matrix.json: OK
+docs/akm3/PLAN.json: OK
+docs/akm3/RESEARCH_SSOT_KO.md: OK
+artifacts/akm4_existing_e1_20261130/C07_matrix.json.gz: OK
+artifacts/akm4_e1_conditional_20261201/C07_MATRIX.json.gz: OK
+artifacts/akm3_k04_aligned_rank_supply_20261129/R07_exact.py: OK
+artifacts/akm3_k04_aligned_rank_supply_20261129/R07_exact.json: OK
+artifacts/akm3_k04_aligned_rank_supply_20261129/C07_matrix.json: OK
+target/release/metroflow: OK
+target/release/metroflow-akm4-e1: OK
+target/release/metroflow-akm3-k04: OK
+artifacts/akm4_e1_strict_response_20261201/C06_K04_NATIVE.json: OK
+artifacts/akm4_e1_strict_response_20261201/C06_ANALYTIC.json: OK
+artifacts/akm4_e1_strict_response_20261201/C08_independent.rs: OK
+artifacts/akm4_e1_strict_response_20261201/C08_benchmark.rs: OK
+artifacts/akm4_e1_strict_response_20261201/C08_INDEPENDENT.json: OK
+artifacts/akm4_e1_strict_response_20261201/C08_BENCHMARK.json: OK
+artifacts/akm4_e1_strict_response_20261201/C08_AVX2.txt: OK
+artifacts/akm4_e1_strict_response_20261201/C08_HOST.txt: OK
+C09_REPLAY_PASS
