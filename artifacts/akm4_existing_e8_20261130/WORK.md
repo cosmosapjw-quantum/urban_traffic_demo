@@ -28,3 +28,6 @@ Fresh existing backed native recovery of original 25750 checkpoint, exact canoni
 
 ## C2: data and consumer binding
 New read-only child of v1_road, actual ordered PartIter and served_parts, effective target, key sequence, binary64 exact-as-real ratio. Original guard/error/recovery and frontend unchanged. Compute group savings by adjacent compatible boundaries only; no storage rewrite.
+
+## C3: algorithm
+Per adjacent pair partition: readiness mismatch, row cardinality/key mismatch, mass ratio mismatch, birth ratio mismatch, exact proportional. For compatible pair the ideal removable rows equal the second head row count; adding across runs counts each removed head once. Exact bit cross-product normalized u128 and exponent, zero special. Actual first-head witness uses production served_parts for separate and hypothetical merged local two-packet state; preserve witness both if equal and unequal, actual bit patterns, no original path mutation.
