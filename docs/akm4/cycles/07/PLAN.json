@@ -18,7 +18,7 @@
   "release_accepted": false,
   "planned_first_stage": "R1",
   "ready": [
-    "R9"
+    "R10"
   ],
   "objective": "Restore the original coupled city–traffic–accessibility–lagged development–future demand purpose, connect the continuous kinetic foundation, resolve bounded mode/service support and original representation blockers.",
   "architecture": {
@@ -372,10 +372,12 @@
       "depends_on": [
         "R8"
       ],
-      "status": "PLANNED",
-      "execution": "NOT_RUN",
+      "status": "VERIFIED_SCOPED",
+      "execution": "COMPLETED_SCOPED",
       "deliverable": "동결 수치·실험·오차·자원 계약",
-      "evidence_refs": []
+      "evidence_refs": [
+        "docs/akm4/cycles/07/stages/R09.md"
+      ]
     },
     {
       "id": "R10",
