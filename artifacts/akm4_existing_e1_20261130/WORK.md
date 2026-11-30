@@ -14,3 +14,6 @@ If two equal-weight empirical CDFs of N completed/censored obligations differ at
 
 ## R7: actual exact rational arithmetic
 Standalone Rust i128 reduced rational enumerator checks fixed-point equation, nonnegative speed, displacement bound, midpoint gap, discrete cone inequality, monotonicity in dt and leader endpoint on the finite declared grid. Not a floating-point safety proof or global hybrid convergence theorem.
+
+## R8: bounded choice
+Numerical repair of existing partial-reservation generator, closed-form implicit midpoint with microtick event localization; retain grid midpoint and old Euler comparisons. Fine explicit RK4 ordered reference uses same frozen marks and event surfaces. No additional scientific transport family; no production candidate selection before actual strict gates. Explicit per-owner states still not mesoscopic closure.
