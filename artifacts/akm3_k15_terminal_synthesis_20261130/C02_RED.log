@@ -1,0 +1,19 @@
+
+running 1 test
+terminal::tests::exact_partitions_and_merge --- FAILED
+
+failures:
+
+---- terminal::tests::exact_partitions_and_merge stdout ----
+
+thread 'terminal::tests::exact_partitions_and_merge' (3592274) panicked at crates/metroflow-control/src/terminal.rs:39:21:
+assertion failed: a.check().is_ok()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    terminal::tests::exact_partitions_and_merge
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-control --lib`

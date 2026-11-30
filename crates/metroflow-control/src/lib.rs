@@ -35,3 +35,5 @@ pub fn read_json(path: &Path) -> Result<Value> {
     ))
     .map_err(|e| format!("{}: {e}", path.display()))
 }
+
+pub mod terminal;
