@@ -40,3 +40,6 @@ Focused geometry test RED then GREEN; actual River 240 anchor pairs legal, weeke
 
 ## C6: native launcher
 Existing native registry alias akm4-e7; controller test/build pass and original scheduler09 stays closed/ready empty. Rust science and unchanged Python frontend. No new research nodes.
+
+## C7: actual registered matrix
+Six 1k city/day combinations, two named100k holdouts, and two 1k repeat controls all exit0, three actual86400s days each, 30 days total (24 primary). Repeat River weekday and Coastal weekend byte-identical. Same-geometry controls keep exact projection SHA. Actual retained original arcs387/695/825; legal alternate pairs70/64/0, no artificial Coastal bridge closure. Every projected requested leg and cargo gram completed and every boundary guard true. No activation in any run at original threshold120s and half-home condition: negative transfer of E3 demand growth. 100k River weekday120000 legs/day, mean647.649558s, fast2179/60000; Coastal weekend100000/day mean342.5680075s, fast2497/50000. Primary raw gzip and all process receipts archived. Process timing concurrently measured, not benchmark speedup. Not original OD or original pedestrian support. Independent graph/source/rank audit follows.
