@@ -21,6 +21,9 @@ mod v1_event_blocks;
 mod v1_rank_projection;
 #[path = "v1_ready_rank.rs"]
 mod v1_ready_rank;
+#[cfg(feature="native-cli")]
+#[path = "v1_e8_prefix.rs"]
+mod v1_e8_prefix;
 #[path = "v1_moment_dict.rs"]
 mod v1_moment_dict;
 #[path = "v1_timed_incoming.rs"]
@@ -5630,6 +5633,20 @@ impl V1Road {
                 // Diagnostic output failure must not replace the physical decision.
                 let mut stderr=std::io::stderr().lock();
                 let _=writeln!(stderr,"AKM4_REJECTED_CENSUS {}",receipt);
+            }
+            #[cfg(feature="native-cli")]
+            if error.kind==crate::core_error::ErrorKind::Resource
+                && error.message=="packet state budget"
+                && t==25750.0 && end==25760.0
+                && std::env::var("METROFLOW_AKM4_E8_PREFIX").as_deref()==Ok("1")
+            {
+                let receipt=match (v1_e8_prefix::census(s),v1_e8_prefix::census(&out)){
+                    (Ok(before),Ok(rejected))=>serde_json::json!({"status":"REJECTED_PREFIX_DIAGNOSTIC_ONLY",
+                        "record_limit":self.record_budget,"before":before,"rejected":rejected,"accepted":false}),
+                    (before,rejected)=>serde_json::json!({"status":"DIAGNOSTIC_INCOMPLETE",
+                        "before_error":before.err().map(|e|e.to_string()),"rejected_error":rejected.err().map(|e|e.to_string()),"accepted":false})
+                };
+                let _=writeln!(std::io::stderr().lock(),"AKM4_E8_PREFIX {}",receipt);
             }
             return Err(error);
         }

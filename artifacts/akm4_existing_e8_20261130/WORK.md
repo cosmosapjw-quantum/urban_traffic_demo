@@ -34,3 +34,6 @@ Per adjacent pair partition: readiness mismatch, row cardinality/key mismatch, m
 
 ## C4: execution boundary
 One new opt-in diagnostic after original state-budget failure, same original error returned, no changed quota or transition. Per-queue counters and at most two small local witness pairs, explicit AS8GiB and existing6GiB internal accounting. R9 frozen. C5 implementation, C6 tests/build, C7 frontier, C8 audit, C9 regression, C10 disposition/backup.
+
+## C5: actual implementation
+Focused dyadic-product RED then GREEN, four production-module tests pass. Read-only native E8 module classifies actual adjacent FIFO heads by effective readiness, exact ordered route keys, exact binary64-as-real mass and birth ratios. Uses original served_parts and expansion sum for bounded hypothetical collapse witnesses, no candidate mutation. Native release build exits0 (existing compiler warnings retained). Hook only after existing Resource packet-state-budget rejection at exact registered original frontier, opt-in. No guard or state transition change.
