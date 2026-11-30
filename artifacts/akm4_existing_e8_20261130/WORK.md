@@ -25,3 +25,6 @@ C1 recovery identity; C2 consumer contract, C3 exact dyadic implementation desig
 
 ## C1: actual baseline
 Fresh existing backed native recovery of original 25750 checkpoint, exact canonical logical SHA, bytes, identity, source ledger, road totals and class ledger against prior original recovery. Original file untouched, existing phase and AS caps. Context pins pass.
+
+## C2: data and consumer binding
+New read-only child of v1_road, actual ordered PartIter and served_parts, effective target, key sequence, binary64 exact-as-real ratio. Original guard/error/recovery and frontend unchanged. Compute group savings by adjacent compatible boundaries only; no storage rewrite.
