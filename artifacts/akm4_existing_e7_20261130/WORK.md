@@ -31,3 +31,6 @@ Actual original arcs/turns and length bits; largest allowed-edge SCC, residentia
 
 ## C3: calendar and coupling
 Extend existing authored builder with explicit weekday/weekend source profiles, preserve old weekday APIs/output. Existing E3 owner_rows/metrics/activate/boundary, day_input calendar and actual K07 road state. Keep separately authored ground walking distances and no original pedestrian support credit. Record actual run/edge/owner/freight and activation ledgers and source projection.
+
+## C4: execution contract
+Frozen R9: six 1k geometry/day arms and two100k registered holdouts, 300s AS8GiB each, preserve incomplete and stop nonquiescent boundary. Separate actual original K13 evidence and projected E3 results. Focused RED/GREEN and prior byte parity, actual independent route and ledger audit, no new plan.
