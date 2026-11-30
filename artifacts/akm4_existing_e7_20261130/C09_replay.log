@@ -1,0 +1,34 @@
++ for n in 1000 100000
++ target/release/metroflow native akm4-e3 run artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json 1000 1 1
++ gzip -dc artifacts/akm4_existing_e3_20261130/C07_n1000_b1_g1.json.gz
++ cmp - /tmp/metroflow-e7-regression.ULCVAu/e3-1000.json
++ for n in 1000 100000
++ target/release/metroflow native akm4-e3 run artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json 100000 1 1
++ gzip -dc artifacts/akm4_existing_e3_20261130/C07_n100000_b1_g1.json.gz
++ cmp - /tmp/metroflow-e7-regression.ULCVAu/e3-100000.json
++ target/release/metroflow native akm4-e4 run artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json wide
++ gzip -dc artifacts/akm4_existing_e4_20261130/C07_wide.json.gz
++ cmp - /tmp/metroflow-e7-regression.ULCVAu/e4.json
++ target/release/metroflow native k08 matrix artifacts/akm3_k07_dynamic_carriers_20261129/C07_matrix.json
++ cmp /tmp/metroflow-e7-regression.ULCVAu/k08.json artifacts/akm3_k08_passage_luti_20261129/C07_matrix.json
++ target/release/metroflow native akm4-e5 run artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json 100000 jump
++ mkdir /tmp/metroflow-e7-regression.ULCVAu/checkpoint
++ for k in road context
++ gzip -dc artifacts/akm4_existing_e6_20261130/C07_n100000_d1.road.json.gz
++ for k in road context
++ gzip -dc artifacts/akm4_existing_e6_20261130/C07_n100000_d1.context.json.gz
++ target/release/metroflow native akm4-e6 resume artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json /tmp/metroflow-e7-regression.ULCVAu/checkpoint
++ python3 - /tmp/metroflow-e7-regression.ULCVAu
+E5 top-level keys: ['arm', 'base_build_s', 'policy', 'profiles', 'schema', 'semantic_epoch_sha256']
+E5 arm exact
+E6 active restore exact except timing
++ PYTHONPATH=frontend/src
++ METROFLOW_NATIVE_BIN_DIR=/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release
++ python3 -m metroflow_frontend.dispatch native akm4-e7 run artifacts/akm3_k11_original_preflight_20261130/manifests/river_weekday_s17.dt10.json 1000 weekday
++ gzip -dc artifacts/akm4_existing_e7_20261130/C07_river_weekday_n1000_r1.json.gz
++ cmp - /tmp/metroflow-e7-regression.ULCVAu/e7-frontend.json
++ python3 artifacts/akm4_existing_e7_20261130/C08_independent.py
++ cmp artifacts/akm4_existing_e7_20261130/C08_independent.json /tmp/metroflow-e7-regression.ULCVAu/audit.json
++ sha256sum /tmp/metroflow-e7-regression.ULCVAu/audit.json /tmp/metroflow-e7-regression.ULCVAu/e3-100000.json /tmp/metroflow-e7-regression.ULCVAu/e3-1000.json /tmp/metroflow-e7-regression.ULCVAu/e4.json /tmp/metroflow-e7-regression.ULCVAu/e5.json /tmp/metroflow-e7-regression.ULCVAu/e6.json /tmp/metroflow-e7-regression.ULCVAu/e7-frontend.json /tmp/metroflow-e7-regression.ULCVAu/k08.json
++ sha256sum target/release/metroflow target/release/metroflow-akm4-e3 target/release/metroflow-akm4-e4 target/release/metroflow-akm4-e5 target/release/metroflow-akm4-e6 target/release/metroflow-akm4-e7 target/release/metroflow-akm3-k08
+E5 semantic epoch SHA exact
