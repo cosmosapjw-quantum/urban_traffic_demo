@@ -500,6 +500,15 @@ fn run(raw: &[u8], n: usize, weekend: bool) -> Result<Value> {
 }
 pub fn command(a: &[String]) -> Result<Value> {
     match a {
+        [m, root, threads] if m == "audit" => {
+            let threads=threads.parse().map_err(|_| "audit threads")?;
+            crate::e7_audit::audit(Path::new(root), threads).map_err(Into::into)
+        }
+        [m, actual, reference] if m == "audit-compare" => {
+            let a:Value=serde_json::from_slice(&fs::read(actual).map_err(|e|e.to_string())?).map_err(|e|e.to_string())?;
+            let b:Value=serde_json::from_slice(&fs::read(reference).map_err(|e|e.to_string())?).map_err(|e|e.to_string())?;
+            crate::e7_audit::compare(&a,&b).map_err(Into::into)
+        }
         [m, p] if m == "geometry" => {
             serde_json::to_value(geometry(&fs::read(p).map_err(|e| e.to_string())?)?)
                 .map_err(|e| e.to_string())
@@ -513,7 +522,7 @@ pub fn command(a: &[String]) -> Result<Value> {
                 _ => return Err("day type".into()),
             },
         ),
-        _ => Err("usage geometry MANIFEST | run MANIFEST N weekday|weekend".into()),
+        _ => Err("usage geometry MANIFEST | run MANIFEST N weekday|weekend | audit ROOT THREADS | audit-compare ACTUAL REFERENCE".into()),
     }
 }
 #[cfg(test)]
