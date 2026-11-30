@@ -45,3 +45,6 @@ Actual RED then GREEN for exact access threshold; three focused tests pass, rele
 
 ## C6: existing native launcher
 Added dispatch alias for the original E3 work, not a scheduler node. All control tests pass and existing cycle09 remains active closed with no ready stage. Python launcher unchanged; no new PLAN or cycle ID.
+
+## C7: actual existing E3 factorial
+All eight registered arms (1k and 100k, bypass x feedback) execute three actual 86400s days, all return, vehicle, cargo and matured road guards true. At 1k, fixed requested1200/day, no-bypass growth1200->1224->1248, bypass growth1200->1228->1256. At100k, fixed120000/day, no-bypass growth120000->120126->120252, bypass growth120000->120882->121764. All requested owner legs complete, no incomplete terminal carrier, no forced next-day reset. Raw per-owner actual clocks/metrics archived gzip with original JSON semantics and per-arm time/exit. This is the authored first-order reference E3, not original V03 or empirical urban calibration. Independent audit next.
