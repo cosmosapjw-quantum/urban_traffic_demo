@@ -25,3 +25,6 @@ Reuse existing K07 core and E3 exact metrics/activation, add bounded native proj
 
 ## C1: actual baseline
 Backed E3 1k b1g1 reference byte-identical; all plan and context pins verified, including actual prior K13 original full-day evidence. No original-source claims for the new projection.
+
+## C2: geometry adapter
+Actual original arcs/turns and length bits; largest allowed-edge SCC, residential service anchors, fixed all-pairs legal path table and alternate excluding first tagged bridge pair. Deterministic source projection independent of outcomes. Reuse K07 integer aligned law, no new solver; actual input subset and geometry identity archived.
