@@ -26,3 +26,6 @@ Preserve existing parent and all ledgers, add child numerical module of existing
 
 ## C1: baseline
 Fresh backed Cycle03 ordered partial/whole footprint matrix exact byte parity with archived C05. All protected pins verified. No old law modified.
+
+## C2: equation-to-state
+Existing immutable Case/Owner marks, independent microtick time, grants with original head/receiver rules, acyclic actual leader order, closed-form coupled midpoint and separate explicit RK4 derivative evaluation. Actual K05 owner Span consumer reused. Old CLI output and original product remain immutable.
