@@ -1,0 +1,24 @@
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (target/debug/deps/metroflow_headless-686820abf50f6775)
+
+running 7 tests
+test akm4_footprint::tests::exact_dyadic_boundary ... ok
+test akm4_footprint::tests::input_rejects ... ok
+test akm4_footprint::tests::partial_space_not_whole_link ... ok
+test akm4_footprint::tests::partial_merge_drains_and_shares ... ok
+test akm4_footprint::tests::actual_k04_offer_conservation ... ok
+test akm4_footprint::tests::checkpoint_and_exact_terminal_skip ... ok
+test akm4_footprint::tests::blocked_and_closed_partition ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 135 filtered out; finished in 0.06s
+
+EXIT=0

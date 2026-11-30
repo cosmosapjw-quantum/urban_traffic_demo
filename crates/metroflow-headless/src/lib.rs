@@ -23,3 +23,5 @@ pub mod terminal_synthesis;
 pub mod akm3;
 
 pub mod two_speed;
+
+pub mod akm4_footprint;

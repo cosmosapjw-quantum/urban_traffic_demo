@@ -18,7 +18,7 @@
   "release_accepted": false,
   "planned_first_stage": "R1",
   "ready": [
-    "C5"
+    "C6"
   ],
   "objective": "Restore the original coupled city–traffic–accessibility–lagged development–future demand purpose, connect the continuous kinetic foundation, resolve bounded mode/service support and original representation blockers.",
   "architecture": {
@@ -457,10 +457,12 @@
       "depends_on": [
         "C4"
       ],
-      "status": "PLANNED",
-      "execution": "NOT_RUN",
+      "status": "VERIFIED_SCOPED",
+      "execution": "COMPLETED_SCOPED",
       "deliverable": "P/S/X 범위의 standalone Rust 구현",
-      "evidence_refs": []
+      "evidence_refs": [
+        "docs/akm4/cycles/03/stages/C05.md"
+      ]
     },
     {
       "id": "C6",
