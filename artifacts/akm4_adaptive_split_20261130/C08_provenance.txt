@@ -1,0 +1,14 @@
+21cffad579e49eb7d5ebdf2a83f9cd8e19ade259
+rustc 1.99.0 (b940084d7 2026-09-28)
+binary: rustc
+commit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4
+commit-date: 2026-09-28
+host: x86_64-unknown-linux-gnu
+release: 1.99.0
+LLVM version: 23.1.1
+cargo 1.99.0 (5f94df478 2026-08-27)
+ba90a377f4321284f6f415e07b7f8afe839d9f5ec2e0aab2965de9880db756d9  target/release/metroflow-akm4-adaptive-split
+3e27e2539ddcb8f5f5d4247e30453ca33d230dad4c67fcf37ae6b22f82ac77c8  target/release/metroflow-native-run
+a952b84ff7800c48b2e92aaf493492bb81fad55546b8a1606aaf340f5e40c22f  artifacts/akm4_adaptive_split_20261130/C07_matrix.json
+1b3473425b4f3080391fa48176ca0fcc3b5a104bf8b3f860c1800b7a5c6d06f2  artifacts/akm4_adaptive_split_20261130/C08_x_recover.json
+4c8b214195c6ec40dfd5023e1c4ecfd0ff14362eeacc9e089e356099ec43360a  artifacts/akm4_adaptive_split_20261130/C08_independent.rs

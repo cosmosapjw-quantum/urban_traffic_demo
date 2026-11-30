@@ -1,0 +1,58 @@
+{
+  "X": {
+    "packets": 1393733,
+    "rows": 79793302,
+    "mean_rows": 57.251497955490755,
+    "p50": 9,
+    "p90": 180,
+    "p95": 218,
+    "p99": 258,
+    "max": 876,
+    "duplicate_bit_key_rows": 0,
+    "adjacent_equal_full_rows": 0
+  },
+  "bench": [
+    {
+      "case": "reopen",
+      "n": 1000,
+      "dense_median_s": 0.003615089,
+      "block_median_s": 0.000143273,
+      "ratio": 25.232172146880433
+    },
+    {
+      "case": "reopen",
+      "n": 10000,
+      "dense_median_s": 0.048411669,
+      "block_median_s": 0.000393699,
+      "ratio": 122.96619752653676
+    },
+    {
+      "case": "reopen",
+      "n": 100000,
+      "dense_median_s": 0.393590696,
+      "block_median_s": 0.001836093,
+      "ratio": 214.36315916459571
+    },
+    {
+      "case": "slow",
+      "n": 1000,
+      "dense_median_s": 0.003704959,
+      "block_median_s": 0.000151108,
+      "ratio": 24.518615824443444
+    },
+    {
+      "case": "slow",
+      "n": 10000,
+      "dense_median_s": 0.03791247,
+      "block_median_s": 0.00016819,
+      "ratio": 225.41453118496935
+    },
+    {
+      "case": "slow",
+      "n": 100000,
+      "dense_median_s": 0.38769713,
+      "block_median_s": 0.002738441,
+      "ratio": 141.57585648184497
+    }
+  ]
+}
