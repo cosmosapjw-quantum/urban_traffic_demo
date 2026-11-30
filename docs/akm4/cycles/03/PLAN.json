@@ -18,7 +18,7 @@
   "release_accepted": false,
   "planned_first_stage": "R1",
   "ready": [
-    "R5"
+    "R6"
   ],
   "objective": "Restore the original coupled city–traffic–accessibility–lagged development–future demand purpose, connect the continuous kinetic foundation, resolve bounded mode/service support and original representation blockers.",
   "architecture": {
@@ -316,10 +316,12 @@
       "depends_on": [
         "R4"
       ],
-      "status": "PLANNED",
-      "execution": "NOT_RUN",
+      "status": "VERIFIED_SCOPED",
+      "execution": "COMPLETED_SCOPED",
       "deliverable": "T1–T7의 선택 domain에서 실제 증명과 잔여 lemma",
-      "evidence_refs": []
+      "evidence_refs": [
+        "docs/akm4/cycles/03/stages/R05.md"
+      ]
     },
     {
       "id": "R6",
