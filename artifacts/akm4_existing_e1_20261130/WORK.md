@@ -29,3 +29,6 @@ Fresh backed Cycle03 ordered partial/whole footprint matrix exact byte parity wi
 
 ## C2: equation-to-state
 Existing immutable Case/Owner marks, independent microtick time, grants with original head/receiver rules, acyclic actual leader order, closed-form coupled midpoint and separate explicit RK4 derivative evaluation. Actual K05 owner Span consumer reused. Old CLI output and original product remain immutable.
+
+## C3: numerical design
+Event bracket first dyadic microtick satisfying monotone trial predicate; only advance to earliest registered event then recompute topology. Closed-form midpoint compared against independent scalar bisection of residual on each accepted step. Safety cone and owner partition checked at commits, rank curves and raw atomic CDF compared without smoothing, spatial partition observer diagnostic not actual remesh.
