@@ -1,0 +1,53 @@
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.39s
+     Running unittests src/lib.rs (target/debug/deps/metroflow_control-ee2eafb5fac33d76)
+
+running 11 tests
+test compare::tests::same_tolerance_and_shape_as_historical_comparator ... ok
+test terminal::tests::distinct_source_days_not_cumulative_counts ... ok
+test terminal::tests::exact_partitions_and_merge ... ok
+test terminal::pin_tests::rejects_wrong_bytes_and_parent_traversal ... ok
+test plan4::tests::cycle02_cannot_reuse_old_stage_or_unpin_parent ... ok
+test plan4::tests::cycle05_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle03_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle04_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle06_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::rejects_promotion_skipped_stage_and_changed_targets ... ok
+test terminal::day_tests::actual_valley_and_negative_clock_or_replay ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running unittests src/main.rs (target/debug/deps/metroflow-10d687ef52c21849)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-akm3-k15.rs (target/debug/deps/metroflow_akm3_k15-fdb0674dc6ba52af)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-09463dc0ccdfe3db)
+
+running 9 tests
+test missing_child_fails_closed ... ok
+test native_passthrough_and_manifest_do_not_invoke_python ... ok
+test akm4_active_ledger_is_scoped_and_not_release ... ok
+test native_plan_and_comparison_use_real_sources ... ok
+test akm4_cycle02_historical_and_parent_readable ... ok
+test akm4_cycle03_historical_and_earlier_cycles_readable ... ok
+test akm4_cycle04_historical_and_prior_readable ... ok
+test akm4_cycle05_historical_and_prior_readable ... ok
+test akm4_cycle06_active_and_prior_readable ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests metroflow_control
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0
