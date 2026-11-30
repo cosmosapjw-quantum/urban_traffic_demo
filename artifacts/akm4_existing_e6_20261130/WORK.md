@@ -25,3 +25,6 @@ Shared epoch finalizer, shared indexed road advance with explicit stop tick, bou
 
 ## C1: actual baseline
 Fresh backup E3 1k and100k b1g1 3-day arms exact bytes against previous archives. Protected plans and context pins pass. No new plan.
+
+## C2: physical state adapter
+Existing K07 save/load and complete State payload; derived Scratch/calendar/index reconstructed, committed cut before next settle. Stop at registered active cut, no interpolation or prefix replay. Shared E3 road loop/terminal epoch finalizer with old output contract.
