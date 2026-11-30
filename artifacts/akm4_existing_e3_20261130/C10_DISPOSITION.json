@@ -1,0 +1,315 @@
+{
+  "scope": "Existing E3 first-order reference factorial, fixed-node convergence; not a new cycle or scheduler",
+  "parent": "6476b0f5a67d89a961ba1863841ce2aed2eb1e23",
+  "normative_plan_sha256": "2bc404d879a912ebd9da25e2e1d7a6333a5f3c1163fdba9f9299ca892f282727",
+  "research_stages": {
+    "theory": 10,
+    "coding": 10,
+    "classification": "COMPLETED_SCOPED_EXECUTION_EVIDENCE_ONLY"
+  },
+  "node_count": {
+    "original_experiment_ids": [
+      "E0",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9"
+    ],
+    "total": 10,
+    "reference_experiment_fulfilled": [
+      "E0",
+      "E3"
+    ],
+    "remaining": 8,
+    "remaining_ids": [
+      "E1",
+      "E2",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9"
+    ],
+    "actionable": 7,
+    "not_authorized": [
+      "E9"
+    ],
+    "new_experiment_nodes": 0,
+    "new_stage_nodes": 0,
+    "new_cycle_ledgers": 0,
+    "historical_stage_nodes": 180,
+    "historical_ready": 0,
+    "strict_final_integration_E3_revalidation_required_if_P_selected": true
+  },
+  "evidence": {
+    "E0": {
+      "status": "REUSED",
+      "scope": "Prior unchanged identity evidence"
+    },
+    "E1": {
+      "status": "PARTIAL",
+      "scope": "Cycle09 exact lattice and joint refinement; strict CDF failed; common kinetic junction not established"
+    },
+    "E2": {
+      "status": "PARTIAL",
+      "scope": "Prior original-source service support evidence; remaining noncar and full service support"
+    },
+    "E3": {
+      "status": "FULFILLED_FIRST_ORDER_REFERENCE",
+      "scope": "All four arms at both specified scales, two lagged updates and following actual traffic; authored service opportunity and fixed routing, not final kinetic/city acceptance"
+    },
+    "E4": {
+      "status": "NOT_RUN",
+      "scope": "No wide/narrow/stale overlapping alternatives run in this pass"
+    },
+    "E5": {
+      "status": "NOT_FULFILLED",
+      "scope": "No full four-scale ladder of same selected coupled law"
+    },
+    "E6": {
+      "status": "PARTIAL",
+      "scope": "Actual 100k full days and following traffic; 1k boundary restart and 100k fresh replay; final selected coupled law not yet integrated"
+    },
+    "E7": {
+      "status": "NOT_RUN",
+      "scope": "No frozen coupled-law River/Coastal and matched day-type holdout"
+    },
+    "E8": {
+      "status": "UNRESOLVED",
+      "scope": "Original 25750->25760 frontier remains blocked; no structural repair applied"
+    },
+    "E9": {
+      "status": "NOT_AUTHORIZED",
+      "scope": "Separate original release acceptance not authorized"
+    }
+  },
+  "decision_axes": {
+    "KINETIC_FOUNDATION": "PRIOR_PARTIAL_UNRESOLVED",
+    "COUPLED_CITY": "SCOPED_FIRST_ORDER_REFERENCE_E3_FACTORIAL_COMPLETED_FINAL_INTEGRATION_PARTIAL",
+    "ORIGINAL_V03": "BLOCKED_UNCHANGED"
+  },
+  "candidate_selected": false,
+  "selected_model_id": null,
+  "reference_model": "K09/K07 connected first-order with bounded lagged activity and fixed bypass",
+  "actual": {
+    "arms": 8,
+    "traffic_epochs": 24,
+    "enabled_slow_updates": 8,
+    "owner_epoch_records": 1212000,
+    "requested_legs": 1457580,
+    "completed_legs": 1457580,
+    "activation_candidate_checks": 40770,
+    "contrasts": [
+      {
+        "arm_order": [
+          "00",
+          "10",
+          "01",
+          "11"
+        ],
+        "day": 0,
+        "elapsed_fixed_and_feedback_contrast_ticks": [
+          -6138692,
+          0
+        ],
+        "population": 1000,
+        "requested": [
+          1200,
+          1200,
+          1200,
+          1200
+        ],
+        "requested_fixed_and_feedback_contrast": [
+          0,
+          0
+        ],
+        "total_elapsed_ticks": [
+          22905888,
+          16767196,
+          22905888,
+          16767196
+        ]
+      },
+      {
+        "arm_order": [
+          "00",
+          "10",
+          "01",
+          "11"
+        ],
+        "day": 1,
+        "elapsed_fixed_and_feedback_contrast_ticks": [
+          -6138692,
+          5408
+        ],
+        "population": 1000,
+        "requested": [
+          1200,
+          1200,
+          1224,
+          1228
+        ],
+        "requested_fixed_and_feedback_contrast": [
+          0,
+          4
+        ],
+        "total_elapsed_ticks": [
+          22905888,
+          16767196,
+          22938336,
+          16805052
+        ]
+      },
+      {
+        "arm_order": [
+          "00",
+          "10",
+          "01",
+          "11"
+        ],
+        "day": 2,
+        "elapsed_fixed_and_feedback_contrast_ticks": [
+          -6138692,
+          14016
+        ],
+        "population": 1000,
+        "requested": [
+          1200,
+          1200,
+          1248,
+          1256
+        ],
+        "requested_fixed_and_feedback_contrast": [
+          0,
+          8
+        ],
+        "total_elapsed_ticks": [
+          22905888,
+          16767196,
+          22963104,
+          16838428
+        ]
+      },
+      {
+        "arm_order": [
+          "00",
+          "10",
+          "01",
+          "11"
+        ],
+        "day": 0,
+        "elapsed_fixed_and_feedback_contrast_ticks": [
+          -4921002616,
+          0
+        ],
+        "population": 100000,
+        "requested": [
+          120000,
+          120000,
+          120000,
+          120000
+        ],
+        "requested_fixed_and_feedback_contrast": [
+          0,
+          0
+        ],
+        "total_elapsed_ticks": [
+          10131338168,
+          5210335552,
+          10131338168,
+          5210335552
+        ]
+      },
+      {
+        "arm_order": [
+          "00",
+          "10",
+          "01",
+          "11"
+        ],
+        "day": 1,
+        "elapsed_fixed_and_feedback_contrast_ticks": [
+          -4921002616,
+          -12399260
+        ],
+        "population": 100000,
+        "requested": [
+          120000,
+          120000,
+          120126,
+          120882
+        ],
+        "requested_fixed_and_feedback_contrast": [
+          0,
+          756
+        ],
+        "total_elapsed_ticks": [
+          10131338168,
+          5210335552,
+          10145039084,
+          5211637208
+        ]
+      },
+      {
+        "arm_order": [
+          "00",
+          "10",
+          "01",
+          "11"
+        ],
+        "day": 2,
+        "elapsed_fixed_and_feedback_contrast_ticks": [
+          -4921002616,
+          -9503144
+        ],
+        "population": 100000,
+        "requested": [
+          120000,
+          120000,
+          120252,
+          121764
+        ],
+        "requested_fixed_and_feedback_contrast": [
+          0,
+          1512
+        ],
+        "total_elapsed_ticks": [
+          10131338168,
+          5210335552,
+          10143429568,
+          5212923808
+        ]
+      }
+    ],
+    "boundary_checkpoint": "1k replay byte-identical",
+    "frontend_replay": "1k and 100k bypass-feedback byte-identical",
+    "focused_tests": 229
+  },
+  "original_V03": {
+    "last_valid_s": 25750,
+    "failed_next_s": 25760,
+    "full_days": "0/9",
+    "eight_hour_refinements": "0/3",
+    "row_count": 95601045,
+    "row_limit": 94448066
+  },
+  "limitations": [
+    "Authored geometry and activity opportunity model; no calibrated residential relocation or real city causal prediction",
+    "Static bypass rule and separate authored walking; no E4 or original-source noncar claim",
+    "Independent receipt arithmetic, not independent road solver",
+    "No full workspace CI or native independent subagent; no release promotion"
+  ],
+  "remaining_obligations": "Only the original experiment IDs above and their original acceptance criteria. No recursive subdivision, no new plan and no auto-restart.",
+  "evidence_sha256": {
+    "C08_independent.json": "2d41c84434a4a4a2652b97d664d0395813eeb187cb0fad5e78f75b71300bb1e9",
+    "C08_boundary_checkpoint.json": "3018df593ad5fec66676daf4058a5d1376706fa36e809670d3abdfd52ef5be83",
+    "C09_regression.log": "7aa1ec7fa8de0aad73cde3d1568a246b2d1ba9d0c792fe40717334eba25a471d",
+    "WORK_through_C9.md": "ca68cafc685f54c44766d055ea4b9987052429a529481bc34d01fd9e6afbd4d8"
+  }
+}
