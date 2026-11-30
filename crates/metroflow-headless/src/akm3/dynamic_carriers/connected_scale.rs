@@ -125,6 +125,18 @@ fn person_times(id: usize, purpose: Purpose) -> Result<(u64, u64)> {
     let (a, b) = profiles(purpose)?;
     Ok((departure(id, a, 1), departure(id, b, 2)))
 }
+fn person_times_for(id: usize, purpose: Purpose, weekend: bool) -> Result<(u64, u64)> {
+    if !weekend {
+        return person_times(id, purpose);
+    }
+    let (a, b) = match purpose {
+        Purpose::Work => ((9 * 3600, 10 * 3600), (14 * 3600, 15 * 3600)),
+        Purpose::School => ((10 * 3600, 11 * 3600), (14 * 3600, 15 * 3600)),
+        Purpose::Service => ((10 * 3600, 12 * 3600), (16 * 3600, 18 * 3600)),
+        Purpose::Stationary => return Err("stationary has no trip profile".into()),
+    };
+    Ok((departure(id, a, 1), departure(id, b, 2)))
+}
 fn push_pair(
     input: &mut Input,
     id: String,
@@ -222,6 +234,13 @@ pub fn build(config: Config, manifest: &[u8]) -> Result<Plan> {
     build_with_freight(config, &freight)
 }
 fn build_with_freight(config: Config, freight: &[(String, u64)]) -> Result<Plan> {
+    build_with_freight_day(config, freight, false)
+}
+fn build_with_freight_day(
+    config: Config,
+    freight: &[(String, u64)],
+    weekend: bool,
+) -> Result<Plan> {
     let n = config.population;
     let (stops, edges) = graph();
     let topology_sha256 = sha(&(&stops, &edges))?;
@@ -249,14 +268,24 @@ fn build_with_freight(config: Config, freight: &[(String, u64)]) -> Result<Plan>
     let mut residents = Vec::with_capacity(n);
     let mut bus_groups = BTreeMap::<(usize, usize, Purpose), Vec<usize>>::new();
     let mut used_bus = 0;
-    for (purpose, p) in [
-        (Purpose::Work, n * 40 / 100),
-        (Purpose::School, n * 5 / 100),
-        (Purpose::Service, n * 15 / 100),
-    ] {
+    let counts = if weekend {
+        [
+            (Purpose::Work, n / 10),
+            (Purpose::School, 0),
+            (Purpose::Service, n * 40 / 100),
+        ]
+    } else {
+        [
+            (Purpose::Work, n * 40 / 100),
+            (Purpose::School, n * 5 / 100),
+            (Purpose::Service, n * 15 / 100),
+        ]
+    };
+    let bus_total = if weekend { n / 8 } else { n * 15 / 100 };
+    for (purpose, p) in counts {
         let car = p * 60 / 100;
         let bus = if purpose == Purpose::Service {
-            n * 15 / 100 - used_bus
+            bus_total - used_bus
         } else {
             p * 25 / 100
         };
@@ -280,7 +309,7 @@ fn build_with_freight(config: Config, freight: &[(String, u64)]) -> Result<Plan>
                     depart: None,
                     return_requested: None,
                 };
-                let (dep, back) = person_times(id, purpose)?;
+                let (dep, back) = person_times_for(id, purpose, weekend)?;
                 match mode {
                     Mode::Car => {
                         let r = push_pair(
@@ -312,7 +341,7 @@ fn build_with_freight(config: Config, freight: &[(String, u64)]) -> Result<Plan>
     for ((h, d, purpose), ids) in bus_groups {
         for batch in ids.chunks(25) {
             let id = batch[0];
-            let (dep, back) = person_times(id, purpose)?;
+            let (dep, back) = person_times_for(id, purpose, weekend)?;
             let r = push_pair(
                 &mut input,
                 format!("bus-{id:06}"),
@@ -385,11 +414,14 @@ fn build_with_freight(config: Config, freight: &[(String, u64)]) -> Result<Plan>
         residents,
         topology_sha256,
     };
-    p.check()?;
+    p.check_day(weekend)?;
     Ok(p)
 }
 impl Plan {
     fn check(&self) -> Result<()> {
+        self.check_day(false)
+    }
+    fn check_day(&self, weekend: bool) -> Result<()> {
         let n = self.config.population;
         self.road.check()?;
         if self.residents.len() != n
@@ -441,20 +473,37 @@ impl Plan {
                 return Err("road itinerary differs".into());
             }
         }
-        if counts
-            != BTreeMap::from([
+        let expected_modes = if weekend {
+            BTreeMap::from([
+                (Mode::Car, n * 30 / 100),
+                (Mode::Bus, n / 8),
+                (Mode::Walk, n * 75 / 1000),
+                (Mode::Stationary, n / 2),
+            ])
+        } else {
+            BTreeMap::from([
                 (Mode::Car, n * 36 / 100),
                 (Mode::Bus, n * 15 / 100),
                 (Mode::Walk, n * 9 / 100),
                 (Mode::Stationary, n * 40 / 100),
             ])
-            || purpose
-                != BTreeMap::from([
-                    (Purpose::Work, n * 40 / 100),
-                    (Purpose::School, n * 5 / 100),
-                    (Purpose::Service, n * 15 / 100),
-                    (Purpose::Stationary, n * 40 / 100),
-                ])
+        };
+        let expected_purpose = if weekend {
+            BTreeMap::from([
+                (Purpose::Work, n / 10),
+                (Purpose::Service, n * 40 / 100),
+                (Purpose::Stationary, n / 2),
+            ])
+        } else {
+            BTreeMap::from([
+                (Purpose::Work, n * 40 / 100),
+                (Purpose::School, n * 5 / 100),
+                (Purpose::Service, n * 15 / 100),
+                (Purpose::Stationary, n * 40 / 100),
+            ])
+        };
+        if counts != expected_modes
+            || purpose != expected_purpose
             || road_ids.len() != self.road.people.len()
         {
             return Err("mode/purpose stock".into());

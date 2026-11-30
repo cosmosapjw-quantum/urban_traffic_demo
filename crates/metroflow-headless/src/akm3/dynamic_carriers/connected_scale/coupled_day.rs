@@ -141,6 +141,15 @@ fn activate(
     Ok(new)
 }
 fn day_input(base: &Plan, extra: &[usize], bypass: bool, day: usize) -> Result<Plan> {
+    day_input_calendar(base, extra, bypass, day, false)
+}
+fn day_input_calendar(
+    base: &Plan,
+    extra: &[usize],
+    bypass: bool,
+    day: usize,
+    weekend: bool,
+) -> Result<Plan> {
     need(day <= 2, "registered epoch")?;
     let mut p = base.clone();
     let mut seen = BTreeSet::new();
@@ -152,7 +161,7 @@ fn day_input(base: &Plan, extra: &[usize], bypass: bool, day: usize) -> Result<P
         )?;
         let h = owner.home;
         let d = destination(i, h);
-        let (a, b) = person_times(i, Purpose::Service)?;
+        let (a, b) = person_times_for(i, Purpose::Service, weekend)?;
         owner.destination = Some(d);
         owner.mode = Mode::Car;
         owner.purpose = Purpose::Service;
@@ -856,3 +865,5 @@ mod tests {
 }
 
 pub mod active_restart;
+
+pub mod heldout;
