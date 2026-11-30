@@ -1,0 +1,8 @@
+C7 parent 3fb41faa557827af6c1db7b63e9e847a03a6b0a1
+rustc 1.99.0 (b940084d7 2026-09-28)
+cargo 1.99.0 (5f94df478 2026-08-27)
+Python 3.12.3
+3864e281f21472a9bc6e3bc55d583a599f3b5c971a6c3b8f8cadcb7b34012c39  artifacts/akm4_existing_e7_20261130/C08_independent.py
+85f4ae4187ab1340b0f0738ae6c98f842df96a9e1d91421d39529a5f22e3a6dc  artifacts/akm4_existing_e7_20261130/C08_independent.json
+c994288c9c4dfac0e26b732d39376b8c616e6750ebe4da17b5746516b2cd03ae  target/release/metroflow
+335caa195d804589b5ddac93d2b581cdff7a2e8b0d02c4254a990a7720bd6f97  target/release/metroflow-akm4-e7
