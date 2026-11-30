@@ -31,3 +31,6 @@ Existing K07 save/load and complete State payload; derived Scratch/calendar/inde
 
 ## C3: coupled state and identity
 Typed outer receipt binds fixed source, registry, population/day/cut, prior completed epoch and activated IDs, exact current input and inner state/file hashes, prefix step partition. Validate prior rows' declared source and metrics, quiescent guard and activation; reconstruct actual day_input. Inner and outer separate bounded files, create fresh directory, inner save then outer create_new. SHA integrity not authenticity. Resume actual loaded state, no prefix integration; terminal epoch and future updates identical.
+
+## C4: execution
+Three fixed cuts, saved actual state then new process resume, direct old E3 byte comparison, exact active ledger and suffix steps; negative wrong source, truncated/missing/resealed inner cursor. Native scientific backend only. C5 tests, C6 native alias, C7 actual runs, C8 independent verification, C9 regression, C10 disposition and backup. No extra nodes.
