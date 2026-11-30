@@ -1,0 +1,51 @@
+{
+  "partitions": 6187,
+  "quanta_per_person": 16000000000,
+  "mode_totals": {
+    "car": {
+      "source_q": 3264000000000000,
+      "supported_q": 3244987505280000,
+      "unsupported_q": 19012494720000,
+      "completed_q": 3244987505280000,
+      "active_q": 0,
+      "pending_q": 0,
+      "unreleased_q": 0,
+      "completed_chain_q": 1622493752640000
+    },
+    "bus": {
+      "source_q": 1360000000000000,
+      "supported_q": 4180193760000,
+      "unsupported_q": 1355819806240000,
+      "completed_q": 4180193760000,
+      "active_q": 0,
+      "pending_q": 0,
+      "unreleased_q": 0,
+      "completed_chain_q": 2090096880000
+    },
+    "noncar": {
+      "source_q": 816000000000000,
+      "supported_q": 0,
+      "unsupported_q": 816000000000000,
+      "completed_q": 0,
+      "active_q": 0,
+      "pending_q": 0,
+      "unreleased_q": 0,
+      "completed_chain_q": 0
+    }
+  },
+  "pooled": {
+    "source_q": 5440000000000000,
+    "supported_q": 3249167699040000,
+    "unsupported_q": 2190832300960000,
+    "completed_q": 3249167699040000,
+    "active_q": 0,
+    "pending_q": 0,
+    "unreleased_q": 0,
+    "completed_chain_q": 1624583849520000
+  },
+  "completion_fraction": "20307298119/34000000000",
+  "unsupported_fraction": "13692701881/34000000000",
+  "original_slots": 9,
+  "original_credit": 0,
+  "original_frontier_excess": 1152979
+}
