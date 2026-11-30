@@ -25,3 +25,6 @@ Reuse existing E3 day0 context/owner metrics, add explicit indexed K07 routed en
 
 ## C1: actual baseline
 Backup E3 native executable replays the 1k bypass-present fixed-feedback-off three-day arm byte identically. Protected and context pins verified. Exact day0 is E4 context. No new plan.
+
+## C2: actual binding
+Expose immutable E3 day0 Plan and existing owner-row/metric helper. Existing K07 routed session is the actual suffix consumer; indexed execution uses existing ManifestIndex/fused budget and empty-history jump, original execute_routed retained as reference. Native metroflow-rust consumes existing causal Information and Routing, not a second policy implementation.
