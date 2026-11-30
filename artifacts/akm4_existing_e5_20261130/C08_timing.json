@@ -1,0 +1,265 @@
+{
+  "scope": "three alternating fresh process pairs per size; full versus exact empty jump, same physical receipt, includes detailed audit serialization; per-phase sum medians not additive decomposition of process median",
+  "scales": [
+    {
+      "population": 1000,
+      "policies": {
+        "jump": {
+          "wall_s": [
+            0.49,
+            0.54,
+            0.5
+          ],
+          "rss_kib": [
+            23916,
+            23548,
+            23348
+          ],
+          "median_wall_s": 0.5,
+          "median_rss_kib": 23548,
+          "phase_median_3day_s": {
+            "growth": 1.1431e-05,
+            "input_service_route_build": 0.001229499,
+            "owner_walk_access_boundary": 0.000366548,
+            "physical_ledger_digest": 0.006447803,
+            "receipt_assembly": 0.006121734,
+            "road_advance": 0.45162545,
+            "road_settle_validate": 0.00214444,
+            "road_setup": 0.004756546
+          },
+          "base_build_median_s": 0.007848066,
+          "executed_steps": 649390,
+          "skipped_steps": 1424210,
+          "transfer_operations": 260771,
+          "peak_queue_slots": 748
+        },
+        "full": {
+          "wall_s": [
+            1.4,
+            1.41,
+            1.39
+          ],
+          "rss_kib": [
+            23828,
+            23792,
+            23940
+          ],
+          "median_wall_s": 1.4,
+          "median_rss_kib": 23828,
+          "phase_median_3day_s": {
+            "growth": 1.1513e-05,
+            "input_service_route_build": 0.0013252,
+            "owner_walk_access_boundary": 0.00035327199999999996,
+            "physical_ledger_digest": 0.006267208,
+            "receipt_assembly": 0.005727933,
+            "road_advance": 1.354073541,
+            "road_settle_validate": 0.0022083700000000003,
+            "road_setup": 0.0046830959999999994
+          },
+          "base_build_median_s": 0.007696929,
+          "executed_steps": 2073600,
+          "skipped_steps": 0,
+          "transfer_operations": 260771,
+          "peak_queue_slots": 748
+        }
+      },
+      "wall_ratio_full_over_jump": 2.8,
+      "road_advance_ratio": 2.9982224008855125
+    },
+    {
+      "population": 10000,
+      "policies": {
+        "jump": {
+          "wall_s": [
+            0.88,
+            0.89,
+            0.99
+          ],
+          "rss_kib": [
+            142176,
+            142092,
+            141768
+          ],
+          "median_wall_s": 0.89,
+          "median_rss_kib": 142092,
+          "phase_median_3day_s": {
+            "growth": 0.000102222,
+            "input_service_route_build": 0.008862635,
+            "owner_walk_access_boundary": 0.002984116,
+            "physical_ledger_digest": 0.040882442,
+            "receipt_assembly": 0.047212423,
+            "road_advance": 0.560542911,
+            "road_settle_validate": 0.016846672,
+            "road_setup": 0.03391528
+          },
+          "base_build_median_s": 0.011838676,
+          "executed_steps": 715098,
+          "skipped_steps": 1358502,
+          "transfer_operations": 1143422,
+          "peak_queue_slots": 3312
+        },
+        "full": {
+          "wall_s": [
+            1.73,
+            1.75,
+            1.74
+          ],
+          "rss_kib": [
+            142008,
+            141928,
+            141864
+          ],
+          "median_wall_s": 1.74,
+          "median_rss_kib": 141928,
+          "phase_median_3day_s": {
+            "growth": 0.000103387,
+            "input_service_route_build": 0.010175954000000001,
+            "owner_walk_access_boundary": 0.002759589,
+            "physical_ledger_digest": 0.040772842000000004,
+            "receipt_assembly": 0.050989665,
+            "road_advance": 1.408884558,
+            "road_settle_validate": 0.016760475,
+            "road_setup": 0.033118978
+          },
+          "base_build_median_s": 0.012243626,
+          "executed_steps": 2073600,
+          "skipped_steps": 0,
+          "transfer_operations": 1143422,
+          "peak_queue_slots": 3312
+        }
+      },
+      "wall_ratio_full_over_jump": 1.9550561797752808,
+      "road_advance_ratio": 2.5134285535545735
+    },
+    {
+      "population": 30000,
+      "policies": {
+        "jump": {
+          "wall_s": [
+            1.71,
+            1.77,
+            1.62
+          ],
+          "rss_kib": [
+            394272,
+            394888,
+            394980
+          ],
+          "median_wall_s": 1.71,
+          "median_rss_kib": 394888,
+          "phase_median_3day_s": {
+            "growth": 0.000349705,
+            "input_service_route_build": 0.029139706,
+            "owner_walk_access_boundary": 0.008968125,
+            "physical_ledger_digest": 0.132793469,
+            "receipt_assembly": 0.151842957,
+            "road_advance": 0.696494653,
+            "road_settle_validate": 0.04735106,
+            "road_setup": 0.096325365
+          },
+          "base_build_median_s": 0.024160398,
+          "executed_steps": 719580,
+          "skipped_steps": 1354020,
+          "transfer_operations": 2770321,
+          "peak_queue_slots": 8388
+        },
+        "full": {
+          "wall_s": [
+            2.43,
+            2.65,
+            2.62
+          ],
+          "rss_kib": [
+            395220,
+            394480,
+            393940
+          ],
+          "median_wall_s": 2.62,
+          "median_rss_kib": 394480,
+          "phase_median_3day_s": {
+            "growth": 0.000365204,
+            "input_service_route_build": 0.028943603000000002,
+            "owner_walk_access_boundary": 0.009249242,
+            "physical_ledger_digest": 0.12495885,
+            "receipt_assembly": 0.14402536999999999,
+            "road_advance": 1.611174662,
+            "road_settle_validate": 0.043288122,
+            "road_setup": 0.093670067
+          },
+          "base_build_median_s": 0.024523478,
+          "executed_steps": 2073600,
+          "skipped_steps": 0,
+          "transfer_operations": 2770321,
+          "peak_queue_slots": 8388
+        }
+      },
+      "wall_ratio_full_over_jump": 1.5321637426900585,
+      "road_advance_ratio": 2.313262068933643
+    },
+    {
+      "population": 100000,
+      "policies": {
+        "jump": {
+          "wall_s": [
+            4.47,
+            4.48,
+            4.55
+          ],
+          "rss_kib": [
+            1275984,
+            1275988,
+            1275424
+          ],
+          "median_wall_s": 4.48,
+          "median_rss_kib": 1275984,
+          "phase_median_3day_s": {
+            "growth": 0.0010877390000000001,
+            "input_service_route_build": 0.096560784,
+            "owner_walk_access_boundary": 0.039574797,
+            "physical_ledger_digest": 0.42730747,
+            "receipt_assembly": 0.472783163,
+            "road_advance": 1.087280667,
+            "road_settle_validate": 0.15511578,
+            "road_setup": 0.320081999
+          },
+          "base_build_median_s": 0.068224115,
+          "executed_steps": 784553,
+          "skipped_steps": 1289047,
+          "transfer_operations": 8503896,
+          "peak_queue_slots": 22096
+        },
+        "full": {
+          "wall_s": [
+            5.28,
+            5.25,
+            5.23
+          ],
+          "rss_kib": [
+            1275596,
+            1276020,
+            1275352
+          ],
+          "median_wall_s": 5.25,
+          "median_rss_kib": 1275596,
+          "phase_median_3day_s": {
+            "growth": 0.001066929,
+            "input_service_route_build": 0.100123725,
+            "owner_walk_access_boundary": 0.039589349999999995,
+            "physical_ledger_digest": 0.429352165,
+            "receipt_assembly": 0.47275857899999996,
+            "road_advance": 1.92853336,
+            "road_settle_validate": 0.156236177,
+            "road_setup": 0.321984341
+          },
+          "base_build_median_s": 0.066433291,
+          "executed_steps": 2073600,
+          "skipped_steps": 0,
+          "transfer_operations": 8503896,
+          "peak_queue_slots": 22096
+        }
+      },
+      "wall_ratio_full_over_jump": 1.1718749999999998,
+      "road_advance_ratio": 1.7737217431826187
+    }
+  ]
+}
