@@ -40,3 +40,6 @@ Intermediate population behavioral RED (old registered population rejection), GR
 
 ## C6: native launcher
 Added one existing E5 executable alias, not a scheduler node. Control tests and native release build pass; unchanged old plan09 closed, ready empty. Python launcher unchanged.
+
+## C7: actual frozen scale experiment
+All 24 fresh processes (four N, two same-law work policies, three alternating repeats) exit0, each three actual86400s days; all 72 days drain. Every scale's six semantic epoch digest sequences equal, independent exact raw ledger audit follows. Jump endpoint E3 arms equal previous raw parsed E3 results. Actual requests by day: 1k1200/1228/1256; 10k12000/12098/12196; 30k36000/36342/36684; 100k120000/120882/121764; all completed. Archive first raw pair at each N, all repeat hashes/timings/work summaries. No new node.
