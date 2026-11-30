@@ -73,6 +73,7 @@ const BACKENDS: &[(&str, &str)] = &[
     ("akm4-shared-service", "metroflow-akm4-shared-service"),
     ("akm4-ready-dispatch", "metroflow-akm4-ready-dispatch"),
     ("akm4-adaptive-split", "metroflow-akm4-adaptive-split"),
+    ("akm4-remerge", "metroflow-akm4-remerge"),
     ("two-speed", "metroflow-two-speed"),
     ("active-meso", "metroflow-two-speed"),
 ];
@@ -143,7 +144,7 @@ fn root_arg(a: &[String]) -> Result<PathBuf> {
 }
 fn list(dir: &Path) -> Value {
     json!({"schema":"metroflow_native_capabilities_v1","control_language":"Rust","python_runtime_dependency":"none",
-        "plan_authority":match std::fs::read_to_string("docs/akm4/ACTIVE_CYCLE").as_deref() {Ok("08\n")=>Some("docs/akm4/cycles/08/PLAN.json"),Ok("07\n")=>Some("docs/akm4/cycles/07/PLAN.json"),Ok("06\n")=>Some("docs/akm4/cycles/06/PLAN.json"),Ok("05\n")=>Some("docs/akm4/cycles/05/PLAN.json"),Ok("04\n")=>Some("docs/akm4/cycles/04/PLAN.json"),Ok("03\n")=>Some("docs/akm4/cycles/03/PLAN.json"),Ok("02\n")=>Some("docs/akm4/cycles/02/PLAN.json"),Err(e) if e.kind()==std::io::ErrorKind::NotFound=>Some(if Path::new("docs/akm4/PLAN.json").is_file() {"docs/akm4/PLAN.json"} else {"docs/akm3/PLAN.json"}),_=>None},"release_authority":"docs/v1/PLAN.json","default_manifest_engine":"exact",
+        "plan_authority":match std::fs::read_to_string("docs/akm4/ACTIVE_CYCLE").as_deref() {Ok("09\n")=>Some("docs/akm4/cycles/09/PLAN.json"),Ok("08\n")=>Some("docs/akm4/cycles/08/PLAN.json"),Ok("07\n")=>Some("docs/akm4/cycles/07/PLAN.json"),Ok("06\n")=>Some("docs/akm4/cycles/06/PLAN.json"),Ok("05\n")=>Some("docs/akm4/cycles/05/PLAN.json"),Ok("04\n")=>Some("docs/akm4/cycles/04/PLAN.json"),Ok("03\n")=>Some("docs/akm4/cycles/03/PLAN.json"),Ok("02\n")=>Some("docs/akm4/cycles/02/PLAN.json"),Err(e) if e.kind()==std::io::ErrorKind::NotFound=>Some(if Path::new("docs/akm4/PLAN.json").is_file() {"docs/akm4/PLAN.json"} else {"docs/akm3/PLAN.json"}),_=>None},"release_authority":"docs/v1/PLAN.json","default_manifest_engine":"exact",
         "akm3_integrated_city_solver":"NOT_IMPLEMENTED","original_v03":"BLOCKED_UNCHANGED","frontend":"optional Python display only",
         "backends":BACKENDS.iter().map(|(k,v)|json!({"alias":k,"binary":v,"present":dir.join(v).is_file()})).collect::<Vec<_>>()})
 }
@@ -238,7 +239,7 @@ fn run() -> Result<u8> {
     }
     match a.first().map(String::as_str) {
         None | Some("help" | "--help" | "-h") => {
-            println!("metroflow [--bin-dir DIR] capabilities\nmetroflow plan validate|next|render [--root REPO]\nmetroflow plan-akm4-first|plan-akm4-second|plan-akm4-third|plan-akm4-fourth|plan-akm4-fifth|plan-akm4-sixth|plan-akm4-seventh|plan-akm3 validate|next|render [--root REPO]\nmetroflow native list|ALIAS [ARGS...]\nmetroflow run --manifest FILE --until SECONDS --checkpoint FILE --out FILE [--threads N --engine exact|akm|hybrid|interface|pilot|cohort]\nmetroflow inventory [--root REPO]\nmetroflow compare-v1-report DIRECTORY");
+            println!("metroflow [--bin-dir DIR] capabilities\nmetroflow plan validate|next|render [--root REPO]\nmetroflow plan-akm4-first|plan-akm4-second|plan-akm4-third|plan-akm4-fourth|plan-akm4-fifth|plan-akm4-sixth|plan-akm4-seventh|plan-akm4-eighth|plan-akm3 validate|next|render [--root REPO]\nmetroflow native list|ALIAS [ARGS...]\nmetroflow run --manifest FILE --until SECONDS --checkpoint FILE --out FILE [--threads N --engine exact|akm|hybrid|interface|pilot|cohort]\nmetroflow inventory [--root REPO]\nmetroflow compare-v1-report DIRECTORY");
             Ok(0)
         }
         Some("capabilities") if a.len() == 1 => {
@@ -247,7 +248,8 @@ fn run() -> Result<u8> {
         }
         Some(
             "plan" | "plan-akm3" | "plan-akm4-first" | "plan-akm4-second" | "plan-akm4-third"
-            | "plan-akm4-fourth" | "plan-akm4-fifth" | "plan-akm4-sixth" | "plan-akm4-seventh",
+            | "plan-akm4-fourth" | "plan-akm4-fifth" | "plan-akm4-sixth" | "plan-akm4-seventh"
+            | "plan-akm4-eighth",
         ) if a.len() >= 2 => {
             let root = root_arg(&a[2..])?;
             let r = if a[0] == "plan-akm4-first" {
@@ -264,6 +266,8 @@ fn run() -> Result<u8> {
                 plan4::command_sixth(&root, &a[1])?
             } else if a[0] == "plan-akm4-seventh" {
                 plan4::command_seventh(&root, &a[1])?
+            } else if a[0] == "plan-akm4-eighth" {
+                plan4::command_eighth(&root, &a[1])?
             } else if a[0] == "plan"
                 && (root.join("docs/akm4/PLAN.json").is_file()
                     || root.join("docs/akm4/ACTIVE_CYCLE").exists())

@@ -233,11 +233,34 @@ fn akm4_cycle07_historical_and_prior_readable() {
 }
 
 #[test]
-fn akm4_cycle08_active_and_prior_readable() {
+fn akm4_cycle08_historical_and_prior_readable() {
     let root = root();
     let s = root.to_str().unwrap();
     for (cmd, id) in [
-        ("plan", "08"),
+        ("plan-akm4-eighth", "08"),
+        ("plan-akm4-seventh", "07"),
+        ("plan-akm4-sixth", "06"),
+        ("plan-akm4-fifth", "05"),
+        ("plan-akm4-fourth", "04"),
+        ("plan-akm4-third", "03"),
+        ("plan-akm4-second", "02"),
+        ("plan-akm4-first", "01"),
+    ] {
+        let a = cli(&[cmd, "validate", "--root", s]);
+        assert!(a.status.success(), "{}", String::from_utf8_lossy(&a.stderr));
+        let x: serde_json::Value = serde_json::from_slice(&a.stdout).unwrap();
+        assert_eq!(x["cycle_id"], id);
+        assert_eq!(x["release_accepted"], false);
+    }
+}
+
+#[test]
+fn akm4_cycle09_active_and_prior_readable() {
+    let root = root();
+    let s = root.to_str().unwrap();
+    for (cmd, id) in [
+        ("plan", "09"),
+        ("plan-akm4-eighth", "08"),
         ("plan-akm4-seventh", "07"),
         ("plan-akm4-sixth", "06"),
         ("plan-akm4-fifth", "05"),

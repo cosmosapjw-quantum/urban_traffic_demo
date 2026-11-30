@@ -28,6 +28,9 @@ const FIFTH: &str = "docs/akm4/cycles/05/PLAN.json";
 const SIXTH: &str = "docs/akm4/cycles/06/PLAN.json";
 const SEVENTH: &str = "docs/akm4/cycles/07/PLAN.json";
 const EIGHTH: &str = "docs/akm4/cycles/08/PLAN.json";
+const NINTH: &str = "docs/akm4/cycles/09/PLAN.json";
+const EIGHTH_SHA: &str = "6a22f5ddd4bac055566d7390e6720b706dbe2fb4caa2ce5425214c9cf4dc5c97";
+const EIGHTH_HEAD: &str = "c4fe21dcb2d50679fab1be1c2e2aad076e50eb26";
 const SEVENTH_SHA: &str = "393bc11c297abb595c8982e14680bf2e0f599400ebbd64184b4ce6fd3bc454e2";
 const SEVENTH_HEAD: &str = "5bef294cd1ac9bc1442661556720f2f1d578ee22";
 const SIXTH_SHA: &str = "1d92d555e80dbdedf177e0a61e9297286f4cbdc1c8851ac9950eb20f14f1224c";
@@ -61,6 +64,7 @@ fn validate(p: &Value, root: &Path) -> Result<usize> {
     let sixth = p["cycle_id"] == "06";
     let seventh = p["cycle_id"] == "07";
     let eighth = p["cycle_id"] == "08";
+    let ninth = p["cycle_id"] == "09";
     require(
         second
             || third
@@ -69,9 +73,25 @@ fn validate(p: &Value, root: &Path) -> Result<usize> {
             || sixth
             || seventh
             || eighth
+            || ninth
             || p.get("cycle_id").is_none(),
         "unknown cycle",
     )?;
+    if ninth {
+        require(
+            p["parent_cycle_head"] == EIGHTH_HEAD
+                && p["parent_plan_sha256"] == EIGHTH_SHA
+                && file_sha(&root.join(EIGHTH))? == EIGHTH_SHA
+                && file_sha(&root.join(SEVENTH))? == SEVENTH_SHA
+                && file_sha(&root.join(SIXTH))? == SIXTH_SHA
+                && file_sha(&root.join(FIFTH))? == FIFTH_SHA
+                && file_sha(&root.join(FOURTH))? == FOURTH_SHA
+                && file_sha(&root.join(THIRD))? == THIRD_SHA
+                && file_sha(&root.join(SECOND))? == SECOND_SHA
+                && file_sha(&root.join(FIRST))? == PARENT_SHA,
+            "immutable prior cycles",
+        )?;
+    }
     if eighth {
         require(
             p["parent_cycle_head"] == SEVENTH_HEAD
@@ -151,7 +171,9 @@ fn validate(p: &Value, root: &Path) -> Result<usize> {
     }
     require(
         p["current_scheduler"]
-            == (if eighth {
+            == (if ninth {
+                NINTH
+            } else if eighth {
                 EIGHTH
             } else if seventh {
                 SEVENTH
@@ -242,11 +264,14 @@ fn validate(p: &Value, root: &Path) -> Result<usize> {
                                 || fifth
                                 || sixth
                                 || seventh
-                                || eighth)
+                                || eighth
+                                || ninth)
                                 || path
                                     == format!(
                                         "docs/akm4/cycles/{}/stages/{}{:02}.md",
-                                        if eighth {
+                                        if ninth {
+                                            "09"
+                                        } else if eighth {
                                             "08"
                                         } else if seventh {
                                             "07"
@@ -296,7 +321,8 @@ fn validate(p: &Value, root: &Path) -> Result<usize> {
 fn command_at(root: &Path, action: &str, path: &str) -> Result<Value> {
     let p = read_json(&root.join(path))?;
     require(
-        (path == EIGHTH && p["cycle_id"] == "08")
+        (path == NINTH && p["cycle_id"] == "09")
+            || (path == EIGHTH && p["cycle_id"] == "08")
             || (path == SEVENTH && p["cycle_id"] == "07")
             || (path == SIXTH && p["cycle_id"] == "06")
             || (path == FIFTH && p["cycle_id"] == "05")
@@ -309,7 +335,7 @@ fn command_at(root: &Path, action: &str, path: &str) -> Result<Value> {
     let n = validate(&p, root)?;
     match action {
         "validate" | "next" => Ok(
-            json!({"plan_id":"METROFLOW-AKM4","version":"4.0.0","cycle_id":if path==EIGHTH {"08"} else if path==SEVENTH {"07"} else if path==SIXTH {"06"} else if path==FIFTH {"05"} else if path==FOURTH {"04"} else if path==THIRD {"03"} else if path==SECOND {"02"} else {"01"},"status":"LEDGER_VALIDATED_ONLY","scoped_completed":n,"total":20,"ready":p["ready"],"release_accepted":false,"automatic_start":false}),
+            json!({"plan_id":"METROFLOW-AKM4","version":"4.0.0","cycle_id":if path==NINTH {"09"} else if path==EIGHTH {"08"} else if path==SEVENTH {"07"} else if path==SIXTH {"06"} else if path==FIFTH {"05"} else if path==FOURTH {"04"} else if path==THIRD {"03"} else if path==SECOND {"02"} else {"01"},"status":"LEDGER_VALIDATED_ONLY","scoped_completed":n,"total":20,"ready":p["ready"],"release_accepted":false,"automatic_start":false}),
         ),
         "render" => Ok(p),
         _ => Err("expected validate|next|render".into()),
@@ -337,6 +363,9 @@ pub fn command_sixth(root: &Path, action: &str) -> Result<Value> {
 pub fn command_seventh(root: &Path, action: &str) -> Result<Value> {
     command_at(root, action, SEVENTH)
 }
+pub fn command_eighth(root: &Path, action: &str) -> Result<Value> {
+    command_at(root, action, EIGHTH)
+}
 pub fn command(root: &Path, action: &str) -> Result<Value> {
     let marker = root.join("docs/akm4/ACTIVE_CYCLE");
     if marker.try_exists().map_err(|e| e.to_string())? {
@@ -349,6 +378,7 @@ pub fn command(root: &Path, action: &str) -> Result<Value> {
             "06\n" => command_at(root, action, SIXTH),
             "07\n" => command_at(root, action, SEVENTH),
             "08\n" => command_at(root, action, EIGHTH),
+            "09\n" => command_at(root, action, NINTH),
             _ => Err("invalid explicit active cycle".into()),
         }
     } else {
@@ -482,6 +512,21 @@ mod tests {
         assert!(validate(&bad, &root).is_err());
         let mut bad = p.clone();
         bad["stages"][0]["evidence_refs"] = json!(["docs/akm4/cycles/07/stages/R01.md"]);
+        assert!(validate(&bad, &root).is_err());
+        let mut bad = p;
+        bad["release_accepted"] = json!(true);
+        assert!(validate(&bad, &root).is_err());
+    }
+    #[test]
+    fn cycle09_requires_immutable_parent_and_own_evidence() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let p = read_json(&root.join(NINTH)).unwrap();
+        assert!(validate(&p, &root).is_ok());
+        let mut bad = p.clone();
+        bad["parent_plan_sha256"] = json!("bad");
+        assert!(validate(&bad, &root).is_err());
+        let mut bad = p.clone();
+        bad["stages"][0]["evidence_refs"] = json!(["docs/akm4/cycles/08/stages/R01.md"]);
         assert!(validate(&bad, &root).is_err());
         let mut bad = p;
         bad["release_accepted"] = json!(true);
