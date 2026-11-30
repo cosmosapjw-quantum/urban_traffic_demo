@@ -138,11 +138,29 @@ fn akm4_cycle02_historical_and_parent_readable() {
 }
 
 #[test]
-fn akm4_cycle03_active_and_earlier_cycles_readable() {
+fn akm4_cycle03_historical_and_earlier_cycles_readable() {
     let root = root();
     let s = root.to_str().unwrap();
     for (cmd, id) in [
-        ("plan", "03"),
+        ("plan-akm4-third", "03"),
+        ("plan-akm4-second", "02"),
+        ("plan-akm4-first", "01"),
+    ] {
+        let a = cli(&[cmd, "validate", "--root", s]);
+        assert!(a.status.success(), "{}", String::from_utf8_lossy(&a.stderr));
+        let x: serde_json::Value = serde_json::from_slice(&a.stdout).unwrap();
+        assert_eq!(x["cycle_id"], id);
+        assert_eq!(x["release_accepted"], false);
+    }
+}
+
+#[test]
+fn akm4_cycle04_active_and_prior_readable() {
+    let root = root();
+    let s = root.to_str().unwrap();
+    for (cmd, id) in [
+        ("plan", "04"),
+        ("plan-akm4-third", "03"),
         ("plan-akm4-second", "02"),
         ("plan-akm4-first", "01"),
     ] {
