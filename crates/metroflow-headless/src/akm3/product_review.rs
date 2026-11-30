@@ -453,3 +453,314 @@ mod crosswalk_tests {
         assert_eq!(r["research_full_days"], 3);
     }
 }
+
+fn native_ledger(v: &Value) -> Result<()> {
+    for name in ["persons", "vehicles", "cargo_kg"] {
+        let l = &v["ledger"][name];
+        let a = ["requested", "released", "completed", "pending", "active"]
+            .map(|k| l[k].as_f64().unwrap_or(f64::NAN));
+        req(a.iter().all(|x| x.is_finite()), "native ledger finite")?;
+        let t = 1e-9 * a[0].abs().max(a[1].abs()).max(a[2].abs()).max(1.);
+        req(
+            a.iter().all(|x| *x >= -t)
+                && (a[0] - a[1] - a[3]).abs() <= t
+                && (a[1] - a[2] - a[4]).abs() <= t,
+            "native ledger conservation",
+        )?;
+    }
+    Ok(())
+}
+fn native_resources(v: &Value) -> Result<()> {
+    req(
+        uint(&v["byte_budget"])? == ACCOUNT
+            && uint(&v["address_space_limit_bytes"])? <= RSS
+            && uint(&v["address_space_limit_bytes"])? > 0
+            && uint(&v["peak_rss_bytes"])? <= RSS
+            && uint(&v["peak_rss_bytes"])? > 0,
+        "native resources",
+    )?;
+    req(
+        v["wall_s"]
+            .as_f64()
+            .is_some_and(|x| x.is_finite() && x > 0. && x <= 7200.),
+        "native wall",
+    )?;
+    req(v["python_runtime_dependency"] == "none", "native runtime")?;
+    native_ledger(v)
+}
+fn identity(m: &Value) -> Result<String> {
+    req(
+        m["byte_budget"] == ACCOUNT && m["schema"] == "metroflow_native_declaration_v1",
+        "native manifest schema",
+    )?;
+    Ok(format!(
+        "native-whole-v1:{}:{}:bounded_bytes_v1:retained_capacity_v3",
+        text(&m["static"]["identity"])?,
+        ACCOUNT
+    ))
+}
+fn native_binding(v: &Value, m: &Value, h: &str, bin: &str) -> Result<()> {
+    req(
+        v["schema"] == "metroflow_native_rust_host_v1"
+            && v["manifest_sha256"] == h
+            && v["native_identity"] == identity(m)?
+            && v["city_identity"] == m["calendar"]["city_identity"]
+            && v["schedule_identity"] == m["calendar"]["schedule_identity"]
+            && v["executable_sha256"] == bin,
+        "native declaration / executable binding",
+    )?;
+    native_resources(v)
+}
+const STATE_KEYS: &[&str] = &[
+    "native_identity",
+    "city_identity",
+    "schedule_identity",
+    "calendar_legs",
+    "calendar_totals",
+    "time_s",
+    "ledger",
+    "road_totals",
+    "road_class_ledgers",
+    "byte_budget",
+    "canonical_logical_sha256",
+    "canonical_logical_bytes",
+    "checkpoint_sha256",
+    "checkpoint_bytes",
+];
+fn same_state(a: &Value, b: &Value) -> bool {
+    STATE_KEYS.iter().all(|k| {
+        a.get(k)
+            .is_some_and(|v| !v.is_null() && b.get(k) == Some(v))
+    })
+}
+/// Checkpoint may be a raw file or a lossless zstd representation; hash
+/// uncompressed stream, not merely the compressed archive. Bound decode.
+fn checkpoint_identity(p: &Path) -> Result<(String, u64)> {
+    let mut r: Box<dyn Read> = if p.is_file() {
+        Box::new(BufReader::new(fs::File::open(p).map_err(err)?))
+    } else {
+        let z = PathBuf::from(format!("{}.zst", p.display()));
+        let mut d =
+            zstd::stream::read::Decoder::new(fs::File::open(z).map_err(err)?).map_err(err)?;
+        d.window_log_max(27).map_err(err)?;
+        Box::new(d)
+    };
+    let mut h = Sha256::new();
+    let mut n = 0u64;
+    let mut b = [0u8; 65536];
+    loop {
+        let z = r.read(&mut b).map_err(err)?;
+        if z == 0 {
+            break;
+        }
+        n = n
+            .checked_add(z as u64)
+            .ok_or("checkpoint length overflow")?;
+        req(n <= RSS, "checkpoint decode cap")?;
+        h.update(&b[..z]);
+    }
+    req(n > 0, "empty checkpoint")?;
+    Ok((format!("{:x}", h.finalize()), n))
+}
+fn check_checkpoint(p: &Path, v: &Value) -> Result<()> {
+    let (h, n) = checkpoint_identity(p)?;
+    req(
+        v["checkpoint_sha256"] == h && v["checkpoint_bytes"] == n,
+        "actual checkpoint byte identity",
+    )
+}
+fn frontier_core(
+    prior: &Value,
+    rec: &Value,
+    run: &Value,
+    reload: &Value,
+    m: &Value,
+    bin: &str,
+    exit: i32,
+) -> Result<Value> {
+    for v in [rec, run, reload] {
+        native_binding(v, m, MANIFESTS[2], bin)?;
+        req(v["threads"] == 1, "frontier fixed threads")?;
+    }
+    req(
+        rec["status"] == "RECOVERED_CHECKPOINT_ONLY"
+            && rec["time_s"] == 25750
+            && same_state(prior, rec),
+        "historical exact frontier recovery",
+    )?;
+    req(
+        run["start_s"] == 25750
+            && reload["status"] == "RECOVERED_CHECKPOINT_ONLY"
+            && same_state(run, reload),
+        "frontier independent recovery",
+    )?;
+    let ticks = run["tick_times_s"].as_array().ok_or("frontier tick list")?;
+    let blocked = run["status"] == "BLOCKED";
+    if blocked {
+        req(
+            exit == 2
+                && run["time_s"] == 25750
+                && ticks.is_empty()
+                && same_state(rec, run)
+                && run["failure"]["kind"].is_string()
+                && run["failure"]["message"].is_string(),
+            "failed transaction must retain exact original state",
+        )?;
+    } else {
+        req(
+            exit == 0
+                && run["status"] == "EXECUTED_FOR_REVIEW"
+                && run["time_s"] == 25760
+                && ticks.len() == 1
+                && run["failure"].is_null(),
+            "successful frontier tick scope",
+        )?;
+    }
+    Ok(
+        json!({"status":if blocked{"BLOCKED_LOCAL_FRONTIER_VERIFIED"}else{"ONE_ORIGINAL_TICK_VERIFIED"},"case":CASES[2],"source_sha":MANIFESTS[2],"original_start_s":25750,"requested_end_s":25760,"observed_end_s":run["time_s"],"new_original_transport_ticks":ticks.len(),"exit_code":exit,"failure":run["failure"],"initial_state_exact":true,"rollback_exact":blocked,"independent_final_recovery":true,"run":run,"recovery":reload,"original_full_day_credit":0,"scope":"one original aligned transaction from authenticated prior state; no full-day or 8h acceptance"}),
+    )
+}
+/// Verify the existing native campaign's *prefix* rows; never credit them.
+/// Path construction uses the registered matrix IDs and fixed names only.
+fn prefix_core(root: &Path, dir: &Path, prep_bin: &str, run_bin: &str) -> Result<Value> {
+    let r = read(&dir.join("RECEIPT.json"))?;
+    req(
+        r["schema"] == "metroflow_v03_rust_campaign_v1"
+            && r["mode"] == "PREFIX_PAIR_ONLY"
+            && r["matrix_sha256"] == MATRIX_SHA
+            && r["prepare_binary_sha256"] == prep_bin
+            && r["run_binary_sha256"] == run_bin
+            && r["threads"] == 1
+            && r["required_full_runs"] == 9
+            && r["completed_full_runs"] == 0,
+        "prefix campaign binding",
+    )?;
+    req(
+        r["status"] == "PREFIX_ONLY_NOT_ACCEPTANCE",
+        "prefix campaign incomplete",
+    )?;
+    let mut facts = Vec::new();
+    let mut rows = Vec::new();
+    let c = r["cases"].as_array().ok_or("campaign cases")?;
+    req(
+        c.len() == 3 && c.iter().zip(CASES).all(|(x, y)| x["case"] == y),
+        "prefix case census",
+    )?;
+    for (i, x) in c.iter().enumerate() {
+        let folder = dir.join(CASES[i]);
+        let m0 = pinned(&manifest_path(root, i), MANIFESTS[i])?;
+        req(
+            x["status"] == "PREFIX_EXECUTED"
+                && x["prefix_pair"]["both_verified"] == true
+                && x["refinement_status"] == "NOT_RUN_OR_INCOMPLETE"
+                && x["checkpoint_replay"] == "NOT_FULL_DAY_TEST",
+            "prefix scope",
+        )?;
+        let rs = x["runs"].as_array().ok_or("prefix rows")?;
+        req(rs.len() == 2, "two actual prefixes")?;
+        for (j, step) in [10, 5].into_iter().enumerate() {
+            let mp = folder.join(format!("step{step}.manifest.json"));
+            let hash = digest(&mp)?;
+            let m = read(&mp)?;
+            if j == 0 {
+                req(hash == MANIFESTS[i], "fresh original coarse manifest bytes")?;
+            } else {
+                let mut st = m["static"].clone();
+                st["step_s"] = m0["static"]["step_s"].clone();
+                st["identity"] = m0["static"]["identity"].clone();
+                req(
+                    m["calendar"] == m0["calendar"]
+                        && m["byte_budget"] == m0["byte_budget"]
+                        && st == m0["static"],
+                    "fine manifest differs beyond step identity",
+                )?;
+            }
+            req(
+                m["static"]["step_s"].as_f64() == Some(step as f64),
+                "original prefix step",
+            )?;
+            let v = &rs[j];
+            native_binding(v, &m, &hash, run_bin)?;
+            req(
+                v["status"] == "EXECUTED_FOR_REVIEW"
+                    && v["validated"] == true
+                    && v["start_s"].as_f64() == Some(0.)
+                    && v["time_s"].as_f64() == Some(20.)
+                    && v["step_s"].as_f64() == Some(step as f64)
+                    && v["resume_verified"] == true
+                    && v["recovery"]["matches_successful_run"] == true
+                    && v["timeout"] == false,
+                "actual original prefix row",
+            )?;
+            req(
+                v["total_wall_s"]
+                    .as_f64()
+                    .is_some_and(|z| z > 0. && z <= 7200.),
+                "prefix combined wall",
+            )?;
+            let ticks = v["tick_times_s"].as_array().ok_or("prefix tick times")?;
+            req(
+                ticks.len() == 20 / step
+                    && ticks
+                        .iter()
+                        .all(|z| z.as_f64().is_some_and(|x| x.is_finite() && x >= 0.)),
+                "prefix tick census",
+            )?;
+            let stem = folder.join(format!("dt{step}-r0"));
+            let rec = read(&stem.with_extension("recovery.json"))?;
+            native_binding(&rec, &m, &hash, run_bin)?;
+            req(
+                rec["status"] == "RECOVERED_CHECKPOINT_ONLY" && same_state(v, &rec),
+                "prefix independent state",
+            )?;
+            check_checkpoint(&stem.with_extension("bin"), v)?;
+            if j == 0 {
+                facts.push(DayEvidence {
+                    case: CASES[i].into(),
+                    repeat: 0,
+                    lineage: Lineage::OriginalNative,
+                    source_bound: true,
+                    executable_bound: true,
+                    step_s: 10.,
+                    start_s: 0,
+                    end_s: 20,
+                    observed_ticks: ticks.len() as u64,
+                    wall_s: v["total_wall_s"].as_f64().unwrap(),
+                    peak_rss: uint(&v["peak_rss_bytes"])?,
+                    address_cap: uint(&v["address_space_limit_bytes"])?,
+                    accounting_cap: ACCOUNT,
+                    executed: true,
+                    ledger_checked: true,
+                    independent_reload: true,
+                });
+            }
+            rows.push(json!({"case":CASES[i],"step_s":step,"time_s":20,"manifest_sha256":hash,"checkpoint_sha256":v["checkpoint_sha256"],"canonical_logical_sha256":v["canonical_logical_sha256"],"tick_count":ticks.len(),"wall_s":v["total_wall_s"],"peak_rss_bytes":v["peak_rss_bytes"],"ledger":v["ledger"],"independent_reload":true,"original_full_day_credit":0,"original_refinement_credit":0}));
+        }
+    }
+    Ok(
+        json!({"status":"VERIFIED_ORIGINAL_SHORT_PREFIX_ONLY","rows":rows,"facts":facts,"original_full_days":count_days(&facts)?,"original_8h_refinements":0,"scope":"actual 20-second paired prefixes before first service, not 8h refinement"}),
+    )
+}
+#[cfg(test)]
+mod validation_tests {
+    use super::*;
+    #[test]
+    fn native_ledger_and_replay_fail_closed() {
+        let l = json!({"requested":10.,"released":7.,"completed":3.,"pending":3.,"active":4.});
+        let mut v = json!({"ledger":{"persons":l,"vehicles":l,"cargo_kg":l}});
+        assert!(native_ledger(&v).is_ok());
+        v["ledger"]["persons"]["pending"] = json!(2.);
+        assert!(native_ledger(&v).is_err());
+        v["ledger"]["persons"]["pending"] = Value::Null;
+        assert!(native_ledger(&v).is_err());
+        assert!(!same_state(&json!({}), &json!({})));
+        let mut a = json!({});
+        for &k in STATE_KEYS {
+            a[k] = json!("bound");
+        }
+        assert!(same_state(&a, &a));
+        let mut b = a.clone();
+        b["canonical_logical_sha256"] = json!("different");
+        assert!(!same_state(&a, &b));
+    }
+}
