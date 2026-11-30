@@ -15,3 +15,6 @@ Cycle 04 closed at e09c2ad3c6230ae54a1728fff237d9b3be10e442. Earlier ledgers rem
 
 ## Explicit continuation (cycle 06, 2026-11-30)
 Cycle05 closed at 005f162f0dee81de7f10b74212b56d5234e1fcf9; prior ledgers immutable. User authorizes R1–R10 then C1–C10. ACTIVE_CYCLE=06 selects docs/akm4/cycles/06/PLAN.json (reader updated at C6). One new portable shared-stop service candidate against frozen cycle05 direct reference; same source and <=24 added seat-runs, <=12 added vehicles. Actual three bus-only sources and bounded matched Valley original car/freight background attempt. P/X unchanged obligations. No promotion or auto restart.
+
+## Explicit continuation (cycle 07, 2026-11-30)
+Cycle06 closed at 234b7abaa5abb32fce9849eca1f02ecf878c5615. User authorizes R1–R10 then C1–C10, prior ledgers immutable. ACTIVE_CYCLE=07 points to docs/akm4/cycles/07/PLAN.json (native reader at C6). One new causal all-assigned-ready dispatch rule, frozen cycle06 shared reference; same owner/route/rank/fleet/seat/segment budget. Three original bus-only sources, matched Coastal closure stress and bounded heldout Coastal mixed road attempt. P/X unchanged. No automatic start or production promotion. Prior Cycle05 cleanup approval pending; do not bypass.
