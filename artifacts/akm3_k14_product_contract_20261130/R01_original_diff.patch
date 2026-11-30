@@ -1,0 +1,183 @@
+diff --git a/crates/metroflow-rust/src/v1_engine.rs b/crates/metroflow-rust/src/v1_engine.rs
+index 1581b1f..6a05308 100644
+--- a/crates/metroflow-rust/src/v1_engine.rs
++++ b/crates/metroflow-rust/src/v1_engine.rs
+@@ -3188,3 +3188,9 @@ pub fn compare_native_rank_states(left:serde_json::Value,right:serde_json::Value
+         "journey_legs":metrics(&a.legs,&b.legs,["completed_persons","completed_veh","since_completion_person_s","since_completion_veh_s"])?,
+         "last_tick_outlet":metrics(&a.outlet,&b.outlet,["outlet_veh","birth_to_exit_veh_s"])?}))
+ }
++
++#[cfg(feature="akm-research")]
++#[path="v1_akm_engine.rs"]
++mod v1_akm_engine;
++#[cfg(feature="akm-research")]
++pub use v1_akm_engine::{run_akm_native,akm_support_audit};
+diff --git a/crates/metroflow-rust/src/v1_journey.rs b/crates/metroflow-rust/src/v1_journey.rs
+index 632e88f..9efc91c 100644
+--- a/crates/metroflow-rust/src/v1_journey.rs
++++ b/crates/metroflow-rust/src/v1_journey.rs
+@@ -505,6 +505,12 @@ impl NativeServiceCore {
+     pub(crate) fn state(&self) -> &Service {
+         &self.state
+     }
++    #[cfg(feature="akm-research")]
++    pub(crate) fn akm_first_offer_time(&self)->f64{
++        self.buses.iter().flat_map(|x|x.1.first().copied())
++            .chain(self.freight.iter().chain(&self.cars).map(|x|x.1))
++            .fold(f64::INFINITY,f64::min)
++    }
+     pub(crate) fn sources(&self) -> (&[Source], &[Source]) {
+         (&self.freight, &self.cars)
+     }
+@@ -1216,6 +1222,25 @@ impl NativeJourneyCore {
+     pub(crate) fn state(&self) -> &Journey {
+         &self.state
+     }
++    /// Optimistic structural coverage, not actual service completion.
++    #[cfg(feature="akm-research")]
++    pub(crate) fn akm_direct_support(&self)->CoreResult<Vec<f64>>{
++        let mut out:Vec<_>=self.legs.iter().map(|l|if l.5==0{0.}else{1.}).collect();
++        for b in &self.bus{
++            if b.1<=0.||self.legs[b.0].5!=0{return Err(bad("D09 bus support binding"))}
++            out[b.0]+=b.2/b.1;
++        }
++        for f in &self.freight{
++            let mass=self.legs[f.0].1;
++            if mass<=0.||self.legs[f.0].5!=0{return Err(bad("D09 freight support binding"))}
++            out[f.0]+=f.1/mass;
++        }
++        for x in &mut out{
++            if !x.is_finite()||*x<0.||*x>1.+1e-9{return Err(bad("D09 direct support fraction"))}
++            *x=x.min(1.);
++        }
++        Ok(out)
++    }
+     pub(crate) fn legs(&self) -> &[SharedJourneyLeg] {
+         &self.legs
+     }
+@@ -3631,3 +3656,59 @@ mod service_projection_tests{
+         assert!(service_egress_rows(&q,&HashMap::new(),&HashMap::new()).is_empty());
+     }
+ }
++
++/// Same journey/service owners and source/finish rules as native, but an
++/// explicitly different sparse road model. Commit all three or none.
++#[cfg(feature="akm-research")]
++pub(crate) fn advance_akm_tick(
++    road:&V1Road,state:&mut crate::v1_akm::State,
++    service:&mut NativeServiceCore,journey:&mut NativeJourneyCore,
++    tags:&[String],indices:&HashMap<&str,usize>,dt:f64,
++    pool:usize,event_limit:usize,
++    validate:impl FnOnce(&crate::v1_akm::State,&Journey,&Service,&[SharedJourneyLeg])->CoreResult<()>,
++)->CoreResult<crate::v1_akm::StepStats>{
++    if state.t!=journey.state.0||service.pending.is_some()||journey.pending.is_some(){
++        return Err(bad("AKM owner clocks or transaction differ"))
++    }
++    let before=service.checkpoint();
++    journey.retained_input_bytes=journey_storage_bytes(&journey.state);
++    let result=(||{
++        let road_charge=state.work_reserve();
++        let old_events=service.event_storage_bytes();
++        let limit=pool.checked_sub(road_charge.saturating_add(old_events)).filter(|x|*x>0)
++            .ok_or_else(||CoreError::resource("AKM prepare allowance exhausted"))?;
++        journey.set_phase_storage_budget(limit)?;
++        let(mut offers,eligible)=journey.prepare()?;
++        offers.extend(service.prepare(state.t,eligible)?);
++        let physical:Vec<_>=offers.iter().map(|(tag,m,b)|
++            indices.get(tag.as_str()).map(|&i|(i,*m,*b)).ok_or_else(||bad("AKM offer route binding differs"))
++        ).collect::<CoreResult<_>>()?;
++        let owners=journey.retained_input_bytes.max(journey.pending.as_ref().map(journey_storage_bytes).unwrap_or(0)).saturating_mul(3);
++        let available=pool.checked_sub(owners.saturating_add(old_events)).filter(|x|*x>0)
++            .ok_or_else(||CoreError::resource("AKM road allowance exhausted"))?;
++        let(next,events,stats)=state.advance(road,dt,&physical,event_limit,available)?;
++        let sinks=||events.iter().map(|e|tags.get(e.0).map(|tag|(tag.as_str(),e.3,e.5)).ok_or_else(||bad("AKM sink route binding differs")));
++        service.finish_borrowed(next.t,sinks(),true)?;
++        let charge=state.work_reserve().max(next.work_reserve())
++            .saturating_add(old_events).saturating_add(events.retained_storage_bytes())
++            .saturating_add(events.len().saturating_mul(256));
++        journey.set_phase_storage_budget(pool.checked_sub(charge).filter(|x|*x>0)
++            .ok_or_else(||CoreError::resource("AKM finish allowance exhausted"))?)?;
++        journey.begin_deferred_finish()?;
++        journey.finish_borrowed(next.t,sinks(),before.0.1.clone(),service.state.1.clone(),
++            before.0.2.clone(),service.state.2.clone(),before.0.3.clone(),service.state.3.clone())?;
++        journey.check_service_binding(&journey.state,&service.state)?;
++        validate(&next,&journey.state,&service.state,journey.legs())?;
++        *state=next;
++        service.last_events=Arc::new(events);
++        journey.finalize_deferred_finish();
++        Ok(stats)
++    })();
++    if result.is_err(){
++        service.rollback(before);
++        journey.rollback_deferred_finish();
++        journey.pending=None;
++    }
++    journey.clear_call_storage_accounting();
++    result
++}
+diff --git a/crates/metroflow-rust/src/v1_road.rs b/crates/metroflow-rust/src/v1_road.rs
+index baf9e6d..4d3252d 100644
+--- a/crates/metroflow-rust/src/v1_road.rs
++++ b/crates/metroflow-rust/src/v1_road.rs
+@@ -9791,3 +9791,61 @@ impl V1Road{
+         Ok((cells,out))
+     }
+ }
++
++#[cfg(feature="akm-research")]
++impl V1Road{
++    pub(crate) fn akm_geometry(&self)->(&[Vec<f64>],&[Vec<f64>]){(&self.groups,&self.classes)}
++    pub(crate) fn akm_support(&self)->(usize,usize){
++        (self.routes.len(),self.routes.iter().map(|&(p,_)|self.paths[p].len()).sum())
++    }
++    /// Global normalized reference speed covers source common-cell speed
++    /// and all class desired speed caps; q retains each link/class cap.
++    pub(crate) fn akm_reference_speed(&self)->f64{
++        self.groups.iter().map(|g|g[1]).chain(self.classes.iter().map(|c|c[0])).fold(0.,f64::max)
++    }
++    pub(crate) fn akm_factors(&self,t:f64,end:f64)->CoreResult<Vec<(f64,bool)>>{
++        for &(_,a,b,_) in &self.windows{
++            if (t+1e-10<a&&a<end-1e-10)||(t+1e-10<b&&b<end-1e-10){return Err(val("AKM substep crosses closure boundary"))}
++        }
++        for &(cycle,green,offset) in self.signals.iter().flatten(){for phase in [0.,green]{
++            let edge=offset+phase+(((t-offset-phase)/cycle).floor()+1.)*cycle;
++            if t+1e-10<edge&&edge<end-1e-10{return Err(val("AKM substep crosses signal boundary"))}
++        }}
++        Ok((0..self.groups.len()).map(|j|(self.factor(j,t),self.green(j,t))).collect())
++    }
++    /// Irreversible projection of the exact road owner: preserve slot, mass,
++    /// global/class ledgers and birth. Discard distance-to-ready, rank and
++    /// sub-cell correlations; inherit the original bulk speed and latent p.
++    pub(crate) fn akm_project(&self,s:&RoadState)->CoreResult<(crate::v1_akm::State,usize)>{
++        use crate::v1_akm::{State,add};
++        use metroflow_headless::active_kinetic::Moment;
++        let mut out=State::blank(s.t,self.classes.len());
++        out.class=s.ledger.iter().map(|v|[v[0],v[1]]).collect();
++        let uref=self.akm_reference_speed();
++        let mut n=0usize;let mut birth=RoadExpansion::default();
++        for (j,cell) in s.cells.iter().enumerate(){
++            for p in cell.packets.iter().flat_map(|q|q.parts.iter()){
++                let k=self.class(&p);if self.path(p.tag).get(p.offset)!=Some(&j){return Err(val("AKM projection route-position mismatch"))}
++                let u=cell.v[7]/uref;let latent=*cell.latent.get(&k).unwrap_or(&self.classes[k][7]);
++                if !u.is_finite()||!(0. ..=1.).contains(&u)||!(0. ..=1.).contains(&latent){return Err(val("AKM projection velocity/latent outside support"))}
++                let mut x=Moment::point(p.mass,latent,u,0.);x.birth=p.birth;
++                add(&mut out.road,(p.tag,p.offset),x,s.t)?;birth.add_finite(p.birth)?;n+=1;
++            }
++        }
++        for (j,q) in s.pending.iter().enumerate(){
++            for p in q.iter().flat_map(|q|q.parts.iter()){
++                let k=self.class(&p);if p.offset!=0||self.path(p.tag).first()!=Some(&j){return Err(val("AKM pending projection mismatch"))}
++                let c=&self.classes[k];let u=c[11]/uref;
++                if !(0. ..=1.).contains(&u){return Err(val("AKM source speed outside support"))}
++                let mut x=Moment::point(p.mass,c[7],u,0.);x.birth=p.birth;
++                add(&mut out.pending,(p.tag,0),x,s.t)?;birth.add_finite(p.birth)?;n+=1;
++            }
++        }
++        out.initial_birth=birth.finish_finite()?;
++        out.check(self)?;
++        let old=s.active_by_tag();let new=out.active_by_tag();
++        if old.len()!=new.len()||old.iter().any(|(tag,m)|(new.get(tag).copied().unwrap_or(0.)-m).abs()>1e-9*m.max(1.)){return Err(val("AKM projection tag mass differs"))}
++        if (out.active_mass()-(s.totals[0]-s.totals[1])).abs()>1e-9*s.totals[0].max(1.){return Err(val("AKM projection total mass differs"))}
++        Ok((out,n))
++    }
++}

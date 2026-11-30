@@ -1,0 +1,89 @@
+commit 049236458fdb5a7e327b0e494ab5f5cc3ad25b61
+Author:     cosmosapjw-quantum <cosmosapjw@gmail.com>
+AuthorDate: Thu Mar 26 09:29:31 2026 +0900
+Commit:     cosmosapjw-quantum <cosmosapjw@gmail.com>
+CommitDate: Thu Mar 26 09:29:31 2026 +0900
+
+    import repaired bundle
+
+ AGENTS.md                                          |  37 ++++++
+ README.md                                          |  27 +++++
+ docs/ARCHITECTURE_OVERVIEW.md                      |  36 ++++++
+ docs/CITY_GENERATION_DESIGN.md                     |  34 ++++++
+ docs/CODING_STANDARDS.md                           |  26 +++++
+ docs/FILE_FOLDER_STRUCTURE.md                      |  33 ++++++
+ docs/GLOSSARY.md                                   |  14 +++
+ docs/IMPLEMENTATION_ROADMAP.md                     |  52 +++++++++
+ docs/PRD.md                                        |  47 ++++++++
+ docs/PSEUDOCODE_COMPENDIUM.md                      |  45 ++++++++
+ docs/RESEARCH_SYNTHESIS.md                         |  20 ++++
+ docs/ROUTING_AND_LEARNING_DESIGN.md                |  44 +++++++
+ docs/TDD_SDD_MASTER_SPEC.md                        |  42 +++++++
+ docs/TICKET_BACKLOG.md                             | 127 +++++++++++++++++++++
+ docs/TRAFFIC_DYNAMICS_DESIGN.md                    |  35 ++++++
+ docs/VALIDATION_BENCHMARK_PLAN.md                  |  31 +++++
+ docs/VISUALIZATION_AND_UI.md                       |  34 ++++++
+ docs/spec_kit_inputs/00_usage.md                   |  11 ++
+ docs/spec_kit_inputs/constitution_request.md       |  12 ++
+ docs/spec_kit_inputs/implement_request.md          |   7 ++
+ docs/spec_kit_inputs/plan_request.md               |  12 ++
+ docs/spec_kit_inputs/specify_request.md            |  11 ++
+ docs/spec_kit_inputs/tasks_request.md              |  13 +++
+ memory/constitution.md                             |  26 +++++
+ pyproject.toml                                     |  22 ++++
+ .../contracts/CACHE_INVALIDATION_CONTRACT.md       |  14 +++
+ specs/001-metroflow/contracts/ROUTING_CONTRACT.md  |  12 ++
+ .../001-metroflow/contracts/SCHEDULER_CONTRACT.md  |   9 ++
+ specs/001-metroflow/contracts/STATE_CONTRACT.md    |  13 +++
+ specs/001-metroflow/data-model.md                  |  30 +++++
+ specs/001-metroflow/plan.md                        |  25 ++++
+ specs/001-metroflow/quickstart.md                  |  13 +++
+ specs/001-metroflow/research.md                    |  16 +++
+ specs/001-metroflow/spec.md                        |  27 +++++
+ specs/001-metroflow/tasks.md                       |  26 +++++
+ specs/001-metroflow/tasks_detailed.md              |  68 +++++++++++
+ src/metroflow/__init__.py                          |   3 +
+ src/metroflow/core/__init__.py                     |   2 +
+ src/metroflow/core/cache.py                        |  25 ++++
+ src/metroflow/core/contracts.py                    |  41 +++++++
+ src/metroflow/core/journal.py                      |  14 +++
+ src/metroflow/core/state.py                        | 102 +++++++++++++++++
+ src/metroflow/core/units.py                        |   9 ++
+ src/metroflow/demand/__init__.py                   |   2 +
+ src/metroflow/demand/accessibility.py              |  12 ++
+ src/metroflow/demand/citizens.py                   |   9 ++
+ src/metroflow/demand/schedules.py                  |  10 ++
+ src/metroflow/demand/trip_generation.py            |   9 ++
+ src/metroflow/demo.py                              |  14 +++
+ src/metroflow/landuse/__init__.py                  |   1 +
+ src/metroflow/landuse/evolution.py                 |  20 ++++
+ src/metroflow/map/__init__.py                      |   2 +
+ src/metroflow/map/generator.py                     |   8 ++
+ src/metroflow/map/lane_grammar.py                  |  17 +++
+ src/metroflow/map/node_compiler.py                 |   9 ++
+ src/metroflow/metrics/__init__.py                  |   1 +
+ src/metroflow/metrics/benchmarks.py                |   9 ++
+ src/metroflow/metrics/observables.py               |   8 ++
+ src/metroflow/policy/__init__.py                   |   2 +
+ src/metroflow/policy/archetypes.py                 |   9 ++
+ src/metroflow/policy/bandit.py                     |  12 ++
+ src/metroflow/policy/ema.py                        |   4 +
+ src/metroflow/sim/__init__.py                      |   1 +
+ src/metroflow/sim/orchestrator.py                  |   6 +
+ src/metroflow/sim/replay.py                        |  13 +++
+ src/metroflow/sim/scheduler.py                     |  25 ++++
+ src/metroflow/traffic/__init__.py                  |   2 +
+ src/metroflow/traffic/incidents.py                 |   8 ++
+ src/metroflow/traffic/meso.py                      |  42 +++++++
+ src/metroflow/traffic/routing.py                   |  59 ++++++++++
+ src/metroflow/viz/__init__.py                      |   1 +
+ src/metroflow/viz/model.py                         |  10 ++
+ tests/test_accessibility.py                        |   6 +
+ tests/test_imports.py                              |   2 +
+ tests/test_landuse_feedback.py                     |   7 ++
+ tests/test_meso_core.py                            |  13 +++
+ tests/test_replay.py                               |   9 ++
+ tests/test_routing.py                              |  17 +++
+ tests/test_scheduler.py                            |  12 ++
+ tests/test_state_contracts.py                      |  24 ++++
+ 80 files changed, 1662 insertions(+)
