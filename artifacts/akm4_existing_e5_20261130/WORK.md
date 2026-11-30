@@ -37,3 +37,6 @@ C5 actual red/green, C6 native alias, C7 three alternating fresh process pairs a
 
 ## C5: actual implementation
 Intermediate population behavioral RED (old registered population rejection), GREEN after accepting exactly original four sizes; all four coupled_day tests pass. Release E3/E5 binaries built. Shared measured epoch, same existing K07 state/manifest index/fused law, optional exact idle jump, grouped phase timings and Work; raw compact source/terminal owner/cargo/run/vehicle/road bindings, deterministic semantic digest excluding only work fields/times. No physics or old E3 schema change; unsupported sizes still rejected.
+
+## C6: native launcher
+Added one existing E5 executable alias, not a scheduler node. Control tests and native release build pass; unchanged old plan09 closed, ready empty. Python launcher unchanged.
