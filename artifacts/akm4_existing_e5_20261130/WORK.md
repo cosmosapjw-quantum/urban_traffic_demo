@@ -13,3 +13,6 @@ Compare across N as distinct fixed-geometry physical experiments, not grid conve
 
 ## R7: finite exact independent checks
 Integer enumeration of bounded two-step stock conservation for all four populations, ring overwrite equivalence for finite old arrays and clock jumps, uniform-reference empirical CDF knot formula including repeated endpoints, and finite cut words. Actual counts in R07_exact.json; exact finite checks complement R5, not a general solver proof.
+
+## R8: candidate and stop
+Use already exercised E3 fixed bypass+feedback reference only, no new route/kinetic/service candidate. Four registered sizes, same physical law, same topology, same fixed freight. Compare existing exact idle-skip against same indexed fused full-step runner, not a different physical model. If incomplete return, preserve censor and stop later days. E5 reference scope may close only if all four actual scales and accounting fulfilled; final integrated law remains separate existing obligation.
