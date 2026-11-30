@@ -1769,6 +1769,49 @@ impl RoadState {
             .unique_backing_count.saturating_mul(96);
         result
     }
+    /// Read-only original decoded logical-row census. No consumer or wire mutation.
+    #[cfg(feature="native-cli")]
+    pub(crate) fn akm4_packet_row_census(&self) -> CoreResult<serde_json::Value> {
+        let mut histogram = BTreeMap::<usize, usize>::new();
+        let mut keys = HashSet::<(usize, usize, u64, u64)>::new();
+        let (mut packets, mut rows, mut distinct, mut repeat_packets) = (0usize,0usize,0usize,0usize);
+        let (mut adj_key, mut adj_full, mut max_rows) = (0usize,0usize,0usize);
+        let (mut cell_packets,mut cell_rows,mut pending_packets,mut pending_rows)=(0usize,0usize,0usize,0usize);
+        for (pending, queue) in self.cells.iter().map(|c| (false,&c.packets)).chain(self.pending.iter().map(|q|(true,q))) {
+            for p in queue {
+                let n=p.parts.len();
+                if n>1_000_000 {return Err(budget("AKM4 row census per-packet bound"));}
+                packets+=1; rows+=n; max_rows=max_rows.max(n);
+                *histogram.entry(n).or_default()+=1;
+                if pending {pending_packets+=1;pending_rows+=n;}else{cell_packets+=1;cell_rows+=n;}
+                keys.clear();
+                keys.try_reserve(n).map_err(|_|budget("AKM4 row census key allocation"))?;
+                let mut prev:Option<((usize,usize,u64,u64),u64,u64)>=None;
+                for r in p.parts.iter() {
+                    let key=(r.tag,r.offset,r.a.0,r.b.0);
+                    let full=(key,r.mass.to_bits(),r.birth.to_bits());
+                    keys.insert(key);
+                    if let Some(prior)=prev {
+                        if prior.0==key {adj_key+=1;}
+                        if prior==full {adj_full+=1;}
+                    }
+                    prev=Some(full);
+                }
+                let d=keys.len();distinct+=d;repeat_packets+=usize::from(d<n);
+            }
+        }
+        if histogram.values().sum::<usize>()!=packets || histogram.iter().map(|(n,k)|n*k).sum::<usize>()!=rows {
+            return Err(arithmetic("AKM4 row census partition"));
+        }
+        Ok(serde_json::json!({"scope":"read-only decoded ordered packet rows; key equality does not prove consumer-equivalent merge",
+            "packets":packets,"rows":rows,"cell_packets":cell_packets,"cell_rows":cell_rows,
+            "pending_packets":pending_packets,"pending_rows":pending_rows,"max_packet_rows":max_rows,
+            "packet_row_histogram":histogram,"sum_distinct_bit_keys_per_packet":distinct,
+            "duplicate_bit_key_rows":rows-distinct,"packets_with_duplicate_bit_keys":repeat_packets,
+            "adjacent_equal_bit_keys":adj_key,"adjacent_equal_full_rows":adj_full,
+            "key_fields":["tag","offset","a_bits","b_bits"],"full_row_fields":["key","mass_bits","birth_bits"],
+            "scratch_peak_key_capacity":keys.capacity(),"consumer_equivalent_reduction_proved":false}))
+    }
     /// Owned vector capacity only: BTreeMap nodes, allocator overhead and the
     /// immutable model registry are deliberately excluded from this diagnostic.
     pub(crate) fn debug_stats(&self) -> RoadDebugStats {

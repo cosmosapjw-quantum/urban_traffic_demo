@@ -1,0 +1,58 @@
+   Compiling metroflow-headless v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-headless)
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> crates/metroflow-headless/src/akm4_adaptive_split.rs:601:51
+    |
+600 |     fn split_and_censor() {
+    |     --------------------- this function should return `Result` or `Option` to accept `?`
+601 |         let (b, _, _) = pair("reopen", 64, 8, 120)?;
+    |                                                   ^ cannot use the `?` operator in a function that returns `()`
+    |
+help: consider adding return type
+    |
+600 ~     fn split_and_censor() -> Result<(), Box<dyn std::error::Error>> {
+601 |         let (b, _, _) = pair("reopen", 64, 8, 120)?;
+...
+604 |         assert!(b.events.iter().all(|x| x.is_none()));
+605 ~         Ok(())
+606 ~     }
+    |
+
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> crates/metroflow-headless/src/akm4_adaptive_split.rs:603:51
+    |
+600 |     fn split_and_censor() {
+    |     --------------------- this function should return `Result` or `Option` to accept `?`
+...
+603 |         let (b, _, _) = pair("closed", 64, 8, 120)?;
+    |                                                   ^ cannot use the `?` operator in a function that returns `()`
+    |
+help: consider adding return type
+    |
+600 ~     fn split_and_censor() -> Result<(), Box<dyn std::error::Error>> {
+601 |         let (b, _, _) = pair("reopen", 64, 8, 120)?;
+...
+604 |         assert!(b.events.iter().all(|x| x.is_none()));
+605 ~         Ok(())
+606 ~     }
+    |
+
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> crates/metroflow-headless/src/akm4_adaptive_split.rs:608:49
+    |
+607 |     fn free_block_stays_exact() {
+    |     --------------------------- this function should return `Result` or `Option` to accept `?`
+608 |         let (b, _, _) = pair("free", 64, 8, 120)?;
+    |                                                 ^ cannot use the `?` operator in a function that returns `()`
+    |
+help: consider adding return type
+    |
+607 ~     fn free_block_stays_exact() -> Result<(), Box<dyn std::error::Error>> {
+608 |         let (b, _, _) = pair("free", 64, 8, 120)?;
+609 |         assert_eq!(b.blocks.len(), 1);
+610 |         assert_eq!(b.splits, 0);
+611 ~         Ok(())
+612 ~     }
+    |
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `metroflow-headless` (lib test) due to 3 previous errors
