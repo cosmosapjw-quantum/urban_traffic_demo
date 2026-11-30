@@ -1,0 +1,20 @@
+warning: unused imports: `Deserialize` and `Serialize`
+ --> crates/metroflow-headless/src/two_speed.rs:3:13
+  |
+3 | use serde::{Deserialize, Serialize};
+  |             ^^^^^^^^^^^  ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 132 filtered out; finished in 0.00s
