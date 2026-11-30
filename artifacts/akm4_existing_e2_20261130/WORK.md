@@ -27,3 +27,6 @@ Use existing ready/shared children, preserve old public APIs, add E2 scoped nati
 
 ## C1: actual parent baseline
 Backed Cycle07 causal dispatch matrix exact archived bytes; protected plans and source/context hashes pass.
+
+## C2: data interfaces
+Read immutable source factors and exact calendar-to-static internal law key; ground atom pushforward and continuous-window CDF, integer source q separate. Reuse existing weighted original_preflight mixed background and ready Control. Original 24-run reserved passive board/egress consumer bound to actual fixed RunState; no single-leg Person change. Added paired owner q reduced by original allocation, existing causal manifest consumes residual.
