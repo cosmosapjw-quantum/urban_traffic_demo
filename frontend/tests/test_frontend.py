@@ -185,3 +185,17 @@ class FrontendTests(unittest.TestCase):
         self.assertEqual(len(view["original_slots"]), 9)
         self.assertTrue(all(r["credit"] == 0 for r in view["original_slots"]))
         self.assertFalse(view["release_accepted"])
+
+    def test_k15_terminal_scope_and_undefined_conditional(self):
+        root = Path(__file__).resolve().parents[2]
+        receipt = read_receipt(root / "artifacts/akm3_k15_terminal_synthesis_20261130/C07_synthesis.json")
+        view = presentation(receipt)
+        self.assertTrue(view["epoch_terminal"])
+        self.assertTrue(view["no_new_epoch"])
+        self.assertIsNone(view["next_node"])
+        self.assertEqual(view["research_full_days_passed"], 3)
+        self.assertEqual(view["original_full_days_passed"], 0)
+        self.assertEqual(view["pooled"]["total"]["completed_q"], 3249167699040000)
+        self.assertIsNone(view["pooled"]["mode_totals"]["noncar"]["conditional_completion_fraction"])
+        self.assertFalse(view["release_accepted"])
+        self.assertFalse(view["migration"]["legacy_full_port"])
