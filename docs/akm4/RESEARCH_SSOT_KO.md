@@ -9,3 +9,6 @@ Cycle 02 closed at e69899055e052c9cc31b5afd26b6f18f235bee69; its ledger and cycl
 
 ## Explicit continuation (cycle 04, 2026-11-30)
 Cycle 03 closed at 1848cafc7a3f44439e74d70bfd55145ec4c11bc1. Previous ledgers remain immutable. User explicitly requests another R1–R10 followed by C1–C10. ACTIVE_CYCLE=04 points to docs/akm4/cycles/04/PLAN.json, native selector update at C6. Scope: certified affine free-branch marked rank compression and event-time observation; independent original-source support-cause census and original logical-row consumer counterexample. Original AKM4 proposal and all V03 targets unchanged. No automatic restart.
+
+## Explicit continuation (cycle 05, 2026-11-30)
+Cycle 04 closed at e09c2ad3c6230ae54a1728fff237d9b3be10e442. Earlier ledgers remain immutable. User explicitly authorizes R1–R10 then C1–C10. ACTIVE_CYCLE=05 selects docs/akm4/cycles/05/PLAN.json (native selector at C6). One new portable service rule, window-aligned paired direct bus, against the same direct fixed-time ablation on all three registered original sources, existing K04/K07 law; no general transit optimization or kinetic credit. P switching lemma and X prior frontier consumer evidence scoped separately. No automatic restart or production promotion.
