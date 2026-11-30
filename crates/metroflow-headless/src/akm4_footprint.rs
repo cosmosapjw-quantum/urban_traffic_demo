@@ -260,6 +260,17 @@ impl State {
             "clock",
         )?;
         need(self.owners.len() == 4 * self.case.lanes(), "source shape")?;
+        // Validate immutable lengths and routes before derived rank arithmetic.
+        for (i, o) in self.owners.iter().enumerate() {
+            need(
+                o.id == i
+                    && o.lane == i / 4
+                    && o.out == self.case.route(i / 4, i % 4)
+                    && o.length == LEN[i % 4]
+                    && o.u == U[i % 4],
+                "immutable mark",
+            )?;
+        }
         let mut min = 0.0f64;
         let mut tokens = 0;
         let mut seen = vec![false; self.owners.len()];
@@ -327,14 +338,6 @@ impl State {
             }
         }
         for (i, o) in self.owners.iter().enumerate() {
-            need(
-                o.id == i
-                    && o.lane == i / 4
-                    && o.out == self.case.route(i / 4, i % 4)
-                    && o.length == LEN[i % 4]
-                    && o.u == U[i % 4],
-                "immutable mark",
-            )?;
             need(
                 o.x.is_finite() && o.v.is_finite() && o.v >= -1e-12 && o.v <= o.u + 1e-12,
                 "motion domain",
@@ -1089,5 +1092,12 @@ mod tests {
     fn input_rejects() {
         assert!(Sim::new(Case::Merge, Policy::Partial, 0).is_err());
         assert!(Policy::parse("bad").is_err());
+    }
+    #[test]
+    fn malformed_resealed_length_rejected_before_rank_arithmetic() {
+        let mut s = Sim::new(Case::Mixed, Policy::Partial, 16).unwrap();
+        s.advance(32, false).unwrap();
+        s.state.owners[0].length = f64::MAX;
+        assert!(decode(&encode(&s).unwrap()).is_err());
     }
 }
