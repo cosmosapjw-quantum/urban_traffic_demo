@@ -4,7 +4,7 @@
   "version": "4.0.0",
   "date": "2026-11-30",
   "timezone": "Asia/Seoul",
-  "status": "ACTIVE_USER_AUTHORIZED",
+  "status": "SCOPED_CYCLE_CLOSED_WITH_OPEN_OBLIGATIONS",
   "authority_scope": "AKM4 research execution only",
   "baseline": "1a562195882c1c1d988cd655896d983ce0552df2",
   "previous_epoch_terminal": "d72921f6380597f0d11995f0e5a0a934553e49ab",
@@ -17,9 +17,7 @@
   "automatic_restart": false,
   "release_accepted": false,
   "planned_first_stage": "R1",
-  "ready": [
-    "C10"
-  ],
+  "ready": [],
   "objective": "Restore the original coupled city–traffic–accessibility–lagged development–future demand purpose, connect the continuous kinetic foundation, resolve bounded mode/service support and original representation blockers.",
   "architecture": {
     "scientific_runtime": "Rust",
@@ -527,10 +525,12 @@
       "depends_on": [
         "C9"
       ],
-      "status": "PLANNED",
-      "execution": "NOT_RUN",
+      "status": "VERIFIED_SCOPED",
+      "execution": "COMPLETED_SCOPED",
       "deliverable": "세 축별 판정·native package·push·복구 가능한 백업",
-      "evidence_refs": []
+      "evidence_refs": [
+        "docs/akm4/stages/C10.md"
+      ]
     }
   ],
   "publication": {
@@ -557,5 +557,50 @@
     "new_theorems_verified": 0,
     "production_files_changed": 0,
     "final_consistency_review": "Completed; corrected censored arrival definition, flux normalization, and event-branch error qualification"
+  },
+  "disposition": {
+    "scope": "AKM4 first bounded theory/coding cycle; 4 ordered rods; no production solver change",
+    "research_stages": {
+      "theory": 10,
+      "coding": 10,
+      "classification": "COMPLETED_SCOPED"
+    },
+    "decision_axes": {
+      "KINETIC_FOUNDATION": "REFERENCE_ONLY_NO_CANDIDATE_SELECTED",
+      "COUPLED_CITY": "NOT_RUN_OPEN_OBLIGATIONS",
+      "ORIGINAL_V03": "BLOCKED_UNCHANGED"
+    },
+    "evidence": {
+      "E0": "REUSED",
+      "E1": "PARTIAL_CDF_GATE_FAILED",
+      "E2_E8": "NOT_RUN",
+      "E9": "NOT_AUTHORIZED"
+    },
+    "numerical": {
+      "cdf_sup": 0.25,
+      "cdf_target": 0.001,
+      "cdf_pass": false,
+      "matched_p95_error_max_s": 0.25,
+      "matched_p95_target_s": 1.0,
+      "matched_p95_pass": true
+    },
+    "original_v03": {
+      "full_days_accepted": 0,
+      "full_days_required": 9,
+      "refinements_accepted": 0,
+      "refinements_required": 3,
+      "last_frontier_s": 25750,
+      "next_failed_s": 25760
+    },
+    "release_accepted": false,
+    "automatic_restart": false,
+    "blockers": [
+      "atomic CDF topology mismatch at fixed four owners",
+      "no actual merge/diverge/reopening or mesoscopic closure",
+      "service/support and causal city coupling not executed",
+      "original structural representation repair not executed"
+    ],
+    "next_research": "Construct an order-aware noncompetitive merge/diverge/reopening primitive with explicit downstream reservation and renewal; derive empirical-CDF weak metric bound separately without changing original CDF gate; only then revisit candidate selection. S and X independent.",
+    "backup": "Perform post-push incremental bundle restore and dependency-aware dedup; report actual result separately."
   }
 }
