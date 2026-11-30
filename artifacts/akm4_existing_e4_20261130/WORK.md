@@ -40,3 +40,6 @@ Focused canonical quantile RED then GREEN, two focused native tests pass, releas
 
 ## C6: native launcher
 Existing native registry alias akm4-e4; control tests and release build pass, original scheduler still 09 closed and empty ready. No new research node or frontend scientific computation.
+
+## C7: actual fixed E4 experiment
+All six preregistered 1k whole-day arms exit0 and complete all1200 requested legs. Fixed actual input, state, owner rows and metrics exactly match previous E3 bypass-present day0. Wide/narrow/stale each376 choices,187 actual route changes, identical physical state despite suffix delivered reports269/0/581. Wide noPS376 choices,186 changes and different physical state. Wide future same registered context except removal of second closure. All arms actual committed carrier passages and quiescent boundary, no canceled/unsupported teleport. Raw receipts byte-preserved gzip, original input, output, report observations, chosen suffix, actual events and owner clocks. Independent reconstruction follows. Policy gain not assumed: dynamic arms increase total elapsed relative to fixed.
