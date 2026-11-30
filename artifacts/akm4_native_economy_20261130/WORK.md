@@ -22,3 +22,6 @@ Original E1 archived full matrix (48 actual midpoint/RK4 +18 Euler, all comparis
 
 ## R10: implementation handoff
 C1 baseline replay and runtime inventory; C2 typed/stack interface, C3 numerical/data layout, C4 same-output benchmark plan; C5 code and focused red-green; C6 actual native entry/validation; C7 actual migrated audit and all E1 parity arms; C8 measured paired economy and independent parity; C9 regression and C10 verdict, verified local backup and narrow dedup. No research DAG mutation.
+
+## C1: actual baseline replay
+Fresh backed E1 full matrix and historical E7 Python independent full audit both byte-identical to frozen receipts; exact times/RSS logged, source/plan pins pass. Current Python package frontend-only; preserved historical oracle. No code mutation in C1.
