@@ -31,3 +31,6 @@ New read-only child of v1_road, actual ordered PartIter and served_parts, effect
 
 ## C3: algorithm
 Per adjacent pair partition: readiness mismatch, row cardinality/key mismatch, mass ratio mismatch, birth ratio mismatch, exact proportional. For compatible pair the ideal removable rows equal the second head row count; adding across runs counts each removed head once. Exact bit cross-product normalized u128 and exponent, zero special. Actual first-head witness uses production served_parts for separate and hypothetical merged local two-packet state; preserve witness both if equal and unequal, actual bit patterns, no original path mutation.
+
+## C4: execution boundary
+One new opt-in diagnostic after original state-budget failure, same original error returned, no changed quota or transition. Per-queue counters and at most two small local witness pairs, explicit AS8GiB and existing6GiB internal accounting. R9 frozen. C5 implementation, C6 tests/build, C7 frontier, C8 audit, C9 regression, C10 disposition/backup.
