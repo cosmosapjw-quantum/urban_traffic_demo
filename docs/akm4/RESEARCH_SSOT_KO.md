@@ -21,3 +21,6 @@ Cycle06 closed at 234b7abaa5abb32fce9849eca1f02ecf878c5615. User authorizes R1�
 
 ## Explicit continuation (cycle 08, 2026-11-30)
 Cycle07 closed at 5bef294cd1ac9bc1442661556720f2f1d578ee22. User authorizes full R then C. ACTIVE_CYCLE=08 selects docs/akm4/cycles/08/PLAN.json. P exact integer-lattice interacting adaptive block splitting; X read-only actual original V03 checkpoint census; S prior reference only. One bounded P candidate, no product promotion, no original cap change. Explicit deletion authorization limited to verified redundant prior Git packs after independent restore, subject to device approval. No auto next.
+
+## Explicit continuation (cycle 09, 2026-11-30)
+Cycle08 closed at c4fe21dcb2d50679fab1be1c2e2aad076e50eb26. User authorizes R1–R10 then C1–C10. ACTIVE_CYCLE=09 selects docs/akm4/cycles/09/PLAN.json. P exact adjacent remerge and joint quantization/time refinement of previous FTL lattice, X actual original rejected road candidate and adjacent key census, S prior reference. Prior ledgers and original product thresholds immutable; one scoped P candidate; no automatic restart, production promotion or cap relaxation. Backup/duplicate pack cleanup after independent restore.
