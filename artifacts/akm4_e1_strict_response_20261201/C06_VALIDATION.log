@@ -1,0 +1,28 @@
+docs/akm4/ACTIVE_CYCLE: OK
+docs/akm4/PLAN.json: OK
+docs/akm4/cycles/02/PLAN.json: OK
+docs/akm4/cycles/03/PLAN.json: OK
+docs/akm4/cycles/04/PLAN.json: OK
+docs/akm4/cycles/05/PLAN.json: OK
+docs/akm4/cycles/06/PLAN.json: OK
+docs/akm4/cycles/07/PLAN.json: OK
+docs/akm4/cycles/08/PLAN.json: OK
+docs/akm4/cycles/09/PLAN.json: OK
+docs/akm4/PLAN.proposed.json: OK
+docs/akm4/RESEARCH_PLAN_KO.md: OK
+docs/v1/PLAN.json: OK
+scenarios/v1/release_matrix.json: OK
+docs/akm3/PLAN.json: OK
+docs/akm3/RESEARCH_SSOT_KO.md: OK
+artifacts/akm4_existing_e1_20261130/C07_matrix.json.gz: OK
+artifacts/akm4_e1_conditional_20261201/C07_MATRIX.json.gz: OK
+artifacts/akm3_k04_aligned_rank_supply_20261129/R07_exact.py: OK
+artifacts/akm3_k04_aligned_rank_supply_20261129/R07_exact.json: OK
+artifacts/akm3_k04_aligned_rank_supply_20261129/C07_matrix.json: OK
+K04_SCALAR_AUTO_BYTE_IDENTITY workers=1
+K04_SCALAR_AUTO_BYTE_IDENTITY workers=2
+K04_SCALAR_AUTO_BYTE_IDENTITY workers=4
+K04_FRESH_AND_FROZEN_PYTHON_SEMANTIC_IDENTITY
+K04_NATIVE_CONTROL_AND_PYTHON_FRONTEND_BYTE_IDENTITY
+UNREGISTERED_WORKER_REJECTED
+C06_VALIDATION_PASS
