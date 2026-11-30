@@ -1,0 +1,6 @@
+mode	median_wall_s	median_RSS_KiB
+python_oracle	11.74	1263060
+rust1_scalar	2.11	233804
+rust1_auto	1.84	233704
+rust2_auto	1.34	297956
+rust3_auto	1.16	300432
