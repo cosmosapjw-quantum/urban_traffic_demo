@@ -4,7 +4,7 @@
   "version": "4.0.0",
   "date": "2026-11-30",
   "timezone": "Asia/Seoul",
-  "status": "ACTIVE_USER_AUTHORIZED",
+  "status": "SCOPED_CYCLE_CLOSED_WITH_OPEN_OBLIGATIONS",
   "authority_scope": "AKM4 cycle06 shared-stop paired service",
   "baseline": "1a562195882c1c1d988cd655896d983ce0552df2",
   "previous_epoch_terminal": "d72921f6380597f0d11995f0e5a0a934553e49ab",
@@ -17,9 +17,7 @@
   "automatic_restart": false,
   "release_accepted": false,
   "planned_first_stage": "R1",
-  "ready": [
-    "C10"
-  ],
+  "ready": [],
   "objective": "Restore the original coupled city–traffic–accessibility–lagged development–future demand purpose, connect the continuous kinetic foundation, resolve bounded mode/service support and original representation blockers.",
   "architecture": {
     "scientific_runtime": "Rust",
@@ -45,15 +43,16 @@
         "T4",
         "T5"
       ],
-      "status": "PLANNED",
-      "candidate_selected": null,
+      "status": "REFERENCE_ONLY",
+      "candidate_selected": false,
       "selected_model_id": null,
       "remaining_obligations": [
         "actual velocity and gap/order renewal",
         "downstream-driven readiness",
         "physical vs numerical boundaries",
         "same-generator passage",
-        "coupled finite-horizon error"
+        "coupled finite-horizon error",
+        "cycle06 no new P dynamics; interacting splitting unresolved"
       ],
       "implementation_prerequisites": [
         "R10",
@@ -73,8 +72,8 @@
         "T6",
         "T7"
       ],
-      "status": "PLANNED",
-      "candidate_selected": null,
+      "status": "REFERENCE_ONLY",
+      "candidate_selected": false,
       "selected_model_id": null,
       "remaining_obligations": [
         "all-source unsupported cause census",
@@ -82,7 +81,8 @@
         "bus/freight actual carrier and return",
         "finite-information route with path overlap",
         "lagged access and future traffic",
-        "routed-policy checkpoint"
+        "routed-policy checkpoint",
+        "cycle06 shared-stop actual coverage increase and matched travel-time penalty; Valley mixed only, no all-mode urban feedback"
       ],
       "implementation_prerequisites": [
         "R10",
@@ -91,7 +91,9 @@
       "independent_of": [
         "X"
       ],
-      "explicit_reference": "Existing K04/K07 first-order law may support independent integration; no KINETIC_FOUNDATION credit"
+      "explicit_reference": "Existing K04/K07 first-order law may support independent integration; no KINETIC_FOUNDATION credit",
+      "experimental_rule": "akm4-shared-stop-paired-v0",
+      "fixed_reference": "akm4-window-paired-direct-v0"
     },
     {
       "id": "X",
@@ -110,7 +112,8 @@
         "actual exact structural row reduction",
         "IEEE/order/owner semantics in consumers",
         "existing-cap frontier and sustained active window",
-        "original release campaign if eligible"
+        "original release campaign if eligible",
+        "cycle06 original frontier unchanged; actual row census outstanding"
       ],
       "implementation_prerequisites": [
         "R10",
@@ -526,10 +529,12 @@
       "depends_on": [
         "C9"
       ],
-      "status": "PLANNED",
-      "execution": "NOT_RUN",
+      "status": "VERIFIED_SCOPED",
+      "execution": "COMPLETED_SCOPED",
       "deliverable": "세 축별 판정·native package·push·복구 가능한 백업",
-      "evidence_refs": []
+      "evidence_refs": [
+        "docs/akm4/cycles/06/stages/C10.md"
+      ]
     }
   ],
   "publication": {
@@ -559,5 +564,127 @@
   },
   "cycle_id": "06",
   "parent_cycle_head": "005f162f0dee81de7f10b74212b56d5234e1fcf9",
-  "parent_plan_sha256": "01e3ddc0232576d5541eb0a2b4f23bb2d709db5a1aacd788e39fae05edf553bd"
+  "parent_plan_sha256": "01e3ddc0232576d5541eb0a2b4f23bb2d709db5a1aacd788e39fae05edf553bd",
+  "disposition": {
+    "scope": "AKM4 cycle06 one shared-stop service rule against frozen cycle05 direct reference; actual three-source bus-only comparison and full supported K11 Valley car/freight background comparison; not production",
+    "parent_cycle_head": "005f162f0dee81de7f10b74212b56d5234e1fcf9",
+    "research_stages": {
+      "theory": 10,
+      "coding": 10,
+      "classification": "COMPLETED_SCOPED"
+    },
+    "decision_axes": {
+      "KINETIC_FOUNDATION": "PRIOR_REFERENCE_ONLY_INTERACTING_SPLIT_UNIMPLEMENTED",
+      "COUPLED_CITY": "SHARED_STOP_RULE_EXECUTED_THREE_BUS_ONLY_AND_ONE_MIXED_SOURCE_REFERENCE_NO_PROMOTION",
+      "ORIGINAL_V03": "BLOCKED_UNCHANGED_NO_NEW_FRONTIER"
+    },
+    "evidence": {
+      "E0": "REUSED",
+      "E1": "PRIOR_PARTIAL_NUMERICAL_GATE_FAILED_UNCHANGED",
+      "E2": "PARTIAL_ACTUAL_THREE_SOURCE_SHARED_SERVICE_AND_MATCHED_VALLEY_CAR_FREIGHT",
+      "E3_E8": "NOT_RUN",
+      "E9": "NOT_AUTHORIZED"
+    },
+    "service": {
+      "rule": "akm4-shared-stop-paired-v0",
+      "reference": "akm4-window-paired-direct-v0 frozen",
+      "source_cohorts": 1410116,
+      "source_bus_q": 1360000000000000,
+      "q_per_person_leg": 16000000000,
+      "source_person_leg_equiv": 85000,
+      "actual_bus_only_day_arms": 6,
+      "actual_mixed_day_arms": 2,
+      "direct_completed_q": 5565015660000,
+      "shared_completed_q": 8283963620000,
+      "direct_completed_person_leg_equiv": 347.81347875,
+      "shared_completed_person_leg_equiv": 517.74772625,
+      "delta_person_leg_equiv": 169.9342475,
+      "selected_completion_fraction": 1.0,
+      "direct_added_vehicles": [
+        12,
+        12,
+        12
+      ],
+      "shared_added_vehicles": [
+        9,
+        7,
+        8
+      ],
+      "shared_split_lines": [
+        3,
+        5,
+        4
+      ],
+      "added_segment_runs_each_arm": 24,
+      "seats_each_run": 40,
+      "bus_only_completed_carrier_runs": 288,
+      "added_not_done": 0,
+      "added_allowance_exceeded": 0,
+      "common_owner_elapsed_worsens_all_three": true,
+      "noncar_support_added": false,
+      "full_network_line_optimum_established": false
+    },
+    "mixed_valley": {
+      "source_population": 100000,
+      "background_runs": 304624,
+      "car_cohorts": 152184,
+      "links": 1586,
+      "background_sha256": "9c5c191d5cf2d16604fa27fe66a0cc9b623a7f1865c38770c2e79e7fbac8f7cc",
+      "all_runs_completed_per_arm": 304648,
+      "direct_bus_completed_q": 3174051840000,
+      "shared_bus_completed_q": 4860590160000,
+      "car_completed_q_both": 1141918806528000,
+      "cargo_delivered_g_both": 998825,
+      "wall_s_direct_shared": [
+        36.82,
+        34.14
+      ],
+      "rss_kib_direct_shared": [
+        500144,
+        500648
+      ],
+      "address_space_cap_bytes": 6442450944,
+      "same_car_cargo_terminal_mass_not_same_trajectory": true
+    },
+    "verification": {
+      "schedule_exact_cases": 92160,
+      "interval_capacity_exact_cases": 2880,
+      "independent_source_cohorts": 1410116,
+      "independent_owner_arm_records": 329,
+      "independent_completed_legs": 658,
+      "independent_ride_segments": 764,
+      "independent_manifest_events": 2762,
+      "independent_paths": 288,
+      "independent_full_road_integration": false,
+      "checkpoint_waiting_cut_s": 43200,
+      "active_checkpoint_tick": 1388800,
+      "active_carriers_at_cut": 5,
+      "active_added_carriers_at_cut": 2,
+      "physical_replay_parity": true,
+      "wrong_arm_rejected": true,
+      "frontend_matrix_byte_parity": true,
+      "final_focused_regression_tests": 204
+    },
+    "original_v03": {
+      "full_days_accepted": 0,
+      "full_days_required": 9,
+      "refinements_accepted": 0,
+      "refinements_required": 3,
+      "last_frontier_s": 25750,
+      "next_failed_s": 25760,
+      "actual_frontier_advance": false
+    },
+    "release_accepted": false,
+    "automatic_restart": false,
+    "blockers": [
+      "pooled bus source coverage only about 0.609%; common owner elapsed increases",
+      "segment allowance 1800s is conservative schedule policy, no proven general traffic travel bound",
+      "only 12 prior seed paths, no global optimum, other two original cases not mixed",
+      "no walking/noncar legal closure, no accessibility or lagged urban feedback",
+      "P interacting compressed state and strict E1 gates not repaired",
+      "X original V03 actual frontier not advanced"
+    ],
+    "next_research": "Do not merely extend the shared-stop candidate pool. First address observed dwell/wait penalty with source-bound schedule allowance certificates and finite-information actual-arrival departure control, while preserving same vehicle/segment capacity budget and immutable owner readiness; compare same selected owners and source-wide completion. Bring mixed River/Coastal and routed access/LUTI into independent S integration when justified. P actual certified interacting splitting and X real checkpoint row census remain separate blockers. Preserve original frozen thresholds, no automatic promotion or new cycle.",
+    "backup": "Consolidated incremental bundle, independently verified restore and narrow redundant prior pack cleanup after publication; external receipt."
+  }
 }
