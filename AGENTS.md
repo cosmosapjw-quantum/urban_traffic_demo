@@ -1,5 +1,11 @@
 # MetroFlow 실행 지침
 
+## Post-AKM3 engineering authority (2026-11-30)
+- AKM3 K15 closed: no READY node; do not start a new epoch. User requires Rust-only production physics, scheduling, preparation and measurement. Python installed package is frontend/serialization/launch only. Root and frontend wheel exclude historical src/metroflow physics.
+- Native primary CLI: metroflow native two-speed run|batch|suite|bench|batch-bench; existing K00–K15 and V03 native identities remain immutable. Do not reuse two-speed legacy closure as AKM3 or V03. Native backends have no Python fallback.
+- Legacy src/metroflow import requires explicit METROFLOW_ENABLE_PYTHON_ORACLE=1 for archival parity verification ONLY. No future scientific runtime or campaign may activate this flag, NumPy/JAX backend, or PyO3-driven Python orchestration. Existing scientific scripts and evidence remain historical; port required consumers to Rust before use.
+- Use actual same-input state comparisons; select parallel/SIMD by measured workload, no model/demand/accuracy or caps relaxation. See docs/research/RUST_BACKEND_RECOVERY_20261130_KO.md.
+
 ## 현재 권위: AKM 3.0.0 (2026-11-29 사용자 승인)
 - **docs/akm3/RESEARCH_SSOT_KO.md + docs/akm3/PLAN.json**이 유일한 현재 과학 연구 규약과 DAG다. Rust `metroflow plan validate/next --root .`를 사용한다. 아래 AKM1/2 지시들은 역사적 기록이며 현재 순서가 아니다.
 - 목표: 연결100000명 도시 86400초 실제 run, 7200s/8GiB 기존 제한과 원본 V1 PLAN을 그대로 유지. 원본 제품 V03 BLOCKED, 별도 release 승인.

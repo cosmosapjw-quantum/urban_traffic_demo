@@ -1,0 +1,9 @@
+Processing /tmp/metroflow-frontend-wheel-VeiVA6/root
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: metroflow
+  Building wheel for metroflow (pyproject.toml): started
+  Building wheel for metroflow (pyproject.toml): finished with status 'done'
+  Created wheel for metroflow: filename=metroflow-0.0.2-py3-none-any.whl size=15456 sha256=07b2ba91b1f408e0209d01e170df0b7875b6e03f4fb85612759c0761fe2a4fc3
+  Stored in directory: /tmp/pip-ephem-wheel-cache-rbgsorwo/wheels/2b/ae/22/8854b732ebdb13058f3b7b6fe8e23b92b56362781cf752d5ae
+Successfully built metroflow

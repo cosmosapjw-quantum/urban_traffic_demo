@@ -1,15 +1,14 @@
 [project]
 name = "metroflow"
 version = "0.0.2"
-description = "Historical MetroFlow compatibility and explicit Python research oracles"
+description = "MetroFlow read-only frontend and native Rust launcher"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = [
-  "numpy",
-]
+dependencies = []
 
 [project.scripts]
-metroflow-v1 = "metroflow.v1.__main__:main"
+metroflow-v1 = "metroflow_frontend.dispatch:main"
+metroflow-ui = "metroflow_frontend.__main__:main"
 
 [project.optional-dependencies]
 jax = [
@@ -21,6 +20,7 @@ torch = [
 ]
 dev = [
   "maturin",
+  "numpy", # explicit legacy-oracle test dependency only
   "pytest",
   # Pinned exactly. Unpinned, CI installed ruff 0.16.2 while this machine had
   # 0.15.7, and the same config over the same code gave 0 findings here against
@@ -49,8 +49,11 @@ oracle = [
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools]
+package-dir = {"" = "frontend/src"}
+
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["frontend/src"]
 
 [tool.ruff]
 line-length = 100

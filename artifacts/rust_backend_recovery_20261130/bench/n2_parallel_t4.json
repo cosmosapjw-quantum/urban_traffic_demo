@@ -1,0 +1,77 @@
+{
+  "allocations": {
+    "calls_in_tick_window": 9,
+    "late_calls": 0,
+    "late_requested_bytes": 0,
+    "late_ticks": 200,
+    "requested_bytes_in_tick_window": 960,
+    "scope": "allocator counter, separate same-state run, after state/workspace construction, includes worker allocations while enabled"
+  },
+  "final": {
+    "active": 31.337943568158934,
+    "candidate_regret_s": 0.0,
+    "completed": 198.66205643184094,
+    "mass_error": 1.1368683772161603e-13,
+    "max_group_mass_error": 5.897504706808832e-13,
+    "max_storage_excess": 0.0,
+    "moving": 17.230768234468893,
+    "occupancy": [
+      6.053586921565809,
+      6.712839592200061,
+      9.28575937155096,
+      9.285757682842105
+    ],
+    "pending": 29.999999999999865,
+    "ready": [
+      6.053586921558608,
+      6.71283959212786,
+      0.0,
+      0.0
+    ],
+    "released": 259.9999999999999,
+    "route_admissions": [
+      43.41696646873107,
+      115.81380276203734,
+      19.407247280674348,
+      51.36198348855626
+    ],
+    "shares": [
+      0.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    "state_values": 311,
+    "stopped": 14.107175333690037,
+    "tick": 400,
+    "time_s": 400.0,
+    "vehicle_seconds": 13921.63135064101
+  },
+  "groups": 2,
+  "input_sha256": "25748e7860f4639b3e29679d731e334db9c7c00163a2f9618b88234da84943e5",
+  "kernel": "Parallel",
+  "median_s": 0.000942709,
+  "model_identity": "active_meso_two_speed_cohorts_v1:rust_flat_soa_v1",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "peak_rss_bytes": 3477504,
+  "python_runtime_dependency": "none",
+  "release_accepted": false,
+  "schema": "metroflow_two_speed_bench_v1",
+  "stage_count": 140,
+  "state_sha256": "f71c5292fe9f70cdb54b18b95dfc4370b0d6062f02cea440ff98b2ef314ce2f5",
+  "state_values": 311,
+  "status": "MEASURED",
+  "threads": 4,
+  "ticks": 400,
+  "times_s": [
+    0.001101539,
+    0.000942709,
+    0.000939133
+  ],
+  "work": {
+    "parallel_splits": 0,
+    "residual_calls": 387,
+    "simd_stage_lanes": 0,
+    "stage_updates": 56000
+  }
+}

@@ -1,0 +1,3 @@
+METROFLOW_ENABLE_PYTHON_ORACLE=1 PYTHONPATH=src python3 artifacts/rust_backend_recovery_20261130/migration_oracle.py OUTPUT_DIR
+METROFLOW_ENABLE_PYTHON_ORACLE=1 PYTHONPATH=src python3 artifacts/rust_backend_recovery_20261130/legacy_matched_timing.py artifacts/rust_backend_recovery_20261130
+Original fixture created before guard. Both are archival migration parity only.

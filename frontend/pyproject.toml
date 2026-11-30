@@ -11,6 +11,7 @@ dependencies = []
 
 [project.scripts]
 metroflow-ui = "metroflow_frontend.__main__:main"
+metroflow-v1 = "metroflow_frontend.dispatch:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

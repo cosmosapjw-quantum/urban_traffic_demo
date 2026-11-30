@@ -59,7 +59,7 @@ mod reaction_tests {
 // The state below is flat SoA. The old Python nested state is a wire/view only.
 use node::{Allocator, Request};
 use route::{Graph, Search};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Link {
@@ -158,6 +158,7 @@ pub struct Model {
     stages: usize,
     state_values: usize,
     base_cost: Vec<f64>,
+    cost_row: Vec<usize>,
 }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct State {
@@ -303,7 +304,7 @@ fn sum(x: &[f64]) -> f64 {
 }
 /// Compensated sum for the old math.fsum nonnegative occupancy inputs.
 /// Not claimed byte-identical to Python fsum for arbitrary binary64 sums.
-fn stable_sum(xs: &[f64]) -> f64 {
+fn stable_sum(xs: &[f64]) -> (f64, f64) {
     let (mut s, mut c) = (0f64, 0f64);
     for &x in xs {
         let t = s + x;
@@ -314,7 +315,7 @@ fn stable_sum(xs: &[f64]) -> f64 {
         };
         s = t;
     }
-    s + c
+    (s + c, s)
 }
 impl Model {
     pub fn new(links: Vec<Link>, groups: Vec<Group>, config: Config) -> Result<Self> {
@@ -363,24 +364,43 @@ impl Model {
         let mut by_group = vec![];
         let mut stages = 0usize;
         let mut base_cost = vec![];
+        let mut cost_row = Vec::with_capacity(groups.len());
+        let mut speeds = BTreeMap::<u64, usize>::new();
+        let mut path_cache = BTreeMap::<(usize, usize, u64), Vec<Vec<usize>>>::new();
         for (gi, g) in groups.iter().enumerate() {
             let o = graph.node(&g.origin)?;
             let d = graph.node(&g.destination)?;
             endpoints.push((o, d));
-            let costs: Vec<_> = links
-                .iter()
-                .map(|e| e.length_m / e.speed_mps.min(g.desired_speed_mps))
-                .collect();
-            for e in &links {
-                let h = (e.length_m / (e.speed_mps.min(g.desired_speed_mps) * config.dt))
-                    .ceil()
-                    .max(1.);
-                if !h.is_finite() || !(h * config.dt).is_finite() {
-                    return Err("nonfinite residence time".into());
+            let speed_key = g.desired_speed_mps.to_bits();
+            let row = if let Some(&r) = speeds.get(&speed_key) {
+                r
+            } else {
+                let row = base_cost.len() / links.len();
+                for e in &links {
+                    let h = (e.length_m / (e.speed_mps.min(g.desired_speed_mps) * config.dt))
+                        .ceil()
+                        .max(1.);
+                    if !h.is_finite() || !(h * config.dt).is_finite() {
+                        return Err("nonfinite residence time".into());
+                    }
+                    base_cost.push(h * config.dt);
                 }
-                base_cost.push(h * config.dt);
-            }
-            let paths = graph.paths(o, d, &costs, config.max_paths)?;
+                speeds.insert(speed_key, row);
+                row
+            };
+            cost_row.push(row);
+            let cache_key = (o, d, speed_key);
+            let paths = if let Some(p) = path_cache.get(&cache_key) {
+                p.clone()
+            } else {
+                let costs: Vec<_> = links
+                    .iter()
+                    .map(|e| e.length_m / e.speed_mps.min(g.desired_speed_mps))
+                    .collect();
+                let paths = graph.paths(o, d, &costs, config.max_paths)?;
+                path_cache.insert(cache_key, paths.clone());
+                paths
+            };
             if paths.is_empty() {
                 return Err("unreachable cohort destination".into());
             }
@@ -434,6 +454,7 @@ impl Model {
             stages,
             state_values,
             base_cost,
+            cost_row,
         })
     }
     pub fn initial(&self) -> State {
@@ -504,6 +525,13 @@ impl Model {
     pub fn stages(&self) -> usize {
         self.stages
     }
+    pub fn base_cost_values(&self) -> usize {
+        self.base_cost.len()
+    }
+    pub fn group_count(&self) -> usize {
+        self.groups.len()
+    }
+
     pub fn routes(&self) -> Vec<Vec<usize>> {
         self.routes.iter().map(|x| x.path.clone()).collect()
     }
@@ -533,9 +561,11 @@ impl Model {
             let range = l.start..l.start + l.len;
             let a = &s.stopped[range.clone()];
             let b = &s.moving[range];
-            transit[l.edge] += stable_sum(a) + stable_sum(b);
+            let (ca, sa) = stable_sum(a);
+            let (cb, sb) = stable_sum(b);
+            transit[l.edge] += ca + cb;
             ready[l.edge] += s.ready[j];
-            group_active[l.group] += sum(a) + sum(b) + s.ready[j];
+            group_active[l.group] += sa + sb + s.ready[j];
         }
     }
     fn errors(&self, s: &State, transit: &[f64], ready: &[f64], ga: &[f64]) -> (f64, f64, f64) {
@@ -709,7 +739,7 @@ impl Model {
                 -(-(self.config.route_every as f64) * dt / self.config.choice_tau_s).exp_m1();
             for (gi, g) in self.groups.iter().enumerate() {
                 for (i, l) in self.links.iter().enumerate() {
-                    let base = self.base_cost[gi * n + i]
+                    let base = self.base_cost[self.cost_row[gi] * n + i]
                         * (1. + self.beta(gi, i, &w.transit) / g.acceleration_rate);
                     let delay = if frame.scales[i] > 0. {
                         w.qready[i] / (l.capacity_vps * frame.scales[i])
@@ -972,7 +1002,7 @@ unsafe fn reaction_avx2(
             ns.as_mut_ptr().add(i),
             _mm256_max_pd(_mm256_sub_pd(total, v), zero),
         );
-        _mm256_storeu_pd(nm.as_mut_ptr().add(i), _mm256_min_pd(total, v));
+        _mm256_storeu_pd(nm.as_mut_ptr().add(i), _mm256_min_pd(v, total));
     }
     n
 }
