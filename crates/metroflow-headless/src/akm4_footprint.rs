@@ -1101,3 +1101,5 @@ mod tests {
         assert!(decode(&encode(&s).unwrap()).is_err());
     }
 }
+
+pub mod midpoint;

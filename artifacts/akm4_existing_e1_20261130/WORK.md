@@ -35,3 +35,6 @@ Event bracket first dyadic microtick satisfying monotone trial predicate; only a
 
 ## C4: execution boundary
 Frozen R9 matrix, native Rust child module, 2GiB AS/180s per process, free and stationary obstacle analytic controls, exact original thresholds; full old reference intact. C5 red-green, C6 dispatch, C7 actual runs, C8 same-law error and cost, C9 regression, C10 honest disposition. No new DAG.
+
+## C5: implementation
+Actual RED/GREEN coupled midpoint test, four focused tests including merge/censoring, analytic convergence, atomic CDF. Existing Case, Owner, K05 Span take/append, exact footprint prefix reused; separate implicit midpoint and explicit RK4 ordered reference, microtick event bracket, committed cone/partition validation and independent scalar residual. Release build exit0; unused BTreeSet and preexisting K14 dead-code warnings retained in log.
