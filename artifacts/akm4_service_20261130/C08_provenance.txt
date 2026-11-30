@@ -1,0 +1,14 @@
+2ed14a8503ddfdefabbc53afa9784257d4b681f7
+rustc 1.99.0 (b940084d7 2026-09-28)
+binary: rustc
+commit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4
+commit-date: 2026-09-28
+host: x86_64-unknown-linux-gnu
+release: 1.99.0
+LLVM version: 23.1.1
+cargo 1.99.0 (5f94df478 2026-08-27)
+874642b3916c5307ec46f42e6b958063e39415a8c3a089d9b937702eeca0f709  crates/metroflow-headless/src/akm3/dynamic_carriers/akm4_service.rs
+448dd36acb31f8dc30f8265eb948b86d45e480d5564f45dfa0911002e630de8a  docs/akm4/cycles/05/stages/R09.md
+13ad5ad091b411d21ebe6c991abd6e6c4c9b5e655ab84a33e8e2654ac64bffea  target/debug/metroflow-akm4-service
+97e01775605d1e5ce72916ac4ec77f4fdfe4b229c317abb1d02301d494e67c36  artifacts/akm4_service_20261130/C07_matrix.json
+9e20a95bec3db035ef3b74057f1236885c51de0422bcc2602739630505749d33  artifacts/akm4_service_20261130/C08_independent.rs
