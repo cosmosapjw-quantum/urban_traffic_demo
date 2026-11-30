@@ -501,7 +501,8 @@ fn identity(m: &Value) -> Result<String> {
 }
 fn native_binding(v: &Value, m: &Value, h: &str, bin: &str) -> Result<()> {
     req(
-        v["schema"] == "metroflow_native_rust_host_v1"
+        (v["schema"] == "metroflow_native_rust_host_v1"
+            || v["schema"] == "metroflow_native_recovery_v1")
             && v["manifest_sha256"] == h
             && v["native_identity"] == identity(m)?
             && v["city_identity"] == m["calendar"]["city_identity"]
@@ -584,12 +585,12 @@ fn frontier_core(
     }
     req(
         rec["status"] == "RECOVERED_CHECKPOINT_ONLY"
-            && rec["time_s"] == 25750
+            && rec["time_s"].as_f64() == Some(25750.)
             && same_state(prior, rec),
         "historical exact frontier recovery",
     )?;
     req(
-        run["start_s"] == 25750
+        run["start_s"].as_f64() == Some(25750.)
             && reload["status"] == "RECOVERED_CHECKPOINT_ONLY"
             && same_state(run, reload),
         "frontier independent recovery",
@@ -599,7 +600,7 @@ fn frontier_core(
     if blocked {
         req(
             exit == 2
-                && run["time_s"] == 25750
+                && run["time_s"].as_f64() == Some(25750.)
                 && ticks.is_empty()
                 && same_state(rec, run)
                 && run["failure"]["kind"].is_string()
@@ -610,7 +611,7 @@ fn frontier_core(
         req(
             exit == 0
                 && run["status"] == "EXECUTED_FOR_REVIEW"
-                && run["time_s"] == 25760
+                && run["time_s"].as_f64() == Some(25760.)
                 && ticks.len() == 1
                 && run["failure"].is_null(),
             "successful frontier tick scope",
@@ -762,5 +763,102 @@ mod validation_tests {
         let mut b = a.clone();
         b["canonical_logical_sha256"] = json!("different");
         assert!(!same_state(&a, &b));
+    }
+}
+
+/// This K14 review is frozen to the original evidence and one actual frontier
+/// transaction. It cannot grant release acceptance, including in case of
+/// unexpected local progress.
+pub fn review(root: &Path, runs: &Path, prior_checkpoint: &Path, binaries: &Path) -> Result<Value> {
+    let c = crosswalk(root)?;
+    let prep_bin = digest(&binaries.join("metroflow-frozen-prepare"))?;
+    let run_bin = digest(&binaries.join("metroflow-native-run"))?;
+    let campaign_bin = digest(&binaries.join("metroflow-v03-campaign"))?;
+    let prefix = prefix_core(root, &runs.join("prefix"), &prep_bin, &run_bin)?;
+    let prior = pinned(
+        &root.join(HIST).join("S09_digest_v4.json"),
+        "621be9ffc43de72854d0a0021df5bddbe519765eaf4dbb2d3bcc7a43c80393c0",
+    )?;
+    let m = pinned(&manifest_path(root, 2), MANIFESTS[2])?;
+    let frontier = runs.join("frontier");
+    let rec = read(&frontier.join("initial.recovery.json"))?;
+    let run = read(&frontier.join("result.json"))?;
+    let reload = read(&frontier.join("result.recovery.json"))?;
+    let exit = fs::read_to_string(frontier.join("result.exit"))
+        .map_err(err)?
+        .trim()
+        .parse::<i32>()
+        .map_err(err)?;
+    check_checkpoint(prior_checkpoint, &prior)?;
+    let fr = frontier_core(&prior, &rec, &run, &reload, &m, &run_bin, exit)?;
+    let result = frontier.join("result.bin");
+    if result.exists() || PathBuf::from(format!("{}.zst", result.display())).exists() {
+        check_checkpoint(&result, &run)?;
+    } else {
+        // A retained original identical checkpoint is the exact representation,
+        // only when the verified transaction rolled back.
+        req(
+            fr["rollback_exact"] == true && same_state(&run, &prior),
+            "missing unique frontier checkpoint",
+        )?;
+    }
+    let before = fs::read_to_string(frontier.join("source.before.sha256")).map_err(err)?;
+    let after = fs::read_to_string(frontier.join("source.after.sha256")).map_err(err)?;
+    req(
+        before.trim() == text(&prior["checkpoint_sha256"])? && after == before,
+        "immutable frontier input",
+    )?;
+    req(
+        digest(&binaries.join("metroflow-native-run"))? == run_bin
+            && digest(&binaries.join("metroflow-frozen-prepare"))? == prep_bin
+            && digest(&binaries.join("metroflow-v03-campaign"))? == campaign_bin,
+        "native executable changed during review",
+    )?;
+    let historical = pinned(
+        &root.join(HIST).join("S09_junction_blocker.json"),
+        "9c83351743f538d307f14d4f960c55788a8039edbf0a57a7d3501cefc07cf14d",
+    )?;
+    let slots=CASES.iter().flat_map(|case|(0..3).map(move |repeat|json!({"case":case,"repeat":repeat,"status":"NOT_ATTEMPTED_IN_K14","credit":0}))).collect::<Vec<_>>();
+    let refs=CASES.iter().map(|case|json!({"case":case,"step_pair_s":[10,5],"horizon_s":28800,"status":"NOT_ATTEMPTED_IN_K14","credit":0})).collect::<Vec<_>>();
+    Ok(
+        json!({"schema":"metroflow_akm3_k14_review_v1","node":"K14","status":"BLOCKED_TERMINAL","decision":"ORIGINAL_CONTRACT_UNSATISFIED_NO_PRODUCT_PROMOTION","original_v03":"BLOCKED_UNCHANGED","release_accepted":false,"product_review_authorized":false,"plan_sha256":PLAN_SHA,"matrix_sha256":MATRIX_SHA,"research_full_days_passed":3,"original_full_days_passed":0,"original_full_days_required":9,"original_8h_refinements_passed":0,"original_8h_refinements_required":3,"original_full_day_attempts_this_loop":0,"original_new_transport_ticks":fr["new_original_transport_ticks"],"native_prefix_pairs":prefix,"original_frontier":fr,"historical_adaptive_blocker":historical,"original_slots":slots,"original_refinement_slots":refs,"crosswalk":c,"native_executable_sha256":{"prepare":prep_bin,"run":run_bin,"campaign":campaign_bin},"scope":"read-only product-contract evidence review; fixed research candidate is not original native, no repeat of unchanged blocked full matrix, no release authorization","next_node":"K15","automatic_next":false}),
+    )
+}
+#[cfg(test)]
+mod frontier_tests {
+    use super::*;
+    #[test]
+    fn actual_historical_recovery_binds_original_manifest() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let r = read(&root.join(HIST).join("S09_digest_v4.json")).unwrap();
+        let m = pinned(&manifest_path(&root, 2), MANIFESTS[2]).unwrap();
+        native_binding(
+            &r,
+            &m,
+            MANIFESTS[2],
+            r["executable_sha256"].as_str().unwrap(),
+        )
+        .unwrap();
+        let mut a = r.clone();
+        a["native_identity"] = json!(format!(
+            "{}:causal-adaptive-rank-v1:4:500",
+            r["native_identity"].as_str().unwrap()
+        ));
+        assert!(native_binding(
+            &a,
+            &m,
+            MANIFESTS[2],
+            r["executable_sha256"].as_str().unwrap()
+        )
+        .is_err());
+        a = r.clone();
+        a["byte_budget"] = json!(ACCOUNT + 1);
+        assert!(native_binding(
+            &a,
+            &m,
+            MANIFESTS[2],
+            r["executable_sha256"].as_str().unwrap()
+        )
+        .is_err());
     }
 }
