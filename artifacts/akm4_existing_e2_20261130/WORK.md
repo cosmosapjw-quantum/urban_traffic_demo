@@ -30,3 +30,6 @@ Backed Cycle07 causal dispatch matrix exact archived bytes; protected plans and 
 
 ## C2: data interfaces
 Read immutable source factors and exact calendar-to-static internal law key; ground atom pushforward and continuous-window CDF, integer source q separate. Reuse existing weighted original_preflight mixed background and ready Control. Original 24-run reserved passive board/egress consumer bound to actual fixed RunState; no single-leg Person change. Added paired owner q reduced by original allocation, existing causal manifest consumes residual.
+
+## C3: numerical and semantic contract
+Ground support checked for all atoms; conditional CDF/mean, 900s sample and noon access, normalize roundoff only. Original fixed first-run assignment stable ID, actual source q seat cap, original reverse absent. Baseline and added disjoint integer mass, preserve all unsupported car/noncar/return/cargo. Record actual bus run/owner details, background hashes, rank and source ledgers; no original ground network fabricated.
