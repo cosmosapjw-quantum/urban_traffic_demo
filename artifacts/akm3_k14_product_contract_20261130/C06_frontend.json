@@ -1,0 +1,739 @@
+{
+  "sha256": "5188b072047110e7e01cca739dbf39f59478b9029807d2894e25665fe97b13bb",
+  "schema": "metroflow_akm3_k14_crosswalk_v1",
+  "status": "DISTINCT_RESEARCH_NOT_PRODUCT",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "release_accepted": false,
+  "research_full_days": 3,
+  "original_full_day_credit_from_research": 0,
+  "required_full_days": 9,
+  "required_refinements": 3,
+  "cases": [
+    {
+      "case": "river_weekday_s17",
+      "original_bus_runs": 24,
+      "original_credit": 0,
+      "original_native_identity": "native-whole-v1:7656ce9aaa3b70e53d0f39159d56a00f30fbf1d593659a344c468d72ad8f9a05:6442450944:bounded_bytes_v1:retained_capacity_v3",
+      "original_step_s": 10,
+      "research_alternative_runs": 40,
+      "research_full_wall_s": 154.995870842,
+      "research_identity": "akm3-k13-source-weighted-rank-v0",
+      "research_original_empty_runs": 24,
+      "research_peak_rss_bytes": 2030911488,
+      "research_receipt_sha": "36cd55608a3342d91e34d6ebae47cb4ceb4311a4055a5549a50b79690569ffae",
+      "research_step_s": 0.125,
+      "research_terminal_ledger": {
+        "alternative_bus_run_counts": {
+          "active": 0,
+          "cancelled": 0,
+          "disabled": 0,
+          "done": 40,
+          "planned": 0
+        },
+        "cargo": {
+          "mass_g": {
+            "active": 0,
+            "completed": 999850,
+            "pending": 0,
+            "unreleased": 0
+          },
+          "source_g": 1000000,
+          "supported_g": 999850,
+          "supported_rows": {
+            "active": 0,
+            "completed": 556,
+            "pending": 0,
+            "unreleased": 0
+          },
+          "unsupported_g": 150
+        },
+        "carrier_by_class": {
+          "bus": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 12288000000000,
+              "planned": 0
+            },
+            "delivered_rank": 12288000000000,
+            "dispatched_rank": 12288000000000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 64,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 192000000000
+          },
+          "car": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 4587194901888000,
+              "planned": 0
+            },
+            "delivered_rank": 4587194901888000,
+            "dispatched_rank": 4587194901888000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 1694022,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 80000000000
+          },
+          "truck": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 159976000000,
+              "planned": 0
+            },
+            "delivered_rank": 159976000000,
+            "dispatched_rank": 159976000000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 556,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 160000000000
+          }
+        },
+        "horizon_s": 86400,
+        "original_bus_run_counts": {
+          "active": 0,
+          "cancelled": 0,
+          "disabled": 0,
+          "done": 24,
+          "planned": 0
+        },
+        "person_by_mode": {
+          "bus": {
+            "active_q": 0,
+            "completed_chain_q": 503070960000,
+            "completed_q": 1006141920000,
+            "owner_q": 503070960000,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 1006141920000,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 480000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 60,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 1006141920000,
+            "unreleased_q": 0,
+            "unsupported_q": 478993858080000
+          },
+          "car": {
+            "active_q": 0,
+            "completed_chain_q": 573399362736000,
+            "completed_q": 1146798725472000,
+            "owner_q": 573399362736000,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 1146798725472000,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 1152000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 1694022,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 1146798725472000,
+            "unreleased_q": 0,
+            "unsupported_q": 5201274528000
+          },
+          "noncar": {
+            "active_q": 0,
+            "completed_chain_q": 0,
+            "completed_q": 0,
+            "owner_q": 0,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 288000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 0,
+            "unreleased_q": 0,
+            "unsupported_q": 288000000000000
+          }
+        },
+        "person_total": {
+          "active_q": 0,
+          "completed_q": 1147804867392000,
+          "pending_q": 0,
+          "reason_q": {
+            "active_egress": 0,
+            "active_onboard": 0,
+            "completed": 1147804867392000,
+            "pending_first": 0,
+            "pending_transfer": 0,
+            "unreleased_access_dwell": 0,
+            "unreleased_future": 0,
+            "unreleased_parent": 0
+          },
+          "source_q": 1920000000000000,
+          "supported_q": 1147804867392000,
+          "unreleased_q": 0,
+          "unsupported_q": 772195132608000
+        },
+        "quanta_per_person": 16000000000,
+        "rank": {
+          "delivered": 4599642877888000,
+          "dispatched": 4599642877888000,
+          "live": 0,
+          "pending": 0
+        },
+        "rank_per_m": 16000000000,
+        "schema": "metroflow_akm3_k12_terminal_ledger_v0",
+        "scope": "person-leg q and vehicle-equivalent run rank are distinct; original unsupported demand is not simulated; source population is not unique simulated owner count",
+        "source_calendar_legs": 5093765,
+        "source_population": 100000,
+        "vehicle_groups": {
+          "active": 0,
+          "parked": 847611,
+          "total": 847611
+        }
+      },
+      "research_total_bus_runs": 64,
+      "same_original_model": false,
+      "same_source": true,
+      "source_sha": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f"
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "original_bus_runs": 24,
+      "original_credit": 0,
+      "original_native_identity": "native-whole-v1:031530f611731385c32bdc2b04a972304317121ce9a4915ed2d3aa36f2124cf9:6442450944:bounded_bytes_v1:retained_capacity_v3",
+      "original_step_s": 10,
+      "research_alternative_runs": 0,
+      "research_full_wall_s": 73.606448363,
+      "research_identity": "akm3-k13-source-weighted-rank-v0",
+      "research_original_empty_runs": 24,
+      "research_peak_rss_bytes": 958263296,
+      "research_receipt_sha": "19f57b50d4e9b3d8ee77687c7a7ddbdbfb7740e9ec93adfd43af931f857d28be",
+      "research_step_s": 0.125,
+      "research_terminal_ledger": {
+        "alternative_bus_run_counts": {
+          "active": 0,
+          "cancelled": 0,
+          "disabled": 0,
+          "done": 0,
+          "planned": 0
+        },
+        "cargo": {
+          "mass_g": {
+            "active": 0,
+            "completed": 999600,
+            "pending": 0,
+            "unreleased": 0
+          },
+          "source_g": 1000000,
+          "supported_g": 999600,
+          "supported_rows": {
+            "active": 0,
+            "completed": 477,
+            "pending": 0,
+            "unreleased": 0
+          },
+          "unsupported_g": 400
+        },
+        "carrier_by_class": {
+          "bus": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 4608000000000,
+              "planned": 0
+            },
+            "delivered_rank": 4608000000000,
+            "dispatched_rank": 4608000000000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 24,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 192000000000
+          },
+          "car": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 3825079893120000,
+              "planned": 0
+            },
+            "delivered_rank": 3825079893120000,
+            "dispatched_rank": 3825079893120000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 814316,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 80000000000
+          },
+          "truck": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 159936000000,
+              "planned": 0
+            },
+            "delivered_rank": 159936000000,
+            "dispatched_rank": 159936000000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 477,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 160000000000
+          }
+        },
+        "horizon_s": 86400,
+        "original_bus_run_counts": {
+          "active": 0,
+          "cancelled": 0,
+          "disabled": 0,
+          "done": 24,
+          "planned": 0
+        },
+        "person_by_mode": {
+          "bus": {
+            "active_q": 0,
+            "completed_chain_q": 0,
+            "completed_q": 0,
+            "owner_q": 0,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 400000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 0,
+            "unreleased_q": 0,
+            "unsupported_q": 400000000000000
+          },
+          "car": {
+            "active_q": 0,
+            "completed_chain_q": 478134986640000,
+            "completed_q": 956269973280000,
+            "owner_q": 478134986640000,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 956269973280000,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 960000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 814316,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 956269973280000,
+            "unreleased_q": 0,
+            "unsupported_q": 3730026720000
+          },
+          "noncar": {
+            "active_q": 0,
+            "completed_chain_q": 0,
+            "completed_q": 0,
+            "owner_q": 0,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 240000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 0,
+            "unreleased_q": 0,
+            "unsupported_q": 240000000000000
+          }
+        },
+        "person_total": {
+          "active_q": 0,
+          "completed_q": 956269973280000,
+          "pending_q": 0,
+          "reason_q": {
+            "active_egress": 0,
+            "active_onboard": 0,
+            "completed": 956269973280000,
+            "pending_first": 0,
+            "pending_transfer": 0,
+            "unreleased_access_dwell": 0,
+            "unreleased_future": 0,
+            "unreleased_parent": 0
+          },
+          "source_q": 1600000000000000,
+          "supported_q": 956269973280000,
+          "unreleased_q": 0,
+          "unsupported_q": 643730026720000
+        },
+        "quanta_per_person": 16000000000,
+        "rank": {
+          "delivered": 3829847829120000,
+          "dispatched": 3829847829120000,
+          "live": 0,
+          "pending": 0
+        },
+        "rank_per_m": 16000000000,
+        "schema": "metroflow_akm3_k12_terminal_ledger_v0",
+        "scope": "person-leg q and vehicle-equivalent run rank are distinct; original unsupported demand is not simulated; source population is not unique simulated owner count",
+        "source_calendar_legs": 2449750,
+        "source_population": 100000,
+        "vehicle_groups": {
+          "active": 0,
+          "parked": 407659,
+          "total": 407659
+        }
+      },
+      "research_total_bus_runs": 24,
+      "same_original_model": false,
+      "same_source": true,
+      "source_sha": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a"
+    },
+    {
+      "case": "valley_weekday_s7",
+      "original_bus_runs": 24,
+      "original_credit": 0,
+      "original_native_identity": "native-whole-v1:b9ae726dc88fce21a5c51ec590a42c83c7dc8c317e97040b791dfdcbcdf9224d:6442450944:bounded_bytes_v1:retained_capacity_v3",
+      "original_step_s": 10,
+      "research_alternative_runs": 48,
+      "research_full_wall_s": 29.62448452,
+      "research_identity": "akm3-k11-valley-weighted-rank-v0",
+      "research_original_empty_runs": 24,
+      "research_peak_rss_bytes": 355680256,
+      "research_receipt_sha": "d28c8eb371920537f8f6ab32fb6761d8417ab9a41eae22e57c55c3f008097aee",
+      "research_step_s": 0.125,
+      "research_terminal_ledger": {
+        "alternative_bus_run_counts": {
+          "active": 0,
+          "cancelled": 0,
+          "disabled": 0,
+          "done": 48,
+          "planned": 0
+        },
+        "cargo": {
+          "mass_g": {
+            "active": 0,
+            "completed": 998825,
+            "pending": 0,
+            "unreleased": 0
+          },
+          "source_g": 1000000,
+          "supported_g": 998825,
+          "supported_rows": {
+            "active": 0,
+            "completed": 232,
+            "pending": 0,
+            "unreleased": 0
+          },
+          "unsupported_g": 1175
+        },
+        "carrier_by_class": {
+          "bus": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 13824000000000,
+              "planned": 0
+            },
+            "delivered_rank": 13824000000000,
+            "dispatched_rank": 13824000000000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 72,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 192000000000
+          },
+          "car": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 4567675226112000,
+              "planned": 0
+            },
+            "delivered_rank": 4567675226112000,
+            "dispatched_rank": 4567675226112000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 304368,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 80000000000
+          },
+          "truck": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 159812000000,
+              "planned": 0
+            },
+            "delivered_rank": 159812000000,
+            "dispatched_rank": 159812000000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 232,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 160000000000
+          }
+        },
+        "horizon_s": 86400,
+        "original_bus_run_counts": {
+          "active": 0,
+          "cancelled": 0,
+          "disabled": 0,
+          "done": 24,
+          "planned": 0
+        },
+        "person_by_mode": {
+          "bus": {
+            "active_q": 0,
+            "completed_chain_q": 1587025920000,
+            "completed_q": 3174051840000,
+            "owner_q": 1587025920000,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 3174051840000,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 480000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 72,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 3174051840000,
+            "unreleased_q": 0,
+            "unsupported_q": 476825948160000
+          },
+          "car": {
+            "active_q": 0,
+            "completed_chain_q": 570959403264000,
+            "completed_q": 1141918806528000,
+            "owner_q": 570959403264000,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 1141918806528000,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 1152000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 304368,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 1141918806528000,
+            "unreleased_q": 0,
+            "unsupported_q": 10081193472000
+          },
+          "noncar": {
+            "active_q": 0,
+            "completed_chain_q": 0,
+            "completed_q": 0,
+            "owner_q": 0,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 288000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 0,
+            "unreleased_q": 0,
+            "unsupported_q": 288000000000000
+          }
+        },
+        "person_total": {
+          "active_q": 0,
+          "completed_q": 1145092858368000,
+          "pending_q": 0,
+          "reason_q": {
+            "active_egress": 0,
+            "active_onboard": 0,
+            "completed": 1145092858368000,
+            "pending_first": 0,
+            "pending_transfer": 0,
+            "unreleased_access_dwell": 0,
+            "unreleased_future": 0,
+            "unreleased_parent": 0
+          },
+          "source_q": 1920000000000000,
+          "supported_q": 1145092858368000,
+          "unreleased_q": 0,
+          "unsupported_q": 774907141632000
+        },
+        "quanta_per_person": 16000000000,
+        "rank": {
+          "delivered": 4581659038112000,
+          "dispatched": 4581659038112000,
+          "live": 0,
+          "pending": 0
+        },
+        "rank_per_m": 16000000000,
+        "schema": "metroflow_akm3_k12_terminal_ledger_v0",
+        "scope": "person-leg q and vehicle-equivalent run rank are distinct; original unsupported demand is not simulated; source population is not unique simulated owner count",
+        "source_calendar_legs": 918450,
+        "source_population": 100000,
+        "vehicle_groups": {
+          "active": 0,
+          "parked": 152464,
+          "total": 152464
+        }
+      },
+      "research_total_bus_runs": 72,
+      "same_original_model": false,
+      "same_source": true,
+      "source_sha": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3"
+    }
+  ]
+}
