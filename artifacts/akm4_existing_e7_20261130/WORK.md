@@ -28,3 +28,6 @@ Backed E3 1k b1g1 reference byte-identical; all plan and context pins verified, 
 
 ## C2: geometry adapter
 Actual original arcs/turns and length bits; largest allowed-edge SCC, residential service anchors, fixed all-pairs legal path table and alternate excluding first tagged bridge pair. Deterministic source projection independent of outcomes. Reuse K07 integer aligned law, no new solver; actual input subset and geometry identity archived.
+
+## C3: calendar and coupling
+Extend existing authored builder with explicit weekday/weekend source profiles, preserve old weekday APIs/output. Existing E3 owner_rows/metrics/activate/boundary, day_input calendar and actual K07 road state. Keep separately authored ground walking distances and no original pedestrian support credit. Record actual run/edge/owner/freight and activation ledgers and source projection.
