@@ -2164,7 +2164,7 @@ mod checkpoint_adversarial_tests {
 }
 
 mod routed;
-pub use routed::{execute_routed, LinkPassage, PassagePolicy, RouteChange, RoutedRun};
+pub use routed::{execute_routed, execute_routed_indexed, LinkPassage, PassagePolicy, RouteChange, RoutedRun, RoutedAudit};
 
 mod manifest_index;
 

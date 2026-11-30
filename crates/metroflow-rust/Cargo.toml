@@ -141,3 +141,8 @@ required-features = ["native-cli"]
 name = "metroflow-akm3-k08"
 path = "src/bin/metroflow-akm3-k08.rs"
 required-features = ["akm-research"]
+
+[[bin]]
+name = "metroflow-akm4-e4"
+path = "src/bin/metroflow-akm4-e4.rs"
+required-features = ["akm-research"]

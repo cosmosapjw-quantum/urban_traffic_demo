@@ -95,7 +95,16 @@ fn legal(input: &Input, run: usize, path: &[usize], turns: &BTreeSet<(usize, usi
         input.edges[ab[0]].to == input.edges[ab[1]].from && turns.contains(&(ab[0], ab[1]))
     })
 }
+#[derive(Debug, Default, Serialize)]
+pub struct RoutedAudit {
+    pub partial_consider: u64,
+    pub whole_consider: u64,
+    pub repeat_whole: u64,
+    pub policy_calls: u64,
+    pub skipped_steps: u64,
+}
 pub(super) struct Session<'a> {
+    audit: RoutedAudit,
     pub(super) paths: Vec<Vec<usize>>,
     turns: &'a BTreeSet<(usize, usize)>,
     policy: &'a mut dyn PassagePolicy,
@@ -115,7 +124,13 @@ impl Session<'_> {
         delivered: u64,
     ) -> Result<()> {
         let rank = input.trips[p.owner].class.rank();
-        if !full_span(p, rank, delivered) || !self.seen.insert((p.owner, edge)) {
+        if !full_span(p, rank, delivered) {
+            self.audit.partial_consider += 1;
+            return Ok(());
+        }
+        self.audit.whole_consider += 1;
+        if !self.seen.insert((p.owner, edge)) {
+            self.audit.repeat_whole += 1;
             return Ok(());
         }
         let old = &self.paths[p.owner];
@@ -126,6 +141,7 @@ impl Session<'_> {
         if pos + 1 == old.len() {
             return Ok(());
         }
+        self.audit.policy_calls += 1;
         if let Some(new) = self.policy.choose(input, p.owner, edge, t, old)? {
             if new.len() <= pos
                 || new[..=pos] != old[..=pos]
@@ -200,6 +216,22 @@ pub fn execute_routed(
     turns: &BTreeSet<(usize, usize)>,
     policy: &mut dyn PassagePolicy,
 ) -> Result<RoutedRun> {
+    Ok(execute_routed_inner(input, turns, policy, false)?.0)
+}
+/// Same K07 transition with exact manifest indexing and empty-ring advances.
+pub fn execute_routed_indexed(
+    input: &Input,
+    turns: &BTreeSet<(usize, usize)>,
+    policy: &mut dyn PassagePolicy,
+) -> Result<(RoutedRun, RoutedAudit)> {
+    execute_routed_inner(input, turns, policy, true)
+}
+fn execute_routed_inner(
+    input: &Input,
+    turns: &BTreeSet<(usize, usize)>,
+    policy: &mut dyn PassagePolicy,
+    indexed: bool,
+) -> Result<(RoutedRun, RoutedAudit)> {
     let begin = Instant::now();
     input.check()?;
     if input.weighted.is_some() {
@@ -214,7 +246,12 @@ pub fn execute_routed(
     let calendar = order(input);
     let mut scratch = Scratch::new(input.edges.len());
     let mut work = Work::default();
+    if indexed {
+        scratch.manifest = Some(manifest_index::ManifestIndex::new(input, &state)?);
+        scratch.fused_budgets = true;
+    }
     let mut session = Session {
+        audit: RoutedAudit::default(),
         paths: input.trips.iter().map(|r| r.path.clone()).collect(),
         turns,
         policy,
@@ -225,6 +262,30 @@ pub fn execute_routed(
         published: 0,
     };
     while state.tick < input.horizon {
+        if indexed
+            && state.queues.iter().all(|q| q.is_empty())
+            && state.pending.iter().all(|q| q.is_empty())
+            && state.runs.iter().all(|r| r.status != RunStatus::Active)
+        {
+            let mut next = input.horizon;
+            if let Some(&r) = calendar.get(state.cursor) {
+                next = next.min(input.trips[r].depart);
+            }
+            if let Some((&due, _)) = scratch.manifest.as_ref().unwrap().due.first_key_value() {
+                next = next.min(due);
+            }
+            if next > state.tick && next % input.step == 0 && (next - state.tick) / input.step >= 8
+            {
+                let n = (next - state.tick) / input.step;
+                for d in &mut state.ds {
+                    d.advance_empty(n as usize)?;
+                }
+                state.tick = next;
+                work.steps += n;
+                session.audit.skipped_steps += n;
+                continue;
+            }
+        }
         state.step_inner(
             input,
             &calendar,
@@ -241,7 +302,11 @@ pub fn execute_routed(
     }
     final_input.check()?;
     state.input_sha = sha(&final_input)?;
-    state.settle(&final_input)?;
+    if let Some(m) = scratch.manifest.as_mut() {
+        state.settle_indexed(&final_input, m)?;
+    } else {
+        state.settle(&final_input)?;
+    }
     let result = physical(&final_input, &state)?;
     if result.active_runs == 0 && !session.entries.is_empty() {
         return Err("drained road retains tail entries".into());
@@ -253,17 +318,21 @@ pub fn execute_routed(
         && state.pending.iter().all(|p| p.is_empty())
         && session.entries.is_empty()
         && result.active_runs == 0;
-    Ok(RoutedRun {
-        quiescent,
-        input: input.clone(),
-        final_input,
-        physical: result,
-        work,
-        passages: session.passages,
-        changes: session.changes,
-        unfinished_tail_entries: session.entries.len(),
-        wall_s: begin.elapsed().as_secs_f64(),
-    })
+    let audit = session.audit;
+    Ok((
+        RoutedRun {
+            quiescent,
+            input: input.clone(),
+            final_input,
+            physical: result,
+            work,
+            passages: session.passages,
+            changes: session.changes,
+            unfinished_tail_entries: session.entries.len(),
+            wall_s: begin.elapsed().as_secs_f64(),
+        },
+        audit,
+    ))
 }
 #[cfg(test)]
 mod routed_tests {

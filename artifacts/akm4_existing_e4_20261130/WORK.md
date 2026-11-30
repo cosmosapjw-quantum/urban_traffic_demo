@@ -34,3 +34,6 @@ Observe completed car tail passages only, deterministic minimum-run same edge/st
 
 ## C4: execution
 C5 tests then implementation, C6 native alias, C7 six fixed arms under resource caps, C8 independent exact receipt reconstruction, C9 regressions including E3 bytes and prior K08 route tests, C10 update existing E4 only. No active policy checkpoint or production claim. Original V03 untouched.
+
+## C5: actual implementation
+Focused canonical quantile RED then GREEN, two focused native tests pass, release build succeeded. Existing E3 owner metrics shared with E4 adapter; actual K07 Session adds observational full/partial/repeat counters and indexed runner, old unindexed API/output retained. Existing causal::Information and causal_routing::Routing directly consumed by native Rust policy. Only whole cross-side car suffix changes; fixed initial paths and manifest. No V03 update.

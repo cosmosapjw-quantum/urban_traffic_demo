@@ -1405,3 +1405,6 @@ pub mod akm3_calendar_audit;
 
 #[cfg(feature = "akm-research")]
 pub mod akm_k08;
+
+#[cfg(feature = "akm-research")]
+pub mod akm_e4;

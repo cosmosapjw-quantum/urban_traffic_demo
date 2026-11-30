@@ -348,13 +348,12 @@ struct Epoch {
     executed_steps: u64,
     skipped_steps: u64,
 }
-fn epoch(base: &Plan, extra: &[usize], bypass: bool, feedback: bool, day: usize) -> Result<Epoch> {
-    let p = day_input(base, extra, bypass, day)?;
+// Shared owner-clock interpretation; E3 outputs remain unchanged.
+fn owner_rows(p: &Plan, people: &[PersonState]) -> Result<Vec<Row>> {
     // Walking uses the original authored independent ground route. Its times
     // are relative to 06:00 in the K09 helper, not to the daily road clock.
     let walks = walking(&p)?;
     let wmap: BTreeMap<_, _> = walks.iter().map(|w| (w.resident, w)).collect();
-    let (s, executed, skipped) = run_road(&p.road)?;
     let mut rows = Vec::with_capacity(p.residents.len());
     for z in &p.residents {
         if z.mode == Mode::Stationary {
@@ -385,7 +384,11 @@ fn epoch(base: &Plan, extra: &[usize], bypass: bool, feedback: bool, day: usize)
                     .all(|(l, r)| l.release == p.road.absolute_start + r),
                 "absolute release",
             )?;
-            s.people[i].completed.clone()
+            people
+                .get(i)
+                .ok_or("physical person missing")?
+                .completed
+                .clone()
         };
         rows.push(Row(
             z.id,
@@ -396,6 +399,26 @@ fn epoch(base: &Plan, extra: &[usize], bypass: bool, feedback: bool, day: usize)
             done,
         ));
     }
+    Ok(rows)
+}
+/// The existing E3 1k bypass-present day0 context, without changing its source.
+pub fn e4_context(raw: &[u8]) -> Result<Plan> {
+    day_input(&build_base(raw, 1000)?, &[], true, 0)
+}
+pub fn e4_observables(p: &Plan, physical: &Physical) -> Result<Value> {
+    need(physical.tick == p.road.horizon, "physical horizon")?;
+    let rows = owner_rows(p, &physical.people)?;
+    let m = metrics(&rows)?;
+    let digest = sha(&rows
+        .iter()
+        .map(|r| (&r.0, &r.1, &r.2, &r.3, &r.4))
+        .collect::<Vec<_>>())?;
+    Ok(json!({"rows":rows,"metrics":m,"source_od_sha256":digest}))
+}
+fn epoch(base: &Plan, extra: &[usize], bypass: bool, feedback: bool, day: usize) -> Result<Epoch> {
+    let p = day_input(base, extra, bypass, day)?;
+    let (s, executed, skipped) = run_road(&p.road)?;
+    let rows = owner_rows(&p, &s.people)?;
     let m = metrics(&rows)?;
     let bd = boundary(&p.road, &s, m.completed == m.requested)?;
     let new = if bd.quiescent && day < 2 {
