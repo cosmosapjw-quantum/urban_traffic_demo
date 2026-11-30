@@ -1,0 +1,1604 @@
+{
+  "scope": "Existing E5 four-population, single connected fixed-route E3 first-order reference; no new DAG",
+  "parent": "f3a9e7e45f5b812857a863d65031a46ea5523729",
+  "normative_plan_sha256": "2bc404d879a912ebd9da25e2e1d7a6333a5f3c1163fdba9f9299ca892f282727",
+  "research_stages": {
+    "theory": 10,
+    "coding": 10,
+    "classification": "COMPLETED_SCOPED_EXECUTION_EVIDENCE_ONLY"
+  },
+  "node_count": {
+    "original_experiment_ids": [
+      "E0",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9"
+    ],
+    "total": 10,
+    "reference_experiment_fulfilled": [
+      "E0",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "remaining": 6,
+    "remaining_ids": [
+      "E1",
+      "E2",
+      "E6",
+      "E7",
+      "E8",
+      "E9"
+    ],
+    "actionable": 5,
+    "not_authorized": [
+      "E9"
+    ],
+    "new_experiment_nodes": 0,
+    "new_stage_nodes": 0,
+    "new_cycle_ledgers": 0,
+    "historical_stage_nodes": 180,
+    "historical_ready": 0,
+    "strict_final_integration_E3_revalidation_required_if_P_selected": true,
+    "strict_final_integration_E4_revalidation_required_if_final_model_selected": true,
+    "strict_final_integration_E5_revalidation_required_if_final_model_selected": true
+  },
+  "evidence": {
+    "E0": {
+      "status": "REUSED",
+      "scope": "Prior unchanged identity evidence"
+    },
+    "E1": {
+      "status": "PARTIAL",
+      "scope": "Cycle09 exact lattice and joint refinement; strict CDF failed; common kinetic junction not established"
+    },
+    "E2": {
+      "status": "PARTIAL",
+      "scope": "Prior original-source service support evidence; remaining noncar and full service support"
+    },
+    "E3": {
+      "status": "FULFILLED_FIRST_ORDER_REFERENCE",
+      "scope": "All four arms at both specified scales, two lagged updates and following actual traffic; authored service opportunity and fixed routing, not final kinetic/city acceptance"
+    },
+    "E4": {
+      "status": "FULFILLED_FIRST_ORDER_REFERENCE",
+      "scope": "Same E3 day0 source, actual wide/narrow/stale and fixed/noPS/future controls. Exact PS 7/8 and 9/10, actual 3-choice overlap response, causal prefix and whole-span gate evidence; wide/narrow/stale physically equal and dynamic policy worse than fixed. No production selection; final integrated law and active routed restart remain open."
+    },
+    "E5": {
+      "status": "FULFILLED_FIRST_ORDER_REFERENCE",
+      "scope": "Same law and fixed 36 directed links for 1k/10k/30k/100k; 24 fresh processes, 72 actual days, all requested owner legs, exact primary jump/full semantic and source equality. Actual work, phase and process RSS/wall, source projection discrepancy retained. Not final selected common-law integration or original source equivalence."
+    },
+    "E6": {
+      "status": "PARTIAL",
+      "scope": "E3 and E5 first-order 100k three-day actual traffic/feedback; repeated fresh semantic parity and prior 1k boundary replay; final integrated model and active checkpoint/replay obligation remains."
+    },
+    "E7": {
+      "status": "NOT_RUN",
+      "scope": "No frozen coupled-law River/Coastal and matched day-type holdout"
+    },
+    "E8": {
+      "status": "UNRESOLVED",
+      "scope": "Original 25750->25760 frontier remains blocked; no structural repair applied"
+    },
+    "E9": {
+      "status": "NOT_AUTHORIZED",
+      "scope": "Separate original release acceptance not authorized"
+    }
+  },
+  "decision_axes": {
+    "KINETIC_FOUNDATION": "PRIOR_PARTIAL_UNRESOLVED",
+    "COUPLED_CITY": "E3_E4_E5_REFERENCE_EXPERIMENTS_FULFILLED_FINAL_INTEGRATION_PARTIAL",
+    "ORIGINAL_V03": "BLOCKED_UNCHANGED"
+  },
+  "candidate_selected": false,
+  "selected_model_id": null,
+  "reference_model": "K07/K09 E3 fixed-route, bounded lagged activity reference (E4 dynamic policy not selected)",
+  "actual": {
+    "prior_e4_disposition": "artifacts/akm4_existing_e4_20261130/C10_DISPOSITION.json",
+    "primary_paired_arms": 8,
+    "fresh_process_runs": 24,
+    "actual_days": 72,
+    "paired_primary_days": 24,
+    "jump_owner_day_records": 423000,
+    "jump_run_records": 327972,
+    "jump_person_legs": 511650,
+    "jump_freight_rows": 2808,
+    "jump_road_rank_rows": 432,
+    "focused_tests": 232,
+    "all_semantic_repeat_parity": true,
+    "prior_e3_e4_k08_byte_parity": true,
+    "frontend_100k_physical_and_work_parity_excluding_timings": true
+  },
+  "original_V03": {
+    "last_valid_s": 25750,
+    "failed_next_s": 25760,
+    "full_days": "0/9",
+    "eight_hour_refinements": "0/3",
+    "row_count": 95601045,
+    "row_limit": 94448066
+  },
+  "limitations": [
+    "Authored fixed geometry, nonnested population generation, not original factorized OD or calibrated LUTI",
+    "Uniform-reference departure CDF discrepancy and actual shared-bus clock offsets up to7040s; original freight IDs/mass conserved but time-profile mass split494700/505300g rather than60/40",
+    "No dynamic route search; grouped route/service build timing, process RSS not internal V03 workspace accounting; no generic runtime exponent",
+    "No independent traffic reintegration or full workspace CI; common kinetic and V03 unresolved"
+  ],
+  "remaining_obligations": "Only original E1,E2,E6,E7,E8,E9 and original final integration revalidation. No new node or auto restart.",
+  "evidence_sha256": {
+    "C08_independent.json": "227a36a3040c416cfebe1a3a70efa7b81b61958af5822bb9e9655455b2670278",
+    "C08_timing.json": "a102fefef632050243a5e4219c9afc2e1caa090a8ea157eeb3aa0bbc0bab45b9",
+    "C08_provenance.txt": "e02a71ce0af381f8f1349000a5a6dfd3432237d08e812d6e46800991b62c7a69",
+    "C09_regression.log": "7d12d9451ab484001753c8e3fd3266244bdb063484e0021b6d43748c9fcd8c97",
+    "C09_replay.sha256": "ee1cf02bb9c100bb940b531479b0d4eb5630a196bea57cdba00df51833458c14",
+    "PLAN_PINS.txt": "bd775b3d367b4005f287c68abef34986b0b012469cd9c8dc0c83dc4d0badb87c",
+    "CONTEXT_PINS.txt": "a3d3cb22d2e8841bc23eb544fb07c7c8acdf160fd472993c2d2453664371aa19",
+    "prior_E4_disposition": "d445f4e0573ff25a2c077c54243f491072c7dad3cb97a0ebc9e2f6a826c2070d"
+  },
+  "e4_results": {
+    "arms": [
+      {
+        "all_delivered": 0,
+        "arm": "fixed",
+        "bridge_delivered": 0,
+        "bypass_probability_max": null,
+        "bypass_probability_min": null,
+        "bypass_selected": 0,
+        "changes": 0,
+        "choices": 0,
+        "completed": 1200,
+        "cost_difference_max_s": null,
+        "cost_difference_min_s": null,
+        "delivered_age_max_s": null,
+        "delivered_age_min_s": null,
+        "fast_access_good": 370,
+        "fast_access_total": 600,
+        "mean_elapsed_s": 436.6457291666667,
+        "mode_elapsed_ticks": {
+          "Bus": 4299612,
+          "Car": 10980304,
+          "Walk": 1487280
+        },
+        "partial_consider": 58521,
+        "requested": 1200,
+        "same_snapshot_ps_choice_changes": 0,
+        "state_sha256": "0c1a7eab5f53e40e3b620c352e36c87f451d0687d4754445162192988eb4bcd0",
+        "suffix_delivered": 0,
+        "truncated_ticks": 16767196
+      },
+      {
+        "all_delivered": 1350,
+        "arm": "narrow",
+        "bridge_delivered": 0,
+        "bypass_probability_max": 0.2745160693553852,
+        "bypass_probability_min": 0.2745160693553852,
+        "bypass_selected": 103,
+        "changes": 187,
+        "choices": 376,
+        "completed": 1200,
+        "cost_difference_max_s": 10.0,
+        "cost_difference_min_s": 10.0,
+        "delivered_age_max_s": 180.0,
+        "delivered_age_min_s": 2.0,
+        "fast_access_good": 323,
+        "fast_access_total": 600,
+        "mean_elapsed_s": 511.6273958333333,
+        "mode_elapsed_ticks": {
+          "Bus": 5115296,
+          "Car": 13043916,
+          "Walk": 1487280
+        },
+        "partial_consider": 59223,
+        "requested": 1200,
+        "same_snapshot_ps_choice_changes": 3,
+        "state_sha256": "c716b462d3fc5fa554a6d89d16954a76a99922878438e4ffbfdb76accb426e65",
+        "suffix_delivered": 0,
+        "truncated_ticks": 19646492
+      },
+      {
+        "all_delivered": 7086,
+        "arm": "stale",
+        "bridge_delivered": 385,
+        "bypass_probability_max": 0.34089033085104653,
+        "bypass_probability_min": 0.2745160693553852,
+        "bypass_selected": 103,
+        "changes": 187,
+        "choices": 376,
+        "completed": 1200,
+        "cost_difference_max_s": 10.0,
+        "cost_difference_min_s": 6.875,
+        "delivered_age_max_s": 1781.75,
+        "delivered_age_min_s": 600.375,
+        "fast_access_good": 323,
+        "fast_access_total": 600,
+        "mean_elapsed_s": 511.6273958333333,
+        "mode_elapsed_ticks": {
+          "Bus": 5115296,
+          "Car": 13043916,
+          "Walk": 1487280
+        },
+        "partial_consider": 59223,
+        "requested": 1200,
+        "same_snapshot_ps_choice_changes": 3,
+        "state_sha256": "c716b462d3fc5fa554a6d89d16954a76a99922878438e4ffbfdb76accb426e65",
+        "suffix_delivered": 581,
+        "truncated_ticks": 19646492
+      },
+      {
+        "all_delivered": 4383,
+        "arm": "wide",
+        "bridge_delivered": 182,
+        "bypass_probability_max": 0.3753508079167916,
+        "bypass_probability_min": 0.23652452083903874,
+        "bypass_selected": 103,
+        "changes": 187,
+        "choices": 376,
+        "completed": 1200,
+        "cost_difference_max_s": 12.0,
+        "cost_difference_min_s": 5.375,
+        "delivered_age_max_s": 180.0,
+        "delivered_age_min_s": 2.0,
+        "fast_access_good": 323,
+        "fast_access_total": 600,
+        "mean_elapsed_s": 511.6273958333333,
+        "mode_elapsed_ticks": {
+          "Bus": 5115296,
+          "Car": 13043916,
+          "Walk": 1487280
+        },
+        "partial_consider": 59223,
+        "requested": 1200,
+        "same_snapshot_ps_choice_changes": 3,
+        "state_sha256": "c716b462d3fc5fa554a6d89d16954a76a99922878438e4ffbfdb76accb426e65",
+        "suffix_delivered": 269,
+        "truncated_ticks": 19646492
+      },
+      {
+        "all_delivered": 4219,
+        "arm": "wide_future",
+        "bridge_delivered": 227,
+        "bypass_probability_max": 0.3753508079167916,
+        "bypass_probability_min": 0.23652452083903874,
+        "bypass_selected": 103,
+        "changes": 187,
+        "choices": 376,
+        "completed": 1200,
+        "cost_difference_max_s": 12.0,
+        "cost_difference_min_s": 5.375,
+        "delivered_age_max_s": 178.75,
+        "delivered_age_min_s": 2.125,
+        "fast_access_good": 323,
+        "fast_access_total": 600,
+        "mean_elapsed_s": 334.57177083333335,
+        "mode_elapsed_ticks": {
+          "Bus": 3423540,
+          "Car": 7936736,
+          "Walk": 1487280
+        },
+        "partial_consider": 58323,
+        "requested": 1200,
+        "same_snapshot_ps_choice_changes": 3,
+        "state_sha256": "70c604b52f5486951ce86e23d4421c712442b5a483ff1d9974b726cae099118f",
+        "suffix_delivered": 289,
+        "truncated_ticks": 12847556
+      },
+      {
+        "all_delivered": 4409,
+        "arm": "wide_no_ps",
+        "bridge_delivered": 181,
+        "bypass_probability_max": 0.36876933738359946,
+        "bypass_probability_min": 0.23147521650098238,
+        "bypass_selected": 100,
+        "changes": 186,
+        "choices": 376,
+        "completed": 1200,
+        "cost_difference_max_s": 12.0,
+        "cost_difference_min_s": 5.375,
+        "delivered_age_max_s": 179.375,
+        "delivered_age_min_s": 2.0,
+        "fast_access_good": 323,
+        "fast_access_total": 600,
+        "mean_elapsed_s": 513.3620833333333,
+        "mode_elapsed_ticks": {
+          "Bus": 5115880,
+          "Car": 13109944,
+          "Walk": 1487280
+        },
+        "partial_consider": 59157,
+        "requested": 1200,
+        "same_snapshot_ps_choice_changes": 0,
+        "state_sha256": "a931eefd8997fd516c78f87f8259430c5b5691dd646c94f0d5e25f2373997fd2",
+        "suffix_delivered": 269,
+        "truncated_ticks": 19713104
+      }
+    ],
+    "choices": 1880,
+    "future_prefix_equal": {
+      "changes": 121,
+      "choices": 248,
+      "passages": 2868,
+      "physical_events": 4800
+    },
+    "link_observations": 67680,
+    "owner_day_records": 6000,
+    "passages": 22392,
+    "route_changes": 934,
+    "scope": "independent raw causal history, path-size/logit, exact route/passages, manifest owner clocks, realized prefix audit; not independent full traffic integrator",
+    "wide_narrow_stale_physical_equal": true,
+    "wide_vs_no_ps_actual_different_runs": [
+      131,
+      415,
+      476
+    ]
+  },
+  "e5_results": {
+    "jump_freight_rows": 2808,
+    "jump_owner_day_records": 423000,
+    "jump_person_legs": 511650,
+    "jump_road_rank_rows": 432,
+    "jump_run_records": 327972,
+    "paired_primary_days": 24,
+    "same_law_primary_parity": true,
+    "scales": [
+      {
+        "bus_nominal_offset_legs": 300,
+        "bus_nominal_offset_max_s": 0.0,
+        "bus_nominal_offset_mean_s": 0.0,
+        "days": [
+          {
+            "bridge_ranks": [
+              2323200,
+              2323200,
+              2507520,
+              2507520
+            ],
+            "class_runs": {
+              "Bus": 300,
+              "Car": 720,
+              "Truck": 468
+            },
+            "completed": 1200,
+            "cross_side_legs": 608,
+            "day": 0,
+            "executed_steps": 210389,
+            "fast_access_good": 370,
+            "fast_access_total": 600,
+            "freight_mass_by_profile_g": [
+              494700,
+              505300
+            ],
+            "mean_elapsed_s": 436.6457291666667,
+            "mode_elapsed_ticks": {
+              "Bus": 4299612,
+              "Car": 10980304,
+              "Walk": 1487280
+            },
+            "new_activated": 14,
+            "peak_queue_slots": 748,
+            "qualifying_homes": 14,
+            "requested": 1200,
+            "runs": 1488,
+            "skipped_steps": 480811,
+            "transfer_operations": 85937,
+            "vehicles": 744
+          },
+          {
+            "bridge_ranks": [
+              2353920,
+              2353920,
+              2538240,
+              2538240
+            ],
+            "class_runs": {
+              "Bus": 300,
+              "Car": 748,
+              "Truck": 468
+            },
+            "completed": 1228,
+            "cross_side_legs": 624,
+            "day": 1,
+            "executed_steps": 217747,
+            "fast_access_good": 384,
+            "fast_access_total": 614,
+            "freight_mass_by_profile_g": [
+              494700,
+              505300
+            ],
+            "mean_elapsed_s": 427.65299267100977,
+            "mode_elapsed_ticks": {
+              "Bus": 4299612,
+              "Car": 11018160,
+              "Walk": 1487280
+            },
+            "new_activated": 14,
+            "peak_queue_slots": 748,
+            "qualifying_homes": 14,
+            "requested": 1228,
+            "runs": 1516,
+            "skipped_steps": 473453,
+            "transfer_operations": 86937,
+            "vehicles": 758
+          },
+          {
+            "bridge_ranks": [
+              2376960,
+              2376960,
+              2561280,
+              2561280
+            ],
+            "class_runs": {
+              "Bus": 300,
+              "Car": 776,
+              "Truck": 468
+            },
+            "completed": 1256,
+            "cross_side_legs": 636,
+            "day": 2,
+            "executed_steps": 221254,
+            "fast_access_good": 398,
+            "fast_access_total": 628,
+            "freight_mass_by_profile_g": [
+              494700,
+              505300
+            ],
+            "mean_elapsed_s": 418.9497412420382,
+            "mode_elapsed_ticks": {
+              "Bus": 4299612,
+              "Car": 11051536,
+              "Walk": 1487280
+            },
+            "new_activated": 0,
+            "peak_queue_slots": 748,
+            "qualifying_homes": 14,
+            "requested": 1256,
+            "runs": 1544,
+            "skipped_steps": 469946,
+            "transfer_operations": 87897,
+            "vehicles": 772
+          }
+        ],
+        "population": 1000,
+        "source_projection": [
+          {
+            "cdf_sup_vs_uniform": 0.021527777777777778,
+            "leg": 0,
+            "mode": "Bus",
+            "n": 100,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.01902777777777778,
+            "leg": 1,
+            "mode": "Bus",
+            "n": 100,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0043055555555555555,
+            "leg": 0,
+            "mode": "Car",
+            "n": 240,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0044444444444444444,
+            "leg": 1,
+            "mode": "Car",
+            "n": 240,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.03027777777777778,
+            "leg": 0,
+            "mode": "Walk",
+            "n": 60,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.02388888888888889,
+            "leg": 1,
+            "mode": "Walk",
+            "n": 60,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.095,
+            "leg": 0,
+            "mode": "Bus",
+            "n": 12,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.10305555555555555,
+            "leg": 1,
+            "mode": "Bus",
+            "n": 12,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.06,
+            "leg": 0,
+            "mode": "Car",
+            "n": 30,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.035277777777777776,
+            "leg": 1,
+            "mode": "Car",
+            "n": 30,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.13166666666666665,
+            "leg": 0,
+            "mode": "Walk",
+            "n": 8,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.135,
+            "leg": 1,
+            "mode": "Walk",
+            "n": 8,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.05092105263157895,
+            "leg": 0,
+            "mode": "Bus",
+            "n": 38,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0647953216374269,
+            "leg": 1,
+            "mode": "Bus",
+            "n": 38,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.029444444444444443,
+            "leg": 0,
+            "mode": "Car",
+            "n": 90,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.045,
+            "leg": 1,
+            "mode": "Car",
+            "n": 90,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.11255050505050505,
+            "leg": 0,
+            "mode": "Walk",
+            "n": 22,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.09931818181818182,
+            "leg": 1,
+            "mode": "Walk",
+            "n": 22,
+            "purpose": 2
+          }
+        ]
+      },
+      {
+        "bus_nominal_offset_legs": 3000,
+        "bus_nominal_offset_max_s": 6464.0,
+        "bus_nominal_offset_mean_s": 1362.1706666666666,
+        "days": [
+          {
+            "bridge_ranks": [
+              10218240,
+              10218240,
+              10356480,
+              10356480
+            ],
+            "class_runs": {
+              "Bus": 1146,
+              "Car": 7200,
+              "Truck": 468
+            },
+            "completed": 12000,
+            "cross_side_legs": 6016,
+            "day": 0,
+            "executed_steps": 238366,
+            "fast_access_good": 3189,
+            "fast_access_total": 6000,
+            "freight_mass_by_profile_g": [
+              494700,
+              505300
+            ],
+            "mean_elapsed_s": 624.7959583333334,
+            "mode_elapsed_ticks": {
+              "Bus": 68100124,
+              "Car": 157387764,
+              "Walk": 14433760
+            },
+            "new_activated": 49,
+            "peak_queue_slots": 3312,
+            "qualifying_homes": 7,
+            "requested": 12000,
+            "runs": 8814,
+            "skipped_steps": 452834,
+            "transfer_operations": 377659,
+            "vehicles": 4407
+          },
+          {
+            "bridge_ranks": [
+              10295040,
+              10295040,
+              10440960,
+              10440960
+            ],
+            "class_runs": {
+              "Bus": 1146,
+              "Car": 7298,
+              "Truck": 468
+            },
+            "completed": 12098,
+            "cross_side_legs": 6058,
+            "day": 1,
+            "executed_steps": 238366,
+            "fast_access_good": 3238,
+            "fast_access_total": 6049,
+            "freight_mass_by_profile_g": [
+              494700,
+              505300
+            ],
+            "mean_elapsed_s": 620.0386944122996,
+            "mode_elapsed_ticks": {
+              "Bus": 68100124,
+              "Car": 157505416,
+              "Walk": 14433760
+            },
+            "new_activated": 49,
+            "peak_queue_slots": 3312,
+            "qualifying_homes": 7,
+            "requested": 12098,
+            "runs": 8912,
+            "skipped_steps": 452834,
+            "transfer_operations": 381087,
+            "vehicles": 4456
+          },
+          {
+            "bridge_ranks": [
+              10402560,
+              10402560,
+              10548480,
+              10548480
+            ],
+            "class_runs": {
+              "Bus": 1146,
+              "Car": 7396,
+              "Truck": 468
+            },
+            "completed": 12196,
+            "cross_side_legs": 6114,
+            "day": 2,
+            "executed_steps": 238366,
+            "fast_access_good": 3287,
+            "fast_access_total": 6098,
+            "freight_mass_by_profile_g": [
+              494700,
+              505300
+            ],
+            "mean_elapsed_s": 615.3996084781895,
+            "mode_elapsed_ticks": {
+              "Bus": 68100124,
+              "Car": 157639352,
+              "Walk": 14433760
+            },
+            "new_activated": 0,
+            "peak_queue_slots": 3312,
+            "qualifying_homes": 7,
+            "requested": 12196,
+            "runs": 9010,
+            "skipped_steps": 452834,
+            "transfer_operations": 384676,
+            "vehicles": 4505
+          }
+        ],
+        "population": 10000,
+        "source_projection": [
+          {
+            "cdf_sup_vs_uniform": 0.009222222222222222,
+            "leg": 0,
+            "mode": "Bus",
+            "n": 1000,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.006833333333333334,
+            "leg": 1,
+            "mode": "Bus",
+            "n": 1000,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0008333333333333334,
+            "leg": 0,
+            "mode": "Car",
+            "n": 2400,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0006944444444444445,
+            "leg": 1,
+            "mode": "Car",
+            "n": 2400,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.004583333333333333,
+            "leg": 0,
+            "mode": "Walk",
+            "n": 600,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.004861111111111111,
+            "leg": 1,
+            "mode": "Walk",
+            "n": 600,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.025722222222222223,
+            "leg": 0,
+            "mode": "Bus",
+            "n": 125,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.02422222222222222,
+            "leg": 1,
+            "mode": "Bus",
+            "n": 125,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.010833333333333334,
+            "leg": 0,
+            "mode": "Car",
+            "n": 300,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.010277777777777778,
+            "leg": 1,
+            "mode": "Car",
+            "n": 300,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.03111111111111111,
+            "leg": 0,
+            "mode": "Walk",
+            "n": 75,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.03805555555555556,
+            "leg": 1,
+            "mode": "Walk",
+            "n": 75,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0135,
+            "leg": 0,
+            "mode": "Bus",
+            "n": 375,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0165,
+            "leg": 1,
+            "mode": "Bus",
+            "n": 375,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0030555555555555557,
+            "leg": 0,
+            "mode": "Car",
+            "n": 900,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.002777777777777778,
+            "leg": 1,
+            "mode": "Car",
+            "n": 900,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.006111111111111111,
+            "leg": 0,
+            "mode": "Walk",
+            "n": 225,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.008055555555555555,
+            "leg": 1,
+            "mode": "Walk",
+            "n": 225,
+            "purpose": 2
+          }
+        ]
+      },
+      {
+        "bus_nominal_offset_legs": 9000,
+        "bus_nominal_offset_max_s": 7040.0,
+        "bus_nominal_offset_mean_s": 1769.0773333333334,
+        "days": [
+          {
+            "bridge_ranks": [
+              24641280,
+              24641280,
+              24364800,
+              24364800
+            ],
+            "class_runs": {
+              "Bus": 1344,
+              "Car": 21600,
+              "Truck": 468
+            },
+            "completed": 36000,
+            "cross_side_legs": 18016,
+            "day": 0,
+            "executed_steps": 239860,
+            "fast_access_good": 9588,
+            "fast_access_total": 18000,
+            "freight_mass_by_profile_g": [
+              494700,
+              505300
+            ],
+            "mean_elapsed_s": 731.1594375,
+            "mode_elapsed_ticks": {
+              "Bus": 237490888,
+              "Car": 561462344,
+              "Walk": 43342440
+            },
+            "new_activated": 171,
+            "peak_queue_slots": 8388,
+            "qualifying_homes": 9,
+            "requested": 36000,
+            "runs": 23412,
+            "skipped_steps": 451340,
+            "transfer_operations": 910870,
+            "vehicles": 11706
+          },
+          {
+            "bridge_ranks": [
+              24956160,
+              24956160,
+              24672000,
+              24672000
+            ],
+            "class_runs": {
+              "Bus": 1344,
+              "Car": 21942,
+              "Truck": 468
+            },
+            "completed": 36342,
+            "cross_side_legs": 18178,
+            "day": 1,
+            "executed_steps": 239860,
+            "fast_access_good": 9759,
+            "fast_access_total": 18171,
+            "freight_mass_by_profile_g": [
+              494700,
+              505300
+            ],
+            "mean_elapsed_s": 724.6550925925926,
+            "mode_elapsed_ticks": {
+              "Bus": 237495692,
+              "Car": 561895160,
+              "Walk": 43342440
+            },
+            "new_activated": 171,
+            "peak_queue_slots": 8388,
+            "qualifying_homes": 9,
+            "requested": 36342,
+            "runs": 23754,
+            "skipped_steps": 451340,
+            "transfer_operations": 923382,
+            "vehicles": 11877
+          },
+          {
+            "bridge_ranks": [
+              25301760,
+              25301760,
+              25017600,
+              25017600
+            ],
+            "class_runs": {
+              "Bus": 1344,
+              "Car": 22284,
+              "Truck": 468
+            },
+            "completed": 36684,
+            "cross_side_legs": 18358,
+            "day": 2,
+            "executed_steps": 239860,
+            "fast_access_good": 9930,
+            "fast_access_total": 18342,
+            "freight_mass_by_profile_g": [
+              494700,
+              505300
+            ],
+            "mean_elapsed_s": 718.2848721513467,
+            "mode_elapsed_ticks": {
+              "Bus": 237496172,
+              "Car": 562347380,
+              "Walk": 43342440
+            },
+            "new_activated": 0,
+            "peak_queue_slots": 8388,
+            "qualifying_homes": 9,
+            "requested": 36684,
+            "runs": 24096,
+            "skipped_steps": 451340,
+            "transfer_operations": 936069,
+            "vehicles": 12048
+          }
+        ],
+        "population": 30000,
+        "source_projection": [
+          {
+            "cdf_sup_vs_uniform": 0.006194444444444444,
+            "leg": 0,
+            "mode": "Bus",
+            "n": 3000,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0095,
+            "leg": 1,
+            "mode": "Bus",
+            "n": 3000,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0001388888888888889,
+            "leg": 0,
+            "mode": "Car",
+            "n": 7200,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0001388888888888889,
+            "leg": 1,
+            "mode": "Car",
+            "n": 7200,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.001388888888888889,
+            "leg": 0,
+            "mode": "Walk",
+            "n": 1800,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0016666666666666668,
+            "leg": 1,
+            "mode": "Walk",
+            "n": 1800,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.011111111111111112,
+            "leg": 0,
+            "mode": "Bus",
+            "n": 375,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0145,
+            "leg": 1,
+            "mode": "Bus",
+            "n": 375,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0033333333333333335,
+            "leg": 0,
+            "mode": "Car",
+            "n": 900,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.002777777777777778,
+            "leg": 1,
+            "mode": "Car",
+            "n": 900,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.007222222222222222,
+            "leg": 0,
+            "mode": "Walk",
+            "n": 225,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0075,
+            "leg": 1,
+            "mode": "Walk",
+            "n": 225,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.008388888888888888,
+            "leg": 0,
+            "mode": "Bus",
+            "n": 1125,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.012944444444444444,
+            "leg": 1,
+            "mode": "Bus",
+            "n": 1125,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0012962962962962963,
+            "leg": 0,
+            "mode": "Car",
+            "n": 2700,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.001851851851851852,
+            "leg": 1,
+            "mode": "Car",
+            "n": 2700,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.004814814814814815,
+            "leg": 0,
+            "mode": "Walk",
+            "n": 675,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0043518518518518515,
+            "leg": 1,
+            "mode": "Walk",
+            "n": 675,
+            "purpose": 2
+          }
+        ]
+      },
+      {
+        "bus_nominal_offset_legs": 30000,
+        "bus_nominal_offset_max_s": 7040.0,
+        "bus_nominal_offset_mean_s": 1942.7354666666668,
+        "days": [
+          {
+            "bridge_ranks": [
+              73685760,
+              73685760,
+              73839360,
+              73839360
+            ],
+            "class_runs": {
+              "Bus": 1792,
+              "Car": 72000,
+              "Truck": 468
+            },
+            "completed": 120000,
+            "cross_side_legs": 60000,
+            "day": 0,
+            "executed_steps": 261495,
+            "fast_access_good": 30612,
+            "fast_access_total": 60000,
+            "freight_mass_by_profile_g": [
+              494700,
+              505300
+            ],
+            "mean_elapsed_s": 1356.8582166666667,
+            "mode_elapsed_ticks": {
+              "Bus": 1502429316,
+              "Car": 3563458876,
+              "Walk": 144447360
+            },
+            "new_activated": 441,
+            "peak_queue_slots": 22096,
+            "qualifying_homes": 7,
+            "requested": 120000,
+            "runs": 74260,
+            "skipped_steps": 429705,
+            "transfer_operations": 2801601,
+            "vehicles": 37130
+          },
+          {
+            "bridge_ranks": [
+              74545920,
+              74545920,
+              74699520,
+              74699520
+            ],
+            "class_runs": {
+              "Bus": 1792,
+              "Car": 72882,
+              "Truck": 468
+            },
+            "completed": 120882,
+            "cross_side_legs": 60448,
+            "day": 1,
+            "executed_steps": 261529,
+            "fast_access_good": 31053,
+            "fast_access_total": 60441,
+            "freight_mass_by_profile_g": [
+              494700,
+              505300
+            ],
+            "mean_elapsed_s": 1347.2945744610447,
+            "mode_elapsed_ticks": {
+              "Bus": 1502446840,
+              "Car": 3564743008,
+              "Walk": 144447360
+            },
+            "new_activated": 441,
+            "peak_queue_slots": 22096,
+            "qualifying_homes": 7,
+            "requested": 120882,
+            "runs": 75142,
+            "skipped_steps": 429671,
+            "transfer_operations": 2834863,
+            "vehicles": 37571
+          },
+          {
+            "bridge_ranks": [
+              75383040,
+              75383040,
+              75528960,
+              75528960
+            ],
+            "class_runs": {
+              "Bus": 1792,
+              "Car": 73764,
+              "Truck": 468
+            },
+            "completed": 121764,
+            "cross_side_legs": 60882,
+            "day": 2,
+            "executed_steps": 261529,
+            "fast_access_good": 31494,
+            "fast_access_total": 60882,
+            "freight_mass_by_profile_g": [
+              494700,
+              505300
+            ],
+            "mean_elapsed_s": 1337.8656170953648,
+            "mode_elapsed_ticks": {
+              "Bus": 1502466844,
+              "Car": 3566009604,
+              "Walk": 144447360
+            },
+            "new_activated": 0,
+            "peak_queue_slots": 22096,
+            "qualifying_homes": 7,
+            "requested": 121764,
+            "runs": 76024,
+            "skipped_steps": 429671,
+            "transfer_operations": 2867432,
+            "vehicles": 38012
+          }
+        ],
+        "population": 100000,
+        "source_projection": [
+          {
+            "cdf_sup_vs_uniform": 0.0054555555555555555,
+            "leg": 0,
+            "mode": "Bus",
+            "n": 10000,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.00395,
+            "leg": 1,
+            "mode": "Bus",
+            "n": 10000,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.00020833333333333335,
+            "leg": 0,
+            "mode": "Car",
+            "n": 24000,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.00018055555555555555,
+            "leg": 1,
+            "mode": "Car",
+            "n": 24000,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.00047222222222222224,
+            "leg": 0,
+            "mode": "Walk",
+            "n": 6000,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.00044444444444444447,
+            "leg": 1,
+            "mode": "Walk",
+            "n": 6000,
+            "purpose": 0
+          },
+          {
+            "cdf_sup_vs_uniform": 0.01168888888888889,
+            "leg": 0,
+            "mode": "Bus",
+            "n": 1250,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.01168888888888889,
+            "leg": 1,
+            "mode": "Bus",
+            "n": 1250,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0018333333333333333,
+            "leg": 0,
+            "mode": "Car",
+            "n": 3000,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0016111111111111111,
+            "leg": 1,
+            "mode": "Car",
+            "n": 3000,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0032222222222222222,
+            "leg": 0,
+            "mode": "Walk",
+            "n": 750,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.004333333333333333,
+            "leg": 1,
+            "mode": "Walk",
+            "n": 750,
+            "purpose": 1
+          },
+          {
+            "cdf_sup_vs_uniform": 0.007588888888888889,
+            "leg": 0,
+            "mode": "Bus",
+            "n": 3750,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.010333333333333333,
+            "leg": 1,
+            "mode": "Bus",
+            "n": 3750,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0006666666666666666,
+            "leg": 0,
+            "mode": "Car",
+            "n": 9000,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0005,
+            "leg": 1,
+            "mode": "Car",
+            "n": 9000,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0028333333333333335,
+            "leg": 0,
+            "mode": "Walk",
+            "n": 2250,
+            "purpose": 2
+          },
+          {
+            "cdf_sup_vs_uniform": 0.0016666666666666668,
+            "leg": 1,
+            "mode": "Walk",
+            "n": 2250,
+            "purpose": 2
+          }
+        ]
+      }
+    ],
+    "scope": "Independent receipt and exact source/rank/owner/activation reconstruction on four primary jump arms, plus full-source and normalized-epoch structural equality of paired full arms; not independent traffic integration"
+  },
+  "e5_timing": {
+    "scope": "three alternating fresh process pairs per size; full versus exact empty jump, same physical receipt, includes detailed audit serialization; per-phase sum medians not additive decomposition of process median",
+    "scales": [
+      {
+        "population": 1000,
+        "policies": {
+          "jump": {
+            "wall_s": [
+              0.49,
+              0.54,
+              0.5
+            ],
+            "rss_kib": [
+              23916,
+              23548,
+              23348
+            ],
+            "median_wall_s": 0.5,
+            "median_rss_kib": 23548,
+            "phase_median_3day_s": {
+              "growth": 1.1431e-05,
+              "input_service_route_build": 0.001229499,
+              "owner_walk_access_boundary": 0.000366548,
+              "physical_ledger_digest": 0.006447803,
+              "receipt_assembly": 0.006121734,
+              "road_advance": 0.45162545,
+              "road_settle_validate": 0.00214444,
+              "road_setup": 0.004756546
+            },
+            "base_build_median_s": 0.007848066,
+            "executed_steps": 649390,
+            "skipped_steps": 1424210,
+            "transfer_operations": 260771,
+            "peak_queue_slots": 748
+          },
+          "full": {
+            "wall_s": [
+              1.4,
+              1.41,
+              1.39
+            ],
+            "rss_kib": [
+              23828,
+              23792,
+              23940
+            ],
+            "median_wall_s": 1.4,
+            "median_rss_kib": 23828,
+            "phase_median_3day_s": {
+              "growth": 1.1513e-05,
+              "input_service_route_build": 0.0013252,
+              "owner_walk_access_boundary": 0.00035327199999999996,
+              "physical_ledger_digest": 0.006267208,
+              "receipt_assembly": 0.005727933,
+              "road_advance": 1.354073541,
+              "road_settle_validate": 0.0022083700000000003,
+              "road_setup": 0.0046830959999999994
+            },
+            "base_build_median_s": 0.007696929,
+            "executed_steps": 2073600,
+            "skipped_steps": 0,
+            "transfer_operations": 260771,
+            "peak_queue_slots": 748
+          }
+        },
+        "wall_ratio_full_over_jump": 2.8,
+        "road_advance_ratio": 2.9982224008855125
+      },
+      {
+        "population": 10000,
+        "policies": {
+          "jump": {
+            "wall_s": [
+              0.88,
+              0.89,
+              0.99
+            ],
+            "rss_kib": [
+              142176,
+              142092,
+              141768
+            ],
+            "median_wall_s": 0.89,
+            "median_rss_kib": 142092,
+            "phase_median_3day_s": {
+              "growth": 0.000102222,
+              "input_service_route_build": 0.008862635,
+              "owner_walk_access_boundary": 0.002984116,
+              "physical_ledger_digest": 0.040882442,
+              "receipt_assembly": 0.047212423,
+              "road_advance": 0.560542911,
+              "road_settle_validate": 0.016846672,
+              "road_setup": 0.03391528
+            },
+            "base_build_median_s": 0.011838676,
+            "executed_steps": 715098,
+            "skipped_steps": 1358502,
+            "transfer_operations": 1143422,
+            "peak_queue_slots": 3312
+          },
+          "full": {
+            "wall_s": [
+              1.73,
+              1.75,
+              1.74
+            ],
+            "rss_kib": [
+              142008,
+              141928,
+              141864
+            ],
+            "median_wall_s": 1.74,
+            "median_rss_kib": 141928,
+            "phase_median_3day_s": {
+              "growth": 0.000103387,
+              "input_service_route_build": 0.010175954000000001,
+              "owner_walk_access_boundary": 0.002759589,
+              "physical_ledger_digest": 0.040772842000000004,
+              "receipt_assembly": 0.050989665,
+              "road_advance": 1.408884558,
+              "road_settle_validate": 0.016760475,
+              "road_setup": 0.033118978
+            },
+            "base_build_median_s": 0.012243626,
+            "executed_steps": 2073600,
+            "skipped_steps": 0,
+            "transfer_operations": 1143422,
+            "peak_queue_slots": 3312
+          }
+        },
+        "wall_ratio_full_over_jump": 1.9550561797752808,
+        "road_advance_ratio": 2.5134285535545735
+      },
+      {
+        "population": 30000,
+        "policies": {
+          "jump": {
+            "wall_s": [
+              1.71,
+              1.77,
+              1.62
+            ],
+            "rss_kib": [
+              394272,
+              394888,
+              394980
+            ],
+            "median_wall_s": 1.71,
+            "median_rss_kib": 394888,
+            "phase_median_3day_s": {
+              "growth": 0.000349705,
+              "input_service_route_build": 0.029139706,
+              "owner_walk_access_boundary": 0.008968125,
+              "physical_ledger_digest": 0.132793469,
+              "receipt_assembly": 0.151842957,
+              "road_advance": 0.696494653,
+              "road_settle_validate": 0.04735106,
+              "road_setup": 0.096325365
+            },
+            "base_build_median_s": 0.024160398,
+            "executed_steps": 719580,
+            "skipped_steps": 1354020,
+            "transfer_operations": 2770321,
+            "peak_queue_slots": 8388
+          },
+          "full": {
+            "wall_s": [
+              2.43,
+              2.65,
+              2.62
+            ],
+            "rss_kib": [
+              395220,
+              394480,
+              393940
+            ],
+            "median_wall_s": 2.62,
+            "median_rss_kib": 394480,
+            "phase_median_3day_s": {
+              "growth": 0.000365204,
+              "input_service_route_build": 0.028943603000000002,
+              "owner_walk_access_boundary": 0.009249242,
+              "physical_ledger_digest": 0.12495885,
+              "receipt_assembly": 0.14402536999999999,
+              "road_advance": 1.611174662,
+              "road_settle_validate": 0.043288122,
+              "road_setup": 0.093670067
+            },
+            "base_build_median_s": 0.024523478,
+            "executed_steps": 2073600,
+            "skipped_steps": 0,
+            "transfer_operations": 2770321,
+            "peak_queue_slots": 8388
+          }
+        },
+        "wall_ratio_full_over_jump": 1.5321637426900585,
+        "road_advance_ratio": 2.313262068933643
+      },
+      {
+        "population": 100000,
+        "policies": {
+          "jump": {
+            "wall_s": [
+              4.47,
+              4.48,
+              4.55
+            ],
+            "rss_kib": [
+              1275984,
+              1275988,
+              1275424
+            ],
+            "median_wall_s": 4.48,
+            "median_rss_kib": 1275984,
+            "phase_median_3day_s": {
+              "growth": 0.0010877390000000001,
+              "input_service_route_build": 0.096560784,
+              "owner_walk_access_boundary": 0.039574797,
+              "physical_ledger_digest": 0.42730747,
+              "receipt_assembly": 0.472783163,
+              "road_advance": 1.087280667,
+              "road_settle_validate": 0.15511578,
+              "road_setup": 0.320081999
+            },
+            "base_build_median_s": 0.068224115,
+            "executed_steps": 784553,
+            "skipped_steps": 1289047,
+            "transfer_operations": 8503896,
+            "peak_queue_slots": 22096
+          },
+          "full": {
+            "wall_s": [
+              5.28,
+              5.25,
+              5.23
+            ],
+            "rss_kib": [
+              1275596,
+              1276020,
+              1275352
+            ],
+            "median_wall_s": 5.25,
+            "median_rss_kib": 1275596,
+            "phase_median_3day_s": {
+              "growth": 0.001066929,
+              "input_service_route_build": 0.100123725,
+              "owner_walk_access_boundary": 0.039589349999999995,
+              "physical_ledger_digest": 0.429352165,
+              "receipt_assembly": 0.47275857899999996,
+              "road_advance": 1.92853336,
+              "road_settle_validate": 0.156236177,
+              "road_setup": 0.321984341
+            },
+            "base_build_median_s": 0.066433291,
+            "executed_steps": 2073600,
+            "skipped_steps": 0,
+            "transfer_operations": 8503896,
+            "peak_queue_slots": 22096
+          }
+        },
+        "wall_ratio_full_over_jump": 1.1718749999999998,
+        "road_advance_ratio": 1.7737217431826187
+      }
+    ]
+  }
+}
