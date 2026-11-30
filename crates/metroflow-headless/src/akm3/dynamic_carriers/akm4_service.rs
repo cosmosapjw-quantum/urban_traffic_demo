@@ -3,7 +3,6 @@
 use super::*;
 use crate::service_feasibility as src;
 use serde_json::{json, Value};
-use std::time::Instant;
 
 const CASES: [&str; 3] = [
     "valley_weekday_s7",
@@ -800,5 +799,15 @@ mod tests {
             .iter()
             .any(|p| !check_schedule(&p.selected, 43200, 75600, s.dwell_s)));
         assert_eq!(a.trips.len(), 24 + 2 * s.pairs.len());
+    }
+    #[test]
+    fn empty_jump_and_indexed_manifest_match_existing_full_step_reference() {
+        for name in ["robust_clear", "scarce_red"] {
+            let x = small(name, 4).unwrap();
+            let a = execute(&x, CalendarMode::Indexed, None, None).unwrap();
+            let b = execute5(&x, None, None).unwrap();
+            assert_eq!(a.physical, b.physical, "{name}");
+            assert!(b.skipped_steps > 0);
+        }
     }
 }
