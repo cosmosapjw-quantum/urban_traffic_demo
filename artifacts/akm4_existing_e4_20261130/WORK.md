@@ -37,3 +37,6 @@ C5 tests then implementation, C6 native alias, C7 six fixed arms under resource 
 
 ## C5: actual implementation
 Focused canonical quantile RED then GREEN, two focused native tests pass, release build succeeded. Existing E3 owner metrics shared with E4 adapter; actual K07 Session adds observational full/partial/repeat counters and indexed runner, old unindexed API/output retained. Existing causal::Information and causal_routing::Routing directly consumed by native Rust policy. Only whole cross-side car suffix changes; fixed initial paths and manifest. No V03 update.
+
+## C6: native launcher
+Existing native registry alias akm4-e4; control tests and release build pass, original scheduler still 09 closed and empty ready. No new research node or frontend scientific computation.
