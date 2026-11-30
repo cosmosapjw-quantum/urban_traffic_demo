@@ -74,6 +74,7 @@ const BACKENDS: &[(&str, &str)] = &[
     ("akm4-ready-dispatch", "metroflow-akm4-ready-dispatch"),
     ("akm4-adaptive-split", "metroflow-akm4-adaptive-split"),
     ("akm4-remerge", "metroflow-akm4-remerge"),
+    ("akm4-e3", "metroflow-akm4-e3"),
     ("two-speed", "metroflow-two-speed"),
     ("active-meso", "metroflow-two-speed"),
 ];

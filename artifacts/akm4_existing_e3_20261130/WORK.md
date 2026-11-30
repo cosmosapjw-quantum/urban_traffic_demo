@@ -42,3 +42,6 @@ C5 native child and focused RED/GREEN, C6 existing native launcher alias, C7 fro
 
 ## C5: native implementation
 Actual RED then GREEN for exact access threshold; three focused tests pass, release build passes. K09 master registry, actual K07 indexed road/carrier transition, authored independent walking, same original profile/freight, explicit day/observation/update clocks, stationary activation and bounded destination opportunities. Quiescent boundary checks all owners, fleet, cargo, matured road history. Native checkpoint binds source and replays actual prefix. No production transition or prior DAG change.
+
+## C6: existing native launcher
+Added dispatch alias for the original E3 work, not a scheduler node. All control tests pass and existing cycle09 remains active closed with no ready stage. Python launcher unchanged; no new PLAN or cycle ID.
