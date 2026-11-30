@@ -28,3 +28,6 @@ Actual backed E3 1k/100k b1g1 and E4 wide run byte-identical to prior archived d
 
 ## C2: shared state adapter
 Keep common E3 day_input/owner_rows/metrics/activate and K07 step. Extend only allowed N, profile variant and measured execution path. Preserve E3 old schema/output, bypass, schedules, cutoff and physical identity. Full mode same manifest index/fused old budgets; disables only exact idle jump. Separate deterministic raw epoch/audit from timings. No dynamic route search.
+
+## C3: compact reproducible evidence
+Record actual per-run class/path, owner payload association, terminal rank/status and depart/arrival, actual vehicle/cargo return, expected edge ledger from actual completed runs, cut upper bound, phase timings and Work; person rows from E3. Independent audit checks source profile support, empirical uniform-reference CDF and shared bus schedule projection, distinct original freight gram IDs; no original OD equivalence. Deterministic semantic comparison excludes only work fields and timing. All 24 primary physical days or explicit blocked disposition.
