@@ -249,7 +249,8 @@ fn idle_target(x: &Input, s: &State, cal: &[usize], sc: &Scratch) -> Option<u64>
         None
     }
 }
-fn run_road(x: &Input) -> Result<(State, u64, u64)> {
+fn run_road(x: &Input, jump: bool) -> Result<(State, u64, u64, Work, [f64; 3])> {
+    let t0 = std::time::Instant::now();
     let mut s = State::new(x)?;
     let cal = order(x);
     let mut sc = Scratch::new(x.edges.len());
@@ -258,8 +259,14 @@ fn run_road(x: &Input) -> Result<(State, u64, u64)> {
     let mut work = Work::default();
     let mut executed = 0;
     let mut skipped = 0;
+    let setup = t0.elapsed().as_secs_f64();
+    let t1 = std::time::Instant::now();
     while s.tick < x.horizon {
-        if let Some(next) = idle_target(x, &s, &cal, &sc) {
+        if let Some(next) = if jump {
+            idle_target(x, &s, &cal, &sc)
+        } else {
+            None
+        } {
             let n = (next - s.tick) / x.step;
             for d in &mut s.ds {
                 d.advance_empty(n as usize)?;
@@ -272,13 +279,21 @@ fn run_road(x: &Input) -> Result<(State, u64, u64)> {
             executed += 1;
         }
     }
+    let advance = t1.elapsed().as_secs_f64();
+    let t2 = std::time::Instant::now();
     s.settle_indexed(x, sc.manifest.as_mut().unwrap())?;
     s.validate(x)?;
     need(
         executed + skipped == work.steps && work.steps == DAY / x.step,
         "daily work partition",
     )?;
-    Ok((s, executed, skipped))
+    Ok((
+        s,
+        executed,
+        skipped,
+        work,
+        [setup, advance, t2.elapsed().as_secs_f64()],
+    ))
 }
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 struct Boundary {
@@ -416,11 +431,27 @@ pub fn e4_observables(p: &Plan, physical: &Physical) -> Result<Value> {
     Ok(json!({"rows":rows,"metrics":m,"source_od_sha256":digest}))
 }
 fn epoch(base: &Plan, extra: &[usize], bypass: bool, feedback: bool, day: usize) -> Result<Epoch> {
+    Ok(epoch_measured(base, extra, bypass, feedback, day, true, false)?.0)
+}
+fn epoch_measured(
+    base: &Plan,
+    extra: &[usize],
+    bypass: bool,
+    feedback: bool,
+    day: usize,
+    jump: bool,
+    detail: bool,
+) -> Result<(Epoch, Value)> {
+    let t0 = std::time::Instant::now();
     let p = day_input(base, extra, bypass, day)?;
-    let (s, executed, skipped) = run_road(&p.road)?;
+    let input_s = t0.elapsed().as_secs_f64();
+    let (s, executed, skipped, work, road_times) = run_road(&p.road, jump)?;
+    let t1 = std::time::Instant::now();
     let rows = owner_rows(&p, &s.people)?;
     let m = metrics(&rows)?;
     let bd = boundary(&p.road, &s, m.completed == m.requested)?;
+    let owner_s = t1.elapsed().as_secs_f64();
+    let t2 = std::time::Instant::now();
     let new = if bd.quiescent && day < 2 {
         activate(&base.residents, extra, &m.access, feedback)?
     } else {
@@ -430,37 +461,95 @@ fn epoch(base: &Plan, extra: &[usize], bypass: bool, feedback: bool, day: usize)
     for &i in extra.iter().chain(&new) {
         cap[destination(i, base.residents[i].home)] += 1;
     }
+    let growth_s = t2.elapsed().as_secs_f64();
+    let t3 = std::time::Instant::now();
     let digest = sha(&rows
         .iter()
         .map(|r| (&r.0, &r.1, &r.2, &r.3, &r.4))
         .collect::<Vec<_>>())?;
     let ph = physical(&p.road, &s)?;
-    Ok(Epoch {
-        day,
-        absolute_start_tick: p.road.absolute_start,
-        observation_tick: p.road.absolute_start + NOON,
-        update_tick: p.road.absolute_start + DAY,
-        topology_sha256: p.topology_sha256,
-        input_sha256: ph.input_sha.clone(),
-        physical_sha256: ph.state_sha.clone(),
-        source_od_sha256: digest,
-        rows,
-        metrics: m,
-        extra_before: extra.to_vec(),
-        activated_after: new,
-        destination_spare_used: cap,
-        boundary: bd,
-        road_totals: ph.road_totals,
-        physical_runs: p.road.trips.len(),
-        physical_vehicles: p.road.vehicle_ids.len(),
-        road_completed_runs: ph.completed_runs,
-        road_cancelled_runs: ph.cancelled_runs,
-        road_active_runs: ph.active_runs,
-        cargo_requested_g: ph.requested_cargo_g,
-        cargo_delivered_g: ph.delivered_cargo_g,
-        executed_steps: executed,
-        skipped_steps: skipped,
-    })
+    let ledger_s = t3.elapsed().as_secs_f64();
+    let detail_json = if detail {
+        let t4 = std::time::Instant::now();
+        // Preserve raw source/terminal association without duplicating all State history.
+        let runs = p
+            .road
+            .trips
+            .iter()
+            .zip(&s.runs)
+            .map(|(r, v)| {
+                json!([
+                    r.class,
+                    r.vehicle,
+                    r.from,
+                    r.to,
+                    r.path,
+                    r.depart,
+                    r.seats_q,
+                    r.cargo_g,
+                    v.status,
+                    v.delivered,
+                    v.actual_depart,
+                    v.actual_arrival,
+                    v.boarded,
+                    v.loaded
+                ])
+            })
+            .collect::<Vec<_>>();
+        let owners = p
+            .road
+            .people
+            .iter()
+            .map(|q| json!([q.id, q.class, q.q, q.legs]))
+            .collect::<Vec<_>>();
+        let freight = p
+            .road
+            .cargo
+            .iter()
+            .zip(&s.cargo)
+            .map(|(q, v)| json!([q.id, q.grams, q.run, q.ready, v]))
+            .collect::<Vec<_>>();
+        let source = json!({"stops":p.road.stops,"edges":p.road.edges,"incidents":p.road.incidents,
+            "run_rows":runs,"road_owners":owners,"freight":freight,"vehicles":s.vehicles,
+            "car_ledger":ph.car,"bus_ledger":ph.bus,"road_cumulative":ph.road_totals,
+            "event_count":s.events.len(),"pending":ph.pending,"queues":ph.queues});
+        let evidence_s = t4.elapsed().as_secs_f64();
+        json!({"source":source,"work":work,"phase_s":{"input_service_route_build":input_s,
+            "road_setup":road_times[0],"road_advance":road_times[1],"road_settle_validate":road_times[2],
+            "owner_walk_access_boundary":owner_s,"growth":growth_s,"physical_ledger_digest":ledger_s,
+            "receipt_assembly":evidence_s}})
+    } else {
+        Value::Null
+    };
+    Ok((
+        Epoch {
+            day,
+            absolute_start_tick: p.road.absolute_start,
+            observation_tick: p.road.absolute_start + NOON,
+            update_tick: p.road.absolute_start + DAY,
+            topology_sha256: p.topology_sha256,
+            input_sha256: ph.input_sha.clone(),
+            physical_sha256: ph.state_sha.clone(),
+            source_od_sha256: digest,
+            rows,
+            metrics: m,
+            extra_before: extra.to_vec(),
+            activated_after: new,
+            destination_spare_used: cap,
+            boundary: bd,
+            road_totals: ph.road_totals,
+            physical_runs: p.road.trips.len(),
+            physical_vehicles: p.road.vehicle_ids.len(),
+            road_completed_runs: ph.completed_runs,
+            road_cancelled_runs: ph.cancelled_runs,
+            road_active_runs: ph.active_runs,
+            cargo_requested_g: ph.requested_cargo_g,
+            cargo_delivered_g: ph.delivered_cargo_g,
+            executed_steps: executed,
+            skipped_steps: skipped,
+        },
+        detail_json,
+    ))
 }
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 struct Arm {
@@ -475,7 +564,10 @@ struct Arm {
     release_accepted: bool,
 }
 fn build_base(raw: &[u8], n: usize) -> Result<Plan> {
-    need(matches!(n, 1000 | 100000), "registered population")?;
+    need(
+        matches!(n, 1000 | 10000 | 30000 | 100000),
+        "registered population",
+    )?;
     build(
         Config {
             population: n,
@@ -600,9 +692,78 @@ pub fn command(a: &[String]) -> Result<Value> {
     };
     serde_json::to_value(arm).map_err(|e| e.to_string())
 }
+/// E5 existing scale experiment. Same physical model; the only execution toggle
+/// is the zero-event jump. Timings and work counters are not semantic identity.
+pub fn scale_command(a: &[String]) -> Result<Value> {
+    let [mode, path, n, policy] = a else {
+        return Err("usage run MANIFEST N jump|full".into());
+    };
+    need(mode == "run", "scale command")?;
+    let n = n.parse::<usize>().map_err(|_| "population")?;
+    let jump = match policy.as_str() {
+        "jump" => true,
+        "full" => false,
+        _ => return Err("scale work policy".into()),
+    };
+    let raw = fs::read(path).map_err(|e| e.to_string())?;
+    let t0 = std::time::Instant::now();
+    let base = build_base(&raw, n)?;
+    let base_build_s = t0.elapsed().as_secs_f64();
+    let mut epochs = vec![];
+    let mut profiles = vec![];
+    let mut extra = vec![];
+    let mut semantic = vec![];
+    for day in 0..3 {
+        let (e, p) = epoch_measured(&base, &extra, true, true, day, jump, true)?;
+        let mut norm = e.clone();
+        norm.executed_steps = 0;
+        norm.skipped_steps = 0;
+        semantic.push(sha(&(&norm, &p["source"]))?);
+        extra.extend(&e.activated_after);
+        let proceed = e.boundary.quiescent;
+        epochs.push(e);
+        profiles.push(p);
+        if !proceed {
+            break;
+        }
+    }
+    let done = epochs.len() == 3 && epochs.iter().all(|e| e.boundary.quiescent);
+    let arm = Arm {
+        schema: E3.into(),
+        population: n,
+        bypass: true,
+        feedback: true,
+        source_sha256: hash_bytes(&raw),
+        initial_registry_sha256: sha(&base.residents)?,
+        status: if done {
+            "COMPLETE_THREE_DAYS".into()
+        } else {
+            "BLOCKED_AT_DAY_BOUNDARY".into()
+        },
+        epochs,
+        release_accepted: false,
+    };
+    Ok(
+        json!({"schema":"akm4-e5-connected-scale-v0","policy":policy,"arm":arm,
+        "base_build_s":base_build_s,"semantic_epoch_sha256":semantic,"profiles":profiles}),
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn e5_registered_intermediate_populations() -> Result<()> {
+        let manifest=Path::new(env!("CARGO_MANIFEST_DIR")).join("../../artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json");
+        let raw = fs::read(manifest).map_err(|e| e.to_string())?;
+        for n in [10000, 30000] {
+            let p = build_base(&raw, n)?;
+            assert_eq!(p.residents.len(), n);
+            assert_eq!(p.road.edges.len(), 34);
+        }
+        assert!(build_base(&raw, 2000).is_err());
+        Ok(())
+    }
     #[test]
     fn no_source_is_not_accessible_and_half_qualifies() {
         assert!(!eligible(0, 0));
