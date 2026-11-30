@@ -4,7 +4,7 @@
   "version": "4.0.0",
   "date": "2026-11-30",
   "timezone": "Asia/Seoul",
-  "status": "ACTIVE_USER_AUTHORIZED",
+  "status": "SCOPED_CYCLE_CLOSED_WITH_OPEN_OBLIGATIONS",
   "authority_scope": "AKM4 cycle08 interacting lattice split and original row census",
   "baseline": "1a562195882c1c1d988cd655896d983ce0552df2",
   "previous_epoch_terminal": "d72921f6380597f0d11995f0e5a0a934553e49ab",
@@ -17,9 +17,7 @@
   "automatic_restart": false,
   "release_accepted": false,
   "planned_first_stage": "R1",
-  "ready": [
-    "C10"
-  ],
+  "ready": [],
   "objective": "Restore the original coupled city–traffic–accessibility–lagged development–future demand purpose, connect the continuous kinetic foundation, resolve bounded mode/service support and original representation blockers.",
   "architecture": {
     "scientific_runtime": "Rust",
@@ -45,20 +43,22 @@
         "T4",
         "T5"
       ],
-      "status": "PLANNED",
-      "candidate_selected": null,
+      "status": "REFERENCE_ONLY",
+      "candidate_selected": false,
       "selected_model_id": null,
       "remaining_obligations": [
         "actual velocity and gap/order renewal",
         "downstream-driven readiness",
         "physical vs numerical boundaries",
         "same-generator passage",
-        "coupled finite-horizon error"
+        "coupled finite-horizon error",
+        "cycle08 exact same-lattice interacting split; joint quantization/refinement and network closure outstanding"
       ],
       "implementation_prerequisites": [
         "R10",
         "C4"
-      ]
+      ],
+      "experimental_rule": "akm4-interacting-lattice-block-v0"
     },
     {
       "id": "S",
@@ -73,8 +73,8 @@
         "T6",
         "T7"
       ],
-      "status": "PLANNED",
-      "candidate_selected": null,
+      "status": "REFERENCE_ONLY",
+      "candidate_selected": false,
       "selected_model_id": null,
       "remaining_obligations": [
         "all-source unsupported cause census",
@@ -82,7 +82,8 @@
         "bus/freight actual carrier and return",
         "finite-information route with path overlap",
         "lagged access and future traffic",
-        "routed-policy checkpoint"
+        "routed-policy checkpoint",
+        "cycle07 causal service preserved; actual access/LUTI outstanding"
       ],
       "implementation_prerequisites": [
         "R10",
@@ -110,7 +111,8 @@
         "actual exact structural row reduction",
         "IEEE/order/owner semantics in consumers",
         "existing-cap frontier and sustained active window",
-        "original release campaign if eligible"
+        "original release campaign if eligible",
+        "cycle08 actual recovered original packet census zero intra-packet duplicate bit keys; rejected state and consumer-equivalent reduction unresolved"
       ],
       "implementation_prerequisites": [
         "R10",
@@ -526,10 +528,12 @@
       "depends_on": [
         "C9"
       ],
-      "status": "PLANNED",
-      "execution": "NOT_RUN",
+      "status": "VERIFIED_SCOPED",
+      "execution": "COMPLETED_SCOPED",
       "deliverable": "세 축별 판정·native package·push·복구 가능한 백업",
-      "evidence_refs": []
+      "evidence_refs": [
+        "docs/akm4/cycles/08/stages/C10.md"
+      ]
     }
   ],
   "publication": {
@@ -559,5 +563,136 @@
   },
   "cycle_id": "08",
   "parent_cycle_head": "5bef294cd1ac9bc1442661556720f2f1d578ee22",
-  "parent_plan_sha256": "393bc11c297abb595c8982e14680bf2e0f599400ebbd64184b4ce6fd3bc454e2"
+  "parent_plan_sha256": "393bc11c297abb595c8982e14680bf2e0f599400ebbd64184b4ce6fd3bc454e2",
+  "disposition": {
+    "scope": "AKM4 cycle08 exact interacting affine block quotient of explicit integer-lattice FTL map, and actual read-only original V03 25750 packet-row census",
+    "parent_cycle_head": "5bef294cd1ac9bc1442661556720f2f1d578ee22",
+    "research_stages": {
+      "theory": 10,
+      "coding": 10,
+      "classification": "COMPLETED_SCOPED"
+    },
+    "decision_axes": {
+      "KINETIC_FOUNDATION": "EXACT_DISCRETE_INTERACTING_BLOCK_REFERENCE_NO_PRODUCTION_SELECTION",
+      "COUPLED_CITY": "PRIOR_CYCLE07_REFERENCE_UNCHANGED",
+      "ORIGINAL_V03": "ACTUAL_ORIGINAL_ROW_CENSUS_ZERO_INTRA_PACKET_DUPLICATES_FRONTIER_UNCHANGED"
+    },
+    "evidence": {
+      "E0": "REUSED",
+      "E1": "PARTIAL_EXACT_SAME_LATTICE_INTERACTING_SPLIT_CROSS_STEP_CDF_FAILED",
+      "E2": "PRIOR_PARTIAL",
+      "E3_E8": "NOT_RUN",
+      "E9": "NOT_AUTHORIZED"
+    },
+    "P": {
+      "rule": "akm4-interacting-lattice-block-v0",
+      "Q": 1048576,
+      "integer_cone_cases": 671840,
+      "integer_split_cases": 1379448,
+      "same_lattice_arms": 18,
+      "independent_owner_updates": 221721600,
+      "independent_rank_samples": 15138,
+      "same_lattice_terminal_event_rank_exact": true,
+      "small_cases": 4,
+      "small_owner_count": 64,
+      "small_horizon_s": 1200,
+      "scale_owner_counts": [
+        1000,
+        10000,
+        100000
+      ],
+      "scale_horizon_s": 120,
+      "scale_dt_s": 0.125,
+      "reopen_peak_blocks_100k": 32,
+      "slow_peak_blocks_100k": 30,
+      "reopen_dense_block_visits_100k": [
+        96000000,
+        16740
+      ],
+      "slow_dense_block_visits_100k": [
+        96000000,
+        15707
+      ],
+      "reopen_dense_block_median_ms_100k": [
+        393.590696,
+        1.836093
+      ],
+      "slow_dense_block_median_ms_100k": [
+        387.69713,
+        2.738441
+      ],
+      "scale_censored_100k_reopen_slow": [
+        99986,
+        99994
+      ],
+      "nontrivial_cross_step_cdf_fail": 6,
+      "trivial_closed_cdf_pass": 2,
+      "matched_p95_pass": 6,
+      "matched_p95_undefined": 2,
+      "sampled_rank_flux_pass": 7,
+      "sampled_rank_flux_fail": 1,
+      "fixed_Q_max_position_difference_vs_same_dt_float_euler_m": 0.017059504985809326,
+      "checkpoint_bytes": 1439,
+      "checkpoint_tick": 160,
+      "checkpoint_blocks": 8,
+      "checkpoint_prefix_suffix_parity": true,
+      "not_continuous_ode_exact": true,
+      "not_city": true
+    },
+    "X": {
+      "actual_original_checkpoint_time_s": 25750,
+      "checkpoint_bytes": 2159987994,
+      "checkpoint_sha256": "3f9ce8a967d39c0110fe521f299100d71d2698b10a419cb2dfc0f47c443e54e0",
+      "canonical_logical_sha256": "ee99a686782d37785e585d7f6ce04b2b84326639268b7d37d01c0e1711d6564e",
+      "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "source_unchanged": true,
+      "packets": 1393733,
+      "rows": 79793302,
+      "pending_rows": 0,
+      "rows_per_packet_p50_p90_p95_p99_max": [
+        9,
+        180,
+        218,
+        258,
+        876
+      ],
+      "duplicate_bit_key_rows": 0,
+      "adjacent_equal_full_rows": 0,
+      "wall_s": 49.248481784,
+      "peak_rss_bytes": 2392854528,
+      "address_space_limit_bytes": 8589934592,
+      "internal_byte_budget": 6442450944,
+      "consumer_equivalent_reduction_proved": false,
+      "rejected_candidate_histogram_measured": false
+    },
+    "verification": {
+      "focused_regression_tests": 218,
+      "independent_full_ode_integration": false,
+      "frontend_matrix_byte_parity": true,
+      "original_dictionary_focused_tests": 4,
+      "full_workspace_ci": false
+    },
+    "original_v03": {
+      "full_days_accepted": 0,
+      "full_days_required": 9,
+      "refinements_accepted": 0,
+      "refinements_required": 3,
+      "last_frontier_s": 25750,
+      "next_failed_s": 25760,
+      "rejected_logical_rows": 95601045,
+      "unchanged_limit": 94448066,
+      "minimum_reduction": 1152979,
+      "actual_frontier_advance": false
+    },
+    "release_accepted": false,
+    "automatic_restart": false,
+    "blockers": [
+      "exact lattice quotient is not exact binary64/continuous dynamics; fixed Q floor bias and atomic CDF gate remain",
+      "single lane and localized short horizon; no general junction coupling or long-horizon economy; no remerge",
+      "X old state has zero within-packet duplicate bit keys; no new legal row reduction or rejected candidate census",
+      "S full accessibility/LUTI and noncar unsupported remain"
+    ],
+    "next_research": "P jointly refine Q and dt and implement lossless exact remerge for recurring identical affine marks; extend to real downstream leader handoff and compare finite network at fixed original gates. X investigate actual cross-packet ordered key/offset intervals and actual rejected frontier candidate read-only pre-commit histogram, prove consumer-equivalent logical representation before any cap admission. S causal access/lagged LUTI independently; no repeated bus-only fixtures.",
+    "backup": "After publication, independent consolidated increment restore and narrow cleanup of redundant prior bundles only; device permission and actual deletion receipt external."
+  }
 }
