@@ -171,3 +171,17 @@ class FrontendTests(unittest.TestCase):
                 self.assertGreater(view["terminal_ledger"]["person_total"]["unsupported_q"], 0)
                 self.assertFalse(view["release_accepted"])
                 self.assertEqual(view["original_v03"], "BLOCKED_UNCHANGED")
+
+    def test_k14_original_contract_fails_closed(self):
+        root = Path(__file__).resolve().parents[2]
+        receipt = read_receipt(root / "artifacts/akm3_k14_product_contract_20261130/C08_review.json")
+        view = presentation(receipt)
+        self.assertEqual(view["status"], "BLOCKED_TERMINAL")
+        self.assertEqual(view["research_full_days_passed"], 3)
+        self.assertEqual(view["original_full_days_passed"], 0)
+        self.assertEqual(view["original_8h_refinements_passed"], 0)
+        self.assertEqual(view["original_frontier"]["failure"]["kind"], "Resource")
+        self.assertTrue(view["original_frontier"]["rollback_exact"])
+        self.assertEqual(len(view["original_slots"]), 9)
+        self.assertTrue(all(r["credit"] == 0 for r in view["original_slots"]))
+        self.assertFalse(view["release_accepted"])

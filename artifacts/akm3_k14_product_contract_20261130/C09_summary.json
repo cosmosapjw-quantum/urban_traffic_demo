@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "headless_control": {
+    "passed": 151,
+    "failed": 0,
+    "ignored": 0
+  },
+  "original_native_lib_campaign": {
+    "passed": 308,
+    "failed": 0,
+    "ignored": 2
+  },
+  "frontend": {
+    "passed": 15,
+    "failed": 0
+  },
+  "independent_evidence_audit": "PASS",
+  "crosswalk_byte_replay": "EXACT",
+  "full_workspace_ci": "NOT_RUN",
+  "independent_dynamics_integration": "NOT_RUN",
+  "original_source_and_authority_pins": "EXACT",
+  "theory_pins": "EXACT"
+}
