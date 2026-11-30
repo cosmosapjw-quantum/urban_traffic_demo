@@ -1,0 +1,27 @@
+R7 independent exact finite verification: first-bin identity repair
+Date: 2026-12-01 Asia/Seoul
+Native child: /root/python_inventory; physmath-research-loop1.3.0 R7, mathbox finite-assertion/coverage contract.
+Baseline source: f371aebf2c78b120cda6f7da9cd905b5aa662c61
+The parent explicitly authorized a minimal R6 repair after diagnosing excessive near-stop decay in the initial map. The prior original R07_exact.rs/json/RUN were renamed to R07_unpatched_exact.rs/json and R07_UNPATCHED_RUN.txt with original source/output hashes preserved. The authoritative current map is L_e(z)=z on 0<=z<=e, then z-(1/2)min(rho,e-rho), e0 identity. Its inverse is identity for w<=e, followed by the exact triangular inverse. No second matrix candidate is introduced.
+
+Read/independence: prior artifacts/akm4_e1_conditional_20261201/R07_exact.rs rational header only; no production solver or planned lookup implementation read/imported. Current standalone solver is the union of gap-half knots and inverse gap images of speed-half knots; each affine segment is solved by linear enumeration with exact boundary-root agreement, then capped by y<=v+t. Registered extra redundant first-half knots are harmless. Exact unbinned comparator uses a separate direct clamped rational formula. Reduced i128 arithmetic cross-cancels and enables overflow checks. Assertions are not debug_asserts.
+
+Compiler: rustc1.99.0(b940084d7 2026-09-28)
+Working directory: /home/cosmosapjw/metroflow_akm4_execution_20261130
+Commands:
+rustc -O -C overflow-checks=yes artifacts/akm4_e1_strict_response_20261201/R07_exact.rs -o /tmp/metroflow_e1_strict_r7_near_exact_20261201
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M exit=%x' /tmp/metroflow_e1_strict_r7_near_exact_20261201 > artifacts/akm4_e1_strict_response_20261201/R07_exact.json
+Observed: elapsed_s=5.23 peak_rss_kib=1888 exit=0. Compile+run process runtime6.08s, exit0. This repaired map passed its first execution; the unpatched check is not a failed finite test and is retained separately.
+
+Coverage unchanged: u={2,3,4};v={0,1/2,...,u};h=2v+{0,1/16,1/4,1,4,12};dr={0,1/8,1,4};delta={0,1/2,1/8};eta={0,1,1/4};t={1/64,1/16,1/8,1/4}. 18144 exact steps and acceleration/cone/perturbation/rear comparisons each. Fixed-endpoint and moving-rear dr(t)=q*t duration checks each18144. Positive-rest starts2160,zero-rest equilibrium108,active acceleration cap831. Lower-map inverse/bounds6405,composite-map positivity/error/monotonicity34587,2253 affine branches each checked at3 rational interior points.
+Added near-stop identity: define H=min(4u,delta if delta>0,4eta if eta>0), ignoring zero-bin axes. For each of27 parameter sets test h=H*n/64,n0..64:1755 exact checks Phi(h)=h/4. In2977 step-grid cases whose actual midpoint gap<=H, the repaired midpoint equals the separate exact unbinned midpoint.
+
+Limits: declared finite grid only, no universal theorem/event-network liveness/full city integration inferred. Exact near-stop identity is an independently checked local property, not a global drain or CDF-convergence claim. Endpoint cone only. No other files or production paths changed, no push/delete performed.
+
+SHA256 current:
+b0663d2f77da1b8a45f1046b7304e901eb4ce479c97185aca8ebdbc6095ceff3  R07_exact.rs
+6ce8b0f75209f7f174aff010d4af1d45537ef0b451e95745f1852afc47b12a38  R07_exact.json
+789bb098f943e233719408e44cd64fc2c1120d2c6c72b639170a256bf798c5d7  /tmp/metroflow_e1_strict_r7_near_exact_20261201
+SHA256 preserved unpatched:
+d4bbe45e12e8e21229fa82c1ac3a36a4f78d1dc537b0c5922e851e4c4b8b3089  R07_unpatched_exact.rs
+bcc8bc1d5e46bf34aff9039f267e8ed9e93644f6d8b7c0d3a5055fdcd6978ec4  R07_unpatched_exact.json

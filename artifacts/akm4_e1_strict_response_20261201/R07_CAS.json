@@ -1,0 +1,20 @@
+{
+  "tool": "Wolfram wolframlanguageevaluator",
+  "status": "symbolic identities checked",
+  "branch_root_residual": 0,
+  "constant_target_duration_derivative": "(4*v+4*t*w+t^2*w)/(2+t)^2",
+  "cone_identity": "(1+t/4)H1-(1-t/4)H0-dr=t*(hm/2-2*y-2*a)",
+  "cone_residual_corrected": 0,
+  "initial_helper_error": "Initial CAS diagnostic accidentally used hm/2-y-2*a; residual=-t*y. Corrected helper has two y terms, matching R5 proof. Theorem statement unchanged.",
+  "exact_generator_rates": [
+    "-1/2",
+    "-1/2"
+  ],
+  "unpatched_two_map_rates": [
+    "(-2-sqrt(3))/4",
+    "(-2+sqrt(3))/4"
+  ],
+  "near_stop_patched_generator": "[[0,-1],[1/4,-1]]",
+  "midpoint_exact_local_eigenvalue": "(1-t/4)/(1+t/4)",
+  "scope": "symbolic algebra only; no full hybrid simulation, no theorem proof inferred"
+}
