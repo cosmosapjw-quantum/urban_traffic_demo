@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "case": "valley_weekday_s7",
+      "source_q": 480000000000000,
+      "direct_q": 3174051840000,
+      "shared_q": 4860590160000,
+      "delta_q": 1686538320000,
+      "direct_vehicles": 12,
+      "shared_vehicles": 9,
+      "shared_runs": 24,
+      "direct_km": 96.83907358918253,
+      "shared_km": 76.20549830397506,
+      "direct_seat_ride_q": 3174051840000,
+      "shared_seat_ride_q": 5441541600000
+    },
+    {
+      "case": "river_weekday_s17",
+      "source_q": 480000000000000,
+      "direct_q": 1184786520000,
+      "shared_q": 2050334760000,
+      "delta_q": 865548240000,
+      "direct_vehicles": 12,
+      "shared_vehicles": 7,
+      "shared_runs": 24,
+      "direct_km": 51.56053550628685,
+      "shared_km": 32.41062203673907,
+      "direct_seat_ride_q": 1184786520000,
+      "shared_seat_ride_q": 2740161480000
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "source_q": 400000000000000,
+      "direct_q": 1206177300000,
+      "shared_q": 1373038700000,
+      "delta_q": 166861400000,
+      "direct_vehicles": 12,
+      "shared_vehicles": 8,
+      "shared_runs": 24,
+      "direct_km": 61.66392727773571,
+      "shared_km": 42.07131600270749,
+      "direct_seat_ride_q": 1206177300000,
+      "shared_seat_ride_q": 1772394500000
+    }
+  ]
+}

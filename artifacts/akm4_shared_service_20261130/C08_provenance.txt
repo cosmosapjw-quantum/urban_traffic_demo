@@ -1,0 +1,16 @@
+273a086a5324e996cf3c9ce7928459bc641a0fcb
+rustc 1.99.0 (b940084d7 2026-09-28)
+binary: rustc
+commit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4
+commit-date: 2026-09-28
+host: x86_64-unknown-linux-gnu
+release: 1.99.0
+LLVM version: 23.1.1
+cargo 1.99.0 (5f94df478 2026-08-27)
+61aba60733a12a90fa579f8761bbc60e495abc5e70707e96d9b2082dc1c0def2  crates/metroflow-headless/src/akm3/dynamic_carriers/akm4_service/shared.rs
+dd8c4327e7e1657238ebe487a84495bf5831fe1969ffc441abee1aaf194c0776  docs/akm4/cycles/06/stages/R09.md
+b0cd1904ade5beee2d0ec0285aa0ceb897f8815d6c385e1701a6809cd17c756c  target/release/metroflow-akm4-shared-service
+79723631c1dbef38e48269213aa2b4edfd26ae81c9f3b51f9230834a386b3f09  artifacts/akm4_shared_service_20261130/C07_matrix.json
+f6b686c8f70d8a489871cf02ebf7e823e0f8852951782d25d62bb8df66920d91  artifacts/akm4_shared_service_20261130/C08_independent.rs
+e1673e359f903d5663acc3cfd39d04b99a3c6694ec98eed15cc1246795b9fec1  artifacts/akm4_shared_service_20261130/C08_mixed_direct.json
+1af38e16c7b281c2288cb1bf1ed52d130abf6ac84db43d25572235b514e766c7  artifacts/akm4_shared_service_20261130/C08_mixed_shared.json
