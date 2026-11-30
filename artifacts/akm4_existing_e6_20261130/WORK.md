@@ -22,3 +22,6 @@ Pinned Valley manifest and original E3 b1g1 law, same dt and all 3 days. Direct 
 
 ## R10: implementation handoff
 Shared epoch finalizer, shared indexed road advance with explicit stop tick, bounded active snapshot outer manifest. Exact K07 save/load and ManifestIndex::new; preserve E3/E5 command and semantic bytes. C1 baseline, C2/C3/C4 implementation contract, C5 focused red/green and actual code, C6 native alias, C7 actual fresh checkpoints/resumes and negative cases, C8 independent evidence, C9 regression, C10 existing E6 disposition and backup. No DAG mutation.
+
+## C1: actual baseline
+Fresh backup E3 1k and100k b1g1 3-day arms exact bytes against previous archives. Protected plans and context pins pass. No new plan.
