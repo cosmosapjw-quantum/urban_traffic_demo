@@ -32,14 +32,34 @@ fn need(b: bool, s: &str) -> Res<()> {
 fn hash(b: &[u8]) -> String {
     format!("{:x}", Sha256::digest(b))
 }
-fn value<T: Serialize>(v: T) -> Res<Value> {
-    serde_json::to_value(v).map_err(|e| e.to_string())
-}
 fn bytes<T: Serialize>(v: &T) -> Res<Vec<u8>> {
     serde_json::to_vec(v).map_err(|e| e.to_string())
 }
 fn read_json(path: &Path) -> Res<Value> {
-    serde_json::from_slice(&fs::read(path).map_err(|e| e.to_string())?).map_err(|e| e.to_string())
+    // These are prior-cycle evidence files, not interchangeable inputs.
+    let expected = match path.file_name().and_then(|s| s.to_str()) {
+        Some("C07_matrix.json") => {
+            "a511ba481344f6dcaf27ff6f0517344a80ca4ddc386f942c29d44a76399c5fba"
+        }
+        Some("C07_synthesis.json") => {
+            "d96f704edd85696c4412b54c1793eb02a42b1ea67d5ec4b296c5d27c91df201c"
+        }
+        Some("full.json") => "520c99ddfd76ef02caeeeda9a17bf71fce4c933c0a3b110c1a027463f2088204",
+        Some("river_weekday_s17.json") => {
+            "d567987906e111bcef07b487413260a6517d808f394095c970e96b8d626d987b"
+        }
+        Some("coastal_weekend_s41.json") => {
+            "194dcacbb7494a62d932caa4f46c0936de7bb32a63fbd8acc16da4b666d8095d"
+        }
+        _ => return Err("unregistered archived receipt".into()),
+    };
+    need(
+        fs::metadata(path).map_err(|e| e.to_string())?.len() <= 8 << 20,
+        "archived receipt size",
+    )?;
+    let raw = fs::read(path).map_err(|e| e.to_string())?;
+    need(hash(&raw) == expected, "archived receipt SHA256 mismatch")?;
+    serde_json::from_slice(&raw).map_err(|e| e.to_string())
 }
 fn read_u(v: &Value) -> Res<u64> {
     v.as_u64().ok_or("missing integer".into())
@@ -805,5 +825,17 @@ mod tests {
         assert!(r.iter().map(|r| r.full_b).sum::<u64>() < 100000);
         let v = refinement().unwrap();
         assert_eq!(v["comparisons"].as_array().unwrap().len(), 3);
+    }
+    #[test]
+    fn archived_receipt_bytes_must_be_pinned() {
+        let p = std::env::temp_dir()
+            .join(format!("metroflow-cycle04-tampered-{}", std::process::id()))
+            .join("C07_synthesis.json");
+        std::fs::create_dir(p.parent().unwrap()).unwrap();
+        std::fs::write(&p, b"{}").unwrap();
+        let result = read_json(&p);
+        std::fs::remove_file(&p).unwrap();
+        std::fs::remove_dir(p.parent().unwrap()).unwrap();
+        assert!(result.is_err(), "unregistered archived bytes accepted");
     }
 }
