@@ -18,3 +18,6 @@ Fixed bypass rule not E4, separate authored walking not original pedestrian lega
 
 ## R7: finite independent arithmetic
 Exact enumeration in R07_exact.rs verifies integer threshold including zero-source exclusion, four persistent owners with two home/destination groups and bounded spare capacities, exact new demand increment and factorial identity, future completion censoring. Counts in R07_exact.json. Not independent traffic integration.
+
+## R8: selected bounded model
+Single existing E3 reference: K09/K07 connected city plus lagged service opportunity activation, fixed bypass routing. No new scientific node, candidate family, closure claim or production selection. Growth means opening predeclared spare activity opportunities; no new housing, immigration or empirical calibrated LUTI. Source and laws separate from original V03.
