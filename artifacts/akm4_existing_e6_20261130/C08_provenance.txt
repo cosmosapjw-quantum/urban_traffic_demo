@@ -1,0 +1,13 @@
+2fcef288effdca2ddd52aaff59d6a091ec1a88f0
+rustc 1.99.0 (b940084d7 2026-09-28)
+binary: rustc
+commit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4
+commit-date: 2026-09-28
+host: x86_64-unknown-linux-gnu
+release: 1.99.0
+LLVM version: 23.1.1
+cargo 1.99.0 (5f94df478 2026-08-27)
+f270e9281b9e85a2de808aae2d60257da76f25703d336668e949c05e6985a148  target/release/metroflow
+264628e7a36c6ac689a0289910753f16a76821efdca4b0595bfe5d8e59a1f710  target/release/metroflow-akm4-e6
+5db8720035d84897981d566a5d331d803ef233a9ab5259d2d27fe60ace2aef11  artifacts/akm4_existing_e6_20261130/C08_independent.py
+9fe396422da2ef1f67c86799486bea5d29ee6568996543984893fedec5d1fe1a  artifacts/akm4_existing_e6_20261130/C08_independent.json
