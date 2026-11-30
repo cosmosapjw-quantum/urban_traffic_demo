@@ -1,0 +1,172 @@
+{
+  "schema": "metroflow.akm4.e1-strict-response.disposition.v1",
+  "date_kst": "2026-12-01",
+  "authority": {
+    "version": "AKM 4.0.0",
+    "planning_commit": "448c2c2984e72378dd79344b715c85f3801795f9",
+    "baseline": "f371aebf2c78b120cda6f7da9cd905b5aa662c61",
+    "branch": "research/akm4-foundation-execution-20261130",
+    "active_cycle": "09",
+    "historical_stage_nodes": 180,
+    "new_research_nodes": 0,
+    "original_experiment_ids": 10
+  },
+  "stages": {
+    "order": "R1-R10 then C1-C10",
+    "count": 20,
+    "push_each_stage": true,
+    "prior_push_receipts": "PUSH_RECEIPTS_THROUGH_C9.tsv",
+    "final_push_receipt": "/home/cosmosapjw/metroflow_akm4_e1_strict_response_push_receipts_20261201.tsv"
+  },
+  "model": {
+    "id": "akm4-e1-strict-response-v0",
+    "definition": "P_e(z)=z for 0<=z<=e; triangular lower map above e; P_0=id; Phi=P_eta(clamp(P_delta(h+)/4s,0,u))",
+    "actual_geometric_gap": true,
+    "zero_bins_delegate_original_midpoint": true,
+    "original_thresholds_changed": false,
+    "selected_for_release": false
+  },
+  "evidence": {
+    "derived": [
+      "strict positive response with first-bin exactness",
+      "unique clipped implicit midpoint",
+      "discrete endpoint safety cone",
+      "fixed-positive-step stationary-obstacle asymptotic approach",
+      "fixed-law trial-duration monotonicity",
+      "local law-defect and fixed-topology stability bounds"
+    ],
+    "finite_exact": {
+      "step_cases": 18144,
+      "positive_gap_start": 2160,
+      "inverse_checks": 6405,
+      "composite_map_checks": 34587,
+      "near_stop_map": 1755,
+      "near_stop_midpoint": 2977,
+      "artifact": "R07_exact.json"
+    },
+    "implementation": {
+      "matrix_arms": 78,
+      "failed_arms": 0,
+      "reference_comparisons": 156,
+      "adjacent_time_comparisons": 12,
+      "zero_identity": 6,
+      "grant_order_changes": 0,
+      "independent_scalar_roots": 6826477,
+      "max_root_error": 8.881784197001252e-16,
+      "max_residual": 6.714163357506454e-16,
+      "min_endpoint_cone_m": -2.1315429680607644e-14,
+      "near_stop_checks": 6229978,
+      "max_near_stop_midpoint_error": 1.1102230246251565e-16,
+      "headless_tests": 213,
+      "control_tests": 26,
+      "frontend_tests": 18,
+      "frontend_subtests": 2
+    }
+  },
+  "gates": {
+    "sink_cdf": {
+      "pass": 26,
+      "total": 78
+    },
+    "raw_rank_flux": {
+      "pass": 13,
+      "total": 78
+    },
+    "common_quarter_rank_flux": {
+      "pass": 43,
+      "total": 78,
+      "role": "diagnostic only"
+    },
+    "matched_p95": {
+      "pass": 65,
+      "fail": 0,
+      "undefined": 13
+    },
+    "candidate_accepted": false
+  },
+  "native_migration": {
+    "component": "K04 independent finite audit",
+    "python_source": "artifacts/akm3_k04_aligned_rank_supply_20261129/R07_exact.py",
+    "python_role": "archival explicit parity oracle only",
+    "backend": "Rust",
+    "frontend": "Python display and dispatch only",
+    "implementation": "crates/metroflow-headless/src/k04_audit.rs",
+    "calendar_pairs": 4096,
+    "chains": 12288,
+    "finite_volume_cases": 3993,
+    "simd": "runtime AVX2 eight independent i32 lanes, scalar fallback",
+    "parallel": "Rayon independent batches, exact integer reduction",
+    "source_sink_histories": "entire 30-step histories; scalar/SIMD exact",
+    "full_historical_python_migration": false
+  },
+  "benchmark": {
+    "artifact": "C08_BENCHMARK.json",
+    "fresh_processes": 24,
+    "repeats_per_mode": 3,
+    "scope": "complete matched-output small finite audit and E1 junction matrix; startup included; not city throughput",
+    "e1_median_s": {
+      "workers1": 4.719064964,
+      "workers2": 2.594536279,
+      "workers4": 2.001150994
+    },
+    "k04_median_ms": {
+      "python": 1707.241212,
+      "rust_scalar1": 13.902357,
+      "rust_auto1": 10.279959,
+      "rust_auto2": 6.405209,
+      "rust_auto4": 5.533827
+    }
+  },
+  "review": {
+    "math": "independent native bounded raw-proof review R6",
+    "implementation": "independent native bounded changed-source review C9",
+    "resolved_finding": "C08 corrected coarse-to-finest mislabeled time pairs to true adjacent pairs; initial outputs retained",
+    "independent_full_hybrid_integrator": false
+  },
+  "remaining": {
+    "count": 3,
+    "actionable_count": 2,
+    "nodes": [
+      {
+        "id": "E1",
+        "status": "PARTIAL",
+        "reason": "original raw observable gates and general interacting mesoscopic/common-law acceptance unresolved"
+      },
+      {
+        "id": "E8",
+        "status": "UNRESOLVED",
+        "reason": "original Valley25750->25760 structural row blocker; no reduction applied, no retry"
+      },
+      {
+        "id": "E9",
+        "status": "SEPARATE_AUTHORIZATION_REQUIRED",
+        "reason": "full CI/main merge/release activation outside this selected execution"
+      }
+    ],
+    "scoped_fulfilled": [
+      "E0",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7"
+    ],
+    "full_selected_common_model_revalidation": "still open within existing IDs",
+    "original_v03": {
+      "full_24h_days_completed": 0,
+      "required": 9,
+      "refinements_completed": 0,
+      "required_refinements": 3
+    }
+  },
+  "backup": {
+    "post_push_target": "/home/cosmosapjw/research_backups/metroflow_akm4_e1_strict_response_20261201",
+    "state_at_commit": "pending post-push independent restore; final evidence is backup RESTORE_VERIFY.log,DEPENDENCIES.json,DEDUP_RECEIPT.json",
+    "cleanup_scope": "verified redundant prior conditional increment only; retain bases, original checkpoint, unique binaries and metadata"
+  },
+  "automatic_next_cycle": false,
+  "full_ci_run": false,
+  "main_merged": false,
+  "release_activated": false
+}
