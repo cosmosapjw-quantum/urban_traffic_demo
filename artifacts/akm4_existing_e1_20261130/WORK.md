@@ -23,3 +23,6 @@ Six exact prior C03 cases (merge, diverge, mixed, reopening, blocked, closed), H
 
 ## R10: implementation handoff
 Preserve existing parent and all ledgers, add child numerical module of existing ordered footprint model. Native Rust tests/CLI, independent scalar residual and RK4, actual matrix and review, disposition and backup. R/C actions are evidence, not new DAG nodes. No automatic restart or release.
+
+## C1: baseline
+Fresh backed Cycle03 ordered partial/whole footprint matrix exact byte parity with archived C05. All protected pins verified. No old law modified.
