@@ -28,3 +28,6 @@ Fresh backed E1 full matrix and historical E7 Python independent full audit both
 
 ## C2: native interfaces
 Existing E1 matrix keeps old receipt; explicit scalar/parallel selection for parity. E7 existing backend audit command ROOT THREADS, typed independent receipt parser and pure Rust gzip reader, no simulator import in auditor. Native controller and Python forwarding unchanged. Archive/source paths exact registered names.
+
+## C3: allocation and reduction order
+Stack E1 point and rank arrays, stack order sort, same span iterator, five boundary rank sums and exact integer difference. SIMD only RK4 affine stage, runtime capability and serial path; no FMA. E7 dense ID indices, BFS tree per origin/exclusion, typed owner/vehicle/rank arrays, ordered case pool and capped decompression. Old Python result is independent validation oracle, not new fallback.
