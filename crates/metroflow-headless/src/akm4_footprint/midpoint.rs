@@ -1,6 +1,6 @@
 //! Existing E1 numerical repair of Cycle03's ordered footprint law.
 use super::*;
-use std::collections::BTreeSet;
+use rayon::prelude::*;
 const MICRO: u64 = 1 << 24;
 const ID1: &str = "akm4-footprint-midpoint-event-v0";
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -51,6 +51,58 @@ fn scalar_root(v: f64, u: f64, gap: Option<(f64, f64)>, dt: f64) -> f64 {
     (lo + hi) / 2.
 }
 type Xv = [f64; 2];
+type Points = [Xv; 8];
+fn partition_totals(xs: &[(f64, f64)], out: usize) -> [u64; 5] {
+    let mut totals = [0; 5];
+    for &(x, l) in xs {
+        for (k, r) in totals.iter_mut().enumerate() {
+            let b = J + (SINK[out] - J) * k as f64 / 4.;
+            *r += prefix(x, b, l);
+        }
+    }
+    totals
+}
+fn avx2_available() -> bool {
+    #[cfg(target_arch = "x86_64")]
+    {
+        std::arch::is_x86_feature_detected!("avx2")
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    {
+        false
+    }
+}
+fn add_stage(x: &Points, k: &Points, h: f64, simd: bool) -> Points {
+    #[cfg(target_arch = "x86_64")]
+    if simd {
+        // SAFETY: caller selects SIMD only after runtime detection; arrays
+        // contain 16 contiguous initialized f64 and do not overlap output.
+        return unsafe { add_stage_avx2(x, k, h) };
+    }
+    let _ = simd;
+    std::array::from_fn(|i| std::array::from_fn(|j| x[i][j] + h * k[i][j]))
+}
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+#[inline(never)]
+unsafe fn add_stage_avx2(x: &Points, k: &Points, h: f64) -> Points {
+    use std::arch::x86_64::*;
+    let mut out = [[0.; 2]; 8];
+    let xp = x.as_ptr().cast::<f64>();
+    let kp = k.as_ptr().cast::<f64>();
+    let op = out.as_mut_ptr().cast::<f64>();
+    let h = _mm256_set1_pd(h);
+    for j in (0..16).step_by(4) {
+        // No fused multiply-add; preserve two original rounding barriers.
+        let y = _mm256_add_pd(
+            _mm256_loadu_pd(xp.add(j)),
+            _mm256_mul_pd(h, _mm256_loadu_pd(kp.add(j))),
+        );
+        _mm256_storeu_pd(op.add(j), y);
+    }
+    out
+}
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 struct Work1 {
     steps: u64,
@@ -80,9 +132,10 @@ struct ESim {
     curve: Vec<[u64; 5]>,
     common: Vec<[u64; 4]>,
     work: Work1,
+    simd: bool,
 }
 impl ESim {
-    fn new(case: Case, method: Method, den: u64) -> Res<Self> {
+    fn new(case: Case, method: Method, den: u64, simd: bool) -> Res<Self> {
         need(
             match method {
                 Method::Grid => [4, 8, 16].contains(&den),
@@ -92,6 +145,7 @@ impl ESim {
             "registered method/grid",
         )?;
         let s = State::new(case, Policy::Partial, 16)?;
+        need(s.owners.len() <= 8, "registered stack domain")?;
         Ok(Self {
             case,
             method,
@@ -104,6 +158,7 @@ impl ESim {
             curve: vec![[0; 5]],
             common: vec![[0; 4]],
             work: Work1::default(),
+            simd: simd && avx2_available(),
         })
     }
     fn tail(&self, j: usize) -> Option<usize> {
@@ -161,8 +216,8 @@ impl ESim {
         }
         Ok(())
     }
-    fn points(&self) -> Vec<Xv> {
-        self.owners.iter().map(|o| [o.x, o.v]).collect()
+    fn points(&self) -> Points {
+        std::array::from_fn(|i| self.owners.get(i).map_or([0.; 2], |o| [o.x, o.v]))
     }
     fn obstacle(&self, i: usize, p: &[Xv]) -> Option<f64> {
         let o = &self.owners[i];
@@ -176,9 +231,9 @@ impl ESim {
             Some(0f64.min(p[i - 1][0] - self.owners[i - 1].length))
         }
     }
-    fn motion_order(&self) -> Vec<usize> {
-        let mut ids = (0..self.owners.len()).collect::<Vec<_>>();
-        ids.sort_unstable_by_key(|&i| {
+    fn motion_order(&self) -> [usize; 8] {
+        let mut ids = std::array::from_fn(|i| i);
+        ids[..self.owners.len()].sort_unstable_by_key(|&i| {
             self.owners[i]
                 .grant
                 .as_ref()
@@ -186,10 +241,10 @@ impl ESim {
         });
         ids
     }
-    fn midpoint_trial(&self, dt: f64) -> Vec<Xv> {
+    fn midpoint_trial(&self, dt: f64) -> Points {
         let old = self.points();
-        let mut new = old.clone();
-        for i in self.motion_order() {
+        let mut new = old;
+        for &i in &self.motion_order()[..self.owners.len()] {
             let o = &self.owners[i];
             if o.done.is_some() {
                 continue;
@@ -204,44 +259,34 @@ impl ESim {
         }
         new
     }
-    fn derivative(&self, p: &[Xv]) -> Vec<Xv> {
-        self.owners
-            .iter()
-            .enumerate()
-            .map(|(i, o)| {
-                if o.done.is_some() {
-                    [0., 0.]
-                } else {
-                    let [x, v] = p[i];
-                    let w = self
-                        .obstacle(i, p)
-                        .map_or(o.u, |r| ((r - x) / 4.).clamp(0., o.u));
-                    [v, (w - v).clamp(-4., 2.)]
-                }
-            })
-            .collect()
+    fn derivative(&self, p: &Points) -> Points {
+        std::array::from_fn(|i| {
+            let Some(o) = self.owners.get(i) else {
+                return [0.; 2];
+            };
+            if o.done.is_some() {
+                return [0.; 2];
+            }
+            let [x, v] = p[i];
+            let w = self
+                .obstacle(i, p)
+                .map_or(o.u, |r| ((r - x) / 4.).clamp(0., o.u));
+            [v, (w - v).clamp(-4., 2.)]
+        })
     }
-    fn rk4_trial(&self, dt: f64) -> Vec<Xv> {
+    fn rk4_trial(&self, dt: f64) -> Points {
         let x = self.points();
-        let add = |k: &[Xv], h: f64| {
-            x.iter()
-                .zip(k)
-                .map(|(a, b)| [a[0] + h * b[0], a[1] + h * b[1]])
-                .collect::<Vec<_>>()
-        };
         let k1 = self.derivative(&x);
-        let k2 = self.derivative(&add(&k1, dt / 2.));
-        let k3 = self.derivative(&add(&k2, dt / 2.));
-        let k4 = self.derivative(&add(&k3, dt));
-        (0..x.len())
-            .map(|i| {
-                std::array::from_fn(|j| {
-                    x[i][j] + dt * (k1[i][j] + 2. * k2[i][j] + 2. * k3[i][j] + k4[i][j]) / 6.
-                })
+        let k2 = self.derivative(&add_stage(&x, &k1, dt / 2., self.simd));
+        let k3 = self.derivative(&add_stage(&x, &k2, dt / 2., self.simd));
+        let k4 = self.derivative(&add_stage(&x, &k3, dt, self.simd));
+        std::array::from_fn(|i| {
+            std::array::from_fn(|j| {
+                x[i][j] + dt * (k1[i][j] + 2. * k2[i][j] + 2. * k3[i][j] + k4[i][j]) / 6.
             })
-            .collect()
+        })
     }
-    fn trial(&mut self, t: u64) -> Vec<Xv> {
+    fn trial(&mut self, t: u64) -> Points {
         self.work.trials += 1;
         let dt = t as f64 / MICRO as f64;
         if self.method == Method::Rk4 {
@@ -359,7 +404,7 @@ impl ESim {
             let mut qa = false;
             let mut qb = false;
             let mut prev = None;
-            let mut q = VecDeque::new();
+            let mut live = self.live[j].iter();
             let mut occ = 0;
             for &i in &self.order[j] {
                 let o = &self.owners[i];
@@ -383,35 +428,35 @@ impl ESim {
                 qb |= o.b < o.total();
                 occ += o.a - o.b;
                 if o.b < o.a {
-                    append(
-                        &mut q,
-                        Span {
-                            owner: i,
-                            lo: o.b,
-                            hi: o.a,
-                        },
-                        Representation::Compact,
+                    need(
+                        live.next()
+                            == Some(&Span {
+                                owner: i,
+                                lo: o.b,
+                                hi: o.a,
+                            }),
+                        "live span order",
                     )?;
                 }
             }
             need(
-                q == self.live[j] && occ <= (SINK[j] - J) as u64 * Q,
+                live.next().is_none() && occ <= (SINK[j] - J) as u64 * Q,
                 "live rank capacity",
             )?;
             self.work.peak_rank[j] = self.work.peak_rank[j].max(occ);
-            // Observation-only partitions. No numerical plane changes motion or grants.
+            // Identical dyadic boundaries; reuse exact integer prefix totals.
+            let mut xs = [(0., 0.); 8];
+            for (k, &i) in self.order[j].iter().enumerate() {
+                let o = &self.owners[i];
+                xs[k] = (o.x, o.length);
+            }
+            let sums = partition_totals(&xs[..self.order[j].len()], j);
             for n in [1, 2, 4] {
                 let mut total = 0;
                 for k in 0..n {
                     let a = J + (SINK[j] - J) * k as f64 / n as f64;
                     let b = J + (SINK[j] - J) * (k + 1) as f64 / n as f64;
-                    let part = self.order[j]
-                        .iter()
-                        .map(|&i| {
-                            let o = &self.owners[i];
-                            prefix(o.x, a, o.length) - prefix(o.x, b, o.length)
-                        })
-                        .sum::<u64>();
+                    let part = sums[k * 4 / n] - sums[(k + 1) * 4 / n];
                     need(part <= ((b - a) * Q as f64) as u64, "partition capacity")?;
                     total += part;
                 }
@@ -421,7 +466,7 @@ impl ESim {
         }
         Ok(())
     }
-    fn commit(&mut self, dtick: u64, new: Vec<Xv>, audit: bool) -> Res<()> {
+    fn commit(&mut self, dtick: u64, new: Points, audit: bool) -> Res<()> {
         let old = self.points();
         let dt = dtick as f64 / MICRO as f64;
         if audit && self.method != Method::Rk4 {
@@ -446,7 +491,8 @@ impl ESim {
                 )?;
             }
         }
-        let ranks = self.owners.iter().map(|o| (o.a, o.b)).collect::<Vec<_>>();
+        let ranks: [(u64, u64); 8] =
+            std::array::from_fn(|i| self.owners.get(i).map_or((0, 0), |o| (o.a, o.b)));
         self.t += dtick;
         self.work.steps += 1;
         for (i, o) in self.owners.iter_mut().enumerate() {
@@ -581,7 +627,10 @@ struct Receipt1 {
     work: Value,
 }
 fn one(c: Case, m: Method, d: u64, audit: bool) -> Res<Receipt1> {
-    let mut s = ESim::new(c, m, d)?;
+    one_mode(c, m, d, audit, true)
+}
+fn one_mode(c: Case, m: Method, d: u64, audit: bool, simd: bool) -> Res<Receipt1> {
+    let mut s = ESim::new(c, m, d, simd)?;
     s.advance(H * MICRO, audit)?;
     need(s.common.len() == H as usize * 4 + 1, "common grid coverage")?;
     let source = s.owners.len();
@@ -799,30 +848,59 @@ fn analytic() -> Value {
     }
     json!(a)
 }
-fn matrix1() -> Res<Value> {
+type CaseResult = (Vec<Receipt1>, Vec<Value>, Vec<Value>);
+fn matrix_case(c: Case, simd: bool) -> Res<CaseResult> {
     let mut runs = vec![];
     let mut comps = vec![];
     let mut refines = vec![];
-    for c in CASES {
-        let reference = one(c, Method::Rk4, 256, false)?;
-        let mut es = vec![];
-        for d in [4, 8, 16] {
-            let e = euler(c, d)?;
-            comps.push(compare1(&e, &reference));
-            let g = one(c, Method::Grid, d, true)?;
-            comps.push(compare1(&g, &reference));
-            runs.push(g);
-            let r = one(c, Method::Event, d, true)?;
-            comps.push(compare1(&r, &reference));
-            es.push(r);
-        }
-        let fine = one(c, Method::Event, 64, true)?;
-        comps.push(compare1(&fine, &reference));
-        refines.push(compare1(&es[0], &es[2]));
-        refines.push(compare1(&es[1], &es[2]));
-        runs.extend(es);
-        runs.push(fine);
-        runs.push(reference);
+    let reference = one_mode(c, Method::Rk4, 256, false, simd)?;
+    let mut es = vec![];
+    for d in [4, 8, 16] {
+        let e = euler(c, d)?;
+        comps.push(compare1(&e, &reference));
+        let g = one_mode(c, Method::Grid, d, true, simd)?;
+        comps.push(compare1(&g, &reference));
+        runs.push(g);
+        let r = one_mode(c, Method::Event, d, true, simd)?;
+        comps.push(compare1(&r, &reference));
+        es.push(r);
+    }
+    let fine = one_mode(c, Method::Event, 64, true, simd)?;
+    comps.push(compare1(&fine, &reference));
+    refines.push(compare1(&es[0], &es[2]));
+    refines.push(compare1(&es[1], &es[2]));
+    runs.extend(es);
+    runs.push(fine);
+    runs.push(reference);
+    Ok((runs, comps, refines))
+}
+fn matrix1(threads: usize, simd: bool) -> Res<Value> {
+    need([1, 2, 4].contains(&threads), "matrix threads 1/2/4")?;
+    let groups = if threads == 1 {
+        CASES
+            .iter()
+            .map(|&c| matrix_case(c, simd))
+            .collect::<Vec<_>>()
+    } else {
+        rayon::ThreadPoolBuilder::new()
+            .num_threads(threads)
+            .build()
+            .map_err(|e| e.to_string())?
+            .install(|| {
+                CASES
+                    .par_iter()
+                    .map(|&c| matrix_case(c, simd))
+                    .collect::<Vec<_>>()
+            })
+    };
+    let mut runs = vec![];
+    let mut comps = vec![];
+    let mut refines = vec![];
+    for g in groups {
+        let (r, c, f) = g?;
+        runs.extend(r);
+        comps.extend(c);
+        refines.extend(f);
     }
     Ok(
         json!({"schema":ID1,"microticks_per_s":MICRO,"scope":"same ordered finite footprint law; midpoint endpoint safety and explicit event refinement, not compressed closure","runs":runs,"comparison_to_ordered_rk4":comps,"adjacent_event_refinements":refines,"analytic":analytic(),"release_accepted":false}),
@@ -851,7 +929,10 @@ fn bench1() -> Res<Value> {
 }
 pub fn command(a: &[String]) -> Res<Value> {
     match a {
-        [m] if m == "matrix" => matrix1(),
+        [m] if m == "matrix" => matrix1(1,true),
+        [m] if m == "matrix-scalar" => matrix1(1,false),
+        [m,t] if m=="matrix-parallel" => matrix1(t.parse().map_err(|_|"threads")?,true),
+        [m] if m=="capabilities" => Ok(json!({"avx2":avx2_available(),"stack_owners":8,"parallel_threads":[1,2,4],"fma":false})),
         [m] if m == "bench" => bench1(),
         [m] if m == "analytic" => Ok(analytic()),
         [m, c, method, d] if m == "run" => value(one(
@@ -860,12 +941,43 @@ pub fn command(a: &[String]) -> Res<Value> {
             parse_den(d)?,
             true,
         )?),
-        _ => Err("usage matrix | bench | analytic | run CASE grid|event|rk4 DEN".into()),
+        _ => Err("usage matrix | matrix-scalar | matrix-parallel THREADS | capabilities | bench | analytic | run CASE grid|event|rk4 DEN".into()),
     }
 }
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn five_boundaries_preserve_old_partitions() {
+        let xs = [(18., 5.), (13., 4.)];
+        for j in 0..2 {
+            let q = partition_totals(&xs, j);
+            for n in [1, 2, 4] {
+                for k in 0..n {
+                    let a = J + (SINK[j] - J) * k as f64 / n as f64;
+                    let b = J + (SINK[j] - J) * (k + 1) as f64 / n as f64;
+                    let old = xs
+                        .iter()
+                        .map(|&(x, l)| prefix(x, a, l) - prefix(x, b, l))
+                        .sum::<u64>();
+                    assert_eq!(q[k * 4 / n] - q[(k + 1) * 4 / n], old);
+                }
+            }
+        }
+    }
+    #[test]
+    fn vector_stage_preserves_scalar_bits() {
+        let x = std::array::from_fn(|i| [i as f64 * 0.1, -(i as f64) * 0.37]);
+        let k = std::array::from_fn(|i| [(i as f64 + 1.) * 0.14, i as f64 / 17.]);
+        for h in [0., 0.25, 1. / 256., 2f64.powi(-24)] {
+            let a = add_stage(&x, &k, h, false);
+            let b = add_stage(&x, &k, h, avx2_available());
+            assert_eq!(
+                a.map(|r| r.map(f64::to_bits)),
+                b.map(|r| r.map(f64::to_bits))
+            );
+        }
+    }
     #[test]
     fn midpoint_uses_coupled_gap() {
         let y = middle(1., 4., Some((2., 0.)), 0.25);
