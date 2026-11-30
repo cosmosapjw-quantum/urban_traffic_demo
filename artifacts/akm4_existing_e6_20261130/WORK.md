@@ -13,3 +13,6 @@ Existing validator checks ordered rank partition, ring geometry/clock, manifest 
 
 ## R7: independent finite arithmetic
 Exact finite due-order checks, rank partitions and two-step stock increments in R07_exact.rs; not a proof of codec authenticity or independent road integration.
+
+## R8: selected construction
+Existing K07 serialized committed state and deterministic derived manifest index, with minimal outer context for E6. Existing E3 fixed-law day transitions, no new physical or route candidate. Do not re-run prefix on resume; test actual in-flight state. No new node.
