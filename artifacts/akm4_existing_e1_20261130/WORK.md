@@ -41,3 +41,6 @@ Actual RED/GREEN coupled midpoint test, four focused tests including merge/censo
 
 ## C6: native dispatch
 Existing controller alias akm4-e1, Rust tests/release build pass; Python launch path unchanged. Original plan validates with historical 09 closed and no ready node, no production promotion.
+
+## C7: actual matrix
+48 midpoint/RK4 runs (six cases, grid 4/8/16, event 4/8/16/64, RK4 event256), 18 old Euler reference arms executed, 60 comparison records and12 adjacent event refinement comparisons. All four open cases drain, permanent partial block1/8, closed0/8; no unmatched completion. Actual strict CDF fails eight open-family adjacent comparisons; blocked sink times equal but clear CDF fails, fully closed trivial. Common quarter rank comparisons all12 pass .001; raw committed step flux fails10/12. Matched p95 all10 defined comparisons pass, 2 undefined. Fine RK4 is separately formulated ordered numerical reference, shares fixture, event scheduler and K05 observation; not an exact solution or independent referee. Raw matrix gzip byte verification, wall/RSS recorded.
