@@ -595,10 +595,11 @@ impl State {
         input: &Input,
         r: usize,
         mut index: Option<&mut manifest_index::ManifestIndex>,
+        controlled: bool,
     ) -> Result<()> {
         let trip = &input.trips[r];
         let t = self.tick;
-        if trip.depart != t || self.runs[r].status != RunStatus::Planned {
+        if (!controlled && trip.depart != t) || self.runs[r].status != RunStatus::Planned {
             return Err("duplicate or wrong departure".into());
         }
         if !trip.enabled {
@@ -608,6 +609,7 @@ impl State {
         }
         let v = self.vehicles[trip.vehicle];
         if v.at != Some(trip.from) || v.active.is_some() || v.ready > t {
+            if controlled { return Err("controlled dispatch vehicle not ready".into()); }
             self.runs[r].status = RunStatus::Cancelled;
             self.event(t, Kind::Cancelled, r, None);
             return Ok(());
@@ -737,7 +739,7 @@ impl State {
         s: &mut Scratch,
         w: &mut Work,
     ) -> Result<()> {
-        self.step_inner(input, calendar, mode, s, w, None)
+        self.step_inner(input, calendar, mode, s, w, None, &[])
     }
     fn step_inner(
         &mut self,
@@ -747,6 +749,7 @@ impl State {
         s: &mut Scratch,
         w: &mut Work,
         mut routed: Option<&mut routed::Session<'_>>,
+        controlled: &[usize],
     ) -> Result<()> {
         if let Some(index) = s.manifest.as_mut() {
             self.settle_indexed(input, index)?;
@@ -768,7 +771,10 @@ impl State {
             w,
         )?;
         for &r in &s.departures {
-            self.dispatch(input, r, s.manifest.as_mut())?;
+            self.dispatch(input, r, s.manifest.as_mut(), false)?;
+        }
+        for &r in controlled {
+            self.dispatch(input, r, s.manifest.as_mut(), true)?;
         }
         let n = self.ds.len();
         s.arrivals.clear();
@@ -900,7 +906,10 @@ impl State {
     // The caller may reuse the digest of the exact immutable input that was
     // validated at session initialization. Never accept an external digest.
     fn validate_against(&self, input: &Input, identity: &str) -> Result<()> {
-        if self.input_sha != identity
+        self.validate_calendar(input, identity, input.trips.len())
+    }
+    fn validate_calendar(&self, input: &Input, identity: &str, fixed_prefix: usize) -> Result<()> {
+        if fixed_prefix > input.trips.len() || self.input_sha != identity
             || self.tick > input.horizon
             || self.tick % input.step != 0
             || self.ds.len() != input.edges.len()
@@ -913,7 +922,7 @@ impl State {
         {
             return Err("state identity/shape/clock".into());
         }
-        if self.cursor != input.trips.iter().filter(|r| r.depart < self.tick).count() {
+        if self.cursor != input.trips[..fixed_prefix].iter().filter(|r| r.depart < self.tick).count() {
             return Err("checkpoint departure cursor".into());
         }
         let mut intervals = vec![Vec::<(usize, usize, u64, u64)>::new(); self.runs.len()];
@@ -984,13 +993,17 @@ impl State {
             if r.delivered > rank {
                 return Err("delivered rank".into());
             }
-            let fired = p.depart < self.tick;
+            let controlled = i >= fixed_prefix;
+            let fired = if controlled { r.actual_depart.is_some() } else { p.depart < self.tick };
+            if controlled && matches!(r.status, RunStatus::Disabled | RunStatus::Cancelled) {
+                return Err("invalid controlled run status".into());
+            }
             if fired == (r.status == RunStatus::Planned) {
                 return Err("run clock/status".into());
             }
             match r.status {
                 RunStatus::Active | RunStatus::Done => {
-                    if r.actual_depart != Some(p.depart) || !p.enabled {
+                    if !p.enabled || if controlled { !r.actual_depart.is_some_and(|t| t < self.tick && t % input.step == 0) } else { r.actual_depart != Some(p.depart) } {
                         return Err("run dispatch identity".into());
                     }
                     intervals[i].sort_unstable_by_key(|&(pos, ordinal, _, _)| {
@@ -1010,7 +1023,7 @@ impl State {
                         if !terminal(r.delivered, rank)?
                             || !r
                                 .actual_arrival
-                                .is_some_and(|a| a > p.depart && a <= self.tick)
+                                .is_some_and(|a| a > r.actual_depart.unwrap() && a <= self.tick)
                         {
                             return Err("invalid completed carrier".into());
                         }

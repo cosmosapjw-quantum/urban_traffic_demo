@@ -232,6 +232,7 @@ pub fn execute_routed(
             &mut scratch,
             &mut work,
             Some(&mut session),
+            &[],
         )?;
     }
     let mut final_input = input.clone();
