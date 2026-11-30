@@ -22,3 +22,6 @@ One predeclared geometry transfer adapter, same E3 reference laws and negative s
 
 ## R10: handoff
 Reuse existing K07 core and E3 exact metrics/activation, add bounded native projection adapter (not a new research node), day profile input and E7 runner. C1 baseline, C2/C3/C4 binding and contract, C5 focused RED/GREEN, C6 native dispatch, C7 actual matrix, C8 independent audit, C9 regression, C10 disposition and backup. No new plan or auto restart.
+
+## C1: actual baseline
+Backed E3 1k b1g1 reference byte-identical; all plan and context pins verified, including actual prior K13 original full-day evidence. No original-source claims for the new projection.
