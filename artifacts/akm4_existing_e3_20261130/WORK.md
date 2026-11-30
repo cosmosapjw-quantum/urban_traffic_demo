@@ -33,3 +33,6 @@ Cycle09 backup matrix byte-identical; rebuilt old K09 normal 1k dt1/8s physical/
 
 ## C2: state and equation binding
 Reuse K09 resident registry, destination, source freight, people/carrier manifest and walking closure. Extend adapter only: absolute day stamp, persistent extra active ID list, per-home noon (good,total), per-destination spare slots, source owner-clock record. Existing rank law, actual egress and walk arrival. Fixed bridge pair and alternate path; no new graph node (physical hub vertices unchanged).
+
+## C3: computational representation
+Rebuild day from immutable registered base plus strictly prior activated IDs, preserving original resident, fleet, owner identity and cargo. Activate only stationary subset; append paired physical service car and corresponding manifest. Separate source count and completed/censored ticks; keep exact integer elapsed sums. Same day0 input/physical digests across feedback pair, strict noon observation/midnight update. No reset unless all owner/vehicle/cargo and road history preconditions hold. Boundary restart prefix replay of actual preceding day verifies stock and source identity.
