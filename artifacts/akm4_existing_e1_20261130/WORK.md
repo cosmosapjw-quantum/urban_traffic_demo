@@ -32,3 +32,6 @@ Existing immutable Case/Owner marks, independent microtick time, grants with ori
 
 ## C3: numerical design
 Event bracket first dyadic microtick satisfying monotone trial predicate; only advance to earliest registered event then recompute topology. Closed-form midpoint compared against independent scalar bisection of residual on each accepted step. Safety cone and owner partition checked at commits, rank curves and raw atomic CDF compared without smoothing, spatial partition observer diagnostic not actual remesh.
+
+## C4: execution boundary
+Frozen R9 matrix, native Rust child module, 2GiB AS/180s per process, free and stationary obstacle analytic controls, exact original thresholds; full old reference intact. C5 red-green, C6 dispatch, C7 actual runs, C8 same-law error and cost, C9 regression, C10 honest disposition. No new DAG.
