@@ -1,0 +1,8 @@
+020e75c9e0d90fbf25bcba08d73bc204bac7a1f7a790a8af8504f6f1b9e180d7  /home/cosmosapjw/metroflow-akm4-e3-raw-a3Fkcf/n100000_b0_g0.json
+ad43d91fe717a564b06bf76c6b6b3350c3f91c418b0f3cc95ad13f41969f5e73  /home/cosmosapjw/metroflow-akm4-e3-raw-a3Fkcf/n100000_b0_g1.json
+917c01f613ec22f48919e41021badbe82931f018b81f97c65e18d494726a6eb4  /home/cosmosapjw/metroflow-akm4-e3-raw-a3Fkcf/n100000_b1_g0.json
+be744ae4893828fd5bf9a104bdbf43b6e6ca3e2ceeabcc18869842eb32bea8fa  /home/cosmosapjw/metroflow-akm4-e3-raw-a3Fkcf/n100000_b1_g1.json
+7d3aaf7f892d198151caf8a0a41487d7ba5dddbf075852b00846b46611270126  /home/cosmosapjw/metroflow-akm4-e3-raw-a3Fkcf/n1000_b0_g0.json
+94a6647b278048341d070e21877d7d4f9675a9940baeb645fab2a830096c7268  /home/cosmosapjw/metroflow-akm4-e3-raw-a3Fkcf/n1000_b0_g1.json
+98301de4ff56c03a0fc0040d87b214a4bdf31223124b79c68d142f2d4397f325  /home/cosmosapjw/metroflow-akm4-e3-raw-a3Fkcf/n1000_b1_g0.json
+25aee543f9f4c14779f8d81700d2c9ea4518b7b324fb65b419e7e8b16edc2672  /home/cosmosapjw/metroflow-akm4-e3-raw-a3Fkcf/n1000_b1_g1.json
