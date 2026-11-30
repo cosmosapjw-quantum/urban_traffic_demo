@@ -13,3 +13,6 @@ Actual bridge tail time excludes waiting to enter bridge; prior free estimates n
 
 ## R7: finite independent arithmetic
 Exact integer enumeration for two overlapping alternatives with positive lengths, finite causal visibility including future/late/stale reports, full/partial rank admission, and the fixed quantile permutation. Counts in R07_exact.json. No independent traffic solver claim.
+
+## R8: selection
+Reuse actual E3 context and K08 Information/Routing and K07 boundary consumer, with only causal car suffix decisions. Fixed baseline, wide/narrow/stale, wide beta0 and wide future-event perturbation are paired ablations of one existing E4, not separate research nodes. No production selection, empirical calibration or new kinetic candidate.
