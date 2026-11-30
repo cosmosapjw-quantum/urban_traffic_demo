@@ -1,6 +1,6 @@
 //! First-party native control entry point. All physical calculation stays in
 //! the existing Rust backends. No Python subprocess or implicit fallback.
-use metroflow_control::{compare, inventory, plan, require, Result};
+use metroflow_control::{compare, inventory, plan, plan4, require, Result};
 use serde_json::{json, Value};
 use std::{
     collections::BTreeMap,
@@ -65,6 +65,7 @@ const BACKENDS: &[(&str, &str)] = &[
     ("k13", "metroflow-akm3-k12"),
     ("k14", "metroflow-akm3-k14"),
     ("k15", "metroflow-akm3-k15"),
+    ("akm4-corridor", "metroflow-akm4-corridor"),
     ("two-speed", "metroflow-two-speed"),
     ("active-meso", "metroflow-two-speed"),
 ];
@@ -135,7 +136,7 @@ fn root_arg(a: &[String]) -> Result<PathBuf> {
 }
 fn list(dir: &Path) -> Value {
     json!({"schema":"metroflow_native_capabilities_v1","control_language":"Rust","python_runtime_dependency":"none",
-        "plan_authority":"docs/akm3/PLAN.json","release_authority":"docs/v1/PLAN.json","default_manifest_engine":"exact",
+        "plan_authority":if Path::new("docs/akm4/PLAN.json").is_file() {"docs/akm4/PLAN.json"} else {"docs/akm3/PLAN.json"},"release_authority":"docs/v1/PLAN.json","default_manifest_engine":"exact",
         "akm3_integrated_city_solver":"NOT_IMPLEMENTED","original_v03":"BLOCKED_UNCHANGED","frontend":"optional Python display only",
         "backends":BACKENDS.iter().map(|(k,v)|json!({"alias":k,"binary":v,"present":dir.join(v).is_file()})).collect::<Vec<_>>()})
 }
@@ -237,8 +238,13 @@ fn run() -> Result<u8> {
             print(&list(&dir))?;
             Ok(0)
         }
-        Some("plan") if a.len() >= 2 => {
-            let r = plan::command(&root_arg(&a[2..])?, &a[1])?;
+        Some("plan" | "plan-akm3") if a.len() >= 2 => {
+            let root = root_arg(&a[2..])?;
+            let r = if a[0] == "plan" && root.join("docs/akm4/PLAN.json").is_file() {
+                plan4::command(&root, &a[1])?
+            } else {
+                plan::command(&root, &a[1])?
+            };
             print(&r)?;
             Ok(0)
         }

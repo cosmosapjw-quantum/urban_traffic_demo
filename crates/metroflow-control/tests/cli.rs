@@ -15,7 +15,7 @@ fn cli(args: &[&str]) -> std::process::Output {
 fn native_plan_and_comparison_use_real_sources() {
     let root = root();
     let s = root.to_str().unwrap();
-    let r = cli(&["plan", "next", "--root", s]);
+    let r = cli(&["plan-akm3", "next", "--root", s]);
     assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
     let x: serde_json::Value = serde_json::from_slice(&r.stdout).unwrap();
     assert_eq!(x["nodes"], 16);
@@ -104,4 +104,18 @@ fn native_passthrough_and_manifest_do_not_invoke_python() {
     ]);
     assert_eq!(a.status.code(), Some(2));
     fs::remove_dir_all(p).unwrap();
+}
+
+#[test]
+fn akm4_active_ledger_is_scoped_and_not_release() {
+    let root = root();
+    let s = root.to_str().unwrap();
+    let r = cli(&["plan", "next", "--root", s]);
+    assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
+    let x: serde_json::Value = serde_json::from_slice(&r.stdout).unwrap();
+    assert_eq!(x["plan_id"], "METROFLOW-AKM4");
+    assert_eq!(x["status"], "LEDGER_VALIDATED_ONLY");
+    assert_eq!(x["total"], 20);
+    assert_eq!(x["release_accepted"], false);
+    assert_eq!(x["automatic_start"], false);
 }
