@@ -36,3 +36,6 @@ Reuse K09 resident registry, destination, source freight, people/carrier manifes
 
 ## C3: computational representation
 Rebuild day from immutable registered base plus strictly prior activated IDs, preserving original resident, fleet, owner identity and cargo. Activate only stationary subset; append paired physical service car and corresponding manifest. Separate source count and completed/censored ticks; keep exact integer elapsed sums. Same day0 input/physical digests across feedback pair, strict noon observation/midnight update. No reset unless all owner/vehicle/cargo and road history preconditions hold. Boundary restart prefix replay of actual preceding day verifies stock and source identity.
+
+## C4: bounded implementation work
+C5 native child and focused RED/GREEN, C6 existing native launcher alias, C7 frozen four arms both sizes, C8 independent raw ledger audit, C9 regression/restart, C10 evidence and unchanged fixed-node count. Actual per-arm timeouts; stop physical arm if boundary unavailable, preserve partial receipts. Native scientific runtime only. All old plan pins checked each stage.
