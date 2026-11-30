@@ -333,3 +333,350 @@ mod pin_tests {
         fs::remove_dir(dir).unwrap();
     }
 }
+
+const CASES: [&str; 3] = [
+    "valley_weekday_s7",
+    "river_weekday_s17",
+    "coastal_weekend_s41",
+];
+const K11: &str = "artifacts/akm3_k11_original_preflight_20261130/manifests";
+const K12: &str = "artifacts/akm3_k12_valley_full_day_20261130/runs/RECEIPT.json";
+const K13: &str = "artifacts/akm3_k13_heldout_cities_20261130/runs";
+const MODES: [&str; 3] = ["car", "bus", "noncar"];
+const MASS_KEYS: [&str; 7] = [
+    "source_q",
+    "supported_q",
+    "unsupported_q",
+    "completed_q",
+    "active_q",
+    "pending_q",
+    "unreleased_q",
+];
+const RSS: u64 = 8 * 1024u64.pow(3);
+const AS: u64 = 6 * 1024u64.pow(3);
+fn u(v: &Value) -> Result<u64> {
+    v.as_u64().ok_or("missing exact unsigned integer".into())
+}
+fn s(v: &Value) -> Result<&str> {
+    v.as_str()
+        .filter(|x| !x.is_empty())
+        .ok_or("missing identity string".into())
+}
+fn f(v: &Value) -> Result<f64> {
+    v.as_f64()
+        .filter(|x| x.is_finite())
+        .ok_or("missing finite value".into())
+}
+fn ratio(n: u64, d: u64) -> Option<f64> {
+    if d == 0 {
+        None
+    } else {
+        Some(n as f64 / d as f64)
+    }
+}
+fn total_matches(total: &Value, l: &Ledger) -> Result<()> {
+    let v = serde_json::to_value(l).map_err(error)?;
+    require(
+        MASS_KEYS
+            .iter()
+            .all(|k| total.get(k).is_some_and(|x| v.get(k) == Some(x))),
+        "total person ledger differs from mode sum",
+    )
+}
+#[derive(Clone, Debug, PartialEq, Serialize)]
+struct Cargo {
+    source_g: u64,
+    supported_g: u64,
+    unsupported_g: u64,
+    completed_g: u64,
+    active_g: u64,
+    pending_g: u64,
+    unreleased_g: u64,
+}
+impl Cargo {
+    fn check(&self) -> Result<()> {
+        require(
+            add(self.supported_g, self.unsupported_g)? == self.source_g
+                && add(
+                    add(self.completed_g, self.active_g)?,
+                    add(self.pending_g, self.unreleased_g)?,
+                )? == self.supported_g,
+            "cargo partition",
+        )
+    }
+    fn merge(&self, b: &Self) -> Result<Self> {
+        let r = Self {
+            source_g: add(self.source_g, b.source_g)?,
+            supported_g: add(self.supported_g, b.supported_g)?,
+            unsupported_g: add(self.unsupported_g, b.unsupported_g)?,
+            completed_g: add(self.completed_g, b.completed_g)?,
+            active_g: add(self.active_g, b.active_g)?,
+            pending_g: add(self.pending_g, b.pending_g)?,
+            unreleased_g: add(self.unreleased_g, b.unreleased_g)?,
+        };
+        r.check()?;
+        Ok(r)
+    }
+}
+#[derive(Clone, Debug, Serialize)]
+struct Day {
+    case: String,
+    key: DayKey,
+    receipt_sha: String,
+    checkpoint_sha: String,
+    state_sha: String,
+    source_population: u64,
+    links: u64,
+    links_used: u64,
+    cohorts: u64,
+    runs: u64,
+    step_s: f64,
+    logical_steps: u64,
+    executed_steps: u64,
+    skipped_steps: u64,
+    wall_s: f64,
+    peak_rss_bytes: u64,
+    peak_as_bytes: u64,
+    address_cap_bytes: u64,
+    modes: BTreeMap<String, Ledger>,
+    total: Ledger,
+    cargo: Cargo,
+    rank: Value,
+    source_completion: Option<f64>,
+    supported_completion: Option<f64>,
+    original_credit: u64,
+}
+fn parse_day(case: &str, r: &Value, m: &Value, msha: &str, rsha: &str) -> Result<Day> {
+    let i = CASES
+        .iter()
+        .position(|&x| x == case)
+        .ok_or("unknown city")?;
+    let model = if i == 0 {
+        "akm3-k11-valley-weighted-rank-v0"
+    } else {
+        "akm3-k13-source-weighted-rank-v0"
+    };
+    let x = &r["full"];
+    let p = &x["plan"];
+    require(
+        r["status"] == "VERIFIED_SCOPED_FULL_DAY"
+            && r["model_identity"] == model
+            && r["research_full_day_verified"] == true
+            && r["checkpoint_bytes_equal"] == true
+            && r["release_accepted"] == false
+            && r["original_v03"] == "BLOCKED_UNCHANGED"
+            && r["original_transport_ticks"] == 0
+            && r["full_run_attempts"] == 1,
+        "campaign scope",
+    )?;
+    require(
+        x["status"] == "WEIGHTED_PREFIX_EXECUTED_SCOPED"
+            && f(&x["start_s"])? == 0.
+            && x["time_s"] == 86400
+            && x["original_transport_ticks"] == 0
+            && x["python_runtime_dependency"] == "none",
+        "full day clock/runtime",
+    )?;
+    require(
+        p["source_sha"] == msha
+            && p["source_city"] == m["calendar"]["city_identity"]
+            && p["source_schedule"] == m["calendar"]["schedule_identity"]
+            && p["input_sha"] == r["input_sha256"]
+            && p["census"]["source_population"] == 100000
+            && p["step"] == 4
+            && m["static"]["step_s"].as_f64() == Some(10.),
+        "source and grid binding",
+    )?;
+    let key = DayKey {
+        source_sha: msha.into(),
+        city: s(&p["source_city"])?.into(),
+        schedule: s(&p["source_schedule"])?.into(),
+        input_sha: s(&p["input_sha"])?.into(),
+        model: model.into(),
+        horizon_s: 86400,
+    };
+    require(
+        [&key.source_sha, &key.city, &key.schedule, &key.input_sha]
+            .into_iter()
+            .all(|x| valid_sha(x)),
+        "source SHA format",
+    )?;
+    let (logical, executed, skipped) = (
+        u(&x["logical_steps"])?,
+        u(&x["executed_steps"])?,
+        u(&x["skipped_steps"])?,
+    );
+    require(
+        logical == 691200 && add(executed, skipped)? == logical,
+        "step census",
+    )?;
+    let wall = f(&r["full_elapsed_including_preparation_io_validation_s"])?;
+    let rss = u(&x["peak_rss_bytes"])?;
+    let aspace = u(&x["peak_as_bytes"])?;
+    let cap = u(&x["address_space_limit_bytes"])?;
+    require(
+        wall > 0.
+            && wall <= 7200.
+            && rss > 0
+            && rss <= RSS
+            && aspace > 0
+            && aspace <= cap
+            && cap == AS,
+        "research measured resource scope",
+    )?;
+    let cp = s(&x["checkpoint_sha256"])?.to_owned();
+    let phase = x["phases"]
+        .as_array()
+        .and_then(|a| a.last())
+        .ok_or("missing final phase")?;
+    let state = s(&phase["state_sha256"])?.to_owned();
+    require(
+        valid_sha(&cp)
+            && valid_sha(&state)
+            && f(&phase["time_s"])? == 86400.
+            && r["replay"]["checkpoint_sha256"] == cp
+            && r["replay"]["time_s"] == 86400
+            && f(&r["replay"]["start_s"])? == 72000.,
+        "suffix replay binding",
+    )?;
+    let l = &r["terminal_ledger"];
+    for name in ["recover-full", "recover-replay"] {
+        require(
+            r[name]["status"] == "RECOVERED_FULL_DAY_RESEARCH_ONLY"
+                && r[name]["terminal_ledger"] == *l
+                && r[name]["checkpoint_sha256"] == cp,
+            "independent terminal recovery",
+        )?;
+    }
+    require(l["quanta_per_person"] == Q, "person lattice")?;
+    let persons = if i == 2 { 100000 } else { 120000 };
+    let mut total = Ledger::default();
+    let mut modes = BTreeMap::new();
+    for (name, d) in [
+        ("car", persons * 3 / 5),
+        ("bus", persons / 4),
+        ("noncar", persons * 3 / 20),
+    ] {
+        let v: Ledger = serde_json::from_value(l["person_by_mode"][name].clone()).map_err(error)?;
+        v.check()?;
+        require(
+            v.source_q == d * Q
+                && v.completed_q == v.supported_q
+                && v.completed_chain_q * 2 == v.completed_q,
+            "mode source or support completion",
+        )?;
+        total = total.merge(&v)?;
+        modes.insert(name.into(), v);
+    }
+    total_matches(&l["person_total"], &total)?;
+    let g = &l["cargo"];
+    let a = &g["mass_g"];
+    let cargo = Cargo {
+        source_g: u(&g["source_g"])?,
+        supported_g: u(&g["supported_g"])?,
+        unsupported_g: u(&g["unsupported_g"])?,
+        completed_g: u(&a["completed"])?,
+        active_g: u(&a["active"])?,
+        pending_g: u(&a["pending"])?,
+        unreleased_g: u(&a["unreleased"])?,
+    };
+    cargo.check()?;
+    require(
+        cargo.source_g == 1000000 && cargo.completed_g == cargo.supported_g,
+        "cargo full support",
+    )?;
+    let rank = &l["rank"];
+    let dispatched = u(&rank["dispatched"])?;
+    let delivered = u(&rank["delivered"])?;
+    require(
+        dispatched == add(delivered, add(u(&rank["live"])?, u(&rank["pending"])?)?)?
+            && rank["live"] == 0
+            && rank["pending"] == 0
+            && phase["rank"]["road_entered"] == phase["rank"]["road_exited"],
+        "terminal rank residual",
+    )?;
+    let runs = u(&p["runs"])?;
+    let links = u(&p["links"])?;
+    let used = u(&phase["links_used"])?;
+    require(
+        phase["runs"]["done"] == runs && phase["runs"]["active"] == 0 && used > 0 && used <= links,
+        "actual carrier and link census",
+    )?;
+    Ok(Day {
+        case: case.into(),
+        key,
+        receipt_sha: rsha.into(),
+        checkpoint_sha: cp,
+        state_sha: state,
+        source_population: 100000,
+        links,
+        links_used: used,
+        cohorts: u(&p["person_cohorts"])?,
+        runs,
+        step_s: 0.125,
+        logical_steps: logical,
+        executed_steps: executed,
+        skipped_steps: skipped,
+        wall_s: wall,
+        peak_rss_bytes: rss,
+        peak_as_bytes: aspace,
+        address_cap_bytes: cap,
+        modes,
+        total,
+        cargo,
+        rank: rank.clone(),
+        source_completion: ratio(total.completed_q, total.source_q),
+        supported_completion: ratio(total.completed_q, total.supported_q),
+        original_credit: 0,
+    })
+}
+fn days(e: &Evidence) -> Result<Vec<Day>> {
+    let mut out = Vec::new();
+    for (i, case) in CASES.iter().enumerate() {
+        let rp = if i == 0 {
+            K12.to_owned()
+        } else {
+            format!("{K13}/{case}/RECEIPT.json")
+        };
+        let mp = format!("{K11}/{case}.dt10.json");
+        let d = parse_day(
+            case,
+            &e.read(&rp)?,
+            &e.read(&mp)?,
+            &e.index[&mp].sha256,
+            &e.index[&rp].sha256,
+        )?;
+        out.push(d);
+    }
+    require(
+        unique_days(&out.iter().map(|x| x.key.clone()).collect::<Vec<_>>())? == 3,
+        "three distinct research sources",
+    )?;
+    Ok(out)
+}
+#[cfg(test)]
+mod day_tests {
+    use super::*;
+    #[test]
+    fn actual_valley_and_negative_clock_or_replay() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let rp = root.join(K12);
+        let mp = root.join(format!("{K11}/{}.dt10.json", CASES[0]));
+        let r = crate::read_json(&rp).unwrap();
+        let m = crate::read_json(&mp).unwrap();
+        let h = crate::file_sha(&mp).unwrap();
+        let rh = crate::file_sha(&rp).unwrap();
+        let d = parse_day(CASES[0], &r, &m, &h, &rh).unwrap();
+        assert_eq!(d.total.completed_q, 1145092858368000);
+        assert_eq!(d.original_credit, 0);
+        let mut a = r.clone();
+        a["full"]["time_s"] = json!(72000);
+        assert!(parse_day(CASES[0], &a, &m, &h, &rh).is_err());
+        a = r.clone();
+        a["recover-full"]["terminal_ledger"]["rank"]["live"] = json!(1);
+        assert!(parse_day(CASES[0], &a, &m, &h, &rh).is_err());
+        a = r;
+        a["terminal_ledger"]["person_by_mode"]["bus"]["unsupported_q"] = json!(0);
+        assert!(parse_day(CASES[0], &a, &m, &h, &rh).is_err());
+    }
+}
