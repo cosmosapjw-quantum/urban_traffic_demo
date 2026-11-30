@@ -182,7 +182,7 @@
 
 ## K15 AKM3 종합 판정 및 종료
 - 선행: 없음; terminal: K00, K01, K02, K03, K04, K05, K06, K07, K08, K09, K10, K11, K12, K13, K14
-- 상태: PLANNED; 사용 시도: 0/1
+- 상태: VERIFIED_SCOPED; 사용 시도: 1/1
 - 연구 질문: 어떤 주장·모형·실제 하루 실행이 확보되었는가?
 - 이론 및 증명: Q1–Q5/A1–A7 scope and negatives; separate full-day research, supported service, runtime and product acceptance. No universal no-go from finite runs.
 - 구현: Rust terminal synthesis over pinned receipts, read-only frontend, compact backup restore. No automatic new epoch.

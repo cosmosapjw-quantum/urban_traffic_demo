@@ -338,8 +338,8 @@
         "K13",
         "K14"
       ],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "VERIFIED_SCOPED",
+      "attempts_used": 1,
       "max_attempts": 1,
       "question": "어떤 주장·모형·실제 하루 실행이 확보되었는가?",
       "theory": "Q1–Q5/A1–A7 scope and negatives; separate full-day research, supported service, runtime and product acceptance. No universal no-go from finite runs.",
@@ -348,7 +348,8 @@
       "optimization": "cost and physics matched results consolidated; no duplicated raw data; verified backup dedup.",
       "gate": "all paths terminal with evidence; no automatic restart or release.",
       "failure": "bounded failures carried; future work separate user decision.",
-      "python_port": "remaining unported Python explicitly listed, no fake percentage"
+      "python_port": "remaining unported Python explicitly listed, no fake percentage",
+      "evidence": "artifacts/akm3_k15_terminal_synthesis_20261130/C10_DISPOSITION.json"
     }
   ]
 }

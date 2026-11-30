@@ -30,7 +30,7 @@ digraph AKM3 {
   K12 -> K13;
   K14 [label="K14 원본 V03 3×3 재현·refinement 및 제품 검토 [BLOCKED_TERMINAL]"];
   K13 -> K14;
-  K15 [label="K15 AKM3 종합 판정 및 종료 [PLANNED]"];
+  K15 [label="K15 AKM3 종합 판정 및 종료 [VERIFIED_SCOPED]"];
   K00 -> K15 [style=dashed,label="terminal"];
   K01 -> K15 [style=dashed,label="terminal"];
   K02 -> K15 [style=dashed,label="terminal"];
