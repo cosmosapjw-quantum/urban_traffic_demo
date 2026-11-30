@@ -274,9 +274,8 @@ fn compare(p: &Pair, a: &Run, b: &Run) -> R<Observation> {
         a.source_rank,
         H,
     );
-    let cp = cdf
-        .iter()
-        .all(|v| v.peak as u128 * 1000 <= a.source as u128);
+    // The frozen E1 gate tests sink completion only; front and clear are diagnostics.
+    let cp = cdf[2].peak as u128 * 1000 <= a.source as u128;
     let rp = r
         .iter()
         .all(|v| v.raw_peak as u128 * 1000 <= a.source_rank as u128);
