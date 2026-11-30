@@ -1,0 +1,116 @@
+{
+  "bytes": 662968728,
+  "files": 417,
+  "lock_sha256": "a75614bf459634515da5a619965a04f9f291410bf55bd909e465406b809b372e",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "predecessors": [
+    {
+      "attempts": 1,
+      "id": "K00",
+      "path": "artifacts/akm3_bootstrap_20261129/K00_RECEIPT.json",
+      "sha256": "10895d9de5e36f67d93df681b911839dd8b784b7a146660869f971ad02be7c85",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K01",
+      "path": "artifacts/akm3_k01_order_conditional_20261129/C10_DISPOSITION.json",
+      "sha256": "d3af25f2c923fe35e33ae07a9865e1a81fcb9e39f20df581a560cfee6acee869",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K02",
+      "path": "artifacts/akm3_k02_coupled_clock_20261129/C10_DISPOSITION.json",
+      "sha256": "a2cf377019ed6f0c5b63c81f86ad35034914d35fcb64cffb50f5c81001db1b6b",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K03",
+      "path": "artifacts/akm3_k03_velocity_transfer_20261129/C10_DISPOSITION.json",
+      "sha256": "d65452f4e29d1672024f4a27c3cfbbbc7ac2050914cfe2587b38fdfda11410ca",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K04",
+      "path": "artifacts/akm3_k04_aligned_rank_supply_20261129/C10_DISPOSITION.json",
+      "sha256": "541b0c5ecc0b6eb0d743eafadbe651004b581640a6e9b424ace17412625e0078",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K05",
+      "path": "artifacts/akm3_k05_owner_checkpoint_20261129/C10_DISPOSITION.json",
+      "sha256": "491bdc37229529a5b9c905dc4ff2b74030bd9bc922f8bd3eb27ebaaadb13abde",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K06",
+      "path": "artifacts/akm3_k06_timetable_20261129/C10_DISPOSITION.json",
+      "sha256": "f6bae3f61ee925676cc767c4e0f96d1e84dd26609830392769d1e1cdb933478b",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K07",
+      "path": "artifacts/akm3_k07_dynamic_carriers_20261129/C10_DISPOSITION.json",
+      "sha256": "94142821101a20fea2d76fa1d44b43ff88228ab17cc15bf63317d4d3e34fcd11",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K08",
+      "path": "artifacts/akm3_k08_passage_luti_20261129/C10_DISPOSITION.json",
+      "sha256": "f2c013904a4f7bf70f1aa1b6d0db28998d8ae6fe869822e40442cae673f6ca88",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K09",
+      "path": "artifacts/akm3_k09_connected_scale_20261129/C10_DISPOSITION.json",
+      "sha256": "9f17c00e833006a5741edb502ecc564f4bea927fa55ba14cfddeae90bd134bf8",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K10",
+      "path": "artifacts/akm3_k10_matched_economy_20261129/C10_DISPOSITION.json",
+      "sha256": "c0f28d1b1987edf199570e58bb5a4206984504e37beb9c8a864efea95bea29f0",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K11",
+      "path": "artifacts/akm3_k11_original_preflight_20261130/C10_DISPOSITION.json",
+      "sha256": "4fd4583a9da195fb7e0e7b0215cfa19a2491511e62387f585aaf56660485eb1f",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K12",
+      "path": "artifacts/akm3_k12_valley_full_day_20261130/C10_DISPOSITION.json",
+      "sha256": "b801f820b318f99cdab3a86bcc3591954a860363ccc2991f0af660696e4c7a24",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K13",
+      "path": "artifacts/akm3_k13_heldout_cities_20261130/C10_DISPOSITION.json",
+      "sha256": "98a0c7c1e5ba09f20712d1a1d7111aa29a8a30b5b3c5cb63dd19f05b0b0eacf0",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "attempts": 1,
+      "id": "K14",
+      "path": "artifacts/akm3_k14_product_contract_20261130/C10_DISPOSITION.json",
+      "sha256": "fec6fe062dd0fbc50ddfd729144f5787487c38a2fee800a6d01a06f763e24b56",
+      "status": "BLOCKED_TERMINAL"
+    }
+  ],
+  "release_accepted": false,
+  "schema": "metroflow_akm3_k15_evidence_verify_v1",
+  "status": "VERIFIED_PINNED_EVIDENCE"
+}
