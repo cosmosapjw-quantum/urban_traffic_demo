@@ -36,3 +36,6 @@ Ground support checked for all atoms; conditional CDF/mean, 900s sample and noon
 
 ## C4: execution
 Six pinned full mixed arms with AS6GiB and 300s per command; no unsupported teleport; separate process times are not performance gain. Focused actual RED/GREEN, native dispatch, independent Rust audit, fresh regression and backup. No additional nodes.
+
+## C5: implementation
+Actual expected_max behavioral RED then GREEN; two focused native tests pass including actual original Valley ground and seat allocation. Ground source law key and normalized positive pushforward; original fixed passive boarding/actual egress observer, disjoint original/added allocation and full source ledger; existing K07 weighted road and causal Control retained. Release E2 build exit0.

@@ -488,3 +488,5 @@ mod tests {
         assert_eq!(a, b);
     }
 }
+
+pub mod source_e2;
