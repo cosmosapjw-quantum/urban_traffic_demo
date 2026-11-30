@@ -15,3 +15,6 @@ Original timetable source has no reverse OD; original one-leg passive observer n
 
 ## R7: exact finite checks
 Standalone Rust integer enumeration verifies disjoint bus cohort stock, greedy fixed-run capacity, and Simpson-vs-polynomial integral identity on all declared finite uniform interval pairs and breakpoints. Counts in R07_exact.json. Complements R5, not a real-network proof.
+
+## R8: selected bounded construction
+Preserve K07 weighted road and existing Cycle07 shared causal bus rule, add actual original fixed one-way passive boarding/arrival observer and original declared intrazonal ground distribution. Only baseline-residual allocation, no second new fleet or network optimizer. Original source completeness requires explicit missing-mode reasons; no fabricated interzone ground graph. No release candidate selection.
