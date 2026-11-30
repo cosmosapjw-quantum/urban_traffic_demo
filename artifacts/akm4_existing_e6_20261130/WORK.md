@@ -40,3 +40,6 @@ Focused save-active test RED then GREEN, same test verifies actual 1k active che
 
 ## C6: native launcher
 Existing native registry alias akm4-e6, controller tests and release build pass; unchanged historical scheduler09 closed and ready empty. Rust backend, Python launcher unchanged. No new research node.
+
+## C7: actual separate process continuation
+All three preregistered checkpoints save actual committed active State (1k and100k day0 08:30, 100k day1 17:30); then separate native resume processes start from loaded tick, no prefix/prior-day reintegration. Actual saved active runs65/7005/6083, onboard65/9734/8471; final cut has two partial spans. All three cuts have no egress or in-flight cargo at that instant; no claim of nonempty due-map or loaded cargo test at these cuts. All actual final Arm fields identical to prior direct E3, including physical digest, owner clocks, step counts and later activation. Day1 context preserves 441 prior activated IDs. Four negative tests on separate copies (wrong source with valid outer digest, missing inner, truncated inner, resealed invalid departure cursor) fail with expected errors and no final receipt. Raw checkpoint pair and resume outputs archived with lossless gzip and SHA pins; original files unchanged.
