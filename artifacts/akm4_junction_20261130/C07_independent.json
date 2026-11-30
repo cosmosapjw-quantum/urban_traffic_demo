@@ -1,0 +1,157 @@
+{
+  "active_checkpoint_cuts": 1,
+  "grants": 87,
+  "max_analytic_diagnostic_delta": 0.0,
+  "max_terminal_position_delta_m": 0.0,
+  "max_terminal_velocity_delta_mps": 0.0,
+  "owner_steps": 293466,
+  "rear_conflict_clearances": 87,
+  "runs": [
+    {
+      "case": "merge",
+      "completed": 8,
+      "den": 4,
+      "max_v_error_vs_analytic": 0.10294638234288467,
+      "max_x_error_vs_analytic": 0.35294638234288467,
+      "peak_live": 1
+    },
+    {
+      "case": "merge",
+      "completed": 8,
+      "den": 8,
+      "max_v_error_vs_analytic": 0.04854105073125137,
+      "max_x_error_vs_analytic": 0.17354105073125137,
+      "peak_live": 1
+    },
+    {
+      "case": "merge",
+      "completed": 8,
+      "den": 16,
+      "max_v_error_vs_analytic": 0.023610621439298818,
+      "max_x_error_vs_analytic": 0.08611062143929882,
+      "peak_live": 1
+    },
+    {
+      "case": "diverge",
+      "completed": 4,
+      "den": 4,
+      "max_v_error_vs_analytic": 0.10294638234288467,
+      "max_x_error_vs_analytic": 0.35294638234288467,
+      "peak_live": 2
+    },
+    {
+      "case": "diverge",
+      "completed": 4,
+      "den": 8,
+      "max_v_error_vs_analytic": 0.04854105073125137,
+      "max_x_error_vs_analytic": 0.17354105073125137,
+      "peak_live": 2
+    },
+    {
+      "case": "diverge",
+      "completed": 4,
+      "den": 16,
+      "max_v_error_vs_analytic": 0.023610621439298818,
+      "max_x_error_vs_analytic": 0.08611062143929882,
+      "peak_live": 2
+    },
+    {
+      "case": "mixed",
+      "completed": 8,
+      "den": 4,
+      "max_v_error_vs_analytic": 0.10294638234288467,
+      "max_x_error_vs_analytic": 0.35294638234288467,
+      "peak_live": 2
+    },
+    {
+      "case": "mixed",
+      "completed": 8,
+      "den": 8,
+      "max_v_error_vs_analytic": 0.04854105073125137,
+      "max_x_error_vs_analytic": 0.17354105073125137,
+      "peak_live": 2
+    },
+    {
+      "case": "mixed",
+      "completed": 8,
+      "den": 16,
+      "max_v_error_vs_analytic": 0.023610621439298818,
+      "max_x_error_vs_analytic": 0.08611062143929882,
+      "peak_live": 2
+    },
+    {
+      "case": "reopening",
+      "completed": 8,
+      "den": 4,
+      "max_v_error_vs_analytic": 0.10294638234288467,
+      "max_x_error_vs_analytic": 0.35294638234288467,
+      "peak_live": 2
+    },
+    {
+      "case": "reopening",
+      "completed": 8,
+      "den": 8,
+      "max_v_error_vs_analytic": 0.04854105073125137,
+      "max_x_error_vs_analytic": 0.17354105073125137,
+      "peak_live": 2
+    },
+    {
+      "case": "reopening",
+      "completed": 8,
+      "den": 16,
+      "max_v_error_vs_analytic": 0.023610621439298818,
+      "max_x_error_vs_analytic": 0.08611062143929882,
+      "peak_live": 2
+    },
+    {
+      "case": "blocked",
+      "completed": 1,
+      "den": 4,
+      "max_v_error_vs_analytic": 0.10294638234288467,
+      "max_x_error_vs_analytic": 0.35294638234288467,
+      "peak_live": 1
+    },
+    {
+      "case": "blocked",
+      "completed": 1,
+      "den": 8,
+      "max_v_error_vs_analytic": 0.04854105073125137,
+      "max_x_error_vs_analytic": 0.17354105073125137,
+      "peak_live": 1
+    },
+    {
+      "case": "blocked",
+      "completed": 1,
+      "den": 16,
+      "max_v_error_vs_analytic": 0.023610621439298818,
+      "max_x_error_vs_analytic": 0.08611062143929882,
+      "peak_live": 1
+    },
+    {
+      "case": "closed",
+      "completed": 0,
+      "den": 4,
+      "max_v_error_vs_analytic": 0.0,
+      "max_x_error_vs_analytic": 0.0,
+      "peak_live": 0
+    },
+    {
+      "case": "closed",
+      "completed": 0,
+      "den": 8,
+      "max_v_error_vs_analytic": 0.0,
+      "max_x_error_vs_analytic": 0.0,
+      "peak_live": 0
+    },
+    {
+      "case": "closed",
+      "completed": 0,
+      "den": 16,
+      "max_v_error_vs_analytic": 0.0,
+      "max_x_error_vs_analytic": 0.0,
+      "peak_live": 0
+    }
+  ],
+  "scope": "independent Rust calendar and physical replay of frozen finite matrix; not independent researcher or general geometry",
+  "ticks": 100800
+}
