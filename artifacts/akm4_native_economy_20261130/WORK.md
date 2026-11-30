@@ -13,3 +13,6 @@ FMA can change bit results: (1+2^-27)*(1-2^-27)-1 rounds to0 with separate multi
 
 ## R7: independent finite evidence
 Actual integer prefix telescope across two positive lengths/position grids, seven partition intervals; exhaustive all 4096 directed four-node graphs, 15 nonempty source sets, 5 exclusion choices, four targets, tree path vs early exit. FMA counterexample executed. Finite tested domain not substitute for direct proof. Counts in R07_exact.json.
+
+## R8: selected computation
+Retain existing E1 law and E7 geometry/source audit semantics; E1 active stack/SIMD and independent case pool, E7 native full receipt audit with indexed BFS and typed tables, bounded arm pool. Both same-output compute changes only. Original E1 accuracy failure stays PARTIAL, E8 original failure stays UNRESOLVED; no new nodes. Avoid replacing historical Python test oracle or forcing unsupported old legacy modules into active backend.
