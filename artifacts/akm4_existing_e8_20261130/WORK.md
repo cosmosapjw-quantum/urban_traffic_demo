@@ -13,3 +13,6 @@ The equal-target/overdue prefix slope condition is necessary for the declared re
 
 ## R7: finite exact check
 Actual standalone integer enumeration over two positive two-commodity heads and four nonnegative birth moments, comparing the cross-product condition against every integer prefix capacity (including the first boundary). Exact common denominator, no floating tolerance. Binary64 subnormal counterexample independently executed. See R07_exact.json. Finite check supports the general direct proof, not a proof of arbitrary native transition equivalence.
+
+## R8: selection
+Select only consumer-aware homogeneous-prefix discriminator for existing E8. Do not deploy ideal coalescence as original V03 transition; actual per-row service/event semantics and decoded quota prevent unconditional acceptance. If real homogeneous runs abundant, document how much ideal compression is possible and where original barriers defeat it. If insufficient, rule out this scoped family even before IEEE checks. No cap change, no candidate promotion.
