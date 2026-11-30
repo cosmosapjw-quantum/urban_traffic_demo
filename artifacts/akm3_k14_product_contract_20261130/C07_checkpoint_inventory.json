@@ -1,0 +1,66 @@
+{
+  "prefix": [
+    {
+      "raw": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/river_weekday_s17/dt10-r0.bin",
+      "raw_sha256": "509ada590131356f9bc8b60c2223cd0286036e310478cc8c503dd2b3ac00f03b",
+      "raw_bytes": 163298706,
+      "compressed": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/river_weekday_s17/dt10-r0.bin.zst",
+      "compressed_sha256": "03a15f41a4bce704ec2f5ffc5987a6f13439ddb1db2135e14af00f840f7822a5",
+      "compressed_bytes": 5567,
+      "verified": true
+    },
+    {
+      "raw": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/river_weekday_s17/dt5-r0.bin",
+      "raw_sha256": "d5b01773156769d32bb7ef51379030ca96c71ce5a5574bb83bbea403e7228c70",
+      "raw_bytes": 163298706,
+      "compressed": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/river_weekday_s17/dt5-r0.bin.zst",
+      "compressed_sha256": "55ecace5ff1ef7cefa1ac8bd43dfa4880b5aa59c43626d92c52a481e59dfd7cc",
+      "compressed_bytes": 5569,
+      "verified": true
+    },
+    {
+      "raw": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/coastal_weekend_s41/dt10-r0.bin",
+      "raw_sha256": "e3fbb716c01ebd2aff739314106f3637268791f9efdf446679b6a0bba57e3260",
+      "raw_bytes": 78646562,
+      "compressed": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/coastal_weekend_s41/dt10-r0.bin.zst",
+      "compressed_sha256": "d7142241c80439ff761824e50c86430fbba6f69de5aa36de9d59f789133e1e39",
+      "compressed_bytes": 2811,
+      "verified": true
+    },
+    {
+      "raw": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/coastal_weekend_s41/dt5-r0.bin",
+      "raw_sha256": "948300df8c84698bd994d44f03e55caf173246ccba7ae7ddcaa3967ee88e9897",
+      "raw_bytes": 78646562,
+      "compressed": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/coastal_weekend_s41/dt5-r0.bin.zst",
+      "compressed_sha256": "63d3266f586202aea8ab956c89c0abbf00303fde950ec11663d2bde886e2d83d",
+      "compressed_bytes": 2809,
+      "verified": true
+    },
+    {
+      "raw": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/valley_weekday_s7/dt10-r0.bin",
+      "raw_sha256": "277037c51fccb180de556247674a82ddddb436358d0fe84c61fe39a87bc5c6f0",
+      "raw_bytes": 29539682,
+      "compressed": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/valley_weekday_s7/dt10-r0.bin.zst",
+      "compressed_sha256": "9badff6fbc20a5af4431472ed7a23c3caf40c8cef5338ec083e4f677a3880cd5",
+      "compressed_bytes": 1331,
+      "verified": true
+    },
+    {
+      "raw": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/valley_weekday_s7/dt5-r0.bin",
+      "raw_sha256": "0d16d412cd4ac916ef1b1755ca6e77263e9564a60fdbb455e7e2c95fb50d79b8",
+      "raw_bytes": 29539682,
+      "compressed": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/valley_weekday_s7/dt5-r0.bin.zst",
+      "compressed_sha256": "6ff3d143268ba9a9c87ec7a00a27cda655f885d5a911fc9e03e36cf3b0130695",
+      "compressed_bytes": 1331,
+      "verified": true
+    }
+  ],
+  "frontier": {
+    "path": "artifacts/akm3_k14_product_contract_20261130/runs/frontier/result.bin",
+    "retained_source": "/home/cosmosapjw/research_backups/metroflow_v03_adaptive_rank_20261128/original-v4-25750.bin",
+    "sha256": "3f9ce8a967d39c0110fe521f299100d71d2698b10a419cb2dfc0f47c443e54e0",
+    "bytes": 2159987994,
+    "same_inode": true,
+    "rollback_exact": true
+  }
+}

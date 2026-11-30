@@ -1,0 +1,645 @@
+{
+  "address_space_limit_bytes": 8589934592,
+  "advance_s": 1.766552934,
+  "budget_trace": {
+    "alloc_counting": false,
+    "counters": {
+      "arc.default_pointer_verified_credit": [
+        2,
+        0,
+        0
+      ],
+      "arc.experimental_paired_credit": [
+        2,
+        0,
+        0
+      ],
+      "checkpoint.file_sync_ns": [
+        3,
+        110287446,
+        42537277
+      ],
+      "checkpoint.flush_ns": [
+        3,
+        23887,
+        13075
+      ],
+      "checkpoint.rename_parent_sync_ns": [
+        3,
+        10460974,
+        4805363
+      ],
+      "checkpoint.write_journey_ns": [
+        3,
+        94557693,
+        31765152
+      ],
+      "checkpoint.write_road_ns": [
+        3,
+        3322608,
+        1197836
+      ],
+      "checkpoint.write_service_ns": [
+        3,
+        19638,
+        10410
+      ],
+      "engine_admission.verified_future_capture_arc_credit": [
+        2,
+        0,
+        0
+      ],
+      "event_history.retained_rows": [
+        2,
+        0,
+        0
+      ],
+      "event_history.retained_storage_bytes": [
+        2,
+        832,
+        416
+      ],
+      "event_time.exact_time_runs": [
+        2,
+        0,
+        0
+      ],
+      "event_time.physical_payload_bytes": [
+        2,
+        0,
+        0
+      ],
+      "event_time.saved_payload_bytes": [
+        2,
+        0,
+        0
+      ],
+      "event_time.source_rows": [
+        2,
+        0,
+        0
+      ],
+      "event_time.source_time_runs": [
+        2,
+        0,
+        0
+      ],
+      "incoming_timed.control_rows": [
+        2,
+        0,
+        0
+      ],
+      "incoming_timed.event_referenced_rows": [
+        2,
+        0,
+        0
+      ],
+      "incoming_timed.legacy_part_mark_payload_bytes": [
+        2,
+        0,
+        0
+      ],
+      "incoming_timed.logical_rows": [
+        2,
+        0,
+        0
+      ],
+      "incoming_timed.physical_payload_bytes": [
+        2,
+        0,
+        0
+      ],
+      "incoming_timed.saved_payload_bytes": [
+        2,
+        0,
+        0
+      ],
+      "incoming_timed.sealed_block_credit_bytes": [
+        2,
+        0,
+        0
+      ],
+      "keyset.continuous_converted": [
+        2,
+        0,
+        0
+      ],
+      "keyset.continuous_saved_bytes": [
+        2,
+        0,
+        0
+      ],
+      "moment_dict.candidate_packets": [
+        2,
+        0,
+        0
+      ],
+      "moment_dict.candidate_rows": [
+        2,
+        0,
+        0
+      ],
+      "moment_dict.candidate_saved_bytes": [
+        2,
+        0,
+        0
+      ],
+      "moment_dict.expired_source_key_growth_bytes": [
+        2,
+        0,
+        0
+      ],
+      "receiving.expired_source_observation_bytes": [
+        2,
+        0,
+        0
+      ],
+      "receiving.initial_candidate_owner_bytes": [
+        2,
+        2526656,
+        1263328
+      ],
+      "stage_validation.sorted_fallback": [
+        3,
+        3,
+        1
+      ],
+      "tick.cell_packets": [
+        2,
+        0,
+        0
+      ],
+      "tick.cell_parts": [
+        2,
+        0,
+        0
+      ],
+      "tick.offers": [
+        2,
+        0,
+        0
+      ],
+      "tick.pending_packets": [
+        2,
+        0,
+        0
+      ],
+      "tick.pending_parts": [
+        2,
+        0,
+        0
+      ]
+    },
+    "mode": "record",
+    "sites": {
+      "engine_admission:capture/validation": {
+        "calls": 2,
+        "exceeded": 0,
+        "limit_at_max": 6442450944,
+        "live_at_max": null,
+        "max_ratio": 0.2545580904309948,
+        "max_required": 1639978010,
+        "terms_at_max": {
+          "call_binding": 221448150,
+          "event_charge": 832,
+          "events": 416,
+          "fixed_base": 1414739044,
+          "journey": 0,
+          "road": 1263328,
+          "road_3max_without_credit": 3789984,
+          "validation_scratch": 78392256,
+          "verified_future_capture_arc_credit": 0
+        }
+      },
+      "engine_admission:exact restart install": {
+        "calls": 3,
+        "exceeded": 0,
+        "limit_at_max": 6442450944,
+        "live_at_max": null,
+        "max_ratio": 0.254886571628352,
+        "max_required": 1642094234,
+        "terms_at_max": {
+          "call_binding": 221448150,
+          "event_pointer_verified_credit": 0,
+          "fixed": 1414739044,
+          "metadata_scratch": 2183424,
+          "new_events": 416,
+          "new_journey": 0,
+          "new_road": 1229728,
+          "old_events": 416,
+          "old_journey": 0,
+          "old_road": 1263328,
+          "road_pointer_verified_credit": 0
+        }
+      },
+      "engine_admission:journey decode other owners": {
+        "calls": 1,
+        "exceeded": 0,
+        "limit_at_max": 4806263750,
+        "live_at_max": null,
+        "max_ratio": 0.0005188828848604074,
+        "max_required": 2493888,
+        "terms_at_max": {
+          "decoded_events": 416,
+          "decoded_road": 1229728,
+          "legacy_reserved": 3791232,
+          "old_events": 416,
+          "old_road": 1263328
+        }
+      },
+      "engine_admission:load validation": {
+        "calls": 1,
+        "exceeded": 0,
+        "limit_at_max": 6442450944,
+        "live_at_max": null,
+        "max_ratio": 0.2543567807103197,
+        "max_required": 1638681082,
+        "terms_at_max": {
+          "call_binding": 221448150,
+          "current_dynamic": 1263744,
+          "decoded_dynamic": 1230144,
+          "fixed_base": 1414739044,
+          "validation_scratch": 78392256
+        }
+      },
+      "engine_admission:service decode other owners": {
+        "calls": 1,
+        "exceeded": 0,
+        "limit_at_max": 4806263750,
+        "live_at_max": null,
+        "max_ratio": 0.0005187097774232636,
+        "max_required": 2493056,
+        "terms_at_max": {
+          "decoded_road": 1229728,
+          "legacy_reserved": 3789984,
+          "old_journey": 0,
+          "old_road": 1263328
+        }
+      },
+      "journey_commit:checkpointability": {
+        "calls": 2,
+        "exceeded": 0,
+        "limit_at_max": 4806263750,
+        "live_at_max": null,
+        "max_ratio": 0.0012290295138297394,
+        "max_required": 5907040,
+        "terms_at_max": {
+          "call_binding_reserve": 221448150,
+          "candidate_event": 416,
+          "candidate_road": 1263328,
+          "current_event": 416,
+          "current_road": 1229728,
+          "decoded_journey": 0,
+          "decoded_road": 1229728,
+          "event_pointer_verified_credit": 416,
+          "input_event": 416,
+          "input_road": 1229728,
+          "journey_retained_input": 0,
+          "new_journey": 0,
+          "old_journey": 0,
+          "phase_event_charge": 832,
+          "phase_journey_charge": 0,
+          "phase_road_charge": 3722784,
+          "road_decode_scratch": 2183424,
+          "road_pointer_verified_credit": 0,
+          "validation_scratch": 78392256
+        }
+      },
+      "journey_owner:road step input/current/pending census": {
+        "calls": 2,
+        "exceeded": 0,
+        "limit_at_max": 4806263750,
+        "live_at_max": null,
+        "max_ratio": 0.0,
+        "max_required": 0,
+        "terms_at_max": {
+          "argmax_input0_current1_pending2": 0,
+          "clock_bits": 0,
+          "current": 0,
+          "current_egress": 0,
+          "current_enter": 0,
+          "current_internal": 0,
+          "history_bytes": 0,
+          "input": 0,
+          "max_owner": 0,
+          "pending": 0,
+          "pending_egress": 0,
+          "pending_enter": 0,
+          "pending_internal": 0,
+          "working_copies": 3
+        }
+      },
+      "journey_store:stored/working": {
+        "calls": 11,
+        "exceeded": 0,
+        "limit_at_max": 4803803462,
+        "live_at_max": null,
+        "max_ratio": 0.032663069844800406,
+        "max_required": 156906968,
+        "terms_at_max": {
+          "dynamic": 0,
+          "retained": 0,
+          "scratch": 156841432
+        }
+      },
+      "phase_allowance:journey finish": {
+        "calls": 2,
+        "exceeded": 0,
+        "limit_at_max": 4806263750,
+        "live_at_max": null,
+        "max_ratio": 0.0007747423349374033,
+        "max_required": 3723616,
+        "terms_at_max": {}
+      },
+      "phase_allowance:journey prepare": {
+        "calls": 2,
+        "exceeded": 0,
+        "limit_at_max": 4806263750,
+        "live_at_max": null,
+        "max_ratio": 0.0005118920075911356,
+        "max_required": 2460288,
+        "terms_at_max": {}
+      },
+      "phase_allowance:road step": {
+        "calls": 2,
+        "exceeded": 0,
+        "limit_at_max": 4806263750,
+        "live_at_max": null,
+        "max_ratio": 0.0,
+        "max_required": 0,
+        "terms_at_max": {}
+      },
+      "road_base:components": {
+        "calls": 2,
+        "exceeded": 0,
+        "limit_at_max": 4806263750,
+        "live_at_max": null,
+        "max_ratio": 0.003065166783658096,
+        "max_required": 14732000,
+        "terms_at_max": {
+          "classes": 3,
+          "default_pointer_verified_credit": 0,
+          "experimental_pointer_verified_credit": 0,
+          "groups": 2696,
+          "input_retained": 1229728,
+          "legacy_source_observation_bytes": 0,
+          "max_cell_parts": 0,
+          "offers": 0,
+          "paired_arc_credit": 0,
+          "registered_successor_width": 4,
+          "rows": 0,
+          "source_observation_bytes": 0,
+          "state_retained": 1229728
+        }
+      },
+      "road_candidate:candidate and immutable snapshot": {
+        "calls": 2,
+        "exceeded": 0,
+        "limit_at_max": 4806263750,
+        "live_at_max": null,
+        "max_ratio": 0.000788550982038803,
+        "max_required": 3789984,
+        "terms_at_max": {
+          "retained": 1263328
+        }
+      },
+      "road_decode:checkpoint decode preflight": {
+        "calls": 8091,
+        "exceeded": 0,
+        "limit_at_max": 4806262502,
+        "live_at_max": null,
+        "max_ratio": 0.0012428384836480162,
+        "max_required": 5973408,
+        "terms_at_max": {
+          "decoded": 1164904,
+          "retained_input": 1263328,
+          "validation": 2183424
+        }
+      },
+      "road_post:continuous keyset allocation": {
+        "calls": 2,
+        "exceeded": 0,
+        "limit_at_max": 4806263750,
+        "live_at_max": null,
+        "max_ratio": 0.0007747623088724583,
+        "max_required": 3723712,
+        "terms_at_max": {
+          "candidate_event_storage_bytes": 416,
+          "candidate_existing_shared_rows": 0,
+          "candidate_keyset_allocation_rows": 0,
+          "candidate_packets": 0,
+          "candidate_road_retained": 1263328,
+          "candidate_uniform_rows": 0,
+          "committed_road_retained": 1229728,
+          "gross_road_owner_sum": 3722784,
+          "input_committed_pointer_credit": 0,
+          "old_event_bytes": 416,
+          "peak_cell_keyset_allocation_rows": 0,
+          "peak_cell_packets": 0,
+          "road_owner_sum": 3722784,
+          "supplied_input_road_retained": 1229728
+        }
+      },
+      "road_work:receiving phase actual candidate owner": {
+        "calls": 2,
+        "exceeded": 0,
+        "limit_at_max": 4806263750,
+        "live_at_max": null,
+        "max_ratio": 0.006397574831385398,
+        "max_required": 30748432,
+        "terms_at_max": {
+          "base": 14765600,
+          "event_bytes": 656,
+          "event_candidate_live_bound": 0,
+          "extra": 0,
+          "full_source_base": 14765600,
+          "incoming_actual_descriptor_bytes": 0,
+          "incoming_actual_page_charge": 15982176,
+          "incoming_descriptors_frozen": 1,
+          "incoming_live_pages": 0,
+          "incoming_rows": 0,
+          "interval_retained": 0,
+          "interval_transient": 0,
+          "packed_ref_sealed_credit": 0,
+          "source_key_growth": 0,
+          "timed_incoming_control_bytes": 345248,
+          "transfer_exclusive_cell_scratch": 0
+        }
+      },
+      "road_work:source tick preflight": {
+        "calls": 2,
+        "exceeded": 0,
+        "limit_at_max": 4806263750,
+        "live_at_max": null,
+        "max_ratio": 0.006404046386343238,
+        "max_required": 30779536,
+        "terms_at_max": {
+          "base": 14732000,
+          "event_bytes": 656,
+          "event_candidate_live_bound": 0,
+          "extra": 0,
+          "full_source_base": 14732000,
+          "incoming_actual_descriptor_bytes": 0,
+          "incoming_actual_page_charge": 16046880,
+          "incoming_descriptors_frozen": 0,
+          "incoming_live_pages": 0,
+          "incoming_rows": 0,
+          "interval_retained": 0,
+          "interval_transient": 0,
+          "packed_ref_sealed_credit": 0,
+          "source_key_growth": 0,
+          "timed_incoming_control_bytes": 345248,
+          "transfer_exclusive_cell_scratch": 0
+        }
+      },
+      "service_sinks:service finish": {
+        "calls": 2,
+        "exceeded": 0,
+        "limit_at_max": 4806263750,
+        "live_at_max": null,
+        "max_ratio": 0.0007884045065150659,
+        "max_required": 3789280,
+        "terms_at_max": {
+          "event_candidate": 416,
+          "event_current": 416,
+          "event_input": 416,
+          "event_live": 832,
+          "event_pointer_verified_credit": 416,
+          "exact_owner_sum": 1,
+          "exit_rows": 0,
+          "journey_live": 0,
+          "road_candidate": 1263328,
+          "road_current": 1229728,
+          "road_input": 1229728,
+          "road_live": 3722784,
+          "road_pointer_verified_credit": 0,
+          "sink_envelope": 128
+        }
+      }
+    },
+    "source_attribution": false
+  },
+  "build_s": 20.592125543,
+  "byte_budget": 6442450944,
+  "calendar_legs": 2449750,
+  "calendar_totals": [
+    100000.0,
+    49001.0,
+    1000.0
+  ],
+  "canonical_logical_bytes": 78646554,
+  "canonical_logical_digest_scope": "expanded MFWHOLE1 full state stream, including ordered road rows, event and journey owners, identity; not file byte identity",
+  "canonical_logical_digest_wall_s": 0.048371439,
+  "canonical_logical_sha256": "7a584b7d03d31d9918b14f2d313b02191f7eb745f66db6fa78fb5bab99b071a5",
+  "checkpoint_bytes": 78646562,
+  "checkpoint_sha256": "e3fbb716c01ebd2aff739314106f3637268791f9efdf446679b6a0bba57e3260",
+  "checkpoint_write_s": 0.22277160099999999,
+  "checkpoint_writer": "immutable_snapshot",
+  "city_identity": "dabc78e1c5c574f492dd8b009af0348b4c22bf5efc5f5c5983d8e6b16d7250d5",
+  "class_names": [
+    "car",
+    "freight",
+    "scheduled_bus"
+  ],
+  "events": 0,
+  "executable_sha256": "237581d697abc71bf2e799f3c6b7e00a57758ec172a721cec3a8ce4c5940dc8a",
+  "failure": null,
+  "initial_checkpoint_method": "serialize",
+  "ledger": {
+    "cargo_kg": {
+      "active": 0.0,
+      "completed": 0.0,
+      "pending": 0.0,
+      "released": 0.0,
+      "released_intent_first_moment": 0.0,
+      "requested": 0.0
+    },
+    "persons": {
+      "active": 0.0,
+      "completed": 0.0,
+      "pending": 0.0,
+      "released": 0.0,
+      "released_intent_first_moment": 0.0,
+      "requested": 0.0
+    },
+    "vehicles": {
+      "active": 0.0,
+      "completed": 0.0,
+      "pending": 0.0,
+      "released": 0.0,
+      "released_intent_first_moment": 0.0,
+      "requested": 0.0
+    }
+  },
+  "manifest_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+  "native_identity": "native-whole-v1:031530f611731385c32bdc2b04a972304317121ce9a4915ed2d3aa36f2124cf9:6442450944:bounded_bytes_v1:retained_capacity_v3",
+  "native_route_latency": {
+    "failed_calls": 0,
+    "max_ns": 23806879,
+    "min_ns": 50,
+    "observed_calls": 814793,
+    "p99_ns": {
+      "lower": 190464,
+      "upper": 191487
+    },
+    "pair_cache_hits": 637421,
+    "scope": "native whole-engine OD requests including pair-cache hits",
+    "search_calls": 177372,
+    "source": "native_whole_router.route",
+    "status": "MEASURED_INTERVAL"
+  },
+  "peak_records": 0,
+  "peak_rss_bytes": 1079136256,
+  "python_runtime_dependency": "none",
+  "refinement_prefix": null,
+  "resume_verified": true,
+  "road_class_ledgers": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "road_totals": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "save_s": 1.2e-7,
+  "schedule_identity": "c4e09dd03fa152304fd4d74ecd585e54299a513c0eae31873a67ed6a2f615fee",
+  "schema": "metroflow_native_rust_host_v1",
+  "scope": "original native engine from typed declared input; not original city construction or V03 acceptance",
+  "segments": 2,
+  "start_s": 0.0,
+  "status": "EXECUTED_FOR_REVIEW",
+  "threads": 1,
+  "tick_times_s": [
+    0.080940241,
+    0.078685525
+  ],
+  "time_s": 20.0,
+  "unique_paths": 177372,
+  "unsupported_legs": 1631129,
+  "wall_s": 22.811632632,
+  "wire_writer": "compact_v4_dictionary_events"
+}

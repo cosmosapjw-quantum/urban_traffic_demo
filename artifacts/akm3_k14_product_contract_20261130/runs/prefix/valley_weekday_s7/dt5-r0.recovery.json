@@ -1,0 +1,231 @@
+{
+  "address_space_limit_bytes": 8589934592,
+  "budget_trace": {
+    "alloc_counting": false,
+    "counters": {
+      "stage_validation.sorted_fallback": [
+        1,
+        1,
+        1
+      ]
+    },
+    "mode": "record",
+    "sites": {
+      "engine_admission:exact restart install": {
+        "calls": 1,
+        "exceeded": 0,
+        "limit_at_max": 6442450944,
+        "live_at_max": null,
+        "max_ratio": 0.10205967491492629,
+        "max_required": 657514449,
+        "terms_at_max": {
+          "call_binding": 82704900,
+          "event_pointer_verified_credit": 0,
+          "fixed": 570490141,
+          "metadata_scratch": 2147904,
+          "new_events": 416,
+          "new_journey": 0,
+          "new_road": 723568,
+          "old_events": 384,
+          "old_journey": 0,
+          "old_road": 723568,
+          "road_pointer_verified_credit": 0
+        }
+      },
+      "engine_admission:journey decode other owners": {
+        "calls": 1,
+        "exceeded": 0,
+        "limit_at_max": 5789255903,
+        "live_at_max": null,
+        "max_ratio": 0.00025010744459398967,
+        "max_required": 1447936,
+        "terms_at_max": {
+          "decoded_events": 416,
+          "decoded_road": 723568,
+          "legacy_reserved": 2171952,
+          "old_events": 384,
+          "old_road": 723568
+        }
+      },
+      "engine_admission:load validation": {
+        "calls": 1,
+        "exceeded": 0,
+        "limit_at_max": 6442450944,
+        "live_at_max": null,
+        "max_ratio": 0.10161396379893024,
+        "max_required": 654642977,
+        "terms_at_max": {
+          "call_binding": 82704900,
+          "current_dynamic": 723952,
+          "decoded_dynamic": 723984,
+          "fixed_base": 570490141,
+          "validation_scratch": 29390656
+        }
+      },
+      "engine_admission:service decode other owners": {
+        "calls": 1,
+        "exceeded": 0,
+        "limit_at_max": 5789255903,
+        "live_at_max": null,
+        "max_ratio": 0.00024996925757766076,
+        "max_required": 1447136,
+        "terms_at_max": {
+          "decoded_road": 723568,
+          "legacy_reserved": 2170704,
+          "old_journey": 0,
+          "old_road": 723568
+        }
+      },
+      "journey_store:stored/working": {
+        "calls": 3,
+        "exceeded": 0,
+        "limit_at_max": 5787807967,
+        "live_at_max": null,
+        "max_ratio": 0.0000113231123723632,
+        "max_required": 65536,
+        "terms_at_max": {
+          "dynamic": 0,
+          "retained": 0,
+          "scratch": 0
+        }
+      },
+      "road_decode:checkpoint decode preflight": {
+        "calls": 4761,
+        "exceeded": 0,
+        "limit_at_max": 5789254751,
+        "live_at_max": null,
+        "max_ratio": 0.0007459695912075782,
+        "max_required": 4318608,
+        "terms_at_max": {
+          "decoded": 685384,
+          "retained_input": 723568,
+          "validation": 2147904
+        }
+      }
+    },
+    "source_attribution": false
+  },
+  "build_s": 3.288220665,
+  "byte_budget": 6442450944,
+  "calendar_legs": 918450,
+  "calendar_totals": [
+    120000.0,
+    58801.0,
+    1000.0
+  ],
+  "canonical_logical_bytes": 29539674,
+  "canonical_logical_digest_scope": "expanded MFWHOLE1 full state stream, including ordered road rows, event and journey owners, identity; not file byte identity",
+  "canonical_logical_digest_wall_s": 0.018565847,
+  "canonical_logical_sha256": "038bc562a4ded11c750b8a3a51be916a6ab6946d0059d520885f3718279aa895",
+  "checkpoint_bytes": 29539682,
+  "checkpoint_sha256": "0d16d412cd4ac916ef1b1755ca6e77263e9564a60fdbb455e7e2c95fb50d79b8",
+  "city_identity": "e87e3defce20e14760d08ba405b84ebc033856a0ce630467c96761de2bcd8393",
+  "class_names": [
+    "car",
+    "freight",
+    "scheduled_bus"
+  ],
+  "completed_event_rows": 0,
+  "decode_envelopes": {
+    "compact_owner_bytes": 723568,
+    "compact_validation_scratch_bytes": 2147904,
+    "dictionary_owner_bytes": 723568,
+    "dictionary_validation_scratch_bytes": 2147904,
+    "historical_legacy_owner_estimate_bytes": 723568,
+    "historical_legacy_validation_scratch_bytes": 50752
+  },
+  "executable_sha256": "237581d697abc71bf2e799f3c6b7e00a57758ec172a721cec3a8ce4c5940dc8a",
+  "journey_records": {
+    "dynamic_bytes": 0,
+    "egress": 0,
+    "enter": 0,
+    "history": 0,
+    "history_bytes": 0,
+    "internal": 0,
+    "nonempty_histories": 0,
+    "stage_bytes": [
+      0,
+      0,
+      0
+    ]
+  },
+  "ledger": {
+    "cargo_kg": {
+      "active": 0.0,
+      "completed": 0.0,
+      "pending": 0.0,
+      "released": 0.0,
+      "released_intent_first_moment": 0.0,
+      "requested": 0.0
+    },
+    "persons": {
+      "active": 0.0,
+      "completed": 0.0,
+      "pending": 0.0,
+      "released": 0.0,
+      "released_intent_first_moment": 0.0,
+      "requested": 0.0
+    },
+    "vehicles": {
+      "active": 0.0,
+      "completed": 0.0,
+      "pending": 0.0,
+      "released": 0.0,
+      "released_intent_first_moment": 0.0,
+      "requested": 0.0
+    }
+  },
+  "load_s": 0.117750612,
+  "manifest_sha256": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+  "native_identity": "native-whole-v1:5346e352a86c9507c92dde9fdee949ceca10bba116c0c3a68b16bacc517c259d:6442450944:bounded_bytes_v1:retained_capacity_v3",
+  "peak_rss_bytes": 412950528,
+  "python_runtime_dependency": "none",
+  "road_class_ledgers": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "road_records": {
+    "cell_packets": 0,
+    "cell_parts": 0,
+    "mixed_parts": 0,
+    "pending_packets": 0,
+    "pending_parts": 0,
+    "retained_storage_bytes": 723568,
+    "uniform_parts": 0
+  },
+  "road_totals": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "schedule_identity": "61bf90204d22e3442c565f3f62b8ef4cba7d7be3e74b1d33e6c8bcf96208c920",
+  "schema": "metroflow_native_recovery_v1",
+  "scope": "strict complete decode, cross-owner ledger validation and original identity; no execution or elapsed-horizon claim",
+  "status": "RECOVERED_CHECKPOINT_ONLY",
+  "threads": 1,
+  "time_s": 20.0,
+  "wall_s": 3.56004205
+}
