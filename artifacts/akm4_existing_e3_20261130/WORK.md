@@ -39,3 +39,6 @@ Rebuild day from immutable registered base plus strictly prior activated IDs, pr
 
 ## C4: bounded implementation work
 C5 native child and focused RED/GREEN, C6 existing native launcher alias, C7 frozen four arms both sizes, C8 independent raw ledger audit, C9 regression/restart, C10 evidence and unchanged fixed-node count. Actual per-arm timeouts; stop physical arm if boundary unavailable, preserve partial receipts. Native scientific runtime only. All old plan pins checked each stage.
+
+## C5: native implementation
+Actual RED then GREEN for exact access threshold; three focused tests pass, release build passes. K09 master registry, actual K07 indexed road/carrier transition, authored independent walking, same original profile/freight, explicit day/observation/update clocks, stationary activation and bounded destination opportunities. Quiescent boundary checks all owners, fleet, cargo, matured road history. Native checkpoint binds source and replays actual prefix. No production transition or prior DAG change.
