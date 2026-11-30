@@ -22,3 +22,6 @@ Exact original Valley manifest, saved original-v4-25750.bin with verified SHA, p
 
 ## R10: coding handoff
 C1 recovery identity; C2 consumer contract, C3 exact dyadic implementation design, C4 frozen execution/resource; C5 red-green and native diagnostic; C6 targeted consumer/validation tests and release build; C7 actual new frontier discriminator; C8 independent audit; C9 regression and replay; C10 evidence-bound verdict and backup. No new DAG.
+
+## C1: actual baseline
+Fresh existing backed native recovery of original 25750 checkpoint, exact canonical logical SHA, bytes, identity, source ledger, road totals and class ledger against prior original recovery. Original file untouched, existing phase and AS caps. Context pins pass.
