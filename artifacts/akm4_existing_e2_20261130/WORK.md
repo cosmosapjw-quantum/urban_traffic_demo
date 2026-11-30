@@ -33,3 +33,6 @@ Read immutable source factors and exact calendar-to-static internal law key; gro
 
 ## C3: numerical and semantic contract
 Ground support checked for all atoms; conditional CDF/mean, 900s sample and noon access, normalize roundoff only. Original fixed first-run assignment stable ID, actual source q seat cap, original reverse absent. Baseline and added disjoint integer mass, preserve all unsupported car/noncar/return/cargo. Record actual bus run/owner details, background hashes, rank and source ledgers; no original ground network fabricated.
+
+## C4: execution
+Six pinned full mixed arms with AS6GiB and 300s per command; no unsupported teleport; separate process times are not performance gain. Focused actual RED/GREEN, native dispatch, independent Rust audit, fresh regression and backup. No additional nodes.
