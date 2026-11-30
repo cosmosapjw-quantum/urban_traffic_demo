@@ -4,7 +4,7 @@
   "version": "4.0.0",
   "date": "2026-11-30",
   "timezone": "Asia/Seoul",
-  "status": "ACTIVE_USER_AUTHORIZED",
+  "status": "SCOPED_CYCLE_CLOSED_WITH_OPEN_OBLIGATIONS",
   "authority_scope": "AKM4 explicit cycle 02: reservation junction and empirical arrival metric",
   "baseline": "1a562195882c1c1d988cd655896d983ce0552df2",
   "previous_epoch_terminal": "d72921f6380597f0d11995f0e5a0a934553e49ab",
@@ -17,9 +17,7 @@
   "automatic_restart": false,
   "release_accepted": false,
   "planned_first_stage": "R1",
-  "ready": [
-    "C10"
-  ],
+  "ready": [],
   "objective": "Restore the original coupled city–traffic–accessibility–lagged development–future demand purpose, connect the continuous kinetic foundation, resolve bounded mode/service support and original representation blockers.",
   "architecture": {
     "scientific_runtime": "Rust",
@@ -527,10 +525,12 @@
       "depends_on": [
         "C9"
       ],
-      "status": "PLANNED",
-      "execution": "NOT_RUN",
+      "status": "VERIFIED_SCOPED",
+      "execution": "COMPLETED_SCOPED",
       "deliverable": "세 축별 판정·native package·push·복구 가능한 백업",
-      "evidence_refs": []
+      "evidence_refs": [
+        "docs/akm4/cycles/02/stages/C10.md"
+      ]
     }
   ],
   "publication": {
@@ -560,5 +560,61 @@
   },
   "cycle_id": "02",
   "parent_cycle_head": "bcb59a6d87ca5975b079fdda4789e2b948d88122",
-  "parent_plan_sha256": "dd54f77eedca94bacaaa49ec2e50d38d36c64ff2856f8a86b788c14273ae6811"
+  "parent_plan_sha256": "dd54f77eedca94bacaaa49ec2e50d38d36c64ff2856f8a86b788c14273ae6811",
+  "disposition": {
+    "scope": "AKM4 cycle02 bounded ordered hybrid junction; no production solver change",
+    "parent_cycle_head": "bcb59a6d87ca5975b079fdda4789e2b948d88122",
+    "research_stages": {
+      "theory": 10,
+      "coding": 10,
+      "classification": "COMPLETED_SCOPED"
+    },
+    "decision_axes": {
+      "KINETIC_FOUNDATION": "REFERENCE_ONLY_NO_CANDIDATE_SELECTED",
+      "COUPLED_CITY": "NOT_RUN_OPEN_OBLIGATIONS",
+      "ORIGINAL_V03": "BLOCKED_UNCHANGED"
+    },
+    "evidence": {
+      "E0": "REUSED",
+      "E1": "PARTIAL_COMPETING_JUNCTION_CDF_FLUX_GATE_FAILED",
+      "E2_E8": "NOT_RUN",
+      "E9": "NOT_AUTHORIZED"
+    },
+    "actual_experiment": {
+      "runs": 18,
+      "comparisons": 12,
+      "open_family_drained": 12,
+      "blocked_family_completed_per_arm": 1,
+      "closed_family_completed_per_arm": 0,
+      "cdf_flux_failed": 10,
+      "cdf_flux_trivial_closed_pass": 2,
+      "matched_p95_pass": 10,
+      "matched_p95_undefined": 2,
+      "unmatched_completion_all": 0,
+      "independent_replay_ticks": 100800,
+      "independent_replay_owner_steps": 293466,
+      "independent_replay_grants": 87,
+      "fresh_process_checkpoint_parity": 2,
+      "repeat_matrix_byte_identity": 3
+    },
+    "original_v03": {
+      "full_days_accepted": 0,
+      "full_days_required": 9,
+      "refinements_accepted": 0,
+      "refinements_required": 3,
+      "last_frontier_s": 25750,
+      "next_failed_s": 25760
+    },
+    "release_accepted": false,
+    "automatic_restart": false,
+    "blockers": [
+      "frozen empirical CDF and cumulative-flux supremum target fails",
+      "whole-output reservation is a conservative low-throughput reference, not general supply closure",
+      "no general cyclic spillback, delayed perception, spatial/velocity/context refinement",
+      "service support and causal urban coupling not run",
+      "V03 structural repair not executed"
+    ],
+    "next_research": "Construct a footprint-aware partial receiving-space reservation and exact owner-preserving rank interface on the same hybrid generator; prove when actual downstream leader handoff preserves both cones, distinguish candidate closure error from time discretization, and compare against K04/K07 on one fixed finite network. Independently S: original-source service support census, X: original V03 row representation.",
+    "backup": "Post-push consolidated incremental bundle restore, then dependency-aware redundant archive cleanup. Actual archival receipt external to this commit."
+  }
 }
