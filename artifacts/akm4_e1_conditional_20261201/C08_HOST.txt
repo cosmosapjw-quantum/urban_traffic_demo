@@ -1,0 +1,7 @@
+CPU(s):                                  24
+Model name:                              AMD Ryzen 9 5900X 12-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      12
+rustc 1.99.0 (b940084d7 2026-09-28)
+Python 3.12.3
+2026-12-01T01:00:07+09:00
