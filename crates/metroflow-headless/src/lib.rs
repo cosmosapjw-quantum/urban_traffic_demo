@@ -25,3 +25,5 @@ pub mod akm3;
 pub mod two_speed;
 
 pub mod akm4_footprint;
+
+pub mod akm4_marked_rank;
