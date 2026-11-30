@@ -1,0 +1,26 @@
+   Compiling metroflow-headless v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-headless)
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+
+warning: `metroflow-headless` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 25.67s
+     Running unittests src/bin/metroflow-akm4-observer.rs (target/debug/deps/metroflow_akm4_observer-59a4c7975faa0865)
+
+
+running 7 tests
+test tests::asynchronous ... ok
+test tests::endpoint ... ok
+test tests::reject ... ok
+test tests::simultaneous ... ok
+test tests::signed_cancel ... ok
+test tests::tick ... ok
+test tests::graph_parity ... ok
+
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
