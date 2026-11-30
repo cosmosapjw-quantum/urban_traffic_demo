@@ -4,7 +4,7 @@
   "version": "4.0.0",
   "date": "2026-11-30",
   "timezone": "Asia/Seoul",
-  "status": "ACTIVE_USER_AUTHORIZED",
+  "status": "SCOPED_CYCLE_CLOSED_WITH_OPEN_OBLIGATIONS",
   "authority_scope": "AKM4 cycle07 causal all-ready dispatch",
   "baseline": "1a562195882c1c1d988cd655896d983ce0552df2",
   "previous_epoch_terminal": "d72921f6380597f0d11995f0e5a0a934553e49ab",
@@ -17,9 +17,7 @@
   "automatic_restart": false,
   "release_accepted": false,
   "planned_first_stage": "R1",
-  "ready": [
-    "C10"
-  ],
+  "ready": [],
   "objective": "Restore the original coupled city–traffic–accessibility–lagged development–future demand purpose, connect the continuous kinetic foundation, resolve bounded mode/service support and original representation blockers.",
   "architecture": {
     "scientific_runtime": "Rust",
@@ -45,15 +43,16 @@
         "T4",
         "T5"
       ],
-      "status": "PLANNED",
-      "candidate_selected": null,
+      "status": "REFERENCE_ONLY",
+      "candidate_selected": false,
       "selected_model_id": null,
       "remaining_obligations": [
         "actual velocity and gap/order renewal",
         "downstream-driven readiness",
         "physical vs numerical boundaries",
         "same-generator passage",
-        "coupled finite-horizon error"
+        "coupled finite-horizon error",
+        "cycle07 no new P dynamics; certified interacting splitting outstanding"
       ],
       "implementation_prerequisites": [
         "R10",
@@ -73,8 +72,8 @@
         "T6",
         "T7"
       ],
-      "status": "PLANNED",
-      "candidate_selected": null,
+      "status": "REFERENCE_ONLY",
+      "candidate_selected": false,
       "selected_model_id": null,
       "remaining_obligations": [
         "all-source unsupported cause census",
@@ -82,7 +81,8 @@
         "bus/freight actual carrier and return",
         "finite-information route with path overlap",
         "lagged access and future traffic",
-        "routed-policy checkpoint"
+        "routed-policy checkpoint",
+        "cycle07 causal selected-time and stress improvement; Coastal mixed actual, full accessibility/LUTI and coverage outstanding"
       ],
       "implementation_prerequisites": [
         "R10",
@@ -91,7 +91,9 @@
       "independent_of": [
         "X"
       ],
-      "explicit_reference": "Existing K04/K07 first-order law may support independent integration; no KINETIC_FOUNDATION credit"
+      "explicit_reference": "Existing K04/K07 first-order law may support independent integration; no KINETIC_FOUNDATION credit",
+      "experimental_rule": "akm4-ready-dispatch-v0",
+      "fixed_reference": "akm4-shared-stop-paired-v0"
     },
     {
       "id": "X",
@@ -110,7 +112,8 @@
         "actual exact structural row reduction",
         "IEEE/order/owner semantics in consumers",
         "existing-cap frontier and sustained active window",
-        "original release campaign if eligible"
+        "original release campaign if eligible",
+        "cycle07 no actual frontier advance"
       ],
       "implementation_prerequisites": [
         "R10",
@@ -526,10 +529,12 @@
       "depends_on": [
         "C9"
       ],
-      "status": "PLANNED",
-      "execution": "NOT_RUN",
+      "status": "VERIFIED_SCOPED",
+      "execution": "COMPLETED_SCOPED",
       "deliverable": "세 축별 판정·native package·push·복구 가능한 백업",
-      "evidence_refs": []
+      "evidence_refs": [
+        "docs/akm4/cycles/07/stages/C10.md"
+      ]
     }
   ],
   "publication": {
@@ -559,5 +564,142 @@
   },
   "cycle_id": "07",
   "parent_cycle_head": "234b7abaa5abb32fce9849eca1f02ecf878c5615",
-  "parent_plan_sha256": "1d92d555e80dbdedf177e0a61e9297286f4cbdc1c8851ac9950eb20f14f1224c"
+  "parent_plan_sha256": "1d92d555e80dbdedf177e0a61e9297286f4cbdc1c8851ac9950eb20f14f1224c",
+  "disposition": {
+    "scope": "AKM4 cycle07 earliest all-assigned-ready causal dispatch on immutable Cycle06 shared service; three registered normal bus-only pairs, Coastal closure stress pair, full supported K13 Coastal mixed road pair; not production",
+    "parent_cycle_head": "234b7abaa5abb32fce9849eca1f02ecf878c5615",
+    "research_stages": {
+      "theory": 10,
+      "coding": 10,
+      "classification": "COMPLETED_SCOPED"
+    },
+    "decision_axes": {
+      "KINETIC_FOUNDATION": "PRIOR_REFERENCE_ONLY_INTERACTING_SPLIT_UNIMPLEMENTED",
+      "COUPLED_CITY": "CAUSAL_SERVICE_REFERENCE_EXECUTED_NORMAL_STRESS_HELDOUT_MIXED_NO_PROMOTION",
+      "ORIGINAL_V03": "BLOCKED_UNCHANGED_NO_NEW_FRONTIER"
+    },
+    "evidence": {
+      "E0": "REUSED",
+      "E1": "PRIOR_PARTIAL_NUMERICAL_GATE_FAILED_UNCHANGED",
+      "E2": "PARTIAL_ACTUAL_CAUSAL_SERVICE_THREE_SOURCES_STRESS_COASTAL_MIXED",
+      "E3_E8": "NOT_RUN",
+      "E9": "NOT_AUTHORIZED"
+    },
+    "service": {
+      "rule": "akm4-ready-dispatch-v0",
+      "reference": "akm4-shared-stop-paired-v0 frozen",
+      "source_bus_q": 1360000000000000,
+      "q_per_person_leg": 16000000000,
+      "source_person_leg_equiv": 85000,
+      "actual_normal_bus_only_arms": 6,
+      "actual_stress_bus_only_arms": 2,
+      "actual_mixed_day_arms": 2,
+      "normal_completed_q_both": 8283963620000,
+      "normal_completed_leg_equiv_both": 517.74772625,
+      "normal_selected_completion_fraction_both": 1.0,
+      "normal_max_matched_worsening_s": 0,
+      "normal_matched_elapsed_s_fixed_causal": {
+        "valley": [
+          6917.113876986494,
+          6427.112478761221
+        ],
+        "river": [
+          7298.969386871,
+          6266.608496866873
+        ],
+        "coastal": [
+          3611.877589739459,
+          2801.0970095152816
+        ]
+      },
+      "added_segment_runs_each_arm": 24,
+      "added_vehicles_by_city": [
+        9,
+        7,
+        8
+      ],
+      "seats_each_run": 40,
+      "stress_fixed_completed_q": 1169778500000,
+      "stress_causal_completed_q": 1373038700000,
+      "stress_only_causal_q": 203260200000,
+      "stress_only_fixed_q": 0,
+      "stress_cancelled_fixed_causal": [
+        2,
+        0
+      ],
+      "stress_selected_truncated_elapsed_s": [
+        8109.772553852634,
+        3035.2323474340164
+      ],
+      "source_coverage_unchanged": true,
+      "noncar_added": false
+    },
+    "mixed_coastal": {
+      "source_population": 100000,
+      "background_runs": 814817,
+      "car_cohorts": 407158,
+      "links": 2696,
+      "background_sha256": "bab6b8e1a44dc9e34d2ad59fbb8a922769d9106af93ef4e15b1663d6d9442cd3",
+      "all_runs_completed_each_arm": 814841,
+      "bus_completed_q_both": 1373038700000,
+      "car_completed_q_both": 956269973280000,
+      "cargo_delivered_g_both": 999600,
+      "matched_elapsed_s_fixed_causal": [
+        3612.5549231241625,
+        2801.9335302830505
+      ],
+      "matched_max_worse_s": 0,
+      "wall_s_fixed_causal": [
+        56.55,
+        57.91
+      ],
+      "rss_kib_fixed_causal": [
+        1319168,
+        1320216
+      ],
+      "address_space_cap_bytes": 6442450944,
+      "equal_terminal_mass_not_equal_trajectory": true
+    },
+    "verification": {
+      "earliest_grid_cases": 491300,
+      "idle_clock_cases": 15957,
+      "independent_causal_guards": 96,
+      "independent_owner_arm_records": 530,
+      "independent_completed_legs": 1052,
+      "independent_ride_segments": 1294,
+      "independent_events": 4406,
+      "independent_completed_run_paths": 382,
+      "independent_full_road_integration": false,
+      "checkpoint_tick": 1388800,
+      "checkpoint_active_carriers": 5,
+      "checkpoint_active_added": 2,
+      "checkpoint_waiting_owners": 26,
+      "checkpoint_prefix_and_suffix_parity": true,
+      "wrong_source_rejected": true,
+      "rebuilt_cycle06_matrix_byte_parity": true,
+      "frontend_matrix_byte_parity": true,
+      "final_focused_regression_tests": 209
+    },
+    "original_v03": {
+      "full_days_accepted": 0,
+      "full_days_required": 9,
+      "refinements_accepted": 0,
+      "refinements_required": 3,
+      "last_frontier_s": 25750,
+      "next_failed_s": 25760,
+      "actual_frontier_advance": false
+    },
+    "release_accepted": false,
+    "automatic_restart": false,
+    "blockers": [
+      "normal selected time and stress completion improved but total bus source coverage remains about 0.609%",
+      "single-line DAG and all-assigned-ready rule, no network-wide optimality or arbitrary disruptions",
+      "Coastal and prior Valley mixed support but River mixed causal and routed access/LUTI not run",
+      "noncar legal mode and urban feedback absent",
+      "P interacting compressed state and strict E1 gate unresolved",
+      "X original V03 actual frontier unchanged"
+    ],
+    "next_research": "Do not repeat service-only fixtures. P: certified interacting affine split with exact fallback and event-time accuracy, X: actual read-only original frontier packet-row census. S: causal access and lagged LUTI integration on a bounded actual matched original source, preserve source q and time ordering; optionally River mixed causal control as additional heldout replication. Keep original thresholds and one new rule constraint.",
+    "backup": "Independent consolidated increment restore after publication. Previous Cycle05 deletion approval pending; retain Cycle05/Cycle06 packs and existing redirects, hardlink verified binary duplicates only, no bypass. Archival receipt external."
+  }
 }
