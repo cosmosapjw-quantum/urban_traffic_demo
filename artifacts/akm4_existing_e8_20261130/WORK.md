@@ -37,3 +37,6 @@ One new opt-in diagnostic after original state-budget failure, same original err
 
 ## C5: actual implementation
 Focused dyadic-product RED then GREEN, four production-module tests pass. Read-only native E8 module classifies actual adjacent FIFO heads by effective readiness, exact ordered route keys, exact binary64-as-real mass and birth ratios. Uses original served_parts and expansion sum for bounded hypothetical collapse witnesses, no candidate mutation. Native release build exits0 (existing compiler warnings retained). Hook only after existing Resource packet-state-budget rejection at exact registered original frontier, opt-in. No guard or state transition change.
+
+## C6: consumer validation and native build
+Fresh full native Rust library tests under native-cli,budget_trace, controller and existing Python frontend pass (exact output in C06_tests.log); original plan and context pins unchanged. Existing native-run directly consumes the opt-in rejection diagnostic; no new executable, frontend logic, model identity or quota. Native build pinned.
