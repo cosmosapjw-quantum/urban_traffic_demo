@@ -18,3 +18,6 @@ Cycle05 closed at 005f162f0dee81de7f10b74212b56d5234e1fcf9; prior ledgers immuta
 
 ## Explicit continuation (cycle 07, 2026-11-30)
 Cycle06 closed at 234b7abaa5abb32fce9849eca1f02ecf878c5615. User authorizes R1–R10 then C1–C10, prior ledgers immutable. ACTIVE_CYCLE=07 points to docs/akm4/cycles/07/PLAN.json (native reader at C6). One new causal all-assigned-ready dispatch rule, frozen cycle06 shared reference; same owner/route/rank/fleet/seat/segment budget. Three original bus-only sources, matched Coastal closure stress and bounded heldout Coastal mixed road attempt. P/X unchanged. No automatic start or production promotion. Prior Cycle05 cleanup approval pending; do not bypass.
+
+## Explicit continuation (cycle 08, 2026-11-30)
+Cycle07 closed at 5bef294cd1ac9bc1442661556720f2f1d578ee22. User authorizes full R then C. ACTIVE_CYCLE=08 selects docs/akm4/cycles/08/PLAN.json. P exact integer-lattice interacting adaptive block splitting; X read-only actual original V03 checkpoint census; S prior reference only. One bounded P candidate, no product promotion, no original cap change. Explicit deletion authorization limited to verified redundant prior Git packs after independent restore, subject to device approval. No auto next.

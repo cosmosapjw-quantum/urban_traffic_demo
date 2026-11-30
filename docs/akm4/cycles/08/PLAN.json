@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "plan_id": "METROFLOW-AKM4",
+  "version": "4.0.0",
+  "date": "2026-11-30",
+  "timezone": "Asia/Seoul",
+  "status": "ACTIVE_USER_AUTHORIZED",
+  "authority_scope": "AKM4 cycle08 interacting lattice split and original row census",
+  "baseline": "1a562195882c1c1d988cd655896d983ce0552df2",
+  "previous_epoch_terminal": "d72921f6380597f0d11995f0e5a0a934553e49ab",
+  "plan_document": "docs/akm4/RESEARCH_PLAN_KO.md",
+  "current_scientific_authority": "docs/akm4/RESEARCH_SSOT_KO.md",
+  "current_scheduler": "docs/akm4/cycles/08/PLAN.json",
+  "release_authority": "docs/v1/PLAN.json",
+  "execution_authorized": true,
+  "automatic_start": false,
+  "automatic_restart": false,
+  "release_accepted": false,
+  "planned_first_stage": "R1",
+  "ready": [
+    "R2"
+  ],
+  "objective": "Restore the original coupled city–traffic–accessibility–lagged development–future demand purpose, connect the continuous kinetic foundation, resolve bounded mode/service support and original representation blockers.",
+  "architecture": {
+    "scientific_runtime": "Rust",
+    "input_preparation": "Rust",
+    "scheduler": "Rust",
+    "measurements_and_analysis": "Rust",
+    "frontend": "Python display/serialization/native launch only",
+    "python_physics_fallback": false,
+    "new_python_scientific_oracles": false
+  },
+  "work_packages": [
+    {
+      "id": "P",
+      "title": "Common kinetic/open-junction law",
+      "blockers": [
+        "B1",
+        "B2"
+      ],
+      "obligations": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "status": "PLANNED",
+      "candidate_selected": null,
+      "selected_model_id": null,
+      "remaining_obligations": [
+        "actual velocity and gap/order renewal",
+        "downstream-driven readiness",
+        "physical vs numerical boundaries",
+        "same-generator passage",
+        "coupled finite-horizon error"
+      ],
+      "implementation_prerequisites": [
+        "R10",
+        "C4"
+      ]
+    },
+    {
+      "id": "S",
+      "title": "Mode/service and causal urban coupling",
+      "blockers": [
+        "B3",
+        "B4",
+        "B6"
+      ],
+      "obligations": [
+        "T5",
+        "T6",
+        "T7"
+      ],
+      "status": "PLANNED",
+      "candidate_selected": null,
+      "selected_model_id": null,
+      "remaining_obligations": [
+        "all-source unsupported cause census",
+        "legal noncar walking closure",
+        "bus/freight actual carrier and return",
+        "finite-information route with path overlap",
+        "lagged access and future traffic",
+        "routed-policy checkpoint"
+      ],
+      "implementation_prerequisites": [
+        "R10",
+        "C4"
+      ],
+      "independent_of": [
+        "X"
+      ],
+      "explicit_reference": "Existing K04/K07 first-order law may support independent integration; no KINETIC_FOUNDATION credit"
+    },
+    {
+      "id": "X",
+      "title": "Original V03 structural representation repair",
+      "blockers": [
+        "B5",
+        "B6"
+      ],
+      "obligations": [
+        "T4"
+      ],
+      "status": "PLANNED",
+      "candidate_selected": null,
+      "selected_model_id": null,
+      "remaining_obligations": [
+        "actual exact structural row reduction",
+        "IEEE/order/owner semantics in consumers",
+        "existing-cap frontier and sustained active window",
+        "original release campaign if eligible"
+      ],
+      "implementation_prerequisites": [
+        "R10",
+        "C4"
+      ],
+      "independent_of": [
+        "P",
+        "S"
+      ]
+    }
+  ],
+  "decision_axes": [
+    "KINETIC_FOUNDATION",
+    "COUPLED_CITY",
+    "ORIGINAL_V03"
+  ],
+  "constraints": {
+    "maximum_mutating_work_in_progress": 2,
+    "maximum_new_transport_candidates": 2,
+    "maximum_portable_service_improvement_rules": 1,
+    "candidate_count_excludes_fixed_reference_models": true,
+    "preserve_original_source_and_release_thresholds": true,
+    "no_silent_model_switch": true,
+    "no_completed_only_success_metric": true,
+    "no_cap_raise_for_original_repair": true,
+    "representation_aware_accounting": "Separate mathematical/policy proposal only; no automatic application",
+    "no_universal_kinetic_closure_requirement": true,
+    "no_full_public_transit_optimization_scope": true,
+    "no_main_merge_full_ci_or_release_activation": true,
+    "finite_matrix": "Exact cases, horizons, per-run and cumulative budgets frozen at R9"
+  },
+  "performance_targets": {
+    "population": 100000,
+    "physical_day_s": 86400,
+    "wall_s_per_day": 7200,
+    "peak_rss_bytes": 8589934592,
+    "original_address_space_bytes": 8589934592,
+    "original_internal_accounting_bytes": 6442450944,
+    "timing_repetitions_for_load_bearing_claim": 3,
+    "include_preparation_io_checkpoint_in_end_to_end_wall": true,
+    "same_model_input_accuracy_required": true
+  },
+  "proposed_numerical_targets": {
+    "status": "Proposed new-research targets; R9 freezes parameter-dependent tolerances before execution",
+    "original_release_tolerances": "unchanged",
+    "source_normalized_cumulative_completion_sup": 0.001,
+    "source_normalized_cumulative_flux_error": 0.001,
+    "matched_arrival_p95_limit": "max(1 second, 0.01 * reference p95 travel time)",
+    "unmatched_and_censored_mass": "reported separately using fixed source denominator",
+    "other_observables": "unit-specific tolerances frozen at R9",
+    "closure_error": "separate from numerical resolution discrepancy",
+    "conservation": "exact discrete ledgers and inherited baseline binary64 tolerances",
+    "flux_normalization": "Same-unit fixed source separately for person, physical vehicle, vehicle-equivalent, and kg; zero-source rule frozen at R9",
+    "arrival_censoring": "Observed arrival at horizon H uses infinity only for not-yet-completed obligations, without asserting permanent nonarrival"
+  },
+  "experiments": [
+    {
+      "id": "E0",
+      "kind": "evidence_reuse",
+      "scope": "Unchanged AKM3 and Rust recovery identities"
+    },
+    {
+      "id": "E1",
+      "kind": "physical_discrimination",
+      "primitives": [
+        "free link",
+        "full-upstream/empty-downstream",
+        "red-to-green",
+        "merge",
+        "diverge",
+        "reopening"
+      ],
+      "time_levels": 3,
+      "space_velocity_context_refinement": "one axis at a time on fine time grid"
+    },
+    {
+      "id": "E2",
+      "kind": "service_support",
+      "scope": "Three original source scenarios, original registry and one separately identified portable improvement rule"
+    },
+    {
+      "id": "E3",
+      "kind": "coupled_counterfactual",
+      "arms": 4,
+      "factors": [
+        "bypass absent/present",
+        "lagged demand feedback off/on"
+      ],
+      "initial_population": 1000,
+      "target_population": 100000,
+      "minimum_slow_updates": 2,
+      "following_traffic_epoch_required": true,
+      "baseline_traffic_epochs": 3,
+      "law_dependent_physical_slow_timescale_frozen_at": "R9"
+    },
+    {
+      "id": "E4",
+      "kind": "information_and_route",
+      "scope": "One discriminating context; wide/narrow/stale and overlapping alternatives"
+    },
+    {
+      "id": "E5",
+      "kind": "connected_scale",
+      "populations": [
+        1000,
+        10000,
+        30000,
+        100000
+      ],
+      "single_connected_network": true
+    },
+    {
+      "id": "E6",
+      "kind": "actual_day_and_future_demand",
+      "horizon_s": 86400,
+      "linked_future_epochs": true
+    },
+    {
+      "id": "E7",
+      "kind": "holdout",
+      "cases": [
+        "river_weekday_s17",
+        "coastal_weekend_s41"
+      ],
+      "same_geometry_day_type_control": true,
+      "retuning": false
+    },
+    {
+      "id": "E8",
+      "kind": "original_repair",
+      "checkpoint_time_s": 25750,
+      "failed_next_time_s": 25760,
+      "requires_named_structural_change": true
+    },
+    {
+      "id": "E9",
+      "kind": "original_acceptance",
+      "full_days": 9,
+      "eight_hour_refinements": 3,
+      "execution": "NOT_AUTHORIZED_BY_PLAN_CREATION",
+      "matrix": "scenarios/v1/release_matrix.json"
+    }
+  ],
+  "stages": [
+    {
+      "id": "R1",
+      "title": "연구 위치·계약",
+      "track": "theory",
+      "depends_on": [],
+      "status": "VERIFIED_SCOPED",
+      "execution": "COMPLETED_SCOPED",
+      "deliverable": "원 PRD/A1–A7/Q1–Q5, 세 판정 축과 입력 identity",
+      "evidence_refs": [
+        "docs/akm4/cycles/08/stages/R01.md"
+      ]
+    },
+    {
+      "id": "R2",
+      "title": "근거·재사용",
+      "track": "theory",
+      "depends_on": [
+        "R1"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "기존 정리·반례·source·native consumer의 재사용 지도",
+      "evidence_refs": []
+    },
+    {
+      "id": "R3",
+      "title": "주장·전제 정렬",
+      "track": "theory",
+      "depends_on": [
+        "R2"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "공통 상태·law·IC/BC·SI 단위·지연·관측 정의",
+      "evidence_refs": []
+    },
+    {
+      "id": "R4",
+      "title": "가설·표현 탐색",
+      "track": "theory",
+      "depends_on": [
+        "R3"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "열린 경계 주후보, ordered source 구조, 한정 service 구성",
+      "evidence_refs": []
+    },
+    {
+      "id": "R5",
+      "title": "구성적 유도",
+      "track": "theory",
+      "depends_on": [
+        "R4"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "T1–T7의 선택 domain에서 실제 증명과 잔여 lemma",
+      "evidence_refs": []
+    },
+    {
+      "id": "R6",
+      "title": "독립 검증",
+      "track": "theory",
+      "depends_on": [
+        "R5"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "독립 증명/반례 검토와 오류 교정",
+      "evidence_refs": []
+    },
+    {
+      "id": "R7",
+      "title": "판별 검증",
+      "track": "theory",
+      "depends_on": [
+        "R6"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "Rust/CAS 최소 판별 계산과 기존 K02/K03 반례 비교",
+      "evidence_refs": []
+    },
+    {
+      "id": "R8",
+      "title": "결과 판정",
+      "track": "theory",
+      "depends_on": [
+        "R7"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "채택 law identity와 exact/approximate 판정",
+      "evidence_refs": []
+    },
+    {
+      "id": "R9",
+      "title": "정식 결과·코딩 연결",
+      "track": "theory",
+      "depends_on": [
+        "R8"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "동결 수치·실험·오차·자원 계약",
+      "evidence_refs": []
+    },
+    {
+      "id": "R10",
+      "title": "종료·재개",
+      "track": "theory",
+      "depends_on": [
+        "R9"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "이론 근거와 의존성별 C 단계 인계",
+      "evidence_refs": []
+    },
+    {
+      "id": "C1",
+      "title": "목표·baseline",
+      "track": "coding",
+      "depends_on": [
+        "R10"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "채택된 계획과 native 실행/scheduler baseline",
+      "evidence_refs": []
+    },
+    {
+      "id": "C2",
+      "title": "식–데이터–코드",
+      "track": "coding",
+      "depends_on": [
+        "C1"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "State/Flux/Passage/Owner/Observation의 실제 소비 연결",
+      "evidence_refs": []
+    },
+    {
+      "id": "C3",
+      "title": "수치 설계",
+      "track": "coding",
+      "depends_on": [
+        "C2"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "양의 이산화·node allocation·오차 및 transaction",
+      "evidence_refs": []
+    },
+    {
+      "id": "C4",
+      "title": "실행 DAG·자원",
+      "track": "coding",
+      "depends_on": [
+        "C3"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "독립 파일 소유권과 자원 근거의 실행 DAG",
+      "evidence_refs": []
+    },
+    {
+      "id": "C5",
+      "title": "구현",
+      "track": "coding",
+      "depends_on": [
+        "C4"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "P/S/X 범위의 standalone Rust 구현",
+      "evidence_refs": []
+    },
+    {
+      "id": "C6",
+      "title": "구현 검증",
+      "track": "coding",
+      "depends_on": [
+        "C5"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "반례·owner·service·cache·재개·rollback 행동 검증",
+      "evidence_refs": []
+    },
+    {
+      "id": "C7",
+      "title": "과학 검증",
+      "track": "coding",
+      "depends_on": [
+        "C6"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "동일 생성법칙과 작은 통합 도시·우회2×2 실험",
+      "evidence_refs": []
+    },
+    {
+      "id": "C8",
+      "title": "수치·재현성",
+      "track": "coding",
+      "depends_on": [
+        "C7"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "연결1k→100k·24h·후속일·정밀화·same-error 성능",
+      "evidence_refs": []
+    },
+    {
+      "id": "C9",
+      "title": "독립 검토",
+      "track": "coding",
+      "depends_on": [
+        "C8"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "중요 동역학·coupling·holdout의 독립 검토",
+      "evidence_refs": []
+    },
+    {
+      "id": "C10",
+      "title": "판정·인계",
+      "track": "coding",
+      "depends_on": [
+        "C9"
+      ],
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "deliverable": "세 축별 판정·native package·push·복구 가능한 백업",
+      "evidence_refs": []
+    }
+  ],
+  "publication": {
+    "per_completed_research_stage": "commit and push; verify remote ref",
+    "planning_scope": "one documentation commit, no stage completion credit",
+    "backup": "incremental bundle with retained base and restore evidence",
+    "cleanup": "only verified independent duplicates; preserve required bases and unique negatives"
+  },
+  "protected_sha256": {
+    "docs/v1/PLAN.json": "80f64cb836782f1557f70eece21a1431e7e9f5aefdc0c208758ccef30b143313",
+    "scenarios/v1/release_matrix.json": "1eb90b60d260feff915b785ed4d425dde0bcc1601ad3ad8200640c73d765655a",
+    "docs/akm3/PLAN.json": "6005c5902d29a1faac37e0d62e232ffd0e8971240c0fd364ae063652bc5ceab3",
+    "docs/akm3/RESEARCH_SSOT_KO.md": "562bfb93fd4e2900b7825c9ae808ddb768ac72630c754b3792b614d3ce60d32d"
+  },
+  "planning_evidence": {
+    "repository_inspected": true,
+    "original_prd_and_constitution_read": true,
+    "axioms_read": {
+      "library_file_id": "libfile_9f7479b0bb0481919cdc47f1a33c9a0f",
+      "lines": 282
+    },
+    "independent_planning_reviews": 3,
+    "new_simulations": 0,
+    "new_theorems_verified": 0,
+    "production_files_changed": 0,
+    "final_consistency_review": "Completed; corrected censored arrival definition, flux normalization, and event-branch error qualification"
+  },
+  "cycle_id": "08",
+  "parent_cycle_head": "5bef294cd1ac9bc1442661556720f2f1d578ee22",
+  "parent_plan_sha256": "393bc11c297abb595c8982e14680bf2e0f599400ebbd64184b4ce6fd3bc454e2"
+}
