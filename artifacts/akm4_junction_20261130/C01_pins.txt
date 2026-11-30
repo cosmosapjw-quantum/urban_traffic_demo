@@ -1,0 +1,3 @@
+dd54f77eedca94bacaaa49ec2e50d38d36c64ff2856f8a86b788c14273ae6811  docs/akm4/PLAN.json
+2bc404d879a912ebd9da25e2e1d7a6333a5f3c1163fdba9f9299ca892f282727  docs/akm4/PLAN.proposed.json
+0803af178c2b46fcd879e470b48e2b32e9074531818b86dffbee32059b62574b  docs/akm4/RESEARCH_PLAN_KO.md
