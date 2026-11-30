@@ -680,3 +680,302 @@ mod day_tests {
         assert!(parse_day(CASES[0], &a, &m, &h, &rh).is_err());
     }
 }
+
+fn rel(e: &Evidence, i: usize, name: &str) -> Result<Value> {
+    let p = Path::new(&e.lock.nodes[i].path)
+        .parent()
+        .ok_or("receipt parent")?
+        .join(name);
+    e.read(p.to_str().ok_or("receipt path")?)
+}
+fn measure(l: &Ledger) -> Value {
+    json!({"source_q":l.source_q,"supported_q":l.supported_q,"unsupported_q":l.unsupported_q,"completed_q":l.completed_q,"active_q":l.active_q,"pending_q":l.pending_q,"unreleased_q":l.unreleased_q,"completed_chain_q":l.completed_chain_q,"source_completion_fraction":ratio(l.completed_q,l.source_q),"conditional_completion_fraction":ratio(l.completed_q,l.supported_q),"support_fraction":ratio(l.supported_q,l.source_q)})
+}
+fn sum_days(d: &[Day]) -> Result<Value> {
+    require(
+        unique_days(&d.iter().map(|x| x.key.clone()).collect::<Vec<_>>())? == 3,
+        "distinct full-day cases",
+    )?;
+    let mut total = Ledger::default();
+    let mut modes = BTreeMap::new();
+    let mut cargo = Cargo {
+        source_g: 0,
+        supported_g: 0,
+        unsupported_g: 0,
+        completed_g: 0,
+        active_g: 0,
+        pending_g: 0,
+        unreleased_g: 0,
+    };
+    let (mut logical, mut executed, mut skipped, mut runs, mut cohorts) = (0, 0, 0, 0, 0);
+    for k in MODES {
+        let m = d.iter().try_fold(Ledger::default(), |a, x| {
+            a.merge(x.modes.get(k).ok_or("missing mode")?)
+        })?;
+        total = total.merge(&m)?;
+        modes.insert(k, measure(&m));
+    }
+    for x in d {
+        cargo = cargo.merge(&x.cargo)?;
+        logical = add(logical, x.logical_steps)?;
+        executed = add(executed, x.executed_steps)?;
+        skipped = add(skipped, x.skipped_steps)?;
+        runs = add(runs, x.runs)?;
+        cohorts = add(cohorts, x.cohorts)?;
+    }
+    require(
+        d.iter()
+            .try_fold(Ledger::default(), |a, x| a.merge(&x.total))?
+            == total
+            && add(executed, skipped)? == logical,
+        "pooled accounting",
+    )?;
+    require(
+        total.source_q == 340000 * Q
+            && total.completed_q == total.supported_q
+            && total.source_q - total.completed_q == total.unsupported_q,
+        "pooled support bound",
+    )?;
+    let unsupported_bus = u(&modes["bus"]["unsupported_q"])?;
+    let unsupported_noncar = u(&modes["noncar"]["unsupported_q"])?;
+    Ok(
+        json!({"scope":"sum over three distinct synthetic scenario-days, not a single city or sample population inference","quanta_per_person":Q,"unique_research_days":d.len(),"total":measure(&total),"mode_totals":modes,"cargo":cargo,"minimum_additional_support_q_for_full_source":total.unsupported_q,"bus_noncar_share_of_unsupported":ratio(add(unsupported_bus,unsupported_noncar)?,total.unsupported_q),"logical_steps":logical,"executed_steps":executed,"skipped_steps":skipped,"carrier_runs_across_scenarios":runs,"owner_cohorts_across_scenarios":cohorts}),
+    )
+}
+fn original(e: &Evidence) -> Result<Value> {
+    let k11 = &e.receipts[11];
+    let k14 = &e.receipts[14];
+    let pre = &k11["original_native_prefix"];
+    let r = rel(e, 11, "runs/original.json")?;
+    let rr = rel(e, 11, "runs/original.recovery.json")?;
+    require(
+        k11["original_native_prefix_ticks"] == 12
+            && pre["start_s"] == 25320
+            && pre["end_s"] == 25440
+            && pre["step_s"] == 10
+            && pre["recovery_exact"] == true
+            && r["status"] == "EXECUTED_FOR_REVIEW"
+            && r["start_s"].as_f64() == Some(25320.)
+            && r["time_s"].as_f64() == Some(25440.)
+            && r["tick_times_s"].as_array().is_some_and(|a| a.len() == 12)
+            && rr["status"] == "RECOVERED_CHECKPOINT_ONLY"
+            && rr["canonical_logical_sha256"] == r["canonical_logical_sha256"]
+            && rr["checkpoint_sha256"] == r["checkpoint_sha256"],
+        "original active prefix evidence",
+    )?;
+    let frontier = &k14["original_frontier"];
+    let limit = u(&frontier["logical_record_limit"])?;
+    let rejected = u(&frontier["rejected_logical_rows"])?;
+    require(
+        k14["status"] == "BLOCKED_TERMINAL"
+            && k14["original_transport_ticks"] == 0
+            && k14["original_short_initial_ticks"] == 18
+            && frontier["start_s"] == 25750
+            && frontier["target_s"] == 25760
+            && f(&frontier["retained_s"])? == 25750.
+            && frontier["rollback_exact"] == true
+            && frontier["failure"]["kind"] == "Resource"
+            && frontier["failure"]["message"] == "packet state budget"
+            && rejected > limit
+            && rejected - limit == u(&frontier["excess_rows"])?,
+        "original bounded obstruction",
+    )?;
+    let slots = k14["original_slots"].as_array().ok_or("original slots")?;
+    let refs = k14["original_refinement_slots"]
+        .as_array()
+        .ok_or("original refinement slots")?;
+    let keys: BTreeSet<_> = slots
+        .iter()
+        .map(|x| Ok((s(&x["case"])?, u(&x["repeat"])?)))
+        .collect::<Result<_>>()?;
+    require(
+        slots.len() == 9
+            && keys.len() == 9
+            && CASES
+                .iter()
+                .all(|c| (0..3).all(|i| keys.contains(&(*c, i))))
+            && slots
+                .iter()
+                .all(|x| x["credit"] == 0 && x["status"] == "NOT_ATTEMPTED_IN_K14"),
+        "original slots remain uncredited",
+    )?;
+    require(
+        refs.len() == 3
+            && CASES.iter().all(|c| {
+                refs.iter()
+                    .filter(|r| {
+                        r["case"] == *c && r["credit"] == 0 && r["status"] == "NOT_ATTEMPTED_IN_K14"
+                    })
+                    .count()
+                    == 1
+            }),
+        "original refinement slots remain uncredited",
+    )?;
+    for i in 11..15 {
+        require(
+            e.receipts[i]["original_full_days_passed"] == 0
+                && e.receipts[i]["original_8h_refinements_passed"] == 0,
+            "original no acceptance",
+        )?;
+    }
+    let k13 = &e.receipts[13];
+    require(
+        e.receipts[12]["research_full_days_passed"] == 1
+            && k13["new_research_full_days_passed"] == 2
+            && k13["research_full_days_passed"] == 3
+            && k14["research_full_days_passed"] == 3,
+        "historical cumulative count",
+    )?;
+    Ok(
+        json!({"status":"BLOCKED_UNCHANGED","full_days":0,"required_full_days":9,"refinements":0,"required_refinements":3,"original_native_active_prefix_ticks":12,"original_native_preservice_ticks":18,"new_frontier_ticks":0,"original_active_prefix":pre,"frontier":frontier,"historical_adaptive_failure":e.read("artifacts/v03_adaptive_rank_20261128/S09_junction_blocker.json")?,"release_accepted":false}),
+    )
+}
+fn claim_map(e: &Evidence) -> Result<Value> {
+    let k1 = rel(e, 1, "C07_summary.json")?;
+    let k2 = &e.receipts[2];
+    let k3 = &e.receipts[3];
+    let k4 = rel(e, 4, "C07_summary.json")?;
+    let k5 = &e.receipts[5];
+    let k6 = &e.receipts[6];
+    let k7 = &e.receipts[7];
+    let k8 = &e.receipts[8];
+    let k9 = &e.receipts[9];
+    let k10 = &e.receipts[10];
+    require(
+        k2["ring_gate"] == true
+            && k2["all_fine_network_drained"] == false
+            && k2["candidate_selected"] == false
+            && k3["local_gate"] == true
+            && k3["all_fine_network_drained"] == false
+            && k3["candidate_selected"] == false,
+        "negative kinetic witnesses retained",
+    )?;
+    require(
+        k4["spatial_exact"] == true
+            && k4["finite_volume_gate"] == true
+            && k4["fine_drained"] == true
+            && k6["original_full_bus_activity_chain_ceiling_q"] == 0,
+        "scoped supply and original service negative",
+    )?;
+    let pairs = k8["pairs"].as_array().ok_or("K08 pairs")?;
+    let value = |name: &str| -> Result<u64> {
+        u(&pairs
+            .iter()
+            .find(|a| a["name"] == name)
+            .ok_or("K08 pair name")?["epoch"]["total_outward_elapsed_ticks"])
+    };
+    let fixed = value("BypassFixed")?;
+    let wide = value("BypassWide")?;
+    let stale = value("StaleFixed")?;
+    let stalewide = value("StaleWide")?;
+    require(
+        wide < fixed && stalewide > stale && value("BypassNarrow")? == fixed,
+        "information effects opposite signs",
+    )?;
+    let growth = k8["growth"].as_array().ok_or("K08 growth")?;
+    let grow = |name: &str| -> Result<u64> {
+        u(&growth
+            .iter()
+            .find(|a| a["name"] == name)
+            .ok_or("K08 growth name")?["cumulative_completed_legs"])
+    };
+    let a = grow("AddRemove")?;
+    let b = grow("NoBypassControl")?;
+    require(a == 44 && b == 36, "lagged demand witness")?;
+    let mut scale = Vec::new();
+    for arm in k9["arms"]
+        .as_array()
+        .ok_or("K09 arms")?
+        .iter()
+        .filter(|a| a["config"]["population"] == 100000)
+    {
+        let v = arm["snapshots"]
+            .as_array()
+            .and_then(|x| x.last())
+            .ok_or("K09 terminal snapshot")?;
+        let mut requested = 0;
+        let mut completed = 0;
+        for mode in ["Car", "Bus", "Walk"] {
+            requested = add(requested, u(&v["modes"][mode]["requested_legs"])?)?;
+            completed = add(completed, u(&v["modes"][mode]["completed_legs"])?)?;
+        }
+        require(
+            requested == 120000 && completed <= requested && v["absolute_seconds"] == 72000,
+            "authored scale census",
+        )?;
+        scale.push(json!({"stress":arm["config"]["stress"],"population":100000,"horizon_start_s":21600,"horizon_end_s":72000,"requested":requested,"completed":completed,"residual":requested-completed,"active_runs":v["active_runs"],"bridges":v["bridges"]}));
+    }
+    require(
+        scale.len() == 2 && scale[0]["completed"] == 120000 && scale[1]["completed"] == 113885,
+        "K09 negative stress",
+    )?;
+    require(
+        k10["selection"]["selected"] == "combined"
+            && k10["selection"]["threads"] == 1
+            && k10["main_trials"] == 60
+            && k10["confirmation_trials"] == 9
+            && k10["allocation_trials"] == 2,
+        "measured cost selection",
+    )?;
+    let sel = &k10["selection"];
+    let mut cost = Vec::new();
+    for key in ["False", "True"] {
+        let x = &sel["main"][key];
+        let b = &x["baseline"];
+        let c = &x["combined"];
+        cost.push(json!({"stress":key=="True","baseline_window_s":b["window_median_s"],"combined_window_s":c["window_median_s"],"window_speedup":f(&b["window_median_s"])?/f(&c["window_median_s"])?,"baseline_total_s":b["total_median_s"],"combined_total_s":c["total_median_s"],"total_speedup":f(&b["total_median_s"])?/f(&c["total_median_s"])?}));
+    }
+    let alloc = k10["allocation"]
+        .as_array()
+        .ok_or("K10 allocation trials")?;
+    require(
+        alloc.len() == 2
+            && alloc[0]["same_physics"] == true
+            && alloc[1]["same_physics"] == true
+            && alloc[0]["economy"]["hot_loop_alloc_realloc_requested_bytes"]
+                == alloc[1]["economy"]["hot_loop_alloc_realloc_requested_bytes"],
+        "hot loop negative retained",
+    )?;
+    Ok(json!({
+      "questions":[
+        {"id":"Q1","status":"PARTIAL_LOCAL_POSITIVE_NETWORK_NEGATIVE","nodes":["K01","K02","K03"],"evidence":{"ring_aggregates":k1["aggregates"],"coupled_ring_gate":true,"coupled_network_drained":false,"carry_local_gate":true,"carry_network_drained":false},"remaining":"general interacting kinetic generator and liveness; no network closure promotion"},
+        {"id":"Q2","status":"SCOPED_FIRST_ORDER","nodes":["K04","K05","K06","K07"],"evidence":{"fv_runs":k4["fv_runs"],"network_runs":k4["network_runs"],"aligned_spatial_exact":true,"owner_arms":k5["registered_arms"],"owner_atom_transfers":k5["independent_atom_transfers"],"original_parent_aware_bus_ceiling_q":k6["original_parent_aware_fixed_ceiling_q"],"original_full_chain_ceiling_q":k6["original_full_bus_activity_chain_ceiling_q"],"carrier_atom_transfers":k7["independent_atom_transfers"]},"remaining":"general kinetic/rank bridge, heterogeneous moving junction and continuum convergence"},
+        {"id":"Q3","status":"SCOPED_CAUSAL_PAIRED","nodes":["K08"],"evidence":{"recurring_fixed_s":fixed as f64/32.,"recurring_wide_s":wide as f64/32.,"stale_fixed_s":stale as f64/32.,"stale_wide_s":stalewide as f64/32.,"recurring_gain_fraction":ratio(fixed-wide,fixed),"stale_harm_fraction":ratio(stalewide-stale,stale)},"remaining":"dynamic routing at city scale, behavioral calibration and active topology edit"},
+        {"id":"Q4","status":"SCOPED_LAGGED_LAB","nodes":["K08"],"evidence":{"add_remove_completed_legs":a,"control_completed_legs":b},"remaining":"city-scale feedback and policy checkpoint/restart"},
+        {"id":"Q5","status":"THREE_RESEARCH_DAYS_PRODUCT_BLOCKED","nodes":["K09","K10","K11","K12","K13","K14"],"evidence":{"authored_100k_windows":scale},"remaining":"all-source support, dynamic LUTI at scale, full-day refinement, original native acceptance"}],
+      "axioms":[
+        {"id":"A1","status":"LOCAL_ONLY","nodes":["K03"],"limit":"continuous characteristic local; city rank transport is first order"},
+        {"id":"A2","status":"SCOPED","nodes":["K05","K06","K07","K12","K13"],"limit":"cohort mass, not distinct individual population; unsupported modes remain"},
+        {"id":"A3","status":"LAB_ONLY","nodes":["K08"],"limit":"finite causal completed passages in authored lab; fixed routes in full days"},
+        {"id":"A4","status":"SCOPED_EXACT","nodes":["K01","K04","K05"],"limit":"positive cone and integer rank partitions in registered domains"},
+        {"id":"A5","status":"PARTIAL_NEGATIVE","nodes":["K01","K02"],"limit":"pair-only nonclosure and open-network liveness defect"},
+        {"id":"A6","status":"LAB_ONLY","nodes":["K03","K08"],"limit":"mechanical and behavioral separation; no calibrated value model"},
+        {"id":"A7","status":"LAB_ONLY","nodes":["K08","K09"],"limit":"lagged small lab growth, not integrated with 100k full-day runs"}],
+      "matched_economy":{"main_trials":60,"confirmation_trials":9,"allocation_trials":2,"selected":"combined_scalar_1","main":cost,"confirmation":sel["confirmation"],"baseline_requested_alloc_bytes":alloc[0]["allocation_total_alloc_realloc_requested_bytes"][2],"combined_requested_alloc_bytes":alloc[1]["allocation_total_alloc_realloc_requested_bytes"][2],"hot_loop_alloc_realloc_requested_bytes":alloc[0]["economy"]["hot_loop_alloc_realloc_requested_bytes"],"zero_heap_hot_loop":false,"scope":"same K09 authored 34-link workload; no original native speedup claim"},
+      "refinement":{"Valley":e.receipts[11]["matched_refinement"],"River":e.receipts[13]["cases"]["river_weekday_s17"]["refinement"],"Coastal":e.receipts[13]["cases"]["coastal_weekend_s41"]["refinement"],"scope":"8h weighted research prefix only, not full-day convergence or original 10s/5s"}
+    }))
+}
+/// Recompute terminal evidence from actual pinned receipts; no automatic new
+/// experiment or product decision. Inventory is explicitly the frozen C01 snapshot.
+pub fn synthesis(root: &Path) -> Result<Value> {
+    let e = load_evidence(root, false)?;
+    let d = days(&e)?;
+    let p = sum_days(&d)?;
+    let original = original(&e)?;
+    let map = claim_map(&e)?;
+    let inv = read_exact_json(&e.root, &format!("{DIR}/C01_inventory.json"), INV_SHA)?;
+    let inv_groups = inv["groups"].as_array().ok_or("inventory groups")?;
+    require(
+        inv_groups.iter().any(|x| {
+            x["role"] == "legacy_science_or_support_not_certified_ported" && x["files"] == 249
+        }),
+        "legacy migration not erased",
+    )?;
+    let rows=e.lock.nodes.iter().zip(&e.receipts).map(|(n,r)|json!({"id":n.id,"status":n.status,"receipt":n.path,"sha256":n.sha256,"scope":r["scope"],"selected":r.get("selected_identity").or_else(||r.get("selected")).cloned(),"decision":r["decision"]})).collect::<Vec<_>>();
+    Ok(
+        json!({"schema":"metroflow_akm3_k15_terminal_v1","node":"K15","status":"VERIFIED_SCOPED","epoch_terminal":true,"research_decision":"CLOSE_AKM3_SCOPED_POSITIVE_AND_NEGATIVE","original_v03":"BLOCKED_UNCHANGED","release_accepted":false,"automatic_next":false,"next_node":null,"original_transport_ticks":0,"new_research_full_days_passed":0,"research_full_days_passed":3,"original_full_days_passed":0,"original_8h_refinements_passed":0,
+      "lock_sha256":LOCK_SHA,"verified_evidence_files":e.index.len(),"verified_evidence_bytes":e.bytes,"predecessor_nodes":rows,"cases":d,"pooled":p,"original":original,"scientific_claims":map,
+      "migration":{"inventory_snapshot_sha256":INV_SHA,"inventory_scope":"tracked C01 source snapshot, not function parity or port percentage","groups":inv_groups,"legacy_full_port":false,"active_backend":"Rust","frontend":"Python stdlib read-only","residual_consumer_families":["src/metroflow/v1 and native_cli legacy adapters","src/metroflow/city,terrain_city,map geometry","src/metroflow/active_suffix,traffic,flow,pure_traffic kinetic/reference","src/metroflow/demand,routing,learning,landuse,sim legacy behavior","tools/run_v1_acceptance.py and run_v1_local_acceptance.py historical acceptance","src/metroflow/benchmarks and metrics, legacy UI/viz"],"source_file_inventory":format!("{DIR}/C01_inventory.json")},
+      "remaining_decisions":["Original exact lineage: differentiated order-preserving packet row reduction and measured same-physics recovery, no guard relaxation.","Separate product proposal for weighted rank: support gaps, scale causal routing/LUTI, active-window/full-day refinement, explicit model approval.","Scientific kinetic-to-rank bridge and network liveness: preserve K02/K03 negative witnesses."],"no_new_epoch":true,"scope":"finite evidence synthesis only, no new transport or independent full dynamics integration"}),
+    )
+}
