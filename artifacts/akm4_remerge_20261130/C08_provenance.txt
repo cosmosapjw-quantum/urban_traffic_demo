@@ -1,0 +1,15 @@
+6ae7c08b5e4781bc225c12eacdca2d15f1dcc0c2
+rustc 1.99.0 (b940084d7 2026-09-28)
+binary: rustc
+commit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4
+commit-date: 2026-09-28
+host: x86_64-unknown-linux-gnu
+release: 1.99.0
+LLVM version: 23.1.1
+cargo 1.99.0 (5f94df478 2026-08-27)
+efd89f993f8cdf6258c93a6e57a2b3b4c2836b4cb1b270e0ed7cd2a55ddc8957  target/release/metroflow-akm4-remerge
+c7ed4fedf75463796c1226800c5b6c8e9121846788ede78411deff44f7fcbc0f  target/release/metroflow-native-run
+c6c4b091f34171533167dc3eb7a1182edcaddf11051923bef00917a241071b71  artifacts/akm4_remerge_20261130/C07_matrix.json
+5e8077fca22d70485d8aa265b7dc915fde355d40206d067e70d746fa5dcbdb10  artifacts/akm4_remerge_20261130/C08_independent.rs
+572cc00f3dffb6a303a5e6d09a7e525f41ba2c9c74e18d76826eaf12f8264458  artifacts/akm4_remerge_20261130/C08_x_step.json
+097f8adcb8de66c14a70010630c2ddfdab34256a442f056d3be26800bc40749b  artifacts/akm4_remerge_20261130/C08_x_census.json

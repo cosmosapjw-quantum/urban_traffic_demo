@@ -1,0 +1,116 @@
+{
+  "status": "ORIGINAL_REJECTION_REPRODUCED_DIAGNOSTIC_ONLY",
+  "source_unchanged": true,
+  "before_matches_cycle08": true,
+  "same_original_error_and_limit": true,
+  "candidate_accepted": false,
+  "before_rows": 79793302,
+  "rejected_rows": 95601045,
+  "net_row_growth": 15807743,
+  "before_packets": 1393733,
+  "rejected_packets": 1648696,
+  "record_limit": 94448066,
+  "excess": 1152979,
+  "cells": 1586,
+  "positive_cells": 594,
+  "negative_cells": 139,
+  "unchanged_cells": 853,
+  "gross_positive_rows": 15994989,
+  "gross_negative_rows": 187246,
+  "top10_positive_rows": 7011608,
+  "top10": [
+    {
+      "cell": 32,
+      "before_rows": 4202279,
+      "rejected_rows": 5606756,
+      "delta_rows": 1404477,
+      "delta_packets": 8254
+    },
+    {
+      "cell": 24,
+      "before_rows": 1996667,
+      "rejected_rows": 3059257,
+      "delta_rows": 1062590,
+      "delta_packets": 3010
+    },
+    {
+      "cell": 30,
+      "before_rows": 3561126,
+      "rejected_rows": 4427805,
+      "delta_rows": 866679,
+      "delta_packets": 6486
+    },
+    {
+      "cell": 36,
+      "before_rows": 2408138,
+      "rejected_rows": 3083306,
+      "delta_rows": 675168,
+      "delta_packets": 5235
+    },
+    {
+      "cell": 104,
+      "before_rows": 3353459,
+      "rejected_rows": 3953928,
+      "delta_rows": 600469,
+      "delta_packets": 3998
+    },
+    {
+      "cell": 35,
+      "before_rows": 2326300,
+      "rejected_rows": 2926150,
+      "delta_rows": 599850,
+      "delta_packets": 2790
+    },
+    {
+      "cell": 0,
+      "before_rows": 2842586,
+      "rejected_rows": 3362715,
+      "delta_rows": 520129,
+      "delta_packets": 4370
+    },
+    {
+      "cell": 31,
+      "before_rows": 2007865,
+      "rejected_rows": 2446211,
+      "delta_rows": 438346,
+      "delta_packets": 3903
+    },
+    {
+      "cell": 98,
+      "before_rows": 1571562,
+      "rejected_rows": 1998624,
+      "delta_rows": 427062,
+      "delta_packets": 1959
+    },
+    {
+      "cell": 174,
+      "before_rows": 2133494,
+      "rejected_rows": 2550332,
+      "delta_rows": 416838,
+      "delta_packets": 2408
+    }
+  ],
+  "before_row_quantiles": [
+    9,
+    180,
+    218,
+    258
+  ],
+  "rejected_row_quantiles": [
+    10,
+    180,
+    218,
+    261
+  ],
+  "before_adjacent_route_equal_pairs": 1273549,
+  "rejected_adjacent_route_equal_pairs": 1525348,
+  "rejected_adjacent_route_equal_rows": 91360697,
+  "rejected_adjacent_exact_key_pairs": 0,
+  "rejected_within_duplicate_keys": 0,
+  "wall_s": 149.582246314,
+  "peak_rss_bytes": 4018012160,
+  "native_identity": "native-whole-v1:b9ae726dc88fce21a5c51ec590a42c83c7dc8c317e97040b791dfdcbcdf9224d:6442450944:bounded_bytes_v1:retained_capacity_v3",
+  "checkpoint_sha256": "3f9ce8a967d39c0110fe521f299100d71d2698b10a419cb2dfc0f47c443e54e0",
+  "executable_sha256": "c7ed4fedf75463796c1226800c5b6c8e9121846788ede78411deff44f7fcbc0f",
+  "row_census_source": "actual rejected RoadState after original check_state error; not fully validated or committed"
+}
