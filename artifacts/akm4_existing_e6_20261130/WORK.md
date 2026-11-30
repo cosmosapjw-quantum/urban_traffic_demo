@@ -28,3 +28,6 @@ Fresh backup E3 1k and100k b1g1 3-day arms exact bytes against previous archives
 
 ## C2: physical state adapter
 Existing K07 save/load and complete State payload; derived Scratch/calendar/index reconstructed, committed cut before next settle. Stop at registered active cut, no interpolation or prefix replay. Shared E3 road loop/terminal epoch finalizer with old output contract.
+
+## C3: coupled state and identity
+Typed outer receipt binds fixed source, registry, population/day/cut, prior completed epoch and activated IDs, exact current input and inner state/file hashes, prefix step partition. Validate prior rows' declared source and metrics, quiescent guard and activation; reconstruct actual day_input. Inner and outer separate bounded files, create fresh directory, inner save then outer create_new. SHA integrity not authenticity. Resume actual loaded state, no prefix integration; terminal epoch and future updates identical.
