@@ -1,0 +1,291 @@
+
+target/release/metroflow-akm3-k04:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000b90c0 <_RNvNtCsfQYdEWLBtgU_18metroflow_headless9k04_audit13simulate_avx2>:
+   b90c0:	55                   	push   %rbp
+   b90c1:	48 89 e5             	mov    %rsp,%rbp
+   b90c4:	41 57                	push   %r15
+   b90c6:	41 56                	push   %r14
+   b90c8:	41 55                	push   %r13
+   b90ca:	41 54                	push   %r12
+   b90cc:	53                   	push   %rbx
+   b90cd:	48 83 e4 e0          	and    $0xffffffffffffffe0,%rsp
+   b90d1:	48 81 ec e0 0f 00 00 	sub    $0xfe0,%rsp
+   b90d8:	48 c7 04 24 00 00 00 	movq   $0x0,(%rsp)
+   b90df:	00
+   b90e0:	48 81 ec e0 00 00 00 	sub    $0xe0,%rsp
+   b90e7:	48 89 f3             	mov    %rsi,%rbx
+   b90ea:	48 89 7c 24 20       	mov    %rdi,0x20(%rsp)
+   b90ef:	c4 e1 f9 6e c2       	vmovq  %rdx,%xmm0
+   b90f4:	c4 e2 7d 59 c0       	vpbroadcastq %xmm0,%ymm0
+   b90f9:	c5 fd 6f 0d 9f ec f8 	vmovdqa -0x71361(%rip),%ymm1        # 47da0 <anon.b2a7130f16f10f735a71352c9787b2de.47.llvm.4679458227779639445+0x50>
+   b9100:	ff
+   b9101:	c4 e2 7d 00 c1       	vpshufb %ymm1,%ymm0,%ymm0
+   b9106:	c4 e3 7d 39 c2 01    	vextracti128 $0x1,%ymm0,%xmm2
+   b910c:	c4 e2 79 2b c2       	vpackusdw %xmm2,%xmm0,%xmm0
+   b9111:	c5 f9 70 c0 d8       	vpshufd $0xd8,%xmm0,%xmm0
+   b9116:	c5 f9 67 c0          	vpackuswb %xmm0,%xmm0,%xmm0
+   b911a:	c5 f9 7f 44 24 60    	vmovdqa %xmm0,0x60(%rsp)
+   b9120:	c4 e1 f9 6e c1       	vmovq  %rcx,%xmm0
+   b9125:	c4 e2 7d 59 c0       	vpbroadcastq %xmm0,%ymm0
+   b912a:	c4 e2 7d 00 c1       	vpshufb %ymm1,%ymm0,%ymm0
+   b912f:	c4 e3 7d 39 c1 01    	vextracti128 $0x1,%ymm0,%xmm1
+   b9135:	c4 e2 79 2b c1       	vpackusdw %xmm1,%xmm0,%xmm0
+   b913a:	c5 f9 70 c0 d8       	vpshufd $0xd8,%xmm0,%xmm0
+   b913f:	c5 f9 67 c0          	vpackuswb %xmm0,%xmm0,%xmm0
+   b9143:	c5 f9 7f 44 24 70    	vmovdqa %xmm0,0x70(%rsp)
+   b9149:	48 8d bc 24 28 01 00 	lea    0x128(%rsp),%rdi
+   b9150:	00
+   b9151:	45 31 ff             	xor    %r15d,%r15d
+   b9154:	ba 80 0f 00 00       	mov    $0xf80,%edx
+   b9159:	31 f6                	xor    %esi,%esi
+   b915b:	c5 f8 77             	vzeroupper
+   b915e:	ff 15 2c fd 06 00    	call   *0x6fd2c(%rip)        # 128e90 <memset@GLIBC_2.2.5>
+   b9164:	c5 79 6f 64 24 60    	vmovdqa 0x60(%rsp),%xmm12
+   b916a:	c5 f9 ef c0          	vpxor  %xmm0,%xmm0,%xmm0
+   b916e:	c5 fd 7f 84 24 00 01 	vmovdqa %ymm0,0x100(%rsp)
+   b9175:	00 00
+   b9177:	48 8b 0b             	mov    (%rbx),%rcx
+   b917a:	48 8b 53 08          	mov    0x8(%rbx),%rdx
+   b917e:	48 8b 73 20          	mov    0x20(%rbx),%rsi
+   b9182:	8d 04 16             	lea    (%rsi,%rdx,1),%eax
+   b9185:	01 c0                	add    %eax,%eax
+   b9187:	c5 f9 6e c8          	vmovd  %eax,%xmm1
+   b918b:	c4 e2 7d 58 c9       	vpbroadcastd %xmm1,%ymm1
+   b9190:	48 8d 41 ff          	lea    -0x1(%rcx),%rax
+   b9194:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+   b9199:	48 8b 7b 10          	mov    0x10(%rbx),%rdi
+   b919d:	4c 8b 43 28          	mov    0x28(%rbx),%r8
+   b91a1:	41 8d 04 38          	lea    (%r8,%rdi,1),%eax
+   b91a5:	01 c0                	add    %eax,%eax
+   b91a7:	c5 f9 6e d0          	vmovd  %eax,%xmm2
+   b91ab:	4c 8b 4b 30          	mov    0x30(%rbx),%r9
+   b91af:	48 89 5c 24 50       	mov    %rbx,0x50(%rsp)
+   b91b4:	8b 43 18             	mov    0x18(%rbx),%eax
+   b91b7:	44 01 c8             	add    %r9d,%eax
+   b91ba:	01 c0                	add    %eax,%eax
+   b91bc:	c5 f9 6e d8          	vmovd  %eax,%xmm3
+   b91c0:	4c 89 4c 24 28       	mov    %r9,0x28(%rsp)
+   b91c5:	4c 89 c8             	mov    %r9,%rax
+   b91c8:	48 c1 e0 05          	shl    $0x5,%rax
+   b91cc:	41 bc c0 0b 00 00    	mov    $0xbc0,%r12d
+   b91d2:	49 29 c4             	sub    %rax,%r12
+   b91d5:	48 89 7c 24 30       	mov    %rdi,0x30(%rsp)
+   b91da:	48 89 f8             	mov    %rdi,%rax
+   b91dd:	48 c1 e0 05          	shl    $0x5,%rax
+   b91e1:	41 bd 00 04 00 00    	mov    $0x400,%r13d
+   b91e7:	bb 00 04 00 00       	mov    $0x400,%ebx
+   b91ec:	48 29 c3             	sub    %rax,%rbx
+   b91ef:	4c 89 44 24 38       	mov    %r8,0x38(%rsp)
+   b91f4:	4c 89 c0             	mov    %r8,%rax
+   b91f7:	48 c1 e0 05          	shl    $0x5,%rax
+   b91fb:	41 b9 e0 07 00 00    	mov    $0x7e0,%r9d
+   b9201:	49 29 c1             	sub    %rax,%r9
+   b9204:	48 89 54 24 40       	mov    %rdx,0x40(%rsp)
+   b9209:	48 89 d0             	mov    %rdx,%rax
+   b920c:	48 c1 e0 05          	shl    $0x5,%rax
+   b9210:	41 bb 20 00 00 00    	mov    $0x20,%r11d
+   b9216:	49 29 c3             	sub    %rax,%r11
+   b9219:	48 89 74 24 58       	mov    %rsi,0x58(%rsp)
+   b921e:	48 89 f0             	mov    %rsi,%rax
+   b9221:	48 c1 e0 05          	shl    $0x5,%rax
+   b9225:	49 29 c5             	sub    %rax,%r13
+   b9228:	48 89 c8             	mov    %rcx,%rax
+   b922b:	48 c1 e0 05          	shl    $0x5,%rax
+   b922f:	48 01 e0             	add    %rsp,%rax
+   b9232:	48 05 80 00 00 00    	add    $0x80,%rax
+   b9238:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+   b923d:	c4 e2 7d 58 d2       	vpbroadcastd %xmm2,%ymm2
+   b9242:	c4 e2 7d 58 db       	vpbroadcastd %xmm3,%ymm3
+   b9247:	c5 d9 76 e4          	vpcmpeqd %xmm4,%xmm4,%xmm4
+   b924b:	c4 e2 7d 58 2d f4 e7 	vpbroadcastd -0x7180c(%rip),%ymm5        # 47a48 <anon.b2a7130f16f10f735a71352c9787b2de.12.llvm.4679458227779639445+0x18>
+   b9252:	f8 ff
+   b9254:	c5 f9 6f 35 54 e4 f8 	vmovdqa -0x71bac(%rip),%xmm6        # 476b0 <anon.3bf0a1201ddfef445d9a66f9f93c2280.8.llvm.4667505104951360598+0x1f0>
+   b925b:	ff
+   b925c:	c5 c1 ef ff          	vpxor  %xmm7,%xmm7,%xmm7
+   b9260:	41 b8 c0 0b 00 00    	mov    $0xbc0,%r8d
+   b9266:	48 69 f9 e0 03 00 00 	imul   $0x3e0,%rcx,%rdi
+   b926d:	be 01 00 00 00       	mov    $0x1,%esi
+   b9272:	4c 8d 94 24 00 01 00 	lea    0x100(%rsp),%r10
+   b9279:	00
+   b927a:	eb 30                	jmp    b92ac <_RNvNtCsfQYdEWLBtgU_18metroflow_headless9k04_audit13simulate_avx2+0x1ec>
+   b927c:	0f 1f 40 00          	nopl   0x0(%rax)
+   b9280:	48 ff c6             	inc    %rsi
+   b9283:	49 83 c4 20          	add    $0x20,%r12
+   b9287:	48 83 c3 20          	add    $0x20,%rbx
+   b928b:	49 83 c0 20          	add    $0x20,%r8
+   b928f:	48 83 c7 20          	add    $0x20,%rdi
+   b9293:	49 83 c1 20          	add    $0x20,%r9
+   b9297:	49 83 c3 20          	add    $0x20,%r11
+   b929b:	49 83 c5 20          	add    $0x20,%r13
+   b929f:	49 ff c7             	inc    %r15
+   b92a2:	48 83 fe 1f          	cmp    $0x1f,%rsi
+   b92a6:	0f 84 53 02 00 00    	je     b94ff <_RNvNtCsfQYdEWLBtgU_18metroflow_headless9k04_audit13simulate_avx2+0x43f>
+   b92ac:	4c 89 f8             	mov    %r15,%rax
+   b92af:	48 ba ab aa aa aa aa 	movabs $0xaaaaaaaaaaaaaaab,%rdx
+   b92b6:	aa aa aa
+   b92b9:	48 f7 e2             	mul    %rdx
+   b92bc:	d1 ea                	shr    $1,%edx
+   b92be:	83 e2 fe             	and    $0xfffffffe,%edx
+   b92c1:	8d 04 52             	lea    (%rdx,%rdx,2),%eax
+   b92c4:	44 89 fa             	mov    %r15d,%edx
+   b92c7:	28 c2                	sub    %al,%dl
+   b92c9:	48 3b 74 24 58       	cmp    0x58(%rsp),%rsi
+   b92ce:	4a 8d 84 2c 28 01 00 	lea    0x128(%rsp,%r13,1),%rax
+   b92d5:	00
+   b92d6:	49 0f 46 c2          	cmovbe %r10,%rax
+   b92da:	0f b6 d2             	movzbl %dl,%edx
+   b92dd:	c5 79 6e c2          	vmovd  %edx,%xmm8
+   b92e1:	c4 41 19 d1 c8       	vpsrlw %xmm8,%xmm12,%xmm9
+   b92e6:	c4 41 59 d1 d0       	vpsrlw %xmm8,%xmm4,%xmm10
+   b92eb:	c5 75 fa df          	vpsubd %ymm7,%ymm1,%ymm11
+   b92ef:	c4 c1 41 71 d2 08    	vpsrlw $0x8,%xmm10,%xmm7
+   b92f5:	c4 e2 79 78 ff       	vpbroadcastb %xmm7,%xmm7
+   b92fa:	c5 31 db cf          	vpand  %xmm7,%xmm9,%xmm9
+   b92fe:	c4 41 31 fc c9       	vpaddb %xmm9,%xmm9,%xmm9
+   b9303:	c5 31 db ce          	vpand  %xmm6,%xmm9,%xmm9
+   b9307:	c4 42 7d 31 c9       	vpmovzxbd %xmm9,%ymm9
+   b930c:	48 8d 94 24 a0 00 00 	lea    0xa0(%rsp),%rdx
+   b9313:	00
+   b9314:	c5 fd 7f 42 40       	vmovdqa %ymm0,0x40(%rdx)
+   b9319:	c5 fd 7f 42 20       	vmovdqa %ymm0,0x20(%rdx)
+   b931e:	c5 fd 7f 02          	vmovdqa %ymm0,(%rdx)
+   b9322:	c5 25 fe 10          	vpaddd (%rax),%ymm11,%ymm10
+   b9326:	c4 62 2d 39 d5       	vpminsd %ymm5,%ymm10,%ymm10
+   b932b:	c4 42 35 39 ca       	vpminsd %ymm10,%ymm9,%ymm9
+   b9330:	c5 7d 7f 8c 24 80 00 	vmovdqa %ymm9,0x80(%rsp)
+   b9337:	00 00
+   b9339:	48 83 f9 01          	cmp    $0x1,%rcx
+   b933d:	0f 86 bd 00 00 00    	jbe    b9400 <_RNvNtCsfQYdEWLBtgU_18metroflow_headless9k04_audit13simulate_avx2+0x340>
+   b9343:	48 3b 74 24 40       	cmp    0x40(%rsp),%rsi
+   b9348:	4a 8d 84 1c 28 01 00 	lea    0x128(%rsp,%r11,1),%rax
+   b934f:	00
+   b9350:	49 0f 46 c2          	cmovbe %r10,%rax
+   b9354:	48 3b 74 24 38       	cmp    0x38(%rsp),%rsi
+   b9359:	4a 8d 94 0c 28 01 00 	lea    0x128(%rsp,%r9,1),%rdx
+   b9360:	00
+   b9361:	49 0f 46 d2          	cmovbe %r10,%rdx
+   b9365:	c5 7e 6f 10          	vmovdqu (%rax),%ymm10
+   b9369:	c4 21 7e 6f 8c 04 48 	vmovdqu -0x6b8(%rsp,%r8,1),%ymm9
+   b9370:	f9 ff ff
+   b9373:	c4 41 2d fa d1       	vpsubd %ymm9,%ymm10,%ymm10
+   b9378:	c4 41 6d fa d9       	vpsubd %ymm9,%ymm2,%ymm11
+   b937d:	c5 25 fe 1a          	vpaddd (%rdx),%ymm11,%ymm11
+   b9381:	c4 62 2d 39 d5       	vpminsd %ymm5,%ymm10,%ymm10
+   b9386:	c4 42 2d 39 d3       	vpminsd %ymm11,%ymm10,%ymm10
+   b938b:	c5 7d 7f 94 24 a0 00 	vmovdqa %ymm10,0xa0(%rsp)
+   b9392:	00 00
+   b9394:	48 83 f9 02          	cmp    $0x2,%rcx
+   b9398:	74 7e                	je     b9418 <_RNvNtCsfQYdEWLBtgU_18metroflow_headless9k04_audit13simulate_avx2+0x358>
+   b939a:	48 3b 74 24 30       	cmp    0x30(%rsp),%rsi
+   b939f:	48 8d 84 1c 28 01 00 	lea    0x128(%rsp,%rbx,1),%rax
+   b93a6:	00
+   b93a7:	49 0f 46 c2          	cmovbe %r10,%rax
+   b93ab:	48 3b 74 24 28       	cmp    0x28(%rsp),%rsi
+   b93b0:	4a 8d 94 24 28 01 00 	lea    0x128(%rsp,%r12,1),%rdx
+   b93b7:	00
+   b93b8:	49 0f 46 d2          	cmovbe %r10,%rdx
+   b93bc:	c5 7e 6f 10          	vmovdqu (%rax),%ymm10
+   b93c0:	c4 21 7e 6f 9c 04 28 	vmovdqu -0x2d8(%rsp,%r8,1),%ymm11
+   b93c7:	fd ff ff
+   b93ca:	c4 41 2d fa d3       	vpsubd %ymm11,%ymm10,%ymm10
+   b93cf:	c4 41 65 fa db       	vpsubd %ymm11,%ymm3,%ymm11
+   b93d4:	c5 25 fe 1a          	vpaddd (%rdx),%ymm11,%ymm11
+   b93d8:	c4 62 2d 39 d5       	vpminsd %ymm5,%ymm10,%ymm10
+   b93dd:	c4 42 2d 39 d3       	vpminsd %ymm11,%ymm10,%ymm10
+   b93e2:	c5 7d 7f 94 24 c0 00 	vmovdqa %ymm10,0xc0(%rsp)
+   b93e9:	00 00
+   b93eb:	48 83 f9 03          	cmp    $0x3,%rcx
+   b93ef:	74 27                	je     b9418 <_RNvNtCsfQYdEWLBtgU_18metroflow_headless9k04_audit13simulate_avx2+0x358>
+   b93f1:	e9 4d 01 00 00       	jmp    b9543 <_RNvNtCsfQYdEWLBtgU_18metroflow_headless9k04_audit13simulate_avx2+0x483>
+   b93f6:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   b93fd:	00 00 00
+   b9400:	48 8d 41 ff          	lea    -0x1(%rcx),%rax
+   b9404:	48 83 f8 02          	cmp    $0x2,%rax
+   b9408:	0f 87 1b 01 00 00    	ja     b9529 <_RNvNtCsfQYdEWLBtgU_18metroflow_headless9k04_audit13simulate_avx2+0x469>
+   b940e:	c4 21 7e 6f 8c 04 48 	vmovdqu -0x6b8(%rsp,%r8,1),%ymm9
+   b9415:	f9 ff ff
+   b9418:	c5 79 6f 54 24 70    	vmovdqa 0x70(%rsp),%xmm10
+   b941e:	c4 41 29 d1 c0       	vpsrlw %xmm8,%xmm10,%xmm8
+   b9423:	c5 b9 db ff          	vpand  %xmm7,%xmm8,%xmm7
+   b9427:	c5 c1 fc ff          	vpaddb %xmm7,%xmm7,%xmm7
+   b942b:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+   b9430:	48 8b 04 c8          	mov    (%rax,%rcx,8),%rax
+   b9434:	48 89 c2             	mov    %rax,%rdx
+   b9437:	48 c1 e2 05          	shl    $0x5,%rdx
+   b943b:	49 89 fe             	mov    %rdi,%r14
+   b943e:	49 29 d6             	sub    %rdx,%r14
+   b9441:	48 39 c6             	cmp    %rax,%rsi
+   b9444:	4a 8d 84 34 68 fd ff 	lea    -0x298(%rsp,%r14,1),%rax
+   b944b:	ff
+   b944c:	49 0f 46 c2          	cmovbe %r10,%rax
+   b9450:	c5 c1 db fe          	vpand  %xmm6,%xmm7,%xmm7
+   b9454:	c5 7e 6f 00          	vmovdqu (%rax),%ymm8
+   b9458:	c5 3d fa 84 3c 28 01 	vpsubd 0x128(%rsp,%rdi,1),%ymm8,%ymm8
+   b945f:	00 00
+   b9461:	c4 e2 7d 31 ff       	vpmovzxbd %xmm7,%ymm7
+   b9466:	c4 e2 45 39 fd       	vpminsd %ymm5,%ymm7,%ymm7
+   b946b:	c4 c2 45 39 f8       	vpminsd %ymm8,%ymm7,%ymm7
+   b9470:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+   b9475:	c5 fd 7f 38          	vmovdqa %ymm7,(%rax)
+   b9479:	c5 fd 6f bc 24 80 00 	vmovdqa 0x80(%rsp),%ymm7
+   b9480:	00 00
+   b9482:	c4 a1 45 fe bc 04 68 	vpaddd -0xa98(%rsp,%r8,1),%ymm7,%ymm7
+   b9489:	f5 ff ff
+   b948c:	c4 a1 7e 7f bc 04 88 	vmovdqu %ymm7,-0xa78(%rsp,%r8,1)
+   b9493:	f5 ff ff
+   b9496:	c5 35 fe 84 24 a0 00 	vpaddd 0xa0(%rsp),%ymm9,%ymm8
+   b949d:	00 00
+   b949f:	c4 21 7e 7f 84 04 68 	vmovdqu %ymm8,-0x698(%rsp,%r8,1)
+   b94a6:	f9 ff ff
+   b94a9:	48 8d 41 ff          	lea    -0x1(%rcx),%rax
+   b94ad:	48 85 c0             	test   %rax,%rax
+   b94b0:	0f 84 ca fd ff ff    	je     b9280 <_RNvNtCsfQYdEWLBtgU_18metroflow_headless9k04_audit13simulate_avx2+0x1c0>
+   b94b6:	c5 7d 6f 84 24 c0 00 	vmovdqa 0xc0(%rsp),%ymm8
+   b94bd:	00 00
+   b94bf:	c4 21 3d fe 84 04 28 	vpaddd -0x2d8(%rsp,%r8,1),%ymm8,%ymm8
+   b94c6:	fd ff ff
+   b94c9:	c4 21 7e 7f 84 04 48 	vmovdqu %ymm8,-0x2b8(%rsp,%r8,1)
+   b94d0:	fd ff ff
+   b94d3:	48 83 f9 02          	cmp    $0x2,%rcx
+   b94d7:	0f 84 a3 fd ff ff    	je     b9280 <_RNvNtCsfQYdEWLBtgU_18metroflow_headless9k04_audit13simulate_avx2+0x1c0>
+   b94dd:	c5 7d 6f 84 24 e0 00 	vmovdqa 0xe0(%rsp),%ymm8
+   b94e4:	00 00
+   b94e6:	c4 21 3d fe 84 04 08 	vpaddd 0x108(%rsp,%r8,1),%ymm8,%ymm8
+   b94ed:	01 00 00
+   b94f0:	c4 21 7e 7f 84 04 28 	vmovdqu %ymm8,0x128(%rsp,%r8,1)
+   b94f7:	01 00 00
+   b94fa:	e9 81 fd ff ff       	jmp    b9280 <_RNvNtCsfQYdEWLBtgU_18metroflow_headless9k04_audit13simulate_avx2+0x1c0>
+   b94ff:	48 8d b4 24 28 01 00 	lea    0x128(%rsp),%rsi
+   b9506:	00
+   b9507:	ba 80 0f 00 00       	mov    $0xf80,%edx
+   b950c:	48 8b 7c 24 20       	mov    0x20(%rsp),%rdi
+   b9511:	c5 f8 77             	vzeroupper
+   b9514:	ff 15 be f6 06 00    	call   *0x6f6be(%rip)        # 128bd8 <memcpy@GLIBC_2.14>
+   b951a:	48 8d 65 d8          	lea    -0x28(%rbp),%rsp
+   b951e:	5b                   	pop    %rbx
+   b951f:	41 5c                	pop    %r12
+   b9521:	41 5d                	pop    %r13
+   b9523:	41 5e                	pop    %r14
+   b9525:	41 5f                	pop    %r15
+   b9527:	5d                   	pop    %rbp
+   b9528:	c3                   	ret
+   b9529:	48 8d 15 e8 c2 06 00 	lea    0x6c2e8(%rip),%rdx        # 125818 <anon.cb327c4880bfef590e1ac9a2000368e6.1.llvm.2934892906136881679+0x700>
+   b9530:	be 03 00 00 00       	mov    $0x3,%esi
+   b9535:	48 8b 7c 24 18       	mov    0x18(%rsp),%rdi
+   b953a:	c5 f8 77             	vzeroupper
+   b953d:	ff 15 a5 f8 06 00    	call   *0x6f8a5(%rip)        # 128de8 <_DYNAMIC+0x490>
+   b9543:	48 8d 15 76 c2 06 00 	lea    0x6c276(%rip),%rdx        # 1257c0 <anon.cb327c4880bfef590e1ac9a2000368e6.1.llvm.2934892906136881679+0x6a8>
+   b954a:	bf 03 00 00 00       	mov    $0x3,%edi
+   b954f:	be 03 00 00 00       	mov    $0x3,%esi
+   b9554:	c5 f8 77             	vzeroupper
+   b9557:	ff 15 8b f8 06 00    	call   *0x6f88b(%rip)        # 128de8 <_DYNAMIC+0x490>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
+
+Disassembly of section .plt:
