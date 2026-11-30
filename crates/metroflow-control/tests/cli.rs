@@ -121,10 +121,10 @@ fn akm4_active_ledger_is_scoped_and_not_release() {
 }
 
 #[test]
-fn akm4_cycle02_active_and_parent_readable() {
+fn akm4_cycle02_historical_and_parent_readable() {
     let root = root();
     let s = root.to_str().unwrap();
-    let a = cli(&["plan", "validate", "--root", s]);
+    let a = cli(&["plan-akm4-second", "validate", "--root", s]);
     assert!(a.status.success());
     let x: serde_json::Value = serde_json::from_slice(&a.stdout).unwrap();
     assert_eq!(x["cycle_id"], "02");
@@ -135,4 +135,21 @@ fn akm4_cycle02_active_and_parent_readable() {
     assert_eq!(x["cycle_id"], "01");
     assert_eq!(x["scoped_completed"], 20);
     assert_eq!(x["ready"], serde_json::json!([]));
+}
+
+#[test]
+fn akm4_cycle03_active_and_earlier_cycles_readable() {
+    let root = root();
+    let s = root.to_str().unwrap();
+    for (cmd, id) in [
+        ("plan", "03"),
+        ("plan-akm4-second", "02"),
+        ("plan-akm4-first", "01"),
+    ] {
+        let a = cli(&[cmd, "validate", "--root", s]);
+        assert!(a.status.success(), "{}", String::from_utf8_lossy(&a.stderr));
+        let x: serde_json::Value = serde_json::from_slice(&a.stdout).unwrap();
+        assert_eq!(x["cycle_id"], id);
+        assert_eq!(x["release_accepted"], false);
+    }
 }
