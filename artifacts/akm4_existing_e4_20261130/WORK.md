@@ -28,3 +28,6 @@ Backup E3 native executable replays the 1k bypass-present fixed-feedback-off thr
 
 ## C2: actual binding
 Expose immutable E3 day0 Plan and existing owner-row/metric helper. Existing K07 routed session is the actual suffix consumer; indexed execution uses existing ManifestIndex/fused budget and empty-history jump, original execute_routed retained as reference. Native metroflow-rust consumes existing causal Information and Routing, not a second policy implementation.
+
+## C3: numerical and semantic contract
+Observe completed car tail passages only, deterministic minimum-run same edge/stamp representative, retain all actual passages for audit. At each whole cross-side car boundary call actual Information.advance/observe then Routing.decide; exactly two alternatives, shared last edge. Canonical bypass probability and fixed run quantile, beta0 ablation. Track whole/partial/duplicate consideration counts, source-normalized owner clocks and realized events; future incident perturbation independent of report graph identity. No partial reroute.
