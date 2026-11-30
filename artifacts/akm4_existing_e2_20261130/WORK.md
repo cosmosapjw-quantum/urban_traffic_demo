@@ -42,3 +42,6 @@ Actual expected_max behavioral RED then GREEN; two focused native tests pass inc
 
 ## C6: dispatch
 Native alias akm4-e2, controller tests and release build passed, historical scheduler unchanged, Python dispatch unmodified. No new research nodes.
+
+## C7: actual six mixed full days
+All six registered source arms exit0 within AS6GiB and wall300s; each actual original weighted road with fixed24 buses, supported car/freight, both source internal ground modes. Residual adds existing24 causal segments in each city. All road runs complete: Valley304624/304648, River1694602/1694626, Coastal814817/814841 (original/residual). Original actual outward observer q8988060000/1641780000/982200000; zero reverse/chain credit. Added paired q complete4860590160000/2050334760000/1373038700000, all selected complete, overlap removed0. Ground internal owner rows654/1524/854, atom occurrences8676/15768/8408. Exact car/noncar completed q7385802048000/1846450512000,4268654784000/1067163696000,3352868400000/838217100000 in ground; road car and freight retained. Source residual ledger explicit, interzonal ground model-unsupported. Six raw outputs archived byte-identical gzip. No original V03 or whole service acceptance.
