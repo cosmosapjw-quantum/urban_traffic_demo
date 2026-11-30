@@ -4,7 +4,7 @@
   "version": "4.0.0",
   "date": "2026-11-30",
   "timezone": "Asia/Seoul",
-  "status": "ACTIVE_USER_AUTHORIZED",
+  "status": "SCOPED_CYCLE_CLOSED_WITH_OPEN_OBLIGATIONS",
   "authority_scope": "AKM4 cycle09 exact remerge joint refinement and rejected frontier",
   "baseline": "1a562195882c1c1d988cd655896d983ce0552df2",
   "previous_epoch_terminal": "d72921f6380597f0d11995f0e5a0a934553e49ab",
@@ -17,9 +17,7 @@
   "automatic_restart": false,
   "release_accepted": false,
   "planned_first_stage": "R1",
-  "ready": [
-    "C10"
-  ],
+  "ready": [],
   "objective": "Restore the original coupled city–traffic–accessibility–lagged development–future demand purpose, connect the continuous kinetic foundation, resolve bounded mode/service support and original representation blockers.",
   "architecture": {
     "scientific_runtime": "Rust",
@@ -45,20 +43,22 @@
         "T4",
         "T5"
       ],
-      "status": "PLANNED",
-      "candidate_selected": null,
+      "status": "REFERENCE_ONLY",
+      "candidate_selected": false,
       "selected_model_id": null,
       "remaining_obligations": [
         "actual velocity and gap/order renewal",
         "downstream-driven readiness",
         "physical vs numerical boundaries",
         "same-generator passage",
-        "coupled finite-horizon error"
+        "coupled finite-horizon error",
+        "cycle09 exact remerge and joint Q/d; finite network handoff and strict E1 unresolved"
       ],
       "implementation_prerequisites": [
         "R10",
         "C4"
-      ]
+      ],
+      "experimental_rule": "akm4-exact-remerge-joint-v0"
     },
     {
       "id": "S",
@@ -73,8 +73,8 @@
         "T6",
         "T7"
       ],
-      "status": "PLANNED",
-      "candidate_selected": null,
+      "status": "REFERENCE_ONLY",
+      "candidate_selected": false,
       "selected_model_id": null,
       "remaining_obligations": [
         "all-source unsupported cause census",
@@ -82,7 +82,8 @@
         "bus/freight actual carrier and return",
         "finite-information route with path overlap",
         "lagged access and future traffic",
-        "routed-policy checkpoint"
+        "routed-policy checkpoint",
+        "cycle07 causal service preserved; actual access/LUTI outstanding"
       ],
       "implementation_prerequisites": [
         "R10",
@@ -110,7 +111,8 @@
         "actual exact structural row reduction",
         "IEEE/order/owner semantics in consumers",
         "existing-cap frontier and sustained active window",
-        "original release campaign if eligible"
+        "original release campaign if eligible",
+        "cycle09 actual rejected candidate census; zero exact duplicates, route-key overlap does not prove logical reduction; original frontier unchanged"
       ],
       "implementation_prerequisites": [
         "R10",
@@ -526,10 +528,12 @@
       "depends_on": [
         "C9"
       ],
-      "status": "PLANNED",
-      "execution": "NOT_RUN",
+      "status": "VERIFIED_SCOPED",
+      "execution": "COMPLETED_SCOPED",
       "deliverable": "세 축별 판정·native package·push·복구 가능한 백업",
-      "evidence_refs": []
+      "evidence_refs": [
+        "docs/akm4/cycles/09/stages/C10.md"
+      ]
     }
   ],
   "publication": {
@@ -559,5 +563,275 @@
   },
   "cycle_id": "09",
   "parent_cycle_head": "c4fe21dcb2d50679fab1be1c2e2aad076e50eb26",
-  "parent_plan_sha256": "6a22f5ddd4bac055566d7390e6720b706dbe2fb4caa2ce5425214c9cf4dc5c97"
+  "parent_plan_sha256": "6a22f5ddd4bac055566d7390e6720b706dbe2fb4caa2ce5425214c9cf4dc5c97",
+  "disposition": {
+    "scope": "Cycle09 exact adjacent remerge and joint integer/time refinement; actual rejected original RoadState read-only diagnostic",
+    "parent_cycle_head": "c4fe21dcb2d50679fab1be1c2e2aad076e50eb26",
+    "research_stages": {
+      "theory": 10,
+      "coding": 10,
+      "classification": "COMPLETED_SCOPED"
+    },
+    "decision_axes": {
+      "KINETIC_FOUNDATION": "EXACT_REMERGE_JOINT_LATTICE_REFERENCE_NO_PRODUCTION_SELECTION",
+      "COUPLED_CITY": "PRIOR_CYCLE07_REFERENCE_UNCHANGED",
+      "ORIGINAL_V03": "REJECTED_CANDIDATE_ACTUAL_CENSUS_NO_LEGAL_ROW_REDUCTION"
+    },
+    "evidence": {
+      "E0": "REUSED",
+      "E1": "PARTIAL_EXACT_LATTICE_REMERGE_AND_JOINT_REFINEMENT_CDF_FAILED",
+      "E2": "PRIOR_PARTIAL",
+      "E3_E8": "NOT_RUN",
+      "E9": "NOT_AUTHORIZED"
+    },
+    "P": {
+      "rule": "akm4-exact-remerge-joint-v0",
+      "merge_exact_cases": 104922,
+      "admitted_merge_cases": 5400,
+      "floor_cases": 1028,
+      "same_lattice_arms": 40,
+      "prior_fixed_q_parity_arms": 12,
+      "independent_owner_updates": 260544000,
+      "independent_rank_samples": 40480,
+      "joint_d": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "joint_Q": [
+        1048576,
+        4194304,
+        16777216,
+        67108864
+      ],
+      "same_lattice_exact": true,
+      "nontrivial_cdf_fail": 9,
+      "trivial_closed_cdf_pass": 3,
+      "p95_pass": 9,
+      "p95_undefined": 3,
+      "sampled_rank_flux_pass": 11,
+      "sampled_rank_flux_fail": 1,
+      "bench_initial": [
+        {
+          "case": "reopen",
+          "n": 100000,
+          "horizon_s": 120,
+          "split_median_s": 0.001554338,
+          "remerge_median_s": 0.001554749,
+          "ratio": 0.9997356486481097
+        },
+        {
+          "case": "slow",
+          "n": 100000,
+          "horizon_s": 120,
+          "split_median_s": 0.000622406,
+          "remerge_median_s": 0.001379438,
+          "ratio": 0.45120259120018447
+        },
+        {
+          "case": "reopen",
+          "n": 1000,
+          "horizon_s": 1200,
+          "split_median_s": 0.005944958,
+          "remerge_median_s": 0.000885284,
+          "ratio": 6.715311696585503
+        },
+        {
+          "case": "fragmented",
+          "n": 1000,
+          "horizon_s": 120,
+          "split_median_s": 0.008145048,
+          "remerge_median_s": 0.000034846,
+          "ratio": 233.7441313206681
+        }
+      ],
+      "bench_after_x": [
+        {
+          "case": "reopen",
+          "n": 100000,
+          "horizon_s": 120,
+          "split_median_s": 0.001741005,
+          "remerge_median_s": 0.001953196,
+          "ratio": 0.8913621572028614
+        },
+        {
+          "case": "slow",
+          "n": 100000,
+          "horizon_s": 120,
+          "split_median_s": 0.000661021,
+          "remerge_median_s": 0.001406672,
+          "ratio": 0.4699183604991071
+        },
+        {
+          "case": "reopen",
+          "n": 1000,
+          "horizon_s": 1200,
+          "split_median_s": 0.005733199,
+          "remerge_median_s": 0.000899683,
+          "ratio": 6.372465635118147
+        },
+        {
+          "case": "fragmented",
+          "n": 1000,
+          "horizon_s": 120,
+          "split_median_s": 0.008147418,
+          "remerge_median_s": 0.000034485,
+          "ratio": 236.25976511526753
+        }
+      ],
+      "checkpoint_bytes": 1487,
+      "checkpoint_tick": 160,
+      "checkpoint_blocks": 8,
+      "checkpoint_prefix_suffix_parity": true,
+      "wrong_schema_rejected": true
+    },
+    "X": {
+      "status": "ORIGINAL_REJECTION_REPRODUCED_DIAGNOSTIC_ONLY",
+      "source_unchanged": true,
+      "before_matches_cycle08": true,
+      "same_original_error_and_limit": true,
+      "candidate_accepted": false,
+      "before_rows": 79793302,
+      "rejected_rows": 95601045,
+      "net_row_growth": 15807743,
+      "before_packets": 1393733,
+      "rejected_packets": 1648696,
+      "record_limit": 94448066,
+      "excess": 1152979,
+      "cells": 1586,
+      "positive_cells": 594,
+      "negative_cells": 139,
+      "unchanged_cells": 853,
+      "gross_positive_rows": 15994989,
+      "gross_negative_rows": 187246,
+      "top10_positive_rows": 7011608,
+      "top10": [
+        {
+          "cell": 32,
+          "before_rows": 4202279,
+          "rejected_rows": 5606756,
+          "delta_rows": 1404477,
+          "delta_packets": 8254
+        },
+        {
+          "cell": 24,
+          "before_rows": 1996667,
+          "rejected_rows": 3059257,
+          "delta_rows": 1062590,
+          "delta_packets": 3010
+        },
+        {
+          "cell": 30,
+          "before_rows": 3561126,
+          "rejected_rows": 4427805,
+          "delta_rows": 866679,
+          "delta_packets": 6486
+        },
+        {
+          "cell": 36,
+          "before_rows": 2408138,
+          "rejected_rows": 3083306,
+          "delta_rows": 675168,
+          "delta_packets": 5235
+        },
+        {
+          "cell": 104,
+          "before_rows": 3353459,
+          "rejected_rows": 3953928,
+          "delta_rows": 600469,
+          "delta_packets": 3998
+        },
+        {
+          "cell": 35,
+          "before_rows": 2326300,
+          "rejected_rows": 2926150,
+          "delta_rows": 599850,
+          "delta_packets": 2790
+        },
+        {
+          "cell": 0,
+          "before_rows": 2842586,
+          "rejected_rows": 3362715,
+          "delta_rows": 520129,
+          "delta_packets": 4370
+        },
+        {
+          "cell": 31,
+          "before_rows": 2007865,
+          "rejected_rows": 2446211,
+          "delta_rows": 438346,
+          "delta_packets": 3903
+        },
+        {
+          "cell": 98,
+          "before_rows": 1571562,
+          "rejected_rows": 1998624,
+          "delta_rows": 427062,
+          "delta_packets": 1959
+        },
+        {
+          "cell": 174,
+          "before_rows": 2133494,
+          "rejected_rows": 2550332,
+          "delta_rows": 416838,
+          "delta_packets": 2408
+        }
+      ],
+      "before_row_quantiles": [
+        9,
+        180,
+        218,
+        258
+      ],
+      "rejected_row_quantiles": [
+        10,
+        180,
+        218,
+        261
+      ],
+      "before_adjacent_route_equal_pairs": 1273549,
+      "rejected_adjacent_route_equal_pairs": 1525348,
+      "rejected_adjacent_route_equal_rows": 91360697,
+      "rejected_adjacent_exact_key_pairs": 0,
+      "rejected_within_duplicate_keys": 0,
+      "wall_s": 149.582246314,
+      "peak_rss_bytes": 4018012160,
+      "native_identity": "native-whole-v1:b9ae726dc88fce21a5c51ec590a42c83c7dc8c317e97040b791dfdcbcdf9224d:6442450944:bounded_bytes_v1:retained_capacity_v3",
+      "checkpoint_sha256": "3f9ce8a967d39c0110fe521f299100d71d2698b10a419cb2dfc0f47c443e54e0",
+      "executable_sha256": "c7ed4fedf75463796c1226800c5b6c8e9121846788ede78411deff44f7fcbc0f",
+      "row_census_source": "actual rejected RoadState after original check_state error; not fully validated or committed"
+    },
+    "original_v03": {
+      "full_days_accepted": 0,
+      "full_days_required": 9,
+      "refinements_accepted": 0,
+      "refinements_required": 3,
+      "last_frontier_s": 25750,
+      "next_failed_s": 25760,
+      "rejected_logical_rows": 95601045,
+      "unchanged_limit": 94448066,
+      "minimum_reduction": 1152979,
+      "actual_frontier_advance": false
+    },
+    "verification": {
+      "focused_regression_tests": 226,
+      "independent_full_ode_integration": false,
+      "frontend_matrix_byte_parity": true,
+      "rebuilt_cycle08_matrix_byte_parity": true,
+      "original_dictionary_keyset_tests": 7,
+      "full_workspace_ci": false
+    },
+    "release_accepted": false,
+    "automatic_restart": false,
+    "blockers": [
+      "exact integer remerge is not continuous or general network closure; strict atomic CDF failed all nine nontrivial comparisons",
+      "short 100k localized fixtures show no runtime benefit over split-only; long case positive, no general city economy",
+      "original rejected state zero within-packet bit-key duplicates and zero adjacent exact endpoint-inclusive equal arrays; route-key backing sharing cannot reduce decoded logical row count",
+      "actual consumer-equivalent structural reduction at unchanged cap absent",
+      "S noncar/accessibility/LUTI unresolved"
+    ],
+    "next_research": "X prioritize high-growth original cells and causal interval event structure; derive operator-level equivalence for time-indexed shared route arrays with separate moments, preserving per-row IEEE/order semantics, and distinguish physical backing from actual logical occurrence count before retrying unchanged cap. P extend exact quotient to actual downstream leader handoff/reservation with finite network and original E1 gates, rather than more single-lane fixtures. S actual causal accessibility/lagged LUTI separately.",
+    "backup": "Consolidated increment independent restore after C10; verified redundant cycle08 pack and exact duplicate failed checkpoint link cleanup only after verification; actual deletion receipt external."
+  }
 }
