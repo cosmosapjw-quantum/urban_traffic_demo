@@ -304,8 +304,8 @@
         "K13"
       ],
       "requires_terminal": [],
-      "status": "PLANNED",
-      "attempts_used": 0,
+      "status": "BLOCKED_TERMINAL",
+      "attempts_used": 1,
       "max_attempts": 2,
       "question": "연구 성공이 원래 제품 수용계약을 실제로 만족하는가?",
       "theory": "V1 PLAN immutable, exact original matrix and release rules; model change requires explicit product decision, semantic vs byte replay. No shortcut from alternate registry or new model identity.",
@@ -314,7 +314,8 @@
       "optimization": "same candidate, fixed threads measured, no posthoc threshold changes; archive compact receipts and needed checkpoints.",
       "gate": "product readiness only if original contracts actually met AND explicit product review; otherwise scoped research/blocked. No merge/tag.",
       "failure": "If incompatible model/registry or lack of release approval, mark STOPPED/ BLOCKED_TERMINAL and retain all evidence. No automatic release.",
-      "python_port": "replace all active acceptance Python with native; historical Python comparison remains explicit"
+      "python_port": "replace all active acceptance Python with native; historical Python comparison remains explicit",
+      "evidence": "artifacts/akm3_k14_product_contract_20261130/C10_DISPOSITION.json"
     },
     {
       "id": "K15",

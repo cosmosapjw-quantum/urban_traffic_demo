@@ -1,0 +1,18 @@
+{
+  "attempts_limit": 30,
+  "attempts_used": 15,
+  "automatic_restart": false,
+  "next": [
+    "K15"
+  ],
+  "nodes": 16,
+  "original_v03": "BLOCKED_UNCHANGED",
+  "ready": [
+    "K15"
+  ],
+  "release_accepted": false,
+  "scoped_or_accepted": 14,
+  "status": "VALID_SCIENCE_PLAN_NOT_RELEASE",
+  "terminal": 15,
+  "version": "3.0.0"
+}

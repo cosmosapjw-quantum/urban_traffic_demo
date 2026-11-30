@@ -170,7 +170,7 @@
 
 ## K14 원본 V03 3×3 재현·refinement 및 제품 검토
 - 선행: K13; terminal: 없음
-- 상태: PLANNED; 사용 시도: 0/2
+- 상태: BLOCKED_TERMINAL; 사용 시도: 1/2
 - 연구 질문: 연구 성공이 원래 제품 수용계약을 실제로 만족하는가?
 - 이론 및 증명: V1 PLAN immutable, exact original matrix and release rules; model change requires explicit product decision, semantic vs byte replay. No shortcut from alternate registry or new model identity.
 - 구현: Existing metroflow-v03-campaign reuse where actual candidate compatible; otherwise distinct research campaign and product review request, not automatic release. Native receipts and checks.

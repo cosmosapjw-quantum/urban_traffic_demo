@@ -1,0 +1,535 @@
+{
+  "schema": "metroflow_akm3_k14_disposition_v1",
+  "node": "K14",
+  "status": "BLOCKED_TERMINAL",
+  "decision": "ORIGINAL_CONTRACT_UNSATISFIED_NO_PRODUCT_PROMOTION",
+  "attempt": 1,
+  "source_head": "e7311fc55666dcd3a121668d71e100fe927b2a24",
+  "selected": null,
+  "scope": "read-only product-contract evidence review; fixed research candidate is not original native, no repeat of unchanged blocked full matrix, no release authorization",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "release_accepted": false,
+  "original_transport_ticks": 0,
+  "original_short_initial_ticks": 18,
+  "original_full_days_passed": 0,
+  "original_8h_refinements_passed": 0,
+  "research_full_days_passed": 3,
+  "new_research_full_days_passed": 0,
+  "full_run_attempts": 0,
+  "original_refinement_attempts": 0,
+  "original_frontier_attempts": 1,
+  "original_frontier": {
+    "start_s": 25750,
+    "target_s": 25760,
+    "retained_s": 25750.0,
+    "failure": {
+      "kind": "Resource",
+      "message": "packet state budget"
+    },
+    "logical_record_limit": 94448066,
+    "rejected_logical_rows": 95601045,
+    "excess_rows": 1152979,
+    "excess_fraction": "1152979/94448066",
+    "old_cell_parts": 79793302,
+    "candidate_vs_old_fraction": "15807743/79793302",
+    "byte_trace_exceedances": 0,
+    "largest_measured_byte_ratio_site": "road_work:entry interval split",
+    "largest_measured_byte_ratio": 0.9677454500810563,
+    "required_bytes": 4387280957,
+    "site_limit_bytes": 4533507191,
+    "wall_s": 140.744180273,
+    "advance_s": 106.591787182,
+    "peak_rss_bytes": 4017897472,
+    "rollback_exact": true
+  },
+  "original_slots": [
+    {
+      "case": "river_weekday_s17",
+      "credit": 0,
+      "repeat": 0,
+      "status": "NOT_ATTEMPTED_IN_K14"
+    },
+    {
+      "case": "river_weekday_s17",
+      "credit": 0,
+      "repeat": 1,
+      "status": "NOT_ATTEMPTED_IN_K14"
+    },
+    {
+      "case": "river_weekday_s17",
+      "credit": 0,
+      "repeat": 2,
+      "status": "NOT_ATTEMPTED_IN_K14"
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "credit": 0,
+      "repeat": 0,
+      "status": "NOT_ATTEMPTED_IN_K14"
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "credit": 0,
+      "repeat": 1,
+      "status": "NOT_ATTEMPTED_IN_K14"
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "credit": 0,
+      "repeat": 2,
+      "status": "NOT_ATTEMPTED_IN_K14"
+    },
+    {
+      "case": "valley_weekday_s7",
+      "credit": 0,
+      "repeat": 0,
+      "status": "NOT_ATTEMPTED_IN_K14"
+    },
+    {
+      "case": "valley_weekday_s7",
+      "credit": 0,
+      "repeat": 1,
+      "status": "NOT_ATTEMPTED_IN_K14"
+    },
+    {
+      "case": "valley_weekday_s7",
+      "credit": 0,
+      "repeat": 2,
+      "status": "NOT_ATTEMPTED_IN_K14"
+    }
+  ],
+  "original_refinement_slots": [
+    {
+      "case": "river_weekday_s17",
+      "credit": 0,
+      "horizon_s": 28800,
+      "status": "NOT_ATTEMPTED_IN_K14",
+      "step_pair_s": [
+        10,
+        5
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "credit": 0,
+      "horizon_s": 28800,
+      "status": "NOT_ATTEMPTED_IN_K14",
+      "step_pair_s": [
+        10,
+        5
+      ]
+    },
+    {
+      "case": "valley_weekday_s7",
+      "credit": 0,
+      "horizon_s": 28800,
+      "status": "NOT_ATTEMPTED_IN_K14",
+      "step_pair_s": [
+        10,
+        5
+      ]
+    }
+  ],
+  "native_short_prefixes": [
+    {
+      "canonical_logical_sha256": "e085af746d17aa0f8b81284ded3a271a4de71aa85613a5fe4b063932968eda09",
+      "case": "river_weekday_s17",
+      "checkpoint_sha256": "509ada590131356f9bc8b60c2223cd0286036e310478cc8c503dd2b3ac00f03b",
+      "independent_reload": true,
+      "ledger": {
+        "cargo_kg": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "persons": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "vehicles": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        }
+      },
+      "manifest_sha256": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+      "original_full_day_credit": 0,
+      "original_refinement_credit": 0,
+      "peak_rss_bytes": 2132926464,
+      "step_s": 10,
+      "tick_count": 2,
+      "time_s": 20,
+      "wall_s": 41.938471737
+    },
+    {
+      "canonical_logical_sha256": "ee7e46a2215c355a932b20229c0b4fca2a725387037b5c3dcde85340ecb9bb77",
+      "case": "river_weekday_s17",
+      "checkpoint_sha256": "d5b01773156769d32bb7ef51379030ca96c71ce5a5574bb83bbea403e7228c70",
+      "independent_reload": true,
+      "ledger": {
+        "cargo_kg": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "persons": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "vehicles": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        }
+      },
+      "manifest_sha256": "62724c183fa2d6f78ca62e70ff02124b1bd4fb544697a82b0869170c76134410",
+      "original_full_day_credit": 0,
+      "original_refinement_credit": 0,
+      "peak_rss_bytes": 2133598208,
+      "step_s": 5,
+      "tick_count": 4,
+      "time_s": 20,
+      "wall_s": 42.978584136
+    },
+    {
+      "canonical_logical_sha256": "7a584b7d03d31d9918b14f2d313b02191f7eb745f66db6fa78fb5bab99b071a5",
+      "case": "coastal_weekend_s41",
+      "checkpoint_sha256": "e3fbb716c01ebd2aff739314106f3637268791f9efdf446679b6a0bba57e3260",
+      "independent_reload": true,
+      "ledger": {
+        "cargo_kg": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "persons": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "vehicles": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        }
+      },
+      "manifest_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+      "original_full_day_credit": 0,
+      "original_refinement_credit": 0,
+      "peak_rss_bytes": 1079136256,
+      "step_s": 10,
+      "tick_count": 2,
+      "time_s": 20,
+      "wall_s": 23.556754058
+    },
+    {
+      "canonical_logical_sha256": "5788d0939c7696aecf1b2b4324796378098939b874b792c5ed24ee1ab32533f4",
+      "case": "coastal_weekend_s41",
+      "checkpoint_sha256": "948300df8c84698bd994d44f03e55caf173246ccba7ae7ddcaa3967ee88e9897",
+      "independent_reload": true,
+      "ledger": {
+        "cargo_kg": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "persons": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "vehicles": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        }
+      },
+      "manifest_sha256": "bff95759cb9160b9d1bf669242d028d1af2525e780d2c1415038731f4229319b",
+      "original_full_day_credit": 0,
+      "original_refinement_credit": 0,
+      "peak_rss_bytes": 1078751232,
+      "step_s": 5,
+      "tick_count": 4,
+      "time_s": 20,
+      "wall_s": 23.635851943
+    },
+    {
+      "canonical_logical_sha256": "ee3484990797531b93f63b12acf613860e31efa8f5a482e522f60623b5ab5dee",
+      "case": "valley_weekday_s7",
+      "checkpoint_sha256": "277037c51fccb180de556247674a82ddddb436358d0fe84c61fe39a87bc5c6f0",
+      "independent_reload": true,
+      "ledger": {
+        "cargo_kg": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "persons": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "vehicles": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        }
+      },
+      "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "original_full_day_credit": 0,
+      "original_refinement_credit": 0,
+      "peak_rss_bytes": 413474816,
+      "step_s": 10,
+      "tick_count": 2,
+      "time_s": 20,
+      "wall_s": 4.535483668
+    },
+    {
+      "canonical_logical_sha256": "038bc562a4ded11c750b8a3a51be916a6ab6946d0059d520885f3718279aa895",
+      "case": "valley_weekday_s7",
+      "checkpoint_sha256": "0d16d412cd4ac916ef1b1755ca6e77263e9564a60fdbb455e7e2c95fb50d79b8",
+      "independent_reload": true,
+      "ledger": {
+        "cargo_kg": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "persons": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "vehicles": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        }
+      },
+      "manifest_sha256": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+      "original_full_day_credit": 0,
+      "original_refinement_credit": 0,
+      "peak_rss_bytes": 413085696,
+      "step_s": 5,
+      "tick_count": 4,
+      "time_s": 20,
+      "wall_s": 4.615241041
+    }
+  ],
+  "tests": {
+    "status": "PASS",
+    "headless_control": {
+      "passed": 151,
+      "failed": 0,
+      "ignored": 0
+    },
+    "original_native_lib_campaign": {
+      "passed": 308,
+      "failed": 0,
+      "ignored": 2
+    },
+    "frontend": {
+      "passed": 15,
+      "failed": 0
+    },
+    "independent_evidence_audit": "PASS",
+    "crosswalk_byte_replay": "EXACT",
+    "full_workspace_ci": "NOT_RUN",
+    "independent_dynamics_integration": "NOT_RUN",
+    "original_source_and_authority_pins": "EXACT",
+    "theory_pins": "EXACT"
+  },
+  "limitations": [
+    "K12/K13 distinct law/registry/clock; no transfer to original slots.",
+    "Actual original native 25750\u219225760 failure, logical packet-state record limit; rollback exact. No universal impossibility or safe guard relaxation claim.",
+    "Six 20s pre-service prefixes, not original 8h refinement. Nine full-day and three 8h runs not attempted here after verified unchanged blocker and model-contract mismatch.",
+    "Independent evidence audit, no independent integration; 2 native tests ignored, full workspace CI not run.",
+    "No native subagent exposed; direct work with independent Python evidence oracle. New review native Rust; frontend read-only; legacy full Python port not claimed.",
+    "No new dynamics, retune, product approval, merge or tag."
+  ],
+  "next_node": "K15",
+  "automatic_next": false,
+  "evidence_sha256": {
+    "C01_authority.json": "55170969211f0de989cd5125fea114b94b2530a050afc1785c1e07b1bb183e90",
+    "C01_next.json": "3669553262aeb330a1b734be09bc5e8ab9739991af94b6c0cdfc69bdb06fcb28",
+    "C01_pins.log": "43052be85a8bf1e0dfc9c764548ec26f1a9a421a998e3552f3f83a0ed9568853",
+    "C01_theory.sha256": "53f1f31c395adb731a6973e2a789711a80dec01879797aca35412ab025e655f8",
+    "C02_GREEN.log": "b54d335cdee671bd774b832d7467e3d8f706564be8b7136564a2de061d3fd6c2",
+    "C02_RED.log": "976718a708ca6e904e9d99325d2e959a5e8feec39261052faf6b4ed726a0541c",
+    "C03_tests.log": "ed96fc4cdfb711f11497a22294eb500ee78c68f8cc94ea957ca5eea043172150",
+    "C04_tests.log": "94042c654d3163d6f2d57e3ba6baa0e804587b08d276933676779a1017c08661",
+    "C05_compile_error.log": "c44e5899f28139d0c009cff606e2e60f33a3dae1193c1308b1995bb42dced285",
+    "C05_tests.log": "cfa6d33eb008eb3de9d9d121da64661dba8bd18780fb4a48ea0be82f7e191b37",
+    "C06_binaries.sha256": "4c3517cacd6df5a8739d422941430f75ab4e1ed3f9d48ba83c17cada72b05a99",
+    "C06_control_build.log": "93e272aa7414c9f24bb7dab0a716aa692b36b28e536400a83861ca2d0d6fa9cf",
+    "C06_crosswalk.json": "5188b072047110e7e01cca739dbf39f59478b9029807d2894e25665fe97b13bb",
+    "C06_frontend.json": "d9018ae6f9b70585198ab80be7b0f038c9037a8ab723c17467cb83caea36ebbb",
+    "C06_frontend_tests.log": "31e6742ae2150dc0f316461dccbcb964de451177aa97b6363a1f9edffac0bdc3",
+    "C06_host.txt": "f1f739d2819bbf57b6e228cdbc52eb6ca5f963dc2656b3fad74bca00153f5fce",
+    "C06_original_build.log": "c9f6abd8347c9206c5ebd370ef34caf4cd298cc17f6589c75917fa21f2c7cb0f",
+    "C06_original_dependencies.txt": "68a043d6e719374ade7ffbae8da4e2446eddda939d6abf0fc3216ef73533fb97",
+    "C07_checkpoint_inventory.json": "4856cf01f240411db84dc93c999bc6584c7e8d0ae11a5bc68c1bc1608d28ccea",
+    "C07_execution.sh": "aab3e0a132ef8db7d060180f3d0af8a9fb318ebab6aa773012fdc0c01d7ae52c",
+    "C08_analysis.json": "8db8bf25359f94c3772888b7140c46df629af9938a3ba194689d1f26edd7718f",
+    "C08_frontend.json": "b8a46f5657620c72d8c0f6feda748cc7afa0c06d83225f09b13688f154885c99",
+    "C08_review.json": "8e21b0b2a96c0a5e98681b2aaa2bb3127c8c89bdd331c228076fe3f3d82d47d6",
+    "C09_authority_pins.log": "03841e474ad46cb37af2aee226bca5d68ad6f06fa147c00e3073fe80d50c02e2",
+    "C09_crosswalk_replay.json": "5188b072047110e7e01cca739dbf39f59478b9029807d2894e25665fe97b13bb",
+    "C09_frontend_tests.log": "4429b61c4ac7af3c7d8f381bcf5e0f3461d262ff68d7efca01f8a22c15359123",
+    "C09_headless_control_tests.log": "cb42aab74886cce3c1d6b608174b5a88268268297951d01188ce71b2ea2c04f8",
+    "C09_independent.json": "6aff9bd388a93705ec6d0d7095988e2dc82fd0890233f9c589607e1dfcc7a932",
+    "C09_independent.py": "cd230a220952e56345b91cb12f12255e80dde7683efa783c324bfb6ae712af38",
+    "C09_original_native_tests.log": "05d6bf00ea008ab45394bc1122bcf6d7550eee54346824e905c0f409589f5933",
+    "C09_summary.json": "6a74f2ce631a1ea8de1ba86c53131f44a84a0ac4e4925ff7c91821742c431fc7",
+    "C09_theory_pins.log": "2dcdfb20e521a4f2d8ea0a635d76f489420a4713ce08937a7783db1b024a98d0",
+    "R01.md": "7e05db6ff5e5972ea75ee07b89407c8799f550883d6f3b62fdfb3f1add241ce3",
+    "R01_constitution.md": "d725154b46073f4f3b3aa2faf912ef6103588eeaf9ee8f48463aa6a5e62b00e0",
+    "R01_original_diff.patch": "4d23f2a4f643ca1b20479bd4c3e24664d1e75b97b891782a5288e0e463f36caf",
+    "R01_pins.sha256": "340391c925d1602c1e8903ff51d6fa47a43a971819eb2361ed1586e0730ba20c",
+    "R01_prd_history.txt": "b68bbec0eb140356d408ff9e7e47bc546cb11b01b0ccd4b70c4a9f12e814abd3",
+    "R02.md": "c689dc770c16b35e3b7952590125cd4eefd49d24de50c3d4fbf9cb141c8ddd60",
+    "R03.md": "52c7d9594849f8ec7063f5912bb7952d66807d3cab86df618057f33f17541306",
+    "R04.md": "a1f76623004d3815ebe3ab3403ba62af377867eda5e6341d8082a5064d944a5c",
+    "R05.md": "0bd4dec7fbf222c25cd35e77684fa733553a7a795a1317edbab9a54d0270b705",
+    "R06.md": "cbbf2d0b3a102be86fc39d73446430f82e191693f8b73a6de1c7f6f18bc933bb",
+    "R07.md": "15e7a1991bb875c2582a418e97638e8814da7f8465ed2ac241a16ae1abeaff20",
+    "R07_exact.json": "e7b3fa6d94a4b8318e4a54b52636f8e355936231604f0450cfb0ad64fb89e44a",
+    "R07_exact.py": "c5502fa89aeea37d1c0129bc20abbb8a93dbde496bd2f8eae7775995cf71634f",
+    "R08.md": "5af71abe1a0f5d1b4bc6a44f4a33028b9bff4341bd58aee11e539e1ad6809719",
+    "R09.md": "0b4edba12349e19b1faf0f674df139376d453e2f0b3cb1fe5f6a1df8d914768f",
+    "R10.md": "14f6011ba088ca6c79e36b9586c4335440a898659e3150a1f21e845586cb4602",
+    "runs/frontier/initial.recovery.json": "c3ce75f0a79f13f62e820be7d7d4f9f574db2c4d0d5d61b788ffe24b5e75b090",
+    "runs/frontier/initial.recovery.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/frontier/initial.recovery.stdout": "e864a2c926caadb1068047b604aaeb1473b95900af325217b3ddf21472407dd1",
+    "runs/frontier/initial.recovery.time": "9ed4524a73f9603336e20a046b424f8aca7715f0880350b8e1167b8d19f951cc",
+    "runs/frontier/result.exit": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "runs/frontier/result.json": "848018f8f520c871318c54690f55c776f992cf8c40cb7cfc7e4411db478ab3e7",
+    "runs/frontier/result.recovery.json": "17be7ff724bf239a25bccb8aab4cd5f419bc4fbf075f3c1968dbcedb3fcb6945",
+    "runs/frontier/result.recovery.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/frontier/result.recovery.stdout": "776e623d7f114ddc53bb7fdc9e04f46bfb91baef0ce56a762ea77c06a5bbe758",
+    "runs/frontier/result.recovery.time": "ffc5fa46896f32b7d58b91d11f6962dc0cc004712a0a599bffbd044a32943fd5",
+    "runs/frontier/result.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/frontier/result.stdout": "40254674b4691e1d25f2c60a71afa0db9538681c7146819c941fd866f5186e1c",
+    "runs/frontier/result.time": "caf22e4cbb2da865cd5a33b2065a5cf844c87e4d0c874d0878a575925802b7fb",
+    "runs/frontier/source.after.sha256": "87857bd33018beb9e0b2cbad9b8eb52be31047e14bfb5540a7242dff80f74276",
+    "runs/frontier/source.before.sha256": "87857bd33018beb9e0b2cbad9b8eb52be31047e14bfb5540a7242dff80f74276",
+    "runs/prefix/RECEIPT.json": "35a28b8a665ebe4f5efc672b5149ed49e8e61c169320c4bc6972e00b13056338",
+    "runs/prefix/coastal_weekend_s41/case.json": "11740fd974a03286bfdd07e8364fe708fa3a035b79281d662d73578606c4441f",
+    "runs/prefix/coastal_weekend_s41/dt10-r0.bin.zst": "d7142241c80439ff761824e50c86430fbba6f69de5aa36de9d59f789133e1e39",
+    "runs/prefix/coastal_weekend_s41/dt10-r0.json": "5e0266ecc63b32d56fd0fc040591e4b7d1907ef6e3110e337803e293432e7574",
+    "runs/prefix/coastal_weekend_s41/dt10-r0.recovery.json": "885864d74ee3d1dba4ffe097a6048cb4d8b921a080c6bc8310dc0f6f1b27f0b2",
+    "runs/prefix/coastal_weekend_s41/dt10-r0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/prefix/coastal_weekend_s41/dt10-r0.stdout": "d41ff11269015895d0364e53336878bbef70abeb40f7dec1910a1cb95ada29a9",
+    "runs/prefix/coastal_weekend_s41/dt5-r0.bin.zst": "63d3266f586202aea8ab956c89c0abbf00303fde950ec11663d2bde886e2d83d",
+    "runs/prefix/coastal_weekend_s41/dt5-r0.json": "24468b81f159e2cf2e40f5c71a536eb7e039e513b5dcf3dffd6e45ca8c0c628d",
+    "runs/prefix/coastal_weekend_s41/dt5-r0.recovery.json": "2edfdd70f2a7a19f2934ca7d4ae5308f4872596f2f311856a5053c6f9585d2aa",
+    "runs/prefix/coastal_weekend_s41/dt5-r0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/prefix/coastal_weekend_s41/dt5-r0.stdout": "a1a122b5cce9bfba31becd6ee37d707230b2ffa76426cc5818bdde9bda12ef25",
+    "runs/prefix/coastal_weekend_s41/prep10.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/prefix/coastal_weekend_s41/prep10.stdout": "caa0bd0033fea6ab75687a9b7389d9f781f35fa5d65b09e6cf5e8148c9fe9f67",
+    "runs/prefix/coastal_weekend_s41/prep5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/prefix/coastal_weekend_s41/prep5.stdout": "1a32321152af2aab9aee802fbe9748574b670a562a758207266ac92e460c329b",
+    "runs/prefix/coastal_weekend_s41/step10.manifest.json": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+    "runs/prefix/coastal_weekend_s41/step10.prepare.json": "1e1479ba926dc079547dee2f6acfc121e6afdee2f48babfd0e9e2e25abf1131d",
+    "runs/prefix/coastal_weekend_s41/step5.manifest.json": "bff95759cb9160b9d1bf669242d028d1af2525e780d2c1415038731f4229319b",
+    "runs/prefix/coastal_weekend_s41/step5.prepare.json": "1e069b7522d3e1fba4cbc6c6ece65256610fd2414f935599ff4b2e69f7d1e87a",
+    "runs/prefix/river_weekday_s17/case.json": "ceeb1be5fa948efd379519607490566d0db72005888dd5ab4f83c00ca87e84eb",
+    "runs/prefix/river_weekday_s17/dt10-r0.bin.zst": "03a15f41a4bce704ec2f5ffc5987a6f13439ddb1db2135e14af00f840f7822a5",
+    "runs/prefix/river_weekday_s17/dt10-r0.json": "176c232b5b31f58dfaf14f3df8a938f2c6695ad26c9779c515bbc698bea362b8",
+    "runs/prefix/river_weekday_s17/dt10-r0.recovery.json": "2a45be0fc1b9ab9cdbe68d3f292b9ecff474b556f435d9b3fbba07f6e47fd4e6",
+    "runs/prefix/river_weekday_s17/dt10-r0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/prefix/river_weekday_s17/dt10-r0.stdout": "309102fd057828fbc2161fc97490e23798a8b811acab0f284d9c6071c090df98",
+    "runs/prefix/river_weekday_s17/dt5-r0.bin.zst": "55ecace5ff1ef7cefa1ac8bd43dfa4880b5aa59c43626d92c52a481e59dfd7cc",
+    "runs/prefix/river_weekday_s17/dt5-r0.json": "405ad6208840221bf342e0abf2469f3049b1c4f2d8e79b569cfdc939d1fbb966",
+    "runs/prefix/river_weekday_s17/dt5-r0.recovery.json": "51e33e0144b20fc721534fdc827c40ad50f8a07c4ecfedc0dccc14570da7d6f8",
+    "runs/prefix/river_weekday_s17/dt5-r0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/prefix/river_weekday_s17/dt5-r0.stdout": "326354a7296c24ca0fc642e5535791e5e35f35e97973ccd1239f54fb1d519ee3",
+    "runs/prefix/river_weekday_s17/prep10.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/prefix/river_weekday_s17/prep10.stdout": "6636e5a6258752844817809cb1ac1df16dbe610105176d9b8139cfc49e47fcc4",
+    "runs/prefix/river_weekday_s17/prep5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/prefix/river_weekday_s17/prep5.stdout": "9e7da776a7b134938d6df53055b08c4f2e5803188247a1001a35dc4bd2476ac2",
+    "runs/prefix/river_weekday_s17/step10.manifest.json": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+    "runs/prefix/river_weekday_s17/step10.prepare.json": "eee9eac17a119859f81dd2c6831ea5bbbbd994c8227689bbbb84aa0cfb7ab8f1",
+    "runs/prefix/river_weekday_s17/step5.manifest.json": "62724c183fa2d6f78ca62e70ff02124b1bd4fb544697a82b0869170c76134410",
+    "runs/prefix/river_weekday_s17/step5.prepare.json": "bbde29cb6b7d22bd0b6c24bc7b75d6dffc64039124a9b810d688dc16bdfc34b7",
+    "runs/prefix/valley_weekday_s7/case.json": "e01d813c0c62d41d52dac643dd31664e09ee1766e86c3481b65171b681c4e5cf",
+    "runs/prefix/valley_weekday_s7/dt10-r0.bin.zst": "9badff6fbc20a5af4431472ed7a23c3caf40c8cef5338ec083e4f677a3880cd5",
+    "runs/prefix/valley_weekday_s7/dt10-r0.json": "be446019574606e58d6804667744f91fca228a3d6fee3444904f82da54dfb9fc",
+    "runs/prefix/valley_weekday_s7/dt10-r0.recovery.json": "363c0e19b1fd0f31395a7f27a858cbd9f49eedb424beea3657dafcd6be0ec82b",
+    "runs/prefix/valley_weekday_s7/dt10-r0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/prefix/valley_weekday_s7/dt10-r0.stdout": "b02142f59bc13d5f0e6c4217450ae5b3b13632f17b2ac618da5f25826ea54f47",
+    "runs/prefix/valley_weekday_s7/dt5-r0.bin.zst": "6ff3d143268ba9a9c87ec7a00a27cda655f885d5a911fc9e03e36cf3b0130695",
+    "runs/prefix/valley_weekday_s7/dt5-r0.json": "29254ff81cf6d9f6e54da37d24265fe440a58301696d66c39715cee3bea5b3d5",
+    "runs/prefix/valley_weekday_s7/dt5-r0.recovery.json": "eb752d3c3a6d6b0c41ce605a456a9848af0b80f635573e15d5d8dc2410636b51",
+    "runs/prefix/valley_weekday_s7/dt5-r0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/prefix/valley_weekday_s7/dt5-r0.stdout": "557783c78dc0376988aa02e1b061bcb5e879fbb27dd9a2e9f12f076178eb5221",
+    "runs/prefix/valley_weekday_s7/prep10.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/prefix/valley_weekday_s7/prep10.stdout": "ea2bdd4ca8ce0f7207c3302a94a55a2c360fff5048b04b99314c1af370732030",
+    "runs/prefix/valley_weekday_s7/prep5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/prefix/valley_weekday_s7/prep5.stdout": "3d9059e847620a1de83af9bab60ba0ab2b438fe191c814d0b91add7026d0d1a6",
+    "runs/prefix/valley_weekday_s7/step10.manifest.json": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+    "runs/prefix/valley_weekday_s7/step10.prepare.json": "60ffac2fd47cefd5f5b0e35f3d9a400f885fb3bb894b8199e50ab400a2889e4b",
+    "runs/prefix/valley_weekday_s7/step5.manifest.json": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+    "runs/prefix/valley_weekday_s7/step5.prepare.json": "621788e9280c811c50860807b3774db905ac6395fd95e609386b2511c8fcb4f8",
+    "runs/prefix.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "runs/prefix.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/prefix.stdout": "e429c78898d7b156b332ad95598dd0f263c6c50b0622ae65d4760edcf68b0d25",
+    "runs/prefix.time": "1128425dbe0c9efa099ff93f5ae0201a3b12438aecf96a84b6720723ce89ee6d"
+  }
+}
