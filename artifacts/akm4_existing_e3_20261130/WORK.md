@@ -30,3 +30,6 @@ Implement child of K09 connected_scale, reuse real K07 indexed/fused transition,
 
 ## C1: actual baseline
 Cycle09 backup matrix byte-identical; rebuilt old K09 normal 1k dt1/8s physical/input/topology and all snapshots equal archived original K09 summary. Source and all fixed DAG hashes pinned. No new nodes.
+
+## C2: state and equation binding
+Reuse K09 resident registry, destination, source freight, people/carrier manifest and walking closure. Extend adapter only: absolute day stamp, persistent extra active ID list, per-home noon (good,total), per-destination spare slots, source owner-clock record. Existing rank law, actual egress and walk arrival. Fixed bridge pair and alternate path; no new graph node (physical hub vertices unchanged).
