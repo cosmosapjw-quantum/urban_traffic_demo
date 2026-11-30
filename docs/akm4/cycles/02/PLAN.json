@@ -18,7 +18,7 @@
   "release_accepted": false,
   "planned_first_stage": "R1",
   "ready": [
-    "C2"
+    "C3"
   ],
   "objective": "Restore the original coupled city–traffic–accessibility–lagged development–future demand purpose, connect the continuous kinetic foundation, resolve bounded mode/service support and original representation blockers.",
   "architecture": {
@@ -415,10 +415,12 @@
       "depends_on": [
         "C1"
       ],
-      "status": "PLANNED",
-      "execution": "NOT_RUN",
+      "status": "VERIFIED_SCOPED",
+      "execution": "COMPLETED_SCOPED",
       "deliverable": "State/Flux/Passage/Owner/Observation의 실제 소비 연결",
-      "evidence_refs": []
+      "evidence_refs": [
+        "docs/akm4/cycles/02/stages/C02.md"
+      ]
     },
     {
       "id": "C3",
