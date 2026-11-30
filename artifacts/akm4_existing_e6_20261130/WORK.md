@@ -37,3 +37,6 @@ Three fixed cuts, saved actual state then new process resume, direct old E3 byte
 
 ## C5: actual active state implementation
 Focused save-active test RED then GREEN, same test verifies actual 1k active checkpoint and whole 3-day Arm equality after restoration. Second registered-cut test passes. Shared road_segment and finish_epoch preserve old law and output. K07 actual inner state codec + bounded typed outer context, prior receipt/source/activation validation, rebuilt scratch and manifest index, no prefix replay. Initial borrow/move compile error corrected and preserved. Release E3/E5/E6 binaries compiled.
+
+## C6: native launcher
+Existing native registry alias akm4-e6, controller tests and release build pass; unchanged historical scheduler09 closed and ready empty. Rust backend, Python launcher unchanged. No new research node.
