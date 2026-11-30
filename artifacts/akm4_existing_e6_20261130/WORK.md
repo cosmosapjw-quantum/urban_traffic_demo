@@ -34,3 +34,6 @@ Typed outer receipt binds fixed source, registry, population/day/cut, prior comp
 
 ## C4: execution
 Three fixed cuts, saved actual state then new process resume, direct old E3 byte comparison, exact active ledger and suffix steps; negative wrong source, truncated/missing/resealed inner cursor. Native scientific backend only. C5 tests, C6 native alias, C7 actual runs, C8 independent verification, C9 regression, C10 disposition and backup. No extra nodes.
+
+## C5: actual active state implementation
+Focused save-active test RED then GREEN, same test verifies actual 1k active checkpoint and whole 3-day Arm equality after restoration. Second registered-cut test passes. Shared road_segment and finish_epoch preserve old law and output. K07 actual inner state codec + bounded typed outer context, prior receipt/source/activation validation, rebuilt scratch and manifest index, no prefix replay. Initial borrow/move compile error corrected and preserved. Release E3/E5/E6 binaries compiled.

@@ -250,8 +250,25 @@ fn idle_target(x: &Input, s: &State, cal: &[usize], sc: &Scratch) -> Option<u64>
     }
 }
 fn run_road(x: &Input, jump: bool) -> Result<(State, u64, u64, Work, [f64; 3])> {
-    let t0 = std::time::Instant::now();
-    let mut s = State::new(x)?;
+    let t0 = Instant::now();
+    let s = State::new(x)?;
+    let setup = t0.elapsed().as_secs_f64();
+    let (s, e, k, w, mut times) = road_segment(x, jump, s, x.horizon)?;
+    times[0] += setup;
+    Ok((s, e, k, w, times))
+}
+fn road_segment(
+    x: &Input,
+    jump: bool,
+    mut s: State,
+    end: u64,
+) -> Result<(State, u64, u64, Work, [f64; 3])> {
+    let t0 = Instant::now();
+    let start = s.tick;
+    need(
+        start <= end && end <= x.horizon && end % x.step == 0,
+        "segment clock",
+    )?;
     let cal = order(x);
     let mut sc = Scratch::new(x.edges.len());
     sc.manifest = Some(manifest_index::ManifestIndex::new(x, &s)?);
@@ -261,12 +278,13 @@ fn run_road(x: &Input, jump: bool) -> Result<(State, u64, u64, Work, [f64; 3])> 
     let mut skipped = 0;
     let setup = t0.elapsed().as_secs_f64();
     let t1 = std::time::Instant::now();
-    while s.tick < x.horizon {
+    while s.tick < end {
         if let Some(next) = if jump {
             idle_target(x, &s, &cal, &sc)
         } else {
             None
         } {
+            let next = next.min(end);
             let n = (next - s.tick) / x.step;
             for d in &mut s.ds {
                 d.advance_empty(n as usize)?;
@@ -281,10 +299,12 @@ fn run_road(x: &Input, jump: bool) -> Result<(State, u64, u64, Work, [f64; 3])> 
     }
     let advance = t1.elapsed().as_secs_f64();
     let t2 = std::time::Instant::now();
-    s.settle_indexed(x, sc.manifest.as_mut().unwrap())?;
+    if end == x.horizon {
+        s.settle_indexed(x, sc.manifest.as_mut().unwrap())?;
+    }
     s.validate(x)?;
     need(
-        executed + skipped == work.steps && work.steps == DAY / x.step,
+        executed + skipped == work.steps && work.steps == (end - start) / x.step,
         "daily work partition",
     )?;
     Ok((
@@ -446,6 +466,25 @@ fn epoch_measured(
     let p = day_input(base, extra, bypass, day)?;
     let input_s = t0.elapsed().as_secs_f64();
     let (s, executed, skipped, work, road_times) = run_road(&p.road, jump)?;
+    finish_epoch(
+        base, extra, feedback, day, &p, s, executed, skipped, work, road_times, input_s, detail,
+    )
+}
+fn finish_epoch(
+    base: &Plan,
+    extra: &[usize],
+    feedback: bool,
+    day: usize,
+    p: &Plan,
+    s: State,
+    executed: u64,
+    skipped: u64,
+    work: Work,
+    road_times: [f64; 3],
+    input_s: f64,
+    detail: bool,
+) -> Result<(Epoch, Value)> {
+    need(s.tick == p.road.horizon, "epoch incomplete")?;
     let t1 = std::time::Instant::now();
     let rows = owner_rows(&p, &s.people)?;
     let m = metrics(&rows)?;
@@ -527,7 +566,7 @@ fn epoch_measured(
             absolute_start_tick: p.road.absolute_start,
             observation_tick: p.road.absolute_start + NOON,
             update_tick: p.road.absolute_start + DAY,
-            topology_sha256: p.topology_sha256,
+            topology_sha256: p.topology_sha256.clone(),
             input_sha256: ph.input_sha.clone(),
             physical_sha256: ph.state_sha.clone(),
             source_od_sha256: digest,
@@ -815,3 +854,5 @@ mod tests {
         Ok(())
     }
 }
+
+pub mod active_restart;
