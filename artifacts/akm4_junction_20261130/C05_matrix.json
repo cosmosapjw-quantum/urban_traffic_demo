@@ -1,0 +1,3173 @@
+{
+  "comparisons": [
+    {
+      "capped_owner_mean_bound_s": 0.7109375,
+      "capped_w1_s": 0.7109375,
+      "case": "merge",
+      "cdf_pass": false,
+      "cdf_sup": 0.125,
+      "coarse_censored": 0,
+      "coarse_den": 4,
+      "exact_area_ticks": 91,
+      "fine_censored": 0,
+      "fine_den": 16,
+      "flux_pass": false,
+      "flux_sup_front_clear_sink": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "matched_completed": 8,
+      "matched_p95_error_s": 1.125,
+      "p95_limit_s": 1.16875,
+      "p95_pass": true,
+      "reference_matched_p95_s": 116.875,
+      "route_flux_sup_front_clear_sink": [
+        [
+          0.125,
+          0.125,
+          0.125
+        ],
+        null
+      ],
+      "source": 8,
+      "trailing_5s_bound": 0.1421875,
+      "unmatched_completion": 0
+    },
+    {
+      "capped_owner_mean_bound_s": 0.1953125,
+      "capped_w1_s": 0.1953125,
+      "case": "merge",
+      "cdf_pass": false,
+      "cdf_sup": 0.125,
+      "coarse_censored": 0,
+      "coarse_den": 8,
+      "exact_area_ticks": 25,
+      "fine_censored": 0,
+      "fine_den": 16,
+      "flux_pass": false,
+      "flux_sup_front_clear_sink": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "matched_completed": 8,
+      "matched_p95_error_s": 0.375,
+      "p95_limit_s": 1.16875,
+      "p95_pass": true,
+      "reference_matched_p95_s": 116.875,
+      "route_flux_sup_front_clear_sink": [
+        [
+          0.125,
+          0.125,
+          0.125
+        ],
+        null
+      ],
+      "source": 8,
+      "trailing_5s_bound": 0.0390625,
+      "unmatched_completion": 0
+    },
+    {
+      "capped_owner_mean_bound_s": 0.3125,
+      "capped_w1_s": 0.3125,
+      "case": "diverge",
+      "cdf_pass": false,
+      "cdf_sup": 0.25,
+      "coarse_censored": 0,
+      "coarse_den": 4,
+      "exact_area_ticks": 20,
+      "fine_censored": 0,
+      "fine_den": 16,
+      "flux_pass": false,
+      "flux_sup_front_clear_sink": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "matched_completed": 4,
+      "matched_p95_error_s": 0.5625,
+      "p95_limit_s": 1.0,
+      "p95_pass": true,
+      "reference_matched_p95_s": 52.4375,
+      "route_flux_sup_front_clear_sink": [
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "source": 4,
+      "trailing_5s_bound": 0.0625,
+      "unmatched_completion": 0
+    },
+    {
+      "capped_owner_mean_bound_s": 0.09375,
+      "capped_w1_s": 0.09375,
+      "case": "diverge",
+      "cdf_pass": false,
+      "cdf_sup": 0.25,
+      "coarse_censored": 0,
+      "coarse_den": 8,
+      "exact_area_ticks": 6,
+      "fine_censored": 0,
+      "fine_den": 16,
+      "flux_pass": false,
+      "flux_sup_front_clear_sink": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "matched_completed": 4,
+      "matched_p95_error_s": 0.1875,
+      "p95_limit_s": 1.0,
+      "p95_pass": true,
+      "reference_matched_p95_s": 52.4375,
+      "route_flux_sup_front_clear_sink": [
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "source": 4,
+      "trailing_5s_bound": 0.01875,
+      "unmatched_completion": 0
+    },
+    {
+      "capped_owner_mean_bound_s": 0.5859375,
+      "capped_w1_s": 0.5859375,
+      "case": "mixed",
+      "cdf_pass": false,
+      "cdf_sup": 0.125,
+      "coarse_censored": 0,
+      "coarse_den": 4,
+      "exact_area_ticks": 75,
+      "fine_censored": 0,
+      "fine_den": 16,
+      "flux_pass": false,
+      "flux_sup_front_clear_sink": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "matched_completed": 8,
+      "matched_p95_error_s": 0.9375,
+      "p95_limit_s": 1.0,
+      "p95_pass": true,
+      "reference_matched_p95_s": 86.875,
+      "route_flux_sup_front_clear_sink": [
+        [
+          0.25,
+          0.25,
+          0.25
+        ],
+        [
+          0.25,
+          0.25,
+          0.25
+        ]
+      ],
+      "source": 8,
+      "trailing_5s_bound": 0.1171875,
+      "unmatched_completion": 0
+    },
+    {
+      "capped_owner_mean_bound_s": 0.1796875,
+      "capped_w1_s": 0.1796875,
+      "case": "mixed",
+      "cdf_pass": false,
+      "cdf_sup": 0.125,
+      "coarse_censored": 0,
+      "coarse_den": 8,
+      "exact_area_ticks": 23,
+      "fine_censored": 0,
+      "fine_den": 16,
+      "flux_pass": false,
+      "flux_sup_front_clear_sink": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "matched_completed": 8,
+      "matched_p95_error_s": 0.3125,
+      "p95_limit_s": 1.0,
+      "p95_pass": true,
+      "reference_matched_p95_s": 86.875,
+      "route_flux_sup_front_clear_sink": [
+        [
+          0.25,
+          0.25,
+          0.25
+        ],
+        [
+          0.25,
+          0.25,
+          0.25
+        ]
+      ],
+      "source": 8,
+      "trailing_5s_bound": 0.0359375,
+      "unmatched_completion": 0
+    },
+    {
+      "capped_owner_mean_bound_s": 0.4296875,
+      "capped_w1_s": 0.4296875,
+      "case": "reopening",
+      "cdf_pass": false,
+      "cdf_sup": 0.125,
+      "coarse_censored": 0,
+      "coarse_den": 4,
+      "exact_area_ticks": 55,
+      "fine_censored": 0,
+      "fine_den": 16,
+      "flux_pass": false,
+      "flux_sup_front_clear_sink": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "matched_completed": 8,
+      "matched_p95_error_s": 0.8125,
+      "p95_limit_s": 1.0,
+      "p95_pass": true,
+      "reference_matched_p95_s": 91.6875,
+      "route_flux_sup_front_clear_sink": [
+        [
+          0.25,
+          0.25,
+          0.25
+        ],
+        [
+          0.25,
+          0.25,
+          0.25
+        ]
+      ],
+      "source": 8,
+      "trailing_5s_bound": 0.0859375,
+      "unmatched_completion": 0
+    },
+    {
+      "capped_owner_mean_bound_s": 0.1171875,
+      "capped_w1_s": 0.1171875,
+      "case": "reopening",
+      "cdf_pass": false,
+      "cdf_sup": 0.125,
+      "coarse_censored": 0,
+      "coarse_den": 8,
+      "exact_area_ticks": 15,
+      "fine_censored": 0,
+      "fine_den": 16,
+      "flux_pass": false,
+      "flux_sup_front_clear_sink": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "matched_completed": 8,
+      "matched_p95_error_s": 0.1875,
+      "p95_limit_s": 1.0,
+      "p95_pass": true,
+      "reference_matched_p95_s": 91.6875,
+      "route_flux_sup_front_clear_sink": [
+        [
+          0.25,
+          0.25,
+          0.25
+        ],
+        [
+          0.25,
+          0.25,
+          0.25
+        ]
+      ],
+      "source": 8,
+      "trailing_5s_bound": 0.0234375,
+      "unmatched_completion": 0
+    },
+    {
+      "capped_owner_mean_bound_s": 0.0234375,
+      "capped_w1_s": 0.0234375,
+      "case": "blocked",
+      "cdf_pass": false,
+      "cdf_sup": 0.125,
+      "coarse_censored": 7,
+      "coarse_den": 4,
+      "exact_area_ticks": 3,
+      "fine_censored": 7,
+      "fine_den": 16,
+      "flux_pass": false,
+      "flux_sup_front_clear_sink": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "matched_completed": 1,
+      "matched_p95_error_s": 0.1875,
+      "p95_limit_s": 1.0,
+      "p95_pass": true,
+      "reference_matched_p95_s": 17.5625,
+      "route_flux_sup_front_clear_sink": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.25,
+          0.25,
+          0.25
+        ]
+      ],
+      "source": 8,
+      "trailing_5s_bound": 0.0046875,
+      "unmatched_completion": 0
+    },
+    {
+      "capped_owner_mean_bound_s": 0.0078125,
+      "capped_w1_s": 0.0078125,
+      "case": "blocked",
+      "cdf_pass": false,
+      "cdf_sup": 0.125,
+      "coarse_censored": 7,
+      "coarse_den": 8,
+      "exact_area_ticks": 1,
+      "fine_censored": 7,
+      "fine_den": 16,
+      "flux_pass": false,
+      "flux_sup_front_clear_sink": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "matched_completed": 1,
+      "matched_p95_error_s": 0.0625,
+      "p95_limit_s": 1.0,
+      "p95_pass": true,
+      "reference_matched_p95_s": 17.5625,
+      "route_flux_sup_front_clear_sink": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.25,
+          0.25,
+          0.25
+        ]
+      ],
+      "source": 8,
+      "trailing_5s_bound": 0.0015625,
+      "unmatched_completion": 0
+    },
+    {
+      "capped_owner_mean_bound_s": 0.0,
+      "capped_w1_s": 0.0,
+      "case": "closed",
+      "cdf_pass": true,
+      "cdf_sup": 0.0,
+      "coarse_censored": 8,
+      "coarse_den": 4,
+      "exact_area_ticks": 0,
+      "fine_censored": 8,
+      "fine_den": 16,
+      "flux_pass": true,
+      "flux_sup_front_clear_sink": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "matched_completed": 0,
+      "matched_p95_error_s": null,
+      "p95_limit_s": null,
+      "p95_pass": null,
+      "reference_matched_p95_s": null,
+      "route_flux_sup_front_clear_sink": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "source": 8,
+      "trailing_5s_bound": 0.0,
+      "unmatched_completion": 0
+    },
+    {
+      "capped_owner_mean_bound_s": 0.0,
+      "capped_w1_s": 0.0,
+      "case": "closed",
+      "cdf_pass": true,
+      "cdf_sup": 0.0,
+      "coarse_censored": 8,
+      "coarse_den": 8,
+      "exact_area_ticks": 0,
+      "fine_censored": 8,
+      "fine_den": 16,
+      "flux_pass": true,
+      "flux_sup_front_clear_sink": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "matched_completed": 0,
+      "matched_p95_error_s": null,
+      "p95_limit_s": null,
+      "p95_pass": null,
+      "reference_matched_p95_s": null,
+      "route_flux_sup_front_clear_sink": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "source": 8,
+      "trailing_5s_bound": 0.0,
+      "unmatched_completion": 0
+    }
+  ],
+  "model_identity": "akm4-reserved-junction-v0",
+  "observed_split_count": 16,
+  "original_v03": "BLOCKED_UNCHANGED",
+  "release_accepted": false,
+  "runs": [
+    {
+      "case": "merge",
+      "censored": 0,
+      "completed": 8,
+      "conditional_bound_s": 350.0,
+      "den": 4,
+      "drain_s": 118.0,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        8,
+        0
+      ],
+      "per_out_source": [
+        8,
+        0
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "merge",
+        "den": 4,
+        "fifo_blocked_lane_ticks": 0,
+        "max_grant_v_error_mps": 0.10294638234288467,
+        "max_grant_x_error_m": 0.35294638234288467,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": 21,
+            "done": 51,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999973152158512,
+            "x": 45.75000268478414
+          },
+          {
+            "clear": 131,
+            "done": 171,
+            "front": 104,
+            "grant": {
+              "tick": 102,
+              "v": 0.00010988949623611222,
+              "x": -0.0002360905515319211
+            },
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999914864484,
+            "x": 48.374928752206365
+          },
+          {
+            "clear": 260,
+            "done": 290,
+            "front": 242,
+            "grant": {
+              "tick": 240,
+              "v": 2.959059781384799e-6,
+              "x": -6.245248832108034e-6
+            },
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999964202930975,
+            "x": 44.750003252577635
+          },
+          {
+            "clear": 366,
+            "done": 406,
+            "front": 342,
+            "grant": {
+              "tick": 340,
+              "v": 0.00010269054746899774,
+              "x": -0.00022081989163558028
+            },
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999798196564,
+            "x": 46.12493323610991
+          },
+          {
+            "clear": 72,
+            "done": 102,
+            "front": 53,
+            "grant": {
+              "tick": 51,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999973152158512,
+            "x": 45.75000268478414
+          },
+          {
+            "clear": 200,
+            "done": 240,
+            "front": 173,
+            "grant": {
+              "tick": 171,
+              "v": 0.000011829240212386713,
+              "x": -0.000025132965657347172
+            },
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.999999991486031,
+            "x": 48.374992619408616
+          },
+          {
+            "clear": 310,
+            "done": 340,
+            "front": 292,
+            "grant": {
+              "tick": 290,
+              "v": 0.00003179565108910842,
+              "x": -0.00006772690135207988
+            },
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.999996420344711,
+            "x": 44.749999444056115
+          },
+          {
+            "clear": 432,
+            "done": 472,
+            "front": 408,
+            "grant": {
+              "tick": 406,
+              "v": 0.000014208649387058258,
+              "x": -0.000030240217637206222
+            },
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999798187638,
+            "x": 46.124991092937684
+          }
+        ],
+        "peak_live": 1,
+        "peak_outgoing": 1,
+        "rr": 0,
+        "tick": 2400
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "merge",
+      "censored": 0,
+      "completed": 8,
+      "conditional_bound_s": 347.0,
+      "den": 8,
+      "drain_s": 117.25,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        8,
+        0
+      ],
+      "per_out_source": [
+        8,
+        0
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "merge",
+        "den": 8,
+        "fifo_blocked_lane_ticks": 0,
+        "max_grant_v_error_mps": 0.04854105073125137,
+        "max_grant_x_error_m": 0.17354105073125137,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": 41,
+            "done": 101,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.999991913158582,
+            "x": 45.37500808684143
+          },
+          {
+            "clear": 259,
+            "done": 339,
+            "front": 204,
+            "grant": {
+              "tick": 202,
+              "v": 0.00016609193045519016,
+              "x": -0.0003587431311390115
+            },
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999612684407,
+            "x": 48.062390433496084
+          },
+          {
+            "clear": 515,
+            "done": 575,
+            "front": 478,
+            "grant": {
+              "tick": 476,
+              "v": 5.224968085771127e-6,
+              "x": -0.000011071627221107812
+            },
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999894376224767,
+            "x": 44.375009940686475
+          },
+          {
+            "clear": 726,
+            "done": 806,
+            "front": 676,
+            "grant": {
+              "tick": 674,
+              "v": 0.00015381764550759447,
+              "x": -0.00033254012100008835
+            },
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999244860165,
+            "x": 46.18739826186124
+          },
+          {
+            "clear": 142,
+            "done": 202,
+            "front": 103,
+            "grant": {
+              "tick": 101,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.999991913158582,
+            "x": 45.37500808684143
+          },
+          {
+            "clear": 396,
+            "done": 476,
+            "front": 341,
+            "grant": {
+              "tick": 339,
+              "v": 0.000019388762779122226,
+              "x": -0.00004137877552760387
+            },
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999612655994,
+            "x": 48.06248774310303
+          },
+          {
+            "clear": 614,
+            "done": 674,
+            "front": 577,
+            "grant": {
+              "tick": 575,
+              "v": 0.000051543812759686895,
+              "x": -0.00011030905624046612
+            },
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999894378670957,
+            "x": 44.37500334070219
+          },
+          {
+            "clear": 858,
+            "done": 938,
+            "front": 808,
+            "grant": {
+              "tick": 806,
+              "v": 0.000021542440061882196,
+              "x": -0.00004604546342843916
+            },
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999244810214,
+            "x": 46.18748634371563
+          }
+        ],
+        "peak_live": 1,
+        "peak_outgoing": 1,
+        "rr": 0,
+        "tick": 4800
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "merge",
+      "censored": 0,
+      "completed": 8,
+      "conditional_bound_s": 345.5,
+      "den": 16,
+      "drain_s": 116.875,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        8,
+        0
+      ],
+      "per_out_source": [
+        8,
+        0
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "merge",
+        "den": 16,
+        "fifo_blocked_lane_ticks": 0,
+        "max_grant_v_error_mps": 0.023610621439298818,
+        "max_grant_x_error_m": 0.08611062143929882,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": 81,
+            "done": 201,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999869468259286,
+            "x": 45.187513053174094
+          },
+          {
+            "clear": 516,
+            "done": 676,
+            "front": 404,
+            "grant": {
+              "tick": 402,
+              "v": 0.00020137597345714584,
+              "x": -0.00043611598382233425
+            },
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999299600564,
+            "x": 48.09361601801626
+          },
+          {
+            "clear": 1027,
+            "done": 1147,
+            "front": 952,
+            "grant": {
+              "tick": 950,
+              "v": 6.424720725072007e-6,
+              "x": -0.000013638062494882267
+            },
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.999983102220881,
+            "x": 44.18751610915808
+          },
+          {
+            "clear": 1447,
+            "done": 1607,
+            "front": 1346,
+            "grant": {
+              "tick": 1344,
+              "v": 0.00018605172533361314,
+              "x": -0.0004033173500669464
+            },
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999998575491396,
+            "x": 46.031125902688764
+          },
+          {
+            "clear": 282,
+            "done": 402,
+            "front": 203,
+            "grant": {
+              "tick": 201,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999869468259286,
+            "x": 45.187513053174094
+          },
+          {
+            "clear": 790,
+            "done": 950,
+            "front": 678,
+            "grant": {
+              "tick": 676,
+              "v": 0.000023705991677890017,
+              "x": -0.00005069848478513326
+            },
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.999999929953834,
+            "x": 48.09373493054886
+          },
+          {
+            "clear": 1224,
+            "done": 1344,
+            "front": 1149,
+            "grant": {
+              "tick": 1147,
+              "v": 0.00006275610421639789,
+              "x": -0.00013460116814203104
+            },
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999831026968193,
+            "x": 44.18750780834344
+          },
+          {
+            "clear": 1710,
+            "done": 1870,
+            "front": 1609,
+            "grant": {
+              "tick": 1607,
+              "v": 0.00002697968928106454,
+              "x": -0.0000577997425559759
+            },
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999998575378095,
+            "x": 46.03123281225357
+          }
+        ],
+        "peak_live": 1,
+        "peak_outgoing": 1,
+        "rr": 0,
+        "tick": 9600
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "diverge",
+      "censored": 0,
+      "completed": 4,
+      "conditional_bound_s": 228.33333333333334,
+      "den": 4,
+      "drain_s": 52.75,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        2,
+        2
+      ],
+      "per_out_source": [
+        2,
+        2
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "diverge",
+        "den": 4,
+        "fifo_blocked_lane_ticks": 0,
+        "max_grant_v_error_mps": 0.10294638234288467,
+        "max_grant_x_error_m": 0.35294638234288467,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": 21,
+            "done": 51,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999973152158512,
+            "x": 45.75000268478414
+          },
+          {
+            "clear": 52,
+            "done": 118,
+            "front": 27,
+            "grant": {
+              "tick": 21,
+              "v": 0.7728813149578606,
+              "x": -2.3582996894183386
+            },
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.9999999999982494,
+            "x": 68.10780195428073
+          },
+          {
+            "clear": 73,
+            "done": 103,
+            "front": 58,
+            "grant": {
+              "tick": 52,
+              "v": 1.0422704612608409,
+              "x": -2.8494351752497615
+            },
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.999998521727153,
+            "x": 44.83897199491435
+          },
+          {
+            "clear": 144,
+            "done": 211,
+            "front": 120,
+            "grant": {
+              "tick": 118,
+              "v": 0.01283413360778837,
+              "x": -0.02862474991440435
+            },
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.999999999991512,
+            "x": 66.3656264505058
+          }
+        ],
+        "peak_live": 2,
+        "peak_outgoing": 2,
+        "rr": 1,
+        "tick": 2400
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 4
+    },
+    {
+      "case": "diverge",
+      "censored": 0,
+      "completed": 4,
+      "conditional_bound_s": 226.83333333333334,
+      "den": 8,
+      "drain_s": 52.5,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        2,
+        2
+      ],
+      "per_out_source": [
+        2,
+        2
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "diverge",
+        "den": 8,
+        "fifo_blocked_lane_ticks": 0,
+        "max_grant_v_error_mps": 0.04854105073125137,
+        "max_grant_x_error_m": 0.17354105073125137,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": 41,
+            "done": 101,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.999991913158582,
+            "x": 45.37500808684143
+          },
+          {
+            "clear": 102,
+            "done": 235,
+            "front": 53,
+            "grant": {
+              "tick": 41,
+              "v": 0.7669160102056689,
+              "x": -2.3984826008458824
+            },
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.9999999999872684,
+            "x": 68.08929791064823
+          },
+          {
+            "clear": 143,
+            "done": 203,
+            "front": 113,
+            "grant": {
+              "tick": 102,
+              "v": 1.0849524756347761,
+              "x": -3.029734496300195
+            },
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999954609946027,
+            "x": 44.285198756157385
+          },
+          {
+            "clear": 287,
+            "done": 420,
+            "front": 237,
+            "grant": {
+              "tick": 235,
+              "v": 0.014683228857830423,
+              "x": -0.032938828592372446
+            },
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.999999999936717,
+            "x": 66.05158601475766
+          }
+        ],
+        "peak_live": 2,
+        "peak_outgoing": 2,
+        "rr": 1,
+        "tick": 4800
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 4
+    },
+    {
+      "case": "diverge",
+      "censored": 0,
+      "completed": 4,
+      "conditional_bound_s": 226.08333333333334,
+      "den": 16,
+      "drain_s": 52.4375,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        2,
+        2
+      ],
+      "per_out_source": [
+        2,
+        2
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "diverge",
+        "den": 16,
+        "fifo_blocked_lane_ticks": 0,
+        "max_grant_v_error_mps": 0.023610621439298818,
+        "max_grant_x_error_m": 0.08611062143929882,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": 81,
+            "done": 201,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999869468259286,
+            "x": 45.187513053174094
+          },
+          {
+            "clear": 202,
+            "done": 469,
+            "front": 104,
+            "grant": {
+              "tick": 81,
+              "v": 0.7637604739885198,
+              "x": -2.4173732183471843
+            },
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.9999999999698734,
+            "x": 68.07466981492001
+          },
+          {
+            "clear": 283,
+            "done": 403,
+            "front": 224,
+            "grant": {
+              "tick": 202,
+              "v": 1.1053899439291628,
+              "x": -3.119947806057403
+            },
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999926213623547,
+            "x": 44.006894488473996
+          },
+          {
+            "clear": 572,
+            "done": 839,
+            "front": 473,
+            "grant": {
+              "tick": 469,
+              "v": 0.015633526593183,
+              "x": -0.035170003078764514
+            },
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.9999999998583475,
+            "x": 66.08203028695262
+          }
+        ],
+        "peak_live": 2,
+        "peak_outgoing": 2,
+        "rr": 1,
+        "tick": 9600
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 4
+    },
+    {
+      "case": "mixed",
+      "censored": 0,
+      "completed": 8,
+      "conditional_bound_s": 456.6666666666667,
+      "den": 4,
+      "drain_s": 87.75,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        4,
+        4
+      ],
+      "per_out_source": [
+        4,
+        4
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "mixed",
+        "den": 4,
+        "fifo_blocked_lane_ticks": 18,
+        "max_grant_v_error_mps": 0.10294638234288467,
+        "max_grant_x_error_m": 0.35294638234288467,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": 21,
+            "done": 51,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999973152158512,
+            "x": 45.75000268478414
+          },
+          {
+            "clear": 121,
+            "done": 188,
+            "front": 94,
+            "grant": {
+              "tick": 92,
+              "v": 0.0003734226645230873,
+              "x": -0.0008088486487672678
+            },
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.9999999999963967,
+            "x": 68.62475128535165
+          },
+          {
+            "clear": 142,
+            "done": 172,
+            "front": 127,
+            "grant": {
+              "tick": 121,
+              "v": 0.8635776508789454,
+              "x": -2.4125037653719783
+            },
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999983524597056,
+            "x": 44.97375877120648
+          },
+          {
+            "clear": 284,
+            "done": 351,
+            "front": 260,
+            "grant": {
+              "tick": 258,
+              "v": 1.9199053866152948e-6,
+              "x": -4.044478255520948e-6
+            },
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.9999999999914575,
+            "x": 66.37499883538838
+          },
+          {
+            "clear": 42,
+            "done": 92,
+            "front": 23,
+            "grant": {
+              "tick": 21,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.9999999914859803,
+            "x": 65.75000000851402
+          },
+          {
+            "clear": 81,
+            "done": 121,
+            "front": 55,
+            "grant": {
+              "tick": 51,
+              "v": 0.38941997200744294,
+              "x": -1.0231355498241592
+            },
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.999999994857809,
+            "x": 48.68599441332919
+          },
+          {
+            "clear": 208,
+            "done": 258,
+            "front": 190,
+            "grant": {
+              "tick": 188,
+              "v": 3.9858745477412135e-6,
+              "x": -8.414963713480822e-6
+            },
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.999999988647996,
+            "x": 64.74999956813738
+          },
+          {
+            "clear": 236,
+            "done": 276,
+            "front": 214,
+            "grant": {
+              "tick": 208,
+              "v": 0.6306578410159098,
+              "x": -1.9342461877189359
+            },
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999920421923,
+            "x": 46.60407612150875
+          }
+        ],
+        "peak_live": 2,
+        "peak_outgoing": 2,
+        "rr": 1,
+        "tick": 2400
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "mixed",
+      "censored": 0,
+      "completed": 8,
+      "conditional_bound_s": 453.6666666666667,
+      "den": 8,
+      "drain_s": 87.125,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        4,
+        4
+      ],
+      "per_out_source": [
+        4,
+        4
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "mixed",
+        "den": 8,
+        "fifo_blocked_lane_ticks": 35,
+        "max_grant_v_error_mps": 0.04854105073125137,
+        "max_grant_x_error_m": 0.17354105073125137,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": 41,
+            "done": 101,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.999991913158582,
+            "x": 45.37500808684143
+          },
+          {
+            "clear": 239,
+            "done": 373,
+            "front": 184,
+            "grant": {
+              "tick": 182,
+              "v": 0.0005394692180642853,
+              "x": -0.001175496958179123
+            },
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.999999999971396,
+            "x": 68.31213370689747
+          },
+          {
+            "clear": 280,
+            "done": 340,
+            "front": 250,
+            "grant": {
+              "tick": 240,
+              "v": 0.8487522319482452,
+              "x": -2.4020031580372208
+            },
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999941142236666,
+            "x": 44.03972510465503
+          },
+          {
+            "clear": 564,
+            "done": 697,
+            "front": 514,
+            "grant": {
+              "tick": 512,
+              "v": 3.460197274882371e-6,
+              "x": -7.3171588728993126e-6
+            },
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.999999999936249,
+            "x": 66.06249787320077
+          },
+          {
+            "clear": 82,
+            "done": 182,
+            "front": 43,
+            "grant": {
+              "tick": 41,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.999999961265224,
+            "x": 65.3750000387348
+          },
+          {
+            "clear": 160,
+            "done": 240,
+            "front": 109,
+            "grant": {
+              "tick": 101,
+              "v": 0.38567732606847155,
+              "x": -1.025039710622888
+            },
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.99999997581109,
+            "x": 48.349016636910186
+          },
+          {
+            "clear": 412,
+            "done": 512,
+            "front": 375,
+            "grant": {
+              "tick": 373,
+              "v": 7.051382537518988e-6,
+              "x": -0.000014946614272888281
+            },
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.9999999494078184,
+            "x": 64.374999206743
+          },
+          {
+            "clear": 467,
+            "done": 547,
+            "front": 423,
+            "grant": {
+              "tick": 412,
+              "v": 0.624409833044755,
+              "x": -1.9614306172022247
+            },
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999636747177,
+            "x": 46.225331710429
+          }
+        ],
+        "peak_live": 2,
+        "peak_outgoing": 2,
+        "rr": 1,
+        "tick": 4800
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "mixed",
+      "censored": 0,
+      "completed": 8,
+      "conditional_bound_s": 452.1666666666667,
+      "den": 16,
+      "drain_s": 86.875,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        4,
+        4
+      ],
+      "per_out_source": [
+        4,
+        4
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "mixed",
+        "den": 16,
+        "fifo_blocked_lane_ticks": 67,
+        "max_grant_v_error_mps": 0.023610621439298818,
+        "max_grant_x_error_m": 0.08611062143929882,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": 81,
+            "done": 201,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999869468259286,
+            "x": 45.187513053174094
+          },
+          {
+            "clear": 476,
+            "done": 743,
+            "front": 364,
+            "grant": {
+              "tick": 362,
+              "v": 0.0006403887962977833,
+              "x": -0.0013995758232320712
+            },
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.999999999929826,
+            "x": 68.15581100744133
+          },
+          {
+            "clear": 558,
+            "done": 678,
+            "front": 498,
+            "grant": {
+              "tick": 478,
+              "v": 0.8417592791066509,
+              "x": -2.397236406132933
+            },
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.999990980640968,
+            "x": 44.0721939417744
+          },
+          {
+            "clear": 1123,
+            "done": 1390,
+            "front": 1022,
+            "grant": {
+              "tick": 1020,
+              "v": 4.557869409978748e-6,
+              "x": -9.656853381436833e-6
+            },
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.9999999998572324,
+            "x": 66.09374718009356
+          },
+          {
+            "clear": 162,
+            "done": 362,
+            "front": 83,
+            "grant": {
+              "tick": 81,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.9999999252832037,
+            "x": 65.1875000747168
+          },
+          {
+            "clear": 318,
+            "done": 478,
+            "front": 216,
+            "grant": {
+              "tick": 201,
+              "v": 0.38369214103075155,
+              "x": -1.0253576169233924
+            },
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999526493895,
+            "x": 48.18136336553007
+          },
+          {
+            "clear": 820,
+            "done": 1020,
+            "front": 745,
+            "grant": {
+              "tick": 743,
+              "v": 9.207772364991066e-6,
+              "x": -0.00001955675920684932
+            },
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.9999999032766924,
+            "x": 64.18749895550881
+          },
+          {
+            "clear": 929,
+            "done": 1089,
+            "front": 840,
+            "grant": {
+              "tick": 820,
+              "v": 0.6215204608949798,
+              "x": -1.9762655674351188
+            },
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.999999929823014,
+            "x": 46.03501007886056
+          }
+        ],
+        "peak_live": 2,
+        "peak_outgoing": 2,
+        "rr": 1,
+        "tick": 9600
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "reopening",
+      "censored": 0,
+      "completed": 8,
+      "conditional_bound_s": 491.6666666666667,
+      "den": 4,
+      "drain_s": 92.5,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        4,
+        4
+      ],
+      "per_out_source": [
+        4,
+        4
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 3,
+        "case": "reopening",
+        "den": 4,
+        "fifo_blocked_lane_ticks": 2,
+        "max_grant_v_error_mps": 0.10294638234288467,
+        "max_grant_x_error_m": 0.35294638234288467,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": 21,
+            "done": 51,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999973152158512,
+            "x": 45.75000268478414
+          },
+          {
+            "clear": 52,
+            "done": 118,
+            "front": 27,
+            "grant": {
+              "tick": 21,
+              "v": 0.7728813149578606,
+              "x": -2.3582996894183386
+            },
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.9999999999982494,
+            "x": 68.10780195428073
+          },
+          {
+            "clear": 160,
+            "done": 190,
+            "front": 142,
+            "grant": {
+              "tick": 140,
+              "v": 0.000046118766847933204,
+              "x": -0.00009826743305497328
+            },
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999964203703473,
+            "x": 44.749997549730296
+          },
+          {
+            "clear": 215,
+            "done": 282,
+            "front": 191,
+            "grant": {
+              "tick": 189,
+              "v": 0.04213411493593834,
+              "x": -0.09827184839234793
+            },
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.9999999999916374,
+            "x": 66.33992932401992
+          },
+          {
+            "clear": 139,
+            "done": 189,
+            "front": 120,
+            "grant": {
+              "tick": 118,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.9999999914859803,
+            "x": 65.75000000851402
+          },
+          {
+            "clear": 244,
+            "done": 284,
+            "front": 217,
+            "grant": {
+              "tick": 215,
+              "v": 0.0002028896987690854,
+              "x": -0.00043758145425668927
+            },
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999914868445,
+            "x": 48.37486676160706
+          },
+          {
+            "clear": 302,
+            "done": 352,
+            "front": 284,
+            "grant": {
+              "tick": 282,
+              "v": 0.017038138329699404,
+              "x": -0.038363467139922384
+            },
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.9999999887446824,
+            "x": 64.7457128207748
+          },
+          {
+            "clear": 330,
+            "done": 370,
+            "front": 308,
+            "grant": {
+              "tick": 302,
+              "v": 0.66133550357359,
+              "x": -2.0105761295693965
+            },
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999921727873,
+            "x": 46.5660932577248
+          }
+        ],
+        "peak_live": 2,
+        "peak_outgoing": 2,
+        "rr": 0,
+        "tick": 2400
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "reopening",
+      "censored": 0,
+      "completed": 8,
+      "conditional_bound_s": 488.6666666666667,
+      "den": 8,
+      "drain_s": 91.875,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        4,
+        4
+      ],
+      "per_out_source": [
+        4,
+        4
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 5,
+        "case": "reopening",
+        "den": 8,
+        "fifo_blocked_lane_ticks": 2,
+        "max_grant_v_error_mps": 0.04854105073125137,
+        "max_grant_x_error_m": 0.17354105073125137,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": 41,
+            "done": 101,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.999991913158582,
+            "x": 45.37500808684143
+          },
+          {
+            "clear": 102,
+            "done": 235,
+            "front": 53,
+            "grant": {
+              "tick": 41,
+              "v": 0.7669160102056689,
+              "x": -2.3984826008458824
+            },
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.9999999999872684,
+            "x": 68.08929791064823
+          },
+          {
+            "clear": 319,
+            "done": 379,
+            "front": 282,
+            "grant": {
+              "tick": 280,
+              "v": 0.00006343658307743991,
+              "x": -0.00013568973419012025
+            },
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999894379299032,
+            "x": 44.37500174550206
+          },
+          {
+            "clear": 428,
+            "done": 561,
+            "front": 380,
+            "grant": {
+              "tick": 376,
+              "v": 0.04997584501661181,
+              "x": -0.11795142896744501
+            },
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.9999999999378417,
+            "x": 66.01951233861962
+          },
+          {
+            "clear": 276,
+            "done": 376,
+            "front": 237,
+            "grant": {
+              "tick": 235,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.999999961265224,
+            "x": 65.3750000387348
+          },
+          {
+            "clear": 485,
+            "done": 565,
+            "front": 430,
+            "grant": {
+              "tick": 428,
+              "v": 0.0002826550275998689,
+              "x": -0.0006127861130228338
+            },
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999612706985,
+            "x": 48.06231123515768
+          },
+          {
+            "clear": 600,
+            "done": 700,
+            "front": 564,
+            "grant": {
+              "tick": 561,
+              "v": 0.020624934526743254,
+              "x": -0.0468173272397765
+            },
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.9999999499293715,
+            "x": 64.36943259188435
+          },
+          {
+            "clear": 655,
+            "done": 735,
+            "front": 611,
+            "grant": {
+              "tick": 600,
+              "v": 0.6622601430275857,
+              "x": -2.0572493836304098
+            },
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999644077793,
+            "x": 46.17682583074632
+          }
+        ],
+        "peak_live": 2,
+        "peak_outgoing": 2,
+        "rr": 0,
+        "tick": 4800
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "reopening",
+      "censored": 0,
+      "completed": 8,
+      "conditional_bound_s": 487.1666666666667,
+      "den": 16,
+      "drain_s": 91.6875,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        4,
+        4
+      ],
+      "per_out_source": [
+        4,
+        4
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 9,
+        "case": "reopening",
+        "den": 16,
+        "fifo_blocked_lane_ticks": 2,
+        "max_grant_v_error_mps": 0.023610621439298818,
+        "max_grant_x_error_m": 0.08611062143929882,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": 81,
+            "done": 201,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.9999869468259286,
+            "x": 45.187513053174094
+          },
+          {
+            "clear": 202,
+            "done": 469,
+            "front": 104,
+            "grant": {
+              "tick": 81,
+              "v": 0.7637604739885198,
+              "x": -2.4173732183471843
+            },
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.9999999999698734,
+            "x": 68.07466981492001
+          },
+          {
+            "clear": 637,
+            "done": 757,
+            "front": 562,
+            "grant": {
+              "tick": 560,
+              "v": 0.00007360658067364492,
+              "x": -0.00015774340103204124
+            },
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 3.999983102788494,
+            "x": 44.18750636697182
+          },
+          {
+            "clear": 854,
+            "done": 1120,
+            "front": 756,
+            "grant": {
+              "tick": 750,
+              "v": 0.05417694002225919,
+              "x": -0.12864097613178813
+            },
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 2.999999999861099,
+            "x": 66.04637443404052
+          },
+          {
+            "clear": 550,
+            "done": 750,
+            "front": 471,
+            "grant": {
+              "tick": 469,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.9999999252832037,
+            "x": 65.1875000747168
+          },
+          {
+            "clear": 968,
+            "done": 1128,
+            "front": 856,
+            "grant": {
+              "tick": 854,
+              "v": 0.0003297744187803351,
+              "x": -0.0007167861758058321
+            },
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.999999929964553,
+            "x": 48.093527945487864
+          },
+          {
+            "clear": 1197,
+            "done": 1397,
+            "front": 1124,
+            "grant": {
+              "tick": 1120,
+              "v": 0.02194434379041021,
+              "x": -0.04998686839823911
+            },
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.999999904337517,
+            "x": 64.18140191484511
+          },
+          {
+            "clear": 1307,
+            "done": 1467,
+            "front": 1218,
+            "grant": {
+              "tick": 1197,
+              "v": 0.6623013610103051,
+              "x": -2.0801529194516437
+            },
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.9999999355557136,
+            "x": 46.1672675111924
+          }
+        ],
+        "peak_live": 2,
+        "peak_outgoing": 2,
+        "rr": 0,
+        "tick": 9600
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "blocked",
+      "censored": 7,
+      "completed": 1,
+      "conditional_bound_s": null,
+      "den": 4,
+      "drain_s": null,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        0,
+        1
+      ],
+      "per_out_source": [
+        4,
+        4
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "blocked",
+        "den": 4,
+        "fifo_blocked_lane_ticks": 4659,
+        "max_grant_v_error_mps": 0.10294638234288467,
+        "max_grant_x_error_m": 0.35294638234288467,
+        "min_cone_m": -1.4707531616230986e-15,
+        "owners": [
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 0.0,
+            "x": 0.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -5.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 0.0,
+            "x": -13.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -17.0
+          },
+          {
+            "clear": 21,
+            "done": 71,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.9999999914859803,
+            "x": 65.75000000851402
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 1.5124880788458873e-136,
+            "x": -3.0338273406555477e-136
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 1.3322676295501882e-15,
+            "x": -8.000000000000005
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 1.3322676295501882e-15,
+            "x": -12.00000000000001
+          }
+        ],
+        "peak_live": 1,
+        "peak_outgoing": 1,
+        "rr": 0,
+        "tick": 2400
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "blocked",
+      "censored": 7,
+      "completed": 1,
+      "conditional_bound_s": null,
+      "den": 8,
+      "drain_s": null,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        0,
+        1
+      ],
+      "per_out_source": [
+        4,
+        4
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "blocked",
+        "den": 8,
+        "fifo_blocked_lane_ticks": 9319,
+        "max_grant_v_error_mps": 0.04854105073125137,
+        "max_grant_x_error_m": 0.17354105073125137,
+        "min_cone_m": -3.0757043987008595e-15,
+        "owners": [
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 0.0,
+            "x": 0.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -5.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 0.0,
+            "x": -13.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -17.0
+          },
+          {
+            "clear": 41,
+            "done": 141,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.999999961265224,
+            "x": 65.3750000387348
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 5.635870180322315e-132,
+            "x": -1.1307070473425522e-131
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 2.6645352591003773e-15,
+            "x": -8.00000000000001
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 2.6645352591003773e-15,
+            "x": -12.000000000000021
+          }
+        ],
+        "peak_live": 1,
+        "peak_outgoing": 1,
+        "rr": 0,
+        "tick": 4800
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "blocked",
+      "censored": 7,
+      "completed": 1,
+      "conditional_bound_s": null,
+      "den": 16,
+      "drain_s": null,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        0,
+        1
+      ],
+      "per_out_source": [
+        4,
+        4
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "blocked",
+        "den": 16,
+        "fifo_blocked_lane_ticks": 18639,
+        "max_grant_v_error_mps": 0.023610621439298818,
+        "max_grant_x_error_m": 0.08611062143929882,
+        "min_cone_m": -5.2206802848396485e-15,
+        "owners": [
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 0.0,
+            "x": 0.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -5.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 0.0,
+            "x": -13.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -17.0
+          },
+          {
+            "clear": 81,
+            "done": 281,
+            "front": 2,
+            "grant": {
+              "tick": 0,
+              "v": 0.0,
+              "x": 0.0
+            },
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 3.9999999252832037,
+            "x": 65.1875000747168
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 7.713626958628152e-130,
+            "x": -1.5477215696267632e-129
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 5.77315972805082e-15,
+            "x": -8.000000000000023
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 5.77315972805082e-15,
+            "x": -12.000000000000046
+          }
+        ],
+        "peak_live": 1,
+        "peak_outgoing": 1,
+        "rr": 0,
+        "tick": 9600
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "closed",
+      "censored": 8,
+      "completed": 0,
+      "conditional_bound_s": null,
+      "den": 4,
+      "drain_s": null,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        0,
+        0
+      ],
+      "per_out_source": [
+        4,
+        4
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "closed",
+        "den": 4,
+        "fifo_blocked_lane_ticks": 0,
+        "max_grant_v_error_mps": 0.0,
+        "max_grant_x_error_m": 0.0,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 0.0,
+            "x": 0.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -5.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 0.0,
+            "x": -13.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -17.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 0.0,
+            "x": 0.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -5.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 0.0,
+            "x": -13.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -17.0
+          }
+        ],
+        "peak_live": 0,
+        "peak_outgoing": 0,
+        "rr": 0,
+        "tick": 2400
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "closed",
+      "censored": 8,
+      "completed": 0,
+      "conditional_bound_s": null,
+      "den": 8,
+      "drain_s": null,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        0,
+        0
+      ],
+      "per_out_source": [
+        4,
+        4
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "closed",
+        "den": 8,
+        "fifo_blocked_lane_ticks": 0,
+        "max_grant_v_error_mps": 0.0,
+        "max_grant_x_error_m": 0.0,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 0.0,
+            "x": 0.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -5.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 0.0,
+            "x": -13.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -17.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 0.0,
+            "x": 0.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -5.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 0.0,
+            "x": -13.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -17.0
+          }
+        ],
+        "peak_live": 0,
+        "peak_outgoing": 0,
+        "rr": 0,
+        "tick": 4800
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    },
+    {
+      "case": "closed",
+      "censored": 8,
+      "completed": 0,
+      "conditional_bound_s": null,
+      "den": 16,
+      "drain_s": null,
+      "model_identity": "akm4-reserved-junction-v0",
+      "observed_splits": 0,
+      "per_out_completed": [
+        0,
+        0
+      ],
+      "per_out_source": [
+        4,
+        4
+      ],
+      "physical": {
+        "active_closed_owner_ticks": 0,
+        "case": "closed",
+        "den": 16,
+        "fifo_blocked_lane_ticks": 0,
+        "max_grant_v_error_mps": 0.0,
+        "max_grant_x_error_m": 0.0,
+        "min_cone_m": 0.0,
+        "owners": [
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 0,
+            "lane": 0,
+            "length": 5.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 0.0,
+            "x": 0.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 1,
+            "lane": 0,
+            "length": 8.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -5.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 2,
+            "lane": 0,
+            "length": 4.0,
+            "out": 0,
+            "u": 4.0,
+            "v": 0.0,
+            "x": -13.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 3,
+            "lane": 0,
+            "length": 6.0,
+            "out": 1,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -17.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 4,
+            "lane": 1,
+            "length": 5.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 0.0,
+            "x": 0.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 5,
+            "lane": 1,
+            "length": 8.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -5.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 6,
+            "lane": 1,
+            "length": 4.0,
+            "out": 1,
+            "u": 4.0,
+            "v": 0.0,
+            "x": -13.0
+          },
+          {
+            "clear": null,
+            "done": null,
+            "front": null,
+            "grant": null,
+            "id": 7,
+            "lane": 1,
+            "length": 6.0,
+            "out": 0,
+            "u": 3.0,
+            "v": 0.0,
+            "x": -17.0
+          }
+        ],
+        "peak_live": 0,
+        "peak_outgoing": 0,
+        "rr": 0,
+        "tick": 9600
+      },
+      "physical_horizon_s": 600,
+      "schema": "akm4_junction_run_v0",
+      "source": 8
+    }
+  ],
+  "schema": "akm4_junction_matrix_v0",
+  "split_physical_equal": true,
+  "status": "REFERENCE_ONLY"
+}
