@@ -13,3 +13,6 @@ Original E3 synthetic 36 links not actual Valley; native K13 actual geometry has
 
 ## R7: finite independent checks
 All 4096 four-vertex directed graphs, reachable BFS witnesses, exact rounding on positive integer metre lengths, mode/stock partitions and factorial contrasts. Wolfram retry evaluator verified yCD-yCW-yRD+yRW and 1200/1000,120000/100000 leg totals. Finite checks support, not replace R5.
+
+## R8: construction selection
+One predeclared geometry transfer adapter, same E3 reference laws and negative support retained. Do not select production law or reuse K13 as proof of integrated transfer. Original source hashes pinned. No new node.
