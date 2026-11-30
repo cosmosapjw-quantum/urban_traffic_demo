@@ -15,3 +15,6 @@ Immutable I partition A_k active, S_k stationary. U_k selected subset S_k; A_nex
 
 ## R6: limits
 Fixed bypass rule not E4, separate authored walking not original pedestrian legality. Fixed timetable can block day boundary; no reset if incomplete. Threshold and capacity frozen; activation may be identical or absent, no forced positive sign. Daily activity opportunity activation not housing/empirical LUTI, original source only profiles/freight, not original geometry. No cap or original tolerance changes. AS8GiB, <=180s per 1k arm and <=300s per100k arm; original 7200s/day criterion not weakened. Checkpoint only quiescent boundary; no arbitrary topology deletion. Independent native reviewer absent, use separate arithmetic checks.
+
+## R7: finite independent arithmetic
+Exact enumeration in R07_exact.rs verifies integer threshold including zero-source exclusion, four persistent owners with two home/destination groups and bounded spare capacities, exact new demand increment and factorial identity, future completion censoring. Counts in R07_exact.json. Not independent traffic integration.
