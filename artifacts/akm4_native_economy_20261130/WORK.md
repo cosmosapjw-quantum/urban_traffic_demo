@@ -31,3 +31,6 @@ Existing E1 matrix keeps old receipt; explicit scalar/parallel selection for par
 
 ## C3: allocation and reduction order
 Stack E1 point and rank arrays, stack order sort, same span iterator, five boundary rank sums and exact integer difference. SIMD only RK4 affine stage, runtime capability and serial path; no FMA. E7 dense ID indices, BFS tree per origin/exclusion, typed owner/vehicle/rank arrays, ordered case pool and capped decompression. Old Python result is independent validation oracle, not new fallback.
+
+## C4: actual execution matrix
+Frozen R9 baseline, scalar, SIMD and parallel 4; E7 archive audit serial/2/4, three alternating full-process repetitions; exact integers and bounded float parity. Tests fail closed on corruption, preserve all E1 counters/physics and previous E7 scientific fields. Native build offline lock, no new DAG.
