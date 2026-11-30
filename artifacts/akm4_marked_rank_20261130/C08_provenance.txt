@@ -1,0 +1,17 @@
+5b4f2ae6534d954b69311bfae62e0aa3de316037
+rustc 1.99.0 (b940084d7 2026-09-28)
+binary: rustc
+commit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4
+commit-date: 2026-09-28
+host: x86_64-unknown-linux-gnu
+release: 1.99.0
+LLVM version: 23.1.1
+cargo 1.99.0 (5f94df478 2026-08-27)
+Architecture:                            x86_64
+CPU(s):                                  24
+Model name:                              AMD Ryzen 9 5900X 12-Core Processor
+5362cc3c7f7242b8834c028de0a1466647fd26d60c35e15ea13a939ff588a255  crates/metroflow-headless/src/akm4_marked_rank.rs
+97c29ae727a9c116c8d993b825ba80c308624a519b238f7303d4a9558d412e71  docs/akm4/cycles/04/stages/R09.md
+3e0808659a2e75b89ba19fa108e1bb250eea5b88041dfbaa4b6a990ba3c82b20  target/debug/metroflow-akm4-marked-rank
+1ce8a19481f8cc9b3afb1813684eb894705ebcb6d1e9e73442da810c1866b2ce  artifacts/akm4_marked_rank_20261130/C05_matrix.json
+d82a81203e6df01f97071708ee2ecdc814ab9aab2b1a5eca1047895a1dce5d90  artifacts/akm4_marked_rank_20261130/C07_census.json
