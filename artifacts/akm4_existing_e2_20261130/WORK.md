@@ -39,3 +39,6 @@ Six pinned full mixed arms with AS6GiB and 300s per command; no unsupported tele
 
 ## C5: implementation
 Actual expected_max behavioral RED then GREEN; two focused native tests pass including actual original Valley ground and seat allocation. Ground source law key and normalized positive pushforward; original fixed passive boarding/actual egress observer, disjoint original/added allocation and full source ledger; existing K07 weighted road and causal Control retained. Release E2 build exit0.
+
+## C6: dispatch
+Native alias akm4-e2, controller tests and release build passed, historical scheduler unchanged, Python dispatch unmodified. No new research nodes.
