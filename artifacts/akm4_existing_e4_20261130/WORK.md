@@ -22,3 +22,6 @@ Original registered Valley manifest, exact E3 1k bypass day0, 1200 person legs, 
 
 ## R10: implementation handoff
 Reuse existing E3 day0 context/owner metrics, add explicit indexed K07 routed entry point retaining old K08 API/output, existing causal Information and Routing in native Rust research binary. C1 fixed parent replay, C2-4 data/math/resource contracts, C5 focused red/green and implementation, C6 native alias, C7 six actual runs, C8 independent raw event audit, C9 regression, C10 disposition in same ten-node universe. No new DAG.
+
+## C1: actual baseline
+Backup E3 native executable replays the 1k bypass-present fixed-feedback-off three-day arm byte identically. Protected and context pins verified. Exact day0 is E4 context. No new plan.
