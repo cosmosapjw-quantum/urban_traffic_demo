@@ -20,6 +20,10 @@ const PINS: &[(&str, &str)] = &[
         "562bfb93fd4e2900b7825c9ae808ddb768ac72630c754b3792b614d3ce60d32d",
     ),
 ];
+const FIRST: &str = "docs/akm4/PLAN.json";
+const SECOND: &str = "docs/akm4/cycles/02/PLAN.json";
+const PARENT_SHA: &str = "dd54f77eedca94bacaaa49ec2e50d38d36c64ff2856f8a86b788c14273ae6811";
+const PARENT_HEAD: &str = "bcb59a6d87ca5975b079fdda4789e2b948d88122";
 fn stage_id(i: usize) -> String {
     if i < 10 {
         format!("R{}", i + 1)
@@ -32,8 +36,18 @@ fn validate(p: &Value, root: &Path) -> Result<usize> {
         p["plan_id"] == "METROFLOW-AKM4" && p["version"] == "4.0.0",
         "AKM4 identity",
     )?;
+    let second = p["cycle_id"] == "02";
+    require(second || p.get("cycle_id").is_none(), "unknown cycle")?;
+    if second {
+        require(
+            p["parent_cycle_head"] == PARENT_HEAD
+                && p["parent_plan_sha256"] == PARENT_SHA
+                && file_sha(&root.join(FIRST))? == PARENT_SHA,
+            "immutable parent cycle",
+        )?;
+    }
     require(
-        p["current_scheduler"] == "docs/akm4/PLAN.json"
+        p["current_scheduler"] == (if second { SECOND } else { FIRST })
             && p["current_scientific_authority"] == "docs/akm4/RESEARCH_SSOT_KO.md"
             && p["release_authority"] == "docs/v1/PLAN.json",
         "authority",
@@ -101,7 +115,14 @@ fn validate(p: &Value, root: &Path) -> Result<usize> {
                             && Path::new(path)
                                 .components()
                                 .all(|x| matches!(x, Component::Normal(_)))
-                            && root.join(path).is_file(),
+                            && root.join(path).is_file()
+                            && (!second
+                                || path
+                                    == format!(
+                                        "docs/akm4/cycles/02/stages/{}{:02}.md",
+                                        if i < 10 { "R" } else { "C" },
+                                        if i < 10 { i + 1 } else { i - 9 }
+                                    )),
                         "evidence missing/unsafe",
                     )?;
                 }
@@ -131,15 +152,33 @@ fn validate(p: &Value, root: &Path) -> Result<usize> {
     )?;
     Ok(n)
 }
-pub fn command(root: &Path, action: &str) -> Result<Value> {
-    let p = read_json(&root.join("docs/akm4/PLAN.json"))?;
+fn command_at(root: &Path, action: &str, path: &str) -> Result<Value> {
+    let p = read_json(&root.join(path))?;
+    require(
+        (path == SECOND && p["cycle_id"] == "02") || (path == FIRST && p.get("cycle_id").is_none()),
+        "cycle path mismatch",
+    )?;
     let n = validate(&p, root)?;
     match action {
         "validate" | "next" => Ok(
-            json!({"plan_id":"METROFLOW-AKM4","version":"4.0.0","status":"LEDGER_VALIDATED_ONLY","scoped_completed":n,"total":20,"ready":p["ready"],"release_accepted":false,"automatic_start":false}),
+            json!({"plan_id":"METROFLOW-AKM4","version":"4.0.0","cycle_id":if path==SECOND {"02"} else {"01"},"status":"LEDGER_VALIDATED_ONLY","scoped_completed":n,"total":20,"ready":p["ready"],"release_accepted":false,"automatic_start":false}),
         ),
         "render" => Ok(p),
         _ => Err("expected validate|next|render".into()),
+    }
+}
+
+pub fn command_first(root: &Path, action: &str) -> Result<Value> {
+    command_at(root, action, FIRST)
+}
+pub fn command(root: &Path, action: &str) -> Result<Value> {
+    let marker = root.join("docs/akm4/ACTIVE_CYCLE");
+    if marker.try_exists().map_err(|e| e.to_string())? {
+        let id = std::fs::read_to_string(marker).map_err(|e| e.to_string())?;
+        require(id == "02\n", "invalid explicit active cycle")?;
+        command_at(root, action, SECOND)
+    } else {
+        command_first(root, action)
     }
 }
 
@@ -167,6 +206,21 @@ mod tests {
         assert!(validate(&bad, &root).is_err());
         let mut bad = p.clone();
         bad["stages"][10]["depends_on"] = json!([]);
+        assert!(validate(&bad, &root).is_err());
+    }
+    #[test]
+    fn cycle02_cannot_reuse_old_stage_or_unpin_parent() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let p = read_json(&root.join(SECOND)).unwrap();
+        assert!(validate(&p, &root).is_ok());
+        let mut bad = p.clone();
+        bad["parent_plan_sha256"] = json!("bad");
+        assert!(validate(&bad, &root).is_err());
+        let mut bad = p.clone();
+        bad["stages"][0]["evidence_refs"] = json!(["docs/akm4/stages/R01.md"]);
+        assert!(validate(&bad, &root).is_err());
+        let mut bad = p;
+        bad["current_scheduler"] = json!(FIRST);
         assert!(validate(&bad, &root).is_err());
     }
 }

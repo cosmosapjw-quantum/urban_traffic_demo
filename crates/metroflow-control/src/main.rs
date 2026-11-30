@@ -66,6 +66,7 @@ const BACKENDS: &[(&str, &str)] = &[
     ("k14", "metroflow-akm3-k14"),
     ("k15", "metroflow-akm3-k15"),
     ("akm4-corridor", "metroflow-akm4-corridor"),
+    ("akm4-junction", "metroflow-akm4-junction"),
     ("two-speed", "metroflow-two-speed"),
     ("active-meso", "metroflow-two-speed"),
 ];
@@ -136,7 +137,7 @@ fn root_arg(a: &[String]) -> Result<PathBuf> {
 }
 fn list(dir: &Path) -> Value {
     json!({"schema":"metroflow_native_capabilities_v1","control_language":"Rust","python_runtime_dependency":"none",
-        "plan_authority":if Path::new("docs/akm4/PLAN.json").is_file() {"docs/akm4/PLAN.json"} else {"docs/akm3/PLAN.json"},"release_authority":"docs/v1/PLAN.json","default_manifest_engine":"exact",
+        "plan_authority":if Path::new("docs/akm4/ACTIVE_CYCLE").exists() {"docs/akm4/cycles/02/PLAN.json"} else if Path::new("docs/akm4/PLAN.json").is_file() {"docs/akm4/PLAN.json"} else {"docs/akm3/PLAN.json"},"release_authority":"docs/v1/PLAN.json","default_manifest_engine":"exact",
         "akm3_integrated_city_solver":"NOT_IMPLEMENTED","original_v03":"BLOCKED_UNCHANGED","frontend":"optional Python display only",
         "backends":BACKENDS.iter().map(|(k,v)|json!({"alias":k,"binary":v,"present":dir.join(v).is_file()})).collect::<Vec<_>>()})
 }
@@ -231,16 +232,21 @@ fn run() -> Result<u8> {
     }
     match a.first().map(String::as_str) {
         None | Some("help" | "--help" | "-h") => {
-            println!("metroflow [--bin-dir DIR] capabilities\nmetroflow plan validate|next|render [--root REPO]\nmetroflow native list|ALIAS [ARGS...]\nmetroflow run --manifest FILE --until SECONDS --checkpoint FILE --out FILE [--threads N --engine exact|akm|hybrid|interface|pilot|cohort]\nmetroflow inventory [--root REPO]\nmetroflow compare-v1-report DIRECTORY");
+            println!("metroflow [--bin-dir DIR] capabilities\nmetroflow plan validate|next|render [--root REPO]\nmetroflow plan-akm4-first|plan-akm3 validate|next|render [--root REPO]\nmetroflow native list|ALIAS [ARGS...]\nmetroflow run --manifest FILE --until SECONDS --checkpoint FILE --out FILE [--threads N --engine exact|akm|hybrid|interface|pilot|cohort]\nmetroflow inventory [--root REPO]\nmetroflow compare-v1-report DIRECTORY");
             Ok(0)
         }
         Some("capabilities") if a.len() == 1 => {
             print(&list(&dir))?;
             Ok(0)
         }
-        Some("plan" | "plan-akm3") if a.len() >= 2 => {
+        Some("plan" | "plan-akm3" | "plan-akm4-first") if a.len() >= 2 => {
             let root = root_arg(&a[2..])?;
-            let r = if a[0] == "plan" && root.join("docs/akm4/PLAN.json").is_file() {
+            let r = if a[0] == "plan-akm4-first" {
+                plan4::command_first(&root, &a[1])?
+            } else if a[0] == "plan"
+                && (root.join("docs/akm4/PLAN.json").is_file()
+                    || root.join("docs/akm4/ACTIVE_CYCLE").exists())
+            {
                 plan4::command(&root, &a[1])?
             } else {
                 plan::command(&root, &a[1])?

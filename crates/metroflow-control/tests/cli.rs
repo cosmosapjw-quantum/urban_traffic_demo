@@ -119,3 +119,20 @@ fn akm4_active_ledger_is_scoped_and_not_release() {
     assert_eq!(x["release_accepted"], false);
     assert_eq!(x["automatic_start"], false);
 }
+
+#[test]
+fn akm4_cycle02_active_and_parent_readable() {
+    let root = root();
+    let s = root.to_str().unwrap();
+    let a = cli(&["plan", "validate", "--root", s]);
+    assert!(a.status.success());
+    let x: serde_json::Value = serde_json::from_slice(&a.stdout).unwrap();
+    assert_eq!(x["cycle_id"], "02");
+    assert_eq!(x["release_accepted"], false);
+    let a = cli(&["plan-akm4-first", "validate", "--root", s]);
+    assert!(a.status.success());
+    let x: serde_json::Value = serde_json::from_slice(&a.stdout).unwrap();
+    assert_eq!(x["cycle_id"], "01");
+    assert_eq!(x["scoped_completed"], 20);
+    assert_eq!(x["ready"], serde_json::json!([]));
+}

@@ -1,0 +1,13 @@
+{
+  "automatic_start": false,
+  "cycle_id": "02",
+  "plan_id": "METROFLOW-AKM4",
+  "ready": [
+    "C6"
+  ],
+  "release_accepted": false,
+  "scoped_completed": 15,
+  "status": "LEDGER_VALIDATED_ONLY",
+  "total": 20,
+  "version": "4.0.0"
+}
