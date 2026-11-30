@@ -12,3 +12,6 @@ Cycle 03 closed at 1848cafc7a3f44439e74d70bfd55145ec4c11bc1. Previous ledgers re
 
 ## Explicit continuation (cycle 05, 2026-11-30)
 Cycle 04 closed at e09c2ad3c6230ae54a1728fff237d9b3be10e442. Earlier ledgers remain immutable. User explicitly authorizes R1–R10 then C1–C10. ACTIVE_CYCLE=05 selects docs/akm4/cycles/05/PLAN.json (native selector at C6). One new portable service rule, window-aligned paired direct bus, against the same direct fixed-time ablation on all three registered original sources, existing K04/K07 law; no general transit optimization or kinetic credit. P switching lemma and X prior frontier consumer evidence scoped separately. No automatic restart or production promotion.
+
+## Explicit continuation (cycle 06, 2026-11-30)
+Cycle05 closed at 005f162f0dee81de7f10b74212b56d5234e1fcf9; prior ledgers immutable. User authorizes R1–R10 then C1–C10. ACTIVE_CYCLE=06 selects docs/akm4/cycles/06/PLAN.json (reader updated at C6). One new portable shared-stop service candidate against frozen cycle05 direct reference; same source and <=24 added seat-runs, <=12 added vehicles. Actual three bus-only sources and bounded matched Valley original car/freight background attempt. P/X unchanged obligations. No promotion or auto restart.
