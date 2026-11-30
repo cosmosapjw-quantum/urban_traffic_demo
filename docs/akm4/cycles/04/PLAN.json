@@ -18,7 +18,7 @@
   "release_accepted": false,
   "planned_first_stage": "R1",
   "ready": [
-    "R8"
+    "R9"
   ],
   "objective": "Restore the original coupled city–traffic–accessibility–lagged development–future demand purpose, connect the continuous kinetic foundation, resolve bounded mode/service support and original representation blockers.",
   "architecture": {
@@ -45,15 +45,16 @@
         "T4",
         "T5"
       ],
-      "status": "PLANNED",
-      "candidate_selected": null,
+      "status": "REFERENCE_ONLY",
+      "candidate_selected": false,
       "selected_model_id": null,
       "remaining_obligations": [
         "actual velocity and gap/order renewal",
         "downstream-driven readiness",
         "physical vs numerical boundaries",
         "same-generator passage",
-        "coupled finite-horizon error"
+        "coupled finite-horizon error",
+        "cycle04 exact free branch block, interacting closure remains unresolved"
       ],
       "implementation_prerequisites": [
         "R10",
@@ -82,7 +83,8 @@
         "bus/freight actual carrier and return",
         "finite-information route with path overlap",
         "lagged access and future traffic",
-        "routed-policy checkpoint"
+        "routed-policy checkpoint",
+        "cycle04 original-source cause partition, no new support rule"
       ],
       "implementation_prerequisites": [
         "R10",
@@ -110,7 +112,8 @@
         "actual exact structural row reduction",
         "IEEE/order/owner semantics in consumers",
         "existing-cap frontier and sustained active window",
-        "original release campaign if eligible"
+        "original release campaign if eligible",
+        "cycle04 actual consumer arithmetic obstruction, no frontier repair"
       ],
       "implementation_prerequisites": [
         "R10",
@@ -358,10 +361,12 @@
       "depends_on": [
         "R7"
       ],
-      "status": "PLANNED",
-      "execution": "NOT_RUN",
+      "status": "VERIFIED_SCOPED",
+      "execution": "COMPLETED_SCOPED",
       "deliverable": "채택 law identity와 exact/approximate 판정",
-      "evidence_refs": []
+      "evidence_refs": [
+        "docs/akm4/cycles/04/stages/R08.md"
+      ]
     },
     {
       "id": "R9",
