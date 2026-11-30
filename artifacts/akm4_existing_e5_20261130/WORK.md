@@ -22,3 +22,6 @@ Pinned Valley source, E3 b1/g1, 1k/10k/30k/100k, actual three days each, dt=1/8s
 
 ## R10: implementation handoff
 Keep existing coupled_day runner and physical receipt, share measured inner function (no profiling JSON changes to old E3). Add E5 command selecting full/jump and allowed N, grouped phase metrics, raw per-day source input/physical manifest bindings and independent audit. C1 replay, C2/C3/C4 binding/contract, C5 actual RED/GREEN and native build, C6 native dispatch, C7 frozen scale runs, C8 independent source/cost/cut/semantic audit, C9 fresh regression, C10 disposition and backup. No node proliferation.
+
+## C1: baseline
+Actual backed E3 1k/100k b1g1 and E4 wide run byte-identical to prior archived data. All fixed plan and context hashes pass.
