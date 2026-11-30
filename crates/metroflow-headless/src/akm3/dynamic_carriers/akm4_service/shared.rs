@@ -526,7 +526,11 @@ fn mixed_base_case(root: &Path, case: &str) -> Result<(Input, original_preflight
     let k06 = super::raw(&root.join("artifacts/akm3_k06_timetable_20261129/C07_matrix.json"))?;
     let k10 =
         super::raw(&root.join("artifacts/akm3_k10_matched_economy_20261129/C10_DISPOSITION.json"))?;
-    let p = if case == CASES[0] { original_preflight::build(&raw, &k06, &k10, STEP)? } else { original_preflight::build_heldout(&raw, &k06, &k10, STEP)? };
+    let p = if case == CASES[0] {
+        original_preflight::build(&raw, &k06, &k10, STEP)?
+    } else {
+        original_preflight::build_heldout(&raw, &k06, &k10, STEP)?
+    };
     let mut x = p.road;
     let keep: Vec<_> = x
         .trips
@@ -584,7 +588,11 @@ fn mixed_base_case(root: &Path, case: &str) -> Result<(Input, original_preflight
         c.run = rm[c.run];
         need(c.run != usize::MAX, "lost freight run")?;
     }
-    x.name = if case==CASES[0] {"akm4-cycle06-valley-common-background".into()} else {format!("akm4-cycle07-{case}-common-background")};
+    x.name = if case == CASES[0] {
+        "akm4-cycle06-valley-common-background".into()
+    } else {
+        format!("akm4-cycle07-{case}-common-background")
+    };
     x.original_registry_sha256 = None;
     x.original_bus_unassessed_trip_q = p.census.source_bus_q;
     x.check()?;

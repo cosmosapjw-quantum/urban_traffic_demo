@@ -1,0 +1,4 @@
+valley_weekday_s7 stress=false selected q 2430295080000
+river_weekday_s17 stress=false selected q 1025167380000
+coastal_weekend_s41 stress=false selected q 686519350000
+coastal_weekend_s41 stress=true selected q 686519350000

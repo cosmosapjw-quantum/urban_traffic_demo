@@ -609,7 +609,9 @@ impl State {
         }
         let v = self.vehicles[trip.vehicle];
         if v.at != Some(trip.from) || v.active.is_some() || v.ready > t {
-            if controlled { return Err("controlled dispatch vehicle not ready".into()); }
+            if controlled {
+                return Err("controlled dispatch vehicle not ready".into());
+            }
             self.runs[r].status = RunStatus::Cancelled;
             self.event(t, Kind::Cancelled, r, None);
             return Ok(());
@@ -909,7 +911,8 @@ impl State {
         self.validate_calendar(input, identity, input.trips.len())
     }
     fn validate_calendar(&self, input: &Input, identity: &str, fixed_prefix: usize) -> Result<()> {
-        if fixed_prefix > input.trips.len() || self.input_sha != identity
+        if fixed_prefix > input.trips.len()
+            || self.input_sha != identity
             || self.tick > input.horizon
             || self.tick % input.step != 0
             || self.ds.len() != input.edges.len()
@@ -922,7 +925,12 @@ impl State {
         {
             return Err("state identity/shape/clock".into());
         }
-        if self.cursor != input.trips[..fixed_prefix].iter().filter(|r| r.depart < self.tick).count() {
+        if self.cursor
+            != input.trips[..fixed_prefix]
+                .iter()
+                .filter(|r| r.depart < self.tick)
+                .count()
+        {
             return Err("checkpoint departure cursor".into());
         }
         let mut intervals = vec![Vec::<(usize, usize, u64, u64)>::new(); self.runs.len()];
@@ -994,7 +1002,11 @@ impl State {
                 return Err("delivered rank".into());
             }
             let controlled = i >= fixed_prefix;
-            let fired = if controlled { r.actual_depart.is_some() } else { p.depart < self.tick };
+            let fired = if controlled {
+                r.actual_depart.is_some()
+            } else {
+                p.depart < self.tick
+            };
             if controlled && matches!(r.status, RunStatus::Disabled | RunStatus::Cancelled) {
                 return Err("invalid controlled run status".into());
             }
@@ -1003,7 +1015,14 @@ impl State {
             }
             match r.status {
                 RunStatus::Active | RunStatus::Done => {
-                    if !p.enabled || if controlled { !r.actual_depart.is_some_and(|t| t < self.tick && t % input.step == 0) } else { r.actual_depart != Some(p.depart) } {
+                    if !p.enabled
+                        || if controlled {
+                            !r.actual_depart
+                                .is_some_and(|t| t < self.tick && t % input.step == 0)
+                        } else {
+                            r.actual_depart != Some(p.depart)
+                        }
+                    {
                         return Err("run dispatch identity".into());
                     }
                     intervals[i].sort_unstable_by_key(|&(pos, ordinal, _, _)| {
