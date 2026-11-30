@@ -25,3 +25,6 @@ Keep existing coupled_day runner and physical receipt, share measured inner func
 
 ## C1: baseline
 Actual backed E3 1k/100k b1g1 and E4 wide run byte-identical to prior archived data. All fixed plan and context hashes pass.
+
+## C2: shared state adapter
+Keep common E3 day_input/owner_rows/metrics/activate and K07 step. Extend only allowed N, profile variant and measured execution path. Preserve E3 old schema/output, bypass, schedules, cutoff and physical identity. Full mode same manifest index/fused old budgets; disables only exact idle jump. Separate deterministic raw epoch/audit from timings. No dynamic route search.
