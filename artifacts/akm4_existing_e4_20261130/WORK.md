@@ -31,3 +31,6 @@ Expose immutable E3 day0 Plan and existing owner-row/metric helper. Existing K07
 
 ## C3: numerical and semantic contract
 Observe completed car tail passages only, deterministic minimum-run same edge/stamp representative, retain all actual passages for audit. At each whole cross-side car boundary call actual Information.advance/observe then Routing.decide; exactly two alternatives, shared last edge. Canonical bypass probability and fixed run quantile, beta0 ablation. Track whole/partial/duplicate consideration counts, source-normalized owner clocks and realized events; future incident perturbation independent of report graph identity. No partial reroute.
+
+## C4: execution
+C5 tests then implementation, C6 native alias, C7 six fixed arms under resource caps, C8 independent exact receipt reconstruction, C9 regressions including E3 bytes and prior K08 route tests, C10 update existing E4 only. No active policy checkpoint or production claim. Original V03 untouched.
