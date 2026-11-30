@@ -25,3 +25,6 @@ C1 baseline replay and runtime inventory; C2 typed/stack interface, C3 numerical
 
 ## C1: actual baseline replay
 Fresh backed E1 full matrix and historical E7 Python independent full audit both byte-identical to frozen receipts; exact times/RSS logged, source/plan pins pass. Current Python package frontend-only; preserved historical oracle. No code mutation in C1.
+
+## C2: native interfaces
+Existing E1 matrix keeps old receipt; explicit scalar/parallel selection for parity. E7 existing backend audit command ROOT THREADS, typed independent receipt parser and pure Rust gzip reader, no simulator import in auditor. Native controller and Python forwarding unchanged. Archive/source paths exact registered names.
