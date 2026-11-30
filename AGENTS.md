@@ -1,4 +1,7 @@
 # MetroFlow 실행 지침
+## AKM4 execution authority (2026-11-30 user activation)
+- docs/akm4/RESEARCH_SSOT_KO.md and docs/akm4/PLAN.json govern this research branch. AKM3 remains historical. No original acceptance or release promotion. Rust-only scientific runtime and Python frontend-only boundary remain binding.
+
 
 ## Post-AKM3 engineering authority (2026-11-30)
 - AKM3 K15 closed: no READY node; do not start a new epoch. User requires Rust-only production physics, scheduling, preparation and measurement. Python installed package is frontend/serialization/launch only. Root and frontend wheel exclude historical src/metroflow physics.
