@@ -1,0 +1,21 @@
+   c2185:	c4 c1 6d fb 59 f0    	vpsubq -0x10(%r9),%ymm2,%ymm3
+   c2195:	c5 dd fb d2          	vpsubq %ymm2,%ymm4,%ymm2
+   c2199:	c4 e2 65 37 e1       	vpcmpgtq %ymm1,%ymm3,%ymm4
+   c21a2:	c4 e2 6d 37 e0       	vpcmpgtq %ymm0,%ymm2,%ymm4
+   d6e26:	c5 fd d7 c1          	vpmovmskb %ymm1,%eax
+   d6e3c:	c5 f9 d7 c1          	vpmovmskb %xmm1,%eax
+   d6eb0:	c5 fd d7 c5          	vpmovmskb %ymm5,%eax
+   d6eee:	c5 fd d7 d1          	vpmovmskb %ymm1,%edx
+   d6f1e:	c5 f9 d7 c9          	vpmovmskb %xmm1,%ecx
+   d6f44:	c5 fd d7 c8          	vpmovmskb %ymm0,%ecx
+   d6f4a:	c5 fd d7 c4          	vpmovmskb %ymm4,%eax
+   d6f71:	c5 f9 d7 c8          	vpmovmskb %xmm0,%ecx
+   d6f9f:	c5 fd d7 c3          	vpmovmskb %ymm3,%eax
+   d6fbe:	c5 fd d7 c2          	vpmovmskb %ymm2,%eax
+   d6fdd:	c5 fd d7 c1          	vpmovmskb %ymm1,%eax
+   d7529:	c5 fd d7 f4          	vpmovmskb %ymm4,%esi
+   d752d:	c5 7d d7 cd          	vpmovmskb %ymm5,%r9d
+   d7536:	c5 7d d7 d4          	vpmovmskb %ymm4,%r10d
+   d754f:	c5 fd d7 f4          	vpmovmskb %ymm4,%esi
+   d75b4:	c5 fd d7 f1          	vpmovmskb %ymm1,%esi
+   d7794:	c5 f9 d7 f1          	vpmovmskb %xmm1,%esi
