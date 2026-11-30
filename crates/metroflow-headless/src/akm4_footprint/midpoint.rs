@@ -2,6 +2,8 @@
 use super::*;
 mod conditional;
 mod conditional_kernel;
+mod strict;
+mod strict_kernel;
 use rayon::prelude::*;
 const MICRO: u64 = 1 << 24;
 const ID1: &str = "akm4-footprint-midpoint-event-v0";
@@ -931,6 +933,8 @@ fn bench1() -> Res<Value> {
 }
 pub fn command(a: &[String]) -> Res<Value> {
     match a {
+        [m,t] if m == "strict-matrix" => strict::matrix(t.parse().map_err(|_| "threads")?),
+        [m] if m == "strict-analytic" => strict::analytic(),
         [m,t] if m == "conditional-matrix" => conditional::matrix(t.parse().map_err(|_| "threads")?),
         [m] if m == "conditional-k03-exact" => conditional::k03_exact(),
         [m] if m == "matrix" => matrix1(1,true),
@@ -945,7 +949,7 @@ pub fn command(a: &[String]) -> Res<Value> {
             parse_den(d)?,
             true,
         )?),
-        _ => Err("usage matrix | matrix-scalar | matrix-parallel THREADS | capabilities | bench | analytic | run CASE grid|event|rk4 DEN".into()),
+        _ => Err("usage strict-matrix THREADS | strict-analytic | conditional-matrix THREADS | conditional-k03-exact | matrix | matrix-scalar | matrix-parallel THREADS | capabilities | bench | analytic | run CASE grid|event|rk4 DEN".into()),
     }
 }
 #[cfg(test)]

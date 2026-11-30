@@ -10,7 +10,16 @@ fn main() -> Result<(), String> {
                 serde_json::from_reader(std::io::BufReader::new(f)).map_err(|e| e.to_string())?;
             k04::summary(&m)?
         }
-        _ => return Err("usage: metroflow-akm3-k04 matrix|summary RAW|bench".into()),
+        [x, workers, mode] if x == "audit" => {
+            let workers = workers.parse::<usize>().map_err(|e| e.to_string())?;
+            metroflow_headless::k04_audit::audit(workers, mode)?
+        }
+        _ => {
+            return Err(
+                "usage: metroflow-akm3-k04 matrix|summary RAW|bench|audit THREADS scalar|auto"
+                    .into(),
+            )
+        }
     };
     println!("{}", serde_json::to_string(&r).map_err(|e| e.to_string())?);
     Ok(())

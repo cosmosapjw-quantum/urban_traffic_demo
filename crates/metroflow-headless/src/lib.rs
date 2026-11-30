@@ -33,3 +33,5 @@ pub mod akm4_adaptive_split;
 pub mod e7_audit;
 
 pub mod e6_audit;
+
+pub mod k04_audit;

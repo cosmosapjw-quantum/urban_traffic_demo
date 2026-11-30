@@ -1,0 +1,24 @@
+
+running 2 tests
+old midpoint speed at h=2,v=0,eta=1: 0.00000000000000000e0
+
+thread 'red_old_plateau_must_move_at_positive_gap' (1966476) panicked at artifacts/akm4_e1_strict_response_20261201/C05_KERNEL_RED.txt:11:5:
+positive-gap stopped vehicle must advance
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test red_old_plateau_must_move_at_positive_gap ... FAILEDnear-stop old=0.00000000000000000e0, exact=2.16262975778546719e-4
+
+thread 'red_old_near_stop_must_equal_original_midpoint' (1966475) panicked at artifacts/akm4_e1_strict_response_20261201/C05_KERNEL_RED.txt:21:5:
+exact first-bin response must recover the original midpoint
+
+test red_old_near_stop_must_equal_original_midpoint ... FAILED
+
+failures:
+
+failures:
+    red_old_near_stop_must_equal_original_midpoint
+    red_old_plateau_must_move_at_positive_gap
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+behavioral_test_exit=101

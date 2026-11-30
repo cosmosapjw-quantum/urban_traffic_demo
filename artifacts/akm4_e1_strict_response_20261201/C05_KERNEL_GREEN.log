@@ -1,0 +1,22 @@
+rustc 1.99.0 (b940084d7 2026-09-28)
+
+running 8 tests
+test tests::first_bin_identity_and_triangular_values ... ok
+
+thread 'tests::unregistered_saturation_grid_is_rejected' (1985108) panicked at crates/metroflow-headless/src/akm4_footprint/midpoint/strict_kernel.rs:56:5:
+strict response requires a registered aligned finite grid
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test tests::unregistered_saturation_grid_is_rejected - should panic ... ok
+terminal smooth dt convergence errors: [1.4924753804284544e-6, 3.7275399040331836e-7, 9.316573900569093e-8]
+test tests::exact_terminal_midpoint_sequence_and_second_order ... ok
+test tests::exact_near_stop_zero_width_and_saturation ... ok
+test tests::old_plateau_witness_now_advances ... ok
+test tests::fixed_map_duration_trials_are_monotone ... ok
+independent roots=40800; max_root=8.88178419700125232e-16; max_residual=6.52256066671948870e-16
+test tests::affine_roots_residual_speed_and_cone ... ok
+test tests::every_affine_knot_and_acceleration_cap_tie ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+focused_test_exit=0

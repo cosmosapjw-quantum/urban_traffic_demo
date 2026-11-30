@@ -1,0 +1,2 @@
+usage matrix | matrix-scalar | matrix-parallel THREADS | capabilities | bench | analytic | run CASE grid|event|rk4 DEN
+exit=2; expected feature absence, not mathematical failure
