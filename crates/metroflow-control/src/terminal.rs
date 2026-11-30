@@ -129,3 +129,207 @@ mod tests {
         assert!(unique_days(&[a, b]).is_err());
     }
 }
+
+use serde_json::{json, Value};
+use std::{
+    collections::BTreeMap,
+    fs,
+    path::{Component, Path, PathBuf},
+};
+const DIR: &str = "artifacts/akm3_k15_terminal_synthesis_20261130";
+const LOCK_SHA: &str = "a75614bf459634515da5a619965a04f9f291410bf55bd909e465406b809b372e";
+const PARENT: &str = "c1ad60e01d11d1be1cbeb67243b14ad687e7433e";
+const INV_SHA: &str = "92b8bbe24557bfe7754eff7bbd7c36875772a03663bb6f92696cddbca1e27c30";
+#[derive(Clone, Debug, Deserialize, Serialize)]
+pub struct Pin {
+    path: String,
+    sha256: String,
+    bytes: u64,
+    origin: String,
+}
+#[derive(Clone, Debug, Deserialize, Serialize)]
+pub struct NodePin {
+    id: String,
+    status: String,
+    attempts: u64,
+    path: String,
+    sha256: String,
+}
+#[derive(Clone, Debug, Deserialize)]
+struct Lock {
+    schema: String,
+    parent_commit: String,
+    nodes: Vec<NodePin>,
+    files: Vec<Pin>,
+}
+fn error(e: impl std::fmt::Display) -> String {
+    e.to_string()
+}
+fn valid_sha(s: &str) -> bool {
+    s.len() == 64
+        && s.bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+}
+fn bound_path(root: &Path, p: &str) -> Result<PathBuf> {
+    let q = Path::new(p);
+    require(
+        !p.is_empty() && q.components().all(|c| matches!(c, Component::Normal(_))),
+        "unsafe evidence relative path",
+    )?;
+    let q = root.join(q);
+    let resolved = q.canonicalize().map_err(error)?;
+    require(
+        resolved.starts_with(root) && q == resolved && resolved.is_file(),
+        "evidence must be a regular path within root",
+    )?;
+    Ok(resolved)
+}
+fn pin_bytes(root: &Path, p: &Pin, memory: bool) -> Result<()> {
+    let q = bound_path(root, &p.path)?;
+    require(
+        valid_sha(&p.sha256) && fs::metadata(&q).map_err(error)?.len() == p.bytes,
+        "evidence byte length or digest format",
+    )?;
+    let h = if memory {
+        crate::sha(&fs::read(&q).map_err(error)?)
+    } else {
+        crate::file_sha(&q)?
+    };
+    require(h == p.sha256, &format!("evidence SHA mismatch: {}", p.path))
+}
+fn read_exact_json(root: &Path, p: &str, h: &str) -> Result<Value> {
+    let q = bound_path(root, p)?;
+    require(
+        fs::metadata(&q).map_err(error)?.len() <= 32 * 1024 * 1024,
+        "JSON read cap",
+    )?;
+    let b = fs::read(q).map_err(error)?;
+    require(crate::sha(&b) == h, &format!("JSON SHA mismatch: {p}"))?;
+    serde_json::from_slice(&b).map_err(error)
+}
+struct Evidence {
+    root: PathBuf,
+    lock: Lock,
+    index: BTreeMap<String, Pin>,
+    receipts: Vec<Value>,
+    bytes: u64,
+}
+impl Evidence {
+    fn read(&self, p: &str) -> Result<Value> {
+        let pin = self
+            .index
+            .get(p)
+            .ok_or_else(|| format!("unregistered evidence: {p}"))?;
+        read_exact_json(&self.root, p, &pin.sha256)
+    }
+}
+fn load_evidence(root: &Path, memory: bool) -> Result<Evidence> {
+    let root = root.canonicalize().map_err(error)?;
+    let v = read_exact_json(&root, &format!("{DIR}/R01_LOCK.json"), LOCK_SHA)?;
+    let lock: Lock = serde_json::from_value(v).map_err(error)?;
+    require(
+        lock.schema == "metroflow_akm3_k15_lock_v1"
+            && lock.parent_commit == PARENT
+            && lock.nodes.len() == 15
+            && lock.files.len() == 417,
+        "terminal lock identity",
+    )?;
+    let mut index = BTreeMap::new();
+    let mut bytes = 0u64;
+    for p in &lock.files {
+        require(
+            index.insert(p.path.clone(), p.clone()).is_none(),
+            "duplicate evidence pin",
+        )?;
+        bytes = add(bytes, p.bytes)?;
+        pin_bytes(&root, p, memory)?;
+    }
+    require(bytes == 662968728, "registered evidence byte census")?;
+    let mut e = Evidence {
+        root,
+        lock,
+        index,
+        receipts: Vec::new(),
+        bytes,
+    };
+    let parent = e.read(&format!("{DIR}/R01_parent_plan.json"))?;
+    let current = crate::read_json(&e.root.join("docs/akm3/PLAN.json"))?;
+    let mut normalized = current.clone();
+    normalized["nodes"][15] = parent["nodes"][15].clone();
+    require(normalized == parent, "protected predecessor plan differs")?;
+    let p = crate::plan::load(&e.root)?;
+    let v = crate::plan::validate(&p, &e.root)?;
+    require(
+        v["release_accepted"] == false
+            && v["automatic_restart"] == false
+            && (p.nodes[15].status == "PLANNED" || p.nodes[15].status == "VERIFIED_SCOPED"),
+        "K15 plan scope",
+    )?;
+    let mut rows = Vec::new();
+    for (i, n) in e.lock.nodes.iter().enumerate() {
+        require(
+            n.id == format!("K{i:02}")
+                && n.status
+                    == if i == 14 {
+                        "BLOCKED_TERMINAL"
+                    } else {
+                        "VERIFIED_SCOPED"
+                    },
+            "predecessor status",
+        )?;
+        require(
+            n.attempts == 1
+                && p.nodes[i].attempts_used == 1
+                && p.nodes[i].status == n.status
+                && p.nodes[i].evidence.as_deref() == Some(n.path.as_str()),
+            "predecessor plan evidence",
+        )?;
+        require(
+            e.index.get(&n.path).is_some_and(|x| x.sha256 == n.sha256),
+            "predecessor receipt pin",
+        )?;
+        let r = e.read(&n.path)?;
+        require(
+            r["status"] == n.status
+                && r["release_accepted"] == false
+                && r["original_v03"] == "BLOCKED_UNCHANGED",
+            "predecessor receipt scope",
+        )?;
+        rows.push(r);
+    }
+    e.receipts = rows;
+    Ok(e)
+}
+/// The independent benchmark compares two representations of the same verified byte set.
+pub fn verify(root: &Path, memory: bool) -> Result<Value> {
+    let e = load_evidence(root, memory)?;
+    Ok(
+        json!({"schema":"metroflow_akm3_k15_evidence_verify_v1","status":"VERIFIED_PINNED_EVIDENCE","lock_sha256":LOCK_SHA,"predecessors":e.lock.nodes,"files":e.index.len(),"bytes":e.bytes,"release_accepted":false,"original_v03":"BLOCKED_UNCHANGED"}),
+    )
+}
+#[cfg(test)]
+mod pin_tests {
+    use super::*;
+    #[test]
+    fn rejects_wrong_bytes_and_parent_traversal() {
+        let dir =
+            std::env::temp_dir().join(format!("metroflow-k15-pin-test-{}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        let dir = dir.canonicalize().unwrap();
+        fs::write(dir.join("test"), b"hello").unwrap();
+        let mut pin = Pin {
+            path: "test".into(),
+            sha256: crate::sha(b"hello"),
+            bytes: 5,
+            origin: "fixture".into(),
+        };
+        assert!(pin_bytes(&dir, &pin, false).is_ok());
+        assert!(pin_bytes(&dir, &pin, true).is_ok());
+        fs::write(dir.join("test"), b"world").unwrap();
+        assert!(pin_bytes(&dir, &pin, false).is_err());
+        pin.path = "../test".into();
+        assert!(pin_bytes(&dir, &pin, false).is_err());
+        fs::remove_file(dir.join("test")).unwrap();
+        fs::remove_dir(dir).unwrap();
+    }
+}
