@@ -1812,6 +1812,57 @@ impl RoadState {
             "key_fields":["tag","offset","a_bits","b_bits"],"full_row_fields":["key","mass_bits","birth_bits"],
             "scratch_peak_key_capacity":keys.capacity(),"consumer_equivalent_reduction_proved":false}))
     }
+    /// Adjacent packet equality is representation evidence only, not row removal.
+    #[cfg(feature="native-cli")]
+    fn akm4_adjacent_key_census(&self) -> serde_json::Value {
+        let mut pairs=0u64;
+        let mut route_equal_pairs=0u64;
+        let mut route_equal_rows=0u64;
+        let mut exact_equal_pairs=0u64;
+        let mut exact_equal_rows=0u64;
+        let mut full_equal_pairs=0u64;
+        let mut full_equal_same_target_pairs=0u64;
+        let mut route_prefix_rows=0u64;
+        let mut exact_prefix_rows=0u64;
+        let mut by_cell=Vec::with_capacity(self.cells.len());
+        for (i,(c,pending)) in self.cells.iter().zip(&self.pending).enumerate() {
+            let rows=c.packets.iter().map(|p|p.parts.len()).sum::<usize>();
+            let waiting=pending.iter().map(|p|p.parts.len()).sum::<usize>();
+            by_cell.push([i, c.packets.len(),rows,pending.len(),waiting]);
+            for queue in [&c.packets,pending] {
+                for pair in queue.windows(2) {
+                    let (a,b)=(&pair[0],&pair[1]);
+                    pairs+=1;
+                    let mut route=0u64;
+                    let mut exact=0u64;
+                    let mut full=0u64;
+                    for (x,y) in a.parts.iter().zip(b.parts.iter()) {
+                        if (x.tag,x.offset)!=(y.tag,y.offset){break;}
+                        route+=1;
+                        if exact+1==route && (x.a.0,x.b.0)==(y.a.0,y.b.0) {
+                            exact+=1;
+                            if full+1==exact && (x.mass.to_bits(),x.birth.to_bits())==(y.mass.to_bits(),y.birth.to_bits()){
+                                full+=1;
+                            }
+                        }
+                    }
+                    route_prefix_rows+=route;exact_prefix_rows+=exact;
+                    if a.parts.len()==b.parts.len() && route==a.parts.len() as u64 {
+                        route_equal_pairs+=1;route_equal_rows+=route;
+                        if exact==route {exact_equal_pairs+=1;exact_equal_rows+=exact;}
+                        if full==route {full_equal_pairs+=1;if a.target.to_bits()==b.target.to_bits(){full_equal_same_target_pairs+=1;}}
+                    }
+                }
+            }
+        }
+        serde_json::json!({"scope":"adjacent ordered packets in same cell or same pending queue, no cross-queue claim",
+            "adjacent_pairs":pairs,"equal_ordered_route_key_pairs":route_equal_pairs,"equal_ordered_route_key_rows":route_equal_rows,
+            "equal_ordered_exact_key_pairs":exact_equal_pairs,"equal_ordered_exact_key_rows":exact_equal_rows,
+            "equal_ordered_full_row_pairs":full_equal_pairs,"equal_ordered_full_row_and_target_pairs":full_equal_same_target_pairs,
+            "route_key_prefix_rows":route_prefix_rows,"exact_key_prefix_rows":exact_prefix_rows,
+            "by_cell_columns":["cell","packets","rows","pending_packets","pending_rows"],"by_cell":by_cell,
+            "logical_reduction_proved":false})
+    }
     /// Owned vector capacity only: BTreeMap nodes, allocator overhead and the
     /// immutable model registry are deliberately excluded from this diagnostic.
     pub(crate) fn debug_stats(&self) -> RoadDebugStats {
@@ -5559,7 +5610,29 @@ impl V1Road {
         {
             out.totals[j] += v;
         }
-        self.check_state(&out)?;
+        // Preserve the exact original decision. The rejected object is inspected
+        // only after its record guard has already returned the original error.
+        if let Err(error)=self.check_state(&out) {
+            #[cfg(feature="native-cli")]
+            if error.kind==crate::core_error::ErrorKind::Resource
+                && error.message=="packet state budget"
+                && t==25750.0 && end==25760.0
+                && std::env::var("METROFLOW_AKM4_REJECTED_CENSUS").as_deref()==Ok("1")
+            {
+                let receipt=match (s.akm4_packet_row_census(),out.akm4_packet_row_census()){
+                    (Ok(before),Ok(after))=>serde_json::json!({"status":"REJECTED_CANDIDATE_DIAGNOSTIC_ONLY","start_s":t,"candidate_s":end,
+                        "error_kind":"Resource","error_message":error.message,"record_limit":self.record_budget,
+                        "before":before,"rejected":after,"before_adjacent":s.akm4_adjacent_key_census(),
+                        "rejected_adjacent":out.akm4_adjacent_key_census(),"accepted":false}),
+                    (before,after)=>serde_json::json!({"status":"DIAGNOSTIC_INCOMPLETE","start_s":t,"candidate_s":end,
+                        "before_error":before.err().map(|e|e.to_string()),"candidate_error":after.err().map(|e|e.to_string()),"accepted":false})
+                };
+                // Diagnostic output failure must not replace the physical decision.
+                let mut stderr=std::io::stderr().lock();
+                let _=writeln!(stderr,"AKM4_REJECTED_CENSUS {}",receipt);
+            }
+            return Err(error);
+        }
         if self.storage_budget.is_some() {
             let retained = s
                 .retained_storage_bytes()
