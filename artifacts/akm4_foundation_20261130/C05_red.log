@@ -1,0 +1,17 @@
+
+running 1 test
+test tests::packed_open_drains_closed_does_not ... FAILED
+
+failures:
+
+---- tests::packed_open_drains_closed_does_not stdout ----
+
+thread 'tests::packed_open_drains_closed_does_not' (3842550) panicked at crates/metroflow-headless/src/bin/metroflow-akm4-corridor.rs:9:34:
+called `Result::unwrap()` on an `Err` value: "ordered boundary not implemented"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::packed_open_drains_closed_does_not
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
