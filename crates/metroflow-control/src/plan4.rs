@@ -142,3 +142,31 @@ pub fn command(root: &Path, action: &str) -> Result<Value> {
         _ => Err("expected validate|next|render".into()),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn rejects_promotion_skipped_stage_and_changed_targets() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let p = read_json(&root.join("docs/akm4/PLAN.json")).unwrap();
+        assert!(validate(&p, &root).is_ok());
+        let mut bad = p.clone();
+        bad["release_accepted"] = json!(true);
+        assert!(validate(&bad, &root).is_err());
+        let mut bad = p.clone();
+        bad["stages"][0]["status"] = json!("PLANNED");
+        bad["stages"][0]["execution"] = json!("NOT_RUN");
+        bad["stages"][0]["evidence_refs"] = json!([]);
+        assert!(validate(&bad, &root).is_err());
+        let mut bad = p.clone();
+        bad["proposed_numerical_targets"] = json!({});
+        assert!(validate(&bad, &root).is_err());
+        let mut bad = p.clone();
+        bad["stages"][0]["evidence_refs"] = json!(["../outside"]);
+        assert!(validate(&bad, &root).is_err());
+        let mut bad = p.clone();
+        bad["stages"][10]["depends_on"] = json!([]);
+        assert!(validate(&bad, &root).is_err());
+    }
+}
