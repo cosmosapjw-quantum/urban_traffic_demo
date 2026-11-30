@@ -1,5 +1,7 @@
 //! Existing E1 numerical repair of Cycle03's ordered footprint law.
 use super::*;
+mod conditional;
+mod conditional_kernel;
 use rayon::prelude::*;
 const MICRO: u64 = 1 << 24;
 const ID1: &str = "akm4-footprint-midpoint-event-v0";
@@ -929,6 +931,8 @@ fn bench1() -> Res<Value> {
 }
 pub fn command(a: &[String]) -> Res<Value> {
     match a {
+        [m,t] if m == "conditional-matrix" => conditional::matrix(t.parse().map_err(|_| "threads")?),
+        [m] if m == "conditional-k03-exact" => conditional::k03_exact(),
         [m] if m == "matrix" => matrix1(1,true),
         [m] if m == "matrix-scalar" => matrix1(1,false),
         [m,t] if m=="matrix-parallel" => matrix1(t.parse().map_err(|_|"threads")?,true),
