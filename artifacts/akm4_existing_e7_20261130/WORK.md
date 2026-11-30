@@ -37,3 +37,6 @@ Frozen R9: six 1k geometry/day arms and two100k registered holdouts, 300s AS8GiB
 
 ## C5: actual native projection implementation
 Focused geometry test RED then GREEN; actual River 240 anchor pairs legal, weekend source/activation time test passes. Added source-pinned actual allowed-turn SCC and BFS projection, fixed original bridge exclusion/parity, aligned lengths and source freight, shared authored weekday/weekend builder and existing K07/activation/owner metric functions. Ground walk remains authored and separate. Release E7/E3 binaries built, no production changes.
+
+## C6: native launcher
+Existing native registry alias akm4-e7; controller test/build pass and original scheduler09 stays closed/ready empty. Rust science and unchanged Python frontend. No new research nodes.
