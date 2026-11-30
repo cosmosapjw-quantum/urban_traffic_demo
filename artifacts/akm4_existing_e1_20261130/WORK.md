@@ -38,3 +38,6 @@ Frozen R9 matrix, native Rust child module, 2GiB AS/180s per process, free and s
 
 ## C5: implementation
 Actual RED/GREEN coupled midpoint test, four focused tests including merge/censoring, analytic convergence, atomic CDF. Existing Case, Owner, K05 Span take/append, exact footprint prefix reused; separate implicit midpoint and explicit RK4 ordered reference, microtick event bracket, committed cone/partition validation and independent scalar residual. Release build exit0; unused BTreeSet and preexisting K14 dead-code warnings retained in log.
+
+## C6: native dispatch
+Existing controller alias akm4-e1, Rust tests/release build pass; Python launch path unchanged. Original plan validates with historical 09 closed and no ready node, no production promotion.

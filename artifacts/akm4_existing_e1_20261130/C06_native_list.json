@@ -1,0 +1,383 @@
+{
+  "akm3_integrated_city_solver": "NOT_IMPLEMENTED",
+  "backends": [
+    {
+      "alias": "city",
+      "binary": "metroflow-native-city",
+      "present": false
+    },
+    {
+      "alias": "calendar-audit",
+      "binary": "metroflow-calendar-audit",
+      "present": false
+    },
+    {
+      "alias": "atlas",
+      "binary": "metroflow-atlas-generate",
+      "present": false
+    },
+    {
+      "alias": "atlas-parity",
+      "binary": "metroflow-atlas-parity",
+      "present": false
+    },
+    {
+      "alias": "prepare-frozen",
+      "binary": "metroflow-frozen-prepare",
+      "present": false
+    },
+    {
+      "alias": "run",
+      "binary": "metroflow-native-run",
+      "present": true
+    },
+    {
+      "alias": "akm",
+      "binary": "metroflow-akm-native",
+      "present": false
+    },
+    {
+      "alias": "d07",
+      "binary": "metroflow-akm-d07",
+      "present": false
+    },
+    {
+      "alias": "d08",
+      "binary": "metroflow-akm-d08",
+      "present": false
+    },
+    {
+      "alias": "support",
+      "binary": "metroflow-akm-support",
+      "present": false
+    },
+    {
+      "alias": "feedback",
+      "binary": "metroflow-feedback-audit",
+      "present": false
+    },
+    {
+      "alias": "next-epoch",
+      "binary": "metroflow-next-epoch",
+      "present": false
+    },
+    {
+      "alias": "restored",
+      "binary": "metroflow-restored-generate",
+      "present": false
+    },
+    {
+      "alias": "campaign",
+      "binary": "metroflow-v03-campaign",
+      "present": false
+    },
+    {
+      "alias": "frozen-road-audit",
+      "binary": "metroflow-frozen-road-audit",
+      "present": false
+    },
+    {
+      "alias": "causal-bottleneck",
+      "binary": "metroflow-causal-bottleneck",
+      "present": false
+    },
+    {
+      "alias": "geometry-bench",
+      "binary": "metroflow-geometry-bench",
+      "present": false
+    },
+    {
+      "alias": "zero-alloc-bench",
+      "binary": "metroflow-zero-alloc-bench",
+      "present": false
+    },
+    {
+      "alias": "marked-diverge",
+      "binary": "metroflow-marked-diverge",
+      "present": false
+    },
+    {
+      "alias": "headless",
+      "binary": "metroflow-headless",
+      "present": false
+    },
+    {
+      "alias": "prepare",
+      "binary": "metroflow-prepare",
+      "present": false
+    },
+    {
+      "alias": "verify",
+      "binary": "metroflow-verify",
+      "present": false
+    },
+    {
+      "alias": "active-city",
+      "binary": "metroflow-active-city",
+      "present": false
+    },
+    {
+      "alias": "active-city-observed",
+      "binary": "metroflow-active-city-observed",
+      "present": false
+    },
+    {
+      "alias": "active-lab",
+      "binary": "metroflow-active-lab",
+      "present": false
+    },
+    {
+      "alias": "active-micro",
+      "binary": "metroflow-active-micro",
+      "present": false
+    },
+    {
+      "alias": "d05",
+      "binary": "metroflow-akm-d05-lab",
+      "present": false
+    },
+    {
+      "alias": "d05-factorial",
+      "binary": "metroflow-akm-d05-factorial",
+      "present": false
+    },
+    {
+      "alias": "d11",
+      "binary": "metroflow-akm-d11",
+      "present": false
+    },
+    {
+      "alias": "d13",
+      "binary": "metroflow-akm-d13",
+      "present": false
+    },
+    {
+      "alias": "discriminators",
+      "binary": "metroflow-akm-discriminators",
+      "present": false
+    },
+    {
+      "alias": "backend-audit",
+      "binary": "metroflow-backend-audit",
+      "present": false
+    },
+    {
+      "alias": "preflight-bench",
+      "binary": "metroflow-preflight-bench",
+      "present": false
+    },
+    {
+      "alias": "gcm",
+      "binary": "metroflow-gcm-lab",
+      "present": false
+    },
+    {
+      "alias": "g04",
+      "binary": "metroflow-akm2-g04",
+      "present": false
+    },
+    {
+      "alias": "g05",
+      "binary": "metroflow-akm2-g05",
+      "present": false
+    },
+    {
+      "alias": "g06",
+      "binary": "metroflow-akm2-g06",
+      "present": false
+    },
+    {
+      "alias": "g07",
+      "binary": "metroflow-akm2-g07",
+      "present": false
+    },
+    {
+      "alias": "g08",
+      "binary": "metroflow-akm2-g08",
+      "present": false
+    },
+    {
+      "alias": "g09",
+      "binary": "metroflow-akm2-g09",
+      "present": false
+    },
+    {
+      "alias": "g10",
+      "binary": "metroflow-akm2-g10",
+      "present": false
+    },
+    {
+      "alias": "g11",
+      "binary": "metroflow-akm2-g11",
+      "present": false
+    },
+    {
+      "alias": "k01",
+      "binary": "metroflow-akm3-k01",
+      "present": false
+    },
+    {
+      "alias": "k02",
+      "binary": "metroflow-akm3-k02",
+      "present": false
+    },
+    {
+      "alias": "k03",
+      "binary": "metroflow-akm3-k03",
+      "present": false
+    },
+    {
+      "alias": "k04",
+      "binary": "metroflow-akm3-k04",
+      "present": false
+    },
+    {
+      "alias": "k05",
+      "binary": "metroflow-akm3-k05",
+      "present": false
+    },
+    {
+      "alias": "k06",
+      "binary": "metroflow-akm3-k06",
+      "present": false
+    },
+    {
+      "alias": "k07",
+      "binary": "metroflow-akm3-k07",
+      "present": false
+    },
+    {
+      "alias": "k08",
+      "binary": "metroflow-akm3-k08",
+      "present": true
+    },
+    {
+      "alias": "k09",
+      "binary": "metroflow-akm3-k09",
+      "present": true
+    },
+    {
+      "alias": "k10",
+      "binary": "metroflow-akm3-k10",
+      "present": false
+    },
+    {
+      "alias": "k11",
+      "binary": "metroflow-akm3-k11",
+      "present": false
+    },
+    {
+      "alias": "k12",
+      "binary": "metroflow-akm3-k12",
+      "present": false
+    },
+    {
+      "alias": "k13",
+      "binary": "metroflow-akm3-k12",
+      "present": false
+    },
+    {
+      "alias": "k14",
+      "binary": "metroflow-akm3-k14",
+      "present": false
+    },
+    {
+      "alias": "k15",
+      "binary": "metroflow-akm3-k15",
+      "present": false
+    },
+    {
+      "alias": "akm4-corridor",
+      "binary": "metroflow-akm4-corridor",
+      "present": false
+    },
+    {
+      "alias": "akm4-junction",
+      "binary": "metroflow-akm4-junction",
+      "present": false
+    },
+    {
+      "alias": "akm4-footprint",
+      "binary": "metroflow-akm4-footprint",
+      "present": false
+    },
+    {
+      "alias": "akm4-marked-rank",
+      "binary": "metroflow-akm4-marked-rank",
+      "present": false
+    },
+    {
+      "alias": "akm4-service",
+      "binary": "metroflow-akm4-service",
+      "present": false
+    },
+    {
+      "alias": "akm4-shared-service",
+      "binary": "metroflow-akm4-shared-service",
+      "present": true
+    },
+    {
+      "alias": "akm4-ready-dispatch",
+      "binary": "metroflow-akm4-ready-dispatch",
+      "present": true
+    },
+    {
+      "alias": "akm4-adaptive-split",
+      "binary": "metroflow-akm4-adaptive-split",
+      "present": true
+    },
+    {
+      "alias": "akm4-remerge",
+      "binary": "metroflow-akm4-remerge",
+      "present": true
+    },
+    {
+      "alias": "akm4-e3",
+      "binary": "metroflow-akm4-e3",
+      "present": true
+    },
+    {
+      "alias": "akm4-e4",
+      "binary": "metroflow-akm4-e4",
+      "present": true
+    },
+    {
+      "alias": "akm4-e5",
+      "binary": "metroflow-akm4-e5",
+      "present": true
+    },
+    {
+      "alias": "akm4-e6",
+      "binary": "metroflow-akm4-e6",
+      "present": true
+    },
+    {
+      "alias": "akm4-e7",
+      "binary": "metroflow-akm4-e7",
+      "present": true
+    },
+    {
+      "alias": "akm4-e1",
+      "binary": "metroflow-akm4-e1",
+      "present": true
+    },
+    {
+      "alias": "two-speed",
+      "binary": "metroflow-two-speed",
+      "present": false
+    },
+    {
+      "alias": "active-meso",
+      "binary": "metroflow-two-speed",
+      "present": false
+    }
+  ],
+  "control_language": "Rust",
+  "default_manifest_engine": "exact",
+  "frontend": "optional Python display only",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "plan_authority": "docs/akm4/cycles/09/PLAN.json",
+  "python_runtime_dependency": "none",
+  "release_authority": "docs/v1/PLAN.json",
+  "schema": "metroflow_native_capabilities_v1"
+}
