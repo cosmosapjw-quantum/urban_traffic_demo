@@ -31,3 +31,6 @@ Keep common E3 day_input/owner_rows/metrics/activate and K07 step. Extend only a
 
 ## C3: compact reproducible evidence
 Record actual per-run class/path, owner payload association, terminal rank/status and depart/arrival, actual vehicle/cargo return, expected edge ledger from actual completed runs, cut upper bound, phase timings and Work; person rows from E3. Independent audit checks source profile support, empirical uniform-reference CDF and shared bus schedule projection, distinct original freight gram IDs; no original OD equivalence. Deterministic semantic comparison excludes only work fields and timing. All 24 primary physical days or explicit blocked disposition.
+
+## C4: bounded execution
+C5 actual red/green, C6 native alias, C7 three alternating fresh process pairs at each of four scales, C8 independent exact ledger/clock/cut audit and timing medians, C9 regression and prior byte parity, C10 fixed-node disposition. No new PLAN and no product mutation. Archive first pair raw and every repeat performance and semantic evidence.
