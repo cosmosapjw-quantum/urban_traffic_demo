@@ -1,0 +1,25 @@
+[
+ {
+  "variant": "bridge_closure",
+  "source": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.dt5.json",
+  "source_sha256": "adf06da234307ab75f83733aea18f05643b7beda20b17213c9015b5df4ff854c",
+  "added_windows": [
+   [
+    0,
+    25200.0,
+    43200.0,
+    0.0
+   ],
+   [
+    1,
+    25200.0,
+    43200.0,
+    0.0
+   ]
+  ],
+  "output": "/home/cosmosapjw/metroflow_qim_multimodal_raw_20261202/manifests/valley_weekday_s7.bridge_closure.dt5.json",
+  "output_sha256": "3ca98c8e83008d57942b4a80bb851800fe401e86775b86d83e9157883ca21aba",
+  "old_identity": "14c85f0e1785e91e2b248c89d99fef7bf140557ffcb6a33f8bababb5439d5ab4",
+  "new_identity": "e2e285500d0779a83e53570bb58e05c8212c4d72c34d7650ef22dce38f439114"
+ }
+]

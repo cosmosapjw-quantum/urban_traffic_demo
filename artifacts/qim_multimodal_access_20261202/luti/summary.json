@@ -1,0 +1,99 @@
+{
+  "accessibility_source_version": "0d4f448d7f29ebfa1a152cf23f911a86fd8d9466f590c4516b28e7ec2f0d3e61",
+  "blocks_with_cost": 218,
+  "built_sites": 9,
+  "changed_blocks": [
+    {
+      "added_capacity": 15,
+      "block": "102",
+      "priority": 211,
+      "realized_cost_s": 828.7441424792344,
+      "residents_after": 318,
+      "residents_before": 213
+    },
+    {
+      "added_capacity": 30,
+      "block": "15",
+      "priority": 209,
+      "realized_cost_s": 885.4588909970345,
+      "residents_after": 541,
+      "residents_before": 461
+    },
+    {
+      "added_capacity": 28,
+      "block": "24",
+      "priority": 212,
+      "realized_cost_s": 949.09364310352,
+      "residents_after": 588,
+      "residents_before": 516
+    },
+    {
+      "added_capacity": 26,
+      "block": "26",
+      "priority": 217,
+      "realized_cost_s": 866.3656857311323,
+      "residents_after": 563,
+      "residents_before": 485
+    },
+    {
+      "added_capacity": 31,
+      "block": "29",
+      "priority": 210,
+      "realized_cost_s": 886.478345581258,
+      "residents_after": 656,
+      "residents_before": 531
+    },
+    {
+      "added_capacity": 29,
+      "block": "66",
+      "priority": 215,
+      "realized_cost_s": 908.8761691960048,
+      "residents_after": 621,
+      "residents_before": 458
+    },
+    {
+      "added_capacity": 14,
+      "block": "71",
+      "priority": 213,
+      "realized_cost_s": 950.4722607423421,
+      "residents_after": 297,
+      "residents_before": 197
+    },
+    {
+      "added_capacity": 15,
+      "block": "72",
+      "priority": 216,
+      "realized_cost_s": 880.0297659465289,
+      "residents_after": 325,
+      "residents_before": 227
+    },
+    {
+      "added_capacity": 30,
+      "block": "91",
+      "priority": 214,
+      "realized_cost_s": 840.9927862090099,
+      "residents_after": 637,
+      "residents_before": 458
+    }
+  ],
+  "city_identity": "b62d0347588f79aa351ee580429e1070245908a741d3ba85462a4d23a2647088",
+  "eligible_blocks": 218,
+  "epoch_stamp_s": 86400.0,
+  "growth_model": "280b8bfac6148e6b31be1290367a497e378a2615e5ce1a2c73d1dc1ed98b9cc5",
+  "increment": 1000,
+  "max_access_s": 1800.0,
+  "next_city_identity": "91eaef8a0ffbbb87e070988cd849276ca040abd80f6678ad93bae8ac59318193",
+  "next_manifest": {
+    "calendar_city_identity": "91eaef8a0ffbbb87e070988cd849276ca040abd80f6678ad93bae8ac59318193",
+    "population": 101000.0,
+    "requested_workers": 50500.0,
+    "static_identity": "35d32fd7904a9873d48ce3a6401cccc1afc2686abf46ddcfc40e26b95fb82da5"
+  },
+  "observations": 218,
+  "pending": 0,
+  "placed": 1000,
+  "sites": 218,
+  "slow_epoch_s": 604800.0,
+  "snapshot_time_s": 28800.0,
+  "status": "APPLIED"
+}

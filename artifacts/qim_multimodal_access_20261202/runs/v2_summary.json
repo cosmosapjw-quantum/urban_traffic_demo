@@ -1,0 +1,4702 @@
+[
+ {
+  "label": "B_ref",
+  "wall_s": 12.29,
+  "rss_bytes": 528035840,
+  "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5",
+  "digests": {
+   "28800.0": "8ffb1123fc661c80b5edceb4e7a91c41b23c84f2ed1d4993c21f2cf8216e489f",
+   "43200.0": "f0211a2f30b21d8f9b012ddec4f3f069720fbcab1f53103d48d7a0dd081b604e",
+   "86400.0": "ac15a9e7d41695d1bf3c7044c0015d531b1b88a19b2a78618f168a48e2e29b0f"
+  },
+  "car_outward_mean_s": 2310.440966236114,
+  "car_road_mean_s": 1201.5865773806547,
+  "car_road_p95_s": 7502.176051635055,
+  "legacy_persons": {
+   "completed": [
+    71370,
+    746,
+    1,
+    0
+   ],
+   "modes": [
+    "car",
+    "internal",
+    "bus",
+    "unsupported_outward_tree"
+   ],
+   "released": [
+    71370,
+    746,
+    1,
+    0
+   ],
+   "requested": [
+    71370,
+    746,
+    2,
+    47884
+   ],
+   "unsupported": [
+    0,
+    0,
+    0,
+    47884
+   ]
+  },
+  "contract": {
+   "requested": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 2,
+    "unsupported": 47884
+   },
+   "supported": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 2,
+    "unsupported": 0
+   },
+   "completed": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 1,
+    "unsupported": 0
+   },
+   "total_requested": 120002,
+   "supported_share": 0.6009733171113815,
+   "completed_share": 0.6009649839169348
+  }
+ },
+ {
+  "label": "C_ref",
+  "wall_s": 13.06,
+  "rss_bytes": 528506880,
+  "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+route-dyn-u60-r0.15-a60-m2-g300",
+  "digests": {
+   "28800.0": "2bbdff3dec10cb769abd1e02e25a4819ed38ca719943713f31e79bdfbabbad8c",
+   "43200.0": "09863f29383df9227197d1ab106d47eb6f08a20efd87326245d9066bb319f57c",
+   "86400.0": "3ad3d8b42a888c42cbbbf4570d6e1d1192e95ec628c5a4ca8d60769da4751889"
+  },
+  "car_outward_mean_s": 685.2041960967366,
+  "car_road_mean_s": 388.96819231096816,
+  "car_road_p95_s": 747.1946296253082,
+  "legacy_persons": {
+   "completed": [
+    71370,
+    746,
+    1,
+    0
+   ],
+   "modes": [
+    "car",
+    "internal",
+    "bus",
+    "unsupported_outward_tree"
+   ],
+   "released": [
+    71370,
+    746,
+    1,
+    0
+   ],
+   "requested": [
+    71370,
+    746,
+    2,
+    47884
+   ],
+   "unsupported": [
+    0,
+    0,
+    0,
+    47884
+   ]
+  },
+  "contract": {
+   "requested": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 2,
+    "unsupported": 47884
+   },
+   "supported": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 2,
+    "unsupported": 0
+   },
+   "completed": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 1,
+    "unsupported": 0
+   },
+   "total_requested": 120002,
+   "supported_share": 0.6009733171113815,
+   "completed_share": 0.6009649839169348
+  }
+ },
+ {
+  "label": "D2_ref",
+  "wall_s": 12.76,
+  "rss_bytes": 528789504,
+  "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+route-dyn-u60-r0.15-a60-m2-g300",
+  "digests": {
+   "28800.0": "3a944aa83cb18e3672348e049bf6eb6ab830cb5089581f22bf381cc299dd001e",
+   "43200.0": "95f337fd7388dfac58c4eab5bfaef1c0249d0f183160822874efb44ff90831ac",
+   "86400.0": "e2a169f29f26d351e7584b5f7962227f78cbaa3dc641f38549ccf9502a288d0e"
+  },
+  "car_outward_mean_s": 648.3401005167179,
+  "car_road_mean_s": 370.52707259859113,
+  "car_road_p95_s": 657.259503560439,
+  "legacy_persons": {
+   "completed": [
+    71370,
+    746,
+    1,
+    0
+   ],
+   "modes": [
+    "car",
+    "internal",
+    "bus",
+    "unsupported_outward_tree"
+   ],
+   "released": [
+    71370,
+    746,
+    1,
+    0
+   ],
+   "requested": [
+    71370,
+    746,
+    2,
+    47884
+   ],
+   "unsupported": [
+    0,
+    0,
+    0,
+    47884
+   ]
+  },
+  "contract": {
+   "requested": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 2,
+    "unsupported": 47884
+   },
+   "supported": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 2,
+    "unsupported": 0
+   },
+   "completed": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 1,
+    "unsupported": 0
+   },
+   "total_requested": 120002,
+   "supported_share": 0.6009733171113815,
+   "completed_share": 0.6009649839169348
+  }
+ },
+ {
+  "label": "CLfix_ref",
+  "wall_s": 14.31,
+  "rss_bytes": 527220736,
+  "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5",
+  "digests": {
+   "28800.0": "cd2c78a38cd0264aa878c0aae21a25d739128a1eadeed83542810b6a4858e8ff",
+   "43200.0": "08c3f940dcd3f27ec77ba8637eede282605ad41796e5e8abbc5885ea36d900d8",
+   "86400.0": "a9a022141c78ecbfb4ebd1adea6c37b8ba9e5e04cdad898c60d86aa702e5801e"
+  },
+  "car_outward_mean_s": 12838.463597637236,
+  "car_road_mean_s": 6496.814675748769,
+  "car_road_p95_s": 19558.202060144467,
+  "legacy_persons": {
+   "completed": [
+    71370,
+    746,
+    1,
+    0
+   ],
+   "modes": [
+    "car",
+    "internal",
+    "bus",
+    "unsupported_outward_tree"
+   ],
+   "released": [
+    71370,
+    746,
+    1,
+    0
+   ],
+   "requested": [
+    71370,
+    746,
+    2,
+    47884
+   ],
+   "unsupported": [
+    0,
+    0,
+    0,
+    47884
+   ]
+  },
+  "contract": {
+   "requested": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 2,
+    "unsupported": 47884
+   },
+   "supported": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 2,
+    "unsupported": 0
+   },
+   "completed": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 1,
+    "unsupported": 0
+   },
+   "total_requested": 120002,
+   "supported_share": 0.6009733171113815,
+   "completed_share": 0.6009649839169348
+  }
+ },
+ {
+  "label": "CLdyn_ref",
+  "wall_s": 14.12,
+  "rss_bytes": 530202624,
+  "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+route-dyn-u60-r0.15-a60-m2-g300",
+  "digests": {
+   "28800.0": "972830f320def3363ef0b3a432e8d15c1b8a1b3cb8501c4c9f5e92921b20668b",
+   "43200.0": "6d7808482b763301f24f4cbc14ecc13613f0d0aa89f8ec6fc07ebf511c64b942",
+   "86400.0": "392f59d5c8c0911b07058aefe06ac1d31f1c3968174ba0032865f7dc3cd5960c"
+  },
+  "car_outward_mean_s": 817.2351256697882,
+  "car_road_mean_s": 454.9838479567509,
+  "car_road_p95_s": 1037.8958151568513,
+  "legacy_persons": {
+   "completed": [
+    71370,
+    746,
+    1,
+    0
+   ],
+   "modes": [
+    "car",
+    "internal",
+    "bus",
+    "unsupported_outward_tree"
+   ],
+   "released": [
+    71370,
+    746,
+    1,
+    0
+   ],
+   "requested": [
+    71370,
+    746,
+    2,
+    47884
+   ],
+   "unsupported": [
+    0,
+    0,
+    0,
+    47884
+   ]
+  },
+  "contract": {
+   "requested": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 2,
+    "unsupported": 47884
+   },
+   "supported": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 2,
+    "unsupported": 0
+   },
+   "completed": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 1,
+    "unsupported": 0
+   },
+   "total_requested": 120002,
+   "supported_share": 0.6009733171113815,
+   "completed_share": 0.6009649839169348
+  }
+ },
+ {
+  "label": "B_mm",
+  "wall_s": 12.94,
+  "rss_bytes": 642232320,
+  "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+qim-mm-v1-925f663b8d76",
+  "digests": {
+   "28800.0": "2f5b74fdea6e8b0fefe9c1cfab518709bcfd2a2d08179ecbf547549b0f66df19",
+   "43200.0": "476b3ae5bddef4198cf1a34bf3246afd81fc90f22f572382e47ff2835099188f",
+   "86400.0": "b7575a8ba23e7dbc218e7fc9b5e82b801442223115eee62041de61fd3107cd58"
+  },
+  "car_outward_mean_s": 2343.2978880246264,
+  "car_road_mean_s": 1218.1412223699551,
+  "car_road_p95_s": 7549.583976715472,
+  "legacy_persons": {
+   "completed": [
+    71370,
+    746,
+    0,
+    0
+   ],
+   "modes": [
+    "car",
+    "internal",
+    "bus",
+    "unsupported_outward_tree"
+   ],
+   "released": [
+    71370,
+    746,
+    0,
+    0
+   ],
+   "requested": [
+    71370,
+    746,
+    0,
+    47884
+   ],
+   "unsupported": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "by_mode": {
+   "bike": {
+    "completed": 5428,
+    "completion_of_requested": 0.43958535795270487,
+    "door_to_door_s": {
+     "max": 2616.6675671373305,
+     "mean": 1274.6138243807382,
+     "n": 5428,
+     "p50": 1224.1532670363558,
+     "p90": 1787.5401785834983,
+     "p99": 2210.530780536632
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "released": 8888,
+    "requested": 12348,
+    "returns_not_created": 3460,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 3460,
+    "stranded": 0,
+    "supported": 5428,
+    "trips_created": 8888,
+    "unfinished": 0,
+    "unreachable": 6920,
+    "unreachable_decided": 3460,
+    "unreachable_reasons": {
+     "no_legal_path": 3460
+    },
+    "waiting": 0
+   },
+   "model_unsupported": {
+    "requested": 0,
+    "rule": "car legs without a road route and external legs; not converted to another mode"
+   },
+   "transit": {
+    "completed": 27652,
+    "completion_of_requested": 0.911223884531734,
+    "door_to_door_s": {
+     "max": 21873.125713536872,
+     "mean": 3622.2259931588437,
+     "n": 27652,
+     "p50": 2129.166697388442,
+     "p90": 10416.658329550562,
+     "p99": 16575.746233151003
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "persons_denied_at_least_once": 9611,
+    "persons_replanned": 0,
+    "realized_minus_planned_arrival_s": {
+     "max": 20431.855805880128,
+     "mean": 2161.22865501366,
+     "n": 27652,
+     "p50": 553.4820759671129,
+     "p90": 8872.043760929068,
+     "p99": 14981.544086517075
+    },
+    "released": 29050,
+    "requested": 30346,
+    "returns_not_created": 1296,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 1296,
+    "rides_per_completed_trip": {
+     "max": 4.0,
+     "mean": 1.4780124403298134,
+     "n": 27652,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p99": 3.0
+    },
+    "stranded": 0,
+    "supported": 27652,
+    "trips_created": 29050,
+    "unfinished": 0,
+    "unfinished_by_state": {
+     "on_board": 0,
+     "stranded_no_itinerary_left": 0,
+     "waiting_after_denial": 0,
+     "waiting_without_denial": 0,
+     "walking": 0
+    },
+    "unreachable": 2694,
+    "unreachable_decided": 1398,
+    "unreachable_reasons": {
+     "no_line_connection": 201,
+     "no_stop_within_access": 1197
+    },
+    "wait_s": {
+     "max": 20152.691531187902,
+     "mean": 1528.723454710535,
+     "n": 27652,
+     "p50": 372.4055962701168,
+     "p90": 4309.4152196497525,
+     "p99": 14530.789309411568
+    },
+    "waiting": 0
+   },
+   "walk": {
+    "completed": 3340,
+    "completion_of_requested": 0.6435452793834296,
+    "door_to_door_s": {
+     "max": 2289.84086526206,
+     "mean": 1048.5732144634533,
+     "n": 3340,
+     "p50": 1023.464498627196,
+     "p90": 1578.8891602190015,
+     "p99": 1931.005081303847
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "released": 4265,
+    "requested": 5190,
+    "returns_not_created": 925,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 925,
+    "stranded": 0,
+    "supported": 3340,
+    "trips_created": 4265,
+    "unfinished": 0,
+    "unreachable": 1850,
+    "unreachable_decided": 925,
+    "unreachable_reasons": {
+     "no_legal_path": 925
+    },
+    "waiting": 0
+   }
+  },
+  "transit": {
+   "wait_s": {
+    "max": 20152.691531187902,
+    "mean": 1528.723454710535,
+    "n": 27652,
+    "p50": 372.4055962701168,
+    "p90": 4309.4152196497525,
+    "p99": 14530.789309411568
+   },
+   "door_to_door_s": {
+    "max": 21873.125713536872,
+    "mean": 3622.2259931588437,
+    "n": 27652,
+    "p50": 2129.166697388442,
+    "p90": 10416.658329550562,
+    "p99": 16575.746233151003
+   },
+   "rides_per_completed_trip": {
+    "max": 4.0,
+    "mean": 1.4780124403298134,
+    "n": 27652,
+    "p50": 1.0,
+    "p90": 2.0,
+    "p99": 3.0
+   },
+   "persons_denied_at_least_once": 9611,
+   "persons_replanned": 0,
+   "realized_minus_planned_arrival_s": {
+    "max": 20431.855805880128,
+    "mean": 2161.22865501366,
+    "n": 27652,
+    "p50": 553.4820759671129,
+    "p90": 8872.043760929068,
+    "p99": 14981.544086517075
+   },
+   "unfinished_by_state": {
+    "on_board": 0,
+    "stranded_no_itinerary_left": 0,
+    "waiting_after_denial": 0,
+    "waiting_without_denial": 0,
+    "walking": 0
+   },
+   "unreachable_reasons": {
+    "no_line_connection": 201,
+    "no_stop_within_access": 1197
+   }
+  },
+  "service": {
+   "service": "arterial-high",
+   "runs": 810,
+   "peak_active_runs": 54,
+   "bus_road_legs": 16200,
+   "counters": {
+    "alightings": 40870,
+    "boardings": 40870,
+    "bus_legs_offered": 16200,
+    "bus_stop_events": 17010,
+    "denied_boardings": 43188,
+    "replans": 0,
+    "return_trips_created": 18261,
+    "runs_started": 810,
+    "stranded_on_replan": 0
+   },
+   "bus_km_completed": 6597.574887577194,
+   "passenger_km": 98926.71012772412,
+   "boardings": 40870,
+   "lines": [
+    {
+     "line": "art-01-f",
+     "stops": 30,
+     "length_m": 12196.253228133502,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 16739,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.4330604529649209,
+     "passenger_km": 42781.89107434802,
+     "actual_run_mean_s": 4213.746842038823,
+     "scheduled_run_s": 1499.6253228133507,
+     "late_last_stop_mean_s": 2714.121519225471
+    },
+    {
+     "line": "art-01-b",
+     "stops": 30,
+     "length_m": 12196.253228133504,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 16243,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.4307929226522595,
+     "passenger_km": 42557.88254579297,
+     "actual_run_mean_s": 1981.1537758625884,
+     "scheduled_run_s": 1499.6253228133505,
+     "late_last_stop_mean_s": 481.52845304923636
+    },
+    {
+     "line": "art-02-f",
+     "stops": 5,
+     "length_m": 1509.522401358989,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 1541,
+     "max_load": 41,
+     "capacity": 60,
+     "load_factor_completed": 0.1250678121807888,
+     "passenger_km": 1529.2205798244604,
+     "actual_run_mean_s": 217.56899987351352,
+     "scheduled_run_s": 180.95224013589888,
+     "late_last_stop_mean_s": 36.61675973761449
+    },
+    {
+     "line": "art-02-b",
+     "stops": 5,
+     "length_m": 1509.5224013589889,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 1598,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.11433507200701695,
+     "passenger_km": 1397.9899548902395,
+     "actual_run_mean_s": 231.97884205198602,
+     "scheduled_run_s": 180.9522401358989,
+     "late_last_stop_mean_s": 51.02660191608698
+    },
+    {
+     "line": "art-03-f",
+     "stops": 28,
+     "length_m": 10729.68691708971,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 2363,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.05854980937435473,
+     "passenger_km": 5088.591101501094,
+     "actual_run_mean_s": 1344.472258263478,
+     "scheduled_run_s": 1332.9686917089712,
+     "late_last_stop_mean_s": 11.503566554509463
+    },
+    {
+     "line": "art-03-b",
+     "stops": 28,
+     "length_m": 10729.686917089706,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 2386,
+     "max_load": 49,
+     "capacity": 60,
+     "load_factor_completed": 0.06410200352336318,
+     "passenger_km": 5571.1348713673315,
+     "actual_run_mean_s": 1345.0535328577191,
+     "scheduled_run_s": 1332.9686917089707,
+     "late_last_stop_mean_s": 12.084841148747795
+    }
+   ]
+  },
+  "realized": {
+   "outward_by_mode": {
+    "bike": {
+     "mean_door_to_door_s": 1276.1533961164012,
+     "persons": 2714.0
+    },
+    "car": {
+     "mean_door_to_door_s": 2344.7373866952735,
+     "persons": 35685.0
+    },
+    "intrazonal": {
+     "mean_door_to_door_s": 122.46832713385241,
+     "persons": 373.0
+    },
+    "transit": {
+     "mean_door_to_door_s": 5101.623228450708,
+     "persons": 13877.0
+    },
+    "walk": {
+     "mean_door_to_door_s": 1047.9520848841107,
+     "persons": 1670.0
+    }
+   },
+   "route_cost_verification": {
+    "by_offer_hour": [
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4413810112018097,
+       "n": 9141,
+       "p50": 1.4662653369461394,
+       "p90": 1.545583525411587,
+       "p99": 1.603086140937146
+      },
+      "hour": 7,
+      "realized_over_class_free": {
+       "max": 275.15731303790494,
+       "mean": 4.622763878694359,
+       "n": 9141,
+       "p50": 1.0097608328229117,
+       "p90": 15.564923791267647,
+       "p99": 41.7540752795824
+      },
+      "realized_over_manifest_free": {
+       "max": 386.4620164257497,
+       "mean": 6.635982134037465,
+       "n": 9141,
+       "p50": 1.5110117618676078,
+       "p90": 22.894433561301884,
+       "p99": 59.45596848409182
+      },
+      "trips": 9141
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6519054351082467,
+       "mean": 1.4440539068375853,
+       "n": 11726,
+       "p50": 1.4673386164782838,
+       "p90": 1.54661492953287,
+       "p99": 1.6042640019237833
+      },
+      "hour": 8,
+      "realized_over_class_free": {
+       "max": 469.52259088941577,
+       "mean": 10.269973552139742,
+       "n": 11726,
+       "p50": 1.0315784199995646,
+       "p90": 24.089593659694707,
+       "p99": 78.42861071653958
+      },
+      "realized_over_manifest_free": {
+       "max": 610.0337962827067,
+       "mean": 14.703525491118263,
+       "n": 11726,
+       "p50": 1.5692644310102544,
+       "p90": 34.94056342637387,
+       "p99": 106.1643152328851
+      },
+      "trips": 11726
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6439412367039707,
+       "mean": 1.4340451567252601,
+       "n": 551,
+       "p50": 1.4581095810797309,
+       "p90": 1.5311660381599757,
+       "p99": 1.6003965589850304
+      },
+      "hour": 9,
+      "realized_over_class_free": {
+       "max": 218.8119918851896,
+       "mean": 12.222580680936053,
+       "n": 551,
+       "p50": 9.318072098550834,
+       "p90": 25.89090028915204,
+       "p99": 78.65471030048573
+      },
+      "realized_over_manifest_free": {
+       "max": 317.4799311644953,
+       "mean": 17.37428618429503,
+       "n": 551,
+       "p50": 13.586201913997836,
+       "p90": 37.22454489816611,
+       "p99": 106.1920804018101
+      },
+      "trips": 551
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.443109367568929,
+       "n": 6823,
+       "p50": 1.4669306109328761,
+       "p90": 1.5459785776088304,
+       "p99": 1.6037342848255776
+      },
+      "hour": 10,
+      "realized_over_class_free": {
+       "max": 162.26209473370432,
+       "mean": 2.605065396363301,
+       "n": 6823,
+       "p50": 1.0283002713168374,
+       "p90": 5.764308360780349,
+       "p99": 18.758788937140668
+      },
+      "realized_over_manifest_free": {
+       "max": 265.32443080224203,
+       "mean": 3.801806720221416,
+       "n": 6823,
+       "p50": 1.5456125029265333,
+       "p90": 8.56747942724302,
+       "p99": 26.457279489825
+      },
+      "trips": 6823
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6003977819059385,
+       "mean": 1.4404646170095552,
+       "n": 307,
+       "p50": 1.4613704228141344,
+       "p90": 1.539081181683587,
+       "p99": 1.5862956042790013
+      },
+      "hour": 11,
+      "realized_over_class_free": {
+       "max": 4.6289182645065265,
+       "mean": 1.155293956974983,
+       "n": 307,
+       "p50": 1.0069382616008884,
+       "p90": 1.529933038133673,
+       "p99": 3.0674627709444633
+      },
+      "realized_over_manifest_free": {
+       "max": 6.850569649803534,
+       "mean": 1.6656397190967847,
+       "n": 307,
+       "p50": 1.4873356885849216,
+       "p90": 2.2658073275907546,
+       "p99": 4.637934607891294
+      },
+      "trips": 307
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4432079312387067,
+       "n": 6852,
+       "p50": 1.4667814175758942,
+       "p90": 1.5459785776088302,
+       "p99": 1.603316037673762
+      },
+      "hour": 13,
+      "realized_over_class_free": {
+       "max": 1.133648519369702,
+       "mean": 1.0047740580151505,
+       "n": 6852,
+       "p50": 1.0037356545675937,
+       "p90": 1.0165329230865492,
+       "p99": 1.0421131605127127
+      },
+      "realized_over_manifest_free": {
+       "max": 1.8469088678962993,
+       "mean": 1.4502075885039738,
+       "n": 6852,
+       "p50": 1.473082289706702,
+       "p90": 1.5553602439171084,
+       "p99": 1.617395947854658
+      },
+      "trips": 6852
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6388550174044338,
+       "mean": 1.4377593794860668,
+       "n": 278,
+       "p50": 1.465748292843958,
+       "p90": 1.5382189208438704,
+       "p99": 1.589133286550588
+      },
+      "hour": 14,
+      "realized_over_class_free": {
+       "max": 1.0775637487458627,
+       "mean": 1.0034159607176225,
+       "n": 278,
+       "p50": 1.0028626145982849,
+       "p90": 1.0124565881840575,
+       "p99": 1.0386881891366102
+      },
+      "realized_over_manifest_free": {
+       "max": 1.661398386935518,
+       "mean": 1.4424897355791941,
+       "n": 278,
+       "p50": 1.471030160258085,
+       "p90": 1.5443756826790171,
+       "p99": 1.5969047051540393
+      },
+      "trips": 278
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6519054351082467,
+       "mean": 1.4440080401853854,
+       "n": 2295,
+       "p50": 1.4681220927221497,
+       "p90": 1.5450271212380218,
+       "p99": 1.6063712029552937
+      },
+      "hour": 15,
+      "realized_over_class_free": {
+       "max": 1.1231569619928217,
+       "mean": 1.0017178711416945,
+       "n": 2295,
+       "p50": 1.001457112458141,
+       "p90": 1.0098126882628902,
+       "p99": 1.0375018390030752
+      },
+      "realized_over_manifest_free": {
+       "max": 1.7012129381026508,
+       "mean": 1.4465785976137766,
+       "n": 2295,
+       "p50": 1.4717992218838623,
+       "p90": 1.5490875960059263,
+       "p99": 1.6115902022194095
+      },
+      "trips": 2295
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6383751529648687,
+       "mean": 1.4316967706969845,
+       "n": 83,
+       "p50": 1.45299030549206,
+       "p90": 1.5205880983276752,
+       "p99": 1.5755448949526092
+      },
+      "hour": 16,
+      "realized_over_class_free": {
+       "max": 1.0507750720724904,
+       "mean": 1.0002538393040894,
+       "n": 83,
+       "p50": 1.000882121800004,
+       "p90": 1.009711346192886,
+       "p99": 1.0135111769375846
+      },
+      "realized_over_manifest_free": {
+       "max": 1.6429024615539727,
+       "mean": 1.4325776982755427,
+       "n": 83,
+       "p50": 1.46316176578974,
+       "p90": 1.5265631209160881,
+       "p99": 1.580715964692977
+      },
+      "trips": 83
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4438492455277803,
+       "n": 9272,
+       "p50": 1.4668128925710602,
+       "p90": 1.546825842784559,
+       "p99": 1.604005317134245
+      },
+      "hour": 17,
+      "realized_over_class_free": {
+       "max": 1.2276124378395108,
+       "mean": 1.0082721357784685,
+       "n": 9272,
+       "p50": 1.0064739526267479,
+       "p90": 1.023605182282077,
+       "p99": 1.0570539265762182
+      },
+      "realized_over_manifest_free": {
+       "max": 1.924320391982392,
+       "mean": 1.4559063033064126,
+       "n": 9272,
+       "p50": 1.4788911755068446,
+       "p90": 1.561754822811718,
+       "p99": 1.624494261711752
+      },
+      "trips": 9272
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4412650888803524,
+       "n": 9384,
+       "p50": 1.4662502953162302,
+       "p90": 1.5456026189249685,
+       "p99": 1.6026535135796653
+      },
+      "hour": 18,
+      "realized_over_class_free": {
+       "max": 1.3280798667162965,
+       "mean": 1.0084336134857088,
+       "n": 9384,
+       "p50": 1.0064929772505,
+       "p90": 1.0235679380248954,
+       "p99": 1.0578087832519505
+      },
+      "realized_over_manifest_free": {
+       "max": 1.8668984667595327,
+       "mean": 1.4535234246032478,
+       "n": 9384,
+       "p50": 1.4791292472026734,
+       "p90": 1.5604916413006624,
+       "p99": 1.6233178493418567
+      },
+      "trips": 9384
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.631596102312324,
+       "mean": 1.4421034727830666,
+       "n": 384,
+       "p50": 1.4672746576967821,
+       "p90": 1.5396894352421469,
+       "p99": 1.597717616713006
+      },
+      "hour": 19,
+      "realized_over_class_free": {
+       "max": 1.0595427684582364,
+       "mean": 1.0019453644414738,
+       "n": 384,
+       "p50": 1.002096142507091,
+       "p90": 1.0132479900366054,
+       "p99": 1.0271637243183096
+      },
+      "realized_over_manifest_free": {
+       "max": 1.6532073718363938,
+       "mean": 1.445141977273729,
+       "n": 384,
+       "p50": 1.4719756558945591,
+       "p90": 1.5425399739715713,
+       "p99": 1.6082182439217023
+      },
+      "trips": 384
+     }
+    ],
+    "definition": "manifest free = sum of route_costs (length / link speed); class free = sum of length / min(car class speed, link speed); realized = road exit - offer (includes source queueing and intersection service)"
+   }
+  },
+  "access_city": [
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      23902.065614347855
+     ],
+     "composite": [
+      34700.918444,
+      36130.166095,
+      18562.66228538673
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962266
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 25200.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      39978.31231,
+      40000.0,
+      22503.329603551654
+     ],
+     "composite": [
+      34687.90583,
+      36130.166095,
+      17723.420678908995
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962266
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 28800.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      23933.14236897348
+     ],
+     "composite": [
+      33426.5437015,
+      36007.9211425,
+      18162.48389227466
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      26552.64505,
+      36058.11481,
+      10451.723706412373
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 43200.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      23867.992728254918
+     ],
+     "composite": [
+      34700.918444,
+      36130.166095,
+      18542.21855373096
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962262
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 63000.0
+   }
+  ],
+  "contract": {
+   "requested": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 5190,
+    "bike": 12348,
+    "transit": 30346,
+    "model_unsupported": 0
+   },
+   "supported": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 3340,
+    "bike": 5428,
+    "transit": 27652,
+    "model_unsupported": 0
+   },
+   "completed": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 3340,
+    "bike": 5428,
+    "transit": 27652,
+    "model_unsupported": 0
+   },
+   "total_requested": 120000,
+   "supported_share": 0.9044666666666666,
+   "completed_share": 0.9044666666666666
+  }
+ },
+ {
+  "label": "C_mm",
+  "wall_s": 13.59,
+  "rss_bytes": 643239936,
+  "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+route-dyn-u60-r0.15-a60-m2-g300+qim-mm-v1-925f663b8d76",
+  "digests": {
+   "28800.0": "a2892237a44e8ed9e9e182f0da26431228b34cb085db7ac79496f6c0970f2baa",
+   "43200.0": "bf54d5f9ba7981236304f3b17b03f044338945ebcde347455ff8ab5002e903de",
+   "86400.0": "297194c80e78ed77f01be5a1601a6348bf15f2fe3ea872abdd5d5d7e4242aca0"
+  },
+  "car_outward_mean_s": 686.4297260361391,
+  "car_road_mean_s": 389.70065877727177,
+  "car_road_p95_s": 748.369836345988,
+  "legacy_persons": {
+   "completed": [
+    71370,
+    746,
+    0,
+    0
+   ],
+   "modes": [
+    "car",
+    "internal",
+    "bus",
+    "unsupported_outward_tree"
+   ],
+   "released": [
+    71370,
+    746,
+    0,
+    0
+   ],
+   "requested": [
+    71370,
+    746,
+    0,
+    47884
+   ],
+   "unsupported": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "by_mode": {
+   "bike": {
+    "completed": 5428,
+    "completion_of_requested": 0.43958535795270487,
+    "door_to_door_s": {
+     "max": 2616.6675671373305,
+     "mean": 1274.6138243807382,
+     "n": 5428,
+     "p50": 1224.1532670363558,
+     "p90": 1787.5401785834983,
+     "p99": 2210.530780536632
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "released": 8888,
+    "requested": 12348,
+    "returns_not_created": 3460,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 3460,
+    "stranded": 0,
+    "supported": 5428,
+    "trips_created": 8888,
+    "unfinished": 0,
+    "unreachable": 6920,
+    "unreachable_decided": 3460,
+    "unreachable_reasons": {
+     "no_legal_path": 3460
+    },
+    "waiting": 0
+   },
+   "model_unsupported": {
+    "requested": 0,
+    "rule": "car legs without a road route and external legs; not converted to another mode"
+   },
+   "transit": {
+    "completed": 27648,
+    "completion_of_requested": 0.9110920714426942,
+    "door_to_door_s": {
+     "max": 7842.5814883833955,
+     "mean": 2224.617092639486,
+     "n": 27648,
+     "p50": 2058.560175295461,
+     "p90": 3437.9550729368348,
+     "p99": 5565.341278133834
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "persons_denied_at_least_once": 9223,
+    "persons_replanned": 0,
+    "realized_minus_planned_arrival_s": {
+     "max": 6033.129577367723,
+     "mean": 763.2224718163518,
+     "n": 27648,
+     "p50": 527.7757297055068,
+     "p90": 1715.6094254706077,
+     "p99": 3755.946241829486
+    },
+    "released": 29050,
+    "requested": 30346,
+    "returns_not_created": 1296,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 1296,
+    "rides_per_completed_trip": {
+     "max": 4.0,
+     "mean": 1.4775390625,
+     "n": 27648,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p99": 3.0
+    },
+    "stranded": 0,
+    "supported": 27648,
+    "trips_created": 29050,
+    "unfinished": 0,
+    "unfinished_by_state": {
+     "on_board": 0,
+     "stranded_no_itinerary_left": 0,
+     "waiting_after_denial": 0,
+     "waiting_without_denial": 0,
+     "walking": 0
+    },
+    "unreachable": 2698,
+    "unreachable_decided": 1402,
+    "unreachable_reasons": {
+     "no_line_connection": 205,
+     "no_stop_within_access": 1197
+    },
+    "wait_s": {
+     "max": 6031.662546568459,
+     "mean": 632.8999495570143,
+     "n": 27648,
+     "p50": 370.11396609877556,
+     "p90": 1497.6204717683795,
+     "p99": 3685.6337583595086
+    },
+    "waiting": 0
+   },
+   "walk": {
+    "completed": 3340,
+    "completion_of_requested": 0.6435452793834296,
+    "door_to_door_s": {
+     "max": 2289.84086526206,
+     "mean": 1048.5732144634533,
+     "n": 3340,
+     "p50": 1023.464498627196,
+     "p90": 1578.8891602190015,
+     "p99": 1931.005081303847
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "released": 4265,
+    "requested": 5190,
+    "returns_not_created": 925,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 925,
+    "stranded": 0,
+    "supported": 3340,
+    "trips_created": 4265,
+    "unfinished": 0,
+    "unreachable": 1850,
+    "unreachable_decided": 925,
+    "unreachable_reasons": {
+     "no_legal_path": 925
+    },
+    "waiting": 0
+   }
+  },
+  "transit": {
+   "wait_s": {
+    "max": 6031.662546568459,
+    "mean": 632.8999495570143,
+    "n": 27648,
+    "p50": 370.11396609877556,
+    "p90": 1497.6204717683795,
+    "p99": 3685.6337583595086
+   },
+   "door_to_door_s": {
+    "max": 7842.5814883833955,
+    "mean": 2224.617092639486,
+    "n": 27648,
+    "p50": 2058.560175295461,
+    "p90": 3437.9550729368348,
+    "p99": 5565.341278133834
+   },
+   "rides_per_completed_trip": {
+    "max": 4.0,
+    "mean": 1.4775390625,
+    "n": 27648,
+    "p50": 1.0,
+    "p90": 2.0,
+    "p99": 3.0
+   },
+   "persons_denied_at_least_once": 9223,
+   "persons_replanned": 0,
+   "realized_minus_planned_arrival_s": {
+    "max": 6033.129577367723,
+    "mean": 763.2224718163518,
+    "n": 27648,
+    "p50": 527.7757297055068,
+    "p90": 1715.6094254706077,
+    "p99": 3755.946241829486
+   },
+   "unfinished_by_state": {
+    "on_board": 0,
+    "stranded_no_itinerary_left": 0,
+    "waiting_after_denial": 0,
+    "waiting_without_denial": 0,
+    "walking": 0
+   },
+   "unreachable_reasons": {
+    "no_line_connection": 205,
+    "no_stop_within_access": 1197
+   }
+  },
+  "service": {
+   "service": "arterial-high",
+   "runs": 810,
+   "peak_active_runs": 35,
+   "bus_road_legs": 16200,
+   "counters": {
+    "alightings": 40851,
+    "boardings": 40851,
+    "bus_legs_offered": 16200,
+    "bus_stop_events": 17010,
+    "denied_boardings": 22146,
+    "replans": 0,
+    "return_trips_created": 18261,
+    "runs_started": 810,
+    "stranded_on_replan": 0
+   },
+   "bus_km_completed": 6597.574887577194,
+   "passenger_km": 98961.03262264411,
+   "boardings": 40851,
+   "lines": [
+    {
+     "line": "art-01-f",
+     "stops": 30,
+     "length_m": 12196.253228133502,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 16748,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.43387261878684946,
+     "passenger_km": 42862.12465257059,
+     "actual_run_mean_s": 2062.010622790529,
+     "scheduled_run_s": 1499.6253228133507,
+     "late_last_stop_mean_s": 562.385299977177
+    },
+    {
+     "line": "art-01-b",
+     "stops": 30,
+     "length_m": 12196.253228133504,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 16227,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.4305180708536117,
+     "passenger_km": 42530.73003248718,
+     "actual_run_mean_s": 1983.0405338645257,
+     "scheduled_run_s": 1499.6253228133505,
+     "late_last_stop_mean_s": 483.4152110511741
+    },
+    {
+     "line": "art-02-f",
+     "stops": 5,
+     "length_m": 1509.522401358989,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 1532,
+     "max_load": 32,
+     "capacity": 60,
+     "load_factor_completed": 0.12438489902088895,
+     "passenger_km": 1520.870510848742,
+     "actual_run_mean_s": 217.45548109527343,
+     "scheduled_run_s": 180.95224013589888,
+     "late_last_stop_mean_s": 36.503240959374374
+    },
+    {
+     "line": "art-02-b",
+     "stops": 5,
+     "length_m": 1509.5224013589889,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 1599,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.11438716247193847,
+     "passenger_km": 1398.626871852179,
+     "actual_run_mean_s": 231.90090082154495,
+     "scheduled_run_s": 180.9522401358989,
+     "late_last_stop_mean_s": 50.94866068564591
+    },
+    {
+     "line": "art-03-f",
+     "stops": 28,
+     "length_m": 10729.68691708971,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 2367,
+     "max_load": 49,
+     "capacity": 60,
+     "load_factor_completed": 0.05864222889324667,
+     "passenger_km": 5096.623324773276,
+     "actual_run_mean_s": 1345.4907767819966,
+     "scheduled_run_s": 1332.9686917089712,
+     "late_last_stop_mean_s": 12.522085073027982
+    },
+    {
+     "line": "art-03-b",
+     "stops": 28,
+     "length_m": 10729.686917089706,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 2378,
+     "max_load": 49,
+     "capacity": 60,
+     "load_factor_completed": 0.06388249438291094,
+     "passenger_km": 5552.0572301121465,
+     "actual_run_mean_s": 1344.5720513762371,
+     "scheduled_run_s": 1332.9686917089707,
+     "late_last_stop_mean_s": 11.603359667266314
+    }
+   ]
+  },
+  "realized": {
+   "outward_by_mode": {
+    "bike": {
+     "mean_door_to_door_s": 1276.1533961164012,
+     "persons": 2714.0
+    },
+    "car": {
+     "mean_door_to_door_s": 685.4186691711221,
+     "persons": 35685.0
+    },
+    "intrazonal": {
+     "mean_door_to_door_s": 122.46832713385241,
+     "persons": 373.0
+    },
+    "transit": {
+     "mean_door_to_door_s": 2300.7258687967883,
+     "persons": 13877.0
+    },
+    "walk": {
+     "mean_door_to_door_s": 1047.9520848841107,
+     "persons": 1670.0
+    }
+   },
+   "route_cost_verification": {
+    "by_offer_hour": [
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4458477731324446,
+       "n": 9141,
+       "p50": 1.4727883047311878,
+       "p90": 1.5475819920913507,
+       "p99": 1.603086140937146
+      },
+      "hour": 7,
+      "realized_over_class_free": {
+       "max": 6.483637929151137,
+       "mean": 1.0752618949622885,
+       "n": 9141,
+       "p50": 1.0095061922927469,
+       "p90": 1.036399940582607,
+       "p99": 2.960327158568667
+      },
+      "realized_over_manifest_free": {
+       "max": 9.194361778726822,
+       "mean": 1.5542908302099807,
+       "n": 9141,
+       "p50": 1.496778533670899,
+       "p90": 1.5899264651276173,
+       "p99": 4.240314542082846
+      },
+      "trips": 9141
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6519054351082467,
+       "mean": 1.448968959101332,
+       "n": 11726,
+       "p50": 1.4742965473215368,
+       "p90": 1.5492410419122935,
+       "p99": 1.6042640019237833
+      },
+      "hour": 8,
+      "realized_over_class_free": {
+       "max": 6.658841077071682,
+       "mean": 1.0955440016961957,
+       "n": 11726,
+       "p50": 1.020779593686684,
+       "p90": 1.066402089028363,
+       "p99": 3.3145071234568486
+      },
+      "realized_over_manifest_free": {
+       "max": 9.825522801086649,
+       "mean": 1.586988936787851,
+       "n": 11726,
+       "p50": 1.5182298463835078,
+       "p90": 1.6181952598611873,
+       "p99": 4.832223851645192
+      },
+      "trips": 11726
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6439412367039707,
+       "mean": 1.4406508818395025,
+       "n": 551,
+       "p50": 1.4688286772240022,
+       "p90": 1.5406903135880652,
+       "p99": 1.6003965589850304
+      },
+      "hour": 9,
+      "realized_over_class_free": {
+       "max": 4.65592117380046,
+       "mean": 1.0680023019088452,
+       "n": 551,
+       "p50": 1.0066870183628678,
+       "p90": 1.03436932975636,
+       "p99": 2.862384987491889
+      },
+      "realized_over_manifest_free": {
+       "max": 6.369130151033246,
+       "mean": 1.53729919567244,
+       "n": 551,
+       "p50": 1.4867738478034251,
+       "p90": 1.5700875541561916,
+       "p99": 4.152031903438387
+      },
+      "trips": 551
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.443109367568929,
+       "n": 6823,
+       "p50": 1.4669306109328761,
+       "p90": 1.5459785776088304,
+       "p99": 1.6037342848255776
+      },
+      "hour": 10,
+      "realized_over_class_free": {
+       "max": 1.2043551430041741,
+       "mean": 1.0052910564903241,
+       "n": 6823,
+       "p50": 1.00398305861152,
+       "p90": 1.017998013550461,
+       "p99": 1.045259273829927
+      },
+      "realized_over_manifest_free": {
+       "max": 1.790569630373394,
+       "mean": 1.4508045476105393,
+       "n": 6823,
+       "p50": 1.474172285047061,
+       "p90": 1.5561555238297087,
+       "p99": 1.6176501340361493
+      },
+      "trips": 6823
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6003977819059385,
+       "mean": 1.4404646170095552,
+       "n": 307,
+       "p50": 1.4613704228141344,
+       "p90": 1.539081181683587,
+       "p99": 1.5862956042790013
+      },
+      "hour": 11,
+      "realized_over_class_free": {
+       "max": 1.051894938654683,
+       "mean": 1.0033802668087162,
+       "n": 307,
+       "p50": 1.0025592233485292,
+       "p90": 1.0128176890018186,
+       "p99": 1.0470901114546827
+      },
+      "realized_over_manifest_free": {
+       "max": 1.6149127611379583,
+       "mean": 1.4452835276116662,
+       "n": 307,
+       "p50": 1.4645165842522503,
+       "p90": 1.5449333469747162,
+       "p99": 1.6043674104105268
+      },
+      "trips": 307
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4432079312387067,
+       "n": 6852,
+       "p50": 1.4667814175758942,
+       "p90": 1.5459785776088302,
+       "p99": 1.603316037673762
+      },
+      "hour": 13,
+      "realized_over_class_free": {
+       "max": 1.133648519369702,
+       "mean": 1.0046611014745848,
+       "n": 6852,
+       "p50": 1.0035993630843099,
+       "p90": 1.0162072309245795,
+       "p99": 1.0422006598729427
+      },
+      "realized_over_manifest_free": {
+       "max": 1.8469088678962993,
+       "mean": 1.4500397708218848,
+       "n": 6852,
+       "p50": 1.472833159819147,
+       "p90": 1.5549383599891078,
+       "p99": 1.6175056149733256
+      },
+      "trips": 6852
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6388550174044338,
+       "mean": 1.4377593794860668,
+       "n": 278,
+       "p50": 1.465748292843958,
+       "p90": 1.5382189208438704,
+       "p99": 1.589133286550588
+      },
+      "hour": 14,
+      "realized_over_class_free": {
+       "max": 1.0775637487458627,
+       "mean": 1.0032242709442767,
+       "n": 278,
+       "p50": 1.0026739401471982,
+       "p90": 1.0120345493513931,
+       "p99": 1.0386881891366102
+      },
+      "realized_over_manifest_free": {
+       "max": 1.661398386935518,
+       "mean": 1.4422167174325515,
+       "n": 278,
+       "p50": 1.4689335152805394,
+       "p90": 1.5423856281019754,
+       "p99": 1.598090656339288
+      },
+      "trips": 278
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6519054351082467,
+       "mean": 1.4440080401853854,
+       "n": 2295,
+       "p50": 1.4681220927221497,
+       "p90": 1.5450271212380218,
+       "p99": 1.6063712029552937
+      },
+      "hour": 15,
+      "realized_over_class_free": {
+       "max": 1.1231569619928217,
+       "mean": 1.001724528621169,
+       "n": 2295,
+       "p50": 1.0013769853079937,
+       "p90": 1.0101712004831558,
+       "p99": 1.0375018390030752
+      },
+      "realized_over_manifest_free": {
+       "max": 1.7012129381026508,
+       "mean": 1.4465932062296483,
+       "n": 2295,
+       "p50": 1.4717992218838623,
+       "p90": 1.5499318951390677,
+       "p99": 1.6116973887825006
+      },
+      "trips": 2295
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6383751529648687,
+       "mean": 1.4316967706969845,
+       "n": 83,
+       "p50": 1.45299030549206,
+       "p90": 1.5205880983276752,
+       "p99": 1.5755448949526092
+      },
+      "hour": 16,
+      "realized_over_class_free": {
+       "max": 1.0507750720724904,
+       "mean": 1.0001555606146821,
+       "n": 83,
+       "p50": 1.000882121800004,
+       "p90": 1.0083846583705627,
+       "p99": 1.0135111769375846
+      },
+      "realized_over_manifest_free": {
+       "max": 1.6429024615539727,
+       "mean": 1.4324338327636055,
+       "n": 83,
+       "p50": 1.46316176578974,
+       "p90": 1.5252322594673882,
+       "p99": 1.580715964692977
+      },
+      "trips": 83
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4438492455277803,
+       "n": 9272,
+       "p50": 1.4668128925710602,
+       "p90": 1.546825842784559,
+       "p99": 1.604005317134245
+      },
+      "hour": 17,
+      "realized_over_class_free": {
+       "max": 1.2276124378395108,
+       "mean": 1.0082721357784685,
+       "n": 9272,
+       "p50": 1.0064739526267479,
+       "p90": 1.023605182282077,
+       "p99": 1.0570539265762182
+      },
+      "realized_over_manifest_free": {
+       "max": 1.924320391982392,
+       "mean": 1.4559063033064126,
+       "n": 9272,
+       "p50": 1.4788911755068446,
+       "p90": 1.561754822811718,
+       "p99": 1.624494261711752
+      },
+      "trips": 9272
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4412650888803524,
+       "n": 9384,
+       "p50": 1.4662502953162302,
+       "p90": 1.5456026189249685,
+       "p99": 1.6026535135796653
+      },
+      "hour": 18,
+      "realized_over_class_free": {
+       "max": 1.3280798667162965,
+       "mean": 1.0084336134857088,
+       "n": 9384,
+       "p50": 1.0064929772505,
+       "p90": 1.0235679380248954,
+       "p99": 1.0578087832519505
+      },
+      "realized_over_manifest_free": {
+       "max": 1.8668984667595327,
+       "mean": 1.4535234246032478,
+       "n": 9384,
+       "p50": 1.4791292472026734,
+       "p90": 1.5604916413006624,
+       "p99": 1.6233178493418567
+      },
+      "trips": 9384
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.631596102312324,
+       "mean": 1.4421034727830666,
+       "n": 384,
+       "p50": 1.4672746576967821,
+       "p90": 1.5396894352421469,
+       "p99": 1.597717616713006
+      },
+      "hour": 19,
+      "realized_over_class_free": {
+       "max": 1.0595427684582364,
+       "mean": 1.0019453644414738,
+       "n": 384,
+       "p50": 1.002096142507091,
+       "p90": 1.0132479900366054,
+       "p99": 1.0271637243183096
+      },
+      "realized_over_manifest_free": {
+       "max": 1.6532073718363938,
+       "mean": 1.445141977273729,
+       "n": 384,
+       "p50": 1.4719756558945591,
+       "p90": 1.5425399739715713,
+       "p99": 1.6082182439217023
+      },
+      "trips": 384
+     }
+    ],
+    "definition": "manifest free = sum of route_costs (length / link speed); class free = sum of length / min(car class speed, link speed); realized = road exit - offer (includes source queueing and intersection service)"
+   }
+  },
+  "access_city": [
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      23902.065614347855
+     ],
+     "composite": [
+      34700.918444,
+      36130.166095,
+      18562.66228538673
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962266
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 25200.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      22970.095430335445
+     ],
+     "composite": [
+      34700.918444,
+      36130.166095,
+      18003.480174979257
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962266
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 28800.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      23934.9244756035
+     ],
+     "composite": [
+      33426.5437015,
+      36007.9211425,
+      18163.55315625265
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      26552.64505,
+      36058.11481,
+      10451.723706412373
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 43200.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      23867.992728254918
+     ],
+     "composite": [
+      34700.918444,
+      36130.166095,
+      18542.21855373096
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962262
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 63000.0
+   }
+  ],
+  "contract": {
+   "requested": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 5190,
+    "bike": 12348,
+    "transit": 30346,
+    "model_unsupported": 0
+   },
+   "supported": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 3340,
+    "bike": 5428,
+    "transit": 27648,
+    "model_unsupported": 0
+   },
+   "completed": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 3340,
+    "bike": 5428,
+    "transit": 27648,
+    "model_unsupported": 0
+   },
+   "total_requested": 120000,
+   "supported_share": 0.9044333333333333,
+   "completed_share": 0.9044333333333333
+  }
+ },
+ {
+  "label": "D2_mm",
+  "wall_s": 13.43,
+  "rss_bytes": 641957888,
+  "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+route-dyn-u60-r0.15-a60-m2-g300+qim-mm-v1-17e5adfde83b",
+  "digests": {
+   "28800.0": "57a1e83fba762494c7d457dd97dfda77834908843d7ca55a3f4d0b942a24291b",
+   "43200.0": "95ba73b7b3ff4e77d2a94a23b49976dde646d255d7e06b265279a0bad162e345",
+   "86400.0": "34c39f9189d4d3b1f26e0457fe968c8d49f35f162c30ac442cf44a22ef4769ab"
+  },
+  "car_outward_mean_s": 650.5870489438807,
+  "car_road_mean_s": 371.77405426701415,
+  "car_road_p95_s": 660.0799098768912,
+  "legacy_persons": {
+   "completed": [
+    71370,
+    746,
+    0,
+    0
+   ],
+   "modes": [
+    "car",
+    "internal",
+    "bus",
+    "unsupported_outward_tree"
+   ],
+   "released": [
+    71370,
+    746,
+    0,
+    0
+   ],
+   "requested": [
+    71370,
+    746,
+    0,
+    47884
+   ],
+   "unsupported": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "by_mode": {
+   "bike": {
+    "completed": 5428,
+    "completion_of_requested": 0.43958535795270487,
+    "door_to_door_s": {
+     "max": 2616.6675671373305,
+     "mean": 1274.6138243807382,
+     "n": 5428,
+     "p50": 1224.1532670363558,
+     "p90": 1787.5401785834983,
+     "p99": 2210.530780536632
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "released": 8888,
+    "requested": 12348,
+    "returns_not_created": 3460,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 3460,
+    "stranded": 0,
+    "supported": 5428,
+    "trips_created": 8888,
+    "unfinished": 0,
+    "unreachable": 6920,
+    "unreachable_decided": 3460,
+    "unreachable_reasons": {
+     "no_legal_path": 3460
+    },
+    "waiting": 0
+   },
+   "model_unsupported": {
+    "requested": 0,
+    "rule": "car legs without a road route and external legs; not converted to another mode"
+   },
+   "transit": {
+    "completed": 27648,
+    "completion_of_requested": 0.9110920714426942,
+    "door_to_door_s": {
+     "max": 8574.2658047976,
+     "mean": 2207.3688469793838,
+     "n": 27648,
+     "p50": 2042.172639743898,
+     "p90": 3413.364409522961,
+     "p99": 5488.389691875069
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "persons_denied_at_least_once": 9128,
+    "persons_replanned": 0,
+    "realized_minus_planned_arrival_s": {
+     "max": 6908.844116538039,
+     "mean": 745.9757105239116,
+     "n": 27648,
+     "p50": 512.157672239664,
+     "p90": 1670.0544714013377,
+     "p99": 3709.347370165313
+    },
+    "released": 29050,
+    "requested": 30346,
+    "returns_not_created": 1296,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 1296,
+    "rides_per_completed_trip": {
+     "max": 4.0,
+     "mean": 1.4775028935185186,
+     "n": 27648,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p99": 3.0
+    },
+    "stranded": 0,
+    "supported": 27648,
+    "trips_created": 29050,
+    "unfinished": 0,
+    "unfinished_by_state": {
+     "on_board": 0,
+     "stranded_no_itinerary_left": 0,
+     "waiting_after_denial": 0,
+     "waiting_without_denial": 0,
+     "walking": 0
+    },
+    "unreachable": 2698,
+    "unreachable_decided": 1402,
+    "unreachable_reasons": {
+     "no_line_connection": 205,
+     "no_stop_within_access": 1197
+    },
+    "wait_s": {
+     "max": 6705.366739196343,
+     "mean": 629.0657811161518,
+     "n": 27648,
+     "p50": 368.13882339931297,
+     "p90": 1479.2490847169465,
+     "p99": 3664.414610414511
+    },
+    "waiting": 0
+   },
+   "walk": {
+    "completed": 3340,
+    "completion_of_requested": 0.6435452793834296,
+    "door_to_door_s": {
+     "max": 2289.84086526206,
+     "mean": 1048.5732144634533,
+     "n": 3340,
+     "p50": 1023.464498627196,
+     "p90": 1578.8891602190015,
+     "p99": 1931.005081303847
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "released": 4265,
+    "requested": 5190,
+    "returns_not_created": 925,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 925,
+    "stranded": 0,
+    "supported": 3340,
+    "trips_created": 4265,
+    "unfinished": 0,
+    "unreachable": 1850,
+    "unreachable_decided": 925,
+    "unreachable_reasons": {
+     "no_legal_path": 925
+    },
+    "waiting": 0
+   }
+  },
+  "transit": {
+   "wait_s": {
+    "max": 6705.366739196343,
+    "mean": 629.0657811161518,
+    "n": 27648,
+    "p50": 368.13882339931297,
+    "p90": 1479.2490847169465,
+    "p99": 3664.414610414511
+   },
+   "door_to_door_s": {
+    "max": 8574.2658047976,
+    "mean": 2207.3688469793838,
+    "n": 27648,
+    "p50": 2042.172639743898,
+    "p90": 3413.364409522961,
+    "p99": 5488.389691875069
+   },
+   "rides_per_completed_trip": {
+    "max": 4.0,
+    "mean": 1.4775028935185186,
+    "n": 27648,
+    "p50": 1.0,
+    "p90": 2.0,
+    "p99": 3.0
+   },
+   "persons_denied_at_least_once": 9128,
+   "persons_replanned": 0,
+   "realized_minus_planned_arrival_s": {
+    "max": 6908.844116538039,
+    "mean": 745.9757105239116,
+    "n": 27648,
+    "p50": 512.157672239664,
+    "p90": 1670.0544714013377,
+    "p99": 3709.347370165313
+   },
+   "unfinished_by_state": {
+    "on_board": 0,
+    "stranded_no_itinerary_left": 0,
+    "waiting_after_denial": 0,
+    "waiting_without_denial": 0,
+    "walking": 0
+   },
+   "unreachable_reasons": {
+    "no_line_connection": 205,
+    "no_stop_within_access": 1197
+   }
+  },
+  "service": {
+   "service": "arterial-high",
+   "runs": 810,
+   "peak_active_runs": 33,
+   "bus_road_legs": 16200,
+   "counters": {
+    "alightings": 40850,
+    "boardings": 40850,
+    "bus_legs_offered": 16200,
+    "bus_stop_events": 17010,
+    "denied_boardings": 21666,
+    "replans": 0,
+    "return_trips_created": 18261,
+    "runs_started": 810,
+    "stranded_on_replan": 0
+   },
+   "bus_km_completed": 6597.574887577194,
+   "passenger_km": 98958.66314993263,
+   "boardings": 40850,
+   "lines": [
+    {
+     "line": "art-01-f",
+     "stops": 30,
+     "length_m": 12196.253228133502,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 16748,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.4338648168451251,
+     "passenger_km": 42861.35390146936,
+     "actual_run_mean_s": 2000.0044376246096,
+     "scheduled_run_s": 1499.6253228133507,
+     "late_last_stop_mean_s": 500.3791148112578
+    },
+    {
+     "line": "art-01-b",
+     "stops": 30,
+     "length_m": 12196.253228133504,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 16226,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.4305061630869791,
+     "passenger_km": 42529.5536683756,
+     "actual_run_mean_s": 1980.1584651338515,
+     "scheduled_run_s": 1499.6253228133505,
+     "late_last_stop_mean_s": 480.53314232049956
+    },
+    {
+     "line": "art-02-f",
+     "stops": 5,
+     "length_m": 1509.522401358989,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 1532,
+     "max_load": 32,
+     "capacity": 60,
+     "load_factor_completed": 0.12438489902088895,
+     "passenger_km": 1520.870510848742,
+     "actual_run_mean_s": 217.47876471839368,
+     "scheduled_run_s": 180.95224013589888,
+     "late_last_stop_mean_s": 36.52652458249464
+    },
+    {
+     "line": "art-02-b",
+     "stops": 5,
+     "length_m": 1509.5224013589889,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 1599,
+     "max_load": 48,
+     "capacity": 60,
+     "load_factor_completed": 0.11438716247193849,
+     "passenger_km": 1398.6268718521792,
+     "actual_run_mean_s": 231.82223856123804,
+     "scheduled_run_s": 180.9522401358989,
+     "late_last_stop_mean_s": 50.869998425338984
+    },
+    {
+     "line": "art-03-f",
+     "stops": 28,
+     "length_m": 10729.68691708971,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 2367,
+     "max_load": 49,
+     "capacity": 60,
+     "load_factor_completed": 0.058642228893246655,
+     "passenger_km": 5096.623324773275,
+     "actual_run_mean_s": 1345.242628633848,
+     "scheduled_run_s": 1332.9686917089712,
+     "late_last_stop_mean_s": 12.273936924879834
+    },
+    {
+     "line": "art-03-b",
+     "stops": 28,
+     "length_m": 10729.686917089706,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 2378,
+     "max_load": 46,
+     "capacity": 60,
+     "load_factor_completed": 0.0638776346976775,
+     "passenger_km": 5551.634872613477,
+     "actual_run_mean_s": 1344.5350143392002,
+     "scheduled_run_s": 1332.9686917089707,
+     "late_last_stop_mean_s": 11.566322630229276
+    }
+   ]
+  },
+  "realized": {
+   "outward_by_mode": {
+    "bike": {
+     "mean_door_to_door_s": 1276.1533961164012,
+     "persons": 2714.0
+    },
+    "car": {
+     "mean_door_to_door_s": 649.736541498976,
+     "persons": 35685.0
+    },
+    "intrazonal": {
+     "mean_door_to_door_s": 122.46832713385241,
+     "persons": 373.0
+    },
+    "transit": {
+     "mean_door_to_door_s": 2266.4304127314067,
+     "persons": 13877.0
+    },
+    "walk": {
+     "mean_door_to_door_s": 1047.9520848841107,
+     "persons": 1670.0
+    }
+   },
+   "route_cost_verification": {
+    "by_offer_hour": [
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4323326888034609,
+       "n": 9141,
+       "p50": 1.4586173110802343,
+       "p90": 1.5449628205582802,
+       "p99": 1.603086140937146
+      },
+      "hour": 7,
+      "realized_over_class_free": {
+       "max": 2.851855424453519,
+       "mean": 1.0176127060870992,
+       "n": 9141,
+       "p50": 1.007388935498327,
+       "p90": 1.0319113915362814,
+       "p99": 1.3178658936302114
+      },
+      "realized_over_manifest_free": {
+       "max": 4.11627066444387,
+       "mean": 1.457680994168129,
+       "n": 9141,
+       "p50": 1.4747025880420062,
+       "p90": 1.5688353066614478,
+       "p99": 1.9069651754605441
+      },
+      "trips": 9141
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6519054351082467,
+       "mean": 1.4340997684871113,
+       "n": 11726,
+       "p50": 1.4589760337330915,
+       "p90": 1.5464949050460242,
+       "p99": 1.6042640019237833
+      },
+      "hour": 8,
+      "realized_over_class_free": {
+       "max": 9.426266894971775,
+       "mean": 1.0480843138141482,
+       "n": 11726,
+       "p50": 1.0143968966081631,
+       "p90": 1.0709611041700131,
+       "p99": 1.7938209617501337
+      },
+      "realized_over_manifest_free": {
+       "max": 12.466757862493223,
+       "mean": 1.5015933324906143,
+       "n": 11726,
+       "p50": 1.4964581748729235,
+       "p90": 1.5960954824761835,
+       "p99": 2.488712615891863
+      },
+      "trips": 11726
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6439412367039707,
+       "mean": 1.420959954059993,
+       "n": 551,
+       "p50": 1.4452278388225888,
+       "p90": 1.5311660381599757,
+       "p99": 1.6003965589850304
+      },
+      "hour": 9,
+      "realized_over_class_free": {
+       "max": 1.121710398171169,
+       "mean": 1.0091115051113864,
+       "n": 551,
+       "p50": 1.005224801944758,
+       "p90": 1.026041582387383,
+       "p99": 1.0843865073148344
+      },
+      "realized_over_manifest_free": {
+       "max": 1.661816004802193,
+       "mean": 1.433839819859485,
+       "n": 551,
+       "p50": 1.4588151791357606,
+       "p90": 1.5489462121571107,
+       "p99": 1.6110800485342571
+      },
+      "trips": 551
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4430154268863222,
+       "n": 6823,
+       "p50": 1.4669306109328761,
+       "p90": 1.5459785776088304,
+       "p99": 1.6037342848255776
+      },
+      "hour": 10,
+      "realized_over_class_free": {
+       "max": 1.2043551430041741,
+       "mean": 1.005179367737234,
+       "n": 6823,
+       "p50": 1.003889865705751,
+       "p90": 1.017850759237291,
+       "p99": 1.0449092484550626
+      },
+      "realized_over_manifest_free": {
+       "max": 1.790569630373394,
+       "mean": 1.4505498747572565,
+       "n": 6823,
+       "p50": 1.4743923908411665,
+       "p90": 1.5556040683877752,
+       "p99": 1.6180937273953258
+      },
+      "trips": 6823
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6003977819059385,
+       "mean": 1.4392105002572964,
+       "n": 307,
+       "p50": 1.4613704228141344,
+       "p90": 1.539081181683587,
+       "p99": 1.5862956042790013
+      },
+      "hour": 11,
+      "realized_over_class_free": {
+       "max": 1.051894938654683,
+       "mean": 1.0035425175367099,
+       "n": 307,
+       "p50": 1.002450631480573,
+       "p90": 1.0128176890018186,
+       "p99": 1.0470901114546827
+      },
+      "realized_over_manifest_free": {
+       "max": 1.608521637484382,
+       "mean": 1.4442673655398734,
+       "n": 307,
+       "p50": 1.4640708815598436,
+       "p90": 1.5462626931888666,
+       "p99": 1.6019840654204007
+      },
+      "trips": 307
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4430935222915378,
+       "n": 6852,
+       "p50": 1.4667814175758942,
+       "p90": 1.5459785776088302,
+       "p99": 1.603316037673762
+      },
+      "hour": 13,
+      "realized_over_class_free": {
+       "max": 1.133648519369702,
+       "mean": 1.0047012988345334,
+       "n": 6852,
+       "p50": 1.0036321811230893,
+       "p90": 1.016473082192692,
+       "p99": 1.0422006598729427
+      },
+      "realized_over_manifest_free": {
+       "max": 1.8469088678962993,
+       "mean": 1.4499871236867907,
+       "n": 6852,
+       "p50": 1.473082289706702,
+       "p90": 1.5550108306307409,
+       "p99": 1.617395947854658
+      },
+      "trips": 6852
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6388550174044338,
+       "mean": 1.437341978155033,
+       "n": 278,
+       "p50": 1.465748292843958,
+       "p90": 1.5382189208438704,
+       "p99": 1.589133286550588
+      },
+      "hour": 14,
+      "realized_over_class_free": {
+       "max": 1.0775637487458627,
+       "mean": 1.0032813598326094,
+       "n": 278,
+       "p50": 1.0028423870281613,
+       "p90": 1.0120345493513931,
+       "p99": 1.0386881891366102
+      },
+      "realized_over_manifest_free": {
+       "max": 1.661398386935518,
+       "mean": 1.441883279533158,
+       "n": 278,
+       "p50": 1.4689335152805394,
+       "p90": 1.5423856281019754,
+       "p99": 1.598090656339288
+      },
+      "trips": 278
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6519054351082467,
+       "mean": 1.4439136043347067,
+       "n": 2295,
+       "p50": 1.4681220927221497,
+       "p90": 1.5450271212380218,
+       "p99": 1.6063712029552937
+      },
+      "hour": 15,
+      "realized_over_class_free": {
+       "max": 1.1231569619928217,
+       "mean": 1.0017163835660627,
+       "n": 2295,
+       "p50": 1.0013727383547486,
+       "p90": 1.0102785900836322,
+       "p99": 1.0375018390030752
+      },
+      "realized_over_manifest_free": {
+       "max": 1.7012129381026508,
+       "mean": 1.4464888141888261,
+       "n": 2295,
+       "p50": 1.471883848294329,
+       "p90": 1.5499318951390677,
+       "p99": 1.6116973887825006
+      },
+      "trips": 2295
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6383751529648687,
+       "mean": 1.4316967706969845,
+       "n": 83,
+       "p50": 1.45299030549206,
+       "p90": 1.5205880983276752,
+       "p99": 1.5755448949526092
+      },
+      "hour": 16,
+      "realized_over_class_free": {
+       "max": 1.0507750720724904,
+       "mean": 1.000142481627396,
+       "n": 83,
+       "p50": 1.000882121800004,
+       "p90": 1.0073577813433194,
+       "p99": 1.0135111769375846
+      },
+      "realized_over_manifest_free": {
+       "max": 1.6429024615539727,
+       "mean": 1.432413595509038,
+       "n": 83,
+       "p50": 1.46316176578974,
+       "p90": 1.5236635388194086,
+       "p99": 1.580715964692977
+      },
+      "trips": 83
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.443768139392513,
+       "n": 9272,
+       "p50": 1.4668128925710602,
+       "p90": 1.546825842784559,
+       "p99": 1.604005317134245
+      },
+      "hour": 17,
+      "realized_over_class_free": {
+       "max": 1.2276124378395108,
+       "mean": 1.0082646198489327,
+       "n": 9272,
+       "p50": 1.0064678031909142,
+       "p90": 1.0235716230899963,
+       "p99": 1.0570539265762182
+      },
+      "realized_over_manifest_free": {
+       "max": 1.924320391982392,
+       "mean": 1.45581466492166,
+       "n": 9272,
+       "p50": 1.4788911755068446,
+       "p90": 1.5616686524255667,
+       "p99": 1.624494261711752
+      },
+      "trips": 9272
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4411942820444528,
+       "n": 9384,
+       "p50": 1.4662502953162302,
+       "p90": 1.5456026189249685,
+       "p99": 1.6026535135796653
+      },
+      "hour": 18,
+      "realized_over_class_free": {
+       "max": 1.3280798667162965,
+       "mean": 1.008429325755681,
+       "n": 9384,
+       "p50": 1.0064812304983959,
+       "p90": 1.0235679380248954,
+       "p99": 1.0578087832519505
+      },
+      "realized_over_manifest_free": {
+       "max": 1.8668984667595327,
+       "mean": 1.453447072927545,
+       "n": 9384,
+       "p50": 1.4791209452482936,
+       "p90": 1.5604916413006624,
+       "p99": 1.6233178493418567
+      },
+      "trips": 9384
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.631596102312324,
+       "mean": 1.4421034727830666,
+       "n": 384,
+       "p50": 1.4672746576967821,
+       "p90": 1.5396894352421469,
+       "p99": 1.597717616713006
+      },
+      "hour": 19,
+      "realized_over_class_free": {
+       "max": 1.0595427684582364,
+       "mean": 1.0019221449573088,
+       "n": 384,
+       "p50": 1.0019964602049132,
+       "p90": 1.0131310524863462,
+       "p99": 1.0271637243183096
+      },
+      "realized_over_manifest_free": {
+       "max": 1.6532073718363938,
+       "mean": 1.4451079739534294,
+       "n": 384,
+       "p50": 1.4719756558945591,
+       "p90": 1.5425399739715713,
+       "p99": 1.6082182439217023
+      },
+      "trips": 384
+     }
+    ],
+    "definition": "manifest free = sum of route_costs (length / link speed); class free = sum of length / min(car class speed, link speed); realized = road exit - offer (includes source queueing and intersection service)"
+   }
+  },
+  "access_city": [
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      23906.426831114535
+     ],
+     "composite": [
+      34700.918444,
+      36130.166095,
+      18565.27901544674
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962266
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 25200.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      23815.68462737155
+     ],
+     "composite": [
+      34700.918444,
+      36130.166095,
+      18510.833693200955
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962266
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 28800.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      23937.064077081595
+     ],
+     "composite": [
+      33426.5437015,
+      36007.9211425,
+      18164.8369171395
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      26552.64505,
+      36058.11481,
+      10451.723706412373
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 43200.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      23872.782089990476
+     ],
+     "composite": [
+      34700.918444,
+      36130.166095,
+      18545.0921707723
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962262
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 63000.0
+   }
+  ],
+  "contract": {
+   "requested": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 5190,
+    "bike": 12348,
+    "transit": 30346,
+    "model_unsupported": 0
+   },
+   "supported": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 3340,
+    "bike": 5428,
+    "transit": 27648,
+    "model_unsupported": 0
+   },
+   "completed": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 3340,
+    "bike": 5428,
+    "transit": 27648,
+    "model_unsupported": 0
+   },
+   "total_requested": 120000,
+   "supported_share": 0.9044333333333333,
+   "completed_share": 0.9044333333333333
+  }
+ },
+ {
+  "label": "CLfix_mm",
+  "wall_s": 14.05,
+  "rss_bytes": 642506752,
+  "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+qim-mm-v1-1c633749532c",
+  "digests": {
+   "28800.0": "03a6a6300d92ffc10a5ebdd79d5f8060dcf5a657927e9c41f48687aa31a3cc77",
+   "43200.0": "179a5fcddd58b0b1da26e1f667247270b5b13e882371829f4153e64097a76fd2",
+   "86400.0": "92afbfc6f0a319c8aff77166fd31d6ec57ae9c9752e681d1c931a33859886e29"
+  },
+  "car_outward_mean_s": 12833.30071524961,
+  "car_road_mean_s": 6486.147131988375,
+  "car_road_p95_s": 19444.00820709454,
+  "legacy_persons": {
+   "completed": [
+    71370,
+    746,
+    0,
+    0
+   ],
+   "modes": [
+    "car",
+    "internal",
+    "bus",
+    "unsupported_outward_tree"
+   ],
+   "released": [
+    71370,
+    746,
+    0,
+    0
+   ],
+   "requested": [
+    71370,
+    746,
+    0,
+    47884
+   ],
+   "unsupported": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "by_mode": {
+   "bike": {
+    "completed": 5428,
+    "completion_of_requested": 0.43958535795270487,
+    "door_to_door_s": {
+     "max": 2616.6675671373305,
+     "mean": 1274.6138243807382,
+     "n": 5428,
+     "p50": 1224.1532670363558,
+     "p90": 1787.5401785834983,
+     "p99": 2210.530780536632
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "released": 8888,
+    "requested": 12348,
+    "returns_not_created": 3460,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 3460,
+    "stranded": 0,
+    "supported": 5428,
+    "trips_created": 8888,
+    "unfinished": 0,
+    "unreachable": 6920,
+    "unreachable_decided": 3460,
+    "unreachable_reasons": {
+     "no_legal_path": 3460
+    },
+    "waiting": 0
+   },
+   "model_unsupported": {
+    "requested": 0,
+    "rule": "car legs without a road route and external legs; not converted to another mode"
+   },
+   "transit": {
+    "completed": 27650,
+    "completion_of_requested": 0.9111579779872141,
+    "door_to_door_s": {
+     "max": 33479.874398863874,
+     "mean": 10432.129592395015,
+     "n": 27650,
+     "p50": 3500.421243448858,
+     "p90": 25314.698681050962,
+     "p99": 30180.174748317797
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "persons_denied_at_least_once": 14747,
+    "persons_replanned": 0,
+    "realized_minus_planned_arrival_s": {
+     "max": 31545.133564248063,
+     "mean": 8981.119648684951,
+     "n": 27650,
+     "p50": 1887.226928173186,
+     "p90": 23903.807074055505,
+     "p99": 28536.35728124966
+    },
+    "released": 29050,
+    "requested": 30346,
+    "returns_not_created": 1296,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 1296,
+    "rides_per_completed_trip": {
+     "max": 4.0,
+     "mean": 1.4796021699819168,
+     "n": 27650,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p99": 3.0
+    },
+    "stranded": 0,
+    "supported": 27650,
+    "trips_created": 29050,
+    "unfinished": 0,
+    "unfinished_by_state": {
+     "on_board": 0,
+     "stranded_no_itinerary_left": 0,
+     "waiting_after_denial": 0,
+     "waiting_without_denial": 0,
+     "walking": 0
+    },
+    "unreachable": 2696,
+    "unreachable_decided": 1400,
+    "unreachable_reasons": {
+     "no_line_connection": 203,
+     "no_stop_within_access": 1197
+    },
+    "wait_s": {
+     "max": 31102.137714004748,
+     "mean": 6752.881525580039,
+     "n": 27650,
+     "p50": 838.573646902245,
+     "p90": 22700.745286639303,
+     "p99": 28018.58819699444
+    },
+    "waiting": 0
+   },
+   "walk": {
+    "completed": 3340,
+    "completion_of_requested": 0.6435452793834296,
+    "door_to_door_s": {
+     "max": 2289.84086526206,
+     "mean": 1048.5732144634533,
+     "n": 3340,
+     "p50": 1023.464498627196,
+     "p90": 1578.8891602190015,
+     "p99": 1931.005081303847
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "released": 4265,
+    "requested": 5190,
+    "returns_not_created": 925,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 925,
+    "stranded": 0,
+    "supported": 3340,
+    "trips_created": 4265,
+    "unfinished": 0,
+    "unreachable": 1850,
+    "unreachable_decided": 925,
+    "unreachable_reasons": {
+     "no_legal_path": 925
+    },
+    "waiting": 0
+   }
+  },
+  "transit": {
+   "wait_s": {
+    "max": 31102.137714004748,
+    "mean": 6752.881525580039,
+    "n": 27650,
+    "p50": 838.573646902245,
+    "p90": 22700.745286639303,
+    "p99": 28018.58819699444
+   },
+   "door_to_door_s": {
+    "max": 33479.874398863874,
+    "mean": 10432.129592395015,
+    "n": 27650,
+    "p50": 3500.421243448858,
+    "p90": 25314.698681050962,
+    "p99": 30180.174748317797
+   },
+   "rides_per_completed_trip": {
+    "max": 4.0,
+    "mean": 1.4796021699819168,
+    "n": 27650,
+    "p50": 1.0,
+    "p90": 2.0,
+    "p99": 3.0
+   },
+   "persons_denied_at_least_once": 14747,
+   "persons_replanned": 0,
+   "realized_minus_planned_arrival_s": {
+    "max": 31545.133564248063,
+    "mean": 8981.119648684951,
+    "n": 27650,
+    "p50": 1887.226928173186,
+    "p90": 23903.807074055505,
+    "p99": 28536.35728124966
+   },
+   "unfinished_by_state": {
+    "on_board": 0,
+    "stranded_no_itinerary_left": 0,
+    "waiting_after_denial": 0,
+    "waiting_without_denial": 0,
+    "walking": 0
+   },
+   "unreachable_reasons": {
+    "no_line_connection": 203,
+    "no_stop_within_access": 1197
+   }
+  },
+  "service": {
+   "service": "arterial-high",
+   "runs": 810,
+   "peak_active_runs": 240,
+   "bus_road_legs": 16200,
+   "counters": {
+    "alightings": 40911,
+    "boardings": 40911,
+    "bus_legs_offered": 16200,
+    "bus_stop_events": 17010,
+    "denied_boardings": 96274,
+    "replans": 0,
+    "return_trips_created": 18261,
+    "runs_started": 810,
+    "stranded_on_replan": 0
+   },
+   "bus_km_completed": 6597.574887577194,
+   "passenger_km": 98456.35992211915,
+   "boardings": 40911,
+   "lines": [
+    {
+     "line": "art-01-f",
+     "stops": 30,
+     "length_m": 12196.253228133502,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 16799,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.4319469339087234,
+     "passenger_km": 42671.88691523976,
+     "actual_run_mean_s": 7466.817951364504,
+     "scheduled_run_s": 1499.6253228133507,
+     "late_last_stop_mean_s": 5967.19262855115
+    },
+    {
+     "line": "art-01-b",
+     "stops": 30,
+     "length_m": 12196.253228133504,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 16148,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.4270258888906998,
+     "passenger_km": 42185.73859462619,
+     "actual_run_mean_s": 9258.055762565531,
+     "scheduled_run_s": 1499.6253228133505,
+     "late_last_stop_mean_s": 7758.430439752181
+    },
+    {
+     "line": "art-02-f",
+     "stops": 5,
+     "length_m": 1509.522401358989,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 1609,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.1299891453311536,
+     "passenger_km": 1589.3943671681734,
+     "actual_run_mean_s": 4895.312115740098,
+     "scheduled_run_s": 180.95224013589888,
+     "late_last_stop_mean_s": 4714.359875604202
+    },
+    {
+     "line": "art-02-b",
+     "stops": 5,
+     "length_m": 1509.5224013589889,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 1640,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.11582955395341515,
+     "passenger_km": 1416.2631821000084,
+     "actual_run_mean_s": 231.37597237130015,
+     "scheduled_run_s": 180.9522401358989,
+     "late_last_stop_mean_s": 50.4237322354011
+    },
+    {
+     "line": "art-03-f",
+     "stops": 28,
+     "length_m": 10729.68691708971,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 2308,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.057013449191568824,
+     "passenger_km": 4955.065325100372,
+     "actual_run_mean_s": 5224.013361418471,
+     "scheduled_run_s": 1332.9686917089712,
+     "late_last_stop_mean_s": 3891.0446697095012
+    },
+    {
+     "line": "art-03-b",
+     "stops": 28,
+     "length_m": 10729.686917089706,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 2407,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.06487149275880716,
+     "passenger_km": 5638.011537884648,
+     "actual_run_mean_s": 5172.029963834146,
+     "scheduled_run_s": 1332.9686917089707,
+     "late_last_stop_mean_s": 3839.0612721251796
+    }
+   ]
+  },
+  "realized": {
+   "outward_by_mode": {
+    "bike": {
+     "mean_door_to_door_s": 1276.1533961164012,
+     "persons": 2714.0
+    },
+    "car": {
+     "mean_door_to_door_s": 12824.913636341684,
+     "persons": 35685.0
+    },
+    "intrazonal": {
+     "mean_door_to_door_s": 122.46832713385241,
+     "persons": 373.0
+    },
+    "transit": {
+     "mean_door_to_door_s": 18433.023199553787,
+     "persons": 13877.0
+    },
+    "walk": {
+     "mean_door_to_door_s": 1047.9520848841107,
+     "persons": 1670.0
+    }
+   },
+   "route_cost_verification": {
+    "by_offer_hour": [
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4413810112018097,
+       "n": 9141,
+       "p50": 1.4662653369461394,
+       "p90": 1.545583525411587,
+       "p99": 1.603086140937146
+      },
+      "hour": 7,
+      "realized_over_class_free": {
+       "max": 1178.01092861411,
+       "mean": 33.94241037570098,
+       "n": 9141,
+       "p50": 31.42176063930721,
+       "p90": 71.20531429719735,
+       "p99": 218.00940107692324
+      },
+      "realized_over_manifest_free": {
+       "max": 1547.7413485669535,
+       "mean": 48.38758446949783,
+       "n": 9141,
+       "p50": 46.599796312244436,
+       "p90": 101.92474509610274,
+       "p99": 285.2721319878235
+      },
+      "trips": 9141
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6519054351082467,
+       "mean": 1.4440539068375853,
+       "n": 11726,
+       "p50": 1.4673386164782838,
+       "p90": 1.54661492953287,
+       "p99": 1.6042640019237833
+      },
+      "hour": 8,
+      "realized_over_class_free": {
+       "max": 1395.6700234915756,
+       "mean": 56.02233798587408,
+       "n": 11726,
+       "p50": 40.63272598119836,
+       "p90": 107.87661227364771,
+       "p99": 315.1316906897673
+      },
+      "realized_over_manifest_free": {
+       "max": 1733.1311077156142,
+       "mean": 79.23551632735962,
+       "n": 11726,
+       "p50": 59.93013990138002,
+       "p90": 147.08848191682688,
+       "p99": 400.48873812854237
+      },
+      "trips": 11726
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6439412367039707,
+       "mean": 1.4340451567252601,
+       "n": 551,
+       "p50": 1.4581095810797309,
+       "p90": 1.5311660381599757,
+       "p99": 1.6003965589850304
+      },
+      "hour": 9,
+      "realized_over_class_free": {
+       "max": 448.2444320840099,
+       "mean": 56.110810918459705,
+       "n": 551,
+       "p50": 40.02749772064923,
+       "p90": 114.87054546786678,
+       "p99": 257.13303379359866
+      },
+      "realized_over_manifest_free": {
+       "max": 650.3693431828403,
+       "mean": 78.57591441580165,
+       "n": 551,
+       "p50": 59.09129914258554,
+       "p90": 157.49145273173215,
+       "p99": 319.08055393361155
+      },
+      "trips": 551
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.443109367568929,
+       "n": 6823,
+       "p50": 1.4669306109328761,
+       "p90": 1.5459785776088304,
+       "p99": 1.6037342848255776
+      },
+      "hour": 10,
+      "realized_over_class_free": {
+       "max": 984.4340224248957,
+       "mean": 38.905191258406425,
+       "n": 6823,
+       "p50": 27.025076393098836,
+       "p90": 75.729485870776,
+       "p99": 211.38330792453758
+      },
+      "realized_over_manifest_free": {
+       "max": 1222.4617560316153,
+       "mean": 55.196639776009825,
+       "n": 6823,
+       "p50": 39.76463892815211,
+       "p90": 103.86807964420905,
+       "p99": 291.89982043228304
+      },
+      "trips": 6823
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6003977819059385,
+       "mean": 1.4404646170095552,
+       "n": 307,
+       "p50": 1.4613704228141344,
+       "p90": 1.539081181683587,
+       "p99": 1.5862956042790013
+      },
+      "hour": 11,
+      "realized_over_class_free": {
+       "max": 522.2775382898395,
+       "mean": 31.296704678638378,
+       "n": 307,
+       "p50": 21.64630093550296,
+       "p90": 54.73904653375538,
+       "p99": 130.95396048325102
+      },
+      "realized_over_manifest_free": {
+       "max": 814.3561540934235,
+       "mean": 44.23796887159553,
+       "n": 307,
+       "p50": 31.685330808974157,
+       "p90": 74.73180718097727,
+       "p99": 172.03168160362793
+      },
+      "trips": 307
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6476108320217187,
+       "mean": 1.3701278464581108,
+       "n": 1818,
+       "p50": 1.4081736071079982,
+       "p90": 1.4987229949025451,
+       "p99": 1.595868881469524
+      },
+      "hour": 13,
+      "realized_over_class_free": {
+       "max": 197.56995315743578,
+       "mean": 3.762122021656366,
+       "n": 1818,
+       "p50": 1.9401964599641708,
+       "p90": 7.2100529916550995,
+       "p99": 33.1936201101856
+      },
+      "realized_over_manifest_free": {
+       "max": 197.56995315743578,
+       "mean": 5.235112768137817,
+       "n": 1818,
+       "p50": 2.720476265555976,
+       "p90": 10.427622181665177,
+       "p99": 41.362982907253816
+      },
+      "trips": 1818
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.452378224143842,
+       "n": 3022,
+       "p50": 1.4679822735076613,
+       "p90": 1.551707792723625,
+       "p99": 1.6015480182254618
+      },
+      "hour": 14,
+      "realized_over_class_free": {
+       "max": 8.760437378701962,
+       "mean": 1.2177697200173607,
+       "n": 3022,
+       "p50": 1.008570195323948,
+       "p90": 1.7476318439158802,
+       "p99": 3.879877684900091
+      },
+      "realized_over_manifest_free": {
+       "max": 12.628910519861877,
+       "mean": 1.7681245631106903,
+       "n": 3022,
+       "p50": 1.5046186960408778,
+       "p90": 2.5873457129514628,
+       "p99": 5.576817311073774
+      },
+      "trips": 3022
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6519054351082467,
+       "mean": 1.4662108803373322,
+       "n": 4585,
+       "p50": 1.481763080228753,
+       "p90": 1.551058719832377,
+       "p99": 1.606632696917016
+      },
+      "hour": 15,
+      "realized_over_class_free": {
+       "max": 1.1231569619928217,
+       "mean": 1.006984587467838,
+       "n": 4585,
+       "p50": 1.0046852459704882,
+       "p90": 1.0223502834561258,
+       "p99": 1.0455716742199954
+      },
+      "realized_over_manifest_free": {
+       "max": 1.789785313451257,
+       "mean": 1.4766364847529734,
+       "n": 4585,
+       "p50": 1.4925879567318057,
+       "p90": 1.566813347885614,
+       "p99": 1.6366581430192284
+      },
+      "trips": 4585
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6383751529648687,
+       "mean": 1.4316967706969845,
+       "n": 83,
+       "p50": 1.45299030549206,
+       "p90": 1.5205880983276752,
+       "p99": 1.5755448949526092
+      },
+      "hour": 16,
+      "realized_over_class_free": {
+       "max": 1.0507750720724904,
+       "mean": 1.0003450340815916,
+       "n": 83,
+       "p50": 1.0007525929286314,
+       "p90": 1.0099015759328438,
+       "p99": 1.0160278476385622
+      },
+      "realized_over_manifest_free": {
+       "max": 1.6429024615539727,
+       "mean": 1.4327155853363092,
+       "n": 83,
+       "p50": 1.46316176578974,
+       "p90": 1.527085388861774,
+       "p99": 1.580715964692977
+      },
+      "trips": 83
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4438492455277803,
+       "n": 9272,
+       "p50": 1.4668128925710602,
+       "p90": 1.546825842784559,
+       "p99": 1.604005317134245
+      },
+      "hour": 17,
+      "realized_over_class_free": {
+       "max": 1.2226014710373547,
+       "mean": 1.0085426223921374,
+       "n": 9272,
+       "p50": 1.0066683152177058,
+       "p90": 1.0241526136487624,
+       "p99": 1.0558989852849152
+      },
+      "realized_over_manifest_free": {
+       "max": 1.9164655468344347,
+       "mean": 1.4562879053233222,
+       "n": 9272,
+       "p50": 1.4794258649834728,
+       "p90": 1.561885945188097,
+       "p99": 1.623994022478244
+      },
+      "trips": 9272
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4412650888803524,
+       "n": 9384,
+       "p50": 1.4662502953162302,
+       "p90": 1.5456026189249685,
+       "p99": 1.6026535135796653
+      },
+      "hour": 18,
+      "realized_over_class_free": {
+       "max": 1.3280798667162965,
+       "mean": 1.0081517475499766,
+       "n": 9384,
+       "p50": 1.006416727390344,
+       "p90": 1.0224153214934975,
+       "p99": 1.0558595243831326
+      },
+      "realized_over_manifest_free": {
+       "max": 1.759629171362083,
+       "mean": 1.4531082645617848,
+       "n": 9384,
+       "p50": 1.4786180006860552,
+       "p90": 1.560084487850804,
+       "p99": 1.6210047650092354
+      },
+      "trips": 9384
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.631596102312324,
+       "mean": 1.4421034727830666,
+       "n": 384,
+       "p50": 1.4672746576967821,
+       "p90": 1.5396894352421469,
+       "p99": 1.597717616713006
+      },
+      "hour": 19,
+      "realized_over_class_free": {
+       "max": 1.0595427684582364,
+       "mean": 1.0018595315755443,
+       "n": 384,
+       "p50": 1.0018504480536714,
+       "p90": 1.012755654003607,
+       "p99": 1.034193808740645
+      },
+      "realized_over_manifest_free": {
+       "max": 1.6513284307893563,
+       "mean": 1.4450043370211798,
+       "n": 384,
+       "p50": 1.4719756558945591,
+       "p90": 1.5403732116467526,
+       "p99": 1.6061868262164256
+      },
+      "trips": 384
+     }
+    ],
+    "definition": "manifest free = sum of route_costs (length / link speed); class free = sum of length / min(car class speed, link speed); realized = road exit - offer (includes source queueing and intersection service)"
+   }
+  },
+  "access_city": [
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      39920.36096,
+      40000.0,
+      21689.08774468438
+     ],
+     "composite": [
+      34653.135019999994,
+      36130.166095,
+      17234.875563588645
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962266
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 25200.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      33563.43033,
+      37827.15667,
+      18376.143236690914
+     ],
+     "composite": [
+      30838.976641999994,
+      34826.460096999996,
+      15247.108858792579
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962266
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 28800.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      15638.30476,
+      15837.91314,
+      8866.172121276139
+     ],
+     "composite": [
+      18809.52655750001,
+      21510.669026500014,
+      9122.301743656228
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      26552.64505,
+      36058.11481,
+      10451.723706412373
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 43200.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      23871.749662147344
+     ],
+     "composite": [
+      34700.918444,
+      36130.166095,
+      18544.472714066425
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962262
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 63000.0
+   }
+  ],
+  "contract": {
+   "requested": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 5190,
+    "bike": 12348,
+    "transit": 30346,
+    "model_unsupported": 0
+   },
+   "supported": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 3340,
+    "bike": 5428,
+    "transit": 27650,
+    "model_unsupported": 0
+   },
+   "completed": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 3340,
+    "bike": 5428,
+    "transit": 27650,
+    "model_unsupported": 0
+   },
+   "total_requested": 120000,
+   "supported_share": 0.90445,
+   "completed_share": 0.90445
+  }
+ },
+ {
+  "label": "CLdyn_mm",
+  "wall_s": 14.63,
+  "rss_bytes": 642654208,
+  "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+route-dyn-u60-r0.15-a60-m2-g300+qim-mm-v1-1c633749532c",
+  "digests": {
+   "28800.0": "4965cda819ef9767bdc6ebdc3794c3cc4b5475917a2e87a50cda4fc3e77e1c69",
+   "43200.0": "45b84205ab4d6171846e764d8b7c95b483ca93ab4f3c3723ed476659bc21e560",
+   "86400.0": "e882079c05f5c8f4898089cb36648a5fbbeaf0b01619086a210c7fecb4d3c7aa"
+  },
+  "car_outward_mean_s": 864.08263435988,
+  "car_road_mean_s": 478.53870408826344,
+  "car_road_p95_s": 1041.0605768682071,
+  "legacy_persons": {
+   "completed": [
+    71370,
+    746,
+    0,
+    0
+   ],
+   "modes": [
+    "car",
+    "internal",
+    "bus",
+    "unsupported_outward_tree"
+   ],
+   "released": [
+    71370,
+    746,
+    0,
+    0
+   ],
+   "requested": [
+    71370,
+    746,
+    0,
+    47884
+   ],
+   "unsupported": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "by_mode": {
+   "bike": {
+    "completed": 5428,
+    "completion_of_requested": 0.43958535795270487,
+    "door_to_door_s": {
+     "max": 2616.6675671373305,
+     "mean": 1274.6138243807382,
+     "n": 5428,
+     "p50": 1224.1532670363558,
+     "p90": 1787.5401785834983,
+     "p99": 2210.530780536632
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "released": 8888,
+    "requested": 12348,
+    "returns_not_created": 3460,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 3460,
+    "stranded": 0,
+    "supported": 5428,
+    "trips_created": 8888,
+    "unfinished": 0,
+    "unreachable": 6920,
+    "unreachable_decided": 3460,
+    "unreachable_reasons": {
+     "no_legal_path": 3460
+    },
+    "waiting": 0
+   },
+   "model_unsupported": {
+    "requested": 0,
+    "rule": "car legs without a road route and external legs; not converted to another mode"
+   },
+   "transit": {
+    "completed": 27656,
+    "completion_of_requested": 0.9113556976207737,
+    "door_to_door_s": {
+     "max": 26738.87123274323,
+     "mean": 6150.1475603551135,
+     "n": 27656,
+     "p50": 2394.067689995092,
+     "p90": 17412.8541325532,
+     "p99": 22605.06783115449
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "persons_denied_at_least_once": 11508,
+    "persons_replanned": 0,
+    "realized_minus_planned_arrival_s": {
+     "max": 25099.078780923268,
+     "mean": 4689.828647927872,
+     "n": 27656,
+     "p50": 710.3067552873836,
+     "p90": 15958.96702509356,
+     "p99": 21094.347370165317
+    },
+    "released": 29050,
+    "requested": 30346,
+    "returns_not_created": 1296,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 1296,
+    "rides_per_completed_trip": {
+     "max": 4.0,
+     "mean": 1.479606595313856,
+     "n": 27656,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p99": 3.0
+    },
+    "stranded": 0,
+    "supported": 27656,
+    "trips_created": 29050,
+    "unfinished": 0,
+    "unfinished_by_state": {
+     "on_board": 0,
+     "stranded_no_itinerary_left": 0,
+     "waiting_after_denial": 0,
+     "waiting_without_denial": 0,
+     "walking": 0
+    },
+    "unreachable": 2690,
+    "unreachable_decided": 1394,
+    "unreachable_reasons": {
+     "no_line_connection": 197,
+     "no_stop_within_access": 1197
+    },
+    "wait_s": {
+     "max": 24534.750475678462,
+     "mean": 3670.1663047216857,
+     "n": 27656,
+     "p50": 474.0438645167378,
+     "p90": 15165.537107410015,
+     "p99": 20765.27254575913
+    },
+    "waiting": 0
+   },
+   "walk": {
+    "completed": 3340,
+    "completion_of_requested": 0.6435452793834296,
+    "door_to_door_s": {
+     "max": 2289.84086526206,
+     "mean": 1048.5732144634533,
+     "n": 3340,
+     "p50": 1023.464498627196,
+     "p90": 1578.8891602190015,
+     "p99": 1931.005081303847
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "released": 4265,
+    "requested": 5190,
+    "returns_not_created": 925,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 925,
+    "stranded": 0,
+    "supported": 3340,
+    "trips_created": 4265,
+    "unfinished": 0,
+    "unreachable": 1850,
+    "unreachable_decided": 925,
+    "unreachable_reasons": {
+     "no_legal_path": 925
+    },
+    "waiting": 0
+   }
+  },
+  "transit": {
+   "wait_s": {
+    "max": 24534.750475678462,
+    "mean": 3670.1663047216857,
+    "n": 27656,
+    "p50": 474.0438645167378,
+    "p90": 15165.537107410015,
+    "p99": 20765.27254575913
+   },
+   "door_to_door_s": {
+    "max": 26738.87123274323,
+    "mean": 6150.1475603551135,
+    "n": 27656,
+    "p50": 2394.067689995092,
+    "p90": 17412.8541325532,
+    "p99": 22605.06783115449
+   },
+   "rides_per_completed_trip": {
+    "max": 4.0,
+    "mean": 1.479606595313856,
+    "n": 27656,
+    "p50": 1.0,
+    "p90": 2.0,
+    "p99": 3.0
+   },
+   "persons_denied_at_least_once": 11508,
+   "persons_replanned": 0,
+   "realized_minus_planned_arrival_s": {
+    "max": 25099.078780923268,
+    "mean": 4689.828647927872,
+    "n": 27656,
+    "p50": 710.3067552873836,
+    "p90": 15958.96702509356,
+    "p99": 21094.347370165317
+   },
+   "unfinished_by_state": {
+    "on_board": 0,
+    "stranded_no_itinerary_left": 0,
+    "waiting_after_denial": 0,
+    "waiting_without_denial": 0,
+    "walking": 0
+   },
+   "unreachable_reasons": {
+    "no_line_connection": 197,
+    "no_stop_within_access": 1197
+   }
+  },
+  "service": {
+   "service": "arterial-high",
+   "runs": 810,
+   "peak_active_runs": 115,
+   "bus_road_legs": 16200,
+   "counters": {
+    "alightings": 40920,
+    "boardings": 40920,
+    "bus_legs_offered": 16200,
+    "bus_stop_events": 17010,
+    "denied_boardings": 52185,
+    "replans": 0,
+    "return_trips_created": 18261,
+    "runs_started": 810,
+    "stranded_on_replan": 0
+   },
+   "bus_km_completed": 6597.574887577194,
+   "passenger_km": 98873.73126313763,
+   "boardings": 40920,
+   "lines": [
+    {
+     "line": "art-01-f",
+     "stops": 30,
+     "length_m": 12196.253228133502,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 16741,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.43283187449526556,
+     "passenger_km": 42759.309887070856,
+     "actual_run_mean_s": 5461.646851147247,
+     "scheduled_run_s": 1499.6253228133507,
+     "late_last_stop_mean_s": 3962.021528333893
+    },
+    {
+     "line": "art-01-b",
+     "stops": 30,
+     "length_m": 12196.253228133504,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 16274,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.43001427439109186,
+     "passenger_km": 42480.96015570531,
+     "actual_run_mean_s": 5540.6107155083955,
+     "scheduled_run_s": 1499.6253228133505,
+     "late_last_stop_mean_s": 4040.9853926950464
+    },
+    {
+     "line": "art-02-f",
+     "stops": 5,
+     "length_m": 1509.522401358989,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 1541,
+     "max_load": 32,
+     "capacity": 60,
+     "load_factor_completed": 0.12473729204760794,
+     "passenger_km": 1525.1792667088537,
+     "actual_run_mean_s": 496.883693125418,
+     "scheduled_run_s": 180.95224013589888,
+     "late_last_stop_mean_s": 315.9314529895189
+    },
+    {
+     "line": "art-02-b",
+     "stops": 5,
+     "length_m": 1509.5224013589889,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 1597,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.11428298154209535,
+     "passenger_km": 1397.353037928299,
+     "actual_run_mean_s": 231.07427103758383,
+     "scheduled_run_s": 180.9522401358989,
+     "late_last_stop_mean_s": 50.122030901684774
+    },
+    {
+     "line": "art-03-f",
+     "stops": 28,
+     "length_m": 10729.68691708971,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 2376,
+     "max_load": 60,
+     "capacity": 60,
+     "load_factor_completed": 0.059059693407875063,
+     "passenger_km": 5132.905359455032,
+     "actual_run_mean_s": 1344.811311069291,
+     "scheduled_run_s": 1332.9686917089712,
+     "late_last_stop_mean_s": 11.842619360322338
+    },
+    {
+     "line": "art-03-b",
+     "stops": 28,
+     "length_m": 10729.686917089706,
+     "runs": 135,
+     "runs_completed": 135,
+     "boardings": 2391,
+     "max_load": 49,
+     "capacity": 60,
+     "load_factor_completed": 0.06418126538186264,
+     "passenger_km": 5578.023556269276,
+     "actual_run_mean_s": 1345.6831624873485,
+     "scheduled_run_s": 1332.9686917089707,
+     "late_last_stop_mean_s": 12.714470778377425
+    }
+   ]
+  },
+  "realized": {
+   "outward_by_mode": {
+    "bike": {
+     "mean_door_to_door_s": 1276.1533961164012,
+     "persons": 2714.0
+    },
+    "car": {
+     "mean_door_to_door_s": 861.5704476364414,
+     "persons": 35685.0
+    },
+    "intrazonal": {
+     "mean_door_to_door_s": 122.46832713385241,
+     "persons": 373.0
+    },
+    "transit": {
+     "mean_door_to_door_s": 10017.936805931302,
+     "persons": 13877.0
+    },
+    "walk": {
+     "mean_door_to_door_s": 1047.9520848841107,
+     "persons": 1670.0
+    }
+   },
+   "route_cost_verification": {
+    "by_offer_hour": [
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4580149471421662,
+       "n": 9141,
+       "p50": 1.4938894998561747,
+       "p90": 1.5504833185158597,
+       "p99": 1.603086140937146
+      },
+      "hour": 7,
+      "realized_over_class_free": {
+       "max": 201.47407505845246,
+       "mean": 1.3519717331352867,
+       "n": 9141,
+       "p50": 1.0135831443207197,
+       "p90": 1.0365704193553158,
+       "p99": 1.0842386317264305
+      },
+      "realized_over_manifest_free": {
+       "max": 292.1623246431531,
+       "mean": 1.9684548355380938,
+       "n": 9141,
+       "p50": 1.5173409412503278,
+       "p90": 1.5879538411081346,
+       "p99": 1.6745194069137643
+      },
+      "trips": 9141
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6519054351082467,
+       "mean": 1.4600060838620015,
+       "n": 11726,
+       "p50": 1.4938027490318835,
+       "p90": 1.551696194374611,
+       "p99": 1.6042640019237833
+      },
+      "hour": 8,
+      "realized_over_class_free": {
+       "max": 212.54784716640012,
+       "mean": 1.3593238828369534,
+       "n": 11726,
+       "p50": 1.0344896074096581,
+       "p90": 1.0821708764186169,
+       "p99": 1.190976364845128
+      },
+      "realized_over_manifest_free": {
+       "max": 317.7292775543075,
+       "mean": 1.9798402340939474,
+       "n": 11726,
+       "p50": 1.5480370683647362,
+       "p90": 1.6519689681846284,
+       "p99": 1.8199370820910599
+      },
+      "trips": 11726
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6439412367039707,
+       "mean": 1.4504468492162053,
+       "n": 551,
+       "p50": 1.4799721239113528,
+       "p90": 1.5458078251211003,
+       "p99": 1.6003965589850304
+      },
+      "hour": 9,
+      "realized_over_class_free": {
+       "max": 97.47748059730051,
+       "mean": 1.25494898097962,
+       "n": 551,
+       "p50": 1.0071117930572264,
+       "p90": 1.045129622820943,
+       "p99": 1.200017137335227
+      },
+      "realized_over_manifest_free": {
+       "max": 149.1006809331306,
+       "mean": 1.8372651313421915,
+       "n": 551,
+       "p50": 1.5006187822341648,
+       "p90": 1.574017529490167,
+       "p99": 1.8583026245791439
+      },
+      "trips": 551
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4565793448511068,
+       "n": 6823,
+       "p50": 1.4908377063435196,
+       "p90": 1.5503916342930841,
+       "p99": 1.6037342848255776
+      },
+      "hour": 10,
+      "realized_over_class_free": {
+       "max": 123.5564030338289,
+       "mean": 1.179451000008517,
+       "n": 6823,
+       "p50": 1.0060359940982433,
+       "p90": 1.021578954294256,
+       "p99": 1.0736042553716405
+      },
+      "realized_over_manifest_free": {
+       "max": 184.6995262314432,
+       "mean": 1.7200063207153757,
+       "n": 6823,
+       "p50": 1.5024567939326527,
+       "p90": 1.5680841587275745,
+       "p99": 1.6549615021945354
+      },
+      "trips": 6823
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6003977819059385,
+       "mean": 1.4561449945945908,
+       "n": 307,
+       "p50": 1.4846160124376193,
+       "p90": 1.5431072839310198,
+       "p99": 1.5862956042790013
+      },
+      "hour": 11,
+      "realized_over_class_free": {
+       "max": 1.051894938654683,
+       "mean": 1.0034948409904092,
+       "n": 307,
+       "p50": 1.001699672692532,
+       "p90": 1.012916889990323,
+       "p99": 1.0470901114546827
+      },
+      "realized_over_manifest_free": {
+       "max": 1.608521637484382,
+       "mean": 1.461171875304542,
+       "n": 307,
+       "p50": 1.487208785382943,
+       "p90": 1.5524472719565368,
+       "p99": 1.6019840654204007
+      },
+      "trips": 307
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4432079312387067,
+       "n": 6852,
+       "p50": 1.4667814175758942,
+       "p90": 1.5459785776088302,
+       "p99": 1.603316037673762
+      },
+      "hour": 13,
+      "realized_over_class_free": {
+       "max": 1.133648519369702,
+       "mean": 1.0048293320488335,
+       "n": 6852,
+       "p50": 1.0036897317972657,
+       "p90": 1.016718748497948,
+       "p99": 1.042883792156541
+      },
+      "realized_over_manifest_free": {
+       "max": 1.8469088678962993,
+       "mean": 1.4502840787911153,
+       "n": 6852,
+       "p50": 1.4733950008343328,
+       "p90": 1.555513993964697,
+       "p99": 1.6175056149733256
+      },
+      "trips": 6852
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6388550174044338,
+       "mean": 1.4377593794860668,
+       "n": 278,
+       "p50": 1.465748292843958,
+       "p90": 1.5382189208438704,
+       "p99": 1.589133286550588
+      },
+      "hour": 14,
+      "realized_over_class_free": {
+       "max": 1.0775637487458627,
+       "mean": 1.0032590888566342,
+       "n": 278,
+       "p50": 1.0027032651747305,
+       "p90": 1.0120345493513931,
+       "p99": 1.0386881891366102
+      },
+      "realized_over_manifest_free": {
+       "max": 1.661398386935518,
+       "mean": 1.4422578996600683,
+       "n": 278,
+       "p50": 1.4687365888035828,
+       "p90": 1.5423856281019754,
+       "p99": 1.5969047051540393
+      },
+      "trips": 278
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6519054351082467,
+       "mean": 1.4440080401853854,
+       "n": 2295,
+       "p50": 1.4681220927221497,
+       "p90": 1.5450271212380218,
+       "p99": 1.6063712029552937
+      },
+      "hour": 15,
+      "realized_over_class_free": {
+       "max": 1.1231569619928217,
+       "mean": 1.00175218625206,
+       "n": 2295,
+       "p50": 1.0014745380084404,
+       "p90": 1.0101471090946437,
+       "p99": 1.0396632241810444
+      },
+      "realized_over_manifest_free": {
+       "max": 1.7012129381026508,
+       "mean": 1.4466351896926442,
+       "n": 2295,
+       "p50": 1.4719343939464804,
+       "p90": 1.5506305912557954,
+       "p99": 1.6115902022194095
+      },
+      "trips": 2295
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6383751529648687,
+       "mean": 1.4316967706969845,
+       "n": 83,
+       "p50": 1.45299030549206,
+       "p90": 1.5205880983276752,
+       "p99": 1.5755448949526092
+      },
+      "hour": 16,
+      "realized_over_class_free": {
+       "max": 1.0507750720724904,
+       "mean": 1.0001131007255364,
+       "n": 83,
+       "p50": 1.000882121800004,
+       "p90": 1.0070301604358383,
+       "p99": 1.0135111769375846
+      },
+      "realized_over_manifest_free": {
+       "max": 1.6429024615539727,
+       "mean": 1.4323653986448504,
+       "n": 83,
+       "p50": 1.46316176578974,
+       "p90": 1.5233231832494332,
+       "p99": 1.580715964692977
+      },
+      "trips": 83
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4438492455277803,
+       "n": 9272,
+       "p50": 1.4668128925710602,
+       "p90": 1.546825842784559,
+       "p99": 1.604005317134245
+      },
+      "hour": 17,
+      "realized_over_class_free": {
+       "max": 1.2299397965692693,
+       "mean": 1.0084807470974992,
+       "n": 9272,
+       "p50": 1.006545202551198,
+       "p90": 1.023745222932736,
+       "p99": 1.0582243890714345
+      },
+      "realized_over_manifest_free": {
+       "max": 1.9279685986354742,
+       "mean": 1.456202511993423,
+       "n": 9272,
+       "p50": 1.4789788814100897,
+       "p90": 1.5619089178365428,
+       "p99": 1.625262269818517
+      },
+      "trips": 9272
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.6479786052819483,
+       "mean": 1.4412650888803524,
+       "n": 9384,
+       "p50": 1.4662502953162302,
+       "p90": 1.5456026189249685,
+       "p99": 1.6026535135796653
+      },
+      "hour": 18,
+      "realized_over_class_free": {
+       "max": 1.3280798667162965,
+       "mean": 1.0082654394729382,
+       "n": 9384,
+       "p50": 1.0064573437851614,
+       "p90": 1.0231656155627649,
+       "p99": 1.0548410732586282
+      },
+      "realized_over_manifest_free": {
+       "max": 1.759629171362083,
+       "mean": 1.4532841055894665,
+       "n": 9384,
+       "p50": 1.4793852013682454,
+       "p90": 1.5602719837303498,
+       "p99": 1.622026175831492
+      },
+      "trips": 9384
+     },
+     {
+      "class_free_over_manifest_free": {
+       "max": 1.631596102312324,
+       "mean": 1.4421034727830666,
+       "n": 384,
+       "p50": 1.4672746576967821,
+       "p90": 1.5396894352421469,
+       "p99": 1.597717616713006
+      },
+      "hour": 19,
+      "realized_over_class_free": {
+       "max": 1.0595427684582364,
+       "mean": 1.00218557918867,
+       "n": 384,
+       "p50": 1.002096142507091,
+       "p90": 1.0133941962350774,
+       "p99": 1.0362891636538507
+      },
+      "realized_over_manifest_free": {
+       "max": 1.6513284307893563,
+       "mean": 1.445443414496859,
+       "n": 384,
+       "p50": 1.472632608083163,
+       "p90": 1.544576883734946,
+       "p99": 1.6061868262164256
+      },
+      "trips": 384
+     }
+    ],
+    "definition": "manifest free = sum of route_costs (length / link speed); class free = sum of length / min(car class speed, link speed); realized = road exit - offer (includes source queueing and intersection service)"
+   }
+  },
+  "access_city": [
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      39920.36096,
+      40000.0,
+      21689.08774468438
+     ],
+     "composite": [
+      34653.135019999994,
+      36130.166095,
+      17234.875563588645
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962266
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 25200.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      39908.66832,
+      40000.0,
+      21627.61041529012
+     ],
+     "composite": [
+      34646.11943599999,
+      36130.166095,
+      17197.989165952087
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962266
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 28800.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      23891.031550627915
+     ],
+     "composite": [
+      33426.5437015,
+      36007.9211425,
+      18137.217401267306
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      26552.64505,
+      36058.11481,
+      10451.723706412373
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 43200.0
+   },
+   {
+    "resident_weighted_mean": {
+     "bike": [
+      18812.83153,
+      19955.9496,
+      9470.23328927316
+     ],
+     "car": [
+      40000.0,
+      40000.0,
+      23866.60973922822
+     ],
+     "composite": [
+      34700.918444,
+      36130.166095,
+      18541.388760314945
+     ],
+     "noncar": [
+      18589.21626,
+      19955.9496,
+      7931.116961916354
+     ],
+     "transit": [
+      31650.14402,
+      36547.09462,
+      12127.021489962262
+     ],
+     "walk": [
+      8425.6844,
+      12671.64104,
+      4756.752394170798
+     ]
+    },
+    "t": 63000.0
+   }
+  ],
+  "contract": {
+   "requested": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 5190,
+    "bike": 12348,
+    "transit": 30346,
+    "model_unsupported": 0
+   },
+   "supported": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 3340,
+    "bike": 5428,
+    "transit": 27656,
+    "model_unsupported": 0
+   },
+   "completed": {
+    "car": 71370,
+    "intrazonal": 746,
+    "legacy_bus": 0,
+    "walk": 3340,
+    "bike": 5428,
+    "transit": 27656,
+    "model_unsupported": 0
+   },
+   "total_requested": 120000,
+   "supported_share": 0.9045,
+   "completed_share": 0.9045
+  }
+ }
+]
