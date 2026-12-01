@@ -1,6 +1,8 @@
 //! E1 finite marked conditional generator and actual cell-rank consumer.
 //! Exact representation on the registered ordered fixture, not a mesoscopic limit.
 use super::*;
+#[path = "balanced_quotient.rs"]
+mod balanced_quotient;
 const DENS: [u64; 4] = [16, 64, 256, 1024];
 const PARTITIONS: [usize; 3] = [1, 2, 4];
 
@@ -759,3 +761,5 @@ mod tests {
         assert!(runs[3]["x_error_m"].as_f64().unwrap() < runs[0]["x_error_m"].as_f64().unwrap());
     }
 }
+
+pub(super) fn balanced_matrix(workers:usize)->Res<Value>{balanced_quotient::matrix(workers)}
