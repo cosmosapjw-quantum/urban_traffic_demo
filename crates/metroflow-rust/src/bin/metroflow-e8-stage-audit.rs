@@ -1,4 +1,6 @@
-//! Native exact port of tools/research/check_v03_retirement_observers_20261127.py.
+#[path = "e8_stage_audit/census.rs"]
+mod census;
+// Native exact port of tools/research/check_v03_retirement_observers_20261127.py.
 use rayon::prelude::*;
 use serde_json::{json, Value};
 use std::{
@@ -217,10 +219,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a = std::env::args().collect::<Vec<_>>();
     let out = match a.as_slice() {
         [_, m, w] if m == "oracle" => oracle(w.parse()?),
+        [_, m, p, w] if m == "census" => census::run(p,w.parse()?)?,
         [_, m, mode] if m == "stage" => _metroflow_rust::e8_stage_probe(mode)?,
         _ => {
             return Err(
-                "usage: metroflow-e8-stage-audit oracle 1|4 OR stage wide|packed|avx".into(),
+                "usage: metroflow-e8-stage-audit oracle 1|4 OR stage wide|packed|avx|dict|dict-avx OR census CHECKPOINT 1|4".into(),
             )
         }
     };

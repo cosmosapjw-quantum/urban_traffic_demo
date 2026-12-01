@@ -2664,6 +2664,9 @@ pub fn recover_native_checkpoint(manifest:serde_json::Value,threads:usize,path:&
     }
     let j=journey_debug(&state.value.journey);
     out["journey_records"]=json!({"enter":j.counts[0],"egress":j.counts[1],"internal":j.counts[2],"history":j.counts[3],"nonempty_histories":j.nonempty_histories,"dynamic_bytes":journey_storage_bytes(&state.value.journey),"history_bytes":state.value.journey.6.iter().map(|h|h.storage_bytes()).sum::<usize>(),"stage_bytes":[state.value.journey.1.storage_bytes(),state.value.journey.2.storage_bytes(),state.value.journey.3.storage_bytes()]});
+    if std::env::var("METROFLOW_NATIVE_STAGE_DICTIONARY").as_deref()==Ok("1") {
+        out["sealed_access_blocks"]=json!([state.value.journey.1.sealed_block_count(),state.value.journey.2.sealed_block_count(),state.value.journey.3.sealed_block_count()]);
+    }
     let (owner,scratch)=state.value.road.compact_decode_envelope();let (old_owner,old_scratch)=state.value.road.legacy_decode_envelope();
     let (dictionary_owner,dictionary_scratch)=state.value.road.compact_decode_envelope_version(true);
     out["decode_envelopes"]=json!({"compact_owner_bytes":owner,"compact_validation_scratch_bytes":scratch,"dictionary_owner_bytes":dictionary_owner,"dictionary_validation_scratch_bytes":dictionary_scratch,"historical_legacy_owner_estimate_bytes":old_owner,"historical_legacy_validation_scratch_bytes":old_scratch});

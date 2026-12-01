@@ -27,20 +27,73 @@ pub(crate) fn packed_stage_enabled()->bool{
     cfg!(all(feature="native-cli",not(feature="python-extension"))) &&
         std::env::var_os("METROFLOW_NATIVE_PACKED_STAGE").as_deref()==Some(std::ffi::OsStr::new("1"))
 }
-pub(crate) enum Rows { Wide(Vec<Access>), Packed(Vec<PackedAccess>) }
+// Sealed full blocks only. Each row holds 4+8+1+1 bytes; the two
+// sorted dictionaries follow the row array in the same byte allocation.
+#[derive(Clone)]
+pub(crate) struct SealedAccess {
+    data: Vec<u8>,
+    births: usize,
+}
+impl SealedAccess {
+    const STRIDE:usize=14;
+    const EXTRA:usize=std::mem::size_of::<Self>()+ALLOCATION_PADDING;
+    fn bytes(&self)->usize {self.data.capacity()+Self::EXTRA}
+    fn get(&self,i:usize)->Access {
+        assert!(i<BLOCK_ROWS);
+        let a=i*Self::STRIDE;
+        let leg=u32::from_le_bytes(self.data[a..a+4].try_into().unwrap()) as usize;
+        let m=u64::from_le_bytes(self.data[a+4..a+12].try_into().unwrap());
+        let base=BLOCK_ROWS*Self::STRIDE;
+        let b=base+8*self.data[a+12] as usize;
+        let d=base+8*(self.births+self.data[a+13] as usize);
+        (leg,f64::from_bits(m),f64::from_bits(u64::from_le_bytes(self.data[b..b+8].try_into().unwrap())),
+         f64::from_bits(u64::from_le_bytes(self.data[d..d+8].try_into().unwrap())))
+    }
+    fn unique(a:&mut [u64;BLOCK_ROWS])->usize{
+        a.sort_unstable();
+        let mut n=1;
+        for i in 1..a.len(){if a[i]!=a[n-1]{a[n]=a[i];n+=1}}
+        n
+    }
+    fn try_seal(rows:&Vec<PackedAccess>)->Option<Box<Self>>{
+        if rows.len()!=BLOCK_ROWS{return None}
+        let mut births=[0u64;BLOCK_ROWS];let mut delays=[0u64;BLOCK_ROWS];
+        for (i,r) in rows.iter().enumerate(){births[i]=r.birth;delays[i]=r.delay;}
+        let nb=Self::unique(&mut births);let nd=Self::unique(&mut delays);
+        let len=Self::STRIDE*BLOCK_ROWS+8*(nb+nd);
+        let raw=rows.capacity()*std::mem::size_of::<PackedAccess>();
+        if len+Self::EXTRA>=raw{return None}
+        let mut data=Vec::new();data.try_reserve_exact(len).ok()?;
+        if data.capacity()+Self::EXTRA>=raw{return None}
+        for r in rows {
+            let l=r.leg;let m=r.mass;let b=r.birth;let d=r.delay;
+            data.extend_from_slice(&l.to_le_bytes());data.extend_from_slice(&m.to_le_bytes());
+            data.push(u8::try_from(births[..nb].binary_search(&b).ok()?).ok()?);
+            data.push(u8::try_from(delays[..nd].binary_search(&d).ok()?).ok()?);
+        }
+        for &x in births[..nb].iter().chain(delays[..nd].iter()){data.extend_from_slice(&x.to_le_bytes())}
+        assert_eq!(data.len(),len);
+        Some(Box::new(Self{data,births:nb}))
+    }
+}
+fn sealed_stage_enabled()->bool{
+    packed_stage_enabled() && std::env::var_os("METROFLOW_NATIVE_STAGE_DICTIONARY").as_deref()==Some(std::ffi::OsStr::new("1"))
+}
+pub(crate) enum Rows { Wide(Vec<Access>), Packed(Vec<PackedAccess>), Sealed(Box<SealedAccess>) }
 impl Clone for Rows {
     fn clone(&self)->Self{
         match self{
             Self::Wide(v)=>{let mut x=Vec::with_capacity(v.capacity());x.extend_from_slice(v);Self::Wide(x)}
             Self::Packed(v)=>{let mut x=Vec::with_capacity(v.capacity());x.extend_from_slice(v);Self::Packed(x)}
+            Self::Sealed(v)=>Self::Sealed(v.clone())
         }
     }
 }
 #[derive(Clone)]
-pub(crate) enum RowIter<'a>{Wide(std::slice::Iter<'a,Access>),Packed(std::slice::Iter<'a,PackedAccess>)}
+pub(crate) enum RowIter<'a>{Wide(std::slice::Iter<'a,Access>),Packed(std::slice::Iter<'a,PackedAccess>),Sealed(&'a SealedAccess,usize)}
 impl Iterator for RowIter<'_>{
     type Item=Access;
-    fn next(&mut self)->Option<Access>{match self{Self::Wide(v)=>v.next().copied(),Self::Packed(v)=>v.next().copied().map(PackedAccess::decode)}}
+    fn next(&mut self)->Option<Access>{match self{Self::Wide(v)=>v.next().copied(),Self::Packed(v)=>v.next().copied().map(PackedAccess::decode),Self::Sealed(v,i)=>{if *i>=BLOCK_ROWS{None}else{let r=v.get(*i);*i+=1;Some(r)}}}}
 }
 impl Rows{
     fn with_capacity(n:usize,packed:bool)->Self{
@@ -50,31 +103,38 @@ impl Rows{
         if packed{let mut v=Vec::new();v.try_reserve_exact(n)?;Ok(Self::Packed(v))}
         else{let mut v=Vec::new();v.try_reserve_exact(n)?;Ok(Self::Wide(v))}
     }
-    fn packed(&self)->bool{matches!(self,Self::Packed(_))}
-    pub(crate) fn len(&self)->usize{match self{Self::Wide(v)=>v.len(),Self::Packed(v)=>v.len()}}
+    fn packed(&self)->bool{!matches!(self,Self::Wide(_))}
+    pub(crate) fn len(&self)->usize{match self{Self::Wide(v)=>v.len(),Self::Packed(v)=>v.len(),Self::Sealed(_)=>BLOCK_ROWS}}
     fn is_empty(&self)->bool{self.len()==0}
-    fn capacity(&self)->usize{match self{Self::Wide(v)=>v.capacity(),Self::Packed(v)=>v.capacity()}}
-    fn payload_bytes(&self)->usize{self.capacity()*if self.packed(){28}else{std::mem::size_of::<Access>()}}
-    fn iter(&self)->RowIter<'_>{match self{Self::Wide(v)=>RowIter::Wide(v.iter()),Self::Packed(v)=>RowIter::Packed(v.iter())}}
-    pub(crate) fn wide_iter(&self)->std::slice::Iter<'_,Access>{match self{Self::Wide(v)=>v.iter(),Self::Packed(_)=>panic!("packed access is incompatible with borrowed research sorting")}}
-    fn get(&self,i:usize)->Option<Access>{match self{Self::Wide(v)=>v.get(i).copied(),Self::Packed(v)=>v.get(i).copied().map(PackedAccess::decode)}}
+    fn capacity(&self)->usize{match self{Self::Wide(v)=>v.capacity(),Self::Packed(v)=>v.capacity(),Self::Sealed(_)=>BLOCK_ROWS}}
+    fn payload_bytes(&self)->usize{match self{Self::Sealed(v)=>v.bytes(),Self::Packed(v)=>28*v.capacity(),Self::Wide(v)=>std::mem::size_of::<Access>()*v.capacity()}}
+    fn iter(&self)->RowIter<'_>{self.iter_from(0)}
+    pub(crate) fn wide_iter(&self)->std::slice::Iter<'_,Access>{match self{Self::Wide(v)=>v.iter(),Self::Packed(_)|Self::Sealed(_)=>panic!("packed access is incompatible with borrowed research sorting")}}
+    fn get(&self,i:usize)->Option<Access>{match self{Self::Wide(v)=>v.get(i).copied(),Self::Packed(v)=>v.get(i).copied().map(PackedAccess::decode),Self::Sealed(v)=>(i<BLOCK_ROWS).then(||v.get(i))}}
     fn last(&self)->Option<Access>{self.len().checked_sub(1).and_then(|i|self.get(i))}
-    fn iter_from(&self,skip:usize)->RowIter<'_>{match self{Self::Wide(v)=>RowIter::Wide(v[skip..].iter()),Self::Packed(v)=>RowIter::Packed(v[skip..].iter())}}
+    fn iter_from(&self,skip:usize)->RowIter<'_>{match self{Self::Wide(v)=>RowIter::Wide(v[skip..].iter()),Self::Packed(v)=>RowIter::Packed(v[skip..].iter()),Self::Sealed(v)=>{assert!(skip<=BLOCK_ROWS);RowIter::Sealed(v,skip)}}}
     fn count_due(&self,deadline:f64,avx:bool)->usize{
         #[cfg(target_arch="x86_64")]
         if avx {
-            if let Self::Packed(v)=self {
-                if std::is_x86_feature_detected!("avx"){
-                    // SAFETY: runtime AVX detection, bounded slices, copied
-                    // packed fields, no reference to unaligned fields.
-                    return unsafe{packed_due_avx(v,deadline)};
+            if std::is_x86_feature_detected!("avx"){
+                // SAFETY: runtime AVX detection and bounded by-value loads.
+                match self {
+                    Self::Packed(v)=>return unsafe{packed_due_avx(v,deadline)},
+                    Self::Sealed(v)=>return unsafe{sealed_due_avx(v,deadline)},
+                    Self::Wide(_)=>{}
                 }
             }
         }
         self.iter().filter(|a|a.2+a.3<=deadline).count()
     }
+    fn seal(&mut self){
+        if let Self::Packed(v)=self{
+            if let Some(d)=SealedAccess::try_seal(v){*self=Self::Sealed(d);}
+        }
+    }
     fn push(&mut self,row:Access){
         match self{
+            Self::Sealed(_)=>unreachable!("sealed full block cannot be appended"),
             Self::Wide(v)=>v.push(row),
             Self::Packed(v)=>{
                 if let Some(a)=PackedAccess::encode(row){v.push(a);return;}
@@ -109,6 +169,20 @@ unsafe fn packed_due_avx(rows:&[PackedAccess],deadline:f64)->usize{
         n+=(_mm256_movemask_pd(cmp) as u32).count_ones() as usize;
     }
     n+chunks.remainder().iter().filter(|p|{let a=p.decode();a.2+a.3<=deadline}).count()
+}
+
+#[cfg(target_arch="x86_64")]
+#[target_feature(enable="avx")]
+unsafe fn sealed_due_avx(rows:&SealedAccess,deadline:f64)->usize{
+    use std::arch::x86_64::*;
+    let mut n=0;
+    let limit=_mm256_set1_pd(deadline);
+    for i in (0..BLOCK_ROWS).step_by(4){
+        let [a,b,c,d]=[rows.get(i),rows.get(i+1),rows.get(i+2),rows.get(i+3)];
+        let r=_mm256_add_pd(_mm256_setr_pd(a.2,b.2,c.2,d.2),_mm256_setr_pd(a.3,b.3,c.3,d.3));
+        n+=(_mm256_movemask_pd(_mm256_cmp_pd::<{_CMP_LE_OQ}>(r,limit))as u32).count_ones()as usize;
+    }
+    n
 }
 
 pub(crate) struct Block {
@@ -172,12 +246,13 @@ pub(crate) struct StageQueue {
     payload_bytes: usize,
     capacity_rows: usize,
     packed:bool,
+    sealed:bool,
 }
 impl Default for StageQueue {
-    fn default()->Self{Self{blocks:Vec::new(),len:0,payload_bytes:0,capacity_rows:0,packed:packed_stage_enabled()}}
+    fn default()->Self{Self{blocks:Vec::new(),len:0,payload_bytes:0,capacity_rows:0,packed:packed_stage_enabled(),sealed:sealed_stage_enabled()}}
 }
 impl StageQueue {
-    #[cfg(test)] pub(crate) fn new_packed()->Self {Self{packed:true,..Self::default()}}
+    #[cfg(test)] pub(crate) fn new_packed()->Self {Self{packed:true,sealed:false,..Self::default()}}
     pub(crate) fn new() -> Self {
         Self::default()
     }
@@ -190,6 +265,8 @@ impl StageQueue {
     pub(crate) fn capacity(&self) -> usize {
         self.capacity_rows
     }
+    #[cfg(feature="native-cli")]
+    pub(crate) fn sealed_block_count(&self)->usize{self.blocks.iter().filter(|b|matches!(b.rows,Rows::Sealed(_))).count()}
     pub(crate) fn block_count(&self) -> usize {
         self.blocks.len()
     }
@@ -275,6 +352,7 @@ impl StageQueue {
         let block = Arc::make_mut(head);
         block.sorted_leg &= block.rows.last().is_none_or(|a|a.0<=row.0);
         block.rows.push(row);
+        if self.sealed && block.rows.len()==BLOCK_ROWS{block.rows.seal();}
         let ready = row.2 + row.3;
         block.min_ready = block.min_ready.min(ready);
         block.max_ready = block.max_ready.max(ready);
@@ -456,6 +534,7 @@ impl StageQueue {
             block.push(row);
             if block.len()==BLOCK_ROWS
                 || (block_index==full && tail!=0 && block.len()==tail) {
+                if self.sealed && block.len()==BLOCK_ROWS{block.seal();}
                 new_blocks.push(Arc::new(Block::new(std::mem::replace(&mut block,Rows::with_capacity(0,self.packed)))));
                 block_index+=1;
             }
@@ -755,19 +834,20 @@ mod exact_packed_access_tests {
 #[cfg(feature="native-cli")]
 pub fn e8_stage_probe(mode:&str)->CoreResult<serde_json::Value>{
     use sha2::{Digest,Sha256};
-    if !["wide","packed","avx"].contains(&mode){return Err(CoreError::value("stage mode"))}
-    let avx=mode=="avx";
+    if !["wide","packed","avx","dict","dict-avx"].contains(&mode){return Err(CoreError::value("stage mode"))}
+    let avx=mode=="avx"||mode=="dict-avx";
     let available=cfg!(target_arch="x86_64") && {
         #[cfg(target_arch="x86_64")] {std::is_x86_feature_detected!("avx")}
         #[cfg(not(target_arch="x86_64"))] {false}
     };
     if avx&&!available{return Err(CoreError::value("AVX unavailable"))}
-    let mut q=StageQueue{packed:mode!="wide",..StageQueue::default()};
+    let mut q=StageQueue{packed:mode!="wide",sealed:mode.starts_with("dict"),..StageQueue::default()};
     let n=262144usize;
     for i in 0..n{
         q.push((i%918450, f64::from_bits(0x3ff0000000000000+(i%31) as u64),(i%127)as f64/4.,(i%61)as f64/8.));
     }
     let storage=q.storage_bytes();let cap=q.capacity();let blocks=q.block_count();
+    let sealed_blocks=q.blocks.iter().filter(|b|matches!(b.rows,Rows::Sealed(_))).count();
     let mut checks=0usize;let mut lanes=0usize;let mut counts=Vec::new();
     for j in 0..32{
         let t=std::hint::black_box(5.+j as f64*0.75);
@@ -782,9 +862,11 @@ pub fn e8_stage_probe(mode:&str)->CoreResult<serde_json::Value>{
     let digest=format!("{:x}",hash.finalize());
     let mut hash=Sha256::new();
     for a in q.iter(){for x in [a.0 as u64,a.1.to_bits(),a.2.to_bits(),a.3.to_bits()]{hash.update(x.to_le_bytes());}}
-    Ok(serde_json::json!({"mode":mode,"rows":n,"capacity_rows":cap,"blocks":blocks,"retained_bytes":storage,
+    let mut out=serde_json::json!({"mode":mode,"rows":n,"capacity_rows":cap,"blocks":blocks,"retained_bytes":storage,
       "query_count":checks,"due_counts":counts,"retired":retired,"surviving":q.len(),"retired_sha256":digest,
-      "survivor_sha256":format!("{:x}",hash.finalize()),"avx_lanes":lanes,"scope":"actual StageQueue append, mixed readiness counts and stable retirement; no city performance claim"}))
+      "survivor_sha256":format!("{:x}",hash.finalize()),"avx_lanes":lanes,"scope":"actual StageQueue append, mixed readiness counts and stable retirement; no city performance claim"});
+    if mode.starts_with("dict"){out["sealed_blocks"]=serde_json::json!(sealed_blocks);}
+    Ok(out)
 }
 #[cfg(test)]
 mod e8_avx_tests{
@@ -805,5 +887,52 @@ mod e8_avx_tests{
                 assert_eq!(q.due_count_mode(t,true),expected);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod sealed_dictionary_tests{
+    use super::*;
+    fn bits(a:Access)->(usize,u64,u64,u64){(a.0,a.1.to_bits(),a.2.to_bits(),a.3.to_bits())}
+    fn candidate()->StageQueue {StageQueue{sealed:true,..StageQueue::new_packed()}}
+    #[test]fn full_cardinality_fallback_and_bit_codes(){
+        let mut q=candidate();
+        for i in 0..256{q.push((i,1.,f64::from_bits(i as u64),f64::from_bits(i as u64+1000)));}
+        assert!(matches!(q.blocks[0].rows,Rows::Packed(_)));
+        let mut p=candidate();let mut w=StageQueue::new_packed();
+        let v=[0,1,0x8000000000000000,0x7ff8000000001234,0x7fefffffffffffff];
+        for i in 0..256{let r=(i,1.,f64::from_bits(v[i%5]),f64::from_bits(v[(i+1)%5]));p.push(r);w.push(r);}
+        assert!(matches!(p.blocks[0].rows,Rows::Sealed(_)));
+        assert_eq!(p.iter().map(bits).collect::<Vec<_>>(),w.iter().map(bits).collect::<Vec<_>>());
+        assert!(!p.valid_at(256,10.));
+    }
+    #[test]fn sealed_repack_and_avx_preserve_all_retirement_callbacks(){
+        let mut q=candidate();let mut p=StageQueue::new_packed();
+        for i in 0..(192*256+7){let r=(i,1.,0.,if i%16==0 {20.}else{0.});q.push(r);p.push(r);}
+        for t in [0.,0.1,10.,20.]{assert_eq!(q.due_count_mode(t,true),p.due_count_mode(t,false));}
+        let source=q.clone();let mut x=vec![];let mut y=vec![];
+        assert_eq!(q.retire_due(1.,|r|x.push(bits(*r))),p.retire_due(1.,|r|y.push(bits(*r))));
+        assert_eq!(x,y);assert_eq!(q.iter().map(bits).collect::<Vec<_>>(),p.iter().map(bits).collect::<Vec<_>>());
+        assert_eq!(source.len(),192*256+7);
+        for i in 0..600{let r=(i,0.25,5.,10.);q.push(r);p.push(r);}
+        assert_eq!(q.iter().map(bits).collect::<Vec<_>>(),p.iter().map(bits).collect::<Vec<_>>());
+    }
+
+    #[test]
+    fn sealed_full_blocks_preserve_order_and_reduce_real_payload(){
+        let mut q=candidate();let mut p=StageQueue::new_packed();
+        for i in 0..4097{
+            let r=(i,f64::from_bits(0x3ff0000000000000+i as u64),if i%2==0{-0.}else{0.},(i%5)as f64);
+            let upper=q.append_upper_bytes(1);
+            q.push(r);p.push(r);
+            assert!(q.storage_bytes()<=upper);
+        }
+        assert_eq!(q.iter().map(bits).collect::<Vec<_>>(),p.iter().map(bits).collect::<Vec<_>>());
+        assert!(q.storage_bytes()+4096*10<p.storage_bytes(),"sealed dictionary must reduce actual charged payload");
+        let source=q.clone();let mut x=vec![];let mut y=vec![];
+        assert_eq!(q.retire_due(2.,|r|x.push(bits(*r))),p.retire_due(2.,|r|y.push(bits(*r))));
+        assert_eq!(x,y);
+        assert_eq!(q.iter().map(bits).collect::<Vec<_>>(),p.iter().map(bits).collect::<Vec<_>>());
+        assert_eq!(source.len(),4097);
     }
 }
