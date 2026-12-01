@@ -4,7 +4,7 @@ use rayon::prelude::*;
 use serde_json::{json, Value};
 use std::{
     fs::File,
-    io::{self, BufReader, Read, Seek},
+    io::{self, BufReader, Read},
     path::Path,
 };
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;

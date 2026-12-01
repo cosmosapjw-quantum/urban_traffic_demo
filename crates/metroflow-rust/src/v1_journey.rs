@@ -3567,6 +3567,20 @@ pub fn allocation_probe_outlet_and_wire()->CoreResult<[u64;2]>{
 }
 #[cfg(test)]mod journey_batch_wire_tests{
  use super::*;
+ #[test]fn exact_sealed_access_preserves_scalar_and_batched_snapshot_wire(){
+  let mut packed=StageQueue::new_packed();let mut sealed=StageQueue::new_sealed();
+  for i in 0..8193{let a=(i%17,f64::from_bits(0x3ff0000000000000+(i%13)as u64),if i%2==0{-0.0}else{1.},(i%29)as f64);packed.push(a);sealed.push(a);}
+  assert_eq!(sealed.sealed_block_count(),32);
+  assert!(sealed.storage_bytes()<packed.storage_bytes());
+  // Move a genuinely sealed owner through the actual checkpoint writer.
+  let build=|a| (2000.,a,StageQueue::new(),StageQueue::new(),vec![0.;17],vec![0.;17],(0..17).map(|_|ReceiptHistory::new()).collect(),vec![0.;17]);
+  let p=build(packed);let d=build(sealed);
+  let (mut pb,mut db,mut sb)=(vec![],vec![],vec![]);
+  NativeJourneyCore::write_snapshot_batched(&mut pb,&p).unwrap();
+  NativeJourneyCore::write_snapshot_batched(&mut db,&d).unwrap();
+  NativeJourneyCore::write_snapshot_scalar(&mut sb,&d).unwrap();
+  assert_eq!(pb,db);assert_eq!(pb,sb);
+ }
  #[test]fn exact_packed_access_preserves_scalar_and_batched_snapshot_wire(){
   let mut wide=StageQueue::new();let mut packed=StageQueue::new_packed();
   for i in 0..4097{let a=(i%17,f64::from_bits(0x3ff0000000000000+(i%13)as u64),if i%2==0{-0.0}else{1.},(i%29)as f64);wide.push(a);packed.push(a);}

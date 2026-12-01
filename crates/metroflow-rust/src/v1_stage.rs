@@ -253,6 +253,7 @@ impl Default for StageQueue {
 }
 impl StageQueue {
     #[cfg(test)] pub(crate) fn new_packed()->Self {Self{packed:true,sealed:false,..Self::default()}}
+    #[cfg(test)] pub(crate) fn new_sealed()->Self {Self{sealed:true,..Self::new_packed()}}
     pub(crate) fn new() -> Self {
         Self::default()
     }
