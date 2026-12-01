@@ -1331,6 +1331,8 @@ pub mod frozen_city;
 #[cfg(feature="native-cli")]
 pub mod v1_prepare_city;
 #[cfg(feature="native-cli")]
+pub mod qim_mm_prepare;
+#[cfg(feature="native-cli")]
 pub mod causal;
 #[cfg(feature="native-cli")]
 pub mod causal_routing;

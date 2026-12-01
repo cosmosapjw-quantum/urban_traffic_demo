@@ -29,6 +29,9 @@ use std::collections::{BTreeMap, BinaryHeap};
 #[path = "v1_qim_route.rs"]
 mod v1_qim_route;
 pub(crate) use v1_qim_route::{QimRouter, RouteState, RoutingSpec};
+#[path = "v1_qim_mm.rs"]
+mod v1_qim_mm;
+pub(crate) use v1_qim_mm::MmState;
 
 pub const QIM_ENGINE_ID: &str = "qim-engine-v2";
 const GOLD: f64 = 0.618_033_988_749_894_9;
@@ -139,6 +142,9 @@ pub(crate) struct QimRunConfig {
     pub fair_merge: bool,
     /// Dynamic route choice of car trips (None: fixed routes).
     pub routing: Option<RoutingSpec>,
+    /// Multimodal layer: input path (spec `mm=<path>`) and its verified identity.
+    pub mm: Option<String>,
+    pub mm_id: Option<String>,
 }
 impl QimRunConfig {
     pub(crate) fn parse(spec: &str) -> CoreResult<Self> {
@@ -152,7 +158,7 @@ impl QimRunConfig {
         };
         let mut c = Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, replica: 1,
             freight: FreightPolicy::Consolidated { capacity_kg: 2000., max_stops: 20 },
-            holes_event: true, source_event: true, fair_merge: true, routing: None };
+            holes_event: true, source_event: true, fair_merge: true, routing: None, mm: None, mm_id: None };
         let (mut cap, mut stops, mut legacy) = (2000f64, 20usize, false);
         let (mut rspec, mut dynamic, mut rkeys) = (RoutingSpec::default(), false, false);
         for p in parts {
@@ -235,6 +241,12 @@ impl QimRunConfig {
                     };
                     rkeys = true;
                 }
+                "mm" => {
+                    if v.is_empty() {
+                        return Err(bad("QIM spec mm needs the multimodal input path"));
+                    }
+                    c.mm = Some(v.to_string());
+                }
                 "capacity_kg" => cap = v.parse().map_err(|_| bad("QIM spec capacity_kg"))?,
                 "max_stops" => stops = v.parse().map_err(|_| bad("QIM spec max_stops"))?,
                 _ => return Err(bad("QIM spec: unknown option")),
@@ -288,6 +300,9 @@ impl QimRunConfig {
             s.push(';');
             s.push_str(&r.canonical());
         }
+        if self.mm.is_some() {
+            s.push_str(&format!(";mm={}", self.mm_id.as_deref().unwrap_or("unverified")));
+        }
         s
     }
     fn identity(&self) -> String {
@@ -315,7 +330,23 @@ impl QimRunConfig {
         if let Some(r) = &self.routing {
             s.push_str(&r.identity());
         }
+        if self.mm.is_some() {
+            let id = self.mm_id.as_deref().unwrap_or("unverified");
+            s.push_str(&format!("+{}-{}", v1_qim_mm::MM_ID, &id[..id.len().min(12)]));
+        }
         s
+    }
+    /// Load and verify the multimodal input of spec `mm=` (identity and manifest binding).
+    pub(crate) fn load_mm(&mut self, manifest: &serde_json::Value) -> CoreResult<Option<serde_json::Value>> {
+        let Some(path) = self.mm.clone() else { return Ok(None) };
+        let bytes = std::fs::read(&path).map_err(|e| bad(format!("multimodal input {path}: {e}")))?;
+        let input: serde_json::Value = serde_json::from_slice(&bytes).map_err(|e| bad(e.to_string()))?;
+        let id = crate::qim_mm_prepare::verify_identity(&input)?;
+        if input["manifest_static_identity"] != manifest["static"]["identity"] {
+            return Err(bad("multimodal input built for another manifest"));
+        }
+        self.mm_id = Some(id);
+        Ok(Some(input))
     }
 }
 
@@ -394,6 +425,14 @@ enum Ev {
     BusDepart = 3,
     FreightRelease = 4,
     BusGroupArrive = 5,
+    // Multimodal layer (spec `mm=`): person release, arrival at a stop, completion; bus run start,
+    // bus at a stop (end of a road leg), bus departure after a dwell longer than the step.
+    MmRelease = 6,
+    MmAtStop = 7,
+    MmDone = 8,
+    MmRunStart = 9,
+    MmBusStop = 10,
+    MmBusDepart = 11,
 }
 impl Ev {
     fn from(x: u8) -> Self {
@@ -403,6 +442,12 @@ impl Ev {
             2 => Ev::Internal,
             3 => Ev::BusDepart,
             4 => Ev::FreightRelease,
+            6 => Ev::MmRelease,
+            7 => Ev::MmAtStop,
+            8 => Ev::MmDone,
+            9 => Ev::MmRunStart,
+            10 => Ev::MmBusStop,
+            11 => Ev::MmBusDepart,
             _ => Ev::BusGroupArrive,
         }
     }
@@ -489,6 +534,9 @@ pub(crate) struct QimEngine<'a> {
     /// Dynamic route choice (spec routing=dynamic), or link-cost observation for exports.
     router: Option<QimRouter>,
     route: Option<RouteState>,
+    /// Multimodal layer (spec mm=): the unsupported census kept for the attach, then the state.
+    mm_seed: Option<(Vec<usize>, Vec<u32>)>,
+    mm: Option<Box<MmState>>,
 }
 
 impl<'a> QimEngine<'a> {
@@ -517,8 +565,11 @@ impl<'a> QimEngine<'a> {
             .iter()
             .map(|l| if l.5 == 1 { tag_index.get(l.0.as_str()).copied() } else { None })
             .collect();
-        let (buses, people, freight, _cars) = engine.service.qim_export();
+        let (buses_all, people_all, freight, _cars) = engine.service.qim_export();
         let (bus_meta, freight_meta) = engine.journey.qim_service_meta();
+        // With the multimodal layer the legacy fixed-corridor groups are not used (their legs are
+        // multimodal transit persons; the corridors are the `original24` service candidate).
+        let (buses, people) = if cfg.mm.is_some() { (Vec::new(), Vec::new()) } else { (buses_all, people_all) };
         let mut bus_runs = Vec::new();
         for b in &buses {
             let tag = *tag_index
@@ -592,6 +643,8 @@ impl<'a> QimEngine<'a> {
             integerization: serde_json::Value::Null,
             router: None,
             route: None,
+            mm_seed: None,
+            mm: None,
         };
         s.integerize(&freight)?;
         Ok(s)
@@ -949,6 +1002,9 @@ impl<'a> QimEngine<'a> {
         self.persons_requested[2] = bus_persons;
         self.persons_requested[3] = unsupported_persons + unsupported_return;
         self.persons_unsupported[3] = self.persons_requested[3];
+        if self.cfg.mm.is_some() {
+            self.mm_seed = Some((uns_out.clone(), uns.clone()));
+        }
         for k in 0..self.tours.len() {
             let rel = self.tours[k].depart;
             self.schedule(rel, Ev::FreightRelease, k as u32);
@@ -1167,6 +1223,9 @@ impl<'a> QimEngine<'a> {
             if self.route.is_some() {
                 self.route_refresh(t);
             }
+            if self.mm.is_some() {
+                self.mm_access_due(t);
+            }
             let mut offers: Vec<QimAtom> = Vec::new();
             let mut due: Vec<(f64, u8, u32)> = Vec::new();
             // qim-engine-v2 with event-time sources: every event of the coming step is handled
@@ -1182,8 +1241,12 @@ impl<'a> QimEngine<'a> {
                 due.push((f64::from_bits(k), ev, id));
             }
             for (te, ev, id) in due {
+                let raw = te;
                 let te = te.max(t);
                 match Ev::from(ev) {
+                    e @ (Ev::MmRelease | Ev::MmAtStop | Ev::MmDone | Ev::MmRunStart | Ev::MmBusStop | Ev::MmBusDepart) => {
+                        self.mm_event(e, id, raw, t, &mut offers)?;
+                    }
                     Ev::Offer => {
                         if self.vtrips[id as usize].mode == 0 && self.routing_active() {
                             self.route_departure(id, te);
@@ -1302,7 +1365,9 @@ impl<'a> QimEngine<'a> {
                 let id = e.atom.id as usize;
                 self.vtrips[id].exit = e.end;
                 let v = self.vtrips[id];
-                if v.mode == 2 {
+                if v.mode == 2 && self.mm.is_some() {
+                    self.mm_bus_exit(id, e.end);
+                } else if v.mode == 2 {
                     for gk in self.groups_by_run[v.run as usize].clone() {
                         let g = self.bus_groups[gk as usize];
                         if g.boarded > g.completed {
@@ -1355,6 +1420,7 @@ impl<'a> QimEngine<'a> {
             return Err(bad("QIM vehicle ledger: offered != exited + on road"));
         }
         self.route_check()?;
+        self.mm_check()?;
         Ok(())
     }
 
@@ -1477,6 +1543,7 @@ impl<'a> QimEngine<'a> {
             f(&mut b, *done);
         }
         self.route_encode(&mut b);
+        self.mm_encode(&mut b);
         b
     }
 
@@ -1607,6 +1674,7 @@ impl<'a> QimEngine<'a> {
             ext.extend(dynamic_routes);
             rs.extra_routes = Arc::new(ext);
         }
+        self.mm_decode(bytes, &mut r.i)?;
         if r.i != bytes.len() { return Err(bad("QIM state trailing bytes")); }
         self.road_state = rs;
         // OD snapshot progress is not state: snapshots due by the last completed step start were
@@ -1706,6 +1774,7 @@ impl<'a> QimEngine<'a> {
                 "road_offer_to_exit": summary(road_tt)},
             "road_ledger_by_class": self.road_state.ledger,
             "road_totals": self.road_state.totals,
+            "multimodal": self.mm_report(),
         })
     }
 
@@ -1734,6 +1803,7 @@ impl<'a> QimEngine<'a> {
             "freight_tours_in_progress": self.trucks_dispatched - self.trucks_completed,
             "consignments_delivered": self.consignment_done.iter().filter(|d| !d.is_nan()).count(),
             "bus_passengers_onboard_or_egress": self.bus_groups.iter().map(|g| (g.boarded - g.completed) as u64).sum::<u64>(),
+            "multimodal_persons_by_state": self.mm_census(),
             "scheduled_events": self.heap.len(),
             "stuck_census": self.road.qim_stuck_census(rs),
         })
@@ -1781,7 +1851,9 @@ fn sha256_hex(bytes: &[u8]) -> String {
 /// Run the QIM identity from t=0 to `end_s` on an unchanged original manifest.
 /// `digest_at` lists times at which the canonical dynamic-state digest is recorded.
 pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str) -> CoreResult<serde_json::Value> {
-    let cfg = QimRunConfig::parse(law)?;
+    let mut cfg = QimRunConfig::parse(law)?;
+    let mm_input = cfg.load_mm(&manifest)?;
+    let mm_manifest = mm_input.as_ref().map(|_| manifest.clone());
     let mut routing = QimRouting::from_manifest(&manifest)?;
     // Route choice, or link-cost observation for the exports: METROFLOW_QIM_OD_TIMES=t1,t2,...
     // with METROFLOW_QIM_OD_OUT=path (time-dependent OD costs between route origins and
@@ -1794,7 +1866,7 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
             .collect::<CoreResult<Vec<_>>>()?,
         Err(_) => Vec::new(),
     };
-    let router = if cfg.routing.is_some() || !od_times.is_empty() || std::env::var("METROFLOW_QIM_TRIP_TABLE").is_ok() {
+    let router = if cfg.routing.is_some() || !od_times.is_empty() || std::env::var("METROFLOW_QIM_TRIP_TABLE").is_ok() || mm_input.is_some() {
         Some(QimRouter::from_manifest(&manifest)?)
     } else {
         None
@@ -1804,6 +1876,24 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
     let original_build_s = build_started.elapsed().as_secs_f64();
     let init_started = Instant::now();
     let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
+    // Multimodal layer before route choice (its bus legs are static route extensions); accessibility
+    // snapshots at METROFLOW_QIM_ACCESS_TIMES=t1,t2,..., written with the realized costs to
+    // METROFLOW_QIM_ACCESS_OUT.
+    if let (Some(inp), Some(man)) = (mm_input.as_ref(), mm_manifest.as_ref()) {
+        q.mm_attach(inp, man)?;
+        if let Ok(s) = std::env::var("METROFLOW_QIM_ACCESS_TIMES") {
+            let mut times = s
+                .split(',')
+                .filter(|x| !x.trim().is_empty())
+                .map(|x| x.trim().parse::<f64>().map_err(|_| bad("METROFLOW_QIM_ACCESS_TIMES")))
+                .collect::<CoreResult<Vec<_>>>()?;
+            times.sort_by(f64::total_cmp);
+            if let Some(mm) = q.mm.as_mut() {
+                mm.access_times = times;
+            }
+        }
+    }
+    drop(mm_manifest);
     if let Some(router) = router {
         q.attach_routing(router, cfg.routing.clone(), od_times)?;
     }
@@ -1880,6 +1970,22 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
     if let Ok(p) = std::env::var("METROFLOW_QIM_OD_OUT") {
         std::fs::write(&p, q.od_csv()).map_err(|e| bad(e.to_string()))?;
     }
+    if q.mm_active() {
+        let realized = q.mm_realized();
+        report["multimodal_realized"] = serde_json::json!({"outward_by_mode": realized["outward_by_mode"],
+            "route_cost_verification": realized["route_cost_verification"]});
+        if let Some(mm) = q.mm.as_ref() {
+            report["multimodal_access_city"] = serde_json::json!(mm.access_rows.iter().map(|r| serde_json::json!({"t": r["t"], "resident_weighted_mean": r["resident_weighted_mean"]})).collect::<Vec<_>>());
+        }
+        if let Ok(p) = std::env::var("METROFLOW_QIM_MM_TRIPS") {
+            std::fs::write(&p, q.mm_trips_csv()).map_err(|e| bad(e.to_string()))?;
+        }
+        if let Ok(p) = std::env::var("METROFLOW_QIM_ACCESS_OUT") {
+            let out = serde_json::json!({"snapshots": q.mm.as_ref().map(|m| m.access_rows.clone()), "realized": realized,
+                "budgets_s": [1800., 2700.], "tau_s": 1200., "measures": "per mode [cumulative jobs within 1800 s, within 2700 s, sum of jobs x exp(-cost/1200 s)]"});
+            std::fs::write(&p, serde_json::to_vec(&out).map_err(|e| bad(e.to_string()))?).map_err(|e| bad(e.to_string()))?;
+        }
+    }
     report["original_identity"] = serde_json::json!(engine.identity);
     report["calendar_legs"] = serde_json::json!(calendar_legs);
     report["calendar_totals_fluid"] = serde_json::json!([calendar_totals.0, calendar_totals.1, calendar_totals.2]);
@@ -1914,11 +2020,17 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
 
 /// Save the canonical dynamic state at `at_s` to `path` (fresh-process restart input).
 pub fn qim_save_state(manifest: serde_json::Value, at_s: f64, law: &str, path: &str) -> CoreResult<serde_json::Value> {
-    let cfg = QimRunConfig::parse(law)?;
+    let mut cfg = QimRunConfig::parse(law)?;
+    let mm_input = cfg.load_mm(&manifest)?;
+    let mm_manifest = mm_input.as_ref().map(|_| manifest.clone());
     let mut routing = QimRouting::from_manifest(&manifest)?;
-    let router = if cfg.routing.is_some() { Some(QimRouter::from_manifest(&manifest)?) } else { None };
+    let router = if cfg.routing.is_some() || mm_input.is_some() { Some(QimRouter::from_manifest(&manifest)?) } else { None };
     let (engine, _, _) = build_native_input(manifest, 1)?;
     let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
+    if let (Some(inp), Some(man)) = (mm_input.as_ref(), mm_manifest.as_ref()) {
+        q.mm_attach(inp, man)?;
+    }
+    drop(mm_manifest);
     if let Some(router) = router {
         q.attach_routing(router, cfg.routing.clone(), Vec::new())?;
     }
@@ -1934,11 +2046,17 @@ pub fn qim_save_state(manifest: serde_json::Value, at_s: f64, law: &str, path: &
 /// Fresh-process resume: rebuild registries from the manifest, decode the saved state,
 /// verify its digest round trip, then advance to `end_s`.
 pub fn qim_resume_state(manifest: serde_json::Value, path: &str, end_s: f64, law: &str) -> CoreResult<serde_json::Value> {
-    let cfg = QimRunConfig::parse(law)?;
+    let mut cfg = QimRunConfig::parse(law)?;
+    let mm_input = cfg.load_mm(&manifest)?;
+    let mm_manifest = mm_input.as_ref().map(|_| manifest.clone());
     let mut routing = QimRouting::from_manifest(&manifest)?;
-    let router = if cfg.routing.is_some() { Some(QimRouter::from_manifest(&manifest)?) } else { None };
+    let router = if cfg.routing.is_some() || mm_input.is_some() { Some(QimRouter::from_manifest(&manifest)?) } else { None };
     let (engine, _, _) = build_native_input(manifest, 1)?;
     let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
+    if let (Some(inp), Some(man)) = (mm_input.as_ref(), mm_manifest.as_ref()) {
+        q.mm_attach(inp, man)?;
+    }
+    drop(mm_manifest);
     if let Some(router) = router {
         q.attach_routing(router, cfg.routing.clone(), Vec::new())?;
     }
@@ -2113,5 +2231,72 @@ mod tests {
                 assert_eq!(enr, 0, "route_max=0 allows no en-route switch");
             }
         }
+    }
+
+    /// Multimodal contract on the Valley day with the arterial-base service: (i) the multimodal
+    /// persons partition the unsupported census exactly; (ii) every person trip keeps its calendar
+    /// leg and that leg's mode; a return trip exists only after an outward trip of its parent leg
+    /// completed, and is released no earlier than that completion plus the activity dwell;
+    /// (iii) at 08:30 passengers are on board and waiting, the fresh-process restart reproduces
+    /// the state, and both runs stay bit-identical to 12:00; (iv) bus road legs completed are
+    /// counted separately from passenger completions.
+    #[test]
+    fn qim_multimodal_transit_contract_and_restart() {
+        use crate::qim_mm_prepare::{prepare, Service};
+        let manifest = valley_manifest().expect("Valley manifest is required");
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let (matrix, _) = crate::frozen_city::Matrix::load(&root.join("scenarios/v1/release_matrix.json")).unwrap();
+        let case = matrix.cases.iter().find(|c| c.id == "valley_weekday_s7").unwrap();
+        let input = prepare(&root, &matrix, case, &manifest, Service::ArterialBase, false).unwrap();
+        let path = std::env::temp_dir().join(format!("qim_mm_contract_{}.json", std::process::id()));
+        std::fs::write(&path, serde_json::to_vec(&input).unwrap()).unwrap();
+        let mut cfg = QimRunConfig::parse(&format!("kinematic-wave;mm={}", path.display())).unwrap();
+        cfg.load_mm(&manifest).unwrap();
+        let (engine, _, _) = build_native_input(manifest.clone(), 1).unwrap();
+        let make = || {
+            let mut routing = QimRouting::from_manifest(&manifest).unwrap();
+            let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing)).unwrap();
+            q.mm_attach(&input, &manifest).unwrap();
+            q
+        };
+        let mut q = make();
+        let mm = q.mm.as_ref().unwrap();
+        assert_eq!(mm.requested.iter().sum::<u64>(), q.persons_requested[3], "partition of the unsupported census");
+        let mut wall = 0.;
+        q.advance(30600., &mut wall).unwrap();
+        q.check().unwrap();
+        let rep = q.mm_report();
+        let tr = &rep["by_mode"]["transit"];
+        let (onboard, waiting) = (q.mm.as_ref().unwrap().runs.iter().map(|r| r.onboard.len()).sum::<usize>(), tr["waiting"].as_u64().unwrap());
+        println!("QIM_MM_CONTRACT at 30600: on board {onboard}, waiting {waiting}, completed {}", tr["completed"]);
+        assert!(onboard > 0 && waiting > 0, "restart point must hold passengers on board and waiting");
+        let bytes = q.encode();
+        let mut q2 = make();
+        q2.decode(&bytes).unwrap();
+        assert_eq!(q2.encode(), bytes, "multimodal state round trip");
+        q.advance(43200., &mut wall).unwrap();
+        q2.advance(43200., &mut wall).unwrap();
+        assert_eq!(q.encode(), q2.encode(), "restart with passengers diverges");
+        q.check().unwrap();
+        let mm = q.mm.as_ref().unwrap();
+        let mut first_done: HashMap<u32, f64> = HashMap::new();
+        for t in &mm.trips {
+            assert_eq!(mm.leg_mm[t.leg as usize].0, t.mode, "person trip mode differs from its calendar leg");
+            if t.complete.is_finite() && q.legs[t.leg as usize].2.is_none() {
+                let e = first_done.entry(t.leg).or_insert(f64::INFINITY);
+                *e = e.min(t.complete);
+            }
+        }
+        let mut returns = 0;
+        for t in &mm.trips {
+            if let Some(p) = q.legs[t.leg as usize].2 {
+                returns += 1;
+                let done = first_done.get(&(p as u32)).copied().expect("return without a completed outward trip of its parent leg");
+                assert!(t.release + 1e-9 >= done + q.legs[t.leg as usize].3, "return released before completion + dwell");
+            }
+        }
+        assert!(returns > 0, "returns must exist by noon");
+        assert!(q.vehicles_completed[2] > 0 && mm.counters[1] > 0);
+        let _ = std::fs::remove_file(&path);
     }
 }

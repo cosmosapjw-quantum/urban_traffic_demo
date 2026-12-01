@@ -1,0 +1,1747 @@
+//! Multimodal person transport of the QIM runtime (research identity `qim-mm-v1`; spec key
+//! `mm=<input path>`, input `qim_multimodal_input_v1` from `metroflow-qim-mm-prepare`).
+//!
+//! Persons. The calendar legs the road model does not carry (scheduled-bus legs, interzonal noncar
+//! legs, car legs without a road route) are integerized exactly as the unsupported census of
+//! `integerize` (hierarchical systematic sampling in calendar order), one person per trip. Bus legs
+//! travel by transit; noncar legs walk or cycle by the input's exogenous rule (crow-fly door
+//! distance, not a mode choice); car legs without a road route and external legs stay
+//! model-unsupported. Every person keeps its calendar leg (owner); return legs are created causally
+//! when the outward trip completes (activity dwell, return profile), as for road and intrazonal
+//! trips. With `mm` the legacy fixed-corridor bus groups are not used: the input's lines replace
+//! them (the original 24 runs are the `original24` candidate).
+//!
+//! Walking and cycling: shortest paths on the input's legal graphs (a free network travel-time law:
+//! no congestion, no interaction with motor traffic); door to door = access walk (origin activity's
+//! walking law) + network time + egress walk (destination activity's walking law).
+//!
+//! Transit. At release a person plans the earliest-arrival itinerary on the published timetable
+//! (connection scan over scheduled stop times; walking access and egress within the input's
+//! access limit, transfers walking within its transfer limit; at least one ride). No actual or
+//! future bus position, load or delay enters the plan. The person then follows the plan by line: at
+//! a stop it queues (FIFO) for its line and boards the first bus of that line that arrives with
+//! room. A late or full bus delays it and never reroutes it, unless no remaining run of the line
+//! will reach the stop; then it replans from the stop on the timetable at the current time, or is
+//! stranded when no itinerary remains. Buses are QIM road vehicles (class scheduled_bus): a run is a
+//! chain of stop-to-stop road legs. At a stop the bus leaves the road (a bay); passengers alight;
+//! queued passengers who reached the stop no later than the bus board in queue order up to the
+//! capacity (the others are denied and keep their place); the bus dwells (base + per boarding + per
+//! alighting person; zero when nobody boards or alights) and re-enters through the source of its
+//! next leg. Stop events are handled at the step after the bus left the road (the engine's event
+//! processing); eligibility, waits and dwell use the exact exit time.
+use super::*;
+use serde::Deserialize;
+use std::collections::VecDeque;
+
+pub(crate) const MM_ID: &str = "qim-mm-v1";
+const ST_PENDING: u8 = 0;
+const ST_MOVING: u8 = 1;
+const ST_WAITING: u8 = 2;
+const ST_ONBOARD: u8 = 3;
+const ST_DONE: u8 = 4;
+const ST_UNREACHABLE: u8 = 5;
+const ST_STRANDED: u8 = 6;
+pub(crate) const MODE_WALK: u8 = 0;
+pub(crate) const MODE_BIKE: u8 = 1;
+pub(crate) const MODE_TRANSIT: u8 = 2;
+pub(crate) const MODE_UNSUPPORTED: u8 = 3;
+const MODE_NAMES: [&str; 4] = ["walk", "bike", "transit", "model_unsupported"];
+const R_NONE: u8 = 0;
+const R_NO_DOOR: u8 = 1;
+const R_NO_PATH: u8 = 2;
+const R_NO_STOP: u8 = 3;
+const R_NO_LINE: u8 = 4;
+const R_NO_SERVICE: u8 = 5;
+const REASONS: [&str; 6] = ["none", "no_door", "no_legal_path", "no_stop_within_access", "no_line_connection", "no_service_after_release"];
+/// Accessibility: cumulative-opportunity budgets (s) and the impedance scale tau (s) of exp(-c/tau).
+const ACCESS_BUDGETS: [f64; 2] = [1800., 2700.];
+const ACCESS_TAU: f64 = 1200.;
+
+#[derive(Deserialize)]
+struct LineIn {
+    id: String,
+    stops: Vec<u32>,
+    legs: Vec<Vec<usize>>,
+    sched_s: Vec<f64>,
+    departures: Vec<f64>,
+    capacity: f64,
+    dwell_base_s: f64,
+    board_s: f64,
+    alight_s: f64,
+}
+#[derive(Deserialize)]
+struct ServiceIn {
+    id: String,
+    lines: Vec<LineIn>,
+}
+#[derive(Deserialize)]
+struct RulesIn {
+    walk_max_crow_m: f64,
+    access_walk_max_s: f64,
+    transfer_walk_max_s: f64,
+}
+#[derive(Deserialize)]
+struct MmIn {
+    manifest_static_identity: String,
+    rules: RulesIn,
+    nodes: Vec<String>,
+    xy: Vec<[f64; 2]>,
+    walk: Vec<(u32, u32, f64, f64)>,
+    bike: Vec<(u32, u32, f64, f64)>,
+    doors: Vec<(String, u32)>,
+    service: ServiceIn,
+}
+
+pub(crate) struct MmLine {
+    pub id: String,
+    /// Stop index (into `MmNet::stop_nodes`) per position.
+    stops: Vec<u32>,
+    /// Route tag of the road leg from position k to k + 1.
+    tags: Vec<u32>,
+    leg_m: Vec<f64>,
+    /// Scheduled arrival offset at each position and departure offset from it.
+    sched: Vec<f64>,
+    dep: Vec<f64>,
+    capacity: u32,
+    dwell: f64,
+    board: f64,
+    alight: f64,
+    runs: Vec<u32>,
+}
+#[derive(Clone, Copy, Debug)]
+struct Conn {
+    dep: f64,
+    arr: f64,
+    from: u32,
+    to: u32,
+    run: u32,
+    pos: u16,
+}
+/// A timetable itinerary: rides (line, board position, alight position, walk before boarding),
+/// the final walk to the destination door node and the scheduled arrival there.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct Plan {
+    rides: Vec<(u32, u16, u16, f32)>,
+    walk_last: f32,
+    arrival: f64,
+}
+
+/// Static multimodal network (from the input and the manifest).
+pub(crate) struct MmNet {
+    pub identity: String,
+    pub service: String,
+    xy: Vec<[f64; 2]>,
+    door_node: Vec<u32>,
+    door_block: Vec<String>,
+    block_door: HashMap<String, u32>,
+    walk_door: Vec<Vec<f32>>,
+    bike_from: Vec<Vec<f32>>,
+    bike_to: Vec<Vec<f32>>,
+    pub lines: Vec<MmLine>,
+    run_line: Vec<u32>,
+    run_dep: Vec<f64>,
+    stop_nodes: Vec<u32>,
+    stop_walk: Vec<Vec<(u32, f32)>>,
+    door_stops: Vec<Vec<(u32, f32)>>,
+    conns: Vec<Conn>,
+    walk_max_crow: f64,
+    access_max: f64,
+    transfer_max: f64,
+    // connection-scan scratch (stamped)
+    best: Vec<f64>,
+    bpar: Vec<(u8, u32)>,
+    bstamp: Vec<u32>,
+    egress_w: Vec<f32>,
+    estamp: Vec<u32>,
+    trip_in: Vec<u32>,
+    tstamp: Vec<u32>,
+    stamp: u32,
+    /// Road node id -> mm node index; road cells leaving / entering each mm node.
+    node_out: Vec<Vec<u32>>,
+    node_in: Vec<Vec<u32>>,
+}
+
+fn dijkstra(adj: &[Vec<(u32, f64)>], src: u32) -> Vec<f32> {
+    let mut dist = vec![f64::INFINITY; adj.len()];
+    let mut heap = BinaryHeap::new();
+    dist[src as usize] = 0.;
+    heap.push(Reverse((0u64, src)));
+    while let Some(Reverse((k, u))) = heap.pop() {
+        let d = f64::from_bits(k);
+        if d > dist[u as usize] {
+            continue;
+        }
+        for &(v, w) in &adj[u as usize] {
+            let nd = d + w;
+            if nd < dist[v as usize] {
+                dist[v as usize] = nd;
+                heap.push(Reverse((nd.to_bits(), v)));
+            }
+        }
+    }
+    dist.into_iter().map(|x| x as f32).collect()
+}
+
+impl MmNet {
+    /// Build from the verified input. Bus legs become road extension routes (class `bus_class`),
+    /// appended to `ext` with tags from the road's registry count.
+    pub(crate) fn build(
+        input: &serde_json::Value,
+        road: &V1Road,
+        ext: &mut Vec<(Vec<usize>, usize)>,
+        bus_class: usize,
+        link_ids: &[String],
+        arcs: &[(String, String, String)],
+    ) -> CoreResult<Self> {
+        let inp: MmIn = serde_json::from_value(input.clone()).map_err(|e| bad(format!("multimodal input: {e}")))?;
+        let identity = input["identity"].as_str().unwrap_or("").to_string();
+        let nn = inp.nodes.len();
+        if inp.xy.len() != nn || nn == 0 || inp.manifest_static_identity.is_empty() {
+            return Err(bad("multimodal input: node table or manifest binding"));
+        }
+        let ok = |x: u32| (x as usize) < nn;
+        let (mut walk_adj, mut bike_adj, mut bike_rev) = (vec![Vec::new(); nn], vec![Vec::new(); nn], vec![Vec::new(); nn]);
+        for &(a, b, _, t) in &inp.walk {
+            if !ok(a) || !ok(b) || !(t.is_finite() && t >= 0.) {
+                return Err(bad("multimodal input: walk edge"));
+            }
+            walk_adj[a as usize].push((b, t));
+            walk_adj[b as usize].push((a, t));
+        }
+        for &(a, b, _, t) in &inp.bike {
+            if !ok(a) || !ok(b) || !(t.is_finite() && t >= 0.) {
+                return Err(bad("multimodal input: bike edge"));
+            }
+            bike_adj[a as usize].push((b, t));
+            bike_rev[b as usize].push((a, t));
+        }
+        let (mut door_node, mut door_block, mut block_door) = (Vec::new(), Vec::new(), HashMap::new());
+        for (b, n) in &inp.doors {
+            if !ok(*n) || block_door.insert(b.clone(), door_node.len() as u32).is_some() {
+                return Err(bad("multimodal input: door"));
+            }
+            door_node.push(*n);
+            door_block.push(b.clone());
+        }
+        let walk_door: Vec<Vec<f32>> = door_node.iter().map(|&n| dijkstra(&walk_adj, n)).collect();
+        let bike_from: Vec<Vec<f32>> = door_node.iter().map(|&n| dijkstra(&bike_adj, n)).collect();
+        let bike_to: Vec<Vec<f32>> = door_node.iter().map(|&n| dijkstra(&bike_rev, n)).collect();
+        let (access_max, transfer_max) = (inp.rules.access_walk_max_s, inp.rules.transfer_walk_max_s);
+        let stop_nodes: Vec<u32> = inp.service.lines.iter().flat_map(|l| l.stops.iter().copied()).collect::<std::collections::BTreeSet<_>>().into_iter().collect();
+        if stop_nodes.iter().any(|&s| !ok(s)) {
+            return Err(bad("multimodal input: stop node"));
+        }
+        let stop_ix: HashMap<u32, u32> = stop_nodes.iter().enumerate().map(|(i, &n)| (n, i as u32)).collect();
+        let ns = stop_nodes.len();
+        let stop_field: Vec<Vec<f32>> = stop_nodes.iter().map(|&n| dijkstra(&walk_adj, n)).collect();
+        let stop_walk: Vec<Vec<(u32, f32)>> = (0..ns)
+            .map(|i| (0..ns).filter_map(|j| { let w = stop_field[i][stop_nodes[j] as usize]; (w.is_finite() && w as f64 <= transfer_max).then_some((j as u32, w)) }).collect())
+            .collect();
+        let door_stops: Vec<Vec<(u32, f32)>> = (0..door_node.len())
+            .map(|d| (0..ns).filter_map(|j| { let w = walk_door[d][stop_nodes[j] as usize]; (w.is_finite() && w as f64 <= access_max).then_some((j as u32, w)) }).collect())
+            .collect();
+        // Road cells by mm node; legs checked against their stops.
+        let node_ix: HashMap<&str, u32> = inp.nodes.iter().enumerate().map(|(i, s)| (s.as_str(), i as u32)).collect();
+        let link_ix: HashMap<&str, usize> = link_ids.iter().enumerate().map(|(i, s)| (s.as_str(), i)).collect();
+        let cells = road.qim_cell_count();
+        let (mut tail, mut head) = (vec![u32::MAX; cells], vec![u32::MAX; cells]);
+        let (mut node_out, mut node_in) = (vec![Vec::new(); nn], vec![Vec::new(); nn]);
+        for (l, a, b) in arcs {
+            if let Some(&c) = link_ix.get(l.as_str()) {
+                if c < cells {
+                    if let Some(&i) = node_ix.get(a.as_str()) {
+                        tail[c] = i;
+                        node_out[i as usize].push(c as u32);
+                    }
+                    if let Some(&j) = node_ix.get(b.as_str()) {
+                        head[c] = j;
+                        node_in[j as usize].push(c as u32);
+                    }
+                }
+            }
+        }
+        let base = road.qim_route_count() as u32;
+        let mut ext_index: HashMap<Vec<usize>, u32> = HashMap::new();
+        let (mut lines, mut run_line, mut run_dep) = (Vec::new(), Vec::new(), Vec::new());
+        for l in &inp.service.lines {
+            let n = l.stops.len();
+            let finite = |x: f64| x.is_finite() && x >= 0.;
+            if n < 2 || l.legs.len() != n - 1 || l.sched_s.len() != n || !(l.capacity >= 1.) || !finite(l.dwell_base_s) || !finite(l.board_s) || !finite(l.alight_s)
+                || l.departures.iter().any(|&t| !finite(t)) || l.departures.windows(2).any(|w| w[0] > w[1]) || l.sched_s.windows(2).any(|w| w[0] > w[1])
+            {
+                return Err(bad(format!("multimodal input: line {}", l.id)));
+            }
+            let mut tags = Vec::with_capacity(n - 1);
+            let mut leg_m = Vec::with_capacity(n - 1);
+            for (k, leg) in l.legs.iter().enumerate() {
+                if leg.is_empty() || leg.iter().any(|&c| c >= cells) || tail[leg[0]] != l.stops[k] || head[*leg.last().unwrap()] != l.stops[k + 1] {
+                    return Err(bad(format!("multimodal input: leg {k} of line {} does not join its stops", l.id)));
+                }
+                let tag = match ext_index.get(leg) {
+                    Some(&t) => t,
+                    None => {
+                        ext.push((leg.clone(), bus_class));
+                        let t = base + ext.len() as u32 - 1;
+                        ext_index.insert(leg.clone(), t);
+                        t
+                    }
+                };
+                tags.push(tag);
+                leg_m.push(leg.iter().map(|&c| road.qim_cell_length(c)).sum());
+            }
+            let dep: Vec<f64> = (0..n).map(|k| l.sched_s[k] + if k > 0 && k + 1 < n { l.dwell_base_s } else { 0. }).collect();
+            let li = lines.len() as u32;
+            let mut runs = Vec::new();
+            for &t in &l.departures {
+                runs.push(run_line.len() as u32);
+                run_line.push(li);
+                run_dep.push(t);
+            }
+            lines.push(MmLine {
+                id: l.id.clone(),
+                stops: l.stops.iter().map(|s| stop_ix[s]).collect(),
+                tags,
+                leg_m,
+                sched: l.sched_s.clone(),
+                dep,
+                capacity: l.capacity.floor() as u32,
+                dwell: l.dwell_base_s,
+                board: l.board_s,
+                alight: l.alight_s,
+                runs,
+            });
+        }
+        let mut conns = Vec::new();
+        for l in &lines {
+            for &r in &l.runs {
+                let t0 = run_dep[r as usize];
+                for k in 0..l.stops.len() - 1 {
+                    conns.push(Conn { dep: t0 + l.dep[k], arr: t0 + l.sched[k + 1], from: l.stops[k], to: l.stops[k + 1], run: r, pos: k as u16 });
+                }
+            }
+        }
+        conns.sort_by(|a, b| a.dep.total_cmp(&b.dep).then(a.run.cmp(&b.run)).then(a.pos.cmp(&b.pos)));
+        let nr = run_line.len();
+        Ok(Self {
+            identity,
+            service: inp.service.id.clone(),
+            xy: inp.xy,
+            door_node,
+            door_block,
+            block_door,
+            walk_door,
+            bike_from,
+            bike_to,
+            lines,
+            run_line,
+            run_dep,
+            stop_nodes,
+            stop_walk,
+            door_stops,
+            conns,
+            walk_max_crow: inp.rules.walk_max_crow_m,
+            access_max,
+            transfer_max,
+            best: vec![0.; ns],
+            bpar: vec![(0, 0); ns],
+            bstamp: vec![0; ns],
+            egress_w: vec![0.; ns],
+            estamp: vec![0; ns],
+            trip_in: vec![0; nr],
+            tstamp: vec![0; nr],
+            stamp: 0,
+            node_out,
+            node_in,
+        })
+    }
+
+    fn next_stamp(&mut self) -> u32 {
+        self.stamp = self.stamp.wrapping_add(1);
+        if self.stamp == 0 {
+            self.bstamp.iter_mut().for_each(|x| *x = 0);
+            self.estamp.iter_mut().for_each(|x| *x = 0);
+            self.tstamp.iter_mut().for_each(|x| *x = 0);
+            self.stamp = 1;
+        }
+        self.stamp
+    }
+
+    /// Connection scan from `sources` (stop, time at the stop) at or after t0; with `dest` the scan
+    /// stops once no connection can improve the arrival at that door. Returns the scan stamp.
+    fn scan(&mut self, sources: &[(u32, f64)], dest: Option<u32>, t0: f64, horizon: f64) -> (u32, f64, u32) {
+        let st = self.next_stamp();
+        if let Some(d) = dest {
+            for &(s, w) in &self.door_stops[d as usize] {
+                self.estamp[s as usize] = st;
+                self.egress_w[s as usize] = w;
+            }
+        }
+        for &(s, a) in sources {
+            let s = s as usize;
+            if self.bstamp[s] != st || a < self.best[s] {
+                self.bstamp[s] = st;
+                self.best[s] = a;
+                self.bpar[s] = (0, 0);
+            }
+        }
+        let (mut target, mut tstop) = (f64::INFINITY, u32::MAX);
+        let start = self.conns.partition_point(|c| c.dep < t0 - 1e-9);
+        for ci in start..self.conns.len() {
+            let c = self.conns[ci];
+            if c.dep >= target || c.dep > t0 + horizon {
+                break;
+            }
+            let r = c.run as usize;
+            if self.tstamp[r] != st {
+                let f = c.from as usize;
+                if self.bstamp[f] == st && self.best[f] <= c.dep + 1e-9 {
+                    self.tstamp[r] = st;
+                    self.trip_in[r] = ci as u32;
+                } else {
+                    continue;
+                }
+            }
+            let to = c.to as usize;
+            if self.bstamp[to] != st || c.arr < self.best[to] - 1e-9 {
+                self.bstamp[to] = st;
+                self.best[to] = c.arr;
+                self.bpar[to] = (1, ci as u32);
+                if self.estamp[to] == st && c.arr + (self.egress_w[to] as f64) < target {
+                    target = c.arr + self.egress_w[to] as f64;
+                    tstop = c.to;
+                }
+                for k in 0..self.stop_walk[to].len() {
+                    let (s2, w) = self.stop_walk[to][k];
+                    let s2u = s2 as usize;
+                    if s2u == to {
+                        continue;
+                    }
+                    let a = c.arr + w as f64;
+                    if self.bstamp[s2u] != st || a < self.best[s2u] - 1e-9 {
+                        self.bstamp[s2u] = st;
+                        self.best[s2u] = a;
+                        self.bpar[s2u] = (2, c.to);
+                        if self.estamp[s2u] == st && a + (self.egress_w[s2u] as f64) < target {
+                            target = a + self.egress_w[s2u] as f64;
+                            tstop = s2;
+                        }
+                    }
+                }
+            }
+        }
+        (st, target, tstop)
+    }
+
+    /// Earliest-arrival timetable itinerary (at least one ride) from `sources` to door `d`.
+    fn plan(&mut self, sources: &[(u32, f64)], d: u32, t0: f64) -> Option<Plan> {
+        let (_, target, tstop) = self.scan(sources, Some(d), t0, f64::INFINITY);
+        if tstop == u32::MAX {
+            return None;
+        }
+        let mut s = tstop as usize;
+        let mut walk_last = self.egress_w[s];
+        if let (2, from) = self.bpar[s] {
+            walk_last += (self.best[s] - self.best[from as usize]) as f32;
+            s = from as usize;
+        }
+        let mut rides = Vec::new();
+        for _ in 0..32 {
+            let (kind, ci) = self.bpar[s];
+            if kind != 1 {
+                return None;
+            }
+            let c = self.conns[ci as usize];
+            let cb = self.conns[self.trip_in[c.run as usize] as usize];
+            let b = cb.from as usize;
+            let (wb, next) = match self.bpar[b] {
+                (0, _) => ((self.best[b] - t0) as f32, None),
+                (1, _) => (0f32, Some(b)),
+                (2, from) => ((self.best[b] - self.best[from as usize]) as f32, Some(from as usize)),
+                _ => return None,
+            };
+            rides.push((self.run_line[c.run as usize], cb.pos, c.pos + 1, wb));
+            match next {
+                None => {
+                    rides.reverse();
+                    return Some(Plan { rides, walk_last, arrival: target });
+                }
+                Some(x) => s = x,
+            }
+        }
+        None
+    }
+
+    /// Earliest arrival at every door by transit (at least one ride) leaving door `o` at t0.
+    fn transit_all(&mut self, o: u32, t0: f64, horizon: f64) -> Vec<f64> {
+        let src: Vec<(u32, f64)> = self.door_stops[o as usize].iter().map(|&(s, w)| (s, t0 + w as f64)).collect();
+        let (st, _, _) = self.scan(&src, None, t0, horizon);
+        (0..self.door_node.len())
+            .map(|d| {
+                self.door_stops[d]
+                    .iter()
+                    .filter(|&&(s, _)| self.bstamp[s as usize] == st && self.bpar[s as usize].0 != 0)
+                    .map(|&(s, w)| self.best[s as usize] + w as f64)
+                    .fold(f64::INFINITY, f64::min)
+            })
+            .collect()
+    }
+
+    fn crow(&self, a: u32, b: u32) -> f64 {
+        let (p, q) = (self.xy[self.door_node[a as usize] as usize], self.xy[self.door_node[b as usize] as usize]);
+        ((p[0] - q[0]).powi(2) + (p[1] - q[1]).powi(2)).sqrt()
+    }
+    fn walk_time(&self, a: u32, b: u32) -> f64 {
+        self.walk_door[a as usize][self.door_node[b as usize] as usize] as f64
+    }
+    fn bike_time(&self, a: u32, b: u32) -> f64 {
+        self.bike_from[a as usize][self.door_node[b as usize] as usize] as f64
+    }
+}
+
+/// One person trip of a multimodal leg (one person).
+#[derive(Clone, Debug)]
+pub(crate) struct PTrip {
+    pub(crate) leg: u32,
+    pub(crate) mode: u8,
+    status: u8,
+    reason: u8,
+    k: u8,
+    origin: u32,
+    dest: u32,
+    pub(crate) release: f64,
+    access: f64,
+    egress: f64,
+    pub(crate) complete: f64,
+    stop_t: f64,
+    wait: f64,
+    sched_arr: f64,
+    denied: u16,
+    replans: u16,
+    run: u32,
+    walk_last: f32,
+    plan: Vec<(u32, u16, u16, f32)>,
+}
+/// Dynamic state of one bus run.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct RunState {
+    /// Next stop position to be served (0 before the run starts).
+    next: u16,
+    done: bool,
+    pub(crate) onboard: Vec<(u32, u16)>,
+    boarded: u32,
+    max_load: u32,
+    pass_m: f64,
+    start: f64,
+    end: f64,
+    /// Actual minus scheduled arrival at the last stop served.
+    late: f64,
+}
+/// Counter names of `MmState::counters`.
+const MM_COUNTERS: [&str; 9] = [
+    "boardings",
+    "alightings",
+    "denied_boardings",
+    "replans",
+    "stranded_on_replan",
+    "bus_stop_events",
+    "bus_legs_offered",
+    "return_trips_created",
+    "runs_started",
+];
+pub(crate) struct MmState {
+    pub net: MmNet,
+    /// Per calendar leg: (mode, origin door, destination door, origin law, destination law);
+    /// mode u8::MAX when the leg is not multimodal. Doors u32::MAX when the block has none.
+    pub(crate) leg_mm: Vec<(u8, u32, u32, u32, u32)>,
+    laws: Vec<SharedLaw>,
+    law_mean: Vec<f64>,
+    leg_persons: HashMap<u32, u32>,
+    /// Requested persons by mode (outward and implied returns), computed at attach.
+    pub(crate) requested: [u64; 4],
+    pub(crate) trips: Vec<PTrip>,
+    pub(crate) runs: Vec<RunState>,
+    queues: BTreeMap<(u32, u16), VecDeque<u32>>,
+    leg_done: BTreeMap<u32, u32>,
+    pub(crate) counters: [u64; 9],
+    /// Accessibility: residential doors (door, residents, mean access walk), opportunity doors
+    /// (door, jobs, mean egress walk); calendar mode shares (car, bus, noncar).
+    homes: Vec<(u32, f64, f64)>,
+    jobs: Vec<(u32, f64, f64)>,
+    shares: [f64; 3],
+    pub access_times: Vec<f64>,
+    pub access_next: usize,
+    pub access_rows: Vec<serde_json::Value>,
+    /// Calendar leg -> (origin block door, destination block door) for road and intrazonal legs
+    /// (realized costs of every mode); u32::MAX when unknown.
+    leg_doors: Vec<(u32, u32)>,
+    leg_purpose: Vec<u8>,
+    purposes: Vec<String>,
+}
+
+fn law_mean(l: &[(f64, f64)]) -> f64 {
+    let m: f64 = l.iter().map(|x| x.1).sum();
+    if m > 0. { l.iter().map(|x| x.0 * x.1).sum::<f64>() / m } else { 0. }
+}
+
+/// What a person does next (applied after the state borrow ends).
+enum Next {
+    Event(f64, Ev),
+    Enqueue(f64),
+}
+
+impl<'a> QimEngine<'a> {
+    /// Attach the multimodal layer before route choice: bus legs join the road's route extension,
+    /// and the multimodal persons of the unsupported census become person trips.
+    pub(crate) fn mm_attach(&mut self, input: &serde_json::Value, manifest: &serde_json::Value) -> CoreResult<()> {
+        if self.cfg.replica != 1 {
+            return Err(bad("multimodal transport is defined for replica 1"));
+        }
+        if self.route.is_some() || self.mm.is_some() {
+            return Err(bad("attach the multimodal layer once, before route choice"));
+        }
+        let (uns_out, uns) = self.mm_seed.take().ok_or_else(|| bad("multimodal census missing (spec mm= not set)"))?;
+        let st = &manifest["static"];
+        if input["manifest_static_identity"] != st["identity"] {
+            return Err(bad("multimodal input built for another manifest"));
+        }
+        let je = |e: serde_json::Error| bad(e.to_string());
+        let get = |k: &str| st.get(k).cloned().ok_or_else(|| bad(format!("manifest static.{k} missing")));
+        let link_ids: Vec<String> = serde_json::from_value(get("link_ids")?).map_err(je)?;
+        let arcs: Vec<(String, String, String)> = serde_json::from_value(get("route_arcs")?).map_err(je)?;
+        let names: Vec<String> = serde_json::from_value(get("class_names")?).map_err(je)?;
+        let bus_class = names.iter().position(|x| x == "scheduled_bus").ok_or_else(|| bad("bus class missing"))?;
+        let mut ext = (*self.road_state.extra_routes).clone();
+        let net = MmNet::build(input, self.road, &mut ext, bus_class, &link_ids, &arcs)?;
+        self.road_state.extra_routes = Arc::new(ext);
+        // Activities: label -> (door, walking law).
+        let acts: Vec<serde_json::Value> = serde_json::from_value(get("activities")?).map_err(je)?;
+        let (mut laws, mut law_of): (Vec<SharedLaw>, HashMap<String, (u32, u32)>) = (Vec::new(), HashMap::new());
+        for a in &acts {
+            let (label, block) = (a[0].as_str().ok_or_else(|| bad("activity label"))?, a[1].as_str().ok_or_else(|| bad("activity block"))?);
+            let law: Vec<(f64, f64)> = serde_json::from_value(a[5].clone()).map_err(je)?;
+            laws.push(Arc::new(law));
+            law_of.insert(label.to_string(), (net.block_door.get(block).copied().unwrap_or(u32::MAX), laws.len() as u32 - 1));
+        }
+        let law_mean_v: Vec<f64> = laws.iter().map(|l| law_mean(l)).collect();
+        // Calendar metadata (same compilation and order as the registry's legs).
+        let decl: crate::v1_calendar::FactorizedDeclaration = serde_json::from_value(manifest["calendar"].clone()).map_err(je)?;
+        let cal = decl.compile(6 * 1024usize.pow(3))?;
+        let (rows, labels) = (cal.owned_legs(), cal.owned_labels());
+        if rows.len() != self.legs.len() || rows.iter().zip(&self.legs).any(|(r, l)| r.parent.map(|p| p as usize) != l.2) {
+            return Err(bad("calendar legs differ from the registry"));
+        }
+        let n = rows.len();
+        let (mut leg_doors, mut leg_purpose, mut purposes) = (vec![(u32::MAX, u32::MAX); n], vec![u8::MAX; n], Vec::<String>::new());
+        for (i, r) in rows.iter().enumerate() {
+            let m = r.metadata;
+            let door = |x: u32| law_of.get(&labels[x as usize]).map_or(u32::MAX, |v| v.0);
+            leg_doors[i] = (door(m[0]), door(m[1]));
+            let p = &labels[m[2] as usize];
+            let k = match purposes.iter().position(|x| x == p) {
+                Some(k) => k,
+                None => {
+                    purposes.push(p.clone());
+                    purposes.len() - 1
+                }
+            };
+            leg_purpose[i] = k.min(254) as u8;
+        }
+        let classify = |i: usize| -> (u8, u32, u32, u32, u32) {
+            let m = rows[i].metadata;
+            let (mode, endpoint) = (labels[m[3] as usize].as_str(), labels[m[7] as usize].as_str());
+            let (od, ol) = law_of.get(&labels[m[0] as usize]).copied().unwrap_or((u32::MAX, u32::MAX));
+            let (dd, dl) = law_of.get(&labels[m[1] as usize]).copied().unwrap_or((u32::MAX, u32::MAX));
+            let md = if endpoint == "\"external\"" {
+                MODE_UNSUPPORTED
+            } else {
+                match mode {
+                    "\"bus\"" => MODE_TRANSIT,
+                    "\"noncar\"" if od == u32::MAX || dd == u32::MAX || net.crow(od, dd) <= net.walk_max_crow => MODE_WALK,
+                    "\"noncar\"" => MODE_BIKE,
+                    _ => MODE_UNSUPPORTED,
+                }
+            };
+            (md, od, dd, ol, dl)
+        };
+        let mut leg_mm = vec![(u8::MAX, u32::MAX, u32::MAX, u32::MAX, u32::MAX); n];
+        for &l in &uns_out {
+            leg_mm[l] = classify(l);
+            for &c in &self.children[l] {
+                leg_mm[c as usize] = classify(c as usize);
+            }
+        }
+        // Accessibility support: residents by home door, jobs by job door.
+        let cal_v = &manifest["calendar"];
+        let homes_in: Vec<(u32, f64, u32)> = serde_json::from_value(cal_v["homes"].clone()).map_err(je)?;
+        #[allow(clippy::type_complexity)]
+        let targets: Vec<(u32, u32, u32, f64, f64, bool, Vec<(u32, f64)>)> = serde_json::from_value(cal_v["targets"].clone()).map_err(je)?;
+        let clabels: Vec<String> = serde_json::from_value(cal_v["labels"].clone()).map_err(je)?;
+        let door_of = |x: u32| law_of.get(&clabels[x as usize]).map_or((u32::MAX, 0.), |v| (v.0, law_mean_v[v.1 as usize]));
+        let homes: Vec<(u32, f64, f64)> = homes_in.iter().map(|h| { let (d, a) = door_of(h.0); (d, h.1, a) }).filter(|h| h.0 != u32::MAX).collect();
+        let jobs: Vec<(u32, f64, f64)> = targets
+            .iter()
+            .find(|t| clabels[t.0 as usize] == "\"work\"")
+            .map(|t| t.6.iter().map(|&(d, m)| { let (x, e) = door_of(d); (x, m, e) }).filter(|x| x.0 != u32::MAX).collect())
+            .unwrap_or_default();
+        let cmodes: Vec<(u32, u32, f64, f64, bool)> = serde_json::from_value(cal_v["modes"].clone()).map_err(je)?;
+        let share = |name: &str| cmodes.iter().filter(|m| clabels[m.0 as usize] == format!("\"{name}\"")).map(|m| m.2).sum::<f64>();
+        let shares = [share("car"), share("bus"), share("noncar")];
+        drop(cal);
+        // Outward persons (same integer counts as the unsupported census).
+        let mut requested = [0u64; 4];
+        let mut leg_persons = HashMap::new();
+        let mut trips = Vec::new();
+        for (idx, &l) in uns_out.iter().enumerate() {
+            let c = uns[idx];
+            if c == 0 {
+                continue;
+            }
+            leg_persons.insert(l as u32, c);
+            let (md, od, dd, ol, dl) = leg_mm[l];
+            requested[md as usize] += c as u64 * (1 + self.children[l].len() as u64);
+            if md == MODE_UNSUPPORTED {
+                continue;
+            }
+            let (phi, psi, chi) = (frac((l as f64 + 1.) * GOLD), frac((l as f64 + 1.) * PLASTIC), frac((l as f64 + 1.) * SILVER));
+            let profile = self.legs[l].4.clone();
+            for k in 0..c {
+                let u = (k as f64 + phi) / c as f64;
+                let release = inv_profile(&profile, u);
+                let access = if ol == u32::MAX { 0. } else { law_pick(&laws[ol as usize], frac((k as f64 + psi) / c as f64)) };
+                let egress = if dl == u32::MAX { 0. } else { law_pick(&laws[dl as usize], frac((k as f64 + chi) / c as f64)) };
+                trips.push(PTrip { leg: l as u32, mode: md, status: ST_PENDING, reason: R_NONE, k: 0, origin: od, dest: dd, release, access, egress,
+                    complete: NAN, stop_t: NAN, wait: 0., sched_arr: NAN, denied: 0, replans: 0, run: u32::MAX, walk_last: 0., plan: Vec::new() });
+            }
+        }
+        if requested.iter().sum::<u64>() != self.persons_requested[3] {
+            return Err(bad("multimodal census differs from the unsupported census"));
+        }
+        self.persons_unsupported[3] = requested[3];
+        let nruns = net.run_line.len();
+        let deps: Vec<f64> = net.run_dep.clone();
+        for (id, tr) in trips.iter().enumerate() {
+            self.schedule(tr.release, Ev::MmRelease, id as u32);
+        }
+        for (r, &t0) in deps.iter().enumerate() {
+            self.schedule(t0, Ev::MmRunStart, r as u32);
+        }
+        self.mm = Some(Box::new(MmState {
+            net,
+            leg_mm,
+            laws,
+            law_mean: law_mean_v,
+            leg_persons,
+            requested,
+            trips,
+            runs: vec![RunState::default(); nruns],
+            queues: BTreeMap::new(),
+            leg_done: BTreeMap::new(),
+            counters: [0; 9],
+            homes,
+            jobs,
+            shares,
+            access_times: Vec::new(),
+            access_next: 0,
+            access_rows: Vec::new(),
+            leg_doors,
+            leg_purpose,
+            purposes,
+        }));
+        Ok(())
+    }
+}
+
+impl<'a> QimEngine<'a> {
+    pub(crate) fn mm_active(&self) -> bool {
+        self.mm.is_some()
+    }
+
+    /// Handle a multimodal event at its exact time `te` (raw event time) within the step starting
+    /// at t (offers of this step are admitted no earlier than their birth, at most t + dt).
+    pub(crate) fn mm_event(&mut self, ev: Ev, id: u32, te: f64, t: f64, offers: &mut Vec<QimAtom>) -> CoreResult<()> {
+        match ev {
+            Ev::MmRelease => self.mm_release(id, te),
+            Ev::MmAtStop => {
+                self.mm_at_stop(id, te);
+                Ok(())
+            }
+            Ev::MmDone => {
+                self.mm_done(id, te);
+                Ok(())
+            }
+            Ev::MmRunStart => {
+                let mm = self.mm.as_mut().ok_or_else(|| bad("multimodal state"))?;
+                mm.counters[8] += 1;
+                mm.runs[id as usize].start = te;
+                self.mm_bus_stop(id, 0, te, t, offers)
+            }
+            Ev::MmBusStop => {
+                let v = self.vtrips[id as usize];
+                self.vehicles_completed[2] += 1;
+                self.mm_bus_stop(v.run, v.leg as u16 + 1, v.exit, t, offers)
+            }
+            Ev::MmBusDepart => {
+                self.mm_bus_depart(id, te, t, offers);
+                Ok(())
+            }
+            _ => Err(bad("not a multimodal event")),
+        }
+    }
+
+    fn mm_release(&mut self, p: u32, te: f64) -> CoreResult<()> {
+        let next = {
+            let mm = self.mm.as_mut().ok_or_else(|| bad("multimodal state"))?;
+            let net = &mut mm.net;
+            let tr = &mut mm.trips[p as usize];
+            let (o, d) = (tr.origin, tr.dest);
+            if o == u32::MAX || d == u32::MAX {
+                tr.status = ST_UNREACHABLE;
+                tr.reason = R_NO_DOOR;
+                return Ok(());
+            }
+            let t_door = te + tr.access;
+            match tr.mode {
+                MODE_WALK | MODE_BIKE => {
+                    let w = if tr.mode == MODE_WALK { net.walk_time(o, d) } else { net.bike_time(o, d) };
+                    if !w.is_finite() {
+                        tr.status = ST_UNREACHABLE;
+                        tr.reason = R_NO_PATH;
+                        None
+                    } else {
+                        tr.status = ST_MOVING;
+                        tr.sched_arr = t_door + w;
+                        Some(Next::Event(t_door + w + tr.egress, Ev::MmDone))
+                    }
+                }
+                _ => {
+                    let src: Vec<(u32, f64)> = net.door_stops[o as usize].iter().map(|&(s, w)| (s, t_door + w as f64)).collect();
+                    match net.plan(&src, d, t_door) {
+                        Some(plan) => {
+                            tr.status = ST_MOVING;
+                            tr.sched_arr = plan.arrival;
+                            tr.walk_last = plan.walk_last;
+                            let wb = plan.rides[0].3 as f64;
+                            tr.plan = plan.rides;
+                            tr.k = 0;
+                            Some(Next::Event(t_door + wb, Ev::MmAtStop))
+                        }
+                        None => {
+                            tr.status = ST_UNREACHABLE;
+                            tr.reason = if net.door_stops[o as usize].is_empty() || net.door_stops[d as usize].is_empty() {
+                                R_NO_STOP
+                            } else {
+                                let src0: Vec<(u32, f64)> = net.door_stops[o as usize].iter().map(|&(s, w)| (s, w as f64)).collect();
+                                if net.plan(&src0, d, 0.).is_some() { R_NO_SERVICE } else { R_NO_LINE }
+                            };
+                            None
+                        }
+                    }
+                }
+            }
+        };
+        if let Some(Next::Event(x, ev)) = next {
+            self.schedule(x, ev, p);
+        }
+        Ok(())
+    }
+
+    /// Person p reaches the boarding stop of its current ride at te: queue for the line, or replan
+    /// from this stop when no remaining run of the line will reach it.
+    fn mm_at_stop(&mut self, p: u32, te: f64) {
+        let mut te = te;
+        let mut guard = 0;
+        loop {
+            guard += 1;
+            let next = {
+                let Some(mm) = self.mm.as_mut() else { return };
+                let tr = &mut mm.trips[p as usize];
+                let (line, pos, _, _) = tr.plan[tr.k as usize];
+                let l = &mm.net.lines[line as usize];
+                let served = l.runs.iter().any(|&r| {
+                    let rs = &mm.runs[r as usize];
+                    !rs.done && rs.next <= pos
+                });
+                if served {
+                    tr.status = ST_WAITING;
+                    tr.stop_t = te;
+                    mm.queues.entry((line, pos)).or_default().push_back(p);
+                    None
+                } else {
+                    let s = l.stops[pos as usize];
+                    let mut src = vec![(s, te)];
+                    src.extend(mm.net.stop_walk[s as usize].iter().filter(|x| x.0 != s).map(|&(s2, w)| (s2, te + w as f64)));
+                    let d = tr.dest;
+                    tr.replans += 1;
+                    mm.counters[3] += 1;
+                    match mm.net.plan(&src, d, te) {
+                        Some(plan) if guard < 8 => {
+                            tr.plan = plan.rides;
+                            tr.walk_last = plan.walk_last;
+                            tr.k = 0;
+                            tr.status = ST_MOVING;
+                            Some(te + tr.plan[0].3 as f64)
+                        }
+                        _ => {
+                            tr.status = ST_STRANDED;
+                            tr.stop_t = te;
+                            mm.counters[4] += 1;
+                            None
+                        }
+                    }
+                }
+            };
+            match next {
+                None => return,
+                Some(x) if x <= te + 1e-9 => te = x,
+                Some(x) => {
+                    self.schedule(x, Ev::MmAtStop, p);
+                    return;
+                }
+            }
+        }
+    }
+
+    fn mm_done(&mut self, p: u32, te: f64) {
+        let leg = {
+            let Some(mm) = self.mm.as_mut() else { return };
+            let tr = &mut mm.trips[p as usize];
+            tr.status = ST_DONE;
+            tr.complete = te;
+            tr.leg
+        };
+        if self.legs[leg as usize].2.is_none() {
+            self.mm_spawn_returns(leg, te);
+        }
+    }
+
+    /// Return legs of a completed outward multimodal person (slot order as for road trips).
+    fn mm_spawn_returns(&mut self, leg: u32, te: f64) {
+        let children = self.children[leg as usize].clone();
+        let mut new = Vec::new();
+        {
+            let Some(mm) = self.mm.as_mut() else { return };
+            let slot = *mm.leg_done.get(&leg).unwrap_or(&0);
+            mm.leg_done.insert(leg, slot + 1);
+            let total = mm.leg_persons.get(&leg).copied().unwrap_or(1).max(1) as f64;
+            for &r in &children {
+                let (md, od, dd, ol, dl) = mm.leg_mm[r as usize];
+                if md == MODE_UNSUPPORTED || md == u8::MAX {
+                    continue;
+                }
+                let (dwell, profile) = (self.legs[r as usize].3, self.legs[r as usize].4.clone());
+                let rf = r as f64 + 1.;
+                let (phi, psi, chi) = (frac(rf * GOLD), frac(rf * PLASTIC), frac(rf * SILVER));
+                let u = ((slot as f64 + phi) / total).min(1.);
+                let release = inv_profile(&profile, u).max(te + dwell);
+                let access = if ol == u32::MAX { 0. } else { law_pick(&mm.laws[ol as usize], frac((slot as f64 + psi) / total)) };
+                let egress = if dl == u32::MAX { 0. } else { law_pick(&mm.laws[dl as usize], frac((slot as f64 + chi) / total)) };
+                let id = mm.trips.len() as u32;
+                mm.trips.push(PTrip { leg: r, mode: md, status: ST_PENDING, reason: R_NONE, k: 0, origin: od, dest: dd, release, access, egress,
+                    complete: NAN, stop_t: NAN, wait: 0., sched_arr: NAN, denied: 0, replans: 0, run: u32::MAX, walk_last: 0., plan: Vec::new() });
+                mm.counters[7] += 1;
+                new.push((release, id));
+            }
+        }
+        for (x, id) in new {
+            self.schedule(x, Ev::MmRelease, id);
+        }
+    }
+
+    /// Bus `run` at stop position `pos` at time `te` (exact): alighting, boarding in queue order up
+    /// to the capacity, dwell, then the next leg (offered now when ready within this step).
+    fn mm_bus_stop(&mut self, run: u32, pos: u16, te: f64, t: f64, offers: &mut Vec<QimAtom>) -> CoreResult<()> {
+        let horizon = t + self.dt - 1e-10;
+        let mut actions: Vec<(u32, Next)> = Vec::new();
+        let depart = {
+            let mm = self.mm.as_mut().ok_or_else(|| bad("multimodal state"))?;
+            let li = mm.net.run_line[run as usize];
+            let (n, cap, dwell0, bs, als) = {
+                let l = &mm.net.lines[li as usize];
+                (l.stops.len(), l.capacity as usize, l.dwell, l.board, l.alight)
+            };
+            let sched = mm.net.run_dep[run as usize] + mm.net.lines[li as usize].sched[pos as usize];
+            let last = pos as usize + 1 == n;
+            let rs = &mut mm.runs[run as usize];
+            rs.next = pos + 1;
+            rs.late = te - sched;
+            let mut alighted = Vec::new();
+            rs.onboard.retain(|&(q, a)| {
+                if a == pos || last {
+                    alighted.push(q);
+                    false
+                } else {
+                    true
+                }
+            });
+            let mut boarded = Vec::new();
+            if !last {
+                if let Some(q) = mm.queues.get_mut(&(li, pos)) {
+                    let room = cap.saturating_sub(rs.onboard.len());
+                    let mut keep = VecDeque::with_capacity(q.len());
+                    while let Some(x) = q.pop_front() {
+                        let tr = &mut mm.trips[x as usize];
+                        if tr.stop_t <= te + 1e-9 {
+                            if boarded.len() < room {
+                                boarded.push(x);
+                            } else {
+                                tr.denied += 1;
+                                mm.counters[2] += 1;
+                                keep.push_back(x);
+                            }
+                        } else {
+                            keep.push_back(x);
+                        }
+                    }
+                    *q = keep;
+                }
+            }
+            for &x in &boarded {
+                let tr = &mut mm.trips[x as usize];
+                tr.status = ST_ONBOARD;
+                tr.run = run;
+                tr.wait += te - tr.stop_t;
+                rs.onboard.push((x, tr.plan[tr.k as usize].2));
+            }
+            rs.boarded += boarded.len() as u32;
+            rs.max_load = rs.max_load.max(rs.onboard.len() as u32);
+            mm.counters[0] += boarded.len() as u64;
+            mm.counters[1] += alighted.len() as u64;
+            mm.counters[5] += 1;
+            for &x in &alighted {
+                let tr = &mut mm.trips[x as usize];
+                tr.k += 1;
+                tr.run = u32::MAX;
+                if (tr.k as usize) < tr.plan.len() {
+                    tr.status = ST_MOVING;
+                    let arr = te + tr.plan[tr.k as usize].3 as f64;
+                    actions.push((x, if arr <= t { Next::Enqueue(arr) } else { Next::Event(arr, Ev::MmAtStop) }));
+                } else {
+                    tr.status = ST_MOVING;
+                    actions.push((x, Next::Event(te + tr.walk_last as f64 + tr.egress, Ev::MmDone)));
+                }
+            }
+            let a = (boarded.len() + alighted.len()) as f64;
+            let dwell = if a > 0. { dwell0 + bs * boarded.len() as f64 + als * alighted.len() as f64 } else { 0. };
+            if last {
+                rs.done = true;
+                rs.end = te;
+                None
+            } else {
+                rs.pass_m += rs.onboard.len() as f64 * mm.net.lines[li as usize].leg_m[pos as usize];
+                Some(te + dwell)
+            }
+        };
+        for (x, a) in actions {
+            match a {
+                Next::Enqueue(arr) => self.mm_at_stop(x, arr),
+                Next::Event(at, ev) => self.schedule(at, ev, x),
+            }
+        }
+        if let Some(dep) = depart {
+            if dep <= horizon {
+                self.mm_bus_depart(run, dep, t, offers);
+            } else {
+                self.schedule(dep, Ev::MmBusDepart, run);
+            }
+        }
+        Ok(())
+    }
+
+    /// Offer the next road leg of `run` (from its current stop position) at time `te`.
+    fn mm_bus_depart(&mut self, run: u32, te: f64, t: f64, offers: &mut Vec<QimAtom>) {
+        let Some(mm) = self.mm.as_mut() else { return };
+        let li = mm.net.run_line[run as usize] as usize;
+        let rs = &mm.runs[run as usize];
+        let pos = rs.next - 1;
+        let tag = mm.net.lines[li].tags[pos as usize];
+        let load = rs.onboard.len();
+        mm.counters[6] += 1;
+        let vid = self.vtrips.len() as u32;
+        self.vtrips.push(VTrip {
+            tag,
+            leg: pos as u32,
+            mode: 2,
+            vehicle: run,
+            occupants: load.min(u16::MAX as usize) as u16,
+            release: te,
+            offered: te,
+            exit: NAN,
+            complete: NAN,
+            egress: 0.,
+            cargo: 0.,
+            run,
+        });
+        self.vehicles_offered[2] += 1;
+        offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: t, enter: t });
+    }
+
+    /// A bus left the road at the end of a leg (its stop): handle the stop at the next event pass.
+    pub(crate) fn mm_bus_exit(&mut self, vid: usize, end: f64) {
+        self.vtrips[vid].complete = end;
+        self.schedule(end, Ev::MmBusStop, vid as u32);
+    }
+}
+
+fn put_u(b: &mut Vec<u8>, x: u64) {
+    b.extend_from_slice(&x.to_le_bytes())
+}
+fn put_f(b: &mut Vec<u8>, x: f64) {
+    b.extend_from_slice(&x.to_bits().to_le_bytes())
+}
+fn get_u(b: &[u8], at: &mut usize) -> CoreResult<u64> {
+    let s = b.get(*at..*at + 8).ok_or_else(|| bad("QIM multimodal state truncated"))?;
+    *at += 8;
+    Ok(u64::from_le_bytes(s.try_into().unwrap()))
+}
+fn get_f(b: &[u8], at: &mut usize) -> CoreResult<f64> {
+    Ok(f64::from_bits(get_u(b, at)?))
+}
+fn get_len(b: &[u8], at: &mut usize, max: usize) -> CoreResult<usize> {
+    let n = get_u(b, at)? as usize;
+    if n > max {
+        return Err(bad("QIM multimodal state length out of range"));
+    }
+    Ok(n)
+}
+
+fn quantiles(mut x: Vec<f64>) -> serde_json::Value {
+    x.retain(|v| v.is_finite());
+    if x.is_empty() {
+        return serde_json::json!({"n": 0});
+    }
+    x.sort_by(f64::total_cmp);
+    let q = |p: f64| x[((x.len() - 1) as f64 * p).round() as usize];
+    serde_json::json!({"n": x.len(), "mean": x.iter().sum::<f64>() / x.len() as f64, "p50": q(0.5), "p90": q(0.9), "p99": q(0.99), "max": x[x.len() - 1]})
+}
+
+impl<'a> QimEngine<'a> {
+    /// Multimodal section of the canonical state (QIMMM1).
+    pub(crate) fn mm_encode(&self, b: &mut Vec<u8>) {
+        let Some(mm) = self.mm.as_ref() else { return };
+        b.extend_from_slice(b"QIMMM1");
+        put_u(b, mm.trips.len() as u64);
+        for tr in &mm.trips {
+            put_u(b, ((tr.leg as u64) << 32) | ((tr.mode as u64) << 24) | ((tr.status as u64) << 16) | ((tr.reason as u64) << 8) | tr.k as u64);
+            put_u(b, ((tr.origin as u64) << 32) | tr.dest as u64);
+            for x in [tr.release, tr.access, tr.egress, tr.complete, tr.stop_t, tr.wait, tr.sched_arr] {
+                put_f(b, x);
+            }
+            put_u(b, ((tr.denied as u64) << 48) | ((tr.replans as u64) << 32) | tr.walk_last.to_bits() as u64);
+            put_u(b, tr.run as u64);
+            put_u(b, tr.plan.len() as u64);
+            for &(l, a, c, w) in &tr.plan {
+                put_u(b, ((l as u64) << 32) | ((a as u64) << 16) | c as u64);
+                put_u(b, w.to_bits() as u64);
+            }
+        }
+        put_u(b, mm.runs.len() as u64);
+        for rs in &mm.runs {
+            put_u(b, ((rs.next as u64) << 1) | rs.done as u64);
+            put_u(b, rs.onboard.len() as u64);
+            for &(p, a) in &rs.onboard {
+                put_u(b, ((p as u64) << 16) | a as u64);
+            }
+            put_u(b, ((rs.boarded as u64) << 32) | rs.max_load as u64);
+            for x in [rs.pass_m, rs.start, rs.end, rs.late] {
+                put_f(b, x);
+            }
+        }
+        put_u(b, mm.queues.len() as u64);
+        for (&(l, p), q) in &mm.queues {
+            put_u(b, ((l as u64) << 16) | p as u64);
+            put_u(b, q.len() as u64);
+            for &x in q {
+                put_u(b, x as u64);
+            }
+        }
+        put_u(b, mm.leg_done.len() as u64);
+        for (&l, &n) in &mm.leg_done {
+            put_u(b, ((l as u64) << 32) | n as u64);
+        }
+        for &c in &mm.counters {
+            put_u(b, c);
+        }
+    }
+
+    pub(crate) fn mm_decode(&mut self, bytes: &[u8], at: &mut usize) -> CoreResult<()> {
+        let Some(mm) = self.mm.as_mut() else { return Ok(()) };
+        if bytes.get(*at..*at + 6) != Some(b"QIMMM1") {
+            return Err(bad("QIM multimodal state magic"));
+        }
+        *at += 6;
+        let n = get_len(bytes, at, 1 << 26)?;
+        let mut trips = Vec::with_capacity(n);
+        for _ in 0..n {
+            let w = get_u(bytes, at)?;
+            let od = get_u(bytes, at)?;
+            let mut f = [0f64; 7];
+            for x in f.iter_mut() {
+                *x = get_f(bytes, at)?;
+            }
+            let dr = get_u(bytes, at)?;
+            let run = get_u(bytes, at)? as u32;
+            let np = get_len(bytes, at, 64)?;
+            let mut plan = Vec::with_capacity(np);
+            for _ in 0..np {
+                let a = get_u(bytes, at)?;
+                let wb = f32::from_bits(get_u(bytes, at)? as u32);
+                plan.push(((a >> 32) as u32, (a >> 16) as u16, a as u16, wb));
+            }
+            let tr = PTrip {
+                leg: (w >> 32) as u32,
+                mode: (w >> 24) as u8,
+                status: (w >> 16) as u8,
+                reason: (w >> 8) as u8,
+                k: w as u8,
+                origin: (od >> 32) as u32,
+                dest: od as u32,
+                release: f[0],
+                access: f[1],
+                egress: f[2],
+                complete: f[3],
+                stop_t: f[4],
+                wait: f[5],
+                sched_arr: f[6],
+                denied: (dr >> 48) as u16,
+                replans: (dr >> 32) as u16,
+                walk_last: f32::from_bits(dr as u32),
+                run,
+                plan,
+            };
+            if tr.mode > MODE_TRANSIT || tr.status > ST_STRANDED || (tr.leg as usize) >= self.legs.len() || tr.plan.iter().any(|r| r.0 as usize >= mm.net.lines.len()) {
+                return Err(bad("QIM multimodal trip out of range"));
+            }
+            trips.push(tr);
+        }
+        let nr = get_len(bytes, at, 1 << 24)?;
+        if nr != mm.runs.len() {
+            return Err(bad("QIM multimodal run count differs"));
+        }
+        let mut runs = Vec::with_capacity(nr);
+        for _ in 0..nr {
+            let w = get_u(bytes, at)?;
+            let k = get_len(bytes, at, 1 << 16)?;
+            let mut onboard = Vec::with_capacity(k);
+            for _ in 0..k {
+                let x = get_u(bytes, at)?;
+                onboard.push(((x >> 16) as u32, x as u16));
+            }
+            let bm = get_u(bytes, at)?;
+            let mut f = [0f64; 4];
+            for x in f.iter_mut() {
+                *x = get_f(bytes, at)?;
+            }
+            runs.push(RunState { next: (w >> 1) as u16, done: w & 1 == 1, onboard, boarded: (bm >> 32) as u32, max_load: bm as u32, pass_m: f[0], start: f[1], end: f[2], late: f[3] });
+        }
+        let nq = get_len(bytes, at, 1 << 24)?;
+        let mut queues = BTreeMap::new();
+        for _ in 0..nq {
+            let key = get_u(bytes, at)?;
+            let k = get_len(bytes, at, 1 << 26)?;
+            let mut q = VecDeque::with_capacity(k);
+            for _ in 0..k {
+                q.push_back(get_u(bytes, at)? as u32);
+            }
+            queues.insert(((key >> 16) as u32, key as u16), q);
+        }
+        let nl = get_len(bytes, at, 1 << 26)?;
+        let mut leg_done = BTreeMap::new();
+        for _ in 0..nl {
+            let x = get_u(bytes, at)?;
+            leg_done.insert((x >> 32) as u32, x as u32);
+        }
+        let mut counters = [0u64; 9];
+        for c in counters.iter_mut() {
+            *c = get_u(bytes, at)?;
+        }
+        mm.trips = trips;
+        mm.runs = runs;
+        mm.queues = queues;
+        mm.leg_done = leg_done;
+        mm.counters = counters;
+        Ok(())
+    }
+
+    /// Every waiting person is in exactly one queue, every onboard person on exactly one run, no
+    /// run above its capacity, boardings minus alightings equal the persons on board.
+    pub(crate) fn mm_check(&self) -> CoreResult<()> {
+        let Some(mm) = self.mm.as_ref() else { return Ok(()) };
+        let mut place = vec![0u8; mm.trips.len()];
+        for q in mm.queues.values() {
+            for &p in q {
+                let s = place.get_mut(p as usize).ok_or_else(|| bad("QIM multimodal queue person"))?;
+                *s += 1;
+                if mm.trips[p as usize].status != ST_WAITING {
+                    return Err(bad("QIM multimodal: queued person not waiting"));
+                }
+            }
+        }
+        let mut on = 0u64;
+        for (r, rs) in mm.runs.iter().enumerate() {
+            let cap = mm.net.lines[mm.net.run_line[r] as usize].capacity as usize;
+            if rs.onboard.len() > cap {
+                return Err(bad("QIM multimodal: bus above capacity"));
+            }
+            for &(p, _) in &rs.onboard {
+                let s = place.get_mut(p as usize).ok_or_else(|| bad("QIM multimodal onboard person"))?;
+                *s += 1;
+                if mm.trips[p as usize].status != ST_ONBOARD || mm.trips[p as usize].run != r as u32 {
+                    return Err(bad("QIM multimodal: onboard person state"));
+                }
+            }
+            on += rs.onboard.len() as u64;
+        }
+        for (p, tr) in mm.trips.iter().enumerate() {
+            let expect = matches!(tr.status, ST_WAITING | ST_ONBOARD) as u8;
+            if place[p] != expect {
+                return Err(bad("QIM multimodal: person placed zero or several times"));
+            }
+        }
+        if mm.counters[0] != mm.counters[1] + on {
+            return Err(bad("QIM multimodal: boardings != alightings + on board"));
+        }
+        Ok(())
+    }
+}
+
+impl<'a> QimEngine<'a> {
+    /// Person-level contract and transit service report at the current time.
+    pub(crate) fn mm_report(&self) -> serde_json::Value {
+        let Some(mm) = self.mm.as_ref() else { return serde_json::Value::Null };
+        let now = self.road_state.t;
+        let mut modes = serde_json::Map::new();
+        for m in 0..3u8 {
+            let trips: Vec<&PTrip> = mm.trips.iter().filter(|x| x.mode == m).collect();
+            let cnt = |s: u8| trips.iter().filter(|x| x.status == s).count() as u64;
+            let (pending, moving, waiting, onboard, done, unreach, stranded) =
+                (cnt(ST_PENDING), cnt(ST_MOVING), cnt(ST_WAITING), cnt(ST_ONBOARD), cnt(ST_DONE), cnt(ST_UNREACHABLE), cnt(ST_STRANDED));
+            let created = trips.len() as u64;
+            let requested = mm.requested[m as usize];
+            // Return legs of an unreachable outward trip are never created: they are unreachable too
+            // (same doors, same graph or timetable support), not unfinished.
+            let implied: u64 = trips
+                .iter()
+                .filter(|x| x.status == ST_UNREACHABLE && self.legs[x.leg as usize].2.is_none())
+                .map(|x| self.children[x.leg as usize].iter().filter(|&&c| mm.leg_mm[c as usize].0 == m).count() as u64)
+                .sum();
+            let not_created_unfinished = requested.saturating_sub(created).saturating_sub(implied);
+            let mut reasons = serde_json::Map::new();
+            for (k, name) in REASONS.iter().enumerate().skip(1) {
+                let c = trips.iter().filter(|x| x.status == ST_UNREACHABLE && x.reason == k as u8).count();
+                if c > 0 {
+                    reasons.insert(name.to_string(), serde_json::json!(c));
+                }
+            }
+            let d2d: Vec<f64> = trips.iter().filter(|x| x.status == ST_DONE).map(|x| x.complete - x.release).collect();
+            let mut row = serde_json::json!({
+                "requested": requested,
+                "trips_created": created,
+                "returns_not_created": requested.saturating_sub(created),
+                "returns_of_unreachable_outward": implied,
+                "returns_not_created_outward_unfinished": not_created_unfinished,
+                "supported": moving + waiting + onboard + done + stranded,
+                "released": created - pending,
+                "waiting": waiting,
+                "in_transit": moving + onboard,
+                "completed": done,
+                "unreachable": unreach + implied,
+                "unreachable_decided": unreach,
+                "unreachable_reasons": reasons,
+                "stranded": stranded,
+                "unfinished": moving + waiting + onboard + stranded + pending + not_created_unfinished,
+                "not_released_yet": pending,
+                "completion_of_requested": if requested > 0 { done as f64 / requested as f64 } else { 0. },
+                "door_to_door_s": quantiles(d2d),
+            });
+            if m == MODE_TRANSIT {
+                let rides: Vec<f64> = trips.iter().filter(|x| x.status == ST_DONE).map(|x| x.plan.len() as f64).collect();
+                let late: Vec<f64> = trips.iter().filter(|x| x.status == ST_DONE).map(|x| x.complete - (x.sched_arr + x.egress)).collect();
+                row["wait_s"] = quantiles(trips.iter().filter(|x| x.status == ST_DONE).map(|x| x.wait).collect());
+                row["rides_per_completed_trip"] = quantiles(rides);
+                row["persons_denied_at_least_once"] = serde_json::json!(trips.iter().filter(|x| x.denied > 0).count());
+                row["persons_replanned"] = serde_json::json!(trips.iter().filter(|x| x.replans > 0).count());
+                row["realized_minus_planned_arrival_s"] = quantiles(late);
+                row["unfinished_by_state"] = serde_json::json!({
+                    "waiting_after_denial": trips.iter().filter(|x| x.status == ST_WAITING && x.denied > 0).count(),
+                    "waiting_without_denial": trips.iter().filter(|x| x.status == ST_WAITING && x.denied == 0).count(),
+                    "on_board": onboard, "walking": moving, "stranded_no_itinerary_left": stranded});
+            }
+            modes.insert(MODE_NAMES[m as usize].to_string(), row);
+        }
+        modes.insert("model_unsupported".into(), serde_json::json!({"requested": mm.requested[3],
+            "rule": "car legs without a road route and external legs; not converted to another mode"}));
+        // Transit service by line.
+        let mut lines = Vec::new();
+        for (li, l) in mm.net.lines.iter().enumerate() {
+            let rs: Vec<&RunState> = l.runs.iter().map(|&r| &mm.runs[r as usize]).collect();
+            let started = rs.iter().filter(|r| r.next > 0).count();
+            let done: Vec<&&RunState> = rs.iter().filter(|r| r.done).collect();
+            let len_m: f64 = l.leg_m.iter().sum();
+            let pass_m: f64 = rs.iter().map(|r| r.pass_m).sum();
+            let place_m = done.len() as f64 * l.capacity as f64 * len_m;
+            let rt: Vec<f64> = done.iter().map(|r| r.end - r.start).collect();
+            lines.push(serde_json::json!({"line": l.id, "stops": l.stops.len(), "length_m": len_m, "runs": l.runs.len(), "runs_started": started,
+                "runs_completed": done.len(), "boardings": rs.iter().map(|r| r.boarded as u64).sum::<u64>(),
+                "max_load": rs.iter().map(|r| r.max_load).max().unwrap_or(0), "capacity": l.capacity,
+                "passenger_km": pass_m / 1000., "load_factor_completed": if place_m > 0. { pass_m / place_m } else { 0. },
+                "scheduled_run_s": l.sched.last().copied().unwrap_or(0.), "actual_run_s": quantiles(rt),
+                "late_at_last_stop_s": quantiles(done.iter().map(|r| r.late).collect()), "line_index": li}));
+        }
+        // Fleet: largest number of runs on the road or at a stop at once.
+        let mut ev: Vec<(f64, i32)> = Vec::new();
+        for r in mm.runs.iter().filter(|r| r.next > 0) {
+            ev.push((r.start, 1));
+            ev.push((if r.done { r.end } else { now }, -1));
+        }
+        ev.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+        let (mut cur, mut peak) = (0i32, 0i32);
+        for (_, d) in ev {
+            cur += d;
+            peak = peak.max(cur);
+        }
+        let mut counters = serde_json::Map::new();
+        for (k, name) in MM_COUNTERS.iter().enumerate() {
+            counters.insert(name.to_string(), serde_json::json!(mm.counters[k]));
+        }
+        serde_json::json!({
+            "identity": MM_ID, "input_identity": mm.net.identity, "service": mm.net.service, "time_s": now,
+            "by_mode": modes, "lines": lines, "peak_active_runs": peak, "counters": counters,
+            "runs": mm.runs.len(), "bus_road_legs_offered": self.vehicles_offered[2], "bus_road_legs_completed": self.vehicles_completed[2],
+            "stops": mm.net.stop_nodes.len(), "connections": mm.net.conns.len(),
+        })
+    }
+}
+
+/// Accessibility measures of one origin over the opportunity doors: cumulative opportunities within
+/// each budget and the exponential-impedance sum. Unreachable destinations contribute nothing.
+fn measures(costs: &[f64], jobs: &[(u32, f64, f64)]) -> [f64; 3] {
+    let mut m = [0f64; 3];
+    for (c, j) in costs.iter().zip(jobs) {
+        if !c.is_finite() {
+            continue;
+        }
+        for (k, b) in ACCESS_BUDGETS.iter().enumerate() {
+            if *c <= *b {
+                m[k] += j.1;
+            }
+        }
+        m[2] += j.1 * (-c / ACCESS_TAU).exp();
+    }
+    m
+}
+
+impl<'a> QimEngine<'a> {
+    /// Causal expected door-to-door costs and opportunity accessibility of every residential door
+    /// at step start t, when a snapshot is due. Car: physical class traversal (length over the car
+    /// class speed capped by the link speed) plus the delays observed up to t (the route-choice
+    /// state), time-dependent search from t; walking and cycling: network times; transit: the
+    /// published timetable from t. Access and egress: means of the activities' walking laws.
+    pub(crate) fn mm_access_due(&mut self, t: f64) {
+        let due = self.mm.as_ref().map_or(false, |m| m.access_next < m.access_times.len() && m.access_times[m.access_next] <= t + 1e-9);
+        if !due {
+            return;
+        }
+        let car_cost: Option<Vec<f64>> = match (self.router.as_ref(), self.route.as_ref()) {
+            (Some(router), Some(r)) => Some((0..router.cells()).map(|c| router.free_time(c, 0) + r.delay[c]).collect()),
+            _ => None,
+        };
+        let mut router = self.router.take();
+        let Some(mm) = self.mm.as_mut() else { return };
+        mm.access_next += 1;
+        let jobs = mm.jobs.clone();
+        let homes = mm.homes.clone();
+        let shares = mm.shares;
+        let mut agg = [[0f64; 3]; 6];
+        let mut res_total = 0.;
+        let mut rows = Vec::new();
+        for &(o, residents, a_o) in &homes {
+            let t0 = t + a_o;
+            let car_arr: Vec<f64> = match (car_cost.as_ref(), router.as_mut()) {
+                (Some(cost), Some(rt)) => {
+                    let node = mm.net.door_node[o as usize] as usize;
+                    let mut best = vec![f64::INFINITY; jobs.len()];
+                    for &c in &mm.net.node_out[node] {
+                        let dist = rt.one_to_all(cost, c as usize, t0);
+                        for (k, j) in jobs.iter().enumerate() {
+                            let jn = mm.net.door_node[j.0 as usize] as usize;
+                            for &ci in &mm.net.node_in[jn] {
+                                best[k] = best[k].min(dist[ci as usize]);
+                            }
+                        }
+                    }
+                    best
+                }
+                _ => vec![f64::NAN; jobs.len()],
+            };
+            let tr_all = mm.net.transit_all(o, t0, 7200.);
+            let mut c = [vec![0f64; jobs.len()], vec![0f64; jobs.len()], vec![0f64; jobs.len()], vec![0f64; jobs.len()], vec![0f64; jobs.len()]];
+            for (k, j) in jobs.iter().enumerate() {
+                let e = j.2;
+                if j.0 == o {
+                    let x = a_o + e;
+                    for v in c.iter_mut() {
+                        v[k] = x;
+                    }
+                    continue;
+                }
+                c[0][k] = a_o + car_arr[k] + e;
+                c[1][k] = (tr_all[j.0 as usize] - t) + e;
+                c[2][k] = a_o + mm.net.walk_time(o, j.0) + e;
+                c[3][k] = a_o + mm.net.bike_time(o, j.0) + e;
+                c[4][k] = if mm.net.crow(o, j.0) <= mm.net.walk_max_crow { c[2][k] } else { c[3][k] };
+            }
+            let ms: Vec<[f64; 3]> = c.iter().map(|v| measures(v, &jobs)).collect();
+            // Composite: calendar mode shares (car, bus, noncar by the exogenous walk/bike rule).
+            let mut comp = [0f64; 3];
+            for k in 0..3 {
+                comp[k] = shares[0] * if ms[0][k].is_nan() { 0. } else { ms[0][k] } + shares[1] * ms[1][k] + shares[2] * ms[4][k];
+            }
+            let all = [ms[0], ms[1], ms[2], ms[3], ms[4], comp];
+            for (a, m) in agg.iter_mut().zip(all.iter()) {
+                for k in 0..3 {
+                    a[k] += residents * if m[k].is_nan() { 0. } else { m[k] };
+                }
+            }
+            res_total += residents;
+            rows.push(serde_json::json!({"t": t, "block": mm.net.door_block[o as usize], "residents": residents,
+                "car": ms[0], "transit": ms[1], "walk": ms[2], "bike": ms[3], "noncar": ms[4], "composite": comp}));
+        }
+        let names = ["car", "transit", "walk", "bike", "noncar", "composite"];
+        let mut city = serde_json::Map::new();
+        for (k, n) in names.iter().enumerate() {
+            city.insert(n.to_string(), serde_json::json!(agg[k].iter().map(|x| x / res_total.max(1.)).collect::<Vec<_>>()));
+        }
+        mm.access_rows.push(serde_json::json!({"t": t, "resident_weighted_mean": city, "blocks": rows}));
+        self.router = router;
+    }
+
+    /// Realized door-to-door costs of completed outward trips of every mode by (origin door,
+    /// destination door), realized accessibility over the observed destinations, the rows for the
+    /// D08 accessibility compiler and the route-cost verification of car trips.
+    pub(crate) fn mm_realized(&self) -> serde_json::Value {
+        let Some(mm) = self.mm.as_ref() else { return serde_json::Value::Null };
+        let mut od: BTreeMap<(u32, u32), [f64; 2]> = BTreeMap::new();
+        let mut by_mode = [[0f64; 2]; 5];
+        let mut block: BTreeMap<u32, [f64; 4]> = BTreeMap::new();
+        let mut add = |o: u32, d: u32, m: usize, persons: f64, start: f64, end: f64| {
+            if o == u32::MAX || d == u32::MAX || !(end >= start) {
+                return;
+            }
+            let e = od.entry((o, d)).or_insert([0.; 2]);
+            e[0] += persons;
+            e[1] += persons * (end - start);
+            by_mode[m][0] += persons;
+            by_mode[m][1] += persons * (end - start);
+            let b = block.entry(o).or_insert([0., 0., f64::INFINITY, f64::NEG_INFINITY]);
+            b[0] += persons;
+            b[1] += persons * (end - start);
+            b[2] = b[2].min(start);
+            b[3] = b[3].max(end);
+        };
+        for v in &self.vtrips {
+            if v.mode == 0 && v.complete.is_finite() && self.legs[v.leg as usize].2.is_none() {
+                let (o, d) = mm.leg_doors[v.leg as usize];
+                add(o, d, 0, v.occupants as f64, v.release, v.complete);
+            }
+        }
+        for it in &self.itrips {
+            if it.complete.is_finite() && self.legs[it.leg as usize].2.is_none() {
+                let (o, d) = mm.leg_doors[it.leg as usize];
+                add(o, d, 1, it.persons as f64, it.release, it.complete);
+            }
+        }
+        for tr in &mm.trips {
+            if tr.status == ST_DONE && self.legs[tr.leg as usize].2.is_none() {
+                let m = match tr.mode { MODE_TRANSIT => 2, MODE_WALK => 3, _ => 4 };
+                add(tr.origin, tr.dest, m, 1., tr.release, tr.complete);
+            }
+        }
+        // Unconditional realized reach: per (origin, destination) the requested outward persons and
+        // those completed within each budget; a trip not completed (unreachable, stranded, still on
+        // its way) counts as not reached, never as cost 0.
+        let mut reach: BTreeMap<(u32, u32), [f64; 3]> = BTreeMap::new();
+        let mut put = |o: u32, d: u32, persons: f64, cost: f64| {
+            if o == u32::MAX || d == u32::MAX {
+                return;
+            }
+            let e = reach.entry((o, d)).or_insert([0.; 3]);
+            e[0] += persons;
+            for (k, b) in ACCESS_BUDGETS.iter().enumerate() {
+                if cost.is_finite() && cost <= *b {
+                    e[1 + k] += persons;
+                }
+            }
+        };
+        for v in self.vtrips.iter().filter(|v| v.mode == 0 && self.legs[v.leg as usize].2.is_none()) {
+            let (o, d) = mm.leg_doors[v.leg as usize];
+            put(o, d, v.occupants as f64, v.complete - v.release);
+        }
+        for it in self.itrips.iter().filter(|it| self.legs[it.leg as usize].2.is_none()) {
+            let (o, d) = mm.leg_doors[it.leg as usize];
+            put(o, d, it.persons as f64, it.complete - it.release);
+        }
+        for tr in mm.trips.iter().filter(|t| self.legs[t.leg as usize].2.is_none()) {
+            put(tr.origin, tr.dest, 1., if tr.status == ST_DONE { tr.complete - tr.release } else { f64::INFINITY });
+        }
+        let total_jobs: f64 = mm.jobs.iter().map(|j| j.1).sum();
+        let job_of: HashMap<u32, f64> = mm.jobs.iter().map(|j| (j.0, j.1)).collect();
+        let mut rows = Vec::new();
+        let mut d08 = Vec::new();
+        for &(o, residents, _) in &mm.homes {
+            let (mut cum, mut ex, mut cov) = ([0f64; 2], 0f64, 0f64);
+            for (&(_, d), v) in od.range((o, 0)..=(o, u32::MAX)) {
+                let Some(&opp) = job_of.get(&d) else { continue };
+                let c = v[1] / v[0];
+                cov += opp;
+                for (k, b) in ACCESS_BUDGETS.iter().enumerate() {
+                    if c <= *b {
+                        cum[k] += opp;
+                    }
+                }
+                ex += opp * (-c / ACCESS_TAU).exp();
+            }
+            let mut unc = [0f64; 2];
+            for (&(_, d), v) in reach.range((o, 0)..=(o, u32::MAX)) {
+                let Some(&opp) = job_of.get(&d) else { continue };
+                for k in 0..2 {
+                    unc[k] += opp * v[1 + k] / v[0];
+                }
+            }
+            rows.push(serde_json::json!({"block": mm.net.door_block[o as usize], "residents": residents, "realized": [cum[0], cum[1], ex],
+                "observed_opportunity_share": if total_jobs > 0. { cov / total_jobs } else { 0. },
+                "realized_unconditional": unc}));
+            if let Some(b) = block.get(&o) {
+                d08.push(serde_json::json!({"block": mm.net.door_block[o as usize], "persons": b[0], "mean_s": b[1] / b[0], "start_s": b[2], "end_s": b[3]}));
+            }
+        }
+        // Route cost verification: manifest free route cost (the router's comparison cost), the car
+        // class free traversal and the realized road time (offer to exit) of completed car trips.
+        let mut verify = serde_json::Value::Null;
+        if let Some(router) = self.router.as_ref() {
+            let ext = self.road_state.extra_routes.clone();
+            let mut by_hour: BTreeMap<i64, Vec<(f64, f64, f64)>> = BTreeMap::new();
+            for v in self.vtrips.iter().filter(|v| v.mode == 0 && v.exit.is_finite()) {
+                let p = self.road.qim_path_ext(&ext, v.tag);
+                let mf: f64 = p.iter().map(|&c| router.free[c]).sum();
+                let cf: f64 = p.iter().map(|&c| router.free_time(c, 0)).sum();
+                by_hour.entry((v.offered / 3600.).floor() as i64).or_default().push((mf, cf, v.exit - v.offered));
+            }
+            let mut hours = Vec::new();
+            for (h, x) in by_hour {
+                let r1: Vec<f64> = x.iter().map(|v| v.2 / v.1).collect();
+                let r2: Vec<f64> = x.iter().map(|v| v.2 / v.0).collect();
+                let r3: Vec<f64> = x.iter().map(|v| v.1 / v.0).collect();
+                hours.push(serde_json::json!({"hour": h, "trips": x.len(), "realized_over_class_free": quantiles(r1),
+                    "realized_over_manifest_free": quantiles(r2), "class_free_over_manifest_free": quantiles(r3)}));
+            }
+            verify = serde_json::json!({"definition": "manifest free = sum of route_costs (length / link speed); class free = sum of length / min(car class speed, link speed); realized = road exit - offer (includes source queueing and intersection service)", "by_offer_hour": hours});
+        }
+        let mode_names = ["car", "intrazonal", "transit", "walk", "bike"];
+        let mut modes = serde_json::Map::new();
+        for (k, n) in mode_names.iter().enumerate() {
+            modes.insert(n.to_string(), serde_json::json!({"persons": by_mode[k][0], "mean_door_to_door_s": if by_mode[k][0] > 0. { by_mode[k][1] / by_mode[k][0] } else { f64::NAN }}));
+        }
+        serde_json::json!({"definition": "completed outward trips only; realized door-to-door = completion - release (access, waiting, riding, egress); unobserved destinations are excluded and reported as coverage, never cost 0; realized_unconditional = sum over requested destinations of jobs x share of the requested outward persons completed within the budget (not completed = not reached)",
+            "budgets_s": ACCESS_BUDGETS, "tau_s": ACCESS_TAU, "opportunities": "jobs of the work target by block",
+            "outward_by_mode": modes, "blocks": rows, "d08_rows": d08, "route_cost_verification": verify})
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Six nodes on a line (100 s walking per edge); doors at nodes 0 and 5; stops at nodes 1..4.
+    /// Line A: stops 1 -> 2 (60 s), departures 100 and 400. Line B: stops 2 -> 4 (120 s), departure
+    /// 200. Line C: stops 1 -> 4 (500 s), departure 90 (slower than A then B).
+    fn net() -> MmNet {
+        let nn = 6;
+        let mut walk_adj = vec![Vec::new(); nn];
+        for i in 0..5u32 {
+            walk_adj[i as usize].push((i + 1, 100.));
+            walk_adj[i as usize + 1].push((i, 100.));
+        }
+        let door_node = vec![0u32, 5];
+        let walk_door: Vec<Vec<f32>> = door_node.iter().map(|&n| dijkstra(&walk_adj, n)).collect();
+        let stop_nodes = vec![1u32, 2, 3, 4];
+        let ns = stop_nodes.len();
+        let stop_walk: Vec<Vec<(u32, f32)>> = (0..ns as u32).map(|i| vec![(i, 0f32)]).collect();
+        let door_stops = vec![vec![(0u32, 100f32), (1, 200.)], vec![(3u32, 100f32), (2, 200.)]];
+        let mk = |id: &str, stops: Vec<u32>, sched: Vec<f64>, runs: Vec<u32>| MmLine {
+            id: id.into(), stops, tags: vec![0], leg_m: vec![100.], dep: vec![0., sched[1]], sched, capacity: 2, dwell: 0., board: 0., alight: 0., runs,
+        };
+        let lines = vec![mk("A", vec![0, 1], vec![0., 60.], vec![0, 1]), mk("B", vec![1, 3], vec![0., 120.], vec![2]), mk("C", vec![0, 3], vec![0., 500.], vec![3])];
+        let run_line = vec![0u32, 0, 1, 2];
+        let run_dep = vec![100., 400., 200., 90.];
+        let mut conns = Vec::new();
+        for (r, (&l, &t0)) in run_line.iter().zip(&run_dep).enumerate() {
+            let line = &lines[l as usize];
+            conns.push(Conn { dep: t0, arr: t0 + line.sched[1], from: line.stops[0], to: line.stops[1], run: r as u32, pos: 0 });
+        }
+        conns.sort_by(|a, b| a.dep.total_cmp(&b.dep).then(a.run.cmp(&b.run)));
+        MmNet {
+            identity: "test".into(), service: "test".into(), xy: (0..nn).map(|i| [i as f64 * 140., 0.]).collect(), door_node, door_block: vec!["a".into(), "b".into()],
+            block_door: HashMap::new(), walk_door, bike_from: vec![vec![0.; nn]; 2], bike_to: vec![vec![0.; nn]; 2], lines, run_line, run_dep, stop_nodes, stop_walk, door_stops,
+            conns, walk_max_crow: 1500., access_max: 900., transfer_max: 300., best: vec![0.; ns], bpar: vec![(0, 0); ns], bstamp: vec![0; ns], egress_w: vec![0.; ns],
+            estamp: vec![0; ns], trip_in: vec![0; 4], tstamp: vec![0; 4], stamp: 0, node_out: vec![Vec::new(); nn], node_in: vec![Vec::new(); nn],
+        }
+    }
+
+    #[test]
+    fn timetable_plan_transfer_egress_and_no_service() {
+        let mut n = net();
+        let src: Vec<(u32, f64)> = n.door_stops[0].iter().map(|&(s, w)| (s, w as f64)).collect();
+        // Walk 100 s to stop 1, A at 100 -> 160 at stop 2, B at 200 -> 320 at stop 4, walk 100 s.
+        let p = n.plan(&src, 1, 0.).expect("itinerary");
+        assert_eq!(p.rides, vec![(0, 0, 1, 100.), (1, 0, 1, 0.)]);
+        assert_eq!(p.walk_last, 100.);
+        assert!((p.arrival - 420.).abs() < 1e-9);
+        // After A's last useful run and B's only run: no itinerary (C left at 90).
+        let late: Vec<(u32, f64)> = n.door_stops[0].iter().map(|&(s, w)| (s, 300. + w as f64)).collect();
+        assert!(n.plan(&late, 1, 300.).is_none());
+        // Before A, C (dep 90) is reachable only if at stop 1 by 90: from t=-20 the walk ends at 80.
+        let early: Vec<(u32, f64)> = n.door_stops[0].iter().map(|&(s, w)| (s, -20. + w as f64)).collect();
+        let q = n.plan(&early, 1, -20.).expect("itinerary");
+        // C arrives at stop 4 at 590 (walk to door 690); A+B gives 420: the earlier arrival wins.
+        assert!((q.arrival - 420.).abs() < 1e-9);
+        // One-to-all: door 1 at 420 s; door 0 itself only by riding A to stop 2 and walking back.
+        let all = n.transit_all(0, 0., 7200.);
+        assert!((all[1] - 420.).abs() < 1e-9 && (all[0] - 360.).abs() < 1e-9);
+    }
+}
+
+impl<'a> QimEngine<'a> {
+    /// Person-trip table of the multimodal layer (one row per created person trip):
+    /// id, leg, parent leg (-1 outward), mode, purpose, origin block, destination block, release,
+    /// access, egress, status, reason, completion, wait, denied, replans, rides in the final plan,
+    /// planned arrival at the destination door node.
+    pub(crate) fn mm_trips_csv(&self) -> String {
+        let Some(mm) = self.mm.as_ref() else { return String::new() };
+        const STATUS: [&str; 7] = ["pending", "moving", "waiting", "onboard", "completed", "unreachable", "stranded"];
+        let mut s = String::from("id,leg,parent,mode,purpose,origin,destination,release,access,egress,status,reason,complete,wait,denied,replans,rides,planned_arrival\n");
+        let block = |d: u32| if d == u32::MAX { "" } else { mm.net.door_block[d as usize].as_str() };
+        for (i, t) in mm.trips.iter().enumerate() {
+            let parent = self.legs[t.leg as usize].2.map_or(-1i64, |p| p as i64);
+            let purpose = mm.purposes.get(mm.leg_purpose[t.leg as usize] as usize).map_or("", |x| x.trim_matches('"'));
+            s.push_str(&format!(
+                "{i},{},{parent},{},{purpose},{},{},{:.3},{:.3},{:.3},{},{},{:.3},{:.3},{},{},{},{:.3}\n",
+                t.leg, MODE_NAMES[t.mode as usize], block(t.origin), block(t.dest), t.release, t.access, t.egress,
+                STATUS[t.status as usize], REASONS[t.reason as usize], t.complete, t.wait, t.denied, t.replans, t.plan.len(), t.sched_arr
+            ));
+        }
+        s
+    }
+}
+
+impl<'a> QimEngine<'a> {
+    /// Persons by state at the current time (restart census): on board, waiting at a stop (of which
+    /// at a transfer stop, after at least one ride), walking or cycling, completed; runs active.
+    pub(crate) fn mm_census(&self) -> serde_json::Value {
+        let Some(mm) = self.mm.as_ref() else { return serde_json::Value::Null };
+        let c = |s: u8| mm.trips.iter().filter(|t| t.status == s).count();
+        let transfer_wait = mm.trips.iter().filter(|t| t.status == ST_WAITING && t.k > 0).count();
+        let active = mm.runs.iter().filter(|r| r.next > 0 && !r.done).count();
+        serde_json::json!({"on_board": c(ST_ONBOARD), "waiting": c(ST_WAITING), "waiting_at_transfer": transfer_wait,
+            "walking_or_cycling": c(ST_MOVING), "completed": c(ST_DONE), "runs_active": active})
+    }
+}
