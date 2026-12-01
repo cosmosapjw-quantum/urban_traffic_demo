@@ -1,0 +1,54 @@
+{
+  "event_rows": 42767589,
+  "identity": "native-whole-v1:b9ae726dc88fce21a5c51ec590a42c83c7dc8c317e97040b791dfdcbcdf9224d:6442450944:bounded_bytes_v1:retained_capacity_v3",
+  "journey_offset": 2133512401,
+  "road_packets": 1648696,
+  "road_rows": 95601045,
+  "scope": "independent wire offset and decoded Access block census; not full checkpoint validation",
+  "stage_end": 2508348049,
+  "stages": [
+    {
+      "all_columns_net_lower": 35046852,
+      "birth_constant_blocks": 4196,
+      "birth_unique_sum": 14773,
+      "blocks": 9078,
+      "compact_candidates": 9078,
+      "delay_constant_blocks": 0,
+      "delay_only_net_lower": 14721330,
+      "delay_unique_sum": 47853,
+      "mass_constant_blocks": 0,
+      "mass_unique_sum": 1514147,
+      "name": "entry",
+      "rows": 2323726
+    },
+    {
+      "all_columns_net_lower": 114083210,
+      "birth_constant_blocks": 0,
+      "birth_unique_sum": 1289708,
+      "blocks": 36396,
+      "compact_candidates": 36396,
+      "delay_constant_blocks": 1466,
+      "delay_only_net_lower": 59177339,
+      "delay_unique_sum": 173324,
+      "mass_constant_blocks": 0,
+      "mass_unique_sum": 9249713,
+      "name": "egress",
+      "rows": 9317329
+    },
+    {
+      "all_columns_net_lower": 848422,
+      "birth_constant_blocks": 112,
+      "birth_unique_sum": 516,
+      "blocks": 284,
+      "compact_candidates": 284,
+      "delay_constant_blocks": 0,
+      "delay_only_net_lower": 243578,
+      "delay_unique_sum": 28560,
+      "mass_constant_blocks": 0,
+      "mass_unique_sum": 50955,
+      "name": "internal",
+      "rows": 72558
+    }
+  ],
+  "time_s": 25760.0
+}
