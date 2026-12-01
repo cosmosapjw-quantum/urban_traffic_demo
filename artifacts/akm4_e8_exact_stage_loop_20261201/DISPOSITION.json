@@ -1,0 +1,291 @@
+{
+  "schema": "akm4-e8-exact-stage-loop-v1",
+  "baseline": "72a5ecafe120b1eec7bd0f0fb3cb51f3fa2cb466",
+  "authority": "448c2c2984e72378dd79344b715c85f3801795f9",
+  "status": "PARTIAL_ORIGINAL_EXACT_FRONTIER_ADVANCED",
+  "scoped_result": "ORIGINAL_EXACT_25750_TO_25760_PASS_NEXT_INPUT_LIMIT_BLOCKED",
+  "source": {
+    "source_identity_equal": true,
+    "source_canonical_digest_equal": true,
+    "source_checkpoint_equal": true,
+    "source_ledger_equal": true,
+    "source_road_records_equal": true,
+    "wide_journey": {
+      "dynamic_bytes": 418410584,
+      "egress": 8012687,
+      "enter": 2322797,
+      "history": 3153839,
+      "history_bytes": 76495928,
+      "internal": 72502,
+      "nonempty_histories": 20297,
+      "stage_bytes": [
+        76348704,
+        263182272,
+        2383680
+      ]
+    },
+    "packed_journey": {
+      "dynamic_bytes": 377103336,
+      "egress": 8012687,
+      "enter": 2322797,
+      "history": 3153839,
+      "history_bytes": 76495928,
+      "internal": 72502,
+      "nonempty_histories": 20297,
+      "stage_bytes": [
+        67130032,
+        231381472,
+        2095904
+      ]
+    },
+    "actual_journey_reduction_bytes": 41307248,
+    "road_decoded_rows_unchanged": 79793302
+  },
+  "frontier": {
+    "original_exact_identity_preserved": true,
+    "original_accepted_steps": 1,
+    "first_time_s": 25760,
+    "first_row_limit": 96770122,
+    "accepted_rows": 95601045,
+    "original_road_allowance": 4533507191,
+    "first_road_allowance": 4644965895,
+    "first_capture": {
+      "calls": 1,
+      "exceeded": 0,
+      "limit_at_max": 6442450944,
+      "live_at_max": 3625361795,
+      "max_ratio": 0.9707212552117804,
+      "max_required": 6253824067,
+      "terms_at_max": {
+        "call_binding": 82704900,
+        "event_charge": 1318887944,
+        "events": 728188048,
+        "fixed_base": 570490245,
+        "journey": 440348960,
+        "resident_separate_owner_envelope": 0,
+        "road": 1236217079,
+        "road_3max_without_credit": 3708651237,
+        "road_current_owner": 1236217079,
+        "road_full_owner_charge": 3708651237,
+        "validation_scratch": 329935496,
+        "verified_future_capture_arc_credit": 995187735
+      }
+    },
+    "next_phase": "25760->25770 initial road input validation (no road_base or split counters, input count equals rejected count)",
+    "next_row_limit": 93789212,
+    "next_rejected_rows": 95601045,
+    "next_row_deficit": 1811833,
+    "next_journey_owner": {
+      "calls": 1,
+      "exceeded": 0,
+      "limit_at_max": 5789255799,
+      "live_at_max": 2738825195,
+      "max_ratio": 0.2223728970867677,
+      "max_required": 1287373584,
+      "terms_at_max": {
+        "argmax_input0_current1_pending2": 2,
+        "clock_bits": 4672810068838711296,
+        "current": 424748448,
+        "current_egress": 269039360,
+        "current_enter": 67097984,
+        "current_internal": 2095872,
+        "history_bytes": 86515232,
+        "input": 424748448,
+        "max_owner": 429124528,
+        "pending": 429124528,
+        "pending_egress": 269039360,
+        "pending_enter": 71283608,
+        "pending_internal": 2286328,
+        "working_copies": 3
+      }
+    },
+    "rollback_byte_identity": true,
+    "rollback_canonical_and_ledger_equal": true
+  },
+  "accepted_checkpoint": {
+    "time_s": 25760.0,
+    "checkpoint_sha256": "ea388708088a981f7ec39818bb1acd720c2e4d7e802e1ed3f2cdfe3f75f841e2",
+    "canonical_logical_sha256": "ba27bd20310cb1695750d716648151c31b3b6e572c66ea30a802e35104eebbf1",
+    "bytes": 2595185713,
+    "road_records": {
+      "cell_packets": 1648696,
+      "cell_parts": 95601045,
+      "mixed_parts": 0,
+      "pending_packets": 0,
+      "pending_parts": 0,
+      "retained_storage_bytes": 1242888111,
+      "uniform_parts": 95601045
+    },
+    "journey_records": {
+      "dynamic_bytes": 425041840,
+      "egress": 9317329,
+      "enter": 2323726,
+      "history": 3590452,
+      "history_bytes": 86515232,
+      "internal": 72558,
+      "nonempty_histories": 20939,
+      "stage_bytes": [
+        67156432,
+        269272480,
+        2097696
+      ]
+    },
+    "events": 42767589,
+    "wall_s": 190.974182359,
+    "advance_s": 154.043063007,
+    "peak_rss_bytes": 4038774784
+  },
+  "next": {
+    "requested_end_s": 25780,
+    "attempted_first_tick_end_s": 25770,
+    "committed_end_s": 25760.0,
+    "status": "BLOCKED",
+    "segments": 0,
+    "failure": {
+      "kind": "Resource",
+      "message": "packet state budget"
+    },
+    "wall_s": 52.267120772,
+    "rollback_checkpoint_sha256": "ea388708088a981f7ec39818bb1acd720c2e4d7e802e1ed3f2cdfe3f75f841e2",
+    "derived_allowance_bytes": 4501882215,
+    "needed_extra_bytes": 86967945,
+    "conditional_per_owner_saving_bytes": 28989315
+  },
+  "finite_theory": {
+    "stable_partitions": 8191,
+    "row_checks": 90114,
+    "owner_max_checks": 53361,
+    "chord_checks": 10560,
+    "needed_bytes": 55342969,
+    "minimum_per_owner": 18447657
+  },
+  "native_retirement_oracle": {
+    "hidden_release_sequence_cases": 13440,
+    "lipschitz_cells": 9032,
+    "positive_atoms": 14,
+    "scope": "rational finite test with dt=2, eps=0; proof in research note, not binary64 or full-city proof",
+    "status": "PASS_EXACT_FINITE_ASSERTIONS",
+    "streaming_moment_cases": 4480,
+    "three_atom_mass_cases": 4480,
+    "unprotected_query_counterexample": {
+      "centroid": "1",
+      "raw": "1/2"
+    }
+  },
+  "benchmark": [
+    {
+      "cmd": "oracle",
+      "mode": "1",
+      "measurements_ns": [
+        68837682,
+        66235856,
+        66975118,
+        66986912,
+        66296777
+      ],
+      "median_ns": 66975118,
+      "min_ns": 66235856,
+      "max_ns": 68837682
+    },
+    {
+      "cmd": "oracle",
+      "mode": "4",
+      "measurements_ns": [
+        24378339,
+        27752797,
+        22035514,
+        22717081,
+        28506476
+      ],
+      "median_ns": 24378339,
+      "min_ns": 22035514,
+      "max_ns": 28506476
+    },
+    {
+      "cmd": "stage",
+      "mode": "avx",
+      "measurements_ns": [
+        26909933,
+        22344455,
+        23728530,
+        23646268,
+        23468807
+      ],
+      "median_ns": 23646268,
+      "min_ns": 22344455,
+      "max_ns": 26909933
+    },
+    {
+      "cmd": "stage",
+      "mode": "packed",
+      "measurements_ns": [
+        24652652,
+        23981601,
+        25774475,
+        23657480,
+        24430979
+      ],
+      "median_ns": 24430979,
+      "min_ns": 23657480,
+      "max_ns": 25774475
+    },
+    {
+      "cmd": "stage",
+      "mode": "wide",
+      "measurements_ns": [
+        24381596,
+        32699696,
+        31554743,
+        24485647,
+        24204992
+      ],
+      "median_ns": 24485647,
+      "min_ns": 24204992,
+      "max_ns": 32699696
+    }
+  ],
+  "verification": {
+    "core_pass": 368,
+    "core_ignored": 3,
+    "oracle_tests": 2,
+    "control_pass": 26,
+    "frontend_pass": 18,
+    "frontend_subtests": 2,
+    "fixture_all_three_checkpoint_equal": true,
+    "native_1_4_equal": true,
+    "avx_lanes": 8388608,
+    "migration_guard_red_green": true,
+    "native_subagent": "NOT_RUN_NO_TOOL",
+    "full_ci": false
+  },
+  "original_v03": {
+    "full_days": 0,
+    "required_days": 9,
+    "refinement_runs": 0,
+    "required_refinements": 3,
+    "frontier_s": 25760
+  },
+  "original_quota_formula_unchanged": true,
+  "original_caps_unchanged": true,
+  "original_physics_unchanged": true,
+  "remaining_nodes": [
+    "E1",
+    "E8",
+    "E9"
+  ],
+  "actionable_nodes": [
+    "E1",
+    "E8"
+  ],
+  "new_nodes": 0,
+  "release_accepted": false,
+  "limitations": [
+    "only one original exact step accepted; subsequent input quota blocked",
+    "no same-den full successful wide city reference beyond original failure",
+    "original logical road row count not reduced",
+    "AVX opt-in only; no city SIMD acceleration claim",
+    "no general bounded-state or full-day proof",
+    "other Python archival calculations retained",
+    "C9 boundary-only change, original city execution on C5 binary"
+  ]
+}
