@@ -228,12 +228,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         [_, m, w] if m == "coupled-static" => coupled::static_oracle(w.parse()?),
         [_, m] if m == "coupled-input" => coupled::input(),
         [_, m, mode, size, w] if m == "coupled-rank" => coupled::run(mode,size,w.parse()?)?,
+        [_, m, mode, size, w] if m == "coupled-cert" => coupled::cert_run(mode,size,w.parse()?)?,
         [_, m, mode, w] if m == "junction-rank" => junction::rank_run(mode,w.parse()?)?,
         [_, m, p, w] if m == "census" => census::run(p,w.parse()?)?,
         [_, m, mode] if m == "stage" => _metroflow_rust::e8_stage_probe(mode)?,
         _ => {
             return Err(
-                "usage: metroflow-e8-stage-audit oracle 1|4 OR stage wide|packed|avx|dict|dict-avx OR census CHECKPOINT 1|4 OR junction-witness OR junction-stream OR junction-rank scan|prefix|prefix-avx 1|4".into(),
+                "usage: metroflow-e8-stage-audit oracle 1|4 OR stage wide|packed|avx|dict|dict-avx OR census CHECKPOINT 1|4 OR junction-witness OR junction-stream OR junction-rank scan|prefix|prefix-avx 1|4 OR coupled-static 1|4 OR coupled-input OR coupled-rank MODE small|large 1|4 OR coupled-cert baseline|certificate small|varied 1|4".into(),
             )
         }
     };

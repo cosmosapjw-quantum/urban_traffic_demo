@@ -8697,6 +8697,24 @@ mod original_weighted_fifo_physical_rates_theorem_tests {
         assert_eq!(m,4097,"fused observation must remove the second actual row traversal");
     }
     #[test]
+    fn e8_memo_oversized_key_bypasses_and_weight_change_invalidates(){
+        let mut road=original_source_node();let beta=heads();let space=beta.clone();
+        let send=BTreeMap::from([(0,10.),(1,10.),(2,4.)]);
+        let rec=BTreeMap::from([(0,3.),(1,5.)]);let mut memo=E8RateMemo::default();
+        let bits=|q:BTreeMap<usize,f64>|q.into_iter().map(|(i,r)|(i,r.to_bits())).collect::<Vec<_>>();
+        let expected=bits(road.rates(&beta,&send,&rec).unwrap());
+        assert_eq!(bits(memo.solve(&road,&beta,&space,&send,&rec).unwrap()),expected);
+        let mut huge=space.clone();
+        for k in 0..600{huge.get_mut(&0).unwrap().insert(k,0.);}
+        assert_eq!(bits(memo.solve(&road,&beta,&huge,&send,&rec).unwrap()),expected);
+        assert_eq!(memo.bypass,1);
+        assert_eq!(bits(memo.solve(&road,&beta,&space,&send,&rec).unwrap()),expected);
+        assert_eq!(memo.hits,0);
+        road.groups[0][5]=3.;
+        assert_eq!(bits(memo.solve(&road,&beta,&space,&send,&rec).unwrap()),bits(road.rates(&beta,&send,&rec).unwrap()));
+        assert_eq!(memo.hits,0);
+    }
+    #[test]
     fn e8_memo_requires_complete_bitwise_inputs_and_reuses_actual_rates(){
         let road=original_source_node();let beta=heads();let mut space=beta.clone();
         let send=BTreeMap::from([(0,10.),(1,10.),(2,4.)]);

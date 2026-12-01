@@ -26,6 +26,26 @@ type Pair = [Q; 2];
 fn loads(beta: &[Pair], flow: &[Q]) -> Pair {
     std::array::from_fn(|j| sum(beta.iter().zip(flow).map(|(b, &x)| b[j] * x)))
 }
+// Exact sufficient/necessary weighted max-min certificate on this
+// nonnegative linear-constraint polytope. No binary64 tolerance.
+fn certified(w: &[Q], send: &[Q], beta: &[Pair], supply: Pair, v: &[Q]) -> bool {
+    let n = w.len();
+    if v.len() != n || (0..n).any(|i| v[i] < Z || v[i] > send[i]) {
+        return false;
+    }
+    let used = loads(beta, v);
+    if (0..2).any(|j| used[j] > supply[j]) {
+        return false;
+    }
+    (0..n).all(|i| {
+        v[i] == send[i]
+            || (0..2).any(|j| {
+                beta[i][j] > Z
+                    && used[j] == supply[j]
+                    && (0..n).all(|k| beta[k][j] == Z || v[k] / w[k] <= v[i] / w[i])
+            })
+    })
+}
 fn allocate(
     w: &[Q],
     send: &[Q],
@@ -224,6 +244,35 @@ fn cases(big: bool) -> Vec<Case> {
     }
     out
 }
+// Adversary: every adjacent head has a different footprint signature.
+// Rates still couple through shared receiving links. Do not claim run
+// compression where R=H. Some cases exhaust storage before demand.
+fn varied_cases() -> Vec<Case> {
+    (0..4u64)
+        .map(|seed| Case {
+            name: format!("varied-footprint-{seed}"),
+            heads: std::array::from_fn(|i| {
+                (0..1024u64)
+                    .map(|k| Head {
+                        mass: 1 + (k + i as u64 + seed) % 5,
+                        sig: [if i < 2 { 2 } else { 0 }, 1 + k % 2, 2 - k % 2, 0],
+                        birth: [(k + seed) % 257, (k + i as u64) % 251],
+                    })
+                    .collect()
+            }),
+            w: [q(1), q(2), q(1), q(2)],
+            send: [q(4); 4],
+            supply: [q(3), q(3)],
+            free: [q(10000); 2],
+            space: if seed < 2 {
+                [q(30000); 2]
+            } else {
+                [q(3000), q(5000)]
+            },
+            horizon: q(10000),
+        })
+        .collect()
+}
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx2")]
 unsafe fn sig_eq(a: &[u64; 4], b: &[u64; 4]) -> bool {
@@ -362,6 +411,9 @@ fn reconstruct(
     }
 }
 fn solve(c: &Case, macro_mode: bool, full: bool, avx: bool) -> Value {
+    solve_impl(c, macro_mode, full, avx, false)
+}
+fn solve_impl(c: &Case, macro_mode: bool, full: bool, avx: bool, cert: bool) -> Value {
     let idx: [Index; 4] = std::array::from_fn(|i| Index::new(&c.heads[i], avx));
     let mut x = [Z; 4];
     let mut t = Z;
@@ -369,6 +421,10 @@ fn solve(c: &Case, macro_mode: bool, full: bool, avx: bool) -> Value {
     let mut space = c.space;
     let mut d = Sha256::new();
     let mut work = Work::default();
+    let mut previous: Option<Vec<Q>> = None;
+    let mut cert_checks = 0u64;
+    let mut cert_hits = 0u64;
+
     while t < c.horizon {
         let p: [usize; 4] = std::array::from_fn(|i| idx[i].pos(x[i]));
         let mut send = [Z; 4];
@@ -393,9 +449,29 @@ fn solve(c: &Case, macro_mode: bool, full: bool, avx: bool) -> Value {
                 Z
             }
         });
-        let (r, rounds, _) = allocate(&c.w, &send, &beta, supply, false);
-        work.solves += 1;
-        work.rounds += rounds;
+        let reuse = if cert {
+            if let Some(v) = previous.as_ref() {
+                cert_checks += 1;
+                certified(&c.w, &send, &beta, supply, v)
+            } else {
+                false
+            }
+        } else {
+            false
+        };
+        let r = if reuse {
+            cert_hits += 1;
+            previous.as_ref().unwrap().clone()
+        } else {
+            let (r, rounds, _) = allocate(&c.w, &send, &beta, supply, false);
+            work.solves += 1;
+            work.rounds += rounds;
+            r
+        };
+        if cert {
+            previous = Some(r.clone());
+        }
+
         if r.iter().all(|&v| v == Z) {
             if let Some(f) = future {
                 if f < c.horizon {
@@ -455,7 +531,9 @@ fn solve(c: &Case, macro_mode: bool, full: bool, avx: bool) -> Value {
         }
         t = t + h;
         work.intervals += 1;
-        assert!(work.solves <= 2 * c.heads.iter().map(Vec::len).sum::<usize>() as u64 + 8);
+        assert!(
+            work.solves + cert_hits <= 2 * c.heads.iter().map(Vec::len).sum::<usize>() as u64 + 8
+        );
     }
     // Independent final marked prefix census (query and full both compute it).
     let mut mass = [Z; 2];
@@ -484,11 +562,16 @@ fn solve(c: &Case, macro_mode: bool, full: bool, avx: bool) -> Value {
         assert_eq!(length[j], c.space[j] - space[j]);
     }
     assert_eq!(sum(x.into_iter()), sum(mass.into_iter()));
-    json!({"name":c.name,"end_rank":texts(&x),"free":texts(&free),"space":texts(&space),"end_clock":text(t),"mass":texts(&mass),"birth":texts(&birth),"length":texts(&length),
+    let mut out = json!({"name":c.name,"end_rank":texts(&x),"free":texts(&free),"space":texts(&space),"end_clock":text(t),"mass":texts(&mass),"birth":texts(&birth),"length":texts(&length),
  "stream_sha256":if full{Some(format!("{:x}",d.finalize()))}else{None},"explicit_intervals":work.emitted_intervals,"explicit_rows":work.rows,
  "work":{"allocator_calls":work.solves,"allocator_rounds":work.rounds,"integration_intervals":work.intervals,"idle_jumps":work.idles,
  "runs":idx.iter().map(|x|x.runs).sum::<u64>(),"avx2_lanes":idx.iter().map(|x|x.lanes).sum::<u64>(),
- "index_bytes":idx.iter().map(|x|x.prefix.capacity()*std::mem::size_of::<Q>()+x.end.capacity()*std::mem::size_of::<usize>()).sum::<usize>()}})
+ "index_bytes":idx.iter().map(|x|x.prefix.capacity()*std::mem::size_of::<Q>()+x.end.capacity()*std::mem::size_of::<usize>()).sum::<usize>()}});
+    if cert {
+        out["work"]["certificate_checks"] = json!(cert_checks);
+        out["work"]["certificate_hits"] = json!(cert_hits);
+    }
+    out
 }
 pub(super) fn run(
     mode: &str,
@@ -526,6 +609,34 @@ pub(super) fn run(
  "mode":mode,"size":size,"workers":workers,"runs":runs}),
     )
 }
+pub(super) fn cert_run(
+    mode: &str,
+    size: &str,
+    workers: usize,
+) -> Result<Value, Box<dyn std::error::Error>> {
+    if !["baseline", "certificate"].contains(&mode)
+        || !["small", "varied"].contains(&size)
+        || ![1, 4].contains(&workers)
+    {
+        return Err("certificate mode/size/workers".into());
+    }
+    let cs = if size == "small" {
+        cases(false)
+    } else {
+        varied_cases()
+    };
+    let pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(workers)
+        .build()?;
+    let runs = pool.install(|| {
+        cs.par_iter()
+            .map(|c| solve_impl(c, true, true, false, mode == "certificate"))
+            .collect::<Vec<_>>()
+    });
+    Ok(
+        json!({"scope":"exact rational certificate at every changed hydraulic signature, full marked stream; no original IEEE or cap equivalence","mode":mode,"size":size,"workers":workers,"runs":runs}),
+    )
+}
 pub(super) fn input() -> Value {
     let cs = cases(false);
     json!(cs.iter().map(|c|json!({"name":c.name,"w":texts(&c.w),"send":texts(&c.send),"supply":texts(&c.supply),"free":texts(&c.free),"space":texts(&c.space),"horizon":text(c.horizon),
@@ -556,6 +667,27 @@ mod tests {
             b["work"]["allocator_calls"].as_u64().unwrap() * 100
                 < a["work"]["allocator_calls"].as_u64().unwrap()
         );
+    }
+    #[test]
+    fn certified_rate_reuse_never_accepts_infeasible_or_unfair() {
+        let w = [q(1), q(1)];
+        let send = [q(3), q(3)];
+        let beta = [[q(1), Z], [q(1), Z]];
+        let supply = [q(2), Z];
+        assert!(certified(&w, &send, &beta, supply, &[q(1), q(1)]));
+        assert!(!certified(&w, &send, &beta, supply, &[q(2), q(1)]));
+        assert!(!certified(&w, &send, &beta, supply, &[q(2), Z]));
+        assert!(!certified(&w, &send, &beta, supply, &[Z, Z]));
+        for c in cases(false).into_iter().chain(varied_cases()) {
+            let mut a = solve_impl(&c, true, true, false, false);
+            let mut b = solve_impl(&c, true, true, false, true);
+            if c.name.starts_with("varied") {
+                assert!(b["work"]["certificate_hits"].as_u64().unwrap() > 100);
+            }
+            a.as_object_mut().unwrap().remove("work");
+            b.as_object_mut().unwrap().remove("work");
+            assert_eq!(a, b);
+        }
     }
     #[test]
     fn static_exact_cases() {
