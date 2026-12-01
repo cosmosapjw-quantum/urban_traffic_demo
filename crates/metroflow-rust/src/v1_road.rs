@@ -4945,6 +4945,9 @@ impl V1Road {
         let e8_census=cfg!(all(feature="native-cli",not(feature="python-extension")))&&std::env::var_os("METROFLOW_NATIVE_E8_JUNCTION_CENSUS").as_deref()==Some(std::ffi::OsStr::new("1"));
         let e8_memo_enabled=cfg!(all(feature="native-cli",not(feature="python-extension")))&&std::env::var_os("METROFLOW_NATIVE_E8_RATE_MEMO").as_deref()==Some(std::ffi::OsStr::new("1"));
         let mut e8_all=[0u64;16];
+        // QIM audit diagnostic only (env METROFLOW_QIM_TICK_TRACE=1): per-step node iteration census.
+        let qim_trace=std::env::var_os("METROFLOW_QIM_TICK_TRACE").is_some();
+        let (mut qim_iter_sum,mut qim_iter_max,mut qim_iter_node)=(0u64,0u64,0usize);
         for (e8_node,inc) in self.incoming.iter().enumerate() {
             // Stack-only counters, never used in the physical recurrence.
             // [passes, ready heads, observed rows, visits, idle jumps, idle terminal,
@@ -5394,6 +5397,7 @@ impl V1Road {
                     return Err(budget("packet transfer budget"));
                 }
             }
+            if qim_trace{qim_iter_sum+=iterations as u64;if iterations as u64>qim_iter_max{qim_iter_max=iterations as u64;qim_iter_node=e8_node;}}
             // A rounded boundary subtraction can put the represented pair a
             // fraction of an ULP beyond dt. Keep that explicit and bounded.
             let overshoot = (-clock.remaining(dt)).max(0.);
@@ -5926,6 +5930,25 @@ impl V1Road {
                 .lock()
                 .unwrap_or_else(|e| e.into_inner())
                 .merge(resolution);
+        }
+        if qim_trace {
+            let (mut pk,mut rows,mut mass)=(0usize,0usize,0f64);
+            for c in &out.cells {for p in &c.packets {pk+=1;rows+=p.parts.len();mass+=sum(p.parts.iter().map(|x|x.mass));}}
+            let (mut ppk,mut prows)=(0usize,0usize);
+            for q in &out.pending {for p in q {ppk+=1;prows+=p.parts.len();}}
+            eprintln!("QIM_TICK {{\"t\":{},\"end\":{},\"cell_packets\":{},\"cell_parts\":{},\"road_mass\":{},\"pending_packets\":{},\"pending_parts\":{},\"events\":{},\"node_iter_sum\":{},\"node_iter_max\":{},\"node_iter_argmax\":{},\"intervals\":{}}}",
+                t,end,pk,rows,mass,ppk,prows,events.len(),qim_iter_sum,qim_iter_max,qim_iter_node,self.intervals);
+            // Optional per-cell physical census at listed end times (comma separated).
+            if let Ok(list)=std::env::var("METROFLOW_QIM_CELL_DUMP_AT"){
+                if list.split(',').filter_map(|x|x.trim().parse::<f64>().ok()).any(|x|x==end){
+                    let masses:Vec<f64>=out.cells.iter().map(|c|sum(c.packets.iter().flat_map(|p|p.parts.iter().map(|x|x.mass)))).collect();
+                    let entered:Vec<f64>=out.cells.iter().map(|c|c.v[2]).collect();
+                    let exited:Vec<f64>=out.cells.iter().map(|c|c.v[3]).collect();
+                    let speed:Vec<f64>=out.cells.iter().map(|c|c.v[7]).collect();
+                    let pend:Vec<f64>=out.pending.iter().map(|q|sum(q.iter().flat_map(|p|p.parts.iter().map(|x|x.mass)))).collect();
+                    eprintln!("QIM_CELLS {}",serde_json::json!({"end":end,"mass":masses,"entered":entered,"exited":exited,"speed":speed,"pending":pend,"totals":out.totals,"ledger":out.ledger}));
+                }
+            }
         }
         // Return still-paged source-ordered rows; the caller materializes
         // them only AFTER this function drops all work-local allocations.
