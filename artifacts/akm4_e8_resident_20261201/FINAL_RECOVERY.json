@@ -1,0 +1,241 @@
+{
+  "address_space_limit_bytes": 8589934592,
+  "budget_trace": {
+    "alloc_counting": true,
+    "counters": {
+      "dictionary_wire.decoded_rows": [
+        49688,
+        6436462,
+        464
+      ],
+      "stage_validation.partitioned_rows": [
+        1,
+        10424415,
+        10424415
+      ],
+      "stage_validation.partitioned_scratch": [
+        1,
+        90742920,
+        90742920
+      ]
+    },
+    "mode": "record",
+    "sites": {
+      "engine_admission:exact restart install": {
+        "calls": 1,
+        "exceeded": 0,
+        "limit_at_max": 6442450944,
+        "live_at_max": 925723097,
+        "max_ratio": 0.30672473134472966,
+        "max_required": 1976059035,
+        "terms_at_max": {
+          "call_binding": 82704900,
+          "event_pointer_verified_credit": 0,
+          "fixed": 570490141,
+          "metadata_scratch": 12226688,
+          "new_events": 61233248,
+          "new_journey": 480772880,
+          "new_road": 143567173,
+          "old_events": 384,
+          "old_journey": 0,
+          "old_road": 723568,
+          "road_pointer_verified_credit": 0
+        }
+      },
+      "engine_admission:journey decode other owners": {
+        "calls": 1,
+        "exceeded": 0,
+        "limit_at_max": 5789255903,
+        "live_at_max": 434112270,
+        "max_ratio": 0.03550099985967057,
+        "max_required": 205524373,
+        "terms_at_max": {
+          "decoded_events": 61233248,
+          "decoded_road": 143567173,
+          "legacy_reserved": 614401263,
+          "old_events": 384,
+          "old_road": 723568
+        }
+      },
+      "engine_admission:load validation": {
+        "calls": 1,
+        "exceeded": 0,
+        "limit_at_max": 6442450944,
+        "live_at_max": 925722913,
+        "max_ratio": 0.24148917105048895,
+        "max_required": 1555782138,
+        "terms_at_max": {
+          "call_binding": 82704900,
+          "current_dynamic": 723952,
+          "decoded_dynamic": 685573301,
+          "fixed_base": 570490141,
+          "validation_scratch": 298994744
+        }
+      },
+      "engine_admission:service decode other owners": {
+        "calls": 1,
+        "exceeded": 0,
+        "limit_at_max": 5789255903,
+        "live_at_max": 372937102,
+        "max_ratio": 0.024923883728343803,
+        "max_required": 144290741,
+        "terms_at_max": {
+          "decoded_road": 143567173,
+          "legacy_reserved": 430701519,
+          "old_journey": 0,
+          "old_road": 723568
+        }
+      },
+      "journey_store:stored/working": {
+        "calls": 16299043,
+        "exceeded": 0,
+        "limit_at_max": 5583731530,
+        "live_at_max": 918374790,
+        "max_ratio": 0.25831983222158966,
+        "max_required": 1442388592,
+        "terms_at_max": {
+          "dynamic": 480774352,
+          "retained": 0,
+          "scratch": 0
+        }
+      },
+      "road_decode:checkpoint decode preflight": {
+        "calls": 214478,
+        "exceeded": 0,
+        "limit_at_max": 5789254751,
+        "live_at_max": 372937047,
+        "max_ratio": 0.0765086744409531,
+        "max_required": 442928207,
+        "terms_at_max": {
+          "decoded": 143567173,
+          "retained_input": 723568,
+          "validation": 12226688
+        }
+      }
+    },
+    "source_attribution": false
+  },
+  "build_s": 15.930351724,
+  "byte_budget": 6442450944,
+  "calendar_legs": 918450,
+  "calendar_totals": [
+    120000.0,
+    58801.0,
+    1000.0
+  ],
+  "canonical_logical_bytes": 1143359532,
+  "canonical_logical_digest_scope": "expanded MFWHOLE1 full state stream, including ordered road rows, event and journey owners, identity; not file byte identity",
+  "canonical_logical_digest_wall_s": 2.245675261,
+  "canonical_logical_sha256": "8e7a9134dc4f1afc0bcfa9a4dae9732fb0468bb595584ce160335db4897b41fd",
+  "checkpoint_bytes": 669086957,
+  "checkpoint_sha256": "f75a7853d9ef1fc56aa3432f51e9d9458f60efebc80cc0a73d75603c99fc3d22",
+  "city_identity": "e87e3defce20e14760d08ba405b84ebc033856a0ce630467c96761de2bcd8393",
+  "class_names": [
+    "car",
+    "freight",
+    "scheduled_bus"
+  ],
+  "completed_event_rows": 3534906,
+  "decode_envelopes": {
+    "compact_owner_bytes": 170622976,
+    "compact_validation_scratch_bytes": 12226688,
+    "dictionary_owner_bytes": 143567173,
+    "dictionary_validation_scratch_bytes": 12226688,
+    "historical_legacy_owner_estimate_bytes": 143609605,
+    "historical_legacy_validation_scratch_bytes": 119624848
+  },
+  "executable_sha256": "1927f6bf06ea97ccf83979a1d42c5cb6aa4bd287203731bd5d79046a4d626989",
+  "journey_records": {
+    "dynamic_bytes": 480772880,
+    "egress": 8024687,
+    "enter": 2326978,
+    "history": 5874625,
+    "history_bytes": 138320624,
+    "internal": 72750,
+    "nonempty_histories": 23518,
+    "stage_bytes": [
+      76487200,
+      263572976,
+      2392080
+    ]
+  },
+  "ledger": {
+    "cargo_kg": {
+      "active": 0.0,
+      "completed": 0.0,
+      "pending": 0.0,
+      "released": 0.0,
+      "released_intent_first_moment": 0.0,
+      "requested": 0.0
+    },
+    "persons": {
+      "active": 1794.1355387405833,
+      "completed": 175.6833437885724,
+      "pending": 1363.5144508042224,
+      "released": 1969.8188825291556,
+      "released_intent_first_moment": 50220532.41008134,
+      "requested": 3333.333333333378
+    },
+    "vehicles": {
+      "active": 1435.012129857677,
+      "completed": 138.3212034756744,
+      "pending": 59.999999999992724,
+      "released": 1573.3333333333514,
+      "released_intent_first_moment": 40112133.33333303,
+      "requested": 1633.3333333333442
+    }
+  },
+  "load_s": 25.432770936,
+  "manifest_sha256": "33c8dce7edb5c24958a1da804b615850ec4d1b10e1fe5f7bf0041051af36600f",
+  "native_identity": "native-whole-v1:b9ae726dc88fce21a5c51ec590a42c83c7dc8c317e97040b791dfdcbcdf9224d:6442450944:bounded_bytes_v1:retained_capacity_v3:resident-rank-v1:20:10:32",
+  "peak_rss_bytes": 1055461376,
+  "python_runtime_dependency": "none",
+  "road_class_ledgers": [
+    [
+      1181.1399177350659,
+      237.20082618155715,
+      11811.39917733402,
+      4505.2143675253765,
+      50117.824653140844
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      4.0,
+      4.0,
+      40.0,
+      42.546830484469325,
+      619.9681412956854
+    ]
+  ],
+  "road_records": {
+    "cell_packets": 157481,
+    "cell_parts": 7158419,
+    "mixed_parts": 0,
+    "pending_packets": 0,
+    "pending_parts": 0,
+    "retained_storage_bytes": 143567173,
+    "uniform_parts": 7158419
+  },
+  "road_totals": [
+    1185.1399177335898,
+    241.2008261848805,
+    30127639.049675215,
+    6173885.263379126,
+    11851.39917733613,
+    50737.792810663916,
+    149752.00547516678
+  ],
+  "schedule_identity": "61bf90204d22e3442c565f3f62b8ef4cba7d7be3e74b1d33e6c8bcf96208c920",
+  "schema": "metroflow_native_recovery_v1",
+  "scope": "strict complete decode, cross-owner ledger validation and original identity; no execution or elapsed-horizon claim",
+  "status": "RECOVERED_CHECKPOINT_ONLY",
+  "threads": 1,
+  "time_s": 25800.0,
+  "wall_s": 51.616698237
+}
