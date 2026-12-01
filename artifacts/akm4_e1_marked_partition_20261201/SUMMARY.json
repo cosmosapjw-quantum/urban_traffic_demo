@@ -1,0 +1,459 @@
+{
+  "adjacent_fine": [
+    {
+      "by_case": [
+        {
+          "case": "merge",
+          "cdf": false,
+          "done_timestamp_changes": 6,
+          "jump_bound": 0.000039628623188405794,
+          "max_done_tick_difference": 2,
+          "p95_s": 1.1920928955078125e-7,
+          "raw_rank": true,
+          "raw_rank_sup": 0.00006793478260869565
+        },
+        {
+          "case": "diverge",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.00006793478260869565,
+          "max_done_tick_difference": 0,
+          "p95_s": 0.0,
+          "raw_rank": true,
+          "raw_rank_sup": 0.0001358695652173913
+        },
+        {
+          "case": "mixed",
+          "cdf": false,
+          "done_timestamp_changes": 5,
+          "jump_bound": 0.000033967391304347826,
+          "max_done_tick_difference": 1,
+          "p95_s": 5.960464477539063e-8,
+          "raw_rank": true,
+          "raw_rank_sup": 0.00006793478260869565
+        },
+        {
+          "case": "reopening",
+          "cdf": false,
+          "done_timestamp_changes": 1,
+          "jump_bound": 0.00005661231884057971,
+          "max_done_tick_difference": 1,
+          "p95_s": 5.960464477539063e-8,
+          "raw_rank": true,
+          "raw_rank_sup": 0.00011322463768115942
+        },
+        {
+          "case": "blocked",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.000033967391304347826,
+          "max_done_tick_difference": 0,
+          "p95_s": 0.0,
+          "raw_rank": true,
+          "raw_rank_sup": 0.00006793478260869565
+        },
+        {
+          "case": "closed",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.0,
+          "max_done_tick_difference": 0,
+          "p95_s": null,
+          "raw_rank": true,
+          "raw_rank_sup": 0.0
+        }
+      ],
+      "cases": 6,
+      "cases_jump_lower_bound_exceeds_gate": 0,
+      "cdf_pass": 3,
+      "common_quarter_diagnostic_pass": 6,
+      "max_done_tick_difference": 2,
+      "max_p95_s": 1.1920928955078125e-7,
+      "max_raw_rank_sup": 0.0001358695652173913,
+      "owner_done_timestamp_changes": 12,
+      "p95_fail": 0,
+      "p95_pass": 5,
+      "p95_undefined": 1,
+      "pair": [
+        1024,
+        4096
+      ],
+      "raw_rank_pass": 6
+    },
+    {
+      "by_case": [
+        {
+          "case": "merge",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.000011322463768115942,
+          "max_done_tick_difference": 0,
+          "p95_s": 0.0,
+          "raw_rank": true,
+          "raw_rank_sup": 0.000022644927536231884
+        },
+        {
+          "case": "diverge",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.000022644927536231884,
+          "max_done_tick_difference": 0,
+          "p95_s": 0.0,
+          "raw_rank": true,
+          "raw_rank_sup": 0.00004528985507246377
+        },
+        {
+          "case": "mixed",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.000011322463768115942,
+          "max_done_tick_difference": 0,
+          "p95_s": 0.0,
+          "raw_rank": true,
+          "raw_rank_sup": 0.000022644927536231884
+        },
+        {
+          "case": "reopening",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.000016983695652173913,
+          "max_done_tick_difference": 0,
+          "p95_s": 0.0,
+          "raw_rank": true,
+          "raw_rank_sup": 0.000033967391304347826
+        },
+        {
+          "case": "blocked",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.000011322463768115942,
+          "max_done_tick_difference": 0,
+          "p95_s": 0.0,
+          "raw_rank": true,
+          "raw_rank_sup": 0.000022644927536231884
+        },
+        {
+          "case": "closed",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.0,
+          "max_done_tick_difference": 0,
+          "p95_s": null,
+          "raw_rank": true,
+          "raw_rank_sup": 0.0
+        }
+      ],
+      "cases": 6,
+      "cases_jump_lower_bound_exceeds_gate": 0,
+      "cdf_pass": 6,
+      "common_quarter_diagnostic_pass": 6,
+      "max_done_tick_difference": 0,
+      "max_p95_s": 0.0,
+      "max_raw_rank_sup": 0.00004528985507246377,
+      "owner_done_timestamp_changes": 0,
+      "p95_fail": 0,
+      "p95_pass": 5,
+      "p95_undefined": 1,
+      "pair": [
+        4096,
+        16384
+      ],
+      "raw_rank_pass": 6
+    }
+  ],
+  "adjacent_matrix": [
+    {
+      "by_case": [
+        {
+          "case": "merge",
+          "cdf": false,
+          "done_timestamp_changes": 7,
+          "jump_bound": 0.0027060688405797103,
+          "max_done_tick_difference": 867,
+          "p95_s": 0.00005167722702026367,
+          "raw_rank": false,
+          "raw_rank_sup": 0.0054121376811594206
+        },
+        {
+          "case": "diverge",
+          "cdf": false,
+          "done_timestamp_changes": 3,
+          "jump_bound": 0.004517663043478261,
+          "max_done_tick_difference": 758,
+          "p95_s": 0.000045180320739746094,
+          "raw_rank": false,
+          "raw_rank_sup": 0.009035326086956522
+        },
+        {
+          "case": "mixed",
+          "cdf": false,
+          "done_timestamp_changes": 7,
+          "jump_bound": 0.002519248188405797,
+          "max_done_tick_difference": 909,
+          "p95_s": 0.00005418062210083008,
+          "raw_rank": false,
+          "raw_rank_sup": 0.005038496376811594
+        },
+        {
+          "case": "reopening",
+          "cdf": false,
+          "done_timestamp_changes": 7,
+          "jump_bound": 0.0030570652173913045,
+          "max_done_tick_difference": 787,
+          "p95_s": 0.00004690885543823242,
+          "raw_rank": false,
+          "raw_rank_sup": 0.006114130434782609
+        },
+        {
+          "case": "blocked",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.0020380434782608695,
+          "max_done_tick_difference": 0,
+          "p95_s": 0.0,
+          "raw_rank": false,
+          "raw_rank_sup": 0.004076086956521739
+        },
+        {
+          "case": "closed",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.0,
+          "max_done_tick_difference": 0,
+          "p95_s": null,
+          "raw_rank": true,
+          "raw_rank_sup": 0.0
+        }
+      ],
+      "cases": 6,
+      "cases_jump_lower_bound_exceeds_gate": 5,
+      "cdf_pass": 2,
+      "common_quarter_diagnostic_pass": 6,
+      "max_done_tick_difference": 909,
+      "max_p95_s": 0.00005418062210083008,
+      "max_raw_rank_sup": 0.009035326086956522,
+      "owner_done_timestamp_changes": 24,
+      "p95_fail": 0,
+      "p95_pass": 5,
+      "p95_undefined": 1,
+      "pair": [
+        16,
+        64
+      ],
+      "raw_rank_pass": 1
+    },
+    {
+      "by_case": [
+        {
+          "case": "merge",
+          "cdf": false,
+          "done_timestamp_changes": 7,
+          "jump_bound": 0.0006680253623188406,
+          "max_done_tick_difference": 50,
+          "p95_s": 2.9802322387695312e-6,
+          "raw_rank": false,
+          "raw_rank_sup": 0.001336050724637681
+        },
+        {
+          "case": "diverge",
+          "cdf": false,
+          "done_timestamp_changes": 3,
+          "jump_bound": 0.001336050724637681,
+          "max_done_tick_difference": 36,
+          "p95_s": 2.1457672119140625e-6,
+          "raw_rank": false,
+          "raw_rank_sup": 0.002672101449275362
+        },
+        {
+          "case": "mixed",
+          "cdf": false,
+          "done_timestamp_changes": 7,
+          "jump_bound": 0.0006340579710144927,
+          "max_done_tick_difference": 173,
+          "p95_s": 0.000010311603546142578,
+          "raw_rank": false,
+          "raw_rank_sup": 0.0010190217391304348
+        },
+        {
+          "case": "reopening",
+          "cdf": false,
+          "done_timestamp_changes": 6,
+          "jump_bound": 0.0007699275362318841,
+          "max_done_tick_difference": 39,
+          "p95_s": 2.3245811462402344e-6,
+          "raw_rank": false,
+          "raw_rank_sup": 0.0015398550724637682
+        },
+        {
+          "case": "blocked",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.0005095108695652174,
+          "max_done_tick_difference": 0,
+          "p95_s": 0.0,
+          "raw_rank": false,
+          "raw_rank_sup": 0.0010190217391304348
+        },
+        {
+          "case": "closed",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.0,
+          "max_done_tick_difference": 0,
+          "p95_s": null,
+          "raw_rank": true,
+          "raw_rank_sup": 0.0
+        }
+      ],
+      "cases": 6,
+      "cases_jump_lower_bound_exceeds_gate": 1,
+      "cdf_pass": 2,
+      "common_quarter_diagnostic_pass": 6,
+      "max_done_tick_difference": 173,
+      "max_p95_s": 0.000010311603546142578,
+      "max_raw_rank_sup": 0.002672101449275362,
+      "owner_done_timestamp_changes": 23,
+      "p95_fail": 0,
+      "p95_pass": 5,
+      "p95_undefined": 1,
+      "pair": [
+        64,
+        256
+      ],
+      "raw_rank_pass": 1
+    },
+    {
+      "by_case": [
+        {
+          "case": "merge",
+          "cdf": false,
+          "done_timestamp_changes": 7,
+          "jump_bound": 0.00015851449275362318,
+          "max_done_tick_difference": 11,
+          "p95_s": 6.556510925292969e-7,
+          "raw_rank": true,
+          "raw_rank_sup": 0.00031702898550724635
+        },
+        {
+          "case": "diverge",
+          "cdf": false,
+          "done_timestamp_changes": 3,
+          "jump_bound": 0.00031702898550724635,
+          "max_done_tick_difference": 4,
+          "p95_s": 2.384185791015625e-7,
+          "raw_rank": true,
+          "raw_rank_sup": 0.0006340579710144927
+        },
+        {
+          "case": "mixed",
+          "cdf": false,
+          "done_timestamp_changes": 6,
+          "jump_bound": 0.00013020833333333333,
+          "max_done_tick_difference": 5,
+          "p95_s": 2.980232238769531e-7,
+          "raw_rank": true,
+          "raw_rank_sup": 0.00026041666666666666
+        },
+        {
+          "case": "reopening",
+          "cdf": false,
+          "done_timestamp_changes": 6,
+          "jump_bound": 0.00019248188405797102,
+          "max_done_tick_difference": 6,
+          "p95_s": 3.5762786865234375e-7,
+          "raw_rank": true,
+          "raw_rank_sup": 0.00038496376811594205
+        },
+        {
+          "case": "blocked",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.00013020833333333333,
+          "max_done_tick_difference": 0,
+          "p95_s": 0.0,
+          "raw_rank": true,
+          "raw_rank_sup": 0.00026041666666666666
+        },
+        {
+          "case": "closed",
+          "cdf": true,
+          "done_timestamp_changes": 0,
+          "jump_bound": 0.0,
+          "max_done_tick_difference": 0,
+          "p95_s": null,
+          "raw_rank": true,
+          "raw_rank_sup": 0.0
+        }
+      ],
+      "cases": 6,
+      "cases_jump_lower_bound_exceeds_gate": 0,
+      "cdf_pass": 2,
+      "common_quarter_diagnostic_pass": 6,
+      "max_done_tick_difference": 11,
+      "max_p95_s": 6.556510925292969e-7,
+      "max_raw_rank_sup": 0.0006340579710144927,
+      "owner_done_timestamp_changes": 22,
+      "p95_fail": 0,
+      "p95_pass": 5,
+      "p95_undefined": 1,
+      "pair": [
+        256,
+        1024
+      ],
+      "raw_rank_pass": 6
+    }
+  ],
+  "face_increments_all_partitions": 157249480,
+  "free": {
+    "accelerating_free_link": [
+      {
+        "den": 16,
+        "v_error_mps": 9.856225657856044e-8,
+        "v_mps": 3.2642410190948588,
+        "x_error_m": 9.856225879900649e-8,
+        "x_m": 13.735758980905144
+      },
+      {
+        "den": 64,
+        "v_error_mps": 3.7024561194698435e-10,
+        "v_mps": 3.2642411172868697,
+        "x_error_m": 3.702460560361942e-10,
+        "x_m": 13.735758882713132
+      },
+      {
+        "den": 256,
+        "v_error_mps": 1.4308554341369017e-12,
+        "v_mps": 3.2642411176556845,
+        "x_error_m": 1.4210854715202004e-12,
+        "x_m": 13.735758882344307
+      },
+      {
+        "den": 1024,
+        "v_error_mps": 9.325873406851315e-15,
+        "v_mps": 3.264241117657106,
+        "x_error_m": 1.4210854715202004e-14,
+        "x_m": 13.735758882342871
+      }
+    ],
+    "constant_speed_exact_trajectory": {
+      "coarse_den": 4,
+      "fine_den": 256,
+      "jump_lower_bound": 0.0984375,
+      "raw_rank_gate_pass": false,
+      "raw_rank_sup": 0.196875,
+      "same_physical_first_passage_s": 1.25,
+      "source_rank": 9600
+    }
+  },
+  "internal_rank_transfers_primary_four_cells_sum_over_distinct_arms": 3824640,
+  "nonempty_marked_span_union_checks_all_partitions": 1501659,
+  "owner_cell_updates_all_partitions": 110074636,
+  "physical_commits": 1993911,
+  "primary_shadow_group_identity": true,
+  "reference_1024_receipt_hash_matches": 6,
+  "same_den_receipt_byte_matches": 24,
+  "scope": "Counts refer to executed finite fixtures and separate partition consumers; no full-city or lossy closure credit.",
+  "spatial_consumers": 72,
+  "stock_checks_all_partitions": 27914754,
+  "worker_1_4_byte_match": true
+}

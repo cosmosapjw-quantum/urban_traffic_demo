@@ -3,6 +3,7 @@ use super::*;
 mod affine;
 mod conditional;
 mod conditional_kernel;
+mod marked_partition;
 mod strict;
 mod strict_kernel;
 use rayon::prelude::*;
@@ -472,6 +473,45 @@ impl ESim {
         Ok(())
     }
     fn commit(&mut self, dtick: u64, new: Points, audit: bool) -> Res<()> {
+        self.commit_with(dtick, new, audit, |s, ranks, _old| {
+            for j in 0..2 {
+                for &i in &s.order[j] {
+                    let o = &s.owners[i];
+                    let n = o.b - ranks[i].1;
+                    if n > 0 {
+                        let p = take(&mut s.live[j], n)?;
+                        need(
+                            p == Span {
+                                owner: i,
+                                lo: ranks[i].1,
+                                hi: o.b,
+                            },
+                            "actual span exit",
+                        )?;
+                    }
+                }
+                for &i in &s.order[j] {
+                    let o = &s.owners[i];
+                    if o.a > ranks[i].0 {
+                        append(
+                            &mut s.live[j],
+                            Span {
+                                owner: i,
+                                lo: ranks[i].0,
+                                hi: o.a,
+                            },
+                            Representation::Compact,
+                        )?;
+                    }
+                }
+            }
+            Ok(())
+        })
+    }
+    fn commit_with<F>(&mut self, dtick: u64, new: Points, audit: bool, consumer: F) -> Res<()>
+    where
+        F: FnOnce(&mut Self, &[(u64, u64); 8], &Points) -> Res<()>,
+    {
         let old = self.points();
         let dt = dtick as f64 / MICRO as f64;
         if audit && self.method != Method::Rk4 {
@@ -527,37 +567,7 @@ impl ESim {
                 "rank monotonic/relay",
             )?;
         }
-        for j in 0..2 {
-            for &i in &self.order[j] {
-                let o = &self.owners[i];
-                let n = o.b - ranks[i].1;
-                if n > 0 {
-                    let p = take(&mut self.live[j], n)?;
-                    need(
-                        p == Span {
-                            owner: i,
-                            lo: ranks[i].1,
-                            hi: o.b,
-                        },
-                        "actual span exit",
-                    )?;
-                }
-            }
-            for &i in &self.order[j] {
-                let o = &self.owners[i];
-                if o.a > ranks[i].0 {
-                    append(
-                        &mut self.live[j],
-                        Span {
-                            owner: i,
-                            lo: ranks[i].0,
-                            hi: o.a,
-                        },
-                        Representation::Compact,
-                    )?;
-                }
-            }
-        }
+        consumer(self, &ranks, &old)?;
         self.validate()?;
         let [a, b, c, d] = self.rank_totals();
         if self.curve.last().unwrap()[1..] != [a, b, c, d] {
@@ -934,6 +944,8 @@ fn bench1() -> Res<Value> {
 }
 pub fn command(a: &[String]) -> Res<Value> {
     match a {
+        [m,t] if m == "marked-partition-fine-reference" => marked_partition::fine_reference(t.parse().map_err(|_| "threads")?),
+        [m,t] if m == "marked-partition-matrix" => marked_partition::matrix(t.parse().map_err(|_| "threads")?),
         [m] if m == "affine-refine-probe" => affine::refine_probe(),
         [m,t,b] if m == "affine-refine-matrix" => affine::refine_matrix(t.parse().map_err(|_| "threads")?, b.parse().map_err(|_| "depth")?),
         [m,t] if m == "affine-matrix" => affine::matrix(t.parse().map_err(|_| "threads")?),
@@ -953,7 +965,7 @@ pub fn command(a: &[String]) -> Res<Value> {
             parse_den(d)?,
             true,
         )?),
-        _ => Err("usage affine-refine-probe | affine-refine-matrix THREADS DEPTH | affine-matrix THREADS | strict-matrix THREADS | strict-analytic | conditional-matrix THREADS | conditional-k03-exact | matrix | matrix-scalar | matrix-parallel THREADS | capabilities | bench | analytic | run CASE grid|event|rk4 DEN".into()),
+        _ => Err("usage marked-partition-fine-reference WORKERS | marked-partition-matrix WORKERS | affine-refine-probe | affine-refine-matrix THREADS DEPTH | affine-matrix THREADS | strict-matrix THREADS | strict-analytic | conditional-matrix THREADS | conditional-k03-exact | matrix | matrix-scalar | matrix-parallel THREADS | capabilities | bench | analytic | run CASE grid|event|rk4 DEN".into()),
     }
 }
 #[cfg(test)]
