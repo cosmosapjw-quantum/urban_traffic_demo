@@ -225,8 +225,13 @@ fn trial(c: &Context, p: &Points, dt: f64, a: &mut Audit) -> Res<Points> {
                 }
                 Mode::Frozen => unreachable!(),
             };
-            let w = r.map_or(u[g], |r| ((r - x) / 4.).clamp(0., u[g]));
-            y[g] = [v, (w - v).clamp(-4., 2.)];
+            y[g] = [
+                v,
+                r.map_or_else(
+                    || (u[g] - v).clamp(-4., 2.),
+                    |r| acceleration(r - x, v, u[g]),
+                ),
+            ];
         }
         y
     };
@@ -362,7 +367,7 @@ impl Flow {
             }
         }
     }
-    fn step(&mut self, dt: f64) {
+    fn step(&mut self, dt: f64) -> Res<()> {
         Self::rhs(&self.z, &self.u, &mut self.k1);
         Self::stage(&self.z, &self.k1, dt / 2., &mut self.tmp);
         Self::rhs(&self.tmp, &self.u, &mut self.k2);
@@ -371,12 +376,26 @@ impl Flow {
         Self::stage(&self.z, &self.k3, dt, &mut self.tmp);
         Self::rhs(&self.tmp, &self.u, &mut self.k4);
         for i in 0..self.z.len() {
+            let old_d = self.z[i][2];
             for j in 0..3 {
                 self.z[i][j] += dt
                     * (self.k1[i][j] + 2. * self.k2[i][j] + 2. * self.k3[i][j] + self.k4[i][j])
                     / 6.;
             }
+            let dx = self.z[i][2] - old_d;
+            need(
+                dx >= -1e-12 && dx <= dt * self.u[i] + 1e-10,
+                "ring committed distance increment",
+            )?;
         }
+        Ok(())
+    }
+    fn bytes(&self) -> usize {
+        self.u.capacity() * std::mem::size_of::<f64>()
+            + [&self.z, &self.tmp, &self.k1, &self.k2, &self.k3, &self.k4]
+                .into_iter()
+                .map(|v| v.capacity() * std::mem::size_of::<Phase>())
+                .sum::<usize>()
     }
 }
 /// Independent expanded reference. No quotient, no reuse of Flow's RHS/stages.
@@ -526,34 +545,141 @@ struct RingResult {
     first_passage_ticks: Vec<Option<u64>>,
     samples: Vec<Vec<Phase>>,
 }
+
+fn ceil_div(x: i64, y: i64) -> i64 {
+    -(-x).div_euclid(y)
+}
+fn folded_initial_stock(word: &[usize], front: &[i64], lq: i64, l: i64) -> Res<Marks> {
+    need(lq > 0 && l % lq == 0, "marked period length")?;
+    let r = l / lq;
+    let stride = 4 * lq;
+    let mut stock = [[[0; 2]; 4]; 4];
+    for (i, &z) in front.iter().enumerate() {
+        need((0..lq).contains(&z), "initial front in marked period")?;
+        for j in 0..4 {
+            let lo = ceil_div(j as i64 * l - 4 * z, stride).clamp(0, r);
+            let hi = ceil_div((j + 1) as i64 * l - 4 * z, stride).clamp(0, r);
+            stock[j][i % 4][class(word[i])] += (hi - lo) as u64;
+        }
+    }
+    Ok(stock)
+}
+#[derive(Default, Serialize)]
+struct RingStats {
+    primary_flow_bytes: usize,
+    primary_passage_bytes: usize,
+    primary_geometry_bytes: usize,
+    immutable_word_bytes: usize,
+    independent_reference: bool,
+    localized_roots: u64,
+    independent_root_checks: u64,
+    min_crossing_start_speed_mps: Option<f64>,
+    min_real_trial_slope_bound_mps: Option<f64>,
+    observer_sha256: String,
+    expanded_dynamic_states_in_primary: usize,
+}
+fn record_root_bound(stats: &mut RingStats, v: f64, dt: f64) -> Res<()> {
+    // Direct real-arithmetic RK4 trial monotonicity bound in THEORY.md.
+    let b = v - 6. * dt;
+    need(b > 0., "positive local trial slope not certified")?;
+    stats.min_crossing_start_speed_mps =
+        Some(stats.min_crossing_start_speed_mps.map_or(v, |x| x.min(v)));
+    stats.min_real_trial_slope_bound_mps =
+        Some(stats.min_real_trial_slope_bound_mps.map_or(b, |x| x.min(b)));
+    Ok(())
+}
+fn localize(mut evaluate: impl FnMut(u64) -> Res<f64>, quantum: u64) -> Res<u64> {
+    let mut lo = 0;
+    let mut hi = quantum;
+    need(
+        evaluate(lo)? < 20. && evaluate(hi)? >= 20.,
+        "crossing bracket endpoints",
+    )?;
+    while hi - lo > 1 {
+        let mid = (lo + hi) / 2;
+        if evaluate(mid)? >= 20. {
+            hi = mid;
+        } else {
+            lo = mid;
+        }
+    }
+    need(
+        evaluate(lo)? < 20. && evaluate(hi)? >= 20.,
+        "localized adjacent crossing bracket",
+    )?;
+    Ok(hi)
+}
+fn mark_hash(w: &[usize], z: &[Phase], passage: &[Option<u64>]) -> String {
+    let mut hash = Sha256::new();
+    for (i, &t) in w.iter().enumerate() {
+        for v in [
+            i as u64,
+            t as u64,
+            (i % 4) as u64,
+            (i % 2) as u64,
+            TYPES[t].ell.to_bits(),
+        ] {
+            hash.update(v.to_le_bytes());
+        }
+        hash.update(passage[i % z.len()].unwrap_or(u64::MAX).to_le_bytes());
+        for v in z[i % z.len()] {
+            hash.update(v.to_bits().to_le_bytes());
+        }
+    }
+    format!("{:x}", hash.finalize())
+}
 fn ring(sc: &Scenario, den: u64) -> Res<RingResult> {
+    Ok(ring_impl(sc, den, true, false, false, true)?.0)
+}
+/// Primary ring evolution has only p dynamic states and q marked positions.
+/// The independent expanded arrays are allocated only on the audit path.
+/// force_full provides the same algorithm without the quotient for cost comparison.
+fn ring_impl(
+    sc: &Scenario,
+    den: u64,
+    audit: bool,
+    force_full: bool,
+    roots: bool,
+    save_samples: bool,
+) -> Res<(RingResult, RingStats)> {
     let w = &sc.types;
     let n = w.len();
     need(
-        n >= 4 && n % 4 == 0 && n <= 32768 && [16, 64, 256].contains(&den),
+        n >= 4
+            && n % 4 == 0
+            && n <= 32768
+            && w.iter().all(|&i| i < TYPES.len())
+            && (if roots {
+                [256, 4096, 16384].contains(&den) && n <= 32
+            } else {
+                [16, 64, 256].contains(&den)
+            }),
         "registered ring domain",
     )?;
-    let p = period(w);
+    let p = if force_full { n } else { period(w) };
     let q = p / gcd(p, 4) * 4;
     need(
         n % p == 0 && n % q == 0 && (0..n).all(|i| w[i] == w[i % p]),
         "period lift certificate",
     )?;
-    let (front, l) = front_coords(w)?;
     let (folded_front, lq) = front_coords(&w[..q])?;
-    need(
-        lq * (n / q) as i64 == l && l as f64 / 4. > 4. / den as f64,
-        "ring marked geometry",
-    )?;
+    let l = lq * (n / q) as i64;
+    need(l as f64 / 4. > 4. / den as f64, "ring marked geometry")?;
     let mut flow = Flow::new(&w[..p]);
-    let mut reference = w.iter().map(|&t| initial_phase(t)).collect::<Vec<_>>();
     let mut passage = vec![None; p];
-    let mut ref_passage = vec![None; n];
-    let (mut prev, mut stock) = expanded_observers(w, &front, l, &reference)?;
-    need(
-        prev == folded_faces(w, &folded_front, lq, l, &flow.z)?,
-        "initial folded observer",
-    )?;
+    let mut reference = if audit {
+        let (front, ll) = front_coords(w)?;
+        need(ll == l, "independent ring geometry")?;
+        Some((
+            front,
+            w.iter().map(|&t| initial_phase(t)).collect::<Vec<_>>(),
+            vec![None; n],
+        ))
+    } else {
+        None
+    };
+    let mut prev = folded_faces(w, &folded_front, lq, l, &flow.z)?;
+    let mut stock = folded_initial_stock(w, &folded_front, lq, l)?;
     let g0 = w.iter().map(|&t| TYPES[t].h).sum::<f64>();
     let mut min_cone = f64::INFINITY;
     let mut max_speed_excess = 0f64;
@@ -561,11 +687,42 @@ fn ring(sc: &Scenario, den: u64) -> Res<RingResult> {
     let mut distance_err = 0f64;
     let mut samples = Vec::new();
     let dt = 1. / den as f64;
+    let quantum = MICRO / den;
+    let mut stats = RingStats {
+        primary_flow_bytes: flow.bytes(),
+        primary_passage_bytes: passage.capacity() * std::mem::size_of::<Option<u64>>(),
+        primary_geometry_bytes: folded_front.capacity() * std::mem::size_of::<i64>(),
+        immutable_word_bytes: w.capacity() * std::mem::size_of::<usize>(),
+        independent_reference: audit,
+        expanded_dynamic_states_in_primary: p,
+        ..RingStats::default()
+    };
+    let mut observer_hash = Sha256::new();
     let steps = 32 * den;
+    let mut prior = if roots { flow.z.clone() } else { vec![] };
+    let mut prior_ref = if roots && audit {
+        vec![[0.; 3]; n]
+    } else {
+        vec![]
+    };
+    let mut trial_flow = roots.then(|| Flow::new(&w[..p]));
+    let mut ref_trial = if roots && audit {
+        vec![[0.; 3]; n]
+    } else {
+        vec![]
+    };
     for step in 0..=steps {
         if step > 0 {
-            flow.step(dt);
-            reference_step(&mut reference, w, dt);
+            if roots {
+                prior.copy_from_slice(&flow.z);
+            }
+            flow.step(dt)?;
+            if let Some((_, reference, _)) = reference.as_mut() {
+                if roots {
+                    prior_ref.copy_from_slice(reference);
+                }
+                reference_step(reference, w, dt);
+            }
         }
         for i in 0..p {
             let [h, v, d] = flow.z[i];
@@ -585,88 +742,117 @@ fn ring(sc: &Scenario, den: u64) -> Res<RingResult> {
             distance_err = distance_err.max(e);
             need(e < 1e-9, "ring displacement identity")?;
             if d >= 20. && passage[i].is_none() {
-                passage[i] = Some(step * MICRO / den);
+                passage[i] = Some(if roots {
+                    need(step > 0, "initial crossing")?;
+                    record_root_bound(&mut stats, prior[i][1], dt)?;
+                    let tf = trial_flow.as_mut().unwrap();
+                    let k = localize(
+                        |tick| {
+                            tf.z.copy_from_slice(&prior);
+                            tf.step(tick as f64 / MICRO as f64)?;
+                            Ok(tf.z[i][2])
+                        },
+                        quantum,
+                    )?;
+                    stats.localized_roots += 1;
+                    (step - 1) * quantum + k
+                } else {
+                    step * quantum
+                });
             }
         }
         let err = (flow.z.iter().map(|z| z[0]).sum::<f64>() * (n / p) as f64 - g0).abs();
         gap_err = gap_err.max(err);
         need(err <= 1e-10 * g0.max(1.), "ring total gap")?;
-        for i in 0..n {
-            need(
-                flow.z[i % p].map(f64::to_bits) == reference[i].map(f64::to_bits),
-                "independent expanded phase differs",
-            )?;
-            if reference[i][2] >= 20. && ref_passage[i].is_none() {
-                ref_passage[i] = Some(step * MICRO / den);
-            }
-            need(
-                passage[i % p] == ref_passage[i],
-                "marked first passage mismatch",
-            )?;
-        }
         let now = folded_faces(w, &folded_front, lq, l, &flow.z)?;
-        let (full, full_stock) = expanded_observers(w, &front, l, &reference)?;
-        need(now == full, "folded marked crossing mismatch")?;
         if step > 0 {
             stock_commit(&mut stock, &prev, &now)?;
         }
+        if let Some((front, reference, ref_passage)) = reference.as_mut() {
+            for i in 0..n {
+                need(
+                    flow.z[i % p].map(f64::to_bits) == reference[i].map(f64::to_bits),
+                    "independent expanded phase differs",
+                )?;
+                if reference[i][2] >= 20. && ref_passage[i].is_none() {
+                    ref_passage[i] = Some(if roots {
+                        let k = localize(
+                            |tick| {
+                                ref_trial.copy_from_slice(&prior_ref);
+                                reference_step(&mut ref_trial, w, tick as f64 / MICRO as f64);
+                                Ok(ref_trial[i][2])
+                            },
+                            quantum,
+                        )?;
+                        stats.independent_root_checks += 1;
+                        (step - 1) * quantum + k
+                    } else {
+                        step * quantum
+                    });
+                }
+                need(
+                    passage[i % p] == ref_passage[i],
+                    "marked first passage mismatch",
+                )?;
+            }
+            let (full, full_stock) = expanded_observers(w, front, l, reference)?;
+            need(now == full, "folded marked crossing mismatch")?;
+            need(
+                stock == full_stock,
+                "actual folded marked cell stock mismatch",
+            )?;
+        }
         need(
-            stock == full_stock,
-            "actual folded marked cell stock mismatch",
+            stock.iter().flatten().flatten().sum::<u64>() == n as u64,
+            "marked stock conservation",
         )?;
+        // The full exact sequence of boundary and stock observables, not
+        // only the final total, is bound by this compact streaming hash.
+        for v in now
+            .iter()
+            .flatten()
+            .flatten()
+            .chain(stock.iter().flatten().flatten())
+        {
+            observer_hash.update(v.to_le_bytes());
+        }
         prev = now;
-        if step % den == 0 {
+        if save_samples && step % den == 0 {
             samples.push(flow.z.clone());
         }
     }
-    let mut hash = Sha256::new();
-    let mut reference_hash = Sha256::new();
-    for i in 0..n {
-        let mut marks = [0u8; 40];
-        for (j, v) in [
-            i as u64,
-            w[i] as u64,
-            (i % 4) as u64,
-            (i % 2) as u64,
-            TYPES[w[i]].ell.to_bits(),
-        ]
-        .into_iter()
-        .enumerate()
-        {
-            marks[j * 8..(j + 1) * 8].copy_from_slice(&v.to_le_bytes());
-        }
-        hash.update(marks);
-        reference_hash.update(marks);
-        hash.update(passage[i % p].unwrap_or(u64::MAX).to_le_bytes());
-        reference_hash.update(ref_passage[i].unwrap_or(u64::MAX).to_le_bytes());
-        for j in 0..3 {
-            hash.update(flow.z[i % p][j].to_bits().to_le_bytes());
-            reference_hash.update(reference[i][j].to_bits().to_le_bytes());
-        }
+    let hash = mark_hash(w, &flow.z, &passage);
+    if let Some((_, reference, ref_passage)) = reference.as_ref() {
+        need(
+            hash == mark_hash(w, reference, ref_passage),
+            "final owner mark digest",
+        )?;
     }
-    let hash = hash.finalize();
-    need(hash == reference_hash.finalize(), "final owner mark digest")?;
-    Ok(RingResult {
-        name: sc.name.clone(),
-        heldout: sc.heldout,
-        den,
-        owners: n,
-        kinetic_groups: p,
-        marked_groups: q,
-        commits: steps,
-        owner_phase_checks: (steps + 1) * n as u64,
-        marked_face_checks: (steps + 1) * 32,
-        ring_length_m: l,
-        min_cone_m: min_cone,
-        max_speed_excess,
-        max_gap_sum_error_m: gap_err,
-        max_distance_gap_error_m: distance_err,
-        final_marked_face_counts: prev,
-        final_marked_cell_stock: stock,
-        owner_mark_state_sha256: format!("{:x}", hash),
-        first_passage_ticks: passage,
-        samples,
-    })
+    stats.observer_sha256 = format!("{:x}", observer_hash.finalize());
+    Ok((
+        RingResult {
+            name: sc.name.clone(),
+            heldout: sc.heldout,
+            den,
+            owners: n,
+            kinetic_groups: p,
+            marked_groups: q,
+            commits: steps,
+            owner_phase_checks: if audit { (steps + 1) * n as u64 } else { 0 },
+            marked_face_checks: if audit { (steps + 1) * 32 } else { 0 },
+            ring_length_m: l,
+            min_cone_m: min_cone,
+            max_speed_excess,
+            max_gap_sum_error_m: gap_err,
+            max_distance_gap_error_m: distance_err,
+            final_marked_face_counts: prev,
+            final_marked_cell_stock: stock,
+            owner_mark_state_sha256: hash,
+            first_passage_ticks: passage,
+            samples,
+        },
+        stats,
+    ))
 }
 fn ring_compare(a: &RingResult, b: &RingResult) -> Res<Value> {
     need(
@@ -814,4 +1000,116 @@ pub(super) fn matrix(workers: usize) -> Res<Value> {
     Ok(
         json!({"schema":"akm4-e1-balanced-quotient-v0","scope":"same E1 law exact finite successor quotient and actual marked boundary consumers; open trial-state reduction only; no original reference replacement, full-city or release claim","open":open,"rings":rings,"large_ring":large,"finite":finite_period_check()?,"release_accepted":false}),
     )
+}
+
+pub(super) fn localized_matrix(workers: usize) -> Res<Value> {
+    need([1, 4].contains(&workers), "workers 1 or 4")?;
+    let pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(workers)
+        .build()
+        .map_err(|e| e.to_string())?;
+    let groups=pool.install(||scenarios().par_iter().map(|sc|->Res<Value>{
+        let arms=[256,4096,16384].into_iter().map(|d|ring_impl(sc,d,true,false,true,true)).collect::<Res<Vec<_>>>()?;
+        let adjacent=arms.windows(2).map(|p|ring_compare(&p[0].0,&p[1].0)).collect::<Res<Vec<_>>>()?;
+        Ok(json!({"name":sc.name,"heldout":sc.heldout,"runs":arms.iter().map(|(r,s)|json!({"result":r,"stats":s})).collect::<Vec<_>>(),"adjacent":adjacent}))
+    }).collect::<Res<Vec<_>>>())?;
+    Ok(
+        json!({"schema":"akm4-e1-localized-ring-quotient-v0","scope":"adjacent microtick bracket of actual RK4 substep at distance20m; no change to original open E1 observer or ring dynamics; real trial slope bound and measured binary64 bracket, not exact ODE root theorem","groups":groups}),
+    )
+}
+pub(super) fn standalone(mode: &str) -> Res<Value> {
+    need(
+        ["compact", "expanded"].contains(&mode),
+        "standalone compact or expanded",
+    )?;
+    let sc = Scenario {
+        name: "mixed_periodic_32768".into(),
+        types: [0, 2, 1, 3].repeat(8192),
+        heldout: false,
+    };
+    let (r, s) = ring_impl(&sc, 16, false, mode == "expanded", false, false)?;
+    Ok(
+        json!({"schema":"akm4-e1-ring-standalone-v0","mode":mode,"scope":"same-law primary ring compute and marked face/stock consumer; no expanded audit or sampled state histories; final owner digest streamed","owners":r.owners,"kinetic_groups":r.kinetic_groups,"marked_groups":r.marked_groups,"commits":r.commits,"owner_mark_state_sha256":r.owner_mark_state_sha256,"final_marked_face_counts":r.final_marked_face_counts,"final_marked_cell_stock":r.final_marked_cell_stock,"stats":s}),
+    )
+}
+#[cfg(test)]
+mod added_tests {
+    use super::*;
+    #[test]
+    fn exact_folded_initial_stock_and_face_brute() {
+        for repeats in 1..=17 {
+            let w = [0, 1, 2, 3].repeat(repeats);
+            let (base, lq) = front_coords(&w[..4]).unwrap();
+            let (front, l) = front_coords(&w).unwrap();
+            let mut state = w.iter().map(|&t| initial_phase(t)).collect::<Vec<_>>();
+            assert_eq!(
+                folded_initial_stock(&w, &base, lq, l).unwrap(),
+                expanded_observers(&w, &front, l, &state).unwrap().1
+            );
+            for tick in 0..=128 {
+                for i in 0..state.len() {
+                    state[i][2] = (tick + i % 4) as f64 / 4.;
+                }
+                let q = folded_faces(&w, &base, lq, l, &state[..4]).unwrap();
+                assert_eq!(q, expanded_observers(&w, &front, l, &state).unwrap().0);
+            }
+        }
+    }
+    #[test]
+    fn equal_live_dependencies_share_but_distinct_leaders_split() {
+        let inactive = Mark {
+            rear: Rear::Inactive,
+            u: 0.,
+        };
+        let mut c = [inactive; 8];
+        let mut p = [[0.; 2]; 8];
+        for i in 0..2 {
+            c[i] = Mark {
+                rear: Rear::Free,
+                u: 4.,
+            };
+            p[i] = [10., 2.];
+        }
+        for i in 2..4 {
+            c[i] = Mark {
+                rear: Rear::Follow {
+                    j: i - 2,
+                    length: 5.,
+                    wall: false,
+                },
+                u: 4.,
+            };
+            p[i] = [-3., 2.];
+        }
+        let mut a = Audit::default();
+        assert_eq!(
+            trial(&c, &p, 1. / 16., &mut a).unwrap(),
+            rk(&c, &p, 1. / 16.)
+        );
+        assert_eq!(a.groups, 2);
+        p[1][1] = 3.;
+        let mut a = Audit::default();
+        assert_eq!(
+            trial(&c, &p, 1. / 16., &mut a).unwrap(),
+            rk(&c, &p, 1. / 16.)
+        );
+        assert_eq!(a.groups, 4);
+    }
+    #[test]
+    fn localized_trial_on_uniform_constant_velocity() {
+        let mut f = Flow::new(&[0]);
+        f.z[0] = [8., 2., 19.9];
+        let start = f.z.clone();
+        let q = MICRO / 16;
+        let t = localize(
+            |k| {
+                f.z.copy_from_slice(&start);
+                f.step(k as f64 / MICRO as f64).unwrap();
+                Ok(f.z[0][2])
+            },
+            q,
+        )
+        .unwrap();
+        assert!((t as f64 / MICRO as f64 - 0.05).abs() <= 1. / MICRO as f64);
+    }
 }

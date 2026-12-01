@@ -763,3 +763,6 @@ mod tests {
 }
 
 pub(super) fn balanced_matrix(workers:usize)->Res<Value>{balanced_quotient::matrix(workers)}
+
+pub(super) fn localized_ring_matrix(workers:usize)->Res<Value>{balanced_quotient::localized_matrix(workers)}
+pub(super) fn balanced_standalone(mode:&str)->Res<Value>{balanced_quotient::standalone(mode)}
