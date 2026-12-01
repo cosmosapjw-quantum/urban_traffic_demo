@@ -1,0 +1,41 @@
+{
+  "status": "ORIGINAL_RATE_PLATEAUS_MEASURED",
+  "frontier_s": 25760.0,
+  "original_exact_accepted_steps": 0,
+  "guard": {
+    "kind": "Resource",
+    "message": "packet junction budget"
+  },
+  "junction": 5,
+  "clock_s": 7.317764339500782,
+  "processed_passes": 20000,
+  "retirements": 19996,
+  "original_census_equal": true,
+  "rollback_checkpoint_equal": true,
+  "rollback_canonical_equal": true,
+  "rollback_ledger_equal": true,
+  "memo": {
+    "bypass": 0,
+    "equal_rate_previous": 19121,
+    "hits": 458,
+    "max_key_words": 512,
+    "max_rate_run": 8516,
+    "max_sources": 8,
+    "misses": 19542,
+    "positive_passes": 19998,
+    "stack_bytes": 8544
+  },
+  "positive_rate_changes_or_first": 877,
+  "all_reported_nodes": {
+    "nodes": 5,
+    "hits": 7214,
+    "misses": 41380,
+    "bypass": 0,
+    "positive_passes": 48575,
+    "equal_rate_previous": 47677
+  },
+  "wall_s": 61.491090027,
+  "advance_s": 22.417079881,
+  "peak_rss_bytes": 2921590784,
+  "recorded_byte_guard_exceedances": 0
+}
