@@ -1,0 +1,14 @@
+diff --git a/crates/metroflow-rust/src/v1_engine.rs b/crates/metroflow-rust/src/v1_engine.rs
+index edd36b9b..867a0e2b 100644
+--- a/crates/metroflow-rust/src/v1_engine.rs
++++ b/crates/metroflow-rust/src/v1_engine.rs
+@@ -2373,7 +2373,8 @@ fn build_native_input(manifest:serde_json::Value,threads:usize)->CoreResult<(Nat
+     }
+     let budget=manifest.get("byte_budget").and_then(|v|v.as_u64()).and_then(|v|usize::try_from(v).ok())
+         .ok_or_else(||bad("native byte budget missing"))?;
+-    if budget==0||budget>6*1024usize.pow(3){return Err(bad("native byte budget outside 1..6GiB"))}
++    let diag_cap:usize=if std::env::var("METROFLOW_QIM_DIAG_ACCOUNTING_12G").as_deref()==Ok("1"){12}else{6};
++    if budget==0||budget>diag_cap*1024usize.pow(3){return Err(bad("native byte budget outside 1..6GiB"))}
+     let calendar:crate::v1_calendar::FactorizedDeclaration=serde_json::from_value(
+         manifest.get("calendar").cloned().ok_or_else(||bad("calendar missing"))?)
+         .map_err(|e|bad(format!("calendar declaration: {e}")))?;

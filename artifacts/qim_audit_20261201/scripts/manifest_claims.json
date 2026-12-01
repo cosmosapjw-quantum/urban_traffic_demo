@@ -1,0 +1,306 @@
+[
+ {
+  "id": "H1",
+  "section": "A.3",
+  "status": "established",
+  "claim": "No artifact, commit, branch, tag, path or PR head is labelled V09; V09 is not equated with V03.",
+  "evidence": [
+   "docs/research/qim_audit_20261201/HISTORY_AUDIT.md §2 (search scope listed)",
+   "git log --all -i --grep=v09 returns 0 commits"
+  ],
+  "limits": "titles/bodies of unmerged PRs #27-#41 searched only through head commits"
+ },
+ {
+  "id": "H2",
+  "section": "A.1",
+  "status": "established",
+  "claim": "Seven load-bearing history claims were re-checked against the repository; six held, one line number was corrected (event_budget=20000 at native_engine.py:18 of 92d13be4).",
+  "evidence": [
+   "git show 92d13be4:src/metroflow/v1/native_engine.py",
+   "artifacts/v1_v03_workspace_20261117/ATTRIBUTION_KO.md",
+   "docs/research/V03_VALLEY_POINT_QUEUE_20261126.md",
+   "artifacts/v1_rust_completion_20261116/runtime_budget_campaign/CAMPAIGN.json",
+   "git show 5caffbcf:docs/v1/PLAN.json"
+  ]
+ },
+ {
+  "id": "H3",
+  "section": "A.4",
+  "status": "derived",
+  "claim": "Implementation guards (6 GiB accounting, AS 8 GiB, 20,000 junction iterations, 48 B row quota) and binary64 identity of the interval-FIFO representation hardened into acceptance after 11-16, while the V1 plan allowed declared approximation; about 1,790 commits moved the original Valley frontier by about 110 simulated seconds.",
+  "evidence": [
+   "HISTORY_AUDIT.md §1, §4, §5"
+  ]
+ },
+ {
+  "id": "H4",
+  "section": "A.5",
+  "status": "derived",
+  "claim": "Production V03 kernel about 23.1k Rust lines; research-only code about 57k lines; quarantined Python 96.9k lines.",
+  "evidence": [
+   "HISTORY_AUDIT.md §1 static module closure"
+  ]
+ },
+ {
+  "id": "B1",
+  "section": "B.2",
+  "status": "numerically checked",
+  "claim": "RC1: with interval inheritance the original engine's packets grow 50,865 -> 1,393,733 and parts 2.55M -> 79.8M between 25,500 and 25,750 s on Valley, while without inheritance packets stay near 2,900; total road mass differs by at most 0.074 veh (8.5e-5 relative).",
+  "evidence": [
+   "artifacts/qim_audit_20261201/controls/controls_analysis.json",
+   "artifacts/qim_audit_20261201/controls/r1_summary.json",
+   "artifacts/qim_audit_20261201/controls/r2_summary.json"
+  ],
+  "reproduce": "artifacts/qim_audit_20261201/scripts/run_fluid_controls.sh"
+ },
+ {
+  "id": "B2",
+  "section": "B.2",
+  "status": "numerically checked",
+  "claim": "RC2: without interval inheritance the original engine still stops at 28,990 s on the storage guard with 3.37M parts and 2.41M events per tick, after a flowing steady state (1,361.8 veh, entries = exits = 4,758 veh in 30 min). The stop is an accounting stop (620 MB road allowance left in the 6 GiB pool), not a memory stop; the binding cost is wall time (3.4-5.2 s per 10 s tick at the peak in committed fluid runs, 0.83 s available).",
+  "evidence": [
+   "artifacts/qim_audit_20261201/controls/r2_summary.json",
+   "artifacts/qim_audit_20261201/controls/controls_analysis.json"
+  ]
+ },
+ {
+  "id": "B3",
+  "section": "B.2",
+  "status": "derived",
+  "claim": "RC3: the exactness policy bound acceptance to binary64 evaluation of the fractional interval representation and forbade every remedy of RC1 and RC2.",
+  "evidence": [
+   "HISTORY_AUDIT.md §5",
+   "docs/research/QIM_STRUCTURAL_AUDIT_20261201.md C.6"
+  ]
+ },
+ {
+  "id": "B4",
+  "section": "B.3",
+  "status": "implementation-verified",
+  "claim": "Replaying 25,760 -> 25,770 s from the original checkpoint with the research-branch build reproduces the original failure (packet junction budget) with byte-identical census output; the checkpoint is unchanged (sha256 ea388708...).",
+  "evidence": [
+   "artifacts/qim_audit_20261201/replay/replay25770.json",
+   "artifacts/qim_audit_20261201/replay/replay25770.stderr",
+   "artifacts/qim_audit_20261201/replay/replay25770.ckpt_before.sha256",
+   "artifacts/qim_audit_20261201/replay/replay25770.ckpt_after.sha256"
+  ],
+  "reproduce": "artifacts/qim_audit_20261201/scripts/run_replay.sh"
+ },
+ {
+  "id": "C1",
+  "section": "C.2",
+  "status": "numerically checked",
+  "claim": "Proposition 1: interval inheritance multiplies packets geometrically; mass is approximately unchanged on the Valley ramp (8.5e-5 relative) but not invariant in general (physics review counterexample: up to 2.5 veh per cell with a merge, a diverge and a binding receiving rate).",
+  "evidence": [
+   "crates/metroflow-rust/src/v1_qim_road.rs test braided_corridor_interval_inheritance_multiplies_packets_not_mass",
+   "controls_analysis.json"
+  ]
+ },
+ {
+  "id": "C2",
+  "section": "C.3",
+  "status": "numerically checked",
+  "claim": "PD1: the bulk-coordinate link law has an absorbing stopped state (K02): with production classes the target speed is zero above 5/7 of car storage, and a single cell reaches the lock below capacity (56-72 % of entry capacity for Valley lane spaces).",
+  "evidence": [
+   "crates/metroflow-rust/src/v1_qim_road.rs test original_bulk_law_absorbing_jam_and_spatial_queue_discharge",
+   "physics review probes (real-code ramp lock at 0.55-0.73 veh/s on a 1.1 veh/s cell); docs/akm3/RESEARCH_SSOT_KO.md §7 (K02)"
+  ]
+ },
+ {
+  "id": "C3",
+  "section": "C.3",
+  "status": "numerically checked",
+  "claim": "The bulk-coordinate law applied to integer atoms (QIM-bulk) gridlocks all three cities, also after the in-step mark fix of C4; it is not a faithful proxy of the fluid law (cause not isolated).",
+  "evidence": [
+   "artifacts/qim_audit_20261201/bench_c4/bench_summary.json (bulk)",
+   "artifacts/qim_audit_20261201/bench_c2/bench_summary.json (bulk)",
+   "diff review counterfactual: 15,937 vs 17,311 Valley completions"
+  ]
+ },
+ {
+  "id": "C4",
+  "section": "C.3",
+  "status": "numerically checked",
+  "claim": "The fluid original road law does not gridlock the Valley baseline: committed receipts of fluid identities of the same law run to 32,820 s and drain (born - sink 1,736 veh at 32,220 s, 939 at 32,820 s); R2 flows to 28,990 s. The earlier draft claim of city-scale gridlock is withdrawn.",
+  "evidence": [
+   "artifacts/v03_entry_quotient_20261127/S09_entry29400.json",
+   "artifacts/v03_delay_state_20261127/S09_delay30000.json",
+   "artifacts/v03_adaptive_rank_20261128/S07_adaptive32820.json",
+   "artifacts/qim_audit_20261201/g3/g3_final.json"
+  ]
+ },
+ {
+  "id": "C5",
+  "section": "C.4",
+  "status": "implementation-verified",
+  "claim": "QIM conserves vehicles exactly, keeps FIFO per lane group, is causal and never over-commits storage; entered = exited for all classes at 24:00 in every spatial-queue run.",
+  "evidence": [
+   "unit tests spatial_queue_capacity_and_traversal, qim_line_conserves_atoms_and_fifo",
+   "bench receipts road_ledger_by_class"
+  ]
+ },
+ {
+  "id": "C6",
+  "section": "C.6",
+  "status": "implementation-verified",
+  "claim": "QIM state digests are bit-identical across three repeats, across fresh-process save/resume and across two machines.",
+  "evidence": [
+   "bench_summary.json digests_identical_across_repeats and restart",
+   "Valley digests ec1cf171.../a38c9333... equal in sandbox and workstation (qim-road-v0)"
+  ]
+ },
+ {
+  "id": "E1",
+  "section": "E.3",
+  "status": "implementation-verified",
+  "claim": "The independent stdlib reference reproduces all 6,157 crossing events of 24 constructed networks bitwise (C2 and C3).",
+  "evidence": [
+   "artifacts/qim_audit_20261201/tests/reference_c2.log",
+   "artifacts/qim_audit_20261201/tests/reference_c3.log"
+  ]
+ },
+ {
+  "id": "E2",
+  "section": "E.4",
+  "status": "numerically checked",
+  "claim": "qim-road-v0 had a step-size bias (outward trip mean 801.4 s at 10 s vs 728.1 s at 5 s, Valley); qim-road-v1 reduces the change to about 1.2 % (679.9 s vs 671.9 s). qim-road-v2 (C4) changes by 1.1 % in all three cities.",
+  "evidence": [
+   "bench_c2/bench_summary.json dt5",
+   "c3a receipts",
+   "bench_c3/bench_summary.json dt5"
+  ]
+ },
+ {
+  "id": "E3",
+  "section": "E.5",
+  "status": "numerically checked",
+  "claim": "QIM-SQ completes all offered car, freight and bus trips of the three cities over 24 h, with wall time and peak RSS far below 7,200 s and 8 GiB under AS 8 GiB.",
+  "evidence": [
+   "bench_c3/bench_summary.json",
+   "load average 26 (C2 bench) and 77 (C4 bench) on 24 cores; wall times are contention-inflated"
+  ]
+ },
+ {
+  "id": "E4",
+  "section": "E.6",
+  "status": "derived",
+  "claim": "873 Python files (196.5k lines) fall into five categories; none is on the runtime path of either lane.",
+  "evidence": [
+   "git ls-files counts at 81922513"
+  ]
+ },
+ {
+  "id": "D1",
+  "section": "D.2",
+  "status": "literature-supported",
+  "claim": "LTM uses Newell's cumulative vehicle numbers and separates link and node models; node models follow the generic first-order class of Tampère et al. (2011).",
+  "evidence": [
+   "Yperman, Logghe, Immers (2005); Yperman (2007); Newell (1993); Tampère, Corthout, Cattrysse, Immers, TR-B 45(1):289-309 (2011)"
+  ]
+ },
+ {
+  "id": "D2",
+  "section": "D.2",
+  "status": "literature-supported",
+  "claim": "The event-based mesoscopic model of Leclercq and Bécarie (2012) solves LWR in Lagrangian coordinates while tracking individual vehicles.",
+  "evidence": [
+   "Leclercq, Bécarie, TRB 2012; Costeseque, Duret (hal-01250438)"
+  ]
+ },
+ {
+  "id": "D3",
+  "section": "D.5",
+  "status": "literature-supported",
+  "claim": "Spatial-queue models lack within-link kinematic waves; backward-travelling holes add the backward wave to queue models.",
+  "evidence": [
+   "Agarwal, Lämmel, Nagel, Transportmetrica A 14(5-6):520-541 (2018)"
+  ]
+ },
+ {
+  "id": "F1",
+  "section": "F.1",
+  "status": "blocked",
+  "claim": "Original V03 acceptance lane: 0/9 runs and 0/3 refinements; frontier unchanged (25,760 s accepted, 25,770 s fails on the 20,000 junction cap). QIM progress is not added to it.",
+  "evidence": [
+   "B4",
+   "HISTORY_AUDIT.md §3"
+  ]
+ },
+ {
+  "id": "F2",
+  "section": "F.2",
+  "status": "unresolved",
+  "claim": "T04 tolerance against an exact city-scale reference cannot be evaluated: no lane computes the declared law exactly at city scale.",
+  "evidence": [
+   "C.6"
+  ]
+ },
+ {
+  "id": "F3",
+  "section": "F.4",
+  "status": "conjectural",
+  "claim": "An event-based LWR or LTM link law on top of QIM atoms would restore within-link waves at O(vehicles on link) state cost without reintroducing fragment growth.",
+  "evidence": [
+   "D.5; not implemented"
+  ]
+ },
+ {
+  "id": "C7",
+  "section": "C.8",
+  "status": "numerically checked",
+  "claim": "The original law and qim-road-v0 start every link traversal at the step end (half a step per link, 114 s per Valley trip); trip times then depend on the step (v0: about 9 % between 10 s and 5 s). Entering at the service instant (v1/v2) reduces this to about 1-2 %. The original law at 5 s (R4) holds fewer vehicles on the road than at 10 s during the ramp. Measured: -14.5 % road occupancy at 26,700-26,900 s with the step halved.",
+  "evidence": [
+   "artifacts/qim_audit_20261201/bench_c2/bench_summary.json (dt5)",
+   "artifacts/qim_audit_20261201/step_c3/c3a_receipts.tar.xz",
+   "artifacts/qim_audit_20261201/bench_c4/bench_summary.json (dt5)",
+   "artifacts/qim_audit_20261201/controls/r4_compare.json"
+  ]
+ },
+ {
+  "id": "C8",
+  "section": "C.4",
+  "status": "derived",
+  "claim": "The progressive storage reservation of QIM can deadlock when the receiving storage is smaller than the footprints of heads served at once (physics review: 18 of 80 random networks); with footprints <= 12 m and fan-in <= 4 it needs lane space < 48 m, while the minimum is 123.6/136.1/139.6 m on the three manifests, so it cannot occur there. Whole-footprint admission (gate G0) is not implemented.",
+  "evidence": [
+   "manifest scan of groups[i][4] and incoming",
+   "physics review minimal case"
+  ]
+ },
+ {
+  "id": "C9",
+  "section": "C.3",
+  "status": "numerically checked",
+  "claim": "The original motion rejects N*L > S with a strict comparison (v1_road.rs:4347); a state with N = 120.00000000000001 and storage exactly full aborts with PHYSICAL_INFEASIBLE. Not fixed (original lane unchanged).",
+  "evidence": [
+   "physics review probe sci_c3_original_ramp_lock"
+  ]
+ },
+ {
+  "id": "E5",
+  "section": "E.1",
+  "status": "implementation-verified",
+  "claim": "C1/C2 broke the PyO3 feature build (serde_json without a native-cli gate); C4 restores it (cargo check --no-default-features --features python-extension exits 0).",
+  "evidence": [
+   "artifacts/qim_audit_20261201/tests/pyo3_check_c4.log"
+  ]
+ },
+ {
+  "id": "E6",
+  "section": "E.3",
+  "status": "implementation-verified",
+  "claim": "Every D/D/1 departure of the QIM stop line equals the Lindley recursion d_n = max(r_n, d_{n-1}) + 1/mu to within 1e-6 s; 32 reference cases (10,433 events, 8 congested) match the Rust events bitwise.",
+  "evidence": [
+   "artifacts/qim_audit_20261201/tests/tests_c4.log",
+   "artifacts/qim_audit_20261201/tests/reference_c4.log"
+  ]
+ },
+ {
+  "id": "G3",
+  "section": "F.3",
+  "status": "numerically checked",
+  "claim": "qim-road-v0 matches the Valley fluid original-law receipts within 2.3 % mean and 5.5 % max of vehicles on the road at ten times; the step-consistent law holds about 24 % fewer at the peak, so the G3 reference must be chosen by the user.",
+  "evidence": [
+   "artifacts/qim_audit_20261201/g3/g3_final.json"
+  ]
+ }
+]

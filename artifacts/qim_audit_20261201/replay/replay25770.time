@@ -1,0 +1,24 @@
+Command exited with non-zero status 2
+	Command being timed: "timeout 600 prlimit --as=8589934592 -- env -i HOME=/home/cosmosapjw LC_ALL=C METROFLOW_BUDGET_TRACE=record METROFLOW_TRACE_SOURCE_ATTRIBUTION=off METROFLOW_NATIVE_EXACT_RESTART=1 METROFLOW_NATIVE_LINK_RESUME=1 METROFLOW_NATIVE_COMPACT_WIRE=1 METROFLOW_NATIVE_EVENT_WIRE=1 METROFLOW_EXPERIMENTAL_RECEIVING_LIFETIMES=1 METROFLOW_EXPERIMENTAL_EVENT_INDEX_INCOMING=1 METROFLOW_EXPERIMENTAL_ARC_PAIR_BUDGET=source_pair_only METROFLOW_NATIVE_STREAM_SINKS=1 METROFLOW_NATIVE_STREAM_SOURCE=1 METROFLOW_NATIVE_PACKED_REF=1 METROFLOW_NATIVE_PACKED_EVENTS=1 METROFLOW_NATIVE_MOMENT_DICT=1 METROFLOW_NATIVE_DICTIONARY_WIRE=1 METROFLOW_NATIVE_SEMANTIC_DIGEST=1 METROFLOW_NATIVE_PACKED_STAGE=1 METROFLOW_NATIVE_STAGE_DICTIONARY=1 METROFLOW_NATIVE_E8_FUSED_HEAD=1 METROFLOW_NATIVE_E8_JUNCTION_CENSUS=1 METROFLOW_NATIVE_E8_RATE_MEMO=1 METROFLOW_NATIVE_SEGMENT_S=10 /home/cosmosapjw/metroflow_qim_raw_20261201/metroflow-native-run.c1 artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json 25770 1 /home/cosmosapjw/metroflow_qim_raw_20261201/replay25770.json /home/cosmosapjw/metroflow_qim_raw_20261201/replay25770.bin artifacts/akm4_e8_dictionary_20261201/C07_SOURCE_RECOVERY.json /home/cosmosapjw/research_backups/metroflow_akm4_e8_junction_20261201/original-v4-25760.bin"
+	User time (seconds): 71.07
+	System time (seconds): 3.79
+	Percent of CPU this job got: 95%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:18.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2852536
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 26
+	Minor (reclaiming a frame) page faults: 780145
+	Voluntary context switches: 18192
+	Involuntary context switches: 5297
+	Swaps: 0
+	File system inputs: 13733952
+	File system outputs: 64
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 2

@@ -1,0 +1,1 @@
+R3 stopped by choice at 21:50:53; machine load about 50; R2 already covers 0-28,990 s and committed fluid receipts cover to 32,820 s
