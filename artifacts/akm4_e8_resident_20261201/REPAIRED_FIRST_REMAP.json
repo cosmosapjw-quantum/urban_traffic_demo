@@ -1,0 +1,22 @@
+[
+  {
+    "after_packets": 169959,
+    "after_rows": 8020022,
+    "base_charge": 4019154915,
+    "before_packets": 1648696,
+    "before_rows": 95601045,
+    "candidate_s": 25760.0,
+    "entry_mass_delay_veh_s": 2.604964451305414,
+    "events_before_remap": 42767589,
+    "groups": 93889,
+    "max_birth_residual": 5.684341886080802E-14,
+    "max_entry_span_s": 10.0,
+    "max_group_mass": 0.019999768712805215,
+    "max_mass_residual": 3.469446951953614E-18,
+    "new_retained_charge": 79862610,
+    "phase_storage_limit": 4533507191,
+    "record_limit": 94448066,
+    "scope": "approximate resident closure before original validation, not accepted-state receipt",
+    "start_s": 25750.0
+  }
+]
