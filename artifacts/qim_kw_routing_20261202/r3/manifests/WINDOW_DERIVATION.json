@@ -1,0 +1,42 @@
+[
+ {
+  "variant": "bottleneck_thru10_future50",
+  "source": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10.dt10.json",
+  "source_sha256": "f5bf2225c6e27c6e5a1f722ce565d53de47c52202740babc8a3eff21ea8f2738",
+  "added_windows": [
+   [
+    50,
+    50000.0,
+    60000.0,
+    0.3
+   ]
+  ],
+  "output": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10_future50.dt10.json",
+  "output_sha256": "a1f0095b4e2a6a9d1c830d7255745015c98e2279b4db9442b050b2d685fc5ff9",
+  "old_identity": "486a102532e354a18d99d24ffceae6457f66649e42e32177fed98ccefef206e8",
+  "new_identity": "7b5baaae29c19427a823ff06ecb35ba39348073ac86bd78a6bd858a965f4ef29"
+ },
+ {
+  "variant": "bridge_closure",
+  "source": "/home/cosmosapjw/metroflow_qim_routing_20261202/artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json",
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "added_windows": [
+   [
+    0,
+    25200.0,
+    43200.0,
+    0.0
+   ],
+   [
+    1,
+    25200.0,
+    43200.0,
+    0.0
+   ]
+  ],
+  "output": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bridge_closure.dt10.json",
+  "output_sha256": "afbeb620d2bf9ca47baa8c1d8d13ccae635040aed334cd69ababe34eb605b751",
+  "old_identity": "b9ae726dc88fce21a5c51ec590a42c83c7dc8c317e97040b791dfdcbcdf9224d",
+  "new_identity": "ec3185c516f321cf75049c4f2396083d822648227d18cd51a5b9c00a1d2af006"
+ }
+]

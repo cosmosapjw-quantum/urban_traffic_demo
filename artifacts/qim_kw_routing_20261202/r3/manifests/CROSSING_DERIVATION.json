@@ -1,0 +1,162 @@
+[
+ {
+  "variant": "crossing2",
+  "dt": 10.0,
+  "source": "/home/cosmosapjw/metroflow_qim_routing_20261202/artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json",
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.crossing2.dt10.json",
+  "output_sha256": "189dbbdbcf47505f50a80a8e709bfe77d4fc3c0cb5a6425e342ee6d611827ecb",
+  "crossing_link": "b:g9:20>g9:22|0",
+  "crossing_cell": 1586,
+  "group_row": [
+   290.4321242165713,
+   8.11827498091381,
+   0.45,
+   0.45,
+   290.4321242165713,
+   1.0
+  ],
+  "free_time_s": 35.77510307292888,
+  "turns_in": [
+   "s:g10:20>g9:20|0",
+   "s:g8:20>g9:20|0"
+  ],
+  "turns_out": [
+   "s:g10:22>g9:22|1",
+   "s:g9:22>g9:23|0"
+  ],
+  "incoming_node_list": 542,
+  "changed_fields": [
+   "link_ids",
+   "groups",
+   "signals",
+   "route_arcs",
+   "route_costs",
+   "allowed_turns",
+   "incoming",
+   "identity"
+  ],
+  "old_identity": "b9ae726dc88fce21a5c51ec590a42c83c7dc8c317e97040b791dfdcbcdf9224d",
+  "new_identity": "2d53ea06bcc727b8809fd6fc489ecef1e1510dd93f1f9ae836022e8d3e6de84f"
+ },
+ {
+  "variant": "crossing2",
+  "dt": 5.0,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.dt5.json",
+  "source_sha256": "adf06da234307ab75f83733aea18f05643b7beda20b17213c9015b5df4ff854c",
+  "output": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.crossing2.dt5.json",
+  "output_sha256": "356cb35cf156e6c5e6fdcfc95f6220c84517c193a56d3f06bbe58bad05b8bac7",
+  "crossing_link": "b:g9:20>g9:22|0",
+  "crossing_cell": 1586,
+  "group_row": [
+   290.4321242165713,
+   8.11827498091381,
+   0.45,
+   0.45,
+   290.4321242165713,
+   1.0
+  ],
+  "free_time_s": 35.77510307292888,
+  "turns_in": [
+   "s:g10:20>g9:20|0",
+   "s:g8:20>g9:20|0"
+  ],
+  "turns_out": [
+   "s:g10:22>g9:22|1",
+   "s:g9:22>g9:23|0"
+  ],
+  "incoming_node_list": 542,
+  "changed_fields": [
+   "link_ids",
+   "groups",
+   "signals",
+   "route_arcs",
+   "route_costs",
+   "allowed_turns",
+   "incoming",
+   "identity"
+  ],
+  "old_identity": "14c85f0e1785e91e2b248c89d99fef7bf140557ffcb6a33f8bababb5439d5ab4",
+  "new_identity": "39ac903d5ff5596c7fec0b3e808c5641d071a27c90adc34dea84324bff4edf68"
+ },
+ {
+  "variant": "bottleneck_thru10_crossing2",
+  "dt": 10.0,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10.dt10.json",
+  "source_sha256": "f5bf2225c6e27c6e5a1f722ce565d53de47c52202740babc8a3eff21ea8f2738",
+  "output": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10_crossing2.dt10.json",
+  "output_sha256": "6101acb758df95c6e6cd6684d04692033f5e9f18df98caac9aca4288d776f5ea",
+  "crossing_link": "b:g9:20>g9:22|0",
+  "crossing_cell": 1586,
+  "group_row": [
+   290.4321242165713,
+   8.11827498091381,
+   0.45,
+   0.45,
+   290.4321242165713,
+   1.0
+  ],
+  "free_time_s": 35.77510307292888,
+  "turns_in": [
+   "s:g10:20>g9:20|0",
+   "s:g8:20>g9:20|0"
+  ],
+  "turns_out": [
+   "s:g10:22>g9:22|1",
+   "s:g9:22>g9:23|0"
+  ],
+  "incoming_node_list": 542,
+  "changed_fields": [
+   "link_ids",
+   "groups",
+   "signals",
+   "route_arcs",
+   "route_costs",
+   "allowed_turns",
+   "incoming",
+   "identity"
+  ],
+  "old_identity": "486a102532e354a18d99d24ffceae6457f66649e42e32177fed98ccefef206e8",
+  "new_identity": "4d42f945019bd2723e684a0403713cf4484389339f452b876eabd9ff40ac3ef6"
+ },
+ {
+  "variant": "bottleneck_thru10_crossing2",
+  "dt": 5.0,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10.dt5.json",
+  "source_sha256": "373327e481fb2193c767f1fd237bcfcc6fc7fb86a34406c3925c46fcd0fe863e",
+  "output": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10_crossing2.dt5.json",
+  "output_sha256": "320a5ff433e3b11345ab212c469c4c7a0e2f8f445eb59f1fcb5f4451d5d96514",
+  "crossing_link": "b:g9:20>g9:22|0",
+  "crossing_cell": 1586,
+  "group_row": [
+   290.4321242165713,
+   8.11827498091381,
+   0.45,
+   0.45,
+   290.4321242165713,
+   1.0
+  ],
+  "free_time_s": 35.77510307292888,
+  "turns_in": [
+   "s:g10:20>g9:20|0",
+   "s:g8:20>g9:20|0"
+  ],
+  "turns_out": [
+   "s:g10:22>g9:22|1",
+   "s:g9:22>g9:23|0"
+  ],
+  "incoming_node_list": 542,
+  "changed_fields": [
+   "link_ids",
+   "groups",
+   "signals",
+   "route_arcs",
+   "route_costs",
+   "allowed_turns",
+   "incoming",
+   "identity"
+  ],
+  "old_identity": "5f44227b7663dd4899bf314b1ee81e4cf7008a697a548937d34d9dfff47d3b9a",
+  "new_identity": "f88526fa28d58e52f271765566cdfe0a17412901cedc3959ebf1fe7e1aca4d1d"
+ }
+]

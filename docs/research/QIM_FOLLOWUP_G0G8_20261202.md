@@ -479,3 +479,29 @@ Nothing is deleted.
 - Newell, G. F. (2002). A simplified car-following theory: a lower order model. *Transportation Research Part B* 36(3), 195–205.
 - Vickrey, W. S. (1969). Congestion theory and transport investment. *American Economic Review* 59(2), 251–260.
 - Yperman, I. (2007). *The Link Transmission Model for dynamic network loading*. PhD thesis, KU Leuven.
+
+## Errata after the independent review of 2026-12-02 (appended; the text above is unchanged)
+
+Details, tests and evidence: `docs/research/QIM_KW_ROUTING_20261202.md`, Sections B-D.
+
+1. *Section B.2 (Proposition) and summary item 1.* The proposition is false as written without
+   finite demand, two proof steps do not hold under continuing flow, and it used an unvalidated
+   precondition (every route cell stores the routed footprint). Replaced by: (i) no reservation
+   deadlock in any permanent stop; (ii) with finite demand every vehicle exits unless the run ends
+   in a physical gridlock cycle; (iii) no bound on waiting. The precondition is now validated at
+   the offer. The randomized result (0 reservation deadlocks in 2,996 networks) stands. The
+   summary's citation "Proposition B.1" should read B.2.
+2. *Section B.1, "Competing heads are taken in order of readiness, with the cell index as
+   tie-break".* The ready offset is clamped at the step start, so every head waiting at a step
+   start ties and the cell index decided. Under contested storage this gave cell-index priority,
+   not the node model's weights (100:0 at weights 1:3). Repaired in qim-road-v4 (`merge=fair`).
+3. *Section C.1, "Merge shares, FIFO and the receiving budget are unchanged".* True for
+   receive-limited merges; false for storage-limited merges in qim-road-v3 (item 2).
+4. *Kinematic-wave timing (Sections C, F, G).* qim-road-v3 let a vehicle enter storage up to one
+   step before the hole that freed it reached the upstream end, so jam fronts moved too fast by up
+   to Δt per link. The KW backward-wave timing claims of G5/G6 and the G4 spillback speeds of this
+   report were obtained with that defect. qim-road-v4 releases each hole at its arrival time; the
+   G4 bottleneck rerun with v4 gives the same spillback geometry at Δt = 10, 5, 2.5 and 1.25 s
+   (onset 26,030-26,042.5 s, farthest blocked 1,766 m, recovery 4,590-4,617.5 s after removal).
+5. *Section E (T04).* The source admission lag of about 1.5 Δt was the dominant time-grid error.
+   With event-time sources (qim-engine-v2) the underloaded errors fall from 7.6/3.7 s to 2.4/1.3 s.

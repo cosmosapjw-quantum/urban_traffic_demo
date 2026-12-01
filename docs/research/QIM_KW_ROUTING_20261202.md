@@ -1,0 +1,614 @@
+# QIM-KW causality contract, event-time sources and dynamic route choice (2026-12-02)
+
+Branch `research/qim-kw-routing-20261202`, created from `research/qim-g0g8-followup-20261202` at
+`c31cc96cfe7eed5544b1a0d26bddf25ab8c616fa`. Commits: R1 `775c1414` (road v4, engine v2a), R2
+`f3455510` (dynamic route choice, freight tour test), R3 (experiments, report; this document).
+Model identities: `qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5`
+(fixed routes) and the same with `+route-dyn-u60-r0.15-a60-m2-g300` (dynamic route choice). The
+modes `holes=step;source=step;merge=index` reproduce the previous identity's transition
+(`...+holes-step+source-step+merge-index`). The original V03 exact lane, its checkpoints, its 0/9
+and 0/3 acceptance states, failure records and canon are untouched; E1's unresolved interacting
+kinetic foundation is not addressed here. This is not a release, a main merge or an E9 approval.
+
+Claim status labels: *implementation-verified* (code and tests agree with the stated contract),
+*numerically checked* (city or reference runs), *derived* (argument on the code's rules),
+*not established*.
+
+## 0. Summary
+
+### 0.1 Scientific results on QIM-KW
+
+1. *KW hole maturity (review 2.1).* In qim-road-v3 a crossing could use storage whose hole had
+   not yet reached the cell's upstream end: holes arriving anywhere in (t, t+Δt] were credited at
+   the step start, so an entry could precede the hole's arrival by up to Δt and the jam front moved
+   too fast by up to Δt per link. qim-road-v4 releases each hole at its own arrival time, an event
+   boundary of the node loop. A crossing is never earlier than the maturity of the storage it uses
+   (0 violations against 1,175 in v3's randomized case), and a jammed corridor empties exactly at
+   T_g + (n-k) L/w for Δt = 10, 5, 2.5 s and L/w not a multiple of Δt. Implementation-verified.
+2. *Passage capacity contract (review 2.2).* For every approach, cumulative crossings = service
+   credited + outstanding debt, with the debt in [0, 1] vehicle; over any window an approach
+   crosses at most its allocated service + 1 vehicle and a receiving cell admits at most its
+   receiving capacity + k_j vehicles (k_j approaches feeding it). The contract held in v3; the
+   node allocation did not: storage released to several free approaches went by cell index
+   (100:0 at weights 1:3, reversed by relabelling). v4 apportions contested storage by the node
+   weights (25:75 at 1:3, label invariant). Implementation-verified.
+3. *G0 scope (review 2.3).* The 2,996-network result stands under v4 (0 reservation deadlocks),
+   but the written proposition was too strong. The corrected statement (Section B.3): no
+   reservation deadlock in any permanent stop; with finite demand every vehicle exits unless the
+   run ends in a physical gridlock cycle; no bound on waiting. The storage >= footprint assumption
+   is now validated. Physical gridlocks in the random rings rise from 182 to 425 (KW) and from 239
+   to 387 (SQ) of 2,996, mainly because merges now follow the node weights instead of cell order.
+4. *Event-time source admission.* Offers are admitted inside the step at their own time, on the
+   receiving rate and storage that node service leaves. The source wait per car falls from
+   10.0/5.0/2.7 s (Δt = 10/5/2.5 s) to 0.18/0.09/0.06 s in Valley, and the T04 time-grid error of
+   the underloaded mean trip time from 7.6 s and 3.7 s to 2.4 s and 1.3 s in all three cities
+   (tolerance 12.5-13.7 s). Both laws extrapolate to the same Δt -> 0 limit (about 643 s in
+   Valley). On the through-link bottleneck the spillback onset, extent and recovery agree within
+   12.5 s, 0 m and 27.5 s across Δt = 10, 5, 2.5 and 1.25 s. Numerically checked.
+5. *Route choice on QIM-KW.* Reactive route choice with lagged link costs (Section E) removes 98 %
+   of the delay added by a 10 % through-link bottleneck in Valley (13,220 to 291 veh-h), mainly by
+   moving 2,020 of the 8,807 daily users of the g10 bridge to the g34 bridge 24 blocks east. A
+   bypass branching at the bridge head is never chosen: the bottleneck is receive-limited, its queue
+   stands on the bridge, a single FIFO lane group, and link-level costs attribute the delay to the
+   bridge, which the bypass path shares. A second crossing upstream of the queue's tail is used by
+   2,049 trips and lowers the delay by a further 42 %, while 11 % of OD pairs get slower
+   (Section F). Numerically checked; the link-level attribution is a stated limitation.
+
+### 0.2 MetroFlow product progress
+
+- Dynamic route choice is consumed by the QIM runtime (cars: departure and en-route; freight and
+  buses keep their routes), deterministic, restartable from a fresh process, and bit-identical to
+  fixed routing when switched off. No dynamic user equilibrium and no induced demand.
+- The G4 bottleneck/bypass question is evaluated with real runs (Section F): fixed versus dynamic
+  routes, a bypass at the bridge head and a second crossing, the same law and demand, Δt = 5 and
+  10 s.
+- Exports: per-trip table (original and final route, switches, times) and time-dependent OD
+  costs between route origins and destinations, usable for accessibility.
+- Freight: consolidation unchanged; the tour builder now has a contract test (capacity, stops,
+  ready time, connected legs, split and merge, restart with trucks in flight, completion).
+- Multimodal and LUTI: connection points fixed in Section G; walking, cycling and transit are not
+  implemented; the 40 % unsupported person-legs stay in the denominator.
+- Resources: every run is inside the 600 s / 4 GiB design target (largest 96.5 s and 2.46 GiB);
+  dynamic routing adds 0.5-3.7 % simulation wall time (Section H).
+
+QIM-KW is therefore a usable link law with a stated causality and capacity contract; MetroFlow is
+not complete (no multimodal person movement, no LUTI coupling in the runtime, route choice for
+cars only, one city per run).
+
+## A. Scope, base and rules kept
+
+- Base `c31cc96c`; new branch only; the audit branches, main, release, original checkpoints and
+  in-use worktrees were not changed. Event caps, T04 tolerances and acceptance criteria unchanged.
+- Rust backend, Python front end; one thread per run; product limits AS 8 GiB (`prlimit`), empty
+  environment, `LC_ALL=C`; design target 600 s / 4 GiB, hard limit 7,200 s / 8 GiB.
+- Two differentiated repairs per root cause at most. This round used one repair for each of the
+  three review findings (hole maturity, contested storage, missing storage precondition) and one
+  for the route-choice observation bias found by the first city run (Section E.4).
+- No new full-day failure experiments on the original lane and no toy-solver study were started.
+- Raw outputs: `/home/cosmosapjw/metroflow_qim_routing_raw_20261202`; committed evidence:
+  `artifacts/qim_kw_routing_20261202/` (r1, r2, r3).
+
+## B. Independent review (items 2.1-2.3)
+
+Three independent reviewers worked on a read-only checkout of `c31cc96c`. They traced the Rust
+code and ran the repository's stdlib Python reference (`tools/research/qim_reference.py`, which
+replays the Rust events bitwise) on new cases; none of them edited code. Their findings were then
+reproduced in Rust tests before any repair.
+
+### B.1 KW hole maturity (2.1)
+
+*Finding (confirmed).* v3 removed holes with release time r <= t + Δt at the step start and formed
+the residual storage once per step (`v1_qim_road.rs` lines 495-542 at `c31cc96c`). A crossing at
+t + cursor could therefore use storage whose hole arrives later in the same step. Minimal case
+(reviewer): one-car cell of 7.5 m, L/w = 1.5 s, Δt = 1 s; B leaves at 30.0 s, its hole matures at
+31.5 s, A enters at 31.0 s, so for 0.5 s the cell holds 10 m in 7.5 m. The repository's own
+hole-time test accepted the worst case (entry 10 s before the hole's arrival at Δt = 10 s), and on a
+jammed corridor the front moved by δ = (L/w mod Δt) per link too fast (-10 to -50 s over five
+200 m links at Δt = 10 s). The step-end check of the storage inequality could not see it.
+
+*Repair (qim-road-v4, mode `holes=event`).* Holes are released only up to the step start; a hole
+arriving inside the step is credited at its own arrival time, which enters the node loop's set of
+future events when a ready head is blocked by storage. Source admission uses the cell's storage
+profile, including the hole arrivals of the step. Holes created inside a step are released from
+the next step on (late by less than Δt, never early).
+
+*Tests.* `kw_crossing_never_uses_immature_holes`: 30 entries, 0 violations (v3: 28 entries early);
+random replay: 0 violations (v3: 1,175, worst 24 m). `kw_jammed_corridor_front_moves_at_w`: first
+entry into link k at T_g + (n-k) L/w within 1e-6 s for Δt = 10, 5, 2.5 s and L/w = 40, 38, 41 s.
+`kinematic_wave_delays_space_release_by_hole_travel_time` tightened from L/w - Δt to L/w (gaps now
+exactly 20 s and 40 s). Status: implementation-verified.
+
+### B.2 Passage debt and node allocation (2.2)
+
+*Accounting (confirmed, held in v3).* For an approach i, let N_i be its cumulative crossings, D_i
+the debt of its last crossing still unpaid and S_i the service paid at the node allocation rates
+(progressive filling with the node weights, receiving rates shared among debtors). Then
+N_i = S_i + D_i with D_i in [0, 1] (atoms have mass 1). Consequences:
+
+- per approach and any window [a, b]: N_i[a, b] <= integral of the allocated rate + 1 vehicle
+  <= integral of send x capacity factor x green + 1; a saturated approach discharges at its
+  allocated rate in the long run; red phases, closures of the approach and closures of the
+  receiving cell freeze the debt (no crossing, no payment, no banked capacity);
+- per receiving cell j: entries[a, b] <= integral of receive x factor + k_j, k_j the number of
+  approaches of j's upstream node with routes into j; source admissions can add one vehicle from
+  the carried source debt. Up to k_j vehicles can enter at the same instant (inherited from the
+  previous server convention);
+- units: the debt is in vehicles (a car and a truck each owe one vehicle of send and receive
+  service); storage is in metres (footprints). There is no PCU factor (concern, unchanged).
+
+Test `passage_capacity_contract`: merge of three saturated approaches with weights 1:2:3 into a
+receive-limited cell, 720 entries, worst receive excess 0, first 300 entries shared 50/100/150
+(exact) for SQ and KW; green 2 s of a 20 s cycle at Δt = 2 s, 99 crossings, worst window excess 0;
+a 10 % capacity window with cars and trucks, 300 crossings, worst excess 0. Implementation-verified.
+
+*Finding (confirmed): node allocation under contested storage.* Candidates for one node were taken
+in (ready offset, cell index) order, and the ready offset is clamped at the step start, so every
+head waiting at a step start tied and the cell index decided which approach got released storage.
+With one vehicle of storage released per step, weights 1:1 gave 100:0, weights 1:3 gave 100:0, and
+swapping the labels reversed the outcome; this does not shrink as Δt -> 0.
+
+*Repair (mode `merge=fair`).* When the eligible heads of one node need more storage on a receiving
+cell than is free, they are ordered by a sequential apportionment of the node weights: every
+contest adds w_i / sum(w) to each contender's share, the winner's share drops by 1, ties keep the
+(ready, index) order; shares are part of the state (QIMSTAT4). Tests:
+`contested_storage_is_shared_by_the_node_model` (20:20 at equal weights) and
+`contested_storage_follows_weights_and_is_label_invariant` (25:75 at 1:3 and 75:25 after swapping
+the weights, SQ and KW). Implementation-verified.
+
+### B.3 G0: assumptions and scope (2.3)
+
+*Finding.* No liveness defect in the code, but the proposition of the previous report (its
+Section B.2) is false as written without finite demand, two proof steps are invalid (holes and
+claims lapse one at a time but recur under continuing flow; competition for residual storage was
+missing from the list of causes), and it uses an unvalidated storage precondition.
+
+*Corrected statement.* Hypotheses: (A1) a queue law (SQ, KW, PQ; not the V03 bulk control);
+(A3) finite non-empty routes; (A4) sinks always accept; (A6) every send and receive rate is
+positive except during finitely many finite closure windows and red phases (a signal with green
+0 is a permanent red and is not excluded by the constructor); (A7) positive node weights
+(validated); (A8) FIFO cells; (A10) node service before source admission; (A11) every cell is an
+approach of exactly one node (validated). Further: (A2) finite demand; (A5) every cell on a route
+stores at least the footprint routed into it, now validated at the offer (`PHYSICAL_INFEASIBLE`).
+
+- (i) *No reservation deadlock.* In a permanent stop (no crossing or admission after some T*) all
+  debts are zero, all holes have arrived and no source claim is held; every remaining head (i -> j)
+  has S_j - O_j < f and every remaining source front atom of cell i has S_i - O_i < f. No vehicle
+  that fits physically is held for ever by storage held for another vehicle.
+- (ii) *Liveness under finite demand (A2).* Every atom exits in finite time unless the run reaches a
+  permanent stop of type (i); with (A5) the next-cell chain from any remaining head ends in a cycle
+  of non-empty cells, each physically full for the head waiting to enter it (physical gridlock).
+- (iii) *No bounded waiting.* A truck competing with a car stream for a 30 m merge cell entered at
+  390 s and 790 s (SQ) and 402.9 s and 802.9 s (KW) for 20 and 40 steps of competing demand; every
+  vehicle exited. Waits grow with the competing demand (test
+  `g0_finite_demand_truck_and_two_truck_gate`).
+
+*Proof of (ii).* (A2) and (A3) give finitely many crossings and admissions, hence a last one at
+T*. After T* no debt or hole is created; debts are paid at positive weighted rates whenever the
+approach is green and both cells are open; holes arrive within L/w. A held source claim would get
+the whole renewed receiving budget (no node debt uses it) and be admitted, so none remains. At
+cursor 0 of a later green and open step a remaining head has no debt and a positive budget and no
+competitor crosses, so it would cross exactly when S_j - O_j >= f; heads bound for a sink cross
+unconditionally. This gives (i) at T*, and the cycle form under (A5).
+
+*Evidence.* The randomized search over 3,000 small cyclic networks under v4 (2,996 draw demand):
+0 reservation deadlocks for SQ and KW (v2 rule: 349 and 382). Physical gridlocks rise from 182 to
+425 (KW) and from 239 to 387 (SQ). By mode, with the other v4 modes on: index merging gives 283 /
+224, step-end sources 397 / 363, step-start holes 398 / 387 (KW / SQ); all three modes off
+reproduces the previous round's counts exactly (182 / 239). The rise comes mainly from merging by
+the node weights: in the generated rings the node weights are equal, and an entering approach now
+gets its share of a merge into the ring, which fills rings more often than an index order that
+happened to favour the ring in many generated networks. This is the node model's priority rule
+(the roundabout gridlock of entry priority), not a defect; no city run of this round ended with a
+gridlock cycle. The gate's literal two-truck case (two 12 m trucks reaching a 20 m cell at once)
+deadlocks under the v2 rule and drains under whole-footprint admission. Status: derived, with
+implementation-verified tests.
+
+## C. Causality and capacity contract of QIM-KW with the passage convention (deliverable 1)
+
+The contract below holds for `qim-road-v4` with whole-footprint admission and the default modes
+`holes=event;source=event;merge=fair`. Each item names the test or check that carries it.
+
+1. *Storage causality.* A vehicle enters cell j at time tau only if
+   O_j(tau-) + sum of holes of j with arrival > tau + C_j(tau-) + f <= S_j, with O_j the footprints of
+   the vehicles in j, the holes the footprints of departures from j still travelling back at w,
+   C_j the source claims and f the entering footprint. (`kw_crossing_never_uses_immature_holes`,
+   independent invariant checker `tools/research/qim_v4_invariants.py` on 48 exported cases:
+   storage, FIFO, approach capacity, receiving capacity, source causality and route order, 0
+   violations for SQ, KW and PQ.)
+2. *Wave timing.* Space released by a departure at time x reaches the upstream end at x + L/w; a
+   jammed front travels at w exactly; a hole created inside a step is used from the next step on
+   (late by less than Δt, never early). (`kw_jammed_corridor_front_moves_at_w`.)
+3. *Approach capacity.* Crossings of an approach over any window <= allocated service + 1 vehicle;
+   no crossing and no service while red, closed or blocked by a closed receiving cell; the debt
+   carries across steps, red phases and checkpoints. (`passage_capacity_contract`.)
+4. *Receiving capacity.* Entries into a cell over any window <= receive x factor x window + k_j
+   (+1 from a carried source debt); up to k_j entries can share an instant.
+5. *Node allocation.* Receiving rates are shared among approach debts by progressive filling with
+   the node weights; storage released to several free approaches is apportioned by the same
+   weights, independently of cell labels. (`passage_capacity_contract`,
+   `contested_storage_follows_weights_and_is_label_invariant`.)
+6. *Sources.* An offer is admitted no earlier than its release, on the receiving rate the node
+   service leaves and on storage that no crossing of the step needs later; the source approach
+   then owes one vehicle of service. Node service keeps priority, so a source can wait without
+   bound under continuing through traffic (G0 (iii)).
+7. *Liveness.* Section B.3: no reservation deadlock; finite demand drains unless a physical
+   gridlock cycle forms; no bounded-waiting claim. Storage >= footprint on every route cell is
+   validated at the offer.
+8. *Restart.* The QIMSTAT4 state (configuration and modes, cells, debts, merge shares, holes,
+   claims, vehicles, freight, events; plus the QIMROUT1 section under dynamic routing) is encoded
+   canonically; a fresh-process resume reproduces the continuous run's final digest (Valley KW,
+   save at 30,000 s: equal; Section E.5 for dynamic routing).
+
+Not part of the contract: a PCU factor (a truck owes one vehicle of service), lane-level
+separation of movements (each cell is one FIFO lane group, Section F.4), and bounded waiting.
+
+## D. Event-time source admission (deliverable 2)
+
+### D.1 Mechanism
+
+The engine hands every event due in (t, t+Δt) to the road with its own time (offers, arrivals,
+returns, freight releases, bus departures). The road first runs the node service of the step,
+recording per cell the crossings into it, the node service rates into it and the hole arrivals.
+Then, for each cell with a source queue, it pays the source approach's debt on the residual
+receiving rate (receive minus node service into the cell) and admits the front atom at the
+earliest time that is not before its release, at which the debt is paid and the suffix minimum of
+the cell's storage profile holds the footprint. The source debt carries to the next step. In v3
+every offer waited for the next step start (about Δt/2) and was admitted at the step end (Δt),
+an expected source delay of about 1.5 Δt.
+
+### D.2 Refinement on the three cities (QIM-KW, fixed routes)
+
+Underloaded mean outward trip time (release to completion, cars) and its T04 time-grid errors.
+The T04 criterion is |m(Δt) - m(Δt/2)| <= max(1 s, 2 % of m(Δt/2)), tolerance 12.5-13.7 s here.
+
+| City | Rule | m(10) | m(5) | m(2.5) | err 10 vs 5 | err 5 vs 2.5 | source wait per car 10/5/2.5 (s) | stop-line wait per car 10/5/2.5 (s) |
+|---|---|---|---|---|---|---|---|---|
+| Valley | v3 step-end | 658.12 | 650.51 | 646.85 | 7.61 | 3.66 | 10.00 / 5.04 / 2.68 | 1.86 / 1.77 / 1.73 |
+| Valley | v4 event | 637.96 | 640.41 | 641.69 | 2.45 | 1.27 | 0.18 / 0.09 / 0.06 | 1.67 / 1.69 / 1.70 |
+| River | v3 | 693.54 | 685.92 | 682.19 | 7.62 | 3.73 | 10.00 / 5.02 / 2.62 | 1.34 / 1.25 / 1.18 |
+| River | v4 | 673.49 | 675.88 | 677.11 | 2.38 | 1.23 | 0.09 / 0.05 / 0.03 | 1.24 / 1.20 / 1.18 |
+| Coastal | v3 | 638.21 | 630.63 | 626.96 | 7.58 | 3.67 | 10.00 / 5.02 / 2.61 | 1.10 / 1.03 / 1.00 |
+| Coastal | v4 | 618.18 | 620.60 | 621.85 | 2.42 | 1.24 | 0.06 / 0.03 / 0.02 | 1.04 / 1.00 / 0.99 |
+
+Both rules converge at first order (observed orders 0.94-1.06) to the same limit: Richardson
+extrapolation gives 643.4 s (v3) and 643.1 s (v4) in Valley. The v3 error came from the source
+lag; the remaining v4 error has the opposite sign and a third of the size. Completion-curve errors
+are 0.0001-0.0002 of total demand (criterion 0.02); hourly link entries at noon agree between
+Δt = 10 and 2.5 s within an L1 share of 0 (Valley, River) and 0.0004 (Coastal). Every run completes
+every vehicle (0 left on the road, no gridlock).
+
+### D.3 Through-link bottleneck refinement
+
+Valley, cell 44 (`s:g10:22>g10:23|0`, first link after the g10 bridge) at 10 % or 20 % capacity
+on [21,600, 36,000) s, fixed routes, QIM-KW; blocked = storage held by vehicles and holes in
+transit within one truck footprint of the storage; recovery = first time after 36,000 s at which a
+blocked cell holds at most 20 % of its storage.
+
+| Case | Δt (s) | mean outward (s) | added wait (veh-h) | spillback onset (s) | farthest blocked (m) | last recovery after removal (s) |
+|---|---|---|---|---|---|---|
+| 10 %, v4 | 10 / 5 / 2.5 / 1.25 | 2302.9 / 2310.4 / 2326.6 / 2339.1 | 13,145 / 13,185 / 13,303 / n.a. | 26,030 / 26,040 / 26,042.5 / 26,036.25 | 1,766 at every Δt | 4,590 / 4,610 / 4,610 / 4,617.5 |
+| 10 %, v3 | 10 / 5 / 2.5 | 2317.7 / 2231.6 / 2257.1 | 13,106 / 12,484 / 12,713 | 26,050 / 26,050 / 26,047.5 | 1,900 at every Δt | 4,480 / 4,320 / 4,367.5 |
+| 20 %, v4 | 10 / 5 / 2.5 / 1.25 | 1303.6 / 1311.9 / 1325.6 / 1331.1 | 5,246 / 5,292 / 5,390 / n.a. | 26,360 / 26,350 / 26,352.5 / 26,350 | 1,766 | 2,060 / 2,075 / 2,202.5 / 2,227.5 |
+| 20 %, v3 | 10 / 5 / 2.5 | 1318.8 / 1227.9 / 1202.3 | 5,208 / 4,551 / 4,379 | 26,380 / 26,360 / 26,357.5 | 1,766 | 2,010 / 1,110 / 1,395 |
+
+Under v4 the mean trip time moves by 0.3-0.7 % per halving of Δt and the spillback geometry is the
+same at every Δt; under v3 it moved by up to 3.7 % between 10 s and 5 s, because the early use of
+immature holes changed the front speed with Δt. The v4 differences do not halve with each
+halving of Δt (7.5, 16.2, 12.5 s for 10 %), so no convergence order is claimed for the bottleneck
+day; the relative change stays below the T04 tolerance (2 %). Numerically checked.
+
+### D.4 Step recommendation
+
+Keep Δt = 5 s as the default. With v4 the underloaded error is 2.4 s at Δt = 10 s and 1.2 s at
+5 s (tolerance about 13 s), so Δt = 10 s is acceptable for exploratory city days; spillback
+timing studies should use 2.5 s, which places onset and recovery within one step of the 1.25 s
+reference. Run time does not decide the choice: a Valley day takes 11-13 s at any of these steps.
+
+## E. Dynamic route choice in the runtime (deliverable 3)
+
+### E.1 What was reused
+
+- *Registry routes.* Car, freight and bus trips carry route tags of the original registry
+  (`unique_paths` 38,916 in Valley); `QimRouting::from_manifest` rebuilds the original routing
+  graph (route arcs, free route costs, allowed turns) and is reused for the link graph.
+- *Runtime extension routes.* The road already accepted an extension of the route registry
+  (freight tour legs, `extra_routes`); dynamic routes are interned in the same extension, so the
+  road law needed no change.
+- *Original engine.* The native engine has an explicitly checked single-vehicle route variant
+  ("physical suffix", `v1_engine.rs` around line 3056) and a read-only graph-edit review (line
+  3089): both keep the travelled prefix, the owner and the destination and refuse to touch live
+  commitments. The QIM route choice keeps the same rules.
+- *AKM D07 causal routing* (`docs/research/AKM_D07_CAUSAL_ROUTING_20261128.md`): with suffix cost
+  errors at most epsilon, a switch with estimated gain > 2 epsilon has positive true gain; delayed
+  relaxation of a two-route share is stable iff lambda g < 1. Used as the rationale for absolute
+  and relative gain thresholds, a refresh period and switch limits; no parameter was fitted.
+- *AKM4 E4* (`docs/akm4/RESEARCH_SSOT_KO.md`, existing E4): on its first-order reference city a
+  dynamic policy was not selected (mean elapsed worse than fixed; different information regimes
+  chose identical paths). This is a warning against claiming improvement from route choice in
+  general; the Valley results below are specific to a strong exogenous bottleneck.
+- *Not reused*: the AKM causal-routing state (`causal_routing.rs`) and E4 consumer are bound to the
+  AKM3 dynamic-carrier road; the older reroute helpers in `lib.rs` (`reroute.rs`, ranked route
+  candidates) work on the pre-V1 data structures. Both would need an adapter larger than the
+  route-choice module itself.
+
+### E.2 Model
+
+*Link costs.* c_l = f_l + d_l. f_l is the manifest's free route cost (length / link speed, the
+original router's free time; registry routes stay optimal in free flow). d_l = max(o_l, r_l / mu_l):
+o_l is an exponential mean (weight 1/2 per refresh) of the delays observed by vehicles that left l
+(exit - entry - the class's free traversal time on l), r_l the vehicles waiting at l's stop line
+and mu_l the discharge rate of l's approach (send x capacity factor in force x replica scale x
+green share). Costs are refreshed every 60 s at step starts.
+
+*Information and causality.* Every input is the current or past road state; announced capacity
+windows enter only through the factor in force at the refresh, except closures (factor 0), which
+are schedule information: a path that reaches a closed link waits until it reopens. Check: a
+reduced-capacity window on cell 50 starting at 50,000 s leaves every state digest before it
+(21,600 to 49,990 s) identical to the run without it.
+
+*Search.* Time-dependent shortest path by arrival time (Dijkstra over links with allowed turns;
+ties by arrival time then link index; nodes visited by the trip are banned; the search stops when
+no label can beat the current route by the required gain). Between refreshes the costs are frozen
+and a closure wait gives t + c(t) = max(t, end) + c, nondecreasing, so the FIFO condition holds and
+label setting is exact (tests `td_path_closure_wait_is_fifo`,
+`td_path_free_flow_congestion_bans_and_discharge_rate`). The refreshed snapshots themselves are not
+FIFO in time: a link's cost can fall by more than the refresh period when a queue clears or a
+capacity window ends; these drops are counted (31 in run C, largest excess 421 s; 2,651 in the
+fixed-route bottleneck run, where nobody reroutes) and never used for prediction, so the
+approximation is "instantaneous costs, frozen until the next refresh".
+
+*Choice.* Cars only. At departure (offer time) and on entering a link (the turn is taken at that
+link's downstream intersection) the trip may replace the remainder of its route; the first link
+(origin), the last link (destination), the travelled prefix, the vehicle and its owner leg are
+kept. A trip is reconsidered only if the expected delay on its planned remainder is at least
+abs_gain = 60 s, and switches only if the gain is at least max(0.15 x remaining cost, 60 s); at
+most 2 en-route switches per trip, at least 300 s apart. In free flow the delay terms are zero,
+so no trip is reconsidered and fixed and dynamic routing give identical days (Valley, River and
+Coastal baselines: 0 evaluations, identical trip times).
+
+*What it is not.* Not a dynamic user equilibrium (no iteration over days), no predictive
+information, no departure-time or destination choice, no induced demand. Freight tours and bus runs
+keep their routes. Delays are attributed to links, not to movements (Section F.4).
+
+### E.3 State, determinism and restart
+
+Dynamic routes are appended to the road's route extension and the routing state (costs,
+observations, accumulators, refresh time, routes, per-trip switch records, counters) is encoded
+in a QIMROUT1 section only when routing is dynamic. With fixed routing the encoding and every digest
+are unchanged (Valley with observation-only exports equals R1 bit for bit). Two dynamic runs give
+identical digests; a fresh-process save at 30,000 s and resume to 86,400 s reproduces the final
+digest. Implementation-verified.
+
+### E.4 Failure found and repaired (first city run)
+
+The first build measured observed delays against the free route cost (length / link speed). The
+car class's free speed (10 m/s) is below the arterial speeds (14-16 m/s), so every arterial
+traversal looked delayed: in free flow 42,818 of 57,096 Valley departures were reconsidered (38
+switched) and en-route evaluations settled 215 million labels (wall time 18.9 s against 10.5 s).
+Measuring delays against the class's free traversal time removed the bias (0 evaluations in free
+flow; wall 10.9 s). The free route cost stays the free part of the link cost, so that the
+registry routes remain optimal in free flow. One repair for this root cause.
+
+### E.5 Exports
+
+- `METROFLOW_QIM_TRIP_TABLE` (+ `METROFLOW_QIM_TRIP_CELLS`, up to 64 cells): per vehicle trip the
+  mode, owner leg, original and final route tag, first and last link, departure and en-route
+  switches, release, offer, exit and completion times, free costs of both routes and which watched
+  links each route uses.
+- `METROFLOW_QIM_OD_TIMES` / `METROFLOW_QIM_OD_OUT`: at the requested times, time-dependent
+  shortest-path costs between every route origin link and every route destination link (Valley:
+  542 origin and 542 destination links, 293,764 pairs per snapshot), with the free-flow costs.
+
+## F. Bottleneck and bypass experiments (deliverable 4)
+
+### F.1 Design
+
+One law (QIM-KW, w = 5 m/s, v4 modes), one demand (Valley weekday, seed 7: 57,096 car, 394
+freight and 24 bus trips), Δt = 5 s (default) and 10 s (sensitivity). Bottleneck: cell 44 at 10 %
+of its capacity on [21,600, 36,000) s (06:00-10:00), the previous round's G4 through-link case.
+
+- A: original network, fixed routes; A-dyn: dynamic route choice.
+- B: bottleneck, fixed routes; C: bottleneck, dynamic; C0: bottleneck, departure choice only.
+- D: bottleneck + bypass at the bridge head, dynamic; D-fixed: same network, fixed routes.
+- D2: bottleneck + second crossing, dynamic; D2-fixed: fixed routes; A2: second crossing without
+  bottleneck (fixed and dynamic).
+- Threshold sensitivity (Δt = 5 s): abs_gain 30 s, rel_gain 0.10 for A, C, D and D2.
+
+*Added geometry.* No Valley bypass manifest existed; the V1 definition (`src/metroflow/v1/
+scenarios.py`, `city10k_bypass`; `docs/v1/c02/DAY_SCENARIOS_KO.md`) is a real additional directed
+legal section, local class, one lane, keeping every request; in the V1 fixture it is a second
+connection between the two sides joined by the connector. Two derivations, both recorded with
+input and output hashes (`manifests/BYPASS_DERIVATION.json`, `CROSSING_DERIVATION.json`):
+
+- *Bridge-head bypass* `s:g10:22>g10:24|0` (cell 1586): one-lane local road from the bridge head
+  g10:22 to the next arterial junction g10:24, parallel to the bottleneck pair 44 + 50; length
+  284.2 m (the arterial distance), speed, rates and weight of the local link leaving g10:22, free
+  time 35.7 s against 18.4 s on the arterial; turns in from every approach allowed into cell 44,
+  turns out as from cell 50. 74 % of cell 44's users continue north through g10:24.
+- *Second crossing* `b:g9:20>g9:22|0` (cell 1586): one-lane local bridge one block west of the
+  arterial bridge, northbound, length 290.4 m (the bridge span), free time 35.8 s; turns in from
+  every link ending at g9:20, out to every link leaving g9:22. Valley's only other bridge is at
+  g34, 24 columns east.
+
+Changed manifest fields: link ids, groups, signals, route arcs, route costs, allowed turns, the
+incoming list of the receiving node, identity. Calendar, demand, windows and city identity are
+unchanged. The original router routes by free time on the executed map, so 49 trips use the
+second crossing even with fixed routes; the bridge-head bypass is on no free-time route.
+
+### F.2 Results at Δt = 5 s
+
+Car outward trip time (release to completion), total delay (source wait + stop-line wait, all
+classes), switched car trips, users of the added link, spillback of the bottleneck queue.
+
+| Run | mean (s) | p95 (s) | max (s) | delay (veh-h) | switched trips | added-link users | blocked upstream cells / onset (s) / last recovery after 10:00 (s) |
+|---|---|---|---|---|---|---|---|
+| A | 640.4 | 1043.9 | 1651.4 | 28.3 | - | - | 0 |
+| A-dyn | 640.4 | 1043.9 | 1651.4 | 28.3 | 0 | - | 0 |
+| B | 2310.4 | 8866.8 | 13389.1 | 13,219.8 | - | - | 29 / 26,040 / 4,610 |
+| C | 708.0 | 1305.3 | 3307.3 | 291.5 | 2,136 (2,029 departure, 107 en route) | - | 2 / 26,045 / 5 |
+| C0 | 710.4 | 1312.7 | 3161.5 | 311.3 | 2,050 (departure only) | - | 3 / 26,045 / 5 |
+| D | 708.0 | 1305.3 | 3307.3 | 291.5 | 2,136 | 0 | 2 / 26,045 / 5 |
+| D-fixed | 2310.4 | 8866.8 | 13389.1 | 13,219.8 | - | 0 | 29 / 26,040 / 4,610 |
+| A2 (fixed = dyn) | 640.3 | 1043.9 | 1651.4 | 28.1 | 0 | 49 | 0 |
+| D2-fixed | 2287.4 | 8823.4 | 13167.0 | 13,037.6 | - | 49 | 29 / 26,045 / 4,575 |
+| D2 | 663.7 | 1121.6 | 2435.8 | 170.0 | 2,368 (2,026 departure, 387 en route) | 2,049 | 3 / 30,610 / 5 |
+| C, abs 30 s | 706.4 | 1300.4 | 3325.7 | 272.7 | 2,263 | - | 2 |
+| D, abs 30 s | 706.4 | 1300.4 | 3325.7 | 272.7 | 2,263 | 0 | 2 |
+| D2, abs 30 s | 654.0 | 1080.7 | 2184.1 | 108.2 | 2,388 | 2,219 | 0 |
+
+At Δt = 10 s every run agrees with its Δt = 5 s counterpart within 0.5 % in mean trip time (A 638.0,
+B 2302.9, C 705.6, D = C, D2 660.5 s), with 2,132 / 2,364 switched trips in C / D2 and 2,026
+users of the second crossing. Every run completes every vehicle, delivers all 464 consignments
+(998.8 kg) and leaves the person-leg ledger unchanged (47,884 unsupported legs in the denominator).
+
+*Delay per vehicle by class* (s; cars / freight / buses): A 1.8 / 0.6 / 0.9; B 833.1 / 14.1 /
+693.6; C 18.3 / 0.6 / 82.4; D2 10.7 / 0.6 / 10.2. Buses keep their fixed routes: in C the cars
+avoid the bottleneck and the buses still queue at it.
+
+### F.3 Observables
+
+- *Route change rate.* 3.7 % of car trips switch in C, 4.1 % in D2; 96 % (C) and 98 % (D2) of the
+  switched trips had routes through the bottleneck. En-route switching lowers the remaining delay
+  by 6 % against departure choice alone (C 291.5 against C0 311.3 veh-h).
+- *Where the traffic goes (congestion transfer).* In C the g10 bridge carries 2,020 fewer vehicles
+  and the g34 bridge 2,020 more (5,728 -> 7,748); the links of the corridor to g34 (cells 1108,
+  1114, 1104, 1062, 1018) each gain 1,933-2,020 vehicles. In D2 the second crossing carries 2,049
+  vehicles; the local links around it gain 1,877 (g9:22 -> g9:23), 1,410 (g10:20 -> g9:20) and
+  1,242 (cell 55) entries, and the busiest link of the g34 corridor gains only 351.
+- *Per-OD travel times* (trip tables; ODs = first and last link; affected = original route through
+  cell 44). B -> C: 1,761 of 3,114 affected ODs faster, 18 slower; trip-weighted change -1,672 s on
+  affected ODs. C -> D2: 1,453 affected ODs faster and 210 slower (732 trips, mean +110 s, p95
+  +379 s); over all 21,212 ODs, 6,412 faster and 2,285 slower (7,984 trips), trip-weighted -22 s.
+  The largest losses are single trips that start on the links at the second crossing's landing
+  (e.g. origin cell 49, g9:22 -> g10:22, up to +541 s): node service has priority over source
+  admission, so the diverted through traffic delays local departures there.
+- *Braess-type results.* The bridge-head bypass is never used and changes nothing (D = C to the
+  last digit at both thresholds and steps; D-fixed = B). The second crossing lowers the total
+  delay by 42 % against C, but makes 11 % of ODs slower; no network-level Braess paradox in
+  this case, local losses yes.
+- *Queue.* With fixed routes the queue spills 1,766 m upstream within the window and clears
+  4,610 s after it ends; with route choice it stays within 290 m (C) and 498 m (D2) of the
+  bottleneck and clears within one step of 10:00. D2 delays the onset from 26,045 s to 30,610 s.
+- *OD costs for accessibility* (08:00 snapshot, cost / free-flow cost over 293,764 OD pairs; mean,
+  p95, max): A 1.014 / 1.025 / 1.22; B 1.423 / 3.34 / 140; C 1.068 / 1.42 / 4.4; D2 1.033 / 1.17 /
+  2.7. The mean number of destination links within 15 min falls from 542 to 515.8 in B and stays
+  at 542-543 in C and D2. At 12:00 the snapshots equal free flow; at 18:00 every run shows the
+  same evening pattern (mean 1.015, max 1.26).
+
+### F.4 Why the bridge-head bypass is not used
+
+The bottleneck's capacity factor applies to its receiving and its sending rate, so cell 44 never
+fills (fixed routes: at most 110 m of 274 m held, at most 8 vehicles at its stop line); the queue
+stands on the bridge (cell 0, up to 560 m and 108 vehicles at its stop line), waiting to enter
+cell 44. Each cell is
+one FIFO lane group, so a bypass-bound vehicle on the bridge waits behind the vehicles bound for
+cell 44 ahead of it: its individual saving from the bypass is only the delay inside cells 44 and
+50, which is small. The link costs attribute the queue's delay to the bridge, which the bypass path
+shares, and route choice instead moves trips to crossings that avoid the bridge. A second crossing
+upstream of the queue's tail is used. The outcome would differ with lane-level movement
+separation (a turn pocket for the bypass) or with movement-based costs; neither is in QIM, so
+the result is specific to the single-lane-group link model and to link-level information. It is
+recorded as a property of the model, not forced either way.
+
+## G. Multimodal and LUTI preparation; freight (deliverable 5)
+
+### G.1 Interface for further modes
+
+The route-choice layer is a link graph with time-dependent costs and an arrival-time label search;
+nothing in it is specific to cars except the class whose free traversal measures delay. Later
+modes connect at four points; none is implemented this round.
+
+1. *Graphs.* Walking and cycling need a declared legal pedestrian and cycle graph. The manifests
+   have none: AKM4 E2 classifies 50,765.5 interzonal non-car leg equivalents as model-unsupported
+   for that reason. A mode graph would enter as further links with their own free costs and no
+   road storage, searched by the same `td_path` with a mode-specific successor list.
+2. *Transfers.* A transfer is a link between a mode graph and a stop or parking node with a waiting
+   cost; transit waiting needs the run schedule (`bus_runs`: route tag, departure, capacity) as
+   time-dependent costs. Bus runs keep fixed routes in the road (F.2: they absorb the bottleneck
+   delay that cars avoid).
+3. *Person-leg ledger.* `persons` keeps requested, released, completed and unsupported counts by
+   mode (car, internal, bus, unsupported outward tree). The 47,884 unsupported legs of Valley (about
+   40 % of person-legs) stay in the denominator in every run of this round.
+4. *Accessibility.* The OD snapshot export (E.5) and the trip table give time-dependent and
+   realized OD costs. `lagged_growth::compile_accessibility(city, rows: &[(String, Observation)],
+   epoch)` (D08 Rust LUTI) consumes completed observations keyed by block; the adapter needed is
+   the mapping from route origin and destination links to blocks (calendar `homes` and `labels`),
+   applied to completed trips only (completion time before the epoch), so that the LUTI lag stays
+   causal.
+
+### G.2 Reuse check of existing components (no new research loop)
+
+| Component | What it provides | Can QIM use it now? | Connection point |
+|---|---|---|---|
+| K12 alternative bus service (AKM3 headless, `service_feasibility.rs`) | 48 runs, about 198 supported bus person-legs in Valley against QIM's 2 | No: its runtime pins the original Valley input (1,586 links) and has no window input | export its runs as `(route tag, departure, capacity)` and its passenger groups as QIM bus groups; route tags need registry or extension paths |
+| AKM4 E2 original-source service | residual causal bus service, 60.1 % source-wide residual completion; unsupported non-car legs explained by the missing pedestrian graph | Results only (evidence of the gap) | same as K12 for runs; the pedestrian-graph gap is item G.1.1 |
+| D08 Rust LUTI (`akm_d08.rs`, `lagged_growth.rs`) | lagged growth from completed accessibility; synthetic one-origin fixture, not the city calendar | The accessibility compiler, yes; the D08 experiment driver, no | G.1.4 adapter from QIM completed trips or OD snapshots to `(block, Observation)` rows |
+
+### G.3 Freight tour builder
+
+Consolidation is unchanged. Test `qim_freight_tour_builder_contract` builds the Valley day twice:
+with the default policy (2,000 kg, 20 stops; 464 consignments, 20 tours, all multi-stop, 70 merged
+legs, no split) and with 1 kg / 3 stops (1,144 tours, 204 consignments split, 70 merged legs). It
+checks: every truck load within capacity and every tour within the stop limit; no tour departs
+before its consignments are ready; every leg ends at the node of its consignments and consecutive
+legs connect (head node of one leg's last link = tail node of the next leg's first link); every
+consignment's cargo is carried exactly once over all parts; a fresh restart with trucks in
+flight continues bit for bit; by the end of the day every truck completed its tour and every
+consignment is delivered no earlier than it was ready. No freight service-level target is
+imposed. Implementation-verified.
+
+## H. Resources (G1 limits)
+
+One thread, AS limit 8 GiB; process wall time and maximum RSS from `/usr/bin/time -v`, including
+the original registry build (about 6.5 s for Valley) and the writing of receipts and exports.
+
+| Run | process wall (s) | max RSS (GiB) |
+|---|---|---|
+| Valley, fixed, no exports, Δt 10 / 5 / 2.5 | 10.5 / 11.9 / 14.9 | 0.49 |
+| Valley bottleneck with per-step watch rows, Δt 10 / 5 / 2.5 / 1.25 | 21.4 / 31.7 / 52.7 / 96.5 | 0.53 / 0.60 / 0.75 / 1.04 |
+| Valley experiments A-D2 with trip table, OD snapshots and watch rows, Δt 10 / 5 | 19.8-21.5 / 30.1-32.5 | 0.56 / 0.63 |
+| River, fixed / dynamic, Δt 5 | 48.9 / 50.7 | 2.46 |
+| Coastal, fixed / dynamic, Δt 5 | 30.5 / 30.6 | 1.22 |
+| River, fixed, Δt 2.5 | 55.1 | 2.46 |
+
+Every run is inside the design target (600 s, 4 GiB); the largest are 96.5 s (Valley bottleneck
+at Δt 1.25 s with watch rows) and 2.46 GiB (River). Dynamic routing costs 0.5-3.7 % of the
+engine's simulation wall time on the baseline days (no trip is reconsidered) and 1.9 % on the
+bottleneck day (C against B at Δt 5 s: 2,865 departure and 7,017 en-route evaluations, 6.6 million
+settled labels). Unit tests of the QIM modules: 23 passed, 2 ignored exporters, 24 s in release
+mode.
+
+## I. Reproducibility
+
+- Commits: R1 `775c1414`, R2 `f3455510`, R3 (this report, experiment evidence, analysis
+  scripts). Binaries (sha256): R1 `8d6f920e…` (`metroflow-qim-run.r1`), R2 `f281fe2b…`
+  (`metroflow-qim-run.r2`; the first, biased build `9f1eeb51…` is kept as `r2a`).
+- Derived manifests (dt 1.25, bypass, second crossing, future window, bridge closure) with source
+  and output hashes: `artifacts/qim_kw_routing_20261202/r3/manifests/*DERIVATION*.json`; generator
+  scripts beside them.
+- Runs: `run_qim.sh OUT LABEL MANIFEST SPEC [DIGESTS]` (empty environment, AS 8 GiB); lanes
+  `lane_r1.sh`, `lane_r2.sh`, `lane_windows.sh`, `lane_exp.sh`, `lane_exp2.sh`; analyses
+  `qim_analyze_r1.py`, `analyze_exp.py`, `od_braess.py`, `summarize_r2.py`.
+- Evidence summaries: `artifacts/qim_kw_routing_20261202/{r1,r2,r3}`; raw receipts, trip tables
+  and OD snapshots stay in the raw directory and its backup (Section K).
+
+## J. Open items and minimal next repairs
+
+1. *Movement-level information.* Route choice sees link delays only (F.4). Minimal next step:
+   attribute stop-line waits to movements (i -> j) and search over turns; physically, lane-level
+   separation (turn pockets, KCMB turn-pocket research) decides whether a bypass inside a queue can
+   help at all.
+2. *Source starvation under diverted through traffic.* Node service has priority over sources
+   (C.6); D2 shows local departures delayed by up to 541 s at the second crossing's landing. A
+   minimum source share at a node would be a contract change and is not proposed without a
+   decision.
+3. *Transit in mixed traffic.* Buses keep fixed routes and absorb bottleneck delay (82 s per bus in
+   C). Route choice for bus runs is not a fix for scheduled services; bus priority or lanes would
+   be a geometry decision.
+4. *Freight and multimodal route choice.* Freight tours keep their routes; walking, cycling and
+   transit are not modelled (G.1).
+5. *Equilibrium and demand response.* No day-to-day learning, no departure-time choice, no induced
+   demand; AKM4 E4's negative selection stands.
+6. *G0 tests.* The randomized ring search under v4 should be repeated with node weights drawn
+   unequally, to separate the merge-priority effect on physical gridlock from the weights.
+
