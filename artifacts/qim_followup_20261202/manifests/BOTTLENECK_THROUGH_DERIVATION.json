@@ -1,0 +1,196 @@
+[
+ {
+  "variant": "thru10",
+  "dt": 10.0,
+  "link": "s:g10:22>g10:23|0",
+  "cell_index": 44,
+  "window": [
+   44,
+   21600.0,
+   36000.0,
+   0.1
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "manifests/valley_weekday_s7.bottleneck_thru10.dt10.json",
+  "output_sha256": "f5bf2225c6e27c6e5a1f722ce565d53de47c52202740babc8a3eff21ea8f2738",
+  "group_row": [
+   136.9309533858675,
+   15.907229733874898,
+   1.1,
+   1.1,
+   273.861906771735,
+   3.0
+  ],
+  "selection": "busiest non-origin link of the baseline QIM day (8,627 entries; cells 0 and 1 are the two lanes feeding it)"
+ },
+ {
+  "variant": "thru10",
+  "dt": 5.0,
+  "link": "s:g10:22>g10:23|0",
+  "cell_index": 44,
+  "window": [
+   44,
+   21600.0,
+   36000.0,
+   0.1
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "manifests/valley_weekday_s7.bottleneck_thru10.dt5.json",
+  "output_sha256": "373327e481fb2193c767f1fd237bcfcc6fc7fb86a34406c3925c46fcd0fe863e",
+  "group_row": [
+   136.9309533858675,
+   15.907229733874898,
+   1.1,
+   1.1,
+   273.861906771735,
+   3.0
+  ],
+  "selection": "busiest non-origin link of the baseline QIM day (8,627 entries; cells 0 and 1 are the two lanes feeding it)"
+ },
+ {
+  "variant": "thru50",
+  "dt": 10.0,
+  "link": "s:g10:22>g10:23|0",
+  "cell_index": 44,
+  "window": [
+   44,
+   21600.0,
+   36000.0,
+   0.5
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "manifests/valley_weekday_s7.bottleneck_thru50.dt10.json",
+  "output_sha256": "2cce146678c793ef0d7a32dd12b37dc927bc9a1e23ba99ce3aeca0799aaa2029",
+  "group_row": [
+   136.9309533858675,
+   15.907229733874898,
+   1.1,
+   1.1,
+   273.861906771735,
+   3.0
+  ],
+  "selection": "busiest non-origin link of the baseline QIM day (8,627 entries; cells 0 and 1 are the two lanes feeding it)"
+ },
+ {
+  "variant": "thru50",
+  "dt": 5.0,
+  "link": "s:g10:22>g10:23|0",
+  "cell_index": 44,
+  "window": [
+   44,
+   21600.0,
+   36000.0,
+   0.5
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "manifests/valley_weekday_s7.bottleneck_thru50.dt5.json",
+  "output_sha256": "e5dee8c20b4e4e2f159cd8cce5d67a6d0d78255c5f4331e10ae9f831f4e6b8b7",
+  "group_row": [
+   136.9309533858675,
+   15.907229733874898,
+   1.1,
+   1.1,
+   273.861906771735,
+   3.0
+  ],
+  "selection": "busiest non-origin link of the baseline QIM day (8,627 entries; cells 0 and 1 are the two lanes feeding it)"
+ },
+ {
+  "variant": "thru10",
+  "dt": 2.5,
+  "source": "manifests/valley_weekday_s7.bottleneck_thru10.dt10.json",
+  "source_sha256": "f5bf2225c6e27c6e5a1f722ce565d53de47c52202740babc8a3eff21ea8f2738",
+  "output": "manifests/valley_weekday_s7.bottleneck_thru10.dt2.5.json",
+  "output_sha256": "7de6659234aa06b32a417e26c69c4592bf013ba7223a1df231f5e81e1e461112"
+ },
+ {
+  "variant": "thru20",
+  "dt": 10.0,
+  "link": "s:g10:22>g10:23|0",
+  "cell_index": 44,
+  "window": [
+   44,
+   21600.0,
+   36000.0,
+   0.2
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "manifests/valley_weekday_s7.bottleneck_thru20.dt10.json",
+  "output_sha256": "1eab59c2b45f9f19c00b1f30d4e6d0e4717b0cc01817561f5dea202c3ed5b050"
+ },
+ {
+  "variant": "thru20",
+  "dt": 5.0,
+  "link": "s:g10:22>g10:23|0",
+  "cell_index": 44,
+  "window": [
+   44,
+   21600.0,
+   36000.0,
+   0.2
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "manifests/valley_weekday_s7.bottleneck_thru20.dt5.json",
+  "output_sha256": "9e98343bfd84dbc38e677fa66c335cce1439ac647acebcbcf2fb74ea0c3d0be1"
+ },
+ {
+  "variant": "thru30",
+  "dt": 10.0,
+  "link": "s:g10:22>g10:23|0",
+  "cell_index": 44,
+  "window": [
+   44,
+   21600.0,
+   36000.0,
+   0.3
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "manifests/valley_weekday_s7.bottleneck_thru30.dt10.json",
+  "output_sha256": "f2d633f1b16bb3703bea05420d390338c5452272e35139165528d4a094afd78f"
+ },
+ {
+  "variant": "thru30",
+  "dt": 5.0,
+  "link": "s:g10:22>g10:23|0",
+  "cell_index": 44,
+  "window": [
+   44,
+   21600.0,
+   36000.0,
+   0.3
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "manifests/valley_weekday_s7.bottleneck_thru30.dt5.json",
+  "output_sha256": "2a259ff2c5db22ff0aee78581a1f3b6473f2995bfe42f1ff50127789f23ac6db"
+ },
+ {
+  "variant": "thru20",
+  "dt": 2.5,
+  "link": "s:g10:22>g10:23|0",
+  "cell_index": 44,
+  "window": [
+   44,
+   21600.0,
+   36000.0,
+   0.2
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "manifests/valley_weekday_s7.bottleneck_thru20.dt2.5.json",
+  "output_sha256": "80bd7f1ff675869001d8a383da2304457c8dc9788b4c85f0007ed9588629e0f4"
+ },
+ {
+  "variant": "thru30",
+  "dt": 2.5,
+  "link": "s:g10:22>g10:23|0",
+  "cell_index": 44,
+  "window": [
+   44,
+   21600.0,
+   36000.0,
+   0.3
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "manifests/valley_weekday_s7.bottleneck_thru30.dt2.5.json",
+  "output_sha256": "0d0e287d4027ab1dcb6d52068079dad37eefeefb23777761e48e42efbd57c414"
+ }
+]

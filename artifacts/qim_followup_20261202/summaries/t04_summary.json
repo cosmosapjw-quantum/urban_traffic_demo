@@ -1,0 +1,986 @@
+{
+ "criteria": "underloaded mean |m(dt) - m(dt/2)| <= max(1 s, 2 % of m(dt/2)); completion curve max hourly |C(dt)-C(dt/2)| <= 2 % of total demand",
+ "cities": {
+  "valley": {
+   "time_grid": {
+    "sq": {
+     "observables": {
+      "out_mean": {
+       "dt10": 658.1215718483229,
+       "dt5": 650.507142494032,
+       "dt2.5": 646.8473839723493,
+       "err_10_vs_5": 7.614429354290905,
+       "err_5_vs_2.5": 3.6597585216826474,
+       "observed_order": 1.0569874616432855,
+       "richardson": 643.4605452178847
+      },
+      "ret_mean": {
+       "dt10": 657.0064542598119,
+       "dt5": 649.4125231226749,
+       "dt2.5": 645.6809886737269,
+       "err_10_vs_5": 7.5939311371370195,
+       "err_5_vs_2.5": 3.7315344489479685,
+       "observed_order": 1.0250779115273647,
+       "richardson": 642.0758827077175
+      },
+      "road_mean": {
+       "dt10": 379.26119241740827,
+       "dt5": 374.16454334725506,
+       "dt2.5": 371.7225310920093,
+       "err_10_vs_5": 5.096649070153205,
+       "err_5_vs_2.5": 2.442012255245743,
+       "observed_order": 1.061478579361937,
+       "richardson": 369.4761131182654
+      },
+      "mean_on_road_06_22": {
+       "dt10": 371.66041666666666,
+       "dt5": 369.06666666666666,
+       "dt2.5": 367.80625,
+       "err_10_vs_5": 2.59375,
+       "err_5_vs_2.5": 1.2604166666666856,
+       "observed_order": 1.0411386947934647,
+       "richardson": 366.6147623697916
+      },
+      "peak_on_road": {
+       "dt10": 1318.0,
+       "dt5": 1311.0,
+       "dt2.5": 1307.0,
+       "err_10_vs_5": 7.0,
+       "err_5_vs_2.5": 4.0,
+       "observed_order": 0.8073549220576041,
+       "richardson": 1301.6666666666667
+      }
+     },
+     "T04": {
+      "10_vs_5": {
+       "outward_mean_abs_err_s": 7.614429354290905,
+       "tolerance_s": 13.01014284988064,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 7.5939311371370195,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.00048683798727266407,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      },
+      "5_vs_2.5": {
+       "outward_mean_abs_err_s": 3.6597585216826474,
+       "tolerance_s": 12.936947679446988,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 3.7315344489479685,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.00020864485168828458,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "kw": {
+     "observables": {
+      "out_mean": {
+       "dt10": 658.1215718483229,
+       "dt5": 650.507142494032,
+       "dt2.5": 646.8473839723493,
+       "err_10_vs_5": 7.614429354290905,
+       "err_5_vs_2.5": 3.6597585216826474,
+       "observed_order": 1.0569874616432855,
+       "richardson": 643.4605452178847
+      },
+      "ret_mean": {
+       "dt10": 657.0064542598119,
+       "dt5": 649.4125231226749,
+       "dt2.5": 645.6809886737269,
+       "err_10_vs_5": 7.5939311371370195,
+       "err_5_vs_2.5": 3.7315344489479685,
+       "observed_order": 1.0250779115273647,
+       "richardson": 642.0758827077175
+      },
+      "road_mean": {
+       "dt10": 379.26119241740827,
+       "dt5": 374.16454334725506,
+       "dt2.5": 371.7225310920093,
+       "err_10_vs_5": 5.096649070153205,
+       "err_5_vs_2.5": 2.442012255245743,
+       "observed_order": 1.061478579361937,
+       "richardson": 369.4761131182654
+      },
+      "mean_on_road_06_22": {
+       "dt10": 371.66041666666666,
+       "dt5": 369.06666666666666,
+       "dt2.5": 367.80625,
+       "err_10_vs_5": 2.59375,
+       "err_5_vs_2.5": 1.2604166666666856,
+       "observed_order": 1.0411386947934647,
+       "richardson": 366.6147623697916
+      },
+      "peak_on_road": {
+       "dt10": 1318.0,
+       "dt5": 1311.0,
+       "dt2.5": 1307.0,
+       "err_10_vs_5": 7.0,
+       "err_5_vs_2.5": 4.0,
+       "observed_order": 0.8073549220576041,
+       "richardson": 1301.6666666666667
+      }
+     },
+     "T04": {
+      "10_vs_5": {
+       "outward_mean_abs_err_s": 7.614429354290905,
+       "tolerance_s": 13.01014284988064,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 7.5939311371370195,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.00048683798727266407,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      },
+      "5_vs_2.5": {
+       "outward_mean_abs_err_s": 3.6597585216826474,
+       "tolerance_s": 12.936947679446988,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 3.7315344489479685,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.00020864485168828458,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "pq": {
+     "observables": {
+      "out_mean": {
+       "dt10": 658.1215718483229,
+       "dt5": 650.507142494032,
+       "dt2.5": 646.8473839723493,
+       "err_10_vs_5": 7.614429354290905,
+       "err_5_vs_2.5": 3.6597585216826474,
+       "observed_order": 1.0569874616432855,
+       "richardson": 643.4605452178847
+      },
+      "ret_mean": {
+       "dt10": 657.0064542598119,
+       "dt5": 649.4125231226749,
+       "dt2.5": 645.6809886737269,
+       "err_10_vs_5": 7.5939311371370195,
+       "err_5_vs_2.5": 3.7315344489479685,
+       "observed_order": 1.0250779115273647,
+       "richardson": 642.0758827077175
+      },
+      "road_mean": {
+       "dt10": 379.26119241740827,
+       "dt5": 374.16454334725506,
+       "dt2.5": 371.7225310920093,
+       "err_10_vs_5": 5.096649070153205,
+       "err_5_vs_2.5": 2.442012255245743,
+       "observed_order": 1.061478579361937,
+       "richardson": 369.4761131182654
+      },
+      "mean_on_road_06_22": {
+       "dt10": 371.66041666666666,
+       "dt5": 369.06666666666666,
+       "dt2.5": 367.80625,
+       "err_10_vs_5": 2.59375,
+       "err_5_vs_2.5": 1.2604166666666856,
+       "observed_order": 1.0411386947934647,
+       "richardson": 366.6147623697916
+      },
+      "peak_on_road": {
+       "dt10": 1318.0,
+       "dt5": 1311.0,
+       "dt2.5": 1307.0,
+       "err_10_vs_5": 7.0,
+       "err_5_vs_2.5": 4.0,
+       "observed_order": 0.8073549220576041,
+       "richardson": 1301.6666666666667
+      }
+     },
+     "T04": {
+      "10_vs_5": {
+       "outward_mean_abs_err_s": 7.614429354290905,
+       "tolerance_s": 13.01014284988064,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 7.5939311371370195,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.00048683798727266407,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      },
+      "5_vs_2.5": {
+       "outward_mean_abs_err_s": 3.6597585216826474,
+       "tolerance_s": 12.936947679446988,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 3.7315344489479685,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.00020864485168828458,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "model_form": {
+    "kw_minus_sq_at_dt2.5": {
+     "out_mean": 0.0,
+     "ret_mean": 0.0,
+     "road_mean": 0.0,
+     "mean_on_road_06_22": 0.0,
+     "peak_on_road": 0.0
+    },
+    "pq_minus_sq_at_dt2.5": {
+     "out_mean": 0.0,
+     "ret_mean": 0.0,
+     "road_mean": 0.0,
+     "mean_on_road_06_22": 0.0,
+     "peak_on_road": 0.0
+    }
+   },
+   "replica": {
+    "sq": {
+     "out_mean": {
+      "m1": 658.1215718483229,
+      "m2": 656.124381982164,
+      "m4": 656.7197768358348,
+      "extrapolated_m_inf_first_order": 657.3151716895055,
+      "m1_minus_limit_rel": 0.0012268089853223407
+     },
+     "ret_mean": {
+      "m1": 657.0064542598119,
+      "m2": 655.2948414598109,
+      "m4": 655.5763789890458,
+      "extrapolated_m_inf_first_order": 655.8579165182807,
+      "m1_minus_limit_rel": 0.001751199021319083
+     },
+     "road_mean": {
+      "m1": 379.26119241740827,
+      "m2": 377.71362473905856,
+      "m4": 378.3869548220299,
+      "extrapolated_m_inf_first_order": 379.06028490500125,
+      "m1_minus_limit_rel": 0.0005300146715643513
+     },
+     "mean_on_road_06_22": {
+      "m1": 371.66041666666666,
+      "m2": 370.1588541666667,
+      "m4": 370.71171875,
+      "extrapolated_m_inf_first_order": 371.2645833333333,
+      "m1_minus_limit_rel": 0.0010661758516782068
+     },
+     "peak_on_road": {
+      "m1": 1318.0,
+      "m2": 1291.0,
+      "m4": 1256.75,
+      "extrapolated_m_inf_first_order": 1222.5,
+      "m1_minus_limit_rel": 0.07811860940695296
+     }
+    },
+    "kw": {
+     "out_mean": {
+      "m1": 658.1215718483229,
+      "m2": 656.124381982164,
+      "m4": 656.7197768358348,
+      "extrapolated_m_inf_first_order": 657.3151716895055,
+      "m1_minus_limit_rel": 0.0012268089853223407
+     },
+     "ret_mean": {
+      "m1": 657.0064542598119,
+      "m2": 655.2948414598109,
+      "m4": 655.5763789890458,
+      "extrapolated_m_inf_first_order": 655.8579165182807,
+      "m1_minus_limit_rel": 0.001751199021319083
+     },
+     "road_mean": {
+      "m1": 379.26119241740827,
+      "m2": 377.71362473905856,
+      "m4": 378.3869548220299,
+      "extrapolated_m_inf_first_order": 379.06028490500125,
+      "m1_minus_limit_rel": 0.0005300146715643513
+     },
+     "mean_on_road_06_22": {
+      "m1": 371.66041666666666,
+      "m2": 370.1588541666667,
+      "m4": 370.71171875,
+      "extrapolated_m_inf_first_order": 371.2645833333333,
+      "m1_minus_limit_rel": 0.0010661758516782068
+     },
+     "peak_on_road": {
+      "m1": 1318.0,
+      "m2": 1291.0,
+      "m4": 1256.75,
+      "extrapolated_m_inf_first_order": 1222.5,
+      "m1_minus_limit_rel": 0.07811860940695296
+     }
+    }
+   }
+  },
+  "river": {
+   "time_grid": {
+    "sq": {
+     "observables": {
+      "out_mean": {
+       "dt10": 693.5438482312759,
+       "dt5": 685.9244187406775,
+       "dt2.5": 682.1936512703282,
+       "err_10_vs_5": 7.61942949059835,
+       "err_5_vs_2.5": 3.730767470349292,
+       "observed_order": 1.0302105358084659,
+       "richardson": 678.6143672272976
+      },
+      "ret_mean": {
+       "dt10": 693.2124177318915,
+       "dt5": 685.5928282834743,
+       "dt2.5": 681.7588759216737,
+       "err_10_vs_5": 7.619589448417173,
+       "err_5_vs_2.5": 3.833952361800584,
+       "observed_order": 0.9908808547428067,
+       "richardson": 677.875991647182
+      },
+      "road_mean": {
+       "dt10": 401.5130845966004,
+       "dt5": 396.3838960200135,
+       "dt2.5": 393.85471887338093,
+       "err_10_vs_5": 5.129188576586898,
+       "err_5_vs_2.5": 2.5291771466325486,
+       "observed_order": 1.0200625248780641,
+       "richardson": 391.3944462125178
+      },
+      "mean_on_road_06_22": {
+       "dt10": 396.50625,
+       "dt5": 393.81875,
+       "dt2.5": 392.4166666666667,
+       "err_10_vs_5": 2.6875,
+       "err_5_vs_2.5": 1.4020833333333371,
+       "observed_order": 0.9386926557002955,
+       "richardson": 390.88732779578606
+      },
+      "peak_on_road": {
+       "dt10": 1362.0,
+       "dt5": 1362.0,
+       "dt2.5": 1356.0,
+       "err_10_vs_5": 0.0,
+       "err_5_vs_2.5": 6.0,
+       "observed_order": null,
+       "richardson": null
+      }
+     },
+     "T04": {
+      "10_vs_5": {
+       "outward_mean_abs_err_s": 7.61942949059835,
+       "tolerance_s": 13.718488374813552,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 7.619589448417173,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.0005998080614203454,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      },
+      "5_vs_2.5": {
+       "outward_mean_abs_err_s": 3.730767470349292,
+       "tolerance_s": 13.643873025406565,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 3.833952361800584,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.00027419797093501506,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "kw": {
+     "observables": {
+      "out_mean": {
+       "dt10": 693.5446950976278,
+       "dt5": 685.9243344030284,
+       "dt2.5": 682.1945041616859,
+       "err_10_vs_5": 7.6203606945994125,
+       "err_5_vs_2.5": 3.7298302413424835,
+       "observed_order": 1.0307493169557058,
+       "richardson": 678.6187363335259
+      },
+      "ret_mean": {
+       "dt10": 693.21260285213,
+       "dt5": 685.5919303674083,
+       "dt2.5": 681.7593636129781,
+       "err_10_vs_5": 7.620672484721695,
+       "err_5_vs_2.5": 3.8325667544302178,
+       "observed_order": 0.9916073931651582,
+       "richardson": 677.8818139950497
+      },
+      "road_mean": {
+       "dt10": 401.51360058989536,
+       "dt5": 396.38340489315584,
+       "dt2.5": 393.8553891647124,
+       "err_10_vs_5": 5.13019569673952,
+       "err_5_vs_2.5": 2.5280157284434495,
+       "observed_order": 1.021008420515091,
+       "richardson": 391.3994239351275
+      },
+      "mean_on_road_06_22": {
+       "dt10": 396.5052083333333,
+       "dt5": 393.8177083333333,
+       "dt2.5": 392.4302083333333,
+       "err_10_vs_5": 2.6875,
+       "err_5_vs_2.5": 1.3874999999999886,
+       "observed_order": 0.9537769832393662,
+       "richardson": 390.94931891025647
+      },
+      "peak_on_road": {
+       "dt10": 1362.0,
+       "dt5": 1362.0,
+       "dt2.5": 1356.0,
+       "err_10_vs_5": 0.0,
+       "err_5_vs_2.5": 6.0,
+       "observed_order": null,
+       "richardson": null
+      }
+     },
+     "T04": {
+      "10_vs_5": {
+       "outward_mean_abs_err_s": 7.6203606945994125,
+       "tolerance_s": 13.718486688060569,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 7.620672484721695,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.0005998080614203454,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      },
+      "5_vs_2.5": {
+       "outward_mean_abs_err_s": 3.7298302413424835,
+       "tolerance_s": 13.64389008323372,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 3.8325667544302178,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.00027419797093501506,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "pq": {
+     "observables": {
+      "out_mean": {
+       "dt10": 693.5438482312759,
+       "dt5": 685.9244187406775,
+       "dt2.5": 682.1936512703282,
+       "err_10_vs_5": 7.61942949059835,
+       "err_5_vs_2.5": 3.730767470349292,
+       "observed_order": 1.0302105358084659,
+       "richardson": 678.6143672272976
+      },
+      "ret_mean": {
+       "dt10": 693.2124177318915,
+       "dt5": 685.5928282834743,
+       "dt2.5": 681.7588759216737,
+       "err_10_vs_5": 7.619589448417173,
+       "err_5_vs_2.5": 3.833952361800584,
+       "observed_order": 0.9908808547428067,
+       "richardson": 677.875991647182
+      },
+      "road_mean": {
+       "dt10": 401.5130845966004,
+       "dt5": 396.3838960200135,
+       "dt2.5": 393.85471887338093,
+       "err_10_vs_5": 5.129188576586898,
+       "err_5_vs_2.5": 2.5291771466325486,
+       "observed_order": 1.0200625248780641,
+       "richardson": 391.3944462125178
+      },
+      "mean_on_road_06_22": {
+       "dt10": 396.50625,
+       "dt5": 393.81875,
+       "dt2.5": 392.4166666666667,
+       "err_10_vs_5": 2.6875,
+       "err_5_vs_2.5": 1.4020833333333371,
+       "observed_order": 0.9386926557002955,
+       "richardson": 390.88732779578606
+      },
+      "peak_on_road": {
+       "dt10": 1362.0,
+       "dt5": 1362.0,
+       "dt2.5": 1356.0,
+       "err_10_vs_5": 0.0,
+       "err_5_vs_2.5": 6.0,
+       "observed_order": null,
+       "richardson": null
+      }
+     },
+     "T04": {
+      "10_vs_5": {
+       "outward_mean_abs_err_s": 7.61942949059835,
+       "tolerance_s": 13.718488374813552,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 7.619589448417173,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.0005998080614203454,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      },
+      "5_vs_2.5": {
+       "outward_mean_abs_err_s": 3.730767470349292,
+       "tolerance_s": 13.643873025406565,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 3.833952361800584,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.00027419797093501506,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "model_form": {
+    "kw_minus_sq_at_dt2.5": {
+     "out_mean": 1.2502188434220773e-06,
+     "ret_mean": 7.153428016169296e-07,
+     "road_mean": 1.70187457288098e-06,
+     "mean_on_road_06_22": 3.4508388192754657e-05,
+     "peak_on_road": 0.0
+    },
+    "pq_minus_sq_at_dt2.5": {
+     "out_mean": 0.0,
+     "ret_mean": 0.0,
+     "road_mean": 0.0,
+     "mean_on_road_06_22": 0.0,
+     "peak_on_road": 0.0
+    }
+   },
+   "replica": {
+    "sq": {
+     "out_mean": {
+      "m1": 693.5438482312759,
+      "m2": 693.8566584779041,
+      "m4": 694.169710736217,
+      "extrapolated_m_inf_first_order": 694.4827629945298,
+      "m1_minus_limit_rel": -0.001351962659527273
+     },
+     "ret_mean": {
+      "m1": 693.2124177318915,
+      "m2": 693.5683257364706,
+      "m4": 693.6424156894592,
+      "extrapolated_m_inf_first_order": 693.7165056424478,
+      "m1_minus_limit_rel": -0.0007266482870974833
+     },
+     "road_mean": {
+      "m1": 401.5130845966004,
+      "m2": 402.0033571585311,
+      "m4": 401.99885629968895,
+      "extrapolated_m_inf_first_order": 401.9943554408468,
+      "m1_minus_limit_rel": -0.0011972079650686255
+     },
+     "mean_on_road_06_22": {
+      "m1": 396.50625,
+      "m2": 396.72291666666666,
+      "m4": 396.7984375,
+      "extrapolated_m_inf_first_order": 396.8739583333333,
+      "m1_minus_limit_rel": -0.0009265116181405678
+     },
+     "peak_on_road": {
+      "m1": 1362.0,
+      "m2": 1354.5,
+      "m4": 1331.75,
+      "extrapolated_m_inf_first_order": 1309.0,
+      "m1_minus_limit_rel": 0.04048892284186402
+     }
+    },
+    "kw": {
+     "out_mean": {
+      "m1": 693.5446950976278,
+      "m2": 693.8566050919688,
+      "m4": 694.1692424954235,
+      "extrapolated_m_inf_first_order": 694.4818798988782,
+      "m1_minus_limit_rel": -0.0013494733676663489
+     },
+     "ret_mean": {
+      "m1": 693.21260285213,
+      "m2": 693.568568171217,
+      "m4": 693.6423380443576,
+      "extrapolated_m_inf_first_order": 693.7161079174983,
+      "m1_minus_limit_rel": -0.0007258085254497778
+     },
+     "road_mean": {
+      "m1": 401.51360058989536,
+      "m2": 402.00345168293643,
+      "m4": 401.99858335674173,
+      "extrapolated_m_inf_first_order": 401.99371503054704,
+      "m1_minus_limit_rel": -0.001194333201490954
+     },
+     "mean_on_road_06_22": {
+      "m1": 396.5052083333333,
+      "m2": 396.71979166666665,
+      "m4": 396.79192708333335,
+      "extrapolated_m_inf_first_order": 396.86406250000005,
+      "m1_minus_limit_rel": -0.0009042243946357099
+     },
+     "peak_on_road": {
+      "m1": 1362.0,
+      "m2": 1354.5,
+      "m4": 1331.75,
+      "extrapolated_m_inf_first_order": 1309.0,
+      "m1_minus_limit_rel": 0.04048892284186402
+     }
+    }
+   }
+  },
+  "coastal": {
+   "time_grid": {
+    "sq": {
+     "observables": {
+      "out_mean": {
+       "dt10": 638.2079554004874,
+       "dt5": 630.631548485939,
+       "dt2.5": 626.9586984830096,
+       "err_10_vs_5": 7.576406914548443,
+       "err_5_vs_2.5": 3.672850002929408,
+       "observed_order": 1.0446138388797932,
+       "richardson": 623.5029202147676
+      },
+      "ret_mean": {
+       "dt10": 640.2329133584569,
+       "dt5": 632.6393669092023,
+       "dt2.5": 628.8984277341157,
+       "err_10_vs_5": 7.593546449254632,
+       "err_5_vs_2.5": 3.7409391750866234,
+       "observed_order": 1.021373322672808,
+       "richardson": 625.2659199502227
+      },
+      "road_mean": {
+       "dt10": 350.2589859312055,
+       "dt5": 345.153931447826,
+       "dt2.5": 342.70111516224495,
+       "err_10_vs_5": 5.10505448337949,
+       "err_5_vs_2.5": 2.4528162855810365,
+       "observed_order": 1.0574871772812215,
+       "richardson": 340.4327262461191
+      },
+      "mean_on_road_06_22": {
+       "dt10": 287.79791666666665,
+       "dt5": 285.671875,
+       "dt2.5": 284.61145833333336,
+       "err_10_vs_5": 2.1260416666666515,
+       "err_5_vs_2.5": 1.0604166666666401,
+       "observed_order": 1.0035386209570496,
+       "richardson": 283.55622454382546
+      },
+      "peak_on_road": {
+       "dt10": 994.0,
+       "dt5": 985.0,
+       "dt2.5": 975.0,
+       "err_10_vs_5": 9.0,
+       "err_5_vs_2.5": 10.0,
+       "observed_order": -0.15200309344504995,
+       "richardson": null
+      }
+     },
+     "T04": {
+      "10_vs_5": {
+       "outward_mean_abs_err_s": 7.576406914548443,
+       "tolerance_s": 12.61263096971878,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 7.593546449254632,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.0007394626571358146,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      },
+      "5_vs_2.5": {
+       "outward_mean_abs_err_s": 3.672850002929408,
+       "tolerance_s": 12.539173969660192,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 3.7409391750866234,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.0003081094404732561,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "kw": {
+     "observables": {
+      "out_mean": {
+       "dt10": 638.20714000969,
+       "dt5": 630.6316106550659,
+       "dt2.5": 626.9586073235209,
+       "err_10_vs_5": 7.575529354624109,
+       "err_5_vs_2.5": 3.673003331544919,
+       "observed_order": 1.0443864985413305,
+       "richardson": 623.5016275638075
+      },
+      "ret_mean": {
+       "dt10": 640.2329579560015,
+       "dt5": 632.639480912987,
+       "dt2.5": 628.8983660333233,
+       "err_10_vs_5": 7.593477043014559,
+       "err_5_vs_2.5": 3.7411148796636553,
+       "observed_order": 1.0212923771813438,
+       "richardson": 625.2652858738331
+      },
+      "road_mean": {
+       "dt10": 350.25860053457905,
+       "dt5": 345.15401953428176,
+       "dt2.5": 342.7010387321046,
+       "err_10_vs_5": 5.104581000297287,
+       "err_5_vs_2.5": 2.4529808021771373,
+       "observed_order": 1.0572566021777374,
+       "richardson": 340.43179964390595
+      },
+      "mean_on_road_06_22": {
+       "dt10": 287.796875,
+       "dt5": 285.6645833333333,
+       "dt2.5": 284.590625,
+       "err_10_vs_5": 2.1322916666666742,
+       "err_5_vs_2.5": 1.0739583333333371,
+       "observed_order": 0.9894667696553022,
+       "richardson": 283.50081098261154
+      },
+      "peak_on_road": {
+       "dt10": 996.0,
+       "dt5": 985.0,
+       "dt2.5": 975.0,
+       "err_10_vs_5": 11.0,
+       "err_5_vs_2.5": 10.0,
+       "observed_order": 0.13750352374993502,
+       "richardson": null
+      }
+     },
+     "T04": {
+      "10_vs_5": {
+       "outward_mean_abs_err_s": 7.575529354624109,
+       "tolerance_s": 12.612632213101318,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 7.593477043014559,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.0007189220277709309,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      },
+      "5_vs_2.5": {
+       "outward_mean_abs_err_s": 3.673003331544919,
+       "tolerance_s": 12.539172146470419,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 3.7411148796636553,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.0003286500698381398,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "pq": {
+     "observables": {
+      "out_mean": {
+       "dt10": 638.2076147454259,
+       "dt5": 630.631548485939,
+       "dt2.5": 626.9586984830096,
+       "err_10_vs_5": 7.576066259486879,
+       "err_5_vs_2.5": 3.672850002929408,
+       "observed_order": 1.0445489700808308,
+       "richardson": 623.50261861007
+      },
+      "ret_mean": {
+       "dt10": 640.2330289676497,
+       "dt5": 632.6393669092023,
+       "dt2.5": 628.8984277341157,
+       "err_10_vs_5": 7.593662058447421,
+       "err_5_vs_2.5": 3.7409391750866234,
+       "observed_order": 1.0213952870527712,
+       "richardson": 625.2660289513904
+      },
+      "road_mean": {
+       "dt10": 350.258873408271,
+       "dt5": 345.153931447826,
+       "dt2.5": 342.70111516224495,
+       "err_10_vs_5": 5.1049419604449895,
+       "err_5_vs_2.5": 2.4528162855810365,
+       "observed_order": 1.0574553778030358,
+       "richardson": 340.4326300041575
+      },
+      "mean_on_road_06_22": {
+       "dt10": 287.79895833333336,
+       "dt5": 285.671875,
+       "dt2.5": 284.61145833333336,
+       "err_10_vs_5": 2.12708333333336,
+       "err_5_vs_2.5": 1.0604166666666401,
+       "observed_order": 1.0042453048021602,
+       "richardson": 283.5572550455731
+      },
+      "peak_on_road": {
+       "dt10": 995.0,
+       "dt5": 985.0,
+       "dt2.5": 975.0,
+       "err_10_vs_5": 10.0,
+       "err_5_vs_2.5": 10.0,
+       "observed_order": 0.0,
+       "richardson": null
+      }
+     },
+     "T04": {
+      "10_vs_5": {
+       "outward_mean_abs_err_s": 7.576066259486879,
+       "tolerance_s": 12.61263096971878,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 7.593662058447421,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.0007394626571358146,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      },
+      "5_vs_2.5": {
+       "outward_mean_abs_err_s": 3.672850002929408,
+       "tolerance_s": 12.539173969660192,
+       "outward_pass": true,
+       "return_mean_abs_err_s": 3.7409391750866234,
+       "return_pass": true,
+       "completion_curve_err_frac": 0.0003081094404732561,
+       "curve_pass": true,
+       "left_on_road": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "model_form": {
+    "kw_minus_sq_at_dt2.5": {
+     "out_mean": -1.4539951175098586e-07,
+     "ret_mean": -9.810931244669175e-08,
+     "road_mean": -2.2302273597480645e-07,
+     "mean_on_road_06_22": -7.319920798470274e-05,
+     "peak_on_road": 0.0
+    },
+    "pq_minus_sq_at_dt2.5": {
+     "out_mean": 0.0,
+     "ret_mean": 0.0,
+     "road_mean": 0.0,
+     "mean_on_road_06_22": 0.0,
+     "peak_on_road": 0.0
+    }
+   },
+   "replica": {
+    "sq": {
+     "out_mean": {
+      "m1": 638.2079554004874,
+      "m2": 638.7464682478371,
+      "m4": 638.761053314673,
+      "extrapolated_m_inf_first_order": 638.7756383815088,
+      "m1_minus_limit_rel": -0.0008887048079349047
+     },
+     "ret_mean": {
+      "m1": 640.2329133584569,
+      "m2": 639.3933445788626,
+      "m4": 639.2328423125932,
+      "extrapolated_m_inf_first_order": 639.0723400463238,
+      "m1_minus_limit_rel": 0.0018160280760218769
+     },
+     "road_mean": {
+      "m1": 350.2589859312055,
+      "m2": 350.1765190524124,
+      "m4": 349.98283047350736,
+      "extrapolated_m_inf_first_order": 349.7891418946023,
+      "m1_minus_limit_rel": 0.0013432207588213857
+     },
+     "mean_on_road_06_22": {
+      "m1": 287.79791666666665,
+      "m2": 287.67291666666665,
+      "m4": 287.53020833333335,
+      "extrapolated_m_inf_first_order": 287.38750000000005,
+      "m1_minus_limit_rel": 0.0014280950516866809
+     },
+     "peak_on_road": {
+      "m1": 994.0,
+      "m2": 971.5,
+      "m4": 953.5,
+      "extrapolated_m_inf_first_order": 935.5,
+      "m1_minus_limit_rel": 0.06253340459647247
+     }
+    },
+    "kw": {
+     "out_mean": {
+      "m1": 638.20714000969,
+      "m2": 638.7463260550986,
+      "m4": 638.7613991060563,
+      "extrapolated_m_inf_first_order": 638.7764721570139,
+      "m1_minus_limit_rel": -0.0008912854059909988
+     },
+     "ret_mean": {
+      "m1": 640.2329579560015,
+      "m2": 639.3923813038482,
+      "m4": 639.2324242620217,
+      "extrapolated_m_inf_first_order": 639.0724672201952,
+      "m1_minus_limit_rel": 0.0018158985018618679
+     },
+     "road_mean": {
+      "m1": 350.25860053457905,
+      "m2": 350.1759663185365,
+      "m4": 349.9827943439133,
+      "extrapolated_m_inf_first_order": 349.78962236929016,
+      "m1_minus_limit_rel": 0.001340743507804142
+     },
+     "mean_on_road_06_22": {
+      "m1": 287.796875,
+      "m2": 287.67395833333336,
+      "m4": 287.53203125,
+      "extrapolated_m_inf_first_order": 287.3901041666666,
+      "m1_minus_limit_rel": 0.001415396102495872
+     },
+     "peak_on_road": {
+      "m1": 996.0,
+      "m2": 971.5,
+      "m4": 953.5,
+      "extrapolated_m_inf_first_order": 935.5,
+      "m1_minus_limit_rel": 0.06467129877071084
+     }
+    }
+   }
+  }
+ }
+}

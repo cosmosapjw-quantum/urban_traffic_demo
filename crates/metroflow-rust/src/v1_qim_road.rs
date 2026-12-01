@@ -1116,6 +1116,22 @@ impl V1Road {
     pub(crate) fn qim_cell_storage(&self, i: usize) -> f64 {
         self.groups[i][4]
     }
+    /// Diagnostics: footprint (m) of the holes of cell `i` that are still travelling to its
+    /// upstream end at the current time (kinematic-wave law; zero for the other laws).
+    pub(crate) fn qim_cell_holes(&self, s: &QimRoadState, i: usize) -> f64 {
+        sum(s.cells[i].holes.iter().filter(|h| h.0 > s.t + 1e-9).map(|h| h.1))
+    }
+    /// Diagnostics: cells that are the first cell of at least one registered route (where
+    /// source admission happens), so that a bottleneck can be placed on a through link.
+    pub(crate) fn qim_origin_cells(&self) -> Vec<bool> {
+        let mut o = vec![false; self.groups.len()];
+        for p in &self.paths {
+            if let Some(&c) = p.first() {
+                o[c] = true;
+            }
+        }
+        o
+    }
 
     /// Diagnostic census of stopped/full cells (no effect on the transition).
     pub(crate) fn qim_jam_census(&self, s: &QimRoadState) -> serde_json::Value {

@@ -881,8 +881,15 @@ impl<'a> QimEngine<'a> {
             let mut errs: Vec<f64> = Vec::with_capacity(groups.len());
             let (mut ge1, mut ge2, mut violations, mut max_runs) = (0usize, 0usize, 0usize, 0usize);
             let mut max_rel_10 = 0f64;
+            // Tolerance of the proposed G7 link criterion: |error| <= 2 + 3 sqrt(fluid) for
+            // groups with fluid >= 100 (three standard deviations of independent rounding).
+            let (mut big, mut big_within) = (0usize, 0usize);
             for (fl, it, runs, _) in groups.values() {
                 let e = (it - fl).abs();
+                if *fl >= 100. {
+                    big += 1;
+                    big_within += (e <= 2. + 3. * fl.sqrt()) as usize;
+                }
                 errs.push(e);
                 ge1 += (e >= 1.) as usize;
                 ge2 += (e >= 2.) as usize;
@@ -898,7 +905,8 @@ impl<'a> QimEngine<'a> {
             serde_json::json!({"groups": n, "max_abs": q(1.), "p95_abs": q(0.95), "median_abs": q(0.5),
                 "mean_abs": if n == 0 { 0. } else { errs.iter().sum::<f64>() / n as f64 },
                 "groups_abs_ge_1": ge1, "groups_abs_ge_2": ge2, "max_rel_where_fluid_ge_10": max_rel_10,
-                "max_runs": max_runs, "bound_violations_abs_lt_runs": violations})
+                "max_runs": max_runs, "bound_violations_abs_lt_runs": violations,
+                "groups_fluid_ge_100": big, "groups_fluid_ge_100_within_2_plus_3_sqrt": big_within})
         }
         let group = |keys: &dyn Fn(usize) -> Vec<u64>| -> serde_json::Value {
             let mut g: HashMap<u64, (f64, f64, usize, usize)> = HashMap::new();
@@ -1176,11 +1184,12 @@ impl<'a> QimEngine<'a> {
                 }
             }
             if !self.watch.is_empty() {
-                let mut row = Vec::with_capacity(1 + 3 * self.watch.len());
+                let mut row = Vec::with_capacity(1 + 4 * self.watch.len());
                 row.push(self.road_state.t as f32);
                 for &c in &self.watch {
                     let (occ, atoms, ready) = self.road.qim_cell_load(&self.road_state, c);
-                    row.extend([occ as f32, atoms as f32, ready as f32]);
+                    let holes = self.road.qim_cell_holes(&self.road_state, c);
+                    row.extend([occ as f32, atoms as f32, ready as f32, holes as f32]);
                 }
                 self.watch_rows.push(row);
             }
@@ -1537,6 +1546,36 @@ impl<'a> QimEngine<'a> {
         })
     }
 
+    /// G2: what a saved state holds (active congestion, credits, claims, debts, holes,
+    /// vehicles in flight by mode, freight tours and bus passengers in progress).
+    pub(crate) fn state_census(&self) -> serde_json::Value {
+        let rs = &self.road_state;
+        let mut in_flight = [0u64; 3];
+        for v in &self.vtrips {
+            if !v.offered.is_nan() && v.exit.is_nan() {
+                in_flight[v.mode as usize] += 1;
+            }
+        }
+        let after_road_before_completion = self.vtrips.iter().filter(|v| !v.exit.is_nan() && v.complete > rs.t).count();
+        serde_json::json!({
+            "t": rs.t,
+            "road_vehicles_by_mode_car_freight_bus": in_flight,
+            "vehicles_in_egress_or_unloading": after_road_before_completion,
+            "atoms_on_road": rs.cells.iter().map(|c| c.queue.len()).sum::<usize>(),
+            "atoms_pending_at_sources": rs.cells.iter().map(|c| c.pending.len()).sum::<usize>(),
+            "sources_with_pending_credit": rs.cells.iter().filter(|c| c.pending_credit > 0.).count(),
+            "sources_with_whole_footprint_claim": rs.cells.iter().filter(|c| c.pending_claim).count(),
+            "approaches_with_service_debt": rs.cells.iter().filter(|c| c.debt > 0.).count(),
+            "heads_with_legacy_credit": rs.cells.iter().filter(|c| c.credit > 0.).count(),
+            "holes_in_transit": rs.cells.iter().map(|c| c.holes.iter().filter(|h| h.0 > rs.t).count()).sum::<usize>(),
+            "freight_tours_in_progress": self.trucks_dispatched - self.trucks_completed,
+            "consignments_delivered": self.consignment_done.iter().filter(|d| !d.is_nan()).count(),
+            "bus_passengers_onboard_or_egress": self.bus_groups.iter().map(|g| (g.boarded - g.completed) as u64).sum::<u64>(),
+            "scheduled_events": self.heap.len(),
+            "stuck_census": self.road.qim_stuck_census(rs),
+        })
+    }
+
     pub(crate) fn hourly(&self) -> serde_json::Value {
         let mut rows = Vec::new();
         let mut h = 0usize;
@@ -1600,7 +1639,8 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
         let up = q.road.qim_upstream_cells(cell, hops);
         q.watch = std::iter::once(cell).chain(up.iter().map(|x| x.0)).collect();
         watch_meta = serde_json::json!({"cell": cell, "hops": hops,
-            "columns": "t, then per watched cell: occupied m, atoms, ready atoms",
+            "columns": "t, then per watched cell: occupied m, atoms, ready atoms, holes in transit m",
+            "per_cell": 4,
             "cells": q.watch.iter().map(|&c| serde_json::json!({"cell": c, "length_m": q.road.qim_cell_length(c),
                 "storage_m": q.road.qim_cell_storage(c),
                 "hops": up.iter().find(|x| x.0 == c).map(|x| x.1).unwrap_or(0),
@@ -1650,6 +1690,10 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
         report["watch"] = watch_meta;
         report["watch_series"] = serde_json::json!(q.watch_rows);
     }
+    if std::env::var("METROFLOW_QIM_CELL_FLAGS").is_ok() {
+        report["cell_is_route_origin"] = serde_json::json!(q.road.qim_origin_cells());
+        report["cell_entered_end"] = serde_json::json!(q.road_state.cells.iter().map(|c| c.counters[0]).collect::<Vec<_>>());
+    }
     // Per-minute series: [t, atoms_on_road, pending, transfers, sinks, admissions, max node iterations].
     report["series_per_minute"] = serde_json::Value::Array(
         q.series
@@ -1677,7 +1721,8 @@ pub fn qim_save_state(manifest: serde_json::Value, at_s: f64, law: &str, path: &
     q.check()?;
     let bytes = q.encode();
     std::fs::write(path, &bytes).map_err(|e| bad(e.to_string()))?;
-    Ok(serde_json::json!({"time_s": at_s, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes), "simulation_s": wall}))
+    Ok(serde_json::json!({"time_s": at_s, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes), "simulation_s": wall,
+        "run_spec": cfg.canonical(), "model_identity": cfg.identity(), "state_census": q.state_census()}))
 }
 
 /// Fresh-process resume: rebuild registries from the manifest, decode the saved state,

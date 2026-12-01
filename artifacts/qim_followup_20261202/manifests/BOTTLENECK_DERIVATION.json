@@ -1,0 +1,94 @@
+[
+ {
+  "variant": "allday",
+  "dt": 10.0,
+  "link": "s:g27:16>g27:17|0",
+  "cell_index": 776,
+  "window": [
+   776,
+   0.0,
+   86400.0,
+   0.1
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_allday.dt10.json",
+  "output_sha256": "d456f974823d563c0c07f08ceb2476c040d9aa4e1673d2a2775d2ea4c21a24dd",
+  "group_row": [
+   145.6454237217169,
+   7.41960481666408,
+   0.45,
+   0.45,
+   145.6454237217169,
+   1.0
+  ]
+ },
+ {
+  "variant": "allday",
+  "dt": 5.0,
+  "link": "s:g27:16>g27:17|0",
+  "cell_index": 776,
+  "window": [
+   776,
+   0.0,
+   86400.0,
+   0.1
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_allday.dt5.json",
+  "output_sha256": "224512ddb0d3158f1ccf48bb6f4807cf8bcf7e13b2d54f5935818affb75084ff",
+  "group_row": [
+   145.6454237217169,
+   7.41960481666408,
+   0.45,
+   0.45,
+   145.6454237217169,
+   1.0
+  ]
+ },
+ {
+  "variant": "peak",
+  "dt": 10.0,
+  "link": "s:g27:16>g27:17|0",
+  "cell_index": 776,
+  "window": [
+   776,
+   21600.0,
+   36000.0,
+   0.1
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_peak.dt10.json",
+  "output_sha256": "69aeaafae997ae392278ce4a66fe8d4750d351852b419eece0e7a868682080a0",
+  "group_row": [
+   145.6454237217169,
+   7.41960481666408,
+   0.45,
+   0.45,
+   145.6454237217169,
+   1.0
+  ]
+ },
+ {
+  "variant": "peak",
+  "dt": 5.0,
+  "link": "s:g27:16>g27:17|0",
+  "cell_index": 776,
+  "window": [
+   776,
+   21600.0,
+   36000.0,
+   0.1
+  ],
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_peak.dt5.json",
+  "output_sha256": "d7b161e763ca5f026e211e0581bc460b00d99e01e3a0bc4fcd9fb0dd7f0beb76",
+  "group_row": [
+   145.6454237217169,
+   7.41960481666408,
+   0.45,
+   0.45,
+   145.6454237217169,
+   1.0
+  ]
+ }
+]

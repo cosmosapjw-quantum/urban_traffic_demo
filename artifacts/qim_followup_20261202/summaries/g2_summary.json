@@ -1,0 +1,376 @@
+{
+ "valley_bnallday_kw_at30000": {
+  "common_digest_times": [
+   86400.0
+  ],
+  "resume_equals_uninterrupted": true,
+  "save_time_s": 30000.0,
+  "state_census": {
+   "approaches_with_service_debt": 68,
+   "atoms_on_road": 1212,
+   "atoms_pending_at_sources": 68,
+   "bus_passengers_onboard_or_egress": 0,
+   "consignments_delivered": 0,
+   "freight_tours_in_progress": 0,
+   "heads_with_legacy_credit": 0,
+   "holes_in_transit": 2297,
+   "road_vehicles_by_mode_car_freight_bus": [
+    1280,
+    0,
+    0
+   ],
+   "scheduled_events": 27681,
+   "sources_with_pending_credit": 1,
+   "sources_with_whole_footprint_claim": 1,
+   "stuck_census": {
+    "admission": "whole-footprint",
+    "cells_in_physical_cycles": 0,
+    "cycles": [],
+    "heads_claimed_in_service": 4,
+    "heads_partly_served_unclaimed": 0,
+    "heads_waiting_physical": 0,
+    "heads_waiting_reservation": 0,
+    "held_total_m": 5.0,
+    "law": "kinematic-wave-holes-finite-response",
+    "physical_gridlock_cycles": 0,
+    "reservation_examples": [],
+    "t": 30000.0
+   },
+   "t": 30000.0,
+   "vehicles_in_egress_or_unloading": 457
+  },
+  "state_bytes": 18666840
+ },
+ "valley_bnallday_sq_at30000": {
+  "common_digest_times": [
+   86400.0
+  ],
+  "resume_equals_uninterrupted": true,
+  "save_time_s": 30000.0,
+  "state_census": {
+   "approaches_with_service_debt": 68,
+   "atoms_on_road": 1212,
+   "atoms_pending_at_sources": 68,
+   "bus_passengers_onboard_or_egress": 0,
+   "consignments_delivered": 0,
+   "freight_tours_in_progress": 0,
+   "heads_with_legacy_credit": 0,
+   "holes_in_transit": 0,
+   "road_vehicles_by_mode_car_freight_bus": [
+    1280,
+    0,
+    0
+   ],
+   "scheduled_events": 27681,
+   "sources_with_pending_credit": 1,
+   "sources_with_whole_footprint_claim": 1,
+   "stuck_census": {
+    "admission": "whole-footprint",
+    "cells_in_physical_cycles": 0,
+    "cycles": [],
+    "heads_claimed_in_service": 4,
+    "heads_partly_served_unclaimed": 0,
+    "heads_waiting_physical": 0,
+    "heads_waiting_reservation": 0,
+    "held_total_m": 5.0,
+    "law": "spatial-queue-finite-response",
+    "physical_gridlock_cycles": 0,
+    "reservation_examples": [],
+    "t": 30000.0
+   },
+   "t": 30000.0,
+   "vehicles_in_egress_or_unloading": 457
+  },
+  "state_bytes": 18630088
+ },
+ "valley_thru10_kw_at30000": {
+  "common_digest_times": [
+   86400.0
+  ],
+  "resume_equals_uninterrupted": true,
+  "save_time_s": 30000.0,
+  "state_census": {
+   "approaches_with_service_debt": 51,
+   "atoms_on_road": 3163,
+   "atoms_pending_at_sources": 472,
+   "bus_passengers_onboard_or_egress": 0,
+   "consignments_delivered": 0,
+   "freight_tours_in_progress": 0,
+   "heads_with_legacy_credit": 0,
+   "holes_in_transit": 1658,
+   "road_vehicles_by_mode_car_freight_bus": [
+    3635,
+    0,
+    0
+   ],
+   "scheduled_events": 25326,
+   "sources_with_pending_credit": 0,
+   "sources_with_whole_footprint_claim": 0,
+   "stuck_census": {
+    "admission": "whole-footprint",
+    "cells_in_physical_cycles": 0,
+    "cycles": [],
+    "heads_claimed_in_service": 5,
+    "heads_partly_served_unclaimed": 0,
+    "heads_waiting_physical": 52,
+    "heads_waiting_reservation": 0,
+    "held_total_m": 0.0,
+    "law": "kinematic-wave-holes-finite-response",
+    "physical_gridlock_cycles": 0,
+    "reservation_examples": [],
+    "t": 30000.0
+   },
+   "t": 30000.0,
+   "vehicles_in_egress_or_unloading": 329
+  },
+  "state_bytes": 18535856
+ },
+ "valley_thru10_kw_at37800": {
+  "common_digest_times": [
+   86400.0
+  ],
+  "resume_equals_uninterrupted": true,
+  "save_time_s": 37800.0,
+  "state_census": {
+   "approaches_with_service_debt": 55,
+   "atoms_on_road": 3612,
+   "atoms_pending_at_sources": 821,
+   "bus_passengers_onboard_or_egress": 0,
+   "consignments_delivered": 68,
+   "freight_tours_in_progress": 10,
+   "heads_with_legacy_credit": 0,
+   "holes_in_transit": 2524,
+   "road_vehicles_by_mode_car_freight_bus": [
+    4427,
+    4,
+    2
+   ],
+   "scheduled_events": 24526,
+   "sources_with_pending_credit": 1,
+   "sources_with_whole_footprint_claim": 1,
+   "stuck_census": {
+    "admission": "whole-footprint",
+    "cells_in_physical_cycles": 0,
+    "cycles": [],
+    "heads_claimed_in_service": 6,
+    "heads_partly_served_unclaimed": 0,
+    "heads_waiting_physical": 54,
+    "heads_waiting_reservation": 0,
+    "held_total_m": 5.0,
+    "law": "kinematic-wave-holes-finite-response",
+    "physical_gridlock_cycles": 0,
+    "reservation_examples": [],
+    "t": 37800.0
+   },
+   "t": 37800.0,
+   "vehicles_in_egress_or_unloading": 433
+  },
+  "state_bytes": 19450760
+ },
+ "valley_thru10_sq_at30000": {
+  "common_digest_times": [
+   86400.0
+  ],
+  "resume_equals_uninterrupted": true,
+  "save_time_s": 30000.0,
+  "state_census": {
+   "approaches_with_service_debt": 54,
+   "atoms_on_road": 3139,
+   "atoms_pending_at_sources": 469,
+   "bus_passengers_onboard_or_egress": 0,
+   "consignments_delivered": 0,
+   "freight_tours_in_progress": 0,
+   "heads_with_legacy_credit": 0,
+   "holes_in_transit": 0,
+   "road_vehicles_by_mode_car_freight_bus": [
+    3608,
+    0,
+    0
+   ],
+   "scheduled_events": 25353,
+   "sources_with_pending_credit": 0,
+   "sources_with_whole_footprint_claim": 0,
+   "stuck_census": {
+    "admission": "whole-footprint",
+    "cells_in_physical_cycles": 0,
+    "cycles": [],
+    "heads_claimed_in_service": 6,
+    "heads_partly_served_unclaimed": 0,
+    "heads_waiting_physical": 45,
+    "heads_waiting_reservation": 7,
+    "held_total_m": 0.0,
+    "law": "spatial-queue-finite-response",
+    "physical_gridlock_cycles": 0,
+    "reservation_examples": [
+     {
+      "cell": 24,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 30,
+      "physical_free_m": 6.784128013616282
+     },
+     {
+      "cell": 30,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 36,
+      "physical_free_m": 8.232808965642334
+     },
+     {
+      "cell": 33,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 30,
+      "physical_free_m": 6.784128013616282
+     },
+     {
+      "cell": 35,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 30,
+      "physical_free_m": 6.784128013616282
+     },
+     {
+      "cell": 36,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 0,
+      "physical_free_m": 5.86424843314262
+     },
+     {
+      "cell": 41,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 36,
+      "physical_free_m": 8.232808965642334
+     },
+     {
+      "cell": 43,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 0,
+      "physical_free_m": 5.86424843314262
+     }
+    ],
+    "t": 30000.0
+   },
+   "t": 30000.0,
+   "vehicles_in_egress_or_unloading": 327
+  },
+  "state_bytes": 18510920
+ },
+ "valley_thru10_sq_at37800": {
+  "common_digest_times": [
+   86400.0
+  ],
+  "resume_equals_uninterrupted": true,
+  "save_time_s": 37800.0,
+  "state_census": {
+   "approaches_with_service_debt": 63,
+   "atoms_on_road": 2851,
+   "atoms_pending_at_sources": 424,
+   "bus_passengers_onboard_or_egress": 0,
+   "consignments_delivered": 75,
+   "freight_tours_in_progress": 10,
+   "heads_with_legacy_credit": 0,
+   "holes_in_transit": 0,
+   "road_vehicles_by_mode_car_freight_bus": [
+    3270,
+    4,
+    1
+   ],
+   "scheduled_events": 25683,
+   "sources_with_pending_credit": 0,
+   "sources_with_whole_footprint_claim": 0,
+   "stuck_census": {
+    "admission": "whole-footprint",
+    "cells_in_physical_cycles": 0,
+    "cycles": [],
+    "heads_claimed_in_service": 13,
+    "heads_partly_served_unclaimed": 0,
+    "heads_waiting_physical": 0,
+    "heads_waiting_reservation": 18,
+    "held_total_m": 0.0,
+    "law": "spatial-queue-finite-response",
+    "physical_gridlock_cycles": 0,
+    "reservation_examples": [
+     {
+      "cell": 105,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 33,
+      "physical_free_m": 20.39946000723984
+     },
+     {
+      "cell": 143,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 105,
+      "physical_free_m": 25.173005113989575
+     },
+     {
+      "cell": 175,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 143,
+      "physical_free_m": 27.294385050874325
+     },
+     {
+      "cell": 211,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 175,
+      "physical_free_m": 37.12107244713735
+     },
+     {
+      "cell": 251,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 211,
+      "physical_free_m": 34.03320835723389
+     },
+     {
+      "cell": 297,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 251,
+      "physical_free_m": 42.231165798245
+     },
+     {
+      "cell": 343,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 297,
+      "physical_free_m": 20.51616451230268
+     },
+     {
+      "cell": 427,
+      "credit": 0.0,
+      "footprint_m": 5.0,
+      "held_m": 0.0,
+      "next": 385,
+      "physical_free_m": 40.88667511248099
+     }
+    ],
+    "t": 37800.0
+   },
+   "t": 37800.0,
+   "vehicles_in_egress_or_unloading": 549
+  },
+  "state_bytes": 19463320
+ }
+}

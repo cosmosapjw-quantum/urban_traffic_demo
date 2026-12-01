@@ -1,0 +1,5431 @@
+{
+ "corridor": [
+  {
+   "law": "spatial-queue-finite-response",
+   "w": 5.0,
+   "dt": 10.0,
+   "cut": 0.5,
+   "u_lwr": 0.5999999999999998,
+   "u_sq": 0.44117647058823517,
+   "k_b_L": 31.000000000000007,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.225,
+   "bottleneck_flow_expected": 0.225,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 38,
+     "predicted_load": 37.75,
+     "t_full": 3500.0,
+     "predicted_t_full": 3563.333333333334,
+     "lwr_t_full": 2933.3333333333344,
+     "sq_t_full_dt0": 3773.3333333333344,
+     "reached_in_lwr": true,
+     "t_drop": 3670.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 38,
+     "predicted_load": 37.75,
+     "t_full": 3120.0,
+     "predicted_t_full": 3140.0000000000005,
+     "lwr_t_full": 2600.000000000001,
+     "sq_t_full_dt0": 3320.000000000001,
+     "reached_in_lwr": true,
+     "t_drop": 3660.0,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 38,
+     "predicted_load": 37.75,
+     "t_full": 2710.0,
+     "predicted_t_full": 2716.666666666667,
+     "lwr_t_full": 2266.6666666666674,
+     "sq_t_full_dt0": 2866.6666666666674,
+     "reached_in_lwr": true,
+     "t_drop": 3650.0,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 38,
+     "predicted_load": 37.75,
+     "t_full": 2290.0,
+     "predicted_t_full": 2293.333333333334,
+     "lwr_t_full": 1933.333333333334,
+     "sq_t_full_dt0": 2413.333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3640.0,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 38,
+     "predicted_load": 37.75,
+     "t_full": 1860.0,
+     "predicted_t_full": 1870.0000000000002,
+     "lwr_t_full": 1600.0000000000005,
+     "sq_t_full_dt0": 1960.0000000000005,
+     "reached_in_lwr": true,
+     "t_drop": 3630.0,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 38,
+     "predicted_load": 37.75,
+     "t_full": 1440.0,
+     "predicted_t_full": 1446.666666666667,
+     "lwr_t_full": 1266.666666666667,
+     "sq_t_full_dt0": 1506.666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3620.0,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 38,
+     "predicted_load": 37.75,
+     "t_full": 1020.0,
+     "predicted_t_full": 1023.3333333333335,
+     "lwr_t_full": 933.3333333333335,
+     "sq_t_full_dt0": 1053.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     1,
+     3120.0,
+     3140.0000000000005,
+     true
+    ],
+    [
+     "load",
+     1,
+     38,
+     37.75,
+     true
+    ],
+    [
+     "onset",
+     2,
+     2710.0,
+     2716.666666666667,
+     true
+    ],
+    [
+     "load",
+     2,
+     38,
+     37.75,
+     true
+    ],
+    [
+     "onset",
+     3,
+     2290.0,
+     2293.333333333334,
+     true
+    ],
+    [
+     "load",
+     3,
+     38,
+     37.75,
+     true
+    ],
+    [
+     "onset",
+     4,
+     1860.0,
+     1870.0000000000002,
+     true
+    ],
+    [
+     "load",
+     4,
+     38,
+     37.75,
+     true
+    ],
+    [
+     "onset",
+     5,
+     1440.0,
+     1446.666666666667,
+     true
+    ],
+    [
+     "load",
+     5,
+     38,
+     37.75,
+     true
+    ],
+    [
+     "onset",
+     6,
+     1020.0,
+     1023.3333333333335,
+     true
+    ],
+    [
+     "load",
+     6,
+     38,
+     37.75,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.225,
+     0.225,
+     true
+    ]
+   ],
+   "checks_passed": 13,
+   "checks_total": 13
+  },
+  {
+   "law": "kinematic-wave-holes-finite-response",
+   "w": 5.0,
+   "dt": 10.0,
+   "cut": 0.5,
+   "u_lwr": 0.5999999999999998,
+   "u_sq": 0.44117647058823517,
+   "k_b_L": 31.000000000000007,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.225,
+   "bottleneck_flow_expected": 0.225,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 2950.0,
+     "predicted_t_full": 2933.3333333333344,
+     "lwr_t_full": 2933.3333333333344,
+     "sq_t_full_dt0": 3773.3333333333344,
+     "reached_in_lwr": true,
+     "t_drop": 3860.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 2640.0,
+     "predicted_t_full": 2600.000000000001,
+     "lwr_t_full": 2600.000000000001,
+     "sq_t_full_dt0": 3320.000000000001,
+     "reached_in_lwr": true,
+     "t_drop": 3820.0,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 2310.0,
+     "predicted_t_full": 2266.6666666666674,
+     "lwr_t_full": 2266.6666666666674,
+     "sq_t_full_dt0": 2866.6666666666674,
+     "reached_in_lwr": true,
+     "t_drop": 3780.0,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 1960.0,
+     "predicted_t_full": 1933.333333333334,
+     "lwr_t_full": 1933.333333333334,
+     "sq_t_full_dt0": 2413.333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3740.0,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 1620.0,
+     "predicted_t_full": 1600.0000000000005,
+     "lwr_t_full": 1600.0000000000005,
+     "sq_t_full_dt0": 1960.0000000000005,
+     "reached_in_lwr": true,
+     "t_drop": 3700.0,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 1270.0,
+     "predicted_t_full": 1266.666666666667,
+     "lwr_t_full": 1266.666666666667,
+     "sq_t_full_dt0": 1506.666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3650.0,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 31,
+     "predicted_load": 31.000000000000007,
+     "t_full": 920.0,
+     "predicted_t_full": 933.3333333333335,
+     "lwr_t_full": 933.3333333333335,
+     "sq_t_full_dt0": 1053.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     2950.0,
+     2933.3333333333344,
+     true
+    ],
+    [
+     "load",
+     0,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     0,
+     3860.0,
+     3840.0,
+     true
+    ],
+    [
+     "onset",
+     1,
+     2640.0,
+     2600.000000000001,
+     true
+    ],
+    [
+     "load",
+     1,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     1,
+     3820.0,
+     3800.0,
+     true
+    ],
+    [
+     "onset",
+     2,
+     2310.0,
+     2266.6666666666674,
+     true
+    ],
+    [
+     "load",
+     2,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     2,
+     3780.0,
+     3760.0,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1960.0,
+     1933.333333333334,
+     true
+    ],
+    [
+     "load",
+     3,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     3,
+     3740.0,
+     3720.0,
+     true
+    ],
+    [
+     "onset",
+     4,
+     1620.0,
+     1600.0000000000005,
+     true
+    ],
+    [
+     "load",
+     4,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     4,
+     3700.0,
+     3680.0,
+     true
+    ],
+    [
+     "onset",
+     5,
+     1270.0,
+     1266.666666666667,
+     true
+    ],
+    [
+     "load",
+     5,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     5,
+     3650.0,
+     3640.0,
+     true
+    ],
+    [
+     "onset",
+     6,
+     920.0,
+     933.3333333333335,
+     true
+    ],
+    [
+     "load",
+     6,
+     31,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     6,
+     3610.0,
+     3600.0,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.225,
+     0.225,
+     true
+    ]
+   ],
+   "checks_passed": 22,
+   "checks_total": 22
+  },
+  {
+   "law": "kinematic-wave-holes-finite-response",
+   "w": 2.5,
+   "dt": 10.0,
+   "cut": 0.5,
+   "u_lwr": 0.9374999999999996,
+   "u_sq": 0.44117647058823517,
+   "k_b_L": 22.000000000000004,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.225,
+   "bottleneck_flow_expected": 0.225,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 2110.0,
+     "predicted_t_full": 2093.333333333334,
+     "lwr_t_full": 2093.333333333334,
+     "sq_t_full_dt0": 3773.3333333333344,
+     "reached_in_lwr": true,
+     "t_drop": 4100.0,
+     "lwr_t_drop": 4080.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1920.0,
+     "predicted_t_full": 1880.0000000000007,
+     "lwr_t_full": 1880.0000000000007,
+     "sq_t_full_dt0": 3320.000000000001,
+     "reached_in_lwr": true,
+     "t_drop": 4020.0,
+     "lwr_t_drop": 4000.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1710.0,
+     "predicted_t_full": 1666.6666666666672,
+     "lwr_t_full": 1666.6666666666672,
+     "sq_t_full_dt0": 2866.6666666666674,
+     "reached_in_lwr": true,
+     "t_drop": 3940.0,
+     "lwr_t_drop": 3920.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1480.0,
+     "predicted_t_full": 1453.3333333333337,
+     "lwr_t_full": 1453.3333333333337,
+     "sq_t_full_dt0": 2413.333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3860.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1260.0,
+     "predicted_t_full": 1240.0000000000005,
+     "lwr_t_full": 1240.0000000000005,
+     "sq_t_full_dt0": 1960.0000000000005,
+     "reached_in_lwr": true,
+     "t_drop": 3780.0,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1030.0,
+     "predicted_t_full": 1026.666666666667,
+     "lwr_t_full": 1026.666666666667,
+     "sq_t_full_dt0": 1506.666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3690.0,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 22,
+     "predicted_load": 22.000000000000004,
+     "t_full": 800.0,
+     "predicted_t_full": 813.3333333333335,
+     "lwr_t_full": 813.3333333333335,
+     "sq_t_full_dt0": 1053.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     2110.0,
+     2093.333333333334,
+     true
+    ],
+    [
+     "load",
+     0,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     0,
+     4100.0,
+     4080.0,
+     true
+    ],
+    [
+     "onset",
+     1,
+     1920.0,
+     1880.0000000000007,
+     true
+    ],
+    [
+     "load",
+     1,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     1,
+     4020.0,
+     4000.0,
+     true
+    ],
+    [
+     "onset",
+     2,
+     1710.0,
+     1666.6666666666672,
+     true
+    ],
+    [
+     "load",
+     2,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     2,
+     3940.0,
+     3920.0,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1480.0,
+     1453.3333333333337,
+     true
+    ],
+    [
+     "load",
+     3,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     3,
+     3860.0,
+     3840.0,
+     true
+    ],
+    [
+     "onset",
+     4,
+     1260.0,
+     1240.0000000000005,
+     true
+    ],
+    [
+     "load",
+     4,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     4,
+     3780.0,
+     3760.0,
+     true
+    ],
+    [
+     "onset",
+     5,
+     1030.0,
+     1026.666666666667,
+     true
+    ],
+    [
+     "load",
+     5,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     5,
+     3690.0,
+     3680.0,
+     true
+    ],
+    [
+     "onset",
+     6,
+     800.0,
+     813.3333333333335,
+     true
+    ],
+    [
+     "load",
+     6,
+     22,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     6,
+     3610.0,
+     3600.0,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.225,
+     0.225,
+     true
+    ]
+   ],
+   "checks_passed": 22,
+   "checks_total": 22
+  },
+  {
+   "law": "point-queue-finite-response",
+   "w": 5.0,
+   "dt": 10.0,
+   "cut": 0.5,
+   "u_lwr": 0.5999999999999998,
+   "u_sq": 0.44117647058823517,
+   "k_b_L": 31.000000000000007,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.225,
+   "bottleneck_flow_expected": 0.225,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 9,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 2933.3333333333344,
+     "lwr_t_full": 2933.3333333333344,
+     "sq_t_full_dt0": 3773.3333333333344,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 7,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 2600.000000000001,
+     "lwr_t_full": 2600.000000000001,
+     "sq_t_full_dt0": 3320.000000000001,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 6,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 2266.6666666666674,
+     "lwr_t_full": 2266.6666666666674,
+     "sq_t_full_dt0": 2866.6666666666674,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 6,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 1933.333333333334,
+     "lwr_t_full": 1933.333333333334,
+     "sq_t_full_dt0": 2413.333333333334,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 6,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 1600.0000000000005,
+     "lwr_t_full": 1600.0000000000005,
+     "sq_t_full_dt0": 1960.0000000000005,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 6,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 1266.666666666667,
+     "lwr_t_full": 1266.666666666667,
+     "sq_t_full_dt0": 1506.666666666667,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 231,
+     "predicted_load": 31.000000000000007,
+     "t_full": 3590.0,
+     "predicted_t_full": 933.3333333333335,
+     "lwr_t_full": 933.3333333333335,
+     "sq_t_full_dt0": 1053.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "no_spillback",
+     null,
+     null,
+     null,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.225,
+     0.225,
+     true
+    ]
+   ],
+   "checks_passed": 2,
+   "checks_total": 2
+  },
+  {
+   "law": "spatial-queue-finite-response",
+   "w": 5.0,
+   "dt": 5.0,
+   "cut": 0.5,
+   "u_lwr": 0.5999999999999998,
+   "u_sq": 0.44117647058823517,
+   "k_b_L": 31.000000000000007,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.225,
+   "bottleneck_flow_expected": 0.225,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 39,
+     "predicted_load": 38.87500000000001,
+     "t_full": 3580.0,
+     "predicted_t_full": 3668.3333333333344,
+     "lwr_t_full": 2933.3333333333344,
+     "sq_t_full_dt0": 3773.3333333333344,
+     "reached_in_lwr": true,
+     "t_drop": 3650.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 39,
+     "predicted_load": 38.87500000000001,
+     "t_full": 3170.0,
+     "predicted_t_full": 3230.000000000001,
+     "lwr_t_full": 2600.000000000001,
+     "sq_t_full_dt0": 3320.000000000001,
+     "reached_in_lwr": true,
+     "t_drop": 3645.0,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 39,
+     "predicted_load": 38.87500000000001,
+     "t_full": 2745.0,
+     "predicted_t_full": 2791.6666666666674,
+     "lwr_t_full": 2266.6666666666674,
+     "sq_t_full_dt0": 2866.6666666666674,
+     "reached_in_lwr": true,
+     "t_drop": 3640.0,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 39,
+     "predicted_load": 38.87500000000001,
+     "t_full": 2310.0,
+     "predicted_t_full": 2353.333333333334,
+     "lwr_t_full": 1933.333333333334,
+     "sq_t_full_dt0": 2413.333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3635.0,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 39,
+     "predicted_load": 38.87500000000001,
+     "t_full": 1875.0,
+     "predicted_t_full": 1915.0000000000005,
+     "lwr_t_full": 1600.0000000000005,
+     "sq_t_full_dt0": 1960.0000000000005,
+     "reached_in_lwr": true,
+     "t_drop": 3630.0,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 39,
+     "predicted_load": 38.87500000000001,
+     "t_full": 1450.0,
+     "predicted_t_full": 1476.666666666667,
+     "lwr_t_full": 1266.666666666667,
+     "sq_t_full_dt0": 1506.666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3625.0,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 39,
+     "predicted_load": 38.87500000000001,
+     "t_full": 1015.0,
+     "predicted_t_full": 1038.3333333333335,
+     "lwr_t_full": 933.3333333333335,
+     "sq_t_full_dt0": 1053.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3620.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     1,
+     3170.0,
+     3230.000000000001,
+     false
+    ],
+    [
+     "load",
+     1,
+     39,
+     38.87500000000001,
+     true
+    ],
+    [
+     "onset",
+     2,
+     2745.0,
+     2791.6666666666674,
+     false
+    ],
+    [
+     "load",
+     2,
+     39,
+     38.87500000000001,
+     true
+    ],
+    [
+     "onset",
+     3,
+     2310.0,
+     2353.333333333334,
+     false
+    ],
+    [
+     "load",
+     3,
+     39,
+     38.87500000000001,
+     true
+    ],
+    [
+     "onset",
+     4,
+     1875.0,
+     1915.0000000000005,
+     true
+    ],
+    [
+     "load",
+     4,
+     39,
+     38.87500000000001,
+     true
+    ],
+    [
+     "onset",
+     5,
+     1450.0,
+     1476.666666666667,
+     true
+    ],
+    [
+     "load",
+     5,
+     39,
+     38.87500000000001,
+     true
+    ],
+    [
+     "onset",
+     6,
+     1015.0,
+     1038.3333333333335,
+     true
+    ],
+    [
+     "load",
+     6,
+     39,
+     38.87500000000001,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.225,
+     0.225,
+     true
+    ]
+   ],
+   "checks_passed": 10,
+   "checks_total": 13
+  },
+  {
+   "law": "kinematic-wave-holes-finite-response",
+   "w": 5.0,
+   "dt": 5.0,
+   "cut": 0.5,
+   "u_lwr": 0.5999999999999998,
+   "u_sq": 0.44117647058823517,
+   "k_b_L": 31.000000000000007,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.225,
+   "bottleneck_flow_expected": 0.225,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 2930.0,
+     "predicted_t_full": 2933.3333333333344,
+     "lwr_t_full": 2933.3333333333344,
+     "sq_t_full_dt0": 3773.3333333333344,
+     "reached_in_lwr": true,
+     "t_drop": 3850.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 2610.0,
+     "predicted_t_full": 2600.000000000001,
+     "lwr_t_full": 2600.000000000001,
+     "sq_t_full_dt0": 3320.000000000001,
+     "reached_in_lwr": true,
+     "t_drop": 3810.0,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 2265.0,
+     "predicted_t_full": 2266.6666666666674,
+     "lwr_t_full": 2266.6666666666674,
+     "sq_t_full_dt0": 2866.6666666666674,
+     "reached_in_lwr": true,
+     "t_drop": 3770.0,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 1930.0,
+     "predicted_t_full": 1933.333333333334,
+     "lwr_t_full": 1933.333333333334,
+     "sq_t_full_dt0": 2413.333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3730.0,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 1585.0,
+     "predicted_t_full": 1600.0000000000005,
+     "lwr_t_full": 1600.0000000000005,
+     "sq_t_full_dt0": 1960.0000000000005,
+     "reached_in_lwr": true,
+     "t_drop": 3690.0,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 1250.0,
+     "predicted_t_full": 1266.666666666667,
+     "lwr_t_full": 1266.666666666667,
+     "sq_t_full_dt0": 1506.666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3650.0,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 31,
+     "predicted_load": 31.000000000000007,
+     "t_full": 905.0,
+     "predicted_t_full": 933.3333333333335,
+     "lwr_t_full": 933.3333333333335,
+     "sq_t_full_dt0": 1053.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     2930.0,
+     2933.3333333333344,
+     true
+    ],
+    [
+     "load",
+     0,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     0,
+     3850.0,
+     3840.0,
+     true
+    ],
+    [
+     "onset",
+     1,
+     2610.0,
+     2600.000000000001,
+     true
+    ],
+    [
+     "load",
+     1,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     1,
+     3810.0,
+     3800.0,
+     true
+    ],
+    [
+     "onset",
+     2,
+     2265.0,
+     2266.6666666666674,
+     true
+    ],
+    [
+     "load",
+     2,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     2,
+     3770.0,
+     3760.0,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1930.0,
+     1933.333333333334,
+     true
+    ],
+    [
+     "load",
+     3,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     3,
+     3730.0,
+     3720.0,
+     true
+    ],
+    [
+     "onset",
+     4,
+     1585.0,
+     1600.0000000000005,
+     true
+    ],
+    [
+     "load",
+     4,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     4,
+     3690.0,
+     3680.0,
+     true
+    ],
+    [
+     "onset",
+     5,
+     1250.0,
+     1266.666666666667,
+     true
+    ],
+    [
+     "load",
+     5,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     5,
+     3650.0,
+     3640.0,
+     true
+    ],
+    [
+     "onset",
+     6,
+     905.0,
+     933.3333333333335,
+     true
+    ],
+    [
+     "load",
+     6,
+     31,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     6,
+     3610.0,
+     3600.0,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.225,
+     0.225,
+     true
+    ]
+   ],
+   "checks_passed": 22,
+   "checks_total": 22
+  },
+  {
+   "law": "kinematic-wave-holes-finite-response",
+   "w": 2.5,
+   "dt": 5.0,
+   "cut": 0.5,
+   "u_lwr": 0.9374999999999996,
+   "u_sq": 0.44117647058823517,
+   "k_b_L": 22.000000000000004,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.225,
+   "bottleneck_flow_expected": 0.225,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 2090.0,
+     "predicted_t_full": 2093.333333333334,
+     "lwr_t_full": 2093.333333333334,
+     "sq_t_full_dt0": 3773.3333333333344,
+     "reached_in_lwr": true,
+     "t_drop": 4090.0,
+     "lwr_t_drop": 4080.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1890.0,
+     "predicted_t_full": 1880.0000000000007,
+     "lwr_t_full": 1880.0000000000007,
+     "sq_t_full_dt0": 3320.000000000001,
+     "reached_in_lwr": true,
+     "t_drop": 4010.0,
+     "lwr_t_drop": 4000.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1665.0,
+     "predicted_t_full": 1666.6666666666672,
+     "lwr_t_full": 1666.6666666666672,
+     "sq_t_full_dt0": 2866.6666666666674,
+     "reached_in_lwr": true,
+     "t_drop": 3930.0,
+     "lwr_t_drop": 3920.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1450.0,
+     "predicted_t_full": 1453.3333333333337,
+     "lwr_t_full": 1453.3333333333337,
+     "sq_t_full_dt0": 2413.333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3850.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1225.0,
+     "predicted_t_full": 1240.0000000000005,
+     "lwr_t_full": 1240.0000000000005,
+     "sq_t_full_dt0": 1960.0000000000005,
+     "reached_in_lwr": true,
+     "t_drop": 3770.0,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1010.0,
+     "predicted_t_full": 1026.666666666667,
+     "lwr_t_full": 1026.666666666667,
+     "sq_t_full_dt0": 1506.666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3690.0,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 22,
+     "predicted_load": 22.000000000000004,
+     "t_full": 785.0,
+     "predicted_t_full": 813.3333333333335,
+     "lwr_t_full": 813.3333333333335,
+     "sq_t_full_dt0": 1053.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     2090.0,
+     2093.333333333334,
+     true
+    ],
+    [
+     "load",
+     0,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     0,
+     4090.0,
+     4080.0,
+     true
+    ],
+    [
+     "onset",
+     1,
+     1890.0,
+     1880.0000000000007,
+     true
+    ],
+    [
+     "load",
+     1,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     1,
+     4010.0,
+     4000.0,
+     true
+    ],
+    [
+     "onset",
+     2,
+     1665.0,
+     1666.6666666666672,
+     true
+    ],
+    [
+     "load",
+     2,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     2,
+     3930.0,
+     3920.0,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1450.0,
+     1453.3333333333337,
+     true
+    ],
+    [
+     "load",
+     3,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     3,
+     3850.0,
+     3840.0,
+     true
+    ],
+    [
+     "onset",
+     4,
+     1225.0,
+     1240.0000000000005,
+     true
+    ],
+    [
+     "load",
+     4,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     4,
+     3770.0,
+     3760.0,
+     true
+    ],
+    [
+     "onset",
+     5,
+     1010.0,
+     1026.666666666667,
+     true
+    ],
+    [
+     "load",
+     5,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     5,
+     3690.0,
+     3680.0,
+     true
+    ],
+    [
+     "onset",
+     6,
+     785.0,
+     813.3333333333335,
+     true
+    ],
+    [
+     "load",
+     6,
+     22,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     6,
+     3610.0,
+     3600.0,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.225,
+     0.225,
+     true
+    ]
+   ],
+   "checks_passed": 22,
+   "checks_total": 22
+  },
+  {
+   "law": "point-queue-finite-response",
+   "w": 5.0,
+   "dt": 5.0,
+   "cut": 0.5,
+   "u_lwr": 0.5999999999999998,
+   "u_sq": 0.44117647058823517,
+   "k_b_L": 31.000000000000007,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.225,
+   "bottleneck_flow_expected": 0.225,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 8,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 2933.3333333333344,
+     "lwr_t_full": 2933.3333333333344,
+     "sq_t_full_dt0": 3773.3333333333344,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 7,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 2600.000000000001,
+     "lwr_t_full": 2600.000000000001,
+     "sq_t_full_dt0": 3320.000000000001,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 7,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 2266.6666666666674,
+     "lwr_t_full": 2266.6666666666674,
+     "sq_t_full_dt0": 2866.6666666666674,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 7,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 1933.333333333334,
+     "lwr_t_full": 1933.333333333334,
+     "sq_t_full_dt0": 2413.333333333334,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 7,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 1600.0000000000005,
+     "lwr_t_full": 1600.0000000000005,
+     "sq_t_full_dt0": 1960.0000000000005,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 7,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 1266.666666666667,
+     "lwr_t_full": 1266.666666666667,
+     "sq_t_full_dt0": 1506.666666666667,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 231,
+     "predicted_load": 31.000000000000007,
+     "t_full": 3575.0,
+     "predicted_t_full": 933.3333333333335,
+     "lwr_t_full": 933.3333333333335,
+     "sq_t_full_dt0": 1053.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3620.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "no_spillback",
+     null,
+     null,
+     null,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.225,
+     0.225,
+     true
+    ]
+   ],
+   "checks_passed": 2,
+   "checks_total": 2
+  },
+  {
+   "law": "spatial-queue-finite-response",
+   "w": 5.0,
+   "dt": 2.5,
+   "cut": 0.5,
+   "u_lwr": 0.5999999999999998,
+   "u_sq": 0.44117647058823517,
+   "k_b_L": 31.000000000000007,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.225,
+   "bottleneck_flow_expected": 0.225,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 32,
+     "predicted_load": 39.4375,
+     "t_full": 3587.5,
+     "predicted_t_full": 3720.833333333334,
+     "lwr_t_full": 2933.3333333333344,
+     "sq_t_full_dt0": 3773.3333333333344,
+     "reached_in_lwr": true,
+     "t_drop": 3632.5,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 40,
+     "predicted_load": 39.4375,
+     "t_full": 3265.0,
+     "predicted_t_full": 3275.000000000001,
+     "lwr_t_full": 2600.000000000001,
+     "sq_t_full_dt0": 3320.000000000001,
+     "reached_in_lwr": true,
+     "t_drop": 3615.0,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 40,
+     "predicted_load": 39.4375,
+     "t_full": 2822.5,
+     "predicted_t_full": 2829.1666666666674,
+     "lwr_t_full": 2266.6666666666674,
+     "sq_t_full_dt0": 2866.6666666666674,
+     "reached_in_lwr": true,
+     "t_drop": 3612.5,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 40,
+     "predicted_load": 39.4375,
+     "t_full": 2375.0,
+     "predicted_t_full": 2383.333333333334,
+     "lwr_t_full": 1933.333333333334,
+     "sq_t_full_dt0": 2413.333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 40,
+     "predicted_load": 39.4375,
+     "t_full": 1925.0,
+     "predicted_t_full": 1937.5000000000005,
+     "lwr_t_full": 1600.0000000000005,
+     "sq_t_full_dt0": 1960.0000000000005,
+     "reached_in_lwr": true,
+     "t_drop": 3607.5,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 40,
+     "predicted_load": 39.4375,
+     "t_full": 1482.5,
+     "predicted_t_full": 1491.666666666667,
+     "lwr_t_full": 1266.666666666667,
+     "sq_t_full_dt0": 1506.666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3605.0,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 40,
+     "predicted_load": 39.4375,
+     "t_full": 1035.0,
+     "predicted_t_full": 1045.8333333333335,
+     "lwr_t_full": 933.3333333333335,
+     "sq_t_full_dt0": 1053.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3602.5,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     1,
+     3265.0,
+     3275.000000000001,
+     true
+    ],
+    [
+     "load",
+     1,
+     40,
+     39.4375,
+     true
+    ],
+    [
+     "onset",
+     2,
+     2822.5,
+     2829.1666666666674,
+     true
+    ],
+    [
+     "load",
+     2,
+     40,
+     39.4375,
+     true
+    ],
+    [
+     "onset",
+     3,
+     2375.0,
+     2383.333333333334,
+     true
+    ],
+    [
+     "load",
+     3,
+     40,
+     39.4375,
+     true
+    ],
+    [
+     "onset",
+     4,
+     1925.0,
+     1937.5000000000005,
+     true
+    ],
+    [
+     "load",
+     4,
+     40,
+     39.4375,
+     true
+    ],
+    [
+     "onset",
+     5,
+     1482.5,
+     1491.666666666667,
+     true
+    ],
+    [
+     "load",
+     5,
+     40,
+     39.4375,
+     true
+    ],
+    [
+     "onset",
+     6,
+     1035.0,
+     1045.8333333333335,
+     true
+    ],
+    [
+     "load",
+     6,
+     40,
+     39.4375,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.225,
+     0.225,
+     true
+    ]
+   ],
+   "checks_passed": 13,
+   "checks_total": 13
+  },
+  {
+   "law": "kinematic-wave-holes-finite-response",
+   "w": 5.0,
+   "dt": 2.5,
+   "cut": 0.5,
+   "u_lwr": 0.5999999999999998,
+   "u_sq": 0.44117647058823517,
+   "k_b_L": 31.000000000000007,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.225,
+   "bottleneck_flow_expected": 0.225,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 2947.5,
+     "predicted_t_full": 2933.3333333333344,
+     "lwr_t_full": 2933.3333333333344,
+     "sq_t_full_dt0": 3773.3333333333344,
+     "reached_in_lwr": true,
+     "t_drop": 3837.5,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 2625.0,
+     "predicted_t_full": 2600.000000000001,
+     "lwr_t_full": 2600.000000000001,
+     "sq_t_full_dt0": 3320.000000000001,
+     "reached_in_lwr": true,
+     "t_drop": 3800.0,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 2285.0,
+     "predicted_t_full": 2266.6666666666674,
+     "lwr_t_full": 2266.6666666666674,
+     "sq_t_full_dt0": 2866.6666666666674,
+     "reached_in_lwr": true,
+     "t_drop": 3762.5,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 1945.0,
+     "predicted_t_full": 1933.333333333334,
+     "lwr_t_full": 1933.333333333334,
+     "sq_t_full_dt0": 2413.333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3725.0,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 1605.0,
+     "predicted_t_full": 1600.0000000000005,
+     "lwr_t_full": 1600.0000000000005,
+     "sq_t_full_dt0": 1960.0000000000005,
+     "reached_in_lwr": true,
+     "t_drop": 3687.5,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 32,
+     "predicted_load": 31.000000000000007,
+     "t_full": 1262.5,
+     "predicted_t_full": 1266.666666666667,
+     "lwr_t_full": 1266.666666666667,
+     "sq_t_full_dt0": 1506.666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3645.0,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 31,
+     "predicted_load": 31.000000000000007,
+     "t_full": 915.0,
+     "predicted_t_full": 933.3333333333335,
+     "lwr_t_full": 933.3333333333335,
+     "sq_t_full_dt0": 1053.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3607.5,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     2947.5,
+     2933.3333333333344,
+     true
+    ],
+    [
+     "load",
+     0,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     0,
+     3837.5,
+     3840.0,
+     true
+    ],
+    [
+     "onset",
+     1,
+     2625.0,
+     2600.000000000001,
+     true
+    ],
+    [
+     "load",
+     1,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     1,
+     3800.0,
+     3800.0,
+     true
+    ],
+    [
+     "onset",
+     2,
+     2285.0,
+     2266.6666666666674,
+     true
+    ],
+    [
+     "load",
+     2,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     2,
+     3762.5,
+     3760.0,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1945.0,
+     1933.333333333334,
+     true
+    ],
+    [
+     "load",
+     3,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     3,
+     3725.0,
+     3720.0,
+     true
+    ],
+    [
+     "onset",
+     4,
+     1605.0,
+     1600.0000000000005,
+     true
+    ],
+    [
+     "load",
+     4,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     4,
+     3687.5,
+     3680.0,
+     true
+    ],
+    [
+     "onset",
+     5,
+     1262.5,
+     1266.666666666667,
+     true
+    ],
+    [
+     "load",
+     5,
+     32,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     5,
+     3645.0,
+     3640.0,
+     true
+    ],
+    [
+     "onset",
+     6,
+     915.0,
+     933.3333333333335,
+     true
+    ],
+    [
+     "load",
+     6,
+     31,
+     31.000000000000007,
+     true
+    ],
+    [
+     "recovery",
+     6,
+     3607.5,
+     3600.0,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.225,
+     0.225,
+     true
+    ]
+   ],
+   "checks_passed": 22,
+   "checks_total": 22
+  },
+  {
+   "law": "kinematic-wave-holes-finite-response",
+   "w": 2.5,
+   "dt": 2.5,
+   "cut": 0.5,
+   "u_lwr": 0.9374999999999996,
+   "u_sq": 0.44117647058823517,
+   "k_b_L": 22.000000000000004,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.225,
+   "bottleneck_flow_expected": 0.225,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 2107.5,
+     "predicted_t_full": 2093.333333333334,
+     "lwr_t_full": 2093.333333333334,
+     "sq_t_full_dt0": 3773.3333333333344,
+     "reached_in_lwr": true,
+     "t_drop": 4077.5,
+     "lwr_t_drop": 4080.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1905.0,
+     "predicted_t_full": 1880.0000000000007,
+     "lwr_t_full": 1880.0000000000007,
+     "sq_t_full_dt0": 3320.000000000001,
+     "reached_in_lwr": true,
+     "t_drop": 4000.0,
+     "lwr_t_drop": 4000.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1685.0,
+     "predicted_t_full": 1666.6666666666672,
+     "lwr_t_full": 1666.6666666666672,
+     "sq_t_full_dt0": 2866.6666666666674,
+     "reached_in_lwr": true,
+     "t_drop": 3922.5,
+     "lwr_t_drop": 3920.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1465.0,
+     "predicted_t_full": 1453.3333333333337,
+     "lwr_t_full": 1453.3333333333337,
+     "sq_t_full_dt0": 2413.333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3845.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1245.0,
+     "predicted_t_full": 1240.0000000000005,
+     "lwr_t_full": 1240.0000000000005,
+     "sq_t_full_dt0": 1960.0000000000005,
+     "reached_in_lwr": true,
+     "t_drop": 3767.5,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 23,
+     "predicted_load": 22.000000000000004,
+     "t_full": 1022.5,
+     "predicted_t_full": 1026.666666666667,
+     "lwr_t_full": 1026.666666666667,
+     "sq_t_full_dt0": 1506.666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3685.0,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 22,
+     "predicted_load": 22.000000000000004,
+     "t_full": 795.0,
+     "predicted_t_full": 813.3333333333335,
+     "lwr_t_full": 813.3333333333335,
+     "sq_t_full_dt0": 1053.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3607.5,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     2107.5,
+     2093.333333333334,
+     true
+    ],
+    [
+     "load",
+     0,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     0,
+     4077.5,
+     4080.0,
+     true
+    ],
+    [
+     "onset",
+     1,
+     1905.0,
+     1880.0000000000007,
+     true
+    ],
+    [
+     "load",
+     1,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     1,
+     4000.0,
+     4000.0,
+     true
+    ],
+    [
+     "onset",
+     2,
+     1685.0,
+     1666.6666666666672,
+     true
+    ],
+    [
+     "load",
+     2,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     2,
+     3922.5,
+     3920.0,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1465.0,
+     1453.3333333333337,
+     true
+    ],
+    [
+     "load",
+     3,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     3,
+     3845.0,
+     3840.0,
+     true
+    ],
+    [
+     "onset",
+     4,
+     1245.0,
+     1240.0000000000005,
+     true
+    ],
+    [
+     "load",
+     4,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     4,
+     3767.5,
+     3760.0,
+     true
+    ],
+    [
+     "onset",
+     5,
+     1022.5,
+     1026.666666666667,
+     true
+    ],
+    [
+     "load",
+     5,
+     23,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     5,
+     3685.0,
+     3680.0,
+     true
+    ],
+    [
+     "onset",
+     6,
+     795.0,
+     813.3333333333335,
+     true
+    ],
+    [
+     "load",
+     6,
+     22,
+     22.000000000000004,
+     true
+    ],
+    [
+     "recovery",
+     6,
+     3607.5,
+     3600.0,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.225,
+     0.225,
+     true
+    ]
+   ],
+   "checks_passed": 22,
+   "checks_total": 22
+  },
+  {
+   "law": "point-queue-finite-response",
+   "w": 5.0,
+   "dt": 2.5,
+   "cut": 0.5,
+   "u_lwr": 0.5999999999999998,
+   "u_sq": 0.44117647058823517,
+   "k_b_L": 31.000000000000007,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.225,
+   "bottleneck_flow_expected": 0.225,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 8,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 2933.3333333333344,
+     "lwr_t_full": 2933.3333333333344,
+     "sq_t_full_dt0": 3773.3333333333344,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 6,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 2600.000000000001,
+     "lwr_t_full": 2600.000000000001,
+     "sq_t_full_dt0": 3320.000000000001,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 6,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 2266.6666666666674,
+     "lwr_t_full": 2266.6666666666674,
+     "sq_t_full_dt0": 2866.6666666666674,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 6,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 1933.333333333334,
+     "lwr_t_full": 1933.333333333334,
+     "sq_t_full_dt0": 2413.333333333334,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 6,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 1600.0000000000005,
+     "lwr_t_full": 1600.0000000000005,
+     "sq_t_full_dt0": 1960.0000000000005,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 6,
+     "predicted_load": 31.000000000000007,
+     "t_full": null,
+     "predicted_t_full": 1266.666666666667,
+     "lwr_t_full": 1266.666666666667,
+     "sq_t_full_dt0": 1506.666666666667,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 231,
+     "predicted_load": 31.000000000000007,
+     "t_full": 3582.5,
+     "predicted_t_full": 933.3333333333335,
+     "lwr_t_full": 933.3333333333335,
+     "sq_t_full_dt0": 1053.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3607.5,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "no_spillback",
+     null,
+     null,
+     null,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.225,
+     0.225,
+     true
+    ]
+   ],
+   "checks_passed": 2,
+   "checks_total": 2
+  },
+  {
+   "law": "spatial-queue-finite-response",
+   "w": 5.0,
+   "dt": 10.0,
+   "cut": 0.1,
+   "u_lwr": 1.5838509316770186,
+   "u_sq": 1.5,
+   "k_b_L": 38.2,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.045,
+   "bottleneck_flow_expected": 0.045000000000000005,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 40,
+     "predicted_load": 39.550000000000004,
+     "t_full": 1510.0,
+     "predicted_t_full": 1520.9803921568628,
+     "lwr_t_full": 1483.921568627451,
+     "sq_t_full_dt0": 1533.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3670.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 40,
+     "predicted_load": 39.550000000000004,
+     "t_full": 1390.0,
+     "predicted_t_full": 1389.4117647058824,
+     "lwr_t_full": 1357.6470588235293,
+     "sq_t_full_dt0": 1400.0,
+     "reached_in_lwr": true,
+     "t_drop": 3660.0,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 40,
+     "predicted_load": 39.550000000000004,
+     "t_full": 1260.0,
+     "predicted_t_full": 1257.843137254902,
+     "lwr_t_full": 1231.372549019608,
+     "sq_t_full_dt0": 1266.6666666666665,
+     "reached_in_lwr": true,
+     "t_drop": 3650.0,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 40,
+     "predicted_load": 39.550000000000004,
+     "t_full": 1130.0,
+     "predicted_t_full": 1126.2745098039218,
+     "lwr_t_full": 1105.0980392156862,
+     "sq_t_full_dt0": 1133.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3640.0,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 40,
+     "predicted_load": 39.550000000000004,
+     "t_full": 1000.0,
+     "predicted_t_full": 994.7058823529412,
+     "lwr_t_full": 978.8235294117646,
+     "sq_t_full_dt0": 1000.0,
+     "reached_in_lwr": true,
+     "t_drop": 3630.0,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 40,
+     "predicted_load": 39.550000000000004,
+     "t_full": 870.0,
+     "predicted_t_full": 863.1372549019609,
+     "lwr_t_full": 852.5490196078431,
+     "sq_t_full_dt0": 866.6666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3620.0,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 40,
+     "predicted_load": 39.550000000000004,
+     "t_full": 730.0,
+     "predicted_t_full": 731.5686274509804,
+     "lwr_t_full": 726.2745098039215,
+     "sq_t_full_dt0": 733.3333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     1510.0,
+     1520.9803921568628,
+     true
+    ],
+    [
+     "load",
+     0,
+     40,
+     39.550000000000004,
+     true
+    ],
+    [
+     "onset",
+     1,
+     1390.0,
+     1389.4117647058824,
+     true
+    ],
+    [
+     "load",
+     1,
+     40,
+     39.550000000000004,
+     true
+    ],
+    [
+     "onset",
+     2,
+     1260.0,
+     1257.843137254902,
+     true
+    ],
+    [
+     "load",
+     2,
+     40,
+     39.550000000000004,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1130.0,
+     1126.2745098039218,
+     true
+    ],
+    [
+     "load",
+     3,
+     40,
+     39.550000000000004,
+     true
+    ],
+    [
+     "onset",
+     4,
+     1000.0,
+     994.7058823529412,
+     true
+    ],
+    [
+     "load",
+     4,
+     40,
+     39.550000000000004,
+     true
+    ],
+    [
+     "onset",
+     5,
+     870.0,
+     863.1372549019609,
+     true
+    ],
+    [
+     "load",
+     5,
+     40,
+     39.550000000000004,
+     true
+    ],
+    [
+     "onset",
+     6,
+     730.0,
+     731.5686274509804,
+     true
+    ],
+    [
+     "load",
+     6,
+     40,
+     39.550000000000004,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.045,
+     0.045000000000000005,
+     true
+    ]
+   ],
+   "checks_passed": 15,
+   "checks_total": 15
+  },
+  {
+   "law": "kinematic-wave-holes-finite-response",
+   "w": 5.0,
+   "dt": 10.0,
+   "cut": 0.1,
+   "u_lwr": 1.5838509316770186,
+   "u_sq": 1.5,
+   "k_b_L": 38.2,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.045,
+   "bottleneck_flow_expected": 0.045000000000000005,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 1480.0,
+     "predicted_t_full": 1483.921568627451,
+     "lwr_t_full": 1483.921568627451,
+     "sq_t_full_dt0": 1533.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3820.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 1360.0,
+     "predicted_t_full": 1357.6470588235293,
+     "lwr_t_full": 1357.6470588235293,
+     "sq_t_full_dt0": 1400.0,
+     "reached_in_lwr": true,
+     "t_drop": 3790.0,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 1240.0,
+     "predicted_t_full": 1231.372549019608,
+     "lwr_t_full": 1231.372549019608,
+     "sq_t_full_dt0": 1266.6666666666665,
+     "reached_in_lwr": true,
+     "t_drop": 3760.0,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 1110.0,
+     "predicted_t_full": 1105.0980392156862,
+     "lwr_t_full": 1105.0980392156862,
+     "sq_t_full_dt0": 1133.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3730.0,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 980.0,
+     "predicted_t_full": 978.8235294117646,
+     "lwr_t_full": 978.8235294117646,
+     "sq_t_full_dt0": 1000.0,
+     "reached_in_lwr": true,
+     "t_drop": 3690.0,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 860.0,
+     "predicted_t_full": 852.5490196078431,
+     "lwr_t_full": 852.5490196078431,
+     "sq_t_full_dt0": 866.6666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3650.0,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 730.0,
+     "predicted_t_full": 726.2745098039215,
+     "lwr_t_full": 726.2745098039215,
+     "sq_t_full_dt0": 733.3333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     1480.0,
+     1483.921568627451,
+     true
+    ],
+    [
+     "load",
+     0,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     0,
+     3820.0,
+     3840.0,
+     true
+    ],
+    [
+     "onset",
+     1,
+     1360.0,
+     1357.6470588235293,
+     true
+    ],
+    [
+     "load",
+     1,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     1,
+     3790.0,
+     3800.0,
+     true
+    ],
+    [
+     "onset",
+     2,
+     1240.0,
+     1231.372549019608,
+     true
+    ],
+    [
+     "load",
+     2,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     2,
+     3760.0,
+     3760.0,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1110.0,
+     1105.0980392156862,
+     true
+    ],
+    [
+     "load",
+     3,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     3,
+     3730.0,
+     3720.0,
+     true
+    ],
+    [
+     "onset",
+     4,
+     980.0,
+     978.8235294117646,
+     true
+    ],
+    [
+     "load",
+     4,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     4,
+     3690.0,
+     3680.0,
+     true
+    ],
+    [
+     "onset",
+     5,
+     860.0,
+     852.5490196078431,
+     true
+    ],
+    [
+     "load",
+     5,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     5,
+     3650.0,
+     3640.0,
+     true
+    ],
+    [
+     "onset",
+     6,
+     730.0,
+     726.2745098039215,
+     true
+    ],
+    [
+     "load",
+     6,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     6,
+     3610.0,
+     3600.0,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.045,
+     0.045000000000000005,
+     true
+    ]
+   ],
+   "checks_passed": 22,
+   "checks_total": 22
+  },
+  {
+   "law": "kinematic-wave-holes-finite-response",
+   "w": 2.5,
+   "dt": 10.0,
+   "cut": 0.1,
+   "u_lwr": 1.6776315789473686,
+   "u_sq": 1.5,
+   "k_b_L": 36.4,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.045,
+   "bottleneck_flow_expected": 0.045000000000000005,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 1430.0,
+     "predicted_t_full": 1434.5098039215686,
+     "lwr_t_full": 1434.5098039215686,
+     "sq_t_full_dt0": 1533.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 4070.0,
+     "lwr_t_drop": 4080.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 1320.0,
+     "predicted_t_full": 1315.2941176470588,
+     "lwr_t_full": 1315.2941176470588,
+     "sq_t_full_dt0": 1400.0,
+     "reached_in_lwr": true,
+     "t_drop": 4000.0,
+     "lwr_t_drop": 4000.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 1200.0,
+     "predicted_t_full": 1196.078431372549,
+     "lwr_t_full": 1196.078431372549,
+     "sq_t_full_dt0": 1266.6666666666665,
+     "reached_in_lwr": true,
+     "t_drop": 3930.0,
+     "lwr_t_drop": 3920.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 1080.0,
+     "predicted_t_full": 1076.862745098039,
+     "lwr_t_full": 1076.862745098039,
+     "sq_t_full_dt0": 1133.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3850.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 960.0,
+     "predicted_t_full": 957.6470588235294,
+     "lwr_t_full": 957.6470588235294,
+     "sq_t_full_dt0": 1000.0,
+     "reached_in_lwr": true,
+     "t_drop": 3770.0,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 840.0,
+     "predicted_t_full": 838.4313725490196,
+     "lwr_t_full": 838.4313725490196,
+     "sq_t_full_dt0": 866.6666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3690.0,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 720.0,
+     "predicted_t_full": 719.2156862745098,
+     "lwr_t_full": 719.2156862745098,
+     "sq_t_full_dt0": 733.3333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     1430.0,
+     1434.5098039215686,
+     true
+    ],
+    [
+     "load",
+     0,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     0,
+     4070.0,
+     4080.0,
+     true
+    ],
+    [
+     "onset",
+     1,
+     1320.0,
+     1315.2941176470588,
+     true
+    ],
+    [
+     "load",
+     1,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     1,
+     4000.0,
+     4000.0,
+     true
+    ],
+    [
+     "onset",
+     2,
+     1200.0,
+     1196.078431372549,
+     true
+    ],
+    [
+     "load",
+     2,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     2,
+     3930.0,
+     3920.0,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1080.0,
+     1076.862745098039,
+     true
+    ],
+    [
+     "load",
+     3,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     3,
+     3850.0,
+     3840.0,
+     true
+    ],
+    [
+     "onset",
+     4,
+     960.0,
+     957.6470588235294,
+     true
+    ],
+    [
+     "load",
+     4,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     4,
+     3770.0,
+     3760.0,
+     true
+    ],
+    [
+     "onset",
+     5,
+     840.0,
+     838.4313725490196,
+     true
+    ],
+    [
+     "load",
+     5,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     5,
+     3690.0,
+     3680.0,
+     true
+    ],
+    [
+     "onset",
+     6,
+     720.0,
+     719.2156862745098,
+     true
+    ],
+    [
+     "load",
+     6,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     6,
+     3610.0,
+     3600.0,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.045,
+     0.045000000000000005,
+     true
+    ]
+   ],
+   "checks_passed": 22,
+   "checks_total": 22
+  },
+  {
+   "law": "point-queue-finite-response",
+   "w": 5.0,
+   "dt": 10.0,
+   "cut": 0.1,
+   "u_lwr": 1.5838509316770186,
+   "u_sq": 1.5,
+   "k_b_L": 38.2,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.045,
+   "bottleneck_flow_expected": 0.045000000000000005,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 9,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 1483.921568627451,
+     "lwr_t_full": 1483.921568627451,
+     "sq_t_full_dt0": 1533.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 7,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 1357.6470588235293,
+     "lwr_t_full": 1357.6470588235293,
+     "sq_t_full_dt0": 1400.0,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 6,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 1231.372549019608,
+     "lwr_t_full": 1231.372549019608,
+     "sq_t_full_dt0": 1266.6666666666665,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 6,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 1105.0980392156862,
+     "lwr_t_full": 1105.0980392156862,
+     "sq_t_full_dt0": 1133.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 6,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 978.8235294117646,
+     "lwr_t_full": 978.8235294117646,
+     "sq_t_full_dt0": 1000.0,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 6,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 852.5490196078431,
+     "lwr_t_full": 852.5490196078431,
+     "sq_t_full_dt0": 866.6666666666667,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 771,
+     "predicted_load": 38.2,
+     "t_full": 3600.0,
+     "predicted_t_full": 726.2745098039215,
+     "lwr_t_full": 726.2745098039215,
+     "sq_t_full_dt0": 733.3333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "no_spillback",
+     null,
+     null,
+     null,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.045,
+     0.045000000000000005,
+     true
+    ]
+   ],
+   "checks_passed": 2,
+   "checks_total": 2
+  },
+  {
+   "law": "spatial-queue-finite-response",
+   "w": 5.0,
+   "dt": 5.0,
+   "cut": 0.1,
+   "u_lwr": 1.5838509316770186,
+   "u_sq": 1.5,
+   "k_b_L": 38.2,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.045,
+   "bottleneck_flow_expected": 0.045000000000000005,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 40,
+     "predicted_load": 39.775000000000006,
+     "t_full": 1510.0,
+     "predicted_t_full": 1527.1568627450984,
+     "lwr_t_full": 1483.921568627451,
+     "sq_t_full_dt0": 1533.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3635.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 40,
+     "predicted_load": 39.775000000000006,
+     "t_full": 1380.0,
+     "predicted_t_full": 1394.7058823529414,
+     "lwr_t_full": 1357.6470588235293,
+     "sq_t_full_dt0": 1400.0,
+     "reached_in_lwr": true,
+     "t_drop": 3630.0,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 40,
+     "predicted_load": 39.775000000000006,
+     "t_full": 1255.0,
+     "predicted_t_full": 1262.2549019607845,
+     "lwr_t_full": 1231.372549019608,
+     "sq_t_full_dt0": 1266.6666666666665,
+     "reached_in_lwr": true,
+     "t_drop": 3625.0,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 40,
+     "predicted_load": 39.775000000000006,
+     "t_full": 1120.0,
+     "predicted_t_full": 1129.8039215686276,
+     "lwr_t_full": 1105.0980392156862,
+     "sq_t_full_dt0": 1133.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3620.0,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 40,
+     "predicted_load": 39.775000000000006,
+     "t_full": 990.0,
+     "predicted_t_full": 997.3529411764707,
+     "lwr_t_full": 978.8235294117646,
+     "sq_t_full_dt0": 1000.0,
+     "reached_in_lwr": true,
+     "t_drop": 3615.0,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 40,
+     "predicted_load": 39.775000000000006,
+     "t_full": 860.0,
+     "predicted_t_full": 864.9019607843138,
+     "lwr_t_full": 852.5490196078431,
+     "sq_t_full_dt0": 866.6666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 40,
+     "predicted_load": 39.775000000000006,
+     "t_full": 730.0,
+     "predicted_t_full": 732.4509803921569,
+     "lwr_t_full": 726.2745098039215,
+     "sq_t_full_dt0": 733.3333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3605.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     1510.0,
+     1527.1568627450984,
+     true
+    ],
+    [
+     "load",
+     0,
+     40,
+     39.775000000000006,
+     true
+    ],
+    [
+     "onset",
+     1,
+     1380.0,
+     1394.7058823529414,
+     true
+    ],
+    [
+     "load",
+     1,
+     40,
+     39.775000000000006,
+     true
+    ],
+    [
+     "onset",
+     2,
+     1255.0,
+     1262.2549019607845,
+     true
+    ],
+    [
+     "load",
+     2,
+     40,
+     39.775000000000006,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1120.0,
+     1129.8039215686276,
+     true
+    ],
+    [
+     "load",
+     3,
+     40,
+     39.775000000000006,
+     true
+    ],
+    [
+     "onset",
+     4,
+     990.0,
+     997.3529411764707,
+     true
+    ],
+    [
+     "load",
+     4,
+     40,
+     39.775000000000006,
+     true
+    ],
+    [
+     "onset",
+     5,
+     860.0,
+     864.9019607843138,
+     true
+    ],
+    [
+     "load",
+     5,
+     40,
+     39.775000000000006,
+     true
+    ],
+    [
+     "onset",
+     6,
+     730.0,
+     732.4509803921569,
+     true
+    ],
+    [
+     "load",
+     6,
+     40,
+     39.775000000000006,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.045,
+     0.045000000000000005,
+     true
+    ]
+   ],
+   "checks_passed": 15,
+   "checks_total": 15
+  },
+  {
+   "law": "kinematic-wave-holes-finite-response",
+   "w": 5.0,
+   "dt": 5.0,
+   "cut": 0.1,
+   "u_lwr": 1.5838509316770186,
+   "u_sq": 1.5,
+   "k_b_L": 38.2,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.045,
+   "bottleneck_flow_expected": 0.045000000000000005,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 1470.0,
+     "predicted_t_full": 1483.921568627451,
+     "lwr_t_full": 1483.921568627451,
+     "sq_t_full_dt0": 1533.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3825.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 1350.0,
+     "predicted_t_full": 1357.6470588235293,
+     "lwr_t_full": 1357.6470588235293,
+     "sq_t_full_dt0": 1400.0,
+     "reached_in_lwr": true,
+     "t_drop": 3790.0,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 1225.0,
+     "predicted_t_full": 1231.372549019608,
+     "lwr_t_full": 1231.372549019608,
+     "sq_t_full_dt0": 1266.6666666666665,
+     "reached_in_lwr": true,
+     "t_drop": 3755.0,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 1100.0,
+     "predicted_t_full": 1105.0980392156862,
+     "lwr_t_full": 1105.0980392156862,
+     "sq_t_full_dt0": 1133.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3720.0,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 975.0,
+     "predicted_t_full": 978.8235294117646,
+     "lwr_t_full": 978.8235294117646,
+     "sq_t_full_dt0": 1000.0,
+     "reached_in_lwr": true,
+     "t_drop": 3685.0,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 850.0,
+     "predicted_t_full": 852.5490196078431,
+     "lwr_t_full": 852.5490196078431,
+     "sq_t_full_dt0": 866.6666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3645.0,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 725.0,
+     "predicted_t_full": 726.2745098039215,
+     "lwr_t_full": 726.2745098039215,
+     "sq_t_full_dt0": 733.3333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3605.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     1470.0,
+     1483.921568627451,
+     true
+    ],
+    [
+     "load",
+     0,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     0,
+     3825.0,
+     3840.0,
+     true
+    ],
+    [
+     "onset",
+     1,
+     1350.0,
+     1357.6470588235293,
+     true
+    ],
+    [
+     "load",
+     1,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     1,
+     3790.0,
+     3800.0,
+     true
+    ],
+    [
+     "onset",
+     2,
+     1225.0,
+     1231.372549019608,
+     true
+    ],
+    [
+     "load",
+     2,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     2,
+     3755.0,
+     3760.0,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1100.0,
+     1105.0980392156862,
+     true
+    ],
+    [
+     "load",
+     3,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     3,
+     3720.0,
+     3720.0,
+     true
+    ],
+    [
+     "onset",
+     4,
+     975.0,
+     978.8235294117646,
+     true
+    ],
+    [
+     "load",
+     4,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     4,
+     3685.0,
+     3680.0,
+     true
+    ],
+    [
+     "onset",
+     5,
+     850.0,
+     852.5490196078431,
+     true
+    ],
+    [
+     "load",
+     5,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     5,
+     3645.0,
+     3640.0,
+     true
+    ],
+    [
+     "onset",
+     6,
+     725.0,
+     726.2745098039215,
+     true
+    ],
+    [
+     "load",
+     6,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     6,
+     3605.0,
+     3600.0,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.045,
+     0.045000000000000005,
+     true
+    ]
+   ],
+   "checks_passed": 22,
+   "checks_total": 22
+  },
+  {
+   "law": "kinematic-wave-holes-finite-response",
+   "w": 2.5,
+   "dt": 5.0,
+   "cut": 0.1,
+   "u_lwr": 1.6776315789473686,
+   "u_sq": 1.5,
+   "k_b_L": 36.4,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.045,
+   "bottleneck_flow_expected": 0.045000000000000005,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 1420.0,
+     "predicted_t_full": 1434.5098039215686,
+     "lwr_t_full": 1434.5098039215686,
+     "sq_t_full_dt0": 1533.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 4065.0,
+     "lwr_t_drop": 4080.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 1310.0,
+     "predicted_t_full": 1315.2941176470588,
+     "lwr_t_full": 1315.2941176470588,
+     "sq_t_full_dt0": 1400.0,
+     "reached_in_lwr": true,
+     "t_drop": 3990.0,
+     "lwr_t_drop": 4000.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 1190.0,
+     "predicted_t_full": 1196.078431372549,
+     "lwr_t_full": 1196.078431372549,
+     "sq_t_full_dt0": 1266.6666666666665,
+     "reached_in_lwr": true,
+     "t_drop": 3915.0,
+     "lwr_t_drop": 3920.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 1070.0,
+     "predicted_t_full": 1076.862745098039,
+     "lwr_t_full": 1076.862745098039,
+     "sq_t_full_dt0": 1133.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3840.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 955.0,
+     "predicted_t_full": 957.6470588235294,
+     "lwr_t_full": 957.6470588235294,
+     "sq_t_full_dt0": 1000.0,
+     "reached_in_lwr": true,
+     "t_drop": 3765.0,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 835.0,
+     "predicted_t_full": 838.4313725490196,
+     "lwr_t_full": 838.4313725490196,
+     "sq_t_full_dt0": 866.6666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3685.0,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 715.0,
+     "predicted_t_full": 719.2156862745098,
+     "lwr_t_full": 719.2156862745098,
+     "sq_t_full_dt0": 733.3333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3605.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     1420.0,
+     1434.5098039215686,
+     true
+    ],
+    [
+     "load",
+     0,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     0,
+     4065.0,
+     4080.0,
+     true
+    ],
+    [
+     "onset",
+     1,
+     1310.0,
+     1315.2941176470588,
+     true
+    ],
+    [
+     "load",
+     1,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     1,
+     3990.0,
+     4000.0,
+     true
+    ],
+    [
+     "onset",
+     2,
+     1190.0,
+     1196.078431372549,
+     true
+    ],
+    [
+     "load",
+     2,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     2,
+     3915.0,
+     3920.0,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1070.0,
+     1076.862745098039,
+     true
+    ],
+    [
+     "load",
+     3,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     3,
+     3840.0,
+     3840.0,
+     true
+    ],
+    [
+     "onset",
+     4,
+     955.0,
+     957.6470588235294,
+     true
+    ],
+    [
+     "load",
+     4,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     4,
+     3765.0,
+     3760.0,
+     true
+    ],
+    [
+     "onset",
+     5,
+     835.0,
+     838.4313725490196,
+     true
+    ],
+    [
+     "load",
+     5,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     5,
+     3685.0,
+     3680.0,
+     true
+    ],
+    [
+     "onset",
+     6,
+     715.0,
+     719.2156862745098,
+     true
+    ],
+    [
+     "load",
+     6,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     6,
+     3605.0,
+     3600.0,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.045,
+     0.045000000000000005,
+     true
+    ]
+   ],
+   "checks_passed": 22,
+   "checks_total": 22
+  },
+  {
+   "law": "point-queue-finite-response",
+   "w": 5.0,
+   "dt": 5.0,
+   "cut": 0.1,
+   "u_lwr": 1.5838509316770186,
+   "u_sq": 1.5,
+   "k_b_L": 38.2,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.045,
+   "bottleneck_flow_expected": 0.045000000000000005,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 8,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 1483.921568627451,
+     "lwr_t_full": 1483.921568627451,
+     "sq_t_full_dt0": 1533.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 7,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 1357.6470588235293,
+     "lwr_t_full": 1357.6470588235293,
+     "sq_t_full_dt0": 1400.0,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 7,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 1231.372549019608,
+     "lwr_t_full": 1231.372549019608,
+     "sq_t_full_dt0": 1266.6666666666665,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 7,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 1105.0980392156862,
+     "lwr_t_full": 1105.0980392156862,
+     "sq_t_full_dt0": 1133.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 7,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 978.8235294117646,
+     "lwr_t_full": 978.8235294117646,
+     "sq_t_full_dt0": 1000.0,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 7,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 852.5490196078431,
+     "lwr_t_full": 852.5490196078431,
+     "sq_t_full_dt0": 866.6666666666667,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 771,
+     "predicted_load": 38.2,
+     "t_full": 3595.0,
+     "predicted_t_full": 726.2745098039215,
+     "lwr_t_full": 726.2745098039215,
+     "sq_t_full_dt0": 733.3333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "no_spillback",
+     null,
+     null,
+     null,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.045,
+     0.045000000000000005,
+     true
+    ]
+   ],
+   "checks_passed": 2,
+   "checks_total": 2
+  },
+  {
+   "law": "spatial-queue-finite-response",
+   "w": 5.0,
+   "dt": 2.5,
+   "cut": 0.1,
+   "u_lwr": 1.5838509316770186,
+   "u_sq": 1.5,
+   "k_b_L": 38.2,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.045,
+   "bottleneck_flow_expected": 0.045000000000000005,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 40,
+     "predicted_load": 39.8875,
+     "t_full": 1520.0,
+     "predicted_t_full": 1530.245098039216,
+     "lwr_t_full": 1483.921568627451,
+     "sq_t_full_dt0": 1533.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3617.5,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 40,
+     "predicted_load": 39.8875,
+     "t_full": 1395.0,
+     "predicted_t_full": 1397.3529411764707,
+     "lwr_t_full": 1357.6470588235293,
+     "sq_t_full_dt0": 1400.0,
+     "reached_in_lwr": true,
+     "t_drop": 3615.0,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 40,
+     "predicted_load": 39.8875,
+     "t_full": 1262.5,
+     "predicted_t_full": 1264.4607843137255,
+     "lwr_t_full": 1231.372549019608,
+     "sq_t_full_dt0": 1266.6666666666665,
+     "reached_in_lwr": true,
+     "t_drop": 3612.5,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 40,
+     "predicted_load": 39.8875,
+     "t_full": 1130.0,
+     "predicted_t_full": 1131.5686274509803,
+     "lwr_t_full": 1105.0980392156862,
+     "sq_t_full_dt0": 1133.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3610.0,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 40,
+     "predicted_load": 39.8875,
+     "t_full": 995.0,
+     "predicted_t_full": 998.6764705882354,
+     "lwr_t_full": 978.8235294117646,
+     "sq_t_full_dt0": 1000.0,
+     "reached_in_lwr": true,
+     "t_drop": 3607.5,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 40,
+     "predicted_load": 39.8875,
+     "t_full": 862.5,
+     "predicted_t_full": 865.7843137254902,
+     "lwr_t_full": 852.5490196078431,
+     "sq_t_full_dt0": 866.6666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3605.0,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 40,
+     "predicted_load": 39.8875,
+     "t_full": 730.0,
+     "predicted_t_full": 732.8921568627451,
+     "lwr_t_full": 726.2745098039215,
+     "sq_t_full_dt0": 733.3333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3602.5,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     1520.0,
+     1530.245098039216,
+     true
+    ],
+    [
+     "load",
+     0,
+     40,
+     39.8875,
+     true
+    ],
+    [
+     "onset",
+     1,
+     1395.0,
+     1397.3529411764707,
+     true
+    ],
+    [
+     "load",
+     1,
+     40,
+     39.8875,
+     true
+    ],
+    [
+     "onset",
+     2,
+     1262.5,
+     1264.4607843137255,
+     true
+    ],
+    [
+     "load",
+     2,
+     40,
+     39.8875,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1130.0,
+     1131.5686274509803,
+     true
+    ],
+    [
+     "load",
+     3,
+     40,
+     39.8875,
+     true
+    ],
+    [
+     "onset",
+     4,
+     995.0,
+     998.6764705882354,
+     true
+    ],
+    [
+     "load",
+     4,
+     40,
+     39.8875,
+     true
+    ],
+    [
+     "onset",
+     5,
+     862.5,
+     865.7843137254902,
+     true
+    ],
+    [
+     "load",
+     5,
+     40,
+     39.8875,
+     true
+    ],
+    [
+     "onset",
+     6,
+     730.0,
+     732.8921568627451,
+     true
+    ],
+    [
+     "load",
+     6,
+     40,
+     39.8875,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.045,
+     0.045000000000000005,
+     true
+    ]
+   ],
+   "checks_passed": 15,
+   "checks_total": 15
+  },
+  {
+   "law": "kinematic-wave-holes-finite-response",
+   "w": 5.0,
+   "dt": 2.5,
+   "cut": 0.1,
+   "u_lwr": 1.5838509316770186,
+   "u_sq": 1.5,
+   "k_b_L": 38.2,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.045,
+   "bottleneck_flow_expected": 0.045000000000000005,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 1480.0,
+     "predicted_t_full": 1483.921568627451,
+     "lwr_t_full": 1483.921568627451,
+     "sq_t_full_dt0": 1533.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3832.5,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 1360.0,
+     "predicted_t_full": 1357.6470588235293,
+     "lwr_t_full": 1357.6470588235293,
+     "sq_t_full_dt0": 1400.0,
+     "reached_in_lwr": true,
+     "t_drop": 3795.0,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 1232.5,
+     "predicted_t_full": 1231.372549019608,
+     "lwr_t_full": 1231.372549019608,
+     "sq_t_full_dt0": 1266.6666666666665,
+     "reached_in_lwr": true,
+     "t_drop": 3757.5,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 1105.0,
+     "predicted_t_full": 1105.0980392156862,
+     "lwr_t_full": 1105.0980392156862,
+     "sq_t_full_dt0": 1133.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3720.0,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 980.0,
+     "predicted_t_full": 978.8235294117646,
+     "lwr_t_full": 978.8235294117646,
+     "sq_t_full_dt0": 1000.0,
+     "reached_in_lwr": true,
+     "t_drop": 3682.5,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 852.5,
+     "predicted_t_full": 852.5490196078431,
+     "lwr_t_full": 852.5490196078431,
+     "sq_t_full_dt0": 866.6666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3642.5,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 39,
+     "predicted_load": 38.2,
+     "t_full": 725.0,
+     "predicted_t_full": 726.2745098039215,
+     "lwr_t_full": 726.2745098039215,
+     "sq_t_full_dt0": 733.3333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3602.5,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     1480.0,
+     1483.921568627451,
+     true
+    ],
+    [
+     "load",
+     0,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     0,
+     3832.5,
+     3840.0,
+     true
+    ],
+    [
+     "onset",
+     1,
+     1360.0,
+     1357.6470588235293,
+     true
+    ],
+    [
+     "load",
+     1,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     1,
+     3795.0,
+     3800.0,
+     true
+    ],
+    [
+     "onset",
+     2,
+     1232.5,
+     1231.372549019608,
+     true
+    ],
+    [
+     "load",
+     2,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     2,
+     3757.5,
+     3760.0,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1105.0,
+     1105.0980392156862,
+     true
+    ],
+    [
+     "load",
+     3,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     3,
+     3720.0,
+     3720.0,
+     true
+    ],
+    [
+     "onset",
+     4,
+     980.0,
+     978.8235294117646,
+     true
+    ],
+    [
+     "load",
+     4,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     4,
+     3682.5,
+     3680.0,
+     true
+    ],
+    [
+     "onset",
+     5,
+     852.5,
+     852.5490196078431,
+     true
+    ],
+    [
+     "load",
+     5,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     5,
+     3642.5,
+     3640.0,
+     true
+    ],
+    [
+     "onset",
+     6,
+     725.0,
+     726.2745098039215,
+     true
+    ],
+    [
+     "load",
+     6,
+     39,
+     38.2,
+     true
+    ],
+    [
+     "recovery",
+     6,
+     3602.5,
+     3600.0,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.045,
+     0.045000000000000005,
+     true
+    ]
+   ],
+   "checks_passed": 22,
+   "checks_total": 22
+  },
+  {
+   "law": "kinematic-wave-holes-finite-response",
+   "w": 2.5,
+   "dt": 2.5,
+   "cut": 0.1,
+   "u_lwr": 1.6776315789473686,
+   "u_sq": 1.5,
+   "k_b_L": 36.4,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.045,
+   "bottleneck_flow_expected": 0.045000000000000005,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 1430.0,
+     "predicted_t_full": 1434.5098039215686,
+     "lwr_t_full": 1434.5098039215686,
+     "sq_t_full_dt0": 1533.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 4072.5,
+     "lwr_t_drop": 4080.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 1315.0,
+     "predicted_t_full": 1315.2941176470588,
+     "lwr_t_full": 1315.2941176470588,
+     "sq_t_full_dt0": 1400.0,
+     "reached_in_lwr": true,
+     "t_drop": 3995.0,
+     "lwr_t_drop": 4000.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 1195.0,
+     "predicted_t_full": 1196.078431372549,
+     "lwr_t_full": 1196.078431372549,
+     "sq_t_full_dt0": 1266.6666666666665,
+     "reached_in_lwr": true,
+     "t_drop": 3917.5,
+     "lwr_t_drop": 3920.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 1075.0,
+     "predicted_t_full": 1076.862745098039,
+     "lwr_t_full": 1076.862745098039,
+     "sq_t_full_dt0": 1133.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": 3840.0,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 955.0,
+     "predicted_t_full": 957.6470588235294,
+     "lwr_t_full": 957.6470588235294,
+     "sq_t_full_dt0": 1000.0,
+     "reached_in_lwr": true,
+     "t_drop": 3762.5,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 835.0,
+     "predicted_t_full": 838.4313725490196,
+     "lwr_t_full": 838.4313725490196,
+     "sq_t_full_dt0": 866.6666666666667,
+     "reached_in_lwr": true,
+     "t_drop": 3682.5,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 37,
+     "predicted_load": 36.4,
+     "t_full": 720.0,
+     "predicted_t_full": 719.2156862745098,
+     "lwr_t_full": 719.2156862745098,
+     "sq_t_full_dt0": 733.3333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3602.5,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "onset",
+     0,
+     1430.0,
+     1434.5098039215686,
+     true
+    ],
+    [
+     "load",
+     0,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     0,
+     4072.5,
+     4080.0,
+     true
+    ],
+    [
+     "onset",
+     1,
+     1315.0,
+     1315.2941176470588,
+     true
+    ],
+    [
+     "load",
+     1,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     1,
+     3995.0,
+     4000.0,
+     true
+    ],
+    [
+     "onset",
+     2,
+     1195.0,
+     1196.078431372549,
+     true
+    ],
+    [
+     "load",
+     2,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     2,
+     3917.5,
+     3920.0,
+     true
+    ],
+    [
+     "onset",
+     3,
+     1075.0,
+     1076.862745098039,
+     true
+    ],
+    [
+     "load",
+     3,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     3,
+     3840.0,
+     3840.0,
+     true
+    ],
+    [
+     "onset",
+     4,
+     955.0,
+     957.6470588235294,
+     true
+    ],
+    [
+     "load",
+     4,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     4,
+     3762.5,
+     3760.0,
+     true
+    ],
+    [
+     "onset",
+     5,
+     835.0,
+     838.4313725490196,
+     true
+    ],
+    [
+     "load",
+     5,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     5,
+     3682.5,
+     3680.0,
+     true
+    ],
+    [
+     "onset",
+     6,
+     720.0,
+     719.2156862745098,
+     true
+    ],
+    [
+     "load",
+     6,
+     37,
+     36.4,
+     true
+    ],
+    [
+     "recovery",
+     6,
+     3602.5,
+     3600.0,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.045,
+     0.045000000000000005,
+     true
+    ]
+   ],
+   "checks_passed": 22,
+   "checks_total": 22
+  },
+  {
+   "law": "point-queue-finite-response",
+   "w": 5.0,
+   "dt": 2.5,
+   "cut": 0.1,
+   "u_lwr": 1.5838509316770186,
+   "u_sq": 1.5,
+   "k_b_L": 38.2,
+   "k_j_L": 40.0,
+   "bottleneck_flow_measured": 0.045,
+   "bottleneck_flow_expected": 0.045000000000000005,
+   "links": [
+    {
+     "link": 0,
+     "distance_up_m": 1400.0,
+     "distance_down_m": 1200.0,
+     "plateau": 8,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 1483.921568627451,
+     "lwr_t_full": 1483.921568627451,
+     "sq_t_full_dt0": 1533.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3840.0
+    },
+    {
+     "link": 1,
+     "distance_up_m": 1200.0,
+     "distance_down_m": 1000.0,
+     "plateau": 6,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 1357.6470588235293,
+     "lwr_t_full": 1357.6470588235293,
+     "sq_t_full_dt0": 1400.0,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3800.0
+    },
+    {
+     "link": 2,
+     "distance_up_m": 1000.0,
+     "distance_down_m": 800.0,
+     "plateau": 6,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 1231.372549019608,
+     "lwr_t_full": 1231.372549019608,
+     "sq_t_full_dt0": 1266.6666666666665,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3760.0
+    },
+    {
+     "link": 3,
+     "distance_up_m": 800.0,
+     "distance_down_m": 600.0,
+     "plateau": 6,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 1105.0980392156862,
+     "lwr_t_full": 1105.0980392156862,
+     "sq_t_full_dt0": 1133.3333333333335,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3720.0
+    },
+    {
+     "link": 4,
+     "distance_up_m": 600.0,
+     "distance_down_m": 400.0,
+     "plateau": 6,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 978.8235294117646,
+     "lwr_t_full": 978.8235294117646,
+     "sq_t_full_dt0": 1000.0,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3680.0
+    },
+    {
+     "link": 5,
+     "distance_up_m": 400.0,
+     "distance_down_m": 200.0,
+     "plateau": 6,
+     "predicted_load": 38.2,
+     "t_full": null,
+     "predicted_t_full": 852.5490196078431,
+     "lwr_t_full": 852.5490196078431,
+     "sq_t_full_dt0": 866.6666666666667,
+     "reached_in_lwr": true,
+     "t_drop": null,
+     "lwr_t_drop": 3640.0
+    },
+    {
+     "link": 6,
+     "distance_up_m": 200.0,
+     "distance_down_m": 0.0,
+     "plateau": 771,
+     "predicted_load": 38.2,
+     "t_full": 3595.0,
+     "predicted_t_full": 726.2745098039215,
+     "lwr_t_full": 726.2745098039215,
+     "sq_t_full_dt0": 733.3333333333334,
+     "reached_in_lwr": true,
+     "t_drop": 3607.5,
+     "lwr_t_drop": 3600.0
+    }
+   ],
+   "checks": [
+    [
+     "no_spillback",
+     null,
+     null,
+     null,
+     true
+    ],
+    [
+     "bottleneck_flow",
+     null,
+     0.045,
+     0.045000000000000005,
+     true
+    ]
+   ],
+   "checks_passed": 2,
+   "checks_total": 2
+  }
+ ],
+ "merge": {
+  "crossings": [
+   660,
+   1980
+  ],
+  "expected_progressive_filling": [
+   660.0,
+   1980.0000000000002
+  ],
+  "pass": true
+ },
+ "diverge": {
+  "branch_b_capacity_cars": 3,
+  "branch_b_entries_during_red": 2,
+  "approach_exits_to_a_after_blocking": 0,
+  "pass": true
+ },
+ "free_traversal": {
+  "rows_len_vmax_v0_qim_rk4": [
+   [
+    50.0,
+    14.0,
+    0.0,
+    7.828450725594292,
+    7.82845073903816
+   ],
+   [
+    50.0,
+    14.0,
+    5.0,
+    5.973166935315068,
+    5.973166950391965
+   ],
+   [
+    50.0,
+    14.0,
+    10.0,
+    5.0,
+    5.000000000000142
+   ],
+   [
+    123.6,
+    8.24,
+    0.0,
+    17.545002717023543,
+    17.5450027372438
+   ],
+   [
+    123.6,
+    8.24,
+    5.0,
+    15.786114180102873,
+    15.786114196475658
+   ],
+   [
+    123.6,
+    8.24,
+    10.0,
+    14.573108020095038,
+    14.573108011203646
+   ],
+   [
+    200.0,
+    6.72,
+    0.0,
+    32.037142597567275,
+    32.03714262238482
+   ],
+   [
+    200.0,
+    6.72,
+    5.0,
+    30.273809387252204,
+    30.27380939793081
+   ],
+   [
+    200.0,
+    6.72,
+    10.0,
+    28.78571483373379,
+    28.785714813408685
+   ],
+   [
+    290.4,
+    16.56,
+    0.0,
+    31.939999584234045,
+    31.93999960091675
+   ],
+   [
+    290.4,
+    16.56,
+    5.0,
+    30.06499969581914,
+    30.064999712499485
+   ],
+   [
+    290.4,
+    16.56,
+    10.0,
+    29.039999999999996,
+    29.040000000024417
+   ]
+  ],
+  "max_rel_diff": 2.5241044202212103e-09,
+  "pass": true
+ },
+ "finite_storage": {
+  "expected_cars": 7,
+  "peaks": {
+   "kinematic-wave-holes-finite-response": 7,
+   "point-queue-finite-response": 20,
+   "spatial-queue-finite-response": 7
+  },
+  "pass": true
+ },
+ "results": {
+  "corridor": false,
+  "merge": true,
+  "diverge": true,
+  "free_traversal": true,
+  "finite_storage": true
+ }
+}
