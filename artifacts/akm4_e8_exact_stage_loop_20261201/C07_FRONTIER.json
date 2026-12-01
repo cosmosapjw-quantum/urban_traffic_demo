@@ -1,0 +1,61 @@
+{
+  "original_exact_identity_preserved": true,
+  "original_accepted_steps": 1,
+  "first_time_s": 25760,
+  "first_row_limit": 96770122,
+  "accepted_rows": 95601045,
+  "original_road_allowance": 4533507191,
+  "first_road_allowance": 4644965895,
+  "first_capture": {
+    "calls": 1,
+    "exceeded": 0,
+    "limit_at_max": 6442450944,
+    "live_at_max": 3625361795,
+    "max_ratio": 0.9707212552117804,
+    "max_required": 6253824067,
+    "terms_at_max": {
+      "call_binding": 82704900,
+      "event_charge": 1318887944,
+      "events": 728188048,
+      "fixed_base": 570490245,
+      "journey": 440348960,
+      "resident_separate_owner_envelope": 0,
+      "road": 1236217079,
+      "road_3max_without_credit": 3708651237,
+      "road_current_owner": 1236217079,
+      "road_full_owner_charge": 3708651237,
+      "validation_scratch": 329935496,
+      "verified_future_capture_arc_credit": 995187735
+    }
+  },
+  "next_phase": "25760->25770 initial road input validation (no road_base or split counters, input count equals rejected count)",
+  "next_row_limit": 93789212,
+  "next_rejected_rows": 95601045,
+  "next_row_deficit": 1811833,
+  "next_journey_owner": {
+    "calls": 1,
+    "exceeded": 0,
+    "limit_at_max": 5789255799,
+    "live_at_max": 2738825195,
+    "max_ratio": 0.2223728970867677,
+    "max_required": 1287373584,
+    "terms_at_max": {
+      "argmax_input0_current1_pending2": 2,
+      "clock_bits": 4672810068838711296,
+      "current": 424748448,
+      "current_egress": 269039360,
+      "current_enter": 67097984,
+      "current_internal": 2095872,
+      "history_bytes": 86515232,
+      "input": 424748448,
+      "max_owner": 429124528,
+      "pending": 429124528,
+      "pending_egress": 269039360,
+      "pending_enter": 71283608,
+      "pending_internal": 2286328,
+      "working_copies": 3
+    }
+  },
+  "rollback_byte_identity": true,
+  "rollback_canonical_and_ledger_equal": true
+}
