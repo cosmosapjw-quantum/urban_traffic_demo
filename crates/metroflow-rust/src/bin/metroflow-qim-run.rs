@@ -80,7 +80,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some(s) if !s.is_empty() => s.split(',').map(|x| x.trim().parse::<f64>()).collect::<Result<_, _>>()?,
         _ => Vec::new(),
     };
-    let law = a.get(5).map(String::as_str).unwrap_or("v03-bulk");
+    let law = a.get(5).map(String::as_str).unwrap_or("spatial-queue");
     let mut out = run_qim_native(input, end, &times, law).map_err(|e| e.to_string())?;
     if digest(Path::new(&a[1]))? != manifest_hash {
         return Err("manifest changed".into());

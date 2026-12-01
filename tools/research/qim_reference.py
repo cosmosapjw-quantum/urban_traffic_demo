@@ -236,7 +236,7 @@ class Case:
                         events.append((a["id"], i, SINK if j is None else j, svc_start, stop))
                         if j is not None:
                             k = self.klass(a["tag"])
-                            waited = svc_start - (t + ready_i) > 2.0
+                            waited = svc_start - a["target"] > 2.0
                             b = dict(a)
                             b["offset"] += 1
                             b["enter"] = stop

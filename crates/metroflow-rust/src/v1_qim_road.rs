@@ -1,5 +1,7 @@
-//! QIM road law, research identity `qim-road-v1` (v1: spatial-queue entry at the service
-//! completion instant instead of the step end; v0 results are kept as evidence of the O(dt) bias).
+//! QIM road law, research identity `qim-road-v2`.
+//! v1: spatial-queue entry at the service-completion instant instead of the step end.
+//! v2: stop-line wait judged against the absolute ready time; bulk marks sampled inside the step.
+//! Results of v0 and v1 are kept as evidence (step-size bias of v0; review findings for v1).
 //!
 //! Quantized-identity mesoscopic transport on the original V03 network. This is a
 //! child module of `v1_road`, so it reuses the original private kinematics and node
@@ -23,7 +25,7 @@
 use super::*;
 use std::collections::VecDeque;
 
-pub(crate) const QIM_ROAD_ID: &str = "qim-road-v1";
+pub(crate) const QIM_ROAD_ID: &str = "qim-road-v2";
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) struct QimAtom {
@@ -305,6 +307,9 @@ impl V1Road {
         offers: Vec<QimAtom>,
         emit: &mut dyn FnMut(QimEvent),
     ) -> CoreResult<QimTickStats> {
+        if self.classes.len() > 3 {
+            return Err(val("QIM supports at most three vehicle classes (latent array)"));
+        }
         if !dt.is_finite() || dt <= 0. {
             return Err(val("positive finite interval required"));
         }
@@ -572,14 +577,21 @@ impl V1Road {
                         s.ledger[k][4] += a.mass * (end - mid_abs);
                         hold += a.mass * (end - mid_abs);
                         let mark = if bulk {
+                            // qim-road-v2: the motion of this step is defined on [0, dt]; a service
+                            // that started in an earlier step has a negative midpoint, and sampling
+                            // the characteristic there extrapolates it backward. Use the midpoint of
+                            // the part of the service that lies inside this step.
+                            let local = ((svc_start - t).max(0.) + cursor + h) / 2.;
                             let m = &motions[i].0;
                             let rate_k = self.classes[k][8] + m.hazards[&k];
                             let p0 = m.initial[&k];
-                            let lat = if rate_k == 0. { p0 } else { p0 + (self.classes[k][8] / rate_k - p0) * (-(-rate_k * svc_mid).exp_m1()) };
-                            (m.sample(svc_mid).1, lat)
+                            let lat = if rate_k == 0. { p0 } else { p0 + (self.classes[k][8] / rate_k - p0) * (-(-rate_k * local).exp_m1()) };
+                            (m.sample(local).1, lat)
                         } else {
-                            // Leaves at free speed unless it waited at the stop line.
-                            let waited = svc_start - (t + ready_i) > 2.0;
+                            // Leaves at free speed unless it waited at the stop line. qim-road-v2:
+                            // compare with the absolute ready time (`target`), so that an atom that
+                            // became ready in an earlier step is not treated as just arrived.
+                            let waited = svc_start - a.target > 2.0;
                             (if waited { 0. } else { self.qim_free_speed(i, k) }, self.classes[k][7])
                         };
                         a.offset += 1;
@@ -779,6 +791,10 @@ impl V1Road {
             }
             if !(c.credit >= 0. && c.credit < 1. + 1e-9 && c.pending_credit >= 0. && c.pending_credit < 1. + 1e-9) {
                 return Err(val("QIM credit out of range"));
+            }
+            if !(c.speed.is_finite() && c.speed >= 0. && c.x.is_finite())
+                || c.latent.iter().flatten().any(|&p| !(p >= -1e-12 && p <= 1. + 1e-12)) {
+                return Err(val("QIM bulk kinematic state out of range"));
             }
         }
         for (k, l) in s.ledger.iter().enumerate() {
@@ -1003,6 +1019,49 @@ mod tests {
     }
 
     /// Writes randomized small-network cases and the Rust QIM spatial-queue event
+    /// D/D/1 at the stop line: one cell with a fast entry (5 veh/s) and a slow exit
+    /// (mu = 1.1 veh/s), 16 offers per 10 s step for 600 s. Every departure must equal the
+    /// deterministic single-server recursion d_n = max(r_n, d_{n-1}) + 1/mu, where r_n is the
+    /// admission instant (end of the offer step) plus the free traversal from rest. This is an
+    /// analytic check derived from queueing theory, not from the implementation.
+    #[test]
+    fn spatial_queue_ddone_matches_lindley_recursion() {
+        let groups = vec![vec![100.0, 14.0, 5.0, 1.1, 100000.0, 3.0]];
+        let classes = vec![vec![10.0, 2.0, 2.0, 4.0, 2.0, 1.0, 5.0, 1.0, 0.2, 0.3, 10.0, 0.0, 5.0]];
+        let road = V1Road::new_shared_routes(
+            "qim-dd1".into(), 10.0, groups, vec![None], vec![vec![0]], vec![(0, 0)], classes,
+            vec![vec![0]], vec![], 100000, Some(100000), true,
+        ).unwrap();
+        let mut q = road.qim_blank_law(0.0, QimLaw::SpatialQueue);
+        let (mu, per_step, steps_on) = (1.1f64, 16u32, 60usize);
+        let tau = road.qim_traversal(0, 0, 0.0).unwrap();
+        let mut exits: Vec<f64> = Vec::new();
+        let mut ready: Vec<f64> = Vec::new();
+        let mut id = 0u32;
+        for step in 0..400 {
+            let t = q.t;
+            let offers: Vec<QimAtom> = if step < steps_on {
+                (0..per_step).map(|_| { id += 1; ready.push(t + 10.0 + tau); QimAtom { id, tag: 0, offset: 0, mass: 1.0, birth: t, target: 0., enter: 0. } }).collect()
+            } else { vec![] };
+            road.qim_step(&mut q, 10.0, offers, &mut |e| if e.to.is_none() { exits.push(e.end) }).unwrap();
+        }
+        assert_eq!(exits.len(), ready.len());
+        let mut d = f64::NEG_INFINITY;
+        let mut worst = 0f64;
+        let mut delay = 0f64;
+        for (n, r) in ready.iter().enumerate() {
+            d = d.max(*r) + 1.0 / mu;
+            worst = worst.max((exits[n] - d).abs());
+            delay += exits[n] - r - 1.0 / mu;
+        }
+        assert!(worst < 1e-6, "max |QIM - Lindley| = {worst} s");
+        // Continuous D/D/1 with the same batched arrivals is the recursion above; the fluid
+        // formula (lambda - mu) T^2 lambda / (2 mu) with lambda = 1.6 is reported for scale only.
+        let (lam, tt) = (1.6f64, 600.0f64);
+        let fluid = (lam - mu) * tt * tt * lam / (2.0 * mu);
+        assert!(delay > 0.9 * fluid && delay < 1.2 * fluid, "delay {delay} vs fluid {fluid}");
+    }
+
     /// streams for the independent Python reference (tools/research/qim_reference.py).
     /// Run explicitly: cargo test ... qim_export_reference_cases -- --ignored
     #[test]
@@ -1012,13 +1071,21 @@ mod tests {
         let mut lcg = 0x9e37_79b9_7f4a_7c15u64;
         let mut next = |m: u64| { lcg = lcg.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407); (lcg >> 33) % m };
         let mut cases = Vec::new();
-        for case in 0..24u64 {
+        for case in 0..32u64 {
+            // Cases 24..31 are congested: small storage, a slow exit and denser offers, so that
+            // storage, receiving rates and partial source admission bind (review finding M3).
+            let congested = case >= 24;
             let k = 1 + (case % 4) as usize;
             let n = 2 * k + 2;
             let len: Vec<f64> = (0..n).map(|_| 60.0 + 40.0 * next(8) as f64).collect();
             let groups: Vec<Vec<f64>> = (0..n).map(|i| {
                 let lanes = 1.0 + next(2) as f64;
-                vec![len[i], 9.0 + next(8) as f64, 0.5 + 0.2 * next(5) as f64, 0.5 + 0.2 * next(5) as f64, lanes * len[i], 1.0 + next(3) as f64]
+                let mut g = vec![len[i], 9.0 + next(8) as f64, 0.5 + 0.2 * next(5) as f64, 0.5 + 0.2 * next(5) as f64, lanes * len[i], 1.0 + next(3) as f64];
+                if congested {
+                    g[4] = 0.35 * g[4];
+                    if i == n - 1 { g[3] = 0.15; }
+                }
+                g
             }).collect();
             let classes = vec![
                 vec![10.0, 2.0, 2.0, 4.0, 2.0, 1.0, 5.0, 1.0, 0.2, 0.3, 10.0, 0.0, 5.0],
@@ -1043,9 +1110,10 @@ mod tests {
             let mut offers_all = Vec::new();
             let mut events = Vec::new();
             let mut id = 0u32;
-            for step in 0..90 {
+            let steps = if congested { 160 } else { 90 };
+            for step in 0..steps {
                 let t = q.t;
-                let count = if step < 40 { next(4) } else { 0 };
+                let count = if step < (if congested { 60 } else { 40 }) { if congested { next(6) } else { next(4) } } else { 0 };
                 let offers: Vec<QimAtom> = (0..count).map(|_| {
                     id += 1;
                     let tag = next(routes.len() as u64) as u32;
@@ -1055,7 +1123,7 @@ mod tests {
                 road.qim_step(&mut q, 10.0, offers, &mut |e| events.push(serde_json::json!([e.atom.id, e.from, e.to.map(|x| x as i64).unwrap_or(-1), e.start, e.end]))).unwrap();
                 road.qim_check(&q).unwrap();
             }
-            cases.push(serde_json::json!({"case": case, "dt": 10.0, "steps": 90, "groups": groups, "classes": classes, "signals": signals,
+            cases.push(serde_json::json!({"case": case, "dt": 10.0, "steps": steps, "groups": groups, "classes": classes, "signals": signals,
                 "paths": paths, "routes": routes, "incoming": incoming, "offers": offers_all, "events": events}));
         }
         std::fs::write(&path, serde_json::to_vec(&cases).unwrap()).unwrap();

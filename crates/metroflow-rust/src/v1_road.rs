@@ -29,6 +29,7 @@ mod v1_rank_projection;
 mod v1_ready_rank;
 #[path = "v1_e8_resident.rs"]
 mod v1_e8_resident;
+#[cfg(feature="native-cli")]
 #[path = "v1_qim_road.rs"]
 pub(crate) mod v1_qim_road;
 #[cfg(feature="native-cli")]
@@ -4948,7 +4949,7 @@ impl V1Road {
         let e8_memo_enabled=cfg!(all(feature="native-cli",not(feature="python-extension")))&&std::env::var_os("METROFLOW_NATIVE_E8_RATE_MEMO").as_deref()==Some(std::ffi::OsStr::new("1"));
         let mut e8_all=[0u64;16];
         // QIM audit diagnostic only (env METROFLOW_QIM_TICK_TRACE=1): per-step node iteration census.
-        let qim_trace=std::env::var_os("METROFLOW_QIM_TICK_TRACE").is_some();
+        let qim_trace=cfg!(feature="native-cli")&&std::env::var_os("METROFLOW_QIM_TICK_TRACE").as_deref()==Some(std::ffi::OsStr::new("1"));
         let (mut qim_iter_sum,mut qim_iter_max,mut qim_iter_node)=(0u64,0u64,0usize);
         for (e8_node,inc) in self.incoming.iter().enumerate() {
             // Stack-only counters, never used in the physical recurrence.
@@ -5933,6 +5934,7 @@ impl V1Road {
                 .unwrap_or_else(|e| e.into_inner())
                 .merge(resolution);
         }
+        #[cfg(feature="native-cli")]
         if qim_trace {
             let (mut pk,mut rows,mut mass)=(0usize,0usize,0f64);
             for c in &out.cells {for p in &c.packets {pk+=1;rows+=p.parts.len();mass+=sum(p.parts.iter().map(|x|x.mass));}}

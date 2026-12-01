@@ -1000,8 +1000,8 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
 
 fn parse_law(law: &str) -> CoreResult<QimLaw> {
     match law {
-        "v03-bulk" | "" => Ok(QimLaw::V03Bulk),
-        "spatial-queue" => Ok(QimLaw::SpatialQueue),
+        "v03-bulk" => Ok(QimLaw::V03Bulk),
+        "spatial-queue" | "" => Ok(QimLaw::SpatialQueue),
         _ => Err(bad("QIM law must be v03-bulk or spatial-queue")),
     }
 }
