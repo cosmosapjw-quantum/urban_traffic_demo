@@ -13,6 +13,9 @@ use std::sync::{Arc, Mutex};
 #[cfg(test)]
 #[path = "v1_lineage_shadow.rs"]
 mod lineage_shadow;
+#[cfg(all(test, feature="native-cli"))]
+#[path = "v1_served_view_tests.rs"]
+mod v1_served_view_tests;
 #[path = "v1_ref_blocks.rs"]
 mod v1_ref_blocks;
 #[path = "v1_event_blocks.rs"]
@@ -26,6 +29,8 @@ mod v1_ready_rank;
 mod v1_e8_prefix;
 #[path = "v1_moment_dict.rs"]
 mod v1_moment_dict;
+#[path = "v1_served_view.rs"]
+mod v1_served_view;
 #[path = "v1_timed_incoming.rs"]
 mod timed_incoming;
 use timed_incoming::{TimedIncomingControls, TimedIncomingRows};
@@ -3951,6 +3956,7 @@ impl V1Road {
         state: &RoadState,
         offers: &[Offer],
         call_input: Option<&RoadState>,
+        service_cache_bytes: usize,
     ) -> CoreResult<RoadWorkBudget> {
         if self.storage_budget.is_none() {
             return Ok(RoadWorkBudget {
@@ -3996,7 +4002,8 @@ impl V1Road {
                     .saturating_mul(4 * std::mem::size_of::<Part>() + std::mem::size_of::<Offer>()),
             )
             .saturating_add(combine_scratch)
-            .saturating_add(groups.saturating_mul(1024 + self.classes.len() * 1024));
+            .saturating_add(groups.saturating_mul(1024 + self.classes.len() * 1024))
+            .saturating_add(service_cache_bytes);
         if let Some(limit) = self.storage_budget {
             crate::v1_trace::guard(
                 "road_base",
@@ -4008,6 +4015,7 @@ impl V1Road {
                     ("input_retained", self.retained_input_bytes),
                     ("rows",rows),
                     ("source_observation_bytes",source_observation_bytes),
+                    ("service_cache_bytes",service_cache_bytes),
                     ("legacy_source_observation_bytes",rows.saturating_mul(32)),
                     ("registered_successor_width",self.registered_successor_width),
                     ("offers",offers.len()),
@@ -4620,6 +4628,34 @@ impl V1Road {
         offers: Vec<Offer>,
         call_input: Option<&RoadState>,
     ) -> CoreResult<(RoadState, ChunkedEvents)> {
+        let dictionary = s.cells.iter().flat_map(|c| &c.packets)
+            .any(|p| matches!(p.parts, PacketParts::DictionaryKeys { .. }));
+        if dictionary {
+            self.step_state_cached(s, dt, offers, call_input)
+        } else {
+            self.step_state_inner(s, dt, offers, call_input, None)
+        }
+    }
+    // Keep the additional table off the non-dictionary call's stack frame.
+    #[inline(never)]
+    fn step_state_cached(
+        &self,
+        s: &RoadState,
+        dt: f64,
+        offers: Vec<Offer>,
+        call_input: Option<&RoadState>,
+    ) -> CoreResult<(RoadState, ChunkedEvents)> {
+        let mut scratch = v1_served_view::Scratch::new();
+        self.step_state_inner(s, dt, offers, call_input, Some(&mut scratch))
+    }
+    fn step_state_inner(
+        &self,
+        s: &RoadState,
+        dt: f64,
+        offers: Vec<Offer>,
+        call_input: Option<&RoadState>,
+        mut service_scratch: Option<&mut v1_served_view::Scratch>,
+    ) -> CoreResult<(RoadState, ChunkedEvents)> {
         self.check_state(s)?;
         if !dt.is_finite() || dt <= 0. {
             return Err(val("positive finite interval required"));
@@ -4631,7 +4667,8 @@ impl V1Road {
         }
         // Reserve the working allowance before copying large state/source
         // vectors. Large Vec allocations below use fallible reservations.
-        let mut work = self.work_budget(s, &offers, call_input)?;
+        let cache_bytes = if service_scratch.is_some() { v1_served_view::WORKSPACE_BYTES } else { 0 };
+        let mut work = self.work_budget(s, &offers, call_input, cache_bytes)?;
         if crate::v1_trace::enabled() {
             let stats = s.debug_stats();
             crate::v1_trace::add("tick.offers", offers.len() as u64);
@@ -5042,7 +5079,8 @@ impl V1Road {
                     if 1. - fraction < 1e-14 {
                         fraction = 1.;
                     }
-                    let incoming_count=served_parts(&packet.parts,fraction)
+                    let served = v1_served_view::View::new(&packet.parts, fraction, service_scratch.as_deref_mut());
+                    let incoming_count=served.iter()
                         .filter(|part|self.dest(part).is_some()).count();
                     work.event_candidate_live_bound=Some(events.projected_candidate_bytes(
                         packet.parts.len(),i,start_time,end_time,
@@ -5058,7 +5096,7 @@ impl V1Road {
                     }
                     work.transfer_indexed(
                         packet.parts.len(),
-                        served_parts(&packet.parts,fraction)
+                        served.iter()
                             .filter_map(|part|self.dest(&part)),
                     )?;
                     if self.storage_budget.is_some()
@@ -5070,7 +5108,7 @@ impl V1Road {
                     // The trace still counts the same logical rows. The
                     // transient served Vec is replaced by a read-only view.
                     let served_rows = if crate::v1_trace::enabled() {
-                        served_parts(&packet.parts, fraction).count()
+                        served.iter().count()
                     } else {
                         0
                     };
@@ -5112,13 +5150,13 @@ impl V1Road {
                     // descriptors can be measured for that exact conversion.
                     // No mass/birth arithmetic, fraction or source f64 sum
                     // argument order is changed by this source-lifetime move.
-                    let sm = sum(served_parts(&packet.parts, fraction).map(|p| p.mass));
+                    let sm = sum(served.iter().map(|p| p.mass));
                     out.cells[i].v[3] += sm;
                     out.cells[i].v[5] += sm * mid;
                     let mut serve_controls=[None;3];
                     let mut class_marks:[Option<Mark>;3]=[None;3];
                     // Exactly original IEEE mass/birth transform + source order.
-                    for mut p in served_parts(&packet.parts, fraction) {
+                    for mut p in served.iter() {
                         let k = self.class(&p);
                         out.ledger[k][3] += p.mass * (local_mid - ready).max(0.);
                         let j = self.dest(&p);
