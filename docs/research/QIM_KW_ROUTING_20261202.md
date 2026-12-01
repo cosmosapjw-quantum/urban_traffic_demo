@@ -699,3 +699,45 @@ bottleneck delay by using the other bridge, the bridge-head bypass is never used
 crossing is used and helps overall while some ODs lose, and a more responsive switching rule is
 not uniformly better. The magnitudes did change, and the R3 numbers are superseded.
 
+
+## M. Errata and explicit approximations (2026-12-02, multimodal round)
+
+Appended after the user's review; nothing above is rewritten, and no result changes.
+
+*M.1 Scope of the spillback summary (Section 0, item 4).* The bounds "12.5 s, 0 m and 27.5 s
+across Δt = 10, 5, 2.5 and 1.25 s" hold for the 10 % through-link cut only (Table D.3: onsets
+26,030-26,042.5 s, last recoveries 4,590-4,617.5 s). Under the 20 % cut the onset agrees within
+10 s and the farthest blocked cell is the same (1,766 m), but the last recovery differs by 167.5 s
+between Δt = 10 s and 1.25 s (2,060 s against 2,227.5 s) and by 25 s between 2.5 s and 1.25 s.
+The table values are unchanged; only the summary's scope was too wide. The step recommendation of
+D.4 (2.5 s for spillback timing) already quotes the 20 % figures.
+
+*M.2 Approximations of qim-road-v4, stated without changing the law.* (a) Kinematic-wave holes:
+the arrival of a hole created in an earlier step is an event boundary of the node loop; a hole
+created inside the current step is released from the next step on, even when its arrival falls
+inside the current step (storage is freed late by less than Δt, never early). (b) Event-time
+source admission is node-first: in each step the node loop serves the approach crossings first;
+a source vehicle then enters at the earliest time not before its release at which its source
+approach owes no service and the residual receiving rate and the suffix minimum of the cell's
+storage profile (storage that no later crossing of the step needs) hold its footprint. A source
+never takes receiving capacity or storage from approach traffic within a step; this is a
+priority rule, not a fair merge of sources with approaches (a weighted alternative is a separate
+experiment identity). (c) The solver is event-driven inside a step but is not an exact
+continuous-event solver: hole creation, source admission and node order are resolved per step by
+(a) and (b), and Δt stays a numerical parameter. Section D reports convergence trends, not an
+order or exactness claim.
+
+*M.3 Early admission of cars with an access walk (found in the multimodal round, measured, law
+unchanged).* A car's offer event comes at its release plus its access walk (event time t_e), but
+its atom carries the person release as birth (`birth = release.min(t_e)`, kept for the ledger's
+birth moment), and the event-time source admission of (b) uses the birth as the earliest
+admission time. A car whose offer falls inside a step can therefore enter its first cell from the
+step start, up to one step before its offer. Measured with the first-cell entry times of the
+multimodal round (Valley, Δt = 5 s; base, bottleneck, second crossing, closure): cars enter on
+average 2.0-2.4 s and at most 5.0 s (= Δt) before their offers; freight and bus legs, whose births
+are their offer times, never do.
+The road ledger's source wait of such a car accrues from the step start, so it includes the same
+early part. This is a bias of at most one step on car road times (about -2.4 s on the mean),
+smaller than the Δt sensitivity of Section D; the law and all results stay as they are, and an
+exact variant (earliest admission at the offer time, release kept for the ledger) would be a new
+engine identity.
