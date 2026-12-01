@@ -1,0 +1,23 @@
+	Command being timed: "prlimit --as=8589934592 -- /home/cosmosapjw/metroflow_qim_routing_raw_20261202/bin/metroflow-qim-run.r1 --save /home/cosmosapjw/metroflow_qim_routing_20261202/artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json 30000 kinematic-wave /home/cosmosapjw/metroflow_qim_routing_raw_20261202/r1/restart_valley_state.bin /home/cosmosapjw/metroflow_qim_routing_raw_20261202/r1/restart_valley_save.json"
+	User time (seconds): 5.56
+	System time (seconds): 0.37
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 513128
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 173376
+	Voluntary context switches: 31
+	Involuntary context switches: 48
+	Swaps: 0
+	File system inputs: 1696
+	File system outputs: 36568
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

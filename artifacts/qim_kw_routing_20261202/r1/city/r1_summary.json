@@ -1,0 +1,1706 @@
+{
+ "legacy_regression": {
+  "valley": {
+   "equal": false,
+   "differences": [
+    "/integerization/audit/by_destination_cell/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_destination_cell/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_leg/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_leg/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_link_volume/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_link_volume/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_origin_cell/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_origin_cell/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_origin_destination/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_origin_destination/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_window_of_64_legs/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_window_of_64_legs/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)"
+   ],
+   "n_differences": 12,
+   "identity_new": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+holes-step+source-step+merge-index",
+   "identity_old": "qim-engine-v1+qim-road-v3+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "river": {
+   "equal": false,
+   "differences": [
+    "/integerization/audit/by_destination_cell/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_destination_cell/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_leg/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_leg/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_link_volume/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_link_volume/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_origin_cell/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_origin_cell/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_origin_destination/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_origin_destination/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_window_of_64_legs/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_window_of_64_legs/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)"
+   ],
+   "n_differences": 12,
+   "identity_new": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+holes-step+source-step+merge-index",
+   "identity_old": "qim-engine-v1+qim-road-v3+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "coastal": {
+   "equal": false,
+   "differences": [
+    "/integerization/audit/by_destination_cell/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_destination_cell/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_leg/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_leg/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_link_volume/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_link_volume/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_origin_cell/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_origin_cell/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_origin_destination/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_origin_destination/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)",
+    "/integerization/audit/by_window_of_64_legs/groups_fluid_ge_100 (missing)",
+    "/integerization/audit/by_window_of_64_legs/groups_fluid_ge_100_within_2_plus_3_sqrt (missing)"
+   ],
+   "n_differences": 12,
+   "identity_new": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+holes-step+source-step+merge-index",
+   "identity_old": "qim-engine-v1+qim-road-v3+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  }
+ },
+ "event_sources": {
+  "valley": {
+   "v4": {
+    "observables": {
+     "out_mean": {
+      "dt10": 637.9614773947108,
+      "dt5": 640.4117832556349,
+      "dt2.5": 641.6855907191066,
+      "err_10_vs_5": 2.450305860924118,
+      "err_5_vs_2.5": 1.2738074634717123,
+      "observed_order": 0.9438146156402603
+     },
+     "ret_mean": {
+      "dt10": 636.8789866285891,
+      "dt5": 639.3191337805098,
+      "dt2.5": 640.5118655196089,
+      "err_10_vs_5": 2.4401471519206552,
+      "err_5_vs_2.5": 1.1927317390991448,
+      "observed_order": 1.0326985528390873
+     },
+     "road_mean": {
+      "dt10": 364.12675938399724,
+      "dt5": 366.5719858904174,
+      "dt2.5": 367.80525549170125,
+      "err_10_vs_5": 2.4452265064201697,
+      "err_5_vs_2.5": 1.233269601283837,
+      "observed_order": 0.9874798938567466
+     },
+     "out_p95": {
+      "dt10": 1042.057336888378,
+      "dt5": 1043.8814439549678,
+      "dt2.5": 1045.4871539791493,
+      "err_10_vs_5": 1.8241070665899315,
+      "err_5_vs_2.5": 1.6057100241814624,
+      "observed_order": 0.1839790319677287
+     },
+     "source_wait_per_car_s": {
+      "dt10": 0.17811204444199416,
+      "dt5": 0.09252886698452673,
+      "dt2.5": 0.0568714580297636,
+      "err_10_vs_5": 0.08558317745746744,
+      "err_5_vs_2.5": 0.035657408954763124,
+      "observed_order": 1.2631253697252238
+     },
+     "stop_line_wait_per_car_s": {
+      "dt10": 1.6705061479672814,
+      "dt5": 1.6853966181316484,
+      "dt2.5": 1.703855561959962,
+      "err_10_vs_5": 0.014890470164367064,
+      "err_5_vs_2.5": 0.01845894382831359,
+      "observed_order": -0.3099307006516171
+     },
+     "mean_on_road_06_22": {
+      "dt10": 361.5697916666667,
+      "dt5": 364.0520833333333,
+      "dt2.5": 365.3197916666667,
+      "err_10_vs_5": 2.48229166666664,
+      "err_5_vs_2.5": 1.2677083333333599,
+      "observed_order": 0.969449783476497
+     },
+     "peak_on_road": {
+      "dt10": 1270.0,
+      "dt5": 1286.0,
+      "dt2.5": 1296.0,
+      "err_10_vs_5": 16.0,
+      "err_5_vs_2.5": 10.0,
+      "observed_order": 0.6780719051126377
+     }
+    },
+    "T04": {
+     "10_vs_5": {
+      "outward_mean_abs_err_s": 2.450305860924118,
+      "tolerance_s": 12.808235665112697,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 2.4401471519206552,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.00015648363876621344,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0,
+       "max_abs": 0.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     },
+     "5_vs_2.5": {
+      "outward_mean_abs_err_s": 1.2738074634717123,
+      "tolerance_s": 12.833711814382132,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 1.1927317390991448,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.00010432242584414229,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0,
+       "max_abs": 0.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     },
+     "10_vs_2.5": {
+      "outward_mean_abs_err_s": 3.72411332439583,
+      "tolerance_s": 12.833711814382132,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 3.6328788910198,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.0002260319226623083,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0,
+       "max_abs": 0.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     }
+    },
+    "left_on_road": {
+     "10": 0,
+     "5": 0,
+     "2.5": 0
+    },
+    "completed": {
+     "10": [
+      57096,
+      394,
+      24
+     ],
+     "5": [
+      57096,
+      394,
+      24
+     ],
+     "2.5": [
+      57096,
+      394,
+      24
+     ]
+    },
+    "stuck_end": {
+     "10": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     },
+     "5": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     },
+     "2.5": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     }
+    },
+    "wall_s": {
+     "10": 10.304602711,
+     "5": 11.647334257,
+     "2.5": 14.650638212
+    },
+    "peak_rss_bytes": {
+     "10": 527323136,
+     "5": 528154624,
+     "2.5": 527077376
+    },
+    "identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5"
+   },
+   "v3": {
+    "observables": {
+     "out_mean": {
+      "dt10": 658.1215718483229,
+      "dt5": 650.507142494032,
+      "dt2.5": 646.8473839723493,
+      "err_10_vs_5": 7.614429354290905,
+      "err_5_vs_2.5": 3.6597585216826474,
+      "observed_order": 1.0569874616432855
+     },
+     "ret_mean": {
+      "dt10": 657.0064542598119,
+      "dt5": 649.4125231226749,
+      "dt2.5": 645.6809886737269,
+      "err_10_vs_5": 7.5939311371370195,
+      "err_5_vs_2.5": 3.7315344489479685,
+      "observed_order": 1.0250779115273647
+     },
+     "road_mean": {
+      "dt10": 379.26119241740827,
+      "dt5": 374.16454334725506,
+      "dt2.5": 371.7225310920093,
+      "err_10_vs_5": 5.096649070153205,
+      "err_5_vs_2.5": 2.442012255245743,
+      "observed_order": 1.061478579361937
+     },
+     "out_p95": {
+      "dt10": 1062.189418047994,
+      "dt5": 1054.4577409021767,
+      "dt2.5": 1049.9755204459834,
+      "err_10_vs_5": 7.73167714581723,
+      "err_5_vs_2.5": 4.482220456193318,
+      "observed_order": 0.7865677867528662
+     },
+     "source_wait_per_car_s": {
+      "dt10": 10.002977441502031,
+      "dt5": 5.040283032086311,
+      "dt2.5": 2.6780772733641585,
+      "err_10_vs_5": 4.96269440941572,
+      "err_5_vs_2.5": 2.3622057587221525,
+      "observed_order": 1.0709889843173106
+     },
+     "stop_line_wait_per_car_s": {
+      "dt10": 1.8636584883373393,
+      "dt5": 1.7654040558433524,
+      "dt2.5": 1.7310625457952977,
+      "err_10_vs_5": 0.09825443249398691,
+      "err_5_vs_2.5": 0.034341510048054635,
+      "observed_order": 1.516569014071437
+     },
+     "mean_on_road_06_22": {
+      "dt10": 371.66041666666666,
+      "dt5": 369.06666666666666,
+      "dt2.5": 367.80625,
+      "err_10_vs_5": 2.59375,
+      "err_5_vs_2.5": 1.2604166666666856,
+      "observed_order": 1.0411386947934647
+     },
+     "peak_on_road": {
+      "dt10": 1318.0,
+      "dt5": 1311.0,
+      "dt2.5": 1307.0,
+      "err_10_vs_5": 7.0,
+      "err_5_vs_2.5": 4.0,
+      "observed_order": 0.8073549220576041
+     }
+    },
+    "T04": {
+     "10_vs_5": {
+      "outward_mean_abs_err_s": 7.614429354290905,
+      "tolerance_s": 13.01014284988064,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 7.5939311371370195,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.00048683798727266407,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0,
+       "max_abs": 0.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     },
+     "5_vs_2.5": {
+      "outward_mean_abs_err_s": 3.6597585216826474,
+      "tolerance_s": 12.936947679446988,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 3.7315344489479685,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.00020864485168828458,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0,
+       "max_abs": 0.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     },
+     "10_vs_2.5": {
+      "outward_mean_abs_err_s": 11.274187875973553,
+      "tolerance_s": 12.936947679446988,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 11.325465586084988,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.0006433216260388775,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0,
+       "max_abs": 0.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     }
+    },
+    "left_on_road": {
+     "10": 0,
+     "5": 0,
+     "2.5": 0
+    },
+    "completed": {
+     "10": [
+      57096,
+      394,
+      24
+     ],
+     "5": [
+      57096,
+      394,
+      24
+     ],
+     "2.5": [
+      57096,
+      394,
+      24
+     ]
+    },
+    "stuck_end": {
+     "10": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     },
+     "5": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     },
+     "2.5": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     }
+    },
+    "wall_s": {
+     "10": 16.604450496,
+     "5": 17.327891376,
+     "2.5": 20.871107137
+    },
+    "peak_rss_bytes": {
+     "10": 528257024,
+     "5": 527663104,
+     "2.5": 527896576
+    },
+    "identity": "qim-engine-v1+qim-road-v3+kinematic-wave-holes-finite-response+whole-footprint+w5"
+   },
+   "v4_minus_v3": {
+    "10": {
+     "out_mean": -20.160094453612146,
+     "road_mean": -15.134433033411028,
+     "source_wait_per_car_s": -9.824865397060037,
+     "stop_line_wait_per_car_s": -0.1931523403700579
+    },
+    "5": {
+     "out_mean": -10.095359238397123,
+     "road_mean": -7.592557456837653,
+     "source_wait_per_car_s": -4.9477541651017845,
+     "stop_line_wait_per_car_s": -0.08000743771170393
+    },
+    "2.5": {
+     "out_mean": -5.161793253242763,
+     "road_mean": -3.9172756003080735,
+     "source_wait_per_car_s": -2.621205815334395,
+     "stop_line_wait_per_car_s": -0.027206983835335707
+    }
+   },
+   "sq_dt10_v4": {
+    "out_mean": 637.9614773947108,
+    "ret_mean": 636.8789866285891,
+    "road_mean": 364.12675938399724,
+    "out_p95": 1042.057336888378,
+    "source_wait_per_car_s": 0.17811204444199416,
+    "stop_line_wait_per_car_s": 1.6705061479672814,
+    "peak_on_road": 1270.0,
+    "mean_on_road_06_22": 361.5697916666667,
+    "completed": [
+     57096,
+     394,
+     24
+    ],
+    "offered": [
+     57096,
+     394,
+     24
+    ],
+    "left_on_road": 0,
+    "pending_end": 0,
+    "entered_noon_t": 43200.0,
+    "sim_s": 5.851871023000004,
+    "wall_s": 10.105385281,
+    "peak_rss_bytes": 528490496,
+    "end_sha": "09bf61786cdea4246a5fa54fbc227dd7fe189d40140f7fa7f598706e662cd01b",
+    "identity": "qim-engine-v2+qim-road-v4+spatial-queue-finite-response+whole-footprint",
+    "stuck_end": {
+     "heads_waiting_physical": 0,
+     "heads_waiting_reservation": 0,
+     "physical_gridlock_cycles": 0
+    }
+   }
+  },
+  "river": {
+   "v4": {
+    "observables": {
+     "out_mean": {
+      "dt10": 673.494799339981,
+      "dt5": 675.87907037888,
+      "dt2.5": 677.1121914888706,
+      "err_10_vs_5": 2.384271038898987,
+      "err_5_vs_2.5": 1.233121109990634,
+      "observed_order": 0.9512337478257344
+     },
+     "ret_mean": {
+      "dt10": 673.0953633323786,
+      "dt5": 675.5279415651269,
+      "dt2.5": 676.6746188542785,
+      "err_10_vs_5": 2.4325782327482557,
+      "err_5_vs_2.5": 1.1466772891516257,
+      "observed_order": 1.0850267744617736
+     },
+     "road_mean": {
+      "dt10": 386.4257907634413,
+      "dt5": 388.8342153992633,
+      "dt2.5": 390.02411459883183,
+      "err_10_vs_5": 2.40842463582203,
+      "err_5_vs_2.5": 1.189899199568515,
+      "observed_order": 1.0172504168875505
+     },
+     "out_p95": {
+      "dt10": 1040.2418326209154,
+      "dt5": 1043.0307460609256,
+      "dt2.5": 1044.0043869437359,
+      "err_10_vs_5": 2.7889134400102193,
+      "err_5_vs_2.5": 0.9736408828102867,
+      "observed_order": 1.518241505232979
+     },
+     "source_wait_per_car_s": {
+      "dt10": 0.09487053777843701,
+      "dt5": 0.04657276783547507,
+      "dt2.5": 0.02924135713002172,
+      "err_10_vs_5": 0.04829776994296194,
+      "err_5_vs_2.5": 0.01733141070545335,
+      "observed_order": 1.478567488205915
+     },
+     "stop_line_wait_per_car_s": {
+      "dt10": 1.2375890696092935,
+      "dt5": 1.2037770569460018,
+      "dt2.5": 1.1846283760194667,
+      "err_10_vs_5": 0.0338120126632917,
+      "err_5_vs_2.5": 0.0191486809265351,
+      "observed_order": 0.8202908810717063
+     },
+     "mean_on_road_06_22": {
+      "dt10": 386.26979166666666,
+      "dt5": 388.6947916666667,
+      "dt2.5": 389.94166666666666,
+      "err_10_vs_5": 2.4250000000000114,
+      "err_5_vs_2.5": 1.2468749999999886,
+      "observed_order": 0.9596679059648018
+     },
+     "peak_on_road": {
+      "dt10": 1343.0,
+      "dt5": 1349.0,
+      "dt2.5": 1351.0,
+      "err_10_vs_5": 6.0,
+      "err_5_vs_2.5": 2.0,
+      "observed_order": 1.584962500721156
+     }
+    },
+    "T04": {
+     "10_vs_5": {
+      "outward_mean_abs_err_s": 2.384271038898987,
+      "tolerance_s": 13.5175814075776,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 2.4325782327482557,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.00015423635865094597,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0,
+       "max_abs": 0.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     },
+     "5_vs_2.5": {
+      "outward_mean_abs_err_s": 1.233121109990634,
+      "tolerance_s": 13.542243829777412,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 1.1466772891516257,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.00010282423910063066,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0,
+       "max_abs": 0.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     },
+     "10_vs_2.5": {
+      "outward_mean_abs_err_s": 3.6173921488896212,
+      "tolerance_s": 13.542243829777412,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 3.5792555218998814,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.0002570605977515766,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0,
+       "max_abs": 0.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     }
+    },
+    "left_on_road": {
+     "10": 0,
+     "5": 0,
+     "2.5": 0
+    },
+    "completed": {
+     "10": [
+      57340,
+      988,
+      24
+     ],
+     "5": [
+      57340,
+      988,
+      24
+     ],
+     "2.5": [
+      57340,
+      988,
+      24
+     ]
+    },
+    "stuck_end": {
+     "10": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     },
+     "5": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     },
+     "2.5": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     }
+    },
+    "wall_s": {
+     "10": 48.194880305,
+     "5": 50.463649181,
+     "2.5": 54.675888831
+    },
+    "peak_rss_bytes": {
+     "10": 2641305600,
+     "5": 2640896000,
+     "2.5": 2640465920
+    },
+    "identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5"
+   },
+   "v3": {
+    "observables": {
+     "out_mean": {
+      "dt10": 693.5446950976278,
+      "dt5": 685.9243344030284,
+      "dt2.5": 682.1945041616859,
+      "err_10_vs_5": 7.6203606945994125,
+      "err_5_vs_2.5": 3.7298302413424835,
+      "observed_order": 1.0307493169557058
+     },
+     "ret_mean": {
+      "dt10": 693.21260285213,
+      "dt5": 685.5919303674083,
+      "dt2.5": 681.7593636129781,
+      "err_10_vs_5": 7.620672484721695,
+      "err_5_vs_2.5": 3.8325667544302178,
+      "observed_order": 0.9916073931651582
+     },
+     "road_mean": {
+      "dt10": 401.51360058989536,
+      "dt5": 396.38340489315584,
+      "dt2.5": 393.8553891647124,
+      "err_10_vs_5": 5.13019569673952,
+      "err_5_vs_2.5": 2.5280157284434495,
+      "observed_order": 1.021008420515091
+     },
+     "out_p95": {
+      "dt10": 1060.6826116399097,
+      "dt5": 1052.975856041874,
+      "dt2.5": 1049.0205558374619,
+      "err_10_vs_5": 7.70675559803567,
+      "err_5_vs_2.5": 3.9553002044121968,
+      "observed_order": 0.9623364415829643
+     },
+     "source_wait_per_car_s": {
+      "dt10": 10.002615974886641,
+      "dt5": 5.020579002441576,
+      "dt2.5": 2.621860830136031,
+      "err_10_vs_5": 4.982036972445065,
+      "err_5_vs_2.5": 2.3987181723055455,
+      "observed_order": 1.0544720641085465
+     },
+     "stop_line_wait_per_car_s": {
+      "dt10": 1.3394329558649336,
+      "dt5": 1.2527627843908733,
+      "dt2.5": 1.1804394641227427,
+      "err_10_vs_5": 0.08667017147406031,
+      "err_5_vs_2.5": 0.0723233202681306,
+      "observed_order": 0.261074647453094
+     },
+     "mean_on_road_06_22": {
+      "dt10": 396.5052083333333,
+      "dt5": 393.8177083333333,
+      "dt2.5": 392.4302083333333,
+      "err_10_vs_5": 2.6875,
+      "err_5_vs_2.5": 1.3874999999999886,
+      "observed_order": 0.9537769832393662
+     },
+     "peak_on_road": {
+      "dt10": 1362.0,
+      "dt5": 1362.0,
+      "dt2.5": 1356.0,
+      "err_10_vs_5": 0.0,
+      "err_5_vs_2.5": 6.0,
+      "observed_order": null
+     }
+    },
+    "T04": {
+     "10_vs_5": {
+      "outward_mean_abs_err_s": 7.6203606945994125,
+      "tolerance_s": 13.718486688060569,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 7.620672484721695,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.0005998080614203454,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0,
+       "max_abs": 0.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     },
+     "5_vs_2.5": {
+      "outward_mean_abs_err_s": 3.7298302413424835,
+      "tolerance_s": 13.64389008323372,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 3.8325667544302178,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.00027419797093501506,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0,
+       "max_abs": 0.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     },
+     "10_vs_2.5": {
+      "outward_mean_abs_err_s": 11.350190935941896,
+      "tolerance_s": 13.64389008323372,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 11.453239239151912,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.0008740060323553606,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0,
+       "max_abs": 0.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     }
+    },
+    "left_on_road": {
+     "10": 0,
+     "5": 0,
+     "2.5": 0
+    },
+    "completed": {
+     "10": [
+      57340,
+      988,
+      24
+     ],
+     "5": [
+      57340,
+      988,
+      24
+     ],
+     "2.5": [
+      57340,
+      988,
+      24
+     ]
+    },
+    "stuck_end": {
+     "10": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     },
+     "5": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     },
+     "2.5": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     }
+    },
+    "wall_s": {
+     "10": 75.611521669,
+     "5": 53.217614281,
+     "2.5": 58.287269665
+    },
+    "peak_rss_bytes": {
+     "10": 2639831040,
+     "5": 2640121856,
+     "2.5": 2640027648
+    },
+    "identity": "qim-engine-v1+qim-road-v3+kinematic-wave-holes-finite-response+whole-footprint+w5"
+   },
+   "v4_minus_v3": {
+    "10": {
+     "out_mean": -20.049895757646823,
+     "road_mean": -15.087809826454077,
+     "source_wait_per_car_s": -9.907745437108204,
+     "stop_line_wait_per_car_s": -0.10184388625564011
+    },
+    "5": {
+     "out_mean": -10.045264024148423,
+     "road_mean": -7.549189493892527,
+     "source_wait_per_car_s": -4.974006234606101,
+     "stop_line_wait_per_car_s": -0.04898572744487151
+    },
+    "2.5": {
+     "out_mean": -5.082312672815306,
+     "road_mean": -3.8312745658805625,
+     "source_wait_per_car_s": -2.592619473006009,
+     "stop_line_wait_per_car_s": 0.00418891189672399
+    }
+   },
+   "sq_dt10_v4": {
+    "out_mean": 673.4939397241968,
+    "ret_mean": 673.0942086650231,
+    "road_mean": 386.4247836218714,
+    "out_p95": 1040.2418326209154,
+    "source_wait_per_car_s": 0.09484230846055024,
+    "stop_line_wait_per_car_s": 1.2372322772882898,
+    "peak_on_road": 1343.0,
+    "mean_on_road_06_22": 386.2864583333333,
+    "completed": [
+     57340,
+     988,
+     24
+    ],
+    "offered": [
+     57340,
+     988,
+     24
+    ],
+    "left_on_road": 0,
+    "pending_end": 0,
+    "entered_noon_t": 43200.0,
+    "sim_s": 6.664056695999999,
+    "wall_s": 45.052812801,
+    "peak_rss_bytes": 2640867328,
+    "end_sha": "b2f05a02a480ccef478cd4fab1650d28e5123f5d866a04c77928095f98b86e1d",
+    "identity": "qim-engine-v2+qim-road-v4+spatial-queue-finite-response+whole-footprint",
+    "stuck_end": {
+     "heads_waiting_physical": 0,
+     "heads_waiting_reservation": 0,
+     "physical_gridlock_cycles": 0
+    }
+   }
+  },
+  "coastal": {
+   "v4": {
+    "observables": {
+     "out_mean": {
+      "dt10": 618.180633529621,
+      "dt5": 620.6011592485022,
+      "dt2.5": 621.8458151371826,
+      "err_10_vs_5": 2.4205257188812084,
+      "err_5_vs_2.5": 1.2446558886804269,
+      "observed_order": 0.9595734893806227
+     },
+     "ret_mean": {
+      "dt10": 620.1933596084814,
+      "dt5": 622.5998652516815,
+      "dt2.5": 623.8071280489032,
+      "err_10_vs_5": 2.4065056432001484,
+      "err_5_vs_2.5": 1.2072627972216878,
+      "observed_order": 0.995200049952176
+     },
+     "road_mean": {
+      "dt10": 335.21380361109505,
+      "dt5": 337.6273192921363,
+      "dt2.5": 338.85327863508763,
+      "err_10_vs_5": 2.413515681041247,
+      "err_5_vs_2.5": 1.2259593429513416,
+      "observed_order": 0.9772250651910054
+     },
+     "out_p95": {
+      "dt10": 985.2408977921878,
+      "dt5": 986.8145267092041,
+      "dt2.5": 987.5583547860006,
+      "err_10_vs_5": 1.5736289170163218,
+      "err_5_vs_2.5": 0.7438280767964898,
+      "observed_order": 1.0810542633818176
+     },
+     "source_wait_per_car_s": {
+      "dt10": 0.06067531839444457,
+      "dt5": 0.028966013224986195,
+      "dt2.5": 0.019587857311337064,
+      "err_10_vs_5": 0.03170930516945838,
+      "err_5_vs_2.5": 0.009378155913649131,
+      "observed_order": 1.7575300952613873
+     },
+     "stop_line_wait_per_car_s": {
+      "dt10": 1.0418900120194987,
+      "dt5": 1.000286005125732,
+      "dt2.5": 0.9941599464204046,
+      "err_10_vs_5": 0.04160400689376664,
+      "err_5_vs_2.5": 0.006126058705327453,
+      "observed_order": 2.763691384129431
+     },
+     "mean_on_road_06_22": {
+      "dt10": 279.59479166666665,
+      "dt5": 281.540625,
+      "dt2.5": 282.5239583333333,
+      "err_10_vs_5": 1.9458333333333258,
+      "err_5_vs_2.5": 0.9833333333333485,
+      "observed_order": 0.9846356903477929
+     },
+     "peak_on_road": {
+      "dt10": 960.0,
+      "dt5": 967.0,
+      "dt2.5": 975.0,
+      "err_10_vs_5": 7.0,
+      "err_5_vs_2.5": 8.0,
+      "observed_order": -0.19264507794239588
+     }
+    },
+    "T04": {
+     "10_vs_5": {
+      "outward_mean_abs_err_s": 2.4205257188812084,
+      "tolerance_s": 12.412023184970044,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 2.4065056432001484,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.0002054062936488374,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.00031111575801314335,
+       "max_abs": 5.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     },
+     "5_vs_2.5": {
+      "outward_mean_abs_err_s": 1.2446558886804269,
+      "tolerance_s": 12.436916302743652,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 1.2072627972216878,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.0001027031468244187,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.00017852998411083142,
+       "max_abs": 2.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     },
+     "10_vs_2.5": {
+      "outward_mean_abs_err_s": 3.6651816075616352,
+      "tolerance_s": 12.436916302743652,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 3.613768440421836,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.00026702818174348863,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0004182702484882336,
+       "max_abs": 3.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     }
+    },
+    "left_on_road": {
+     "10": 0,
+     "5": 0,
+     "2.5": 0
+    },
+    "completed": {
+     "10": [
+      47814,
+      846,
+      24
+     ],
+     "5": [
+      47814,
+      846,
+      24
+     ],
+     "2.5": [
+      47814,
+      846,
+      24
+     ]
+    },
+    "stuck_end": {
+     "10": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     },
+     "5": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     },
+     "2.5": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     }
+    },
+    "wall_s": {
+     "10": 29.611374643,
+     "5": 31.338521911,
+     "2.5": 35.390507321
+    },
+    "peak_rss_bytes": {
+     "10": 1306247168,
+     "5": 1306763264,
+     "2.5": 1306484736
+    },
+    "identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5"
+   },
+   "v3": {
+    "observables": {
+     "out_mean": {
+      "dt10": 638.20714000969,
+      "dt5": 630.6316106550659,
+      "dt2.5": 626.9586073235209,
+      "err_10_vs_5": 7.575529354624109,
+      "err_5_vs_2.5": 3.673003331544919,
+      "observed_order": 1.0443864985413305
+     },
+     "ret_mean": {
+      "dt10": 640.2329579560015,
+      "dt5": 632.639480912987,
+      "dt2.5": 628.8983660333233,
+      "err_10_vs_5": 7.593477043014559,
+      "err_5_vs_2.5": 3.7411148796636553,
+      "observed_order": 1.0212923771813438
+     },
+     "road_mean": {
+      "dt10": 350.25860053457905,
+      "dt5": 345.15401953428176,
+      "dt2.5": 342.7010387321046,
+      "err_10_vs_5": 5.104581000297287,
+      "err_5_vs_2.5": 2.4529808021771373,
+      "observed_order": 1.0572566021777374
+     },
+     "out_p95": {
+      "dt10": 1005.2408977921878,
+      "dt5": 996.8145267092041,
+      "dt2.5": 993.1502124163962,
+      "err_10_vs_5": 8.426371082983678,
+      "err_5_vs_2.5": 3.6643142928078305,
+      "observed_order": 1.2013682006283155
+     },
+     "source_wait_per_car_s": {
+      "dt10": 10.001045718827122,
+      "dt5": 5.015162922993266,
+      "dt2.5": 2.6069770360145563,
+      "err_10_vs_5": 4.985882795833856,
+      "err_5_vs_2.5": 2.4081858869787096,
+      "observed_order": 1.0499022120078811
+     },
+     "stop_line_wait_per_car_s": {
+      "dt10": 1.1040925171520453,
+      "dt5": 1.033966177025302,
+      "dt2.5": 1.0032904602631463,
+      "err_10_vs_5": 0.07012634012674335,
+      "err_5_vs_2.5": 0.030675716762155636,
+      "observed_order": 1.1928593821599132
+     },
+     "mean_on_road_06_22": {
+      "dt10": 287.796875,
+      "dt5": 285.6645833333333,
+      "dt2.5": 284.590625,
+      "err_10_vs_5": 2.1322916666666742,
+      "err_5_vs_2.5": 1.0739583333333371,
+      "observed_order": 0.9894667696553022
+     },
+     "peak_on_road": {
+      "dt10": 996.0,
+      "dt5": 985.0,
+      "dt2.5": 975.0,
+      "err_10_vs_5": 11.0,
+      "err_5_vs_2.5": 10.0,
+      "observed_order": 0.13750352374993502
+     }
+    },
+    "T04": {
+     "10_vs_5": {
+      "outward_mean_abs_err_s": 7.575529354624109,
+      "tolerance_s": 12.612632213101318,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 7.593477043014559,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.0007189220277709309,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0008424836417759555,
+       "max_abs": 8.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     },
+     "5_vs_2.5": {
+      "outward_mean_abs_err_s": 3.673003331544919,
+      "tolerance_s": 12.539172146470419,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 3.7411148796636553,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.0003286500698381398,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0004057592291085036,
+       "max_abs": 6.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     },
+     "10_vs_2.5": {
+      "outward_mean_abs_err_s": 11.248532686169028,
+      "tolerance_s": 12.539172146470419,
+      "outward_pass": true,
+      "return_mean_abs_err_s": 11.334591922678214,
+      "return_pass": true,
+      "completion_curve_err_frac": 0.0010475720976090707,
+      "curve_pass": true,
+      "link_entries_noon": {
+       "l1_over_total": 0.0012479010253714355,
+       "max_abs": 10.0,
+       "cells_ge50_off_by_gt5pct": 0
+      }
+     }
+    },
+    "left_on_road": {
+     "10": 0,
+     "5": 0,
+     "2.5": 0
+    },
+    "completed": {
+     "10": [
+      47814,
+      846,
+      24
+     ],
+     "5": [
+      47814,
+      846,
+      24
+     ],
+     "2.5": [
+      47814,
+      846,
+      24
+     ]
+    },
+    "stuck_end": {
+     "10": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     },
+     "5": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     },
+     "2.5": {
+      "heads_waiting_physical": 0,
+      "heads_waiting_reservation": 0,
+      "physical_gridlock_cycles": 0
+     }
+    },
+    "wall_s": {
+     "10": 42.868928149,
+     "5": 40.106560067,
+     "2.5": 36.469692994
+    },
+    "peak_rss_bytes": {
+     "10": 1305817088,
+     "5": 1307021312,
+     "2.5": 1305739264
+    },
+    "identity": "qim-engine-v1+qim-road-v3+kinematic-wave-holes-finite-response+whole-footprint+w5"
+   },
+   "v4_minus_v3": {
+    "10": {
+     "out_mean": -20.026506480068974,
+     "road_mean": -15.044796923484,
+     "source_wait_per_car_s": -9.940370400432677,
+     "stop_line_wait_per_car_s": -0.06220250513254655
+    },
+    "5": {
+     "out_mean": -10.030451406563657,
+     "road_mean": -7.526700242145466,
+     "source_wait_per_car_s": -4.98619690976828,
+     "stop_line_wait_per_car_s": -0.033680171899569844
+    },
+    "2.5": {
+     "out_mean": -5.112792186338311,
+     "road_mean": -3.8477600970169874,
+     "source_wait_per_car_s": -2.5873891787032193,
+     "stop_line_wait_per_car_s": -0.009130513842741661
+    }
+   },
+   "sq_dt10_v4": {
+    "out_mean": 618.1802054897729,
+    "ret_mean": 620.1944050557913,
+    "road_mean": 335.21411231482574,
+    "out_p95": 985.2408977921878,
+    "source_wait_per_car_s": 0.060821664774310266,
+    "stop_line_wait_per_car_s": 1.0419940811270907,
+    "peak_on_road": 961.0,
+    "mean_on_road_06_22": 279.584375,
+    "completed": [
+     47814,
+     846,
+     24
+    ],
+    "offered": [
+     47814,
+     846,
+     24
+    ],
+    "left_on_road": 0,
+    "pending_end": 0,
+    "entered_noon_t": 43200.0,
+    "sim_s": 5.407771406999997,
+    "wall_s": 29.355525958,
+    "peak_rss_bytes": 1306099712,
+    "end_sha": "d2aced3077a9c8421c2fd298796fb794379a53f66a9ee190d7ddb9206fb463cf",
+    "identity": "qim-engine-v2+qim-road-v4+spatial-queue-finite-response+whole-footprint",
+    "stuck_end": {
+     "heads_waiting_physical": 0,
+     "heads_waiting_reservation": 0,
+     "physical_gridlock_cycles": 0
+    }
+   }
+  }
+ },
+ "bottleneck": {
+  "thru10_dt10_v4": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": 47321906.88409493,
+   "outward_mean_s": 2302.8576033587215,
+   "baseline_outward_mean_s": 637.9614773947108,
+   "outward_p95_s": 8856.056351460938,
+   "outward_max_s": 13238.35091522066,
+   "peak_on_road": 4987,
+   "cells_blocked": 29,
+   "spillback_onset_s": 26030.0,
+   "farthest_blocked_distance_m": 1766.0667410935607,
+   "farthest_blocked_s": 28090.0,
+   "effective_spillback_speed_m_s": 0.8573139519871654,
+   "recovered_cells": [
+    29,
+    29
+   ],
+   "recovery_last_s_after_removal": 4590.0,
+   "stuck_end": 0,
+   "wall_s": 11.623384187,
+   "identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "thru10_dt10_v3": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": 47179982.8132116,
+   "outward_mean_s": 2317.7364354785623,
+   "baseline_outward_mean_s": 658.1215718483229,
+   "outward_p95_s": 8971.089446841368,
+   "outward_max_s": 13593.34087538418,
+   "peak_on_road": 5049,
+   "cells_blocked": 29,
+   "spillback_onset_s": 26050.0,
+   "farthest_blocked_distance_m": 1900.1460908267961,
+   "farthest_blocked_s": 32550.0,
+   "effective_spillback_speed_m_s": 0.2923301678195071,
+   "recovered_cells": [
+    29,
+    29
+   ],
+   "recovery_last_s_after_removal": 4480.0,
+   "stuck_end": 0,
+   "wall_s": 10.524071757,
+   "identity": "qim-engine-v1+qim-road-v3+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "thru10_dt10_v3legacy_v4bin": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": 47179982.8132116,
+   "outward_mean_s": 2317.7364354785623,
+   "baseline_outward_mean_s": 658.1215718483229,
+   "outward_p95_s": 8971.089446841368,
+   "outward_max_s": 13593.34087538418,
+   "peak_on_road": 5049,
+   "cells_blocked": 29,
+   "spillback_onset_s": 26050.0,
+   "farthest_blocked_distance_m": 1900.1460908267961,
+   "farthest_blocked_s": 32550.0,
+   "effective_spillback_speed_m_s": 0.2923301678195071,
+   "recovered_cells": [
+    29,
+    29
+   ],
+   "recovery_last_s_after_removal": 4480.0,
+   "stuck_end": 0,
+   "wall_s": 9.56742393,
+   "identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+holes-step+source-step+merge-index"
+  },
+  "thru10_dt5_v4": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": 47467426.2200911,
+   "outward_mean_s": 2310.440966236114,
+   "baseline_outward_mean_s": 640.4117832556349,
+   "outward_p95_s": 8866.784948185843,
+   "outward_max_s": 13389.13931815311,
+   "peak_on_road": 5004,
+   "cells_blocked": 29,
+   "spillback_onset_s": 26040.0,
+   "farthest_blocked_distance_m": 1766.0667410935607,
+   "farthest_blocked_s": 28095.0,
+   "effective_spillback_speed_m_s": 0.8593998740114651,
+   "recovered_cells": [
+    29,
+    29
+   ],
+   "recovery_last_s_after_removal": 4610.0,
+   "stuck_end": 0,
+   "wall_s": 12.291845299,
+   "identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "thru10_dt5_v3": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": 44941106.14959991,
+   "outward_mean_s": 2231.553420253883,
+   "baseline_outward_mean_s": 650.507142494032,
+   "outward_p95_s": 8728.195320625382,
+   "outward_max_s": 13010.40150875951,
+   "peak_on_road": 5049,
+   "cells_blocked": 30,
+   "spillback_onset_s": 26050.0,
+   "farthest_blocked_distance_m": 1900.1460908267961,
+   "farthest_blocked_s": 32505.0,
+   "effective_spillback_speed_m_s": 0.29436810082522014,
+   "recovered_cells": [
+    30,
+    30
+   ],
+   "recovery_last_s_after_removal": 4320.0,
+   "stuck_end": 0,
+   "wall_s": 11.880045072,
+   "identity": "qim-engine-v1+qim-road-v3+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "thru10_dt2.5_v4": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": 47892632.42205914,
+   "outward_mean_s": 2326.6318336701434,
+   "baseline_outward_mean_s": 641.6855907191066,
+   "outward_p95_s": 8909.391280158,
+   "outward_max_s": 12574.489010607998,
+   "peak_on_road": 5016,
+   "cells_blocked": 30,
+   "spillback_onset_s": 26042.5,
+   "farthest_blocked_distance_m": 1766.0667410935607,
+   "farthest_blocked_s": 28082.5,
+   "effective_spillback_speed_m_s": 0.8657189907321376,
+   "recovered_cells": [
+    30,
+    30
+   ],
+   "recovery_last_s_after_removal": 4610.0,
+   "stuck_end": 0,
+   "wall_s": 15.302274834,
+   "identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "thru10_dt2.5_v3": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": 45768334.74251204,
+   "outward_mean_s": 2257.0723911931454,
+   "baseline_outward_mean_s": 646.8473839723493,
+   "outward_p95_s": 8854.92702658206,
+   "outward_max_s": 11816.426101175057,
+   "peak_on_road": 5053,
+   "cells_blocked": 30,
+   "spillback_onset_s": 26047.5,
+   "farthest_blocked_distance_m": 1900.1460908267961,
+   "farthest_blocked_s": 32400.0,
+   "effective_spillback_speed_m_s": 0.29911784192472196,
+   "recovered_cells": [
+    30,
+    30
+   ],
+   "recovery_last_s_after_removal": 4367.5,
+   "stuck_end": 0,
+   "wall_s": 14.383808574,
+   "identity": "qim-engine-v1+qim-road-v3+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "thru10_dt1.25_v4": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": null,
+   "outward_mean_s": 2339.119799861585,
+   "baseline_outward_mean_s": null,
+   "outward_p95_s": 8949.827772239609,
+   "outward_max_s": 11934.980782148108,
+   "peak_on_road": 5014,
+   "cells_blocked": 30,
+   "spillback_onset_s": 26036.25,
+   "farthest_blocked_distance_m": 1766.0667410935607,
+   "farthest_blocked_s": 28088.75,
+   "effective_spillback_speed_m_s": 0.8604466460869967,
+   "recovered_cells": [
+    30,
+    30
+   ],
+   "recovery_last_s_after_removal": 4617.5,
+   "stuck_end": 0,
+   "wall_s": 21.399632214,
+   "identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "thru20_dt10_v4": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": 18884361.722826082,
+   "outward_mean_s": 1303.5825157741533,
+   "baseline_outward_mean_s": 637.9614773947108,
+   "outward_p95_s": 5666.0065936948595,
+   "outward_max_s": 9800.590999569431,
+   "peak_on_road": 3759,
+   "cells_blocked": 16,
+   "spillback_onset_s": 26360.0,
+   "farthest_blocked_distance_m": 1766.0667410935607,
+   "farthest_blocked_s": 29210.0,
+   "effective_spillback_speed_m_s": 0.6196725407345827,
+   "recovered_cells": [
+    16,
+    16
+   ],
+   "recovery_last_s_after_removal": 2060.0,
+   "stuck_end": 0,
+   "wall_s": 9.89536302,
+   "identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "thru20_dt10_v3": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": 18748438.89036671,
+   "outward_mean_s": 1318.75831160736,
+   "baseline_outward_mean_s": 658.1215718483229,
+   "outward_p95_s": 5673.07118987538,
+   "outward_max_s": 9909.736402913535,
+   "peak_on_road": 3782,
+   "cells_blocked": 16,
+   "spillback_onset_s": 26380.0,
+   "farthest_blocked_distance_m": 1766.0667410935607,
+   "farthest_blocked_s": 29230.0,
+   "effective_spillback_speed_m_s": 0.6196725407345827,
+   "recovered_cells": [
+    16,
+    16
+   ],
+   "recovery_last_s_after_removal": 2010.0,
+   "stuck_end": 0,
+   "wall_s": 10.190265967,
+   "identity": "qim-engine-v1+qim-road-v3+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "thru20_dt5_v4": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": 19050190.402022205,
+   "outward_mean_s": 1311.8965414339664,
+   "baseline_outward_mean_s": 640.4117832556349,
+   "outward_p95_s": 5725.6936395330995,
+   "outward_max_s": 9585.690409397357,
+   "peak_on_road": 3767,
+   "cells_blocked": 16,
+   "spillback_onset_s": 26350.0,
+   "farthest_blocked_distance_m": 1766.0667410935607,
+   "farthest_blocked_s": 29205.0,
+   "effective_spillback_speed_m_s": 0.6185872998576395,
+   "recovered_cells": [
+    16,
+    16
+   ],
+   "recovery_last_s_after_removal": 2075.0,
+   "stuck_end": 0,
+   "wall_s": 11.306560303,
+   "identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "thru20_dt5_v3": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": 16383548.863784725,
+   "outward_mean_s": 1227.8767536163916,
+   "baseline_outward_mean_s": 650.507142494032,
+   "outward_p95_s": 5113.652797938259,
+   "outward_max_s": 9906.448307467625,
+   "peak_on_road": 3463,
+   "cells_blocked": 17,
+   "spillback_onset_s": 26360.0,
+   "farthest_blocked_distance_m": 1766.0667410935607,
+   "farthest_blocked_s": 29515.0,
+   "effective_spillback_speed_m_s": 0.5597675883022379,
+   "recovered_cells": [
+    17,
+    17
+   ],
+   "recovery_last_s_after_removal": 1110.0,
+   "stuck_end": 0,
+   "wall_s": 11.62793044,
+   "identity": "qim-engine-v1+qim-road-v3+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "thru20_dt2.5_v4": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": 19403474.958957132,
+   "outward_mean_s": 1325.614898536641,
+   "baseline_outward_mean_s": 641.6855907191066,
+   "outward_p95_s": 5836.024075783309,
+   "outward_max_s": 9333.536691344285,
+   "peak_on_road": 3786,
+   "cells_blocked": 16,
+   "spillback_onset_s": 26352.5,
+   "farthest_blocked_distance_m": 1766.0667410935607,
+   "farthest_blocked_s": 29192.5,
+   "effective_spillback_speed_m_s": 0.6218544863005495,
+   "recovered_cells": [
+    16,
+    16
+   ],
+   "recovery_last_s_after_removal": 2202.5,
+   "stuck_end": 0,
+   "wall_s": 13.923674002,
+   "identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "thru20_dt2.5_v3": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": 15762738.03218132,
+   "outward_mean_s": 1202.26975233111,
+   "baseline_outward_mean_s": 646.8473839723493,
+   "outward_p95_s": 5097.149046744584,
+   "outward_max_s": 9360.096927420753,
+   "peak_on_road": 3293,
+   "cells_blocked": 20,
+   "spillback_onset_s": 26357.5,
+   "farthest_blocked_distance_m": 1766.0667410935607,
+   "farthest_blocked_s": 29735.0,
+   "effective_spillback_speed_m_s": 0.522891707207568,
+   "recovered_cells": [
+    20,
+    20
+   ],
+   "recovery_last_s_after_removal": 1395.0,
+   "stuck_end": 0,
+   "wall_s": 14.775924825,
+   "identity": "qim-engine-v1+qim-road-v3+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  },
+  "thru20_dt1.25_v4": {
+   "completed": [
+    57096,
+    394,
+    24
+   ],
+   "offered": [
+    57096,
+    394,
+    24
+   ],
+   "left_on_road_24h": 0,
+   "pending_24h": 0,
+   "added_wait_veh_s": null,
+   "outward_mean_s": 1331.0691008147844,
+   "baseline_outward_mean_s": null,
+   "outward_p95_s": 5874.878677149645,
+   "outward_max_s": 9799.484677735876,
+   "peak_on_road": 3805,
+   "cells_blocked": 16,
+   "spillback_onset_s": 26350.0,
+   "farthest_blocked_distance_m": 1766.0667410935607,
+   "farthest_blocked_s": 29187.5,
+   "effective_spillback_speed_m_s": 0.6224023757157924,
+   "recovered_cells": [
+    16,
+    16
+   ],
+   "recovery_last_s_after_removal": 2227.5,
+   "stuck_end": 0,
+   "wall_s": 19.411562243,
+   "identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5"
+  }
+ },
+ "restart": {
+  "continuous_end_sha256": "8430712c03784ba2493c4570d4b844f57140908d47880407dadaba2111787165",
+  "resumed_end_sha256": "8430712c03784ba2493c4570d4b844f57140908d47880407dadaba2111787165",
+  "equal": true,
+  "statistics_differences": []
+ }
+}

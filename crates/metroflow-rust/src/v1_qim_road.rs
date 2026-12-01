@@ -36,7 +36,7 @@
 use super::*;
 use std::collections::VecDeque;
 
-pub(crate) const QIM_ROAD_ID: &str = "qim-road-v3";
+pub(crate) const QIM_ROAD_ID: &str = "qim-road-v4";
 /// Default backward wave speed of the kinematic-wave law (m/s): jam spacing 5 m (the
 /// car footprint of the registry) over the class headway 1 s (Newell 2002: w = delta/tau).
 pub(crate) const QIM_DEFAULT_WAVE_SPEED: f64 = 5.0;
@@ -92,6 +92,12 @@ pub(crate) struct QimCell {
     pub debt: f64,
     /// Next cell of the vehicle that created `debt` (cell count = sink; usize::MAX = none).
     pub debt_to: usize,
+    /// v4 event-time sources: service still owed (veh) for the last source atom admitted into
+    /// this cell; the source approach is busy while it is positive.
+    pub src_debt: f64,
+    /// v4 contested storage: entitlement (veh) of this approach in the sequential
+    /// apportionment of contested receiving storage by the node model's weights.
+    pub share: f64,
 }
 impl QimCell {
     fn blank() -> Self {
@@ -110,6 +116,8 @@ impl QimCell {
             holes: VecDeque::new(),
             debt: 0.,
             debt_to: usize::MAX,
+            src_debt: 0.,
+            share: 0.,
         }
     }
 }
@@ -186,11 +194,20 @@ pub(crate) struct QimConfig {
     /// vehicle); 1.0 is the physical network.
     pub scale: f64,
     pub extra_routes: QimRouteExt,
+    /// v4 (default): a kinematic-wave hole releases storage at its own arrival time inside the
+    /// step; false = v3 (released at the step start when it arrives by the step end).
+    pub holes_event: bool,
+    /// v4 (default): sources are admitted at event times inside the step on the residual
+    /// receiving rate; false = v3 step-end admission.
+    pub source_event: bool,
+    /// v4 (default): contested receiving storage is shared by the node model's weights;
+    /// false = v3 readiness-then-index order.
+    pub fair_merge: bool,
 }
 impl QimConfig {
     pub(crate) fn new(law: QimLaw) -> Self {
         Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, scale: 1.0,
-            extra_routes: std::sync::Arc::new(Vec::new()) }
+            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true }
     }
 }
 
@@ -201,6 +218,9 @@ pub(crate) struct QimRoadState {
     pub wave_speed: f64,
     pub scale: f64,
     pub extra_routes: QimRouteExt,
+    pub holes_event: bool,
+    pub source_event: bool,
+    pub fair_merge: bool,
     pub t: f64,
     pub cells: Vec<QimCell>,
     /// Same meaning as the original RoadState totals:
@@ -255,6 +275,9 @@ impl V1Road {
             wave_speed: cfg.wave_speed,
             scale: cfg.scale,
             extra_routes: cfg.extra_routes.clone(),
+            holes_event: cfg.holes_event,
+            source_event: cfg.source_event,
+            fair_merge: cfg.fair_merge,
             t,
             cells,
             totals: [0.; 7],
@@ -414,14 +437,25 @@ impl V1Road {
 
     /// Validate offers and push them, in the given order, into the pending (source)
     /// queue of the first path cell. Offers are atoms with offset 0.
-    fn qim_offer(&self, s: &mut QimRoadState, offers: Vec<QimAtom>) -> CoreResult<()> {
+    fn qim_offer(&self, s: &mut QimRoadState, offers: Vec<QimAtom>, end: f64) -> CoreResult<()> {
         let t = s.t;
+        // v4 event-time sources accept atoms released inside the coming step.
+        let latest = if s.source_event && s.admission == QimAdmission::WholeFootprint { end } else { t };
         let ext_arc = s.extra_routes.clone();
         let ext: &[(Vec<usize>, usize)] = &ext_arc;
         for mut a in offers {
             let tag = a.tag as usize;
-            if tag >= self.routes.len() + ext.len() || !(a.mass > 0.) || !a.mass.is_finite() || !finite_nonnegative(a.birth) || a.birth > t + 1e-9 {
+            if tag >= self.routes.len() + ext.len() || !(a.mass > 0.) || !a.mass.is_finite() || !finite_nonnegative(a.birth) || a.birth > latest + 1e-9 {
                 return Err(val("QIM invalid offer"));
+            }
+            // Assumption A5 of the G0 proposition (review 2.3): every cell on the route stores at
+            // least the vehicle's footprint; otherwise the vehicle would wait for ever without any
+            // gridlock. Rejected here instead of stalling silently.
+            if s.law != QimLaw::PointQueue {
+                let fp = a.mass * self.qim_footprint(ext, a.tag);
+                if self.qim_path_ext(ext, a.tag).iter().any(|&c| self.qim_storage(s, c) + QIM_SPACE_EPS < fp) {
+                    return Err(val("QIM PHYSICAL_INFEASIBLE: a footprint exceeds the storage of a cell on its route"));
+                }
             }
             a.offset = 0;
             a.target = t;
@@ -431,7 +465,9 @@ impl V1Road {
             s.ledger[k][0] += a.mass;
             s.totals[0] += a.mass;
             s.totals[2] += a.mass * a.birth;
-            s.totals[6] += a.mass * t - a.mass * a.birth;
+            if a.birth <= t {
+                s.totals[6] += a.mass * t - a.mass * a.birth;
+            }
             s.cells[first].pending.push_back(a);
         }
         Ok(())
@@ -474,11 +510,17 @@ impl V1Road {
         let scale = s.scale;
         let wave_speed = s.wave_speed;
         let mut stats = QimTickStats::default();
-        self.qim_offer(s, offers)?;
+        self.qim_offer(s, offers, end)?;
+        let source_event = whole && s.source_event;
         // Source waiting accrues for every pending atom, exactly like the original
-        // ledger term dt*mass over pending parts after offer insertion.
+        // ledger term dt*mass over pending parts after offer insertion (v3, source=step).
+        // v4 event-time sources record each atom's wait from its release (or the step start)
+        // to its admission at the admission itself.
         let mut source_wait = 0.;
         for c in &s.cells {
+            if source_event {
+                break;
+            }
             for a in &c.pending {
                 source_wait += dt * a.mass;
                 let k = self.qim_class(ext, a);
@@ -492,10 +534,19 @@ impl V1Road {
         // Kinematic wave: a hole that reaches the upstream end by the end of this step is
         // available to this step's receiving budget (the LTM receiving function uses
         // N_down(t + dt - L/w)).
+        let holes_event = waves && whole && s.holes_event;
+        let fair = whole && s.fair_merge;
+        // v4 (`holes_event`): only the holes that reached the upstream end by the step start are
+        // released here. A hole arriving inside the step stays subtracted from the storage and
+        // is released at its own arrival time, an event boundary of the node loop (review 2.1).
+        // v3 released at the step start every hole arriving by the step end, so a vehicle could
+        // cross into storage that had not yet been freed. Holes created inside the step are
+        // released from the next step on (conservative, independent of node order).
+        let cutoff = if holes_event { t } else { end };
         if waves {
             for c in s.cells.iter_mut() {
                 while let Some(&(r, _)) = c.holes.front() {
-                    if r <= end + 1e-9 {
+                    if r <= cutoff + 1e-9 {
                         c.holes.pop_front();
                     } else {
                         break;
@@ -503,6 +554,8 @@ impl V1Road {
                 }
             }
         }
+        let start_holes: Vec<usize> = if holes_event { s.cells.iter().map(|c| c.holes.len()).collect() } else { Vec::new() };
+        let mut mat_ptr = vec![0usize; if holes_event { n } else { 0 }];
         // Storage held by vehicles that have started service. Whole-footprint rule: a claim
         // of the whole footprint on the next cell (head) or on the first cell (source). Legacy
         // v2 rule: credit x footprint, the share the fluid law would already have moved.
@@ -540,6 +593,11 @@ impl V1Road {
                 (self.qim_storage(s, i) - occ - reserved[i] - holes).max(0.)
             })
             .collect();
+        // v4 event-time sources: storage profile and residual receiving rate of every cell,
+        // recorded while the node loop runs (crossings into the cell, node service rates).
+        let space_start: Vec<f64> = if source_event { space.clone() } else { Vec::new() };
+        let mut cross_in: Vec<Vec<(f64, f64)>> = if source_event { vec![Vec::new(); n] } else { Vec::new() };
+        let mut use_ev: Vec<Vec<(f64, f64, f64)>> = if source_event { vec![Vec::new(); n] } else { Vec::new() };
         // Motion of every cell from the old state; ready times of the atoms that can
         // reach the downstream end inside this step. Atoms are ordered by target.
         let mut motions = Vec::with_capacity(n);
@@ -639,6 +697,91 @@ impl V1Road {
                         }
                     }
                     cands.sort_by(|x, y| x.0.total_cmp(&y.0).then(x.1.cmp(&y.1)));
+                    // v4: holes of the candidates' destinations that have arrived by now.
+                    if holes_event {
+                        for &(_, i) in &cands {
+                            let a = s.cells[i].queue[position[i]];
+                            if let Some(j) = self.qim_dest(ext, &a) {
+                                space[j] += qim_mature_until(&s.cells[j].holes, start_holes[j], &mut mat_ptr[j], t + cursor);
+                            }
+                        }
+                    }
+                    // v4 contested storage (review 2.2). When two or more eligible approaches of
+                    // this node compete for one receiving cell that cannot hold all their
+                    // footprints, the storage goes to them by sequential apportionment with the
+                    // node model's weights (groups[i][5], the progressive-filling weights of
+                    // `rates`): the eligible approach with the largest entitlement that fits
+                    // crosses, every contender gains its weight share of that crossing, the
+                    // winner pays one vehicle. Without contention the order is unchanged.
+                    let cands: Vec<(f64, usize)> = if fair && cands.len() >= 2 {
+                        let mut el: Vec<(f64, usize, usize, f64)> = Vec::new();
+                        for &(r, i) in &cands {
+                            if !(send_of(i) > 0.) {
+                                continue;
+                            }
+                            let a = s.cells[i].queue[position[i]];
+                            if let Some(j) = self.qim_dest(ext, &a) {
+                                if free[j] > 1e-13 {
+                                    el.push((r, i, j, a.mass * self.qim_footprint(ext, a.tag)));
+                                }
+                            }
+                        }
+                        let mut by_dest: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
+                        for (k, e) in el.iter().enumerate() {
+                            by_dest.entry(e.2).or_default().push(k);
+                        }
+                        let contested: Vec<usize> = by_dest
+                            .iter()
+                            .filter(|(&j, ks)| ks.len() >= 2 && sum(ks.iter().map(|&k| el[k].3)) > space[j] + QIM_SPACE_EPS)
+                            .map(|(&j, _)| j)
+                            .collect();
+                        if contested.is_empty() {
+                            cands
+                        } else {
+                            let mut out: Vec<(f64, usize)> = Vec::with_capacity(cands.len());
+                            let mut emitted: Vec<usize> = Vec::new();
+                            for &(r, i) in &cands {
+                                let a = s.cells[i].queue[position[i]];
+                                match self.qim_dest(ext, &a) {
+                                    Some(j) if contested.contains(&j) => {
+                                        if emitted.contains(&j) {
+                                            continue;
+                                        }
+                                        emitted.push(j);
+                                        let ks = &by_dest[&j];
+                                        let wsum = sum(ks.iter().map(|&k| self.groups[el[k].1][5]));
+                                        let mut room = space[j];
+                                        let mut done = vec![false; ks.len()];
+                                        loop {
+                                            let mut best: Option<usize> = None;
+                                            for (m, &k) in ks.iter().enumerate() {
+                                                if done[m] || room + QIM_SPACE_EPS < el[k].3 {
+                                                    continue;
+                                                }
+                                                best = match best {
+                                                    Some(b) if s.cells[el[k].1].share <= s.cells[el[ks[b]].1].share + 1e-12 => Some(b),
+                                                    _ => Some(m),
+                                                };
+                                            }
+                                            let Some(m) = best else { break };
+                                            done[m] = true;
+                                            room = (room - el[ks[m]].3).max(0.);
+                                            for &k in ks {
+                                                let c = el[k].1;
+                                                s.cells[c].share += self.groups[c][5] / wsum;
+                                            }
+                                            s.cells[el[ks[m]].1].share -= 1.;
+                                            out.push((el[ks[m]].0, el[ks[m]].1));
+                                        }
+                                    }
+                                    _ => out.push((r, i)),
+                                }
+                            }
+                            out
+                        }
+                    } else {
+                        cands
+                    };
                     for (r, i) in cands {
                         if !(send_of(i) > 0.) {
                             continue;
@@ -651,6 +794,9 @@ impl V1Road {
                                 continue;
                             }
                             space[j] = (space[j] - fp).max(0.);
+                            if source_event {
+                                cross_in[j].push((cursor, fp));
+                            }
                         }
                         let cross = t + cursor;
                         position[i] += 1;
@@ -701,6 +847,26 @@ impl V1Road {
                             let p = position[i];
                             if p < c.queue.len() && p < ready[i].len() && ready[i][p] > cursor && ready[i][p] < dt {
                                 future.push(ready[i][p]);
+                            }
+                        }
+                    }
+                    // v4: a head that waits only for storage resumes at the arrival of the next
+                    // hole of its destination (event boundary of the loop).
+                    if holes_event {
+                        for &i in inc {
+                            let c = &s.cells[i];
+                            let p = position[i];
+                            if c.debt > 0. || p >= c.queue.len() || p >= ready[i].len() || ready[i][p] > cursor {
+                                continue;
+                            }
+                            let a = c.queue[p];
+                            if let Some(j) = self.qim_dest(ext, &a) {
+                                if mat_ptr[j] < start_holes[j] && space[j] + QIM_SPACE_EPS < a.mass * self.qim_footprint(ext, a.tag) {
+                                    let m = s.cells[j].holes[mat_ptr[j]].0 - t;
+                                    if m > cursor && m < dt {
+                                        future.push(m);
+                                    }
+                                }
                             }
                         }
                     }
@@ -757,6 +923,13 @@ impl V1Road {
                     let h = h.max(0.);
                     for (&j, &r) in &dr {
                         free[j] = (free[j] - r * h).max(0.);
+                    }
+                    if source_event {
+                        for (&j, &r) in &dr {
+                            if r > 0. && h > 0. {
+                                use_ev[j].push((cursor, cursor + h, r));
+                            }
+                        }
                     }
                     for (&i, &r) in &rates {
                         let c = &mut s.cells[i];
@@ -969,8 +1142,127 @@ impl V1Road {
                 c.head_claim = false;
             }
         }
-        // Source admission at the end of the step, indivisible, FIFO, with credit.
+        // v4 event-time source admission: the passage convention applied to each cell's source
+        // queue on the receiving rate the node left unused. Node service keeps its priority inside
+        // the step: a source atom may use only the residual rate (receive minus the node service
+        // into the cell) and only storage that no node crossing of this step needs later (the
+        // suffix minimum of the cell's storage profile, including hole arrivals). It enters at the
+        // earliest time that is not before its release, at which its source approach owes no
+        // service and the storage condition holds; the source approach then owes one vehicle.
+        if source_event {
+            for i in 0..n {
+                if s.cells[i].pending.is_empty() && !(s.cells[i].src_debt > 0.) {
+                    continue;
+                }
+                let mut uses = std::mem::take(&mut use_ev[i]);
+                uses.sort_by(|x, y| x.0.total_cmp(&y.0));
+                let mut segs: Vec<(f64, f64, f64)> = Vec::new();
+                let mut x0 = 0f64;
+                for (a, b, r) in uses {
+                    if a > x0 + 1e-15 {
+                        segs.push((x0, a, receive[i]));
+                    }
+                    segs.push((a.max(x0), b, (receive[i] - r).max(0.)));
+                    x0 = x0.max(b);
+                }
+                if x0 < dt {
+                    segs.push((x0, dt, receive[i]));
+                }
+                let mut ev: Vec<(f64, f64)> = std::mem::take(&mut cross_in[i]).into_iter().map(|(tt, fp)| (tt, -fp)).collect();
+                if holes_event {
+                    let h = &s.cells[i].holes;
+                    for k in 0..start_holes[i] {
+                        let rel = h[k].0 - t;
+                        if rel > dt + 1e-9 {
+                            break;
+                        }
+                        ev.push((rel.max(0.), h[k].1));
+                    }
+                }
+                ev.sort_by(|x, y| x.0.total_cmp(&y.0).then(x.1.total_cmp(&y.1)));
+                let mut bt: Vec<f64> = vec![0.];
+                let mut bp: Vec<f64> = vec![space_start[i]];
+                for (tt, d) in ev {
+                    let last = *bp.last().unwrap();
+                    bt.push(tt.max(*bt.last().unwrap()));
+                    bp.push(last + d);
+                }
+                let mut sm = bp.clone();
+                for k in (0..sm.len().saturating_sub(1)).rev() {
+                    sm[k] = sm[k].min(sm[k + 1]);
+                }
+                let mut d = s.cells[i].src_debt;
+                let mut tau = 0f64;
+                let mut used = 0f64;
+                let mut stalled = false;
+                loop {
+                    if d > 0. {
+                        match qim_pay(&segs, d, tau) {
+                            (Some(tp), _) => {
+                                tau = tp.min(dt);
+                                d = 0.;
+                            }
+                            (None, left) => {
+                                d = left;
+                                stalled = true;
+                                break;
+                            }
+                        }
+                    }
+                    let Some(a) = s.cells[i].pending.front().copied() else { break };
+                    let b = (a.birth - t).max(0.);
+                    let need = used + a.mass * self.qim_footprint(ext, a.tag);
+                    let ta = tau.max(b);
+                    if ta > dt - 1e-12 {
+                        break;
+                    }
+                    let mut k = bt.partition_point(|&x| x <= ta + 1e-12).saturating_sub(1);
+                    let tm = if sm[k] + QIM_SPACE_EPS >= need {
+                        Some(ta)
+                    } else {
+                        loop {
+                            k += 1;
+                            if k >= bt.len() {
+                                break None;
+                            }
+                            if sm[k] + QIM_SPACE_EPS >= need {
+                                break Some(bt[k].max(ta));
+                            }
+                        }
+                    };
+                    let Some(tm) = tm else { break };
+                    if tm > dt - 1e-12 || !(qim_left_after(&segs, tm) > 1e-13) {
+                        break;
+                    }
+                    let mut a = s.cells[i].pending.pop_front().unwrap();
+                    let kc = self.qim_class(ext, &a);
+                    s.ledger[kc][2] += a.mass * (tm - b);
+                    source_wait += a.mass * (tm - b);
+                    used = need;
+                    a.enter = t + tm;
+                    incoming[i].push((a, (self.classes[kc][11], self.classes[kc][7])));
+                    stats.admissions += 1;
+                    d = a.mass;
+                    tau = tm;
+                }
+                if !stalled && d > 0. {
+                    d = qim_pay(&segs, d, tau).1;
+                }
+                for a in &s.cells[i].pending {
+                    let b = (a.birth - t).max(0.);
+                    let kc = self.qim_class(ext, a);
+                    s.ledger[kc][2] += a.mass * (dt - b);
+                    source_wait += a.mass * (dt - b);
+                }
+                s.cells[i].src_debt = if d <= 1e-14 { 0. } else { d };
+            }
+        }
+        // Source admission at the end of the step, indivisible, FIFO, with credit (v3 and the
+        // legacy `source=step` mode).
         for i in 0..n {
+            if source_event {
+                break;
+            }
             while let Some(a) = s.cells[i].pending.front().copied() {
                 let fp = self.qim_footprint(ext, a.tag);
                 if whole {
@@ -1314,6 +1606,9 @@ impl V1Road {
             if s.law != QimLaw::KinematicWave && !c.holes.is_empty() {
                 return Err(val("QIM holes outside the kinematic-wave law"));
             }
+            if !(c.src_debt >= 0. && c.src_debt < 1. + 1e-9) || (!whole && c.src_debt != 0.) || !c.share.is_finite() || c.share.abs() > 1e6 {
+                return Err(val("QIM source debt or storage entitlement out of range"));
+            }
             if !(c.debt >= 0. && c.debt < 1. + 1e-9) || (c.debt > 0. && c.debt_to > n) || (!whole && c.debt != 0.) {
                 return Err(val("QIM approach debt out of range"));
             }
@@ -1373,6 +1668,39 @@ impl V1Road {
         }
         Ok(())
     }
+}
+
+/// v4 hole maturity: storage released by the holes of a cell present at the step start that
+/// arrive at the upstream end by `until` (absolute time); `ptr` counts the released holes.
+fn qim_mature_until(h: &VecDeque<(f64, f64)>, start: usize, ptr: &mut usize, until: f64) -> f64 {
+    let mut add = 0.;
+    while *ptr < start && h[*ptr].0 <= until + 1e-9 {
+        add += h[*ptr].1;
+        *ptr += 1;
+    }
+    add
+}
+
+/// v4 event-time sources: time at which a service debt `d` (veh) starting at `from` is paid by
+/// the piecewise-constant residual rate `segs` [(start, end, rate)], or the debt left at the end.
+fn qim_pay(segs: &[(f64, f64, f64)], mut d: f64, from: f64) -> (Option<f64>, f64) {
+    for &(a, b, r) in segs {
+        if b <= from || !(r > 0.) {
+            continue;
+        }
+        let s0 = a.max(from);
+        let cap = r * (b - s0);
+        if cap + 1e-14 >= d {
+            return (Some(s0 + d / r), 0.);
+        }
+        d -= cap;
+    }
+    (None, d)
+}
+
+/// v4 event-time sources: residual service left after `from`.
+fn qim_left_after(segs: &[(f64, f64, f64)], from: f64) -> f64 {
+    sum(segs.iter().filter(|x| x.1 > from).map(|&(a, b, r)| r * (b - a.max(from))))
 }
 
 #[cfg(test)]
@@ -1603,9 +1931,13 @@ mod tests {
         ).unwrap();
         // Legacy (v2) server convention: d_n = max(r_n, d_{n-1}) + 1/mu. v3 passage convention
         // (Vickrey point queue): d_n = max(r_n, d_{n-1} + 1/mu), an isolated vehicle passes at r_n.
-        for admission in [QimAdmission::FractionalV2, QimAdmission::WholeFootprint] {
+        // v4: with event-time sources the k-th atom offered at t enters at t + k/5 (passage
+        // convention of the source approach at the cell's receiving rate 5 veh/s); with step
+        // sources (v3) every atom offered at t enters at the step end t + 10.
+        for (admission, source_event) in [(QimAdmission::FractionalV2, false), (QimAdmission::WholeFootprint, false), (QimAdmission::WholeFootprint, true)] {
             let mut cfgx = QimConfig::new(QimLaw::SpatialQueue);
             cfgx.admission = admission;
+            cfgx.source_event = source_event;
             let mut q = road.qim_blank_config(0.0, &cfgx).unwrap();
             let (mu, per_step, steps_on) = (1.1f64, 16u32, 60usize);
             let tau = road.qim_traversal(0, 0, 0.0).unwrap();
@@ -1615,7 +1947,7 @@ mod tests {
             for step in 0..400 {
                 let t = q.t;
                 let offers: Vec<QimAtom> = if step < steps_on {
-                    (0..per_step).map(|_| { id += 1; ready.push(t + 10.0 + tau); QimAtom { id, tag: 0, offset: 0, mass: 1.0, birth: t, target: 0., enter: 0. } }).collect()
+                    (0..per_step).map(|k| { id += 1; ready.push(if source_event { t + k as f64 / 5.0 + tau } else { t + 10.0 + tau }); QimAtom { id, tag: 0, offset: 0, mass: 1.0, birth: t, target: 0., enter: 0. } }).collect()
                 } else { vec![] };
                 road.qim_step(&mut q, 10.0, offers, &mut |e| if e.to.is_none() { exits.push(e.end) }).unwrap();
             }
@@ -1628,7 +1960,7 @@ mod tests {
                 worst = worst.max((exits[n] - d).abs());
                 delay += exits[n] - r - if admission == QimAdmission::FractionalV2 { 1.0 / mu } else { 0. };
             }
-            assert!(worst < 1e-6, "{}: max |QIM - recursion| = {worst} s", admission.id());
+            assert!(worst < 1e-6, "{} source_event={source_event}: max |QIM - recursion| = {worst} s", admission.id());
             let (lam, tt) = (1.6f64, 600.0f64);
             let fluid = (lam - mu) * tt * tt * lam / (2.0 * mu);
             assert!(delay > 0.9 * fluid && delay < 1.2 * fluid, "delay {delay} vs fluid {fluid}");
@@ -1657,6 +1989,13 @@ mod tests {
         let mut config = QimConfig::new(law);
         config.admission = admission;
         config.wave_speed = wave;
+        // QIM_REFERENCE_V3: the v3 law (hole release at the step start, readiness-then-index
+        // order, step-end sources), for the bitwise Python reference of v3.
+        if std::env::var("QIM_REFERENCE_V3").is_ok() {
+            config.holes_event = false;
+            config.source_event = false;
+            config.fair_merge = false;
+        }
         let mut lcg = 0x9e37_79b9_7f4a_7c15u64;
         let mut next = |m: u64| { lcg = lcg.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407); (lcg >> 33) % m };
         let mut cases = Vec::new();
@@ -2038,6 +2377,24 @@ mod tests {
     /// Randomized reachability search on ring networks (cyclic spillback, multi-inflow
     /// competition, sources, existing occupants, mixed footprints). Returns counts per
     /// outcome class for each rule, plus up to four examples of each non-drained class.
+    /// Ring-search configuration. `QIM_G0_MODES` (e.g. "holes=step,source=step,merge=index")
+    /// switches v4 transition modes off, for the decomposition of the search counts by mode.
+    fn ring_cfg(law: QimLaw, admission: QimAdmission) -> QimConfig {
+        let mut c = cfg(law, admission);
+        if let Ok(m) = std::env::var("QIM_G0_MODES") {
+            for item in m.split(',') {
+                match item.trim() {
+                    "holes=step" => c.holes_event = false,
+                    "source=step" => c.source_event = false,
+                    "merge=index" => c.fair_merge = false,
+                    "" => {}
+                    other => panic!("QIM_G0_MODES: unknown item {other}"),
+                }
+            }
+        }
+        c
+    }
+
     fn g0_ring_search(seeds: u64) -> serde_json::Value {
         let mut counts: BTreeMap<String, usize> = BTreeMap::new();
         let mut transitions: BTreeMap<String, usize> = BTreeMap::new();
@@ -2067,7 +2424,7 @@ mod tests {
             let mut seen: BTreeMap<(u8, u8), &'static str> = BTreeMap::new();
             for admission in [QimAdmission::FractionalV2, QimAdmission::WholeFootprint] {
                 for law in [QimLaw::SpatialQueue, QimLaw::KinematicWave] {
-                    let o = run_case(&road, &cfg(law, admission), &offers, 4000, 1800.);
+                    let o = run_case(&road, &ring_cfg(law, admission), &offers, 4000, 1800.);
                     seen.insert((law.code(), (admission == QimAdmission::WholeFootprint) as u8), o.class());
                     let key = format!("{}|{}|{}", admission.id(), law.id(), o.class());
                     *counts.entry(key.clone()).or_default() += 1;
@@ -2081,7 +2438,7 @@ mod tests {
             for law in [QimLaw::SpatialQueue, QimLaw::KinematicWave] {
                 let k = format!("{}|v2:{}->whole:{}", law.id(), seen[&(law.code(), 0)], seen[&(law.code(), 1)]);
                 if seen[&(law.code(), 0)] == "drained" && seen[&(law.code(), 1)] != "drained" {
-                    let o = run_case(&road, &cfg(law, QimAdmission::WholeFootprint), &offers, 4000, 1800.);
+                    let o = run_case(&road, &ring_cfg(law, QimAdmission::WholeFootprint), &offers, 4000, 1800.);
                     examples.push(serde_json::json!({"key": k, "seed": seed, "ring_cells": r, "mixed": mixed,
                         "ring_storage_m": ring_storage, "feeder_storage_m": feeder_storage, "hops": hops, "len_m": len,
                         "offers": offers, "offered": o.offered, "exited": o.exited, "t": o.t, "census": o.census}));
@@ -2182,12 +2539,13 @@ mod tests {
         let kw5 = first_entries["kinematic-wave-holes-finite-response|w=5"];
         let kw25 = first_entries["kinematic-wave-holes-finite-response|w=2.5"];
         // L/w = 20 s and 40 s. The spatial queue frees the space at the next step; the
-        // kinematic wave frees it when the hole has reached the upstream end, rounded to the
-        // step by the LTM receiving function (Yperman 2007: N_down(t + dt - L/w)).
+        // kinematic wave frees it when the hole has reached the upstream end. qim-road-v4: never
+        // earlier than the hole's arrival (review 2.1; v3 allowed up to one step earlier), and at
+        // most one step later (a hole created inside a step is released from the next step on).
         let dt = 10.0;
         assert!(sq <= dt + 1e-9, "SQ: {sq}");
-        assert!(kw5 >= 20.0 - dt - 1e-9 && kw5 <= 20.0 + dt + 1e-9, "w=5: {kw5}");
-        assert!(kw25 >= 40.0 - dt - 1e-9 && kw25 <= 40.0 + dt + 1e-9, "w=2.5: {kw25}");
+        assert!(kw5 >= 20.0 - 1e-9 && kw5 <= 20.0 + dt + 1e-9, "w=5: {kw5}");
+        assert!(kw25 >= 40.0 - 1e-9 && kw25 <= 40.0 + dt + 1e-9, "w=2.5: {kw25}");
         assert!((kw25 - kw5 - 20.0).abs() <= dt + 1e-9, "hole travel time difference {}", kw25 - kw5);
     }
 
@@ -2337,5 +2695,381 @@ mod tests {
         }
         std::fs::write(&path, serde_json::to_vec(&serde_json::Value::Object(out)).unwrap()).unwrap();
         println!("QIM_G5_CASES written to {path}");
+    }
+
+    // ---- qim-road-v4 causality and capacity contract (review items 2.1 and 2.2) ----
+
+    /// One feeder (cell 0) into a short receiving cell (cell 1, storage `storage`) whose own
+    /// discharge is slow (`exit_send` veh/s), then an exit cell. Cell 1 spills back, so every
+    /// entry into it waits for storage released by a departure.
+    fn slow_exit_road(feeders: usize, storage: f64, exit_send: f64, classes: Vec<Vec<f64>>) -> (V1Road, usize) {
+        let k = feeders;
+        let n = k + 2;
+        let groups: Vec<Vec<f64>> = (0..n)
+            .map(|i| {
+                if i == k {
+                    vec![100.0, 14.0, 1.1, exit_send, storage, 1.0]
+                } else {
+                    vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0]
+                }
+            })
+            .collect();
+        let paths: Vec<Vec<usize>> = (0..k).map(|f| vec![f, k, k + 1]).collect();
+        let nk = classes.len();
+        let routes: Vec<(usize, usize)> = (0..paths.len()).flat_map(|p| (0..nk).map(move |c| (p, c))).collect();
+        let incoming = vec![(0..k).collect::<Vec<_>>(), vec![k], vec![k + 1]];
+        let nroutes = routes.len();
+        let road = V1Road::new_shared_routes(
+            "qim-slow-exit".into(), 10.0, groups, vec![None; n], paths, routes, classes, incoming, vec![],
+            10_000_000, Some(10_000_000), true,
+        )
+        .unwrap();
+        (road, nroutes)
+    }
+
+    /// Crossing log (atom, from, to or -1, crossing time) of a run with `per_step` offers per
+    /// feeder route on the first `offer_steps` steps.
+    fn crossing_log(road: &V1Road, cfg: &QimConfig, nroutes: usize, per_step: usize, offer_steps: usize, steps: usize, dt: f64) -> Vec<(u32, u32, i64, f64)> {
+        let mut q = road.qim_blank_config(0.0, cfg).unwrap();
+        let mut log = Vec::new();
+        let mut id = 0u32;
+        for step in 0..steps {
+            let t = q.t;
+            let mut offers = Vec::new();
+            if step < offer_steps {
+                for r in 0..nroutes {
+                    for _ in 0..per_step {
+                        id += 1;
+                        offers.push(QimAtom { id, tag: r as u32, offset: 0, mass: 1.0, birth: t, target: 0., enter: 0. });
+                    }
+                }
+            }
+            road.qim_step(&mut q, dt, offers, &mut |e| log.push((e.atom.id, e.from, e.to.map(|x| x as i64).unwrap_or(-1), e.start))).unwrap();
+            road.qim_check(&q).unwrap();
+        }
+        log
+    }
+
+    /// Storage held in cell j at each crossing into j, by replaying the crossing log: vehicles
+    /// on j plus (kinematic wave) the holes of departures from j that have not yet travelled
+    /// back to j's upstream end (release = departure + L/w). Returns the number of crossings
+    /// for which vehicles + immature holes + the entering footprint exceed the storage, and the
+    /// largest excess in metres.
+    fn immature_space_violations(log: &[(u32, u32, i64, f64)], j: u32, fp: f64, storage: f64, hole_time: f64) -> (usize, f64) {
+        let mut entries: Vec<f64> = log.iter().filter(|e| e.2 == j as i64).map(|e| e.3).collect();
+        let exits: Vec<f64> = log.iter().filter(|e| e.1 == j).map(|e| e.3).collect();
+        entries.sort_by(f64::total_cmp);
+        let (mut count, mut worst) = (0usize, 0f64);
+        for (k, &tau) in entries.iter().enumerate() {
+            let gone = exits.iter().filter(|&&x| x <= tau + 1e-9).count() as f64;
+            let on = k as f64 - gone;
+            let holes = exits.iter().filter(|&&x| x <= tau + 1e-9 && x + hole_time > tau + 1e-9).count() as f64;
+            let need = (on + holes + 1.) * fp;
+            if need > storage + 1e-9 {
+                count += 1;
+                worst = worst.max(need - storage);
+            }
+        }
+        (count, worst)
+    }
+
+    /// Review item 2.1: under the kinematic wave no vehicle may enter a cell before the hole
+    /// that frees its storage has travelled back to the upstream end.
+    #[test]
+    fn kw_crossing_never_uses_immature_holes() {
+        let (road, nroutes) = slow_exit_road(1, 10.0, 0.05, vec![car_class()]);
+        let mut c = cfg(QimLaw::KinematicWave, QimAdmission::WholeFootprint);
+        c.wave_speed = 5.0;
+        let log = crossing_log(&road, &c, nroutes, 2, 15, 400, 10.0);
+        let entered = log.iter().filter(|e| e.2 == 1).count();
+        let (bad, worst) = immature_space_violations(&log, 1, 5.0, 10.0, 100.0 / 5.0);
+        println!("KW_MATURITY entries {entered} violations {bad} worst_excess_m {worst}");
+        assert!(entered >= 25, "the test must exercise the spillback ({entered} entries)");
+        assert_eq!(bad, 0, "{bad} crossings used storage of holes that had not reached the upstream end (worst {worst} m)");
+    }
+
+    /// Review item 2.2: when several approaches compete for the storage of one receiving cell
+    /// that frees one vehicle at a time, the long-run shares follow the node model's
+    /// capacity-proportional allocation, not the cell index.
+    #[test]
+    fn contested_storage_is_shared_by_the_node_model() {
+        for law in [QimLaw::SpatialQueue, QimLaw::KinematicWave] {
+            let (road, nroutes) = slow_exit_road(2, 10.0, 0.05, vec![car_class()]);
+            let log = crossing_log(&road, &cfg(law, QimAdmission::WholeFootprint), nroutes, 2, 40, 600, 10.0);
+            let into: Vec<u32> = {
+                let mut v: Vec<(f64, u32)> = log.iter().filter(|e| e.2 == 2).map(|e| (e.3, e.1)).collect();
+                v.sort_by(|a, b| a.0.total_cmp(&b.0));
+                v.into_iter().map(|x| x.1).collect()
+            };
+            let first: Vec<u32> = into.iter().take(40).copied().collect();
+            let a = first.iter().filter(|&&f| f == 0).count();
+            let b = first.iter().filter(|&&f| f == 1).count();
+            println!("CONTESTED {} first40 feeder0 {a} feeder1 {b}", law.id());
+            assert!(first.len() == 40, "the test must exercise the contested merge");
+            assert!((a as i64 - b as i64).abs() <= 2, "{}: contested storage split {a}:{b}, expected 20:20 within 2", law.id());
+        }
+    }
+
+    // ---- passage convention capacity contract (review item 2.2) ----
+
+    /// Crossing times out of cell `i` (sorted).
+    fn exits_of(log: &[(u32, u32, i64, f64)], i: u32) -> Vec<f64> {
+        let mut v: Vec<f64> = log.iter().filter(|e| e.1 == i).map(|e| e.3).collect();
+        v.sort_by(f64::total_cmp);
+        v
+    }
+
+    /// Largest excess of the crossings of a sorted time list over `rate x measure(a, b) + slack`
+    /// on all windows [a, b] spanned by two crossings.
+    fn window_excess(times: &[f64], measure: &dyn Fn(f64, f64) -> f64, rate: f64, slack: f64) -> f64 {
+        let mut worst = f64::NEG_INFINITY;
+        for a in 0..times.len() {
+            for b in a..times.len() {
+                let cnt = (b - a + 1) as f64;
+                worst = worst.max(cnt - rate * measure(times[a], times[b]) - slack);
+            }
+        }
+        worst
+    }
+
+    /// Review 2.2: the integer passage keeps every approach within one vehicle of its capacity on
+    /// every window (N_i(b) - N_i(a) <= mu_i x green(a, b) + 1) and every receiving cell within its
+    /// in-degree; a saturated merge reproduces the node model's weighted shares; a short green
+    /// (one vehicle of capacity per green) does not gain a vehicle per cycle; a capacity window and
+    /// mixed classes are charged in vehicles like the original node model.
+    #[test]
+    fn passage_capacity_contract() {
+        let car = car_class();
+        let truck = truck_class();
+        // (a) saturated three-way merge, weights 1:2:3, receiving 0.6 veh/s, ample storage.
+        {
+            let n = 5;
+            let groups: Vec<Vec<f64>> = (0..n)
+                .map(|i| match i {
+                    0 | 1 | 2 => vec![100.0, 14.0, 1.1, 1.1, 1e6, (i + 1) as f64],
+                    3 => vec![100.0, 14.0, 0.6, 1.1, 1e6, 1.0],
+                    _ => vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0],
+                })
+                .collect();
+            let paths = vec![vec![0, 3, 4], vec![1, 3, 4], vec![2, 3, 4]];
+            let routes = vec![(0, 0), (1, 0), (2, 0)];
+            let incoming = vec![vec![0, 1, 2], vec![3], vec![4]];
+            let road = V1Road::new_shared_routes("qim-merge3".into(), 10.0, groups, vec![None; n], paths, routes, vec![car.clone()], incoming, vec![],
+                10_000_000, Some(10_000_000), true).unwrap();
+            for law in [QimLaw::SpatialQueue, QimLaw::KinematicWave] {
+                let log = crossing_log(&road, &cfg(law, QimAdmission::WholeFootprint), 3, 4, 60, 260, 10.0);
+                let into = exits_of(&log, 0).len() + exits_of(&log, 1).len() + exits_of(&log, 2).len();
+                let ent: Vec<f64> = {
+                    let mut v: Vec<f64> = log.iter().filter(|e| e.2 == 3).map(|e| e.3).collect();
+                    v.sort_by(f64::total_cmp);
+                    v
+                };
+                let ex = window_excess(&ent, &|a, b| b - a, 0.6, 3.0);
+                println!("CONTRACT merge3 {} entries {} worst_receive_excess {ex}", law.id(), ent.len());
+                assert!(ex <= 1e-6, "{}: receiving cell exceeded capacity + in-degree by {ex}", law.id());
+                // shares while all three are saturated: the first 300 entries
+                let mut first: Vec<(f64, u32)> = log.iter().filter(|e| e.2 == 3).map(|e| (e.3, e.1)).collect();
+                first.sort_by(|a, b| a.0.total_cmp(&b.0));
+                let c: Vec<usize> = (0..3).map(|f| first.iter().take(300).filter(|x| x.1 == f).count()).collect();
+                println!("CONTRACT merge3 {} shares first300 {:?} expected [50, 100, 150]", law.id(), c);
+                assert!(into >= 300 && (c[0] as i64 - 50).abs() <= 3 && (c[1] as i64 - 100).abs() <= 3 && (c[2] as i64 - 150).abs() <= 3,
+                    "{}: saturated merge shares {:?} differ from the node model's 1:2:3", law.id(), c);
+            }
+        }
+        // (b) short green: one approach, cycle 20 s, green 2 s, send 0.5 veh/s (one vehicle per green).
+        {
+            let groups = vec![vec![100.0, 14.0, 1.1, 0.5, 1e6, 1.0], vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0]];
+            let signals = vec![Some((20.0, 2.0, 0.0)), None];
+            let road = V1Road::new_shared_routes("qim-short-green".into(), 2.0, groups, signals, vec![vec![0, 1]], vec![(0, 0)], vec![car.clone()],
+                vec![vec![0], vec![1]], vec![], 10_000_000, Some(10_000_000), true).unwrap();
+            let log = crossing_log(&road, &cfg(QimLaw::SpatialQueue, QimAdmission::WholeFootprint), 1, 1, 400, 1000, 2.0);
+            let ex = exits_of(&log, 0);
+            let green = |a: f64, b: f64| -> f64 {
+                let mut tot = 0.;
+                let mut t = a;
+                while t < b - 1e-12 {
+                    let ph = t.rem_euclid(20.0);
+                    let nxt = if ph < 2.0 { (t + 2.0 - ph).min(b) } else { (t + 20.0 - ph).min(b) };
+                    if ph < 2.0 {
+                        tot += nxt - t;
+                    }
+                    t = nxt;
+                }
+                tot
+            };
+            let worst = window_excess(&ex, &green, 0.5, 1.0);
+            let total_green = green(0.0, ex.last().copied().unwrap_or(0.0) + 1e-9);
+            println!("CONTRACT short-green crossings {} green_s {total_green} worst_window_excess {worst}", ex.len());
+            assert!(worst <= 1e-6, "short green: crossings exceed mu x green + 1 by {worst}");
+            assert!(ex.len() as f64 >= 0.5 * total_green - 2.0, "short green: crossings {} below capacity {}", ex.len(), 0.5 * total_green);
+        }
+        // (c) capacity window on the approach (10 % on [600, 1600)) and (d) mixed cars and trucks.
+        {
+            let groups = vec![vec![100.0, 14.0, 1.1, 1.0, 1e6, 1.0], vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0]];
+            let windows = vec![(0usize, 600.0, 1600.0, 0.1)];
+            let road = V1Road::new_shared_routes("qim-window".into(), 10.0, groups, vec![None, None], vec![vec![0, 1]], vec![(0, 0), (0, 1)],
+                vec![car.clone(), truck.clone()], vec![vec![0], vec![1]], windows, 10_000_000, Some(10_000_000), true).unwrap();
+            let log = crossing_log(&road, &cfg(QimLaw::KinematicWave, QimAdmission::WholeFootprint), 2, 1, 150, 400, 10.0);
+            let ex = exits_of(&log, 0);
+            let cap = |a: f64, b: f64| -> f64 {
+                let inside = (b.min(1600.0) - a.max(600.0)).max(0.);
+                (b - a) - inside + 0.1 * inside
+            };
+            let worst = window_excess(&ex, &cap, 1.0, 1.0);
+            let in_window = ex.iter().filter(|&&x| (600.0..1600.0).contains(&x)).count();
+            println!("CONTRACT window+mixed crossings {} in_window {in_window} worst_window_excess {worst}", ex.len());
+            assert!(worst <= 1e-6, "capacity window / mixed classes: crossings exceed capacity + 1 by {worst}");
+            assert!(in_window as f64 >= 0.1 * 1000.0 - 2.0, "capacity window starves the approach ({in_window})");
+        }
+    }
+
+    // ---- independent review follow-ups (items 2.1 to 2.3) ----
+
+    /// Review 2.1 (I3): a jammed kinematic-wave corridor released at T_g empties link by link
+    /// exactly at the hole arrival times, first entry into link k at T_g + (n - k) L/w, whatever
+    /// the step: the front moves at w, not faster.
+    #[test]
+    fn kw_jammed_corridor_front_moves_at_w() {
+        let n = 6usize;
+        let len = 200.0;
+        let tg = 2000.0;
+        for (w, dt) in [(5.0, 10.0), (5.0, 5.0), (5.0, 2.5), (200.0 / 38.0, 10.0), (200.0 / 41.0, 10.0)] {
+            let groups: Vec<Vec<f64>> = (0..n).map(|_| vec![len, 10.0, 0.45, 0.45, len, 1.0]).collect();
+            let mut signals = vec![None; n];
+            signals[n - 1] = Some((1e6, 1e6 - tg, tg));
+            let road = V1Road::new_shared_routes("qim-jam".into(), dt, groups, signals, vec![(0..n).collect()], vec![(0, 0)], vec![car_class()],
+                (0..n).map(|i| vec![i]).collect(), vec![], 10_000_000, Some(10_000_000), true).unwrap();
+            let mut c = cfg(QimLaw::KinematicWave, QimAdmission::WholeFootprint);
+            c.wave_speed = w;
+            let mut q = road.qim_blank_config(0.0, &c).unwrap();
+            let mut id = 0u32;
+            let mut entries: Vec<(u32, f64)> = Vec::new();
+            let steps = ((tg + 2000.0) / dt).round() as usize;
+            let mut acc = 0f64;
+            for _ in 0..steps {
+                let t = q.t;
+                let mut offers = Vec::new();
+                if t < 1500.0 {
+                    acc += 0.5 * dt;
+                    while acc >= 1.0 - 1e-12 {
+                        acc -= 1.0;
+                        id += 1;
+                        offers.push(QimAtom { id, tag: 0, offset: 0, mass: 1.0, birth: t, target: 0., enter: 0. });
+                    }
+                }
+                road.qim_step(&mut q, dt, offers, &mut |e| {
+                    if let Some(j) = e.to {
+                        entries.push((j, e.start))
+                    }
+                })
+                .unwrap();
+                road.qim_check(&q).unwrap();
+            }
+            for k in 1..n {
+                let first = entries.iter().filter(|e| e.0 as usize == k && e.1 >= tg - 1e-9).map(|e| e.1).fold(f64::INFINITY, f64::min);
+                let expect = tg + (n - k) as f64 * len / w;
+                println!("KW_JAM w={w:.4} dt={dt} link {k} first entry {first} expected {expect}");
+                assert!((first - expect).abs() < 1e-6, "w={w} dt={dt} link {k}: first entry {first} vs {expect}");
+            }
+        }
+    }
+
+    /// Review 2.2 (T5): a storage-limited merge with node weights 1:3 shares the released storage
+    /// 25:75, and swapping the weights between the cells swaps the counts (within one vehicle).
+    #[test]
+    fn contested_storage_follows_weights_and_is_label_invariant() {
+        for law in [QimLaw::SpatialQueue, QimLaw::KinematicWave] {
+            let mut counts = Vec::new();
+            for weights in [(1.0, 3.0), (3.0, 1.0)] {
+                let groups = vec![
+                    vec![100.0, 14.0, 1.1, 1.1, 1e6, weights.0],
+                    vec![100.0, 14.0, 1.1, 1.1, 1e6, weights.1],
+                    vec![100.0, 14.0, 1.1, 0.1, 50.0, 1.0],
+                    vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0],
+                ];
+                let road = V1Road::new_shared_routes("qim-wmerge".into(), 10.0, groups, vec![None; 4], vec![vec![0, 2, 3], vec![1, 2, 3]],
+                    vec![(0, 0), (1, 0)], vec![car_class()], vec![vec![0, 1], vec![2], vec![3]], vec![], 10_000_000, Some(10_000_000), true).unwrap();
+                let log = crossing_log(&road, &cfg(law, QimAdmission::WholeFootprint), 2, 3, 250, 300, 10.0);
+                let a = log.iter().filter(|e| e.2 == 2 && e.1 == 0 && (1000.0..2000.0).contains(&e.3)).count();
+                let b = log.iter().filter(|e| e.2 == 2 && e.1 == 1 && (1000.0..2000.0).contains(&e.3)).count();
+                counts.push((a as i64, b as i64));
+            }
+            println!("WEIGHTED_CONTEST {} weights 1:3 -> {:?}, swapped 3:1 -> {:?}", law.id(), counts[0], counts[1]);
+            assert!((counts[0].0 - 25).abs() <= 2 && (counts[0].1 - 75).abs() <= 2, "{}: 1:3 shares {:?}", law.id(), counts[0]);
+            assert!((counts[1].0 - counts[0].1).abs() <= 1 && (counts[1].1 - counts[0].0).abs() <= 1,
+                "{}: swapping the weights does not swap the counts: {:?} vs {:?}", law.id(), counts[0], counts[1]);
+        }
+    }
+
+    /// Review 2.3: G0 scope under finite demand. A truck competing with a car stream for a
+    /// storage-limited merge enters in finite time and every vehicle exits; its wait grows with the
+    /// competing demand (no bounded-waiting claim). The gate's literal case, two 12 m trucks reaching
+    /// a 20 m cell at once, deadlocks under the legacy rule and drains under the whole-footprint rule.
+    #[test]
+    fn g0_finite_demand_truck_and_two_truck_gate() {
+        for law in [QimLaw::SpatialQueue, QimLaw::KinematicWave] {
+            let mut waits = Vec::new();
+            for nsteps in [20usize, 40] {
+                let groups = vec![
+                    vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0],
+                    vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0],
+                    vec![100.0, 14.0, 1.1, 0.1, 30.0, 1.0],
+                    vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0],
+                ];
+                let road = V1Road::new_shared_routes("qim-s1".into(), 10.0, groups, vec![None; 4], vec![vec![0, 2, 3], vec![1, 2, 3]],
+                    vec![(0, 0), (1, 1)], vec![car_class(), truck_class()], vec![vec![0, 1], vec![2], vec![3]], vec![], 10_000_000, Some(10_000_000), true).unwrap();
+                let mut q = road.qim_blank_config(0.0, &cfg(law, QimAdmission::WholeFootprint)).unwrap();
+                let mut id = 0u32;
+                let (mut truck_in, mut exits, mut offered) = (f64::NAN, 0usize, 0usize);
+                for step in 0..2000 {
+                    let t = q.t;
+                    let mut offers = Vec::new();
+                    if step < nsteps {
+                        for _ in 0..2 {
+                            id += 1;
+                            offered += 1;
+                            offers.push(QimAtom { id, tag: 0, offset: 0, mass: 1.0, birth: t, target: 0., enter: 0. });
+                        }
+                    }
+                    if step == 5 {
+                        offered += 1;
+                        offers.push(QimAtom { id: 100_000, tag: 1, offset: 0, mass: 1.0, birth: t, target: 0., enter: 0. });
+                    }
+                    road.qim_step(&mut q, 10.0, offers, &mut |e| {
+                        if e.atom.id == 100_000 && e.to == Some(2) {
+                            truck_in = e.start
+                        }
+                        if e.to.is_none() {
+                            exits += 1
+                        }
+                    })
+                    .unwrap();
+                }
+                assert_eq!(exits, offered, "finite demand drains ({})", law.id());
+                assert!(truck_in.is_finite(), "the truck enters in finite time ({})", law.id());
+                waits.push(truck_in);
+            }
+            println!("G0_S1 {} truck entry with 20 / 40 competing steps: {:?}", law.id(), waits);
+        }
+        let (road, _) = merge_road(2, 20.0, vec![truck_class()]);
+        let offers = vec![(0usize, 0u32), (0, 1)];
+        let v2 = run_case(&road, &cfg(QimLaw::SpatialQueue, QimAdmission::FractionalV2), &offers, 400, 1800.);
+        let wf = run_case(&road, &cfg(QimLaw::SpatialQueue, QimAdmission::WholeFootprint), &offers, 400, 1800.);
+        println!("G0_TWO_TRUCKS v2 {} whole-footprint {}", v2.class(), wf.class());
+        assert_eq!(v2.class(), "reservation-deadlock");
+        assert_eq!(wf.class(), "drained");
+    }
+
+    /// Review 2.3 (assumption A5): a route through a cell smaller than the vehicle's footprint is
+    /// rejected at the offer instead of stalling silently.
+    #[test]
+    fn route_through_cell_smaller_than_footprint_is_rejected() {
+        let groups = vec![vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0], vec![10.0, 14.0, 1.1, 1.1, 10.0, 1.0], vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0]];
+        let road = V1Road::new_shared_routes("qim-a5".into(), 10.0, groups, vec![None; 3], vec![vec![0, 1, 2]], vec![(0, 1)],
+            vec![car_class(), truck_class()], vec![vec![0], vec![1], vec![2]], vec![], 10_000_000, Some(10_000_000), true).unwrap();
+        let mut q = road.qim_blank_config(0.0, &cfg(QimLaw::SpatialQueue, QimAdmission::WholeFootprint)).unwrap();
+        let r = road.qim_step(&mut q, 10.0, vec![QimAtom { id: 1, tag: 0, offset: 0, mass: 1.0, birth: 0., target: 0., enter: 0. }], &mut |_| {});
+        let msg = format!("{:?}", r.err());
+        assert!(msg.contains("PHYSICAL_INFEASIBLE"), "expected PHYSICAL_INFEASIBLE, got {msg}");
     }
 }
