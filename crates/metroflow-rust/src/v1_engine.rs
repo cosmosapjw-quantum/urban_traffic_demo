@@ -2369,6 +2369,9 @@ fn build_native_input(manifest:serde_json::Value,threads:usize)->CoreResult<(Nat
         let (bins,milli)=adaptive_rank_parameters(v)?;
         enable_adaptive_rank(&mut engine,bins,milli)?;
     }
+    if let Some(v)=manifest.get("research_e8_resident_mass_milli"){
+        enable_e8_resident(&mut engine,v.as_u64().ok_or_else(||bad("invalid E8 resident mass"))?)?;
+    }
 
 
 
@@ -2405,6 +2408,12 @@ fn enable_adaptive_rank(engine:&mut NativeWholeEngine,bins:usize,milli:u64)->Cor
     Ok(())
 }
 #[cfg(feature="native-cli")]
+fn enable_e8_resident(engine:&mut NativeWholeEngine,milli:u64)->CoreResult<()>{
+    engine.road.enable_research_e8_resident(milli)?;
+    engine.identity.push_str(":resident-rank-v1:20:10:32");
+    Ok(())
+}
+#[cfg(feature="native-cli")]
 fn enable_research_ready(engine:&mut NativeWholeEngine,milli:u64)->CoreResult<()>{
     engine.road.set_research_ready_mass(milli)?;
     engine.identity.push_str(&format!(":ready-rank-v1:{milli}:60"));
@@ -2437,6 +2446,20 @@ fn enable_delay_calendar(engine:&mut NativeWholeEngine)->CoreResult<()>{engine.j
 pub fn migrate_native_time_bins(source:serde_json::Value,target:serde_json::Value,threads:usize,input:&str,checkpoint:&str)->CoreResult<serde_json::Value>{
     use serde_json::json;
     let mut comparison=target.clone();
+    if source.get("research_e8_resident_mass_milli").is_none()&&comparison.get("research_e8_resident_mass_milli").is_some(){
+        let milli=comparison.as_object_mut().and_then(|o|o.remove("research_e8_resident_mass_milli")).and_then(|v|v.as_u64()).ok_or_else(||bad("invalid E8 resident mass"))?;
+        if comparison!=source{return Err(bad("E8 migration declaration differs"))}
+        let(mut engine,_,_)=build_native_input(source,threads)?;
+        let state=engine.load(input.to_owned())?;
+        let source_identity=engine.identity.clone();let ledger=ledger_json(&engine,&state)?;
+        if state.time_s()%engine.step!=0.{return Err(bad("resident migration clock differs"))}
+        enable_e8_resident(&mut engine,milli)?;
+        let next=NativeWholeState{identity:engine.identity.clone(),value:state.value};
+        engine.validate_bundle(&next.value)?;
+        if ledger_json(&engine,&next)?!=ledger{return Err(bad("resident migration ledger differs"))}
+        save_atomic_native(&mut engine,checkpoint,&next)?;
+        return Ok(json!({"schema":"metroflow_e8_resident_migration_v1","status":"EXECUTED_FOR_REVIEW","scope":"same initial owners; future approximate resident rank remap; not original V03 acceptance","time_s":next.time_s(),"native_identity":engine.identity,"source_native_identity":source_identity,"research_e8_resident_mass_milli":milli,"ledger":ledger["ledger"]}))
+    }
     if source.get("research_rank_adaptive").is_none()&&comparison.get("research_rank_adaptive").is_some(){
         let field=comparison.as_object_mut().and_then(|o|o.remove("research_rank_adaptive")).ok_or_else(||bad("adaptive migration field missing"))?;
         if comparison!=source{return Err(bad("adaptive migration declaration differs"))}
@@ -2696,7 +2719,7 @@ pub fn run_native_declaration_with_plan(
     }
     let (totals,classes)=state.value.road.summary();
     let tick_times=ticks;let peak_records=peak;
-    let mut result=json!({"schema":"metroflow_native_rust_host_v1","scope":if engine.identity.contains(":causal-adaptive-rank-v1:"){"research adaptive causal rank closure; not original V03 acceptance"}else if engine.identity.contains(":causal-rank-v1:"){"research causal-rank closure on typed declaration; not original V03 acceptance"}else if engine.identity.contains(":marked-time-bin-v1:"){"research time-bin closure on typed declaration; not original V03 acceptance"}else{"original native engine from typed declared input; not original city construction or V03 acceptance"},
+    let mut result=json!({"schema":"metroflow_native_rust_host_v1","scope":if engine.identity.contains(":resident-rank-v1:"){"research resident rank coalescence; not original V03 acceptance"}else if engine.identity.contains(":causal-adaptive-rank-v1:"){"research adaptive causal rank closure; not original V03 acceptance"}else if engine.identity.contains(":causal-rank-v1:"){"research causal-rank closure on typed declaration; not original V03 acceptance"}else if engine.identity.contains(":marked-time-bin-v1:"){"research time-bin closure on typed declaration; not original V03 acceptance"}else{"original native engine from typed declared input; not original city construction or V03 acceptance"},
         "city_identity":engine.city,"schedule_identity":engine.schedule,"native_identity":engine.identity,
         "start_s":begin,"time_s":state.time_s(),"calendar_legs":calendar_legs,"threads":threads,"byte_budget":budget,
         "build_s":build_s,"advance_s":advance_s,"ledger":ledger,"road_totals":totals,"road_class_ledgers":classes,
@@ -3142,7 +3165,7 @@ pub fn compare_native_rank_states(left:serde_json::Value,right:serde_json::Value
     use serde_json::json;
     use sha2::{Digest,Sha256};
     fn physical(mut m:serde_json::Value)->serde_json::Value{
-        if let Some(o)=m.as_object_mut(){for k in ["research_rank_adaptive","research_rank_bins","research_interval_bins","research_ready_mass_milli","research_receipt_period_s","research_group_outlets","research_receipt_grid","research_schedule_receipts","research_stream_receipts","research_egress_buckets","research_entry_buckets","research_delay_calendar"]{o.remove(k);}}
+        if let Some(o)=m.as_object_mut(){for k in ["research_e8_resident_mass_milli","research_rank_adaptive","research_rank_bins","research_interval_bins","research_ready_mass_milli","research_receipt_period_s","research_group_outlets","research_receipt_grid","research_schedule_receipts","research_stream_receipts","research_egress_buckets","research_entry_buckets","research_delay_calendar"]{o.remove(k);}}
         m
     }
     if physical(left.clone())!=physical(right.clone()){return Err(bad("rank audit physical declarations differ"))}

@@ -27,6 +27,8 @@ mod v1_event_blocks;
 mod v1_rank_projection;
 #[path = "v1_ready_rank.rs"]
 mod v1_ready_rank;
+#[path = "v1_e8_resident.rs"]
+mod v1_e8_resident;
 #[cfg(feature="native-cli")]
 #[path = "v1_e8_prefix.rs"]
 mod v1_e8_prefix;
@@ -2072,6 +2074,7 @@ pub struct V1Road {
     research_rank_bins:Option<usize>,
     research_rank_adaptive_milli:Option<u64>,
     research_ready_mass_milli:Option<u64>,
+    research_e8_resident:bool,
     state: RoadState,
 }
 // Route registry is validated before this call. A terminal successor uses n.
@@ -3799,6 +3802,11 @@ impl V1Road {
         if self.research_rank_bins.is_none()||!(1..=10000).contains(&milli){return Err(val("ready rank mass outside domain or missing rank closure"))}
         self.research_ready_mass_milli=Some(milli);Ok(())
     }
+    #[cfg(feature="native-cli")]
+    pub(crate) fn enable_research_e8_resident(&mut self,milli:u64)->CoreResult<()>{
+        if milli!=20||!self.intervals||self.research_rank_bins.is_some()||self.research_interval_bins.is_some()||self.research_ready_mass_milli.is_some()||!self.can_compact_incoming_parts(){return Err(val("E8 resident domain or incompatible closure"))}
+        self.research_e8_resident=true;Ok(())
+    }
     pub(crate) fn owned_time(&self) -> f64 {
         self.state.t
     }
@@ -4853,6 +4861,12 @@ impl V1Road {
                         .event_budget
                         .unwrap_or(self.record_budget + 2 * inc.len())
                 {
+                    #[cfg(feature="native-cli")]
+                    if self.research_e8_resident {
+                        use std::io::Write;
+                        let positions:Vec<_>=inc.iter().map(|&i|[i,position[i],queues[i].len()]).collect();
+                        let _=writeln!(std::io::stderr().lock(),"AKM4_E8_JUNCTION_LIMIT {}",serde_json::json!({"time_s":t,"cursor":cursor,"iteration":iterations,"positions":positions,"events":events.len()}));
+                    }
                     return Err(budget("packet junction budget"));
                 }
                 // Heads identify owned queue rows. Cloning a potentially huge
@@ -5654,6 +5668,60 @@ impl V1Road {
         // persistent candidate. Legacy state/checkpoint representation stays.
         drop(timed_rows);
         drop(timed_controls);
+        // Distinct, opt-in approximate resident closure. Exact transfer and
+        // receiving calculations have finished; original validation follows.
+        if self.research_e8_resident {
+            if !use_lifetimes || self.storage_budget.is_none() {
+                return Err(val("E8 resident requires bounded expired receiving lifetimes"));
+            }
+            let count = |r:&RoadState| {
+                let mut packets=0usize;let mut rows=0usize;
+                for q in r.cells.iter().map(|c|&c.packets).chain(&r.pending) {
+                    packets=packets.saturating_add(q.len());
+                    for p in q{rows=rows.saturating_add(p.parts.len());}
+                }
+                (packets,rows)
+            };
+            let before=count(&out);
+            let old_count=count(s);
+            let census=road_stream_validation_bound(before.0.max(old_count.0),n);
+            check_storage_limit(self.storage_budget,census,"resident owner census")?;
+            let old=s.retained_storage_bytes();
+            let candidate=out.retained_storage_bytes();
+            let input=self.retained_input_bytes;
+            let credit=postroad_input_payload_credit(s,call_input,input,old);
+            let event_old=self.service_event_accounting.map_or(0,|e|e.input_bytes.saturating_add(if e.shared_input_current{0}else{e.current_bytes}));
+            let base=postroad_continuous_owner_sum(old,input,candidate)
+                .saturating_sub(credit).saturating_add(event_old)
+                .saturating_add(events.retained_storage_bytes())
+                .saturating_add(census);
+            let mut alloc=v1_e8_resident::Allocation{base,added:0,limit:self.storage_budget};
+            check_storage_limit(self.storage_budget,base,"resident base owners and events")?;
+            let mut audit=v1_e8_resident::Audit::default();
+            for cell in &mut out.cells {
+                v1_e8_resident::coalesce(&mut cell.packets,&mut alloc,&mut audit)?;
+            }
+            let after=count(&out);
+            if before.1.checked_sub(after.1)!=audit.input_rows.checked_sub(audit.output_rows)||before.0.checked_sub(after.0)!=Some(audit.retired_packets) {
+                return Err(arithmetic("E8 resident actual row accounting"));
+            }
+            crate::v1_trace::add("e8_resident.before_rows",before.1 as u64);
+            crate::v1_trace::add("e8_resident.after_rows",after.1 as u64);
+            crate::v1_trace::add("e8_resident.removed_rows",(before.1-after.1)as u64);
+            crate::v1_trace::add("e8_resident.retired_packets",audit.retired_packets as u64);
+            #[cfg(feature="native-cli")]
+            {
+                use std::io::Write;
+                let evidence=serde_json::json!({"scope":"approximate resident closure before original validation, not accepted-state receipt",
+                    "start_s":t,"candidate_s":end,"before_rows":before.1,"after_rows":after.1,
+                    "before_packets":before.0,"after_packets":after.0,"record_limit":self.record_budget,
+                    "events_before_remap":events.len(),"groups":audit.groups,"max_group_mass":audit.max_group_mass,
+                    "max_entry_span_s":audit.max_span,"max_mass_residual":audit.max_mass_residual,
+                    "max_birth_residual":audit.max_birth_residual,"entry_mass_delay_veh_s":audit.mass_delay,
+                    "base_charge":base,"new_retained_charge":alloc.added,"phase_storage_limit":self.storage_budget});
+                let _=writeln!(std::io::stderr().lock(),"AKM4_E8_RESIDENT {}",evidence);
+            }
+        }
         for (j, v) in [born, sink, birth1, exit1, source_wait, hold, inherited]
             .into_iter()
             .enumerate()
@@ -6218,6 +6286,7 @@ impl V1Road {
             research_rank_bins:None,
             research_rank_adaptive_milli:None,
             research_ready_mass_milli:None,
+            research_e8_resident:false,
             state: RoadState {
                 t: 0.,
                 cells: vec![],
