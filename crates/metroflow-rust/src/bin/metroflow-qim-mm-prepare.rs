@@ -1,7 +1,7 @@
 //! Multimodal input of the QIM runtime (`qim_multimodal_input_v1`): legal walking and cycling
 //! graphs, block doors and one bus service candidate. No transport runs here.
 //! usage: metroflow-qim-mm-prepare ROOT MATRIX CASE MANIFEST SERVICE OUT [bridge_urban] [lineage=GROWTH_SUMMARY,BASE_MANIFEST]
-//! SERVICE: none | original24 | k12paired48 | arterial-base | arterial-high
+//! SERVICE: none | original24 | k12paired48 | arterial-base | arterial-high | arterial-targeted:N
 use _metroflow_rust::frozen_city::Matrix;
 use _metroflow_rust::qim_mm_prepare::{prepare_lineage, Service};
 use serde_json::json;

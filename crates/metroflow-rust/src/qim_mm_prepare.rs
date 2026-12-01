@@ -145,6 +145,9 @@ pub enum Service {
     ArterialBase,
     /// Arterial corridor lines, 5 min peak / 10 min base headway, 60 persons.
     ArterialHigh,
+    /// Arterial-base lines with the base headways halved on one chain only (`arterial-targeted:N`,
+    /// chain N of the arterial design); the planner picks N from an earlier day's observed loads.
+    ArterialTargeted(u8),
 }
 impl Service {
     pub fn parse(s: &str) -> CoreResult<Self> {
@@ -154,17 +157,29 @@ impl Service {
             "k12paired48" => Service::K12Paired48,
             "arterial-base" => Service::ArterialBase,
             "arterial-high" => Service::ArterialHigh,
-            _ => return Err(bad("service must be none, original24, k12paired48, arterial-base or arterial-high")),
+            t if t.starts_with("arterial-targeted:") => {
+                let c: u8 = t["arterial-targeted:".len()..].parse().map_err(|_| bad("arterial-targeted:N with a chain number N >= 1"))?;
+                if c == 0 {
+                    return Err(bad("arterial-targeted:N with a chain number N >= 1"));
+                }
+                Service::ArterialTargeted(c)
+            }
+            _ => return Err(bad("service must be none, original24, k12paired48, arterial-base, arterial-high or arterial-targeted:N")),
         })
     }
-    fn id(&self) -> &'static str {
+    fn id(&self) -> String {
+        if let Service::ArterialTargeted(c) = self {
+            return format!("arterial-targeted:{c}");
+        }
         match self {
             Service::None => "none",
             Service::Original24 => "original24",
             Service::K12Paired48 => "k12paired48",
             Service::ArterialBase => "arterial-base",
             Service::ArterialHigh => "arterial-high",
+            Service::ArterialTargeted(_) => unreachable!(),
         }
+        .to_string()
     }
 }
 
@@ -363,6 +378,7 @@ fn arterial_lines(
     ids: &[&str],
     periods: &[(f64, f64, f64)],
     capacity: f64,
+    upgrade: Option<(usize, &[(f64, f64, f64)])>,
 ) -> CoreResult<(Vec<Line>, Value)> {
     let art: Vec<&RSection> = sections
         .iter()
@@ -489,13 +505,21 @@ fn arterial_lines(
             for (k, leg) in legs.iter().enumerate() {
                 net.check_leg(leg, ids[stops[k]], ids[stops[k + 1]])?;
             }
-            lines.push(Line { id: format!("art-{:02}-{}", c + 1, if fwd { "f" } else { "b" }), stops, legs, capacity, dwell: 10., departures: deps.clone() });
+            let dep = match upgrade {
+                Some((u, hp)) if u == c + 1 => departures(hp),
+                _ => deps.clone(),
+            };
+            lines.push(Line { id: format!("art-{:02}-{}", c + 1, if fwd { "f" } else { "b" }), stops, legs, capacity, dwell: 10., departures: dep });
         }
         stats.push(json!({"chain": c + 1, "length_m": cum[n - 1], "nodes": n, "stops": pos.len(), "first": ids[nodes[0]], "last": ids[nodes[n - 1]]}));
     }
     let total: f64 = art.iter().map(|s| s.length_m).sum();
     let covered: f64 = chains.iter().flat_map(|c| c.1.iter()).map(|&k| art[k].length_m).sum();
-    Ok((lines, json!({"rule": "arterial chains (straightest continuation <= 40 deg), >= 1.5 km, stops >= 350 m apart and at shared nodes >= 150 m", "arterial_m": total, "covered_m": covered, "chains": stats, "periods": periods})))
+    let mut design = json!({"rule": "arterial chains (straightest continuation <= 40 deg), >= 1.5 km, stops >= 350 m apart and at shared nodes >= 150 m", "arterial_m": total, "covered_m": covered, "chains": stats, "periods": periods});
+    if let Some((u, hp)) = upgrade {
+        design["upgraded_chain"] = json!({"chain": u, "periods": hp});
+    }
+    Ok((lines, design))
 }
 
 /// Multi-source Dijkstra on an undirected edge list (time in seconds).
@@ -683,8 +707,15 @@ pub fn prepare_lineage(
             l.extend(p);
             (l, d)
         }
-        Service::ArterialBase => arterial_lines(&sections, &node_ix, &xy, &net, &ids, &base_periods, 60.)?,
-        Service::ArterialHigh => arterial_lines(&sections, &node_ix, &xy, &net, &ids, &high_periods, 60.)?,
+        Service::ArterialBase => arterial_lines(&sections, &node_ix, &xy, &net, &ids, &base_periods, 60., None)?,
+        Service::ArterialHigh => arterial_lines(&sections, &node_ix, &xy, &net, &ids, &high_periods, 60., None)?,
+        Service::ArterialTargeted(c) => {
+            let (l, d) = arterial_lines(&sections, &node_ix, &xy, &net, &ids, &base_periods, 60., Some((c as usize, &high_periods[..])))?;
+            if !l.iter().any(|x| x.id.starts_with(&format!("art-{:02}-", c))) {
+                return Err(bad("arterial-targeted: no such chain"));
+            }
+            (l, d)
+        }
     };
     let mut lines_json = Vec::new();
     let mut stop_nodes = BTreeSet::new();
