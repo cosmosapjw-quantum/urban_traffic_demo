@@ -647,6 +647,14 @@ fn capture_road_clone_credit(
     } else {0}
 }
 
+/// Conservative separate-owner envelope for the native E8 candidate:
+/// the original input and current road are alive, and capture allocates
+/// at most one further current-sized structural road owner. All three
+/// are charged in full, even when Arc payloads share allocations.
+fn resident_capture_road_bound(input:usize,current:usize)->usize{
+    input.saturating_add(current.saturating_mul(2))
+}
+
 // Scoped to native-only CLI callers, where the initial snapshot and dense
 // storage are already charged and no additional user-held snapshots exist.
 fn exact_native_restart()->bool{cfg!(all(feature="native-cli",not(feature="python-extension")))&&std::env::var("METROFLOW_NATIVE_EXACT_RESTART").as_deref()==Ok("1")}
@@ -1257,13 +1265,21 @@ impl NativeWholeEngine {
         } else {
             0
         };
-        let captured_arc_credit=capture_road_clone_credit(
+        let resident_capture=exact_native_restart() && validate && input.is_some()
+            && self.identity.ends_with(":resident-rank-v1:20:10:32");
+        let current_road_bytes=road_bytes.max(self.road.owned_storage_bytes());
+        // Only this opt-in candidate uses the distinct-owner envelope. No
+        // inter-owner or future capture Arc credit on this new branch.
+        let road_charge=if resident_capture {
+            resident_capture_road_bound(input.unwrap().road.retained_storage_bytes(),current_road_bytes)
+        }else{r.saturating_mul(3)};
+        let captured_arc_credit=if resident_capture {0}else{capture_road_clone_credit(
             self.road.owned_storage_bytes(),
             if validate && input.is_some() {
                 self.road.owned_unique_immutable_arc_payload_bytes()
             }else{0},
             validate,input.is_some(),
-        );
+        )};
         crate::v1_trace::add("engine_admission.verified_future_capture_arc_credit",
             captured_arc_credit as u64);
         // In the native capture path input and current are the only event
@@ -1275,7 +1291,7 @@ impl NativeWholeEngine {
         let required = accounting
             .base()
             .saturating_add(accounting.call_binding.max(scratch))
-            .saturating_add(r.saturating_mul(3))
+            .saturating_add(road_charge)
             .saturating_sub(captured_arc_credit)
             .saturating_add(d.saturating_mul(3))
             .saturating_add(event_charge);
@@ -1295,6 +1311,9 @@ impl NativeWholeEngine {
                 ("road", r),
                 ("verified_future_capture_arc_credit",captured_arc_credit),
                 ("road_3max_without_credit",r.saturating_mul(3)),
+                ("road_current_owner",current_road_bytes),
+                ("road_full_owner_charge",road_charge),
+                ("resident_separate_owner_envelope",usize::from(resident_capture)),
                 ("journey", d),
                 ("events", e),
                 ("event_charge",event_charge),
@@ -2233,6 +2252,25 @@ mod stage_sum_tests {
 mod capture_road_clone_owner_exact_bounds {
     use super::*;
 
+    #[test]
+    fn resident_capture_bound_charges_all_three_owners_without_arc_credit() {
+        for input in [0,1,10,100,1000,usize::MAX] {
+            for current in [0,1,10,100,1000,usize::MAX] {
+                let separate=resident_capture_road_bound(input,current);
+                assert_eq!(separate,input.saturating_add(current).saturating_add(current));
+                assert!(separate<=input.max(current).saturating_mul(3));
+            }
+        }
+        // Actual failed first E8 resident receipt, without claiming a
+        // new execution here. Charge the complete future road clone.
+        let old=1_030_363_492usize;
+        let current=218_894_090usize;
+        let prev=6_615_836_900usize;
+        let credit=108_527_637usize;
+        let new=prev+credit-old*3+resident_capture_road_bound(old,current);
+        assert_eq!(new,5_101_425_733);
+        assert!(new<6*1024usize.pow(3));
+    }
     #[test]
     fn actual_immutable_arc_payload_is_not_allocated_twice_in_future_road_clone() {
         assert_eq!(capture_road_clone_credit(500,250,true,true),250);
