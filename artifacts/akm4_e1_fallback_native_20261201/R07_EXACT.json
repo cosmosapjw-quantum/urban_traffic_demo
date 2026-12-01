@@ -1,0 +1,1 @@
+{"status":"FINITE_EXACT_CHECKS_PASSED","lattice_queries":737280,"walk_commits":231944,"stream_states":262144,"exact_product_pairs":65542,"avx2_executed":true,"cdf_shift_ticks":1,"cdf_sup":0.25,"tail_bound_exact_rational":["59521392","46643019599020503859200"],"registered_step_bound":2457634,"elapsed_ms":24.211151}

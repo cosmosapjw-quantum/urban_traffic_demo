@@ -1,0 +1,22 @@
+rustc 1.99.0 (b940084d7 2026-09-28)
+error[E0689]: can't call method `checked_add` on ambiguous numeric type `{integer}`
+  --> artifacts/akm4_e1_fallback_native_20261201/R07_exact.rs:54:35
+   |
+51 | ... let mut kept=Vec::new();let(mut id,mut n,mut sum)=(0,0,0);
+   |                                 ------ you must specify a type for this binding, like `i32`
+...
+54 | ...         let x=C{id:id.checked_add(1).unwrap(),q:v,selected:mask&(1<<...
+   |                           ^^^^^^^^^^^
+
+error[E0689]: can't call method `checked_add` on ambiguous numeric type `{integer}`
+  --> artifacts/akm4_e1_fallback_native_20261201/R07_exact.rs:55:27
+   |
+51 |             let mut kept=Vec::new();let(mut id,mut n,mut sum)=(0,0,0);
+   |                                         ------ you must specify a type for this binding, like `i32`
+...
+55 |                     id=id.checked_add(3).unwrap();n+=1;sum+=v;
+   |                           ^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0689`.
