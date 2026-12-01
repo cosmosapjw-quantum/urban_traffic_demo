@@ -601,6 +601,11 @@ pub fn prepare_lineage(
         if growth["status"].as_str() != Some("APPLIED") || growth["next_city_identity"] != st["city_identity"] {
             return Err(bad("lineage: the growth step did not produce this manifest's city"));
         }
+        // ... and it started from the frozen city (D08's native snapshot identity of the case)
+        let (_, start) = native_snapshot(root, case, matrix)?;
+        if growth["city_identity"].as_str() != Some(start.identity.as_str()) {
+            return Err(bad("lineage: the growth step did not start from the frozen city"));
+        }
         for k in ["link_ids", "route_arcs", "route_costs", "groups", "allowed_turns", "classes", "class_names", "incoming", "corridors", "corridor_routes"] {
             if bs[k] != st[k] {
                 return Err(bad(format!("lineage: road table {k} differs from the frozen city")));

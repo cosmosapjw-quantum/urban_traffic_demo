@@ -1731,6 +1731,33 @@ impl<'a> QimEngine<'a> {
         let bus_boarded: u64 = self.bus_groups.iter().map(|g| g.boarded as u64).sum();
         let bus_alighted: u64 = self.bus_groups.iter().map(|g| g.completed as u64).sum();
         let supported = [self.persons_requested[0], self.persons_requested[1], self.persons_requested[2]];
+        // With the multimodal layer, mode 3 of the person ledger is carried by it: its released,
+        // completed and unreachable persons are reported here (the stored counters are unchanged);
+        // bus vehicle runs are runs, their stop-to-stop road legs are reported separately.
+        let mmt = self.mm_ledger_totals();
+        let (mut p_released, mut p_completed, mut p_unreachable) = (self.persons_released, self.persons_completed, [0u64; 4]);
+        if let Some(m) = mmt {
+            p_released[3] = m[1];
+            p_completed[3] = m[2];
+            p_unreachable[3] = m[3];
+        }
+        let person_legs = match mmt {
+            Some(m) => serde_json::json!({"modes": ["car", "internal_no_road", "bus", "multimodal_layer"],
+                "requested_supported": supported, "completed": p_completed,
+                "multimodal_requested": m[0], "multimodal_released": m[1], "multimodal_completed": m[2], "multimodal_unreachable": m[3],
+                "unsupported_requested": m[4], "unsupported_return_legs_seen": self.persons_unsupported[0]}),
+            None => serde_json::json!({"modes": ["car", "internal_no_road", "bus", "unsupported"],
+                "requested_supported": supported, "completed": self.persons_completed,
+                "unsupported_requested": self.persons_requested[3],
+                "unsupported_return_legs_seen": self.persons_unsupported[0]}),
+        };
+        let bus = match mmt {
+            Some(m) => serde_json::json!({"vehicle_runs_offered": m[5], "vehicle_runs_completed": m[6],
+                "bus_road_legs_offered": self.vehicles_offered[2], "bus_road_legs_completed": self.vehicles_completed[2],
+                "passengers_boarded": m[7], "passengers_alighted": m[8], "passenger_groups": 0}),
+            None => serde_json::json!({"vehicle_runs_offered": self.vehicles_offered[2], "vehicle_runs_completed": self.vehicles_completed[2],
+                "passengers_boarded": bus_boarded, "passengers_alighted": bus_alighted, "passenger_groups": self.bus_groups.len()}),
+        };
         serde_json::json!({
             "model_identity": self.cfg.identity(),
             "run_spec": self.cfg.canonical(),
@@ -1743,9 +1770,10 @@ impl<'a> QimEngine<'a> {
             "persons": {
                 "modes": ["car","internal","bus","unsupported_outward_tree"],
                 "requested": self.persons_requested,
-                "released": self.persons_released,
-                "completed": self.persons_completed,
+                "released": p_released,
+                "completed": p_completed,
                 "unsupported": self.persons_unsupported,
+                "unreachable": p_unreachable,
             },
             "vehicles": {"modes":["car","freight","bus"],"offered": self.vehicles_offered, "completed": self.vehicles_completed,
                 "on_road": on_road, "pending_entry": pending, "trips_created": self.vtrips.len()},
@@ -1762,13 +1790,10 @@ impl<'a> QimEngine<'a> {
             },
             "product": {
                 "note": "vehicle trips and person-legs are separate ledgers; bus vehicle runs are not passenger completions",
-                "vehicle_trips": {"classes": ["car", "freight_leg", "bus_run"], "offered": self.vehicles_offered, "completed": self.vehicles_completed},
-                "person_legs": {"modes": ["car", "internal_no_road", "bus", "unsupported"],
-                    "requested_supported": supported, "completed": self.persons_completed,
-                    "unsupported_requested": self.persons_requested[3],
-                    "unsupported_return_legs_seen": self.persons_unsupported[0]},
-                "bus": {"vehicle_runs_offered": self.vehicles_offered[2], "vehicle_runs_completed": self.vehicles_completed[2],
-                    "passengers_boarded": bus_boarded, "passengers_alighted": bus_alighted, "passenger_groups": self.bus_groups.len()},
+                "vehicle_trips": {"classes": ["car", "freight_leg", if mmt.is_some() { "bus_road_leg" } else { "bus_run" }],
+                    "offered": self.vehicles_offered, "completed": self.vehicles_completed},
+                "person_legs": person_legs,
+                "bus": bus,
             },
             "car_travel_time_s": {"outward_release_to_completion": summary(out_tt), "return_release_to_completion": summary(ret_tt),
                 "road_offer_to_exit": summary(road_tt)},
@@ -2297,6 +2322,23 @@ mod tests {
         }
         assert!(returns > 0, "returns must exist by noon");
         assert!(q.vehicles_completed[2] > 0 && mm.counters[1] > 0);
+        // (v) to the end of the day: nobody is left waiting at a stop after the last run of its
+        // line (denied persons replan or are stranded), queues stay in order of arrival (check),
+        // and the top-level person ledger carries the multimodal layer's totals.
+        q.advance(86400., &mut wall).unwrap();
+        q.check().unwrap();
+        let rep = q.mm_report();
+        let tr = &rep["by_mode"]["transit"];
+        println!(
+            "QIM_MM_CONTRACT at 86400: completed {}, waiting {}, stranded {}, replanned {}, denied {}",
+            tr["completed"], tr["waiting"], tr["stranded"], tr["persons_replanned"], tr["persons_denied_at_least_once"]
+        );
+        assert_eq!(tr["waiting"].as_u64(), Some(0), "persons wait at a stop that no run will reach");
+        let full = q.report();
+        let m = q.mm_ledger_totals().unwrap();
+        assert_eq!(full["persons"]["completed"][3].as_u64(), Some(m[2]));
+        assert_eq!(full["product"]["person_legs"]["multimodal_requested"].as_u64(), Some(q.persons_requested[3]));
+        assert_eq!(full["product"]["bus"]["vehicle_runs_offered"].as_u64(), Some(m[5]));
         let _ = std::fs::remove_file(&path);
     }
 }

@@ -1,4 +1,4 @@
-//! Multimodal person transport of the QIM runtime (research identity `qim-mm-v1`; spec key
+//! Multimodal person transport of the QIM runtime (research identity `qim-mm-v2`; spec key
 //! `mm=<input path>`, input `qim_multimodal_input_v1` from `metroflow-qim-mm-prepare`).
 //!
 //! Persons. The calendar legs the road model does not carry (scheduled-bus legs, interzonal noncar
@@ -19,10 +19,13 @@
 //! (connection scan over scheduled stop times; walking access and egress within the input's
 //! access limit, transfers walking within its transfer limit; at least one ride). No actual or
 //! future bus position, load or delay enters the plan. The person then follows the plan by line: at
-//! a stop it queues (FIFO) for its line and boards the first bus of that line that arrives with
-//! room. A late or full bus delays it and never reroutes it, unless no remaining run of the line
-//! will reach the stop; then it replans from the stop on the timetable at the current time, or is
-//! stranded when no itinerary remains. Buses are QIM road vehicles (class scheduled_bus): a run is a
+//! a stop it queues for its line in order of arrival at the stop and boards the first bus of that
+//! line that arrives with room. A late or full bus delays it and never reroutes it, unless no
+//! remaining run of the line will reach the stop: when it reaches such a stop, or when the last
+//! run of the line leaves a stop where it still waits (denied or arrived too late), it replans from
+//! the stop on the timetable at that time, or is stranded when no itinerary remains. A walk to a
+//! stop that ends inside the current step enqueues the person at its exact arrival time at once
+//! (v2; v1 waited for the next event pass). Buses are QIM road vehicles (class scheduled_bus): a run is a
 //! chain of stop-to-stop road legs. At a stop the bus leaves the road (a bay); passengers alight;
 //! queued passengers who reached the stop no later than the bus board in queue order up to the
 //! capacity (the others are denied and keep their place); the bus dwells (base + per boarding + per
@@ -31,9 +34,9 @@
 //! processing); eligibility, waits and dwell use the exact exit time.
 use super::*;
 use serde::Deserialize;
-use std::collections::VecDeque;
+use std::collections::{HashSet, VecDeque};
 
-pub(crate) const MM_ID: &str = "qim-mm-v1";
+pub(crate) const MM_ID: &str = "qim-mm-v2";
 const ST_PENDING: u8 = 0;
 const ST_MOVING: u8 = 1;
 const ST_WAITING: u8 = 2;
@@ -147,10 +150,15 @@ pub(crate) struct MmNet {
     walk_max_crow: f64,
     access_max: f64,
     transfer_max: f64,
-    // connection-scan scratch (stamped)
+    // connection-scan scratch (stamped). `best`/`bpar`: earliest arrival at a stop by any means
+    // (0 source, 1 ride, 2 walk from the ride arrival at a stop); `rbest`/`rpar`: earliest arrival
+    // by a ride (alighting), the label every walk and every extraction step refers to.
     best: Vec<f64>,
     bpar: Vec<(u8, u32)>,
     bstamp: Vec<u32>,
+    rbest: Vec<f64>,
+    rpar: Vec<u32>,
+    rstamp: Vec<u32>,
     egress_w: Vec<f32>,
     estamp: Vec<u32>,
     trip_in: Vec<u32>,
@@ -192,6 +200,7 @@ impl MmNet {
         bus_class: usize,
         link_ids: &[String],
         arcs: &[(String, String, String)],
+        turns: &HashSet<(usize, usize)>,
     ) -> CoreResult<Self> {
         let inp: MmIn = serde_json::from_value(input.clone()).map_err(|e| bad(format!("multimodal input: {e}")))?;
         let identity = input["identity"].as_str().unwrap_or("").to_string();
@@ -288,8 +297,17 @@ impl MmNet {
                 };
                 tags.push(tag);
                 leg_m.push(leg.iter().map(|&c| road.qim_cell_length(c)).sum());
+                if leg.windows(2).any(|w| !turns.contains(&(w[0], w[1]))) {
+                    return Err(bad(format!("multimodal input: leg {k} of line {} uses a turn the manifest does not allow", l.id)));
+                }
+                if k > 0 && !turns.contains(&(*l.legs[k - 1].last().unwrap(), leg[0])) {
+                    return Err(bad(format!("multimodal input: line {} turns illegally at stop {k}", l.id)));
+                }
             }
             let dep: Vec<f64> = (0..n).map(|k| l.sched_s[k] + if k > 0 && k + 1 < n { l.dwell_base_s } else { 0. }).collect();
+            if (0..n - 1).any(|k| l.sched_s[k + 1] < dep[k] - 1e-9) {
+                return Err(bad(format!("multimodal input: line {} arrives at a stop before it leaves the previous one", l.id)));
+            }
             let li = lines.len() as u32;
             let mut runs = Vec::new();
             for &t in &l.departures {
@@ -345,6 +363,9 @@ impl MmNet {
             best: vec![0.; ns],
             bpar: vec![(0, 0); ns],
             bstamp: vec![0; ns],
+            rbest: vec![0.; ns],
+            rpar: vec![0; ns],
+            rstamp: vec![0; ns],
             egress_w: vec![0.; ns],
             estamp: vec![0; ns],
             trip_in: vec![0; nr],
@@ -359,6 +380,7 @@ impl MmNet {
         self.stamp = self.stamp.wrapping_add(1);
         if self.stamp == 0 {
             self.bstamp.iter_mut().for_each(|x| *x = 0);
+            self.rstamp.iter_mut().for_each(|x| *x = 0);
             self.estamp.iter_mut().for_each(|x| *x = 0);
             self.tstamp.iter_mut().for_each(|x| *x = 0);
             self.stamp = 1;
@@ -402,13 +424,18 @@ impl MmNet {
                 }
             }
             let to = c.to as usize;
-            if self.bstamp[to] != st || c.arr < self.best[to] - 1e-9 {
-                self.bstamp[to] = st;
-                self.best[to] = c.arr;
-                self.bpar[to] = (1, ci as u32);
-                if self.estamp[to] == st && c.arr + (self.egress_w[to] as f64) < target {
-                    target = c.arr + self.egress_w[to] as f64;
-                    tstop = c.to;
+            if self.rstamp[to] != st || c.arr < self.rbest[to] - 1e-9 {
+                self.rstamp[to] = st;
+                self.rbest[to] = c.arr;
+                self.rpar[to] = ci as u32;
+                if self.bstamp[to] != st || c.arr < self.best[to] - 1e-9 {
+                    self.bstamp[to] = st;
+                    self.best[to] = c.arr;
+                    self.bpar[to] = (1, ci as u32);
+                    if self.estamp[to] == st && c.arr + (self.egress_w[to] as f64) < target {
+                        target = c.arr + self.egress_w[to] as f64;
+                        tstop = c.to;
+                    }
                 }
                 for k in 0..self.stop_walk[to].len() {
                     let (s2, w) = self.stop_walk[to][k];
@@ -438,25 +465,30 @@ impl MmNet {
         if tstop == u32::MAX {
             return None;
         }
+        let st = self.stamp;
         let mut s = tstop as usize;
         let mut walk_last = self.egress_w[s];
-        if let (2, from) = self.bpar[s] {
-            walk_last += (self.best[s] - self.best[from as usize]) as f32;
-            s = from as usize;
+        match self.bpar[s] {
+            (2, from) => {
+                walk_last += (self.best[s] - self.rbest[from as usize]) as f32;
+                s = from as usize;
+            }
+            (1, _) => {}
+            _ => return None,
         }
         let mut rides = Vec::new();
         for _ in 0..32 {
-            let (kind, ci) = self.bpar[s];
-            if kind != 1 {
+            // the ride that reached s (its ride label, never a walk label)
+            if self.rstamp[s] != st {
                 return None;
             }
-            let c = self.conns[ci as usize];
+            let c = self.conns[self.rpar[s] as usize];
             let cb = self.conns[self.trip_in[c.run as usize] as usize];
             let b = cb.from as usize;
             let (wb, next) = match self.bpar[b] {
                 (0, _) => ((self.best[b] - t0) as f32, None),
                 (1, _) => (0f32, Some(b)),
-                (2, from) => ((self.best[b] - self.best[from as usize]) as f32, Some(from as usize)),
+                (2, from) => ((self.best[b] - self.rbest[from as usize]) as f32, Some(from as usize)),
                 _ => return None,
             };
             rides.push((self.run_line[c.run as usize], cb.pos, c.pos + 1, wb));
@@ -488,7 +520,8 @@ impl MmNet {
 
     fn crow(&self, a: u32, b: u32) -> f64 {
         let (p, q) = (self.xy[self.door_node[a as usize] as usize], self.xy[self.door_node[b as usize] as usize]);
-        ((p[0] - q[0]).powi(2) + (p[1] - q[1]).powi(2)).sqrt()
+        let (dx, dy) = (p[0] - q[0], p[1] - q[1]);
+        (dx * dx + dy * dy).sqrt()
     }
     fn walk_time(&self, a: u32, b: u32) -> f64 {
         self.walk_door[a as usize][self.door_node[b as usize] as usize] as f64
@@ -599,6 +632,9 @@ impl<'a> QimEngine<'a> {
         if self.route.is_some() || self.mm.is_some() {
             return Err(bad("attach the multimodal layer once, before route choice"));
         }
+        if !(self.road_state.source_event && self.road_state.admission == QimAdmission::WholeFootprint) {
+            return Err(bad("the multimodal layer needs event-time sources and whole-footprint admission (qim-road-v4)"));
+        }
         let (uns_out, uns) = self.mm_seed.take().ok_or_else(|| bad("multimodal census missing (spec mm= not set)"))?;
         let st = &manifest["static"];
         if input["manifest_static_identity"] != st["identity"] {
@@ -610,8 +646,11 @@ impl<'a> QimEngine<'a> {
         let arcs: Vec<(String, String, String)> = serde_json::from_value(get("route_arcs")?).map_err(je)?;
         let names: Vec<String> = serde_json::from_value(get("class_names")?).map_err(je)?;
         let bus_class = names.iter().position(|x| x == "scheduled_bus").ok_or_else(|| bad("bus class missing"))?;
+        let turn_ids: Vec<(String, String)> = serde_json::from_value(get("allowed_turns")?).map_err(je)?;
+        let lix: HashMap<&str, usize> = link_ids.iter().enumerate().map(|(i, x)| (x.as_str(), i)).collect();
+        let turns: HashSet<(usize, usize)> = turn_ids.iter().filter_map(|(a, b)| Some((*lix.get(a.as_str())?, *lix.get(b.as_str())?))).collect();
         let mut ext = (*self.road_state.extra_routes).clone();
-        let net = MmNet::build(input, self.road, &mut ext, bus_class, &link_ids, &arcs)?;
+        let net = MmNet::build(input, self.road, &mut ext, bus_class, &link_ids, &arcs, &turns)?;
         self.road_state.extra_routes = Arc::new(ext);
         // Activities: label -> (door, walking law).
         let acts: Vec<serde_json::Value> = serde_json::from_value(get("activities")?).map_err(je)?;
@@ -760,9 +799,9 @@ impl<'a> QimEngine<'a> {
     /// at t (offers of this step are admitted no earlier than their birth, at most t + dt).
     pub(crate) fn mm_event(&mut self, ev: Ev, id: u32, te: f64, t: f64, offers: &mut Vec<QimAtom>) -> CoreResult<()> {
         match ev {
-            Ev::MmRelease => self.mm_release(id, te),
+            Ev::MmRelease => self.mm_release(id, te, t + self.dt - 1e-10),
             Ev::MmAtStop => {
-                self.mm_at_stop(id, te);
+                self.mm_at_stop(id, te, t + self.dt - 1e-10);
                 Ok(())
             }
             Ev::MmDone => {
@@ -788,7 +827,7 @@ impl<'a> QimEngine<'a> {
         }
     }
 
-    fn mm_release(&mut self, p: u32, te: f64) -> CoreResult<()> {
+    fn mm_release(&mut self, p: u32, te: f64, horizon: f64) -> CoreResult<()> {
         let next = {
             let mm = self.mm.as_mut().ok_or_else(|| bad("multimodal state"))?;
             let net = &mut mm.net;
@@ -839,15 +878,18 @@ impl<'a> QimEngine<'a> {
                 }
             }
         };
-        if let Some(Next::Event(x, ev)) = next {
-            self.schedule(x, ev, p);
+        match next {
+            Some(Next::Event(x, Ev::MmAtStop)) if x <= horizon => self.mm_at_stop(p, x, horizon),
+            Some(Next::Event(x, ev)) => self.schedule(x, ev, p),
+            _ => {}
         }
         Ok(())
     }
 
-    /// Person p reaches the boarding stop of its current ride at te: queue for the line, or replan
-    /// from this stop when no remaining run of the line will reach it.
-    fn mm_at_stop(&mut self, p: u32, te: f64) {
+    /// Person p reaches the boarding stop of its current ride at te: queue for the line in order of
+    /// arrival, or replan from this stop when no remaining run of the line will reach it. Arrivals
+    /// inside the current step (te <= horizon) are handled at once at their exact time.
+    fn mm_at_stop(&mut self, p: u32, te: f64, horizon: f64) {
         let mut te = te;
         let mut guard = 0;
         loop {
@@ -864,7 +906,13 @@ impl<'a> QimEngine<'a> {
                 if served {
                     tr.status = ST_WAITING;
                     tr.stop_t = te;
-                    mm.queues.entry((line, pos)).or_default().push_back(p);
+                    let trips = &mm.trips;
+                    let q = mm.queues.entry((line, pos)).or_default();
+                    let at = q.partition_point(|&y| {
+                        let ty = trips[y as usize].stop_t;
+                        ty < te || (ty == te && y < p)
+                    });
+                    q.insert(at, p);
                     None
                 } else {
                     let s = l.stops[pos as usize];
@@ -877,6 +925,7 @@ impl<'a> QimEngine<'a> {
                         Some(plan) if guard < 8 => {
                             tr.plan = plan.rides;
                             tr.walk_last = plan.walk_last;
+                            tr.sched_arr = plan.arrival;
                             tr.k = 0;
                             tr.status = ST_MOVING;
                             Some(te + tr.plan[0].3 as f64)
@@ -892,7 +941,7 @@ impl<'a> QimEngine<'a> {
             };
             match next {
                 None => return,
-                Some(x) if x <= te + 1e-9 => te = x,
+                Some(x) if x <= horizon => te = x,
                 Some(x) => {
                     self.schedule(x, Ev::MmAtStop, p);
                     return;
@@ -1014,7 +1063,7 @@ impl<'a> QimEngine<'a> {
                 if (tr.k as usize) < tr.plan.len() {
                     tr.status = ST_MOVING;
                     let arr = te + tr.plan[tr.k as usize].3 as f64;
-                    actions.push((x, if arr <= t { Next::Enqueue(arr) } else { Next::Event(arr, Ev::MmAtStop) }));
+                    actions.push((x, if arr <= horizon { Next::Enqueue(arr) } else { Next::Event(arr, Ev::MmAtStop) }));
                 } else {
                     tr.status = ST_MOVING;
                     actions.push((x, Next::Event(te + tr.walk_last as f64 + tr.egress, Ev::MmDone)));
@@ -1022,18 +1071,37 @@ impl<'a> QimEngine<'a> {
             }
             let a = (boarded.len() + alighted.len()) as f64;
             let dwell = if a > 0. { dwell0 + bs * boarded.len() as f64 + als * alighted.len() as f64 } else { 0. };
-            if last {
+            let dep = if last {
                 rs.done = true;
                 rs.end = te;
                 None
             } else {
                 rs.pass_m += rs.onboard.len() as f64 * mm.net.lines[li as usize].leg_m[pos as usize];
                 Some(te + dwell)
+            };
+            // v2: when no remaining run of the line will reach this stop, the persons still queued
+            // here (denied, or arriving later inside this step) replan or are stranded now.
+            if !last {
+                let more = mm.net.lines[li as usize].runs.iter().any(|&r2| {
+                    let rs2 = &mm.runs[r2 as usize];
+                    !rs2.done && rs2.next <= pos
+                });
+                if !more {
+                    if let Some(q) = mm.queues.remove(&(li, pos)) {
+                        for x in q {
+                            let tr = &mut mm.trips[x as usize];
+                            let at = tr.stop_t.max(te);
+                            tr.wait += (te - tr.stop_t).max(0.);
+                            actions.push((x, Next::Enqueue(at)));
+                        }
+                    }
+                }
             }
+            dep
         };
         for (x, a) in actions {
             match a {
-                Next::Enqueue(arr) => self.mm_at_stop(x, arr),
+                Next::Enqueue(arr) => self.mm_at_stop(x, arr, horizon),
                 Next::Event(at, ev) => self.schedule(at, ev, x),
             }
         }
@@ -1267,7 +1335,16 @@ impl<'a> QimEngine<'a> {
     pub(crate) fn mm_check(&self) -> CoreResult<()> {
         let Some(mm) = self.mm.as_ref() else { return Ok(()) };
         let mut place = vec![0u8; mm.trips.len()];
-        for q in mm.queues.values() {
+        for (&(li, pos), q) in mm.queues.iter() {
+            if !q.is_empty() && !mm.net.lines[li as usize].runs.iter().any(|&r| !mm.runs[r as usize].done && mm.runs[r as usize].next <= pos) {
+                return Err(bad("QIM multimodal: persons queued where no run will come"));
+            }
+            if q.iter().zip(q.iter().skip(1)).any(|(&a, &b)| {
+                let (ta, tb) = (mm.trips[a as usize].stop_t, mm.trips[b as usize].stop_t);
+                ta > tb || (ta == tb && a > b)
+            }) {
+                return Err(bad("QIM multimodal: queue not in order of arrival"));
+            }
             for &p in q {
                 let s = place.get_mut(p as usize).ok_or_else(|| bad("QIM multimodal queue person"))?;
                 *s += 1;
@@ -1357,6 +1434,15 @@ impl<'a> QimEngine<'a> {
                 let rides: Vec<f64> = trips.iter().filter(|x| x.status == ST_DONE).map(|x| x.plan.len() as f64).collect();
                 let late: Vec<f64> = trips.iter().filter(|x| x.status == ST_DONE).map(|x| x.complete - (x.sched_arr + x.egress)).collect();
                 row["wait_s"] = quantiles(trips.iter().filter(|x| x.status == ST_DONE).map(|x| x.wait).collect());
+                // waits of every released transit person: completed, stranded (until stranding) and
+                // still waiting (censored at the report time)
+                row["wait_incl_unfinished_s"] = quantiles(
+                    trips
+                        .iter()
+                        .filter(|x| matches!(x.status, ST_DONE | ST_STRANDED | ST_WAITING | ST_ONBOARD))
+                        .map(|x| x.wait + if x.status == ST_WAITING { (now - x.stop_t).max(0.) } else { 0. })
+                        .collect(),
+                );
                 row["rides_per_completed_trip"] = quantiles(rides);
                 row["persons_denied_at_least_once"] = serde_json::json!(trips.iter().filter(|x| x.denied > 0).count());
                 row["persons_replanned"] = serde_json::json!(trips.iter().filter(|x| x.replans > 0).count());
@@ -1682,8 +1768,55 @@ mod tests {
         MmNet {
             identity: "test".into(), service: "test".into(), xy: (0..nn).map(|i| [i as f64 * 140., 0.]).collect(), door_node, door_block: vec!["a".into(), "b".into()],
             block_door: HashMap::new(), walk_door, bike_from: vec![vec![0.; nn]; 2], bike_to: vec![vec![0.; nn]; 2], lines, run_line, run_dep, stop_nodes, stop_walk, door_stops,
-            conns, walk_max_crow: 1500., access_max: 900., transfer_max: 300., best: vec![0.; ns], bpar: vec![(0, 0); ns], bstamp: vec![0; ns], egress_w: vec![0.; ns],
+            conns, walk_max_crow: 1500., access_max: 900., transfer_max: 300., best: vec![0.; ns], bpar: vec![(0, 0); ns], bstamp: vec![0; ns],
+            rbest: vec![0.; ns], rpar: vec![0; ns], rstamp: vec![0; ns], egress_w: vec![0.; ns],
             estamp: vec![0; ns], trip_in: vec![0; 4], tstamp: vec![0; 4], stamp: 0, node_out: vec![Vec::new(); nn], node_in: vec![Vec::new(); nn],
+        }
+    }
+
+    /// Review finding (multimodal round): stops O1 = 0, F = 1, S2 = 2, O2 = 3, X = 4; line A
+    /// O1 -> F (dep 100, arr 500), optional line B O2 -> X (dep 50, arr 200); walks F -> S2 100 s
+    /// and X -> F 100 s; the destination door is 50 s from S2. With B, F is first reached on foot
+    /// from X (300 s); the itinerary A + walk F -> S2 must still be found and extracted.
+    fn walk_after_walk_net(with_b: bool) -> MmNet {
+        let ns = 5usize;
+        let mk = |id: &str, stops: Vec<u32>, sched: Vec<f64>, runs: Vec<u32>| MmLine {
+            id: id.into(), stops, tags: vec![0], leg_m: vec![100.], dep: vec![0., sched[1]], sched, capacity: 2, dwell: 0., board: 0., alight: 0., runs,
+        };
+        let mut lines = vec![mk("A", vec![0, 1], vec![0., 400.], vec![0])];
+        let (mut run_line, mut run_dep) = (vec![0u32], vec![100.]);
+        if with_b {
+            lines.push(mk("B", vec![3, 4], vec![0., 150.], vec![1]));
+            run_line.push(1);
+            run_dep.push(50.);
+        }
+        let mut conns = Vec::new();
+        for (r, (&l, &t0)) in run_line.iter().zip(&run_dep).enumerate() {
+            let line = &lines[l as usize];
+            conns.push(Conn { dep: t0, arr: t0 + line.sched[1], from: line.stops[0], to: line.stops[1], run: r as u32, pos: 0 });
+        }
+        conns.sort_by(|a, b| a.dep.total_cmp(&b.dep).then(a.run.cmp(&b.run)));
+        let mut stop_walk: Vec<Vec<(u32, f32)>> = (0..ns as u32).map(|i| vec![(i, 0f32)]).collect();
+        stop_walk[1].push((2, 100.));
+        stop_walk[4].push((1, 100.));
+        let nr = run_line.len();
+        MmNet {
+            identity: "test".into(), service: "test".into(), xy: vec![[0., 0.]; ns], door_node: vec![0, 2], door_block: vec!["o".into(), "d".into()],
+            block_door: HashMap::new(), walk_door: vec![vec![0.; ns]; 2], bike_from: vec![vec![0.; ns]; 2], bike_to: vec![vec![0.; ns]; 2], lines, run_line, run_dep,
+            stop_nodes: (0..ns as u32).collect(), stop_walk, door_stops: vec![vec![(0, 0.), (3, 0.)], vec![(2, 50.)]], conns, walk_max_crow: 1500., access_max: 900.,
+            transfer_max: 300., best: vec![0.; ns], bpar: vec![(0, 0); ns], bstamp: vec![0; ns], rbest: vec![0.; ns], rpar: vec![0; ns], rstamp: vec![0; ns],
+            egress_w: vec![0.; ns], estamp: vec![0; ns], trip_in: vec![0; nr], tstamp: vec![0; nr], stamp: 0, node_out: vec![Vec::new(); ns], node_in: vec![Vec::new(); ns],
+        }
+    }
+
+    #[test]
+    fn itinerary_with_a_walk_after_a_ride_survives_a_better_walk_label() {
+        for with_b in [false, true] {
+            let mut n = walk_after_walk_net(with_b);
+            let p = n.plan(&[(0, 100.), (3, 50.)], 1, 50.).unwrap_or_else(|| panic!("itinerary lost (line B present: {with_b})"));
+            assert_eq!(p.rides, vec![(0, 0, 1, 50.)], "line B present: {with_b}");
+            assert_eq!(p.walk_last, 150.);
+            assert!((p.arrival - 650.).abs() < 1e-9);
         }
     }
 
@@ -1734,6 +1867,25 @@ impl<'a> QimEngine<'a> {
 }
 
 impl<'a> QimEngine<'a> {
+    /// Totals of the multimodal person ledger for the engine's top-level report: [requested
+    /// (walk, bike, transit), released, completed, unreachable (decided and implied returns),
+    /// model-unsupported requested, runs started, runs completed, boardings, alightings].
+    pub(crate) fn mm_ledger_totals(&self) -> Option<[u64; 9]> {
+        let mm = self.mm.as_ref()?;
+        let req = mm.requested[0] + mm.requested[1] + mm.requested[2];
+        let rel = mm.trips.iter().filter(|x| x.mode != MODE_UNSUPPORTED && x.status != ST_PENDING).count() as u64;
+        let done = mm.trips.iter().filter(|x| x.status == ST_DONE).count() as u64;
+        let decided = mm.trips.iter().filter(|x| x.status == ST_UNREACHABLE).count() as u64;
+        let implied: u64 = mm
+            .trips
+            .iter()
+            .filter(|x| x.status == ST_UNREACHABLE && self.legs[x.leg as usize].2.is_none())
+            .map(|x| self.children[x.leg as usize].iter().filter(|&&c| mm.leg_mm[c as usize].0 < MODE_UNSUPPORTED).count() as u64)
+            .sum();
+        let runs_done = mm.runs.iter().filter(|r| r.done).count() as u64;
+        Some([req, rel, done, decided + implied, mm.requested[3], mm.counters[8], runs_done, mm.counters[0], mm.counters[1]])
+    }
+
     /// Persons by state at the current time (restart census): on board, waiting at a stop (of which
     /// at a transfer stop, after at least one ride), walking or cycling, completed; runs active.
     pub(crate) fn mm_census(&self) -> serde_json::Value {
