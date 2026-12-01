@@ -55,7 +55,14 @@ impl Flow {
             }
             d[i] = up(o.u * t).min(up(up(o.v * t) + up(t * t)));
         }
+        // Induct on the actual acyclic leader order. Frozen rows are a
+        // proven constant solution, not a near-zero velocity threshold.
+        let mut stationary = [false; 8];
         for (i, o) in s.owners.iter().enumerate() {
+            stationary[i] = o.done.is_some();
+        }
+        for &i in &s.motion_order()[..s.owners.len()] {
+            let o = &s.owners[i];
             if o.done.is_some() {
                 continue;
             }
@@ -76,6 +83,26 @@ impl Flow {
                     return None;
                 }
             };
+            // Integer-coordinate equality within 2^40 ensures exact
+            // subtraction in binary64. Do not freeze nonzero small gaps.
+            let contact = match rear {
+                Rear::Ghost => o.x == 0.,
+                Rear::Live(j) => {
+                    let lead = &s.owners[j];
+                    stationary[j]
+                        && [lead.x, lead.length, o.x]
+                            .into_iter()
+                            .all(|z| z.abs() <= 2f64.powi(40) && z.fract() == 0.)
+                        && lead.x - lead.length == o.x
+                }
+                Rear::Free => false,
+            };
+            if o.v == 0. && contact {
+                stationary[i] = true;
+                d[i] = 0.;
+                rows[i] = Row::Frozen;
+                continue;
+            }
             let vlo = down(o.v - 4. * t).max(0.);
             let vhi = up(o.v + 2. * t).min(o.u);
             let (wlo, whi, row) = match rear {
@@ -119,6 +146,13 @@ impl Flow {
             };
         }
         let f0 = s.derivative(&old);
+        if stationary
+            .iter()
+            .enumerate()
+            .any(|(i, &flag)| flag && f0[i] != [0.; 2])
+        {
+            return None;
+        }
         let mut c = [[[0.; 2]; 8]; DEG];
         c[0] = f0.map(|p| p.map(|x| t * x));
         let mut len = DEG;
@@ -427,4 +461,23 @@ mod tests {
         assert!(a.affine_steps > 0 && a.fallback_steps > 0 && a.independent_rk4_checks > 0);
         assert!(matrix(3).is_err());
     }
+}
+#[cfg(test)]
+#[test]
+fn exact_closed_contact_chain_uses_zero_series() {
+    let s = ESim::new(Case::Closed, Method::Event, 4, false).unwrap();
+    let f = Flow::build(&s, 0.25).expect("exact stationary contact chain should certify");
+    assert_eq!(f.len, 0);
+    assert_eq!(f.evaluate(1.), s.points());
+}
+#[cfg(test)]
+#[test]
+fn exact_contact_rule_does_not_freeze_positive_gap() {
+    let mut s = ESim::new(Case::Closed, Method::Event, 4, false).unwrap();
+    s.owners.truncate(2);
+    s.owners[1].x -= 1. / 1024.;
+    let f = Flow::build(&s, 0.25).expect("positive gap affine branch");
+    let p = f.evaluate(1.);
+    assert!(p[1][0] > s.owners[1].x && p[1][1] > 0.);
+    assert_eq!(p[0], s.points()[0]);
 }

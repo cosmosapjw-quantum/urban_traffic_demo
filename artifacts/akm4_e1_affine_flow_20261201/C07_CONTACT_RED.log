@@ -1,0 +1,29 @@
+   Compiling metroflow-headless v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-headless)
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.35s
+     Running unittests src/lib.rs (target/debug/deps/metroflow_headless-b3f9ffb48017280c)
+
+running 1 test
+
+thread 'akm4_footprint::midpoint::affine::exact_closed_contact_chain_uses_zero_series' (2702654) panicked at crates/metroflow-headless/src/akm4_footprint/midpoint/affine.rs:435:32:
+exact stationary contact chain should certify
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test akm4_footprint::midpoint::affine::exact_closed_contact_chain_uses_zero_series ... FAILED
+
+failures:
+
+failures:
+    akm4_footprint::midpoint::affine::exact_closed_contact_chain_uses_zero_series
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 218 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`
+exit=101
