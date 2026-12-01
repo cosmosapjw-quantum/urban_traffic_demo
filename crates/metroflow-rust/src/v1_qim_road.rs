@@ -1,4 +1,5 @@
-//! QIM road law, research identity `qim-road-v0`.
+//! QIM road law, research identity `qim-road-v1` (v1: spatial-queue entry at the service
+//! completion instant instead of the step end; v0 results are kept as evidence of the O(dt) bias).
 //!
 //! Quantized-identity mesoscopic transport on the original V03 network. This is a
 //! child module of `v1_road`, so it reuses the original private kinematics and node
@@ -22,7 +23,7 @@
 use super::*;
 use std::collections::VecDeque;
 
-pub(crate) const QIM_ROAD_ID: &str = "qim-road-v0";
+pub(crate) const QIM_ROAD_ID: &str = "qim-road-v1";
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) struct QimAtom {
@@ -38,7 +39,8 @@ pub(crate) struct QimAtom {
     pub birth: f64,
     /// Cell position coordinate at which the atom reaches the downstream end.
     pub target: f64,
-    /// Time the atom entered its current cell (s); diagnostic and observation only.
+    /// Instant the atom entered its current cell (s). Since qim-road-v1 it is also the
+    /// origin of the spatial-queue ready time (`enter + free traversal`).
     pub enter: f64,
 }
 
@@ -644,11 +646,18 @@ impl V1Road {
             }
             let rows = std::mem::take(&mut incoming[i]);
             if !bulk {
+                // qim-road-v1: an atom enters the downstream lane group at the instant its
+                // service completed (`enter`), not at the end of the step. Each lane group is
+                // fed by one node whose events are processed in time order, and admissions
+                // carry the step end, so `rows` is already ordered by `enter`; the stable sort
+                // only guards that invariant.
+                let mut rows = rows;
+                rows.sort_by(|x, y| x.0.enter.total_cmp(&y.0.enter));
                 let mut last = s.cells[i].queue.back().map(|a| a.target).unwrap_or(f64::NEG_INFINITY);
                 let mut added = 0.;
                 for (mut a, m) in rows {
                     let k = self.routes[a.tag as usize].1;
-                    let tt = (end + self.qim_traversal(i, k, m.0)?).max(last);
+                    let tt = (a.enter + self.qim_traversal(i, k, m.0)?).max(last);
                     a.target = tt;
                     last = tt;
                     added += a.mass;

@@ -239,6 +239,7 @@ class Case:
                             waited = svc_start - (t + ready_i) > 2.0
                             b = dict(a)
                             b["offset"] += 1
+                            b["enter"] = stop
                             incoming[j].append((b, 0.0 if waited else self.free_speed(i, k)))
                     cursor += h
             for i in range(n):
@@ -256,6 +257,7 @@ class Case:
                         space[i] = max(space[i] - need * fp, 0.0)
                         pcredit[i] = 0.0
                         pending[i].pop(0)
+                        a["enter"] = end
                         incoming[i].append((a, self.classes[self.klass(a["tag"])][11]))
                     else:
                         pcredit[i] += possible
@@ -266,8 +268,8 @@ class Case:
                 if not incoming[i]:
                     continue
                 last = queue[i][-1]["target"] if queue[i] else -math.inf
-                for a, v0 in incoming[i]:
-                    tt = max(end + self.traversal(i, self.klass(a["tag"]), v0), last)
+                for a, v0 in sorted(incoming[i], key=lambda r: r[0]["enter"]):
+                    tt = max(a["enter"] + self.traversal(i, self.klass(a["tag"]), v0), last)
                     a["target"] = tt
                     last = tt
                     queue[i].append(a)
