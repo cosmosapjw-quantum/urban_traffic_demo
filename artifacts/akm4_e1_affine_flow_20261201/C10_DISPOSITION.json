@@ -1,0 +1,19 @@
+{
+  "schema":"metroflow.akm4.existing-e1-affine-flow.disposition",
+  "start_head":"d09011bf773b013473ca70f1af2626ca0fe5e80a",
+  "normative_plan":"448c2c2984e72378dd79344b715c85f3801795f9",
+  "active_cycle":"09","historical_stages":180,"original_experiment_nodes":10,"new_research_nodes":0,
+  "outstanding":["E1","E8","E9"],"actionable":["E1","E8"],
+  "E1":"PARTIAL","E8":"UNRESOLVED_NOT_RETRIED","E9":"SEPARATELY_UNAUTHORIZED",
+  "candidate":"akm4-e1-affine-flow-v0","candidate_selected":false,
+  "theory":{"matrix_vector_cases":46656,"exact_integer_checks":559872,"analytic_comparisons":20,"degree12_tail_bound_normalized":1.276106e-15},
+  "matrix":{"arms":30,"total_steps":510574,"affine_steps":509215,"fallback_steps":1359,"zero_series_steps":208800,"sampled_independent_rk4_checks":2394,"max_rk4_difference_normalized":7.040679150804863e-11,"max_branch_residual":8.88179902007783e-16,"roundoff_projection":0,"cdf_pass":10,"raw_rank_pass":10,"common_quarter_diagnostic_pass":30,"p95_pass":25,"p95_fail":0,"p95_undefined":5,"den256_raw_pass":6,"den256_cdf_pass":2,"independent_comparisons":78,"same_den_p95_better_equal_worse":[14,4,2]},
+  "k05_native":{"split_weight_checks":14076,"readiness_checks":512,"moment_counterexample":true,"python_semantic_identity":true,"native_byte_identity":true,"benchmark_records":24},
+  "regressions":{"headless":220,"control":26,"frontend":18,"frontend_subtests":2,"failures":0},
+  "original_reference_bytes_preserved":true,"prior_strict_reference_bytes_preserved":true,"frontend_native_bytes_equal":true,
+  "backend":"Rust","frontend":"Python dispatch and display","archival_python_oracle_retained":true,
+  "native_subagent":"NOT_RUN_UNAVAILABLE","independent_full_trajectory":"NOT_RUN","full_workspace_ci":"NOT_RUN",
+  "original_v03_full_days":"0/9","original_v03_refinements":"0/3","original_checkpoint_retained":true,
+  "tolerances_changed":false,"caps_changed":false,"main_merge":false,"release":false,"automatic_restart":false,
+  "backup":"POST_C10_PUSH_RESTORE_AND_DEDUP_SEPARATE_RECEIPTS"
+}
