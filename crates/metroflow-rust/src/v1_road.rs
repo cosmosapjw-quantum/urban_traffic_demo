@@ -4517,6 +4517,24 @@ impl V1Road {
         }
         Ok(out)
     }
+    // Three independent ordered reductions. Fusing does not reassociate
+    // any summand or cache observations across a partial serve.
+    fn head_observation(&self, packet:&Packet, fused:bool)->CoreResult<(f64,BTreeMap<usize,f64>,BTreeMap<usize,f64>,usize)>{
+        let mut dest:BTreeMap<usize,RoadExpansion>=BTreeMap::new();
+        let mut ds:BTreeMap<usize,RoadExpansion>=BTreeMap::new();
+        let mut visits=0usize;
+        let mut total=RoadExpansion::default();
+        for p in &packet.parts{
+            visits+=1;
+            let j=self.dest(&p).unwrap_or(self.groups.len());
+            dest.entry(j).or_default().add_finite(p.mass)?;
+            ds.entry(j).or_default().add_finite(p.mass*self.footprint(p.tag))?;
+            if fused{total.add(p.mass);}
+        }
+        let pm=if fused{total.finish()}else{sum(packet.parts.iter().map(|p|{visits+=1;p.mass}))};
+        Ok((pm,dest.into_iter().map(|(j,v)|(j,v.finish()/pm)).collect(),
+            ds.into_iter().map(|(j,v)|(j,v.finish()/pm)).collect(),visits))
+    }
     fn rates(
         &self,
         heads: &BTreeMap<usize, BTreeMap<usize, f64>>,
@@ -4850,7 +4868,16 @@ impl V1Road {
             .map(|_| ChunkedMarks::default()).collect();
         let (mut sink, mut exit1, mut hold) = (0., 0., 0.);
         let mut resolution = EventResolutionStats::default();
-        for inc in &self.incoming {
+        let e8_fused=cfg!(all(feature="native-cli",not(feature="python-extension")))&&std::env::var_os("METROFLOW_NATIVE_E8_FUSED_HEAD").as_deref()==Some(std::ffi::OsStr::new("1"));
+        let e8_census=cfg!(all(feature="native-cli",not(feature="python-extension")))&&std::env::var_os("METROFLOW_NATIVE_E8_JUNCTION_CENSUS").as_deref()==Some(std::ffi::OsStr::new("1"));
+        let mut e8_all=[0u64;16];
+        for (e8_node,inc) in self.incoming.iter().enumerate() {
+            // Stack-only counters, never used in the physical recurrence.
+            // [passes, ready heads, observed rows, visits, idle jumps, idle terminal,
+            // horizon, readiness, head, free, space, retired, partial, subulp,
+            // positive no-retirement, unchanged clock pair]
+            let mut e8=[0u64;16];
+            let e8_start_events=events.len();
             let mut clock = EventClock::default();
             let mut iterations = 0;
             while clock.remaining(dt) > 0. {
@@ -4867,8 +4894,15 @@ impl V1Road {
                         let positions:Vec<_>=inc.iter().map(|&i|[i,position[i],queues[i].len()]).collect();
                         let _=writeln!(std::io::stderr().lock(),"AKM4_E8_JUNCTION_LIMIT {}",serde_json::json!({"time_s":t,"cursor":cursor,"iteration":iterations,"positions":positions,"events":events.len()}));
                     }
+                    #[cfg(feature="native-cli")]
+                    if e8_census{
+                        for j in 0..16{e8_all[j]=e8_all[j].saturating_add(e8[j]);}
+                        let positions:Vec<_>=inc.iter().map(|&i|serde_json::json!({"source":i,"position":position[i],"queue_len":queues[i].len(),"next_ready_bits":queues[i].get(position[i]).map(|p|p.1.to_bits()),"next_head_rows":queues[i].get(position[i]).map(|p|p.0.parts.len())})).collect();
+                        eprintln!("AKM4_E8_EXACT_JUNCTION {}",serde_json::json!({"time_s":t,"junction_index":e8_node,"limit":self.event_budget,"first_rejected_iteration":iterations,"clock_hi":clock.hi,"clock_lo":clock.lo,"clock_compensated":clock.active,"subulp_time_bound_s":clock.stats.processed_time_bound,"roundoff_bound_s":clock.stats.clock_roundoff_bound,"event_rows_in_node":events.len()-e8_start_events,"event_rows_all":events.len(),"counts":e8,"counts_all_completed_and_failed":e8_all,"positions":positions,"fused":e8_fused}));
+                    }
                     return Err(budget("packet junction budget"));
                 }
+                if e8_census{e8[0]+=1;}
                 // Heads identify owned queue rows. Cloning a potentially huge
                 // mixed packet just to inspect its mass/routes retained a full
                 // extra Part vector for every junction event.
@@ -4889,16 +4923,11 @@ impl V1Road {
                         }
                         continue;
                     }
-                    let mut dest: BTreeMap<usize, RoadExpansion> = BTreeMap::new();
-                    let mut ds: BTreeMap<usize, RoadExpansion> = BTreeMap::new();
-                    for p in &packet.parts {
-                        let j = self.dest(&p).unwrap_or(n);
-                        dest.entry(j).or_default().add_finite(p.mass)?;
-                        ds.entry(j).or_default().add_finite(p.mass*self.footprint(p.tag))?;
-                    }
-                    let pm=mass(packet);heads.insert(i,pm);
-                    beta.insert(i, dest.into_iter().map(|(j, v)| (j, v.finish() / pm)).collect());
-                    beta_space.insert(i, ds.into_iter().map(|(j, v)| (j, v.finish() / pm)).collect());
+                    let (pm,b,bs,visits)=self.head_observation(packet,e8_fused)?;
+                    if e8_census{e8[1]+=1;e8[2]+=packet.parts.len() as u64;e8[3]+=visits as u64;}
+                    heads.insert(i,pm);
+                    beta.insert(i,b);
+                    beta_space.insert(i,bs);
                 }
                 let send: BTreeMap<usize, f64> = heads
                     .keys()
@@ -4933,8 +4962,10 @@ impl V1Road {
                     .collect();
                 if rates.is_empty() {
                     if future.is_empty() {
+                        if e8_census{e8[5]+=1;}
                         break;
                     }
+                    if e8_census{e8[4]+=1;}
                     clock.jump(future.into_iter().fold(f64::INFINITY, f64::min));
                     continue;
                 }
@@ -4962,11 +4993,13 @@ impl V1Road {
                     .collect();
                 let mut h = clock.remaining(dt);
                 let mut time_boundary = Some(dt);
+                let mut e8_cause=6usize;
                 for &x in &future {
                     let remaining = clock.remaining(x);
                     if remaining > 0. && remaining < h {
                         h = remaining;
                         time_boundary = Some(x);
+                        e8_cause=7;
                     }
                 }
                 for (&i, &r) in &rates {
@@ -4974,6 +5007,7 @@ impl V1Road {
                     if limit < h {
                         h = limit;
                         time_boundary = None;
+                        e8_cause=8;
                     }
                 }
                 for (&j, &r) in &dr {
@@ -4982,6 +5016,7 @@ impl V1Road {
                         if limit < h {
                             h = limit;
                             time_boundary = None;
+                            e8_cause=9;
                         }
                     }
                 }
@@ -4991,9 +5026,11 @@ impl V1Road {
                         if limit < h {
                             h = limit;
                             time_boundary = None;
+                            e8_cause=10;
                         }
                     }
                 }
+                if e8_census{e8[e8_cause]+=1;}
                 let subulp = h > 0. && cursor + h == cursor;
                 let retires_head = subulp
                     && rates.iter().any(|(&i, &rate)| {
@@ -5055,6 +5092,7 @@ impl V1Road {
                     )));
                 }
                 if subulp {
+                    if e8_census{e8[13]+=1;}
                     clock.active = true;
                     clock.stats.count = clock.stats.count.saturating_add(1);
                     clock.stats.processed_time_bound =
@@ -5242,6 +5280,7 @@ impl V1Road {
                     // transform, and the slot is replaced at exactly the
                     // original logical packet lifecycle boundary.
                     if fraction < 1. {
+                        if e8_census{e8[12]+=1;}
                         let remainder=if use_timed_incoming {
                             // No intermediate raw Part remainder: preflight and
                             // allocate the sole final packed owner directly.
@@ -5268,7 +5307,11 @@ impl V1Road {
                 if crate::v1_trace::enabled() {
                     crate::v1_trace::add("xfer.substep_heads", rates.len() as u64);
                 }
-                if !clock.advance(h, time_boundary)? && retired_heads == 0 {
+                if e8_census{e8[11]+=retired_heads as u64;e8[14]+=u64::from(retired_heads==0);}
+                let e8_before=(clock.hi.to_bits(),clock.lo.to_bits());
+                let progressed=clock.advance(h,time_boundary)?;
+                if e8_census{e8[15]+=u64::from(e8_before==(clock.hi.to_bits(),clock.lo.to_bits()));}
+                if !progressed && retired_heads == 0 {
                     return Err(arithmetic(
                         "packet compensated clock made no finite progress",
                     ));
@@ -5286,7 +5329,10 @@ impl V1Road {
                 clock.check_bound()?;
             }
             resolution.merge(clock.stats);
+            if e8_census{for j in 0..16{e8_all[j]=e8_all[j].saturating_add(e8[j]);}}
         }
+        #[cfg(feature="native-cli")]
+        if e8_census{eprintln!("AKM4_E8_EXACT_JUNCTION_COMPLETE {}",serde_json::json!({"time_s":t,"counts_all":e8_all,"event_rows_all":events.len(),"fused":e8_fused}));}
         if use_timed_incoming && crate::v1_trace::enabled() {
             crate::v1_trace::add("event_time.source_rows",events.len() as u64);
             crate::v1_trace::add("event_time.exact_time_runs",events.time_len as u64);
@@ -8554,6 +8600,21 @@ mod original_weighted_fifo_physical_rates_theorem_tests {
             (1,BTreeMap::from([(0,0.5),(1,0.5)])),
             (2,BTreeMap::from([(0,0.),(1,1.)])),
         ])
+    }
+    #[test]
+    fn fused_head_observation_keeps_ordered_bits_and_visits_each_row_once(){
+        let road=original_source_node();
+        let rows=(0..4097).map(|i|CorePart{tag:0,offset:(i%2)as u32,
+            mass:if i%3==0{1e-13}else{f64::from_bits(0x3fb999999999999a+i as u64%31)},
+            birth:0.}).collect::<Vec<_>>();
+        let packet=Packet{target:0.,parts:PacketParts::Uniform{a:PackedTime::new(None).unwrap(),b:PackedTime::new(None).unwrap(),rows:Arc::new(rows)}};
+        let (a,b,c,n)=road.head_observation(&packet,false).unwrap();
+        let (d,e,f,m)=road.head_observation(&packet,true).unwrap();
+        let bits=|v:BTreeMap<usize,f64>|v.into_iter().map(|(k,x)|(k,x.to_bits())).collect::<Vec<_>>();
+        assert_eq!(a.to_bits(),d.to_bits());assert_eq!(b.len(),2);
+        assert_eq!(bits(b),bits(e));assert_eq!(bits(c),bits(f));
+        assert_eq!(n,8194);
+        assert_eq!(m,4097,"fused observation must remove the second actual row traversal");
     }
     #[test]
     fn original_progressive_junction_exact_physical_bottleneck_prediction(){

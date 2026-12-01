@@ -1,5 +1,7 @@
 #[path = "e8_stage_audit/census.rs"]
 mod census;
+#[path = "e8_stage_audit/junction.rs"]
+mod junction;
 // Native exact port of tools/research/check_v03_retirement_observers_20261127.py.
 use rayon::prelude::*;
 use serde_json::{json, Value};
@@ -219,11 +221,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a = std::env::args().collect::<Vec<_>>();
     let out = match a.as_slice() {
         [_, m, w] if m == "oracle" => oracle(w.parse()?),
+        [_, m] if m == "junction-witness" => junction::witnesses(),
+        [_, m, mode, w] if m == "junction-rank" => junction::rank_run(mode,w.parse()?)?,
         [_, m, p, w] if m == "census" => census::run(p,w.parse()?)?,
         [_, m, mode] if m == "stage" => _metroflow_rust::e8_stage_probe(mode)?,
         _ => {
             return Err(
-                "usage: metroflow-e8-stage-audit oracle 1|4 OR stage wide|packed|avx|dict|dict-avx OR census CHECKPOINT 1|4".into(),
+                "usage: metroflow-e8-stage-audit oracle 1|4 OR stage wide|packed|avx|dict|dict-avx OR census CHECKPOINT 1|4 OR junction-witness OR junction-rank scan|prefix|prefix-avx 1|4".into(),
             )
         }
     };
