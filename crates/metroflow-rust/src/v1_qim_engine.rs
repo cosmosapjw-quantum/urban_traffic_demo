@@ -10,12 +10,22 @@
 //!      indivisible road atoms (`v1_road::v1_qim_road`).
 //! The original engine object is used only as an immutable registry; its dynamic state
 //! is never advanced, so the original acceptance lane is untouched.
+//!
+//! qim-engine-v1 (follow-up G7, T04): freight consignments are separated from truck loads.
+//! A consignment keeps its owner (calendar leg), origin depot, destination, ready time and
+//! cargo mass; trucks are loads of consignments of one dispatch wave (same ready time) of at
+//! most `capacity_kg` and `max_stops` stops, visited in depth-first order of the depot's
+//! shortest-path tree, with tour legs routed on the original routing graph. A replica scale
+//! (atoms of 1/m vehicle on a network with m-fold capacity and storage) gives the fluid
+//! demand limit of the same law. Runs are described by a specification string; the
+//! canonical state encoding is QIMSTAT3 (configuration, claims, holes, consignments).
 use super::*;
-use crate::v1_road::v1_qim_road::{QimAtom, QimEvent, QimLaw, QimRoadState, QimTickStats, QIM_ROAD_ID};
+use crate::v1_road::v1_qim_road::{QimAdmission, QimAtom, QimConfig, QimEvent, QimLaw, QimRoadState, QimTickStats,
+    QIM_DEFAULT_WAVE_SPEED, QIM_ROAD_ID};
 use std::cmp::Reverse;
-use std::collections::BinaryHeap;
+use std::collections::{BTreeMap, BinaryHeap};
 
-pub const QIM_ENGINE_ID: &str = "qim-engine-v0";
+pub const QIM_ENGINE_ID: &str = "qim-engine-v1";
 const GOLD: f64 = 0.618_033_988_749_894_9;
 const PLASTIC: f64 = 0.754_877_666_246_692_7;
 const SILVER: f64 = 0.414_213_562_373_095_1;
@@ -80,6 +90,191 @@ fn law_pick(law: &[(f64, f64)], u: f64) -> f64 {
 fn time_key(t: f64) -> u64 {
     // Non-negative finite times only; bit order equals numeric order.
     t.max(0.).to_bits()
+}
+/// Cumulative release fraction of a piecewise-uniform profile at time x.
+pub(crate) fn cdf_profile(profile: &[(f64, f64, f64)], x: f64) -> f64 {
+    let total: f64 = profile.iter().map(|w| w.2.max(0.)).sum();
+    if !(total > 0.) {
+        return 0.;
+    }
+    let mut acc = 0.;
+    for &(a, b, p) in profile {
+        if p <= 0. {
+            continue;
+        }
+        acc += p * if b > a { ((x - a) / (b - a)).clamp(0., 1.) } else if x >= a { 1. } else { 0. };
+    }
+    acc / total
+}
+
+/// Freight representation.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) enum FreightPolicy {
+    /// qim-engine-v0 (legacy, evidence only): at least ceil(cargo/2000 kg) trucks per cargo
+    /// source and one direct trip each, i.e. about one truck per small source.
+    PerSourceLegacy,
+    /// v1: consignments consolidated per dispatch wave into depot tours of at most
+    /// `capacity_kg` and `max_stops` stops.
+    Consolidated { capacity_kg: f64, max_stops: usize },
+}
+
+/// Parsed run specification `<law>[;key=value]*` with keys w, admission (whole|v2),
+/// replica, freight (consolidated|legacy), capacity_kg, max_stops.
+#[derive(Clone, Debug)]
+pub(crate) struct QimRunConfig {
+    pub law: QimLaw,
+    pub admission: QimAdmission,
+    pub wave_speed: f64,
+    pub replica: u32,
+    pub freight: FreightPolicy,
+}
+impl QimRunConfig {
+    pub(crate) fn parse(spec: &str) -> CoreResult<Self> {
+        let mut parts = spec.split(';');
+        let law = match parts.next().unwrap_or("").trim() {
+            "" | "spatial-queue" => QimLaw::SpatialQueue,
+            "point-queue" => QimLaw::PointQueue,
+            "kinematic-wave" => QimLaw::KinematicWave,
+            "v03-bulk" => QimLaw::V03Bulk,
+            _ => return Err(bad("QIM law must be spatial-queue, point-queue, kinematic-wave or v03-bulk")),
+        };
+        let mut c = Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, replica: 1,
+            freight: FreightPolicy::Consolidated { capacity_kg: 2000., max_stops: 20 } };
+        let (mut cap, mut stops, mut legacy) = (2000f64, 20usize, false);
+        for p in parts {
+            let p = p.trim();
+            if p.is_empty() {
+                continue;
+            }
+            let (k, v) = p.split_once('=').ok_or_else(|| bad("QIM spec option must be key=value"))?;
+            let v = v.trim();
+            match k.trim() {
+                "w" => c.wave_speed = v.parse().map_err(|_| bad("QIM spec w"))?,
+                "admission" => {
+                    c.admission = match v {
+                        "whole" => QimAdmission::WholeFootprint,
+                        "v2" => QimAdmission::FractionalV2,
+                        _ => return Err(bad("QIM spec admission must be whole or v2")),
+                    }
+                }
+                "replica" => c.replica = v.parse().map_err(|_| bad("QIM spec replica"))?,
+                "freight" => {
+                    legacy = match v {
+                        "consolidated" => false,
+                        "legacy" => true,
+                        _ => return Err(bad("QIM spec freight must be consolidated or legacy")),
+                    }
+                }
+                "capacity_kg" => cap = v.parse().map_err(|_| bad("QIM spec capacity_kg"))?,
+                "max_stops" => stops = v.parse().map_err(|_| bad("QIM spec max_stops"))?,
+                _ => return Err(bad("QIM spec: unknown option")),
+            }
+        }
+        if !(c.wave_speed.is_finite() && c.wave_speed > 0.) || c.replica == 0 || c.replica > 64 || !(cap.is_finite() && cap > 0.) || stops == 0 {
+            return Err(bad("QIM spec out of range"));
+        }
+        if legacy && c.replica != 1 {
+            return Err(bad("QIM legacy freight is defined for replica 1 only"));
+        }
+        c.freight = if legacy { FreightPolicy::PerSourceLegacy } else { FreightPolicy::Consolidated { capacity_kg: cap, max_stops: stops } };
+        Ok(c)
+    }
+    pub(crate) fn canonical(&self) -> String {
+        let law = match self.law {
+            QimLaw::SpatialQueue => "spatial-queue",
+            QimLaw::PointQueue => "point-queue",
+            QimLaw::KinematicWave => "kinematic-wave",
+            QimLaw::V03Bulk => "v03-bulk",
+        };
+        let adm = match self.admission {
+            QimAdmission::WholeFootprint => "whole",
+            QimAdmission::FractionalV2 => "v2",
+        };
+        let fr = match &self.freight {
+            FreightPolicy::PerSourceLegacy => "freight=legacy".to_string(),
+            FreightPolicy::Consolidated { capacity_kg, max_stops } => format!("freight=consolidated;capacity_kg={capacity_kg};max_stops={max_stops}"),
+        };
+        format!("{law};w={};admission={adm};replica={};{fr}", self.wave_speed, self.replica)
+    }
+    fn identity(&self) -> String {
+        let mut s = format!("{QIM_ENGINE_ID}+{QIM_ROAD_ID}+{}+{}", self.law.id(), self.admission.id());
+        if self.law == QimLaw::KinematicWave {
+            s.push_str(&format!("+w{}", self.wave_speed));
+        }
+        if self.replica != 1 {
+            s.push_str(&format!("+replica{}", self.replica));
+        }
+        if self.freight == FreightPolicy::PerSourceLegacy {
+            s.push_str("+freight-legacy");
+        }
+        s
+    }
+}
+
+/// Routing graph rebuilt from the manifest's static routing tables (route arcs, costs and
+/// allowed turns), the same graph as the original router's, used for freight tour legs.
+pub(crate) struct QimRouting {
+    graph: V1RoutingGraph,
+    link_index: HashMap<String, usize>,
+    link_to: Vec<String>,
+}
+impl QimRouting {
+    pub(crate) fn from_manifest(m: &serde_json::Value) -> CoreResult<Self> {
+        let st = &m["static"];
+        let get = |k: &str| st.get(k).cloned().ok_or_else(|| bad(format!("manifest static.{k} missing")));
+        let links: Vec<String> = serde_json::from_value(get("link_ids")?).map_err(|e| bad(e.to_string()))?;
+        let arcs: Vec<(String, String, String)> = serde_json::from_value(get("route_arcs")?).map_err(|e| bad(e.to_string()))?;
+        let costs: Vec<(String, f64)> = serde_json::from_value(get("route_costs")?).map_err(|e| bad(e.to_string()))?;
+        let turns: Vec<(String, String)> = serde_json::from_value(get("allowed_turns")?).map_err(|e| bad(e.to_string()))?;
+        let link_index: HashMap<String, usize> = links.iter().enumerate().map(|(i, x)| (x.clone(), i)).collect();
+        let mut link_to = vec![String::new(); links.len()];
+        for a in &arcs {
+            if let Some(&i) = link_index.get(&a.0) {
+                link_to[i] = a.2.clone();
+            }
+        }
+        let cost: HashMap<String, f64> = costs.into_iter().collect();
+        let ordered = arcs
+            .iter()
+            .map(|a| cost.get(&a.0).copied().ok_or_else(|| bad("route cost missing")))
+            .collect::<CoreResult<Vec<_>>>()?;
+        let graph = V1RoutingGraph::new(arcs, ordered, Some(turns), 8)?;
+        Ok(Self { graph, link_index, link_to })
+    }
+    fn path(&mut self, a: &str, b: &str) -> CoreResult<Option<Vec<usize>>> {
+        let (found, _, _) = self.graph.search_inner(a, b, 1, 2000).map_err(bad)?;
+        match found.first().filter(|p| !p.is_empty()) {
+            None => Ok(None),
+            Some(p) => Ok(Some(
+                p.iter().map(|x| self.link_index.get(x).copied().ok_or_else(|| bad("unknown route link"))).collect::<CoreResult<Vec<_>>>()?,
+            )),
+        }
+    }
+}
+
+/// A freight consignment: owner (calendar leg), destination, ready time and cargo.
+#[derive(Clone, Debug)]
+struct Consignment {
+    owner_leg: u32,
+    ready: f64,
+    cargo: f64,
+    /// Original depot route tag (depot -> destination).
+    tag: u32,
+    node: String,
+}
+/// One leg of a truck tour: route tag, unloading law and phase at its end, and the
+/// consignment parts (consignment, kg) delivered there.
+#[derive(Clone, Debug)]
+struct TourLeg {
+    tag: u32,
+    law: SharedLaw,
+    u: f64,
+    parts: Vec<(u32, f64)>,
+}
+#[derive(Clone, Debug)]
+struct Tour {
+    depart: f64,
+    legs: Vec<TourLeg>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -151,7 +346,10 @@ pub(crate) struct QimEngine<'a> {
     bus_runs: Vec<(u32, f64, f64)>, // tag, departure, capacity
     groups_by_run: Vec<Vec<u32>>,
     group_egress: Vec<SharedLaw>,
-    freight_src: Vec<(u32, f64, u32, f64, SharedLaw)>, // tag, release, trucks, cargo kg, egress law
+    cfg: QimRunConfig,
+    consignments: Vec<Consignment>,
+    tours: Vec<Tour>,
+    freight_plan: serde_json::Value,
     // dynamic state
     road_state: QimRoadState,
     vtrips: Vec<VTrip>,
@@ -171,6 +369,13 @@ pub(crate) struct QimEngine<'a> {
     vehicles_completed: [u64; 3],
     cargo_requested: f64,
     cargo_delivered: f64,
+    consignment_kg: Vec<f64>,
+    consignment_done: Vec<f64>,
+    trucks_dispatched: u64,
+    trucks_completed: u64,
+    /// Diagnostics: cells whose load is recorded after every step (G4 spillback).
+    pub(crate) watch: Vec<usize>,
+    pub(crate) watch_rows: Vec<Vec<f32>>,
     pub(crate) series: Vec<[f64; 9]>,
     integerization: serde_json::Value,
 }
@@ -181,7 +386,8 @@ impl<'a> QimEngine<'a> {
         self.heap.push(Reverse((time_key(t), self.seq, ev as u8, id)));
     }
 
-    pub(crate) fn new(engine: &'a NativeWholeEngine, law: QimLaw) -> CoreResult<Self> {
+    pub(crate) fn new(engine: &'a NativeWholeEngine, cfg: &QimRunConfig, routing: Option<&mut QimRouting>) -> CoreResult<Self> {
+        let m = cfg.replica as f64;
         let road = &engine.road;
         let dt = engine.step;
         let legs: Vec<SharedJourneyLeg> = engine.journey.legs().to_vec();
@@ -207,10 +413,10 @@ impl<'a> QimEngine<'a> {
             let tag = *tag_index
                 .get(format!("bus:{}:0", b.0).as_str())
                 .ok_or_else(|| bad("QIM bus route tag missing"))?;
-            bus_runs.push((tag, b.1[0], b.2));
+            bus_runs.push((tag, b.1[0], b.2 * m));
         }
         let mut groups_by_run = vec![Vec::new(); buses.len()];
-        let group_mass: Vec<f64> = people.iter().map(|p| p.4).collect();
+        let group_mass: Vec<f64> = people.iter().map(|p| p.4 * m).collect();
         let group_persons = systematic(&group_mass);
         let mut bus_groups = Vec::new();
         let mut group_egress = Vec::new();
@@ -220,23 +426,17 @@ impl<'a> QimEngine<'a> {
             bus_groups.push(BusGroup { run: p.0 as u32, leg, persons: group_persons[k], boarded: 0, ready: p.3, completed: 0 });
             group_egress.push(bus_meta.get(k).map(|m| m.5.clone()).unwrap_or_else(|| Arc::new(vec![(0., 1.)])));
         }
-        let truck_mass: Vec<f64> = freight.iter().map(|f| f.2).collect();
-        let mut trucks = systematic(&truck_mass);
-        let mut freight_src = Vec::new();
-        let mut cargo_requested = 0.;
-        for (f, src) in freight.iter().enumerate() {
-            let tag = *tag_index
-                .get(format!("freight:{}", src.0).as_str())
-                .ok_or_else(|| bad("QIM freight route tag missing"))?;
-            let cargo = engine.freight_cargo.get(f).copied().unwrap_or(0.);
-            let need = (cargo / 2000.).ceil() as u32;
-            if trucks[f] < need {
-                trucks[f] = need;
-            }
-            cargo_requested += cargo;
-            let law = freight_meta.get(f).map(|m| m.3.clone()).unwrap_or_else(|| Arc::new(vec![(0., 1.)]));
-            freight_src.push((tag, src.1, trucks[f], cargo, law));
-        }
+        let (consignments, tours, ext, freight_plan) =
+            Self::build_freight(road, cfg, &freight, &engine.freight_cargo, &freight_meta, &tag_index, routing)?;
+        let cargo_requested: f64 = consignments.iter().map(|c| c.cargo).sum();
+        let ncons = consignments.len();
+        let road_cfg = QimConfig {
+            law: cfg.law,
+            admission: cfg.admission,
+            wave_speed: cfg.wave_speed,
+            scale: m,
+            extra_routes: Arc::new(ext),
+        };
         let mut s = Self {
             road,
             dt,
@@ -247,8 +447,11 @@ impl<'a> QimEngine<'a> {
             bus_runs,
             groups_by_run,
             group_egress,
-            freight_src,
-            road_state: road.qim_blank_law(0., law),
+            cfg: cfg.clone(),
+            consignments,
+            tours,
+            freight_plan,
+            road_state: road.qim_blank_config(0., &road_cfg)?,
             vtrips: Vec::new(),
             itrips: Vec::new(),
             bus_groups,
@@ -265,11 +468,262 @@ impl<'a> QimEngine<'a> {
             vehicles_completed: [0; 3],
             cargo_requested,
             cargo_delivered: 0.,
+            consignment_kg: vec![0.; ncons],
+            consignment_done: vec![NAN; ncons],
+            trucks_dispatched: 0,
+            trucks_completed: 0,
+            watch: Vec::new(),
+            watch_rows: Vec::new(),
             series: Vec::new(),
             integerization: serde_json::Value::Null,
         };
         s.integerize(&freight)?;
         Ok(s)
+    }
+
+    /// Consignments from the original freight sources and the truck tours that carry them.
+    /// Legacy (v0): ceil(cargo/2000 kg) or more trucks per source, one direct trip each.
+    /// Consolidated (v1): per dispatch wave (same ready time) the consignments are grouped
+    /// by destination node into stops; stops are visited in the depth-first order of the
+    /// depot's shortest-path tree (lexicographic order of their depot routes) and packed
+    /// into tours of at most `capacity_kg` and `max_stops`; the first leg is the original
+    /// depot route, later legs are routed stop to stop on the original routing graph. A stop
+    /// heavier than the capacity is split into full loads. Replica m: every tour is run m
+    /// times with 1/m of its cargo.
+    #[allow(clippy::type_complexity)]
+    fn build_freight(
+        road: &V1Road,
+        cfg: &QimRunConfig,
+        freight: &[crate::v1_journey::Source],
+        cargo_kg: &[f64],
+        meta: &[SharedFreightMeta],
+        tag_index: &HashMap<&str, u32>,
+        mut routing: Option<&mut QimRouting>,
+    ) -> CoreResult<(Vec<Consignment>, Vec<Tour>, Vec<(Vec<usize>, usize)>, serde_json::Value)> {
+        let mut cons = Vec::with_capacity(freight.len());
+        for (f, src) in freight.iter().enumerate() {
+            let tag = *tag_index.get(format!("freight:{}", src.0).as_str()).ok_or_else(|| bad("QIM freight route tag missing"))?;
+            let last = *road.qim_route_path(tag as usize).last().ok_or_else(|| bad("QIM empty freight route"))?;
+            let node = match routing.as_deref() {
+                Some(r) => r.link_to.get(last).cloned().unwrap_or_default(),
+                None => format!("cell:{last}"),
+            };
+            cons.push(Consignment {
+                owner_leg: meta.get(f).map(|m| m.0 as u32).unwrap_or(u32::MAX),
+                ready: src.1,
+                cargo: cargo_kg.get(f).copied().unwrap_or(0.),
+                tag,
+                node,
+            });
+        }
+        let law_of = |f: usize| meta.get(f).map(|m| m.3.clone()).unwrap_or_else(|| Arc::new(vec![(0., 1.)]));
+        let fluid_trucks: f64 = freight.iter().map(|f| f.2).sum();
+        let mut legacy_trucks = systematic(&freight.iter().map(|f| f.2).collect::<Vec<_>>());
+        for (f, c) in cons.iter().enumerate() {
+            legacy_trucks[f] = legacy_trucks[f].max((c.cargo / 2000.).ceil() as u32);
+        }
+        let mut ext: Vec<(Vec<usize>, usize)> = Vec::new();
+        let mut ext_index: HashMap<Vec<usize>, u32> = HashMap::new();
+        let base = road.qim_route_count() as u32;
+        let mut tours: Vec<Tour> = Vec::new();
+        let mut unrouted_legs = 0usize;
+        let mut waves = 0usize;
+        let mut stops_total = 0usize;
+        match &cfg.freight {
+            FreightPolicy::PerSourceLegacy => {
+                for (f, c) in cons.iter().enumerate() {
+                    let trucks = legacy_trucks[f];
+                    let phase = frac((f as f64 + 1.) * SILVER);
+                    for k in 0..trucks {
+                        tours.push(Tour {
+                            depart: c.ready,
+                            legs: vec![TourLeg {
+                                tag: c.tag,
+                                law: law_of(f),
+                                u: frac((k as f64 + phase) / trucks.max(1) as f64),
+                                parts: vec![(f as u32, c.cargo / trucks.max(1) as f64)],
+                            }],
+                        });
+                    }
+                }
+            }
+            FreightPolicy::Consolidated { capacity_kg, max_stops } => {
+                let (capacity_kg, max_stops) = (*capacity_kg, *max_stops);
+                let routing = routing.as_deref_mut().ok_or_else(|| bad("QIM consolidated freight needs the routing tables"))?;
+                let mut order: Vec<usize> = (0..cons.len()).filter(|&f| cons[f].cargo > 0.).collect();
+                order.sort_by(|&a, &b| cons[a].ready.total_cmp(&cons[b].ready).then(a.cmp(&b)));
+                let mut w = 0;
+                while w < order.len() {
+                    let t0 = cons[order[w]].ready;
+                    let mut e = w;
+                    while e < order.len() && cons[order[e]].ready == t0 {
+                        e += 1;
+                    }
+                    waves += 1;
+                    let mut stops: Vec<(String, Vec<usize>)> = Vec::new();
+                    let mut stop_of: HashMap<String, usize> = HashMap::new();
+                    for &f in &order[w..e] {
+                        let key = cons[f].node.clone();
+                        let k = match stop_of.get(&key) {
+                            Some(&k) => k,
+                            None => {
+                                stops.push((key.clone(), Vec::new()));
+                                stop_of.insert(key, stops.len() - 1);
+                                stops.len() - 1
+                            }
+                        };
+                        stops[k].1.push(f);
+                    }
+                    stops.sort_by(|a, b| {
+                        road.qim_route_path(cons[a.1[0]].tag as usize).cmp(road.qim_route_path(cons[b.1[0]].tag as usize))
+                    });
+                    stops_total += stops.len();
+                    // (legs, load, node of the last stop)
+                    let mut current: Option<(Vec<TourLeg>, f64, String)> = None;
+                    for (node, members) in stops {
+                        let load: f64 = members.iter().map(|&f| cons[f].cargo).sum();
+                        let law = law_of(members[0]);
+                        if load > capacity_kg {
+                            if let Some((legs, _, _)) = current.take() {
+                                tours.push(Tour { depart: t0, legs });
+                            }
+                            // Split a heavy stop into full loads, consignment by consignment.
+                            let mut parts: Vec<(u32, f64)> = Vec::new();
+                            let mut room = capacity_kg;
+                            for &f in &members {
+                                let mut left = cons[f].cargo;
+                                while left > 1e-12 {
+                                    let take = left.min(room);
+                                    parts.push((f as u32, take));
+                                    left -= take;
+                                    room -= take;
+                                    if room <= 1e-12 {
+                                        tours.push(Tour { depart: t0, legs: vec![TourLeg { tag: cons[members[0]].tag, law: law.clone(), u: 0., parts: std::mem::take(&mut parts) }] });
+                                        room = capacity_kg;
+                                    }
+                                }
+                            }
+                            if !parts.is_empty() {
+                                tours.push(Tour { depart: t0, legs: vec![TourLeg { tag: cons[members[0]].tag, law, u: 0., parts }] });
+                            }
+                            continue;
+                        }
+                        let parts: Vec<(u32, f64)> = members.iter().map(|&f| (f as u32, cons[f].cargo)).collect();
+                        let fits = current.as_ref().map_or(false, |(legs, l, _)| legs.len() < max_stops && l + load <= capacity_kg + 1e-9);
+                        let leg_tag = if fits {
+                            let last = current.as_ref().unwrap().2.clone();
+                            match routing.path(&last, &node)? {
+                                Some(p) => Some(match ext_index.get(&p) {
+                                    Some(&t) => t,
+                                    None => {
+                                        let class = road.qim_route_class(cons[members[0]].tag as usize);
+                                        ext.push((p.clone(), class));
+                                        let t = base + ext.len() as u32 - 1;
+                                        ext_index.insert(p, t);
+                                        t
+                                    }
+                                }),
+                                None => {
+                                    unrouted_legs += 1;
+                                    None
+                                }
+                            }
+                        } else {
+                            None
+                        };
+                        let mut appended = false;
+                        if let (Some(tag), Some((legs, l, last))) = (leg_tag, current.as_mut()) {
+                            legs.push(TourLeg { tag, law: law.clone(), u: 0., parts: parts.clone() });
+                            *l += load;
+                            *last = node.clone();
+                            appended = true;
+                        }
+                        if !appended {
+                            if let Some((legs, _, _)) = current.take() {
+                                tours.push(Tour { depart: t0, legs });
+                            }
+                            current = Some((vec![TourLeg { tag: cons[members[0]].tag, law, u: 0., parts }], load, node));
+                        }
+                    }
+                    if let Some((legs, _, _)) = current.take() {
+                        tours.push(Tour { depart: t0, legs });
+                    }
+                    w = e;
+                }
+                for (k, t) in tours.iter_mut().enumerate() {
+                    for (j, l) in t.legs.iter_mut().enumerate() {
+                        l.u = frac((k as f64 + 1.) * SILVER + j as f64 * GOLD);
+                    }
+                }
+            }
+        }
+        let planned_tours = tours.len();
+        if cfg.replica > 1 {
+            let m = cfg.replica as f64;
+            let mut rep = Vec::with_capacity(tours.len() * cfg.replica as usize);
+            for t in &tours {
+                for _ in 0..cfg.replica {
+                    let mut c = t.clone();
+                    for l in c.legs.iter_mut() {
+                        for p in l.parts.iter_mut() {
+                            p.1 /= m;
+                        }
+                    }
+                    rep.push(c);
+                }
+            }
+            tours = rep;
+        }
+        let legs: usize = tours.iter().map(|t| t.legs.len()).sum();
+        let max_load = tours.iter().map(|t| t.legs.iter().flat_map(|l| l.parts.iter().map(|p| p.1)).sum::<f64>()).fold(0., f64::max);
+        let planned_m: f64 = tours
+            .iter()
+            .flat_map(|t| t.legs.iter())
+            .map(|l| road.qim_path_ext(&ext, l.tag).iter().map(|&c| road.qim_cell_length(c)).sum::<f64>())
+            .sum();
+        let plan = serde_json::json!({
+            "policy": match &cfg.freight { FreightPolicy::PerSourceLegacy => "per-source-legacy", _ => "consolidated-depot-tours" },
+            "consignments": cons.len(),
+            "consignments_with_cargo": cons.iter().filter(|c| c.cargo > 0.).count(),
+            "cargo_kg": cons.iter().map(|c| c.cargo).sum::<f64>(),
+            "dispatch_waves": waves,
+            "stops": stops_total,
+            "tours_planned": planned_tours,
+            "trucks": tours.len(),
+            "legs": legs,
+            "max_truck_load_kg": max_load,
+            "extension_routes": ext.len(),
+            "unrouted_stop_to_stop_legs": unrouted_legs,
+            "planned_truck_path_m": planned_m,
+            "fluid_truck_equivalents": fluid_trucks,
+            "legacy_per_source_trucks": legacy_trucks.iter().map(|&x| x as u64).sum::<u64>(),
+        });
+        Ok((cons, tours, ext, plan))
+    }
+
+    /// Create the road trip of leg k of tour `tour` at time t.
+    fn freight_leg_trip(&mut self, tour: usize, k: usize, t: f64) -> (u32, u32) {
+        let l = &self.tours[tour].legs[k];
+        let e = law_pick(&l.law, l.u);
+        let cargo: f64 = l.parts.iter().map(|p| p.1).sum();
+        let tag = l.tag;
+        let vid = self.vtrips.len() as u32;
+        self.vtrips.push(VTrip {
+            tag,
+            leg: tour as u32,
+            mode: 1,
+            vehicle: tour as u32,
+            occupants: 0,
+            release: t,
+            offered: t,
+            exit: NAN,
+            complete: NAN,
+            egress: e,
+            cargo,
+            run: k as u32,
+        });
+        self.vehicles_offered[1] += 1;
+        (vid, tag)
     }
 
     /// Hierarchical systematic sampling of outward legs, in calendar order
@@ -280,7 +734,9 @@ impl<'a> QimEngine<'a> {
         let car_out: Vec<usize> = (0..n)
             .filter(|&l| self.legs[l].2.is_none() && self.legs[l].5 == 1 && self.leg_tag[l].is_some())
             .collect();
-        let veh = systematic(&car_out.iter().map(|&l| self.amounts[l][1]).collect::<Vec<_>>());
+        let m = self.cfg.replica as f64;
+        let veh = systematic(&car_out.iter().map(|&l| self.amounts[l][1] * m).collect::<Vec<_>>());
+        let mut hour_int: BTreeMap<i64, f64> = BTreeMap::new();
         let mut occ_extra_mass = Vec::new();
         let mut fluid_car_persons = 0.;
         let mut fluid_car_vehicles = 0.;
@@ -312,6 +768,7 @@ impl<'a> QimEngine<'a> {
                 car_return_persons += occupants as u64 * self.children[l].len() as u64;
                 let u = (k as f64 + phi) / v as f64;
                 let release = inv_profile(&profile, u);
+                *hour_int.entry((release / 3600.).floor() as i64).or_default() += 1.;
                 let a = law_pick(&access, frac((k as f64 + psi) / v as f64));
                 let e = law_pick(&egress, frac((k as f64 + chi) / v as f64));
                 let id = self.vtrips.len() as u32;
@@ -335,7 +792,7 @@ impl<'a> QimEngine<'a> {
         }
         // Internal outward legs: integer persons.
         let int_out: Vec<usize> = (0..n).filter(|&l| self.legs[l].2.is_none() && self.legs[l].5 == 2).collect();
-        let per = systematic(&int_out.iter().map(|&l| self.amounts[l][0]).collect::<Vec<_>>());
+        let per = systematic(&int_out.iter().map(|&l| self.amounts[l][0] * m).collect::<Vec<_>>());
         let mut internal_persons = 0u64;
         let mut internal_return = 0u64;
         for (idx, &l) in int_out.iter().enumerate() {
@@ -367,7 +824,7 @@ impl<'a> QimEngine<'a> {
                     && self.amounts[l][2] == 0.
             })
             .collect();
-        let uns = systematic(&uns_out.iter().map(|&l| self.amounts[l][0]).collect::<Vec<_>>());
+        let uns = systematic(&uns_out.iter().map(|&l| self.amounts[l][0] * m).collect::<Vec<_>>());
         let unsupported_persons: u64 = uns.iter().map(|&x| x as u64).sum();
         let unsupported_return: u64 = uns_out.iter().zip(&uns).map(|(&l, &c)| c as u64 * self.children[l].len() as u64).sum();
         let bus_persons: u64 = self.bus_groups.iter().map(|g| g.persons as u64).sum();
@@ -376,9 +833,9 @@ impl<'a> QimEngine<'a> {
         self.persons_requested[2] = bus_persons;
         self.persons_requested[3] = unsupported_persons + unsupported_return;
         self.persons_unsupported[3] = self.persons_requested[3];
-        for f in 0..self.freight_src.len() {
-            let rel = self.freight_src[f].1;
-            self.schedule(rel, Ev::FreightRelease, f as u32);
+        for k in 0..self.tours.len() {
+            let rel = self.tours[k].depart;
+            self.schedule(rel, Ev::FreightRelease, k as u32);
         }
         for b in 0..self.bus_runs.len() {
             let dep = self.bus_runs[b].1;
@@ -386,8 +843,10 @@ impl<'a> QimEngine<'a> {
         }
         let int_fluid: f64 = int_out.iter().map(|&l| self.amounts[l][0]).sum();
         let uns_fluid: f64 = uns_out.iter().map(|&l| self.amounts[l][0]).sum();
-        let freight_fluid: f64 = freight.iter().map(|f| f.2).sum();
+        let audit = self.integerization_audit(&car_out, &veh, &hour_int);
         self.integerization = serde_json::json!({
+            "replica_scale": self.cfg.replica,
+            "audit": audit,
             "method": "hierarchical systematic sampling, offset 1/2, calendar leg order; golden/plastic/silver per-leg phases",
             "car_outward_legs": car_out.len(),
             "car_vehicle_mass_fluid": fluid_car_vehicles,
@@ -399,15 +858,110 @@ impl<'a> QimEngine<'a> {
             "internal_persons_integer": internal_persons,
             "bus_groups": self.bus_groups.len(),
             "bus_persons_integer": bus_persons,
-            "freight_sources": self.freight_src.len(),
-            "freight_vehicle_mass_fluid": freight_fluid,
-            "freight_trucks_integer": self.freight_src.iter().map(|f| f.2 as u64).sum::<u64>(),
+            "freight_sources": freight.len(),
+            "freight": self.freight_plan.clone(),
             "cargo_requested_kg": self.cargo_requested,
             "unsupported_outward_legs": uns_out.len(),
             "unsupported_person_mass_fluid": uns_fluid,
             "unsupported_persons_integer": unsupported_persons,
         });
         Ok(())
+    }
+
+    /// G7: error of the integer car calendar against the fluid calendar by grouping. For
+    /// a grouping whose legs form `runs` maximal blocks of consecutive legs in sampling
+    /// order, systematic sampling with offset 1/2 guarantees |integer - fluid| < runs; for
+    /// one block (leg, window of consecutive legs, calendar prefix) the error is below one
+    /// vehicle. Other groupings (origin, destination, OD, link, hour) are measured here. All
+    /// numbers are in replica units (divide by the replica scale for vehicles).
+    fn integerization_audit(&self, car_out: &[usize], veh: &[u32], hour_int: &BTreeMap<i64, f64>) -> serde_json::Value {
+        let m = self.cfg.replica as f64;
+        let fluid: Vec<f64> = car_out.iter().map(|&l| self.amounts[l][1] * m).collect();
+        fn summarize(groups: &HashMap<u64, (f64, f64, usize, usize)>) -> serde_json::Value {
+            let mut errs: Vec<f64> = Vec::with_capacity(groups.len());
+            let (mut ge1, mut ge2, mut violations, mut max_runs) = (0usize, 0usize, 0usize, 0usize);
+            let mut max_rel_10 = 0f64;
+            for (fl, it, runs, _) in groups.values() {
+                let e = (it - fl).abs();
+                errs.push(e);
+                ge1 += (e >= 1.) as usize;
+                ge2 += (e >= 2.) as usize;
+                violations += (e >= *runs as f64 + 1e-6) as usize;
+                max_runs = max_runs.max(*runs);
+                if *fl >= 10. {
+                    max_rel_10 = max_rel_10.max(e / fl);
+                }
+            }
+            errs.sort_by(|a, b| a.total_cmp(b));
+            let n = errs.len();
+            let q = |p: f64| if n == 0 { 0. } else { errs[((p * (n - 1) as f64).round() as usize).min(n - 1)] };
+            serde_json::json!({"groups": n, "max_abs": q(1.), "p95_abs": q(0.95), "median_abs": q(0.5),
+                "mean_abs": if n == 0 { 0. } else { errs.iter().sum::<f64>() / n as f64 },
+                "groups_abs_ge_1": ge1, "groups_abs_ge_2": ge2, "max_rel_where_fluid_ge_10": max_rel_10,
+                "max_runs": max_runs, "bound_violations_abs_lt_runs": violations})
+        }
+        let group = |keys: &dyn Fn(usize) -> Vec<u64>| -> serde_json::Value {
+            let mut g: HashMap<u64, (f64, f64, usize, usize)> = HashMap::new();
+            for idx in 0..car_out.len() {
+                let mut ks = keys(idx);
+                ks.sort_unstable();
+                ks.dedup();
+                for k in ks {
+                    let e = g.entry(k).or_insert((0., 0., 0, usize::MAX));
+                    e.0 += fluid[idx];
+                    e.1 += veh[idx] as f64;
+                    if e.3 == usize::MAX || e.3 + 1 != idx {
+                        e.2 += 1;
+                    }
+                    e.3 = idx;
+                }
+            }
+            summarize(&g)
+        };
+        let path = |idx: usize| self.road.qim_route_path(self.leg_tag[car_out[idx]].unwrap() as usize);
+        let by_leg = group(&|idx| vec![idx as u64]);
+        let by_window = group(&|idx| vec![(idx / 64) as u64]);
+        let by_origin = group(&|idx| vec![path(idx)[0] as u64]);
+        let by_destination = group(&|idx| vec![*path(idx).last().unwrap() as u64]);
+        let by_od = group(&|idx| vec![((path(idx)[0] as u64) << 32) | *path(idx).last().unwrap() as u64]);
+        let by_link = group(&|idx| path(idx).iter().map(|&c| c as u64).collect());
+        // Hour of release: fluid share of each leg's profile in the hour against integer releases.
+        let mut hour_fluid: BTreeMap<i64, f64> = BTreeMap::new();
+        for (idx, &l) in car_out.iter().enumerate() {
+            let prof = &self.legs[l].4;
+            for h in 0..30i64 {
+                let share = cdf_profile(prof, (h + 1) as f64 * 3600.) - cdf_profile(prof, h as f64 * 3600.);
+                if share > 0. {
+                    *hour_fluid.entry(h).or_default() += fluid[idx] * share;
+                }
+            }
+        }
+        let mut hours = Vec::new();
+        let mut hour_max = 0f64;
+        for h in 0..30i64 {
+            let (fl, it) = (hour_fluid.get(&h).copied().unwrap_or(0.), hour_int.get(&h).copied().unwrap_or(0.));
+            if fl > 0. || it > 0. {
+                hour_max = hour_max.max((it - fl).abs());
+                hours.push(serde_json::json!([h, fl, it]));
+            }
+        }
+        let sparse: Vec<usize> = (0..car_out.len()).filter(|&i| fluid[i] < 1.).collect();
+        let sparse_fluid: f64 = sparse.iter().map(|&i| fluid[i]).sum();
+        let sparse_int: f64 = sparse.iter().map(|&i| veh[i] as f64).sum();
+        let mut sparse_hist = [0usize; 3];
+        for &i in &sparse {
+            sparse_hist[(veh[i] as usize).min(2)] += 1;
+        }
+        serde_json::json!({
+            "unit": "vehicles x replica scale",
+            "guaranteed": "one block of consecutive legs in sampling order: |error| < 1; a grouping with r blocks: |error| < r",
+            "car_vehicles": {"fluid": fluid.iter().sum::<f64>(), "integer": veh.iter().map(|&x| x as f64).sum::<f64>()},
+            "by_leg": by_leg, "by_window_of_64_legs": by_window, "by_origin_cell": by_origin,
+            "by_destination_cell": by_destination, "by_origin_destination": by_od, "by_link_volume": by_link,
+            "by_release_hour": {"rows_hour_fluid_integer": hours, "max_abs": hour_max},
+            "sparse_legs_fluid_below_one": {"legs": sparse.len(), "fluid": sparse_fluid, "integer": sparse_int,
+                "legs_with_0_1_2plus": sparse_hist},
+        })
     }
 
     fn spawn_returns(&mut self, leg: usize, completion: f64, occupants: u16, vehicle: u32) {
@@ -516,6 +1070,21 @@ impl<'a> QimEngine<'a> {
                             }
                             1 => {
                                 self.cargo_delivered += v.cargo;
+                                let (tour, k) = (v.leg as usize, v.run as usize);
+                                let parts = self.tours[tour].legs[k].parts.clone();
+                                for (c, kg) in parts {
+                                    let c = c as usize;
+                                    self.consignment_kg[c] += kg;
+                                    if self.consignment_done[c].is_nan() && self.consignment_kg[c] >= self.consignments[c].cargo * (1. - 1e-9) {
+                                        self.consignment_done[c] = t;
+                                    }
+                                }
+                                if k + 1 < self.tours[tour].legs.len() {
+                                    let (vid, tag) = self.freight_leg_trip(tour, k + 1, t);
+                                    offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: t, target: t, enter: t });
+                                } else {
+                                    self.trucks_completed += 1;
+                                }
                             }
                             _ => {}
                         }
@@ -530,28 +1099,9 @@ impl<'a> QimEngine<'a> {
                         }
                     }
                     Ev::FreightRelease => {
-                        let (tag, _, trucks, cargo, law) = self.freight_src[id as usize].clone();
-                        let phase = frac((id as f64 + 1.) * SILVER);
-                        for k in 0..trucks {
-                            let e = law_pick(&law, frac((k as f64 + phase) / trucks.max(1) as f64));
-                            let vid = self.vtrips.len() as u32;
-                            self.vtrips.push(VTrip {
-                                tag,
-                                leg: id,
-                                mode: 1,
-                                vehicle: u32::MAX,
-                                occupants: 0,
-                                release: t,
-                                offered: t,
-                                exit: NAN,
-                                complete: NAN,
-                                egress: e,
-                                cargo: cargo / trucks.max(1) as f64,
-                                run: u32::MAX,
-                            });
-                            offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: t, target: t, enter: t });
-                            self.vehicles_offered[1] += 1;
-                        }
+                        let (vid, tag) = self.freight_leg_trip(id as usize, 0, t);
+                        self.trucks_dispatched += 1;
+                        offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: t, target: t, enter: t });
                     }
                     Ev::BusDepart => {
                         let (tag, _, capacity) = self.bus_runs[id as usize];
@@ -625,6 +1175,15 @@ impl<'a> QimEngine<'a> {
                     self.schedule(c, Ev::Arrive, id as u32);
                 }
             }
+            if !self.watch.is_empty() {
+                let mut row = Vec::with_capacity(1 + 3 * self.watch.len());
+                row.push(self.road_state.t as f32);
+                for &c in &self.watch {
+                    let (occ, atoms, ready) = self.road.qim_cell_load(&self.road_state, c);
+                    row.extend([occ as f32, atoms as f32, ready as f32]);
+                }
+                self.watch_rows.push(row);
+            }
             let secs = started.elapsed().as_secs_f64();
             *wall += secs;
             self.series.push([
@@ -662,8 +1221,13 @@ impl<'a> QimEngine<'a> {
             b.extend_from_slice(&x.to_le_bytes())
         }
         let mut b: Vec<u8> = Vec::new();
-        b.extend_from_slice(b"QIMSTAT2");
-        u(&mut b, if self.road_state.law == QimLaw::V03Bulk { 0 } else { 1 });
+        b.extend_from_slice(b"QIMSTAT3");
+        u(&mut b, self.road_state.law.code() as u64);
+        u(&mut b, (self.road_state.admission == QimAdmission::FractionalV2) as u64);
+        f(&mut b, self.road_state.wave_speed);
+        f(&mut b, self.road_state.scale);
+        u(&mut b, self.road_state.extra_routes.len() as u64);
+        u(&mut b, self.tours.len() as u64);
         f(&mut b, self.road_state.t);
         for x in self.road_state.totals {
             f(&mut b, x);
@@ -686,6 +1250,12 @@ impl<'a> QimEngine<'a> {
             f(&mut b, c.credit);
             f(&mut b, c.head_start.unwrap_or(-1.));
             f(&mut b, c.pending_credit);
+            u(&mut b, (c.head_claim as u64) | ((c.pending_claim as u64) << 1));
+            u(&mut b, c.holes.len() as u64);
+            for h in &c.holes {
+                f(&mut b, h.0);
+                f(&mut b, h.1);
+            }
             for q in [&c.queue, &c.pending] {
                 u(&mut b, q.len() as u64);
                 for a in q {
@@ -747,6 +1317,13 @@ impl<'a> QimEngine<'a> {
             }
         }
         f(&mut b, self.cargo_delivered);
+        u(&mut b, self.trucks_dispatched);
+        u(&mut b, self.trucks_completed);
+        u(&mut b, self.consignment_kg.len() as u64);
+        for (kg, done) in self.consignment_kg.iter().zip(&self.consignment_done) {
+            f(&mut b, *kg);
+            f(&mut b, *done);
+        }
         b
     }
 
@@ -767,11 +1344,24 @@ impl<'a> QimEngine<'a> {
                 Ok(n)
             }
         }
-        if bytes.get(..8) != Some(b"QIMSTAT2") { return Err(bad("QIM state magic")); }
+        if bytes.get(..8) != Some(b"QIMSTAT3") { return Err(bad("QIM state magic (QIMSTAT3 expected)")); }
         let mut r = R { b: bytes, i: 8 };
-        let law = if r.u()? == 0 { QimLaw::V03Bulk } else { QimLaw::SpatialQueue };
-        if law != self.road_state.law { return Err(bad("QIM state law differs from engine")); }
-        let mut rs = self.road.qim_blank_law(0., law);
+        let law = r.u()?;
+        let legacy = r.u()?;
+        let (w, scale) = (r.f()?, r.f()?);
+        let (next, ntours) = (r.u()?, r.u()?);
+        if law != self.road_state.law.code() as u64
+            || legacy != (self.road_state.admission == QimAdmission::FractionalV2) as u64
+            || w.to_bits() != self.road_state.wave_speed.to_bits()
+            || scale.to_bits() != self.road_state.scale.to_bits()
+            || next != self.road_state.extra_routes.len() as u64
+            || ntours != self.tours.len() as u64
+        {
+            return Err(bad("QIM state configuration differs from the engine specification"));
+        }
+        // Every dynamic field of the road state is overwritten below; the clone keeps the
+        // static configuration (law, admission, wave speed, scale, route extension).
+        let mut rs = self.road_state.clone();
         rs.t = r.f()?;
         for x in rs.totals.iter_mut() { *x = r.f()?; }
         for l in rs.ledger.iter_mut() { for x in l.iter_mut() { *x = r.f()?; } }
@@ -786,6 +1376,13 @@ impl<'a> QimEngine<'a> {
             c.credit = r.f()?;
             let hs = r.f()?; c.head_start = if hs == -1. { None } else { Some(hs) };
             c.pending_credit = r.f()?;
+            let flags = r.u()?;
+            if flags > 3 { return Err(bad("QIM state claim flags")); }
+            c.head_claim = flags & 1 == 1;
+            c.pending_claim = flags & 2 == 2;
+            let nh = r.len(lim)?;
+            c.holes.clear();
+            for _ in 0..nh { let a = r.f()?; let b = r.f()?; c.holes.push_back((a, b)); }
             for which in 0..2 {
                 let n = r.len(lim)?;
                 let mut q = std::collections::VecDeque::with_capacity(n);
@@ -835,6 +1432,11 @@ impl<'a> QimEngine<'a> {
             for x in arr.iter_mut() { *x = r.u()?; }
         }
         self.cargo_delivered = r.f()?;
+        self.trucks_dispatched = r.u()?;
+        self.trucks_completed = r.u()?;
+        let nc = r.len(lim)?;
+        if nc != self.consignment_kg.len() { return Err(bad("QIM state consignment count")); }
+        for k in 0..nc { self.consignment_kg[k] = r.f()?; self.consignment_done[k] = r.f()?; }
         if r.i != bytes.len() { return Err(bad("QIM state trailing bytes")); }
         self.road_state = rs;
         self.vtrips = vtrips;
@@ -873,9 +1475,25 @@ impl<'a> QimEngine<'a> {
         }
         let on_road: usize = self.road_state.cells.iter().map(|c| c.queue.len()).sum();
         let pending: usize = self.road_state.cells.iter().map(|c| c.pending.len()).sum();
+        let mut delays: Vec<f64> = Vec::new();
+        for (c, d) in self.consignments.iter().zip(&self.consignment_done) {
+            if !d.is_nan() {
+                delays.push(d - c.ready);
+            }
+        }
+        let delivered_consignments = delays.len();
+        let owners: std::collections::HashSet<u32> = self.consignments.iter().map(|c| c.owner_leg).collect();
+        let on_road_freight = self.vtrips.iter().filter(|v| v.mode == 1 && v.exit.is_nan()).count();
+        let bus_boarded: u64 = self.bus_groups.iter().map(|g| g.boarded as u64).sum();
+        let bus_alighted: u64 = self.bus_groups.iter().map(|g| g.completed as u64).sum();
+        let supported = [self.persons_requested[0], self.persons_requested[1], self.persons_requested[2]];
         serde_json::json!({
-            "model_identity": format!("{QIM_ENGINE_ID}+{QIM_ROAD_ID}+{}", self.road_state.law.id()),
+            "model_identity": self.cfg.identity(),
+            "run_spec": self.cfg.canonical(),
+            "replica_scale": self.cfg.replica,
             "road_law": self.road_state.law.id(),
+            "admission": self.road_state.admission.id(),
+            "wave_speed_m_s": self.road_state.wave_speed,
             "time_s": self.road_state.t,
             "integerization": self.integerization,
             "persons": {
@@ -888,6 +1506,26 @@ impl<'a> QimEngine<'a> {
             "vehicles": {"modes":["car","freight","bus"],"offered": self.vehicles_offered, "completed": self.vehicles_completed,
                 "on_road": on_road, "pending_entry": pending, "trips_created": self.vtrips.len()},
             "cargo_kg": {"requested": self.cargo_requested, "delivered": self.cargo_delivered},
+            "freight": {
+                "plan": self.freight_plan,
+                "consignments": self.consignments.len(),
+                "consignment_owners": owners.len(),
+                "consignments_delivered": delivered_consignments,
+                "consignment_delivery_delay_s": summary(delays),
+                "trucks_dispatched": self.trucks_dispatched,
+                "trucks_completed": self.trucks_completed,
+                "truck_legs_on_road_or_pending": on_road_freight,
+            },
+            "product": {
+                "note": "vehicle trips and person-legs are separate ledgers; bus vehicle runs are not passenger completions",
+                "vehicle_trips": {"classes": ["car", "freight_leg", "bus_run"], "offered": self.vehicles_offered, "completed": self.vehicles_completed},
+                "person_legs": {"modes": ["car", "internal_no_road", "bus", "unsupported"],
+                    "requested_supported": supported, "completed": self.persons_completed,
+                    "unsupported_requested": self.persons_requested[3],
+                    "unsupported_return_legs_seen": self.persons_unsupported[0]},
+                "bus": {"vehicle_runs_offered": self.vehicles_offered[2], "vehicle_runs_completed": self.vehicles_completed[2],
+                    "passengers_boarded": bus_boarded, "passengers_alighted": bus_alighted, "passenger_groups": self.bus_groups.len()},
+            },
             "car_travel_time_s": {"outward_release_to_completion": summary(out_tt), "return_release_to_completion": summary(ret_tt),
                 "road_offer_to_exit": summary(road_tt)},
             "road_ledger_by_class": self.road_state.ledger,
@@ -937,13 +1575,33 @@ fn sha256_hex(bytes: &[u8]) -> String {
 /// Run the QIM identity from t=0 to `end_s` on an unchanged original manifest.
 /// `digest_at` lists times at which the canonical dynamic-state digest is recorded.
 pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str) -> CoreResult<serde_json::Value> {
-    let law = parse_law(law)?;
+    let cfg = QimRunConfig::parse(law)?;
+    let mut routing = QimRouting::from_manifest(&manifest)?;
     let build_started = Instant::now();
     let (engine, calendar_legs, calendar_totals) = build_native_input(manifest, 1)?;
     let original_build_s = build_started.elapsed().as_secs_f64();
     let init_started = Instant::now();
-    let mut q = QimEngine::new(&engine, law)?;
+    let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
     let init_s = init_started.elapsed().as_secs_f64();
+    // Diagnostics for G4: METROFLOW_QIM_WATCH_UPSTREAM=<cell index>:<hops> records the load of
+    // the cell and of the cells upstream of it on registered routes after every step.
+    let mut watch_meta = serde_json::Value::Null;
+    if let Ok(w) = std::env::var("METROFLOW_QIM_WATCH_UPSTREAM") {
+        let (c, h) = w.split_once(':').ok_or_else(|| bad("METROFLOW_QIM_WATCH_UPSTREAM must be cell:hops"))?;
+        let cell: usize = c.parse().map_err(|_| bad("watch cell"))?;
+        let hops: usize = h.parse().map_err(|_| bad("watch hops"))?;
+        if cell >= q.road.qim_cell_count() {
+            return Err(bad("watch cell outside the network"));
+        }
+        let up = q.road.qim_upstream_cells(cell, hops);
+        q.watch = std::iter::once(cell).chain(up.iter().map(|x| x.0)).collect();
+        watch_meta = serde_json::json!({"cell": cell, "hops": hops,
+            "columns": "t, then per watched cell: occupied m, atoms, ready atoms",
+            "cells": q.watch.iter().map(|&c| serde_json::json!({"cell": c, "length_m": q.road.qim_cell_length(c),
+                "storage_m": q.road.qim_cell_storage(c),
+                "hops": up.iter().find(|x| x.0 == c).map(|x| x.1).unwrap_or(0),
+                "distance_m": up.iter().find(|x| x.0 == c).map(|x| x.2).unwrap_or(0.)})).collect::<Vec<_>>()});
+    }
     let dt = q.dt;
     let steps = end_s / dt;
     if !steps.is_finite() || (steps - steps.round()).abs() > 1e-9 || end_s <= 0. {
@@ -960,6 +1618,7 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
         let rs = &q.road_state;
         digests.push(serde_json::json!({"time_s": c, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes),
             "jam_census": q.road.qim_jam_census(rs),
+            "stuck_census": q.road.qim_stuck_census(rs),
             "cells": {"mass": rs.cells.iter().map(|x| x.queue.len()).collect::<Vec<_>>(),
                 "entered": rs.cells.iter().map(|x| x.counters[0]).collect::<Vec<_>>(),
                 "exited": rs.cells.iter().map(|x| x.counters[1]).collect::<Vec<_>>(),
@@ -973,7 +1632,7 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
     let bytes = q.encode();
     let encode_check_s = check_started.elapsed().as_secs_f64();
     digests.push(serde_json::json!({"time_s": end_s, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes),
-        "jam_census": q.road.qim_jam_census(&q.road_state)}));
+        "jam_census": q.road.qim_jam_census(&q.road_state), "stuck_census": q.road.qim_stuck_census(&q.road_state)}));
     let mut report = q.report();
     report["original_identity"] = serde_json::json!(engine.identity);
     report["calendar_legs"] = serde_json::json!(calendar_legs);
@@ -983,6 +1642,10 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
         "simulation": wall, "final_check_encode": encode_check_s});
     report["state_digests"] = serde_json::Value::Array(digests);
     report["hourly"] = q.hourly();
+    if !q.watch.is_empty() {
+        report["watch"] = watch_meta;
+        report["watch_series"] = serde_json::json!(q.watch_rows);
+    }
     // Per-minute series: [t, atoms_on_road, pending, transfers, sinks, admissions, max node iterations].
     report["series_per_minute"] = serde_json::Value::Array(
         q.series
@@ -998,18 +1661,13 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
     Ok(report)
 }
 
-fn parse_law(law: &str) -> CoreResult<QimLaw> {
-    match law {
-        "v03-bulk" => Ok(QimLaw::V03Bulk),
-        "spatial-queue" | "" => Ok(QimLaw::SpatialQueue),
-        _ => Err(bad("QIM law must be v03-bulk or spatial-queue")),
-    }
-}
 
 /// Save the canonical dynamic state at `at_s` to `path` (fresh-process restart input).
 pub fn qim_save_state(manifest: serde_json::Value, at_s: f64, law: &str, path: &str) -> CoreResult<serde_json::Value> {
+    let cfg = QimRunConfig::parse(law)?;
+    let mut routing = QimRouting::from_manifest(&manifest)?;
     let (engine, _, _) = build_native_input(manifest, 1)?;
-    let mut q = QimEngine::new(&engine, parse_law(law)?)?;
+    let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
     let mut wall = 0.;
     q.advance(at_s, &mut wall)?;
     q.check()?;
@@ -1021,8 +1679,10 @@ pub fn qim_save_state(manifest: serde_json::Value, at_s: f64, law: &str, path: &
 /// Fresh-process resume: rebuild registries from the manifest, decode the saved state,
 /// verify its digest round trip, then advance to `end_s`.
 pub fn qim_resume_state(manifest: serde_json::Value, path: &str, end_s: f64, law: &str) -> CoreResult<serde_json::Value> {
+    let cfg = QimRunConfig::parse(law)?;
+    let mut routing = QimRouting::from_manifest(&manifest)?;
     let (engine, _, _) = build_native_input(manifest, 1)?;
-    let mut q = QimEngine::new(&engine, parse_law(law)?)?;
+    let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
     let bytes = std::fs::read(path).map_err(|e| bad(e.to_string()))?;
     q.decode(&bytes)?;
     let reencoded = q.encode();

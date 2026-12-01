@@ -1,5 +1,8 @@
-//! QIM research identity runner (qim-engine-v0 + qim-road-v0).
-//! usage: metroflow-qim-run MANIFEST END_S RECEIPT [DIGEST_TIMES_CSV] [v03-bulk|spatial-queue]
+//! QIM research identity runner (qim-engine-v1 + qim-road-v3).
+//! usage: metroflow-qim-run MANIFEST END_S RECEIPT [DIGEST_TIMES_CSV] [SPEC]
+//! SPEC = <law>[;key=value]*, law in spatial-queue (default), point-queue, kinematic-wave,
+//! v03-bulk; keys w, admission (whole|v2), replica, freight (consolidated|legacy),
+//! capacity_kg, max_stops.
 //! Builds the unchanged original V03 registry from MANIFEST, runs the separate QIM
 //! law from t=0 to END_S and writes a JSON receipt. It never writes an original
 //! checkpoint and never touches the original acceptance lane.
@@ -56,7 +59,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         } else {
             qim_resume_state(input, &a[3], a[4].parse()?, &a[5]).map_err(|e| e.to_string())?
         };
-        out["schema"] = json!("metroflow_qim_restart_receipt_v0");
+        out["schema"] = json!("metroflow_qim_restart_receipt_v1");
         out["mode"] = json!(a[1]);
         out["manifest_sha256"] = json!(manifest_hash);
         out["executable_sha256"] = json!(digest(&std::env::current_exe()?)?);
@@ -67,7 +70,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
     if !(4..=6).contains(&a.len()) {
-        return Err("usage: metroflow-qim-run MANIFEST END_S RECEIPT [DIGEST_TIMES_CSV] [v03-bulk|spatial-queue]".into());
+        return Err("usage: metroflow-qim-run MANIFEST END_S RECEIPT [DIGEST_TIMES_CSV] [SPEC]".into());
     }
     let started = Instant::now();
     if Path::new(&a[3]).exists() {
@@ -85,7 +88,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if digest(Path::new(&a[1]))? != manifest_hash {
         return Err("manifest changed".into());
     }
-    out["schema"] = json!("metroflow_qim_receipt_v0");
+    out["schema"] = json!("metroflow_qim_receipt_v1");
     out["manifest_sha256"] = json!(manifest_hash);
     out["executable_sha256"] = json!(digest(&std::env::current_exe()?)?);
     out["peak_rss_bytes"] = json!(rss());

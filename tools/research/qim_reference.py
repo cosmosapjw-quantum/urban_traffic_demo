@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Independent reference for the QIM spatial-queue road law (qim-road-v0, spatial-queue).
+"""Independent reference for the QIM road laws (spatial queue, point queue, kinematic wave).
+
+qim-road-v3 additions: the whole-footprint admission rule (a head or a pending source atom
+starts service only if the residual storage of its next cell holds its whole footprint, and
+claims it at once), the point queue (no storage) and the kinematic wave (released storage
+reaches the upstream end after L/w). Cases without an "admission" field are v2 exports and
+are replayed with the legacy fractional rule.
 
 Written from the law specification in docs/research/QIM_STRUCTURAL_AUDIT_20261201.md, not
 translated from the Rust implementation. Standard library only. It replays the randomized
@@ -65,6 +71,14 @@ class Case:
         self.routes = c["routes"]
         self.incoming = c["incoming"]
         self.n = len(self.groups)
+        self.whole = c.get("admission", "fractional-v2-legacy") == "whole-footprint"
+        self.law = c.get("law", "spatial-queue-finite-response")
+        self.wave = c.get("wave_speed", 5.0)
+        self.waves = self.law.startswith("kinematic-wave")
+        self.point = self.law.startswith("point-queue")
+
+    def storage(self, i):
+        return math.inf if self.point else self.groups[i][4]
 
     def path(self, tag):
         return self.paths[self.routes[tag][0]]
@@ -131,6 +145,9 @@ class Case:
         credit = [0.0] * n
         head_start = [None] * n
         pcredit = [0.0] * n
+        hclaim = [False] * n
+        pclaim = [False] * n
+        holes = [[] for _ in range(n)]
         offers_by_t = {}
         for t, ident, tag in self.c["offers"]:
             offers_by_t.setdefault(t, []).append({"id": ident, "tag": tag, "offset": 0, "target": t})
@@ -141,15 +158,28 @@ class Case:
             for a in offers_by_t.get(t, []):
                 pending[self.path(a["tag"])[0]].append(dict(a))
             free = [self.groups[i][2] * dt for i in range(n)]
+            if self.waves:
+                for i in range(n):
+                    while holes[i] and holes[i][0][0] <= end + 1e-9:
+                        holes[i].pop(0)
             reserved = [0.0] * n
             for i in range(n):
-                if credit[i] > 0.0 and queue[i]:
+                if queue[i]:
                     j = self.dest(queue[i][0])
-                    if j is not None:
+                    if self.whole:
+                        if hclaim[i] and j is not None:
+                            reserved[j] += self.footprint(queue[i][0]["tag"])
+                    elif credit[i] > 0.0 and j is not None:
                         reserved[j] += credit[i] * self.footprint(queue[i][0]["tag"])
-                if pcredit[i] > 0.0 and pending[i]:
-                    reserved[i] += pcredit[i] * self.footprint(pending[i][0]["tag"])
-            space = [max(self.groups[i][4] - math.fsum(self.footprint(a["tag"]) for a in queue[i]) - reserved[i], 0.0) for i in range(n)]
+            for i in range(n):
+                if pending[i]:
+                    if self.whole:
+                        if pclaim[i]:
+                            reserved[i] += self.footprint(pending[i][0]["tag"])
+                    elif pcredit[i] > 0.0:
+                        reserved[i] += pcredit[i] * self.footprint(pending[i][0]["tag"])
+            space = [max(self.storage(i) - math.fsum(self.footprint(a["tag"]) for a in queue[i]) - reserved[i]
+                         - (math.fsum(h[1] for h in holes[i]) if self.waves else 0.0), 0.0) for i in range(n)]
             ready = []
             for i in range(n):
                 r = []
@@ -165,7 +195,8 @@ class Case:
             for inc in self.incoming:
                 cursor = 0.0
                 while cursor < dt:
-                    heads, beta, beta_space, future = {}, {}, {}, []
+                    heads, beta, beta_space, future, cands = {}, {}, {}, [], []
+                    mid_t = t + dt / 2.0
                     for i in inc:
                         p = pos[i]
                         if p >= len(queue[i]) or p >= len(ready[i]):
@@ -175,28 +206,52 @@ class Case:
                             if r < dt:
                                 future.append(r)
                             continue
-                        a = queue[i][p]
-                        j = self.dest(a)
-                        j = n if j is None else j
-                        heads[i] = 1.0 - credit[i]
-                        beta[i] = {j: 1.0}
-                        beta_space[i] = {j: self.footprint(a["tag"])}
-                    mid_t = t + dt / 2.0
+                        cands.append((r, i))
+                    newclaim = []
+                    if self.whole:
+                        tentative = {}
+                        for r, i in sorted(cands):
+                            a = queue[i][pos[i]]
+                            j = self.dest(a)
+                            j = n if j is None else j
+                            if j < n and not hclaim[i]:
+                                if not (self.groups[i][3] * (1.0 if self.green(i, mid_t) else 0.0) > 0.0):
+                                    continue
+                                fp = self.footprint(a["tag"])
+                                rem = tentative.setdefault(j, space[j])
+                                if rem + 1e-9 < fp:
+                                    continue
+                                tentative[j] = rem - fp
+                                newclaim.append((i, j, fp))
+                            heads[i] = 1.0 - credit[i]
+                            beta[i] = {j: 1.0}
+                    else:
+                        for r, i in cands:
+                            a = queue[i][pos[i]]
+                            j = self.dest(a)
+                            j = n if j is None else j
+                            heads[i] = 1.0 - credit[i]
+                            beta[i] = {j: 1.0}
+                            beta_space[i] = {j: self.footprint(a["tag"])}
                     send = {i: self.groups[i][3] * (1.0 if self.green(i, mid_t) else 0.0) for i in heads}
                     receive = {}
                     for i in sorted(beta):
                         for j in beta[i]:
                             if j < n:
-                                receive[j] = self.groups[j][2] if (free[j] > 1e-13 and space[j] > 1e-13) else 0.0
+                                receive[j] = self.groups[j][2] if (free[j] > 1e-13 and (self.whole or space[j] > 1e-13)) else 0.0
                     q = self.allocate(beta, send, receive) if heads else {}
                     rates = {i: r for i, r in q.items() if r > 0.0}
+                    for i, j, fp in newclaim:
+                        if i in rates:
+                            space[j] = max(space[j] - fp, 0.0)
+                            hclaim[i] = True
                     if not rates:
                         if not future:
                             break
                         cursor = min(future)
                         continue
                     dr = {j: math.fsum(beta[i].get(j, 0.0) * rates[i] for i in sorted(rates)) for j in sorted(receive)}
-                    sr = {j: math.fsum(beta_space[i].get(j, 0.0) * rates[i] for i in sorted(rates)) for j in sorted(receive)}
+                    sr = {} if self.whole else {j: math.fsum(beta_space[i].get(j, 0.0) * rates[i] for i in sorted(rates)) for j in sorted(receive)}
                     h = dt - cursor
                     for x in future:
                         rem = x - cursor
@@ -231,7 +286,10 @@ class Case:
                         svc_start = head_start[i]
                         head_start[i] = None
                         credit[i] = 0.0
+                        hclaim[i] = False
                         pos[i] += 1
+                        if self.waves:
+                            holes[i].append((stop + self.groups[i][0] / self.wave, self.footprint(a["tag"])))
                         j = self.dest(a)
                         events.append((a["id"], i, SINK if j is None else j, svc_start, stop))
                         if j is not None:
@@ -246,10 +304,30 @@ class Case:
                 del queue[i][: pos[i]]
                 if not queue[i]:
                     credit[i], head_start[i] = 0.0, None
+                    hclaim[i] = False
             for i in range(n):
                 while pending[i]:
                     a = pending[i][0]
                     fp = self.footprint(a["tag"])
+                    if self.whole:
+                        if not pclaim[i]:
+                            if space[i] + 1e-9 < fp:
+                                break
+                            space[i] = max(space[i] - fp, 0.0)
+                            pclaim[i] = True
+                        need = 1.0 - pcredit[i]
+                        possible = max(free[i], 0.0)
+                        if possible + 1e-14 >= need:
+                            free[i] = max(free[i] - need, 0.0)
+                            pcredit[i] = 0.0
+                            pclaim[i] = False
+                            pending[i].pop(0)
+                            a["enter"] = end
+                            incoming[i].append((a, self.classes[self.klass(a["tag"])][11]))
+                            continue
+                        pcredit[i] += possible
+                        free[i] = max(free[i] - possible, 0.0)
+                        break
                     possible = min(free[i], space[i] / fp) if (free[i] > 0.0 and space[i] > 0.0) else 0.0
                     need = 1.0 - pcredit[i]
                     if possible + 1e-14 >= need:
