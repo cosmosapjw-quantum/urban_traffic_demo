@@ -1,0 +1,1026 @@
+{
+  "schema": "akm4-e8-coupled-rank-v1",
+  "authority": "448c2c2984e72378dd79344b715c85f3801795f9",
+  "baseline": "744d00d2e595875d10431c37ec059912b0346013",
+  "status": "PARTIAL_ORIGINAL_RATE_PLATEAUS_MEASURED_COUPLED_RANK_SCOPED_PASS",
+  "original_frontier": {
+    "status": "ORIGINAL_RATE_PLATEAUS_MEASURED",
+    "frontier_s": 25760.0,
+    "original_exact_accepted_steps": 0,
+    "guard": {
+      "kind": "Resource",
+      "message": "packet junction budget"
+    },
+    "junction": 5,
+    "clock_s": 7.317764339500782,
+    "processed_passes": 20000,
+    "retirements": 19996,
+    "original_census_equal": true,
+    "rollback_checkpoint_equal": true,
+    "rollback_canonical_equal": true,
+    "rollback_ledger_equal": true,
+    "memo": {
+      "bypass": 0,
+      "equal_rate_previous": 19121,
+      "hits": 458,
+      "max_key_words": 512,
+      "max_rate_run": 8516,
+      "max_sources": 8,
+      "misses": 19542,
+      "positive_passes": 19998,
+      "stack_bytes": 8544
+    },
+    "positive_rate_changes_or_first": 877,
+    "all_reported_nodes": {
+      "nodes": 5,
+      "hits": 7214,
+      "misses": 41380,
+      "bypass": 0,
+      "positive_passes": 48575,
+      "equal_rate_previous": 47677
+    },
+    "wall_s": 61.491090027,
+    "advance_s": 22.417079881,
+    "peak_rss_bytes": 2921590784,
+    "recorded_byte_guard_exceedances": 0
+  },
+  "finite_theory": {
+    "cases": 1296,
+    "global_intervals": 3024,
+    "marked_portions": 6048
+  },
+  "static_allocator_cases": 24696,
+  "coupled_large": {
+    "head": {
+      "mode": "head-full",
+      "runs": [
+        {
+          "birth": [
+            "4179904",
+            "6139329"
+          ],
+          "end_clock": "65536/5",
+          "end_rank": [
+            "8192",
+            "16384",
+            "24576",
+            "32768"
+          ],
+          "explicit_intervals": 21618,
+          "explicit_rows": 103081,
+          "free": [
+            "167232",
+            "150848"
+          ],
+          "length": [
+            "57344",
+            "98304"
+          ],
+          "mass": [
+            "32768",
+            "49152"
+          ],
+          "name": "long-shared-0",
+          "space": [
+            "442656",
+            "401696"
+          ],
+          "stream_sha256": "3da76813266ac4e49431044ba9c8bc3edd2e97706beb39a4b293ad6601874294",
+          "work": {
+            "allocator_calls": 21619,
+            "allocator_rounds": 36181,
+            "avx2_lanes": 0,
+            "idle_jumps": 0,
+            "index_bytes": 1310848,
+            "integration_intervals": 21618,
+            "runs": 4
+          }
+        },
+        {
+          "birth": [
+            "6271206",
+            "16371521/2"
+          ],
+          "end_clock": "18432",
+          "end_rank": [
+            "16384",
+            "24576",
+            "32768",
+            "40960"
+          ],
+          "explicit_intervals": 20480,
+          "explicit_rows": 95845,
+          "free": [
+            "150848",
+            "134464"
+          ],
+          "length": [
+            "81920",
+            "131072"
+          ],
+          "mass": [
+            "49152",
+            "65536"
+          ],
+          "name": "long-shared-1",
+          "space": [
+            "418080",
+            "368928"
+          ],
+          "stream_sha256": "d14fb22727f06c803080539b45931905a5ce0e32def0bca811d7f6b174c95b81",
+          "work": {
+            "allocator_calls": 20481,
+            "allocator_rounds": 33587,
+            "avx2_lanes": 0,
+            "idle_jumps": 0,
+            "index_bytes": 1310848,
+            "integration_intervals": 20480,
+            "runs": 4
+          }
+        },
+        {
+          "birth": [
+            "8363408",
+            "10232192"
+          ],
+          "end_clock": "71680/3",
+          "end_rank": [
+            "24576",
+            "32768",
+            "40960",
+            "49152"
+          ],
+          "explicit_intervals": 24918,
+          "explicit_rows": 124248,
+          "free": [
+            "134464",
+            "118080"
+          ],
+          "length": [
+            "106496",
+            "163840"
+          ],
+          "mass": [
+            "65536",
+            "81920"
+          ],
+          "name": "long-shared-2",
+          "space": [
+            "393504",
+            "336160"
+          ],
+          "stream_sha256": "88ffd64f00d4dd198147324cc0a6e37209ad65a9fdc38a4e9efb9192b434d45a",
+          "work": {
+            "allocator_calls": 24919,
+            "allocator_rounds": 42326,
+            "avx2_lanes": 0,
+            "idle_jumps": 0,
+            "index_bytes": 1310848,
+            "integration_intervals": 24918,
+            "runs": 4
+          }
+        },
+        {
+          "birth": [
+            "10456510",
+            "24557247/2"
+          ],
+          "end_clock": "88064/3",
+          "end_rank": [
+            "32768",
+            "40960",
+            "49152",
+            "57344"
+          ],
+          "explicit_intervals": 28731,
+          "explicit_rows": 143771,
+          "free": [
+            "118080",
+            "101696"
+          ],
+          "length": [
+            "131072",
+            "196608"
+          ],
+          "mass": [
+            "81920",
+            "98304"
+          ],
+          "name": "long-shared-3",
+          "space": [
+            "368928",
+            "303392"
+          ],
+          "stream_sha256": "827452881a97927f78e5beb2c95e6753d59537286cf5a280ef5518432aab08d4",
+          "work": {
+            "allocator_calls": 28732,
+            "allocator_rounds": 48158,
+            "avx2_lanes": 0,
+            "idle_jumps": 0,
+            "index_bytes": 1310848,
+            "integration_intervals": 28731,
+            "runs": 4
+          }
+        }
+      ],
+      "scope": "exact rational coupled rank with fixed within-tick send/receive, two destinations, four sources, immutable marked heads; not original binary64 city law",
+      "size": "large",
+      "workers": 1
+    },
+    "macro": {
+      "mode": "macro-full",
+      "runs": [
+        {
+          "birth": [
+            "4179904",
+            "6139329"
+          ],
+          "end_clock": "65536/5",
+          "end_rank": [
+            "8192",
+            "16384",
+            "24576",
+            "32768"
+          ],
+          "explicit_intervals": 21618,
+          "explicit_rows": 103081,
+          "free": [
+            "167232",
+            "150848"
+          ],
+          "length": [
+            "57344",
+            "98304"
+          ],
+          "mass": [
+            "32768",
+            "49152"
+          ],
+          "name": "long-shared-0",
+          "space": [
+            "442656",
+            "401696"
+          ],
+          "stream_sha256": "3da76813266ac4e49431044ba9c8bc3edd2e97706beb39a4b293ad6601874294",
+          "work": {
+            "allocator_calls": 4,
+            "allocator_rounds": 4,
+            "avx2_lanes": 0,
+            "idle_jumps": 0,
+            "index_bytes": 1310848,
+            "integration_intervals": 3,
+            "runs": 4
+          }
+        },
+        {
+          "birth": [
+            "6271206",
+            "16371521/2"
+          ],
+          "end_clock": "18432",
+          "end_rank": [
+            "16384",
+            "24576",
+            "32768",
+            "40960"
+          ],
+          "explicit_intervals": 20480,
+          "explicit_rows": 95845,
+          "free": [
+            "150848",
+            "134464"
+          ],
+          "length": [
+            "81920",
+            "131072"
+          ],
+          "mass": [
+            "49152",
+            "65536"
+          ],
+          "name": "long-shared-1",
+          "space": [
+            "418080",
+            "368928"
+          ],
+          "stream_sha256": "d14fb22727f06c803080539b45931905a5ce0e32def0bca811d7f6b174c95b81",
+          "work": {
+            "allocator_calls": 4,
+            "allocator_rounds": 4,
+            "avx2_lanes": 0,
+            "idle_jumps": 0,
+            "index_bytes": 1310848,
+            "integration_intervals": 3,
+            "runs": 4
+          }
+        },
+        {
+          "birth": [
+            "8363408",
+            "10232192"
+          ],
+          "end_clock": "71680/3",
+          "end_rank": [
+            "24576",
+            "32768",
+            "40960",
+            "49152"
+          ],
+          "explicit_intervals": 24918,
+          "explicit_rows": 124248,
+          "free": [
+            "134464",
+            "118080"
+          ],
+          "length": [
+            "106496",
+            "163840"
+          ],
+          "mass": [
+            "65536",
+            "81920"
+          ],
+          "name": "long-shared-2",
+          "space": [
+            "393504",
+            "336160"
+          ],
+          "stream_sha256": "88ffd64f00d4dd198147324cc0a6e37209ad65a9fdc38a4e9efb9192b434d45a",
+          "work": {
+            "allocator_calls": 5,
+            "allocator_rounds": 5,
+            "avx2_lanes": 0,
+            "idle_jumps": 0,
+            "index_bytes": 1310848,
+            "integration_intervals": 4,
+            "runs": 4
+          }
+        },
+        {
+          "birth": [
+            "10456510",
+            "24557247/2"
+          ],
+          "end_clock": "88064/3",
+          "end_rank": [
+            "32768",
+            "40960",
+            "49152",
+            "57344"
+          ],
+          "explicit_intervals": 28731,
+          "explicit_rows": 143771,
+          "free": [
+            "118080",
+            "101696"
+          ],
+          "length": [
+            "131072",
+            "196608"
+          ],
+          "mass": [
+            "81920",
+            "98304"
+          ],
+          "name": "long-shared-3",
+          "space": [
+            "368928",
+            "303392"
+          ],
+          "stream_sha256": "827452881a97927f78e5beb2c95e6753d59537286cf5a280ef5518432aab08d4",
+          "work": {
+            "allocator_calls": 5,
+            "allocator_rounds": 5,
+            "avx2_lanes": 0,
+            "idle_jumps": 0,
+            "index_bytes": 1310848,
+            "integration_intervals": 4,
+            "runs": 4
+          }
+        }
+      ],
+      "scope": "exact rational coupled rank with fixed within-tick send/receive, two destinations, four sources, immutable marked heads; not original binary64 city law",
+      "size": "large",
+      "workers": 1
+    },
+    "head_allocator_calls": 95751,
+    "macro_allocator_calls": 18,
+    "original_intervals": 95747,
+    "macro_intervals": 14,
+    "explicit_rows": 466945
+  },
+  "certificate": {
+    "baseline": {
+      "mode": "baseline",
+      "runs": [
+        {
+          "birth": [
+            "783647",
+            "753416"
+          ],
+          "end_clock": "6145/3",
+          "end_rank": [
+            "3070",
+            "3074",
+            "3073",
+            "3072"
+          ],
+          "explicit_intervals": 2663,
+          "explicit_rows": 9013,
+          "free": [
+            "3856",
+            "3855"
+          ],
+          "length": [
+            "9218",
+            "9218"
+          ],
+          "mass": [
+            "6144",
+            "6145"
+          ],
+          "name": "varied-footprint-0",
+          "space": [
+            "20782",
+            "20782"
+          ],
+          "stream_sha256": "b166c5fe141e82f93f9897f811611089e8ece85851e3c4161e7bafc88a6f25f3",
+          "work": {
+            "allocator_calls": 2664,
+            "allocator_rounds": 2665,
+            "avx2_lanes": 0,
+            "idle_jumps": 0,
+            "index_bytes": 163968,
+            "integration_intervals": 2663,
+            "runs": 4096
+          }
+        },
+        {
+          "birth": [
+            "785165",
+            "754396"
+          ],
+          "end_clock": "2049",
+          "end_rank": [
+            "3074",
+            "3073",
+            "3072",
+            "3071"
+          ],
+          "explicit_intervals": 3075,
+          "explicit_rows": 10451,
+          "free": [
+            "3853",
+            "3857"
+          ],
+          "length": [
+            "9220",
+            "9215"
+          ],
+          "mass": [
+            "6147",
+            "6143"
+          ],
+          "name": "varied-footprint-1",
+          "space": [
+            "20780",
+            "20785"
+          ],
+          "stream_sha256": "1dc00112400cac89d11338f367d5c8cceb06318dcfe357ca586d644cb82a4601",
+          "work": {
+            "allocator_calls": 3076,
+            "allocator_rounds": 3077,
+            "avx2_lanes": 0,
+            "idle_jumps": 0,
+            "index_bytes": 163968,
+            "integration_intervals": 3075,
+            "runs": 4096
+          }
+        },
+        {
+          "birth": [
+            "453087/2",
+            "391481"
+          ],
+          "end_clock": "1111",
+          "end_rank": [
+            "1333/2",
+            "1333",
+            "1111",
+            "2222"
+          ],
+          "explicit_intervals": 1201,
+          "explicit_rows": 4090,
+          "free": [
+            "16001/2",
+            "6667"
+          ],
+          "length": [
+            "3000",
+            "5000"
+          ],
+          "mass": [
+            "3999/2",
+            "3333"
+          ],
+          "name": "varied-footprint-2",
+          "space": [
+            "0",
+            "0"
+          ],
+          "stream_sha256": "046ff04d5299ea31c9df2ab85724086fcd760607ac894780d56193223887b6e3",
+          "work": {
+            "allocator_calls": 1202,
+            "allocator_rounds": 1559,
+            "avx2_lanes": 0,
+            "idle_jumps": 0,
+            "index_bytes": 163968,
+            "integration_intervals": 1201,
+            "runs": 4096
+          }
+        },
+        {
+          "birth": [
+            "228563",
+            "784291/2"
+          ],
+          "end_clock": "6665/6",
+          "end_rank": [
+            "1335/2",
+            "1335",
+            "6665/6",
+            "6665/3"
+          ],
+          "explicit_intervals": 1155,
+          "explicit_rows": 3912,
+          "free": [
+            "15995/2",
+            "13335/2"
+          ],
+          "length": [
+            "3000",
+            "5000"
+          ],
+          "mass": [
+            "4005/2",
+            "6665/2"
+          ],
+          "name": "varied-footprint-3",
+          "space": [
+            "0",
+            "0"
+          ],
+          "stream_sha256": "2414b867517998042d387e93b2a34f71a9b285ee536d5175f9773b7e3517c72d",
+          "work": {
+            "allocator_calls": 1156,
+            "allocator_rounds": 1510,
+            "avx2_lanes": 0,
+            "idle_jumps": 0,
+            "index_bytes": 163968,
+            "integration_intervals": 1155,
+            "runs": 4096
+          }
+        }
+      ],
+      "scope": "exact rational certificate at every changed hydraulic signature, full marked stream; no original IEEE or cap equivalence",
+      "size": "varied",
+      "workers": 1
+    },
+    "candidate": {
+      "mode": "certificate",
+      "runs": [
+        {
+          "birth": [
+            "783647",
+            "753416"
+          ],
+          "end_clock": "6145/3",
+          "end_rank": [
+            "3070",
+            "3074",
+            "3073",
+            "3072"
+          ],
+          "explicit_intervals": 2663,
+          "explicit_rows": 9013,
+          "free": [
+            "3856",
+            "3855"
+          ],
+          "length": [
+            "9218",
+            "9218"
+          ],
+          "mass": [
+            "6144",
+            "6145"
+          ],
+          "name": "varied-footprint-0",
+          "space": [
+            "20782",
+            "20782"
+          ],
+          "stream_sha256": "b166c5fe141e82f93f9897f811611089e8ece85851e3c4161e7bafc88a6f25f3",
+          "work": {
+            "allocator_calls": 5,
+            "allocator_rounds": 5,
+            "avx2_lanes": 0,
+            "certificate_checks": 2663,
+            "certificate_hits": 2659,
+            "idle_jumps": 0,
+            "index_bytes": 163968,
+            "integration_intervals": 2663,
+            "runs": 4096
+          }
+        },
+        {
+          "birth": [
+            "785165",
+            "754396"
+          ],
+          "end_clock": "2049",
+          "end_rank": [
+            "3074",
+            "3073",
+            "3072",
+            "3071"
+          ],
+          "explicit_intervals": 3075,
+          "explicit_rows": 10451,
+          "free": [
+            "3853",
+            "3857"
+          ],
+          "length": [
+            "9220",
+            "9215"
+          ],
+          "mass": [
+            "6147",
+            "6143"
+          ],
+          "name": "varied-footprint-1",
+          "space": [
+            "20780",
+            "20785"
+          ],
+          "stream_sha256": "1dc00112400cac89d11338f367d5c8cceb06318dcfe357ca586d644cb82a4601",
+          "work": {
+            "allocator_calls": 5,
+            "allocator_rounds": 5,
+            "avx2_lanes": 0,
+            "certificate_checks": 3075,
+            "certificate_hits": 3071,
+            "idle_jumps": 0,
+            "index_bytes": 163968,
+            "integration_intervals": 3075,
+            "runs": 4096
+          }
+        },
+        {
+          "birth": [
+            "453087/2",
+            "391481"
+          ],
+          "end_clock": "1111",
+          "end_rank": [
+            "1333/2",
+            "1333",
+            "1111",
+            "2222"
+          ],
+          "explicit_intervals": 1201,
+          "explicit_rows": 4090,
+          "free": [
+            "16001/2",
+            "6667"
+          ],
+          "length": [
+            "3000",
+            "5000"
+          ],
+          "mass": [
+            "3999/2",
+            "3333"
+          ],
+          "name": "varied-footprint-2",
+          "space": [
+            "0",
+            "0"
+          ],
+          "stream_sha256": "046ff04d5299ea31c9df2ab85724086fcd760607ac894780d56193223887b6e3",
+          "work": {
+            "allocator_calls": 3,
+            "allocator_rounds": 4,
+            "avx2_lanes": 0,
+            "certificate_checks": 1201,
+            "certificate_hits": 1199,
+            "idle_jumps": 0,
+            "index_bytes": 163968,
+            "integration_intervals": 1201,
+            "runs": 4096
+          }
+        },
+        {
+          "birth": [
+            "228563",
+            "784291/2"
+          ],
+          "end_clock": "6665/6",
+          "end_rank": [
+            "1335/2",
+            "1335",
+            "6665/6",
+            "6665/3"
+          ],
+          "explicit_intervals": 1155,
+          "explicit_rows": 3912,
+          "free": [
+            "15995/2",
+            "13335/2"
+          ],
+          "length": [
+            "3000",
+            "5000"
+          ],
+          "mass": [
+            "4005/2",
+            "6665/2"
+          ],
+          "name": "varied-footprint-3",
+          "space": [
+            "0",
+            "0"
+          ],
+          "stream_sha256": "2414b867517998042d387e93b2a34f71a9b285ee536d5175f9773b7e3517c72d",
+          "work": {
+            "allocator_calls": 3,
+            "allocator_rounds": 4,
+            "avx2_lanes": 0,
+            "certificate_checks": 1155,
+            "certificate_hits": 1153,
+            "idle_jumps": 0,
+            "index_bytes": 163968,
+            "integration_intervals": 1155,
+            "runs": 4096
+          }
+        }
+      ],
+      "scope": "exact rational certificate at every changed hydraulic signature, full marked stream; no original IEEE or cap equivalence",
+      "size": "varied",
+      "workers": 1
+    },
+    "baseline_calls": 8098,
+    "candidate_calls": 16,
+    "hits": 8082,
+    "checks": 8094,
+    "explicit_rows": 27466,
+    "benchmark": [
+      {
+        "mode": "baseline",
+        "measurements_ns": [
+          71067321,
+          84839692,
+          50890506,
+          52861190,
+          53297138
+        ],
+        "median_ns": 53297138,
+        "min_ns": 50890506,
+        "max_ns": 84839692
+      },
+      {
+        "mode": "certificate",
+        "measurements_ns": [
+          41759458,
+          39650524,
+          39678426,
+          65882903,
+          45931318
+        ],
+        "median_ns": 41759458,
+        "min_ns": 39650524,
+        "max_ns": 65882903
+      }
+    ]
+  },
+  "benchmark": [
+    {
+      "mode": "head-full",
+      "workers": 1,
+      "measurements_ns": [
+        1050016945,
+        677833001,
+        721199609,
+        624677030,
+        646021148
+      ],
+      "median_ns": 677833001,
+      "min_ns": 624677030,
+      "max_ns": 1050016945
+    },
+    {
+      "mode": "head-full",
+      "workers": 4,
+      "measurements_ns": [
+        292909813,
+        348168889,
+        313689949,
+        330455415,
+        305684434
+      ],
+      "median_ns": 313689949,
+      "min_ns": 292909813,
+      "max_ns": 348168889
+    },
+    {
+      "mode": "head-query",
+      "workers": 1,
+      "measurements_ns": [
+        506772082,
+        535081452,
+        509091193,
+        522285666,
+        505059587
+      ],
+      "median_ns": 509091193,
+      "min_ns": 505059587,
+      "max_ns": 535081452
+    },
+    {
+      "mode": "head-query",
+      "workers": 4,
+      "measurements_ns": [
+        291900798,
+        283548526,
+        204909065,
+        286085058,
+        354636912
+      ],
+      "median_ns": 286085058,
+      "min_ns": 204909065,
+      "max_ns": 354636912
+    },
+    {
+      "mode": "macro-avx-full",
+      "workers": 1,
+      "measurements_ns": [
+        220834937,
+        229909085,
+        188518630,
+        187273723,
+        193727965
+      ],
+      "median_ns": 193727965,
+      "min_ns": 187273723,
+      "max_ns": 229909085
+    },
+    {
+      "mode": "macro-avx-full",
+      "workers": 4,
+      "measurements_ns": [
+        82853262,
+        97079494,
+        104505152,
+        91164191,
+        105298593
+      ],
+      "median_ns": 97079494,
+      "min_ns": 82853262,
+      "max_ns": 105298593
+    },
+    {
+      "mode": "macro-avx-query",
+      "workers": 1,
+      "measurements_ns": [
+        64413850,
+        62773570,
+        57740737,
+        37436997,
+        38177284
+      ],
+      "median_ns": 57740737,
+      "min_ns": 37436997,
+      "max_ns": 64413850
+    },
+    {
+      "mode": "macro-avx-query",
+      "workers": 4,
+      "measurements_ns": [
+        23628947,
+        21392610,
+        59747054,
+        21114360,
+        23833042
+      ],
+      "median_ns": 23628947,
+      "min_ns": 21114360,
+      "max_ns": 59747054
+    },
+    {
+      "mode": "macro-full",
+      "workers": 1,
+      "measurements_ns": [
+        288458398,
+        208476297,
+        189731090,
+        196213965,
+        197338435
+      ],
+      "median_ns": 197338435,
+      "min_ns": 189731090,
+      "max_ns": 288458398
+    },
+    {
+      "mode": "macro-full",
+      "workers": 4,
+      "measurements_ns": [
+        92605423,
+        101375248,
+        89962599,
+        91104659,
+        108984806
+      ],
+      "median_ns": 92605423,
+      "min_ns": 89962599,
+      "max_ns": 108984806
+    },
+    {
+      "mode": "macro-query",
+      "workers": 1,
+      "measurements_ns": [
+        41791258,
+        37395287,
+        55406365,
+        37488133,
+        83535579
+      ],
+      "median_ns": 41791258,
+      "min_ns": 37395287,
+      "max_ns": 83535579
+    },
+    {
+      "mode": "macro-query",
+      "workers": 4,
+      "measurements_ns": [
+        22362506,
+        21733809,
+        33533176,
+        21069256,
+        27815841
+      ],
+      "median_ns": 22362506,
+      "min_ns": 21069256,
+      "max_ns": 33533176
+    }
+  ],
+  "verification": {
+    "core_pass": 375,
+    "core_ignored": 3,
+    "audit_pass": 11,
+    "control_pass": 26,
+    "frontend_pass": 18,
+    "frontend_subtests": 2,
+    "python_static_full_semantic_parity": true,
+    "python_dynamic_16_cases_full_semantic_parity": true,
+    "original_fixture_wire_equal": true,
+    "original_failure_census_equal_excluding_new_memo": true,
+    "large_all_six_modes_two_workers_semantic_parity": true,
+    "certificate_marked_stream_parity": true,
+    "avx2_signature_lanes": 524224,
+    "native_subagent": "NOT_RUN_NO_TOOL",
+    "full_ci": false
+  },
+  "original_v03": {
+    "frontier_s": 25760,
+    "full_days": 0,
+    "required_days": 9,
+    "refinement_runs": 0,
+    "required_refinements": 3
+  },
+  "original_physics_unchanged": true,
+  "original_quota_formula_unchanged": true,
+  "original_caps_unchanged": true,
+  "remaining_nodes": [
+    "E1",
+    "E8",
+    "E9"
+  ],
+  "actionable_nodes": [
+    "E1",
+    "E8"
+  ],
+  "new_nodes": 0,
+  "release_accepted": false,
+  "limitations": [
+    "no new original city tick",
+    "exact rate plateau not complete hydraulic signature equality",
+    "original memo does not reduce event budget",
+    "rational prototype not original IEEE city law",
+    "full benchmark hashes explicit rows not full checkpoint or event file",
+    "certificate reduces allocator work but varied footprint still requires explicit integration boundaries",
+    "bounded i128 rational domain",
+    "no general rate-invariant macro proof for varying coefficients or full-city equivalence",
+    "other Python archival calculations retained"
+  ]
+}
