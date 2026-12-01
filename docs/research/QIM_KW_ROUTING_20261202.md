@@ -237,9 +237,9 @@ The contract below holds for `qim-road-v4` with whole-footprint admission and th
    gridlock cycle forms; no bounded-waiting claim. Storage >= footprint on every route cell is
    validated at the offer.
 8. *Restart.* The QIMSTAT4 state (configuration and modes, cells, debts, merge shares, holes,
-   claims, vehicles, freight, events; plus the QIMROUT1 section under dynamic routing) is encoded
+   claims, vehicles, freight, events; plus the QIMROUT2 section under dynamic routing) is encoded
    canonically; a fresh-process resume reproduces the continuous run's final digest (Valley KW,
-   save at 30,000 s: equal; Section E.5 for dynamic routing).
+   save at 30,000 s: equal; Section E.3 for dynamic routing).
 
 Not part of the contract: a PCU factor (a truck owes one vehicle of service), lane-level
 separation of movements (each cell is one FIFO lane group, Section F.4), and bounded waiting.
