@@ -1,0 +1,1680 @@
+{
+ "mm_none": {
+  "v2": {
+   "requested": 120000,
+   "completed_share": 0.6740333333333334,
+   "supported_share": 0.6740333333333334,
+   "transit_completed": 0,
+   "transit_requested": 30346,
+   "transit_unreachable": 30346,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": null,
+   "wait_p90": null,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": null,
+   "denied": 0,
+   "replanned": 0,
+   "reasons": {
+    "no_stop_within_access": 15173
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 640.4078837946876,
+   "wall_s": 12.335437699,
+   "rss_gib": 0.5979385375976562,
+   "runs": 0,
+   "peak_runs": 0
+  },
+  "v1": {
+   "requested": 120000,
+   "completed_share": 0.6740333333333334,
+   "supported_share": 0.6740333333333334,
+   "transit_completed": 0,
+   "transit_requested": 30346,
+   "transit_unreachable": 30346,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": null,
+   "wait_p90": null,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": null,
+   "denied": 0,
+   "replanned": 0,
+   "reasons": {
+    "no_stop_within_access": 15173
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 640.4078837946876,
+   "wall_s": 12.800924241,
+   "rss_gib": 0.5973091125488281,
+   "runs": 0,
+   "peak_runs": 0
+  }
+ },
+ "mm_original24": {
+  "v2": {
+   "requested": 120000,
+   "completed_share": 0.6764583333333334,
+   "supported_share": 0.6833083333333333,
+   "transit_completed": 291,
+   "transit_requested": 30346,
+   "transit_unreachable": 29233,
+   "transit_stranded": 412,
+   "transit_waiting_end": 0,
+   "wait_mean": 24429.135877129742,
+   "wait_p90": 45251.43701354739,
+   "wait_incl_unfinished_mean": 34745.89723748316,
+   "d2d_mean": 26599.83110772856,
+   "denied": 649,
+   "replanned": 412,
+   "reasons": {
+    "no_line_connection": 401,
+    "no_service_after_release": 289,
+    "no_stop_within_access": 14071
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 640.4080287260086,
+   "wall_s": 12.795167865,
+   "rss_gib": 0.5984611511230469,
+   "runs": 24,
+   "peak_runs": 4
+  },
+  "v1": {
+   "requested": 120000,
+   "completed_share": 0.676475,
+   "supported_share": 0.683275,
+   "transit_completed": 293,
+   "transit_requested": 30346,
+   "transit_unreachable": 29237,
+   "transit_stranded": 96,
+   "transit_waiting_end": 312,
+   "wait_mean": 24499.890610266277,
+   "wait_p90": 45251.43701354739,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 26675.33216618805,
+   "denied": 647,
+   "replanned": 96,
+   "reasons": {
+    "no_line_connection": 401,
+    "no_service_after_release": 293,
+    "no_stop_within_access": 14071
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 640.4080287260086,
+   "wall_s": 13.74641606,
+   "rss_gib": 0.5983848571777344,
+   "runs": 24,
+   "peak_runs": 4
+  }
+ },
+ "mm_k12paired48": {
+  "v2": {
+   "requested": 120000,
+   "completed_share": 0.6819,
+   "supported_share": 0.7681333333333333,
+   "transit_completed": 944,
+   "transit_requested": 30346,
+   "transit_unreachable": 19054,
+   "transit_stranded": 5245,
+   "transit_waiting_end": 0,
+   "wait_mean": 27069.602702789278,
+   "wait_p90": 48605.88886669185,
+   "wait_incl_unfinished_mean": 19140.72962016874,
+   "d2d_mean": 28915.40266366066,
+   "denied": 5482,
+   "replanned": 5245,
+   "reasons": {
+    "no_line_connection": 4177,
+    "no_service_after_release": 567,
+    "no_stop_within_access": 5068
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 640.4080287260086,
+   "wall_s": 12.40646673,
+   "rss_gib": 0.5986366271972656,
+   "runs": 48,
+   "peak_runs": 16
+  },
+  "v1": {
+   "requested": 120000,
+   "completed_share": 0.6819,
+   "supported_share": 0.7681166666666667,
+   "transit_completed": 944,
+   "transit_requested": 30346,
+   "transit_unreachable": 19056,
+   "transit_stranded": 102,
+   "transit_waiting_end": 5141,
+   "wait_mean": 27023.419929182484,
+   "wait_p90": 48585.38036326592,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 28869.773538709294,
+   "denied": 5480,
+   "replanned": 102,
+   "reasons": {
+    "no_line_connection": 4177,
+    "no_service_after_release": 569,
+    "no_stop_within_access": 5068
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 640.4080287260086,
+   "wall_s": 13.2540042,
+   "rss_gib": 0.5980606079101562,
+   "runs": 48,
+   "peak_runs": 16
+  }
+ },
+ "mm_arterial-base": {
+  "v2": {
+   "requested": 120000,
+   "completed_share": 0.87165,
+   "supported_share": 0.9008416666666667,
+   "transit_completed": 23714,
+   "transit_requested": 30346,
+   "transit_unreachable": 3129,
+   "transit_stranded": 3056,
+   "transit_waiting_end": 0,
+   "wait_mean": 6086.02435383224,
+   "wait_p90": 17376.514106437884,
+   "wait_incl_unfinished_mean": 7452.607688348664,
+   "d2d_mean": 7816.8800239358125,
+   "denied": 19399,
+   "replanned": 3151,
+   "reasons": {
+    "no_line_connection": 410,
+    "no_service_after_release": 116,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 640.6314728397257,
+   "wall_s": 12.508759797,
+   "rss_gib": 0.5984115600585938,
+   "runs": 402,
+   "peak_runs": 18
+  },
+  "v1": {
+   "requested": 120000,
+   "completed_share": 0.8707083333333333,
+   "supported_share": 0.9008166666666667,
+   "transit_completed": 23601,
+   "transit_requested": 30346,
+   "transit_unreachable": 3132,
+   "transit_stranded": 42,
+   "transit_waiting_end": 3119,
+   "wait_mean": 6066.344600788286,
+   "wait_p90": 17389.23256682846,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 7800.254810726078,
+   "denied": 19371,
+   "replanned": 42,
+   "reasons": {
+    "no_line_connection": 409,
+    "no_service_after_release": 120,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 640.6011559768107,
+   "wall_s": 13.327607596,
+   "rss_gib": 0.5975685119628906,
+   "runs": 402,
+   "peak_runs": 18
+  }
+ },
+ "mm_arterial-high": {
+  "v2": {
+   "requested": 120000,
+   "completed_share": 0.9044333333333333,
+   "supported_share": 0.9044333333333333,
+   "transit_completed": 27648,
+   "transit_requested": 30346,
+   "transit_unreachable": 2698,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 621.8447978271643,
+   "wait_p90": 1475.8829919419077,
+   "wait_incl_unfinished_mean": 621.8447978271643,
+   "d2d_mean": 2195.655464436377,
+   "denied": 8792,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 205,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 640.7374606110048,
+   "wall_s": 12.1453618,
+   "rss_gib": 0.5988693237304688,
+   "runs": 810,
+   "peak_runs": 33
+  },
+  "v1": {
+   "requested": 120000,
+   "completed_share": 0.9044333333333333,
+   "supported_share": 0.9044333333333333,
+   "transit_completed": 27648,
+   "transit_requested": 30346,
+   "transit_unreachable": 2698,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 622.3118143550472,
+   "wait_p90": 1475.2944714438127,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 2196.527009762092,
+   "denied": 8903,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 205,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 640.7160258812389,
+   "wall_s": 13.303537208,
+   "rss_gib": 0.5986709594726562,
+   "runs": 810,
+   "peak_runs": 33
+  }
+ },
+ "mm_arterial-base_bridge": {
+  "v2": {
+   "requested": 120000,
+   "completed_share": 0.9483916666666666,
+   "supported_share": 0.974725,
+   "transit_completed": 24153,
+   "transit_requested": 30346,
+   "transit_unreachable": 3033,
+   "transit_stranded": 2779,
+   "transit_waiting_end": 0,
+   "wait_mean": 5882.106278191416,
+   "wait_p90": 16367.770010804627,
+   "wait_incl_unfinished_mean": 7088.431142944673,
+   "d2d_mean": 7614.087594372367,
+   "denied": 19110,
+   "replanned": 2883,
+   "reasons": {
+    "no_line_connection": 340,
+    "no_service_after_release": 132,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    5190,
+    5190
+   ],
+   "bike": [
+    12348,
+    12348
+   ],
+   "car_out_mean": 640.6039025664948,
+   "wall_s": 12.114932253,
+   "rss_gib": 0.5987625122070312,
+   "runs": 402,
+   "peak_runs": 18
+  },
+  "v1": {
+   "requested": 120000,
+   "completed_share": 0.947275,
+   "supported_share": 0.9746583333333333,
+   "transit_completed": 24019,
+   "transit_requested": 30346,
+   "transit_unreachable": 3041,
+   "transit_stranded": 43,
+   "transit_waiting_end": 2852,
+   "wait_mean": 5832.92242621623,
+   "wait_p90": 16244.848117446345,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 7567.191476642516,
+   "denied": 19041,
+   "replanned": 43,
+   "reasons": {
+    "no_line_connection": 341,
+    "no_service_after_release": 139,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    5190,
+    5190
+   ],
+   "bike": [
+    12348,
+    12348
+   ],
+   "car_out_mean": 640.5503657362722,
+   "wall_s": 12.987495986,
+   "rss_gib": 0.5981521606445312,
+   "runs": 402,
+   "peak_runs": 18
+  }
+ },
+ "mm_arterial-high_bridge": {
+  "v2": {
+   "requested": 120000,
+   "completed_share": 0.9779583333333334,
+   "supported_share": 0.9779583333333334,
+   "transit_completed": 27701,
+   "transit_requested": 30346,
+   "transit_unreachable": 2645,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 622.8489577007362,
+   "wait_p90": 1495.143767983427,
+   "wait_incl_unfinished_mean": 622.8489577007362,
+   "d2d_mean": 2196.3825464937563,
+   "denied": 9011,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 166,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    5190,
+    5190
+   ],
+   "bike": [
+    12348,
+    12348
+   ],
+   "car_out_mean": 640.7164890438212,
+   "wall_s": 12.222676781,
+   "rss_gib": 0.59820556640625,
+   "runs": 810,
+   "peak_runs": 33
+  },
+  "v1": {
+   "requested": 120000,
+   "completed_share": 0.9779583333333334,
+   "supported_share": 0.9779583333333334,
+   "transit_completed": 27701,
+   "transit_requested": 30346,
+   "transit_unreachable": 2645,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 623.7937366907428,
+   "wait_p90": 1494.3799922026228,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 2198.0432791797366,
+   "denied": 9000,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 166,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    5190,
+    5190
+   ],
+   "bike": [
+    12348,
+    12348
+   ],
+   "car_out_mean": 640.741243519496,
+   "wall_s": 12.969671493,
+   "rss_gib": 0.5984535217285156,
+   "runs": 810,
+   "peak_runs": 33
+  }
+ },
+ "mm_targeted1": {
+  "v2": {
+   "requested": 120000,
+   "completed_share": 0.9042666666666667,
+   "supported_share": 0.9042666666666667,
+   "transit_completed": 27628,
+   "transit_requested": 30346,
+   "transit_unreachable": 2718,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 692.684153120182,
+   "wait_p90": 1698.7371796366642,
+   "wait_incl_unfinished_mean": 692.684153120182,
+   "d2d_mean": 2304.7982000790416,
+   "denied": 9573,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 220,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 640.7378188477115,
+   "wall_s": 12.004114271,
+   "rss_gib": 0.5980300903320312,
+   "runs": 538,
+   "peak_runs": 27
+  },
+  "v1": {
+   "requested": 120000,
+   "completed_share": 0.9042666666666667,
+   "supported_share": 0.9042666666666667,
+   "transit_completed": 27628,
+   "transit_requested": 30346,
+   "transit_unreachable": 2718,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 699.6878371815236,
+   "wait_p90": 1734.781993743527,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 2312.756421267843,
+   "denied": 9607,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 220,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 640.6762409678072,
+   "wall_s": 11.853421321,
+   "rss_gib": 0.5985641479492188,
+   "runs": 538,
+   "peak_runs": 27
+  }
+ },
+ "B_mm": {
+  "v2": {
+   "requested": 120000,
+   "completed_share": 0.9044583333333334,
+   "supported_share": 0.9044583333333334,
+   "transit_completed": 27651,
+   "transit_requested": 30346,
+   "transit_unreachable": 2695,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 1524.7763496011182,
+   "wait_p90": 4135.511124742647,
+   "wait_incl_unfinished_mean": 1524.7763496011182,
+   "d2d_mean": 3620.7311226746046,
+   "denied": 9519,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 202,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 2346.5082463302006,
+   "wall_s": 12.323915191,
+   "rss_gib": 0.5982627868652344,
+   "runs": 810,
+   "peak_runs": 54
+  },
+  "v1": {
+   "requested": 120000,
+   "completed_share": 0.9044666666666666,
+   "supported_share": 0.9044666666666666,
+   "transit_completed": 27652,
+   "transit_requested": 30346,
+   "transit_unreachable": 2694,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 1528.723454710535,
+   "wait_p90": 4309.4152196497525,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 3622.2259931588437,
+   "denied": 9611,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 201,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 2343.2978880246264,
+   "wall_s": 13.086991472,
+   "rss_gib": 0.59808349609375,
+   "runs": 810,
+   "peak_runs": 54
+  }
+ },
+ "C_mm": {
+  "v2": {
+   "requested": 120000,
+   "completed_share": 0.9044333333333333,
+   "supported_share": 0.9044333333333333,
+   "transit_completed": 27648,
+   "transit_requested": 30346,
+   "transit_unreachable": 2698,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 631.7900080531107,
+   "wait_p90": 1482.173215196508,
+   "wait_incl_unfinished_mean": 631.7900080531107,
+   "d2d_mean": 2223.2573585544615,
+   "denied": 9125,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 205,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 686.3393221015531,
+   "wall_s": 12.678182303,
+   "rss_gib": 0.5985641479492188,
+   "runs": 810,
+   "peak_runs": 35
+  },
+  "v1": {
+   "requested": 120000,
+   "completed_share": 0.9044333333333333,
+   "supported_share": 0.9044333333333333,
+   "transit_completed": 27648,
+   "transit_requested": 30346,
+   "transit_unreachable": 2698,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 632.8999495570143,
+   "wait_p90": 1497.6204717683795,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 2224.617092639486,
+   "denied": 9223,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 205,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 686.4297260361391,
+   "wall_s": 13.428506098,
+   "rss_gib": 0.598480224609375,
+   "runs": 810,
+   "peak_runs": 35
+  }
+ },
+ "D2_mm": {
+  "v2": {
+   "requested": 120000,
+   "completed_share": 0.9044333333333333,
+   "supported_share": 0.9044333333333333,
+   "transit_completed": 27648,
+   "transit_requested": 30346,
+   "transit_unreachable": 2698,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 626.6150234368324,
+   "wait_p90": 1466.425057505563,
+   "wait_incl_unfinished_mean": 626.6150234368324,
+   "d2d_mean": 2202.6456665320097,
+   "denied": 8995,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 205,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 648.551815452017,
+   "wall_s": 12.600829248,
+   "rss_gib": 0.5984878540039062,
+   "runs": 810,
+   "peak_runs": 33
+  },
+  "v1": {
+   "requested": 120000,
+   "completed_share": 0.9044333333333333,
+   "supported_share": 0.9044333333333333,
+   "transit_completed": 27648,
+   "transit_requested": 30346,
+   "transit_unreachable": 2698,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 629.0657811161518,
+   "wait_p90": 1479.2490847169465,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 2207.3688469793838,
+   "denied": 9128,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 205,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 650.5870489438807,
+   "wall_s": 13.956639661,
+   "rss_gib": 0.5977210998535156,
+   "runs": 810,
+   "peak_runs": 33
+  }
+ },
+ "CLfix_mm": {
+  "v2": {
+   "requested": 120000,
+   "completed_share": 0.90445,
+   "supported_share": 0.90445,
+   "transit_completed": 27650,
+   "transit_requested": 30346,
+   "transit_unreachable": 2696,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 6731.401719588257,
+   "wait_p90": 22604.687895718147,
+   "wait_incl_unfinished_mean": 6731.401719588257,
+   "d2d_mean": 10405.111714720211,
+   "denied": 14853,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 203,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 12835.246080693389,
+   "wall_s": 13.873918872,
+   "rss_gib": 0.597869873046875,
+   "runs": 810,
+   "peak_runs": 240
+  },
+  "v1": {
+   "requested": 120000,
+   "completed_share": 0.90445,
+   "supported_share": 0.90445,
+   "transit_completed": 27650,
+   "transit_requested": 30346,
+   "transit_unreachable": 2696,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 6752.881525580039,
+   "wait_p90": 22700.745286639303,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 10432.129592395015,
+   "denied": 14747,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 203,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 12833.30071524961,
+   "wall_s": 14.522242402,
+   "rss_gib": 0.598785400390625,
+   "runs": 810,
+   "peak_runs": 240
+  }
+ },
+ "CLdyn_mm": {
+  "v2": {
+   "requested": 120000,
+   "completed_share": 0.9044916666666667,
+   "supported_share": 0.9044916666666667,
+   "transit_completed": 27655,
+   "transit_requested": 30346,
+   "transit_unreachable": 2691,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 3671.4310254025286,
+   "wait_p90": 15202.710368811731,
+   "wait_incl_unfinished_mean": 3671.4310254025286,
+   "d2d_mean": 6151.008401584694,
+   "denied": 11297,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 198,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 864.08263435988,
+   "wall_s": 14.083165102,
+   "rss_gib": 0.5986328125,
+   "runs": 810,
+   "peak_runs": 115
+  },
+  "v1": {
+   "requested": 120000,
+   "completed_share": 0.9045,
+   "supported_share": 0.9045,
+   "transit_completed": 27656,
+   "transit_requested": 30346,
+   "transit_unreachable": 2690,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 3670.1663047216857,
+   "wait_p90": 15165.537107410015,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 6150.1475603551135,
+   "denied": 11508,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 197,
+    "no_stop_within_access": 1197
+   },
+   "walk": [
+    3340,
+    5190
+   ],
+   "bike": [
+    5428,
+    12348
+   ],
+   "car_out_mean": 864.08263435988,
+   "wall_s": 14.624826688,
+   "rss_gib": 0.5987701416015625,
+   "runs": 810,
+   "peak_runs": 115
+  }
+ },
+ "river_mm_none": {
+  "v2": {
+   "requested": 120002,
+   "completed_share": 0.6736887718538024,
+   "supported_share": 0.6736887718538024,
+   "transit_completed": 0,
+   "transit_requested": 30022,
+   "transit_unreachable": 30022,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": null,
+   "wait_p90": null,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": null,
+   "denied": 0,
+   "replanned": 0,
+   "reasons": {
+    "no_stop_within_access": 15011
+   },
+   "walk": [
+    3486,
+    3824
+   ],
+   "bike": [
+    5290,
+    14088
+   ],
+   "car_out_mean": 675.8777242508751,
+   "wall_s": 53.724664544,
+   "rss_gib": 3.1341209411621094,
+   "runs": 0,
+   "peak_runs": 0
+  },
+  "v1": {
+   "requested": 120002,
+   "completed_share": 0.6736887718538024,
+   "supported_share": 0.6736887718538024,
+   "transit_completed": 0,
+   "transit_requested": 30022,
+   "transit_unreachable": 30022,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": null,
+   "wait_p90": null,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": null,
+   "denied": 0,
+   "replanned": 0,
+   "reasons": {
+    "no_stop_within_access": 15011
+   },
+   "walk": [
+    3486,
+    3824
+   ],
+   "bike": [
+    5290,
+    14088
+   ],
+   "car_out_mean": 675.8777242508751,
+   "wall_s": 55.00196455,
+   "rss_gib": 3.1339187622070312,
+   "runs": 0,
+   "peak_runs": 0
+  }
+ },
+ "river_mm_original24": {
+  "v2": {
+   "requested": 120002,
+   "completed_share": 0.6764803919934668,
+   "supported_share": 0.6826052899118348,
+   "transit_completed": 335,
+   "transit_requested": 30022,
+   "transit_unreachable": 28952,
+   "transit_stranded": 370,
+   "transit_waiting_end": 0,
+   "wait_mean": 23369.87776802271,
+   "wait_p90": 43256.78150892996,
+   "wait_incl_unfinished_mean": 33199.18233461895,
+   "d2d_mean": 25565.364772125944,
+   "denied": 643,
+   "replanned": 370,
+   "reasons": {
+    "no_line_connection": 505,
+    "no_service_after_release": 330,
+    "no_stop_within_access": 13806
+   },
+   "walk": [
+    3486,
+    3824
+   ],
+   "bike": [
+    5290,
+    14088
+   ],
+   "car_out_mean": 675.8780302110978,
+   "wall_s": 50.983749622,
+   "rss_gib": 3.1348915100097656,
+   "runs": 24,
+   "peak_runs": 4
+  },
+  "v1": {
+   "requested": 120002,
+   "completed_share": 0.6764553924101265,
+   "supported_share": 0.6825886235229413,
+   "transit_completed": 332,
+   "transit_requested": 30022,
+   "transit_unreachable": 28954,
+   "transit_stranded": 89,
+   "transit_waiting_end": 279,
+   "wait_mean": 23150.955056249728,
+   "wait_p90": 43189.949102536564,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 25318.074448676853,
+   "denied": 638,
+   "replanned": 89,
+   "reasons": {
+    "no_line_connection": 505,
+    "no_service_after_release": 332,
+    "no_stop_within_access": 13806
+   },
+   "walk": [
+    3486,
+    3824
+   ],
+   "bike": [
+    5290,
+    14088
+   ],
+   "car_out_mean": 675.8780302110978,
+   "wall_s": 54.136574047,
+   "rss_gib": 3.1328811645507812,
+   "runs": 24,
+   "peak_runs": 4
+  }
+ },
+ "river_mm_arterial-base": {
+  "v2": {
+   "requested": 120002,
+   "completed_share": 0.8608189863502275,
+   "supported_share": 0.87125214579757,
+   "transit_completed": 22456,
+   "transit_requested": 30022,
+   "transit_unreachable": 6314,
+   "transit_stranded": 1199,
+   "transit_waiting_end": 0,
+   "wait_mean": 4611.573152987933,
+   "wait_p90": 12514.192497478194,
+   "wait_incl_unfinished_mean": 5103.979164028441,
+   "d2d_mean": 6436.794425581804,
+   "denied": 13487,
+   "replanned": 1253,
+   "reasons": {
+    "no_line_connection": 286,
+    "no_service_after_release": 15,
+    "no_stop_within_access": 2936
+   },
+   "walk": [
+    3486,
+    3824
+   ],
+   "bike": [
+    5290,
+    14088
+   ],
+   "car_out_mean": 676.0452703130675,
+   "wall_s": 50.670771869,
+   "rss_gib": 3.134601593017578,
+   "runs": 536,
+   "peak_runs": 21
+  },
+  "v1": {
+   "requested": 120002,
+   "completed_share": 0.86014399760004,
+   "supported_share": 0.8712438126031233,
+   "transit_completed": 22375,
+   "transit_requested": 30022,
+   "transit_unreachable": 6315,
+   "transit_stranded": 98,
+   "transit_waiting_end": 1181,
+   "wait_mean": 4596.040127897255,
+   "wait_p90": 12529.776042410318,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 6422.845381385516,
+   "denied": 13434,
+   "replanned": 111,
+   "reasons": {
+    "no_line_connection": 287,
+    "no_service_after_release": 15,
+    "no_stop_within_access": 2936
+   },
+   "walk": [
+    3486,
+    3824
+   ],
+   "bike": [
+    5290,
+    14088
+   ],
+   "car_out_mean": 676.1168131762757,
+   "wall_s": 54.004561801,
+   "rss_gib": 3.133708953857422,
+   "runs": 536,
+   "peak_runs": 21
+  }
+ },
+ "river_mm_arterial-high": {
+  "v2": {
+   "requested": 120002,
+   "completed_share": 0.8731854469092182,
+   "supported_share": 0.8731854469092182,
+   "transit_completed": 23940,
+   "transit_requested": 30022,
+   "transit_unreachable": 6082,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 637.5021951419536,
+   "wait_p90": 1570.6221307134765,
+   "wait_incl_unfinished_mean": 637.5021951419536,
+   "d2d_mean": 2279.442671922511,
+   "denied": 5363,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 145,
+    "no_stop_within_access": 2936
+   },
+   "walk": [
+    3486,
+    3824
+   ],
+   "bike": [
+    5290,
+    14088
+   ],
+   "car_out_mean": 676.2331055997789,
+   "wall_s": 51.073854358,
+   "rss_gib": 3.1348953247070312,
+   "runs": 1080,
+   "peak_runs": 35
+  },
+  "v1": {
+   "requested": 120002,
+   "completed_share": 0.8731854469092182,
+   "supported_share": 0.8731854469092182,
+   "transit_completed": 23940,
+   "transit_requested": 30022,
+   "transit_unreachable": 6082,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 640.2957373573407,
+   "wait_p90": 1570.6221307134765,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 2282.6117559245504,
+   "denied": 5436,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 145,
+    "no_stop_within_access": 2936
+   },
+   "walk": [
+    3486,
+    3824
+   ],
+   "bike": [
+    5290,
+    14088
+   ],
+   "car_out_mean": 676.1949262739967,
+   "wall_s": 51.792697701,
+   "rss_gib": 3.1342735290527344,
+   "runs": 1080,
+   "peak_runs": 35
+  }
+ },
+ "river_mm_targeted2": {
+  "v2": {
+   "requested": 120002,
+   "completed_share": 0.872360460658989,
+   "supported_share": 0.8725021249645839,
+   "transit_completed": 23841,
+   "transit_requested": 30022,
+   "transit_unreachable": 6164,
+   "transit_stranded": 17,
+   "transit_waiting_end": 0,
+   "wait_mean": 1893.7190700959059,
+   "wait_p90": 5924.339669931112,
+   "wait_incl_unfinished_mean": 1899.274821310277,
+   "d2d_mean": 3624.155930642616,
+   "denied": 8130,
+   "replanned": 18,
+   "reasons": {
+    "no_line_connection": 200,
+    "no_stop_within_access": 2936
+   },
+   "walk": [
+    3486,
+    3824
+   ],
+   "bike": [
+    5290,
+    14088
+   ],
+   "car_out_mean": 676.0896458546957,
+   "wall_s": 50.42080422,
+   "rss_gib": 3.134777069091797,
+   "runs": 672,
+   "peak_runs": 27
+  },
+  "v1": {
+   "requested": 120002,
+   "completed_share": 0.8723521274645423,
+   "supported_share": 0.8725021249645839,
+   "transit_completed": 23840,
+   "transit_requested": 30022,
+   "transit_unreachable": 6164,
+   "transit_stranded": 14,
+   "transit_waiting_end": 4,
+   "wait_mean": 1921.1863197324308,
+   "wait_p90": 6001.313212522517,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 3652.0164612221165,
+   "denied": 8100,
+   "replanned": 14,
+   "reasons": {
+    "no_line_connection": 200,
+    "no_stop_within_access": 2936
+   },
+   "walk": [
+    3486,
+    3824
+   ],
+   "bike": [
+    5290,
+    14088
+   ],
+   "car_out_mean": 676.0899451682245,
+   "wall_s": 51.413017659,
+   "rss_gib": 3.1342506408691406,
+   "runs": 672,
+   "peak_runs": 27
+  }
+ },
+ "coastal_mm_none": {
+  "v2": {
+   "requested": 100002,
+   "completed_share": 0.74992500149997,
+   "supported_share": 0.74992500149997,
+   "transit_completed": 0,
+   "transit_requested": 25008,
+   "transit_unreachable": 25008,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": null,
+   "wait_p90": null,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": null,
+   "denied": 0,
+   "replanned": 0,
+   "reasons": {
+    "no_stop_within_access": 12504
+   },
+   "walk": [
+    4206,
+    4206
+   ],
+   "bike": [
+    10734,
+    10734
+   ],
+   "car_out_mean": 620.6010030429387,
+   "wall_s": 31.431348606,
+   "rss_gib": 1.5583610534667969,
+   "runs": 0,
+   "peak_runs": 0
+  },
+  "v1": {
+   "requested": 100002,
+   "completed_share": 0.74992500149997,
+   "supported_share": 0.74992500149997,
+   "transit_completed": 0,
+   "transit_requested": 25008,
+   "transit_unreachable": 25008,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": null,
+   "wait_p90": null,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": null,
+   "denied": 0,
+   "replanned": 0,
+   "reasons": {
+    "no_stop_within_access": 12504
+   },
+   "walk": [
+    4206,
+    4206
+   ],
+   "bike": [
+    10734,
+    10734
+   ],
+   "car_out_mean": 620.6010030429387,
+   "wall_s": 31.545213241,
+   "rss_gib": 1.5573272705078125,
+   "runs": 0,
+   "peak_runs": 0
+  }
+ },
+ "coastal_mm_original24": {
+  "v2": {
+   "requested": 100002,
+   "completed_share": 0.752014959700806,
+   "supported_share": 0.7602347953040939,
+   "transit_completed": 209,
+   "transit_requested": 25008,
+   "transit_unreachable": 23977,
+   "transit_stranded": 425,
+   "transit_waiting_end": 0,
+   "wait_mean": 19896.751482437812,
+   "wait_p90": 36641.04518084143,
+   "wait_incl_unfinished_mean": 29921.80449918008,
+   "d2d_mean": 22054.27221267462,
+   "denied": 580,
+   "replanned": 425,
+   "reasons": {
+    "no_line_connection": 427,
+    "no_service_after_release": 180,
+    "no_stop_within_access": 11472
+   },
+   "walk": [
+    4206,
+    4206
+   ],
+   "bike": [
+    10734,
+    10734
+   ],
+   "car_out_mean": 620.6011378591094,
+   "wall_s": 31.543756052,
+   "rss_gib": 1.5573654174804688,
+   "runs": 24,
+   "peak_runs": 4
+  },
+  "v1": {
+   "requested": 100002,
+   "completed_share": 0.752004959900802,
+   "supported_share": 0.7602447951040979,
+   "transit_completed": 208,
+   "transit_requested": 25008,
+   "transit_unreachable": 23976,
+   "transit_stranded": 118,
+   "transit_waiting_end": 308,
+   "wait_mean": 19872.766669404642,
+   "wait_p90": 36850.14671112492,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 22025.079107653783,
+   "denied": 580,
+   "replanned": 118,
+   "reasons": {
+    "no_line_connection": 427,
+    "no_service_after_release": 179,
+    "no_stop_within_access": 11472
+   },
+   "walk": [
+    4206,
+    4206
+   ],
+   "bike": [
+    10734,
+    10734
+   ],
+   "car_out_mean": 620.6011378591094,
+   "wall_s": 32.03236095,
+   "rss_gib": 1.5569267272949219,
+   "runs": 24,
+   "peak_runs": 4
+  }
+ },
+ "coastal_mm_arterial-base": {
+  "v2": {
+   "requested": 100002,
+   "completed_share": 0.9417411651766965,
+   "supported_share": 0.9548709025819484,
+   "transit_completed": 19182,
+   "transit_requested": 25008,
+   "transit_unreachable": 4513,
+   "transit_stranded": 1186,
+   "transit_waiting_end": 0,
+   "wait_mean": 5685.092679297984,
+   "wait_p90": 15859.427678751184,
+   "wait_incl_unfinished_mean": 6406.358136557001,
+   "d2d_mean": 7480.019478741307,
+   "denied": 12633,
+   "replanned": 1198,
+   "reasons": {
+    "no_line_connection": 382,
+    "no_service_after_release": 370,
+    "no_stop_within_access": 1778
+   },
+   "walk": [
+    4206,
+    4206
+   ],
+   "bike": [
+    10734,
+    10734
+   ],
+   "car_out_mean": 620.6656475582374,
+   "wall_s": 31.238006528,
+   "rss_gib": 1.5582809448242188,
+   "runs": 670,
+   "peak_runs": 18
+  },
+  "v1": {
+   "requested": 100002,
+   "completed_share": 0.9408011839763205,
+   "supported_share": 0.9548309033819323,
+   "transit_completed": 19088,
+   "transit_requested": 25008,
+   "transit_unreachable": 4517,
+   "transit_stranded": 30,
+   "transit_waiting_end": 1225,
+   "wait_mean": 5758.498851682688,
+   "wait_p90": 16196.008343868489,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 7551.420244219614,
+   "denied": 12569,
+   "replanned": 32,
+   "reasons": {
+    "no_line_connection": 383,
+    "no_service_after_release": 373,
+    "no_stop_within_access": 1778
+   },
+   "walk": [
+    4206,
+    4206
+   ],
+   "bike": [
+    10734,
+    10734
+   ],
+   "car_out_mean": 620.6738543249395,
+   "wall_s": 31.926294031,
+   "rss_gib": 1.5575828552246094,
+   "runs": 670,
+   "peak_runs": 18
+  }
+ },
+ "coastal_mm_arterial-high": {
+  "v2": {
+   "requested": 100002,
+   "completed_share": 0.9614207715845683,
+   "supported_share": 0.9614207715845683,
+   "transit_completed": 21150,
+   "transit_requested": 25008,
+   "transit_unreachable": 3858,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 1667.491240274901,
+   "wait_p90": 4786.106121158191,
+   "wait_incl_unfinished_mean": 1667.491240274901,
+   "d2d_mean": 3320.8612731817666,
+   "denied": 6193,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 190,
+    "no_stop_within_access": 1778
+   },
+   "walk": [
+    4206,
+    4206
+   ],
+   "bike": [
+    10734,
+    10734
+   ],
+   "car_out_mean": 620.7394204656048,
+   "wall_s": 31.289477368,
+   "rss_gib": 1.5583572387695312,
+   "runs": 1350,
+   "peak_runs": 30
+  },
+  "v1": {
+   "requested": 100002,
+   "completed_share": 0.9614207715845683,
+   "supported_share": 0.9614207715845683,
+   "transit_completed": 21150,
+   "transit_requested": 25008,
+   "transit_unreachable": 3858,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 1693.100827732014,
+   "wait_p90": 4859.259961908116,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 3347.0573531182367,
+   "denied": 6254,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 190,
+    "no_stop_within_access": 1778
+   },
+   "walk": [
+    4206,
+    4206
+   ],
+   "bike": [
+    10734,
+    10734
+   ],
+   "car_out_mean": 620.7297702527675,
+   "wall_s": 33.433566276,
+   "rss_gib": 1.5578842163085938,
+   "runs": 1350,
+   "peak_runs": 30
+  }
+ },
+ "coastal_mm_targeted5": {
+  "v2": {
+   "requested": 100002,
+   "completed_share": 0.9467010659786804,
+   "supported_share": 0.9552908941821163,
+   "transit_completed": 19678,
+   "transit_requested": 25008,
+   "transit_unreachable": 4471,
+   "transit_stranded": 808,
+   "transit_waiting_end": 0,
+   "wait_mean": 4914.396935396334,
+   "wait_p90": 14782.568988828098,
+   "wait_incl_unfinished_mean": 5411.96548274153,
+   "d2d_mean": 6683.176570082188,
+   "denied": 11624,
+   "replanned": 823,
+   "reasons": {
+    "no_line_connection": 353,
+    "no_service_after_release": 372,
+    "no_stop_within_access": 1778
+   },
+   "walk": [
+    4206,
+    4206
+   ],
+   "bike": [
+    10734,
+    10734
+   ],
+   "car_out_mean": 620.6832389922907,
+   "wall_s": 31.215432411,
+   "rss_gib": 1.5576057434082031,
+   "runs": 806,
+   "peak_runs": 19
+  },
+  "v1": {
+   "requested": 100002,
+   "completed_share": 0.9459010819783604,
+   "supported_share": 0.9553908921821563,
+   "transit_completed": 19598,
+   "transit_requested": 25008,
+   "transit_unreachable": 4461,
+   "transit_stranded": 38,
+   "transit_waiting_end": 846,
+   "wait_mean": 4975.537490773435,
+   "wait_p90": 15042.012679866799,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 6742.989198409936,
+   "denied": 11641,
+   "replanned": 40,
+   "reasons": {
+    "no_line_connection": 351,
+    "no_service_after_release": 364,
+    "no_stop_within_access": 1778
+   },
+   "walk": [
+    4206,
+    4206
+   ],
+   "bike": [
+    10734,
+    10734
+   ],
+   "car_out_mean": 620.6889244051301,
+   "wall_s": 33.13750883,
+   "rss_gib": 1.5576362609863281,
+   "runs": 806,
+   "peak_runs": 19
+  }
+ },
+ "epoch1_mm_arterial-high": {
+  "v2": {
+   "requested": 120400,
+   "completed_share": 0.9023754152823921,
+   "supported_share": 0.9023754152823921,
+   "transit_completed": 27456,
+   "transit_requested": 30102,
+   "transit_unreachable": 2646,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 595.5464601301744,
+   "wait_p90": 1410.3734393231061,
+   "wait_incl_unfinished_mean": 595.5464601301744,
+   "d2d_mean": 2165.2893415836447,
+   "denied": 8740,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 187,
+    "no_stop_within_access": 1187
+   },
+   "walk": [
+    3504,
+    5578
+   ],
+   "bike": [
+    5330,
+    12364
+   ],
+   "car_out_mean": 638.9611039163774,
+   "wall_s": 12.296047029,
+   "rss_gib": 0.5981101989746094,
+   "runs": 810,
+   "peak_runs": 33
+  },
+  "v1": {
+   "requested": 120400,
+   "completed_share": 0.9035548172757475,
+   "supported_share": 0.9035548172757475,
+   "transit_completed": 27518,
+   "transit_requested": 30236,
+   "transit_unreachable": 2718,
+   "transit_stranded": 0,
+   "transit_waiting_end": 0,
+   "wait_mean": 619.0227471045056,
+   "wait_p90": 1439.628831126567,
+   "wait_incl_unfinished_mean": null,
+   "d2d_mean": 2190.5246130095306,
+   "denied": 9414,
+   "replanned": 0,
+   "reasons": {
+    "no_line_connection": 199,
+    "no_stop_within_access": 1211
+   },
+   "walk": [
+    3508,
+    5486
+   ],
+   "bike": [
+    5406,
+    12322
+   ],
+   "car_out_mean": 638.2255816722258,
+   "wall_s": 12.662417597,
+   "rss_gib": 0.5981216430664062,
+   "runs": 810,
+   "peak_runs": 33
+  }
+ },
+ "RS_base": {
+  "resume_equals_uninterrupted": true,
+  "census": {
+   "completed": 6304,
+   "on_board": 919,
+   "runs_active": 26,
+   "waiting": 752,
+   "waiting_at_transfer": 242,
+   "walking_or_cycling": 1919
+  }
+ },
+ "RS_base_lowcap": {
+  "resume_equals_uninterrupted": true,
+  "census": {
+   "completed": 4384,
+   "on_board": 557,
+   "runs_active": 12,
+   "waiting": 3192,
+   "waiting_at_transfer": 544,
+   "walking_or_cycling": 1706
+  }
+ },
+ "RS_closure": {
+  "resume_equals_uninterrupted": true,
+  "census": {
+   "completed": 479,
+   "on_board": 423,
+   "runs_active": 24,
+   "waiting": 969,
+   "waiting_at_transfer": 169,
+   "walking_or_cycling": 1239
+  }
+ },
+ "A_ref_equals_v1": true
+}

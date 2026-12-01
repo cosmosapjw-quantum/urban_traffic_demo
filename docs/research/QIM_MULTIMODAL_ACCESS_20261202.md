@@ -15,6 +15,12 @@ bounded line-following transit service with schedule-based planning, legal walki
 graphs, and person-level ledgers, all consumed by the QIM runtime; it is not a transit assignment
 equilibrium, and the mode of every person-leg is the calendar's exogenous mode (no mode choice).
 
+*Review repairs.* An independent review found that persons denied by the last run of a line were
+never replanned, a latent itinerary-extraction failure, and a contradictory top-level ledger
+(Section P). The repaired layer is `qim-mm-v2`; every multimodal run was repeated. Sections 0.2
+to O report `qim-mm-v1`; Section P supersedes their figures where they differ (completion shares
+move by at most 0.1 point, except the rerun growth step's epoch 1, and the conclusions stand).
+
 ## 0. Summary
 
 ### 0.1 QIM-KW science (separate from product progress)
@@ -564,3 +570,136 @@ state digests and inputs byte for byte (Sections J, K; prepare m6 reproduces the
 arterial-high inputs). Lane v8 runs the binary of the committed code (m6, commit 8683e63e) on the
 car-only reference, multimodal arterial-high and the dynamic-route closure: all three state
 digest sets equal the earlier lanes'.
+
+## P. Independent review, repairs (qim-mm-v2) and reruns
+
+An independent reviewer (separate agent, read-and-run only) checked commits M1-M3 against the
+contract. Causality, bus completion versus passenger completion, capacity and boarding balance,
+the legal walking and cycling graphs, restart and the diagnostics held. It found the following;
+each was repaired once (first repair), the layer's identity moved to `qim-mm-v2`, and every
+multimodal run was repeated with the repaired binary (m7, lane `w`). The numbers of Sections 0.2,
+C-I and M were computed with `qim-mm-v1`; where they differ, the tables of this section supersede
+them.
+
+1. *A person denied by the last run of a line waited for ever* (major). The "no remaining run
+   reaches this stop" test ran only when a person arrived at a stop; a person denied by the last
+   run, or arriving after it inside the same step, stayed waiting to the end of the day (v1:
+   3,119 in arterial-base, 5,141 in k12paired48, 312 in original24 at 24:00). Repair: when a run
+   leaves a stop and no other run of the line will reach it, every person still queued there
+   replans from the stop on the timetable at that time or is stranded. The persons' waits at the
+   abandoned stop are kept, and a new statistic includes the waits of persons who did not
+   complete (stranded, or censored at the report time).
+2. *Itinerary extraction could fail although the scan found an itinerary* (major, latent). A stop
+   first reached on foot kept only that label, so a walk relaxed from a later ride arrival could
+   point to a stop whose label was a walk, and the extraction gave up (the reviewer built the
+   case; it did not occur in the delivered runs). Repair: separate ride-arrival labels; every
+   transfer walk and every extraction step refers to the ride label, and walks are relaxed from
+   every improved ride arrival. New test `itinerary_with_a_walk_after_a_ride_survives_a_better_walk_label`
+   (with and without the faster competing line).
+3. *The top-level person ledger contradicted the multimodal one* (major, report only):
+   `persons` showed the 47,884 multimodal persons as requested but never released or completed,
+   and `product.bus` counted stop-to-stop road legs as runs. Repair: with the layer attached, mode 3
+   of `persons` reports the layer's released, completed and unreachable persons, `product.person_legs`
+   gives the multimodal totals, and `product.bus` gives runs and road legs separately (the stored
+   counters and the state are unchanged).
+4. *The lineage check did not test where the growth step started* (minor). Repair: the growth
+   summary's start city must equal D08's native snapshot identity of the frozen case.
+5. *Event order inside a step* (minor). A walk to a stop ending inside the current step waited for
+   the next event pass, so a person could miss a run starting later in the same step; and queue
+   order was handling order. Repair: such arrivals are handled at once at their exact time, and
+   queues are kept in order of arrival at the stop (checked as an invariant).
+6. *Unsupported admission modes failed mid-run* (minor). Repair: attaching the layer requires
+   event-time sources and whole-footprint admission.
+7. *Smaller gaps* (minor). A replan now updates the planned arrival; lines whose scheduled arrival
+   precedes the departure from the previous stop, legs with turns the manifest does not allow and
+   illegal turns at stops are rejected when the layer is attached (all delivered inputs pass).
+8. *Determinism* (minor): the crow-fly distance uses products instead of `powi`.
+
+Tests: the qim filter passes (28 passed, 2 ignored), including the new extraction test and the
+contract test extended to the end of the day (no person waits at a stop that no run will reach;
+the top-level ledger carries the layer's totals).
+
+*Reruns (qim-mm-v2, binary m7; v1 completion in parentheses).* Valley, Δt = 5 s:
+
+| Run | Supported | Completed (v1) | Transit completed / requested | Stranded after the last run | Transit wait mean s, completed | Transit wait mean s, incl. unfinished | Transit door to door mean s | Persons denied | Car outward mean s |
+|---|---|---|---|---|---|---|---|---|---|
+| walk + bike, no lines | 67.4 % | 67.4 % (67.4 %) | 0 / 30,346 | 0 | | | | 0 | 640.4 |
+| original24 | 68.3 % | 67.6 % (67.6 %) | 291 / 30,346 | 412 | 24,429 | 34,746 | 26,600 | 649 | 640.4 |
+| k12paired48 | 76.8 % | 68.2 % (68.2 %) | 944 / 30,346 | 5,245 | 27,070 | 19,141 | 28,915 | 5,482 | 640.4 |
+| arterial-base | 90.1 % | 87.2 % (87.1 %) | 23,714 / 30,346 | 3,056 | 6,086 | 7,453 | 7,817 | 19,399 | 640.6 |
+| targeted (chain 1) | 90.4 % | 90.4 % (90.4 %) | 27,628 / 30,346 | 0 | 693 | 693 | 2,305 | 9,573 | 640.7 |
+| arterial-high | 90.4 % | 90.4 % (90.4 %) | 27,648 / 30,346 | 0 | 622 | 622 | 2,196 | 8,792 | 640.7 |
+| arterial-base, bridge sidewalks | 97.5 % | 94.8 % (94.7 %) | 24,153 / 30,346 | 2,779 | 5,882 | 7,088 | 7,614 | 19,110 | 640.6 |
+| arterial-high, bridge sidewalks | 97.8 % | 97.8 % (97.8 %) | 27,701 / 30,346 | 0 | 623 | 623 | 2,196 | 9,011 | 640.7 |
+| bottleneck, fixed (arterial-high) | 90.4 % | 90.4 % (90.4 %) | 27,651 / 30,346 | 0 | 1,525 | 1,525 | 3,621 | 9,519 | 2,346.5 |
+| bottleneck, dynamic | 90.4 % | 90.4 % (90.4 %) | 27,648 / 30,346 | 0 | 632 | 632 | 2,223 | 9,125 | 686.3 |
+| bottleneck + second crossing, dynamic | 90.4 % | 90.4 % (90.4 %) | 27,648 / 30,346 | 0 | 627 | 627 | 2,203 | 8,995 | 648.6 |
+| closure, fixed | 90.4 % | 90.4 % (90.4 %) | 27,650 / 30,346 | 0 | 6,731 | 6,731 | 10,405 | 14,853 | 12,835.2 |
+| closure, dynamic | 90.4 % | 90.4 % (90.5 %) | 27,655 / 30,346 | 0 | 3,671 | 3,671 | 6,151 | 11,297 | 864.1 |
+| epoch 1 (rerun growth step), arterial-high | 90.2 % | 90.2 % (90.4 %) | 27,456 / 30,102 | 0 | 596 | 596 | 2,165 | 8,740 | 639.0 |
+
+Unmet transit demand by cause (v2; replaces the "capacity: still queued at 24:00" and "stranded"
+rows of Section D):
+
+| Run | no stop within 900 s walk | no line connection | no run after the release | stranded after the last run left (replanned, no itinerary) | returns of unreachable outward legs |
+|---|---|---|---|---|---|
+| original24 | 14,071 | 401 | 289 | 412 | 14,472 |
+| k12paired48 | 5,068 | 4,177 | 567 | 5,245 | 9,242 |
+| arterial-base | 1,197 | 410 | 116 | 3,056 | 1,406 |
+| targeted (chain 1) | 1,197 | 220 | 0 | 0 | 1,301 |
+| arterial-high | 1,197 | 205 | 0 | 0 | 1,296 |
+
+What changed. Nobody waits at a stop after the last run of the line any more: the persons left
+behind by full last runs (and the 24 paired runs of k12paired48, each a single run) replan from
+the stop on the timetable and, finding no itinerary, are stranded; in arterial-base 95 of the
+3,151 who replanned found another itinerary. Completion moves by at most 0.1 point except epoch 1
+(Section P, LUTI below); arterial-high, the targeted service and every intervention run change by
+seconds (queue order and same-step arrivals). The waits including unfinished persons show what
+the completed-only statistic hid in arterial-base (7,453 s against 6,086 s). The conclusions of
+Sections D, E, F, M stand: the capacity cause in arterial-base is now "stranded after the last
+run" (3,056 outward persons) instead of "still queued at 24:00"; arterial-high and the targeted
+service leave nobody behind.
+
+Top-level ledger (arterial-base): `persons.completed` = [71,370, 746, 0, 32,482] of
+[71,370, 746, 0, 47,884] requested (87.2 %), `persons.unreachable[3]` = 11,899;
+`product.bus` = 402 runs, 8,040 road legs, 34,471 boardings and as many alightings.
+
+Restart (v2): the three saved states (base 08:30, arterial-base 08:30, dynamic closure 07:30;
+on board 919, 557, 423; waiting at a transfer 242, 544, 169) resume in a fresh process to the
+uninterrupted v2 digests bit for bit. The car-only reference is unchanged (same digests as v1).
+Node-first source waits (Section K) are unchanged to within the run-to-run differences above
+(maxima: cars 12,232 s with the fixed-route bottleneck, 23,133 s and 15,123 s under the fixed and
+dynamic closure; bus pull-outs 11,289 s, 20,020 s and 17,954 s; 63 % of the bus legs' road delay at
+sources in the dynamic closure).
+
+*LUTI rerun.* The growth step on the v2 arterial-high day selects the same 9 blocks, but two blocks
+with nearly equal expected accessibility swap ranks (blocks 15 and 29, ranks 210 and 209): block 15
+receives 176 residents instead of 80 and block 29 29 instead of 125. The next city therefore differs
+(7fdd0f66 instead of 91eaef8a; 101,000 residents either way), and epoch 1 completes 90.2 % of
+120,400 person-legs (transit 27,456 of 30,102). The growth rule's site ranking is sensitive to
+small accessibility differences between near-equal blocks; a tie tolerance or a smoother
+allocation would be a property of the growth model, which this round does not change.
+
+River and Coastal (v2; v1 completion in parentheses):
+
+| Run | Supported | Completed (v1) | Transit completed / requested | Stranded after the last run | Transit wait mean s, completed | Transit wait mean s, incl. unfinished | Transit door to door mean s | Persons denied | Car outward mean s |
+|---|---|---|---|---|---|---|---|---|---|
+| River walk + bike | 67.4 % | 67.4 % (67.4 %) | 0 / 30,022 | 0 | | | | 0 | 675.9 |
+| River original24 | 68.3 % | 67.6 % (67.6 %) | 335 / 30,022 | 370 | 23,370 | 33,199 | 25,565 | 643 | 675.9 |
+| River arterial-base | 87.1 % | 86.1 % (86.0 %) | 22,456 / 30,022 | 1,199 | 4,612 | 5,104 | 6,437 | 13,487 | 676.0 |
+| River targeted (chain 2) | 87.3 % | 87.2 % (87.2 %) | 23,841 / 30,022 | 17 | 1,894 | 1,899 | 3,624 | 8,130 | 676.1 |
+| River arterial-high | 87.3 % | 87.3 % (87.3 %) | 23,940 / 30,022 | 0 | 638 | 638 | 2,279 | 5,363 | 676.2 |
+| Coastal walk + bike | 75.0 % | 75.0 % (75.0 %) | 0 / 25,008 | 0 | | | | 0 | 620.6 |
+| Coastal original24 | 76.0 % | 75.2 % (75.2 %) | 209 / 25,008 | 425 | 19,897 | 29,922 | 22,054 | 580 | 620.6 |
+| Coastal arterial-base | 95.5 % | 94.2 % (94.1 %) | 19,182 / 25,008 | 1,186 | 5,685 | 6,406 | 7,480 | 12,633 | 620.7 |
+| Coastal targeted (chain 5) | 95.5 % | 94.7 % (94.6 %) | 19,678 / 25,008 | 808 | 4,914 | 5,412 | 6,683 | 11,624 | 620.7 |
+| Coastal arterial-high | 96.1 % | 96.1 % (96.1 %) | 21,150 / 25,008 | 0 | 1,667 | 1,667 | 3,321 | 6,193 | 620.7 |
+
+The targeted candidate keeps its verdicts under v2: it matches arterial-high in Valley (90.4 %,
+4,933 instead of 6,598 bus-km), nearly so in River (87.2 % against 87.3 %; 17 persons stranded
+after the last run), and fails in Coastal (94.7 % against 96.1 %; 808 persons stranded after the
+last run, where v1 left 846 waiting at the end of the day).
+
+Cost of the reruns (lane `w`, 26 runs, a growth step and 3 save/resume pairs, up to four lanes
+in parallel): Valley 12.0-14.1 s per day, River 50.4-53.7 s, Coastal 31.2-31.5 s; peak RSS
+unchanged (0.60, 3.13 and 1.56 GiB); about 12 minutes of wall time in all.
