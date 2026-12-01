@@ -1,0 +1,258 @@
+{
+  "schema": "akm4-e8-sealed-dictionary-v1",
+  "authority": "448c2c2984e72378dd79344b715c85f3801795f9",
+  "baseline": "0c6968f44a27cb1e7421ecfa017a8fd9c6007e2b",
+  "status": "PARTIAL_INPUT_ROW_BLOCKER_REMOVED_JUNCTION_BUDGET_BLOCKED",
+  "scope": "same exact original source and physics, no next accepted tick",
+  "census": {
+    "scope": "independent wire offset and decoded Access block census; not full checkpoint validation",
+    "time_s": 25760.0,
+    "identity": "native-whole-v1:b9ae726dc88fce21a5c51ec590a42c83c7dc8c317e97040b791dfdcbcdf9224d:6442450944:bounded_bytes_v1:retained_capacity_v3",
+    "road_rows": 95601045,
+    "road_packets": 1648696,
+    "event_rows": 42767589,
+    "journey_offset": 2133512401,
+    "stages": [
+      {
+        "name": "entry",
+        "blocks": 9078,
+        "rows": 2323726,
+        "mass_unique_sum": 1514147,
+        "mass_constant_blocks": 0,
+        "birth_unique_sum": 14773,
+        "birth_constant_blocks": 4196,
+        "delay_unique_sum": 47853,
+        "delay_constant_blocks": 0,
+        "compact_candidates": 9078,
+        "all_columns_net_lower": 35046852,
+        "delay_only_net_lower": 14721330
+      },
+      {
+        "name": "egress",
+        "blocks": 36396,
+        "rows": 9317329,
+        "mass_unique_sum": 9249713,
+        "mass_constant_blocks": 0,
+        "birth_unique_sum": 1289708,
+        "birth_constant_blocks": 0,
+        "delay_unique_sum": 173324,
+        "delay_constant_blocks": 1466,
+        "compact_candidates": 36396,
+        "all_columns_net_lower": 114083210,
+        "delay_only_net_lower": 59177339
+      },
+      {
+        "name": "internal",
+        "blocks": 284,
+        "rows": 72558,
+        "mass_unique_sum": 50955,
+        "mass_constant_blocks": 0,
+        "birth_unique_sum": 516,
+        "birth_constant_blocks": 112,
+        "delay_unique_sum": 28560,
+        "delay_constant_blocks": 0,
+        "compact_candidates": 284,
+        "all_columns_net_lower": 848422,
+        "delay_only_net_lower": 243578
+      }
+    ],
+    "stage_end": 2508348049
+  },
+  "source": {
+    "identity_equal": true,
+    "canonical_equal": true,
+    "checkpoint_equal": true,
+    "ledger_equal": true,
+    "road_records_equal": true,
+    "packed": {
+      "dynamic_bytes": 425041840,
+      "egress": 9317329,
+      "enter": 2323726,
+      "history": 3590452,
+      "history_bytes": 86515232,
+      "internal": 72558,
+      "nonempty_histories": 20939,
+      "stage_bytes": [
+        67156432,
+        269272480,
+        2097696
+      ]
+    },
+    "dictionary": {
+      "dynamic_bytes": 280813880,
+      "egress": 9317329,
+      "enter": 2323726,
+      "history": 3590452,
+      "history_bytes": 86515232,
+      "internal": 72558,
+      "nonempty_histories": 20939,
+      "stage_bytes": [
+        36577768,
+        156359872,
+        1361008
+      ]
+    },
+    "sealed_blocks": [
+      9077,
+      36395,
+      283
+    ],
+    "actual_saved_bytes": 144227960
+  },
+  "frontier": {
+    "previous_failure": {
+      "kind": "Resource",
+      "message": "packet state budget"
+    },
+    "previous_row_limit": 93789212,
+    "previous_max_journey": 429124528,
+    "current_failure": {
+      "kind": "Resource",
+      "message": "packet junction budget"
+    },
+    "current_row_limit": 102514821,
+    "current_road_allowance": 4920711423,
+    "current_max_journey": 289514792,
+    "input_rows": 95601045,
+    "input_guard_passed": true,
+    "event_budget": 20000,
+    "original_exact_accepted_steps": 0,
+    "frontier_s": 25760.0,
+    "rollback_checkpoint_equal": true,
+    "rollback_canonical_equal": true,
+    "rollback_ledger_equal": true
+  },
+  "failed_execution": {
+    "time_s": 25760.0,
+    "wall_s": 61.127426901,
+    "advance_s": 21.287399528999998,
+    "peak_rss_bytes": 2920796160,
+    "failure": {
+      "kind": "Resource",
+      "message": "packet junction budget"
+    },
+    "checkpoint_sha256": "ea388708088a981f7ec39818bb1acd720c2e4d7e802e1ed3f2cdfe3f75f841e2",
+    "canonical_logical_sha256": "ba27bd20310cb1695750d716648151c31b3b6e572c66ea30a802e35104eebbf1",
+    "recorded_byte_guard_exceedances": 0
+  },
+  "finite_theory": {
+    "ternary_words": 9840,
+    "row_checks": 73812,
+    "cardinality_checks": 65536,
+    "deficit": 86967945,
+    "minimum_per_owner": 28989315
+  },
+  "benchmark": [
+    {
+      "mode": "census1",
+      "measurements_ns": [
+        353479184,
+        352956371,
+        341888118,
+        359894839,
+        416392533
+      ],
+      "median_ns": 353479184,
+      "min_ns": 341888118,
+      "max_ns": 416392533
+    },
+    {
+      "mode": "census4",
+      "measurements_ns": [
+        308843815,
+        268352285,
+        263904377,
+        273392502,
+        290157510
+      ],
+      "median_ns": 273392502,
+      "min_ns": 263904377,
+      "max_ns": 308843815
+    },
+    {
+      "mode": "dict",
+      "measurements_ns": [
+        57230898,
+        75316782,
+        92681235,
+        57791030,
+        59569143
+      ],
+      "median_ns": 59569143,
+      "min_ns": 57230898,
+      "max_ns": 92681235
+    },
+    {
+      "mode": "dict-avx",
+      "measurements_ns": [
+        58626716,
+        58409574,
+        59851839,
+        60873817,
+        62137393
+      ],
+      "median_ns": 59851839,
+      "min_ns": 58409574,
+      "max_ns": 62137393
+    },
+    {
+      "mode": "packed",
+      "measurements_ns": [
+        26291236,
+        26686706,
+        27953628,
+        27049634,
+        26841890
+      ],
+      "median_ns": 26841890,
+      "min_ns": 26291236,
+      "max_ns": 27953628
+    }
+  ],
+  "verification": {
+    "core_pass": 372,
+    "core_ignored": 3,
+    "audit_pass": 3,
+    "control_pass": 26,
+    "frontend_pass": 18,
+    "frontend_subtests": 2,
+    "native_census_worker_parity": true,
+    "python_census_full_semantic_parity": true,
+    "original_fixture_wire_parity": true,
+    "sealed_full_block_wire_parity": true,
+    "avx_lanes": 8388608,
+    "native_subagent": "NOT_RUN_NO_TOOL",
+    "full_ci": false
+  },
+  "original_v03": {
+    "frontier_s": 25760,
+    "full_days": 0,
+    "required_days": 9,
+    "refinement_runs": 0,
+    "required_refinements": 3
+  },
+  "original_physics_unchanged": true,
+  "original_quota_formula_unchanged": true,
+  "original_caps_unchanged": true,
+  "remaining_nodes": [
+    "E1",
+    "E8",
+    "E9"
+  ],
+  "actionable_nodes": [
+    "E1",
+    "E8"
+  ],
+  "new_nodes": 0,
+  "release_accepted": false,
+  "limitations": [
+    "no new committed city tick",
+    "new junction iteration blocker, not measured candidate25770 row count",
+    "no per-junction branch attribution",
+    "dictionary construction and decode slower in fixed stage workload",
+    "AVX actual but no speed gain",
+    "not full checkpoint validation by census",
+    "other Python archival calculations retained",
+    "no general bounded state/full day proof"
+  ]
+}
