@@ -3737,3 +3737,17 @@ pub(crate) fn advance_akm_tick(
     journey.clear_call_storage_accounting();
     result
 }
+
+// QIM audit (research/qim-structural-audit-20261201): read-only exports of the
+// immutable service/journey registries consumed by the separate QIM identity.
+// No original state, transition or checkpoint is modified.
+impl NativeServiceCore {
+    pub(crate) fn qim_export(&self) -> (Vec<Bus>, Vec<Person>, Vec<Source>, Vec<Source>) {
+        (self.buses.clone(), self.people.clone(), self.freight.clone(), self.cars.clone())
+    }
+}
+impl NativeJourneyCore {
+    pub(crate) fn qim_service_meta(&self) -> (Vec<SharedBusMeta>, Vec<SharedFreightMeta>) {
+        (self.bus.clone(), self.freight.clone())
+    }
+}

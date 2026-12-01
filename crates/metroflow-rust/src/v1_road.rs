@@ -29,6 +29,8 @@ mod v1_rank_projection;
 mod v1_ready_rank;
 #[path = "v1_e8_resident.rs"]
 mod v1_e8_resident;
+#[path = "v1_qim_road.rs"]
+pub(crate) mod v1_qim_road;
 #[cfg(feature="native-cli")]
 #[path = "v1_e8_prefix.rs"]
 mod v1_e8_prefix;

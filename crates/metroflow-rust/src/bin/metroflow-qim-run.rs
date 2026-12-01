@@ -1,0 +1,101 @@
+//! QIM research identity runner (qim-engine-v0 + qim-road-v0).
+//! usage: metroflow-qim-run MANIFEST END_S RECEIPT [DIGEST_TIMES_CSV] [v03-bulk|spatial-queue]
+//! Builds the unchanged original V03 registry from MANIFEST, runs the separate QIM
+//! law from t=0 to END_S and writes a JSON receipt. It never writes an original
+//! checkpoint and never touches the original acceptance lane.
+use _metroflow_rust::{qim_resume_state, qim_save_state, run_qim_native};
+use serde_json::json;
+use sha2::{Digest, Sha256};
+use std::fs::{File, OpenOptions};
+use std::io::{BufReader, Read};
+use std::path::Path;
+use std::time::Instant;
+
+fn digest(path: &Path) -> std::io::Result<String> {
+    let mut file = File::open(path)?;
+    let mut buf = vec![0; 1 << 20];
+    let mut hash = Sha256::new();
+    loop {
+        let n = file.read(&mut buf)?;
+        if n == 0 {
+            break;
+        }
+        hash.update(&buf[..n]);
+    }
+    Ok(format!("{:x}", hash.finalize()))
+}
+fn rss() -> Option<u64> {
+    std::fs::read_to_string("/proc/self/status")
+        .ok()?
+        .lines()
+        .find_map(|s| s.strip_prefix("VmHWM:"))?
+        .split_whitespace()
+        .next()?
+        .parse::<u64>()
+        .ok()?
+        .checked_mul(1024)
+}
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let a: Vec<String> = std::env::args().collect();
+    // --save MANIFEST AT_S LAW STATE_OUT RECEIPT | --resume MANIFEST STATE_IN END_S LAW RECEIPT
+    if a.get(1).is_some_and(|x| x == "--save" || x == "--resume") {
+        if a.len() != 7 {
+            return Err("usage: --save MANIFEST AT_S LAW STATE_OUT RECEIPT | --resume MANIFEST STATE_IN END_S LAW RECEIPT".into());
+        }
+        let started = Instant::now();
+        if Path::new(&a[6]).exists() {
+            return Err("output exists".into());
+        }
+        let manifest_hash = digest(Path::new(&a[2]))?;
+        let input: serde_json::Value = serde_json::from_reader(BufReader::new(File::open(&a[2])?))?;
+        let mut out = if a[1] == "--save" {
+            if Path::new(&a[5]).exists() {
+                return Err("state output exists".into());
+            }
+            qim_save_state(input, a[3].parse()?, &a[4], &a[5]).map_err(|e| e.to_string())?
+        } else {
+            qim_resume_state(input, &a[3], a[4].parse()?, &a[5]).map_err(|e| e.to_string())?
+        };
+        out["schema"] = json!("metroflow_qim_restart_receipt_v0");
+        out["mode"] = json!(a[1]);
+        out["manifest_sha256"] = json!(manifest_hash);
+        out["executable_sha256"] = json!(digest(&std::env::current_exe()?)?);
+        out["peak_rss_bytes"] = json!(rss());
+        out["wall_s"] = json!(started.elapsed().as_secs_f64());
+        serde_json::to_writer_pretty(OpenOptions::new().write(true).create_new(true).open(&a[6])?, &out)?;
+        println!("{}", serde_json::to_string(&json!({"mode": a[1], "state_digests": out["state_digests"], "sha256": out["sha256"], "wall_s": out["wall_s"]}))?);
+        return Ok(());
+    }
+    if !(4..=6).contains(&a.len()) {
+        return Err("usage: metroflow-qim-run MANIFEST END_S RECEIPT [DIGEST_TIMES_CSV] [v03-bulk|spatial-queue]".into());
+    }
+    let started = Instant::now();
+    if Path::new(&a[3]).exists() {
+        return Err("output exists".into());
+    }
+    let manifest_hash = digest(Path::new(&a[1]))?;
+    let input: serde_json::Value = serde_json::from_reader(BufReader::new(File::open(&a[1])?))?;
+    let end: f64 = a[2].parse()?;
+    let times: Vec<f64> = match a.get(4) {
+        Some(s) if !s.is_empty() => s.split(',').map(|x| x.trim().parse::<f64>()).collect::<Result<_, _>>()?,
+        _ => Vec::new(),
+    };
+    let law = a.get(5).map(String::as_str).unwrap_or("v03-bulk");
+    let mut out = run_qim_native(input, end, &times, law).map_err(|e| e.to_string())?;
+    if digest(Path::new(&a[1]))? != manifest_hash {
+        return Err("manifest changed".into());
+    }
+    out["schema"] = json!("metroflow_qim_receipt_v0");
+    out["manifest_sha256"] = json!(manifest_hash);
+    out["executable_sha256"] = json!(digest(&std::env::current_exe()?)?);
+    out["peak_rss_bytes"] = json!(rss());
+    out["wall_s"] = json!(started.elapsed().as_secs_f64());
+    out["threads"] = json!(1);
+    out["python_runtime_dependency"] = json!("none");
+    serde_json::to_writer_pretty(OpenOptions::new().write(true).create_new(true).open(&a[3])?, &out)?;
+    let short = json!({"time_s": out["time_s"], "wall_s": out["wall_s"], "peak_rss_bytes": out["peak_rss_bytes"],
+        "max_atoms_on_road": out["max_atoms_on_road"], "max_node_iterations_per_step": out["max_node_iterations_per_step"],
+        "persons": out["persons"], "vehicles": out["vehicles"]});
+    println!("{}", serde_json::to_string(&short)?);
+    Ok(())
+}

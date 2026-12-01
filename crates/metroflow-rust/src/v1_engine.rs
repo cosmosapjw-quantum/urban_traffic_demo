@@ -3269,3 +3269,11 @@ pub fn compare_native_rank_states(left:serde_json::Value,right:serde_json::Value
 mod v1_akm_engine;
 #[cfg(feature="akm-research")]
 pub use v1_akm_engine::{run_akm_native,akm_support_audit};
+
+// QIM structural audit (research/qim-structural-audit-20261201): separate research
+// identity that reuses this engine only as an immutable registry.
+#[cfg(feature="native-cli")]
+#[path="v1_qim_engine.rs"]
+mod v1_qim_engine;
+#[cfg(feature="native-cli")]
+pub use v1_qim_engine::{run_qim_native,qim_save_state,qim_resume_state};
