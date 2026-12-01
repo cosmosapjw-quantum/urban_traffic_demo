@@ -38,3 +38,4 @@ pub mod k04_audit;
 pub mod k05_audit;
 
 pub mod k06_audit;
+pub mod k06_receipt_audit;

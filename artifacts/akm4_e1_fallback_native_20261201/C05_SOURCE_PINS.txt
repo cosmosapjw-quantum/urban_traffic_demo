@@ -1,0 +1,5 @@
+ce1098aa9ac22a94a3cbfbde9b2ad140e369d2f291651633f3ddcd41f53aef9c  crates/metroflow-headless/src/k06_receipt_audit.rs
+43ad3abf14ce1376144356ace0b0e83d6d9bfff6cf2fecc70328e4ffc6d62cdc  crates/metroflow-headless/src/akm4_footprint/midpoint/affine.rs
+eaa9dcf589bd128b45767080e1faf370a6ebf07e27c5ef4978ced65369b5b3fc  crates/metroflow-headless/src/akm4_footprint/midpoint.rs
+aac8f31db220f04b7233fc0443e8df8a7617ae889d7a21b1647faaf8b15c2d16  crates/metroflow-headless/src/bin/metroflow-akm3-k06.rs
+19ba60736bcadeef0c2ac24e4c51df0bcaf5d4cd8282cbbbac8165dce5bc2ad0  crates/metroflow-headless/src/lib.rs

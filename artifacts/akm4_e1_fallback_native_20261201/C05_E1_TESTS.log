@@ -1,0 +1,25 @@
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (target/debug/deps/metroflow_headless-b3f9ffb48017280c)
+
+running 10 tests
+test akm4_footprint::midpoint::affine::exact_closed_contact_chain_uses_zero_series ... ok
+test akm4_footprint::midpoint::affine::exact_contact_rule_does_not_freeze_positive_gap ... ok
+test akm4_footprint::midpoint::affine::tests::affine_stationary_obstacle_exact ... ok
+test akm4_footprint::midpoint::affine::tests::refinement_cap_branch_shortens_and_uses_selected_duration ... ok
+test akm4_footprint::midpoint::affine::tests::refinement_global_lattice_keeps_offgrid_boundaries ... ok
+test akm4_footprint::midpoint::affine::tests::refinement_step_bound_matches_the_registered_finite_fixture ... ok
+test akm4_footprint::midpoint::affine::tests::refinement_preserves_exact_contact_and_positive_gap ... ok
+test akm4_footprint::midpoint::affine::tests::refinement_rejects_invalid_depth_denominator_and_clock ... ok
+test akm4_footprint::midpoint::affine::tests::affine_trial_monotone_and_ambiguous_cap_fallback ... ok
+test akm4_footprint::midpoint::affine::tests::affine_junction_actual_consumers ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 223 filtered out; finished in 0.01s

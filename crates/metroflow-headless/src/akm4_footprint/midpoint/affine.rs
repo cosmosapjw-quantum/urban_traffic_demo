@@ -214,6 +214,103 @@ struct Audit {
     max_branch_residual: f64,
     max_roundoff_projection: f64,
 }
+#[derive(Default, Debug, Serialize)]
+struct RefinementAudit {
+    max_depth: u32,
+    fine_quantum_ticks: u64,
+    step_bound: u64,
+    actual_steps: u64,
+    selected_depth_histogram: [u64; 5],
+    build_attempts_by_depth: [u64; 5],
+    build_attempts: u64,
+    shortened_steps: u64,
+    fallback_max_full_ticks: u64,
+    fallback_max_duration_ticks: u64,
+    fallback_max_duration_s: f64,
+    fallback_independent_rk4_checks: u64,
+    fallback_sampled_first_steps: u64,
+    max_fallback_rk4_difference: f64,
+}
+
+fn validate_refinement(d: u64, depth: u32) -> Res<()> {
+    need(
+        [4, 8, 16, 64, 256].contains(&d),
+        "registered affine denominator",
+    )?;
+    need(
+        [0, 2, 4].contains(&depth),
+        "registered affine refinement depth 0/2/4",
+    )?;
+    let divisor = 1u64 << depth;
+    need(
+        (MICRO / d) % divisor == 0 && MICRO / d / divisor > 0,
+        "affine refinement lattice divisibility",
+    )
+}
+
+/// Duration to the next GLOBAL dyadic boundary, including off-grid event starts.
+fn lattice_full(tick: u64, macrostep: u64, depth: u32, end: u64) -> Res<u64> {
+    need(depth <= 4, "affine lattice depth")?;
+    need(
+        macrostep > 0 && end % macrostep == 0 && tick < end,
+        "affine lattice clock domain",
+    )?;
+    let divisor = 1u64 << depth;
+    need(
+        macrostep % divisor == 0 && macrostep / divisor > 0,
+        "affine lattice quantum",
+    )?;
+    let quantum = macrostep / divisor;
+    let boundary = (tick / quantum)
+        .checked_add(1)
+        .and_then(|n| n.checked_mul(quantum))
+        .ok_or_else(|| "affine lattice clock overflow".to_string())?;
+    let full = boundary.min(end) - tick;
+    need(full > 0, "affine lattice must advance")?;
+    Ok(full)
+}
+
+fn refinement_step_bound(c: Case, d: u64, depth: u32, owners: usize) -> Res<u64> {
+    validate_refinement(d, depth)?;
+    need(owners <= 8, "affine refinement finite-owner domain")?;
+    // At most three new physical flags and one grant per owner, plus the
+    // reopening closing boundary and a final horizon receiving exception.
+    let event_bound = 4 * owners as u64 + u64::from(c == Case::Reopening) + 1;
+    H.checked_mul(d)
+        .and_then(|n| n.checked_mul(1u64 << depth))
+        .and_then(|n| n.checked_add(event_bound))
+        .ok_or_else(|| "affine refinement step bound overflow".to_string())
+}
+
+fn select_flow(
+    s: &ESim,
+    macrostep: u64,
+    end: u64,
+    max_depth: u32,
+    refinement: &mut RefinementAudit,
+) -> Res<(u64, Option<Flow>, u32, u64)> {
+    need(
+        [0, 2, 4].contains(&max_depth),
+        "registered affine refinement depth 0/2/4",
+    )?;
+    let coarse_full = lattice_full(s.t, macrostep, 0, end)?;
+    for depth in 0..=max_depth {
+        let full = if depth == 0 {
+            coarse_full
+        } else {
+            lattice_full(s.t, macrostep, depth, end)?
+        };
+        refinement.build_attempts += 1;
+        refinement.build_attempts_by_depth[depth as usize] += 1;
+        // Rejected attempts retain no flow. Only this selected table survives.
+        let flow = Flow::build(s, full as f64 / MICRO as f64);
+        if flow.is_some() || depth == max_depth {
+            return Ok((full, flow, depth, coarse_full));
+        }
+    }
+    Err("affine refinement selection exhausted".into())
+}
+
 fn trial(s: &mut ESim, flow: &Option<Flow>, ticks: u64, full: u64, a: &mut Audit) -> Res<Points> {
     s.work.trials += 1;
     let t = ticks as f64 / MICRO as f64;
@@ -265,15 +362,29 @@ fn compare_points(x: &Points, y: &Points) -> f64 {
         .fold(0., f64::max)
 }
 fn one_affine(c: Case, d: u64, check: bool) -> Res<(Receipt1, Audit)> {
-    need(
-        [4, 8, 16, 64, 256].contains(&d),
-        "registered affine denominator",
-    )?;
+    let (receipt, audit, _) = solve_affine(c, d, check, 0, false)?;
+    Ok((receipt, audit))
+}
+
+fn solve_affine(
+    c: Case,
+    d: u64,
+    check: bool,
+    max_depth: u32,
+    diagnose_fallback: bool,
+) -> Res<(Receipt1, Audit, RefinementAudit)> {
+    validate_refinement(d, max_depth)?;
     let mut s = ESim::new(c, Method::Event, d.min(64), true)?;
     s.den = d;
     let mut a = Audit::default();
     let end = H * MICRO;
     let macrostep = MICRO / d;
+    let mut refinement = RefinementAudit {
+        max_depth,
+        fine_quantum_ticks: macrostep / (1u64 << max_depth),
+        step_bound: refinement_step_bound(c, d, max_depth, s.owners.len())?,
+        ..RefinementAudit::default()
+    };
     while s.t < end {
         if s.owners.iter().all(|o| o.done.is_some()) {
             let val = s.rank_totals();
@@ -283,9 +394,21 @@ fn one_affine(c: Case, d: u64, check: bool) -> Res<(Receipt1, Audit)> {
             s.t = end;
             break;
         }
+        need(
+            s.work.steps < refinement.step_bound,
+            "affine refinement step bound exceeded",
+        )?;
         s.grant()?;
-        let full = ((s.t / macrostep + 1) * macrostep).min(end) - s.t;
-        let flow = Flow::build(&s, full as f64 / MICRO as f64);
+        let (full, flow, depth, coarse_full) =
+            select_flow(&s, macrostep, end, max_depth, &mut refinement)?;
+        need(
+            full <= coarse_full && (s.t + full) % refinement.fine_quantum_ticks == 0,
+            "affine selected global lattice boundary",
+        )?;
+        refinement.selected_depth_histogram[depth as usize] += 1;
+        refinement.shortened_steps += u64::from(full < coarse_full);
+        // Keep both this selected flow and its actual full duration fixed
+        // through every event query; full is not the coarse quantum.
         let mut dt = full;
         let mut p = trial(&mut s, &flow, dt, full, &mut a)?;
         let mut localized = false;
@@ -333,9 +456,42 @@ fn one_affine(c: Case, d: u64, check: bool) -> Res<(Receipt1, Audit)> {
             }
         } else {
             a.fallback_steps += 1;
+            refinement.fallback_max_full_ticks = refinement.fallback_max_full_ticks.max(full);
+            refinement.fallback_max_duration_ticks = refinement.fallback_max_duration_ticks.max(dt);
+            if diagnose_fallback
+                && check
+                && (a.fallback_steps <= 16 || localized || s.work.steps % 257 == 0)
+            {
+                let oracle = independent_rk4(&s, dt as f64 / MICRO as f64);
+                need(
+                    p.iter()
+                        .flatten()
+                        .chain(oracle.iter().flatten())
+                        .all(|x| x.is_finite()),
+                    "nonfinite fallback independent RK4 diagnostic",
+                )?;
+                let error = compare_points(&p, &oracle);
+                need(error.is_finite(), "nonfinite fallback RK4 difference")?;
+                refinement.fallback_independent_rk4_checks += 1;
+                refinement.fallback_sampled_first_steps += u64::from(a.fallback_steps <= 16);
+                refinement.max_fallback_rk4_difference =
+                    refinement.max_fallback_rk4_difference.max(error);
+                // Diagnostic only: no new error threshold or acceptance gate.
+            }
         }
         s.commit(dt, p, check && flow.is_none())?;
     }
+    refinement.actual_steps = s.work.steps;
+    refinement.fallback_max_duration_s =
+        refinement.fallback_max_duration_ticks as f64 / MICRO as f64;
+    need(
+        refinement.actual_steps <= refinement.step_bound
+            && refinement.selected_depth_histogram.iter().sum::<u64>() == s.work.steps
+            && refinement.build_attempts_by_depth.iter().sum::<u64>() == refinement.build_attempts
+            && refinement.build_attempts <= (u64::from(max_depth) + 1) * s.work.steps
+            && refinement.fallback_independent_rk4_checks <= a.fallback_steps,
+        "affine refinement accounting",
+    )?;
     need(
         s.common.len() == H as usize * 4 + 1,
         "affine common coverage",
@@ -364,7 +520,12 @@ fn one_affine(c: Case, d: u64, check: bool) -> Res<(Receipt1, Audit)> {
     Ok((
         Receipt1 {
             case: c,
-            method: "affine_flow".into(),
+            method: if max_depth == 0 {
+                "affine_flow"
+            } else {
+                "affine_refined_flow"
+            }
+            .into(),
             den: d,
             source,
             source_rank: total,
@@ -376,6 +537,7 @@ fn one_affine(c: Case, d: u64, check: bool) -> Res<(Receipt1, Audit)> {
             work: value(s.work)?,
         },
         a,
+        refinement,
     ))
 }
 fn group(c: Case) -> Res<Value> {
@@ -412,6 +574,66 @@ pub(super) fn matrix(threads: usize) -> Res<Value> {
         "groups":groups,"release_accepted":false}),
     )
 }
+fn refine_group(c: Case, configurations: &[(u64, u32)]) -> Res<Value> {
+    let reference = one_mode(c, Method::Rk4, 256, false, true)?;
+    let mut arms = Vec::with_capacity(configurations.len());
+    for &(d, max_depth) in configurations {
+        let baseline = if d == 256 {
+            None
+        } else {
+            Some(one_mode(c, Method::Event, d, false, true)?)
+        };
+        match solve_affine(c, d, true, max_depth, true) {
+            Ok((r, a, refinement)) => arms.push(json!({
+                "den":d,"status":"executed","against_rk4":compare1(&r,&reference),
+                "baseline_against_rk4":baseline.as_ref().map(|b|compare1(b,&reference)),
+                "against_midpoint":baseline.as_ref().map(|b|compare1(&r,b)),
+                "audit":a,"receipt":r,"refinement":refinement
+            })),
+            Err(e) => arms.push(json!({
+                "den":d,"status":"failed","error":e,"refinement":{"max_depth":max_depth}
+            })),
+        }
+    }
+    Ok(json!({"case":c,"ordered_rk4_reference":reference,"arms":arms}))
+}
+
+pub(super) fn refine_probe() -> Res<Value> {
+    let groups = vec![
+        refine_group(Case::Diverge, &[(16, 0), (16, 2), (16, 4)])?,
+        refine_group(Case::Blocked, &[(16, 4)])?,
+    ];
+    Ok(json!({
+        "schema":"akm4-e1-affine-refine-probe-v0","microticks_per_s":MICRO,
+        "scope":"four fixed arms; global dyadic certification with unchanged midpoint fallback, physical law, event clock and raw observers",
+        "fallback_diagnostic":"first 16 fallback steps plus localized or steps divisible by 257; independent 16-substep scalar RK4; normalized SI difference, no new acceptance threshold",
+        "groups":groups,"release_accepted":false
+    }))
+}
+
+pub(super) fn refine_matrix(threads: usize, depth: u32) -> Res<Value> {
+    need([1, 2, 4].contains(&threads), "threads 1/2/4")?;
+    validate_refinement(4, depth)?;
+    let configurations = [4u64, 8, 16, 64, 256].map(|d| (d, depth));
+    let pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(threads)
+        .build()
+        .map_err(|e| e.to_string())?;
+    let groups = pool.install(|| {
+        CASES
+            .par_iter()
+            .map(|&c| refine_group(c, &configurations))
+            .collect::<Res<Vec<_>>>()
+    })?;
+    Ok(json!({
+        "schema":"akm4-e1-affine-refine-v0","microticks_per_s":MICRO,
+        "scope":"same original W law; bounded global dyadic interval certification and unchanged midpoint fallback; no global binary64 event-order theorem",
+        "max_depth":depth,
+        "fallback_diagnostic":"first 16 fallback steps plus localized or steps divisible by 257; independent 16-substep scalar RK4; normalized SI difference, no new acceptance threshold",
+        "groups":groups,"release_accepted":false
+    }))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -420,6 +642,129 @@ mod tests {
             .expect("whole interval certified")
             .evaluate(1.)
     }
+    #[test]
+    fn refinement_global_lattice_keeps_offgrid_boundaries() {
+        let durations =
+            std::array::from_fn::<_, 5, _>(|depth| lattice_full(1, 16, depth as u32, 64).unwrap());
+        assert_eq!(durations, [15, 7, 3, 1, 1]);
+        for tick in [0, 1, 15, 16, 17, 63, 255, 256, 511, 1001, 1023] {
+            let mut previous = u64::MAX;
+            for depth in 0..=4 {
+                let full = lattice_full(tick, 256, depth, 1024).unwrap();
+                assert!(full > 0 && full <= previous);
+                assert_eq!((tick + full) % 16, 0);
+                assert!(tick + full <= 1024);
+                previous = full;
+            }
+        }
+    }
+
+    #[test]
+    fn refinement_cap_branch_shortens_and_uses_selected_duration() {
+        let mut s = ESim::new(Case::Merge, Method::Event, 4, false).unwrap();
+        s.owners.truncate(1);
+        s.grant().unwrap();
+        s.t = MICRO;
+        s.owners[0].x = 1.;
+        s.owners[0].v = 1.9;
+        let old = s.points();
+        let macrostep = MICRO / 4;
+        let mut diagnostic = RefinementAudit::default();
+        let (full, flow, depth, coarse) =
+            select_flow(&s, macrostep, H * MICRO, 4, &mut diagnostic).unwrap();
+        assert_eq!(coarse, MICRO / 4);
+        assert_eq!(depth, 3);
+        assert_eq!(full, MICRO / 32);
+        assert_eq!(diagnostic.build_attempts_by_depth, [1, 1, 1, 1, 0]);
+        assert_eq!(diagnostic.build_attempts, 4);
+        assert!(flow.is_some());
+        let ticks = full / 2;
+        let time = ticks as f64 / MICRO as f64;
+        let expected = [
+            old[0][0] + old[0][1] * time + time * time,
+            old[0][1] + 2. * time,
+        ];
+        let mut audit = Audit::default();
+        let p = trial(&mut s, &flow, ticks, full, &mut audit).unwrap();
+        for component in 0..2 {
+            assert!((p[0][component] - expected[component]).abs() <= 4e-15);
+        }
+        let wrong_scale = flow
+            .as_ref()
+            .unwrap()
+            .evaluate(ticks as f64 / coarse as f64);
+        assert!((p[0][0] - wrong_scale[0][0]).abs() > 1e-3);
+
+        // Depth 2 stops before a certifiable interval: the chosen shortened
+        // span must still use the unchanged midpoint duration family.
+        let mut diagnostic = RefinementAudit::default();
+        let (full, flow, depth, _) =
+            select_flow(&s, macrostep, H * MICRO, 2, &mut diagnostic).unwrap();
+        assert_eq!((full, depth), (MICRO / 16, 2));
+        assert!(flow.is_none());
+        let expected = s.midpoint_trial(full as f64 / MICRO as f64);
+        let p = trial(&mut s, &flow, full, full, &mut Audit::default()).unwrap();
+        assert_eq!(p, expected);
+    }
+
+    #[test]
+    fn refinement_rejects_invalid_depth_denominator_and_clock() {
+        for d in [0, 1, 3, 32, 512, u64::MAX] {
+            assert!(solve_affine(Case::Diverge, d, false, 4, false).is_err());
+        }
+        for depth in [1, 3, 5, 32, u32::MAX] {
+            assert!(solve_affine(Case::Diverge, 16, false, depth, false).is_err());
+        }
+        assert!(lattice_full(0, 0, 0, 64).is_err());
+        assert!(lattice_full(0, 16, 5, 64).is_err());
+        assert!(lattice_full(0, 3, 4, 63).is_err());
+        assert!(lattice_full(64, 16, 0, 64).is_err());
+        assert!(lattice_full(0, 16, 0, 65).is_err());
+        assert!(refine_matrix(3, 4).is_err());
+        assert!(refine_matrix(1, 3).is_err());
+    }
+
+    #[test]
+    fn refinement_step_bound_matches_the_registered_finite_fixture() {
+        assert_eq!(
+            refinement_step_bound(Case::Reopening, 16, 4, 8).unwrap(),
+            153634
+        );
+        assert_eq!(
+            refinement_step_bound(Case::Reopening, 256, 4, 8).unwrap(),
+            2457634
+        );
+        assert_eq!(
+            refinement_step_bound(Case::Diverge, 16, 4, 4).unwrap(),
+            153617
+        );
+        assert_eq!(refinement_step_bound(Case::Closed, 4, 0, 8).unwrap(), 2433);
+        assert!(refinement_step_bound(Case::Merge, 16, 4, 9).is_err());
+    }
+
+    #[test]
+    fn refinement_preserves_exact_contact_and_positive_gap() {
+        let mut s = ESim::new(Case::Closed, Method::Event, 4, false).unwrap();
+        let mut diagnostic = RefinementAudit::default();
+        let (full, flow, depth, _) =
+            select_flow(&s, MICRO / 4, H * MICRO, 4, &mut diagnostic).unwrap();
+        assert_eq!((full, depth), (MICRO / 4, 0));
+        assert_eq!(diagnostic.build_attempts, 1);
+        let flow = flow.unwrap();
+        assert_eq!(flow.len, 0);
+        assert_eq!(flow.evaluate(1.), s.points());
+
+        s.owners.truncate(2);
+        s.owners[1].x -= 1. / 1024.;
+        let mut diagnostic = RefinementAudit::default();
+        let (_, flow, depth, _) =
+            select_flow(&s, MICRO / 4, H * MICRO, 4, &mut diagnostic).unwrap();
+        assert_eq!(depth, 0);
+        let p = flow.unwrap().evaluate(1.);
+        assert_eq!(p[0], s.points()[0]);
+        assert!(p[1][0] > s.owners[1].x && p[1][1] > 0.);
+    }
+
     #[test]
     fn affine_stationary_obstacle_exact() {
         let mut s = ESim::new(Case::Closed, Method::Event, 4, false).unwrap();

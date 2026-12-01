@@ -934,6 +934,8 @@ fn bench1() -> Res<Value> {
 }
 pub fn command(a: &[String]) -> Res<Value> {
     match a {
+        [m] if m == "affine-refine-probe" => affine::refine_probe(),
+        [m,t,b] if m == "affine-refine-matrix" => affine::refine_matrix(t.parse().map_err(|_| "threads")?, b.parse().map_err(|_| "depth")?),
         [m,t] if m == "affine-matrix" => affine::matrix(t.parse().map_err(|_| "threads")?),
         [m,t] if m == "strict-matrix" => strict::matrix(t.parse().map_err(|_| "threads")?),
         [m] if m == "strict-analytic" => strict::analytic(),
@@ -951,7 +953,7 @@ pub fn command(a: &[String]) -> Res<Value> {
             parse_den(d)?,
             true,
         )?),
-        _ => Err("usage affine-matrix THREADS | strict-matrix THREADS | strict-analytic | conditional-matrix THREADS | conditional-k03-exact | matrix | matrix-scalar | matrix-parallel THREADS | capabilities | bench | analytic | run CASE grid|event|rk4 DEN".into()),
+        _ => Err("usage affine-refine-probe | affine-refine-matrix THREADS DEPTH | affine-matrix THREADS | strict-matrix THREADS | strict-analytic | conditional-matrix THREADS | conditional-k03-exact | matrix | matrix-scalar | matrix-parallel THREADS | capabilities | bench | analytic | run CASE grid|event|rk4 DEN".into()),
     }
 }
 #[cfg(test)]
