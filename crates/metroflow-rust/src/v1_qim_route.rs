@@ -5,14 +5,18 @@
 //! stay optimal in free flow) and d_l = max(o_l, r_l / mu_l): o_l is an exponentially weighted mean
 //! (weight 1/2 per refresh) of the delays observed by vehicles that left l since the previous
 //! refresh (exit time - entry time - the vehicle class's free traversal time on l, i.e. length over
-//! the class speed capped by the link speed; zero in free flow), r_l the vehicles waiting at l's stop line
-//! now and mu_l the discharge rate of l's approach under the capacity window in force, the replica
-//! scale and the signal's green share. Costs are refreshed every `update_s` seconds from the
-//! current and past road state only; no future simulation state is read. Capacity windows are
-//! announced schedule information: a path that reaches a link while a closure (factor 0) is in
-//! force waits until the closure ends. With costs frozen between refreshes and closure waits,
-//! the arrival time t + c(t) is nondecreasing in t (FIFO), so label setting by arrival time
-//! (Dijkstra) gives the time-dependent shortest path exactly. Between refreshes the snapshot
+//! the class speed capped by the link speed; zero in free flow; kept while vehicles wait at the
+//! stop line and none left), r_l the vehicles waiting at l's stop line now and mu_l the discharge
+//! rate of the movement of l's head: the smaller of l's sending rate (capacity factor in force,
+//! replica scale, green share) and the receiving rate of the head's next cell. d_l is at least the
+//! head's current wait and, when the head's next cell is closed, the time until it reopens. Costs
+//! are refreshed every `update_s` seconds from the current and past road state only; no future
+//! simulation state is read. Closures (factor 0) are announced schedule information: a path waits
+//! at a link's entry and at its exit while the link is closed (the road zeroes both rates);
+//! during a closure the queue term uses the nominal factor, so no later window is read before it
+//! is in force. With costs frozen between refreshes and closure waits, the arrival time t + c(t) is
+//! nondecreasing in t (FIFO), so label setting by arrival time (Dijkstra) gives the
+//! time-dependent shortest path exactly. Between refreshes the snapshot
 //! function may violate FIFO (a cost may fall by more than the refresh period); such drops are
 //! counted and reported, not used.
 //!
@@ -91,6 +95,9 @@ pub(crate) struct QimRouter {
     pub length: Vec<f64>,
     pub vlink: Vec<f64>,
     pub vclass: Vec<f64>,
+    pub recv: Vec<f64>,
+    pub storage: Vec<f64>,
+    pub footprint: Vec<f64>,
     dist: Vec<f64>,
     pred: Vec<u32>,
     seen: Vec<u32>,
@@ -112,6 +119,7 @@ impl QimRouter {
         let windows: Vec<(usize, f64, f64, f64)> = serde_json::from_value(get("windows")?).map_err(|e| bad(e.to_string()))?;
         let classes: Vec<Vec<f64>> = serde_json::from_value(get("classes")?).map_err(|e| bad(e.to_string()))?;
         let vclass: Vec<f64> = classes.iter().map(|k| k.first().copied().unwrap_or(f64::INFINITY)).collect();
+        let footprint: Vec<f64> = classes.iter().map(|k| k.get(12).copied().unwrap_or(0.)).collect();
         let n = links.len();
         if groups.len() != n || signals.len() != n {
             return Err(bad("QIM router: link, group and signal counts differ"));
@@ -178,6 +186,8 @@ impl QimRouter {
         let nn = nodes.len();
         let length: Vec<f64> = groups.iter().map(|g| g[0]).collect();
         let vlink: Vec<f64> = groups.iter().map(|g| g[1]).collect();
+        let recv: Vec<f64> = groups.iter().map(|g| g[2]).collect();
+        let storage: Vec<f64> = groups.iter().map(|g| g[4]).collect();
         Ok(Self {
             tail,
             head,
@@ -190,6 +200,9 @@ impl QimRouter {
             length,
             vlink,
             vclass,
+            recv,
+            storage,
+            footprint,
             dist: vec![0.; n],
             pred: vec![u32::MAX; n],
             seen: vec![0; n],
@@ -226,20 +239,34 @@ impl QimRouter {
         }
         x - t
     }
-    /// Discharge rate (vehicles of the replica scale per second) of cell c's approach at t;
-    /// during a closure, the rate after it ends.
+    /// Capacity factor in force at t, or the nominal factor 1 during a closure (no later window is
+    /// read before it is in force; the closure itself enters through `closure_wait`).
+    fn factor_open(&self, c: usize, t: f64) -> f64 {
+        let f = self.factor(c, t);
+        if f > 0. { f } else { 1.0 }
+    }
+    /// Sending rate (vehicles of the replica scale per second) of cell c's approach at t.
     pub(crate) fn mu(&self, c: usize, t: f64, scale: f64) -> f64 {
-        let w = self.closure_wait(c, t);
-        self.send[c] * self.factor(c, t + w) * scale * self.share[c]
+        self.send[c] * self.factor_open(c, t) * scale * self.share[c]
+    }
+    /// Receiving rate of cell c at t (replica scale).
+    pub(crate) fn receive_rate(&self, c: usize, t: f64, scale: f64) -> f64 {
+        self.recv[c] * self.factor_open(c, t) * scale
+    }
+    /// Entry wait, traversal and exit wait of cell c entered at t: the arrival time at its
+    /// downstream end, ready to leave.
+    fn through(&self, cost: &[f64], c: usize, t: f64) -> f64 {
+        let a = t + self.closure_wait(c, t) + cost[c];
+        a + self.closure_wait(c, a)
     }
     /// Arrival time at the downstream end of `path` for a start at its upstream end at t0,
     /// relative to t0, and the delay part of it (closure waits and link delays).
     pub(crate) fn path_cost(&self, cost: &[f64], delay: &[f64], path: &[usize], t0: f64) -> (f64, f64) {
         let (mut t, mut d) = (t0, 0.);
         for &c in path {
-            let w = self.closure_wait(c, t);
-            t += w + cost[c];
-            d += w + delay[c];
+            let a = self.through(cost, c, t);
+            d += a - t - cost[c] + delay[c];
+            t = a;
         }
         (t - t0, d)
     }
@@ -262,7 +289,7 @@ impl QimRouter {
         for &b in banned {
             self.ban[b as usize] = sid;
         }
-        let a0 = t0 + self.closure_wait(start, t0) + cost[start];
+        let a0 = self.through(cost, start, t0);
         self.dist[start] = a0;
         self.pred[start] = u32::MAX;
         self.seen[start] = sid;
@@ -295,7 +322,7 @@ impl QimRouter {
                 if self.done[c] == sid || self.ban[self.head[c] as usize] == sid {
                     continue;
                 }
-                let a = du + self.closure_wait(c, du) + cost[c];
+                let a = self.through(cost, c, du);
                 if self.seen[c] != sid || a < self.dist[c] {
                     self.seen[c] = sid;
                     self.dist[c] = a;
@@ -325,7 +352,7 @@ pub(crate) struct TripRoute {
 }
 
 /// Counter names of `RouteState::counters`.
-pub(crate) const ROUTE_COUNTERS: [&str; 10] = [
+pub(crate) const ROUTE_COUNTERS: [&str; 11] = [
     "cost_refreshes",
     "departure_evaluations",
     "departure_switches",
@@ -336,6 +363,7 @@ pub(crate) const ROUTE_COUNTERS: [&str; 10] = [
     "enroute_blocked_by_limits",
     "routes_created",
     "car_departures_seen",
+    "switches_rejected_storage",
 ];
 
 /// Dynamic state of route choice (encoded in the QIM state when active).
@@ -354,7 +382,7 @@ pub(crate) struct RouteState {
     pub dyn_routes: Vec<(Vec<usize>, usize)>,
     pub index: HashMap<(Vec<usize>, usize), u32>,
     pub static_ext: usize,
-    pub counters: [u64; 10],
+    pub counters: [u64; 11],
     pub max_fifo_excess: f64,
     /// Exports: OD snapshot times, the next one, origins, destinations and rows
     /// (t, origin cell, destination cell, cost, free cost).
@@ -401,7 +429,7 @@ impl<'a> QimEngine<'a> {
             dyn_routes: Vec::new(),
             index: HashMap::new(),
             static_ext: ext.len(),
-            counters: [0; 10],
+            counters: [0; 11],
             max_fifo_excess: 0.,
             od_times,
             od_next: 0,
@@ -420,21 +448,39 @@ impl<'a> QimEngine<'a> {
     /// Refresh the link costs when due (step start t); OD snapshots when requested.
     pub(crate) fn route_refresh(&mut self, t: f64) {
         let scale = self.road_state.scale;
+        let ext = self.road_state.extra_routes.clone();
+        let road = self.road;
         let (Some(r), Some(router)) = (self.route.as_mut(), self.router.as_mut()) else { return };
         if t + 1e-9 >= r.next_update {
-            while r.next_update <= t + 1e-9 {
-                r.next_update += r.spec.update_s;
-            }
+            let k = ((t + 1e-9 - r.next_update) / r.spec.update_s).floor() + 1.;
+            r.next_update += k * r.spec.update_s;
             let elapsed = if r.last_update.is_nan() { f64::INFINITY } else { t - r.last_update };
             for c in 0..router.cells() {
+                let q = &self.road_state.cells[c].queue;
+                let ready = q.iter().take_while(|a| a.target <= t + 1e-9).count();
                 let m = r.acc_n[c];
-                r.obs[c] = if m > 0 { 0.5 * r.obs[c] + 0.5 * r.acc_sum[c] / m as f64 } else { 0.5 * r.obs[c] };
+                r.obs[c] = if m > 0 {
+                    0.5 * r.obs[c] + 0.5 * r.acc_sum[c] / m as f64
+                } else if ready > 0 {
+                    r.obs[c]
+                } else {
+                    0.5 * r.obs[c]
+                };
                 r.acc_sum[c] = 0.;
                 r.acc_n[c] = 0;
-                let ready = self.road_state.cells[c].queue.iter().take_while(|a| a.target <= t + 1e-9).count();
-                let mu = router.mu(c, t, scale);
+                // The head's movement: its current wait, the discharge rate of the movement and an
+                // announced closure of its next cell (current state and schedule only).
+                let mut mu = router.mu(c, t, scale);
+                let (mut head_wait, mut blocked) = (0f64, 0f64);
+                if let Some(a) = q.front().filter(|a| a.target <= t + 1e-9) {
+                    head_wait = t - a.target;
+                    if let Some(&j) = road.qim_path_ext(&ext, a.tag).get(a.offset as usize + 1) {
+                        mu = mu.min(router.receive_rate(j, t, scale));
+                        blocked = router.closure_wait(j, t);
+                    }
+                }
                 let qd = if mu > 0. { ready as f64 / mu } else { 0. };
-                let d = r.obs[c].max(qd);
+                let d = r.obs[c].max(qd).max(head_wait).max(blocked);
                 let cost = router.free[c] + d;
                 if cost < r.cost[c] - elapsed - 1e-9 {
                     r.counters[6] += 1;
@@ -507,6 +553,10 @@ impl<'a> QimEngine<'a> {
         if !(cur - c >= need - 1e-9) || p == path {
             return;
         }
+        if !self.route_fits(&p, class) {
+            self.route.as_mut().unwrap().counters[10] += 1;
+            return;
+        }
         let new_tag = self.route_intern(p, class, tag);
         if new_tag == tag {
             return;
@@ -545,11 +595,10 @@ impl<'a> QimEngine<'a> {
             }
             {
                 let r = self.route.as_mut().unwrap();
-                if let Some(tr) = r.trips.get(&id) {
-                    if tr.enroute as u32 >= r.spec.max_switch || (tau - tr.last_switch) < r.spec.min_gap_s {
-                        r.counters[7] += 1;
-                        continue;
-                    }
+                let (n, last) = r.trips.get(&id).map_or((0u32, f64::NAN), |tr| (tr.enroute as u32, tr.last_switch));
+                if n >= r.spec.max_switch || (tau - last) < r.spec.min_gap_s {
+                    r.counters[7] += 1;
+                    continue;
                 }
             }
             let tag = e.atom.tag;
@@ -575,6 +624,10 @@ impl<'a> QimEngine<'a> {
             if !(cur - c >= need - 1e-9) || p.as_slice() == &path[k..] {
                 continue;
             }
+            if !self.route_fits(&p, class) {
+                self.route.as_mut().unwrap().counters[10] += 1;
+                continue;
+            }
             let mut full = path[..k].to_vec();
             full.extend_from_slice(&p);
             let new_tag = self.route_intern(full, class, self.route.as_ref().unwrap().trips.get(&id).map_or(tag, |x| x.orig_tag));
@@ -597,6 +650,16 @@ impl<'a> QimEngine<'a> {
         Ok(())
     }
 
+    /// Assumption A5 for a new route: every cell stores at least the class footprint.
+    fn route_fits(&self, path: &[usize], class: usize) -> bool {
+        let Some(router) = self.router.as_ref() else { return true };
+        if self.road_state.law == QimLaw::PointQueue {
+            return true;
+        }
+        let fp = router.footprint.get(class).copied().unwrap_or(0.);
+        path.iter().all(|&c| router.storage[c] * self.road_state.scale + 1e-9 >= fp)
+    }
+
     /// Consistency of the route extension with the routing state.
     pub(crate) fn route_check(&self) -> CoreResult<()> {
         if let Some(r) = &self.route {
@@ -615,7 +678,7 @@ impl<'a> QimEngine<'a> {
         fn u(b: &mut Vec<u8>, x: u64) {
             b.extend_from_slice(&x.to_le_bytes())
         }
-        b.extend_from_slice(b"QIMROUT1");
+        b.extend_from_slice(b"QIMROUT2");
         for x in [r.spec.update_s, r.spec.rel_gain, r.spec.abs_gain, r.spec.min_gap_s] {
             f(b, x);
         }
@@ -647,11 +710,11 @@ impl<'a> QimEngine<'a> {
             u(b, x);
         }
         f(b, r.max_fifo_excess);
-        u(b, r.od_next as u64);
     }
 
     /// Decode the routing section; returns the dynamic routes to append to the extension.
     pub(crate) fn route_decode(&mut self, bytes: &[u8], at: &mut usize) -> CoreResult<Vec<(Vec<usize>, usize)>> {
+        let nclass = self.router.as_ref().map_or(0, |x| x.vclass.len());
         let Some(r) = self.route.as_mut().filter(|r| r.active) else { return Ok(Vec::new()) };
         let mut i = *at;
         let mut take = || -> CoreResult<u64> {
@@ -660,7 +723,7 @@ impl<'a> QimEngine<'a> {
             Ok(u64::from_le_bytes(s.try_into().unwrap()))
         };
         let magic = bytes.get(*at..*at + 8).ok_or_else(|| bad("QIM routing state missing"))?;
-        if magic != b"QIMROUT1" {
+        if magic != b"QIMROUT2" {
             return Err(bad("QIM routing state magic"));
         }
         take()?;
@@ -694,6 +757,9 @@ impl<'a> QimEngine<'a> {
         let mut dyn_routes = Vec::with_capacity(nd);
         for _ in 0..nd {
             let k = take()? as usize;
+            if k >= nclass {
+                return Err(bad("QIM routing state route class"));
+            }
             let len = take()? as usize;
             if len == 0 || len > n {
                 return Err(bad("QIM routing state path length"));
@@ -719,11 +785,10 @@ impl<'a> QimEngine<'a> {
             let ls = f64::from_bits(take()?);
             r.trips.insert((a >> 32) as u32, TripRoute { orig_tag: a as u32, departure: (b >> 8) & 1 == 1, enroute: b as u8, last_switch: ls });
         }
-        for k in 0..10 {
+        for k in 0..r.counters.len() {
             r.counters[k] = take()?;
         }
         r.max_fifo_excess = f64::from_bits(take()?);
-        r.od_next = take()? as usize;
         drop(take);
         let base = self.road.qim_route_count() + r.static_ext;
         r.index.clear();
@@ -874,8 +939,16 @@ mod tests {
         }
         assert_eq!(r.closure_wait(2, 500.), 500.);
         assert_eq!(r.closure_wait(2, 1500.), 0.);
-        assert!((r.mu(2, 500., 1.) - 0.125).abs() < 1e-12, "closed: rate after reopening");
+        assert!((r.mu(2, 500., 1.) - 0.25).abs() < 1e-12, "closed: nominal rate, the later window is not read");
+        assert!((r.mu(2, 1500., 1.) - 0.125).abs() < 1e-12, "window in force");
         assert!((r.factor(2, 1500.) - 0.5).abs() < 1e-12);
+        // A closure that starts while the vehicle is on the link holds it at the exit: entering c
+        // at 995 s (open) and reaching its end at 1,015 s inside a closure on [1,010, 1,100) costs
+        // 85 s more, so the path via b (65 s) wins; entry-only waiting would have taken c (55 s).
+        let mut x = router(serde_json::json!([[2, 1010.0, 1100.0, 0.0]]));
+        let free = x.free.clone();
+        assert_eq!(x.td_path(&free, 0, 4, 985., &[], f64::INFINITY).0, Some((65.0, vec![0, 1, 4])));
+        assert_eq!(x.path_cost(&free, &vec![0.; 5], &[0, 2, 3, 4], 985.), (140.0, 85.0));
     }
 
     #[test]

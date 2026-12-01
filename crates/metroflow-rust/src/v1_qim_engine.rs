@@ -1609,6 +1609,12 @@ impl<'a> QimEngine<'a> {
         }
         if r.i != bytes.len() { return Err(bad("QIM state trailing bytes")); }
         self.road_state = rs;
+        // OD snapshot progress is not state: snapshots due by the last completed step start were
+        // taken by the run that saved the state.
+        let (t_now, dt) = (self.road_state.t, self.dt);
+        if let Some(route) = self.route.as_mut() {
+            route.od_next = route.od_times.iter().filter(|&&x| x <= t_now - dt + 1e-9).count();
+        }
         self.vtrips = vtrips;
         self.itrips = itrips;
         self.heap = heap;
@@ -1858,10 +1864,14 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
         report["route_choice"] = q.route_report();
     }
     if let Ok(p) = std::env::var("METROFLOW_QIM_TRIP_TABLE") {
-        let watch: Vec<usize> = std::env::var("METROFLOW_QIM_TRIP_CELLS")
-            .ok()
-            .map(|s| s.split(',').filter_map(|x| x.trim().parse().ok()).collect())
-            .unwrap_or_default();
+        let watch: Vec<usize> = match std::env::var("METROFLOW_QIM_TRIP_CELLS") {
+            Ok(s) => s
+                .split(',')
+                .filter(|x| !x.trim().is_empty())
+                .map(|x| x.trim().parse::<usize>().map_err(|_| bad("METROFLOW_QIM_TRIP_CELLS: cell indices")))
+                .collect::<CoreResult<Vec<_>>>()?,
+            Err(_) => Vec::new(),
+        };
         if watch.len() > 64 {
             return Err(bad("METROFLOW_QIM_TRIP_CELLS: at most 64 cells"));
         }
@@ -1975,10 +1985,7 @@ mod tests {
     /// has completed its tour and every consignment is delivered, no earlier than it was ready.
     #[test]
     fn qim_freight_tour_builder_contract() {
-        let Some(manifest) = valley_manifest() else {
-            eprintln!("Valley manifest missing; freight tour test skipped");
-            return;
-        };
+        let manifest = valley_manifest().expect("Valley manifest (artifacts/akm3_k11_original_preflight_20261130) is required");
         let router = QimRouter::from_manifest(&manifest).unwrap();
         let (engine, _, _) = build_native_input(manifest.clone(), 1).unwrap();
         for (cap, stops) in [(2000.0f64, 20usize), (1.0, 3)] {
@@ -2043,6 +2050,67 @@ mod tests {
                     assert!((c.cargo - q.consignment_kg[k]).abs() <= 1e-6 * c.cargo.max(1.), "consignment {k} not delivered");
                     assert!(q.consignment_done[k].is_finite() && q.consignment_done[k] >= c.ready, "consignment {k} completion time");
                 }
+            }
+        }
+    }
+
+    /// Route-choice contract with real switches: Valley with both directions of the g10 bridge
+    /// closed 07:00-12:00 (announced). Only cars switch; a switched route keeps the trip's first and
+    /// last link and is a chain of allowed turns; en-route switches respect route_max (also 0); the
+    /// state round-trips through encode/decode in a fresh engine during the closure and both
+    /// engines stay bit-identical afterwards.
+    #[test]
+    fn qim_dynamic_routing_switch_contract_and_restart() {
+        let mut manifest = valley_manifest().expect("Valley manifest is required");
+        {
+            let st = manifest["static"].as_object_mut().unwrap();
+            let w = st.get_mut("windows").unwrap().as_array_mut().unwrap();
+            w.push(serde_json::json!([0, 25200.0, 43200.0, 0.0]));
+            w.push(serde_json::json!([1, 25200.0, 43200.0, 0.0]));
+            st.insert("identity".into(), serde_json::json!("test-bridge-closure"));
+        }
+        let (engine, _, _) = build_native_input(manifest.clone(), 1).unwrap();
+        for (spec, max_switch) in [("kinematic-wave;routing=dynamic", 2u8), ("kinematic-wave;routing=dynamic;route_max=0", 0u8)] {
+            let cfg = QimRunConfig::parse(spec).unwrap();
+            let make = || {
+                let mut routing = QimRouting::from_manifest(&manifest).unwrap();
+                let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing)).unwrap();
+                q.attach_routing(QimRouter::from_manifest(&manifest).unwrap(), cfg.routing.clone(), Vec::new()).unwrap();
+                q
+            };
+            let mut q = make();
+            let mut wall = 0.;
+            q.advance(30000., &mut wall).unwrap();
+            q.check().unwrap();
+            let bytes = q.encode();
+            let mut q2 = make();
+            q2.decode(&bytes).unwrap();
+            assert_eq!(q2.encode(), bytes, "routing state round trip");
+            q.advance(50000., &mut wall).unwrap();
+            q2.advance(50000., &mut wall).unwrap();
+            assert_eq!(q.encode(), q2.encode(), "restart with switched trips diverges");
+            let r = q.route.as_ref().unwrap();
+            let router = q.router.as_ref().unwrap();
+            let ext = q.road_state.extra_routes.clone();
+            let (mut dep, mut enr) = (0usize, 0usize);
+            for (&id, tr) in &r.trips {
+                let v = &q.vtrips[id as usize];
+                assert_eq!(v.mode, 0, "only cars switch");
+                assert!(tr.enroute <= max_switch, "route_max exceeded");
+                let (po, pf) = (q.road.qim_path_ext(&ext, tr.orig_tag), q.road.qim_path_ext(&ext, v.tag));
+                assert_eq!(po.first(), pf.first(), "origin link changed");
+                assert_eq!(po.last(), pf.last(), "destination link changed");
+                for k in 1..pf.len() {
+                    assert!(router.succ[pf[k - 1]].contains(&(pf[k] as u32)), "switched route is not a chain of allowed turns");
+                }
+                assert_eq!(q.road.qim_class_ext(&ext, tr.orig_tag), q.road.qim_class_ext(&ext, v.tag), "class changed");
+                dep += tr.departure as usize;
+                enr += (tr.enroute > 0) as usize;
+            }
+            println!("QIM_ROUTE_CONTRACT {spec}: switched {} (departure {dep}, en route {enr}), routes {}", r.trips.len(), r.dyn_routes.len());
+            assert!(dep > 0, "the closure must cause departure switches");
+            if max_switch == 0 {
+                assert_eq!(enr, 0, "route_max=0 allows no en-route switch");
             }
         }
     }

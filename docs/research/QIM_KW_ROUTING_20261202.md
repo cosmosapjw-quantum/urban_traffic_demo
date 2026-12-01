@@ -45,14 +45,15 @@ Claim status labels: *implementation-verified* (code and tests agree with the st
    (tolerance 12.5-13.7 s). Both laws extrapolate to the same Δt -> 0 limit (about 643 s in
    Valley). On the through-link bottleneck the spillback onset, extent and recovery agree within
    12.5 s, 0 m and 27.5 s across Δt = 10, 5, 2.5 and 1.25 s. Numerically checked.
-5. *Route choice on QIM-KW.* Reactive route choice with lagged link costs (Section E) removes 98 %
-   of the delay added by a 10 % through-link bottleneck in Valley (13,220 to 291 veh-h), mainly by
-   moving 2,020 of the 8,807 daily users of the g10 bridge to the g34 bridge 24 blocks east. A
+5. *Route choice on QIM-KW.* Reactive route choice with lagged link costs (Section E) removes 99 %
+   of the delay added by a 10 % through-link bottleneck in Valley (13,220 to 150 veh-h), mainly by
+   moving 2,107 of the 8,807 daily users of the g10 bridge to the g34 bridge 24 blocks east. A
    bypass branching at the bridge head is never chosen: the bottleneck is receive-limited, its queue
    stands on the bridge, a single FIFO lane group, and link-level costs attribute the delay to the
    bridge, which the bypass path shares. A second crossing upstream of the queue's tail is used by
-   2,049 trips and lowers the delay by a further 42 %, while 11 % of OD pairs get slower
-   (Section F). Numerically checked; the link-level attribution is a stated limitation.
+   2,299 trips and lowers the delay by a further 58 %, while 11 % of OD pairs get slower, mostly by
+   seconds (Section F). Numerically checked; the link-level attribution is a stated limitation. The
+   numbers are from the route-choice build repaired after an independent review (Section L).
 
 ### 0.2 MetroFlow product progress
 
@@ -69,7 +70,7 @@ Claim status labels: *implementation-verified* (code and tests agree with the st
 - Multimodal and LUTI: connection points fixed in Section G; walking, cycling and transit are not
   implemented; the 40 % unsupported person-legs stay in the denominator.
 - Resources: every run is inside the 600 s / 4 GiB design target (largest 96.5 s and 2.46 GiB);
-  dynamic routing adds 0.5-3.7 % simulation wall time (Section H).
+  dynamic routing adds 1.9-4.1 % of the engine's wall time (Section H).
 
 QIM-KW is therefore a usable link law with a stated causality and capacity contract; MetroFlow is
 not complete (no multimodal person movement, no LUTI coupling in the runtime, route choice for
@@ -82,8 +83,9 @@ cars only, one city per run).
 - Rust backend, Python front end; one thread per run; product limits AS 8 GiB (`prlimit`), empty
   environment, `LC_ALL=C`; design target 600 s / 4 GiB, hard limit 7,200 s / 8 GiB.
 - Two differentiated repairs per root cause at most. This round used one repair for each of the
-  three review findings (hole maturity, contested storage, missing storage precondition) and one
-  for the route-choice observation bias found by the first city run (Section E.4).
+  three review findings (hole maturity, contested storage, missing storage precondition), one
+  for the route-choice observation bias found by the first city run (Section E.4) and one for the
+  route-choice findings of the second independent review (Section L).
 - No new full-day failure experiments on the original lane and no toy-solver study were started.
 - Raw outputs: `/home/cosmosapjw/metroflow_qim_routing_raw_20261202`; committed evidence:
   `artifacts/qim_kw_routing_20261202/` (r1, r2, r3).
@@ -292,8 +294,8 @@ blocked cell holds at most 20 % of its storage.
 | 20 %, v3 | 10 / 5 / 2.5 | 1318.8 / 1227.9 / 1202.3 | 5,208 / 4,551 / 4,379 | 26,380 / 26,360 / 26,357.5 | 1,766 | 2,010 / 1,110 / 1,395 |
 
 Under v4 the mean trip time moves by 0.3-0.7 % per halving of Δt and the spillback geometry is the
-same at every Δt; under v3 it moved by up to 3.7 % between 10 s and 5 s, because the early use of
-immature holes changed the front speed with Δt. The v4 differences do not halve with each
+same at every Δt; under v3 it moved by up to 3.7 % between 10 s and 5 s (the early use of
+immature holes and the source lag both depend on Δt; they were not separated). The v4 differences do not halve with each
 halving of Δt (7.5, 16.2, 12.5 s for 10 %), so no convergence order is claimed for the bottleneck
 day; the relative change stays below the T04 tolerance (2 %). Numerically checked.
 
@@ -301,8 +303,9 @@ day; the relative change stays below the T04 tolerance (2 %). Numerically checke
 
 Keep Δt = 5 s as the default. With v4 the underloaded error is 2.4 s at Δt = 10 s and 1.2 s at
 5 s (tolerance about 13 s), so Δt = 10 s is acceptable for exploratory city days; spillback
-timing studies should use 2.5 s, which places onset and recovery within one step of the 1.25 s
-reference. Run time does not decide the choice: a Valley day takes 11-13 s at any of these steps.
+timing studies should use 2.5 s, which places the onset within 6.25 s and the last recovery
+within 25 s of the 1.25 s reference (Δt = 10 s: 10 s and 167.5 s). Run time does not decide the choice: a Valley day takes 10.5, 11.9 and 14.9 s of
+process time at Δt = 10, 5 and 2.5 s, a River day 48.6-55.1 s.
 
 ## E. Dynamic route choice in the runtime (deliverable 3)
 
@@ -334,26 +337,37 @@ reference. Run time does not decide the choice: a Valley day takes 11-13 s at an
 ### E.2 Model
 
 *Link costs.* c_l = f_l + d_l. f_l is the manifest's free route cost (length / link speed, the
-original router's free time; registry routes stay optimal in free flow). d_l = max(o_l, r_l / mu_l):
-o_l is an exponential mean (weight 1/2 per refresh) of the delays observed by vehicles that left l
-(exit - entry - the class's free traversal time on l), r_l the vehicles waiting at l's stop line
-and mu_l the discharge rate of l's approach (send x capacity factor in force x replica scale x
-green share). Costs are refreshed every 60 s at step starts.
+original router's free time; registry routes stay optimal in free flow).
+d_l = max(o_l, r_l / mu_l, w_l, z_l): o_l is an exponential mean (weight 1/2 per refresh) of the
+delays observed by vehicles that left l (exit - entry - the class's free traversal time on l),
+kept while vehicles wait at the stop line and none left; r_l the vehicles waiting at l's stop
+line; mu_l the discharge rate of the movement of l's head, the smaller of l's sending rate (send x
+capacity factor in force x replica scale x green share) and the receiving rate of the head's next
+cell; w_l the head's current wait at the stop line; z_l the remaining closure time when the head's
+next cell is closed. Costs are refreshed every 60 s at step starts.
 
 *Information and causality.* Every input is the current or past road state; announced capacity
-windows enter only through the factor in force at the refresh, except closures (factor 0), which
-are schedule information: a path that reaches a closed link waits until it reopens. Check: a
-reduced-capacity window on cell 50 starting at 50,000 s leaves every state digest before it
-(21,600 to 49,990 s) identical to the run without it.
+windows enter only through the factor in force at the refresh (during a closure the nominal
+factor, so no later window is read early), except closures (factor 0), which are schedule
+information: a path waits at a link's entry and at its exit while the link is closed, as the road
+zeroes both of its rates. Check: a reduced-capacity window on cell 50 starting at 50,000 s leaves
+every state digest before it (21,600 to 49,990 s) identical to the run without it. Announced
+closure: with both directions of the g10 bridge closed 07:00-12:00 (the V1 bridge-closure control
+applied to Valley, Δt = 10 s), fixed routes give a mean outward trip of 12,820 s (max 25,503 s)
+and dynamic routes 815.4 s (max 11,651 s; 8,744 trips switched at departure, 16 also en route);
+every vehicle completes in both. The 46 car trips longer than 5,000 s all start on links whose
+head is a fixed-route bus or truck waiting for the closed bridge (cells 36 and 45) or on cell 731;
+their origin link is kept, so they wait in that FIFO lane group.
 
 *Search.* Time-dependent shortest path by arrival time (Dijkstra over links with allowed turns;
 ties by arrival time then link index; nodes visited by the trip are banned; the search stops when
-no label can beat the current route by the required gain). Between refreshes the costs are frozen
-and a closure wait gives t + c(t) = max(t, end) + c, nondecreasing, so the FIFO condition holds and
+no label can beat the current route by the required gain). Between refreshes the costs are frozen;
+the arrival time at a link's exit is x -> g(x + w_in(x) + c) with w_in and g = identity + w_out
+built from closure waits, a composition of nondecreasing maps, so the FIFO condition holds and
 label setting is exact (tests `td_path_closure_wait_is_fifo`,
 `td_path_free_flow_congestion_bans_and_discharge_rate`). The refreshed snapshots themselves are not
 FIFO in time: a link's cost can fall by more than the refresh period when a queue clears or a
-capacity window ends; these drops are counted (31 in run C, largest excess 421 s; 2,651 in the
+capacity window ends; these drops are counted (8 in run C, largest excess 91 s; 1,161 in the
 fixed-route bottleneck run, where nobody reroutes) and never used for prediction, so the
 approximation is "instantaneous costs, frozen until the next refresh".
 
@@ -362,9 +376,10 @@ link's downstream intersection) the trip may replace the remainder of its route;
 (origin), the last link (destination), the travelled prefix, the vehicle and its owner leg are
 kept. A trip is reconsidered only if the expected delay on its planned remainder is at least
 abs_gain = 60 s, and switches only if the gain is at least max(0.15 x remaining cost, 60 s); at
-most 2 en-route switches per trip, at least 300 s apart. In free flow the delay terms are zero,
-so no trip is reconsidered and fixed and dynamic routing give identical days (Valley, River and
-Coastal baselines: 0 evaluations, identical trip times).
+most 2 en-route switches per trip, at least 300 s apart. In free flow the delay terms stay small
+(acceleration after a stop and short signal or merge waits), below the 60 s trigger on every
+route of the three baseline days, so no trip is reconsidered and fixed and dynamic routing give
+identical days (Valley, River and Coastal baselines: 0 evaluations, identical trip times).
 
 *What it is not.* Not a dynamic user equilibrium (no iteration over days), no predictive
 information, no departure-time or destination choice, no induced demand. Freight tours and bus runs
@@ -374,10 +389,15 @@ keep their routes. Delays are attributed to links, not to movements (Section F.4
 
 Dynamic routes are appended to the road's route extension and the routing state (costs,
 observations, accumulators, refresh time, routes, per-trip switch records, counters) is encoded
-in a QIMROUT1 section only when routing is dynamic. With fixed routing the encoding and every digest
-are unchanged (Valley with observation-only exports equals R1 bit for bit). Two dynamic runs give
-identical digests; a fresh-process save at 30,000 s and resume to 86,400 s reproduces the final
-digest. Implementation-verified.
+in a QIMROUT2 section only when routing is dynamic; export settings are not state. With fixed
+routing the encoding and every digest are unchanged (Valley with observation-only exports equals R1
+bit for bit). On the bridge-closure day (8,744 switched trips, 4,534 dynamic routes) a dynamic run
+with OD exports and one without give identical digests, and a fresh-process save at 30,000 s
+(inside the closure) and resume to 86,400 s reproduces the final digest. The engine test
+`qim_dynamic_routing_switch_contract_and_restart` repeats the round trip in memory and checks
+that only cars switch, that a switched route keeps the trip's first and last link and class and is
+a chain of allowed turns, and that `route_max` bounds en-route switches (0 allows none).
+Implementation-verified.
 
 ### E.4 Failure found and repaired (first city run)
 
@@ -387,7 +407,9 @@ traversal looked delayed: in free flow 42,818 of 57,096 Valley departures were r
 switched) and en-route evaluations settled 215 million labels (wall time 18.9 s against 10.5 s).
 Measuring delays against the class's free traversal time removed the bias (0 evaluations in free
 flow; wall 10.9 s). The free route cost stays the free part of the link cost, so that the
-registry routes remain optimal in free flow. One repair for this root cause.
+registry routes remain optimal in free flow. One repair for this root cause. A second root cause
+(blocked approaches looked free to the router) was found by the independent review and repaired
+once (Section L).
 
 ### E.5 Exports
 
@@ -445,70 +467,75 @@ classes), switched car trips, users of the added link, spillback of the bottlene
 | A | 640.4 | 1043.9 | 1651.4 | 28.3 | - | - | 0 |
 | A-dyn | 640.4 | 1043.9 | 1651.4 | 28.3 | 0 | - | 0 |
 | B | 2310.4 | 8866.8 | 13389.1 | 13,219.8 | - | - | 29 / 26,040 / 4,610 |
-| C | 708.0 | 1305.3 | 3307.3 | 291.5 | 2,136 (2,029 departure, 107 en route) | - | 2 / 26,045 / 5 |
-| C0 | 710.4 | 1312.7 | 3161.5 | 311.3 | 2,050 (departure only) | - | 3 / 26,045 / 5 |
-| D | 708.0 | 1305.3 | 3307.3 | 291.5 | 2,136 | 0 | 2 / 26,045 / 5 |
+| C | 685.2 | 1192.9 | 2007.9 | 149.8 | 2,107 (2,027 departure, 80 en route) | - | 0 |
+| C0 | 687.1 | 1208.7 | 2015.9 | 158.6 | 2,097 (departure only) | - | 0 |
+| D | 685.2 | 1192.9 | 2007.9 | 149.8 | 2,107 | 0 | 0 |
 | D-fixed | 2310.4 | 8866.8 | 13389.1 | 13,219.8 | - | 0 | 29 / 26,040 / 4,610 |
 | A2 (fixed = dyn) | 640.3 | 1043.9 | 1651.4 | 28.1 | 0 | 49 | 0 |
 | D2-fixed | 2287.4 | 8823.4 | 13167.0 | 13,037.6 | - | 49 | 29 / 26,045 / 4,575 |
-| D2 | 663.7 | 1121.6 | 2435.8 | 170.0 | 2,368 (2,026 departure, 387 en route) | 2,049 | 3 / 30,610 / 5 |
-| C, abs 30 s | 706.4 | 1300.4 | 3325.7 | 272.7 | 2,263 | - | 2 |
-| D, abs 30 s | 706.4 | 1300.4 | 3325.7 | 272.7 | 2,263 | 0 | 2 |
-| D2, abs 30 s | 654.0 | 1080.7 | 2184.1 | 108.2 | 2,388 | 2,219 | 0 |
+| D2 | 648.3 | 1059.9 | 2129.7 | 63.4 | 2,394 (1,757 departure, 641 en route) | 2,299 | 0 |
+| C, abs 30 s | 684.0 | 1185.9 | 2014.2 | 138.5 | 2,112 | - | 0 |
+| D, abs 30 s | 684.0 | 1185.9 | 2014.2 | 138.5 | 2,112 | 0 | 0 |
+| D2, abs 30 s | 650.2 | 1067.3 | 2064.4 | 76.5 | 2,462 | 2,298 | 0 |
 
-At Δt = 10 s every run agrees with its Δt = 5 s counterpart within 0.5 % in mean trip time (A 638.0,
-B 2302.9, C 705.6, D = C, D2 660.5 s), with 2,132 / 2,364 switched trips in C / D2 and 2,026
-users of the second crossing. Every run completes every vehicle, delivers all 464 consignments
-(998.8 kg) and leaves the person-leg ledger unchanged (47,884 unsupported legs in the denominator).
+Binary R4 (`e67de546…`, Section L). At Δt = 10 s every run agrees with its Δt = 5 s counterpart
+within 0.5 % in mean trip time (A 638.0, B 2302.9, C 683.1, D = C, D2 646.0 s), with 2,110 / 2,386
+switched trips in C / D2 and 2,280 users of the second crossing. Every run completes every vehicle,
+delivers all 464 consignments (998.8 kg) and leaves the person-leg ledger unchanged (47,884
+unsupported legs in the denominator).
 
 *Delay per vehicle by class* (s; cars / freight / buses): A 1.8 / 0.6 / 0.9; B 833.1 / 14.1 /
-693.6; C 18.3 / 0.6 / 82.4; D2 10.7 / 0.6 / 10.2. Buses keep their fixed routes: in C the cars
-avoid the bottleneck and the buses still queue at it.
+693.6; C 9.4 / 0.6 / 20.5; D2 4.0 / 0.6 / 0.9. Buses keep their fixed routes: in C the cars avoid
+the bottleneck and the buses still pass it.
 
 ### F.3 Observables
 
-- *Route change rate.* 3.7 % of car trips switch in C, 4.1 % in D2; 96 % (C) and 98 % (D2) of the
-  switched trips had routes through the bottleneck. En-route switching lowers the remaining delay
-  by 6 % against departure choice alone (C 291.5 against C0 311.3 veh-h).
-- *Where the traffic goes (congestion transfer).* In C the g10 bridge carries 2,020 fewer vehicles
-  and the g34 bridge 2,020 more (5,728 -> 7,748); the links of the corridor to g34 (cells 1108,
-  1114, 1104, 1062, 1018) each gain 1,933-2,020 vehicles. In D2 the second crossing carries 2,049
-  vehicles; the local links around it gain 1,877 (g9:22 -> g9:23), 1,410 (g10:20 -> g9:20) and
-  1,242 (cell 55) entries, and the busiest link of the g34 corridor gains only 351.
+- *Route change rate.* 3.7 % of car trips switch in C, 4.2 % in D2; 98.6 % (C) and 98.0 % (D2) of
+  the switched trips had routes through the bottleneck. En-route switching lowers the remaining
+  delay by 6 % against departure choice alone (C 149.8 against C0 158.6 veh-h).
+- *Where the traffic goes (congestion transfer).* In C the g10 bridge carries 2,107 fewer vehicles
+  and the g34 bridge 2,107 more (5,728 -> 7,835); the links of the corridor to g34 (cells 1108,
+  1114, 1104, 1062, 1018) each gain 2,009-2,107 vehicles. In D2 the second crossing carries 2,299
+  vehicles; the local links around it gain 2,184 (g9:22 -> g9:23), 1,773 (g10:20 -> g9:20) and
+  1,463 (cell 55) entries, and the g34 bridge gains only 141.
 - *Per-OD travel times* (trip tables; ODs = first and last link; affected = original route through
-  cell 44). B -> C: 1,761 of 3,114 affected ODs faster, 18 slower; trip-weighted change -1,672 s on
-  affected ODs. C -> D2: 1,453 affected ODs faster and 210 slower (732 trips, mean +110 s, p95
-  +379 s); over all 21,212 ODs, 6,412 faster and 2,285 slower (7,984 trips), trip-weighted -22 s.
-  The largest losses are single trips that start on the links at the second crossing's landing
-  (e.g. origin cell 49, g9:22 -> g10:22, up to +541 s): node service has priority over source
-  admission, so the diverted through traffic delays local departures there.
+  cell 44). B -> C: 1,791 of 3,114 affected ODs faster, 1 slower (+0.1 s); trip-weighted change
+  -1,742 s on affected ODs. C -> D2: 1,624 affected ODs faster and 56 slower (174 trips, mean
+  +65 s, p95 +279 s); over all 21,212 ODs, 6,495 faster and 2,418 slower (8,578 trips, mean +4.0 s,
+  p95 +7.7 s), trip-weighted -18 s. The largest losses are trips that start on the links at the
+  second crossing's landing (origin cell 49, g9:22 -> g10:22, up to +321 s): node service has
+  priority over source admission, so the diverted through traffic delays local departures there.
 - *Braess-type results.* The bridge-head bypass is never used and changes nothing (D = C to the
   last digit at both thresholds and steps; D-fixed = B). The second crossing lowers the total
-  delay by 42 % against C, but makes 11 % of ODs slower; no network-level Braess paradox in
-  this case, local losses yes.
+  delay by 58 % against C (149.8 -> 63.4 veh-h) but makes 11 % of ODs slower, mostly by seconds; no
+  network-level Braess paradox here, local losses yes. A lower switching threshold (abs_gain 30 s,
+  rel_gain 0.10) helps slightly without the second crossing (C 149.8 -> 138.5 veh-h) and hurts with
+  it (D2 63.4 -> 76.5 veh-h, 2,462 against 2,394 switched trips): with two competing alternatives
+  the more responsive rule over-reacts.
 - *Queue.* With fixed routes the queue spills 1,766 m upstream within the window and clears
-  4,610 s after it ends; with route choice it stays within 290 m (C) and 498 m (D2) of the
-  bottleneck and clears within one step of 10:00. D2 delays the onset from 26,045 s to 30,610 s.
+  4,610 s after it ends; with route choice (C, C0, D, D2) no cell upstream of the bottleneck is
+  ever blocked.
 - *OD costs for accessibility* (08:00 snapshot, cost / free-flow cost over 293,764 OD pairs; mean,
-  p95, max): A 1.014 / 1.025 / 1.22; B 1.423 / 3.34 / 140; C 1.068 / 1.42 / 4.4; D2 1.033 / 1.17 /
-  2.7. The mean number of destination links within 15 min falls from 542 to 515.8 in B and stays
-  at 542-543 in C and D2. At 12:00 the snapshots equal free flow; at 18:00 every run shows the
-  same evening pattern (mean 1.015, max 1.26).
+  p95, max; the router's own cost model): A 1.014 / 1.026 / 1.22; B 1.497 / 3.66 / 146; C 1.173 /
+  2.28 / 16.1; D2 1.037 / 1.18 / 2.7. The mean number of destination links within 15 min is 542 in
+  A, 511.7 in B, 540.5 in C and 543 in D2. At 12:00 the snapshots equal free flow; at 18:00 every
+  run shows the same evening pattern (mean 1.015, max 1.26).
 
 ### F.4 Why the bridge-head bypass is not used
 
 The bottleneck's capacity factor applies to its receiving and its sending rate, so cell 44 never
 fills (fixed routes: at most 110 m of 274 m held, at most 8 vehicles at its stop line); the queue
-stands on the bridge (cell 0, up to 560 m and 108 vehicles at its stop line), waiting to enter
-cell 44. Each cell is
-one FIFO lane group, so a bypass-bound vehicle on the bridge waits behind the vehicles bound for
-cell 44 ahead of it: its individual saving from the bypass is only the delay inside cells 44 and
-50, which is small. The link costs attribute the queue's delay to the bridge, which the bypass path
-shares, and route choice instead moves trips to crossings that avoid the bridge. A second crossing
-upstream of the queue's tail is used. The outcome would differ with lane-level movement
-separation (a turn pocket for the bypass) or with movement-based costs; neither is in QIM, so
-the result is specific to the single-lane-group link model and to link-level information. It is
-recorded as a property of the model, not forced either way.
+stands on the bridge (cell 0, up to 550 m and 107 vehicles at its stop line), waiting to enter
+cell 44. Each cell is one FIFO lane group, so a bypass-bound vehicle on the bridge waits behind the
+vehicles bound for cell 44 ahead of it: its individual saving from the bypass is only the delay
+inside cells 44 and 50, which is small. The link costs attribute the queue's delay to the bridge
+(since R4 through the discharge rate of the bridge head's movement into cell 44, so the bridge
+looks expensive from the first queued vehicle on), the bypass path includes the bridge, and route
+choice instead moves trips to crossings that avoid the bridge. A second crossing upstream of the
+queue's tail is used. The outcome would differ with lane-level movement separation (a turn pocket
+for the bypass) or with movement-based path costs; neither is in QIM, so the result is specific to
+the single-lane-group link model and to link-level information. It is recorded as a property of
+the model, not forced either way.
 
 ## G. Multimodal and LUTI preparation; freight (deliverable 5)
 
@@ -567,43 +594,51 @@ the original registry build (about 6.5 s for Valley) and the writing of receipts
 | Valley, fixed, no exports, Δt 10 / 5 / 2.5 | 10.5 / 11.9 / 14.9 | 0.49 |
 | Valley bottleneck with per-step watch rows, Δt 10 / 5 / 2.5 / 1.25 | 21.4 / 31.7 / 52.7 / 96.5 | 0.53 / 0.60 / 0.75 / 1.04 |
 | Valley experiments A-D2 with trip table, OD snapshots and watch rows, Δt 10 / 5 | 19.8-21.5 / 30.1-32.5 | 0.56 / 0.63 |
-| River, fixed / dynamic, Δt 5 | 48.9 / 50.7 | 2.46 |
-| Coastal, fixed / dynamic, Δt 5 | 30.5 / 30.6 | 1.22 |
+| River, fixed / dynamic, Δt 5 (R4 binary) | 49.1 / 51.1 | 2.46 |
+| Coastal, fixed / dynamic, Δt 5 (R4 binary) | 29.9 / 30.5 | 1.22 |
 | River, fixed, Δt 2.5 | 55.1 | 2.46 |
 
 Every run is inside the design target (600 s, 4 GiB); the largest are 96.5 s (Valley bottleneck
-at Δt 1.25 s with watch rows) and 2.46 GiB (River). Dynamic routing costs 0.5-3.7 % of the
-engine's simulation wall time on the baseline days (no trip is reconsidered) and 1.9 % on the
-bottleneck day (C against B at Δt 5 s: 2,865 departure and 7,017 en-route evaluations, 6.6 million
-settled labels). Unit tests of the QIM modules: 23 passed, 2 ignored exporters, 24 s in release
-mode.
+at Δt 1.25 s with watch rows) and 2.46 GiB (River). With the R4 binary, dynamic routing costs
+1.9 % (Coastal) and 4.1 % (River) of the engine's wall time on the baseline days, where no trip
+is reconsidered but every move is observed, and 2.1 % on the bottleneck day (C against B at
+Δt 5 s: 2,873 departure and 5,735 en-route evaluations, 7.0 million settled labels); memory is
+unchanged at the reported precision. Unit tests of the QIM modules: 24 passed, 2 ignored
+exporters, 48 s in release mode (the two engine tests build the Valley day).
 
 ## I. Reproducibility
 
-- Commits: R1 `775c1414`, R2 `f3455510`, R3 (this report, experiment evidence, analysis
-  scripts). Binaries (sha256): R1 `8d6f920e…` (`metroflow-qim-run.r1`), R2 `f281fe2b…`
-  (`metroflow-qim-run.r2`; the first, biased build `9f1eeb51…` is kept as `r2a`).
+- Commits: R1 `775c1414`, R2 `f3455510`, R3 `674c9139` (report, experiment evidence with the R2
+  binary), R4 (review repairs of the route choice, reruns; Section L). Binaries (sha256): R1
+  `8d6f920e…` (`metroflow-qim-run.r1`), R2 `f281fe2b…` (`.r2`; the first, biased build `9f1eeb51…`
+  is kept as `.r2a`), R4 `e67de546…` (`.r4`). Section F reports R4 runs (`exp4`; summaries and
+  the trip tables of B, C and D2 at Δt 5 s in `artifacts/qim_kw_routing_20261202/r4`); the R3 runs
+  (`exp`) stay in the raw directory, their summaries in `r3` and their trip tables in commit
+  `674c9139`.
 - Derived manifests (dt 1.25, bypass, second crossing, future window, bridge closure) with source
   and output hashes: `artifacts/qim_kw_routing_20261202/r3/manifests/*DERIVATION*.json`; generator
   scripts beside them.
 - Runs: `run_qim.sh OUT LABEL MANIFEST SPEC [DIGESTS]` (empty environment, AS 8 GiB); lanes
-  `lane_r1.sh`, `lane_r2.sh`, `lane_windows.sh`, `lane_exp.sh`, `lane_exp2.sh`; analyses
-  `qim_analyze_r1.py`, `analyze_exp.py`, `od_braess.py`, `summarize_r2.py`.
-- Evidence summaries: `artifacts/qim_kw_routing_20261202/{r1,r2,r3}`; raw receipts, trip tables
+  `lane_r1.sh`, `lane_r2.sh`, `lane_windows.sh`, `lane_exp.sh`, `lane_exp2.sh`, and for R4
+  `lane_r4.sh`, `lane_exp4.sh`, `lane_exp4b.sh`; analyses `qim_analyze_r1.py`,
+  `qim_analyze_routing_exp.py`, `qim_od_compare.py`, `summarize_r2.py`.
+- Evidence summaries: `artifacts/qim_kw_routing_20261202/{r1,r2,r3,r4}`; raw receipts, trip tables
   and OD snapshots stay in the raw directory and its backup (Section K).
 
 ## J. Open items and minimal next repairs
 
-1. *Movement-level information.* Route choice sees link delays only (F.4). Minimal next step:
-   attribute stop-line waits to movements (i -> j) and search over turns; physically, lane-level
-   separation (turn pockets, KCMB turn-pocket research) decides whether a bypass inside a queue can
-   help at all.
+1. *Movement-level information.* Path costs are link costs (F.4); since R4 a link's queue term
+   uses the discharge rate of its head's movement, but every movement on the link is charged the
+   same delay. Minimal next step: attribute stop-line waits to movements (i -> j) and search over
+   turns; physically, lane-level separation (turn pockets, KCMB turn-pocket research) decides
+   whether a bypass inside a queue can help at all.
 2. *Source starvation under diverted through traffic.* Node service has priority over sources
-   (C.6); D2 shows local departures delayed by up to 541 s at the second crossing's landing. A
+   (C.6); D2 shows local departures delayed by up to 321 s at the second crossing's landing. A
    minimum source share at a node would be a contract change and is not proposed without a
    decision.
-3. *Transit in mixed traffic.* Buses keep fixed routes and absorb bottleneck delay (82 s per bus in
-   C). Route choice for bus runs is not a fix for scheduled services; bus priority or lanes would
+3. *Transit in mixed traffic.* Buses keep fixed routes and absorb bottleneck delay (20.5 s per bus
+   in C against 9.4 s per car), and on the closure day fixed-route buses and trucks waiting for
+   the closed bridge block their approach links for the cars starting there (E.2). Route choice for bus runs is not a fix for scheduled services; bus priority or lanes would
    be a geometry decision.
 4. *Freight and multimodal route choice.* Freight tours keep their routes; walking, cycling and
    transit are not modelled (G.1).
@@ -611,4 +646,56 @@ mode.
    demand; AKM4 E4's negative selection stands.
 6. *G0 tests.* The randomized ring search under v4 should be repeated with node weights drawn
    unequally, to separate the merge-priority effect on physical gridlock from the weights.
+
+## K. Backup
+
+`/home/cosmosapjw/research_backups/metroflow_qim_routing_20261202/` holds an incremental git bundle
+of this branch over `c31cc96c` (restored into a throw-away clone and compared with the branch
+head), a zstd archive of the whole raw directory (receipts, trip tables, OD snapshots, derived
+manifests, binaries, scripts, logs; every member re-hashed against `RAW_ALL_SHA256SUMS` on
+restore), and `BACKUP_RECEIPT.txt` with sizes, hashes and the restore results. The script
+`backup_and_verify.sh` deletes nothing except its own temporary clone; the earlier backups of the
+audit and follow-up rounds are kept.
+
+## L. Independent review of the route choice (R2) and its repair (R4)
+
+A fourth independent reviewer read the R2 diff (`775c1414..f3455510`), ran the unit tests, built
+both binaries, re-derived the bridge-closure manifest (same hash) and reproduced the dynamic
+closure run exactly. Checked without finding: causality of every decision (costs from the step
+start; observations of a step used only from the next refresh), exactness of the label search
+(FIFO, bound pruning, bans, stamp reuse, path reconstruction), preservation of origin link,
+destination link, prefix, class and owner, bit-identity of fixed routing between the R1 and R2
+binaries, and the absence of road state that depends on a queued atom's next cell between steps.
+A real restart with switched trips (closure day, save inside the closure) reproduced the final
+digest. Findings and dispositions:
+
+| # | Finding | Kind | Disposition (R4) |
+|---|---|---|---|
+| 1 | A blocked approach looked free: the observed-delay mean halved at every refresh while nobody left, and the queue term used the link's own sending rate, so links whose head waited for the closed bridge settled near 50 s, below the 60 s trigger; 83 cars were sent onto such links and 212 car trips exceeded 5,000 s on the closure day | defect (major) | repaired: head's current wait, discharge rate of the head's movement, remaining closure of the head's next cell, no decay while vehicles wait; closure day: 46 trips over 5,000 s, all starting on the blocked links themselves (origin kept) or on cell 731 |
+| 2 | `route_max=0` still allowed one en-route switch (limits applied only to trips with a switch record) | defect (minor) | repaired; engine test asserts 0 en-route switches |
+| 3 | OD snapshot progress was encoded, so an export setting changed state digests | defect (minor) | repaired: progress recomputed on decode; closure run with and without exports gives identical digests |
+| 4 | The committed restart check had no switched trips | concern | closure restart lane (8,744 switched trips) and engine test `qim_dynamic_routing_switch_contract_and_restart` |
+| 5 | Delay is charged to the approach link: the queue term underestimated a receive-limited movement, and every movement on the link pays the bottleneck's delay | concern | movement discharge rate added; conclusions stated as conditional on single-FIFO approaches (F.4, J.1) |
+| 6 | The router waited for closures only at link entry, while the road also stops sending; during a closure the queue term read the following window | concern | entry and exit waits (new test); nominal factor during closures |
+| 7 | Switches did not check storage >= footprint; refresh loop could spin for tiny periods; decode did not validate classes; unparsable trip-table cells were dropped silently | notes | all repaired (switch rejected and counted; one-step advance; class check; error) |
+| 8 | Freight test passed silently without its manifest; two "ready" checks hold by construction | notes | the test now fails without the manifest; the checks stay as guards |
+
+Effect on the reported results (Δt = 5 s; R3 = R2 binary, R4 = repaired binary; fixed-route runs
+are bit-identical between the two):
+
+| Quantity | R3 | R4 |
+|---|---|---|
+| C: mean outward / max (s), delay (veh-h) | 708.0 / 3307.3, 291.5 | 685.2 / 2007.9, 149.8 |
+| C: switched trips, blocked upstream cells | 2,136, 2 | 2,107, 0 |
+| C: delay per bus (s) | 82.4 | 20.5 |
+| D (bridge-head bypass) | = C, bypass unused | = C, bypass unused |
+| D2: mean outward / max (s), delay (veh-h) | 663.7 / 2435.8, 170.0 | 648.3 / 2129.7, 63.4 |
+| D2: users of the second crossing; ODs slower than C | 2,049; 2,285 | 2,299; 2,418 |
+| abs_gain 30 s: C / D2 delay (veh-h) | 272.7 / 108.2 | 138.5 / 76.5 |
+| Closure day, dynamic: mean / max (s); trips > 5,000 s | 850.5 / 12,337; 212 | 815.4 / 11,651; 46 |
+
+The qualitative conclusions of Section F did not change: route choice removes almost all of the
+bottleneck delay by using the other bridge, the bridge-head bypass is never used, the second
+crossing is used and helps overall while some ODs lose, and a more responsive switching rule is
+not uniformly better. The magnitudes did change, and the R3 numbers are superseded.
 
