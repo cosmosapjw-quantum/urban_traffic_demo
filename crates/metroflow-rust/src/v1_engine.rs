@@ -2486,6 +2486,11 @@ fn enable_delay_calendar(engine:&mut NativeWholeEngine)->CoreResult<()>{engine.j
 #[cfg(feature="native-cli")]
 pub fn migrate_native_time_bins(source:serde_json::Value,target:serde_json::Value,threads:usize,input:&str,checkpoint:&str)->CoreResult<serde_json::Value>{
     use serde_json::json;
+    // This entry point can enable a research identity after building an
+    // original declaration. Protect the same codec boundary as direct runs.
+    if crate::v1_stage::packed_stage_enabled(){
+        return Err(bad("exact packed stage cannot be combined with research closure migrations"));
+    }
     let mut comparison=target.clone();
     if source.get("research_e8_resident_mass_milli").is_none()&&comparison.get("research_e8_resident_mass_milli").is_some(){
         let milli=comparison.as_object_mut().and_then(|o|o.remove("research_e8_resident_mass_milli")).and_then(|v|v.as_u64()).ok_or_else(||bad("invalid E8 resident mass"))?;
