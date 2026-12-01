@@ -391,6 +391,13 @@ pub(crate) struct RouteState {
     pub od_origins: Vec<usize>,
     pub od_dests: Vec<usize>,
     pub od_rows: Vec<(f64, u32, u32, f32, f32)>,
+    /// Diagnostic (not state): stop-line delays by movement (from cell, to cell) for the cells in
+    /// METROFLOW_QIM_MOVEMENT_CELLS: count, sum and maximum of exit - entry - class free time.
+    pub mov_watch: Vec<u32>,
+    pub mov_diag: BTreeMap<(u32, u32), [f64; 3]>,
+    /// Diagnostics only (never in the state): time each road trip entered its first cell (source
+    /// admission), recorded from its first move when a trip table is requested.
+    pub src_enter: Option<BTreeMap<u32, f64>>,
 }
 
 impl<'a> QimEngine<'a> {
@@ -436,6 +443,12 @@ impl<'a> QimEngine<'a> {
             od_origins: origins.into_iter().collect(),
             od_dests: dests.into_iter().collect(),
             od_rows: Vec::new(),
+            mov_watch: std::env::var("METROFLOW_QIM_MOVEMENT_CELLS")
+                .ok()
+                .map(|v| v.split(',').filter_map(|x| x.trim().parse::<u32>().ok()).collect())
+                .unwrap_or_default(),
+            mov_diag: BTreeMap::new(),
+            src_enter: std::env::var("METROFLOW_QIM_TRIP_TABLE").ok().map(|_| BTreeMap::new()),
         });
         self.router = Some(router);
         Ok(())
@@ -581,6 +594,16 @@ impl<'a> QimEngine<'a> {
                 let x = (e.end - e.atom.enter - router.free_time(i, k)).max(0.);
                 r.acc_sum[i] += x;
                 r.acc_n[i] += 1;
+                if let Some(se) = r.src_enter.as_mut() {
+                    se.entry(e.atom.id).or_insert(e.atom.enter);
+                }
+                if !r.mov_watch.is_empty() && r.mov_watch.contains(&(i as u32)) {
+                    let key = (i as u32, e.to.map_or(u32::MAX, |j| j as u32));
+                    let m = r.mov_diag.entry(key).or_insert([0., 0., 0.]);
+                    m[0] += 1.;
+                    m[1] += x;
+                    m[2] = m[2].max(x);
+                }
             }
             if !(r.active && r.spec.enroute) {
                 return Ok(());
@@ -822,6 +845,8 @@ impl<'a> QimEngine<'a> {
             "od_snapshots": r.od_next,
             "od_rows": r.od_rows.len(),
             "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+            "movement_delays": r.mov_diag.iter().map(|(&(i, j), m)| serde_json::json!({"from": i, "to": if j == u32::MAX { -1 } else { j as i64 },
+                "n": m[0], "mean_s": if m[0] > 0. { m[1] / m[0] } else { 0. }, "max_s": m[2]})).collect::<Vec<_>>(),
         })
     }
 
@@ -833,14 +858,14 @@ impl<'a> QimEngine<'a> {
         let free: Option<&Vec<f64>> = self.router.as_ref().map(|r| &r.free);
         let mask = |p: &[usize]| -> u64 { watch.iter().enumerate().filter(|(_, c)| p.contains(c)).fold(0u64, |m, (k, _)| m | (1u64 << k)) };
         let fc = |p: &[usize]| -> f64 { free.map_or(f64::NAN, |f| p.iter().map(|&c| f[c]).sum()) };
-        let mut s = String::from("id,mode,leg,orig_tag,final_tag,first_cell,last_cell,dep_switch,enroute_switches,release,offered,exit,complete,orig_mask,final_mask,orig_free_s,final_free_s\n");
+        let mut s = String::from("id,mode,leg,orig_tag,final_tag,first_cell,last_cell,dep_switch,enroute_switches,release,offered,exit,complete,orig_mask,final_mask,orig_free_s,final_free_s,entered\n");
         for (id, v) in self.vtrips.iter().enumerate() {
             let tr = self.route.as_ref().and_then(|r| r.trips.get(&(id as u32)).copied());
             let orig = tr.map_or(v.tag, |x| x.orig_tag);
             let po = self.road.qim_path_ext(&ext, orig);
             let pf = self.road.qim_path_ext(&ext, v.tag);
             s.push_str(&format!(
-                "{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{:.3},{:.3}\n",
+                "{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{:.3},{:.3},{}\n",
                 id,
                 v.mode,
                 if v.leg == u32::MAX { -1 } else { v.leg as i64 },
@@ -857,7 +882,8 @@ impl<'a> QimEngine<'a> {
                 mask(po),
                 mask(pf),
                 fc(po),
-                fc(pf)
+                fc(pf),
+                self.route.as_ref().and_then(|r| r.src_enter.as_ref()).and_then(|m| m.get(&(id as u32)).copied()).unwrap_or(f64::NAN)
             ));
         }
         s

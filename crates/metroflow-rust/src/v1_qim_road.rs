@@ -2472,6 +2472,59 @@ mod tests {
         assert!(v2_dead > 0, "the legacy rule's deadlock is reachable in the search");
     }
 
+    /// G0 with unequal node weights (multimodal round, item 6): the same randomized rings with the
+    /// node-model weights of the ring approach and of the feeder drawn from {1, 2, 3, 4} per seed
+    /// (groups[i][5]; equal weights reproduce the search above). Whole-footprint admission under
+    /// both queue laws must end drained or in a physical gridlock cycle, never in a reservation
+    /// deadlock; the counts are compared with the equal-weight rings on the same seeds and offers.
+    #[test]
+    fn g0_ring_search_unequal_weights_has_no_reservation_deadlock() {
+        let seeds: u64 = std::env::var("QIM_G0_SEEDS").ok().and_then(|x| x.parse().ok()).unwrap_or(300);
+        let mut counts: BTreeMap<String, usize> = BTreeMap::new();
+        let mut changed: BTreeMap<String, usize> = BTreeMap::new();
+        for seed in 0..seeds {
+            let mut st = 0x2545_f491_4f6c_dd1du64 ^ seed.wrapping_mul(0x9e37_79b9_7f4a_7c15);
+            let r = 2 + lcg_next(&mut st, 3) as usize;
+            let mixed = lcg_next(&mut st, 2) == 1;
+            let classes = if mixed { vec![car_class(), truck_class()] } else { vec![car_class()] };
+            let fpmax = if mixed { 12.0 } else { 5.0 };
+            let ring_storage = fpmax + 2.5 * lcg_next(&mut st, 9) as f64;
+            let feeder_storage = if lcg_next(&mut st, 2) == 0 { 1e6 } else { fpmax + 2.5 * lcg_next(&mut st, 6) as f64 };
+            let hops = 1 + lcg_next(&mut st, r as u64) as usize;
+            let len = 40.0 + 20.0 * lcg_next(&mut st, 4) as f64;
+            let (w_ring, w_feed) = (1.0 + lcg_next(&mut st, 4) as f64, 1.0 + lcg_next(&mut st, 4) as f64);
+            let (equal, nroutes) = ring_road(r, ring_storage, feeder_storage, len, hops, classes.clone());
+            let (mut road, _) = ring_road(r, ring_storage, feeder_storage, len, hops, classes.clone());
+            for i in 0..2 * r {
+                road.groups[i][5] = if i < r { w_ring } else { w_feed };
+            }
+            let on = 3 + lcg_next(&mut st, 30) as usize;
+            let rate = 1 + lcg_next(&mut st, 4);
+            let mut offers = Vec::new();
+            for step in 0..on {
+                for _ in 0..lcg_next(&mut st, rate + 1) {
+                    offers.push((step, lcg_next(&mut st, nroutes as u64) as u32));
+                }
+            }
+            if offers.is_empty() {
+                continue;
+            }
+            for law in [QimLaw::SpatialQueue, QimLaw::KinematicWave] {
+                let c = ring_cfg(law, QimAdmission::WholeFootprint);
+                let a = run_case(&equal, &c, &offers, 4000, 1800.).class();
+                let b = run_case(&road, &c, &offers, 4000, 1800.).class();
+                let unequal = w_ring != w_feed;
+                *counts.entry(format!("{}|{}|{}", law.id(), if unequal { "unequal" } else { "equal" }, b)).or_default() += 1;
+                if a != b {
+                    *changed.entry(format!("{}|{a}->{b}", law.id())).or_default() += 1;
+                }
+                assert!(b == "drained" || b == "physical-gridlock", "seed {seed} {}: weights {w_ring}:{w_feed} end in {b}", law.id());
+            }
+        }
+        println!("G0_RING_UNEQUAL {}", serde_json::json!(counts));
+        println!("G0_RING_UNEQUAL_CHANGED {}", serde_json::json!(changed));
+    }
+
     /// Point queue: no storage, no spillback. A cell of 1 car storage accepts a burst of
     /// ten cars at its receiving rate and they queue vertically at its stop line.
     #[test]
