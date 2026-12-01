@@ -1,0 +1,1 @@
+usage affine-refine-probe | affine-refine-matrix THREADS DEPTH | affine-matrix THREADS | strict-matrix THREADS | strict-analytic | conditional-matrix THREADS | conditional-k03-exact | matrix | matrix-scalar | matrix-parallel THREADS | capabilities | bench | analytic | run CASE grid|event|rk4 DEN
