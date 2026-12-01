@@ -147,6 +147,8 @@ class Case:
         pcredit = [0.0] * n
         hclaim = [False] * n
         pclaim = [False] * n
+        debt = [0.0] * n
+        debt_to = [None] * n
         holes = [[] for _ in range(n)]
         offers_by_t = {}
         for t, ident, tag in self.c["offers"]:
@@ -192,7 +194,93 @@ class Case:
                 ready.append(r)
             pos = [0] * n
             incoming = [[] for _ in range(n)]
-            for inc in self.incoming:
+            mid_t = t + dt / 2.0
+            for inc in (self.incoming if self.whole else []):
+                # qim-road-v3 passage convention (Vickrey / LTM): a ready head crosses at once
+                # when its approach is free, its stop line is green, the receiving budget of its
+                # next cell is not exhausted and that cell holds its whole footprint; the approach
+                # then owes one vehicle of service at the allocated rate.
+                cursor = 0.0
+                while True:
+                    cands = []
+                    for i in inc:
+                        p = pos[i]
+                        if debt[i] > 0.0 or p >= len(queue[i]) or p >= len(ready[i]):
+                            continue
+                        if ready[i][p] <= cursor:
+                            cands.append((ready[i][p], i))
+                    for r, i in sorted(cands):
+                        if not (self.groups[i][3] * (1.0 if self.green(i, mid_t) else 0.0) > 0.0):
+                            continue
+                        a = queue[i][pos[i]]
+                        j = self.dest(a)
+                        fp = self.footprint(a["tag"])
+                        if j is not None:
+                            if not (free[j] > 1e-13) or space[j] + 1e-9 < fp:
+                                continue
+                            space[j] = max(space[j] - fp, 0.0)
+                        cross = t + cursor
+                        pos[i] += 1
+                        debt[i] = 1.0
+                        debt_to[i] = n if j is None else j
+                        if self.waves:
+                            holes[i].append((cross + self.groups[i][0] / self.wave, fp))
+                        events.append((a["id"], i, SINK if j is None else j, cross, cross))
+                        if j is not None:
+                            k = self.klass(a["tag"])
+                            waited = cross - a["target"] > 2.0
+                            b = dict(a)
+                            b["offset"] += 1
+                            b["enter"] = cross
+                            incoming[j].append((b, 0.0 if waited else self.free_speed(i, k)))
+                    beta, future = {}, []
+                    for i in inc:
+                        if debt[i] > 0.0:
+                            beta[i] = {debt_to[i]: 1.0}
+                        else:
+                            p = pos[i]
+                            if p < len(queue[i]) and p < len(ready[i]) and cursor < ready[i][p] < dt:
+                                future.append(ready[i][p])
+                    send = {i: self.groups[i][3] * (1.0 if self.green(i, mid_t) else 0.0) for i in beta}
+                    receive = {}
+                    for i in sorted(beta):
+                        for j in beta[i]:
+                            if j < n:
+                                receive[j] = self.groups[j][2] if free[j] > 1e-13 else 0.0
+                    q = self.allocate(beta, send, receive) if beta else {}
+                    rates = {i: r for i, r in q.items() if r > 0.0}
+                    if not rates:
+                        if not future:
+                            break
+                        cursor = min(future)
+                        continue
+                    dr = {j: math.fsum(beta[i].get(j, 0.0) * rates[i] for i in sorted(rates)) for j in sorted(receive)}
+                    h = dt - cursor
+                    for x in future:
+                        rem = x - cursor
+                        if 0.0 < rem < h:
+                            h = rem
+                    binding = None
+                    for i in sorted(rates):
+                        lim = debt[i] / rates[i]
+                        if lim < h:
+                            h, binding = lim, i
+                    for j in sorted(dr):
+                        if dr[j] > 0.0 and free[j] / dr[j] < h:
+                            h, binding = free[j] / dr[j], None
+                    h = max(h, 0.0)
+                    for j in sorted(dr):
+                        free[j] = max(free[j] - dr[j] * h, 0.0)
+                    for i in sorted(rates):
+                        left = debt[i] - rates[i] * h
+                        if binding == i or left <= 1e-14 * max(debt[i], 1.0):
+                            debt[i], debt_to[i] = 0.0, None
+                        else:
+                            debt[i] = left
+                    cursor += h
+                    if cursor >= dt:
+                        break
+            for inc in ([] if self.whole else self.incoming):
                 cursor = 0.0
                 while cursor < dt:
                     heads, beta, beta_space, future, cands = {}, {}, {}, [], []

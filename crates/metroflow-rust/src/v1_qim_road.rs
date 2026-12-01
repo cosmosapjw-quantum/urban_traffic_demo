@@ -7,6 +7,11 @@
 //!     kinematic wave with backward-travelling holes, the v03 bulk control); a QIM route
 //!     extension table (freight tours); a replica scale for capacity and storage; and a
 //!     stuck-state census that separates physical gridlock from reservation deadlock.
+//!     With the whole-footprint rule the stop line follows the passage convention of the
+//!     Vickrey point queue and the link transmission model: a head crosses when its approach
+//!     is free and its next cell has room, and the approach is then busy for one vehicle of
+//!     service, so an isolated vehicle passes without the 1/mu service delay of the v0-v2
+//!     server convention (found by the G5 corridor reference).
 //! Results of v0, v1 and v2 are kept as evidence.
 //!
 //! Quantized-identity mesoscopic transport on the original V03 network. This is a
@@ -82,6 +87,11 @@ pub(crate) struct QimCell {
     /// v3 kinematic wave: space released by departed atoms, travelling upstream at the
     /// backward wave speed; (arrival time at the upstream end, footprint m), FIFO in time.
     pub holes: VecDeque<(f64, f64)>,
+    /// v3 passage convention: service still owed (veh) for the last vehicle that crossed
+    /// the stop line; the approach is busy while it is positive.
+    pub debt: f64,
+    /// Next cell of the vehicle that created `debt` (cell count = sink; usize::MAX = none).
+    pub debt_to: usize,
 }
 impl QimCell {
     fn blank() -> Self {
@@ -98,6 +108,8 @@ impl QimCell {
             head_claim: false,
             pending_claim: false,
             holes: VecDeque::new(),
+            debt: 0.,
+            debt_to: usize::MAX,
         }
     }
 }
@@ -593,12 +605,182 @@ impl V1Road {
             }
             c.counters[4] += *distance;
         }
-        // Node service: event-driven within the step, indivisible heads.
+        // Node service: event-driven within the step, indivisible vehicles.
         let mut position = vec![0usize; n];
         let mut incoming: Vec<Vec<(QimAtom, (f64, f64))>> = vec![Vec::new(); n];
         let (mut sink, mut exit1, mut hold) = (0., 0., 0.);
         let send_of = |i: usize| self.groups[i][3] * factor[i] * scale * if self.green(i, t + dt / 2.) { 1. } else { 0. };
+        if whole {
+            // qim-road-v3 passage convention (Vickrey point queue, LTM): a ready head crosses
+            // the stop line at once when its approach is free, its stop line is green, the
+            // receiving budget of its next cell is not exhausted and the residual storage of
+            // that cell holds its whole footprint. The crossing occupies the approach for one
+            // vehicle of service (`debt`), paid at the progressive-filling rate of the original
+            // node model, so departures obey d_n = max(r_n, d_{n-1} + 1/mu) and an isolated
+            // vehicle passes without delay. Heads compete in order of readiness (cell index
+            // breaks ties).
+            for inc in self.incoming.iter() {
+                let mut cursor = 0.0f64;
+                let mut iterations = 0u64;
+                loop {
+                    iterations += 1;
+                    if iterations > 4_000_000 {
+                        return Err(budget("QIM node event bound (4e6) exceeded"));
+                    }
+                    let mut cands: Vec<(f64, usize)> = Vec::new();
+                    for &i in inc {
+                        let c = &s.cells[i];
+                        let p = position[i];
+                        if c.debt > 0. || p >= c.queue.len() || p >= ready[i].len() {
+                            continue;
+                        }
+                        if ready[i][p] <= cursor {
+                            cands.push((ready[i][p], i));
+                        }
+                    }
+                    cands.sort_by(|x, y| x.0.total_cmp(&y.0).then(x.1.cmp(&y.1)));
+                    for (r, i) in cands {
+                        if !(send_of(i) > 0.) {
+                            continue;
+                        }
+                        let a = s.cells[i].queue[position[i]];
+                        let j = self.qim_dest(ext, &a);
+                        let fp = a.mass * self.qim_footprint(ext, a.tag);
+                        if let Some(j) = j {
+                            if !(free[j] > 1e-13) || space[j] + QIM_SPACE_EPS < fp {
+                                continue;
+                            }
+                            space[j] = (space[j] - fp).max(0.);
+                        }
+                        let cross = t + cursor;
+                        position[i] += 1;
+                        let k = self.qim_class(ext, &a);
+                        s.ledger[k][3] += a.mass * (cursor - r).max(0.);
+                        let c = &mut s.cells[i];
+                        c.debt = a.mass;
+                        c.debt_to = j.unwrap_or(n);
+                        c.counters[1] += a.mass;
+                        c.counters[3] += a.mass * cross;
+                        if waves {
+                            c.holes.push_back((cross + self.groups[i][0] / wave_speed, fp));
+                        }
+                        emit(QimEvent { atom: a, from: i as u32, to: j.map(|x| x as u32), start: cross, end: cross });
+                        if let Some(j) = j {
+                            s.ledger[k][4] += a.mass * (end - cross);
+                            hold += a.mass * (end - cross);
+                            let mark = if bulk {
+                                let m = &motions[i].0;
+                                let rate_k = self.classes[k][8] + m.hazards[&k];
+                                let p0 = m.initial[&k];
+                                let lat = if rate_k == 0. { p0 } else { p0 + (self.classes[k][8] / rate_k - p0) * (-(-rate_k * cursor).exp_m1()) };
+                                (m.sample(cursor).1, lat)
+                            } else {
+                                let waited = cross - a.target > 2.0;
+                                (if waited { 0. } else { self.qim_free_speed(i, k) }, self.classes[k][7])
+                            };
+                            let mut b = a;
+                            b.offset += 1;
+                            b.enter = cross;
+                            incoming[j].push((b, mark));
+                            stats.transfers += 1;
+                        } else {
+                            sink += a.mass;
+                            s.ledger[k][1] += a.mass;
+                            exit1 += a.mass * cross;
+                            stats.sinks += 1;
+                        }
+                    }
+                    // Service of the outstanding debts at the original node allocation rates.
+                    let mut beta: BTreeMap<usize, BTreeMap<usize, f64>> = BTreeMap::new();
+                    let mut future: Vec<f64> = Vec::new();
+                    for &i in inc {
+                        let c = &s.cells[i];
+                        if c.debt > 0. {
+                            beta.insert(i, BTreeMap::from([(c.debt_to, 1.0)]));
+                        } else {
+                            let p = position[i];
+                            if p < c.queue.len() && p < ready[i].len() && ready[i][p] > cursor && ready[i][p] < dt {
+                                future.push(ready[i][p]);
+                            }
+                        }
+                    }
+                    let send: BTreeMap<usize, f64> = beta.keys().map(|&i| (i, send_of(i))).collect();
+                    let rec: BTreeMap<usize, f64> = beta
+                        .values()
+                        .flat_map(|b| b.keys().filter(|&&j| j < n).map(|&j| (j, if free[j] > 1e-13 { receive[j] } else { 0. })))
+                        .collect();
+                    let rates: BTreeMap<usize, f64> = if beta.is_empty() {
+                        BTreeMap::new()
+                    } else {
+                        self.rates(&beta, &send, &rec)?.into_iter().filter(|(_, r)| *r > 0.).collect()
+                    };
+                    if rates.is_empty() {
+                        match future.iter().copied().fold(None, |m: Option<f64>, x| Some(m.map_or(x, |y| y.min(x)))) {
+                            Some(x) => {
+                                cursor = x;
+                                continue;
+                            }
+                            None => break,
+                        }
+                    }
+                    let dr: BTreeMap<usize, f64> = rec
+                        .keys()
+                        .map(|&j| (j, sum(rates.iter().map(|(&i, &r)| beta[&i].get(&j).copied().unwrap_or(0.) * r))))
+                        .collect();
+                    let mut h = dt - cursor;
+                    for &x in &future {
+                        let remaining = x - cursor;
+                        if remaining > 0. && remaining < h {
+                            h = remaining;
+                        }
+                    }
+                    let mut binding: Option<usize> = None;
+                    for (&i, &r) in &rates {
+                        let limit = s.cells[i].debt / r;
+                        if limit < h {
+                            h = limit;
+                            binding = Some(i);
+                        }
+                    }
+                    for (&j, &r) in &dr {
+                        if r > 0. {
+                            let limit = free[j] / r;
+                            if limit < h {
+                                h = limit;
+                                binding = None;
+                            }
+                        }
+                    }
+                    if !(h > 0.) && binding.is_none() {
+                        return Err(arithmetic(&format!("QIM nonpositive event duration at t={t}, cursor={cursor}, h={h}")));
+                    }
+                    let h = h.max(0.);
+                    for (&j, &r) in &dr {
+                        free[j] = (free[j] - r * h).max(0.);
+                    }
+                    for (&i, &r) in &rates {
+                        let c = &mut s.cells[i];
+                        let left = c.debt - r * h;
+                        if binding == Some(i) || left <= 1e-14 * c.debt.max(1.) {
+                            c.debt = 0.;
+                            c.debt_to = usize::MAX;
+                        } else {
+                            c.debt = left;
+                        }
+                    }
+                    cursor += h;
+                    if cursor >= dt {
+                        break;
+                    }
+                }
+                stats.node_iterations += iterations;
+                stats.node_iteration_max = stats.node_iteration_max.max(iterations);
+            }
+        }
         for inc in self.incoming.iter() {
+            if whole {
+                break;
+            }
             let mut cursor = 0.0f64;
             let mut iterations = 0u64;
             while cursor < dt {
@@ -610,7 +792,6 @@ impl V1Road {
                 let mut future: Vec<f64> = Vec::new();
                 let mut beta: BTreeMap<usize, BTreeMap<usize, f64>> = BTreeMap::new();
                 let mut beta_space: BTreeMap<usize, BTreeMap<usize, f64>> = BTreeMap::new();
-                let mut cands: Vec<(f64, usize)> = Vec::new();
                 for &i in inc {
                     let c = &s.cells[i];
                     let p = position[i];
@@ -624,61 +805,23 @@ impl V1Road {
                         }
                         continue;
                     }
-                    cands.push((r, i));
-                }
-                // Whole-footprint admission: unclaimed heads compete for the residual space of
-                // their next cell in order of readiness (cell index breaks ties); a head that
-                // does not fit, or whose stop line is red, does not start service.
-                let mut newclaim: Vec<(usize, usize, f64)> = Vec::new();
-                if whole {
-                    cands.sort_by(|x, y| x.0.total_cmp(&y.0).then(x.1.cmp(&y.1)));
-                    let mut tentative: BTreeMap<usize, f64> = BTreeMap::new();
-                    for &(_, i) in &cands {
-                        let c = &s.cells[i];
-                        let a = &c.queue[position[i]];
-                        let j = self.qim_dest(ext, a).unwrap_or(n);
-                        if j < n && !c.head_claim {
-                            if !(send_of(i) > 0.) {
-                                continue;
-                            }
-                            let fp = a.mass * self.qim_footprint(ext, a.tag);
-                            let rem = tentative.entry(j).or_insert(space[j]);
-                            if *rem + QIM_SPACE_EPS < fp {
-                                continue;
-                            }
-                            *rem -= fp;
-                            newclaim.push((i, j, fp));
-                        }
-                        heads.insert(i, a.mass - c.credit);
-                        beta.insert(i, BTreeMap::from([(j, 1.0)]));
-                    }
-                } else {
-                    for &(_, i) in &cands {
-                        let c = &s.cells[i];
-                        let a = &c.queue[position[i]];
-                        let j = self.qim_dest(ext, a).unwrap_or(n);
-                        heads.insert(i, a.mass - c.credit);
-                        beta.insert(i, BTreeMap::from([(j, 1.0)]));
-                        beta_space.insert(i, BTreeMap::from([(j, self.qim_footprint(ext, a.tag))]));
-                    }
+                    let a = &c.queue[p];
+                    let j = self.qim_dest(ext, a).unwrap_or(n);
+                    heads.insert(i, a.mass - c.credit);
+                    beta.insert(i, BTreeMap::from([(j, 1.0)]));
+                    beta_space.insert(i, BTreeMap::from([(j, self.qim_footprint(ext, a.tag))]));
                 }
                 let send: BTreeMap<usize, f64> = heads.keys().map(|&i| (i, send_of(i))).collect();
                 let rec: BTreeMap<usize, f64> = beta
                     .values()
                     .flat_map(|b| {
                         b.keys().filter(|&&j| j < n).map(|&j| {
-                            (j, if free[j] > 1e-13 && (whole || space[j] > 1e-13) { receive[j] } else { 0. })
+                            (j, if free[j] > 1e-13 && space[j] > 1e-13 { receive[j] } else { 0. })
                         })
                     })
                     .collect();
                 let q = self.rates(&beta, &send, &rec)?;
                 let rates: BTreeMap<usize, f64> = q.into_iter().filter(|(_, r)| *r > 0.).collect();
-                for &(i, j, fp) in &newclaim {
-                    if rates.contains_key(&i) {
-                        space[j] = (space[j] - fp).max(0.);
-                        s.cells[i].head_claim = true;
-                    }
-                }
                 if rates.is_empty() {
                     if future.is_empty() {
                         break;
@@ -690,13 +833,10 @@ impl V1Road {
                     .keys()
                     .map(|&j| (j, sum(rates.iter().map(|(&i, &r)| beta[&i].get(&j).copied().unwrap_or(0.) * r))))
                     .collect();
-                let sr: BTreeMap<usize, f64> = if whole {
-                    BTreeMap::new()
-                } else {
-                    rec.keys()
-                        .map(|&j| (j, sum(rates.iter().map(|(&i, &r)| beta_space[&i].get(&j).copied().unwrap_or(0.) * r))))
-                        .collect()
-                };
+                let sr: BTreeMap<usize, f64> = rec
+                    .keys()
+                    .map(|&j| (j, sum(rates.iter().map(|(&i, &r)| beta_space[&i].get(&j).copied().unwrap_or(0.) * r))))
+                    .collect();
                 let mut h = dt - cursor;
                 for &x in &future {
                     let remaining = x - cursor;
@@ -1067,7 +1207,7 @@ impl V1Road {
                 continue;
             }
             let Some(j) = self.qim_dest(ext, a) else { continue };
-            if whole && c.head_claim {
+            if whole && (c.head_claim || c.debt > 0.) {
                 claimed += 1;
                 continue;
             }
@@ -1157,6 +1297,12 @@ impl V1Road {
             }
             if s.law != QimLaw::KinematicWave && !c.holes.is_empty() {
                 return Err(val("QIM holes outside the kinematic-wave law"));
+            }
+            if !(c.debt >= 0. && c.debt < 1. + 1e-9) || (c.debt > 0. && c.debt_to > n) || (!whole && c.debt != 0.) {
+                return Err(val("QIM approach debt out of range"));
+            }
+            if whole && (c.credit != 0. || c.head_claim) {
+                return Err(val("QIM passage convention keeps no head credit"));
             }
         }
         let mut stored = vec![0f64; self.classes.len()];
@@ -1439,34 +1585,38 @@ mod tests {
             "qim-dd1".into(), 10.0, groups, vec![None], vec![vec![0]], vec![(0, 0)], classes,
             vec![vec![0]], vec![], 100000, Some(100000), true,
         ).unwrap();
-        let mut q = road.qim_blank_law(0.0, QimLaw::SpatialQueue);
-        let (mu, per_step, steps_on) = (1.1f64, 16u32, 60usize);
-        let tau = road.qim_traversal(0, 0, 0.0).unwrap();
-        let mut exits: Vec<f64> = Vec::new();
-        let mut ready: Vec<f64> = Vec::new();
-        let mut id = 0u32;
-        for step in 0..400 {
-            let t = q.t;
-            let offers: Vec<QimAtom> = if step < steps_on {
-                (0..per_step).map(|_| { id += 1; ready.push(t + 10.0 + tau); QimAtom { id, tag: 0, offset: 0, mass: 1.0, birth: t, target: 0., enter: 0. } }).collect()
-            } else { vec![] };
-            road.qim_step(&mut q, 10.0, offers, &mut |e| if e.to.is_none() { exits.push(e.end) }).unwrap();
+        // Legacy (v2) server convention: d_n = max(r_n, d_{n-1}) + 1/mu. v3 passage convention
+        // (Vickrey point queue): d_n = max(r_n, d_{n-1} + 1/mu), an isolated vehicle passes at r_n.
+        for admission in [QimAdmission::FractionalV2, QimAdmission::WholeFootprint] {
+            let mut cfgx = QimConfig::new(QimLaw::SpatialQueue);
+            cfgx.admission = admission;
+            let mut q = road.qim_blank_config(0.0, &cfgx).unwrap();
+            let (mu, per_step, steps_on) = (1.1f64, 16u32, 60usize);
+            let tau = road.qim_traversal(0, 0, 0.0).unwrap();
+            let mut exits: Vec<f64> = Vec::new();
+            let mut ready: Vec<f64> = Vec::new();
+            let mut id = 0u32;
+            for step in 0..400 {
+                let t = q.t;
+                let offers: Vec<QimAtom> = if step < steps_on {
+                    (0..per_step).map(|_| { id += 1; ready.push(t + 10.0 + tau); QimAtom { id, tag: 0, offset: 0, mass: 1.0, birth: t, target: 0., enter: 0. } }).collect()
+                } else { vec![] };
+                road.qim_step(&mut q, 10.0, offers, &mut |e| if e.to.is_none() { exits.push(e.end) }).unwrap();
+            }
+            assert_eq!(exits.len(), ready.len());
+            let mut d = f64::NEG_INFINITY;
+            let mut worst = 0f64;
+            let mut delay = 0f64;
+            for (n, r) in ready.iter().enumerate() {
+                d = if admission == QimAdmission::FractionalV2 { d.max(*r) + 1.0 / mu } else { r.max(d + 1.0 / mu) };
+                worst = worst.max((exits[n] - d).abs());
+                delay += exits[n] - r - if admission == QimAdmission::FractionalV2 { 1.0 / mu } else { 0. };
+            }
+            assert!(worst < 1e-6, "{}: max |QIM - recursion| = {worst} s", admission.id());
+            let (lam, tt) = (1.6f64, 600.0f64);
+            let fluid = (lam - mu) * tt * tt * lam / (2.0 * mu);
+            assert!(delay > 0.9 * fluid && delay < 1.2 * fluid, "delay {delay} vs fluid {fluid}");
         }
-        assert_eq!(exits.len(), ready.len());
-        let mut d = f64::NEG_INFINITY;
-        let mut worst = 0f64;
-        let mut delay = 0f64;
-        for (n, r) in ready.iter().enumerate() {
-            d = d.max(*r) + 1.0 / mu;
-            worst = worst.max((exits[n] - d).abs());
-            delay += exits[n] - r - 1.0 / mu;
-        }
-        assert!(worst < 1e-6, "max |QIM - Lindley| = {worst} s");
-        // Continuous D/D/1 with the same batched arrivals is the recursion above; the fluid
-        // formula (lambda - mu) T^2 lambda / (2 mu) with lambda = 1.6 is reported for scale only.
-        let (lam, tt) = (1.6f64, 600.0f64);
-        let fluid = (lam - mu) * tt * tt * lam / (2.0 * mu);
-        assert!(delay > 0.9 * fluid && delay < 1.2 * fluid, "delay {delay} vs fluid {fluid}");
     }
 
     /// streams for the independent Python reference (tools/research/qim_reference.py).
@@ -2015,9 +2165,14 @@ mod tests {
         let sq = first_entries["spatial-queue-finite-response|w=5"];
         let kw5 = first_entries["kinematic-wave-holes-finite-response|w=5"];
         let kw25 = first_entries["kinematic-wave-holes-finite-response|w=2.5"];
-        // L/w = 20 s and 40 s; the step convention rounds the availability to the step.
-        assert!(kw5 >= sq + 10.0 - 1e-9, "w=5: {kw5} vs SQ {sq}");
-        assert!(kw25 >= kw5 + 10.0 - 1e-9, "w=2.5: {kw25} vs w=5: {kw5}");
+        // L/w = 20 s and 40 s. The spatial queue frees the space at the next step; the
+        // kinematic wave frees it when the hole has reached the upstream end, rounded to the
+        // step by the LTM receiving function (Yperman 2007: N_down(t + dt - L/w)).
+        let dt = 10.0;
+        assert!(sq <= dt + 1e-9, "SQ: {sq}");
+        assert!(kw5 >= 20.0 - dt - 1e-9 && kw5 <= 20.0 + dt + 1e-9, "w=5: {kw5}");
+        assert!(kw25 >= 40.0 - dt - 1e-9 && kw25 <= 40.0 + dt + 1e-9, "w=2.5: {kw25}");
+        assert!((kw25 - kw5 - 20.0).abs() <= dt + 1e-9, "hole travel time difference {}", kw25 - kw5);
     }
 
     // ---------------------------------------------------------------------------------

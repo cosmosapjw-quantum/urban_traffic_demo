@@ -1251,6 +1251,8 @@ impl<'a> QimEngine<'a> {
             f(&mut b, c.head_start.unwrap_or(-1.));
             f(&mut b, c.pending_credit);
             u(&mut b, (c.head_claim as u64) | ((c.pending_claim as u64) << 1));
+            f(&mut b, c.debt);
+            u(&mut b, c.debt_to as u64);
             u(&mut b, c.holes.len() as u64);
             for h in &c.holes {
                 f(&mut b, h.0);
@@ -1380,6 +1382,8 @@ impl<'a> QimEngine<'a> {
             if flags > 3 { return Err(bad("QIM state claim flags")); }
             c.head_claim = flags & 1 == 1;
             c.pending_claim = flags & 2 == 2;
+            c.debt = r.f()?;
+            c.debt_to = r.u()? as usize;
             let nh = r.len(lim)?;
             c.holes.clear();
             for _ in 0..nh { let a = r.f()?; let b = r.f()?; c.holes.push_back((a, b)); }
