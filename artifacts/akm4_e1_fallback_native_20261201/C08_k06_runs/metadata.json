@@ -1,0 +1,43 @@
+{
+  "comparison_scope": "same complete195-line independent receipt audit; native additionally rejects truncation, overflow and ambiguous route costs; all153036cohorts visited",
+  "host": {
+    "available_parallelism": 24,
+    "avx2": true,
+    "cpu": "model name\t: AMD Ryzen 9 5900X 12-Core Processor",
+    "python": "Python 3.12.3",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "uname": "Linux cosmosapjw 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64 x86_64 x86_64 GNU/Linux"
+  },
+  "input_sha256": {
+    "archival_python": "a902aec0a1b43cef36d5bcd064525309e9aead35d7546abe3e38f9dca26d3526",
+    "frozen_output": "cb733607cb4ac42c8636d67a0e92c65b8351135d9ffbd4f1321b26cdc6d0853d",
+    "native_binary": "0cd3804fc205a877f7bb27d6f3337bba87574860a977e8f778522a92260e695d",
+    "source_paths": [
+      "artifacts/akm2_g06_service_certificate_20261129/valley-original.manifest.json",
+      "artifacts/akm2_g06_service_certificate_20261129/C07_service.json",
+      "artifacts/akm3_k05_owner_checkpoint_20261129/C07_matrix.json",
+      "artifacts/akm3_k06_timetable_20261129/C07_matrix.json"
+    ],
+    "source_pins": [
+      "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "f1099411bba2b56e0c1672b2c5e6db162d5aeded9a4bbb125fbba7c9464f5175",
+      "96e70c586082c3f9f29158f54fdc182319a01165785400b15defc5127dfbc7b6",
+      "a511ba481344f6dcaf27ff6f0517344a80ca4ddc386f942c29d44a76399c5fba"
+    ]
+  },
+  "modes": [
+    "python_archival",
+    "native_scalar_w1",
+    "native_auto_w1",
+    "native_auto_w2",
+    "native_auto_w4"
+  ],
+  "order": "cyclic rotation; mode index = (repeat + slot) mod 5",
+  "output_directory": "/home/cosmosapjw/metroflow_akm4_execution_20261130/artifacts/akm4_e1_fallback_native_20261201/C08_k06_runs",
+  "repeats_per_mode": 5,
+  "root": "/home/cosmosapjw/metroflow_akm4_execution_20261130",
+  "rss": "GNU time max_rss_kib for measured child",
+  "schema": "metroflow_k06_receipt_fresh_process_benchmark_v1",
+  "start_unix_s": 1796101825,
+  "timing": "Rust Instant around /usr/bin/time child and complete output capture; includes process startup and wrapper"
+}

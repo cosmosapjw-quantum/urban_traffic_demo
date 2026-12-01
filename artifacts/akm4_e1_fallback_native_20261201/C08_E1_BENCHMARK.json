@@ -1,0 +1,224 @@
+{
+  "all_output_matches": true,
+  "baseline_binary_sha256": "f23e10179d397437534356e19e9029f5c99ab2d2b90212cbf7cc3062939b5892",
+  "gold_sha256": [
+    "ecc681aac5209da1f7c895a18ede2c6c2941d9e71b56b080d75f7cd445766712",
+    "4c4013a3256ae124de1e4856687fd6e08a61fc5f1f0bf7bbbf8e007d51a32f3a"
+  ],
+  "modes": [
+    {
+      "median_rss_kib": 69532,
+      "median_wall_ns": 422658684,
+      "mode": "old_depth0_w4",
+      "rss_kib_sorted": [
+        69092,
+        69492,
+        69532,
+        69636,
+        70016
+      ],
+      "wall_ns_sorted": [
+        370335191,
+        375476172,
+        422658684,
+        456931836,
+        524366969
+      ]
+    },
+    {
+      "median_rss_kib": 58740,
+      "median_wall_ns": 714022297,
+      "mode": "refined_depth4_w1",
+      "rss_kib_sorted": [
+        58484,
+        58724,
+        58740,
+        58848,
+        59048
+      ],
+      "wall_ns_sorted": [
+        669670875,
+        708950025,
+        714022297,
+        731452679,
+        806578576
+      ]
+    },
+    {
+      "median_rss_kib": 69900,
+      "median_wall_ns": 433953702,
+      "mode": "refined_depth4_w4",
+      "rss_kib_sorted": [
+        68992,
+        69740,
+        69900,
+        70124,
+        70408
+      ],
+      "wall_ns_sorted": [
+        416490266,
+        422589595,
+        433953702,
+        448436340,
+        476498465
+      ]
+    }
+  ],
+  "new_binary_sha256": "3bee9d296204f0da62d405bfe464d66491acc97b8a8485fadf45307e7f8f22cb",
+  "processes": 15,
+  "runs": [
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "old_depth0_w4",
+      "repeat": 0,
+      "rss_kib": 69492,
+      "slot": 0,
+      "stdout_bytes": 3529552,
+      "wall_ns": 524366969
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "refined_depth4_w1",
+      "repeat": 0,
+      "rss_kib": 59048,
+      "slot": 1,
+      "stdout_bytes": 3549446,
+      "wall_ns": 714022297
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "refined_depth4_w4",
+      "repeat": 0,
+      "rss_kib": 68992,
+      "slot": 2,
+      "stdout_bytes": 3549446,
+      "wall_ns": 416490266
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "refined_depth4_w1",
+      "repeat": 1,
+      "rss_kib": 58740,
+      "slot": 0,
+      "stdout_bytes": 3549446,
+      "wall_ns": 708950025
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "refined_depth4_w4",
+      "repeat": 1,
+      "rss_kib": 69900,
+      "slot": 1,
+      "stdout_bytes": 3549446,
+      "wall_ns": 448436340
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "old_depth0_w4",
+      "repeat": 1,
+      "rss_kib": 69636,
+      "slot": 2,
+      "stdout_bytes": 3529552,
+      "wall_ns": 375476172
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "refined_depth4_w4",
+      "repeat": 2,
+      "rss_kib": 70408,
+      "slot": 0,
+      "stdout_bytes": 3549446,
+      "wall_ns": 433953702
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "old_depth0_w4",
+      "repeat": 2,
+      "rss_kib": 69532,
+      "slot": 1,
+      "stdout_bytes": 3529552,
+      "wall_ns": 370335191
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "refined_depth4_w1",
+      "repeat": 2,
+      "rss_kib": 58848,
+      "slot": 2,
+      "stdout_bytes": 3549446,
+      "wall_ns": 731452679
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "old_depth0_w4",
+      "repeat": 3,
+      "rss_kib": 70016,
+      "slot": 0,
+      "stdout_bytes": 3529552,
+      "wall_ns": 456931836
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "refined_depth4_w1",
+      "repeat": 3,
+      "rss_kib": 58484,
+      "slot": 1,
+      "stdout_bytes": 3549446,
+      "wall_ns": 806578576
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "refined_depth4_w4",
+      "repeat": 3,
+      "rss_kib": 69740,
+      "slot": 2,
+      "stdout_bytes": 3549446,
+      "wall_ns": 476498465
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "refined_depth4_w1",
+      "repeat": 4,
+      "rss_kib": 58724,
+      "slot": 0,
+      "stdout_bytes": 3549446,
+      "wall_ns": 669670875
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "refined_depth4_w4",
+      "repeat": 4,
+      "rss_kib": 70124,
+      "slot": 1,
+      "stdout_bytes": 3549446,
+      "wall_ns": 422589595
+    },
+    {
+      "exit_code": 0,
+      "matched_own_frozen_output": true,
+      "mode": "old_depth0_w4",
+      "repeat": 4,
+      "rss_kib": 69092,
+      "slot": 2,
+      "stdout_bytes": 3529552,
+      "wall_ns": 422658684
+    }
+  ],
+  "schema": "akm4_e1_same_output_cost_v0",
+  "scope": "old and refined use their own scientifically compared frozen matrices; not equal trajectories",
+  "timing": "Rust Instant around fresh process with GNU time; includes startup and full output"
+}
