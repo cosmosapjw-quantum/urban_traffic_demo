@@ -1,0 +1,367 @@
+{
+  "schema": "akm4-e8-junction-cost-v1",
+  "authority": "448c2c2984e72378dd79344b715c85f3801795f9",
+  "baseline": "30894fd860cb8ff934a0656c9a2ad5d2c831ac0a",
+  "status": "PARTIAL_ORIGINAL_EVENT_MULTIPLICITY_IDENTIFIED",
+  "frontier": {
+    "status": "ORIGINAL_JUNCTION_MULTIPLICITY_MEASURED",
+    "original_exact_accepted_steps": 0,
+    "frontier_s": 25760.0,
+    "guard": {
+      "kind": "Resource",
+      "message": "packet junction budget"
+    },
+    "clock_s": 7.317764339500782,
+    "junction_index": 5,
+    "processed_iterations": 20000,
+    "head_limited": 19996,
+    "retired": 19996,
+    "readiness_limited": 2,
+    "idle_jumps": 2,
+    "partials": 10158,
+    "subulp": 39,
+    "unchanged_clock": 0,
+    "source_positions": [
+      {
+        "next_head_rows": 208,
+        "next_ready_bits": 4618121740386735475,
+        "position": 1348,
+        "queue_len": 10401,
+        "source": 24
+      },
+      {
+        "next_head_rows": 92,
+        "next_ready_bits": 4617371944920101089,
+        "position": 9022,
+        "queue_len": 21335,
+        "source": 31
+      },
+      {
+        "next_head_rows": 125,
+        "next_ready_bits": 9218868437227405312,
+        "position": 6029,
+        "queue_len": 20169,
+        "source": 33
+      },
+      {
+        "next_head_rows": 215,
+        "next_ready_bits": 9218868437227405312,
+        "position": 3597,
+        "queue_len": 13603,
+        "source": 35
+      }
+    ],
+    "source_event_rows": 5232855,
+    "all_observed_rows": 8091968,
+    "all_fused_visits": 8091968,
+    "avoided_second_pass_rows": 8091968,
+    "all_event_rows": 8091968,
+    "wall_s": 71.720708093,
+    "advance_s": 23.824018355,
+    "peak_rss_bytes": 2921508864,
+    "rollback_checkpoint_equal": true,
+    "rollback_canonical_equal": true,
+    "rollback_ledger_equal": true,
+    "recorded_byte_guard_exceedances": 0
+  },
+  "failure_census": {
+    "clock_compensated": true,
+    "clock_hi": 7.317764339500782,
+    "clock_lo": -3.902211774960743E-16,
+    "counts": [
+      20000,
+      30154,
+      5232855,
+      5232855,
+      2,
+      0,
+      0,
+      2,
+      19996,
+      0,
+      0,
+      19996,
+      10158,
+      39,
+      2,
+      0
+    ],
+    "counts_all_completed_and_failed": [
+      48595,
+      64791,
+      8091968,
+      8091968,
+      15,
+      5,
+      0,
+      3,
+      48572,
+      0,
+      0,
+      48572,
+      16219,
+      347,
+      3,
+      0
+    ],
+    "event_rows_all": 8091968,
+    "event_rows_in_node": 5232855,
+    "first_rejected_iteration": 20001,
+    "fused": true,
+    "junction_index": 5,
+    "limit": 20000,
+    "positions": [
+      {
+        "next_head_rows": 208,
+        "next_ready_bits": 4618121740386735475,
+        "position": 1348,
+        "queue_len": 10401,
+        "source": 24
+      },
+      {
+        "next_head_rows": 92,
+        "next_ready_bits": 4617371944920101089,
+        "position": 9022,
+        "queue_len": 21335,
+        "source": 31
+      },
+      {
+        "next_head_rows": 125,
+        "next_ready_bits": 9218868437227405312,
+        "position": 6029,
+        "queue_len": 20169,
+        "source": 33
+      },
+      {
+        "next_head_rows": 215,
+        "next_ready_bits": 9218868437227405312,
+        "position": 3597,
+        "queue_len": 13603,
+        "source": 35
+      }
+    ],
+    "roundoff_bound_s": 5.485355990456198E-17,
+    "subulp_time_bound_s": 7.504752897175385E-15,
+    "time_s": 25760.0
+  },
+  "finite_theory": {
+    "quota_instances": 3022920,
+    "prefix_checks": 32046840,
+    "strict_endpoints": 44790
+  },
+  "rank_result": {
+    "avx2_active": true,
+    "avx2_lanes": 122880,
+    "full_stream_event_lower_bound": 32768,
+    "heads": 32768,
+    "index_bytes": 1572912,
+    "mass_total": 524273,
+    "mode": "prefix-avx",
+    "queries": 2048,
+    "result_sha256": "2f0cfdd2028ee676e6a2c645f3eec7087f97a3e795ca1c6c239708c30fc11e54",
+    "scope": "integer rank lattice, single source all ready, unit rate, two destinations, static quotas; no original city equivalence",
+    "work_probes": 30720,
+    "workers": 4
+  },
+  "scan_result": {
+    "avx2_active": false,
+    "avx2_lanes": 0,
+    "full_stream_event_lower_bound": 32768,
+    "heads": 32768,
+    "index_bytes": 0,
+    "mass_total": 524273,
+    "mode": "scan",
+    "queries": 2048,
+    "result_sha256": "2f0cfdd2028ee676e6a2c645f3eec7087f97a3e795ca1c6c239708c30fc11e54",
+    "scope": "integer rank lattice, single source all ready, unit rate, two destinations, static quotas; no original city equivalence",
+    "work_probes": 18291627,
+    "workers": 1
+  },
+  "rank_stream": {
+    "all_marked_event_fields_equal": true,
+    "case_event_counts": [
+      32768,
+      0,
+      2,
+      2,
+      24168,
+      17133,
+      11645,
+      28405,
+      7347,
+      23296,
+      23631,
+      10765,
+      10092,
+      3327,
+      20767,
+      19675,
+      4896,
+      16309,
+      13139,
+      9948,
+      6773,
+      3586,
+      410,
+      6653,
+      2435,
+      8764,
+      7674,
+      6582,
+      5492,
+      4400,
+      3308,
+      2218,
+      1126,
+      37,
+      3221
+    ],
+    "cases": 35,
+    "digest": "7cfee1d0c1b9e2d4b6cf52660bf383e2697e7429f34ee7a198df8cd56750d439",
+    "explicit_events_checked": 339994,
+    "full_stream_materialization_lower_bound": 32768,
+    "heads": 32768,
+    "partial_cases": 32,
+    "scope": "unit-rate integer rank single-source immutable marks, no continuous binary64 city equivalence"
+  },
+  "benchmark": [
+    {
+      "mode": "prefix",
+      "workers": 1,
+      "measurements_ns": [
+        5126152,
+        4054726,
+        3882250,
+        5057461,
+        4136501
+      ],
+      "median_ns": 4136501,
+      "min_ns": 3882250,
+      "max_ns": 5126152
+    },
+    {
+      "mode": "prefix",
+      "workers": 4,
+      "measurements_ns": [
+        4088299,
+        5571133,
+        4115430,
+        4475300,
+        4432399
+      ],
+      "median_ns": 4432399,
+      "min_ns": 4088299,
+      "max_ns": 5571133
+    },
+    {
+      "mode": "prefix-avx",
+      "workers": 1,
+      "measurements_ns": [
+        4829330,
+        4473156,
+        4273368,
+        4604515,
+        5661283
+      ],
+      "median_ns": 4604515,
+      "min_ns": 4273368,
+      "max_ns": 5661283
+    },
+    {
+      "mode": "prefix-avx",
+      "workers": 4,
+      "measurements_ns": [
+        4065906,
+        4236470,
+        4593875,
+        4210891,
+        4086787
+      ],
+      "median_ns": 4210891,
+      "min_ns": 4065906,
+      "max_ns": 4593875
+    },
+    {
+      "mode": "scan",
+      "workers": 1,
+      "measurements_ns": [
+        284892761,
+        280109548,
+        284811237,
+        283877742,
+        291173185
+      ],
+      "median_ns": 284811237,
+      "min_ns": 280109548,
+      "max_ns": 291173185
+    },
+    {
+      "mode": "scan",
+      "workers": 4,
+      "measurements_ns": [
+        86401405,
+        88658994,
+        91518499,
+        76990233,
+        87641269
+      ],
+      "median_ns": 87641269,
+      "min_ns": 76990233,
+      "max_ns": 91518499
+    }
+  ],
+  "fixture_census": {
+    "observed_rows": 32,
+    "baseline_visits": 64,
+    "fused_visits": 32,
+    "event_rows": 32,
+    "ticks": 360
+  },
+  "verification": {
+    "core_pass": 373,
+    "core_ignored": 3,
+    "audit_pass": 7,
+    "control_pass": 26,
+    "frontend_pass": 18,
+    "frontend_subtests": 2,
+    "fixture_prior_baseline_fused_bytes_equal": true,
+    "python_witness_semantic_equal": true,
+    "rank_all_six_digest_equal": true,
+    "rank_stream_all_event_fields_equal": true,
+    "avx2_lanes": 122880,
+    "native_subagent": "NOT_RUN_NO_TOOL",
+    "full_ci": false
+  },
+  "original_v03": {
+    "frontier_s": 25760,
+    "full_days": 0,
+    "required_days": 9,
+    "refinement_runs": 0,
+    "required_refinements": 3
+  },
+  "original_caps_unchanged": true,
+  "original_quota_formula_unchanged": true,
+  "original_physics_unchanged": true,
+  "remaining_nodes": [
+    "E1",
+    "E8",
+    "E9"
+  ],
+  "actionable_nodes": [
+    "E1",
+    "E8"
+  ],
+  "new_nodes": 0,
+  "release_accepted": false,
+  "limitations": [
+    "no new committed original city tick",
+    "measured genuine original scheduler event multiplicity, not universal macro-event lower bound",
+    "one-pass observation avoids work but not event quota",
+    "rank prototype single-source all-ready unit-rate integer domain, not actual four-source original junction",
+    "query benchmark excludes explicit output of every event",
+    "no robust AVX/parallel speed gain for indexed workload",
+    "SciSpace unavailable; other primary bibliography checked",
+    "other Python archive calculations retained",
+    "no full CI or external review"
+  ]
+}
