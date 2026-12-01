@@ -324,6 +324,12 @@ fn ordered(c: Case, d: u64) -> Res<Receipt1> {
     receipt(s)
 }
 fn marked(c: Case, d: u64) -> Res<(Receipt1, [CellAudit; 3])> {
+    marked_with(c, d, |ctx, x, dt| Ok(rk(ctx, x, dt)))
+}
+fn marked_with<F>(c: Case, d: u64, mut kernel: F) -> Res<(Receipt1, [CellAudit; 3])>
+where
+    F: FnMut(&Context, &Points, f64) -> Res<Points>,
+{
     let mut s = initial(c, d)?;
     let mut partitions = PARTITIONS.map(Partition::new);
     let end = H * MICRO;
@@ -340,19 +346,19 @@ fn marked(c: Case, d: u64) -> Res<(Receipt1, [CellAudit; 3])> {
         s.grant()?;
         let ctx = context(&s);
         let old = s.points();
-        let trial = |s: &mut ESim, dt: u64| {
+        let mut trial = |s: &mut ESim, dt: u64| {
             s.work.trials += 1;
-            rk(&ctx, &old, dt as f64 / MICRO as f64)
+            kernel(&ctx, &old, dt as f64 / MICRO as f64)
         };
         // Keep the same hybrid predicate and event-localization policy as the
         // ordered reference; trial evaluations use the independent kinetic kernel.
         let mut dt = ((s.t / quantum + 1) * quantum).min(end) - s.t;
-        let mut p = trial(&mut s, dt);
+        let mut p = trial(&mut s, dt)?;
         if s.event(&p) {
             let (mut lo, mut hi) = (0, dt);
             while hi - lo > 1 {
                 let mid = (lo + hi) / 2;
-                let z = trial(&mut s, mid);
+                let z = trial(&mut s, mid)?;
                 if s.event(&z) {
                     hi = mid;
                     p = z;
@@ -362,9 +368,9 @@ fn marked(c: Case, d: u64) -> Res<(Receipt1, [CellAudit; 3])> {
             }
             if hi != dt {
                 dt = hi;
-                p = trial(&mut s, dt);
+                p = trial(&mut s, dt)?;
             }
-            let l = if dt == 1 { old } else { trial(&mut s, dt - 1) };
+            let l = if dt == 1 { old } else { trial(&mut s, dt - 1)? };
             need(!s.event(&l) && s.event(&p), "marked adjacent event bracket")?;
             s.work.localized += 1;
             s.work.brackets += 1;
@@ -547,6 +553,139 @@ pub(super) fn fine_reference(workers: usize) -> Res<Value> {
     }).collect::<Res<Vec<_>>>())?;
     Ok(
         json!({"schema":"akm4-e1-ordered-reference-stability-v0","scope":"same ordered RK4 algorithm, finer independent-resolution diagnostics, not a new selected reference","denominators":[1024,4096,16384],"groups":groups,"release_accepted":false}),
+    )
+}
+
+#[derive(Default, Serialize)]
+struct ResponseAudit {
+    evaluations: u64,
+    active_losses: u64,
+    max_target_loss_mps: f64,
+}
+fn response_rhs(c: &Context, p: &Points, dx: f64, eta: f64, a: &mut ResponseAudit) -> Res<Points> {
+    let mut out = [[0.; 2]; 8];
+    for i in 0..8 {
+        let m = c[i];
+        if matches!(m.rear, Rear::Inactive) {
+            continue;
+        }
+        let [x, v] = p[i];
+        let (w, wc) = match rear(m.rear, p) {
+            None => (m.u, m.u),
+            Some(r) => {
+                let h = r - x;
+                let w = (h / 4.).clamp(0., m.u);
+                let wc = if h <= 0. || h >= 4. * m.u {
+                    w
+                } else {
+                    strict_kernel::lower((strict_kernel::lower(h, dx) / 4.).clamp(0., m.u), eta)
+                };
+                (w, wc)
+            }
+        };
+        let loss = w - wc;
+        need(
+            loss.is_finite() && loss >= -1e-12 && loss <= dx / 16. + eta / 4. + 1e-12,
+            "conditional local target bound",
+        )?;
+        a.evaluations += 1;
+        if loss > 0. {
+            a.active_losses += 1;
+        }
+        a.max_target_loss_mps = a.max_target_loss_mps.max(loss);
+        out[i] = [v, (wc - v).clamp(-4., 2.)];
+    }
+    Ok(out)
+}
+fn response_rk(
+    c: &Context,
+    x: &Points,
+    dt: f64,
+    dx: f64,
+    eta: f64,
+    a: &mut ResponseAudit,
+) -> Res<Points> {
+    let stage = |k: &Points, h: f64| {
+        std::array::from_fn(|i| std::array::from_fn(|j| x[i][j] + h * k[i][j]))
+    };
+    let k1 = response_rhs(c, x, dx, eta, a)?;
+    let k2 = response_rhs(c, &stage(&k1, dt / 2.), dx, eta, a)?;
+    let k3 = response_rhs(c, &stage(&k2, dt / 2.), dx, eta, a)?;
+    let k4 = response_rhs(c, &stage(&k3, dt), dx, eta, a)?;
+    Ok(std::array::from_fn(|i| {
+        std::array::from_fn(|j| {
+            x[i][j] + dt * (k1[i][j] + 2. * k2[i][j] + 2. * k3[i][j] + k4[i][j]) / 6.
+        })
+    }))
+}
+fn receipt_digest(r: &Receipt1) -> Res<String> {
+    Ok(format!(
+        "{:x}",
+        Sha256::digest(serde_json::to_vec(r).map_err(|e| e.to_string())?)
+    ))
+}
+fn fine_group(c: Case) -> Res<Value> {
+    let mut refs = Vec::new();
+    let mut marks = Vec::new();
+    let mut runs = Vec::new();
+    for d in [4096, 16384] {
+        let r = ordered(c, d)?;
+        let (m, a) = marked(c, d)?;
+        let rb = serde_json::to_vec(&r).map_err(|e| e.to_string())?;
+        let mb = serde_json::to_vec(&m).map_err(|e| e.to_string())?;
+        need(rb == mb, "fine marked/ordered identity")?;
+        runs.push(json!({"den":d,"same_den_receipt_bytes":true,"receipt_sha256":receipt_digest(&m)?,
+            "completed":m.completed,"work":m.work,"spatial_partitions":PARTITIONS.into_iter().zip(a).map(|(n,a)|json!({"cells":n,"audit":a})).collect::<Vec<_>>() }));
+        refs.push(r);
+        marks.push(m);
+    }
+    let mut axes = Vec::new();
+    for (dx, eta) in [
+        (1. / 8., 0.),
+        (1. / 32., 0.),
+        (1. / 128., 0.),
+        (0., 1. / 4.),
+        (0., 1. / 16.),
+        (0., 1. / 64.),
+    ] {
+        let mut audit = ResponseAudit::default();
+        let result = marked_with(c, 4096, |ctx, x, dt| {
+            response_rk(ctx, x, dt, dx, eta, &mut audit)
+        });
+        match result {
+            Ok((m, a)) => {
+                let same = compare1(&m, &marks[0]);
+                let combined = compare1(&m, &refs[1]);
+                axes.push(json!({"dx_m":dx,"eta_mps":eta,"status":"executed","response_audit":audit,"completed":m.completed,
+                    "receipt_sha256":receipt_digest(&m)?,"same_den_closure_error":same,"combined_error":combined,
+                    "work":m.work,"spatial_partitions":PARTITIONS.into_iter().zip(a).map(|(n,a)|json!({"cells":n,"audit":a})).collect::<Vec<_>>() }));
+            }
+            Err(e) => axes.push(
+                json!({"dx_m":dx,"eta_mps":eta,"status":"failed","error":e,"response_audit":audit}),
+            ),
+        }
+    }
+    Ok(
+        json!({"case":c,"exact_runs":runs,"marked_adjacent":compare1(&marks[0],&marks[1]),
+        "marked_jump_witness":jump_bound(&marks[0],&marks[1])?,
+        "fine_vs_frozen_d256":compare1(&marks[1],&ordered(c,256)?),
+        "axes":axes}),
+    )
+}
+pub(super) fn fine_candidate(workers: usize) -> Res<Value> {
+    need([1, 4].contains(&workers), "workers 1 or 4")?;
+    let pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(workers)
+        .build()
+        .map_err(|e| e.to_string())?;
+    let groups = pool.install(|| {
+        CASES
+            .par_iter()
+            .map(|&c| fine_group(c))
+            .collect::<Res<Vec<_>>>()
+    })?;
+    Ok(
+        json!({"schema":"akm4-e1-fine-candidate-v0","scope":"fixed finite marked primary consumer, same law at exact widths; six separate strict lower approximation settings at d4096; not city-scale closure or release acceptance","groups":groups,"release_accepted":false}),
     )
 }
 

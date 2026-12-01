@@ -944,6 +944,7 @@ fn bench1() -> Res<Value> {
 }
 pub fn command(a: &[String]) -> Res<Value> {
     match a {
+        [m,t] if m == "marked-partition-fine-candidate" => marked_partition::fine_candidate(t.parse().map_err(|_| "threads")?),
         [m,t] if m == "marked-partition-fine-reference" => marked_partition::fine_reference(t.parse().map_err(|_| "threads")?),
         [m,t] if m == "marked-partition-matrix" => marked_partition::matrix(t.parse().map_err(|_| "threads")?),
         [m] if m == "affine-refine-probe" => affine::refine_probe(),
@@ -965,7 +966,7 @@ pub fn command(a: &[String]) -> Res<Value> {
             parse_den(d)?,
             true,
         )?),
-        _ => Err("usage marked-partition-fine-reference WORKERS | marked-partition-matrix WORKERS | affine-refine-probe | affine-refine-matrix THREADS DEPTH | affine-matrix THREADS | strict-matrix THREADS | strict-analytic | conditional-matrix THREADS | conditional-k03-exact | matrix | matrix-scalar | matrix-parallel THREADS | capabilities | bench | analytic | run CASE grid|event|rk4 DEN".into()),
+        _ => Err("usage marked-partition-fine-candidate WORKERS | marked-partition-fine-reference WORKERS | marked-partition-matrix WORKERS | affine-refine-probe | affine-refine-matrix THREADS DEPTH | affine-matrix THREADS | strict-matrix THREADS | strict-analytic | conditional-matrix THREADS | conditional-k03-exact | matrix | matrix-scalar | matrix-parallel THREADS | capabilities | bench | analytic | run CASE grid|event|rk4 DEN".into()),
     }
 }
 #[cfg(test)]
