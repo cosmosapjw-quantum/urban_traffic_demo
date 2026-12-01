@@ -1,0 +1,1 @@
+{"boundary_product_cases":552,"sampled_product_cases":100000,"ordered_stream_cases":39360,"visited_ordinals":255888,"wrong_aggregate_counterexample":true,"signed_zero_preserved":true,"software_rounding":"u128_exact_significand_product_round_ties_even"}
