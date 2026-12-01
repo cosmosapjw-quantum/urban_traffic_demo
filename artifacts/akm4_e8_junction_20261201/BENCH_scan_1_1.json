@@ -1,0 +1,14 @@
+{
+  "avx2_active": false,
+  "avx2_lanes": 0,
+  "full_stream_event_lower_bound": 32768,
+  "heads": 32768,
+  "index_bytes": 0,
+  "mass_total": 524273,
+  "mode": "scan",
+  "queries": 2048,
+  "result_sha256": "2f0cfdd2028ee676e6a2c645f3eec7087f97a3e795ca1c6c239708c30fc11e54",
+  "scope": "integer rank lattice, single source all ready, unit rate, two destinations, static quotas; no original city equivalence",
+  "work_probes": 18291627,
+  "workers": 1
+}
