@@ -232,6 +232,130 @@ pub(super) fn rank_run(mode: &str, workers: usize) -> Result<Value, Box<dyn std:
     )
 }
 
+// Lazy exact head event for the unit-rate lattice: owner ordinal, destination,
+// footprint, start tick, end tick, served mass, birth stamp, birth moment.
+// All heads ready at zero, no rate change, no original binary64 claim.
+type Event = [u64; 8];
+impl Index<'_> {
+    fn event_at(&self, r: ResultRow, k: usize) -> Option<Event> {
+        if k >= self.heads.len() {
+            return None;
+        }
+        let x = if k < (r.full as usize) {
+            self.heads[k].mass
+        } else if k == r.full as usize {
+            r.partial
+        } else {
+            0
+        };
+        if x == 0 {
+            return None;
+        }
+        let h = self.heads[k];
+        let t = self.prefix[k].mass;
+        Some([
+            k as u64,
+            h.dest as u64,
+            h.foot,
+            t,
+            add(t, x),
+            x,
+            h.birth,
+            mul(x, h.birth),
+        ])
+    }
+}
+fn reference_events(heads: &[Head], q: Quota, mut emit: impl FnMut(Event)) -> u64 {
+    // Independent explicit stream: remaining budgets are decremented, not
+    // prefix searched or read from an index.
+    let (mut horizon, mut caps, mut t, mut n) = (q.horizon, q.limits, 0u64, 0u64);
+    for (i, h) in heads.iter().enumerate() {
+        let x = std::cmp::min(
+            h.mass,
+            std::cmp::min(
+                horizon,
+                std::cmp::min(caps[h.dest], caps[h.dest + 2] / h.foot),
+            ),
+        );
+        if x == 0 {
+            break;
+        }
+        emit([
+            i as u64,
+            h.dest as u64,
+            h.foot,
+            t,
+            t + x,
+            x,
+            h.birth,
+            x * h.birth,
+        ]);
+        horizon -= x;
+        caps[h.dest] -= x;
+        caps[h.dest + 2] -= x * h.foot;
+        t += x;
+        n += 1;
+        if x < h.mass {
+            break;
+        }
+    }
+    n
+}
+pub(super) fn stream_check() -> Value {
+    let heads = make_heads();
+    let idx = Index::build(&heads);
+    let total = idx.prefix.last().unwrap().mass;
+    let mut qs = vec![
+        Quota {
+            horizon: total,
+            limits: [u64::MAX; 4],
+        },
+        Quota {
+            horizon: 0,
+            limits: [u64::MAX; 4],
+        },
+        Quota {
+            horizon: idx.prefix[1].mass + 1,
+            limits: [u64::MAX; 4],
+        },
+    ];
+    qs.extend(queries(total).into_iter().step_by(64));
+    let mut digest = Sha256::new();
+    let (mut events, mut partial_cases) = (0u64, 0u64);
+    let mut case_counts = vec![];
+    for q in &qs {
+        let r = idx.query(*q, false).0;
+        let mut k = 0usize;
+        let mut mass = 0u64;
+        let mut birth = 0u64;
+        let count = reference_events(&heads, *q, |event| {
+            assert_eq!(idx.event_at(r, k), Some(event));
+            for v in event {
+                digest.update(v.to_le_bytes())
+            }
+            mass += event[5];
+            birth += event[7];
+            k += 1;
+        });
+        assert_eq!(idx.event_at(r, k), None);
+        assert_eq!(count, r.full + u64::from(r.partial > 0));
+        assert_eq!((mass, birth), (r.mass, r.birth));
+        if r.partial > 0 {
+            partial_cases += 1;
+        }
+        events += count;
+        case_counts.push(count);
+        digest.update(count.to_le_bytes());
+    }
+    assert_eq!(case_counts[0], 32768);
+    assert_eq!(case_counts[1], 0);
+    assert!(partial_cases > 0);
+    json!({"scope":"unit-rate integer rank single-source immutable marks, no continuous binary64 city equivalence",
+        "heads":heads.len(),"cases":qs.len(),"explicit_events_checked":events,"partial_cases":partial_cases,
+        "case_event_counts":case_counts,"all_marked_event_fields_equal":true,
+        "digest":format!("{:x}",digest.finalize()),"full_stream_materialization_lower_bound":case_counts[0]})
+}
+
 fn choose(n: u32, k: u32) -> i128 {
     (1..=k).fold(1i128, |v, j| {
         v.checked_mul((n + 1 - j) as i128).unwrap() / j as i128
@@ -381,6 +505,12 @@ mod tests {
         ] {
             assert_eq!(i.query(q, avx_available()).0, scan(&h, q).0);
         }
+    }
+    #[test]
+    fn explicit_marked_stream_is_reconstructible() {
+        let x = stream_check();
+        assert_eq!(x["full_stream_materialization_lower_bound"], 32768);
+        assert!(x["all_marked_event_fields_equal"].as_bool().unwrap());
     }
     #[test]
     fn finite_moment_witnesses() {

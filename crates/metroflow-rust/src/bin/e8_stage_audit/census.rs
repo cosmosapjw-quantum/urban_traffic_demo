@@ -59,7 +59,8 @@ impl Reader {
     }
     fn skip(&mut self, n: u64) -> io::Result<()> {
         let p = self.end(n)?;
-        self.f.seek_relative(i64::try_from(n).map_err(|_| bad("seek range"))?)?;
+        self.f
+            .seek_relative(i64::try_from(n).map_err(|_| bad("seek range"))?)?;
         self.pos = p;
         Ok(())
     }

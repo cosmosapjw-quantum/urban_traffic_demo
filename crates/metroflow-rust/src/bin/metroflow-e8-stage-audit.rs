@@ -222,12 +222,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let out = match a.as_slice() {
         [_, m, w] if m == "oracle" => oracle(w.parse()?),
         [_, m] if m == "junction-witness" => junction::witnesses(),
+        [_, m] if m == "junction-stream" => junction::stream_check(),
         [_, m, mode, w] if m == "junction-rank" => junction::rank_run(mode,w.parse()?)?,
         [_, m, p, w] if m == "census" => census::run(p,w.parse()?)?,
         [_, m, mode] if m == "stage" => _metroflow_rust::e8_stage_probe(mode)?,
         _ => {
             return Err(
-                "usage: metroflow-e8-stage-audit oracle 1|4 OR stage wide|packed|avx|dict|dict-avx OR census CHECKPOINT 1|4 OR junction-witness OR junction-rank scan|prefix|prefix-avx 1|4".into(),
+                "usage: metroflow-e8-stage-audit oracle 1|4 OR stage wide|packed|avx|dict|dict-avx OR census CHECKPOINT 1|4 OR junction-witness OR junction-stream OR junction-rank scan|prefix|prefix-avx 1|4".into(),
             )
         }
     };
