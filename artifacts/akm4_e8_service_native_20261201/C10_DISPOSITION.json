@@ -1,0 +1,147 @@
+{
+  "schema": "metroflow.akm4.existing-e8-service-native.disposition",
+  "start_head": "4a49adb4390e70dfa06084a58fe91ba2f230793b",
+  "normative_plan": "448c2c2984e72378dd79344b715c85f3801795f9",
+  "active_cycle": "09",
+  "historical_stages": 180,
+  "original_experiment_nodes": 10,
+  "new_research_nodes": 0,
+  "outstanding": [
+    "E1",
+    "E8",
+    "E9"
+  ],
+  "actionable": [
+    "E1",
+    "E8"
+  ],
+  "E1": "PARTIAL",
+  "E8": "UNRESOLVED_NOT_RETRIED",
+  "E9": "SEPARATELY_UNAUTHORIZED",
+  "theory": {
+    "direct_theorems": 6,
+    "binary64_products_checked": 100552,
+    "ordered_streams_checked": 39360,
+    "independent_brute_candidates": 702464,
+    "independent_feasible_allocations": 187835
+  },
+  "e8_service": {
+    "production_selected": false,
+    "selection": "TEST_ONLY_AFTER_INCONSISTENT_KERNEL_GAIN",
+    "scientific_equivalence": "DERIVED_CONDITIONALLY_AND_IMPLEMENTATION_VERIFIED_ON_BOUNDED_FIXTURES",
+    "frozen_heads": 8,
+    "head_factor_cases": 56,
+    "emitted_rows_checked": 2888,
+    "paired_physical_steps": 32,
+    "events_compared": 2752,
+    "final_test_arms": [
+      "raw default",
+      "dictionary default",
+      "dictionary explicit test cache"
+    ],
+    "scratch_payload_bytes": 4096,
+    "experimental_workspace_charge": 16384,
+    "release_workspace_charge": 0,
+    "decoded_rows_removed": 0,
+    "frontier_retried": false,
+    "benchmarks": {
+      "per_service_scratch_fresh_processes": 3,
+      "reused_scratch_fresh_processes": 3,
+      "cases_per_process": 13,
+      "actual_head_initial_old_over_cached_range": [
+        0.7689846171274388,
+        0.9397151308714351
+      ],
+      "actual_head_reuse_old_over_cached_range": [
+        0.9220967110549771,
+        1.0215885924819217
+      ],
+      "scope": "five-pass reencoded-packet kernel; production trace-off has four passes; no full Road or city timing"
+    }
+  },
+  "k06_native": {
+    "selected": true,
+    "chain_cases": 131072,
+    "prefix_maximum_checks": 393216,
+    "actual_brute_candidates": 2744,
+    "actual_feasible_minimum_capacity_pairs": 5483,
+    "logical_feasible_allocations_represented": 187835,
+    "top_k_cases": 6144,
+    "subset_candidates": 32768,
+    "strict_lag_states": 65536,
+    "departures_checked": 196608,
+    "overflow_rejections": 4,
+    "maximum_boundary_acceptances": 2,
+    "workers_verified": [
+      1,
+      2,
+      4
+    ],
+    "modes_verified": [
+      "scalar",
+      "auto"
+    ],
+    "python_semantic_identity": true,
+    "native_byte_identity": true,
+    "frontend_native_byte_identity": true,
+    "previous_matrix_summary_byte_identity": true,
+    "benchmarks": {
+      "fresh_processes": 25,
+      "repeats_per_mode": 5,
+      "median_wall_ns": {
+        "python": 484524385,
+        "scalar1": 2502745,
+        "auto1": 2220565,
+        "auto2": 2202581,
+        "auto4": 2088135
+      },
+      "median_peak_rss_kib": {
+        "python": 11380,
+        "scalar1": 2560,
+        "auto1": 2648,
+        "auto2": 2988,
+        "auto4": 2804
+      },
+      "scope": "matched compatibility output; startup included; native additionally checks prefixes/strict lag/overflow"
+    }
+  },
+  "regressions": {
+    "core": 360,
+    "headless": 223,
+    "control": 26,
+    "frontend": 18,
+    "frontend_subtests": 2,
+    "core_ignored_after_benchmark_addition": 3,
+    "failures": 0,
+    "final_changed_core_retested": true,
+    "final_release_service_tests": 5,
+    "no_default_features_check": "PASS",
+    "production_release_build": "PASS"
+  },
+  "backend": "Rust",
+  "frontend": "Python dispatch and display",
+  "archival_python_oracle_retained": true,
+  "remaining_python_examples": [
+    "artifacts/akm3_k06_timetable_20261129/C09_independent.py"
+  ],
+  "complete_historical_python_migration": false,
+  "native_subagents": [
+    "/root/e8_structural_scout",
+    "/root/k06_migration_inventory",
+    "/root/service_proof_review"
+  ],
+  "independent_implementation_review": "COMPLETED_NO_UNRESOLVED_BLOCKER",
+  "full_workspace_ci": "NOT_RUN_MANUAL_WORKFLOWS",
+  "independent_full_city_solver": "NOT_RUN",
+  "original_v03_full_days": "0/9",
+  "original_v03_refinements": "0/3",
+  "original_checkpoint_retained": true,
+  "tolerances_changed": false,
+  "caps_changed": false,
+  "main_merge": false,
+  "release": false,
+  "automatic_restart": false,
+  "backup": "POST_C10_PUSH_RESTORE_AND_DEDUP_SEPARATE_RECEIPTS",
+  "expected_restored_historical_trees": 138,
+  "cleanup_target": "/home/cosmosapjw/research_backups/metroflow_akm4_e1_affine_flow_20261201/metroflow.increment.bundle"
+}
