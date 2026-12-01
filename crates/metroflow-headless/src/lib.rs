@@ -35,3 +35,4 @@ pub mod e7_audit;
 pub mod e6_audit;
 
 pub mod k04_audit;
+pub mod k05_audit;

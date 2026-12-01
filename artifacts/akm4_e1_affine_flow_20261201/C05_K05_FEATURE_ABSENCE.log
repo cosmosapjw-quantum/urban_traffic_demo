@@ -1,0 +1,2 @@
+Error: "usage: metroflow-akm3-k05 matrix DIR|bench|run RED K STEP|resume RED K STEP FILE"
+exit=1 (missing CLI feature, not a failed mathematical assertion)

@@ -1,5 +1,6 @@
 //! Existing E1 numerical repair of Cycle03's ordered footprint law.
 use super::*;
+mod affine;
 mod conditional;
 mod conditional_kernel;
 mod strict;
@@ -933,6 +934,7 @@ fn bench1() -> Res<Value> {
 }
 pub fn command(a: &[String]) -> Res<Value> {
     match a {
+        [m,t] if m == "affine-matrix" => affine::matrix(t.parse().map_err(|_| "threads")?),
         [m,t] if m == "strict-matrix" => strict::matrix(t.parse().map_err(|_| "threads")?),
         [m] if m == "strict-analytic" => strict::analytic(),
         [m,t] if m == "conditional-matrix" => conditional::matrix(t.parse().map_err(|_| "threads")?),
@@ -949,7 +951,7 @@ pub fn command(a: &[String]) -> Res<Value> {
             parse_den(d)?,
             true,
         )?),
-        _ => Err("usage strict-matrix THREADS | strict-analytic | conditional-matrix THREADS | conditional-k03-exact | matrix | matrix-scalar | matrix-parallel THREADS | capabilities | bench | analytic | run CASE grid|event|rk4 DEN".into()),
+        _ => Err("usage affine-matrix THREADS | strict-matrix THREADS | strict-analytic | conditional-matrix THREADS | conditional-k03-exact | matrix | matrix-scalar | matrix-parallel THREADS | capabilities | bench | analytic | run CASE grid|event|rk4 DEN".into()),
     }
 }
 #[cfg(test)]
