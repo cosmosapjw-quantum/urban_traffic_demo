@@ -1408,3 +1408,6 @@ pub mod akm_k08;
 
 #[cfg(feature = "akm-research")]
 pub mod akm_e4;
+
+#[cfg(feature="native-cli")]
+pub use v1_stage::e8_stage_probe;

@@ -79,6 +79,7 @@ const BACKENDS: &[(&str, &str)] = &[
     ("akm4-e5", "metroflow-akm4-e5"),
     ("akm4-e6", "metroflow-akm4-e6"),
     ("akm4-e6-audit", "metroflow-akm4-e6-audit"),
+    ("e8-stage-audit", "metroflow-e8-stage-audit"),
     ("akm4-e7", "metroflow-akm4-e7"),
     ("akm4-observer", "metroflow-akm4-observer"),
     ("akm4-e1", "metroflow-akm4-e1"),

@@ -2368,6 +2368,9 @@ fn build_native_input(manifest:serde_json::Value,threads:usize)->CoreResult<(Nat
     if manifest.get("schema").and_then(|v|v.as_str())!=Some("metroflow_native_declaration_v1"){
         return Err(bad("native declaration schema differs"))
     }
+    if crate::v1_stage::packed_stage_enabled() && manifest.as_object().is_some_and(|o|o.keys().any(|k|k.starts_with("research_"))){
+        return Err(bad("exact packed stage cannot be combined with research closure manifests"));
+    }
     let budget=manifest.get("byte_budget").and_then(|v|v.as_u64()).and_then(|v|usize::try_from(v).ok())
         .ok_or_else(||bad("native byte budget missing"))?;
     if budget==0||budget>6*1024usize.pow(3){return Err(bad("native byte budget outside 1..6GiB"))}

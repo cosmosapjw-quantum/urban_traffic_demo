@@ -3166,7 +3166,7 @@ fn merge_delay_calendar(old:&StageQueue,combined:&StageQueue,t:f64,dt:f64,birth_
     // The nonmonotone generation (including service tail) retains sort.
     let mut counts=[0usize;DELAY_CALENDAR_KEYS];
     let mut last=None;let mut monotone=true;
-    for (ordinal,a) in combined.iter_from(skip).enumerate(){
+    for (ordinal,a) in combined.wide_iter_from(skip).enumerate(){
         let Some(k)=delay_calendar_key(a.2+a.3,t,dt)else{return Ok(None)};
         if !a.1.is_finite()||a.1<=0.||!a.2.is_finite()||a.2<0.||a.2>birth_max||!a.3.is_finite()||a.3<0.{return Ok(None)}
         monotone &= last.is_none_or(|l|l<=a.0);last=Some(a.0);
@@ -3178,7 +3178,7 @@ fn merge_delay_calendar(old:&StageQueue,combined:&StageQueue,t:f64,dt:f64,birth_
         let mut cursor=[0usize;DELAY_CALENDAR_KEYS];let mut pos=0usize;
         for i in 0..DELAY_CALENDAR_KEYS{cursor[i]=pos;pos=pos.checked_add(counts[i]).ok_or_else(||bad("delay calendar count overflow"))?;}
         if pos!=n{return Err(bad("delay calendar scatter census"))}
-        for (ordinal,a) in combined.iter_from(skip).enumerate(){
+        for (ordinal,a) in combined.wide_iter_from(skip).enumerate(){
             let k=delay_calendar_key(a.2+a.3,t,dt).ok_or_else(||bad("delay calendar scatter key"))?;
             let ix=cursor[k as usize];cursor[k as usize]+=1;
             if ix>=n{return Err(bad("delay calendar scatter index"))}
@@ -3199,7 +3199,7 @@ fn merge_delay_calendar(old:&StageQueue,combined:&StageQueue,t:f64,dt:f64,birth_
             st.shared+=blocks[os..oi].iter().map(|b|b.rows.len()).sum::<usize>();
             result.append_shared_blocks(&blocks[os..oi]);continue
         }
-        let mut a=blocks[os..oi].iter().flat_map(|b|b.rows.iter()).peekable();
+        let mut a=blocks[os..oi].iter().flat_map(|b|b.rows.wide_iter()).peekable();
         let mut b=refs[ns..ni].iter().map(|x|x.2).peekable();
         let mut first_in_partition=true;
         while a.peek().is_some()||b.peek().is_some(){
@@ -3298,7 +3298,7 @@ fn compact_entry_queue(q:&StageQueue,t:f64,dt:f64,available:usize)->CoreResult<O
     if n<2||entry_sweep_scratch(n)>available{return Ok(None)}
     let mut refs=checkpoint_vec(n)?;
     if refs.capacity()!=n{return Ok(None)}
-    for (ord,a) in q.iter().enumerate(){
+    for (ord,a) in q.wide_iter_from(0).enumerate(){
         if a.0>u32::MAX as usize||!a.1.is_finite()||a.1<=0.||!a.2.is_finite()||a.2<0.||a.2>t||!a.3.is_finite()||a.3<0.{return Ok(None)}
         let Some(key)=entry_key(a.2+a.3,t,dt)else{return Ok(None)};
         refs.push((((a.0 as u64)<<32)|key as u64,ord,a));
@@ -3345,7 +3345,7 @@ mod entry_projection_tests{
     fn sweep_projects_across_generations_without_losing_tag_or_due_tick(){
         let mut q=StageQueue::new();
         for row in [(1,0.25,1.,12.),(2,0.5,4.,10.),(1,0.75,3.,13.),(1,0.5,1.,21.),(2,0.25,6.,9.),(1,0.5,7.,17.)]{q.push(row);}
-        let before=q.iter().copied().collect::<Vec<_>>();
+        let before=q.iter().collect::<Vec<_>>();
         let cap=entry_sweep_scratch(q.len());
         assert!(compact_entry_queue(&q,10.,10.,cap-1).unwrap().is_none());
         let out=compact_entry_queue(&q,10.,10.,cap).unwrap().unwrap();
@@ -3356,7 +3356,7 @@ mod entry_projection_tests{
             d
         };
         assert_eq!(ledger(&q),ledger(&out));
-        assert_eq!(before,q.iter().copied().collect::<Vec<_>>());
+        assert_eq!(before,q.iter().collect::<Vec<_>>());
         for u in [10.,20.,30.,40.]{
             let mut raw=q.clone();let mut reduced=out.clone();
             let by_due=|q:&mut StageQueue|{
@@ -3567,6 +3567,17 @@ pub fn allocation_probe_outlet_and_wire()->CoreResult<[u64;2]>{
 }
 #[cfg(test)]mod journey_batch_wire_tests{
  use super::*;
+ #[test]fn exact_packed_access_preserves_scalar_and_batched_snapshot_wire(){
+  let mut wide=StageQueue::new();let mut packed=StageQueue::new_packed();
+  for i in 0..4097{let a=(i%17,f64::from_bits(0x3ff0000000000000+(i%13)as u64),if i%2==0{-0.0}else{1.},(i%29)as f64);wide.push(a);packed.push(a);}
+  let build=|a| (2000.,a,StageQueue::new(),StageQueue::new(),vec![0.;17],vec![0.;17],(0..17).map(|_|ReceiptHistory::new()).collect(),vec![0.;17]);
+  let w=build(wide);let p=build(packed);
+  let (mut wb,mut pb,mut sb)=(vec![],vec![],vec![]);
+  NativeJourneyCore::write_snapshot_batched(&mut wb,&w).unwrap();
+  NativeJourneyCore::write_snapshot_batched(&mut pb,&p).unwrap();
+  NativeJourneyCore::write_snapshot_scalar(&mut sb,&p).unwrap();
+  assert_eq!(wb,pb);assert_eq!(wb,sb);
+ }
  #[test]fn scalar_and_batch_identical_with_long_and_short_histories(){
   let mut a=StageQueue::new();for i in 0..2049{a.push((i%3,0.125,i as f64,0.25));}
   let mut h=ReceiptHistory::new();for i in 0..1300{h.push((i as f64,0.125)).unwrap()}

@@ -146,3 +146,8 @@ required-features = ["akm-research"]
 name = "metroflow-akm4-e4"
 path = "src/bin/metroflow-akm4-e4.rs"
 required-features = ["akm-research"]
+
+[[bin]]
+name = "metroflow-e8-stage-audit"
+path = "src/bin/metroflow-e8-stage-audit.rs"
+required-features = ["native-cli"]
