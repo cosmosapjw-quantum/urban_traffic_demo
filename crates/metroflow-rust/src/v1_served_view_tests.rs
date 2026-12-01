@@ -321,14 +321,11 @@ fn paired_full_road_steps_preserve_partial_service_events_and_expanded_state() {
                 .iter()
                 .flat_map(|c| &c.packets)
                 .any(|p| matches!(p.parts, PacketParts::DictionaryKeys { .. }));
-            assert!(
-                !raw_dispatch,
-                "raw side must use the wrapper's scalar branch"
-            );
+            assert!(!raw_dispatch, "raw side contains no dictionary");
             if step == 0 {
                 assert!(
                     cached_dispatch,
-                    "first partial serve must select the cached wrapper"
+                    "first partial serve must exercise the explicit cached test helper"
                 );
             }
             cache_dispatch_step_pairs += usize::from(cached_dispatch);
@@ -344,7 +341,21 @@ fn paired_full_road_steps_preserve_partial_service_events_and_expanded_state() {
                 Vec::new()
             };
             let (next_raw, raw_events) = road.step_state(&raw, 10.0, vec![], None).unwrap();
-            let (next_coded, coded_events) = road.step_state(&coded, 10.0, vec![], None).unwrap();
+            let (next_default_coded, default_events) =
+                road.step_state(&coded, 10.0, vec![], None).unwrap();
+            let (next_coded, coded_events) = if cached_dispatch {
+                road.step_state_cached(&coded, 10.0, vec![], None).unwrap()
+            } else {
+                road.step_state(&coded, 10.0, vec![], None).unwrap()
+            };
+            assert_eq!(
+                default_events.iter().map(event_bits).collect::<Vec<_>>(),
+                coded_events.iter().map(event_bits).collect::<Vec<_>>()
+            );
+            assert_eq!(
+                expanded_snapshot(&road, &next_default_coded),
+                expanded_snapshot(&road, &next_coded)
+            );
             let a: Vec<_> = raw_events.iter().map(event_bits).collect();
             let b: Vec<_> = coded_events.iter().map(event_bits).collect();
             assert_eq!(
@@ -385,7 +396,7 @@ fn paired_full_road_steps_preserve_partial_service_events_and_expanded_state() {
                 );
             }
             events_checked += a.len();
-            per_step.push(json!({"time_s":next_raw.t,"events":a.len(),"dictionary_packets_before":packets,"dictionary_rows_before":rows,"cached_wrapper_predicate":cached_dispatch,"expanded_snapshot_bytes":expanded_snapshot(&road,&next_raw).len()}));
+            per_step.push(json!({"time_s":next_raw.t,"events":a.len(),"dictionary_packets_before":packets,"dictionary_rows_before":rows,"explicit_cache_helper_used":cached_dispatch,"expanded_snapshot_bytes":expanded_snapshot(&road,&next_raw).len()}));
             raw = next_raw;
             coded = next_coded;
         }
@@ -396,7 +407,7 @@ fn paired_full_road_steps_preserve_partial_service_events_and_expanded_state() {
     println!(
         "METROFLOW_SERVED_VIEW_ROAD_CHARACTERIZATION {}",
         json!({
-            "scope":"two-cell original Road.step consumer; test-only lossless reencoding before every paired step; not a whole coupled-city run",
+            "scope":"two-cell default consumer vs explicit test-only cache; default dictionary, raw and cached state/events all compared; not a city run",
             "cases":reports,"paired_steps":32,"all_event_bits_equal":true,"all_expanded_snapshots_byte_equal":true
         })
     );

@@ -1,0 +1,4427 @@
+    Checking smallvec v1.16.3
+    Checking metroflow-rust v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-rust)
+warning: unused import: `BTreeSet`
+ --> crates/metroflow-rust/src/v1_road.rs:7:34
+  |
+7 | use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+  |                                  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `CoreError`
+  --> crates/metroflow-rust/src/v1_timed_incoming.rs:13:25
+   |
+13 | use crate::core_error::{CoreError,CoreResult};
+   |                         ^^^^^^^^^
+
+warning: unused import: `journey_debug`
+ --> crates/metroflow-rust/src/v1_engine.rs:8:32
+  |
+8 |     advance_owned_joint, fsum, journey_debug, journey_dense_storage_bytes...
+  |                                ^^^^^^^^^^^^^
+
+warning: unused import: `agent::advance_active_agents_batch_impl`
+  --> crates/metroflow-rust/src/lib.rs:34:5
+   |
+34 | use agent::advance_active_agents_batch_impl;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `AgentBatchResult` and `FlowBatchResult`
+  --> crates/metroflow-rust/src/lib.rs:37:14
+   |
+37 | use common::{AgentBatchResult, FlowBatchResult};
+   |              ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused import: `edge::evolve_edges_batch_impl`
+  --> crates/metroflow-rust/src/lib.rs:38:5
+   |
+38 | use edge::evolve_edges_batch_impl;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `flow::compute_baseline_flow_arrays_batch_impl`
+  --> crates/metroflow-rust/src/lib.rs:39:5
+   |
+39 | use flow::compute_baseline_flow_arrays_batch_impl;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `reroute::compute_reroute_decision_batch_impl`
+  --> crates/metroflow-rust/src/lib.rs:40:5
+   |
+40 | use reroute::compute_reroute_decision_batch_impl;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `compute_dynamic_potential_node_costs_impl`, `compute_greedy_route_candidate_impl`, `compute_multi_destination_dynamic_potentials_impl`, `compute_next_link_action_costs_impl`, `compute_ranked_route_candidates_batch_impl`, `compute_ranked_route_candidates_impl`, `compute_route_candidate_metadata_impl`, and `select_route_candidate_index_impl`
+  --> crates/metroflow-rust/src/lib.rs:42:5
+   |
+42 |     compute_dynamic_potential_node_costs_impl, compute_greedy_route_candidate_impl,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+43 |     compute_multi_destination_dynamic_potentials_impl, compute_next_link_action_costs_impl,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+44 |     compute_ranked_route_candidates_batch_impl, compute_ranked_route_candidates_impl,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+45 |     compute_route_candidate_metadata_impl, select_route_candidate_index_impl,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `rows`
+    --> crates/metroflow-rust/src/v1_road.rs:5444:17
+     |
+5444 |             let rows=stats.cell_parts.saturating_add(stats.pending_par...
+     |                 ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `advance_active_agents_batch_impl` is never used
+ --> crates/metroflow-rust/src/agent.rs:6:15
+  |
+6 | pub(crate) fn advance_active_agents_batch_impl(
+  |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `EPS` is never used
+ --> crates/metroflow-rust/src/common.rs:1:18
+  |
+1 | pub(crate) const EPS: f64 = 1e-6;
+  |                  ^^^
+
+warning: constant `FLOW_MIN_TRAVEL_COST` is never used
+ --> crates/metroflow-rust/src/common.rs:2:18
+  |
+2 | pub(crate) const FLOW_MIN_TRAVEL_COST: f32 = 1.0e-3;
+  |                  ^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `ROUTING_INF_COST` is never used
+ --> crates/metroflow-rust/src/common.rs:3:18
+  |
+3 | pub(crate) const ROUTING_INF_COST: f32 = 1.0e12;
+  |                  ^^^^^^^^^^^^^^^^
+
+warning: type alias `FlowBatchResult` is never used
+ --> crates/metroflow-rust/src/common.rs:5:17
+  |
+5 | pub(crate) type FlowBatchResult = (
+  |                 ^^^^^^^^^^^^^^^
+
+warning: type alias `AgentBatchResult` is never used
+  --> crates/metroflow-rust/src/common.rs:17:17
+   |
+17 | pub(crate) type AgentBatchResult = (
+   |                 ^^^^^^^^^^^^^^^^
+
+warning: function `validate_same_lengths` is never used
+  --> crates/metroflow-rust/src/common.rs:27:15
+   |
+27 | pub(crate) fn validate_same_lengths(lengths: &[(&str, usize)]) -> Result...
+   |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_non_negative` is never used
+  --> crates/metroflow-rust/src/common.rs:42:15
+   |
+42 | pub(crate) fn validate_non_negative(name: &str, values: &[f64]) -> Resul...
+   |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_non_negative_f32` is never used
+  --> crates/metroflow-rust/src/common.rs:51:15
+   |
+51 | pub(crate) fn validate_non_negative_f32(name: &str, values: &[f32]) -> R...
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `evolve_edges_batch_impl` is never used
+ --> crates/metroflow-rust/src/edge.rs:5:15
+  |
+5 | pub(crate) fn evolve_edges_batch_impl(
+  |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_flow_lengths` is never used
+ --> crates/metroflow-rust/src/flow.rs:3:4
+  |
+3 | fn validate_flow_lengths(
+  |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_turn_indices` is never used
+  --> crates/metroflow-rust/src/flow.rs:45:4
+   |
+45 | fn validate_turn_indices(
+   |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `segment_sum_f32` is never used
+  --> crates/metroflow-rust/src/flow.rs:63:4
+   |
+63 | fn segment_sum_f32(values: &[f32], indices: &[i32], segment_count: usize...
+   |    ^^^^^^^^^^^^^^^
+
+warning: function `update_flow_travel_time_cost` is never used
+  --> crates/metroflow-rust/src/flow.rs:71:4
+   |
+71 | fn update_flow_travel_time_cost(
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `increment_signal_timers` is never used
+  --> crates/metroflow-rust/src/flow.rs:90:4
+   |
+90 | fn increment_signal_timers(signal_phase_timer: &[i32]) -> Vec<i32> {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `compute_baseline_flow_arrays_batch_impl` is never used
+  --> crates/metroflow-rust/src/flow.rs:94:15
+   |
+94 | pub(crate) fn compute_baseline_flow_arrays_batch_impl(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `clamp01` is never used
+ --> crates/metroflow-rust/src/reroute.rs:1:4
+  |
+1 | fn clamp01(value: f32) -> f32 {
+  |    ^^^^^^^
+
+warning: function `nonnegative_or_nan` is never used
+  --> crates/metroflow-rust/src/reroute.rs:11:4
+   |
+11 | fn nonnegative_or_nan(value: f32) -> f32 {
+   |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `compute_reroute_decision_batch_impl` is never used
+  --> crates/metroflow-rust/src/reroute.rs:19:15
+   |
+19 | pub(crate) fn compute_reroute_decision_batch_impl(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `RoutingHeapState` is never constructed
+ --> crates/metroflow-rust/src/routing.rs:8:8
+  |
+8 | struct RoutingHeapState {
+  |        ^^^^^^^^^^^^^^^^
+
+warning: struct `RankedRouteHeapState` is never constructed
+  --> crates/metroflow-rust/src/routing.rs:32:8
+   |
+32 | struct RankedRouteHeapState {
+   |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `TurnSuccessorLookup` is never constructed
+  --> crates/metroflow-rust/src/routing.rs:43:8
+   |
+43 | struct TurnSuccessorLookup {
+   |        ^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_routing_inputs` is never used
+  --> crates/metroflow-rust/src/routing.rs:73:4
+   |
+73 | fn validate_routing_inputs(
+   |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `compute_dynamic_potential_node_costs_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:143:15
+    |
+143 | pub(crate) fn compute_dynamic_potential_node_costs_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `compute_next_link_action_costs_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:195:15
+    |
+195 | pub(crate) fn compute_next_link_action_costs_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_greedy_route_inputs` is never used
+   --> crates/metroflow-rust/src/routing.rs:247:4
+    |
+247 | fn validate_greedy_route_inputs(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `best_legal_next_link_index` is never used
+   --> crates/metroflow-rust/src/routing.rs:368:4
+    |
+368 | fn best_legal_next_link_index(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `build_turn_successor_lookup` is never used
+   --> crates/metroflow-rust/src/routing.rs:422:4
+    |
+422 | fn build_turn_successor_lookup(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `allowed_successors_for_incoming` is never used
+   --> crates/metroflow-rust/src/routing.rs:448:4
+    |
+448 | fn allowed_successors_for_incoming(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `compute_greedy_route_candidate_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:467:15
+    |
+467 | pub(crate) fn compute_greedy_route_candidate_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `scored_legal_next_link_indices` is never used
+   --> crates/metroflow-rust/src/routing.rs:549:4
+    |
+549 | fn scored_legal_next_link_indices(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `compute_ranked_route_candidates_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:600:15
+    |
+600 | pub(crate) fn compute_ranked_route_candidates_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `compute_route_candidate_metadata_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:731:15
+    |
+731 | pub(crate) fn compute_route_candidate_metadata_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `route_candidate_utility` is never used
+   --> crates/metroflow-rust/src/routing.rs:802:4
+    |
+802 | fn route_candidate_utility(cost: f32, path_size_factor: f32, path_size_...
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `route_path_tiebreak_greater` is never used
+   --> crates/metroflow-rust/src/routing.rs:814:4
+    |
+814 | fn route_path_tiebreak_greater(candidate: &[i32], best: &[i32]) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `route_selection_tiebreak_greater` is never used
+   --> crates/metroflow-rust/src/routing.rs:823:4
+    |
+823 | fn route_selection_tiebreak_greater(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `select_route_candidate_index_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:844:15
+    |
+844 | pub(crate) fn select_route_candidate_index_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `compute_multi_destination_dynamic_potentials_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:912:15
+    |
+912 | pub(crate) fn compute_multi_destination_dynamic_potentials_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `compute_ranked_route_candidates_batch_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:974:15
+    |
+974 | pub(crate) fn compute_ranked_route_candidates_batch_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `Distance` is never constructed
+  --> crates/metroflow-rust/src/v1_routing.rs:12:8
+   |
+12 | struct Distance(f64, usize);
+   |        ^^^^^^^^
+
+warning: struct `Candidate` is never constructed
+  --> crates/metroflow-rust/src/v1_routing.rs:33:8
+   |
+33 | struct Candidate {
+   |        ^^^^^^^^^
+
+warning: struct `V1RoutingGraph` is never constructed
+  --> crates/metroflow-rust/src/v1_routing.rs:65:12
+   |
+65 | pub struct V1RoutingGraph {
+   |            ^^^^^^^^^^^^^^
+
+warning: method `potential` is never used
+  --> crates/metroflow-rust/src/v1_routing.rs:82:8
+   |
+81 | impl V1RoutingGraph {
+   | ------------------- method in this implementation
+82 |     fn potential(&mut self, destination: &str) -> Arc<Vec<f64>> {
+   |        ^^^^^^^^^
+
+warning: method `search_inner` is never used
+   --> crates/metroflow-rust/src/v1_routing.rs:125:19
+    |
+124 | impl V1RoutingGraph {
+    | ------------------- method in this implementation
+125 |     pub(crate) fn search_inner(
+    |                   ^^^^^^^^^^^^
+
+warning: associated items `new`, `cached_destinations`, and `potential_builds` are never used
+   --> crates/metroflow-rust/src/v1_routing.rs:184:19
+    |
+184 |     pub(crate) fn new(
+    |                   ^^^
+...
+268 |     fn cached_destinations(&self) -> Vec<String> {
+    |        ^^^^^^^^^^^^^^^^^^^
+...
+276 |     fn potential_builds(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: constant `NONE` is never used
+ --> crates/metroflow-rust/src/v1_calendar.rs:7:7
+  |
+7 | const NONE: u64 = u64::MAX;
+  |       ^^^^
+
+warning: constant `MASK` is never used
+ --> crates/metroflow-rust/src/v1_calendar.rs:8:7
+  |
+8 | const MASK: u64 = (1 << 62) - 1;
+  |       ^^^^
+
+warning: type alias `Row` is never used
+ --> crates/metroflow-rust/src/v1_calendar.rs:9:6
+  |
+9 | type Row = (
+  |      ^^^
+
+warning: type alias `HomeFactor` is never used
+  --> crates/metroflow-rust/src/v1_calendar.rs:18:6
+   |
+18 | type HomeFactor = (u32, f64, u32); // activity label, mass, stationary c...
+   |      ^^^^^^^^^^
+
+warning: type alias `TargetFactor` is never used
+  --> crates/metroflow-rust/src/v1_calendar.rs:19:6
+   |
+19 | type TargetFactor = (u32, u32, u32, f64, f64, bool, Vec<(u32, f64)>);
+   |      ^^^^^^^^^^^^
+
+warning: type alias `ModeFactor` is never used
+  --> crates/metroflow-rust/src/v1_calendar.rs:21:6
+   |
+21 | type ModeFactor = (u32, u32, f64, f64, bool); // mode/class labels, shar...
+   |      ^^^^^^^^^^
+
+warning: type alias `FreightFactor` is never used
+  --> crates/metroflow-rust/src/v1_calendar.rs:22:6
+   |
+22 | type FreightFactor = (String, u32, f64); // exact ID, destination label,...
+   |      ^^^^^^^^^^^^^
+
+warning: function `visit_factorized` is never used
+  --> crates/metroflow-rust/src/v1_calendar.rs:24:4
+   |
+24 | fn visit_factorized(
+   |    ^^^^^^^^^^^^^^^^
+
+warning: struct `Leg` is never constructed
+   --> crates/metroflow-rust/src/v1_calendar.rs:149:19
+    |
+149 | pub(crate) struct Leg {
+    |                   ^^^
+
+warning: function `sum` is never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:160:4
+    |
+160 | fn sum(values: impl Iterator<Item = f64>) -> f64 {
+    |    ^^^
+
+warning: struct `NativeCalendar` is never constructed
+   --> crates/metroflow-rust/src/v1_calendar.rs:178:12
+    |
+178 | pub struct NativeCalendar {
+    |            ^^^^^^^^^^^^^^
+
+warning: multiple methods are never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:195:19
+    |
+194 | impl NativeCalendar {
+    | ------------------- methods in this implementation
+195 |     pub(crate) fn owned_legs(&self) -> &[Leg] {
+    |                   ^^^^^^^^^^
+...
+198 |     pub(crate) fn owned_labels(&self) -> &[String] {
+    |                   ^^^^^^^^^^^^
+...
+201 |     pub(crate) fn owned_profiles(&self) -> &[Vec<(f64, f64, f64)>] {
+    |                   ^^^^^^^^^^^^^^
+...
+204 |     pub(crate) fn owned_binding(&self) -> (&str, &str) {
+    |                   ^^^^^^^^^^^^^
+...
+207 |     pub(crate) fn owned_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^
+...
+210 |     fn key_existing(&self, text: &str) -> Option<u64> {
+    |        ^^^^^^^^^^^^
+...
+227 |     fn key(&mut self, text: &str) -> u64 {
+    |        ^^^
+...
+236 |     pub(crate) fn text(&self, k: u64) -> Option<String> {
+    |                   ^^^^
+...
+250 |     fn estimate(&self, n: usize, extra_text_bytes: usize) -> usize {
+    |        ^^^^^^^^
+...
+262 |     fn budget(&self, n: usize, extra: usize) -> CoreResult<()> {
+    |        ^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:278:8
+    |
+278 |     fn new(byte_budget: usize, city_identity: String, schedule_identity...
+    |        ^^^
+...
+303 |     fn binding(&self) -> (String, String) {
+    |        ^^^^^^^
+...
+311 |     fn intern_label(&mut self, text: String) -> CoreResult<u32> {
+    |        ^^^^^^^^^^^^
+...
+327 |     fn label(&self, index: usize) -> CoreResult<String> {
+    |        ^^^^^
+...
+338 |     fn intern_profile(&mut self, windows: Vec<(f64, f64, f64)>) -> Core...
+    |        ^^^^^^^^^^^^^^
+...
+380 |     fn profile(&self, index: usize) -> CoreResult<Vec<(f64, f64, f64)>> {
+    |        ^^^^^^^
+...
+391 |     fn append(&mut self, rows: Vec<Row>) -> CoreResult<usize> {
+    |        ^^^^^^
+...
+540 |     fn leg(&self, index: usize) -> CoreResult<Row> {
+    |        ^^^
+...
+559 |     pub(crate) fn totals(&self) -> (f64, f64, f64) {
+    |                   ^^^^^^
+...
+571 |     fn requested_totals(&self, start_s: f64, end_s: f64) -> CoreResult<...
+    |        ^^^^^^^^^^^^^^^^
+...
+604 |     fn initial_ledger_totals(&self) -> (f64, f64) {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+...
+615 |     fn storage_report(&self) -> (usize, usize, usize, usize, usize) {
+    |        ^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: method `build_factorized_owned` is never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:628:8
+    |
+627 | impl NativeCalendar {
+    | ------------------- method in this implementation
+628 |     fn build_factorized_owned(
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type alias `Point` is never used
+ --> crates/metroflow-rust/src/v1_area.rs:6:17
+  |
+6 | pub(crate) type Point = [f64; 2];
+  |                 ^^^^^
+
+warning: type alias `Law` is never used
+ --> crates/metroflow-rust/src/v1_area.rs:7:17
+  |
+7 | pub(crate) type Law = Vec<(f64, f64)>;
+  |                 ^^^
+
+warning: function `cross` is never used
+ --> crates/metroflow-rust/src/v1_area.rs:9:15
+  |
+9 | pub(crate) fn cross(a: Point, b: Point, c: Point) -> f64 {
+  |               ^^^^^
+
+warning: function `dist` is never used
+  --> crates/metroflow-rust/src/v1_area.rs:12:15
+   |
+12 | pub(crate) fn dist(a: Point, b: Point) -> f64 {
+   |               ^^^^
+
+warning: function `point_segment` is never used
+  --> crates/metroflow-rust/src/v1_area.rs:15:15
+   |
+15 | pub(crate) fn point_segment(p: Point, a: Point, b: Point) -> f64 {
+   |               ^^^^^^^^^^^^^
+
+warning: function `edges` is never used
+  --> crates/metroflow-rust/src/v1_area.rs:25:4
+   |
+25 | fn edges(p: &[Point]) -> impl Iterator<Item = (Point, Point)> + '_ {
+   |    ^^^^^
+
+warning: function `inside` is never used
+  --> crates/metroflow-rust/src/v1_area.rs:31:15
+   |
+31 | pub(crate) fn inside(x: Point, p: &[Point]) -> bool {
+   |               ^^^^^^
+
+warning: function `crossing` is never used
+  --> crates/metroflow-rust/src/v1_area.rs:49:15
+   |
+49 | pub(crate) fn crossing(a: Point, b: Point, c: Point, d: Point) -> Option...
+   |               ^^^^^^^^
+
+warning: function `segment_inside` is never used
+  --> crates/metroflow-rust/src/v1_area.rs:77:15
+   |
+77 | pub(crate) fn segment_inside(a: Point, b: Point, p: &[Point]) -> bool {
+   |               ^^^^^^^^^^^^^^
+
+warning: function `point_cmp` is never used
+   --> crates/metroflow-rust/src/v1_area.rs:105:4
+    |
+105 | fn point_cmp(a: &Point, b: &Point) -> std::cmp::Ordering {
+    |    ^^^^^^^^^
+
+warning: function `canonical` is never used
+   --> crates/metroflow-rust/src/v1_area.rs:108:15
+    |
+108 | pub(crate) fn canonical(mut p: Vec<Point>) -> CoreResult<Vec<Point>> {
+    |               ^^^^^^^^^
+
+warning: function `triangulate` is never used
+   --> crates/metroflow-rust/src/v1_area.rs:163:15
+    |
+163 | pub(crate) fn triangulate(mut p: Vec<Point>) -> CoreResult<Vec<[Point; ...
+    |               ^^^^^^^^^^^
+
+warning: struct `Area` is never constructed
+   --> crates/metroflow-rust/src/v1_area.rs:197:19
+    |
+197 | pub(crate) struct Area {
+    |                   ^^^^
+
+warning: associated items `new`, `tails`, `distance_cached`, `distance`, `access`, and `internal` are never used
+   --> crates/metroflow-rust/src/v1_area.rs:205:19
+    |
+204 | impl Area {
+    | --------- associated items in this implementation
+205 |     pub(crate) fn new(points: Vec<Point>) -> CoreResult<Self> {
+    |                   ^^^
+...
+257 |     fn tails(&self, a: Point) -> Vec<f64> {
+    |        ^^^^^
+...
+269 |     fn distance_cached(&self, a: Point, b: Point, left: &[f64], right: ...
+    |        ^^^^^^^^^^^^^^^
+...
+289 |     pub(crate) fn distance(&self, a: Point, b: Point) -> CoreResult<f64> {
+    |                   ^^^^^^^^
+...
+295 |     pub(crate) fn access(&self, door: Point, stock: f64) -> CoreResult<...
+    |                   ^^^^^^
+...
+351 |     pub(crate) fn internal(&self, a: f64, b: f64) -> CoreResult<Law> {
+    |                   ^^^^^^^^
+
+warning: function `write_u64` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:44:15
+   |
+44 | pub(crate) fn write_u64<W: Write>(w: &mut W, v: u64) -> CoreResult<()> {
+   |               ^^^^^^^^^
+
+warning: function `read_u64` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:48:15
+   |
+48 | pub(crate) fn read_u64<R: Read>(r: &mut R) -> CoreResult<u64> {
+   |               ^^^^^^^^
+
+warning: function `write_f64` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:54:15
+   |
+54 | pub(crate) fn write_f64<W: Write>(w: &mut W, v: f64) -> CoreResult<()> {
+   |               ^^^^^^^^^
+
+warning: function `read_f64` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:57:15
+   |
+57 | pub(crate) fn read_f64<R: Read>(r: &mut R) -> CoreResult<f64> {
+   |               ^^^^^^^^
+
+warning: function `write_len` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:60:15
+   |
+60 | pub(crate) fn write_len<W: Write>(w: &mut W, v: usize) -> CoreResult<()> {
+   |               ^^^^^^^^^
+
+warning: function `read_len` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:63:15
+   |
+63 | pub(crate) fn read_len<R: Read>(r: &mut R, max: usize) -> CoreResult<usi...
+   |               ^^^^^^^^
+
+warning: function `read_exact_len` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:70:15
+   |
+70 | pub(crate) fn read_exact_len<R: Read>(r: &mut R, n: usize) -> CoreResult...
+   |               ^^^^^^^^^^^^^^
+
+warning: function `checkpoint_vec` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:76:15
+   |
+76 | pub(crate) fn checkpoint_vec<T>(n: usize) -> CoreResult<Vec<T>> {
+   |               ^^^^^^^^^^^^^^
+
+warning: type alias `PartRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:83:6
+   |
+83 | type PartRow = (usize, usize, f64, f64, Option<f64>, Option<f64>);
+   |      ^^^^^^^
+
+warning: type alias `PacketRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:84:6
+   |
+84 | type PacketRow = (f64, Vec<PartRow>);
+   |      ^^^^^^^^^
+
+warning: type alias `CellRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:85:6
+   |
+85 | type CellRow = (Vec<f64>, Vec<PacketRow>, Vec<(usize, f64)>);
+   |      ^^^^^^^
+
+warning: type alias `StateRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:86:17
+   |
+86 | pub(crate) type StateRow = (
+   |                 ^^^^^^^^
+
+warning: type alias `Offer` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:94:17
+   |
+94 | pub(crate) type Offer = (usize, f64, f64, Option<f64>, Option<f64>);
+   |                 ^^^^^
+
+warning: type alias `EventRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:95:17
+   |
+95 | pub(crate) type EventRow = (usize, usize, Option<usize>, f64, f64, f64, ...
+   |                 ^^^^^^^^
+
+warning: type alias `Mark` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:99:6
+   |
+99 | type Mark = (f64, f64);
+   |      ^^^^
+
+warning: function `compact_mark` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:100:4
+    |
+100 | fn compact_mark(speed: f64, latent: f64) -> Mark {
+    |    ^^^^^^^^^^^^
+
+warning: associated items `new`, `is_some`, `unwrap`, `unwrap_or`, `map_or`, and `is_some_and` are never used
+   --> crates/metroflow-rust/src/v1_road.rs:116:8
+    |
+114 | impl PackedTime {
+    | --------------- associated items in this implementation
+115 |     const NONE: u64 = u64::MAX;
+116 |     fn new(value: Option<f64>) -> CoreResult<Self> {
+    |        ^^^
+...
+126 |     fn is_some(self) -> bool {
+    |        ^^^^^^^
+...
+129 |     fn unwrap(self) -> f64 {
+    |        ^^^^^^
+...
+132 |     fn unwrap_or(self, default: f64) -> f64 {
+    |        ^^^^^^^^^
+...
+135 |     fn map_or<T>(self, default: T, f: impl FnOnce(f64) -> T) -> T {
+    |        ^^^^^^
+...
+138 |     fn is_some_and(self, f: impl FnOnce(f64) -> bool) -> bool {
+    |        ^^^^^^^^^^^
+
+warning: fields `tag`, `offset`, `mass`, `birth`, `a`, and `b` are never read
+   --> crates/metroflow-rust/src/v1_road.rs:159:5
+    |
+158 | struct Part {
+    |        ---- fields in this struct
+159 |     tag: usize,
+    |     ^^^
+160 |     offset: usize,
+    |     ^^^^^^
+161 |     mass: f64,
+    |     ^^^^
+162 |     birth: f64,
+    |     ^^^^^
+163 |     a: PackedTime,
+    |     ^
+164 |     b: PackedTime,
+    |     ^
+    |
+    = note: `Part` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: function `compact_indices` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:176:4
+    |
+176 | fn compact_indices(tag: usize, offset: usize) -> Option<(u32, u32)> {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `compact_core_part` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:179:4
+    |
+179 | fn compact_core_part(p: Part) -> CorePart {
+    |    ^^^^^^^^^^^^^^^^^
+
+warning: variants `Uniform`, `SharedKeys`, `DictionaryKeys`, and `Mixed` are never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:186:5
+    |
+185 | enum PacketParts {
+    |      ----------- variants in this enum
+186 |     Uniform {
+    |     ^^^^^^^
+...
+193 |     SharedKeys {
+    |     ^^^^^^^^^^
+...
+199 |     DictionaryKeys {
+    |     ^^^^^^^^^^^^^^
+...
+205 |     Mixed(Arc<Vec<Part>>),
+    |     ^^^^^
+    |
+    = note: `PacketParts` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: function `moment_dictionary_enabled` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:207:4
+    |
+207 | fn moment_dictionary_enabled()->bool{
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_road.rs:212:8
+    |
+211 | impl PacketParts {
+    | ---------------- associated items in this implementation
+212 |     fn pack(
+    |        ^^^^
+...
+238 |     fn pack_scaled_from(
+    |        ^^^^^^^^^^^^^^^^
+...
+321 |     fn new_remainder_key_bytes(&self,new:&Self)->usize{
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+...
+334 |     fn clone_checked(&self) -> CoreResult<Self> {
+    |        ^^^^^^^^^^^^^
+...
+342 |     fn len(&self) -> usize {
+    |        ^^^
+...
+350 |     fn is_empty(&self) -> bool {
+    |        ^^^^^^^^
+...
+353 |     fn capacity(&self) -> usize {
+    |        ^^^^^^^^
+...
+361 |     fn is_uniform(&self) -> bool {
+    |        ^^^^^^^^^^
+...
+364 |     fn allocated_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^
+
+warning: struct `Packet` is never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:449:8
+    |
+449 | struct Packet {
+    |        ^^^^^^
+
+warning: struct `Cell` is never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:454:8
+    |
+454 | struct Cell {
+    |        ^^^^
+
+warning: struct `RoadState` is never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:460:19
+    |
+460 | pub(crate) struct RoadState {
+    |                   ^^^^^^^^^
+
+warning: struct `RoadDebugStats` is never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:468:19
+    |
+468 | pub(crate) struct RoadDebugStats {
+    |                   ^^^^^^^^^^^^^^
+
+warning: struct `ArcBackingCensus` is never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:489:19
+    |
+489 | pub(crate) struct ArcBackingCensus {
+    |                   ^^^^^^^^^^^^^^^^
+
+warning: struct `OrderedKeysetCensus` is never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:502:19
+    |
+502 | pub(crate) struct OrderedKeysetCensus {
+    |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: function `same_ordered_core_keys` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:515:4
+    |
+515 | fn same_ordered_core_keys(a: &[CorePart], b: &[CorePart]) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ExactKeyGroup` is never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:522:8
+    |
+522 | struct ExactKeyGroup {
+    |        ^^^^^^^^^^^^^
+
+warning: function `receiving_lifetime_enabled` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:534:4
+    |
+534 | fn receiving_lifetime_enabled()->bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `receiving_lifetime_floor` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:539:4
+    |
+539 | fn receiving_lifetime_floor(full_base:usize,max_cell_scratch:usize,sour...
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `receiving_lifetime_floor_bytes` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:545:4
+    |
+545 | fn receiving_lifetime_floor_bytes(full_base:usize,max_cell_scratch:usiz...
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `RoadWorkBudget` is never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:552:8
+    |
+552 | struct RoadWorkBudget {
+    |        ^^^^^^^^^^^^^^
+
+warning: struct `ServiceEventAccounting` is never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:593:8
+    |
+593 | struct ServiceEventAccounting {
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `road_step_bytes` and `road_step_bytes_for` are never used
+   --> crates/metroflow-rust/src/v1_road.rs:606:8
+    |
+601 | impl ServiceEventAccounting {
+    | --------------------------- methods in this implementation
+...
+606 |     fn road_step_bytes(self, generated_rows: usize) -> usize {
+    |        ^^^^^^^^^^^^^^^
+...
+609 |     fn road_step_bytes_for(self,generated_rows:usize,compressed:bool)->...
+    |        ^^^^^^^^^^^^^^^^^^^
+
+warning: constant `EVENT_PAGE_ROWS` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:621:7
+    |
+621 | const EVENT_PAGE_ROWS: usize = 4096;
+    |       ^^^^^^^^^^^^^^^
+
+warning: struct `CompactEventRow` is never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:627:8
+    |
+627 | struct CompactEventRow {
+    |        ^^^^^^^^^^^^^^^
+
+warning: associated items `try_new` and `unpack` are never used
+   --> crates/metroflow-rust/src/v1_road.rs:637:8
+    |
+636 | impl CompactEventRow {
+    | -------------------- associated items in this implementation
+637 |     fn try_new(e:EventRow)->Option<Self> {
+    |        ^^^^^^^
+...
+649 |     fn unpack(self)->EventRow {
+    |        ^^^^^^
+
+warning: struct `EventPayload` is never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:659:8
+    |
+659 | struct EventPayload {
+    |        ^^^^^^^^^^^^
+
+warning: method `unpack` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:666:8
+    |
+665 | impl EventPayload {
+    | ----------------- method in this implementation
+666 |     fn unpack(self, source: u32, time: (u64, u64)) -> EventRow {
+    |        ^^^^^^
+
+warning: constant `FLAG_WORDS_PER_PAGE` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:673:7
+    |
+673 | const FLAG_WORDS_PER_PAGE: usize = EVENT_PAGE_ROWS / u64::BITS as usize;
+    |       ^^^^^^^^^^^^^^^^^^^
+
+warning: constant `CONTROL_PAGE_ROWS` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:674:7
+    |
+674 | const CONTROL_PAGE_ROWS: usize = 256;
+    |       ^^^^^^^^^^^^^^^^^
+
+warning: function `ensure_event_slot` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:678:4
+    |
+678 | fn ensure_event_slot<T>(pages: &mut Vec<Vec<T>>, rows_per_page: usize) ...
+    |    ^^^^^^^^^^^^^^^^^
+
+warning: struct `ChunkedEvents` is never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:690:19
+    |
+690 | pub(crate) struct ChunkedEvents {
+    |                   ^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_road.rs:704:19
+    |
+703 | impl ChunkedEvents {
+    | ------------------ associated items in this implementation
+704 |     pub(crate) fn new(compressed: bool) -> Self {
+    |                   ^^^
+...
+708 |     pub(crate) fn len(&self) -> usize { self.len }
+    |                   ^^^
+709 |     fn compact_payload(&self,index:usize)->Option<EventPayload> {
+    |        ^^^^^^^^^^^^^^^
+...
+714 |     fn capacity(&self) -> usize {
+    |        ^^^^^^^^
+...
+721 |     fn descriptor_capacity(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^
+...
+729 |     fn physical_capacity_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+...
+740 |     pub(crate) fn retained_storage_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+750 |     fn last_source(&self) -> Option<u32> {
+    |        ^^^^^^^^^^^
+...
+754 |     pub(crate) fn projected_append_storage_bytes(&self, row: EventRow) ...
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+767 |     fn projected_candidate_bytes(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+783 |     pub(crate) fn iter(&self) -> impl Iterator<Item=EventRow> + '_ {
+    |                   ^^^^
+...
+798 |     pub(crate) fn push_checked(&mut self, event: EventRow) -> CoreResul...
+    |                   ^^^^^^^^^^^^
+...
+834 |     fn into_flat_checked(self) -> CoreResult<Vec<EventRow>> {
+    |        ^^^^^^^^^^^^^^^^^
+
+warning: function `paged_event_candidate_payload_bytes` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:851:4
+    |
+851 | fn paged_event_candidate_payload_bytes(n:usize,row_bytes:usize)->usize {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `paged_event_candidate_bytes` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:860:4
+    |
+860 | fn paged_event_candidate_bytes(n:usize)->usize {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `paged_compact_event_candidate_bytes` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:863:4
+    |
+863 | fn paged_compact_event_candidate_bytes(n:usize)->usize {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `paged_run_event_candidate_bytes` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:870:4
+    |
+870 | fn paged_run_event_candidate_bytes(rows: usize, controls: usize, times:...
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `postroad_continuous_owner_sum` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:897:4
+    |
+897 | fn postroad_continuous_owner_sum(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `postroad_input_payload_credit` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:906:4
+    |
+906 | fn postroad_input_payload_credit(committed:&RoadState,input:Option<&Roa...
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `postroad_continuous_keyset_peak_bytes` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:911:4
+    |
+911 | fn postroad_continuous_keyset_peak_bytes(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `postroad_continuous_keyset_peak_event_bytes` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:922:4
+    |
+922 | fn postroad_continuous_keyset_peak_event_bytes(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `postroad_event_materialization_bytes` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:934:4
+    |
+934 | fn postroad_event_materialization_bytes(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `sink_envelope_bytes` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:951:15
+    |
+951 | pub(crate) fn sink_envelope_bytes(sink_rows: usize, max_tag_bytes: usiz...
+    |               ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `RoadDecodeBudget` is never constructed
+   --> crates/metroflow-rust/src/v1_road.rs:978:8
+    |
+978 | struct RoadDecodeBudget {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: constant `EVENT_CLOCK_TOLERANCE_S` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:984:7
+    |
+984 | const EVENT_CLOCK_TOLERANCE_S: f64 = 1e-10;
+    |       ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `two_sum` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:988:4
+    |
+988 | fn two_sum(a: f64, b: f64) -> (f64, f64) {
+    |    ^^^^^^^
+
+warning: function `upper_add` is never used
+   --> crates/metroflow-rust/src/v1_road.rs:993:4
+    |
+993 | fn upper_add(a: f64, b: f64) -> f64 {
+    |    ^^^^^^^^^
+
+warning: struct `EventResolutionStats` is never constructed
+    --> crates/metroflow-rust/src/v1_road.rs:1005:8
+     |
+1005 | struct EventResolutionStats {
+     |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: method `merge` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:1012:8
+     |
+1011 | impl EventResolutionStats {
+     | ------------------------- method in this implementation
+1012 |     fn merge(&mut self, other: Self) {
+     |        ^^^^^
+
+warning: struct `EventClock` is never constructed
+    --> crates/metroflow-rust/src/v1_road.rs:1028:8
+     |
+1028 | struct EventClock {
+     |        ^^^^^^^^^^
+
+warning: methods `remaining`, `after_ready`, `offset`, `jump`, `check_bound`, and `advance` are never used
+    --> crates/metroflow-rust/src/v1_road.rs:1035:8
+     |
+1034 | impl EventClock {
+     | --------------- methods in this implementation
+1035 |     fn remaining(&self, boundary: f64) -> f64 {
+     |        ^^^^^^^^^
+...
+1042 |     fn after_ready(&self, ready: f64) -> bool {
+     |        ^^^^^^^^^^^
+...
+1049 |     fn offset(&self, h: f64) -> f64 {
+     |        ^^^^^^
+...
+1057 |     fn jump(&mut self, boundary: f64) {
+     |        ^^^^
+...
+1061 |     fn check_bound(&self) -> CoreResult<()> {
+     |        ^^^^^^^^^^^
+...
+1071 |     fn advance(&mut self, h: f64, boundary: Option<f64>) -> CoreResult...
+     |        ^^^^^^^
+
+warning: methods `pack_parts` and `reserve` are never used
+    --> crates/metroflow-rust/src/v1_road.rs:1093:8
+     |
+1092 | impl RoadDecodeBudget {
+     | --------------------- methods in this implementation
+1093 |     fn pack_parts(&mut self, parts: Vec<Part>) -> CoreResult<PacketPar...
+     |        ^^^^^^^^^^
+...
+1101 |     fn reserve(&mut self, bytes: usize, validation: usize) -> CoreResu...
+     |        ^^^^^^^
+
+warning: multiple methods are never used
+    --> crates/metroflow-rust/src/v1_road.rs:1128:8
+     |
+1127 | impl RoadWorkBudget {
+     | ------------------- methods in this implementation
+1128 |     fn pack_parts(&self, parts: Vec<Part>) -> CoreResult<PacketParts> {
+     |        ^^^^^^^^^^
+...
+1133 |     fn require(&self, extra: usize, phase: &str) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+1223 |     fn release_incoming(&mut self,cell:usize,expired_rows:usize)->Core...
+     |        ^^^^^^^^^^^^^^^^
+...
+1246 |     fn transfer_indexed(
+     |        ^^^^^^^^^^^^^^^^
+...
+1274 |     fn observed_incoming_descriptor_bytes(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1311 |     fn pack_parts_with_live_descriptors(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1350 |     fn lock_completed_incoming_descriptors(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1383 |     fn interval(&mut self, transient: usize) -> CoreResult<()> {
+     |        ^^^^^^^^
+...
+1387 |     fn retain_interval(&mut self, bytes: usize) {
+     |        ^^^^^^^^^^^^^^^
+...
+1390 |     fn end_interval(&mut self) {
+     |        ^^^^^^^^^^^^
+
+warning: function `check_storage_limit` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:1394:4
+     |
+1394 | fn check_storage_limit(limit: Option<usize>, required: usize, phase: &...
+     |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `dictionary_checkpoint_enabled` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:1409:15
+     |
+1409 | pub(crate) fn dictionary_checkpoint_enabled()->bool{compact_checkpoint...
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `compact_checkpoint_enabled` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:1410:15
+     |
+1410 | pub(crate) fn compact_checkpoint_enabled()->bool{cfg!(feature="native-...
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `road_stream_validation_bound` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:1411:4
+     |
+1411 | fn road_stream_validation_bound(packets:usize,cells:usize)->usize{
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+    --> crates/metroflow-rust/src/v1_road.rs:1415:19
+     |
+1414 | impl RoadState {
+     | -------------- associated items in this implementation
+1415 |     pub(crate) fn time(&self) -> f64 {
+     |                   ^^^^
+...
+1418 |     pub(crate) fn summary(&self) -> (&[f64; 7], &[[f64; 5]]) {
+     |                   ^^^^^^^
+...
+1427 |     pub(crate) fn active_by_tag(&self) -> HashMap<usize, f64> {
+     |                   ^^^^^^^^^^^^^
+...
+1442 |     pub(crate) fn active_by_owner(&self,owners:&[Option<usize>])->Core...
+     |                   ^^^^^^^^^^^^^^^
+...
+1450 |     pub(crate) fn paired_shared_payload_lower_bound(&self, other: &Roa...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1503 |     pub(crate) fn arc_backing_census(&self) -> ArcBackingCensus {
+     |                   ^^^^^^^^^^^^^^^^^^
+...
+1511 |     pub(crate) fn ordered_keyset_census(&self) -> OrderedKeysetCensus {
+     |                   ^^^^^^^^^^^^^^^^^^^^^
+...
+1560 |     fn keyset_allocation_row_count(&self) -> usize {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1570 |     fn peak_cell_keyset_workspace(&self) -> CoreResult<(usize,usize)> {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1587 |     pub(crate) fn intern_exact_keysets(&mut self) -> CoreResult<usize> {
+     |                   ^^^^^^^^^^^^^^^^^^^^
+...
+1602 |     fn intern_cell_keysets(road:&mut [Packet],pending:&mut [Packet])->...
+     |        ^^^^^^^^^^^^^^^^^^^
+...
+1719 |     fn dictionary_workspace(&self)->usize{
+     |        ^^^^^^^^^^^^^^^^^^^^
+...
+1726 |     fn compress_shared_moments(&mut self)->CoreResult<(usize,usize,usi...
+     |        ^^^^^^^^^^^^^^^^^^^^^^^
+...
+1742 |     pub(crate) fn arc_backing_union(states: &[&RoadState]) -> ArcBacki...
+     |                   ^^^^^^^^^^^^^^^^^
+...
+1880 |     pub(crate) fn debug_stats(&self) -> RoadDebugStats {
+     |                   ^^^^^^^^^^^
+...
+1940 |     pub(crate) fn restart_metadata_scratch_bytes(&self)->usize{let pac...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1941 |     pub(crate) fn retained_storage_bytes(&self) -> usize {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+1968 |     pub(crate) fn checkpoint_decode_envelope(&self)->(usize,usize){
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1976 |     pub(crate) fn compact_decode_envelope(&self)->(usize,usize){self.c...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^
+1977 |     pub(crate) fn compact_decode_envelope_version(&self,dictionary_wir...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+2008 |     pub(crate) fn legacy_decode_envelope(&self)->(usize,usize){
+     |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `Motion` is never constructed
+    --> crates/metroflow-rust/src/v1_road.rs:2039:8
+     |
+2039 | struct Motion {
+     |        ^^^^^^
+
+warning: struct `V1Road` is never constructed
+    --> crates/metroflow-rust/src/v1_road.rs:2052:12
+     |
+2052 | pub struct V1Road {
+     |            ^^^^^^
+
+warning: function `registered_successor_width` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2079:4
+     |
+2079 | fn registered_successor_width(paths:&[Vec<usize>],n:usize)->usize{
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `val` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2091:4
+     |
+2091 | fn val(s: &str) -> CoreError {
+     |    ^^^
+
+warning: function `arithmetic` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2094:4
+     |
+2094 | fn arithmetic(s: &str) -> CoreError {
+     |    ^^^^^^^^^^
+
+warning: function `budget` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2097:4
+     |
+2097 | fn budget(s: &str) -> CoreError {
+     |    ^^^^^^
+
+warning: struct `RoadExpansion` is never constructed
+    --> crates/metroflow-rust/src/v1_road.rs:2102:8
+     |
+2102 | struct RoadExpansion { p: smallvec::SmallVec<[f64; 4]> }
+     |        ^^^^^^^^^^^^^
+
+warning: methods `add`, `add_finite`, `finish_finite`, and `finish` are never used
+    --> crates/metroflow-rust/src/v1_road.rs:2104:8
+     |
+2103 | impl RoadExpansion {
+     | ------------------ methods in this implementation
+2104 |     fn add(&mut self, mut x: f64) {
+     |        ^^^
+...
+2128 |     fn add_finite(&mut self,mut x:f64)->CoreResult<()> {
+     |        ^^^^^^^^^^
+...
+2141 |     fn finish_finite(self)->CoreResult<f64>{let x=self.finish();if x.i...
+     |        ^^^^^^^^^^^^^
+2142 |     fn finish(self) -> f64 {
+     |        ^^^^^^
+
+warning: function `sum` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2169:4
+     |
+2169 | fn sum<I: IntoIterator<Item = f64>>(values: I) -> f64 {
+     |    ^^^
+
+warning: struct `ClassMoments` is never constructed
+    --> crates/metroflow-rust/src/v1_road.rs:2175:8
+     |
+2175 | struct ClassMoments {
+     |        ^^^^^^^^^^^^
+
+warning: methods `add` and `mean` are never used
+    --> crates/metroflow-rust/src/v1_road.rs:2180:8
+     |
+2179 | impl ClassMoments {
+     | ----------------- methods in this implementation
+2180 |     fn add(&mut self, mass: f64, latent: f64) {
+     |        ^^^
+...
+2184 |     fn mean(self) -> f64 { self.latent_mass.finish() / self.mass.finis...
+     |        ^^^^
+
+warning: function `finite_nonnegative` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2186:4
+     |
+2186 | fn finite_nonnegative(x: f64) -> bool {
+     |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `mass` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2189:4
+     |
+2189 | fn mass(p: &Packet) -> f64 {
+     |    ^^^^
+
+warning: function `push_checked` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2192:4
+     |
+2192 | fn push_checked<T>(rows: &mut Vec<T>, row: T) -> CoreResult<()> {
+     |    ^^^^^^^^^^^^
+
+warning: function `clone_packet` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2200:4
+     |
+2200 | fn clone_packet(packet: &Packet) -> CoreResult<Packet> {
+     |    ^^^^^^^^^^^^
+
+warning: function `clone_packets` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2206:4
+     |
+2206 | fn clone_packets(packets: &[Packet]) -> CoreResult<Vec<Packet>> {
+     |    ^^^^^^^^^^^^^
+
+warning: function `served_parts` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2216:4
+     |
+2216 | fn served_parts(parts: &PacketParts, f: f64) -> impl Iterator<Item = P...
+     |    ^^^^^^^^^^^^
+
+warning: function `portion` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2229:4
+     |
+2229 | fn portion(parts: &PacketParts, f: f64) -> CoreResult<Vec<Part>> {
+     |    ^^^^^^^
+
+warning: struct `ActiveIndexBits` is never constructed
+    --> crates/metroflow-rust/src/v1_road.rs:2248:8
+     |
+2248 | struct ActiveIndexBits {
+     |        ^^^^^^^^^^^^^^^
+
+warning: struct `SetOneBits` is never constructed
+    --> crates/metroflow-rust/src/v1_road.rs:2254:8
+     |
+2254 | struct SetOneBits(u64);
+     |        ^^^^^^^^^^
+
+warning: associated items `new`, `capacity_bytes`, `len`, `insert`, `remove`, and `iter` are never used
+    --> crates/metroflow-rust/src/v1_road.rs:2267:8
+     |
+2266 | impl ActiveIndexBits {
+     | -------------------- associated items in this implementation
+2267 |     fn new(universe: usize) -> CoreResult<Self> {
+     |        ^^^
+...
+2276 |     fn capacity_bytes(&self) -> usize {
+     |        ^^^^^^^^^^^^^^
+...
+2280 |     fn len(&self) -> usize {
+     |        ^^^
+...
+2283 |     fn insert(&mut self, index: usize) -> bool {
+     |        ^^^^^^
+...
+2298 |     fn remove(&mut self, index: &usize) -> bool {
+     |        ^^^^^^
+...
+2316 |     fn iter(&self) -> impl Iterator<Item = usize> + '_ {
+     |        ^^^^
+
+warning: function `count_sweep_row_kinds` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2338:4
+     |
+2338 | fn count_sweep_row_kinds(parts: &[Part]) -> CoreResult<(usize, usize)> {
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `exact_sweep_event_index_bytes` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2356:4
+     |
+2356 | fn exact_sweep_event_index_bytes(n: usize, nonpoint: usize, point: usi...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: enum `SweepOrdinals` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2370:6
+     |
+2370 | enum SweepOrdinals { Compact(Vec<u32>), Wide(Vec<usize>) }
+     |      ^^^^^^^^^^^^^
+
+warning: associated items `new`, `push`, `len`, `get`, and `sort` are never used
+    --> crates/metroflow-rust/src/v1_road.rs:2372:8
+     |
+2371 | impl SweepOrdinals {
+     | ------------------ associated items in this implementation
+2372 |     fn new(n:usize, capacity:usize) -> CoreResult<Self> {
+     |        ^^^
+...
+2376 |     fn push(&mut self,i:usize) {
+     |        ^^^^
+...
+2380 |     fn len(&self)->usize {match self {Self::Compact(v)=>v.len(),Self::...
+     |        ^^^
+...
+2383 |     fn get(&self,i:usize)->Option<usize> {
+     |        ^^^
+...
+2386 |     fn sort(&mut self,time:impl Fn(usize)->f64) {
+     |        ^^^^
+
+warning: struct `IntervalActiveSweep` is never constructed
+    --> crates/metroflow-rust/src/v1_road.rs:2393:8
+     |
+2393 | struct IntervalActiveSweep<'a> {
+     |        ^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new_counted` and `advance` are never used
+    --> crates/metroflow-rust/src/v1_road.rs:2412:8
+     |
+2405 | impl<'a> IntervalActiveSweep<'a> {
+     | -------------------------------- associated items in this implementation
+...
+2412 |     fn new_counted(parts: &'a [Part], nonpoint: usize, point: usize) -...
+     |        ^^^^^^^^^^^
+...
+2434 |     fn advance(&mut self, a: f64) {
+     |        ^^^^^^^
+
+warning: function `visit_unique_sweep_edges` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2458:4
+     |
+2458 | fn visit_unique_sweep_edges(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `unique_sweep_edges` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2495:4
+     |
+2495 | fn unique_sweep_edges(
+     |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `interval_merge_census` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2517:4
+     |
+2517 | fn interval_merge_census(out: &[Packet]) {
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `interval_merge_census_ordered` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2552:4
+     |
+2552 | fn interval_merge_census_ordered(out:&[Packet])->CoreResult<()> {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `exact_merge_census` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2596:4
+     |
+2596 | fn exact_merge_census(parts: impl Iterator<Item=Part>, src: &[(usize, ...
+     |    ^^^^^^^^^^^^^^^^^^
+
+warning: struct `CompactIncomingPart` is never constructed
+    --> crates/metroflow-rust/src/v1_road.rs:2631:8
+     |
+2631 | struct CompactIncomingPart {
+     |        ^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `try_new` and `unpack` are never used
+    --> crates/metroflow-rust/src/v1_road.rs:2640:8
+     |
+2639 | impl CompactIncomingPart {
+     | ------------------------ associated items in this implementation
+2640 |     fn try_new(p:Part)->Option<Self> {
+     |        ^^^^^^^
+...
+2647 |     fn unpack(self)->Part {
+     |        ^^^^^^
+
+warning: constant `INCOMING_PART_CHUNK` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2657:7
+     |
+2657 | const INCOMING_PART_CHUNK:usize=128;
+     |       ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ChunkedParts` is never constructed
+    --> crates/metroflow-rust/src/v1_road.rs:2659:8
+     |
+2659 | struct ChunkedParts {
+     |        ^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+    --> crates/metroflow-rust/src/v1_road.rs:2666:8
+     |
+2665 | impl ChunkedParts {
+     | ----------------- associated items in this implementation
+2666 |     fn new(compressed:bool)->Self {Self{compressed,..Self::default()}}
+     |        ^^^
+2667 |     fn len(&self)->usize {self.len}
+     |        ^^^
+2668 |     fn is_empty(&self)->bool {self.len==0}
+     |        ^^^^^^^^
+2669 |     fn capacity(&self)->usize {
+     |        ^^^^^^^^
+...
+2676 |     fn descriptor_capacity(&self)->usize {
+     |        ^^^^^^^^^^^^^^^^^^^
+...
+2679 |     fn physical_capacity_bytes(&self)->usize {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^
+...
+2686 |     fn iter(&self)->impl Iterator<Item=Part>+'_ {
+     |        ^^^^
+...
+2690 |     fn get(&self,i:usize)->Part {
+     |        ^^^
+...
+2697 |     fn push_checked(&mut self,p:Part)->CoreResult<()> {
+     |        ^^^^^^^^^^^^
+...
+2722 |     fn extend_parts(&mut self,parts:impl IntoIterator<Item=Part>)->Cor...
+     |        ^^^^^^^^^^^^
+
+warning: struct `ChunkedMarks` is never constructed
+    --> crates/metroflow-rust/src/v1_road.rs:2731:8
+     |
+2731 | struct ChunkedMarks {
+     |        ^^^^^^^^^^^^
+
+warning: methods `len`, `capacity`, `iter`, and `push_checked` are never used
+    --> crates/metroflow-rust/src/v1_road.rs:2736:8
+     |
+2735 | impl ChunkedMarks {
+     | ----------------- methods in this implementation
+2736 |     fn len(&self) -> usize { self.len }
+     |        ^^^
+2737 |     fn capacity(&self) -> usize { self.chunks.iter().map(Vec::capacity...
+     |        ^^^^^^^^
+2738 |     fn iter(&self) -> impl Iterator<Item=&Mark> {
+     |        ^^^^
+...
+2741 |     fn push_checked(&mut self, mark: Mark) -> CoreResult<()> {
+     |        ^^^^^^^^^^^^
+
+warning: function `segmented_incoming_charge_for` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2759:4
+     |
+2759 | fn segmented_incoming_charge_for(rows:usize,cells:usize,compressed:boo...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `segmented_incoming_charge` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2778:4
+     |
+2778 | fn segmented_incoming_charge(rows:usize,cells:usize)->usize {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `segmented_incoming_exact_cell_pages_charge` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2787:4
+     |
+2787 | fn segmented_incoming_exact_cell_pages_charge(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `release_consumed_incoming_pair` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2820:4
+     |
+2820 | fn release_consumed_incoming_pair(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `timed_control_storage_bound` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2856:4
+     |
+2856 | fn timed_control_storage_bound(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `timed_incoming_page_charge` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2867:4
+     |
+2867 | fn timed_incoming_page_charge(cells:usize,pages:usize,descriptors:Opti...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `referenced_incoming_page_charge` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2882:4
+     |
+2882 | fn referenced_incoming_page_charge(base:usize,cells:usize,refs:usize)-...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `packed_reference_charge` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2893:4
+     |
+2893 | fn packed_reference_charge(base:usize,cells:usize,saved:usize)->usize{
+     |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `lock_completed_timed_incoming` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2896:4
+     |
+2896 | fn lock_completed_timed_incoming(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `release_consumed_timed_incoming` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2938:4
+     |
+2938 | fn release_consumed_timed_incoming(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `receiving_local_combine_scratch` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2967:4
+     |
+2967 | fn receiving_local_combine_scratch(rows: usize, classes: usize) -> usi...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `combine_chunked_parts` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2979:4
+     |
+2979 | fn combine_chunked_parts(parts: &ChunkedParts) -> CoreResult<Vec<Part>> {
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `combine_indexed_parts` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2983:4
+     |
+2983 | fn combine_indexed_parts(
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `combine_compact_indexed_parts` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:2991:4
+     |
+2991 | fn combine_compact_indexed_parts(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `combine_indexed_impl` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:3004:4
+     |
+3004 | fn combine_indexed_impl<I:Copy+Ord>(
+     |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `combine` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:3046:4
+     |
+3046 | fn combine(parts: Vec<Part>) -> CoreResult<Vec<Part>> {
+     |    ^^^^^^^
+
+warning: function `combine_interval_mapped` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:3095:4
+     |
+3095 | fn combine_interval_mapped<T>(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `combine_interval_view` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:3148:4
+     |
+3148 | fn combine_interval_view(
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `combine_interval_core` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:3160:4
+     |
+3160 | fn combine_interval_core(
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `ordered_interval_packet` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:3176:4
+     |
+3176 | fn ordered_interval_packet<I: Iterator<Item=usize>>(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `ordered_interval_packet_impl` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:3183:4
+     |
+3183 | fn ordered_interval_packet_impl<I: Iterator<Item=usize>>(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `project_time_bins` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:3313:4
+     |
+3313 | fn project_time_bins(parts:&[Part],target:f64,bins:usize,dt:f64,record...
+     |    ^^^^^^^^^^^^^^^^^
+
+warning: function `all_point_endpoint_bits_identical` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:3374:4
+     |
+3374 | fn all_point_endpoint_bits_identical(parts: &[Part], source_indices: &...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `combine_uniform_point_core` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:3385:4
+     |
+3385 | fn combine_uniform_point_core(parts: &[Part], source_indices: &[usize]...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `characteristic` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:3411:4
+     |
+3411 | fn characteristic(v0: f64, target: f64, dt: f64, tau: f64, acc: f64, b...
+     |    ^^^^^^^^^^^^^^
+
+warning: methods `sample` and `passage` are never used
+    --> crates/metroflow-rust/src/v1_road.rs:3428:8
+     |
+3427 | impl Motion {
+     | ----------- methods in this implementation
+3428 |     fn sample(&self, t: f64) -> (f64, f64) {
+     |        ^^^^^^
+...
+3431 |     fn passage(&self, d: f64) -> CoreResult<f64> {
+     |        ^^^^^^^
+
+warning: multiple methods are never used
+    --> crates/metroflow-rust/src/v1_road.rs:3476:19
+     |
+3469 | impl V1Road {
+     | ----------- methods in this implementation
+...
+3476 |     pub(crate) fn static_storage_bytes(&self) -> usize {
+     |                   ^^^^^^^^^^^^^^^^^^^^
+...
+3496 |     pub(crate) fn restart_metadata_scratch_bytes(&self)->usize{self.st...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3497 |     pub(crate) fn owned_storage_bytes(&self) -> usize {
+     |                   ^^^^^^^^^^^^^^^^^^^
+...
+3502 |     pub(crate) fn bind_storage_identity(&mut self, identity: String) -...
+     |                   ^^^^^^^^^^^^^^^^^^^^^
+...
+3515 |     pub(crate) fn summary(&self) -> (&[f64; 7], &[[f64; 5]]) {
+     |                   ^^^^^^^
+...
+3518 |     pub(crate) fn write_state<W: Write>(&self, w: &mut W) -> CoreResul...
+     |                   ^^^^^^^^^^^
+...
+3521 |     pub(crate) fn write_snapshot<W: Write>(&self,w:&mut W,s:&RoadState...
+     |                   ^^^^^^^^^^^^^^
+...
+3524 |     pub(crate) fn write_snapshot_codec<W:Write>(&self,w:&mut W,s:&Road...
+     |                   ^^^^^^^^^^^^^^^^^^^^
+...
+3527 |     pub(crate) fn write_snapshot_codec_version<W:Write>(&self,w:&mut W...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3559 |     fn write_packets<W: Write>(&self, w: &mut W, q: &[Packet]) -> Core...
+     |        ^^^^^^^^^^^^^
+...
+3590 |     fn read_packets<R: Read>(
+     |        ^^^^^^^^^^^^
+...
+3673 |     pub(crate) fn read_state<R: Read>(&self,r:&mut R)->CoreResult<Road...
+     |                   ^^^^^^^^^^
+3674 |     pub(crate) fn read_state_codec<R:Read>(&self,r:&mut R,compact:bool...
+     |                   ^^^^^^^^^^^^^^^^
+...
+3677 |     pub(crate) fn read_state_codec_version<R:Read>(&self,r:&mut R,comp...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3774 |     pub(crate) fn install_state(&mut self, state: RoadState) {
+     |                   ^^^^^^^^^^^^^
+...
+3802 |     pub(crate) fn owned_time(&self) -> f64 {
+     |                   ^^^^^^^^^^
+...
+3809 |     pub(crate) fn owned_paired_payload_credit(&self,input:&RoadState)-...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3810 |     pub(crate) fn owned_unique_immutable_arc_payload_bytes(&self)->usi...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3813 |     pub(crate) fn checkpoint(&self) -> RoadState {
+     |                   ^^^^^^^^^^
+...
+3817 |     pub(crate) fn arc_committed_snapshot_union(&self, supplied: &RoadS...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3820 |     pub(crate) fn rollback(&mut self, state: RoadState) {
+     |                   ^^^^^^^^
+...
+3826 |     pub(crate) fn set_phase_storage_budget(&mut self, bytes: usize) ->...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3838 |     pub(crate) fn clear_call_storage_accounting(&mut self) {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3842 |     pub(crate) fn begin_call_storage_accounting(&mut self) {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3850 |     pub(crate) fn configure_service_event_accounting(
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3863 |     pub(crate) fn service_sink_tag_bytes(&self) -> Option<usize> {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+3866 |     pub(crate) fn set_service_event_current_bytes(
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3874 |     pub(crate) fn owned_record_count(&self) -> usize {
+     |                   ^^^^^^^^^^^^^^^^^^
+...
+3889 |     pub(crate) fn checkpoint_event_limit(&self) -> usize {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+3894 |     pub(crate) fn event_resolution_stats(&self) -> (u64, f64, f64, f64) {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+3906 |     fn can_compact_incoming_parts(&self)->bool {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3911 |     pub(crate) fn can_compact_candidate_events(&self)->bool {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3923 |     fn source_observation_reserve(&self,s:&RoadState,stats:&RoadDebugS...
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3958 |     fn work_budget(
+     |        ^^^^^^^^^^^
+...
+4072 |     fn materialize_event_after_road(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+4110 |     fn intern_candidate_keysets(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+4173 |     pub(crate) fn owned_step(&mut self, dt: f64, offers: Vec<Offer>) -...
+     |                   ^^^^^^^^^^
+...
+4183 |     pub(crate) fn propose_owned_step(
+     |                   ^^^^^^^^^^^^^^^^^^
+...
+4195 |     fn class(&self, p: &Part) -> usize {
+     |        ^^^^^
+...
+4198 |     fn path(&self, tag: usize) -> &[usize] {
+     |        ^^^^
+...
+4201 |     fn dest(&self, p: &Part) -> Option<usize> {
+     |        ^^^^
+...
+4204 |     fn footprint(&self, tag: usize) -> f64 {
+     |        ^^^^^^^^^
+...
+4207 |     fn occupancy(&self, c: &Cell) -> f64 {
+     |        ^^^^^^^^^
+...
+4210 |     fn occupied(&self, c: &Cell) -> f64 {
+     |        ^^^^^^^^
+...
+4216 |     fn factor(&self, i: usize, t: f64) -> f64 {
+     |        ^^^^^^
+...
+4222 |     fn green(&self, i: usize, t: f64) -> bool {
+     |        ^^^^^
+...
+4225 |     fn blank(&self, t: f64) -> RoadState {
+     |        ^^^^^
+...
+4240 |     fn motion(&self, i: usize, c: &Cell, dt: f64, factor: f64) -> Core...
+     |        ^^^^^^
+...
+4329 |     fn interval_packets(
+     |        ^^^^^^^^^^^^^^^^
+...
+4512 |     fn rates(
+     |        ^^^^^
+...
+4565 |     fn check_state(&self,s:&RoadState)->CoreResult<()>{self.check_stat...
+     |        ^^^^^^^^^^^
+4566 |     fn check_state_codec(&self,s:&RoadState,compact:bool)->CoreResult<...
+     |        ^^^^^^^^^^^^^^^^^
+...
+4630 |     fn step_state(
+     |        ^^^^^^^^^^
+...
+4654 |     fn step_state_inner(
+     |        ^^^^^^^^^^^^^^^^
+...
+5740 |     fn row(&self) -> StateRow {
+     |        ^^^
+...
+5765 |     fn row_packets(
+     |        ^^^^^^^^^^^
+...
+5799 |     fn from_row(&self, row: StateRow) -> CoreResult<RoadState> {
+     |        ^^^^^^^^
+
+warning: multiple associated items are never used
+    --> crates/metroflow-rust/src/v1_road.rs:5928:19
+     |
+5928 |     pub(crate) fn configure_storage_budget(&mut self, bytes: usize) ->...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+5947 |     fn storage_limits(&self) -> (Option<usize>, usize, usize, Option<u...
+     |        ^^^^^^^^^^^^^^
+...
+5960 |     fn event_resolution_diagnostics(&self) -> (u64, f64, f64, f64) {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+5968 |     fn storage_layout_bytes(&self) -> (usize, usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^^^
+...
+5981 |     fn packet_storage_counts(&self) -> (usize, usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^^^^
+...
+5997 |     pub(crate) fn new(
+     |                   ^^^
+...
+6044 |     fn snapshot(&self) -> StateRow {
+     |        ^^^^^^^^
+...
+6052 |     fn restore(&mut self, row: StateRow) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+6064 |     fn reset(&mut self, t: f64) -> CoreResult<()> {
+     |        ^^^^^
+...
+6113 |     fn registry_sizes(&self) -> (usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- associated items in this implementation
+
+warning: associated function `new_shared_routes` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:6121:19
+     |
+6119 | impl V1Road {
+     | ----------- associated function in this implementation
+6120 |     #[allow(clippy::too_many_arguments)]
+6121 |     pub(crate) fn new_shared_routes(
+     |                   ^^^^^^^^^^^^^^^^^
+
+warning: function `compact_checkpoint_vec` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:9266:4
+     |
+9266 | fn compact_checkpoint_vec<T>(n:usize)->CoreResult<Vec<T>>{let v=checkp...
+     |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `wire_u32` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:9267:4
+     |
+9267 | fn wire_u32<W:Write>(w:&mut W,x:u32)->CoreResult<()>{
+     |    ^^^^^^^^
+
+warning: function `read_wire_u32` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:9270:4
+     |
+9270 | fn read_wire_u32<R:Read>(r:&mut R)->CoreResult<u32>{
+     |    ^^^^^^^^^^^^^
+
+warning: function `packed_from_wire` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:9274:4
+     |
+9274 | fn packed_from_wire(x:u64)->CoreResult<PackedTime>{
+     |    ^^^^^^^^^^^^^^^^
+
+warning: function `write_moments` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:9277:4
+     |
+9277 | fn write_moments<W:Write>(w:&mut W,m:f64,b:f64)->CoreResult<()>{
+     |    ^^^^^^^^^^^^^
+
+warning: function `wire_fixed_batch` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:9283:4
+     |
+9283 | fn wire_fixed_batch<W:Write,T,const N:usize>(w:&mut W,rows:&[T],scratc...
+     |    ^^^^^^^^^^^^^^^^
+
+warning: function `wire_core_row` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:9292:4
+     |
+9292 | fn wire_core_row(row:&CorePart)->[u8;24]{
+     |    ^^^^^^^^^^^^^
+
+warning: function `wire_key_row` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:9296:4
+     |
+9296 | fn wire_key_row(row:&(u32,u32))->[u8;8]{
+     |    ^^^^^^^^^^^^
+
+warning: function `wire_moment_row` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:9299:4
+     |
+9299 | fn wire_moment_row(row:&(f64,f64))->[u8;16]{
+     |    ^^^^^^^^^^^^^^^
+
+warning: function `wire_mixed_row` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:9302:4
+     |
+9302 | fn wire_mixed_row(p:&Part)->[u8;48]{
+     |    ^^^^^^^^^^^^^^
+
+warning: methods `write_packets_compact`, `write_packets_compact_version`, `write_packets_compact_scalar`, `read_packets_compact`, and `read_packets_compact_version` are never used
+    --> crates/metroflow-rust/src/v1_road.rs:9311:8
+     |
+9306 | impl V1Road{
+     | ----------- methods in this implementation
+...
+9311 |     fn write_packets_compact<W:Write>(&self,w:&mut W,q:&[Packet])->Cor...
+     |        ^^^^^^^^^^^^^^^^^^^^^
+...
+9314 |     fn write_packets_compact_version<W:Write>(&self,w:&mut W,q:&[Packe...
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+9367 |     fn write_packets_compact_scalar<W:Write>(&self,w:&mut W,q:&[Packet...
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+9402 |     fn read_packets_compact<R:Read>(&self,r:&mut R,remaining:&mut usiz...
+     |        ^^^^^^^^^^^^^^^^^^^^
+...
+9405 |     fn read_packets_compact_version<R:Read>(&self,r:&mut R,remaining:&...
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `can_write_runs`, `write_runs`, and `read_runs` are never used
+    --> crates/metroflow-rust/src/v1_road.rs:9766:19
+     |
+9765 | impl ChunkedEvents {
+     | ------------------ associated items in this implementation
+9766 |     pub(crate) fn can_write_runs(&self)->bool {self.compressed}
+     |                   ^^^^^^^^^^^^^^
+9767 |     pub(crate) fn write_runs<W:Write>(&self,w:&mut W)->CoreResult<()> {
+     |                   ^^^^^^^^^^
+...
+9800 |     pub(crate) fn read_runs<R:Read>(r:&mut R,n:usize,limit:Option<usiz...
+     |                   ^^^^^^^^^
+
+warning: function `stream_sink_envelope_bytes` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:9863:15
+     |
+9863 | pub(crate) fn stream_sink_envelope_bytes(service_rows:usize,max_tag_by...
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `B` is never used
+ --> crates/metroflow-rust/src/v1_ref_blocks.rs:6:7
+  |
+6 | const B:usize=128;
+  |       ^
+
+warning: constant `RAW_WORDS` is never used
+ --> crates/metroflow-rust/src/v1_ref_blocks.rs:7:7
+  |
+7 | const RAW_WORDS:usize=B*3/2;
+  |       ^^^^^^^^^
+
+warning: function `bad` is never used
+ --> crates/metroflow-rust/src/v1_ref_blocks.rs:8:4
+  |
+8 | fn bad(s:&str)->CoreError{CoreError::resource(s)}
+  |    ^^^
+
+warning: associated items `columns` and `from_columns` are never used
+  --> crates/metroflow-rust/src/v1_ref_blocks.rs:13:22
+   |
+13 | impl ReceivingRef{fn columns(self)->[u32;3]{[self.event,self.offset,self.control]}fn from_columns(c:...
+   | -----------------    ^^^^^^^                                                         ^^^^^^^^^^^^
+   | |
+   | associated items in this implementation
+
+warning: function `width` is never used
+  --> crates/metroflow-rust/src/v1_ref_blocks.rs:14:4
+   |
+14 | fn width(x:u32)->usize{(u32::BITS-x.leading_zeros())as usize}
+   |    ^^^^^
+
+warning: function `block_words` is never used
+  --> crates/metroflow-rust/src/v1_ref_blocks.rs:15:4
+   |
+15 | fn block_words(widths:[usize;3])->usize{2+2*widths.iter().sum::<usize>()}
+   |    ^^^^^^^^^^^
+
+warning: function `write_bits` is never used
+  --> crates/metroflow-rust/src/v1_ref_blocks.rs:16:4
+   |
+16 | fn write_bits(dst:&mut [u64],bit:usize,n:usize,x:u32){
+   |    ^^^^^^^^^^
+
+warning: function `read_bits` is never used
+  --> crates/metroflow-rust/src/v1_ref_blocks.rs:21:4
+   |
+21 | fn read_bits(src:&[u64],bit:usize,n:usize)->u32{
+   |    ^^^^^^^^^
+
+warning: function `encode` is never used
+  --> crates/metroflow-rust/src/v1_ref_blocks.rs:27:4
+   |
+27 | fn encode(rows:&[ReceivingRef])->CoreResult<Vec<u64>>{
+   |    ^^^^^^
+
+warning: function `decode` is never used
+  --> crates/metroflow-rust/src/v1_ref_blocks.rs:48:4
+   |
+48 | fn decode(block:&[u64],i:usize)->ReceivingRef{
+   |    ^^^^^^
+
+warning: struct `PackedRefs` is never constructed
+  --> crates/metroflow-rust/src/v1_ref_blocks.rs:59:19
+   |
+59 | pub(super) struct PackedRefs{
+   |                   ^^^^^^^^^^
+
+warning: multiple methods are never used
+  --> crates/metroflow-rust/src/v1_ref_blocks.rs:66:19
+   |
+65 | impl PackedRefs{
+   | --------------- methods in this implementation
+66 |     pub(super) fn len(&self)->usize{self.len}
+   |                   ^^^
+67 |     pub(super) fn logical_capacity(&self)->usize{self.len.div_ceil(B)*B}
+   |                   ^^^^^^^^^^^^^^^^
+68 |     pub(super) fn descriptor_capacity(&self)->usize{self.blocks.capacity()}
+   |                   ^^^^^^^^^^^^^^^^^^^
+69 |     pub(super) fn saved_bytes(&self)->usize{self.saved}
+   |                   ^^^^^^^^^^^
+70 |     pub(super) fn physical_capacity_bytes(&self)->usize{
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^
+...
+73 |     pub(super) fn allocated_bytes(&self)->usize{self.physical_capacity_b...
+   |                   ^^^^^^^^^^^^^^^
+...
+77 |     pub(super) fn push(&mut self,r:ReceivingRef)->CoreResult<usize>{
+   |                   ^^^^
+...
+94 |     pub(super) fn get(&self,i:usize)->Option<ReceivingRef>{
+   |                   ^^^
+
+warning: constant `BLOCK` is never used
+ --> crates/metroflow-rust/src/v1_event_blocks.rs:6:7
+  |
+6 | const BLOCK:usize=128;
+  |       ^^^^^
+
+warning: constant `N` is never used
+ --> crates/metroflow-rust/src/v1_event_blocks.rs:7:7
+  |
+7 | const N:usize=EVENT_PAGE_ROWS/BLOCK;
+  |       ^
+
+warning: constant `RAW` is never used
+ --> crates/metroflow-rust/src/v1_event_blocks.rs:8:7
+  |
+8 | const RAW:usize=EVENT_PAGE_ROWS*3;
+  |       ^^^
+
+warning: constant `HDR` is never used
+ --> crates/metroflow-rust/src/v1_event_blocks.rs:9:7
+  |
+9 | const HDR:usize=N+1;
+  |       ^^^
+
+warning: constant `SUB_RAW` is never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:10:7
+   |
+10 | const SUB_RAW:usize=BLOCK*3;
+   |       ^^^^^^^
+
+warning: constant `EXTRA` is never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:13:18
+   |
+13 | pub(super) const EXTRA:usize=EVENT_PAGE_ROWS*24+32+ (RAW+HDR)*8+4096;
+   |                  ^^^^^
+
+warning: function `cols` is never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:14:4
+   |
+14 | fn cols(p:EventPayload)->[u64;4]{[p.tag as u64,p.dest.wrapping_add(1)as ...
+   |    ^^^^
+
+warning: function `from_cols` is never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:15:4
+   |
+15 | fn from_cols(x:[u64;4])->EventPayload{EventPayload{tag:x[0]as u32,dest:(...
+   |    ^^^^^^^^^
+
+warning: function `width` is never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:16:4
+   |
+16 | fn width(x:u64)->usize{(64-x.leading_zeros())as usize}
+   |    ^^^^^
+
+warning: function `put` is never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:17:4
+   |
+17 | fn put(a:&mut[u64],bit:usize,w:usize,v:u64){if w==0{return}let j=bit/64;...
+   |    ^^^
+
+warning: function `get` is never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:18:4
+   |
+18 | fn get(a:&[u64],bit:usize,w:usize)->u64{if w==0{return 0}let j=bit/64;le...
+   |    ^^^
+
+warning: function `raw_put` is never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:19:4
+   |
+19 | fn raw_put(dst:&mut[u64],src:&[EventPayload]){for (x,p) in dst.chunks_ex...
+   |    ^^^^^^^
+
+warning: function `raw_get` is never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:20:4
+   |
+20 | fn raw_get(a:&[u64],i:usize)->EventPayload{let x=&a[i*3..i*3+3];EventPay...
+   |    ^^^^^^^
+
+warning: function `encode_block` is never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:23:4
+   |
+23 | fn encode_block(src:&[EventPayload],out:&mut[u64])->usize{
+   |    ^^^^^^^^^^^^
+
+warning: function `decode_block` is never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:39:4
+   |
+39 | fn decode_block(a:&[u64],i:usize)->EventPayload{
+   |    ^^^^^^^^^^^^
+
+warning: function `encode_page` is never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:45:4
+   |
+45 | fn encode_page(src:&[EventPayload])->CoreResult<Vec<u64>>{
+   |    ^^^^^^^^^^^
+
+warning: function `decode_page` is never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:53:4
+   |
+53 | fn decode_page(a:&[u64],i:usize)->EventPayload{if a.len()==RAW{return ra...
+   |    ^^^^^^^^^^^
+
+warning: struct `PackedEvents` is never constructed
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:55:19
+   |
+55 | pub(super) struct PackedEvents{pages:Vec<Vec<u64>>,tail:Vec<EventPayload...
+   |                   ^^^^^^^^^^^^
+
+warning: multiple methods are never used
+  --> crates/metroflow-rust/src/v1_event_blocks.rs:57:19
+   |
+56 | impl PackedEvents{
+   | ----------------- methods in this implementation
+57 |     pub(super) fn capacity(&self)->usize{self.len.div_ceil(EVENT_PAGE_RO...
+   |                   ^^^^^^^^
+58 |     pub(super) fn pages(&self)->usize{self.pages.len()+usize::from(!self...
+   |                   ^^^^^
+59 |     pub(super) fn descriptor_capacity(&self)->usize{self.pages.capacity()}
+   |                   ^^^^^^^^^^^^^^^^^^^
+60 |     pub(super) fn physical_bytes(&self)->usize{self.pages.len()*RAW*8-se...
+   |                   ^^^^^^^^^^^^^^
+61 |     pub(super) fn saved(&self)->usize{self.saved}
+   |                   ^^^^^
+62 |     pub(super) fn push(&mut self,p:EventPayload)->CoreResult<()>{
+   |                   ^^^^
+...
+68 |     pub(super) fn get(&self,i:usize)->Option<EventPayload>{if i>=self.le...
+   |                   ^^^
+
+warning: constant `MAX_BINS` is never used
+ --> crates/metroflow-rust/src/v1_rank_projection.rs:3:7
+  |
+3 | const MAX_BINS:usize=16;
+  |       ^^^^^^^^
+
+warning: struct `Acc` is never constructed
+ --> crates/metroflow-rust/src/v1_rank_projection.rs:5:19
+  |
+5 | pub(super) struct Acc { hi:f64,lo:f64 }
+  |                   ^^^
+
+warning: methods `add` and `value` are never used
+  --> crates/metroflow-rust/src/v1_rank_projection.rs:7:19
+   |
+ 6 | impl Acc{
+   | -------- methods in this implementation
+ 7 |     pub(super) fn add(&mut self,x:f64)->CoreResult<()>{
+   |                   ^^^
+...
+15 |     pub(super) fn value(self)->f64{self.hi+self.lo}
+   |                   ^^^^^
+
+warning: struct `Grid` is never constructed
+  --> crates/metroflow-rust/src/v1_rank_projection.rs:18:8
+   |
+18 | struct Grid{lo:f64,ends:[f64;MAX_BINS],n:usize,sparse:bool}
+   |        ^^^^
+
+warning: methods `fraction` and `delay` are never used
+  --> crates/metroflow-rust/src/v1_rank_projection.rs:20:8
+   |
+19 | impl Grid{
+   | --------- methods in this implementation
+20 |     fn fraction(self,p:Part,k:usize)->f64{
+   |        ^^^^^^^^
+...
+28 |     fn delay(self,p:Part,k:usize)->f64{
+   |        ^^^^^
+
+warning: function `grid` is never used
+  --> crates/metroflow-rust/src/v1_rank_projection.rs:35:4
+   |
+35 | fn grid(len:usize,get:&impl Fn(usize)->Part,bins:usize,dt:f64)->CoreResu...
+   |    ^^^^
+
+warning: function `adaptive_partition` is never used
+  --> crates/metroflow-rust/src/v1_rank_projection.rs:61:4
+   |
+61 | fn adaptive_partition(g:Grid,mass:[Acc;MAX_BINS],delay:[Acc;MAX_BINS],dt...
+   |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `adapt_grid` is never used
+  --> crates/metroflow-rust/src/v1_rank_projection.rs:88:4
+   |
+88 | fn adapt_grid(g:Grid,len:usize,get:&impl Fn(usize)->Part,dt:f64,milli:u6...
+   |    ^^^^^^^^^^
+
+warning: struct `TagSlot` is never constructed
+   --> crates/metroflow-rust/src/v1_rank_projection.rs:104:8
+    |
+104 | struct TagSlot{offset:u32,count:u32,cursor:u32}
+    |        ^^^^^^^
+
+warning: struct `RankScatter` is never constructed
+   --> crates/metroflow-rust/src/v1_rank_projection.rs:105:19
+    |
+105 | pub(super) struct RankScatter{slots:Vec<TagSlot>}
+    |                   ^^^^^^^^^^^
+
+warning: associated items `bytes`, `new`, and `reorder` are never used
+   --> crates/metroflow-rust/src/v1_rank_projection.rs:107:19
+    |
+106 | impl RankScatter{
+    | ---------------- associated items in this implementation
+107 |     pub(super) fn bytes(tags:usize)->usize{tags.saturating_mul(std::mem...
+    |                   ^^^^^
+108 |     pub(super) fn new(tags:usize)->CoreResult<Self>{
+    |                   ^^^
+...
+113 |     fn reorder(&mut self,len:usize,get:&impl Fn(usize)->Part,order:&mut...
+    |        ^^^^^^^
+
+warning: function `sorted_ordinals` is never used
+   --> crates/metroflow-rust/src/v1_rank_projection.rs:135:4
+    |
+135 | fn sorted_ordinals(len:usize,get:&impl Fn(usize)->Part,order:&mut Vec<(...
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `project_with` is never used
+   --> crates/metroflow-rust/src/v1_rank_projection.rs:152:15
+    |
+152 | pub(super) fn project_with(len:usize,get:impl Fn(usize)->Part,target:f6...
+    |               ^^^^^^^^^^^^
+
+warning: struct `Info` is never constructed
+ --> crates/metroflow-rust/src/v1_ready_rank.rs:6:8
+  |
+6 | struct Info{m:f64,t:f64}
+  |        ^^^^
+
+warning: function `info` is never used
+ --> crates/metroflow-rust/src/v1_ready_rank.rs:7:4
+  |
+7 | fn info(p:&Packet)->CoreResult<Option<Info>>{
+  |    ^^^^
+
+warning: function `group_end` is never used
+  --> crates/metroflow-rust/src/v1_ready_rank.rs:17:4
+   |
+17 | fn group_end(q:&[Packet],start:usize,x:f64,eta:f64,h:f64)->CoreResult<us...
+   |    ^^^^^^^^^
+
+warning: struct `Row` is never constructed
+  --> crates/metroflow-rust/src/v1_ready_rank.rs:30:8
+   |
+30 | struct Row{key:u64,ord:u32,m:f64,b:f64}
+   |        ^^^
+
+warning: function `merge` is never used
+  --> crates/metroflow-rust/src/v1_ready_rank.rs:31:4
+   |
+31 | fn merge(q:&[Packet],work:&mut RoadWorkBudget,shell:usize,eta:f64)->Core...
+   |    ^^^^^
+
+warning: function `coalesce` is never used
+  --> crates/metroflow-rust/src/v1_ready_rank.rs:68:15
+   |
+68 | pub(super) fn coalesce(q:&mut Vec<Packet>,progress:f64,eta:f64,h:f64,wor...
+   |               ^^^^^^^^
+
+warning: constant `DICT_CAP` is never used
+ --> crates/metroflow-rust/src/v1_moment_dict.rs:3:7
+  |
+3 | const DICT_CAP:usize=256;
+  |       ^^^^^^^^
+
+warning: constant `TABLE_CAP` is never used
+ --> crates/metroflow-rust/src/v1_moment_dict.rs:4:7
+  |
+4 | const TABLE_CAP:usize=512;
+  |       ^^^^^^^^^
+
+warning: constant `DICT_OVERHEAD` is never used
+ --> crates/metroflow-rust/src/v1_moment_dict.rs:5:7
+  |
+5 | const DICT_OVERHEAD:usize=128;
+  |       ^^^^^^^^^^^^^
+
+warning: struct `MomentDictPlan` is never constructed
+ --> crates/metroflow-rust/src/v1_moment_dict.rs:6:19
+  |
+6 | pub(super) struct MomentDictPlan{
+  |                   ^^^^^^^^^^^^^^
+
+warning: function `bit_pair` is never used
+ --> crates/metroflow-rust/src/v1_moment_dict.rs:9:4
+  |
+9 | fn bit_pair(x:(f64,f64))->(u64,u64){(x.0.to_bits(),x.1.to_bits())}
+  |    ^^^^^^^^
+
+warning: function `slot` is never used
+  --> crates/metroflow-rust/src/v1_moment_dict.rs:10:4
+   |
+10 | fn slot(x:(f64,f64))->usize{
+   |    ^^^^
+
+warning: multiple associated items are never used
+  --> crates/metroflow-rust/src/v1_moment_dict.rs:16:19
+   |
+15 | impl MomentDictPlan{
+   | ------------------- associated items in this implementation
+16 |     pub(super) fn new()->Self{Self{table:[u16::MAX;TABLE_CAP],values:[(0...
+   |                   ^^^
+17 |     pub(super) fn add(&mut self,x:(f64,f64))->bool{
+   |                   ^^^
+...
+30 |     pub(super) fn lookup(&self,x:(f64,f64))->Option<u8>{
+   |                   ^^^^^^
+...
+40 |     pub(super) fn bytes(&self)->usize{self.rows.saturating_add(self.len....
+   |                   ^^^^^
+41 |     pub(super) fn worthwhile(&self)->bool{self.rows>=16&&self.bytes()<se...
+   |                   ^^^^^^^^^^
+42 |     pub(super) fn finish_codes(&self,codes:Vec<u8>)->CoreResult<MomentDi...
+   |                   ^^^^^^^^^^^^
+...
+45 |     pub(super) fn finish_arc_codes(&self,codes:Arc<Vec<u8>>)->CoreResult...
+   |                   ^^^^^^^^^^^^^^^^
+...
+52 |     pub(super) fn matches_codes(&self,rows:&[(f64,f64)],codes:&[u8])->bool{
+   |                   ^^^^^^^^^^^^^
+...
+55 |     pub(super) fn build(&self,rows:&[(f64,f64)])->CoreResult<MomentDict>{
+   |                   ^^^^^
+
+warning: methods `len`, `bytes`, `payload_bytes`, `iter`, and `get` are never used
+  --> crates/metroflow-rust/src/v1_moment_dict.rs:66:19
+   |
+65 | impl MomentDict{
+   | --------------- methods in this implementation
+66 |     pub(super) fn len(&self)->usize{self.codes.len()}
+   |                   ^^^
+67 |     pub(super) fn bytes(&self)->usize{self.payload_bytes().saturating_ad...
+   |                   ^^^^^
+68 |     pub(super) fn payload_bytes(&self)->usize{self.codes.capacity().satu...
+   |                   ^^^^^^^^^^^^^
+69 |     pub(super) fn iter(&self)->impl ExactSizeIterator<Item=&(f64,f64)>+C...
+   |                   ^^^^
+...
+72 |     pub(super) fn get(&self,i:usize)->&(f64,f64){&self.values[self.codes...
+   |                   ^^^
+
+warning: function `plan` is never used
+  --> crates/metroflow-rust/src/v1_moment_dict.rs:74:15
+   |
+74 | pub(super) fn plan(rows:&[(f64,f64)])->Option<MomentDictPlan>{
+   |               ^^^^
+
+warning: constant `TIMED_INCOMING_CHUNK` is never used
+  --> crates/metroflow-rust/src/v1_timed_incoming.rs:17:18
+   |
+17 | pub(super) const TIMED_INCOMING_CHUNK: usize = 128;
+   |                  ^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `Pages` is never constructed
+  --> crates/metroflow-rust/src/v1_timed_incoming.rs:45:8
+   |
+45 | struct Pages<T> {
+   |        ^^^^^
+
+warning: function `checked_add` is never used
+  --> crates/metroflow-rust/src/v1_timed_incoming.rs:59:4
+   |
+59 | fn checked_add(a: usize, b: usize) -> CoreResult<usize> {
+   |    ^^^^^^^^^^^
+
+warning: function `checked_mul` is never used
+  --> crates/metroflow-rust/src/v1_timed_incoming.rs:64:4
+   |
+64 | fn checked_mul(a: usize, b: usize) -> CoreResult<usize> {
+   |    ^^^^^^^^^^^
+
+warning: function `pages_for` is never used
+  --> crates/metroflow-rust/src/v1_timed_incoming.rs:69:4
+   |
+69 | fn pages_for(len: usize) -> usize {
+   |    ^^^^^^^^^
+
+warning: function `projected_pages_bytes` is never used
+  --> crates/metroflow-rust/src/v1_timed_incoming.rs:77:4
+   |
+77 | fn projected_pages_bytes(
+   |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `capacity`, `physical_capacity_bytes`, `allocated_bytes`, `projected_append_bytes`, `get`, and `push_checked` are never used
+   --> crates/metroflow-rust/src/v1_timed_incoming.rs:104:8
+    |
+103 | impl<T> Pages<T> {
+    | ---------------- methods in this implementation
+104 |     fn capacity(&self) -> usize {
+    |        ^^^^^^^^
+...
+109 |     fn physical_capacity_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+...
+113 |     fn allocated_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^
+...
+118 |     fn projected_append_bytes(&self, additional: usize) -> CoreResult<u...
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+...
+122 |     fn get(&self, index: usize) -> Option<&T> {
+    |        ^^^
+...
+131 |     fn push_checked(&mut self, value: T) -> CoreResult<()> {
+    |        ^^^^^^^^^^^^
+
+warning: struct `TimedIncomingControls` is never constructed
+   --> crates/metroflow-rust/src/v1_timed_incoming.rs:164:19
+    |
+164 | pub(super) struct TimedIncomingControls {
+    |                   ^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_timed_incoming.rs:169:19
+    |
+168 | impl TimedIncomingControls {
+    | -------------------------- associated items in this implementation
+169 |     pub(super) fn new() -> Self {
+    |                   ^^^
+...
+173 |     pub(super) fn len(&self) -> usize {
+    |                   ^^^
+...
+177 |     pub(super) fn capacity(&self) -> usize {
+    |                   ^^^^^^^^
+...
+181 |     pub(super) fn descriptor_capacity(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^
+...
+185 |     pub(super) fn physical_capacity_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^
+...
+189 |     pub(super) fn allocated_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^
+...
+193 |     pub(super) fn projected_append_bytes(&self, additional: usize) -> C...
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+201 |     pub(super) fn push_checked(
+    |                   ^^^^^^^^^^^^
+...
+220 |     pub(super) fn get(&self, id: u32) -> (PackedTime, PackedTime, Mark) {
+    |                   ^^^
+
+warning: struct `TimedIncomingRows` is never constructed
+   --> crates/metroflow-rust/src/v1_timed_incoming.rs:230:19
+    |
+230 | pub(super) struct TimedIncomingRows {
+    |                   ^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_timed_incoming.rs:240:19
+    |
+239 | impl TimedIncomingRows {
+    | ---------------------- associated items in this implementation
+240 |     pub(super) fn new() -> Self {
+    |                   ^^^
+...
+244 |     pub(super) fn new_packed()->Self{Self{packed:Some(Default::default(...
+    |                   ^^^^^^^^^^
+245 |     pub(super) fn packed_saved_bytes(&self)->usize{self.packed.as_ref()...
+    |                   ^^^^^^^^^^^^^^^^^^
+246 |     pub(super) fn len(&self) -> usize {
+    |                   ^^^
+...
+250 |     pub(super) fn is_empty(&self) -> bool {
+    |                   ^^^^^^^^
+...
+254 |     pub(super) fn capacity(&self) -> usize {
+    |                   ^^^^^^^^
+...
+258 |     pub(super) fn descriptor_capacity(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^
+...
+262 |     pub(super) fn physical_capacity_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^
+...
+266 |     pub(super) fn allocated_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^
+...
+270 |     pub(super) fn projected_append_bytes(&self, additional: usize) -> C...
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+274 |     pub(super) fn referenced_len(&self)->usize {self.packed.as_ref().ma...
+    |                   ^^^^^^^^^^^^^^
+...
+277 |     pub(super) fn push_event(&mut self, part:Part, control:u32, control...
+    |                   ^^^^^^^^^^
+...
+292 |     pub(super) fn get_with_events(&self,index:usize,controls:&TimedInco...
+    |                   ^^^^^^^^^^^^^^^
+...
+302 |     pub(super) fn iter_with_events<'a>(&'a self,controls:&'a TimedIncom...
+    |                   ^^^^^^^^^^^^^^^^
+...
+310 |     pub(super) fn push_checked(
+    |                   ^^^^^^^^^^^^
+...
+338 |     pub(super) fn get(&self, index: usize, controls: &TimedIncomingCont...
+    |                   ^^^
+...
+358 |     pub(super) fn iter<'a>(
+    |                   ^^^^
+
+warning: constant `FIELDS` is never used
+  --> crates/metroflow-rust/src/v1_kcmb.rs:11:7
+   |
+11 | const FIELDS: usize = 6;
+   |       ^^^^^^
+
+warning: type alias `KernelResult` is never used
+  --> crates/metroflow-rust/src/v1_kcmb.rs:12:6
+   |
+12 | type KernelResult = (Vec<f64>, Vec<f64>, Vec<f64>, Vec<f64>, Vec<f64>, V...
+   |      ^^^^^^^^^^^^
+
+warning: function `invalid` is never used
+  --> crates/metroflow-rust/src/v1_kcmb.rs:14:4
+   |
+14 | fn invalid(message: &str) -> CoreError {
+   |    ^^^^^^^
+
+warning: struct `NativeKCMBCorridor` is never constructed
+  --> crates/metroflow-rust/src/v1_kcmb.rs:19:12
+   |
+19 | pub struct NativeKCMBCorridor {
+   |            ^^^^^^^^^^^^^^^^^^
+
+warning: methods `validate_state` and `send_bound` are never used
+  --> crates/metroflow-rust/src/v1_kcmb.rs:35:8
+   |
+34 | impl NativeKCMBCorridor {
+   | ----------------------- methods in this implementation
+35 |     fn validate_state(
+   |        ^^^^^^^^^^^^^^
+...
+97 |     fn send_bound(&self, x: &[f64], index: usize, a: usize) -> f64 {
+   |        ^^^^^^^^^^
+
+warning: associated items `new`, `state_scalar_capacity`, and `step` are never used
+   --> crates/metroflow-rust/src/v1_kcmb.rs:109:8
+    |
+109 |     fn new(
+    |        ^^^
+...
+177 |     fn state_scalar_capacity(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+...
+186 |     fn step(
+    |        ^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: type alias `NodeMovement` is never used
+  --> crates/metroflow-rust/src/v1_kcmb_node.rs:10:6
+   |
+10 | type NodeMovement = (usize, isize, f64, f64);
+   |      ^^^^^^^^^^^^
+
+warning: function `invalid` is never used
+  --> crates/metroflow-rust/src/v1_kcmb_node.rs:12:4
+   |
+12 | fn invalid(msg: &'static str) -> CoreError {
+   |    ^^^^^^^
+
+warning: function `allocate_kcmb_nodes` is never used
+  --> crates/metroflow-rust/src/v1_kcmb_node.rs:17:15
+   |
+17 | pub(crate) fn allocate_kcmb_nodes(
+   |               ^^^^^^^^^^^^^^^^^^^
+
+warning: type alias `Offer` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:19:6
+   |
+19 | type Offer = (String, f64, f64);
+   |      ^^^^^
+
+warning: type alias `Sink` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:20:6
+   |
+20 | type Sink = (String, f64, f64);
+   |      ^^^^
+
+warning: type alias `Bus` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:21:17
+   |
+21 | pub(crate) type Bus = (String, Vec<f64>, f64, f64);
+   |                 ^^^
+
+warning: type alias `Person` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:22:17
+   |
+22 | pub(crate) type Person = (usize, usize, usize, f64, f64);
+   |                 ^^^^^^
+
+warning: type alias `Source` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:23:17
+   |
+23 | pub(crate) type Source = (String, f64, f64);
+   |                 ^^^^^^
+
+warning: type alias `Run` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:24:6
+   |
+24 | type Run = (usize, u8, f64, f64, f64); // stop index, STOP/ROAD/DONE, re...
+   |      ^^^
+
+warning: type alias `People` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:25:6
+   |
+25 | type People = (f64, f64, f64, f64, f64);
+   |      ^^^^^^
+
+warning: type alias `Service` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:26:17
+   |
+26 | pub(crate) type Service = (Vec<Run>, Vec<People>, Vec<bool>, Vec<f64>, V...
+   |                 ^^^^^^^
+
+warning: type alias `ServiceCheckpoint` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:27:17
+   |
+27 | pub(crate) type ServiceCheckpoint = (Service, Arc<ChunkedEvents>);
+   |                 ^^^^^^^^^^^^^^^^^
+
+warning: type alias `Profile` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:28:6
+   |
+28 | type Profile = Vec<(f64, f64, f64)>;
+   |      ^^^^^^^
+
+warning: type alias `Law` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:29:6
+   |
+29 | type Law = Vec<(f64, f64)>;
+   |      ^^^
+
+warning: type alias `JourneyLeg` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:30:17
+   |
+30 | pub(crate) type JourneyLeg = (String, f64, Option<usize>, f64, Profile, ...
+   |                 ^^^^^^^^^^
+
+warning: type alias `BusMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:31:17
+   |
+31 | pub(crate) type BusMeta = (usize, f64, f64, f64, f64, Law); // leg, cale...
+   |                 ^^^^^^^
+
+warning: type alias `FreightMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:32:17
+   |
+32 | pub(crate) type FreightMeta = (usize, f64, f64, Law);
+   |                 ^^^^^^^^^^^
+
+warning: type alias `SharedProfile` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:33:17
+   |
+33 | pub(crate) type SharedProfile = Arc<Profile>;
+   |                 ^^^^^^^^^^^^^
+
+warning: type alias `SharedLaw` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:34:17
+   |
+34 | pub(crate) type SharedLaw = Arc<Law>;
+   |                 ^^^^^^^^^
+
+warning: type alias `SharedJourneyLeg` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:35:17
+   |
+35 | pub(crate) type SharedJourneyLeg = (
+   |                 ^^^^^^^^^^^^^^^^
+
+warning: type alias `SharedBusMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:45:17
+   |
+45 | pub(crate) type SharedBusMeta = (usize, f64, f64, f64, f64, SharedLaw);
+   |                 ^^^^^^^^^^^^^
+
+warning: type alias `SharedFreightMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:46:17
+   |
+46 | pub(crate) type SharedFreightMeta = (usize, f64, f64, SharedLaw);
+   |                 ^^^^^^^^^^^^^^^^^
+
+warning: type alias `Journey` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:47:17
+   |
+47 | pub(crate) type Journey = (
+   |                 ^^^^^^^
+
+warning: constant `RETAINED_ALLOCATION_PADDING` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:61:7
+   |
+61 | const RETAINED_ALLOCATION_PADDING: usize = 128;
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `capacity_storage_bytes` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:62:4
+   |
+62 | fn capacity_storage_bytes<T>(capacity: usize) -> usize {
+   |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `vec_storage_bytes` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:71:4
+   |
+71 | fn vec_storage_bytes<T>(values: &Vec<T>) -> usize {
+   |    ^^^^^^^^^^^^^^^^^
+
+warning: function `string_storage_bytes` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:74:4
+   |
+74 | fn string_storage_bytes(value: &String) -> usize {
+   |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `hash_capacity_storage_bytes` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:77:4
+   |
+77 | fn hash_capacity_storage_bytes<K, V>(capacity: usize) -> usize {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `hash_entries_upper_bytes` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:90:4
+   |
+90 | fn hash_entries_upper_bytes<K, V>(entries: usize) -> usize {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `shared_vec_storage_bytes` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:95:4
+   |
+95 | fn shared_vec_storage_bytes<T>(values: &Arc<Vec<T>>) -> usize {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `journey_dense_storage_bytes` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:104:15
+    |
+104 | pub(crate) fn journey_dense_storage_bytes(state: &Journey) -> usize {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `service_dense_storage_bytes` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:112:15
+    |
+112 | pub(crate) fn service_dense_storage_bytes(state: &Service) -> usize {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `service_event_storage_bytes` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:120:15
+    |
+120 | pub(crate) fn service_event_storage_bytes(state: &ServiceCheckpoint) ->...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `JourneyDebug` is never constructed
+   --> crates/metroflow-rust/src/v1_journey.rs:126:19
+    |
+126 | pub(crate) struct JourneyDebug {
+    |                   ^^^^^^^^^^^^
+
+warning: function `journey_debug` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:135:15
+    |
+135 | pub(crate) fn journey_debug(s: &Journey) -> JourneyDebug {
+    |               ^^^^^^^^^^^^^
+
+warning: struct `JourneyAttempt` is never constructed
+   --> crates/metroflow-rust/src/v1_journey.rs:155:19
+    |
+155 | pub(crate) struct JourneyAttempt {
+    |                   ^^^^^^^^^^^^^^
+
+warning: struct `JourneyPhaseMetrics` is never constructed
+   --> crates/metroflow-rust/src/v1_journey.rs:172:19
+    |
+172 | pub(crate) struct JourneyPhaseMetrics {
+    |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: method `phase_sum` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:184:8
+    |
+183 | impl JourneyPhaseMetrics {
+    | ------------------------ method in this implementation
+184 |     fn phase_sum(&self) -> f64 {
+    |        ^^^^^^^^^
+
+warning: constant `LEG_CHUNK` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:193:7
+    |
+193 | const LEG_CHUNK: usize = 1024;
+    |       ^^^^^^^^^
+
+warning: function `release_unused_stage_capacity` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:195:4
+    |
+195 | fn release_unused_stage_capacity(stage: &mut StageQueue) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `journey_storage_bytes` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:201:15
+    |
+201 | pub(crate) fn journey_storage_bytes(s: &Journey) -> usize {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `journey_decoded_storage_upper_bytes` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:207:15
+    |
+207 | pub(crate) fn journey_decoded_storage_upper_bytes(s: &Journey) -> usize {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `stage_decoded_storage_upper_bytes` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:225:4
+    |
+225 | fn stage_decoded_storage_upper_bytes(s: &Journey) -> usize {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `WORKING_COPIES` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:230:7
+    |
+230 | const WORKING_COPIES: usize = 3;
+    |       ^^^^^^^^^^^^^^
+
+warning: constant `STORAGE_SCRATCH_RESERVE` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:231:7
+    |
+231 | const STORAGE_SCRATCH_RESERVE: usize = 64 * 1024;
+    |       ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `stage_storage_bytes` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:232:4
+    |
+232 | fn stage_storage_bytes(s: &Journey) -> usize {
+    |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `check_storage_limit` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:237:4
+    |
+237 | fn check_storage_limit(
+    |    ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `CheckpointabilityTerms` is never constructed
+   --> crates/metroflow-rust/src/v1_journey.rs:280:8
+    |
+280 | struct CheckpointabilityTerms {
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `checkpointability_phase_lifetime_bytes` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:298:4
+    |
+298 | fn checkpointability_phase_lifetime_bytes(t:CheckpointabilityTerms)->us...
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `phase_storage_allowance` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:316:4
+    |
+316 | fn phase_storage_allowance(total: usize, other_live: usize, phase: &str...
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type alias `JourneyRow` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:328:6
+    |
+328 | type JourneyRow = (
+    |      ^^^^^^^^^^
+
+warning: function `bad` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:339:4
+    |
+339 | fn bad(message: &str) -> CoreError {
+    |    ^^^
+
+warning: function `nonnegative` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:342:4
+    |
+342 | fn nonnegative(values: impl IntoIterator<Item = f64>) -> bool {
+    |    ^^^^^^^^^^^
+
+warning: function `service_observer_group_bound` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:345:4
+    |
+345 | fn service_observer_group_bound(rows:usize,legs:usize,bus:usize,freight...
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `service_egress_rows` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:348:4
+    |
+348 | fn service_egress_rows(
+    |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `fsum` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:363:15
+    |
+363 | pub(crate) fn fsum(values: impl IntoIterator<Item = f64>) -> f64 {
+    |               ^^^^
+
+warning: struct `NativeServiceCore` is never constructed
+   --> crates/metroflow-rust/src/v1_journey.rs:413:12
+    |
+413 | pub struct NativeServiceCore {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_journey.rs:426:19
+    |
+423 | impl NativeServiceCore {
+    | ---------------------- associated items in this implementation
+...
+426 |     pub(crate) fn static_storage_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^^
+...
+467 |     pub(crate) fn event_backing_matches(&self,other:&ServiceCheckpoint)...
+    |                   ^^^^^^^^^^^^^^^^^^^^^
+468 |     pub(crate) fn event_storage_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^
+...
+474 |     pub(crate) fn prepare_scratch_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^^^
+...
+505 |     pub(crate) fn state(&self) -> &Service {
+    |                   ^^^^^
+...
+514 |     pub(crate) fn sources(&self) -> (&[Source], &[Source]) {
+    |                   ^^^^^^^
+...
+517 |     pub(crate) fn checkpoint(&self) -> ServiceCheckpoint {
+    |                   ^^^^^^^^^^
+...
+520 |     pub(crate) fn rollback(&mut self, state: ServiceCheckpoint) {
+    |                   ^^^^^^^^
+...
+525 |     pub(crate) fn install_state(&mut self, state: ServiceCheckpoint) {
+    |                   ^^^^^^^^^^^^^
+...
+528 |     pub(crate) fn write_state<W: Write>(&self, w: &mut W) -> CoreResult...
+    |                   ^^^^^^^^^^^
+...
+534 |     pub(crate) fn write_snapshot<W:Write>(w:&mut W,s:&Service,events:&C...
+    |                   ^^^^^^^^^^^^^^
+535 |     pub(crate) fn write_snapshot_codec<W:Write>(w:&mut W,s:&Service,eve...
+    |                   ^^^^^^^^^^^^^^^^^^^^
+...
+577 |     pub(crate) fn read_state<R: Read>(
+    |                   ^^^^^^^^^^
+...
+584 |     pub(crate) fn read_state_codec<R:Read>(&self,r:&mut R,event_limit:u...
+    |                   ^^^^^^^^^^^^^^^^
+...
+678 |     fn validate(&self, s: &Service) -> CoreResult<()> {
+    |        ^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_journey.rs:725:19
+    |
+725 |     pub(crate) fn new(
+    |                   ^^^
+...
+787 |     fn snapshot(&self) -> Service {
+    |        ^^^^^^^^
+...
+796 |     fn storage_accounting(&self) -> (usize, usize, usize) {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+808 |     fn road_events(&self) -> Vec<EventRow> {
+    |        ^^^^^^^^^^^
+...
+817 |     fn restore(&mut self, state: Service) -> CoreResult<()> {
+    |        ^^^^^^^
+...
+829 |     fn abort(&mut self) {
+    |        ^^^^^
+...
+837 |     fn prepare(&mut self, t: f64, eligible: Vec<bool>) -> CoreResult<Ve...
+    |        ^^^^^^^
+...
+901 |     fn finish(&mut self,end:f64,events:Vec<Sink>)->CoreResult<()>{self....
+    |        ^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: function `fraction` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:905:4
+    |
+905 | fn fraction(profile: &Profile, t: f64) -> f64 {
+    |    ^^^^^^^^
+
+warning: function `birth_between` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:912:4
+    |
+912 | fn birth_between(profile: &Profile, lo: f64, hi: f64) -> f64 {
+    |    ^^^^^^^^^^^^^
+
+warning: function `release_high` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:930:4
+    |
+930 | fn release_high(profile:f64,lo:f64,eligible:impl FnOnce()->f64)->Option...
+    |    ^^^^^^^^^^^^
+
+warning: function `released_eligible` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:936:4
+    |
+936 | fn released_eligible(released:f64, mass:f64, tol:f64, eligible:impl FnO...
+    |    ^^^^^^^^^^^^^^^^^
+
+warning: function `private_profile_hides_old_history` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:942:4
+    |
+942 | fn private_profile_hides_old_history(end:f64,dwell:f64,kind:u8,profile:...
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `eligible` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:945:4
+    |
+945 | fn eligible(legs: &[SharedJourneyLeg], s: &Journey, i: usize) -> f64 {
+    |    ^^^^^^^^
+
+warning: function `valid_law` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:952:4
+    |
+952 | fn valid_law(law: &Law) -> bool {
+    |    ^^^^^^^^^
+
+warning: struct `NativeJourneyCore` is never constructed
+   --> crates/metroflow-rust/src/v1_journey.rs:958:12
+    |
+958 | pub struct NativeJourneyCore {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:994:19
+     |
+ 989 | impl NativeJourneyCore {
+     | ---------------------- associated items in this implementation
+...
+ 994 |     pub(crate) fn static_storage_bytes(&self) -> usize {
+     |                   ^^^^^^^^^^^^^^^^^^^^
+...
+1033 |     pub(crate) fn per_worker_scratch_bytes(&self) -> usize {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1044 |     pub(crate) fn validation_scratch_bytes(&self, state: &Journey) -> ...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1071 |     pub(crate) fn whole_validation_scratch_bytes(
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1117 |     fn begin_deferred_finish(&mut self) -> CoreResult<()> {
+     |        ^^^^^^^^^^^^^^^^^^^^^
+...
+1124 |     fn finalize_deferred_finish(&mut self) {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1132 |     fn rollback_deferred_finish(&mut self) {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1155 |     pub(crate) fn check_service_binding(&self, s: &Journey, service: &...
+     |                   ^^^^^^^^^^^^^^^^^^^^^
+...
+1222 |     pub(crate) fn state(&self) -> &Journey {
+     |                   ^^^^^
+...
+1244 |     pub(crate) fn legs(&self) -> &[SharedJourneyLeg] {
+     |                   ^^^^
+...
+1287 |     pub(crate) fn owned_time(&self) -> f64 {
+     |                   ^^^^^^^^^^
+...
+1290 |     pub(crate) fn owned_metrics(&self) -> (&[f64], usize) {
+     |                   ^^^^^^^^^^^^^
+...
+1293 |     pub(crate) fn owned_phase_metrics(&self) -> &JourneyPhaseMetrics {
+     |                   ^^^^^^^^^^^^^^^^^^^
+...
+1296 |     pub(crate) fn checkpoint(&self) -> Journey {
+     |                   ^^^^^^^^^^
+...
+1299 |     pub(crate) fn rollback(&mut self, state: Journey) {
+     |                   ^^^^^^^^
+...
+1329 |     pub(crate) fn configure_storage_budget(&mut self, bytes: usize) ->...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1342 |     pub(crate) fn storage_budget(&self) -> Option<usize> {
+     |                   ^^^^^^^^^^^^^^
+...
+1347 |     pub(crate) fn set_phase_storage_budget(&mut self, bytes: usize) ->...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1356 |     pub(crate) fn clear_call_storage_accounting(&mut self) {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1359 |     pub(crate) fn last_attempt(&self) -> Option<&JourneyAttempt> {
+     |                   ^^^^^^^^^^^^
+...
+1362 |     pub(crate) fn record_counts(&self) -> [usize; 4] {
+     |                   ^^^^^^^^^^^^^
+...
+1370 |     fn phase(&mut self, phase: &'static str) {
+     |        ^^^^^
+...
+1375 |     pub(crate) fn install_state(&mut self, state: Journey) {
+     |                   ^^^^^^^^^^^^^
+...
+1378 |     pub(crate) fn write_state<W: Write>(&self, w: &mut W) -> CoreResul...
+     |                   ^^^^^^^^^^^
+...
+1384 |     pub(crate) fn write_snapshot<W:Write>(w:&mut W,s:&Journey)->CoreRe...
+     |                   ^^^^^^^^^^^^^^
+...
+1388 |     fn write_snapshot_batched<W:Write>(w:&mut W,s:&Journey)->CoreResul...
+     |        ^^^^^^^^^^^^^^^^^^^^^^
+...
+1396 |     fn write_snapshot_scalar<W:Write>(w:&mut W,s:&Journey)->CoreResult...
+     |        ^^^^^^^^^^^^^^^^^^^^^
+...
+1427 |     pub(crate) fn read_state<R: Read>(&self, r: &mut R) -> CoreResult<...
+     |                   ^^^^^^^^^^
+...
+1502 |     fn validate(&self, s: &Journey) -> CoreResult<()> {
+     |        ^^^^^^^^
+
+warning: function `event_alias_credit` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1580:4
+     |
+1580 | fn event_alias_credit(input:usize,current:usize,identical_allocation:b...
+     |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `service_phase_owner_bytes` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1583:4
+     |
+1583 | fn service_phase_owner_bytes(input:usize,current:usize,candidate:usize...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `advance_owned_joint` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1587:15
+     |
+1587 | pub(crate) fn advance_owned_joint(
+     |               ^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1994:8
+     |
+1994 |     fn new(
+     |        ^^^
+...
+2041 |     fn snapshot(&self) -> JourneyRow {
+     |        ^^^^^^^^
+...
+2060 |     fn storage_accounting(&self) -> (usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^
+...
+2072 |     fn decoded_storage_upper_bytes(&self) -> usize {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+2082 |     fn advance_metrics(&self) -> (Vec<f64>, usize) {
+     |        ^^^^^^^^^^^^^^^
+...
+2090 |     fn queue_storage(&self) -> ([usize; 4], [usize; 3]) {
+     |        ^^^^^^^^^^^^^
+...
+2105 |     fn restore(&mut self, row: JourneyRow) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+2129 |     fn abort(&mut self) {
+     |        ^^^^^
+...
+2139 |     fn prepare(&mut self) -> CoreResult<(Vec<Offer>, Vec<bool>)> {
+     |        ^^^^^^^
+...
+2310 |     fn finish(
+     |        ^^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- associated items in this implementation
+
+warning: associated function `new_shared` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:2327:19
+     |
+2326 | impl NativeJourneyCore {
+     | ---------------------- associated function in this implementation
+2327 |     pub(crate) fn new_shared(
+     |                   ^^^^^^^^^^
+
+warning: method `finish_borrowed` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:2549:8
+     |
+2548 | impl NativeServiceCore {
+     | ---------------------- method in this implementation
+2549 |     fn finish_borrowed<'a>(&mut self,end:f64,events:impl Iterator<Item...
+     |        ^^^^^^^^^^^^^^^
+
+warning: method `finish_borrowed` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:2603:8
+     |
+2602 | impl NativeJourneyCore {
+     | ---------------------- method in this implementation
+2603 |     fn finish_borrowed<'a>(
+     |        ^^^^^^^^^^^^^^^
+
+warning: method `bind_route_alias` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3036:19
+     |
+3035 | impl NativeJourneyCore {
+     | ---------------------- method in this implementation
+3036 |     pub(crate) fn bind_route_alias(&mut self,alias:String,owner:usize)...
+     |                   ^^^^^^^^^^^^^^^^
+
+warning: constant `ENTRY_BUCKETS` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3046:7
+     |
+3046 | const ENTRY_BUCKETS:usize=128;
+     |       ^^^^^^^^^^^^^
+
+warning: function `entry_key` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3047:4
+     |
+3047 | fn entry_key(r:f64,t:f64,dt:f64)->Option<u32>{
+     |    ^^^^^^^^^
+
+warning: struct `EntryGroup` is never constructed
+    --> crates/metroflow-rust/src/v1_journey.rs:3058:8
+     |
+3058 | struct EntryGroup{
+     |        ^^^^^^^^^^
+
+warning: associated items `new`, `add`, `add_at`, `representative`, and `representative_at` are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3062:8
+     |
+3061 | impl EntryGroup{
+     | --------------- associated items in this implementation
+3062 |     fn new(key:u32,first:Access)->Self{Self{key,first,birth:ReceiptAcc...
+     |        ^^^
+3063 |     fn add(&mut self,a:Access,t:f64,dt:f64)->bool{self.add_at(a,t,dt,t)}
+     |        ^^^
+3064 |     fn add_at(&mut self,a:Access,t:f64,dt:f64,birth_max:f64)->bool{
+     |        ^^^^^^
+...
+3068 |     fn representative(&self,t:f64,dt:f64)->Option<Access>{self.represe...
+     |        ^^^^^^^^^^^^^^
+3069 |     fn representative_at(&self,t:f64,dt:f64,birth_max:f64)->Option<Acc...
+     |        ^^^^^^^^^^^^^^^^^
+
+warning: struct `EntryWorkspace` is never constructed
+    --> crates/metroflow-rust/src/v1_journey.rs:3079:8
+     |
+3079 | struct EntryWorkspace{bins:Vec<EntryGroup>,out:Vec<Access>}
+     |        ^^^^^^^^^^^^^^
+
+warning: associated items `storage_upper`, `new`, and `project` are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3081:8
+     |
+3080 | impl EntryWorkspace{
+     | ------------------- associated items in this implementation
+3081 |     fn storage_upper()->usize{
+     |        ^^^^^^^^^^^^^
+...
+3084 |     fn new()->CoreResult<Self>{
+     |        ^^^
+...
+3089 |     fn project(&mut self,i:usize,mass:f64,born:f64,hold:f64,law:&[(f64...
+     |        ^^^^^^^
+
+warning: constant `DELAY_CALENDAR_KEYS` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3133:7
+     |
+3133 | const DELAY_CALENDAR_KEYS:usize=4096;
+     |       ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `DelayMergeStats` is never constructed
+    --> crates/metroflow-rust/src/v1_journey.rs:3135:8
+     |
+3135 | struct DelayMergeStats{sorted:usize,partitioned:usize,shared:usize,rem...
+     |        ^^^^^^^^^^^^^^^
+
+warning: function `delay_calendar_key` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3136:4
+     |
+3136 | fn delay_calendar_key(r:f64,t:f64,dt:f64)->Option<u32>{
+     |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `delay_projectable` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3139:4
+     |
+3139 | fn delay_projectable(a:&Access,key:u32,t:f64,dt:f64,horizon:Option<&[f...
+     |    ^^^^^^^^^^^^^^^^^
+
+warning: function `delay_calendar_workspace` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3147:4
+     |
+3147 | fn delay_calendar_workspace(old:&StageQueue,combined:&StageQueue,t:f64...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `merge_delay_calendar` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3157:4
+     |
+3157 | fn merge_delay_calendar(old:&StageQueue,combined:&StageQueue,t:f64,dt:...
+     |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `admitted_delay_calendar` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3239:4
+     |
+3239 | fn admitted_delay_calendar(old:&StageQueue,combined:&StageQueue,t:f64,...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `entry_sweep_scratch` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3291:4
+     |
+3291 | fn entry_sweep_scratch(rows:usize)->usize{
+     |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `compact_entry_queue` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3296:4
+     |
+3296 | fn compact_entry_queue(q:&StageQueue,t:f64,dt:f64,available:usize)->Co...
+     |    ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `OutletAtom` is never constructed
+    --> crates/metroflow-rust/src/v1_journey.rs:3386:8
+     |
+3386 | struct OutletAtom { leg:usize, stamp:f64, mass:f64, ordinal:usize }
+     |        ^^^^^^^^^^
+
+warning: constant `EGRESS_SLOTS` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3391:7
+     |
+3391 | const EGRESS_SLOTS:usize=512;
+     |       ^^^^^^^^^^^^
+
+warning: function `private_hidden_horizon` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3392:4
+     |
+3392 | fn private_hidden_horizon(dwell:f64,profile:&Profile)->f64{
+     |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `egress_key` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3399:4
+     |
+3399 | fn egress_key(r:f64,t:f64,end:f64,dt:f64)->Option<usize>{
+     |    ^^^^^^^^^^
+
+warning: struct `EgressBin` is never constructed
+    --> crates/metroflow-rust/src/v1_journey.rs:3415:8
+     |
+3415 | struct EgressBin{birth:ReceiptAccumulator,ready:ReceiptAccumulator,fir...
+     |        ^^^^^^^^^
+
+warning: struct `EgressWorkspace` is never constructed
+    --> crates/metroflow-rust/src/v1_journey.rs:3416:8
+     |
+3416 | struct EgressWorkspace{
+     |        ^^^^^^^^^^^^^^^
+
+warning: associated items `storage_upper`, `new`, and `project` are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3420:8
+     |
+3419 | impl EgressWorkspace{
+     | -------------------- associated items in this implementation
+3420 |     fn storage_upper()->usize{
+     |        ^^^^^^^^^^^^^
+...
+3423 |     fn new()->CoreResult<Self>{
+     |        ^^^
+...
+3428 |     fn project(&mut self,rows:&[OutletAtom],law:&[(f64,f64)],t:f64,end...
+     |        ^^^^^^^
+
+warning: function `group_outlet_atoms` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3513:4
+     |
+3513 | fn group_outlet_atoms(rows:&mut Vec<OutletAtom>)->CoreResult<()>{let n...
+     |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `group_outlet_slice` is never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3514:4
+     |
+3514 | fn group_outlet_slice(rows:&mut [OutletAtom])->CoreResult<usize>{
+     |    ^^^^^^^^^^^^^^^^^^
+
+warning: struct `JourneyWords` is never constructed
+    --> crates/metroflow-rust/src/v1_journey.rs:3550:8
+     |
+3550 | struct JourneyWords<'a,W:Write>{writer:&'a mut W,buffer:[u8;8192],len:...
+     |        ^^^^^^^^^^^^
+
+warning: associated items `new`, `word`, and `flush` are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:3552:8
+     |
+3551 | impl<'a,W:Write> JourneyWords<'a,W>{
+     | ----------------------------------- associated items in this implementation
+3552 |     fn new(writer:&'a mut W)->Self{Self{writer,buffer:[0;8192],len:0}}
+     |        ^^^
+3553 |     fn word(&mut self,x:u64)->CoreResult<()>{
+     |        ^^^^
+...
+3557 |     fn flush(&mut self)->CoreResult<()>{self.writer.write_all(&self.bu...
+     |        ^^^^^
+
+warning: constant `BLOCK_ROWS` is never used
+  --> crates/metroflow-rust/src/v1_history.rs:12:7
+   |
+12 | const BLOCK_ROWS: usize = 64;
+   |       ^^^^^^^^^^
+
+warning: type alias `Receipt` is never used
+  --> crates/metroflow-rust/src/v1_history.rs:13:6
+   |
+13 | type Receipt = (f64, f64);
+   |      ^^^^^^^
+
+warning: struct `Expansion` is never constructed
+  --> crates/metroflow-rust/src/v1_history.rs:18:8
+   |
+18 | struct Expansion(Vec<f64>);
+   |        ^^^^^^^^^
+
+warning: methods `add`, `merge`, and `total` are never used
+  --> crates/metroflow-rust/src/v1_history.rs:21:8
+   |
+20 | impl Expansion {
+   | -------------- methods in this implementation
+21 |     fn add(&mut self, mut x: f64) -> Result<(), &'static str> {
+   |        ^^^
+...
+46 |     fn merge(&mut self, other: &Self) {
+   |        ^^^^^
+...
+54 |     fn total(&self) -> f64 {
+   |        ^^^^^
+
+warning: constant `GRID_INLINE_COMPONENTS` is never used
+  --> crates/metroflow-rust/src/v1_history.rs:88:7
+   |
+88 | const GRID_INLINE_COMPONENTS: usize = 8;
+   |       ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `GridExpansion` is never constructed
+  --> crates/metroflow-rust/src/v1_history.rs:90:8
+   |
+90 | struct GridExpansion {
+   |        ^^^^^^^^^^^^^
+
+warning: methods `add` and `total` are never used
+   --> crates/metroflow-rust/src/v1_history.rs:95:8
+    |
+ 94 | impl GridExpansion {
+    | ------------------ methods in this implementation
+ 95 |     fn add(&mut self, mut x:f64)->Result<(), &'static str>{
+    |        ^^^
+...
+112 |     fn total(&self)->f64{
+    |        ^^^^^
+
+warning: struct `ReceiptAccumulator` is never constructed
+   --> crates/metroflow-rust/src/v1_history.rs:136:19
+    |
+136 | pub(crate) struct ReceiptAccumulator(GridBucket);
+    |                   ^^^^^^^^^^^^^^^^^^
+
+warning: methods `add`, `seed`, `count`, and `representative` are never used
+   --> crates/metroflow-rust/src/v1_history.rs:138:19
+    |
+137 | impl ReceiptAccumulator{
+    | ----------------------- methods in this implementation
+138 |     pub(crate) fn add(&mut self,t:f64,f:f64,now:f64)->CoreResult<()>{
+    |                   ^^^
+...
+144 |     pub(crate) fn seed(&mut self,h:&ReceiptHistory,now:f64)->CoreResult...
+    |                   ^^^^
+...
+154 |     pub(crate) fn count(&self)->usize{self.0.count}
+    |                   ^^^^^
+155 |     pub(crate) fn representative(&self)->CoreResult<Receipt>{
+    |                   ^^^^^^^^^^^^^^
+
+warning: constant `GRID_SLOTS` is never used
+   --> crates/metroflow-rust/src/v1_history.rs:173:7
+    |
+173 | const GRID_SLOTS:usize=1024;
+    |       ^^^^^^^^^^
+
+warning: constant `GRID_EMPTY` is never used
+   --> crates/metroflow-rust/src/v1_history.rs:174:7
+    |
+174 | const GRID_EMPTY:u16=u16::MAX;
+    |       ^^^^^^^^^^
+
+warning: struct `GridBucket` is never constructed
+   --> crates/metroflow-rust/src/v1_history.rs:176:8
+    |
+176 | struct GridBucket{
+    |        ^^^^^^^^^^
+
+warning: method `add` is never used
+   --> crates/metroflow-rust/src/v1_history.rs:181:8
+    |
+180 | impl GridBucket{
+    | --------------- method in this implementation
+181 |     fn add(&mut self,t:f64,f:f64)->Result<(), &'static str>{
+    |        ^^^
+
+warning: struct `GridWorkspace` is never constructed
+   --> crates/metroflow-rust/src/v1_history.rs:189:19
+    |
+189 | pub(crate) struct GridWorkspace{
+    |                   ^^^^^^^^^^^^^
+
+warning: methods `retained_bytes`, `accumulate`, and `prepare` are never used
+   --> crates/metroflow-rust/src/v1_history.rs:196:19
+    |
+195 | impl GridWorkspace{
+    | ------------------ methods in this implementation
+196 |     pub(crate) fn retained_bytes(&self)->usize{
+    |                   ^^^^^^^^^^^^^^
+...
+200 |     fn accumulate(&mut self,j:usize,t:f64,f:f64)->CoreResult<bool>{
+    |        ^^^^^^^^^^
+...
+207 |     fn prepare(&mut self,span:usize,n:usize,scratch:usize)->bool{
+    |        ^^^^^^^
+
+warning: struct `Block` is never constructed
+   --> crates/metroflow-rust/src/v1_history.rs:220:8
+    |
+220 | struct Block {
+    |        ^^^^^
+
+warning: methods `own_storage_bytes` and `refresh_storage_bytes` are never used
+   --> crates/metroflow-rust/src/v1_history.rs:260:8
+    |
+259 | impl Block {
+    | ---------- methods in this implementation
+260 |     fn own_storage_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^
+...
+267 |     fn refresh_storage_bytes(&mut self) {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ReceiptHistory` is never constructed
+   --> crates/metroflow-rust/src/v1_history.rs:294:19
+    |
+294 | pub(crate) struct ReceiptHistory(Option<Arc<Block>>);
+    |                   ^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_history.rs:297:19
+    |
+296 | impl ReceiptHistory {
+    | ------------------- associated items in this implementation
+297 |     pub(crate) fn new() -> Self {
+    |                   ^^^
+...
+301 |     pub(crate) fn from_rows(rows: Vec<Receipt>) -> Result<Self, &'stati...
+    |                   ^^^^^^^^^
+...
+309 |     pub(crate) fn len(&self) -> usize {
+    |                   ^^^
+...
+315 |     pub(crate) fn storage_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^
+...
+318 |     pub(crate) fn decoded_storage_upper_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+321 |     pub(crate) fn decoded_final_storage_upper_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+324 |     pub(crate) fn append_upper_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^
+...
+339 |     pub(crate) fn push(&mut self, row: Receipt) -> Result<(), &'static ...
+    |                   ^^^^
+...
+410 |     pub(crate) fn total(&self) -> f64 {
+    |                   ^^^^^
+...
+416 |     pub(crate) fn valid_at(&self, now: f64) -> bool {
+    |                   ^^^^^^^^
+...
+423 |     pub(crate) fn eligible(&self, dwell: f64, now: f64) -> f64 {
+    |                   ^^^^^^^^
+...
+452 |     pub(crate) fn iter(&self) -> impl Iterator<Item = &Receipt> {
+    |                   ^^^^
+...
+462 |     pub(crate) fn visit_ordered(&self,mut visit:impl FnMut(Receipt)->Co...
+    |                   ^^^^^^^^^^^^^
+...
+468 |     pub(crate) fn to_vec(&self) -> Vec<Receipt> {
+    |                   ^^^^^^
+...
+476 |     pub(crate) fn compact_mature(&self,now:f64,dwell:f64,scratch:usize)...
+    |                   ^^^^^^^^^^^^^^
+...
+518 |     fn grid_key(t:f64,dwell:f64,dt:f64,now:f64)->CoreResult<u64>{
+    |        ^^^^^^^^
+...
+532 |     pub(crate) fn compact_grid(&self,now:f64,dwell:f64,dt:f64,scratch:u...
+    |                   ^^^^^^^^^^^^
+...
+566 |     pub(crate) fn compact_grid_buckets(&self,now:f64,dwell:f64,dt:f64,s...
+    |                   ^^^^^^^^^^^^^^^^^^^^
+...
+618 |     fn block_count(&self) -> usize {
+    |        ^^^^^^^^^^^
+...
+622 |     fn shared_prefix_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: struct `NativeReceiptHistory` is never constructed
+   --> crates/metroflow-rust/src/v1_history.rs:655:12
+    |
+655 | pub struct NativeReceiptHistory {
+    |            ^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_history.rs:663:8
+    |
+663 |     fn new(rows: Vec<Receipt>) -> CoreResult<Self> {
+    |        ^^^
+...
+674 |     fn append(&mut self, time: f64, fraction: f64) -> CoreResult<()> {
+    |        ^^^^^^
+...
+685 |     fn fork(&self) -> Self {
+    |        ^^^^
+...
+696 |     fn snapshot(&self) -> Vec<Receipt> {
+    |        ^^^^^^^^
+...
+705 |     fn total(&self) -> f64 {
+    |        ^^^^^
+...
+714 |     fn eligible(&self, dwell: f64, now: f64) -> CoreResult<f64> {
+    |        ^^^^^^^^
+...
+726 |     fn valid_at(&self, now: f64) -> bool {
+    |        ^^^^^^^^
+...
+744 |     fn storage_shape(&self) -> (usize, usize, usize) {
+    |        ^^^^^^^^^^^^^
+...
+757 |     fn shared_prefix_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+766 |     fn storage_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^
+...
+774 |     fn decoded_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+782 |     fn decoded_final_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+790 |     fn append_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_stage.rs:78:19
+    |
+ 74 | impl StageQueue {
+    | --------------- associated items in this implementation
+...
+ 78 |     pub(crate) fn len(&self) -> usize {
+    |                   ^^^
+...
+ 81 |     pub(crate) fn is_empty(&self) -> bool {
+    |                   ^^^^^^^^
+...
+ 84 |     pub(crate) fn capacity(&self) -> usize {
+    |                   ^^^^^^^^
+...
+ 87 |     pub(crate) fn block_count(&self) -> usize {
+    |                   ^^^^^^^^^^^
+...
+ 90 |     pub(crate) fn storage_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^
+...
+102 |     pub(crate) fn decoded_storage_upper_bytes(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+134 |     pub(crate) fn append_upper_bytes(&self, additional: usize) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^
+...
+187 |     pub(crate) fn iter(&self) -> impl Iterator<Item = &Access> {
+    |                   ^^^^
+...
+190 |     pub(crate) fn blocks(&self)->&[Arc<Block>]{&self.blocks}
+    |                   ^^^^^^
+191 |     pub(crate) fn iter_from(&self,mut skip:usize)->impl Iterator<Item=&...
+    |                   ^^^^^^^^^
+...
+198 |     pub(crate) fn canonical_clock_order(&self,key:impl Fn(f64)->Option<...
+    |                   ^^^^^^^^^^^^^^^^^^^^^
+...
+212 |     pub(crate) fn partitioned_block_bound(rows:usize,partitions:usize)-...
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^
+...
+215 |     pub(crate) fn partitioned_storage_bound(rows:usize,partitions:usize...
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+220 |     pub(crate) fn with_partition_capacity(rows:usize,partitions:usize)-...
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^
+...
+227 |     pub(crate) fn append_shared_blocks(&mut self,blocks:&[Arc<Block>]){
+    |                   ^^^^^^^^^^^^^^^^^^^^
+...
+233 |     pub(crate) fn to_vec(&self) -> Vec<Access> {
+    |                   ^^^^^^
+...
+236 |     pub(crate) fn valid_at(&self, legs: usize, time: f64) -> bool {
+    |                   ^^^^^^^^
+...
+241 |     pub(crate) fn due_count(&self, deadline: f64) -> usize {
+    |                   ^^^^^^^^^
+...
+257 |     pub(crate) fn retire_due(&mut self,deadline:f64,finish:impl FnMut(&...
+    |                   ^^^^^^^^^^
+...
+260 |     pub(crate) fn retire_due_mode(&mut self, deadline: f64, preserve_pa...
+    |                   ^^^^^^^^^^^^^^^
+...
+311 |     fn repack_sparse_stable(&mut self) {
+    |        ^^^^^^^^^^^^^^^^^^^^
+...
+363 |     pub(crate) fn compact_registry(&mut self) {
+    |                   ^^^^^^^^^^^^^^^^
+...
+370 |     fn shared_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^
+
+warning: struct `NativeStageQueue` is never constructed
+   --> crates/metroflow-rust/src/v1_stage.rs:419:12
+    |
+419 | pub struct NativeStageQueue {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_stage.rs:434:8
+    |
+434 |     fn new(rows: Vec<Access>) -> CoreResult<Self> {
+    |        ^^^
+...
+445 |     fn fork(&self) -> Self {
+    |        ^^^^
+...
+455 |     fn append(&mut self, row: Access) -> CoreResult<()> {
+    |        ^^^^^^
+...
+467 |     fn snapshot(&self) -> Vec<Access> {
+    |        ^^^^^^^^
+...
+475 |     fn retire_due(&mut self, deadline: f64) -> CoreResult<Vec<Access>> {
+    |        ^^^^^^^^^^
+...
+488 |     fn due_count(&self, deadline: f64) -> CoreResult<usize> {
+    |        ^^^^^^^^^
+...
+499 |     fn append_upper_bytes(&self, additional: usize) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+507 |     fn decoded_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+515 |     fn storage_shape(&self) -> (usize, usize, usize, usize) {
+    |        ^^^^^^^^^^^^^
+...
+528 |     fn shared_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: constant `ROUTE_OVERFLOW_BIN` is never used
+  --> crates/metroflow-rust/src/v1_engine.rs:24:7
+   |
+24 | const ROUTE_OVERFLOW_BIN: usize = 256 + 56 * 128;
+   |       ^^^^^^^^^^^^^^^^^^
+
+warning: constant `OBSERVATION_RESERVE` is never used
+  --> crates/metroflow-rust/src/v1_engine.rs:25:7
+   |
+25 | const OBSERVATION_RESERVE: usize = 64 * 1024 * 1024;
+   |       ^^^^^^^^^^^^^^^^^^^
+
+warning: function `buffer_bytes` is never used
+  --> crates/metroflow-rust/src/v1_engine.rs:26:4
+   |
+26 | fn buffer_bytes<T>(values: &Vec<T>) -> usize {
+   |    ^^^^^^^^^^^^
+
+warning: function `string_bytes` is never used
+  --> crates/metroflow-rust/src/v1_engine.rs:32:4
+   |
+32 | fn string_bytes(value: &String) -> usize {
+   |    ^^^^^^^^^^^^
+
+warning: function `map_workspace` is never used
+  --> crates/metroflow-rust/src/v1_engine.rs:39:4
+   |
+39 | fn map_workspace<K, V>(entries: usize) -> usize {
+   |    ^^^^^^^^^^^^^
+
+warning: struct `RuntimeStorage` is never constructed
+  --> crates/metroflow-rust/src/v1_engine.rs:49:8
+   |
+49 | struct RuntimeStorage {
+   |        ^^^^^^^^^^^^^^
+
+warning: method `base` is never used
+  --> crates/metroflow-rust/src/v1_engine.rs:60:8
+   |
+59 | impl RuntimeStorage {
+   | ------------------- method in this implementation
+60 |     fn base(&self) -> usize {
+   |        ^^^^
+
+warning: struct `NativeRouteMetrics` is never constructed
+  --> crates/metroflow-rust/src/v1_engine.rs:70:8
+   |
+70 | struct NativeRouteMetrics {
+   |        ^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new` and `record` are never used
+  --> crates/metroflow-rust/src/v1_engine.rs:79:8
+   |
+78 | impl NativeRouteMetrics {
+   | ----------------------- associated items in this implementation
+79 |     fn new() -> Self {
+   |        ^^^
+...
+89 |     fn record(&mut self, ns: u128, failed: bool) {
+   |        ^^^^^^
+
+warning: constant `STAGE_SUM_ROW_BYTES` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:173:18
+    |
+173 | pub(crate) const STAGE_SUM_ROW_BYTES: usize = std::mem::size_of::<(u64,...
+    |                  ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `FixedStageSum` is never constructed
+   --> crates/metroflow-rust/src/v1_engine.rs:179:8
+    |
+179 | struct FixedStageSum<const N:usize> { partials: [f64;N], len: usize }
+    |        ^^^^^^^^^^^^^
+
+warning: methods `add` and `finish` are never used
+   --> crates/metroflow-rust/src/v1_engine.rs:182:8
+    |
+181 | impl<const N:usize> FixedStageSum<N> {
+    | ------------------------------------ methods in this implementation
+182 |     fn add(&mut self, mut x:f64)->bool{
+    |        ^^^
+...
+200 |     fn finish(&self)->f64{fsum(self.partials[..self.len].iter().copied())}
+    |        ^^^^^^
+
+warning: function `stage_sums_dense` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:202:4
+    |
+202 | fn stage_sums_dense(j:&Journey,legs:usize)->CoreResult<Option<Vec<f64>>>{
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `stage_sums_dense_n` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:205:4
+    |
+205 | fn stage_sums_dense_n<const N:usize>(j:&Journey,legs:usize)->CoreResult...
+    |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `stage_sums_partitioned` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:232:4
+    |
+232 | fn stage_sums_partitioned(j:&Journey,legs:usize)->CoreResult<Option<Vec...
+    |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `stage_sums` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:269:4
+    |
+269 | fn stage_sums(j:&Journey,legs:usize)->CoreResult<Vec<f64>>{
+    |    ^^^^^^^^^^
+
+warning: function `stage_sums_sorted` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:281:4
+    |
+281 | fn stage_sums_sorted(j: &Journey, legs: usize) -> CoreResult<Vec<f64>> {
+    |    ^^^^^^^^^^^^^^^^^
+
+warning: struct `Sum` is never constructed
+   --> crates/metroflow-rust/src/v1_engine.rs:323:8
+    |
+323 | struct Sum {
+    |        ^^^
+
+warning: methods `add` and `finish` are never used
+   --> crates/metroflow-rust/src/v1_engine.rs:327:8
+    |
+326 | impl Sum {
+    | -------- methods in this implementation
+327 |     fn add(&mut self, mut x: f64) {
+    |        ^^^
+...
+347 |     fn finish(self) -> f64 {
+    |        ^^^^^^
+
+warning: type alias `ActivityRow` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:352:6
+    |
+352 | type ActivityRow = (
+    |      ^^^^^^^^^^^
+
+warning: type alias `Corridor` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:361:6
+    |
+361 | type Corridor = (String, String, String, f64, f64, f64);
+    |      ^^^^^^^^
+
+warning: function `bad` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:362:4
+    |
+362 | fn bad(s: impl Into<String>) -> CoreError {
+    |    ^^^
+
+warning: function `io` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:365:4
+    |
+365 | fn io(e: std::io::Error) -> CoreError {
+    |    ^^
+
+warning: struct `Activity` is never constructed
+   --> crates/metroflow-rust/src/v1_engine.rs:399:8
+    |
+399 | struct Activity {
+    |        ^^^^^^^^
+
+warning: struct `Static` is never constructed
+   --> crates/metroflow-rust/src/v1_engine.rs:408:8
+    |
+408 | struct Static {
+    |        ^^^^^^
+
+warning: struct `Router` is never constructed
+   --> crates/metroflow-rust/src/v1_engine.rs:484:8
+    |
+484 | struct Router {
+    |        ^^^^^^
+
+warning: methods `intern`, `declared`, `route`, and `route_inner` are never used
+   --> crates/metroflow-rust/src/v1_engine.rs:495:8
+    |
+494 | impl Router {
+    | ----------- methods in this implementation
+495 |     fn intern(&mut self, path: Vec<usize>) -> CoreResult<usize> {
+    |        ^^^^^^
+...
+510 |     fn declared(&mut self, links: &[String]) -> CoreResult<usize> {
+    |        ^^^^^^^^
+...
+525 |     fn route(&mut self, a: &str, b: &str) -> CoreResult<Option<usize>> {
+    |        ^^^^^
+...
+532 |     fn route_inner(&mut self, a: &str, b: &str) -> CoreResult<Option<us...
+    |        ^^^^^^^^^^^
+
+warning: struct `Bundle` is never constructed
+   --> crates/metroflow-rust/src/v1_engine.rs:555:8
+    |
+555 | struct Bundle {
+    |        ^^^^^^
+
+warning: struct `NativeWholeState` is never constructed
+   --> crates/metroflow-rust/src/v1_engine.rs:562:12
+    |
+562 | pub struct NativeWholeState {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: methods `time_s` and `model_identity` are never used
+   --> crates/metroflow-rust/src/v1_engine.rs:570:8
+    |
+570 |     fn time_s(&self) -> f64 {
+    |        ^^^^^^
+...
+578 |     fn model_identity(&self) -> String {
+    |        ^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: struct `NativeWholeEngine` is never constructed
+   --> crates/metroflow-rust/src/v1_engine.rs:584:12
+    |
+584 | pub struct NativeWholeEngine {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: function `fraction` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:618:4
+    |
+618 | fn fraction(profile: &[(f64, f64, f64)], end: f64) -> f64 {
+    |    ^^^^^^^^
+
+warning: function `moment` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:625:4
+    |
+625 | fn moment(profile: &[(f64, f64, f64)], start: f64, end: f64) -> f64 {
+    |    ^^^^^^
+
+warning: function `capture_road_clone_credit` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:641:4
+    |
+641 | fn capture_road_clone_credit(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `exact_native_restart` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:652:4
+    |
+652 | fn exact_native_restart()->bool{cfg!(all(feature="native-cli",not(featu...
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `restart_install_dynamic` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:653:4
+    |
+653 | fn restart_install_dynamic(old:[usize;3],new:[usize;3],road_credit:usiz...
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+    --> crates/metroflow-rust/src/v1_engine.rs:663:8
+     |
+ 662 | impl NativeWholeEngine {
+     | ---------------------- associated items in this implementation
+ 663 |     fn build(
+     |        ^^^^^
+...
+1217 |     fn reset_phase_ceilings(&mut self) -> CoreResult<()> {
+     |        ^^^^^^^^^^^^^^^^^^^^
+...
+1226 |     fn pool_after(&self, reserved: usize, phase: &str) -> CoreResult<u...
+     |        ^^^^^^^^^^
+...
+1231 |     fn validation_scratch(&self, j: &Journey, road_rows: usize) -> usi...
+     |        ^^^^^^^^^^^^^^^^^^
+...
+1235 |     fn storage_admission(
+     |        ^^^^^^^^^^^^^^^^^
+...
+1309 |     fn restart_install_admission(&self,decoded:&Bundle)->CoreResult<()> {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1325 |     fn load_validation_admission(&self, decoded: &Bundle, road_rows: u...
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1362 |     fn validate_bundle(&self, b: &Bundle) -> CoreResult<()> {
+     |        ^^^^^^^^^^^^^^^
+...
+1450 |     fn checked(&self, state: &NativeWholeState) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+1457 |     fn restore(&mut self, state: &NativeWholeState) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+1473 |     fn capture(&self) -> NativeWholeState {
+     |        ^^^^^^^
+
+warning: multiple methods are never used
+    --> crates/metroflow-rust/src/v1_engine.rs:1513:8
+     |
+1513 |     fn identity(&self) -> String {
+     |        ^^^^^^^^
+...
+1521 |     fn native_threads(&self) -> usize {
+     |        ^^^^^^^^^^^^^^
+...
+1626 |     fn initial(&self) -> NativeWholeState {
+     |        ^^^^^^^
+...
+1637 |     fn snapshot(&self) -> NativeWholeState {
+     |        ^^^^^^^^
+...
+1645 |     fn check(&self, state: &NativeWholeState) -> CoreResult<()> {
+     |        ^^^^^
+...
+1667 |     fn advance_metrics(&self) -> (Vec<f64>, usize) {
+     |        ^^^^^^^^^^^^^^^
+...
+1853 |     fn sample_legs(
+     |        ^^^^^^^^^^^
+...
+2004 |     fn save(&mut self, path: String, state: &NativeWholeState) -> Core...
+     |        ^^^^
+...
+2021 |     fn load(&mut self, path: String) -> CoreResult<NativeWholeState> {
+     |        ^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- methods in this implementation
+
+warning: method `advance_owned` is never used
+    --> crates/metroflow-rust/src/v1_engine.rs:2252:8
+     |
+2251 | impl NativeWholeEngine {
+     | ---------------------- method in this implementation
+2252 |     fn advance_owned(&mut self,state:&NativeWholeState,end_s:f64)->Cor...
+     |        ^^^^^^^^^^^^^
+
+warning: method `ledger_values` is never used
+    --> crates/metroflow-rust/src/v1_engine.rs:2308:8
+     |
+2307 | impl NativeWholeEngine {
+     | ---------------------- method in this implementation
+2308 |     fn ledger_values(&self,state:&NativeWholeState)->CoreResult<[[f64;...
+     |        ^^^^^^^^^^^^^
+
+warning: struct `EnableGuard` is never constructed
+  --> crates/metroflow-rust/src/v1_parallel.rs:15:8
+   |
+15 | struct EnableGuard(bool);
+   |        ^^^^^^^^^^^
+
+warning: struct `ParallelPolicy` is never constructed
+  --> crates/metroflow-rust/src/v1_parallel.rs:22:19
+   |
+22 | pub(crate) struct ParallelPolicy {
+   |                   ^^^^^^^^^^^^^^
+
+warning: associated items `new`, `threads`, and `run` are never used
+  --> crates/metroflow-rust/src/v1_parallel.rs:28:19
+   |
+27 | impl ParallelPolicy {
+   | ------------------- associated items in this implementation
+28 |     pub(crate) fn new(threads: usize) -> Result<Self, String> {
+   |                   ^^^
+...
+47 |     pub(crate) fn threads(&self) -> usize {
+   |                   ^^^^^^^
+...
+51 |     pub(crate) fn run<F, R>(&self, f: F) -> R
+   |                   ^^^
+
+warning: function `ordered_map` is never used
+  --> crates/metroflow-rust/src/v1_parallel.rs:71:15
+   |
+71 | pub(crate) fn ordered_map<T, F>(len: usize, minimum_parallel_len: usize,...
+   |               ^^^^^^^^^^^
+
+warning: function `live_bytes` is never used
+  --> crates/metroflow-rust/src/v1_trace.rs:62:4
+   |
+62 | fn live_bytes() -> Option<usize> {
+   |    ^^^^^^^^^^
+
+warning: struct `Record` is never constructed
+  --> crates/metroflow-rust/src/v1_trace.rs:74:8
+   |
+74 | struct Record {
+   |        ^^^^^^
+
+warning: static `MODE` is never used
+  --> crates/metroflow-rust/src/v1_trace.rs:85:8
+   |
+85 | static MODE: AtomicU8 = AtomicU8::new(0);
+   |        ^^^^
+
+warning: static `RECORDS` is never used
+  --> crates/metroflow-rust/src/v1_trace.rs:86:8
+   |
+86 | static RECORDS: Mutex<BTreeMap<String, Record>> = Mutex::new(BTreeMap::n...
+   |        ^^^^^^^
+
+warning: static `COUNTERS` is never used
+  --> crates/metroflow-rust/src/v1_trace.rs:88:8
+   |
+88 | static COUNTERS: Mutex<BTreeMap<&'static str, (u64, u64, u64)>> = Mutex:...
+   |        ^^^^^^^^
+
+warning: function `add` is never used
+  --> crates/metroflow-rust/src/v1_trace.rs:91:15
+   |
+91 | pub(crate) fn add(name: &'static str, value: u64) {
+   |               ^^^
+
+warning: function `mode` is never used
+   --> crates/metroflow-rust/src/v1_trace.rs:102:4
+    |
+102 | fn mode() -> u8 {
+    |    ^^^^
+
+warning: function `enabled` is never used
+   --> crates/metroflow-rust/src/v1_trace.rs:117:15
+    |
+117 | pub(crate) fn enabled() -> bool {
+    |               ^^^^^^^
+
+warning: function `source_attribution_enabled` is never used
+   --> crates/metroflow-rust/src/v1_trace.rs:122:15
+    |
+122 | pub(crate) fn source_attribution_enabled() -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `guard` is never used
+   --> crates/metroflow-rust/src/v1_trace.rs:132:15
+    |
+132 | pub(crate) fn guard(
+    |               ^^^^^
+
+warning: function `available` is never used
+ --> crates/metroflow-rust/src/geometry_simd.rs:2:15
+  |
+2 | pub(crate) fn available() -> bool {
+  |               ^^^^^^^^^
+
+warning: function `scalar` is never used
+  --> crates/metroflow-rust/src/geometry_simd.rs:12:15
+   |
+12 | pub(crate) fn scalar(row: &mut [f64], pivot: &[f64], x: f64) {
+   |               ^^^^^^
+
+warning: function `avx` is never used
+  --> crates/metroflow-rust/src/geometry_simd.rs:19:11
+   |
+19 | unsafe fn avx(row: &mut [f64], pivot: &[f64], x: f64) {
+   |           ^^^
+
+warning: function `update` is never used
+  --> crates/metroflow-rust/src/geometry_simd.rs:34:15
+   |
+34 | pub(crate) fn update(row: &mut [f64], pivot: &[f64], x: f64, vector: boo...
+   |               ^^^^^^
+
+warning: function `closure` is never used
+  --> crates/metroflow-rust/src/geometry_simd.rs:45:15
+   |
+45 | pub(crate) fn closure(d: &mut [f64], n: usize, vector: bool) {
+   |               ^^^^^^^
+
+warning: `metroflow-rust` (lib) generated 497 warnings (run `cargo fix --lib -p metroflow-rust` to apply 10 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.22s

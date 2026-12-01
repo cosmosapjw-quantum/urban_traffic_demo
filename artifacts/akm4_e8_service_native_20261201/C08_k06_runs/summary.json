@@ -1,0 +1,610 @@
+{
+  "input_sha256_after": {
+    "archival_python": "ff4ef3c43a89775fa17f439b72396edae986cfb052cd197b40325e30d830d9df",
+    "frozen_output": "e130f4eba4b762726fb9243a95c8ef307523f914fc22722d107fbed523dd15b6",
+    "native_binary": "493f7a0693b38c7a8146eae40827b0f2421a7c20ca877692b21d897b78f3f826"
+  },
+  "modes": [
+    {
+      "median_peak_rss_kib": 11380,
+      "median_wall_ns": 484524385,
+      "mode": "python_archival",
+      "peak_rss_kib": [
+        11576,
+        11188,
+        11380,
+        11604,
+        11380
+      ],
+      "repeats": 5,
+      "wall_ns": [
+        536679646,
+        442680095,
+        597247006,
+        484524385,
+        458086026
+      ]
+    },
+    {
+      "median_peak_rss_kib": 2560,
+      "median_wall_ns": 2502745,
+      "mode": "native_scalar_w1",
+      "peak_rss_kib": [
+        2424,
+        2660,
+        2444,
+        2640,
+        2560
+      ],
+      "repeats": 5,
+      "wall_ns": [
+        2523635,
+        2014718,
+        2502745,
+        2712910,
+        2321174
+      ]
+    },
+    {
+      "median_peak_rss_kib": 2648,
+      "median_wall_ns": 2220565,
+      "mode": "native_auto_w1",
+      "peak_rss_kib": [
+        2648,
+        2356,
+        2688,
+        2444,
+        2664
+      ],
+      "repeats": 5,
+      "wall_ns": [
+        2098916,
+        2121439,
+        2851060,
+        3197652,
+        2220565
+      ]
+    },
+    {
+      "median_peak_rss_kib": 2988,
+      "median_wall_ns": 2202581,
+      "mode": "native_auto_w2",
+      "peak_rss_kib": [
+        2548,
+        2708,
+        2988,
+        3068,
+        2992
+      ],
+      "repeats": 5,
+      "wall_ns": [
+        2207129,
+        2202581,
+        2317527,
+        2120196,
+        2170201
+      ]
+    },
+    {
+      "median_peak_rss_kib": 2804,
+      "median_wall_ns": 2088135,
+      "mode": "native_auto_w4",
+      "peak_rss_kib": [
+        2804,
+        2836,
+        2628,
+        2984,
+        2632
+      ],
+      "repeats": 5,
+      "wall_ns": [
+        2083587,
+        2073017,
+        2151705,
+        2088135,
+        2150443
+      ]
+    }
+  ],
+  "native_byte_matches": 20,
+  "native_reference_file": "repeat_01_slot_02_native_scalar_w1.stdout.json",
+  "processes": 25,
+  "repeats_per_mode": 5,
+  "runs": [
+    {
+      "argv": [
+        "python3",
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/artifacts/akm3_k06_timetable_20261129/R07_exact.py"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "python_archival",
+      "native_byte_identity": null,
+      "peak_rss_kib": 11576,
+      "repeat": 1,
+      "semantic_identity": true,
+      "slot": 1,
+      "stderr_file": "repeat_01_slot_01_python_archival.stderr.txt",
+      "stdout_file": "repeat_01_slot_01_python_archival.stdout.json",
+      "time_file": "repeat_01_slot_01_python_archival.time.txt",
+      "wall_ns": 536679646
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "1",
+        "scalar"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_scalar_w1",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2424,
+      "repeat": 1,
+      "semantic_identity": true,
+      "slot": 2,
+      "stderr_file": "repeat_01_slot_02_native_scalar_w1.stderr.txt",
+      "stdout_file": "repeat_01_slot_02_native_scalar_w1.stdout.json",
+      "time_file": "repeat_01_slot_02_native_scalar_w1.time.txt",
+      "wall_ns": 2523635
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "1",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w1",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2648,
+      "repeat": 1,
+      "semantic_identity": true,
+      "slot": 3,
+      "stderr_file": "repeat_01_slot_03_native_auto_w1.stderr.txt",
+      "stdout_file": "repeat_01_slot_03_native_auto_w1.stdout.json",
+      "time_file": "repeat_01_slot_03_native_auto_w1.time.txt",
+      "wall_ns": 2098916
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "2",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w2",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2548,
+      "repeat": 1,
+      "semantic_identity": true,
+      "slot": 4,
+      "stderr_file": "repeat_01_slot_04_native_auto_w2.stderr.txt",
+      "stdout_file": "repeat_01_slot_04_native_auto_w2.stdout.json",
+      "time_file": "repeat_01_slot_04_native_auto_w2.time.txt",
+      "wall_ns": 2207129
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "4",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w4",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2804,
+      "repeat": 1,
+      "semantic_identity": true,
+      "slot": 5,
+      "stderr_file": "repeat_01_slot_05_native_auto_w4.stderr.txt",
+      "stdout_file": "repeat_01_slot_05_native_auto_w4.stdout.json",
+      "time_file": "repeat_01_slot_05_native_auto_w4.time.txt",
+      "wall_ns": 2083587
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "1",
+        "scalar"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_scalar_w1",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2660,
+      "repeat": 2,
+      "semantic_identity": true,
+      "slot": 1,
+      "stderr_file": "repeat_02_slot_01_native_scalar_w1.stderr.txt",
+      "stdout_file": "repeat_02_slot_01_native_scalar_w1.stdout.json",
+      "time_file": "repeat_02_slot_01_native_scalar_w1.time.txt",
+      "wall_ns": 2014718
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "1",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w1",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2356,
+      "repeat": 2,
+      "semantic_identity": true,
+      "slot": 2,
+      "stderr_file": "repeat_02_slot_02_native_auto_w1.stderr.txt",
+      "stdout_file": "repeat_02_slot_02_native_auto_w1.stdout.json",
+      "time_file": "repeat_02_slot_02_native_auto_w1.time.txt",
+      "wall_ns": 2121439
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "2",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w2",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2708,
+      "repeat": 2,
+      "semantic_identity": true,
+      "slot": 3,
+      "stderr_file": "repeat_02_slot_03_native_auto_w2.stderr.txt",
+      "stdout_file": "repeat_02_slot_03_native_auto_w2.stdout.json",
+      "time_file": "repeat_02_slot_03_native_auto_w2.time.txt",
+      "wall_ns": 2202581
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "4",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w4",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2836,
+      "repeat": 2,
+      "semantic_identity": true,
+      "slot": 4,
+      "stderr_file": "repeat_02_slot_04_native_auto_w4.stderr.txt",
+      "stdout_file": "repeat_02_slot_04_native_auto_w4.stdout.json",
+      "time_file": "repeat_02_slot_04_native_auto_w4.time.txt",
+      "wall_ns": 2073017
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/artifacts/akm3_k06_timetable_20261129/R07_exact.py"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "python_archival",
+      "native_byte_identity": null,
+      "peak_rss_kib": 11188,
+      "repeat": 2,
+      "semantic_identity": true,
+      "slot": 5,
+      "stderr_file": "repeat_02_slot_05_python_archival.stderr.txt",
+      "stdout_file": "repeat_02_slot_05_python_archival.stdout.json",
+      "time_file": "repeat_02_slot_05_python_archival.time.txt",
+      "wall_ns": 442680095
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "1",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w1",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2688,
+      "repeat": 3,
+      "semantic_identity": true,
+      "slot": 1,
+      "stderr_file": "repeat_03_slot_01_native_auto_w1.stderr.txt",
+      "stdout_file": "repeat_03_slot_01_native_auto_w1.stdout.json",
+      "time_file": "repeat_03_slot_01_native_auto_w1.time.txt",
+      "wall_ns": 2851060
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "2",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w2",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2988,
+      "repeat": 3,
+      "semantic_identity": true,
+      "slot": 2,
+      "stderr_file": "repeat_03_slot_02_native_auto_w2.stderr.txt",
+      "stdout_file": "repeat_03_slot_02_native_auto_w2.stdout.json",
+      "time_file": "repeat_03_slot_02_native_auto_w2.time.txt",
+      "wall_ns": 2317527
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "4",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w4",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2628,
+      "repeat": 3,
+      "semantic_identity": true,
+      "slot": 3,
+      "stderr_file": "repeat_03_slot_03_native_auto_w4.stderr.txt",
+      "stdout_file": "repeat_03_slot_03_native_auto_w4.stdout.json",
+      "time_file": "repeat_03_slot_03_native_auto_w4.time.txt",
+      "wall_ns": 2151705
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/artifacts/akm3_k06_timetable_20261129/R07_exact.py"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "python_archival",
+      "native_byte_identity": null,
+      "peak_rss_kib": 11380,
+      "repeat": 3,
+      "semantic_identity": true,
+      "slot": 4,
+      "stderr_file": "repeat_03_slot_04_python_archival.stderr.txt",
+      "stdout_file": "repeat_03_slot_04_python_archival.stdout.json",
+      "time_file": "repeat_03_slot_04_python_archival.time.txt",
+      "wall_ns": 597247006
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "1",
+        "scalar"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_scalar_w1",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2444,
+      "repeat": 3,
+      "semantic_identity": true,
+      "slot": 5,
+      "stderr_file": "repeat_03_slot_05_native_scalar_w1.stderr.txt",
+      "stdout_file": "repeat_03_slot_05_native_scalar_w1.stdout.json",
+      "time_file": "repeat_03_slot_05_native_scalar_w1.time.txt",
+      "wall_ns": 2502745
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "2",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w2",
+      "native_byte_identity": true,
+      "peak_rss_kib": 3068,
+      "repeat": 4,
+      "semantic_identity": true,
+      "slot": 1,
+      "stderr_file": "repeat_04_slot_01_native_auto_w2.stderr.txt",
+      "stdout_file": "repeat_04_slot_01_native_auto_w2.stdout.json",
+      "time_file": "repeat_04_slot_01_native_auto_w2.time.txt",
+      "wall_ns": 2120196
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "4",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w4",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2984,
+      "repeat": 4,
+      "semantic_identity": true,
+      "slot": 2,
+      "stderr_file": "repeat_04_slot_02_native_auto_w4.stderr.txt",
+      "stdout_file": "repeat_04_slot_02_native_auto_w4.stdout.json",
+      "time_file": "repeat_04_slot_02_native_auto_w4.time.txt",
+      "wall_ns": 2088135
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/artifacts/akm3_k06_timetable_20261129/R07_exact.py"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "python_archival",
+      "native_byte_identity": null,
+      "peak_rss_kib": 11604,
+      "repeat": 4,
+      "semantic_identity": true,
+      "slot": 3,
+      "stderr_file": "repeat_04_slot_03_python_archival.stderr.txt",
+      "stdout_file": "repeat_04_slot_03_python_archival.stdout.json",
+      "time_file": "repeat_04_slot_03_python_archival.time.txt",
+      "wall_ns": 484524385
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "1",
+        "scalar"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_scalar_w1",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2640,
+      "repeat": 4,
+      "semantic_identity": true,
+      "slot": 4,
+      "stderr_file": "repeat_04_slot_04_native_scalar_w1.stderr.txt",
+      "stdout_file": "repeat_04_slot_04_native_scalar_w1.stdout.json",
+      "time_file": "repeat_04_slot_04_native_scalar_w1.time.txt",
+      "wall_ns": 2712910
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "1",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w1",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2444,
+      "repeat": 4,
+      "semantic_identity": true,
+      "slot": 5,
+      "stderr_file": "repeat_04_slot_05_native_auto_w1.stderr.txt",
+      "stdout_file": "repeat_04_slot_05_native_auto_w1.stdout.json",
+      "time_file": "repeat_04_slot_05_native_auto_w1.time.txt",
+      "wall_ns": 3197652
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "4",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w4",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2632,
+      "repeat": 5,
+      "semantic_identity": true,
+      "slot": 1,
+      "stderr_file": "repeat_05_slot_01_native_auto_w4.stderr.txt",
+      "stdout_file": "repeat_05_slot_01_native_auto_w4.stdout.json",
+      "time_file": "repeat_05_slot_01_native_auto_w4.time.txt",
+      "wall_ns": 2150443
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/artifacts/akm3_k06_timetable_20261129/R07_exact.py"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "python_archival",
+      "native_byte_identity": null,
+      "peak_rss_kib": 11380,
+      "repeat": 5,
+      "semantic_identity": true,
+      "slot": 2,
+      "stderr_file": "repeat_05_slot_02_python_archival.stderr.txt",
+      "stdout_file": "repeat_05_slot_02_python_archival.stdout.json",
+      "time_file": "repeat_05_slot_02_python_archival.time.txt",
+      "wall_ns": 458086026
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "1",
+        "scalar"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_scalar_w1",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2560,
+      "repeat": 5,
+      "semantic_identity": true,
+      "slot": 3,
+      "stderr_file": "repeat_05_slot_03_native_scalar_w1.stderr.txt",
+      "stdout_file": "repeat_05_slot_03_native_scalar_w1.stdout.json",
+      "time_file": "repeat_05_slot_03_native_scalar_w1.time.txt",
+      "wall_ns": 2321174
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "1",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w1",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2664,
+      "repeat": 5,
+      "semantic_identity": true,
+      "slot": 4,
+      "stderr_file": "repeat_05_slot_04_native_auto_w1.stderr.txt",
+      "stdout_file": "repeat_05_slot_04_native_auto_w1.stdout.json",
+      "time_file": "repeat_05_slot_04_native_auto_w1.time.txt",
+      "wall_ns": 2220565
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/metroflow_akm4_execution_20261130/target/release/metroflow-akm3-k06",
+        "audit",
+        "2",
+        "auto"
+      ],
+      "exit_code": 0,
+      "gnu_time_exit": 0,
+      "mode": "native_auto_w2",
+      "native_byte_identity": true,
+      "peak_rss_kib": 2992,
+      "repeat": 5,
+      "semantic_identity": true,
+      "slot": 5,
+      "stderr_file": "repeat_05_slot_05_native_auto_w2.stderr.txt",
+      "stdout_file": "repeat_05_slot_05_native_auto_w2.stdout.json",
+      "time_file": "repeat_05_slot_05_native_auto_w2.time.txt",
+      "wall_ns": 2170201
+    }
+  ],
+  "schema": "metroflow_k06_fresh_process_benchmark_v1",
+  "scope": "same four compatibility output fields; native additionally verifies prefixes, strict lag and overflow; finite audit only",
+  "semantic_matches": 25,
+  "status": "MATCHED_COMPATIBILITY_OUTPUT",
+  "timing": "Rust Instant around /usr/bin/time child and complete output capture; includes process startup and wrapper"
+}
