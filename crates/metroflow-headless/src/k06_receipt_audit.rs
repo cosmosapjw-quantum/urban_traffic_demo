@@ -63,6 +63,150 @@ fn sha(bytes: &[u8]) -> String {
 fn parse(bytes: &[u8]) -> R<Value> {
     serde_json::from_slice(bytes).map_err(|e| e.to_string())
 }
+fn exact_object_keys(v: &Value, keys: &[&str], context: &str) -> R<()> {
+    let object = v
+        .as_object()
+        .ok_or_else(|| format!("{context}: expected object"))?;
+    need(
+        object.len() == keys.len() && keys.iter().all(|key| object.contains_key(*key)),
+        format!("{context}: field set differs from the supported schema"),
+    )
+}
+
+/// Reconstruct the original registry identity from the already hash-pinned
+/// manifest; G06 cross-checks route identity only. K06 hashes path costs rebuilt
+/// from the manifest's binary64 arc costs in path order. Archived G06 cost totals
+/// predate the float_roundtrip parser change and are not its hash inputs.
+/// This sequential nominal sum is a provenance operation, not a threshold
+/// certificate; the audit's cost decisions still use outward intervals.
+/// No part of the reconstructed digest is read from target.
+fn trusted_original_registry(s: &Value, old: &Value) -> R<String> {
+    let mut runs = Vec::<([String; 2], u64, String, u64)>::new();
+    for row in array(&s["corridors"])? {
+        need(array(row)?.len() == 6, "original registry corridor tuple")?;
+        runs.push((
+            [text(&row[1])?.into(), text(&row[2])?.into()],
+            integer(&row[3])?,
+            text(&row[0])?.into(),
+            mul(integer(&row[4])?, Q)?,
+        ));
+    }
+    runs.sort_by(|a, b| (&a.0, a.1).cmp(&(&b.0, b.1)));
+    let mut declared_paths = BTreeMap::new();
+    for row in array(&s["corridor_routes"])? {
+        need(array(row)?.len() == 2, "original registry route tuple")?;
+        need(
+            declared_paths.insert(text(&row[0])?, &row[1]).is_none(),
+            "duplicate original declared route",
+        )?;
+    }
+    let checks = array(&old["original_route_checks"])?;
+    need(
+        runs.len() == 24 && checks.len() == runs.len() && declared_paths.len() == runs.len(),
+        "original registry run/path cardinality",
+    )?;
+    let mut costs = BTreeMap::new();
+    for row in array(&s["route_costs"])? {
+        need(array(row)?.len() == 2, "original registry arc cost tuple")?;
+        need(
+            costs.insert(text(&row[0])?, finite(&row[1])?).is_none(),
+            "duplicate original registry arc cost",
+        )?;
+    }
+    let mut encoded_runs = Vec::with_capacity(runs.len());
+    let mut encoded_paths = Vec::with_capacity(runs.len());
+    for ((od, departure, id, capacity), check) in runs.iter().zip(checks) {
+        need(
+            check["id"] == json!(id)
+                && check["od"] == json!(od)
+                && declared_paths
+                    .get(id.as_str())
+                    .is_some_and(|path| **path == check["path"]),
+            "historical original route differs from pinned manifest",
+        )?;
+        encoded_runs.push(json!({
+            "od":od,
+            "slot":{"id":id,"departure_s":departure,"capacity_q":capacity}
+        }));
+        let path = declared_paths[id.as_str()];
+        let mut nominal_cost_s = 0.0f64;
+        for arc in array(path)? {
+            // Deliberately preserve the original manifest -> ordered add -> JSON
+            // hash construction. Do not substitute the archived G06 total.
+            nominal_cost_s += *costs
+                .get(text(arc)?)
+                .ok_or("original registry path has no arc cost")?;
+        }
+        need(
+            nominal_cost_s.is_finite(),
+            "original registry nominal sum overflow",
+        )?;
+        encoded_paths.push(json!({
+            "id":id,"od":od,"path":path,"nominal_cost_s":nominal_cost_s
+        }));
+    }
+    let payload = json!({
+        "manifest_sha256":SOURCE_SHA,"runs":encoded_runs,"paths":encoded_paths
+    });
+    Ok(sha(
+        &serde_json::to_vec(&payload).map_err(|e| e.to_string())?
+    ))
+}
+
+fn matrix_header(result: &Value, old: &Value, original_registry: &str) -> R<()> {
+    exact_object_keys(
+        result,
+        &[
+            "arms",
+            "base_ticks_per_second",
+            "cut_gate",
+            "fleet_gate",
+            "k05_delays",
+            "model_identity",
+            "native_service_unsupported_legs",
+            "original",
+            "original_registry_sha256",
+            "original_transport_ticks",
+            "original_v03",
+            "quanta_per_person",
+            "release_accepted",
+            "schedule_gate",
+            "schema",
+            "scope",
+            "source_calendar_legs",
+            "source_cohorts",
+            "source_sha256",
+            "status",
+        ],
+        "matrix header",
+    )?;
+    // Successful detailed checks below establish the three scoped gates.
+    // They never authorize a release or any claim of dynamic completion.
+    let expected = json!({
+        "schema":"metroflow_akm3_k06_matrix_v0",
+        "status":"CONDITIONAL_TIMETABLE_WITNESS_SCOPED",
+        "scope":"fixed dedicated schedules and legal Valley paths, K05 stress samples only; not actual Valley dynamics or unrestricted assignment",
+        "model_identity":"akm3-k06-timed-transfer-registry-v0",
+        "original_v03":"BLOCKED_UNCHANGED",
+        "release_accepted":false,
+        "original_transport_ticks":0,
+        "quanta_per_person":Q,
+        "base_ticks_per_second":HZ,
+        "source_sha256":SOURCE_SHA,
+        "original_registry_sha256":original_registry,
+        "source_cohorts":153036,
+        "source_calendar_legs":old["calendar_legs"],
+        "native_service_unsupported_legs":old["source_unsupported_legs_native"],
+        "schedule_gate":true,"fleet_gate":true,"cut_gate":true
+    });
+    for (key, wanted) in expected.as_object().unwrap() {
+        need(
+            result.get(key) == Some(wanted),
+            format!("matrix header {key}: unsupported claim, source, unit, or identity"),
+        )?;
+    }
+    Ok(())
+}
 
 fn integer(v: &Value) -> R<u64> {
     if let Some(n) = v.as_u64() {
@@ -1043,8 +1187,53 @@ struct ArmResult {
 
 fn audit_arm(c: &Context, i: usize, row: &Value, original_registry: &str) -> R<ArmResult> {
     let arm = ARMS[i];
+    exact_object_keys(
+        row,
+        &["arm", "exact_scan_equal", "index_work", "receipt"],
+        "arm summary",
+    )?;
     need(text(&row["arm"])? == arm, format!("arm {i} name/order"))?;
+    need(
+        boolean(&row["exact_scan_equal"])?
+            && row["index_work"]
+                == json!({
+                    "inspected":c.source.candidates,
+                    "matched_entries":c.source.selected.iter().map(Vec::len).sum::<usize>()
+                }),
+        "arm scan/index summary",
+    )?;
     let receipt = &row["receipt"];
+    exact_object_keys(
+        receipt,
+        &[
+            "actual_cargo_delivered_g",
+            "actual_completed_trip_q",
+            "bus_physical_vehicles",
+            "conditional_only",
+            "freight",
+            "original_runs_retained_not_used",
+            "original_unchanged",
+            "other_modes",
+            "passenger",
+            "registry",
+            "registry_sha256",
+        ],
+        "receipt summary",
+    )?;
+    exact_object_keys(
+        &receipt["freight"],
+        &[
+            "conditional_assigned_g",
+            "physical_trucks",
+            "requested_g",
+            "rows",
+            "scope",
+            "selected",
+            "source_rows",
+            "unassigned_g",
+        ],
+        "freight summary",
+    )?;
     let registry: Registry = serde_json::from_value(receipt["registry"].clone())
         .map_err(|e| format!("registry shape {arm}: {e}"))?;
     need(
@@ -1267,6 +1456,19 @@ fn audit_arm(c: &Context, i: usize, row: &Value, original_registry: &str) -> R<A
             "freight ledger conservation",
         )?;
         if let Some(&slot) = chosen.get(&request.id) {
+            exact_object_keys(
+                actual,
+                &[
+                    "request",
+                    "status",
+                    "assigned_g",
+                    "unassigned_g",
+                    "loaded_run",
+                    "empty_return_run",
+                    "arrival_tick",
+                ],
+                "selected freight row",
+            )?;
             let loaded = &freight_connections[2 * slot];
             let empty = &freight_connections[2 * slot + 1];
             need(
@@ -1279,6 +1481,11 @@ fn audit_arm(c: &Context, i: usize, row: &Value, original_registry: &str) -> R<A
             )?;
             cargo = add(cargo, request.grams)?;
         } else {
+            exact_object_keys(
+                actual,
+                &["request", "status", "assigned_g", "unassigned_g"],
+                "unselected freight row",
+            )?;
             let status = c
                 .rejected
                 .get(&request.id)
@@ -1296,8 +1503,12 @@ fn audit_arm(c: &Context, i: usize, row: &Value, original_registry: &str) -> R<A
         integer(&freight["requested_g"])? == 1_000_000
             && integer(&freight["conditional_assigned_g"])? == cargo
             && integer(&freight["unassigned_g"])? == sub(1_000_000, cargo)?
-            && integer(&freight["physical_trucks"])? == 1,
-        "freight complete totals",
+            && integer(&freight["physical_trucks"])? == 1
+            && integer(&freight["source_rows"])? == c.requests.len() as u64
+            && integer(&freight["selected"])? == c.choices.len() as u64
+            && text(&freight["scope"])?
+                == "conditional service-node delivery, no doorstep or actual traffic completion",
+        "freight complete totals/scope",
     )?;
     runs.extend(freight_connections);
     let mut run_ids = HashSet::new();
@@ -1343,8 +1554,14 @@ fn audit_arm(c: &Context, i: usize, row: &Value, original_registry: &str) -> R<A
         integer(&receipt["actual_completed_trip_q"])? == 0
             && integer(&receipt["actual_cargo_delivered_g"])? == 0
             && boolean(&receipt["conditional_only"])?
-            && integer(&receipt["original_runs_retained_not_used"])? == 24,
-        "conditional-only completion boundary",
+            && boolean(&receipt["original_unchanged"])?
+            && integer(&receipt["original_runs_retained_not_used"])? == 24
+            && integer(&receipt["bus_physical_vehicles"])?
+                == expected_fleet
+                    .iter()
+                    .filter(|vehicle| vehicle.vehicle != "k06-truck")
+                    .count() as u64,
+        "conditional-only completion boundary or receipt summary",
     )?;
     need(
         receipt["other_modes"]
@@ -1395,6 +1612,8 @@ fn run(
     let result = parse(target)?;
     let c = &m["calendar"];
     let s = &m["static"];
+    let original_registry = trusted_original_registry(s, &old)?;
+    matrix_header(&result, &old, &original_registry)?;
     let g = graph(s)?;
     let acts = activities(c, s, &g)?;
     let mut decisions = Vec::new();
@@ -1424,7 +1643,6 @@ fn run(
     for (i, row) in arm_rows.iter().enumerate() {
         need(text(&row["arm"])? == ARMS[i], format!("arm {i} name/order"))?;
     }
-    let original_registry = text(&result["original_registry_sha256"])?;
     let context = Context {
         graph: g,
         groups,
@@ -1439,7 +1657,7 @@ fn run(
     };
     let arm_results: Vec<R<ArmResult>> = if workers == 1 {
         (0..6)
-            .map(|i| audit_arm(&context, i, &arm_rows[i], original_registry))
+            .map(|i| audit_arm(&context, i, &arm_rows[i], &original_registry))
             .collect()
     } else {
         let pool = rayon::ThreadPoolBuilder::new()
@@ -1449,7 +1667,7 @@ fn run(
         pool.install(|| {
             (0..6usize)
                 .into_par_iter()
-                .map(|i| audit_arm(&context, i, &arm_rows[i], original_registry))
+                .map(|i| audit_arm(&context, i, &arm_rows[i], &original_registry))
                 .collect()
         })
     };
@@ -1735,6 +1953,117 @@ mod tests {
         bad["arms"][0]["receipt"]["registry_sha256"] = json!("0".repeat(64));
         assert!(invoke(&bad).unwrap_err().contains("digest"));
     }
+    #[test]
+    fn rejects_header_claims_units_and_unknown_fields() {
+        let original = parse(&fixture()[3]).unwrap();
+        for (key, value) in [
+            ("release_accepted", json!(true)),
+            ("source_sha256", json!("0".repeat(64))),
+            ("schema", json!("metroflow_akm3_k06_matrix_v1")),
+            ("base_ticks_per_second", json!(64)),
+            ("quanta_per_person", json!(Q + 1)),
+            ("original_transport_ticks", json!(1)),
+            ("model_identity", json!("different-timetable")),
+            ("status", json!("ACTUAL_COMPLETION_VERIFIED")),
+            ("scope", json!("unrestricted actual traffic completion")),
+            ("original_v03", json!("PASSED")),
+            ("source_cohorts", json!(153035)),
+            ("source_calendar_legs", json!(918449)),
+            ("native_service_unsupported_legs", json!(0)),
+            ("schedule_gate", json!(false)),
+            ("fleet_gate", json!(false)),
+            ("cut_gate", json!(false)),
+        ] {
+            let mut bad = original.clone();
+            bad[key] = value;
+            let error = invoke(&bad).unwrap_err();
+            assert!(error.contains(key), "{key}: {error}");
+        }
+        let mut bad = original.clone();
+        bad["actual_delivery_accepted"] = json!(true);
+        assert!(invoke(&bad).unwrap_err().contains("matrix header"));
+        let mut bad = original;
+        bad.as_object_mut().unwrap().remove("release_accepted");
+        assert!(invoke(&bad).unwrap_err().contains("matrix header"));
+    }
+
+    #[test]
+    fn original_registry_identity_comes_only_from_pinned_sources() {
+        let inputs = fixture();
+        let manifest = parse(&inputs[0]).unwrap();
+        let historical = parse(&inputs[1]).unwrap();
+        assert_eq!(
+            trusted_original_registry(&manifest["static"], &historical).unwrap(),
+            "037abbd31863880f986674d86fcc3c0ee0433e3e118152d158d5bc7ac4910720"
+        );
+        let mut bad = parse(&inputs[3]).unwrap();
+        bad["original_registry_sha256"] = json!("f".repeat(64));
+        for arm in 0..6 {
+            bad["arms"][arm]["receipt"]["registry"]["original_registry_sha256"] =
+                json!("f".repeat(64));
+            rehash(&mut bad, arm);
+        }
+        // Every target registry remains internally hash-consistent. Its claimed
+        // ancestry must nevertheless fail against the independently trusted data.
+        assert!(invoke(&bad)
+            .unwrap_err()
+            .contains("original_registry_sha256"));
+    }
+
+    #[test]
+    fn rejects_summary_claims_and_phantom_cargo_fields() {
+        let original = parse(&fixture()[3]).unwrap();
+        for (pointer, value) in [
+            ("/arms/0/exact_scan_equal", json!(false)),
+            ("/arms/0/index_work/inspected", json!(153035)),
+            ("/arms/0/index_work/matched_entries", json!(37)),
+            ("/arms/0/receipt/original_unchanged", json!(false)),
+            ("/arms/0/receipt/bus_physical_vehicles", json!(25)),
+            ("/arms/0/receipt/freight/source_rows", json!(233)),
+            ("/arms/0/receipt/freight/selected", json!(9)),
+            (
+                "/arms/0/receipt/freight/scope",
+                json!("actual doorstep delivery"),
+            ),
+        ] {
+            let mut bad = original.clone();
+            *bad.pointer_mut(pointer).unwrap() = value;
+            assert!(invoke(&bad).is_err(), "accepted altered summary {pointer}");
+        }
+        for pointer in ["/arms/0", "/arms/0/receipt", "/arms/0/receipt/freight"] {
+            let mut bad = original.clone();
+            bad.pointer_mut(pointer)
+                .unwrap()
+                .as_object_mut()
+                .unwrap()
+                .insert("release_accepted".into(), json!(true));
+            assert!(invoke(&bad).is_err(), "accepted extra claim in {pointer}");
+        }
+        let rows = array(&original["arms"][0]["receipt"]["freight"]["rows"]).unwrap();
+        let unselected = rows
+            .iter()
+            .position(|row| row["assigned_g"] == json!(0))
+            .unwrap();
+        for (key, value) in [
+            ("loaded_run", json!("phantom-load")),
+            ("empty_return_run", json!("phantom-return")),
+            ("arrival_tick", json!(123)),
+            ("actual_delivery_accepted", json!(true)),
+        ] {
+            let mut bad = original.clone();
+            bad["arms"][0]["receipt"]["freight"]["rows"][unselected][key] = value;
+            assert!(invoke(&bad).unwrap_err().contains("unselected freight row"));
+        }
+        let selected = rows
+            .iter()
+            .position(|row| row["assigned_g"] != json!(0))
+            .unwrap();
+        let mut bad = original;
+        bad["arms"][0]["receipt"]["freight"]["rows"][selected]["actual_delivery_accepted"] =
+            json!(true);
+        assert!(invoke(&bad).unwrap_err().contains("selected freight row"));
+    }
+
     #[test]
     fn rejects_source_pin_and_invalid_execution_arguments() {
         let f = fixture();

@@ -1,0 +1,24 @@
+   Compiling metroflow-headless v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-headless)
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.77s
+     Running unittests src/lib.rs (target/debug/deps/metroflow_headless-b3f9ffb48017280c)
+
+running 8 tests
+test k06_receipt_audit::tests::numeric_domain_decimal_product_and_clock_boundaries ... ok
+test k06_receipt_audit::tests::rejects_source_pin_and_invalid_execution_arguments ... ok
+test k06_receipt_audit::tests::original_registry_identity_comes_only_from_pinned_sources ... ok
+test k06_receipt_audit::tests::rejects_semantic_corruptions_after_rehash ... ok
+test k06_receipt_audit::tests::rejects_incomplete_or_reordered_domains ... ok
+test k06_receipt_audit::tests::rejects_header_claims_units_and_unknown_fields ... ok
+test k06_receipt_audit::tests::complete_frozen_receipt_and_stable_worker_modes ... ok
+test k06_receipt_audit::tests::rejects_summary_claims_and_phantom_cargo_fields ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 228 filtered out; finished in 7.43s

@@ -1,0 +1,1 @@
+{"erroneously_accepted":3,"expected":"reject all three mutated targets","rows":[{"exit_code":0,"mutation":"release_claim","rejected":false},{"exit_code":0,"mutation":"source_claim","rejected":false},{"exit_code":0,"mutation":"phantom_unselected_cargo","rejected":false}]}
