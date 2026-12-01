@@ -1,0 +1,13 @@
+{
+  "hidden_release_sequence_cases": 13440,
+  "lipschitz_cells": 9032,
+  "positive_atoms": 14,
+  "scope": "rational finite test with dt=2, eps=0; proof in research note, not binary64 or full-city proof",
+  "status": "PASS_EXACT_FINITE_ASSERTIONS",
+  "streaming_moment_cases": 4480,
+  "three_atom_mass_cases": 4480,
+  "unprotected_query_counterexample": {
+    "centroid": "1",
+    "raw": "1/2"
+  }
+}
