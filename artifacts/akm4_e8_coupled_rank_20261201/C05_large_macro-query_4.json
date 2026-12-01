@@ -1,0 +1,176 @@
+{
+  "mode": "macro-query",
+  "runs": [
+    {
+      "birth": [
+        "4179904",
+        "6139329"
+      ],
+      "end_clock": "65536/5",
+      "end_rank": [
+        "8192",
+        "16384",
+        "24576",
+        "32768"
+      ],
+      "explicit_intervals": 0,
+      "explicit_rows": 0,
+      "free": [
+        "167232",
+        "150848"
+      ],
+      "length": [
+        "57344",
+        "98304"
+      ],
+      "mass": [
+        "32768",
+        "49152"
+      ],
+      "name": "long-shared-0",
+      "space": [
+        "442656",
+        "401696"
+      ],
+      "stream_sha256": null,
+      "work": {
+        "allocator_calls": 4,
+        "allocator_rounds": 4,
+        "avx2_lanes": 0,
+        "idle_jumps": 0,
+        "index_bytes": 1310848,
+        "integration_intervals": 3,
+        "runs": 4
+      }
+    },
+    {
+      "birth": [
+        "6271206",
+        "16371521/2"
+      ],
+      "end_clock": "18432",
+      "end_rank": [
+        "16384",
+        "24576",
+        "32768",
+        "40960"
+      ],
+      "explicit_intervals": 0,
+      "explicit_rows": 0,
+      "free": [
+        "150848",
+        "134464"
+      ],
+      "length": [
+        "81920",
+        "131072"
+      ],
+      "mass": [
+        "49152",
+        "65536"
+      ],
+      "name": "long-shared-1",
+      "space": [
+        "418080",
+        "368928"
+      ],
+      "stream_sha256": null,
+      "work": {
+        "allocator_calls": 4,
+        "allocator_rounds": 4,
+        "avx2_lanes": 0,
+        "idle_jumps": 0,
+        "index_bytes": 1310848,
+        "integration_intervals": 3,
+        "runs": 4
+      }
+    },
+    {
+      "birth": [
+        "8363408",
+        "10232192"
+      ],
+      "end_clock": "71680/3",
+      "end_rank": [
+        "24576",
+        "32768",
+        "40960",
+        "49152"
+      ],
+      "explicit_intervals": 0,
+      "explicit_rows": 0,
+      "free": [
+        "134464",
+        "118080"
+      ],
+      "length": [
+        "106496",
+        "163840"
+      ],
+      "mass": [
+        "65536",
+        "81920"
+      ],
+      "name": "long-shared-2",
+      "space": [
+        "393504",
+        "336160"
+      ],
+      "stream_sha256": null,
+      "work": {
+        "allocator_calls": 5,
+        "allocator_rounds": 5,
+        "avx2_lanes": 0,
+        "idle_jumps": 0,
+        "index_bytes": 1310848,
+        "integration_intervals": 4,
+        "runs": 4
+      }
+    },
+    {
+      "birth": [
+        "10456510",
+        "24557247/2"
+      ],
+      "end_clock": "88064/3",
+      "end_rank": [
+        "32768",
+        "40960",
+        "49152",
+        "57344"
+      ],
+      "explicit_intervals": 0,
+      "explicit_rows": 0,
+      "free": [
+        "118080",
+        "101696"
+      ],
+      "length": [
+        "131072",
+        "196608"
+      ],
+      "mass": [
+        "81920",
+        "98304"
+      ],
+      "name": "long-shared-3",
+      "space": [
+        "368928",
+        "303392"
+      ],
+      "stream_sha256": null,
+      "work": {
+        "allocator_calls": 5,
+        "allocator_rounds": 5,
+        "avx2_lanes": 0,
+        "idle_jumps": 0,
+        "index_bytes": 1310848,
+        "integration_intervals": 4,
+        "runs": 4
+      }
+    }
+  ],
+  "scope": "exact rational coupled rank with fixed within-tick send/receive, two destinations, four sources, immutable marked heads; not original binary64 city law",
+  "size": "large",
+  "workers": 4
+}

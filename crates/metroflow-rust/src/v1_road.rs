@@ -2077,6 +2077,79 @@ pub struct V1Road {
     research_e8_resident:bool,
     state: RoadState,
 }
+// Bounded exact consecutive-input memo. No hash or approximation; all
+// original allocation inputs and conservative footprint signature retained.
+struct E8RateKey {words:[u64;512],len:usize}
+impl E8RateKey{
+    fn new()->Self{Self{words:[0;512],len:0}}
+    fn push(&mut self,x:u64)->Option<()>{
+        *self.words.get_mut(self.len)?=x;self.len+=1;Some(())
+    }
+    fn scalar_map(&mut self,m:&BTreeMap<usize,f64>)->Option<()>{
+        self.push(m.len()as u64)?;
+        for(&i,&v)in m{self.push(i as u64)?;self.push(v.to_bits())?;}Some(())
+    }
+    fn nested_map(&mut self,m:&BTreeMap<usize,BTreeMap<usize,f64>>)->Option<()>{
+        self.push(m.len()as u64)?;
+        for(&i,row)in m{self.push(i as u64)?;self.scalar_map(row)?;}Some(())
+    }
+    fn build(road:&V1Road,beta:&BTreeMap<usize,BTreeMap<usize,f64>>,space:&BTreeMap<usize,BTreeMap<usize,f64>>,send:&BTreeMap<usize,f64>,rec:&BTreeMap<usize,f64>)->Option<Self>{
+        if beta.len()>8{return None}
+        let mut k=Self::new();k.nested_map(beta)?;k.nested_map(space)?;
+        k.scalar_map(send)?;k.scalar_map(rec)?;
+        for &i in beta.keys(){k.push(i as u64)?;k.push(road.groups[i][5].to_bits())?;}
+        Some(k)
+    }
+    fn same(&self,r:&Self)->bool{self.words[..self.len]==r.words[..r.len]}
+}
+#[derive(Default)]
+struct E8RateMemo{
+    key:Option<E8RateKey>,out:[(usize,u64);8],len:usize,
+    hits:u64,misses:u64,bypass:u64,
+    prev:[(usize,u64);8],prev_len:usize,run:u64,
+    positive_passes:u64,equal_rate_previous:u64,max_rate_run:u64,
+}
+impl E8RateMemo{
+    fn observe(&mut self,q:&BTreeMap<usize,f64>){
+        let mut next=[(0,0);8];let mut n=0;
+        for (&i,&r) in q{
+            if r>0.{
+                if n==8{self.run=0;self.prev_len=0;return}
+                next[n]=(i,r.to_bits());n+=1;
+            }
+        }
+        if n==0{self.run=0;self.prev_len=0;return}
+        self.positive_passes+=1;
+        if self.run>0&&self.prev[..self.prev_len]==next[..n]{
+            self.equal_rate_previous+=1;self.run+=1;
+        }else{self.run=1;}
+        self.prev=next;self.prev_len=n;self.max_rate_run=self.max_rate_run.max(self.run);
+    }
+    fn solve(&mut self,road:&V1Road,beta:&BTreeMap<usize,BTreeMap<usize,f64>>,space:&BTreeMap<usize,BTreeMap<usize,f64>>,send:&BTreeMap<usize,f64>,rec:&BTreeMap<usize,f64>)->CoreResult<BTreeMap<usize,f64>>{
+        let Some(k)=E8RateKey::build(road,beta,space,send,rec)else{
+            self.key=None;self.bypass+=1;let q=road.rates(beta,send,rec)?;self.observe(&q);return Ok(q)
+        };
+        if self.key.as_ref().is_some_and(|old|old.same(&k)){
+            self.hits+=1;
+            let q=self.out[..self.len].iter().map(|&(i,v)|(i,f64::from_bits(v))).collect();
+            self.observe(&q);return Ok(q)
+        }
+        self.key=None;
+        self.misses+=1;let q=road.rates(beta,send,rec)?;
+        if q.len()<=8{
+            self.len=q.len();for (k,(&i,&v))in q.iter().enumerate(){self.out[k]=(i,v.to_bits());}
+            self.key=Some(k);
+        }
+        self.observe(&q);Ok(q)
+    }
+    #[cfg(feature="native-cli")]
+    fn stats(&self)->serde_json::Value{
+        serde_json::json!({"hits":self.hits,"misses":self.misses,"bypass":self.bypass,
+            "positive_passes":self.positive_passes,"equal_rate_previous":self.equal_rate_previous,
+            "max_rate_run":self.max_rate_run,"max_key_words":512,"max_sources":8,
+            "stack_bytes":std::mem::size_of::<Self>()+std::mem::size_of::<E8RateKey>()})
+    }
+}
 // Route registry is validated before this call. A terminal successor uses n.
 // A bounded construction-only bitmap avoids quadratic scans and per-edge heaps.
 fn registered_successor_width(paths:&[Vec<usize>],n:usize)->usize{
@@ -4870,6 +4943,7 @@ impl V1Road {
         let mut resolution = EventResolutionStats::default();
         let e8_fused=cfg!(all(feature="native-cli",not(feature="python-extension")))&&std::env::var_os("METROFLOW_NATIVE_E8_FUSED_HEAD").as_deref()==Some(std::ffi::OsStr::new("1"));
         let e8_census=cfg!(all(feature="native-cli",not(feature="python-extension")))&&std::env::var_os("METROFLOW_NATIVE_E8_JUNCTION_CENSUS").as_deref()==Some(std::ffi::OsStr::new("1"));
+        let e8_memo_enabled=cfg!(all(feature="native-cli",not(feature="python-extension")))&&std::env::var_os("METROFLOW_NATIVE_E8_RATE_MEMO").as_deref()==Some(std::ffi::OsStr::new("1"));
         let mut e8_all=[0u64;16];
         for (e8_node,inc) in self.incoming.iter().enumerate() {
             // Stack-only counters, never used in the physical recurrence.
@@ -4878,6 +4952,7 @@ impl V1Road {
             // positive no-retirement, unchanged clock pair]
             let mut e8=[0u64;16];
             let e8_start_events=events.len();
+            let mut e8_memo=e8_memo_enabled.then(E8RateMemo::default);
             let mut clock = EventClock::default();
             let mut iterations = 0;
             while clock.remaining(dt) > 0. {
@@ -4898,7 +4973,7 @@ impl V1Road {
                     if e8_census{
                         for j in 0..16{e8_all[j]=e8_all[j].saturating_add(e8[j]);}
                         let positions:Vec<_>=inc.iter().map(|&i|serde_json::json!({"source":i,"position":position[i],"queue_len":queues[i].len(),"next_ready_bits":queues[i].get(position[i]).map(|p|p.1.to_bits()),"next_head_rows":queues[i].get(position[i]).map(|p|p.0.parts.len())})).collect();
-                        eprintln!("AKM4_E8_EXACT_JUNCTION {}",serde_json::json!({"time_s":t,"junction_index":e8_node,"limit":self.event_budget,"first_rejected_iteration":iterations,"clock_hi":clock.hi,"clock_lo":clock.lo,"clock_compensated":clock.active,"subulp_time_bound_s":clock.stats.processed_time_bound,"roundoff_bound_s":clock.stats.clock_roundoff_bound,"event_rows_in_node":events.len()-e8_start_events,"event_rows_all":events.len(),"counts":e8,"counts_all_completed_and_failed":e8_all,"positions":positions,"fused":e8_fused}));
+                        eprintln!("AKM4_E8_EXACT_JUNCTION {}",serde_json::json!({"time_s":t,"junction_index":e8_node,"limit":self.event_budget,"first_rejected_iteration":iterations,"clock_hi":clock.hi,"clock_lo":clock.lo,"clock_compensated":clock.active,"subulp_time_bound_s":clock.stats.processed_time_bound,"roundoff_bound_s":clock.stats.clock_roundoff_bound,"event_rows_in_node":events.len()-e8_start_events,"event_rows_all":events.len(),"counts":e8,"counts_all_completed_and_failed":e8_all,"positions":positions,"fused":e8_fused,"rate_memo":e8_memo.as_ref().map(E8RateMemo::stats)}));
                     }
                     return Err(budget("packet junction budget"));
                 }
@@ -4955,11 +5030,10 @@ impl V1Road {
                         })
                     })
                     .collect();
-                let rates: BTreeMap<usize, f64> = self
-                    .rates(&beta, &send, &rec)?
-                    .into_iter()
-                    .filter(|(_, r)| *r > 0.)
-                    .collect();
+                let q=if let Some(memo)=e8_memo.as_mut(){
+                    memo.solve(self,&beta,&beta_space,&send,&rec)?
+                }else{self.rates(&beta,&send,&rec)?};
+                let rates:BTreeMap<usize,f64>=q.into_iter().filter(|(_,r)|*r>0.).collect();
                 if rates.is_empty() {
                     if future.is_empty() {
                         if e8_census{e8[5]+=1;}
@@ -5329,6 +5403,12 @@ impl V1Road {
                 clock.check_bound()?;
             }
             resolution.merge(clock.stats);
+            #[cfg(feature="native-cli")]
+            if e8_census{
+                if let Some(memo)=e8_memo.as_ref(){
+                    if memo.positive_passes>0{eprintln!("AKM4_E8_RATE_MEMO_NODE {}",serde_json::json!({"junction_index":e8_node,"time_s":t,"stats":memo.stats()}));}
+                }
+            }
             if e8_census{for j in 0..16{e8_all[j]=e8_all[j].saturating_add(e8[j]);}}
         }
         #[cfg(feature="native-cli")]
@@ -8615,6 +8695,26 @@ mod original_weighted_fifo_physical_rates_theorem_tests {
         assert_eq!(bits(b),bits(e));assert_eq!(bits(c),bits(f));
         assert_eq!(n,8194);
         assert_eq!(m,4097,"fused observation must remove the second actual row traversal");
+    }
+    #[test]
+    fn e8_memo_requires_complete_bitwise_inputs_and_reuses_actual_rates(){
+        let road=original_source_node();let beta=heads();let mut space=beta.clone();
+        let send=BTreeMap::from([(0,10.),(1,10.),(2,4.)]);
+        let mut rec=BTreeMap::from([(0,3.),(1,5.)]);
+        let mut memo=E8RateMemo::default();
+        let bits=|q:BTreeMap<usize,f64>|q.into_iter().map(|(i,r)|(i,r.to_bits())).collect::<Vec<_>>();
+        let expected=bits(road.rates(&beta,&send,&rec).unwrap());
+        assert_eq!(bits(memo.solve(&road,&beta,&space,&send,&rec).unwrap()),expected);
+        assert_eq!(bits(memo.solve(&road,&beta,&space,&send,&rec).unwrap()),expected);
+        assert_eq!(memo.hits,1,"identical complete rate input must reuse the actual allocation");
+        // Even a physically irrelevant footprint bit change invalidates this
+        // conservative macro-signature key.
+        space.get_mut(&0).unwrap().insert(1,-0.0);
+        assert_eq!(bits(memo.solve(&road,&beta,&space,&send,&rec).unwrap()),expected);
+        assert_eq!(memo.hits,1);
+        rec.insert(0,4.);
+        assert_eq!(bits(memo.solve(&road,&beta,&space,&send,&rec).unwrap()),bits(road.rates(&beta,&send,&rec).unwrap()));
+        assert_eq!(memo.hits,1);
     }
     #[test]
     fn original_progressive_junction_exact_physical_bottleneck_prediction(){

@@ -1,5 +1,7 @@
 #[path = "e8_stage_audit/census.rs"]
 mod census;
+#[path = "e8_stage_audit/coupled.rs"]
+mod coupled;
 #[path = "e8_stage_audit/junction.rs"]
 mod junction;
 // Native exact port of tools/research/check_v03_retirement_observers_20261127.py.
@@ -223,6 +225,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         [_, m, w] if m == "oracle" => oracle(w.parse()?),
         [_, m] if m == "junction-witness" => junction::witnesses(),
         [_, m] if m == "junction-stream" => junction::stream_check(),
+        [_, m, w] if m == "coupled-static" => coupled::static_oracle(w.parse()?),
+        [_, m] if m == "coupled-input" => coupled::input(),
+        [_, m, mode, size, w] if m == "coupled-rank" => coupled::run(mode,size,w.parse()?)?,
         [_, m, mode, w] if m == "junction-rank" => junction::rank_run(mode,w.parse()?)?,
         [_, m, p, w] if m == "census" => census::run(p,w.parse()?)?,
         [_, m, mode] if m == "stage" => _metroflow_rust::e8_stage_probe(mode)?,
