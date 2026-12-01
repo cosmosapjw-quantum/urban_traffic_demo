@@ -1,0 +1,41 @@
+{
+  "identity_equal": true,
+  "canonical_equal": true,
+  "checkpoint_equal": true,
+  "ledger_equal": true,
+  "road_records_equal": true,
+  "packed": {
+    "dynamic_bytes": 425041840,
+    "egress": 9317329,
+    "enter": 2323726,
+    "history": 3590452,
+    "history_bytes": 86515232,
+    "internal": 72558,
+    "nonempty_histories": 20939,
+    "stage_bytes": [
+      67156432,
+      269272480,
+      2097696
+    ]
+  },
+  "dictionary": {
+    "dynamic_bytes": 280813880,
+    "egress": 9317329,
+    "enter": 2323726,
+    "history": 3590452,
+    "history_bytes": 86515232,
+    "internal": 72558,
+    "nonempty_histories": 20939,
+    "stage_bytes": [
+      36577768,
+      156359872,
+      1361008
+    ]
+  },
+  "sealed_blocks": [
+    9077,
+    36395,
+    283
+  ],
+  "actual_saved_bytes": 144227960
+}
