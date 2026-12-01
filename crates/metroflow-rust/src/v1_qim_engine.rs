@@ -26,6 +26,10 @@ use crate::v1_road::v1_qim_road::{QimAdmission, QimAtom, QimConfig, QimEvent, Qi
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BinaryHeap};
 
+#[path = "v1_qim_route.rs"]
+mod v1_qim_route;
+pub(crate) use v1_qim_route::{QimRouter, RouteState, RoutingSpec};
+
 pub const QIM_ENGINE_ID: &str = "qim-engine-v2";
 const GOLD: f64 = 0.618_033_988_749_894_9;
 const PLASTIC: f64 = 0.754_877_666_246_692_7;
@@ -133,6 +137,8 @@ pub(crate) struct QimRunConfig {
     pub holes_event: bool,
     pub source_event: bool,
     pub fair_merge: bool,
+    /// Dynamic route choice of car trips (None: fixed routes).
+    pub routing: Option<RoutingSpec>,
 }
 impl QimRunConfig {
     pub(crate) fn parse(spec: &str) -> CoreResult<Self> {
@@ -146,8 +152,9 @@ impl QimRunConfig {
         };
         let mut c = Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, replica: 1,
             freight: FreightPolicy::Consolidated { capacity_kg: 2000., max_stops: 20 },
-            holes_event: true, source_event: true, fair_merge: true };
+            holes_event: true, source_event: true, fair_merge: true, routing: None };
         let (mut cap, mut stops, mut legacy) = (2000f64, 20usize, false);
+        let (mut rspec, mut dynamic, mut rkeys) = (RoutingSpec::default(), false, false);
         for p in parts {
             let p = p.trim();
             if p.is_empty() {
@@ -193,6 +200,41 @@ impl QimRunConfig {
                         _ => return Err(bad("QIM spec merge must be fair or index")),
                     }
                 }
+                "routing" => {
+                    dynamic = match v {
+                        "dynamic" => true,
+                        "fixed" => false,
+                        _ => return Err(bad("QIM spec routing must be fixed or dynamic")),
+                    }
+                }
+                "route_update" => {
+                    rspec.update_s = v.parse().map_err(|_| bad("QIM spec route_update"))?;
+                    rkeys = true;
+                }
+                "route_rel" => {
+                    rspec.rel_gain = v.parse().map_err(|_| bad("QIM spec route_rel"))?;
+                    rkeys = true;
+                }
+                "route_abs" => {
+                    rspec.abs_gain = v.parse().map_err(|_| bad("QIM spec route_abs"))?;
+                    rkeys = true;
+                }
+                "route_max" => {
+                    rspec.max_switch = v.parse().map_err(|_| bad("QIM spec route_max"))?;
+                    rkeys = true;
+                }
+                "route_gap" => {
+                    rspec.min_gap_s = v.parse().map_err(|_| bad("QIM spec route_gap"))?;
+                    rkeys = true;
+                }
+                "enroute" => {
+                    rspec.enroute = match v {
+                        "on" => true,
+                        "off" => false,
+                        _ => return Err(bad("QIM spec enroute must be on or off")),
+                    };
+                    rkeys = true;
+                }
                 "capacity_kg" => cap = v.parse().map_err(|_| bad("QIM spec capacity_kg"))?,
                 "max_stops" => stops = v.parse().map_err(|_| bad("QIM spec max_stops"))?,
                 _ => return Err(bad("QIM spec: unknown option")),
@@ -205,6 +247,18 @@ impl QimRunConfig {
             return Err(bad("QIM legacy freight is defined for replica 1 only"));
         }
         c.freight = if legacy { FreightPolicy::PerSourceLegacy } else { FreightPolicy::Consolidated { capacity_kg: cap, max_stops: stops } };
+        if rkeys && !dynamic {
+            return Err(bad("QIM spec route options need routing=dynamic"));
+        }
+        if dynamic {
+            if !rspec.valid() {
+                return Err(bad("QIM spec routing parameters out of range"));
+            }
+            if c.admission != QimAdmission::WholeFootprint || c.law == QimLaw::V03Bulk {
+                return Err(bad("QIM dynamic routing needs whole-footprint admission and a queue law"));
+            }
+            c.routing = Some(rspec);
+        }
         Ok(c)
     }
     pub(crate) fn canonical(&self) -> String {
@@ -222,14 +276,19 @@ impl QimRunConfig {
             FreightPolicy::PerSourceLegacy => "freight=legacy".to_string(),
             FreightPolicy::Consolidated { capacity_kg, max_stops } => format!("freight=consolidated;capacity_kg={capacity_kg};max_stops={max_stops}"),
         };
-        format!(
+        let mut s = format!(
             "{law};w={};admission={adm};replica={};{fr};holes={};source={};merge={}",
             self.wave_speed,
             self.replica,
             if self.holes_event { "event" } else { "step" },
             if self.source_event { "event" } else { "step" },
             if self.fair_merge { "fair" } else { "index" }
-        )
+        );
+        if let Some(r) = &self.routing {
+            s.push(';');
+            s.push_str(&r.canonical());
+        }
+        s
     }
     fn identity(&self) -> String {
         let mut s = format!("{QIM_ENGINE_ID}+{QIM_ROAD_ID}+{}+{}", self.law.id(), self.admission.id());
@@ -252,6 +311,9 @@ impl QimRunConfig {
             if !self.fair_merge {
                 s.push_str("+merge-index");
             }
+        }
+        if let Some(r) = &self.routing {
+            s.push_str(&r.identity());
         }
         s
     }
@@ -424,6 +486,9 @@ pub(crate) struct QimEngine<'a> {
     pub(crate) watch_rows: Vec<Vec<f32>>,
     pub(crate) series: Vec<[f64; 9]>,
     integerization: serde_json::Value,
+    /// Dynamic route choice (spec routing=dynamic), or link-cost observation for exports.
+    router: Option<QimRouter>,
+    route: Option<RouteState>,
 }
 
 impl<'a> QimEngine<'a> {
@@ -525,6 +590,8 @@ impl<'a> QimEngine<'a> {
             watch_rows: Vec::new(),
             series: Vec::new(),
             integerization: serde_json::Value::Null,
+            router: None,
+            route: None,
         };
         s.integerize(&freight)?;
         Ok(s)
@@ -1097,6 +1164,9 @@ impl<'a> QimEngine<'a> {
         while self.road_state.t < end_s - 1e-9 {
             let t = self.road_state.t;
             let started = Instant::now();
+            if self.route.is_some() {
+                self.route_refresh(t);
+            }
             let mut offers: Vec<QimAtom> = Vec::new();
             let mut due: Vec<(f64, u8, u32)> = Vec::new();
             // qim-engine-v2 with event-time sources: every event of the coming step is handled
@@ -1115,6 +1185,9 @@ impl<'a> QimEngine<'a> {
                 let te = te.max(t);
                 match Ev::from(ev) {
                     Ev::Offer => {
+                        if self.vtrips[id as usize].mode == 0 && self.routing_active() {
+                            self.route_departure(id, te);
+                        }
                         let v = &mut self.vtrips[id as usize];
                         v.offered = te;
                         offers.push(QimAtom { id, tag: v.tag, offset: 0, mass: 1.0, birth: v.release.min(te), target: t, enter: t });
@@ -1212,11 +1285,19 @@ impl<'a> QimEngine<'a> {
                 }
             }
             let mut sinks: Vec<QimEvent> = Vec::new();
+            let mut moves: Vec<QimEvent> = Vec::new();
+            let observe = self.route.is_some();
             let stats: QimTickStats = self.road.qim_step(&mut self.road_state, self.dt, offers, &mut |e| {
                 if e.to.is_none() {
                     sinks.push(e)
                 }
+                if observe {
+                    moves.push(e)
+                }
             })?;
+            if observe {
+                self.route_after_step(&moves)?;
+            }
             for e in sinks {
                 let id = e.atom.id as usize;
                 self.vtrips[id].exit = e.end;
@@ -1273,6 +1354,7 @@ impl<'a> QimEngine<'a> {
         if offered != exited + on_road as u64 {
             return Err(bad("QIM vehicle ledger: offered != exited + on road"));
         }
+        self.route_check()?;
         Ok(())
     }
 
@@ -1291,7 +1373,8 @@ impl<'a> QimEngine<'a> {
         u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2));
         f(&mut b, self.road_state.wave_speed);
         f(&mut b, self.road_state.scale);
-        u(&mut b, self.road_state.extra_routes.len() as u64);
+        // Route extension built from the manifest; dynamic routes are encoded in the routing section.
+        u(&mut b, self.route.as_ref().filter(|r| r.active).map_or(self.road_state.extra_routes.len(), |r| r.static_ext) as u64);
         u(&mut b, self.tours.len() as u64);
         f(&mut b, self.road_state.t);
         for x in self.road_state.totals {
@@ -1393,6 +1476,7 @@ impl<'a> QimEngine<'a> {
             f(&mut b, *kg);
             f(&mut b, *done);
         }
+        self.route_encode(&mut b);
         b
     }
 
@@ -1517,6 +1601,12 @@ impl<'a> QimEngine<'a> {
         let nc = r.len(lim)?;
         if nc != self.consignment_kg.len() { return Err(bad("QIM state consignment count")); }
         for k in 0..nc { self.consignment_kg[k] = r.f()?; self.consignment_done[k] = r.f()?; }
+        let dynamic_routes = self.route_decode(bytes, &mut r.i)?;
+        if !dynamic_routes.is_empty() {
+            let mut ext = (*rs.extra_routes).clone();
+            ext.extend(dynamic_routes);
+            rs.extra_routes = Arc::new(ext);
+        }
         if r.i != bytes.len() { return Err(bad("QIM state trailing bytes")); }
         self.road_state = rs;
         self.vtrips = vtrips;
@@ -1687,11 +1777,30 @@ fn sha256_hex(bytes: &[u8]) -> String {
 pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str) -> CoreResult<serde_json::Value> {
     let cfg = QimRunConfig::parse(law)?;
     let mut routing = QimRouting::from_manifest(&manifest)?;
+    // Route choice, or link-cost observation for the exports: METROFLOW_QIM_OD_TIMES=t1,t2,...
+    // with METROFLOW_QIM_OD_OUT=path (time-dependent OD costs between route origins and
+    // destinations), METROFLOW_QIM_TRIP_TABLE=path with METROFLOW_QIM_TRIP_CELLS=c1,c2,...
+    let od_times: Vec<f64> = match std::env::var("METROFLOW_QIM_OD_TIMES") {
+        Ok(s) => s
+            .split(',')
+            .filter(|x| !x.trim().is_empty())
+            .map(|x| x.trim().parse::<f64>().map_err(|_| bad("METROFLOW_QIM_OD_TIMES")))
+            .collect::<CoreResult<Vec<_>>>()?,
+        Err(_) => Vec::new(),
+    };
+    let router = if cfg.routing.is_some() || !od_times.is_empty() || std::env::var("METROFLOW_QIM_TRIP_TABLE").is_ok() {
+        Some(QimRouter::from_manifest(&manifest)?)
+    } else {
+        None
+    };
     let build_started = Instant::now();
     let (engine, calendar_legs, calendar_totals) = build_native_input(manifest, 1)?;
     let original_build_s = build_started.elapsed().as_secs_f64();
     let init_started = Instant::now();
     let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
+    if let Some(router) = router {
+        q.attach_routing(router, cfg.routing.clone(), od_times)?;
+    }
     let init_s = init_started.elapsed().as_secs_f64();
     // Diagnostics for G4: METROFLOW_QIM_WATCH_UPSTREAM=<cell index>:<hops> records the load of
     // the cell and of the cells upstream of it on registered routes after every step.
@@ -1745,6 +1854,22 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
     digests.push(serde_json::json!({"time_s": end_s, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes),
         "jam_census": q.road.qim_jam_census(&q.road_state), "stuck_census": q.road.qim_stuck_census(&q.road_state)}));
     let mut report = q.report();
+    if q.route.is_some() {
+        report["route_choice"] = q.route_report();
+    }
+    if let Ok(p) = std::env::var("METROFLOW_QIM_TRIP_TABLE") {
+        let watch: Vec<usize> = std::env::var("METROFLOW_QIM_TRIP_CELLS")
+            .ok()
+            .map(|s| s.split(',').filter_map(|x| x.trim().parse().ok()).collect())
+            .unwrap_or_default();
+        if watch.len() > 64 {
+            return Err(bad("METROFLOW_QIM_TRIP_CELLS: at most 64 cells"));
+        }
+        std::fs::write(&p, q.trip_table_csv(&watch)).map_err(|e| bad(e.to_string()))?;
+    }
+    if let Ok(p) = std::env::var("METROFLOW_QIM_OD_OUT") {
+        std::fs::write(&p, q.od_csv()).map_err(|e| bad(e.to_string()))?;
+    }
     report["original_identity"] = serde_json::json!(engine.identity);
     report["calendar_legs"] = serde_json::json!(calendar_legs);
     report["calendar_totals_fluid"] = serde_json::json!([calendar_totals.0, calendar_totals.1, calendar_totals.2]);
@@ -1781,8 +1906,12 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
 pub fn qim_save_state(manifest: serde_json::Value, at_s: f64, law: &str, path: &str) -> CoreResult<serde_json::Value> {
     let cfg = QimRunConfig::parse(law)?;
     let mut routing = QimRouting::from_manifest(&manifest)?;
+    let router = if cfg.routing.is_some() { Some(QimRouter::from_manifest(&manifest)?) } else { None };
     let (engine, _, _) = build_native_input(manifest, 1)?;
     let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
+    if let Some(router) = router {
+        q.attach_routing(router, cfg.routing.clone(), Vec::new())?;
+    }
     let mut wall = 0.;
     q.advance(at_s, &mut wall)?;
     q.check()?;
@@ -1797,8 +1926,12 @@ pub fn qim_save_state(manifest: serde_json::Value, at_s: f64, law: &str, path: &
 pub fn qim_resume_state(manifest: serde_json::Value, path: &str, end_s: f64, law: &str) -> CoreResult<serde_json::Value> {
     let cfg = QimRunConfig::parse(law)?;
     let mut routing = QimRouting::from_manifest(&manifest)?;
+    let router = if cfg.routing.is_some() { Some(QimRouter::from_manifest(&manifest)?) } else { None };
     let (engine, _, _) = build_native_input(manifest, 1)?;
     let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
+    if let Some(router) = router {
+        q.attach_routing(router, cfg.routing.clone(), Vec::new())?;
+    }
     let bytes = std::fs::read(path).map_err(|e| bad(e.to_string()))?;
     q.decode(&bytes)?;
     let reencoded = q.encode();
@@ -1811,9 +1944,106 @@ pub fn qim_resume_state(manifest: serde_json::Value, path: &str, end_s: f64, law
     q.check()?;
     let out = q.encode();
     let mut report = q.report();
+    if q.route.is_some() {
+        report["route_choice"] = q.route_report();
+    }
     report["resumed_from_s"] = serde_json::json!(start);
     report["resumed_state_sha256"] = serde_json::json!(sha256_hex(&bytes));
     report["state_digests"] = serde_json::json!([{"time_s": end_s, "state_bytes": out.len(), "sha256": sha256_hex(&out)}]);
     report["timing_s"] = serde_json::json!({"simulation": wall});
     Ok(report)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn valley_manifest() -> Option<serde_json::Value> {
+        let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json");
+        serde_json::from_slice(&std::fs::read(p).ok()?).ok()
+    }
+
+    /// Freight tour builder contract on the Valley day, for the default policy (2,000 kg, 20 stops)
+    /// and a 1 kg / 3-stop policy that forces splits of consignments and merges of several
+    /// consignments into one truck: (i) every truck load is within the capacity and every tour has
+    /// at most max_stops legs; (ii) a tour departs no earlier than every consignment it carries is
+    /// ready; (iii) every leg ends at the stop node of its consignments and consecutive legs connect
+    /// (head node of a leg's last link = tail node of the next leg's first link); (iv) every
+    /// consignment's cargo is carried exactly once over all parts; (v) after a fresh-process restart
+    /// with trucks in flight the run continues bit for bit; (vi) by the end of the day every truck
+    /// has completed its tour and every consignment is delivered, no earlier than it was ready.
+    #[test]
+    fn qim_freight_tour_builder_contract() {
+        let Some(manifest) = valley_manifest() else {
+            eprintln!("Valley manifest missing; freight tour test skipped");
+            return;
+        };
+        let router = QimRouter::from_manifest(&manifest).unwrap();
+        let (engine, _, _) = build_native_input(manifest.clone(), 1).unwrap();
+        for (cap, stops) in [(2000.0f64, 20usize), (1.0, 3)] {
+            let cfg = QimRunConfig::parse(&format!("kinematic-wave;capacity_kg={cap};max_stops={stops}")).unwrap();
+            let mut routing = QimRouting::from_manifest(&manifest).unwrap();
+            let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing)).unwrap();
+            let ext = q.road_state.extra_routes.clone();
+            let mut carried = vec![0f64; q.consignments.len()];
+            let mut parts_of = vec![0usize; q.consignments.len()];
+            let (mut merged_legs, mut multi_leg_tours) = (0usize, 0usize);
+            for t in &q.tours {
+                let load: f64 = t.legs.iter().flat_map(|l| l.parts.iter().map(|p| p.1)).sum();
+                assert!(load <= cap * (1. + 1e-9) + 1e-12, "truck load {load} above capacity {cap}");
+                assert!(!t.legs.is_empty() && t.legs.len() <= stops);
+                multi_leg_tours += (t.legs.len() > 1) as usize;
+                for (k, l) in t.legs.iter().enumerate() {
+                    let p = q.road.qim_path_ext(&ext, l.tag);
+                    let last = *p.last().unwrap();
+                    merged_legs += (l.parts.len() > 1) as usize;
+                    for &(c, w) in &l.parts {
+                        let c = c as usize;
+                        assert!(t.depart >= q.consignments[c].ready - 1e-9, "tour departs before its cargo is ready");
+                        assert_eq!(router.nodes[router.head[last] as usize], q.consignments[c].node, "leg does not end at its stop");
+                        carried[c] += w;
+                        parts_of[c] += 1;
+                    }
+                    if k > 0 {
+                        let a = *q.road.qim_path_ext(&ext, t.legs[k - 1].tag).last().unwrap();
+                        assert_eq!(router.head[a], router.tail[p[0]], "consecutive tour legs do not connect");
+                    }
+                }
+            }
+            for (c, w) in q.consignments.iter().zip(&carried) {
+                assert!((c.cargo - w).abs() <= 1e-9 * c.cargo.max(1.), "consignment cargo {} carried {}", c.cargo, w);
+            }
+            let split = parts_of.iter().filter(|&&n| n > 1).count();
+            println!("QIM_FREIGHT cap={cap} stops={stops} consignments={} tours={} multi_leg_tours={multi_leg_tours} merged_legs={merged_legs} split_consignments={split}",
+                q.consignments.len(), q.tours.len());
+            if cap < 2. {
+                assert!(split > 0 && merged_legs > 0, "the small-capacity policy must split and merge");
+            }
+            // Restart with trucks in flight.
+            let mut wall = 0.;
+            let mut t = 21600.;
+            q.advance(t, &mut wall).unwrap();
+            while !(q.trucks_dispatched > q.trucks_completed) && t < 80000. {
+                t += 600.;
+                q.advance(t, &mut wall).unwrap();
+            }
+            assert!(q.trucks_dispatched > q.trucks_completed, "no truck in flight before 80,000 s");
+            let bytes = q.encode();
+            let mut routing2 = QimRouting::from_manifest(&manifest).unwrap();
+            let mut q2 = QimEngine::new(&engine, &cfg, Some(&mut routing2)).unwrap();
+            q2.decode(&bytes).unwrap();
+            assert_eq!(q2.encode(), bytes);
+            q.advance(86400., &mut wall).unwrap();
+            q2.advance(86400., &mut wall).unwrap();
+            assert_eq!(q.encode(), q2.encode(), "restart with trucks in flight diverges");
+            assert_eq!(q.trucks_completed, q.trucks_dispatched);
+            for (k, c) in q.consignments.iter().enumerate() {
+                if c.cargo > 0. {
+                    assert!((c.cargo - q.consignment_kg[k]).abs() <= 1e-6 * c.cargo.max(1.), "consignment {k} not delivered");
+                    assert!(q.consignment_done[k].is_finite() && q.consignment_done[k] >= c.ready, "consignment {k} completion time");
+                }
+            }
+        }
+    }
 }
