@@ -1,0 +1,4 @@
+test v1_engine::v1_qim_engine::tests::qim_freight_tour_builder_contract ... ok
+
+test result: ok. 43 passed; 0 failed; 2 ignored; 0 measured; 378 filtered out; finished in 25.03s
+

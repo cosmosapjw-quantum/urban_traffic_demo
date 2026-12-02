@@ -290,3 +290,60 @@ pub fn scan(root: &std::path::Path, workers: usize) -> Result<Batch, String> {
         files: results,
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::{json, Value};
+
+    fn fixture() -> Value {
+        json!({"full":{"schema":"qim_access_full_v1","end_s":86400,"tau_s":1200,"budgets_s":[1800,2700],
+          "total_opportunities":10, "rows":[
+            {"block":"A","residents":4,"no_observation":false,"requested":3,"completed":1,"unreachable":1,
+             "unfinished":1,"unsupported":0,"stranded":1,"within_budget":[1,1],
+             "completion_probability":1.0/3.0,"budget_probability":[1.0/3.0,1.0/3.0],
+             "impedance_mean":1.0/6.0,"impedance_se":(1.0_f64/54.0).sqrt(),
+             "median_full_s":null,"conditional_mean_s":1200.0_f64*2.0_f64.ln()},
+            {"block":"B","residents":0,"no_observation":true,"requested":0}],
+          "totals":{"requested":3,"completed":1,"unreachable":1,"unfinished":1,"unsupported":0,"stranded":1}}})
+    }
+    fn checked(v: &Value) -> Result<Summary, String> {
+        audit(serde_json::to_vec(v).unwrap().as_slice())
+    }
+    #[test]
+    fn qim_access_sparse_rows_and_moments() {
+        let v = fixture();
+        assert_eq!(
+            checked(&v).unwrap(),
+            Summary {
+                rows: 2,
+                residents: 4,
+                requested: 3,
+                completed: 1
+            }
+        );
+        for (key, invalid) in [
+            ("completed", json!(2)),
+            ("stranded", json!(2)),
+            ("impedance_mean", json!(0.5)),
+            ("impedance_se", json!(0.0)),
+            ("median_full_s", json!(10)),
+            ("within_budget", json!([1, 0])),
+            ("completion_probability", json!(1)),
+            ("requested", json!(2.5)),
+        ] {
+            let mut b = v.clone();
+            b["full"]["rows"][0][key] = invalid;
+            assert!(checked(&b).is_err(), "{key}");
+        }
+        let mut b = v.clone();
+        b["full"]["rows"][1]["block"] = json!("A");
+        assert!(checked(&b).is_err());
+        let mut b = v.clone();
+        b["full"]["rows"][1]["impedance_mean"] = json!(0.0);
+        assert!(checked(&b).is_err());
+        let mut b = v.clone();
+        b["full"]["totals"]["requested"] = json!(4);
+        assert!(checked(&b).is_err());
+    }
+}
