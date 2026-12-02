@@ -176,3 +176,8 @@ required-features = ["akm-research"]
 name = "metroflow-e8-stage-audit"
 path = "src/bin/metroflow-e8-stage-audit.rs"
 required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-access-audit"
+path = "src/bin/metroflow-qim-access-audit.rs"
+required-features = ["native-cli"]

@@ -56,7 +56,13 @@ fn count(x: f64) -> Result<u64, String> {
 fn counts(c: &Counts, sparse: bool) -> Result<[u64; FATES], String> {
     let mut v = [0; FATES];
     v[0] = count(c.requested)?;
-    for (out, x) in v[1..].iter_mut().zip([c.completed,c.unreachable,c.unfinished,c.unsupported,c.stranded]) {
+    for (out, x) in v[1..].iter_mut().zip([
+        c.completed,
+        c.unreachable,
+        c.unfinished,
+        c.unsupported,
+        c.stranded,
+    ]) {
         *out = match x {
             Some(x) => count(x)?,
             None if sparse => 0,
@@ -70,12 +76,15 @@ fn counts(c: &Counts, sparse: bool) -> Result<[u64; FATES], String> {
 }
 
 fn add(a: &mut u64, b: u64) -> Result<(), String> {
-    *a = a.checked_add(b).filter(|&n| n <= COUNT_MAX).ok_or("aggregate count out of range")?;
+    *a = a
+        .checked_add(b)
+        .filter(|&n| n <= COUNT_MAX)
+        .ok_or("aggregate count out of range")?;
     Ok(())
 }
 
 fn probability(x: Option<f64>, reference: f64) -> bool {
-    x.is_some_and(|v| v.is_finite() && (v-reference).abs() <= TOL)
+    x.is_some_and(|v| v.is_finite() && (v - reference).abs() <= TOL)
 }
 
 fn validate_row(row: &Row, budgets: [f64; 2]) -> Result<[u64; FATES], String> {
@@ -85,9 +94,13 @@ fn validate_row(row: &Row, budgets: [f64; 2]) -> Result<[u64; FATES], String> {
     }
     if row.no_observation {
         if row.within_budget.is_some_and(|b| b != [0.0, 0.0])
-            || row.median_full_s.is_some() || row.conditional_mean_s.is_some()
-            || row.impedance_mean.is_some() || row.impedance_se.is_some()
-            || row.completion_probability.is_some() || row.budget_probability.is_some() {
+            || row.median_full_s.is_some()
+            || row.conditional_mean_s.is_some()
+            || row.impedance_mean.is_some()
+            || row.impedance_se.is_some()
+            || row.completion_probability.is_some()
+            || row.budget_probability.is_some()
+        {
             return Err("zero-request row has an observation".into());
         }
         return Ok(c);
@@ -100,28 +113,44 @@ fn validate_row(row: &Row, budgets: [f64; 2]) -> Result<[u64; FATES], String> {
     let r = c[0] as f64;
     let p = c[1] as f64 / r;
     let bp = row.budget_probability.ok_or("missing budget probability")?;
-    if !probability(row.completion_probability,p) || !probability(Some(bp[0]), b[0] as f64/r)
-        || !probability(Some(bp[1]), b[1] as f64/r) {
+    if !probability(row.completion_probability, p)
+        || !probability(Some(bp[0]), b[0] as f64 / r)
+        || !probability(Some(bp[1]), b[1] as f64 / r)
+    {
         return Err("probability/denominator mismatch".into());
     }
     let mu = row.impedance_mean.ok_or("missing impedance")?;
     let se = row.impedance_se.ok_or("missing impedance SE")?;
-    let var = se*se*r;
-    let lo = if p > 0.0 { mu*mu*(1.0/p-1.0) } else { 0.0 };
-    if !mu.is_finite() || !se.is_finite() || !var.is_finite() || se < 0.0
-        || mu < -TOL || mu > p+TOL || var < lo-TOL || var > mu*(1.0-mu)+TOL {
+    let var = se * se * r;
+    let lo = if p > 0.0 {
+        mu * mu * (1.0 / p - 1.0)
+    } else {
+        0.0
+    };
+    if !mu.is_finite()
+        || !se.is_finite()
+        || !var.is_finite()
+        || se < 0.0
+        || mu < -TOL
+        || mu > p + TOL
+        || var < lo - TOL
+        || var > mu * (1.0 - mu) + TOL
+    {
         return Err("impedance moment bounds".into());
     }
     let rank = c[0].div_ceil(2);
     match row.median_full_s {
-        Some(m) if m.is_finite() && m >= 0.0 && c[1] >= rank
-            && (0..2).all(|i| (m <= budgets[i]) == (b[i] >= rank)) => {},
-        None if c[1] < rank => {},
+        Some(m)
+            if m.is_finite()
+                && m >= 0.0
+                && c[1] >= rank
+                && (0..2).all(|i| (m <= budgets[i]) == (b[i] >= rank)) => {}
+        None if c[1] < rank => {}
         _ => return Err("full median rank/budget mismatch".into()),
     }
     match row.conditional_mean_s {
-        Some(m) if m.is_finite() && m >= 0.0 && c[1] > 0 => {},
-        None if c[1] == 0 => {},
+        Some(m) if m.is_finite() && m >= 0.0 && c[1] > 0 => {}
+        None if c[1] == 0 => {}
         _ => return Err("conditional mean availability".into()),
     }
     Ok(c)
@@ -136,10 +165,17 @@ pub struct Summary {
 }
 
 pub fn audit(reader: impl Read) -> Result<Summary, String> {
-    let f = serde_json::from_reader::<_,Record>(reader).map_err(|e| e.to_string())?.full;
-    if f.schema != "qim_access_full_v1" || !f.end_s.is_finite() || (f.end_s-86400.0).abs()>1e-6
-        || !f.tau_s.is_finite() || f.tau_s <= 0.0
-        || !f.budgets_s.iter().all(|b| b.is_finite() && *b>=0.0) || f.budgets_s[0]>f.budgets_s[1] {
+    let f = serde_json::from_reader::<_, Record>(reader)
+        .map_err(|e| e.to_string())?
+        .full;
+    if f.schema != "qim_access_full_v1"
+        || !f.end_s.is_finite()
+        || (f.end_s - 86400.0).abs() > 1e-6
+        || !f.tau_s.is_finite()
+        || f.tau_s <= 0.0
+        || !f.budgets_s.iter().all(|b| b.is_finite() && *b >= 0.0)
+        || f.budgets_s[0] > f.budgets_s[1]
+    {
         return Err("invalid full-day schema/time/budgets".into());
     }
     let jobs = count(f.total_opportunities)? as f64;
@@ -150,14 +186,25 @@ pub fn audit(reader: impl Read) -> Result<Summary, String> {
         if row.block.is_empty() || !seen.insert(&row.block) {
             return Err(format!("duplicate or missing block {}", row.block));
         }
-        let c = validate_row(row,f.budgets_s).map_err(|e| format!("block {}: {e}",row.block))?;
-        add(&mut p,count(row.residents)?)?;
-        for (a,b) in totals.iter_mut().zip(c) { add(a,b)?; }
+        let c = validate_row(row, f.budgets_s).map_err(|e| format!("block {}: {e}", row.block))?;
+        add(&mut p, count(row.residents)?)?;
+        for (a, b) in totals.iter_mut().zip(c) {
+            add(a, b)?;
+        }
     }
-    if totals != counts(&f.totals,false)? { return Err("city totals mismatch".into()); }
-    let want = (0.5*p as f64).min(jobs)+(0.2*p as f64).min(jobs);
-    if (totals[0] as f64-want).abs()>1.0+1e-9 { return Err("calendar request count mismatch".into()); }
-    Ok(Summary { rows: f.rows.len(), residents:p, requested:totals[0], completed:totals[1] })
+    if totals != counts(&f.totals, false)? {
+        return Err("city totals mismatch".into());
+    }
+    let want = (0.5 * p as f64).min(jobs) + (0.2 * p as f64).min(jobs);
+    if (totals[0] as f64 - want).abs() > 1.0 + 1e-9 {
+        return Err("calendar request count mismatch".into());
+    }
+    Ok(Summary {
+        rows: f.rows.len(),
+        residents: p,
+        requested: totals[0],
+        completed: totals[1],
+    })
 }
 
 #[derive(Debug, Serialize, PartialEq, Eq)]
@@ -178,38 +225,68 @@ pub struct Batch {
 pub fn scan(root: &std::path::Path, workers: usize) -> Result<Batch, String> {
     use rayon::prelude::*;
     use std::fs;
-    if workers == 0 { return Err("worker count must be positive".into()); }
+    if workers == 0 {
+        return Err("worker count must be positive".into());
+    }
     let mut files = Vec::new();
     for dir in fs::read_dir(root).map_err(|e| e.to_string())? {
         let dir = dir.map_err(|e| e.to_string())?;
-        if !dir.file_type().map_err(|e| e.to_string())?.is_dir() { continue; }
+        if !dir.file_type().map_err(|e| e.to_string())?.is_dir() {
+            continue;
+        }
         for file in fs::read_dir(dir.path()).map_err(|e| e.to_string())? {
             let file = file.map_err(|e| e.to_string())?;
             let name = file.file_name();
             let name = name.to_string_lossy();
-            if name.strip_prefix("access_").and_then(|s|s.strip_suffix(".json"))
-                .is_some_and(|s|!s.is_empty() && s.bytes().all(|b|b.is_ascii_digit())) {
+            if name
+                .strip_prefix("access_")
+                .and_then(|s| s.strip_suffix(".json"))
+                .is_some_and(|s| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit()))
+            {
                 files.push(file.path());
             }
         }
     }
     files.sort_unstable();
-    if files.is_empty() { return Err("no access records".into()); }
+    if files.is_empty() {
+        return Err("no access records".into());
+    }
     let run = |path: &std::path::PathBuf| {
-        let result = fs::File::open(path).map_err(|e| e.to_string())
+        let result = fs::File::open(path)
+            .map_err(|e| e.to_string())
             .and_then(|f| audit(std::io::BufReader::new(f)));
-        let (summary,error) = match result { Ok(s)=>(Some(s),None),Err(e)=>(None,Some(e)) };
-        FileAudit { path:path.strip_prefix(root).unwrap_or(path).to_string_lossy().into_owned(), summary,error }
+        let (summary, error) = match result {
+            Ok(s) => (Some(s), None),
+            Err(e) => (None, Some(e)),
+        };
+        FileAudit {
+            path: path
+                .strip_prefix(root)
+                .unwrap_or(path)
+                .to_string_lossy()
+                .into_owned(),
+            summary,
+            error,
+        }
     };
     // Indexed collection gives stable output order and never merges floating sums across workers.
-    let results: Vec<FileAudit> = if workers==1 {
+    let results: Vec<FileAudit> = if workers == 1 {
         files.iter().map(run).collect()
     } else {
-        rayon::ThreadPoolBuilder::new().num_threads(workers).build().map_err(|e|e.to_string())?
-            .install(||files.par_iter().map(run).collect())
+        rayon::ThreadPoolBuilder::new()
+            .num_threads(workers)
+            .build()
+            .map_err(|e| e.to_string())?
+            .install(|| files.par_iter().map(run).collect())
     };
-    Ok(Batch { records:results.len(),
-        violations:results.iter().filter(|r|r.error.is_some()).count(),
-        rows:results.iter().filter_map(|r|r.summary.as_ref()).map(|r|r.rows).sum(),
-        files:results })
+    Ok(Batch {
+        records: results.len(),
+        violations: results.iter().filter(|r| r.error.is_some()).count(),
+        rows: results
+            .iter()
+            .filter_map(|r| r.summary.as_ref())
+            .map(|r| r.rows)
+            .sum(),
+        files: results,
+    })
 }
