@@ -578,6 +578,19 @@ pub fn prepare(root: &Path, matrix: &Matrix, case: &Case, manifest: &Value, serv
     prepare_lineage(root, matrix, case, manifest, service, bridge_urban, None)
 }
 
+/// `prepare_lineage` with stop-to-stop bus detours around the manifest's announced closures.
+pub fn prepare_lineage_detour(
+    root: &Path,
+    matrix: &Matrix,
+    case: &Case,
+    manifest: &Value,
+    service: Service,
+    bridge_urban: bool,
+    lineage: Option<(&Value, &Value)>,
+) -> CoreResult<Value> {
+    prepare_inner(root, matrix, case, manifest, service, bridge_urban, lineage, true)
+}
+
 /// Doors (block -> door node index) of a manifest's activity rows.
 fn manifest_doors(st: &Value, node_ix: &HashMap<&str, usize>) -> CoreResult<BTreeMap<String, usize>> {
     let acts: Vec<Value> = serde_json::from_value(st["activities"].clone()).map_err(je)?;
@@ -608,6 +621,20 @@ pub fn prepare_lineage(
     service: Service,
     bridge_urban: bool,
     lineage: Option<(&Value, &Value)>,
+) -> CoreResult<Value> {
+    prepare_inner(root, matrix, case, manifest, service, bridge_urban, lineage, false)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn prepare_inner(
+    root: &Path,
+    matrix: &Matrix,
+    case: &Case,
+    manifest: &Value,
+    service: Service,
+    bridge_urban: bool,
+    lineage: Option<(&Value, &Value)>,
+    detour: bool,
 ) -> CoreResult<Value> {
     let city = frozen_city::load(root, case, matrix.population)?;
     let raw = raw_city(root, case)?;
@@ -773,10 +800,47 @@ pub fn prepare_lineage(
             (l, d)
         }
     };
+    // Announced closures (static windows with factor 0) and, with `detour`, a stop-to-stop detour
+    // for every bus leg through a closed cell: the shortest legal road path between the same two
+    // stops avoiding every closed cell. Stops, their order, the runs and their vehicles stay; a leg
+    // without such a path keeps its route (an exact service interruption while it is closed).
+    let mut closures: Vec<(usize, f64, f64)> = Vec::new();
+    let mut detours: Vec<Vec<(usize, Vec<usize>)>> = vec![Vec::new(); lines.len()];
+    let mut interrupted: Vec<Vec<usize>> = vec![Vec::new(); lines.len()];
+    if detour {
+        let wins: Vec<(f64, f64, f64, f64)> = serde_json::from_value(st["windows"].clone()).map_err(je)?;
+        for w in &wins {
+            if w.3 == 0. {
+                closures.push((w.0 as usize, w.1, w.2));
+            }
+        }
+        let closed: HashSet<usize> = closures.iter().map(|c| c.0).collect();
+        if !closed.is_empty() {
+            let keep: Vec<usize> = (0..arcs.len()).filter(|&i| net.link_ix.get(arcs[i].0.as_str()).map_or(false, |c| !closed.contains(c))).collect();
+            let arcs_d: Vec<(String, String, String)> = keep.iter().map(|&i| arcs[i].clone()).collect();
+            let costs_d: Vec<f64> = keep.iter().map(|&i| cost_map.get(arcs[i].0.as_str()).copied().unwrap_or(f64::INFINITY)).collect();
+            let open = |x: &str| net.link_ix.get(x).map_or(false, |c| !closed.contains(c));
+            let turns_d: Vec<(String, String)> = turns_s.iter().filter(|(a, b)| open(a) && open(b)).cloned().collect();
+            let mut gd = V1RoutingGraph::new(arcs_d, costs_d, Some(turns_d), 8)?;
+            for (li, l) in lines.iter().enumerate() {
+                for (k, leg) in l.legs.iter().enumerate() {
+                    if !leg.iter().any(|c| closed.contains(c)) {
+                        continue;
+                    }
+                    let (a, b) = (ids[l.stops[k]], ids[l.stops[k + 1]]);
+                    let found = gd.search_inner(a, b, 1, 4000).map_err(bad)?.0.into_iter().find(|p| !p.is_empty());
+                    match found.map(|p| net.ids(&p)).transpose()? {
+                        Some(cells) if net.check_leg(&cells, a, b).is_ok() && !cells.iter().any(|c| closed.contains(c)) => detours[li].push((k, cells)),
+                        _ => interrupted[li].push(k),
+                    }
+                }
+            }
+        }
+    }
     let mut lines_json = Vec::new();
     let mut stop_nodes = BTreeSet::new();
     let (mut runs, mut bus_km) = (0usize, 0f64);
-    for l in &lines {
+    for (li, l) in lines.iter().enumerate() {
         let mut sched = vec![0.];
         let mut t = 0.;
         for (k, leg) in l.legs.iter().enumerate() {
@@ -789,8 +853,13 @@ pub fn prepare_lineage(
         stop_nodes.extend(l.stops.iter().copied());
         runs += l.departures.len();
         bus_km += l.departures.len() as f64 * l.legs.iter().flatten().map(|&c| net.length[c]).sum::<f64>() / 1000.;
-        lines_json.push(json!({"id": l.id, "stops": l.stops, "legs": l.legs, "sched_s": sched, "departures": l.departures,
-            "capacity": l.capacity, "dwell_base_s": l.dwell, "board_s": BOARD_S, "alight_s": ALIGHT_S}));
+        let mut lj = json!({"id": l.id, "stops": l.stops, "legs": l.legs, "sched_s": sched, "departures": l.departures,
+            "capacity": l.capacity, "dwell_base_s": l.dwell, "board_s": BOARD_S, "alight_s": ALIGHT_S});
+        if detour {
+            lj["detours"] = json!(detours[li]);
+            lj["interrupted_legs"] = json!(interrupted[li]);
+        }
+        lines_json.push(lj);
     }
     // Coverage: walking time from every door to the nearest stop, weighted by residents.
     let field = walk_field(ids.len(), &wedges, &stop_nodes.iter().copied().collect::<Vec<_>>());
@@ -836,6 +905,11 @@ pub fn prepare_lineage(
     });
     if !lineage_json.is_null() {
         out["lineage"] = lineage_json;
+    }
+    if detour {
+        out["closures"] = json!(closures);
+        out["bus_detour"] = json!({"rule": "announced closures (static windows, factor 0): a bus leaves a stop by the detour of its next leg when the leg's original route would be closed at departure (departure within [start - scheduled leg time, end) of a closed cell of the leg); same stops, order, runs and vehicles; the published timetable is unchanged; a leg without a legal detour keeps its route (exact interruption)",
+            "detoured_legs": detours.iter().map(|d| d.len()).sum::<usize>(), "interrupted_legs": interrupted.iter().map(|d| d.len()).sum::<usize>()});
     }
     let id = frozen_city::hash(&serde_json::to_vec(&out).map_err(je)?);
     out["identity"] = json!(id);

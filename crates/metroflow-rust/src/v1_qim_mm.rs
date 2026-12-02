@@ -78,6 +78,9 @@ struct LineIn {
     dwell_base_s: f64,
     board_s: f64,
     alight_s: f64,
+    /// Detour legs (bus_detour inputs): (leg index, road cells between the same stops).
+    #[serde(default)]
+    detours: Vec<(usize, Vec<usize>)>,
 }
 #[derive(Deserialize)]
 struct ServiceIn {
@@ -100,6 +103,9 @@ struct MmIn {
     bike: Vec<(u32, u32, f64, f64)>,
     doors: Vec<(String, u32)>,
     service: ServiceIn,
+    /// Announced closures (cell, start, end) of bus_detour inputs.
+    #[serde(default)]
+    closures: Vec<(usize, f64, f64)>,
 }
 
 pub(crate) struct MmLine {
@@ -117,6 +123,10 @@ pub(crate) struct MmLine {
     board: f64,
     alight: f64,
     runs: Vec<u32>,
+    /// Per leg: detour route tag, and the departure intervals in which the original route is
+    /// closed (from the announced closures); empty without bus_detour.
+    detour: Vec<Option<u32>>,
+    closed: Vec<Vec<(f64, f64)>>,
 }
 #[derive(Clone, Copy, Debug)]
 struct Conn {
@@ -318,6 +328,34 @@ impl MmNet {
             if (0..n - 1).any(|k| l.sched_s[k + 1] < dep[k] - 1e-9) {
                 return Err(bad(format!("multimodal input: line {} arrives at a stop before it leaves the previous one", l.id)));
             }
+            // Detours: legal legs between the same stops (the bus leaves the road at every stop, so
+            // no turn joins a detour to the neighbouring legs), used while the original is closed.
+            let mut detour = vec![None; n - 1];
+            let mut closed = vec![Vec::new(); n - 1];
+            for (k, leg) in &l.detours {
+                let k = *k;
+                if k + 1 >= n || leg.is_empty() || leg.iter().any(|&c| c >= cells) || tail[leg[0]] != l.stops[k] || head[*leg.last().unwrap()] != l.stops[k + 1]
+                    || leg.windows(2).any(|w| !turns.contains(&(w[0], w[1]))) || detour[k].is_some()
+                {
+                    return Err(bad(format!("multimodal input: detour of leg {k} of line {}", l.id)));
+                }
+                let tag = match ext_index.get(leg) {
+                    Some(&t) => t,
+                    None => {
+                        ext.push((leg.clone(), bus_class));
+                        let t = base + ext.len() as u32 - 1;
+                        ext_index.insert(leg.clone(), t);
+                        t
+                    }
+                };
+                detour[k] = Some(tag);
+                let span = l.sched_s[k + 1] - dep[k];
+                for &(c, a, b) in &inp.closures {
+                    if l.legs[k].contains(&c) {
+                        closed[k].push((a - span, b));
+                    }
+                }
+            }
             let li = lines.len() as u32;
             let mut runs = Vec::new();
             for &t in &l.departures {
@@ -337,6 +375,8 @@ impl MmNet {
                 board: l.board_s,
                 alight: l.alight_s,
                 runs,
+                detour,
+                closed,
             });
         }
         let mut conns = Vec::new();
@@ -1151,7 +1191,11 @@ impl<'a> QimEngine<'a> {
         let li = mm.net.run_line[run as usize] as usize;
         let rs = &mm.runs[run as usize];
         let pos = rs.next - 1;
-        let tag = mm.net.lines[li].tags[pos as usize];
+        let line = &mm.net.lines[li];
+        let tag = match line.detour[pos as usize] {
+            Some(d) if line.closed[pos as usize].iter().any(|&(a, b)| te >= a && te < b) => d,
+            _ => line.tags[pos as usize],
+        };
         let load = rs.onboard.len();
         mm.counters[6] += 1;
         let vid = self.vtrips.len() as u32;
@@ -1551,7 +1595,10 @@ impl<'a> QimEngine<'a> {
         for (k, name) in MM_COUNTERS.iter().enumerate() {
             counters.insert(name.to_string(), serde_json::json!(mm.counters[k]));
         }
+        let detour_tags: HashSet<u32> = mm.net.lines.iter().flat_map(|l| l.detour.iter().flatten().copied()).collect();
+        let detour_legs = self.vtrips.iter().filter(|v| v.mode == 2 && detour_tags.contains(&v.tag)).count();
         serde_json::json!({
+            "bus_legs_on_detour": detour_legs, "detour_legs_available": detour_tags.len(),
             "identity": MM_ID, "input_identity": mm.net.identity, "service": mm.net.service, "time_s": now,
             "by_mode": modes, "lines": lines, "peak_active_runs": peak, "counters": counters,
             "line_attribution": {"rule": "first ride of each transit person (exact for one-ride trips)", "multi_ride_persons_denied": multi_ride_denied},
@@ -1947,7 +1994,7 @@ mod tests {
         let stop_walk: Vec<Vec<(u32, f32)>> = (0..ns as u32).map(|i| vec![(i, 0f32)]).collect();
         let door_stops = vec![vec![(0u32, 100f32), (1, 200.)], vec![(3u32, 100f32), (2, 200.)]];
         let mk = |id: &str, stops: Vec<u32>, sched: Vec<f64>, runs: Vec<u32>| MmLine {
-            id: id.into(), stops, tags: vec![0], leg_m: vec![100.], dep: vec![0., sched[1]], sched, capacity: 2, dwell: 0., board: 0., alight: 0., runs,
+            id: id.into(), stops, tags: vec![0], leg_m: vec![100.], dep: vec![0., sched[1]], sched, capacity: 2, dwell: 0., board: 0., alight: 0., runs, detour: vec![None], closed: vec![Vec::new()],
         };
         let lines = vec![mk("A", vec![0, 1], vec![0., 60.], vec![0, 1]), mk("B", vec![1, 3], vec![0., 120.], vec![2]), mk("C", vec![0, 3], vec![0., 500.], vec![3])];
         let run_line = vec![0u32, 0, 1, 2];
@@ -1974,7 +2021,7 @@ mod tests {
     fn walk_after_walk_net(with_b: bool) -> MmNet {
         let ns = 5usize;
         let mk = |id: &str, stops: Vec<u32>, sched: Vec<f64>, runs: Vec<u32>| MmLine {
-            id: id.into(), stops, tags: vec![0], leg_m: vec![100.], dep: vec![0., sched[1]], sched, capacity: 2, dwell: 0., board: 0., alight: 0., runs,
+            id: id.into(), stops, tags: vec![0], leg_m: vec![100.], dep: vec![0., sched[1]], sched, capacity: 2, dwell: 0., board: 0., alight: 0., runs, detour: vec![None], closed: vec![Vec::new()],
         };
         let mut lines = vec![mk("A", vec![0, 1], vec![0., 400.], vec![0])];
         let (mut run_line, mut run_dep) = (vec![0u32], vec![100.]);
@@ -2027,7 +2074,7 @@ mod tests {
             }
             ls.push(MmLine {
                 id: format!("L{i}"), stops: vec![0, 1], tags: vec![0], leg_m: vec![100.], dep: vec![0., *ride], sched: vec![0., *ride],
-                capacity: 2, dwell: 0., board: 0., alight: 0., runs,
+                capacity: 2, dwell: 0., board: 0., alight: 0., runs, detour: vec![None], closed: vec![Vec::new()],
             });
         }
         let mut conns: Vec<Conn> = run_line
