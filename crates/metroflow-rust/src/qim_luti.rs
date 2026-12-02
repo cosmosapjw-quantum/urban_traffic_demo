@@ -75,7 +75,9 @@ pub struct Config {
     /// "A" | "B" | "C"
     pub rule: String,
     pub increment: u64,
-    /// Bus service of every epoch (`metroflow-qim-mm-prepare` SERVICE).
+    /// Bus service of every epoch (`metroflow-qim-mm-prepare` SERVICE), or `prior:<rule>`: the
+    /// arterial-base lines on day 0, then each epoch's upgrade chosen by the transit-plan rule
+    /// from the previous epoch's completed day.
     pub service: String,
     pub bridge_urban: bool,
     /// Rule C: half width of the tie band in standard errors.
@@ -89,7 +91,13 @@ impl Config {
         if !(self.tie_z.is_finite() && self.tie_z >= 0.) || self.increment > 1_000_000 {
             return Err(bad("LUTI config out of range"));
         }
-        crate::qim_mm_prepare::Service::parse(&self.service)?;
+        match self.service.strip_prefix("prior:") {
+            Some(r) if ["load", "denied", "delay", "marginal"].contains(&r) => {}
+            Some(_) => return Err(bad("LUTI config: prior:load|denied|delay|marginal")),
+            None => {
+                crate::qim_mm_prepare::Service::parse(&self.service)?;
+            }
+        }
         Ok(())
     }
 }
@@ -137,9 +145,16 @@ pub struct State {
     /// Blocks with a project in the last epoch (continuity of rule C).
     pub last_projects: Vec<String>,
     pub doors: BTreeMap<String, String>,
+    /// Bus service of each epoch's day (index = epoch).
+    #[serde(default)]
+    pub services: Vec<String>,
 }
 
 impl State {
+    /// Service of the day of this epoch.
+    pub fn service(&self) -> String {
+        self.services.get(self.epoch as usize).cloned().unwrap_or_else(|| self.config.service.clone())
+    }
     fn check(&self) -> CoreResult<()> {
         self.config.check()?;
         let mut last = "";
@@ -158,8 +173,13 @@ impl State {
 }
 
 /// Epoch 0: the frozen city (D08 native snapshot) and its calendar manifest at step 5 s.
+fn config_prior(s: &str) -> bool {
+    s.starts_with("prior:")
+}
+
 pub fn init(root: &Path, matrix: &Matrix, case: &Case, config: Config) -> CoreResult<(State, Value, Value)> {
     config.check()?;
+    let s_cfg_service = config.service.clone();
     if config.case != case.id {
         return Err(bad("LUTI config case"));
     }
@@ -182,6 +202,7 @@ pub fn init(root: &Path, matrix: &Matrix, case: &Case, config: Config) -> CoreRe
         chain: Vec::new(),
         last_projects: Vec::new(),
         doors: city.doors,
+        services: vec![if config_prior(&s_cfg_service) { "arterial-base".to_string() } else { s_cfg_service.clone() }],
     };
     s.check()?;
     Ok((s, snapshot, manifest))
@@ -616,6 +637,7 @@ mod tests {
             chain: vec![],
             last_projects: vec![],
             doors: stocks.iter().map(|&(id, _, _)| (id.to_string(), format!("n{id}"))).collect(),
+            services: vec![],
         }
     }
 

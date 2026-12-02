@@ -148,6 +148,9 @@ pub enum Service {
     /// Arterial-base lines with the base headways halved on one chain only (`arterial-targeted:N`,
     /// chain N of the arterial design); the planner picks N from an earlier day's observed loads.
     ArterialTargeted(u8),
+    /// Arterial-base lines with the high periods on a set of chains (`arterial-upgrade:1,3`; bit
+    /// c-1 of the mask = chain c), chosen by a prior-day rule (`transit_plan`).
+    ArterialUpgrade(u64),
 }
 impl Service {
     pub fn parse(s: &str) -> CoreResult<Self> {
@@ -164,12 +167,27 @@ impl Service {
                 }
                 Service::ArterialTargeted(c)
             }
-            _ => return Err(bad("service must be none, original24, k12paired48, arterial-base, arterial-high or arterial-targeted:N")),
+            t if t.starts_with("arterial-upgrade:") => {
+                let mut mask = 0u64;
+                for x in t["arterial-upgrade:".len()..].split(',') {
+                    let c: u32 = x.trim().parse().map_err(|_| bad("arterial-upgrade:C1,C2,... with chain numbers 1..64"))?;
+                    if !(1..=64).contains(&c) {
+                        return Err(bad("arterial-upgrade:C1,C2,... with chain numbers 1..64"));
+                    }
+                    mask |= 1u64 << (c - 1);
+                }
+                Service::ArterialUpgrade(mask)
+            }
+            _ => return Err(bad("service must be none, original24, k12paired48, arterial-base, arterial-high, arterial-targeted:N or arterial-upgrade:C1,C2")),
         })
     }
     fn id(&self) -> String {
         if let Service::ArterialTargeted(c) = self {
             return format!("arterial-targeted:{c}");
+        }
+        if let Service::ArterialUpgrade(m) = self {
+            let cs: Vec<String> = (0..64).filter(|b| m >> b & 1 == 1).map(|b| (b + 1).to_string()).collect();
+            return format!("arterial-upgrade:{}", cs.join(","));
         }
         match self {
             Service::None => "none",
@@ -177,7 +195,7 @@ impl Service {
             Service::K12Paired48 => "k12paired48",
             Service::ArterialBase => "arterial-base",
             Service::ArterialHigh => "arterial-high",
-            Service::ArterialTargeted(_) => unreachable!(),
+            Service::ArterialTargeted(_) | Service::ArterialUpgrade(_) => unreachable!(),
         }
         .to_string()
     }
@@ -378,7 +396,7 @@ fn arterial_lines(
     ids: &[&str],
     periods: &[(f64, f64, f64)],
     capacity: f64,
-    upgrade: Option<(usize, &[(f64, f64, f64)])>,
+    upgrade: Option<(u64, &[(f64, f64, f64)], bool)>,
 ) -> CoreResult<(Vec<Line>, Value)> {
     let art: Vec<&RSection> = sections
         .iter()
@@ -506,7 +524,7 @@ fn arterial_lines(
                 net.check_leg(leg, ids[stops[k]], ids[stops[k + 1]])?;
             }
             let dep = match upgrade {
-                Some((u, hp)) if u == c + 1 => departures(hp),
+                Some((m, hp, _)) if c < 64 && m >> c & 1 == 1 => departures(hp),
                 _ => deps.clone(),
             };
             lines.push(Line { id: format!("art-{:02}-{}", c + 1, if fwd { "f" } else { "b" }), stops, legs, capacity, dwell: 10., departures: dep });
@@ -516,8 +534,13 @@ fn arterial_lines(
     let total: f64 = art.iter().map(|s| s.length_m).sum();
     let covered: f64 = chains.iter().flat_map(|c| c.1.iter()).map(|&k| art[k].length_m).sum();
     let mut design = json!({"rule": "arterial chains (straightest continuation <= 40 deg), >= 1.5 km, stops >= 350 m apart and at shared nodes >= 150 m", "arterial_m": total, "covered_m": covered, "chains": stats, "periods": periods});
-    if let Some((u, hp)) = upgrade {
-        design["upgraded_chain"] = json!({"chain": u, "periods": hp});
+    if let Some((m, hp, single)) = upgrade {
+        if single {
+            design["upgraded_chain"] = json!({"chain": m.trailing_zeros() as usize + 1, "periods": hp});
+        } else {
+            let cs: Vec<usize> = (0..64).filter(|b| m >> b & 1 == 1).map(|b| b + 1).collect();
+            design["upgraded_chains"] = json!({"chains": cs, "periods": hp});
+        }
     }
     Ok((lines, design))
 }
@@ -734,9 +757,18 @@ pub fn prepare_lineage(
         Service::ArterialBase => arterial_lines(&sections, &node_ix, &xy, &net, &ids, &base_periods, 60., None)?,
         Service::ArterialHigh => arterial_lines(&sections, &node_ix, &xy, &net, &ids, &high_periods, 60., None)?,
         Service::ArterialTargeted(c) => {
-            let (l, d) = arterial_lines(&sections, &node_ix, &xy, &net, &ids, &base_periods, 60., Some((c as usize, &high_periods[..])))?;
+            let (l, d) = arterial_lines(&sections, &node_ix, &xy, &net, &ids, &base_periods, 60., Some((1u64 << (c - 1), &high_periods[..], true)))?;
             if !l.iter().any(|x| x.id.starts_with(&format!("art-{:02}-", c))) {
                 return Err(bad("arterial-targeted: no such chain"));
+            }
+            (l, d)
+        }
+        Service::ArterialUpgrade(m) => {
+            let (l, d) = arterial_lines(&sections, &node_ix, &xy, &net, &ids, &base_periods, 60., Some((m, &high_periods[..], false)))?;
+            for b in (0..64).filter(|b| m >> b & 1 == 1) {
+                if !l.iter().any(|x| x.id.starts_with(&format!("art-{:02}-", b + 1))) {
+                    return Err(bad("arterial-upgrade: no such chain"));
+                }
             }
             (l, d)
         }

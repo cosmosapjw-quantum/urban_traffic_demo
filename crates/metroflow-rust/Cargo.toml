@@ -53,6 +53,11 @@ path = "src/bin/metroflow-qim-luti.rs"
 required-features = ["native-cli"]
 
 [[bin]]
+name = "metroflow-qim-transit-plan"
+path = "src/bin/metroflow-qim-transit-plan.rs"
+required-features = ["native-cli"]
+
+[[bin]]
 name = "metroflow-frozen-road-audit"
 path = "src/bin/metroflow-frozen-road-audit.rs"
 required-features = ["native-cli"]

@@ -1209,7 +1209,7 @@ fn quantiles(mut x: Vec<f64>) -> serde_json::Value {
     }
     x.sort_by(f64::total_cmp);
     let q = |p: f64| x[((x.len() - 1) as f64 * p).round() as usize];
-    serde_json::json!({"n": x.len(), "mean": x.iter().sum::<f64>() / x.len() as f64, "p50": q(0.5), "p90": q(0.9), "p99": q(0.99), "max": x[x.len() - 1]})
+    serde_json::json!({"n": x.len(), "mean": x.iter().sum::<f64>() / x.len() as f64, "p50": q(0.5), "p90": q(0.9), "p95": q(0.95), "p99": q(0.99), "max": x[x.len() - 1]})
 }
 
 impl<'a> QimEngine<'a> {
@@ -1489,6 +1489,31 @@ impl<'a> QimEngine<'a> {
         }
         modes.insert("model_unsupported".into(), serde_json::json!({"requested": mm.requested[3],
             "rule": "car legs without a road route and external legs; not converted to another mode"}));
+        // Per line, attributed to the first ride of each transit person (exact for one-ride trips):
+        // [boarders completed, their summed wait, denied boardings, stranded after the last run with
+        // this line next, still waiting for it at the report time, waits of completed first riders].
+        let mut per_line: Vec<[f64; 5]> = vec![[0.; 5]; mm.net.lines.len()];
+        let mut line_waits: Vec<Vec<f64>> = vec![Vec::new(); mm.net.lines.len()];
+        let mut multi_ride_denied = 0u64;
+        for x in mm.trips.iter().filter(|x| x.mode == MODE_TRANSIT && !x.plan.is_empty()) {
+            let first = x.plan[0].0 as usize;
+            let cur = x.plan[(x.k as usize).min(x.plan.len() - 1)].0 as usize;
+            if x.status == ST_DONE {
+                per_line[first][0] += 1.;
+                per_line[first][1] += x.wait;
+                line_waits[first].push(x.wait);
+            }
+            per_line[first][2] += x.denied as f64;
+            if x.denied > 0 && x.plan.len() > 1 {
+                multi_ride_denied += 1;
+            }
+            if x.status == ST_STRANDED && x.reason == R_NO_ITINERARY_LEFT {
+                per_line[cur][3] += 1.;
+            }
+            if x.status == ST_WAITING {
+                per_line[cur][4] += 1.;
+            }
+        }
         // Transit service by line.
         let mut lines = Vec::new();
         for (li, l) in mm.net.lines.iter().enumerate() {
@@ -1504,7 +1529,11 @@ impl<'a> QimEngine<'a> {
                 "max_load": rs.iter().map(|r| r.max_load).max().unwrap_or(0), "capacity": l.capacity,
                 "passenger_km": pass_m / 1000., "load_factor_completed": if place_m > 0. { pass_m / place_m } else { 0. },
                 "scheduled_run_s": l.sched.last().copied().unwrap_or(0.), "actual_run_s": quantiles(rt),
-                "late_at_last_stop_s": quantiles(done.iter().map(|r| r.late).collect()), "line_index": li}));
+                "late_at_last_stop_s": quantiles(done.iter().map(|r| r.late).collect()), "line_index": li,
+                "planned_bus_km": l.runs.len() as f64 * len_m / 1000.,
+                "actual_bus_km": rs.iter().map(|r| if r.done { len_m } else { l.leg_m.iter().take((r.next as usize).saturating_sub(1)).sum::<f64>() }).sum::<f64>() / 1000.,
+                "first_ride_completed": per_line[li][0], "first_ride_wait_sum_s": per_line[li][1], "first_ride_wait_s": quantiles(line_waits[li].clone()),
+                "denied_first_ride_attribution": per_line[li][2], "stranded_after_last_run": per_line[li][3], "waiting_at_report": per_line[li][4]}));
         }
         // Fleet: largest number of runs on the road or at a stop at once.
         let mut ev: Vec<(f64, i32)> = Vec::new();
@@ -1525,6 +1554,7 @@ impl<'a> QimEngine<'a> {
         serde_json::json!({
             "identity": MM_ID, "input_identity": mm.net.identity, "service": mm.net.service, "time_s": now,
             "by_mode": modes, "lines": lines, "peak_active_runs": peak, "counters": counters,
+            "line_attribution": {"rule": "first ride of each transit person (exact for one-ride trips)", "multi_ride_persons_denied": multi_ride_denied},
             "runs": mm.runs.len(), "bus_road_legs_offered": self.vehicles_offered[2], "bus_road_legs_completed": self.vehicles_completed[2],
             "stops": mm.net.stop_nodes.len(), "connections": mm.net.conns.len(),
         })
