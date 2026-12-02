@@ -1170,7 +1170,7 @@ impl<'a> QimEngine<'a> {
             run,
         });
         self.vehicles_offered[2] += 1;
-        offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: t, enter: t });
+        offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: te, enter: t });
     }
 
     /// A bus left the road at the end of a leg (its stop): handle the stop at the next event pass.

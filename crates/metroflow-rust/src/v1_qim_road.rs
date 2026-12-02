@@ -203,11 +203,15 @@ pub(crate) struct QimConfig {
     /// v4 (default): contested receiving storage is shared by the node model's weights;
     /// false = v3 readiness-then-index order.
     pub fair_merge: bool,
+    /// qim-offer-v1 (spec admit=offer): a source atom is admitted no earlier than its vehicle
+    /// offer instant, carried in `target` while the atom waits at the source; the birth (person
+    /// release) stays the ledger's birth moment. false = admission eligibility from the birth.
+    pub admit_offer: bool,
 }
 impl QimConfig {
     pub(crate) fn new(law: QimLaw) -> Self {
         Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, scale: 1.0,
-            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true }
+            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true, admit_offer: false }
     }
 }
 
@@ -221,6 +225,7 @@ pub(crate) struct QimRoadState {
     pub holes_event: bool,
     pub source_event: bool,
     pub fair_merge: bool,
+    pub admit_offer: bool,
     pub t: f64,
     pub cells: Vec<QimCell>,
     /// Same meaning as the original RoadState totals:
@@ -278,6 +283,7 @@ impl V1Road {
             holes_event: cfg.holes_event,
             source_event: cfg.source_event,
             fair_merge: cfg.fair_merge,
+            admit_offer: cfg.admit_offer,
             t,
             cells,
             totals: [0.; 7],
@@ -458,14 +464,27 @@ impl V1Road {
                 }
             }
             a.offset = 0;
-            a.target = t;
+            if s.admit_offer {
+                // qim-offer-v1: the offer instant (earliest admission) rides in `target` while
+                // the atom is pending; release <= offer <= step end is required.
+                let ready = a.target.max(t);
+                if !ready.is_finite() || ready > latest + 1e-9 || ready + 1e-9 < a.birth {
+                    return Err(val("QIM invalid offer instant (release <= offer <= step end required)"));
+                }
+                a.target = ready;
+            } else {
+                a.target = t;
+            }
             a.enter = t;
             let first = self.qim_path_ext(ext, a.tag)[0];
             let k = self.qim_class_ext(ext, a.tag);
             s.ledger[k][0] += a.mass;
             s.totals[0] += a.mass;
             s.totals[2] += a.mass * a.birth;
-            if a.birth <= t {
+            if s.admit_offer {
+                // Pre-offer time (release to offer: the access walk) is inherited, not source wait.
+                s.totals[6] += a.mass * a.target - a.mass * a.birth;
+            } else if a.birth <= t {
                 s.totals[6] += a.mass * t - a.mass * a.birth;
             }
             s.cells[first].pending.push_back(a);
@@ -512,6 +531,7 @@ impl V1Road {
         let mut stats = QimTickStats::default();
         self.qim_offer(s, offers, end)?;
         let source_event = whole && s.source_event;
+        let admit_offer = s.admit_offer;
         // Source waiting accrues for every pending atom, exactly like the original
         // ledger term dt*mass over pending parts after offer insertion (v3, source=step).
         // v4 event-time sources record each atom's wait from its release (or the step start)
@@ -1210,7 +1230,7 @@ impl V1Road {
                         }
                     }
                     let Some(a) = s.cells[i].pending.front().copied() else { break };
-                    let b = (a.birth - t).max(0.);
+                    let b = ((if admit_offer { a.target } else { a.birth }) - t).max(0.);
                     let need = used + a.mass * self.qim_footprint(ext, a.tag);
                     let ta = tau.max(b);
                     if ta > dt - 1e-12 {
@@ -1249,7 +1269,7 @@ impl V1Road {
                     d = qim_pay(&segs, d, tau).1;
                 }
                 for a in &s.cells[i].pending {
-                    let b = (a.birth - t).max(0.);
+                    let b = ((if admit_offer { a.target } else { a.birth }) - t).max(0.);
                     let kc = self.qim_class(ext, a);
                     s.ledger[kc][2] += a.mass * (dt - b);
                     source_wait += a.mass * (dt - b);
@@ -3124,5 +3144,88 @@ mod tests {
         let r = road.qim_step(&mut q, 10.0, vec![QimAtom { id: 1, tag: 0, offset: 0, mass: 1.0, birth: 0., target: 0., enter: 0. }], &mut |_| {});
         let msg = format!("{:?}", r.err());
         assert!(msg.contains("PHYSICAL_INFEASIBLE"), "expected PHYSICAL_INFEASIBLE, got {msg}");
+    }
+    /// qim-offer-v1 (admit=offer): one source scenario at the road level.
+    /// Returns first-cell entry instants (offer order), source wait, inherited time, birth moment.
+    fn offer_case(road: &V1Road, cases: &[(f64, f64)], admit: bool, t0: f64, warm: Option<(f64, f64)>) -> (Vec<f64>, f64, f64, f64) {
+        let mut c = cfg(QimLaw::KinematicWave, QimAdmission::WholeFootprint);
+        c.admit_offer = admit;
+        let mut q = road.qim_blank_config(t0, &c).unwrap();
+        let mut entered = std::collections::BTreeMap::new();
+        let mut id = 0u32;
+        let mut pending: Vec<QimAtom> = cases.iter().map(|&(b, o)| { id += 1; QimAtom { id, tag: 0, offset: 0, mass: 1.0, birth: b, target: o, enter: 0. } }).collect();
+        for step in 0..40 {
+            let t = q.t;
+            let mut os = Vec::new();
+            if step == 0 {
+                if let Some((b, o)) = warm {
+                    os.push(QimAtom { id: 1000, tag: 0, offset: 0, mass: 1.0, birth: b, target: o, enter: 0. });
+                }
+            }
+            let (now, later): (Vec<QimAtom>, Vec<QimAtom>) = pending.into_iter().partition(|a| a.target < t + 10.0 - 1e-9);
+            pending = later;
+            os.extend(now);
+            road.qim_step(&mut q, 10.0, os, &mut |e| { if e.atom.offset == 0 { entered.insert(e.atom.id, e.atom.enter); } }).unwrap();
+        }
+        let xs = (1..=cases.len() as u32).map(|k| entered[&k]).collect();
+        (xs, q.ledger[0][2], q.totals[6], q.totals[2])
+    }
+
+    /// Offer/entry contract: release <= offer <= entry for every source vehicle under admit=offer,
+    /// with the release kept as the ledger's birth, the release-to-offer time inherited and the
+    /// source wait measured from the offer; the birth law enters up to one step early. Covers a
+    /// release inside the step with an access walk, a release in the previous step, a congested
+    /// source queue, and a hole arriving at the same instant as the offer.
+    #[test]
+    fn admit_offer_never_enters_before_the_offer() {
+        let free = vec![vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0], vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0]];
+        let road = V1Road::new_shared_routes("qim-offer".into(), 10.0, free, vec![None; 2], vec![vec![0, 1]], vec![(0, 0)],
+            vec![car_class()], vec![vec![0], vec![1]], vec![], 10_000_000, Some(10_000_000), true).unwrap();
+        // Released inside the step (walk 3 s) and in the previous step (walk 10 s).
+        for (b, o) in [(11.0, 14.0), (6.0, 16.0)] {
+            let (x, w, inh, bm) = offer_case(&road, &[(b, o)], true, 10.0, None);
+            assert_eq!(x[0], o, "admit=offer enters at the offer");
+            assert!(w.abs() < 1e-12 && (inh - (o - b)).abs() < 1e-12 && (bm - b).abs() < 1e-12);
+            let (x, w, inh, _) = offer_case(&road, &[(b, o)], false, 10.0, None);
+            assert_eq!(x[0], b.max(10.0), "birth law enters at max(release, step start)");
+            assert!(x[0] < o - 1e-9, "birth law enters before the offer");
+            assert!((w - (x[0] - b.max(10.0))).abs() < 1e-12 && (inh - (10.0 - b).max(0.)).abs() < 1e-12);
+        }
+        // Congested source queue, offers in time order (as the engine pushes them): FIFO, entries
+        // spaced by the receiving rate, never before the own offer; wait = sum(entry - offer).
+        let cases = vec![(12.0, 12.5), (12.0, 12.5), (12.0, 12.5), (12.0, 12.5), (11.0, 14.0), (6.0, 16.0)];
+        let (x, w, inh, bm) = offer_case(&road, &cases, true, 10.0, None);
+        let mut last = f64::NEG_INFINITY;
+        for (k, &(b, o)) in cases.iter().enumerate() {
+            assert!(x[k] >= o - 1e-9 && x[k] >= last + 1.0 / 1.1 - 1e-9 || k == 0 && x[k] >= o - 1e-9, "entry {} offer {o}", x[k]);
+            assert!(x[k] >= b);
+            last = x[k];
+        }
+        assert!((w - cases.iter().zip(&x).map(|(c, x)| x - c.1).sum::<f64>()).abs() < 1e-9, "source wait from the offer");
+        assert!((inh - cases.iter().map(|c| c.1 - c.0).sum::<f64>()).abs() < 1e-9, "release-to-offer inherited");
+        assert!((bm - cases.iter().map(|c| c.0).sum::<f64>()).abs() < 1e-9, "birth moment kept");
+        // A hole arriving inside a step at the source cell (KW, w = 5 m/s, 75 m cell storing one
+        // car): the warm-up car admitted at 0 joins the queue at the step end, crosses in the next
+        // step, and its hole reaches the upstream end inside the step [20, 30) at H (measured from
+        // an early offer). Offers at 22, at H (same instant as the hole) and at H + 2 enter at H, H
+        // and H + 2; the birth law (release 21) enters all three at H.
+        let tight = vec![vec![75.0, 10.0, 1.1, 1.1, 5.0, 1.0], vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0]];
+        let road = V1Road::new_shared_routes("qim-offer-hole".into(), 10.0, tight, vec![None; 2], vec![vec![0, 1]], vec![(0, 0)],
+            vec![car_class()], vec![vec![0], vec![1]], vec![], 10_000_000, Some(10_000_000), true).unwrap();
+        let h = offer_case(&road, &[(21.0, 22.0)], true, 0.0, Some((0.0, 0.0))).0[0];
+        assert!(h > 22.0 && h < 30.0, "hole-limited entry inside the step, got {h}");
+        for (o, want) in [(22.0, h), (h, h), (h + 2.0, h + 2.0)] {
+            let (x, _, _, _) = offer_case(&road, &[(21.0, o)], true, 0.0, Some((0.0, 0.0)));
+            assert!((x[0] - want).abs() < 1e-9, "offer {o}: entry {} (hole at {h})", x[0]);
+            let (x, _, _, _) = offer_case(&road, &[(21.0, o)], false, 0.0, Some((0.0, 0.0)));
+            assert!((x[0] - h).abs() < 1e-9, "birth law: entry at the hole, got {}", x[0]);
+        }
+        // An offer after the step end, or before its release, is refused.
+        let mut c = cfg(QimLaw::KinematicWave, QimAdmission::WholeFootprint);
+        c.admit_offer = true;
+        let mut q = road.qim_blank_config(0.0, &c).unwrap();
+        assert!(road.qim_step(&mut q, 10.0, vec![QimAtom { id: 1, tag: 0, offset: 0, mass: 1.0, birth: 1., target: 12., enter: 0. }], &mut |_| {}).is_err());
+        let mut q = road.qim_blank_config(0.0, &c).unwrap();
+        assert!(road.qim_step(&mut q, 10.0, vec![QimAtom { id: 1, tag: 0, offset: 0, mass: 1.0, birth: 5., target: 3., enter: 0. }], &mut |_| {}).is_err());
     }
 }

@@ -140,6 +140,8 @@ pub(crate) struct QimRunConfig {
     pub holes_event: bool,
     pub source_event: bool,
     pub fair_merge: bool,
+    /// qim-offer-v1 (spec admit=offer): sources admit a vehicle no earlier than its offer.
+    pub admit_offer: bool,
     /// Dynamic route choice of car trips (None: fixed routes).
     pub routing: Option<RoutingSpec>,
     /// Multimodal layer: input path (spec `mm=<path>`) and its verified identity.
@@ -158,7 +160,7 @@ impl QimRunConfig {
         };
         let mut c = Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, replica: 1,
             freight: FreightPolicy::Consolidated { capacity_kg: 2000., max_stops: 20 },
-            holes_event: true, source_event: true, fair_merge: true, routing: None, mm: None, mm_id: None };
+            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, routing: None, mm: None, mm_id: None };
         let (mut cap, mut stops, mut legacy) = (2000f64, 20usize, false);
         let (mut rspec, mut dynamic, mut rkeys) = (RoutingSpec::default(), false, false);
         for p in parts {
@@ -204,6 +206,13 @@ impl QimRunConfig {
                         "fair" => true,
                         "index" => false,
                         _ => return Err(bad("QIM spec merge must be fair or index")),
+                    }
+                }
+                "admit" => {
+                    c.admit_offer = match v {
+                        "birth" => false,
+                        "offer" => true,
+                        _ => return Err(bad("QIM spec admit must be birth or offer")),
                     }
                 }
                 "routing" => {
@@ -255,6 +264,9 @@ impl QimRunConfig {
         if !(c.wave_speed.is_finite() && c.wave_speed > 0.) || c.replica == 0 || c.replica > 64 || !(cap.is_finite() && cap > 0.) || stops == 0 {
             return Err(bad("QIM spec out of range"));
         }
+        if c.admit_offer && !(c.source_event && c.admission == QimAdmission::WholeFootprint) {
+            return Err(bad("QIM spec admit=offer needs event-time sources and whole-footprint admission"));
+        }
         if legacy && c.replica != 1 {
             return Err(bad("QIM legacy freight is defined for replica 1 only"));
         }
@@ -296,6 +308,9 @@ impl QimRunConfig {
             if self.source_event { "event" } else { "step" },
             if self.fair_merge { "fair" } else { "index" }
         );
+        if self.admit_offer {
+            s.push_str(";admit=offer");
+        }
         if let Some(r) = &self.routing {
             s.push(';');
             s.push_str(&r.canonical());
@@ -325,6 +340,9 @@ impl QimRunConfig {
             }
             if !self.fair_merge {
                 s.push_str("+merge-index");
+            }
+            if self.admit_offer {
+                s.push_str("+admit-offer");
             }
         }
         if let Some(r) = &self.routing {
@@ -537,6 +555,9 @@ pub(crate) struct QimEngine<'a> {
     /// Multimodal layer (spec mm=): the unsupported census kept for the attach, then the state.
     mm_seed: Option<(Vec<usize>, Vec<u32>)>,
     mm: Option<Box<MmState>>,
+    /// Offer/entry audit per vehicle mode (car, freight, bus leg): [first-cell entries,
+    /// entries before the offer, largest lead (s), summed lead (s), releases after the offer].
+    pub(crate) offer_audit: [[f64; 5]; 3],
 }
 
 impl<'a> QimEngine<'a> {
@@ -601,6 +622,7 @@ impl<'a> QimEngine<'a> {
             holes_event: cfg.holes_event,
             source_event: cfg.source_event,
             fair_merge: cfg.fair_merge,
+            admit_offer: cfg.admit_offer,
         };
         let mut s = Self {
             road,
@@ -645,6 +667,7 @@ impl<'a> QimEngine<'a> {
             route: None,
             mm_seed: None,
             mm: None,
+            offer_audit: [[0.; 5]; 3],
         };
         s.integerize(&freight)?;
         Ok(s)
@@ -1253,7 +1276,7 @@ impl<'a> QimEngine<'a> {
                         }
                         let v = &mut self.vtrips[id as usize];
                         v.offered = te;
-                        offers.push(QimAtom { id, tag: v.tag, offset: 0, mass: 1.0, birth: v.release.min(te), target: t, enter: t });
+                        offers.push(QimAtom { id, tag: v.tag, offset: 0, mass: 1.0, birth: v.release.min(te), target: te, enter: t });
                         self.vehicles_offered[v.mode as usize] += 1;
                         if v.mode == 0 {
                             self.persons_released[0] += v.occupants as u64;
@@ -1280,7 +1303,7 @@ impl<'a> QimEngine<'a> {
                                 }
                                 if k + 1 < self.tours[tour].legs.len() {
                                     let (vid, tag) = self.freight_leg_trip(tour, k + 1, te);
-                                    offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: t, enter: t });
+                                    offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: te, enter: t });
                                 } else {
                                     self.trucks_completed += 1;
                                 }
@@ -1300,7 +1323,7 @@ impl<'a> QimEngine<'a> {
                     Ev::FreightRelease => {
                         let (vid, tag) = self.freight_leg_trip(id as usize, 0, te);
                         self.trucks_dispatched += 1;
-                        offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: t, enter: t });
+                        offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: te, enter: t });
                     }
                     Ev::BusDepart => {
                         let (tag, _, capacity) = self.bus_runs[id as usize];
@@ -1331,7 +1354,7 @@ impl<'a> QimEngine<'a> {
                             cargo: 0.,
                             run: id,
                         });
-                        offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: t, enter: t });
+                        offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: te, enter: t });
                         self.vehicles_offered[2] += 1;
                     }
                     Ev::BusGroupArrive => {
@@ -1349,8 +1372,12 @@ impl<'a> QimEngine<'a> {
             }
             let mut sinks: Vec<QimEvent> = Vec::new();
             let mut moves: Vec<QimEvent> = Vec::new();
+            let mut firsts: Vec<(u32, f64)> = Vec::new();
             let observe = self.route.is_some();
             let stats: QimTickStats = self.road.qim_step(&mut self.road_state, self.dt, offers, &mut |e| {
+                if e.atom.offset == 0 {
+                    firsts.push((e.atom.id, e.atom.enter));
+                }
                 if e.to.is_none() {
                     sinks.push(e)
                 }
@@ -1358,6 +1385,20 @@ impl<'a> QimEngine<'a> {
                     moves.push(e)
                 }
             })?;
+            for (id, entered) in firsts {
+                let v = &self.vtrips[id as usize];
+                let row = &mut self.offer_audit[(v.mode as usize).min(2)];
+                row[0] += 1.;
+                let lead = v.offered - entered;
+                if lead > 1e-9 {
+                    row[1] += 1.;
+                    row[2] = row[2].max(lead);
+                    row[3] += lead;
+                }
+                if v.release > v.offered + 1e-9 {
+                    row[4] += 1.;
+                }
+            }
             if observe {
                 self.route_after_step(&moves)?;
             }
@@ -1436,7 +1477,7 @@ impl<'a> QimEngine<'a> {
         b.extend_from_slice(b"QIMSTAT4");
         u(&mut b, self.road_state.law.code() as u64);
         u(&mut b, (self.road_state.admission == QimAdmission::FractionalV2) as u64);
-        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2));
+        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3));
         f(&mut b, self.road_state.wave_speed);
         f(&mut b, self.road_state.scale);
         // Route extension built from the manifest; dynamic routes are encoded in the routing section.
@@ -1544,6 +1585,13 @@ impl<'a> QimEngine<'a> {
         }
         self.route_encode(&mut b);
         self.mm_encode(&mut b);
+        if self.road_state.admit_offer {
+            for row in &self.offer_audit {
+                for x in row {
+                    f(&mut b, *x);
+                }
+            }
+        }
         b
     }
 
@@ -1571,7 +1619,12 @@ impl<'a> QimEngine<'a> {
         let law = r.u()?;
         let legacy = r.u()?;
         let modes = r.u()?;
-        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2);
+        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3);
+        if modes ^ want == 8 {
+            // Checkpoint migration policy between the birth- and offer-admission laws: none. A
+            // birth-law state may hold cars that entered before their offers; replay from t = 0.
+            return Err(bad("QIM state of the other admission law (admit=birth vs admit=offer): no migration, replay from t = 0"));
+        }
         if modes != want {
             return Err(bad("QIM state road modes differ from the engine specification"));
         }
@@ -1675,6 +1728,13 @@ impl<'a> QimEngine<'a> {
             rs.extra_routes = Arc::new(ext);
         }
         self.mm_decode(bytes, &mut r.i)?;
+        if self.road_state.admit_offer {
+            for row in self.offer_audit.iter_mut() {
+                for x in row.iter_mut() {
+                    *x = r.f()?;
+                }
+            }
+        }
         if r.i != bytes.len() { return Err(bad("QIM state trailing bytes")); }
         self.road_state = rs;
         // OD snapshot progress is not state: snapshots due by the last completed step start were
@@ -1758,9 +1818,14 @@ impl<'a> QimEngine<'a> {
             None => serde_json::json!({"vehicle_runs_offered": self.vehicles_offered[2], "vehicle_runs_completed": self.vehicles_completed[2],
                 "passengers_boarded": bus_boarded, "passengers_alighted": bus_alighted, "passenger_groups": self.bus_groups.len()}),
         };
+        let audit: Vec<serde_json::Value> = ["car", "freight", "bus_leg"].iter().zip(&self.offer_audit).map(|(m, r)| serde_json::json!({
+            "mode": m, "first_cell_entries": r[0], "entries_before_offer": r[1], "max_lead_s": r[2],
+            "mean_lead_s": if r[1] > 0. { r[3] / r[1] } else { 0. }, "releases_after_offer": r[4]})).collect();
         serde_json::json!({
             "model_identity": self.cfg.identity(),
             "run_spec": self.cfg.canonical(),
+            "offer_entry_audit": {"rows": audit, "admission": if self.road_state.admit_offer { "offer" } else { "birth" },
+                "scope": if self.road_state.admit_offer { "whole run (kept in the state)" } else { "since this process started (birth-law state unchanged)" }},
             "replica_scale": self.cfg.replica,
             "road_law": self.road_state.law.id(),
             "admission": self.road_state.admission.id(),
