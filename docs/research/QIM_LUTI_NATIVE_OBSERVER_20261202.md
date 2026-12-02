@@ -47,3 +47,7 @@ Baseline binary and inputs pinned in baseline.sha256. Actual Valley C3 epoch 3 d
 ## C6–C7. Native implementation and real-day parity
 
 Release tests: 43 passed, 2 ignored, 378 filtered. A fixture with one completed out of three requested, a sparse no-request block and malformed variants exercises the proof conditions. On the matched Valley epoch-3 day both full accessibility JSON files and all recorded physical state digests matched byte-for-byte; persons, vehicles and multimodal receipt fields also agree. One measured old/new day yielded 13.0855/12.9567 s and 641691648/641630208 B RSS. This single pair under shared host load does not resolve end-to-end performance. The clone omission is an analytic reduction of per-origin temporary payload and the fused observer preserves the sorted accumulator sequence.
+
+## C8. Batch audit and resource economy
+
+Three fresh processes per mode, current archived 260 files and 56,680 rows, address-space bound 8 GiB, shared workstation, warm-cache sequential rounds. The old Python independent oracle returned zero violations in each run. Rust one/four-worker outputs are byte-identical over all six runs and contain zero invalid files. Rust additionally tests the moment and rank conditions. C8_benchmark.json stores actual launch-inclusive wall/RSS and C8_audit.json stores all per-file counts. No explicit SIMD speedup claim: the fused two-element budget loop can be lowered by the compiler but no SIMD counter was collected.

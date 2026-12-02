@@ -1,0 +1,56 @@
+{
+  "rust1": {
+    "repeats": [
+      {
+        "wall_s": 1.65,
+        "rss_kib": 2404
+      },
+      {
+        "wall_s": 1.57,
+        "rss_kib": 2348
+      },
+      {
+        "wall_s": 1.58,
+        "rss_kib": 2336
+      }
+    ],
+    "median_wall_s": 1.58,
+    "median_rss_kib": 2348
+  },
+  "rust4": {
+    "repeats": [
+      {
+        "wall_s": 0.41,
+        "rss_kib": 2528
+      },
+      {
+        "wall_s": 0.41,
+        "rss_kib": 2288
+      },
+      {
+        "wall_s": 0.43,
+        "rss_kib": 2288
+      }
+    ],
+    "median_wall_s": 0.41,
+    "median_rss_kib": 2288
+  },
+  "python": {
+    "repeats": [
+      {
+        "wall_s": 9.64,
+        "rss_kib": 38556
+      },
+      {
+        "wall_s": 9.33,
+        "rss_kib": 38608
+      },
+      {
+        "wall_s": 9.23,
+        "rss_kib": 38040
+      }
+    ],
+    "median_wall_s": 9.33,
+    "median_rss_kib": 38556
+  }
+}
