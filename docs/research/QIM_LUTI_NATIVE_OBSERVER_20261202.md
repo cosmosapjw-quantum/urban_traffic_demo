@@ -27,3 +27,7 @@ Independent reviewer derived centered OLS merge: n=n_a+n_b, dx=mu_xb-mu_xa, dy=m
 ## R7. Numerical discrimination
 
 Run the historical Python audit once as an independent archived oracle across the available raw records (see historical_audit.txt). Compute a small finite exact counterexample to the assumption that missing completed persons have no effect: R=3,C=1,T=tau ln2 gives full impedance 1/6, survivor mean 1/2, median undefined. For occupancies 2 and 1 at independent common variance, design effect 5/3. Rust regression will test these semantics and malformed rows; same-input observer bytes compare against the previous release binary.
+
+## R8. Decision
+
+Select the exact in-place sorted observer and a typed native batch audit implementing the six fate coordinates, budget slack, city and calendar checks. Add strict row identity/finite-value checks; sparse zero-request records are supported. Use integer counts on this known exact range, checked addition. Native audit reports ordered per-file counts; a batch can retain O(files) summaries, not all parsed documents. Do not claim block causal effect from current archived observations or claim universal parallel speedup.
