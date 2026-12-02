@@ -1,49 +1,64 @@
 #!/usr/bin/env python3
-"""Is the day-to-day drop of the project blocks' realized impedance a growth effect or a selection
-(regression-to-the-mean) effect? Across blocks with requests on both days, fit
-d = imp_{n+1} - imp_n on imp_n over blocks WITHOUT in-migrants placed at step n (ordinary least
-squares), then report the mean residual of the project blocks and of the vacancy-filled blocks.
-usage: feedback_control.py LUTI_DIR CAMPAIGN..."""
-import json, sys
+"""Display native control-adjusted LUTI block contrasts, in the historical tabular format.
 
-D, NAMES = sys.argv[1], sys.argv[2:]
+Run with LUTI_DIR CAMPAIGN.... Set METROFLOW_NATIVE_BIN_DIR to the release
+directory or make metroflow-qim-feedback-control available on PATH.
+The reported SE is the descriptive iid-block formula only.
+"""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
 
 
-def jl(p):
+def display(value, digits, scale=1):
+    return "NA" if value is None else round(value * scale, digits)
+
+
+def legacy_group(group, field):
+    # Empty groups historically printed 0.0, alongside the explicit zero count.
+    if group["raw"]["n"] == 0:
+        return 0.0
+    return display(group[field]["mean"], 2, 1000)
+
+
+def main(args):
+    if len(args) < 2:
+        print("usage: feedback_control.py LUTI_DIR CAMPAIGN...", file=sys.stderr)
+        return 2
+    name = "metroflow-qim-feedback-control"
+    directory = os.environ.get("METROFLOW_NATIVE_BIN_DIR")
+    binary = str(Path(directory).expanduser() / name) if directory else shutil.which(name)
+    if not binary:
+        print(f"{name} unavailable. Set METROFLOW_NATIVE_BIN_DIR.", file=sys.stderr)
+        return 127
+    workers = os.environ.get("METROFLOW_FEEDBACK_WORKERS", "1")
     try:
-        return json.load(open(p))
-    except Exception:
-        return None
+        proc = subprocess.run([binary, "scan", args[0], workers, *args[1:]],
+                              stdout=subprocess.PIPE, check=False)
+    except OSError as exc:
+        print(str(exc), file=sys.stderr)
+        return 126
+    if proc.returncode:
+        return proc.returncode
+    report = json.loads(proc.stdout)
+    for campaign in report["campaigns"]:
+        for row in campaign["transitions"]:
+            project, fill = row["project"], row["fill"]
+            print(campaign["name"], row["epoch"], "slope", display(row["slope"], 3),
+                  "ctrl", row["controls"], "proj", project["raw"]["n"],
+                  "mean resid x1e3", legacy_group(project, "residual"),
+                  "fill", fill["raw"]["n"], legacy_group(fill, "residual"),
+                  "raw proj d x1e3", legacy_group(project, "raw"))
+    for label, key in (("proj", "pooled_project"), ("fill", "pooled_fill")):
+        group = report[key]
+        print("ALL", label, group["n"], "mean residual x1e3",
+              display(group["mean"], 3, 1000), "se x1e3",
+              display(group["se_if_iid"], 3, 1000))
+    return 0
 
 
-tot = {'proj': [], 'fill': []}
-for name in NAMES:
-    n = 0
-    while jl(f'{D}/{name}/access_{n + 1}.json'):
-        a0 = {r['block']: r for r in jl(f'{D}/{name}/access_{n}.json')['full']['rows'] if not r.get('no_observation')}
-        a1 = {r['block']: r for r in jl(f'{D}/{name}/access_{n + 1}.json')['full']['rows'] if not r.get('no_observation')}
-        s0 = {s['id']: s for s in jl(f'{D}/{name}/state_{n}.json')['stocks']}
-        s1 = {s['id']: s for s in jl(f'{D}/{name}/state_{n + 1}.json')['stocks']}
-        common = [b for b in a0 if b in a1]
-        add = {b: s1[b]['inmigrants'] - s0[b]['inmigrants'] for b in common}
-        proj = [b for b in common if s1[b]['added'] > s0[b]['added']]
-        fill = [b for b in common if add[b] > 0 and b not in proj]
-        ctrl = [b for b in common if add[b] == 0]
-        x = [a0[b]['impedance_mean'] for b in ctrl]
-        y = [a1[b]['impedance_mean'] - a0[b]['impedance_mean'] for b in ctrl]
-        mx, my = sum(x) / len(x), sum(y) / len(y)
-        sxx = sum((u - mx) ** 2 for u in x)
-        beta = sum((u - mx) * (v - my) for u, v in zip(x, y)) / sxx
-        res = lambda b: (a1[b]['impedance_mean'] - a0[b]['impedance_mean']) - (my + beta * (a0[b]['impedance_mean'] - mx))
-        rp = [res(b) for b in proj]
-        rf = [res(b) for b in fill]
-        tot['proj'] += rp
-        tot['fill'] += rf
-        print(name, n, 'slope', round(beta, 3), 'ctrl', len(ctrl), 'proj', len(proj), 'mean resid x1e3', round(1e3 * sum(rp) / max(1, len(rp)), 2),
-              'fill', len(fill), round(1e3 * sum(rf) / max(1, len(rf)), 2),
-              'raw proj d x1e3', round(1e3 * sum(a1[b]['impedance_mean'] - a0[b]['impedance_mean'] for b in proj) / max(1, len(proj)), 2))
-        n += 1
-for k, v in tot.items():
-    m = sum(v) / len(v)
-    sd = (sum((u - m) ** 2 for u in v) / (len(v) - 1)) ** 0.5
-    print('ALL', k, len(v), 'mean residual x1e3', round(1e3 * m, 3), 'se x1e3', round(1e3 * sd / len(v) ** 0.5, 3))
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
