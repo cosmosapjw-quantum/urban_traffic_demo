@@ -159,3 +159,57 @@ pub fn audit(reader: impl Read) -> Result<Summary, String> {
     if (totals[0] as f64-want).abs()>1.0+1e-9 { return Err("calendar request count mismatch".into()); }
     Ok(Summary { rows: f.rows.len(), residents:p, requested:totals[0], completed:totals[1] })
 }
+
+#[derive(Debug, Serialize, PartialEq, Eq)]
+pub struct FileAudit {
+    pub path: String,
+    pub summary: Option<Summary>,
+    pub error: Option<String>,
+}
+
+#[derive(Debug, Serialize, PartialEq, Eq)]
+pub struct Batch {
+    pub records: usize,
+    pub violations: usize,
+    pub rows: usize,
+    pub files: Vec<FileAudit>,
+}
+
+pub fn scan(root: &std::path::Path, workers: usize) -> Result<Batch, String> {
+    use rayon::prelude::*;
+    use std::fs;
+    if workers == 0 { return Err("worker count must be positive".into()); }
+    let mut files = Vec::new();
+    for dir in fs::read_dir(root).map_err(|e| e.to_string())? {
+        let dir = dir.map_err(|e| e.to_string())?;
+        if !dir.file_type().map_err(|e| e.to_string())?.is_dir() { continue; }
+        for file in fs::read_dir(dir.path()).map_err(|e| e.to_string())? {
+            let file = file.map_err(|e| e.to_string())?;
+            let name = file.file_name();
+            let name = name.to_string_lossy();
+            if name.strip_prefix("access_").and_then(|s|s.strip_suffix(".json"))
+                .is_some_and(|s|!s.is_empty() && s.bytes().all(|b|b.is_ascii_digit())) {
+                files.push(file.path());
+            }
+        }
+    }
+    files.sort_unstable();
+    if files.is_empty() { return Err("no access records".into()); }
+    let run = |path: &std::path::PathBuf| {
+        let result = fs::File::open(path).map_err(|e| e.to_string())
+            .and_then(|f| audit(std::io::BufReader::new(f)));
+        let (summary,error) = match result { Ok(s)=>(Some(s),None),Err(e)=>(None,Some(e)) };
+        FileAudit { path:path.strip_prefix(root).unwrap_or(path).to_string_lossy().into_owned(), summary,error }
+    };
+    // Indexed collection gives stable output order and never merges floating sums across workers.
+    let results: Vec<FileAudit> = if workers==1 {
+        files.iter().map(run).collect()
+    } else {
+        rayon::ThreadPoolBuilder::new().num_threads(workers).build().map_err(|e|e.to_string())?
+            .install(||files.par_iter().map(run).collect())
+    };
+    Ok(Batch { records:results.len(),
+        violations:results.iter().filter(|r|r.error.is_some()).count(),
+        rows:results.iter().filter_map(|r|r.summary.as_ref()).map(|r|r.rows).sum(),
+        files:results })
+}
