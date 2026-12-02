@@ -1,4 +1,6 @@
-//! Summarize published growth transitions using the native scientific backend.
+//! Native analysis of full-denominator LUTI scores.
+#[path = "qim_feedback/fit.rs"]
+mod fit;
 #[path = "qim_feedback/input.rs"]
 mod input;
 use serde_json::json;
@@ -10,7 +12,14 @@ fn run(args: &[String]) -> Result<serde_json::Value, String> {
             let day = input::Day::read(Path::new(state), Path::new(access))?;
             Ok(json!({"epoch":day.epoch,"blocks":day.blocks.len(),"access_sha256":day.access_sha}))
         }
-        _ => Err("usage: metroflow-qim-feedback-control inspect STATE ACCESS".into()),
+        [op, s0, a0, s1, a1] if op == "pair" => {
+            let a = input::Day::read(Path::new(s0), Path::new(a0))?;
+            let b = input::Day::read(Path::new(s1), Path::new(a1))?;
+            serde_json::to_value(fit::compare(&a, &b)?).map_err(|e| e.to_string())
+        }
+        _ => Err(
+            "usage: metroflow-qim-feedback-control inspect STATE ACCESS | pair S0 A0 S1 A1".into(),
+        ),
     }
 }
 fn main() -> Result<(), String> {
