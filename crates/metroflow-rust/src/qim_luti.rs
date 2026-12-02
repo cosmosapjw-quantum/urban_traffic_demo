@@ -89,6 +89,10 @@ pub struct Config {
     pub adapter: String,
     /// "A" | "B" | "C" | "C2" | "C3"
     pub rule: String,
+    /// Exogenous housed-person assignments for a controlled, no-construction experiment.
+    /// Empty under all endogenous growth rules. Remaining applicants stay pending.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub fixed_placements: BTreeMap<String, u64>,
     pub increment: u64,
     /// Bus service of every epoch (`metroflow-qim-mm-prepare` SERVICE), or `prior:<rule>`: the
     /// arterial-base lines on day 0, then each epoch's upgrade chosen by the transit-plan rule
@@ -129,8 +133,14 @@ pub fn apply_road_patch(manifest: &mut Value, patch: &Option<(String, String)>) 
 }
 impl Config {
     pub fn check(&self) -> CoreResult<()> {
-        if !["legacy", "full"].contains(&self.adapter.as_str()) || !["A", "B", "C", "C2", "C3"].contains(&self.rule.as_str()) {
-            return Err(bad("LUTI config: adapter legacy|full, rule A|B|C|C2|C3"));
+        if !["legacy", "full"].contains(&self.adapter.as_str()) || !["A", "B", "C", "C2", "C3", "fixed-placement-v1"].contains(&self.rule.as_str()) {
+            return Err(bad("LUTI config: adapter legacy|full, rule A|B|C|C2|C3|fixed-placement-v1"));
+        }
+        if self.rule != "fixed-placement-v1" && !self.fixed_placements.is_empty() {
+            return Err(bad("fixed_placements requires fixed-placement-v1"));
+        }
+        if self.fixed_placements.iter().any(|(block, amount)| block.is_empty() || *amount == 0) {
+            return Err(bad("fixed placements require a nonempty block ID and a positive count"));
         }
         if self.adapter == "legacy" && ["C", "C2", "C3"].contains(&self.rule.as_str()) {
             return Err(bad("LUTI config: tie-band rules need score standard errors (adapter full)"));
@@ -689,6 +699,25 @@ fn rule_c3(state: &State, judg: &[Judgement], n: u64) -> Plan {
     Plan { placed, projects, pending: left, band: Some([h, above as f64, s.len() as f64]) }
 }
 
+/// Controlled intervention at existing doors, with the same observed-day eligibility and
+/// capacity constraints as rule B. The empty map is its frozen-stock control.
+fn fixed_placement(state: &State, judgements: &[Judgement], offered: u64) -> CoreResult<Plan> {
+    let mut pending = offered;
+    let mut placed = vec![0; state.stocks.len()];
+    for (block, &amount) in &state.config.fixed_placements {
+        let i = state.stocks.binary_search_by(|stock| stock.id.cmp(block))
+            .map_err(|_| bad("fixed placement: unknown block"))?;
+        let stock = &state.stocks[i];
+        if !judgements[i].eligible || stock.residents() == 0 || !state.doors.contains_key(block)
+            || amount > stock.capacity() - stock.residents() {
+            return Err(bad("fixed placement: site ineligible or insufficient vacancy"));
+        }
+        pending = pending.checked_sub(amount).ok_or_else(|| bad("fixed placement exceeds applicants"))?;
+        placed[i] = amount;
+    }
+    Ok(Plan { placed, projects: Vec::new(), pending, band: None })
+}
+
 /// Growth decision of `rule` ("A" | "B" | "C") from an access record, without materializing.
 pub fn plan_for(state: &State, access: &Value, rule: &str) -> CoreResult<(Plan, Vec<Judgement>)> {
     let (judg, acc, _) = judge(state, access)?;
@@ -699,7 +728,8 @@ pub fn plan_for(state: &State, access: &Value, rule: &str) -> CoreResult<(Plan, 
         "C" => rule_c(state, &judg, n),
         "C2" => rule_c2(state, &judg, n),
         "C3" => rule_c3(state, &judg, n),
-        _ => return Err(bad("rule A|B|C|C2|C3")),
+        "fixed-placement-v1" if state.config.rule == rule => fixed_placement(state, &judg, n)?,
+        _ => return Err(bad("unknown or unconfigured growth rule")),
     };
     Ok((p, judg))
 }
@@ -762,7 +792,9 @@ pub fn step(matrix: &Matrix, case: &Case, state: &State, snapshot: Value, access
         "B" => rule_b(state, &judg, n_total),
         "C2" => rule_c2(state, &judg, n_total),
         "C3" => rule_c3(state, &judg, n_total),
-        _ => rule_c(state, &judg, n_total),
+        "fixed-placement-v1" => fixed_placement(state, &judg, n_total)?,
+        "C" => rule_c(state, &judg, n_total),
+        _ => return Err(bad("unknown growth rule")),
     };
     // Ledger: placed + pending = requested; capacity respected; projects within the season.
     let placed_total: u64 = plan.placed.iter().sum();
@@ -840,7 +872,7 @@ mod tests {
         State {
             schema: "qim_luti_state_v1".into(),
             luti: LUTI_ID.into(),
-            config: Config { case: "c".into(), adapter: "full".into(), rule: rule.into(), increment: 100, service: "none".into(), bridge_urban: false, tie_z: 1., road_patch: None },
+            config: Config { case: "c".into(), adapter: "full".into(), rule: rule.into(), fixed_placements: BTreeMap::new(), increment: 100, service: "none".into(), bridge_urban: false, tie_z: 1., road_patch: None },
             epoch: 0,
             time_s: 0.,
             city_identity: "city".into(),
@@ -867,6 +899,23 @@ mod tests {
     /// Survivor bias: block x completes 2 of 10 requested persons in 600 s (8 unfinished), block y
     /// completes 9 of 10 in 1,500 s. The legacy adapter sees x as the better and eligible block;
     /// the full-denominator adapter makes x ineligible (median undefined) and ranks y above x.
+    #[test]
+    fn controlled_placement_preserves_other_stocks_and_holds_unhoused_applicants() {
+        let mut s = state(vec![("a", 10, 20), ("b", 12, 30)], "fixed-placement-v1");
+        let j: Vec<_> = s.stocks.iter().map(|x| Judgement { block: x.id.clone(), eligible: true,
+            no_observation: false, cost_s: Some(120.), score: 0.4, se: 0.01 }).collect();
+        assert_eq!(fixed_placement(&s, &j, 12).unwrap().pending, 12);
+        s.config.fixed_placements.insert("a".into(), 8);
+        let p = fixed_placement(&s, &j, 12).unwrap();
+        assert_eq!((p.placed, p.pending, p.projects), (vec![8, 0], 4, vec![]));
+        assert!(fixed_placement(&s, &j, 7).is_err());
+        s.config.fixed_placements.insert("a".into(), 11);
+        assert!(fixed_placement(&s, &j, 12).is_err());
+        s.config.fixed_placements.insert("absent".into(), 1);
+        s.config.fixed_placements.remove("a");
+        assert!(fixed_placement(&s, &j, 12).is_err());
+    }
+
     #[test]
     fn survivor_mean_prefers_the_failing_block_full_denominator_does_not() {
         let st = state(vec![("x", 50, 100), ("y", 50, 100)], "A");

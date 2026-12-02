@@ -7,6 +7,18 @@ use std::{
 };
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a: Vec<String> = std::env::args().collect();
+    if a.get(1).map(String::as_str) == Some("factorial") {
+        if a.len() != 8 {
+            return Err("usage: metroflow-qim-access-audit factorial BLOCK_A BLOCK_B ACCESS_00 ACCESS_10 ACCESS_01 ACCESS_11".into());
+        }
+        let out = _metroflow_rust::qim_access_audit::evaluate_factorial(
+            [&a[2], &a[3]],
+            [&a[4], &a[5], &a[6], &a[7]],
+        )?;
+        serde_json::to_writer(std::io::stdout().lock(), &out)?;
+        println!();
+        return Ok(());
+    }
     if a.get(1).map(String::as_str) == Some("trajectory") {
         let summary = _metroflow_rust::qim_access_audit::trajectory(&a[2..])?;
         serde_json::to_writer(std::io::stdout().lock(), &summary)?;

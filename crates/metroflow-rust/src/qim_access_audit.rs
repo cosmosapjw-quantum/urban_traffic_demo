@@ -516,3 +516,6 @@ mod tests {
 
 mod growth_pair;
 pub use growth_pair::{compare_access, trajectory};
+
+mod factorial;
+pub use factorial::evaluate as evaluate_factorial;

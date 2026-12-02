@@ -65,7 +65,7 @@ impl Terms {
     }
 }
 
-fn sorted_arm(mut f: Full) -> Result<(Full, Arm), String> {
+pub(super) fn sorted_arm(mut f: Full) -> Result<(Full, Arm), String> {
     let ledger = validate_full(&f)?;
     if ledger.requested == 0 {
         return Err("undefined city mean with zero requests".into());

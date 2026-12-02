@@ -2,11 +2,22 @@
 # Validate each arm's declared identity and continuity. Output one compact JSON receipt per day.
 set -euo pipefail
 if (( $# != 1 )); then echo "usage: verify_lineage.sh CAMPAIGN_DIR" >&2; exit 2; fi
+root=$(cd "$(dirname "$0")/../.." && pwd -P)
 d=$(realpath "$1")
 cd "$d"
 sha() { sha256sum "$1" | cut -d' ' -f1; }
 engine_sha=$(head -n 1 inputs.sha256 | cut -d' ' -f1)
-sha256sum --status -c inputs.sha256
+# A subsequent build may replace target/release, or a restored archive may live on another host.
+# Verify the measured bytes using their retained content address in either case.
+while read -r digest path; do
+    if [[ -f "$path" ]] && [[ $(sha "$path") == "$digest" ]]; then continue; fi
+    case "$path" in
+        */metroflow-qim-run|*/metroflow-qim-luti) candidate="$(dirname "$d")/measurement_binaries/$digest" ;;
+        */scenarios/v1/release_matrix.json) candidate="$root/scenarios/v1/release_matrix.json" ;;
+        *) exit 1 ;;
+    esac
+    [[ -f "$candidate" && $(sha "$candidate") == "$digest" ]] || { echo "missing measured input $digest" >&2; exit 1; }
+done < inputs.sha256
 snapshot_fixed='del(.identity,.requested_population,.unplaced_residents)|.blocks |= map(del(.residents,.housing_capacity))'
 mm_fixed='del(.identity,.city_identity,.manifest_static_identity,.lineage,.service.residents_within_s)'
 manifest_fixed='del(.static.identity,.static.city_identity,.static.schedule_identity,.static.intrazonal_laws,.static.activities,.calendar.city_identity,.calendar.homes,.calendar.targets,.calendar.schedule_identity)|.calendar.config[0]=0'

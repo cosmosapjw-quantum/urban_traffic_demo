@@ -210,6 +210,7 @@ pub(crate) struct QimConfig {
     /// offer instant, carried in `target` while the atom waits at the source; the birth (person
     /// release) stays the ledger's birth moment. false = admission eligibility from the birth.
     pub admit_offer: bool,
+    pub wait_from_offer: bool,
     /// qim-source-weighted-v1 (spec source=weighted): a source fed by approaches competes in its
     /// node's event loop with the node-model weights (requires event-time sources).
     pub source_weighted: bool,
@@ -217,7 +218,7 @@ pub(crate) struct QimConfig {
 impl QimConfig {
     pub(crate) fn new(law: QimLaw) -> Self {
         Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, scale: 1.0,
-            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true, admit_offer: false, source_weighted: false }
+            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false }
     }
 }
 
@@ -232,6 +233,7 @@ pub(crate) struct QimRoadState {
     pub source_event: bool,
     pub fair_merge: bool,
     pub admit_offer: bool,
+    pub wait_from_offer: bool,
     pub source_weighted: bool,
     /// Weighted sources: node (index into the incoming lists) whose approaches feed each cell,
     /// usize::MAX when none; derived from the route registry (not state), and the route count seen.
@@ -295,6 +297,7 @@ impl V1Road {
             source_event: cfg.source_event,
             fair_merge: cfg.fair_merge,
             admit_offer: cfg.admit_offer,
+            wait_from_offer: cfg.wait_from_offer,
             source_weighted: cfg.source_weighted,
             up_node: Vec::new(),
             up_routes: 0,
@@ -477,12 +480,13 @@ impl V1Road {
                     return Err(val("QIM PHYSICAL_INFEASIBLE: a footprint exceeds the storage of a cell on its route"));
                 }
             }
+            let offered = a.target;
             a.offset = 0;
             if s.admit_offer {
                 // qim-offer-v1: the offer instant (earliest admission) rides in `target` while
                 // the atom is pending; release <= offer <= step end is required.
                 let ready = a.target.max(t);
-                if !a.target.is_finite() || !ready.is_finite() || ready > latest + 1e-9 || ready + 1e-9 < a.birth {
+                if !a.target.is_finite() || !ready.is_finite() || ready > latest + 1e-9 || offered + 1e-9 < a.birth {
                     return Err(val("QIM invalid offer instant (release <= offer <= step end required)"));
                 }
                 a.target = ready;
@@ -495,7 +499,15 @@ impl V1Road {
             s.ledger[k][0] += a.mass;
             s.totals[0] += a.mass;
             s.totals[2] += a.mass * a.birth;
-            if s.admit_offer {
+            if s.wait_from_offer {
+                // b <= o <= max(o,t) <= entry. Existing admission code charges waiting
+                // from max(o,t); account once for the remaining interval at insertion.
+                let inherited = (offered - a.birth).max(0.);
+                let lag = (t - offered).max(0.);
+                s.totals[6] += a.mass * inherited;
+                s.totals[4] += a.mass * lag;
+                s.ledger[k][2] += a.mass * lag;
+            } else if s.admit_offer {
                 // Pre-offer time (release to offer: the access walk) is inherited, not source wait.
                 s.totals[6] += a.mass * a.target - a.mass * a.birth;
             } else if a.birth <= t {
@@ -3368,6 +3380,29 @@ mod tests {
         let mut q = road.qim_blank_config(0.0, &c).unwrap();
         assert!(road.qim_step(&mut q, 10.0, vec![QimAtom { id: 1, tag: 0, offset: 0, mass: 1.0, birth: 5., target: 3., enter: 0. }], &mut |_| {}).is_err());
     }
+    #[test]
+    fn late_offer_clock_charges_each_interval_once_and_rejects_hidden_negative_walk() {
+        let groups = vec![vec![100., 14., 1.1, 1.1, 1e6, 1.]];
+        let road = V1Road::new_shared_routes("clock".into(), 10., groups, vec![None], vec![vec![0]],
+            vec![(0, 0)], vec![car_class()], vec![vec![0]], vec![], 10_000_000, Some(10_000_000), true).unwrap();
+        for (weighted, from_offer) in [(false, false), (false, true), (true, true)] {
+            let mut c = cfg(QimLaw::KinematicWave, QimAdmission::WholeFootprint);
+            c.admit_offer = true;
+            c.source_weighted = weighted;
+            c.wait_from_offer = from_offer;
+            let mut q = road.qim_blank_config(10., &c).unwrap();
+            let atom = QimAtom { id: 1, tag: 0, offset: 0, mass: 1., birth: 5., target: 7., enter: 0. };
+            let bad = QimAtom { target: 3., ..atom };
+            assert!(road.qim_step(&mut q, 10., vec![bad], &mut |_| {}).is_err());
+            assert_eq!(q.totals, [0.; 7]);
+            road.qim_step(&mut q, 10., vec![atom], &mut |_| {}).unwrap();
+            let (wait, inherited) = if from_offer { (3., 2.) } else { (0., 5.) };
+            assert_eq!((q.totals[4], q.ledger[0][2], q.totals[6]), (wait, wait, inherited));
+            road.qim_step(&mut q, 10., vec![], &mut |_| {}).unwrap();
+            assert_eq!((q.totals[4], q.totals[6]), (wait, inherited));
+        }
+    }
+
     /// Weighted sources (qim-source-weighted-v1). A through approach (cell 0) and the source of the
     /// next cell (cell 1, five cars of storage) both feed cell 1, which spills back from a slow
     /// exit (cell 2). Node-first: the source takes only what the approach leaves; weighted: the two

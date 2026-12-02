@@ -6,7 +6,7 @@ raw=$(realpath "$1")
 dst=$(realpath -m "$2")
 here=$(cd "$(dirname "$0")" && pwd -P)
 mkdir "$dst"
-for arm in c3_valley b_valley c3_river c3_coastal; do
+for arm in c3_valley b_valley c3_river b_river c3_coastal b_coastal; do
     "$here/verify_lineage.sh" "$raw/$arm" > "$dst/$arm.jsonl"
 done
 for city in valley river coastal; do
@@ -21,6 +21,8 @@ for city in valley river coastal; do
         checkpoints:[$day[0].state_digests[].sha256],engine_sha256:$day[0].executable_sha256,
         wall_user_sys_maxrssKiB:($timing|split(" ")|map(tonumber))}' >> "$dst/replays.jsonl"
 done
-for name in manifest_0.dt5.json mm_0.json access_0.json; do
-    cmp "$raw/b_valley/$name" "$raw/c3_valley/$name"
+for city in valley river coastal; do
+    for name in manifest_0.dt5.json mm_0.json snapshot_0.json access_0.json; do
+        cmp "$raw/b_$city/$name" "$raw/c3_$city/$name"
+    done
 done

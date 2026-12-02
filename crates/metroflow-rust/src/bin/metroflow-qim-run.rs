@@ -2,7 +2,8 @@
 //! usage: metroflow-qim-run MANIFEST END_S RECEIPT [DIGEST_TIMES_CSV] [SPEC]
 //! SPEC = <law>[;key=value]*, law in spatial-queue (default), point-queue, kinematic-wave,
 //! v03-bulk; keys w, admission (whole|v2), replica, freight (consolidated|legacy),
-//! capacity_kg, max_stops.
+//! capacity_kg, max_stops. With admit=offer, wait_clock=offer measures source waiting
+//! from the actual offer even when the road processes it during the following pass.
 //! Builds the unchanged original V03 registry from MANIFEST, runs the separate QIM
 //! law from t=0 to END_S and writes a JSON receipt. It never writes an original
 //! checkpoint and never touches the original acceptance lane.

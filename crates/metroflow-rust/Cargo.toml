@@ -8,6 +8,7 @@ name = "_metroflow_rust"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+csv = { version = "1.4", optional = true }
 pyo3 = { version = "0.23", optional = true }
 metroflow-headless = { path = "../metroflow-headless", optional = true }
 rayon = "1.10"
@@ -22,7 +23,7 @@ lzma-rust2 = { version = "0.25", default-features = false, features = ["std","xz
 # AKM3: native scientific development is the default; PyO3 is explicit legacy compatibility.
 default = ["akm-research"]
 python-extension = ["dep:pyo3", "pyo3/extension-module"]
-native-cli = ["dep:serde", "dep:serde_json", "dep:sha2", "dep:libc", "dep:lzma-rust2"]
+native-cli = ["dep:csv", "dep:serde", "dep:serde_json", "dep:sha2", "dep:libc", "dep:lzma-rust2"]
 akm-research = ["native-cli", "dep:metroflow-headless"]
 # Diagnostic instrument only: counting allocator and observe-mode guards.
 budget_trace = []
@@ -185,4 +186,19 @@ required-features = ["native-cli"]
 [[bin]]
 name = "metroflow-qim-feedback-control"
 path = "src/bin/metroflow-qim-feedback-control.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-policy-compare"
+path = "src/bin/metroflow-qim-policy-compare.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-trip-report"
+path = "src/bin/metroflow-qim-trip-report.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-luti-report"
+path = "src/bin/metroflow-qim-luti-report.rs"
 required-features = ["native-cli"]

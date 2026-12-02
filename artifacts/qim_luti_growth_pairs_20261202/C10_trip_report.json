@@ -1,0 +1,59 @@
+{
+  "basis_commit": "4c3e3b6fc38ac263d0475589626a2b1a762da3b1",
+  "binary_sha256": "a11adbc5e8dccd29a0e9972248a30abdca7a8d0b872cb02fb55bcfe5c3637f97",
+  "workers": 4,
+  "rejected": [
+    "empty hourly table",
+    "truncated hourly table",
+    "unordered hourly table",
+    "unequal whole comparison horizon"
+  ],
+  "timing_units": [
+    "wall_seconds",
+    "user_cpu_seconds",
+    "system_cpu_seconds",
+    "peak_RSS_KiB"
+  ],
+  "lanes": {
+    "l1": {
+      "run_count": 16,
+      "csv_files": 16,
+      "csv_rows": 1081984,
+      "numeric_structural_json_equal": true,
+      "stdout_bytes_equal": true,
+      "stdout_sha256": "2881ec25d09ae3d8648d5004b2fa9afec1e753fb8b1da841a8e35bd63f8e7178",
+      "python_timing": [
+        "3.09",
+        "3.04",
+        "0.04",
+        "13800"
+      ],
+      "rust_frontend_timing": [
+        "0.11",
+        "0.31",
+        "0.03",
+        "13548"
+      ]
+    },
+    "l3": {
+      "run_count": 8,
+      "csv_files": 8,
+      "csv_rows": 589520,
+      "numeric_structural_json_equal": true,
+      "stdout_bytes_equal": true,
+      "stdout_sha256": "2aa469cf253f1fd37710493ec73516363d9d810be5f942765d60ce3accef2c1c",
+      "python_timing": [
+        "2.00",
+        "1.96",
+        "0.02",
+        "16592"
+      ],
+      "rust_frontend_timing": [
+        "0.07",
+        "0.18",
+        "0.02",
+        "13272"
+      ]
+    }
+  }
+}
