@@ -1,0 +1,17 @@
+Linux 7.0.0-43-generic x86_64 GNU/Linux
+CPU(s):                                  24
+Model name:                              AMD Ryzen 9 5900X 12-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      12
+MemTotal:       32763440 kB
+MemAvailable:   11839232 kB
+SwapFree:       38775280 kB
+44.14 53.61 37.47 9/6226 326429
+cc59ccb3a3116594c1697aedbe29a6c7de473e25
+8f03a79b8f1582bafe923723f4403b9f315f860da8ef4813b431c7209a0af95d  /home/cosmosapjw/metroflow_qim_kw_primary_20261202/docs/qim/PLAN.json
+1eb90b60d260feff915b785ed4d425dde0bcc1601ad3ad8200640c73d765655a  /home/cosmosapjw/metroflow_qim_kw_primary_20261202/scenarios/v1/release_matrix.json
+755bbc0d39446d5e3d72e9681f70be88f6d6781e53fa4cd1bf526ce961dab840  /home/cosmosapjw/metroflow_qim_kw_primary_raw_20261202/acceptance_bin/metroflow
+839c7c08083df451e02d134c8c8f9decfaa47496ad1c09520e79e5c43be2a45d  /home/cosmosapjw/metroflow_qim_kw_primary_raw_20261202/acceptance_bin/metroflow-qim-run
+797dab164dae1a0d6249129f5c8b9bb5ce4fb30a2de89d354786c5acc4a222eb  /home/cosmosapjw/metroflow_qim_kw_primary_raw_20261202/acceptance_bin/metroflow-qim-mm-prepare
+b735f236eb269d77d9bb505a3d41f5ddf56a049d3fb8a1ba20cd610cefc84721  /home/cosmosapjw/metroflow_qim_kw_primary_raw_20261202/acceptance_bin/metroflow-frozen-prepare
+0c4c35956700d017a4b12077068e303e5d0c6d05431e71ca18220004896ced04  /home/cosmosapjw/metroflow_qim_kw_primary_raw_20261202/acceptance_bin/metroflow-qim-access-audit

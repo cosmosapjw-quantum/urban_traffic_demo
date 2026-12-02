@@ -1,0 +1,209 @@
+{
+  "candidate_spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live",
+  "cases": [
+    {
+      "access_audit": {
+        "passed": true,
+        "records": 3,
+        "sha256": "e9f4be659362ae826ad02a497f612958b9c93df807709dfa488b94779f1c10d5",
+        "violations": 0
+      },
+      "case": "coastal_weekend_s41",
+      "full_runs": [
+        {
+          "access_sha256": "85e40f60befab289fc0cbb7d5f961dd9ba0602263af6fc049f0f5512b713bad9",
+          "day_sha256": "2c052a54c439956fa9c31d25c7e2176e02e6300a6907eebbffaf8ef21f87afea",
+          "passed": true,
+          "peak_rss_bytes": 1672445952,
+          "repeat": 0,
+          "state_hashes": [
+            "2b23e6390387b8f7fb0ff9b68973b2cc8455aac053943d1f87ed07a330830746",
+            "9682774db985644e34d836fe4fb9dbf25f2af3ed308520d23ce748a8de9891cf",
+            "016f846a3e350f1e25fcfa7754afc801cc8fbd4c97641b6bf519ea6321305bed"
+          ],
+          "time_s": 86400,
+          "wall_s": 36.097401162
+        },
+        {
+          "access_sha256": "85e40f60befab289fc0cbb7d5f961dd9ba0602263af6fc049f0f5512b713bad9",
+          "day_sha256": "8c3d26d34c6081554b1873fc22fac769a96ec1711501790f24914f142f549293",
+          "passed": true,
+          "peak_rss_bytes": 1671852032,
+          "repeat": 1,
+          "state_hashes": [
+            "2b23e6390387b8f7fb0ff9b68973b2cc8455aac053943d1f87ed07a330830746",
+            "9682774db985644e34d836fe4fb9dbf25f2af3ed308520d23ce748a8de9891cf",
+            "016f846a3e350f1e25fcfa7754afc801cc8fbd4c97641b6bf519ea6321305bed"
+          ],
+          "time_s": 86400,
+          "wall_s": 35.786707311
+        },
+        {
+          "access_sha256": "85e40f60befab289fc0cbb7d5f961dd9ba0602263af6fc049f0f5512b713bad9",
+          "day_sha256": "0e45955b5a80ef5ee6efe0fabe6a50cd55a01294dd9ed4862326d7983554b2e5",
+          "passed": true,
+          "peak_rss_bytes": 1672220672,
+          "repeat": 2,
+          "state_hashes": [
+            "2b23e6390387b8f7fb0ff9b68973b2cc8455aac053943d1f87ed07a330830746",
+            "9682774db985644e34d836fe4fb9dbf25f2af3ed308520d23ce748a8de9891cf",
+            "016f846a3e350f1e25fcfa7754afc801cc8fbd4c97641b6bf519ea6321305bed"
+          ],
+          "time_s": 86400,
+          "wall_s": 39.136461957
+        }
+      ],
+      "inputs": {
+        "manifest_dt10_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+        "manifest_dt2_5_sha256": "8a8d984ebfc8891fa9945167fff7f98f64f25818dd3c3b96cf6ebcf0b832e851",
+        "manifest_dt5_sha256": "bff95759cb9160b9d1bf669242d028d1af2525e780d2c1415038731f4229319b",
+        "mm_dt10_sha256": "ea60a4ddbeff38611e050c70020c970290f594953870efa29520ef7f9ee2e246",
+        "mm_dt2_5_sha256": "21d6b7e58e2d99e48b64151a284dbde50c87e97be7f16b38a70695e7da7388bd",
+        "mm_dt5_sha256": "d2aa75a5e32ed4a519f5d3db3cca7e29f3ced4122f41aa9531ac9e42a740ba3b"
+      },
+      "refinement": {
+        "pairs": [
+          {
+            "curve": {
+              "cumulative_sinks": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  844.0,
+                  2044.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  852.0,
+                  2052.0
+                ]
+              ],
+              "denominator_full_day_vehicles": 62160.0,
+              "max_absolute_fraction": 0.0001287001287001287,
+              "passed": true,
+              "tolerance": 0.02
+            },
+            "means": {
+              "outward_release_to_completion": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": false,
+                "status": "UNDEFINED_REQUIRED_MEAN"
+              },
+              "return_release_to_completion": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": true,
+                "status": "NA_NO_COMPLETION_IN_BOTH"
+              },
+              "road_offer_to_exit": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": true,
+                "status": "NA_NO_COMPLETION_IN_BOTH"
+              }
+            },
+            "passed": false
+          },
+          {
+            "curve": {
+              "cumulative_sinks": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  852.0,
+                  2052.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  853.0,
+                  2053.0
+                ]
+              ],
+              "denominator_full_day_vehicles": 62160.0,
+              "max_absolute_fraction": 0.000016087516087516086,
+              "passed": true,
+              "tolerance": 0.02
+            },
+            "means": {
+              "outward_release_to_completion": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": false,
+                "status": "UNDEFINED_REQUIRED_MEAN"
+              },
+              "return_release_to_completion": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": true,
+                "status": "NA_NO_COMPLETION_IN_BOTH"
+              },
+              "road_offer_to_exit": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": true,
+                "status": "NA_NO_COMPLETION_IN_BOTH"
+              }
+            },
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      "restart": {
+        "checkpoint_s": 28800,
+        "checkpoint_sha256": "2b23e6390387b8f7fb0ff9b68973b2cc8455aac053943d1f87ed07a330830746",
+        "end_s": 86400,
+        "final_state_sha256": "016f846a3e350f1e25fcfa7754afc801cc8fbd4c97641b6bf519ea6321305bed",
+        "passed": true,
+        "resume_receipt_sha256": "e902b15578ed0f4a02614aa5e98d9ede8a56aac70d191b88822ed573c6a8fee9",
+        "save_receipt_sha256": "97948bf9b1c7e0a44aa142cbd3edfbf8ee7f60f39d8ef866ee6ecee71d6ad755"
+      },
+      "status": "FAILED"
+    }
+  ],
+  "executables": {
+    "metroflow-frozen-prepare": "b735f236eb269d77d9bb505a3d41f5ddf56a049d3fb8a1ba20cd610cefc84721",
+    "metroflow-qim-access-audit": "0c4c35956700d017a4b12077068e303e5d0c6d05431e71ca18220004896ced04",
+    "metroflow-qim-mm-prepare": "797dab164dae1a0d6249129f5c8b9bb5ce4fb30a2de89d354786c5acc4a222eb",
+    "metroflow-qim-run": "839c7c08083df451e02d134c8c8f9decfaa47496ad1c09520e79e5c43be2a45d"
+  },
+  "input_identity_unchanged": true,
+  "matrix_sha256": "1eb90b60d260feff915b785ed4d425dde0bcc1601ad3ad8200640c73d765655a",
+  "original_exact_credit": 0,
+  "plan_sha256": "8f03a79b8f1582bafe923723f4403b9f315f860da8ef4813b431c7209a0af95d",
+  "release_accepted": false,
+  "schema": "metroflow_qim_acceptance_v1",
+  "scope": "coastal_weekend_s41",
+  "status": "FAILED"
+}
