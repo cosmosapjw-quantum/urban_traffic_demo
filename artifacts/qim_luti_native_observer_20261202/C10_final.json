@@ -1,0 +1,43 @@
+{
+  "code_commit": "5cbed6141ed5969d11d75f5968379b2596ba1d03",
+  "base": "fefea5efa0827e7c5e24cf782f502851aad62adf",
+  "state_digests": [
+    {
+      "time_s": 28800.0,
+      "sha256": "f5699439e538697a479c18090274b14ca247f5d9a35fdb0074a9e8b1bda0667c",
+      "state_bytes": 21948878
+    },
+    {
+      "time_s": 43200.0,
+      "sha256": "9da2a6faaf96913c924cff5eb9f574d4e90ac5975a8a780f9d7d7f790f75632f",
+      "state_bytes": 25582350
+    },
+    {
+      "time_s": 86400.0,
+      "sha256": "449f60d208cf60b38e8505ce55f08c11b098b04be8fb9c0573453636d2ec7fdf",
+      "state_bytes": 25740382
+    }
+  ],
+  "access_sha256": "b2ea4aaf5ee2ac7ae19563e077571ca090f0c11509210c4446eae13a37b34819",
+  "native_run_sha256": "7b45a34c80cd8ee4be61ae06fca3df8213ade1946134afbf530db64f3192d87d",
+  "matched_fields": [
+    "state_digests",
+    "persons",
+    "vehicles",
+    "multimodal"
+  ],
+  "wall_s": 11.837888532000001,
+  "peak_rss_bytes": 642916352,
+  "rust_regression": "43 pass at C6; 2 changed audit tests pass at C9",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+  "scope": "actual Valley pC3_ah epoch 3, 86400s, dt5, original lane identity preserved",
+  "simd": "not independently measured",
+  "remaining": [
+    "original V03 exact frontier",
+    "transfer event scheduler",
+    "calibration/causal growth attribution",
+    "remaining Python analysis scripts",
+    "cluster uncertainty"
+  ]
+}

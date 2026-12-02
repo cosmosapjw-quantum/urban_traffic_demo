@@ -66,3 +66,26 @@ city totals and calendar consistency; OD/hour record checks and provenance valid
 consumers. Parsed row storage is O(max rows per file × workers) plus O(files) summaries and per-file
 identity sets; only additive arithmetic uses constant summary state. The independent reviewer
 also confirmed signed-zero initial accumulators and ordered sums.
+
+## C10. Disposition
+
+Final C9 binaries produce byte-identical access audit JSON in six runs (one and four workers,
+three each) and the real Valley day reproduces the original state digests and complete access bytes.
+Final native audit median 1.57 s / 2408 KiB at one worker, 0.41 s / 2408 KiB at four workers.
+Historical independent Python oracle median 9.33 s / 38556 KiB (three fresh launches).
+Observed audit acceleration 5.94x single-worker and 22.76x four-worker against that oracle;
+3.83x four-versus-one. The Rust audit checks additional statistical invariants and skips unrelated
+JSON structures rather than materializing them. The observer's day runtime remains dominated
+by transport simulation. Single matched day timing and RSS vary with host load.
+No independently measured SIMD gain; retain arithmetic order and prioritize the demonstrated
+parallel path and reduced allocations. Rust backend/Python frontend architecture retained.
+Other historical Python analysis scripts, cluster uncertainty, growth calibration and exact E8
+frontier remain open. Original V03 acceptance, E9, and main/release are outside this scope.
+The finite proofs are conditional results and implementation contracts, with no claim of novelty
+over standard conservation, moments or cluster methods.
+
+Reproduce using artifacts/qim_luti_native_observer_20261202/REPRODUCE.sh with the raw archive,
+prior baseline binary, and a fresh output directory. All prior unique raw data are retained.
+The local consolidated bundle includes the initial LUTI report branch, continuation branch, and
+this observer branch based on 10ed737d. Historical exact refs and previous backup identities are
+preserved in the consolidated backup receipt.
