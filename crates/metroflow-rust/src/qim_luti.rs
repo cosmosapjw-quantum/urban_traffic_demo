@@ -114,8 +114,8 @@ pub fn apply_road_patch(manifest: &mut Value, patch: &Option<(String, String)>) 
 }
 impl Config {
     pub fn check(&self) -> CoreResult<()> {
-        if !["legacy", "full"].contains(&self.adapter.as_str()) || !["A", "B", "C"].contains(&self.rule.as_str()) {
-            return Err(bad("LUTI config: adapter legacy|full, rule A|B|C"));
+        if !["legacy", "full"].contains(&self.adapter.as_str()) || !["A", "B", "C", "C2"].contains(&self.rule.as_str()) {
+            return Err(bad("LUTI config: adapter legacy|full, rule A|B|C|C2"));
         }
         if !(self.tie_z.is_finite() && self.tie_z >= 0.) || self.increment > 1_000_000 {
             return Err(bad("LUTI config out of range"));
@@ -499,6 +499,17 @@ fn rule_b(state: &State, judg: &[Judgement], n: u64) -> Plan {
 
 /// Rule C: bounded tie band with continuity, proportional filling of the selected blocks.
 fn rule_c(state: &State, judg: &[Judgement], n: u64) -> Plan {
+    rule_c_band(state, judg, n, false)
+}
+
+/// Rule C2 (repair of C): the band is anchored on the K-th order statistic of the candidate
+/// scores (a continuous function of the scores) with the common half width z x median standard
+/// error of the candidates, so the band edges do not jump when the K-th block changes identity.
+fn rule_c2(state: &State, judg: &[Judgement], n: u64) -> Plan {
+    rule_c_band(state, judg, n, true)
+}
+
+fn rule_c_band(state: &State, judg: &[Judgement], n: u64, order_statistic: bool) -> Plan {
     let c = candidates(state, judg);
     let mut order: Vec<usize> = c.clone();
     order.sort_by(|&a, &b| judg[b].score.total_cmp(&judg[a].score).then(state.stocks[a].id.cmp(&state.stocks[b].id)));
@@ -508,7 +519,12 @@ fn rule_c(state: &State, judg: &[Judgement], n: u64) -> Plan {
         let pivot = order[k - 1];
         let (sk, ek) = (judg[pivot].score, judg[pivot].se);
         let z = state.config.tie_z;
-        let band = |i: usize| z * (judg[i].se * judg[i].se + ek * ek).sqrt();
+        let common = {
+            let mut v: Vec<f64> = c.iter().map(|&i| judg[i].se).collect();
+            v.sort_by(f64::total_cmp);
+            if v.is_empty() { 0. } else { v[v.len() / 2] }
+        };
+        let band = |i: usize| if order_statistic { z * common } else { z * (judg[i].se * judg[i].se + ek * ek).sqrt() };
         let above: Vec<usize> = order.iter().copied().filter(|&i| judg[i].score - sk > band(i)).collect();
         let mut tied: Vec<usize> = order.iter().copied().filter(|&i| (judg[i].score - sk).abs() <= band(i)).collect();
         let last: BTreeSet<&str> = state.last_projects.iter().map(|s| s.as_str()).collect();
@@ -571,7 +587,8 @@ pub fn plan_for(state: &State, access: &Value, rule: &str) -> CoreResult<(Plan, 
         "A" => rule_a(state, &judg, &acc, n)?,
         "B" => rule_b(state, &judg, n),
         "C" => rule_c(state, &judg, n),
-        _ => return Err(bad("rule A|B|C")),
+        "C2" => rule_c2(state, &judg, n),
+        _ => return Err(bad("rule A|B|C|C2")),
     };
     Ok((p, judg))
 }
@@ -632,6 +649,7 @@ pub fn step(matrix: &Matrix, case: &Case, state: &State, snapshot: Value, access
     let plan = match state.config.rule.as_str() {
         "A" => rule_a(state, &judg, &acc, n_total)?,
         "B" => rule_b(state, &judg, n_total),
+        "C2" => rule_c2(state, &judg, n_total),
         _ => rule_c(state, &judg, n_total),
     };
     // Ledger: placed + pending = requested; capacity respected; projects within the season.
@@ -788,6 +806,8 @@ mod tests {
         let dist = |a: &Plan, b: &Plan| a.placed.iter().zip(&b.placed).map(|(x, y)| (*x as i64 - *y as i64).unsigned_abs()).sum::<u64>();
         let (a1, a2) = (rule_a(&st, &j1, &acc, 1000).unwrap(), rule_a(&st, &j2, &acc, 1000).unwrap());
         let (c1, c2) = (rule_c(&st, &j1, 1000), rule_c(&st, &j2, 1000));
+        let (d1, d2) = (rule_c2(&st, &j1, 1000), rule_c2(&st, &j2, 1000));
+        assert_eq!(dist(&d1, &d2), 0, "rule C2: no change inside the band");
         let (b1, b2) = (rule_b(&st, &j1, 1000), rule_b(&st, &j2, 1000));
         for p in [&a1, &a2, &b1, &b2, &c1, &c2] {
             assert_eq!(p.placed.iter().sum::<u64>() + p.pending, 1000);

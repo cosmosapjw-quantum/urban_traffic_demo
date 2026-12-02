@@ -109,7 +109,7 @@ fn main() -> R<()> {
             let eps: f64 = a[5].parse()?;
             let samples: u64 = a[6].parse()?;
             let mut out = serde_json::Map::new();
-            for rule in ["A", "B", "C"] {
+            for rule in ["A", "B", "C", "C2"] {
                 let (base, _) = plan_for(&state, &access, rule).map_err(|e| e.to_string())?;
                 let projects = |p: &_Plan| -> std::collections::BTreeSet<usize> { p.projects.iter().map(|x| x.0).collect() };
                 let (mut moved, mut proj, mut changed) = (Vec::new(), Vec::new(), 0u64);
