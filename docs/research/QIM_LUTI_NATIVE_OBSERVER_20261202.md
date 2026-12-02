@@ -51,3 +51,18 @@ Release tests: 43 passed, 2 ignored, 378 filtered. A fixture with one completed 
 ## C8. Batch audit and resource economy
 
 Three fresh processes per mode, current archived 260 files and 56,680 rows, address-space bound 8 GiB, shared workstation, warm-cache sequential rounds. The old Python independent oracle returned zero violations in each run. Rust one/four-worker outputs are byte-identical over all six runs and contain zero invalid files. Rust additionally tests the moment and rank conditions. C8_benchmark.json stores actual launch-inclusive wall/RSS and C8_audit.json stores all per-file counts. No explicit SIMD speedup claim: the fused two-element budget loop can be lowered by the compiler but no SIMD counter was collected.
+
+## C9. Independent source review and correction
+
+Reviewed the actual diff including producer's sorted binary64 reduction, sparse rows, integer safety,
+deterministic indexed collection and CLI output. Identified a count parser alias: an integer literal
+2^53+1 rounded to 2^53 through f64, and zero completed could pass a small nonzero score via tolerance.
+The parser now keeps JSON integer literals exact via Number, rejects integers above 2^53, and requires
+both mean and SE exactly zero for C=0. Decimal/exponent spellings are interpreted in the producer's
+binary64 domain. Arbitrary precision lexical auditing is outside that input contract. No global
+serde feature change. The new boundary and sparse/moment tests both passed. Batch violations count
+invalid files (first diagnostic per file); rows counts successful rows. This checks block aggregates,
+city totals and calendar consistency; OD/hour record checks and provenance validation belong to separate
+consumers. Parsed row storage is O(max rows per file × workers) plus O(files) summaries and per-file
+identity sets; only additive arithmetic uses constant summary state. The independent reviewer
+also confirmed signed-zero initial accumulators and ordered sums.

@@ -1,0 +1,4 @@
+test qim_access_audit::tests::qim_access_sparse_rows_and_moments ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 422 filtered out; finished in 0.00s
+

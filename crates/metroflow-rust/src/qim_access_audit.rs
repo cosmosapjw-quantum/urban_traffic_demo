@@ -1,5 +1,6 @@
 //! Full-denominator access receipt audit. All counts are integral people.
 use serde::{Deserialize, Serialize};
+use serde_json::Number;
 use std::collections::HashSet;
 use std::io::Read;
 
@@ -17,27 +18,27 @@ struct Full {
     end_s: f64,
     tau_s: f64,
     budgets_s: [f64; 2],
-    total_opportunities: f64,
+    total_opportunities: Number,
     rows: Vec<Row>,
     totals: Counts,
 }
-#[derive(Deserialize, Default)]
+#[derive(Deserialize)]
 struct Counts {
-    requested: f64,
-    completed: Option<f64>,
-    unreachable: Option<f64>,
-    unfinished: Option<f64>,
-    unsupported: Option<f64>,
-    stranded: Option<f64>,
+    requested: Number,
+    completed: Option<Number>,
+    unreachable: Option<Number>,
+    unfinished: Option<Number>,
+    unsupported: Option<Number>,
+    stranded: Option<Number>,
 }
 #[derive(Deserialize)]
 struct Row {
     block: String,
-    residents: f64,
+    residents: Number,
     no_observation: bool,
     #[serde(flatten)]
     counts: Counts,
-    within_budget: Option<[f64; 2]>,
+    within_budget: Option<[Number; 2]>,
     impedance_mean: Option<f64>,
     impedance_se: Option<f64>,
     median_full_s: Option<f64>,
@@ -46,7 +47,16 @@ struct Row {
     budget_probability: Option<[f64; 2]>,
 }
 
-fn count(x: f64) -> Result<u64, String> {
+fn count(number: &Number) -> Result<u64, String> {
+    // Preserve exact JSON integer literals; decimal values use the producer's binary64 domain.
+    if let Some(n) = number.as_u64() {
+        return if n <= COUNT_MAX {
+            Ok(n)
+        } else {
+            Err(format!("invalid person count {n}"))
+        };
+    }
+    let x = number.as_f64().ok_or("invalid person count")?;
     if !x.is_finite() || x < 0.0 || x > COUNT_MAX as f64 || x.fract() != 0.0 {
         return Err(format!("invalid person count {x}"));
     }
@@ -55,13 +65,13 @@ fn count(x: f64) -> Result<u64, String> {
 
 fn counts(c: &Counts, sparse: bool) -> Result<[u64; FATES], String> {
     let mut v = [0; FATES];
-    v[0] = count(c.requested)?;
+    v[0] = count(&c.requested)?;
     for (out, x) in v[1..].iter_mut().zip([
-        c.completed,
-        c.unreachable,
-        c.unfinished,
-        c.unsupported,
-        c.stranded,
+        c.completed.as_ref(),
+        c.unreachable.as_ref(),
+        c.unfinished.as_ref(),
+        c.unsupported.as_ref(),
+        c.stranded.as_ref(),
     ]) {
         *out = match x {
             Some(x) => count(x)?,
@@ -93,7 +103,10 @@ fn validate_row(row: &Row, budgets: [f64; 2]) -> Result<[u64; FATES], String> {
         return Err("no_observation disagrees with requested".into());
     }
     if row.no_observation {
-        if row.within_budget.is_some_and(|b| b != [0.0, 0.0])
+        if row
+            .within_budget
+            .as_ref()
+            .is_some_and(|b| b.iter().any(|n| count(n) != Ok(0)))
             || row.median_full_s.is_some()
             || row.conditional_mean_s.is_some()
             || row.impedance_mean.is_some()
@@ -105,8 +118,8 @@ fn validate_row(row: &Row, budgets: [f64; 2]) -> Result<[u64; FATES], String> {
         }
         return Ok(c);
     }
-    let b = row.within_budget.ok_or("missing budgets")?;
-    let b = [count(b[0])?, count(b[1])?];
+    let b = row.within_budget.as_ref().ok_or("missing budgets")?;
+    let b = [count(&b[0])?, count(&b[1])?];
     if b[0] > b[1] || b[1] > c[1] {
         return Err("budget ordering".into());
     }
@@ -130,6 +143,7 @@ fn validate_row(row: &Row, budgets: [f64; 2]) -> Result<[u64; FATES], String> {
     if !mu.is_finite()
         || !se.is_finite()
         || !var.is_finite()
+        || (c[1] == 0 && (mu != 0.0 || se != 0.0))
         || se < 0.0
         || mu < -TOL
         || mu > p + TOL
@@ -178,7 +192,7 @@ pub fn audit(reader: impl Read) -> Result<Summary, String> {
     {
         return Err("invalid full-day schema/time/budgets".into());
     }
-    let jobs = count(f.total_opportunities)? as f64;
+    let jobs = count(&f.total_opportunities)? as f64;
     let mut totals = [0; FATES];
     let mut p = 0;
     let mut seen = HashSet::with_capacity(f.rows.len());
@@ -187,7 +201,7 @@ pub fn audit(reader: impl Read) -> Result<Summary, String> {
             return Err(format!("duplicate or missing block {}", row.block));
         }
         let c = validate_row(row, f.budgets_s).map_err(|e| format!("block {}: {e}", row.block))?;
-        add(&mut p, count(row.residents)?)?;
+        add(&mut p, count(&row.residents)?)?;
         for (a, b) in totals.iter_mut().zip(c) {
             add(a, b)?;
         }
@@ -309,6 +323,28 @@ mod tests {
     }
     fn checked(v: &Value) -> Result<Summary, String> {
         audit(serde_json::to_vec(v).unwrap().as_slice())
+    }
+    #[test]
+    fn qim_access_exact_integer_boundary_and_empty_completion() {
+        let n: Number = serde_json::from_str("9007199254740993").unwrap();
+        assert!(count(&n).is_err());
+        let n: Number = serde_json::from_str("9007199254740992").unwrap();
+        assert_eq!(count(&n), Ok(COUNT_MAX));
+        let mut v = fixture();
+        let row = &mut v["full"]["rows"][0];
+        row["completed"] = json!(0);
+        row["unreachable"] = json!(2);
+        row["within_budget"] = json!([0, 0]);
+        row["completion_probability"] = json!(0);
+        row["budget_probability"] = json!([0, 0]);
+        row["conditional_mean_s"] = Value::Null;
+        row["impedance_mean"] = json!(0);
+        row["impedance_se"] = json!(0);
+        v["full"]["totals"]["completed"] = json!(0);
+        v["full"]["totals"]["unreachable"] = json!(2);
+        assert!(checked(&v).is_ok());
+        v["full"]["rows"][0]["impedance_mean"] = json!(1e-16);
+        assert!(checked(&v).is_err());
     }
     #[test]
     fn qim_access_sparse_rows_and_moments() {

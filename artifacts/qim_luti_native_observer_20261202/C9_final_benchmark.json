@@ -1,0 +1,40 @@
+{
+  "rust1": {
+    "repeats": [
+      {
+        "wall_s": 1.57,
+        "rss_kib": 2148
+      },
+      {
+        "wall_s": 1.57,
+        "rss_kib": 2408
+      },
+      {
+        "wall_s": 1.6,
+        "rss_kib": 2408
+      }
+    ],
+    "median_wall_s": 1.57,
+    "median_rss_kib": 2408
+  },
+  "rust4": {
+    "repeats": [
+      {
+        "wall_s": 0.4,
+        "rss_kib": 2408
+      },
+      {
+        "wall_s": 0.41,
+        "rss_kib": 2408
+      },
+      {
+        "wall_s": 0.42,
+        "rss_kib": 2600
+      }
+    ],
+    "median_wall_s": 0.41,
+    "median_rss_kib": 2408
+  },
+  "audit_sha256": "4e595e61a836fa218ea54ef06d20cfc7b1f04ed78d5c0944675b0ad5a2958527",
+  "result_sha256": "b0a053a910b5e6141b739313f839afd2d41473a1d2dcbe89a5149570d39724db"
+}
