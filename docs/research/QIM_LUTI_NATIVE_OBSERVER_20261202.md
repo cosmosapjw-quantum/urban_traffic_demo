@@ -39,3 +39,7 @@ Input: directory with CAMPAIGN/access_N.json, full schema qim_access_full_v1, po
 ## R10. Handoff
 
 Complete theory with constructive conditional proofs above. Exact state/demand and current QIM defaults preserved. C1 baseline native build, C2 typed data and ledger, C3 optimization, C4 bounded parallel scan, C5 CLI, C6 unit and integration tests, C7 actual Valley parity, C8 archived batch/performance, C9 independent diff review, C10 verified publication and compact backup. Cluster inference and causal controls remain open because the aggregate input lacks their identifying variables.
+
+## C1. Baseline and additional independent checks
+
+Baseline binary and inputs pinned in baseline.sha256. Actual Valley C3 epoch 3 day, 86,400 s, dt=5 s, 8 GiB AS and one worker. The independent reviewer scanned 260 files and 56,680 positive rows. For p=C/R and q in [0,1] with q=0 when incomplete, Cauchy gives (sum q)^2<=C sum q^2; q^2<=q gives mu^2(1/p-1)<=Var(q)<=mu(1-mu). Zero completed implies zero mean and variance. All 56,680 rows satisfy the bounds and median rank checks at 1e-12. Minimum lower-bound slack .00447107217405, minimum upper-bound slack .132230149628. Same person scores (0,0,1,1) clustered as singletons or pairs have unequal independent-cluster sandwich variances, so current aggregate records cannot recover occupancy clustering.
