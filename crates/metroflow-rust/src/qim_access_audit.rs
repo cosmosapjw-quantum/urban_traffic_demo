@@ -47,7 +47,8 @@ struct Row {
     budget_probability: Option<[f64; 2]>,
 }
 
-fn count(number: &Number) -> Result<u64, String> {
+/// Exact producer-domain person count shared by native access observers.
+pub fn count(number: &Number) -> Result<u64, String> {
     // Preserve exact JSON integer literals; decimal values use the producer's binary64 domain.
     if let Some(n) = number.as_u64() {
         return if n <= COUNT_MAX {

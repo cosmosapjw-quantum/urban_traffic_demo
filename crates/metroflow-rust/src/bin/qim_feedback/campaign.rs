@@ -87,10 +87,15 @@ pub fn scan(root: &Path, workers: usize, names: &[String]) -> Result<Report, Str
         return Err("positive worker count and named campaigns required".into());
     }
     for n in names {
-        if !matches!(
-            Path::new(n).components().collect::<Vec<_>>().as_slice(),
-            [Component::Normal(_)]
-        ) || !seen.insert(n)
+        let path = Path::new(n);
+        let single =
+            matches!(path.components().next(),Some(Component::Normal(c)) if c == path.as_os_str());
+        if !single
+            || !seen.insert(
+                root.join(n)
+                    .canonicalize()
+                    .map_err(|e| format!("{n}: {e}"))?,
+            )
         {
             return Err(format!("invalid or duplicate campaign {n}"));
         }

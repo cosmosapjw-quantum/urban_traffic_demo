@@ -1,5 +1,7 @@
+use _metroflow_rust::qim_access_audit::count;
 use _metroflow_rust::qim_luti::{spec_without_mm, Stock};
 use serde::Deserialize;
+use serde_json::Number;
 use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
@@ -45,13 +47,18 @@ struct Full {
     end_s: f64,
     tau_s: f64,
     rows: Vec<Row>,
+    totals: Requested,
+}
+#[derive(Deserialize)]
+struct Requested {
+    requested: Number,
 }
 #[derive(Deserialize)]
 struct Row {
     block: String,
     no_observation: bool,
-    requested: f64,
-    residents: f64,
+    requested: Number,
+    residents: Number,
     impedance_mean: Option<f64>,
 }
 
@@ -112,19 +119,21 @@ impl Day {
             }
         }
         let mut blocks = BTreeMap::new();
+        let mut requests = 0u64;
         for row in a.full.rows {
             let stock = stocks
-                .get(&row.block)
+                .remove(&row.block)
                 .ok_or_else(|| format!("unknown block {}", row.block))?;
             let residents = stock
                 .original
                 .checked_add(stock.inmigrants)
                 .ok_or("resident overflow")?;
-            if residents > (1_u64 << 53)
-                || residents as f64 != row.residents
-                || row.requested.fract() != 0.0
-                || !(0.0..=(1_u64 << 53) as f64).contains(&row.requested)
-                || row.no_observation != (row.requested == 0.0)
+            let requested = count(&row.requested)?;
+            requests = requests
+                .checked_add(requested)
+                .ok_or("daily request overflow")?;
+            if residents != count(&row.residents)?
+                || row.no_observation != (requested == 0)
                 || row.no_observation != row.impedance_mean.is_none()
                 || row
                     .impedance_mean
@@ -149,6 +158,13 @@ impl Day {
                 return Err("duplicate access block".into());
             }
         }
+        if requests != count(&a.full.totals.requested)?
+            || stocks
+                .values()
+                .any(|v| v.original != 0 || v.inmigrants != 0)
+        {
+            return Err("incomplete resident-origin or request ledger".into());
+        }
         Ok(Self {
             epoch: s.epoch,
             city: s.city_identity,
@@ -171,8 +187,12 @@ impl Day {
         }
         if link.access_record_sha256 != old.access_sha {
             // The producer hashes the canonical serialized JSON value. Accept whitespace/key order changes.
+            let bytes = read(&old.access_path)?;
+            if format!("{:x}", Sha256::digest(&bytes)) != old.access_sha {
+                return Err("access file changed during scan".into());
+            }
             let value: serde_json::Value =
-                serde_json::from_slice(&read(&old.access_path)?).map_err(|e| e.to_string())?;
+                serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
             let canonical = serde_json::to_vec(&value).map_err(|e| e.to_string())?;
             if link.access_record_sha256 != format!("{:x}", Sha256::digest(canonical)) {
                 return Err("growth step consumed a different access record".into());
