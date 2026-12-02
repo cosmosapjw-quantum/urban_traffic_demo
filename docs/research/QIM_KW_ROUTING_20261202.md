@@ -741,3 +741,12 @@ early part. This is a bias of at most one step on car road times (about -2.4 s o
 smaller than the Δt sensitivity of Section D; the law and all results stay as they are, and an
 exact variant (earliest admission at the offer time, release kept for the ledger) would be a new
 engine identity.
+
+*M.4 Offer-time admission (2026-12-02, LUTI round, `QIM_LUTI_FEEDBACK_20261202.md` Section B).* The
+exact variant named in M.3 now exists under its own identity: spec `admit=offer`, engine identity
+suffix `+admit-offer`, state mode bit 3; resume across the two laws is refused. Measured under the law
+of this report (birth): 56,560 of 57,096 cars enter before their offer at Δt = 5 s (mean 2.44 s,
+max 5 s), 56,818 at 10 s and 56,036 at 2.5 s; trucks and bus legs never. Under the offer law no
+vehicle enters before its offer, the car outward mean rises by 2.4 s at Δt = 5 s (640.41 to 642.85 s)
+and its Δt error falls from 2.45 to 0.03 s (10 vs 5 s) and from 1.27 to 0.02 s (5 vs 2.5 s). The
+results of this report keep their identity (birth law) and stay as recorded.

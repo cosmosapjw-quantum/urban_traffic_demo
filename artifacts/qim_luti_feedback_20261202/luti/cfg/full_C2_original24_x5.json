@@ -1,0 +1,1 @@
+{"case": "valley_weekday_s7", "adapter": "full", "rule": "C2", "increment": 5000, "service": "original24", "bridge_urban": false, "tie_z": 1.0}

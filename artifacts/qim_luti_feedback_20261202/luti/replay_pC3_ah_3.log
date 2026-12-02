@@ -1,0 +1,11 @@
+step exit 0
+SAME state_4.json
+SAME snapshot_4.json
+SAME manifest_4.dt5.json
+SAME mm_4.json
+DIFF summary_4.json
+day exit 0
+SAME access_3.json
+digests SAME 449f60d208cf 449f60d208cf
+report keys differing: ['hourly', 'peak_rss_bytes', 'timing_s']
+replay-done

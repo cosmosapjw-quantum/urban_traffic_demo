@@ -835,3 +835,14 @@ keeps its digests. Cost of lane `y` (26 runs, the growth step, 3 save/resume pai
 Two repairs were spent on the stranded-person cause (v2: drain and replan; v3: no boarding of a
 run that has left the stop); under the two-repair rule a further failure of the same cause would
 be recorded as a blocker. Tests with v3: 30 passed, 2 ignored.
+
+## R. Erratum (2026-12-02, LUTI round)
+
+*River in Section Q.* Section Q treats River targeted and arterial-high as equal in completion.
+Only the rounded person completion (87.5 %) is equal. v3 runs: transit completed 24,150
+(arterial-high) vs 24,127 (targeted, 23 persons stranded at 24:00); mean wait of completed persons
+646.1 vs 1,880.6 s; door to door 2,275.4 vs 3,592.4 s; denied boardings 18,591 vs 41,977; bus-km
+6,432 vs 4,872. Coastal: 21,452 vs 20,377 (742 stranded), mean wait 1,627.5 vs 4,734.9 s. Valley:
+27,952 both, mean wait 649.5 vs 722.5 s. Arterial-high remains the reference; targeted service is a
+low-cost candidate for Valley only. Prior-day line selection under equal budgets, per-line service
+metrics and offer-time admission are in `QIM_LUTI_FEEDBACK_20261202.md` (Sections B and C).

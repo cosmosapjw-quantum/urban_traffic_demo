@@ -1,0 +1,4 @@
+load@1232.6 arterial-upgrade:1,3,5
+denied@1232.6 arterial-upgrade:2,3
+delay@1232.6 arterial-upgrade:2,3
+marginal@1232.6 arterial-upgrade:1,3,5

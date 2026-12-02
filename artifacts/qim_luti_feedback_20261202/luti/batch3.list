@@ -1,0 +1,11 @@
+# rule C2 (repaired tie band): baseline, twin, legacy adapter, policies, stress (5,000 in-migrants per epoch)
+c2_full_o24 full_C2_original24.json 5 offer
+c2_full_o24_birth full_C2_original24.json 5 birth
+c2_legacy_o24 legacy_C2_original24.json 5 offer
+pC2_ah full_C2_arterial-high.json 5 offer
+pC2_prior_load full_C2_prior_load.json 5 offer
+pC2_ah_bridge full_C2_ah_bridge.json 5 offer
+pC2_ah_thru10 full_C2_ah_thru10.json 5 offer_dyn
+pC2_ah_thru10_bypass full_C2_ah_thru10_bypass.json 5 offer_dyn
+pC2_o24_x5 full_C2_original24_x5.json 5 offer
+pC2_ah_x5 full_C2_arterial-high_x5.json 5 offer

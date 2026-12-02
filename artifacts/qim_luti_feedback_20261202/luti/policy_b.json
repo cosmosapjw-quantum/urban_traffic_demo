@@ -1,0 +1,588 @@
+{
+ "epochs": {
+  "pB_ah": [
+   {
+    "epoch": 0,
+    "population": 100000,
+    "requested": 60000.0,
+    "completed": 54418.0,
+    "unreachable": 5582.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.6,
+    "city_impedance": 0.4358924505875101,
+    "inmigrant_impedance": 0.43070760662331936,
+    "project_blocks": [
+     "6"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": 0.014313137049140723,
+     "other_blocks": -0.0009349886855987338
+    }
+   },
+   {
+    "epoch": 1,
+    "population": 101000,
+    "requested": 60200.0,
+    "completed": 54444.0,
+    "unreachable": 5756.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.596039603960396,
+    "city_impedance": 0.4351648079277997,
+    "inmigrant_impedance": 0.42943771493928345,
+    "project_blocks": [
+     "97",
+     "168"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": 0.005721061764920932,
+     "other_blocks": -0.00013563415142243962
+    }
+   },
+   {
+    "epoch": 2,
+    "population": 102000,
+    "requested": 60400.0,
+    "completed": 54751.0,
+    "unreachable": 5649.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.592156862745098,
+    "city_impedance": 0.43528474041593934,
+    "inmigrant_impedance": 0.42906458142809695,
+    "project_blocks": []
+   },
+   {
+    "epoch": 3,
+    "population": 103000,
+    "requested": 60599.0,
+    "completed": 54800.0,
+    "unreachable": 5799.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5883398058252427,
+    "city_impedance": 0.43572591435626895,
+    "inmigrant_impedance": 0.4297424799927993,
+    "project_blocks": [
+     "160"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": -0.0033866722480193623,
+     "other_blocks": -0.0020708418159813015
+    }
+   },
+   {
+    "epoch": 4,
+    "population": 104000,
+    "requested": 60799.0,
+    "completed": 54897.0,
+    "unreachable": 5902.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5846057692307692,
+    "city_impedance": 0.43371228603943496,
+    "inmigrant_impedance": 0.42755708041843443,
+    "project_blocks": []
+   },
+   {
+    "epoch": 5,
+    "population": 105000,
+    "requested": 60999.0,
+    "completed": 55188.0,
+    "unreachable": 5811.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5809428571428571,
+    "city_impedance": 0.4346846580157238
+   }
+  ],
+  "pB_o24": [
+   {
+    "epoch": 0,
+    "population": 100000,
+    "requested": 60000.0,
+    "completed": 40652.0,
+    "unreachable": 18456.0,
+    "unfinished": 892.0,
+    "requested_per_resident": 0.6,
+    "city_impedance": 0.3890860243858169,
+    "inmigrant_impedance": 0.3838114278467273,
+    "project_blocks": [
+     "6"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": 0.0015312834939841258,
+     "other_blocks": -0.0011094139476027147
+    }
+   },
+   {
+    "epoch": 1,
+    "population": 101000,
+    "requested": 60200.0,
+    "completed": 40716.0,
+    "unreachable": 18589.0,
+    "unfinished": 895.0,
+    "requested_per_resident": 0.596039603960396,
+    "city_impedance": 0.3882246294520223,
+    "inmigrant_impedance": 0.3823063073469244,
+    "project_blocks": [
+     "97",
+     "168"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": -0.0026904569626826913,
+     "other_blocks": 0.0007502206014402551
+    }
+   },
+   {
+    "epoch": 2,
+    "population": 102000,
+    "requested": 60400.0,
+    "completed": 40891.0,
+    "unreachable": 18648.0,
+    "unfinished": 861.0,
+    "requested_per_resident": 0.592156862745098,
+    "city_impedance": 0.3887989269658854,
+    "inmigrant_impedance": 0.3831220896006618,
+    "project_blocks": []
+   },
+   {
+    "epoch": 3,
+    "population": 103000,
+    "requested": 60599.0,
+    "completed": 41084.0,
+    "unreachable": 18626.0,
+    "unfinished": 889.0,
+    "requested_per_resident": 0.5883398058252427,
+    "city_impedance": 0.3890065243878249,
+    "inmigrant_impedance": 0.3831933797992777,
+    "project_blocks": [
+     "160"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": -0.0028683821086336603,
+     "other_blocks": -0.000166491584710203
+    }
+   },
+   {
+    "epoch": 4,
+    "population": 104000,
+    "requested": 60799.0,
+    "completed": 41143.0,
+    "unreachable": 18762.0,
+    "unfinished": 894.0,
+    "requested_per_resident": 0.5846057692307692,
+    "city_impedance": 0.38850652166171334,
+    "inmigrant_impedance": 0.3828961354039605,
+    "project_blocks": []
+   },
+   {
+    "epoch": 5,
+    "population": 105000,
+    "requested": 60999.0,
+    "completed": 41363.0,
+    "unreachable": 18768.0,
+    "unfinished": 868.0,
+    "requested_per_resident": 0.5809428571428571,
+    "city_impedance": 0.3893650355754878
+   }
+  ],
+  "pB_prior_load": [
+   {
+    "epoch": 0,
+    "population": 100000,
+    "requested": 60000.0,
+    "completed": 53948.0,
+    "unreachable": 5582.0,
+    "unfinished": 470.0,
+    "requested_per_resident": 0.6,
+    "city_impedance": 0.4063574976776348,
+    "inmigrant_impedance": 0.4026983364385378,
+    "project_blocks": [
+     "6"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": 0.04100749592135439,
+     "other_blocks": 0.02627914234935631
+    }
+   },
+   {
+    "epoch": 1,
+    "population": 101000,
+    "requested": 60200.0,
+    "completed": 54449.0,
+    "unreachable": 5751.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.596039603960396,
+    "city_impedance": 0.43343739650280183,
+    "inmigrant_impedance": 0.42738433420121746,
+    "project_blocks": [
+     "97",
+     "168"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": 0.006625096269774033,
+     "other_blocks": -0.0007667373245940028
+    }
+   },
+   {
+    "epoch": 2,
+    "population": 102000,
+    "requested": 60399.0,
+    "completed": 54679.0,
+    "unreachable": 5720.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5921470588235294,
+    "city_impedance": 0.43271468904453064,
+    "inmigrant_impedance": 0.42654080798082394,
+    "project_blocks": []
+   },
+   {
+    "epoch": 3,
+    "population": 103000,
+    "requested": 60599.0,
+    "completed": 54795.0,
+    "unreachable": 5804.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5883398058252427,
+    "city_impedance": 0.4323671168824702,
+    "inmigrant_impedance": 0.42608382619913376,
+    "project_blocks": [
+     "160"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": -0.006775992472199899,
+     "other_blocks": -0.0010762609609909833
+    }
+   },
+   {
+    "epoch": 4,
+    "population": 104000,
+    "requested": 60799.0,
+    "completed": 54975.0,
+    "unreachable": 5824.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5846057692307692,
+    "city_impedance": 0.4315599095968857,
+    "inmigrant_impedance": 0.42507753495828876,
+    "project_blocks": []
+   },
+   {
+    "epoch": 5,
+    "population": 105000,
+    "requested": 60999.0,
+    "completed": 55168.0,
+    "unreachable": 5831.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5809428571428571,
+    "city_impedance": 0.43206957107976907
+   }
+  ],
+  "pB_ah_bridge": [
+   {
+    "epoch": 0,
+    "population": 100000,
+    "requested": 60000.0,
+    "completed": 58803.0,
+    "unreachable": 1197.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.6,
+    "city_impedance": 0.4552263347674563,
+    "inmigrant_impedance": 0.4492300464860189,
+    "project_blocks": [
+     "6"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": 0.010005548164803424,
+     "other_blocks": -0.00035332876807519066
+    }
+   },
+   {
+    "epoch": 1,
+    "population": 101000,
+    "requested": 60200.0,
+    "completed": 58964.0,
+    "unreachable": 1236.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.596039603960396,
+    "city_impedance": 0.45501175447746045,
+    "inmigrant_impedance": 0.44878111424523504,
+    "project_blocks": [
+     "97",
+     "168"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": 0.0012157436923693754,
+     "other_blocks": 0.00047516544914397624
+    }
+   },
+   {
+    "epoch": 2,
+    "population": 102000,
+    "requested": 60399.0,
+    "completed": 59207.0,
+    "unreachable": 1192.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5921470588235294,
+    "city_impedance": 0.4549413647879125,
+    "inmigrant_impedance": 0.4488213621553485,
+    "project_blocks": []
+   },
+   {
+    "epoch": 3,
+    "population": 103000,
+    "requested": 60599.0,
+    "completed": 59399.0,
+    "unreachable": 1200.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5883398058252427,
+    "city_impedance": 0.45479624681311426,
+    "inmigrant_impedance": 0.44815206954913755,
+    "project_blocks": [
+     "160"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": 0.001780432439206725,
+     "other_blocks": 0.0002974524236079576
+    }
+   },
+   {
+    "epoch": 4,
+    "population": 104000,
+    "requested": 60799.0,
+    "completed": 59586.0,
+    "unreachable": 1213.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5846057692307692,
+    "city_impedance": 0.454705094338706,
+    "inmigrant_impedance": 0.4481144960350208,
+    "project_blocks": []
+   },
+   {
+    "epoch": 5,
+    "population": 105000,
+    "requested": 60999.0,
+    "completed": 59796.0,
+    "unreachable": 1203.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5809428571428571,
+    "city_impedance": 0.454384820197427
+   }
+  ],
+  "pB_ah_thru10": [
+   {
+    "epoch": 0,
+    "population": 100000,
+    "requested": 60000.0,
+    "completed": 54418.0,
+    "unreachable": 5582.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.6,
+    "city_impedance": 0.42402466279342343,
+    "inmigrant_impedance": 0.4219633539568769,
+    "project_blocks": [
+     "6"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": 0.02170367202588913,
+     "other_blocks": 0.00010556259667783838
+    }
+   },
+   {
+    "epoch": 1,
+    "population": 101000,
+    "requested": 60200.0,
+    "completed": 54463.0,
+    "unreachable": 5737.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.596039603960396,
+    "city_impedance": 0.42456952931734554,
+    "inmigrant_impedance": 0.42135751773781,
+    "project_blocks": [
+     "97",
+     "168"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": 0.0003279107816308857,
+     "other_blocks": -0.0007034073239749971
+    }
+   },
+   {
+    "epoch": 2,
+    "population": 102000,
+    "requested": 60399.0,
+    "completed": 54612.0,
+    "unreachable": 5787.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5921470588235294,
+    "city_impedance": 0.4233957097251334,
+    "inmigrant_impedance": 0.4208702869391525,
+    "project_blocks": []
+   },
+   {
+    "epoch": 3,
+    "population": 103000,
+    "requested": 60599.0,
+    "completed": 54783.0,
+    "unreachable": 5816.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5883398058252427,
+    "city_impedance": 0.4235841918850926,
+    "inmigrant_impedance": 0.4205327078672423,
+    "project_blocks": [
+     "160"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": -0.0022784847056266933,
+     "other_blocks": 0.0004991239314728222
+    }
+   },
+   {
+    "epoch": 4,
+    "population": 104000,
+    "requested": 60799.0,
+    "completed": 54979.0,
+    "unreachable": 5820.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5846057692307692,
+    "city_impedance": 0.4242567803838232,
+    "inmigrant_impedance": 0.4213030284562288,
+    "project_blocks": []
+   },
+   {
+    "epoch": 5,
+    "population": 105000,
+    "requested": 60999.0,
+    "completed": 55174.0,
+    "unreachable": 5825.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5809428571428571,
+    "city_impedance": 0.42273135966035014
+   }
+  ],
+  "pB_ah_thru10_cross2": [
+   {
+    "epoch": 0,
+    "population": 100000,
+    "requested": 60000.0,
+    "completed": 54418.0,
+    "unreachable": 5582.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.6,
+    "city_impedance": 0.43262465009210804,
+    "inmigrant_impedance": 0.428019827150426,
+    "project_blocks": [
+     "6"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": 0.014008284420462369,
+     "other_blocks": -0.0003213616267088794
+    }
+   },
+   {
+    "epoch": 1,
+    "population": 101000,
+    "requested": 60200.0,
+    "completed": 54479.0,
+    "unreachable": 5721.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.596039603960396,
+    "city_impedance": 0.4324773117750498,
+    "inmigrant_impedance": 0.4274362148207445,
+    "project_blocks": [
+     "97",
+     "168"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": 0.005298046219666841,
+     "other_blocks": -0.0005861796974442314
+    }
+   },
+   {
+    "epoch": 2,
+    "population": 102000,
+    "requested": 60399.0,
+    "completed": 54656.0,
+    "unreachable": 5743.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5921470588235294,
+    "city_impedance": 0.43196901001521537,
+    "inmigrant_impedance": 0.426784984528609,
+    "project_blocks": []
+   },
+   {
+    "epoch": 3,
+    "population": 103000,
+    "requested": 60599.0,
+    "completed": 54823.0,
+    "unreachable": 5776.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5883398058252427,
+    "city_impedance": 0.4333011643341361,
+    "inmigrant_impedance": 0.42802686394256967,
+    "project_blocks": [
+     "160"
+    ],
+    "feedback_impedance_change": {
+     "project_blocks": 0.010657704160831671,
+     "other_blocks": -0.0009039141844501807
+    }
+   },
+   {
+    "epoch": 4,
+    "population": 104000,
+    "requested": 60799.0,
+    "completed": 54954.0,
+    "unreachable": 5845.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5846057692307692,
+    "city_impedance": 0.43220692302521835,
+    "inmigrant_impedance": 0.42698684625717487,
+    "project_blocks": []
+   },
+   {
+    "epoch": 5,
+    "population": 105000,
+    "requested": 60999.0,
+    "completed": 55155.0,
+    "unreachable": 5844.0,
+    "unfinished": 0.0,
+    "requested_per_resident": 0.5809428571428571,
+    "city_impedance": 0.4311046443569301
+   }
+  ]
+ },
+ "vs_reference": {
+  "pB_o24": {
+   "inmigrants": 5000,
+   "inmigrants_placed_differently": 81.0,
+   "share": 0.0162,
+   "project_blocks": 4,
+   "project_blocks_shared_with_ref": 4
+  },
+  "pB_prior_load": {
+   "inmigrants": 5000,
+   "inmigrants_placed_differently": 38.0,
+   "share": 0.0076,
+   "project_blocks": 4,
+   "project_blocks_shared_with_ref": 4
+  },
+  "pB_ah_bridge": {
+   "inmigrants": 5000,
+   "inmigrants_placed_differently": 25.0,
+   "share": 0.005,
+   "project_blocks": 4,
+   "project_blocks_shared_with_ref": 4
+  },
+  "pB_ah_thru10": {
+   "inmigrants": 5000,
+   "inmigrants_placed_differently": 67.0,
+   "share": 0.0134,
+   "project_blocks": 4,
+   "project_blocks_shared_with_ref": 4
+  },
+  "pB_ah_thru10_cross2": {
+   "inmigrants": 5000,
+   "inmigrants_placed_differently": 23.0,
+   "share": 0.0046,
+   "project_blocks": 4,
+   "project_blocks_shared_with_ref": 4
+  }
+ },
+ "reference": "pB_ah"
+}

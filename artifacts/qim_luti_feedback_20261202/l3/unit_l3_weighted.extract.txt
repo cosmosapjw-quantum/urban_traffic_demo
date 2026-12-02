@@ -1,0 +1,12 @@
+test v1_road::original_weighted_fifo_physical_rates_theorem_tests::zero_downstream_capacity_blocks_only_upstream_sources_that_use_it ... ok
+test v1_road::original_weighted_fifo_physical_rates_theorem_tests::fused_head_observation_keeps_ordered_bits_and_visits_each_row_once ... ok
+test v1_road::original_weighted_fifo_physical_rates_theorem_tests::e8_memo_oversized_key_bypasses_and_weight_change_invalidates ... ok
+test v1_road::original_weighted_fifo_physical_rates_theorem_tests::e8_memo_requires_complete_bitwise_inputs_and_reuses_actual_rates ... ok
+test v1_road::original_weighted_fifo_physical_rates_theorem_tests::original_progressive_junction_exact_physical_bottleneck_prediction ... ok
+test v1_kcmb_node::tests::weighted_merge_and_lane_metres_conserve_resources ... ok
+test lagged_growth::tests::weighted_completed_and_no_same_tick ... ok
+WEIGHTED_SOURCE first 40 leaving the jammed cell from the source: node-first 5, weighted 22
+test v1_road::v1_qim_road::tests::weighted_source_shares_a_jammed_cell ... ok
+G0_RING_WEIGHTED_SOURCES {"kinematic-wave-holes-finite-response|node-first|drained":177,"kinematic-wave-holes-finite-response|node-first|physical-gridlock":22,"kinematic-wave-holes-finite-response|weighted|drained":158,"kinematic-wave-holes-finite-response|weighted|physical-gridlock":41,"spatial-queue-finite-response|node-first|drained":177,"spatial-queue-finite-response|node-first|physical-gridlock":22,"spatial-queue-finite-response|weighted|drained":167,"spatial-queue-finite-response|weighted|physical-gridlock":32}
+test v1_road::v1_qim_road::tests::g0_ring_weighted_sources_have_no_reservation_deadlock ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 408 filtered out; finished in 1.65s
