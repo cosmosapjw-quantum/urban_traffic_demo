@@ -1952,12 +1952,26 @@ impl<'a> QimEngine<'a> {
                 rows.push(serde_json::json!({"block": name(o), "door": o, "residents": residents, "requested": 0., "no_observation": true}));
                 continue;
             }
-            let mut v = costs.get(&o).cloned().unwrap_or_default();
-            v.sort_by(f64::total_cmp);
+            // Every accumulator follows the same sorted binary64 sequence as the separate sums.
+            let v: &[f64] = match costs.get_mut(&o) {
+                Some(costs) => {
+                    costs.sort_by(f64::total_cmp);
+                    costs
+                }
+                None => &[],
+            };
             let k = v.len() as f64;
-            let within: Vec<f64> = ACCESS_BUDGETS.iter().map(|b| v.iter().filter(|&&x| x <= *b).count() as f64).collect();
-            let e1: f64 = v.iter().map(|x| (-x / tau).exp()).sum();
-            let e2: f64 = v.iter().map(|x| (-2. * x / tau).exp()).sum();
+            let mut within = [0.; ACCESS_BUDGETS.len()];
+            // f64::sum uses negative zero as the additive identity.
+            let (mut e1, mut e2, mut cost_sum) = (-0.0, -0.0, -0.0);
+            for &x in v {
+                for (count, &budget) in within.iter_mut().zip(ACCESS_BUDGETS.iter()) {
+                    *count += (x <= budget) as u8 as f64;
+                }
+                e1 += (-x / tau).exp();
+                e2 += (-2. * x / tau).exp();
+                cost_sum += x;
+            }
             let imp = e1 / r;
             let var = (e2 / r - imp * imp).max(0.);
             let mid = ((r / 2.).ceil() as usize).max(1);
@@ -1968,7 +1982,7 @@ impl<'a> QimEngine<'a> {
                 "within_budget": within, "completion_probability": k / r,
                 "budget_probability": within.iter().map(|w| w / r).collect::<Vec<_>>(),
                 "impedance_mean": imp, "impedance_se": (var / r).sqrt(), "median_full_s": median,
-                "conditional_mean_s": if k > 0. { Some(v.iter().sum::<f64>() / k) } else { None },
+                "conditional_mean_s": if k > 0. { Some(cost_sum / k) } else { None },
                 "requested_opportunity_coverage": if total_jobs > 0. { cov / total_jobs } else { 0. }, "no_observation": false}));
         }
         let mut tot = [0f64; 6];
