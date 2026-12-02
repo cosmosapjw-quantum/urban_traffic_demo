@@ -10,8 +10,15 @@ const FATES: usize = 6;
 
 #[derive(Deserialize)]
 struct Record {
+    binding: Option<Binding>,
     full: Full,
 }
+#[derive(Deserialize)]
+struct Binding {
+    city_identity: String,
+    manifest_static_identity: String,
+}
+
 #[derive(Deserialize)]
 struct Full {
     schema: String,
@@ -171,7 +178,7 @@ fn validate_row(row: &Row, budgets: [f64; 2]) -> Result<[u64; FATES], String> {
     Ok(c)
 }
 
-#[derive(Debug, Serialize, PartialEq, Eq)]
+#[derive(Clone, Debug, Serialize, PartialEq, Eq)]
 pub struct Summary {
     pub rows: usize,
     pub residents: u64,
@@ -179,10 +186,17 @@ pub struct Summary {
     pub completed: u64,
 }
 
+fn read_full(reader: impl Read) -> Result<Full, String> {
+    serde_json::from_reader::<_, Record>(reader)
+        .map(|record| record.full)
+        .map_err(|e| e.to_string())
+}
+
 pub fn audit(reader: impl Read) -> Result<Summary, String> {
-    let f = serde_json::from_reader::<_, Record>(reader)
-        .map_err(|e| e.to_string())?
-        .full;
+    CalendarCheck::Weekday.check(&read_full(reader)?)
+}
+
+fn validate_full(f: &Full) -> Result<Summary, String> {
     if f.schema != "qim_access_full_v1"
         || !f.end_s.is_finite()
         || (f.end_s - 86400.0).abs() > 1e-6
@@ -193,7 +207,7 @@ pub fn audit(reader: impl Read) -> Result<Summary, String> {
     {
         return Err("invalid full-day schema/time/budgets".into());
     }
-    let jobs = count(&f.total_opportunities)? as f64;
+    count(&f.total_opportunities)?;
     let mut totals = [0; FATES];
     let mut p = 0;
     let mut seen = HashSet::with_capacity(f.rows.len());
@@ -210,10 +224,6 @@ pub fn audit(reader: impl Read) -> Result<Summary, String> {
     if totals != counts(&f.totals, false)? {
         return Err("city totals mismatch".into());
     }
-    let want = (0.5 * p as f64).min(jobs) + (0.2 * p as f64).min(jobs);
-    if (totals[0] as f64 - want).abs() > 1.0 + 1e-9 {
-        return Err("calendar request count mismatch".into());
-    }
     Ok(Summary {
         rows: f.rows.len(),
         residents: p,
@@ -225,12 +235,103 @@ pub fn audit(reader: impl Read) -> Result<Summary, String> {
 #[derive(Debug, Serialize, PartialEq, Eq)]
 pub struct FileAudit {
     pub path: String,
+    pub applied_calendar: Option<CalendarCheck>,
     pub summary: Option<Summary>,
     pub error: Option<String>,
 }
 
+/// Isolated access ledgers do not specify a weekday/weekend demand law. The
+/// campaign verifies its generated manifest and its day-integerization ledger.
+#[derive(Clone, Copy, Debug, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum CalendarCheck {
+    Auto,
+    Intrinsic,
+    Weekday,
+    Weekend,
+}
+impl CalendarCheck {
+    pub fn parse(name: &str) -> Result<Self, String> {
+        match name {
+            "auto" => Ok(Self::Auto),
+            "intrinsic" => Ok(Self::Intrinsic),
+            "weekday" => Ok(Self::Weekday),
+            "weekend" => Ok(Self::Weekend),
+            _ => Err("calendar must be auto, intrinsic, weekday or weekend".into()),
+        }
+    }
+    fn check(self, full: &Full) -> Result<Summary, String> {
+        let summary = validate_full(full)?;
+        let (work, service) = match self {
+            Self::Auto => return Err("auto check needs a manifest path".into()),
+            Self::Intrinsic => return Ok(summary),
+            Self::Weekday => (0.5, 0.2),
+            Self::Weekend => (0.1, 0.4),
+        };
+        let p = summary.residents as f64;
+        let jobs = count(&full.total_opportunities)? as f64;
+        let expected = (work * p).min(jobs) + (service * p).min(jobs);
+        // Reproduce the explicit historical envelope only when selected.
+        if (summary.requested as f64 - expected).abs() > 1.0 + 1e-9 {
+            return Err("calendar request count mismatch".into());
+        }
+        Ok(summary)
+    }
+}
+
+/// The frozen generator emits two activity models distinguished by the service
+/// fraction. Bind the manifest to the actual access record before selecting one.
+fn infer_calendar(
+    path: &std::path::Path,
+    binding: Option<&Binding>,
+) -> Result<CalendarCheck, String> {
+    #[derive(Deserialize)]
+    struct Manifest {
+        calendar: Calendar,
+        #[serde(rename = "static")]
+        network: Network,
+    }
+    #[derive(Deserialize)]
+    struct Calendar {
+        city_identity: String,
+        config: Vec<f64>,
+    }
+    #[derive(Deserialize)]
+    struct Network {
+        identity: String,
+    }
+
+    let epoch = path
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .and_then(|s| s.strip_prefix("access_"))
+        .ok_or("invalid access file name")?;
+    let sibling = path.with_file_name(format!("manifest_{epoch}.dt5.json"));
+    let f = match std::fs::File::open(sibling) {
+        Ok(f) => f,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(CalendarCheck::Intrinsic),
+        Err(e) => return Err(e.to_string()),
+    };
+    let m: Manifest =
+        serde_json::from_reader(std::io::BufReader::new(f)).map_err(|e| e.to_string())?;
+    let binding = binding.ok_or("manifest present but access.binding missing")?;
+    if binding.city_identity != m.calendar.city_identity
+        || binding.manifest_static_identity != m.network.identity
+    {
+        return Err("access/manifest identity mismatch".into());
+    }
+    match m.calendar.config.get(1) {
+        Some(&0.2) => Ok(CalendarCheck::Weekday),
+        Some(&0.4) => Ok(CalendarCheck::Weekend),
+        _ => Err(
+            "unknown generated calendar; use explicit intrinsic to audit only the ledger".into(),
+        ),
+    }
+}
+
 #[derive(Debug, Serialize, PartialEq, Eq)]
 pub struct Batch {
+    pub calendar_check: CalendarCheck,
     pub records: usize,
     pub violations: usize,
     pub rows: usize,
@@ -238,6 +339,14 @@ pub struct Batch {
 }
 
 pub fn scan(root: &std::path::Path, workers: usize) -> Result<Batch, String> {
+    scan_with_calendar(root, workers, CalendarCheck::Weekday)
+}
+
+pub fn scan_with_calendar(
+    root: &std::path::Path,
+    workers: usize,
+    calendar: CalendarCheck,
+) -> Result<Batch, String> {
     use rayon::prelude::*;
     use std::fs;
     if workers == 0 {
@@ -267,14 +376,23 @@ pub fn scan(root: &std::path::Path, workers: usize) -> Result<Batch, String> {
         return Err("no access records".into());
     }
     let run = |path: &std::path::PathBuf| {
-        let result = fs::File::open(path)
-            .map_err(|e| e.to_string())
-            .and_then(|f| audit(std::io::BufReader::new(f)));
-        let (summary, error) = match result {
-            Ok(s) => (Some(s), None),
-            Err(e) => (None, Some(e)),
+        let result = (|| -> Result<_, String> {
+            let file = fs::File::open(path).map_err(|e| e.to_string())?;
+            let record: Record = serde_json::from_reader(std::io::BufReader::new(file))
+                .map_err(|e| e.to_string())?;
+            let applied = if calendar == CalendarCheck::Auto {
+                infer_calendar(path, record.binding.as_ref())?
+            } else {
+                calendar
+            };
+            Ok((applied, applied.check(&record.full)?))
+        })();
+        let (applied_calendar, summary, error) = match result {
+            Ok((applied, s)) => (Some(applied), Some(s), None),
+            Err(e) => (None, None, Some(e)),
         };
         FileAudit {
+            applied_calendar,
             path: path
                 .strip_prefix(root)
                 .unwrap_or(path)
@@ -295,6 +413,7 @@ pub fn scan(root: &std::path::Path, workers: usize) -> Result<Batch, String> {
             .install(|| files.par_iter().map(run).collect())
     };
     Ok(Batch {
+        calendar_check: calendar,
         records: results.len(),
         violations: results.iter().filter(|r| r.error.is_some()).count(),
         rows: results
@@ -348,6 +467,16 @@ mod tests {
         assert!(checked(&v).is_err());
     }
     #[test]
+    fn optional_calendar_is_explicit() {
+        let mut v = fixture();
+        v["full"]["rows"][0]["residents"] = json!(100);
+        let bytes = serde_json::to_vec(&v).unwrap();
+        let full = read_full(&bytes[..]).unwrap();
+        assert!(CalendarCheck::Intrinsic.check(&full).is_ok());
+        assert!(CalendarCheck::Weekday.check(&full).is_err());
+    }
+
+    #[test]
     fn qim_access_sparse_rows_and_moments() {
         let v = fixture();
         assert_eq!(
@@ -384,3 +513,6 @@ mod tests {
         assert!(checked(&b).is_err());
     }
 }
+
+mod growth_pair;
+pub use growth_pair::{compare_access, trajectory};

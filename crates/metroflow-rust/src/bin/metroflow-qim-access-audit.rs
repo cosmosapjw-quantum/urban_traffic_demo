@@ -1,5 +1,5 @@
 //! Native archived LUTI access observer.
-use _metroflow_rust::qim_access_audit::scan;
+use _metroflow_rust::qim_access_audit::{scan_with_calendar, CalendarCheck};
 use std::{
     fs::OpenOptions,
     io::{BufWriter, Write},
@@ -7,11 +7,30 @@ use std::{
 };
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a: Vec<String> = std::env::args().collect();
-    if !(a.len() == 3 || a.len() == 4) {
-        return Err("usage: metroflow-qim-access-audit LUTI_DIR OUTPUT.json [WORKERS]".into());
+    if a.get(1).map(String::as_str) == Some("trajectory") {
+        let summary = _metroflow_rust::qim_access_audit::trajectory(&a[2..])?;
+        serde_json::to_writer(std::io::stdout().lock(), &summary)?;
+        println!();
+        return Ok(());
+    }
+    if a.get(1).map(String::as_str) == Some("pair") {
+        if a.len() != 4 {
+            return Err(
+                "usage: metroflow-qim-access-audit pair ACCESS_0.json ACCESS_1.json".into(),
+            );
+        }
+        let open = |path: &str| std::fs::File::open(path).map(std::io::BufReader::new);
+        let pair = _metroflow_rust::qim_access_audit::compare_access(open(&a[2])?, open(&a[3])?)?;
+        serde_json::to_writer(std::io::stdout().lock(), &pair)?;
+        println!();
+        return Ok(());
+    }
+    if !(3..=5).contains(&a.len()) {
+        return Err("usage: metroflow-qim-access-audit LUTI_DIR OUTPUT.json [WORKERS [auto|intrinsic|weekday|weekend]]".into());
     }
     let workers = a.get(3).map(|s| s.parse()).transpose()?.unwrap_or(1);
-    let results = scan(Path::new(&a[1]), workers)?;
+    let calendar = CalendarCheck::parse(a.get(4).map_or("auto", String::as_str))?;
+    let results = scan_with_calendar(Path::new(&a[1]), workers, calendar)?;
     let mut writer = BufWriter::new(
         OpenOptions::new()
             .write(true)
