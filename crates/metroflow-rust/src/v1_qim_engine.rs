@@ -2337,7 +2337,10 @@ mod tests {
         let full = q.report();
         let m = q.mm_ledger_totals().unwrap();
         assert_eq!(full["persons"]["completed"][3].as_u64(), Some(m[2]));
-        assert_eq!(full["product"]["person_legs"]["multimodal_requested"].as_u64(), Some(q.persons_requested[3]));
+        let mmr = q.mm.as_ref().unwrap().requested;
+        assert_eq!(full["product"]["person_legs"]["multimodal_requested"].as_u64(), Some(mmr[0] + mmr[1] + mmr[2]));
+        assert_eq!(full["product"]["person_legs"]["unsupported_requested"].as_u64(), Some(mmr[3]));
+        assert_eq!(tr["stranded_by_reason"]["replan_limit"].as_u64(), Some(0), "a replan loop reached its bound");
         assert_eq!(full["product"]["bus"]["vehicle_runs_offered"].as_u64(), Some(m[5]));
         let _ = std::fs::remove_file(&path);
     }
