@@ -35,3 +35,7 @@ Select the exact in-place sorted observer and a typed native batch audit impleme
 ## R9. Implementation contract
 
 Input: directory with CAMPAIGN/access_N.json, full schema qim_access_full_v1, positive tau, finite end; row IDs unique within record; full totals and resident counts are exact integer people <=2^53; budgets exactly two, ordered nonnegative. Output deterministic JSON with records, rows, totals, violation descriptions (including malformed files); nonzero exit when violations exist. Audit is a research observer, never fallback traffic execution. C5 will integrate native CLI, uses rayon indexed par_iter and optional worker count, default one; C8 compares scalar and parallel whole-process data with original oracle and reports time/memory. Observer change must match full accessibility files and final state digests on an actual Valley day.
+
+## R10. Handoff
+
+Complete theory with constructive conditional proofs above. Exact state/demand and current QIM defaults preserved. C1 baseline native build, C2 typed data and ledger, C3 optimization, C4 bounded parallel scan, C5 CLI, C6 unit and integration tests, C7 actual Valley parity, C8 archived batch/performance, C9 independent diff review, C10 verified publication and compact backup. Cluster inference and causal controls remain open because the aggregate input lacks their identifying variables.
