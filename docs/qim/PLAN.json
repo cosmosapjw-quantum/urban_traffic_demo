@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "plan_id": "METROFLOW-QIM-KW-PRIMARY",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "basis_commit": "174cffac10ac83b1ddcb0551d2b33ba12d190d61",
   "theory_commit": "d36adbb73663fe1073a7dbc74996563fa4dcb839",
   "scientific_authority": "docs/qim/RESEARCH_SSOT_KO.md",
@@ -30,7 +30,7 @@
   "address_space_bytes": 8589934592,
   "threads": 1,
   "service": "arterial-high",
-  "default_spec": "kinematic-wave;admit=offer;wait_clock=offer",
+  "default_spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live",
   "candidate_spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live",
   "refinement": {
     "horizon_s": 28800,
@@ -58,26 +58,45 @@
       7
     ],
     "curve_denominator": "full_dt5_vehicle_trips_offered",
-    "undefined_mean_policy": "outward_required; empty_both_other_metrics_NA; one_empty_or_malformed_FAIL"
+    "undefined_mean_policy": "outward_required; empty_both_other_metrics_NA; one_empty_or_malformed_FAIL",
+    "case_horizon_overrides": {
+      "coastal_weekend_s41": {
+        "horizon_s": 43200,
+        "hourly_sink_bins": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    }
   },
   "checkpoint_s": 28800,
-  "acceptance_status": "PENDING",
+  "acceptance_status": "FAILED",
   "release_accepted": false,
   "automatic_restart": false,
   "nodes": [
     {
       "id": "Q01",
-      "status": "READY",
+      "status": "VERIFIED_SCOPED",
       "title": "Native QIM acceptance contract and three-city candidate campaign"
     },
     {
       "id": "Q02",
-      "status": "READY",
+      "status": "VERIFIED_SCOPED",
       "title": "Causal live transfer pass and fresh-process restart"
     },
     {
       "id": "Q03",
-      "status": "PLANNED",
+      "status": "READY",
       "title": "Endogenous mode, destination and departure choice"
     },
     {
@@ -90,5 +109,11 @@
       "status": "PLANNED",
       "title": "Interactive city and presentation integration"
     }
-  ]
+  ],
+  "acceptance_evidence": "artifacts/qim_kw_primary_20261202/acceptance/aggregate.json",
+  "initial_coastal_case_evidence": "artifacts/qim_kw_primary_20261202/acceptance/coastal_weekend_s41/case_receipt.json",
+  "refinement_extension_evidence": "artifacts/qim_kw_primary_20261202/coastal_extension.json",
+  "amended_acceptance_status": "VERIFIED_SCOPED",
+  "amended_acceptance_evidence": "artifacts/qim_kw_primary_20261202/acceptance/amended_1_1.json",
+  "development_status": "VERIFIED_SCOPED"
 }

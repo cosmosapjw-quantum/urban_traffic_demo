@@ -202,3 +202,8 @@ required-features = ["native-cli"]
 name = "metroflow-qim-luti-report"
 path = "src/bin/metroflow-qim-luti-report.rs"
 required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-mode-next"
+path = "src/bin/metroflow-qim-mode-next.rs"
+required-features = ["native-cli"]

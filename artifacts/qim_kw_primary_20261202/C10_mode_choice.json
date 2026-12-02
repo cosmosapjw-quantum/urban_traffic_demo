@@ -1,0 +1,816 @@
+{
+  "schema": "qim_lagged_mode_scenarios_v1",
+  "oracle": {
+    "decimal_precision": 60,
+    "shares_compared": 18,
+    "max_absolute_error": "2.06091867243706542169285510672082841085648915E-16"
+  },
+  "cases": [
+    {
+      "case": "valley",
+      "engine": [
+        {
+          "time_s": 86400.0,
+          "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;mm=d8492ab14099835cfa6d69589d4a3c9a889edf163c175c15600e1661d214b099",
+          "manifest_sha256": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+          "executable_sha256": "573223371d10814f2879f5777ad1a9726b108efd1a723edd3518a3a1fbe52077",
+          "state_digests": [
+            {
+              "time_s": 28800.0,
+              "sha256": "f3fbc0eb614cddbbe15835e83425d54e62903ad3d8ec18190833e52e4fc98fb6",
+              "state_bytes": 21889726
+            },
+            {
+              "time_s": 43200.0,
+              "sha256": "4e8c7c67bf4b91bc07a3a94ddc1f346ca1e98ef792aafaa3cf7fa4527b9c36bc",
+              "state_bytes": 25500790
+            },
+            {
+              "time_s": 86400.0,
+              "sha256": "a8809f68bfcebbf6eed8ba174e279290cf2cd7e2f5daf19b5c1cf598d7179eba",
+              "state_bytes": 25665926
+            }
+          ],
+          "peak_rss_bytes": 641011712,
+          "wall_s": 27.633676532,
+          "completed_car_outward_mean_s": 643.1627109842647,
+          "completed_transit_wait_mean_s": 650.1772050838363,
+          "freight_consignments_delivered": 464
+        },
+        {
+          "time_s": 86400.0,
+          "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;mm=67b82e547ec07dd093f4b1de738d838c5ab356628fc7eeb857f85ab7603f73a8",
+          "manifest_sha256": "76b19a445eb1e86d9f5cac0682f966247b76dc6846a05f9a23f66a03b9ecc300",
+          "executable_sha256": "573223371d10814f2879f5777ad1a9726b108efd1a723edd3518a3a1fbe52077",
+          "state_digests": [
+            {
+              "time_s": 28800.0,
+              "sha256": "54c3d5da1ba318f3deee2ae0f6b90b46a06dd979e4340f3566bcadb5e145426e",
+              "state_bytes": 21584542
+            },
+            {
+              "time_s": 43200.0,
+              "sha256": "32ad4a41d5090034888faaf41580e2fa651afdb7bf047ae180181b40ac4ce873",
+              "state_bytes": 25059414
+            },
+            {
+              "time_s": 86400.0,
+              "sha256": "fe90253c33db62a9323c571ceec5a13651094d238bbc897729616fb79701c509",
+              "state_bytes": 25137958
+            }
+          ],
+          "peak_rss_bytes": 644042752,
+          "wall_s": 22.335196592,
+          "completed_car_outward_mean_s": 655.5931419308939,
+          "completed_transit_wait_mean_s": 429.88964162254075,
+          "freight_consignments_delivered": 464
+        },
+        {
+          "time_s": 86400.0,
+          "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;mm=e448581589999cf2e7f3538b74841dad141fa6814aa4b61eaa39a5ec42aa27e5",
+          "manifest_sha256": "0689a3bd20ad4fe097dcea54d05c39d75fca55a76b451f52caaa5a4d9f4e01ef",
+          "executable_sha256": "573223371d10814f2879f5777ad1a9726b108efd1a723edd3518a3a1fbe52077",
+          "state_digests": [
+            {
+              "time_s": 28800.0,
+              "sha256": "fdfd844dfb69d95f5e391826d5098c9ecabda2ef8f9258428589d725bef02c6d",
+              "state_bytes": 21370486
+            },
+            {
+              "time_s": 43200.0,
+              "sha256": "eba9ff2b32878da19444f9277b16dea5e7e575af4ef378cfadb2b602d1ff98d6",
+              "state_bytes": 24697270
+            },
+            {
+              "time_s": 86400.0,
+              "sha256": "972392674fa0a994adef96e99fe40337345c493f5049b437d428465c61bdb637",
+              "state_bytes": 24729470
+            }
+          ],
+          "peak_rss_bytes": 645066752,
+          "wall_s": 24.342965091,
+          "completed_car_outward_mean_s": 682.1029064154332,
+          "completed_transit_wait_mean_s": 453.6361204818133,
+          "freight_consignments_delivered": 464
+        }
+      ],
+      "updates": [
+        {
+          "next_mm_identity": "67b82e547ec07dd093f4b1de738d838c5ab356628fc7eeb857f85ab7603f73a8",
+          "next_schedule_identity": "85970ed82172531efda823a84f2e686a9cd09fda328b01797bc7f5dce0e31d5e",
+          "next_static_identity": "2cd3bd44a41a97cb0b976b2ea6bb869489547c8ee646b8bf6888241c8effc450",
+          "policy": {
+            "failure_cost_s": 86400.0,
+            "intrazonal_excluded": 373,
+            "mode_order": [
+              "car",
+              "bus",
+              "noncar"
+            ],
+            "model": "qim_lagged_city_mode_logit_v1",
+            "next_shares": [
+              0.7413432009247003,
+              0.18338167279704037,
+              0.07527512627825943
+            ],
+            "observed_cost_s": [
+              642.2854230840738,
+              8903.220184541562,
+              43799.47089734478
+            ],
+            "outward_completed": [
+              35685,
+              13976,
+              4384
+            ],
+            "outward_requested": [
+              35685,
+              15173,
+              8769
+            ],
+            "physically_available": [
+              true,
+              true,
+              true
+            ],
+            "previous_shares": [
+              0.6,
+              0.25,
+              0.15
+            ],
+            "prior_access_sha256": "7d3f0467eb6a6fbe2450a789d40eae8126be07ffb2f8174ca1b60aa120c29db1",
+            "prior_mm_identity": "d8492ab14099835cfa6d69589d4a3c9a889edf163c175c15600e1661d214b099",
+            "prior_schedule_identity": "61bf90204d22e3442c565f3f62b8ef4cba7d7be3e74b1d33e6c8bcf96208c920",
+            "relaxation": 0.5,
+            "theta_s": 7200.0
+          },
+          "prior_day_sha256": "43a1baab6502cd0fbd9164ea585510bd498a3d3a51fa9bc0d57ad08bc4fa7a61",
+          "prior_manifest_sha256": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848"
+        },
+        {
+          "next_mm_identity": "e448581589999cf2e7f3538b74841dad141fa6814aa4b61eaa39a5ec42aa27e5",
+          "next_schedule_identity": "ca9add0c6fa53f1ed8aaee7b78ab0ac11e577f9a301afd4750026515851866bc",
+          "next_static_identity": "01db5c7cc0921b08faa037aef4fcd9950d55208f0cea14d7841ed71bf240c7f2",
+          "policy": {
+            "failure_cost_s": 86400.0,
+            "intrazonal_excluded": 418,
+            "mode_order": [
+              "car",
+              "bus",
+              "noncar"
+            ],
+            "model": "qim_lagged_city_mode_logit_v1",
+            "next_shares": [
+              0.8338558530382238,
+              0.12838296082698056,
+              0.03776118613479557
+            ],
+            "observed_cost_s": [
+              655.3992943544179,
+              8853.814202490543,
+              43432.97317431489
+            ],
+            "outward_completed": [
+              44091,
+              10178,
+              2229
+            ],
+            "outward_requested": [
+              44091,
+              11069,
+              4421
+            ],
+            "physically_available": [
+              true,
+              true,
+              true
+            ],
+            "previous_shares": [
+              0.7413432009247003,
+              0.18338167279704037,
+              0.07527512627825943
+            ],
+            "prior_access_sha256": "6a79e61cf157c7f2794495cb9bc9a140921fad77164243fe83953282688df106",
+            "prior_mm_identity": "67b82e547ec07dd093f4b1de738d838c5ab356628fc7eeb857f85ab7603f73a8",
+            "prior_schedule_identity": "85970ed82172531efda823a84f2e686a9cd09fda328b01797bc7f5dce0e31d5e",
+            "relaxation": 0.5,
+            "theta_s": 7200.0
+          },
+          "prior_day_sha256": "b334fe54f27da37c926cc673f9c8f47846656eed722deb0b4962e5991b09c23d",
+          "prior_manifest_sha256": "76b19a445eb1e86d9f5cac0682f966247b76dc6846a05f9a23f66a03b9ecc300"
+        }
+      ],
+      "transitions": [
+        {
+          "schema": "qim_requested_growth_pair_v1",
+          "arms": [
+            {
+              "ledger": {
+                "rows": 218,
+                "residents": 100000,
+                "requested": 60000,
+                "completed": 54418
+              },
+              "mean_impedance": 0.43588889684950516
+            },
+            {
+              "ledger": {
+                "rows": 218,
+                "residents": 100000,
+                "requested": 59999,
+                "completed": 56916
+              },
+              "mean_impedance": 0.4920662932634381
+            }
+          ],
+          "common_observed": 218,
+          "neither_observed": 0,
+          "newly_observed": 0,
+          "formerly_observed": 0,
+          "entrant_share": 0.0,
+          "exit_share": 0.0,
+          "within": 0.05617694571154527,
+          "composition": 4.5070238797388466e-07,
+          "turnover": 0.0,
+          "delta": 0.056177396413932934,
+          "closure_residual": -3.122502256758253e-16
+        },
+        {
+          "schema": "qim_requested_growth_pair_v1",
+          "arms": [
+            {
+              "ledger": {
+                "rows": 218,
+                "residents": 100000,
+                "requested": 59999,
+                "completed": 56916
+              },
+              "mean_impedance": 0.4920662932634381
+            },
+            {
+              "ledger": {
+                "rows": 218,
+                "residents": 100000,
+                "requested": 60000,
+                "completed": 58241
+              },
+              "mean_impedance": 0.5201544388441522
+            }
+          ],
+          "common_observed": 218,
+          "neither_observed": 0,
+          "newly_observed": 0,
+          "formerly_observed": 0,
+          "entrant_share": 0.0,
+          "exit_share": 0.0,
+          "within": 0.028082540715478665,
+          "composition": 5.604865235318396e-06,
+          "turnover": 0.0,
+          "delta": 0.028088145580714152,
+          "closure_residual": 1.700029006457271e-16
+        }
+      ]
+    },
+    {
+      "case": "river",
+      "engine": [
+        {
+          "time_s": 86400.0,
+          "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;mm=6e27836023ec9fca4308274a0d2259c6dfaabcd437bc3bd1ee335fa81c9282f2",
+          "manifest_sha256": "62724c183fa2d6f78ca62e70ff02124b1bd4fb544697a82b0869170c76134410",
+          "executable_sha256": "573223371d10814f2879f5777ad1a9726b108efd1a723edd3518a3a1fbe52077",
+          "state_digests": [
+            {
+              "time_s": 28800.0,
+              "sha256": "fa5b2d4678552d5e66ddbc5fe849de7e9a1ad38cf92794cf595d2fb7ea902e0e",
+              "state_bytes": 88967638
+            },
+            {
+              "time_s": 43200.0,
+              "sha256": "97d5d7f76db9de44791a49fd4b0dd8e5459600ce4c57fdd50ceaae066385371f",
+              "state_bytes": 92432950
+            },
+            {
+              "time_s": 86400.0,
+              "sha256": "d424e54c13ffb359bda53050a1fa0fb530c448476b2720a0968bb99785b7e0cf",
+              "state_bytes": 92697934
+            }
+          ],
+          "peak_rss_bytes": 3364843520,
+          "wall_s": 87.131248838,
+          "completed_car_outward_mean_s": 678.6633136378075,
+          "completed_transit_wait_mean_s": 646.7708558147972,
+          "freight_consignments_delivered": 1112
+        },
+        {
+          "time_s": 86400.0,
+          "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;mm=9eeee567a60e807e96151b60cc6fab7af1b3402b2c80a3b247e412ae271b7277",
+          "manifest_sha256": "10357f3b0f2505e92b5335c335b57d66276fe9cca6bf9070a2f942d93c2cd176",
+          "executable_sha256": "573223371d10814f2879f5777ad1a9726b108efd1a723edd3518a3a1fbe52077",
+          "state_digests": [
+            {
+              "time_s": 28800.0,
+              "sha256": "c7a5f0f84f34e6ef0e832d3de05e28bc254bb68772683e3c4dbbb0abf02dba90",
+              "state_bytes": 88565150
+            },
+            {
+              "time_s": 43200.0,
+              "sha256": "7102aa4e6469d113b50a8f6f51b4cb03e98939d9c2e59ff1bd511e2230a913c0",
+              "state_bytes": 91857454
+            },
+            {
+              "time_s": 86400.0,
+              "sha256": "4811637f30d5371146ddc6f9d80daa6ca6f7d51583b4fa613f25e3a920ae02b8",
+              "state_bytes": 91976710
+            }
+          ],
+          "peak_rss_bytes": 3368742912,
+          "wall_s": 91.547749618,
+          "completed_car_outward_mean_s": 681.9270109344351,
+          "completed_transit_wait_mean_s": 346.8219930627811,
+          "freight_consignments_delivered": 1112
+        },
+        {
+          "time_s": 86400.0,
+          "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;mm=3994223287774a9b31126038159e1b934c00075d2692c9f411667f6c15e07e0a",
+          "manifest_sha256": "8274942f2e1eee4c5d7c6c4b031309be221abc662f4c340cd16520f73f0f3a9f",
+          "executable_sha256": "573223371d10814f2879f5777ad1a9726b108efd1a723edd3518a3a1fbe52077",
+          "state_digests": [
+            {
+              "time_s": 28800.0,
+              "sha256": "b059be09e1a4b1ba1a6a97f587b682bd1c46c7cd1936cd98dc7f2ed52e4e598c",
+              "state_bytes": 88329630
+            },
+            {
+              "time_s": 43200.0,
+              "sha256": "f55e3d582003cfe08b53748592e6a27d3a7b3eb2aad93e97ea85e3d9124f3e14",
+              "state_bytes": 91502838
+            },
+            {
+              "time_s": 86400.0,
+              "sha256": "d6fed5658e29192aa40f34e553d97bc21c51bee93508f92b9eba3b2e7d3b4d69",
+              "state_bytes": 91556974
+            }
+          ],
+          "peak_rss_bytes": 3368566784,
+          "wall_s": 119.33565426,
+          "completed_car_outward_mean_s": 684.5654851577392,
+          "completed_transit_wait_mean_s": 314.00226156202825,
+          "freight_consignments_delivered": 1112
+        }
+      ],
+      "updates": [
+        {
+          "next_mm_identity": "9eeee567a60e807e96151b60cc6fab7af1b3402b2c80a3b247e412ae271b7277",
+          "next_schedule_identity": "cc387ed63a3f57bc41c49ca76c7fd3706f7508982c6b745d4531fd9f3aaeaabf",
+          "next_static_identity": "b6c6ff90a4b166c557cb3ee7d211c522b0b1d7ccfb27bb3fc4f67cf56840f9da",
+          "policy": {
+            "failure_cost_s": 86400.0,
+            "intrazonal_excluded": 196,
+            "mode_order": [
+              "car",
+              "bus",
+              "noncar"
+            ],
+            "model": "qim_lagged_city_mode_logit_v1",
+            "next_shares": [
+              0.7835231782694401,
+              0.14120631264233158,
+              0.07527050908822835
+            ],
+            "observed_cost_s": [
+              678.552067107661,
+              18824.20575794834,
+              44614.784283561276
+            ],
+            "outward_completed": [
+              35838,
+              12075,
+              4388
+            ],
+            "outward_requested": [
+              35838,
+              15011,
+              8956
+            ],
+            "physically_available": [
+              true,
+              true,
+              true
+            ],
+            "previous_shares": [
+              0.6,
+              0.25,
+              0.15
+            ],
+            "prior_access_sha256": "5847d509d5f75a778fdb60b9efce98167de758b9f6831e67430b9c0dd71cab22",
+            "prior_mm_identity": "6e27836023ec9fca4308274a0d2259c6dfaabcd437bc3bd1ee335fa81c9282f2",
+            "prior_schedule_identity": "0eb9a13b0878b39793c1d50033d9898c8728a0cb4446536607d8982aeba5f225",
+            "relaxation": 0.5,
+            "theta_s": 7200.0
+          },
+          "prior_day_sha256": "c84952a1b75a5ccb43e90534cb25c52616513b4900812fc2faa3a29be2e4ae0b",
+          "prior_manifest_sha256": "62724c183fa2d6f78ca62e70ff02124b1bd4fb544697a82b0869170c76134410"
+        },
+        {
+          "next_mm_identity": "3994223287774a9b31126038159e1b934c00075d2692c9f411667f6c15e07e0a",
+          "next_schedule_identity": "657738aaffb30ce13c6ff1efe7eba85fdbfdf20a92d0717d773b443489e322a6",
+          "next_static_identity": "b174204f34c8e663e74b4b4a0d6d266e9b817e3eee239f261ee868a27d35c765",
+          "policy": {
+            "failure_cost_s": 86400.0,
+            "intrazonal_excluded": 229,
+            "mode_order": [
+              "car",
+              "bus",
+              "noncar"
+            ],
+            "model": "qim_lagged_city_mode_logit_v1",
+            "next_shares": [
+              0.8839238591882154,
+              0.07832811720015442,
+              0.03774802361163018
+            ],
+            "observed_cost_s": [
+              682.1733635103558,
+              18255.73973785716,
+              44159.44139734374
+            ],
+            "outward_completed": [
+              46799,
+              6863,
+              2211
+            ],
+            "outward_requested": [
+              46799,
+              8508,
+              4464
+            ],
+            "physically_available": [
+              true,
+              true,
+              true
+            ],
+            "previous_shares": [
+              0.7835231782694401,
+              0.14120631264233158,
+              0.07527050908822835
+            ],
+            "prior_access_sha256": "e387c54145e329b94d985504bc722c2211b0ab7267f9a829ea28977f7f41c47c",
+            "prior_mm_identity": "9eeee567a60e807e96151b60cc6fab7af1b3402b2c80a3b247e412ae271b7277",
+            "prior_schedule_identity": "cc387ed63a3f57bc41c49ca76c7fd3706f7508982c6b745d4531fd9f3aaeaabf",
+            "relaxation": 0.5,
+            "theta_s": 7200.0
+          },
+          "prior_day_sha256": "09a3e69ec254627dea9b01d00fccfba0122999277efce75ee254eeb3e31f265a",
+          "prior_manifest_sha256": "10357f3b0f2505e92b5335c335b57d66276fe9cca6bf9070a2f942d93c2cd176"
+        }
+      ],
+      "transitions": [
+        {
+          "schema": "qim_requested_growth_pair_v1",
+          "arms": [
+            {
+              "ledger": {
+                "rows": 508,
+                "residents": 100000,
+                "requested": 60001,
+                "completed": 52497
+              },
+              "mean_impedance": 0.4167864578270497
+            },
+            {
+              "ledger": {
+                "rows": 508,
+                "residents": 100000,
+                "requested": 60000,
+                "completed": 56102
+              },
+              "mean_impedance": 0.49394409206560747
+            }
+          ],
+          "common_observed": 508,
+          "neither_observed": 0,
+          "newly_observed": 0,
+          "formerly_observed": 0,
+          "entrant_share": 0.0,
+          "exit_share": 0.0,
+          "within": 0.07717819928865617,
+          "composition": -2.056505009848076e-05,
+          "turnover": 0.0,
+          "delta": 0.07715763423855776,
+          "closure_residual": 6.938893903907228e-17
+        },
+        {
+          "schema": "qim_requested_growth_pair_v1",
+          "arms": [
+            {
+              "ledger": {
+                "rows": 508,
+                "residents": 100000,
+                "requested": 60000,
+                "completed": 56102
+              },
+              "mean_impedance": 0.49394409206560747
+            },
+            {
+              "ledger": {
+                "rows": 508,
+                "residents": 100000,
+                "requested": 60000,
+                "completed": 57951
+              },
+              "mean_impedance": 0.5329514156377994
+            }
+          ],
+          "common_observed": 508,
+          "neither_observed": 0,
+          "newly_observed": 0,
+          "formerly_observed": 0,
+          "entrant_share": 0.0,
+          "exit_share": 0.0,
+          "within": 0.03902143227940678,
+          "composition": -1.4108707214489601e-05,
+          "turnover": 0.0,
+          "delta": 0.03900732357219189,
+          "closure_residual": -4.0245584642661925e-16
+        }
+      ]
+    },
+    {
+      "case": "coastal",
+      "engine": [
+        {
+          "time_s": 86400.0,
+          "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;mm=009463d8e97a3d4c3f40cfb5498f109b825474f4ae57b2430c6166fb473fe8b2",
+          "manifest_sha256": "bff95759cb9160b9d1bf669242d028d1af2525e780d2c1415038731f4229319b",
+          "executable_sha256": "573223371d10814f2879f5777ad1a9726b108efd1a723edd3518a3a1fbe52077",
+          "state_digests": [
+            {
+              "time_s": 28800.0,
+              "sha256": "e059a591bec4d0483be9be6c7d2592c5b90ac90706c3888cda21e7016a5adc09",
+              "state_bytes": 44616614
+            },
+            {
+              "time_s": 43200.0,
+              "sha256": "efa0cd9e544ab744ca9c66dfb7b51e36c63423b0a3853d36d9d09fa60daeb1e0",
+              "state_bytes": 48222854
+            },
+            {
+              "time_s": 86400.0,
+              "sha256": "300d88dc029cfc9339d143e473e46238e96541bf4c7920c76651335b33790dc7",
+              "state_bytes": 48996502
+            }
+          ],
+          "peak_rss_bytes": 1672404992,
+          "wall_s": 59.338987063,
+          "completed_car_outward_mean_s": 623.1826997873327,
+          "completed_transit_wait_mean_s": 1627.660221334296,
+          "freight_consignments_delivered": 954
+        },
+        {
+          "time_s": 86400.0,
+          "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;mm=5a62ae45baed8319bd663f804814058c8d462e3c52ce33426c22c02fe49b7780",
+          "manifest_sha256": "7fc820a94e6d8da9aca87660dba57dd28b8f12df335e949d7f9135bbf344c349",
+          "executable_sha256": "573223371d10814f2879f5777ad1a9726b108efd1a723edd3518a3a1fbe52077",
+          "state_digests": [
+            {
+              "time_s": 28800.0,
+              "sha256": "a5ded8a818f6d7a0f4305fc963c40567c5bb324f0a5c849938cee79886a43d28",
+              "state_bytes": 44420222
+            },
+            {
+              "time_s": 43200.0,
+              "sha256": "c47f1fc2de6381aac37a4d99c0cef5d108dd0ae6a888c33868b56c4297a66146",
+              "state_bytes": 48114582
+            },
+            {
+              "time_s": 86400.0,
+              "sha256": "4b3e33d26fc9671d42805b94937b097417c8cfa5b35e0e0f7933d842e9f9c9b2",
+              "state_bytes": 48499782
+            }
+          ],
+          "peak_rss_bytes": 1673318400,
+          "wall_s": 59.292541083,
+          "completed_car_outward_mean_s": 624.0733552945419,
+          "completed_transit_wait_mean_s": 593.7272837077679,
+          "freight_consignments_delivered": 954
+        },
+        {
+          "time_s": 86400.0,
+          "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;mm=1b3b5e3ae2810ec9d069dfbe081762854d12c93e1ac1c58efc34b9fb38ad88cb",
+          "manifest_sha256": "0b8ddd561187ca1c3a57048953cf2c08f399ae3fb2b3d8f7297eb71123b56006",
+          "executable_sha256": "573223371d10814f2879f5777ad1a9726b108efd1a723edd3518a3a1fbe52077",
+          "state_digests": [
+            {
+              "time_s": 28800.0,
+              "sha256": "ed27d7d38cd356f72802d58fda1bd291a2b258890817583099210e44eeb411ea",
+              "state_bytes": 44302406
+            },
+            {
+              "time_s": 43200.0,
+              "sha256": "afead9ddc050b4f73c3ec5ad8147e8c52a8ce665f179999e61871a3aefac78ec",
+              "state_bytes": 47974550
+            },
+            {
+              "time_s": 86400.0,
+              "sha256": "43e4a10032413356bd20dbac4a3040345d40aa163d5d25f9d79051706cbd8533",
+              "state_bytes": 48209334
+            }
+          ],
+          "peak_rss_bytes": 1673392128,
+          "wall_s": 62.081021473,
+          "completed_car_outward_mean_s": 624.2356099900835,
+          "completed_transit_wait_mean_s": 330.5011737198296,
+          "freight_consignments_delivered": 954
+        }
+      ],
+      "updates": [
+        {
+          "next_mm_identity": "5a62ae45baed8319bd663f804814058c8d462e3c52ce33426c22c02fe49b7780",
+          "next_schedule_identity": "8dcc061d36605f98dd2665ce4529d782de90936b4b90b37fb4d75d2aa4b6ae13",
+          "next_static_identity": "22412c50fe036239aaff601a8fa49c0eba04cb0de2c3c7fb386d6acb2bb37289",
+          "policy": {
+            "failure_cost_s": 86400.0,
+            "intrazonal_excluded": 143,
+            "mode_order": [
+              "car",
+              "bus",
+              "noncar"
+            ],
+            "model": "qim_lagged_city_mode_logit_v1",
+            "next_shares": [
+              0.690563602081943,
+              0.14421183074016278,
+              0.16522456717789413
+            ],
+            "observed_cost_s": [
+              622.9483293970333,
+              16006.438222302651,
+              1191.7102771882137
+            ],
+            "outward_completed": [
+              29884,
+              10726,
+              7470
+            ],
+            "outward_requested": [
+              29884,
+              12504,
+              7470
+            ],
+            "physically_available": [
+              true,
+              true,
+              true
+            ],
+            "previous_shares": [
+              0.6,
+              0.25,
+              0.15
+            ],
+            "prior_access_sha256": "29e2d812b70da2b65448449a6736aecea8201c7f6905a9e3350229f92c0d9075",
+            "prior_mm_identity": "009463d8e97a3d4c3f40cfb5498f109b825474f4ae57b2430c6166fb473fe8b2",
+            "prior_schedule_identity": "c4e09dd03fa152304fd4d74ecd585e54299a513c0eae31873a67ed6a2f615fee",
+            "relaxation": 0.5,
+            "theta_s": 7200.0
+          },
+          "prior_day_sha256": "7cc4cf98ee9417e8e7caff236c1c7a0acccdbd2f464fe3434999fa1e38558f92",
+          "prior_manifest_sha256": "bff95759cb9160b9d1bf669242d028d1af2525e780d2c1415038731f4229319b"
+        },
+        {
+          "next_mm_identity": "1b3b5e3ae2810ec9d069dfbe081762854d12c93e1ac1c58efc34b9fb38ad88cb",
+          "next_schedule_identity": "4fbbeb7a7b567dbc990427f09d328c783d07189753ae53d8f103ce4a55623b68",
+          "next_static_identity": "a16ca6023032b2515c255199934646dc1f347247c44814ae332596b5506dab83",
+          "policy": {
+            "failure_cost_s": 86400.0,
+            "intrazonal_excluded": 163,
+            "mode_order": [
+              "car",
+              "bus",
+              "noncar"
+            ],
+            "model": "qim_lagged_city_mode_logit_v1",
+            "next_shares": [
+              0.7449635592940249,
+              0.08403587790235342,
+              0.17100056280362189
+            ],
+            "observed_cost_s": [
+              624.233456021751,
+              14631.046620348277,
+              1191.0659571328479
+            ],
+            "outward_completed": [
+              34394,
+              6154,
+              8253
+            ],
+            "outward_requested": [
+              34394,
+              7190,
+              8253
+            ],
+            "physically_available": [
+              true,
+              true,
+              true
+            ],
+            "previous_shares": [
+              0.690563602081943,
+              0.14421183074016278,
+              0.16522456717789413
+            ],
+            "prior_access_sha256": "a043a9bac10b1da336c474f676e6c52201697dfad2b3c17922cba2f90db63eb0",
+            "prior_mm_identity": "5a62ae45baed8319bd663f804814058c8d462e3c52ce33426c22c02fe49b7780",
+            "prior_schedule_identity": "8dcc061d36605f98dd2665ce4529d782de90936b4b90b37fb4d75d2aa4b6ae13",
+            "relaxation": 0.5,
+            "theta_s": 7200.0
+          },
+          "prior_day_sha256": "bd1f94a4b85b15f37cbffa35451c808ceb502082a8d58e826bd2b00339accf4c",
+          "prior_manifest_sha256": "7fc820a94e6d8da9aca87660dba57dd28b8f12df335e949d7f9135bbf344c349"
+        }
+      ],
+      "transitions": [
+        {
+          "schema": "qim_requested_growth_pair_v1",
+          "arms": [
+            {
+              "ledger": {
+                "rows": 427,
+                "residents": 100000,
+                "requested": 50001,
+                "completed": 48223
+              },
+              "mean_impedance": 0.45168626920232724
+            },
+            {
+              "ledger": {
+                "rows": 427,
+                "residents": 100000,
+                "requested": 50000,
+                "completed": 48964
+              },
+              "mean_impedance": 0.5051395074842508
+            }
+          ],
+          "common_observed": 427,
+          "neither_observed": 0,
+          "newly_observed": 0,
+          "formerly_observed": 0,
+          "entrant_share": 0.0,
+          "exit_share": 0.0,
+          "within": 0.0534712267671929,
+          "composition": -1.7988485268823363e-05,
+          "turnover": 0.0,
+          "delta": 0.05345323828192361,
+          "closure_residual": -4.718447854656915e-16
+        },
+        {
+          "schema": "qim_requested_growth_pair_v1",
+          "arms": [
+            {
+              "ledger": {
+                "rows": 427,
+                "residents": 100000,
+                "requested": 50000,
+                "completed": 48964
+              },
+              "mean_impedance": 0.5051395074842508
+            },
+            {
+              "ledger": {
+                "rows": 427,
+                "residents": 100000,
+                "requested": 50001,
+                "completed": 49413
+              },
+              "mean_impedance": 0.5330626467735203
+            }
+          ],
+          "common_observed": 427,
+          "neither_observed": 0,
+          "newly_observed": 0,
+          "formerly_observed": 0,
+          "entrant_share": 0.0,
+          "exit_share": 0.0,
+          "within": 0.02790884944241985,
+          "composition": 1.4289846849073533e-05,
+          "turnover": 0.0,
+          "delta": 0.027923139289269483,
+          "closure_residual": 5.585809592645319e-16
+        }
+      ]
+    }
+  ],
+  "review_verification": {
+    "reviewed_executable_sha256": "f48105462a46a0e1e677dca0fa3897f5d7f23af029028e27ededb78031522499",
+    "unit_tests_passed": 3,
+    "regenerated_files_byte_identical": 18,
+    "malformed_inputs_rejected_before_output": [
+      "wrong city",
+      "mean car cost increased by 1 s",
+      "one completion moved from car to transit",
+      "one requested person moved from transit to car"
+    ]
+  }
+}

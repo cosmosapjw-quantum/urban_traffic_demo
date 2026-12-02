@@ -3,7 +3,7 @@
 Metroflow는 결정론적 합성 도시, mesoscopic link/node flow, 동적 경로 탐색,
 active agents, replay 및 지연 도시발전 연구용 프로토타입이다.
 
-**현재 실행 권위 (QIM-KW Primary v1.0.0, 2026-12-02): Rust backend, Python frontend only.**
+**현재 실행 권위 (QIM-KW Primary v1.1.0, 2026-12-02): Rust backend, Python frontend only.**
 [과학 정본](docs/qim/RESEARCH_SSOT_KO.md)과 [활성 수용 계획](docs/qim/PLAN.json)을 따른다.
 원본 exact V03은 역사적 참조 모형으로 보존하며, 25,760 s의 미완주 기록과 이전 수용 계약은
 변경 없이 유지한다. QIM-KW는 100,000명 세 도시 실제 24h replay 기반의 개발 엔진이다.
@@ -16,15 +16,17 @@ export PATH="$PWD/target/release:$PATH"
 metroflow native prepare-frozen . scenarios/v1/release_matrix.json valley_weekday_s7 1 5 valley.json prep.json
 metroflow native qim-mm-prepare . scenarios/v1/release_matrix.json valley_weekday_s7 valley.json arterial-high mm.json
 metroflow plan validate --root .
-# Candidate acceptance after live-transfer engine build:
+# Repeat scoped active-model acceptance on a fresh directory:
 # metroflow qim-acceptance --root . --out NEW_OUTPUT
 metroflow run --manifest valley.json --mm mm.json --until 86400 --out day.json --digest-times 28800,43200,86400
 python -m pip install ./frontend
 metroflow-ui day.json
 ```
 
-QIM is the default run engine. Supply an explicit sidecar via `--mm`. QIM uses one simulation thread per process.
+QIM-KW with offer wait clock and live-transfer dispatch is the default run engine. Supply an explicit sidecar via `--mm`. QIM uses one simulation thread per process.
 `--checkpoint` writes a native saved state and checkpoint receipt; `--resume` requires `--prior-receipt` and verifies checkpoint, manifest and multimodal identity before continuing its saved law.
+The active contract preserves the v1.0.0 failed Coastal 8h empty-cohort result and validates a documented 12h weekend observation window, unchanged tolerances. All nine physical days and independent restarts passed. Product release remains a separate user decision.
+Use `--spec 'kinematic-wave;admit=offer;wait_clock=offer'` for the pass comparison law.
 Use `--engine exact` and `metroflow plan-akm4` for historical runs and plans.
 
 No native command calls Python or silently falls back to Python science. Missing

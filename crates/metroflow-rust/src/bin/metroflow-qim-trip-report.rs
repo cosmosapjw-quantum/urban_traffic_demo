@@ -1,3 +1,5 @@
+#[path = "qim_trip_report/od.rs"]
+mod od;
 use rayon::prelude::*;
 use serde_json::{json, Value as V};
 use std::collections::{BTreeMap, HashMap};
@@ -271,6 +273,14 @@ fn l3_day(d: &Path, n: &str) -> Res<V> {
 
 fn main() -> Res<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().and_then(|v| v.to_str()) == Some("od") {
+        if args.len() != 5 { return Err("usage: metroflow-qim-trip-report od DIR RUN_X RUN_Y OUTPUT_JSON".into()); }
+        let x = args[2].to_str().ok_or("invalid run name")?;
+        let y = args[3].to_str().ok_or("invalid run name")?;
+        let out = od::compare(Path::new(&args[1]), x, y)?;
+        fs::write(&args[4], serde_json::to_vec_pretty(&out)?)?;
+        return Ok(());
+    }
     if args.len() != 3 {
         return Err("usage: metroflow-qim-trip-report l1|l3 INPUT_DIRECTORY OUTPUT_JSON".into());
     }

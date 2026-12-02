@@ -21,6 +21,7 @@ const BACKENDS: &[(&str, &str)] = &[
     ("qim-policy-compare", "metroflow-qim-policy-compare"),
     ("qim-luti-report", "metroflow-qim-luti-report"),
     ("qim-trip-report", "metroflow-qim-trip-report"),
+    ("qim-mode-next", "metroflow-qim-mode-next"),
     ("atlas", "metroflow-atlas-generate"),
     ("atlas-parity", "metroflow-atlas-parity"),
     ("prepare-frozen", "metroflow-frozen-prepare"),

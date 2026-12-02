@@ -127,7 +127,7 @@ fn native_passthrough_and_manifest_do_not_invoke_python() {
     assert_eq!(a.status.code(), Some(37));
     assert_eq!(
         String::from_utf8_lossy(&a.stdout),
-        "m.json\n10\nr.json\n\nkinematic-wave;admit=offer;wait_clock=offer;mm=mm.json\n"
+        "m.json\n10\nr.json\n\nkinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=mm.json\n"
     );
     let a = cli(&[
         "--bin-dir",
@@ -161,7 +161,7 @@ fn native_passthrough_and_manifest_do_not_invoke_python() {
         "s.qim",
     ]);
     assert_eq!(a.status.code(), Some(37));
-    assert_eq!(String::from_utf8_lossy(&a.stdout),"--save\nm.json\n10\nkinematic-wave;admit=offer;wait_clock=offer;mm=mm.json\ns.qim\nr.json\n");
+    assert_eq!(String::from_utf8_lossy(&a.stdout),"--save\nm.json\n10\nkinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=mm.json\ns.qim\nr.json\n");
     let manifest = p.join("manifest.json");
     let mm = p.join("mm.json");
     let checkpoint = p.join("checkpoint.qim");

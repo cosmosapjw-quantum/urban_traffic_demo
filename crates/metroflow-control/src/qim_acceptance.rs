@@ -536,7 +536,7 @@ pub fn refinement(coarse: &Value, fine: &Value, demand: f64, hours: usize) -> Re
     )
 }
 
-fn run_case(h: &Harness, case: &str, dir: &Path) -> Result<Value> {
+fn run_case(h: &Harness, case: &str, dir: &Path, horizon: u64) -> Result<Value> {
     let dt5 = h.prepare(case, 5., &dir.join("dt5"))?;
     let dt10 = h.prepare(case, 10., &dir.join("dt10"))?;
     let dt2_5 = h.prepare(case, 2.5, &dir.join("dt2_5"))?;
@@ -587,9 +587,9 @@ fn run_case(h: &Harness, case: &str, dir: &Path) -> Result<Value> {
     })()
     .unwrap_or_else(|error| json!({"passed":false,"error":error}));
     // Execute all three grids before deciding the numerical predicate.
-    let r10 = h.day(&dt10, &dir.join("refine_10"), 28800, false);
-    let r5 = h.day(&dt5, &dir.join("refine_5"), 28800, false);
-    let r2 = h.day(&dt2_5, &dir.join("refine_2_5"), 28800, false);
+    let r10 = h.day(&dt10, &dir.join("refine_10"), horizon, false);
+    let r5 = h.day(&dt5, &dir.join("refine_5"), horizon, false);
+    let r2 = h.day(&dt2_5, &dir.join("refine_2_5"), horizon, false);
     let refinement_report = (|| -> Result<Value> {
         let r10 = r10?;
         let r5 = r5?;
@@ -601,7 +601,9 @@ fn run_case(h: &Harness, case: &str, dir: &Path) -> Result<Value> {
             "refinement changed demand integerization",
         )?;
         require(
-            r5["state_digests"][0]["sha256"] == baseline["state_digests"][0]["sha256"],
+            r5["state_digests"][0]["sha256"] == baseline["state_digests"]
+                .as_array().unwrap().iter().find(|d|d["time_s"].as_f64()==Some(horizon as f64))
+                .ok_or("full-day refinement checkpoint absent")?["sha256"],
             "dt5 prefix not equal to full run checkpoint",
         )?;
         let demand = array(
@@ -612,10 +614,10 @@ fn run_case(h: &Harness, case: &str, dir: &Path) -> Result<Value> {
         .iter()
         .sum();
         let refinements = [
-            refinement(&r10, &r5, demand, 8)?,
-            refinement(&r5, &r2, demand, 8)?,
+            refinement(&r10, &r5, demand, (horizon/3600) as usize)?,
+            refinement(&r5, &r2, demand, (horizon/3600) as usize)?,
         ];
-        Ok(json!({"passed":refinements.iter().all(|r|r["passed"]==true),"pairs":refinements}))
+        Ok(json!({"passed":refinements.iter().all(|r|r["passed"]==true),"pairs":refinements,"horizon_s":horizon}))
     })()
     .unwrap_or_else(|error| json!({"passed":false,"error":error}));
     write(&dir.join("refinement.json"), &refinement_report)?;
@@ -701,7 +703,7 @@ pub fn command(bins: &Path, args: &[String]) -> Result<Value> {
     let root = Path::new(options.get("--root").copied().unwrap_or("."))
         .canonicalize()
         .map_err(|e| e.to_string())?;
-    plan::validate(&root)?;
+    let active_plan = plan::validate(&root)?;
     let bins = bins.canonicalize().map_err(|e| e.to_string())?;
     let selection = options.get("--case").copied().unwrap_or("all");
     require(
@@ -720,14 +722,15 @@ pub fn command(bins: &Path, args: &[String]) -> Result<Value> {
         let dir = out.join(case);
         fs::create_dir(&dir).map_err(|e| e.to_string())?;
         eprintln!("QIM acceptance case {case}");
-        let result = run_case(&h, case, &dir)
+        let horizon = plan::refinement_horizon(active_plan["version"].as_str().unwrap(), case);
+        let result = run_case(&h, case, &dir, horizon)
             .unwrap_or_else(|error| json!({"case":case,"status":"FAILED","error":error}));
         write(&dir.join("case_receipt.json"), &result)?;
         results.push(result);
     }
     let unchanged = h.unchanged().is_ok();
     let pass = unchanged && results.iter().all(|r| r["status"] == "VERIFIED_SCOPED");
-    let report = json!({"schema":"metroflow_qim_acceptance_v1","scope":selection,"matrix_sha256":plan::MATRIX_SHA,
+    let report = json!({"schema":"metroflow_qim_acceptance_v1","scope":selection,"matrix_sha256":plan::MATRIX_SHA,"contract_revision":active_plan["version"],
         "plan_sha256":file_sha(&h.root.join(plan::AUTHORITY))?,"candidate_spec":plan::CANDIDATE_SPEC,
         "executables":h.hashes,"input_identity_unchanged":unchanged,"cases":results,
         "status":if pass {"VERIFIED_SCOPED"}else{"FAILED"},"release_accepted":false,"original_exact_credit":0});

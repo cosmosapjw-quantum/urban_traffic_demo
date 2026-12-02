@@ -1,0 +1,676 @@
+{
+  "candidate_spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live",
+  "cases": [
+    {
+      "access_audit": {
+        "passed": true,
+        "records": 3,
+        "sha256": "326f2caf40f5e02b63a1c62f42fa18c1180797e6ec5a04b0cd5ae3296457339e",
+        "violations": 0
+      },
+      "case": "river_weekday_s17",
+      "full_runs": [
+        {
+          "access_sha256": "07f3c4344489432c1acada290db2420e91289a85e28c814e9282b31eaa8ef41f",
+          "day_sha256": "3f27616a16f026f018b4e4734a05cd5c12f4e56e5a56378e66d0842ab4c9491c",
+          "passed": true,
+          "peak_rss_bytes": 3365318656,
+          "repeat": 0,
+          "state_hashes": [
+            "e709fbf49135282e85be437ef258a05471442ddbbf8b499f0d13375700b3c827",
+            "6a58807937a015eabf1324769e463002d2f3516311f3b30e0b895d7276c05884",
+            "6b092127636033f1b0425eaecf2dd74d79318231c4ff8f657b3346ba0ee38c67"
+          ],
+          "time_s": 86400,
+          "wall_s": 183.057761423
+        },
+        {
+          "access_sha256": "07f3c4344489432c1acada290db2420e91289a85e28c814e9282b31eaa8ef41f",
+          "day_sha256": "2265d6fdd2c55ef8f07e9717344ea9042661f214cec28c1bb7e4e46cb4d86aa6",
+          "passed": true,
+          "peak_rss_bytes": 3366031360,
+          "repeat": 1,
+          "state_hashes": [
+            "e709fbf49135282e85be437ef258a05471442ddbbf8b499f0d13375700b3c827",
+            "6a58807937a015eabf1324769e463002d2f3516311f3b30e0b895d7276c05884",
+            "6b092127636033f1b0425eaecf2dd74d79318231c4ff8f657b3346ba0ee38c67"
+          ],
+          "time_s": 86400,
+          "wall_s": 62.232067971
+        },
+        {
+          "access_sha256": "07f3c4344489432c1acada290db2420e91289a85e28c814e9282b31eaa8ef41f",
+          "day_sha256": "d5aa063d358eadb2e449f721659316e2ffbd9ae1473d5715ee44c9181c0840a3",
+          "passed": true,
+          "peak_rss_bytes": 3365105664,
+          "repeat": 2,
+          "state_hashes": [
+            "e709fbf49135282e85be437ef258a05471442ddbbf8b499f0d13375700b3c827",
+            "6a58807937a015eabf1324769e463002d2f3516311f3b30e0b895d7276c05884",
+            "6b092127636033f1b0425eaecf2dd74d79318231c4ff8f657b3346ba0ee38c67"
+          ],
+          "time_s": 86400,
+          "wall_s": 59.59471399
+        }
+      ],
+      "inputs": {
+        "manifest_dt10_sha256": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+        "manifest_dt2_5_sha256": "043262f11428cdd18d00e81d78db1c403f343e56548110c3677eb040d6d0f16e",
+        "manifest_dt5_sha256": "62724c183fa2d6f78ca62e70ff02124b1bd4fb544697a82b0869170c76134410",
+        "mm_dt10_sha256": "fcf7b80ac881aca7154d094c0352adc4b53a4abaa8988161a60c4434b7b84f31",
+        "mm_dt2_5_sha256": "ceaddb53cee4c91df257646ad217ba4b5ea11e139a828e11b30be05f66421f0a",
+        "mm_dt5_sha256": "98f96a36afa915c39d2f877af4f31c7ac3aaed506454d12067dd7c0354bbad80"
+      },
+      "refinement": {
+        "pairs": [
+          {
+            "curve": {
+              "cumulative_sinks": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  949.0,
+                  10555.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  962.0,
+                  10569.0
+                ]
+              ],
+              "denominator_full_day_vehicles": 75068.0,
+              "max_absolute_fraction": 0.0001864975755315181,
+              "passed": true,
+              "tolerance": 0.02
+            },
+            "means": {
+              "outward_release_to_completion": {
+                "counts": [
+                  7852,
+                  7853
+                ],
+                "difference_s": 0.16597435322989895,
+                "means_s": [
+                  653.619520773136,
+                  653.453546419906
+                ],
+                "passed": true,
+                "tolerance_s": 13.069070928398121
+              },
+              "return_release_to_completion": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": true,
+                "status": "NA_NO_COMPLETION_IN_BOTH"
+              },
+              "road_offer_to_exit": {
+                "counts": [
+                  7852,
+                  7853
+                ],
+                "difference_s": 0.1599097060599206,
+                "means_s": [
+                  380.75761486608866,
+                  380.59770516002874
+                ],
+                "passed": true,
+                "tolerance_s": 7.611954103200575
+              }
+            },
+            "passed": true
+          },
+          {
+            "curve": {
+              "cumulative_sinks": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  962.0,
+                  10569.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  968.0,
+                  10575.0
+                ]
+              ],
+              "denominator_full_day_vehicles": 75068.0,
+              "max_absolute_fraction": 0.00007992753237065061,
+              "passed": true,
+              "tolerance": 0.02
+            },
+            "means": {
+              "outward_release_to_completion": {
+                "counts": [
+                  7853,
+                  7854
+                ],
+                "difference_s": 0.15859058768535306,
+                "means_s": [
+                  653.453546419906,
+                  653.6121370075914
+                ],
+                "passed": true,
+                "tolerance_s": 13.072242740151829
+              },
+              "return_release_to_completion": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": true,
+                "status": "NA_NO_COMPLETION_IN_BOTH"
+              },
+              "road_offer_to_exit": {
+                "counts": [
+                  7853,
+                  7854
+                ],
+                "difference_s": 0.12524428785479813,
+                "means_s": [
+                  380.59770516002874,
+                  380.72294944788354
+                ],
+                "passed": true,
+                "tolerance_s": 7.614458988957671
+              }
+            },
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "horizon_s": 28800
+      },
+      "restart": {
+        "checkpoint_s": 28800,
+        "checkpoint_sha256": "e709fbf49135282e85be437ef258a05471442ddbbf8b499f0d13375700b3c827",
+        "end_s": 86400,
+        "final_state_sha256": "6b092127636033f1b0425eaecf2dd74d79318231c4ff8f657b3346ba0ee38c67",
+        "passed": true,
+        "resume_receipt_sha256": "5e88c18bc81a1dab468ea2e19242e8f9434ed6e74aa9c21f78561f3146a549eb",
+        "save_receipt_sha256": "b84b2461efcd9d0371f0d03d4f384addc93cd7acd09be16e7f463c81e5d358c4"
+      },
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "access_audit": {
+        "passed": true,
+        "records": 3,
+        "sha256": "e9f4be659362ae826ad02a497f612958b9c93df807709dfa488b94779f1c10d5",
+        "violations": 0
+      },
+      "case": "coastal_weekend_s41",
+      "full_runs": [
+        {
+          "access_sha256": "85e40f60befab289fc0cbb7d5f961dd9ba0602263af6fc049f0f5512b713bad9",
+          "day_sha256": "2c052a54c439956fa9c31d25c7e2176e02e6300a6907eebbffaf8ef21f87afea",
+          "passed": true,
+          "peak_rss_bytes": 1672445952,
+          "repeat": 0,
+          "state_hashes": [
+            "2b23e6390387b8f7fb0ff9b68973b2cc8455aac053943d1f87ed07a330830746",
+            "9682774db985644e34d836fe4fb9dbf25f2af3ed308520d23ce748a8de9891cf",
+            "016f846a3e350f1e25fcfa7754afc801cc8fbd4c97641b6bf519ea6321305bed"
+          ],
+          "time_s": 86400,
+          "wall_s": 36.097401162
+        },
+        {
+          "access_sha256": "85e40f60befab289fc0cbb7d5f961dd9ba0602263af6fc049f0f5512b713bad9",
+          "day_sha256": "8c3d26d34c6081554b1873fc22fac769a96ec1711501790f24914f142f549293",
+          "passed": true,
+          "peak_rss_bytes": 1671852032,
+          "repeat": 1,
+          "state_hashes": [
+            "2b23e6390387b8f7fb0ff9b68973b2cc8455aac053943d1f87ed07a330830746",
+            "9682774db985644e34d836fe4fb9dbf25f2af3ed308520d23ce748a8de9891cf",
+            "016f846a3e350f1e25fcfa7754afc801cc8fbd4c97641b6bf519ea6321305bed"
+          ],
+          "time_s": 86400,
+          "wall_s": 35.786707311
+        },
+        {
+          "access_sha256": "85e40f60befab289fc0cbb7d5f961dd9ba0602263af6fc049f0f5512b713bad9",
+          "day_sha256": "0e45955b5a80ef5ee6efe0fabe6a50cd55a01294dd9ed4862326d7983554b2e5",
+          "passed": true,
+          "peak_rss_bytes": 1672220672,
+          "repeat": 2,
+          "state_hashes": [
+            "2b23e6390387b8f7fb0ff9b68973b2cc8455aac053943d1f87ed07a330830746",
+            "9682774db985644e34d836fe4fb9dbf25f2af3ed308520d23ce748a8de9891cf",
+            "016f846a3e350f1e25fcfa7754afc801cc8fbd4c97641b6bf519ea6321305bed"
+          ],
+          "time_s": 86400,
+          "wall_s": 39.136461957
+        }
+      ],
+      "inputs": {
+        "manifest_dt10_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+        "manifest_dt2_5_sha256": "8a8d984ebfc8891fa9945167fff7f98f64f25818dd3c3b96cf6ebcf0b832e851",
+        "manifest_dt5_sha256": "bff95759cb9160b9d1bf669242d028d1af2525e780d2c1415038731f4229319b",
+        "mm_dt10_sha256": "ea60a4ddbeff38611e050c70020c970290f594953870efa29520ef7f9ee2e246",
+        "mm_dt2_5_sha256": "21d6b7e58e2d99e48b64151a284dbde50c87e97be7f16b38a70695e7da7388bd",
+        "mm_dt5_sha256": "d2aa75a5e32ed4a519f5d3db3cca7e29f3ced4122f41aa9531ac9e42a740ba3b"
+      },
+      "refinement": {
+        "passed": true,
+        "pairs": [
+          {
+            "curve": {
+              "cumulative_sinks": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  844.0,
+                  2044.0,
+                  3244.0,
+                  8333.0,
+                  18161.0,
+                  28386.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  852.0,
+                  2052.0,
+                  3252.0,
+                  8336.0,
+                  18164.0,
+                  28388.0
+                ]
+              ],
+              "denominator_full_day_vehicles": 62160.0,
+              "max_absolute_fraction": 0.0001287001287001287,
+              "passed": true,
+              "tolerance": 0.02
+            },
+            "means": {
+              "outward_release_to_completion": {
+                "counts": [
+                  22204,
+                  22205
+                ],
+                "difference_s": 0.015848645270807538,
+                "means_s": [
+                  615.9314984569315,
+                  615.9473471022023
+                ],
+                "passed": true,
+                "tolerance_s": 12.318946942044047
+              },
+              "return_release_to_completion": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": true,
+                "status": "NA_NO_COMPLETION_IN_BOTH"
+              },
+              "road_offer_to_exit": {
+                "counts": [
+                  22204,
+                  22205
+                ],
+                "difference_s": 0.009491221769110325,
+                "means_s": [
+                  335.80951792711176,
+                  335.81900914888087
+                ],
+                "passed": true,
+                "tolerance_s": 6.716380182977617
+              }
+            },
+            "passed": true
+          },
+          {
+            "curve": {
+              "cumulative_sinks": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  852.0,
+                  2052.0,
+                  3252.0,
+                  8336.0,
+                  18164.0,
+                  28388.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  853.0,
+                  2053.0,
+                  3253.0,
+                  8336.0,
+                  18165.0,
+                  28387.0
+                ]
+              ],
+              "denominator_full_day_vehicles": 62160.0,
+              "max_absolute_fraction": 0.000016087516087516086,
+              "passed": true,
+              "tolerance": 0.02
+            },
+            "means": {
+              "outward_release_to_completion": {
+                "counts": [
+                  22205,
+                  22204
+                ],
+                "difference_s": 0.03227454507202765,
+                "means_s": [
+                  615.9473471022023,
+                  615.9150725571303
+                ],
+                "passed": true,
+                "tolerance_s": 12.318301451142606
+              },
+              "return_release_to_completion": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": true,
+                "status": "NA_NO_COMPLETION_IN_BOTH"
+              },
+              "road_offer_to_exit": {
+                "counts": [
+                  22205,
+                  22204
+                ],
+                "difference_s": 0.02591712157169468,
+                "means_s": [
+                  335.81900914888087,
+                  335.79309202730917
+                ],
+                "passed": true,
+                "tolerance_s": 6.715861840546183
+              }
+            },
+            "passed": true
+          }
+        ],
+        "horizon_s": 43200
+      },
+      "restart": {
+        "checkpoint_s": 28800,
+        "checkpoint_sha256": "2b23e6390387b8f7fb0ff9b68973b2cc8455aac053943d1f87ed07a330830746",
+        "end_s": 86400,
+        "final_state_sha256": "016f846a3e350f1e25fcfa7754afc801cc8fbd4c97641b6bf519ea6321305bed",
+        "passed": true,
+        "resume_receipt_sha256": "e902b15578ed0f4a02614aa5e98d9ede8a56aac70d191b88822ed573c6a8fee9",
+        "save_receipt_sha256": "97948bf9b1c7e0a44aa142cbd3edfbf8ee7f60f39d8ef866ee6ecee71d6ad755"
+      },
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "access_audit": {
+        "passed": true,
+        "records": 3,
+        "sha256": "ed46ac25005ded8c7cd9691ecc60b2569b6503a5b8e2e699a58da242e994a2e6",
+        "violations": 0
+      },
+      "case": "valley_weekday_s7",
+      "full_runs": [
+        {
+          "access_sha256": "da1babef19413ef7b166ee2ac9187bc9ae02c4fc84017cc6e8c798726d391f0e",
+          "day_sha256": "31c63173c521a2038b9a92d2b5384ef60242c8a262640cbdd855795df8a267f1",
+          "passed": true,
+          "peak_rss_bytes": 641077248,
+          "repeat": 0,
+          "state_hashes": [
+            "78810bb89108a8676f8f3c74ec359256d7d72049ba0afa02323bb7f7d84cfe22",
+            "d2b2bcd782cf3df953c0aeeca58a01ac3d7a918b731dec025d72149192c41061",
+            "076c76f1df8f5a8c8d45f3dc84b0fccae06fa0e5625aa4f39f58b44a703ab285"
+          ],
+          "time_s": 86400,
+          "wall_s": 72.92757901
+        },
+        {
+          "access_sha256": "da1babef19413ef7b166ee2ac9187bc9ae02c4fc84017cc6e8c798726d391f0e",
+          "day_sha256": "fc08b165e1dae91a808d5cc400bf7e49d7ebc3b2278ef0f08a234ce893be3172",
+          "passed": true,
+          "peak_rss_bytes": 643006464,
+          "repeat": 1,
+          "state_hashes": [
+            "78810bb89108a8676f8f3c74ec359256d7d72049ba0afa02323bb7f7d84cfe22",
+            "d2b2bcd782cf3df953c0aeeca58a01ac3d7a918b731dec025d72149192c41061",
+            "076c76f1df8f5a8c8d45f3dc84b0fccae06fa0e5625aa4f39f58b44a703ab285"
+          ],
+          "time_s": 86400,
+          "wall_s": 36.78766423
+        },
+        {
+          "access_sha256": "da1babef19413ef7b166ee2ac9187bc9ae02c4fc84017cc6e8c798726d391f0e",
+          "day_sha256": "8141f778684adbc4aeb705256730db6dce9bffba4f735eea403c2cb35d50f6b0",
+          "passed": true,
+          "peak_rss_bytes": 642539520,
+          "repeat": 2,
+          "state_hashes": [
+            "78810bb89108a8676f8f3c74ec359256d7d72049ba0afa02323bb7f7d84cfe22",
+            "d2b2bcd782cf3df953c0aeeca58a01ac3d7a918b731dec025d72149192c41061",
+            "076c76f1df8f5a8c8d45f3dc84b0fccae06fa0e5625aa4f39f58b44a703ab285"
+          ],
+          "time_s": 86400,
+          "wall_s": 37.867429021
+        }
+      ],
+      "inputs": {
+        "manifest_dt10_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+        "manifest_dt2_5_sha256": "545f919d245ff4d3a79566ca619fb1194e4bec0e3e051085b378814c8fecc7b7",
+        "manifest_dt5_sha256": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+        "mm_dt10_sha256": "b40e50267a782a969a39cd4120ff805b53f5f845622f0ca01fe8eca6a5868d52",
+        "mm_dt2_5_sha256": "dd7d03d2307ab9108fc5d543c3094cdbc42e8466193cc1705980c7bb276ee4c1",
+        "mm_dt5_sha256": "2672a9744bb3105e34babeb2eaea82fc1fab06ac1419b87e09dd22bf258bbe6e"
+      },
+      "refinement": {
+        "pairs": [
+          {
+            "curve": {
+              "cumulative_sinks": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  868.0,
+                  10369.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  881.0,
+                  10371.0
+                ]
+              ],
+              "denominator_full_day_vehicles": 73690.0,
+              "max_absolute_fraction": 0.00017641471027276428,
+              "passed": true,
+              "tolerance": 0.02
+            },
+            "means": {
+              "outward_release_to_completion": {
+                "counts": [
+                  7869,
+                  7868
+                ],
+                "difference_s": 0.11581892332708321,
+                "means_s": [
+                  585.1999111369398,
+                  585.3157300602669
+                ],
+                "passed": true,
+                "tolerance_s": 11.706314601205339
+              },
+              "return_release_to_completion": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": true,
+                "status": "NA_NO_COMPLETION_IN_BOTH"
+              },
+              "road_offer_to_exit": {
+                "counts": [
+                  7869,
+                  7868
+                ],
+                "difference_s": 0.08064513687338604,
+                "means_s": [
+                  357.65752507758947,
+                  357.73817021446285
+                ],
+                "passed": true,
+                "tolerance_s": 7.154763404289257
+              }
+            },
+            "passed": true
+          },
+          {
+            "curve": {
+              "cumulative_sinks": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  881.0,
+                  10371.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  889.0,
+                  10377.0
+                ]
+              ],
+              "denominator_full_day_vehicles": 73690.0,
+              "max_absolute_fraction": 0.0001085628986293934,
+              "passed": true,
+              "tolerance": 0.02
+            },
+            "means": {
+              "outward_release_to_completion": {
+                "counts": [
+                  7868,
+                  7868
+                ],
+                "difference_s": 0.04794135444365111,
+                "means_s": [
+                  585.3157300602669,
+                  585.3636714147106
+                ],
+                "passed": true,
+                "tolerance_s": 11.707273428294211
+              },
+              "return_release_to_completion": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": true,
+                "status": "NA_NO_COMPLETION_IN_BOTH"
+              },
+              "road_offer_to_exit": {
+                "counts": [
+                  7868,
+                  7868
+                ],
+                "difference_s": 0.047941354443423734,
+                "means_s": [
+                  357.73817021446285,
+                  357.7861115689063
+                ],
+                "passed": true,
+                "tolerance_s": 7.1557222313781255
+              }
+            },
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "horizon_s": 28800
+      },
+      "restart": {
+        "checkpoint_s": 28800,
+        "checkpoint_sha256": "78810bb89108a8676f8f3c74ec359256d7d72049ba0afa02323bb7f7d84cfe22",
+        "end_s": 86400,
+        "final_state_sha256": "076c76f1df8f5a8c8d45f3dc84b0fccae06fa0e5625aa4f39f58b44a703ab285",
+        "passed": true,
+        "resume_receipt_sha256": "9a1d2f88b97bc55d8145a23b628cdabbe8b327f3de2686a65c94f9ab11baacfc",
+        "save_receipt_sha256": "40d176ef9b4c1bdac9b5de1f51b654da9159b1448435296a6c1745c211893734"
+      },
+      "status": "VERIFIED_SCOPED"
+    }
+  ],
+  "executables": {
+    "metroflow-frozen-prepare": "b735f236eb269d77d9bb505a3d41f5ddf56a049d3fb8a1ba20cd610cefc84721",
+    "metroflow-qim-access-audit": "0c4c35956700d017a4b12077068e303e5d0c6d05431e71ca18220004896ced04",
+    "metroflow-qim-mm-prepare": "797dab164dae1a0d6249129f5c8b9bb5ce4fb30a2de89d354786c5acc4a222eb",
+    "metroflow-qim-run": "839c7c08083df451e02d134c8c8f9decfaa47496ad1c09520e79e5c43be2a45d"
+  },
+  "input_identity_unchanged": true,
+  "matrix_sha256": "1eb90b60d260feff915b785ed4d425dde0bcc1601ad3ad8200640c73d765655a",
+  "original_exact_credit": 0,
+  "plan_sha256": "8f03a79b8f1582bafe923723f4403b9f315f860da8ef4813b431c7209a0af95d",
+  "release_accepted": false,
+  "schema": "metroflow_qim_acceptance_v1",
+  "scope": "all",
+  "scoped_campaign_sha256": {
+    "coastal_weekend_s41": "f71b38da160f1c3920e46816cf7218719a4fe7df028890def546663022149f1b",
+    "river_weekday_s17": "06b51bd2d085613e426cddcb47e635e1eb043ff0a4742ad7cc1b935a1cede19b",
+    "valley_weekday_s7": "2311d1e39e2c0c91c371bb8e6c42c82f8f2e82ebf5ccbb1b10d55abd64b1c675"
+  },
+  "status": "VERIFIED_SCOPED",
+  "contract_revision": "1.1.0",
+  "initial_acceptance_sha256": "7eea91e2a465f0e4dad84a88127e45c37e379098659ebfbc4a3d53464a07da74",
+  "refinement_extension_sha256": "7a979bb0b8a5455ae4700271b5ca5f50b11268afd6dcfd1bae5a4c0972e69f8b"
+}
