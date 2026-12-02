@@ -23,3 +23,7 @@ For origin o the completed multiset contains T_1,...,T_K (one per person), sorte
 ## R6. Independent derivation and conditioning
 
 Independent reviewer derived centered OLS merge: n=n_a+n_b, dx=mu_xb-mu_xa, dy=mu_yb-mu_ya, w=n_a n_b/n; Sxx=Sxx_a+Sxx_b+w dx^2, Sxy=Sxy_a+Sxy_b+w dx dy. Expansion of centered sums proves the formulas. beta=Sxy/Sxx only if Sxx>0; residual y-mu_y-beta(x-mu_x). This remains descriptive under spillover and nonrandom growth. For independent vehicle clusters with common score variance sigma^2 and occupancies m_g, Var(mean)=sigma^2 sum m_g^2/R^2 and design effect sum m_g^2/sum m_g; identical occupancy m gives sqrt(m) SE multiplier. Liang and Zeger (1986), doi:10.1093/biomet/73.1.13, supplies cluster estimating-equation context. Network-wide dependence makes independence a separate assumption; archived access rows cannot identify cluster membership. Independent review confirmed zero-request schema exception and exact sorted-loop approach.
+
+## R7. Numerical discrimination
+
+Run the historical Python audit once as an independent archived oracle across the available raw records (see historical_audit.txt). Compute a small finite exact counterexample to the assumption that missing completed persons have no effect: R=3,C=1,T=tau ln2 gives full impedance 1/6, survivor mean 1/2, median undefined. For occupancies 2 and 1 at independent common variance, design effect 5/3. Rust regression will test these semantics and malformed rows; same-input observer bytes compare against the previous release binary.
