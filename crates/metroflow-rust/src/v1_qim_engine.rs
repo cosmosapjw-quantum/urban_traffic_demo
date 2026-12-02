@@ -151,6 +151,8 @@ pub(crate) struct QimRunConfig {
     /// Dynamic route choice of car trips (None: fixed routes).
     pub routing: Option<RoutingSpec>,
     /// Multimodal layer: input path (spec `mm=<path>`) and its verified identity.
+    pub live_transfers: bool,
+    live_binding: [u8; 32],
     pub mm: Option<String>,
     pub mm_id: Option<String>,
 }
@@ -166,7 +168,7 @@ impl QimRunConfig {
         };
         let mut c = Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, replica: 1,
             freight: FreightPolicy::Consolidated { capacity_kg: 2000., max_stops: 20 },
-            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, routing: None, mm: None, mm_id: None };
+            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, routing: None, live_transfers: false, live_binding: [0;32], mm: None, mm_id: None };
         let (mut cap, mut stops, mut legacy) = (2000f64, 20usize, false);
         let (mut rspec, mut dynamic, mut rkeys) = (RoutingSpec::default(), false, false);
         for p in parts {
@@ -177,6 +179,11 @@ impl QimRunConfig {
             let (k, v) = p.split_once('=').ok_or_else(|| bad("QIM spec option must be key=value"))?;
             let v = v.trim();
             match k.trim() {
+                "transfers" => c.live_transfers = match v {
+                    "live" => true,
+                    "pass" => false,
+                    _ => return Err(bad("QIM transfers must be live or pass")),
+                },
                 "w" => c.wave_speed = v.parse().map_err(|_| bad("QIM spec w"))?,
                 "admission" => {
                     c.admission = match v {
@@ -278,6 +285,9 @@ impl QimRunConfig {
         if !(c.wave_speed.is_finite() && c.wave_speed > 0.) || c.replica == 0 || c.replica > 64 || !(cap.is_finite() && cap > 0.) || stops == 0 {
             return Err(bad("QIM spec out of range"));
         }
+        if c.live_transfers && (c.mm.is_none() || !c.admit_offer) {
+            return Err(bad("QIM transfers=live requires mm and admit=offer"));
+        }
         if c.wait_from_offer && !c.admit_offer {
             return Err(bad("QIM wait_clock=offer requires admit=offer"));
         }
@@ -334,6 +344,7 @@ impl QimRunConfig {
                 s.push_str(";wait_clock=offer");
             }
         }
+        if self.live_transfers { s.push_str(";transfers=live"); }
         if let Some(r) = &self.routing {
             s.push(';');
             s.push_str(&r.canonical());
@@ -374,6 +385,7 @@ impl QimRunConfig {
                 s.push_str("+source-weighted");
             }
         }
+        if self.live_transfers { s.push_str("+live-transfers-v1"); }
         if let Some(r) = &self.routing {
             s.push_str(&r.identity());
         }
@@ -393,6 +405,17 @@ impl QimRunConfig {
             return Err(bad("multimodal input built for another manifest"));
         }
         self.mm_id = Some(id);
+        if self.live_transfers {
+            use sha2::{Digest, Sha256};
+            let mut hash = Sha256::new();
+            hash.update(b"qim-live-checkpoint-v1\0");
+            hash.update(self.canonical().as_bytes());
+            hash.update([0]);
+            serde_json::to_writer(&mut hash, manifest).map_err(|e| bad(e.to_string()))?;
+            hash.update([0]);
+            serde_json::to_writer(&mut hash, &input).map_err(|e| bad(e.to_string()))?;
+            self.live_binding = hash.finalize().into();
+        }
         Ok(Some(input))
     }
 }
@@ -480,8 +503,11 @@ enum Ev {
     MmRunStart = 9,
     MmBusStop = 10,
     MmBusDepart = 11,
+    MmCheckDoors = 12,
+    MmCheckIdleDoors = 13,
 }
 impl Ev {
+    fn closes_doors(self) -> bool { matches!(self, Ev::MmCheckDoors | Ev::MmCheckIdleDoors) }
     fn from(x: u8) -> Self {
         match x {
             0 => Ev::Offer,
@@ -495,6 +521,8 @@ impl Ev {
             9 => Ev::MmRunStart,
             10 => Ev::MmBusStop,
             11 => Ev::MmBusDepart,
+            12 => Ev::MmCheckDoors,
+            13 => Ev::MmCheckIdleDoors,
             _ => Ev::BusGroupArrive,
         }
     }
@@ -592,7 +620,7 @@ pub(crate) struct QimEngine<'a> {
 impl<'a> QimEngine<'a> {
     fn schedule(&mut self, t: f64, ev: Ev, id: u32) {
         self.seq += 1;
-        self.heap.push(Reverse((time_key(t), false, self.seq, ev as u8, id)));
+        self.heap.push(Reverse((time_key(t), ev.closes_doors(), self.seq, ev as u8, id)));
     }
 
     pub(crate) fn new(engine: &'a NativeWholeEngine, cfg: &QimRunConfig, routing: Option<&mut QimRouting>) -> CoreResult<Self> {
@@ -1286,13 +1314,13 @@ impl<'a> QimEngine<'a> {
             // `te`. Otherwise (v3 law) events due by the step start are handled at the step start.
             let event_src = self.road_state.source_event && self.road_state.admission == QimAdmission::WholeFootprint;
             let horizon = if event_src { t + self.dt - 1e-10 } else { t + 1e-10 };
-            let mut pass = event_pass::EventPass::new(&mut self.heap, horizon, false);
+            let mut pass = event_pass::EventPass::new(&mut self.heap, horizon, self.cfg.live_transfers);
             while let Some((te, ev, id)) = pass.next(&mut self.heap) {
                 let raw = te;
                 let te = te.max(t);
                 match Ev::from(ev) {
-                    e @ (Ev::MmRelease | Ev::MmAtStop | Ev::MmDone | Ev::MmRunStart | Ev::MmBusStop | Ev::MmBusDepart) => {
-                        self.mm_event(e, id, raw, t, &mut offers)?;
+                    e @ (Ev::MmRelease | Ev::MmAtStop | Ev::MmDone | Ev::MmRunStart | Ev::MmBusStop | Ev::MmBusDepart | Ev::MmCheckDoors | Ev::MmCheckIdleDoors) => {
+                        self.mm_event(e, id, if self.cfg.live_transfers { te } else { raw }, t, &mut offers)?;
                     }
                     Ev::Offer => {
                         if self.vtrips[id as usize].mode == 0 && self.routing_active() {
@@ -1498,7 +1526,13 @@ impl<'a> QimEngine<'a> {
             b.extend_from_slice(&x.to_le_bytes())
         }
         let mut b: Vec<u8> = Vec::new();
-        b.extend_from_slice(b"QIMSTAT4");
+        if self.cfg.live_transfers {
+            b.extend_from_slice(b"QIMSTAT5");
+            b.extend_from_slice(&self.cfg.live_binding);
+            f(&mut b, self.dt);
+        } else {
+            b.extend_from_slice(b"QIMSTAT4");
+        }
         u(&mut b, self.road_state.law.code() as u64);
         u(&mut b, (self.road_state.admission == QimAdmission::FractionalV2) as u64);
         u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5));
@@ -1643,8 +1677,16 @@ impl<'a> QimEngine<'a> {
         }
         // Migration policy: QIMSTAT3 states (qim-engine-v1, qim-road-v3) are not resumed by v2;
         // rerun from the manifest. The identity check below refuses any other configuration.
-        if bytes.get(..8) != Some(b"QIMSTAT4") { return Err(bad("QIM state magic (QIMSTAT4 expected; v3 states are not migrated)")); }
+        let magic: &[u8] = if self.cfg.live_transfers { b"QIMSTAT5" } else { b"QIMSTAT4" };
+        if bytes.get(..8) != Some(magic) { return Err(bad("QIM state does not match the selected scheduler version")); }
         let mut r = R { b: bytes, i: 8 };
+        if self.cfg.live_transfers {
+            if bytes.get(8..40) != Some(&self.cfg.live_binding[..]) {
+                return Err(bad("live checkpoint manifest, multimodal input or run specification differs"));
+            }
+            r.i = 40;
+            if r.u()? != self.dt.to_bits() { return Err(bad("live checkpoint time step differs")); }
+        }
         let law = r.u()?;
         let legacy = r.u()?;
         let modes = r.u()?;
@@ -1735,7 +1777,7 @@ impl<'a> QimEngine<'a> {
         let mut heap = BinaryHeap::with_capacity(nh);
         for _ in 0..nh {
             let k = r.u()?; let sq = r.u()?; let w = r.u()?;
-            heap.push(Reverse((k, false, sq, (w >> 32) as u8, w as u32)));
+            heap.push(Reverse((k, Ev::from((w >> 32) as u8).closes_doors(), sq, (w >> 32) as u8, w as u32)));
         }
         self.seq = r.u()?;
         for arr in [&mut self.persons_requested[..], &mut self.persons_released[..], &mut self.persons_completed[..], &mut self.persons_unsupported[..]] {

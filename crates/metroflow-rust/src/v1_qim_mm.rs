@@ -38,6 +38,9 @@ use super::*;
 use serde::Deserialize;
 use std::collections::{HashSet, VecDeque};
 
+#[path = "v1_qim_live_transfer.rs"]
+mod live;
+
 pub(crate) const MM_ID: &str = "qim-mm-v3";
 const ST_PENDING: u8 = 0;
 const ST_MOVING: u8 = 1;
@@ -667,6 +670,8 @@ pub(crate) struct RunState {
     pass_m: f64,
     start: f64,
     end: f64,
+    /// Opening time for an active live boarding visit.
+    open_at: f64,
     /// Actual minus scheduled arrival at the last stop served.
     late: f64,
 }
@@ -697,6 +702,7 @@ pub(crate) struct MmState {
     queues: BTreeMap<(u32, u16), VecDeque<u32>>,
     leg_done: BTreeMap<u32, u32>,
     pub(crate) counters: [u64; 9],
+    live_stats: live::Stats,
     /// Accessibility: residential doors (door, residents, mean access walk), opportunity doors
     /// (door, jobs, mean egress walk); calendar mode shares (car, bus, noncar).
     homes: Vec<(u32, f64, f64)>,
@@ -873,10 +879,11 @@ impl<'a> QimEngine<'a> {
             leg_persons,
             requested,
             trips,
-            runs: vec![RunState::default(); nruns],
+            runs: vec![RunState {open_at:NAN, ..RunState::default()}; nruns],
             queues: BTreeMap::new(),
             leg_done: BTreeMap::new(),
             counters: [0; 9],
+            live_stats: live::Stats::default(),
             homes,
             jobs,
             shares,
@@ -918,8 +925,9 @@ impl<'a> QimEngine<'a> {
             Ev::MmBusStop => {
                 let v = self.vtrips[id as usize];
                 self.vehicles_completed[2] += 1;
-                self.mm_bus_stop(v.run, v.leg as u16 + 1, v.exit, t, offers)
+                self.mm_bus_stop(v.run, v.leg as u16 + 1, if self.cfg.live_transfers { te } else { v.exit }, t, offers)
             }
+            Ev::MmCheckDoors | Ev::MmCheckIdleDoors => self.mm_live_close(id, te, t, offers, ev == Ev::MmCheckIdleDoors),
             Ev::MmBusDepart => {
                 self.mm_bus_depart(id, te, t, offers);
                 Ok(())
@@ -980,7 +988,7 @@ impl<'a> QimEngine<'a> {
             }
         };
         match next {
-            Some(Next::Event(x, Ev::MmAtStop)) if x <= horizon => self.mm_at_stop(p, x, horizon),
+            Some(Next::Event(x, Ev::MmAtStop)) if !self.cfg.live_transfers && x <= horizon => self.mm_at_stop(p, x, horizon),
             Some(Next::Event(x, ev)) => self.schedule(x, ev, p),
             _ => {}
         }
@@ -1026,7 +1034,7 @@ impl<'a> QimEngine<'a> {
                     let runs = &mm.runs;
                     let passed = |r: u32, k: u16| runs[r as usize].done || runs[r as usize].next > k;
                     match mm.net.plan(&src, d, te, Some((s, &passed))) {
-                        Some(plan) if guard < 8 => {
+                        Some(plan) if guard < 8 && (!self.cfg.live_transfers || tr.replans < 8) => {
                             tr.plan = plan.rides;
                             tr.walk_last = plan.walk_last;
                             tr.sched_arr = plan.arrival;
@@ -1046,7 +1054,7 @@ impl<'a> QimEngine<'a> {
             };
             match next {
                 None => return,
-                Some(x) if x <= horizon => te = x,
+                Some(x) if x <= horizon && (!self.cfg.live_transfers || x == te) => te = x,
                 Some(x) => {
                     self.schedule(x, Ev::MmAtStop, p);
                     return;
@@ -1116,7 +1124,9 @@ impl<'a> QimEngine<'a> {
             let sched = mm.net.run_dep[run as usize] + mm.net.lines[li as usize].sched[pos as usize];
             let last = pos as usize + 1 == n;
             let rs = &mut mm.runs[run as usize];
-            rs.next = pos + 1;
+            let live = self.cfg.live_transfers;
+            rs.next = if live && !last { pos } else { pos + 1 };
+            if live && !last { rs.open_at = te; }
             rs.late = te - sched;
             let mut alighted = Vec::new();
             rs.onboard.retain(|&(q, a)| {
@@ -1128,7 +1138,7 @@ impl<'a> QimEngine<'a> {
                 }
             });
             let mut boarded = Vec::new();
-            if !last {
+            if !last && !live {
                 if let Some(q) = mm.queues.get_mut(&(li, pos)) {
                     let room = cap.saturating_sub(rs.onboard.len());
                     let mut keep = VecDeque::with_capacity(q.len());
@@ -1168,7 +1178,7 @@ impl<'a> QimEngine<'a> {
                 if (tr.k as usize) < tr.plan.len() {
                     tr.status = ST_MOVING;
                     let arr = te + tr.plan[tr.k as usize].3 as f64;
-                    actions.push((x, if arr <= horizon { Next::Enqueue(arr) } else { Next::Event(arr, Ev::MmAtStop) }));
+                    actions.push((x, if !live && arr <= horizon { Next::Enqueue(arr) } else { Next::Event(arr, Ev::MmAtStop) }));
                 } else {
                     tr.status = ST_MOVING;
                     actions.push((x, Next::Event(te + tr.walk_last as f64 + tr.egress, Ev::MmDone)));
@@ -1181,12 +1191,12 @@ impl<'a> QimEngine<'a> {
                 rs.end = te;
                 None
             } else {
-                rs.pass_m += rs.onboard.len() as f64 * mm.net.lines[li as usize].leg_m[pos as usize];
-                Some(te + dwell)
+                if !live { rs.pass_m += rs.onboard.len() as f64 * mm.net.lines[li as usize].leg_m[pos as usize]; }
+                Some((te + dwell, alighted.is_empty()))
             };
             // v2: when no remaining run of the line will reach this stop, the persons still queued
             // here (denied, or arriving later inside this step) replan or are stranded now.
-            if !last {
+            if !last && !live {
                 let more = mm.net.lines[li as usize].runs.iter().any(|&r2| {
                     let rs2 = &mm.runs[r2 as usize];
                     !rs2.done && rs2.next <= pos
@@ -1210,8 +1220,10 @@ impl<'a> QimEngine<'a> {
                 Next::Event(at, ev) => self.schedule(at, ev, x),
             }
         }
-        if let Some(dep) = depart {
-            if dep <= horizon {
+        if let Some((dep, idle)) = depart {
+            if self.cfg.live_transfers {
+                self.schedule(dep, if idle { Ev::MmCheckIdleDoors } else { Ev::MmCheckDoors }, run);
+            } else if dep <= horizon {
                 self.mm_bus_depart(run, dep, t, offers);
             } else {
                 self.schedule(dep, Ev::MmBusDepart, run);
@@ -1261,7 +1273,14 @@ impl<'a> QimEngine<'a> {
     /// A bus left the road at the end of a leg (its stop): handle the stop at the next event pass.
     pub(crate) fn mm_bus_exit(&mut self, vid: usize, end: f64) {
         self.vtrips[vid].complete = end;
-        self.schedule(end, Ev::MmBusStop, vid as u32);
+        let visible = if self.cfg.live_transfers { end.max(self.road_state.t) } else { end };
+        if let Some(mm) = self.mm.as_mut().filter(|_| self.cfg.live_transfers) {
+            let lag = visible - end;
+            mm.live_stats.road_exits += 1;
+            mm.live_stats.lag_sum += lag;
+            mm.live_stats.lag_max = mm.live_stats.lag_max.max(lag);
+        }
+        self.schedule(visible, Ev::MmBusStop, vid as u32);
     }
 }
 
@@ -1301,7 +1320,7 @@ impl<'a> QimEngine<'a> {
     /// Multimodal section of the canonical state (QIMMM1).
     pub(crate) fn mm_encode(&self, b: &mut Vec<u8>) {
         let Some(mm) = self.mm.as_ref() else { return };
-        b.extend_from_slice(b"QIMMM1");
+        b.extend_from_slice(if self.cfg.live_transfers { b"QIMMM2" } else { b"QIMMM1" });
         put_u(b, mm.trips.len() as u64);
         for tr in &mm.trips {
             put_u(b, ((tr.leg as u64) << 32) | ((tr.mode as u64) << 24) | ((tr.status as u64) << 16) | ((tr.reason as u64) << 8) | tr.k as u64);
@@ -1325,6 +1344,7 @@ impl<'a> QimEngine<'a> {
                 put_u(b, ((p as u64) << 16) | a as u64);
             }
             put_u(b, ((rs.boarded as u64) << 32) | rs.max_load as u64);
+            if self.cfg.live_transfers { put_f(b, rs.open_at); }
             for x in [rs.pass_m, rs.start, rs.end, rs.late] {
                 put_f(b, x);
             }
@@ -1344,11 +1364,13 @@ impl<'a> QimEngine<'a> {
         for &c in &mm.counters {
             put_u(b, c);
         }
+        if self.cfg.live_transfers { mm.live_stats.encode(b); }
     }
 
     pub(crate) fn mm_decode(&mut self, bytes: &[u8], at: &mut usize) -> CoreResult<()> {
         let Some(mm) = self.mm.as_mut() else { return Ok(()) };
-        if bytes.get(*at..*at + 6) != Some(b"QIMMM1") {
+        let magic: &[u8] = if self.cfg.live_transfers { b"QIMMM2" } else { b"QIMMM1" };
+        if bytes.get(*at..*at + 6) != Some(magic) {
             return Err(bad("QIM multimodal state magic"));
         }
         *at += 6;
@@ -1410,11 +1432,12 @@ impl<'a> QimEngine<'a> {
                 onboard.push(((x >> 16) as u32, x as u16));
             }
             let bm = get_u(bytes, at)?;
+            let open_at = if self.cfg.live_transfers { get_f(bytes, at)? } else { 0. };
             let mut f = [0f64; 4];
             for x in f.iter_mut() {
                 *x = get_f(bytes, at)?;
             }
-            runs.push(RunState { next: (w >> 1) as u16, done: w & 1 == 1, onboard, boarded: (bm >> 32) as u32, max_load: bm as u32, pass_m: f[0], start: f[1], end: f[2], late: f[3] });
+            runs.push(RunState { open_at, next: (w >> 1) as u16, done: w & 1 == 1, onboard, boarded: (bm >> 32) as u32, max_load: bm as u32, pass_m: f[0], start: f[1], end: f[2], late: f[3] });
         }
         let nq = get_len(bytes, at, 1 << 24)?;
         let mut queues = BTreeMap::new();
@@ -1437,6 +1460,7 @@ impl<'a> QimEngine<'a> {
         for c in counters.iter_mut() {
             *c = get_u(bytes, at)?;
         }
+        if self.cfg.live_transfers { mm.live_stats = live::Stats::decode(bytes, at)?; }
         mm.trips = trips;
         mm.runs = runs;
         mm.queues = queues;
@@ -1449,6 +1473,17 @@ impl<'a> QimEngine<'a> {
     /// run above its capacity, boardings minus alightings equal the persons on board.
     pub(crate) fn mm_check(&self) -> CoreResult<()> {
         let Some(mm) = self.mm.as_ref() else { return Ok(()) };
+        if self.cfg.live_transfers {
+            let mut pending = HashSet::new();
+            for &Reverse((_, closing, _, _, run)) in &self.heap {
+                if closing && (!pending.insert(run) || run as usize >= mm.runs.len()) {
+                    return Err(bad("duplicate or unknown live visit"));
+                }
+            }
+            if mm.runs.iter().enumerate().any(|(i,r)| pending.contains(&(i as u32)) != r.open_at.is_finite()) {
+                return Err(bad("open live visit differs from pending door checks"));
+            }
+        }
         let mut place = vec![0u8; mm.trips.len()];
         for (&(li, pos), q) in mm.queues.iter() {
             if !q.is_empty() && !mm.net.lines[li as usize].runs.iter().any(|&r| !mm.runs[r as usize].done && mm.runs[r as usize].next <= pos) {
@@ -1614,7 +1649,7 @@ impl<'a> QimEngine<'a> {
         let mut lines = Vec::new();
         for (li, l) in mm.net.lines.iter().enumerate() {
             let rs: Vec<&RunState> = l.runs.iter().map(|&r| &mm.runs[r as usize]).collect();
-            let started = rs.iter().filter(|r| r.next > 0).count();
+            let started = rs.iter().filter(|r| r.next > 0 || (self.cfg.live_transfers && r.open_at.is_finite())).count();
             let done: Vec<&&RunState> = rs.iter().filter(|r| r.done).collect();
             let len_m: f64 = l.leg_m.iter().sum();
             let pass_m: f64 = rs.iter().map(|r| r.pass_m).sum();
@@ -1636,7 +1671,7 @@ impl<'a> QimEngine<'a> {
         }
         // Fleet: largest number of runs on the road or at a stop at once.
         let mut ev: Vec<(f64, i32)> = Vec::new();
-        for r in mm.runs.iter().filter(|r| r.next > 0) {
+        for r in mm.runs.iter().filter(|r| r.next > 0 || (self.cfg.live_transfers && r.open_at.is_finite())) {
             ev.push((r.start, 1));
             ev.push((if r.done { r.end } else { now }, -1));
         }
@@ -1649,6 +1684,9 @@ impl<'a> QimEngine<'a> {
         let mut counters = serde_json::Map::new();
         for (k, name) in MM_COUNTERS.iter().enumerate() {
             counters.insert(name.to_string(), serde_json::json!(mm.counters[k]));
+        }
+        if self.cfg.live_transfers {
+            counters.insert("live_transfers".to_owned(), serde_json::json!(mm.live_stats));
         }
         let detour_tags: HashSet<u32> = mm.net.lines.iter().flat_map(|l| l.detour.iter().flatten().copied()).collect();
         let detour_legs = self.vtrips.iter().filter(|v| v.mode == 2 && detour_tags.contains(&v.tag)).count();
@@ -2303,8 +2341,10 @@ impl<'a> QimEngine<'a> {
         let Some(mm) = self.mm.as_ref() else { return serde_json::Value::Null };
         let c = |s: u8| mm.trips.iter().filter(|t| t.status == s).count();
         let transfer_wait = mm.trips.iter().filter(|t| t.status == ST_WAITING && t.k > 0).count();
-        let active = mm.runs.iter().filter(|r| r.next > 0 && !r.done).count();
-        serde_json::json!({"on_board": c(ST_ONBOARD), "waiting": c(ST_WAITING), "waiting_at_transfer": transfer_wait,
-            "walking_or_cycling": c(ST_MOVING), "completed": c(ST_DONE), "runs_active": active})
+        let active = mm.runs.iter().filter(|r| (r.next > 0 || (self.cfg.live_transfers && r.open_at.is_finite())) && !r.done).count();
+        let mut census = serde_json::json!({"on_board": c(ST_ONBOARD), "waiting": c(ST_WAITING), "waiting_at_transfer": transfer_wait,
+            "walking_or_cycling": c(ST_MOVING), "completed": c(ST_DONE), "runs_active": active});
+        if self.cfg.live_transfers { census["open_visits"] = serde_json::json!(mm.runs.iter().filter(|r| r.open_at.is_finite()).count()); }
+        census
     }
 }
