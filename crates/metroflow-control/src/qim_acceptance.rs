@@ -471,11 +471,11 @@ fn physical_equal(a: &Value, b: &Value) -> Result<()> {
     }
     Ok(())
 }
-fn hourly(r: &Value) -> Result<Vec<f64>> {
+fn hourly(r: &Value, hours: usize) -> Result<Vec<f64>> {
     let rows = r["hourly"].as_array().ok_or("missing hourly bins")?;
     require(
-        rows.len() == 8,
-        "eight hourly bins required for 8h refinement",
+        rows.len() == hours,
+        "complete hourly bins required for refinement window",
     )?;
     let mut total = 0.;
     rows.iter()
@@ -490,7 +490,7 @@ fn hourly(r: &Value) -> Result<Vec<f64>> {
         })
         .collect()
 }
-fn refinement(coarse: &Value, fine: &Value, demand: f64) -> Result<Value> {
+pub fn refinement(coarse: &Value, fine: &Value, demand: f64, hours: usize) -> Result<Value> {
     require(
         demand > 0. && demand.is_finite(),
         "positive full-day demand required",
@@ -520,8 +520,9 @@ fn refinement(coarse: &Value, fine: &Value, demand: f64) -> Result<Value> {
         pass &= result["passed"] == true;
         metrics.insert(key.into(), result);
     }
-    let x = hourly(coarse)?;
-    let y = hourly(fine)?;
+    require(hours > 0 && hours <= 24, "invalid refinement window")?;
+    let x = hourly(coarse, hours)?;
+    let y = hourly(fine, hours)?;
     let error = x
         .iter()
         .zip(&y)
@@ -611,8 +612,8 @@ fn run_case(h: &Harness, case: &str, dir: &Path) -> Result<Value> {
         .iter()
         .sum();
         let refinements = [
-            refinement(&r10, &r5, demand)?,
-            refinement(&r5, &r2, demand)?,
+            refinement(&r10, &r5, demand, 8)?,
+            refinement(&r5, &r2, demand, 8)?,
         ];
         Ok(json!({"passed":refinements.iter().all(|r|r["passed"]==true),"pairs":refinements}))
     })()
@@ -746,11 +747,11 @@ mod tests {
     fn refinement_validates_means_and_every_bin() {
         let a = run_with_mean(110.);
         let b = run_with_mean(100.);
-        assert_eq!(refinement(&a, &b, 1000.).unwrap()["passed"], false);
+        assert_eq!(refinement(&a, &b, 1000., 8).unwrap()["passed"], false);
         let a = run_with_mean(101.);
-        assert_eq!(refinement(&a, &b, 1000.).unwrap()["passed"], true);
+        assert_eq!(refinement(&a, &b, 1000., 8).unwrap()["passed"], true);
         let mut a = a;
         a["hourly"][1]["hour"] = json!(2);
-        assert!(refinement(&a, &b, 1000.).is_err());
+        assert!(refinement(&a, &b, 1000., 8).is_err());
     }
 }

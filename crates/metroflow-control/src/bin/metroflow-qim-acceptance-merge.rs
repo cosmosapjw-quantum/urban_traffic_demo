@@ -43,7 +43,7 @@ fn merge(paths: &[PathBuf]) -> Result<Value, Box<dyn Error>> {
         }
         unchanged &= stable;
         if let Some(previous) = &base {
-            for key in ["plan_sha256", "executables"] {
+            for key in ["plan_sha256", "executables", "contract_revision"] {
                 if report[key] != previous[key] {
                     return Err(format!("mixed campaigns: {key}").into());
                 }
