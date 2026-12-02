@@ -31,3 +31,7 @@ Run the historical Python audit once as an independent archived oracle across th
 ## R8. Decision
 
 Select the exact in-place sorted observer and a typed native batch audit implementing the six fate coordinates, budget slack, city and calendar checks. Add strict row identity/finite-value checks; sparse zero-request records are supported. Use integer counts on this known exact range, checked addition. Native audit reports ordered per-file counts; a batch can retain O(files) summaries, not all parsed documents. Do not claim block causal effect from current archived observations or claim universal parallel speedup.
+
+## R9. Implementation contract
+
+Input: directory with CAMPAIGN/access_N.json, full schema qim_access_full_v1, positive tau, finite end; row IDs unique within record; full totals and resident counts are exact integer people <=2^53; budgets exactly two, ordered nonnegative. Output deterministic JSON with records, rows, totals, violation descriptions (including malformed files); nonzero exit when violations exist. Audit is a research observer, never fallback traffic execution. C5 will integrate native CLI, uses rayon indexed par_iter and optional worker count, default one; C8 compares scalar and parallel whole-process data with original oracle and reports time/memory. Observer change must match full accessibility files and final state digests on an actual Valley day.
