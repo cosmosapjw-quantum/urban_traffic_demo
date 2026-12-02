@@ -25,6 +25,11 @@ use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet};
 use std::path::Path;
 
 pub const MM_INPUT_SCHEMA: &str = "qim_multimodal_input_v1";
+/// Schema of inputs with bus detours (a binary that predates detours refuses them).
+pub const MM_INPUT_SCHEMA_DETOUR: &str = "qim_multimodal_input_v1+bus_detour";
+/// Arterial service periods (start, end, headway s): base and high frequency.
+pub const ARTERIAL_BASE_PERIODS: [(f64, f64, f64); 5] = [(21600., 23400., 1200.), (23400., 34200., 600.), (34200., 57600., 1200.), (57600., 70200., 600.), (70200., 79200., 1200.)];
+pub const ARTERIAL_HIGH_PERIODS: [(f64, f64, f64); 5] = [(21600., 23400., 600.), (23400., 34200., 300.), (34200., 57600., 600.), (57600., 70200., 300.), (70200., 79200., 600.)];
 /// Walking speed of the access and intrazonal laws (`v1_area`, 1.4 m/s), reduced on grades.
 const WALK_MPS: f64 = 1.4;
 const WALK_GRADE: f64 = 3.0;
@@ -162,8 +167,8 @@ impl Service {
             "arterial-high" => Service::ArterialHigh,
             t if t.starts_with("arterial-targeted:") => {
                 let c: u8 = t["arterial-targeted:".len()..].parse().map_err(|_| bad("arterial-targeted:N with a chain number N >= 1"))?;
-                if c == 0 {
-                    return Err(bad("arterial-targeted:N with a chain number N >= 1"));
+                if c == 0 || c > 64 {
+                    return Err(bad("arterial-targeted:N with a chain number 1 <= N <= 64"));
                 }
                 Service::ArterialTargeted(c)
             }
@@ -239,7 +244,8 @@ impl<'a> Net<'a> {
     }
 }
 
-fn departures(periods: &[(f64, f64, f64)]) -> Vec<f64> {
+/// Departure times of a timetable built from service periods.
+pub fn departures(periods: &[(f64, f64, f64)]) -> Vec<f64> {
     let mut out = Vec::new();
     let (start, end) = (periods.first().map_or(0., |p| p.0), periods.last().map_or(0., |p| p.1));
     let mut t = start;
@@ -770,8 +776,7 @@ fn prepare_inner(
         turns,
         bus_mps: classes[bus_k][0],
     };
-    let base_periods = [(21600., 23400., 1200.), (23400., 34200., 600.), (34200., 57600., 1200.), (57600., 70200., 600.), (70200., 79200., 1200.)];
-    let high_periods = [(21600., 23400., 600.), (23400., 34200., 300.), (34200., 57600., 600.), (57600., 70200., 300.), (70200., 79200., 600.)];
+    let (base_periods, high_periods) = (ARTERIAL_BASE_PERIODS, ARTERIAL_HIGH_PERIODS);
     let (lines, design) = match service {
         Service::None => (Vec::new(), json!({"rule": "no bus lines"})),
         Service::Original24 => (original_lines(st, &net, &doors, &ids)?, json!({"rule": "manifest fixed fleet: ring corridors x departures, 40 persons, 20 s dwell"})),
@@ -816,20 +821,70 @@ fn prepare_inner(
         }
         let closed: HashSet<usize> = closures.iter().map(|c| c.0).collect();
         if !closed.is_empty() {
-            let keep: Vec<usize> = (0..arcs.len()).filter(|&i| net.link_ix.get(arcs[i].0.as_str()).map_or(false, |c| !closed.contains(c))).collect();
-            let arcs_d: Vec<(String, String, String)> = keep.iter().map(|&i| arcs[i].clone()).collect();
-            let costs_d: Vec<f64> = keep.iter().map(|&i| cost_map.get(arcs[i].0.as_str()).copied().unwrap_or(f64::INFINITY)).collect();
-            let open = |x: &str| net.link_ix.get(x).map_or(false, |c| !closed.contains(c));
-            let turns_d: Vec<(String, String)> = turns_s.iter().filter(|(a, b)| open(a) && open(b)).cloned().collect();
-            let mut gd = V1RoutingGraph::new(arcs_d, costs_d, Some(turns_d), 8)?;
+            // Cell-to-cell search under the manifest's turn restrictions on open cells: the detour
+            // starts with a legal turn from the previous leg's last cell (any cell leaving the stop
+            // for a line's first leg) and ends with a cell from which the turn into the next leg's
+            // first cell is legal (any cell reaching the stop for the last leg): the same junction
+            // rule as for regular legs. Cost: the bus traversal time of the cells. Exhaustive.
+            let nl = net.length.len();
+            let mut succ: Vec<Vec<usize>> = vec![Vec::new(); nl];
+            for &(x, y) in &net.turns {
+                if x < nl && y < nl && !closed.contains(&x) && !closed.contains(&y) {
+                    succ[x].push(y);
+                }
+            }
+            for v in succ.iter_mut() {
+                v.sort_unstable();
+            }
+            let time = |c: usize| net.length[c] / net.bus_mps.min(net.speed[c]);
             for (li, l) in lines.iter().enumerate() {
                 for (k, leg) in l.legs.iter().enumerate() {
                     if !leg.iter().any(|c| closed.contains(c)) {
                         continue;
                     }
                     let (a, b) = (ids[l.stops[k]], ids[l.stops[k + 1]]);
-                    let found = gd.search_inner(a, b, 1, 4000).map_err(bad)?.0.into_iter().find(|p| !p.is_empty());
-                    match found.map(|p| net.ids(&p)).transpose()? {
+                    let prev = if k > 0 { l.legs[k - 1].last().copied() } else { None };
+                    let next = l.legs.get(k + 1).map(|x| x[0]);
+                    let starts: Vec<usize> = match prev {
+                        Some(p) => succ[p].iter().copied().filter(|&c| net.tail[c] == a).collect(),
+                        None => (0..nl).filter(|&c| !closed.contains(&c) && net.tail[c] == a).collect(),
+                    };
+                    let is_end = |c: usize| net.head[c] == b && next.map_or(true, |q| net.turns.contains(&(c, q)));
+                    let mut dist = vec![f64::INFINITY; nl];
+                    let mut from = vec![usize::MAX; nl];
+                    let mut heap = std::collections::BinaryHeap::new();
+                    for &c in &starts {
+                        dist[c] = time(c);
+                        heap.push(std::cmp::Reverse((dist[c].to_bits(), c)));
+                    }
+                    let mut end = None;
+                    while let Some(std::cmp::Reverse((d, c))) = heap.pop() {
+                        if d != dist[c].to_bits() {
+                            continue;
+                        }
+                        if is_end(c) {
+                            end = Some(c);
+                            break;
+                        }
+                        for &y in &succ[c] {
+                            let nd = dist[c] + time(y);
+                            if nd < dist[y] {
+                                dist[y] = nd;
+                                from[y] = c;
+                                heap.push(std::cmp::Reverse((nd.to_bits(), y)));
+                            }
+                        }
+                    }
+                    let path = end.map(|mut c| {
+                        let mut p = vec![c];
+                        while from[c] != usize::MAX {
+                            c = from[c];
+                            p.push(c);
+                        }
+                        p.reverse();
+                        p
+                    });
+                    match path {
                         Some(cells) if net.check_leg(&cells, a, b).is_ok() && !cells.iter().any(|c| closed.contains(c)) => detours[li].push((k, cells)),
                         _ => interrupted[li].push(k),
                     }
@@ -907,6 +962,7 @@ fn prepare_inner(
         out["lineage"] = lineage_json;
     }
     if detour {
+        out["schema"] = json!(MM_INPUT_SCHEMA_DETOUR);
         out["closures"] = json!(closures);
         out["bus_detour"] = json!({"rule": "announced closures (static windows, factor 0): a bus leaves a stop by the detour of its next leg when the leg's original route would be closed at departure (departure within [start - scheduled leg time, end) of a closed cell of the leg); same stops, order, runs and vehicles; the published timetable is unchanged; a leg without a legal detour keeps its route (exact interruption)",
             "detoured_legs": detours.iter().map(|d| d.len()).sum::<usize>(), "interrupted_legs": interrupted.iter().map(|d| d.len()).sum::<usize>()});
@@ -921,7 +977,7 @@ pub fn verify_identity(input: &Value) -> CoreResult<String> {
     let id = input["identity"].as_str().ok_or_else(|| bad("multimodal input identity missing"))?.to_string();
     let mut v = input.clone();
     v["identity"] = json!("");
-    if frozen_city::hash(&serde_json::to_vec(&v).map_err(je)?) != id || input["schema"] != MM_INPUT_SCHEMA {
+    if frozen_city::hash(&serde_json::to_vec(&v).map_err(je)?) != id || (input["schema"] != MM_INPUT_SCHEMA && input["schema"] != MM_INPUT_SCHEMA_DETOUR) {
         return Err(bad("multimodal input identity or schema differs"));
     }
     Ok(id)

@@ -482,7 +482,7 @@ impl V1Road {
                 // qim-offer-v1: the offer instant (earliest admission) rides in `target` while
                 // the atom is pending; release <= offer <= step end is required.
                 let ready = a.target.max(t);
-                if !ready.is_finite() || ready > latest + 1e-9 || ready + 1e-9 < a.birth {
+                if !a.target.is_finite() || !ready.is_finite() || ready > latest + 1e-9 || ready + 1e-9 < a.birth {
                     return Err(val("QIM invalid offer instant (release <= offer <= step end required)"));
                 }
                 a.target = ready;

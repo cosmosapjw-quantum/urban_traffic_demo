@@ -336,6 +336,8 @@ impl MmNet {
                 let k = *k;
                 if k + 1 >= n || leg.is_empty() || leg.iter().any(|&c| c >= cells) || tail[leg[0]] != l.stops[k] || head[*leg.last().unwrap()] != l.stops[k + 1]
                     || leg.windows(2).any(|w| !turns.contains(&(w[0], w[1]))) || detour[k].is_some()
+                    || (k > 0 && !turns.contains(&(*l.legs[k - 1].last().unwrap(), leg[0])))
+                    || (k + 2 < n && !turns.contains(&(*leg.last().unwrap(), l.legs[k + 1][0])))
                 {
                     return Err(bad(format!("multimodal input: detour of leg {k} of line {}", l.id)));
                 }
@@ -1197,6 +1199,12 @@ impl<'a> QimEngine<'a> {
             _ => line.tags[pos as usize],
         };
         let load = rs.onboard.len();
+        // A detoured leg carries its riders over the detour's road length (passenger-km as driven).
+        if tag != line.tags[pos as usize] {
+            let len: f64 = self.road.qim_path_ext(&self.road_state.extra_routes, tag).iter().map(|&c| self.road.qim_cell_length(c)).sum();
+            let extra = len - line.leg_m[pos as usize];
+            mm.runs[run as usize].pass_m += load as f64 * extra;
+        }
         mm.counters[6] += 1;
         let vid = self.vtrips.len() as u32;
         self.vtrips.push(VTrip {
@@ -1558,6 +1566,17 @@ impl<'a> QimEngine<'a> {
                 per_line[cur][4] += 1.;
             }
         }
+        // Driven length of detoured legs that left the road, per run: detour road length minus the
+        // scheduled leg length (bus-km and place-km as driven).
+        let ext_d = self.road_state.extra_routes.clone();
+        let mut run_extra_m: std::collections::HashMap<u32, f64> = std::collections::HashMap::new();
+        for v in self.vtrips.iter().filter(|v| v.mode == 2 && v.exit.is_finite()) {
+            let l = &mm.net.lines[mm.net.run_line[v.run as usize] as usize];
+            if l.detour.get(v.leg as usize).copied().flatten() == Some(v.tag) {
+                let len: f64 = self.road.qim_path_ext(&ext_d, v.tag).iter().map(|&c| self.road.qim_cell_length(c)).sum();
+                *run_extra_m.entry(v.run).or_default() += len - l.leg_m[v.leg as usize];
+            }
+        }
         // Transit service by line.
         let mut lines = Vec::new();
         for (li, l) in mm.net.lines.iter().enumerate() {
@@ -1566,7 +1585,9 @@ impl<'a> QimEngine<'a> {
             let done: Vec<&&RunState> = rs.iter().filter(|r| r.done).collect();
             let len_m: f64 = l.leg_m.iter().sum();
             let pass_m: f64 = rs.iter().map(|r| r.pass_m).sum();
-            let place_m = done.len() as f64 * l.capacity as f64 * len_m;
+            let extra_all: f64 = l.runs.iter().map(|r| run_extra_m.get(&(*r as u32)).copied().unwrap_or(0.)).sum();
+            let extra_done: f64 = l.runs.iter().filter(|r| mm.runs[**r as usize].done).map(|r| run_extra_m.get(&(*r as u32)).copied().unwrap_or(0.)).sum();
+            let place_m = done.len() as f64 * l.capacity as f64 * len_m + l.capacity as f64 * extra_done;
             let rt: Vec<f64> = done.iter().map(|r| r.end - r.start).collect();
             lines.push(serde_json::json!({"line": l.id, "stops": l.stops.len(), "length_m": len_m, "runs": l.runs.len(), "runs_started": started,
                 "runs_completed": done.len(), "boardings": rs.iter().map(|r| r.boarded as u64).sum::<u64>(),
@@ -1575,7 +1596,8 @@ impl<'a> QimEngine<'a> {
                 "scheduled_run_s": l.sched.last().copied().unwrap_or(0.), "actual_run_s": quantiles(rt),
                 "late_at_last_stop_s": quantiles(done.iter().map(|r| r.late).collect()), "line_index": li,
                 "planned_bus_km": l.runs.len() as f64 * len_m / 1000.,
-                "actual_bus_km": rs.iter().map(|r| if r.done { len_m } else { l.leg_m.iter().take((r.next as usize).saturating_sub(1)).sum::<f64>() }).sum::<f64>() / 1000.,
+                "actual_bus_km": (rs.iter().map(|r| if r.done { len_m } else { l.leg_m.iter().take((r.next as usize).saturating_sub(1)).sum::<f64>() }).sum::<f64>() + extra_all) / 1000.,
+                "detour_extra_bus_km": extra_all / 1000.,
                 "first_ride_completed": per_line[li][0], "first_ride_wait_sum_s": per_line[li][1], "first_ride_wait_s": quantiles(line_waits[li].clone()),
                 "denied_first_ride_attribution": per_line[li][2], "stranded_after_last_run": per_line[li][3], "waiting_at_report": per_line[li][4]}));
         }

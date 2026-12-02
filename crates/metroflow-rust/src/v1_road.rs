@@ -4617,7 +4617,52 @@ impl V1Road {
         send: &BTreeMap<usize, f64>,
         receive: &BTreeMap<usize, f64>,
     ) -> CoreResult<BTreeMap<usize, f64>> {
-        self.rates_w(heads, send, receive, &|i| self.groups[i][5])
+        let mut q: BTreeMap<usize, f64> = heads.keys().map(|&i| (i, 0.)).collect();
+        let mut active: smallvec::SmallVec<[usize; 8]> = heads.keys().copied().filter(|i| send[i] > 0.).collect();
+        while !active.is_empty() {
+            let mut bound = active.iter().map(|i| (send[i] - q[i]) / self.groups[*i][5]).fold(f64::INFINITY, f64::min);
+            for (&j, &supply) in receive {
+                let slope = sum(active
+                    .iter()
+                    .map(|i| heads[i].get(&j).copied().unwrap_or(0.) * self.groups[*i][5]));
+                if slope > 0. {
+                    let used = sum(heads
+                        .iter()
+                        .map(|(&i, b)| b.get(&j).copied().unwrap_or(0.) * q[&i]));
+                    bound = bound.min((supply - used).max(0.) / slope);
+                }
+            }
+            let step = bound.max(0.);
+            for &i in &active {
+                *q.get_mut(&i).unwrap() += step * self.groups[i][5];
+            }
+            let saturated: smallvec::SmallVec<[usize; 8]> = receive
+                .iter()
+                .filter_map(|(&j, &supply)| {
+                    if supply
+                        - sum(heads
+                            .iter()
+                            .map(|(&i, b)| b.get(&j).copied().unwrap_or(0.) * q[&i]))
+                        <= 1e-12 * supply.max(1.)
+                    {
+                        Some(j)
+                    } else {
+                        None
+                    }
+                })
+                .collect();
+            let n = active.len();
+            active.retain(|i| {
+                send[i] - q[i] > 1e-12 * send[i].max(1.)
+                    && !saturated
+                        .iter()
+                        .any(|j| heads[i].get(j).copied().unwrap_or(0.) > 0.)
+            });
+            if active.len() == n {
+                return Err(arithmetic("progressive supply allocation stalled"));
+            }
+        }
+        Ok(q)
     }
     /// `rates` with the node-model weight of every head given by `weight` (QIM weighted sources
     /// use keys past the cell count for source approaches); same arithmetic.

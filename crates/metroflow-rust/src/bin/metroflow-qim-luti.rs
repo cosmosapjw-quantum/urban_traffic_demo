@@ -44,6 +44,8 @@ fn main() -> R<()> {
             let (state, snapshot, manifest) = init(root, &matrix, case, config.clone()).map_err(|e| e.to_string())?;
             let mm = prepare_lineage(root, &matrix, case, &manifest, Service::parse(&state.service()).map_err(|e| e.to_string())?, config.bridge_urban, None)
                 .map_err(|e| e.to_string())?;
+            let mut state = state;
+            state.mm_identity = mm["identity"].as_str().unwrap_or("").into();
             write(&dir.join("snapshot_0.json"), &snapshot)?;
             write(&dir.join("manifest_0.dt5.json"), &manifest)?;
             write(&dir.join("mm_0.json"), &mm)?;
@@ -70,6 +72,13 @@ fn main() -> R<()> {
             let service = match state.config.service.strip_prefix("prior:") {
                 Some(rule) => {
                     let report = read(Path::new(a.get(7).ok_or("prior:<rule> needs the day report of epoch N")?))?;
+                    // The report must be the completed day of epoch N: its run spec (with the
+                    // multimodal input) is the access record's, and it ended at 86,400 s.
+                    if report["run_spec"] != access["binding"]["run_spec"] || report["time_s"].as_f64() != Some(86400.)
+                        || (!state.mm_identity.is_empty() && report["multimodal"]["input_identity"].as_str() != Some(state.mm_identity.as_str()))
+                    {
+                        return Err("prior plan: the day report is not the completed day of epoch N".into());
+                    }
                     let mm_n = read(&dir.join(format!("mm_{n}.json")))?;
                     let periods: Vec<(f64, f64, f64)> = serde_json::from_value(mm_n["service"]["design"]["periods"].clone())?;
                     let stats = chain_stats(&report).map_err(|e| e.to_string())?;
@@ -89,6 +98,7 @@ fn main() -> R<()> {
             let mm = prepare_lineage(root, &matrix, case, &manifest, Service::parse(&service).map_err(|e| e.to_string())?,
                 state.config.bridge_urban, Some((&chain, &base))).map_err(|e| e.to_string())?;
             let m = n + 1;
+            next.mm_identity = mm["identity"].as_str().unwrap_or("").into();
             write(&dir.join(format!("snapshot_{m}.json")), &snap)?;
             write(&dir.join(format!("manifest_{m}.dt5.json")), &manifest)?;
             write(&dir.join(format!("mm_{m}.json")), &mm)?;
@@ -109,21 +119,27 @@ fn main() -> R<()> {
             let eps: f64 = a[5].parse()?;
             let samples: u64 = a[6].parse()?;
             let mut out = serde_json::Map::new();
-            for rule in ["A", "B", "C", "C2"] {
+            for rule in ["A", "B", "C", "C2", "C3"] {
+                if state.config.adapter == "legacy" && rule.starts_with('C') {
+                    continue;
+                }
                 let (base, _) = plan_for(&state, &access, rule).map_err(|e| e.to_string())?;
                 let projects = |p: &_Plan| -> std::collections::BTreeSet<usize> { p.projects.iter().map(|x| x.0).collect() };
-                let (mut moved, mut proj, mut changed) = (Vec::new(), Vec::new(), 0u64);
+                // residents moved = half the L1 distance of the placements (exact, may be x.5);
+                // projects moved = half the symmetric difference of the project blocks.
+                let (mut moved, mut proj, mut changed) = (Vec::<f64>::new(), Vec::<f64>::new(), 0u64);
                 for s in 0..samples {
                     let (p, _) = plan_for(&state, &perturb_scores(&access, eps, s), rule).map_err(|e| e.to_string())?;
-                    let d: u64 = p.placed.iter().zip(&base.placed).map(|(x, y)| x.abs_diff(*y)).sum::<u64>() / 2;
-                    moved.push(d);
-                    proj.push(projects(&p).symmetric_difference(&projects(&base)).count() as u64 / 2);
-                    if d > 0 {
+                    let l1: u64 = p.placed.iter().zip(&base.placed).map(|(x, y)| x.abs_diff(*y)).sum::<u64>() + p.pending.abs_diff(base.pending);
+                    moved.push(l1 as f64 / 2.);
+                    proj.push(projects(&p).symmetric_difference(&projects(&base)).count() as f64 / 2.);
+                    if l1 > 0 {
                         changed += 1;
                     }
                 }
-                out.insert(rule.into(), json!({"samples": samples, "changed_samples": changed, "residents_moved_mean": moved.iter().sum::<u64>() as f64 / samples.max(1) as f64,
-                    "residents_moved_max": moved.iter().max(), "projects_moved_mean": proj.iter().sum::<u64>() as f64 / samples.max(1) as f64, "projects_moved_max": proj.iter().max()}));
+                let mx = |v: &Vec<f64>| v.iter().copied().fold(0., f64::max);
+                out.insert(rule.into(), json!({"samples": samples, "changed_samples": changed, "residents_moved_mean": moved.iter().sum::<f64>() / samples.max(1) as f64,
+                    "residents_moved_max": mx(&moved), "projects_moved_mean": proj.iter().sum::<f64>() / samples.max(1) as f64, "projects_moved_max": mx(&proj), "band": base.band}));
             }
             println!("{}", json!({"epoch": n, "eps": eps, "rules": out}));
         }
