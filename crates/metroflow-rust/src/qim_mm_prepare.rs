@@ -614,6 +614,26 @@ fn manifest_doors(st: &Value, node_ix: &HashMap<&str, usize>) -> CoreResult<BTre
     Ok(doors)
 }
 
+/// Accept the historical single summary or a nonempty chain with an explicit city at each end of every step.
+fn applied_growth_chain(growth: &Value) -> CoreResult<Vec<&Value>> {
+    let steps = match growth.get("chain") {
+        None => vec![growth],
+        Some(Value::Array(steps)) if !steps.is_empty() => steps.iter().collect(),
+        Some(_) => return Err(bad("lineage: expected a nonempty growth chain")),
+    };
+    let mut previous_end = None;
+    for step in &steps {
+        let city = |key: &str| step[key].as_str().filter(|id| !id.trim().is_empty());
+        let start = city("city_identity").ok_or_else(|| bad("lineage: missing starting city identity"))?;
+        let end = city("next_city_identity").ok_or_else(|| bad("lineage: missing resulting city identity"))?;
+        if step["status"] != "APPLIED" || previous_end.is_some_and(|prev| prev != start) {
+            return Err(bad("lineage: the growth chain is not a sequence of applied steps"));
+        }
+        previous_end = Some(end);
+    }
+    Ok(steps)
+}
+
 /// As `prepare`, for a manifest of a later land-use epoch of the frozen city. `lineage` = (the
 /// growth step's summary, the frozen city's manifest it started from). Accepted only when the
 /// growth step was applied to the frozen city and produced this manifest's city, and the road
@@ -656,16 +676,7 @@ fn prepare_inner(
         }
         // One growth summary, or a multi-epoch chain `{"chain": [epoch 1, ..., epoch n]}` of APPLIED
         // steps, each starting from the city the previous one produced (qim-luti-v1).
-        let chain: Vec<&Value> = match growth.get("chain").and_then(|c| c.as_array()) {
-            Some(c) if !c.is_empty() => c.iter().collect(),
-            Some(_) => return Err(bad("lineage: empty growth chain")),
-            None => vec![growth],
-        };
-        for (k, g) in chain.iter().enumerate() {
-            if g["status"].as_str() != Some("APPLIED") || (k > 0 && g["city_identity"] != chain[k - 1]["next_city_identity"]) {
-                return Err(bad("lineage: the growth chain is not a sequence of applied steps"));
-            }
-        }
+        let chain = applied_growth_chain(growth)?;
         let (first, last) = (chain[0], chain[chain.len() - 1]);
         if last["next_city_identity"] != st["city_identity"] {
             return Err(bad("lineage: the growth step did not produce this manifest's city"));
@@ -1024,4 +1035,70 @@ pub fn native_snapshot(root: &Path, case: &Case, matrix: &Matrix) -> CoreResult<
     }
     let blocks = city.blocks.iter().map(|b| (b.id.clone(), b.residents, b.housing_capacity)).collect();
     Ok((v, SnapshotBlocks { identity: city.identity.clone(), blocks, doors }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn qim_prepare_valley_bridge_detours_obey_both_stop_turns() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let (matrix, _) = Matrix::load(&root.join("scenarios/v1/release_matrix.json")).unwrap();
+        let case = matrix.cases.iter().find(|c| c.id == "valley_weekday_s7").unwrap();
+        let base = root.join("artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt5.json");
+        let mut manifest: Value = serde_json::from_slice(&std::fs::read(base).unwrap()).unwrap();
+        let st = &mut manifest["static"];
+        st["windows"] = json!([[0, 25200.0, 43200.0, 0.0], [1, 25200.0, 43200.0, 0.0]]);
+        st["identity"] = json!("");
+        st["identity"] = json!(frozen_city::hash(&serde_json::to_vec(st).unwrap()));
+
+        let mm = prepare_lineage_detour(&root, &matrix, case, &manifest, Service::ArterialHigh, false, None).unwrap();
+        let ids: Vec<String> = serde_json::from_value(manifest["static"]["link_ids"].clone()).unwrap();
+        let turns: HashSet<(&str, &str)> = manifest["static"]["allowed_turns"].as_array().unwrap()
+            .iter().map(|t| (t[0].as_str().unwrap(), t[1].as_str().unwrap())).collect();
+        let legal = |a: usize, b: usize| turns.contains(&(ids[a].as_str(), ids[b].as_str()));
+        let mut checked = 0;
+        for line in mm["service"]["lines"].as_array().unwrap() {
+            let legs: Vec<Vec<usize>> = serde_json::from_value(line["legs"].clone()).unwrap();
+            let detours: Vec<(usize, Vec<usize>)> = serde_json::from_value(line["detours"].clone()).unwrap();
+            for (k, path) in detours {
+                assert!(k > 0 && k + 1 < legs.len(), "these two detours join interior stops");
+                assert!(legs[k].iter().any(|&c| c < 2));
+                assert!(path.iter().all(|&c| c >= 2));
+                assert!(legal(*legs[k - 1].last().unwrap(), path[0]));
+                assert!(path.windows(2).all(|w| legal(w[0], w[1])));
+                assert!(legal(*path.last().unwrap(), legs[k + 1][0]));
+                checked += 1;
+            }
+        }
+        assert_eq!(checked, 2);
+        assert_eq!(mm["bus_detour"]["interrupted_legs"], 0);
+    }
+
+    #[test]
+    fn qim_luti_lineage_requires_an_explicit_city_at_each_transition() {
+        let first = json!({"status": "APPLIED", "city_identity": "a", "next_city_identity": "b"});
+        let second = json!({"status": "APPLIED", "city_identity": "b", "next_city_identity": "c"});
+        assert_eq!(applied_growth_chain(&first).unwrap().len(), 1);
+        let chain = json!({"chain": [first, second]});
+        assert_eq!(applied_growth_chain(&chain).unwrap().len(), 2);
+
+        let mut missing = chain.clone();
+        missing["chain"][0].as_object_mut().unwrap().remove("next_city_identity");
+        missing["chain"][1].as_object_mut().unwrap().remove("city_identity");
+        assert!(applied_growth_chain(&missing).is_err());
+        for invalid in [Value::Null, json!(""), json!(3)] {
+            let mut broken = chain.clone();
+            broken["chain"][0]["next_city_identity"] = invalid.clone();
+            broken["chain"][1]["city_identity"] = invalid;
+            assert!(applied_growth_chain(&broken).is_err());
+        }
+        let mut mismatch = chain;
+        mismatch["chain"][1]["city_identity"] = json!("d");
+        assert!(applied_growth_chain(&mismatch).is_err());
+        let mut malformed = first;
+        malformed["chain"] = json!("unexpected");
+        assert!(applied_growth_chain(&malformed).is_err());
+    }
 }

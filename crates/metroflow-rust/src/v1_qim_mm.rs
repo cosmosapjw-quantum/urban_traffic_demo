@@ -328,8 +328,8 @@ impl MmNet {
             if (0..n - 1).any(|k| l.sched_s[k + 1] < dep[k] - 1e-9) {
                 return Err(bad(format!("multimodal input: line {} arrives at a stop before it leaves the previous one", l.id)));
             }
-            // Detours: legal legs between the same stops (the bus leaves the road at every stop, so
-            // no turn joins a detour to the neighbouring legs), used while the original is closed.
+            // The bus leaves the road at stops. Each detour must still join the adjacent
+            // scheduled legs through turns allowed by the manifest.
             let mut detour = vec![None; n - 1];
             let mut closed = vec![Vec::new(); n - 1];
             for (k, leg) in &l.detours {

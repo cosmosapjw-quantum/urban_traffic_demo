@@ -1,6 +1,6 @@
 //! Multimodal input of the QIM runtime (`qim_multimodal_input_v1`): legal walking and cycling
 //! graphs, block doors and one bus service candidate. No transport runs here.
-//! usage: metroflow-qim-mm-prepare ROOT MATRIX CASE MANIFEST SERVICE OUT [bridge_urban] [lineage=GROWTH_SUMMARY,BASE_MANIFEST]
+//! usage: metroflow-qim-mm-prepare ROOT MATRIX CASE MANIFEST SERVICE OUT [bridge_urban] [bus_detour] [lineage=GROWTH_SUMMARY,BASE_MANIFEST]
 //! SERVICE: none | original24 | k12paired48 | arterial-base | arterial-high | arterial-targeted:N
 use _metroflow_rust::frozen_city::Matrix;
 use _metroflow_rust::qim_mm_prepare::{prepare_lineage, prepare_lineage_detour, Service};
@@ -12,7 +12,7 @@ use std::path::Path;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a: Vec<String> = std::env::args().collect();
     if a.len() < 7 || a.len() > 10 {
-        return Err("usage: metroflow-qim-mm-prepare ROOT MATRIX CASE MANIFEST SERVICE OUT [bridge_urban] [lineage=GROWTH_SUMMARY,BASE_MANIFEST]".into());
+        return Err("usage: metroflow-qim-mm-prepare ROOT MATRIX CASE MANIFEST SERVICE OUT [bridge_urban] [bus_detour] [lineage=GROWTH_SUMMARY,BASE_MANIFEST]".into());
     }
     let mut bridge_urban = false;
     let mut detour = false;
