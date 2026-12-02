@@ -26,6 +26,8 @@ use crate::v1_road::v1_qim_road::{QimAdmission, QimAtom, QimConfig, QimEvent, Qi
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BinaryHeap};
 
+#[path = "v1_qim_event_pass.rs"]
+mod event_pass;
 #[path = "v1_qim_route.rs"]
 mod v1_qim_route;
 pub(crate) use v1_qim_route::{QimRouter, RouteState, RoutingSpec};
@@ -556,7 +558,7 @@ pub(crate) struct QimEngine<'a> {
     leg_completed: Vec<u32>,
     leg_completion_times: Vec<Vec<f64>>,
     leg_vehicles: Vec<u32>,
-    heap: BinaryHeap<Reverse<(u64, u64, u8, u32)>>,
+    heap: event_pass::Heap,
     seq: u64,
     // ledgers (integers)
     persons_requested: [u64; 4],
@@ -590,7 +592,7 @@ pub(crate) struct QimEngine<'a> {
 impl<'a> QimEngine<'a> {
     fn schedule(&mut self, t: f64, ev: Ev, id: u32) {
         self.seq += 1;
-        self.heap.push(Reverse((time_key(t), self.seq, ev as u8, id)));
+        self.heap.push(Reverse((time_key(t), false, self.seq, ev as u8, id)));
     }
 
     pub(crate) fn new(engine: &'a NativeWholeEngine, cfg: &QimRunConfig, routing: Option<&mut QimRouting>) -> CoreResult<Self> {
@@ -1279,20 +1281,13 @@ impl<'a> QimEngine<'a> {
                 self.mm_access_due(t);
             }
             let mut offers: Vec<QimAtom> = Vec::new();
-            let mut due: Vec<(f64, u8, u32)> = Vec::new();
             // qim-engine-v2 with event-time sources: every event of the coming step is handled
             // now with its own time `te`; the road admits the resulting offers no earlier than
             // `te`. Otherwise (v3 law) events due by the step start are handled at the step start.
             let event_src = self.road_state.source_event && self.road_state.admission == QimAdmission::WholeFootprint;
             let horizon = if event_src { t + self.dt - 1e-10 } else { t + 1e-10 };
-            while let Some(&Reverse((k, _, ev, id))) = self.heap.peek() {
-                if f64::from_bits(k) > horizon {
-                    break;
-                }
-                self.heap.pop();
-                due.push((f64::from_bits(k), ev, id));
-            }
-            for (te, ev, id) in due {
+            let mut pass = event_pass::EventPass::new(&mut self.heap, horizon, false);
+            while let Some((te, ev, id)) = pass.next(&mut self.heap) {
                 let raw = te;
                 let te = te.max(t);
                 match Ev::from(ev) {
@@ -1586,7 +1581,7 @@ impl<'a> QimEngine<'a> {
         let mut heap: Vec<_> = self.heap.iter().map(|r| r.0).collect();
         heap.sort();
         u(&mut b, heap.len() as u64);
-        for (k, s, e, id) in heap {
+        for (k, _, s, e, id) in heap {
             u(&mut b, k);
             u(&mut b, s);
             u(&mut b, ((e as u64) << 32) | id as u64);
@@ -1740,7 +1735,7 @@ impl<'a> QimEngine<'a> {
         let mut heap = BinaryHeap::with_capacity(nh);
         for _ in 0..nh {
             let k = r.u()?; let sq = r.u()?; let w = r.u()?;
-            heap.push(Reverse((k, sq, (w >> 32) as u8, w as u32)));
+            heap.push(Reverse((k, false, sq, (w >> 32) as u8, w as u32)));
         }
         self.seq = r.u()?;
         for arr in [&mut self.persons_requested[..], &mut self.persons_released[..], &mut self.persons_completed[..], &mut self.persons_unsupported[..]] {
