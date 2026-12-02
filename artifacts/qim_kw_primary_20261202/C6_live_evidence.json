@@ -1,0 +1,49 @@
+{
+  "inputs_sha256": "573223371d10814f2879f5777ad1a9726b108efd1a723edd3518a3a1fbe52077  /home/cosmosapjw/metroflow_qim_kw_primary_raw_20261202/prior-qim-run\n839c7c08083df451e02d134c8c8f9decfaa47496ad1c09520e79e5c43be2a45d  /home/cosmosapjw/metroflow_qim_kw_primary_raw_20261202/scheduler/c6-qim-run\naeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848  /home/cosmosapjw/metroflow_qim_luti_growth_pairs_raw_20261202/c3_valley/manifest_0.dt5.json\n2672a9744bb3105e34babeb2eaea82fc1fab06ac1419b87e09dd22bf258bbe6e  /home/cosmosapjw/metroflow_qim_luti_growth_pairs_raw_20261202/c3_valley/mm_0.json\n",
+  "live_metrics": {
+    "boarding_extensions": 6200,
+    "boardings_ready_after_open": 2975,
+    "door_checks": 22400,
+    "lag_max": 4.999953672726406,
+    "lag_sum": 42786.59695770417,
+    "road_exits": 16200
+  },
+  "arms": [
+    {
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+qim-mm-v3-d8492ab14099",
+      "requested": 30346,
+      "completed": 27952,
+      "unreachable": 2394,
+      "unfinished": 0,
+      "wait_mean_s": 650.1772050838363,
+      "denied_boardings": 23559,
+      "final_state_sha256": "096b312a23027e69841e818fa0f79d76fb950e0f01497ea57d3c1bacda70ba69"
+    },
+    {
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+live-transfers-v1+qim-mm-v3-d8492ab14099",
+      "requested": 30346,
+      "completed": 27952,
+      "unreachable": 2394,
+      "unfinished": 0,
+      "wait_mean_s": 656.5415394678347,
+      "denied_boardings": 26952,
+      "final_state_sha256": "076c76f1df8f5a8c8d45f3dc84b0fccae06fa0e5625aa4f39f58b44a703ab285"
+    }
+  ],
+  "save_census": {
+    "completed": 3157,
+    "on_board": 789,
+    "open_visits": 7,
+    "runs_active": 27,
+    "waiting": 588,
+    "waiting_at_transfer": 255,
+    "walking_or_cycling": 1591
+  },
+  "save_sha256": "78810bb89108a8676f8f3c74ec359256d7d72049ba0afa02323bb7f7d84cfe22",
+  "resumed_final_state_sha256": "076c76f1df8f5a8c8d45f3dc84b0fccae06fa0e5625aa4f39f58b44a703ab285",
+  "resources_wall_user_system_rss_kib": {
+    "old": "23.39 15.36 0.66 627048\n",
+    "default": "13.34 12.76 0.56 628200\n",
+    "live": "73.43 16.20 0.76 626752\n"
+  }
+}

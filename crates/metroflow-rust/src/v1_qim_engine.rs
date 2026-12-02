@@ -97,6 +97,19 @@ fn law_pick(law: &[(f64, f64)], u: f64) -> f64 {
     }
     law.last().unwrap().0
 }
+/// Convert a requested fixed-grid horizon to a finite number of forward ticks.
+/// The current clock is accumulated by the road solver and can have rounding drift.
+fn ticks_to(now: f64, end: f64, dt: f64) -> CoreResult<u64> {
+    let target = end / dt;
+    let current = (now / dt).round();
+    if !dt.is_finite() || dt <= 0.0 || !now.is_finite() || now < 0.0 ||
+        !target.is_finite() || target < 0.0 || target >= u64::MAX as f64 ||
+        (target - target.round()).abs() > 1e-9 || target.round() < current {
+        return Err(bad("QIM horizon must be finite, forward and aligned with the fixed step"));
+    }
+    Ok(target.round() as u64 - current as u64)
+}
+
 fn time_key(t: f64) -> u64 {
     // Non-negative finite times only; bit order equals numeric order.
     t.max(0.).to_bits()
@@ -1299,7 +1312,8 @@ impl<'a> QimEngine<'a> {
 
     /// Advance to `end_s` (aligned with the step).
     pub(crate) fn advance(&mut self, end_s: f64, wall: &mut f64) -> CoreResult<()> {
-        while self.road_state.t < end_s - 1e-9 {
+        let ticks = ticks_to(self.road_state.t, end_s, self.dt)?;
+        for _ in 0..ticks {
             let t = self.road_state.t;
             let started = Instant::now();
             if self.route.is_some() {
@@ -2106,7 +2120,7 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
         q.check()?;
         let bytes = q.encode();
         let rs = &q.road_state;
-        digests.push(serde_json::json!({"time_s": c, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes),
+        digests.push(serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes),
             "jam_census": q.road.qim_jam_census(rs),
             "stuck_census": q.road.qim_stuck_census(rs),
             "cells": {"mass": rs.cells.iter().map(|x| x.queue.len()).collect::<Vec<_>>(),
@@ -2121,7 +2135,7 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
     q.check()?;
     let bytes = q.encode();
     let encode_check_s = check_started.elapsed().as_secs_f64();
-    digests.push(serde_json::json!({"time_s": end_s, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes),
+    digests.push(serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes),
         "jam_census": q.road.qim_jam_census(&q.road_state), "stuck_census": q.road.qim_stuck_census(&q.road_state)}));
     let mut report = q.report();
     if q.route.is_some() {
@@ -2215,7 +2229,7 @@ pub fn qim_save_state(manifest: serde_json::Value, at_s: f64, law: &str, path: &
     q.check()?;
     let bytes = q.encode();
     std::fs::write(path, &bytes).map_err(|e| bad(e.to_string()))?;
-    Ok(serde_json::json!({"time_s": at_s, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes), "simulation_s": wall,
+    Ok(serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes), "simulation_s": wall,
         "run_spec": cfg.canonical(), "model_identity": cfg.identity(), "state_census": q.state_census()}))
 }
 
@@ -2253,13 +2267,21 @@ pub fn qim_resume_state(manifest: serde_json::Value, path: &str, end_s: f64, law
     }
     report["resumed_from_s"] = serde_json::json!(start);
     report["resumed_state_sha256"] = serde_json::json!(sha256_hex(&bytes));
-    report["state_digests"] = serde_json::json!([{"time_s": end_s, "state_bytes": out.len(), "sha256": sha256_hex(&out)}]);
+    report["state_digests"] = serde_json::json!([{"time_s": q.road_state.t, "state_bytes": out.len(), "sha256": sha256_hex(&out)}]);
     report["timing_s"] = serde_json::json!({"simulation": wall});
     Ok(report)
 }
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn qim_checkpoint_clocks_must_be_finite_forward_and_on_grid() {
+        assert_eq!(super::ticks_to(10.0,10.0,5.0).unwrap(),0);
+        assert_eq!(super::ticks_to(10.0,15.0,5.0).unwrap(),1);
+        for t in [1.0,5.0,11.0,-1.0,f64::NAN,f64::INFINITY] {
+            assert!(super::ticks_to(10.0,t,5.0).is_err());
+        }
+    }
     use super::*;
 
     fn valley_manifest() -> Option<serde_json::Value> {
