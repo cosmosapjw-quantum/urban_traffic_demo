@@ -221,7 +221,9 @@ finding, not a defect.
 closed cell, the detour is the shortest legal road path between the same two stop cells on the
 network without the closed cells; it must start at the leg's stop node, end at the next stop node and
 turn legally inside the leg (checked by `check_leg` at prepare time and again when the input is
-loaded); no turn into the neighbouring legs is needed because the bus leaves the road at every stop. A bus departing a stop at time t takes the detour when t lies in [a - L, b) for a closed
+loaded). At an interior stop the detour must also turn legally from the previous scheduled leg
+and into the next scheduled leg wherever that neighbour exists. A bus departing a stop at time t
+takes the detour when t lies in [a - L, b) for a closed
 cell of the leg with closure [a, b) and scheduled leg time L, i.e. from the announced closure, not from
 observed congestion. The timetable, every stop and every passenger stay as they are: no stop is
 skipped, nobody is put off. A leg without a legal detour is written to `interrupted_legs` of the
@@ -604,7 +606,9 @@ Open, smallest first:
 3. Detours: the decision uses the scheduled leg time (a late bus can still meet the closure); the
    closed set is the union of all closure windows; the prepare search has no unit test (the oracle
    checks every produced input).
-4. Weighted sources: no restart test, no Δt study, the receiving bound checked by reading only.
+4. At this baseline, weighted sources had no restart test or Δt study and the receiving bound was
+   checked only by reading. The [continuation](QIM_LUTI_CONTINUATION_20261202.md) records a
+   fresh-process restart on the Valley bottleneck and a prepare-side regression for the detours in item 3.
 5. Growth: no rule here is both discrete and insensitive to sub-resolution score changes; C3 removes
    the label dependence but its trajectories still diverge under small perturbations (Section J), so
    campaigns are samples and should be reported as ensembles; A's pending is mechanical; the response
