@@ -67,6 +67,39 @@ const REASONS: [&str; 8] = ["none", "no_door", "no_legal_path", "no_stop_within_
 const ACCESS_BUDGETS: [f64; 2] = [1800., 2700.];
 const ACCESS_TAU: f64 = 1200.;
 
+/// One cluster per outward car trip and one per other requested person. Online
+/// weighted central moments avoid subtracting nearly equal raw second moments.
+#[derive(Default)]
+struct CarTripScoreClusters {
+    groups: u64,
+    shared_car_trips: u64,
+    weight: f64,
+    mean: f64,
+    m2: f64,
+}
+
+impl CarTripScoreClusters {
+    fn add(&mut self, persons: u32, shared_car: bool, score: f64) {
+        if persons == 0 {
+            return;
+        }
+        let n = f64::from(persons);
+        let weight = if shared_car { n * n } else { n };
+        self.groups += if shared_car { 1 } else { u64::from(persons) };
+        self.shared_car_trips += u64::from(shared_car && persons > 1);
+        let total = self.weight + weight;
+        let delta = score - self.mean;
+        self.m2 += delta * delta * (self.weight * weight / total);
+        self.mean += delta * (weight / total);
+        self.weight = total;
+    }
+
+    fn cr0_se(&self, person_mean: f64, requests: f64) -> f64 {
+        let shift = self.mean - person_mean;
+        (self.m2 + self.weight * shift * shift).sqrt() / requests
+    }
+}
+
 #[derive(Deserialize)]
 struct LineIn {
     id: String,
@@ -1875,7 +1908,7 @@ impl<'a> QimEngine<'a> {
     /// person not completed ranked last; null when fewer than half completed), and the survivor
     /// mean over completed persons (the legacy D08 input). A block without a request has no
     /// observation; it is not an inaccessible block. OD rows keep the requested pairs only.
-    pub(crate) fn mm_full_access(&self) -> serde_json::Value {
+    pub(crate) fn mm_full_access(&self, include_car_clusters: bool) -> serde_json::Value {
         let Some(mm) = self.mm.as_ref() else { return serde_json::Value::Null };
         let end = self.road_state.t;
         let tau = ACCESS_TAU;
@@ -1886,7 +1919,10 @@ impl<'a> QimEngine<'a> {
         // Per requested (origin, destination): [requested, completed, within b0, within b1, sum cost, sum exp].
         let mut od: BTreeMap<(u32, u32), [f64; 6]> = BTreeMap::new();
         let mut hours = vec![[0f64; 24]; 5];
-        let mut add = |o: u32, d: u32, m: usize, persons: f64, release: f64, complete: f64, fate: u8| {
+        let mut clusters = include_car_clusters.then(BTreeMap::<u32, CarTripScoreClusters>::new);
+        let mut add = |o: u32, d: u32, m: usize, members: u32, release: f64, complete: f64, fate: u8| {
+            let persons = f64::from(members);
+            let mut score = 0.0;
             let c = cnt.entry(o).or_insert([0.; 5]);
             c[0] += persons;
             if (1..=4).contains(&fate) {
@@ -1900,7 +1936,7 @@ impl<'a> QimEngine<'a> {
             if fate == 0 {
                 let x = complete - release;
                 let v = costs.entry(o).or_default();
-                for _ in 0..persons.round() as usize {
+                for _ in 0..members {
                     v.push(x);
                 }
                 e[1] += persons;
@@ -1911,17 +1947,21 @@ impl<'a> QimEngine<'a> {
                     e[3] += persons;
                 }
                 e[4] += persons * x;
-                e[5] += persons * (-x / tau).exp();
+                score = (-x / tau).exp();
+                e[5] += persons * score;
+            }
+            if let Some(clusters) = &mut clusters {
+                clusters.entry(o).or_default().add(members, m == 0, score);
             }
         };
         let done = |c: f64| c.is_finite() && c <= end + 1e-9;
         for v in self.vtrips.iter().filter(|v| v.mode == 0 && self.legs[v.leg as usize].2.is_none()) {
             let (o, d) = mm.leg_doors[v.leg as usize];
-            add(o, d, 0, v.occupants as f64, v.release, v.complete, if done(v.complete) { 0 } else { 3 });
+            add(o, d, 0, u32::from(v.occupants), v.release, v.complete, if done(v.complete) { 0 } else { 3 });
         }
         for it in self.itrips.iter().filter(|it| self.legs[it.leg as usize].2.is_none()) {
             let (o, d) = mm.leg_doors[it.leg as usize];
-            add(o, d, 1, it.persons as f64, it.release, it.complete, if done(it.complete) { 0 } else { 3 });
+            add(o, d, 1, u32::from(it.persons), it.release, it.complete, if done(it.complete) { 0 } else { 3 });
         }
         for tr in mm.trips.iter().filter(|t| self.legs[t.leg as usize].2.is_none()) {
             let m = match tr.mode { MODE_TRANSIT => 2, MODE_WALK => 3, _ => 4 };
@@ -1931,14 +1971,14 @@ impl<'a> QimEngine<'a> {
                 ST_STRANDED => 2,
                 _ => 3,
             };
-            add(tr.origin, tr.dest, m, 1., tr.release, tr.complete, fate);
+            add(tr.origin, tr.dest, m, 1, tr.release, tr.complete, fate);
         }
         let mut uns: Vec<(u32, u32)> = mm.leg_persons.iter().map(|(&l, &c)| (l, c)).collect();
         uns.sort_unstable();
         for (l, c) in uns {
             let (md, o, d, _, _) = mm.leg_mm[l as usize];
             if md == MODE_UNSUPPORTED && self.legs[l as usize].2.is_none() {
-                add(o, d, 5, c as f64, f64::NAN, f64::NAN, 4);
+                add(o, d, 5, c, f64::NAN, f64::NAN, 4);
             }
         }
         let name = |o: u32| if o == u32::MAX { "no_door".to_string() } else { mm.net.door_block[o as usize].clone() };
@@ -1977,13 +2017,22 @@ impl<'a> QimEngine<'a> {
             let mid = ((r / 2.).ceil() as usize).max(1);
             let median = if v.len() >= mid { Some(v[mid - 1]) } else { None };
             let cov: f64 = od.range((o, 0)..=(o, u32::MAX)).filter(|(_, x)| x[0] > 0.).map(|(&(_, d), _)| job_of.get(&d).copied().unwrap_or(0.)).sum();
-            rows.push(serde_json::json!({"block": name(o), "door": o, "residents": residents, "requested": r, "completed": k,
+            let mut row = serde_json::json!({"block": name(o), "door": o, "residents": residents, "requested": r, "completed": k,
                 "unreachable": c[1], "stranded": c[2], "unfinished": c[2] + c[3], "unsupported": c[4],
                 "within_budget": within, "completion_probability": k / r,
                 "budget_probability": within.iter().map(|w| w / r).collect::<Vec<_>>(),
                 "impedance_mean": imp, "impedance_se": (var / r).sqrt(), "median_full_s": median,
                 "conditional_mean_s": if k > 0. { Some(cost_sum / k) } else { None },
-                "requested_opportunity_coverage": if total_jobs > 0. { cov / total_jobs } else { 0. }, "no_observation": false}));
+                "requested_opportunity_coverage": if total_jobs > 0. { cov / total_jobs } else { 0. }, "no_observation": false});
+            if let Some(clusters) = &clusters {
+                let groups = &clusters[&o];
+                row["car_trip_cluster"] = serde_json::json!({
+                    "groups": groups.groups,
+                    "multi_occupant_car_trips": groups.shared_car_trips,
+                    "impedance_se_cr0": groups.cr0_se(imp, r),
+                });
+            }
+            rows.push(row);
         }
         let mut tot = [0f64; 6];
         for (o, c) in &cnt {
@@ -2012,6 +2061,27 @@ impl<'a> QimEngine<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn car_trip_cluster_cr0_matches_grouped_scores() {
+        // Three people sharing a completed car; two sharing an unfinished car;
+        // two singleton noncar requests have the same score but no shared car.
+        let mut stats = CarTripScoreClusters::default();
+        stats.add(3, true, 0.5);
+        stats.add(2, true, 0.0);
+        stats.add(2, false, 1.0);
+        stats.add(0, false, 0.0);
+        let mu = 0.5;
+        assert_eq!(stats.groups, 4);
+        assert_eq!(stats.shared_car_trips, 2);
+        let scores = [3.0_f64 * (0.5 - mu), 2.0 * (0.0 - mu), 1.0 - mu, 1.0 - mu];
+        let expected = scores.iter().map(|x| x*x).sum::<f64>().sqrt() / 7.0;
+        assert!((stats.cr0_se(mu, 7.0) - expected).abs() < 1e-15);
+        let mut flat = CarTripScoreClusters::default();
+        flat.add(3, true, 0.125);
+        flat.add(2, false, 0.125);
+        assert_eq!(flat.cr0_se(0.125, 5.0), 0.0);
+    }
 
     /// Six nodes on a line (100 s walking per edge); doors at nodes 0 and 5; stops at nodes 1..4.
     /// Line A: stops 1 -> 2 (60 s), departures 100 and 400. Line B: stops 2 -> 4 (120 s), departure

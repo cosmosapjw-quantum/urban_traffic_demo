@@ -1961,6 +1961,12 @@ fn sha256_hex(bytes: &[u8]) -> String {
 /// Run the QIM identity from t=0 to `end_s` on an unchanged original manifest.
 /// `digest_at` lists times at which the canonical dynamic-state digest is recorded.
 pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str) -> CoreResult<serde_json::Value> {
+    let include_car_clusters = match std::env::var("METROFLOW_QIM_ACCESS_CAR_CLUSTERS") {
+        Err(std::env::VarError::NotPresent) => false,
+        Ok(v) if v == "0" => false,
+        Ok(v) if v == "1" => true,
+        _ => return Err(bad("METROFLOW_QIM_ACCESS_CAR_CLUSTERS must be 0 or 1")),
+    };
     let mut cfg = QimRunConfig::parse(law)?;
     let mm_input = cfg.load_mm(&manifest)?;
     let mm_manifest = mm_input.as_ref().map(|_| manifest.clone());
@@ -2095,7 +2101,7 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
         if let Ok(p) = std::env::var("METROFLOW_QIM_ACCESS_OUT") {
             let mut binding = binding.clone();
             binding["end_s"] = serde_json::json!(q.road_state.t);
-            let out = serde_json::json!({"binding": binding, "full": q.mm_full_access(), "snapshots": q.mm.as_ref().map(|m| m.access_rows.clone()), "realized": realized,
+            let out = serde_json::json!({"binding": binding, "full": q.mm_full_access(include_car_clusters), "snapshots": q.mm.as_ref().map(|m| m.access_rows.clone()), "realized": realized,
                 "budgets_s": [1800., 2700.], "tau_s": 1200., "measures": "per mode [cumulative jobs within 1800 s, within 2700 s, sum of jobs x exp(-cost/1200 s)]"});
             std::fs::write(&p, serde_json::to_vec(&out).map_err(|e| bad(e.to_string()))?).map_err(|e| bad(e.to_string()))?;
         }
