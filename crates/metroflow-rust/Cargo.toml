@@ -181,3 +181,8 @@ required-features = ["native-cli"]
 name = "metroflow-qim-access-audit"
 path = "src/bin/metroflow-qim-access-audit.rs"
 required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-feedback-control"
+path = "src/bin/metroflow-qim-feedback-control.rs"
+required-features = ["native-cli"]
