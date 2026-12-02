@@ -16,7 +16,11 @@
   },
   "matrix": "scenarios/v1/release_matrix.json",
   "matrix_sha256": "1eb90b60d260feff915b785ed4d425dde0bcc1601ad3ad8200640c73d765655a",
-  "cases": ["river_weekday_s17", "coastal_weekend_s41", "valley_weekday_s7"],
+  "cases": [
+    "river_weekday_s17",
+    "coastal_weekend_s41",
+    "valley_weekday_s7"
+  ],
   "population": 100000,
   "physical_horizon_s": 86400,
   "repeat": 3,
@@ -30,20 +34,61 @@
   "candidate_spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live",
   "refinement": {
     "horizon_s": 28800,
-    "steps_s": [10, 5, 2.5],
+    "steps_s": [
+      10,
+      5,
+      2.5
+    ],
     "mean_abs_s": 1,
     "mean_rel": 0.02,
-    "cumulative_completion_demand_fraction": 0.02
+    "cumulative_completion_demand_fraction": 0.02,
+    "mean_fields": [
+      "outward_release_to_completion",
+      "return_release_to_completion",
+      "road_offer_to_exit"
+    ],
+    "hourly_sink_bins": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "curve_denominator": "full_dt5_vehicle_trips_offered",
+    "undefined_mean_policy": "outward_required; empty_both_other_metrics_NA; one_empty_or_malformed_FAIL"
   },
   "checkpoint_s": 28800,
   "acceptance_status": "PENDING",
   "release_accepted": false,
   "automatic_restart": false,
   "nodes": [
-    {"id":"Q01", "status":"READY", "title":"Native QIM acceptance contract and three-city candidate campaign"},
-    {"id":"Q02", "status":"READY", "title":"Causal live transfer pass and fresh-process restart"},
-    {"id":"Q03", "status":"PLANNED", "title":"Endogenous mode, destination and departure choice"},
-    {"id":"Q04", "status":"PLANNED", "title":"Induced demand, calibrated growth and long LUTI feedback"},
-    {"id":"Q05", "status":"PLANNED", "title":"Interactive city and presentation integration"}
+    {
+      "id": "Q01",
+      "status": "READY",
+      "title": "Native QIM acceptance contract and three-city candidate campaign"
+    },
+    {
+      "id": "Q02",
+      "status": "READY",
+      "title": "Causal live transfer pass and fresh-process restart"
+    },
+    {
+      "id": "Q03",
+      "status": "PLANNED",
+      "title": "Endogenous mode, destination and departure choice"
+    },
+    {
+      "id": "Q04",
+      "status": "PLANNED",
+      "title": "Induced demand, calibrated growth and long LUTI feedback"
+    },
+    {
+      "id": "Q05",
+      "status": "PLANNED",
+      "title": "Interactive city and presentation integration"
+    }
   ]
 }

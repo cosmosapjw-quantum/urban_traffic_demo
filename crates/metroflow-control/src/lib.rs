@@ -5,6 +5,7 @@ pub mod compare;
 pub mod inventory;
 pub mod plan;
 pub mod plan4;
+pub mod qim_plan;
 pub type Result<T> = std::result::Result<T, String>;
 pub fn require(ok: bool, msg: &str) -> Result<()> {
     if ok {

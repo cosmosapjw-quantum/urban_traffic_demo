@@ -15,10 +15,15 @@ export PATH="$PWD/target/release:$PATH"
 # Native prepare + multimodal sidecar (held-out growth trajectory).
 metroflow native prepare-frozen . scenarios/v1/release_matrix.json valley_weekday_s7 1 5 valley.json prep.json
 metroflow native qim-mm-prepare . scenarios/v1/release_matrix.json valley_weekday_s7 valley.json arterial-high mm.json
-metroflow native qim-run valley.json 86400 day.json 28800,43200,86400 'kinematic-wave;admit=offer;wait_clock=offer;mm=mm.json'
+metroflow plan validate --root .
+metroflow run --manifest valley.json --mm mm.json --until 86400 --out day.json --digest-times 28800,43200,86400
 python -m pip install ./frontend
 metroflow-ui day.json
 ```
+
+QIM is the default run engine. Supply an explicit sidecar via `--mm`. QIM uses one simulation thread per process.
+`--checkpoint` writes a native saved state and checkpoint receipt; `--resume` continues its bound state.
+Use `--engine exact` and `metroflow plan-akm4` for historical runs and plans.
 
 No native command calls Python or silently falls back to Python science. Missing
 backend binaries fail closed. Old Python/NumPy/JAX/Torch code in src/metroflow

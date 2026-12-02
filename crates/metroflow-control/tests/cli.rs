@@ -41,7 +41,11 @@ fn native_passthrough_and_manifest_do_not_invoke_python() {
     use std::{fs, os::unix::fs::PermissionsExt};
     let p = std::env::temp_dir().join(format!("metroflow-control-cli-test-{}", std::process::id()));
     fs::create_dir(&p).unwrap();
-    for name in ["metroflow-akm-native", "metroflow-native-run"] {
+    for name in [
+        "metroflow-akm-native",
+        "metroflow-native-run",
+        "metroflow-qim-run",
+    ] {
         let f = p.join(name);
         fs::write(&f, "#!/bin/sh\nprintf '%s\\n' \"$@\"\nexit 37\n").unwrap();
         fs::set_permissions(f, fs::Permissions::from_mode(0o700)).unwrap();
@@ -77,6 +81,8 @@ fn native_passthrough_and_manifest_do_not_invoke_python() {
         "m.json",
         "--until",
         "10",
+        "--engine",
+        "exact",
         "--checkpoint",
         "s.bin",
         "--out",
@@ -95,6 +101,8 @@ fn native_passthrough_and_manifest_do_not_invoke_python() {
         "m.json",
         "--until",
         "10",
+        "--engine",
+        "exact",
         "--checkpoint",
         "s.bin",
         "--out",
@@ -103,6 +111,57 @@ fn native_passthrough_and_manifest_do_not_invoke_python() {
         "old.bin",
     ]);
     assert_eq!(a.status.code(), Some(2));
+    let a = cli(&[
+        "--bin-dir",
+        bin,
+        "run",
+        "--manifest",
+        "m.json",
+        "--mm",
+        "mm.json",
+        "--until",
+        "10",
+        "--out",
+        "r.json",
+    ]);
+    assert_eq!(a.status.code(), Some(37));
+    assert_eq!(
+        String::from_utf8_lossy(&a.stdout),
+        "m.json\n10\nr.json\n\nkinematic-wave;admit=offer;wait_clock=offer;mm=mm.json\n"
+    );
+    let a = cli(&[
+        "--bin-dir",
+        bin,
+        "run",
+        "--manifest",
+        "m.json",
+        "--mm",
+        "mm.json",
+        "--until",
+        "10",
+        "--out",
+        "r.json",
+        "--threads",
+        "4",
+    ]);
+    assert_eq!(a.status.code(), Some(2));
+    let a = cli(&[
+        "--bin-dir",
+        bin,
+        "run",
+        "--manifest",
+        "m.json",
+        "--mm",
+        "mm.json",
+        "--until",
+        "10",
+        "--out",
+        "r.json",
+        "--checkpoint",
+        "s.qim",
+    ]);
+    assert_eq!(a.status.code(), Some(37));
+    assert_eq!(String::from_utf8_lossy(&a.stdout),"--save\nm.json\n10\nkinematic-wave;admit=offer;wait_clock=offer;mm=mm.json\ns.qim\nr.json\n");
     fs::remove_dir_all(p).unwrap();
 }
 
@@ -110,7 +169,7 @@ fn native_passthrough_and_manifest_do_not_invoke_python() {
 fn akm4_active_ledger_is_scoped_and_not_release() {
     let root = root();
     let s = root.to_str().unwrap();
-    let r = cli(&["plan", "next", "--root", s]);
+    let r = cli(&["plan-akm4", "next", "--root", s]);
     assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
     let x: serde_json::Value = serde_json::from_slice(&r.stdout).unwrap();
     assert_eq!(x["plan_id"], "METROFLOW-AKM4");
@@ -259,7 +318,7 @@ fn akm4_cycle09_active_and_prior_readable() {
     let root = root();
     let s = root.to_str().unwrap();
     for (cmd, id) in [
-        ("plan", "09"),
+        ("plan-akm4", "09"),
         ("plan-akm4-eighth", "08"),
         ("plan-akm4-seventh", "07"),
         ("plan-akm4-sixth", "06"),
@@ -275,4 +334,15 @@ fn akm4_cycle09_active_and_prior_readable() {
         assert_eq!(x["cycle_id"], id);
         assert_eq!(x["release_accepted"], false);
     }
+}
+
+#[test]
+fn primary_qim_contract_and_historical_exact_are_distinct() {
+    let p = root();
+    let r = cli(&["plan", "validate", "--root", p.to_str().unwrap()]);
+    assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
+    let v: serde_json::Value = serde_json::from_slice(&r.stdout).unwrap();
+    assert_eq!(v["plan_id"], "METROFLOW-QIM-KW-PRIMARY");
+    assert_eq!(v["original_v03"], "SUPERSEDED_HISTORICAL_BLOCKED");
+    assert_eq!(v["release_accepted"], false);
 }

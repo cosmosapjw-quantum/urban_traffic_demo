@@ -1,6 +1,6 @@
 //! First-party native control entry point. All physical calculation stays in
 //! the existing Rust backends. No Python subprocess or implicit fallback.
-use metroflow_control::{compare, inventory, plan, plan4, require, Result};
+use metroflow_control::{compare, inventory, plan, plan4, qim_plan, require, Result};
 use serde_json::{json, Value};
 use std::{
     collections::BTreeMap,
@@ -163,8 +163,9 @@ fn root_arg(a: &[String]) -> Result<PathBuf> {
 }
 fn list(dir: &Path) -> Value {
     json!({"schema":"metroflow_native_capabilities_v1","control_language":"Rust","python_runtime_dependency":"none",
-        "plan_authority":match std::fs::read_to_string("docs/akm4/ACTIVE_CYCLE").as_deref() {Ok("09\n")=>Some("docs/akm4/cycles/09/PLAN.json"),Ok("08\n")=>Some("docs/akm4/cycles/08/PLAN.json"),Ok("07\n")=>Some("docs/akm4/cycles/07/PLAN.json"),Ok("06\n")=>Some("docs/akm4/cycles/06/PLAN.json"),Ok("05\n")=>Some("docs/akm4/cycles/05/PLAN.json"),Ok("04\n")=>Some("docs/akm4/cycles/04/PLAN.json"),Ok("03\n")=>Some("docs/akm4/cycles/03/PLAN.json"),Ok("02\n")=>Some("docs/akm4/cycles/02/PLAN.json"),Err(e) if e.kind()==std::io::ErrorKind::NotFound=>Some(if Path::new("docs/akm4/PLAN.json").is_file() {"docs/akm4/PLAN.json"} else {"docs/akm3/PLAN.json"}),_=>None},"release_authority":"docs/v1/PLAN.json","default_manifest_engine":"exact",
-        "akm3_integrated_city_solver":"NOT_IMPLEMENTED","original_v03":"BLOCKED_UNCHANGED","frontend":"optional Python display only",
+        "plan_authority":qim_plan::AUTHORITY,"release_authority":qim_plan::AUTHORITY,
+        "default_manifest_engine":"qim","default_qim_spec":qim_plan::DEFAULT_SPEC,
+        "original_v03":"SUPERSEDED_HISTORICAL_BLOCKED","historic_plan_command":"plan-akm4","frontend":"optional Python display only",
         "backends":BACKENDS.iter().map(|(k,v)|json!({"alias":k,"binary":v,"present":dir.join(v).is_file()})).collect::<Vec<_>>()})
 }
 fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
@@ -179,6 +180,9 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
         "--resume",
         "--prior-receipt",
         "--source-sha256",
+        "--mm",
+        "--spec",
+        "--digest-times",
     ];
     for a in args.chunks(2) {
         require(a.len()==2&&keys.contains(&a[0].as_str()),"invalid manifest argument; use --manifest --until --checkpoint --out [--threads --engine --resume --prior-receipt --source-sha256]")?;
@@ -190,7 +194,6 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
     let get = |k: &str| m.get(k).copied().ok_or_else(|| format!("missing {k}"));
     let manifest = get("--manifest")?;
     let until = get("--until")?;
-    let chk = get("--checkpoint")?;
     let out = get("--out")?;
     let end = until.parse::<f64>().map_err(|_| "invalid --until")?;
     require(end.is_finite() && end >= 0., "invalid physical horizon")?;
@@ -199,7 +202,61 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
         threads.parse::<usize>().is_ok_and(|n| n > 0),
         "invalid thread count",
     )?;
-    let engine = m.get("--engine").copied().unwrap_or("exact");
+    let engine = m.get("--engine").copied().unwrap_or("qim");
+    if engine == "qim" {
+        require(
+            threads == "1",
+            "QIM currently supports one simulation thread per process",
+        )?;
+        require(end > 0., "QIM requires positive horizon")?;
+        require(
+            m.get("--prior-receipt").is_none() && m.get("--source-sha256").is_none(),
+            "QIM checkpoint binding is verified by its native decoder",
+        )?;
+        let mm = get("--mm")?;
+        let spec = m.get("--spec").copied().unwrap_or(qim_plan::DEFAULT_SPEC);
+        require(
+            !spec.contains("mm=") && !mm.contains(';') && !spec.is_empty(),
+            "invalid QIM spec or sidecar",
+        )?;
+        let spec = format!("{spec};mm={mm}");
+        let args: Vec<String> = match (m.get("--resume").copied(), m.get("--checkpoint").copied()) {
+            (Some(_), Some(_)) => return Err("QIM resume does not save a second checkpoint".into()),
+            (Some(resume), None) => {
+                require(
+                    m.get("--digest-times").is_none(),
+                    "QIM resume records final state digest",
+                )?;
+                ["--resume", manifest, resume, until, &spec, out]
+                    .map(str::to_owned)
+                    .to_vec()
+            }
+            (None, Some(checkpoint)) => {
+                require(
+                    m.get("--digest-times").is_none(),
+                    "QIM save records checkpoint digest",
+                )?;
+                ["--save", manifest, until, &spec, checkpoint, out]
+                    .map(str::to_owned)
+                    .to_vec()
+            }
+            (None, None) => [
+                manifest,
+                until,
+                out,
+                m.get("--digest-times").copied().unwrap_or(""),
+                &spec,
+            ]
+            .map(str::to_owned)
+            .to_vec(),
+        };
+        return launch(dir, "qim-run", &args);
+    }
+    require(
+        m.get("--mm").is_none() && m.get("--spec").is_none() && m.get("--digest-times").is_none(),
+        "QIM options require --engine qim",
+    )?;
+    let chk = get("--checkpoint")?;
     require(
         ["exact", "akm", "hybrid", "interface", "pilot", "cohort"].contains(&engine),
         "unknown or not implemented engine; AKM3 integrated city is planned",
@@ -258,7 +315,7 @@ fn run() -> Result<u8> {
     }
     match a.first().map(String::as_str) {
         None | Some("help" | "--help" | "-h") => {
-            println!("metroflow [--bin-dir DIR] capabilities\nmetroflow plan validate|next|render [--root REPO]\nmetroflow plan-akm4-first|plan-akm4-second|plan-akm4-third|plan-akm4-fourth|plan-akm4-fifth|plan-akm4-sixth|plan-akm4-seventh|plan-akm4-eighth|plan-akm3 validate|next|render [--root REPO]\nmetroflow native list|ALIAS [ARGS...]\nmetroflow run --manifest FILE --until SECONDS --checkpoint FILE --out FILE [--threads N --engine exact|akm|hybrid|interface|pilot|cohort]\nmetroflow inventory [--root REPO]\nmetroflow compare-v1-report DIRECTORY");
+            println!("metroflow [--bin-dir DIR] capabilities\nmetroflow plan validate|next|render [--root REPO]\nmetroflow plan-akm4|plan-akm4-first|plan-akm4-second|plan-akm4-third|plan-akm4-fourth|plan-akm4-fifth|plan-akm4-sixth|plan-akm4-seventh|plan-akm4-eighth|plan-akm3 validate|next|render [--root REPO]\nmetroflow native list|ALIAS [ARGS...]\nmetroflow run --manifest FILE --mm SIDECAR --until SECONDS --out FILE [--checkpoint FILE | --resume FILE] [--spec LAW] [--digest-times CSV]\nmetroflow run --engine exact|akm|hybrid|interface|pilot|cohort --manifest FILE --until SECONDS --checkpoint FILE --out FILE [--threads N]\nmetroflow inventory [--root REPO]\nmetroflow compare-v1-report DIRECTORY");
             Ok(0)
         }
         Some("capabilities") if a.len() == 1 => {
@@ -266,12 +323,14 @@ fn run() -> Result<u8> {
             Ok(0)
         }
         Some(
-            "plan" | "plan-akm3" | "plan-akm4-first" | "plan-akm4-second" | "plan-akm4-third"
-            | "plan-akm4-fourth" | "plan-akm4-fifth" | "plan-akm4-sixth" | "plan-akm4-seventh"
-            | "plan-akm4-eighth",
+            "plan" | "plan-qim" | "plan-akm4" | "plan-akm3" | "plan-akm4-first"
+            | "plan-akm4-second" | "plan-akm4-third" | "plan-akm4-fourth" | "plan-akm4-fifth"
+            | "plan-akm4-sixth" | "plan-akm4-seventh" | "plan-akm4-eighth",
         ) if a.len() >= 2 => {
             let root = root_arg(&a[2..])?;
-            let r = if a[0] == "plan-akm4-first" {
+            let r = if matches!(a[0].as_str(), "plan" | "plan-qim") {
+                qim_plan::command(&root, &a[1])?
+            } else if a[0] == "plan-akm4-first" {
                 plan4::command_first(&root, &a[1])?
             } else if a[0] == "plan-akm4-second" {
                 plan4::command_second(&root, &a[1])?
@@ -287,7 +346,7 @@ fn run() -> Result<u8> {
                 plan4::command_seventh(&root, &a[1])?
             } else if a[0] == "plan-akm4-eighth" {
                 plan4::command_eighth(&root, &a[1])?
-            } else if a[0] == "plan"
+            } else if a[0] == "plan-akm4"
                 && (root.join("docs/akm4/PLAN.json").is_file()
                     || root.join("docs/akm4/ACTIVE_CYCLE").exists())
             {
