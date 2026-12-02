@@ -1,0 +1,229 @@
+{
+  "candidate_spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live",
+  "cases": [
+    {
+      "access_audit": {
+        "passed": true,
+        "records": 3,
+        "sha256": "ed46ac25005ded8c7cd9691ecc60b2569b6503a5b8e2e699a58da242e994a2e6",
+        "violations": 0
+      },
+      "case": "valley_weekday_s7",
+      "full_runs": [
+        {
+          "access_sha256": "da1babef19413ef7b166ee2ac9187bc9ae02c4fc84017cc6e8c798726d391f0e",
+          "day_sha256": "31c63173c521a2038b9a92d2b5384ef60242c8a262640cbdd855795df8a267f1",
+          "passed": true,
+          "peak_rss_bytes": 641077248,
+          "repeat": 0,
+          "state_hashes": [
+            "78810bb89108a8676f8f3c74ec359256d7d72049ba0afa02323bb7f7d84cfe22",
+            "d2b2bcd782cf3df953c0aeeca58a01ac3d7a918b731dec025d72149192c41061",
+            "076c76f1df8f5a8c8d45f3dc84b0fccae06fa0e5625aa4f39f58b44a703ab285"
+          ],
+          "time_s": 86400,
+          "wall_s": 72.92757901
+        },
+        {
+          "access_sha256": "da1babef19413ef7b166ee2ac9187bc9ae02c4fc84017cc6e8c798726d391f0e",
+          "day_sha256": "fc08b165e1dae91a808d5cc400bf7e49d7ebc3b2278ef0f08a234ce893be3172",
+          "passed": true,
+          "peak_rss_bytes": 643006464,
+          "repeat": 1,
+          "state_hashes": [
+            "78810bb89108a8676f8f3c74ec359256d7d72049ba0afa02323bb7f7d84cfe22",
+            "d2b2bcd782cf3df953c0aeeca58a01ac3d7a918b731dec025d72149192c41061",
+            "076c76f1df8f5a8c8d45f3dc84b0fccae06fa0e5625aa4f39f58b44a703ab285"
+          ],
+          "time_s": 86400,
+          "wall_s": 36.78766423
+        },
+        {
+          "access_sha256": "da1babef19413ef7b166ee2ac9187bc9ae02c4fc84017cc6e8c798726d391f0e",
+          "day_sha256": "8141f778684adbc4aeb705256730db6dce9bffba4f735eea403c2cb35d50f6b0",
+          "passed": true,
+          "peak_rss_bytes": 642539520,
+          "repeat": 2,
+          "state_hashes": [
+            "78810bb89108a8676f8f3c74ec359256d7d72049ba0afa02323bb7f7d84cfe22",
+            "d2b2bcd782cf3df953c0aeeca58a01ac3d7a918b731dec025d72149192c41061",
+            "076c76f1df8f5a8c8d45f3dc84b0fccae06fa0e5625aa4f39f58b44a703ab285"
+          ],
+          "time_s": 86400,
+          "wall_s": 37.867429021
+        }
+      ],
+      "inputs": {
+        "manifest_dt10_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+        "manifest_dt2_5_sha256": "545f919d245ff4d3a79566ca619fb1194e4bec0e3e051085b378814c8fecc7b7",
+        "manifest_dt5_sha256": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+        "mm_dt10_sha256": "b40e50267a782a969a39cd4120ff805b53f5f845622f0ca01fe8eca6a5868d52",
+        "mm_dt2_5_sha256": "dd7d03d2307ab9108fc5d543c3094cdbc42e8466193cc1705980c7bb276ee4c1",
+        "mm_dt5_sha256": "2672a9744bb3105e34babeb2eaea82fc1fab06ac1419b87e09dd22bf258bbe6e"
+      },
+      "refinement": {
+        "pairs": [
+          {
+            "curve": {
+              "cumulative_sinks": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  868.0,
+                  10369.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  881.0,
+                  10371.0
+                ]
+              ],
+              "denominator_full_day_vehicles": 73690.0,
+              "max_absolute_fraction": 0.00017641471027276428,
+              "passed": true,
+              "tolerance": 0.02
+            },
+            "means": {
+              "outward_release_to_completion": {
+                "counts": [
+                  7869,
+                  7868
+                ],
+                "difference_s": 0.11581892332708321,
+                "means_s": [
+                  585.1999111369398,
+                  585.3157300602669
+                ],
+                "passed": true,
+                "tolerance_s": 11.706314601205339
+              },
+              "return_release_to_completion": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": true,
+                "status": "NA_NO_COMPLETION_IN_BOTH"
+              },
+              "road_offer_to_exit": {
+                "counts": [
+                  7869,
+                  7868
+                ],
+                "difference_s": 0.08064513687338604,
+                "means_s": [
+                  357.65752507758947,
+                  357.73817021446285
+                ],
+                "passed": true,
+                "tolerance_s": 7.154763404289257
+              }
+            },
+            "passed": true
+          },
+          {
+            "curve": {
+              "cumulative_sinks": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  881.0,
+                  10371.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  889.0,
+                  10377.0
+                ]
+              ],
+              "denominator_full_day_vehicles": 73690.0,
+              "max_absolute_fraction": 0.0001085628986293934,
+              "passed": true,
+              "tolerance": 0.02
+            },
+            "means": {
+              "outward_release_to_completion": {
+                "counts": [
+                  7868,
+                  7868
+                ],
+                "difference_s": 0.04794135444365111,
+                "means_s": [
+                  585.3157300602669,
+                  585.3636714147106
+                ],
+                "passed": true,
+                "tolerance_s": 11.707273428294211
+              },
+              "return_release_to_completion": {
+                "counts": [
+                  0,
+                  0
+                ],
+                "passed": true,
+                "status": "NA_NO_COMPLETION_IN_BOTH"
+              },
+              "road_offer_to_exit": {
+                "counts": [
+                  7868,
+                  7868
+                ],
+                "difference_s": 0.047941354443423734,
+                "means_s": [
+                  357.73817021446285,
+                  357.7861115689063
+                ],
+                "passed": true,
+                "tolerance_s": 7.1557222313781255
+              }
+            },
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "restart": {
+        "checkpoint_s": 28800,
+        "checkpoint_sha256": "78810bb89108a8676f8f3c74ec359256d7d72049ba0afa02323bb7f7d84cfe22",
+        "end_s": 86400,
+        "final_state_sha256": "076c76f1df8f5a8c8d45f3dc84b0fccae06fa0e5625aa4f39f58b44a703ab285",
+        "passed": true,
+        "resume_receipt_sha256": "9a1d2f88b97bc55d8145a23b628cdabbe8b327f3de2686a65c94f9ab11baacfc",
+        "save_receipt_sha256": "40d176ef9b4c1bdac9b5de1f51b654da9159b1448435296a6c1745c211893734"
+      },
+      "status": "VERIFIED_SCOPED"
+    }
+  ],
+  "executables": {
+    "metroflow-frozen-prepare": "b735f236eb269d77d9bb505a3d41f5ddf56a049d3fb8a1ba20cd610cefc84721",
+    "metroflow-qim-access-audit": "0c4c35956700d017a4b12077068e303e5d0c6d05431e71ca18220004896ced04",
+    "metroflow-qim-mm-prepare": "797dab164dae1a0d6249129f5c8b9bb5ce4fb30a2de89d354786c5acc4a222eb",
+    "metroflow-qim-run": "839c7c08083df451e02d134c8c8f9decfaa47496ad1c09520e79e5c43be2a45d"
+  },
+  "input_identity_unchanged": true,
+  "matrix_sha256": "1eb90b60d260feff915b785ed4d425dde0bcc1601ad3ad8200640c73d765655a",
+  "original_exact_credit": 0,
+  "plan_sha256": "8f03a79b8f1582bafe923723f4403b9f315f860da8ef4813b431c7209a0af95d",
+  "release_accepted": false,
+  "schema": "metroflow_qim_acceptance_v1",
+  "scope": "valley_weekday_s7",
+  "status": "VERIFIED_SCOPED"
+}
