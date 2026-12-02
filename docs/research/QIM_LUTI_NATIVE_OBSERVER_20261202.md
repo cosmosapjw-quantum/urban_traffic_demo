@@ -43,3 +43,7 @@ Complete theory with constructive conditional proofs above. Exact state/demand a
 ## C1. Baseline and additional independent checks
 
 Baseline binary and inputs pinned in baseline.sha256. Actual Valley C3 epoch 3 day, 86,400 s, dt=5 s, 8 GiB AS and one worker. The independent reviewer scanned 260 files and 56,680 positive rows. For p=C/R and q in [0,1] with q=0 when incomplete, Cauchy gives (sum q)^2<=C sum q^2; q^2<=q gives mu^2(1/p-1)<=Var(q)<=mu(1-mu). Zero completed implies zero mean and variance. All 56,680 rows satisfy the bounds and median rank checks at 1e-12. Minimum lower-bound slack .00447107217405, minimum upper-bound slack .132230149628. Same person scores (0,0,1,1) clustered as singletons or pairs have unequal independent-cluster sandwich variances, so current aggregate records cannot recover occupancy clustering.
+
+## C6–C7. Native implementation and real-day parity
+
+Release tests: 43 passed, 2 ignored, 378 filtered. A fixture with one completed out of three requested, a sparse no-request block and malformed variants exercises the proof conditions. On the matched Valley epoch-3 day both full accessibility JSON files and all recorded physical state digests matched byte-for-byte; persons, vehicles and multimodal receipt fields also agree. One measured old/new day yielded 13.0855/12.9567 s and 641691648/641630208 B RSS. This single pair under shared host load does not resolve end-to-end performance. The clone omission is an analytic reduction of per-origin temporary payload and the fused observer preserves the sorted accumulator sequence.
