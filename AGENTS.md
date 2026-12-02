@@ -1,4 +1,9 @@
 # MetroFlow 실행 지침
+
+## QIM-KW primary authority (2026-12-02 user activation)
+- docs/qim/PLAN.json and docs/qim/RESEARCH_SSOT_KO.md are the current scientific and product-development authority. The user explicitly authorized supersession; QIM-KW is the primary model. New candidate acceptance requires its own scoped receipts. Release and main remain separate user decisions.
+- All material below records earlier authority or historical constraints. Original exact V03 is SUPERSEDED with preserved BLOCKED evidence: 0/9 full days, 0/3 refinements, Valley 25,760 s. Preserve all historical PLAN files and old checkpoints byte-identically.
+- Development continues in Rust backend and Python frontend only under the new plan. Existing explicit historical commands remain reproducible.
 ## AKM4 execution authority (2026-11-30 user activation)
 - docs/akm4/RESEARCH_SSOT_KO.md and docs/akm4/PLAN.json govern this research branch. AKM3 remains historical. No original acceptance or release promotion. Rust-only scientific runtime and Python frontend-only boundary remain binding.
 

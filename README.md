@@ -3,28 +3,21 @@
 Metroflow는 결정론적 합성 도시, mesoscopic link/node flow, 동적 경로 탐색,
 active agents, replay 및 지연 도시발전 연구용 프로토타입이다.
 
-**현재 실행 권위 (AKM 3.0.0, 2026-11-29): Rust backend, Python frontend only.**
-과학 정본은 [AKM3 SSOT](docs/akm3/RESEARCH_SSOT_KO.md) 및 [native DAG](docs/akm3/PLAN.json)이다.
-[상세 노드 계획](docs/akm3/NODES_KO.md), [Rust 전환 현황](docs/akm3/MIGRATION_KO.md).
-원래 제품 수용은 docs/v1/PLAN.json이며 AKM1/2는 불변 역사 자료다.
-연결100000명 86400초, 7200s/8GiB 목표; 현재 V03 BLOCKED, 실제 24h 미완주.
-새 AKM3 통합 도시 solver는 연구 예정이며 기존 exact Rust가 manifest 기본 실행이다.
+**현재 실행 권위 (QIM-KW Primary v1.0.0, 2026-12-02): Rust backend, Python frontend only.**
+[과학 정본](docs/qim/RESEARCH_SSOT_KO.md)과 [활성 수용 계획](docs/qim/PLAN.json)을 따른다.
+원본 exact V03은 역사적 참조 모형으로 보존하며, 25,760 s의 미완주 기록과 이전 수용 계약은
+변경 없이 유지한다. QIM-KW는 100,000명 세 도시 실제 24h replay 기반의 개발 엔진이다.
+새 후보 수용과 제품 release는 별도 판정한다.
 
 ```sh
-# Default build has no Python extension feature.
 cargo build --release --workspace --bins
 export PATH="$PWD/target/release:$PATH"
-metroflow plan validate --root .
-metroflow plan next --root .
-metroflow native list
-metroflow native city generate scenarios/v1/release_matrix.json valley_weekday_s7 4 10 run-city corridor valley 8000 42
-metroflow native calendar-audit run-city/manifest.json
-metroflow run --manifest run-city/manifest.json --until 10 --threads 4 --checkpoint run-city/state.bin --out run-city/run.json
-# G11 archived terminal analysis (not a new trajectory).
-metroflow native g11 .
-# Optional standalone Python frontend, standard library only.
+# Native prepare + multimodal sidecar (held-out growth trajectory).
+metroflow native prepare-frozen . scenarios/v1/release_matrix.json valley_weekday_s7 1 5 valley.json prep.json
+metroflow native qim-mm-prepare . scenarios/v1/release_matrix.json valley_weekday_s7 valley.json arterial-high mm.json
+metroflow native qim-run valley.json 86400 day.json 28800,43200,86400 'kinematic-wave;admit=offer;wait_clock=offer;mm=mm.json'
 python -m pip install ./frontend
-metroflow-ui run-city/run.json
+metroflow-ui day.json
 ```
 
 No native command calls Python or silently falls back to Python science. Missing
