@@ -598,12 +598,25 @@ pub fn prepare_lineage(
         if bs["city_identity"].as_str() != Some(city.identity.as_str()) {
             return Err(bad("lineage: the base manifest is not of the frozen city"));
         }
-        if growth["status"].as_str() != Some("APPLIED") || growth["next_city_identity"] != st["city_identity"] {
+        // One growth summary, or a multi-epoch chain `{"chain": [epoch 1, ..., epoch n]}` of APPLIED
+        // steps, each starting from the city the previous one produced (qim-luti-v1).
+        let chain: Vec<&Value> = match growth.get("chain").and_then(|c| c.as_array()) {
+            Some(c) if !c.is_empty() => c.iter().collect(),
+            Some(_) => return Err(bad("lineage: empty growth chain")),
+            None => vec![growth],
+        };
+        for (k, g) in chain.iter().enumerate() {
+            if g["status"].as_str() != Some("APPLIED") || (k > 0 && g["city_identity"] != chain[k - 1]["next_city_identity"]) {
+                return Err(bad("lineage: the growth chain is not a sequence of applied steps"));
+            }
+        }
+        let (first, last) = (chain[0], chain[chain.len() - 1]);
+        if last["next_city_identity"] != st["city_identity"] {
             return Err(bad("lineage: the growth step did not produce this manifest's city"));
         }
         // ... and it started from the frozen city (D08's native snapshot identity of the case)
         let (_, start) = native_snapshot(root, case, matrix)?;
-        if growth["city_identity"].as_str() != Some(start.identity.as_str()) {
+        if first["city_identity"].as_str() != Some(start.identity.as_str()) {
             return Err(bad("lineage: the growth step did not start from the frozen city"));
         }
         for k in ["link_ids", "route_arcs", "route_costs", "groups", "allowed_turns", "classes", "class_names", "incoming", "corridors", "corridor_routes"] {
@@ -615,9 +628,15 @@ pub fn prepare_lineage(
         if manifest_doors(bs, &ix)? != manifest_doors(st, &ix)? {
             return Err(bad("lineage: block doors differ from the frozen city"));
         }
-        lineage_json = json!({"base_city_identity": city.identity, "base_manifest_static_identity": bs["identity"],
-            "growth_summary_sha256": frozen_city::hash(&serde_json::to_vec(growth).map_err(je)?),
-            "growth_model": growth["growth_model"], "next_city_identity": st["city_identity"]});
+        lineage_json = if growth.get("chain").is_some() {
+            let shas = chain.iter().map(|g| serde_json::to_vec(g).map(|v| frozen_city::hash(&v)).map_err(je)).collect::<CoreResult<Vec<_>>>()?;
+            json!({"base_city_identity": city.identity, "base_manifest_static_identity": bs["identity"], "epochs": chain.len(),
+                "chain_sha256": shas, "growth_model": last["growth_model"], "next_city_identity": st["city_identity"]})
+        } else {
+            json!({"base_city_identity": city.identity, "base_manifest_static_identity": bs["identity"],
+                "growth_summary_sha256": frozen_city::hash(&serde_json::to_vec(growth).map_err(je)?),
+                "growth_model": growth["growth_model"], "next_city_identity": st["city_identity"]})
+        };
     }
     let layer: HashMap<&str, u32> = raw.roadmap.nodes.iter().map(|n| (n.id.as_str(), n.layer)).collect();
     let mut rnodes: Vec<&RNode> = raw.roadmap.nodes.iter().collect();

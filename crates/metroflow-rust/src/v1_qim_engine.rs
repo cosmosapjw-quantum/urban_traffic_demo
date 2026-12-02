@@ -1944,6 +1944,8 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
     let mut cfg = QimRunConfig::parse(law)?;
     let mm_input = cfg.load_mm(&manifest)?;
     let mm_manifest = mm_input.as_ref().map(|_| manifest.clone());
+    let binding = serde_json::json!({"manifest_static_identity": manifest["static"]["identity"],
+        "city_identity": manifest["calendar"]["city_identity"], "model_identity": cfg.identity(), "run_spec": cfg.canonical()});
     let mut routing = QimRouting::from_manifest(&manifest)?;
     // Route choice, or link-cost observation for the exports: METROFLOW_QIM_OD_TIMES=t1,t2,...
     // with METROFLOW_QIM_OD_OUT=path (time-dependent OD costs between route origins and
@@ -2071,7 +2073,9 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
             std::fs::write(&p, q.mm_trips_csv()).map_err(|e| bad(e.to_string()))?;
         }
         if let Ok(p) = std::env::var("METROFLOW_QIM_ACCESS_OUT") {
-            let out = serde_json::json!({"snapshots": q.mm.as_ref().map(|m| m.access_rows.clone()), "realized": realized,
+            let mut binding = binding.clone();
+            binding["end_s"] = serde_json::json!(q.road_state.t);
+            let out = serde_json::json!({"binding": binding, "full": q.mm_full_access(), "snapshots": q.mm.as_ref().map(|m| m.access_rows.clone()), "realized": realized,
                 "budgets_s": [1800., 2700.], "tau_s": 1200., "measures": "per mode [cumulative jobs within 1800 s, within 2700 s, sum of jobs x exp(-cost/1200 s)]"});
             std::fs::write(&p, serde_json::to_vec(&out).map_err(|e| bad(e.to_string()))?).map_err(|e| bad(e.to_string()))?;
         }

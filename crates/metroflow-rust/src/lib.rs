@@ -1339,6 +1339,8 @@ pub mod causal_routing;
 #[cfg(feature="native-cli")]
 pub mod lagged_growth;
 #[cfg(feature="native-cli")]
+pub mod qim_luti;
+#[cfg(feature="native-cli")]
 mod terrain_validation;
 #[cfg(feature="native-cli")]
 pub mod feedback_audit;
