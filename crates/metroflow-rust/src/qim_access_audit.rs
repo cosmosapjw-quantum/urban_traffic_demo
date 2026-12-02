@@ -1,0 +1,161 @@
+//! Full-denominator access receipt audit. All counts are integral people.
+use serde::{Deserialize, Serialize};
+use std::collections::HashSet;
+use std::io::Read;
+
+const COUNT_MAX: u64 = 1 << 53;
+const TOL: f64 = 1e-12;
+const FATES: usize = 6;
+
+#[derive(Deserialize)]
+struct Record {
+    full: Full,
+}
+#[derive(Deserialize)]
+struct Full {
+    schema: String,
+    end_s: f64,
+    tau_s: f64,
+    budgets_s: [f64; 2],
+    total_opportunities: f64,
+    rows: Vec<Row>,
+    totals: Counts,
+}
+#[derive(Deserialize, Default)]
+struct Counts {
+    requested: f64,
+    completed: Option<f64>,
+    unreachable: Option<f64>,
+    unfinished: Option<f64>,
+    unsupported: Option<f64>,
+    stranded: Option<f64>,
+}
+#[derive(Deserialize)]
+struct Row {
+    block: String,
+    residents: f64,
+    no_observation: bool,
+    #[serde(flatten)]
+    counts: Counts,
+    within_budget: Option<[f64; 2]>,
+    impedance_mean: Option<f64>,
+    impedance_se: Option<f64>,
+    median_full_s: Option<f64>,
+    conditional_mean_s: Option<f64>,
+    completion_probability: Option<f64>,
+    budget_probability: Option<[f64; 2]>,
+}
+
+fn count(x: f64) -> Result<u64, String> {
+    if !x.is_finite() || x < 0.0 || x > COUNT_MAX as f64 || x.fract() != 0.0 {
+        return Err(format!("invalid person count {x}"));
+    }
+    Ok(x as u64)
+}
+
+fn counts(c: &Counts, sparse: bool) -> Result<[u64; FATES], String> {
+    let mut v = [0; FATES];
+    v[0] = count(c.requested)?;
+    for (out, x) in v[1..].iter_mut().zip([c.completed,c.unreachable,c.unfinished,c.unsupported,c.stranded]) {
+        *out = match x {
+            Some(x) => count(x)?,
+            None if sparse => 0,
+            None => return Err("missing fate count".into()),
+        };
+    }
+    if v[0] != v[1..5].iter().sum::<u64>() || v[5] > v[3] {
+        return Err("fate conservation or stranded subset".into());
+    }
+    Ok(v)
+}
+
+fn add(a: &mut u64, b: u64) -> Result<(), String> {
+    *a = a.checked_add(b).filter(|&n| n <= COUNT_MAX).ok_or("aggregate count out of range")?;
+    Ok(())
+}
+
+fn probability(x: Option<f64>, reference: f64) -> bool {
+    x.is_some_and(|v| v.is_finite() && (v-reference).abs() <= TOL)
+}
+
+fn validate_row(row: &Row, budgets: [f64; 2]) -> Result<[u64; FATES], String> {
+    let c = counts(&row.counts, row.no_observation)?;
+    if row.no_observation != (c[0] == 0) {
+        return Err("no_observation disagrees with requested".into());
+    }
+    if row.no_observation {
+        if row.within_budget.is_some_and(|b| b != [0.0, 0.0])
+            || row.median_full_s.is_some() || row.conditional_mean_s.is_some()
+            || row.impedance_mean.is_some() || row.impedance_se.is_some()
+            || row.completion_probability.is_some() || row.budget_probability.is_some() {
+            return Err("zero-request row has an observation".into());
+        }
+        return Ok(c);
+    }
+    let b = row.within_budget.ok_or("missing budgets")?;
+    let b = [count(b[0])?, count(b[1])?];
+    if b[0] > b[1] || b[1] > c[1] {
+        return Err("budget ordering".into());
+    }
+    let r = c[0] as f64;
+    let p = c[1] as f64 / r;
+    let bp = row.budget_probability.ok_or("missing budget probability")?;
+    if !probability(row.completion_probability,p) || !probability(Some(bp[0]), b[0] as f64/r)
+        || !probability(Some(bp[1]), b[1] as f64/r) {
+        return Err("probability/denominator mismatch".into());
+    }
+    let mu = row.impedance_mean.ok_or("missing impedance")?;
+    let se = row.impedance_se.ok_or("missing impedance SE")?;
+    let var = se*se*r;
+    let lo = if p > 0.0 { mu*mu*(1.0/p-1.0) } else { 0.0 };
+    if !mu.is_finite() || !se.is_finite() || !var.is_finite() || se < 0.0
+        || mu < -TOL || mu > p+TOL || var < lo-TOL || var > mu*(1.0-mu)+TOL {
+        return Err("impedance moment bounds".into());
+    }
+    let rank = c[0].div_ceil(2);
+    match row.median_full_s {
+        Some(m) if m.is_finite() && m >= 0.0 && c[1] >= rank
+            && (0..2).all(|i| (m <= budgets[i]) == (b[i] >= rank)) => {},
+        None if c[1] < rank => {},
+        _ => return Err("full median rank/budget mismatch".into()),
+    }
+    match row.conditional_mean_s {
+        Some(m) if m.is_finite() && m >= 0.0 && c[1] > 0 => {},
+        None if c[1] == 0 => {},
+        _ => return Err("conditional mean availability".into()),
+    }
+    Ok(c)
+}
+
+#[derive(Debug, Serialize, PartialEq, Eq)]
+pub struct Summary {
+    pub rows: usize,
+    pub residents: u64,
+    pub requested: u64,
+    pub completed: u64,
+}
+
+pub fn audit(reader: impl Read) -> Result<Summary, String> {
+    let f = serde_json::from_reader::<_,Record>(reader).map_err(|e| e.to_string())?.full;
+    if f.schema != "qim_access_full_v1" || !f.end_s.is_finite() || (f.end_s-86400.0).abs()>1e-6
+        || !f.tau_s.is_finite() || f.tau_s <= 0.0
+        || !f.budgets_s.iter().all(|b| b.is_finite() && *b>=0.0) || f.budgets_s[0]>f.budgets_s[1] {
+        return Err("invalid full-day schema/time/budgets".into());
+    }
+    let jobs = count(f.total_opportunities)? as f64;
+    let mut totals = [0; FATES];
+    let mut p = 0;
+    let mut seen = HashSet::with_capacity(f.rows.len());
+    for row in &f.rows {
+        if row.block.is_empty() || !seen.insert(&row.block) {
+            return Err(format!("duplicate or missing block {}", row.block));
+        }
+        let c = validate_row(row,f.budgets_s).map_err(|e| format!("block {}: {e}",row.block))?;
+        add(&mut p,count(row.residents)?)?;
+        for (a,b) in totals.iter_mut().zip(c) { add(a,b)?; }
+    }
+    if totals != counts(&f.totals,false)? { return Err("city totals mismatch".into()); }
+    let want = (0.5*p as f64).min(jobs)+(0.2*p as f64).min(jobs);
+    if (totals[0] as f64-want).abs()>1.0+1e-9 { return Err("calendar request count mismatch".into()); }
+    Ok(Summary { rows: f.rows.len(), residents:p, requested:totals[0], completed:totals[1] })
+}

@@ -1341,6 +1341,8 @@ pub mod lagged_growth;
 #[cfg(feature="native-cli")]
 pub mod qim_luti;
 #[cfg(feature="native-cli")]
+pub mod qim_access_audit;
+#[cfg(feature="native-cli")]
 pub mod transit_plan;
 #[cfg(feature="native-cli")]
 mod terrain_validation;
