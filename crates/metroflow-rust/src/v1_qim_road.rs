@@ -92,6 +92,8 @@ pub(crate) struct QimCell {
     pub debt: f64,
     /// Next cell of the vehicle that created `debt` (cell count = sink; usize::MAX = none).
     pub debt_to: usize,
+    /// Weighted sources: storage entitlement of this cell's source in contested apportionment.
+    pub src_share: f64,
     /// v4 event-time sources: service still owed (veh) for the last source atom admitted into
     /// this cell; the source approach is busy while it is positive.
     pub src_debt: f64,
@@ -118,6 +120,7 @@ impl QimCell {
             debt_to: usize::MAX,
             src_debt: 0.,
             share: 0.,
+            src_share: 0.,
         }
     }
 }
@@ -207,11 +210,14 @@ pub(crate) struct QimConfig {
     /// offer instant, carried in `target` while the atom waits at the source; the birth (person
     /// release) stays the ledger's birth moment. false = admission eligibility from the birth.
     pub admit_offer: bool,
+    /// qim-source-weighted-v1 (spec source=weighted): a source fed by approaches competes in its
+    /// node's event loop with the node-model weights (requires event-time sources).
+    pub source_weighted: bool,
 }
 impl QimConfig {
     pub(crate) fn new(law: QimLaw) -> Self {
         Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, scale: 1.0,
-            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true, admit_offer: false }
+            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true, admit_offer: false, source_weighted: false }
     }
 }
 
@@ -226,6 +232,11 @@ pub(crate) struct QimRoadState {
     pub source_event: bool,
     pub fair_merge: bool,
     pub admit_offer: bool,
+    pub source_weighted: bool,
+    /// Weighted sources: node (index into the incoming lists) whose approaches feed each cell,
+    /// usize::MAX when none; derived from the route registry (not state), and the route count seen.
+    pub up_node: Vec<usize>,
+    pub up_routes: usize,
     pub t: f64,
     pub cells: Vec<QimCell>,
     /// Same meaning as the original RoadState totals:
@@ -284,6 +295,9 @@ impl V1Road {
             source_event: cfg.source_event,
             fair_merge: cfg.fair_merge,
             admit_offer: cfg.admit_offer,
+            source_weighted: cfg.source_weighted,
+            up_node: Vec::new(),
+            up_routes: 0,
             t,
             cells,
             totals: [0.; 7],
@@ -683,6 +697,40 @@ impl V1Road {
             }
             c.counters[4] += *distance;
         }
+        // Weighted sources: the node feeding each cell (from the route registry, refreshed when
+        // routes were added) and, per node, the cells whose sources compete in its event loop.
+        let weighted = source_event && s.source_weighted;
+        let mut node_srcs: Vec<Vec<usize>> = Vec::new();
+        if weighted {
+            let total = self.routes.len() + ext.len();
+            if s.up_node.len() != n {
+                s.up_node = vec![usize::MAX; n];
+                s.up_routes = 0;
+            }
+            if s.up_routes < total {
+                let mut down = vec![usize::MAX; n];
+                for (ni, inc) in self.incoming.iter().enumerate() {
+                    for &c in inc {
+                        down[c] = ni;
+                    }
+                }
+                for tag in s.up_routes..total {
+                    for w in self.qim_path_ext(ext, tag as u32).windows(2) {
+                        if s.up_node[w[1]] == usize::MAX {
+                            s.up_node[w[1]] = down[w[0]];
+                        }
+                    }
+                }
+                s.up_routes = total;
+            }
+            node_srcs = vec![Vec::new(); self.incoming.len()];
+            for i in 0..n {
+                let u = s.up_node[i];
+                if u != usize::MAX && (!s.cells[i].pending.is_empty() || s.cells[i].src_debt > 0.) {
+                    node_srcs[u].push(i);
+                }
+            }
+        }
         // Node service: event-driven within the step, indivisible vehicles.
         let mut position = vec![0usize; n];
         let mut incoming: Vec<Vec<(QimAtom, (f64, f64))>> = vec![Vec::new(); n];
@@ -697,7 +745,8 @@ impl V1Road {
             // node model, so departures obey d_n = max(r_n, d_{n-1} + 1/mu) and an isolated
             // vehicle passes without delay. Heads compete in order of readiness (cell index
             // breaks ties).
-            for inc in self.incoming.iter() {
+            for (ni, inc) in self.incoming.iter().enumerate() {
+                let srcs: &[usize] = if weighted { &node_srcs[ni] } else { &[] };
                 let mut cursor = 0.0f64;
                 let mut iterations = 0u64;
                 loop {
@@ -716,10 +765,29 @@ impl V1Road {
                             cands.push((ready[i][p], i));
                         }
                     }
+                    // Weighted sources: the source of cell i is a contender with key n + i, ready
+                    // at its offer (birth law: its birth), free when it owes no passage.
+                    for &i in srcs {
+                        let c = &s.cells[i];
+                        if c.src_debt > 0. {
+                            continue;
+                        }
+                        if let Some(a) = c.pending.front() {
+                            let r = ((if admit_offer { a.target } else { a.birth }) - t).max(0.);
+                            if r <= cursor {
+                                cands.push((r, n + i));
+                            }
+                        }
+                    }
                     cands.sort_by(|x, y| x.0.total_cmp(&y.0).then(x.1.cmp(&y.1)));
                     // v4: holes of the candidates' destinations that have arrived by now.
                     if holes_event {
                         for &(_, i) in &cands {
+                            if i >= n {
+                                let j = i - n;
+                                space[j] += qim_mature_until(&s.cells[j].holes, start_holes[j], &mut mat_ptr[j], t + cursor);
+                                continue;
+                            }
                             let a = s.cells[i].queue[position[i]];
                             if let Some(j) = self.qim_dest(ext, &a) {
                                 space[j] += qim_mature_until(&s.cells[j].holes, start_holes[j], &mut mat_ptr[j], t + cursor);
@@ -736,6 +804,14 @@ impl V1Road {
                     let cands: Vec<(f64, usize)> = if fair && cands.len() >= 2 {
                         let mut el: Vec<(f64, usize, usize, f64)> = Vec::new();
                         for &(r, i) in &cands {
+                            if i >= n {
+                                let j = i - n;
+                                let a = *s.cells[j].pending.front().unwrap();
+                                if receive[j] > 0. && free[j] > 1e-13 {
+                                    el.push((r, i, j, a.mass * self.qim_footprint(ext, a.tag)));
+                                }
+                                continue;
+                            }
                             if !(send_of(i) > 0.) {
                                 continue;
                             }
@@ -761,15 +837,16 @@ impl V1Road {
                             let mut out: Vec<(f64, usize)> = Vec::with_capacity(cands.len());
                             let mut emitted: Vec<usize> = Vec::new();
                             for &(r, i) in &cands {
-                                let a = s.cells[i].queue[position[i]];
-                                match self.qim_dest(ext, &a) {
+                                let dest = if i >= n { Some(i - n) } else { self.qim_dest(ext, &s.cells[i].queue[position[i]]) };
+                                match dest {
                                     Some(j) if contested.contains(&j) => {
                                         if emitted.contains(&j) {
                                             continue;
                                         }
                                         emitted.push(j);
                                         let ks = &by_dest[&j];
-                                        let wsum = sum(ks.iter().map(|&k| self.groups[el[k].1][5]));
+                                        let wt = |key: usize| if key >= n { self.groups[key - n][5] } else { self.groups[key][5] };
+                                        let wsum = sum(ks.iter().map(|&k| wt(el[k].1)));
                                         let mut room = space[j];
                                         let mut done = vec![false; ks.len()];
                                         loop {
@@ -778,8 +855,9 @@ impl V1Road {
                                                 if done[m] || room + QIM_SPACE_EPS < el[k].3 {
                                                     continue;
                                                 }
+                                                let sh = |key: usize| if key >= n { s.cells[key - n].src_share } else { s.cells[key].share };
                                                 best = match best {
-                                                    Some(b) if s.cells[el[k].1].share <= s.cells[el[ks[b]].1].share + 1e-12 => Some(b),
+                                                    Some(b) if sh(el[k].1) <= sh(el[ks[b]].1) + 1e-12 => Some(b),
                                                     _ => Some(m),
                                                 };
                                             }
@@ -788,9 +866,18 @@ impl V1Road {
                                             room = (room - el[ks[m]].3).max(0.);
                                             for &k in ks {
                                                 let c = el[k].1;
-                                                s.cells[c].share += self.groups[c][5] / wsum;
+                                                if c >= n {
+                                                    s.cells[c - n].src_share += wt(c) / wsum;
+                                                } else {
+                                                    s.cells[c].share += wt(c) / wsum;
+                                                }
                                             }
-                                            s.cells[el[ks[m]].1].share -= 1.;
+                                            let wk = el[ks[m]].1;
+                                            if wk >= n {
+                                                s.cells[wk - n].src_share -= 1.;
+                                            } else {
+                                                s.cells[wk].share -= 1.;
+                                            }
                                             out.push((el[ks[m]].0, el[ks[m]].1));
                                         }
                                     }
@@ -803,6 +890,26 @@ impl V1Road {
                         cands
                     };
                     for (r, i) in cands {
+                        if i >= n {
+                            // Weighted source admission at the loop instant: receiving budget and
+                            // whole-footprint residual storage of its cell, then one passage owed.
+                            let j = i - n;
+                            let Some(a0) = s.cells[j].pending.front().copied() else { continue };
+                            let fp = a0.mass * self.qim_footprint(ext, a0.tag);
+                            if !(receive[j] > 0.) || !(free[j] > 1e-13) || space[j] + QIM_SPACE_EPS < fp {
+                                continue;
+                            }
+                            space[j] = (space[j] - fp).max(0.);
+                            let mut a = s.cells[j].pending.pop_front().unwrap();
+                            let kc = self.qim_class(ext, &a);
+                            s.ledger[kc][2] += a.mass * (cursor - r);
+                            source_wait += a.mass * (cursor - r);
+                            a.enter = t + cursor;
+                            incoming[j].push((a, (self.classes[kc][11], self.classes[kc][7])));
+                            stats.admissions += 1;
+                            s.cells[j].src_debt = a.mass;
+                            continue;
+                        }
                         if !(send_of(i) > 0.) {
                             continue;
                         }
@@ -870,6 +977,22 @@ impl V1Road {
                             }
                         }
                     }
+                    for &j in srcs {
+                        let c = &s.cells[j];
+                        if c.src_debt > 0. {
+                            beta.insert(n + j, BTreeMap::from([(j, 1.0)]));
+                        } else if let Some(a) = c.pending.front() {
+                            let r = ((if admit_offer { a.target } else { a.birth }) - t).max(0.);
+                            if r > cursor && r < dt {
+                                future.push(r);
+                            } else if r <= cursor && holes_event && mat_ptr[j] < start_holes[j] && space[j] + QIM_SPACE_EPS < a.mass * self.qim_footprint(ext, a.tag) {
+                                let m = s.cells[j].holes[mat_ptr[j]].0 - t;
+                                if m > cursor && m < dt {
+                                    future.push(m);
+                                }
+                            }
+                        }
+                    }
                     // v4: a head that waits only for storage resumes at the arrival of the next
                     // hole of its destination (event boundary of the loop).
                     if holes_event {
@@ -890,7 +1013,7 @@ impl V1Road {
                             }
                         }
                     }
-                    let send: BTreeMap<usize, f64> = beta.keys().map(|&i| (i, send_of(i))).collect();
+                    let send: BTreeMap<usize, f64> = beta.keys().map(|&i| (i, if i >= n { receive[i - n] } else { send_of(i) })).collect();
                     let rec: BTreeMap<usize, f64> = beta
                         .values()
                         .flat_map(|b| b.keys().filter(|&&j| j < n).map(|&j| (j, if free[j] > 1e-13 { receive[j] } else { 0. })))
@@ -898,7 +1021,7 @@ impl V1Road {
                     let rates: BTreeMap<usize, f64> = if beta.is_empty() {
                         BTreeMap::new()
                     } else {
-                        self.rates(&beta, &send, &rec)?.into_iter().filter(|(_, r)| *r > 0.).collect()
+                        self.rates_w(&beta, &send, &rec, &|k| if k >= n { self.groups[k - n][5] } else { self.groups[k][5] })?.into_iter().filter(|(_, r)| *r > 0.).collect()
                     };
                     if rates.is_empty() {
                         match future.iter().copied().fold(None, |m: Option<f64>, x| Some(m.map_or(x, |y| y.min(x)))) {
@@ -922,7 +1045,7 @@ impl V1Road {
                     }
                     let mut binding: Option<usize> = None;
                     for (&i, &r) in &rates {
-                        let limit = s.cells[i].debt / r;
+                        let limit = if i >= n { s.cells[i - n].src_debt } else { s.cells[i].debt } / r;
                         if limit < h {
                             h = limit;
                             binding = Some(i);
@@ -952,6 +1075,12 @@ impl V1Road {
                         }
                     }
                     for (&i, &r) in &rates {
+                        if i >= n {
+                            let c = &mut s.cells[i - n];
+                            let left = c.src_debt - r * h;
+                            c.src_debt = if binding == Some(i) || left <= 1e-14 * c.src_debt.max(1.) { 0. } else { left };
+                            continue;
+                        }
                         let c = &mut s.cells[i];
                         let left = c.debt - r * h;
                         if binding == Some(i) || left <= 1e-14 * c.debt.max(1.) {
@@ -1172,6 +1301,15 @@ impl V1Road {
         if source_event {
             for i in 0..n {
                 if s.cells[i].pending.is_empty() && !(s.cells[i].src_debt > 0.) {
+                    continue;
+                }
+                if weighted && s.up_node[i] != usize::MAX {
+                    for a in &s.cells[i].pending {
+                        let b = ((if admit_offer { a.target } else { a.birth }) - t).max(0.);
+                        let kc = self.qim_class(ext, a);
+                        s.ledger[kc][2] += a.mass * (dt - b);
+                        source_wait += a.mass * (dt - b);
+                    }
                     continue;
                 }
                 let mut uses = std::mem::take(&mut use_ev[i]);
@@ -1626,7 +1764,9 @@ impl V1Road {
             if s.law != QimLaw::KinematicWave && !c.holes.is_empty() {
                 return Err(val("QIM holes outside the kinematic-wave law"));
             }
-            if !(c.src_debt >= 0. && c.src_debt < 1. + 1e-9) || (!whole && c.src_debt != 0.) || !c.share.is_finite() || c.share.abs() > 1e6 {
+            if !(c.src_debt >= 0. && c.src_debt < 1. + 1e-9) || (!whole && c.src_debt != 0.) || !c.share.is_finite() || c.share.abs() > 1e6
+                || !c.src_share.is_finite() || c.src_share.abs() > 1e6 || (!s.source_weighted && c.src_share != 0.)
+            {
                 return Err(val("QIM source debt or storage entitlement out of range"));
             }
             if !(c.debt >= 0. && c.debt < 1. + 1e-9) || (c.debt > 0. && c.debt_to > n) || (!whole && c.debt != 0.) {
@@ -3227,5 +3367,115 @@ mod tests {
         assert!(road.qim_step(&mut q, 10.0, vec![QimAtom { id: 1, tag: 0, offset: 0, mass: 1.0, birth: 1., target: 12., enter: 0. }], &mut |_| {}).is_err());
         let mut q = road.qim_blank_config(0.0, &c).unwrap();
         assert!(road.qim_step(&mut q, 10.0, vec![QimAtom { id: 1, tag: 0, offset: 0, mass: 1.0, birth: 5., target: 3., enter: 0. }], &mut |_| {}).is_err());
+    }
+    /// Weighted sources (qim-source-weighted-v1). A through approach (cell 0) and the source of the
+    /// next cell (cell 1, five cars of storage) both feed cell 1, which spills back from a slow
+    /// exit (cell 2). Node-first: the source takes only what the approach leaves; weighted: the two
+    /// share the scarce storage by their equal node weights. Both drain (finite demand).
+    #[test]
+    fn weighted_source_shares_a_jammed_cell() {
+        let groups = vec![vec![100.0, 14.0, 1.1, 1.1, 1e6, 1.0], vec![50.0, 14.0, 1.1, 1.1, 25.0, 1.0], vec![100.0, 14.0, 0.2, 0.2, 1e6, 1.0]];
+        let road = V1Road::new_shared_routes("qim-wsrc".into(), 10.0, groups, vec![None; 3], vec![vec![0, 1, 2], vec![1, 2]], vec![(0, 0), (1, 0)],
+            vec![car_class()], vec![vec![0], vec![1], vec![2]], vec![], 10_000_000, Some(10_000_000), true).unwrap();
+        let mut shares = Vec::new();
+        for weighted in [false, true] {
+            let mut c = cfg(QimLaw::KinematicWave, QimAdmission::WholeFootprint);
+            c.source_weighted = weighted;
+            let mut q = road.qim_blank_config(0.0, &c).unwrap();
+            let mut order: Vec<u32> = Vec::new();
+            let mut exits = 0;
+            for step in 0..3000 {
+                let os: Vec<QimAtom> = if step == 0 {
+                    (0..120u32).map(|k| QimAtom { id: k + 1, tag: k % 2, offset: 0, mass: 1.0, birth: 0., target: 0., enter: 0. }).collect()
+                } else {
+                    vec![]
+                };
+                road.qim_step(&mut q, 10.0, os, &mut |e| {
+                    if e.from == 1 {
+                        order.push(e.atom.tag);
+                    }
+                    if e.to.is_none() {
+                        exits += 1;
+                    }
+                })
+                .unwrap();
+                road.qim_check(&q).unwrap();
+            }
+            assert_eq!(exits, 120, "finite demand drains (weighted = {weighted})");
+            let src_first40 = order.iter().take(40).filter(|&&g| g == 1).count();
+            shares.push(src_first40);
+        }
+        println!("WEIGHTED_SOURCE first 40 leaving the jammed cell from the source: node-first {}, weighted {}", shares[0], shares[1]);
+        assert!(shares[1] >= 15 && shares[1] <= 25, "weighted: about half, got {}", shares[1]);
+        assert!(shares[0] < shares[1], "node-first gives the source less");
+    }
+
+    /// Rings with sources on the ring cells (each ring cell is fed by the previous ring cell and a
+    /// feeder; its own source competes at that node under source=weighted). Whole-footprint
+    /// admission must end drained or in a physical gridlock cycle, never in a reservation deadlock.
+    #[test]
+    fn g0_ring_weighted_sources_have_no_reservation_deadlock() {
+        let seeds: u64 = std::env::var("QIM_G0_SEEDS").ok().and_then(|x| x.parse().ok()).unwrap_or(200);
+        let mut counts: BTreeMap<String, usize> = BTreeMap::new();
+        for seed in 0..seeds {
+            let mut st = 0x9e37_79b9_7f4a_7c15u64 ^ seed.wrapping_mul(0x2545_f491_4f6c_dd1d);
+            let r = 2 + lcg_next(&mut st, 3) as usize;
+            let classes = if lcg_next(&mut st, 2) == 1 { vec![car_class(), truck_class()] } else { vec![car_class()] };
+            let fpmax = if classes.len() == 2 { 12.0 } else { 5.0 };
+            let ring_storage = fpmax + 2.5 * lcg_next(&mut st, 9) as f64;
+            let len = 40.0 + 20.0 * lcg_next(&mut st, 4) as f64;
+            let hops = 1 + lcg_next(&mut st, r as u64) as usize;
+            let n = 3 * r;
+            let groups: Vec<Vec<f64>> = (0..n).map(|i| vec![len, 14.0, 1.1, 1.1, if i < r { ring_storage } else { 1e6 }, 1.0 + lcg_next(&mut st, 3) as f64]).collect();
+            let mut paths = Vec::new();
+            for k in 0..r {
+                for d in 1..=hops {
+                    let mut f = vec![r + k];
+                    let mut g = Vec::new();
+                    for h in 0..d {
+                        f.push((k + h) % r);
+                        g.push((k + h) % r);
+                    }
+                    f.push(2 * r + (k + d) % r);
+                    g.push(2 * r + (k + d) % r);
+                    paths.push(f);
+                    paths.push(g);
+                }
+            }
+            let nk = classes.len();
+            let routes: Vec<(usize, usize)> = (0..paths.len()).flat_map(|p| (0..nk).map(move |c| (p, c))).collect();
+            let mut incoming = Vec::new();
+            for k in 0..r {
+                incoming.push(vec![(k + r - 1) % r, r + k]);
+            }
+            for k in 0..r {
+                incoming.push(vec![2 * r + k]);
+            }
+            let nroutes = routes.len();
+            let road = V1Road::new_shared_routes("qim-ring-src".into(), 10.0, groups, vec![None; n], paths, routes, classes, incoming, vec![],
+                10_000_000, Some(10_000_000), true).unwrap();
+            let on = 3 + lcg_next(&mut st, 30) as usize;
+            let rate = 1 + lcg_next(&mut st, 4);
+            let mut offers = Vec::new();
+            for step in 0..on {
+                for _ in 0..lcg_next(&mut st, rate + 1) {
+                    offers.push((step, lcg_next(&mut st, nroutes as u64) as u32));
+                }
+            }
+            if offers.is_empty() {
+                continue;
+            }
+            for law in [QimLaw::SpatialQueue, QimLaw::KinematicWave] {
+                for weighted in [false, true] {
+                    let mut c = ring_cfg(law, QimAdmission::WholeFootprint);
+                    c.source_weighted = weighted;
+                    let o = run_case(&road, &c, &offers, 4000, 1800.);
+                    let class = o.class();
+                    *counts.entry(format!("{}|{}|{}", law.id(), if weighted { "weighted" } else { "node-first" }, class)).or_default() += 1;
+                    assert!(class == "drained" || class == "physical-gridlock", "seed {seed} {} weighted={weighted}: {class}", law.id());
+                }
+            }
+        }
+        println!("G0_RING_WEIGHTED_SOURCES {}", serde_json::json!(counts));
     }
 }

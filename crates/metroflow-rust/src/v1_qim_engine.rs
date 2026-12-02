@@ -142,6 +142,8 @@ pub(crate) struct QimRunConfig {
     pub fair_merge: bool,
     /// qim-offer-v1 (spec admit=offer): sources admit a vehicle no earlier than its offer.
     pub admit_offer: bool,
+    /// qim-source-weighted-v1 (spec source=weighted).
+    pub source_weighted: bool,
     /// Dynamic route choice of car trips (None: fixed routes).
     pub routing: Option<RoutingSpec>,
     /// Multimodal layer: input path (spec `mm=<path>`) and its verified identity.
@@ -160,7 +162,7 @@ impl QimRunConfig {
         };
         let mut c = Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, replica: 1,
             freight: FreightPolicy::Consolidated { capacity_kg: 2000., max_stops: 20 },
-            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, routing: None, mm: None, mm_id: None };
+            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, source_weighted: false, routing: None, mm: None, mm_id: None };
         let (mut cap, mut stops, mut legacy) = (2000f64, 20usize, false);
         let (mut rspec, mut dynamic, mut rkeys) = (RoutingSpec::default(), false, false);
         for p in parts {
@@ -195,10 +197,11 @@ impl QimRunConfig {
                     }
                 }
                 "source" => {
-                    c.source_event = match v {
-                        "event" => true,
-                        "step" => false,
-                        _ => return Err(bad("QIM spec source must be event or step")),
+                    (c.source_event, c.source_weighted) = match v {
+                        "event" => (true, false),
+                        "step" => (false, false),
+                        "weighted" => (true, true),
+                        _ => return Err(bad("QIM spec source must be event, step or weighted")),
                     }
                 }
                 "merge" => {
@@ -264,6 +267,9 @@ impl QimRunConfig {
         if !(c.wave_speed.is_finite() && c.wave_speed > 0.) || c.replica == 0 || c.replica > 64 || !(cap.is_finite() && cap > 0.) || stops == 0 {
             return Err(bad("QIM spec out of range"));
         }
+        if c.source_weighted && c.admission != QimAdmission::WholeFootprint {
+            return Err(bad("QIM spec source=weighted needs whole-footprint admission"));
+        }
         if c.admit_offer && !(c.source_event && c.admission == QimAdmission::WholeFootprint) {
             return Err(bad("QIM spec admit=offer needs event-time sources and whole-footprint admission"));
         }
@@ -305,7 +311,7 @@ impl QimRunConfig {
             self.wave_speed,
             self.replica,
             if self.holes_event { "event" } else { "step" },
-            if self.source_event { "event" } else { "step" },
+            if self.source_weighted { "weighted" } else if self.source_event { "event" } else { "step" },
             if self.fair_merge { "fair" } else { "index" }
         );
         if self.admit_offer {
@@ -343,6 +349,9 @@ impl QimRunConfig {
             }
             if self.admit_offer {
                 s.push_str("+admit-offer");
+            }
+            if self.source_weighted {
+                s.push_str("+source-weighted");
             }
         }
         if let Some(r) = &self.routing {
@@ -623,6 +632,7 @@ impl<'a> QimEngine<'a> {
             source_event: cfg.source_event,
             fair_merge: cfg.fair_merge,
             admit_offer: cfg.admit_offer,
+            source_weighted: cfg.source_weighted,
         };
         let mut s = Self {
             road,
@@ -1477,7 +1487,7 @@ impl<'a> QimEngine<'a> {
         b.extend_from_slice(b"QIMSTAT4");
         u(&mut b, self.road_state.law.code() as u64);
         u(&mut b, (self.road_state.admission == QimAdmission::FractionalV2) as u64);
-        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3));
+        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4));
         f(&mut b, self.road_state.wave_speed);
         f(&mut b, self.road_state.scale);
         // Route extension built from the manifest; dynamic routes are encoded in the routing section.
@@ -1592,6 +1602,11 @@ impl<'a> QimEngine<'a> {
                 }
             }
         }
+        if self.road_state.source_weighted {
+            for c in &self.road_state.cells {
+                f(&mut b, c.src_share);
+            }
+        }
         b
     }
 
@@ -1619,7 +1634,7 @@ impl<'a> QimEngine<'a> {
         let law = r.u()?;
         let legacy = r.u()?;
         let modes = r.u()?;
-        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3);
+        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4);
         if modes ^ want == 8 {
             // Checkpoint migration policy between the birth- and offer-admission laws: none. A
             // birth-law state may hold cars that entered before their offers; replay from t = 0.
@@ -1733,6 +1748,11 @@ impl<'a> QimEngine<'a> {
                 for x in row.iter_mut() {
                     *x = r.f()?;
                 }
+            }
+        }
+        if self.road_state.source_weighted {
+            for c in rs.cells.iter_mut() {
+                c.src_share = r.f()?;
             }
         }
         if r.i != bytes.len() { return Err(bad("QIM state trailing bytes")); }

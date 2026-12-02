@@ -4617,14 +4617,25 @@ impl V1Road {
         send: &BTreeMap<usize, f64>,
         receive: &BTreeMap<usize, f64>,
     ) -> CoreResult<BTreeMap<usize, f64>> {
+        self.rates_w(heads, send, receive, &|i| self.groups[i][5])
+    }
+    /// `rates` with the node-model weight of every head given by `weight` (QIM weighted sources
+    /// use keys past the cell count for source approaches); same arithmetic.
+    pub(crate) fn rates_w(
+        &self,
+        heads: &BTreeMap<usize, BTreeMap<usize, f64>>,
+        send: &BTreeMap<usize, f64>,
+        receive: &BTreeMap<usize, f64>,
+        weight: &dyn Fn(usize) -> f64,
+    ) -> CoreResult<BTreeMap<usize, f64>> {
         let mut q: BTreeMap<usize, f64> = heads.keys().map(|&i| (i, 0.)).collect();
         let mut active: smallvec::SmallVec<[usize; 8]> = heads.keys().copied().filter(|i| send[i] > 0.).collect();
         while !active.is_empty() {
-            let mut bound = active.iter().map(|i| (send[i] - q[i]) / self.groups[*i][5]).fold(f64::INFINITY, f64::min);
+            let mut bound = active.iter().map(|i| (send[i] - q[i]) / weight(*i)).fold(f64::INFINITY, f64::min);
             for (&j, &supply) in receive {
                 let slope = sum(active
                     .iter()
-                    .map(|i| heads[i].get(&j).copied().unwrap_or(0.) * self.groups[*i][5]));
+                    .map(|i| heads[i].get(&j).copied().unwrap_or(0.) * weight(*i)));
                 if slope > 0. {
                     let used = sum(heads
                         .iter()
@@ -4634,7 +4645,7 @@ impl V1Road {
             }
             let step = bound.max(0.);
             for &i in &active {
-                *q.get_mut(&i).unwrap() += step * self.groups[i][5];
+                *q.get_mut(&i).unwrap() += step * weight(i);
             }
             let saturated: smallvec::SmallVec<[usize; 8]> = receive
                 .iter()

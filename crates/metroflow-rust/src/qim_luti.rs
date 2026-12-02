@@ -121,7 +121,7 @@ impl Config {
             return Err(bad("LUTI config out of range"));
         }
         match self.service.strip_prefix("prior:") {
-            Some(r) if ["load", "denied", "delay", "marginal"].contains(&r) => {}
+            Some(r) if ["load", "denied", "delay", "marginal"].contains(&r.split('@').next().unwrap_or("")) => {}
             Some(_) => return Err(bad("LUTI config: prior:load|denied|delay|marginal")),
             None => {
                 crate::qim_mm_prepare::Service::parse(&self.service)?;
@@ -561,6 +561,57 @@ fn rule_c(state: &State, judg: &[Judgement], n: u64) -> Plan {
         }
     }
     Plan { placed, projects, pending: left }
+}
+
+/// Growth decision of `rule` ("A" | "B" | "C") from an access record, without materializing.
+pub fn plan_for(state: &State, access: &Value, rule: &str) -> CoreResult<(Plan, Vec<Judgement>)> {
+    let (judg, acc, _) = judge(state, access)?;
+    let n = state.config.increment + state.pending;
+    let p = match rule {
+        "A" => rule_a(state, &judg, &acc, n)?,
+        "B" => rule_b(state, &judg, n),
+        "C" => rule_c(state, &judg, n),
+        _ => return Err(bad("rule A|B|C")),
+    };
+    Ok((p, judg))
+}
+
+/// Score perturbation of an access record: every block score (full: impedance mean; legacy:
+/// expected composite at 08:00) is multiplied by 1 + eps * u, u in [-1, 1] from a fixed hash of
+/// (sample, block). Eligibility inputs are left unchanged.
+pub fn perturb_scores(access: &Value, eps: f64, sample: u64) -> Value {
+    let u = |b: &str| {
+        let mut h = 0xcbf2_9ce4_8422_2325u64 ^ sample.wrapping_mul(0x9e37_79b9_7f4a_7c15);
+        for x in b.bytes() {
+            h = (h ^ x as u64).wrapping_mul(0x0100_0000_01b3);
+        }
+        h ^= h >> 33;
+        h = h.wrapping_mul(0xff51_afd7_ed55_8ccd);
+        h ^= h >> 33;
+        (h >> 11) as f64 / (1u64 << 53) as f64 * 2. - 1.
+    };
+    let mut a = access.clone();
+    if let Some(rows) = a["full"]["rows"].as_array_mut() {
+        for r in rows.iter_mut() {
+            let b = r["block"].as_str().unwrap_or("").to_string();
+            if let Some(x) = r["impedance_mean"].as_f64() {
+                r["impedance_mean"] = json!(x * (1. + eps * u(&b)));
+            }
+        }
+    }
+    if let Some(snaps) = a["snapshots"].as_array_mut() {
+        for s in snaps.iter_mut() {
+            if let Some(rows) = s["blocks"].as_array_mut() {
+                for r in rows.iter_mut() {
+                    let b = r["block"].as_str().unwrap_or("").to_string();
+                    if let Some(x) = r["composite"][2].as_f64() {
+                        r["composite"][2] = json!(x * (1. + eps * u(&b)));
+                    }
+                }
+            }
+        }
+    }
+    a
 }
 
 /// One slow epoch: growth from the completed day's access record, the next city snapshot, its

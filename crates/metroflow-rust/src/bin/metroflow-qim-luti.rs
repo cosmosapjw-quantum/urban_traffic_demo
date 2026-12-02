@@ -8,7 +8,7 @@
 //!       manifest_{N+1}.dt5.json, mm_{N+1}.json (lineage: the growth chain) and summary_{N+1}.json
 //! Every file is created new (never overwritten). The transport day runs in its own process.
 use _metroflow_rust::frozen_city::Matrix;
-use _metroflow_rust::qim_luti::{init, step, Config, State};
+use _metroflow_rust::qim_luti::{init, perturb_scores, plan_for, step, Config, State};
 use _metroflow_rust::qim_mm_prepare::{prepare_lineage, Service};
 use _metroflow_rust::transit_plan::{chain_stats, mean_headway, select, service_id};
 use serde_json::{json, Value};
@@ -18,6 +18,7 @@ use std::path::Path;
 use std::time::Instant;
 
 type R<T> = Result<T, Box<dyn std::error::Error>>;
+type _Plan = _metroflow_rust::qim_luti::Plan;
 fn read(p: &Path) -> R<Value> {
     Ok(serde_json::from_reader(BufReader::new(File::open(p)?))?)
 }
@@ -98,7 +99,35 @@ fn main() -> R<()> {
             println!("{}", json!({"epoch": m, "placed": summary["placed"], "pending": summary["pending"], "projects": summary["projects"],
                 "eligible": summary["eligible_blocks"], "next_city_identity": summary["next_city_identity"], "seconds": t0.elapsed().as_secs_f64()}));
         }
-        _ => return Err("usage: metroflow-qim-luti init ROOT MATRIX CONFIG_JSON DIR | step ROOT MATRIX DIR N ACCESS_JSON".into()),
+        Some("perturb") if a.len() == 7 => {
+            // perturb DIR N ACCESS_JSON EPS SAMPLES: L1 change of each rule's placements (and
+            // project blocks) under score perturbations of relative size EPS.
+            let dir = Path::new(&a[2]);
+            let n: u32 = a[3].parse()?;
+            let state: State = serde_json::from_value(read(&dir.join(format!("state_{n}.json")))?)?;
+            let access = read(Path::new(&a[4]))?;
+            let eps: f64 = a[5].parse()?;
+            let samples: u64 = a[6].parse()?;
+            let mut out = serde_json::Map::new();
+            for rule in ["A", "B", "C"] {
+                let (base, _) = plan_for(&state, &access, rule).map_err(|e| e.to_string())?;
+                let projects = |p: &_Plan| -> std::collections::BTreeSet<usize> { p.projects.iter().map(|x| x.0).collect() };
+                let (mut moved, mut proj, mut changed) = (Vec::new(), Vec::new(), 0u64);
+                for s in 0..samples {
+                    let (p, _) = plan_for(&state, &perturb_scores(&access, eps, s), rule).map_err(|e| e.to_string())?;
+                    let d: u64 = p.placed.iter().zip(&base.placed).map(|(x, y)| x.abs_diff(*y)).sum::<u64>() / 2;
+                    moved.push(d);
+                    proj.push(projects(&p).symmetric_difference(&projects(&base)).count() as u64 / 2);
+                    if d > 0 {
+                        changed += 1;
+                    }
+                }
+                out.insert(rule.into(), json!({"samples": samples, "changed_samples": changed, "residents_moved_mean": moved.iter().sum::<u64>() as f64 / samples.max(1) as f64,
+                    "residents_moved_max": moved.iter().max(), "projects_moved_mean": proj.iter().sum::<u64>() as f64 / samples.max(1) as f64, "projects_moved_max": proj.iter().max()}));
+            }
+            println!("{}", json!({"epoch": n, "eps": eps, "rules": out}));
+        }
+        _ => return Err("usage: metroflow-qim-luti init ROOT MATRIX CONFIG_JSON DIR | step ROOT MATRIX DIR N ACCESS_JSON [DAY_REPORT] | perturb DIR N ACCESS_JSON EPS SAMPLES".into()),
     }
     Ok(())
 }
