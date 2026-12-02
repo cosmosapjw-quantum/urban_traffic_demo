@@ -162,6 +162,37 @@ fn native_passthrough_and_manifest_do_not_invoke_python() {
     ]);
     assert_eq!(a.status.code(), Some(37));
     assert_eq!(String::from_utf8_lossy(&a.stdout),"--save\nm.json\n10\nkinematic-wave;admit=offer;wait_clock=offer;mm=mm.json\ns.qim\nr.json\n");
+    let manifest = p.join("manifest.json");
+    let mm = p.join("mm.json");
+    let checkpoint = p.join("checkpoint.qim");
+    let prior = p.join("prior.json");
+    fs::write(&manifest, b"manifest").unwrap();
+    fs::write(&mm, b"{\"identity\":\"verified-mm\"}").unwrap();
+    fs::write(&checkpoint, b"state").unwrap();
+    fs::write(&prior,serde_json::to_vec(&serde_json::json!({"schema":"metroflow_qim_restart_receipt_v1","mode":"--save",
+        "sha256":metroflow_control::file_sha(&checkpoint).unwrap(),"manifest_sha256":metroflow_control::file_sha(&manifest).unwrap(),
+        "time_s":5,"run_spec":"kinematic-wave;admit=offer;wait_clock=offer;mm=verified-mm"
+    })).unwrap()).unwrap();
+    let resume_args = [
+        "--bin-dir",
+        bin,
+        "run",
+        "--manifest",
+        manifest.to_str().unwrap(),
+        "--mm",
+        mm.to_str().unwrap(),
+        "--until",
+        "10",
+        "--out",
+        "r.json",
+        "--resume",
+        checkpoint.to_str().unwrap(),
+        "--prior-receipt",
+        prior.to_str().unwrap(),
+    ];
+    assert_eq!(cli(&resume_args).status.code(), Some(37));
+    fs::write(&checkpoint, b"tampered state").unwrap();
+    assert_eq!(cli(&resume_args).status.code(), Some(2));
     fs::remove_dir_all(p).unwrap();
 }
 

@@ -1,6 +1,8 @@
 //! First-party native control entry point. All physical calculation stays in
 //! the existing Rust backends. No Python subprocess or implicit fallback.
-use metroflow_control::{compare, inventory, plan, plan4, qim_plan, require, Result};
+use metroflow_control::{
+    compare, inventory, plan, plan4, qim_acceptance, qim_plan, require, Result,
+};
 use serde_json::{json, Value};
 use std::{
     collections::BTreeMap,
@@ -210,8 +212,9 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
         )?;
         require(end > 0., "QIM requires positive horizon")?;
         require(
-            m.get("--prior-receipt").is_none() && m.get("--source-sha256").is_none(),
-            "QIM checkpoint binding is verified by its native decoder",
+            m.get("--resume").is_some() == m.get("--prior-receipt").is_some()
+                && m.get("--source-sha256").is_none(),
+            "QIM resume requires bound --prior-receipt; no unbound source SHA",
         )?;
         let mm = get("--mm")?;
         let spec = m.get("--spec").copied().unwrap_or(qim_plan::DEFAULT_SPEC);
@@ -224,10 +227,32 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
             (Some(_), Some(_)) => return Err("QIM resume does not save a second checkpoint".into()),
             (Some(resume), None) => {
                 require(
-                    m.get("--digest-times").is_none(),
-                    "QIM resume records final state digest",
+                    m.get("--digest-times").is_none() && m.get("--spec").is_none(),
+                    "QIM resume uses the prior receipt law and records final state digest",
                 )?;
-                ["--resume", manifest, resume, until, &spec, out]
+                let previous = metroflow_control::read_json(Path::new(get("--prior-receipt")?))?;
+                let sidecar = metroflow_control::read_json(Path::new(mm))?;
+                require(
+                    previous["schema"] == "metroflow_qim_restart_receipt_v1"
+                        && previous["mode"] == "--save"
+                        && previous["sha256"] == metroflow_control::file_sha(Path::new(resume))?
+                        && previous["manifest_sha256"]
+                            == metroflow_control::file_sha(Path::new(manifest))?
+                        && previous["time_s"]
+                            .as_f64()
+                            .is_some_and(|t| t.is_finite() && t >= 0. && t < end),
+                    "prior save receipt does not bind checkpoint, manifest, or horizon",
+                )?;
+                let prior_spec = previous["run_spec"].as_str().ok_or("prior run_spec")?;
+                let (law, identity) = prior_spec
+                    .rsplit_once(";mm=")
+                    .ok_or("prior sidecar identity")?;
+                require(
+                    sidecar["identity"] == identity && !law.contains("mm="),
+                    "prior multimodal identity differs",
+                )?;
+                let resume_spec = format!("{law};mm={mm}");
+                ["--resume", manifest, resume, until, &resume_spec, out]
                     .map(str::to_owned)
                     .to_vec()
             }
@@ -315,7 +340,7 @@ fn run() -> Result<u8> {
     }
     match a.first().map(String::as_str) {
         None | Some("help" | "--help" | "-h") => {
-            println!("metroflow [--bin-dir DIR] capabilities\nmetroflow plan validate|next|render [--root REPO]\nmetroflow plan-akm4|plan-akm4-first|plan-akm4-second|plan-akm4-third|plan-akm4-fourth|plan-akm4-fifth|plan-akm4-sixth|plan-akm4-seventh|plan-akm4-eighth|plan-akm3 validate|next|render [--root REPO]\nmetroflow native list|ALIAS [ARGS...]\nmetroflow run --manifest FILE --mm SIDECAR --until SECONDS --out FILE [--checkpoint FILE | --resume FILE] [--spec LAW] [--digest-times CSV]\nmetroflow run --engine exact|akm|hybrid|interface|pilot|cohort --manifest FILE --until SECONDS --checkpoint FILE --out FILE [--threads N]\nmetroflow inventory [--root REPO]\nmetroflow compare-v1-report DIRECTORY");
+            println!("metroflow [--bin-dir DIR] capabilities\nmetroflow plan validate|next|render [--root REPO]\nmetroflow plan-akm4|plan-akm4-first|plan-akm4-second|plan-akm4-third|plan-akm4-fourth|plan-akm4-fifth|plan-akm4-sixth|plan-akm4-seventh|plan-akm4-eighth|plan-akm3 validate|next|render [--root REPO]\nmetroflow qim-acceptance --root REPO --out NEW_DIR [--case CASE]\nmetroflow native list|ALIAS [ARGS...]\nmetroflow run --manifest FILE --mm SIDECAR --until SECONDS --out FILE [--checkpoint FILE | --resume FILE --prior-receipt FILE] [--spec LAW] [--digest-times CSV]\nmetroflow run --engine exact|akm|hybrid|interface|pilot|cohort --manifest FILE --until SECONDS --checkpoint FILE --out FILE [--threads N]\nmetroflow inventory [--root REPO]\nmetroflow compare-v1-report DIRECTORY");
             Ok(0)
         }
         Some("capabilities") if a.len() == 1 => {
@@ -356,6 +381,15 @@ fn run() -> Result<u8> {
             };
             print(&r)?;
             Ok(0)
+        }
+        Some("qim-acceptance") => {
+            let r = qim_acceptance::command(&dir, &a[1..])?;
+            print(&r)?;
+            Ok(if r["status"] == "VERIFIED_SCOPED" {
+                0
+            } else {
+                2
+            })
         }
         Some("inventory") => {
             print(&inventory::audit(&root_arg(&a[1..])?)?)?;

@@ -110,6 +110,7 @@ pub fn validate(root: &Path) -> Result<Value> {
                 && e["status"] == state,
             "acceptance evidence scope/state",
         )?;
+        validate_acceptance(&e)?;
     }
     Ok(p)
 }
@@ -136,4 +137,133 @@ pub fn command(root: &Path, action: &str) -> Result<Value> {
         "original_v03":"SUPERSEDED_HISTORICAL_BLOCKED","historical_full_days":"0/9",
         "historical_refinements":"0/3","automatic_restart":false}),
     )
+}
+
+fn positive_bound(value: &Value, max: f64) -> bool {
+    value
+        .as_f64()
+        .is_some_and(|v| v.is_finite() && v > 0. && v <= max)
+}
+fn hash(value: &Value) -> bool {
+    value.as_str().is_some_and(|s| {
+        s.len() == 64
+            && s.bytes()
+                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+    })
+}
+
+/// Check the acceptance conjunction and the evidence inventory. Data-file digests are
+/// established by the native campaign and remain in its raw archive for independent audit.
+pub fn validate_acceptance(e: &Value) -> Result<()> {
+    let cases = e["cases"].as_array().ok_or("missing acceptance cases")?;
+    require(
+        cases.len() == CASES.len()
+            && CASES
+                .iter()
+                .all(|id| cases.iter().filter(|c| c["case"] == *id).count() == 1),
+        "acceptance needs each frozen case exactly once",
+    )?;
+    require(
+        e["original_exact_credit"] == 0
+            && hash(&e["plan_sha256"])
+            && [
+                "metroflow-frozen-prepare",
+                "metroflow-qim-mm-prepare",
+                "metroflow-qim-run",
+                "metroflow-qim-access-audit",
+            ]
+            .iter()
+            .all(|bin| hash(&e["executables"][bin])),
+        "acceptance campaign identity missing",
+    )?;
+    let passed = |c: &Value| -> Result<()> {
+        let runs = c["full_runs"].as_array().ok_or("full day records")?;
+        require(
+            runs.len() == 3
+                && runs.iter().enumerate().all(|(i, r)| {
+                    r["repeat"] == i
+                        && r["passed"] == true
+                        && r["time_s"] == 86400
+                        && positive_bound(&r["wall_s"], WALL_S as f64)
+                        && positive_bound(&r["peak_rss_bytes"], BYTES as f64)
+                        && hash(&r["day_sha256"])
+                        && hash(&r["access_sha256"])
+                        && r["state_hashes"]
+                            .as_array()
+                            .is_some_and(|h| h.len() == 3 && h.iter().all(hash))
+                        && r["state_hashes"] == runs[0]["state_hashes"]
+                        && r["access_sha256"] == runs[0]["access_sha256"]
+                }),
+            "missing/failed or nonreproducible full-day acceptance records",
+        )?;
+        require(
+            c["access_audit"]["passed"] == true
+                && c["access_audit"]["records"] == 3
+                && c["access_audit"]["violations"] == 0
+                && hash(&c["access_audit"]["sha256"]),
+            "access audit missing or failed",
+        )?;
+        let pairs = c["refinement"]["pairs"]
+            .as_array()
+            .ok_or("refinement pairs")?;
+        require(
+            c["refinement"]["passed"] == true
+                && pairs.len() == 2
+                && pairs.iter().all(|p| {
+                    p["passed"] == true
+                        && [
+                            "outward_release_to_completion",
+                            "return_release_to_completion",
+                            "road_offer_to_exit",
+                        ]
+                        .iter()
+                        .all(|k| p["means"][k]["passed"] == true)
+                        && p["curve"]["passed"] == true
+                        && p["curve"]["max_absolute_fraction"]
+                            .as_f64()
+                            .is_some_and(|x| x.is_finite() && (0.0..=0.02).contains(&x))
+                }),
+            "refinement gate incomplete or failed",
+        )?;
+        require(
+            c["restart"]["passed"] == true
+                && c["restart"]["checkpoint_s"] == 28800
+                && c["restart"]["end_s"] == 86400
+                && c["restart"]["checkpoint_sha256"] == runs[0]["state_hashes"][0]
+                && c["restart"]["final_state_sha256"] == runs[0]["state_hashes"][2]
+                && hash(&c["restart"]["save_receipt_sha256"])
+                && hash(&c["restart"]["resume_receipt_sha256"]),
+            "restart equivalence missing",
+        )?;
+        Ok(())
+    };
+    for c in cases {
+        require(
+            matches!(c["status"].as_str(), Some("VERIFIED_SCOPED" | "FAILED")),
+            "unknown case status",
+        )?;
+        if c["status"] == "VERIFIED_SCOPED" {
+            passed(c)?;
+        }
+    }
+    let conjunction = e["input_identity_unchanged"] == true
+        && cases.iter().all(|c| c["status"] == "VERIFIED_SCOPED");
+    require(
+        (e["status"] == "VERIFIED_SCOPED") == conjunction,
+        "acceptance status does not match its predicates",
+    )
+}
+
+#[cfg(test)]
+mod acceptance_tests {
+    use super::*;
+    #[test]
+    fn status_only_or_incomplete_acceptance_is_rejected() {
+        assert!(validate_acceptance(&json!({"status":"VERIFIED_SCOPED","cases":[]})).is_err());
+        let exe = "a".repeat(64);
+        let e = json!({"status":"VERIFIED_SCOPED","cases":CASES.iter().map(|id|json!({"case":id,"status":"VERIFIED_SCOPED"})).collect::<Vec<_>>(),
+            "input_identity_unchanged":true,"plan_sha256":exe,"original_exact_credit":0,
+            "executables":{"metroflow-frozen-prepare":exe,"metroflow-qim-mm-prepare":exe,"metroflow-qim-run":exe,"metroflow-qim-access-audit":exe}});
+        assert!(validate_acceptance(&e).is_err());
+    }
 }
