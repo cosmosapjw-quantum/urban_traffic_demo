@@ -423,6 +423,32 @@ pub(super) fn run(a: &[String]) -> R<()> {
 mod tests {
     use super::*;
     #[test]
+    fn forged_proxy_and_cost_bounds_rejected() {
+        let s = [Site {
+            id: "a".into(),
+            job: 1,
+            service: 1,
+            capacity: 3,
+            reserve: 2,
+            area_m2: 1000.,
+            density: 450.,
+            cap: [1, 1],
+            score: [Q, Q],
+            requested: [1, 1],
+            completed: [1, 1],
+        }];
+        let t = [[300, 500]];
+        let a = candidate(&s, &t, 16).unwrap();
+        let x = from_record(&s, &a).unwrap();
+        assert!(check_cost(&s, &x, &t, 16, &a["certificate"]).is_ok());
+        assert!(check_cost(&s, &x, &[[300, 501]], 16, &a["certificate"]).is_err());
+        let mut c = a["certificate"].clone();
+        c["min_cost"] = json!(0);
+        assert!(check_cost(&s, &x, &t, 16, &c).is_err());
+        assert!(solve_costs(&s, BUD, &[[i64::MAX, i64::MAX]]).is_err());
+        assert!(solve_costs(&s, BUD, &[[-1, 0]]).is_err());
+    }
+    #[test]
     fn exact_rounding_and_sampled_front() {
         assert_eq!(rounded_cost(10.5, 1).unwrap(), 11);
         assert!(rounded_cost(86401., 1).is_err());

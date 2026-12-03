@@ -7,7 +7,7 @@ const LOCK_LAND: &str = include_str!(concat!(
 ));
 const Q: i64 = 1_000_000;
 const BUD: [i64; 2] = [1000, 500];
-#[derive(Clone, Debug, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 struct Site {
     id: String,
     job: i64,
@@ -860,6 +860,24 @@ mod tests {
             requested: [1, 1],
             completed: [1, 1],
         }
+    }
+    #[test]
+    fn historical_score_only_actual_certificate_unchanged() {
+        let sites: Vec<Site> = serde_json::from_str(include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../artifacts/qim_q04_land_20261203/sites.json"
+        )))
+        .unwrap();
+        let prior: Value = serde_json::from_str(include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../artifacts/qim_q04_land_20261203/campaign.json"
+        )))
+        .unwrap();
+        let (x, c) = solve(&sites, BUD).unwrap();
+        assert_eq!(
+            allocation_record(&sites, &x, "optimal", c).unwrap(),
+            prior["allocations"][3]
+        );
     }
     #[test]
     fn lex_area_tie_and_persistent_reserve() {
