@@ -290,7 +290,8 @@ fn main() -> Res<()> {
         serde_json::to_writer(std::fs::File::create_new(&args[1])?, &rows)?;
         return Ok(());
     }
-    if args.first().and_then(|v| v.to_str()) == Some("routing-stats") {
+    if matches!(args.first().and_then(|v| v.to_str()), Some("routing-stats" | "routing-full")) {
+        let full = args[0].to_str() == Some("routing-full");
         if args.len() < 3 {
             return Err("usage: metroflow-qim-trip-report routing-stats OUTPUT_JSON CSV...".into());
         }
@@ -303,7 +304,7 @@ fn main() -> Res<()> {
                     .and_then(|s| s.to_str())
                     .and_then(|s| s.strip_suffix(".trips.csv"))
                     .ok_or("expected named .trips.csv")?;
-                Ok((name.to_owned(), routing_stats::run(path)?))
+                Ok((name.to_owned(), if full {routing_stats::run_full(path)?} else {routing_stats::run(path)?}))
             })
             .collect::<Res<Vec<_>>>()?;
         rows.sort_by(|a, b| a.0.cmp(&b.0));

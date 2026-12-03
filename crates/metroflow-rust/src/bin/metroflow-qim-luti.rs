@@ -37,6 +37,7 @@ fn main() -> R<()> {
     let t0 = Instant::now();
     match a.get(1).map(|s| s.as_str()) {
         Some("adaptive") => adaptive_growth::run(&a[2..])?,
+        Some("adaptive-factorial") => adaptive_growth::factorial_run(&a[2..])?,
         Some("adaptive-verify") => adaptive_growth::verify_run(&a[2..])?,
         Some("init") if a.len() == 6 => {
             let root = Path::new(&a[2]);

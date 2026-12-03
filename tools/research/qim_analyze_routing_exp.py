@@ -7,11 +7,8 @@ Runs (per dt): A, Adyn, B, C, C0, D, Dfixed (see lane_exp.sh). Watched cells in 
 (bit order): 44 bottleneck, 50 arterial north of g10:23, 52 local east, 54 arterial west,
 1586 bypass, 46 local east of g10:22, 48 local west of g10:22, 0 bridge.
 """
-import csv
 import json
-import math
 import os
-import statistics
 import sys
 import subprocess
 import tempfile
@@ -25,36 +22,6 @@ RUNS = ['A', 'Adyn', 'B', 'C', 'C0', 'D', 'Dfixed', 'A2fixed', 'A2dyn', 'D2fixed
 def load(n):
     p = os.path.join(E, n + '.json')
     return json.load(open(p)) if os.path.exists(p) else None
-
-
-def trips(n):
-    p = os.path.join(E, n + '.trips.csv')
-    if not os.path.exists(p):
-        return None
-    out = []
-    for r in csv.DictReader(open(p)):
-        out.append({'id': int(r['id']), 'mode': int(r['mode']), 'o': int(r['first_cell']), 'd': int(r['last_cell']),
-                    'dep': int(r['dep_switch']), 'enr': int(r['enroute_switches']), 'release': float(r['release']),
-                    'complete': float(r['complete']) if r['complete'] != 'NaN' else math.nan,
-                    'om': int(r['orig_mask']), 'fm': int(r['final_mask']), 'ofree': float(r['orig_free_s']), 'ffree': float(r['final_free_s'])})
-    return out
-
-
-def pct(xs, q):
-    if not xs:
-        return None
-    xs = sorted(xs)
-    k = (len(xs) - 1) * q
-    f = math.floor(k)
-    c = min(f + 1, len(xs) - 1)
-    return xs[f] + (xs[c] - xs[f]) * (k - f)
-
-
-def dist(xs):
-    xs = [x for x in xs if not math.isnan(x)]
-    if not xs:
-        return None
-    return {'n': len(xs), 'mean': statistics.fmean(xs), 'p50': pct(xs, .5), 'p90': pct(xs, .9), 'p95': pct(xs, .95), 'max': max(xs)}
 
 
 def queue(r):
@@ -86,7 +53,6 @@ def summarize(n, base_entered=None, local=None):
     r = load(n)
     if r is None:
         return None
-    tr = trips(n)
     led = r['road_ledger_by_class']
     names = ['car', 'freight', 'bus']
     delay = {names[k]: {'source_wait_veh_s': led[k][2], 'stop_line_wait_veh_s': led[k][3], 'per_vehicle_s': (led[k][2] + led[k][3]) / led[k][0] if led[k][0] else None}
@@ -114,46 +80,33 @@ def summarize(n, base_entered=None, local=None):
             diff = [(entered[c] - base_entered[c], c) for c in range(n0)]
             s['largest_entry_increase_vs_A'] = [(c, d) for d, c in sorted(diff, reverse=True)[:10]]
             s['largest_entry_decrease_vs_A'] = [(c, d) for d, c in sorted(diff)[:5]]
-    if tr is not None:
-        cars = [t for t in tr if t['mode'] == 0]
-        aff = [t for t in cars if t['om'] & 1]
-        un = [t for t in cars if not t['om'] & 1]
-        tt = lambda ts: [t['complete'] - t['release'] for t in ts]
-        s['trip_time_affected'] = dist(tt(aff))
-        s['trip_time_unaffected'] = dist(tt(un))
-        s['affected_trips'] = len(aff)
-        s['switched'] = {'trips': sum(1 for t in cars if t['dep'] or t['enr']), 'departure': sum(1 for t in cars if t['dep']),
-                         'en_route': sum(1 for t in cars if t['enr']), 'en_route_switches': sum(t['enr'] for t in cars),
-                         'affected_switched': sum(1 for t in aff if t['dep'] or t['enr'])}
-        s['final_use'] = {k: sum(1 for t in cars if t['fm'] >> b & 1) for k, b in BITS.items()}
-        s['added_link_users_by_hour'] = [(h, n) for h, n in sorted({h: sum(1 for t in cars if t['fm'] >> 4 & 1 and int(t['release'] // 3600) == h) for h in range(24)}.items()) if n]
-        ods = {}
-        for t in aff:
-            ods.setdefault((t['o'], t['d']), []).append(t['complete'] - t['release'])
-        top = sorted(ods.items(), key=lambda kv: -len(kv[1]))[:15]
-        s['top_affected_od'] = [{'od': list(k), 'n': len(v), 'mean_s': statistics.fmean(v), 'p95_s': pct(v, .95)} for k, v in top]
-        s['_od_means'] = {f'{k[0]}>{k[1]}': (len(v), statistics.fmean(v)) for k, v in ods.items()}
+    if n in TRIP_STATS:
+        s.update(TRIP_STATS[n])
     if n in OD_ACCESS:
         s['od_costs'] = OD_ACCESS[n]
     return s
 
-# Rust owns OD computation; this historical reporter only consumes its output.
-OD_ACCESS = {}
-od_files = sorted(
-    os.path.join(E, f'{n}_dt{dt}.od.csv')
-    for dt in ('5', '10') for n in RUNS
-    if os.path.isfile(os.path.join(E, f'{n}_dt{dt}.json'))
-    and os.path.isfile(os.path.join(E, f'{n}_dt{dt}.od.csv'))
-)
-if od_files:
+# Native backend owns trip and OD aggregation. Match the historical input scope.
+def native_reports(suffix, command):
+    files = sorted(
+        os.path.join(E, f'{n}_dt{dt}.{suffix}.csv')
+        for dt in ('5', '10') for n in RUNS
+        if os.path.isfile(os.path.join(E, f'{n}_dt{dt}.json'))
+        and os.path.isfile(os.path.join(E, f'{n}_dt{dt}.{suffix}.csv'))
+    )
+    if not files:
+        return {}
     native = os.environ.get('METROFLOW_QIM_TRIP_REPORT') or shutil.which('metroflow-qim-trip-report')
     if not native:
-        raise RuntimeError('metroflow-qim-trip-report required for OD computation')
+        raise RuntimeError('metroflow-qim-trip-report required for trip/OD computation')
     with tempfile.TemporaryDirectory() as temp:
-        out = os.path.join(temp, 'od.json')
-        subprocess.run([native, 'od-access', out, *od_files], check=True)
+        out = os.path.join(temp, command+'.json')
+        subprocess.run([native, command, out, *files], check=True)
         with open(out) as fp:
-            OD_ACCESS = json.load(fp)
+            return json.load(fp)
+
+OD_ACCESS = native_reports('od', 'od-access')
+TRIP_STATS = native_reports('trips', 'routing-full')
 
 
 res = {}
@@ -169,12 +122,14 @@ for dt in ['5', '10']:
         if x is not None:
             rows[n] = x
     # per-OD comparison of affected ODs between scenarios (same OD keys)
-    if all(k in rows for k in ('B', 'C', 'D', 'D2')):
+    if all(k in rows and '_od_means' in rows[k] for k in ('B', 'C', 'D', 'D2')):
         common = set(rows['B']['_od_means']) & set(rows['C']['_od_means']) & set(rows['D']['_od_means']) & set(rows['D2']['_od_means'])
         diffs = []
         for k in common:
+            if any(rows[x]['_od_means'][k][1] is None for x in ('B','C','D','D2')):
+                continue
             nB, mB = rows['B']['_od_means'][k]
-            diffs.append((nB, k, mB, rows['C']['_od_means'][k][1], rows['D']['_od_means'][k][1], rows['D2']['_od_means'][k][1], rows['A']['_od_means'].get(k, (0, None))[1] if 'A' in rows else None))
+            diffs.append((nB, k, mB, rows['C']['_od_means'][k][1], rows['D']['_od_means'][k][1], rows['D2']['_od_means'][k][1], rows.get('A', {}).get('_od_means', {}).get(k, (0, None))[1]))
         diffs.sort(reverse=True)
         rows['od_compare_top'] = [{'od': k, 'n': n_, 'A': mA, 'B': mB, 'C': mC, 'D': mD, 'D2': mD2} for n_, k, mB, mC, mD, mD2, mA in diffs[:15]]
         rows['od_compare_counts'] = {'ods': len(diffs), 'C_better_than_B': sum(1 for x in diffs if x[3] < x[2]),

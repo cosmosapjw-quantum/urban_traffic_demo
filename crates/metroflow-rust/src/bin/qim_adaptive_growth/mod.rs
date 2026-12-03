@@ -1,4 +1,5 @@
 //! Source-bound Q04 experiment. The fixed Q03 plan and acceptance are not modified.
+mod factorial;
 mod transfer;
 mod verify;
 use super::{read, write, R};
@@ -505,3 +506,5 @@ pub fn run(a: &[String]) -> R<()> {
 pub fn verify_run(args: &[String]) -> R<()> {
     verify::run(args)
 }
+
+ pub fn factorial_run(args: &[String]) -> R<()> { factorial::run(args) }
