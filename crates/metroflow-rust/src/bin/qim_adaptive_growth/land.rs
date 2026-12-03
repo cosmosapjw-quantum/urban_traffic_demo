@@ -231,10 +231,15 @@ fn solve(s: &[Site], budget: [i64; 2]) -> R<(Vec<[i64; 2]>, Value)> {
     let mut cost = 0;
     let mut iterations = 0;
     const INF: i64 = i64::MAX / 4;
+    let mut d = vec![INF; n];
+    let mut prev = vec![None; n];
+    let mut heap = BinaryHeap::new();
+    let mut path = Vec::with_capacity(n);
     loop {
-        let mut d = vec![INF; n];
-        let mut prev = vec![None; n];
-        let mut heap = BinaryHeap::new();
+        d.fill(INF);
+        prev.fill(None);
+        heap.clear();
+        path.clear();
         d[0] = 0;
         heap.push(Reverse((0i64, 0usize)));
         while let Some(Reverse((dist, u))) = heap.pop() {
@@ -265,7 +270,6 @@ fn solve(s: &[Site], budget: [i64; 2]) -> R<(Vec<[i64; 2]>, Value)> {
         }
         let mut v = sink;
         let mut amount = i64::MAX;
-        let mut path = vec![];
         while v != 0 {
             let (u, i) = prev[v].ok_or("augment path")?;
             amount = amount.min(g[u][i].cap);
@@ -274,7 +278,7 @@ fn solve(s: &[Site], budget: [i64; 2]) -> R<(Vec<[i64; 2]>, Value)> {
             require(path.len() < n, "cyclic augment path")?;
         }
         require(amount > 0, "zero augment")?;
-        for (u, i) in path {
+        for &(u, i) in &path {
             let e = g[u][i].clone();
             g[u][i].cap -= amount;
             g[e.to][e.rev].cap += amount;
@@ -348,17 +352,64 @@ struct LandCtx<'a> {
     anchor: f64,
     prior_cost: f64,
 }
+fn apply_allocation(econ: &Value, snap: &Value, allocation: &Value) -> R<(Stock, Stock)> {
+    let mut j = map(econ, "jobs_by_block")?;
+    let mut s = map(econ, "service_opportunities_by_block")?;
+    require(j.keys().eq(s.keys()), "shared stock support")?;
+    let mut capacities = BTreeMap::new();
+    for b in snap["blocks"].as_array().ok_or("snapshot blocks")? {
+        let id = string(&b["id"])?;
+        require(
+            capacities
+                .insert(id, (integer(&b["jobs"])?, integer(&b["job_capacity"])?))
+                .is_none(),
+            "duplicate block",
+        )?;
+    }
+    let mut seen = BTreeSet::new();
+    let mut t = [0u64; 2];
+    for row in allocation["rows"].as_array().ok_or("allocation rows")? {
+        let k = string(&row["block"])?;
+        require(seen.insert(k), "duplicate reserve row")?;
+        let jj = *j.get(k).ok_or("job site")?;
+        let ss = *s.get(k).ok_or("service site")?;
+        let (old, cap) = *capacities.get(k).ok_or("physical capacity")?;
+        let x = integer(&row["job_added"])?;
+        let y = integer(&row["service_added"])?;
+        let reserve = cap.checked_sub(old).ok_or("job capacity")?;
+        require(
+            jj == old as f64
+                && num(&row["base_job"])? == jj
+                && num(&row["base_service"])? == ss
+                && integer(&row["atlas_capacity"])? == cap
+                && integer(&row["reserve"])? == reserve
+                && x <= 100
+                && y <= 100
+                && x + y <= reserve
+                && integer(&row["remaining"])? == reserve - x - y,
+            "reserve ledger mismatch",
+        )?;
+        t[0] += x;
+        t[1] += y;
+        *j.get_mut(k).ok_or("job site")? += x as f64;
+        *s.get_mut(k).ok_or("service site")? += y as f64;
+    }
+    require(
+        seen.len() == j.len()
+            && t[0] <= BUD[0] as u64
+            && t[1] <= BUD[1] as u64
+            && integer(&allocation["jobs_added"])? == t[0]
+            && integer(&allocation["service_added"])? == t[1]
+            && integer(&allocation["total"])? == t[0] + t[1],
+        "reserve ledger totals",
+    )?;
+    Ok((j, s))
+}
 fn land_arm(ctx: &LandCtx<'_>, out: &Path, allocation: &Value) -> R<Value> {
     fs::create_dir(out)?;
     write(&out.join("allocation.json"), allocation)?;
     let mut snap = ctx.snap.clone();
-    let mut j = map(ctx.econ, "jobs_by_block")?;
-    let mut s = map(ctx.econ, "service_opportunities_by_block")?;
-    for row in allocation["rows"].as_array().ok_or("allocation rows")? {
-        let k = string(&row["block"])?;
-        *j.get_mut(k).ok_or("job site")? += num(&row["job_added"])?;
-        *s.get_mut(k).ok_or("service site")? += num(&row["service_added"])?;
-    }
+    let (j, s) = apply_allocation(ctx.econ, ctx.snap, allocation)?;
     for b in snap["blocks"].as_array_mut().ok_or("blocks")? {
         if let Some(v) = j.get(string(&b["id"])?) {
             b["jobs"] = json!(*v as u64);
@@ -666,6 +717,21 @@ mod tests {
             requested: [1, 1],
             completed: [1, 1],
         }
+    }
+    #[test]
+    fn consume_reserve_ledger_rejects_false_remaining_and_duplicates() {
+        let econ = json!({"jobs_by_block":{"a":10},"service_opportunities_by_block":{"a":20}});
+        let snap = json!({"blocks":[{"id":"a","jobs":10,"job_capacity":12}]});
+        let mut a = json!({"rows":[{"block":"a","base_job":10,"base_service":20,"atlas_capacity":12,"reserve":2,
+            "job_added":1,"service_added":1,"remaining":1}],"jobs_added":1,"service_added":1,"total":2});
+        assert!(apply_allocation(&econ, &snap, &a).is_err());
+        a["rows"][0]["remaining"] = json!(0);
+        let (j, s) = apply_allocation(&econ, &snap, &a).unwrap();
+        assert_eq!(j["a"], 11.);
+        assert_eq!(s["a"], 21.);
+        let v = a["rows"][0].clone();
+        a["rows"].as_array_mut().unwrap().push(v);
+        assert!(apply_allocation(&econ, &snap, &a).is_err());
     }
     #[test]
     fn augmenting_path_repairs_greedy() {

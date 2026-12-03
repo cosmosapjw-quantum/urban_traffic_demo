@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "new_actual_days": 4,
+  "byte_equal_files": 28,
+  "state_digest_entries_equal": 8,
+  "scientific_fields_equal": true,
+  "rows": [
+    {
+      "policy": "freeze",
+      "byte_equal_files": 7,
+      "scientific_fields_equal": true
+    },
+    {
+      "policy": "job_first",
+      "byte_equal_files": 7,
+      "scientific_fields_equal": true
+    },
+    {
+      "policy": "service_first",
+      "byte_equal_files": 7,
+      "scientific_fields_equal": true
+    },
+    {
+      "policy": "optimal",
+      "byte_equal_files": 7,
+      "scientific_fields_equal": true
+    }
+  ]
+}
