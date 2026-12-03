@@ -1,0 +1,33 @@
+{
+  "processes": 90,
+  "all_exit_zero": true,
+  "max_wall_s": 104.863437707,
+  "max_rss_bytes": 3385819136,
+  "all_within_contract": true,
+  "by_bin": [
+    {
+      "bin": "metroflow-qim-access-audit",
+      "count": 12,
+      "max_wall_s": 0.0779652,
+      "max_rss_bytes": 2719744
+    },
+    {
+      "bin": "metroflow-qim-mode-next",
+      "count": 36,
+      "max_wall_s": 0.419465264,
+      "max_rss_bytes": 130678784
+    },
+    {
+      "bin": "metroflow-qim-run",
+      "count": 33,
+      "max_wall_s": 104.863437707,
+      "max_rss_bytes": 3385819136
+    },
+    {
+      "bin": "metroflow-qim-work-balance",
+      "count": 9,
+      "max_wall_s": 0.248869087,
+      "max_rss_bytes": 66383872
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "schema": "metroflow_q03_numerical_summary_v1",
+  "campaign_passed": true,
+  "cases": [
+    {
+      "case": "river_weekday_s17",
+      "status": "VERIFIED_SCOPED",
+      "initial": {
+        "completed": 52887,
+        "requested": 60000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 7113,
+        "unsupported": 0
+      },
+      "final": {
+        "completed": 58999,
+        "requested": 60000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 1001,
+        "unsupported": 0
+      },
+      "full_runs": [
+        {
+          "wall_s": 60.615182252,
+          "peak_rss_bytes": 3385044992,
+          "passed": true
+        },
+        {
+          "wall_s": 59.073593062,
+          "peak_rss_bytes": 3385311232,
+          "passed": true
+        },
+        {
+          "wall_s": 60.517211362,
+          "peak_rss_bytes": 3385212928,
+          "passed": true
+        }
+      ],
+      "access_audit": {
+        "passed": true,
+        "records": 3,
+        "sha256": "59c1fb22d415e8f3aee1f8106957423d4457c546ec73e2004f1e157c8d4ef270",
+        "violations": 0
+      },
+      "refinement": {
+        "passed": true,
+        "horizon_s": 28800,
+        "max_mean_ratio": 0.01559003463293301,
+        "max_curve_fraction": 0.00013070430950780492
+      },
+      "restart": {
+        "checkpoint_s": 28800,
+        "checkpoint_sha256": "fa616c429ce0f6dc1a50ae62a181469e52004fc5af395e02269871dee8ba1ca4",
+        "end_s": 86400,
+        "final_state_sha256": "63f53436c93e2e5305de5d37feff51cbdc4ed74908676cd02730ffdf059e4119",
+        "passed": true,
+        "resume_receipt_sha256": "9b744abca9982a451094c7acf4f234d1dbd928d1c7e9abfd0b0ae3dd32471728",
+        "save_receipt_sha256": "b4cab46d4edb74873b21123cddf7490d13433cb7a45bd70034b7861ced26dafd"
+      }
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "status": "VERIFIED_SCOPED",
+      "initial": {
+        "completed": 48285,
+        "requested": 50000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 1715,
+        "unsupported": 0
+      },
+      "final": {
+        "completed": 49634,
+        "requested": 50001,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 367,
+        "unsupported": 0
+      },
+      "full_runs": [
+        {
+          "wall_s": 37.670100481,
+          "peak_rss_bytes": 1662119936,
+          "passed": true
+        },
+        {
+          "wall_s": 37.957848883,
+          "peak_rss_bytes": 1661587456,
+          "passed": true
+        },
+        {
+          "wall_s": 38.169503289,
+          "peak_rss_bytes": 1661280256,
+          "passed": true
+        }
+      ],
+      "access_audit": {
+        "passed": true,
+        "records": 3,
+        "sha256": "e1f73643f004d152658dda06a774d7b8fa39ee054e4f9fdf8d0c07f2046b91b0",
+        "violations": 0
+      },
+      "refinement": {
+        "passed": true,
+        "horizon_s": 43200,
+        "max_mean_ratio": 0.003992875127080027,
+        "max_curve_fraction": 0.00010484927916120576
+      },
+      "restart": {
+        "checkpoint_s": 28800,
+        "checkpoint_sha256": "2e00fea0c35bdaa16e2a527a947207063cf4bc6d8d4faf790ebc321b26827302",
+        "end_s": 86400,
+        "final_state_sha256": "4ea3e7a3c8a6ec4c990269f9dce24f8d7d2a0a1fa384f9a8c05192f9b5b13aa3",
+        "passed": true,
+        "resume_receipt_sha256": "2b7475caa6c456907a2d512369c710bf1528a7f7e686bfc8a3d52396dcef880a",
+        "save_receipt_sha256": "55dd8401aedb45e0a46dc255c1204b2940ca84b7b817eaaa5582adcfa1fa749c"
+      }
+    },
+    {
+      "case": "valley_weekday_s7",
+      "status": "VERIFIED_SCOPED",
+      "initial": {
+        "completed": 54726,
+        "requested": 59999,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 5273,
+        "unsupported": 0
+      },
+      "final": {
+        "completed": 59131,
+        "requested": 60001,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 870,
+        "unsupported": 0
+      },
+      "full_runs": [
+        {
+          "wall_s": 14.423578388,
+          "peak_rss_bytes": 654049280,
+          "passed": true
+        },
+        {
+          "wall_s": 14.229588047,
+          "peak_rss_bytes": 654303232,
+          "passed": true
+        },
+        {
+          "wall_s": 14.397767768,
+          "peak_rss_bytes": 653479936,
+          "passed": true
+        }
+      ],
+      "access_audit": {
+        "passed": true,
+        "records": 3,
+        "sha256": "bde9955463de66363057d96656881e453d69745c66a3738ed11839d6527f910f",
+        "violations": 0
+      },
+      "refinement": {
+        "passed": true,
+        "horizon_s": 28800,
+        "max_mean_ratio": 0.05060880356254994,
+        "max_curve_fraction": 0.0001287817248826105
+      },
+      "restart": {
+        "checkpoint_s": 28800,
+        "checkpoint_sha256": "24917c53fba73784d46392960deb2795d454168090d19699d32648f0fe5b9b4f",
+        "end_s": 86400,
+        "final_state_sha256": "4d55ebb51da54b2a2fc9252c05506d1b366e81ec66b7f837dfd41bd4fe4ce11b",
+        "passed": true,
+        "resume_receipt_sha256": "4b39f78da6a3a5431ab8aca4a76874df0c7dd1a9a0106a20c5281ca7cf49e7c3",
+        "save_receipt_sha256": "97ceaf467bde8910636b49359a98ef4a9bbc338f53cce4d04e415cc68c1f5617"
+      }
+    }
+  ]
+}
