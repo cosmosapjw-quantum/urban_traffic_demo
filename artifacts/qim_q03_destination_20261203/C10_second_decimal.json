@@ -1,0 +1,13 @@
+[
+  {
+    "city": "valley_weekday_s7",
+    "observed_cells": 32503,
+    "rows_checked": 654,
+    "override_entries": 45294,
+    "max_normalized_weight_error": "3.192544814686501315437024719573936463488096E-17",
+    "max_normalized_row_residual": "5.8415E-16",
+    "max_row_tv": "0.3068940949195566895250",
+    "redistributed_fluid_persons": "4105.1939260886773768641900000",
+    "frozen_cost_decrease_person_s": "153223638.224316025156552598238823591951179228395083250280117"
+  }
+]

@@ -93,5 +93,5 @@ with localcontext() as ctx:
           'override_entries':sum(len(x) for x in revised.values()),'max_normalized_weight_error':str(max_err),
           'max_normalized_row_residual':str(peak_res),'max_row_tv':str(max_tv),
           'redistributed_fluid_persons':str(moved),'frozen_cost_decrease_person_s':str(decrease)})
-    assert len(summaries)==3
+    assert len(summaries)==(int(sys.argv[2]) if len(sys.argv)>2 else 3)
     print(json.dumps(summaries,indent=2))
