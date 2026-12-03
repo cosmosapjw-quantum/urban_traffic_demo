@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "numeric_comparisons": 1350,
+  "numeric_comparisons_including_python_repeats": 4050,
+  "max_abs_error": 7.450580596923828e-09,
+  "rust_repeated_byte_equal": true,
+  "columns": [
+    "wall_s",
+    "user_s",
+    "system_s",
+    "max_rss_kib"
+  ],
+  "samples": {
+    "python": [
+      [
+        7.2,
+        6.46,
+        0.73,
+        412172.0
+      ],
+      [
+        7.02,
+        6.32,
+        0.69,
+        411620.0
+      ],
+      [
+        7.69,
+        6.97,
+        0.7,
+        411520.0
+      ]
+    ],
+    "rust1": [
+      [
+        1.9,
+        1.82,
+        0.08,
+        40440.0
+      ],
+      [
+        1.89,
+        1.81,
+        0.07,
+        40644.0
+      ],
+      [
+        1.98,
+        1.88,
+        0.09,
+        40468.0
+      ]
+    ],
+    "rust4": [
+      [
+        0.88,
+        1.87,
+        0.2,
+        143284.0
+      ],
+      [
+        0.87,
+        1.87,
+        0.16,
+        143116.0
+      ],
+      [
+        0.88,
+        1.89,
+        0.17,
+        143872.0
+      ]
+    ]
+  },
+  "median": {
+    "python": [
+      7.2,
+      6.46,
+      0.7,
+      411620.0
+    ],
+    "rust1": [
+      1.9,
+      1.82,
+      0.08,
+      40468.0
+    ],
+    "rust4": [
+      0.88,
+      1.87,
+      0.17,
+      143284.0
+    ]
+  },
+  "queue_cases": 5,
+  "od_compare_counts": {
+    "C_better_than_B": 1758,
+    "D2_better_than_C": 1441,
+    "D2_worse_than_C": 210,
+    "D_better_than_C": 0,
+    "D_worse_than_C": 0,
+    "ods": 3101
+  }
+}
