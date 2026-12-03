@@ -14,7 +14,7 @@ fn curve(v: &Value, h: usize) -> R<Vec<f64>> {
         })
         .collect()
 }
-fn refinement(a: &Value, b: &Value, dem: f64, h: usize) -> R<Value> {
+pub(super) fn refinement(a: &Value, b: &Value, dem: f64, h: usize) -> R<Value> {
     require(dem > 0. && dem.is_finite(), "vehicle demand")?;
     let mut result = serde_json::Map::new();
     let mut passed = true;

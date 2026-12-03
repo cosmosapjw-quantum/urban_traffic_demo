@@ -1,3 +1,5 @@
+#[path = "qim_trip_report/access_summary.rs"]
+mod access_summary;
 #[path = "qim_trip_report/checkpointability.rs"]
 mod checkpointability;
 #[path = "qim_trip_report/phase_summary.rs"]
@@ -293,6 +295,25 @@ fn l3_day(d: &Path, n: &str) -> Res<V> {
 
 fn main() -> Res<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().and_then(|v|v.to_str())==Some("access-summary") {
+        if args.len()!=3{return Err("usage: metroflow-qim-trip-report access-summary DIR OUTPUT".into());}
+        let dir=Path::new(&args[1]);
+        let out=access_summary::run(&dir.join("access/input_summary.json"),dir,true)?;
+        let text=serde_json::to_string_pretty(&out)?+"\n";
+        use std::io::Write;
+        std::fs::File::create_new(&args[2])?.write_all(text.as_bytes())?;
+        print!("{}",text);
+        return Ok(());
+    }
+    if args.first().and_then(|v|v.to_str())==Some("access-summary-archived") {
+        if args.len()!=4{return Err("usage: metroflow-qim-trip-report access-summary-archived META DIR OUTPUT".into());}
+        let out=access_summary::run(Path::new(&args[1]),Path::new(&args[2]),false)?;
+        let text=serde_json::to_string_pretty(&out)?+"\n";
+        use std::io::Write;
+        std::fs::File::create_new(&args[3])?.write_all(text.as_bytes())?;
+        print!("{}",text);
+        return Ok(());
+    }
     if args.first().and_then(|v|v.to_str())==Some("checkpointability") {
         if args.len()!=2{return Err("usage: metroflow-qim-trip-report checkpointability JSONL".into());}
         let out=checkpointability::run(Path::new(&args[1]))?;
