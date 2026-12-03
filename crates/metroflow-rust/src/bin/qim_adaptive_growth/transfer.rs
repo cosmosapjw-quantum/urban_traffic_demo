@@ -201,7 +201,23 @@ pub fn transfer(
         "latent rate bound",
     )?;
     let j = b.target("work")?.4;
-    let demand = |p: f64, r: f64| (p * r).min(j - school_share * f64::min(s * p, j));
+    let continuous = |p: f64, r: f64| (p * r).min(j - school_share * f64::min(s * p, j));
+    // This slice uses integer aggregate school and work quotas. Explicitly
+    // quantize discretionary participation before hierarchical sampling.
+    for pop in [p, pn] {
+        for x in [f64::min(w * pop, j), school_share * f64::min(s * pop, j), j] {
+            require(
+                (x - x.round()).abs() <= 1e-8,
+                "noninteger work/school quota not in quantized slice",
+            )?;
+        }
+    }
+    let demand = |p: f64, r: f64| {
+        (p * r)
+            .round()
+            .min((j - school_share * f64::min(s * p, j)).round())
+    };
+    let requested = (pn * next_rate).round();
     let old_d = demand(p, prior_rate);
     require(
         (a.target("service")?.3 - old_d).abs() <= 1e-7,
@@ -209,6 +225,11 @@ pub fn transfer(
     )?;
     let d = demand(pn, next_rate);
     let intermediate = demand(pn, prior_rate);
+    let dc = continuous(pn, next_rate);
+    require(
+        (d - dc).abs() <= 0.5 + 1e-8,
+        "discrete participation residual",
+    )?;
     let bw = b.target("work")?.3;
     let school = school_share * f64::min(s * pn, j);
     require(
@@ -222,7 +243,7 @@ pub fn transfer(
         )?;
     }
     require(
-        bw + school + d <= pn + 1e-8 && w * pn + school + pn * next_rate <= pn + 1e-8,
+        bw + school + d <= pn + 1e-8 && w * pn + school + requested <= pn + 1e-8,
         "total participation exceeds population",
     )?;
     require(a.targets.len() == b.targets.len(), "target support changed")?;
@@ -308,9 +329,9 @@ pub fn transfer(
         choices.push((remap(*h)?, remap(*g)?, row));
     }
     choices.sort_by_key(|r| (r.0, r.1));
-    let stationary = usize::from(w * pn + school + pn * next_rate < pn - 1e-8)
+    let stationary = usize::from(w * pn + school + requested < pn - 1e-8)
         + usize::from(w * pn > bw + 1e-8)
-        + usize::from(pn * next_rate > d + 1e-8);
+        + usize::from(requested > d + 1e-8);
     for h in &mut b.homes {
         h.2 = stationary;
     }
@@ -327,7 +348,7 @@ pub fn transfer(
     c["targets"] = json!(targets);
     c["modes"] = json!(modes);
     c["destination_choice"] = json!(choices);
-    c["config"][1] = json!((school + pn * next_rate) / pn);
+    c["config"][1] = json!((school + requested) / pn);
     let t_new = Cal::read(c)?.excess()?;
     let tol = 1e-10 * bw;
     require(
@@ -335,7 +356,7 @@ pub fn transfer(
         "growth capacity theorem residual",
     )?;
     Ok(
-        json!({"population_before":p,"population_after":pn,"stock":j,"work":bw,"school":school,"service":d,"service_requested":pn*next_rate,"service_cap_loss":pn*next_rate-d,"rate_before":prior_rate,"rate_after":next_rate,"service_mechanical_delta":intermediate-old_d,"service_rate_delta":d-intermediate,"service_total_delta":d-old_d,"T_old":t_old,"T_new":t_new,"row_bound":row_bound,"coarse_bound":coarse_bound,"transferred_rows":choices.len()}),
+        json!({"population_before":p,"population_after":pn,"stock":j,"work":bw,"school":school,"service":d,"service_requested":requested,"service_requested_continuous":pn*next_rate,"service_continuous":dc,"service_quantization_delta":d-dc,"service_cap_loss":requested-d,"rate_before":prior_rate,"rate_after":next_rate,"service_mechanical_delta":intermediate-old_d,"service_rate_delta":d-intermediate,"service_total_delta":d-old_d,"T_old":t_old,"T_new":t_new,"row_bound":row_bound,"coarse_bound":coarse_bound,"transferred_rows":choices.len()}),
     )
 }
 pub fn total(v: &Value) -> R<f64> {
@@ -372,6 +393,32 @@ pub fn rate(r: f64, r0: f64, c: Option<f64>, anchor: f64) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn law_roundoff_is_not_a_physical_change_permission() {
+        assert!(law_roundoff(
+            &json!([["same", 0.25]]),
+            &json!([["same", 0.25 + f64::EPSILON]])
+        ));
+        assert!(!law_roundoff(
+            &json!([["same", 0.25]]),
+            &json!([["other", 0.25]])
+        ));
+        assert!(!law_roundoff(
+            &json!([["same", 0.25]]),
+            &json!([["same", 0.251]])
+        ));
+    }
+    #[test]
+    fn integer_capped_quota_rounding() {
+        for cap in 0..20 {
+            for k in 0..500 {
+                let x = k as f64 / 17.;
+                let c = cap as f64;
+                assert!((x.round().min(c) - x.min(c)).abs() <= 0.5);
+                assert!(x.round().min(c) <= c);
+            }
+        }
+    }
     #[test]
     fn rate_bounds() {
         for c in [0., 7200., 86400.] {
