@@ -1,0 +1,714 @@
+{
+  "rows": [
+    {
+      "policy": "pareto_16",
+      "step_s": 5.0,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 376333.0970387507,
+      "node_wait_vehicle_s": 3598650.034690907,
+      "transfer_hold_vehicle_s": 4341938.9140098635,
+      "wait_vehicle_s": 3974983.131729658,
+      "wait_plus_hold_vehicle_s": 8316922.045739522,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/pareto_16/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/pareto_16/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/pareto_16/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 657637376,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 18.828196961
+      }
+    },
+    {
+      "policy": "exchange_j25",
+      "step_s": 5.0,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 405870.31094354595,
+      "node_wait_vehicle_s": 3854422.2364918296,
+      "transfer_hold_vehicle_s": 4341520.307671186,
+      "wait_vehicle_s": 4260292.547435375,
+      "wait_plus_hold_vehicle_s": 8601812.85510656,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_j25/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_j25/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_j25/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 657457152,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 18.845135152
+      }
+    },
+    {
+      "policy": "exchange_j50",
+      "step_s": 5.0,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 397998.31657447707,
+      "node_wait_vehicle_s": 3519198.703469348,
+      "transfer_hold_vehicle_s": 4339104.470914439,
+      "wait_vehicle_s": 3917197.020043825,
+      "wait_plus_hold_vehicle_s": 8256301.490958264,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_j50/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_j50/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_j50/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 657928192,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 17.783543958
+      }
+    },
+    {
+      "policy": "exchange_s25",
+      "step_s": 5.0,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 415576.9265174691,
+      "node_wait_vehicle_s": 3806044.413139277,
+      "transfer_hold_vehicle_s": 4341236.537728177,
+      "wait_vehicle_s": 4221621.339656746,
+      "wait_plus_hold_vehicle_s": 8562857.877384923,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_s25/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_s25/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_s25/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 657997824,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 17.947312106
+      }
+    },
+    {
+      "policy": "exchange_s50",
+      "step_s": 5.0,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 508730.50871769665,
+      "node_wait_vehicle_s": 3761480.5275576087,
+      "transfer_hold_vehicle_s": 4339719.707082712,
+      "wait_vehicle_s": 4270211.036275306,
+      "wait_plus_hold_vehicle_s": 8609930.743358018,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_s50/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_s50/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_s50/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 658100224,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 17.659538596
+      }
+    },
+    {
+      "policy": "exchange_joint50",
+      "step_s": 5.0,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 525538.8668966785,
+      "node_wait_vehicle_s": 3589910.888889911,
+      "transfer_hold_vehicle_s": 4333800.850234891,
+      "wait_vehicle_s": 4115449.7557865893,
+      "wait_plus_hold_vehicle_s": 8449250.60602148,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_joint50/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_joint50/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/reviewed_campaign/exchange_joint50/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 657780736,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 17.733216896
+      }
+    },
+    {
+      "policy": "pareto_16",
+      "step_s": 2.5,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 397215.53303552844,
+      "node_wait_vehicle_s": 4212361.050897977,
+      "transfer_hold_vehicle_s": 2173518.9542294387,
+      "wait_vehicle_s": 4609576.583933505,
+      "wait_plus_hold_vehicle_s": 6783095.538162944,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/pareto_16/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/pareto_16/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/pareto_16/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 658280448,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 21.068234087
+      }
+    },
+    {
+      "policy": "exchange_j25",
+      "step_s": 2.5,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 313328.06375591556,
+      "node_wait_vehicle_s": 3690564.5727739725,
+      "transfer_hold_vehicle_s": 2172341.9189939,
+      "wait_vehicle_s": 4003892.636529888,
+      "wait_plus_hold_vehicle_s": 6176234.555523789,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_j25/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_j25/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_j25/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 657002496,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 21.084788558
+      }
+    },
+    {
+      "policy": "exchange_j50",
+      "step_s": 2.5,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 344157.4845572118,
+      "node_wait_vehicle_s": 3713760.0323177013,
+      "transfer_hold_vehicle_s": 2172005.3295087037,
+      "wait_vehicle_s": 4057917.516874913,
+      "wait_plus_hold_vehicle_s": 6229922.846383616,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_j50/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_j50/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_j50/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 657805312,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 21.11517136
+      }
+    },
+    {
+      "policy": "exchange_s25",
+      "step_s": 2.5,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 274448.8634995766,
+      "node_wait_vehicle_s": 3752600.2478696113,
+      "transfer_hold_vehicle_s": 2172791.7986252117,
+      "wait_vehicle_s": 4027049.1113691875,
+      "wait_plus_hold_vehicle_s": 6199840.909994399,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_s25/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_s25/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_s25/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 657817600,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 21.055666536
+      }
+    },
+    {
+      "policy": "exchange_s50",
+      "step_s": 2.5,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 327346.9833318683,
+      "node_wait_vehicle_s": 4165291.2751192288,
+      "transfer_hold_vehicle_s": 2171733.565508636,
+      "wait_vehicle_s": 4492638.258451098,
+      "wait_plus_hold_vehicle_s": 6664371.823959734,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_s50/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_s50/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_s50/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 658649088,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 20.629147694
+      }
+    },
+    {
+      "policy": "exchange_joint50",
+      "step_s": 2.5,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 308190.32661512843,
+      "node_wait_vehicle_s": 3965470.1029863674,
+      "transfer_hold_vehicle_s": 2170958.8438892676,
+      "wait_vehicle_s": 4273660.429601496,
+      "wait_plus_hold_vehicle_s": 6444619.273490764,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_joint50/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_joint50/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt2.5/exchange_joint50/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 658415616,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 20.533090277
+      }
+    },
+    {
+      "policy": "pareto_16",
+      "step_s": 1.25,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 242401.58612829584,
+      "node_wait_vehicle_s": 3985415.0578785585,
+      "transfer_hold_vehicle_s": 1087483.8182565419,
+      "wait_vehicle_s": 4227816.644006854,
+      "wait_plus_hold_vehicle_s": 5315300.462263396,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/pareto_16/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/pareto_16/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/pareto_16/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 658481152,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 26.245082703
+      }
+    },
+    {
+      "policy": "exchange_j25",
+      "step_s": 1.25,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 247463.14786200272,
+      "node_wait_vehicle_s": 3767009.519642467,
+      "transfer_hold_vehicle_s": 1086522.2498227644,
+      "wait_vehicle_s": 4014472.6675044703,
+      "wait_plus_hold_vehicle_s": 5100994.9173272345,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_j25/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_j25/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_j25/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 658423808,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 26.333242864
+      }
+    },
+    {
+      "policy": "exchange_j50",
+      "step_s": 1.25,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 243916.94686873825,
+      "node_wait_vehicle_s": 3961750.2776761977,
+      "transfer_hold_vehicle_s": 1085623.1438182704,
+      "wait_vehicle_s": 4205667.224544937,
+      "wait_plus_hold_vehicle_s": 5291290.368363207,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_j50/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_j50/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_j50/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 657772544,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 26.509368901
+      }
+    },
+    {
+      "policy": "exchange_s25",
+      "step_s": 1.25,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 258751.37761737098,
+      "node_wait_vehicle_s": 3884478.7624629713,
+      "transfer_hold_vehicle_s": 1086262.8451732912,
+      "wait_vehicle_s": 4143230.1400803416,
+      "wait_plus_hold_vehicle_s": 5229492.985253633,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_s25/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_s25/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_s25/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 658776064,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 26.513548479
+      }
+    },
+    {
+      "policy": "exchange_s50",
+      "step_s": 1.25,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 310375.72562967014,
+      "node_wait_vehicle_s": 4229423.461319271,
+      "transfer_hold_vehicle_s": 1086536.573613379,
+      "wait_vehicle_s": 4539799.18694894,
+      "wait_plus_hold_vehicle_s": 5626335.760562319,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_s50/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_s50/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_s50/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 658452480,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 26.651739231
+      }
+    },
+    {
+      "policy": "exchange_joint50",
+      "step_s": 1.25,
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "source_wait_vehicle_s": 296215.32828380883,
+      "node_wait_vehicle_s": 4089546.6270482615,
+      "transfer_hold_vehicle_s": 1086063.2522790667,
+      "wait_vehicle_s": 4385761.955332071,
+      "wait_plus_hold_vehicle_s": 5471825.207611137,
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_joint50/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_joint50/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/campaign/dt1.25/exchange_joint50/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 657944576,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 26.576495739
+      }
+    }
+  ],
+  "elapsed_s": 145.546864542,
+  "analysis": {
+    "candidate_gains": [
+      {
+        "apparent_gain_order": null,
+        "gain_vehicle_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "magnitude_consistent": true,
+        "magnitude_tolerance_vehicle_s": 3600.0,
+        "policy": "pareto_16",
+        "qualified_on_two_fine": false
+      },
+      {
+        "apparent_gain_order": null,
+        "gain_vehicle_s": [
+          -285309.4157057167,
+          605683.9474036172,
+          213343.9765023836
+        ],
+        "magnitude_consistent": false,
+        "magnitude_tolerance_vehicle_s": 30284.19737018086,
+        "policy": "exchange_j25",
+        "qualified_on_two_fine": true
+      },
+      {
+        "apparent_gain_order": null,
+        "gain_vehicle_s": [
+          57786.11168583343,
+          551659.0670585921,
+          22149.419461917132
+        ],
+        "magnitude_consistent": false,
+        "magnitude_tolerance_vehicle_s": 27582.953352929606,
+        "policy": "exchange_j50",
+        "qualified_on_two_fine": true
+      },
+      {
+        "apparent_gain_order": null,
+        "gain_vehicle_s": [
+          -246638.2079270878,
+          582527.4725643178,
+          84586.50392651232
+        ],
+        "magnitude_consistent": false,
+        "magnitude_tolerance_vehicle_s": 29126.37362821589,
+        "policy": "exchange_s25",
+        "qualified_on_two_fine": true
+      },
+      {
+        "apparent_gain_order": null,
+        "gain_vehicle_s": [
+          -295227.90454564756,
+          116938.32548240758,
+          -311982.54294208623
+        ],
+        "magnitude_consistent": false,
+        "magnitude_tolerance_vehicle_s": 15599.127147104313,
+        "policy": "exchange_s50",
+        "qualified_on_two_fine": false
+      },
+      {
+        "apparent_gain_order": null,
+        "gain_vehicle_s": [
+          -140466.62405693112,
+          335916.15433200914,
+          -157945.31132521667
+        ],
+        "magnitude_consistent": false,
+        "magnitude_tolerance_vehicle_s": 16795.80771660046,
+        "policy": "exchange_joint50",
+        "qualified_on_two_fine": false
+      }
+    ],
+    "certified_error_bounds_available": false,
+    "empirical_selected_index": 1,
+    "empirical_selected_policy": "exchange_j25",
+    "grid_best_indices": [
+      2,
+      1,
+      1
+    ],
+    "min_observed_gain_vehicle_s": 213343.9765023836,
+    "pair_reversals": [
+      {
+        "levels": [
+          0,
+          1
+        ],
+        "reversed_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "tied_pairs": []
+      },
+      {
+        "levels": [
+          1,
+          2
+        ],
+        "reversed_pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "tied_pairs": []
+      },
+      {
+        "levels": [
+          0,
+          2
+        ],
+        "reversed_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "tied_pairs": []
+      }
+    ],
+    "rankings": [
+      [
+        2,
+        0,
+        5,
+        3,
+        1,
+        4
+      ],
+      [
+        1,
+        3,
+        2,
+        5,
+        4,
+        0
+      ],
+      [
+        1,
+        3,
+        2,
+        0,
+        5,
+        4
+      ]
+    ],
+    "scope": "empirical finite full-day grid comparison; no continuum or safe pruning certificate",
+    "screening": [
+      {
+        "certified": false,
+        "coarse_level": 0,
+        "counterfactual_avoided_fine_child_wall_s_sum": 106.075026313,
+        "finest_regret_vehicle_s": 191194.55704046646,
+        "finest_selected_index": 2,
+        "full_finest_index": 1,
+        "retained_indices": [
+          0,
+          2
+        ]
+      },
+      {
+        "certified": false,
+        "coarse_level": 1,
+        "counterfactual_avoided_fine_child_wall_s_sum": 79.73760387099999,
+        "finest_regret_vehicle_s": 0.0,
+        "finest_selected_index": 1,
+        "full_finest_index": 1,
+        "retained_indices": [
+          0,
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  "mean_curve_pairs_passed": 12
+}
