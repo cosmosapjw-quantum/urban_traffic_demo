@@ -1946,7 +1946,7 @@ impl<'a> QimEngine<'a> {
     /// person not completed ranked last; null when fewer than half completed), and the survivor
     /// mean over completed persons (the legacy D08 input). A block without a request has no
     /// observation; it is not an inaccessible block. OD rows keep the requested pairs only.
-    pub(crate) fn mm_full_access(&self, include_car_clusters: bool, observe_choice: bool) -> serde_json::Value {
+    pub(crate) fn mm_full_access(&self, include_car_clusters: bool, observe_choice: bool, observe_dest: bool) -> serde_json::Value {
         let Some(mm) = self.mm.as_ref() else { return serde_json::Value::Null };
         let end = self.road_state.t;
         let tau = ACCESS_TAU;
@@ -1959,6 +1959,9 @@ impl<'a> QimEngine<'a> {
         let mut hours = vec![[0f64; 24]; 5];
         // Optional fixed-size observer; no per-person or OD-hour materialization.
         let mut choice = (observe_choice && mm.purposes.len() <= 255).then(|| vec![[[0.; 3]; 24]; mm.purposes.len()]);
+        // Sparse purpose-specific OD census: no dense O*D*purpose tensor, no per-person copies.
+        let mut destination = (observe_dest && mm.purposes.len() <= 255)
+            .then(HashMap::<(u32,u32,u8),[f64;3]>::new);
         let mut clusters = include_car_clusters.then(BTreeMap::<u32, CarTripScoreClusters>::new);
         let mut add = |leg: usize, o: u32, d: u32, m: usize, members: u32, release: f64, complete: f64, fate: u8| {
             let persons = f64::from(members);
@@ -1970,6 +1973,14 @@ impl<'a> QimEngine<'a> {
             }
             let e = od.entry((o, d)).or_insert([0.; 6]);
             e[0] += persons;
+            if let Some(destination) = &mut destination {
+                let x=destination.entry((o,d,mm.leg_purpose[leg])).or_default();
+                x[0]+=persons;
+                if fate==0 {
+                    x[1]+=persons;
+                    x[2]+=persons*(complete-release);
+                }
+            }
             if m < 5 && release.is_finite() {
                 let hour = ((release / 3600.).floor().max(0.) as usize).min(23);
                 hours[m][hour] += persons;
@@ -2107,6 +2118,14 @@ impl<'a> QimEngine<'a> {
         if let Some(choice) = choice {
             let by_purpose: BTreeMap<_, _> = mm.purposes.iter().cloned().zip(choice).collect();
             report["choice_by_purpose_hour"] = serde_json::json!(by_purpose);
+        }
+        if let Some(destination) = destination {
+            let mut entries: Vec<_> = destination.into_iter().filter(|(_,v)|v[0]>0.).collect();
+            entries.sort_unstable_by_key(|r|r.0);
+            let rows: Vec<_> = entries.into_iter().map(|((o,d,g),v)|serde_json::json!([
+                name(o),name(d),mm.purposes[g as usize],v[0],v[1],v[2]
+            ])).collect();
+            report["choice_by_purpose_od"] = serde_json::json!(rows);
         }
         report
     }

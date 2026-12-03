@@ -2172,7 +2172,19 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
             let mut binding = binding.clone();
             binding["end_s"] = serde_json::json!(q.road_state.t);
             let observe_choice = std::env::var("METROFLOW_QIM_CHOICE_OBSERVE").as_deref() == Ok("1");
-            let full = q.mm_full_access(include_car_clusters, observe_choice);
+            let observe_dest = match std::env::var("METROFLOW_QIM_DEST_OBSERVE") {
+                Err(std::env::VarError::NotPresent) => false,
+                Ok(v) if v=="0" => false,
+                Ok(v) if v=="1" => true,
+                _ => return Err(bad("METROFLOW_QIM_DEST_OBSERVE must be 0 or 1")),
+            };
+            let full = q.mm_full_access(include_car_clusters, observe_choice, observe_dest);
+            if observe_dest {
+                if full["choice_by_purpose_od"].is_null() {
+                    return Err(bad("destination observer cannot encode registered purposes"));
+                }
+                report["qim_choice_by_purpose_od"]=full["choice_by_purpose_od"].clone();
+            }
             if observe_choice {
                 report["qim_choice_by_purpose_hour"] = full["choice_by_purpose_hour"].clone();
             }

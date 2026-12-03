@@ -20,6 +20,56 @@ type TargetFactor = (u32, u32, u32, f64, f64, bool, Vec<(u32, f64)>);
 // purpose, outward/return profiles, total, support, external, destinations
 type ModeFactor = (u32, u32, f64, f64, bool); // mode/class labels, share, occupancy, noncar
 type FreightFactor = (String, u32, f64); // exact ID, destination label, cargo kg
+// Absolute behavior weights, not changes to physical opportunity stock.
+type ChoiceRow = (u32, u32, Vec<(u32, f64)>);
+type ChoiceIndex = HashMap<(u32, u32), Vec<(usize, f64)>>;
+
+fn choice_index(rows: &[ChoiceRow], homes: &[HomeFactor], targets: &[TargetFactor]) -> CoreResult<ChoiceIndex> {
+    let mut result = HashMap::new();
+    if rows.is_empty() { return Ok(result); }
+    let home_ids: HashSet<_> = homes.iter().map(|h| h.0).collect();
+    if home_ids.len() != homes.len() { return Err(CoreError::value("duplicate choice home")); }
+    let mut support = HashMap::new();
+    for t in targets {
+        let mut positions = HashMap::new();
+        for (i, &(d,w)) in t.6.iter().enumerate() {
+            if !w.is_finite() || w < 0. || positions.insert(d,i).is_some() {
+                return Err(CoreError::value("invalid choice stock support"));
+            }
+        }
+        if !t.5 && t.3 > 0. && (sum(t.6.iter().map(|x|x.1))-t.4).abs() > 1e-12*t.4 {
+            return Err(CoreError::value("choice stock sum differs from target support"));
+        }
+        if support.insert(t.0,(t,positions)).is_some() {
+            return Err(CoreError::value("duplicate choice purpose"));
+        }
+    }
+    for (h,g,weights) in rows {
+        let (t,positions) = support.get(g).ok_or_else(|| CoreError::value("unknown choice purpose"))?;
+        if !home_ids.contains(h) || t.5 || t.3<=0. || weights.is_empty() {
+            return Err(CoreError::value("invalid choice row"));
+        }
+        let mut row = Vec::with_capacity(weights.len());
+        for &(d,w) in weights {
+            let i = *positions.get(&d).ok_or_else(|| CoreError::value("unknown choice destination"))?;
+            if t.6[i].1 <= 0. || !w.is_finite() || w <= 0. {
+                return Err(CoreError::value("choice must preserve positive stock support"));
+            }
+            row.push((i,w));
+        }
+        row.sort_unstable_by_key(|r|r.0);
+        if row.windows(2).any(|r|r[0].0==r[1].0) {
+            return Err(CoreError::value("duplicate choice destination"));
+        }
+        let before=sum(row.iter().map(|r|t.6[r.0].1));
+        let after=sum(row.iter().map(|r|r.1));
+        if !before.is_finite() || !after.is_finite() || (after-before).abs()>1e-12*before {
+            return Err(CoreError::value("choice row mass differs from stock"));
+        }
+        if result.insert((*h,*g),row).is_some() { return Err(CoreError::value("duplicate choice row")); }
+    }
+    Ok(result)
+}
 
 fn visit_factorized(
     homes: &[HomeFactor],
@@ -30,6 +80,7 @@ fn visit_factorized(
     config: (f64, f64, f64, f64, f64),
     labels: &[u32],
     freight_profile: u32,
+    choice: &ChoiceIndex,
     mut emit: impl FnMut(Leg) -> CoreResult<()>,
 ) -> CoreResult<()> {
     let (population, service_fraction, external_fraction, dwell, freight_payload) = config;
@@ -43,7 +94,12 @@ fn visit_factorized(
             if *total == 0.0 {
                 continue;
             }
-            for &(destination, destination_mass) in destinations {
+            let overrides = choice.get(&(home,*purpose)).map(Vec::as_slice).unwrap_or(&[]);
+            let mut k = 0;
+            for (di,&(destination,stock)) in destinations.iter().enumerate() {
+                let destination_mass = if overrides.get(k).is_some_and(|r|r.0==di) {
+                    let w=overrides[k].1; k+=1; w
+                } else {stock};
                 for &(mode, class, share, occupancy, noncar) in modes {
                     // Keep Python's explicit left-to-right operation order; no fast math.
                     let mass = if *external {
@@ -52,6 +108,9 @@ fn visit_factorized(
                         total * ratio * destination_mass / support * share
                     };
                     if mass <= 0.0 {
+                        if !overrides.is_empty() && destination_mass > 0. && home_mass > 0. && share > 0. {
+                            return Err(CoreError::value("choice mass underflow"));
+                        }
                         continue;
                     }
                     if cohort > MASK || row > u32::MAX - 2 {
@@ -522,7 +581,7 @@ crate::optional_binding::optional_pymethods!(NativeCalendar,
         labels: Vec<u32>,
         freight_profile: u32,
     ) -> CoreResult<usize> {
-        py.allow_threads(|| self.build_factorized_owned(homes, targets, modes, laws, freight, config, labels, freight_profile))
+        py.allow_threads(|| self.build_factorized_owned(homes, targets, modes, laws, freight, config, labels, freight_profile, Vec::new()))
     }
     }
     [
@@ -635,6 +694,7 @@ impl NativeCalendar {
         config: (f64, f64, f64, f64, f64),
         labels: Vec<u32>,
         freight_profile: u32,
+        choice_rows: Vec<ChoiceRow>,
     ) -> CoreResult<usize> {
         if !self.legs.is_empty() || !self.texts.is_empty() {
             return Err(CoreError::value(
@@ -713,7 +773,17 @@ impl NativeCalendar {
                 ));
             }
         }
-        let extra = freight.iter().try_fold(0_usize, |n, (id, _, _)| {
+        // Conservative transient charge for decoded rows, position maps and sorted index.
+        let choice_bytes=if choice_rows.is_empty() {0} else {
+            choice_rows.iter().try_fold(
+                targets.iter().fold(homes.len().saturating_mul(64), |n,t| n.saturating_add(t.6.len().saturating_mul(64)).saturating_add(128)),
+                |n,row| n.checked_add(row.2.len().saturating_mul(64)).and_then(|x|x.checked_add(128))
+                    .ok_or_else(||CoreError::resource("choice storage overflow"))
+            )?
+        };
+        self.budget(0, choice_bytes)?;
+        let choice = choice_index(&choice_rows, &homes, &targets)?;
+        let extra = freight.iter().try_fold(choice_bytes, |n, (id, _, _)| {
             n.checked_add(id.len().saturating_mul(2).saturating_add(128))
                 .ok_or_else(|| CoreError::resource("factorized storage overflow"))
         })?;
@@ -731,6 +801,7 @@ impl NativeCalendar {
             config,
             &labels,
             freight_profile,
+            &choice,
             |leg| {
                 count = count
                     .checked_add(1)
@@ -789,6 +860,7 @@ impl NativeCalendar {
             config,
             &labels,
             freight_profile,
+            &choice,
             |leg| {
                 self.indices.insert(leg.id, self.legs.len() as u32);
                 self.legs.push(leg);
@@ -822,6 +894,8 @@ pub(crate) struct FactorizedDeclaration {
     pub config: (f64,f64,f64,f64,f64),
     pub constants: Vec<u32>,
     pub freight_profile: u32,
+    #[serde(default)]
+    pub destination_choice: Vec<ChoiceRow>,
 }
 #[cfg(feature = "native-cli")]
 impl FactorizedDeclaration {
@@ -833,7 +907,53 @@ impl FactorizedDeclaration {
         for (i,profile) in self.profiles.into_iter().enumerate(){
             if calendar.intern_profile(profile)? as usize!=i{return Err(CoreError::value("duplicate declaration profile"))}
         }
-        calendar.build_factorized_owned(self.homes,self.targets,self.modes,self.laws,self.freight,self.config,self.constants,self.freight_profile)?;
+        calendar.build_factorized_owned(self.homes,self.targets,self.modes,self.laws,self.freight,self.config,self.constants,self.freight_profile,self.destination_choice)?;
         Ok(calendar)
+    }
+}
+
+#[cfg(all(test, feature = "native-cli"))]
+mod destination_choice_tests {
+    use super::*;
+    fn fixture() -> serde_json::Value {
+        serde_json::json!({
+            "city_identity":"toy-city","schedule_identity":"toy-calendar",
+            "labels":["none","h0","h1","work","d0","d1","car","home"],
+            "profiles":[[[0.,3600.,1.]]],
+            "homes":[[1,5.,0],[2,5.,0]],
+            "targets":[[3,0,0,10.,10.,false,[[4,4.],[5,6.]]]],
+            "modes":[[6,6,1.,1.,false]],"laws":[],"freight":[],
+            "config":[10.,0.,0.,3600.,1000.],"constants":[0,7,2,2,2,2,6,6],
+            "freight_profile":0
+        })
+    }
+    #[test]
+    fn destination_choice_changes_only_named_row() {
+        let mut v = fixture();
+        let baseline: FactorizedDeclaration = serde_json::from_value(v.clone()).unwrap();
+        let old = baseline.compile(1024*1024).unwrap();
+        v["destination_choice"] = serde_json::json!([[1,3,[[4,7.],[5,3.]]]]);
+        let dec: FactorizedDeclaration = serde_json::from_value(v).expect("native sparse destination choice must be supported");
+        let new = dec.compile(1024*1024).unwrap();
+        assert_eq!(old.owned_legs().len(),new.owned_legs().len());
+        assert_eq!(old.totals(),new.totals());
+        assert_eq!(new.owned_legs().iter().filter(|l|l.parent.is_none()).map(|l|l.amounts[0]).collect::<Vec<_>>(),vec![3.5,1.5,2.,3.]);
+        for (a,b) in old.owned_legs().iter().zip(new.owned_legs()) {
+            assert_eq!(a.id,b.id);
+            assert_eq!(a.metadata,b.metadata);
+        }
+        for pair in new.owned_legs().chunks_exact(2) {
+            assert_eq!(pair[0].amounts,pair[1].amounts);
+        }
+    }
+    #[test]
+    fn destination_choice_rejects_unbalanced_or_unknown() {
+        for weights in [serde_json::json!([[4,8.],[5,3.]]),serde_json::json!([[4,4.],[99,6.]]) ,serde_json::json!([[4,4.],[4,4.]])] {
+            let mut v=fixture();
+            v["destination_choice"]=serde_json::json!([[1,3,weights]]);
+            if let Ok(dec)=serde_json::from_value::<FactorizedDeclaration>(v) {
+                assert!(dec.compile(1024*1024).is_err());
+            }
+        }
     }
 }

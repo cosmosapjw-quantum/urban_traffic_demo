@@ -1,5 +1,7 @@
 //! Prepare one next-day, citywide mode-choice intervention on the same city and service.
 //! Usage: MANIFEST MM ACCESS DAY TEMPERATURE_S NEW_DIRECTORY. Run next-day physics with the normal native CLI.
+#[path = "qim_destination_choice/mod.rs"]
+mod destination;
 #[path = "qim_time_choice/mod.rs"]
 mod time_choice;
 use _metroflow_rust::{qim_access_audit::count, qim_mm_prepare::verify_identity};
@@ -206,14 +208,15 @@ fn run(args: &[String]) -> Result<()> {
             return time_choice::mode_audit::run(Path::new(root));
         }
     }
-    let (time_choice, args) = if args.first().is_some_and(|x| x == "time") {
-        (true, &args[1..])
-    } else {
-        (false, args)
+    let (kind, args) = match args.first().map(String::as_str) {
+        Some("time") => ("time", &args[1..]),
+        Some("destination") => ("destination", &args[1..]),
+        _ => ("mode", args),
     };
+    let time_choice = kind == "time";
     let [input, sidecar, access, report, temp, out] = args else {
         return Err(
-            "usage: metroflow-qim-mode-next [time] MANIFEST MM ACCESS DAY TEMPERATURE_S NEW_DIRECTORY"
+            "usage: metroflow-qim-mode-next [time|destination] MANIFEST MM ACCESS DAY TEMPERATURE_S NEW_DIRECTORY"
                 .into(),
         );
     };
@@ -268,7 +271,25 @@ fn run(args: &[String]) -> Result<()> {
             "modal ledger does not reconstruct complete outward requests and completions".into(),
         );
     }
-    let policy = if time_choice {
+    let policy = if kind == "destination" {
+        let ledger = &a["full"]["choice_by_purpose_od"];
+        if ledger.is_null() || ledger != &d["qim_choice_by_purpose_od"] {
+            return Err("destination observer missing or inconsistent with day receipt".into());
+        }
+        let mut result = destination::revise(
+            &mut m["calendar"],
+            ledger,
+            &a["full"]["od"],
+            theta,
+            all.requested,
+            all.completed,
+            all.cost_sum_s,
+        )?;
+        result["prior_schedule_identity"] = json!(old_schedule);
+        result["prior_mm_identity"] = json!(mm_id);
+        result["prior_access_sha256"] = json!(ahash);
+        result
+    } else if time_choice {
         let ledger = &a["full"]["choice_by_purpose_hour"];
         if ledger.is_null() || ledger != &d["qim_choice_by_purpose_hour"] {
             return Err("time observer is missing or does not match day receipt".into());
@@ -321,10 +342,10 @@ fn run(args: &[String]) -> Result<()> {
     m["static"]["schedule_identity"] = json!(schedule);
     let static_id = seal(&mut m["static"], "identity")?;
     mm["manifest_static_identity"] = json!(static_id);
-    mm[if time_choice {
-        "time_choice"
-    } else {
-        "mode_choice"
+    mm[match kind {
+        "time" => "time_choice",
+        "destination" => "destination_choice",
+        _ => "mode_choice",
     }] = policy.clone();
     let new_mm = seal(&mut mm, "identity")?;
     verify_identity(&mm).map_err(|e| e.to_string())?;

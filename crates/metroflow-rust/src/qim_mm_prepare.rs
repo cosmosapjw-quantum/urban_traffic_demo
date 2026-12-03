@@ -662,6 +662,11 @@ fn prepare_inner(
     lineage: Option<(&Value, &Value)>,
     detour: bool,
 ) -> CoreResult<Value> {
+    // Supply for a destination-choice intervention is deliberately fixed. The
+    // legacy paired-lines demand heuristic does not consume conditional weights.
+    if manifest["calendar"]["destination_choice"].as_array().is_some_and(|r| !r.is_empty()) {
+        return Err(bad("adaptive destination calendar requires re-sealed fixed-service sidecar; supply re-preparation is not supported"));
+    }
     let city = frozen_city::load(root, case, matrix.population)?;
     let raw = raw_city(root, case)?;
     let st = &manifest["static"];
