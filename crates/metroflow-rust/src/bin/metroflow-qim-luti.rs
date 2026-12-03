@@ -7,6 +7,8 @@
 //!       manifest_N with mm_N); writes DIR/state_{N+1}.json, snapshot_{N+1}.json,
 //!       manifest_{N+1}.dt5.json, mm_{N+1}.json (lineage: the growth chain) and summary_{N+1}.json
 //! Every file is created new (never overwritten). The transport day runs in its own process.
+#[path = "qim_adaptive_growth/mod.rs"]
+mod adaptive_growth;
 use _metroflow_rust::frozen_city::Matrix;
 use _metroflow_rust::qim_luti::{init, perturb_scores, plan_for, step, Config, State};
 use _metroflow_rust::qim_mm_prepare::{prepare_lineage, Service};
@@ -34,6 +36,7 @@ fn main() -> R<()> {
     let a: Vec<String> = std::env::args().collect();
     let t0 = Instant::now();
     match a.get(1).map(|s| s.as_str()) {
+        Some("adaptive") => adaptive_growth::run(&a[2..])?,
         Some("init") if a.len() == 6 => {
             let root = Path::new(&a[2]);
             let (matrix, _) = Matrix::load(Path::new(&a[3]))?;

@@ -1,3 +1,5 @@
+#[path = "qim_trip_report/od_access.rs"]
+mod od_access;
 #[path = "qim_trip_report/od.rs"]
 mod od;
 #[path = "qim_trip_report/routing_stats.rs"]
@@ -275,6 +277,19 @@ fn l3_day(d: &Path, n: &str) -> Res<V> {
 
 fn main() -> Res<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().and_then(|v| v.to_str()) == Some("od-access") {
+        if args.len() < 3 { return Err("usage: metroflow-qim-trip-report od-access OUTPUT_JSON CSV...".into()); }
+        let pairs=args[2..].par_iter().map(|p|{
+            let path=Path::new(p);
+            let name=path.file_name().and_then(|x|x.to_str()).and_then(|x|x.strip_suffix(".od.csv")).ok_or("expected .od.csv")?;
+            Ok((name.to_owned(),od_access::run(path)?))
+        }).collect::<Res<Vec<_>>>()?;
+        let n=pairs.len();
+        let rows:BTreeMap<_,_>=pairs.into_iter().collect();
+        if rows.len()!=n{return Err("duplicate OD run".into());}
+        serde_json::to_writer(std::fs::File::create_new(&args[1])?, &rows)?;
+        return Ok(());
+    }
     if args.first().and_then(|v| v.to_str()) == Some("routing-stats") {
         if args.len() < 3 {
             return Err("usage: metroflow-qim-trip-report routing-stats OUTPUT_JSON CSV...".into());

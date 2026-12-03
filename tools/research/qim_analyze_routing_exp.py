@@ -13,6 +13,10 @@ import math
 import os
 import statistics
 import sys
+import glob
+import subprocess
+import tempfile
+import shutil
 
 E, OUT = sys.argv[1], sys.argv[2]
 BITS = {'c44': 0, 'c50': 1, 'c52': 2, 'c54': 3, 'added_link': 4, 'c46': 5, 'c48': 6, 'bridge': 7, 'c42': 8, 'c1582': 9}
@@ -130,28 +134,22 @@ def summarize(n, base_entered=None, local=None):
         top = sorted(ods.items(), key=lambda kv: -len(kv[1]))[:15]
         s['top_affected_od'] = [{'od': list(k), 'n': len(v), 'mean_s': statistics.fmean(v), 'p95_s': pct(v, .95)} for k, v in top]
         s['_od_means'] = {f'{k[0]}>{k[1]}': (len(v), statistics.fmean(v)) for k, v in ods.items()}
-    odp = os.path.join(E, n + '.od.csv')
-    if os.path.exists(odp):
-        by_t = {}
-        with open(odp) as fh:
-            rd = csv.reader(fh)
-            next(rd)
-            for x in rd:
-                by_t.setdefault(float(x[0]), []).append((int(x[1]), int(x[2]), float(x[3]), float(x[4])))
-        acc = {}
-        for t, xs in sorted(by_t.items()):
-            ratio = [c / f for o, d, c, f in xs if f > 0]
-            within = {}
-            for o, d, c, f in xs:
-                within.setdefault(o, [0, 0])
-                within[o][0] += c <= 900.
-                within[o][1] += f <= 900.
-            acc[str(int(t))] = {'od_pairs': len(xs), 'mean_cost_over_free': statistics.fmean(ratio) if ratio else None,
-                                'p95_cost_over_free': pct(ratio, .95), 'max_cost_over_free': max(ratio) if ratio else None,
-                                'mean_destinations_within_15min': statistics.fmean([v[0] for v in within.values()]),
-                                'mean_destinations_within_15min_free': statistics.fmean([v[1] for v in within.values()])}
-        s['od_costs'] = acc
+    if n in OD_ACCESS:
+        s['od_costs'] = OD_ACCESS[n]
     return s
+
+# Rust owns OD computation; this historical reporter only consumes its output.
+OD_ACCESS = {}
+od_files = sorted(glob.glob(os.path.join(E, '*.od.csv')))
+if od_files:
+    native = os.environ.get('METROFLOW_QIM_TRIP_REPORT') or shutil.which('metroflow-qim-trip-report')
+    if not native:
+        raise RuntimeError('metroflow-qim-trip-report required for OD computation')
+    with tempfile.TemporaryDirectory() as temp:
+        out = os.path.join(temp, 'od.json')
+        subprocess.run([native, 'od-access', out, *od_files], check=True)
+        with open(out) as fp:
+            OD_ACCESS = json.load(fp)
 
 
 res = {}
