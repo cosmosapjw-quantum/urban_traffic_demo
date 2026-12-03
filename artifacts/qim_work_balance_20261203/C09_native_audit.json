@@ -1,0 +1,137 @@
+{
+  "coastal_weekend_s41": {
+    "access_after": {
+      "completed": 48285.0,
+      "requested": 50000.0,
+      "stranded": 0.0,
+      "unfinished": 0.0,
+      "unreachable": 1715.0,
+      "unsupported": 0.0
+    },
+    "access_before": {
+      "completed": 48285.0,
+      "requested": 50000.0,
+      "stranded": 0.0,
+      "unfinished": 0.0,
+      "unreachable": 1715.0,
+      "unsupported": 0.0
+    },
+    "candidate_access_sha256": "b4f19e11097a714683a73078f401b47b43652b96a6b4c53fe1339a420dcef9d2",
+    "candidate_day_sha256": "f155859f1f038458f3ce6bb0a9ddb05b56afab0f8e15eb0cdadf7cc3fb3b203b",
+    "candidate_engine_sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+    "candidate_manifest_sha256": "38f3e944bd75c9ce89702d3c83ef25158ca41d813a6eb94c50653ea0e8610f5a",
+    "candidate_mm_sha256": "78ea0c7ab5e46ba0fd3116d73b812d1c9776aebca10786837924e55ce2ff83a4",
+    "engine_sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+    "fluid_after": [
+      100000.0,
+      49001.0,
+      1000.0
+    ],
+    "fluid_before": [
+      100000.0,
+      49001.0,
+      1000.0
+    ],
+    "legs": 2449750,
+    "prior_access_sha256": "66572cb9fd72928606c6ce96a7af5b42e5e2bc33befb3ce40cab59eb3508d11e",
+    "prior_day_sha256": "f7ffc0478441e4b6a2aaf348e871216277048bb7ba639e02007456e6a83c1e6c",
+    "prior_engine_sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+    "rss_kib": 1612640.0,
+    "state_digest_after": "59198d6a0d185a2ae08ed973350d961455b36831812bfcc0dcf36fdbadf1dc31",
+    "state_digest_before": "2c7c35a8b174cab8375ee4db4dffded07560d826e97bdea10cbb132d0dc7dcd1",
+    "system_s": 2.17,
+    "time_s": 86400.0,
+    "user_s": 31.04,
+    "wall_s": 33.48
+  },
+  "river_weekday_s17": {
+    "access_after": {
+      "completed": 52887.0,
+      "requested": 60000.0,
+      "stranded": 0.0,
+      "unfinished": 0.0,
+      "unreachable": 7113.0,
+      "unsupported": 0.0
+    },
+    "access_before": {
+      "completed": 52778.0,
+      "requested": 60000.0,
+      "stranded": 0.0,
+      "unfinished": 0.0,
+      "unreachable": 7222.0,
+      "unsupported": 0.0
+    },
+    "candidate_access_sha256": "edb0a777ca3ca48a7d7e7b3be92789cfc10ee849d7680d94a2b97d115c5c2e75",
+    "candidate_day_sha256": "4398bc62111cef160da6a9fd5b960be9683884ac905f9561dc07746340127ff6",
+    "candidate_engine_sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+    "candidate_manifest_sha256": "749a362c7e26b37927cea7beb651f30205d91f3a2c76597bd0f131b61611f691",
+    "candidate_mm_sha256": "0a4505469c8d1878b3ea1df1a3f6aaf6d4654fd3849953ec65027d1257ff6f93",
+    "engine_sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+    "fluid_after": [
+      120000.0,
+      58800.99999999999,
+      1000.0
+    ],
+    "fluid_before": [
+      120000.0,
+      58801.0,
+      1000.0
+    ],
+    "legs": 5093765,
+    "prior_access_sha256": "afea9fdac653f4f8b6486457968cf4236599ebed3ec8e8c5a7f8c403ad8a1428",
+    "prior_day_sha256": "df90fe45cb69ac094b387999c05d7fbe02e716b7ca5b4d0f8cf9a966bc1300c1",
+    "prior_engine_sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+    "rss_kib": 3293612.0,
+    "state_digest_after": "260ee928c1549f2955b6b9517cc9b447922b519d906443d75df155b7dc4dd263",
+    "state_digest_before": "4275358fa05bf25321b285fac01e5ee1aca7da7bb36320c18af0fa1bae0e27e8",
+    "system_s": 3.41,
+    "time_s": 86400.0,
+    "user_s": 49.57,
+    "wall_s": 53.15
+  },
+  "valley_weekday_s7": {
+    "access_after": {
+      "completed": 54726.0,
+      "requested": 59999.0,
+      "stranded": 0.0,
+      "unfinished": 0.0,
+      "unreachable": 5273.0,
+      "unsupported": 0.0
+    },
+    "access_before": {
+      "completed": 54828.0,
+      "requested": 60001.0,
+      "stranded": 0.0,
+      "unfinished": 0.0,
+      "unreachable": 5173.0,
+      "unsupported": 0.0
+    },
+    "candidate_access_sha256": "8e5edf9b4e68ad849fe8e96f36fea019b8322fffead51117801af136d3525821",
+    "candidate_day_sha256": "9de0eca269084fd05b9b516342bfad5ed49644d7fea996c4cb277f3bd51e8885",
+    "candidate_engine_sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+    "candidate_manifest_sha256": "a741dbaca67386031cf9ec5d3bf370545f8c8d4dfc5dc971c2086ed2f1145709",
+    "candidate_mm_sha256": "a17900436e1577944e705f783a531668d3671498e36b58c73f002a547c2231f3",
+    "engine_sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+    "fluid_after": [
+      119999.99999999999,
+      58800.99999999999,
+      1000.0
+    ],
+    "fluid_before": [
+      120000.0,
+      58801.0,
+      1000.0
+    ],
+    "legs": 918450,
+    "prior_access_sha256": "660dc9bf263e2b3636e1a1984010ee0c127f94a3f7b2cf5846224cc2b4172c75",
+    "prior_day_sha256": "9cfa1eaa75870639eeccfaa0c501e2fa489874a9891ee93f478973c01783fef6",
+    "prior_engine_sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+    "rss_kib": 631652.0,
+    "state_digest_after": "fe01b1fa3d73aa28280ed8198598219e82400b6ceeb8943f99ae9312c4a1a899",
+    "state_digest_before": "620f8461d3ffaacbfd1d615c8b6446a688c66c522d224d552096a1c4b6084c09",
+    "system_s": 1.37,
+    "time_s": 86400.0,
+    "user_s": 11.74,
+    "wall_s": 13.12
+  }
+}

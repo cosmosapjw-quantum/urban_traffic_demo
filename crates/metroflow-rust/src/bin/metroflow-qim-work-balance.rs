@@ -149,6 +149,61 @@ fn parse(cal: &Value) -> Result<Input> {
     })
 }
 
+// Vectorize independent column residuals only; all sums and refill ordering remain scalar.
+fn margin_parts_scalar(before: &[f64], caps: &[f64]) -> (Vec<f64>, Vec<f64>) {
+    before
+        .iter()
+        .zip(caps)
+        .map(|(&b, &c)| ((b - c).max(0.), (c - b).max(0.)))
+        .unzip()
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx")]
+unsafe fn margin_parts_avx(before: &[f64], caps: &[f64]) -> (Vec<f64>, Vec<f64>) {
+    use std::arch::x86_64::*;
+    let mut excess = vec![0.; before.len()];
+    let mut slack = vec![0.; before.len()];
+    let zero = _mm256_setzero_pd();
+    let n = before.len() / 4 * 4;
+    // The caller checks equal lengths and finite nonnegative operands.
+    // Each unaligned load/store covers exactly four in-bounds f64 values.
+    for i in (0..n).step_by(4) {
+        let b = _mm256_loadu_pd(before.as_ptr().add(i));
+        let c = _mm256_loadu_pd(caps.as_ptr().add(i));
+        _mm256_storeu_pd(
+            excess.as_mut_ptr().add(i),
+            _mm256_max_pd(_mm256_sub_pd(b, c), zero),
+        );
+        _mm256_storeu_pd(
+            slack.as_mut_ptr().add(i),
+            _mm256_max_pd(_mm256_sub_pd(c, b), zero),
+        );
+    }
+    for i in n..before.len() {
+        excess[i] = (before[i] - caps[i]).max(0.);
+        slack[i] = (caps[i] - before[i]).max(0.);
+    }
+    (excess, slack)
+}
+
+fn margin_parts(before: &[f64], caps: &[f64]) -> std::result::Result<(Vec<f64>, Vec<f64>), String> {
+    if before.len() != caps.len() || before.iter().chain(caps).any(|x| !x.is_finite() || *x < 0.) {
+        return Err("invalid column marginal".into());
+    }
+    match std::env::var("METROFLOW_QIM_BALANCE_SIMD").as_deref() {
+        Err(std::env::VarError::NotPresent) | Ok("scalar") => Ok(margin_parts_scalar(before, caps)),
+        Ok("avx") => {
+            #[cfg(target_arch = "x86_64")]
+            if std::is_x86_feature_detected!("avx") {
+                // Runtime CPU feature detection; bounds and finite operands checked above.
+                return Ok(unsafe { margin_parts_avx(before, caps) });
+            }
+            Err("AVX requested but unavailable".into())
+        }
+        _ => Err("METROFLOW_QIM_BALANCE_SIMD must be scalar or avx".into()),
+    }
+}
 struct Projection {
     rows: Vec<Sparse>,
     before: Vec<f64>,
@@ -183,14 +238,10 @@ fn project(
         }
     }
     let mut freed = vec![0.; n];
-    let mut slack: Vec<f64> = caps
-        .iter()
-        .zip(&before)
-        .map(|(c, b)| (c - b).max(0.))
-        .collect();
-    let moved: f64 = before.iter().zip(caps).map(|(b, c)| (b - c).max(0.)).sum();
+    let (excess, mut slack) = margin_parts(&before, caps)?;
+    let moved: f64 = excess.iter().sum();
     for j in 0..m {
-        let mut u = (before[j] - caps[j]).max(0.);
+        let mut u = excess[j];
         if u == 0. {
             continue;
         }
@@ -244,7 +295,7 @@ fn project(
 }
 struct RowOut {
     choice: Choice,
-    after: Sparse,
+    after: Vec<(usize, f64)>,
     l1: f64,
     residual: f64,
 }
@@ -303,7 +354,7 @@ fn balance(inp: Input) -> Result<(Vec<Choice>, Value)> {
         .map(|(i, row)| {
             let f = scales[i];
             let mut wout = Vec::new();
-            let mut after = Sparse::new();
+            let mut after = Vec::with_capacity(row.len());
             let (mut baseline, mut actual, mut l1) = (0., 0., 0.);
             for (&j, &e) in row {
                 let stock = dest[j].1;
@@ -321,7 +372,7 @@ fn balance(inp: Input) -> Result<(Vec<Choice>, Value)> {
                     wout.push((dest[j].0, w));
                     baseline += stock;
                     actual += w;
-                    after.insert(j, f * (w - stock));
+                    after.push((j, f * (w - stock)));
                 }
             }
             if !rel_ok(actual, baseline, baseline) {
@@ -396,8 +447,14 @@ fn balance(inp: Input) -> Result<(Vec<Choice>, Value)> {
     ))
 }
 
+#[path = "qim_work_balance/day_audit.rs"]
+mod day_audit;
+
 fn run(args: &[String]) -> Result<()> {
     match args {
+        [cmd, p] if cmd == "audit-run" => {
+            println!("{}", serde_json::to_string_pretty(&day_audit::audit_root(Path::new(p))?)?);
+        }
         [cmd, p] if cmd == "audit" => {
             let (m, hash) = read(p)?;
             let c = parse(&m["calendar"])?;
@@ -464,7 +521,7 @@ fn run(args: &[String]) -> Result<()> {
         }
         _ => {
             return Err(
-                "usage: metroflow-qim-work-balance audit MANIFEST | balance MANIFEST MM NEW_DIR"
+                "usage: metroflow-qim-work-balance audit MANIFEST | balance MANIFEST MM NEW_DIR | audit-run RAW_ROOT"
                     .into(),
             )
         }
@@ -478,6 +535,29 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn scalar_avx_lane_parity() {
+        let b = [0., 2., 8., 6., 5.5, 100., 0.25, 1000., 2.];
+        let c = [0., 3., 2., 6., 5., 0., 10., 999., 2.];
+        let reference = margin_parts_scalar(&b, &c);
+        assert_eq!(reference.0, vec![0., 0., 6., 0., 0.5, 100., 0., 1., 0.]);
+        assert_eq!(reference.1, vec![0., 1., 0., 0., 0., 0., 9.75, 0., 0.]);
+        #[cfg(target_arch = "x86_64")]
+        if std::is_x86_feature_detected!("avx") {
+            let got = unsafe { margin_parts_avx(&b, &c) };
+            for (x, y) in reference
+                .0
+                .iter()
+                .chain(&reference.1)
+                .zip(got.0.iter().chain(&got.1))
+            {
+                assert_eq!(x.to_bits(), y.to_bits());
+            }
+        }
+        assert!(margin_parts(&[f64::NAN], &[0.]).is_err());
+        assert!(margin_parts(&[1.], &[]).is_err());
+    }
+
     #[test]
     fn exact_integer_grid() {
         let valid: Vec<Vec<f64>> = (1..5)
