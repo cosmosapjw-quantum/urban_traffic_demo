@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "plan_id": "METROFLOW-QIM-KW-PRIMARY",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "basis_commit": "174cffac10ac83b1ddcb0551d2b33ba12d190d61",
   "theory_commit": "d36adbb73663fe1073a7dbc74996563fa4dcb839",
   "scientific_authority": "docs/qim/RESEARCH_SSOT_KO.md",
@@ -96,7 +96,7 @@
     },
     {
       "id": "Q03",
-      "status": "READY",
+      "status": "VERIFIED_SCOPED",
       "title": "Endogenous mode, destination and departure choice"
     },
     {
@@ -115,5 +115,9 @@
   "refinement_extension_evidence": "artifacts/qim_kw_primary_20261202/coastal_extension.json",
   "amended_acceptance_status": "VERIFIED_SCOPED",
   "amended_acceptance_evidence": "artifacts/qim_kw_primary_20261202/acceptance/amended_1_1.json",
-  "development_status": "VERIFIED_SCOPED"
+  "development_status": "VERIFIED_SCOPED",
+  "q03_prior_plan": "artifacts/qim_q03_closure_20261203/PLAN_1_1.json",
+  "q03_prior_plan_sha256": "f05bdaf6cba62f4449d213692b5fd6a00f9009c93a003f89b10dbf0e576d9193",
+  "q03_evidence": "artifacts/qim_q03_closure_20261203/Q03_GATE.json",
+  "q03_evidence_sha256": "4eca77e229e6aafc08b16dbc58e49f1377363bac7a10c8bfa85f200b1bb6df18"
 }

@@ -1,0 +1,101 @@
+{
+  "schema": "metroflow_qim_q03_gate_v1",
+  "scope": "factorized_lagged_joint_choice_with_fluid_work_capacity",
+  "prior_plan_sha256": "f05bdaf6cba62f4449d213692b5fd6a00f9009c93a003f89b10dbf0e576d9193",
+  "campaign": {
+    "path": "artifacts/qim_q03_closure_20261203/C08_campaign.json",
+    "sha256": "90f638d8d82865d121b3512cb3f052085244b36c4ee192a2c0ca8dde037c1bde"
+  },
+  "dense_oracle": {
+    "path": "artifacts/qim_q03_closure_20261203/C08_dense_product_oracle.json",
+    "sha256": "6697292ca0f3a11edbb2abe630cf32b8d2178b12f73c9f9b76546d83e9f1af91"
+  },
+  "factor_parity": {
+    "path": "artifacts/qim_q03_closure_20261203/C07_bound_factor_parity.json",
+    "sha256": "6496c0fc77a8580e836d3e6167932abacbfd84ee7904fc923925cfa279a3540e"
+  },
+  "source_inventory": {
+    "path": "artifacts/qim_q03_closure_20261203/source_inventory.json",
+    "sha256": "2eed2e0b6681567eccfe57b2e67bc1b394e6211369f5755f0559ae129ae8a90b"
+  },
+  "manifest_bindings": [
+    {
+      "case": "river_weekday_s17",
+      "epoch": 1,
+      "prior_manifest_sha256": "749a362c7e26b37927cea7beb651f30205d91f3a2c76597bd0f131b61611f691",
+      "joint_manifest_sha256": "49d56b573550f48eb5ad711dc428817ca821375c1b21c72c9a2d90bdc271ae3c",
+      "next_manifest_sha256": "a3e4028fbd3a73923b678a16f82d3e747b026f604cc673c0fe4eb4a785caa9cd"
+    },
+    {
+      "case": "river_weekday_s17",
+      "epoch": 2,
+      "prior_manifest_sha256": "a3e4028fbd3a73923b678a16f82d3e747b026f604cc673c0fe4eb4a785caa9cd",
+      "joint_manifest_sha256": "2e3725c9d82dc3ad2d3beb1d9b54780641f20187bffb2c85357ac833c048075f",
+      "next_manifest_sha256": "022002231693084b12265800972b13f5727f9b2e7a24a9a0ba3d37cc6e90f835"
+    },
+    {
+      "case": "river_weekday_s17",
+      "epoch": 3,
+      "prior_manifest_sha256": "022002231693084b12265800972b13f5727f9b2e7a24a9a0ba3d37cc6e90f835",
+      "joint_manifest_sha256": "c87ce1020cf4c0b6d3e90a08f4945500d007174ae2726266e39c766c7327d4d5",
+      "next_manifest_sha256": "63aa8324782f8b0e094ffdf5380344c581b01643f26bea1142203dc7aeb19d87"
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "epoch": 1,
+      "prior_manifest_sha256": "38f3e944bd75c9ce89702d3c83ef25158ca41d813a6eb94c50653ea0e8610f5a",
+      "joint_manifest_sha256": "8ab6bc75dc806b97e2d53b7b7be0712ae2dcc4a17ff811f081053c967d7f8f57",
+      "next_manifest_sha256": "8ab6bc75dc806b97e2d53b7b7be0712ae2dcc4a17ff811f081053c967d7f8f57"
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "epoch": 2,
+      "prior_manifest_sha256": "8ab6bc75dc806b97e2d53b7b7be0712ae2dcc4a17ff811f081053c967d7f8f57",
+      "joint_manifest_sha256": "00c1f10e7423ba0eb2af6691c63ea017ad94d95db6f2f79773385fe58f881435",
+      "next_manifest_sha256": "00c1f10e7423ba0eb2af6691c63ea017ad94d95db6f2f79773385fe58f881435"
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "epoch": 3,
+      "prior_manifest_sha256": "00c1f10e7423ba0eb2af6691c63ea017ad94d95db6f2f79773385fe58f881435",
+      "joint_manifest_sha256": "546bde2c49e0e192c2c57093b94b0dcc0ee8ca29f1c17e4c76b76458920a45e3",
+      "next_manifest_sha256": "546bde2c49e0e192c2c57093b94b0dcc0ee8ca29f1c17e4c76b76458920a45e3"
+    },
+    {
+      "case": "valley_weekday_s7",
+      "epoch": 1,
+      "prior_manifest_sha256": "a741dbaca67386031cf9ec5d3bf370545f8c8d4dfc5dc971c2086ed2f1145709",
+      "joint_manifest_sha256": "32bee27aa10dcade88581ac3be5e43afbabcfc92c06bb0dbc793cf9584c246cd",
+      "next_manifest_sha256": "533ec8ecea25d08316c32b83ddf1c380ca1665f027947374e1af21a48bcf1808"
+    },
+    {
+      "case": "valley_weekday_s7",
+      "epoch": 2,
+      "prior_manifest_sha256": "533ec8ecea25d08316c32b83ddf1c380ca1665f027947374e1af21a48bcf1808",
+      "joint_manifest_sha256": "b6db6d113843e08004c22d56169ff279e5db1338c96bd342da7df5e7baca908e",
+      "next_manifest_sha256": "d3bb007ddb4ed9f7274ceea94a4efdedb4187440fd11e7eae1c8a57ee65bc1b3"
+    },
+    {
+      "case": "valley_weekday_s7",
+      "epoch": 3,
+      "prior_manifest_sha256": "d3bb007ddb4ed9f7274ceea94a4efdedb4187440fd11e7eae1c8a57ee65bc1b3",
+      "joint_manifest_sha256": "39f8680f45a7efd68551fc922c8149a323b6c82286ba4fefd6bedc36a03d807d",
+      "next_manifest_sha256": "3d9634e4fcadeee1ec449e7a07f493c7d1d2f4e0c1f55a52c9641b777fe412e3"
+    }
+  ],
+  "theory_audit": {
+    "path": "docs/qim/q03_closure/THEORY_AUDIT.md",
+    "sha256": "c6fa05cfd5c5e97426a4fba7db02ed85b0620a372e9f23838f1f2fe2194d6043",
+    "verdict": "PASS_SCOPED",
+    "open_blockers": 0,
+    "repair_rounds": 1
+  },
+  "implementation_audit": {
+    "path": "docs/qim/q03_closure/CODING_AUDIT.md",
+    "sha256": "84bd1754d19676ee4aa3b674c1dc377f022d45b9e1d479eaffabcf50dab8d2a1",
+    "verdict": "PASS_SCOPED",
+    "open_blockers": 0,
+    "repair_rounds": 0,
+    "source_inventory_sha256": "2eed2e0b6681567eccfe57b2e67bc1b394e6211369f5755f0559ae129ae8a90b"
+  }
+}
