@@ -1,3 +1,5 @@
+#[path = "qim_trip_report/budget_summary.rs"]
+mod budget_summary;
 #[path = "qim_trip_report/forward_score.rs"]
 mod forward_score;
 #[path = "qim_trip_report/r1_summary.rs"]
@@ -287,6 +289,12 @@ fn l3_day(d: &Path, n: &str) -> Res<V> {
 
 fn main() -> Res<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().and_then(|v|v.to_str())==Some("budget-summary") {
+        if args.len()!=6{return Err("usage: metroflow-qim-trip-report budget-summary CONTROL CONTROL_MONITOR WIDE WIDE_MONITOR OUTPUT_JSON".into());}
+        let out=budget_summary::run(Path::new(&args[1]),Path::new(&args[2]),Path::new(&args[3]),Path::new(&args[4]))?;
+        serde_json::to_writer(std::fs::File::create_new(&args[5])?,&out)?;
+        return Ok(());
+    }
     if args.first().and_then(|v|v.to_str())==Some("forward-score") {
         if args.len()<4{return Err("usage: metroflow-qim-trip-report forward-score PREDICTION OUTPUT_JSON JSONL...".into());}
         let paths:Vec<_>=args[3..].iter().map(PathBuf::from).collect();

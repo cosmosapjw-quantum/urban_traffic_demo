@@ -29,7 +29,7 @@ fn score(n: u64, k: u64) -> R<i64> {
         ((k as u128) * (Q as u128) / (n as u128)) as i64
     })
 }
-fn sites(src: &Source, snap: &Value, e: &Value) -> R<Vec<Site>> {
+fn site_census(src: &Source, snap: &Value, e: &Value) -> R<Vec<Site>> {
     purpose_observations(src)?;
     let sm = map(e, "service_opportunities_by_block")?;
     let mut obs = BTreeMap::<String, ([u64; 2], [u64; 2])>::new();
@@ -110,13 +110,38 @@ fn sites(src: &Source, snap: &Value, e: &Value) -> R<Vec<Site>> {
         });
     }
     result.sort_by(|a, b| a.id.cmp(&b.id));
+    require(result.len() == sm.len(), "locked stock census")?;
+    Ok(result)
+}
+fn sites(src: &Source, snap: &Value, e: &Value) -> R<Vec<Site>> {
+    let v = site_census(src, snap, e)?;
     require(
-        result.len() == sm.len()
-            && result.iter().map(|s| s.job).sum::<i64>() == 45000
-            && result.iter().map(|s| s.service).sum::<i64>() == 44000,
+        v.iter().map(|s| s.job).sum::<i64>() == 45000
+            && v.iter().map(|s| s.service).sum::<i64>() == 44000,
         "locked stock census",
     )?;
-    Ok(result)
+    Ok(v)
+}
+const AREA_SCALE: i64 = 31500;
+fn area_cost(d: f64) -> R<i64> {
+    match d {
+        15. => Ok(2100),
+        250. => Ok(126),
+        450. => Ok(70),
+        140. => Ok(225),
+        _ => Err("unknown atlas area density".into()),
+    }
+}
+fn area_units(s: &[Site], x: &[[i64; 2]]) -> R<i64> {
+    require(s.len() == x.len(), "area dimension")?;
+    s.iter().zip(x).try_fold(0i64, |a, (site, b)| {
+        a.checked_add(
+            area_cost(site.density)?
+                .checked_mul(b[0] + b[1])
+                .ok_or("area product overflow")?,
+        )
+        .ok_or("area sum overflow".into())
+    })
 }
 fn cut(s: &[Site], budget: [i64; 2]) -> i64 {
     [
@@ -202,6 +227,9 @@ fn edge(g: &mut [Vec<Edge>], u: usize, v: usize, cap: i64, cost: i64) -> usize {
     i
 }
 fn solve(s: &[Site], budget: [i64; 2]) -> R<(Vec<[i64; 2]>, Value)> {
+    solve_mode(s, budget, false)
+}
+fn solve_mode(s: &[Site], budget: [i64; 2], lex: bool) -> R<(Vec<[i64; 2]>, Value)> {
     require(
         budget.iter().all(|&v| (0..=1500).contains(&v))
             && s.len() <= 10000
@@ -213,6 +241,18 @@ fn solve(s: &[Site], budget: [i64; 2]) -> R<(Vec<[i64; 2]>, Value)> {
             }),
         "bounded flow domain",
     )?;
+    let scale = if lex {
+        1 + budget.iter().sum::<i64>() * 2030
+    } else {
+        1
+    };
+    let cost_of = |x: &Site, g: usize| -> R<i64> {
+        let c = scale
+            .checked_mul(Q - x.score[g])
+            .ok_or("edge score overflow")?;
+        Ok(c.checked_add(if lex { area_cost(x.density)? } else { 0 })
+            .ok_or("edge area overflow")?)
+    };
     let n = s.len() + 4;
     let sink = n - 1;
     let mut g = vec![vec![]; n];
@@ -221,14 +261,14 @@ fn solve(s: &[Site], budget: [i64; 2]) -> R<(Vec<[i64; 2]>, Value)> {
     let mut ix = Vec::with_capacity(s.len());
     for (i, x) in s.iter().enumerate() {
         let v = 3 + i;
-        let a = edge(&mut g, 1, v, x.cap[0], Q - x.score[0]);
-        let b = edge(&mut g, 2, v, x.cap[1], Q - x.score[1]);
+        let a = edge(&mut g, 1, v, x.cap[0], cost_of(x, 0)?);
+        let b = edge(&mut g, 2, v, x.cap[1], cost_of(x, 1)?);
         ix.push([a, b]);
         edge(&mut g, v, sink, x.reserve, 0);
     }
     let mut pi = vec![0i64; n];
     let mut flow = 0;
-    let mut cost = 0;
+    let mut cost = 0i64;
     let mut iterations = 0;
     const INF: i64 = i64::MAX / 4;
     let mut d = vec![INF; n];
@@ -250,9 +290,13 @@ fn solve(s: &[Site], budget: [i64; 2]) -> R<(Vec<[i64; 2]>, Value)> {
                 if e.cap == 0 {
                     continue;
                 }
-                let c = e.cost + pi[u] - pi[e.to];
+                let c = e
+                    .cost
+                    .checked_add(pi[u])
+                    .and_then(|x| x.checked_sub(pi[e.to]))
+                    .ok_or("reduced cost overflow")?;
                 require(c >= 0, "negative reduced residual cost")?;
-                let z = dist + c;
+                let z = dist.checked_add(c).ok_or("distance overflow")?;
                 if z < d[e.to] {
                     d[e.to] = z;
                     prev[e.to] = Some((u, i));
@@ -282,7 +326,9 @@ fn solve(s: &[Site], budget: [i64; 2]) -> R<(Vec<[i64; 2]>, Value)> {
             let e = g[u][i].clone();
             g[u][i].cap -= amount;
             g[e.to][e.rev].cap += amount;
-            cost += amount * e.cost;
+            cost = cost
+                .checked_add(amount.checked_mul(e.cost).ok_or("cost product overflow")?)
+                .ok_or("cost sum overflow")?;
         }
         flow += amount;
         iterations += 1;
@@ -301,21 +347,33 @@ fn solve(s: &[Site], budget: [i64; 2]) -> R<(Vec<[i64; 2]>, Value)> {
     for (u, es) in g.iter().enumerate() {
         for e in es {
             if e.cap > 0 {
-                let z = e.cost + pi[u] - pi[e.to];
+                let z = e
+                    .cost
+                    .checked_add(pi[u])
+                    .and_then(|x| x.checked_sub(pi[e.to]))
+                    .ok_or("certificate overflow")?;
                 minrc = minrc.min(z);
                 arcs += 1;
                 require(z >= 0, "final reduced cost certificate")?;
             }
         }
     }
+    let area = if lex { area_units(s, &x)? } else { 0 };
+    let expect = scale
+        .checked_mul(Q * m - u)
+        .and_then(|x| x.checked_add(area))
+        .ok_or("objective overflow")?;
     require(
-        m == flow && m == bound && cost == Q * m - u,
+        m == flow && m == bound && cost == expect,
         "flow certificate",
     )?;
-    Ok((
-        x,
-        json!({"flow":flow,"score":u,"min_cost":cost,"cut":bound,"augmentations":iterations,"residual_arcs":arcs,"min_reduced_cost":if arcs>0{minrc}else{0},"potentials":pi}),
-    ))
+    let mut cert = json!({"flow":flow,"score":u,"min_cost":cost,"cut":bound,"augmentations":iterations,"residual_arcs":arcs,"min_reduced_cost":if arcs>0{minrc}else{0},"potentials":pi});
+    if lex {
+        cert["score_scale"] = json!(scale);
+        cert["area_scale"] = json!(AREA_SCALE);
+        cert["area_units"] = json!(area);
+    }
+    Ok((x, cert))
 }
 fn allocation_record(s: &[Site], x: &[[i64; 2]], name: &str, certificate: Value) -> R<Value> {
     feasible(s, x, BUD)?;
@@ -351,6 +409,7 @@ struct LandCtx<'a> {
     rate: f64,
     anchor: f64,
     prior_cost: f64,
+    origin: Option<(&'a Value, &'a str)>,
 }
 fn apply_allocation(econ: &Value, snap: &Value, allocation: &Value) -> R<(Stock, Stock)> {
     let mut j = map(econ, "jobs_by_block")?;
@@ -409,7 +468,11 @@ fn land_arm(ctx: &LandCtx<'_>, out: &Path, allocation: &Value) -> R<Value> {
     fs::create_dir(out)?;
     write(&out.join("allocation.json"), allocation)?;
     let mut snap = ctx.snap.clone();
-    let (j, s) = apply_allocation(ctx.econ, ctx.snap, allocation)?;
+    let (j, s) = if let Some((origin, _)) = ctx.origin {
+        land_path::consume(ctx.src, ctx.econ, ctx.snap, origin, allocation)?
+    } else {
+        apply_allocation(ctx.econ, ctx.snap, allocation)?
+    };
     for b in snap["blocks"].as_array_mut().ok_or("blocks")? {
         if let Some(v) = j.get(string(&b["id"])?) {
             b["jobs"] = json!(*v as u64);
@@ -422,24 +485,32 @@ fn land_arm(ctx: &LandCtx<'_>, out: &Path, allocation: &Value) -> R<Value> {
         prepare_snapshot(snap.clone(), ctx.case, ctx.matrix, 5.).map_err(|e| e.to_string())?;
     let (mut m, report) = lift(ctx.joint, &fresh, &j, &s, &h, f, ctx.rate)?;
     let mut state = ctx.state.clone();
-    state.epoch = 12;
+    state.epoch = ctx.state.epoch.checked_add(1).ok_or("epoch overflow")?;
     state.time_s += 604800.;
     state.config.increment = 0;
     state.last_projects.clear();
     state.city_identity = string(&snap["identity"])?.to_owned();
     state.services.push("arterial-high".into());
-    let mut economic = json!({"schema":"q04_land_economic_v1","identity":"","epoch":12,"policy":allocation["policy"],
+    let mut economic = json!({"schema":"q04_land_economic_v1","identity":"","epoch":state.epoch,"policy":allocation["policy"],
         "physical_job_snapshot":snap["identity"],"population":106000,"jobs_by_block":j,"service_opportunities_by_block":s,
         "freight_attraction_index_by_block":h,"freight_declared_kg_by_block":report["cargo_by_block"],
         "job_stock":sum(&j),"service_stock":sum(&s),"freight_index":sum(&h),"freight_declared_kg":f,
         "parent_economic_identity":ctx.econ["identity"],"prior":ctx.src.hash,"reserve_sha256":file_sha(&out.join("allocation.json"))?,
         "scope":"incremental equal footprint on unused atlas job capacity; base service proxy grandfathered"});
+    if let Some((_, h)) = ctx.origin {
+        economic["schema"] = json!("q04_lexland_economic_v1");
+        economic["reserve_origin_sha256"] = json!(h);
+    }
     seal(&mut economic, "identity")?;
     write(&out.join("economic.json"), &economic)?;
-    let growth = json!({"status":"APPLIED","growth_model":"q04_land_incremental_v1","epoch":12,"city_identity":ctx.state.city_identity,
+    let mut growth = json!({"status":"APPLIED","growth_model":"q04_land_incremental_v1","epoch":state.epoch,"city_identity":ctx.state.city_identity,
         "next_city_identity":state.city_identity,"decided_at_s":state.time_s,"observed_day":[ctx.state.time_s,ctx.state.time_s+86400.],
         "population_after":106000,"increment":0,"pending":state.pending,"economic_identity":economic["identity"],
         "prior":ctx.src.hash,"allocation_sha256":economic["reserve_sha256"],"preparation":prep});
+    if let Some((_, h)) = ctx.origin {
+        growth["growth_model"] = json!("q04_lexland_path_v1");
+        growth["reserve_origin_sha256"] = json!(h);
+    }
     state.chain.push(growth.clone());
     write(&out.join("growth.json"), &growth)?;
     let mut mm = prepare_lineage(
@@ -456,6 +527,9 @@ fn land_arm(ctx: &LandCtx<'_>, out: &Path, allocation: &Value) -> R<Value> {
     mm["q04_land_choice"] = json!({"schema":"q04_land_choice_v1","prior":ctx.src.hash,"economic_identity":economic["identity"],
         "economic_sha256":file_sha(&out.join("economic.json"))?,"reserve_sha256":economic["reserve_sha256"],"joint_manifest_sha256":ctx.joint_sha,
         "reference_cost_s":ctx.anchor,"prior_cost_s":ctx.prior_cost,"transfer":report});
+    if let Some((_, h)) = ctx.origin {
+        mm["q04_land_choice"]["reserve_origin_sha256"] = json!(h);
+    }
     reseal(&mut m, &mut mm)?;
     identity(&m, &mm)?;
     let prop = out.join("proposal");
@@ -517,10 +591,20 @@ fn land_arm(ctx: &LandCtx<'_>, out: &Path, allocation: &Value) -> R<Value> {
     )?;
     write(&out.join("snapshot.json"), &snap)?;
     write(&out.join("state.json"), &serde_json::to_value(&state)?)?;
-    let rec = json!({"passed":true,"policy":allocation["policy"],"prior":ctx.src.hash,"next":observed.hash,
+    let mut rec = json!({"passed":true,"policy":allocation["policy"],"prior":ctx.src.hash,"next":observed.hash,
         "allocation_sha256":economic["reserve_sha256"],"economic_sha256":file_sha(&out.join("economic.json"))?,
         "metrics":full_metrics(&observed)?,"purpose_observations":purpose_observations(&observed)?,
         "report":report,"capacity":pol,"execution":exec});
+    if let Some((_, h)) = ctx.origin {
+        require(
+            observed.mm["q04_land_choice"]["reserve_origin_sha256"] == h,
+            "origin output binding",
+        )?;
+        rec["epoch"] = json!(state.epoch);
+        rec["rate_after"] = json!(ctx.rate);
+        rec["reference_cost_s"] = json!(ctx.anchor);
+        rec["reserve_origin_sha256"] = json!(h);
+    }
     write(&out.join("receipt.json"), &rec)?;
     Ok(rec)
 }
@@ -668,6 +752,7 @@ pub(super) fn run(a: &[String]) -> R<()> {
         rate,
         anchor,
         prior_cost,
+        origin: None,
     };
     let mut arms = vec![];
     for lo in [0usize, 2] {
@@ -700,6 +785,19 @@ pub(super) fn run(a: &[String]) -> R<()> {
     )?;
     require(pass, "land campaign incomplete; retain evidence")
 }
+// Exact area priority and persistent shared reserve.
+fn solve_lex(s: &[Site], budget: [i64; 2]) -> R<(Vec<[i64; 2]>, Value)> {
+    solve_mode(s, budget, true)
+}
+fn persistent_remaining(k: i64, j: i64, s: i64, s0: i64) -> R<i64> {
+    require(
+        k >= j && j >= 0 && s >= s0 && s0 >= 0,
+        "persistent stock domain",
+    )?;
+    let r = (k - j).checked_sub(s - s0).ok_or("reserve overflow")?;
+    require(r >= 0, "persistent shared reserve exceeded")?;
+    Ok(r)
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -717,6 +815,21 @@ mod tests {
             requested: [1, 1],
             completed: [1, 1],
         }
+    }
+    #[test]
+    fn lex_area_tie_and_persistent_reserve() {
+        let mut a = site("a", 1, 1, 1, Q, Q);
+        a.density = 15.;
+        let mut b = site("b", 1, 1, 1, Q, Q);
+        b.density = 450.;
+        let (x, _) = solve_lex(&[a, b], [1, 0]).unwrap();
+        assert_eq!(x, vec![[0, 0], [1, 0]], "area must break a score tie");
+        assert_eq!(
+            persistent_remaining(2, 1, 2, 1).unwrap(),
+            0,
+            "past service must consume reserve"
+        );
+        assert!(persistent_remaining(2, 1, 3, 1).is_err());
     }
     #[test]
     fn consume_reserve_ledger_rejects_false_remaining_and_duplicates() {
@@ -781,4 +894,10 @@ mod tests {
             }
         }
     }
+}
+
+#[path = "land_path.rs"]
+mod land_path;
+pub(super) fn lexland_run(a: &[String]) -> R<()> {
+    land_path::run(a)
 }

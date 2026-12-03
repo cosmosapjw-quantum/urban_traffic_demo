@@ -727,3 +727,4 @@ mod tests {
 mod sector_path;
 pub(super) fn path_run(a:&[String])->R<()> {sector_path::run(a)}
 pub(super) fn land_run(a:&[String])->R<()> {sector_path::land_run(a)}
+pub(super) fn lexland_run(a:&[String])->R<()> {sector_path::lexland_run(a)}

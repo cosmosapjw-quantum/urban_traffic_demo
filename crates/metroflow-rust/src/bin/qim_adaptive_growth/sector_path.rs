@@ -799,3 +799,4 @@ mod tests {
 #[path="land.rs"]
 mod land;
 pub(super) fn land_run(a:&[String])->R<()> {land::run(a)}
+pub(super) fn lexland_run(a:&[String])->R<()> {land::lexland_run(a)}
