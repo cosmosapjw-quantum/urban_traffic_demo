@@ -207,3 +207,8 @@ required-features = ["native-cli"]
 name = "metroflow-qim-mode-next"
 path = "src/bin/metroflow-qim-mode-next.rs"
 required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-work-balance"
+path = "src/bin/metroflow-qim-work-balance.rs"
+required-features = ["native-cli"]
