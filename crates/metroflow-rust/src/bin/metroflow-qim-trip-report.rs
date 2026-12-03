@@ -1,3 +1,5 @@
+#[path = "qim_trip_report/phase_summary.rs"]
+mod phase_summary;
 #[path = "qim_trip_report/budget_summary.rs"]
 mod budget_summary;
 #[path = "qim_trip_report/forward_score.rs"]
@@ -289,6 +291,12 @@ fn l3_day(d: &Path, n: &str) -> Res<V> {
 
 fn main() -> Res<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().and_then(|v|v.to_str())==Some("phase-summary") {
+        let paths:Vec<_>=args[1..].iter().map(PathBuf::from).collect();
+        let out=phase_summary::run(&paths)?;
+        println!("{}",serde_json::to_string_pretty(&out)?);
+        return Ok(());
+    }
     if args.first().and_then(|v|v.to_str())==Some("budget-summary") {
         if args.len()!=6{return Err("usage: metroflow-qim-trip-report budget-summary CONTROL CONTROL_MONITOR WIDE WIDE_MONITOR OUTPUT_JSON".into());}
         let out=budget_summary::run(Path::new(&args[1]),Path::new(&args[2]),Path::new(&args[3]),Path::new(&args[4]))?;

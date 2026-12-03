@@ -189,7 +189,11 @@ pub(super) fn consume(
 ) -> R<(Stock, Stock)> {
     // Recompute eligibility and persistent reserve, not only hash the declaration.
     let v = persistent_sites(src, snap, e, origin)?;
-    let x = validate_record(&v, a)?;
+    let x = if string(&a["policy"])?.starts_with("pareto_") {
+        pareto::validate_cost_record(&v, src, a)?
+    } else {
+        validate_record(&v, a)?
+    };
     let mut j = map(e, "jobs_by_block")?;
     let mut s = map(e, "service_opportunities_by_block")?;
     let base = indexed(origin)?;
@@ -539,4 +543,10 @@ mod tests {
         a["certificate"]["residual_arcs"] = json!(0);
         assert!(validate_record(&s, &a).is_err());
     }
+}
+
+#[path = "pareto.rs"]
+mod pareto;
+pub(super) fn pareto_run(a: &[String]) -> R<()> {
+    pareto::run(a)
 }

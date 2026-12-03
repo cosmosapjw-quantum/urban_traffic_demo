@@ -519,3 +519,4 @@ pub fn sector_run(a:&[String])->R<()> {supply::sector_run(a)}
 pub fn sector_path_run(a:&[String])->R<()> {supply::sector_path_run(a)}
 pub fn land_run(a:&[String])->R<()> {supply::land_run(a)}
 pub fn lexland_run(a:&[String])->R<()> {supply::lexland_run(a)}
+pub fn pareto_run(a:&[String])->R<()> {supply::pareto_run(a)}

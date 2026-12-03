@@ -253,6 +253,47 @@ fn solve_mode(s: &[Site], budget: [i64; 2], lex: bool) -> R<(Vec<[i64; 2]>, Valu
         Ok(c.checked_add(if lex { area_cost(x.density)? } else { 0 })
             .ok_or("edge area overflow")?)
     };
+    let costs = s
+        .iter()
+        .map(|x| Ok([cost_of(x, 0)?, cost_of(x, 1)?]))
+        .collect::<R<Vec<[i64; 2]>>>()?;
+    let (x, mut cert) = solve_costs(s, budget, &costs)?;
+    let (m, u, _) = objective(s, &x);
+    let area = if lex { area_units(s, &x)? } else { 0 };
+    let expect = scale
+        .checked_mul(Q * m - u)
+        .and_then(|v| v.checked_add(area))
+        .ok_or("objective overflow")?;
+    require(cert["min_cost"] == expect, "historic cost objective")?;
+    if lex {
+        cert["score_scale"] = json!(scale);
+        cert["area_scale"] = json!(AREA_SCALE);
+        cert["area_units"] = json!(area);
+    }
+    Ok((x, cert))
+}
+fn solve_costs(s: &[Site], budget: [i64; 2], costs: &[[i64; 2]]) -> R<(Vec<[i64; 2]>, Value)> {
+    require(
+        budget.iter().all(|&v| (0..=1500).contains(&v))
+            && s.len() <= 10000
+            && s.iter().all(|x| {
+                x.reserve >= 0
+                    && x.reserve <= 1_000_000
+                    && x.cap.iter().all(|&v| v >= 0 && v <= 100)
+                    && x.score.iter().all(|&v| (0..=Q).contains(&v))
+            }),
+        "bounded flow domain",
+    )?;
+    require(
+        s.len() == costs.len() && costs.iter().flatten().all(|&x| x >= 0),
+        "explicit cost domain",
+    )?;
+    let h = costs.iter().flatten().copied().max().unwrap_or(0) as i128;
+    let maxflow = budget.iter().sum::<i64>() as i128;
+    require(
+        8 * h < (i64::MAX / 4) as i128 && 4 * maxflow * h < i64::MAX as i128,
+        "explicit flow arithmetic bound",
+    )?;
     let n = s.len() + 4;
     let sink = n - 1;
     let mut g = vec![vec![]; n];
@@ -261,8 +302,8 @@ fn solve_mode(s: &[Site], budget: [i64; 2], lex: bool) -> R<(Vec<[i64; 2]>, Valu
     let mut ix = Vec::with_capacity(s.len());
     for (i, x) in s.iter().enumerate() {
         let v = 3 + i;
-        let a = edge(&mut g, 1, v, x.cap[0], cost_of(x, 0)?);
-        let b = edge(&mut g, 2, v, x.cap[1], cost_of(x, 1)?);
+        let a = edge(&mut g, 1, v, x.cap[0], costs[i][0]);
+        let b = edge(&mut g, 2, v, x.cap[1], costs[i][1]);
         ix.push([a, b]);
         edge(&mut g, v, sink, x.reserve, 0);
     }
@@ -358,23 +399,27 @@ fn solve_mode(s: &[Site], budget: [i64; 2], lex: bool) -> R<(Vec<[i64; 2]>, Valu
             }
         }
     }
-    let area = if lex { area_units(s, &x)? } else { 0 };
-    let expect = scale
-        .checked_mul(Q * m - u)
-        .and_then(|x| x.checked_add(area))
-        .ok_or("objective overflow")?;
+    let expect = s
+        .iter()
+        .zip(&x)
+        .zip(costs)
+        .try_fold(0i64, |sum, ((_site, v), c)| -> R<i64> {
+            let a = v[0].checked_mul(c[0]).ok_or("cost product")?;
+            let b = v[1].checked_mul(c[1]).ok_or("cost product")?;
+            sum.checked_add(a)
+                .and_then(|n| n.checked_add(b))
+                .ok_or("cost sum".into())
+        })?;
     require(
         m == flow && m == bound && cost == expect,
         "flow certificate",
     )?;
-    let mut cert = json!({"flow":flow,"score":u,"min_cost":cost,"cut":bound,"augmentations":iterations,"residual_arcs":arcs,"min_reduced_cost":if arcs>0{minrc}else{0},"potentials":pi});
-    if lex {
-        cert["score_scale"] = json!(scale);
-        cert["area_scale"] = json!(AREA_SCALE);
-        cert["area_units"] = json!(area);
-    }
-    Ok((x, cert))
+    Ok((
+        x,
+        json!({"flow":flow,"score":u,"min_cost":cost,"cut":bound,"augmentations":iterations,"residual_arcs":arcs,"min_reduced_cost":if arcs>0{minrc}else{0},"potentials":pi}),
+    ))
 }
+
 fn allocation_record(s: &[Site], x: &[[i64; 2]], name: &str, certificate: Value) -> R<Value> {
     feasible(s, x, BUD)?;
     let (m, u, t) = objective(s, x);
@@ -900,4 +945,7 @@ mod tests {
 mod land_path;
 pub(super) fn lexland_run(a: &[String]) -> R<()> {
     land_path::run(a)
+}
+pub(super) fn pareto_run(a: &[String]) -> R<()> {
+    land_path::pareto_run(a)
 }
