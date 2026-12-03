@@ -156,7 +156,25 @@ fn check_physics(a: &Source, b: &Source) -> R<bool> {
             return Ok(false);
         }
     }
-    Ok(a.access["full"] == b.access["full"])
+    let mm = |v: &Value| -> R<Value> {
+        let mut v = v["multimodal"].clone();
+        v.as_object_mut()
+            .ok_or("missing multimodal report")?
+            .remove("input_identity");
+        Ok(v)
+    };
+    let hours = |v: &Value| -> R<Value> {
+        let mut h = v["hourly"].clone();
+        let rows = h.as_array_mut().ok_or("missing hourly report")?;
+        require(rows.len() == 24, "full-day hourly report")?;
+        for x in rows {
+            x.as_object_mut().ok_or("hour row")?.remove("wall_s");
+        }
+        Ok(h)
+    };
+    Ok(a.access["full"] == b.access["full"]
+        && mm(&a.day)? == mm(&b.day)?
+        && hours(&a.day)? == hours(&b.day)?)
 }
 
 fn arm(
@@ -253,12 +271,21 @@ fn arm(
     Ok(receipt)
 }
 
+fn admitted(all: bool, stock: bool, control: &Value, restart: &Value) -> bool {
+    all && stock && control["physical_equal"] == true && restart["passed"] == true
+}
+
 pub fn run(args: &[String]) -> R<()> {
     let [root, matrix_p, checkpoint_root, bins, case_id, out] = args else {
         return Err("adaptive-factorial ROOT MATRIX CHECKPOINT_ROOT BIN_DIR CASE NEW_DIR".into());
     };
     let root = Path::new(root).canonicalize()?;
     let checkpoints = Path::new(checkpoint_root).canonicalize()?;
+    require(
+        file_sha(Path::new(matrix_p))?
+            == "1eb90b60d260feff915b785ed4d425dde0bcc1601ad3ad8200640c73d765655a",
+        "locked release matrix differs",
+    )?;
     let (matrix, _) = Matrix::load(Path::new(matrix_p))?;
     let case = matrix
         .cases
@@ -454,7 +481,7 @@ pub fn run(args: &[String]) -> R<()> {
         "shared_preparations":{"growth":2,"joint_update":1,"wall_s":prep_wall},
         "arms":arms,"contrasts":contrasts,"matched_stock":stock_equal&&all,
         "no_intervention_control":control,"slow_restart":restart,"all_arms_completed":all,
-        "passed":all&&restart["passed"]==true&&stock_equal});
+        "passed":admitted(all,stock_equal,&control,&restart)});
     write(&out.join("factorial.json"), &result)?;
     println!(
         "{}",
@@ -469,6 +496,17 @@ pub fn run(args: &[String]) -> R<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn no_op_and_restart_required_for_admission() {
+        let c = json!({"physical_equal":true});
+        let r = json!({"passed":true});
+        assert!(admitted(true, true, &c, &r));
+        assert!(!admitted(true, true, &json!({"physical_equal":false}), &r));
+        assert!(!admitted(true, true, &json!({}), &r));
+        assert!(!admitted(true, true, &c, &json!({"passed":false})));
+        assert!(!admitted(false, true, &c, &r));
+        assert!(!admitted(true, false, &c, &r));
+    }
     #[test]
     fn exact_interaction_and_symmetric_split() {
         let v = effects([2., 5., 7., 16.]);
