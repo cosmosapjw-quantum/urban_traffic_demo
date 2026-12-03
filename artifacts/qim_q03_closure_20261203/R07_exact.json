@@ -1,0 +1,1 @@
+{"composed_T_over_A_pass": true, "counterexample_increase": "36/1225", "feasible_comparators": 7, "matrices": 100, "max_refill_cells": 3, "min_L1_pass": true, "oracle": "exact Fraction enumeration, independent test only", "partial_time_gap_included": true, "product_sparse_dense_pass": true}
