@@ -48,6 +48,18 @@ fn stocks(s: &State) -> BTreeMap<String, u64> {
         .map(|x| (x.id.clone(), x.residents()))
         .collect()
 }
+fn common_origin(
+    initial: &BTreeMap<String, u64>,
+    a: &BTreeMap<String, u64>,
+    b: &BTreeMap<String, u64>,
+) -> R<()> {
+    require(
+        initial.keys().eq(a.keys())
+            && initial.keys().eq(b.keys())
+            && initial.iter().all(|(k, v)| a[k] >= *v && b[k] >= *v),
+        "initial overlap",
+    )
+}
 fn overlap(a: &BTreeMap<String, u64>, b: &BTreeMap<String, u64>) -> R<(f64, f64, u64)> {
     let pa: u64 = a.values().sum();
     let pb: u64 = b.values().sum();
@@ -388,11 +400,7 @@ pub fn run(a: &[String]) -> R<()> {
             };
             let a = read_stock("g1a0")?;
             let b = read_stock("g1a1")?;
-            require(
-                initial_stock.keys().eq(a.keys())
-                    && initial_stock.iter().all(|(k, v)| a[k] >= *v && b[k] >= *v),
-                "initial overlap",
-            )?;
+            common_origin(&initial_stock, &a, &b)?;
             let (tv, bound, common) = overlap(&a, &b)?;
             let coarse =
                 1. - p0 as f64 / (a.values().sum::<u64>().max(b.values().sum::<u64>()) as f64);
@@ -467,6 +475,13 @@ fn num_signed(v: &Value) -> R<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn unequal_common_origin_support_is_error_not_panic() {
+        let initial = BTreeMap::from([("a".into(), 3), ("b".into(), 1)]);
+        let missing = BTreeMap::from([("a".into(), 3), ("c".into(), 1)]);
+        assert!(common_origin(&initial, &initial, &missing).is_err());
+        assert!(common_origin(&initial, &initial, &initial).is_ok());
+    }
     #[test]
     fn overlap_bound() {
         let a = BTreeMap::from([("a".into(), 3), ("b".into(), 1)]);
