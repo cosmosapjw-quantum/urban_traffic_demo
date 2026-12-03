@@ -1,6 +1,6 @@
 //! Native reproducible acceptance campaign for the QIM candidate.
 //! Each solver is a fresh, bounded Rust process. A failed case never promotes release.
-use crate::{file_sha, qim_plan as plan, read_json, require, Result};
+use crate::{file_sha, qim_plan as plan, read_json, require, sha, Result};
 use serde_json::{json, Value};
 use std::{
     collections::BTreeMap,
@@ -18,13 +18,13 @@ const BINS: [&str; 4] = [
 ];
 const CHECKPOINTS: &str = "28800,43200,86400";
 
-fn path(p: &Path) -> Result<String> {
+pub(crate) fn path(p: &Path) -> Result<String> {
     p.to_str()
         .map(str::to_owned)
         .ok_or_else(|| format!("non-UTF8 path {}", p.display()))
 }
 
-fn write(p: &Path, v: &Value) -> Result<()> {
+pub(crate) fn write(p: &Path, v: &Value) -> Result<()> {
     let file = OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -33,7 +33,7 @@ fn write(p: &Path, v: &Value) -> Result<()> {
     serde_json::to_writer_pretty(file, v).map_err(|e| e.to_string())
 }
 
-fn number(v: &Value, field: &str) -> Result<f64> {
+pub(crate) fn number(v: &Value, field: &str) -> Result<f64> {
     v.as_f64()
         .filter(|x| x.is_finite() && *x >= 0.)
         .ok_or_else(|| format!("missing/invalid nonnegative {field}"))
@@ -45,7 +45,7 @@ fn array(v: &Value, n: usize, field: &str) -> Result<Vec<f64>> {
     a.iter().map(|x| number(x, field)).collect()
 }
 
-fn count(v: &Value, field: &str) -> Result<u64> {
+pub(crate) fn count(v: &Value, field: &str) -> Result<u64> {
     if let Some(x) = v.as_u64() {
         require(x <= 1 << 53, "unsafe integer count")?;
         return Ok(x);
@@ -65,20 +65,23 @@ fn digest_ok(v: &Value) -> bool {
     })
 }
 
-struct Harness {
-    root: PathBuf,
-    bins: PathBuf,
-    hashes: BTreeMap<String, String>,
+pub(crate) struct Harness {
+    pub(crate) root: PathBuf,
+    pub(crate) bins: PathBuf,
+    pub(crate) hashes: BTreeMap<String, String>,
 }
 impl Harness {
     fn new(root: PathBuf, bins: PathBuf) -> Result<Self> {
+        Self::with_extra(root, bins, &[])
+    }
+    pub(crate) fn with_extra(root: PathBuf, bins: PathBuf, extra: &[&str]) -> Result<Self> {
         let mut hashes = BTreeMap::new();
-        for bin in BINS {
+        for bin in BINS.into_iter().chain(extra.iter().copied()) {
             hashes.insert(bin.to_string(), file_sha(&bins.join(bin))?);
         }
         Ok(Self { root, bins, hashes })
     }
-    fn unchanged(&self) -> Result<()> {
+    pub(crate) fn unchanged(&self) -> Result<()> {
         for (bin, sha) in &self.hashes {
             require(
                 file_sha(&self.bins.join(bin))? == *sha,
@@ -90,12 +93,22 @@ impl Harness {
             "matrix changed",
         )
     }
-    fn launch(
+    pub(crate) fn launch(
         &self,
         bin: &str,
         args: &[String],
         stem: &Path,
         access: Option<&Path>,
+    ) -> Result<f64> {
+        self.launch_observed(bin, args, stem, access, false)
+    }
+    pub(crate) fn launch_observed(
+        &self,
+        bin: &str,
+        args: &[String],
+        stem: &Path,
+        access: Option<&Path>,
+        observe_choices: bool,
     ) -> Result<f64> {
         let exe = self.bins.join(bin);
         require(
@@ -130,6 +143,10 @@ impl Harness {
         if let Some(out) = access {
             cmd.env("METROFLOW_QIM_ACCESS_OUT", out);
         }
+        if observe_choices {
+            cmd.env("METROFLOW_QIM_CHOICE_OBSERVE", "1")
+                .env("METROFLOW_QIM_DEST_OBSERVE", "1");
+        }
         let status = cmd.status().map_err(|e| e.to_string());
         let wall = t.elapsed().as_secs_f64();
         let rusage = fs::read_to_string(&rusage_path).ok().and_then(|s| {
@@ -145,7 +162,8 @@ impl Harness {
             &stem.with_extension("execution.json"),
             &json!({"bin":bin,"sha256":self.hashes[bin],"args":args,
             "wall_s":wall,"rusage_user_system_maxrss_kib":rusage,"address_space_bytes":plan::BYTES,"threads":1,"access_out":access,
-            "exit_code":status.as_ref().ok().and_then(|s|s.code()),"launch_error":status.as_ref().err()}),
+            "exit_code":status.as_ref().ok().and_then(|s|s.code()),"launch_error":status.as_ref().err(),
+            "choice_observers":observe_choices}),
         )?;
         require(
             status?.success(),
@@ -216,6 +234,16 @@ impl Harness {
         })
     }
     fn day(&self, prepared: &Prepared, dir: &Path, end: u64, full: bool) -> Result<Value> {
+        self.day_observed(prepared, dir, end, full, false)
+    }
+    pub(crate) fn day_observed(
+        &self,
+        prepared: &Prepared,
+        dir: &Path,
+        end: u64,
+        full: bool,
+        observe_choices: bool,
+    ) -> Result<Value> {
         fs::create_dir(dir).map_err(|e| e.to_string())?;
         let access = dir.join("access_0.json");
         let receipt = dir.join("day.json");
@@ -230,11 +258,12 @@ impl Harness {
             },
             prepared.spec()?,
         ];
-        self.launch(
+        self.launch_observed(
             BINS[2],
             &args,
             &dir.join("run"),
             full.then_some(access.as_path()),
+            observe_choices,
         )?;
         let r = read_json(&receipt)?;
         prepared.check_receipt(&r, &self.hashes[BINS[2]], end, false)?;
@@ -259,26 +288,90 @@ impl Harness {
     }
 }
 
-struct Prepared {
-    dt: f64,
-    manifest: PathBuf,
-    mm: PathBuf,
-    manifest_sha: String,
-    mm_sha: String,
-    manifest_value: Value,
-    mm_value: Value,
+pub(crate) struct Prepared {
+    pub(crate) dt: f64,
+    pub(crate) manifest: PathBuf,
+    pub(crate) mm: PathBuf,
+    pub(crate) manifest_sha: String,
+    pub(crate) mm_sha: String,
+    pub(crate) manifest_value: Value,
+    pub(crate) mm_value: Value,
+}
+fn reseal(v: &mut Value, key: &str) -> Result<String> {
+    require(v.as_object().is_some(), "identity owner must be an object")?;
+    v[key] = json!("");
+    let id = sha(&serde_json::to_vec(v).map_err(|e| e.to_string())?);
+    v[key] = json!(id);
+    Ok(id)
+}
+fn verify_seal(v: &Value, key: &str) -> Result<()> {
+    require(
+        digest_ok(&v[key]),
+        "supplied input identity is missing or malformed",
+    )?;
+    let mut copy = v.clone();
+    require(
+        reseal(&mut copy, key)? == v[key].as_str().unwrap(),
+        "supplied input identity mismatch",
+    )
+}
+fn validate_supplied_values(m: &Value, mm: &Value, case: &str) -> Result<()> {
+    require(
+        m["schema"] == "metroflow_native_declaration_v1"
+            && mm["schema"] == "qim_multimodal_input_v1",
+        "supplied manifest/sidecar schema mismatch",
+    )?;
+    verify_seal(&m["calendar"], "schedule_identity")?;
+    verify_seal(&m["static"], "identity")?;
+    verify_seal(mm, "identity")?;
+    require(
+        mm["case"] == case
+            && mm["service"]["id"] == "arterial-high"
+            && number(&m["calendar"]["config"][0], "population")? == 100000.
+            && m["static"]["city_identity"] == m["calendar"]["city_identity"]
+            && mm["city_identity"] == m["calendar"]["city_identity"]
+            && mm["manifest_static_identity"] == m["static"]["identity"]
+            && m["static"]["schedule_identity"] == m["calendar"]["schedule_identity"],
+        "supplied case, city, service or input identity mismatch",
+    )?;
+    require(
+        digest_ok(&m["calendar"]["city_identity"]),
+        "supplied city identity malformed",
+    )
 }
 impl Prepared {
+    pub(crate) fn supplied(manifest: &Path, mm: &Path, case: &str) -> Result<Self> {
+        let m = read_json(manifest)?;
+        let s = read_json(mm)?;
+        validate_supplied_values(&m, &s, case)?;
+        let dt = number(&m["static"]["step_s"], "supplied step_s")?;
+        require(dt == 5., "supplied candidate must use the fixed 5 s step")?;
+        Ok(Self {
+            dt,
+            manifest: manifest.to_owned(),
+            mm: mm.to_owned(),
+            manifest_sha: file_sha(manifest)?,
+            mm_sha: file_sha(mm)?,
+            manifest_value: m,
+            mm_value: s,
+        })
+    }
     fn spec(&self) -> Result<String> {
         Ok(format!("{};mm={}", plan::CANDIDATE_SPEC, path(&self.mm)?))
     }
-    fn unchanged(&self) -> Result<()> {
+    pub(crate) fn unchanged(&self) -> Result<()> {
         require(
             file_sha(&self.manifest)? == self.manifest_sha && file_sha(&self.mm)? == self.mm_sha,
             "prepared input changed",
         )
     }
-    fn check_receipt(&self, r: &Value, exe_sha: &str, end: u64, restart: bool) -> Result<()> {
+    pub(crate) fn check_receipt(
+        &self,
+        r: &Value,
+        exe_sha: &str,
+        end: u64,
+        restart: bool,
+    ) -> Result<()> {
         self.unchanged()?;
         require(
             r["executable_sha256"] == exe_sha
@@ -380,7 +473,7 @@ impl Prepared {
             "missing/reordered checkpoint observations",
         )
     }
-    fn check_access(&self, a: &Value, r: &Value) -> Result<()> {
+    pub(crate) fn check_access(&self, a: &Value, r: &Value) -> Result<()> {
         require(
             a["binding"]["manifest_static_identity"] == self.manifest_value["static"]["identity"]
                 && a["binding"]["city_identity"]
@@ -540,6 +633,71 @@ fn run_case(h: &Harness, case: &str, dir: &Path, horizon: u64) -> Result<Value> 
     let dt5 = h.prepare(case, 5., &dir.join("dt5"))?;
     let dt10 = h.prepare(case, 10., &dir.join("dt10"))?;
     let dt2_5 = h.prepare(case, 2.5, &dir.join("dt2_5"))?;
+    run_prepared_case(h, case, dir, horizon, dt5, dt10, dt2_5)
+}
+
+fn regrid_values(source: &Prepared, dt: f64) -> Result<(Value, Value)> {
+    require([10., 5., 2.5].contains(&dt), "unsupported acceptance grid")?;
+    let mut m = source.manifest_value.clone();
+    let mut mm = source.mm_value.clone();
+    m["static"]["step_s"] = json!(dt);
+    let static_id = reseal(&mut m["static"], "identity")?;
+    mm["manifest_static_identity"] = json!(static_id);
+    reseal(&mut mm, "identity")?;
+    Ok((m, mm))
+}
+fn prepare_supplied(source: &Prepared, dt: f64, dir: &Path) -> Result<Prepared> {
+    source.unchanged()?;
+    fs::create_dir(dir).map_err(|e| e.to_string())?;
+    let manifest = dir.join("manifest.json");
+    let sidecar = dir.join("mm.json");
+    let (m, mm) = if dt == source.dt {
+        fs::copy(&source.manifest, &manifest).map_err(|e| e.to_string())?;
+        fs::copy(&source.mm, &sidecar).map_err(|e| e.to_string())?;
+        (source.manifest_value.clone(), source.mm_value.clone())
+    } else {
+        let (m, mm) = regrid_values(source, dt)?;
+        write(&manifest, &m)?;
+        write(&sidecar, &mm)?;
+        (m, mm)
+    };
+    source.unchanged()?;
+    Ok(Prepared {
+        dt,
+        manifest_sha: file_sha(&manifest)?,
+        mm_sha: file_sha(&sidecar)?,
+        manifest,
+        mm: sidecar,
+        manifest_value: m,
+        mm_value: mm,
+    })
+}
+pub(crate) fn run_supplied_case(
+    h: &Harness,
+    case: &str,
+    dir: &Path,
+    horizon: u64,
+    source: &Prepared,
+) -> Result<Value> {
+    let dt5 = prepare_supplied(source, 5., &dir.join("dt5"))?;
+    let dt10 = prepare_supplied(source, 10., &dir.join("dt10"))?;
+    let dt2_5 = prepare_supplied(source, 2.5, &dir.join("dt2_5"))?;
+    let mut result = run_prepared_case(h, case, dir, horizon, dt5, dt10, dt2_5)?;
+    source.unchanged()?;
+    result["input_kind"] = json!("supplied_q03_candidate");
+    result["source_manifest_sha256"] = json!(source.manifest_sha);
+    result["source_mm_sha256"] = json!(source.mm_sha);
+    Ok(result)
+}
+fn run_prepared_case(
+    h: &Harness,
+    case: &str,
+    dir: &Path,
+    horizon: u64,
+    dt5: Prepared,
+    dt10: Prepared,
+    dt2_5: Prepared,
+) -> Result<Value> {
     equal_inputs(&dt5, &dt10)?;
     equal_inputs(&dt5, &dt2_5)?;
     let mut full: Vec<Option<Value>> = Vec::new();
@@ -693,11 +851,11 @@ pub fn command(bins: &Path, args: &[String]) -> Result<Value> {
     for slice in args.chunks(2) {
         require(
             slice.len() == 2
-                && ["--root", "--out", "--case"].contains(&slice[0].as_str())
+                && ["--root", "--out", "--case", "--manifest", "--mm"].contains(&slice[0].as_str())
                 && options
                     .insert(slice[0].as_str(), slice[1].as_str())
                     .is_none(),
-            "usage: metroflow qim-acceptance --root REPO --out NEW_DIR [--case CASE]",
+            "usage: metroflow qim-acceptance --root REPO --out NEW_DIR [--case CASE [--manifest FILE --mm FILE]]",
         )?;
     }
     let root = Path::new(options.get("--root").copied().unwrap_or("."))
@@ -710,6 +868,18 @@ pub fn command(bins: &Path, args: &[String]) -> Result<Value> {
         selection == "all" || plan::CASES.contains(&selection),
         "unknown acceptance case",
     )?;
+    require(
+        options.contains_key("--manifest") == options.contains_key("--mm"),
+        "supplied manifest and mm must be provided together",
+    )?;
+    require(
+        !options.contains_key("--manifest") || selection != "all",
+        "supplied input requires one named case",
+    )?;
+    let supplied = options
+        .get("--manifest")
+        .map(|m| Prepared::supplied(Path::new(m), Path::new(options["--mm"]), selection))
+        .transpose()?;
     let h = Harness::new(root, bins)?;
     let out = Path::new(options.get("--out").copied().ok_or("missing --out")?);
     fs::create_dir(out).map_err(|e| format!("new acceptance directory required: {e}"))?;
@@ -723,8 +893,13 @@ pub fn command(bins: &Path, args: &[String]) -> Result<Value> {
         fs::create_dir(&dir).map_err(|e| e.to_string())?;
         eprintln!("QIM acceptance case {case}");
         let horizon = plan::refinement_horizon(active_plan["version"].as_str().unwrap(), case);
-        let result = run_case(&h, case, &dir, horizon)
-            .unwrap_or_else(|error| json!({"case":case,"status":"FAILED","error":error}));
+        let run = if let Some(source) = &supplied {
+            run_supplied_case(&h, case, &dir, horizon, source)
+        } else {
+            run_case(&h, case, &dir, horizon)
+        };
+        let result =
+            run.unwrap_or_else(|error| json!({"case":case,"status":"FAILED","error":error}));
         write(&dir.join("case_receipt.json"), &result)?;
         results.push(result);
     }
@@ -734,6 +909,16 @@ pub fn command(bins: &Path, args: &[String]) -> Result<Value> {
         "plan_sha256":file_sha(&h.root.join(plan::AUTHORITY))?,"candidate_spec":plan::CANDIDATE_SPEC,
         "executables":h.hashes,"input_identity_unchanged":unchanged,"cases":results,
         "status":if pass {"VERIFIED_SCOPED"}else{"FAILED"},"release_accepted":false,"original_exact_credit":0});
+    let mut report = report;
+    if let Some(source) = &supplied {
+        report["input_kind"] = json!("supplied_q03_candidate");
+        report["supplied_inputs"] = json!({
+            "manifest_sha256":source.manifest_sha, "mm_sha256":source.mm_sha,
+            "city_identity":source.manifest_value["calendar"]["city_identity"],
+            "schedule_identity":source.manifest_value["calendar"]["schedule_identity"],
+            "static_identity":source.manifest_value["static"]["identity"],
+            "mm_identity":source.mm_value["identity"]});
+    }
     write(&out.join("acceptance.json"), &report)?;
     Ok(report)
 }
@@ -756,5 +941,72 @@ mod tests {
         let mut a = a;
         a["hourly"][1]["hour"] = json!(2);
         assert!(refinement(&a, &b, 1000., 8).is_err());
+    }
+
+    fn sealed_fixture() -> (Value, Value) {
+        let city = "a".repeat(64);
+        let mut m = json!({"schema":"metroflow_native_declaration_v1","byte_budget":1024,
+            "calendar":{"city_identity":city,"schedule_identity":"","config":[100000.,0.2],
+                "profiles":[[[0.,3600.,1.]]],"targets":[[0,0,0,60000.,40000.,false,[[0,40000.]]]],
+                "modes":[[0,0,1.,1.,false]],"destination_choice":[]},
+            "static":{"city_identity":city,"identity":"","schedule_identity":"","step_s":5.}});
+        let schedule = reseal(&mut m["calendar"], "schedule_identity").unwrap();
+        m["static"]["schedule_identity"] = json!(schedule);
+        let static_id = reseal(&mut m["static"], "identity").unwrap();
+        let mut mm = json!({"schema":"qim_multimodal_input_v1","case":"valley_weekday_s7",
+            "city_identity":city,"manifest_static_identity":static_id,"identity":"",
+            "service":{"id":"arterial-high","runs":2},"joint_choice":{"prior_day":"kept"}});
+        reseal(&mut mm, "identity").unwrap();
+        (m, mm)
+    }
+    #[test]
+    fn supplied_inputs_reject_tamper_and_foreign_case_before_resealing() {
+        let (m, mm) = sealed_fixture();
+        assert!(validate_supplied_values(&m, &mm, "valley_weekday_s7").is_ok());
+        let mut bad = m.clone();
+        bad["calendar"]["config"][0] = json!(90000.);
+        assert!(validate_supplied_values(&bad, &mm, "valley_weekday_s7").is_err());
+        let mut wrong = mm.clone();
+        wrong["case"] = json!("river_weekday_s17");
+        reseal(&mut wrong, "identity").unwrap();
+        assert!(validate_supplied_values(&m, &wrong, "valley_weekday_s7").is_err());
+        let mut wrong = mm;
+        wrong["manifest_static_identity"] = json!("b".repeat(64));
+        reseal(&mut wrong, "identity").unwrap();
+        assert!(validate_supplied_values(&m, &wrong, "valley_weekday_s7").is_err());
+    }
+    #[test]
+    fn supplied_regridding_preserves_calendar_policy_and_dt5_bytes() {
+        let (m, mm) = sealed_fixture();
+        let nonce = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let root =
+            std::env::temp_dir().join(format!("q03-supplied-{}-{nonce}", std::process::id()));
+        fs::create_dir(&root).unwrap();
+        write(&root.join("manifest.json"), &m).unwrap();
+        write(&root.join("mm.json"), &mm).unwrap();
+        let source = Prepared::supplied(
+            &root.join("manifest.json"),
+            &root.join("mm.json"),
+            "valley_weekday_s7",
+        )
+        .unwrap();
+        let dt5 = prepare_supplied(&source, 5., &root.join("dt5")).unwrap();
+        assert_eq!(source.manifest_sha, dt5.manifest_sha);
+        assert_eq!(source.mm_sha, dt5.mm_sha);
+        for (name, dt) in [("dt10", 10.), ("dt2_5", 2.5)] {
+            let grid = prepare_supplied(&source, dt, &root.join(name)).unwrap();
+            equal_inputs(&dt5, &grid).unwrap();
+            validate_supplied_values(&grid.manifest_value, &grid.mm_value, "valley_weekday_s7")
+                .unwrap();
+            assert_eq!(grid.manifest_value["calendar"], m["calendar"]);
+            assert_eq!(grid.mm_value["joint_choice"], mm["joint_choice"]);
+            assert_eq!(grid.manifest_value["static"]["step_s"], json!(dt));
+        }
+        fs::write(&source.manifest, b"changed").unwrap();
+        assert!(source.unchanged().is_err());
+        fs::remove_dir_all(root).unwrap();
     }
 }

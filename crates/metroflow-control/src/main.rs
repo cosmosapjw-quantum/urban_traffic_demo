@@ -1,7 +1,7 @@
 //! First-party native control entry point. All physical calculation stays in
 //! the existing Rust backends. No Python subprocess or implicit fallback.
 use metroflow_control::{
-    compare, inventory, plan, plan4, qim_acceptance, qim_plan, require, Result,
+    compare, inventory, plan, plan4, q03_campaign, qim_acceptance, qim_plan, require, Result,
 };
 use serde_json::{json, Value};
 use std::{
@@ -341,7 +341,7 @@ fn run() -> Result<u8> {
     }
     match a.first().map(String::as_str) {
         None | Some("help" | "--help" | "-h") => {
-            println!("metroflow [--bin-dir DIR] capabilities\nmetroflow plan validate|next|render [--root REPO]\nmetroflow plan-akm4|plan-akm4-first|plan-akm4-second|plan-akm4-third|plan-akm4-fourth|plan-akm4-fifth|plan-akm4-sixth|plan-akm4-seventh|plan-akm4-eighth|plan-akm3 validate|next|render [--root REPO]\nmetroflow qim-acceptance --root REPO --out NEW_DIR [--case CASE]\nmetroflow native list|ALIAS [ARGS...]\nmetroflow run --manifest FILE --mm SIDECAR --until SECONDS --out FILE [--checkpoint FILE | --resume FILE --prior-receipt FILE] [--spec LAW] [--digest-times CSV]\nmetroflow run --engine exact|akm|hybrid|interface|pilot|cohort --manifest FILE --until SECONDS --checkpoint FILE --out FILE [--threads N]\nmetroflow inventory [--root REPO]\nmetroflow compare-v1-report DIRECTORY");
+            println!("metroflow [--bin-dir DIR] capabilities\nmetroflow plan validate|next|render [--root REPO]\nmetroflow plan-akm4|plan-akm4-first|plan-akm4-second|plan-akm4-third|plan-akm4-fourth|plan-akm4-fifth|plan-akm4-sixth|plan-akm4-seventh|plan-akm4-eighth|plan-akm3 validate|next|render [--root REPO]\nmetroflow qim-acceptance --root REPO --out NEW_DIR [--case CASE [--manifest FILE --mm FILE]]\nmetroflow qim-q03-campaign --root REPO --inputs INPUT_ROOT --out NEW_DIR [--case CASE]\nmetroflow native list|ALIAS [ARGS...]\nmetroflow run --manifest FILE --mm SIDECAR --until SECONDS --out FILE [--checkpoint FILE | --resume FILE --prior-receipt FILE] [--spec LAW] [--digest-times CSV]\nmetroflow run --engine exact|akm|hybrid|interface|pilot|cohort --manifest FILE --until SECONDS --checkpoint FILE --out FILE [--threads N]\nmetroflow inventory [--root REPO]\nmetroflow compare-v1-report DIRECTORY");
             Ok(0)
         }
         Some("capabilities") if a.len() == 1 => {
@@ -382,6 +382,11 @@ fn run() -> Result<u8> {
             };
             print(&r)?;
             Ok(0)
+        }
+        Some("qim-q03-campaign") => {
+            let r = q03_campaign::command(&dir, &a[1..])?;
+            print(&r)?;
+            Ok(if r["passed"] == true { 0 } else { 2 })
         }
         Some("qim-acceptance") => {
             let r = qim_acceptance::command(&dir, &a[1..])?;
