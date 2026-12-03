@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "numeric_fields": 611,
+  "max_abs_error": 0.0,
+  "cities": 3,
+  "scope": "three cities, old/new source rule, three grids"
+}
