@@ -1,5 +1,6 @@
 //! Source-bound Q04 experiment. The fixed Q03 plan and acceptance are not modified.
 mod transfer;
+mod verify;
 use super::{read, write, R};
 use _metroflow_rust::{
     frozen_city::Matrix,
@@ -499,4 +500,8 @@ pub fn run(a: &[String]) -> R<()> {
         &json!({"schema":"q04_lagged_growth_experiment_v1","case":case_id,"epochs":rows,"scope":"exploratory_fixed_support_no_calibration","executables":r.hashes,"passed":true}),
     )?;
     Ok(())
+}
+
+pub fn verify_run(args: &[String]) -> R<()> {
+    verify::run(args)
 }
