@@ -1,0 +1,12 @@
+
+warning: `metroflow-rust` (lib) generated 126 warnings (run `cargo fix --lib -p metroflow-rust` to apply 14 suggestions)
+    Finished `release` profile [optimized] target(s) in 33.24s
+     Running unittests src/bin/metroflow-qim-work-balance.rs (target/release/deps/metroflow_qim_work_balance-7dc9442853ffae39)
+
+running 3 tests
+test tests::invalid_deviation_and_insufficient_positive_fail ... ok
+test tests::exact_integer_grid ... ok
+test tests::slack_cap_not_saturation ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
