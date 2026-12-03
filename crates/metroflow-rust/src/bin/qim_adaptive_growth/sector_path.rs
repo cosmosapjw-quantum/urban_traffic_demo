@@ -41,6 +41,7 @@ fn economic_binding(e: &Value, source: &Source, snap: &Value) -> R<()> {
             && sum(&h) == num(&e["freight_index"])?,
         "sector sums",
     )?;
+    let hsum = sum(&h);
     let f = num(&e["freight_declared_kg"])?;
     let f0 = map(e, "freight_declared_kg_by_block")?;
     let mut fr = Stock::new();
@@ -55,9 +56,7 @@ fn economic_binding(e: &Value, source: &Source, snap: &Value) -> R<()> {
         fr == f0
             && fr.keys().eq(h.keys())
             && (sum(&fr) - f).abs() <= 1e-7
-            && fr
-                .iter()
-                .all(|(b, v)| (*v - f * h[b] / sum(&h)).abs() <= 1e-9),
+            && fr.iter().all(|(b, v)| (*v - f * h[b] / hsum).abs() <= 1e-9),
         "freight declaration binding",
     )?;
     let actual = stocks(snap)?;
@@ -346,6 +345,52 @@ struct Context<'a> {
     anchor: f64,
     initial_rate: f64,
 }
+fn freight_observation(day: &Value) -> R<Value> {
+    let spec = string(&day["run_spec"])?;
+    require(
+        spec.contains(";replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;"),
+        "fixed freight policy",
+    )?;
+    let fr = &day["freight"];
+    let plan = &fr["plan"];
+    let req = num(&day["cargo_kg"]["requested"])?;
+    let del = num(&day["cargo_kg"]["delivered"])?;
+    let cap = 2000.;
+    let tol = 1e-7;
+    let load = num(&plan["max_truck_load_kg"])?;
+    let trucks = integer(&plan["trucks"])?;
+    let dispatch = integer(&fr["trucks_dispatched"])?;
+    let completed = integer(&fr["trucks_completed"])?;
+    let consignments = integer(&fr["consignments"])?;
+    let offered = integer(&day["vehicles"]["offered"][1])?;
+    require(
+        plan["policy"] == "consolidated-depot-tours"
+            && req > 0.
+            && del <= req + tol
+            && (num(&plan["cargo_kg"])? - req).abs() <= tol
+            && load > 0.
+            && load <= cap + tol
+            && req <= cap * trucks as f64 + tol
+            && completed <= dispatch
+            && dispatch <= trucks
+            && integer(&fr["consignments_delivered"])? <= consignments
+            && integer(&plan["consignments"])? == consignments
+            && integer(&day["vehicles"]["completed"][1])? <= offered
+            && offered <= integer(&plan["legs"])?
+            && integer(&fr["truck_legs_on_road_or_pending"])? <= offered,
+        "observed freight capacity or mass ledger",
+    )?;
+
+    let mut met = json!({});
+    met["cargo_requested_kg"] = day["cargo_kg"]["requested"].clone();
+    met["cargo_delivered_kg"] = day["cargo_kg"]["delivered"].clone();
+    met["freight_legs"] = day["vehicles"]["offered"][1].clone();
+    met["freight_trucks"] = day["freight"]["trucks_dispatched"].clone();
+    met["freight_consignment_mean_s"] =
+        day["freight"]["consignment_delivery_delay_s"]["mean"].clone();
+    met["freight_max_load_kg"] = day["freight"]["plan"]["max_truck_load_kg"].clone();
+    Ok(met)
+}
 fn full_metrics(s: &Source) -> R<Value> {
     let p = purpose_observations(s)?;
     let mut met = metrics(s)?;
@@ -363,13 +408,12 @@ fn full_metrics(s: &Source) -> R<Value> {
     for k in ["unfinished", "unsupported", "stranded"] {
         require(num(&met[k])? == 0., "outward fate incomplete")?;
     }
-    met["cargo_requested_kg"] = s.day["cargo_kg"]["requested"].clone();
-    met["cargo_delivered_kg"] = s.day["cargo_kg"]["delivered"].clone();
-    met["freight_legs"] = s.day["vehicles"]["offered"][1].clone();
-    met["freight_trucks"] = s.day["freight"]["trucks_dispatched"].clone();
-    met["freight_consignment_mean_s"] =
-        s.day["freight"]["consignment_delivery_delay_s"]["mean"].clone();
-    met["freight_max_load_kg"] = s.day["freight"]["plan"]["max_truck_load_kg"].clone();
+    met.as_object_mut().ok_or("metric object")?.extend(
+        freight_observation(&s.day)?
+            .as_object()
+            .ok_or("freight metric object")?
+            .clone(),
+    );
     Ok(met)
 }
 fn branch(ctx: &Context<'_>, out: &Path, mask: usize) -> R<Value> {
@@ -721,6 +765,19 @@ pub(super) fn run(a: &[String]) -> R<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn observed_freight_ledger_rejects_overload_and_overdelivery() {
+        let mut d = json!({"run_spec":"kinematic-wave;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;mm=test",
+            "cargo_kg":{"requested":3000.,"delivered":3000.},"vehicles":{"offered":[1,2,0],"completed":[1,2,0]},
+            "freight":{"consignments":2,"consignments_delivered":2,"trucks_dispatched":2,"trucks_completed":2,
+                "truck_legs_on_road_or_pending":0,"consignment_delivery_delay_s":{"mean":100.},
+                "plan":{"policy":"consolidated-depot-tours","cargo_kg":3000.,"consignments":2,"trucks":2,"legs":2,"max_truck_load_kg":2100.}}});
+        assert!(freight_observation(&d).is_err());
+        d["freight"]["plan"]["max_truck_load_kg"] = json!(1500.);
+        assert!(freight_observation(&d).is_ok());
+        d["cargo_kg"]["delivered"] = json!(3100.);
+        assert!(freight_observation(&d).is_err());
+    }
     #[test]
     fn freight_threshold_and_cap() {
         assert_eq!(

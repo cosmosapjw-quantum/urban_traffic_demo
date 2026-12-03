@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "new_actual_days": 8,
+  "byte_equal_files": 32,
+  "compared_files": 48,
+  "state_digest_equal_days": 4,
+  "scientific_fields_equal": true,
+  "provenance_links_verified": true,
+  "rows": [
+    {
+      "mask": 0,
+      "epoch": 10,
+      "byte_equal_files": 6,
+      "state_digest_set_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 0,
+      "epoch": 11,
+      "byte_equal_files": 2,
+      "state_digest_set_equal": false,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 1,
+      "epoch": 10,
+      "byte_equal_files": 6,
+      "state_digest_set_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 1,
+      "epoch": 11,
+      "byte_equal_files": 2,
+      "state_digest_set_equal": false,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 2,
+      "epoch": 10,
+      "byte_equal_files": 6,
+      "state_digest_set_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 2,
+      "epoch": 11,
+      "byte_equal_files": 2,
+      "state_digest_set_equal": false,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 3,
+      "epoch": 10,
+      "byte_equal_files": 6,
+      "state_digest_set_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 3,
+      "epoch": 11,
+      "byte_equal_files": 2,
+      "state_digest_set_equal": false,
+      "scientific_fields_equal": true
+    }
+  ]
+}
