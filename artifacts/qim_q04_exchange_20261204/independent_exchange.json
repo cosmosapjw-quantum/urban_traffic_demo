@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "days": 6,
+  "children": 13,
+  "reference_certificates": 1,
+  "lp_stages": 3,
+  "max_coefficient_rounding_error_s": 0.9802770551104913,
+  "eligible_pair_counts": [
+    580,
+    252
+  ],
+  "selected_policy": "exchange_j50",
+  "max_exchange_tv_error": 6.176458372259951e-19,
+  "max_post_capacity": 1.3200720898332019e-11,
+  "max_L1_residual": 3.694822225952521e-12,
+  "max_request_error": 1.0,
+  "rows": [
+    {
+      "policy": "pareto_16",
+      "area_units": 307440,
+      "proxy_seconds": 755849,
+      "remaining": 24787,
+      "post_capacity": 1.2949283138830037e-11,
+      "L1_residual": 3.183231456205249e-12,
+      "saturated_T_residual": 0.0,
+      "mixture_residual": 1.1368683772161603e-13,
+      "request_error": 1.0
+    },
+    {
+      "policy": "exchange_j25",
+      "area_units": 307440,
+      "proxy_seconds": 755874,
+      "remaining": 24787,
+      "post_capacity": 1.3200720898332019e-11,
+      "L1_residual": 3.694822225952521e-12,
+      "saturated_T_residual": 0.0,
+      "mixture_residual": 1.1368683772161603e-13,
+      "request_error": 1.0
+    },
+    {
+      "policy": "exchange_j50",
+      "area_units": 307440,
+      "proxy_seconds": 755899,
+      "remaining": 24787,
+      "post_capacity": 1.3199777208761088e-11,
+      "L1_residual": 3.581135388230905e-12,
+      "saturated_T_residual": 0.0,
+      "mixture_residual": 1.1368683772161603e-13,
+      "request_error": 1.0
+    },
+    {
+      "policy": "exchange_s25",
+      "area_units": 307440,
+      "proxy_seconds": 755924,
+      "remaining": 24787,
+      "post_capacity": 1.2949283138830037e-11,
+      "L1_residual": 3.183231456205249e-12,
+      "saturated_T_residual": 0.0,
+      "mixture_residual": 1.1368683772161603e-13,
+      "request_error": 1.0
+    },
+    {
+      "policy": "exchange_s50",
+      "area_units": 307440,
+      "proxy_seconds": 755999,
+      "remaining": 24787,
+      "post_capacity": 1.2949283138830037e-11,
+      "L1_residual": 3.183231456205249e-12,
+      "saturated_T_residual": 0.0,
+      "mixture_residual": 1.1368683772161603e-13,
+      "request_error": 1.0
+    },
+    {
+      "policy": "exchange_joint50",
+      "area_units": 307440,
+      "proxy_seconds": 756049,
+      "remaining": 24787,
+      "post_capacity": 1.3199777208761088e-11,
+      "L1_residual": 3.581135388230905e-12,
+      "saturated_T_residual": 0.0,
+      "mixture_residual": 1.1368683772161603e-13,
+      "request_error": 1.0
+    }
+  ]
+}
