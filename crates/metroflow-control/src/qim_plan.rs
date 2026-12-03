@@ -21,7 +21,7 @@ const HISTORICAL_SHA: &str = "80f64cb836782f1557f70eece21a1431e7e9f5aefdc0c20875
 /// Version 1.1 observes Coastal at noon because its frozen weekend calendar
 /// provides no completed car trips at 8 h. Other numerical predicates are unchanged.
 pub fn refinement_horizon(version: &str, case: &str) -> u64 {
-    if version == "1.1.0" && case == COASTAL_CASE {
+    if matches!(version, "1.1.0" | "1.2.0") && case == COASTAL_CASE {
         43200
     } else {
         28800
@@ -30,7 +30,7 @@ pub fn refinement_horizon(version: &str, case: &str) -> u64 {
 
 pub fn validate(root: &Path) -> Result<Value> {
     let p = read_json(&root.join(AUTHORITY))?;
-    let revised = p["version"] == "1.1.0";
+    let revised = matches!(p["version"].as_str(), Some("1.1.0" | "1.2.0"));
     require(
         p["schema"] == 1
             && (p["version"] == "1.0.0" || revised)
@@ -147,6 +147,9 @@ pub fn validate(root: &Path) -> Result<Value> {
         !revised || state == "FAILED",
         "initial failed eight-hour record must remain",
     )?;
+    if p["version"] == "1.2.0" {
+        crate::q03_gate::validate(root, &p)?;
+    }
     Ok(p)
 }
 
@@ -429,7 +432,7 @@ pub fn validate_acceptance(e: &Value) -> Result<()> {
     )?;
     let revision = e["contract_revision"].as_str().unwrap_or("1.0.0");
     require(
-        matches!(revision, "1.0.0" | "1.1.0"),
+        matches!(revision, "1.0.0" | "1.1.0" | "1.2.0"),
         "acceptance contract revision",
     )?;
     let passed = |c: &Value| -> Result<()> {
@@ -467,7 +470,7 @@ pub fn validate_acceptance(e: &Value) -> Result<()> {
             "refinement pair inventory",
         )?;
         let horizon = refinement_horizon(revision, c["case"].as_str().ok_or("case id")?);
-        if revision == "1.1.0" {
+        if matches!(revision, "1.1.0" | "1.2.0") {
             require(
                 c["refinement"]["horizon_s"] == horizon,
                 "case-specific refinement horizon",
@@ -511,6 +514,12 @@ pub fn validate_acceptance(e: &Value) -> Result<()> {
 #[cfg(test)]
 mod acceptance_tests {
     use super::*;
+    #[test]
+    fn q03_keeps_existing_coastal_observation_horizon() {
+        assert_eq!(refinement_horizon("1.2.0", COASTAL_CASE), 43200);
+        assert_eq!(refinement_horizon("1.2.0", "valley_weekday_s7"), 28800);
+        assert_eq!(refinement_horizon("1.1.0", COASTAL_CASE), 43200);
+    }
     #[test]
     fn refinement_receipt_recomputes_means_and_curves() {
         let m = json!({"passed":true,"counts":[3,4],"means_s":[101.,100.],"difference_s":1.,"tolerance_s":2.});
