@@ -1,5 +1,7 @@
 #[path = "qim_trip_report/od.rs"]
 mod od;
+#[path = "qim_trip_report/routing_stats.rs"]
+mod routing_stats;
 use rayon::prelude::*;
 use serde_json::{json, Value as V};
 use std::collections::{BTreeMap, HashMap};
@@ -273,8 +275,34 @@ fn l3_day(d: &Path, n: &str) -> Res<V> {
 
 fn main() -> Res<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().and_then(|v| v.to_str()) == Some("routing-stats") {
+        if args.len() < 3 {
+            return Err("usage: metroflow-qim-trip-report routing-stats OUTPUT_JSON CSV...".into());
+        }
+        let mut rows: Vec<_> = args[2..]
+            .par_iter()
+            .map(|p| {
+                let path = Path::new(p);
+                let name = path
+                    .file_name()
+                    .and_then(|s| s.to_str())
+                    .and_then(|s| s.strip_suffix(".trips.csv"))
+                    .ok_or("expected named .trips.csv")?;
+                Ok((name.to_owned(), routing_stats::run(path)?))
+            })
+            .collect::<Res<Vec<_>>>()?;
+        rows.sort_by(|a, b| a.0.cmp(&b.0));
+        if rows.windows(2).any(|w| w[0].0 == w[1].0) {
+            return Err("duplicate routing run name".into());
+        }
+        let result: BTreeMap<_, _> = rows.into_iter().collect();
+        fs::write(&args[1], serde_json::to_vec_pretty(&result)?)?;
+        return Ok(());
+    }
     if args.first().and_then(|v| v.to_str()) == Some("od") {
-        if args.len() != 5 { return Err("usage: metroflow-qim-trip-report od DIR RUN_X RUN_Y OUTPUT_JSON".into()); }
+        if args.len() != 5 {
+            return Err("usage: metroflow-qim-trip-report od DIR RUN_X RUN_Y OUTPUT_JSON".into());
+        }
         let x = args[2].to_str().ok_or("invalid run name")?;
         let y = args[3].to_str().ok_or("invalid run name")?;
         let out = od::compare(Path::new(&args[1]), x, y)?;

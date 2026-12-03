@@ -57,7 +57,66 @@ struct RowResult {
     changed: usize,
     residual: f64,
 }
+#[derive(Clone, Copy)]
+enum Blend {
+    Scalar,
+    Avx,
+}
+fn blend_backend() -> Result<Blend> {
+    match std::env::var("METROFLOW_QIM_DEST_BLEND").as_deref() {
+        Err(std::env::VarError::NotPresent) | Ok("scalar") => Ok(Blend::Scalar),
+        Ok("avx") => {
+            #[cfg(target_arch = "x86_64")]
+            if std::arch::is_x86_feature_detected!("avx") {
+                return Ok(Blend::Avx);
+            }
+            Err("AVX destination blend requested on unsupported host".into())
+        }
+        _ => Err("METROFLOW_QIM_DEST_BLEND must be scalar or avx".into()),
+    }
+}
+#[inline]
+fn scalar_blend(p: f64, w: f64, mass: f64, z: f64) -> f64 {
+    (1. - ALPHA) * p + ALPHA * mass * (w / z)
+}
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx")]
+unsafe fn blend_avx(cells: &[Cell], weights: &mut [f64], mass: f64, z: f64) {
+    use std::arch::x86_64::*;
+    debug_assert_eq!(cells.len(), weights.len());
+    let mut i = 0;
+    let a = _mm256_set1_pd(1. - ALPHA);
+    let b = _mm256_set1_pd(ALPHA * mass);
+    let zz = _mm256_set1_pd(z);
+    while i + 4 <= weights.len() {
+        let p = _mm256_set_pd(
+            cells[i + 3].prior,
+            cells[i + 2].prior,
+            cells[i + 1].prior,
+            cells[i].prior,
+        );
+        // Loads/stores stay within the checked four-element chunk. No FMA or
+        // reordered reduction: each lane uses precisely the scalar expression.
+        let w = unsafe { _mm256_loadu_pd(weights.as_ptr().add(i)) };
+        let q = _mm256_add_pd(_mm256_mul_pd(a, p), _mm256_mul_pd(b, _mm256_div_pd(w, zz)));
+        unsafe {
+            _mm256_storeu_pd(weights.as_mut_ptr().add(i), q);
+        }
+        i += 4;
+    }
+    for j in i..weights.len() {
+        weights[j] = scalar_blend(cells[j].prior, weights[j], mass, z);
+    }
+}
+#[cfg(test)]
 fn update(row: &Row, theta: f64) -> std::result::Result<RowResult, String> {
+    update_with_backend(row, theta, Blend::Scalar)
+}
+fn update_with_backend(
+    row: &Row,
+    theta: f64,
+    backend: Blend,
+) -> std::result::Result<RowResult, String> {
     let mut min = f64::INFINITY;
     let mut max = f64::NEG_INFINITY;
     let mut mass = 0.;
@@ -71,7 +130,7 @@ fn update(row: &Row, theta: f64) -> std::result::Result<RowResult, String> {
         }
     }
     // Each exponent is evaluated only once. Missing observations remain frozen.
-    let tilted: Vec<f64> = if observed > 1 && min < max {
+    let mut tilted: Vec<f64> = if observed > 1 && min < max {
         row.cells
             .iter()
             .map(|c| c.cost.map_or(0., |v| c.prior * (-(v - min) / theta).exp()))
@@ -83,6 +142,15 @@ fn update(row: &Row, theta: f64) -> std::result::Result<RowResult, String> {
     if !tilted.is_empty() && !(z > 0. && z.is_finite()) {
         return Err("invalid row normalization".into());
     }
+    if !tilted.is_empty() && matches!(backend, Blend::Avx) {
+        #[cfg(target_arch = "x86_64")]
+        // Runtime feature detection is at blend_backend(), once per command.
+        unsafe {
+            blend_avx(&row.cells, &mut tilted, mass, z);
+        }
+        #[cfg(not(target_arch = "x86_64"))]
+        return Err("AVX unavailable".into());
+    }
     let mut out = Vec::new();
     let mut delta = 0.;
     let mut decrease = 0.;
@@ -91,7 +159,10 @@ fn update(row: &Row, theta: f64) -> std::result::Result<RowResult, String> {
     let mut new_sum = 0.;
     for (i, c) in row.cells.iter().enumerate() {
         let q = if c.cost.is_some() && !tilted.is_empty() {
-            (1. - ALPHA) * c.prior + ALPHA * mass * (tilted[i] / z)
+            match backend {
+                Blend::Scalar => scalar_blend(c.prior, tilted[i], mass, z),
+                Blend::Avx => tilted[i],
+            }
         } else {
             c.prior
         };
@@ -163,7 +234,7 @@ pub(super) fn revise(
     }
     let mut gmap = BTreeMap::new();
     let mut gt = BTreeMap::new();
-    let mut dmap = BTreeMap::<(u32, String), (u32, f64)>::new();
+    let mut dmap = BTreeMap::<u32, BTreeMap<String, (u32, f64)>>::new();
     let mut stock = BTreeMap::<(u32, u32), f64>::new();
     for t in targets {
         if t.5
@@ -188,7 +259,11 @@ pub(super) fn revise(
         for (d, w) in t.6 {
             if !w.is_finite()
                 || w < 0.
-                || dmap.insert((t.0, block(&labels, d)?), (d, w)).is_some()
+                || dmap
+                    .entry(t.0)
+                    .or_default()
+                    .insert(block(&labels, d)?, (d, w))
+                    .is_some()
                 || stock.insert((t.0, d), w).is_some()
             {
                 return Err("invalid destination stock".into());
@@ -249,7 +324,8 @@ pub(super) fn revise(
         let h = *hmap.get(o).ok_or("unregistered origin")?;
         let g = *gmap.get(g).ok_or("unregistered purpose")?;
         let (dest, j) = *dmap
-            .get(&(g, d.to_owned()))
+            .get(&g)
+            .and_then(|m| m.get(d))
             .ok_or("unregistered destination block")?;
         let v = triple(r, 3)?;
         if j <= 0. || gt[&g].0 <= 0. || hm[&h] <= 0. {
@@ -309,7 +385,18 @@ pub(super) fn revise(
             }
         })
         .collect();
-    let results: Vec<_> = work.par_iter().map(|r| update(r, theta)).collect();
+    let backend = blend_backend()?;
+    let start = std::time::Instant::now();
+    let results: Vec<_> = work
+        .par_iter()
+        .map(|r| update_with_backend(r, theta, backend))
+        .collect();
+    if std::env::var("METROFLOW_QIM_DEST_TIMING").as_deref() == Ok("1") {
+        eprintln!(
+            "destination_row_update_s={:.9}",
+            start.elapsed().as_secs_f64()
+        );
+    }
     let mut overrides = Vec::new();
     let (mut peak_tv, mut moved, mut decrease, mut residual) = (0f64, 0., 0., 0f64);
     let (mut observed, mut changed, mut entries) = (0usize, 0usize, 0usize);
@@ -340,6 +427,38 @@ pub(super) fn revise(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn avx_blend_matches_scalar_with_tails_and_unknowns() {
+        #[cfg(target_arch = "x86_64")]
+        if std::arch::is_x86_feature_detected!("avx") {
+            for len in 1..65 {
+                let cells = (0..len)
+                    .map(|i| Cell {
+                        dest: i as u32,
+                        stock: 1. + i as f64,
+                        prior: 1. + i as f64,
+                        cost: if i % 7 == 0 {
+                            None
+                        } else {
+                            Some(i as f64 * 123.)
+                        },
+                    })
+                    .collect();
+                let row = Row {
+                    home: 1,
+                    purpose: 3,
+                    stock_sum: 40000.,
+                    demand: 100.,
+                    cells,
+                };
+                let a = update_with_backend(&row, 7200., Blend::Scalar).unwrap();
+                let b = update_with_backend(&row, 7200., Blend::Avx).unwrap();
+                assert_eq!(a.row, b.row);
+                assert_eq!(a.tv.to_bits(), b.tv.to_bits());
+                assert_eq!(a.decrease.to_bits(), b.decrease.to_bits());
+            }
+        }
+    }
     #[test]
     fn conditional_logit_keeps_unknown_and_stock() {
         let r = Row {

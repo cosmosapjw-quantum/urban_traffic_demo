@@ -1,0 +1,1 @@
+{"runs": 3, "floating_fields_compared": 60, "max_absolute_error": 0.0, "exact_counts": true, "same_archive_fields": ["trip_time_affected", "trip_time_unaffected", "affected_trips", "switched", "final_use", "added_link_users_by_hour"]}
