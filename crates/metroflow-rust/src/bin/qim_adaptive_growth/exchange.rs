@@ -496,6 +496,27 @@ mod tests {
         }
     }
     #[test]
+    fn actual_archived_poll_vectors_and_witnesses_recomputed() {
+        let c: Value = serde_json::from_str(include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../artifacts/qim_q04_exchange_20261204/candidates.json"
+        )))
+        .unwrap();
+        let s: Vec<Site> = serde_json::from_value(c["sites"].clone()).unwrap();
+        let t: Vec<[i64; 2]> = serde_json::from_value(c["tau"].clone()).unwrap();
+        let b = candidate(&s, &t, 16).unwrap();
+        assert_eq!(b, c["allocations"][0]);
+        let x = from_record(&s, &b).unwrap();
+        let ds = directions(&s, &t, &x).unwrap();
+        assert_eq!(json!(ds), c["directions"]);
+        for (i, p) in POLICIES.iter().enumerate().skip(1) {
+            assert_eq!(
+                exchanged(&s, &t, &b, &x, &ds, p).unwrap(),
+                c["allocations"][i]
+            );
+        }
+    }
+    #[test]
     fn canonical_disjoint_exchange() {
         let s = [
             site("a", 250.),

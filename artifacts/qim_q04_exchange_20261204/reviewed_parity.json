@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "new_actual_days": 6,
+  "byte_equal_files": 42,
+  "state_digest_entries_equal": 12,
+  "scientific_fields_equal": true,
+  "rows": [
+    {
+      "policy": "pareto_16",
+      "byte_equal_files": 7,
+      "scientific_fields_equal": true
+    },
+    {
+      "policy": "exchange_j25",
+      "byte_equal_files": 7,
+      "scientific_fields_equal": true
+    },
+    {
+      "policy": "exchange_j50",
+      "byte_equal_files": 7,
+      "scientific_fields_equal": true
+    },
+    {
+      "policy": "exchange_s25",
+      "byte_equal_files": 7,
+      "scientific_fields_equal": true
+    },
+    {
+      "policy": "exchange_s50",
+      "byte_equal_files": 7,
+      "scientific_fields_equal": true
+    },
+    {
+      "policy": "exchange_joint50",
+      "byte_equal_files": 7,
+      "scientific_fields_equal": true
+    }
+  ]
+}
