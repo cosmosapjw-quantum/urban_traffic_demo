@@ -13,7 +13,6 @@ import math
 import os
 import statistics
 import sys
-import glob
 import subprocess
 import tempfile
 import shutil
@@ -140,7 +139,12 @@ def summarize(n, base_entered=None, local=None):
 
 # Rust owns OD computation; this historical reporter only consumes its output.
 OD_ACCESS = {}
-od_files = sorted(glob.glob(os.path.join(E, '*.od.csv')))
+od_files = sorted(
+    os.path.join(E, f'{n}_dt{dt}.od.csv')
+    for dt in ('5', '10') for n in RUNS
+    if os.path.isfile(os.path.join(E, f'{n}_dt{dt}.json'))
+    and os.path.isfile(os.path.join(E, f'{n}_dt{dt}.od.csv'))
+)
 if od_files:
     native = os.environ.get('METROFLOW_QIM_TRIP_REPORT') or shutil.which('metroflow-qim-trip-report')
     if not native:
