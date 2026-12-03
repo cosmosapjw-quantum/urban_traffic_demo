@@ -1,0 +1,6 @@
+{
+  "river_prefix_s": 28800,
+  "state_sha256": "458bc5df8d6fc7c411751faec22c30bf87265b418d42769813aedc0ec0e91fa9",
+  "passed": true,
+  "coastal_prefix": "NOT_RUN: archived full day has no 43200 digest"
+}
