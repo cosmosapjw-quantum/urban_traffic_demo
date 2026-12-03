@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "days": 4,
+  "children": 12,
+  "certificates": 8,
+  "lp_stages": 12,
+  "max_post_capacity": 1.4459715542980422e-11,
+  "max_L1_residual": 1.1510792319313623e-11,
+  "max_request_error": 1.0,
+  "rows": [
+    {
+      "policy": "score_only",
+      "epoch": 13,
+      "max_flow": 1500,
+      "max_score": 1500000000,
+      "min_area_units": 105000,
+      "selected_area_units": 941906,
+      "cumulative_area_units": 941906,
+      "remaining": 27787,
+      "post_capacity": 1.2862947686154147e-11,
+      "L1_residual": 2.4726887204451486e-12,
+      "saturated_T_residual": 0.0,
+      "mixture_residual": 2.2737367544323206e-13,
+      "request_error": 0.0
+    },
+    {
+      "policy": "score_only",
+      "epoch": 14,
+      "max_flow": 1500,
+      "max_score": 1500000000,
+      "min_area_units": 105000,
+      "selected_area_units": 300972,
+      "cumulative_area_units": 1242878,
+      "remaining": 26287,
+      "post_capacity": 1.4459715542980422e-11,
+      "L1_residual": 8.071765478234738e-12,
+      "saturated_T_residual": 0.0,
+      "mixture_residual": 4.547473508864641e-13,
+      "request_error": 0.0
+    },
+    {
+      "policy": "lex_area",
+      "epoch": 13,
+      "max_flow": 1500,
+      "max_score": 1500000000,
+      "min_area_units": 105000,
+      "selected_area_units": 105000,
+      "cumulative_area_units": 105000,
+      "remaining": 27787,
+      "post_capacity": 1.363619547140038e-11,
+      "L1_residual": 1.3358203432289883e-12,
+      "saturated_T_residual": 0.0,
+      "mixture_residual": 2.2737367544323206e-13,
+      "request_error": 1.0
+    },
+    {
+      "policy": "lex_area",
+      "epoch": 14,
+      "max_flow": 1500,
+      "max_score": 1500000000,
+      "min_area_units": 105000,
+      "selected_area_units": 105000,
+      "cumulative_area_units": 210000,
+      "remaining": 26287,
+      "post_capacity": 9.156606028959402e-12,
+      "L1_residual": 1.1510792319313623e-11,
+      "saturated_T_residual": 1.4210854715202004e-14,
+      "mixture_residual": 2.2737367544323206e-13,
+      "request_error": 0.0
+    }
+  ]
+}
