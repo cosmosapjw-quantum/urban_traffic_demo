@@ -967,3 +967,6 @@ pub(super) fn lexland_run(a: &[String]) -> R<()> {
 pub(super) fn pareto_run(a: &[String]) -> R<()> {
     land_path::pareto_run(a)
 }
+pub(super) fn exchange_run(a: &[String]) -> R<()> {
+    land_path::exchange_run(a)
+}

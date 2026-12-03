@@ -191,6 +191,8 @@ pub(super) fn consume(
     let v = persistent_sites(src, snap, e, origin)?;
     let x = if string(&a["policy"])?.starts_with("pareto_") {
         pareto::validate_cost_record(&v, src, a)?
+    } else if string(&a["policy"])?.starts_with("exchange_") {
+        pareto::validate_exchange_record(&v, src, a)?
     } else {
         validate_record(&v, a)?
     };
@@ -549,4 +551,7 @@ mod tests {
 mod pareto;
 pub(super) fn pareto_run(a: &[String]) -> R<()> {
     pareto::run(a)
+}
+pub(super) fn exchange_run(a: &[String]) -> R<()> {
+    pareto::exchange_run(a)
 }

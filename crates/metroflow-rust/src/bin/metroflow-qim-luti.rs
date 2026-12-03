@@ -43,6 +43,7 @@ fn main() -> R<()> {
         Some("adaptive-land") => adaptive_growth::land_run(&a[2..])?,
         Some("adaptive-lexland") => adaptive_growth::lexland_run(&a[2..])?,
         Some("adaptive-pareto") => adaptive_growth::pareto_run(&a[2..])?,
+        Some("adaptive-exchange") => adaptive_growth::exchange_run(&a[2..])?,
         Some("adaptive-trajectory") => adaptive_growth::trajectory_run(&a[2..])?,
         Some("adaptive-factorial") => adaptive_growth::factorial_run(&a[2..])?,
         Some("adaptive-verify") => adaptive_growth::verify_run(&a[2..])?,

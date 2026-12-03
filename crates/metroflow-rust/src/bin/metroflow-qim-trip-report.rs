@@ -1,3 +1,5 @@
+#[path = "qim_trip_report/checkpointability.rs"]
+mod checkpointability;
 #[path = "qim_trip_report/phase_summary.rs"]
 mod phase_summary;
 #[path = "qim_trip_report/budget_summary.rs"]
@@ -291,6 +293,12 @@ fn l3_day(d: &Path, n: &str) -> Res<V> {
 
 fn main() -> Res<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().and_then(|v|v.to_str())==Some("checkpointability") {
+        if args.len()!=2{return Err("usage: metroflow-qim-trip-report checkpointability JSONL".into());}
+        let out=checkpointability::run(Path::new(&args[1]))?;
+        println!("{}",serde_json::to_string_pretty(&out)?);
+        return Ok(());
+    }
     if args.first().and_then(|v|v.to_str())==Some("phase-summary") {
         let paths:Vec<_>=args[1..].iter().map(PathBuf::from).collect();
         let out=phase_summary::run(&paths)?;

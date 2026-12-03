@@ -485,3 +485,12 @@ mod tests {
         assert_eq!(x, vec![[1, 0], [0, 0]]);
     }
 }
+
+#[path = "exchange.rs"]
+mod exchange;
+pub(super) fn exchange_run(a: &[String]) -> R<()> {
+    exchange::run(a)
+}
+pub(super) fn validate_exchange_record(v: &[Site], src: &Source, a: &Value) -> R<Vec<[i64; 2]>> {
+    exchange::validate(v, src, a)
+}
