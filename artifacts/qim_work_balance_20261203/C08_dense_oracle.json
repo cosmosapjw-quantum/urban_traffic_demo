@@ -1,0 +1,32 @@
+{
+  "valley_weekday_s7": {
+    "dense_cells": 51012,
+    "minimum_moved_persons": 1058.329107354299,
+    "l1_persons": 2116.658214708598,
+    "after_excess_persons": 8.508165775e-12,
+    "max_row_residual": 4.63780975e-12,
+    "min_cell_persons": 0.009120074356847923,
+    "l1_optimality_residual": 7.5615454e-14,
+    "nonwork_rows_unchanged": true
+  },
+  "river_weekday_s17": {
+    "dense_cells": 282956,
+    "minimum_moved_persons": 368.38397224538693,
+    "l1_persons": 736.7679444907731,
+    "after_excess_persons": 9.509604658e-12,
+    "max_row_residual": 1.92957336e-12,
+    "min_cell_persons": 0.0017000137333839233,
+    "l1_optimality_residual": 7.21391328e-13,
+    "nonwork_rows_unchanged": true
+  },
+  "coastal_weekend_s41": {
+    "dense_cells": 204106,
+    "minimum_moved_persons": 0.0,
+    "l1_persons": 0.0,
+    "after_excess_persons": 0.0,
+    "max_row_residual": 2.346239e-14,
+    "min_cell_persons": 0.0006000048322900536,
+    "l1_optimality_residual": 0.0,
+    "nonwork_rows_unchanged": true
+  }
+}
