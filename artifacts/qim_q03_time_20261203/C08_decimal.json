@@ -1,0 +1,58 @@
+[
+  {
+    "city": "coastal_weekend_s41",
+    "purpose": "\"work\"",
+    "max_mass_error": "1E-60",
+    "tv": "5E-61",
+    "frozen_cost_decrease_s": "4.07466120429881178232651023464802795806290564153769345981028E-57"
+  },
+  {
+    "city": "coastal_weekend_s41",
+    "purpose": "\"service\"",
+    "max_mass_error": "4.2245329711004288698559450271803746954158973E-17",
+    "tv": "0.005571790894398857754670288995711301440549728196253045841027",
+    "frozen_cost_decrease_s": "1.7884797395955587253097289130237917517649450807000133195196"
+  },
+  {
+    "city": "river_weekday_s17",
+    "purpose": "\"work\"",
+    "max_mass_error": "2.0329666099462357794617962960314403979872487E-17",
+    "tv": "0.0026807735189759203296660994623577946179629603144039798724865",
+    "frozen_cost_decrease_s": "0.4139609545034644367794156758991250594748816217475133452029"
+  },
+  {
+    "city": "river_weekday_s17",
+    "purpose": "\"school\"",
+    "max_mass_error": "0.00",
+    "tv": "0.00",
+    "frozen_cost_decrease_s": "0E-57"
+  },
+  {
+    "city": "river_weekday_s17",
+    "purpose": "\"service\"",
+    "max_mass_error": "0E-59",
+    "tv": "0E-59",
+    "frozen_cost_decrease_s": "0E-114"
+  },
+  {
+    "city": "valley_weekday_s7",
+    "purpose": "\"work\"",
+    "max_mass_error": "5.9224676258512515056043287600486625478249232E-17",
+    "tv": "0.000930775905742340775323741487484943956712399513374521750768",
+    "frozen_cost_decrease_s": "0.04990163268587923309431155853560870311855618701994643230062"
+  },
+  {
+    "city": "valley_weekday_s7",
+    "purpose": "\"school\"",
+    "max_mass_error": "0.00",
+    "tv": "0.00",
+    "frozen_cost_decrease_s": "0E-58"
+  },
+  {
+    "city": "valley_weekday_s7",
+    "purpose": "\"service\"",
+    "max_mass_error": "0E-59",
+    "tv": "0E-59",
+    "frozen_cost_decrease_s": "0E-115"
+  }
+]
