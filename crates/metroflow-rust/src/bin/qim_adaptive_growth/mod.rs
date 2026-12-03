@@ -514,3 +514,5 @@ pub fn restart_run(args:&[String])->R<()> {verify::restart(args)}
 pub fn trajectory_run(a:&[String])->R<()> {factorial::trajectory_run(a)}
 
 pub fn supply_run(a:&[String])->R<()> {supply::run(a)}
+
+pub fn sector_run(a:&[String])->R<()> {supply::sector_run(a)}

@@ -138,47 +138,16 @@ for c in CITIES:
     res['event_sources'][c] = cr
 
 
-def wait(r):
-    x = r['road_ledger_by_class'][0]
-    return x[2] + x[3]
+# Scientific bottleneck reductions are native; preserve historical comparison and presentation.
+native = os.getenv('METROFLOW_QIM_TRIP_REPORT') or shutil.which('metroflow-qim-trip-report')
+if not native:
+    raise RuntimeError('metroflow-qim-trip-report required for R1 bottleneck summary')
+with tempfile.TemporaryDirectory() as td:
+    out = os.path.join(td, 'bottleneck.json')
+    subprocess.run([native, 'r1-bottleneck', R1, T04, G4C, out], check=True)
+    with open(out) as fp:
+        res['bottleneck'] = json.load(fp)
 
-
-for v in ['thru10', 'thru20']:
-    for dt in ['10', '5', '2.5', '1.25']:
-        for lab, d, b_d, pat, bpat in [('v4', R1, R1, 'valley_%s_dt%s_kw', 'valley_dt%s_kw'), ('v3', G4C, T04, 'valley_%s_dt%s_kw', 'valley_dt%s_kw'),
-                                       ('v3legacy_v4bin', R1, R1, 'valley_%s_dt%s_kwlegacy', 'valley_dt%s_kwlegacy')]:
-            r = load(d, pat % (v, dt))
-            b = load(b_d, bpat % dt)
-            if not r:
-                continue
-            cells = r['watch']['cells']
-            stride = r['watch'].get('per_cell', 3)
-            rows = r['watch_series']
-            t = [x[0] for x in rows]
-            per = []
-            for k, cc in enumerate(cells):
-                occ = [x[1 + stride * k] for x in rows]
-                held = [x[1 + stride * k] + (x[4 + stride * k] if stride >= 4 else 0.0) for x in rows]
-                blocked = next((tt for tt, o in zip(t, held) if o >= cc['storage_m'] - 12.0 - 1e-6), None)
-                rec = next((tt for tt, o in zip(t, occ) if tt > 36000 and o <= 0.2 * cc['storage_m']), None) if blocked else None
-                per.append({'cell': cc['cell'], 'hops': cc['hops'], 'distance_m': cc['distance_m'], 'storage_m': cc['storage_m'],
-                            'peak_held_m': max(held), 'first_blocked_s': blocked, 'recovered_s': rec})
-            up = [p for p in per if p['first_blocked_s'] is not None and p['hops'] > 0]
-            onset = min((p['first_blocked_s'] for p in up), default=None)
-            far = max(up, key=lambda p: (p['distance_m'], -p['first_blocked_s'])) if up else None
-            speed = (far['distance_m'] / (far['first_blocked_s'] - onset)) if far and far['first_blocked_s'] > onset else None
-            recs = [p['recovered_s'] for p in up if p['recovered_s'] is not None]
-            tt = r['car_travel_time_s']['outward_release_to_completion']
-            res['bottleneck'][f'{v}_dt{dt}_{lab}'] = {
-                'completed': r['vehicles']['completed'], 'offered': r['vehicles']['offered'], 'left_on_road_24h': r['vehicles']['on_road'],
-                'pending_24h': r['vehicles']['pending_entry'], 'added_wait_veh_s': (wait(r) - wait(b)) if b else None,
-                'outward_mean_s': tt['mean'], 'baseline_outward_mean_s': b['car_travel_time_s']['outward_release_to_completion']['mean'] if b else None,
-                'outward_p95_s': tt['p95'], 'outward_max_s': tt['max'], 'peak_on_road': r['max_atoms_on_road'],
-                'cells_blocked': len(up), 'spillback_onset_s': onset, 'farthest_blocked_distance_m': far['distance_m'] if far else 0.0,
-                'farthest_blocked_s': far['first_blocked_s'] if far else None, 'effective_spillback_speed_m_s': speed,
-                'recovered_cells': [len(recs), len(up)], 'recovery_last_s_after_removal': (max(recs) - 36000) if recs else None,
-                'stuck_end': r['state_digests'][-1].get('stuck_census', {}).get('physical_gridlock_cycles'),
-                'wall_s': r.get('wall_s'), 'identity': r['model_identity']}
 cont, resumed = load(R1, 'valley_dt10_kw'), load(R1, 'restart_valley_resume')
 if cont and resumed:
     res['restart'] = {'continuous_end_sha256': cont['state_digests'][-1]['sha256'], 'resumed_end_sha256': resumed['state_digests'][-1]['sha256'],

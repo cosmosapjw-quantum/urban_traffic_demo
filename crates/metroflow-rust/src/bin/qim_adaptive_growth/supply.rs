@@ -528,3 +528,7 @@ mod tests {
         );
     }
 }
+
+#[path="sector.rs"]
+mod sector;
+pub(super) fn sector_run(a:&[String])->R<()> { sector::run(a) }
