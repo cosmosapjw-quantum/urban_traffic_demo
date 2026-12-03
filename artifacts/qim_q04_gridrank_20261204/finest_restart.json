@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "policy": "exchange_j25",
+  "step_s": 1.25,
+  "checkpoint_sha256": "1eee699e2fd93eeaafb7b788aeb360f986310f3664be6473b6be8256c6c294ab",
+  "final_state_sha256": "ef9223ab682ae0d0846efbc2cf749ef8e45073e7f15e4cb0f1e910a85dba1d07",
+  "manifest_sha256": "f95cfc20c4f67f4421b86fe0c505b9ae7c889fc4963104b59cd446ddbaad9110",
+  "mm_sha256": "3061aa7d20a84c22fbac26d2acbf2c130751bf6b4cc863194895575f25df0021",
+  "save_sha256": "21296501ff054e9b254ec551f7c25c9f7902cc88601616d006486b70fff5fde6",
+  "resume_sha256": "546d0da113dd9fb22f5d1c88942cfe9d7f3fa1fe9f4235d4aa7ad3d9ce861c62",
+  "usage": {
+    "save": {
+      "wall_s": 9.2,
+      "rss_bytes": 657731584
+    },
+    "resume": {
+      "wall_s": 20.14,
+      "rss_bytes": 657166336
+    }
+  }
+}

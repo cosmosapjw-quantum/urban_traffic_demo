@@ -1,0 +1,200 @@
+{
+  "passed": true,
+  "actual_new_days": 12,
+  "coarse_days": 6,
+  "grid_best_indices": [
+    2,
+    1,
+    1
+  ],
+  "empirical_selected_index": 1,
+  "full_day_mean_curve_passes": 12,
+  "full_day_mean_curve_pairs": 12,
+  "max_mean_difference_s": 11.545392664859833,
+  "max_curve_fraction": 0.0014212753994408609,
+  "max_child_wall_s": 26.651739231,
+  "max_child_rss_bytes": 658776064,
+  "sum_child_wall_s": 284.315576429,
+  "partition": [
+    {
+      "policy": "pareto_16",
+      "step_s": 5,
+      "wait_vehicle_s": 3974983.131729658,
+      "source": 376333.0970387507,
+      "node": 3598650.034690907,
+      "hold": 4341938.9140098635,
+      "car_wait": 3880916.618726288,
+      "transfer_events": 1738594.0
+    },
+    {
+      "policy": "exchange_j25",
+      "step_s": 5,
+      "wait_vehicle_s": 4260292.547435375,
+      "source": 405870.31094354595,
+      "node": 3854422.2364918296,
+      "hold": 4341520.307671186,
+      "car_wait": 4163523.996568543,
+      "transfer_events": 1737822.0
+    },
+    {
+      "policy": "exchange_j50",
+      "step_s": 5,
+      "wait_vehicle_s": 3917197.020043825,
+      "source": 397998.31657447707,
+      "node": 3519198.7034693477,
+      "hold": 4339104.47091444,
+      "car_wait": 3837244.8455640217,
+      "transfer_events": 1737254.0
+    },
+    {
+      "policy": "exchange_s25",
+      "step_s": 5,
+      "wait_vehicle_s": 4221621.339656746,
+      "source": 415576.9265174691,
+      "node": 3806044.413139277,
+      "hold": 4341236.537728176,
+      "car_wait": 4132205.0658106003,
+      "transfer_events": 1737890.0
+    },
+    {
+      "policy": "exchange_s50",
+      "step_s": 5,
+      "wait_vehicle_s": 4270211.036275306,
+      "source": 508730.50871769665,
+      "node": 3761480.5275576087,
+      "hold": 4339719.707082713,
+      "car_wait": 4165621.11307831,
+      "transfer_events": 1737708.0
+    },
+    {
+      "policy": "exchange_joint50",
+      "step_s": 5,
+      "wait_vehicle_s": 4115449.7557865893,
+      "source": 525538.8668966785,
+      "node": 3589910.888889911,
+      "hold": 4333800.850234891,
+      "car_wait": 4015778.3773828153,
+      "transfer_events": 1737148.0
+    },
+    {
+      "policy": "pareto_16",
+      "step_s": 2.5,
+      "wait_vehicle_s": 4609576.583933505,
+      "source": 397215.53303552844,
+      "node": 4212361.050897976,
+      "hold": 2173518.954229438,
+      "car_wait": 4513765.917599182,
+      "transfer_events": 1738594.0
+    },
+    {
+      "policy": "exchange_j25",
+      "step_s": 2.5,
+      "wait_vehicle_s": 4003892.636529888,
+      "source": 313328.06375591556,
+      "node": 3690564.572773972,
+      "hold": 2172341.9189939,
+      "car_wait": 3919076.9304508655,
+      "transfer_events": 1737822.0
+    },
+    {
+      "policy": "exchange_j50",
+      "step_s": 2.5,
+      "wait_vehicle_s": 4057917.516874913,
+      "source": 344157.4845572118,
+      "node": 3713760.0323177013,
+      "hold": 2172005.329508704,
+      "car_wait": 3976986.0613764036,
+      "transfer_events": 1737254.0
+    },
+    {
+      "policy": "exchange_s25",
+      "step_s": 2.5,
+      "wait_vehicle_s": 4027049.1113691875,
+      "source": 274448.8634995766,
+      "node": 3752600.247869611,
+      "hold": 2172791.798625212,
+      "car_wait": 3940152.0231015263,
+      "transfer_events": 1737890.0
+    },
+    {
+      "policy": "exchange_s50",
+      "step_s": 2.5,
+      "wait_vehicle_s": 4492638.258451098,
+      "source": 327346.9833318683,
+      "node": 4165291.275119229,
+      "hold": 2171733.565508636,
+      "car_wait": 4402108.976630463,
+      "transfer_events": 1737708.0
+    },
+    {
+      "policy": "exchange_joint50",
+      "step_s": 2.5,
+      "wait_vehicle_s": 4273660.429601496,
+      "source": 308190.3266151284,
+      "node": 3965470.102986368,
+      "hold": 2170958.8438892676,
+      "car_wait": 4178738.8935498656,
+      "transfer_events": 1737148.0
+    },
+    {
+      "policy": "pareto_16",
+      "step_s": 1.25,
+      "wait_vehicle_s": 4227816.644006854,
+      "source": 242401.5861282958,
+      "node": 3985415.0578785585,
+      "hold": 1087483.8182565419,
+      "car_wait": 4149180.2300250935,
+      "transfer_events": 1738594.0
+    },
+    {
+      "policy": "exchange_j25",
+      "step_s": 1.25,
+      "wait_vehicle_s": 4014472.6675044703,
+      "source": 247463.14786200272,
+      "node": 3767009.519642467,
+      "hold": 1086522.2498227647,
+      "car_wait": 3934149.9433438345,
+      "transfer_events": 1737822.0
+    },
+    {
+      "policy": "exchange_j50",
+      "step_s": 1.25,
+      "wait_vehicle_s": 4205667.224544937,
+      "source": 243916.94686873828,
+      "node": 3961750.277676198,
+      "hold": 1085623.1438182706,
+      "car_wait": 4131262.1012190916,
+      "transfer_events": 1737254.0
+    },
+    {
+      "policy": "exchange_s25",
+      "step_s": 1.25,
+      "wait_vehicle_s": 4143230.1400803416,
+      "source": 258751.37761737098,
+      "node": 3884478.7624629713,
+      "hold": 1086262.8451732912,
+      "car_wait": 4059108.968482103,
+      "transfer_events": 1737890.0
+    },
+    {
+      "policy": "exchange_s50",
+      "step_s": 1.25,
+      "wait_vehicle_s": 4539799.18694894,
+      "source": 310375.72562967014,
+      "node": 4229423.461319271,
+      "hold": 1086536.573613379,
+      "car_wait": 4449263.023199861,
+      "transfer_events": 1737708.0
+    },
+    {
+      "policy": "exchange_joint50",
+      "step_s": 1.25,
+      "wait_vehicle_s": 4385761.955332071,
+      "source": 296215.32828380883,
+      "node": 4089546.627048262,
+      "hold": 1086063.2522790665,
+      "car_wait": 4307178.309271719,
+      "transfer_events": 1737148.0
+    }
+  ]
+}
