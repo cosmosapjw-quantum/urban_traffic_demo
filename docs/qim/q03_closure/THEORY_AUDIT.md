@@ -7,3 +7,5 @@ Finding TA1 BLOCK_NOW: R5 full Gibbs sentence dropped the all-support-measured c
 Finding TA2 evidence mismatch: R7 prose said the finite oracle checked column constraints but no explicit column assert was present. Added exact all-column cap assertion; re-executed same oracle. This strengthens evidence with no changed enumeration or threshold.
 
 Targeted independent recheck pending. Primary original verdict is retained: correct only after restriction. Final updated-statement verdict will be appended; a repaired finding is not retroactive proof of original wording.
+
+TA3 evidence precision: the archived Wolfram code string abbreviated its final expression to literal1, although the actual tool invocation evaluated FullSimplify[(x+(1-x))(y+(1-y))(z0+(1-z0))]. Corrected the artifact to exact observed tool input; raw returned output unchanged. This is source transcription repair, not a new computation. The finite time oracle uses supplied common-interval masses; endpoint-union implementation is explicitly a later code test.

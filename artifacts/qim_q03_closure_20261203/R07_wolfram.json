@@ -1,5 +1,6 @@
 {
-  "code": "p=3/5; z=(p/16)/(p/16+1-p); q=(p+z)/2; {z,q,p^2+(1-p)^2,q^2+(1-q)^2,q^2+(1-q)^2-p^2-(1-p)^2,1}",
+  "code": "p=3/5; z=(p/16)/(p/16+1-p); q=(p+z)/2; {z,q,p^2+(1-p)^2,q^2+(1-q)^2,FullSimplify[q^2+(1-q)^2-p^2-(1-p)^2],FullSimplify[(x+(1-x)) (y+(1-y)) (z0+(1-z0))]}",
+  "timeConstraint": 10,
   "tool_result": {
     "content": [
       {
