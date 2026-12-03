@@ -1,0 +1,466 @@
+{
+  "epochs": [
+    {
+      "case": "valley",
+      "epoch": 1,
+      "population": 101000.0,
+      "declared": 60200.0,
+      "fates": {
+        "completed": 59669.0,
+        "requested": 60201.0,
+        "stranded": 0.0,
+        "unfinished": 0.0,
+        "unreachable": 532.0,
+        "unsupported": 0.0
+      },
+      "report": {
+        "T_new": 306.84042986885265,
+        "T_old": 303.14786099443,
+        "coarse_bound": 396.03960396039605,
+        "population_after": 101000.0,
+        "population_before": 100000.0,
+        "rate_after": 0.15,
+        "rate_before": 0.15,
+        "row_bound": 91.73465346534644,
+        "school": 5050.0,
+        "service": 15150.0,
+        "service_cap_loss": 0.0,
+        "service_continuous": 15150.0,
+        "service_mechanical_delta": 150.0,
+        "service_quantization_delta": 0.0,
+        "service_rate_delta": 0.0,
+        "service_requested": 15150.0,
+        "service_requested_continuous": 15150.0,
+        "service_total_delta": 150.0,
+        "stock": 40000.0,
+        "transferred_rows": 654,
+        "work": 40000.0
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_1/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_1/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_1/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 652320768,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 16.372150512
+      }
+    },
+    {
+      "case": "valley",
+      "epoch": 2,
+      "population": 102000.0,
+      "declared": 60540.0,
+      "fates": {
+        "completed": 60226.0,
+        "requested": 60541.0,
+        "stranded": 0.0,
+        "unfinished": 0.0,
+        "unreachable": 315.0,
+        "unsupported": 0.0
+      },
+      "report": {
+        "T_new": 220.65422302002747,
+        "T_old": 218.8204695782374,
+        "coarse_bound": 392.15686274509807,
+        "population_after": 102000.0,
+        "population_before": 101000.0,
+        "rate_after": 0.15137087701798374,
+        "rate_before": 0.15,
+        "row_bound": 89.63696369636978,
+        "school": 5100.0,
+        "service": 15440.0,
+        "service_cap_loss": 0.0,
+        "service_continuous": 15439.829455834342,
+        "service_mechanical_delta": 150.0,
+        "service_quantization_delta": 0.17054416565770225,
+        "service_rate_delta": 140.0,
+        "service_requested": 15440.0,
+        "service_requested_continuous": 15439.829455834342,
+        "service_total_delta": 290.0,
+        "stock": 40000.0,
+        "transferred_rows": 654,
+        "work": 40000.0
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_2/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_2/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_2/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 654225408,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 16.557747975
+      }
+    },
+    {
+      "case": "valley",
+      "epoch": 3,
+      "population": 103000.0,
+      "declared": 60903.0,
+      "fates": {
+        "completed": 60704.0,
+        "requested": 60903.0,
+        "stranded": 0.0,
+        "unfinished": 0.0,
+        "unreachable": 199.0,
+        "unsupported": 0.0
+      },
+      "report": {
+        "T_new": 190.55864127949496,
+        "T_old": 189.13374384457913,
+        "coarse_bound": 388.3495145631068,
+        "population_after": 103000.0,
+        "population_before": 102000.0,
+        "rate_after": 0.15293708704101014,
+        "rate_before": 0.15137087701798374,
+        "row_bound": 88.39520274129066,
+        "school": 5150.0,
+        "service": 15753.0,
+        "service_cap_loss": 0.0,
+        "service_continuous": 15752.519965224044,
+        "service_mechanical_delta": 151.0,
+        "service_quantization_delta": 0.4800347759555734,
+        "service_rate_delta": 162.0,
+        "service_requested": 15753.0,
+        "service_requested_continuous": 15752.519965224044,
+        "service_total_delta": 313.0,
+        "stock": 40000.0,
+        "transferred_rows": 654,
+        "work": 40000.0
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_3/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_3/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_3/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 654966784,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 17.485261711
+      }
+    },
+    {
+      "case": "river",
+      "epoch": 1,
+      "population": 101000.0,
+      "declared": 60200.0,
+      "fates": {
+        "completed": 59688.0,
+        "requested": 60199.0,
+        "stranded": 0.0,
+        "unfinished": 0.0,
+        "unreachable": 511.0,
+        "unsupported": 0.0
+      },
+      "report": {
+        "T_new": 79.55698850010407,
+        "T_old": 79.64154184627675,
+        "coarse_bound": 396.03960396039605,
+        "population_after": 101000.0,
+        "population_before": 100000.0,
+        "rate_after": 0.15,
+        "rate_before": 0.15,
+        "row_bound": 52.39999999999993,
+        "school": 5050.0,
+        "service": 15150.0,
+        "service_cap_loss": 0.0,
+        "service_continuous": 15150.0,
+        "service_mechanical_delta": 150.0,
+        "service_quantization_delta": 0.0,
+        "service_rate_delta": 0.0,
+        "service_requested": 15150.0,
+        "service_requested_continuous": 15150.0,
+        "service_total_delta": 150.0,
+        "stock": 40000.0,
+        "transferred_rows": 1524,
+        "work": 40000.0
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_1/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_1/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_1/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 3383779328,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 60.609985813
+      }
+    },
+    {
+      "case": "river",
+      "epoch": 2,
+      "population": 102000.0,
+      "declared": 60599.0,
+      "fates": {
+        "completed": 60306.0,
+        "requested": 60600.0,
+        "stranded": 0.0,
+        "unfinished": 0.0,
+        "unreachable": 294.0,
+        "unsupported": 0.0
+      },
+      "report": {
+        "T_new": 63.34220557649727,
+        "T_old": 63.126720423914854,
+        "coarse_bound": 392.15686274509807,
+        "population_after": 102000.0,
+        "population_before": 101000.0,
+        "rate_after": 0.1519500788952911,
+        "rate_before": 0.15,
+        "row_bound": 52.24616579304987,
+        "school": 5100.0,
+        "service": 15499.0,
+        "service_cap_loss": 0.0,
+        "service_continuous": 15498.908047319694,
+        "service_mechanical_delta": 150.0,
+        "service_quantization_delta": 0.09195268030634907,
+        "service_rate_delta": 199.0,
+        "service_requested": 15499.0,
+        "service_requested_continuous": 15498.908047319694,
+        "service_total_delta": 349.0,
+        "stock": 40000.0,
+        "transferred_rows": 1524,
+        "work": 40000.0
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_2/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_2/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_2/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 3385954304,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 57.403771473
+      }
+    },
+    {
+      "case": "river",
+      "epoch": 3,
+      "population": 103000.0,
+      "declared": 60986.0,
+      "fates": {
+        "completed": 60826.0,
+        "requested": 60987.0,
+        "stranded": 0.0,
+        "unfinished": 0.0,
+        "unreachable": 161.0,
+        "unsupported": 0.0
+      },
+      "report": {
+        "T_new": 43.86239437009024,
+        "T_old": 43.53711746954262,
+        "coarse_bound": 388.3495145631068,
+        "population_after": 103000.0,
+        "population_before": 102000.0,
+        "rate_after": 0.1537456258460621,
+        "rate_before": 0.1519500788952911,
+        "row_bound": 51.63144869598337,
+        "school": 5150.0,
+        "service": 15836.0,
+        "service_cap_loss": 0.0,
+        "service_continuous": 15835.799462144398,
+        "service_mechanical_delta": 152.0,
+        "service_quantization_delta": 0.20053785560230608,
+        "service_rate_delta": 185.0,
+        "service_requested": 15836.0,
+        "service_requested_continuous": 15835.799462144398,
+        "service_total_delta": 337.0,
+        "stock": 40000.0,
+        "transferred_rows": 1524,
+        "work": 40000.0
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_3/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_3/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_3/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 3387146240,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 59.855777153
+      }
+    },
+    {
+      "case": "coastal",
+      "epoch": 1,
+      "population": 101000.0,
+      "declared": 50100.0,
+      "fates": {
+        "completed": 49909.0,
+        "requested": 50101.0,
+        "stranded": 0.0,
+        "unfinished": 0.0,
+        "unreachable": 192.0,
+        "unsupported": 0.0
+      },
+      "report": {
+        "T_new": 0.0,
+        "T_old": 0.0,
+        "coarse_bound": 200.0,
+        "population_after": 101000.0,
+        "population_before": 100000.0,
+        "rate_after": 0.4,
+        "rate_before": 0.4,
+        "row_bound": 99.99999999999974,
+        "school": 0.0,
+        "service": 40000.0,
+        "service_cap_loss": 400.0,
+        "service_continuous": 40000.0,
+        "service_mechanical_delta": 0.0,
+        "service_quantization_delta": 0.0,
+        "service_rate_delta": 0.0,
+        "service_requested": 40400.0,
+        "service_requested_continuous": 40400.0,
+        "service_total_delta": 0.0,
+        "stock": 40000.0,
+        "transferred_rows": 854,
+        "work": 10100.0
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_1/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_1/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_1/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 1661411328,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 36.628943026
+      }
+    },
+    {
+      "case": "coastal",
+      "epoch": 2,
+      "population": 102000.0,
+      "declared": 50200.0,
+      "fates": {
+        "completed": 50082.0,
+        "requested": 50200.0,
+        "stranded": 0.0,
+        "unfinished": 0.0,
+        "unreachable": 118.0,
+        "unsupported": 0.0
+      },
+      "report": {
+        "T_new": 0.0,
+        "T_old": 0.0,
+        "coarse_bound": 200.0,
+        "population_after": 102000.0,
+        "population_before": 101000.0,
+        "rate_after": 0.4021462551042588,
+        "rate_before": 0.4,
+        "row_bound": 99.99999999999982,
+        "school": 0.0,
+        "service": 40000.0,
+        "service_cap_loss": 1019.0,
+        "service_continuous": 40000.0,
+        "service_mechanical_delta": 0.0,
+        "service_quantization_delta": 0.0,
+        "service_rate_delta": 0.0,
+        "service_requested": 41019.0,
+        "service_requested_continuous": 41018.918020634395,
+        "service_total_delta": 0.0,
+        "stock": 40000.0,
+        "transferred_rows": 854,
+        "work": 10200.0
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_2/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_2/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_2/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 1664143360,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 37.13911918
+      }
+    },
+    {
+      "case": "coastal",
+      "epoch": 3,
+      "population": 103000.0,
+      "declared": 50300.0,
+      "fates": {
+        "completed": 50232.0,
+        "requested": 50300.0,
+        "stranded": 0.0,
+        "unfinished": 0.0,
+        "unreachable": 68.0,
+        "unsupported": 0.0
+      },
+      "report": {
+        "T_new": 0.0,
+        "T_old": 0.0,
+        "coarse_bound": 200.0,
+        "population_after": 103000.0,
+        "population_before": 102000.0,
+        "rate_after": 0.4041597069064373,
+        "rate_before": 0.4021462551042588,
+        "row_bound": 99.9999999999998,
+        "school": 0.0,
+        "service": 40000.0,
+        "service_cap_loss": 1628.0,
+        "service_continuous": 40000.0,
+        "service_mechanical_delta": 0.0,
+        "service_quantization_delta": 0.0,
+        "service_rate_delta": 0.0,
+        "service_requested": 41628.0,
+        "service_requested_continuous": 41628.44981136305,
+        "service_total_delta": 0.0,
+        "stock": 40000.0,
+        "transferred_rows": 854,
+        "work": 10300.0
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_3/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_3/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_3/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 1666465792,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 36.476697687
+      }
+    }
+  ],
+  "all_nine_passed": true,
+  "max_wall_s": 60.609985813,
+  "max_rss_bytes": 3387146240
+}
