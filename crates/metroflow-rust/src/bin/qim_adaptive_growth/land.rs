@@ -1,0 +1,718 @@
+//! Geometry-derived incremental shared job/service capacity, fixed support.
+use super::*;
+use std::{cmp::Reverse, collections::BinaryHeap};
+const LOCK_LAND: &str = include_str!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../artifacts/qim_q04_land_20261203/checkpoint_sources.json"
+));
+const Q: i64 = 1_000_000;
+const BUD: [i64; 2] = [1000, 500];
+#[derive(Clone, Debug, serde::Serialize)]
+struct Site {
+    id: String,
+    job: i64,
+    service: i64,
+    capacity: i64,
+    reserve: i64,
+    area_m2: f64,
+    density: f64,
+    cap: [i64; 2],
+    score: [i64; 2],
+    requested: [u64; 2],
+    completed: [u64; 2],
+}
+fn score(n: u64, k: u64) -> R<i64> {
+    require(k <= n, "invalid score count")?;
+    Ok(if n == 0 {
+        0
+    } else {
+        ((k as u128) * (Q as u128) / (n as u128)) as i64
+    })
+}
+fn sites(src: &Source, snap: &Value, e: &Value) -> R<Vec<Site>> {
+    purpose_observations(src)?;
+    let sm = map(e, "service_opportunities_by_block")?;
+    let mut obs = BTreeMap::<String, ([u64; 2], [u64; 2])>::new();
+    for row in src.access["full"]["choice_by_purpose_od"]
+        .as_array()
+        .ok_or("OD rows")?
+    {
+        let g = match string(&row[2])? {
+            "\"work\"" => 0,
+            "\"service\"" => 1,
+            _ => continue,
+        };
+        let x = obs.entry(string(&row[1])?.to_owned()).or_default();
+        x.0[g] = x.0[g]
+            .checked_add(integer(&row[3])?)
+            .ok_or("request overflow")?;
+        x.1[g] = x.1[g]
+            .checked_add(integer(&row[4])?)
+            .ok_or("completion overflow")?;
+    }
+    let doors: BTreeSet<&str> = src.mm["doors"]
+        .as_array()
+        .ok_or("doors")?
+        .iter()
+        .map(|x| string(&x[0]))
+        .collect::<R<_>>()?;
+    let mut result = vec![];
+    let mut ids = BTreeSet::new();
+    for b in snap["blocks"].as_array().ok_or("blocks")? {
+        let id = string(&b["id"])?.to_owned();
+        require(ids.insert(id.clone()), "duplicate site")?;
+        let density = match string(&b["use"])? {
+            "residential" => 15.,
+            "mixed" => 250.,
+            "commercial" => 450.,
+            "industrial" => 140.,
+            "open_space" | "buffer" => 0.,
+            _ => return Err("unknown zoning".into()),
+        };
+        let area_m2 = num(&b["area_m2"])?;
+        let k = integer(&b["job_capacity"])? as i64;
+        let j = integer(&b["jobs"])? as i64;
+        require(
+            k == (0.65 * area_m2 / 10000. * density).floor() as i64 && j <= k,
+            "atlas geometry capacity",
+        )?;
+        if j == 0 {
+            continue;
+        }
+        require(
+            density > 0. && doors.contains(id.as_str()),
+            "positive stock door",
+        )?;
+        let s = sm.get(&id).ok_or("service support")?;
+        require(*s > 0. && s.fract() == 0., "integer service proxy")?;
+        let reserve = k - j;
+        let (n, c) = obs.get(&id).copied().unwrap_or_default();
+        let mut cap = [0; 2];
+        let mut scores = [0; 2];
+        for g in 0..2 {
+            if n[g] > 0 {
+                cap[g] = reserve.min(100);
+            }
+            scores[g] = score(n[g], c[g])?;
+        }
+        result.push(Site {
+            id,
+            job: j,
+            service: *s as i64,
+            capacity: k,
+            reserve,
+            area_m2,
+            density,
+            cap,
+            score: scores,
+            requested: n,
+            completed: c,
+        });
+    }
+    result.sort_by(|a, b| a.id.cmp(&b.id));
+    require(
+        result.len() == sm.len()
+            && result.iter().map(|s| s.job).sum::<i64>() == 45000
+            && result.iter().map(|s| s.service).sum::<i64>() == 44000,
+        "locked stock census",
+    )?;
+    Ok(result)
+}
+fn cut(s: &[Site], budget: [i64; 2]) -> i64 {
+    [
+        budget[0] + budget[1],
+        budget[1] + s.iter().map(|x| x.reserve.min(x.cap[0])).sum::<i64>(),
+        budget[0] + s.iter().map(|x| x.reserve.min(x.cap[1])).sum::<i64>(),
+        s.iter().map(|x| x.reserve.min(x.cap[0] + x.cap[1])).sum(),
+    ]
+    .into_iter()
+    .min()
+    .unwrap_or(0)
+}
+fn objective(s: &[Site], x: &[[i64; 2]]) -> (i64, i64, [i64; 2]) {
+    let mut t = [0, 0];
+    let mut u = 0;
+    for (a, b) in s.iter().zip(x) {
+        for g in 0..2 {
+            t[g] += b[g];
+            u += a.score[g] * b[g];
+        }
+    }
+    (t[0] + t[1], u, t)
+}
+fn feasible(s: &[Site], x: &[[i64; 2]], budget: [i64; 2]) -> R<()> {
+    require(s.len() == x.len(), "allocation dimension")?;
+    require(
+        s.iter().zip(x).all(|(a, b)| {
+            b[0] >= 0
+                && b[1] >= 0
+                && b[0] <= a.cap[0]
+                && b[1] <= a.cap[1]
+                && b[0] + b[1] <= a.reserve
+        }),
+        "shared reserve violation",
+    )?;
+    let (_, _, t) = objective(s, x);
+    require(t[0] <= budget[0] && t[1] <= budget[1], "city budget")
+}
+fn greedy(s: &[Site], order: [usize; 2], budget: [i64; 2], shared: bool) -> Vec<[i64; 2]> {
+    let mut x = vec![[0, 0]; s.len()];
+    for g in order {
+        let mut ix: Vec<_> = (0..s.len()).collect();
+        ix.sort_by_key(|&i| (Reverse(s[i].score[g]), &s[i].id));
+        let mut left = budget[g];
+        for i in ix {
+            let cap = if shared {
+                s[i].cap[g].min(s[i].reserve - x[i][1 - g])
+            } else {
+                s[i].cap[g]
+            };
+            let n = cap.min(left);
+            x[i][g] = n;
+            left -= n;
+            if left == 0 {
+                break;
+            }
+        }
+    }
+    x
+}
+#[derive(Clone, Debug)]
+struct Edge {
+    to: usize,
+    rev: usize,
+    cap: i64,
+    cost: i64,
+}
+fn edge(g: &mut [Vec<Edge>], u: usize, v: usize, cap: i64, cost: i64) -> usize {
+    let i = g[u].len();
+    let j = g[v].len();
+    g[u].push(Edge {
+        to: v,
+        rev: j,
+        cap,
+        cost,
+    });
+    g[v].push(Edge {
+        to: u,
+        rev: i,
+        cap: 0,
+        cost: -cost,
+    });
+    i
+}
+fn solve(s: &[Site], budget: [i64; 2]) -> R<(Vec<[i64; 2]>, Value)> {
+    require(
+        budget.iter().all(|&v| (0..=1500).contains(&v))
+            && s.len() <= 10000
+            && s.iter().all(|x| {
+                x.reserve >= 0
+                    && x.reserve <= 1_000_000
+                    && x.cap.iter().all(|&v| v >= 0 && v <= 100)
+                    && x.score.iter().all(|&v| (0..=Q).contains(&v))
+            }),
+        "bounded flow domain",
+    )?;
+    let n = s.len() + 4;
+    let sink = n - 1;
+    let mut g = vec![vec![]; n];
+    edge(&mut g, 0, 1, budget[0], 0);
+    edge(&mut g, 0, 2, budget[1], 0);
+    let mut ix = Vec::with_capacity(s.len());
+    for (i, x) in s.iter().enumerate() {
+        let v = 3 + i;
+        let a = edge(&mut g, 1, v, x.cap[0], Q - x.score[0]);
+        let b = edge(&mut g, 2, v, x.cap[1], Q - x.score[1]);
+        ix.push([a, b]);
+        edge(&mut g, v, sink, x.reserve, 0);
+    }
+    let mut pi = vec![0i64; n];
+    let mut flow = 0;
+    let mut cost = 0;
+    let mut iterations = 0;
+    const INF: i64 = i64::MAX / 4;
+    loop {
+        let mut d = vec![INF; n];
+        let mut prev = vec![None; n];
+        let mut heap = BinaryHeap::new();
+        d[0] = 0;
+        heap.push(Reverse((0i64, 0usize)));
+        while let Some(Reverse((dist, u))) = heap.pop() {
+            if dist != d[u] {
+                continue;
+            }
+            for (i, e) in g[u].iter().enumerate() {
+                if e.cap == 0 {
+                    continue;
+                }
+                let c = e.cost + pi[u] - pi[e.to];
+                require(c >= 0, "negative reduced residual cost")?;
+                let z = dist + c;
+                if z < d[e.to] {
+                    d[e.to] = z;
+                    prev[e.to] = Some((u, i));
+                    heap.push(Reverse((z, e.to)));
+                }
+            }
+        }
+        if d[sink] == INF {
+            break;
+        }
+        for i in 0..n {
+            pi[i] = pi[i]
+                .checked_add(d[i].min(d[sink]))
+                .ok_or("potential overflow")?;
+        }
+        let mut v = sink;
+        let mut amount = i64::MAX;
+        let mut path = vec![];
+        while v != 0 {
+            let (u, i) = prev[v].ok_or("augment path")?;
+            amount = amount.min(g[u][i].cap);
+            path.push((u, i));
+            v = u;
+            require(path.len() < n, "cyclic augment path")?;
+        }
+        require(amount > 0, "zero augment")?;
+        for (u, i) in path {
+            let e = g[u][i].clone();
+            g[u][i].cap -= amount;
+            g[e.to][e.rev].cap += amount;
+            cost += amount * e.cost;
+        }
+        flow += amount;
+        iterations += 1;
+        require(flow <= budget.iter().sum::<i64>(), "flow budget")?;
+    }
+    let x: Vec<[i64; 2]> = s
+        .iter()
+        .zip(ix)
+        .map(|(a, b)| [a.cap[0] - g[1][b[0]].cap, a.cap[1] - g[2][b[1]].cap])
+        .collect();
+    feasible(s, &x, budget)?;
+    let (m, u, _) = objective(s, &x);
+    let bound = cut(s, budget);
+    let mut minrc = i64::MAX;
+    let mut arcs = 0;
+    for (u, es) in g.iter().enumerate() {
+        for e in es {
+            if e.cap > 0 {
+                let z = e.cost + pi[u] - pi[e.to];
+                minrc = minrc.min(z);
+                arcs += 1;
+                require(z >= 0, "final reduced cost certificate")?;
+            }
+        }
+    }
+    require(
+        m == flow && m == bound && cost == Q * m - u,
+        "flow certificate",
+    )?;
+    Ok((
+        x,
+        json!({"flow":flow,"score":u,"min_cost":cost,"cut":bound,"augmentations":iterations,"residual_arcs":arcs,"min_reduced_cost":if arcs>0{minrc}else{0},"potentials":pi}),
+    ))
+}
+fn allocation_record(s: &[Site], x: &[[i64; 2]], name: &str, certificate: Value) -> R<Value> {
+    feasible(s, x, BUD)?;
+    let (m, u, t) = objective(s, x);
+    let mut rows = vec![];
+    let mut area = 0.;
+    for (a, b) in s.iter().zip(x) {
+        let used = b[0] + b[1];
+        let net = used as f64 / a.density;
+        require(
+            net <= 0.65 * a.area_m2 / 10000. - a.job as f64 / a.density + 1e-9,
+            "net area reserve",
+        )?;
+        area += net;
+        rows.push(json!({"block":a.id,"base_job":a.job,"base_service":a.service,"atlas_capacity":a.capacity,"reserve":a.reserve,"job_added":b[0],"service_added":b[1],"remaining":a.reserve-used,"net_ha_equiv":net}));
+    }
+    Ok(
+        json!({"policy":name,"total":m,"score":u,"jobs_added":t[0],"service_added":t[1],"net_ha_equiv":area,"rows":rows,"certificate":certificate}),
+    )
+}
+struct LandCtx<'a> {
+    root: &'a Path,
+    matrix: &'a Matrix,
+    case: &'a Case,
+    runner: &'a Runner,
+    src: &'a Source,
+    snap: &'a Value,
+    state: &'a State,
+    econ: &'a Value,
+    base: &'a Value,
+    joint: &'a Value,
+    joint_sha: &'a str,
+    rate: f64,
+    anchor: f64,
+    prior_cost: f64,
+}
+fn land_arm(ctx: &LandCtx<'_>, out: &Path, allocation: &Value) -> R<Value> {
+    fs::create_dir(out)?;
+    write(&out.join("allocation.json"), allocation)?;
+    let mut snap = ctx.snap.clone();
+    let mut j = map(ctx.econ, "jobs_by_block")?;
+    let mut s = map(ctx.econ, "service_opportunities_by_block")?;
+    for row in allocation["rows"].as_array().ok_or("allocation rows")? {
+        let k = string(&row["block"])?;
+        *j.get_mut(k).ok_or("job site")? += num(&row["job_added"])?;
+        *s.get_mut(k).ok_or("service site")? += num(&row["service_added"])?;
+    }
+    for b in snap["blocks"].as_array_mut().ok_or("blocks")? {
+        if let Some(v) = j.get(string(&b["id"])?) {
+            b["jobs"] = json!(*v as u64);
+        }
+    }
+    seal(&mut snap, "identity")?;
+    let h = map(ctx.econ, "freight_attraction_index_by_block")?;
+    let f = num(&ctx.econ["freight_declared_kg"])?;
+    let (fresh, prep) =
+        prepare_snapshot(snap.clone(), ctx.case, ctx.matrix, 5.).map_err(|e| e.to_string())?;
+    let (mut m, report) = lift(ctx.joint, &fresh, &j, &s, &h, f, ctx.rate)?;
+    let mut state = ctx.state.clone();
+    state.epoch = 12;
+    state.time_s += 604800.;
+    state.config.increment = 0;
+    state.last_projects.clear();
+    state.city_identity = string(&snap["identity"])?.to_owned();
+    state.services.push("arterial-high".into());
+    let mut economic = json!({"schema":"q04_land_economic_v1","identity":"","epoch":12,"policy":allocation["policy"],
+        "physical_job_snapshot":snap["identity"],"population":106000,"jobs_by_block":j,"service_opportunities_by_block":s,
+        "freight_attraction_index_by_block":h,"freight_declared_kg_by_block":report["cargo_by_block"],
+        "job_stock":sum(&j),"service_stock":sum(&s),"freight_index":sum(&h),"freight_declared_kg":f,
+        "parent_economic_identity":ctx.econ["identity"],"prior":ctx.src.hash,"reserve_sha256":file_sha(&out.join("allocation.json"))?,
+        "scope":"incremental equal footprint on unused atlas job capacity; base service proxy grandfathered"});
+    seal(&mut economic, "identity")?;
+    write(&out.join("economic.json"), &economic)?;
+    let growth = json!({"status":"APPLIED","growth_model":"q04_land_incremental_v1","epoch":12,"city_identity":ctx.state.city_identity,
+        "next_city_identity":state.city_identity,"decided_at_s":state.time_s,"observed_day":[ctx.state.time_s,ctx.state.time_s+86400.],
+        "population_after":106000,"increment":0,"pending":state.pending,"economic_identity":economic["identity"],
+        "prior":ctx.src.hash,"allocation_sha256":economic["reserve_sha256"],"preparation":prep});
+    state.chain.push(growth.clone());
+    write(&out.join("growth.json"), &growth)?;
+    let mut mm = prepare_lineage(
+        ctx.root,
+        ctx.matrix,
+        ctx.case,
+        &fresh,
+        Service::parse("arterial-high").map_err(|e| e.to_string())?,
+        false,
+        Some((&json!({"chain":state.chain}), ctx.base)),
+    )
+    .map_err(|e| e.to_string())?;
+    same_supply(&ctx.src.mm, &mm)?;
+    mm["q04_land_choice"] = json!({"schema":"q04_land_choice_v1","prior":ctx.src.hash,"economic_identity":economic["identity"],
+        "economic_sha256":file_sha(&out.join("economic.json"))?,"reserve_sha256":economic["reserve_sha256"],"joint_manifest_sha256":ctx.joint_sha,
+        "reference_cost_s":ctx.anchor,"prior_cost_s":ctx.prior_cost,"transfer":report});
+    reseal(&mut m, &mut mm)?;
+    identity(&m, &mm)?;
+    let prop = out.join("proposal");
+    fs::create_dir(&prop)?;
+    write(&prop.join("manifest.json"), &m)?;
+    write(&prop.join("mm.json"), &mm)?;
+    let bal = out.join("balanced");
+    ctx.runner.launch(
+        BALANCE,
+        &[
+            "balance".into(),
+            path(&prop.join("manifest.json"))?,
+            path(&prop.join("mm.json"))?,
+            path(&bal)?,
+        ],
+        &out.join("balance"),
+        None,
+    )?;
+    let bm = read(&bal.join("manifest.json"))?;
+    let bmm = read(&bal.join("mm.json"))?;
+    identity(&bm, &bmm)?;
+    capacity_only(&m, &bm)?;
+    let cert = read(&bal.join("update.json"))?;
+    let pol = &cert["policy"];
+    let tol = num(&pol["absolute_tolerance_persons"])?;
+    let t = num(&report["T_new"])?;
+    require(
+        pol["prior_manifest_sha256"] == file_sha(&prop.join("manifest.json"))?
+            && pol["prior_sidecar_sha256"] == file_sha(&prop.join("mm.json"))?
+            && cert["next_mm_identity"] == bmm["identity"]
+            && pol == &bmm["work_capacity_choice"]
+            && bmm["q04_land_choice"] == mm["q04_land_choice"]
+            && tol == 1e-10 * num(&report["work"])?
+            && (num(&pol["minimum_moved_persons"])? - t).abs() <= tol
+            && (num(&pol["measured_l1_persons"])? - 2. * t).abs() <= tol
+            && transfer::excess(&bm)? <= tol,
+        "work capacity certificate",
+    )?;
+    let exec = ctx.runner.day(
+        &bal.join("manifest.json"),
+        &bal.join("mm.json"),
+        &out.join("day"),
+        86400,
+        true,
+    )?;
+    let observed = Source::read(out, ctx.runner, &ctx.case.id)?;
+    economic_binding(&economic, &observed, &snap)?;
+    require(
+        observed.mm["q04_land_choice"]["economic_sha256"] == file_sha(&out.join("economic.json"))?
+            && observed.mm["q04_land_choice"]["reserve_sha256"]
+                == file_sha(&out.join("allocation.json"))?
+            && spec_without_mm(string(&observed.day["run_spec"])?) == ctx.state.run_spec,
+        "land receipt",
+    )?;
+    observed.bind_state(&mut state)?;
+    require(
+        serde_json::to_value(&state.stocks)? == serde_json::to_value(&ctx.state.stocks)?,
+        "fixed housing",
+    )?;
+    write(&out.join("snapshot.json"), &snap)?;
+    write(&out.join("state.json"), &serde_json::to_value(&state)?)?;
+    let rec = json!({"passed":true,"policy":allocation["policy"],"prior":ctx.src.hash,"next":observed.hash,
+        "allocation_sha256":economic["reserve_sha256"],"economic_sha256":file_sha(&out.join("economic.json"))?,
+        "metrics":full_metrics(&observed)?,"purpose_observations":purpose_observations(&observed)?,
+        "report":report,"capacity":pol,"execution":exec});
+    write(&out.join("receipt.json"), &rec)?;
+    Ok(rec)
+}
+pub(super) fn run(a: &[String]) -> R<()> {
+    let [root, matrix_p, cp, bins, out] = a else {
+        return Err("adaptive-land ROOT MATRIX CHECKPOINT BIN_DIR NEW_DIR".into());
+    };
+    let root = Path::new(root).canonicalize()?;
+    let cp = Path::new(cp).canonicalize()?;
+    require(
+        file_sha(Path::new(matrix_p))?
+            == "1eb90b60d260feff915b785ed4d425dde0bcc1601ad3ad8200640c73d765655a",
+        "matrix identity",
+    )?;
+    let lock: Value = serde_json::from_str(LOCK_LAND)?;
+    for (k, v) in lock["files"].as_object().ok_or("checkpoint files")? {
+        require(
+            file_sha(&cp.join(k))? == string(v)?,
+            &format!("checkpoint hash {k}"),
+        )?;
+    }
+    let runner = Runner::new(Path::new(bins))?;
+    for (k, v) in &runner.hashes {
+        require(v == string(&lock["bins"][k])?, "helper hash")?;
+    }
+    let (matrix, _) = Matrix::load(Path::new(matrix_p))?;
+    let case = matrix
+        .cases
+        .iter()
+        .find(|c| c.id == "valley_weekday_s7")
+        .ok_or("Valley")?;
+    let src = Source::read(&cp, &runner, &case.id)?;
+    let snap = read(&cp.join("snapshot.json"))?;
+    let econ = read(&cp.join("economic.json"))?;
+    let state: State = serde_json::from_value(read(&cp.join("state.json"))?)?;
+    let rec = read(&cp.join("receipt.json"))?;
+    let camp = read(&cp.join("campaign.json"))?;
+    let orig = read(&root.join("artifacts/qim_q04_dynamic_20261203/campaign.json"))?;
+    let parity = read(&cp.join("reviewed_parity.json"))?;
+    require(
+        camp["passed"] == true
+            && camp["arms"][3]["history"][1] == rec
+            && rec["next"] == src.hash
+            && camp["contrasts"] == orig["contrasts"]
+            && parity
+                == read(&root.join("artifacts/qim_q04_dynamic_20261203/reviewed_parity.json"))?
+            && parity["passed"] == true
+            && state.epoch == 11
+            && state.mm_identity == string(&src.mm["identity"])?
+            && state.city_identity == string(&snap["identity"])?
+            && state.pending == 0
+            && econ["epoch"] == 11
+            && num(&econ["freight_declared_kg"])? == 21000.
+            && src.mm["q04_dynamic_choice"]["economic_sha256"]
+                == file_sha(&cp.join("economic.json"))?,
+        "prior state identity",
+    )?;
+    economic_binding(&econ, &src, &snap)?;
+    let sites = sites(&src, &snap, &econ)?;
+    let independent = greedy(&sites, [0, 1], BUD, false);
+    let excess = sites
+        .iter()
+        .zip(&independent)
+        .map(|(s, x)| (x[0] + x[1] - s.reserve).max(0))
+        .sum::<i64>();
+    let (optimal, cert) = solve(&sites, BUD)?;
+    let allocs = [
+        allocation_record(&sites, &vec![[0, 0]; sites.len()], "freeze", Value::Null)?,
+        allocation_record(
+            &sites,
+            &greedy(&sites, [0, 1], BUD, true),
+            "job_first",
+            Value::Null,
+        )?,
+        allocation_record(
+            &sites,
+            &greedy(&sites, [1, 0], BUD, true),
+            "service_first",
+            Value::Null,
+        )?,
+        allocation_record(&sites, &optimal, "optimal", cert)?,
+    ];
+    for a in &allocs[..3] {
+        require(
+            (num(&a["total"])? as i64, num(&a["score"])? as i64)
+                <= (
+                    num(&allocs[3]["total"])? as i64,
+                    num(&allocs[3]["score"])? as i64,
+                ),
+            "optimizer dominates priority",
+        )?;
+    }
+    let out = Path::new(out);
+    fs::create_dir(out)?;
+    let out = out.canonicalize()?;
+    let start = Instant::now();
+    write(&out.join("sites.json"), &json!(sites))?;
+    write(
+        &out.join("allocation_candidates.json"),
+        &json!({"independent_excess":excess,"independent":independent,"allocations":allocs,"budget":BUD}),
+    )?;
+    let joint = out.join("joint");
+    runner.launch(
+        UPDATE,
+        &[
+            "joint".into(),
+            path(&cp.join("balanced/manifest.json"))?,
+            path(&cp.join("balanced/mm.json"))?,
+            path(&cp.join("day/access_0.json"))?,
+            path(&cp.join("day/day.json"))?,
+            "7200".into(),
+            path(&joint)?,
+        ],
+        &out.join("joint"),
+        None,
+    )?;
+    let jm = read(&joint.join("manifest.json"))?;
+    let jmm = read(&joint.join("mm.json"))?;
+    identity(&jm, &jmm)?;
+    let ju = read(&joint.join("update.json"))?;
+    require(
+        ju["prior_manifest_sha256"] == src.hash["manifest_sha256"]
+            && ju["prior_day_sha256"] == src.hash["day_sha256"]
+            && ju["policy"]["prior_access_sha256"] == src.hash["access_sha256"]
+            && ju["next_mm_identity"] == jmm["identity"],
+        "joint lineage",
+    )?;
+    let base = read(&cp.join("baseline_manifest.json"))?;
+    let anchor = num(&rec["reference_cost_s"])?;
+    let prior_cost = transfer::service_cost(&src.access)?.ok_or("service cost")?;
+    let rate = transfer::rate(num(&rec["rate_after"])?, 0.15, Some(prior_cost), anchor);
+    let js = file_sha(&joint.join("manifest.json"))?;
+    let ctx = LandCtx {
+        root: &root,
+        matrix: &matrix,
+        case,
+        runner: &runner,
+        src: &src,
+        snap: &snap,
+        state: &state,
+        econ: &econ,
+        base: &base,
+        joint: &jm,
+        joint_sha: &js,
+        rate,
+        anchor,
+        prior_cost,
+    };
+    let mut arms = vec![];
+    for lo in [0usize, 2] {
+        let pair = std::thread::scope(|scope| {
+            let mut handles = vec![];
+            for a in &allocs[lo..lo + 2] {
+                let c = &ctx;
+                let p = out.join(a["policy"].as_str().unwrap());
+                handles.push(scope.spawn(move || land_arm(c, &p, a).map_err(|e| e.to_string())));
+            }
+            handles.into_iter().map(|x| x.join()).collect::<Vec<_>>()
+        });
+        for (i, x) in pair.into_iter().enumerate() {
+            let a = x.map_err(|_| "worker panic")?.unwrap_or_else(
+                |e| json!({"passed":false,"policy":allocs[lo+i]["policy"],"error":e}),
+            );
+            println!(
+                "{}",
+                json!({"policy":a["policy"],"passed":a["passed"],"metrics":a["metrics"],"error":a["error"]})
+            );
+            arms.push(a);
+        }
+    }
+    let pass = arms.iter().all(|a| a["passed"] == true);
+    src.unchanged()?;
+    write(
+        &out.join("campaign.json"),
+        &json!({"schema":"q04_land_v1","passed":pass,"prior":src.hash,"independent_excess":excess,
+        "allocations":allocs,"arms":arms,"rate_after":rate,"elapsed_s":start.elapsed().as_secs_f64()}),
+    )?;
+    require(pass, "land campaign incomplete; retain evidence")
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn site(id: &str, a: i64, b: i64, r: i64, sj: i64, ss: i64) -> Site {
+        Site {
+            id: id.into(),
+            job: 1,
+            service: 1,
+            capacity: r + 1,
+            reserve: r,
+            area_m2: 1.,
+            density: 1.,
+            cap: [a, b],
+            score: [sj, ss],
+            requested: [1, 1],
+            completed: [1, 1],
+        }
+    }
+    #[test]
+    fn augmenting_path_repairs_greedy() {
+        let s = [site("a", 1, 1, 1, Q, Q), site("b", 1, 0, 1, Q - 1, 0)];
+        assert_eq!(objective(&s, &greedy(&s, [0, 1], [1, 1], true)).0, 1);
+        let (x, c) = solve(&s, [1, 1]).unwrap();
+        assert_eq!(x, vec![[0, 1], [1, 0]]);
+        assert_eq!(c["flow"], 2);
+    }
+    #[test]
+    fn exhaustive_small_objective() {
+        for r0 in 0..=2 {
+            for r1 in 0..=2 {
+                for a in 0..=2 {
+                    for b in 0..=2 {
+                        for c in 0..=2 {
+                            for d in 0..=2 {
+                                let s = [
+                                    site("a", a, b, r0, 700000, 1000000),
+                                    site("b", c, d, r1, 900000, 200000),
+                                ];
+                                for j in 0..=2 {
+                                    for k in 0..=2 {
+                                        let (x, _) = solve(&s, [j, k]).unwrap();
+                                        let (m, u, _) = objective(&s, &x);
+                                        let mut best = (0, 0);
+                                        for x0 in 0..=a {
+                                            for y0 in 0..=b {
+                                                for x1 in 0..=c {
+                                                    for y1 in 0..=d {
+                                                        let v = [[x0, y0], [x1, y1]];
+                                                        if feasible(&s, &v, [j, k]).is_ok() {
+                                                            let (m, u, _) = objective(&s, &v);
+                                                            best = best.max((m, u));
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        assert_eq!((m, u), best);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

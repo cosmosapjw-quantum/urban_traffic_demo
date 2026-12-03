@@ -795,3 +795,7 @@ mod tests {
         assert!(freight_step(1000., 0., 0., 0., true).is_err());
     }
 }
+
+#[path="land.rs"]
+mod land;
+pub(super) fn land_run(a:&[String])->R<()> {land::run(a)}

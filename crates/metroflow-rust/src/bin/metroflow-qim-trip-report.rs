@@ -1,3 +1,5 @@
+#[path = "qim_trip_report/forward_score.rs"]
+mod forward_score;
 #[path = "qim_trip_report/r1_summary.rs"]
 mod r1_summary;
 #[path = "qim_trip_report/r1_bottleneck.rs"]
@@ -285,6 +287,13 @@ fn l3_day(d: &Path, n: &str) -> Res<V> {
 
 fn main() -> Res<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().and_then(|v|v.to_str())==Some("forward-score") {
+        if args.len()<4{return Err("usage: metroflow-qim-trip-report forward-score PREDICTION OUTPUT_JSON JSONL...".into());}
+        let paths:Vec<_>=args[3..].iter().map(PathBuf::from).collect();
+        let out=forward_score::run(Path::new(&args[1]),&paths)?;
+        serde_json::to_writer(std::fs::File::create_new(&args[2])?,&out)?;
+        return Ok(());
+    }
     if args.first().and_then(|v|v.to_str())==Some("r1-summary") {
         if args.len()!=5{return Err("usage: metroflow-qim-trip-report r1-summary R1 T04 G4C OUTPUT_JSON".into());}
         let out=r1_summary::run(Path::new(&args[1]),Path::new(&args[2]),Path::new(&args[3]))?;

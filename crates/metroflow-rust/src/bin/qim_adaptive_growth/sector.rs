@@ -726,3 +726,4 @@ mod tests {
 #[path="sector_path.rs"]
 mod sector_path;
 pub(super) fn path_run(a:&[String])->R<()> {sector_path::run(a)}
+pub(super) fn land_run(a:&[String])->R<()> {sector_path::land_run(a)}

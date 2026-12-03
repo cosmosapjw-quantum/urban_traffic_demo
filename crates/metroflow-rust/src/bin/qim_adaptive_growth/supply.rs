@@ -533,3 +533,4 @@ mod tests {
 mod sector;
 pub(super) fn sector_run(a:&[String])->R<()> { sector::run(a) }
 pub(super) fn sector_path_run(a:&[String])->R<()> {sector::path_run(a)}
+pub(super) fn land_run(a:&[String])->R<()> {sector::land_run(a)}
