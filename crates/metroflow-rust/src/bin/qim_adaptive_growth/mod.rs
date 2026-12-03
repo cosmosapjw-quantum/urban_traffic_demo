@@ -1,6 +1,7 @@
 //! Source-bound Q04 experiment. The fixed Q03 plan and acceptance are not modified.
 mod factorial;
 mod transfer;
+mod supply;
 mod verify;
 use super::{read, write, R};
 use _metroflow_rust::{
@@ -511,3 +512,5 @@ pub fn verify_run(args: &[String]) -> R<()> {
 pub fn restart_run(args:&[String])->R<()> {verify::restart(args)}
 
 pub fn trajectory_run(a:&[String])->R<()> {factorial::trajectory_run(a)}
+
+pub fn supply_run(a:&[String])->R<()> {supply::run(a)}

@@ -1,3 +1,5 @@
+#[path = "qim_trip_report/r1_metrics.rs"]
+mod r1_metrics;
 #[path = "qim_trip_report/routing_summary.rs"]
 mod routing_summary;
 #[path = "qim_trip_report/od_access.rs"]
@@ -279,6 +281,13 @@ fn l3_day(d: &Path, n: &str) -> Res<V> {
 
 fn main() -> Res<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().and_then(|v|v.to_str())==Some("r1-metrics") {
+        if args.len()<3{return Err("usage: metroflow-qim-trip-report r1-metrics OUTPUT_JSON JSON...".into());}
+        let paths:Vec<_>=args[2..].iter().map(PathBuf::from).collect();
+        let out=r1_metrics::run(&paths)?;
+        serde_json::to_writer(std::fs::File::create_new(&args[1])?,&out)?;
+        return Ok(());
+    }
     if args.first().and_then(|v|v.to_str())==Some("routing-summary"){
         if args.len()!=3{return Err("usage: metroflow-qim-trip-report routing-summary DIR OUTPUT_JSON".into());}
         let out=routing_summary::run(Path::new(&args[1]))?;

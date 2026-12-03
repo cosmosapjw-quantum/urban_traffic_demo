@@ -18,6 +18,9 @@ import json
 import math
 import os
 import sys
+import shutil
+import subprocess
+import tempfile
 
 R1, T04, G4C, OUT = sys.argv[1:5]
 CITIES = ['valley', 'river', 'coastal']
@@ -50,28 +53,31 @@ def diff(a, b, path='', out=None):
     return out
 
 
-def metrics(r):
-    m = r.get('replica_scale', 1) or 1
-    tt = r['car_travel_time_s']
-    led = r['road_ledger_by_class'][0]
-    cum, acc = [], 0.0
-    for h in r['hourly']:
-        acc += h['sinks'] / m
-        cum.append((h['hour'], acc))
-    on = [row[1] / m for row in r['series_per_minute']]
-    cells = [d for d in r['state_digests'] if 'cells' in d]
-    return {
-        'out_mean': tt['outward_release_to_completion']['mean'], 'ret_mean': tt['return_release_to_completion']['mean'],
-        'road_mean': tt['road_offer_to_exit']['mean'], 'out_p95': tt['outward_release_to_completion']['p95'],
-        'source_wait_per_car_s': led[2] / led[0], 'stop_line_wait_per_car_s': led[3] / led[0],
-        'peak_on_road': max(on) if on else None, 'mean_on_road_06_22': sum(on[360:1320]) / max(len(on[360:1320]), 1),
-        'completed': r['vehicles']['completed'], 'offered': r['vehicles']['offered'], 'left_on_road': r['vehicles']['on_road'],
-        'pending_end': r['vehicles']['pending_entry'], 'cum_hourly': cum,
-        'entered_noon': cells[-1]['cells']['entered'] if cells else None, 'entered_noon_t': cells[-1]['time_s'] if cells else None,
-        'sim_s': r['timing_s'].get('simulation'), 'wall_s': r.get('wall_s'), 'peak_rss_bytes': r.get('peak_rss_bytes'),
-        'end_sha': r['state_digests'][-1]['sha256'], 'identity': r['model_identity'],
-        'stuck_end': {k: r['state_digests'][-1].get('stuck_census', {}).get(k) for k in ['heads_waiting_physical', 'heads_waiting_reservation', 'physical_gridlock_cycles']},
-    }
+# Native day aggregation. Independent legacy/bottleneck comparisons remain here.
+def native_metrics():
+    paths = []
+    for city in CITIES:
+        for d in (R1, T04):
+            names = [os.path.join(d, f'{city}_dt{dt}_kw.json') for dt in ('10', '5', '2.5')]
+            if all(os.path.isfile(p) for p in names):
+                paths.extend(names)
+        sq = os.path.join(R1, f'{city}_dt10_sq.json')
+        if os.path.isfile(sq):
+            paths.append(sq)
+    paths = sorted(set(paths))
+    if not paths:
+        return {}
+    native = os.getenv('METROFLOW_QIM_TRIP_REPORT') or shutil.which('metroflow-qim-trip-report')
+    if not native:
+        raise RuntimeError('metroflow-qim-trip-report required for R1 day metrics')
+    with tempfile.TemporaryDirectory() as td:
+        out = os.path.join(td, 'r1.json')
+        subprocess.run([native, 'r1-metrics', out, *paths], check=True)
+        with open(out) as fp:
+            return json.load(fp)
+METRICS = native_metrics()
+def metrics(d, n):
+    return METRICS[os.path.join(d, n + '.json')]
 
 
 def curve_err(a, b, total):
@@ -99,10 +105,10 @@ for c in CITIES:
 for c in CITIES:
     cr = {}
     for lab, d, pat in [('v4', R1, '%s_dt%s_kw'), ('v3', T04, '%s_dt%s_kw')]:
-        runs = {dt: load(d, pat % (c, dt)) for dt in ['10', '5', '2.5']}
+        runs = {dt: os.path.isfile(os.path.join(d, pat % (c, dt) + '.json')) for dt in ['10', '5', '2.5']}
         if not all(runs.values()):
             continue
-        ms = {dt: metrics(r) for dt, r in runs.items()}
+        ms = {dt: metrics(d, pat % (c, dt)) for dt in runs}
         total = sum(ms['2.5']['offered'])
         rows = {}
         for key in ['out_mean', 'ret_mean', 'road_mean', 'out_p95', 'source_wait_per_car_s', 'stop_line_wait_per_car_s', 'mean_on_road_06_22', 'peak_on_road']:
@@ -126,9 +132,9 @@ for c in CITIES:
     if 'v4' in cr and 'v3' in cr:
         cr['v4_minus_v3'] = {dt: {k: cr['v4']['observables'][k]['dt' + dt] - cr['v3']['observables'][k]['dt' + dt]
                                   for k in ['out_mean', 'road_mean', 'source_wait_per_car_s', 'stop_line_wait_per_car_s']} for dt in ['10', '5', '2.5']}
-    sq = load(R1, f'{c}_dt10_sq')
+    sq = os.path.isfile(os.path.join(R1, f'{c}_dt10_sq.json'))
     if sq:
-        cr['sq_dt10_v4'] = {k: v for k, v in metrics(sq).items() if k not in ('cum_hourly', 'entered_noon')}
+        cr['sq_dt10_v4'] = {k: v for k, v in metrics(R1, f'{c}_dt10_sq').items() if k not in ('cum_hourly', 'entered_noon')}
     res['event_sources'][c] = cr
 
 

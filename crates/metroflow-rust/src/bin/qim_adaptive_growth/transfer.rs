@@ -430,3 +430,9 @@ mod tests {
         assert!(rate(0.15, 0.15, Some(0.), 7200.) > 0.15);
     }
 }
+
+#[path="supply_transfer.rs"]
+mod supply_transfer;
+pub(super) fn with_supply(old:&Value,fresh:&mut Value,prior_rate:f64,next_rate:f64)->R<Value>{
+    supply_transfer::run(old,fresh,prior_rate,next_rate)
+}
