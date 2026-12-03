@@ -1,5 +1,7 @@
 //! Prepare one next-day, citywide mode-choice intervention on the same city and service.
 //! Usage: MANIFEST MM ACCESS DAY TEMPERATURE_S NEW_DIRECTORY. Run next-day physics with the normal native CLI.
+#[path = "qim_time_choice/mod.rs"]
+mod time_choice;
 use _metroflow_rust::{qim_access_audit::count, qim_mm_prepare::verify_identity};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
@@ -199,9 +201,14 @@ fn choices(cal: &Value) -> Result<([f64; 3], Vec<(usize, Value)>)> {
     Ok((shares, result))
 }
 fn run(args: &[String]) -> Result<()> {
+    let (time_choice, args) = if args.first().is_some_and(|x| x == "time") {
+        (true, &args[1..])
+    } else {
+        (false, args)
+    };
     let [input, sidecar, access, report, temp, out] = args else {
         return Err(
-            "usage: metroflow-qim-mode-next MANIFEST MM ACCESS DAY TEMPERATURE_S NEW_DIRECTORY"
+            "usage: metroflow-qim-mode-next [time] MANIFEST MM ACCESS DAY TEMPERATURE_S NEW_DIRECTORY"
                 .into(),
         );
     };
@@ -256,39 +263,63 @@ fn run(args: &[String]) -> Result<()> {
             "modal ledger does not reconstruct complete outward requests and completions".into(),
         );
     }
-    let (prior, rows) = choices(&m["calendar"])?;
-    let groups = [car, transit, active];
-    if (0..3).any(|j| prior[j] == 0. && groups[j].requested != 0) {
-        return Err("outward requests attributed to an absent calendar mode".into());
-    }
-    let costs = groups.map(Trips::cost);
-    let available = [
-        true,
-        mm["service"]["runs"]
-            .as_u64()
-            .ok_or("missing service runs")?
-            > 0,
-        true,
-    ];
-    let shares = update(prior, available, costs, theta)?;
-    let mut revised = Vec::new();
-    for (j, mut row) in rows {
-        if shares[j] > 0. {
-            row[2] = json!(shares[j]);
-            revised.push(row);
+    let policy = if time_choice {
+        let ledger = &a["full"]["choice_by_purpose_hour"];
+        if ledger.is_null() || ledger != &d["qim_choice_by_purpose_hour"] {
+            return Err("time observer is missing or does not match day receipt".into());
         }
-    }
-    m["calendar"]["modes"] = Value::Array(revised);
-    let schedule = seal(&mut m["calendar"], "schedule_identity")?;
-    m["static"]["schedule_identity"] = json!(schedule);
-    let static_id = seal(&mut m["static"], "identity")?;
-    mm["manifest_static_identity"] = json!(static_id);
-    let policy = json!({"model":ID,"theta_s":theta,"failure_cost_s":H,"relaxation":0.5,
+        let mut result = time_choice::revise(
+            &mut m["calendar"],
+            ledger,
+            &a["full"]["requests_by_release_hour"],
+            theta,
+            all.requested,
+            all.completed,
+        )?;
+        result["prior_schedule_identity"] = json!(old_schedule);
+        result["prior_mm_identity"] = json!(mm_id);
+        result["prior_access_sha256"] = json!(ahash);
+        result
+    } else {
+        let (prior, rows) = choices(&m["calendar"])?;
+        let groups = [car, transit, active];
+        if (0..3).any(|j| prior[j] == 0. && groups[j].requested != 0) {
+            return Err("outward requests attributed to an absent calendar mode".into());
+        }
+        let costs = groups.map(Trips::cost);
+        let available = [
+            true,
+            mm["service"]["runs"]
+                .as_u64()
+                .ok_or("missing service runs")?
+                > 0,
+            true,
+        ];
+        let shares = update(prior, available, costs, theta)?;
+        let mut revised = Vec::new();
+        for (j, mut row) in rows {
+            if shares[j] > 0. {
+                row[2] = json!(shares[j]);
+                revised.push(row);
+            }
+        }
+        m["calendar"]["modes"] = Value::Array(revised);
+        let policy = json!({"model":ID,"theta_s":theta,"failure_cost_s":H,"relaxation":0.5,
         "prior_schedule_identity":old_schedule,"prior_mm_identity":mm_id,"prior_access_sha256":ahash,
         "mode_order":MODES,"previous_shares":prior,"next_shares":shares,"physically_available":available,
         "observed_cost_s":costs,"outward_requested":groups.map(|g|g.requested),
         "outward_completed":groups.map(|g|g.completed),"intrazonal_excluded":internal.requested});
-    mm["mode_choice"] = policy.clone();
+        policy
+    };
+    let schedule = seal(&mut m["calendar"], "schedule_identity")?;
+    m["static"]["schedule_identity"] = json!(schedule);
+    let static_id = seal(&mut m["static"], "identity")?;
+    mm["manifest_static_identity"] = json!(static_id);
+    mm[if time_choice {
+        "time_choice"
+    } else {
+        "mode_choice"
+    }] = policy.clone();
     let new_mm = seal(&mut mm, "identity")?;
     verify_identity(&mm).map_err(|e| e.to_string())?;
     let output = Path::new(out);

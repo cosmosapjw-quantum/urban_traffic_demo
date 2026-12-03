@@ -2171,7 +2171,12 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
         if let Ok(p) = std::env::var("METROFLOW_QIM_ACCESS_OUT") {
             let mut binding = binding.clone();
             binding["end_s"] = serde_json::json!(q.road_state.t);
-            let out = serde_json::json!({"binding": binding, "full": q.mm_full_access(include_car_clusters), "snapshots": q.mm.as_ref().map(|m| m.access_rows.clone()), "realized": realized,
+            let observe_choice = std::env::var("METROFLOW_QIM_CHOICE_OBSERVE").as_deref() == Ok("1");
+            let full = q.mm_full_access(include_car_clusters, observe_choice);
+            if observe_choice {
+                report["qim_choice_by_purpose_hour"] = full["choice_by_purpose_hour"].clone();
+            }
+            let out = serde_json::json!({"binding": binding, "full": full, "snapshots": q.mm.as_ref().map(|m| m.access_rows.clone()), "realized": realized,
                 "budgets_s": [1800., 2700.], "tau_s": 1200., "measures": "per mode [cumulative jobs within 1800 s, within 2700 s, sum of jobs x exp(-cost/1200 s)]"});
             std::fs::write(&p, serde_json::to_vec(&out).map_err(|e| bad(e.to_string()))?).map_err(|e| bad(e.to_string()))?;
         }

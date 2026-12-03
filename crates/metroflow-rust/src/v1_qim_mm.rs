@@ -1946,7 +1946,7 @@ impl<'a> QimEngine<'a> {
     /// person not completed ranked last; null when fewer than half completed), and the survivor
     /// mean over completed persons (the legacy D08 input). A block without a request has no
     /// observation; it is not an inaccessible block. OD rows keep the requested pairs only.
-    pub(crate) fn mm_full_access(&self, include_car_clusters: bool) -> serde_json::Value {
+    pub(crate) fn mm_full_access(&self, include_car_clusters: bool, observe_choice: bool) -> serde_json::Value {
         let Some(mm) = self.mm.as_ref() else { return serde_json::Value::Null };
         let end = self.road_state.t;
         let tau = ACCESS_TAU;
@@ -1957,8 +1957,10 @@ impl<'a> QimEngine<'a> {
         // Per requested (origin, destination): [requested, completed, within b0, within b1, sum cost, sum exp].
         let mut od: BTreeMap<(u32, u32), [f64; 6]> = BTreeMap::new();
         let mut hours = vec![[0f64; 24]; 5];
+        // Optional fixed-size observer; no per-person or OD-hour materialization.
+        let mut choice = (observe_choice && mm.purposes.len() <= 255).then(|| vec![[[0.; 3]; 24]; mm.purposes.len()]);
         let mut clusters = include_car_clusters.then(BTreeMap::<u32, CarTripScoreClusters>::new);
-        let mut add = |o: u32, d: u32, m: usize, members: u32, release: f64, complete: f64, fate: u8| {
+        let mut add = |leg: usize, o: u32, d: u32, m: usize, members: u32, release: f64, complete: f64, fate: u8| {
             let persons = f64::from(members);
             let mut score = 0.0;
             let c = cnt.entry(o).or_insert([0.; 5]);
@@ -1969,7 +1971,16 @@ impl<'a> QimEngine<'a> {
             let e = od.entry((o, d)).or_insert([0.; 6]);
             e[0] += persons;
             if m < 5 && release.is_finite() {
-                hours[m][((release / 3600.).floor().max(0.) as usize).min(23)] += persons;
+                let hour = ((release / 3600.).floor().max(0.) as usize).min(23);
+                hours[m][hour] += persons;
+                if let Some(choice) = &mut choice {
+                    let x = &mut choice[mm.leg_purpose[leg] as usize][hour];
+                    x[0] += persons;
+                    if fate == 0 {
+                        x[1] += persons;
+                        x[2] += persons * (complete - release);
+                    }
+                }
             }
             if fate == 0 {
                 let x = complete - release;
@@ -1995,11 +2006,11 @@ impl<'a> QimEngine<'a> {
         let done = |c: f64| c.is_finite() && c <= end + 1e-9;
         for v in self.vtrips.iter().filter(|v| v.mode == 0 && self.legs[v.leg as usize].2.is_none()) {
             let (o, d) = mm.leg_doors[v.leg as usize];
-            add(o, d, 0, u32::from(v.occupants), v.release, v.complete, if done(v.complete) { 0 } else { 3 });
+            add(v.leg as usize, o, d, 0, u32::from(v.occupants), v.release, v.complete, if done(v.complete) { 0 } else { 3 });
         }
         for it in self.itrips.iter().filter(|it| self.legs[it.leg as usize].2.is_none()) {
             let (o, d) = mm.leg_doors[it.leg as usize];
-            add(o, d, 1, u32::from(it.persons), it.release, it.complete, if done(it.complete) { 0 } else { 3 });
+            add(it.leg as usize, o, d, 1, u32::from(it.persons), it.release, it.complete, if done(it.complete) { 0 } else { 3 });
         }
         for tr in mm.trips.iter().filter(|t| self.legs[t.leg as usize].2.is_none()) {
             let m = match tr.mode { MODE_TRANSIT => 2, MODE_WALK => 3, _ => 4 };
@@ -2009,14 +2020,14 @@ impl<'a> QimEngine<'a> {
                 ST_STRANDED => 2,
                 _ => 3,
             };
-            add(tr.origin, tr.dest, m, 1, tr.release, tr.complete, fate);
+            add(tr.leg as usize, tr.origin, tr.dest, m, 1, tr.release, tr.complete, fate);
         }
         let mut uns: Vec<(u32, u32)> = mm.leg_persons.iter().map(|(&l, &c)| (l, c)).collect();
         uns.sort_unstable();
         for (l, c) in uns {
             let (md, o, d, _, _) = mm.leg_mm[l as usize];
             if md == MODE_UNSUPPORTED && self.legs[l as usize].2.is_none() {
-                add(o, d, 5, c, f64::NAN, f64::NAN, 4);
+                add(l as usize, o, d, 5, c, f64::NAN, f64::NAN, 4);
             }
         }
         let name = |o: u32| if o == u32::MAX { "no_door".to_string() } else { mm.net.door_block[o as usize].clone() };
@@ -2087,12 +2098,17 @@ impl<'a> QimEngine<'a> {
         for (k, n) in hnames.iter().enumerate() {
             hrs.insert(n.to_string(), serde_json::json!(hours[k].to_vec()));
         }
-        serde_json::json!({"schema": "qim_access_full_v1", "end_s": end, "budgets_s": ACCESS_BUDGETS, "tau_s": tau,
+        let mut report = serde_json::json!({"schema": "qim_access_full_v1", "end_s": end, "budgets_s": ACCESS_BUDGETS, "tau_s": tau,
             "opportunities": "jobs by destination block (support of every purpose)", "total_opportunities": total_jobs,
             "totals": {"requested": tot[0], "completed": tot[1], "unreachable": tot[2], "stranded": tot[3],
                 "unfinished": tot[3] + tot[4], "unsupported": tot[5]},
             "rows": rows, "od_columns": ["origin", "destination", "requested", "completed", "within_b0", "within_b1", "sum_cost_s", "sum_exp"],
-            "od": od_rows, "requests_by_release_hour": hrs})
+            "od": od_rows, "requests_by_release_hour": hrs});
+        if let Some(choice) = choice {
+            let by_purpose: BTreeMap<_, _> = mm.purposes.iter().cloned().zip(choice).collect();
+            report["choice_by_purpose_hour"] = serde_json::json!(by_purpose);
+        }
+        report
     }
 }
 
