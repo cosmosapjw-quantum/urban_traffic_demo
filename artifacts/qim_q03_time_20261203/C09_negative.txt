@@ -1,0 +1,1 @@
+Error: "purpose/hour completed cost sum differs from modal census"

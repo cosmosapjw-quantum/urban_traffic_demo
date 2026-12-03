@@ -201,6 +201,11 @@ fn choices(cal: &Value) -> Result<([f64; 3], Vec<(usize, Value)>)> {
     Ok((shares, result))
 }
 fn run(args: &[String]) -> Result<()> {
+    if let [cmd, root] = args {
+        if cmd == "audit-mode" {
+            return time_choice::mode_audit::run(Path::new(root));
+        }
+    }
     let (time_choice, args) = if args.first().is_some_and(|x| x == "time") {
         (true, &args[1..])
     } else {
@@ -275,6 +280,7 @@ fn run(args: &[String]) -> Result<()> {
             theta,
             all.requested,
             all.completed,
+            all.cost_sum_s,
         )?;
         result["prior_schedule_identity"] = json!(old_schedule);
         result["prior_mm_identity"] = json!(mm_id);

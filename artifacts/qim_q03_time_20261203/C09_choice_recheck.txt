@@ -1,0 +1,3 @@
+coastal_weekend_s41: byte-identical hardened preparation
+river_weekday_s17: byte-identical hardened preparation
+valley_weekday_s7: byte-identical hardened preparation

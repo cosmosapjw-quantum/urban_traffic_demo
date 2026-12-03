@@ -1,4 +1,5 @@
 //! Bounded lagged outward departure-time choice; physical stocks and OD masses are fixed.
+pub(super) mod mode_audit;
 use super::{n, Result, H};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
@@ -94,9 +95,11 @@ fn update_profile(
     if mass == 0. || min == max {
         return Ok((windows.to_vec(), 0., mass));
     }
+    // Cache the Boltzmann factor once per observed hour (at most 24 exponentials).
+    let factors = costs.map(|c| c.map(|v| (-(v - min) / theta).exp()));
     let z: f64 = segments
         .iter()
-        .filter_map(|(w, h)| costs[*h].map(|c| w[2] * (-(c - min) / theta).exp()))
+        .filter_map(|(w, h)| factors[*h].map(|f| w[2] * f))
         .sum();
     if !(z > 0. && z.is_finite()) {
         return Err("invalid logit normalization".into());
@@ -104,8 +107,8 @@ fn update_profile(
     let mut tv = 0.;
     let mut next = Vec::with_capacity(segments.len());
     for (mut w, h) in segments {
-        if let Some(c) = costs[h] {
-            let q = (1. - ALPHA) * w[2] + ALPHA * mass * (w[2] * (-(c - min) / theta).exp() / z);
+        if let Some(f) = factors[h] {
+            let q = (1. - ALPHA) * w[2] + ALPHA * mass * (w[2] * f / z);
             if !(q > 0. && q.is_finite()) {
                 return Err("choice share underflow".into());
             }
@@ -127,6 +130,7 @@ pub(super) fn revise(
     theta: f64,
     expected_r: u64,
     expected_n: u64,
+    expected_s: f64,
 ) -> Result<Value> {
     if !(theta.is_finite() && theta > 0.) {
         return Err("invalid theta".into());
@@ -134,8 +138,10 @@ pub(super) fn revise(
     let ledger = ledger.as_object().ok_or("missing time-choice observer")?;
     let mut hourly = [0.; 24];
     let mut totals = [0.; 2];
+    let mut cost_total = 0.;
     for v in ledger.values() {
-        for (h, [r, n, _]) in validated_hours(v)?.into_iter().enumerate() {
+        for (h, [r, n, s]) in validated_hours(v)?.into_iter().enumerate() {
+            cost_total += s;
             hourly[h] += r;
             totals[0] += r;
             totals[1] += n;
@@ -143,6 +149,13 @@ pub(super) fn revise(
     }
     if totals != [expected_r as f64, expected_n as f64] {
         return Err("time ledger total mismatch".into());
+    }
+    // Modal mean reconstruction and purpose sums use different addition order.
+    if !expected_s.is_finite()
+        || expected_s < 0.
+        || (cost_total - expected_s).abs() > 1e-9 * expected_s.max(1.)
+    {
+        return Err("purpose/hour completed cost sum differs from modal census".into());
     }
     let mut mode_hourly = [0.; 24];
     for k in ["car", "intrazonal", "transit", "walk", "bike"] {
