@@ -1,0 +1,35 @@
+[
+  {
+    "city": "coastal_weekend_s41",
+    "observed_cells": 35635,
+    "rows_checked": 854,
+    "override_entries": 35635,
+    "max_normalized_weight_error": "1.174968351584046529967913311870907071806972225E-17",
+    "max_normalized_row_residual": "2.881625E-16",
+    "max_row_tv": "0.1956595004671967607200",
+    "redistributed_fluid_persons": "1113.008450541995282079792875",
+    "frozen_cost_decrease_person_s": "29041675.9598716864615746557726558980730046742279942279942284"
+  },
+  {
+    "city": "river_weekday_s17",
+    "observed_cells": 44087,
+    "rows_checked": 1524,
+    "override_entries": 44087,
+    "max_normalized_weight_error": "1.178961333424063935321402087618298626946078055E-17",
+    "max_normalized_row_residual": "2.91845E-16",
+    "max_row_tv": "0.2253084023424290353225",
+    "redistributed_fluid_persons": "2426.4937746287686746282904375",
+    "frozen_cost_decrease_person_s": "119934340.754479230839931143629931180248690652380952380952382"
+  },
+  {
+    "city": "valley_weekday_s7",
+    "observed_cells": 32543,
+    "rows_checked": 654,
+    "override_entries": 32543,
+    "max_normalized_weight_error": "2.974352532342071247778952728546682381350344075E-17",
+    "max_normalized_row_residual": "3.2865E-16",
+    "max_row_tv": "0.32163075611068484705625",
+    "redistributed_fluid_persons": "5089.3839663944387067704746250",
+    "frozen_cost_decrease_person_s": "170121361.999035822089090220831036698053088554305984976667443"
+  }
+]
