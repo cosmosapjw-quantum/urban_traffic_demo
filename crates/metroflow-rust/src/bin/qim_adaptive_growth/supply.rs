@@ -42,6 +42,15 @@ fn allocation(mut candidates: Vec<Candidate>, budget: u64) -> R<Vec<(String, u64
             .all(|c| c.requested > 0 && c.completed <= c.requested),
         "invalid investment observation",
     )?;
+    require(
+        candidates
+            .iter()
+            .map(|c| c.id.as_str())
+            .collect::<BTreeSet<_>>()
+            .len()
+            == candidates.len(),
+        "duplicate investment destination",
+    )?;
     candidates.sort_by(|a, b| {
         ((b.completed as u128) * (a.requested as u128))
             .cmp(&((a.completed as u128) * (b.requested as u128)))
@@ -151,10 +160,11 @@ fn invest(source: &Source, snap: &Value, expand: bool) -> R<(Value, Value)> {
         "job stock ledger",
     )?;
     seal(&mut next, "identity")?;
-    let details:Vec<_>=added.iter().map(|(id,d)|{
-        let c=candidates.iter().find(|x|&x.id==id).unwrap();
-        json!({"block":id,"added":d,"requested":c.requested,"completed":c.completed,"local_limit":c.cap})
-    }).collect();
+    let index: BTreeMap<&str, &Candidate> = candidates.iter().map(|c| (c.id.as_str(), c)).collect();
+    let details=added.iter().map(|(id,d)|->R<Value>{
+        let c=index.get(id.as_str()).ok_or("allocated destination absent")?;
+        Ok(json!({"block":id,"added":d,"requested":c.requested,"completed":c.completed,"local_limit":c.cap}))
+    }).collect::<R<Vec<_>>>()?;
     Ok((
         next,
         json!({"stock_before":j,"stock_after":j+budget,"added":budget,"nominal_workers":nominal,"eligible_slot_budget":eligible,
@@ -480,6 +490,16 @@ pub fn run(a: &[String]) -> R<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn duplicate_destination_cannot_spend_capacity_twice() {
+        let c = Candidate {
+            id: "same".into(),
+            cap: 2,
+            requested: 3,
+            completed: 2,
+        };
+        assert!(allocation(vec![c.clone(), c], 3).is_err());
+    }
     #[test]
     fn ranking_rational_and_cap() {
         let x = vec![

@@ -2,7 +2,7 @@
 import json,pathlib,sys,hashlib,math,copy
 from fractions import Fraction as F
 import numpy as np
-R=pathlib.Path(sys.argv[1]);D=R/'campaign';CP=R/'checkpoint'
+R=pathlib.Path(sys.argv[1]);D=R/(sys.argv[2] if len(sys.argv)>2 else 'campaign');CP=R/'checkpoint'
 def read(p):return json.loads(p.read_bytes())
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def near(a,b,t=1e-6):assert abs(a-b)<=t,(a,b,t)
