@@ -523,3 +523,7 @@ mod tests {
         assert_eq!(effects([0., 4., 7., 5.])["interaction"], -6.);
     }
 }
+
+#[path = "trajectory.rs"]
+mod trajectory;
+pub(super) fn trajectory_run(a:&[String])->R<()> {trajectory::run(a)}
