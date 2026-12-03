@@ -39,6 +39,7 @@ for aa,bb in product(rows,repeat=2):
     best=min(sum(abs(z[i][j]-x[i][j]) for i in range(2) for j in range(3)) for z in feasible)
     assert l1==best==2*T
     assert all(sum(r)==6 and all(v>0 for v in r) for r in y)
+    assert all(sum(r[j] for r in y)<=4 for j in range(3))
     old=[]; proposal=[]; final=[]
     for i in range(2):
         q0=[F(1,3)]*3; q1=[v/6 for v in x[i]]; q2=[v/6 for v in y[i]]
