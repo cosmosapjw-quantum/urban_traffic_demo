@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "new_actual_days": 8,
+  "byte_equal_files": 56,
+  "state_digest_entries_equal": 16,
+  "all_scientific_fields_equal": true,
+  "rows": [
+    {
+      "mask": 0,
+      "files_equal": 7,
+      "state_digests_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 1,
+      "files_equal": 7,
+      "state_digests_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 2,
+      "files_equal": 7,
+      "state_digests_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 3,
+      "files_equal": 7,
+      "state_digests_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 4,
+      "files_equal": 7,
+      "state_digests_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 5,
+      "files_equal": 7,
+      "state_digests_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 6,
+      "files_equal": 7,
+      "state_digests_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "mask": 7,
+      "files_equal": 7,
+      "state_digests_equal": true,
+      "scientific_fields_equal": true
+    }
+  ]
+}

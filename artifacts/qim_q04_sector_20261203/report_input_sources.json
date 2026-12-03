@@ -1,0 +1,42 @@
+[
+  {
+    "fixture": "g4c/valley_thru10_dt10_kw.json",
+    "source": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/g4c/valley_thru10_dt10_kw.json",
+    "sha256": "1274de9f428a16d1eb28eb5764d613cdcc548539d56da823a313712e7eaa5f73"
+  },
+  {
+    "fixture": "g4c/valley_thru20_dt10_kw.json",
+    "source": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/g4c/valley_thru20_dt10_kw.json",
+    "sha256": "dc126c726e70ea456206bb93b300cb4d5b07829235b9432d290a810ee209fac0"
+  },
+  {
+    "fixture": "r1/valley_dt10_kw.json",
+    "source": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/r1/valley_dt10_kw.json",
+    "sha256": "176c48308839d19a9188b95f5890d65a6e275bbfd9056e1593c6f87750b82fa4"
+  },
+  {
+    "fixture": "r1/valley_dt10_kwlegacy.json",
+    "source": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/r1/valley_dt10_kwlegacy.json",
+    "sha256": "61cd21867b192cb88a39417658187ab4f3f768051511e402d385adef0dfa4326"
+  },
+  {
+    "fixture": "r1/valley_thru10_dt10_kw.json",
+    "source": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/r1/valley_thru10_dt10_kw.json",
+    "sha256": "c0396affab07e3911402391b4d629fe9d232bd69506c373981060347e4196e14"
+  },
+  {
+    "fixture": "r1/valley_thru10_dt10_kwlegacy.json",
+    "source": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/r1/valley_thru10_dt10_kwlegacy.json",
+    "sha256": "bdbb369f90b69f6d524f474fc1b2ca47b34d65596212400f60bcdcf54e71cf48"
+  },
+  {
+    "fixture": "r1/valley_thru20_dt10_kw.json",
+    "source": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/r1/valley_thru20_dt10_kw.json",
+    "sha256": "d8e1458ceae34eca34cc242507a17e8181856b42219b5bde7ddc701d285caca5"
+  },
+  {
+    "fixture": "t04/valley_dt10_kw.json",
+    "source": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/t04/valley_dt10_kw.json",
+    "sha256": "74d436264136c48ded91db65865a60511c6cdb728deae1b6bfd911c3eda0856b"
+  }
+]

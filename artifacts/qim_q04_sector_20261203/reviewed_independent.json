@@ -1,0 +1,252 @@
+{
+  "passed": true,
+  "days": 8,
+  "children": 17,
+  "investment_projects": 12,
+  "max_post_excess": 1.1796234128391703e-11,
+  "max_l1_residual": 5.087485988042317e-12,
+  "max_request_error": 0.0,
+  "work_payload_invariant": true,
+  "rows": [
+    {
+      "mask": 0,
+      "work_excess": 94.34424367085713,
+      "post_excess": 1.1796234128391703e-11,
+      "l1_residual": 4.291678123991005e-12,
+      "request_error": 0.0,
+      "purpose": {
+        "work": {
+          "requested": 41987,
+          "completed": 41982,
+          "coverage": 0.8374397194369686,
+          "cost": 647.6857036146777,
+          "norigins": 218
+        },
+        "school": {
+          "requested": 5297,
+          "completed": 5295,
+          "coverage": 0.2903526524447801,
+          "cost": 747.1639837550008,
+          "norigins": 218
+        },
+        "service": {
+          "requested": 16633,
+          "completed": 16630,
+          "coverage": 0.626592420976086,
+          "cost": 619.5089002574343,
+          "norigins": 218
+        }
+      }
+    },
+    {
+      "mask": 1,
+      "work_excess": 94.34424367085713,
+      "post_excess": 1.160449340786851e-11,
+      "l1_residual": 5.087485988042317e-12,
+      "request_error": 0.0,
+      "purpose": {
+        "work": {
+          "requested": 43001,
+          "completed": 42991,
+          "coverage": 0.842440985417862,
+          "cost": 675.2509079452142,
+          "norigins": 218
+        },
+        "school": {
+          "requested": 5303,
+          "completed": 5302,
+          "coverage": 0.2933147544516581,
+          "cost": 758.9266812407719,
+          "norigins": 218
+        },
+        "service": {
+          "requested": 16613,
+          "completed": 16611,
+          "coverage": 0.6254185090276404,
+          "cost": 613.1276861625435,
+          "norigins": 218
+        }
+      }
+    },
+    {
+      "mask": 2,
+      "work_excess": 94.34424367085713,
+      "post_excess": 1.1796234128391703e-11,
+      "l1_residual": 4.291678123991005e-12,
+      "request_error": 0.0,
+      "purpose": {
+        "work": {
+          "requested": 41979,
+          "completed": 41974,
+          "coverage": 0.8350721171243218,
+          "cost": 644.7784897919181,
+          "norigins": 218
+        },
+        "school": {
+          "requested": 5313,
+          "completed": 5311,
+          "coverage": 0.2943968326920804,
+          "cost": 741.2897316349072,
+          "norigins": 218
+        },
+        "service": {
+          "requested": 16625,
+          "completed": 16621,
+          "coverage": 0.6308753782129743,
+          "cost": 624.322391682464,
+          "norigins": 218
+        }
+      }
+    },
+    {
+      "mask": 3,
+      "work_excess": 94.34424367085713,
+      "post_excess": 1.160449340786851e-11,
+      "l1_residual": 5.087485988042317e-12,
+      "request_error": 0.0,
+      "purpose": {
+        "work": {
+          "requested": 43001,
+          "completed": 42992,
+          "coverage": 0.8415075852751938,
+          "cost": 657.2324320105253,
+          "norigins": 218
+        },
+        "school": {
+          "requested": 5300,
+          "completed": 5300,
+          "coverage": 0.29408592803861344,
+          "cost": 715.7256439935146,
+          "norigins": 218
+        },
+        "service": {
+          "requested": 16616,
+          "completed": 16614,
+          "coverage": 0.6283675513094692,
+          "cost": 613.820879775817,
+          "norigins": 218
+        }
+      }
+    },
+    {
+      "mask": 4,
+      "work_excess": 94.34424367085713,
+      "post_excess": 1.1796234128391703e-11,
+      "l1_residual": 4.291678123991005e-12,
+      "request_error": 0.0,
+      "purpose": {
+        "work": {
+          "requested": 41987,
+          "completed": 41982,
+          "coverage": 0.8374397194369686,
+          "cost": 647.6857036146777,
+          "norigins": 218
+        },
+        "school": {
+          "requested": 5297,
+          "completed": 5295,
+          "coverage": 0.2903526524447801,
+          "cost": 747.1639837550008,
+          "norigins": 218
+        },
+        "service": {
+          "requested": 16633,
+          "completed": 16630,
+          "coverage": 0.626592420976086,
+          "cost": 619.5089002574343,
+          "norigins": 218
+        }
+      }
+    },
+    {
+      "mask": 5,
+      "work_excess": 94.34424367085713,
+      "post_excess": 1.160449340786851e-11,
+      "l1_residual": 5.087485988042317e-12,
+      "request_error": 0.0,
+      "purpose": {
+        "work": {
+          "requested": 43001,
+          "completed": 42991,
+          "coverage": 0.842440985417862,
+          "cost": 675.2509079452142,
+          "norigins": 218
+        },
+        "school": {
+          "requested": 5303,
+          "completed": 5302,
+          "coverage": 0.2933147544516581,
+          "cost": 758.9266812407719,
+          "norigins": 218
+        },
+        "service": {
+          "requested": 16613,
+          "completed": 16611,
+          "coverage": 0.6254185090276404,
+          "cost": 613.1276861625435,
+          "norigins": 218
+        }
+      }
+    },
+    {
+      "mask": 6,
+      "work_excess": 94.34424367085713,
+      "post_excess": 1.1796234128391703e-11,
+      "l1_residual": 4.291678123991005e-12,
+      "request_error": 0.0,
+      "purpose": {
+        "work": {
+          "requested": 41979,
+          "completed": 41974,
+          "coverage": 0.8350721171243218,
+          "cost": 644.7784897919181,
+          "norigins": 218
+        },
+        "school": {
+          "requested": 5313,
+          "completed": 5311,
+          "coverage": 0.2943968326920804,
+          "cost": 741.2897316349072,
+          "norigins": 218
+        },
+        "service": {
+          "requested": 16625,
+          "completed": 16621,
+          "coverage": 0.6308753782129743,
+          "cost": 624.322391682464,
+          "norigins": 218
+        }
+      }
+    },
+    {
+      "mask": 7,
+      "work_excess": 94.34424367085713,
+      "post_excess": 1.160449340786851e-11,
+      "l1_residual": 5.087485988042317e-12,
+      "request_error": 0.0,
+      "purpose": {
+        "work": {
+          "requested": 43001,
+          "completed": 42992,
+          "coverage": 0.8415075852751938,
+          "cost": 657.2324320105253,
+          "norigins": 218
+        },
+        "school": {
+          "requested": 5300,
+          "completed": 5300,
+          "coverage": 0.29408592803861344,
+          "cost": 715.7256439935146,
+          "norigins": 218
+        },
+        "service": {
+          "requested": 16616,
+          "completed": 16614,
+          "coverage": 0.6283675513094692,
+          "cost": 613.820879775817,
+          "norigins": 218
+        }
+      }
+    }
+  ]
+}

@@ -322,6 +322,38 @@ fn purpose_observations(source: &Source) -> R<Value> {
         x[2] += cost;
         x[3] += stock;
     }
+    // Global totals are insufficient: a transferred count could leave them
+    // invariant while corrupting the origin-conditioned coverage weights.
+    let mut origins = BTreeMap::<String, (u64, u64)>::new();
+    for ((_, o), v) in &groups {
+        let x = origins.entry(o.clone()).or_default();
+        x.0 =
+            x.0.checked_add(v[0] as u64)
+                .ok_or("origin request overflow")?;
+        x.1 =
+            x.1.checked_add(v[1] as u64)
+                .ok_or("origin completion overflow")?;
+    }
+    let mut seen_origins = BTreeSet::new();
+    for row in source.access["full"]["rows"]
+        .as_array()
+        .ok_or("full origin rows")?
+    {
+        let o = string(&row["block"])?.to_owned();
+        let n = integer(&row["requested"])?;
+        let k = if n == 0 && row.get("completed").is_none() {
+            0
+        } else {
+            integer(&row["completed"])?
+        };
+        require(
+            seen_origins.insert(o.clone())
+                && k <= n
+                && origins.remove(&o).unwrap_or_default() == (n, k),
+            "purpose origin census differs",
+        )?;
+    }
+    require(origins.is_empty(), "purpose origin absent from full census")?;
     let mut out = BTreeMap::new();
     let mut sum_n = 0.;
     let mut sum_k = 0.;
@@ -654,6 +686,23 @@ pub(super) fn run(a: &[String]) -> R<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn purpose_ledger_must_reconcile_each_origin() {
+        let source = Source {
+            dir: std::path::PathBuf::new(),
+            m: json!({"calendar":{"labels":["\"work\"","\"school\"","\"service\"","{\"block_id\":\"d\"}"],
+                "targets":[[0,0,0,1.,1.,false,[[3,1.]]],[1,0,0,1.,1.,false,[[3,1.]]],[2,0,0,1.,1.,false,[[3,1.]]]]}}),
+            mm: Value::Null,
+            day: Value::Null,
+            hash: Value::Null,
+            access: json!({"full":{"choice_by_purpose_od":[["a","d","\"work\"",1.,1.,4.],["a","d","\"school\"",1.,1.,5.],["a","d","\"service\"",1.,1.,6.]],
+                "totals":{"requested":3.,"completed":3.},"rows":[{"block":"a","requested":2.,"completed":2.},{"block":"b","requested":1.,"completed":1.}]}}),
+        };
+        assert!(purpose_observations(&source).is_err());
+        let mut good = source;
+        good.access["full"]["rows"] = json!([{"block":"a","requested":3.,"completed":3.},{"block":"b","requested":0.,"no_observation":true}]);
+        assert!(purpose_observations(&good).is_ok());
+    }
     #[test]
     fn transform_inverts() {
         let v = [1., 3., 4., 6., 5., 7., 8., 19.];
