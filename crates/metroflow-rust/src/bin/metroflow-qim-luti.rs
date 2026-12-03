@@ -39,6 +39,7 @@ fn main() -> R<()> {
         Some("adaptive") => adaptive_growth::run(&a[2..])?,
         Some("adaptive-factorial") => adaptive_growth::factorial_run(&a[2..])?,
         Some("adaptive-verify") => adaptive_growth::verify_run(&a[2..])?,
+        Some("adaptive-fast-restart") => adaptive_growth::restart_run(&a[2..])?,
         Some("init") if a.len() == 6 => {
             let root = Path::new(&a[2]);
             let (matrix, _) = Matrix::load(Path::new(&a[3]))?;

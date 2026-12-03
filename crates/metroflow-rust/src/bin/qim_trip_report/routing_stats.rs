@@ -210,6 +210,26 @@ fn run_impl(path: &Path, full: bool) -> Res<V> {
 mod tests {
     use super::*;
     #[test]
+    fn affected_od_ties_and_incomplete_are_explicit() {
+        let p =
+            std::env::temp_dir().join(format!("metroflow-routing-full-{}.csv", std::process::id()));
+        let mut f = std::fs::File::create_new(&p).unwrap();
+        use std::io::Write;
+        writeln!(f,"mode,dep_switch,enroute_switches,release,complete,orig_mask,final_mask,first_cell,last_cell").unwrap();
+        writeln!(f, "0,0,0,1,3,1,1,9,8").unwrap();
+        writeln!(f, "0,1,1,1,5,1,17,1,2").unwrap();
+        writeln!(f, "0,0,0,1,NaN,1,1,9,8").unwrap();
+        writeln!(f, "0,0,0,1,7,1,1,1,2").unwrap();
+        drop(f);
+        let v = run_full(&p).unwrap();
+        std::fs::remove_file(p).unwrap();
+        assert_eq!(v["top_affected_od"][0]["od"], json!([9, 8]));
+        assert!(v["_od_means"]["9>8"][1].is_null());
+        assert_eq!(v["_od_means"]["1>2"], json!([2, 5.0]));
+        assert_eq!(v["affected_trips"], 4);
+        assert_eq!(v["trip_time_affected"]["n"], 3);
+    }
+    #[test]
     fn sorted_quantiles_and_empty() {
         let mut x = [4., 1., 3., 2.];
         let v = dist(&mut x);

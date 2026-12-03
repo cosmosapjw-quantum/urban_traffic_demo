@@ -508,3 +508,4 @@ pub fn verify_run(args: &[String]) -> R<()> {
 }
 
  pub fn factorial_run(args: &[String]) -> R<()> { factorial::run(args) }
+pub fn restart_run(args:&[String])->R<()> {verify::restart(args)}
