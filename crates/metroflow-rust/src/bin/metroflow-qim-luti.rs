@@ -39,6 +39,7 @@ fn main() -> R<()> {
         Some("adaptive") => adaptive_growth::run(&a[2..])?,
         Some("adaptive-supply") => adaptive_growth::supply_run(&a[2..])?,
         Some("adaptive-sector") => adaptive_growth::sector_run(&a[2..])?,
+        Some("adaptive-sector-path") => adaptive_growth::sector_path_run(&a[2..])?,
         Some("adaptive-trajectory") => adaptive_growth::trajectory_run(&a[2..])?,
         Some("adaptive-factorial") => adaptive_growth::factorial_run(&a[2..])?,
         Some("adaptive-verify") => adaptive_growth::verify_run(&a[2..])?,

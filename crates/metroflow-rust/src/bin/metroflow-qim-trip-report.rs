@@ -1,3 +1,5 @@
+#[path = "qim_trip_report/r1_summary.rs"]
+mod r1_summary;
 #[path = "qim_trip_report/r1_bottleneck.rs"]
 mod r1_bottleneck;
 #[path = "qim_trip_report/r1_metrics.rs"]
@@ -283,6 +285,12 @@ fn l3_day(d: &Path, n: &str) -> Res<V> {
 
 fn main() -> Res<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().and_then(|v|v.to_str())==Some("r1-summary") {
+        if args.len()!=5{return Err("usage: metroflow-qim-trip-report r1-summary R1 T04 G4C OUTPUT_JSON".into());}
+        let out=r1_summary::run(Path::new(&args[1]),Path::new(&args[2]),Path::new(&args[3]))?;
+        serde_json::to_writer(std::fs::File::create_new(&args[4])?,&out)?;
+        return Ok(());
+    }
     if args.first().and_then(|v|v.to_str())==Some("r1-bottleneck") {
         if args.len()!=5{return Err("usage: metroflow-qim-trip-report r1-bottleneck R1 T04 G4C OUTPUT_JSON".into());}
         let out=r1_bottleneck::run(Path::new(&args[1]),Path::new(&args[2]),Path::new(&args[3]))?;

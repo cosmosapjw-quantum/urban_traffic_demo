@@ -722,3 +722,7 @@ mod tests {
         assert!(choose(8, "work").is_err());
     }
 }
+
+#[path="sector_path.rs"]
+mod sector_path;
+pub(super) fn path_run(a:&[String])->R<()> {sector_path::run(a)}

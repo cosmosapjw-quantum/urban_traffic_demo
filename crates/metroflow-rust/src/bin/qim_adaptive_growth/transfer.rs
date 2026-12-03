@@ -129,7 +129,7 @@ pub fn excess(v: &Value) -> R<f64> {
 // The snapshot generator repeats probability normalization. Only a tiny
 // roundoff difference in a numeric leaf is permitted; copy the original law
 // afterward so that the transported law, not an approximate one, is exact.
-fn law_roundoff(a: &Value, b: &Value) -> bool {
+pub(super) fn law_roundoff(a: &Value, b: &Value) -> bool {
     match (a, b) {
         (Value::Number(x), Value::Number(y)) => {
             let (Some(x), Some(y)) = (x.as_f64(), y.as_f64()) else {
