@@ -74,6 +74,112 @@ fn from_record(v: &[Site], record: &Value) -> R<Vec<[i64; 2]>> {
         })
         .collect()
 }
+fn cert_int(v: &Value) -> R<i64> {
+    v.as_i64().ok_or("certificate exact integer".into())
+}
+fn verify_certificate(s: &[Site], x: &[[i64; 2]], name: &str, c: &Value) -> R<()> {
+    feasible(s, x, BUD)?;
+    let lex = match name {
+        "lex_area" => true,
+        "score_only" => false,
+        _ => return Err("unknown land policy".into()),
+    };
+    let (m, u, t) = objective(s, x);
+    let bound = cut(s, BUD);
+    let scale = if lex {
+        1 + BUD.iter().sum::<i64>() * 2030
+    } else {
+        1
+    };
+    let a = if lex { area_units(s, x)? } else { 0 };
+    if lex {
+        require(
+            cert_int(&c["score_scale"])? == scale
+                && cert_int(&c["area_scale"])? == AREA_SCALE
+                && cert_int(&c["area_units"])? == a,
+            "area certificate fields",
+        )?;
+    }
+    let expected = scale
+        .checked_mul(Q * m - u)
+        .and_then(|v| v.checked_add(a))
+        .ok_or("certificate cost overflow")?;
+    require(
+        m == bound
+            && cert_int(&c["flow"])? == m
+            && cert_int(&c["cut"])? == bound
+            && cert_int(&c["score"])? == u
+            && cert_int(&c["min_cost"])? == expected,
+        "certificate objective",
+    )?;
+    let n = s.len() + 4;
+    let sink = n - 1;
+    let pi = c["potentials"]
+        .as_array()
+        .ok_or("certificate potential array")?
+        .iter()
+        .map(cert_int)
+        .collect::<R<Vec<_>>>()?;
+    require(
+        pi.len() == n && pi[0] == 0 && pi.iter().all(|&p| p >= 0),
+        "certificate potential domain",
+    )?;
+    let mut arcs = 0i64;
+    let mut minrc = i128::MAX;
+    let mut arc = |from: usize, to: usize, cap: i64, flow: i64, cost: i64| -> R<()> {
+        require(0 <= flow && flow <= cap, "certificate flow domain")?;
+        let rc = (cost as i128) + (pi[from] as i128) - (pi[to] as i128);
+        if flow < cap {
+            require(rc >= 0, "negative forward reduced cost")?;
+            arcs += 1;
+            minrc = minrc.min(rc);
+        }
+        if flow > 0 {
+            require(-rc >= 0, "negative reverse reduced cost")?;
+            arcs += 1;
+            minrc = minrc.min(-rc);
+        }
+        Ok(())
+    };
+    arc(0, 1, BUD[0], t[0], 0)?;
+    arc(0, 2, BUD[1], t[1], 0)?;
+    for (idx, (site, v)) in s.iter().zip(x).enumerate() {
+        for g in 0..2 {
+            let cost = scale
+                .checked_mul(Q - site.score[g])
+                .and_then(|w| {
+                    w.checked_add(if lex {
+                        area_cost(site.density).ok()?
+                    } else {
+                        0
+                    })
+                })
+                .ok_or("certificate edge cost")?;
+            arc(g + 1, idx + 3, site.cap[g], v[g], cost)?;
+        }
+        arc(idx + 3, sink, site.reserve, v[0] + v[1], 0)?;
+    }
+    let aug = cert_int(&c["augmentations"])?;
+    require(
+        cert_int(&c["residual_arcs"])? == arcs
+            && cert_int(&c["min_reduced_cost"])? as i128 == if arcs > 0 { minrc } else { 0 },
+        "certificate residual census",
+    )?;
+    require(
+        (m == 0 && aug == 0) || (m > 0 && aug >= 1 && aug <= m),
+        "augmentation count domain",
+    )?;
+    Ok(())
+}
+fn validate_record(v: &[Site], a: &Value) -> R<Vec<[i64; 2]>> {
+    let x = from_record(v, a)?;
+    require(
+        allocation_record(v, &x, string(&a["policy"])?, a["certificate"].clone())? == *a,
+        "persistent allocation ledger mismatch",
+    )?;
+    verify_certificate(v, &x, string(&a["policy"])?, &a["certificate"])?;
+    Ok(x)
+}
 pub(super) fn consume(
     src: &Source,
     e: &Value,
@@ -83,11 +189,7 @@ pub(super) fn consume(
 ) -> R<(Stock, Stock)> {
     // Recompute eligibility and persistent reserve, not only hash the declaration.
     let v = persistent_sites(src, snap, e, origin)?;
-    let x = from_record(&v, a)?;
-    require(
-        allocation_record(&v, &x, string(&a["policy"])?, a["certificate"].clone())? == *a,
-        "persistent allocation ledger mismatch",
-    )?;
+    let x = validate_record(&v, a)?;
     let mut j = map(e, "jobs_by_block")?;
     let mut s = map(e, "service_opportunities_by_block")?;
     let base = indexed(origin)?;
@@ -398,4 +500,43 @@ pub(super) fn run(a: &[String]) -> R<()> {
         "reference_cost_s":anchor,"initial_rate":initial_rate,"arms":arms,"elapsed_s":start.elapsed().as_secs_f64()}),
     )?;
     require(passed, "incomplete lexland campaign; retained raw")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn reject_forged_flow_certificate() {
+        let s = [Site {
+            id: "a".into(),
+            job: 1,
+            service: 1,
+            capacity: 3,
+            reserve: 2,
+            area_m2: 1000.,
+            density: 450.,
+            cap: [1, 1],
+            score: [Q, Q],
+            requested: [1, 1],
+            completed: [1, 1],
+        }];
+        let (x, c) = solve_lex(&s, BUD).unwrap();
+        let mut a = allocation_record(&s, &x, "lex_area", c).unwrap();
+        assert!(validate_record(&s, &a).is_ok());
+        let valid = a.clone();
+        a["certificate"]["min_cost"] = json!(0);
+        assert!(
+            validate_record(&s, &a).is_err(),
+            "forged objective certificate"
+        );
+        let mut a = valid.clone();
+        a["certificate"]["potentials"][0] = json!(1);
+        assert!(validate_record(&s, &a).is_err());
+        let mut a = valid.clone();
+        a["certificate"]["score_scale"] = json!(1);
+        assert!(validate_record(&s, &a).is_err());
+        let mut a = valid;
+        a["certificate"]["residual_arcs"] = json!(0);
+        assert!(validate_record(&s, &a).is_err());
+    }
 }

@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "new_actual_days": 4,
+  "byte_equal_files": 20,
+  "compared_files": 28,
+  "state_digest_equal_days": 2,
+  "scientific_fields_equal": true,
+  "provenance_links_verified": true,
+  "rows": [
+    {
+      "policy": "score_only",
+      "epoch": 13,
+      "byte_equal_files": 7,
+      "state_digest_set_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "policy": "score_only",
+      "epoch": 14,
+      "byte_equal_files": 3,
+      "state_digest_set_equal": false,
+      "scientific_fields_equal": true
+    },
+    {
+      "policy": "lex_area",
+      "epoch": 13,
+      "byte_equal_files": 7,
+      "state_digest_set_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "policy": "lex_area",
+      "epoch": 14,
+      "byte_equal_files": 3,
+      "state_digest_set_equal": false,
+      "scientific_fields_equal": true
+    }
+  ]
+}
