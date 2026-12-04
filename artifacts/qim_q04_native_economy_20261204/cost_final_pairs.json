@@ -1,0 +1,17 @@
+[
+  {
+    "label": "pair_1",
+    "control": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/clone_1",
+    "candidate": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/reuse_1"
+  },
+  {
+    "label": "pair_2",
+    "control": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/clone_2",
+    "candidate": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/reuse_2"
+  },
+  {
+    "label": "pair_3",
+    "control": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/clone_3",
+    "candidate": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/reuse_3"
+  }
+]

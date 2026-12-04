@@ -1,0 +1,497 @@
+{
+  "schema": "metroflow_c08_resource_evidence_v1",
+  "same_binary_sha256": "c304515ccbffd80239670afb349aa81dab3b5ee959eac05eb189136d89b9c004",
+  "host_scope": "shared host; our city runs serialized; per-run loadavg/environment and CPU/RSS recorded; three alternating pairs, descriptive not inferential statistics",
+  "paired_cost": {
+    "median_candidate_simulation_s": 65.19682148700001,
+    "median_control_simulation_s": 70.2521694180001,
+    "median_paired_candidate_over_control": 0.9290920857172786,
+    "pairs": [
+      {
+        "candidate": {
+          "external_system_s": 0.38,
+          "external_user_s": 68.35,
+          "external_wall_s": 68.75,
+          "internal_wall_s": 68.728202732,
+          "max_rss_bytes": 658255872,
+          "preview_workspace": {
+            "accepted": 42550,
+            "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+            "deep_clones": 1,
+            "evictions": 0,
+            "max_candidate_backing_bytes": 1376936,
+            "max_retained_backing_bytes": 1376936,
+            "refreshes": 64009,
+            "rejected": 21460,
+            "retained_backing_bytes": 1363960,
+            "retention_cap_bytes": 67108864,
+            "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+            "snapshots": 64010,
+            "state_header_bytes": 184,
+            "storage": "reuse"
+          },
+          "report_sha256": "58357bd4fd2e9486b41e0ff24c85dd63fd8f04c59d0903e066f182a921a3c4f4",
+          "run_path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/reuse_1",
+          "run_receipt_sha256": "ed4d02d78970f96e01a910e65d0ac954baec064716cb8e661bab886783c5c0ce",
+          "simulation_s": 64.62993737800004
+        },
+        "candidate_over_control": 0.9290920857172786,
+        "control": {
+          "external_system_s": 0.35,
+          "external_user_s": 73.29,
+          "external_wall_s": 73.66,
+          "internal_wall_s": 73.632257755,
+          "max_rss_bytes": 657616896,
+          "preview_workspace": {
+            "accepted": 42550,
+            "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+            "deep_clones": 64010,
+            "evictions": 0,
+            "max_candidate_backing_bytes": 0,
+            "max_retained_backing_bytes": 0,
+            "refreshes": 0,
+            "rejected": 21460,
+            "retained_backing_bytes": 0,
+            "retention_cap_bytes": 67108864,
+            "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+            "snapshots": 64010,
+            "state_header_bytes": 184,
+            "storage": "clone"
+          },
+          "report_sha256": "575a9a3327ab42f2d8b25cd966d1cb703fb4c4a8a78905e8b03f1692a1ba321f",
+          "run_path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/clone_1",
+          "run_receipt_sha256": "b42571d7630eb26590bbb9fa431e5419dfad1cba5f4d754ba405f2c11d57aa3b",
+          "simulation_s": 69.56246681199998
+        },
+        "label": "pair_1"
+      },
+      {
+        "candidate": {
+          "external_system_s": 0.37,
+          "external_user_s": 69.82,
+          "external_wall_s": 70.22,
+          "internal_wall_s": 70.191889195,
+          "max_rss_bytes": 658137088,
+          "preview_workspace": {
+            "accepted": 42550,
+            "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+            "deep_clones": 1,
+            "evictions": 0,
+            "max_candidate_backing_bytes": 1376936,
+            "max_retained_backing_bytes": 1376936,
+            "refreshes": 64009,
+            "rejected": 21460,
+            "retained_backing_bytes": 1363960,
+            "retention_cap_bytes": 67108864,
+            "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+            "snapshots": 64010,
+            "state_header_bytes": 184,
+            "storage": "reuse"
+          },
+          "report_sha256": "e4cffd2941b098b6f69645874ac00514d9e40d96da1e6d3c74fc9646eddc10e5",
+          "run_path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/reuse_2",
+          "run_receipt_sha256": "f3543e2eb0796c35f694e7b67626a1e41746656e0d3639f37cbd7b6d07065abd",
+          "simulation_s": 66.08983332399991
+        },
+        "candidate_over_control": 0.9401918371579714,
+        "control": {
+          "external_system_s": 0.38,
+          "external_user_s": 74.24,
+          "external_wall_s": 74.64,
+          "internal_wall_s": 74.605358154,
+          "max_rss_bytes": 658231296,
+          "preview_workspace": {
+            "accepted": 42550,
+            "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+            "deep_clones": 64010,
+            "evictions": 0,
+            "max_candidate_backing_bytes": 0,
+            "max_retained_backing_bytes": 0,
+            "refreshes": 0,
+            "rejected": 21460,
+            "retained_backing_bytes": 0,
+            "retention_cap_bytes": 67108864,
+            "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+            "snapshots": 64010,
+            "state_header_bytes": 184,
+            "storage": "clone"
+          },
+          "report_sha256": "55e7a3ef537eb00b41d8aaff7d172f56ad001717e960acea9d3e28d85ff00b3d",
+          "run_path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/clone_2",
+          "run_receipt_sha256": "f20e58ba2f8107ee8ccd199016940efa724000bf145260942e00027a5f041e02",
+          "simulation_s": 70.29398758000009
+        },
+        "label": "pair_2"
+      },
+      {
+        "candidate": {
+          "external_system_s": 0.38,
+          "external_user_s": 69.05,
+          "external_wall_s": 69.45,
+          "internal_wall_s": 69.417641106,
+          "max_rss_bytes": 658804736,
+          "preview_workspace": {
+            "accepted": 42550,
+            "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+            "deep_clones": 1,
+            "evictions": 0,
+            "max_candidate_backing_bytes": 1376936,
+            "max_retained_backing_bytes": 1376936,
+            "refreshes": 64009,
+            "rejected": 21460,
+            "retained_backing_bytes": 1363960,
+            "retention_cap_bytes": 67108864,
+            "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+            "snapshots": 64010,
+            "state_header_bytes": 184,
+            "storage": "reuse"
+          },
+          "report_sha256": "2312efa1759572505f6d315260c8b706921a8efffad34ef1e82420329d9cbd67",
+          "run_path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/reuse_3",
+          "run_receipt_sha256": "ef454872fcea95b4e1e86c027b7725af3b1f5dd63edcf94a96296bae1408fb2d",
+          "simulation_s": 65.19682148700001
+        },
+        "candidate_over_control": 0.9280399740978704,
+        "control": {
+          "external_system_s": 0.42,
+          "external_user_s": 74.22,
+          "external_wall_s": 74.68,
+          "internal_wall_s": 74.644787862,
+          "max_rss_bytes": 658722816,
+          "preview_workspace": {
+            "accepted": 42550,
+            "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+            "deep_clones": 64010,
+            "evictions": 0,
+            "max_candidate_backing_bytes": 0,
+            "max_retained_backing_bytes": 0,
+            "refreshes": 0,
+            "rejected": 21460,
+            "retained_backing_bytes": 0,
+            "retention_cap_bytes": 67108864,
+            "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+            "snapshots": 64010,
+            "state_header_bytes": 184,
+            "storage": "clone"
+          },
+          "report_sha256": "e3dc9f14b3e68c392039b6827fd03b3785add67edeb3cba941f2c22f7c872a87",
+          "run_path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/clone_3",
+          "run_receipt_sha256": "9193e6e9a22d3e1ad76f4e4d44d9171118a95df3422d621f7935f1f73488cf69",
+          "simulation_s": 70.2521694180001
+        },
+        "label": "pair_3"
+      }
+    ],
+    "schema": "metroflow_qim_paired_cost_v1",
+    "scope": "descriptive matched-input same-binary continuation timings; no universal speedup claim"
+  },
+  "parallel_4": {
+    "simulation_s": 68.18520614600003,
+    "measurement": {
+      "max_rss_bytes": 658108416,
+      "system_s": 6.56,
+      "user_s": 79.05,
+      "wall_s": 72.4
+    },
+    "workspace": {
+      "accepted": 42550,
+      "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+      "deep_clones": 1,
+      "evictions": 0,
+      "max_candidate_backing_bytes": 1376936,
+      "max_retained_backing_bytes": 1376936,
+      "refreshes": 64009,
+      "rejected": 21460,
+      "retained_backing_bytes": 1363960,
+      "retention_cap_bytes": 67108864,
+      "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+      "snapshots": 64010,
+      "state_header_bytes": 184,
+      "storage": "parallel"
+    }
+  },
+  "observer_runs": [
+    {
+      "kind": "sq",
+      "mode": "serial",
+      "elapsed_monotonic_s": 0.03206113,
+      "measurement": {
+        "max_rss_bytes": 9388032,
+        "system_s": 0.0,
+        "user_s": 0.02,
+        "wall_s": 0.03
+      },
+      "native_work": {
+        "capacity": {
+          "accelerated_streams": 686,
+          "capacity_streams": 742,
+          "certified_pairs": 641161,
+          "classification_pairs": 74215,
+          "maximum_pairs": 0,
+          "original_window_pairs": 715376,
+          "reference_streams": 56,
+          "signal_segments": 765336,
+          "signalled_streams": 56
+        },
+        "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+        "maximum_policy": "direct scan of every violating stream; all pairs charged",
+        "reference": false,
+        "schema": "qim-invariants-native-v1",
+        "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+        "threads": 1
+      },
+      "report_sha256": "ffbb79d339a2f170bf132007332bf98b55c1af391afd9434550538e31176c6a6"
+    },
+    {
+      "kind": "sq",
+      "mode": "parallel",
+      "elapsed_monotonic_s": 0.018882347,
+      "measurement": {
+        "max_rss_bytes": 9699328,
+        "system_s": 0.0,
+        "user_s": 0.02,
+        "wall_s": 0.01
+      },
+      "native_work": {
+        "capacity": {
+          "accelerated_streams": 686,
+          "capacity_streams": 742,
+          "certified_pairs": 641161,
+          "classification_pairs": 74215,
+          "maximum_pairs": 0,
+          "original_window_pairs": 715376,
+          "reference_streams": 56,
+          "signal_segments": 765336,
+          "signalled_streams": 56
+        },
+        "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+        "maximum_policy": "direct scan of every violating stream; all pairs charged",
+        "reference": false,
+        "schema": "qim-invariants-native-v1",
+        "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+        "threads": 4
+      },
+      "report_sha256": "97a6d8b1d2d773556aa1bb0dd24dd97c918dc5b68ae2008e828bdf0ca4deb159"
+    },
+    {
+      "kind": "sq",
+      "mode": "reference",
+      "elapsed_monotonic_s": 0.030770473,
+      "measurement": {
+        "max_rss_bytes": 9084928,
+        "system_s": 0.0,
+        "user_s": 0.02,
+        "wall_s": 0.03
+      },
+      "native_work": {
+        "capacity": {
+          "accelerated_streams": 0,
+          "capacity_streams": 742,
+          "certified_pairs": 0,
+          "classification_pairs": 715376,
+          "maximum_pairs": 0,
+          "original_window_pairs": 715376,
+          "reference_streams": 742,
+          "signal_segments": 765336,
+          "signalled_streams": 56
+        },
+        "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+        "maximum_policy": "direct scan of every violating stream; all pairs charged",
+        "reference": true,
+        "schema": "qim-invariants-native-v1",
+        "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+        "threads": 1
+      },
+      "report_sha256": "f932d9661b2e0c0e2fa7d259bf9691f5999bf90e6f58810082d44ea7aa15f007"
+    },
+    {
+      "kind": "kw",
+      "mode": "serial",
+      "elapsed_monotonic_s": 0.031800448,
+      "measurement": {
+        "max_rss_bytes": 9363456,
+        "system_s": 0.0,
+        "user_s": 0.02,
+        "wall_s": 0.03
+      },
+      "native_work": {
+        "capacity": {
+          "accelerated_streams": 686,
+          "capacity_streams": 742,
+          "certified_pairs": 596985,
+          "classification_pairs": 70210,
+          "maximum_pairs": 0,
+          "original_window_pairs": 667195,
+          "reference_streams": 56,
+          "signal_segments": 789703,
+          "signalled_streams": 56
+        },
+        "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+        "maximum_policy": "direct scan of every violating stream; all pairs charged",
+        "reference": false,
+        "schema": "qim-invariants-native-v1",
+        "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+        "threads": 1
+      },
+      "report_sha256": "804afb5a97e77f5c9faab9959516acb0625dc07089b7177591e834a7b6e1be29"
+    },
+    {
+      "kind": "kw",
+      "mode": "parallel",
+      "elapsed_monotonic_s": 0.018976585,
+      "measurement": {
+        "max_rss_bytes": 9445376,
+        "system_s": 0.0,
+        "user_s": 0.02,
+        "wall_s": 0.01
+      },
+      "native_work": {
+        "capacity": {
+          "accelerated_streams": 686,
+          "capacity_streams": 742,
+          "certified_pairs": 596985,
+          "classification_pairs": 70210,
+          "maximum_pairs": 0,
+          "original_window_pairs": 667195,
+          "reference_streams": 56,
+          "signal_segments": 789703,
+          "signalled_streams": 56
+        },
+        "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+        "maximum_policy": "direct scan of every violating stream; all pairs charged",
+        "reference": false,
+        "schema": "qim-invariants-native-v1",
+        "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+        "threads": 4
+      },
+      "report_sha256": "599d42cd814e3a7dba322b3ab400989c64ee05f4625f915ad7b39a2c4df55ed1"
+    },
+    {
+      "kind": "kw",
+      "mode": "reference",
+      "elapsed_monotonic_s": 0.030450529,
+      "measurement": {
+        "max_rss_bytes": 9203712,
+        "system_s": 0.0,
+        "user_s": 0.02,
+        "wall_s": 0.02
+      },
+      "native_work": {
+        "capacity": {
+          "accelerated_streams": 0,
+          "capacity_streams": 742,
+          "certified_pairs": 0,
+          "classification_pairs": 667195,
+          "maximum_pairs": 0,
+          "original_window_pairs": 667195,
+          "reference_streams": 742,
+          "signal_segments": 789703,
+          "signalled_streams": 56
+        },
+        "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+        "maximum_policy": "direct scan of every violating stream; all pairs charged",
+        "reference": true,
+        "schema": "qim-invariants-native-v1",
+        "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+        "threads": 1
+      },
+      "report_sha256": "90f3d83931a611704fbc82489a1d6b6a794f8144aa2e4bf7f2c4ba0e00dd3350"
+    },
+    {
+      "kind": "pq",
+      "mode": "serial",
+      "elapsed_monotonic_s": 0.025027014,
+      "measurement": {
+        "max_rss_bytes": 9945088,
+        "system_s": 0.0,
+        "user_s": 0.01,
+        "wall_s": 0.02
+      },
+      "native_work": {
+        "capacity": {
+          "accelerated_streams": 686,
+          "capacity_streams": 742,
+          "certified_pairs": 709718,
+          "classification_pairs": 83758,
+          "maximum_pairs": 0,
+          "original_window_pairs": 793476,
+          "reference_streams": 56,
+          "signal_segments": 547415,
+          "signalled_streams": 56
+        },
+        "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+        "maximum_policy": "direct scan of every violating stream; all pairs charged",
+        "reference": false,
+        "schema": "qim-invariants-native-v1",
+        "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+        "threads": 1
+      },
+      "report_sha256": "e1f9df78c5d76435f331140625f8db40220293eb230ca3cebecf3626f3e83a7d"
+    },
+    {
+      "kind": "pq",
+      "mode": "parallel",
+      "elapsed_monotonic_s": 0.017443209,
+      "measurement": {
+        "max_rss_bytes": 10018816,
+        "system_s": 0.0,
+        "user_s": 0.02,
+        "wall_s": 0.01
+      },
+      "native_work": {
+        "capacity": {
+          "accelerated_streams": 686,
+          "capacity_streams": 742,
+          "certified_pairs": 709718,
+          "classification_pairs": 83758,
+          "maximum_pairs": 0,
+          "original_window_pairs": 793476,
+          "reference_streams": 56,
+          "signal_segments": 547415,
+          "signalled_streams": 56
+        },
+        "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+        "maximum_policy": "direct scan of every violating stream; all pairs charged",
+        "reference": false,
+        "schema": "qim-invariants-native-v1",
+        "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+        "threads": 4
+      },
+      "report_sha256": "26896bf32586d237d09f0b660e7e62062457ca1fa937387149e73f0f9ad0bd69"
+    },
+    {
+      "kind": "pq",
+      "mode": "reference",
+      "elapsed_monotonic_s": 0.024429365,
+      "measurement": {
+        "max_rss_bytes": 9584640,
+        "system_s": 0.0,
+        "user_s": 0.02,
+        "wall_s": 0.02
+      },
+      "native_work": {
+        "capacity": {
+          "accelerated_streams": 0,
+          "capacity_streams": 742,
+          "certified_pairs": 0,
+          "classification_pairs": 793476,
+          "maximum_pairs": 0,
+          "original_window_pairs": 793476,
+          "reference_streams": 742,
+          "signal_segments": 547415,
+          "signalled_streams": 56
+        },
+        "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+        "maximum_policy": "direct scan of every violating stream; all pairs charged",
+        "reference": true,
+        "schema": "qim-invariants-native-v1",
+        "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+        "threads": 1
+      },
+      "report_sha256": "1653793669308392b8c28ba17cf121546c14c456beae60192d103b8e4df084ab"
+    }
+  ],
+  "scientific_equality": "three clone/reuse pairs, parallel copy, and each measured observer variant exact; named execution-only metadata excluded",
+  "adoption": "serial reuse default; four-worker city copying remains explicit opt-in because this tested continuation is slower than serial reuse; case-parallel observer remains available",
+  "limits": "allocation traffic and private retention are not RSS bounds; constant-rate count improvement does not remove signal/storage costs or quadratic worst-case fallbacks; small native reference samples can be faster than certified mode"
+}

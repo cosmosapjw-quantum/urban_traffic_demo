@@ -1,0 +1,32 @@
+{
+  "compared_leaves": 12,
+  "difference_count": 0,
+  "differences": [],
+  "equal": true,
+  "execution_fields_excluded": [
+    {
+      "left": {
+        "serialized_bytes": 613,
+        "type": "object"
+      },
+      "path": [
+        "native_work"
+      ],
+      "right": {
+        "serialized_bytes": 613,
+        "type": "object"
+      }
+    }
+  ],
+  "left": {
+    "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_final_runs/kw_serial/report.json",
+    "sha256": "804afb5a97e77f5c9faab9959516acb0625dc07089b7177591e834a7b6e1be29"
+  },
+  "number_equality": "integer versus float preserved; float bits exact; no tolerance",
+  "profile": "observer",
+  "right": {
+    "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_final_runs/kw_parallel/report.json",
+    "sha256": "599d42cd814e3a7dba322b3ab400989c64ee05f4625f915ad7b39a2c4df55ed1"
+  },
+  "schema": "metroflow_qim_exact_compare_v1"
+}

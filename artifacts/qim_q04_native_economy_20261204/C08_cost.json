@@ -1,0 +1,183 @@
+{
+  "median_candidate_simulation_s": 65.19682148700001,
+  "median_control_simulation_s": 70.2521694180001,
+  "median_paired_candidate_over_control": 0.9290920857172786,
+  "pairs": [
+    {
+      "candidate": {
+        "external_system_s": 0.38,
+        "external_user_s": 68.35,
+        "external_wall_s": 68.75,
+        "internal_wall_s": 68.728202732,
+        "max_rss_bytes": 658255872,
+        "preview_workspace": {
+          "accepted": 42550,
+          "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+          "deep_clones": 1,
+          "evictions": 0,
+          "max_candidate_backing_bytes": 1376936,
+          "max_retained_backing_bytes": 1376936,
+          "refreshes": 64009,
+          "rejected": 21460,
+          "retained_backing_bytes": 1363960,
+          "retention_cap_bytes": 67108864,
+          "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+          "snapshots": 64010,
+          "state_header_bytes": 184,
+          "storage": "reuse"
+        },
+        "report_sha256": "58357bd4fd2e9486b41e0ff24c85dd63fd8f04c59d0903e066f182a921a3c4f4",
+        "run_path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/reuse_1",
+        "run_receipt_sha256": "ed4d02d78970f96e01a910e65d0ac954baec064716cb8e661bab886783c5c0ce",
+        "simulation_s": 64.62993737800004
+      },
+      "candidate_over_control": 0.9290920857172786,
+      "control": {
+        "external_system_s": 0.35,
+        "external_user_s": 73.29,
+        "external_wall_s": 73.66,
+        "internal_wall_s": 73.632257755,
+        "max_rss_bytes": 657616896,
+        "preview_workspace": {
+          "accepted": 42550,
+          "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+          "deep_clones": 64010,
+          "evictions": 0,
+          "max_candidate_backing_bytes": 0,
+          "max_retained_backing_bytes": 0,
+          "refreshes": 0,
+          "rejected": 21460,
+          "retained_backing_bytes": 0,
+          "retention_cap_bytes": 67108864,
+          "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+          "snapshots": 64010,
+          "state_header_bytes": 184,
+          "storage": "clone"
+        },
+        "report_sha256": "575a9a3327ab42f2d8b25cd966d1cb703fb4c4a8a78905e8b03f1692a1ba321f",
+        "run_path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/clone_1",
+        "run_receipt_sha256": "b42571d7630eb26590bbb9fa431e5419dfad1cba5f4d754ba405f2c11d57aa3b",
+        "simulation_s": 69.56246681199998
+      },
+      "label": "pair_1"
+    },
+    {
+      "candidate": {
+        "external_system_s": 0.37,
+        "external_user_s": 69.82,
+        "external_wall_s": 70.22,
+        "internal_wall_s": 70.191889195,
+        "max_rss_bytes": 658137088,
+        "preview_workspace": {
+          "accepted": 42550,
+          "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+          "deep_clones": 1,
+          "evictions": 0,
+          "max_candidate_backing_bytes": 1376936,
+          "max_retained_backing_bytes": 1376936,
+          "refreshes": 64009,
+          "rejected": 21460,
+          "retained_backing_bytes": 1363960,
+          "retention_cap_bytes": 67108864,
+          "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+          "snapshots": 64010,
+          "state_header_bytes": 184,
+          "storage": "reuse"
+        },
+        "report_sha256": "e4cffd2941b098b6f69645874ac00514d9e40d96da1e6d3c74fc9646eddc10e5",
+        "run_path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/reuse_2",
+        "run_receipt_sha256": "f3543e2eb0796c35f694e7b67626a1e41746656e0d3639f37cbd7b6d07065abd",
+        "simulation_s": 66.08983332399991
+      },
+      "candidate_over_control": 0.9401918371579714,
+      "control": {
+        "external_system_s": 0.38,
+        "external_user_s": 74.24,
+        "external_wall_s": 74.64,
+        "internal_wall_s": 74.605358154,
+        "max_rss_bytes": 658231296,
+        "preview_workspace": {
+          "accepted": 42550,
+          "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+          "deep_clones": 64010,
+          "evictions": 0,
+          "max_candidate_backing_bytes": 0,
+          "max_retained_backing_bytes": 0,
+          "refreshes": 0,
+          "rejected": 21460,
+          "retained_backing_bytes": 0,
+          "retention_cap_bytes": 67108864,
+          "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+          "snapshots": 64010,
+          "state_header_bytes": 184,
+          "storage": "clone"
+        },
+        "report_sha256": "55e7a3ef537eb00b41d8aaff7d172f56ad001717e960acea9d3e28d85ff00b3d",
+        "run_path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/clone_2",
+        "run_receipt_sha256": "f20e58ba2f8107ee8ccd199016940efa724000bf145260942e00027a5f041e02",
+        "simulation_s": 70.29398758000009
+      },
+      "label": "pair_2"
+    },
+    {
+      "candidate": {
+        "external_system_s": 0.38,
+        "external_user_s": 69.05,
+        "external_wall_s": 69.45,
+        "internal_wall_s": 69.417641106,
+        "max_rss_bytes": 658804736,
+        "preview_workspace": {
+          "accepted": 42550,
+          "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+          "deep_clones": 1,
+          "evictions": 0,
+          "max_candidate_backing_bytes": 1376936,
+          "max_retained_backing_bytes": 1376936,
+          "refreshes": 64009,
+          "rejected": 21460,
+          "retained_backing_bytes": 1363960,
+          "retention_cap_bytes": 67108864,
+          "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+          "snapshots": 64010,
+          "state_header_bytes": 184,
+          "storage": "reuse"
+        },
+        "report_sha256": "2312efa1759572505f6d315260c8b706921a8efffad34ef1e82420329d9cbd67",
+        "run_path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/reuse_3",
+        "run_receipt_sha256": "ef454872fcea95b4e1e86c027b7725af3b1f5dd63edcf94a96296bae1408fb2d",
+        "simulation_s": 65.19682148700001
+      },
+      "candidate_over_control": 0.9280399740978704,
+      "control": {
+        "external_system_s": 0.42,
+        "external_user_s": 74.22,
+        "external_wall_s": 74.68,
+        "internal_wall_s": 74.644787862,
+        "max_rss_bytes": 658722816,
+        "preview_workspace": {
+          "accepted": 42550,
+          "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+          "deep_clones": 64010,
+          "evictions": 0,
+          "max_candidate_backing_bytes": 0,
+          "max_retained_backing_bytes": 0,
+          "refreshes": 0,
+          "rejected": 21460,
+          "retained_backing_bytes": 0,
+          "retention_cap_bytes": 67108864,
+          "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+          "snapshots": 64010,
+          "state_header_bytes": 184,
+          "storage": "clone"
+        },
+        "report_sha256": "e3dc9f14b3e68c392039b6827fd03b3785add67edeb3cba941f2c22f7c872a87",
+        "run_path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs/clone_3",
+        "run_receipt_sha256": "9193e6e9a22d3e1ad76f4e4d44d9171118a95df3422d621f7935f1f73488cf69",
+        "simulation_s": 70.2521694180001
+      },
+      "label": "pair_3"
+    }
+  ],
+  "schema": "metroflow_qim_paired_cost_v1",
+  "scope": "descriptive matched-input same-binary continuation timings; no universal speedup claim"
+}
