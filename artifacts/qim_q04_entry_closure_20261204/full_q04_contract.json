@@ -1,0 +1,272 @@
+{
+  "schema": "metroflow-full-q04-completion-contract-v1",
+  "authority": {
+    "base": "1494306f41ff97a7d9a724789f0cb6aeb5807722",
+    "r01": "27ad2bf282f602b31b48c62b32ebd6cc7a170a49",
+    "plan": "docs/qim/PLAN.json",
+    "ssot": "docs/qim/RESEARCH_SSOT_KO.md",
+    "original_scope": "synthetic explanatory 100k QIM/LUTI, no external-data learning"
+  },
+  "objective": "Complete Q04 induced demand, calibrated growth and long lagged LUTI within the implemented synthetic model. Entry-only PASS is insufficient.",
+  "provenance_rule": "Pin actual source, all input/state/calibration hashes, native binary SHA256, argv and resources for every consumed result. Never relabel historical runs as new-law runs.",
+  "laws": {
+    "growth": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors",
+    "infrastructure": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off",
+    "definition": "Routing refreshes are causal physical boundaries; enroute-on remains outside this new clock's domain."
+  },
+  "model": {
+    "epoch_s": 604800,
+    "representative_day_s": 86400,
+    "growth_rule": "B allocation, with endogenous calibrated nonnegative requested inflow",
+    "residential_inflow_per_epoch": {
+      "baseline": 1000,
+      "range": [
+        500,
+        1500
+      ],
+      "continuous": "1000*(.5+1/(1+exp((Wprev-Wstar)/theta_growth_s)))",
+      "requested": "nearest integer (Rust round, nonnegative ties upward)",
+      "W": "full-denominator WORK-purpose person cost from own prior completed day; all-failed observation=86400s; zero requests=missing",
+      "missing": "retain previous requested growth, initialized1000",
+      "anchor": "required finite work-cost baseline Wstar from newly executed pre-intervention source; missing baseline blocks this campaign calibration; subsequent missing observations keep previous request and never reanchor"
+    },
+    "rate": "(1-alpha)*r+alpha*(r0/2+r0/(1+exp((C-Cstar)/theta_s)))",
+    "cost": "completed service cost plus86400s per uncompleted request divided by all service requests; missing observations freeze rate",
+    "r0": "weekday0.15; weekend0.4",
+    "reference": "common pre-intervention completed baseline; never arm-specific recentering",
+    "scope_limits": [
+      "one representative actual day per7-day slow epoch, not continuous182-day transport",
+      "synthetic target calibration, not empirical prediction",
+      "persistent equal-incremental-footprint economic model remains distinct from housing controller; no invented full floor inventory",
+      "finite executions and conditional response bounds, not global urban equilibrium"
+    ]
+  },
+  "calibration": {
+    "declared_before_new_outcomes": true,
+    "targets": {
+      "cost_offset_s": 7200,
+      "low_cost_response_over_r0": 1.25,
+      "high_cost_response_over_r0": 0.75,
+      "rate_memory_half_life_epochs": 1,
+      "synthetic_laboratory_anchor_s": 43200,
+      "application_rule": "Fit the translation-invariant response scale on laboratory costs36000/50400s around43200s, then translate its anchor to each measured pre-intervention city baseline; never use a negative physical-cost fixture.",
+      "quantity": "stationary inner service propensity Phi/r0, not one-step next rate",
+      "one_step_from_r0": {
+        "low_cost": 1.125,
+        "high_cost": 0.875
+      }
+    },
+    "solution": {
+      "theta_s": "7200/ln(3)",
+      "alpha": 0.5
+    },
+    "validation": {
+      "heldout_cost_offsets_s": [
+        -14400,
+        -3600,
+        0,
+        3600,
+        14400
+      ],
+      "require": "fit target residuals, held-out boundedness/monotonicity/analytic agreement, nondegenerate alpha/theta recovery and cap nonidentifiability tests",
+      "domain": "All held-out laboratory costs lie in[28800,57600]s; city validation uses actual nonnegative full-denominator costs.",
+      "tolerances": {
+        "rate_absolute": 1e-12,
+        "time_absolute_s": 1e-8,
+        "time_relative": 1e-12,
+        "growth_continuous_absolute_persons": 1e-8,
+        "integer_count": "exact"
+      }
+    },
+    "growth_target": "endogenous requested inflow calibrated to synthetic growth response targets; actual placed and pending constrained by native stock/site capacity",
+    "growth": {
+      "synthetic_laboratory_anchor_s": 43200,
+      "baseline_requested_per_epoch": 1000,
+      "stationary_targets": [
+        {
+          "cost_s": 36000,
+          "growth": 1250
+        },
+        {
+          "cost_s": 50400,
+          "growth": 750
+        }
+      ],
+      "theta_growth_s": "7200/ln(3)",
+      "heldout_costs_s": [
+        28800,
+        39600,
+        43200,
+        46800,
+        57600
+      ],
+      "actual_consumer": "calibrated work-cost response is quantized then supplied to native B housing allocation, with placed+pending closure",
+      "allocation_validation": "independently specified equal-access, insufficient-vacancy, exhausted-site, pending-carry and unequal-score synthetic fixtures test actual native allocation; do not label analytic held-out consistency as empirical predictive validation"
+    }
+  },
+  "long_campaign": {
+    "cases": [
+      "valley_v3",
+      "river_v3",
+      "coastal_v3"
+    ],
+    "initial_epoch": 3,
+    "initial_population": 103000,
+    "epochs": 26,
+    "slow_span_s": 15724800,
+    "choice_update": "native joint mode/destination/time using own previous completed source, temperature7200s",
+    "growth": "calibrated requested inflow in[500,1500] per observed epoch; previous request on missing work observation; valid pending retained",
+    "require": [
+      "native response and integerization",
+      "each epoch own-prior observation/state identity",
+      "complete person/vehicle/purpose/cargo fates",
+      "work/service/stock capacity and pending closure",
+      "all finite bounded outputs; realized and latent demand separately",
+      "all three final grid refinement/replay/restart checks",
+      "26 effective service response observations or explicit FAIL for the predeclared memory premise; record observation mask, N_eff and product(1-alpha)"
+    ],
+    "horizon_basis": "for all observed steps with alpha>=.25: (1-alpha)^26<=.75^26<1e-3; this only bounds retained rate initial-condition weight",
+    "initial_transition": "retain epoch3 physical stock/snapshot, choice factors and receipt latent rate; run fresh selected-law baseline; explicitly bind old/new parameter and reference-cost identities for recalibration. Never label the earlier physical output as selected-law output or silently reset prior latent state."
+  },
+  "sensitivity": {
+    "city": "valley_v3",
+    "own_prior_epochs_each": 3,
+    "one_factor_parameters": [
+      {
+        "alpha": 0.25,
+        "theta_multiplier": 1
+      },
+      {
+        "alpha": 0.75,
+        "theta_multiplier": 1
+      },
+      {
+        "alpha": 0.5,
+        "theta_multiplier": 0.5
+      },
+      {
+        "alpha": 0.5,
+        "theta_multiplier": 2
+      },
+      {
+        "alpha": 0.5,
+        "theta_multiplier": 1,
+        "theta_growth_multiplier": 0.5
+      },
+      {
+        "alpha": 0.5,
+        "theta_multiplier": 1,
+        "theta_growth_multiplier": 2
+      }
+    ],
+    "require": "actual native physical paths, fixed starting source, distinct bound parameters, purpose/fate closure and report response/stock/cost differences; no assumed monotonicity of the full nonlinear city"
+  },
+  "infrastructure_witness": {
+    "city": "valley_v3",
+    "population": "same103000 checkpoint, held fixed",
+    "fixed": "initial mode/time/destination factors and growth; routing is endogenous within the declared departure-only law",
+    "infrastructure": [
+      "bottleneck_thru10",
+      "bottleneck_thru10_crossing2"
+    ],
+    "response": [
+      "frozen r0",
+      "calibrated adaptive rate"
+    ],
+    "epochs": 12,
+    "initial_epoch_index": 0,
+    "late_epoch_indices": [
+      10,
+      11,
+      12
+    ],
+    "reuse": "a deterministic full input/state/config/binary identity may reuse an unchanged fixed arm day; no cost-only or rounded-total reuse",
+    "initial_relief": "Y00(0)-Y10(0)>0 and actual added-crossing vehicle use>0",
+    "induced_actual": "mean_late[(D11-D10)-(D01-D00)]>0 where D is actual requested service persons, and the same interaction for actual road vehicle offers is>0",
+    "partial_rebound": "0<mean_late[Y01-Y11]<Y00(0)-Y10(0)",
+    "forbidden": "latent rate rise alone, confounded unpatched vs bottleneck+crossing contrast, or silently selected late window cannot pass",
+    "initialization": "n=0 completed initial day plus12 lagged updates n=1..12; all four arms initialized to common latent service r0 and identical initial realized demand/choices; H0 andH1 differ only by declared crossing",
+    "common_reference": "Cstar is service cost of newly executed H0A0 n=0 bottleneck-only source at dt5; hash-bound and shared across all arms and fine-grid witness reruns",
+    "Y": {
+      "formula": "sum_c road_ledger_by_class[c][2] + road_ledger_by_class[c][3]",
+      "units": "vehicle-seconds",
+      "meaning": "cumulative source wait plus node-delay occupation over[0,86400); includes unfinished waiting via native ledger; does not include free travel",
+      "separate": "ledger[c][4] is transfer/source hold, reported separately; do not subtract or add to Y"
+    },
+    "finite_grid_stability": "Reevaluate all initial/late-window effect inequalities on5s and2.5s full-day outputs for the exact same saved initial and n10,n11,n12 inputs in allfourarms (identical fixed-arm inputs may share only by fullidentity). Both grids must satisfy all effect signs. This is conditional on the saved5s slow trajectory and is finite-grid evidence, not continuum convergence or a second adaptive trajectory."
+  },
+  "frontier": {
+    "selected": "exchange_j50 from frozen nodewait/gridrank matrix",
+    "minimum_new_epochs": 1,
+    "require": "actual epoch15->16 continuation consumes selected state's completed observations, economic J/S/F stocks, persistent reserve and source identity; maintain feasible max-flow allocation/reserve, no reset or invented land",
+    "historical_evidence": "retain original18-grid and2 selected-finest replay identities; new native completion receipt consumes all required old files without changing them"
+  },
+  "numerics": {
+    "grids_s": [
+      10,
+      5,
+      2.5
+    ],
+    "final_cities": [
+      "valley_v3",
+      "river_v3",
+      "coastal_v3"
+    ],
+    "restart": "fresh process exact retained science/state match; permitted timing/path exclusions enumerated, no scientific route fields excluded while active",
+    "selected_frontier_entry": "unchanged original nodewait objective gain>=3600, fine gain stability, feasible counts, fixed tie order, original12 mean/curve pairs",
+    "slow_restart": "Valley saved full slow epoch13 state is restored in a fresh process and its epoch14 preparation/scientific output matches uninterrupted continuation; full physical final-day restart checked for eachcity.",
+    "full_day_repetitions": 3,
+    "full_repeat_step_s": 5,
+    "refinement": {
+      "horizon_s": {
+        "valley": 28800,
+        "river": 28800,
+        "coastal": 43200
+      },
+      "pairs": [
+        [
+          10,
+          5
+        ],
+        [
+          5,
+          2.5
+        ]
+      ],
+      "mean_fields": [
+        "car_travel_time_s.outward_release_to_completion",
+        "car_travel_time_s.return_release_to_completion",
+        "car_travel_time_s.road_offer_to_exit"
+      ],
+      "mean_rule": "abs(coarse-fine)<=max(1s,.02*fine)",
+      "empty_policy": "outward requires positive completioncount in both; others NA onlybothzero; oneempty/malformed/nonfinite FAIL",
+      "curve": "cumulative hourly sinks bins0..7 forValley/River and0..11 forCoastal, exact orderedcoverage",
+      "denominator": "sameinput dt5full-day sumvehicles.offered",
+      "curve_rule": "maxabsolutedifference<=.02*denominator"
+    },
+    "witness_coverage": "Same three-process dt5 full-day,10/5/2.5 original8h refinement and28800->86400 freshprocessrestart on allfour finaln12 witness arms. Initial/final fixedarm input identity reuse is allowed only with completebinding; active route modeledstate is compared.",
+    "physical_restart_s": 28800,
+    "full_horizon_s": 86400
+  },
+  "resources": {
+    "child_wall_limit_s": 7200,
+    "child_address_space_bytes": 8589934592,
+    "child_rss_limit_bytes": 8589934592,
+    "engine_threads": 1,
+    "max_concurrent_physical_children": 2,
+    "scope": "all attempted work including rejected trials and failed children counted"
+  },
+  "audits": {
+    "theory": "independent adversarial audit at theory-loop close",
+    "coding": "independent code+actual-consumer mutation audit at coding-loop close",
+    "max_productive_correction_rounds_each": 5,
+    "require": "valid controls accepted; mismatched state/source/config, duplicate/missing coverage, bad bounds, wrong objective and changed numeric predicates rejected by the relevant consumer; distinguish equivalent mutants/build/runtime errors"
+  },
+  "completion": {
+    "all_required": true,
+    "stages": "R01-R10 then C01-C10 each committed/pushed with remote SHA equality",
+    "gate": "COMPLETE only if all scientific, provenance, native implementation, physical/resource, refinement/restart and adversarial obligations above pass; otherwise blocked/unresolved with exact cause",
+    "publication": "update Q04 PLAN/SSOT only after gate success; Q05 and main/release separate",
+    "backup": "restore-verified final backup before deletion of provably redundant prior bundles; preserve unique raw/negative/protected chains"
+  }
+}
