@@ -1,0 +1,58 @@
+{
+  "classification": "IMPLEMENTATION_VERIFIED_LOCAL",
+  "city_entry": "PENDING_FRESH_V6_EVIDENCE",
+  "repair_round": 5,
+  "maximum_repair_rounds": 5,
+  "parent_commit": "9e307cdfee62cea5f81bf095f33aec8965f5e5c3",
+  "source_sha256": {
+    "crates/metroflow-rust/src/v1_qim_road.rs": "aae4120af8956c530ec3039c9d330cbb9f550037addeade069f5f69a0ba32d31",
+    "crates/metroflow-rust/src/v1_qim_engine.rs": "e2ae8976535e957349b1698abdc9c3e1379940de30afd8bca22b3a99c313d7d0",
+    "crates/metroflow-rust/src/bin/qim_adaptive_growth/gridrank.rs": "e679a44438c1efae380543bd6409ca65fe5b761504a9cba852dc2d81762a6fc9"
+  },
+  "tests": {
+    "road": {
+      "passed": 16,
+      "failed": 0,
+      "ignored": 0,
+      "exit_code": 0,
+      "log_sha256": "c2d3d1b8a243b0db0930fed2c09cebe13a5e1327abeb9c0b9ff4e1d596719fd9"
+    },
+    "anchors": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "exit_code": 0,
+      "log_sha256": "7ee5e4313c00a438f2792ce176fe68f84f234391a2639a58cd81b6bd997089df"
+    },
+    "events": {
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0,
+      "exit_code": 0,
+      "log_sha256": "d5b39cbf4e4203a26ad6c83b88d2b92bbc45fb363f649f79f3f85d80a09802d7"
+    },
+    "campaign": {
+      "passed": 47,
+      "failed": 0,
+      "ignored": 0,
+      "exit_code": 0,
+      "log_sha256": "a2afe9a2853e8c5ff64cae4e54c717a3529c6c3075f7e84fb44ace9dd2e73abb"
+    }
+  },
+  "release_build": {
+    "exit_code": 0,
+    "log_sha256": "fdf91ad21b0a409f07fdb6b30536f9c7110404e81e55100adb405bec9b733fe9"
+  },
+  "initial_compile_failure": {
+    "exit_code": 101,
+    "classification": "COMPILE_ERROR_SYNTAX_NOT_SCIENTIFIC_RED",
+    "log_sha256": "aa9659ee6814ff68fe0c0ff61ef13c3a35512cc43ba98bfc0f4350f436e460b9"
+  },
+  "native_physical_red": {
+    "exit_code": 101,
+    "classification": "ASSERTION_FAILURE_PHYSICAL_COUNTEREXAMPLE",
+    "log_sha256": "bdd087c262618ffd3eb1ae989329b9d3e58791ce77dc0e4873424134ebb0b6ec"
+  },
+  "actual_inert_cut_green": "bit-identical enter and downstream target; old-events >2.5 s difference retained as control",
+  "independent_review": "repair5_adversary inspected source/proof plus actual16+3+7 logs; no remaining scoped local blocker.47campaign/release verified separately by root."
+}

@@ -63,11 +63,12 @@ pub(super) fn intervals(a: &[String]) -> R<()> {
     Ok(())
 }
 /// Fixed inputs and explicit candidate laws. The default retains the original
-/// causal-source clock; only an exact explicit option selects the event clock.
+/// causal-source clock; event and anchored clocks each require exact selection.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum CandidateClock {
     OuterSteps,
     Events,
+    Anchors,
 }
 #[derive(Clone, Debug)]
 pub(super) struct CandidateSpec {
@@ -80,6 +81,8 @@ impl CandidateSpec {
         "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal";
     pub(super) const EVENT_SHORT: &'static str =
         "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=events";
+    pub(super) const ANCHOR_SHORT: &'static str =
+        "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors";
     const LEGACY_CANONICAL: &'static str = "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;wait_clock=offer;transfers=live";
 
     pub(super) fn from_source(old_spec: &str, requested: Option<&str>) -> R<Self> {
@@ -89,14 +92,17 @@ impl CandidateSpec {
         )?;
         let causal = Self::LEGACY_CANONICAL.replace(";source=event;", ";source=causal;");
         let event_clock = format!("{causal};clock=events");
+        let anchor_clock = format!("{causal};clock=anchors");
         let launch = requested.unwrap_or(Self::SHORT);
         let (clock, canonical) = if launch == Self::SHORT || launch == causal {
             (CandidateClock::OuterSteps, causal)
         } else if launch == Self::EVENT_SHORT || launch == event_clock {
             (CandidateClock::Events, event_clock)
+        } else if launch == Self::ANCHOR_SHORT || launch == anchor_clock {
+            (CandidateClock::Anchors, anchor_clock)
         } else {
             return Err(
-                "candidate spec must be an exact frozen causal law, optionally clock=events, without mm"
+                "candidate spec must be an exact frozen causal law, optionally clock=events or clock=anchors, without mm"
                     .into(),
             );
         };
@@ -116,23 +122,32 @@ impl CandidateSpec {
         match self.clock {
             CandidateClock::OuterSteps => "outer_steps",
             CandidateClock::Events => "events",
+            CandidateClock::Anchors => "anchors",
         }
     }
     pub(super) fn required_model_identity_tokens(&self) -> &'static [&'static str] {
         match self.clock {
             CandidateClock::OuterSteps => &["+source-causal-v1"],
             CandidateClock::Events => &["+source-causal-v1", "+clock-events-v1"],
+            CandidateClock::Anchors => {
+                &["+source-causal-v1", "+clock-events-v1", "+clock-anchors-v1"]
+            }
         }
     }
     fn matches_model_identity(&self, identity: &str) -> bool {
-        self.required_model_identity_tokens().iter().all(|token| {
+        let required = self.required_model_identity_tokens();
+        required.iter().all(|token| {
             identity
                 .split('+')
                 .any(|part| part == token.trim_start_matches('+'))
-        }) && (self.clock == CandidateClock::Events
-            || !identity
-                .split('+')
-                .any(|part| part.starts_with("clock-events-")))
+        }) && identity
+            .split('+')
+            .filter(|part| part.starts_with("clock-"))
+            .all(|part| {
+                required
+                    .iter()
+                    .any(|token| part == token.trim_start_matches('+'))
+            })
     }
 }
 
@@ -728,6 +743,99 @@ mod tests {
         assert!(!events.matches_model_identity("qim-engine-v2+source-causal-v1"));
         assert!(!events.matches_model_identity("qim-engine-v2+clock-events-v1"));
         assert!(!events.matches_model_identity("qim-engine-v2+source-causal-v1+clock-events-v10"));
+    }
+    #[test]
+    fn anchor_clock_contract_requires_exact_explicit_selection() {
+        let old = format!("{};mm=old", CandidateSpec::LEGACY_CANONICAL);
+        let default = CandidateSpec::from_source(&old, None).unwrap();
+        let anchors = CandidateSpec::from_source(&old, Some(CandidateSpec::ANCHOR_SHORT)).unwrap();
+        assert_eq!(default.clock, CandidateClock::OuterSteps);
+        assert_eq!(anchors.launch(), CandidateSpec::ANCHOR_SHORT);
+        assert_eq!(anchors.clock, CandidateClock::Anchors);
+        assert_eq!(anchors.clock_name(), "anchors");
+        assert_eq!(
+            anchors.canonical(),
+            format!("{};clock=anchors", default.canonical())
+        );
+        assert_eq!(
+            CandidateSpec::from_source(&old, Some(anchors.canonical()))
+                .unwrap()
+                .clock,
+            CandidateClock::Anchors
+        );
+        assert_eq!(
+            anchors.required_model_identity_tokens(),
+            &["+source-causal-v1", "+clock-events-v1", "+clock-anchors-v1"]
+        );
+    }
+    #[test]
+    fn anchor_clock_rejects_unfrozen_or_mixed_options() {
+        let old = format!("{};mm=old", CandidateSpec::LEGACY_CANONICAL);
+        for bad in [
+            format!("{};clock=anchor", CandidateSpec::SHORT),
+            format!("{};clock=anchors", CandidateSpec::EVENT_SHORT),
+            format!("{};clock=events", CandidateSpec::ANCHOR_SHORT),
+            format!("{};clock=anchors", CandidateSpec::ANCHOR_SHORT),
+            format!("{};w=6", CandidateSpec::ANCHOR_SHORT),
+            format!("{};mm=untrusted", CandidateSpec::ANCHOR_SHORT),
+            CandidateSpec::ANCHOR_SHORT.replace("source=causal", "source=event"),
+        ] {
+            assert!(
+                CandidateSpec::from_source(&old, Some(&bad)).is_err(),
+                "{bad}"
+            );
+        }
+    }
+    #[test]
+    fn clock_law_mixtures_are_rejected() {
+        let old = format!("{};mm=old", CandidateSpec::LEGACY_CANONICAL);
+        let contracts = [
+            CandidateSpec::from_source(&old, None).unwrap(),
+            CandidateSpec::from_source(&old, Some(CandidateSpec::EVENT_SHORT)).unwrap(),
+            CandidateSpec::from_source(&old, Some(CandidateSpec::ANCHOR_SHORT)).unwrap(),
+        ];
+        let identities = [
+            "qim-engine-v2+source-causal-v1",
+            "qim-engine-v2+source-causal-v1+clock-events-v1",
+            "qim-engine-v2+source-causal-v1+clock-events-v1+clock-anchors-v1",
+        ];
+        for (i, candidate) in contracts.iter().enumerate() {
+            for (j, reported) in contracts.iter().enumerate() {
+                let output = format!("{};mm=new", reported.canonical());
+                assert_eq!(
+                    candidate.matches_model_identity(identities[j]),
+                    i == j,
+                    "model identity from {} under {}",
+                    reported.clock_name(),
+                    candidate.clock_name()
+                );
+                assert_eq!(
+                    matches_run_spec(&output, &old, &ExpectedRunSpec::Candidate(candidate)),
+                    i == j,
+                    "run spec from {} under {}",
+                    reported.clock_name(),
+                    candidate.clock_name()
+                );
+                assert!(!matches_run_spec(
+                    &output,
+                    &old,
+                    &ExpectedRunSpec::LegacySource
+                ));
+            }
+        }
+        for bad in [
+            "qim-engine-v2+clock-events-v1+clock-anchors-v1",
+            "qim-engine-v2+source-causal-v1+clock-anchors-v1",
+            "qim-engine-v2+source-causal-v1+clock-events-v10+clock-anchors-v1",
+            "qim-engine-v2+source-causal-v1+clock-events-v1+clock-anchors-v10",
+            "qim-engine-v2+source-causal-v1+clock-events-v1+clock-anchors-v1+clock-events-v2",
+            "qim-engine-v2+source-causal-v1+clock-events-v1+clock-anchors-v1+clock-anchors-v2",
+            "qim-engine-v2+source-causal-v1+clock-events-v1+clock-anchors-v1+clock-other-v1",
+        ] {
+            for candidate in &contracts {
+                assert!(!candidate.matches_model_identity(bad), "{bad}");
+            }
+        }
     }
     #[test]
     fn invalid_clocks_and_cross_variant_outputs_are_rejected() {

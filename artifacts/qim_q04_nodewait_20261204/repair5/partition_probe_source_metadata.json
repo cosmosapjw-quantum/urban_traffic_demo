@@ -1,0 +1,6 @@
+{
+  "before_sha256": "a7f4a935ba45694e72d377a61340ecf6c82a3780940c09c324e469bfa2f63a9e",
+  "test_added_sha256": "49165666558c2c695914badcfef87bdd225653f8f0c68f2c1ffcffb842ae42cb",
+  "source_commit": "9e307cdfee62cea5f81bf095f33aec8965f5e5c3",
+  "scope": "temporary test-only probe; production statements unchanged; final source restored to exact original bytes"
+}

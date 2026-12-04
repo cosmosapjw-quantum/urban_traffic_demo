@@ -1,0 +1,254 @@
+{
+  "audit_row_physical_and_resource_predicates_unchanged": true,
+  "base_script_sha256": "e98e1456bee44f13bee27b73f7a1d7c6a374aa74b536c9f774de6a91d9f46a0a",
+  "base_scripts_unchanged": true,
+  "byte_identical_helpers_verified": {
+    "access_intrinsic": true,
+    "binding": true,
+    "count": true,
+    "exact": true,
+    "fate_counts": true,
+    "finite": true,
+    "float_sum": true,
+    "frozen_input": true,
+    "gain_gate": true,
+    "identity": true,
+    "late_audit": true,
+    "mean_pair": true,
+    "near": true,
+    "preservation": true,
+    "q": true,
+    "qualified": true,
+    "read_bundle": true,
+    "self_test": true,
+    "summarize": true,
+    "supplemental": true,
+    "validate_calendar": true
+  },
+  "byte_identical_numerical_physical_helpers": [
+    "finite",
+    "q",
+    "count",
+    "exact",
+    "near",
+    "float_sum",
+    "identity",
+    "validate_calendar",
+    "fate_counts",
+    "access_intrinsic",
+    "read_bundle",
+    "frozen_input",
+    "binding",
+    "late_audit",
+    "supplemental",
+    "mean_pair",
+    "qualified",
+    "gain_gate",
+    "summarize",
+    "preservation",
+    "self_test"
+  ],
+  "campaign_audit_executed": false,
+  "chronology": "Original frozen arithmetic preserved byte-for-byte. Anchors-law extension prepared after parent supplied earlier city FAILs and an actual native inert-cut counterexample in clock=events, before any clock=anchors run. No physical or acceptance threshold changed.",
+  "contract_controls": [
+    {
+      "accepted": true,
+      "name": "anchor_contract",
+      "passed": true
+    },
+    {
+      "accepted": false,
+      "name": "events_contract",
+      "passed": true
+    },
+    {
+      "accepted": false,
+      "name": "slab_contract",
+      "passed": true
+    },
+    {
+      "accepted": false,
+      "name": "missing_anchor_identity",
+      "passed": true
+    }
+  ],
+  "event_script_sha256": "00b21745ae16f3acb0a4176f74316e8931d22a6674951583433de8e70b051b78",
+  "implementation_source_controls": {
+    "abbreviated_rejected": true,
+    "full_commit_resolves": {
+      "commit": "9e307cdfee62cea5f81bf095f33aec8965f5e5c3",
+      "files": [
+        {
+          "path": "crates/metroflow-rust/src/v1_qim_engine.rs",
+          "sha256": "b03b3136c87f19beccf8e3e14b48545ac39ecf695df2450d2a83a96c85ed30da"
+        },
+        {
+          "path": "crates/metroflow-rust/src/v1_qim_road.rs",
+          "sha256": "a7f4a935ba45694e72d377a61340ecf6c82a3780940c09c324e469bfa2f63a9e"
+        },
+        {
+          "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/gridrank.rs",
+          "sha256": "cdeeabf099d2358a71d5d3ce3cb5d3fd3ddad1aa9e2f1f13506e217a92de3abc"
+        },
+        {
+          "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/nodewait.rs",
+          "sha256": "4d12baba048f1c818ebfcf4ce771fa1c83613590805c54f26cc2d899160f07a0"
+        }
+      ],
+      "meaning": "verified git source identity asserted by invoker for the binary; not a reproducible-build proof"
+    }
+  },
+  "new_script": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/city_oracle_anchors.py",
+  "new_script_sha256": "27fc5936a94fa4b775252b1ee1417c051e7a9114553952ab170b46c596b45055",
+  "no_threshold_or_math_change": true,
+  "notes": [
+    "No v6 outputs have been read or created.",
+    "Prior clock-events and base oracles preserved.",
+    "No native production file changed."
+  ],
+  "schema": "q04_anchor_oracle_extension_preexecution_v1",
+  "scope": "Independent read-only oracle. Exact all-five gain, all-twelve mean/curve, original admission/resource checks. Replay/resume remain separate.",
+  "self_tests": {
+    "anchor_identity": {
+      "checks": [
+        {
+          "check": "anchor_short",
+          "expected_accept": true,
+          "passed": true
+        },
+        {
+          "check": "anchor_canonical",
+          "expected_accept": true,
+          "passed": true
+        },
+        {
+          "check": "slab_short",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "slab_canonical",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "events_short",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "events_canonical",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "duplicated_clock",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "wrong_clock",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "unknown_clock",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "slab_contract",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "events_contract",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "slab_canonical_binding",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "missing_clock_token_contract",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "forged_clock_token_contract",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "exact_model",
+          "expected_accept": true,
+          "passed": true
+        },
+        {
+          "check": "slab_model",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "events_model",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "anchor_substring_forgery",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "duplicate_anchor_token",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "clock_substring_forgery",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "source_substring_forgery",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "duplicate_clock_token",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "additional_clock_variant",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "wrong_source_base",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "wrong_sidecar_model_binding",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "missing_causal",
+          "expected_accept": false,
+          "passed": true
+        }
+      ],
+      "count": 26,
+      "passed": true
+    },
+    "arithmetic": {
+      "checks": 7,
+      "passed": true
+    }
+  },
+  "status": "PREPARED_AND_SELF_TESTED_NOT_CITY_AUDITED"
+}

@@ -65,6 +65,77 @@ pub(crate) struct QimAtom {
     pub enter: f64,
 }
 
+/// One outstanding passage under a fixed represented service rate.
+/// Reporting cuts may update the cached debt but never this epoch. A new passage
+/// always creates a new epoch, even if its rate equals the previous passage's rate.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct QimServiceEpoch {
+    pub start: f64,
+    pub debt: f64,
+    pub rate: f64,
+    /// Absolute completion time; start is the canonical placeholder while paused.
+    pub deadline: f64,
+}
+impl QimServiceEpoch {
+    fn new(start: f64, debt: f64, rate: f64) -> CoreResult<Self> {
+        if !(start.is_finite() && start >= 0. && debt.is_finite() && debt > 0.
+            && rate.is_finite() && rate >= 0.) {
+            return Err(arithmetic("QIM service epoch has invalid start, debt or rate"));
+        }
+        let deadline = if rate == 0. { start } else { start + debt / rate };
+        if !(deadline.is_finite() && deadline >= start) {
+            return Err(arithmetic("QIM service epoch deadline is not finite and forward"));
+        }
+        Ok(Self { start, debt, rate, deadline })
+    }
+    fn due(&self, now: f64) -> bool { self.rate > 0. && self.deadline <= now }
+    fn remaining(&self, now: f64) -> f64 {
+        if self.rate == 0. { self.debt } else { (self.debt - self.rate * (now - self.start)).max(0.) }
+    }
+    fn with_rate(self, now: f64, rate: f64) -> CoreResult<Self> {
+        if !(now.is_finite() && now >= self.start && rate.is_finite() && rate >= 0.) {
+            return Err(arithmetic("QIM service epoch rate change is not finite and forward"));
+        }
+        if self.rate.to_bits() == rate.to_bits() { return Ok(self); }
+        if self.due(now) {
+            return Err(arithmetic("QIM service epoch must settle before a rate change"));
+        }
+        let remaining = self.remaining(now);
+        // No epsilon can turn an unsettled deadline into an early completion.
+        // A genuine rate change with an inconsistent rounded residual fails explicitly.
+        if !(remaining > 0.) {
+            return Err(arithmetic("QIM service epoch residual vanished before its deadline"));
+        }
+        Self::new(now, remaining, rate)
+    }
+    fn valid_at(&self, now: f64, cached: f64) -> bool {
+        if !(self.start.is_finite() && self.start >= 0. && self.start <= now
+            && self.debt.is_finite() && self.debt > 0. && self.debt < 1. + 1e-9
+            && self.rate.is_finite() && self.rate >= 0. && self.deadline.is_finite()) {
+            return false;
+        }
+        let deadline = if self.rate == 0. { self.start } else { self.start + self.debt / self.rate };
+        self.deadline.to_bits() == deadline.to_bits()
+            && (self.rate == 0. || self.deadline > now)
+            && cached.to_bits() == self.remaining(now).to_bits()
+    }
+}
+fn qim_anchor_settle(epoch: &mut Option<QimServiceEpoch>, cached: &mut f64, now: f64) -> bool {
+    match *epoch {
+        Some(e) if e.due(now) => { *epoch = None; *cached = 0.; true }
+        Some(e) => { *cached = e.remaining(now); false }
+        None => { *cached = 0.; false }
+    }
+}
+fn qim_anchor_rate(epoch: &mut Option<QimServiceEpoch>, cached: &mut f64, now: f64, rate: f64) -> CoreResult<()> {
+    if let Some(e) = *epoch {
+        let e = e.with_rate(now, rate)?;
+        *cached = e.remaining(now);
+        *epoch = Some(e);
+    }
+    Ok(())
+}
+
 #[derive(Clone, Debug)]
 pub(crate) struct QimCell {
     pub x: f64,
@@ -90,6 +161,8 @@ pub(crate) struct QimCell {
     /// v3 passage convention: service still owed (veh) for the last vehicle that crossed
     /// the stop line; the approach is busy while it is positive.
     pub debt: f64,
+    /// Persistent clock=anchors road obligation; None means inactive.
+    pub debt_epoch: Option<QimServiceEpoch>,
     /// Next cell of the vehicle that created `debt` (cell count = sink; usize::MAX = none).
     pub debt_to: usize,
     /// Weighted sources: storage entitlement of this cell's source in contested apportionment.
@@ -97,11 +170,25 @@ pub(crate) struct QimCell {
     /// v4 event-time sources: service still owed (veh) for the last source atom admitted into
     /// this cell; the source approach is busy while it is positive.
     pub src_debt: f64,
+    /// Persistent clock=anchors source obligation; None means inactive.
+    pub src_debt_epoch: Option<QimServiceEpoch>,
     /// v4 contested storage: entitlement (veh) of this approach in the sequential
     /// apportionment of contested receiving storage by the node model's weights.
     pub share: f64,
 }
 impl QimCell {
+    fn road_busy(&self, anchors: bool) -> bool {
+        if anchors { self.debt_epoch.is_some() } else { self.debt > 0. }
+    }
+    fn source_busy(&self, anchors: bool) -> bool {
+        if anchors { self.src_debt_epoch.is_some() } else { self.src_debt > 0. }
+    }
+    fn settle_anchors(&mut self, now: f64) {
+        if qim_anchor_settle(&mut self.debt_epoch, &mut self.debt, now) {
+            self.debt_to = usize::MAX;
+        }
+        qim_anchor_settle(&mut self.src_debt_epoch, &mut self.src_debt, now);
+    }
     fn blank() -> Self {
         Self {
             x: 0.,
@@ -117,8 +204,10 @@ impl QimCell {
             pending_claim: false,
             holes: VecDeque::new(),
             debt: 0.,
+            debt_epoch: None,
             debt_to: usize::MAX,
             src_debt: 0.,
+            src_debt_epoch: None,
             share: 0.,
             src_share: 0.,
         }
@@ -218,11 +307,13 @@ pub(crate) struct QimConfig {
     pub source_causal: bool,
     /// Explicit event clock: represented absolute deadlines and half-open boundaries.
     pub clock_events: bool,
+    /// Persistent rate epochs; requires the strict event clock and causal sources.
+    pub clock_anchors: bool,
 }
 impl QimConfig {
     pub(crate) fn new(law: QimLaw) -> Self {
         Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, scale: 1.0,
-            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, clock_events: false }
+            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, clock_events: false, clock_anchors: false }
     }
 }
 
@@ -243,6 +334,8 @@ pub(crate) struct QimRoadState {
     pub source_causal: bool,
     /// Explicit event clock: represented absolute deadlines and half-open boundaries.
     pub clock_events: bool,
+    /// Persistent rate epochs; requires the strict event clock and causal sources.
+    pub clock_anchors: bool,
     /// Weighted sources: node (index into the incoming lists) whose approaches feed each cell,
     /// usize::MAX when none; derived from the route registry (not state), and the route count seen.
     pub up_node: Vec<usize>,
@@ -302,6 +395,9 @@ impl V1Road {
             || (cfg.law == QimLaw::KinematicWave && !cfg.holes_event)) {
             return Err(val("causal source requires whole event-source KW(event holes) or point-queue"));
         }
+        if cfg.clock_anchors && (!cfg.clock_events || !cfg.source_causal) {
+            return Err(val("anchor clock requires strict event clock and causal sources"));
+        }
         for (p, k) in cfg.extra_routes.iter() {
             if p.is_empty() || p.iter().any(|&c| c >= self.groups.len()) || *k >= self.classes.len() {
                 return Err(val("QIM route extension outside the registry"));
@@ -322,6 +418,7 @@ impl V1Road {
             source_weighted: cfg.source_weighted,
             source_causal: cfg.source_causal,
             clock_events: cfg.clock_events,
+            clock_anchors: cfg.clock_anchors,
             up_node: Vec::new(),
             up_routes: 0,
             t,
@@ -377,11 +474,11 @@ impl V1Road {
     /// Original road progressive allocation, excluding source debt.
     fn qim_causal_road_rates(
         &self, cells: &[QimCell], inc: &[usize], receive: &[f64], free: &[f64],
-        send_of: &impl Fn(usize) -> f64,
+        send_of: &impl Fn(usize) -> f64, anchors: bool,
     ) -> CoreResult<BTreeMap<usize, f64>> {
         let n = cells.len();
         let beta: BTreeMap<usize, BTreeMap<usize, f64>> = inc.iter().copied()
-            .filter(|&i| cells[i].debt > 0.)
+            .filter(|&i| cells[i].road_busy(anchors))
             .map(|i| (i, BTreeMap::from([(cells[i].debt_to, 1.)]))).collect();
         if beta.is_empty() { return Ok(BTreeMap::new()); }
         let send = beta.keys().map(|&i| (i, send_of(i))).collect();
@@ -615,8 +712,21 @@ impl V1Road {
         if !dt.is_finite() || dt < 0. || (dt == 0. && !s.source_causal) {
             return Err(val("positive finite interval required (zero settlement only for causal source)"));
         }
+        let anchors = s.clock_anchors;
+        if anchors && (!s.clock_events || !s.source_causal) {
+            return Err(val("anchor clock requires strict event clock and causal sources"));
+        }
         let settle = dt == 0.;
         let t = s.t;
+        if anchors {
+            for c in &s.cells {
+                for (epoch, cached) in [(c.debt_epoch, c.debt), (c.src_debt_epoch, c.src_debt)] {
+                    if !(match epoch { Some(e) => e.valid_at(t, cached), None => cached == 0. }) {
+                        return Err(val("QIM service epoch is inconsistent with its cached debt"));
+                    }
+                }
+            }
+        }
         let end = t + dt;
         for &(_, a, b, _) in &self.windows {
             if if s.clock_events { (t < a && a < end) || (t < b && b < end) } else { (t + 1e-10 < a && a < end - 1e-10) || (t + 1e-10 < b && b < end - 1e-10) } {
@@ -826,7 +936,7 @@ impl V1Road {
             node_srcs = vec![Vec::new(); self.incoming.len()];
             for i in 0..n {
                 let u = s.up_node[i];
-                if u != usize::MAX && (!s.cells[i].pending.is_empty() || s.cells[i].src_debt > 0.) {
+                if u != usize::MAX && (!s.cells[i].pending.is_empty() || s.cells[i].source_busy(anchors)) {
                     node_srcs[u].push(i);
                 }
             }
@@ -848,11 +958,25 @@ impl V1Road {
             for (ni, inc) in self.incoming.iter().enumerate() {
                 let srcs: &[usize] = if joined { &node_srcs[ni] } else { &[] };
                 let mut cursor = 0.0f64;
+                let mut anchor_now = t;
                 let mut iterations = 0u64;
                 loop {
                     // A positive call excludes its represented absolute right endpoint.
                     // Local cursor arithmetic can round below dt while t+cursor == end.
-                    if s.clock_events && !settle && t + cursor >= end { break; }
+                    let now = if anchors { anchor_now } else { t + cursor };
+                    if anchors {
+                        for &i in inc {
+                            let c = &mut s.cells[i];
+                            if qim_anchor_settle(&mut c.debt_epoch, &mut c.debt, now) {
+                                c.debt_to = usize::MAX;
+                            }
+                        }
+                        for &j in srcs {
+                            let c = &mut s.cells[j];
+                            qim_anchor_settle(&mut c.src_debt_epoch, &mut c.src_debt, now);
+                        }
+                    }
+                    if s.clock_events && !settle && now >= end { break; }
                     iterations += 1;
                     if iterations > 4_000_000 {
                         return Err(budget("QIM node event bound (4e6) exceeded"));
@@ -861,10 +985,10 @@ impl V1Road {
                     for &i in inc {
                         let c = &s.cells[i];
                         let p = position[i];
-                        if c.debt > 0. || p >= c.queue.len() || p >= ready[i].len() {
+                        if c.road_busy(anchors) || p >= c.queue.len() || p >= ready[i].len() {
                             continue;
                         }
-                        if ready[i][p] <= cursor {
+                        if if anchors { c.queue[p].target <= now } else { ready[i][p] <= cursor } {
                             cands.push((ready[i][p], i));
                         }
                     }
@@ -872,12 +996,12 @@ impl V1Road {
                     // at its offer (birth law: its birth), free when it owes no passage.
                     for &i in srcs {
                         let c = &s.cells[i];
-                        if c.src_debt > 0. {
+                        if c.source_busy(anchors) {
                             continue;
                         }
                         if let Some(a) = c.pending.front() {
                             let r = ((if admit_offer { a.target } else { a.birth }) - t).max(0.);
-                            if r <= cursor {
+                            if if anchors { (if admit_offer { a.target } else { a.birth }) <= now } else { r <= cursor } {
                                 cands.push((r, n + i));
                             }
                         }
@@ -899,12 +1023,12 @@ impl V1Road {
                         for &(_, i) in &cands {
                             if i >= n {
                                 let j = i - n;
-                                space[j] += qim_mature_until(&s.cells[j].holes, start_holes[j], &mut mat_ptr[j], t + cursor, s.clock_events);
+                                space[j] += qim_mature_until(&s.cells[j].holes, start_holes[j], &mut mat_ptr[j], now, s.clock_events);
                                 continue;
                             }
                             let a = s.cells[i].queue[position[i]];
                             if let Some(j) = self.qim_dest(ext, &a) {
-                                space[j] += qim_mature_until(&s.cells[j].holes, start_holes[j], &mut mat_ptr[j], t + cursor, s.clock_events);
+                                space[j] += qim_mature_until(&s.cells[j].holes, start_holes[j], &mut mat_ptr[j], now, s.clock_events);
                             }
                         }
                     }
@@ -1020,7 +1144,7 @@ impl V1Road {
                             }
                             if causal {
                                 if causal_road_rates.is_none() {
-                                    causal_road_rates = Some(self.qim_causal_road_rates(&s.cells, inc, &receive, &free, &send_of)?);
+                                    causal_road_rates = Some(self.qim_causal_road_rates(&s.cells, inc, &receive, &free, &send_of, anchors)?);
                                 }
                                 let used = sum(causal_road_rates.as_ref().unwrap().iter()
                                     .filter(|(key, _)| s.cells[**key].debt_to == j).map(|(_, &r)| r));
@@ -1031,10 +1155,13 @@ impl V1Road {
                             let kc = self.qim_class(ext, &a);
                             s.ledger[kc][2] += a.mass * (cursor - r);
                             source_wait += a.mass * (cursor - r);
-                            a.enter = t + cursor;
+                            a.enter = now;
                             incoming[j].push((a, (self.classes[kc][11], self.classes[kc][7])));
                             stats.admissions += 1;
                             s.cells[j].src_debt = a.mass;
+                            if anchors {
+                                s.cells[j].src_debt_epoch = Some(QimServiceEpoch::new(now, a.mass, 0.)?);
+                            }
                             continue;
                         }
                         if !(send_of(i) > 0.) {
@@ -1052,12 +1179,13 @@ impl V1Road {
                                 cross_in[j].push((cursor, fp));
                             }
                         }
-                        let cross = t + cursor;
+                        let cross = now;
                         position[i] += 1;
                         let k = self.qim_class(ext, &a);
                         s.ledger[k][3] += a.mass * (cursor - r).max(0.);
                         let c = &mut s.cells[i];
                         c.debt = a.mass;
+                        if anchors { c.debt_epoch = Some(QimServiceEpoch::new(cross, a.mass, 0.)?); }
                         c.debt_to = j.unwrap_or(n);
                         c.counters[1] += a.mass;
                         c.counters[3] += a.mass * cross;
@@ -1096,27 +1224,35 @@ impl V1Road {
                     let mut future: Vec<f64> = Vec::new();
                     for &i in inc {
                         let c = &s.cells[i];
-                        if c.debt > 0. {
+                        if c.road_busy(anchors) {
                             beta.insert(i, BTreeMap::from([(c.debt_to, 1.0)]));
                         } else {
                             let p = position[i];
-                            if p < c.queue.len() && p < ready[i].len() && ready[i][p] > cursor && ready[i][p] < dt {
-                                future.push(ready[i][p]);
+                            if p < c.queue.len() && p < ready[i].len() {
+                                if anchors {
+                                    if c.queue[p].target > now && c.queue[p].target < end {
+                                        future.push(c.queue[p].target);
+                                    }
+                                } else if ready[i][p] > cursor && ready[i][p] < dt {
+                                    future.push(ready[i][p]);
+                                }
                             }
                         }
                     }
                     for &j in srcs {
                         let c = &s.cells[j];
-                        if c.src_debt > 0. {
+                        if c.source_busy(anchors) {
                             beta.insert(n + j, BTreeMap::from([(j, 1.0)]));
                         } else if let Some(a) = c.pending.front() {
                             let r = ((if admit_offer { a.target } else { a.birth }) - t).max(0.);
-                            if r > cursor && r < dt {
-                                future.push(r);
-                            } else if r <= cursor && holes_event && mat_ptr[j] < start_holes[j] && space[j] + QIM_SPACE_EPS < a.mass * self.qim_footprint(ext, a.tag) {
-                                let m = s.cells[j].holes[mat_ptr[j]].0 - t;
-                                if m > cursor && m < dt {
-                                    future.push(m);
+                            let absolute_ready = (if admit_offer { a.target } else { a.birth }).max(t);
+                            if if anchors { absolute_ready > now && absolute_ready < end } else { r > cursor && r < dt } {
+                                future.push(if anchors { absolute_ready } else { r });
+                            } else if (if anchors { absolute_ready <= now } else { r <= cursor }) && holes_event && mat_ptr[j] < start_holes[j] && space[j] + QIM_SPACE_EPS < a.mass * self.qim_footprint(ext, a.tag) {
+                                let absolute_maturity = s.cells[j].holes[mat_ptr[j]].0;
+                                let m = absolute_maturity - t;
+                                if if anchors { absolute_maturity > now && absolute_maturity < end } else { m > cursor && m < dt } {
+                                    future.push(if anchors { absolute_maturity } else { m });
                                 }
                             }
                         }
@@ -1127,15 +1263,17 @@ impl V1Road {
                         for &i in inc {
                             let c = &s.cells[i];
                             let p = position[i];
-                            if c.debt > 0. || p >= c.queue.len() || p >= ready[i].len() || ready[i][p] > cursor {
+                            if c.road_busy(anchors) || p >= c.queue.len() || p >= ready[i].len()
+                                || (if anchors { c.queue[p].target > now } else { ready[i][p] > cursor }) {
                                 continue;
                             }
                             let a = c.queue[p];
                             if let Some(j) = self.qim_dest(ext, &a) {
                                 if mat_ptr[j] < start_holes[j] && space[j] + QIM_SPACE_EPS < a.mass * self.qim_footprint(ext, a.tag) {
-                                    let m = s.cells[j].holes[mat_ptr[j]].0 - t;
-                                    if m > cursor && m < dt {
-                                        future.push(m);
+                                    let absolute_maturity = s.cells[j].holes[mat_ptr[j]].0;
+                                    let m = absolute_maturity - t;
+                                    if if anchors { absolute_maturity > now && absolute_maturity < end } else { m > cursor && m < dt } {
+                                        future.push(if anchors { absolute_maturity } else { m });
                                     }
                                 }
                             }
@@ -1149,10 +1287,10 @@ impl V1Road {
                     let rates: BTreeMap<usize, f64> = if causal {
                         let mut q = match causal_road_rates {
                             Some(q) => q,
-                            None => self.qim_causal_road_rates(&s.cells, inc, &receive, &free, &send_of)?,
+                            None => self.qim_causal_road_rates(&s.cells, inc, &receive, &free, &send_of, anchors)?,
                         };
                         for &j in srcs {
-                            if s.cells[j].src_debt <= 0. || free[j] <= 1e-13 { continue; }
+                            if !s.cells[j].source_busy(anchors) || free[j] <= 1e-13 { continue; }
                             let used = sum(q.iter().filter(|(key, _)| **key < n && s.cells[**key].debt_to == j).map(|(_, &r)| r));
                             let residual = qim_causal_residual(receive[j], used);
                             if residual > 0. { q.insert(n + j, residual); }
@@ -1163,10 +1301,22 @@ impl V1Road {
                     } else {
                         self.rates_w(&beta, &send, &rec, &|k| if k >= n { self.groups[k - n][5] } else { self.groups[k][5] })?.into_iter().filter(|(_, r)| *r > 0.).collect()
                     };
+                    if anchors {
+                        // Missing positive allocation is a genuine pause, including preemption
+                        // and an exhausted receiving budget. Inert cuts preserve equal-rate epochs.
+                        for &i in inc {
+                            let c = &mut s.cells[i];
+                            qim_anchor_rate(&mut c.debt_epoch, &mut c.debt, now, rates.get(&i).copied().unwrap_or(0.))?;
+                        }
+                        for &j in srcs {
+                            let c = &mut s.cells[j];
+                            qim_anchor_rate(&mut c.src_debt_epoch, &mut c.src_debt, now, rates.get(&(n+j)).copied().unwrap_or(0.))?;
+                        }
+                    }
                     if rates.is_empty() {
                         match future.iter().copied().fold(None, |m: Option<f64>, x| Some(m.map_or(x, |y| y.min(x)))) {
                             Some(x) => {
-                                cursor = x;
+                                if anchors { anchor_now = x; cursor = x - t; } else { cursor = x; }
                                 continue;
                             }
                             None => break,
@@ -1176,19 +1326,27 @@ impl V1Road {
                         .keys()
                         .map(|&j| (j, sum(rates.iter().map(|(&i, &r)| beta[&i].get(&j).copied().unwrap_or(0.) * r))))
                         .collect();
-                    let mut h = dt - cursor;
+                    let mut h = if anchors { end - now } else { dt - cursor };
+                    let mut anchor_next = end;
                     for &x in &future {
-                        let remaining = x - cursor;
+                        let remaining = if anchors { x - now } else { x - cursor };
                         if remaining > 0. && remaining < h {
                             h = remaining;
+                            if anchors { anchor_next = x; }
                         }
                     }
                     let mut binding: Option<usize> = None;
                     for (&i, &r) in &rates {
-                        let limit = if i >= n { s.cells[i - n].src_debt } else { s.cells[i].debt } / r;
+                        let deadline = if anchors {
+                            let epoch = if i >= n { s.cells[i-n].src_debt_epoch } else { s.cells[i].debt_epoch };
+                            Some(epoch.ok_or_else(|| arithmetic("QIM allocated inactive service epoch"))?.deadline)
+                        } else { None };
+                        let limit = if let Some(deadline) = deadline { (deadline - now).max(0.) }
+                            else { (if i >= n { s.cells[i - n].src_debt } else { s.cells[i].debt }) / r };
                         if limit < h {
                             h = limit;
                             binding = Some(i);
+                            if let Some(deadline) = deadline { anchor_next = deadline; }
                         }
                     }
                     for (&j, &r) in &dr {
@@ -1197,6 +1355,7 @@ impl V1Road {
                             if limit < h {
                                 h = limit;
                                 binding = None;
+                                if anchors { anchor_next = now + limit; }
                             }
                         }
                     }
@@ -1215,6 +1374,18 @@ impl V1Road {
                         }
                     }
                     for (&i, &r) in &rates {
+                        if anchors {
+                            if i >= n {
+                                let c = &mut s.cells[i-n];
+                                qim_anchor_settle(&mut c.src_debt_epoch, &mut c.src_debt, anchor_next);
+                            } else {
+                                let c = &mut s.cells[i];
+                                if qim_anchor_settle(&mut c.debt_epoch, &mut c.debt, anchor_next) {
+                                    c.debt_to = usize::MAX;
+                                }
+                            }
+                            continue;
+                        }
                         if i >= n {
                             let c = &mut s.cells[i - n];
                             let left = c.src_debt - r * h;
@@ -1237,8 +1408,11 @@ impl V1Road {
                             c.debt = left;
                         }
                     }
-                    cursor += h;
-                    if cursor >= dt {
+                    if anchors {
+                        anchor_now = anchor_next;
+                        cursor = anchor_now - t;
+                    } else { cursor += h; }
+                    if if anchors { anchor_now >= end } else { cursor >= dt } {
                         break;
                     }
                 }
@@ -1447,7 +1621,7 @@ impl V1Road {
         // service and the storage condition holds; the source approach then owes one vehicle.
         if source_event {
             for i in 0..n {
-                if s.cells[i].pending.is_empty() && !(s.cells[i].src_debt > 0.) {
+                if s.cells[i].pending.is_empty() && !(s.cells[i].source_busy(anchors)) {
                     continue;
                 }
                 if joined && s.up_node[i] != usize::MAX {
@@ -1462,7 +1636,7 @@ impl V1Road {
                 if settle {
                     // A cell with no upstream node has its independent FIFO source.
                     // Positive traversal prevents any just-admitted atom from exiting now.
-                    if s.cells[i].src_debt == 0. && qim_causal_residual(receive[i], 0.) > 0. {
+                    if !s.cells[i].source_busy(anchors) && qim_causal_residual(receive[i], 0.) > 0. {
                         if let Some(a0) = s.cells[i].pending.front().copied() {
                             let release = if admit_offer { a0.target } else { a0.birth };
                             let fp = a0.mass * self.qim_footprint(ext, a0.tag);
@@ -1472,6 +1646,9 @@ impl V1Road {
                                 a.enter = t;
                                 space[i] = (space[i] - fp).max(0.);
                                 s.cells[i].src_debt = a.mass;
+                                if anchors {
+                                    s.cells[i].src_debt_epoch = Some(QimServiceEpoch::new(t, a.mass, 0.)?);
+                                }
                                 incoming[i].push((a, (self.classes[kc][11], self.classes[kc][7])));
                                 stats.admissions += 1;
                             }
@@ -1517,20 +1694,33 @@ impl V1Road {
                     sm[k] = sm[k].min(sm[k + 1]);
                 }
                 let mut d = s.cells[i].src_debt;
+                let mut source_epoch = s.cells[i].src_debt_epoch;
                 let mut tau = 0f64;
+                let mut anchor_tau = t;
                 let mut used = 0f64;
                 let mut stalled = false;
                 loop {
-                    if d > 0. {
-                        match if s.clock_events { qim_pay_clock(&segs,d,tau,t) } else { qim_pay(&segs,d,tau) } {
-                            (Some(tp), _) => {
-                                tau = tp.min(dt);
-                                d = 0.;
+                    if if anchors { source_epoch.is_some() } else { d > 0. } {
+                        if anchors {
+                            match qim_pay_anchors(&segs, &mut source_epoch, anchor_tau, t)? {
+                                Some(absolute) => { anchor_tau = absolute; tau = absolute - t; d = 0.; }
+                                None => {
+                                    d = source_epoch.map_or(0., |e| e.remaining(end));
+                                    stalled = true;
+                                    break;
+                                }
                             }
-                            (None, left) => {
-                                d = left;
-                                stalled = true;
-                                break;
+                        } else {
+                            match if s.clock_events { qim_pay_clock(&segs,d,tau,t) } else { qim_pay(&segs,d,tau) } {
+                                (Some(tp), _) => {
+                                    tau = tp.min(dt);
+                                    d = 0.;
+                                }
+                                (None, left) => {
+                                    d = left;
+                                    stalled = true;
+                                    break;
+                                }
                             }
                         }
                     }
@@ -1538,7 +1728,8 @@ impl V1Road {
                     let b = ((if admit_offer { a.target } else { a.birth }) - t).max(0.);
                     let need = used + a.mass * self.qim_footprint(ext, a.tag);
                     let ta = tau.max(b);
-                    if if s.clock_events { t + ta >= end } else { ta > dt - 1e-12 } {
+                    let anchor_ta = anchor_tau.max((if admit_offer { a.target } else { a.birth }).max(t));
+                    if if anchors { anchor_ta >= end } else if s.clock_events { t + ta >= end } else { ta > dt - 1e-12 } {
                         break;
                     }
                     let mut k = bt.partition_point(|&x| if s.clock_events { t+x <= t+ta } else { x <= ta + 1e-12 }).saturating_sub(1);
@@ -1556,7 +1747,10 @@ impl V1Road {
                         }
                     };
                     let Some(tm) = tm else { break };
-                    let eligible = if s.clock_events {
+                    let anchor_tm = if tm == ta { anchor_ta } else { t + tm };
+                    let eligible = if anchors {
+                        anchor_tm < end && segs.iter().any(|&(a,b,r)| t+a <= anchor_tm && anchor_tm < t+b && qim_causal_residual(r,0.) > 0.)
+                    } else if s.clock_events {
                         t + tm < end && segs.iter().any(|&(a,b,r)| a <= tm && tm < b && qim_causal_residual(r,0.) > 0.)
                     } else { tm <= dt - 1e-12 && qim_left_after(&segs,tm) > 1e-13 };
                     if !eligible {
@@ -1567,14 +1761,23 @@ impl V1Road {
                     s.ledger[kc][2] += a.mass * (tm - b);
                     source_wait += a.mass * (tm - b);
                     used = need;
-                    a.enter = t + tm;
+                    a.enter = if anchors { anchor_tm } else { t + tm };
                     incoming[i].push((a, (self.classes[kc][11], self.classes[kc][7])));
                     stats.admissions += 1;
                     d = a.mass;
                     tau = tm;
+                    if anchors {
+                        anchor_tau = anchor_tm;
+                        source_epoch = Some(QimServiceEpoch::new(anchor_tm, a.mass, 0.)?);
+                    }
                 }
-                if !stalled && d > 0. {
-                    d = if s.clock_events { qim_pay_clock(&segs,d,tau,t).1 } else { qim_pay(&segs,d,tau).1 };
+                if !stalled && (if anchors { source_epoch.is_some() } else { d > 0. }) {
+                    if anchors {
+                        qim_pay_anchors(&segs, &mut source_epoch, anchor_tau, t)?;
+                        d = source_epoch.map_or(0., |e| e.remaining(end));
+                    } else {
+                        d = if s.clock_events { qim_pay_clock(&segs,d,tau,t).1 } else { qim_pay(&segs,d,tau).1 };
+                    }
                 }
                 for a in &s.cells[i].pending {
                     let b = ((if admit_offer { a.target } else { a.birth }) - t).max(0.);
@@ -1583,6 +1786,7 @@ impl V1Road {
                     source_wait += a.mass * (dt - b);
                 }
                 s.cells[i].src_debt = if !s.clock_events && d <= 1e-14 { 0. } else { d };
+                if anchors { s.cells[i].src_debt_epoch = source_epoch; }
             }
         }
         // Source admission at the end of the step, indivisible, FIFO, with credit (v3 and the
@@ -1699,6 +1903,9 @@ impl V1Road {
         }
         for (j, v) in [0., sink, 0., exit1, source_wait, hold, 0.].into_iter().enumerate() {
             s.totals[j] += v;
+        }
+        if anchors {
+            for c in &mut s.cells { c.settle_anchors(end); }
         }
         s.t = end;
         stats.atoms_on_road = s.cells.iter().map(|c| c.queue.len()).sum();
@@ -1843,7 +2050,7 @@ impl V1Road {
                 continue;
             }
             let Some(j) = self.qim_dest(ext, a) else { continue };
-            if whole && (c.head_claim || c.debt > 0.) {
+            if whole && (c.head_claim || c.road_busy(s.clock_anchors)) {
                 claimed += 1;
                 continue;
             }
@@ -1902,6 +2109,9 @@ impl V1Road {
 
     /// Structural and conservation checks of a QIM road state (O(atoms)).
     pub(crate) fn qim_check(&self, s: &QimRoadState) -> CoreResult<()> {
+        if s.clock_anchors && (!s.clock_events || !s.source_causal || !s.t.is_finite() || s.t < 0.) {
+            return Err(val("QIM anchor clock state configuration or time"));
+        }
         if s.cells.len() != self.groups.len() || s.ledger.len() != self.classes.len() {
             return Err(val("QIM state schema"));
         }
@@ -1933,6 +2143,18 @@ impl V1Road {
             }
             if s.law != QimLaw::KinematicWave && !c.holes.is_empty() {
                 return Err(val("QIM holes outside the kinematic-wave law"));
+            }
+            if s.clock_anchors {
+                for (epoch, cached) in [(c.debt_epoch, c.debt), (c.src_debt_epoch, c.src_debt)] {
+                    if !(match epoch { Some(e) => e.valid_at(s.t, cached), None => cached == 0. }) {
+                        return Err(val("QIM service epoch is inconsistent with its cached debt"));
+                    }
+                }
+                if if c.debt_epoch.is_some() { c.debt_to > n } else { c.debt_to != usize::MAX } {
+                    return Err(val("QIM service epoch destination is inconsistent"));
+                }
+            } else if c.debt_epoch.is_some() || c.src_debt_epoch.is_some() {
+                return Err(val("QIM service epoch outside anchor mode"));
             }
             if !(c.src_debt >= 0. && c.src_debt < 1. + 1e-9) || (!whole && c.src_debt != 0.) || !c.share.is_finite() || c.share.abs() > 1e6
                 || !c.src_share.is_finite() || c.src_share.abs() > 1e6 || (!s.source_weighted && c.src_share != 0.)
@@ -2031,6 +2253,31 @@ fn qim_pay(segs: &[(f64, f64, f64)], mut d: f64, from: f64) -> (Option<f64>, f64
 /// Same source-service rule in represented absolute clock time. Keep the old
 /// rate on each segment; completion at a right endpoint is settled by the next
 /// zero-duration call, never by an artificial positive time increment.
+/// Persistent source service. Segment boundaries with unchanged represented rate
+/// do not materialize the residual or move the epoch. Completion returns its stored
+/// absolute deadline, including when that deadline is the segment's right endpoint.
+fn qim_pay_anchors(
+    segs: &[(f64, f64, f64)], epoch: &mut Option<QimServiceEpoch>, from: f64, t: f64,
+) -> CoreResult<Option<f64>> {
+    for &(a, b, rate) in segs {
+        let stop = t + b;
+        if stop <= from { continue; }
+        let start = (t + a).max(from);
+        let Some(old) = *epoch else { return Ok(None) };
+        if old.due(start) {
+            *epoch = None;
+            return Ok(Some(old.deadline));
+        }
+        let updated = old.with_rate(start, rate)?;
+        if updated.due(stop) {
+            *epoch = None;
+            return Ok(Some(updated.deadline));
+        }
+        *epoch = Some(updated);
+    }
+    Ok(None)
+}
+
 fn qim_pay_clock(segs: &[(f64,f64,f64)], mut d:f64, from:f64, t:f64) -> (Option<f64>,f64) {
     for &(a,b,r) in segs {
         if b <= from || !(r > 0.) { continue; }
@@ -3972,4 +4219,253 @@ mod tests {
         assert_eq!(events.len(),1);assert_eq!(events[0].end,maturity);
         assert_eq!(events[0].to,Some(1));
     }
+
+fn nodewait_anchor_inert_cut_case(anchors: bool) {
+    let t = 24008.433656517882f64;
+    let rate = 0.9452214196324349f64;
+    let cut = 24008.75f64; // A representable 1.25 s reporting-grid boundary.
+    let end = t + 5.;
+    let residual = 1. - rate * (cut - t);
+    let direct = t + 1. / rate;
+    let divided = cut + residual / rate;
+    let ready = divided - 2.;
+    let entered = ready - 10.;
+    assert!(t < cut && cut < divided && divided < end);
+    assert_eq!(ready - entered, 10.);
+    assert_eq!(divided - ready, 2.);
+    assert!(direct - ready > 2.);
+
+    // Previously completed id0 used route[0]. Current id1 uses route[0,1].
+    // The old service debt therefore points to sink sentinel n=2; after id1
+    // crosses it points to cell1. This avoids any receiving-budget constraint
+    // on the service interval responsible for the witness.
+    let road = V1Road::new_shared_routes(
+        "nodewait-inert-cut-mark".into(), 5.,
+        vec![
+            vec![100., 10., rate, rate, 100., 1.],
+            vec![100., 10., 10., 10., 100., 1.],
+        ],
+        vec![None; 2],
+        vec![vec![0], vec![0,1]],
+        vec![(0,0), (1,0)],
+        vec![car_class()],
+        vec![vec![0], vec![1]],
+        vec![], 10_000_000, Some(10_000_000), true,
+    ).unwrap();
+    let mut config = nodewait_config(true);
+    config.law = QimLaw::PointQueue;
+    config.clock_events = true;
+    config.clock_anchors = anchors;
+    let mut initial = road.qim_blank_config(t, &config).unwrap();
+    initial.cells[0].queue.push_back(QimAtom {
+        id:1, tag:1, offset:0, mass:1.,
+        birth:entered, enter:entered, target:ready,
+    });
+    initial.cells[0].debt = 1.;
+    initial.cells[0].debt_to = 2;
+    if anchors { initial.cells[0].debt_epoch = Some(QimServiceEpoch::new(t,1.,rate).unwrap()); }
+    // Ledger offsets describe one already-departed vehicle and one stored head.
+    // Only equality of the identical prescribed initial offsets is used.
+    let prior_entry = t - 20.;
+    initial.cells[0].counters = [2.,1.,prior_entry+entered,t,0.];
+    initial.ledger[0] = [2.,1.,0.,10.,0.];
+    initial.totals = [2.,1.,prior_entry+entered,t,0.,0.,0.];
+    road.qim_check(&initial).unwrap();
+
+    let mut coarse = initial.clone();
+    let mut coarse_events = Vec::new();
+    road.qim_step(&mut coarse, end-t, vec![],
+        &mut |e| coarse_events.push(e)).unwrap();
+    road.qim_check(&coarse).unwrap();
+
+    let mut split = initial;
+    let mut split_events = Vec::new();
+    road.qim_step(&mut split, cut-t, vec![],
+        &mut |e| split_events.push(e)).unwrap();
+    road.qim_check(&split).unwrap();
+    assert!(split_events.is_empty(), "the extra cut precedes any passage");
+    road.qim_step(&mut split, end-cut, vec![],
+        &mut |e| split_events.push(e)).unwrap();
+    road.qim_check(&split).unwrap();
+
+    assert_eq!(coarse.t,end); assert_eq!(split.t,end);
+    assert_eq!(coarse_events.len(),1); assert_eq!(split_events.len(),1);
+    assert_eq!(coarse_events[0].atom.id,1); assert_eq!(split_events[0].atom.id,1);
+    assert_eq!(coarse_events[0].to,Some(1)); assert_eq!(split_events[0].to,Some(1));
+    assert_eq!(coarse.cells[1].queue.len(),1); assert_eq!(split.cells[1].queue.len(),1);
+    let a = coarse.cells[1].queue.front().unwrap();
+    let b = split.cells[1].queue.front().unwrap();
+    println!("NODEWAIT_INERT_CUT direct={direct:.17} divided={divided:.17} ready={ready:.17} coarse_enter={:.17} split_enter={:.17} coarse_target={:.17} split_target={:.17}",
+        a.enter,b.enter,a.target,b.target);
+    // Require agreement of a future physical ready time. This deliberately
+    // does not demand bit equality of hold or occupation accumulators.
+    // The old event-clock control is verified to differ by >=2.5 s:
+    // coarse wait>2 -> entry speed0; split wait==2 -> entry speed10.
+    if anchors {
+        assert_eq!(a.enter.to_bits(),b.enter.to_bits(),"stored absolute service deadline changed");
+        assert_eq!(a.target.to_bits(),b.target.to_bits(),"inert cut changed downstream physical readiness");
+    } else {
+        assert!((a.target-b.target).abs() > 2.5,
+            "v5 control must retain its verified physical counterexample");
+        assert_eq!(a.enter,direct); assert_eq!(b.enter,divided);
+    }
+}
+
+
+    #[test]
+    fn nodewait_anchor_inert_cut_preserves_downstream_start_speed() {
+        nodewait_anchor_inert_cut_case(true);
+    }
+    #[test]
+    fn nodewait_event_clock_retains_inert_cut_control() {
+        nodewait_anchor_inert_cut_case(false);
+    }
+
+    fn nodewait_anchor_config() -> QimConfig {
+        let mut cfg = nodewait_config(true);
+        cfg.law = QimLaw::PointQueue;
+        cfg.clock_events = true;
+        cfg.clock_anchors = true;
+        cfg
+    }
+
+    fn nodewait_anchor_changed_rate_case(source: bool, pieces: usize) -> (f64, f64) {
+        let t = 24000.12345f64;
+        let rate = 1.3f64;
+        let a = t + 0.17;
+        let b = t + 0.43;
+        let c = t + 1.07;
+        let d = t + 1.5;
+        let end = t + 3.;
+        let r1 = rate * 0.4;
+        let r2 = rate * 0.7;
+        // Independent piecewise service calculation at genuine rate changes only.
+        let debt_a = 1. - rate * (a - t);
+        let debt_b = debt_a - r1 * (b - a);
+        let debt_d = debt_b - r2 * (d - c);
+        let expected = d + debt_d / rate;
+        assert!(d < expected && expected < end);
+        let road = V1Road::new_shared_routes("nodewait-anchor-rate-changes".into(), 3.,
+            vec![vec![100.,10.,rate,rate,100.,1.]], vec![None],
+            vec![vec![0]], vec![(0,0)], vec![car_class()], vec![vec![0]],
+            vec![(0,a,b,0.4),(0,b,c,0.),(0,c,d,0.7)],
+            10_000_000,Some(10_000_000),true).unwrap();
+        let mut q = road.qim_blank_config(t, &nodewait_anchor_config()).unwrap();
+        if source {
+            q.cells[0].queue.push_back(QimAtom {
+                id:0,tag:0,offset:0,mass:1.,birth:t,enter:t,target:t+10.,
+            });
+            q.cells[0].src_debt = 1.;
+            q.cells[0].src_debt_epoch = Some(QimServiceEpoch::new(t,1.,rate).unwrap());
+            q.cells[0].counters = [1.,0.,t,0.,0.];
+            q.ledger[0] = [1.,0.,0.,0.,0.];
+            q.totals = [1.,0.,t,0.,0.,0.,0.];
+            road.qim_check(&q).unwrap();
+            road.qim_step(&mut q,0.,vec![QimAtom {
+                id:1,tag:0,offset:0,mass:1.,birth:t,enter:t,target:t,
+            }],&mut |_|{}).unwrap();
+        } else {
+            let ready = t - 1.;
+            let entered = ready - 10.;
+            q.cells[0].queue.push_back(QimAtom {
+                id:1,tag:0,offset:0,mass:1.,birth:entered,enter:entered,target:ready,
+            });
+            q.cells[0].debt = 1.;
+            q.cells[0].debt_to = 1;
+            q.cells[0].debt_epoch = Some(QimServiceEpoch::new(t,1.,rate).unwrap());
+            q.cells[0].counters = [2.,1.,entered+t-20.,t,0.];
+            q.ledger[0] = [2.,1.,0.,0.,0.];
+            q.totals = [2.,1.,entered+t-20.,t,0.,0.,0.];
+        }
+        road.qim_check(&q).unwrap();
+        let mut exits = Vec::new();
+        let mut start = t;
+        for stop in [a,b,c,d,end] {
+            for k in 1..=pieces {
+                let cut = if k == pieces { stop } else { start + (stop-start) * k as f64 / pieces as f64 };
+                let h = cut - q.t;
+                road.qim_step(&mut q,h,vec![],&mut |e| exits.push(e.end)).unwrap();
+                road.qim_check(&q).unwrap();
+                road.qim_step(&mut q,0.,vec![],&mut |e| exits.push(e.end)).unwrap();
+                road.qim_check(&q).unwrap();
+            }
+            if stop == c {
+                let epoch = if source { q.cells[0].src_debt_epoch } else { q.cells[0].debt_epoch }.unwrap();
+                assert_eq!(epoch.rate,0.);
+                assert_eq!(epoch.start.to_bits(),b.to_bits(),"pause must start at the real capacity change");
+                assert_eq!(epoch.deadline.to_bits(),b.to_bits());
+                assert_eq!(epoch.debt.to_bits(),debt_b.to_bits(),"inert pause cuts cannot repay service");
+            }
+            start = stop;
+        }
+        let actual = if source {
+            assert!(exits.is_empty(),"positive free traversal keeps both source vehicles inside");
+            let atom = q.cells[0].queue.iter().find(|a|a.id==1).unwrap();
+            (atom.enter,atom.target)
+        } else {
+            assert_eq!(exits.len(),1);
+            (exits[0],exits[0])
+        };
+        assert_eq!(actual.0.to_bits(),expected.to_bits(),
+            "non-dyadic rate/pause history source={source} pieces={pieces}");
+        actual
+    }
+    #[test]
+    fn nodewait_anchor_road_rate_change_pause_and_resume() {
+        let coarse = nodewait_anchor_changed_rate_case(false,1);
+        for pieces in [2,3,7] {
+            let fine = nodewait_anchor_changed_rate_case(false,pieces);
+            assert_eq!(coarse.0.to_bits(),fine.0.to_bits());
+        }
+    }
+    #[test]
+    fn nodewait_anchor_isolated_source_rate_change_pause_and_resume() {
+        let coarse = nodewait_anchor_changed_rate_case(true,1);
+        for pieces in [2,3,7] {
+            let fine = nodewait_anchor_changed_rate_case(true,pieces);
+            assert_eq!(coarse.0.to_bits(),fine.0.to_bits());
+            assert_eq!(coarse.1.to_bits(),fine.1.to_bits());
+        }
+    }
+    #[test]
+    fn nodewait_anchor_state_rejects_unbound_and_corrupted_epochs() {
+        let t = 24000f64;
+        let road = V1Road::new_shared_routes("nodewait-anchor-state".into(), 1.,
+            vec![vec![100.,10.,0.9,0.9,100.,1.]],vec![None],
+            vec![vec![0]],vec![(0,0)],vec![car_class()],vec![vec![0]],
+            vec![],10_000_000,Some(10_000_000),true).unwrap();
+        let mut valid = road.qim_blank_config(t,&nodewait_anchor_config()).unwrap();
+        valid.cells[0].debt = 1.;
+        valid.cells[0].debt_to = 1;
+        valid.cells[0].debt_epoch = Some(QimServiceEpoch::new(t,1.,0.9).unwrap());
+        valid.cells[0].counters = [1.,1.,t-20.,t,0.];
+        valid.ledger[0] = [1.,1.,0.,0.,0.];
+        valid.totals = [1.,1.,t-20.,t,0.,0.,0.];
+        road.qim_check(&valid).unwrap();
+        for corruption in 0..7 {
+            let mut q = valid.clone();
+            match corruption {
+                0 => q.cells[0].debt_epoch = None,
+                1 => q.cells[0].debt = f64::from_bits(1f64.to_bits()-1),
+                2 => {
+                    let e=q.cells[0].debt_epoch.as_mut().unwrap();
+                    e.deadline=f64::from_bits(e.deadline.to_bits()+1);
+                }
+                3 => q.cells[0].debt_epoch.as_mut().unwrap().rate = -0.9,
+                4 => q.cells[0].debt_epoch.as_mut().unwrap().start = t+1.,
+                5 => q.cells[0].debt_to = usize::MAX,
+                _ => q.clock_anchors = false,
+            }
+            assert!(road.qim_check(&q).is_err(),"accepted corrupted epoch {corruption}");
+        }
+        let mut paused = valid.clone();
+        paused.cells[0].debt_epoch = Some(QimServiceEpoch::new(t,1.,0.).unwrap());
+        road.qim_check(&paused).unwrap();
+        paused.cells[0].debt_epoch.as_mut().unwrap().deadline = t+1.;
+        assert!(road.qim_check(&paused).is_err());
+        let mut incompatible = nodewait_anchor_config();
+        incompatible.clock_events = false;
+        assert!(road.qim_blank_config(t,&incompatible).is_err());
+    }
+
 }

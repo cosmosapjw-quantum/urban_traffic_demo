@@ -21,7 +21,7 @@
 //! canonical state encoding is QIMSTAT4 (configuration and transition modes, claims, approach
 //! and source debts, merge shares, holes, consignments); QIMSTAT3 states are not migrated.
 use super::*;
-use crate::v1_road::v1_qim_road::{QimAdmission, QimAtom, QimConfig, QimEvent, QimLaw, QimRoadState, QimTickStats,
+use crate::v1_road::v1_qim_road::{QimAdmission, QimAtom, QimConfig, QimEvent, QimLaw, QimRoadState, QimServiceEpoch, QimTickStats,
     QIM_DEFAULT_WAVE_SPEED, QIM_ROAD_ID};
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BinaryHeap};
@@ -165,6 +165,8 @@ pub(crate) struct QimRunConfig {
     pub source_causal: bool,
     /// clock-events-v1: chronological heap/road feedback within each reporting slab.
     pub clock_events: bool,
+    /// clock-anchors-v1: persistent service epochs across report/event cuts.
+    pub clock_anchors: bool,
     /// Dynamic route choice of car trips (None: fixed routes).
     pub routing: Option<RoutingSpec>,
     /// Multimodal layer: input path (spec `mm=<path>`) and its verified identity.
@@ -185,7 +187,7 @@ impl QimRunConfig {
         };
         let mut c = Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, replica: 1,
             freight: FreightPolicy::Consolidated { capacity_kg: 2000., max_stops: 20 },
-            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, clock_events: false, routing: None, live_transfers: false, live_binding: [0;32], mm: None, mm_id: None };
+            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, clock_events: false, clock_anchors: false, routing: None, live_transfers: false, live_binding: [0;32], mm: None, mm_id: None };
         let (mut cap, mut stops, mut legacy) = (2000f64, 20usize, false);
         let (mut rspec, mut dynamic, mut rkeys) = (RoutingSpec::default(), false, false);
         let mut source_seen = false;
@@ -200,10 +202,11 @@ impl QimRunConfig {
             match k.trim() {
                 "clock" => {
                     if clock_seen { return Err(bad("QIM clock option is repeated")); }
-                    c.clock_events = match v {
-                        "events" => true,
-                        "slab" => false,
-                        _ => return Err(bad("QIM clock must be slab or events")),
+                    (c.clock_events, c.clock_anchors) = match v {
+                        "events" => (true, false),
+                        "anchors" => (true, true),
+                        "slab" => (false, false),
+                        _ => return Err(bad("QIM clock must be slab, events or anchors")),
                     };
                     clock_seen = true;
                 }
@@ -387,7 +390,8 @@ impl QimRunConfig {
             }
         }
         if self.live_transfers { s.push_str(";transfers=live"); }
-        if self.clock_events { s.push_str(";clock=events"); }
+        if self.clock_anchors { s.push_str(";clock=anchors"); }
+        else if self.clock_events { s.push_str(";clock=events"); }
         if let Some(r) = &self.routing {
             s.push(';');
             s.push_str(&r.canonical());
@@ -433,6 +437,7 @@ impl QimRunConfig {
         }
         if self.live_transfers { s.push_str("+live-transfers-v1"); }
         if self.clock_events { s.push_str("+clock-events-v1"); }
+        if self.clock_anchors { s.push_str("+clock-anchors-v1"); }
         if let Some(r) = &self.routing {
             s.push_str(&r.identity());
         }
@@ -796,6 +801,7 @@ impl<'a> QimEngine<'a> {
             source_weighted: cfg.source_weighted,
             source_causal: cfg.source_causal,
             clock_events: cfg.clock_events,
+            clock_anchors: cfg.clock_anchors,
         };
         let mut s = Self {
             road,
@@ -1763,7 +1769,7 @@ impl<'a> QimEngine<'a> {
         }
         u(&mut b, self.road_state.law.code() as u64);
         u(&mut b, (self.road_state.admission == QimAdmission::FractionalV2) as u64);
-        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7));
+        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7) | ((self.cfg.clock_anchors as u64) << 8));
         f(&mut b, self.road_state.wave_speed);
         f(&mut b, self.road_state.scale);
         // Route extension built from the manifest; dynamic routes are encoded in the routing section.
@@ -1894,6 +1900,17 @@ impl<'a> QimEngine<'a> {
             f(&mut b, self.dt);
             for x in self.clock_event_audit { u(&mut b, x); }
         }
+        if self.cfg.clock_anchors {
+            b.extend_from_slice(b"QIMANC01");
+            u(&mut b, 1); // persistent service-epoch representation version
+            u(&mut b, self.road_state.cells.len() as u64);
+            for c in &self.road_state.cells {
+                u(&mut b, (c.debt_epoch.is_some() as u64) | ((c.src_debt_epoch.is_some() as u64) << 1));
+                for epoch in [c.debt_epoch, c.src_debt_epoch].into_iter().flatten() {
+                    for x in [epoch.start, epoch.debt, epoch.rate, epoch.deadline] { f(&mut b, x); }
+                }
+            }
+        }
         b
     }
 
@@ -1929,7 +1946,7 @@ impl<'a> QimEngine<'a> {
         let law = r.u()?;
         let legacy = r.u()?;
         let modes = r.u()?;
-        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7);
+        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7) | ((self.cfg.clock_anchors as u64) << 8);
         if modes ^ want == 8 {
             // Checkpoint migration policy between the birth- and offer-admission laws: none. A
             // birth-law state may hold cars that entered before their offers; replay from t = 0.
@@ -2063,6 +2080,33 @@ impl<'a> QimEngine<'a> {
             for x in &mut clock_event_audit { *x = r.u()?; }
             if clock_event_audit[2] > clock_event_audit[1] {
                 return Err(bad("event-clock checkpoint work counters invalid"));
+            }
+        }
+        if self.cfg.clock_anchors {
+            if bytes.get(r.i..r.i + 8) != Some(b"QIMANC01") {
+                return Err(bad("QIM anchor checkpoint representation tag differs"));
+            }
+            r.i += 8;
+            if r.u()? != 1 { return Err(bad("QIM anchor checkpoint representation version differs")); }
+            let count = r.len(rs.cells.len())?;
+            if count != rs.cells.len() { return Err(bad("QIM anchor checkpoint cell count differs")); }
+            for c in &mut rs.cells {
+                let flags = r.u()?;
+                if flags & !3 != 0 { return Err(bad("QIM anchor checkpoint active flags invalid")); }
+                let mut epochs = [None, None];
+                for (which, slot) in epochs.iter_mut().enumerate() {
+                    if flags & (1 << which) == 0 { continue; }
+                    let e = QimServiceEpoch { start: r.f()?, debt: r.f()?, rate: r.f()?, deadline: r.f()? };
+                    if !(e.start.is_finite() && e.start >= 0. && e.debt.is_finite() && e.debt > 0.
+                        && e.rate.is_finite() && e.rate >= 0. && e.deadline.is_finite())
+                        || (e.rate == 0. && e.deadline.to_bits() != e.start.to_bits())
+                        || (e.rate > 0. && e.deadline < e.start) {
+                        return Err(bad("QIM anchor checkpoint epoch fields invalid"));
+                    }
+                    *slot = Some(e);
+                }
+                c.debt_epoch = epochs[0];
+                c.src_debt_epoch = epochs[1];
             }
         }
         if r.i != bytes.len() { return Err(bad("QIM state trailing bytes")); }
@@ -2943,6 +2987,132 @@ mod tests {
         assert_eq!(event_clock_bus_boundary(true,true,128.),0);
         assert_eq!(event_clock_bus_boundary(true,true,future),1);
         assert_eq!(event_clock_bus_boundary(false,true,128.),1, "legacy tolerance changed");
+    }
+
+
+    fn event_anchor_fixture<'a>(road: &'a V1Road, dt: f64) -> QimEngine<'a> {
+        let mut q = event_clock_freight_fixture(road, dt, true);
+        q.cfg.clock_anchors = true;
+        q.road_state.clock_anchors = true;
+        q
+    }
+
+    fn event_anchor_debt_fixture<'a>(road: &'a V1Road, dt: f64, rate: f64) -> QimEngine<'a> {
+        let mut q = event_clock_debt_fixture(road, dt);
+        q.cfg.clock_anchors = true;
+        q.road_state.clock_anchors = true;
+        let start = q.road_state.t;
+        q.road_state.cells[0].debt_epoch = Some(QimServiceEpoch {
+            start, debt: 1., rate, deadline: start + 1. / rate,
+        });
+        q
+    }
+
+    #[test]
+    fn qim_anchor_clock_spec_and_earlier_wire_are_separate() {
+        let base = "kinematic-wave;source=causal;admit=offer;wait_clock=offer;mm=unused;transfers=live";
+        let events = QimRunConfig::parse(&format!("{base};clock=events")).unwrap();
+        let anchors = QimRunConfig::parse(&format!("{base};clock=anchors")).unwrap();
+        assert!(anchors.clock_anchors && anchors.clock_events && anchors.source_causal);
+        assert!(!events.clock_anchors);
+        assert_eq!(anchors.canonical(), events.canonical().replace(";clock=events", ";clock=anchors"));
+        assert!(anchors.canonical().ends_with(";transfers=live;clock=anchors;mm=unverified"));
+        for token in ["+source-causal-v1","+clock-events-v1","+clock-anchors-v1"] {
+            assert!(anchors.identity().contains(token));
+        }
+        assert!(!events.identity().contains("+clock-anchors-v1"));
+        for spec in [
+            "point-queue;clock=anchors", "point-queue;source=causal;clock=anchors",
+            "point-queue;source=causal;admit=offer;clock=anchors;routing=dynamic",
+            "point-queue;source=causal;admit=offer;clock=anchors;mm=unused",
+            "point-queue;source=causal;admit=offer;clock=events;clock=anchors",
+        ] { assert!(QimRunConfig::parse(spec).is_err(), "{spec}"); }
+
+        let road = event_clock_road();
+        let old = event_clock_freight_fixture(&road,1.,true);
+        let new = event_anchor_fixture(&road,1.);
+        new.check().unwrap();
+        let bytes = new.encode();
+        let earlier = old.encode();
+        // Empty anchors add only their tagged header and two cell option flags.
+        assert_eq!(bytes.len(), earlier.len() + 24 + 2*8);
+        let mut prefix = bytes[..earlier.len()].to_vec();
+        let mode = u64::from_le_bytes(prefix[24..32].try_into().unwrap());
+        prefix[24..32].copy_from_slice(&(mode & !(1<<8)).to_le_bytes());
+        assert_eq!(prefix,earlier,"the earlier event-clock payload changed");
+        assert!(event_clock_freight_fixture(&road,1.,true).decode(&bytes).is_err());
+        assert!(event_anchor_fixture(&road,1.).decode(&earlier).is_err());
+    }
+
+    #[test]
+    fn qim_anchor_clock_active_road_and_source_epochs_survive_restart() {
+        let road = event_clock_road_rate(3.);
+        let mut q = event_anchor_debt_fixture(&road,0.25,3.);
+        q.check().unwrap();
+        q.advance(24000.5,&mut 0.).unwrap();
+        q.check().unwrap();
+        assert!(q.road_state.cells.iter().any(|c| c.debt_epoch.is_some()));
+        assert!(q.road_state.cells.iter().any(|c| c.src_debt_epoch.is_some()));
+        let bytes = q.encode();
+        let epoch_bits = |q: &QimEngine<'_>| {
+            q.road_state.cells.iter().map(|c| {
+                [c.debt_epoch,c.src_debt_epoch].map(|e|
+                    e.map(|x| [x.start.to_bits(),x.debt.to_bits(),x.rate.to_bits(),x.deadline.to_bits()]))
+            }).collect::<Vec<_>>()
+        };
+        let saved = epoch_bits(&q);
+        let mut restored = event_anchor_debt_fixture(&road,0.25,3.);
+        restored.decode(&bytes).unwrap();
+        assert_eq!(restored.encode(),bytes);
+        assert_eq!(epoch_bits(&restored),saved,"decode silently reanchored an active obligation");
+        q.advance(24002.,&mut 0.).unwrap();
+        restored.advance(24002.,&mut 0.).unwrap();
+        assert_eq!(restored.encode(),q.encode());
+        assert_eq!(restored.report(),q.report());
+
+        let at = bytes.windows(8).rposition(|x| x == b"QIMANC01").unwrap();
+        let replace_word = |offset: usize, value: u64| {
+            let mut bad = bytes.clone();
+            bad[offset..offset+8].copy_from_slice(&value.to_le_bytes());
+            bad
+        };
+        for bad in [
+            replace_word(at+8,2), // unsupported representation version
+            replace_word(at+16,3), // registry cell count differs
+            replace_word(at+24,4), // unknown option flag
+            replace_word(at+32,f64::NAN.to_bits()), // first active epoch start
+            bytes[..bytes.len()-1].to_vec(),
+        ] {
+            assert!(event_anchor_debt_fixture(&road,0.25,3.).decode(&bad).is_err());
+        }
+
+        let mut paused = event_anchor_debt_fixture(&road,0.25,3.);
+        let start = paused.road_state.t;
+        paused.road_state.cells[0].debt_epoch = Some(QimServiceEpoch {start,debt:1.,rate:0.,deadline:start});
+        paused.check().unwrap();
+        let bytes = paused.encode();
+        let mut restored = event_anchor_debt_fixture(&road,0.25,3.);
+        restored.decode(&bytes).unwrap();
+        assert_eq!(restored.encode(),bytes,"paused service epoch changed during decode");
+    }
+
+    #[test]
+    fn qim_anchor_clock_nondyadic_feedback_is_preserved_across_reporting_grids() {
+        for rate in [3.,6.] {
+            let road = event_clock_road_rate(rate);
+            let expected = 24000. + 1. / rate;
+            for dt in [1.,0.5,0.25] {
+                let mut q = event_anchor_debt_fixture(&road,dt,rate);
+                q.check().unwrap();
+                q.advance(24002.,&mut 0.).unwrap();
+                q.check().unwrap();
+                assert_eq!(q.vtrips[0].exit,expected,"rate={rate},dt={dt}");
+                assert_eq!(q.vtrips[2].offered,expected);
+                assert_eq!(q.road_state.cells[1].queue.front().unwrap().enter,expected);
+                assert_eq!(q.causal_event_lag[Ev::Arrive as usize].count,0);
+                assert_eq!(q.series.len(),(2./dt) as usize);
+            }
+        }
     }
 
     fn valley_manifest() -> Option<serde_json::Value> {
