@@ -1,0 +1,20 @@
+{
+  "schema": "q04-C01-actual-red-v1",
+  "source_baseline": "1494306f41ff97a7d9a724789f0cb6aeb5807722",
+  "engine_sha256": "c304515ccbffd80239670afb349aa81dab3b5ee959eac05eb189136d89b9c004",
+  "manifest_sha256": "e3456387d4719ecc357b5defce59ab9522cfc667d4b6ce7e7d307a7c670a6824",
+  "mm_sha256": "c9b3b740c1da8e662c8346363638e5d642e5539ede8a8794fe08fd3fb3db8c56",
+  "args": [
+    "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/bin_c07/metroflow-qim-run",
+    "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j50/balanced/manifest.json",
+    "5",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C01_RED/day.json",
+    "",
+    "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j50/balanced/mm.json"
+  ],
+  "exit": 1,
+  "wall_s": 0.06002845399780199,
+  "stderr": "Error: \"QIM clock=events requires source=causal, admit=offer, fixed routing, and transfers=live with multimodal input\"\n",
+  "expectation": "newcausaldeparturelawmustbeacceptedafterimplementation",
+  "red_observed": true
+}
