@@ -494,3 +494,5 @@ pub(super) fn exchange_run(a: &[String]) -> R<()> {
 pub(super) fn validate_exchange_record(v: &[Site], src: &Source, a: &Value) -> R<Vec<[i64; 2]>> {
     exchange::validate(v, src, a)
 }
+
+pub(super) fn full_q04_frontier_run(a: &[String]) -> R<()> { exchange::full_q04_frontier_run(a) }

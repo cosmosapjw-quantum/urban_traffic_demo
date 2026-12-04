@@ -562,3 +562,7 @@ mod tests {
         assert!(selection(&a).is_err());
     }
 }
+
+#[path = "full_frontier.rs"]
+mod full_frontier;
+pub(super) fn full_q04_frontier_run(a: &[String]) -> R<()> { full_frontier::run(a) }

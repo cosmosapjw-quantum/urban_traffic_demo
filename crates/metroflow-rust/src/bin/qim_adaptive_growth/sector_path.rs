@@ -802,3 +802,5 @@ pub(super) fn land_run(a:&[String])->R<()> {land::run(a)}
 pub(super) fn lexland_run(a:&[String])->R<()> {land::lexland_run(a)}
 pub(super) fn pareto_run(a:&[String])->R<()> {land::pareto_run(a)}
 pub(super) fn exchange_run(a:&[String])->R<()> {land::exchange_run(a)}
+
+pub(super) fn full_q04_frontier_run(a: &[String]) -> R<()> { land::full_q04_frontier_run(a) }

@@ -37,6 +37,10 @@ fn main() -> R<()> {
     let t0 = Instant::now();
     match a.get(1).map(|s| s.as_str()) {
         Some("full-q04") => adaptive_growth::full_q04_run(&a[2..])?,
+        Some("full-q04-entry") => adaptive_growth::full_q04_entry_run(&a[2..])?,
+        Some("full-q04-audit") => adaptive_growth::full_q04_audit_run(&a[2..])?,
+        Some("full-q04-fixtures") => adaptive_growth::full_q04_fixtures_run(&a[2..])?,
+        Some("full-q04-frontier") => adaptive_growth::full_q04_frontier_run(&a[2..])?,
         Some("adaptive") => adaptive_growth::run(&a[2..])?,
         Some("adaptive-supply") => adaptive_growth::supply_run(&a[2..])?,
         Some("adaptive-sector") => adaptive_growth::sector_run(&a[2..])?,

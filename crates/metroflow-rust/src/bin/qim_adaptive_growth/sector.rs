@@ -730,3 +730,5 @@ pub(super) fn land_run(a:&[String])->R<()> {sector_path::land_run(a)}
 pub(super) fn lexland_run(a:&[String])->R<()> {sector_path::lexland_run(a)}
 pub(super) fn pareto_run(a:&[String])->R<()> {sector_path::pareto_run(a)}
 pub(super) fn exchange_run(a:&[String])->R<()> {sector_path::exchange_run(a)}
+
+pub(super) fn full_q04_frontier_run(a: &[String]) -> R<()> { sector_path::full_q04_frontier_run(a) }

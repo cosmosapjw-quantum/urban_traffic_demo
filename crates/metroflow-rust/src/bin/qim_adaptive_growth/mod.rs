@@ -8,6 +8,8 @@ mod nodewait;
 mod strict_json;
 mod full_response;
 mod full_q04;
+mod full_entry;
+mod full_allocation;
 use super::{write, R};
 use strict_json::read;
 use _metroflow_rust::{
@@ -562,3 +564,16 @@ pub fn grid_intervals(a:&[String])->R<()> {gridrank::intervals(a)}
 pub fn nodewait_run(a: &[String]) -> R<()> { nodewait::run(a) }
 
 pub fn full_q04_run(a: &[String]) -> R<()> { full_q04::run(a) }
+
+pub fn full_q04_entry_run(a: &[String]) -> R<()> {
+ if a.len()!=3 {return Err("full-q04-entry CONTRACT OLD_RAW NEW_DIR".into());}
+ full_entry::run(Path::new(&a[0]),Path::new(&a[1]),Path::new(&a[2]))?; Ok(())
+}
+pub fn full_q04_frontier_run(a: &[String]) -> R<()> { supply::full_q04_frontier_run(a) }
+
+pub fn full_q04_audit_run(a:&[String])->R<()> { full_q04::audit_run(a) }
+
+pub fn full_q04_fixtures_run(a:&[String])->R<()> {
+ if a.len()!=1 {return Err("full-q04-fixtures NEW_OUTPUT_JSON".into());}
+ let v=full_allocation::validate()?; full_allocation::validate_receipt(&v)?; write(Path::new(&a[0]),&v)
+}

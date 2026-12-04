@@ -1886,3 +1886,7 @@ mod tests {
         assert!(empty.is_empty());
     }
 }
+
+#[path = "full_q04_audit.rs"]
+mod audit;
+pub(super) fn audit_run(a:&[String])->R<()> { audit::run(a) }
