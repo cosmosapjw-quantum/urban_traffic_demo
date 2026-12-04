@@ -214,11 +214,13 @@ pub(crate) struct QimConfig {
     /// qim-source-weighted-v1 (spec source=weighted): a source fed by approaches competes in its
     /// node's event loop with the node-model weights (requires event-time sources).
     pub source_weighted: bool,
+    /// Explicit causal source candidate; transition implemented after behavioral RED.
+    pub source_causal: bool,
 }
 impl QimConfig {
     pub(crate) fn new(law: QimLaw) -> Self {
         Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, scale: 1.0,
-            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false }
+            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false }
     }
 }
 
@@ -235,6 +237,8 @@ pub(crate) struct QimRoadState {
     pub admit_offer: bool,
     pub wait_from_offer: bool,
     pub source_weighted: bool,
+    /// Explicit causal source candidate; transition implemented after behavioral RED.
+    pub source_causal: bool,
     /// Weighted sources: node (index into the incoming lists) whose approaches feed each cell,
     /// usize::MAX when none; derived from the route registry (not state), and the route count seen.
     pub up_node: Vec<usize>,
@@ -299,6 +303,7 @@ impl V1Road {
             admit_offer: cfg.admit_offer,
             wait_from_offer: cfg.wait_from_offer,
             source_weighted: cfg.source_weighted,
+            source_causal: cfg.source_causal,
             up_node: Vec::new(),
             up_routes: 0,
             t,
@@ -3512,5 +3517,71 @@ mod tests {
             }
         }
         println!("G0_RING_WEIGHTED_SOURCES {}", serde_json::json!(counts));
+    }
+
+    // Nodewait candidate interface is initially passive: these tests must fail
+    // against the pre-correction transition, then pass without changing the test.
+    fn nodewait_config(causal: bool) -> QimConfig {
+        let mut c = QimConfig::new(QimLaw::KinematicWave);
+        c.admit_offer = true;
+        c.wait_from_offer = true;
+        c.source_causal = causal;
+        c
+    }
+    fn nodewait_source_case(dt: f64, causal: bool) -> (f64, u32) {
+        let road = V1Road::new_shared_routes("nodewait-source".into(), dt,
+            vec![vec![100.,10.,1.,1.,100.,1.], vec![100.,10.,1.,1.,5.,1.]],
+            vec![None;2], vec![vec![0,1],vec![1]], vec![(0,0),(1,0)],
+            vec![car_class()], vec![vec![0],vec![1]], vec![],10_000_000,Some(10_000_000),true).unwrap();
+        let mut q=road.qim_blank_config(10.,&nodewait_config(causal)).unwrap();
+        q.cells[0].queue.push_back(QimAtom{id:1,tag:0,offset:0,mass:1.,birth:0.,target:10.75,enter:0.});
+        q.cells[0].counters[0]=1.;
+        q.ledger[0][0]=1.; q.totals[0]=1.;
+        road.qim_check(&q).unwrap();
+        while q.t < 11.-1e-12 {
+            let os=if q.t==10. {vec![QimAtom{id:2,tag:1,offset:0,mass:1.,birth:10.,target:10.,enter:10.}]}else{vec![]};
+            road.qim_step(&mut q,dt,os,&mut |_|{}).unwrap();
+            road.qim_check(&q).unwrap();
+        }
+        (q.ledger[0][2]+q.ledger[0][3],q.cells[1].queue.front().unwrap().id)
+    }
+    #[test]
+    fn nodewait_source_partition_is_causal() {
+        let coarse=nodewait_source_case(1.,true);
+        let fine=nodewait_source_case(0.5,true);
+        println!("NODEWAIT_SOURCE coarse={coarse:?} fine={fine:?}");
+        assert_eq!(coarse,(0.25,2));
+        assert_eq!(fine,coarse);
+        assert_eq!(nodewait_source_case(1.,false),(1.,1));
+        assert_eq!(nodewait_source_case(0.5,false),(0.25,2));
+    }
+    fn nodewait_ready_case(dt:f64,causal:bool)->u32{
+        let road=V1Road::new_shared_routes("nodewait-order".into(),dt,
+            vec![vec![100.,10.,1.,1.,100.,1.],vec![100.,10.,1.,1.,100.,1.],vec![100.,10.,1.,1.,5.,1.]],
+            vec![None;3],vec![vec![0,2],vec![1,2]],vec![(0,0),(1,0)],vec![car_class()],
+            vec![vec![0,1],vec![2]],vec![],10_000_000,Some(10_000_000),true).unwrap();
+        let mut q=road.qim_blank_config(10.,&nodewait_config(causal)).unwrap();
+        for (i,r) in [(0,10.75),(1,10.5)] {
+            q.cells[i].queue.push_back(QimAtom{id:i as u32,tag:i as u32,offset:0,mass:1.,birth:0.,target:r,enter:0.});
+            q.cells[i].counters[0]=1.;
+        }
+        q.cells[2].holes.push_back((11.25,5.));
+        q.ledger[0][0]=2.;q.totals[0]=2.;
+        road.qim_check(&q).unwrap();
+        while q.t <12.-1e-12 {
+            road.qim_step(&mut q,dt,vec![],&mut |_|{}).unwrap();
+            road.qim_check(&q).unwrap();
+        }
+        q.cells[2].queue.front().unwrap().id
+    }
+    #[test]
+    fn nodewait_absolute_ready_order_survives_split(){
+        let coarse=nodewait_ready_case(2.,true);
+        let fine=nodewait_ready_case(1.,true);
+        println!("NODEWAIT_READY coarse={coarse} fine={fine}");
+        assert_eq!(coarse,1);
+        assert_eq!(fine,coarse);
+        assert_eq!(nodewait_ready_case(2.,false),1);
+        assert_eq!(nodewait_ready_case(1.,false),0);
     }
 }

@@ -695,6 +695,7 @@ impl<'a> QimEngine<'a> {
             admit_offer: cfg.admit_offer,
             wait_from_offer: cfg.wait_from_offer,
             source_weighted: cfg.source_weighted,
+            source_causal: false,
         };
         let mut s = Self {
             road,

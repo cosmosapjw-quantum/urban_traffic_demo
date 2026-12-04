@@ -1,0 +1,30 @@
+{
+  "stage": "C01",
+  "status": "EXPECTED_BEHAVIORAL_RED",
+  "baseline": "7172b136e40571755a7067a2062883731dd77243",
+  "command": "cargo test --locked -p metroflow-rust --lib nodewait_ -- --nocapture",
+  "exit": 101,
+  "passed": 0,
+  "failed": 2,
+  "filtered": 438,
+  "source": {
+    "coarse": [
+      1,
+      1
+    ],
+    "fine": [
+      0.25,
+      2
+    ],
+    "expected": [
+      0.25,
+      2
+    ]
+  },
+  "ready": {
+    "coarse": 1,
+    "fine": 0,
+    "expected": 1
+  },
+  "raw_log": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/C01_red.log"
+}
