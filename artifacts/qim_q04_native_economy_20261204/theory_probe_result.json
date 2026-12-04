@@ -1,0 +1,11 @@
+{
+  "status": "PASS_FINITE",
+  "streams": 807,
+  "exact_rational_pair_checks": 158938,
+  "ambiguous_classification_pairs": 22351,
+  "maximum_pair_evaluations": 37262,
+  "seed": 20261204,
+  "command": "python3 theory_probe.py",
+  "exit_code": 0,
+  "scope": "explicit independent finite mathematical oracle; not production runtime; not a universal proof"
+}
