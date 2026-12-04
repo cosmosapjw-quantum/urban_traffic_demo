@@ -216,11 +216,13 @@ pub(crate) struct QimConfig {
     pub source_weighted: bool,
     /// source=causal: current road priority, source service on instantaneous residual receive.
     pub source_causal: bool,
+    /// Explicit event clock: represented absolute deadlines and half-open boundaries.
+    pub clock_events: bool,
 }
 impl QimConfig {
     pub(crate) fn new(law: QimLaw) -> Self {
         Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, scale: 1.0,
-            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false }
+            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, clock_events: false }
     }
 }
 
@@ -239,6 +241,8 @@ pub(crate) struct QimRoadState {
     pub source_weighted: bool,
     /// source=causal: current road priority, source service on instantaneous residual receive.
     pub source_causal: bool,
+    /// Explicit event clock: represented absolute deadlines and half-open boundaries.
+    pub clock_events: bool,
     /// Weighted sources: node (index into the incoming lists) whose approaches feed each cell,
     /// usize::MAX when none; derived from the route registry (not state), and the route count seen.
     pub up_node: Vec<usize>,
@@ -317,6 +321,7 @@ impl V1Road {
             wait_from_offer: cfg.wait_from_offer,
             source_weighted: cfg.source_weighted,
             source_causal: cfg.source_causal,
+            clock_events: cfg.clock_events,
             up_node: Vec::new(),
             up_routes: 0,
             t,
@@ -607,9 +612,10 @@ impl V1Road {
         if self.classes.len() > 3 {
             return Err(val("QIM supports at most three vehicle classes (latent array)"));
         }
-        if !dt.is_finite() || dt <= 0. {
-            return Err(val("positive finite interval required"));
+        if !dt.is_finite() || dt < 0. || (dt == 0. && !s.source_causal) {
+            return Err(val("positive finite interval required (zero settlement only for causal source)"));
         }
+        let settle = dt == 0.;
         let t = s.t;
         let end = t + dt;
         for &(_, a, b, _) in &self.windows {
@@ -654,7 +660,9 @@ impl V1Road {
         let n = self.groups.len();
         let factor: Vec<f64> = (0..n).map(|i| self.factor(i, t + dt / 2.)).collect();
         let receive: Vec<f64> = (0..n).map(|i| self.groups[i][2] * factor[i] * scale).collect();
-        let mut free: Vec<f64> = receive.iter().map(|r| r * dt).collect();
+        // At zero duration this is instantaneous receiving eligibility, not a service
+        // budget. Settlement commits a passage/debt but never repays positive service.
+        let mut free: Vec<f64> = receive.iter().map(|r| if settle { *r } else { r * dt }).collect();
         // Kinematic wave: a hole that reaches the upstream end by the end of this step is
         // available to this step's receiving budget (the LTM receiving function uses
         // N_down(t + dt - L/w)).
@@ -842,6 +850,9 @@ impl V1Road {
                 let mut cursor = 0.0f64;
                 let mut iterations = 0u64;
                 loop {
+                    // A positive call excludes its represented absolute right endpoint.
+                    // Local cursor arithmetic can round below dt while t+cursor == end.
+                    if s.clock_events && !settle && t + cursor >= end { break; }
                     iterations += 1;
                     if iterations > 4_000_000 {
                         return Err(budget("QIM node event bound (4e6) exceeded"));
@@ -1079,6 +1090,7 @@ impl V1Road {
                             stats.sinks += 1;
                         }
                     }
+                    if settle { break; }
                     // Service of the outstanding debts at the original node allocation rates.
                     let mut beta: BTreeMap<usize, BTreeMap<usize, f64>> = BTreeMap::new();
                     let mut future: Vec<f64> = Vec::new();
@@ -1206,12 +1218,19 @@ impl V1Road {
                         if i >= n {
                             let c = &mut s.cells[i - n];
                             let left = c.src_debt - r * h;
-                            c.src_debt = if binding == Some(i) || left <= 1e-14 * c.src_debt.max(1.) { 0. } else { left };
+                            // Use the old service rate and the same absolute-time association
+                            // as event emission. Completion can round to this boundary even
+                            // when subtracting r*h leaves a positive representational residue.
+                            let due = s.clock_events && t + (cursor + c.src_debt / r) <= t + (cursor + h);
+                            let paid = if s.clock_events { due } else { binding == Some(i) || left <= 1e-14 * c.src_debt.max(1.) };
+                            c.src_debt = if paid { 0. } else { left };
                             continue;
                         }
                         let c = &mut s.cells[i];
                         let left = c.debt - r * h;
-                        if binding == Some(i) || left <= 1e-14 * c.debt.max(1.) {
+                        let due = s.clock_events && t + (cursor + c.debt / r) <= t + (cursor + h);
+                        let paid = if s.clock_events { due } else { binding == Some(i) || left <= 1e-14 * c.debt.max(1.) };
+                        if paid {
                             c.debt = 0.;
                             c.debt_to = usize::MAX;
                         } else {
@@ -1440,6 +1459,26 @@ impl V1Road {
                     }
                     continue;
                 }
+                if settle {
+                    // A cell with no upstream node has its independent FIFO source.
+                    // Positive traversal prevents any just-admitted atom from exiting now.
+                    if s.cells[i].src_debt == 0. && qim_causal_residual(receive[i], 0.) > 0. {
+                        if let Some(a0) = s.cells[i].pending.front().copied() {
+                            let release = if admit_offer { a0.target } else { a0.birth };
+                            let fp = a0.mass * self.qim_footprint(ext, a0.tag);
+                            if release <= t && space[i] + QIM_SPACE_EPS >= fp {
+                                let mut a = s.cells[i].pending.pop_front().unwrap();
+                                let kc = self.qim_class(ext, &a);
+                                a.enter = t;
+                                space[i] = (space[i] - fp).max(0.);
+                                s.cells[i].src_debt = a.mass;
+                                incoming[i].push((a, (self.classes[kc][11], self.classes[kc][7])));
+                                stats.admissions += 1;
+                            }
+                        }
+                    }
+                    continue;
+                }
                 let mut uses = std::mem::take(&mut use_ev[i]);
                 uses.sort_by(|x, y| x.0.total_cmp(&y.0));
                 let mut segs: Vec<(f64, f64, f64)> = Vec::new();
@@ -1483,7 +1522,7 @@ impl V1Road {
                 let mut stalled = false;
                 loop {
                     if d > 0. {
-                        match qim_pay(&segs, d, tau) {
+                        match if s.clock_events { qim_pay_clock(&segs,d,tau,t) } else { qim_pay(&segs,d,tau) } {
                             (Some(tp), _) => {
                                 tau = tp.min(dt);
                                 d = 0.;
@@ -1499,7 +1538,7 @@ impl V1Road {
                     let b = ((if admit_offer { a.target } else { a.birth }) - t).max(0.);
                     let need = used + a.mass * self.qim_footprint(ext, a.tag);
                     let ta = tau.max(b);
-                    if ta > dt - 1e-12 {
+                    if if s.clock_events { t + ta >= end } else { ta > dt - 1e-12 } {
                         break;
                     }
                     let mut k = bt.partition_point(|&x| x <= ta + 1e-12).saturating_sub(1);
@@ -1517,7 +1556,10 @@ impl V1Road {
                         }
                     };
                     let Some(tm) = tm else { break };
-                    if tm > dt - 1e-12 || !(qim_left_after(&segs, tm) > 1e-13) {
+                    let eligible = if s.clock_events {
+                        t + tm < end && segs.iter().any(|&(a,b,r)| a <= tm && tm < b && qim_causal_residual(r,0.) > 0.)
+                    } else { tm <= dt - 1e-12 && qim_left_after(&segs,tm) > 1e-13 };
+                    if !eligible {
                         break;
                     }
                     let mut a = s.cells[i].pending.pop_front().unwrap();
@@ -1532,7 +1574,7 @@ impl V1Road {
                     tau = tm;
                 }
                 if !stalled && d > 0. {
-                    d = qim_pay(&segs, d, tau).1;
+                    d = if s.clock_events { qim_pay_clock(&segs,d,tau,t).1 } else { qim_pay(&segs,d,tau).1 };
                 }
                 for a in &s.cells[i].pending {
                     let b = ((if admit_offer { a.target } else { a.birth }) - t).max(0.);
@@ -1540,7 +1582,7 @@ impl V1Road {
                     s.ledger[kc][2] += a.mass * (dt - b);
                     source_wait += a.mass * (dt - b);
                 }
-                s.cells[i].src_debt = if d <= 1e-14 { 0. } else { d };
+                s.cells[i].src_debt = if !s.clock_events && d <= 1e-14 { 0. } else { d };
             }
         }
         // Source admission at the end of the step, indivisible, FIFO, with credit (v3 and the
@@ -1984,6 +2026,20 @@ fn qim_pay(segs: &[(f64, f64, f64)], mut d: f64, from: f64) -> (Option<f64>, f64
         d -= cap;
     }
     (None, d)
+}
+
+/// Same source-service rule in represented absolute clock time. Keep the old
+/// rate on each segment; completion at a right endpoint is settled by the next
+/// zero-duration call, never by an artificial positive time increment.
+fn qim_pay_clock(segs: &[(f64,f64,f64)], mut d:f64, from:f64, t:f64) -> (Option<f64>,f64) {
+    for &(a,b,r) in segs {
+        if b <= from || !(r > 0.) { continue; }
+        let start=a.max(from);
+        let finish=start+d/r;
+        if t+finish <= t+b { return (Some(finish),0.); }
+        d=(d-r*(b-start)).max(0.);
+    }
+    (None,d)
 }
 
 /// v4 event-time sources: residual service left after `from`.
@@ -3803,5 +3859,92 @@ mod tests {
         assert_eq!(q.cells[2].queue.len(),2);
         assert_eq!(q.cells[2].src_debt,0.);
         assert_eq!(q.ledger[0][2],1.);
+    }
+
+    #[test]
+    fn nodewait_exact_boundary_settlement_is_idempotent() {
+        let road=V1Road::new_shared_routes("nodewait-boundary".into(),1.,
+            vec![vec![100.,10.,1.,1.,100.,1.];2],vec![None;2],
+            vec![vec![0,1],vec![1]],vec![(0,0),(1,0)],vec![car_class()],
+            vec![vec![0],vec![1]],vec![],10_000_000,Some(10_000_000),true).unwrap();
+        let mut q=road.qim_blank_config(10.,&nodewait_config(true)).unwrap();
+        q.cells[0].queue.push_back(QimAtom{id:1,tag:0,offset:0,mass:1.,birth:0.,target:10.,enter:0.});
+        q.cells[0].counters[0]=1.;q.ledger[0][0]=1.;q.totals[0]=1.;
+        let mut events=Vec::new();
+        road.qim_step(&mut q,0.,vec![QimAtom{id:2,tag:1,offset:0,mass:1.,birth:10.,target:10.,enter:10.}],&mut |e|events.push(e)).unwrap();
+        road.qim_check(&q).unwrap();
+        assert_eq!(events.len(),1);
+        assert_eq!(q.t,10.);assert_eq!(q.cells[0].debt,1.);assert_eq!(q.cells[1].pending.len(),1);
+        assert_eq!(q.ledger[0][2]+q.ledger[0][3],0.);
+        let before=format!("{q:?}");
+        road.qim_step(&mut q,0.,vec![],&mut |_|panic!("repeated settlement emitted an extra event")).unwrap();
+        assert_eq!(format!("{q:?}"),before,"zero settlement must not repay service or accumulate counters");
+        road.qim_step(&mut q,1.,vec![],&mut |_|{}).unwrap();
+        assert_eq!(q.cells[1].pending.len(),1,"positive interval excludes its right boundary");
+        road.qim_step(&mut q,0.,vec![],&mut |_|{}).unwrap();
+        road.qim_check(&q).unwrap();
+        assert_eq!(q.cells[1].pending.len(),0);
+        let a=q.cells[1].queue.iter().find(|a|a.id==2).unwrap();
+        assert_eq!(a.enter,11.);assert_eq!(q.cells[1].src_debt,1.);assert_eq!(q.ledger[0][2],1.);
+        let mut legacy=road.qim_blank_config(0.,&nodewait_config(false)).unwrap();
+        assert!(road.qim_step(&mut legacy,0.,vec![],&mut |_|{}).is_err());
+        assert!(road.qim_step(&mut q,-1.,vec![],&mut |_|{}).is_err());
+    }
+
+    fn nodewait_represented_service_deadline(rate:f64) {
+        let road=V1Road::new_shared_routes("nodewait-represented-deadline".into(),1.,
+            vec![vec![100.,10.,rate,rate,100.,1.]],vec![None],
+            vec![vec![0]],vec![(0,0)],vec![car_class()],vec![vec![0]],
+            vec![],10_000_000,Some(10_000_000),true).unwrap();
+        let mut cfg=nodewait_config(true);cfg.law=QimLaw::PointQueue;cfg.clock_events=true;
+        let mut q=road.qim_blank_config(24000.,&cfg).unwrap();
+        q.cells[0].queue.push_back(QimAtom{id:1,tag:0,offset:0,mass:1.,birth:0.,target:24000.,enter:0.});
+        q.cells[0].debt=1.;q.cells[0].debt_to=1;
+        q.cells[0].counters=[2.,1.,0.,24000.,0.];
+        q.ledger[0]=[2.,1.,0.,0.,0.];q.totals=[2.,1.,0.,24000.,0.,0.,0.];
+        road.qim_check(&q).unwrap();
+        let mut preview=q.clone();let mut predicted=Vec::new();
+        road.qim_step(&mut preview,1.,vec![],&mut|e|predicted.push(e)).unwrap();
+        assert_eq!(predicted.len(),1);assert_eq!(predicted[0].atom.id,1);
+        let boundary=predicted[0].end;
+        assert_eq!(boundary,24000.+1./rate);
+        let mut committed=Vec::new();
+        road.qim_step(&mut q,boundary-24000.,vec![],&mut|e|committed.push(e)).unwrap();
+        road.qim_check(&q).unwrap();
+        assert!(committed.is_empty(),"positive prefix must exclude represented right endpoint: rate={rate},events={committed:?}");
+        road.qim_step(&mut q,0.,vec![],&mut|e|committed.push(e)).unwrap();
+        road.qim_check(&q).unwrap();
+        assert_eq!(committed.len(),1,"boundary settlement must finish represented service: rate={rate},remaining={}",q.cells[0].debt);
+        assert_eq!(committed[0].end,boundary);assert_eq!(committed[0].atom.id,1);
+        road.qim_step(&mut q,0.,vec![],&mut|_|panic!("duplicate boundary output")).unwrap();
+        assert_eq!(q.ledger[0][1],2.);
+    }
+    #[test]
+    fn nodewait_represented_deadline_rounds_down(){nodewait_represented_service_deadline(3.);}
+    #[test]
+    fn nodewait_represented_deadline_rounds_up(){nodewait_represented_service_deadline(6.);}
+
+    #[test]
+    fn nodewait_isolated_source_respects_represented_boundary(){
+        for rate in [3.,6.] {
+            let road=V1Road::new_shared_routes("nodewait-isolated-deadline".into(),1.,
+                vec![vec![100.,10.,rate,rate,100.,1.]],vec![None],
+                vec![vec![0]],vec![(0,0)],vec![car_class()],vec![vec![0]],
+                vec![],10_000_000,Some(10_000_000),true).unwrap();
+            let mut cfg=nodewait_config(true);cfg.law=QimLaw::PointQueue;cfg.clock_events=true;
+            let mut q=road.qim_blank_config(24000.,&cfg).unwrap();
+            q.cells[0].queue.push_back(QimAtom{id:0,tag:0,offset:0,mass:1.,birth:24000.,target:24010.,enter:24000.});
+            q.cells[0].src_debt=1.;q.cells[0].counters=[1.,0.,24000.,0.,0.];
+            q.ledger[0]=[1.,0.,0.,0.,0.];q.totals=[1.,0.,24000.,0.,0.,0.,0.];
+            road.qim_step(&mut q,0.,vec![QimAtom{id:1,tag:0,offset:0,mass:1.,birth:24000.,target:24000.,enter:24000.}],&mut |_|{}).unwrap();
+            road.qim_check(&q).unwrap();
+            let boundary=24000.+1./rate;
+            road.qim_step(&mut q,boundary-24000.,vec![],&mut |_|panic!("no sink before free traversal")).unwrap();
+            assert_eq!(q.cells[0].pending.len(),1,"source prefix is left limit,rate={rate}");
+            road.qim_step(&mut q,0.,vec![],&mut |_|{}).unwrap();
+            road.qim_check(&q).unwrap();
+            assert!(q.cells[0].pending.is_empty(),"source debt must complete at represented boundary,rate={rate},debt={}",q.cells[0].src_debt);
+            assert_eq!(q.cells[0].queue.iter().find(|a|a.id==1).unwrap().enter,boundary);
+        }
     }
 }

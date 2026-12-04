@@ -1,4 +1,5 @@
 //! Fixed-six-input causal-source experiment. All three grids use the new engine.
+//! Physical inputs stay fixed; the event-clock law requires an explicit candidate spec.
 use super::gridrank::{CandidateSpec, LEVELS, NAMES};
 use super::*;
 
@@ -268,6 +269,8 @@ pub(super) fn run(a: &[String]) -> R<()> {
         "candidate_launch_spec": candidate.launch(),
         "candidate_canonical_without_mm": candidate.canonical(),
         "required_model_identity_token": "+source-causal-v1",
+        "required_model_identity_tokens": candidate.required_model_identity_tokens(),
+        "candidate_clock": candidate.clock_name(),
         "policies": NAMES,
         "steps_s": [5.0, 2.5, 1.25],
         "horizon_s": 86400,
@@ -283,7 +286,7 @@ pub(super) fn run(a: &[String]) -> R<()> {
         "feasibility": "F <= F0 and F*N0 <= F0*N by exact integer counts",
         "mean_tolerance": "max(1 second, 0.02*finer mean)",
         "curve_fraction_tolerance": 0.02,
-        "scope": "fixed six epoch15 inputs; only time-grid reseal and explicit causal-source law"
+        "scope": "fixed six epoch15 inputs; only time-grid reseal and explicitly selected causal-source/clock law"
     });
     // This pre-execution checkpoint binds the expensive work to frozen inputs,
     // binaries, law and thresholds; old 5 s observations are historical controls.

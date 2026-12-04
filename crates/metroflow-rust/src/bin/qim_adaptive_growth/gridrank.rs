@@ -62,16 +62,24 @@ pub(super) fn intervals(a: &[String]) -> R<()> {
     println!("{}", certified_intervals(&read(Path::new(p))?)?);
     Ok(())
 }
-/// Frozen correction contract. The launch form may be short; admission always
-/// compares the complete canonical specification produced by the engine.
+/// Fixed inputs and explicit candidate laws. The default retains the original
+/// causal-source clock; only an exact explicit option selects the event clock.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum CandidateClock {
+    OuterSteps,
+    Events,
+}
 #[derive(Clone, Debug)]
 pub(super) struct CandidateSpec {
     launch: String,
     canonical: String,
+    clock: CandidateClock,
 }
 impl CandidateSpec {
     pub(super) const SHORT: &'static str =
         "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal";
+    pub(super) const EVENT_SHORT: &'static str =
+        "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=events";
     const LEGACY_CANONICAL: &'static str = "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;wait_clock=offer;transfers=live";
 
     pub(super) fn from_source(old_spec: &str, requested: Option<&str>) -> R<Self> {
@@ -79,15 +87,23 @@ impl CandidateSpec {
             spec_without_mm(old_spec) == Self::LEGACY_CANONICAL,
             "candidate source law differs from frozen legacy contract",
         )?;
-        let canonical = Self::LEGACY_CANONICAL.replace(";source=event;", ";source=causal;");
+        let causal = Self::LEGACY_CANONICAL.replace(";source=event;", ";source=causal;");
+        let event_clock = format!("{causal};clock=events");
         let launch = requested.unwrap_or(Self::SHORT);
-        require(
-            launch == Self::SHORT || launch == canonical,
-            "candidate spec must be the fixed causal source law (short or canonical), without mm",
-        )?;
+        let (clock, canonical) = if launch == Self::SHORT || launch == causal {
+            (CandidateClock::OuterSteps, causal)
+        } else if launch == Self::EVENT_SHORT || launch == event_clock {
+            (CandidateClock::Events, event_clock)
+        } else {
+            return Err(
+                "candidate spec must be an exact frozen causal law, optionally clock=events, without mm"
+                    .into(),
+            );
+        };
         Ok(Self {
             launch: launch.to_owned(),
             canonical,
+            clock,
         })
     }
     pub(super) fn launch(&self) -> &str {
@@ -95,6 +111,28 @@ impl CandidateSpec {
     }
     pub(super) fn canonical(&self) -> &str {
         &self.canonical
+    }
+    pub(super) fn clock_name(&self) -> &'static str {
+        match self.clock {
+            CandidateClock::OuterSteps => "outer_steps",
+            CandidateClock::Events => "events",
+        }
+    }
+    pub(super) fn required_model_identity_tokens(&self) -> &'static [&'static str] {
+        match self.clock {
+            CandidateClock::OuterSteps => &["+source-causal-v1"],
+            CandidateClock::Events => &["+source-causal-v1", "+clock-events-v1"],
+        }
+    }
+    fn matches_model_identity(&self, identity: &str) -> bool {
+        self.required_model_identity_tokens().iter().all(|token| {
+            identity
+                .split('+')
+                .any(|part| part == token.trim_start_matches('+'))
+        }) && (self.clock == CandidateClock::Events
+            || !identity
+                .split('+')
+                .any(|part| part.starts_with("clock-events-")))
     }
 }
 
@@ -129,6 +167,7 @@ pub(super) fn load_candidate_grid(
         .get("causal_event_audit")
         .cloned()
         .unwrap_or(Value::Null);
+    metrics["clock_event_audit"] = day.get("clock_event_audit").cloned().unwrap_or(Value::Null);
     Ok((metrics, day))
 }
 fn load_grid_checked(
@@ -162,7 +201,7 @@ fn load_grid_checked(
             CandidateSpec::from_source(string(&old.day["run_spec"])?, Some(candidate.launch()))?
                 .canonical()
                 == candidate.canonical()
-                && string(&d["model_identity"])?.contains("+source-causal-v1")
+                && candidate.matches_model_identity(string(&d["model_identity"])?)
                 && d["model_identity"] != old.day["model_identity"],
             "explicit causal candidate identity",
         )?;
@@ -646,6 +685,12 @@ mod tests {
         let old = format!("{};mm=original", CandidateSpec::LEGACY_CANONICAL);
         let candidate = CandidateSpec::from_source(&old, None).unwrap();
         assert_eq!(candidate.launch(), CandidateSpec::SHORT);
+        assert_eq!(candidate.clock, CandidateClock::OuterSteps);
+        assert_eq!(
+            candidate.required_model_identity_tokens(),
+            &["+source-causal-v1"]
+        );
+        assert!(!candidate.canonical().contains(";clock="));
         assert!(candidate.canonical().contains(";source=causal;"));
         assert!(CandidateSpec::from_source(&old, Some(candidate.canonical())).is_ok());
         for bad in [
@@ -657,6 +702,75 @@ mod tests {
             assert!(CandidateSpec::from_source(&old, Some(&bad)).is_err());
         }
         assert!(CandidateSpec::from_source(&old.replace("w=5", "w=6"), None).is_err());
+    }
+    #[test]
+    fn event_clock_contract_requires_exact_explicit_selection() {
+        let old = format!("{};mm=old", CandidateSpec::LEGACY_CANONICAL);
+        let default = CandidateSpec::from_source(&old, None).unwrap();
+        let events = CandidateSpec::from_source(&old, Some(CandidateSpec::EVENT_SHORT)).unwrap();
+        assert_eq!(default.clock, CandidateClock::OuterSteps);
+        assert_eq!(events.clock, CandidateClock::Events);
+        assert_eq!(
+            events.canonical(),
+            format!("{};clock=events", default.canonical())
+        );
+        assert_eq!(
+            CandidateSpec::from_source(&old, Some(events.canonical()))
+                .unwrap()
+                .clock,
+            CandidateClock::Events
+        );
+        assert_eq!(
+            events.required_model_identity_tokens(),
+            &["+source-causal-v1", "+clock-events-v1"]
+        );
+        assert!(events.matches_model_identity("qim-engine-v2+source-causal-v1+clock-events-v1"));
+        assert!(!events.matches_model_identity("qim-engine-v2+source-causal-v1"));
+        assert!(!events.matches_model_identity("qim-engine-v2+clock-events-v1"));
+        assert!(!events.matches_model_identity("qim-engine-v2+source-causal-v1+clock-events-v10"));
+    }
+    #[test]
+    fn invalid_clocks_and_cross_variant_outputs_are_rejected() {
+        let old = format!("{};mm=old", CandidateSpec::LEGACY_CANONICAL);
+        let default = CandidateSpec::from_source(&old, None).unwrap();
+        let events = CandidateSpec::from_source(&old, Some(CandidateSpec::EVENT_SHORT)).unwrap();
+        for bad in [
+            format!("{};clock=step", CandidateSpec::SHORT),
+            format!("{};clock=event", CandidateSpec::SHORT),
+            format!("{};clock=events", CandidateSpec::EVENT_SHORT),
+            format!("{};w=6", CandidateSpec::EVENT_SHORT),
+            format!("{};mm=untrusted", CandidateSpec::EVENT_SHORT),
+            CandidateSpec::EVENT_SHORT.replace("source=causal", "source=event"),
+        ] {
+            assert!(
+                CandidateSpec::from_source(&old, Some(&bad)).is_err(),
+                "{bad}"
+            );
+        }
+        let event_output = format!("{};mm=new", events.canonical());
+        let default_output = format!("{};mm=new", default.canonical());
+        assert!(!matches_run_spec(
+            &event_output,
+            &old,
+            &ExpectedRunSpec::Candidate(&default)
+        ));
+        assert!(!matches_run_spec(
+            &default_output,
+            &old,
+            &ExpectedRunSpec::Candidate(&events)
+        ));
+        assert!(!matches_run_spec(
+            &event_output,
+            &old,
+            &ExpectedRunSpec::LegacySource
+        ));
+        assert!(matches_run_spec(
+            &event_output,
+            &old,
+            &ExpectedRunSpec::Candidate(&events)
+        ));
+        assert!(default.matches_model_identity("qim-engine-v2+source-causal-v1"));
+        assert!(!default.matches_model_identity("qim-engine-v2+source-causal-v1+clock-events-v1"));
     }
     #[test]
     fn legacy_reader_does_not_admit_candidate_law() {

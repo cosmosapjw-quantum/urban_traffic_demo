@@ -163,6 +163,8 @@ pub(crate) struct QimRunConfig {
     pub source_weighted: bool,
     /// source-causal-v1: roads first, sources use instantaneous residual receive.
     pub source_causal: bool,
+    /// clock-events-v1: chronological heap/road feedback within each reporting slab.
+    pub clock_events: bool,
     /// Dynamic route choice of car trips (None: fixed routes).
     pub routing: Option<RoutingSpec>,
     /// Multimodal layer: input path (spec `mm=<path>`) and its verified identity.
@@ -183,10 +185,11 @@ impl QimRunConfig {
         };
         let mut c = Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, replica: 1,
             freight: FreightPolicy::Consolidated { capacity_kg: 2000., max_stops: 20 },
-            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, routing: None, live_transfers: false, live_binding: [0;32], mm: None, mm_id: None };
+            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, clock_events: false, routing: None, live_transfers: false, live_binding: [0;32], mm: None, mm_id: None };
         let (mut cap, mut stops, mut legacy) = (2000f64, 20usize, false);
         let (mut rspec, mut dynamic, mut rkeys) = (RoutingSpec::default(), false, false);
         let mut source_seen = false;
+        let mut clock_seen = false;
         for p in parts {
             let p = p.trim();
             if p.is_empty() {
@@ -195,6 +198,15 @@ impl QimRunConfig {
             let (k, v) = p.split_once('=').ok_or_else(|| bad("QIM spec option must be key=value"))?;
             let v = v.trim();
             match k.trim() {
+                "clock" => {
+                    if clock_seen { return Err(bad("QIM clock option is repeated")); }
+                    c.clock_events = match v {
+                        "events" => true,
+                        "slab" => false,
+                        _ => return Err(bad("QIM clock must be slab or events")),
+                    };
+                    clock_seen = true;
+                }
                 "transfers" => c.live_transfers = match v {
                     "live" => true,
                     "pass" => false,
@@ -339,6 +351,10 @@ impl QimRunConfig {
             }
             c.routing = Some(rspec);
         }
+        if c.clock_events && (!c.source_causal || !c.admit_offer || c.routing.is_some()
+            || (c.mm.is_some() && !c.live_transfers)) {
+            return Err(bad("QIM clock=events requires source=causal, admit=offer, fixed routing, and transfers=live with multimodal input"));
+        }
         Ok(c)
     }
     pub(crate) fn canonical(&self) -> String {
@@ -371,6 +387,7 @@ impl QimRunConfig {
             }
         }
         if self.live_transfers { s.push_str(";transfers=live"); }
+        if self.clock_events { s.push_str(";clock=events"); }
         if let Some(r) = &self.routing {
             s.push(';');
             s.push_str(&r.canonical());
@@ -415,6 +432,7 @@ impl QimRunConfig {
             }
         }
         if self.live_transfers { s.push_str("+live-transfers-v1"); }
+        if self.clock_events { s.push_str("+clock-events-v1"); }
         if let Some(r) = &self.routing {
             s.push_str(&r.identity());
         }
@@ -629,6 +647,31 @@ impl EventLag {
     }
 }
 
+#[derive(Default)]
+struct RoadOutput {
+    firsts: Vec<(u32, f64)>,
+    moves: Vec<QimEvent>,
+    sinks: Vec<QimEvent>,
+}
+impl RoadOutput {
+    fn push(&mut self, e: QimEvent, observe: bool) {
+        if e.atom.offset == 0 { self.firsts.push((e.atom.id, e.atom.enter)); }
+        if e.to.is_none() { self.sinks.push(e); }
+        if observe { self.moves.push(e); }
+    }
+}
+
+fn add_tick_stats(total: &mut QimTickStats, x: QimTickStats) {
+    total.atoms_on_road = x.atoms_on_road;
+    total.atoms_pending = x.atoms_pending;
+    total.transfers += x.transfers;
+    total.sinks += x.sinks;
+    total.admissions += x.admissions;
+    total.node_iterations += x.node_iterations;
+    total.node_iteration_max = total.node_iteration_max.max(x.node_iteration_max);
+    total.readiness_evaluations += x.readiness_evaluations;
+}
+
 pub(crate) struct QimEngine<'a> {
     road: &'a V1Road,
     dt: f64,
@@ -682,6 +725,8 @@ pub(crate) struct QimEngine<'a> {
     /// entries before the offer, largest lead (s), summed lead (s), releases after the offer].
     pub(crate) offer_audit: [[f64; 5]; 3],
     causal_event_lag: [EventLag; 14],
+    /// [boundary visits, road previews, committed prefix replays, zero settlements].
+    clock_event_audit: [u64; 4],
 }
 
 impl<'a> QimEngine<'a> {
@@ -750,6 +795,7 @@ impl<'a> QimEngine<'a> {
             wait_from_offer: cfg.wait_from_offer,
             source_weighted: cfg.source_weighted,
             source_causal: cfg.source_causal,
+            clock_events: cfg.clock_events,
         };
         let mut s = Self {
             road,
@@ -796,6 +842,7 @@ impl<'a> QimEngine<'a> {
             mm: None,
             offer_audit: [[0.; 5]; 3],
             causal_event_lag: [EventLag::default(); 14],
+            clock_event_audit: [0; 4],
         };
         s.integerize(&freight)?;
         Ok(s)
@@ -1366,8 +1413,297 @@ impl<'a> QimEngine<'a> {
         avail.saturating_sub(g.boarded)
     }
 
+    /// Shared event body; the legacy caller retains its original horizon/frozen-pass policy.
+    fn heap_offers(&mut self, t: f64, horizon: f64, live: bool) -> CoreResult<Vec<QimAtom>> {
+        let mut offers: Vec<QimAtom> = Vec::new();
+        let mut pass = event_pass::EventPass::new(&mut self.heap, horizon, live);
+        let mut handled = 0u64;
+        while let Some((te, ev, id)) = pass.next(&mut self.heap) {
+            if self.cfg.clock_events {
+                handled += 1;
+                if handled > 5_000_000 { return Err(bad("event-clock same-time heap closure exceeded 5000000 events")); }
+            }
+            let raw = te;
+            if self.cfg.source_causal {
+                self.causal_event_lag.get_mut(ev as usize)
+                    .ok_or_else(|| bad("QIM causal event audit: invalid event kind"))?
+                    .observe(t, raw)?;
+            }
+            let te = te.max(t);
+            match Ev::from(ev) {
+                e @ (Ev::MmRelease | Ev::MmAtStop | Ev::MmDone | Ev::MmRunStart | Ev::MmBusStop | Ev::MmBusDepart | Ev::MmCheckDoors | Ev::MmCheckIdleDoors) => {
+                    self.mm_event(e, id, if self.cfg.live_transfers { te } else { raw }, t, &mut offers)?;
+                }
+                Ev::Offer => {
+                    if self.vtrips[id as usize].mode == 0 && self.routing_active() {
+                        self.route_departure(id, te);
+                    }
+                    let v = &mut self.vtrips[id as usize];
+                    v.offered = te;
+                    offers.push(QimAtom { id, tag: v.tag, offset: 0, mass: 1.0, birth: v.release.min(te), target: te, enter: t });
+                    self.vehicles_offered[v.mode as usize] += 1;
+                    if v.mode == 0 {
+                        self.persons_released[0] += v.occupants as u64;
+                    }
+                }
+                Ev::Arrive => {
+                    let v = self.vtrips[id as usize];
+                    self.vehicles_completed[v.mode as usize] += 1;
+                    match v.mode {
+                        0 => {
+                            self.persons_completed[0] += v.occupants as u64;
+                            self.spawn_returns(v.leg as usize, v.complete, v.occupants, v.vehicle);
+                        }
+                        1 => {
+                            self.cargo_delivered += v.cargo;
+                            let (tour, k) = (v.leg as usize, v.run as usize);
+                            let parts = self.tours[tour].legs[k].parts.clone();
+                            for (c, kg) in parts {
+                                let c = c as usize;
+                                self.consignment_kg[c] += kg;
+                                if self.consignment_done[c].is_nan() && self.consignment_kg[c] >= self.consignments[c].cargo * (1. - 1e-9) {
+                                    self.consignment_done[c] = te;
+                                }
+                            }
+                            if k + 1 < self.tours[tour].legs.len() {
+                                let (vid, tag) = self.freight_leg_trip(tour, k + 1, te);
+                                offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: te, enter: t });
+                            } else {
+                                self.trucks_completed += 1;
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+                Ev::Internal => {
+                    let it = &mut self.itrips[id as usize];
+                    it.complete = te;
+                    let (leg, persons) = (it.leg as usize, it.persons);
+                    self.persons_completed[1] += persons as u64;
+                    if self.legs[leg].2.is_none() {
+                        self.spawn_returns(leg, te, persons, u32::MAX);
+                    }
+                }
+                Ev::FreightRelease => {
+                    let (vid, tag) = self.freight_leg_trip(id as usize, 0, te);
+                    self.trucks_dispatched += 1;
+                    offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: te, enter: t });
+                }
+                Ev::BusDepart => {
+                    let (tag, _, capacity) = self.bus_runs[id as usize];
+                    let mut load = 0u32;
+                    let groups = self.groups_by_run[id as usize].clone();
+                    for gk in groups {
+                        let g = self.bus_groups[gk as usize];
+                        let room = (capacity.floor().max(0.) as u32).saturating_sub(load);
+                        let take = self.bus_eligible(&g, te).min(room);
+                        if take > 0 {
+                            self.bus_groups[gk as usize].boarded += take;
+                            load += take;
+                        }
+                    }
+                    self.persons_released[2] += load as u64;
+                    let vid = self.vtrips.len() as u32;
+                    self.vtrips.push(VTrip {
+                        tag,
+                        leg: u32::MAX,
+                        mode: 2,
+                        vehicle: id,
+                        occupants: load.min(u16::MAX as u32) as u16,
+                        release: te,
+                        offered: te,
+                        exit: NAN,
+                        complete: NAN,
+                        egress: 0.,
+                        cargo: 0.,
+                        run: id,
+                    });
+                    offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: te, enter: t });
+                    self.vehicles_offered[2] += 1;
+                }
+                Ev::BusGroupArrive => {
+                    let g = self.bus_groups[id as usize];
+                    let done = g.boarded - g.completed;
+                    self.bus_groups[id as usize].completed = g.boarded;
+                    self.persons_completed[2] += done as u64;
+                    if (g.leg as usize) < self.legs.len() && self.legs[g.leg as usize].2.is_none() {
+                        for _ in 0..done {
+                            self.leg_completion_times[g.leg as usize].push(te);
+                        }
+                    }
+                }
+            }
+        }
+        Ok(offers)
+    }
+
+    fn road_segment(&mut self, dt: f64, offers: Vec<QimAtom>) -> CoreResult<(QimTickStats, RoadOutput)> {
+        let mut output = RoadOutput::default();
+        let observe = self.route.is_some();
+        let stats = self.road.qim_step(&mut self.road_state, dt, offers, &mut |e| output.push(e, observe))?;
+        Ok((stats, output))
+    }
+
+    /// Commit observer and engine effects once, never for a discarded road preview.
+    fn accept_road_output(&mut self, output: RoadOutput) -> CoreResult<()> {
+        let RoadOutput { firsts, moves, sinks } = output;
+        let observe = self.route.is_some();
+        for (id, entered) in firsts {
+            let v = &self.vtrips[id as usize];
+            let row = &mut self.offer_audit[(v.mode as usize).min(2)];
+            row[0] += 1.;
+            let lead = v.offered - entered;
+            if lead > 1e-9 {
+                row[1] += 1.;
+                row[2] = row[2].max(lead);
+                row[3] += lead;
+            }
+            if v.release > v.offered + 1e-9 {
+                row[4] += 1.;
+            }
+        }
+        if observe {
+            self.route_after_step(&moves)?;
+        }
+        for e in sinks {
+            let id = e.atom.id as usize;
+            self.vtrips[id].exit = e.end;
+            let v = self.vtrips[id];
+            if v.mode == 2 && self.mm.is_some() {
+                self.mm_bus_exit(id, e.end);
+            } else if v.mode == 2 {
+                for gk in self.groups_by_run[v.run as usize].clone() {
+                    let g = self.bus_groups[gk as usize];
+                    if g.boarded > g.completed {
+                        let law = self.group_egress[gk as usize].clone();
+                        let d = law_pick(&law, frac((gk as f64 + 1.) * SILVER));
+                        self.schedule(e.end + d, Ev::BusGroupArrive, gk);
+                    }
+                }
+                self.vtrips[id].complete = e.end;
+                self.schedule(e.end, Ev::Arrive, id as u32);
+            } else {
+                let c = e.end + v.egress;
+                self.vtrips[id].complete = c;
+                self.schedule(c, Ev::Arrive, id as u32);
+            }
+        }
+        Ok(())
+    }
+
+    fn record_outer_tick(&mut self, stats: QimTickStats, started: Instant, wall: &mut f64) {
+        if !self.watch.is_empty() {
+            let mut row = Vec::with_capacity(1 + 4 * self.watch.len());
+            row.push(self.road_state.t as f32);
+            for &c in &self.watch {
+                let (occ, atoms, ready) = self.road.qim_cell_load(&self.road_state, c);
+                let holes = self.road.qim_cell_holes(&self.road_state, c);
+                row.extend([occ as f32, atoms as f32, ready as f32, holes as f32]);
+            }
+            self.watch_rows.push(row);
+        }
+        let secs = started.elapsed().as_secs_f64();
+        *wall += secs;
+        self.series.push([
+            self.road_state.t,
+            stats.atoms_on_road as f64,
+            stats.atoms_pending as f64,
+            stats.transfers as f64,
+            stats.sinks as f64,
+            stats.admissions as f64,
+            stats.node_iteration_max as f64,
+            stats.node_iterations as f64,
+            secs,
+        ]);
+    }
+
+    /// Event times subdivide the reporting slab; no hidden fixed microstep is introduced.
+    fn advance_events(&mut self, end_s: f64, wall: &mut f64) -> CoreResult<()> {
+        let ticks = ticks_to(self.road_state.t, end_s, self.dt)?;
+        for _ in 0..ticks {
+            let t0 = self.road_state.t;
+            let outer_end = t0 + self.dt;
+            let started = Instant::now();
+            if self.route.is_some() { self.route_refresh(t0); }
+            if self.mm.is_some() { self.mm_access_due(t0); }
+            let mut total = QimTickStats::default();
+            let mut visits = 0u64;
+            while self.road_state.t < outer_end {
+                visits += 1;
+                if visits > 5_000_000 {
+                    return Err(bad("event-clock reporting slab exceeded 5000000 boundary visits"));
+                }
+                self.clock_event_audit[0] += 1;
+                let t = self.road_state.t;
+                let (stats, output) = self.road_segment(0., Vec::new())?;
+                self.clock_event_audit[3] += 1;
+                add_tick_stats(&mut total, stats);
+                self.accept_road_output(output)?;
+                // All ready road outputs now participate in the existing same-time
+                // non-closing/closing heap order before any positive time is advanced.
+                let offers = self.heap_offers(t, t, true)?;
+                let (stats, output) = self.road_segment(0., offers)?;
+                self.clock_event_audit[3] += 1;
+                add_tick_stats(&mut total, stats);
+                if !output.sinks.is_empty() {
+                    return Err(bad("event-clock offered atoms produced a same-time road output"));
+                }
+                self.accept_road_output(output)?;
+                if self.road_state.t != t {
+                    return Err(bad("event-clock zero settlement advanced the road clock"));
+                }
+                let next = match self.heap.peek() {
+                    Some(Reverse((key, _, _, _, _))) => {
+                        let scheduled = f64::from_bits(*key);
+                        if !scheduled.is_finite() || scheduled <= t {
+                            return Err(bad("event-clock heap did not close at the current finite time"));
+                        }
+                        scheduled.min(outer_end)
+                    }
+                    None => outer_end,
+                };
+                if !(next > t) { return Err(bad("event-clock next boundary does not advance time")); }
+
+                let mut preview = self.road_state.clone();
+                let mut output = RoadOutput::default();
+                let observe = self.route.is_some();
+                let preview_stats = self.road.qim_step(&mut preview, next - t, Vec::new(), &mut |e| output.push(e, observe))?;
+                self.clock_event_audit[1] += 1;
+                let first = output.sinks.iter().map(|e| e.end).min_by(f64::total_cmp);
+                let (stats, output) = match first {
+                    Some(at) if at <= t || !at.is_finite() => {
+                        return Err(bad("event-clock road preview found an output before or at its settled start"));
+                    }
+                    Some(at) if at < next => {
+                        self.clock_event_audit[2] += 1;
+                        drop(preview);
+                        drop(output);
+                        self.road_segment(at - t, Vec::new())?
+                    }
+                    _ => {
+                        self.road_state = preview;
+                        (preview_stats, output)
+                    }
+                };
+                // Positive segments are half open. The next loop settles their right
+                // endpoint; an outer endpoint is deliberately left unsettled for restart.
+                if !output.sinks.is_empty() {
+                    return Err(bad("event-clock committed prefix produced an external road output before boundary settlement"));
+                }
+                if !(self.road_state.t > t) || self.road_state.t > outer_end {
+                    return Err(bad("event-clock positive segment did not stay inside its reporting slab"));
+                }
+                add_tick_stats(&mut total, stats);
+                self.accept_road_output(output)?;
+            }
+            self.record_outer_tick(total, started, wall);
+        }
+        Ok(())
+    }
+
     /// Advance to `end_s` (aligned with the step).
     pub(crate) fn advance(&mut self, end_s: f64, wall: &mut f64) -> CoreResult<()> {
+        if self.cfg.clock_events { return self.advance_events(end_s, wall); }
         let ticks = ticks_to(self.road_state.t, end_s, self.dt)?;
         for _ in 0..ticks {
             let t = self.road_state.t;
@@ -1378,203 +1714,12 @@ impl<'a> QimEngine<'a> {
             if self.mm.is_some() {
                 self.mm_access_due(t);
             }
-            let mut offers: Vec<QimAtom> = Vec::new();
-            // qim-engine-v2 with event-time sources: every event of the coming step is handled
-            // now with its own time `te`; the road admits the resulting offers no earlier than
-            // `te`. Otherwise (v3 law) events due by the step start are handled at the step start.
             let event_src = self.road_state.source_event && self.road_state.admission == QimAdmission::WholeFootprint;
             let horizon = if event_src { t + self.dt - 1e-10 } else { t + 1e-10 };
-            let mut pass = event_pass::EventPass::new(&mut self.heap, horizon, self.cfg.live_transfers);
-            while let Some((te, ev, id)) = pass.next(&mut self.heap) {
-                let raw = te;
-                if self.cfg.source_causal {
-                    self.causal_event_lag.get_mut(ev as usize)
-                        .ok_or_else(|| bad("QIM causal event audit: invalid event kind"))?
-                        .observe(t, raw)?;
-                }
-                let te = te.max(t);
-                match Ev::from(ev) {
-                    e @ (Ev::MmRelease | Ev::MmAtStop | Ev::MmDone | Ev::MmRunStart | Ev::MmBusStop | Ev::MmBusDepart | Ev::MmCheckDoors | Ev::MmCheckIdleDoors) => {
-                        self.mm_event(e, id, if self.cfg.live_transfers { te } else { raw }, t, &mut offers)?;
-                    }
-                    Ev::Offer => {
-                        if self.vtrips[id as usize].mode == 0 && self.routing_active() {
-                            self.route_departure(id, te);
-                        }
-                        let v = &mut self.vtrips[id as usize];
-                        v.offered = te;
-                        offers.push(QimAtom { id, tag: v.tag, offset: 0, mass: 1.0, birth: v.release.min(te), target: te, enter: t });
-                        self.vehicles_offered[v.mode as usize] += 1;
-                        if v.mode == 0 {
-                            self.persons_released[0] += v.occupants as u64;
-                        }
-                    }
-                    Ev::Arrive => {
-                        let v = self.vtrips[id as usize];
-                        self.vehicles_completed[v.mode as usize] += 1;
-                        match v.mode {
-                            0 => {
-                                self.persons_completed[0] += v.occupants as u64;
-                                self.spawn_returns(v.leg as usize, v.complete, v.occupants, v.vehicle);
-                            }
-                            1 => {
-                                self.cargo_delivered += v.cargo;
-                                let (tour, k) = (v.leg as usize, v.run as usize);
-                                let parts = self.tours[tour].legs[k].parts.clone();
-                                for (c, kg) in parts {
-                                    let c = c as usize;
-                                    self.consignment_kg[c] += kg;
-                                    if self.consignment_done[c].is_nan() && self.consignment_kg[c] >= self.consignments[c].cargo * (1. - 1e-9) {
-                                        self.consignment_done[c] = te;
-                                    }
-                                }
-                                if k + 1 < self.tours[tour].legs.len() {
-                                    let (vid, tag) = self.freight_leg_trip(tour, k + 1, te);
-                                    offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: te, enter: t });
-                                } else {
-                                    self.trucks_completed += 1;
-                                }
-                            }
-                            _ => {}
-                        }
-                    }
-                    Ev::Internal => {
-                        let it = &mut self.itrips[id as usize];
-                        it.complete = te;
-                        let (leg, persons) = (it.leg as usize, it.persons);
-                        self.persons_completed[1] += persons as u64;
-                        if self.legs[leg].2.is_none() {
-                            self.spawn_returns(leg, te, persons, u32::MAX);
-                        }
-                    }
-                    Ev::FreightRelease => {
-                        let (vid, tag) = self.freight_leg_trip(id as usize, 0, te);
-                        self.trucks_dispatched += 1;
-                        offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: te, enter: t });
-                    }
-                    Ev::BusDepart => {
-                        let (tag, _, capacity) = self.bus_runs[id as usize];
-                        let mut load = 0u32;
-                        let groups = self.groups_by_run[id as usize].clone();
-                        for gk in groups {
-                            let g = self.bus_groups[gk as usize];
-                            let room = (capacity.floor().max(0.) as u32).saturating_sub(load);
-                            let take = self.bus_eligible(&g, te).min(room);
-                            if take > 0 {
-                                self.bus_groups[gk as usize].boarded += take;
-                                load += take;
-                            }
-                        }
-                        self.persons_released[2] += load as u64;
-                        let vid = self.vtrips.len() as u32;
-                        self.vtrips.push(VTrip {
-                            tag,
-                            leg: u32::MAX,
-                            mode: 2,
-                            vehicle: id,
-                            occupants: load.min(u16::MAX as u32) as u16,
-                            release: te,
-                            offered: te,
-                            exit: NAN,
-                            complete: NAN,
-                            egress: 0.,
-                            cargo: 0.,
-                            run: id,
-                        });
-                        offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: te, enter: t });
-                        self.vehicles_offered[2] += 1;
-                    }
-                    Ev::BusGroupArrive => {
-                        let g = self.bus_groups[id as usize];
-                        let done = g.boarded - g.completed;
-                        self.bus_groups[id as usize].completed = g.boarded;
-                        self.persons_completed[2] += done as u64;
-                        if (g.leg as usize) < self.legs.len() && self.legs[g.leg as usize].2.is_none() {
-                            for _ in 0..done {
-                                self.leg_completion_times[g.leg as usize].push(te);
-                            }
-                        }
-                    }
-                }
-            }
-            let mut sinks: Vec<QimEvent> = Vec::new();
-            let mut moves: Vec<QimEvent> = Vec::new();
-            let mut firsts: Vec<(u32, f64)> = Vec::new();
-            let observe = self.route.is_some();
-            let stats: QimTickStats = self.road.qim_step(&mut self.road_state, self.dt, offers, &mut |e| {
-                if e.atom.offset == 0 {
-                    firsts.push((e.atom.id, e.atom.enter));
-                }
-                if e.to.is_none() {
-                    sinks.push(e)
-                }
-                if observe {
-                    moves.push(e)
-                }
-            })?;
-            for (id, entered) in firsts {
-                let v = &self.vtrips[id as usize];
-                let row = &mut self.offer_audit[(v.mode as usize).min(2)];
-                row[0] += 1.;
-                let lead = v.offered - entered;
-                if lead > 1e-9 {
-                    row[1] += 1.;
-                    row[2] = row[2].max(lead);
-                    row[3] += lead;
-                }
-                if v.release > v.offered + 1e-9 {
-                    row[4] += 1.;
-                }
-            }
-            if observe {
-                self.route_after_step(&moves)?;
-            }
-            for e in sinks {
-                let id = e.atom.id as usize;
-                self.vtrips[id].exit = e.end;
-                let v = self.vtrips[id];
-                if v.mode == 2 && self.mm.is_some() {
-                    self.mm_bus_exit(id, e.end);
-                } else if v.mode == 2 {
-                    for gk in self.groups_by_run[v.run as usize].clone() {
-                        let g = self.bus_groups[gk as usize];
-                        if g.boarded > g.completed {
-                            let law = self.group_egress[gk as usize].clone();
-                            let d = law_pick(&law, frac((gk as f64 + 1.) * SILVER));
-                            self.schedule(e.end + d, Ev::BusGroupArrive, gk);
-                        }
-                    }
-                    self.vtrips[id].complete = e.end;
-                    self.schedule(e.end, Ev::Arrive, id as u32);
-                } else {
-                    let c = e.end + v.egress;
-                    self.vtrips[id].complete = c;
-                    self.schedule(c, Ev::Arrive, id as u32);
-                }
-            }
-            if !self.watch.is_empty() {
-                let mut row = Vec::with_capacity(1 + 4 * self.watch.len());
-                row.push(self.road_state.t as f32);
-                for &c in &self.watch {
-                    let (occ, atoms, ready) = self.road.qim_cell_load(&self.road_state, c);
-                    let holes = self.road.qim_cell_holes(&self.road_state, c);
-                    row.extend([occ as f32, atoms as f32, ready as f32, holes as f32]);
-                }
-                self.watch_rows.push(row);
-            }
-            let secs = started.elapsed().as_secs_f64();
-            *wall += secs;
-            self.series.push([
-                self.road_state.t,
-                stats.atoms_on_road as f64,
-                stats.atoms_pending as f64,
-                stats.transfers as f64,
-                stats.sinks as f64,
-                stats.admissions as f64,
-                stats.node_iteration_max as f64,
-                stats.node_iterations as f64,
-                secs,
-            ]);
+            let offers = self.heap_offers(t, horizon, self.cfg.live_transfers)?;
+            let (stats, output) = self.road_segment(self.dt, offers)?;
+            self.accept_road_output(output)?;
+            self.record_outer_tick(stats, started, wall);
         }
         Ok(())
     }
@@ -1613,7 +1758,7 @@ impl<'a> QimEngine<'a> {
         }
         u(&mut b, self.road_state.law.code() as u64);
         u(&mut b, (self.road_state.admission == QimAdmission::FractionalV2) as u64);
-        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6));
+        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7));
         f(&mut b, self.road_state.wave_speed);
         f(&mut b, self.road_state.scale);
         // Route extension built from the manifest; dynamic routes are encoded in the routing section.
@@ -1740,6 +1885,10 @@ impl<'a> QimEngine<'a> {
                 f(&mut b, row.max_s);
             }
         }
+        if self.cfg.clock_events {
+            f(&mut b, self.dt);
+            for x in self.clock_event_audit { u(&mut b, x); }
+        }
         b
     }
 
@@ -1775,7 +1924,7 @@ impl<'a> QimEngine<'a> {
         let law = r.u()?;
         let legacy = r.u()?;
         let modes = r.u()?;
-        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6);
+        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7);
         if modes ^ want == 8 {
             // Checkpoint migration policy between the birth- and offer-admission laws: none. A
             // birth-law state may hold cars that entered before their offers; replay from t = 0.
@@ -1903,7 +2052,16 @@ impl<'a> QimEngine<'a> {
                 if !row.valid() { return Err(bad("QIM causal event audit checkpoint invalid")); }
             }
         }
+        let mut clock_event_audit = [0; 4];
+        if self.cfg.clock_events {
+            if r.u()? != self.dt.to_bits() { return Err(bad("event-clock checkpoint reporting step differs")); }
+            for x in &mut clock_event_audit { *x = r.u()?; }
+            if clock_event_audit[2] > clock_event_audit[1] {
+                return Err(bad("event-clock checkpoint work counters invalid"));
+            }
+        }
         if r.i != bytes.len() { return Err(bad("QIM state trailing bytes")); }
+        self.clock_event_audit = clock_event_audit;
         self.causal_event_lag = causal_event_lag;
         self.road_state = rs;
         // OD snapshot progress is not state: snapshots due by the last completed step start were
@@ -2044,6 +2202,15 @@ impl<'a> QimEngine<'a> {
             report["causal_event_audit"] = serde_json::json!({
                 "scope": "whole run; strictly positive scheduled-time clamp lag, retained in checkpoint",
                 "events": events, "bus_road_exit_lag": bus,
+            });
+        }
+        if self.cfg.clock_events {
+            report["clock_event_audit"] = serde_json::json!({
+                "scope": "whole run; actual event-driver work counters retained in checkpoint",
+                "boundary_visits": self.clock_event_audit[0],
+                "preview_steps": self.clock_event_audit[1],
+                "prefix_replays": self.clock_event_audit[2],
+                "zero_settlements": self.clock_event_audit[3],
             });
         }
         report
@@ -2478,6 +2645,219 @@ mod tests {
         invalid[sum_at..sum_at + 8].copy_from_slice(&f64::NAN.to_bits().to_le_bytes());
         assert!(make(&cfg).decode(&invalid).is_err(), "invalid audit clock was accepted");
         assert!(make(&cfg).decode(&bytes[..bytes.len()-8]).is_err(), "truncated audit was accepted");
+    }
+
+
+    #[test]
+    fn qim_event_clock_spec_requires_the_supported_causal_domain() {
+        let base = "kinematic-wave;source=causal;admit=offer;wait_clock=offer";
+        let old = QimRunConfig::parse(base).unwrap();
+        let explicit_slab = QimRunConfig::parse(&format!("{base};clock=slab")).unwrap();
+        assert_eq!(old.canonical(), explicit_slab.canonical());
+        assert_eq!(old.identity(), explicit_slab.identity());
+        let event = QimRunConfig::parse(&format!("{base};clock=events")).unwrap();
+        assert!(event.clock_events);
+        assert_eq!(event.canonical(), format!("{};clock=events", old.canonical()));
+        assert!(event.identity().contains("+clock-events-v1"));
+        let live = QimRunConfig::parse(&format!("{base};mm=unused;clock=events;transfers=live")).unwrap();
+        assert!(live.canonical().ends_with(";transfers=live;clock=events;mm=unverified"));
+        for spec in [
+            "point-queue;clock=events",
+            "point-queue;source=causal;clock=events",
+            "point-queue;source=causal;admit=offer;clock=events;routing=dynamic",
+            "point-queue;source=causal;admit=offer;clock=events;mm=unused",
+            "point-queue;source=causal;admit=offer;clock=events;clock=slab",
+        ] {
+            assert!(QimRunConfig::parse(spec).is_err(), "{spec}");
+        }
+    }
+
+    fn event_clock_road() -> V1Road {
+        let class = vec![10., 2., 2., 4., 2., 1., 5., 1., 0.2, 0.3, 10., 0., 5.];
+        V1Road::new_shared_routes(
+            "qim-clock-two-leg-fixture".into(), 0.25,
+            vec![vec![100.,10.,1.,1.,100.,1.]; 2], vec![None; 2],
+            vec![vec![0], vec![1]], vec![(0,1), (1,1)],
+            vec![class.clone(), class], vec![vec![0], vec![1]], vec![],
+            10_000_000, Some(10_000_000), true,
+        ).unwrap()
+    }
+
+    /// One truck at the end of leg0; zero unloading must release leg1 at its sink time.
+    fn event_clock_freight_fixture<'a>(road: &'a V1Road, dt: f64, events: bool) -> QimEngine<'a> {
+        let spec = format!("point-queue;source=causal;admit=offer;wait_clock=offer{}",
+            if events { ";clock=events" } else { "" });
+        let cfg = QimRunConfig::parse(&spec).unwrap();
+        let mut road_cfg = QimConfig::new(QimLaw::PointQueue);
+        road_cfg.source_causal = true;
+        road_cfg.clock_events = events;
+        road_cfg.admit_offer = true;
+        road_cfg.wait_from_offer = true;
+        let mut rs = road.qim_blank_config(10., &road_cfg).unwrap();
+        rs.cells[0].queue.push_back(QimAtom {
+            id: 0, tag: 0, offset: 0, mass: 1., birth: 0., target: 10.25, enter: 0.,
+        });
+        rs.cells[0].counters[0] = 1.;
+        rs.ledger[1][0] = 1.;
+        rs.totals[0] = 1.;
+        let legs = (0..2).map(|tag| TourLeg { tag, law: Arc::new(vec![(0.,1.)]), u: 0.5, parts: vec![] }).collect();
+        QimEngine {
+            road, dt, legs: vec![], amounts: vec![], children: vec![], leg_tag: vec![],
+            bus_runs: vec![], groups_by_run: vec![], group_egress: vec![], cfg,
+            consignments: vec![], tours: vec![Tour { depart: 0., legs }], freight_plan: serde_json::Value::Null,
+            road_state: rs,
+            vtrips: vec![VTrip { tag: 0, leg: 0, mode: 1, vehicle: 0, occupants: 0,
+                release: 0., offered: 0., exit: NAN, complete: NAN, egress: 0., cargo: 0., run: 0 }],
+            itrips: vec![], bus_groups: vec![], leg_completed: vec![], leg_completion_times: vec![], leg_vehicles: vec![],
+            heap: BinaryHeap::new(), seq: 0, persons_requested: [0;4], persons_released: [0;4],
+            persons_completed: [0;4], persons_unsupported: [0;4],
+            vehicles_offered: [0,1,0], vehicles_completed: [0;3],
+            cargo_requested: 0., cargo_delivered: 0., consignment_kg: vec![], consignment_done: vec![],
+            trucks_dispatched: 1, trucks_completed: 0, watch: vec![], watch_rows: vec![], series: vec![],
+            integerization: serde_json::Value::Null, router: None, route: None, mm_seed: None, mm: None,
+            offer_audit: [[0.;5];3], causal_event_lag: [EventLag::default();14], clock_event_audit: [0;4],
+        }
+    }
+
+    #[test]
+    fn qim_event_clock_zero_unload_uses_the_actual_road_output_time() {
+        let road = event_clock_road();
+        for dt in [1., 0.5, 0.25] {
+            let mut q = event_clock_freight_fixture(&road, dt, true);
+            q.check().unwrap();
+            q.advance(12., &mut 0.).unwrap();
+            q.check().unwrap();
+            assert_eq!(q.vtrips.len(), 2);
+            assert_eq!(q.vtrips[0].exit, 10.25);
+            assert_eq!(q.vtrips[1].offered, 10.25, "reporting dt={dt} postponed feedback");
+            assert_eq!(q.road_state.cells[1].queue.front().unwrap().enter, 10.25);
+            assert_eq!(q.causal_event_lag[Ev::Arrive as usize].count, 0);
+            assert_eq!(q.series.len(), (2. / dt) as usize, "internal events leaked into outer step count");
+            assert!(q.clock_event_audit[0] > 0);
+            assert_eq!(q.clock_event_audit[3], 2 * q.clock_event_audit[0]);
+        }
+        for (dt, offered) in [(1., 11.), (0.5, 10.5)] {
+            let mut old = event_clock_freight_fixture(&road, dt, false);
+            old.advance(12., &mut 0.).unwrap();
+            old.check().unwrap();
+            assert_eq!(old.vtrips[1].offered, offered, "historical slab law changed");
+        }
+    }
+
+    #[test]
+    fn qim_event_clock_checkpoint_preserves_boundaries_work_and_law_identity() {
+        let road = event_clock_road();
+        let mut q = event_clock_freight_fixture(&road, 1., true);
+        let old = event_clock_freight_fixture(&road, 1., false);
+        let mut old_prefix = q.encode();
+        old_prefix.truncate(old_prefix.len() - 40);
+        let mode = u64::from_le_bytes(old_prefix[24..32].try_into().unwrap());
+        old_prefix[24..32].copy_from_slice(&(mode & !(1 << 7)).to_le_bytes());
+        assert_eq!(old_prefix, old.encode(), "event clock changed the earlier causal checkpoint payload");
+        q.advance(11., &mut 0.).unwrap();
+        let bytes = q.encode();
+        let mut resumed = event_clock_freight_fixture(&road, 1., true);
+        resumed.decode(&bytes).unwrap();
+        assert_eq!(resumed.encode(), bytes);
+        assert_eq!(resumed.clock_event_audit, q.clock_event_audit);
+        assert!(event_clock_freight_fixture(&road, 1., false).decode(&bytes).is_err());
+        assert!(event_clock_freight_fixture(&road, 0.5, true).decode(&bytes).is_err());
+        assert!(event_clock_freight_fixture(&road, 1., true).decode(&old.encode()).is_err());
+        q.advance(12., &mut 0.).unwrap();
+        resumed.advance(12., &mut 0.).unwrap();
+        assert_eq!(resumed.encode(), q.encode(), "event-clock fresh resume diverged");
+        assert_eq!(resumed.report(), q.report());
+    }
+
+
+    fn event_clock_road_rate(rate: f64) -> V1Road {
+        let class = vec![10.,2.,2.,4.,2.,1.,5.,1.,0.2,0.3,10.,0.,5.];
+        V1Road::new_shared_routes(
+            "qim-clock-nondyadic-fixture".into(), 0.25,
+            vec![vec![100.,10.,rate,rate,100.,1.];2], vec![None;2],
+            vec![vec![0],vec![1]], vec![(0,1),(1,1)], vec![class.clone(),class],
+            vec![vec![0],vec![1]], vec![], 10_000_000, Some(10_000_000), true,
+        ).unwrap()
+    }
+
+    /// A prior truck has just passed at24000 and owes one unit of service;
+    /// the next ready truck cannot exit until that debt is discharged.
+    fn event_clock_debt_fixture<'a>(road: &'a V1Road, dt: f64) -> QimEngine<'a> {
+        let mut q = event_clock_freight_fixture(road, dt, true);
+        let t = 24000.;
+        q.road_state.t = t;
+        q.road_state.cells[0].queue.front_mut().unwrap().target = t;
+        q.road_state.cells[0].debt = 1.;
+        q.road_state.cells[0].debt_to = 2; // sink sentinel
+        q.road_state.cells[0].counters = [2.,1.,0.,t,0.];
+        q.road_state.ledger[1] = [2.,1.,0.,0.,0.];
+        q.road_state.totals = [2.,1.,0.,t,0.,0.,0.];
+        q.tours.push(Tour { depart: 0., legs: vec![TourLeg {
+            tag: 0, law: Arc::new(vec![(0.,1.)]), u: 0.5, parts: vec![],
+        }] });
+        q.vtrips.push(VTrip { tag: 0, leg: 1, mode: 1, vehicle: 1, occupants: 0,
+            release: 0., offered: 0., exit: t, complete: t, egress: 0., cargo: 0., run: 0 });
+        q.vehicles_offered[1] = 2;
+        q.vehicles_completed[1] = 1;
+        q.trucks_dispatched = 2;
+        q.trucks_completed = 1;
+        q
+    }
+
+    #[test]
+    fn qim_event_clock_nondyadic_service_deadline_releases_zero_unload() {
+        // 1/3 rounds the absolute deadline down; 1/6 rounds it up at24000s.
+        // Both must be the same represented event in preview, prefix and settlement.
+        for rate in [3.,6.] {
+            let road = event_clock_road_rate(rate);
+            let expected = 24000. + 1. / rate;
+            for dt in [1.,0.5,0.25] {
+                let mut q = event_clock_debt_fixture(&road, dt);
+                q.check().unwrap();
+                q.advance(24002., &mut 0.).unwrap();
+                q.check().unwrap();
+                assert_eq!(q.vtrips.len(), 3);
+                assert_eq!(q.vtrips[0].exit, expected, "rate={rate}, dt={dt}");
+                assert_eq!(q.vtrips[2].offered, expected, "feedback postponed at rate={rate}, dt={dt}");
+                assert_eq!(q.road_state.cells[1].queue.front().unwrap().enter, expected);
+                assert_eq!(q.causal_event_lag[Ev::Arrive as usize].count, 0);
+            }
+        }
+    }
+
+    #[test]
+    fn qim_event_clock_road_outputs_precede_equal_time_heap_closure() {
+        let road = event_clock_road();
+        let mut q = event_clock_freight_fixture(&road, 1., true);
+        let t = q.road_state.t;
+        q.road_state.cells[0].queue.front_mut().unwrap().target = t;
+        q.road_state.cells[1].queue.push_back(QimAtom {
+            id: 1, tag: 1, offset: 0, mass: 1., birth: 0., target: t, enter: 0.,
+        });
+        q.road_state.cells[1].counters[0] = 1.;
+        q.road_state.ledger[1][0] = 2.;
+        q.road_state.totals[0] = 2.;
+        q.tours.push(Tour { depart: 0., legs: vec![TourLeg {
+            tag: 1, law: Arc::new(vec![(0.,1.)]), u: 0.5, parts: vec![],
+        }] });
+        q.vtrips.push(VTrip { tag: 1, leg: 1, mode: 1, vehicle: 1, occupants: 0,
+            release: 0., offered: 0., exit: NAN, complete: NAN, egress: 0., cargo: 0., run: 0 });
+        q.vehicles_offered[1] = 2;
+        q.trucks_dispatched = 2;
+        q.check().unwrap();
+        let (_, output) = q.road_segment(0., vec![]).unwrap();
+        assert_eq!(output.sinks.len(), 2);
+        q.accept_road_output(output).unwrap();
+        q.check().unwrap();
+        // Exercise the ordering handoff with the actual two generated Arrive entries.
+        // The closing handler is not executed: this test isolates heap phase ordering.
+        let mut heap = q.heap.clone();
+        heap.push(Reverse((time_key(t), true, 0, Ev::MmCheckDoors as u8, 99)));
+        let mut pass = event_pass::EventPass::new(&mut heap, t, true);
+        assert_eq!(pass.next(&mut heap).unwrap(), (t, Ev::Arrive as u8, 0));
+        assert_eq!(pass.next(&mut heap).unwrap(), (t, Ev::Arrive as u8, 1));
+        assert_eq!(pass.next(&mut heap).unwrap(), (t, Ev::MmCheckDoors as u8, 99));
+        assert!(pass.next(&mut heap).is_none());
     }
 
     fn valley_manifest() -> Option<serde_json::Value> {
