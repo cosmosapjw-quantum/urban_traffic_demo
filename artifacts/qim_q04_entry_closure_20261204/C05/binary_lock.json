@@ -1,0 +1,26 @@
+{
+  "schema": "metroflow-full-q04-producer-lock-v1",
+  "contract_sha256": "5d04d13a1bbb777b29f090d684650edff30b1f5e8dcd027ee866a3d2ddeb2556",
+  "frozen_utc": "2026-12-04T11:54:06.470205+00:00",
+  "original_bins": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+  "binaries": {
+    "metroflow-qim-luti": "7c9df1d27bda0bb954d637d7aa2590453fb0c57c6053422d0ebbaadd0ac099c9",
+    "metroflow-qim-mode-next": "3c7f6b2cac03149a59d045489b9a7c489ac3de48a30e5e5fdf5a4c8f86f2a263",
+    "metroflow-qim-run": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad",
+    "metroflow-qim-work-balance": "f94ee81d951b6f9a4ac4eec4d926b2108851b4699c8bf220a32b11647ffa43ce"
+  },
+  "source_inventory_path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/C05/source_inventory.json",
+  "source_inventory_sha256": "60b4446a84b17643539f20a23d64d2be9b52bc44ad23974895f5c40a343d6665",
+  "prepublication_head": "fa403e0890fd4909a43f50628f8070d21a51fab5",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "native_test_count": 118,
+  "native_test_failed": 0,
+  "native_helper_directly_ignored": 1,
+  "build_logs": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c05_v2_test1.log": "4ec0c30accedee03abd0c141a1e2dda0d955c94a14fbd98c05bbf8f78308ceca",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c05_v2_test1.log.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c05_v2_release1.log": "abae90a4f788b9a332d2a3e2687fd8fb9b97f52ee3304a87f42c4873c9687a29",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c05_v2_release1.log.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "physical_outcomes_before_freeze": 0
+}

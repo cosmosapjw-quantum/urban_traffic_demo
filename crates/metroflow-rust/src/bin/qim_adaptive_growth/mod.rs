@@ -10,6 +10,9 @@ mod full_response;
 mod full_q04;
 mod full_entry;
 mod full_allocation;
+mod full_verify;
+mod full_parity;
+mod physical_slots;
 use super::{write, R};
 use strict_json::read;
 use _metroflow_rust::{
@@ -124,7 +127,7 @@ impl Runner {
         let exe = self.bin.join(bin);
         require(file_sha(&exe)? == self.hashes[bin], "binary changed")?;
         let usage = stem.with_extension("rusage");
-        let t = Instant::now();
+        let preparation_started = Instant::now();
         let mut c = Command::new("/usr/bin/time");
         c.args(["-f", "%U %S %M", "-o"])
             .arg(&usage)
@@ -157,11 +160,27 @@ impl Runner {
             require(matches!(*key, "METROFLOW_QIM_TRIP_TABLE" | "METROFLOW_QIM_TRIP_CELLS"), "unapproved observation setting")?;
             c.env(key, value);
         }
+        let lease = if bin == ENGINE { Some(physical_slots::acquire(&self.bin)?) } else { None };
+        if let Some(slot) = &lease {
+            require(file_sha(&exe)? == self.hashes[bin], "binary changed while waiting for physical slot")?;
+            c.stdin(slot.inherited_stdin()?);
+        }
         let started_unix_ns = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_nanos();
+        // The physical resource cap covers the child, excluding admission queue time.
+        // Nonphysical commands retain their original timing and execution envelope.
+        let t = if lease.is_some() { Instant::now() } else { preparation_started };
         let mut child = c.spawn()?;
+        drop(c); // drop the parent's Command-owned duplicate of the locked stdin OFD
         let child_pid = child.id();
         let status = child.wait()?;
         let wall = t.elapsed().as_secs_f64();
+        let slot_receipt = lease.as_ref().map(|slot| json!({
+            "schema":"metroflow-physical-slot-v1", "index":slot.index,
+            "file":slot.path, "limit":physical_slots::LIMIT,
+            "mechanism":"linux-flock-exclusive-inherited-stdin",
+            "queue_wait_s":slot.queue_wait_s
+        }));
+        drop(lease); // close only; never explicitly unlock an inherited OFD
         let u = fs::read_to_string(&usage)?;
         let rss = u
             .split_whitespace()
@@ -169,7 +188,11 @@ impl Runner {
             .and_then(|s| s.parse::<u64>().ok())
             .unwrap_or(u64::MAX / 1024)
             .saturating_mul(1024);
-        let rec = json!({"bin":bin,"sha256":self.hashes[bin],"args":args,"exit":status.code(),"wall_s":wall,"peak_rss_bytes":rss,"observation_environment":observations,"child_pid":child_pid,"started_unix_ns":started_unix_ns});
+        let mut rec = json!({"bin":bin,"sha256":self.hashes[bin],"args":args,"exit":status.code(),"wall_s":wall,"peak_rss_bytes":rss,"observation_environment":observations,"child_pid":child_pid,"started_unix_ns":started_unix_ns});
+        if let Some(slot) = slot_receipt {
+            rec["queue_wait_s"] = slot["queue_wait_s"].clone();
+            rec["physical_slot"] = slot;
+        }
         write(&stem.with_extension("execution.json"), &rec)?;
         require(
             status.success() && wall <= 7200. && rss <= CAP && file_sha(&exe)? == self.hashes[bin],
@@ -577,3 +600,6 @@ pub fn full_q04_fixtures_run(a:&[String])->R<()> {
  if a.len()!=1 {return Err("full-q04-fixtures NEW_OUTPUT_JSON".into());}
  let v=full_allocation::validate()?; full_allocation::validate_receipt(&v)?; write(Path::new(&a[0]),&v)
 }
+
+pub fn full_q04_verify_run(a:&[String])->R<()> {full_verify::run(a)}
+pub fn full_q04_parity_run(a:&[String])->R<()> {full_parity::run(a)}

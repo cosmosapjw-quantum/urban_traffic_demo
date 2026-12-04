@@ -1,4 +1,6 @@
 import hashlib
+import os
+import subprocess
 import json
 from pathlib import Path
 import tempfile
@@ -199,3 +201,98 @@ class FrontendTests(unittest.TestCase):
         self.assertIsNone(view["pooled"]["mode_totals"]["noncar"]["conditional_completion_fraction"])
         self.assertFalse(view["release_accepted"])
         self.assertFalse(view["migration"]["legacy_full_port"])
+
+    def test_q04_prerequisite_pass_does_not_become_completion(self):
+        from metroflow_frontend import NativeReceipt
+
+        payload = {
+            "schema": "metroflow-nodewait-native-prerequisite-v1",
+            "status": "VERIFIED_SCOPED_NATIVE_PREREQUISITE",
+            "complete_prerequisite_pass": True,
+            "full_q04_completion": False,
+            "selected_policy": "exchange_j50",
+            "selected_index": 2,
+            "gates": {"source_preserved": True, "all_18_days_admitted": True},
+            "selected_source": {"manifest_sha256": "a" * 64},
+            "compiled_module_sha256": "b" * 64,
+            "levels": [["large scientific payload"]],
+            "analysis": {"large": ["exact dyadic matrix"]},
+            "consumed_files": [{"path": "large inventory"}],
+            "scope": "original nodewait prerequisite only",
+        }
+        view = presentation(NativeReceipt("c" * 64, payload))
+        for field in ("status", "complete_prerequisite_pass", "full_q04_completion",
+                      "selected_policy", "selected_index", "gates", "selected_source",
+                      "compiled_module_sha256", "scope"):
+            self.assertEqual(view[field], payload[field])
+        self.assertIs(view["complete_prerequisite_pass"], True)
+        self.assertIs(view["full_q04_completion"], False)
+        self.assertFalse({"levels", "analysis", "consumed_files"} & view.keys())
+
+    def test_q04_display_preserves_negative_missing_and_component_statuses(self):
+        from metroflow_frontend import NativeReceipt
+
+        for schema in ("full_q04_campaign_component_v1",
+                       "metroflow-full-q04-physical-verification-v1",
+                       "q04_full_frontier_epoch_v1"):
+            payload = {"schema": schema, "passed": False, "status": "BLOCKED",
+                       "gates": {"coverage": False}, "contract_sha256": "d" * 64,
+                       "jobs": [{"many": "epochs"}], "fixtures": [{"large": "input"}]}
+            view = presentation(NativeReceipt("e" * 64, payload))
+            self.assertIs(view["passed"], False)
+            self.assertEqual(view["gates"], {"coverage": False})
+            self.assertEqual(view["contract_sha256"], payload["contract_sha256"])
+            self.assertNotIn("full_q04_completion", view)
+            self.assertFalse({"jobs", "fixtures"} & view.keys())
+        # Presentation is not an independent scientific gate. Preserve provided
+        # fields even when a malformed receipt contradicts itself.
+        payload = {"schema": "full_q04_test_v1", "passed": True,
+                   "full_q04_completion": False, "gates": {"required": False}}
+        view = presentation(NativeReceipt("f" * 64, payload))
+        self.assertIs(view["passed"], True)
+        self.assertIs(view["full_q04_completion"], False)
+        self.assertIs(view["gates"]["required"], False)
+
+    def _q04_fixture_root(self):
+        directory = os.environ.get("METROFLOW_Q04_NATIVE_FIXTURE_ROOT")
+        if not directory:
+            self.skipTest("set METROFLOW_Q04_NATIVE_FIXTURE_ROOT for actual C04 receipt checks")
+        return Path(directory)
+
+    def test_actual_q04_native_entry_display(self):
+        path = self._q04_fixture_root() / "entry" / "ENTRY_GATE.json"
+        raw = path.read_bytes()
+        receipt = read_receipt(path, hashlib.sha256(raw).hexdigest())
+        view = presentation(receipt)
+        self.assertEqual(view["schema"], "metroflow-nodewait-native-prerequisite-v1")
+        self.assertIs(view["complete_prerequisite_pass"], True)
+        self.assertIs(view["full_q04_completion"], False)
+        self.assertEqual(view["selected_policy"], "exchange_j50")
+        self.assertEqual(view["gates"], receipt.payload["gates"])
+        self.assertEqual(view["historical_provenance"], receipt.payload["historical_provenance"])
+        self.assertNotIn("levels", view)
+        self.assertNotIn("consumed_files", view)
+        self.assertEqual(json.loads(json.dumps(view)), view)
+
+    def test_actual_q04_native_allocation_display_and_cli_raw(self):
+        path = self._q04_fixture_root() / "allocation_fixtures.json"
+        raw = path.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        receipt = read_receipt(path, digest)
+        view = presentation(receipt)
+        self.assertIs(view["passed"], True)
+        self.assertEqual(view["fixture_count"], 7)
+        self.assertEqual(view["required_fixtures"], receipt.payload["required_fixtures"])
+        self.assertEqual(view["compiled_allocator_source_sha256"],
+                         receipt.payload["compiled_allocator_source_sha256"])
+        self.assertIs(view["empirical_fit_or_prediction"], False)
+        self.assertNotIn("fixtures", view)
+        self.assertNotIn("calibration", view)
+        for raw_flag in ([], ["--raw"]):
+            completed = subprocess.run(
+                [sys.executable, "-m", "metroflow_frontend", str(path),
+                 "--sha256", digest, *raw_flag],
+                capture_output=True, text=True, check=False)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            self.assertEqual(json.loads(completed.stdout),
+                             receipt.payload if raw_flag else view)

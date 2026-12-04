@@ -35,6 +35,8 @@
 //! Nothing in the original `V1Road` state, checkpoint or acceptance lane is changed.
 use super::*;
 use std::collections::VecDeque;
+#[path = "v1_qim_traversal_cache.rs"]
+mod traversal_cache;
 
 pub(crate) const QIM_ROAD_ID: &str = "qim-road-v4";
 /// Default backward wave speed of the kinematic-wave law (m/s): jam spacing 5 m (the
@@ -519,7 +521,13 @@ impl V1Road {
             initial: BTreeMap::new(),
             hazards: BTreeMap::new(),
         };
-        m.passage(self.groups[i][0])
+        let distance = self.groups[i][0];
+        // Motion::passage and characteristic read exactly these six inputs.
+        // The cache stores original solver bits, outside all modeled state.
+        traversal_cache::exact(
+            [distance, m.v0, m.target, m.tau, m.accel, m.brake],
+            || m.passage(distance),
+        )
     }
     pub(crate) fn qim_cell_count(&self) -> usize {
         self.groups.len()
@@ -2297,6 +2305,74 @@ fn qim_left_after(segs: &[(f64, f64, f64)], from: f64) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn traversal_cache_road_state_events_discarded_preview_and_cold_clone_parity() {
+        fn run(previews: bool, clear_midway: bool, warm: bool) -> (Vec<String>, Vec<String>) {
+            traversal_cache::clear_for_test();
+            let road = V1Road::new_shared_routes(
+                "traversal-cache-native-parity".into(), 0.25,
+                vec![
+                    vec![100.,10.,1.3,1.3,100.,1.],
+                    vec![125.,9.,0.8,0.8,100.,1.],
+                    vec![90.,8.,1.1,1.1,100.,1.],
+                ],
+                vec![None;3], vec![vec![0,1,2]], vec![(0,0),(0,1)],
+                vec![car_class(),truck_class()], vec![vec![0],vec![1],vec![2]],
+                vec![], 10_000_000, Some(10_000_000), true,
+            ).unwrap();
+            if warm {
+                for cell in 0..3 {
+                    for class in 0..2 {
+                        for speed in [0.,8.,9.,10.] {
+                            road.qim_traversal(cell,class,speed).unwrap();
+                        }
+                    }
+                }
+            }
+            let mut cfg = nodewait_config(true);
+            cfg.clock_events = true;
+            cfg.clock_anchors = true;
+            let mut state = road.qim_blank_config(0.125,&cfg).unwrap();
+            let mut states = Vec::new();
+            let mut events = Vec::new();
+            for step in 0..480 {
+                if clear_midway && step == 80 {
+                    // Modeled state is retained, while execution-only cache is cold.
+                    // No cache is copied by the same Clone used by previews.
+                    state = state.clone();
+                    traversal_cache::clear_for_test();
+                }
+                let offers = if step < 12 {
+                    vec![QimAtom {
+                        id:step, tag:step % 2, offset:0, mass:1.,
+                        birth:state.t, target:state.t, enter:state.t,
+                    }]
+                } else { vec![] };
+                road.qim_step(&mut state,0.,offers,
+                    &mut |event| events.push(format!("{event:?}"))).unwrap();
+                if previews {
+                    let mut discarded = state.clone();
+                    road.qim_step(&mut discarded,0.25,vec![],&mut |_|{}).unwrap();
+                    // This preview may populate the cache, but cannot publish
+                    // physical counters, road state or observer events.
+                    drop(discarded);
+                }
+                road.qim_step(&mut state,0.25,vec![],
+                    &mut |event| events.push(format!("{event:?}"))).unwrap();
+                road.qim_check(&state).unwrap();
+                states.push(format!("{state:?}"));
+            }
+            assert_eq!(state.ledger.iter().map(|x| x[1]).sum::<f64>(),12.);
+            (states,events)
+        }
+        let control = traversal_cache::without_cache(|| run(false,false,false));
+        let cold = run(true,true,false);
+        let warm = run(true,false,true);
+        assert!(!control.1.is_empty());
+        assert_eq!(cold,control,"cold cache/clone or rejected preview changed modeled fields");
+        assert_eq!(warm,control,"warm cache changed modeled fields or event order");
+    }
 
     /// The atom motion is bit-identical to the original packet motion for the same
     /// class masses, independent of the packet partition.

@@ -1,0 +1,77 @@
+{
+  "schema": "full_q04_audit_repair_handoff_v1",
+  "generated_utc": "2026-12-04T11:51:51.239888+00:00",
+  "author": "/root/blocker_diagnosis",
+  "owned_source": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_q04_audit.rs",
+  "files": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_q04_audit.rs",
+      "sha256": "d3c9b2870a00b5a6dc88c8bbf67bba1d4657794da0d8b1f09774e222a6da540c",
+      "bytes": 67760
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/audit_impl/full_q04_audit_before.rs",
+      "sha256": "8f5026e74bc9907d6aaef7c1edc1a306e098aa47d237ae418f27addf46f52294",
+      "bytes": 12384
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/transfer.rs",
+      "sha256": "7b2015bb039e41bea4079c24c1ac58b1b53c3901467cc4cb93f97c6359c2c896",
+      "bytes": 18615
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_q04.rs",
+      "sha256": "06186427d658d4c852a29981aa198e999788ded1235850006ce2636dd104c294",
+      "bytes": 74411
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_response.rs",
+      "sha256": "3df14cba85af95816dfb48e3d89c4e5e4f00348772af42b103820f22c16a88cc",
+      "bytes": 38604
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/metroflow-qim-work-balance.rs",
+      "sha256": "2236e75fac4440d519c0a1af236bfb9780a1edd81ef2ceb16b6347bbd11d2002",
+      "bytes": 22993
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/metroflow-qim-mode-next.rs",
+      "sha256": "48e805799edd64ad5fb7a3182fb29ef4d347ae9ce53a686eb6e5de9687953d58",
+      "bytes": 20078
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_joint_choice/mod.rs",
+      "sha256": "6183a07d679d0c9edc08ba916e0c03968c0577583a173bc63fbbcd415c9c3fce",
+      "bytes": 4732
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_joint_choice/certificate.rs",
+      "sha256": "afe78f0ca9cd1b4299548123f2c1a666ed5bf05f14d9f55974cfbf45e0dbadf5",
+      "bytes": 25384
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/full_q04_contract.json",
+      "sha256": "8cb1e040df5197012ea4aa9868300670326aa78f6e1213aa0481c16b5533421a",
+      "bytes": 13904
+    }
+  ],
+  "validation": {
+    "rustfmt_edition2021_skip_children": true,
+    "native_tests_added": 14,
+    "native_tests_executed": false,
+    "build_executed": false,
+    "physical_engine_executed": false,
+    "git_mutations": false
+  },
+  "independent_review": "Reviewer donors_vigil_rkte confirmed main reconstruction/certificate fields; precise process/reuse/header/reference findings fixed. Final focused delta review pending.",
+  "reuse_schema": "prospective v2 unchanged_rate + physical_day_only_reuse + explicit reuse_reason",
+  "fresh_fixed_arm": "If exact reuse is unavailable, any witness may run an actual day; all fresh inputs are reconstructed identically.",
+  "producer_binding": {
+    "requested_by_root": "explicit original producer SHA and bin dir, no current-validator circular identity",
+    "engine_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad",
+    "producer_luti_sha256": "required command/API argument; must equal original LUTI bytes and every envelope; final aggregate pins C05 inventory independently"
+  },
+  "api": "audit_value(campaign:&Path,original_bins:&Path,producer_sha:&str)->R<Value>",
+  "cli": "full-q04-audit CAMPAIGN ORIGINAL_BIN_DIR PRODUCER_LUTI_SHA NEW_REPORT_JSON",
+  "ownership_handoff": "Returned full_q04_audit.rs to /root for central build at d3c9b2870a00b5a6dc88c8bbf67bba1d4657794da0d8b1f09774e222a6da540c; agent performs no further source edits."
+}

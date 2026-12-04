@@ -1,0 +1,56 @@
+{
+  "schema": "metroflow-q04-prospective-v2-physical-reuse-review-provenance-v1",
+  "reviewer": "donors_vigil_rkte",
+  "date": "2026-12-04",
+  "repository": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+  "observed_head": "fa403e0890fd4909a43f50628f8070d21a51fab5",
+  "working_tree_status": {
+    "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_q04.rs": "modified",
+    "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_verify.rs": "untracked"
+  },
+  "review": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/research_repair1/physical_reuse_review.md",
+    "sha256": "39958e7143ecd193a2d9e0a8072b9f059f9df7efd7215e51106525b08b520c66"
+  },
+  "decision": "valid conditional physical-day-only memoization, prospectively declared; complete slow transition still executed",
+  "evidence_status": [
+    "derived",
+    "source-inspected"
+  ],
+  "unchanged_during_bounded_review": true,
+  "source_sha256": {
+    "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_q04.rs": "06186427d658d4c852a29981aa198e999788ded1235850006ce2636dd104c294",
+    "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_verify.rs": "f3400e4668477f1a271180b1b736d01e4ff0d73fa2e486fe5748a14649245d4e",
+    "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_response.rs": "3df14cba85af95816dfb48e3d89c4e5e4f00348772af42b103820f22c16a88cc",
+    "crates/metroflow-rust/src/bin/qim_adaptive_growth/transfer.rs": "7b2015bb039e41bea4079c24c1ac58b1b53c3901467cc4cb93f97c6359c2c896",
+    "crates/metroflow-rust/src/v1_qim_engine.rs": "c65967b398811271eee23733338db5624e65cf184105f89615c5182a113720c1",
+    "crates/metroflow-rust/src/v1_qim_mm.rs": "eb1790954bde5cd6c2b0285460f1d89e81d4cdd271f8f38a8b3242177cb5fab1",
+    "docs/qim/q04_entry_closure/R05.md": "08e3341cd39f5fd3149395a724806fed7fe07039d736bb07d73c6aa45891c181",
+    "docs/qim/q04_entry_closure/R06.md": "4545689a3e56a1ce9f2e3956e89680d377a99e9426e85bd3fd6ef389502ea3a0"
+  },
+  "observed_guards": [
+    "witness_only",
+    "requested_growth_zero",
+    "latent_rate_bit_identity",
+    "actual_transfer_candidate_equals_prior_manifest",
+    "complete_native_state_snapshot_params_and_source_identity",
+    "state_digest_times_s_0_28800_86400_in_driver_and_verifier_key",
+    "fresh_response_and_observation_masks",
+    "original_execution_provenance",
+    "cached_day_not_independent_process"
+  ],
+  "nonclaims": {
+    "new_build": false,
+    "new_test_execution": false,
+    "new_physical_day": false,
+    "new_full_q04_audit_review": false,
+    "full_q04_completion": false,
+    "v1_pass": false
+  },
+  "related_negative": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/witness_deadzone_analysis/result.json",
+    "sha256": "ded26aa110804332f1d7996be1a2076a52e0a24954c9bded1c9073ac65243207",
+    "scope": "v1 changed latent rate with unchanged quotas/manifests is excluded by the exact-rate guard"
+  },
+  "pending": "independent review of separately revised full_q04_audit.rs after handoff"
+}

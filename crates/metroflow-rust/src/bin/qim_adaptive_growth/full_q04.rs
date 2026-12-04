@@ -9,8 +9,8 @@ use _metroflow_rust::qim_luti::{apply_road_patch, State};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 
-const CONTRACT_SHA: &str = "8cb1e040df5197012ea4aa9868300670326aa78f6e1213aa0481c16b5533421a";
-const CONTRACT_REL: &str = "artifacts/qim_q04_entry_closure_20261204/full_q04_contract.json";
+const CONTRACT_SHA: &str = "5d04d13a1bbb777b29f090d684650edff30b1f5e8dcd027ee866a3d2ddeb2556";
+const CONTRACT_REL: &str = "artifacts/qim_q04_entry_closure_20261204/full_q04_contract_v2.json";
 const MATRIX_SHA: &str = "1eb90b60d260feff915b785ed4d425dde0bcc1601ad3ad8200640c73d765655a";
 const LOCK_REL: &str = "artifacts/qim_q04_factorial_20261203/checkpoint_sources.json";
 const LOCK_SHA: &str = "b86699c4c2b695fa684acf8f5567bd8ba0643c678fc1bed3a66f6d3e37c60c51";
@@ -19,8 +19,8 @@ const GROWTH_SPEC: &str =
 const ROAD_SPEC: &str = "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off";
 const ROAD_BASE: &str =
     "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.dt5.json";
-const ROAD_ZERO: &str = "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10.dt5.json";
-const ROAD_ONE: &str = "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10_crossing2.dt5.json";
+const ROAD_ZERO: &str = "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/C05/v2_inputs/road_h0.json";
+const ROAD_ONE: &str = "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/C05/v2_inputs/road_h1.json";
 const CROSSING: &str = "b:g9:20>g9:22|0";
 const DAY: u64 = 86400;
 const WEEK: u64 = 604800;
@@ -321,7 +321,7 @@ fn physical_key(
         json!({"manifest_sha256":source.hash["manifest_sha256"],"mm_sha256":source.hash["mm_sha256"],
         "native_stock_state_sha256":digest(state)?,"snapshot_sha256":digest(snapshot)?,"params":p,"latent_rate":latent,
         "law":spec,"step_s":5,"horizon_s":DAY,"threads":1,"engine_sha256":runner.hashes[ENGINE],
-        "observations":{"full_access":true,"choice":true,"destination":true,
+        "observations":{"full_access":true,"choice":true,"destination":true,"state_digest_times_s":[0,28800,86400],
             "trip_table":spec==ROAD_SPEC,"trip_cells":if spec==ROAD_SPEC {json!([1586])} else {json!([])}}}),
     )
 }
@@ -331,6 +331,10 @@ fn purpose_count(access: &Value, purpose: &str) -> R<u64> {
         .iter()
         .filter(|x| x[2] == encoded)
         .try_fold(0, |n, x| uadd(n, count(&x[3])?, "purpose requests"))
+}
+fn completed_by_day(done: f64) -> R<bool> {
+    require(done.is_nan() || (done.is_finite() && done >= 0.), "malformed trip completion")?;
+    Ok(done.is_finite() && done <= DAY as f64)
 }
 fn crossing_count(source: &Source, expected: bool) -> R<u64> {
     let links = records(&source.m["static"]["link_ids"])?;
@@ -374,11 +378,11 @@ fn crossing_count(source: &Source, expected: bool) -> R<u64> {
         let done: f64 = row.get(complete).ok_or("trip completion")?.parse()?;
         let bits: u64 = row.get(mask).ok_or("trip mask")?.parse()?;
         let ns: u64 = row.get(enroute).ok_or("trip switches")?.parse()?;
-        require(ns == 0 && bits <= 1, "departure-only trip evidence")?;
+        require(ns == 0 && bits <= 1 && m <= 2, "departure-only trip evidence")?;
+        let completed = completed_by_day(done)?;
         if m == 0 {
             car_rows = uadd(car_rows, 1, "car rows")?;
-            if done.is_finite() && bits & 1 == 1 {
-                require(done >= 0. && done <= DAY as f64, "completed crossing time")?;
+            if completed && bits & 1 == 1 {
                 used = uadd(used, 1, "crossing use")?;
             }
         }
@@ -721,11 +725,11 @@ fn patch_roads(m: &mut Value, crossing: bool) -> R<Value> {
         ),
         (
             ROAD_ZERO,
-            "373327e481fb2193c767f1fd237bcfcc6fc7fb86a34406c3925c46fcd0fe863e",
+            "daf73a30e758772e8a4b51cd0a05bc96cb3bf906f88f8cab29d2ae7ebb2b72f7",
         ),
         (
             ROAD_ONE,
-            "320a5ff433e3b11345ab212c469c4c7a0e2f8f445eb59f1fcb5f4451d5d96514",
+            "13198469d23bcbbbcd915200d9304d0e53fbe04b229203a0704733920660f6f3",
         ),
     ] {
         require(file_sha(Path::new(p))? == h, "road patch bytes")?;
@@ -1112,10 +1116,16 @@ fn next_epoch(
             "prior_rate":old.cp.latent_rate,"next_rate":nr,"prior_growth":old.cp.previous_growth,"requested_growth":requested,
             "continuous_requested_growth":if env.job.kind!=Kind::Witness {work.map(|w|resp(response::growth_continuous(w,&old.cp.params))).transpose()?}else{None}});
         write(&ep.join("response.json"), &response_rec)?;
-        let (mut state, snapshot, transfer_report, capacity, execution) = if env.job.kind
-            == Kind::Witness
-            && !env.job.adaptive_rate
-        {
+        // Only the deterministic physical day may be reused. The slow response,
+        // masks and provenance below are still evaluated at this new index.
+        // Reconstruct before copying: equality of copied values alone is no proof.
+        let exact_day_reuse = if env.job.kind == Kind::Witness
+            && requested == 0 && nr.to_bits() == old.cp.latent_rate.to_bits() {
+            let mut proposed = old.source.m.clone();
+            transfer::transfer_q04(&old.source.m, &mut proposed, &case.day, old.cp.latent_rate, nr)?;
+            proposed == old.source.m
+        } else { false };
+        let (mut state, snapshot, transfer_report, capacity, execution) = if exact_day_reuse {
             // R06 exact reuse: no population, choices, rate, law, grid or observer change.
             // The representative observation index is not a physical engine input.
             copy_science(&old.ep, &ep, true)?;
@@ -1147,12 +1157,12 @@ fn next_epoch(
             )?;
             let reuse = json!({"schema":"full_q04_exact_day_reuse_v1","actual_process":false,"origin":old.ep,
                 "origin_source":old.source.hash,"full_physical_key":a,"full_physical_key_sha256":digest(&a)?,
-                "original_execution":execution_ref(&old.ep)?,"not_an_independent_verification_process":true});
+                "original_execution":execution_ref(&old.ep)?,"not_an_independent_verification_process":true,"reuse_reason":"same_rate_and_reconstructed_identical_manifest"});
             write(&ep.join("reuse.json"), &reuse)?;
             (
                 old.state.clone(),
                 old.snapshot.clone(),
-                json!({"frozen_rate":nr,"population":pop(&old.state)?}),
+                json!({"unchanged_rate":nr,"population":pop(&old.state)?,"physical_day_only_reuse":true}),
                 json!({"unchanged_feasible_input":true}),
                 reuse,
             )
@@ -1749,7 +1759,11 @@ fn suite(
             }
         }
     }
-    let active: Vec<_> = jobs.iter().filter(|j| ready.contains(&j.id)).collect();
+    let mut active: Vec<_> = jobs.iter().filter(|j| ready.contains(&j.id)).collect();
+    // Resolve the uncertain induced-demand witness before occupying both workers
+    // with long trajectories; declarations and scientific within-job order stay fixed.
+    active.sort_by_key(|j| (match j.kind { Kind::Witness=>0, Kind::Long=>1, Kind::Sensitivity=>2 },
+        if j.kind==Kind::Witness && j.crossing && j.adaptive_rate {0}else{1}));
     let rows = two_workers(&active, |&j| {
         let dir = out.join(&j.id);
         (
@@ -1890,3 +1904,13 @@ mod tests {
 #[path = "full_q04_audit.rs"]
 mod audit;
 pub(super) fn audit_run(a:&[String])->R<()> { audit::run(a) }
+pub(super) fn audit_value(campaign:&Path, bins:&Path, producer_sha:&str)->R<Value> { audit::audit_value(campaign,bins,producer_sha) }
+
+#[cfg(test)] mod completion_horizon_tests {
+ use super::*;
+ #[test] fn future_egress_is_not_yet_completed_or_malformed() {
+  assert!(completed_by_day(86400.).unwrap()); assert!(!completed_by_day(86400.000001).unwrap());
+  assert!(!completed_by_day(f64::NAN).unwrap()); assert!(completed_by_day(-1.).is_err());
+  assert!(completed_by_day(f64::INFINITY).is_err()); assert!(completed_by_day(f64::NEG_INFINITY).is_err());
+ }
+}

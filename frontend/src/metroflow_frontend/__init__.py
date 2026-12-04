@@ -30,8 +30,48 @@ def read_receipt(path: str | Path, expected_sha256: str | None = None) -> Native
     return NativeReceipt(digest, data)
 
 
+# Q04 receipts can contain whole epoch histories, exact dyadic matrices and
+# consumed-file inventories. The default view selects bounded top-level native
+# evidence; --raw remains the complete receipt. These fields are never combined
+# into a new verdict, and an absent completion field stays absent.
+_Q04_FIELDS = (
+    "schema", "status", "scope", "passed", "pass", "failure", "reason",
+    "full_q04_completion", "complete_prerequisite_pass", "prerequisite_pass",
+    "complete_frontier_pass", "release_accepted", "gates",
+    "case", "selected_policy", "selected_index", "initial_epoch", "final_epoch",
+    "epoch", "update_index", "coverage", "fixture_count", "required_fixtures",
+    "native_allocation_recomputed", "native_scientific_orchestration",
+    "max_concurrent_physical_children", "actual_full_days", "new_actual_epochs",
+    "new_physical_runs", "physical_days_launched",
+    "contract_sha256", "frozen_full_q04_contract_sha256", "config_sha256",
+    "jobs_sha256", "entry_gate_path", "entry_gate_sha256", "allocation_sha256",
+    "source", "selected_source", "initial_source", "baseline_source", "final_source",
+    "source_sha256", "state_sha256", "input_sha256", "checkpoint_sha256",
+    "model_identity", "run_spec", "law", "canonical_law", "step_s", "full_day_s",
+    "repeat_step_s", "native_evaluator_sha256", "compiled_module_sha256",
+    "original_controller_sha256", "validator_sha256", "physical_binaries",
+    "binaries", "binary_sha256", "executable_sha256",
+    "compiled_allocator_source_sha256", "compiled_response_source_sha256",
+    "compiled_fixture_source_sha256", "historical_provenance",
+    "python_scientific_runtime", "python_runtime_dependency",
+    "old_oracle_pass_fields_used_as_authority", "historical_raw_mutated",
+    "empirical_fit_or_prediction",
+)
+
+
+def _q04_schema(schema: Any) -> bool:
+    return isinstance(schema, str) and (
+        schema == "metroflow-nodewait-native-prerequisite-v1"
+        or schema.startswith(("metroflow-full-q04-", "full_q04_", "q04_full_"))
+    )
+
+
 def presentation(receipt: NativeReceipt) -> dict[str, Any]:
     """Select display fields verbatim; do not infer a scientific verdict."""
+    if _q04_schema(receipt.payload.get("schema")):
+        return {"sha256": receipt.sha256, **{
+            key: receipt.payload[key] for key in _Q04_FIELDS if key in receipt.payload
+        }}
     keys = ("schema", "status", "scope", "model_identity", "scenario_identity",
             "original_v03", "release_accepted", "physical_horizon_s", "time_s",
             "nodes", "terminal", "ready", "next", "selected", "runs",

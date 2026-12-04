@@ -1,0 +1,108 @@
+{
+  "schema": "metroflow-preserved-interrupted-attempt-v1",
+  "utc": "2026-12-04T11:19:05.102075+00:00",
+  "reason": "v1 witness proved permanently inside service quantization dead zone; retain immutable v1 negative, prospectively redesign one common bottleneck window end",
+  "controller_pid": 2866042,
+  "physical_pids": [
+    2935501
+  ],
+  "owned_processes": [
+    {
+      "pid": 2866042,
+      "parent": 2866034,
+      "state": "T",
+      "start_ticks": 17925705,
+      "argv": [
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-luti",
+        "full-q04",
+        "suite",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/scenarios/v1/release_matrix.json",
+        "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/jobs.json",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1"
+      ],
+      "conservative_wall_upper_s_at_signal": 2128.0519275188562,
+      "status": "Name:\tmetroflow-qim-l\nUmask:\t0002\nState:\tT (stopped)\nTgid:\t2866042\nNgid:\t0\nPid:\t2866042\nPPid:\t2866034\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 44 46 100 114 125 984 992 1000 \nNStgid:\t2866042\nNSpid:\t2866042\nNSpgid:\t61200\nNSsid:\t59458\nKthread:\t0\nVmPeak:\t 2356716 kB\nVmSize:\t 2291180 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  593468 kB\nVmRSS:\t  593468 kB\nRssAnon:\t  587104 kB\nRssFile:\t    6364 kB\nRssShmem:\t       0 kB\nVmData:\t  642248 kB\nVmStk:\t     136 kB\nVmExe:\t    4012 kB\nVmLib:\t    2404 kB\nVmPTE:\t    1412 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t27\nSigQ:\t3/115548\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100000440\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tffffff\nCpus_allowed_list:\t0-23\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t17\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+    },
+    {
+      "pid": 2935317,
+      "parent": 2866042,
+      "state": "Z",
+      "start_ticks": 18100134,
+      "argv": [],
+      "conservative_wall_upper_s_at_signal": 383.7618798351323,
+      "status": "Name:\ttime\nState:\tZ (zombie)\nTgid:\t2935317\nNgid:\t0\nPid:\t2935317\nPPid:\t2866042\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t0\nGroups:\t4 24 27 30 44 46 100 114 125 984 992 1000 \nNStgid:\t2935317\nNSpid:\t2935317\nNSpgid:\t61200\nNSsid:\t59458\nKthread:\t0\nThreads:\t1\nSigQ:\t3/115548\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000000000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tffffff\nCpus_allowed_list:\t0-23\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+    },
+    {
+      "pid": 2935499,
+      "parent": 2866042,
+      "state": "S",
+      "start_ticks": 18100412,
+      "argv": [
+        "/usr/bin/time",
+        "-f",
+        "%U %S %M",
+        "-o",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1/long_river/epoch_1/day/run.rusage",
+        "/usr/bin/timeout",
+        "--kill-after=10s",
+        "7200",
+        "/usr/bin/prlimit",
+        "--as=8589934592",
+        "--",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-run",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1/long_river/epoch_1/balanced/manifest.json",
+        "86400",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1/long_river/epoch_1/day/day.json",
+        "0,28800,86400",
+        "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;mm=/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1/long_river/epoch_1/balanced/mm.json"
+      ],
+      "conservative_wall_upper_s_at_signal": 380.9819649505662,
+      "status": "Name:\ttime\nUmask:\t0002\nState:\tS (sleeping)\nTgid:\t2935499\nNgid:\t0\nPid:\t2935499\nPPid:\t2866042\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 44 46 100 114 125 984 992 1000 \nNStgid:\t2935499\nNSpid:\t2935499\nNSpgid:\t61200\nNSsid:\t59458\nKthread:\t0\nVmPeak:\t    2704 kB\nVmSize:\t    2704 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    1560 kB\nVmRSS:\t    1560 kB\nRssAnon:\t      96 kB\nRssFile:\t    1464 kB\nRssShmem:\t       0 kB\nVmData:\t     224 kB\nVmStk:\t     132 kB\nVmExe:\t       8 kB\nVmLib:\t    1752 kB\nVmPTE:\t      48 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t3/115548\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000006\nSigCgt:\t0000000000000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tffffff\nCpus_allowed_list:\t0-23\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+    },
+    {
+      "pid": 2935500,
+      "parent": 2935499,
+      "state": "S",
+      "start_ticks": 18100412,
+      "argv": [
+        "/usr/bin/timeout",
+        "--kill-after=10s",
+        "7200",
+        "/usr/bin/prlimit",
+        "--as=8589934592",
+        "--",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-run",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1/long_river/epoch_1/balanced/manifest.json",
+        "86400",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1/long_river/epoch_1/day/day.json",
+        "0,28800,86400",
+        "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;mm=/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1/long_river/epoch_1/balanced/mm.json"
+      ],
+      "conservative_wall_upper_s_at_signal": 380.9820059585618,
+      "status": "Name:\ttimeout\nUmask:\t0002\nState:\tS (sleeping)\nTgid:\t2935500\nNgid:\t0\nPid:\t2935500\nPPid:\t2935499\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 44 46 100 114 125 984 992 1000 \nNStgid:\t2935500\nNSpid:\t2935500\nNSpgid:\t2935500\nNSsid:\t59458\nKthread:\t0\nVmPeak:\t    2716 kB\nVmSize:\t    2716 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    1692 kB\nVmRSS:\t    1692 kB\nRssAnon:\t      96 kB\nRssFile:\t    1596 kB\nRssShmem:\t       0 kB\nVmData:\t     224 kB\nVmStk:\t     132 kB\nVmExe:\t      20 kB\nVmLib:\t    1752 kB\nVmPTE:\t      48 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t3/115548\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000300000\nSigCgt:\t0000000000016007\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tffffff\nCpus_allowed_list:\t0-23\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+    },
+    {
+      "pid": 2935501,
+      "parent": 2935500,
+      "state": "R",
+      "start_ticks": 18100412,
+      "argv": [
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-run",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1/long_river/epoch_1/balanced/manifest.json",
+        "86400",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1/long_river/epoch_1/day/day.json",
+        "0,28800,86400",
+        "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;mm=/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1/long_river/epoch_1/balanced/mm.json"
+      ],
+      "conservative_wall_upper_s_at_signal": 380.9820402908372,
+      "status": "Name:\tmetroflow-qim-r\nUmask:\t0002\nState:\tR (running)\nTgid:\t2935501\nNgid:\t0\nPid:\t2935501\nPPid:\t2935500\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 44 46 100 114 125 984 992 1000 \nNStgid:\t2935501\nNSpid:\t2935501\nNSpgid:\t2935500\nNSsid:\t59458\nKthread:\t0\nVmPeak:\t 3457692 kB\nVmSize:\t 2801088 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t 3309120 kB\nVmRSS:\t 2678436 kB\nRssAnon:\t 2674036 kB\nRssFile:\t    4400 kB\nRssShmem:\t       0 kB\nVmData:\t 2794280 kB\nVmStk:\t     132 kB\nVmExe:\t    2200 kB\nVmLib:\t    2404 kB\nVmPTE:\t    5564 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t3/115548\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000000000440\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tffffff\nCpus_allowed_list:\t0-23\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t180\nnonvoluntary_ctxt_switches:\t1246\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+    }
+  ],
+  "science_pass": false,
+  "source_and_outputs_deleted": false,
+  "measured_complete_runs_remain_valid_components": true,
+  "wall_bound_note": "kernel boot-second floor and process-start ticks, plus2s conservative margin; not a newly measured exact execution receipt"
+}

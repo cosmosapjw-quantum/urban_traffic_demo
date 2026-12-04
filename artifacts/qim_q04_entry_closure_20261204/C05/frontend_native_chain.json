@@ -1,0 +1,181 @@
+{
+  "schema": "metroflow-q04-python-frontend-native-chain-evidence-v1",
+  "status": "PASS_NATIVE_FRONTEND_CHAIN",
+  "tests": {
+    "executed": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "exit": 0,
+    "log": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/frontend_tests.log"
+  },
+  "runtime_roles": {
+    "python": "stdlib serialization, receipt presentation and subprocess forwarding",
+    "scientific_calculation": "Rust native QIM modules",
+    "physical_days_launched": 0,
+    "q05_complete_claim": false
+  },
+  "environment": {
+    "PYTHONPATH": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/frontend/src",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RAYON_NUM_THREADS": "1",
+    "METROFLOW_Q04_NATIVE_FIXTURE_ROOT": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204",
+    "METROFLOW_Q04_CONTROL_BIN": "/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/metroflow",
+    "METROFLOW_Q04_C03_LUTI_BIN": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-luti",
+    "METROFLOW_Q04_C04_LUTI_BIN": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-luti"
+  },
+  "executions": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/frontend/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "metroflow.v1",
+        "--bin-dir",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/launcher_c03",
+        "native",
+        "qim-luti",
+        "full-q04",
+        "plan",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/c03_jobs.json"
+      ],
+      "exit": 0,
+      "kind": "native C03 static plan only",
+      "compared_reference": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/jobs.json",
+      "byte_comparison_exit": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "metroflow.v1",
+        "--bin-dir",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/launcher_c04",
+        "native",
+        "qim-luti",
+        "full-q04-fixtures",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/c04_allocation.json"
+      ],
+      "exit": 0,
+      "kind": "native C04 finite allocation/calibration fixtures only",
+      "compared_reference": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/allocation_fixtures.json",
+      "byte_comparison_exit": 0
+    }
+  ],
+  "source_preservation": {
+    "before_equals_after": true,
+    "exit": 0,
+    "inputs": [
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/metroflow",
+        "sha256": "7bc14f9c657e1f3bb6abdf5a0dc7fcd2b4f76f810e78b440fae1b41612561731"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/frontend/src/metroflow_frontend/__init__.py",
+        "sha256": "39f85a0ea384b083d920fc0d5eb001e47f82450f9142c192c1628cfb7d3e8122"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/frontend/src/metroflow_frontend/dispatch.py",
+        "sha256": "dede93be2dd271645bdd531b4dac05198d60b529379f726a77d4d02d3237a3a1"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/frontend/tests/test_frontend.py",
+        "sha256": "bed61749cefc65f30f695cc97610d50d38b95875911075df993900042378878d"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/frontend/tests/test_native_dispatch.py",
+        "sha256": "29304fdeb7120ad50cbdb4effcbc08042c2e17726886881835fe7aecff88d4e2"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/frontend/README.md",
+        "sha256": "afd43765176ea8a0ff20b8397833c61911e2cc9765955315a4f588988e973c98"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/entry/ENTRY_GATE.json",
+        "sha256": "b142753253c2fc771dea81ac5c17faac9831b1014602ccd89c5489c8556b933e"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/allocation_fixtures.json",
+        "sha256": "5ca6ca443ea11588d60570b273c70a6ebc5fe4ecb514bbf0ec3286a6c767cf37"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/jobs.json",
+        "sha256": "f24022f4045bda836dbaf26450e4047b3503573d903eee4be2b875eef8995772"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-luti",
+        "sha256": "69979cdda759df78f717d1d997090f7ceb75137673c5988632bda2bbd9694ac4"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-run",
+        "sha256": "83a83a69fc0efa5e79924f692a58af510054952804f0408ccb167f24ff273c0a"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-mode-next",
+        "sha256": "3c7f6b2cac03149a59d045489b9a7c489ac3de48a30e5e5fdf5a4c8f86f2a263"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-work-balance",
+        "sha256": "f94ee81d951b6f9a4ac4eec4d926b2108851b4699c8bf220a32b11647ffa43ce"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-luti",
+        "sha256": "13d21233c0396c846dd4e73e117512a56b52103d0622a492ea436af4c33fa350"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-run",
+        "sha256": "83a83a69fc0efa5e79924f692a58af510054952804f0408ccb167f24ff273c0a"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-mode-next",
+        "sha256": "3c7f6b2cac03149a59d045489b9a7c489ac3de48a30e5e5fdf5a4c8f86f2a263"
+      },
+      {
+        "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-work-balance",
+        "sha256": "f94ee81d951b6f9a4ac4eec4d926b2108851b4699c8bf220a32b11647ffa43ce"
+      }
+    ],
+    "frozen_bundles_mutated": false
+  },
+  "outputs": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/c03_jobs.json",
+      "sha256": "f24022f4045bda836dbaf26450e4047b3503573d903eee4be2b875eef8995772"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/c04_allocation.json",
+      "sha256": "5ca6ca443ea11588d60570b273c70a6ebc5fe4ecb514bbf0ec3286a6c767cf37"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/c04_allocation.frontend.json",
+      "sha256": "1e36c1582c5acb7df7fb7d85b767c26f39320d9f802b7f181431448e5881876f"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/entry.frontend.json",
+      "sha256": "da4812f081c0d0808422d152a385c7425e9a418895bb52c726004307a4a7eca8"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/frontend_tests.log",
+      "sha256": "d9b610f7cc64bc897fbdc063d11d6012e29baa016e116455de1663719cbfefcd"
+    }
+  ],
+  "notes": [
+    "Actual process chain traversed Python module -> existing Rust metroflow control -> pinned native metroflow-qim-luti.",
+    "Native plan and allocation fixture JSON are byte-identical to separately produced existing references.",
+    "Complete prerequisite pass remains distinct from full Q04 completion in actual displayed entry receipt.",
+    "No shared Rust source edits, physical day, or Git mutation occurred in this task."
+  ]
+}
