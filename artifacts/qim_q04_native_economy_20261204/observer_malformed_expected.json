@@ -1,0 +1,62 @@
+[
+  {
+    "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/duplicate_atom.json",
+    "expected_exit": 2,
+    "error_class": "MALFORMED_IDENTITY",
+    "run_python": false
+  },
+  {
+    "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/unknown_atom.json",
+    "expected_exit": 2,
+    "error_class": "MALFORMED_IDENTITY",
+    "run_python": false
+  },
+  {
+    "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/invalid_cell.json",
+    "expected_exit": 2,
+    "error_class": "MALFORMED_INDEX",
+    "run_python": false
+  },
+  {
+    "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/float_id.json",
+    "expected_exit": 2,
+    "error_class": "MALFORMED_TYPE",
+    "run_python": false
+  },
+  {
+    "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/zero_dt.json",
+    "expected_exit": 2,
+    "error_class": "MALFORMED_COEFFICIENT",
+    "run_python": false
+  },
+  {
+    "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/invalid_signal.json",
+    "expected_exit": 2,
+    "error_class": "MALFORMED_COEFFICIENT",
+    "run_python": false
+  },
+  {
+    "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/nan_event.json",
+    "expected_exit": 2,
+    "error_class": "NONFINITE_JSON",
+    "run_python": false
+  },
+  {
+    "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/inexact_integer_footprint.json",
+    "expected_exit": 2,
+    "error_class": "UNSUPPORTED_NUMERICAL_DOMAIN",
+    "run_python": false
+  },
+  {
+    "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/integer_sum_domain.json",
+    "expected_exit": 2,
+    "error_class": "UNSUPPORTED_NUMERICAL_DOMAIN",
+    "run_python": false
+  },
+  {
+    "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/signal_nonprogress.json",
+    "expected_exit": 2,
+    "error_class": "SIGNAL_TIME_NONPROGRESS",
+    "run_python": false
+  }
+]

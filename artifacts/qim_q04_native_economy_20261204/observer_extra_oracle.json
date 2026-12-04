@@ -1,0 +1,359 @@
+{
+  "role": "EXPLICIT_INDEPENDENT_PYTHON_ORACLE_NOT_PRODUCTION",
+  "cases": 15,
+  "python_version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "oracle_sha256": "ee3bb8394773d557ab91e4d96d397bbb0c62bd5e1012fa53ef6c0130bcca6efa",
+  "input_sha256": "aa539faa0f4b472459986e79a9102ffd4615b0c6a2db93a3a0e47249183c4e29",
+  "expected_exit": 1,
+  "aggregate": {
+    "cases": 15,
+    "events": 55,
+    "violations": {
+      "storage": 4,
+      "fifo": 2,
+      "approach_capacity": 59,
+      "receive_capacity": 44,
+      "source_causality": 8,
+      "route_order": 2
+    },
+    "worst": {
+      "storage_m": 5.0,
+      "approach_excess_veh": 3.5,
+      "receive_excess_veh": 3.0
+    },
+    "pass": false
+  },
+  "per_case": [
+    {
+      "case": "empty_trace",
+      "events": 0,
+      "violations": {
+        "storage": 0,
+        "fifo": 0,
+        "approach_capacity": 0,
+        "receive_capacity": 0,
+        "source_causality": 0,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 0.0,
+        "receive_excess_veh": 0.0
+      },
+      "worst_hex": {
+        "storage_m": "0x0.0p+0",
+        "approach_excess_veh": "0x0.0p+0",
+        "receive_excess_veh": "0x0.0p+0"
+      }
+    },
+    {
+      "case": "single_valid_route",
+      "events": 2,
+      "violations": {
+        "storage": 0,
+        "fifo": 0,
+        "approach_capacity": 0,
+        "receive_capacity": 0,
+        "source_causality": 0,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 0.0,
+        "receive_excess_veh": 0.0
+      },
+      "worst_hex": {
+        "storage_m": "0x0.0p+0",
+        "approach_excess_veh": "0x0.0p+0",
+        "receive_excess_veh": "0x0.0p+0"
+      }
+    },
+    {
+      "case": "ties_keep_emission_index_fifo_violation",
+      "events": 4,
+      "violations": {
+        "storage": 0,
+        "fifo": 1,
+        "approach_capacity": 2,
+        "receive_capacity": 1,
+        "source_causality": 0,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 1.0,
+        "receive_excess_veh": 1.0
+      },
+      "worst_hex": {
+        "storage_m": "0x0.0p+0",
+        "approach_excess_veh": "0x1.0000000000000p+0",
+        "receive_excess_veh": "0x1.0000000000000p+0"
+      }
+    },
+    {
+      "case": "six_violating_windows",
+      "events": 4,
+      "violations": {
+        "storage": 0,
+        "fifo": 0,
+        "approach_capacity": 6,
+        "receive_capacity": 6,
+        "source_causality": 1,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 1.75,
+        "receive_excess_veh": 1.75
+      },
+      "worst_hex": {
+        "storage_m": "0x0.0p+0",
+        "approach_excess_veh": "0x1.c000000000000p+0",
+        "receive_excess_veh": "0x1.c000000000000p+0"
+      }
+    },
+    {
+      "case": "audited_binary64_threshold",
+      "events": 2,
+      "violations": {
+        "storage": 0,
+        "fifo": 0,
+        "approach_capacity": 0,
+        "receive_capacity": 2,
+        "source_causality": 0,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 0.0,
+        "receive_excess_veh": 1.0
+      },
+      "worst_hex": {
+        "storage_m": "0x0.0p+0",
+        "approach_excess_veh": "0x0.0p+0",
+        "receive_excess_veh": "0x1.0000000000000p+0"
+      }
+    },
+    {
+      "case": "compensated_float_footprints",
+      "events": 4,
+      "violations": {
+        "storage": 1,
+        "fifo": 0,
+        "approach_capacity": 0,
+        "receive_capacity": 0,
+        "source_causality": 0,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 4.0,
+        "approach_excess_veh": 0.0,
+        "receive_excess_veh": 0.0
+      },
+      "worst_hex": {
+        "storage_m": "0x1.0000000000000p+2",
+        "approach_excess_veh": "0x0.0p+0",
+        "receive_excess_veh": "0x0.0p+0"
+      }
+    },
+    {
+      "case": "mixed_int_after_float_footprints",
+      "events": 4,
+      "violations": {
+        "storage": 0,
+        "fifo": 0,
+        "approach_capacity": 0,
+        "receive_capacity": 0,
+        "source_causality": 0,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 0.0,
+        "receive_excess_veh": 0.0
+      },
+      "worst_hex": {
+        "storage_m": "0x0.0p+0",
+        "approach_excess_veh": "0x0.0p+0",
+        "receive_excess_veh": "0x0.0p+0"
+      }
+    },
+    {
+      "case": "mixed_int_prefix_footprints",
+      "events": 4,
+      "violations": {
+        "storage": 2,
+        "fifo": 0,
+        "approach_capacity": 0,
+        "receive_capacity": 0,
+        "source_causality": 0,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 1.5,
+        "approach_excess_veh": 0.0,
+        "receive_excess_veh": 0.0
+      },
+      "worst_hex": {
+        "storage_m": "0x1.8000000000000p+0",
+        "approach_excess_veh": "0x0.0p+0",
+        "receive_excess_veh": "0x0.0p+0"
+      }
+    },
+    {
+      "case": "spatial_python_floor_division",
+      "events": 3,
+      "violations": {
+        "storage": 1,
+        "fifo": 0,
+        "approach_capacity": 0,
+        "receive_capacity": 0,
+        "source_causality": 0,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 5.0,
+        "approach_excess_veh": 0.0,
+        "receive_excess_veh": 0.0
+      },
+      "worst_hex": {
+        "storage_m": "0x1.4000000000000p+2",
+        "approach_excess_veh": "0x0.0p+0",
+        "receive_excess_veh": "0x0.0p+0"
+      }
+    },
+    {
+      "case": "signal_offset_-0.25",
+      "events": 7,
+      "violations": {
+        "storage": 0,
+        "fifo": 0,
+        "approach_capacity": 20,
+        "receive_capacity": 10,
+        "source_causality": 1,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 3.5,
+        "receive_excess_veh": 1.0
+      },
+      "worst_hex": {
+        "storage_m": "0x0.0p+0",
+        "approach_excess_veh": "0x1.c000000000000p+1",
+        "receive_excess_veh": "0x1.0000000000000p+0"
+      }
+    },
+    {
+      "case": "signal_offset_0.25",
+      "events": 7,
+      "violations": {
+        "storage": 0,
+        "fifo": 0,
+        "approach_capacity": 19,
+        "receive_capacity": 10,
+        "source_causality": 1,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 3.5,
+        "receive_excess_veh": 1.0
+      },
+      "worst_hex": {
+        "storage_m": "0x0.0p+0",
+        "approach_excess_veh": "0x1.c000000000000p+1",
+        "receive_excess_veh": "0x1.0000000000000p+0"
+      }
+    },
+    {
+      "case": "large_origin",
+      "events": 4,
+      "violations": {
+        "storage": 0,
+        "fifo": 0,
+        "approach_capacity": 6,
+        "receive_capacity": 6,
+        "source_causality": 0,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 2.0,
+        "receive_excess_veh": 2.0
+      },
+      "worst_hex": {
+        "storage_m": "0x0.0p+0",
+        "approach_excess_veh": "0x1.0000000000000p+1",
+        "receive_excess_veh": "0x1.0000000000000p+1"
+      }
+    },
+    {
+      "case": "subnormal_rate",
+      "events": 3,
+      "violations": {
+        "storage": 0,
+        "fifo": 0,
+        "approach_capacity": 3,
+        "receive_capacity": 3,
+        "source_causality": 1,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 2.0,
+        "receive_excess_veh": 2.0
+      },
+      "worst_hex": {
+        "storage_m": "0x0.0p+0",
+        "approach_excess_veh": "0x1.0000000000000p+1",
+        "receive_excess_veh": "0x1.0000000000000p+1"
+      }
+    },
+    {
+      "case": "zero_rate_zero_allowance",
+      "events": 3,
+      "violations": {
+        "storage": 0,
+        "fifo": 0,
+        "approach_capacity": 3,
+        "receive_capacity": 6,
+        "source_causality": 3,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 2.0,
+        "receive_excess_veh": 3.0
+      },
+      "worst_hex": {
+        "storage_m": "0x0.0p+0",
+        "approach_excess_veh": "0x1.0000000000000p+1",
+        "receive_excess_veh": "0x1.8000000000000p+1"
+      }
+    },
+    {
+      "case": "route_order_and_source_causality",
+      "events": 4,
+      "violations": {
+        "storage": 0,
+        "fifo": 1,
+        "approach_capacity": 0,
+        "receive_capacity": 0,
+        "source_causality": 1,
+        "route_order": 2
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 0.0,
+        "receive_excess_veh": 0.0
+      },
+      "worst_hex": {
+        "storage_m": "0x0.0p+0",
+        "approach_excess_veh": "0x0.0p+0",
+        "receive_excess_veh": "0x0.0p+0"
+      }
+    }
+  ],
+  "malformed_not_for_python": "signal_nonprogress intentionally not run with historical oracle because its loop would not advance"
+}

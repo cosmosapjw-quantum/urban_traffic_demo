@@ -1,0 +1,123 @@
+{
+  "profile": "debug",
+  "scope": "allocation traffic fixed warmed state; timing not production speed claim",
+  "results": [
+    {
+      "allocation_repeats": 16,
+      "allocation_traffic": {
+        "alloc_calls": 76176,
+        "alloc_zeroed_calls": 0,
+        "dealloc_calls": 76176,
+        "deallocated_layout_bytes": 40602880,
+        "interpretation": "allocator call traffic and requested sizes; not live heap, peak heap or RSS",
+        "realloc_calls": 0,
+        "requested_alloc_bytes": 40602880,
+        "requested_realloc_new_bytes": 0,
+        "scope": "isolated test process; all threads; warmed snapshot/recycle calls",
+        "status": "MEASURED"
+      },
+      "atoms_per_cell": 16,
+      "cells": 1586,
+      "copy_threads": 1,
+      "elapsed_s": 0.972416912,
+      "mode": "clone",
+      "ns_per_snapshot": 2431042.28,
+      "repeats": 400,
+      "timing_scope": "matched synthetic test; counting disabled in timing pass; test allocator wrapper installed",
+      "workspace": {
+        "accepted": 0,
+        "accounting": "owned backing capacities; excludes shared routes, allocator metadata, fragmentation and active temporaries",
+        "deep_clones": 419,
+        "evictions": 0,
+        "max_candidate_backing_bytes": 0,
+        "max_retained_backing_bytes": 0,
+        "refreshes": 0,
+        "rejected": 419,
+        "retained_backing_bytes": 0,
+        "retention_cap_bytes": 67108864,
+        "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+        "snapshots": 419,
+        "state_header_bytes": 184,
+        "storage": "clone"
+      }
+    },
+    {
+      "allocation_repeats": 16,
+      "allocation_traffic": {
+        "alloc_calls": 0,
+        "alloc_zeroed_calls": 0,
+        "dealloc_calls": 0,
+        "deallocated_layout_bytes": 0,
+        "interpretation": "allocator call traffic and requested sizes; not live heap, peak heap or RSS",
+        "realloc_calls": 0,
+        "requested_alloc_bytes": 0,
+        "requested_realloc_new_bytes": 0,
+        "scope": "isolated test process; all threads; warmed snapshot/recycle calls",
+        "status": "MEASURED"
+      },
+      "atoms_per_cell": 16,
+      "cells": 1586,
+      "copy_threads": 1,
+      "elapsed_s": 0.799043069,
+      "mode": "reuse",
+      "ns_per_snapshot": 1997607.6725,
+      "repeats": 400,
+      "timing_scope": "matched synthetic test; counting disabled in timing pass; test allocator wrapper installed",
+      "workspace": {
+        "accepted": 0,
+        "accounting": "owned backing capacities; excludes shared routes, allocator metadata, fragmentation and active temporaries",
+        "deep_clones": 1,
+        "evictions": 0,
+        "max_candidate_backing_bytes": 2537680,
+        "max_retained_backing_bytes": 2537680,
+        "refreshes": 418,
+        "rejected": 419,
+        "retained_backing_bytes": 2537680,
+        "retention_cap_bytes": 67108864,
+        "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+        "snapshots": 419,
+        "state_header_bytes": 184,
+        "storage": "reuse"
+      }
+    },
+    {
+      "allocation_repeats": 16,
+      "allocation_traffic": {
+        "alloc_calls": 0,
+        "alloc_zeroed_calls": 0,
+        "dealloc_calls": 0,
+        "deallocated_layout_bytes": 0,
+        "interpretation": "allocator call traffic and requested sizes; not live heap, peak heap or RSS",
+        "realloc_calls": 0,
+        "requested_alloc_bytes": 0,
+        "requested_realloc_new_bytes": 0,
+        "scope": "isolated test process; all threads; warmed snapshot/recycle calls",
+        "status": "MEASURED"
+      },
+      "atoms_per_cell": 16,
+      "cells": 1586,
+      "copy_threads": 4,
+      "elapsed_s": 0.340417717,
+      "mode": "parallel",
+      "ns_per_snapshot": 851044.2925,
+      "repeats": 400,
+      "timing_scope": "matched synthetic test; counting disabled in timing pass; test allocator wrapper installed",
+      "workspace": {
+        "accepted": 0,
+        "accounting": "owned backing capacities; excludes shared routes, allocator metadata, fragmentation and active temporaries",
+        "deep_clones": 1,
+        "evictions": 0,
+        "max_candidate_backing_bytes": 2537680,
+        "max_retained_backing_bytes": 2537680,
+        "refreshes": 418,
+        "rejected": 419,
+        "retained_backing_bytes": 2537680,
+        "retention_cap_bytes": 67108864,
+        "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+        "snapshots": 419,
+        "state_header_bytes": 184,
+        "storage": "parallel"
+      }
+    }
+  ]
+}
