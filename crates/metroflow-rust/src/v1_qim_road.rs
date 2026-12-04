@@ -550,7 +550,7 @@ impl V1Road {
         let ext: &[(Vec<usize>, usize)] = &ext_arc;
         for mut a in offers {
             let tag = a.tag as usize;
-            if tag >= self.routes.len() + ext.len() || !(a.mass > 0.) || !a.mass.is_finite() || !finite_nonnegative(a.birth) || a.birth > latest + 1e-9 {
+            if tag >= self.routes.len() + ext.len() || !(a.mass > 0.) || !a.mass.is_finite() || !finite_nonnegative(a.birth) || a.birth > latest + if s.clock_events { 0. } else { 1e-9 } {
                 return Err(val("QIM invalid offer"));
             }
             // Assumption A5 of the G0 proposition (review 2.3): every cell on the route stores at
@@ -568,7 +568,7 @@ impl V1Road {
                 // qim-offer-v1: the offer instant (earliest admission) rides in `target` while
                 // the atom is pending; release <= offer <= step end is required.
                 let ready = a.target.max(t);
-                if !a.target.is_finite() || !ready.is_finite() || ready > latest + 1e-9 || offered + 1e-9 < a.birth {
+                if !a.target.is_finite() || !ready.is_finite() || ready > latest + if s.clock_events { 0. } else { 1e-9 } || offered + if s.clock_events { 0. } else { 1e-9 } < a.birth {
                     return Err(val("QIM invalid offer instant (release <= offer <= step end required)"));
                 }
                 a.target = ready;
@@ -619,14 +619,14 @@ impl V1Road {
         let t = s.t;
         let end = t + dt;
         for &(_, a, b, _) in &self.windows {
-            if (t + 1e-10 < a && a < end - 1e-10) || (t + 1e-10 < b && b < end - 1e-10) {
+            if if s.clock_events { (t < a && a < end) || (t < b && b < end) } else { (t + 1e-10 < a && a < end - 1e-10) || (t + 1e-10 < b && b < end - 1e-10) } {
                 return Err(val("interval crosses a closure boundary"));
             }
         }
         for &(cycle, green, offset) in self.signals.iter().flatten() {
             for phase in [0., green] {
                 let edge = offset + phase + (((t - offset - phase) / cycle).floor() + 1.) * cycle;
-                if t + 1e-10 < edge && edge < end - 1e-10 {
+                if if s.clock_events { t < edge && edge < end } else { t + 1e-10 < edge && edge < end - 1e-10 } {
                     return Err(val("interval crosses a signal boundary"));
                 }
             }
@@ -678,7 +678,7 @@ impl V1Road {
         if waves {
             for c in s.cells.iter_mut() {
                 while let Some(&(r, _)) = c.holes.front() {
-                    if r <= cutoff + 1e-9 {
+                    if r <= cutoff + if s.clock_events { 0. } else { 1e-9 } {
                         c.holes.pop_front();
                     } else {
                         break;
@@ -899,12 +899,12 @@ impl V1Road {
                         for &(_, i) in &cands {
                             if i >= n {
                                 let j = i - n;
-                                space[j] += qim_mature_until(&s.cells[j].holes, start_holes[j], &mut mat_ptr[j], t + cursor);
+                                space[j] += qim_mature_until(&s.cells[j].holes, start_holes[j], &mut mat_ptr[j], t + cursor, s.clock_events);
                                 continue;
                             }
                             let a = s.cells[i].queue[position[i]];
                             if let Some(j) = self.qim_dest(ext, &a) {
-                                space[j] += qim_mature_until(&s.cells[j].holes, start_holes[j], &mut mat_ptr[j], t + cursor);
+                                space[j] += qim_mature_until(&s.cells[j].holes, start_holes[j], &mut mat_ptr[j], t + cursor, s.clock_events);
                             }
                         }
                     }
@@ -1484,7 +1484,7 @@ impl V1Road {
                 let mut segs: Vec<(f64, f64, f64)> = Vec::new();
                 let mut x0 = 0f64;
                 for (a, b, r) in uses {
-                    if a > x0 + 1e-15 {
+                    if a > x0 + if s.clock_events { 0. } else { 1e-15 } {
                         segs.push((x0, a, receive[i]));
                     }
                     segs.push((a.max(x0), b, (receive[i] - r).max(0.)));
@@ -1498,7 +1498,7 @@ impl V1Road {
                     let h = &s.cells[i].holes;
                     for k in 0..start_holes[i] {
                         let rel = h[k].0 - t;
-                        if rel > dt + 1e-9 {
+                        if if s.clock_events { h[k].0 > end } else { rel > dt + 1e-9 } {
                             break;
                         }
                         ev.push((rel.max(0.), h[k].1));
@@ -1541,7 +1541,7 @@ impl V1Road {
                     if if s.clock_events { t + ta >= end } else { ta > dt - 1e-12 } {
                         break;
                     }
-                    let mut k = bt.partition_point(|&x| x <= ta + 1e-12).saturating_sub(1);
+                    let mut k = bt.partition_point(|&x| if s.clock_events { t+x <= t+ta } else { x <= ta + 1e-12 }).saturating_sub(1);
                     let tm = if sm[k] + QIM_SPACE_EPS >= need {
                         Some(ta)
                     } else {
@@ -1730,7 +1730,7 @@ impl V1Road {
         let ext_arc = s.extra_routes.clone();
         let c = &s.cells[i];
         let occ = sum(c.queue.iter().map(|a| a.mass * self.qim_footprint(&ext_arc, a.tag)));
-        let ready = c.queue.iter().take_while(|a| a.target <= s.t + 1e-9).count();
+        let ready = c.queue.iter().take_while(|a| a.target <= s.t + if s.clock_events { 0. } else { 1e-9 }).count();
         (occ, c.queue.len(), ready)
     }
     pub(crate) fn qim_cell_storage(&self, i: usize) -> f64 {
@@ -1739,7 +1739,7 @@ impl V1Road {
     /// Diagnostics: footprint (m) of the holes of cell `i` that are still travelling to its
     /// upstream end at the current time (kinematic-wave law; zero for the other laws).
     pub(crate) fn qim_cell_holes(&self, s: &QimRoadState, i: usize) -> f64 {
-        sum(s.cells[i].holes.iter().filter(|h| h.0 > s.t + 1e-9).map(|h| h.1))
+        sum(s.cells[i].holes.iter().filter(|h| h.0 > s.t + if s.clock_events { 0. } else { 1e-9 }).map(|h| h.1))
     }
     /// Diagnostics: cells that are the first cell of at least one registered route (where
     /// source admission happens), so that a bottleneck can be placed on a through link.
@@ -1819,7 +1819,7 @@ impl V1Road {
         let mut held = vec![0f64; n];
         for (i, c) in s.cells.iter().enumerate() {
             occ[i] = sum(c.queue.iter().map(|a| a.mass * self.qim_footprint(ext, a.tag)));
-            holes[i] = sum(c.holes.iter().filter(|h| h.0 > s.t + 1e-9).map(|h| h.1));
+            holes[i] = sum(c.holes.iter().filter(|h| h.0 > s.t + if s.clock_events { 0. } else { 1e-9 }).map(|h| h.1));
         }
         for (i, c) in s.cells.iter().enumerate() {
             if let Some(a) = c.queue.front() {
@@ -1838,7 +1838,7 @@ impl V1Road {
         let mut examples = Vec::new();
         for (i, c) in s.cells.iter().enumerate() {
             let Some(a) = c.queue.front() else { continue };
-            let ready = if s.law == QimLaw::V03Bulk { a.target - c.x <= 1e-10 } else { a.target <= s.t + 1e-9 };
+            let ready = if s.law == QimLaw::V03Bulk { a.target - c.x <= 1e-10 } else { a.target <= s.t + if s.clock_events { 0. } else { 1e-9 } };
             if !ready {
                 continue;
             }
@@ -1974,7 +1974,7 @@ impl V1Road {
                     return Err(val("QIM hole order"));
                 }
                 previous = h.0;
-                if h.0 > s.t + 1e-9 {
+                if h.0 > s.t + if s.clock_events { 0. } else { 1e-9 } {
                     holes += h.1;
                 }
             }
@@ -2002,9 +2002,9 @@ impl V1Road {
 
 /// v4 hole maturity: storage released by the holes of a cell present at the step start that
 /// arrive at the upstream end by `until` (absolute time); `ptr` counts the released holes.
-fn qim_mature_until(h: &VecDeque<(f64, f64)>, start: usize, ptr: &mut usize, until: f64) -> f64 {
+fn qim_mature_until(h: &VecDeque<(f64, f64)>, start: usize, ptr: &mut usize, until: f64, clock_events: bool) -> f64 {
     let mut add = 0.;
-    while *ptr < start && h[*ptr].0 <= until + 1e-9 {
+    while *ptr < start && h[*ptr].0 <= until + if clock_events { 0. } else { 1e-9 } {
         add += h[*ptr].1;
         *ptr += 1;
     }
@@ -3946,5 +3946,30 @@ mod tests {
             assert!(q.cells[0].pending.is_empty(),"source debt must complete at represented boundary,rate={rate},debt={}",q.cells[0].src_debt);
             assert_eq!(q.cells[0].queue.iter().find(|a|a.id==1).unwrap().enter,boundary);
         }
+    }
+
+    #[test]
+    fn nodewait_clock_hole_matures_at_its_represented_time(){
+        let road=V1Road::new_shared_routes("nodewait-hole-boundary".into(),1.,
+            vec![vec![100.,10.,1.,1.,100.,1.],vec![100.,10.,1.,1.,5.,1.]],
+            vec![None;2],vec![vec![0,1]],vec![(0,0)],vec![car_class()],
+            vec![vec![0],vec![1]],vec![],10_000_000,Some(10_000_000),true).unwrap();
+        let mut cfg=nodewait_config(true);cfg.clock_events=true;
+        let t=24000f64;let maturity=f64::from_bits(t.to_bits()+128);
+        assert!(maturity>t && maturity-t<1e-9);
+        let mut q=road.qim_blank_config(t,&cfg).unwrap();
+        q.cells[0].queue.push_back(QimAtom{id:1,tag:0,offset:0,mass:1.,birth:0.,target:t,enter:0.});
+        q.cells[0].counters[0]=1.;q.ledger[0][0]=1.;q.totals[0]=1.;
+        q.cells[1].holes.push_back((maturity,5.));
+        road.qim_check(&q).unwrap();
+        let mut events=Vec::new();
+        road.qim_step(&mut q,0.,vec![],&mut|e|events.push(e)).unwrap();
+        assert!(events.is_empty(),"distinct future hole must not release storage during settlement");
+        road.qim_step(&mut q,maturity-t,vec![],&mut|e|events.push(e)).unwrap();
+        assert!(events.is_empty(),"positive interval excludes maturity endpoint");
+        road.qim_step(&mut q,0.,vec![],&mut|e|events.push(e)).unwrap();
+        road.qim_check(&q).unwrap();
+        assert_eq!(events.len(),1);assert_eq!(events[0].end,maturity);
+        assert_eq!(events[0].to,Some(1));
     }
 }

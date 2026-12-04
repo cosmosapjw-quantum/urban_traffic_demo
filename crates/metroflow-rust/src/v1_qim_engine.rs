@@ -1394,7 +1394,8 @@ impl<'a> QimEngine<'a> {
     }
 
     fn bus_eligible(&self, g: &BusGroup, t: f64) -> u32 {
-        if g.ready > t + 1e-10 {
+        let cutoff = if self.cfg.clock_events { t } else { t + 1e-10 };
+        if g.ready > cutoff {
             return 0;
         }
         let leg = g.leg as usize;
@@ -1405,7 +1406,7 @@ impl<'a> QimEngine<'a> {
                 let done = self
                     .leg_completion_times
                     .get(p)
-                    .map(|v| v.iter().filter(|&&c| c + dwell <= t + 1e-10).count())
+                    .map(|v| v.iter().filter(|&&c| c + dwell <= cutoff).count())
                     .unwrap_or(0) as u32;
                 done.min(g.persons)
             }
@@ -1615,6 +1616,10 @@ impl<'a> QimEngine<'a> {
             stats.node_iterations as f64,
             secs,
         ]);
+        if self.cfg.clock_events && self.road_state.t > 0. && self.road_state.t % 3600. == 0. {
+            eprintln!("QIM_CLOCK_PROGRESS time_s={} boundary_visits={} preview_steps={} prefix_replays={}",
+                self.road_state.t, self.clock_event_audit[0], self.clock_event_audit[1], self.clock_event_audit[2]);
+        }
     }
 
     /// Event times subdivide the reporting slab; no hidden fixed microstep is introduced.
@@ -2858,6 +2863,86 @@ mod tests {
         assert_eq!(pass.next(&mut heap).unwrap(), (t, Ev::Arrive as u8, 1));
         assert_eq!(pass.next(&mut heap).unwrap(), (t, Ev::MmCheckDoors as u8, 99));
         assert!(pass.next(&mut heap).is_none());
+    }
+
+
+    /// A real non-MM BusDepart handler and one road segment, with a passenger
+    /// whose eligibility boundary is adjacent to a representable departure time.
+    fn event_clock_bus_boundary(events: bool, returning: bool, departure: f64) -> u32 {
+        let class = vec![10.,2.,2.,4.,2.,1.,5.,1.,0.2,0.3,10.,0.,5.];
+        let road = V1Road::new_shared_routes(
+            "qim-clock-bus-boundary".into(), 1.,
+            vec![vec![100.,10.,1.,1.,100.,1.];2], vec![None;2],
+            vec![vec![0],vec![1]], vec![(0,2),(1,2)],
+            vec![class.clone(),class.clone(),class], vec![vec![0],vec![1]], vec![],
+            10_000_000, Some(10_000_000), true,
+        ).unwrap();
+        let mut q = event_clock_freight_fixture(&road, 1., events);
+        q.road_state.t = departure;
+        q.road_state.cells[0].queue.clear();
+        q.road_state.cells[0].counters.fill(0.);
+        q.road_state.totals = [0.;7];
+        for row in &mut q.road_state.ledger { *row = [0.;5]; }
+        q.vtrips.clear();
+        q.vehicles_offered = [0;3];
+        q.vehicles_completed = [0;3];
+        q.tours.clear();
+        q.trucks_dispatched = 0;
+        let leg = |name: &str, parent: Option<usize>, dwell: f64| -> SharedJourneyLeg {
+            (name.into(),1.,parent,dwell,Arc::new(vec![(0.,256.,1.)]),2,
+                Arc::new(vec![(0.,1.)]),Arc::new(vec![(0.,1.)]))
+        };
+        q.legs = if returning { vec![leg("out",None,0.),leg("return",Some(0),1.)] }
+                 else { vec![leg("out",None,0.)] };
+        let n = q.legs.len();
+        q.amounts = vec![[1.,0.,0.];n];
+        q.children = vec![vec![];n];
+        q.leg_tag = vec![None;n];
+        q.leg_completed = vec![0;n];
+        q.leg_vehicles = vec![0;n];
+        q.leg_completion_times = vec![vec![];n];
+        let future = f64::from_bits(128.0f64.to_bits() + 1);
+        if returning {
+            let completed = future - 1.;
+            assert_eq!(completed + 1., future);
+            q.leg_completion_times[0].push(completed);
+            q.leg_completed[0] = 1;
+        }
+        q.bus_runs = vec![(0,departure,1.)];
+        q.groups_by_run = vec![vec![0]];
+        q.group_egress = vec![Arc::new(vec![(0.,1.)])];
+        q.bus_groups = vec![BusGroup {
+            run: 0, leg: if returning { 1 } else { 0 }, persons: 1, boarded: 0,
+            ready: if returning { 128. } else { future }, completed: 0,
+        }];
+        q.persons_requested[2] = 1;
+        q.schedule(departure,Ev::BusDepart,0);
+        q.check().unwrap();
+        let offers = q.heap_offers(departure,departure,true).unwrap();
+        assert_eq!(offers.len(),1, "the scheduled bus still departs when empty");
+        let (stats,output) = q.road_segment(1.,offers).unwrap();
+        assert_eq!(stats.admissions,1);
+        q.accept_road_output(output).unwrap();
+        q.check().unwrap();
+        assert_eq!(q.vtrips[0].mode,2);
+        assert_eq!(q.vtrips[0].occupants as u32,q.bus_groups[0].boarded);
+        q.bus_groups[0].boarded
+    }
+
+    #[test]
+    fn qim_event_clock_non_mm_bus_does_not_board_a_future_ready_group() {
+        let future = f64::from_bits(128.0f64.to_bits() + 1);
+        assert_eq!(event_clock_bus_boundary(true,false,128.),0);
+        assert_eq!(event_clock_bus_boundary(true,false,future),1);
+        assert_eq!(event_clock_bus_boundary(false,false,128.),1, "legacy tolerance changed");
+    }
+
+    #[test]
+    fn qim_event_clock_non_mm_bus_waits_for_parent_completion_plus_dwell() {
+        let future = f64::from_bits(128.0f64.to_bits() + 1);
+        assert_eq!(event_clock_bus_boundary(true,true,128.),0);
+        assert_eq!(event_clock_bus_boundary(true,true,future),1);
+        assert_eq!(event_clock_bus_boundary(false,true,128.),1, "legacy tolerance changed");
     }
 
     fn valley_manifest() -> Option<serde_json::Value> {

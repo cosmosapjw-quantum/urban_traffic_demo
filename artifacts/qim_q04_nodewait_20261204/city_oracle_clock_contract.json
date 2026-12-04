@@ -1,0 +1,189 @@
+{
+  "audit_row_physical_and_resource_predicates_unchanged": true,
+  "base_script_sha256": "e98e1456bee44f13bee27b73f7a1d7c6a374aa74b536c9f774de6a91d9f46a0a",
+  "base_script_unchanged": true,
+  "byte_identical_numerical_physical_helpers": [
+    "finite",
+    "q",
+    "count",
+    "exact",
+    "near",
+    "float_sum",
+    "identity",
+    "validate_calendar",
+    "fate_counts",
+    "access_intrinsic",
+    "read_bundle",
+    "frozen_input",
+    "binding",
+    "late_audit",
+    "supplemental",
+    "mean_pair",
+    "qualified",
+    "gain_gate",
+    "summarize",
+    "preservation",
+    "self_test"
+  ],
+  "campaign_audit_executed": false,
+  "clock_diagnostics": "Retained and cross-compared without adding a new scientific acceptance threshold",
+  "full_contract_controls": {
+    "count": 3,
+    "explicit_event_contract_admitted": true,
+    "forged_clock_identity_contract_rejected": true,
+    "old_slab_campaign_contract_rejected": true,
+    "passed": true
+  },
+  "implementation_source_controls": {
+    "abbreviated_commit_rejected": true,
+    "count": 2,
+    "passed": true,
+    "verified_current_git_commit": {
+      "commit": "9419e52ec2bb07669af7dd79c7706091450eabec",
+      "files": [
+        {
+          "path": "crates/metroflow-rust/src/v1_qim_engine.rs",
+          "sha256": "b9015a033bf7cb0f2132a9bcde4fda0228405c22ea4c893ecdcb72e261827dc9"
+        },
+        {
+          "path": "crates/metroflow-rust/src/v1_qim_road.rs",
+          "sha256": "a3e5d031eb3270fb4fe572a6870ac22e905b1013390777d9846aa29628fe6e8b"
+        },
+        {
+          "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/gridrank.rs",
+          "sha256": "fd488e067e1965b8edd547cdfd283a664ba6b1048fecf68e3bdc5fe0ec80f064"
+        },
+        {
+          "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/nodewait.rs",
+          "sha256": "731a8881a8c4bf2720c69bd726850029e425d54c7b7911afb583793d4e00d7df"
+        }
+      ],
+      "meaning": "verified git source identity asserted by invoker for the binary; not a reproducible-build proof"
+    }
+  },
+  "new_native_parity_checks": "18 raw clock_event_audit values; original 404 comparisons retained",
+  "new_script": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/city_oracle_clock.py",
+  "new_script_sha256": "00b21745ae16f3acb0a4176f74316e8931d22a6674951583433de8e70b051b78",
+  "no_threshold_or_math_change": true,
+  "notes": [
+    "Event law identity requires exact full old model plus source-causal-v1 and clock-events-v1, with current sidecar hash suffix.",
+    "Implementation commit proves a git source identity, not correspondence to executable without a reproducible-build proof.",
+    "Original oracle retains its original SHA and behavior.",
+    "No native production source was changed by this task."
+  ],
+  "schema": "q04_clock_oracle_extension_preexecution_v1",
+  "self_test_exit": 0,
+  "self_tests": {
+    "arithmetic": {
+      "checks": 7,
+      "passed": true
+    },
+    "clock_identity": {
+      "checks": [
+        {
+          "check": "event_short",
+          "expected_accept": true,
+          "passed": true
+        },
+        {
+          "check": "event_canonical",
+          "expected_accept": true,
+          "passed": true
+        },
+        {
+          "check": "slab_short",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "slab_canonical",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "duplicated_clock",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "wrong_clock",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "unknown_clock",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "slab_contract",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "slab_canonical_binding",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "missing_clock_token_contract",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "forged_clock_token_contract",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "exact_model",
+          "expected_accept": true,
+          "passed": true
+        },
+        {
+          "check": "slab_model",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "clock_substring_forgery",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "source_substring_forgery",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "duplicate_clock_token",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "additional_clock_variant",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "wrong_source_base",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "wrong_sidecar_model_binding",
+          "expected_accept": false,
+          "passed": true
+        },
+        {
+          "check": "missing_causal",
+          "expected_accept": false,
+          "passed": true
+        }
+      ],
+      "count": 20,
+      "passed": true
+    }
+  },
+  "status": "PREPARED_AND_SELF_TESTED_NOT_CITY_AUDITED"
+}
