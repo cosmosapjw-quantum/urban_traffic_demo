@@ -274,6 +274,14 @@ pub(crate) struct QimTickStats {
     pub readiness_evaluations: u64,
 }
 
+/// Match the existing progressive allocator's numerical saturation convention.
+/// A rounded saturated sum must not authorize an indivisible source passage.
+/// Exact-model comparison assumes positive residuals exceed this numerical margin.
+fn qim_causal_residual(supply: f64, used: f64) -> f64 {
+    let left = (supply - used).max(0.);
+    if left <= 1e-12 * supply.max(1.) { 0. } else { left }
+}
+
 impl V1Road {
     pub(crate) fn qim_blank(&self, t: f64) -> QimRoadState {
         self.qim_blank_law(t, QimLaw::V03Bulk)
@@ -1005,7 +1013,7 @@ impl V1Road {
                                 }
                                 let used = sum(causal_road_rates.as_ref().unwrap().iter()
                                     .filter(|(key, _)| s.cells[**key].debt_to == j).map(|(_, &r)| r));
-                                if !(receive[j] - used > 0.) { continue; }
+                                if qim_causal_residual(receive[j], used) == 0. { continue; }
                             }
                             space[j] = (space[j] - fp).max(0.);
                             let mut a = s.cells[j].pending.pop_front().unwrap();
@@ -1134,7 +1142,7 @@ impl V1Road {
                         for &j in srcs {
                             if s.cells[j].src_debt <= 0. || free[j] <= 1e-13 { continue; }
                             let used = sum(q.iter().filter(|(key, _)| **key < n && s.cells[**key].debt_to == j).map(|(_, &r)| r));
-                            let residual = (receive[j] - used).max(0.);
+                            let residual = qim_causal_residual(receive[j], used);
                             if residual > 0. { q.insert(n + j, residual); }
                         }
                         q
@@ -3775,5 +3783,25 @@ mod tests {
             match flip {0=>c.holes_event=false,1=>c.source_event=false,_=>c.source_weighted=true}
             assert!(road.qim_blank_config(0.,&c).is_err());
         }
+    }
+
+    #[test]
+    fn nodewait_saturated_receive_cannot_admit_on_roundoff_residue() {
+        let road=V1Road::new_shared_routes("nodewait-roundoff".into(),1.,
+            vec![vec![100.,10.,1.,1.,100.,1.],vec![100.,10.,1.,1.,100.,5.],vec![100.,10.,0.1,1.,100.,1.]],
+            vec![None;3],vec![vec![0,2],vec![1,2],vec![2]],vec![(0,0),(1,0),(2,0)],vec![car_class()],
+            vec![vec![0,1],vec![2]],vec![],10_000_000,Some(10_000_000),true).unwrap();
+        let mut q=road.qim_blank_config(0.,&nodewait_config(true)).unwrap();
+        for i in 0..2 {
+            q.cells[i].queue.push_back(QimAtom{id:i as u32,tag:i as u32,offset:0,mass:1.,birth:0.,target:0.,enter:0.});
+            q.cells[i].counters[0]=1.;
+        }
+        q.ledger[0][0]=2.;q.totals[0]=2.;
+        road.qim_step(&mut q,1.,vec![QimAtom{id:2,tag:2,offset:0,mass:1.,birth:0.,target:0.,enter:0.}],&mut |_|{}).unwrap();
+        road.qim_check(&q).unwrap();
+        assert_eq!(q.cells[2].pending.len(),1,"a saturated destination cannot admit a whole source footprint on roundoff");
+        assert_eq!(q.cells[2].queue.len(),2);
+        assert_eq!(q.cells[2].src_debt,0.);
+        assert_eq!(q.ledger[0][2],1.);
     }
 }
