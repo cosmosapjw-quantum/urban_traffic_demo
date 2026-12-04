@@ -1,0 +1,26 @@
+{
+  "status": "SYNTHETIC_FINAL_RAW_DELTA_VERIFIED",
+  "directory": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v",
+  "script_sha256": "199d4d2b5406fedbb406d3a636a714ea82ae50f3f0dfbc0c983b47701013df70",
+  "checks": [
+    "changed/new/removed files",
+    "differing file and directory modes",
+    "relative symlink changed and verified",
+    "new path reuses removed C09 content",
+    "duplicate new content stored once",
+    "C09 artifacts byte-unchanged",
+    "closed source commit binding",
+    "independent restore while original RAW is unavailable",
+    "no pycache writes",
+    "existing destination rejected",
+    "altered delta hash rejected before destination creation"
+  ],
+  "changes": {
+    "added": 4,
+    "removed": 1,
+    "changed": 3
+  },
+  "novel_blobs": 2,
+  "delta_archive_bytes": 6708,
+  "scope": "synthetic nested fixture only; no actual final MetroFlow raw capture"
+}

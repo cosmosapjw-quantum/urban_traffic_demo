@@ -1,0 +1,51 @@
+[
+  {
+    "argv": [
+      "python3",
+      "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/new_backup/finalize_raw_delta.py",
+      "capture",
+      "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/raw",
+      "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/new_backup",
+      "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/delta_captured_restore"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"status\": \"FINAL_RAW_BASE_DELTA_INDEPENDENTLY_RESTORED\",\n  \"completed_utc\": \"2026-12-04T08:38:49.633673+00:00\",\n  \"closed_source\": {\n    \"closed_receipt_sha256\": \"73865399a0edb5237f49f9a9e023e4d6752759338e18e3fbf994ed86fb7e06cb\",\n    \"source_chain_sha256\": \"95aba405ebd2cdffca92cdcd6ea77b516a3a15bff92f501bd9c6fc5db4550bff\",\n    \"current\": {\n      \"ref\": \"refs/heads/research/test-native\",\n      \"commit\": \"defe91507672da9dcd80db66a156e84fe7c04ad0\",\n      \"tree\": \"13d5301f2d8fcc9cbecdde7d63c9bc663222500d\"\n    },\n    \"source_status\": \"FINAL_SOURCE_CHAIN_INDEPENDENTLY_RESTORED\"\n  },\n  \"raw_snapshot\": \"/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/raw\",\n  \"restored_root\": \"/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/delta_captured_restore\",\n  \"summary\": {\n    \"paths\": 37,\n    \"files\": 25,\n    \"directories\": 11,\n    \"symlinks\": 1,\n    \"logical_file_bytes\": 131508,\n    \"unique_blobs\": 20,\n    \"unique_blob_bytes\": 120575\n  },\n  \"changes\": {\n    \"added\": 4,\n    \"removed\": 1,\n    \"changed\": 3\n  },\n  \"novel_blobs\": 2,\n  \"novel_blob_bytes\": 25754,\n  \"delta_archive_bytes\": 6708,\n  \"artifacts\": {\n    \"RAW_MANIFEST.json\": {\n      \"bytes\": 7340,\n      \"sha256\": \"b8656359984b53d84de5c5863d7e31537243bacecef7b104a86268ab8e5d3b80\"\n    },\n    \"raw.C09.blobs.tar.zst\": {\n      \"bytes\": 18168,\n      \"sha256\": \"59f3bcd5473e4bd32c0a5b603bf229ff2876990ca2707b47738cb93a9e6f4724\"\n    },\n    \"RAW_FINAL_MANIFEST.json\": {\n      \"bytes\": 8133,\n      \"sha256\": \"b997fa8364ce6df96a8c790ee4bf16c8318787e194c15fc1ffd3bdefca11d270\"\n    },\n    \"RAW_C10_DELTA.json\": {\n      \"bytes\": 3014,\n      \"sha256\": \"ef30a026e3943fdfce114a5078305a8e6c340d7fd9ba353873cd41226e8c28fd\"\n    },\n    \"raw.C10.delta.blobs.tar.zst\": {\n      \"bytes\": 6708,\n      \"sha256\": \"861c387f70dc982523ed7470dd336363bc39380da3234d987e20588df907d1ae\"\n    },\n    \"CLOSED.json\": {\n      \"bytes\": 828,\n      \"sha256\": \"73865399a0edb5237f49f9a9e023e4d6752759338e18e3fbf994ed86fb7e06cb\"\n    },\n    \"SOURCE_BUNDLE_CHAIN.json\": {\n      \"bytes\": 634,\n      \"sha256\": \"95aba405ebd2cdffca92cdcd6ea77b516a3a15bff92f501bd9c6fc5db4550bff\"\n    },\n    \"consolidate_actual.py\": {\n      \"bytes\": 38720,\n      \"sha256\": \"32ff2dbe5bf23e53d828de753a163743ebd499d46ec435c067a870c2e7f60638\"\n    },\n    \"finalize_raw_delta.py\": {\n      \"bytes\": 21941,\n      \"sha256\": \"199d4d2b5406fedbb406d3a636a714ea82ae50f3f0dfbc0c983b47701013df70\"\n    },\n    \"RAW_FINAL_VERIFY.json\": {\n      \"bytes\": 1606,\n      \"sha256\": \"5bc9c051dcde4af04c753c545851fccbb7a0936897009070a5f27a28c4fbcf20\"\n    }\n  },\n  \"independent_verification\": \"FINAL_RAW_TREE_VERIFIED\",\n  \"scope\": \"C09 base plus complete final RAW snapshot delta; C09 artifacts preserved unchanged\",\n  \"late_changes\": \"files written into RAW after this completed capture are outside this snapshot\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "python3",
+      "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/new_backup/finalize_raw_delta.py",
+      "restore",
+      "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/new_backup",
+      "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/delta_restored_without_original"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"status\": \"FINAL_RAW_TREE_VERIFIED\",\n  \"verified_utc\": \"2026-12-04T08:38:49.779467+00:00\",\n  \"restored_root\": \"/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/delta_restored_without_original\",\n  \"closed_source\": {\n    \"closed_receipt_sha256\": \"73865399a0edb5237f49f9a9e023e4d6752759338e18e3fbf994ed86fb7e06cb\",\n    \"source_chain_sha256\": \"95aba405ebd2cdffca92cdcd6ea77b516a3a15bff92f501bd9c6fc5db4550bff\",\n    \"current\": {\n      \"ref\": \"refs/heads/research/test-native\",\n      \"commit\": \"defe91507672da9dcd80db66a156e84fe7c04ad0\",\n      \"tree\": \"13d5301f2d8fcc9cbecdde7d63c9bc663222500d\"\n    },\n    \"source_status\": \"FINAL_SOURCE_CHAIN_INDEPENDENTLY_RESTORED\"\n  },\n  \"base_manifest_sha256\": \"b8656359984b53d84de5c5863d7e31537243bacecef7b104a86268ab8e5d3b80\",\n  \"base_archive_sha256\": \"59f3bcd5473e4bd32c0a5b603bf229ff2876990ca2707b47738cb93a9e6f4724\",\n  \"delta_mapping_sha256\": \"ef30a026e3943fdfce114a5078305a8e6c340d7fd9ba353873cd41226e8c28fd\",\n  \"delta_archive_sha256\": \"861c387f70dc982523ed7470dd336363bc39380da3234d987e20588df907d1ae\",\n  \"final_manifest_sha256\": \"b997fa8364ce6df96a8c790ee4bf16c8318787e194c15fc1ffd3bdefca11d270\",\n  \"base_verified_root\": \"/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/delta_restored_without_original\",\n  \"summary\": {\n    \"paths\": 37,\n    \"files\": 25,\n    \"directories\": 11,\n    \"symlinks\": 1,\n    \"logical_file_bytes\": 131508,\n    \"unique_blobs\": 20,\n    \"unique_blob_bytes\": 120575\n  },\n  \"scope\": \"independent C09 base plus C10 delta restore; no original RAW reads\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "python3",
+      "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/new_backup/finalize_raw_delta.py",
+      "restore",
+      "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/new_backup",
+      "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/delta_captured_restore"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "FINAL RAW DELTA FAILED: destination already exists: /home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/delta_captured_restore\n"
+  },
+  {
+    "argv": [
+      "python3",
+      "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/new_backup/finalize_raw_delta.py",
+      "restore",
+      "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/new_backup",
+      "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/bad_delta_must_not_create"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "FINAL RAW DELTA FAILED: size mismatch: /home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v/new_backup/raw.C10.delta.blobs.tar.zst\n"
+  }
+]

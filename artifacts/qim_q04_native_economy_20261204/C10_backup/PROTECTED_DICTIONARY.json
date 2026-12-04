@@ -1,0 +1,122 @@
+[
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k15_terminal_synthesis_20261130/metroflow.bundle",
+    "bytes": 630609418,
+    "sha256": "3fe55149f3c04022151abe7a94825eaf34915ad3efdc520b8916dbd2322d40fb",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2527081,
+    "nlink": 1,
+    "allocated_bytes": 630616064
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k15_terminal_synthesis_20261130/DELTA_DEPENDENCIES.json",
+    "bytes": 11551,
+    "sha256": "178ea2cb4986b44e7cc0da459e800790a2f7e878349b4fc2348942288aa6beb0",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2527175,
+    "nlink": 1,
+    "allocated_bytes": 12288
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k05_owner_checkpoint_20261129/metroflow.bundle.k15.delta.zst",
+    "bytes": 33605773,
+    "sha256": "16fdda82906457aa859461b3b96e7b50acfe421366053be4aaaa67f90ee1d863",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2238571,
+    "nlink": 1,
+    "allocated_bytes": 33611776
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k06_timetable_20261129/metroflow.bundle.k15.delta.zst",
+    "bytes": 33617307,
+    "sha256": "0b23fa2b674deb764770620063ccbce7932d152ad7a0b43b0f8387f7563eab01",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2359897,
+    "nlink": 1,
+    "allocated_bytes": 33619968
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k07_dynamic_carriers_20261129/metroflow.bundle.k15.delta.zst",
+    "bytes": 33685147,
+    "sha256": "e089110fe779a403463dd35a37f44a08b44e7abb0c9fbfd2ef11fa6e38034c1c",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2246275,
+    "nlink": 1,
+    "allocated_bytes": 33685504
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k08_passage_luti_20261129/metroflow.bundle.k15.delta.zst",
+    "bytes": 33803120,
+    "sha256": "c87fa74a069b0152e13f3c00b71cf6c7992ef3d55850c9b745943aceaa06b40b",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2527136,
+    "nlink": 1,
+    "allocated_bytes": 33804288
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k09_connected_scale_20261129/metroflow.bundle.k15.delta.zst",
+    "bytes": 1133157,
+    "sha256": "86d446013475bff5508c9e56f759dcccbed0270027822d35b539f424503863c5",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2107159,
+    "nlink": 1,
+    "allocated_bytes": 1134592
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k10_matched_economy_20261129/metroflow.bundle.k15.delta.zst",
+    "bytes": 1194042,
+    "sha256": "e6fa0cf9af99b3fe746c39079e2e28977c69f9fe16a43be84c509cb399b3ec28",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2527139,
+    "nlink": 1,
+    "allocated_bytes": 1196032
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k11_original_preflight_20261130/metroflow.bundle.k15.delta.zst",
+    "bytes": 1355625,
+    "sha256": "f3f3f751c2e944ff2372bef0705a5aca3cae24ca780a1359a779a64725ebc8d7",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2360273,
+    "nlink": 1,
+    "allocated_bytes": 1355776
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k12_valley_full_day_20261130/metroflow.bundle.k15.delta.zst",
+    "bytes": 1326076,
+    "sha256": "b0b3b93f2a8539546299b241bbad48e26eef05002ed2ec01e4e482183deb1476",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2527145,
+    "nlink": 1,
+    "allocated_bytes": 1327104
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k13_heldout_cities_20261130/metroflow.bundle.k15.delta.zst",
+    "bytes": 326807,
+    "sha256": "5fcef1c1d2d590e3c43e1852a2dac1e5127aefd2adbeaabae94da4f238cb5352",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2527148,
+    "nlink": 1,
+    "allocated_bytes": 327680
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k14_product_contract_20261130/metroflow.bundle.k15.delta.zst",
+    "bytes": 294974,
+    "sha256": "380f6a77a01cacd5e06afc5eb83e8d7e87c2afe37d6380678e4ae5dc225d1ad3",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2527154,
+    "nlink": 1,
+    "allocated_bytes": 299008
+  }
+]

@@ -1,0 +1,1112 @@
+[
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_active_kinetic_meso_20261128/RESTORE.md",
+    "bytes": 1151,
+    "sha256": "f4d67b314a61b18e27fcbc718364a0f7bc4f8858c829395680c32ec733fb3c8e",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2245685,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_active_kinetic_meso_20261128/SHA256SUMS",
+    "bytes": 4991,
+    "sha256": "d7e04fe78fb684eaafc39dfb0a551093248bc01812efe1d38b023eae020f6abb",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2245689,
+    "nlink": 1,
+    "allocated_bytes": 8192
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k15_terminal_synthesis_20261130/SHA256SUMS",
+    "bytes": 665,
+    "sha256": "101f612570ca8f68c631668b312d57b6cfb2f1309e635309a285dc3a74ff0504",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2527123,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm4_e8_coupled_rank_20261201/SHA256SUMS",
+    "bytes": 4201,
+    "sha256": "aa36289c498d278a70cb1470d9b388e4063eb6890d0651b408097d6ae4cd09fb",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2363625,
+    "nlink": 1,
+    "allocated_bytes": 8192
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_d05_final_20261128/RESTORE.md",
+    "bytes": 1652,
+    "sha256": "02d30acfcb5db35e8326cc13eaa4066c881b2e33553f39459094622aa94704af",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2521335,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_d05_final_20261128/SHA256SUMS",
+    "bytes": 10026,
+    "sha256": "76de5e1dbee6b2020a55616e91c92129d43e87e442b386383b216cf9a6a5dc60",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2521337,
+    "nlink": 1,
+    "allocated_bytes": 12288
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_d05_transport_20261128/RESTORE.md",
+    "bytes": 1609,
+    "sha256": "ab8de999cc23bb703a6d10f7f8a099b2fc33670e84ba5581177e373318fd54ad",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2516320,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_d05_transport_20261128/SHA256SUMS",
+    "bytes": 10513,
+    "sha256": "052f52e915376fa3089dfb43ddf78bff385a2ff5b489e05b284cb5fa4e32add5",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2516322,
+    "nlink": 1,
+    "allocated_bytes": 12288
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_d07_causal_routing_20261128/RESTORE.md",
+    "bytes": 1630,
+    "sha256": "40c81356ea05891a3bd4c4e1e272e372092896bc004486752c58efbb38f9cadd",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2516437,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_d07_causal_routing_20261128/SHA256SUMS",
+    "bytes": 7452,
+    "sha256": "b8a9c68ed3b56d5fe5b8d6a1fb63f6a73f0338fd6a533678e4f0859c342d5b5c",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2516439,
+    "nlink": 1,
+    "allocated_bytes": 8192
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_d08_rust_luti_20261128/RESTORE.md",
+    "bytes": 2101,
+    "sha256": "f3a4bb4990fefbc808e0c200bdb87766d6fc95b05f14bb298074e75df2eeb672",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2521707,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_d08_rust_luti_20261128/SHA256SUMS",
+    "bytes": 11692,
+    "sha256": "0714f352d08a1094613ffba05408337bd4e31bb3f80625e71258e5eb777849f4",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2521709,
+    "nlink": 1,
+    "allocated_bytes": 12288
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_d09_city_pilot_20261128/RESTORE.md",
+    "bytes": 1170,
+    "sha256": "e672e965e0a87ae55f091b8dea3e4fb1fd4488ff0ff6e078d75ae7d4e67309d5",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2139705,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_d09_city_pilot_20261128/SHA256SUMS",
+    "bytes": 9956,
+    "sha256": "bc1e2a3e5b75f1307c97e3d4dfd267f7e23da4f22b8329efcc766ecf034b2e43",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2139757,
+    "nlink": 1,
+    "allocated_bytes": 12288
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_d09_final_cohort_20261128/RESTORE.md",
+    "bytes": 1847,
+    "sha256": "d8c0e5f795c29db4b79ce68d7438ad6712abacea9c102a700a43abb55b39256e",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2139838,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_d09_final_cohort_20261128/SHA256SUMS",
+    "bytes": 7128,
+    "sha256": "8c6ff671ad9839e219cbe2b35d5fd19bc65e0a2b6c6b82ff12d6228e99f51e07",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2139840,
+    "nlink": 1,
+    "allocated_bytes": 8192
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_observables_owners_20261128/RESTORE.md",
+    "bytes": 1362,
+    "sha256": "656bf499c2079627d1fac17384760ec57e259187a26b6d141b2e474a1c7fb0b1",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2516119,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_akm_observables_owners_20261128/SHA256SUMS",
+    "bytes": 7605,
+    "sha256": "4fdd66737e0a4aa4f1b17252c1b6db742fa469dfaa3bc6f7c321defe6701a02c",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2516121,
+    "nlink": 1,
+    "allocated_bytes": 8192
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q03_closure_20261203/restore.sh",
+    "bytes": 741,
+    "sha256": "4817b037d7a77a8929046327f6bce6e8ce79feb7f4ffefd236581f2ac564b799",
+    "mode": 436,
+    "device": 66306,
+    "inode": 6952810,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q03_closure_20261203/SHA256SUMS",
+    "bytes": 1256,
+    "sha256": "4c3305462bc4d186ec33f50a7ebe9bcbcd71cd78537e79800dfb408d8789ec4c",
+    "mode": 436,
+    "device": 66306,
+    "inode": 6952812,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q03_closure_20261203/prior_dependency.sha256",
+    "bytes": 113,
+    "sha256": "68a3f5b0ea104e6d70b5436fe49b4f4d299eb9ba3902512a0a2006059c9e7baf",
+    "mode": 436,
+    "device": 66306,
+    "inode": 6952811,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_dynamic_20261203/restore.sh",
+    "bytes": 727,
+    "sha256": "ecc6b89eb55d1951128cb5e3840cb7bd504bc3bfb3131abee639e04c1dbcf7d0",
+    "mode": 509,
+    "device": 66306,
+    "inode": 7761300,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_dynamic_20261203/SHA256SUMS",
+    "bytes": 1419,
+    "sha256": "362b747157fb79ffbd3542a3d23d0b17f639c91b6e373f5cf05158d14891264e",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7761301,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_dynamic_20261203/prior_dependency.sha256",
+    "bytes": 107,
+    "sha256": "bfb3dba8c436e813710bec47184ec142ba228c69faa70cd5f56b2a852249c731",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7760711,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_exchange_20261204/restore.sh",
+    "bytes": 729,
+    "sha256": "29f265d9b13f190a73ab87b00c9fe99959fdc2dc473470880e8ccb34ac4bd6bb",
+    "mode": 509,
+    "device": 66306,
+    "inode": 7738710,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_exchange_20261204/SHA256SUMS",
+    "bytes": 1420,
+    "sha256": "a7d406b195be57f7d009d6a547657f262503f9bea636777d7284cdc18f99468b",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7738712,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_exchange_20261204/prior_dependency.sha256",
+    "bytes": 107,
+    "sha256": "227fb9781d8ce3d9cb71a060bb125071e4fc447cb1010a64752deed3f1cbbf73",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7738699,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_factorial_20261203/restore.sh",
+    "bytes": 740,
+    "sha256": "58e970d2ea8727ca6653dd0c0abbe262d8b0e1d5a00cf09af812334c2d2f4581",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7365666,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_factorial_20261203/SHA256SUMS",
+    "bytes": 1421,
+    "sha256": "1b47dd0cb60e3bbe82febd52169946baca79cc27e1fd921c420a31d683bf912d",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7365668,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_factorial_20261203/prior_dependency.sha256",
+    "bytes": 114,
+    "sha256": "205c425ab8b472ea261b63e3a1935564fa0cafa9642c9f973be2561bf665692a",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7365661,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_gridrank_20261204/restore.sh",
+    "bytes": 724,
+    "sha256": "2b7503749a42246c933a470cfaf40ac3e122421191391cced42c2f5ed7e125fc",
+    "mode": 509,
+    "device": 66306,
+    "inode": 7761313,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_gridrank_20261204/SHA256SUMS",
+    "bytes": 1420,
+    "sha256": "0de911fc0182109013250b245c31ff17215acc1637bb6461c247106aa1a71f98",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7761314,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_gridrank_20261204/prior_dependency.sha256",
+    "bytes": 109,
+    "sha256": "e676c450d208a2a4b58120b07ab407d4bdd6c011a928b1ce638b6ca24c997f06",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7761307,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_lagged_growth_20261203/restore.sh",
+    "bytes": 710,
+    "sha256": "e026cdf193a3761d79d3e9803fa65f0019541c15df34558ec1e78acbad8f7aba",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7347405,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_lagged_growth_20261203/SHA256SUMS",
+    "bytes": 1083,
+    "sha256": "ab7f38c46bf52bab5fd3e4e72262a78ca7563324ac4757eb1bd9903b37ceb17f",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7347406,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_lagged_growth_20261203/prior_dependency.sha256",
+    "bytes": 108,
+    "sha256": "5ae230761bfffcc822e7f70bc455875b535012c14706b95aafcd570fda649ea0",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7347402,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_land_20261203/restore.sh",
+    "bytes": 718,
+    "sha256": "ec8dec24530a65c640d543c910d549400598a97c638e05bce8c4d7a3f886d6af",
+    "mode": 509,
+    "device": 66306,
+    "inode": 7776819,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_land_20261203/SHA256SUMS",
+    "bytes": 1416,
+    "sha256": "6d8257c41b1b02619e4d515eea337dd9520759e125d1391454643ae3e1e1259f",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7776820,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_land_20261203/prior_dependency.sha256",
+    "bytes": 108,
+    "sha256": "75d1cb78dfc4915e5484e8a1dd511e328b248a9b8714d6cb91412dcb81a956a3",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7776813,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_lexland_20261204/restore.sh",
+    "bytes": 729,
+    "sha256": "3e3875eef5d5b9aad783c98b364595f6e0d65022662cd1f00404cd9394320d53",
+    "mode": 509,
+    "device": 66306,
+    "inode": 7738632,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_lexland_20261204/SHA256SUMS",
+    "bytes": 1419,
+    "sha256": "4d994e4296c71fcd125ef2a62b9d8d65ccd5eed5ff1d3afa266711b5c814a8c4",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7738633,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_lexland_20261204/prior_dependency.sha256",
+    "bytes": 105,
+    "sha256": "d36f75d37cccaa23fb592debe6a6324bb7879bc9873c066bc8432b459a6f479b",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7738624,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_pareto_20261204/restore.sh",
+    "bytes": 722,
+    "sha256": "71f3ff27416dfa10c52880510d9bcd94f6c6d9e0865152a3a4f11e74ec385ad6",
+    "mode": 509,
+    "device": 66306,
+    "inode": 7738656,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_pareto_20261204/SHA256SUMS",
+    "bytes": 1418,
+    "sha256": "8c11d2c0dbfc4c354aff8e1fff876fecb74168bb7cc07af93c8576c89bbc5c6a",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7738658,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_pareto_20261204/prior_dependency.sha256",
+    "bytes": 108,
+    "sha256": "3d93fd051ff6dbb29a4cc1d6857ff22f5c236208713546675f8d65b4606a1ae5",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7738648,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_sector_20261203/restore.sh",
+    "bytes": 729,
+    "sha256": "64a5bfe635048e7036b0b8a73cfd4ba307c5a82d89bb840222bae4be303882b0",
+    "mode": 509,
+    "device": 66306,
+    "inode": 7761294,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_sector_20261203/SHA256SUMS",
+    "bytes": 1418,
+    "sha256": "472e4cab8b9dbe32b05a97fbb444a1f43684b12f8db1e5d132dc68895c5f54b7",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7761295,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_sector_20261203/prior_dependency.sha256",
+    "bytes": 107,
+    "sha256": "83b859a056efc9385bd57c1356eb983f2dd9080f8d5c6b3748428514bf94f9fe",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7761288,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_supply_20261203/restore.sh",
+    "bytes": 729,
+    "sha256": "86b9b45eba534c2e5f8a5f5d6a2885fd7483f96497910832e8727378f6dfb2b8",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7739463,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_supply_20261203/SHA256SUMS",
+    "bytes": 1418,
+    "sha256": "936ce968df883d591a443e99e687a51988b3f9ed37971b6fd76963b41be50882",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7739464,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_supply_20261203/prior_dependency.sha256",
+    "bytes": 111,
+    "sha256": "091438425cca39a825afa48a80f5d67f2e34bd9e9658b3ccc53d511f8125a7cd",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7739457,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_trajectory_20261203/restore.sh",
+    "bytes": 731,
+    "sha256": "98c78f52a447c92c7ea445b372117e6a93466a71fe947e59c117f2a1ddfec15a",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7633370,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_trajectory_20261203/SHA256SUMS",
+    "bytes": 1422,
+    "sha256": "009097ead430c2c027cac685d4ed7fd9b10b32deb6419226526093dd0674aff2",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7633371,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q04_trajectory_20261203/prior_dependency.sha256",
+    "bytes": 110,
+    "sha256": "092e2d9e62d1537b6cc0ed52226a64a61e5f94ee239788ecc6a61d4133cb7656",
+    "mode": 436,
+    "device": 66306,
+    "inode": 7633364,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_qim_kw_primary_20261202/restore.sh",
+    "bytes": 741,
+    "sha256": "3af7bdd79736cce5ab9c54a5945f1d14b01d05208e835689ef35782ae3badea1",
+    "mode": 493,
+    "device": 66306,
+    "inode": 2108462,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_qim_kw_primary_20261202/SHA256SUMS",
+    "bytes": 1304,
+    "sha256": "751df96351642d736ff1eda53b51b095f60d5d1f36c7c8598df82fca2eba6d91",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2108463,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_qim_kw_primary_20261202/dependency-sha256.txt",
+    "bytes": 913,
+    "sha256": "2ff35f7421f88cdbf3c281e0f074b50b40c8e5585b867f0cd449b0c87c426f31",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2108449,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_qim_q03_destination_20261203/restore.sh",
+    "bytes": 771,
+    "sha256": "ffab60b5512910fb9a2f2931e5bfb2797b1888687223e65f1fcad5d27524800e",
+    "mode": 509,
+    "device": 66306,
+    "inode": 3173744,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_qim_q03_destination_20261203/SHA256SUMS",
+    "bytes": 733,
+    "sha256": "41b97fca225cb29af66125254af977607f6dcd55c9baf8d8926ae0b450d0aab0",
+    "mode": 436,
+    "device": 66306,
+    "inode": 3173745,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_qim_q03_destination_20261203/prior_dependency.sha256",
+    "bytes": 463,
+    "sha256": "1e259fb8cf1c6941e0297f77aa088e9f63dd90e901a2b9e2dd372d6beaaea462",
+    "mode": 436,
+    "device": 66306,
+    "inode": 3173743,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_qim_q03_time_20261203/restore.sh",
+    "bytes": 651,
+    "sha256": "85834c754a7f165efec6717e0cd9a74b31fba59bb80308576618e7ac8ac758e4",
+    "mode": 509,
+    "device": 66306,
+    "inode": 3173225,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_qim_q03_time_20261203/SHA256SUMS",
+    "bytes": 1087,
+    "sha256": "fe6c9786d9ec267d72955f6cacb9d812bc714af9ea23025f07193c0270d6fa4a",
+    "mode": 436,
+    "device": 66306,
+    "inode": 3173223,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_qim_q03_time_20261203/prior_dependency.sha256",
+    "bytes": 222,
+    "sha256": "b29186c3edf0d76233bce501e7ec155194ce2685237d00708c7c9d9130a9bb43",
+    "mode": 436,
+    "device": 66306,
+    "inode": 3173224,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_qim_work_balance_20261203/restore.sh",
+    "bytes": 765,
+    "sha256": "f09a213b6bea255cd5b32de81d31a957878beff0d2d24f4e54f5a0d5712a9155",
+    "mode": 509,
+    "device": 66306,
+    "inode": 6591542,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_qim_work_balance_20261203/SHA256SUMS",
+    "bytes": 742,
+    "sha256": "9ab28275b3835204d49d8ea6da7e493716b87e39732c7cafe6a9fec58908244b",
+    "mode": 436,
+    "device": 66306,
+    "inode": 6591543,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_qim_work_balance_20261203/prior_dependency.sha256",
+    "bytes": 361,
+    "sha256": "6304e952a6fb57e8cd1089c5d79d76cb79a64b82d450b2cf71e0414523507b1b",
+    "mode": 436,
+    "device": 66306,
+    "inode": 6591541,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_rust_backend_recovery_20261130/SHA256SUMS",
+    "bytes": 747,
+    "sha256": "bb43044b252edb2976b2bf1a2b1fc7046854d5aa715c8190937638fbb18adafb",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2246312,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_adaptive_rank_20261128/RESTORE.md",
+    "bytes": 1812,
+    "sha256": "77aa145260726ed2d137121f4ae0cc12266852fb1655bea0afbc99b19b357c34",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2139681,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_adaptive_rank_20261128/SHA256SUMS",
+    "bytes": 11961,
+    "sha256": "30646704faf7447462c74ff77a29fa2cb7dfd75588ca865b6ca78972aff787dc",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2139686,
+    "nlink": 1,
+    "allocated_bytes": 12288
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_causal_rank_20261127/RESTORE.md",
+    "bytes": 623,
+    "sha256": "9841abe3df98b2a2205cdc4544779f324c2c661190eec981365eeaec9edcfaa1",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2256101,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_causal_rank_20261127/SHA256SUMS",
+    "bytes": 3209,
+    "sha256": "1281916b09588cad841ba61865b3c3e3a447ce746ef05d50197920ccaa92c615",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2256102,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_causal_restart_20261127/RESTORE.md",
+    "bytes": 729,
+    "sha256": "7f707d1a90992f17044c8b416f6e27638b10c106d12f4e5b3f15fd6ccc4d07cc",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2242635,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_causal_restart_20261127/SHA256SUMS",
+    "bytes": 2167,
+    "sha256": "a012821a83fc36c067cee404b066df0d54b8e506cae03347a0b5ac8cafb56176",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2242636,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_delay_state_20261127/RESTORE.md",
+    "bytes": 921,
+    "sha256": "b71ba5ab71bacea6dfad3060d73f20fd591792466caddc3e535c64acad6e735e",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2505760,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_delay_state_20261127/SHA256SUMS",
+    "bytes": 10405,
+    "sha256": "9b4b4c67c3f3ccf26ebe9da1cbf215680a962a6fc6433ba3d69e32bf35da5b98",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2505801,
+    "nlink": 1,
+    "allocated_bytes": 12288
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_direct_receiving_20261128/RESTORE.md",
+    "bytes": 1059,
+    "sha256": "45d186c6865d1a99f9dcbaeb00145692cefbca2985a21ab52d131e8041e5935f",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2512990,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_direct_receiving_20261128/SHA256SUMS",
+    "bytes": 13378,
+    "sha256": "5e58a8585d3f72a6945507f9e9d6f1c9ee47dfa031a3d90974767ec938601a10",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2513027,
+    "nlink": 1,
+    "allocated_bytes": 16384
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_marked_owner_20261127/RESTORE.md",
+    "bytes": 1078,
+    "sha256": "91192d22dcec43ed8815d4a2ec4165ba4f71b4aaf0185faaad779a4573c079a6",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2242815,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_marked_owner_20261127/SHA256SUMS",
+    "bytes": 2530,
+    "sha256": "0fbdb326d786e07e214776404a4a9d5942e28291ae105c3251db5bcb41116849",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2242816,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_marked_payload_20261128/RESTORE.md",
+    "bytes": 1654,
+    "sha256": "c6836d7bb0a19305a23deede47a56376890802b36672e285401950c3257db835",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2139534,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_marked_payload_20261128/SHA256SUMS",
+    "bytes": 10108,
+    "sha256": "fe34abdfcf8d51d594cc2c5ed7f22fafc15df636bbfd9439b894a2278f4f8b21",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2139538,
+    "nlink": 1,
+    "allocated_bytes": 12288
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_observable_buckets_20261127/RESTORE.md",
+    "bytes": 763,
+    "sha256": "26b7a136d5810fd8d1b7a53b69203adf8e14b78b72766c311634095fb3ddf015",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2255634,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_observable_buckets_20261127/SHA256SUMS",
+    "bytes": 7729,
+    "sha256": "1c572cdca73fb69c638742365379939d406801f16ddeba3ac7768630268db27d",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2255635,
+    "nlink": 1,
+    "allocated_bytes": 8192
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_ordinal_sweep_phase_20261126/RESTORE.md",
+    "bytes": 1356,
+    "sha256": "f3ddbaa41bb5ddbf93258ff150ee652feec358198fba3f6b7c1fbba65b018fa6",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2239550,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_ordinal_sweep_phase_20261126/SHA256SUMS",
+    "bytes": 598,
+    "sha256": "54b6ff05ca3ffc5ca2f181dded12d212461013d5300d17b5e2386e37e4b0a8e3",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2241468,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_owner_access_20261126/RESTORE.md",
+    "bytes": 1021,
+    "sha256": "eb2fe5f57dc4f2f586a06c131c4b858554a0a251f750ba1c2b68710c7f10ee44",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2239626,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_owner_access_20261126/SHA256SUMS",
+    "bytes": 698,
+    "sha256": "7c69c698d5313c9ba5a6b4c53ae6f1bf255896700e41e93847afae2bd7296e69",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2241466,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_pure_rust_core_20261127/RESTORE.md",
+    "bytes": 633,
+    "sha256": "d31965c95d92a2b65d464bc17679b80a2761f83cc7072ee73d3e9ab8abc1cd12",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2241454,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_pure_rust_core_20261127/SHA256SUMS",
+    "bytes": 2258,
+    "sha256": "b297393b302a29becae097c6171f9af86b056ef53261f3882c87e2113d62815e",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2241455,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_receipt_closure_20261127/RESTORE.md",
+    "bytes": 738,
+    "sha256": "d885bf4d2e1ddf388078a230d7c1513739c71322cabce4a88460372285e05eb2",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2255429,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_receipt_closure_20261127/SHA256SUMS",
+    "bytes": 3955,
+    "sha256": "cef94ebf3c9115d28c05c79157be43ec9cdeb80726cc686e4bd083375d1fc183",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2255432,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_receiving_spillback_20261126/RESTORE.md",
+    "bytes": 977,
+    "sha256": "34b183735c746eaeb4b6d69693ed3907610052e6410df3819b9295e5f6659d1e",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2239335,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_receiving_spillback_20261126/SHA256SUMS",
+    "bytes": 440,
+    "sha256": "0b416bb476cff434c259e4e98385d01306b250944ff6edafba66f9ed86c24f93",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2241470,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_remainder_20261124/SHA256SUMS",
+    "bytes": 449,
+    "sha256": "2b22a721185626b3bee3070d89486878fd87c87cb8d8d6c38e369593901c713a",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2010350,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_atlas_integration_20261127/RESTORE.md",
+    "bytes": 549,
+    "sha256": "5abe300c4e478ff053a0fa03ef6fa35c52ebbe5262d38cb7c1c8de067e889a32",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2241133,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_atlas_integration_20261127/SHA256SUMS",
+    "bytes": 1594,
+    "sha256": "0eb38507be4f57211fc7f9058d6c98d0f696cd124700cc3063aee6ab0ec6e682",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2241134,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_event_owner_20261127/SHA256SUMS",
+    "bytes": 817,
+    "sha256": "9bd2ffa776134ccd311e1874014ca97772a841ec30026e0b0a02c66561c503f1",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2242484,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_final_slices_20261127/RESTORE.md",
+    "bytes": 568,
+    "sha256": "69c25175d8f1205f0f817bdc1b347a6bc90f66f4ce38219651caa974e9617db6",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2241742,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_final_slices_20261127/SHA256SUMS",
+    "bytes": 1518,
+    "sha256": "5e06c64f1d54d143933ba68737bac4cecb7e0562d881b809d670ce85dd78c59c",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2241743,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_only_backend_20261126/RESTORE.md",
+    "bytes": 638,
+    "sha256": "44310bc0164b83bb1dad91062fe63674fc7f283ab4d386481e8b593b5c727890",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2240852,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_only_backend_20261126/SHA256SUMS",
+    "bytes": 1458,
+    "sha256": "ab37b7a1357a255b02120c266fb1943830fdb8ffa101dc5f41dc480a0e42f430",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2241464,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_phase_runtime_20261127/RESTORE.md",
+    "bytes": 579,
+    "sha256": "5f90c1644ad612a35600d788e22321c02250b772365e41bb7bc00f82b00a5152",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2242039,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_phase_runtime_20261127/SHA256SUMS",
+    "bytes": 976,
+    "sha256": "80ec63dcdd741db15f8cf875b891ade0ed77ea7fc2a408923584c2c068a70ee1",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2242040,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_span_owner_20261127/RESTORE.md",
+    "bytes": 376,
+    "sha256": "5cb87641b060e6dc04b3e445922cd9074e23572f5986e8bec8e1b6a5b154bc96",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2242346,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_span_owner_20261127/SHA256SUMS",
+    "bytes": 888,
+    "sha256": "d44f37b599c5e73f4a6b1c89cf5e3dd00698108c17d4e7c44bb5f1aed7042618",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2242347,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_span_measure_20261127/RESTORE.md",
+    "bytes": 403,
+    "sha256": "d5771fc1c70b1099059383e34ef5b59a8fe45732ce3dcaff397d3bfa944122a9",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2254320,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_span_measure_20261127/SHA256SUMS",
+    "bytes": 2687,
+    "sha256": "965468acd54c0e519dc0a151a771b1f2591cfa6a22f64ce8dd651c5e05ba4b73",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2254321,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_streaming_observer_20261127/RESTORE.md",
+    "bytes": 941,
+    "sha256": "25abcf0061f77fc9c3bec8aeaebf1717008eafe9ade0bdc08a4428c3121a5661",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2255856,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_streaming_observer_20261127/SHA256SUMS",
+    "bytes": 10280,
+    "sha256": "f34e77d0ad797ef6b9f8eb9fb1c6d1963fb6fe194f81f664f566907a27f71296",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2255895,
+    "nlink": 1,
+    "allocated_bytes": 12288
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_structural_reset_20261126/RESTORE.md",
+    "bytes": 1500,
+    "sha256": "af1baf95799886534ebb22299137601248be3355d6b1405bdddc14e9a395bcb8",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2120403,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  },
+  {
+    "path": "/home/cosmosapjw/research_backups/metroflow_v03_structural_reset_20261126/SHA256SUMS",
+    "bytes": 1461,
+    "sha256": "314a6df3c9a2a2e4019fa48170442506f0537e6146dcc077b89bf2508938f0b4",
+    "mode": 436,
+    "device": 66306,
+    "inode": 2120881,
+    "nlink": 1,
+    "allocated_bytes": 4096
+  }
+]
