@@ -1,0 +1,22 @@
+{
+  "status": "SYNTHETIC_SOURCE_RESTORATION_VERIFIED",
+  "scope": "synthetic script behavior only; actual MetroFlow C09 consolidation untested",
+  "checks": [
+    "standalone+named-ref incremental local fetch",
+    "CURRENT exact head/tree",
+    "all historical object/tree coverage",
+    "historical branch remains old despite newer chain",
+    "bare restore",
+    "fresh worktree restore with explicit ref",
+    "existing destination rejected",
+    "inventory hash mismatch rejected before destination mutation"
+  ],
+  "directory": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/synthetic_restore_0enr9c_9",
+  "old": "0c0f30b8f201a25e3a54c2f69e6bb8dca98b5d03",
+  "c09": "ec360e0cc4309912a097efeeaffb2d95ea36cff4",
+  "c10": "6cbbec04fd1c89db78ca2b57a14e869387605b7e",
+  "script_sha256": {
+    "restore_source.py": "e3dd9658a1e5846b57f0c0071ee43c4ea2104abc272b2987d6ece56b5afefd60",
+    "verify_source_coverage.py": "5a76ca2073fe23c34a3082dcbdf63ac54c64dc008489424dd0da97e39771e53d"
+  }
+}
