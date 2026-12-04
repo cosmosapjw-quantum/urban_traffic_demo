@@ -1,0 +1,47 @@
+{
+  "compared_leaves": 41,
+  "difference_count": 0,
+  "differences": [],
+  "equal": true,
+  "execution_fields_excluded": [
+    {
+      "left": "499ad99fcc1fd5028a5e6799ec00e66e88c0b054e46a23928ae76824e76a868d",
+      "path": [
+        "executable_sha256"
+      ],
+      "right": "89f76b60af8ec470cd22080ac86c96b2a05ded2ed99535f099723c9b9d044eeb"
+    },
+    {
+      "left": 658763776,
+      "path": [
+        "peak_rss_bytes"
+      ],
+      "right": 658149376
+    },
+    {
+      "left": 76.5661002239999,
+      "path": [
+        "simulation_s"
+      ],
+      "right": 58.455808152
+    },
+    {
+      "left": 82.091595074,
+      "path": [
+        "wall_s"
+      ],
+      "right": 62.828849007
+    }
+  ],
+  "left": {
+    "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/consumed_inputs/prior_save.json",
+    "sha256": "6274b02d1e735930b6af4e482e6a7f095e9949f8944218ca9dca3f4ed161ecc2"
+  },
+  "number_equality": "integer versus float preserved; float bits exact; no tolerance",
+  "profile": "engine",
+  "right": {
+    "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/city_runs/save_reuse/report.json",
+    "sha256": "a7ddf0069ebf01a377612fa472798aca333d6293ade2740cf79964b6304bebae"
+  },
+  "schema": "metroflow_qim_exact_compare_v1"
+}

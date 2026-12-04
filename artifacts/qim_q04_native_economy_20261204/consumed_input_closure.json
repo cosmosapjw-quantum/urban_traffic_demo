@@ -1,0 +1,71 @@
+{
+  "scope": "all external scientific inputs and exact predecessor comparison outputs used by this loop",
+  "files": [
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+      "copy": "consumed_inputs/manifest.json",
+      "sha256": "7267eb4cadc37294ad8790235872c4d411a2119698aa49cf096af84efd8d0513",
+      "bytes": 3378173
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+      "copy": "consumed_inputs/mm.json",
+      "sha256": "aed3a25bbc18625c2313b44583c83a153267a529ec5b7f257525ced3a0ad7167",
+      "bytes": 171857
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+      "copy": "consumed_inputs/prior_state.bin",
+      "sha256": "bd3dd93f0a10ecf7d569e2cb69d5e24d1ab140601dc06d0bbce0e589ea262d09",
+      "bytes": 22163878
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/pilot_v6/day.json",
+      "copy": "consumed_inputs/prior_full.json",
+      "sha256": "7e7914e7cde4e4bdeca2e306977951ed8c37855b60bc2d43aacc0c95fc1cd9ae",
+      "bytes": 3982840
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/save.json",
+      "copy": "consumed_inputs/prior_save.json",
+      "sha256": "6274b02d1e735930b6af4e482e6a7f095e9949f8944218ca9dca3f4ed161ecc2",
+      "bytes": 2198
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/resume.json",
+      "copy": "consumed_inputs/prior_resume.json",
+      "sha256": "34d8e7a75dcde8ce4498f51c4c70b2386e4ef3692980b6b512eabbd5fc1fd012",
+      "bytes": 28724
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/pilot_v6/access_0.json",
+      "copy": "consumed_inputs/prior_access.json",
+      "sha256": "1d76e08ce9de7fb8429a5b72cbc25b4456d3077773f7956a957bcd514e771379",
+      "bytes": 3489492
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin_v6/metroflow-qim-run",
+      "copy": "consumed_inputs/prior_metroflow-qim-run",
+      "sha256": "499ad99fcc1fd5028a5e6799ec00e66e88c0b054e46a23928ae76824e76a868d",
+      "bytes": 4450728
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/ref_v4b/cases_v4_whole_sq.json",
+      "copy": "consumed_inputs/cases_sq.json",
+      "sha256": "11d70f08fb9f438f6046dc323cd5a779bb42d7f23a445f9f29d2b143ffb83d20",
+      "bytes": 601706
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/ref_v4b/cases_v4_whole_kw.json",
+      "copy": "consumed_inputs/cases_kw.json",
+      "sha256": "b02a8896af1cc7687616c3a2b3a898c44caafb181f4cdbb6ef1fac07a64814a1",
+      "bytes": 620573
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/ref_v4b/cases_v4_whole_pq.json",
+      "copy": "consumed_inputs/cases_pq.json",
+      "sha256": "39c36af8b8070d67709ee2f2eab2f2f4a62d228fae545e7675137ccde54469b0",
+      "bytes": 691422
+    }
+  ]
+}

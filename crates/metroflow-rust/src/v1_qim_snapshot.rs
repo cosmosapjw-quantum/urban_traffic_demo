@@ -2,9 +2,10 @@
 //! Refresh copies all semantic fields; capacity, addresses and deque ring splits are private.
 //! The retention cap bounds private backing buffers between uses, not total RSS or active growth.
 use super::{bad, CoreResult};
-use crate::v1_road::v1_qim_road::{QimAtom, QimCell, QimRoadState};
+use crate::v1_road::v1_qim_road::{QimAtom, QimCell, QimRoadState, QimRouteExt};
 use rayon::prelude::*;
 use std::mem::size_of;
+use std::sync::OnceLock;
 
 pub(super) const RETENTION_CAP_BYTES: usize = 64 * 1024 * 1024;
 
@@ -107,7 +108,17 @@ fn add_capacity(bytes: usize, capacity: usize, width: usize) -> usize {
     bytes.saturating_add(capacity.saturating_mul(width))
 }
 
-/// Owned backing capacity only. Shared immutable routes are charged to their original owner.
+// Retained buffers must not keep a route Arc: later Arc::make_mut on committed routes
+// could otherwise leave the workspace owning an unaccounted historical route payload.
+// One process-wide empty singleton has no Vec backing allocation and is never mutated.
+fn empty_retained_routes() -> &'static QimRouteExt {
+    static EMPTY_ROUTES: OnceLock<QimRouteExt> = OnceLock::new();
+    EMPTY_ROUTES.get_or_init(|| std::sync::Arc::new(Vec::new()))
+}
+
+/// Reusable backing capacity, excluding route payloads. For the retained-space bound,
+/// recycle first detaches routes to the fixed process-wide empty singleton above.
+/// Its constant Arc allocation is excluded, as are allocator metadata and fragmentation.
 /// usize::MAX is the overflow sentinel and always causes eviction.
 pub(super) fn owned_capacity_bytes(state: &QimRoadState) -> usize {
     let mut bytes = add_capacity(0, state.cells.capacity(), size_of::<QimCell>());
@@ -169,7 +180,7 @@ impl PreviewWorkspace {
     }
 
     /// The caller passes only the uncommitted buffer: rejected preview or old state after swap.
-    pub(super) fn recycle(&mut self, state: QimRoadState, accepted: bool) {
+    pub(super) fn recycle(&mut self, mut state: QimRoadState, accepted: bool) {
         if accepted {
             self.accepted = self.accepted.saturating_add(1);
         } else {
@@ -179,6 +190,9 @@ impl PreviewWorkspace {
         if self.mode == PreviewStorage::Clone {
             return;
         }
+        // This private buffer is not a semantic state until snapshot fully refreshes it.
+        // Detach before cap admission, including when this is the old Arc's sole owner.
+        state.extra_routes.clone_from(empty_retained_routes());
         let bytes = owned_capacity_bytes(&state);
         self.max_candidate_backing_bytes = self.max_candidate_backing_bytes.max(bytes);
         if bytes == usize::MAX || bytes > self.cap_bytes {
@@ -201,7 +215,7 @@ impl PreviewWorkspace {
             "snapshots": self.snapshots, "deep_clones": self.deep_clones,
             "refreshes": self.refreshes, "accepted": self.accepted, "rejected": self.rejected,
             "evictions": self.evictions,
-            "accounting": "owned backing capacities; excludes shared routes, allocator metadata, fragmentation and active temporaries",
+            "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
         })
     }
 }
@@ -459,6 +473,70 @@ mod tests {
         assert_eq!(add_capacity(usize::MAX - 1, 1, 8), usize::MAX);
         assert_eq!(add_capacity(0, usize::MAX, 8), usize::MAX);
         assert_eq!(words(&source), words(&state(3,12,4.)));
+    }
+
+    #[test]
+    fn qim_snapshot_recycle_detaches_routes_without_forcing_committed_cow() {
+        for mode in [PreviewStorage::Reuse, PreviewStorage::Parallel] {
+            for accepted in [false, true] {
+                let mut committed = state(2, 3, 2.);
+                committed.extra_routes = Arc::new(vec![(vec![7; 65_536], 2)]);
+                let mut workspace = PreviewWorkspace::new(mode);
+                workspace.cap_bytes = owned_capacity_bytes(&committed);
+                assert!(committed.extra_routes[0].0.capacity() * size_of::<usize>() > workspace.cap_bytes);
+                let route_arc = Arc::as_ptr(&committed.extra_routes);
+                let route_path = committed.extra_routes[0].0.as_ptr();
+                let mut preview = workspace.snapshot(&committed);
+                assert_eq!(Arc::strong_count(&committed.extra_routes), 2);
+                if accepted {
+                    std::mem::swap(&mut committed, &mut preview);
+                }
+                workspace.recycle(preview, accepted);
+                let retained = workspace.retained.as_ref().expect("small cell buffers fit cap");
+                assert!(Arc::ptr_eq(&retained.extra_routes, empty_retained_routes()));
+                assert!(retained.extra_routes.is_empty());
+                assert_eq!(retained.extra_routes.capacity(), 0);
+                assert_eq!(Arc::strong_count(&committed.extra_routes), 1);
+                assert!(owned_capacity_bytes(retained) <= workspace.cap_bytes);
+
+                // No Weak exists yet: the workspace must not force either Arc COW or
+                // cloning the nested path when committed route interning calls make_mut.
+                Arc::make_mut(&mut committed.extra_routes)[0].1 = 9;
+                assert_eq!(Arc::as_ptr(&committed.extra_routes), route_arc);
+                assert_eq!(committed.extra_routes[0].0.as_ptr(), route_path);
+                let old_routes = Arc::downgrade(&committed.extra_routes);
+                committed.extra_routes = Arc::new(vec![(vec![3, 4, 5], 6)]);
+                assert!(old_routes.upgrade().is_none(), "workspace must not retain the large old payload");
+                let refreshed = workspace.snapshot(&committed);
+                assert!(Arc::ptr_eq(&refreshed.extra_routes, &committed.extra_routes));
+                assert_eq!(words(&refreshed), words(&committed));
+                assert_eq!(workspace.refreshes, 1);
+            }
+        }
+    }
+
+    #[test]
+    fn qim_snapshot_recycle_releases_sole_owned_large_route_payload() {
+        for mode in [PreviewStorage::Reuse, PreviewStorage::Parallel] {
+            let mut committed = state(2, 3, 2.);
+            committed.extra_routes = Arc::new(vec![(vec![7; 65_536], 2)]);
+            let old_routes = Arc::downgrade(&committed.extra_routes);
+            let mut workspace = PreviewWorkspace::new(mode);
+            workspace.cap_bytes = owned_capacity_bytes(&committed);
+            let preview = workspace.snapshot(&committed);
+            assert!(preview.extra_routes[0].0.capacity() * size_of::<usize>() > workspace.cap_bytes);
+            committed.extra_routes = Arc::new(vec![(vec![8, 9], 3)]);
+            assert_eq!(Arc::strong_count(&preview.extra_routes), 1);
+            workspace.recycle(preview, false);
+            assert!(old_routes.upgrade().is_none(), "sole-owned historical routes must be dropped before retention");
+            let retained = workspace.retained.as_ref().expect("small cell buffers fit cap");
+            assert!(Arc::ptr_eq(&retained.extra_routes, empty_retained_routes()));
+            assert_eq!(retained.extra_routes.capacity(), 0);
+            assert!(owned_capacity_bytes(retained) <= workspace.cap_bytes);
+            let refreshed = workspace.snapshot(&committed);
+            assert!(Arc::ptr_eq(&refreshed.extra_routes, &committed.extra_routes));
+            assert_eq!(words(&refreshed), words(&committed));
+        }
     }
 
     #[test]

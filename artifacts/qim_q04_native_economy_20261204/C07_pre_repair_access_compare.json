@@ -1,0 +1,18 @@
+{
+  "compared_leaves": 400338,
+  "difference_count": 0,
+  "differences": [],
+  "equal": true,
+  "execution_fields_excluded": [],
+  "left": {
+    "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/consumed_inputs/prior_access.json",
+    "sha256": "1d76e08ce9de7fb8429a5b72cbc25b4456d3077773f7956a957bcd514e771379"
+  },
+  "number_equality": "integer versus float preserved; float bits exact; no tolerance",
+  "profile": "strict",
+  "right": {
+    "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/city_runs/full_reuse/access_0.json",
+    "sha256": "1d76e08ce9de7fb8429a5b72cbc25b4456d3077773f7956a957bcd514e771379"
+  },
+  "schema": "metroflow_qim_exact_compare_v1"
+}

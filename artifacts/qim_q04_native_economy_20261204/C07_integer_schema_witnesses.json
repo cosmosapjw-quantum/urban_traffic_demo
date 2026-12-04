@@ -1,0 +1,177 @@
+{
+  "schema": "metroflow_c07_numeric_schema_repair_v1",
+  "classification": "parsing implementation failure, not mathematical certification failure",
+  "before_binary_sha256": "b1d0f68ad52f0f4ebaf301cb31d7a446f8cb7a860b31186bfbf9929e2838a62f",
+  "after_binary_sha256": "6dff850c266744a310bca3ccc241ee292b31d1f8c580e67b24ca4c60d42767e5",
+  "witnesses": [
+    {
+      "label": "false_pass",
+      "input_sha256": "43b10fb3e763463823566d94a3f273301995accef45a787265b6dcb63f731e3c",
+      "python": {
+        "exit": 1,
+        "result": {
+          "cases": 1,
+          "events": 2,
+          "violations": {
+            "storage": 0,
+            "fifo": 0,
+            "approach_capacity": 1,
+            "receive_capacity": 0,
+            "source_causality": 0,
+            "route_order": 0
+          },
+          "worst": {
+            "storage_m": 0.0,
+            "approach_excess_veh": 0.5,
+            "receive_excess_veh": 0.0
+          },
+          "pass": false
+        }
+      },
+      "before": {
+        "exit": 0,
+        "result": {
+          "cases": 1,
+          "events": 2,
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 2,
+              "capacity_streams": 2,
+              "certified_pairs": 0,
+              "classification_pairs": 3,
+              "maximum_pairs": 0,
+              "original_window_pairs": 3,
+              "reference_streams": 0,
+              "signal_segments": 0,
+              "signalled_streams": 0
+            },
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": false,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 1
+          },
+          "pass": true,
+          "violations": {
+            "approach_capacity": 0,
+            "fifo": 0,
+            "receive_capacity": 0,
+            "route_order": 0,
+            "source_causality": 0,
+            "storage": 0
+          },
+          "worst": {
+            "approach_excess_veh": 0.0,
+            "receive_excess_veh": 0.0,
+            "storage_m": 0.0
+          }
+        }
+      },
+      "after_default": {
+        "exit": 2,
+        "stderr": "QIM invariant audit: unsupported numeric schema at case[0].events[0][3]: expected finite JSON float token; integer physical arithmetic is not silently converted"
+      },
+      "after_reference": {
+        "exit": 2,
+        "stderr": "QIM invariant audit: unsupported numeric schema at case[0].events[0][3]: expected finite JSON float token; integer physical arithmetic is not silently converted"
+      }
+    },
+    {
+      "label": "false_violation",
+      "input_sha256": "c825979bad56796f458cf8b0dcc444eb7710a5a7bba1df3cec11f1a3bd2a0420",
+      "python": {
+        "exit": 0,
+        "result": {
+          "cases": 1,
+          "events": 2,
+          "violations": {
+            "storage": 0,
+            "fifo": 0,
+            "approach_capacity": 0,
+            "receive_capacity": 0,
+            "source_causality": 0,
+            "route_order": 0
+          },
+          "worst": {
+            "storage_m": 0.0,
+            "approach_excess_veh": 0.0,
+            "receive_excess_veh": 0.0
+          },
+          "pass": true
+        }
+      },
+      "before": {
+        "exit": 1,
+        "result": {
+          "cases": 1,
+          "events": 2,
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 2,
+              "capacity_streams": 2,
+              "certified_pairs": 0,
+              "classification_pairs": 3,
+              "maximum_pairs": 3,
+              "original_window_pairs": 3,
+              "reference_streams": 0,
+              "signal_segments": 0,
+              "signalled_streams": 0
+            },
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": false,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 1
+          },
+          "pass": false,
+          "violations": {
+            "approach_capacity": 1,
+            "fifo": 0,
+            "receive_capacity": 0,
+            "route_order": 0,
+            "source_causality": 0,
+            "storage": 0
+          },
+          "worst": {
+            "approach_excess_veh": 1.0,
+            "receive_excess_veh": 0.0,
+            "storage_m": 0.0
+          }
+        }
+      },
+      "after_default": {
+        "exit": 2,
+        "stderr": "QIM invariant audit: unsupported numeric schema at case[0].events[0][3]: expected finite JSON float token; integer physical arithmetic is not silently converted"
+      },
+      "after_reference": {
+        "exit": 2,
+        "stderr": "QIM invariant audit: unsupported numeric schema at case[0].events[0][3]: expected finite JSON float token; integer physical arithmetic is not silently converted"
+      }
+    },
+    {
+      "label": "ordinary_integer",
+      "input_sha256": "45f5318e9629e4ba212657312bbd9e2118b151a46238b7acc454254879b9333a",
+      "after_default": {
+        "exit": 2,
+        "stderr": "QIM invariant audit: unsupported numeric schema at case[0].events[0][3]: expected finite JSON float token; integer physical arithmetic is not silently converted"
+      },
+      "after_reference": {
+        "exit": 2,
+        "stderr": "QIM invariant audit: unsupported numeric schema at case[0].events[0][3]: expected finite JSON float token; integer physical arithmetic is not silently converted"
+      }
+    },
+    {
+      "label": "oversized_integer",
+      "input_sha256": "849b2f52634e09db81722b868eaa41e9ef393ae484a2463d80d73c014295c31d",
+      "after_default": {
+        "exit": 2,
+        "stderr": "QIM invariant audit: unsupported numeric schema: integer JSON token exceeds i64/u64 range; no implicit float conversion"
+      },
+      "after_reference": {
+        "exit": 2,
+        "stderr": "QIM invariant audit: unsupported numeric schema: integer JSON token exceeds i64/u64 range; no implicit float conversion"
+      }
+    }
+  ],
+  "all_unsupported_cases_explicitly_rejected": true
+}

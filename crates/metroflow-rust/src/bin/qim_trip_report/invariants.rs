@@ -37,6 +37,84 @@ struct Case {
     events: Vec<Event>,
 }
 
+// The reference operates on Python values, so integer-token arithmetic is not
+// interchangeable with eagerly decoded f64 arithmetic. Keep an explicit input
+// domain: consumed physical scalars are JSON float tokens (decimal point or
+// exponent); footprints retain their separately checked int/float semantics.
+// IDs/indices remain integer tokens. Unused coefficients are finite metadata.
+// serde_json without arbitrary_precision can reclassify an oversized integer
+// lexeme as Number::Float; reject that path before parsing the Value tree.
+fn reject_retyped_integer_tokens(bytes: &[u8]) -> Res<()> {
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'"' {
+            i += 1;
+            while i < bytes.len() {
+                if bytes[i] == b'\\' { i += 2; }
+                else if bytes[i] == b'"' { i += 1; break; }
+                else { i += 1; }
+            }
+        } else if bytes[i] == b'-' || bytes[i].is_ascii_digit() {
+            let start = i;
+            i += 1;
+            while i < bytes.len() && (bytes[i].is_ascii_digit()
+                || matches!(bytes[i], b'.' | b'e' | b'E' | b'+' | b'-')) { i += 1; }
+            let token = std::str::from_utf8(&bytes[start..i])?;
+            if !token.bytes().any(|b| matches!(b, b'.' | b'e' | b'E')) {
+                // serde_json also maps the integer spelling -0 to Float(-0.0).
+                require(token != "-0", "unsupported numeric schema: use -0.0 for floating zero or 0 for integer zero")?;
+                let fits = if token.starts_with('-') {
+                    token.parse::<i64>().is_ok()
+                } else { token.parse::<u64>().is_ok() };
+                require(fits, "unsupported numeric schema: integer JSON token exceeds i64/u64 range; no implicit float conversion")?;
+            }
+        } else { i += 1; }
+    }
+    Ok(())
+}
+fn float_token(value: Option<&Value>, path: &str) -> Res<()> {
+    match value {
+        Some(Value::Number(n)) if n.is_f64() && n.as_f64().is_some_and(f64::is_finite) => Ok(()),
+        _ => Err(format!("unsupported numeric schema at {path}: expected finite JSON float token; integer physical arithmetic is not silently converted").into()),
+    }
+}
+fn raw_array<'a>(value: &'a Value, path: &str) -> Res<&'a Vec<Value>> {
+    value.as_array().ok_or_else(|| format!("invalid array at {path}").into())
+}
+fn parse_cases(bytes: &[u8]) -> Res<Vec<Case>> {
+    reject_retyped_integer_tokens(bytes)?;
+    let raw: Value = serde_json::from_slice(bytes)?;
+    for (ci, c) in raw_array(&raw,"cases")?.iter().enumerate() {
+        for name in ["dt","wave_speed"] {
+            float_token(c.get(name),&format!("case[{ci}].{name}"))?;
+        }
+        for (j,g) in raw_array(&c["groups"],"groups")?.iter().enumerate() {
+            for k in [0,2,3,4] {
+                float_token(g.get(k),&format!("case[{ci}].groups[{j}][{k}]"))?;
+            }
+        }
+        for (j,class) in raw_array(&c["classes"],"classes")?.iter().enumerate() {
+            float_token(class.get(0),&format!("case[{ci}].classes[{j}][0]"))?;
+        }
+        for (j,signal) in raw_array(&c["signals"],"signals")?.iter().enumerate() {
+            if !signal.is_null() {
+                for k in 0..3 {
+                    float_token(signal.get(k),&format!("case[{ci}].signals[{j}][{k}]"))?;
+                }
+            }
+        }
+        for (j,offer) in raw_array(&c["offers"],"offers")?.iter().enumerate() {
+            float_token(offer.get(0),&format!("case[{ci}].offers[{j}][0]"))?;
+        }
+        for (j,event) in raw_array(&c["events"],"events")?.iter().enumerate() {
+            for k in [3,4] {
+                float_token(event.get(k),&format!("case[{ci}].events[{j}][{k}]"))?;
+            }
+        }
+    }
+    Ok(serde_json::from_value(raw)?)
+}
+
 #[derive(Clone, Copy, Debug)]
 enum PyNumber {
     Int(u64),
@@ -540,7 +618,7 @@ fn audit_case(c: &Case, reference: bool) -> Res<Audit> {
 
 pub(super) fn run(path: &Path, threads: usize, reference: bool) -> Res<Value> {
     require(threads > 0, "threads must be positive")?;
-    let cases: Vec<Case> = serde_json::from_slice(&fs::read(path)?)?;
+    let cases = parse_cases(&fs::read(path)?)?;
     let pool = rayon::ThreadPoolBuilder::new().num_threads(threads).build()?;
     let rows: Vec<Res<Audit>> = pool.install(|| cases.par_iter().enumerate()
         .map(|(i,c)| audit_case(c,reference).map_err(|e| format!("case {i}: {e}").into()))
@@ -560,6 +638,7 @@ pub(super) fn run(path: &Path, threads: usize, reference: bool) -> Res<Value> {
     Ok(json!({"cases":cases.len(),"events":total.events,"violations":counts,"worst":worst,
         "pass":total.counts.pass(),
         "native_work":{"schema":"qim-invariants-native-v1","threads":threads,"reference":reference,
+            "input_numeric_schema":"consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
             "storage_sum":"CPython3.12.3 typed Neumaier; exact integer storage domain",
             "maximum_policy":"direct scan of every violating stream; all pairs charged",
             "capacity":total.work}}))
@@ -678,6 +757,51 @@ mod tests {
             "classes":[[10.,2.,2.,4.,2.,1.,5.,1.,0.2,0.3,10.,0.,5.]],
             "paths":[[0,1]],"routes":[[0,0]],"signals":[null,null],
             "incoming":[[0],[1]],"offers":[[0.,1,0]],"events":[[1,0,1,10.,10.],[1,1,-1,20.,20.]]})).unwrap()
+    }
+    fn raw_fixture() -> Value {
+        json!({"law":"kinematic-wave-holes-finite-response","dt":1.0,
+            "wave_speed":5.0,"groups":[[100.0,10.0,1.0,1.0,100.0],[100.0,10.0,1.0,1.0,100.0]],
+            "classes":[[10.0,2.0,2.0,4.0,2.0,1.0,5.0,1.0,0.2,0.3,10.0,0.0,5.0]],
+            "paths":[[0,1]],"routes":[[0,0]],"signals":[null,null],
+            "incoming":[[0],[1]],"offers":[[0.0,1,0]],
+            "events":[[1,0,1,10.0,10.0],[1,1,-1,20.0,20.0]]})
+    }
+    #[test]
+    fn invariant_raw_integer_timestamps_are_rejected_before_f64_conversion() {
+        assert!(reject_retyped_integer_tokens(b"[-0]").is_err());
+        assert!(reject_retyped_integer_tokens(br#"["-0", -0.0, 0]"#).is_ok());
+        // Reviewer witnesses: exact integer duration1 was changed by eager f64
+        // conversion into duration2 (false PASS) or duration0 (false violation).
+        for (a,b,q) in [(9_007_199_254_740_993u64,9_007_199_254_740_994u64,0.5),
+            (9_007_199_254_740_992u64,9_007_199_254_740_993u64,1.0),(10,11,1.0)] {
+            let mut c=raw_fixture(); c["groups"][0][3]=json!(q);
+            c["events"]=json!([[1,0,-1,a,a],[1,0,-1,b,b]]);
+            let bytes=serde_json::to_vec(&vec![c]).unwrap();
+            let error=parse_cases(&bytes).err().expect("integer time token must be rejected").to_string();
+            assert!(error.contains("JSON float token"),"{error}");
+        }
+        // Oversized integer lexemes must not become Number::Float in serde_json.
+        let c=raw_fixture(); let text=serde_json::to_string(&vec![c]).unwrap();
+        let text=text.replacen("10.0,10.0", "18446744073709551616,18446744073709551616",1);
+        let error=parse_cases(text.as_bytes()).err().expect("oversized integer must be rejected").to_string();
+        assert!(error.contains("i64/u64"),"{error}");
+    }
+    #[test]
+    fn invariant_raw_physical_schema_and_typed_footprints() {
+        let mut c=raw_fixture(); c["classes"][0][12]=json!(5);
+        let cases=parse_cases(&serde_json::to_vec(&vec![c]).unwrap()).unwrap();
+        assert!(matches!(validate(&cases[0]).unwrap()[&1].footprint,PyNumber::Int(5)));
+        assert!(audit_case(&cases[0],false).unwrap().counts.pass());
+        for path in ["/dt","/wave_speed","/groups/0/0","/groups/0/2","/groups/0/3",
+            "/groups/0/4","/classes/0/0","/offers/0/0","/events/0/3","/events/0/4"] {
+            let mut c=raw_fixture(); *c.pointer_mut(path).unwrap()=json!(1);
+            assert!(parse_cases(&serde_json::to_vec(&vec![c]).unwrap()).is_err(),"{path}");
+        }
+        for k in 0..3 {
+            let mut c=raw_fixture(); c["signals"][0]=json!([2.0,1.0,0.0]);
+            c["signals"][0][k]=json!(1);
+            assert!(parse_cases(&serde_json::to_vec(&vec![c]).unwrap()).is_err());
+        }
     }
     #[test]
     fn invariant_full_case_and_malformed_identity() {

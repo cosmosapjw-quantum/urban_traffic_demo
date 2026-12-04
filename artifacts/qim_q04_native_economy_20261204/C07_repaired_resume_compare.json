@@ -1,0 +1,60 @@
+{
+  "compared_leaves": 767,
+  "difference_count": 0,
+  "differences": [],
+  "equal": true,
+  "execution_fields_excluded": [
+    {
+      "left": "499ad99fcc1fd5028a5e6799ec00e66e88c0b054e46a23928ae76824e76a868d",
+      "path": [
+        "executable_sha256"
+      ],
+      "right": "c304515ccbffd80239670afb349aa81dab3b5ee959eac05eb189136d89b9c004"
+    },
+    {
+      "left": 658571264,
+      "path": [
+        "peak_rss_bytes"
+      ],
+      "right": 658165760
+    },
+    {
+      "left": {
+        "missing": true
+      },
+      "path": [
+        "preview_workspace"
+      ],
+      "right": {
+        "serialized_bytes": 572,
+        "type": "object"
+      }
+    },
+    {
+      "left": 362.39733794299843,
+      "path": [
+        "timing_s",
+        "simulation"
+      ],
+      "right": 263.1804073030021
+    },
+    {
+      "left": 369.810353358,
+      "path": [
+        "wall_s"
+      ],
+      "right": 267.281785885
+    }
+  ],
+  "left": {
+    "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/consumed_inputs/prior_resume.json",
+    "sha256": "34d8e7a75dcde8ce4498f51c4c70b2386e4ef3692980b6b512eabbd5fc1fd012"
+  },
+  "number_equality": "integer versus float preserved; float bits exact; no tolerance",
+  "profile": "engine",
+  "right": {
+    "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/city_final_runs/resume_repaired/report.json",
+    "sha256": "7a499d68aada4917ca043d0b709fd1e2eb1c8e537bc430438042f2107d162ba6"
+  },
+  "schema": "metroflow_qim_exact_compare_v1"
+}

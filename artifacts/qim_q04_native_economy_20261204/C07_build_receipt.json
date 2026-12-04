@@ -1,0 +1,37 @@
+{
+  "source_base_commit": "c7737a13fe6e3a6a6114b72783d4e954ea769286",
+  "repair_patch_sha256": "22dee8b3d961d8c7781119481477dbb6d5bd5f842412e350cc92852d07d9297b",
+  "changed_source_files": [
+    {
+      "path": "crates/metroflow-rust/src/v1_qim_snapshot.rs",
+      "sha256": "a4080e9acbe31f2518825ef70417c4a9d8ab18f6f71313461a65129e798502ee"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/invariants.rs",
+      "sha256": "2731c843e6d479d5c5c9115ccdfba296a83a2005fc79e45c2e7a421eaf0cf89e"
+    }
+  ],
+  "cargo_lock_sha256": "0c8ae646f5613227d63a45bc25ed1b16998bc14385de125dfaf8e07444d1fb24",
+  "build_exit": 0,
+  "profile": "release",
+  "offline": true,
+  "locked": true,
+  "build_jobs": 4,
+  "binaries": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/bin_c07/metroflow-qim-run",
+      "bytes": 4544176,
+      "sha256": "c304515ccbffd80239670afb349aa81dab3b5ee959eac05eb189136d89b9c004"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/bin_c07/metroflow-qim-trip-report",
+      "bytes": 2706624,
+      "sha256": "6dff850c266744a310bca3ccc241ee292b31d1f8c580e67b24ca4c60d42767e5"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/bin_c07/metroflow-qim-economy",
+      "bytes": 1065576,
+      "sha256": "b32c2d767c577c05a1f9361340e161033acb912c7dd7f652daaf82d8cf32bf2a"
+    }
+  ]
+}
