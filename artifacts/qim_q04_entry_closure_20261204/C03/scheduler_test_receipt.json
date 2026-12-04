@@ -1,0 +1,21 @@
+{
+  "schema": "full_q04_native_scheduler_test_v1",
+  "utc": "2026-12-04T10:40:19.267875+00:00",
+  "source": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_q04.rs",
+  "source_sha256": "571d7114672b0bc926ba436119f6d2ae472ff52a1728e199ab828beffc841ad2",
+  "helper_sha256": "166bc6e8f032fac7a602caeadd571092a3415c9bc4f0431253c8bdd9f46e82e6",
+  "harness": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_impl/scheduler_test.rs",
+  "harness_sha256": "79f46d83d2bd38f653df054eafeba4a28476c4ea323b13affe063f8d5199eca8",
+  "build_argv": [
+    "rustc",
+    "--edition=2021",
+    "--test",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_impl/scheduler_test.rs",
+    "-o",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_impl/scheduler_test"
+  ],
+  "build_exit": 0,
+  "run_exit": 0,
+  "scope": "exact production two_workers helper and exact production regression test extracted; full crate integration build remains root-owned",
+  "passed": true
+}

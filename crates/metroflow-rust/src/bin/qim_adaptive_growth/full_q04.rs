@@ -1643,6 +1643,54 @@ fn jobs_read(p: &Path) -> R<Vec<Job>> {
     }
     Ok(expected)
 }
+/// Each worker owns at most one whole job at a time. Atomic Relaxed is enough
+/// for unique index assignment: inputs are immutable, outputs stay worker-local,
+/// and scoped joins publish them before deterministic index ordering.
+fn two_workers<T, U, F>(jobs: &[T], run: F) -> R<Vec<(usize, U)>>
+where
+    T: Sync,
+    U: Send,
+    F: Fn(&T) -> U + Sync,
+{
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    let next = AtomicUsize::new(0);
+    let mut rows = std::thread::scope(|scope| -> R<Vec<(usize, U)>> {
+        let handles: Vec<_> = (0..2)
+            .map(|_| {
+                scope.spawn(|| {
+                    let mut completed = Vec::new();
+                    loop {
+                        let index = next.fetch_add(1, Ordering::Relaxed);
+                        let Some(job) = jobs.get(index) else { break };
+                        // A returned Err is a job result, not a worker stop.
+                        completed.push((index, run(job)));
+                    }
+                    completed
+                })
+            })
+            .collect();
+        let mut all = Vec::with_capacity(jobs.len());
+        for handle in handles {
+            all.extend(
+                handle
+                    .join()
+                    .map_err(|_| "native trajectory worker panic")?,
+            );
+        }
+        Ok(all)
+    })?;
+    rows.sort_by_key(|(index, _)| *index);
+    require(
+        rows.len() == jobs.len()
+            && rows
+                .iter()
+                .enumerate()
+                .all(|(expected, (actual, _))| expected == *actual),
+        "native queue job coverage",
+    )?;
+    Ok(rows)
+}
+
 fn suite(
     root: &Path,
     matrix: &Path,
@@ -1702,32 +1750,21 @@ fn suite(
         }
     }
     let active: Vec<_> = jobs.iter().filter(|j| ready.contains(&j.id)).collect();
-    for chunk in active.chunks(2) {
-        let rows = std::thread::scope(|s| {
-            let handles: Vec<_> = chunk
-                .iter()
-                .map(|&j| {
-                    let dir = out.join(&j.id);
-                    s.spawn(move || {
-                        (
-                            j.id.clone(),
-                            advance(&dir, bins, j.updates).map_err(|e| e.to_string()),
-                        )
-                    })
-                })
-                .collect();
-            handles.into_iter().map(|h| h.join()).collect::<Vec<_>>()
-        });
-        for row in rows {
-            let (id, r) = row.map_err(|_| "trajectory worker panic")?;
-            results.insert(
-                id,
-                match r {
-                    Ok(v) => v,
-                    Err(e) => json!({"passed":false,"stage":"advance_failed","error":e}),
-                },
-            );
-        }
+    let rows = two_workers(&active, |&j| {
+        let dir = out.join(&j.id);
+        (
+            j.id.clone(),
+            advance(&dir, bins, j.updates).map_err(|e| e.to_string()),
+        )
+    })?;
+    for (_, (id, result)) in rows {
+        results.insert(
+            id,
+            match result {
+                Ok(v) => v,
+                Err(e) => json!({"passed":false,"stage":"advance_failed","error":e}),
+            },
+        );
     }
     let passed = results.len() == 13 && results.values().all(|v| v["passed"] == true);
     let report = json!({"schema":"full_q04_campaign_component_v1","contract_sha256":CONTRACT_SHA,"jobs_sha256":file_sha(&out.join("jobs.json"))?,
@@ -1787,5 +1824,65 @@ mod tests {
         assert_eq!(count(&json!(3.0)).unwrap(), 3);
         assert!(count(&json!(3.5)).is_err());
         assert!(count(&json!(-1)).is_err());
+    }
+    #[test]
+    fn native_queue_keeps_two_workers_busy_and_records_failed_jobs() {
+        use std::sync::{
+            atomic::{AtomicUsize, Ordering},
+            mpsc, Barrier, Mutex,
+        };
+        use std::time::Duration;
+
+        let jobs: Vec<usize> = (0..13).collect();
+        let visits: Vec<AtomicUsize> = jobs.iter().map(|_| AtomicUsize::new(0)).collect();
+        let active = AtomicUsize::new(0);
+        let peak = AtomicUsize::new(0);
+        let first_two = Barrier::new(2);
+        let (signal, receive) = mpsc::channel();
+        let receive = Mutex::new(receive);
+        let results = two_workers(&jobs, |&job| {
+            let concurrent = active.fetch_add(1, Ordering::SeqCst) + 1;
+            peak.fetch_max(concurrent, Ordering::SeqCst);
+            assert!(concurrent <= 2);
+            if job < 2 {
+                first_two.wait();
+            }
+            // Job0 remains live while the other worker must drain jobs1..12.
+            // A chunks(2) scheduler would time out instead of reaching job12.
+            if job == 0 {
+                receive
+                    .lock()
+                    .unwrap()
+                    .recv_timeout(Duration::from_secs(5))
+                    .unwrap();
+            }
+            visits[job].fetch_add(1, Ordering::SeqCst);
+            if job == 12 {
+                signal.send(()).unwrap();
+            }
+            active.fetch_sub(1, Ordering::SeqCst);
+            if job == 3 {
+                Err("declared job failure")
+            } else {
+                Ok(job * 2)
+            }
+        })
+        .unwrap();
+
+        assert_eq!(peak.load(Ordering::SeqCst), 2);
+        assert_eq!(active.load(Ordering::SeqCst), 0);
+        assert!(visits.iter().all(|n| n.load(Ordering::SeqCst) == 1));
+        assert_eq!(results.len(), jobs.len());
+        for (expected, (actual, value)) in results.into_iter().enumerate() {
+            assert_eq!(actual, expected);
+            if actual == 3 {
+                assert_eq!(value, Err("declared job failure"));
+            } else {
+                assert_eq!(value, Ok(actual * 2));
+            }
+        }
+        let empty: Vec<(usize, ())> =
+            two_workers::<usize, (), _>(&[], |_| panic!("empty queue ran a job")).unwrap();
+        assert!(empty.is_empty());
     }
 }

@@ -1,0 +1,18 @@
+{
+  "stage": "C03",
+  "git_parent": "9d402631f36ffc5cf962cb0c3f8c2d3775387245",
+  "created_utc": "2026-12-04T10:43:36.288705+00:00",
+  "binaries": {
+    "metroflow-qim-run": "83a83a69fc0efa5e79924f692a58af510054952804f0408ccb167f24ff273c0a",
+    "metroflow-qim-luti": "69979cdda759df78f717d1d997090f7ceb75137673c5988632bda2bbd9694ac4",
+    "metroflow-qim-mode-next": "3c7f6b2cac03149a59d045489b9a7c489ac3de48a30e5e5fdf5a4c8f86f2a263",
+    "metroflow-qim-work-balance": "f94ee81d951b6f9a4ac4eec4d926b2108851b4699c8bf220a32b11647ffa43ce"
+  },
+  "controller_source": "571d7114672b0bc926ba436119f6d2ae472ff52a1728e199ab828beffc841ad2",
+  "integration_tests": {
+    "passed": 68,
+    "exit": 0
+  },
+  "controller_release_exit": 0,
+  "physical_engine_unchanged_from_C02": true
+}
