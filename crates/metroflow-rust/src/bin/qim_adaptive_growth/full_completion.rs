@@ -125,6 +125,52 @@ fn merge_inventory(v: &Value, pins: &mut Pins) -> R<()> {
     }
     Ok(())
 }
+// Only this module may adopt hashes without an immediate file reread. Its sole
+// production entry obtains the inventory directly from the native consumer,
+// after full_entry::run has completed inv.verify(). External saved inventories
+// continue through merge_inventory; both callers retain unchanged(&pins).
+mod fresh_entry {
+    use super::*;
+
+    fn adopt_inventory(v: &Value, pins: &mut Pins) -> R<()> {
+        for r in array(v, "fresh native entry inventory")? {
+            let p = Path::new(string(&r["path"])?).canonicalize()?;
+            let h = string(&r["sha256"])?;
+            require(
+                h.len() == 64
+                    && h.bytes()
+                        .all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')),
+                "fresh native entry inventory hash syntax",
+            )?;
+            let key = path(&p)?;
+            if let Some(old) = pins.get(&key) {
+                require(
+                    old.as_str() == h,
+                    &format!("conflicting freshly verified input: {}", p.display()),
+                )?;
+            } else {
+                pins.insert(key, h.to_owned());
+            }
+        }
+        Ok(())
+    }
+
+    pub(super) fn run(
+        contract: &Path,
+        raw: &Path,
+        out: &Path,
+        pins: &mut Pins,
+    ) -> R<Value> {
+        let entry = full_entry::run(contract, raw, out)?;
+        adopt_inventory(&entry["consumed_files"], pins)?;
+        Ok(entry)
+    }
+
+    #[cfg(test)]
+    pub(super) fn adopt_for_test(v: &Value, pins: &mut Pins) -> R<()> {
+        adopt_inventory(v, pins)
+    }
+}
 fn unchanged(pins: &Pins) -> R<()> {
     for (p, h) in pins {
         require(
@@ -2126,14 +2172,14 @@ fn evaluate(root: &Path, bins: &Path, inputs_path: &Path, out: &Path) -> R<Value
         "completion output may not alter historical or scientific component directories",
     )?;
     pin_tree(&campaign, &mut pins)?;
-    let entry = full_entry::run(
+    let entry = fresh_entry::run(
         &root.join(V1_REL),
         Path::new(ENTRY_RAW),
         &out.join("entry_native"),
+        &mut pins,
     )
     .map_err(|e| format!("original nodewait prerequisite: {e}"))?;
     entry_prerequisite(&entry, &checkpoint_inventory(Path::new(SELECTED))?)?;
-    merge_inventory(&entry["consumed_files"], &mut pins)?;
     require(
         entry["full_q04_completion"] == false && entry["new_physical_runs"] == 0,
         "entry prerequisite must not claim full Q04",
@@ -2300,12 +2346,12 @@ fn frontier_diagnostic(root: &str, bins: &str, frontier: &str, output: &str) -> 
     let result = (|| -> R<Value> {
         let mut pins = Pins::new();
         let (runner, _) = producer(&root, &bins, &mut pins)?;
-        let entry = full_entry::run(
+        let entry = fresh_entry::run(
             &root.join(V1_REL),
             Path::new(ENTRY_RAW),
             &out.join("entry_native"),
+            &mut pins,
         )?;
-        merge_inventory(&entry["consumed_files"], &mut pins)?;
         let mut audit = frontier_raw(&root, &frontier, &runner, &entry, &mut pins)?;
         unchanged(&pins)?;
         audit["contract_sha256"] = json!(CONTRACT_SHA);
@@ -2733,6 +2779,52 @@ mod tests {
         )
         .is_err());
         assert!(failed_child_evidence(&json!(143), b"", "0.02 0.01 2048\n").is_err());
+    }
+
+    #[test]
+    fn fresh_entry_inventory_matches_strict_merge_and_rejects_canonical_conflict() {
+        let temp = Temp::new();
+        let p = temp.0.join("actual.json");
+        fs::write(&p, b"{\"value\":1}").unwrap();
+        let inventory = json!([{"path":p,"sha256":sha_stream(&p).unwrap()}]);
+        let mut strict = Pins::new();
+        merge_inventory(&inventory, &mut strict).unwrap();
+        let mut adopted = Pins::new();
+        fresh_entry::adopt_for_test(&inventory, &mut adopted).unwrap();
+        assert_eq!(adopted, strict);
+        unchanged(&adopted).unwrap();
+        let mut conflicting = inventory;
+        conflicting[0]["path"] = json!(temp.0.join(".").join("actual.json"));
+        conflicting[0]["sha256"] = json!(sha(b"different native version"));
+        assert!(fresh_entry::adopt_for_test(&conflicting, &mut adopted).is_err());
+        assert_eq!(adopted, strict);
+    }
+
+    #[test]
+    fn fresh_entry_inventory_retains_final_rejection_of_post_verification_mutation() {
+        let temp = Temp::new();
+        let p = temp.0.join("actual.json");
+        fs::write(&p, b"{\"value\":1}").unwrap();
+        let verified = json!([{"path":p,"sha256":sha_stream(&p).unwrap()}]);
+        let mut pins = Pins::new();
+        fresh_entry::adopt_for_test(&verified, &mut pins).unwrap();
+        unchanged(&pins).unwrap();
+        fs::write(&p, b"{\"value\":2}").unwrap();
+        assert!(unchanged(&pins).is_err());
+        // A change before adoption is also rejected by the retained final sweep.
+        // Adoption itself deliberately performs no content reread.
+        let mut changed_before_adoption = Pins::new();
+        fresh_entry::adopt_for_test(&verified, &mut changed_before_adoption).unwrap();
+        assert!(unchanged(&changed_before_adoption).is_err());
+    }
+
+    #[test]
+    fn external_inventory_keeps_strict_immediate_hash_verification() {
+        let temp = Temp::new();
+        let p = temp.0.join("saved-receipt-input.json");
+        fs::write(&p, b"{\"actual\":true}").unwrap();
+        let untrusted = json!([{"path":p,"sha256":sha(b"invented saved digest")}]);
+        assert!(merge_inventory(&untrusted, &mut Pins::new()).is_err());
     }
 
     #[test]

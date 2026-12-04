@@ -3,6 +3,10 @@
 //! relax the execution/resume command's exact-current-controller requirement.
 use super::*;
 
+#[cfg(test)]
+#[path = "full_q04_capacity_actual_controls.rs"]
+mod actual_capacity_controls;
+
 // Reuse the native joint input-domain/product-measure certificate. These are
 // pure read-only calculations, not an invocation of the preparation binary.
 #[path = "../qim_joint_choice/mod.rs"]
