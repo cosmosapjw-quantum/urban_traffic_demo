@@ -1,0 +1,27 @@
+{
+  "schema": "metroflow_q04_physical_verification_alias_lemma_v1",
+  "date": "2026-12-04",
+  "status": "derived_conditional_lemma_and_native_child_written_pending_central_build",
+  "reference_job": "witness_h0a0",
+  "target_job": "witness_h0a1",
+  "update_index": 12,
+  "new_physical_processes": 0,
+  "full_q04_completion": false,
+  "contract_sha256": "5d04d13a1bbb777b29f090d684650edff30b1f5e8dcd027ee866a3d2ddeb2556",
+  "reviewed_parent_source_sha256": "8a08cf57a9182578226ff66bd162f48ce9f0bc3c331ea32f8a0b1c310279c726",
+  "lemma_sha256": "30388cfd09f0c89a3b0e730a056243115b05fe90f33ac879e86f75b9e3ad1152",
+  "new_child_source_path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_verify_alias.rs",
+  "new_child_source_sha256": "d53c981781fe941080529dd61c888f5dce4b778586a86b46344cb75b3c1e2d36",
+  "implementation_status": "written_rustfmt_completed_without_diagnostics_not_compiled_or_tested_by_author",
+  "native_same_consumer_tests": 6,
+  "consumer_api": "pub(super) fn evaluate(bins: &Path, target_epoch: &Path, reference_verification: &Path) -> R<Value>",
+  "receipt_schema": "metroflow-full-q04-physical-alias-v1",
+  "no_existing_source_edits_by_author": true,
+  "no_build_or_physical_launch_by_author": true,
+  "required_root_integration": [
+    "child_module_declaration",
+    "physical_alias_cli_match",
+    "validate_receipt_dispatch",
+    "final_aggregate_alias_coverage"
+  ]
+}

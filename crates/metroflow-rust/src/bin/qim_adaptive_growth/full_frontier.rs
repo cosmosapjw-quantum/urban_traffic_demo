@@ -887,3 +887,7 @@ mod tests {
         assert!(stock_transition(&before, &grown, &allocation).is_err());
     }
 }
+
+#[path = "full_completion.rs"]
+mod full_completion;
+pub(super) fn completion_run(a:&[String])->R<()> { full_completion::run(a) }

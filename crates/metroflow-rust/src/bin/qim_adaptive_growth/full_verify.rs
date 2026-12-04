@@ -4,8 +4,21 @@
 use super::full_entry::{exact_refinement, waiting_objective, Dyadic};
 use super::full_response;
 use super::*;
+#[path = "full_verify_alias.rs"]
+mod alias;
 use std::collections::{BTreeSet, HashSet};
 use std::io::Read;
+
+// Match the producer's Option<PathBuf>: explicit null selects the immutable
+// same-campaign H0A0 n0. It does not mean an absent or unvalidated reference.
+fn declared_reference(job: &Value, default: &Path) -> R<PathBuf> {
+    match job.get("common_reference_epoch").ok_or("missing common-reference declaration")? {
+        Value::Null => Ok(default.to_owned()),
+        Value::String(p) if !p.is_empty() => Ok(PathBuf::from(p)),
+        _ => Err("invalid common-reference declaration".into()),
+    }
+}
+
 
 const CONTRACT_SHA: &str = "5d04d13a1bbb777b29f090d684650edff30b1f5e8dcd027ee866a3d2ddeb2556";
 const CONTRACT_REL: &str = "artifacts/qim_q04_entry_closure_20261204/full_q04_contract_v2.json";
@@ -1469,7 +1482,8 @@ fn witness_inputs(
                 if arm == 0 {
                     declared.is_null()
                 } else {
-                    Path::new(string(declared)?).canonicalize()? == common_dir.canonicalize()?
+                    declared_reference(&bound.envelope["job"], &common_dir)?.canonicalize()?
+                        == common_dir.canonicalize()?
                 },
                 "declared common reference job",
             )?;
@@ -1876,6 +1890,11 @@ pub(super) fn validate_receipt(bins: &Path, receipt: &Path) -> R<Value> {
             Path::new(string(&v["resumed_epoch"])?),
             Path::new(string(&v["controller_receipt"])?),
         )?,
+        alias::SCHEMA => alias::evaluate(
+            bins,
+            Path::new(string(&v["epoch_binding"]["epoch_dir"])?),
+            Path::new(string(&v["reference_verification"]["path"])?),
+        )?,
         _ => return Err("unsupported full-Q04 verification receipt".into()),
     };
     require(
@@ -1895,6 +1914,10 @@ pub(super) fn run(a: &[String]) -> R<()> {
             let p = PathBuf::from(out); fs::create_dir(&p)?;
             let result = physical_result(Path::new(bins), case, Path::new(ep), &p, spec, true); (p, result)
         }
+        [cmd, bins, target, reference, out] if cmd == "physical-alias" => {
+            let p = PathBuf::from(out); fs::create_dir(&p)?;
+            let result = alias::evaluate(Path::new(bins), Path::new(target), Path::new(reference)); (p, result)
+        }
         [cmd, bins, campaign, out, spec] if cmd == "effects" => {
             let p = PathBuf::from(out); fs::create_dir(&p)?;
             let result = effects_result(Path::new(bins), Path::new(campaign), &p, spec, true); (p, result)
@@ -1907,7 +1930,7 @@ pub(super) fn run(a: &[String]) -> R<()> {
             let p = PathBuf::from(out); fs::create_dir(&p)?;
             let result = validate_receipt(Path::new(bins), Path::new(receipt)); (p, result)
         }
-        _ => return Err("full-q04-verify physical BIN_DIR CASE EPOCH NEW_DIR SPEC | effects BIN_DIR CAMPAIGN NEW_DIR SPEC | slow BIN_DIR SAVED_EPOCH_10 UNINTERRUPTED_EPOCH_11 NEW_PARENT_DIR | audit BIN_DIR RECEIPT NEW_DIR".into()),
+        _ => return Err("full-q04-verify physical BIN_DIR CASE EPOCH NEW_DIR SPEC | effects BIN_DIR CAMPAIGN NEW_DIR SPEC | slow BIN_DIR SAVED_EPOCH_10 UNINTERRUPTED_EPOCH_11 NEW_PARENT_DIR | audit BIN_DIR RECEIPT NEW_DIR | physical-alias BIN_DIR TARGET_EPOCH REFERENCE_VERIFICATION NEW_DIR".into()),
     };
     match result {
         Ok(v) => {

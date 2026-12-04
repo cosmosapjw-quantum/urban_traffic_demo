@@ -1,0 +1,87 @@
+{
+  "schema": "metroflow-q04-independent-resource-source-review-v1",
+  "created_utc": "2026-12-04T12:55:33.433502+00:00",
+  "reviewer": "/root/blocker_diagnosis",
+  "status": "SOURCE_REVIEW_CLOSED_CENTRAL_LOGS_READ_BACK",
+  "source": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_completion.rs",
+    "sha256": "ddb780797f42ab3941f9fee0199d2f485a9d31cef9d29ec0c88139c8886d91ef"
+  },
+  "reviewed_prior_sha256": [
+    "99f94e14fdf0c1802e59168a06ec7c671ceef6f7a86fc5514cba32b2466728e2",
+    "286ef6c3e2aa12861e4a626707984f8ab719d06679ae98f318607c51b3f34ea0"
+  ],
+  "closed_findings": [
+    "all consumed modern ENGINE records joined to canonical path/hash/record/PID-start census",
+    "unreferenced failed evidence cannot hide behind skipped symlinks",
+    "empty-stderr GNU-time signal failure accepted without relaxing resource limits",
+    "identical execution and rusage copies remain one actual process"
+  ],
+  "central_logs": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c06_complete_test3.log": {
+      "sha256": "c8c7552e7f53fe9ab74463b18e0238931bd8912acd8a1d01444d2d5c8737ceb5",
+      "bytes": 61482
+    },
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c06_complete_test3.log.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2,
+      "exit": 0
+    },
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c06_complete_release3.log": {
+      "sha256": "3218c7273cd1273693dded0e8bc6e41aff9d0aab984387c58ae8be6d41e11a09",
+      "bytes": 45171
+    },
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c06_complete_release3.log.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2,
+      "exit": 0
+    }
+  },
+  "test_summaries": [
+    "test result: ok. 143 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.24s"
+  ],
+  "targeted_test_readback": [
+    "test adaptive_growth::supply::sector::sector_path::land::land_path::pareto::exchange::full_frontier::full_completion::tests::all_consumed_engine_join_rejects_external_fine_run_missing_file_and_record_swap ... ok",
+    "test adaptive_growth::supply::sector::sector_path::land::land_path::pareto::exchange::full_frontier::full_completion::tests::consumed_identical_execution_copies_keep_two_files_and_one_actual_process ... ok",
+    "test adaptive_growth::supply::sector::sector_path::land::land_path::pareto::exchange::full_frontier::full_completion::tests::resource_discovery_rejects_hidden_failed_evidence_but_allows_launcher_symlinks ... ok",
+    "test adaptive_growth::supply::sector::sector_path::land::land_path::pareto::exchange::full_frontier::full_completion::tests::bounded_signal_failure_keeps_empty_stderr_without_erasing_failed_attempt ... ok",
+    "test adaptive_growth::supply::sector::sector_path::land::land_path::pareto::exchange::full_frontier::full_completion::tests::physical_process_sweep_rejects_three_overlaps_and_same_slot_overlap ... ok",
+    "test adaptive_growth::supply::sector::sector_path::land::land_path::pareto::exchange::full_frontier::full_completion::tests::resource_consumer_rejects_cap_breach_but_does_not_charge_queue_as_child_wall ... ok"
+  ],
+  "release_tail": [
+    "625 | pub fn growth_error_bound(",
+    "    |        ^^^^^^^^^^^^^^^^^^",
+    "",
+    "warning: `metroflow-rust` (bin \"metroflow-qim-luti\") generated 8 warnings",
+    "    Finished `release` profile [optimized] target(s) in 25.35s"
+  ],
+  "historical_evidence_sha256": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/v1_interruption.json": "5d077b8aed426c412215485aa8fcf0ed1f5f491febfccfe351227aa010ba1a6b",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/controller_pauses.jsonl": "352ee7ae34b414b3b86ac4026ec2f9b10339ac56e68efb5c52121ea9905d8603",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C01_RED/receipt.json": "f99f5bf6591b5cb790444bfa5c4ebb612696442de2f5df48f6a123e4e51726b9",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1/long_valley/epoch_1/day/run.rusage": "11722628557b15c965f6fc0b09972c02b6f2f9638f903f813cbae1a09e23edf1",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1/long_river/epoch_1/day/run.rusage": "9f676581269a9edf76faa3d6248202bdf3f8ff7a83dbd139f47154ae214886f1"
+  },
+  "historical_c01_scope": {
+    "native_attempts": 1,
+    "physical_simulations": 0,
+    "measured_wall_s": 0.06002845399780199,
+    "rss_measured": false,
+    "address_space_measured": false,
+    "no_missing_measurement_fabricated": true
+  },
+  "reviewer_actions": {
+    "production_edits": false,
+    "builds": false,
+    "test_execution": false,
+    "physics": false,
+    "git_mutation": false,
+    "writes": [
+      "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C06_review/resource_final_review.md",
+      "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C06_review/resource_final_review.json"
+    ]
+  },
+  "full_q04_scientific_pass_claimed": false,
+  "actual_final_resource_census_pass_claimed": false,
+  "report_sha256": "d20d5f0b8d66b0b29f53c4f513f16a0101621eff86716408b01c89233c7808d9"
+}

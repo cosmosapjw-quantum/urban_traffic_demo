@@ -43,6 +43,7 @@ fn main() -> R<()> {
         Some("full-q04-verify") => adaptive_growth::full_q04_verify_run(&a[2..])?,
         Some("full-q04-parity") => adaptive_growth::full_q04_parity_run(&a[2..])?,
         Some("full-q04-frontier") => adaptive_growth::full_q04_frontier_run(&a[2..])?,
+        Some("full-q04-completion") => adaptive_growth::full_q04_completion_run(&a[2..])?,
         Some("adaptive") => adaptive_growth::run(&a[2..])?,
         Some("adaptive-supply") => adaptive_growth::supply_run(&a[2..])?,
         Some("adaptive-sector") => adaptive_growth::sector_run(&a[2..])?,
@@ -167,7 +168,7 @@ fn main() -> R<()> {
             }
             println!("{}", json!({"epoch": n, "eps": eps, "rules": out}));
         }
-        _ => return Err("usage: metroflow-qim-luti init ROOT MATRIX CONFIG_JSON DIR | step ROOT MATRIX DIR N ACCESS_JSON [DAY_REPORT] | perturb DIR N ACCESS_JSON EPS SAMPLES | full-q04 plan|baseline|job|suite|advance|resume ... | full-q04-entry CONTRACT OLD_RAW NEW_DIR | full-q04-frontier ROOT MATRIX CHECKPOINT BIN_DIR NEW_DIR ENTRY_GATE | full-q04-audit CAMPAIGN ORIGINAL_BIN_DIR NEW_REPORT_JSON | full-q04-fixtures NEW_OUTPUT_JSON | full-q04-verify physical|effects|slow|audit ... | full-q04-parity ORIGINAL_BIN_DIR CANDIDATE_BIN_DIR ACTUAL_SOURCE_EPOCH NEW_DIR".into()),
+        _ => return Err("usage: metroflow-qim-luti init ROOT MATRIX CONFIG_JSON DIR | step ROOT MATRIX DIR N ACCESS_JSON [DAY_REPORT] | perturb DIR N ACCESS_JSON EPS SAMPLES | full-q04 plan|baseline|job|suite|advance|resume ... | full-q04-entry CONTRACT OLD_RAW NEW_DIR | full-q04-frontier ROOT MATRIX CHECKPOINT BIN_DIR NEW_DIR ENTRY_GATE | full-q04-audit CAMPAIGN ORIGINAL_BIN_DIR PRODUCER_LUTI_SHA NEW_REPORT_JSON | full-q04-fixtures NEW_OUTPUT_JSON | full-q04-verify physical|physical-alias|effects|slow|audit ... | full-q04-completion ROOT ORIGINAL_BIN_DIR INPUTS_JSON NEW_DIR | full-q04-parity ORIGINAL_BIN_DIR CANDIDATE_BIN_DIR ACTUAL_SOURCE_EPOCH NEW_DIR".into()),
     }
     Ok(())
 }

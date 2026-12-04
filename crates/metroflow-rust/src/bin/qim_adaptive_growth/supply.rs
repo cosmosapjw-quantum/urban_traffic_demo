@@ -539,3 +539,5 @@ pub(super) fn pareto_run(a:&[String])->R<()> {sector::pareto_run(a)}
 pub(super) fn exchange_run(a:&[String])->R<()> {sector::exchange_run(a)}
 
 pub(super) fn full_q04_frontier_run(a: &[String]) -> R<()> { sector::full_q04_frontier_run(a) }
+
+pub(super) fn full_q04_completion_run(a:&[String])->R<()> { sector::full_q04_completion_run(a) }

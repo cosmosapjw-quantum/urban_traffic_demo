@@ -462,7 +462,7 @@ fn work_movement(before: &Value, after: &Value) -> R<Value> {
         "column_total_residual_persons":total_residual,"prior_overrides":prior_overrides,"next_overrides":next_overrides,"columns":columns}),
     )
 }
-fn capacity_consumer(
+pub(super) fn capacity_consumer(
     proposal: &Value,
     proposal_mm: &Value,
     balanced: &Value,
@@ -1150,6 +1150,7 @@ fn inspect_job(
     controller: &Path,
     producer_sha: &str,
     expected: &Job,
+    prefix: Option<u32>,
 ) -> R<Value> {
     let env: Envelope = object(&dir.join("job.json"))?;
     envelope(&env, r, controller, producer_sha)?;
@@ -1158,32 +1159,43 @@ fn inspect_job(
         "actual campaign job differs from frozen declaration",
     )?;
     let eh = file_sha(&dir.join("job.json"))?;
-    require(
-        current_index(dir, &env)? == expected.updates && !dir.join("resume.json").exists(),
-        "complete original trajectory coverage",
-    )?;
-    let tr = read(&dir.join("trajectory.json"))?;
-    require(
-        tr["schema"] == "full_q04_trajectory_v1"
-            && tr["contract_sha256"] == CONTRACT_SHA
-            && tr["job"] == value(expected)?
-            && tr["envelope_sha256"] == eh
-            && tr["start_update"] == 0
-            && tr["completed_updates"] == expected.updates
-            && tr["target_updates"] == expected.updates
-            && tr["complete"] == true,
-        "trajectory declaration/coverage",
-    )?;
-    let stored_rows = records(&tr["epochs"])?;
-    require(
-        stored_rows.len() == expected.updates as usize + 1,
-        "missing/duplicate trajectory rows",
-    )?;
+    let last_update = prefix.unwrap_or(expected.updates);
+    require(last_update <= expected.updates && !dir.join("resume.json").exists(),
+        "declared original trajectory domain")?;
+    if prefix.is_some() {
+        // Later, disjoint directories may be under construction. They are
+        // outside this explicit prefix and cannot grant or invalidate its claim.
+        require(epoch_dir(dir,last_update).join("checkpoint.json").is_file(),
+            "requested prefix must end at a published complete checkpoint")?;
+    } else {
+        require(current_index(dir,&env)? == expected.updates,
+            "required complete original trajectory coverage")?;
+    }
+    // Prefix diagnostics never claim the unexecuted horizon or read a changing
+    // trajectory summary. Every retained epoch in the requested prefix is still
+    // reconstructed by exactly the complete consumer below.
+    let tr = if prefix.is_none() { read(&dir.join("trajectory.json"))? } else { Value::Null };
+    let stored_rows = if prefix.is_none() {
+        require(
+            tr["schema"] == "full_q04_trajectory_v1"
+                && tr["contract_sha256"] == CONTRACT_SHA
+                && tr["job"] == value(expected)?
+                && tr["envelope_sha256"] == eh
+                && tr["start_update"] == 0
+                && tr["completed_updates"] == expected.updates
+                && tr["target_updates"] == expected.updates
+                && tr["complete"] == true,
+            "trajectory declaration/coverage",
+        )?;
+        let rows = records(&tr["epochs"])?;
+        require(rows.len() == expected.updates as usize + 1, "missing/duplicate trajectory rows")?;
+        Some(rows)
+    } else { None };
     let mut old: Option<Loaded> = None;
     let mut rows = Vec::new();
     let mut first_source = Value::Null;
     let mut final_cp = Value::Null;
-    for n in 0..=expected.updates {
+    for n in 0..=last_update {
         let ep = epoch_dir(dir, n);
         let now = load_epoch(&ep, &env, &eh, r)?;
         require(
@@ -1193,13 +1205,15 @@ fn inspect_job(
         let ch = file_sha(&ep.join("checkpoint.json"))?;
         let rh = file_sha(&ep.join("receipt.json"))?;
         let rec = read(&ep.join("receipt.json"))?;
-        require(
-            stored_rows[n as usize]["update_index"] == n
-                && stored_rows[n as usize]["checkpoint_sha256"] == ch
-                && stored_rows[n as usize]["receipt_sha256"] == rh
-                && stored_rows[n as usize]["receipt"] == rec,
-            "trajectory raw row mismatch",
-        )?;
+        if let Some(stored_rows) = stored_rows {
+            require(
+                stored_rows[n as usize]["update_index"] == n
+                    && stored_rows[n as usize]["checkpoint_sha256"] == ch
+                    && stored_rows[n as usize]["receipt_sha256"] == rh
+                    && stored_rows[n as usize]["receipt"] == rec,
+                "trajectory raw row mismatch",
+            )?;
+        }
         actual_receipt_fields(&now, &env, &rec)?;
         actual_day_receipt(&now, &env, r, &rec)?;
         let met = metrics(&now.source, &env.job)?;
@@ -1288,6 +1302,15 @@ fn inspect_job(
         &last.cp.service_observation_mask,
         last.cp.params.alpha,
     ))?;
+    if prefix.is_some() {
+        return Ok(json!({"schema":"full_q04_native_job_prefix_v1","contract_sha256":CONTRACT_SHA,
+            "job":expected,"envelope_sha256":eh,"initial_source":first_source,
+            "final_source":last.source.hash,"final_epoch_dir":last.ep,"final_checkpoint":final_cp,
+            "memory":memory,"rows":rows,"verified_through_update":last_update,
+            "declared_required_updates":expected.updates,"prefix_verified":true,
+            "full_q04_completion":false,"complete_horizon_claim":false,
+            "scope":"read-only diagnostic of the actual completed prefix; no unexecuted update or full-horizon premise is accepted"}));
+    }
     let premise =
         expected.kind != Kind::Long || (memory.n_eff == 26 && memory.initial_weight_upper < 1e-3);
     require(
@@ -1319,6 +1342,7 @@ pub(super) fn audit_value(campaign: &Path, original_bins: &Path, producer_sha: &
             &controller,
             producer_sha,
             job,
+            None,
         )?);
     }
     Ok(
@@ -1329,16 +1353,30 @@ pub(super) fn audit_value(campaign: &Path, original_bins: &Path, producer_sha: &
         "coverage":13,"jobs":rows,"passed":true,"native_allocation_recomputed":true,"full_q04_completion":false}),
     )
 }
+fn prefix_value(job_dir: &Path, bins: &Path, producer_sha: &str, last_update: u32) -> R<Value> {
+    let dir = job_dir.canonicalize()?;
+    let bins = bins.canonicalize()?;
+    let r = Runner::new(&bins)?;
+    let controller = bins.join("metroflow-qim-luti");
+    producer_identity(producer_sha, &file_sha(&controller)?, producer_sha)?;
+    let campaign = dir.parent().ok_or("prefix campaign parent")?;
+    let jobs = jobs_read(&campaign.join("jobs.json"))?;
+    let id = dir.file_name().and_then(|s| s.to_str()).ok_or("prefix job directory")?;
+    let job = jobs.iter().find(|j| j.id == id).ok_or("undeclared prefix job")?;
+    inspect_job(&dir, &r, &controller, producer_sha, job, Some(last_update))
+}
 pub(super) fn run(a: &[String]) -> R<()> {
-    if a.len() != 4 {
-        return Err(
-            "full-q04-audit CAMPAIGN ORIGINAL_BIN_DIR PRODUCER_LUTI_SHA NEW_REPORT_JSON".into(),
-        );
+    match a {
+        [campaign,bins,producer,out] => {
+            let out=Path::new(out); require(!out.exists(), "audit output exists")?;
+            write(out,&audit_value(Path::new(campaign),Path::new(bins),producer)?)
+        },
+        [cmd,job,bins,producer,last,out] if cmd=="prefix" => {
+            let out=Path::new(out); require(!out.exists(), "audit output exists")?;
+            write(out,&prefix_value(Path::new(job),Path::new(bins),producer,last.parse()?)?)
+        },
+        _ => Err("full-q04-audit CAMPAIGN ORIGINAL_BIN_DIR PRODUCER_LUTI_SHA NEW_REPORT_JSON | full-q04-audit prefix JOB_DIR ORIGINAL_BIN_DIR PRODUCER_LUTI_SHA LAST_UPDATE NEW_REPORT_JSON".into())
     }
-    let out = Path::new(&a[3]);
-    require(!out.exists(), "audit output exists")?;
-    let report = audit_value(Path::new(&a[0]), Path::new(&a[1]), &a[2])?;
-    write(out, &report)
 }
 
 #[cfg(test)]

@@ -1905,6 +1905,13 @@ mod tests {
 mod audit;
 pub(super) fn audit_run(a:&[String])->R<()> { audit::run(a) }
 pub(super) fn audit_value(campaign:&Path, bins:&Path, producer_sha:&str)->R<Value> { audit::audit_value(campaign,bins,producer_sha) }
+pub(super) fn audit_capacity(
+    proposal:&Value, proposal_mm:&Value, balanced:&Value, balanced_mm:&Value,
+    certificate:&Value, recorded:&Value, transfer_report:&Value,
+    proposal_sha:&str, sidecar_sha:&str,
+)->R<Value> { audit::capacity_consumer(proposal,proposal_mm,balanced,balanced_mm,
+    certificate,recorded,transfer_report,proposal_sha,sidecar_sha) }
+
 
 #[cfg(test)] mod completion_horizon_tests {
  use super::*;

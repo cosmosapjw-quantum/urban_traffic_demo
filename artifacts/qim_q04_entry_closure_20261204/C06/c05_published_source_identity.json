@@ -1,0 +1,919 @@
+{
+  "schema": "metroflow-c05-published-source-identity-v1",
+  "c05_commit": "488a97cccedb42629f1ac1c37a09f6ea19e32904",
+  "source_inventory_path": "artifacts/qim_q04_entry_closure_20261204/C05/source_inventory.json",
+  "source_files_exactly_matched": 181,
+  "files": [
+    {
+      "path": "crates/metroflow-rust/Cargo.toml",
+      "blob": "ff4471206435a042a90952de41e795ba74eea56c",
+      "sha256": "bd5741223e22d5372048dbb554c1b991cb352b69609fc69542dc448024e547de"
+    },
+    {
+      "path": "crates/metroflow-rust/fixtures/native_declaration.json",
+      "blob": "f0c6989fd0e6a38197c931c713f7f43060c5e647",
+      "sha256": "2dbedc0ab2720529b71ef1377f9def399bb40e6e400ac22a6073e33bbf4f6a21"
+    },
+    {
+      "path": "crates/metroflow-rust/fixtures/native_phase_config.json",
+      "blob": "73495a92854c7eb05934b9c49dcdfb62a0c369d5",
+      "sha256": "8b619496087dbae3800207e36b8bb983f1bafbf1ee527bab4faf9764f54bf879"
+    },
+    {
+      "path": "crates/metroflow-rust/fixtures/native_phase_empty.json",
+      "blob": "0967ef424bce6791893e9a57bb952f80fd536e93",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "crates/metroflow-rust/fixtures/native_phase_growth.json",
+      "blob": "7b16264bb2209ec98ab901f4ae95031729c4d586",
+      "sha256": "08d2e601dadf0cef9545b8ab2aecdf07e34cfdd31f566af3aa44df63c0c69154"
+    },
+    {
+      "path": "crates/metroflow-rust/fixtures/native_phase_growth_input.json",
+      "blob": "d65481a5e56b6e350b1a56d9237e2a8a849ad1e9",
+      "sha256": "8ed3d01b171c18345161c9cfd5facb2d3a9f8d54bdddd48c912a9b96d399a3c9"
+    },
+    {
+      "path": "crates/metroflow-rust/fixtures/native_phase_inputs.json",
+      "blob": "2585e6eb265a714ed39d717a831ebbfb8809b412",
+      "sha256": "d819effac9906fa07bb30b96a1f0edce99c28d6d93a0d54dbd21513b66b851a2"
+    },
+    {
+      "path": "crates/metroflow-rust/fixtures/native_variant_declaration.json",
+      "blob": "af1c17a5bd676e83241b82df8b8ffb507c434d41",
+      "sha256": "35cad31fcaed0f873c7704d85551a505d9ae03c45b158fe51bf54b58b86a2bf8"
+    },
+    {
+      "path": "crates/metroflow-rust/pyproject.toml",
+      "blob": "00e7bb0ba688fdb47a8bc0220411136ee5aa928e",
+      "sha256": "3180b5641636fff038290a3519a53c2f5023a1de9a39b6d90e9b4967a4c8acfa"
+    },
+    {
+      "path": "crates/metroflow-rust/src/agent.rs",
+      "blob": "e48a34db2b7c9ba6d782538b86de3855ddbc5ff7",
+      "sha256": "c661e3a060257654aa166db1a0f9b6532ec6852e9baf51ced090aa529cf4387f"
+    },
+    {
+      "path": "crates/metroflow-rust/src/akm3_calendar_audit.rs",
+      "blob": "f1abf07ed5603069d5c0639ec8986738988f3c18",
+      "sha256": "8c9fef4e37b79ec78d14a24e5bb52e51ef127364541042fa05ea21701f24d243"
+    },
+    {
+      "path": "crates/metroflow-rust/src/akm_d07.rs",
+      "blob": "3e0f67e7191abbfe4089a321fd1ba3fe51da098a",
+      "sha256": "05fa6b8570acf78e5cb11f54d04e4298a787235d988b4f87539c7466dd1d8baa"
+    },
+    {
+      "path": "crates/metroflow-rust/src/akm_d07/g07.rs",
+      "blob": "eea553cbb61ddd4ba4c49a20b462d034a4c47171",
+      "sha256": "7275b2df3e0049bcbd9a527ee67803f0a94b2008cf1506f277ddc2093b7d0614"
+    },
+    {
+      "path": "crates/metroflow-rust/src/akm_d08.rs",
+      "blob": "8a9634ea81abc3b105662bb60dc106b06426d5fe",
+      "sha256": "4c20cfa30ad373b6021b76137243a92820d35c7367ff08b72e121908bde6698f"
+    },
+    {
+      "path": "crates/metroflow-rust/src/akm_e4.rs",
+      "blob": "876f84d8f0f7cfdf58da18cf28826c3f5658d934",
+      "sha256": "f1d4dfbbad059957179c9dc3f6ee8ac9f84463b4829ff54ba540d93b32f18e91"
+    },
+    {
+      "path": "crates/metroflow-rust/src/akm_g09.rs",
+      "blob": "dfceff9cb5d57c1be4d86b962228d4dfb33e4a01",
+      "sha256": "49452294e8bc0db90b3701ed0a31a5e4c9b4b64ec589b40592df2c009e7e60c2"
+    },
+    {
+      "path": "crates/metroflow-rust/src/akm_g09/g10.rs",
+      "blob": "a6f3432427a2009d3394e4f1b471160b5183a0f3",
+      "sha256": "652f411e46870018f9ffa997666aa00db897dcc6259c0d80c44bc2564f9fd29b"
+    },
+    {
+      "path": "crates/metroflow-rust/src/akm_k08.rs",
+      "blob": "b57c1ff74adb56147bc52ba8b3b805ab45758e5f",
+      "sha256": "234470c7366bcd5715a6573b4027e9b7e0b5b216e1e203f524b6dc566cfb2ce8"
+    },
+    {
+      "path": "crates/metroflow-rust/src/atlas_generate.rs",
+      "blob": "3fab7cca2ed55b90e876c5f02037ba5a0a9f7bbb",
+      "sha256": "e45eba55a278a584368ee4b9869081ba7322c7a1587c3b1db6c7550a14ce2a28"
+    },
+    {
+      "path": "crates/metroflow-rust/src/atlas_portals.rs",
+      "blob": "46b0d3f0a9110215763900d2e26a0d298d99fb6c",
+      "sha256": "64552f31f2215b3adf174907f983b570b481e84198497f169f39ec05534fa46a"
+    },
+    {
+      "path": "crates/metroflow-rust/src/atlas_roads.rs",
+      "blob": "8d9b8d99ae4ee9959b457270ed9b734821048c53",
+      "sha256": "92781dd9d184f3664105eb3c80a907d7b94b2dafa8d7444351672f405890f857"
+    },
+    {
+      "path": "crates/metroflow-rust/src/atlas_seed.rs",
+      "blob": "a489329eb0e5f1a77b5768759ff60498a914d102",
+      "sha256": "7010c53b800d187ef9e9d02561bc09a186f86e09c855e15a5bdc5ddec1bf5567"
+    },
+    {
+      "path": "crates/metroflow-rust/src/atlas_zoning.rs",
+      "blob": "d501cab9ecd84e99a17cd91deee0784e78e2c7a3",
+      "sha256": "9665d7e6a353349cb9a5ea35ede1a9fa64a41218e45bd7e74f08d02a481ddcf4"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/e8_stage_audit/census.rs",
+      "blob": "d50773d164847cd0361a24e3b93c0503b773275b",
+      "sha256": "a582f68ff77da60a1fe970ae8ff2e81d6c107071141dd393e739b4c7b08b538f"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/e8_stage_audit/coupled.rs",
+      "blob": "e9451c641d3b1e08cc6a57d68289408b482493ed",
+      "sha256": "bb4aec3fad9bbb3e29d1c09ced8565d2fba4755bea5f0cbf5e79cfba4b725279"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/e8_stage_audit/junction.rs",
+      "blob": "9f9668fb81913eae19fc15e63ef06b9c54f5a4be",
+      "sha256": "4839c74bc47744289c46bb030f08feb4d357a1a9f27d6a16cd7dcfda1bca6da7"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-akm-d07.rs",
+      "blob": "73448932936f8a34831d42a014ebfc9a7b8795a9",
+      "sha256": "07f80de29f795d11d3b73ae86011ced74205b8ec7b9432f8664007a983309db2"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-akm-d08.rs",
+      "blob": "cd8474ef80f34e0015aafc940732b80ace7baab0",
+      "sha256": "9dcc7dc2fed0d1848436558a6ec29979a40656feb16842883ded218005afa490"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-akm-native.rs",
+      "blob": "728c14988ded89c14b75f9cf5a13eb80f2f90f3b",
+      "sha256": "d77635654ce3d4f587a4cca8628738525b3d9d38146dd5fd362484905f1b053e"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-akm-support.rs",
+      "blob": "1e727e48ff56461314e44c540ac366b2977425b4",
+      "sha256": "0a7b03793b10b25519a3049269899fbf1daa076827a805c5de0eecc6e1b47a73"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-akm2-g07.rs",
+      "blob": "2e97aa5bbfcdced9b410c6c82c9aa8cbb5781b35",
+      "sha256": "68a378310bf933af4c46cd290ea46b8ab21962f966787320d6aa1aa9c008471b"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-akm2-g09.rs",
+      "blob": "c173e07f5a30e201db6ab505d530bce573339847",
+      "sha256": "efb8e6c244d47cdc33fee7cbd51e06fce923806def824a5a3df3ecdecefc90a4"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-akm2-g10.rs",
+      "blob": "208d6ea5b4ed443dad4cf74c4ac86b3121445203",
+      "sha256": "ddb0c15158e8dfea130b09b83d140152234474e1d7bdf045dc9763808eaca650"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-akm3-k08.rs",
+      "blob": "7b81da10e78c72c6f15a42f7955e6782e000121b",
+      "sha256": "24eb284ace20c0d6b5f32024aae73fdd26cd35dac9d3f63720d3c83d0560c157"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-akm4-e4.rs",
+      "blob": "f87e053b92c22ad8a4e7408fa24efb4185f67dfb",
+      "sha256": "7bcdd0739f4ad58f3dfae67f1cf3600c27ec4434991497f6d397cd6b1a5134e1"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-atlas-generate.rs",
+      "blob": "152a8bc15946d34a72e60e8bb99565bfba601e34",
+      "sha256": "26ea2c04538ce16a5b7150b9bc1f6a59f2c2fe42d10a9308c737e9999053e6b1"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-atlas-parity.rs",
+      "blob": "e047c8fcb2c66355bfebcd14f8911c11c812bc39",
+      "sha256": "55065bd4da81dae2cb68c2323e228598bcdec6dbc7f2194fed7ae59a77729372"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-calendar-audit.rs",
+      "blob": "125f53728deab6adf93b327e2cdac53574a19840",
+      "sha256": "bc1e8bdcdb42cf29fb550de6bb247e5df7569f93f0b5ec987eeffd2470c5bc67"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-causal-bottleneck.rs",
+      "blob": "b7b772ecb7778fe4934122f005bf084c8680734f",
+      "sha256": "2d6ffc5b718e47c16ce5350d3df9b00033b7e4dd7724bc2a46789379668b78b2"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-e8-stage-audit.rs",
+      "blob": "8171f38511601b2a00f9a8825cf69fe0ba6089d8",
+      "sha256": "ca49299ff8b36ccfac71d8d07137584e279ea70e6cf7199e4887d3f01ceb4a1f"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-feedback-audit.rs",
+      "blob": "1a3d9975e4eacbdea9f085966e6d2e679767c130",
+      "sha256": "d45ee6d63b8ae8503d2c4c1b4a714e9ae03336c5284a1bc5f606e88f6c5985f8"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-frozen-prepare.rs",
+      "blob": "39256d3e67e9fd7e83560cafa4d68f928ef4e389",
+      "sha256": "a560eb243b080802f2bf9e2f52c0d19d700d178e8e74caed8c276fa1023128f9"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-frozen-road-audit.rs",
+      "blob": "878d4fad98f69655f4a4c9e4391ba49e79c8b741",
+      "sha256": "8cb0d6b300a71fa6356398461f217931129de353e24809a4f009b55554d3632b"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-geometry-bench.rs",
+      "blob": "b1b69c98a6a54120a3f2f5a7780bd0499e31ec21",
+      "sha256": "d068a0741b737353d4e7fb5635197ac63508d0116bac2f8e81d6dd5fae15d571"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-marked-diverge.rs",
+      "blob": "6f83b69d8e29a84a52c84b7c5802f505adfba0fa",
+      "sha256": "be0fbc1b229bb02049369e194e4fbbf6ddd5740dcb31ed411626a8969ee43626"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-native-city.rs",
+      "blob": "ad2628aa12768ccf44d99e5963539beb562006a0",
+      "sha256": "db22e2f2f14afb9ba2e67b6e49ce95b8206f53e3f8112190607387aa3f19f248"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-native-run.rs",
+      "blob": "c17afd408fd54a733e790ab70c5b6e4774159cdf",
+      "sha256": "cc71bcff74f392ccab5c146938d690fa25a7bd3bd2dbce70f32b992e5ddd4be3"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-next-epoch.rs",
+      "blob": "9212dd7ba25863a038c3d6753a141f88763138e0",
+      "sha256": "7f53963a71f33c3878e88ecb2f7a354b446e6f7d436a51350ac4d480bd4ab99b"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-qim-access-audit.rs",
+      "blob": "e49fc4c169138af2f42a5bea224da417b6165d43",
+      "sha256": "4b22d22269fa0c9391b801144ef65791720762595c6f35a49038b10b8a1b0ea6"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-qim-economy.rs",
+      "blob": "be464e8fb3efe3d421f9726aa63916ab53c5c24e",
+      "sha256": "8b05f6a7d1cc96edba8f0193ab2f168c841c6033b275fb5c149d5a8eb921e3ed"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-qim-feedback-control.rs",
+      "blob": "dd90fcb56432aead8794caa8ba4fde824e0babf4",
+      "sha256": "bd10180f41ecd4febe282b4de3908b7a941472eaea63a52c9a7840f549944977"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-qim-luti-report.rs",
+      "blob": "1c8ee001ea4d62575e7e29a892233b0310353e29",
+      "sha256": "57ddedbcaa8feef99a774befc0be963af94002369941f7284b0fdd038bf6ea3c"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-qim-luti-step.rs",
+      "blob": "677b8c2848bfd627bc2052f377f47e7cf7824807",
+      "sha256": "5397d45254c945fdd2f9f36a3c36be57611fcdd2b7de474fb4cdc85aab8f2065"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-qim-luti.rs",
+      "blob": "b127c580a55cd9cfd4154665275ca10cb25f448c",
+      "sha256": "2e6334b1f539adbb73a5d54032349a9bd2e0f3df2cd768bef4b4f1c32ed90683"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-qim-mm-prepare.rs",
+      "blob": "75b63b3d2751f6e6387b62eeba43b596f1811b17",
+      "sha256": "18d082dd7ca2ce1712545399297bccdbf4001c26503c905059855d9f2171fd6f"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-qim-mode-next.rs",
+      "blob": "3ee5d691cdc1ca44eea59b9f61438a136626de15",
+      "sha256": "48e805799edd64ad5fb7a3182fb29ef4d347ae9ce53a686eb6e5de9687953d58"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-qim-policy-compare.rs",
+      "blob": "d71a6f54fdb63b6493e5eff30888bed674577b94",
+      "sha256": "36e9b3cbf769774ebc961765972a2f5c3ee55d2c9a71eea2ff8d4bb4c109d619"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-qim-run.rs",
+      "blob": "309873ea1131dad334b29cb2d2cd822e59e04739",
+      "sha256": "541cb20bc5ebf128f631db80adc616c83d0eb64e374a0fc51ac46435c5dfafd5"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-qim-transit-plan.rs",
+      "blob": "a8def3ca85543d56b4ff227e53880448878eef78",
+      "sha256": "600e77655fddc794f6734c22cf457fa523985464afe89c7b4b7b1479cd08cf24"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-qim-trip-report.rs",
+      "blob": "8c7cdc4a86f9b680ca2f4db37eaa12bcb58cdcbf",
+      "sha256": "ab86b60d913b13c522d7bc73a3635b7c966b49018e12765e6993719db5208b8f"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-qim-work-balance.rs",
+      "blob": "3cf8a8bb27acf7af10ef20c337c76ad35f517533",
+      "sha256": "2236e75fac4440d519c0a1af236bfb9780a1edd81ef2ceb16b6347bbd11d2002"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-restored-generate.rs",
+      "blob": "09ee90b3f799fedf5e52cc88137fa49a8ea0c6df",
+      "sha256": "bfcbc53b653b255efa0e9ea833f9cf14a2dc3c25df7d74f346c94a7a5de1a319"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-v03-campaign.rs",
+      "blob": "8c1a3326bc7e36a871686d52dab3c8d1f80d8dcb",
+      "sha256": "94747ef93f263a3b16c65375d2614b8b227c52599ded8d2b12fbcf3404d9155b"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/metroflow-zero-alloc-bench.rs",
+      "blob": "13e3b1564e0325e31d822c5bd61c6af0d12e1c03",
+      "sha256": "e5badd82a257cf010165248f751d84920c49237d01105ad05806442093ae0aa0"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/exchange.rs",
+      "blob": "c3cc9d3b48c23303fce498e56224d6b89b6397db",
+      "sha256": "4e9c45a933fba7f6ac1d415167a88ba2d3dde594b5f58a6c9b788dd5929749ef"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/factorial.rs",
+      "blob": "ee1ae4e2b772bcdba19961e2c38052d240f8f16d",
+      "sha256": "9dc2712c11dd6345d2ae6b8d46b28d45bfd051db2f3c4023fe84764f62e7acc4"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_allocation.rs",
+      "blob": "a9f00345cea785aa0b8f530563e473b935171032",
+      "sha256": "d3e96c743c185c6fc0f23a9e2029e53f904fca13d851aae5c87b8a11cebd5d1d"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_entry.rs",
+      "blob": "95f32235bd1cb138e5b1f225b857985ef4d14bd4",
+      "sha256": "34558d1c0302a5778e9ec2f64c39321bdb2d69885afa8a28018d4a48c6f76a34"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_frontier.rs",
+      "blob": "af333d5e103c75bd8c42a6021c6f74659d14ca03",
+      "sha256": "76daaef008c76c7395de728870527dd335ded39d1fc4037486359cd64d3fe313"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_parity.rs",
+      "blob": "291f69da4f216f92db058bcf819c7e8dab6f2102",
+      "sha256": "d087efa4273db20dda6f3539b1cdc1e3b38e9bbcbc4fc46d3b4ce4efbe4afca3"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_q04.rs",
+      "blob": "6009a0c34b488de4eb5d2026586bddec8cdaca57",
+      "sha256": "dd9ee0242bc900e79efac1a488a79107fa6ae1a1c132bfd9577a149dde23f304"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_q04_audit.rs",
+      "blob": "f5b5850557d079fae9686cba1e42287b4b5cf669",
+      "sha256": "d3c9b2870a00b5a6dc88c8bbf67bba1d4657794da0d8b1f09774e222a6da540c"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_response.rs",
+      "blob": "b55fe6a2e831172c6782e6d98bb67ac772eb5c00",
+      "sha256": "3df14cba85af95816dfb48e3d89c4e5e4f00348772af42b103820f22c16a88cc"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_verify.rs",
+      "blob": "abe410f3b76a7c6b13f411c1dd30d05e20c90bd1",
+      "sha256": "8a08cf57a9182578226ff66bd162f48ce9f0bc3c331ea32f8a0b1c310279c726"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/gridrank.rs",
+      "blob": "534742de20ed376ebb5eafdd4621d43ffbe962e6",
+      "sha256": "e679a44438c1efae380543bd6409ca65fe5b761504a9cba852dc2d81762a6fc9"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/land.rs",
+      "blob": "ef952f68050d806e6d6756e1c427c0e847da96dc",
+      "sha256": "35ee94ef73b1af266702c5fb44e28a079856af1a3e2d46c47594b3bf751b9299"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/land_path.rs",
+      "blob": "70006184a9f9361fc0cdf9c12c15cdf235e78e55",
+      "sha256": "3a9b701f74e6f87defec8a9a63ed326bfae782ced938815f4b80e6a0ada8fd4e"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/mod.rs",
+      "blob": "831c479898c0e0d11190c96d8a3a7b1665ca5600",
+      "sha256": "bca6eba30968aa5fbf0245061d5cda45ce6a8f52f70b044930e4c37b488d5f0b"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/nodewait.rs",
+      "blob": "ef58d99ebfe9979d1dd48b7e6db4c3bfa511852a",
+      "sha256": "4d12baba048f1c818ebfcf4ce771fa1c83613590805c54f26cc2d899160f07a0"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/pareto.rs",
+      "blob": "47a020c2b16bc8d1fd1f07d639b3ac767fc44004",
+      "sha256": "5f969bb4c82a127c42a7c0fa7a2b14d3b773a45b79c537d280f497d704825d60"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/physical_slots.rs",
+      "blob": "17b12e98c26dee1701424062fe74fd37424de356",
+      "sha256": "cceb8e378ef759a31ce57eee3608382975302e457dd414d15e6d3295995e5c44"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/sector.rs",
+      "blob": "b86f6fafaf8da6398d0d15b6c0622d18623458be",
+      "sha256": "8240f23999b8189f15dff94e83cfce41034718bc99c02bd4a88cb399a1cfc67d"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/sector_path.rs",
+      "blob": "7bd5ed2bf497c30a1d1476d880bcbe2e7c074127",
+      "sha256": "f9e419c631b7b02195321353ec63194d3c248909f19101c39cb3e301c1404cf5"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/strict_json.rs",
+      "blob": "4f1e237eff418d30853b2c35f6671cfefe835154",
+      "sha256": "d7b280b1c6611a8b379047c90af471593c14d3bd9b8a41f8c98ef0ee202720f5"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/supply.rs",
+      "blob": "12c3a0aac67540ffd48584b1f190c4e211ec8b54",
+      "sha256": "146268a9f26375c891599a6000d316b819f421231dfb90c6b5fe7024e922daa3"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/supply_transfer.rs",
+      "blob": "a9913ab1abdfb3141dbe03e1e266922aa3b13c58",
+      "sha256": "7ddaba9589c1270015c526d27df01a597f938cf7e438b213fa84561de3e28b5e"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/trajectory.rs",
+      "blob": "ffbf018de8477cf8f28ff9dedf33aef1e5a746c7",
+      "sha256": "8f451f53b291cee73efb16843ac88eecb5868ba793d82cc2dcb0faab545c38fd"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/transfer.rs",
+      "blob": "8e27efba3bb3bfa3f35627f55ed183abf4d1a388",
+      "sha256": "7b2015bb039e41bea4079c24c1ac58b1b53c3901467cc4cb93f97c6359c2c896"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/verify.rs",
+      "blob": "35bd49eefe0fa6c1e1c04a6bbfa9efa9efb0b895",
+      "sha256": "a4099daa68fca5682b3501206174120e76f277ee2cdc88f4f4b587185a020077"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_day_tables/adapter.rs",
+      "blob": "37ef2f616b57d8d50daba61ec98912a7f6ae6f10",
+      "sha256": "111a84fa2db0a0c7970c73b160a90375f9c14510b7381765b1b8c25656e4629c"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_day_tables/mod.rs",
+      "blob": "805c060b8873e7333dcac07e0a502c236ff5e29a",
+      "sha256": "7f2667a926703282851ee3e206add621d5106cff75c0adae069baf3acadadfc3"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_destination_choice/mod.rs",
+      "blob": "4d803633705d7422b28a2edb1db8533d88676a66",
+      "sha256": "f7c49fefbf5c34d4c49823aa22ae2782201c22ae737daec8942ed65f85b697c6"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_feedback/campaign.rs",
+      "blob": "cf1214d6581ff6175d784f85ffd12dd7889b6663",
+      "sha256": "deaf009e18cb9ee1d3e1990459ba2f90cca619812bef4bafd1257eeae4e7d2dc"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_feedback/fit.rs",
+      "blob": "0dd8a08c0cb3a625e4326a0158912fb1fe50a58d",
+      "sha256": "208af3efff5a73ac799f07dffb9674cb4d4e91fc40bb66e5bc12366ae03d0333"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_feedback/input.rs",
+      "blob": "d9490253bf5ba781ab148a2e0654d0e14f94f077",
+      "sha256": "63028a6f2f1eb39f5358fc1963783248e2bf7c8be1924949bab01561ca50b056"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_joint_choice/certificate.rs",
+      "blob": "c494002bed50e01bd0c497459ff4dc61d0ad9226",
+      "sha256": "afe78f0ca9cd1b4299548123f2c1a666ed5bf05f14d9f55974cfbf45e0dbadf5"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_joint_choice/mod.rs",
+      "blob": "7de7b7bafdca678ffd576c5f4c485778a6c91e64",
+      "sha256": "6183a07d679d0c9edc08ba916e0c03968c0577583a173bc63fbbcd415c9c3fce"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_reports/epochs.rs",
+      "blob": "0d17c7738164854455d0563db58c9e38bb577d5e",
+      "sha256": "56411703147d845d5f51af5f26a816b8a794be740f7de5c22619711579dab8e9"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_reports/resources.rs",
+      "blob": "54932c9803edc5bec6e1e174e764255da077eac6",
+      "sha256": "4df08681b8cd61af338d0be6fa3d7aaf13b46fcfa86fb4568e50e2a8ca4bac7b"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_time_choice/mod.rs",
+      "blob": "ff7ba56f1741b15db162c05c3ea06ae524a710a6",
+      "sha256": "bf086e851fa4ec13d0ec907597e6bf9fa3162fa939f70188ea04fdb515ddefd5"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_time_choice/mode_audit.rs",
+      "blob": "9c391e4362cb0d42900488507cf0eba1ccb21490",
+      "sha256": "d78082440151cac34a4ca05bcff7b8ecfe77f29c71d1fb657436f76a1a44b8c0"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/access_summary.rs",
+      "blob": "0503b5ff0c776bce08c193a75e975f8428b14965",
+      "sha256": "eb30210ad307e2d3a14c6c76bac4d2ed36a14fd2e049b73ef84bbda9913c2d19"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/budget_summary.rs",
+      "blob": "6a8bd275f700fb8ece978635f13e36073f3134dc",
+      "sha256": "385c073d8e6090ad991f9937c865783f5c106dbd2fa7c865d61605842c432e34"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/checkpointability.rs",
+      "blob": "ee6944687a0bfc9a5d5a82516ec885bea11329d1",
+      "sha256": "8a9715be27ef8681d7ba556b8b238e929c3a05f78ca012bd61dff72a6fafc837"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/forward_score.rs",
+      "blob": "19688f32de3d6e1d4afad943207fe11d612a7557",
+      "sha256": "f8cbdae65093266cf1025ba885f06164f8c22d850a6f7a5cd4294643a9852c7e"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/g5_reference.rs",
+      "blob": "de179bafe87088bfd801a383ad550296f0277ac7",
+      "sha256": "f255ccc7fa6bd50555ce4d9ee335024967aabd5bd3638b009d85ae8a4a477f52"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/invariants.rs",
+      "blob": "e310e8cc49b8310b8b1241c333c530c6777e7817",
+      "sha256": "2731c843e6d479d5c5c9115ccdfba296a83a2005fc79e45c2e7a421eaf0cf89e"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/od.rs",
+      "blob": "c91c825543b0f4d6206373b3c0947a3762c31b72",
+      "sha256": "45e8ce8b127df28cab223125c511ef6292bb29c84113b2391f36afd13806d9a3"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/od_access.rs",
+      "blob": "5f6f06c54895e4d6bf676616431c253e6033bc91",
+      "sha256": "c115b19b5bd89538164f588934a8413ac981710d68eb6ecf0679652dafa15666"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/phase_summary.rs",
+      "blob": "f3be0b34229f01d3b9d3d446d5b9d644bf624744",
+      "sha256": "c485164158fdc4f9798648b440cd9d2950857347fb852d446a20709b60fe9764"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/r1_bottleneck.rs",
+      "blob": "18cf483841cf22f9d692c5cc943c278e5b335789",
+      "sha256": "ceba0afd93920c831136c77d3c28b993830eba7d96b438b2942e2efa484786e7"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/r1_metrics.rs",
+      "blob": "6538317988acb11962d36ca7c242e49f513220c1",
+      "sha256": "30b5210315b4221db94898c516b60da6df47eb7795ce5c4464fe415ea9402f63"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/r1_summary.rs",
+      "blob": "96aad3e7a36ba5b233094e9ccfbfb2691029ffd5",
+      "sha256": "99a0b68c79d751dc272bebfe764f61b2afa443baf274fb864d2a6ce19057fb48"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/routing_stats.rs",
+      "blob": "421dbe96e47f665c9f7c632831bbf707e820b6b3",
+      "sha256": "dd12bea17df53ebf09e5bfba21492a8a569dcbfeb009218359340301a798d778"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/routing_summary.rs",
+      "blob": "06e9b6d5c1dcee4421d254f231c1391788b9ebed",
+      "sha256": "ee3ef23e73fae8bbd31239d4e2033973902b7b5f044d95082bef5b02071a99a7"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_work_balance/day_audit.rs",
+      "blob": "73a787086fdae0dd31dcedcf95afca65bdee722c",
+      "sha256": "30792a4e2298a1ffc369e8784c47c643aa5f927ad7a53c1261cf82c1989c0d6e"
+    },
+    {
+      "path": "crates/metroflow-rust/src/causal.rs",
+      "blob": "4d263abcbae695aee09f85160ccfe4d1e9ad744c",
+      "sha256": "c5a9def0eda7dbbb21d162f6a5b09e0b3618d7276e0e24134525b56a9f67fd5a"
+    },
+    {
+      "path": "crates/metroflow-rust/src/causal_bottleneck.rs",
+      "blob": "3892a8ea268e2d675142e0bb07b0e22ba5ccc8e9",
+      "sha256": "893b1b0ee9d79d63e2149e4d6f0fbfbd45116b7e33e13ea098fd4173951bd1f8"
+    },
+    {
+      "path": "crates/metroflow-rust/src/causal_routing.rs",
+      "blob": "4055a15a1324a3a53333f3dbcb552d8031b8b230",
+      "sha256": "f30fd4bf84e89dba7a1757769aa11f65fb11826e2df38eacfe18d51946dda601"
+    },
+    {
+      "path": "crates/metroflow-rust/src/common.rs",
+      "blob": "49a0f90816885d9fd0c27211bafda6e2cbdc6bab",
+      "sha256": "811fc298f61a932a85f1a4ddb27eb6329b2ee8bc2cb5dc75538ba25062901aff"
+    },
+    {
+      "path": "crates/metroflow-rust/src/core_error.rs",
+      "blob": "3c675e68267bf662cebb96de640341a707e58d16",
+      "sha256": "5bfef68523ebb497303779c2c7853e2c4342b4c296a02362fa86749b5a80fbc9"
+    },
+    {
+      "path": "crates/metroflow-rust/src/edge.rs",
+      "blob": "e058f612e7544c600d0d2e488563932ff1d5ea9b",
+      "sha256": "2bc3f1d6434877ef34390a7f108caf834d5745bab30ab4de680241694514acad"
+    },
+    {
+      "path": "crates/metroflow-rust/src/extended_cost_wire.rs",
+      "blob": "61cc614380a22e189209720babd823ceee0ded40",
+      "sha256": "24317fe2411927eb965c7981bb3a2c7e36ec502ce2c2b6ca0b4b2937a759fa20"
+    },
+    {
+      "path": "crates/metroflow-rust/src/feedback_audit.rs",
+      "blob": "be09b0e9f8254cac9793469619e58d8a3f61a822",
+      "sha256": "9ce6cae5d77c0cf3f85618b2943aca8950fb4b2ef8ef0c28cc1736a968100cdd"
+    },
+    {
+      "path": "crates/metroflow-rust/src/flow.rs",
+      "blob": "5d55afb1d0912789461abc33df4c8fa295131f0b",
+      "sha256": "aa8ec2b0bef876184a9039f98d50ed54ec1472d82053f8e96c6868174c217fa9"
+    },
+    {
+      "path": "crates/metroflow-rust/src/frozen_city.rs",
+      "blob": "e88a0016ccf9a264a475b46ad3d689bb7377a9cd",
+      "sha256": "aa8f412f480069b431f4b1ff83d4e4cc08e214ec7458caa9a4588a2410398bfa"
+    },
+    {
+      "path": "crates/metroflow-rust/src/geometry_simd.rs",
+      "blob": "c3035f00cef89b3c0b299358b66a3bfe99413dea",
+      "sha256": "30557e51777ce8d01f474dbc705c4db99d3f74abc07002f15f9fd620c4035307"
+    },
+    {
+      "path": "crates/metroflow-rust/src/lagged_growth.rs",
+      "blob": "5e4ac5365a16882b834ec2e5003199ad4ec7f850",
+      "sha256": "28d0897897f5f9cd359545b33118fd37f4d67291fd998ac705b0ee07db5fc2e0"
+    },
+    {
+      "path": "crates/metroflow-rust/src/lib.rs",
+      "blob": "e4b37215f3d38110d2b7f546ad9fae102bb9b750",
+      "sha256": "abd9cb6d390ebf5cca5a28a22cbe3637cbed56fbedcb406d9de74862cc785629"
+    },
+    {
+      "path": "crates/metroflow-rust/src/marked_fifo.rs",
+      "blob": "8d07a50df9ee696ed5b0b1abc2fda85066c5a4ef",
+      "sha256": "6cb56c669cfbf588b2876a044b657a2a160fae0a78a03d74acad788f2bedc80d"
+    },
+    {
+      "path": "crates/metroflow-rust/src/next_epoch.rs",
+      "blob": "dc59898d83b067a529b48b2876790afa2bb48c57",
+      "sha256": "7284f9744724542c83f9d29dc5512502d0805f4620a920c7bba8cc2b457a93d3"
+    },
+    {
+      "path": "crates/metroflow-rust/src/optional_binding.rs",
+      "blob": "4d21d355be199820f5a79fc16ea61699a1fc2646",
+      "sha256": "4d7cac2664879c28936790ce922dceaa9dac36c9183cc026cd6dc26b17a2a0c7"
+    },
+    {
+      "path": "crates/metroflow-rust/src/phase_runtime.rs",
+      "blob": "a874fff55539bfc24492be6c08731fcbe12a9a1c",
+      "sha256": "cc1244e4c03a198a83574b166f0f6194e6922c37187abd12b8feeef6a7aea276"
+    },
+    {
+      "path": "crates/metroflow-rust/src/phase_window.rs",
+      "blob": "7f1d6db9fe6723fdb4f89872d61d450990ae39e2",
+      "sha256": "48e92a076bc6d46c7a6d28629c703e19304d05c6efba58b05d172dbcc76fd978"
+    },
+    {
+      "path": "crates/metroflow-rust/src/qim_access_audit.rs",
+      "blob": "fa0619fdd87da4bfdcd52fc86c33fa8b6464d8e4",
+      "sha256": "caf6ae49ab020f4d87d238ed34289689e551b1f17d4cb8de1716d95b10622abe"
+    },
+    {
+      "path": "crates/metroflow-rust/src/qim_access_audit/factorial.rs",
+      "blob": "c16e82d651f8041665826b8aaf026998e1bb7fcb",
+      "sha256": "938021ff8f562a945e096c1a3053ba62b0b77333b4a05317e55df118f6a9fa26"
+    },
+    {
+      "path": "crates/metroflow-rust/src/qim_access_audit/growth_pair.rs",
+      "blob": "9b3abb8161cffacef350dc48ecc431688d1d96aa",
+      "sha256": "3df449aa764dbe7a893b373ba8cd371809bea383eb8a39145b428c7e0292ceaa"
+    },
+    {
+      "path": "crates/metroflow-rust/src/qim_luti.rs",
+      "blob": "795b33c14645537656b353ac35a76ea951bf804d",
+      "sha256": "278bd776d3a8f25d44c5f1fdac71507cd11fa9570ba27640df92c2809425326d"
+    },
+    {
+      "path": "crates/metroflow-rust/src/qim_mm_prepare.rs",
+      "blob": "9aafa7e0dab8dd3e390fd13686bfead84b876289",
+      "sha256": "ebfe56006a2aa4ce8f57206fddcff9876a13ab045e575ef9b1e296f0a6422ec9"
+    },
+    {
+      "path": "crates/metroflow-rust/src/reroute.rs",
+      "blob": "3eb066cb77c3121d94c224ccd1467c355a3c4474",
+      "sha256": "89dc885b69c796dec9121e5a2991a06497a5505b1d8aa7c4a36bed7b0fba2a3d"
+    },
+    {
+      "path": "crates/metroflow-rust/src/restored_atlas.rs",
+      "blob": "a4a39b92dafa3622148456ad2fee2198da13d5b5",
+      "sha256": "44cd1d58e2ea2817ca008577c4a22ecd74bcad5eb4246ed225524624ebd91b88"
+    },
+    {
+      "path": "crates/metroflow-rust/src/routing.rs",
+      "blob": "876308c29d7cb8b195368858c2e769b31f23cf05",
+      "sha256": "c165c642ffc33071dd62abf5845d845aa0aed27cbe093af92451a4cf8aba364a"
+    },
+    {
+      "path": "crates/metroflow-rust/src/terrain_validation.rs",
+      "blob": "4ca95cffd5613564a0637629dcf2d685634ed491",
+      "sha256": "e1ad9cf141f1c3f101e610b5720444a630bae146272c2069656ed968a25c6a6e"
+    },
+    {
+      "path": "crates/metroflow-rust/src/transit_plan.rs",
+      "blob": "699e20915cc605044cc39ad8f0c450cfee3db890",
+      "sha256": "89e15082a3b7173b39bbbba8d8f0fe0ce58b52b758743a59255df53dca58f00e"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_akm.rs",
+      "blob": "4b3c2cfa9dca6d77414569d19b91023865062a57",
+      "sha256": "10e6dceec79ddd7de3e7fde6aedaf77688504d542bd7ceefa2173d9762c7f650"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_akm_engine.rs",
+      "blob": "de819b54f19a8d7073ad66f4a85e465a8d797d29",
+      "sha256": "7301398b359e55d6fc3985f059e9a733857098f80ee1ea2085465d60d1d89dc8"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_akm_interface.rs",
+      "blob": "659b23d8e525f0cc41a489a0b051b0c1c61a9b4f",
+      "sha256": "185e705f75cbf481cb6aad4f651897f8903302cb525bf39d682d96bd942516c1"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_area.rs",
+      "blob": "7e43d1135ac7aff4d927f74d96f036d1833830de",
+      "sha256": "ca55b33678f3e68da044f7b703ee6bd06b88440b5b1b548eb651e26d31f761c3"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_calendar.rs",
+      "blob": "91bebaa39c3a76f2ed48935bb1d4e23d6a0ab23d",
+      "sha256": "bdb491e80999769b46847fa13bd45a3481bbb546b2e213a19d734d368bf580f3"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_e8_prefix.rs",
+      "blob": "23b3ca9bb8c1289c13a1bea355b8e03908feca58",
+      "sha256": "991b4b316f68f56a0ee67117e034264c05c873b18b2a47637150c044bf6ac388"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_e8_resident.rs",
+      "blob": "2dd1cabd3edab40bf08c9c3d73c78a1d0eedcaac",
+      "sha256": "f9200aecdfaed8b76177a136e6552eb796bba46e1d3f11a158fdddfc98bf02fd"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_engine.rs",
+      "blob": "4ed65677681afe7b7e09f464d66893857cc8a213",
+      "sha256": "c8f63bb3391f82dd8b8157b8d327089274a460f3c0748ac1c4e5684a85171fb9"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_event_blocks.rs",
+      "blob": "608f6ec1f5a3703676d4fc9b1a6452ded2a7ecd0",
+      "sha256": "962b6f4392948711cc3675da18078d2a64a7c5579645f5103f7fc2e64790aa29"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_history.rs",
+      "blob": "bf8abe94c6c263ac59ba62e96c05b30bc85eed72",
+      "sha256": "ea8d02a2fdc3178b92ea1849183414f829737e8b926b90eb36041415ed99fa7c"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_journey.rs",
+      "blob": "7416ab583491ba73dc506868abc3f1e0a039c6dc",
+      "sha256": "160e1465edf83f5e937cf70a91435ca6627f63ef2a6fadfb2d5291450241d7ee"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_journey_retained_event_tests.rs",
+      "blob": "eb89d604ba8eb9c8ee06c4ef8f584f178e700c57",
+      "sha256": "b6679a090e2f14d5664acd99253255e42877f8076360269d6094ac199029c344"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_kcmb.rs",
+      "blob": "8b2ab9bbe275011b6ac63398a0bced573df01f5d",
+      "sha256": "d11b4d74b5df4336d49317665911906cee51061411d0929192fcec4895788275"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_kcmb_node.rs",
+      "blob": "cfbcea3bb75762bb203074070e3985c4af5af9d0",
+      "sha256": "d1901735a019fa24311fe458a93c3e1ac334006aa526e2679b15c4af09ff4a0c"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_lineage_shadow.rs",
+      "blob": "59572af9b6800bb45d0d6cd9e232854398d4c46e",
+      "sha256": "0757e56ea52a52601717baee6c30d75f8628f3ac99546b9707f84e90045adf42"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_moment_dict.rs",
+      "blob": "3997d770a639a780c6ab7903f1f02797c699b21f",
+      "sha256": "e9beda8a9bb16a2783ef93c5f437bd97ac0e9ae28133626b2ab49d979d38a041"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_parallel.rs",
+      "blob": "50d90b9bf7a95e4f129d9c20a78927ac030eff26",
+      "sha256": "b3dc15fc57dceef74436dba1ce0a5909fd8e05194dd32f9564d89a3953aca21d"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_prepare_city.rs",
+      "blob": "eddeff21e17b17574e714f2f2d6ebe16a700283a",
+      "sha256": "b7e82ed87fdc92c4a91fe47b169c70da86d01561a1f8b021726e4dc4d1c23d50"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_qim_engine.rs",
+      "blob": "17fa123916fc0ed176061fb59c7f975928ee140d",
+      "sha256": "c65967b398811271eee23733338db5624e65cf184105f89615c5182a113720c1"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_qim_event_pass.rs",
+      "blob": "14f4e9eeeb267bc8631017f1ddd6b63d15bbdc64",
+      "sha256": "6e81cd72fabc8c8e47c0348d809c4bfbba7bf901343f62d3b92eaf05853e69d9"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_qim_live_transfer.rs",
+      "blob": "692efc062ebe924b0c710cd65e06cc17308f4180",
+      "sha256": "86b5b9a4ce47ed4fa2620be2719271ab7af21f0337a6db63437d339b73d78bbf"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_qim_mm.rs",
+      "blob": "14bc3d5823a9533146cd87ea8710c1222c6dac6a",
+      "sha256": "eb1790954bde5cd6c2b0285460f1d89e81d4cdd271f8f38a8b3242177cb5fab1"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_qim_road.rs",
+      "blob": "06b8e81f41f56199c754681df4b9a5b8711e5fd0",
+      "sha256": "932eabd92de70ab0f15de0200c2ef60e4526cca7654fbfa467c793971d634494"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_qim_route.rs",
+      "blob": "25a072b5bacd703a690e15f3974c4e5f550fde3c",
+      "sha256": "ccf0886aceaad26d609e343a98b998ea5a6532c12f3187ea825c5ef00ae625cd"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_qim_snapshot.rs",
+      "blob": "3f60ec0ebf1cff14ee6643c13ad383b65a8b1079",
+      "sha256": "a4080e9acbe31f2518825ef70417c4a9d8ab18f6f71313461a65129e798502ee"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_qim_traversal_cache.rs",
+      "blob": "4767bcd34592e5572f0c7104a8bd2bf19cd7fe7e",
+      "sha256": "e14f7972e06329f280ee20b571354e07ca93eec686ebebcdfe95d57d7aab12e8"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_rank_projection.rs",
+      "blob": "ad365ff10bb0e3d570f3232ff3df3a8af06545da",
+      "sha256": "02a748eb7683541f31c7782cf132f2d35a3c9f7aff1289efbd26c0ecc8619ddb"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_ready_rank.rs",
+      "blob": "279604bf3b67338bb7fd8ca343701e2366c21bac",
+      "sha256": "7d307de740aef2887dc7bb940ea2c3ece5c56466fcaa2d98beaf150ec0c7f91b"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_ref_blocks.rs",
+      "blob": "f2f8a13236b9a1a4058c326fbbe8bd68460d6503",
+      "sha256": "2027e1f855236d020ab1306700f52f23451c442ba39ca70ef1d8a27c9a823927"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_road.rs",
+      "blob": "6355fb923f04c0943315d70dae89d78786f614ca",
+      "sha256": "faebc585dbc40646312179bcf08abb3a275ef2363655e605f7a1747a8a9e2bbd"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_routing.rs",
+      "blob": "c1a9313d728cfafaa3ce4ede7e62119a040c8816",
+      "sha256": "d44a010952f3efab377799893cc1661f72907112b3073dacf1c7b75ce9326b94"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_served_view.rs",
+      "blob": "23c39d1fb2e0e2aeb1ddbc5ea4fcc4dd3ddfcd9e",
+      "sha256": "7ce3914ac69f96d0c2f7f5166f4fc53f5468a3439198507914d3489b10e29caf"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_served_view_bench.rs",
+      "blob": "d17358b6a545f140f0cc1b19fedcd5fba38c4683",
+      "sha256": "41936f5ef19d54da3373a41670445478e50e65c7746a5a7ee2ffca660247a21a"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_served_view_tests.rs",
+      "blob": "0b77e904f41d7c8291f4b14e91314916e1b1813f",
+      "sha256": "e7a70c3f27fd49ed11492e8199d65a588598c7b75381fb2258b17cc8b80e767e"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_stage.rs",
+      "blob": "6cee3ba4b320417d4b8026f249476400779a250b",
+      "sha256": "5218b35ac9f05e2bfabeea3d552f38168feef5bc366864d6147a441563cae8d3"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_timed_incoming.rs",
+      "blob": "6a829571299a7844a35dc92757417b4a5455d152",
+      "sha256": "dee1835e5d307270305d0822b95ca6bbf456ce70cadd3a41a028c01f0f998ce2"
+    },
+    {
+      "path": "crates/metroflow-rust/src/v1_trace.rs",
+      "blob": "e240e563ed72e8c1fa99952f244db567fa2ad3dd",
+      "sha256": "7dd66692770259b39d68c1b94344fefd916c293ff782d69890669892ac37bd6f"
+    }
+  ],
+  "workspace_inputs_sha256": {
+    "Cargo.lock": "0c8ae646f5613227d63a45bc25ed1b16998bc14385de125dfaf8e07444d1fb24",
+    "Cargo.toml": "03f14464f927f071b70187fcef1be37996b7755624afaf6c56edc6ea0f13bc50"
+  },
+  "passed": true,
+  "scope": "Each recorded source byte is present in the exact pushed C05 Git tree; compiled producer binary is separately pinned in C05/binary_lock.json."
+}

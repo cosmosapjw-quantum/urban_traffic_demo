@@ -384,17 +384,25 @@ mod tests {
         let t = Temp::new("spawn-failure");
         let error = failed_spawn(&t.0).unwrap_err();
         assert_eq!(error.kind(), io::ErrorKind::NotFound);
-        let a = try_in(&t.0.join("physical_slots"), Instant::now())
-            .unwrap()
-            .unwrap();
-        let b = try_in(&t.0.join("physical_slots"), Instant::now())
-            .unwrap()
-            .unwrap();
-        assert_ne!(a.index, b.index);
+        // Parallel tests may fork while this thread owns a CLOEXEC descriptor.
+        // That child releases its inherited copy at exec, not at our RAII drop.
+        // Require bounded eventual release, then hold both leases together;
+        // an actual leaked descriptor still fails the fixed test deadline.
+        let mut released = Vec::new();
+        wait_for(|| {
+            while released.len() < LIMIT {
+                match try_in(&t.0.join("physical_slots"), Instant::now()).unwrap() {
+                    Some(slot) => released.push(slot),
+                    None => break,
+                }
+            }
+            released.len() == LIMIT
+        }, "spawn-failure descriptors did not release").unwrap();
+        assert_ne!(released[0].index, released[1].index);
         assert!(try_in(&t.0.join("physical_slots"), Instant::now())
             .unwrap()
             .is_none());
-        drop((a, b));
+        drop(released);
     }
 
     #[test]

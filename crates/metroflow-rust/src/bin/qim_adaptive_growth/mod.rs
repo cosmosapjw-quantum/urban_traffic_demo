@@ -603,3 +603,5 @@ pub fn full_q04_fixtures_run(a:&[String])->R<()> {
 
 pub fn full_q04_verify_run(a:&[String])->R<()> {full_verify::run(a)}
 pub fn full_q04_parity_run(a:&[String])->R<()> {full_parity::run(a)}
+
+pub fn full_q04_completion_run(a:&[String])->R<()> { supply::full_q04_completion_run(a) }

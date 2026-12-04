@@ -1,0 +1,11 @@
+# Recheck of the actual null common-reference declaration
+
+Date: 2026-12-04. Source/data review only; this reviewer launched no verification or physical run.
+
+Actual native C05 suite envelopes at campaign_v2/witness_h0a1/job.json, witness_h1a0/job.json and witness_h1a1/job.json were read and all contain common_reference_epoch:null under the frozen v2 contract. The producer resolves that explicit null to the same campaign's H0A0 epoch0. The earlier alias and effects consumers required a non-null path and would reject these valid inputs.
+
+Root's corrected full_verify.rs SHA256 is 27b242cb60c98aa417afde59b366505de28c8ecdb4e82ab47259d01dbda61fca. Corrected full_verify_alias.rs SHA256 is 1cd71c59a4d3d8588735a8077c894de1394b1a9536e9ce3257d2e404a1ce3810. Both use the shared declared_reference helper. It accepts explicit null as the supplied immutable same-campaign default, accepts a nonempty declared path subject to the existing canonical equality check, and rejects missing, empty or non-string declarations. The complete checkpoint reference, source hash, service/work anchor and calibrated parameter checks remain in place. No reference is reanchored or waived.
+
+The native regression actual_null_common_reference_uses_only_the_frozen_same_campaign_default reports ok in build/c06_complete_test2.log (SHA256 be5298390ea2a6fc47c61a40d0dcda509bd34a1eece3a61f87b7dbcaf98959e6). The overall run in that log is not PASS: it records138 passed,1 failed,1 intentionally ignored helper; the unrelated failure is physical_slots_spawn_failure_releases_all_parent_descriptors at physical_slots.rs:392. This distinction is preserved.
+
+For the planned actual old-consumer RED control, frozen C05 full_verify.rs at8a08cf57a9182578226ff66bd162f48ce9f0bc3c331ea32f8a0b1c310279c726 calls witness_inputs before coarse-effect calculation, coarse_effects.json output and every fine-grid launch. With otherwise valid complete witness data it reaches H0A1 epoch0 and rejects string(null). The expected wrapper artifact is verification_failed.json; no fine_input_* directory or engine process should be created. Verify the intended error and scope rather than counting a different earlier source error as this control. The corrected consumer is a scientific GREEN control only if its independent numerical predicates also pass. Neither control has been launched by this reviewer.
