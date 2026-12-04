@@ -1,0 +1,111 @@
+{
+  "schema": "metroflow-q04-causal-departure-routing-implementation-v1",
+  "status": "IMPLEMENTATION_VERIFIED_SCOPED",
+  "repo": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+  "authorized_base_head": "0b7076e9a2a57f5e67bc54a7512c53d0cd05d27b",
+  "observed_head_after_tests": "13d232e77512ee37be015d4e7ffef1d79d4317ea",
+  "production_files": {
+    "crates/metroflow-rust/src/v1_qim_engine.rs": "c65967b398811271eee23733338db5624e65cf184105f89615c5182a113720c1",
+    "crates/metroflow-rust/src/v1_qim_route.rs": "ccf0886aceaad26d609e343a98b998ea5a6532c12f3187ea825c5ef00ae625cd"
+  },
+  "patch_sha256": "219bed3d2b926adb53fceeb118a8c38e85f2d4b19d549b2a773e64567a6b75ae",
+  "test_executable": {
+    "path": "/home/cosmosapjw/metroflow_q04_native_economy_target_20261204/debug/deps/_metroflow_rust-3a82f89609a9edb2",
+    "sha256": "bf4967a2b417cf2adc2f689e867ee58b4a183c5af55de2b7b80db44bb49a2038"
+  },
+  "runs": [
+    {
+      "name": "red",
+      "command": "env CARGO_TARGET_DIR=/home/cosmosapjw/metroflow_q04_native_economy_target_20261204 CARGO_BUILD_JOBS=2 RAYON_NUM_THREADS=1 cargo test --manifest-path /home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/Cargo.toml --lib qim_anchor_route_ -- --nocapture --test-threads=1",
+      "exit_code": 101,
+      "passed": 0,
+      "failed": 5,
+      "log": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/red.log",
+      "resources": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/red.time",
+      "exit_file": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/red.exit"
+    },
+    {
+      "name": "green_attempt1",
+      "command": "env CARGO_TARGET_DIR=/home/cosmosapjw/metroflow_q04_native_economy_target_20261204 CARGO_BUILD_JOBS=2 RAYON_NUM_THREADS=1 cargo test --manifest-path /home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/Cargo.toml --lib qim_anchor_route_ -- --nocapture --test-threads=1",
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "log": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/green_attempt1.log",
+      "resources": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/green_attempt1.time",
+      "exit_file": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/green_attempt1.exit"
+    },
+    {
+      "name": "green_final",
+      "command": "env CARGO_TARGET_DIR=/home/cosmosapjw/metroflow_q04_native_economy_target_20261204 CARGO_BUILD_JOBS=2 RAYON_NUM_THREADS=1 cargo test --manifest-path /home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/Cargo.toml --lib qim_anchor_route_ -- --nocapture --test-threads=1",
+      "exit_code": 0,
+      "passed": 9,
+      "failed": 0,
+      "log": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/green_final.log",
+      "resources": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/green_final.time",
+      "exit_file": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/green_final.exit"
+    },
+    {
+      "name": "legacy_anchor",
+      "command": "env CARGO_TARGET_DIR=/home/cosmosapjw/metroflow_q04_native_economy_target_20261204 CARGO_BUILD_JOBS=2 RAYON_NUM_THREADS=1 cargo test --manifest-path /home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/Cargo.toml --lib qim_anchor_clock_ -- --nocapture --test-threads=1",
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0,
+      "log": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/legacy_anchor.log",
+      "resources": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/legacy_anchor.time",
+      "exit_file": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/legacy_anchor.exit"
+    },
+    {
+      "name": "legacy_event",
+      "command": "env CARGO_TARGET_DIR=/home/cosmosapjw/metroflow_q04_native_economy_target_20261204 CARGO_BUILD_JOBS=2 RAYON_NUM_THREADS=1 cargo test --manifest-path /home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/Cargo.toml --lib qim_event_clock_ -- --nocapture --test-threads=1",
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "log": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/legacy_event.log",
+      "resources": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/legacy_event.time",
+      "exit_file": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/legacy_event.exit"
+    },
+    {
+      "name": "legacy_preview",
+      "command": "env CARGO_TARGET_DIR=/home/cosmosapjw/metroflow_q04_native_economy_target_20261204 CARGO_BUILD_JOBS=2 RAYON_NUM_THREADS=1 cargo test --manifest-path /home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/Cargo.toml --lib qim_preview_storage_ -- --nocapture --test-threads=1",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "log": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/legacy_preview.log",
+      "resources": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/legacy_preview.time",
+      "exit_file": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/legacy_preview.exit"
+    },
+    {
+      "name": "legacy_route",
+      "command": "env CARGO_TARGET_DIR=/home/cosmosapjw/metroflow_q04_native_economy_target_20261204 CARGO_BUILD_JOBS=2 RAYON_NUM_THREADS=1 cargo test --manifest-path /home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/Cargo.toml --lib v1_engine::v1_qim_engine::v1_qim_route::tests:: -- --nocapture --test-threads=1",
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0,
+      "log": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/legacy_route.log",
+      "resources": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/legacy_route.time",
+      "exit_file": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/routing_impl/legacy_route.exit"
+    }
+  ],
+  "final_unique_scoped_tests_passed": 23,
+  "diff_check": "PASS",
+  "old_model_identity_and_wire": "unchanged for previously admitted configurations; scoped historical regressions passed",
+  "boundary_domain": "clock=anchors;routing=dynamic;enroute=off",
+  "physical_phase": [
+    "refresh from committed left state",
+    "sample due OD/access",
+    "settle road outputs",
+    "close same-time heap and choose Offer routes",
+    "settle offered atoms"
+  ],
+  "checkpoint": "existing QIMROUT2 retained; strict <T diagnostic OD/access cursor reconstruction only in new domain; no new modeled fields",
+  "public_api": "qim_spec_binding(&serde_json::Value, &str) -> CoreResult<serde_json::Value>",
+  "limitations": [
+    "No full-city campaign executed by this implementation agent",
+    "No Q04 COMPLETE claim",
+    "No enroute-on support",
+    "Cross-grid test equality is fixture-scoped; real-city original observation tolerances still apply",
+    "OD/access past diagnostic rows are not checkpointed; cursor preserves future suffix only",
+    "Checkpoint-byte corruption is an input-adversarial test, not a source-code mutation campaign"
+  ],
+  "git_mutations_by_agent": false,
+  "full_city_runs_by_agent": 0
+}

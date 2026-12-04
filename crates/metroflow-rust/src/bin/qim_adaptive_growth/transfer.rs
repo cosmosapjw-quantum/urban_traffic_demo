@@ -152,6 +152,18 @@ pub fn transfer(
     prior_rate: f64,
     next_rate: f64,
 ) -> R<Value> {
+    transfer_impl(old, fresh, day, prior_rate, next_rate, false)
+}
+/// Full-Q04 extension: round mandatory aggregate quotas explicitly for arbitrary
+/// integer population, preserving legacy fixed-increment transfer unchanged.
+pub fn transfer_q04(old: &Value, fresh: &mut Value, day: &str, prior_rate: f64, next_rate: f64) -> R<Value> {
+    transfer_impl(old, fresh, day, prior_rate, next_rate, true)
+}
+fn mandatory_quota(pop: f64, j: f64, w: f64, s: f64, share: f64, quantize: bool) -> (f64, f64) {
+    let (work, school) = ((w * pop).min(j), share * (s * pop).min(j));
+    if quantize { (work.round(), school.round()) } else { (work, school) }
+}
+fn transfer_impl(old: &Value, fresh: &mut Value, day: &str, prior_rate: f64, next_rate: f64, quantize_mandatory: bool) -> R<Value> {
     for k in [
         "link_ids",
         "route_arcs",
@@ -202,20 +214,20 @@ pub fn transfer(
     )?;
     let j = b.target("work")?.4;
     let continuous = |p: f64, r: f64| (p * r).min(j - school_share * f64::min(s * p, j));
-    // This slice uses integer aggregate school and work quotas. Explicitly
-    // quantize discretionary participation before hierarchical sampling.
-    for pop in [p, pn] {
-        for x in [f64::min(w * pop, j), school_share * f64::min(s * pop, j), j] {
-            require(
-                (x - x.round()).abs() <= 1e-8,
-                "noninteger work/school quota not in quantized slice",
-            )?;
+    // Historical mode admits only already integer mandatory quotas. Full-Q04
+    // quantizes each aggregate first, then uses the integer shared service cap.
+    if quantize_mandatory {
+        require([p,pn,j].iter().all(|x| x.is_finite() && *x >= 0. && x.fract() == 0. && *x <= (1u64<<53) as f64), "integer population/stock for Q04 quota")?;
+    } else {
+        for pop in [p, pn] {
+            for x in [f64::min(w * pop, j), school_share * f64::min(s * pop, j), j] {
+                require((x-x.round()).abs() <= 1e-8, "noninteger work/school quota not in quantized slice")?;
+            }
         }
     }
-    let demand = |p: f64, r: f64| {
-        (p * r)
-            .round()
-            .min((j - school_share * f64::min(s * p, j)).round())
+    let demand = |pop: f64, r: f64| {
+        let (_, school) = mandatory_quota(pop, j, w, s, school_share, quantize_mandatory);
+        (pop*r).round().min((j-school).round())
     };
     let requested = (pn * next_rate).round();
     let old_d = demand(p, prior_rate);
@@ -230,22 +242,21 @@ pub fn transfer(
         (d - dc).abs() <= 0.5 + 1e-8,
         "discrete participation residual",
     )?;
-    let bw = b.target("work")?.3;
-    let school = school_share * f64::min(s * pn, j);
-    require(
-        (bw - f64::min(w * pn, j)).abs() <= 1e-7,
-        "work cap mismatch",
-    )?;
+    let work_continuous = f64::min(w * pn, j);
+    let school_continuous = school_share * f64::min(s * pn, j);
+    require((b.target("work")?.3-work_continuous).abs() <= 1e-7, "work cap mismatch")?;
     if school_share > 0. {
-        require(
-            (b.target("school")?.3 - school).abs() <= 1e-7,
-            "school demand mismatch",
-        )?;
+        require((b.target("school")?.3-school_continuous).abs() <= 1e-7, "school demand mismatch")?;
     }
-    require(
-        bw + school + d <= pn + 1e-8 && w * pn + school + requested <= pn + 1e-8,
-        "total participation exceeds population",
-    )?;
+    let (bw, school) = mandatory_quota(pn, j, w, s, school_share, quantize_mandatory);
+    let requested_work = if quantize_mandatory { (w*pn).round() } else { w*pn };
+    require((bw-work_continuous).abs() <= 0.5+1e-8 && (school-school_continuous).abs() <= 0.5+1e-8, "mandatory quota quantization bound")?;
+    if quantize_mandatory {
+        let (aw, asc) = mandatory_quota(p,j,w,s,school_share,true);
+        require((a.target("work")?.3-aw).abs() <= 1e-7, "prior rounded work quota")?;
+        if school_share > 0. { require((a.target("school")?.3-asc).abs() <= 1e-7, "prior rounded school quota")?; }
+    }
+    require(bw+school+d <= pn+1e-8 && requested_work+school+requested <= pn+1e-8, "total participation exceeds population")?;
     require(a.targets.len() == b.targets.len(), "target support changed")?;
     let ids: BTreeMap<&str, usize> = b
         .labels
@@ -278,6 +289,10 @@ pub fn transfer(
         t.1 = ix;
         if name == "\"service\"" {
             t.3 = d;
+        } else if quantize_mandatory && name == "\"work\"" {
+            t.3 = bw;
+        } else if quantize_mandatory && name == "\"school\"" {
+            t.3 = school;
         }
     }
     let mut modes = b.modes.clone();
@@ -329,8 +344,8 @@ pub fn transfer(
         choices.push((remap(*h)?, remap(*g)?, row));
     }
     choices.sort_by_key(|r| (r.0, r.1));
-    let stationary = usize::from(w * pn + school + requested < pn - 1e-8)
-        + usize::from(w * pn > bw + 1e-8)
+    let stationary = usize::from(requested_work + school + requested < pn - 1e-8)
+        + usize::from(requested_work > bw + 1e-8)
         + usize::from(requested > d + 1e-8);
     for h in &mut b.homes {
         h.2 = stationary;
@@ -356,7 +371,7 @@ pub fn transfer(
         "growth capacity theorem residual",
     )?;
     Ok(
-        json!({"population_before":p,"population_after":pn,"stock":j,"work":bw,"school":school,"service":d,"service_requested":requested,"service_requested_continuous":pn*next_rate,"service_continuous":dc,"service_quantization_delta":d-dc,"service_cap_loss":requested-d,"rate_before":prior_rate,"rate_after":next_rate,"service_mechanical_delta":intermediate-old_d,"service_rate_delta":d-intermediate,"service_total_delta":d-old_d,"T_old":t_old,"T_new":t_new,"row_bound":row_bound,"coarse_bound":coarse_bound,"transferred_rows":choices.len()}),
+        json!({"mandatory_quota_mode":if quantize_mandatory {"q04-rounded-aggregate-v1"} else {"legacy-integer-slice"},"work_continuous":work_continuous,"school_continuous":school_continuous,"work_quantization_delta":bw-work_continuous,"school_quantization_delta":school-school_continuous,"population_before":p,"population_after":pn,"stock":j,"work":bw,"school":school,"service":d,"service_requested":requested,"service_requested_continuous":pn*next_rate,"service_continuous":dc,"service_quantization_delta":d-dc,"service_cap_loss":requested-d,"rate_before":prior_rate,"rate_after":next_rate,"service_mechanical_delta":intermediate-old_d,"service_rate_delta":d-intermediate,"service_total_delta":d-old_d,"T_old":t_old,"T_new":t_new,"row_bound":row_bound,"coarse_bound":coarse_bound,"transferred_rows":choices.len()}),
     )
 }
 pub fn total(v: &Value) -> R<f64> {
@@ -418,6 +433,27 @@ mod tests {
                 assert!(x.round().min(c) <= c);
             }
         }
+    }
+    #[test]
+    fn q04_arbitrary_integer_population_preserves_quota_bounds() {
+        for pop in 103_000..103_041 {
+            for (w,service,share) in [(0.5,0.2,0.25),(0.1,0.4,0.)] {
+                let p=pop as f64; let j=40_000.;
+                let (work,school)=mandatory_quota(p,j,w,service,share,true);
+                assert_eq!(work.fract(),0.); assert_eq!(school.fract(),0.);
+                assert!((work-(w*p).min(j)).abs()<=0.5);
+                assert!((school-share*(service*p).min(j)).abs()<=0.5+1e-9);
+                for rate in [service*(1.-share)/2.,service*(1.-share),1.5*service*(1.-share)] {
+                    let request=(p*rate).round(); let quota=request.min(j-school);
+                    let continuous=(p*rate).min(j-share*(service*p).min(j));
+                    assert!(quota.fract()==0. && quota+school<=j);
+                    assert!((quota-continuous).abs()<=0.5+1e-9);
+                    assert!(work+school+quota<=p);
+                }
+            }
+        }
+        assert_eq!(mandatory_quota(103_010.,40_000.,0.5,0.2,0.25,true),(40_000.,5_151.));
+        assert_eq!(mandatory_quota(103_010.,40_000.,0.5,0.2,0.25,false),(40_000.,5_150.5));
     }
     #[test]
     fn rate_bounds() {

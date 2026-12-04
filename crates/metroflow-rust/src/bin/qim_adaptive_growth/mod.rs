@@ -5,7 +5,11 @@ mod supply;
 mod verify;
 mod gridrank;
 mod nodewait;
-use super::{read, write, R};
+mod strict_json;
+mod full_response;
+mod full_q04;
+use super::{write, R};
+use strict_json::read;
 use _metroflow_rust::{
     frozen_city::Matrix,
     qim_access_audit::{scan_with_calendar, CalendarCheck},
@@ -112,6 +116,9 @@ impl Runner {
         Ok(Self { bin, hashes })
     }
     fn launch(&self, bin: &str, args: &[String], stem: &Path, access: Option<&Path>) -> R<Value> {
+        self.launch_env(bin, args, stem, access, &[])
+    }
+    fn launch_env(&self, bin: &str, args: &[String], stem: &Path, access: Option<&Path>, observations: &[(&str, String)]) -> R<Value> {
         let exe = self.bin.join(bin);
         require(file_sha(&exe)? == self.hashes[bin], "binary changed")?;
         let usage = stem.with_extension("rusage");
@@ -144,7 +151,14 @@ impl Runner {
                 .env("METROFLOW_QIM_CHOICE_OBSERVE", "1")
                 .env("METROFLOW_QIM_DEST_OBSERVE", "1");
         }
-        let status = c.status()?;
+        for (key, value) in observations {
+            require(matches!(*key, "METROFLOW_QIM_TRIP_TABLE" | "METROFLOW_QIM_TRIP_CELLS"), "unapproved observation setting")?;
+            c.env(key, value);
+        }
+        let started_unix_ns = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_nanos();
+        let mut child = c.spawn()?;
+        let child_pid = child.id();
+        let status = child.wait()?;
         let wall = t.elapsed().as_secs_f64();
         let u = fs::read_to_string(&usage)?;
         let rss = u
@@ -153,7 +167,7 @@ impl Runner {
             .and_then(|s| s.parse::<u64>().ok())
             .unwrap_or(u64::MAX / 1024)
             .saturating_mul(1024);
-        let rec = json!({"bin":bin,"sha256":self.hashes[bin],"args":args,"exit":status.code(),"wall_s":wall,"peak_rss_bytes":rss});
+        let rec = json!({"bin":bin,"sha256":self.hashes[bin],"args":args,"exit":status.code(),"wall_s":wall,"peak_rss_bytes":rss,"observation_environment":observations,"child_pid":child_pid,"started_unix_ns":started_unix_ns});
         write(&stem.with_extension("execution.json"), &rec)?;
         require(
             status.success() && wall <= 7200. && rss <= CAP && file_sha(&exe)? == self.hashes[bin],
@@ -165,6 +179,10 @@ impl Runner {
         Ok(rec)
     }
     fn day(&self, man: &Path, mm: &Path, dir: &Path, end: u64, full: bool) -> R<Value> {
+        self.day_spec(man, mm, dir, end, full, SPEC)
+    }
+    fn day_spec(&self, man: &Path, mm: &Path, dir: &Path, end: u64, full: bool, spec: &str) -> R<Value> {
+        require(!spec.contains(";mm="), "day_spec binds its own multimodal input")?;
         fs::create_dir(dir)?;
         let a = dir.join("access_0.json");
         let args = vec![
@@ -176,9 +194,12 @@ impl Runner {
             } else {
                 String::new()
             },
-            format!("{SPEC};mm={}", path(mm)?),
+            format!("{spec};mm={}", path(mm)?),
         ];
-        self.launch(ENGINE, &args, &dir.join("run"), full.then_some(a.as_path()))
+        let observations = if spec.split(';').any(|x| x == "routing=dynamic") {
+            vec![("METROFLOW_QIM_TRIP_TABLE", path(&dir.join("trips.csv"))?), ("METROFLOW_QIM_TRIP_CELLS", "1586".to_owned())]
+        } else { Vec::new() };
+        self.launch_env(ENGINE, &args, &dir.join("run"), full.then_some(a.as_path()), &observations)
     }
 }
 fn path(p: &Path) -> R<String> {
@@ -194,6 +215,13 @@ struct Source {
 }
 impl Source {
     fn read(dir: &Path, r: &Runner, case: &str) -> R<Self> {
+        Self::read_checked(dir, r, case, None, 5.)
+    }
+    fn read_spec(dir: &Path, r: &Runner, case: &str, spec: &str, step_s: f64) -> R<Self> {
+        Self::read_checked(dir, r, case, Some(spec), step_s)
+    }
+    fn read_checked(dir: &Path, r: &Runner, case: &str, expected_spec: Option<&str>, step_s: f64) -> R<Self> {
+        require(step_s.is_finite() && step_s > 0., "expected physical grid")?;
         let mp = dir.join("balanced/manifest.json");
         let xp = dir.join("balanced/mm.json");
         let dp = dir.join("day/day.json");
@@ -212,7 +240,7 @@ impl Source {
                 && day["multimodal"]["input_identity"] == mm["identity"]
                 && spec.rsplit_once(";mm=").map(|x| x.1) == mm["identity"].as_str()
                 && num(&day["time_s"])? == 86400.
-                && num(&day["step_s"])? == 5.
+                && num(&day["step_s"])? == step_s
                 && num(&day["threads"])? == 1.
                 && day["python_runtime_dependency"] == "none"
                 && access["binding"]["city_identity"] == mm["city_identity"]
@@ -226,6 +254,11 @@ impl Source {
                 && access["full"]["choice_by_purpose_hour"] == day["qim_choice_by_purpose_hour"],
             "day/access binding",
         )?;
+        if let Some(expected) = expected_spec {
+            require(!expected.contains(";mm="), "source spec binds its own multimodal input")?;
+            let binding = _metroflow_rust::qim_spec_binding(&m, &format!("{expected};mm={}", path(&xp)?)).map_err(|e| e.to_string())?;
+            require(day["run_spec"] == binding["run_spec"] && day["model_identity"] == binding["model_identity"] && m["static"]["identity"] == binding["manifest_static_identity"] && mm["city_identity"] == binding["city_identity"], "typed physical law binding")?;
+        }
         let audit = scan_with_calendar(dir, 1, CalendarCheck::Intrinsic)?;
         require(
             audit.records == 1 && audit.violations == 0,
@@ -527,3 +560,5 @@ pub fn gridrank_run(a:&[String])->R<()> {gridrank::run(a)}
 pub fn grid_intervals(a:&[String])->R<()> {gridrank::intervals(a)}
 
 pub fn nodewait_run(a: &[String]) -> R<()> { nodewait::run(a) }
+
+pub fn full_q04_run(a: &[String]) -> R<()> { full_q04::run(a) }

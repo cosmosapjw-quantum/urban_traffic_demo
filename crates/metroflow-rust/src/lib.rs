@@ -1383,7 +1383,7 @@ pub use v1_road::{allocation_probe_rank_moments,allocation_probe_adaptive_rank,R
 #[cfg(feature="native-cli")]
 pub use v1_engine::compare_native_rank_states;
 #[cfg(feature="native-cli")]
-pub use v1_engine::{run_qim_native,qim_save_state,qim_resume_state};
+pub use v1_engine::{run_qim_native,qim_save_state,qim_resume_state,qim_spec_binding};
 #[cfg(feature="native-cli")]
 pub use v1_journey::allocation_probe_outlet_and_wire;
 

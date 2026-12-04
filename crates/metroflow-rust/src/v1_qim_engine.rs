@@ -357,9 +357,10 @@ impl QimRunConfig {
             }
             c.routing = Some(rspec);
         }
-        if c.clock_events && (!c.source_causal || !c.admit_offer || c.routing.is_some()
+        if c.clock_events && (!c.source_causal || !c.admit_offer
+            || c.routing.as_ref().map_or(false, |r| !c.clock_anchors || r.enroute)
             || (c.mm.is_some() && !c.live_transfers)) {
-            return Err(bad("QIM clock=events requires source=causal, admit=offer, fixed routing, and transfers=live with multimodal input"));
+            return Err(bad("QIM event clocks require source=causal, admit=offer, fixed routing or anchors departure-only routing, and transfers=live with multimodal input"));
         }
         Ok(c)
     }
@@ -1637,12 +1638,15 @@ impl<'a> QimEngine<'a> {
     /// Event times subdivide the reporting slab; no hidden fixed microstep is introduced.
     fn advance_events(&mut self, end_s: f64, wall: &mut f64) -> CoreResult<()> {
         let ticks = ticks_to(self.road_state.t, end_s, self.dt)?;
+        let physical_routing = self.route_physical_clock();
         for _ in 0..ticks {
             let t0 = self.road_state.t;
             let outer_end = t0 + self.dt;
             let started = Instant::now();
-            if self.route.is_some() { self.route_refresh(t0); }
-            if self.mm.is_some() { self.mm_access_due(t0); }
+            if !physical_routing {
+                if self.route.is_some() { self.route_refresh(t0)?; }
+                if self.mm.is_some() { self.mm_access_due(t0); }
+            }
             let mut total = QimTickStats::default();
             let mut visits = 0u64;
             while self.road_state.t < outer_end {
@@ -1652,6 +1656,20 @@ impl<'a> QimEngine<'a> {
                 }
                 self.clock_event_audit[0] += 1;
                 let t = self.road_state.t;
+                if physical_routing {
+                    // Left-state phase: refresh and observe before crossings at t or
+                    // Offers at t. The outer endpoint remains unprocessed on return.
+                    self.route_refresh(t)?;
+                    loop {
+                        let due = self.mm.as_ref().and_then(|m| m.access_times.get(m.access_next)).copied();
+                        match due {
+                            Some(at) if !at.is_finite() || at < t =>
+                                return Err(bad("QIM routing access clock missed a finite physical boundary")),
+                            Some(at) if at == t => self.mm_access_due(t),
+                            _ => break,
+                        }
+                    }
+                }
                 let (stats, output) = self.road_segment(0., Vec::new())?;
                 self.clock_event_audit[3] += 1;
                 add_tick_stats(&mut total, stats);
@@ -1679,6 +1697,7 @@ impl<'a> QimEngine<'a> {
                     }
                     None => outer_end,
                 };
+                let next = if physical_routing { self.route_next_boundary(t, next)? } else { next };
                 if !(next > t) { return Err(bad("event-clock next boundary does not advance time")); }
 
                 let mut preview = self.preview_workspace.snapshot(&self.road_state);
@@ -1727,7 +1746,7 @@ impl<'a> QimEngine<'a> {
             let t = self.road_state.t;
             let started = Instant::now();
             if self.route.is_some() {
-                self.route_refresh(t);
+                self.route_refresh(t)?;
             }
             if self.mm.is_some() {
                 self.mm_access_due(t);
@@ -2120,11 +2139,19 @@ impl<'a> QimEngine<'a> {
         self.clock_event_audit = clock_event_audit;
         self.causal_event_lag = causal_event_lag;
         self.road_state = rs;
-        // OD snapshot progress is not state: snapshots due by the last completed step start were
-        // taken by the run that saved the state.
+        // Diagnostic history is not checkpointed. In the physical routing domain the
+        // endpoint is still unprocessed, so only requests strictly before it were emitted.
+        // The historical observer-only/slab rule remains unchanged.
         let (t_now, dt) = (self.road_state.t, self.dt);
+        let physical_routing = self.route_physical_clock();
         if let Some(route) = self.route.as_mut() {
-            route.od_next = route.od_times.iter().filter(|&&x| x <= t_now - dt + 1e-9).count();
+            route.od_next = route.od_times.iter().filter(|&&x|
+                if physical_routing { x < t_now } else { x <= t_now - dt + 1e-9 }).count();
+        }
+        if physical_routing {
+            if let Some(mm) = self.mm.as_mut() {
+                mm.access_next = mm.access_times.iter().filter(|&&x| x < t_now).count();
+            }
         }
         self.vtrips = vtrips;
         self.itrips = itrips;
@@ -2341,6 +2368,16 @@ impl<'a> QimEngine<'a> {
 fn sha256_hex(bytes: &[u8]) -> String {
     use sha2::{Digest, Sha256};
     format!("{:x}", Sha256::digest(bytes))
+}
+
+/// Validate the executable specification and its multimodal binding without constructing
+/// the city engine. The returned fields use the same typed parser/identity as a native run.
+pub fn qim_spec_binding(manifest: &serde_json::Value, law: &str) -> CoreResult<serde_json::Value> {
+    let mut cfg = QimRunConfig::parse(law)?;
+    cfg.load_mm(manifest)?;
+    Ok(serde_json::json!({"manifest_static_identity": manifest["static"]["identity"],
+        "city_identity": manifest["calendar"]["city_identity"],
+        "model_identity": cfg.identity(), "run_spec": cfg.canonical()}))
 }
 
 /// Run the QIM identity from t=0 to `end_s` on an unchanged original manifest.
@@ -3171,6 +3208,356 @@ mod tests {
                 assert_eq!(q.series.len(),(2./dt) as usize);
             }
         }
+    }
+
+
+    /// Small native graph with a slower parallel crossing and a two-leg freight feedback
+    /// chain. The car observation state is a retained past cost; no future traffic is read.
+    fn anchor_route_manifest() -> serde_json::Value {
+        let class = vec![10., 2., 2., 4., 2., 1., 5., 1., 0.2, 0.3, 10., 0., 5.];
+        let mut groups = vec![vec![100., 10., 1., 1., 100., 1.]; 6];
+        groups[2][0] = 180.;
+        serde_json::json!({"static": {
+            "identity": "anchor-route-fixture", "link_ids": ["o", "main", "crossing", "d", "f0", "f1"],
+            "route_arcs": [["o","O","J"],["main","J","K"],["crossing","J","K"],
+                ["d","K","D"],["f0","F0","F1"],["f1","F1","F2"]],
+            "route_costs": [["o",10.],["main",10.],["crossing",18.],["d",10.],["f0",10.],["f1",10.]],
+            "allowed_turns": [["o","main"],["o","crossing"],["main","d"],["crossing","d"],["f0","f1"]],
+            "groups": groups, "signals": [null,null,null,null,null,null],
+            "classes": [class.clone(),class], "windows": []
+        }, "calendar": {"city_identity": "anchor-route-city"}})
+    }
+
+    fn anchor_route_road() -> V1Road {
+        let m = anchor_route_manifest();
+        V1Road::new_shared_routes("anchor-route-fixture".into(), 5.,
+            serde_json::from_value(m["static"]["groups"].clone()).unwrap(), vec![None;6],
+            vec![vec![4],vec![5],vec![0,1,3]], vec![(0,1),(1,1),(2,0)],
+            serde_json::from_value(m["static"]["classes"].clone()).unwrap(),
+            vec![vec![0],vec![1,2],vec![3],vec![4],vec![5]], vec![],
+            10_000_000, Some(10_000_000), true).unwrap()
+    }
+
+    fn anchor_route_fixture<'a>(road: &'a V1Road, dt: f64, h: f64, od_times: Vec<f64>) -> QimEngine<'a> {
+        // Assemble the proposed domain directly so RED exercises the old transition
+        // behavior independently of the (separately tested) public parser rejection.
+        let mut q = event_anchor_fixture(road, dt);
+        let mut rc = QimConfig::new(QimLaw::PointQueue);
+        rc.source_causal = true;
+        rc.clock_events = true;
+        rc.clock_anchors = true;
+        rc.admit_offer = true;
+        rc.wait_from_offer = true;
+        q.road_state = road.qim_blank_config(0., &rc).unwrap();
+        q.road_state.cells[4].queue.push_back(QimAtom {
+            id: 0, tag: 0, offset: 0, mass: 1., birth: 0., target: 12.25, enter: 0.,
+        });
+        q.road_state.cells[4].counters[0] = 1.;
+        q.road_state.ledger[1][0] = 1.;
+        q.road_state.totals[0] = 1.;
+        q.legs = vec![("cars".into(),2.,None,0.,Arc::new(vec![]),0,
+            Arc::new(vec![(0.,1.)]),Arc::new(vec![(0.,1.)]))];
+        q.amounts = vec![[2.,0.,0.]];
+        q.children = vec![vec![]];
+        q.leg_tag = vec![Some(2)];
+        q.leg_completed = vec![0];
+        q.leg_completion_times = vec![vec![]];
+        q.leg_vehicles = vec![2];
+        q.persons_requested[0] = 2;
+        for release in [f64::from_bits(h.to_bits()-1),h] {
+            let id = q.vtrips.len() as u32;
+            q.vtrips.push(VTrip { tag: 2, leg: 0, mode: 0, vehicle: id, occupants: 1,
+                release, offered: NAN, exit: NAN, complete: NAN, egress: 0., cargo: 0., run: 0 });
+            q.schedule(release, Ev::Offer, id);
+        }
+        let spec = RoutingSpec { update_s: h, rel_gain: 0., abs_gain: 1., enroute: false,
+            ..RoutingSpec::default() };
+        q.cfg.routing = Some(spec.clone());
+        q.attach_routing(QimRouter::from_manifest(&anchor_route_manifest()).unwrap(),Some(spec),od_times).unwrap();
+        let r = q.route.as_mut().unwrap();
+        r.obs[1] = 20.;
+        r.mov_watch = (0..6).collect();
+        q
+    }
+
+    fn anchor_route_wire(q: &QimEngine<'_>) -> Vec<u8> {
+        let mut bytes = Vec::new();
+        q.route_encode(&mut bytes);
+        bytes
+    }
+
+    #[test]
+    fn qim_anchor_route_spec_admits_only_departure_only_domain() {
+        let base = "kinematic-wave;source=causal;admit=offer;wait_clock=offer";
+        let old = QimRunConfig::parse(&format!("{base};routing=dynamic;enroute=off")).unwrap();
+        let c = QimRunConfig::parse(&format!("{base};clock=anchors;routing=dynamic;enroute=off")).unwrap();
+        assert!(c.clock_anchors && !c.routing.as_ref().unwrap().enroute);
+        assert_eq!(c.canonical().replace(";clock=anchors",""),old.canonical());
+        assert_eq!(c.identity().replace("+clock-events-v1+clock-anchors-v1",""),old.identity());
+        assert_eq!(QimRunConfig::parse(&c.canonical()).unwrap().canonical(),c.canonical());
+        for suffix in [
+            "clock=anchors;routing=dynamic",
+            "clock=anchors;routing=dynamic;enroute=on",
+            "clock=events;routing=dynamic;enroute=off",
+            "clock=anchors;routing=dynamic;enroute=off;mm=unused",
+        ] { assert!(QimRunConfig::parse(&format!("{base};{suffix}")).is_err(),"{suffix}"); }
+    }
+
+    #[test]
+    fn qim_anchor_route_refresh_and_od_never_run_early_or_twice() {
+        let road = anchor_route_road();
+        let h = 7.3_f64;
+        let future = f64::from_bits(h.to_bits()+1);
+        let mut q = anchor_route_fixture(&road,5.,h,vec![0.,h,future]);
+        q.route_refresh(0.).unwrap();
+        assert_eq!(q.route.as_ref().unwrap().counters[0],1);
+        let before = anchor_route_wire(&q);
+        q.route_refresh(f64::from_bits(h.to_bits()-1)).unwrap();
+        assert_eq!(anchor_route_wire(&q),before,"future refresh executed through an epsilon");
+        assert_eq!(q.route.as_ref().unwrap().od_rows.len(),1,"future OD executed early");
+        q.route_refresh(h).unwrap();
+        assert_eq!(q.route.as_ref().unwrap().counters[0],2);
+        assert_eq!(q.route.as_ref().unwrap().od_rows.len(),2);
+        assert_eq!(q.route.as_ref().unwrap().od_rows[1].0,h);
+        let at = anchor_route_wire(&q);
+        q.route_refresh(h).unwrap();
+        assert_eq!(anchor_route_wire(&q),at,"same boundary refreshed twice");
+        assert_eq!(q.route.as_ref().unwrap().od_rows.len(),2);
+        q.route_refresh(future).unwrap();
+        assert_eq!(q.route.as_ref().unwrap().counters[0],2);
+        assert_eq!(q.route.as_ref().unwrap().od_rows[2].0,future);
+    }
+
+    #[test]
+    fn qim_anchor_route_nonaligned_refresh_offer_tie_and_legal_crossing_all_grids() {
+        let road = anchor_route_road();
+        let h = 7.3;
+        let times = vec![0.,h,8.1,h+h,h+h+h];
+        let mut reference = None;
+        for dt in [5.,2.5,1.25] {
+            let mut q = anchor_route_fixture(&road,dt,h,times.clone());
+            q.advance(25.,&mut 0.).unwrap();
+            q.check().unwrap();
+            let r = q.route.as_ref().unwrap();
+            assert_eq!(r.counters[0],4,"report grid dt={dt} changed refresh count");
+            assert_eq!(r.last_update,h+h+h,"report grid dt={dt} postponed refresh");
+            assert_eq!(r.od_rows.iter().map(|x|x.0).collect::<Vec<_>>(),times,"OD timestamps were rounded");
+            assert_eq!(r.od_rows[0].3,38.);
+            assert_eq!(r.od_rows[1].3,35.,"OD at refresh did not see refreshed costs");
+            let ext = &q.road_state.extra_routes;
+            assert_eq!(road.qim_path_ext(ext,q.vtrips[1].tag),[0,2,3],"pre-refresh car must use legal crossing");
+            assert!(q.road_state.cells[2].counters[0]>0.,"selected crossing received no actual car");
+            assert_eq!(road.qim_path_ext(ext,q.vtrips[2].tag),[0,1,3],"tied Offer must see new costs");
+            assert_eq!(r.counters[4],0);
+            assert!(r.trips.values().all(|x|x.enroute==0));
+            assert_eq!((q.vtrips[0].tag,q.vtrips[3].tag),(0,1),"freight routes changed");
+            let route = anchor_route_wire(&q);
+            if let Some((wire,rows)) = &reference {
+                assert_eq!(&route,wire,"modeled routing state changed with reporting dt={dt}");
+                assert_eq!(&r.od_rows,rows);
+            } else { reference = Some((route,r.od_rows.clone())); }
+        }
+    }
+
+    #[test]
+    fn qim_anchor_route_discarded_previews_never_contribute_observations() {
+        let road = anchor_route_road();
+        let mut reference = None;
+        for mode in [snapshot::PreviewStorage::Clone,snapshot::PreviewStorage::Reuse,snapshot::PreviewStorage::Parallel] {
+            let mut q = anchor_route_fixture(&road,5.,7.3,vec![]);
+            q.preview_workspace = PreviewWorkspace::new(mode);
+            q.advance(25.,&mut 0.).unwrap();
+            q.check().unwrap();
+            assert!(q.clock_event_audit[2]>0,"fixture did not discard a preview");
+            assert!(q.preview_workspace.report()["accepted"].as_u64().unwrap()>0);
+            let r = q.route.as_ref().unwrap();
+            let observed: f64 = r.mov_diag.values().map(|x|x[0]).sum();
+            let actual: f64 = q.road_state.cells.iter().map(|x|x.counters[1]).sum();
+            assert_eq!(observed,actual,"discarded preview crossing contaminated observations");
+            assert_eq!(r.obs[4],0.5625,"freight observation refreshed at the wrong times or twice");
+            assert_eq!(r.counters[9],2,"Offer was evaluated more than once");
+            let bytes = q.encode();
+            if let Some(wire) = &reference { assert_eq!(&bytes,wire,"preview storage changed modeled state"); }
+            else { reference = Some(bytes); }
+        }
+    }
+
+    #[test]
+    fn qim_anchor_route_restart_at_and_between_refreshes_preserves_future_od() {
+        let road = anchor_route_road();
+        for h in [7.3,10.] {
+            let times = vec![0.,7.3,8.1,10.,10.1,14.6,20.,21.9];
+            let mut q = anchor_route_fixture(&road,5.,h,times.clone());
+            q.advance(10.,&mut 0.).unwrap();
+            let checkpoint = q.encode();
+            let prefix_rows = q.route.as_ref().unwrap().od_rows.clone();
+            let expected_cursor = times.iter().filter(|&&t|t<10.).count();
+            assert_eq!(q.route.as_ref().unwrap().od_next,expected_cursor);
+            let mut restored = anchor_route_fixture(&road,5.,h,times);
+            restored.decode(&checkpoint).unwrap();
+            assert_eq!(restored.encode(),checkpoint,"modeled routing fields lost at checkpoint");
+            assert_eq!(restored.route.as_ref().unwrap().od_next,expected_cursor,"OD cursor used old slab-start rule");
+            q.advance(25.,&mut 0.).unwrap();
+            restored.advance(25.,&mut 0.).unwrap();
+            q.check().unwrap();
+            restored.check().unwrap();
+            assert_eq!(restored.encode(),q.encode(),"same-grid routing continuation diverged");
+            let suffix: Vec<_> = q.route.as_ref().unwrap().od_rows.iter().filter(|x|x.0>=10.).copied().collect();
+            assert_eq!(restored.route.as_ref().unwrap().od_rows,suffix,"future OD rows duplicated or skipped");
+            let mut joined = prefix_rows;
+            joined.extend_from_slice(&restored.route.as_ref().unwrap().od_rows);
+            assert_eq!(joined,q.route.as_ref().unwrap().od_rows);
+            assert_eq!(restored.route.as_ref().unwrap().counters[0],q.route.as_ref().unwrap().counters[0]);
+        }
+    }
+
+
+    fn anchor_route_attach_access(q: &mut QimEngine<'_>, times: Vec<f64>) {
+        let mut manifest = anchor_route_manifest();
+        manifest["static"]["class_names"] = serde_json::json!(["car","scheduled_bus"]);
+        manifest["static"]["activities"] = serde_json::json!([
+            ["h0","H",0,0,0,[[0.,1.]]],["d0","D",0,0,0,[[0.,1.]]]]);
+        manifest["calendar"] = serde_json::json!({
+            "city_identity":"anchor-route-city","schedule_identity":"anchor-route-access",
+            "labels":["none","h0","h1","\"work\"","d0","d1","\"car\"","home"],
+            "profiles":[[[0.,3600.,1.]]],"homes":[[1,2.,0]],
+            "targets":[[3,0,0,2.,2.,false,[[4,2.]]]],
+            "modes":[[6,6,1.,1.,false]],"laws":[],"freight":[],
+            "config":[2.,0.,0.,3600.,1000.],"constants":[0,7,2,2,2,2,6,6],"freight_profile":0
+        });
+        let decl: crate::v1_calendar::FactorizedDeclaration =
+            serde_json::from_value(manifest["calendar"].clone()).unwrap();
+        let calendar = decl.compile(1<<20).unwrap();
+        q.legs = calendar.owned_legs().iter().map(|row|
+            ("fixture-leg".into(),2.,row.parent.map(|p|p as usize),0.,Arc::new(vec![]),0,
+                Arc::new(vec![(0.,1.)]),Arc::new(vec![(0.,1.)]))).collect();
+        let n = q.legs.len();
+        assert!(n>0);
+        q.children = vec![vec![];n];
+        for (i,leg) in q.legs.iter().enumerate() {
+            if let Some(parent) = leg.2 { q.children[parent].push(i as u32); }
+        }
+        q.amounts = vec![[2.,0.,0.];n];
+        q.leg_tag = vec![Some(2);n];
+        q.leg_completed = vec![0;n];
+        q.leg_completion_times = vec![vec![];n];
+        q.leg_vehicles = vec![2;n];
+        let input = serde_json::json!({
+            "identity":"anchor-route-access","manifest_static_identity":"anchor-route-fixture",
+            "rules":{"walk_max_crow_m":1000.,"access_walk_max_s":600.,"transfer_walk_max_s":600.},
+            "nodes":["O","J","K","D","F0","F1","F2"],
+            "xy":[[0.,0.],[100.,0.],[200.,0.],[300.,0.],[0.,100.],[100.,100.],[200.,100.]],
+            "walk":[[0,3,300.,60.]],"bike":[[0,3,300.,30.],[3,0,300.,30.]],
+            "doors":[["H",0],["D",3]],"service":{"id":"empty","lines":[]}
+        });
+        // Use the real attach/access consumer in the required attach order.
+        let old = q.route.take().unwrap();
+        q.router = None;
+        q.cfg.mm = Some("in-memory-unit-fixture".into());
+        q.cfg.mm_id = Some("anchor-route-access".into());
+        q.cfg.live_transfers = true;
+        q.mm_seed = Some((vec![],vec![]));
+        q.mm_attach(&input,&manifest).unwrap();
+        q.mm.as_mut().unwrap().access_times = times;
+        q.attach_routing(QimRouter::from_manifest(&manifest).unwrap(),Some(old.spec),old.od_times).unwrap();
+        q.route.as_mut().unwrap().obs = old.obs;
+    }
+
+    #[test]
+    fn qim_anchor_route_access_uses_refreshed_costs_strict_times_and_restart_cursor() {
+        let road = anchor_route_road();
+        let h = 7.3_f64;
+        let after = f64::from_bits(h.to_bits()+1);
+        let times = vec![0.,h,after,8.1,10.,14.6];
+        let make = |dt| {
+            let mut q = anchor_route_fixture(&road,dt,h,vec![h]);
+            anchor_route_attach_access(&mut q,times.clone());
+            q
+        };
+        let mut reference = None;
+        for dt in [5.,2.5,1.25] {
+            let mut q = make(dt);
+            q.advance(10.,&mut 0.).unwrap();
+            q.check().unwrap();
+            let m = q.mm.as_ref().unwrap();
+            assert_eq!(m.access_rows.iter().map(|x|x["t"].as_f64().unwrap()).collect::<Vec<_>>(),times[..4]);
+            let c0 = m.access_rows[0]["resident_weighted_mean"]["car"][2].as_f64().unwrap();
+            let c1 = m.access_rows[1]["resident_weighted_mean"]["car"][2].as_f64().unwrap();
+            assert!((c0 - 2.*(-38_f64/1200.).exp()).abs()<1e-14);
+            assert!((c1 - 2.*(-35_f64/1200.).exp()).abs()<1e-14,"access sampled before the tied refresh");
+            let prefix = m.access_rows.clone();
+            let bytes = q.encode();
+            let mut resumed = make(dt);
+            resumed.decode(&bytes).unwrap();
+            assert_eq!(resumed.mm.as_ref().unwrap().access_next,4);
+            q.advance(20.,&mut 0.).unwrap();
+            resumed.advance(20.,&mut 0.).unwrap();
+            assert_eq!(q.encode(),resumed.encode());
+            let mut joined = prefix;
+            joined.extend_from_slice(&resumed.mm.as_ref().unwrap().access_rows);
+            assert_eq!(joined,q.mm.as_ref().unwrap().access_rows);
+            if let Some(rows) = &reference { assert_eq!(&joined,rows); }
+            else { reference=Some(joined); }
+        }
+    }
+
+    #[test]
+    fn qim_anchor_route_public_binding_uses_typed_canonical_spec() {
+        let manifest = anchor_route_manifest();
+        let law = "point-queue;source=causal;admit=offer;clock=anchors;routing=dynamic;enroute=off";
+        let binding = qim_spec_binding(&manifest,law).unwrap();
+        let cfg = QimRunConfig::parse(law).unwrap();
+        assert_eq!(binding["manifest_static_identity"],manifest["static"]["identity"]);
+        assert_eq!(binding["city_identity"],manifest["calendar"]["city_identity"]);
+        assert_eq!(binding["model_identity"],cfg.identity());
+        assert_eq!(binding["run_spec"],cfg.canonical());
+        assert_eq!(binding,qim_spec_binding(&manifest,&cfg.canonical()).unwrap());
+        assert!(qim_spec_binding(&manifest,&law.replace("enroute=off","enroute=on")).is_err());
+        assert!(qim_spec_binding(&manifest,&format!("{law};mm=/nonexistent/anchor-route-fixture;transfers=live")).is_err());
+    }
+
+
+    #[test]
+    fn qim_anchor_route_legacy_refresh_tolerance_and_slab_schedule_are_unchanged() {
+        let road = anchor_route_road();
+        let h = 7.3_f64;
+        let future = f64::from_bits(h.to_bits()+1);
+        let mut q = anchor_route_fixture(&road,5.,h,vec![0.,h,future]);
+        q.cfg.clock_anchors = false;
+        q.cfg.clock_events = false;
+        q.road_state.clock_anchors = false;
+        q.road_state.clock_events = false;
+        q.route_refresh(0.).unwrap();
+        q.route_refresh(f64::from_bits(h.to_bits()-1)).unwrap();
+        let r = q.route.as_ref().unwrap();
+        assert_eq!(r.counters[0],2,"legacy epsilon behavior was changed");
+        assert_eq!(r.od_rows.len(),3);
+        assert!(r.od_rows[1..].iter().all(|x|x.0==f64::from_bits(h.to_bits()-1)));
+        let mut delayed = anchor_route_fixture(&road,5.,h,vec![h]);
+        delayed.cfg.clock_anchors = false;
+        delayed.route_refresh(0.).unwrap();
+        delayed.route_refresh(10.).unwrap();
+        assert_eq!(delayed.route.as_ref().unwrap().last_update,10.);
+        assert_eq!(delayed.route.as_ref().unwrap().next_update,h+h);
+        assert_eq!(delayed.route.as_ref().unwrap().od_rows[0].0,10.);
+    }
+
+    #[test]
+    fn qim_anchor_route_checkpoint_rejects_lost_phase_and_nonfinite_observations() {
+        let road = anchor_route_road();
+        let make = || anchor_route_fixture(&road,5.,7.3,vec![]);
+        let mut q = make();
+        q.advance(10.,&mut 0.).unwrap();
+        let bytes = q.encode();
+        let at = bytes.windows(8).position(|x|x==b"QIMROUT2").unwrap();
+        for (offset,value) in [(48,7.3_f64),(48,15.),(56,f64::NAN),(128,f64::NAN)] {
+            let mut corrupt = bytes.clone();
+            corrupt[at+offset..at+offset+8].copy_from_slice(&value.to_bits().to_le_bytes());
+            assert!(make().decode(&corrupt).is_err(),"invalid retained routing state accepted at field {offset}");
+        }
+        let mut restored = make();
+        restored.decode(&bytes).unwrap();
+        assert_eq!(restored.encode(),bytes,"valid retained state rejected or rewritten");
     }
 
     fn valley_manifest() -> Option<serde_json::Value> {

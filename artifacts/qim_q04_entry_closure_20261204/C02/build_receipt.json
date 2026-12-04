@@ -1,0 +1,34 @@
+{
+  "schema": "q04-C02-native-build-v1",
+  "base": "1494306f41ff97a7d9a724789f0cb6aeb5807722",
+  "contract_sha256": "8cb1e040df5197012ea4aa9868300670326aa78f6e1213aa0481c16b5533421a",
+  "bin_dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c02",
+  "binaries": {
+    "metroflow-qim-run": "83a83a69fc0efa5e79924f692a58af510054952804f0408ccb167f24ff273c0a",
+    "metroflow-qim-luti": "46335845e9ead97c4f1497ae6ddc6a37a42cd33f6c49979c838e006113e9f17d",
+    "metroflow-qim-mode-next": "3c7f6b2cac03149a59d045489b9a7c489ac3de48a30e5e5fdf5a4c8f86f2a263",
+    "metroflow-qim-work-balance": "f94ee81d951b6f9a4ac4eec4d926b2108851b4699c8bf220a32b11647ffa43ce"
+  },
+  "sources": {
+    "v1_qim_engine.rs": "c65967b398811271eee23733338db5624e65cf184105f89615c5182a113720c1",
+    "v1_qim_route.rs": "ccf0886aceaad26d609e343a98b998ea5a6532c12f3187ea825c5ef00ae625cd",
+    "v1_engine.rs": "c8f63bb3391f82dd8b8157b8d327089274a460f3c0748ac1c4e5684a85171fb9",
+    "lib.rs": "abd9cb6d390ebf5cca5a28a22cbe3637cbed56fbedcb406d9de74862cc785629",
+    "bin/metroflow-qim-luti.rs": "75d82cf6c2f6b1515e9ce1e24da0a7eeb7b24df0b421528491dcba6559275da8",
+    "bin/qim_adaptive_growth/mod.rs": "2daba40c836fa3becd832c996aebeb8625bd17e880d4419df8a88cd916c5ec58",
+    "bin/qim_adaptive_growth/transfer.rs": "7b2015bb039e41bea4079c24c1ac58b1b53c3901467cc4cb93f97c6359c2c896",
+    "bin/qim_adaptive_growth/strict_json.rs": "d7b280b1c6611a8b379047c90af471593c14d3bd9b8a41f8c98ef0ee202720f5",
+    "bin/qim_adaptive_growth/full_response.rs": "3df14cba85af95816dfb48e3d89c4e5e4f00348772af42b103820f22c16a88cc",
+    "bin/qim_adaptive_growth/full_q04.rs": "4371a39cf0155c1d97a2d68e9662424f021eeedeba77b0cd54abca6648d2922b"
+  },
+  "native_tests": {
+    "routing_new": 9,
+    "routing_legacy_affected": 14,
+    "luti_binary": 67,
+    "response_subset_of_luti": 15
+  },
+  "full_city_days": 0,
+  "Q04_complete": false,
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)"
+}

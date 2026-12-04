@@ -36,6 +36,7 @@ fn main() -> R<()> {
     let a: Vec<String> = std::env::args().collect();
     let t0 = Instant::now();
     match a.get(1).map(|s| s.as_str()) {
+        Some("full-q04") => adaptive_growth::full_q04_run(&a[2..])?,
         Some("adaptive") => adaptive_growth::run(&a[2..])?,
         Some("adaptive-supply") => adaptive_growth::supply_run(&a[2..])?,
         Some("adaptive-sector") => adaptive_growth::sector_run(&a[2..])?,

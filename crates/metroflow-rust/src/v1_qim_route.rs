@@ -410,6 +410,17 @@ impl<'a> QimEngine<'a> {
         if spec.is_some() && (self.road_state.admission != QimAdmission::WholeFootprint || self.road_state.law == QimLaw::V03Bulk) {
             return Err(bad("QIM dynamic routing needs whole-footprint admission and a queue law"));
         }
+        if self.cfg.clock_events && spec.as_ref().map_or(false, |r| !self.cfg.clock_anchors || r.enroute) {
+            return Err(bad("QIM event-clock routing is restricted to anchors with enroute=off"));
+        }
+        if self.cfg.clock_anchors && spec.is_some() {
+            if od_times.iter().any(|t| !t.is_finite() || *t < 0.)
+                || self.mm.as_ref().map_or(false, |m|
+                    m.access_times.iter().any(|t| !t.is_finite() || *t < 0.)
+                    || m.access_times.windows(2).any(|w| w[0] > w[1])) {
+                return Err(bad("QIM physical routing observers need finite nonnegative ordered times"));
+            }
+        }
         let ext = self.road_state.extra_routes.clone();
         let mut origins = std::collections::BTreeSet::new();
         let mut dests = std::collections::BTreeSet::new();
@@ -458,19 +469,53 @@ impl<'a> QimEngine<'a> {
         self.route.as_ref().map_or(false, |r| r.active)
     }
 
-    /// Refresh the link costs when due (step start t); OD snapshots when requested.
-    pub(crate) fn route_refresh(&mut self, t: f64) {
+    /// Only the newly admitted anchors/departure domain owns a physical routing clock.
+    /// Historical dynamic routing and fixed-route diagnostic observers keep their old law.
+    pub(crate) fn route_physical_clock(&self) -> bool {
+        self.cfg.clock_anchors && self.route.as_ref().map_or(false, |r| r.active && !r.spec.enroute)
+    }
+
+    /// Called after the current boundary phase; every remaining request must be in the future.
+    pub(crate) fn route_next_boundary(&self, t: f64, upper: f64) -> CoreResult<f64> {
+        let Some(r) = self.route.as_ref().filter(|_| self.route_physical_clock()) else { return Ok(upper) };
+        let mut next = upper;
+        for at in [Some(r.next_update),r.od_times.get(r.od_next).copied(),
+            self.mm.as_ref().and_then(|m|m.access_times.get(m.access_next)).copied()].into_iter().flatten() {
+            if !at.is_finite() || at <= t {
+                return Err(bad("QIM routing clock did not close at its finite physical boundary"));
+            }
+            next = next.min(at);
+        }
+        Ok(next)
+    }
+
+    /// Physical routing uses the committed left state at an exactly owned refresh/OD
+    /// boundary. Earlier laws retain their reporting-slab update and tolerance.
+    pub(crate) fn route_refresh(&mut self, t: f64) -> CoreResult<()> {
+        let physical = self.route_physical_clock();
         let scale = self.road_state.scale;
         let ext = self.road_state.extra_routes.clone();
         let road = self.road;
-        let (Some(r), Some(router)) = (self.route.as_mut(), self.router.as_mut()) else { return };
-        if t + 1e-9 >= r.next_update {
-            let k = ((t + 1e-9 - r.next_update) / r.spec.update_s).floor() + 1.;
-            r.next_update += k * r.spec.update_s;
+        let (Some(r), Some(router)) = (self.route.as_mut(), self.router.as_mut()) else { return Ok(()) };
+        let tolerance = if physical { 0. } else { 1e-9 };
+        if t + tolerance >= r.next_update {
+            if physical {
+                if t != r.next_update {
+                    return Err(bad("QIM routing refresh skipped its physical boundary"));
+                }
+                let next = r.next_update + r.spec.update_s;
+                if !next.is_finite() || next <= t {
+                    return Err(bad("QIM routing refresh cannot advance its represented clock"));
+                }
+                r.next_update = next;
+            } else {
+                let k = ((t + 1e-9 - r.next_update) / r.spec.update_s).floor() + 1.;
+                r.next_update += k * r.spec.update_s;
+            }
             let elapsed = if r.last_update.is_nan() { f64::INFINITY } else { t - r.last_update };
             for c in 0..router.cells() {
                 let q = &self.road_state.cells[c].queue;
-                let ready = q.iter().take_while(|a| a.target <= t + 1e-9).count();
+                let ready = q.iter().take_while(|a| a.target <= t + tolerance).count();
                 let m = r.acc_n[c];
                 r.obs[c] = if m > 0 {
                     0.5 * r.obs[c] + 0.5 * r.acc_sum[c] / m as f64
@@ -485,7 +530,7 @@ impl<'a> QimEngine<'a> {
                 // announced closure of its next cell (current state and schedule only).
                 let mut mu = router.mu(c, t, scale);
                 let (mut head_wait, mut blocked) = (0f64, 0f64);
-                if let Some(a) = q.front().filter(|a| a.target <= t + 1e-9) {
+                if let Some(a) = q.front().filter(|a| a.target <= t + tolerance) {
                     head_wait = t - a.target;
                     if let Some(&j) = road.qim_path_ext(&ext, a.tag).get(a.offset as usize + 1) {
                         mu = mu.min(router.receive_rate(j, t, scale));
@@ -505,7 +550,10 @@ impl<'a> QimEngine<'a> {
             r.last_update = t;
             r.counters[0] += 1;
         }
-        while r.od_next < r.od_times.len() && r.od_times[r.od_next] <= t + 1e-9 {
+        while r.od_next < r.od_times.len() && r.od_times[r.od_next] <= t + tolerance {
+            if physical && r.od_times[r.od_next] != t {
+                return Err(bad("QIM routing OD observer skipped its physical boundary"));
+            }
             let free = router.free.clone();
             for &o in &r.od_origins {
                 let now = router.one_to_all(&r.cost, o, t);
@@ -518,6 +566,7 @@ impl<'a> QimEngine<'a> {
             }
             r.od_next += 1;
         }
+        Ok(())
     }
 
     /// Route tag of `path` with class `class`: the static tag `orig` when the path is the
@@ -688,6 +737,20 @@ impl<'a> QimEngine<'a> {
         if let Some(r) = &self.route {
             if r.active && r.static_ext + r.dyn_routes.len() != self.road_state.extra_routes.len() {
                 return Err(bad("QIM routing: route extension and dynamic routes differ"));
+            }
+            if self.route_physical_clock() {
+                let now = self.road_state.t;
+                let valid_last = if r.last_update.is_nan() {
+                    now == 0. && r.next_update == 0.
+                } else {
+                    r.last_update.is_finite() && r.last_update >= 0. && r.last_update <= now
+                        && (r.last_update + r.spec.update_s).to_bits() == r.next_update.to_bits()
+                };
+                if !r.next_update.is_finite() || r.next_update < now || !valid_last
+                    || r.cost.iter().chain(&r.delay).chain(&r.obs).chain(&r.acc_sum)
+                        .any(|x| !x.is_finite() || *x < 0.) {
+                    return Err(bad("QIM physical routing checkpoint has invalid clock or cost observations"));
+                }
             }
         }
         Ok(())
