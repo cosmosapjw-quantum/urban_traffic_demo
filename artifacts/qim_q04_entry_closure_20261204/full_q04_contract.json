@@ -72,9 +72,9 @@
       "domain": "All held-out laboratory costs lie in[28800,57600]s; city validation uses actual nonnegative full-denominator costs.",
       "tolerances": {
         "rate_absolute": 1e-12,
-        "time_absolute_s": 1e-8,
+        "time_absolute_s": 1e-08,
         "time_relative": 1e-12,
-        "growth_continuous_absolute_persons": 1e-8,
+        "growth_continuous_absolute_persons": 1e-08,
         "integer_count": "exact"
       }
     },
@@ -101,7 +101,8 @@
         57600
       ],
       "actual_consumer": "calibrated work-cost response is quantized then supplied to native B housing allocation, with placed+pending closure",
-      "allocation_validation": "independently specified equal-access, insufficient-vacancy, exhausted-site, pending-carry and unequal-score synthetic fixtures test actual native allocation; do not label analytic held-out consistency as empirical predictive validation"
+      "allocation_validation": "independently specified equal-access, insufficient-vacancy, exhausted-site, pending-carry and unequal-score synthetic fixtures test actual native allocation; do not label analytic held-out consistency as empirical predictive validation",
+      "target_quantity": "unrounded continuous G(W); exact integer1250/750 are realization checks, not unique-identification premises"
     }
   },
   "long_campaign": {
