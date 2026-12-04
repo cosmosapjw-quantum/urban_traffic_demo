@@ -1,0 +1,40 @@
+{
+  "schema": "metroflow_native_economy_checks_v1",
+  "checks": [
+    {
+      "label": "C05_snapshot_tests",
+      "exit": 0,
+      "passed": 5,
+      "ignored": 1,
+      "raw_sha256": "afe8dcc3c6fde36088935135fa0baa89e1200738ba18876ade14e22c1961fcc2",
+      "gzip_sha256": "930a7b2287a86867c0cb6c0c501585fb53a721f758cddc3ab6bda9228201ba50"
+    },
+    {
+      "label": "C05_qim_tests",
+      "exit": 0,
+      "passed": 88,
+      "ignored": 3,
+      "raw_sha256": "13d1cbcf93d97d95a3721e0b4aafcbd6ccdbf7a164a244dafecf83fe172f263c",
+      "gzip_sha256": "203a9e796cab144aca45276eb1aa5f9005755841bfd3d6ee76b8b4697899687b"
+    },
+    {
+      "label": "C05_observer_tests",
+      "exit": 0,
+      "passed": 6,
+      "ignored": 0,
+      "raw_sha256": "28fc40e9926592068ef31e660774672820fb5fd0d8bbb655e6e7ddb5bec2f483",
+      "gzip_sha256": "9f295961782bbfb573d6250101fac62c322c1b2b374fba4c3b2e8c29002d5469"
+    },
+    {
+      "label": "C05_harness_tests",
+      "exit": 0,
+      "passed": 2,
+      "ignored": 0,
+      "raw_sha256": "215b1e36567897908553fd4942d85dcde551c2aee73e96bbcc7dfb2fe8145302",
+      "gzip_sha256": "e3b1562d07d36db8086667685009f800905df68d747b44764e7d8bc7c166bbab"
+    }
+  ],
+  "source_base": "b118d02239c59c3116e9b1dfa3b2cae04fb4a818",
+  "unique_required_tests_passed": 96,
+  "scope": "finite tests; no actual-city or cost verdict yet"
+}

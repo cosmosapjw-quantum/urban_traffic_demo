@@ -28,6 +28,9 @@ use std::collections::{BTreeMap, BinaryHeap};
 
 #[path = "v1_qim_event_pass.rs"]
 mod event_pass;
+#[path = "v1_qim_snapshot.rs"]
+mod snapshot;
+use snapshot::PreviewWorkspace;
 #[path = "v1_qim_route.rs"]
 mod v1_qim_route;
 pub(crate) use v1_qim_route::{QimRouter, RouteState, RoutingSpec};
@@ -694,6 +697,8 @@ pub(crate) struct QimEngine<'a> {
     freight_plan: serde_json::Value,
     // dynamic state
     road_state: QimRoadState,
+    /// Private execution storage: never encoded or included in model identity.
+    preview_workspace: PreviewWorkspace,
     vtrips: Vec<VTrip>,
     itrips: Vec<ITrip>,
     bus_groups: Vec<BusGroup>,
@@ -818,6 +823,7 @@ impl<'a> QimEngine<'a> {
             tours,
             freight_plan,
             road_state: road.qim_blank_config(0., &road_cfg)?,
+            preview_workspace: PreviewWorkspace::from_env()?,
             vtrips: Vec::new(),
             itrips: Vec::new(),
             bus_groups,
@@ -1675,7 +1681,7 @@ impl<'a> QimEngine<'a> {
                 };
                 if !(next > t) { return Err(bad("event-clock next boundary does not advance time")); }
 
-                let mut preview = self.road_state.clone();
+                let mut preview = self.preview_workspace.snapshot(&self.road_state);
                 let mut output = RoadOutput::default();
                 let observe = self.route.is_some();
                 let preview_stats = self.road.qim_step(&mut preview, next - t, Vec::new(), &mut |e| output.push(e, observe))?;
@@ -1687,12 +1693,13 @@ impl<'a> QimEngine<'a> {
                     }
                     Some(at) if at < next => {
                         self.clock_event_audit[2] += 1;
-                        drop(preview);
+                        self.preview_workspace.recycle(preview, false);
                         drop(output);
                         self.road_segment(at - t, Vec::new())?
                     }
                     _ => {
-                        self.road_state = preview;
+                        std::mem::swap(&mut self.road_state, &mut preview);
+                        self.preview_workspace.recycle(preview, true);
                         (preview_stats, output)
                     }
                 };
@@ -2254,6 +2261,7 @@ impl<'a> QimEngine<'a> {
             });
         }
         if self.cfg.clock_events {
+            report["preview_workspace"] = self.preview_workspace.report();
             report["clock_event_audit"] = serde_json::json!({
                 "scope": "whole run; actual event-driver work counters retained in checkpoint",
                 "boundary_visits": self.clock_event_audit[0],
@@ -2608,6 +2616,11 @@ mod tests {
     }
     use super::*;
 
+    fn scientific_report(q: &QimEngine<'_>) -> serde_json::Value {
+        let mut report = q.report();
+        report.as_object_mut().unwrap().remove("preview_workspace");
+        report
+    }
 
     #[test]
     fn qim_causal_source_spec_is_explicit_and_rejects_incompatible_laws() {
@@ -2680,7 +2693,7 @@ mod tests {
         let mut restored = make(&cfg);
         restored.decode(&bytes).unwrap();
         assert_eq!(restored.encode(), bytes, "late-event state was lost during resume");
-        assert_eq!(restored.report(), q.report());
+        assert_eq!(scientific_report(&restored), scientific_report(&q));
         let report = restored.report();
         let row = &report["causal_event_audit"]["events"][Ev::Arrive as usize];
         assert_eq!(row["count"].as_u64(), Some(2));
@@ -2755,6 +2768,7 @@ mod tests {
             bus_runs: vec![], groups_by_run: vec![], group_egress: vec![], cfg,
             consignments: vec![], tours: vec![Tour { depart: 0., legs }], freight_plan: serde_json::Value::Null,
             road_state: rs,
+            preview_workspace: PreviewWorkspace::new(snapshot::PreviewStorage::Reuse),
             vtrips: vec![VTrip { tag: 0, leg: 0, mode: 1, vehicle: 0, occupants: 0,
                 release: 0., offered: 0., exit: NAN, complete: NAN, egress: 0., cargo: 0., run: 0 }],
             itrips: vec![], bus_groups: vec![], leg_completed: vec![], leg_completion_times: vec![], leg_vehicles: vec![],
@@ -2794,6 +2808,50 @@ mod tests {
     }
 
     #[test]
+    fn qim_preview_storage_rejected_and_accepted_paths_keep_wire_and_observers() {
+        let road = event_clock_road();
+        let mut reference = event_anchor_fixture(&road, 1.);
+        reference.preview_workspace = PreviewWorkspace::new(snapshot::PreviewStorage::Clone);
+        reference.advance(11., &mut 0.).unwrap();
+        reference.check().unwrap();
+        let checkpoint = reference.encode();
+        let prefix_report = scientific_report(&reference);
+        let diag = reference.preview_workspace.report();
+        assert!(diag["accepted"].as_u64().unwrap() > 0);
+        assert!(diag["rejected"].as_u64().unwrap() > 0);
+        reference.advance(12., &mut 0.).unwrap();
+        reference.check().unwrap();
+        let final_wire = reference.encode();
+        let final_report = scientific_report(&reference);
+        for mode in [snapshot::PreviewStorage::Reuse, snapshot::PreviewStorage::Parallel] {
+            let mut q = event_anchor_fixture(&road, 1.);
+            q.preview_workspace = PreviewWorkspace::new(mode);
+            q.advance(11., &mut 0.).unwrap();
+            q.check().unwrap();
+            assert_eq!(q.encode(), checkpoint, "{mode:?} prefix wire");
+            assert_eq!(scientific_report(&q), prefix_report, "{mode:?} prefix observers");
+            let diag = q.preview_workspace.report();
+            assert_eq!(diag["snapshots"], serde_json::json!(q.clock_event_audit[1]));
+            assert!(diag["refreshes"].as_u64().unwrap() > 0);
+            assert!(diag["retained_backing_bytes"].as_u64().unwrap() <= snapshot::RETENTION_CAP_BYTES as u64);
+            let mut restored = event_anchor_fixture(&road, 1.);
+            restored.preview_workspace = PreviewWorkspace::new(mode);
+            restored.decode(&checkpoint).unwrap();
+            assert_eq!(restored.encode(), checkpoint);
+            assert_eq!(restored.preview_workspace.report()["snapshots"], 0);
+            q.advance(12., &mut 0.).unwrap();
+            restored.advance(12., &mut 0.).unwrap();
+            q.check().unwrap();
+            restored.check().unwrap();
+            for completed in [&q, &restored] {
+                assert_eq!(completed.encode(), final_wire, "{mode:?} final wire");
+                assert_eq!(scientific_report(completed), final_report, "{mode:?} final observers");
+                assert_eq!(completed.clock_event_audit, reference.clock_event_audit);
+            }
+        }
+    }
+
+    #[test]
     fn qim_event_clock_checkpoint_preserves_boundaries_work_and_law_identity() {
         let road = event_clock_road();
         let mut q = event_clock_freight_fixture(&road, 1., true);
@@ -2815,7 +2873,7 @@ mod tests {
         q.advance(12., &mut 0.).unwrap();
         resumed.advance(12., &mut 0.).unwrap();
         assert_eq!(resumed.encode(), q.encode(), "event-clock fresh resume diverged");
-        assert_eq!(resumed.report(), q.report());
+        assert_eq!(scientific_report(&resumed), scientific_report(&q));
     }
 
 
@@ -3068,7 +3126,7 @@ mod tests {
         q.advance(24002.,&mut 0.).unwrap();
         restored.advance(24002.,&mut 0.).unwrap();
         assert_eq!(restored.encode(),q.encode());
-        assert_eq!(restored.report(),q.report());
+        assert_eq!(scientific_report(&restored),scientific_report(&q));
 
         let at = bytes.windows(8).rposition(|x| x == b"QIMANC01").unwrap();
         let replace_word = |offset: usize, value: u64| {

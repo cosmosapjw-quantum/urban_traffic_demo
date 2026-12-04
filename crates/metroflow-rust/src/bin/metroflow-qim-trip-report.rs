@@ -1,3 +1,5 @@
+#[path = "qim_trip_report/invariants.rs"]
+mod invariants;
 #[path = "qim_trip_report/g5_reference.rs"]
 mod g5_reference;
 #[path = "qim_trip_report/access_summary.rs"]
@@ -297,6 +299,13 @@ fn l3_day(d: &Path, n: &str) -> Res<V> {
 
 fn main() -> Res<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().and_then(|v| v.to_str()) == Some("invariants") {
+        match invariants::cli(&args[1..]) {
+            Ok(true) => return Ok(()),
+            Ok(false) => std::process::exit(1),
+            Err(e) => { eprintln!("QIM invariant audit: {e}"); std::process::exit(2); }
+        }
+    }
     if args.first().and_then(|v| v.to_str()) == Some("g5-reference") {
         let result = (|| -> Res<bool> {
             if args.len() != 2 && args.len() != 3 {

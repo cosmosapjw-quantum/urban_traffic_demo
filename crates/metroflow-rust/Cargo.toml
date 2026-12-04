@@ -212,3 +212,8 @@ required-features = ["native-cli"]
 name = "metroflow-qim-work-balance"
 path = "src/bin/metroflow-qim-work-balance.rs"
 required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-economy"
+path = "src/bin/metroflow-qim-economy.rs"
+required-features = ["native-cli"]
