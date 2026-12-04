@@ -1,0 +1,18 @@
+{
+  "status": "PASS_FINITE_EXACT_ORACLE",
+  "production_native": "NOT_RUN_AT_THEORY_STAGE",
+  "fluid_partition_cases": 3750,
+  "waiting_partition_cases": 2295,
+  "fixed_path_stability_cases": 729,
+  "source_reservation_wait": [
+    "1",
+    "1/4"
+  ],
+  "source_difference": "3/4",
+  "ready_winners": [
+    1,
+    0,
+    1
+  ],
+  "scope": "R05 rational formulas on enumerated domains; no full-city or floating-point certification"
+}
