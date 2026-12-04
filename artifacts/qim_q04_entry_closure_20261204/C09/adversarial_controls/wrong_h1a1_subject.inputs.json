@@ -1,0 +1,16 @@
+{
+  "schema": "metroflow-full-q04-completion-inputs-v1",
+  "campaign_dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2",
+  "frontier_dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontier_v2",
+  "physical_receipts": {
+    "long_valley": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/long_valley/verification.json",
+    "long_river": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/long_river/verification.json",
+    "long_coastal": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/long_coastal/verification.json",
+    "witness_h0a0": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a0/verification.json",
+    "witness_h0a1": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/verification.json",
+    "witness_h1a0": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a0/verification.json",
+    "witness_h1a1": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a0/verification.json"
+  },
+  "effects_receipt": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/effects_v2/verification.json",
+  "slow_restart_receipt": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/slow_restart_v2/verification.json"
+}

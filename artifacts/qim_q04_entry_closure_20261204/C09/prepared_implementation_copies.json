@@ -1,0 +1,144 @@
+{
+  "schema": "q04-prepared-implementation-copies-v1",
+  "scientific_completion_claim": false,
+  "copies": [
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_frontend/red1.log",
+      "copy": "frontend/red1.log",
+      "sha256": "5e2dd6e369649e53642868b2fec72359e5f31ccf252519d0dfe4870f8751943c",
+      "bytes": 2682
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_frontend/red1.exit",
+      "copy": "frontend/red1.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_frontend/green1.log",
+      "copy": "frontend/green1.log",
+      "sha256": "03bd461eb84f85bf1efe930cb491867af65fb9acfd4400c980e15ca36d634487",
+      "bytes": 3705
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_frontend/green1.exit",
+      "copy": "frontend/green1.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_frontend/green2.log",
+      "copy": "frontend/green2.log",
+      "sha256": "8caf89dc7cd1774e198f5bd532c605295fa4ee49ddfe9a93475b86e8b5c95740",
+      "bytes": 3705
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_frontend/green2.exit",
+      "copy": "frontend/green2.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_frontend/VERIFICATION.json",
+      "copy": "frontend/VERIFICATION.json",
+      "sha256": "1844dd4cd764ea4264fe6a44d9599d57aa092ad4d0b631ffa0c1c1af016d728c",
+      "bytes": 1597
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_frontend/VERIFICATION2.json",
+      "copy": "frontend/VERIFICATION2.json",
+      "sha256": "374a4ea13b1dbb9ecbb7853908d89ea1ca9da81ef96b9d5cc286300cb56fbd4c",
+      "bytes": 1988
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_review/FRONTEND_DELTA_REVIEW.md",
+      "copy": "frontend/INDEPENDENT_REVIEW.md",
+      "sha256": "a319ccd5c0ae72c39e028a9309927072fd35dbcaabaecc271bd61b27dc5411bb",
+      "bytes": 2757
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_review/PLAN_ADMISSION_REVIEW.md",
+      "copy": "plan_admission/INDEPENDENT_REVIEW.md",
+      "sha256": "828e7fd1c71b9d03d876b79fce0811b3006e570cda89f5417cbe3666e47e49d2",
+      "bytes": 6139
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_review/plan_admission_provenance.json",
+      "copy": "plan_admission/review_provenance.json",
+      "sha256": "e430ab96a5dd76b2da6964c652c1c72c8ae89b521a6be81df7f9e7bdf50d7258",
+      "bytes": 3580
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_plan_admission/PREPARATION.json",
+      "copy": "plan_admission/PREPARATION.json",
+      "sha256": "1d45ef88f167fb8c6d0b31f7e72a3fa04b282fc996b5db98a9b56c50bdd904c4",
+      "bytes": 2286
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_plan_admission/prior_plan_native.json",
+      "copy": "plan_admission/prior_plan_native.json",
+      "sha256": "c16061ea8966036d61c430101628a7881326ccfa329043cc331eb29c1e14b53d",
+      "bytes": 438
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_plan_admission/prior_plan_native.stderr",
+      "copy": "plan_admission/prior_plan_native.stderr",
+      "sha256": "5cb10eb9637ea17a0b5224ce4e905684c939d4371f4103fc9610b0f729a4bae3",
+      "bytes": 359
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_plan_admission/prior_plan_native.exit",
+      "copy": "plan_admission/prior_plan_native.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c09_plan_red1.log",
+      "copy": "plan_admission/c09_plan_red1.log",
+      "sha256": "d5879464dfcfada53da022f2487b935074b8b30213a5dcfb8dccbf3130becd3a",
+      "bytes": 1395
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c09_plan_red1.exit",
+      "copy": "plan_admission/c09_plan_red1.exit",
+      "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+      "bytes": 4
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c09_plan_test1.log",
+      "copy": "plan_admission/c09_plan_test1.log",
+      "sha256": "ddf5a138a49a7e6ef2ceefdc5eaec1e463ac93d0efa4818461b0dc12031fe1f3",
+      "bytes": 3566
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c09_plan_test1.exit",
+      "copy": "plan_admission/c09_plan_test1.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c09_plan_containment_red1.log",
+      "copy": "plan_admission/c09_plan_containment_red1.log",
+      "sha256": "418bd54fe58a5a719b39666230319fc3a7f392b098b98522374d65868aa6a05d",
+      "bytes": 1094
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c09_plan_containment_red1.exit",
+      "copy": "plan_admission/c09_plan_containment_red1.exit",
+      "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+      "bytes": 4
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c09_plan_test2.log",
+      "copy": "plan_admission/c09_plan_test2.log",
+      "sha256": "be652d189ff42114d987813f61295644e12ffa0c4dcb37570a71bcfe01372885",
+      "bytes": 3660
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c09_plan_test2.exit",
+      "copy": "plan_admission/c09_plan_test2.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    }
+  ]
+}

@@ -13,6 +13,15 @@ def _reject(token: str):
     raise ValueError(f"nonfinite receipt token: {token}")
 
 
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate receipt key: {key}")
+        result[key] = value
+    return result
+
+
 @dataclass(frozen=True)
 class NativeReceipt:
     sha256: str
@@ -24,7 +33,7 @@ def read_receipt(path: str | Path, expected_sha256: str | None = None) -> Native
     digest = hashlib.sha256(raw).hexdigest()
     if expected_sha256 is not None and digest != expected_sha256:
         raise ValueError("receipt digest mismatch")
-    data = json.loads(raw, parse_constant=_reject)
+    data = json.loads(raw, parse_constant=_reject, object_pairs_hook=_unique_object)
     if not isinstance(data, dict):
         raise ValueError("native receipt must be a JSON object")
     return NativeReceipt(digest, data)
@@ -36,7 +45,8 @@ def read_receipt(path: str | Path, expected_sha256: str | None = None) -> Native
 # into a new verdict, and an absent completion field stays absent.
 _Q04_FIELDS = (
     "schema", "status", "scope", "passed", "pass", "failure", "reason",
-    "full_q04_completion", "complete_prerequisite_pass", "prerequisite_pass",
+    "full_q04_completion", "scientific_q04_pass", "publication_and_backup_pending",
+    "native_scientific_consumer", "complete_prerequisite_pass", "prerequisite_pass",
     "complete_frontier_pass", "release_accepted", "gates",
     "case", "selected_policy", "selected_index", "initial_epoch", "final_epoch",
     "epoch", "update_index", "coverage", "fixture_count", "required_fixtures",
@@ -49,7 +59,9 @@ _Q04_FIELDS = (
     "source_sha256", "state_sha256", "input_sha256", "checkpoint_sha256",
     "model_identity", "run_spec", "law", "canonical_law", "step_s", "full_day_s",
     "repeat_step_s", "native_evaluator_sha256", "compiled_module_sha256",
-    "original_controller_sha256", "validator_sha256", "physical_binaries",
+    "original_controller_sha256", "original_producer_sha256", "producer_lock_sha256",
+    "compiled_completion_module_sha256", "completion_inputs_sha256",
+    "validator_sha256", "physical_binaries",
     "binaries", "binary_sha256", "executable_sha256",
     "compiled_allocator_source_sha256", "compiled_response_source_sha256",
     "compiled_fixture_source_sha256", "historical_provenance",

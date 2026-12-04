@@ -337,6 +337,18 @@ fn promotion(old: &Value, p: &Value) -> Result<()> {
 }
 
 pub fn validate(root: &Path, p: &Value) -> Result<()> {
+    validate_with_sources(root, p, root)
+}
+
+/// Preserve the exact historical producer source after a later plan consumer
+/// evolves. Every inventory path/hash is checked under one private fixed root;
+/// all Q03 evidence, promotion and numerical predicates remain unchanged.
+pub(crate) fn validate_retained(root: &Path, p: &Value) -> Result<()> {
+    let retained = root.join("artifacts/qim_q04_entry_closure_20261204/C09/q03_source");
+    validate_with_sources(root, p, &retained)
+}
+
+fn validate_with_sources(root: &Path, p: &Value, source_root: &Path) -> Result<()> {
     let old = evidence(
         root,
         &json!({"path":p["q03_prior_plan"],"sha256":p["q03_prior_plan_sha256"]}),
@@ -410,7 +422,7 @@ pub fn validate(root: &Path, p: &Value) -> Result<()> {
     let inventory = evidence(root, &gate["source_inventory"])?;
     let mut paths = BTreeSet::new();
     for item in inventory.as_array().ok_or("Q03 source inventory array")? {
-        file(root, item)?;
+        file(source_root, item)?;
         require(
             paths.insert(item["path"].as_str().ok_or("source path")?),
             "duplicate Q03 source inventory",

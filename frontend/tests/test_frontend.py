@@ -31,6 +31,37 @@ class FrontendTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 read_receipt(p)
 
+    def test_q04_science_and_publication_are_preserved_separately(self):
+        from metroflow_frontend import NativeReceipt
+        payload = {"schema": "metroflow-full-q04-scientific-gate-v1",
+                   "scientific_q04_pass": True,
+                   "publication_and_backup_pending": True,
+                   "full_q04_completion": False,
+                   "native_scientific_consumer": True,
+                   "consumed_files": {"large": "inventory"}}
+        provenance_fields = ("original_producer_sha256", "producer_lock_sha256",
+                             "compiled_completion_module_sha256", "completion_inputs_sha256")
+        payload.update({key: token * 64 for key, token in zip(provenance_fields, "abcd")})
+        view = presentation(NativeReceipt("a" * 64, payload))
+        for key in provenance_fields:
+            self.assertEqual(view[key], payload[key])
+        for key in ("scientific_q04_pass", "publication_and_backup_pending",
+                    "full_q04_completion", "native_scientific_consumer"):
+            self.assertIs(view[key], payload[key])
+        self.assertNotIn("consumed_files", view)
+        del payload["scientific_q04_pass"]
+        self.assertNotIn("scientific_q04_pass", presentation(NativeReceipt("a" * 64, payload)))
+
+    def test_rejects_duplicate_receipt_keys_at_any_depth(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "receipt.json"
+            for raw in ('{"scientific_q04_pass":false,"scientific_q04_pass":true}',
+                        '{"gates":{"complete":false,"complete":true}}'):
+                with self.subTest(raw=raw):
+                    p.write_text(raw)
+                    with self.assertRaisesRegex(ValueError, "duplicate receipt key"):
+                        read_receipt(p)
+
     def test_no_scientific_python_import(self):
         self.assertFalse({"numpy", "jax", "torch", "metroflow", "_metroflow_rust"} & sys.modules.keys())
 

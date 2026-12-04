@@ -1,0 +1,4006 @@
+{
+  "schema": "metroflow-q04-backup-input-plan-v1",
+  "status": "PLAN_ONLY_NOT_CAPTURED",
+  "roots": [
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204",
+    "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204"
+  ],
+  "inputs": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/C05/v2_inputs/road_h0.json",
+      "expected_sha256": "daf73a30e758772e8a4b51cd0a05bc96cb3bf906f88f8cab29d2ae7ebb2b72f7",
+      "authority": [
+        "frozen authority/road input copied independently of Git"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1094380
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/C05/v2_inputs/road_h1.json",
+      "expected_sha256": "13198469d23bcbbbcd915200d9304d0e53fbe04b229203a0704733920660f6f3",
+      "authority": [
+        "frozen authority/road input copied independently of Git"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1094705
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/full_q04_contract.json",
+      "expected_sha256": "8cb1e040df5197012ea4aa9868300670326aa78f6e1213aa0481c16b5533421a",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "frozen authority/road input copied independently of Git"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 13904
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/full_q04_contract_v2.json",
+      "expected_sha256": "5d04d13a1bbb777b29f090d684650edff30b1f5e8dcd027ee866a3d2ddeb2556",
+      "authority": [
+        "frozen authority/road input copied independently of Git"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 17858
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/scenarios/v1/release_matrix.json",
+      "expected_sha256": "1eb90b60d260feff915b785ed4d425dde0bcc1601ad3ad8200640c73d765655a",
+      "authority": [
+        "actual job matrix",
+        "actual job matrix",
+        "actual job matrix",
+        "actual job matrix",
+        "actual job matrix",
+        "actual job matrix",
+        "actual job matrix",
+        "actual job matrix",
+        "actual job matrix",
+        "actual job matrix",
+        "actual job matrix",
+        "actual job matrix",
+        "actual job matrix"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1429
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-luti",
+      "expected_sha256": "69979cdda759df78f717d1d997090f7ceb75137673c5988632bda2bbd9694ac4",
+      "authority": [
+        "resolved launcher symlink target; fresh capture hash required",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/C03_binary_receipt.json"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 7361424
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-mode-next",
+      "expected_sha256": "3c7f6b2cac03149a59d045489b9a7c489ac3de48a30e5e5fdf5a4c8f86f2a263",
+      "authority": [
+        "resolved launcher symlink target; fresh capture hash required",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/C03_binary_receipt.json"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2456968
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-run",
+      "expected_sha256": "83a83a69fc0efa5e79924f692a58af510054952804f0408ccb167f24ff273c0a",
+      "authority": [
+        "resolved launcher symlink target; fresh capture hash required",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/C03_binary_receipt.json"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4539632
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-work-balance",
+      "expected_sha256": "f94ee81d951b6f9a4ac4eec4d926b2108851b4699c8bf220a32b11647ffa43ce",
+      "authority": [
+        "resolved launcher symlink target; fresh capture hash required",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/C03_binary_receipt.json"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2231016
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-luti",
+      "expected_sha256": "13d21233c0396c846dd4e73e117512a56b52103d0622a492ea436af4c33fa350",
+      "authority": [
+        "resolved launcher symlink target; fresh capture hash required",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/C04_binary_receipt.json"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 8235032
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-mode-next",
+      "expected_sha256": "3c7f6b2cac03149a59d045489b9a7c489ac3de48a30e5e5fdf5a4c8f86f2a263",
+      "authority": [
+        "resolved launcher symlink target; fresh capture hash required",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/C04_binary_receipt.json"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2456968
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-run",
+      "expected_sha256": "83a83a69fc0efa5e79924f692a58af510054952804f0408ccb167f24ff273c0a",
+      "authority": [
+        "resolved launcher symlink target; fresh capture hash required",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/C04_binary_receipt.json"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4539632
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-work-balance",
+      "expected_sha256": "f94ee81d951b6f9a4ac4eec4d926b2108851b4699c8bf220a32b11647ffa43ce",
+      "authority": [
+        "resolved launcher symlink target; fresh capture hash required",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/C04_binary_receipt.json"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2231016
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-luti",
+      "expected_sha256": "7c9df1d27bda0bb954d637d7aa2590453fb0c57c6053422d0ebbaadd0ac099c9",
+      "authority": [
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05.lock.json"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 9011264
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-mode-next",
+      "expected_sha256": "3c7f6b2cac03149a59d045489b9a7c489ac3de48a30e5e5fdf5a4c8f86f2a263",
+      "authority": [
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05.lock.json"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2456968
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-run",
+      "expected_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad",
+      "authority": [
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05.lock.json"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4542744
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-work-balance",
+      "expected_sha256": "f94ee81d951b6f9a4ac4eec4d926b2108851b4699c8bf220a32b11647ffa43ce",
+      "authority": [
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05.lock.json"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2231016
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/metroflow",
+      "expected_sha256": null,
+      "authority": [
+        "resolved launcher symlink target; fresh capture hash required",
+        "resolved launcher symlink target; fresh capture hash required"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1561080
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/bin/metroflow-qim-luti.reviewed-pareto",
+      "expected_sha256": "bc3c9bd0541964edff5d6373c2d276d8bb839c313f90d32d9794cddd5ebbdeb2",
+      "authority": [
+        "exchange frozen executable lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 6352408
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/bin/metroflow-qim-mode-next",
+      "expected_sha256": "3f35710f8e445e870dc3b55584c2d29ff9efcf44a9441a3dcd7d44e3d32141c7",
+      "authority": [
+        "exchange frozen executable lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1850000
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/bin/metroflow-qim-run",
+      "expected_sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+      "authority": [
+        "exchange frozen executable lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4323568
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/bin/metroflow-qim-trip-report.reviewed-phase",
+      "expected_sha256": "a879fa2984e6a85cd0940cb86209eb42601976941588b01fc3b86ee019de9fe1",
+      "authority": [
+        "exchange frozen executable lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2130056
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/bin/metroflow-qim-work-balance",
+      "expected_sha256": "8501a2d7b2e6bd863af29cb1159d345e531f329cbdd20c7824173e922183a816",
+      "authority": [
+        "exchange frozen executable lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1628032
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/bin/metroflow.final-control",
+      "expected_sha256": "7bc14f9c657e1f3bb6abdf5a0dc7fcd2b4f76f810e78b440fae1b41612561731",
+      "authority": [
+        "exchange frozen executable lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1561080
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/allocation.json",
+      "expected_sha256": "8efd692a593d4e4873ae2d0952374dcea9f24a12113fd9c82f0bccc30b27ba14",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 35935
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/balanced/manifest.json",
+      "expected_sha256": "1d8d57a3bb9ef6645b3807596ffd696e9ffbe84a5986d23729d2df4b3be94bdb",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3345877
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/balanced/mm.json",
+      "expected_sha256": "615bebc78a1e2b95aa58c6550617bb9288bb6e0d7c603ee122f025d5afcf515b",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/baseline_manifest.json",
+      "expected_sha256": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1094355
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/campaign.json",
+      "expected_sha256": "1ac352a12a7324ee0302c81a027d07fb6138ac2953f71cbe60ef94abd71cd3c4",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 89336
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/day/access_0.json",
+      "expected_sha256": "d964022b435ad8e83cb41a02f8d837e58fcb910e108714db61010ebc6a77dd27",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3466615
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/day/day.json",
+      "expected_sha256": "a2d2bf87b02243fbef0a7c62cdb9d16f2ab21bf058d2a93e27c4c76d8b01e199",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3955550
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/economic.json",
+      "expected_sha256": "8afe57441722b1253acdee0ab6ecf9193bfe869743f2c5fa118a50d7d6c935a4",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 14780
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/receipt.json",
+      "expected_sha256": "7bcc1a44c5ee95d15d287e6b6185b97e61b3bf3eb028fb39095100762cc21d81",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 20633
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reference/allocation.json",
+      "expected_sha256": "ee53f01028e180452277707e6df7a7605e30fcb9ca66ba7d1dfbdb4bdc52db81",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 36327
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reference/balanced/manifest.json",
+      "expected_sha256": "7267eb4cadc37294ad8790235872c4d411a2119698aa49cf096af84efd8d0513",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378173
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reference/balanced/mm.json",
+      "expected_sha256": "aed3a25bbc18625c2313b44583c83a153267a529ec5b7f257525ced3a0ad7167",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reference/day/access_0.json",
+      "expected_sha256": "a294ffccda6002f8e748a2cf942ca7b1042c374222b5f6a8d5655f013f2b25b6",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3488671
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reference/day/day.json",
+      "expected_sha256": "d9908e293b3f08c9c7d4c9dbef70df6f4bcb81798b1a569ec2e57ba68c728153",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3980357
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reference/economic.json",
+      "expected_sha256": "00415e9f035e71a044bd14fcb466caae2d94174df6fff8c4f3d4c655e4f3df5f",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 14781
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reference/receipt.json",
+      "expected_sha256": "d215ef7fc1b58474ff9c693bcd26c172350dbb109467a8d8ca3d56aa36571336",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 20548
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reference/snapshot.json",
+      "expected_sha256": "9a40288a0e68dba0ccbed697b448f39baa23dcee36740c1e59f9aa813bea6714",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1480067
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reference/state.json",
+      "expected_sha256": "b0e79de597d23f7fcb7bc47ac19aab46bc7782b4987e38f92818839b8d9ebb6f",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 375150
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reference_campaign.json",
+      "expected_sha256": "bb4d24dc7d8be1e2c62213fa00d6a211ab8a4c8a71c5a8b47f300351fc8c398c",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 227867
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reference_candidates.json",
+      "expected_sha256": "2192c019c69f3f2110223e00fdd2c99ac355a4339d8714cfd3d189724fa7f740",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 191891
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reference_parity.json",
+      "expected_sha256": "13fe7f435455c38d36107bec2031a3d17add96fccfb1dc7e43ad1c65c98b91c2",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 590
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reserve_origin.json",
+      "expected_sha256": "8819544431d014abb67a9cfac979a99dc275a04ce220d04e85f859348f03d6d2",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 35588
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/reviewed_parity.json",
+      "expected_sha256": "68c9d399f0d03109cc4261b47064f64b8865c16e0cf8ae0e958d3d7c8018b9af",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 881
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/snapshot.json",
+      "expected_sha256": "d579478c946ab317b27c1f6847eecc0456dc94c93f027b7a08018b7b6f8df1f8",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1480067
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_exchange_raw_20261204/checkpoint/state.json",
+      "expected_sha256": "6147b0678559985df84c0d03b832f19a0c66602a3a721009a97c73f9a2964156",
+      "authority": [
+        "exchange frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 372965
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/bin/metroflow-qim-luti.reviewed-exchange",
+      "expected_sha256": "1ba4851024b49b0022d8ea2fe10037c2bffc9df8e1422e427baff526a91a2168",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen executable lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 6480416
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/bin/metroflow-qim-mode-next",
+      "expected_sha256": "3f35710f8e445e870dc3b55584c2d29ff9efcf44a9441a3dcd7d44e3d32141c7",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen executable lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1850000
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/bin/metroflow-qim-run",
+      "expected_sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen executable lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4323568
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/bin/metroflow-qim-trip-report.checkpointability",
+      "expected_sha256": "08feb1abbbdc153e1da07ca971e96663fd094712d64c1180944926560c9db84c",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen executable lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2138272
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/bin/metroflow-qim-work-balance",
+      "expected_sha256": "8501a2d7b2e6bd863af29cb1159d345e531f329cbdd20c7824173e922183a816",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen executable lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1628032
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/bin/metroflow.final-control",
+      "expected_sha256": "7bc14f9c657e1f3bb6abdf5a0dc7fcd2b4f76f810e78b440fae1b41612561731",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen executable lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1561080
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/campaign.json",
+      "expected_sha256": "335037c9a8cb5215bb8c5d489a240cf856256591978fa562efe9e244d87ffebd",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 339753
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/candidates.json",
+      "expected_sha256": "be5c7f3a361432eedf589c72a5f554b6a6d2fb514a42e3f0d51e2161478e5c5d",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 260520
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j25/allocation.json",
+      "expected_sha256": "633246e3f35c710b3e3e25b3f19378ec626982e974dbd7bbe529d2446b36cd54",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 35400
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j25/balanced/manifest.json",
+      "expected_sha256": "a2645a1178daa48747a057167ec8642fc462a15d52effacb40d0c4fc13eabec3",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378164
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j25/balanced/mm.json",
+      "expected_sha256": "2e7634fd037ce885009f0b284d6a0c03a4df406028dd5866faa57e278a5baad6",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171856
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j25/day/access_0.json",
+      "expected_sha256": "b17de5a231a8a15acc2453bc342989b1f208c5834d70839190be20e2604a05c0",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3494833
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j25/day/day.json",
+      "expected_sha256": "a06aa40d39a2d320e63533e9e258076fb905b17e649964372ace84edf289e31a",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3984907
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j25/day/run.execution.json",
+      "expected_sha256": "fdb7ad2c4695b0ad403174f5296524935e8529be1f3eedfe0f552f3643a04d23",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 567
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j25/economic.json",
+      "expected_sha256": "911166d8bf5c28699a002951a339cc51252de42d78c565d6136c13ddd3c867df",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 14784
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j25/receipt.json",
+      "expected_sha256": "5213f9e41dcd793318864cf92c91e90bf66e1d6a9a3a03f5d03cbf18d4f4c43f",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 20566
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j25/snapshot.json",
+      "expected_sha256": "10219181931d4d84c356204b205f7cb6c918d295693b2bd2adb62531460486eb",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1480067
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j25/state.json",
+      "expected_sha256": "c0c6edda94d45314589e66495b9ec7693a6f8f3931f34ab9bbe3e92bf0152373",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 375150
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j50/allocation.json",
+      "expected_sha256": "830592b51ecc5447e0b2fee0a882f42a1f5ab4c37acb925925b008280e33b8d6",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 35400
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j50/balanced/manifest.json",
+      "expected_sha256": "e3456387d4719ecc357b5defce59ab9522cfc667d4b6ce7e7d307a7c670a6824",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378169
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j50/balanced/mm.json",
+      "expected_sha256": "c9b3b740c1da8e662c8346363638e5d642e5539ede8a8794fe08fd3fb3db8c56",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171854
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j50/day/access_0.json",
+      "expected_sha256": "4de1fa39ba26f31b739faa95e202908671eeb63a5422b7353015a0a44b6438a9",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3495877
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j50/day/day.json",
+      "expected_sha256": "7c38c7839a566bc9cc4bd53e4eb0e4bab8b34beff1c79b12fb80c0e1c1ecf64d",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3986023
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j50/day/run.execution.json",
+      "expected_sha256": "c6e241249ec056772bead4ea2606ebe70bf7766735e500d64bf9d4fca8dd5d87",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 567
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j50/economic.json",
+      "expected_sha256": "b8f316cb39537501e524652676e281572eaa024d5abc09c289ec3726d6f1997b",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 14784
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j50/receipt.json",
+      "expected_sha256": "02b3440ffffff02a0807da12f584c796dd991040e53baf852ad27276761fbb18",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 20563
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j50/snapshot.json",
+      "expected_sha256": "80eb068c3b81d49c568be919ecae677072e2092a52950d0d2a2f3e84ff326028",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1480067
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_j50/state.json",
+      "expected_sha256": "ed8dc689dd22c701eb75372eda8b3b72a17a68bf11c38aec960d1ad2b800978a",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 375150
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_joint50/allocation.json",
+      "expected_sha256": "c8432e31b0b7ec64fe5ffe2a6f18939163c96d976660d3ef3dbb77fca4a7dadf",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 35407
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_joint50/balanced/manifest.json",
+      "expected_sha256": "c42982961f02bedbdf48b6c059ae0a1ca9234c10fe17f920a1cb0d39c56fde2c",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378160
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_joint50/balanced/mm.json",
+      "expected_sha256": "84bc5bf6f01f90173d9ddc26396f60821813cd100405a09fbdefd27971c9fe7b",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171854
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_joint50/day/access_0.json",
+      "expected_sha256": "e241b6f6e2d1c491a64bde5e3a643d99d49385daf51d5f6feedc3e9081121b38",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3496299
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_joint50/day/day.json",
+      "expected_sha256": "d714536a4fdc3409bbd09f423fdf84721283f7995ed6f4227be2ec883ae1f7de",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3984582
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_joint50/day/run.execution.json",
+      "expected_sha256": "165a86da4fd98d8e9f26d4b91b15932b8872f13e23fb53dc2f29f807c5a8e600",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 579
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_joint50/economic.json",
+      "expected_sha256": "637adee15e59a1dfc8cd47b581c2a07f5f4eb57a72bbf2de4a82a2028d84e066",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 14788
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_joint50/receipt.json",
+      "expected_sha256": "c70d18f54e906c0d20599d3d2b6f161e7ba8db2aac7a5ddcaf51127ef96c4984",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 20582
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_joint50/snapshot.json",
+      "expected_sha256": "80eb068c3b81d49c568be919ecae677072e2092a52950d0d2a2f3e84ff326028",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1480067
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_joint50/state.json",
+      "expected_sha256": "b277183c668798fcee01e84b4ad9ac48fc6c01a08c4e39c4486bf69884934097",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 375150
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s25/allocation.json",
+      "expected_sha256": "88a1ff49c7d336398391f029ff7999dfe3fce80814eba6e24a87dfb9ac3e67b7",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 35414
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s25/balanced/manifest.json",
+      "expected_sha256": "24a76feedc83ea60d28031d8f29b127861de746a6badb2636bd4750052876235",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378170
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s25/balanced/mm.json",
+      "expected_sha256": "e793512ce904eee6208ac45b364f9dc702276cdbec03763d296767ad110bf908",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s25/day/access_0.json",
+      "expected_sha256": "8fffbd3d4132a6b2f2fcc55298f4f719af4a54af5209f6109e650431ffb5a598",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3490484
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s25/day/day.json",
+      "expected_sha256": "c7fcdf8c7134db838b226bf5f7d87a2b926bb7da8ebed0fe30f04c3849fa0924",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3981455
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s25/day/run.execution.json",
+      "expected_sha256": "9dad43a6bcce53d855e392cd06506862de852498b2da501b40091439f427a210",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 567
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s25/economic.json",
+      "expected_sha256": "96bd625667d2fb4cc4dd347f064c47d980b86d5e85833d96aaac6b4b27f124e1",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 14784
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s25/receipt.json",
+      "expected_sha256": "3bb3901d808a6cb0b058d5348b3854266d90bd247a21e5231426ab14f79bc0f1",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 20565
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s25/snapshot.json",
+      "expected_sha256": "9a40288a0e68dba0ccbed697b448f39baa23dcee36740c1e59f9aa813bea6714",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1480067
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s25/state.json",
+      "expected_sha256": "55becea87f08b5e2b5694ef1ec1baff080b787d27b326e753333779978fea18b",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 375150
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s50/allocation.json",
+      "expected_sha256": "89f900f4f6000e3e98b255921ffee0a6a3ca0013083871635fca8b79d5b3637a",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 35402
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s50/balanced/manifest.json",
+      "expected_sha256": "07509a518ea5868d5ddf819ff533e50a0831b40e4a8b50e98f4f7928873b48f4",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378164
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s50/balanced/mm.json",
+      "expected_sha256": "fb85e40f4f97c0d9d022edc34694799d6eb42bf7f2a2e94b4ad639e03afd6ba5",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s50/day/access_0.json",
+      "expected_sha256": "520adb8dde11fb2cb64e432ad08fead8948497cf52de09a45798bb8d0e3deece",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3491571
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s50/day/day.json",
+      "expected_sha256": "e6a04aa084622752d869ca873a62ab05ba4297164a0b31e11a204b7d2290e3ff",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3982368
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s50/day/run.execution.json",
+      "expected_sha256": "b36dfc5de20d4fec3fd201218690e704179c856b05652cc6da2d4522c7afcd0a",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 567
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s50/economic.json",
+      "expected_sha256": "991d1d831becedf48d6f6675ec620cbbb6af4e85e425c4851f354374e5b8bb22",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 14784
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s50/receipt.json",
+      "expected_sha256": "565b73e6a78f15c523dd98846766b819bfea3c59f50386310449c4f3451e28d8",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 20569
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s50/snapshot.json",
+      "expected_sha256": "9a40288a0e68dba0ccbed697b448f39baa23dcee36740c1e59f9aa813bea6714",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1480067
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/exchange_s50/state.json",
+      "expected_sha256": "6f69d720c9efe05c4a47274e513bd3ae1e56fea2ebb2212a78a84a0ae1c17d87",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 375150
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/fine_pair/base/access_0.json",
+      "expected_sha256": "c637485ee0aeec5ce85da08e356c1738333da1f30899a3ed0fe69cb5e0216856",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3489670
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/fine_pair/base/day.json",
+      "expected_sha256": "b8a2ef4ed2d1f398542f5297289f6f8ba452545bbfa52baf81c0ba9a039d1a31",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3980107
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/fine_pair/base/manifest.json",
+      "expected_sha256": "24e6543a8f0a5f0103d4c492ea3540810ad7f5181fe8aed6690a9219d7545a40",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378173
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/fine_pair/base/mm.json",
+      "expected_sha256": "88763c2de361d5d9b89047aaef15ca86cb23359f3eb8aadf7330e87e7efd401a",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/fine_pair/base/run.rusage",
+      "expected_sha256": "e9f52f0640f587484f3c493b94ddbfdef917eaa3569dcb911938e1a5f6c03200",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 24
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/fine_pair/metrics.json",
+      "expected_sha256": "c759f1f2463e76d6f613f8993f2a9926e7d2291bb20f245db744592a7ff0401d",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1361
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/fine_pair/selected/access_0.json",
+      "expected_sha256": "6cdb6c76539fcd12e5d70295d96f805164fc6774ef0dc2b9e989f4e65e2c2855",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3496249
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/fine_pair/selected/day.json",
+      "expected_sha256": "04ac4eef0ae4e301f11fe75e1499a2243055e127b1ed91dbb1c2fcb9cd376524",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3985653
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/fine_pair/selected/manifest.json",
+      "expected_sha256": "f45e5963c0fbd975632f3e9ba39054fc7b28de6ffe17f3c0dba8af63ec5bd07f",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378169
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/fine_pair/selected/mm.json",
+      "expected_sha256": "02e6547b872698780ef1cb999e3aff0c9c848b18e913a056a79a7459b7d238fc",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171854
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/fine_pair/selected/run.rusage",
+      "expected_sha256": "67cf6679bc46ed896e797eb09f7d86df15035f61617013a6b21a5fdafa041522",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 24
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/allocation.json",
+      "expected_sha256": "ee53f01028e180452277707e6df7a7605e30fcb9ca66ba7d1dfbdb4bdc52db81",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 36327
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+      "expected_sha256": "7267eb4cadc37294ad8790235872c4d411a2119698aa49cf096af84efd8d0513",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378173
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+      "expected_sha256": "aed3a25bbc18625c2313b44583c83a153267a529ec5b7f257525ced3a0ad7167",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/day/access_0.json",
+      "expected_sha256": "a294ffccda6002f8e748a2cf942ca7b1042c374222b5f6a8d5655f013f2b25b6",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3488671
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/day/day.json",
+      "expected_sha256": "c28e55c398a483ccb0af64cdab59853cc2e3e622e3ab04bcd5d121c758bfd913",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3980370
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/day/run.execution.json",
+      "expected_sha256": "221a9b9fa507acc4bce62906896465e55f0f6399d361b6e2268a859417246752",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 558
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/economic.json",
+      "expected_sha256": "00415e9f035e71a044bd14fcb466caae2d94174df6fff8c4f3d4c655e4f3df5f",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 14781
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/receipt.json",
+      "expected_sha256": "a5ded1b3db7993bc1c7c3081f58231267ee24189d30c724ddb14ea6a841ad9cd",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 20554
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/snapshot.json",
+      "expected_sha256": "9a40288a0e68dba0ccbed697b448f39baa23dcee36740c1e59f9aa813bea6714",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1480067
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/state.json",
+      "expected_sha256": "b0e79de597d23f7fcb7bc47ac19aab46bc7782b4987e38f92818839b8d9ebb6f",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 375150
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/reviewed_parity.json",
+      "expected_sha256": "eede5d629d23e84e7dc93e371be427e314721dfe3123fcc2d1abdb914621abfe",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 831
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/selection.json",
+      "expected_sha256": "37c2be895046bf344ff48f3058908f4142724195679fb64e09d1dbbbe3c0c374",
+      "authority": [
+        "native ENTRY_GATE consumed_files",
+        "gridrank frozen checkpoint lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1877
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/baseline_manifest.json",
+      "expected_sha256": "bff95759cb9160b9d1bf669242d028d1af2525e780d2c1415038731f4229319b",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1911365
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_2/balanced/manifest.json",
+      "expected_sha256": "9483d5227422e62f534023f3c5db5b6ce97426ce66733057dc3cb4c2e8418ebe",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4480269
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_2/balanced/mm.json",
+      "expected_sha256": "4add5edfeee1e90ac86bfe0b9c6753b9868e87e80e59b5491f99ecc6e778fd52",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 279254
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_2/day/access_0.json",
+      "expected_sha256": "306e4a7f9a61d97b1a97f9bf70ceb9ecf61680d70aaf126b0708cfc48e36333b",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4301588
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_2/day/day.json",
+      "expected_sha256": "567e971f9639ac75c65372e5d4cece9dc0b59ea8d8a5104767b275c13fbbf6e7",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4129890
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_2/receipt.json",
+      "expected_sha256": "f8bcb7a5088525b25fec314a6bf03c3a1449df66a926e67918d3538dacd3fe48",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 26765
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_2/snapshot.json",
+      "expected_sha256": "53f716839491d41dc05a0a06468d32ffcc1688e647d742394c9d67fc24e21358",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2391103
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_2/state.json",
+      "expected_sha256": "2c1b46acd82594a1841fa0702b14c60235f5a22ab1b05319c07fc722e904a2f8",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 255460
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_3/balanced/manifest.json",
+      "expected_sha256": "4fdfcb1c307bd9e85e8281e845dd5d30aad62403509afc86a95be45308e00503",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4670677
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_3/balanced/mm.json",
+      "expected_sha256": "eeaad3e3c43e093236cb485fad3f4d2cac19213c6728cd60763eceb592f594d8",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 279260
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_3/day/access_0.json",
+      "expected_sha256": "a63c3e0a7e1152ec748e48f3926194b76c7acd8bea4d9765e06f4f88fce2c483",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4315790
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_3/day/day.json",
+      "expected_sha256": "b2fa97ef4df546c8a86b54190251f37ceb3db640443c38689c50717f512cb52d",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4145197
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_3/receipt.json",
+      "expected_sha256": "00daeb593e6ffd4bc36c50b91013651fd2fd07fd00808227bf4f70dcb0289f2f",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 26701
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_3/snapshot.json",
+      "expected_sha256": "c09d10fdd3b047d500125cd87c9b151b8b0b01b8cbaad63f1f0c71d002ee71dd",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2391107
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/coastal_v3/epoch_3/state.json",
+      "expected_sha256": "1134a21ae9fb3c80d903d46ef5a8af590bd17847b2803d95836f2e228ea79fd1",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 361168
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/baseline_manifest.json",
+      "expected_sha256": "62724c183fa2d6f78ca62e70ff02124b1bd4fb544697a82b0869170c76134410",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2279477
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_2/balanced/manifest.json",
+      "expected_sha256": "d5a76275188f2b06c31bc12fc6e6f56b7a70fac84adc38879c23034c38beb778",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 5573102
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_2/balanced/mm.json",
+      "expected_sha256": "5ac8e9e731a14a02cdaa92d1ed8cb95bfdd58ef0396bbac4c04796218d30c256",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 315521
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_2/day/access_0.json",
+      "expected_sha256": "4150329e7a235810f3a62dba3e6c8de4a2ecceb97ff1a8e2b7f4b9aac2d123f4",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4996330
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_2/day/day.json",
+      "expected_sha256": "cfcef162abcc0f6fee1b1a9e2453eee53365887d9e17bce848debc395c3a4ca1",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4972414
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_2/receipt.json",
+      "expected_sha256": "a7c102e98d6d040a7b886e079fb60977daaf87a8c55f83821f7732d68d4b3bb4",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 24846
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_2/snapshot.json",
+      "expected_sha256": "8dfe0d905def30f668351030e8a05d33174d84d46a173b768497658797ca727b",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2770305
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_2/state.json",
+      "expected_sha256": "2722a77bddb71b7c72dbdc75d0faf299d1ab0df850825dd1d0cc5b89c3ac925c",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 301989
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_3/balanced/manifest.json",
+      "expected_sha256": "aa572e699507e23bd290937dcdda6e3dd09bb86dbb82f0ecea378fa529f6a379",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 5870923
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_3/balanced/mm.json",
+      "expected_sha256": "c6aaf575be21a32a2dcce014062e49413a7fe15b8e34d1cb5942919500267c51",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 315880
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_3/day/access_0.json",
+      "expected_sha256": "7ddb1f59d41801f45d0baca39876163c5db6b715f81087794dbe05e55bf67bee",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 5030042
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_3/day/day.json",
+      "expected_sha256": "6268a36b6c18393c89a7d7a3eccf560df477a9417fcff1eddc12808b57a6b5db",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 5015331
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_3/receipt.json",
+      "expected_sha256": "d8d6438f9ba9ea5ab11c9fa8c4b508d432da9e5409b3c5a9268598b7af098d12",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 25135
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_3/snapshot.json",
+      "expected_sha256": "00e765d2ff7cb93f9dafbc0948d46701f33deb3475f3fceb874816678a8dc493",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2770309
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/river_v3/epoch_3/state.json",
+      "expected_sha256": "96e02f4fe7335edf6f3afb8f7c92b0c36eb034eb19a675d1a585eecf4c00f4a8",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 427356
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/baseline_manifest.json",
+      "expected_sha256": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1094355
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_2/balanced/manifest.json",
+      "expected_sha256": "1eb1cd0f03a77c608bf19d9788661a452ed7a113515ac6a1c96abb7f2be24f2d",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2649015
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_2/balanced/mm.json",
+      "expected_sha256": "ed7fcfbe6a493456d5fc6a34fb80a157bf3ddc19a66e2cd526e7d9ec9e35c838",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 165669
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_2/day/access_0.json",
+      "expected_sha256": "0455feef4c3edb9ce4e652a69552f81d53a35a16ff092a93101ef59f9526d40b",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3276625
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_2/day/day.json",
+      "expected_sha256": "70c504449410af1b7d9c0cfa70eb69222c00c35b1bf733f036cda770ad271ae4",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3728263
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_2/receipt.json",
+      "expected_sha256": "7e8d5e54bc4645217095d5c03d308d850a1640c0da25a166e66821b956896b8c",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 13355
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_2/snapshot.json",
+      "expected_sha256": "c5c798d53080f74781a8a8325f3f75a6c838fcb0fe08aac3162f6ded76ea176d",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1480058
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_2/state.json",
+      "expected_sha256": "46ab2cf03aa5f5c2fb9657c620182de866e7e7850f9499caa6d064d4eea26d33",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 130596
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_3/balanced/manifest.json",
+      "expected_sha256": "52d0336f7a4f91f2c782f7aa18fb9e7f5cb500bef6ab4ccb4dd2542c8e160cb8",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2735413
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_3/balanced/mm.json",
+      "expected_sha256": "902fbf7001c2f45f5d004ff3b52cc65ddeece548e1bae09a454807f319a28373",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 165769
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_3/day/access_0.json",
+      "expected_sha256": "f260e044968ef5161aab2fb54b11196a6d7dc063ad9b2df3c1810d257cb3b468",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3292648
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_3/day/day.json",
+      "expected_sha256": "1cd655d07690cb126c887e0be2bfd3580d29a4c63d21120f545b189a1d07224f",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3757092
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_3/receipt.json",
+      "expected_sha256": "ffebd800b39259f30350ce0187c538dd391476286f7be4f8a3728025c8cd32e7",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 13387
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_3/snapshot.json",
+      "expected_sha256": "2cf6610ace6502402f18bceec802af0e3417c7c22b81c17beb3cd3b46d712395",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1480059
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_lagged_growth_raw_20261203/valley_v3/epoch_3/state.json",
+      "expected_sha256": "14710e44435c6fa434ae8303db1a879b68f3a394f1a762b48a3383a25de7d86d",
+      "authority": [
+        "frozen 15-file historical city lock"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 184925
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_20261204/artifacts/qim_q04_nodewait_20261204/C01_red.json",
+      "expected_sha256": "8ce05f7b5eb99bffe41128401e6147204319894473c16dd86d16d297a56da59c",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 560
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_20261204/artifacts/qim_q04_nodewait_20261204/theory_checks.json",
+      "expected_sha256": "20ca868be8023fa19a908910fbb7c9b1d7ba07cf7e5fea71b8475f954933972e",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 433
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/gridrank.rs",
+      "expected_sha256": "e679a44438c1efae380543bd6409ca65fe5b761504a9cba852dc2d81762a6fc9",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 38146
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_20261204/crates/metroflow-rust/src/v1_qim_engine.rs",
+      "expected_sha256": "e2ae8976535e957349b1698abdc9c3e1379940de30afd8bca22b3a99c313d7d0",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 165728
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_20261204/crates/metroflow-rust/src/v1_qim_road.rs",
+      "expected_sha256": "aae4120af8956c530ec3039c9d330cbb9f550037addeade069f5f69a0ba32d31",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 240719
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_20261204/docs/qim/q04_nodewait/R01.md",
+      "expected_sha256": "6311e0c6625d788141e2cb61e5458b84cbea42166cd8a33bf843488f2d6039eb",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3311
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_20261204/docs/qim/q04_nodewait/R05.md",
+      "expected_sha256": "e560fd29a8d72e80355a98ddf1aaa96141271ce9e983e8fc8dde823b27c2947b",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 9690
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_20261204/docs/qim/q04_nodewait/R09.md",
+      "expected_sha256": "e43f803ba5ca41ad3725f18ecf0c7552d886cc9af571f70f14c6b6dc0d47672a",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3121
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_20261204/docs/qim/q04_nodewait/R10.md",
+      "expected_sha256": "abad2dc52ca0983d2fb01853485e00a209e48048e9813877e6395fd509c60985",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2131
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_20261204/docs/qim/q04_nodewait/repair5_persistent_epochs.md",
+      "expected_sha256": "9ffcdd925c5a44b7487a0f35570310def0bdc02a72aba51c5634e82f69949390",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 8334
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/C01_red.exit",
+      "expected_sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/C01_red.log",
+      "expected_sha256": "6401098af92bfb1c94f14cd966740aa6c5d806935d554caabb7058fc9e1826f9",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 27890
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin_v6/metroflow-qim-mode-next",
+      "expected_sha256": "3f35710f8e445e870dc3b55584c2d29ff9efcf44a9441a3dcd7d44e3d32141c7",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1850000
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin_v6/metroflow-qim-run",
+      "expected_sha256": "499ad99fcc1fd5028a5e6799ec00e66e88c0b054e46a23928ae76824e76a868d",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4450728
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin_v6/metroflow-qim-work-balance",
+      "expected_sha256": "8501a2d7b2e6bd863af29cb1159d345e531f329cbdd20c7824173e922183a816",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1628032
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin_v6/source.commit",
+      "expected_sha256": "76604696468a6ca3c50517e8e9ee456b1fe0f96f613ab5f471047ba8b02ec227",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 41
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/campaign.json",
+      "expected_sha256": "648fd1234cf3841719be98a37d8052718cd342508b5b9ebabc34ef0fb33d24ca",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 91687
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/contract.json",
+      "expected_sha256": "6bbb7ac40a9b9ee697e4a1ce9513f73b81fc05e608c7697b993df27e68263607",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 16669
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j25/balanced/manifest.json",
+      "expected_sha256": "f95cfc20c4f67f4421b86fe0c505b9ae7c889fc4963104b59cd446ddbaad9110",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378165
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j25/balanced/mm.json",
+      "expected_sha256": "3061aa7d20a84c22fbac26d2acbf2c130751bf6b4cc863194895575f25df0021",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171856
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j25/day/access_0.json",
+      "expected_sha256": "e9d7a08508c1c27d546dda18fa5203071d6c02adac7e2fab390e1c3e34b9b458",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3494541
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j25/day/day.json",
+      "expected_sha256": "326d5c91559503c80a0760a0abd87813378fbbc7ca7666855d5522241de8f7b8",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3986307
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j25/day/run.execution.json",
+      "expected_sha256": "991f6a626c58093aa0170e6e2f36a218d3747c862ffda35a631d0c983a3425e0",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 599
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j25/day/run.rusage",
+      "expected_sha256": "5e4a4347085854330691c3c3ad06740c535cc381620d51d77039ce321537ab85",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j25/day/run.stderr",
+      "expected_sha256": "53d87c4494a6966330ef1422b7f8bf688f1fbce9411f6a31013c45916d2ac7af",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2285
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j25/day/run.stdout",
+      "expected_sha256": "b6e269e60ada9e63e3b4680eb0982cc140e007735ecc5a818936cca15218c7f7",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j50/balanced/manifest.json",
+      "expected_sha256": "859c5be0e392c529b6250d06c20f2e7690e4e0c79f209d871d175d54b0775693",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378170
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j50/balanced/mm.json",
+      "expected_sha256": "d413a4f237ff4fd76c9d09c09f5f17f829784b7267ae0f6f953f5a4b9c913d4b",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171854
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j50/day/access_0.json",
+      "expected_sha256": "09ade22b0a121f815e0ced64204286f2d691464fdab83d615cc766f4a929484d",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3495675
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j50/day/day.json",
+      "expected_sha256": "fa619dac8b50ab989fdf74dc51a69661c5f778725dc847f38f89233e22cc34fa",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3987482
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j50/day/run.execution.json",
+      "expected_sha256": "7a8d6bce3ccbc876d48afe35c3a444e461da73c0f0d7eddabbf6cbe6056b8bc2",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 599
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j50/day/run.rusage",
+      "expected_sha256": "e53f52cbeda1fc2b0493e09e322f6f7002eb4413f467f39049bfeb88c7d41bec",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j50/day/run.stderr",
+      "expected_sha256": "80af57048b671191ab6a723a2e97d38dad0cf58787f636f11dc698bb8213f7fe",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2285
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_j50/day/run.stdout",
+      "expected_sha256": "fd67272473c8d7f8bb001c87069bdc1de91af95f17d2eb5952d68505fef00fa0",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_joint50/balanced/manifest.json",
+      "expected_sha256": "0d4793a872ff07b695fc82fb27cf07450460b97302204e1217e76e636781b562",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378161
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_joint50/balanced/mm.json",
+      "expected_sha256": "d0e157cf3d3fbfe08e5d60c50eccf29edf2c0acb0f96b57b7df6ca6d5414aeca",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171854
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_joint50/day/access_0.json",
+      "expected_sha256": "818a99070f3195dd947aae53eb61e2490166ac24dd16ce200c6cdf2195b80794",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3496007
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_joint50/day/day.json",
+      "expected_sha256": "a42a849b27b105115aaad60499f7dc2b717970f0bdb02166c0292aa8c6cbc66e",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3986374
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_joint50/day/run.execution.json",
+      "expected_sha256": "381ac502164b6d777d53e9c0a0b1d6b24593ab5c19874f576c56e004c9becb41",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 611
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_joint50/day/run.rusage",
+      "expected_sha256": "b44788a43d55d5623bd5003eb6425ce86aefa3c8a77779ba789a7b813a1a885b",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_joint50/day/run.stderr",
+      "expected_sha256": "dc1e9109fd071de677334dee64b7624526c1a893dfad75a7104b2fc3b702d914",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2285
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_joint50/day/run.stdout",
+      "expected_sha256": "3b44f6a547210eec1456f35cc0a02be0ed6336e82a9d9de2f2150b7cff11072d",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s25/balanced/manifest.json",
+      "expected_sha256": "e2d770be9a3b87ce57b42eed4fdd5a0140f6d135166d3c0daf3c54f66da2b54c",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378171
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s25/balanced/mm.json",
+      "expected_sha256": "dd393cc11115d6cdcccee26e042dd3de9d205647dbcf810b0249ee637a8e55d7",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s25/day/access_0.json",
+      "expected_sha256": "667509e1e578da443de7527b7aa06379eb7c06a734b3549cc1dc06f282b85a13",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3490773
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s25/day/day.json",
+      "expected_sha256": "9da0b886c16817db54175b800f487158986078e75a666141f18da5dfbff153d7",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3982955
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s25/day/run.execution.json",
+      "expected_sha256": "556c1c5308f2980d8e8ce411f669c34d159795cd0fb4f2070a0edb6af2245e05",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 599
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s25/day/run.rusage",
+      "expected_sha256": "987dcdd2feced0ff91ad09fab0a27bf17bc7cac0495da9923763b04ef276ff4f",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s25/day/run.stderr",
+      "expected_sha256": "b460a3d1101ea9e3cb92c17e307636bcba629608c0b999b998787687fd8fd7a5",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2285
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s25/day/run.stdout",
+      "expected_sha256": "72b91cc199f08f2236a9776a5832fcbee263494781ddca936df7ae186ce02cf2",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s50/balanced/manifest.json",
+      "expected_sha256": "e3ed2866a2fe83672c1e508e1fbf75c62c29467554cdbb478e6a41f178909c22",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378165
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s50/balanced/mm.json",
+      "expected_sha256": "674e91a46dcfe951a4ce13ca792078d16b6fbe6ddf8e23b4263ae6a54748cf45",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s50/day/access_0.json",
+      "expected_sha256": "03e065169fa833421f407d87bf54b0789c0fdbd489e3365ebbc8bb308edbac09",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3492003
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s50/day/day.json",
+      "expected_sha256": "30d0aeba2350cae9aa809669eb4049ba7b328d5c5e50fab05126a66a2e77e80b",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3983765
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s50/day/run.execution.json",
+      "expected_sha256": "bdbcb8180306a3ff70e8ed3ec19ce0a14082f230174fbcc3d3beb6f9da41fc9b",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 599
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s50/day/run.rusage",
+      "expected_sha256": "68686dcbec0be145b88abe9fd34022100a442b49a43646901752b7dc2f57af76",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s50/day/run.stderr",
+      "expected_sha256": "36072e71c8ece99a89d81c0cae8243e1ee2c2ed793a37c68cf1fc5b2955495af",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2285
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/exchange_s50/day/run.stdout",
+      "expected_sha256": "6651cd88cf23c1a7e3c76d7f174e050f27a0732b44c889125f47d8f8d8c6dd5a",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/pareto_16/balanced/manifest.json",
+      "expected_sha256": "a49ce48948c7f1a8100135c14e8990ec44237c245f9ac3bf7fd8e3e4fb372609",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378174
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/pareto_16/balanced/mm.json",
+      "expected_sha256": "8b1b9d6445adc8a9b735bcb76ab389f6e584e8e267612264d70f1a903bf59e2f",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/pareto_16/day/access_0.json",
+      "expected_sha256": "80f78424a81ae22ccfd48c8e79bebe37139bad27fb8baeca884d198154223e68",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3489492
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/pareto_16/day/day.json",
+      "expected_sha256": "50d1ed712193143951210b20d149396d2c1076e24859355e056fa1a774b69960",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3981923
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/pareto_16/day/run.execution.json",
+      "expected_sha256": "3eae5ff3f73bcbb8196dbce1be42dcae34f7adc8d821117fe354322cfb40de7f",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 590
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/pareto_16/day/run.rusage",
+      "expected_sha256": "f8b3330e5e634b4dcf6ae544f26b08b2616a1b6beee9f10dacdc123af620efe7",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/pareto_16/day/run.stderr",
+      "expected_sha256": "44569afc08aca9e97a3e5833345b6eadb975eb3080a0cc0cc8d5d77580db4b1b",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2285
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt1.25/pareto_16/day/run.stdout",
+      "expected_sha256": "b584bdf33742551ede9746ce66becec62abbeba4ccc63f43075e8ad511767fc2",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j25/balanced/manifest.json",
+      "expected_sha256": "32105b142adadb983d9be0a642f6655e426ffc593014303c2b2c3d80e1bbdc86",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378164
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j25/balanced/mm.json",
+      "expected_sha256": "5f67fe0638e7924fe97ee3af7790d6acfca21097ae6e9576aa54cafb38c43aa2",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171856
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j25/day/access_0.json",
+      "expected_sha256": "3458ea6536a58ff41b1af98e25cc0d1761e4fb354985caae8680ebfaa3a9078b",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3494541
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j25/day/day.json",
+      "expected_sha256": "7ea372c3cae289a5dbff8acaddaae396878aac57e8b3683c5fb6c810ddf51925",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3986969
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j25/day/run.execution.json",
+      "expected_sha256": "76a3a464cc624ad19d5c7c0c3c864a0a82e3eef59e0d7e19686c8cb9c89b2e87",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 594
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j25/day/run.rusage",
+      "expected_sha256": "b0db507048bb139dcc25ecfad957522d5c9d2d845632ae3e4686c3116a4e0fc7",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j25/day/run.stderr",
+      "expected_sha256": "1618ac6215493454be0c77393a9d1f502e28df46f7630c3bdaf7802cd72660c2",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2279
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j25/day/run.stdout",
+      "expected_sha256": "fbc44e098373e5e602d743a490dab7eb379e70ce79d3e413927391f43f7b3d6b",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j50/balanced/manifest.json",
+      "expected_sha256": "f45e5963c0fbd975632f3e9ba39054fc7b28de6ffe17f3c0dba8af63ec5bd07f",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378169
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j50/balanced/mm.json",
+      "expected_sha256": "02e6547b872698780ef1cb999e3aff0c9c848b18e913a056a79a7459b7d238fc",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171854
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j50/day/access_0.json",
+      "expected_sha256": "f58c88665ab2805f0f19f6ca12a8b36c181a3710645b854e3a5ce65b7cead8b1",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3495675
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j50/day/day.json",
+      "expected_sha256": "c9baa0137a9ffebc120243e0e551de2a3cb9113731f92a8b80655fe1b06ca00e",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3988147
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j50/day/run.execution.json",
+      "expected_sha256": "1eef6494aebb2ca74e1b1bc20de70d71bafa095eeb0f6c2131a92ad9686569d9",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 595
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j50/day/run.rusage",
+      "expected_sha256": "39a0fdbaeb7fa6c5743053d653ebaa3f7ba30380a17ccc1d3b6fdb1cd2adc2ba",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j50/day/run.stderr",
+      "expected_sha256": "af92331b2cd585218c5385ca7487fca5406fdc32ec3ef0b301e4e07bdcd5a38c",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2279
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_j50/day/run.stdout",
+      "expected_sha256": "9916998da2b0d71ea4766c828f613feecd7f9d38e5529b71de09a640505fc677",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_joint50/balanced/manifest.json",
+      "expected_sha256": "ef75325d6f5902cfcf29a1240ad50318e930a2c18bc3ddeb29f07ead9c7c7266",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378160
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_joint50/balanced/mm.json",
+      "expected_sha256": "a60393f594951650aaf77365a6e754a8a4c3a341be803d2b472e62d98fbed439",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171854
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_joint50/day/access_0.json",
+      "expected_sha256": "1a64adbd38ffc62118ca9ff96e5235e0f9eceb29e5c1c3165a8d2eb881043b15",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3496007
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_joint50/day/day.json",
+      "expected_sha256": "365891285d75f179a6abc3500c3d750c2940339b3b8693244920cf4df76fa741",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3987057
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_joint50/day/run.execution.json",
+      "expected_sha256": "e4d5bd2eb105556fc30c45f542e8ce48c00c2aff422ac227120277923eff01b2",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 608
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_joint50/day/run.rusage",
+      "expected_sha256": "2199fa6ec9c1134dea5015ae43e1832bc96896e3a144d1510a07beefb81b21ac",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_joint50/day/run.stderr",
+      "expected_sha256": "38e157910793ebd1f7425c27c4557e7f9ebe300e77dd3392d025efc92a4fb829",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2279
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_joint50/day/run.stdout",
+      "expected_sha256": "b32ef7f9b425d0f83fdd7e1588eca50cb038f79cece84491a0b970fc387ce391",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s25/balanced/manifest.json",
+      "expected_sha256": "813572d0f3fe328f2684486e393cfe54663f62e22186e665089526087910805c",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378170
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s25/balanced/mm.json",
+      "expected_sha256": "a5bdd765608112fc86c5124b4ae98ce1a5cc5b62ac98b7b0335220f15ab3163b",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s25/day/access_0.json",
+      "expected_sha256": "6143c39c1a0007c5ab4b149d90f88e1ed4f79d352fc26d837e7b5af9fce7b104",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3490773
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s25/day/day.json",
+      "expected_sha256": "e61c88064fbacd7cc52ece6ed28ebb7eae477db346d5e9ba5921586a77bc1edb",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3983639
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s25/day/run.execution.json",
+      "expected_sha256": "991e308515a54b6b76b2e3d4d96ae0e29e4a668641b163e821a258aaefaf4388",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 596
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s25/day/run.rusage",
+      "expected_sha256": "f02982cb2b6515b47c95065a097db37b9cc6a4d11b73f577d68a58a2bcdaef0d",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s25/day/run.stderr",
+      "expected_sha256": "6c6f76e02528c8959fb530c90bff39170ff4c201c9c58bbc0bab4b12c4653ad6",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2279
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s25/day/run.stdout",
+      "expected_sha256": "e040df8d405ac6f3959b1ef1441daf2fabb488ec6fcbc4528d1bf0b518a34962",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s50/balanced/manifest.json",
+      "expected_sha256": "15b32789ffb425e5f9ef720acf8e4caf6129183d8744b26f16c4ab003975614f",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378164
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s50/balanced/mm.json",
+      "expected_sha256": "e57586a1e2bcf3eef2a4488fcabde27e6f515d78f9228930927eac213d0e3f10",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s50/day/access_0.json",
+      "expected_sha256": "42a0f3eb63207f16a0a75b8d23bb4da8b5d8fd742a2afd969ee19bdbcd2daaca",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3492003
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s50/day/day.json",
+      "expected_sha256": "d856037ec73a760db4b0b1d856d45b17f1ab5c805251816ecb329522dcde5350",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3984452
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s50/day/run.execution.json",
+      "expected_sha256": "0fdc4b6d54dacc0a7f24ac13686203c20b9e056df76d7570d303296125a13782",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 596
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s50/day/run.rusage",
+      "expected_sha256": "30434df1805a51e346530815ed3591652790b1c17dc0e41b82a2c5fc479da69e",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s50/day/run.stderr",
+      "expected_sha256": "f81692cceb0cd6742ca663bbf5dbde9eaff5d3300494014427ed9304b989a98e",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2279
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/exchange_s50/day/run.stdout",
+      "expected_sha256": "97e206b46f2f42d33cfc54dedc55b414a0165105bbcb35d2e1b03a4fce439028",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 496
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/pareto_16/balanced/manifest.json",
+      "expected_sha256": "24e6543a8f0a5f0103d4c492ea3540810ad7f5181fe8aed6690a9219d7545a40",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378173
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/pareto_16/balanced/mm.json",
+      "expected_sha256": "88763c2de361d5d9b89047aaef15ca86cb23359f3eb8aadf7330e87e7efd401a",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/pareto_16/day/access_0.json",
+      "expected_sha256": "c0298eee25cb38bf1c6dc06cfb539df7a973aa0b837552c60424cb47a873e964",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3489492
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/pareto_16/day/day.json",
+      "expected_sha256": "a1c9f263e3f29a9c3730b0f2b3eabe23a20fe30ab23c2b39f664f52bcaeb1bf0",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3982596
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/pareto_16/day/run.execution.json",
+      "expected_sha256": "2eb36a6c04e2b3fafc5806f572cdd7c1166a2e71301803bc2754d9fc0e649504",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 587
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/pareto_16/day/run.rusage",
+      "expected_sha256": "bb5ca4f057c628d75b565615b3027a97bdf8b62d874692813e31a5094bdf0cf3",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/pareto_16/day/run.stderr",
+      "expected_sha256": "63d1d628990bb591ec9fc3980d78de64185981d00354f6c4c45bc3bcbfd9efe1",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2279
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt2.5/pareto_16/day/run.stdout",
+      "expected_sha256": "c47b8498141fe51ad755d6f0d0529b3e080d08607492a329c26e96df59e15a36",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j25/balanced/manifest.json",
+      "expected_sha256": "a2645a1178daa48747a057167ec8642fc462a15d52effacb40d0c4fc13eabec3",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378164
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j25/balanced/mm.json",
+      "expected_sha256": "2e7634fd037ce885009f0b284d6a0c03a4df406028dd5866faa57e278a5baad6",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171856
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j25/day/access_0.json",
+      "expected_sha256": "7aa276adcc346cbeceb3ff2f99b8233cfac8a3ec2ba9e0d384939324e6c9d2f4",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3494541
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j25/day/day.json",
+      "expected_sha256": "9ed305e1b4c0583153bb5f8064d70f33aab44f3620bb08884a5c3b48a99038ca",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3987207
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j25/day/run.execution.json",
+      "expected_sha256": "c479006248ed1019ad4febbf3f5c80dfa2227811934d5d8c72d5b20ab37c7e21",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 589
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j25/day/run.rusage",
+      "expected_sha256": "f0562bae797dbb90670717f81b1849ac7db6a093f5236a7675f9c86f11a690e0",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j25/day/run.stderr",
+      "expected_sha256": "8080f6b048c19bad50c5171606e88bff80fa9a2cdf265bf66bbc75a07b73797a",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2275
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j25/day/run.stdout",
+      "expected_sha256": "56de0bde982dd1c724a7ccf1fe7a1a295e987602e1814de35babe41a23d53290",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j50/balanced/manifest.json",
+      "expected_sha256": "e3456387d4719ecc357b5defce59ab9522cfc667d4b6ce7e7d307a7c670a6824",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378169
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j50/balanced/mm.json",
+      "expected_sha256": "c9b3b740c1da8e662c8346363638e5d642e5539ede8a8794fe08fd3fb3db8c56",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171854
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j50/day/access_0.json",
+      "expected_sha256": "86d041a36b026707fc04ed2d0d5555329cabb64a1642b912b95ef76d8a2f4f33",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3495675
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j50/day/day.json",
+      "expected_sha256": "baa0ded81014994e7b8d51c4c8f9da883406160bcc05d33f34f2f5b3ef2b8e66",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3988402
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j50/day/run.execution.json",
+      "expected_sha256": "9e816045499a003b22c10b2004491d6e7c2824d8a2c825c77307840b7ba2727e",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 590
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j50/day/run.rusage",
+      "expected_sha256": "e579c1aa8ebabc102464b61f491bc15e511d637e8083cdf017d3f19bab28d7b0",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j50/day/run.stderr",
+      "expected_sha256": "e3bae4d64e0046b38b8bafbe6b7243e4eafc9cd4019b138361f8b23c7b99dbe0",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2275
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_j50/day/run.stdout",
+      "expected_sha256": "72fa303c4e2ff4539b448adbeaa783efc44d7f6b4397a73b711fae0c9947bd38",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_joint50/balanced/manifest.json",
+      "expected_sha256": "c42982961f02bedbdf48b6c059ae0a1ca9234c10fe17f920a1cb0d39c56fde2c",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378160
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_joint50/balanced/mm.json",
+      "expected_sha256": "84bc5bf6f01f90173d9ddc26396f60821813cd100405a09fbdefd27971c9fe7b",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171854
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_joint50/day/access_0.json",
+      "expected_sha256": "2c48198020b64747d7e92b16de3c18ff7586745e3d3a44385742bab6487eb189",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3496007
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_joint50/day/day.json",
+      "expected_sha256": "57580e8bb88ed69862cdf99c9c856f9020a122e2803a1ea7ff6605beb608ea45",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3987291
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_joint50/day/run.execution.json",
+      "expected_sha256": "269f65307405c54d6eaacf21f8ed6137ca607b784685fdb2c8b4cf4f02ad3c76",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 602
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_joint50/day/run.rusage",
+      "expected_sha256": "c3ea5a05d103140a7642950f241c80960ddba6585f4ca979962731aa4668ce31",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_joint50/day/run.stderr",
+      "expected_sha256": "26e8e7fce06b0e3fb34131fdfd3431e94d0ad35db7e708ba050a4b4e346bbd1a",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2275
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_joint50/day/run.stdout",
+      "expected_sha256": "f8e9d7078bda1ed8f1547d6762ea6e601dbb3325d505a3ef961422d368e94867",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s25/balanced/manifest.json",
+      "expected_sha256": "24a76feedc83ea60d28031d8f29b127861de746a6badb2636bd4750052876235",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378170
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s25/balanced/mm.json",
+      "expected_sha256": "e793512ce904eee6208ac45b364f9dc702276cdbec03763d296767ad110bf908",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s25/day/access_0.json",
+      "expected_sha256": "3e78d401b11357030aa5fab85b89269223c96cc3e2c26d93d7ffa754cfd4ad35",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3490773
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s25/day/day.json",
+      "expected_sha256": "b9f368d48974b21d0b970ff5862b47388cfc7db96de0e75cc602751c5530a814",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3983891
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s25/day/run.execution.json",
+      "expected_sha256": "d4ac307ee9c46da60cc970d202d4911bb92bc983c6cc8b88577893cb0730d462",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 590
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s25/day/run.rusage",
+      "expected_sha256": "f9c2328372626736e19729cba4d3f85004d6d92b306df9130b9d2173bbf16713",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s25/day/run.stderr",
+      "expected_sha256": "87d1284f0e228bf7f9109bf93e8be68f05945ff103fb5d52dfabe0eeadc57f8e",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2275
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s25/day/run.stdout",
+      "expected_sha256": "05c0b3930d36098dc299ffc6ff6fd94176d26ddf2e53c6b022272b5c82193b0b",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s50/balanced/manifest.json",
+      "expected_sha256": "07509a518ea5868d5ddf819ff533e50a0831b40e4a8b50e98f4f7928873b48f4",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378164
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s50/balanced/mm.json",
+      "expected_sha256": "fb85e40f4f97c0d9d022edc34694799d6eb42bf7f2a2e94b4ad639e03afd6ba5",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s50/day/access_0.json",
+      "expected_sha256": "ee03100a62143cd78a685e2e140cbbfd97c0e10876aab224c69afd7d13c5e039",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3492003
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s50/day/day.json",
+      "expected_sha256": "7d0ab99ea08c57de8c742d1e27e9c0db0922852ac85d6b6be03cecdf6d04d37e",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3984707
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s50/day/run.execution.json",
+      "expected_sha256": "041aa4fcf4f30bb488e75d6561bd82ec15b79684cd677ed0a7f6565a104f6eaf",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 590
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s50/day/run.rusage",
+      "expected_sha256": "821d9f847b255978afc78891fab576a0fd1faf6cbb6593bc3a285fd2b7a5d20b",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s50/day/run.stderr",
+      "expected_sha256": "b5eeb648fb4ab384336bb2e14622053f1e806d247b643464f3653e3b69fefab2",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2275
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/exchange_s50/day/run.stdout",
+      "expected_sha256": "aefd0518c1d83354ef9be882f9a1662d9ae24413ed71b7c9c79898e41e304afc",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/pareto_16/balanced/manifest.json",
+      "expected_sha256": "7267eb4cadc37294ad8790235872c4d411a2119698aa49cf096af84efd8d0513",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3378173
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/pareto_16/balanced/mm.json",
+      "expected_sha256": "aed3a25bbc18625c2313b44583c83a153267a529ec5b7f257525ced3a0ad7167",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 171857
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/pareto_16/day/access_0.json",
+      "expected_sha256": "1d76e08ce9de7fb8429a5b72cbc25b4456d3077773f7956a957bcd514e771379",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3489492
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/pareto_16/day/day.json",
+      "expected_sha256": "e754255cd9c0e53ad9600bbb73455ebdb704b5fad9c6dd2b6d506814cc1da0ac",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3982859
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/pareto_16/day/run.execution.json",
+      "expected_sha256": "b7622a7f12138a01293d7b857d0a3c05eac8b51e7957300594b9e4cf2c40ff9c",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 580
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/pareto_16/day/run.rusage",
+      "expected_sha256": "bb500eaaf5f628d0556b5dec1a8550012eaca456382cc8499ee6ce53ed83fd01",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 19
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/pareto_16/day/run.stderr",
+      "expected_sha256": "89e08a27051f0dab9422c5cfb7fc46cdd353f2702c682f598dfc9bbefecd99d2",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2275
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/campaign_v6/dt5/pareto_16/day/run.stdout",
+      "expected_sha256": "f137302ad792a7d110d3aca8c6f433df37f46ad28db45b403602a8bf07d08c2b",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 496
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/resume.exit",
+      "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/resume.json",
+      "expected_sha256": "34d8e7a75dcde8ce4498f51c4c70b2386e4ef3692980b6b512eabbd5fc1fd012",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 28724
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/resume.rusage",
+      "expected_sha256": "d9a1701754cea1ee4ec9d0b2f6ba479ea0049af12a05790f395a5289b53e8602",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 26
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/resume.stderr",
+      "expected_sha256": "17945d9c5eb9ddeecc4c2755bf3fc4d1dc70e3222a95a1a8a8a79e7603a4fd1a",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1559
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/resume.stdout",
+      "expected_sha256": "4c6f6877143d78732c87830c623d61fe20ad30c050d56926a8bf79c2d153afb9",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 193
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/save.exit",
+      "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/save.json",
+      "expected_sha256": "6274b02d1e735930b6af4e482e6a7f095e9949f8944218ca9dca3f4ed161ecc2",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2198
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/save.rusage",
+      "expected_sha256": "c9ceab8904968ce6bfbc24c89a55a89208d9271ff89fa9db062b0cc667219a43",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 24
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/save.stderr",
+      "expected_sha256": "cc7eb42d5de1e93c9741c50faa67160fe575d7bfb2975dd044e95d3a1155784f",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 716
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/save.stdout",
+      "expected_sha256": "a77c8d9db54f9b747644328c3a90a34c95fac6dcc711152767e38c5fbe5573a8",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 137
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+      "expected_sha256": "bd3dd93f0a10ecf7d569e2cb69d5e24d1ab140601dc06d0bbce0e589ea262d09",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 22163878
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/city_oracle_anchors.py",
+      "expected_sha256": "27fc5936a94fa4b775252b1ee1417c051e7a9114553952ab170b46c596b45055",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 50920
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/partition_native_probe.exit",
+      "expected_sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 4
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/partition_native_probe.log",
+      "expected_sha256": "bdd087c262618ffd3eb1ae989329b9d3e58791ce77dc0e4873424134ebb0b6ec",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 25533
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/pilot_checkpoint_v6.sh",
+      "expected_sha256": "35f80aa971bb7f257b7b65101e3575b034deedaa594d1b822cf97c46f616a3d3",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3790
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/pilot_v6/access_0.json",
+      "expected_sha256": "1d76e08ce9de7fb8429a5b72cbc25b4456d3077773f7956a957bcd514e771379",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3489492
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/pilot_v6/day.json",
+      "expected_sha256": "7e7914e7cde4e4bdeca2e306977951ed8c37855b60bc2d43aacc0c95fc1cd9ae",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3982840
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/pilot_v6/run.exit",
+      "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/pilot_v6/run.rusage",
+      "expected_sha256": "5073efcb92da2cac55e72fb59e824b36181aa904a3ea07fb27b4a2c376a18f26",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 26
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/pilot_v6/run.stderr",
+      "expected_sha256": "89e08a27051f0dab9422c5cfb7fc46cdd353f2702c682f598dfc9bbefecd99d2",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2275
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/pilot_v6/run.stdout",
+      "expected_sha256": "81c588c731b157e85b5844c7fc24f7243f3e7dbdea4b60bd5862afe8a51aef5f",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/prepare_bin_v6.sh",
+      "expected_sha256": "45de2b713504b5716130cd467dad371b4679b086bb485cc7c33e60a929eb8bed",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 985
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/repair5_v2_anchors.exit",
+      "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/repair5_v2_anchors.log",
+      "expected_sha256": "7ee5e4313c00a438f2792ce176fe68f84f234391a2639a58cd81b6bd997089df",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 24839
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/repair5_v2_build.exit",
+      "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/repair5_v2_build.log",
+      "expected_sha256": "fdf91ad21b0a409f07fdb6b30536f9c7110404e81e55100adb405bec9b733fe9",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 43377
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/repair5_v2_campaign.exit",
+      "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/repair5_v2_campaign.log",
+      "expected_sha256": "a2afe9a2853e8c5ff64cae4e54c717a3529c6c3075f7e84fb44ace9dd2e73abb",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 48188
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/repair5_v2_events.exit",
+      "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/repair5_v2_events.log",
+      "expected_sha256": "d5b39cbf4e4203a26ad6c83b88d2b92bbc45fb363f649f79f3f85d80a09802d7",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 25275
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/repair5_v2_road.exit",
+      "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/repair5_v2_road.log",
+      "expected_sha256": "c2d3d1b8a243b0db0930fed2c09cebe13a5e1327abeb9c0b9ff4e1d596719fd9",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 26708
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/repair5_verification.json",
+      "expected_sha256": "62545c5fc1d8b5168d2ae022b59dd03ed9d1c52ea6de3e8823438690b23829d7",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2233
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6.sh",
+      "expected_sha256": "a5fd1836f6e7315d59c8690d92972507097fdb9068605a59468149abdc18260f",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1650
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6_1/access_0.json",
+      "expected_sha256": "09ade22b0a121f815e0ced64204286f2d691464fdab83d615cc766f4a929484d",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3495675
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6_1/day.json",
+      "expected_sha256": "483f992a17f49a7f74642e71af78eaf0ff47cc71a1813af62bc9cfa661c3f93e",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3987472
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6_1/run.exit",
+      "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6_1/run.rusage",
+      "expected_sha256": "75e6255f9b6957909769aac9e03cce7ac1d13940d8b04b51948d8b2491ce2bce",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 26
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6_1/run.stderr",
+      "expected_sha256": "80af57048b671191ab6a723a2e97d38dad0cf58787f636f11dc698bb8213f7fe",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2285
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6_1/run.stdout",
+      "expected_sha256": "d75d0487693b2298c44c5b546d789eebc8390902737e7f24b74a4551519db0c5",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6_2/access_0.json",
+      "expected_sha256": "09ade22b0a121f815e0ced64204286f2d691464fdab83d615cc766f4a929484d",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3495675
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6_2/day.json",
+      "expected_sha256": "1dc62c05d7e9eea171ba099b3b3bcaf39bc7c2b27489100f2e52732d03ed08a8",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 3987471
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6_2/run.exit",
+      "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6_2/run.rusage",
+      "expected_sha256": "c63da6c7ab38bdd19f8f3a83409905985a9b4312549b72bd9ee22c350ff97e17",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 26
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6_2/run.stderr",
+      "expected_sha256": "80af57048b671191ab6a723a2e97d38dad0cf58787f636f11dc698bb8213f7fe",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 2285
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6_2/run.stdout",
+      "expected_sha256": "9d6def849df160e3e581e3e6be5392d6beab45600398ee44f4c746f643c02717",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 497
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/replay_selected_finest_v6_precontract.json",
+      "expected_sha256": "c8daf0d7d23ca0272b3703f3f570487a8270f2289a8dfdb38e0079af9fc79df8",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 10312
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/restart_replay_v6_oracle.py",
+      "expected_sha256": "e123504bd5f98ae5659a3c28aa9e46140811c570126047f7667b68b36d26ea59",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 26026
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/restart_replay_v6_precontract.json",
+      "expected_sha256": "01576724e932cc055579b84c3fbc5ec3521122f049ce1e1dcdb8231acfd4fc57",
+      "authority": [
+        "native ENTRY_GATE consumed_files"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 8604
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10.dt5.json",
+      "expected_sha256": "373327e481fb2193c767f1fd237bcfcc6fc7fb86a34406c3925c46fcd0fe863e",
+      "authority": [
+        "v1/v2 actual road construction inputs; retain v1 negative scenario"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1094345
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.dt5.json",
+      "expected_sha256": "adf06da234307ab75f83733aea18f05643b7beda20b17213c9015b5df4ff854c",
+      "authority": [
+        "v1/v2 actual road construction inputs; retain v1 negative scenario"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1094321
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10_crossing2.dt5.json",
+      "expected_sha256": "320a5ff433e3b11345ab212c469c4c7a0e2f8f445eb59f1fcb5f4451d5d96514",
+      "authority": [
+        "v1/v2 actual road construction inputs; retain v1 negative scenario"
+      ],
+      "exists": true,
+      "kind": "file",
+      "observed_bytes": 1094670
+    }
+  ],
+  "refresh_rule": "At C09 and C10 collect newly produced consumed_files/initial_files from final native receipts; no path with conflicting expected hash may be silently substituted.",
+  "input_count": 389,
+  "unpinned_referent_note": "Only the current external launcher metroflow referent lacks a historical expected SHA; capture it as currently observed bytes, not as proof of a former executable. Pinned physical qim-run/controller copies and all original producer receipts remain in complete RAW."
+}

@@ -1,0 +1,32 @@
+test_actual_k01_readonly_discriminator (test_frontend.FrontendTests.test_actual_k01_readonly_discriminator) ... ok
+test_actual_q04_native_allocation_display_and_cli_raw (test_frontend.FrontendTests.test_actual_q04_native_allocation_display_and_cli_raw) ... ok
+test_actual_q04_native_entry_display (test_frontend.FrontendTests.test_actual_q04_native_entry_display) ... ok
+test_k02_preserves_negative_selection_and_censored_comparison (test_frontend.FrontendTests.test_k02_preserves_negative_selection_and_censored_comparison) ... ok
+test_k03_preserves_local_success_and_network_failure (test_frontend.FrontendTests.test_k03_preserves_local_success_and_network_failure) ... ok
+test_k04_scoped_supply_not_general_kinetics (test_frontend.FrontendTests.test_k04_scoped_supply_not_general_kinetics) ... ok
+test_k07_actual_carrier_arrival_receipt_and_residual (test_frontend.FrontendTests.test_k07_actual_carrier_arrival_receipt_and_residual) ... ok
+test_k08_paired_harm_gain_and_growth_receipt (test_frontend.FrontendTests.test_k08_paired_harm_gain_and_growth_receipt) ... ok
+test_k09_connected_scale_residual_and_snapshot_receipt (test_frontend.FrontendTests.test_k09_connected_scale_residual_and_snapshot_receipt) ... ok
+test_k10_exact_simd_economy_receipt (test_frontend.FrontendTests.test_k10_exact_simd_economy_receipt) ... ok
+test_k11_weighted_prefix_preserves_unassessed_demand (test_frontend.FrontendTests.test_k11_weighted_prefix_preserves_unassessed_demand) ... ok
+test_k12_full_day_does_not_hide_unsupported_demand (test_frontend.FrontendTests.test_k12_full_day_does_not_hide_unsupported_demand) ... ok
+test_k13_heldout_full_day_preserves_unsupported_and_fixed_policy (test_frontend.FrontendTests.test_k13_heldout_full_day_preserves_unsupported_and_fixed_policy) ... ok
+test_k14_original_contract_fails_closed (test_frontend.FrontendTests.test_k14_original_contract_fails_closed) ... ok
+test_k15_terminal_scope_and_undefined_conditional (test_frontend.FrontendTests.test_k15_terminal_scope_and_undefined_conditional) ... ok
+test_no_scientific_python_import (test_frontend.FrontendTests.test_no_scientific_python_import) ... ok
+test_q04_display_preserves_negative_missing_and_component_statuses (test_frontend.FrontendTests.test_q04_display_preserves_negative_missing_and_component_statuses) ... ok
+test_q04_prerequisite_pass_does_not_become_completion (test_frontend.FrontendTests.test_q04_prerequisite_pass_does_not_become_completion) ... ok
+test_q04_science_and_publication_are_preserved_separately (test_frontend.FrontendTests.test_q04_science_and_publication_are_preserved_separately) ... ok
+test_rejects_duplicate_receipt_keys_at_any_depth (test_frontend.FrontendTests.test_rejects_duplicate_receipt_keys_at_any_depth) ... ok
+test_rejects_invalid_nonfinite (test_frontend.FrontendTests.test_rejects_invalid_nonfinite) ... ok
+test_retains_negative_state_and_hash (test_frontend.FrontendTests.test_retains_negative_state_and_hash) ... ok
+test_forward_unchanged_arguments_and_exit (test_native_dispatch.NativeDispatchTests.test_forward_unchanged_arguments_and_exit) ... ok
+test_no_native_binary_is_typed_failure (test_native_dispatch.NativeDispatchTests.test_no_native_binary_is_typed_failure) ... Rust backend metroflow unavailable; no Python fallback.
+ok
+test_q04_commands_forward_paths_and_native_exit_without_science (test_native_dispatch.NativeDispatchTests.test_q04_commands_forward_paths_and_native_exit_without_science) ... ok
+test_q04_real_native_control_chain_without_physical_days (test_native_dispatch.NativeDispatchTests.test_q04_real_native_control_chain_without_physical_days) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.209s
+
+OK

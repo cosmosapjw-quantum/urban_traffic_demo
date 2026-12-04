@@ -1,0 +1,11 @@
+{
+  "schema": "q04-single-path-mutation-v1",
+  "pointer": "/physical_receipts/witness_h1a1",
+  "before": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1/verification.json",
+  "after": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a0/verification.json",
+  "original_input_sha256": "812382ef91ce18756c25596d543dd487d9ddfd42667f097f8b30afac6b19ae1f",
+  "mutant_input_sha256": "1dd528f35d24e2952ad55da7ef04a08d2705d4ec2321ca40d6c4965b7cf3ce3a",
+  "only_checked_textual_substitution": true,
+  "unchanged_numeric_lexemes_preserved": true,
+  "replacement_actual_receipt_sha256": "9e1a3466e8386d3b29904c2c7d3601d62c1d33eb7ce746a340cf52637e1da48f"
+}

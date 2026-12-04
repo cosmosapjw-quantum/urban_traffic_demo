@@ -1,0 +1,56 @@
+{
+  "schema": "metroflow-q04-plan-adapter-preparation-v1",
+  "created_utc": "2026-12-04T14:39:50.501707+00:00",
+  "state": "actual full Q04 receipt pin and PLAN1.3 positive admission pending",
+  "full_q04_completion": false,
+  "prior_plan_native_byte_identity": {
+    "current": {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_plan_admission/prior_plan_native.json",
+      "sha256": "c16061ea8966036d61c430101628a7881326ccfa329043cc331eb29c1e14b53d",
+      "bytes": 438
+    },
+    "historical": {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q03_closure_20261203/C10_plan_validation.json",
+      "sha256": "c16061ea8966036d61c430101628a7881326ccfa329043cc331eb29c1e14b53d",
+      "bytes": 438
+    },
+    "byte_equal": true,
+    "native_exit": 0
+  },
+  "control_tests": {
+    "initial_horizon_red_exit": 101,
+    "component_containment_red_exit": 101,
+    "after_repair_exit": 0,
+    "passed": 38,
+    "failed": 0,
+    "ignored": 0
+  },
+  "source": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-control/src/q04_gate.rs",
+      "sha256": "718e92e360a88e7c7e40190c9fb54238be66ecdd78b64bfcfb9368e189b00ec1",
+      "bytes": 15075
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-control/src/qim_plan.rs",
+      "sha256": "7ba02fded2f6f9651cff259145e1075de41798db78870e8901f1268c3790ac1d",
+      "bytes": 23286
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-control/src/q03_gate.rs",
+      "sha256": "67690f8a8bcf9ea30affe412d3dd2424b7746d92571126f138aafe82ab690bee",
+      "bytes": 24672
+    }
+  ],
+  "unchanged_scientific_consumer": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_completion.rs",
+    "sha256": "5a96e97cba17907f16da409b5f0bbff6e9c203e967725a2a3106bc05e7abb447",
+    "bytes": 118636
+  },
+  "review": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_review/PLAN_ADMISSION_REVIEW.md",
+    "sha256": "828e7fd1c71b9d03d876b79fce0811b3006e570cda89f5417cbe3666e47e49d2",
+    "bytes": 6139
+  },
+  "python_role": "administrative exact-byte provenance only"
+}

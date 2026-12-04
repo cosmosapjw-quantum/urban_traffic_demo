@@ -1,0 +1,39 @@
+{
+  "schema": "q04-prepared-administrative-helper-copies-v1",
+  "copied_utc": "2026-12-04T17:23:47.590316+00:00",
+  "files": [
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/c09_admit.py",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/delivery_admin/admission/c09_admit.py",
+      "sha256": "aaae6eacdf745cb588b4371a7c499fb94cab2b9decc2e98049aa4d3019f10e8e",
+      "bytes": 25237
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/C09_REVIEWED_INPUTS.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/delivery_admin/admission/C09_REVIEWED_INPUTS.json",
+      "sha256": "fc2a2eed24191268e696e37507711e3826c40702464be923c48ea1f6e5034028",
+      "bytes": 15086
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/C09_ADMISSION_GUIDE.md",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/delivery_admin/admission/C09_ADMISSION_GUIDE.md",
+      "sha256": "e3d14bef3234fe79cf58eac0e31593e4d64cd44ec216d9594b4bae31981a72e1",
+      "bytes": 8033
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/C09_ADMISSION_PREPARATION.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/delivery_admin/admission/C09_ADMISSION_PREPARATION.json",
+      "sha256": "497707d7372d24b88e0769664f0362802ff3fbce32b4c1774992e21685678a69",
+      "bytes": 2615
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_full_completion_invocation.py",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/delivery_admin/admission/C09_full_completion_invocation.py",
+      "sha256": "aa7d8f1e23c82ad88d06a0abb8fa56b5f35314a32b6c87b6c78e2ba95c3c2d69",
+      "bytes": 4123
+    }
+  ],
+  "actual_full_completion_invocations_by_this_wrapper": 0,
+  "actual_admission_invocations": 0,
+  "full_q04_completion": false
+}

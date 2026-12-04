@@ -1,0 +1,23 @@
+	Command being timed: "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti full-q04-verify physical /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05 valley_weekday_s7 /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12 /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1 kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off"
+	User time (seconds): 1267.04
+	System time (seconds): 6.24
+	Percent of CPU this job got: 31%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:08:16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 639532
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 10972
+	Minor (reclaiming a frame) page faults: 1630600
+	Voluntary context switches: 42930
+	Involuntary context switches: 12200
+	Swaps: 0
+	File system inputs: 712992
+	File system outputs: 202696
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+    "full-q04-completion",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject.inputs.json",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject"
+  ],
+  "measurement_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject.time",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+    "full-q04-completion",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject.inputs.json",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject"
+  ],
+  "cwd": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+  "wrapper_pid": 478801,
+  "time_process_pid": 478822,
+  "started_utc": "2026-12-04T23:39:40.517962+00:00",
+  "native_executable_sha256": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5",
+  "input_sha256": "1dd528f35d24e2952ad55da7ef04a08d2705d4ec2321ca40d6c4965b7cf3ce3a"
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "q04-actual-control-delivery-manifest-v1",
+  "source_root": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls",
+  "files": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/AFTER.json",
+      "relative_path": "AFTER.json",
+      "bytes": 143451,
+      "sha256": "6a2aa680d30271e2c0672e31eaee91950550b73abd8a374d4958d734a9b10e03"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/BEFORE.json",
+      "relative_path": "BEFORE.json",
+      "bytes": 143399,
+      "sha256": "e04a92d5649378e3460da339226acb4ceb6b75d6acf23e533527a9f2d69d56f9"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/MUTATION.json",
+      "relative_path": "MUTATION.json",
+      "bytes": 708,
+      "sha256": "1239aed4534306d6bcd3179c5171d025a70a4fd5b57f5bc6c6e4e9d092a5f3bb"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/REPORT.md",
+      "relative_path": "REPORT.md",
+      "bytes": 4044,
+      "sha256": "d722ca1f05b7dd3d24b478a8fc6388b0fdc63ee3278396be1c709232dbfe9994"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/SUMMARY.json",
+      "relative_path": "SUMMARY.json",
+      "bytes": 4757,
+      "sha256": "75dd4b3f6c7e4563d252d05307b3922746b81d43acced6880173c6fd55c4c131"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/run_controls.py",
+      "relative_path": "run_controls.py",
+      "bytes": 8049,
+      "sha256": "9e3982ec65371717b82cdcd5b17167f1bae002f168d0b8ce717eefb81d05734b"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject/COMPLETION_FAILURE.json",
+      "relative_path": "wrong_h1a1_subject/COMPLETION_FAILURE.json",
+      "bytes": 361,
+      "sha256": "6b2ba8f250ac4bb299d145b51a928abf174e814936da78d15c08a2635604cc0e"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject/all_epoch_audit.json",
+      "relative_path": "wrong_h1a1_subject/all_epoch_audit.json",
+      "bytes": 2069014,
+      "sha256": "ab5a3e312cb8de62099e5d2fbb2bed2e6e37dbe0f21b28150508cd809be50812"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject/allocation_audit.json",
+      "relative_path": "wrong_h1a1_subject/allocation_audit.json",
+      "bytes": 28083,
+      "sha256": "5ca6ca443ea11588d60570b273c70a6ebc5fe4ecb514bbf0ec3286a6c767cf37"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject/entry_native/ENTRY_GATE.json",
+      "relative_path": "wrong_h1a1_subject/entry_native/ENTRY_GATE.json",
+      "bytes": 249101,
+      "sha256": "21cd4d2eb7f66e314747b31e626af78b384eb00ce068c6237b1aef15fbd94d52"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject/frontier_audit.json",
+      "relative_path": "wrong_h1a1_subject/frontier_audit.json",
+      "bytes": 13267,
+      "sha256": "92dbe6537f4ad6e3a22d9a954bd078ec2a9ab550ce11b4b2a87541b72cb46bbe"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject.exit",
+      "relative_path": "wrong_h1a1_subject.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject.inputs.json",
+      "relative_path": "wrong_h1a1_subject.inputs.json",
+      "bytes": 1349,
+      "sha256": "1dd528f35d24e2952ad55da7ef04a08d2705d4ec2321ca40d6c4965b7cf3ce3a"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject.launch.json",
+      "relative_path": "wrong_h1a1_subject.launch.json",
+      "bytes": 1551,
+      "sha256": "6f141a73f7482574f402736f4347c60089855e049fc082c28a7b0f49ad118729"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject.result.json",
+      "relative_path": "wrong_h1a1_subject.result.json",
+      "bytes": 1873,
+      "sha256": "c6652486611af7d20fde00e332839c283fafb597c4f2a87060577c5c6ac0c6cc"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject.stderr",
+      "relative_path": "wrong_h1a1_subject.stderr",
+      "bytes": 67,
+      "sha256": "84b63a9a61fa628ad26ecfddd85b6681aa32fb738db5222dcc95f98edd7a7d88"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject.stdout",
+      "relative_path": "wrong_h1a1_subject.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject.time",
+      "relative_path": "wrong_h1a1_subject.time",
+      "bytes": 1232,
+      "sha256": "6a72c2acbfba65a8a9bd6c7baf73427b55337073590d9c83bb6d99058cf06775"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_original_producer/COMPLETION_FAILURE.json",
+      "relative_path": "wrong_original_producer/COMPLETION_FAILURE.json",
+      "bytes": 333,
+      "sha256": "9b9533b7292ed2c4f44d391f607fda5120f577ce357d7a12221d3e03db53e074"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_original_producer.exit",
+      "relative_path": "wrong_original_producer.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_original_producer.launch.json",
+      "relative_path": "wrong_original_producer.launch.json",
+      "bytes": 1496,
+      "sha256": "514892f142cc77fb675c3e8bcbb064ad4d899db56c79a8f9f1b875cbe5fbde0c"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_original_producer.result.json",
+      "relative_path": "wrong_original_producer.result.json",
+      "bytes": 1332,
+      "sha256": "66956bfd147e666f1217ad7890d2fd872a9f03d798645240f06df6ba00af910a"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_original_producer.stderr",
+      "relative_path": "wrong_original_producer.stderr",
+      "bytes": 39,
+      "sha256": "377f71d7464981bbbb3949c649305e4724468eae1f288b2988c6f6f521a947f2"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_original_producer.stdout",
+      "relative_path": "wrong_original_producer.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_original_producer.time",
+      "relative_path": "wrong_original_producer.time",
+      "bytes": 1173,
+      "sha256": "7f0f0ca112e42aef5f8987c5a08cd42c1e86af269c8b547ebd11d596b01277c0"
+    }
+  ],
+  "file_count": 25,
+  "logical_bytes": 2674683,
+  "no_self_reference": true
+}

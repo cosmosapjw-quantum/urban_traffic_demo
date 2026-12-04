@@ -1,0 +1,59 @@
+{
+  "actual_admission_executed": false,
+  "actual_positive_science_pending": true,
+  "builds": 0,
+  "created_utc": "2026-12-04T17:22:36.273698+00:00",
+  "final_binary_directory_absent": true,
+  "final_run_absent": true,
+  "git_or_archive_or_restore_or_deletion_operations": 0,
+  "guide": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/C09_ADMISSION_GUIDE.md",
+    "sha256": "e3d14bef3234fe79cf58eac0e31593e4d64cd44ec216d9594b4bae31981a72e1"
+  },
+  "help_invocation": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/c09_admit.py",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "stdout_path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/c09_admission_help.txt",
+    "stdout_sha256": "2f3ed4ea44519d50a37d4c9e13c9c9f96af3de0ff71a758053be7e1633aea138"
+  },
+  "helper": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/c09_admit.py",
+    "sha256": "aaae6eacdf745cb588b4371a7c499fb94cab2b9decc2e98049aa4d3019f10e8e"
+  },
+  "narrow_change": {
+    "display_date_label": "KST",
+    "display_date_timezone": "Asia/Seoul",
+    "execution_and_provenance_timezone": "UTC unchanged",
+    "helper_delta": "stdlib ZoneInfo import and SSOT displayed admission date expression only"
+  },
+  "native_or_frontend_admission_invocations": 0,
+  "new_physical_processes": 0,
+  "preparation_revision": 2,
+  "prepared_only": true,
+  "preserved_draft": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/RESULTS_KO.draft.md",
+    "sha256": "7557e89d18d2091ae3ed857dac5f81c16b804d34d76b767c3ec05242a40fc648"
+  },
+  "previous_preparation_snapshot": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/preparation_revision1/SNAPSHOT.json",
+    "sha256": "c4cbfc571909792fa249734826fb95a2e13fa8027b343485751400452f27c820"
+  },
+  "repo_completion_absent": true,
+  "repo_source_mutations": 0,
+  "reviewed_inputs": {
+    "absent_config_paths": 16,
+    "compile_inputs": 23,
+    "guarded_files": 48,
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/C09_REVIEWED_INPUTS.json",
+    "sha256": "fc2a2eed24191268e696e37507711e3826c40702464be923c48ea1f6e5034028"
+  },
+  "schema": "metroflow-c09-admission-helper-preparation-v1",
+  "syntax_check": "ast.parse: passed",
+  "whole_pipeline_runtime_status": "not executed; only AST/help checked; root must review and run after actual scientific gate and aggregate controls"
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "metroflow-q04-assigned-verification-launch-v1",
+  "checked_utc": "2026-12-04 18:26:05 UTC",
+  "operation": "full-q04-verify physical",
+  "status": "ready_for_authorized_native_launch",
+  "case": "coastal_weekend_s41",
+  "job": "long_coastal",
+  "law": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors",
+  "law_binding": "Exact native GROWTH_SPEC, independently matched to terminal epoch26 ENGINE argv and actual MM case.",
+  "validator": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+    "sha256": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5"
+  },
+  "original_bins": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+  "original_controller_sha256": "7c9df1d27bda0bb954d637d7aa2590453fb0c57c6053422d0ebbaadd0ac099c9",
+  "engine_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad",
+  "contract_sha256": "5d04d13a1bbb777b29f090d684650edff30b1f5e8dcd027ee866a3d2ddeb2556",
+  "envelope_sha256": "94970d84ab85c827032a3cd39d6c4a4fba8b695b7dbffd6508c2b88d836b39a2",
+  "source": {
+    "epoch": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_coastal/epoch_26",
+    "update_index": 26,
+    "native_epoch": 29,
+    "population": 129123,
+    "checkpoint_sha256": "2058ec7625a68fd9deb4ba3336a557f61b382e0f1bd3adb15ad4351644f19e83",
+    "receipt_sha256": "bc4c8fe4ff0e7cfd84fe22c312689b18349b90bdeeedae00258348d64b46de54",
+    "manifest_sha256": "34722fe651f0e297dcc4d297303a8f8f2483eb9dde8363bf3e3de4571216360c",
+    "mm_sha256": "9f909b7dd76c3bf295252969f1d549884401209ad0686d2a533a0603e7a09b99",
+    "day_sha256": "68ff7130e4ed60b0e0bd0bd1c8e7aa6654c8d30d254490d9e2657a0f67510b80",
+    "access_sha256": "c2486d36f9a4ad3e704634d2d9e294ccaddf749a195db69cef9f1dbb0f9ff10e",
+    "state_sha256": "bc2049771b8210b02c2643e2a6d5fda1f3964625bc263372b0791d1c49b88ec2",
+    "snapshot_sha256": "6043bf7c48d7de6a1cda76c62b73eae5e6d6c04dc4d4617f50abecaed6d28670"
+  },
+  "output_dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/long_coastal",
+  "outside_controller_prefix": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/long_coastal.controller",
+  "physical_admission": {
+    "implementation": "existing native Runner/physical_slots",
+    "lock_dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/physical_slots",
+    "max_simultaneous": 2,
+    "per_child_wall_limit_s": 7200,
+    "per_child_address_space_bytes": 8589934592,
+    "rayon_num_threads": 1
+  },
+  "prelaunch_original_and_binary_hashes": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_coastal/job.json": "94970d84ab85c827032a3cd39d6c4a4fba8b695b7dbffd6508c2b88d836b39a2",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_coastal/epoch_26/checkpoint.json": "2058ec7625a68fd9deb4ba3336a557f61b382e0f1bd3adb15ad4351644f19e83",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_coastal/epoch_26/receipt.json": "bc4c8fe4ff0e7cfd84fe22c312689b18349b90bdeeedae00258348d64b46de54",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_coastal/epoch_26/state.json": "bc2049771b8210b02c2643e2a6d5fda1f3964625bc263372b0791d1c49b88ec2",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_coastal/epoch_26/snapshot.json": "6043bf7c48d7de6a1cda76c62b73eae5e6d6c04dc4d4617f50abecaed6d28670",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_coastal/epoch_26/balanced/manifest.json": "34722fe651f0e297dcc4d297303a8f8f2483eb9dde8363bf3e3de4571216360c",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_coastal/epoch_26/balanced/mm.json": "9f909b7dd76c3bf295252969f1d549884401209ad0686d2a533a0603e7a09b99",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_coastal/epoch_26/day/day.json": "68ff7130e4ed60b0e0bd0bd1c8e7aa6654c8d30d254490d9e2657a0f67510b80",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_coastal/epoch_26/day/access_0.json": "c2486d36f9a4ad3e704634d2d9e294ccaddf749a195db69cef9f1dbb0f9ff10e",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-luti": "7c9df1d27bda0bb954d637d7aa2590453fb0c57c6053422d0ebbaadd0ac099c9",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-run": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-mode-next": "3c7f6b2cac03149a59d045489b9a7c489ac3de48a30e5e5fdf5a4c8f86f2a263",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-work-balance": "f94ee81d951b6f9a4ac4eec4d926b2108851b4699c8bf220a32b11647ffa43ce"
+  },
+  "full_q04_completion": false
+}

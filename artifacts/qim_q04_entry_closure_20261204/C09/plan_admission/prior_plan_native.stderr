@@ -1,0 +1,3 @@
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-control)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.79s
+     Running `/home/cosmosapjw/metroflow_q04_native_economy_target_20261204/debug/metroflow plan validate --root /home/cosmosapjw/metroflow_q04_entry_closure_20261204`

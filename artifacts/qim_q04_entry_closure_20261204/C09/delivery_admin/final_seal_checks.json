@@ -1,0 +1,51 @@
+{
+  "schema": "q04-final-seal-draft-checks-v2",
+  "checked_utc": "2026-12-04T15:08:57.060817+00:00",
+  "source_ast_parse": "PASS",
+  "test_ast_parse": "PASS",
+  "final_draft_sha256": "bc46ffdd1dc5ba309d5fd75bf14105c5c0dbd0211fa6d23c1ae1e89d9d696435",
+  "test_sha256": "0b1e4023a4e215937d5aa5f193ac4e9a9205a1af9d3ec472138d400fef173f29",
+  "guide_sha256": "5529243b7bf859b1de5adebf8e4b736f3bf9304d0234261f1fcc5657ac7da484",
+  "preserved_revision1_manifest": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/closeout_preparation_c08/revision1/SOURCE_SHA256.json",
+    "sha256": "84f70bd325673db714f6a128b7c65115175ef3bd21b59dd98069d059c4c20f10"
+  },
+  "red_controls": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/closeout_preparation_c08/revision1/RED_CHECKS.json",
+    "sha256": "962057e460c070c372ba26e2af5423c28558e45544e55de9abc7ed976a8b635d",
+    "exit_code": 1
+  },
+  "checks": [
+    {
+      "check": "actual_chains_memory_controls",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/closeout_preparation_c08/test_final_seal.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_cleanup_outside_duplicate_stale_and_multi_target (__main__.Controls.test_cleanup_outside_duplicate_stale_and_multi_target) ... ok\ntest_exact_retained_and_removed_action_shapes (__main__.Controls.test_exact_retained_and_removed_action_shapes) ... ok\ntest_exact_stage_domain_positive (__main__.Controls.test_exact_stage_domain_positive) ... ok\ntest_relative_and_hash_domains (__main__.Controls.test_relative_and_hash_domains) ... ok\ntest_stage_missing_duplicate_order_remote_and_path (__main__.Controls.test_stage_missing_duplicate_order_remote_and_path) ... ok\ntest_unique_and_finite_json (__main__.Controls.test_unique_and_finite_json) ... ok\ntest_actual_inventory_exact_coverage_positive (__main__.HistoricalCoverageControls.test_actual_inventory_exact_coverage_positive) ... ok\ntest_conflicting_inventory_tree_rejected (__main__.HistoricalCoverageControls.test_conflicting_inventory_tree_rejected) ... ok\ntest_one_historical_object_missing_rejected (__main__.HistoricalCoverageControls.test_one_historical_object_missing_rejected) ... ok\ntest_one_historical_object_omitted_and_replaced_rejected (__main__.HistoricalCoverageControls.test_one_historical_object_omitted_and_replaced_rejected) ... ok\ntest_same_tuple_repeated_92_times_rejected (__main__.HistoricalCoverageControls.test_same_tuple_repeated_92_times_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.040s\n\nOK\n"
+    },
+    {
+      "check": "cli_help_only",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/closeout_preparation_c08/final_seal.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: final_seal.py [-h] {prepare,finish} ...\n\nAdministrative Q04 final seals. Never builds, simulates, archives, restores or\ndeletes. Draft: review before actual use. All outputs are exclusive/readonly\nfiles outside sealed RAW.\n\npositional arguments:\n  {prepare,finish}\n\noptions:\n  -h, --help        show this help message and exit\n",
+      "stderr": ""
+    }
+  ],
+  "prepare_executed": false,
+  "finish_executed": false,
+  "git_commands_executed": false,
+  "native_commands_executed": false,
+  "archive_restore_delete_executed": false,
+  "actual_success_seals_written": false,
+  "integration_status": "Draft; real post-C10 integration pending. Actual chains() metadata consumer tested with memory transport/stat doubles and SHA-pinned real historical inventory/base fixtures; no end-to-end restore claimed."
+}

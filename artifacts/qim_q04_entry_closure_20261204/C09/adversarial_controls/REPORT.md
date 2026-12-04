@@ -1,0 +1,20 @@
+# C09 — two actual aggregate identity controls
+
+Status: **two expected native refusals executed; zero new physical processes**. This is a bounded domain/authority test of the frozen C07 full-completion consumer. It is not another positive scientific evaluation or a numerical-inequality test. Publication, backup restoration, cleanup and full Q04 administrative completion remain separate.
+
+The positive control is the already executed `completion_v2/SCIENTIFIC_GATE.json`, SHA256 `f2b65e6149d8c852cdab5f8e2481e99c9203dbb2b1330ec2d82f416ca1220eca`: thirteen actual jobs, seven final subjects, eighteen distinct full-day repetition process identities and all thirteen scientific gates true. It was not reexecuted by this task. Its accepted H1A0 and H1A1 physical components were checked against their actual receipt bytes and correct final roles before mutation.
+
+| Actual C07 invocation | Native exit | Exact reached refusal | Wrapper-measured wall | GNU-time peak RSS |
+| --- | ---: | --- | ---: | ---: |
+| Valid H1A0 receipt substituted only in H1A1 final slot | 1 | `physical verification bound to wrong city/arm/final epoch` | 346.0736020790064 s | 753932 KiB |
+| Real C07 directory supplied where the frozen original C05 directory is required | 1 | `original C05 binary directory` | 0.006826149998232722 s | 4652 KiB |
+
+The first mutant changes only `/physical_receipts/witness_h1a1` in the ordinary input mapping. The mapping contains receipt paths, not user-supplied receipt hashes. A checked single textual substitution preserves every other byte and numeric lexical token. The substituted H1A0 receipt remains an independently valid actual leaf with SHA256 `9e1a3466e8386d3b29904c2c7d3601d62c1d33eb7ce746a340cf52637e1da48f`; the mutant input SHA256 is `1dd528f35d24e2952ad55da7ef04a08d2705d4ec2321ca40d6c4965b7cf3ce3a`. The consumer passes its original prerequisite and allocation checks, recomputes the complete trajectory and frontier audits, then rejects the wrong final subject at `final_binding`. Its all-epoch, allocation and frontier output bytes match their corresponding positive component digests. This is not a parse, missing-file, stale-hash or incomplete-trajectory rejection.
+
+The second invocation uses the original input mapping unchanged, but passes the existing real `bin_c07` directory in the original-producer argument. It reaches `producer -> same_path` and rejects the directory identity. This deliberately tests the earliest producer-authority boundary; it does not claim to exercise the later per-binary SHA check.
+
+Both native `COMPLETION_FAILURE.json` records contain `scientific_q04_pass=false`, `full_q04_completion=false`, `historical_inputs_mutated=false` and `new_physical_processes=0`, with the named errors. Their SHA256 values are respectively `6b2ba8f250ac4bb299d145b51a928abf174e814936da78d15c08a2635604cc0e` and `9b9533b7292ed2c4f44d391f607fda5120f577ce357d7a12221d3e03db53e074`.
+
+The actual wrapper PID was478801; it exited0 after the two expected native exit1 results and postchecks. Thirty-one original authority files were hashed identically before and after, including the positive gate, all eight positive component reports, original mapping, physical receipts, effects/restart receipts, contracts/locks, frozen producer bundle and C07 implementation. The751 recorded `.execution.json`/`.rusage` file paths and contents were also identical before and after. These751 are files, not751 processes. No administrative file with either suffix was created. No physical producer, build, Git mutation or further audit was executed.
+
+`SUMMARY.json` SHA256 is `75dd4b3f6c7e4563d252d05307b3922746b81d43acced6880173c6fd55c4c131`; the executed wrapper SHA256 is `9e3982ec65371717b82cdcd5b17167f1bae002f168d0b8ce717eefb81d05734b`. Actual argv, start/finish timestamps, controller stderr/stdout, GNU-time measurements, exits, native failure receipts and before/after inventories remain here. Both planned controls reached their specified predicate on their sole invocation; no retry or repair was needed.

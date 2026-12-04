@@ -103,3 +103,38 @@ An optional actual-process forwarding test additionally accepts
 for a job plan, and asks C04 only for native allocation fixtures. It never
 starts a physical day. Without those three explicit paths that integration
 check is reported as skipped, not passed.
+
+
+## Complete Q04 scientific admission
+
+The current completion receipt also exposes `scientific_q04_pass`,
+`publication_and_backup_pending` and `native_scientific_consumer`. The frontend
+copies each value exactly. A successful scientific snapshot can still carry
+`full_q04_completion: false` while publication and restore verification remain
+pending. Missing fields are not synthesized, and duplicate JSON keys at any
+depth are rejected rather than allowing a later value to replace a verdict.
+This is receipt presentation; the native consumer remains the scientific judge.
+
+The final C05 producer and C07 scientific consumer have separate identities.
+The launcher selects the C07 `metroflow-qim-luti` validator and an appropriate
+`metroflow` control executable; the positional original directory always selects
+the frozen C05 production binaries. These commands consume retained evidence
+and create new audit output directories without starting physical days:
+
+```sh
+metroflow-v1 --bin-dir C07_LAUNCHER native qim-luti full-q04-audit \
+  COMPLETED_CAMPAIGN C05_ORIGINAL_BIN_DIR C05_PRODUCER_SHA256 NEW_AUDIT_JSON
+
+metroflow-v1 --bin-dir C07_LAUNCHER native qim-luti full-q04-completion \
+  ROOT C05_ORIGINAL_BIN_DIR COMPLETION_INPUTS_JSON NEW_COMPLETION_DIR
+
+metroflow-v1 --bin-dir FINAL_CONTROL_LAUNCHER plan validate --root ROOT
+```
+
+The native plan1.3 adapter admits only the frozen complete scientific receipt,
+its eight component reports, exact previous plan/Q03 source evidence, and
+unchanged consumed files and recorded attempt set. Its live input graph uses
+the retained canonical paths in that receipt. Preserve those original paths;
+removing independently restored temporary verification copies does not remove
+any of these inputs. The adapter does not convert the scientific receipt into
+the separate final publication/backup closeout.

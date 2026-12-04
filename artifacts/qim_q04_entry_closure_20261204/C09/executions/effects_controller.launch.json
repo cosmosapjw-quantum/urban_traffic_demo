@@ -1,0 +1,19 @@
+{
+  "schema": "metroflow-native-launch-v1",
+  "started_utc": "2026-12-04T14:15:53.460048+00:00",
+  "argv": [
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+    "full-q04-verify",
+    "effects",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/effects_v2",
+    "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off"
+  ],
+  "validator_sha256": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5",
+  "producer_sha256": "7c9df1d27bda0bb954d637d7aa2590453fb0c57c6053422d0ebbaadd0ac099c9",
+  "recorded_wrapper_pid": 3388058,
+  "new_output_directory": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/effects_v2",
+  "global_physical_slot_limit": 2,
+  "scientific_verdict": "pending actual coarse and fine evidence"
+}

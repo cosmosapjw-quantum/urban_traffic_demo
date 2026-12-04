@@ -1,0 +1,25 @@
+{
+  "name": "wrong_original_producer",
+  "argv": [
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+    "full-q04-completion",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/completion_inputs_v2.json",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_original_producer"
+  ],
+  "started_utc": "2026-12-04T23:45:26.596337+00:00",
+  "finished_utc": "2026-12-04T23:45:26.603169+00:00",
+  "elapsed_wall_s": 0.006826149998232722,
+  "exit_code": 1,
+  "expected_error": "original C05 binary directory",
+  "expected_refusal_reached": true,
+  "stderr": "Error: \"original C05 binary directory\"\n",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "377f71d7464981bbbb3949c649305e4724468eae1f288b2988c6f6f521a947f2",
+  "time_sha256": "7f0f0ca112e42aef5f8987c5a08cd42c1e86af269c8b547ebd11d596b01277c0",
+  "input_sha256": "812382ef91ce18756c25596d543dd487d9ddfd42667f097f8b30afac6b19ae1f",
+  "native_output_files": {
+    "wrong_original_producer/COMPLETION_FAILURE.json": "9b9533b7292ed2c4f44d391f607fda5120f577ce357d7a12221d3e03db53e074"
+  }
+}
