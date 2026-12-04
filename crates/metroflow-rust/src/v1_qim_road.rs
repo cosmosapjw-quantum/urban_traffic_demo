@@ -214,7 +214,7 @@ pub(crate) struct QimConfig {
     /// qim-source-weighted-v1 (spec source=weighted): a source fed by approaches competes in its
     /// node's event loop with the node-model weights (requires event-time sources).
     pub source_weighted: bool,
-    /// Explicit causal source candidate; transition implemented after behavioral RED.
+    /// source=causal: current road priority, source service on instantaneous residual receive.
     pub source_causal: bool,
 }
 impl QimConfig {
@@ -237,7 +237,7 @@ pub(crate) struct QimRoadState {
     pub admit_offer: bool,
     pub wait_from_offer: bool,
     pub source_weighted: bool,
-    /// Explicit causal source candidate; transition implemented after behavioral RED.
+    /// source=causal: current road priority, source service on instantaneous residual receive.
     pub source_causal: bool,
     /// Weighted sources: node (index into the incoming lists) whose approaches feed each cell,
     /// usize::MAX when none; derived from the route registry (not state), and the route count seen.
@@ -285,6 +285,11 @@ impl V1Road {
         if !(cfg.wave_speed.is_finite() && cfg.wave_speed > 0.) || !(cfg.scale.is_finite() && cfg.scale > 0.) {
             return Err(val("QIM wave speed and replica scale must be positive and finite"));
         }
+        if cfg.source_causal && (cfg.admission != QimAdmission::WholeFootprint || !cfg.source_event
+            || cfg.source_weighted || !matches!(cfg.law, QimLaw::KinematicWave | QimLaw::PointQueue)
+            || (cfg.law == QimLaw::KinematicWave && !cfg.holes_event)) {
+            return Err(val("causal source requires whole event-source KW(event holes) or point-queue"));
+        }
         for (p, k) in cfg.extra_routes.iter() {
             if p.is_empty() || p.iter().any(|&c| c >= self.groups.len()) || *k >= self.classes.len() {
                 return Err(val("QIM route extension outside the registry"));
@@ -311,6 +316,65 @@ impl V1Road {
             totals: [0.; 7],
             ledger: vec![[0.; 5]; self.classes.len()],
         })
+    }
+    /// Method-of-steps guard and derived upstream-owner cache. Check before inserting offers.
+    /// SpatialQueue has immediate storage release and is outside this delayed-coupling model.
+    fn qim_prepare_causal(&self, s: &mut QimRoadState, dt: f64) -> CoreResult<()> {
+        if s.admission != QimAdmission::WholeFootprint || !s.source_event || s.source_weighted
+            || !matches!(s.law, QimLaw::KinematicWave | QimLaw::PointQueue)
+            || (s.law == QimLaw::KinematicWave && !s.holes_event) {
+            return Err(val("incompatible causal source state"));
+        }
+        // Incoming speed is a class free speed or zero; source speed is classes[k][11].
+        // Finite-response motion stays between its initial and target speeds.
+        let vmax = self.classes.iter().map(|c| c[0].max(c[11])).fold(0.0f64, f64::max);
+        for g in &self.groups {
+            if !(dt * vmax < g[0]) || (s.law == QimLaw::KinematicWave && !(dt * s.wave_speed < g[0])) {
+                return Err(val("causal source interval must be shorter than traversal and hole delays"));
+            }
+        }
+        let n = self.groups.len();
+        let total = self.routes.len() + s.extra_routes.len();
+        if s.up_node.len() == n && s.up_routes == total {
+            return Ok(());
+        }
+        let mut down = vec![usize::MAX; n];
+        for (ni, inc) in self.incoming.iter().enumerate() {
+            for &i in inc {
+                if down[i] != usize::MAX && down[i] != ni {
+                    return Err(val("causal source ambiguous outgoing node"));
+                }
+                down[i] = ni;
+            }
+        }
+        let mut up = vec![usize::MAX; n];
+        for tag in 0..total {
+            for w in self.qim_path_ext(&s.extra_routes, tag as u32).windows(2) {
+                let owner = down[w[0]];
+                if owner == usize::MAX || (up[w[1]] != usize::MAX && up[w[1]] != owner) {
+                    return Err(val("causal source ambiguous receiving-node ownership"));
+                }
+                up[w[1]] = owner;
+            }
+        }
+        s.up_node = up;
+        s.up_routes = total;
+        Ok(())
+    }
+    /// Original road progressive allocation, excluding source debt.
+    fn qim_causal_road_rates(
+        &self, cells: &[QimCell], inc: &[usize], receive: &[f64], free: &[f64],
+        send_of: &impl Fn(usize) -> f64,
+    ) -> CoreResult<BTreeMap<usize, f64>> {
+        let n = cells.len();
+        let beta: BTreeMap<usize, BTreeMap<usize, f64>> = inc.iter().copied()
+            .filter(|&i| cells[i].debt > 0.)
+            .map(|i| (i, BTreeMap::from([(cells[i].debt_to, 1.)]))).collect();
+        if beta.is_empty() { return Ok(BTreeMap::new()); }
+        let send = beta.keys().map(|&i| (i, send_of(i))).collect();
+        let rec = beta.values().flat_map(|b| b.keys().filter(|&&j| j < n)
+            .map(|&j| (j, if free[j] > 1e-13 { receive[j] } else { 0. }))).collect();
+        Ok(self.rates(&beta, &send, &rec)?.into_iter().filter(|(_, r)| *r > 0.).collect())
     }
     /// Path of a QIM route tag: original registry routes first, then the extension.
     pub(crate) fn qim_path_ext<'b>(&'b self, ext: &'b [(Vec<usize>, usize)], tag: u32) -> &'b [usize] {
@@ -553,6 +617,7 @@ impl V1Road {
                 }
             }
         }
+        if s.source_causal { self.qim_prepare_causal(s, dt)?; }
         let ext_arc = s.extra_routes.clone();
         let ext: &[(Vec<usize>, usize)] = &ext_arc;
         let whole = s.admission == QimAdmission::WholeFootprint;
@@ -717,8 +782,10 @@ impl V1Road {
         // Weighted sources: the node feeding each cell (from the route registry, refreshed when
         // routes were added) and, per node, the cells whose sources compete in its event loop.
         let weighted = source_event && s.source_weighted;
+        let causal = source_event && s.source_causal;
+        let joined = weighted || causal;
         let mut node_srcs: Vec<Vec<usize>> = Vec::new();
-        if weighted {
+        if joined {
             let total = self.routes.len() + ext.len();
             if s.up_node.len() != n {
                 s.up_node = vec![usize::MAX; n];
@@ -763,7 +830,7 @@ impl V1Road {
             // vehicle passes without delay. Heads compete in order of readiness (cell index
             // breaks ties).
             for (ni, inc) in self.incoming.iter().enumerate() {
-                let srcs: &[usize] = if weighted { &node_srcs[ni] } else { &[] };
+                let srcs: &[usize] = if joined { &node_srcs[ni] } else { &[] };
                 let mut cursor = 0.0f64;
                 let mut iterations = 0u64;
                 loop {
@@ -796,7 +863,18 @@ impl V1Road {
                             }
                         }
                     }
-                    cands.sort_by(|x, y| x.0.total_cmp(&y.0).then(x.1.cmp(&y.1)));
+                    if causal {
+                        // Local clipping is only an integration origin. Absolute ready time
+                        // remains the rank key across any slab partition. Roads settle first.
+                        let rank = |i: usize| if i < n { s.cells[i].queue[position[i]].target } else {
+                            let a = s.cells[i - n].pending.front().unwrap();
+                            if admit_offer { a.target } else { a.birth }
+                        };
+                        cands.sort_by(|x, y| (x.1 >= n).cmp(&(y.1 >= n))
+                            .then_with(|| rank(x.1).total_cmp(&rank(y.1))).then(x.1.cmp(&y.1)));
+                    } else {
+                        cands.sort_by(|x, y| x.0.total_cmp(&y.0).then(x.1.cmp(&y.1)));
+                    }
                     // v4: holes of the candidates' destinations that have arrived by now.
                     if holes_event {
                         for &(_, i) in &cands {
@@ -822,6 +900,7 @@ impl V1Road {
                         let mut el: Vec<(f64, usize, usize, f64)> = Vec::new();
                         for &(r, i) in &cands {
                             if i >= n {
+                                if causal { continue; } // Sources do not change road storage weights.
                                 let j = i - n;
                                 let a = *s.cells[j].pending.front().unwrap();
                                 if receive[j] > 0. && free[j] > 1e-13 {
@@ -854,6 +933,7 @@ impl V1Road {
                             let mut out: Vec<(f64, usize)> = Vec::with_capacity(cands.len());
                             let mut emitted: Vec<usize> = Vec::new();
                             for &(r, i) in &cands {
+                                if causal && i >= n { out.push((r, i)); continue; }
                                 let dest = if i >= n { Some(i - n) } else { self.qim_dest(ext, &s.cells[i].queue[position[i]]) };
                                 match dest {
                                     Some(j) if contested.contains(&j) => {
@@ -906,6 +986,9 @@ impl V1Road {
                     } else {
                         cands
                     };
+                    // Cached once after all current road crossings; source admissions cannot
+                    // change road debt. Reused for the service interval below.
+                    let mut causal_road_rates: Option<BTreeMap<usize, f64>> = None;
                     for (r, i) in cands {
                         if i >= n {
                             // Weighted source admission at the loop instant: receiving budget and
@@ -915,6 +998,14 @@ impl V1Road {
                             let fp = a0.mass * self.qim_footprint(ext, a0.tag);
                             if !(receive[j] > 0.) || !(free[j] > 1e-13) || space[j] + QIM_SPACE_EPS < fp {
                                 continue;
+                            }
+                            if causal {
+                                if causal_road_rates.is_none() {
+                                    causal_road_rates = Some(self.qim_causal_road_rates(&s.cells, inc, &receive, &free, &send_of)?);
+                                }
+                                let used = sum(causal_road_rates.as_ref().unwrap().iter()
+                                    .filter(|(key, _)| s.cells[**key].debt_to == j).map(|(_, &r)| r));
+                                if !(receive[j] - used > 0.) { continue; }
                             }
                             space[j] = (space[j] - fp).max(0.);
                             let mut a = s.cells[j].pending.pop_front().unwrap();
@@ -1035,7 +1126,19 @@ impl V1Road {
                         .values()
                         .flat_map(|b| b.keys().filter(|&&j| j < n).map(|&j| (j, if free[j] > 1e-13 { receive[j] } else { 0. })))
                         .collect();
-                    let rates: BTreeMap<usize, f64> = if beta.is_empty() {
+                    let rates: BTreeMap<usize, f64> = if causal {
+                        let mut q = match causal_road_rates {
+                            Some(q) => q,
+                            None => self.qim_causal_road_rates(&s.cells, inc, &receive, &free, &send_of)?,
+                        };
+                        for &j in srcs {
+                            if s.cells[j].src_debt <= 0. || free[j] <= 1e-13 { continue; }
+                            let used = sum(q.iter().filter(|(key, _)| **key < n && s.cells[**key].debt_to == j).map(|(_, &r)| r));
+                            let residual = (receive[j] - used).max(0.);
+                            if residual > 0. { q.insert(n + j, residual); }
+                        }
+                        q
+                    } else if beta.is_empty() {
                         BTreeMap::new()
                     } else {
                         self.rates_w(&beta, &send, &rec, &|k| if k >= n { self.groups[k - n][5] } else { self.groups[k][5] })?.into_iter().filter(|(_, r)| *r > 0.).collect()
@@ -1320,7 +1423,7 @@ impl V1Road {
                 if s.cells[i].pending.is_empty() && !(s.cells[i].src_debt > 0.) {
                     continue;
                 }
-                if weighted && s.up_node[i] != usize::MAX {
+                if joined && s.up_node[i] != usize::MAX {
                     for a in &s.cells[i].pending {
                         let b = ((if admit_offer { a.target } else { a.birth }) - t).max(0.);
                         let kc = self.qim_class(ext, a);
@@ -3583,5 +3686,94 @@ mod tests {
         assert_eq!(fine,coarse);
         assert_eq!(nodewait_ready_case(2.,false),1);
         assert_eq!(nodewait_ready_case(1.,false),0);
+    }
+
+    #[test]
+    fn nodewait_zero_residual_and_preemption_are_partition_consistent() {
+        for ready_at in [10., 10.5] {
+            let mut entries = Vec::new();
+            for dt in [1.5, 1., 0.25] {
+                let road = V1Road::new_shared_routes("nodewait-preempt".into(), dt,
+                    vec![vec![100.,10.,1.,1.,100.,1.], vec![100.,10.,1.,1.,20.,1.]],
+                    vec![None;2], vec![vec![0,1],vec![1]], vec![(0,0),(1,0)],
+                    vec![car_class()], vec![vec![0],vec![1]], vec![],10_000_000,Some(10_000_000),true).unwrap();
+                let mut q=road.qim_blank_config(10.,&nodewait_config(true)).unwrap();
+                q.cells[0].queue.push_back(QimAtom{id:1,tag:0,offset:0,mass:1.,birth:0.,target:ready_at,enter:0.});
+                q.cells[0].counters[0]=1.; q.ledger[0][0]=1.; q.totals[0]=1.;
+                while q.t < 13.-1e-12 {
+                    let h=dt.min(13.-q.t);
+                    let os=if q.t==10. {(2..4).map(|id|QimAtom{id,tag:1,offset:0,mass:1.,birth:10.,target:10.,enter:10.}).collect()}else{vec![]};
+                    road.qim_step(&mut q,h,os,&mut |_|{}).unwrap();
+                    road.qim_check(&q).unwrap();
+                }
+                let actual:Vec<_>=q.cells[1].queue.iter().filter(|a|a.tag==1).map(|a|(a.id,a.enter)).collect();
+                let expected=if ready_at==10. {vec![(2,11.),(3,12.)]}else{vec![(2,10.),(3,12.)]};
+                assert_eq!(actual,expected);
+                entries.push(q.ledger[0][2]+q.ledger[0][3]);
+            }
+            for &y in &entries {assert!((y-entries[0]).abs()<1e-12);}
+        }
+    }
+    #[test]
+    fn nodewait_fixed_history_trace_and_wait_survive_refinement() {
+        let mut reference:Option<(Vec<(u32,u32,f64)>,f64)>=None;
+        for dt in [2.,1.,0.5,0.25] {
+            let road=V1Road::new_shared_routes("nodewait-trace".into(),dt,
+                vec![vec![100.,10.,1.,1.5,100.,1.],vec![100.,10.,1.,1.5,100.,2.],vec![100.,10.,0.75,1.,20.,1.]],
+                vec![None;3],vec![vec![0,2],vec![1,2],vec![2]],vec![(0,0),(1,0),(2,0)],vec![car_class()],
+                vec![vec![0,1],vec![2]],vec![],10_000_000,Some(10_000_000),true).unwrap();
+            let mut q=road.qim_blank_config(10.,&nodewait_config(true)).unwrap();
+            for i in 0..2 {
+                for (j,target) in [10.,10.5,10.5,11.].into_iter().enumerate() {
+                    q.cells[i].queue.push_back(QimAtom{id:(4*i+j) as u32,tag:i as u32,offset:0,mass:1.,birth:0.,target,enter:0.});
+                }
+                q.cells[i].counters[0]=4.;
+            }
+            q.ledger[0][0]=8.; q.totals[0]=8.;
+            let mut next=0usize; let offers=[10.25,11.,13.]; let mut trace=Vec::new();
+            while q.t<120.-1e-12 {
+                let h=dt.min(120.-q.t); let mut os=Vec::new();
+                while next<offers.len() && offers[next]<=q.t+h {
+                    os.push(QimAtom{id:8+next as u32,tag:2,offset:0,mass:1.,birth:offers[next],target:offers[next],enter:offers[next]});
+                    next+=1;
+                }
+                road.qim_step(&mut q,h,os,&mut |e|trace.push((e.atom.id,e.from,e.end))).unwrap();
+                road.qim_check(&q).unwrap();
+            }
+            assert_eq!(q.ledger[0][1],11.);
+            trace.sort_by(|a,b|a.0.cmp(&b.0).then(a.1.cmp(&b.1)));
+            let y=q.ledger[0][2]+q.ledger[0][3];
+            if let Some((old,old_y))=&reference {
+                assert_eq!(trace.len(),old.len());
+                for (a,b) in trace.iter().zip(old) {
+                    assert_eq!((a.0,a.1),(b.0,b.1));
+                    assert!((a.2-b.2).abs()<1e-10,"dt={dt}, {a:?} != {b:?}");
+                }
+                assert!((y-old_y).abs()<1e-8,"dt={dt}, Y={y} != {old_y}");
+            } else {reference=Some((trace,y));}
+        }
+    }
+    #[test]
+    fn nodewait_guards_reject_before_offers_mutate_state() {
+        let road=V1Road::new_shared_routes("nodewait-guard".into(),1.,
+            vec![vec![100.,10.,1.,1.,100.,1.];3],vec![None;3],
+            vec![vec![0,2],vec![1,2]],vec![(0,0),(1,0)],vec![car_class()],
+            vec![vec![0],vec![1],vec![2]],vec![],10_000_000,Some(10_000_000),true).unwrap();
+        let mut q=road.qim_blank_config(0.,&nodewait_config(true)).unwrap();
+        let a=QimAtom{id:1,tag:0,offset:0,mass:1.,birth:0.,target:0.,enter:0.};
+        assert!(road.qim_step(&mut q,1.,vec![a],&mut |_|{}).unwrap_err().to_string().contains("ownership"));
+        assert_eq!(q.t,0.); assert_eq!(q.ledger[0],[0.;5]); assert!(q.cells.iter().all(|c|c.pending.is_empty()));
+        // Equality at the traversal lower bound is unsupported, not rounded into acceptance.
+        assert!(road.qim_step(&mut q,10.,vec![a],&mut |_|{}).unwrap_err().to_string().contains("delays"));
+        assert_eq!(q.totals,[0.;7]);
+        for law in [QimLaw::SpatialQueue,QimLaw::V03Bulk] {
+            let mut c=nodewait_config(true); c.law=law;
+            assert!(road.qim_blank_config(0.,&c).is_err());
+        }
+        for flip in 0..3 {
+            let mut c=nodewait_config(true);
+            match flip {0=>c.holes_event=false,1=>c.source_event=false,_=>c.source_weighted=true}
+            assert!(road.qim_blank_config(0.,&c).is_err());
+        }
     }
 }

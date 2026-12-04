@@ -161,6 +161,8 @@ pub(crate) struct QimRunConfig {
     pub wait_from_offer: bool,
     /// qim-source-weighted-v1 (spec source=weighted).
     pub source_weighted: bool,
+    /// source-causal-v1: roads first, sources use instantaneous residual receive.
+    pub source_causal: bool,
     /// Dynamic route choice of car trips (None: fixed routes).
     pub routing: Option<RoutingSpec>,
     /// Multimodal layer: input path (spec `mm=<path>`) and its verified identity.
@@ -181,9 +183,10 @@ impl QimRunConfig {
         };
         let mut c = Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, replica: 1,
             freight: FreightPolicy::Consolidated { capacity_kg: 2000., max_stops: 20 },
-            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, routing: None, live_transfers: false, live_binding: [0;32], mm: None, mm_id: None };
+            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, routing: None, live_transfers: false, live_binding: [0;32], mm: None, mm_id: None };
         let (mut cap, mut stops, mut legacy) = (2000f64, 20usize, false);
         let (mut rspec, mut dynamic, mut rkeys) = (RoutingSpec::default(), false, false);
+        let mut source_seen = false;
         for p in parts {
             let p = p.trim();
             if p.is_empty() {
@@ -221,12 +224,17 @@ impl QimRunConfig {
                     }
                 }
                 "source" => {
-                    (c.source_event, c.source_weighted) = match v {
-                        "event" => (true, false),
-                        "step" => (false, false),
-                        "weighted" => (true, true),
-                        _ => return Err(bad("QIM spec source must be event, step or weighted")),
+                    if source_seen && (c.source_causal || v == "causal") {
+                        return Err(bad("QIM source=causal cannot be combined with another source option"));
                     }
+                    (c.source_event, c.source_weighted, c.source_causal) = match v {
+                        "event" => (true, false, false),
+                        "step" => (false, false, false),
+                        "weighted" => (true, true, false),
+                        "causal" => (true, false, true),
+                        _ => return Err(bad("QIM spec source must be event, step, weighted or causal")),
+                    };
+                    source_seen = true;
                 }
                 "merge" => {
                     c.fair_merge = match v {
@@ -304,6 +312,11 @@ impl QimRunConfig {
         if c.wait_from_offer && !c.admit_offer {
             return Err(bad("QIM wait_clock=offer requires admit=offer"));
         }
+        if c.source_causal && (c.admission != QimAdmission::WholeFootprint
+            || !matches!(c.law, QimLaw::KinematicWave | QimLaw::PointQueue)
+            || (c.law == QimLaw::KinematicWave && !c.holes_event)) {
+            return Err(bad("QIM source=causal requires whole-footprint point-queue or kinematic-wave with event holes"));
+        }
         if c.source_weighted && c.admission != QimAdmission::WholeFootprint {
             return Err(bad("QIM spec source=weighted needs whole-footprint admission"));
         }
@@ -348,7 +361,7 @@ impl QimRunConfig {
             self.wave_speed,
             self.replica,
             if self.holes_event { "event" } else { "step" },
-            if self.source_weighted { "weighted" } else if self.source_event { "event" } else { "step" },
+            if self.source_causal { "causal" } else if self.source_weighted { "weighted" } else if self.source_event { "event" } else { "step" },
             if self.fair_merge { "fair" } else { "index" }
         );
         if self.admit_offer {
@@ -396,6 +409,9 @@ impl QimRunConfig {
             }
             if self.source_weighted {
                 s.push_str("+source-weighted");
+            }
+            if self.source_causal {
+                s.push_str("+source-causal-v1");
             }
         }
         if self.live_transfers { s.push_str("+live-transfers-v1"); }
@@ -576,6 +592,43 @@ struct BusGroup {
     completed: u32,
 }
 
+const EVENT_KIND_NAMES: [&str; 14] = [
+    "offer", "arrive", "internal", "bus_depart", "freight_release", "bus_group_arrive",
+    "mm_release", "mm_at_stop", "mm_done", "mm_run_start", "mm_bus_stop", "mm_bus_depart",
+    "mm_check_doors", "mm_check_idle_doors",
+];
+
+/// Observation of scheduler clamping, not a correction of the event's physical time.
+/// Only source-causal-v1 serializes and reports this state; old state bytes stay unchanged.
+#[derive(Clone, Copy, Debug, Default)]
+struct EventLag {
+    count: u64,
+    sum_s: f64,
+    max_s: f64,
+}
+impl EventLag {
+    fn observe(&mut self, pass_start: f64, scheduled: f64) -> CoreResult<()> {
+        if !pass_start.is_finite() || !scheduled.is_finite() || pass_start < 0. || scheduled < 0. {
+            return Err(bad("QIM causal event audit requires finite nonnegative clocks"));
+        }
+        let lag = (pass_start - scheduled).max(0.);
+        if lag > 0. {
+            self.count = self.count.checked_add(1).ok_or_else(|| bad("QIM causal event audit count overflow"))?;
+            self.sum_s += lag;
+            self.max_s = self.max_s.max(lag);
+            if !self.sum_s.is_finite() {
+                return Err(bad("QIM causal event audit lag overflow"));
+            }
+        }
+        Ok(())
+    }
+    fn valid(self) -> bool {
+        self.sum_s.is_finite() && self.max_s.is_finite() && self.sum_s >= self.max_s
+            && if self.count == 0 { self.sum_s == 0. && self.max_s == 0. }
+               else { self.sum_s > 0. && self.max_s > 0. }
+    }
+}
+
 pub(crate) struct QimEngine<'a> {
     road: &'a V1Road,
     dt: f64,
@@ -628,6 +681,7 @@ pub(crate) struct QimEngine<'a> {
     /// Offer/entry audit per vehicle mode (car, freight, bus leg): [first-cell entries,
     /// entries before the offer, largest lead (s), summed lead (s), releases after the offer].
     pub(crate) offer_audit: [[f64; 5]; 3],
+    causal_event_lag: [EventLag; 14],
 }
 
 impl<'a> QimEngine<'a> {
@@ -695,7 +749,7 @@ impl<'a> QimEngine<'a> {
             admit_offer: cfg.admit_offer,
             wait_from_offer: cfg.wait_from_offer,
             source_weighted: cfg.source_weighted,
-            source_causal: false,
+            source_causal: cfg.source_causal,
         };
         let mut s = Self {
             road,
@@ -741,6 +795,7 @@ impl<'a> QimEngine<'a> {
             mm_seed: None,
             mm: None,
             offer_audit: [[0.; 5]; 3],
+            causal_event_lag: [EventLag::default(); 14],
         };
         s.integerize(&freight)?;
         Ok(s)
@@ -1332,6 +1387,11 @@ impl<'a> QimEngine<'a> {
             let mut pass = event_pass::EventPass::new(&mut self.heap, horizon, self.cfg.live_transfers);
             while let Some((te, ev, id)) = pass.next(&mut self.heap) {
                 let raw = te;
+                if self.cfg.source_causal {
+                    self.causal_event_lag.get_mut(ev as usize)
+                        .ok_or_else(|| bad("QIM causal event audit: invalid event kind"))?
+                        .observe(t, raw)?;
+                }
                 let te = te.max(t);
                 match Ev::from(ev) {
                     e @ (Ev::MmRelease | Ev::MmAtStop | Ev::MmDone | Ev::MmRunStart | Ev::MmBusStop | Ev::MmBusDepart | Ev::MmCheckDoors | Ev::MmCheckIdleDoors) => {
@@ -1529,6 +1589,9 @@ impl<'a> QimEngine<'a> {
         }
         self.route_check()?;
         self.mm_check()?;
+        if self.cfg.source_causal && self.causal_event_lag.iter().any(|r| !r.valid()) {
+            return Err(bad("QIM causal event audit state invalid"));
+        }
         Ok(())
     }
 
@@ -1550,7 +1613,7 @@ impl<'a> QimEngine<'a> {
         }
         u(&mut b, self.road_state.law.code() as u64);
         u(&mut b, (self.road_state.admission == QimAdmission::FractionalV2) as u64);
-        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5));
+        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6));
         f(&mut b, self.road_state.wave_speed);
         f(&mut b, self.road_state.scale);
         // Route extension built from the manifest; dynamic routes are encoded in the routing section.
@@ -1670,6 +1733,13 @@ impl<'a> QimEngine<'a> {
                 f(&mut b, c.src_share);
             }
         }
+        if self.road_state.source_causal {
+            for row in &self.causal_event_lag {
+                u(&mut b, row.count);
+                f(&mut b, row.sum_s);
+                f(&mut b, row.max_s);
+            }
+        }
         b
     }
 
@@ -1705,7 +1775,7 @@ impl<'a> QimEngine<'a> {
         let law = r.u()?;
         let legacy = r.u()?;
         let modes = r.u()?;
-        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5);
+        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6);
         if modes ^ want == 8 {
             // Checkpoint migration policy between the birth- and offer-admission laws: none. A
             // birth-law state may hold cars that entered before their offers; replay from t = 0.
@@ -1826,7 +1896,15 @@ impl<'a> QimEngine<'a> {
                 c.src_share = r.f()?;
             }
         }
+        let mut causal_event_lag = [EventLag::default(); 14];
+        if self.road_state.source_causal {
+            for row in &mut causal_event_lag {
+                *row = EventLag { count: r.u()?, sum_s: r.f()?, max_s: r.f()? };
+                if !row.valid() { return Err(bad("QIM causal event audit checkpoint invalid")); }
+            }
+        }
         if r.i != bytes.len() { return Err(bad("QIM state trailing bytes")); }
+        self.causal_event_lag = causal_event_lag;
         self.road_state = rs;
         // OD snapshot progress is not state: snapshots due by the last completed step start were
         // taken by the run that saved the state.
@@ -1912,7 +1990,7 @@ impl<'a> QimEngine<'a> {
         let audit: Vec<serde_json::Value> = ["car", "freight", "bus_leg"].iter().zip(&self.offer_audit).map(|(m, r)| serde_json::json!({
             "mode": m, "first_cell_entries": r[0], "entries_before_offer": r[1], "max_lead_s": r[2],
             "mean_lead_s": if r[1] > 0. { r[3] / r[1] } else { 0. }, "releases_after_offer": r[4]})).collect();
-        serde_json::json!({
+        let mut report = serde_json::json!({
             "model_identity": self.cfg.identity(),
             "run_spec": self.cfg.canonical(),
             "offer_entry_audit": {"rows": audit, "admission": if self.road_state.admit_offer { "offer" } else { "birth" },
@@ -1956,7 +2034,19 @@ impl<'a> QimEngine<'a> {
             "road_ledger_by_class": self.road_state.ledger,
             "road_totals": self.road_state.totals,
             "multimodal": self.mm_report(),
-        })
+        });
+        if self.cfg.source_causal {
+            let events: Vec<_> = self.causal_event_lag.iter().enumerate().map(|(kind, row)| serde_json::json!({
+                "kind": kind, "name": EVENT_KIND_NAMES[kind], "count": row.count,
+                "lag_sum_s": row.sum_s, "lag_max_s": row.max_s,
+            })).collect();
+            let bus = report["multimodal"]["counters"]["live_transfers"].clone();
+            report["causal_event_audit"] = serde_json::json!({
+                "scope": "whole run; strictly positive scheduled-time clamp lag, retained in checkpoint",
+                "events": events, "bus_road_exit_lag": bus,
+            });
+        }
+        report
     }
 
     /// G2: what a saved state holds (active congestion, credits, claims, debts, holes,
@@ -2301,6 +2391,94 @@ mod tests {
         }
     }
     use super::*;
+
+
+    #[test]
+    fn qim_causal_source_spec_is_explicit_and_rejects_incompatible_laws() {
+        let base = "kinematic-wave;admit=offer;wait_clock=offer";
+        let old = QimRunConfig::parse(base).unwrap();
+        assert!(!old.source_causal);
+        assert_eq!(old.canonical(), "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;wait_clock=offer");
+        assert!(!old.identity().contains("source-causal"));
+        let causal = QimRunConfig::parse(&format!("{base};source=causal")).unwrap();
+        assert!(causal.source_causal && causal.source_event && !causal.source_weighted);
+        assert_eq!(causal.canonical(), old.canonical().replace("source=event", "source=causal"));
+        assert!(causal.identity().contains("+source-causal-v1"));
+        assert_eq!(QimRunConfig::parse(&causal.canonical()).unwrap().canonical(), causal.canonical());
+        assert!(QimRunConfig::parse("point-queue;source=causal").is_ok());
+        for spec in [
+            "spatial-queue;source=causal", "v03-bulk;source=causal",
+            "kinematic-wave;source=causal;admission=v2",
+            "kinematic-wave;source=causal;holes=step",
+            "kinematic-wave;source=causal;source=weighted",
+            "kinematic-wave;source=weighted;source=causal",
+            "kinematic-wave;source=causal;source=event",
+        ] {
+            assert!(QimRunConfig::parse(spec).is_err(), "{spec}");
+        }
+    }
+
+    #[test]
+    fn qim_causal_lateness_counts_only_actual_clamping() {
+        let mut row = EventLag::default();
+        // Scheduled inside the coming slab, or exactly at its start: no lateness.
+        row.observe(10., 10.75).unwrap();
+        row.observe(10., 10.).unwrap();
+        assert_eq!(row.count, 0);
+        // A previous road pass has already hidden these physical event times.
+        row.observe(11., 10.25).unwrap();
+        row.observe(11., 10.5).unwrap();
+        assert_eq!(row.count, 2);
+        assert_eq!(row.sum_s, 1.25);
+        assert_eq!(row.max_s, 0.75);
+        assert!(row.valid());
+        for (now, scheduled) in [(f64::NAN, 1.), (1., f64::INFINITY), (1., -1.)] {
+            assert!(row.observe(now, scheduled).is_err());
+        }
+        assert!(!EventLag { count: 0, sum_s: 1., max_s: 1. }.valid());
+        assert!(!EventLag { count: 1, sum_s: f64::NAN, max_s: 1. }.valid());
+    }
+
+    #[test]
+    fn qim_causal_checkpoint_audit_roundtrip_and_mode_separation() {
+        let manifest = valley_manifest().expect("Valley manifest is required for causal codec regression");
+        let (engine, _, _) = build_native_input(manifest.clone(), 1).unwrap();
+        let old_cfg = QimRunConfig::parse("kinematic-wave;admit=offer;wait_clock=offer").unwrap();
+        let cfg = QimRunConfig::parse("kinematic-wave;source=causal;admit=offer;wait_clock=offer").unwrap();
+        let make = |c: &QimRunConfig| {
+            let mut routing = QimRouting::from_manifest(&manifest).unwrap();
+            QimEngine::new(&engine, c, Some(&mut routing)).unwrap()
+        };
+        let mut q = make(&cfg);
+        let mut old = make(&old_cfg);
+        let zero = q.encode();
+        // The new law changes only bit6 and appends its own audit at initialization.
+        let mut old_prefix = zero[..zero.len() - 14 * 24].to_vec();
+        let modes = u64::from_le_bytes(old_prefix[24..32].try_into().unwrap());
+        old_prefix[24..32].copy_from_slice(&(modes & !(1 << 6)).to_le_bytes());
+        assert_eq!(old.encode(), old_prefix, "legacy wire acquired a new field");
+        assert!(old.report().get("causal_event_audit").is_none());
+        q.causal_event_lag[Ev::Arrive as usize].observe(11., 10.25).unwrap();
+        q.causal_event_lag[Ev::Arrive as usize].observe(11., 10.5).unwrap();
+        let bytes = q.encode();
+        let mut restored = make(&cfg);
+        restored.decode(&bytes).unwrap();
+        assert_eq!(restored.encode(), bytes, "late-event state was lost during resume");
+        assert_eq!(restored.report(), q.report());
+        let report = restored.report();
+        let row = &report["causal_event_audit"]["events"][Ev::Arrive as usize];
+        assert_eq!(row["count"].as_u64(), Some(2));
+        assert_eq!(row["lag_sum_s"].as_f64(), Some(1.25));
+        assert_eq!(row["lag_max_s"].as_f64(), Some(0.75));
+        assert!(report["causal_event_audit"]["bus_road_exit_lag"].is_null());
+        assert!(old.decode(&bytes).is_err(), "new law was accepted as the old law");
+        assert!(restored.decode(&old.encode()).is_err(), "old law was accepted as the new law");
+        let mut invalid = bytes.clone();
+        let sum_at = invalid.len() - 14 * 24 + 24 + 8;
+        invalid[sum_at..sum_at + 8].copy_from_slice(&f64::NAN.to_bits().to_le_bytes());
+        assert!(make(&cfg).decode(&invalid).is_err(), "invalid audit clock was accepted");
+        assert!(make(&cfg).decode(&bytes[..bytes.len()-8]).is_err(), "truncated audit was accepted");
+    }
 
     fn valley_manifest() -> Option<serde_json::Value> {
         let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))

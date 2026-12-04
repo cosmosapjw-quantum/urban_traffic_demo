@@ -1,3 +1,5 @@
+#[path = "qim_trip_report/g5_reference.rs"]
+mod g5_reference;
 #[path = "qim_trip_report/access_summary.rs"]
 mod access_summary;
 #[path = "qim_trip_report/checkpointability.rs"]
@@ -295,6 +297,33 @@ fn l3_day(d: &Path, n: &str) -> Res<V> {
 
 fn main() -> Res<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().and_then(|v| v.to_str()) == Some("g5-reference") {
+        let result = (|| -> Res<bool> {
+            if args.len() != 2 && args.len() != 3 {
+                return Err("usage: metroflow-qim-trip-report g5-reference INPUT [OUTPUT]".into());
+            }
+            let report = g5_reference::run(Path::new(&args[1]))?;
+            let checks = report["results"].as_object().ok_or("G5 report missing results")?;
+            let pass = checks.values().try_fold(true, |acc, v| {
+                v.as_bool().map(|b| acc && b).ok_or("G5 non-Boolean result")
+            })?;
+            use std::io::Write;
+            if args.len() == 3 {
+                let mut output = std::fs::File::create_new(&args[2])?;
+                serde_json::to_writer_pretty(&mut output, &report)?;
+                output.write_all(b"\n")?;
+                output.flush()?;
+            }
+            println!("{}", serde_json::to_string(&report["results"])?);
+            std::io::stdout().flush()?;
+            Ok(pass)
+        })();
+        match result {
+            Ok(true) => return Ok(()),
+            Ok(false) => std::process::exit(1),
+            Err(e) => { eprintln!("G5 reference: {e}"); std::process::exit(2); }
+        }
+    }
     if args.first().and_then(|v|v.to_str())==Some("access-summary") {
         if args.len()!=3{return Err("usage: metroflow-qim-trip-report access-summary DIR OUTPUT".into());}
         let dir=Path::new(&args[1]);

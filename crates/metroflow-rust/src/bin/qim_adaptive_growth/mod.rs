@@ -4,6 +4,7 @@ mod transfer;
 mod supply;
 mod verify;
 mod gridrank;
+mod nodewait;
 use super::{read, write, R};
 use _metroflow_rust::{
     frozen_city::Matrix,
@@ -524,3 +525,5 @@ pub fn pareto_run(a:&[String])->R<()> {supply::pareto_run(a)}
 pub fn exchange_run(a:&[String])->R<()> {supply::exchange_run(a)}
 pub fn gridrank_run(a:&[String])->R<()> {gridrank::run(a)}
 pub fn grid_intervals(a:&[String])->R<()> {gridrank::intervals(a)}
+
+pub fn nodewait_run(a: &[String]) -> R<()> { nodewait::run(a) }

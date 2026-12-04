@@ -4,7 +4,7 @@ const LOCK: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../artifacts/qim_q04_gridrank_20261204/checkpoint_sources.json"
 ));
-const NAMES: [&str; 6] = [
+pub(super) const NAMES: [&str; 6] = [
     "pareto_16",
     "exchange_j25",
     "exchange_j50",
@@ -12,7 +12,7 @@ const NAMES: [&str; 6] = [
     "exchange_s50",
     "exchange_joint50",
 ];
-const LEVELS: [(&str, f64); 3] = [("dt5", 5.), ("dt2.5", 2.5), ("dt1.25", 1.25)];
+pub(super) const LEVELS: [(&str, f64); 3] = [("dt5", 5.), ("dt2.5", 2.5), ("dt1.25", 1.25)];
 const ETA: f64 = 3600.;
 fn count(v: &Value) -> R<u64> {
     let x = num(v)?;
@@ -62,7 +62,82 @@ pub(super) fn intervals(a: &[String]) -> R<()> {
     println!("{}", certified_intervals(&read(Path::new(p))?)?);
     Ok(())
 }
+/// Frozen correction contract. The launch form may be short; admission always
+/// compares the complete canonical specification produced by the engine.
+#[derive(Clone, Debug)]
+pub(super) struct CandidateSpec {
+    launch: String,
+    canonical: String,
+}
+impl CandidateSpec {
+    pub(super) const SHORT: &'static str =
+        "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal";
+    const LEGACY_CANONICAL: &'static str = "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;wait_clock=offer;transfers=live";
+
+    pub(super) fn from_source(old_spec: &str, requested: Option<&str>) -> R<Self> {
+        require(
+            spec_without_mm(old_spec) == Self::LEGACY_CANONICAL,
+            "candidate source law differs from frozen legacy contract",
+        )?;
+        let canonical = Self::LEGACY_CANONICAL.replace(";source=event;", ";source=causal;");
+        let launch = requested.unwrap_or(Self::SHORT);
+        require(
+            launch == Self::SHORT || launch == canonical,
+            "candidate spec must be the fixed causal source law (short or canonical), without mm",
+        )?;
+        Ok(Self {
+            launch: launch.to_owned(),
+            canonical,
+        })
+    }
+    pub(super) fn launch(&self) -> &str {
+        &self.launch
+    }
+    pub(super) fn canonical(&self) -> &str {
+        &self.canonical
+    }
+}
+
+/// The historical reader remains bound to its historical source law. A new law
+/// is admitted only through an explicit typed contract.
+enum ExpectedRunSpec<'a> {
+    LegacySource,
+    Candidate(&'a CandidateSpec),
+}
+fn matches_run_spec(actual: &str, old: &str, expected: &ExpectedRunSpec<'_>) -> bool {
+    let canonical = spec_without_mm(actual);
+    match expected {
+        ExpectedRunSpec::LegacySource => canonical == spec_without_mm(old),
+        ExpectedRunSpec::Candidate(candidate) => canonical == candidate.canonical,
+    }
+}
 fn load_grid(dir: &Path, r: &Runner, step: f64, old: &Source) -> R<(Value, Value)> {
+    load_grid_checked(dir, r, step, old, ExpectedRunSpec::LegacySource)
+}
+pub(super) fn load_candidate_grid(
+    dir: &Path,
+    r: &Runner,
+    step: f64,
+    old: &Source,
+    candidate: &CandidateSpec,
+) -> R<(Value, Value)> {
+    let (mut metrics, day) =
+        load_grid_checked(dir, r, step, old, ExpectedRunSpec::Candidate(candidate))?;
+    metrics["run_spec"] = day["run_spec"].clone();
+    metrics["model_identity"] = day["model_identity"].clone();
+    metrics["late_event_audit"] = day
+        .get("causal_event_audit")
+        .cloned()
+        .unwrap_or(Value::Null);
+    Ok((metrics, day))
+}
+fn load_grid_checked(
+    dir: &Path,
+    r: &Runner,
+    step: f64,
+    old: &Source,
+    expected: ExpectedRunSpec<'_>,
+) -> R<(Value, Value)> {
     let mp = dir.join("balanced/manifest.json");
     let xp = dir.join("balanced/mm.json");
     let dp = dir.join("day/day.json");
@@ -82,13 +157,23 @@ fn load_grid(dir: &Path, r: &Runner, step: f64, old: &Source) -> R<(Value, Value
         "frozen physical input changed beyond grid",
     )?;
     let spec = string(&d["run_spec"])?;
+    if let ExpectedRunSpec::Candidate(candidate) = &expected {
+        require(
+            CandidateSpec::from_source(string(&old.day["run_spec"])?, Some(candidate.launch()))?
+                .canonical()
+                == candidate.canonical()
+                && string(&d["model_identity"])?.contains("+source-causal-v1")
+                && d["model_identity"] != old.day["model_identity"],
+            "explicit causal candidate identity",
+        )?;
+    }
     require(
         mm["case"] == "valley_weekday_s7"
             && d["manifest_sha256"] == file_sha(&mp)?
             && d["executable_sha256"] == r.hashes[ENGINE]
             && d["multimodal"]["input_identity"] == mm["identity"]
             && spec.rsplit_once(";mm=").map(|x| x.1) == mm["identity"].as_str()
-            && spec_without_mm(spec) == spec_without_mm(string(&old.day["run_spec"])?)
+            && matches_run_spec(spec, string(&old.day["run_spec"])?, &expected)
             && num(&d["time_s"])? == 86400.
             && num(&d["step_s"])? == step
             && count(&d["steps"])? == (86400. / step) as u64
@@ -311,7 +396,7 @@ fn ranking(rows: &[Value]) -> R<Vec<usize>> {
     r.sort_by(|a, b| a.1.total_cmp(&b.1).then(a.0.cmp(&b.0)));
     Ok(r.into_iter().map(|x| x.0).collect())
 }
-fn summarize(levels: &[Vec<Value>]) -> R<Value> {
+pub(super) fn summarize(levels: &[Vec<Value>]) -> R<Value> {
     require(
         levels.len() == 3 && levels.iter().all(|r| r.len() == NAMES.len()),
         "complete grid matrix",
@@ -406,12 +491,9 @@ fn strip_runtime(mut d: Value) -> R<Value> {
     }
     Ok(d)
 }
-pub(super) fn run(a: &[String]) -> R<()> {
-    let [cp, bins, out] = a else {
-        return Err("adaptive-gridrank CHECKPOINT BIN_DIR NEW_DIR".into());
-    };
-    let cp = Path::new(cp).canonicalize()?;
-    let r = Runner::new(Path::new(bins))?;
+/// Historical source admission shared by the original and candidate campaigns.
+/// Every lock, allocation and coarse scientific check remains mandatory.
+pub(super) fn locked_coarse(cp: &Path, r: &Runner) -> R<(Value, Vec<Value>)> {
     let lock: Value = serde_json::from_str(LOCK)?;
     for (k, v) in lock["files"].as_object().ok_or("source files")? {
         require(
@@ -461,6 +543,24 @@ pub(super) fn run(a: &[String]) -> R<()> {
         v["policy"] = json!(n);
         coarse.push(v);
     }
+    Ok((lock, coarse))
+}
+pub(super) fn verify_locked_files(cp: &Path, lock: &Value) -> R<()> {
+    for (k, v) in lock["files"].as_object().ok_or("files")? {
+        require(
+            file_sha(&cp.join(k))? == string(v)?,
+            "locked source changed",
+        )?;
+    }
+    Ok(())
+}
+pub(super) fn run(a: &[String]) -> R<()> {
+    let [cp, bins, out] = a else {
+        return Err("adaptive-gridrank CHECKPOINT BIN_DIR NEW_DIR".into());
+    };
+    let cp = Path::new(cp).canonicalize()?;
+    let r = Runner::new(Path::new(bins))?;
+    let (lock, coarse) = locked_coarse(&cp, &r)?;
     let out = Path::new(out);
     fs::create_dir(out)?;
     let out = out.canonicalize()?;
@@ -532,12 +632,7 @@ pub(super) fn run(a: &[String]) -> R<()> {
         }
         parity = json!(rows);
     }
-    for (k, v) in lock["files"].as_object().ok_or("files")? {
-        require(
-            file_sha(&cp.join(k))? == string(v)?,
-            "locked source changed",
-        )?;
-    }
+    verify_locked_files(&cp, &lock)?;
     let result = json!({"schema":"q04_gridrank_v1","passed":complete,"levels":levels,"analysis":summary,"full_day_refinements":refinements,
         "previous_dt2_5_pair_parity":parity,"new_full_days":12,"elapsed_s":start.elapsed().as_secs_f64()});
     write(&out.join("campaign.json"), &result)?;
@@ -546,6 +641,49 @@ pub(super) fn run(a: &[String]) -> R<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn causal_contract_is_explicit_and_frozen() {
+        let old = format!("{};mm=original", CandidateSpec::LEGACY_CANONICAL);
+        let candidate = CandidateSpec::from_source(&old, None).unwrap();
+        assert_eq!(candidate.launch(), CandidateSpec::SHORT);
+        assert!(candidate.canonical().contains(";source=causal;"));
+        assert!(CandidateSpec::from_source(&old, Some(candidate.canonical())).is_ok());
+        for bad in [
+            SPEC.to_owned(),
+            format!("{};w=6", CandidateSpec::SHORT),
+            format!("{};mm=untrusted", CandidateSpec::SHORT),
+            CandidateSpec::SHORT.replace("source=causal", "source=weighted"),
+        ] {
+            assert!(CandidateSpec::from_source(&old, Some(&bad)).is_err());
+        }
+        assert!(CandidateSpec::from_source(&old.replace("w=5", "w=6"), None).is_err());
+    }
+    #[test]
+    fn legacy_reader_does_not_admit_candidate_law() {
+        let old = format!("{};mm=old", CandidateSpec::LEGACY_CANONICAL);
+        let candidate = CandidateSpec::from_source(&old, None).unwrap();
+        let actual = format!("{};mm=new", candidate.canonical());
+        assert!(!matches_run_spec(
+            &actual,
+            &old,
+            &ExpectedRunSpec::LegacySource
+        ));
+        assert!(matches_run_spec(
+            &actual,
+            &old,
+            &ExpectedRunSpec::Candidate(&candidate)
+        ));
+        assert!(!matches_run_spec(
+            &old,
+            &old,
+            &ExpectedRunSpec::Candidate(&candidate)
+        ));
+        assert!(matches_run_spec(
+            &old.replace(";mm=old", ";mm=new"),
+            &old,
+            &ExpectedRunSpec::LegacySource
+        ));
+    }
     #[test]
     fn certified_intervals_retain_ties_and_unknown_feasibility() {
         let v = json!([{"y":10,"error":2,"certified_feasible":true},{"y":13,"error":1,"certified_feasible":false},{"y":14,"error":1,"certified_feasible":true}]);
