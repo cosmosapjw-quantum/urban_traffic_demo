@@ -1,0 +1,44 @@
+{
+  "schema": "metroflow-q04-assigned-verification-launch-v1",
+  "checked_utc": "2026-12-04 13:47:21 UTC",
+  "operation": "full-q04-verify slow",
+  "status": "ready_for_authorized_native_launch",
+  "case": "valley_weekday_s7",
+  "job": "long_valley",
+  "law": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors",
+  "law_binding": "Native full_verify::slow and compare_slow_resume use GROWTH_SPEC; both retained epoch10 and epoch11 ENGINE argv independently match this law plus their own MM path. Witness ROAD_SPEC is not used.",
+  "validator": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+    "sha256": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5"
+  },
+  "original_bins": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+  "original_controller_sha256": "7c9df1d27bda0bb954d637d7aa2590453fb0c57c6053422d0ebbaadd0ac099c9",
+  "engine_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad",
+  "contract_sha256": "5d04d13a1bbb777b29f090d684650edff30b1f5e8dcd027ee866a3d2ddeb2556",
+  "envelope_sha256": "21003caa23f2ef4399f4928ec203aecdf0aa761148110ae2d4c361a1b3075865",
+  "saved": {
+    "epoch": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_10",
+    "update_index": 10,
+    "native_epoch": 13,
+    "checkpoint_sha256": "46d5ba0515522d97873989fe0ddf15892f83bf15e943ccf47b8fcba55ae71177",
+    "receipt_sha256": "2c79415dbadb24cd7db724cde0bc0b0fc8d63361f8abb837e71144d2012299f2"
+  },
+  "uninterrupted": {
+    "epoch": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_11",
+    "update_index": 11,
+    "native_epoch": 14,
+    "checkpoint_sha256": "d04dce37eeb53f588040756abf3374d3224be7a513a29558ebfbed18af20fe80",
+    "receipt_sha256": "fa571c4be115e2274a6620e477d4f14158b2e6ca9264327a7f80bb4119ede5d1"
+  },
+  "output_dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/slow_restart_v2",
+  "outside_controller_prefix": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/slow_restart_v2.controller",
+  "physical_admission": {
+    "implementation": "existing native Runner/physical_slots",
+    "lock_dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/physical_slots",
+    "max_simultaneous": 2,
+    "per_child_wall_limit_s": 7200,
+    "per_child_address_space_bytes": 8589934592,
+    "rayon_num_threads": 1
+  },
+  "full_q04_completion": false
+}

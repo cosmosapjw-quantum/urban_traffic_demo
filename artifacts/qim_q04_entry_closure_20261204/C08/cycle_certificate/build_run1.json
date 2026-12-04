@@ -1,0 +1,48 @@
+{
+  "schema": "q04-c08-cycle-diagnostic-build-run-v1",
+  "compiler": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1\n",
+  "compile_argv": [
+    "rustc",
+    "--edition=2021",
+    "-C",
+    "opt-level=1",
+    "-L",
+    "dependency=/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/deps",
+    "--extern",
+    "serde=/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/deps/libserde-c2dc1c30b5bab44a.rlib",
+    "--extern",
+    "serde_json=/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/deps/libserde_json-16adf4662d417fa9.rlib",
+    "--extern",
+    "sha2=/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/deps/libsha2-198f22186365b414.rlib",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/cycle_check.rs",
+    "-o",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/cycle_check"
+  ],
+  "source_and_dependency_sha256": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/cycle_check.rs": "038b5d4857442aa212ccd0f5d4dd60a946dd6c46a33e693e6bbd702a950f7923",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/Cargo.lock": "0c8ae646f5613227d63a45bc25ed1b16998bc14385de125dfaf8e07444d1fb24",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/Cargo.toml": "bd5741223e22d5372048dbb554c1b991cb352b69609fc69542dc448024e547de",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-run": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_response.rs": "3df14cba85af95816dfb48e3d89c4e5e4f00348772af42b103820f22c16a88cc",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/transfer.rs": "7b2015bb039e41bea4079c24c1ac58b1b53c3901467cc4cb93f97c6359c2c896",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/strict_json.rs": "d7b280b1c6611a8b379047c90af471593c14d3bd9b8a41f8c98ef0ee202720f5",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/v1_qim_engine.rs": "c65967b398811271eee23733338db5624e65cf184105f89615c5182a113720c1",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/v1_qim_mm.rs": "eb1790954bde5cd6c2b0285460f1d89e81d4cdd271f8f38a8b3242177cb5fab1",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/v1_calendar.rs": "bdb491e80999769b46847fa13bd45a3481bbb546b2e213a19d734d368bf580f3",
+    "/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/deps/libserde-c2dc1c30b5bab44a.rlib": "429d9737e8553094683e971cec0199571696b65912d09e41cd44d7901e7c00f0",
+    "/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/deps/libserde_json-16adf4662d417fa9.rlib": "a0d6a755c6ebffd56ae9bf7bc25997ba63860d9566b1795b36cd7bdaa4fb4ee9",
+    "/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/deps/libsha2-198f22186365b414.rlib": "9a713bd343a272d64664587d5867410f1cc6ed7b879a53cf7acae1857d571e71"
+  },
+  "started_utc": "2026-12-04T13:56:14.967958+00:00",
+  "new_physical_processes": 0,
+  "build_exit": 0,
+  "binary_sha256": "8824483ce5520bda7ac398f970d94df25dfca32663fb737e8b5e59c646aea915",
+  "run_argv": [
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/cycle_check",
+    "8"
+  ],
+  "run_exit": 0,
+  "result_sha256": "b3e045b745d6748a5b4bd5101f173e382af942dead6c4c78a991bdd549dadbdd",
+  "all_build_inputs_unchanged": true,
+  "finished_utc": "2026-12-04T13:56:17.854297+00:00"
+}

@@ -1,0 +1,931 @@
+{
+  "back_image": {
+    "hi": {
+      "bits": "3fc337eb87b0a7ae",
+      "value": 0.1501440441655268
+    },
+    "lo": {
+      "bits": "3fc337e387b0a7ae",
+      "value": 0.15014309049121038
+    },
+    "quota_hi": 15465,
+    "quota_lo": 15465
+  },
+  "consumed_files": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/full_q04_contract_v2.json": "5d04d13a1bbb777b29f090d684650edff30b1f5e8dcd027ee866a3d2ddeb2556",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_response.rs": "3df14cba85af95816dfb48e3d89c4e5e4f00348772af42b103820f22c16a88cc",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/transfer.rs": "7b2015bb039e41bea4079c24c1ac58b1b53c3901467cc4cb93f97c6359c2c896",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/v1_calendar.rs": "bdb491e80999769b46847fa13bd45a3481bbb546b2e213a19d734d368bf580f3",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/v1_qim_engine.rs": "c65967b398811271eee23733338db5624e65cf184105f89615c5182a113720c1",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/v1_qim_mm.rs": "eb1790954bde5cd6c2b0285460f1d89e81d4cdd271f8f38a8b3242177cb5fab1",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_0/balanced/manifest.json": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_0/balanced/mm.json": "1c7d544e9b7afe6638a1172b1cea759b0cbe6f1ae95b3e62a09b09bce88f48d2",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_0/checkpoint.json": "693df55a1c6054063c1bd9e35ff022fb61a5ddd161bb2efd36b0c60a3a3699e2",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_0/day/access_0.json": "1ad09b8aa99ad5ea4e2c9e323031dfe53601937be542ae481e57e71ac0ae58aa",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_0/day/day.json": "1a1ad521e46b795e63ba60d3cbb6c2638755a919216b447440680033263eca08",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_0/day/run.execution.json": "4c7e8a92ec6834e805ae1c8995b21519a8ad7fbfc02ef7a37452c129c922ee81",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_0/receipt.json": "2ff30f020f78421004f9bf06636e47fee07e84b4d14a04c331be48e3ea001670",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_1/balanced/manifest.json": "8b3313242ba71f7912708fd0110544dd01b99c822c4be5323f543e0db36e0229",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_1/balanced/mm.json": "5be7f5f9474dccf05c3db54ae745b236a6f96962cee1b7f664fe5b9d5df9466c",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_1/checkpoint.json": "f62ee89c218fc8737b19c8dcae0bcb42edb87d10f2bf83f50322311e59d54c82",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_1/day/access_0.json": "ba3a48b8c90581fd5c40c745a97338675386c821b6b6b433b21524c95006f4a5",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_1/day/day.json": "60e8a6372c649dc588a5666d4f7b29a42e130affc17da1a4292f0b8eee3ca63f",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_1/day/run.execution.json": "1896f52b90718494752b306432fc2abb330c5bab174be6f411c2bb01ab9076d1",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_1/receipt.json": "71a87babed196adfe62464e7e07b54af8f3d874edc7aecc115781a58fa0cd1a1",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_2/balanced/manifest.json": "2f9e059488334148fe8fc6d5e4e12492d731dd19b28155ef19d3080990cf901d",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_2/balanced/mm.json": "7d202c48411093464e777d939d833c09117d603385d576e207d2040fddfb3233",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_2/checkpoint.json": "31b5ef166156da46ebdd6e077ede35a858dd6042235fe8fc3487230ffa3993a7",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_2/day/access_0.json": "98522a6172c0d3b66e6cf3a546bd5a590f6f91ac280b1ce1ff3cd56808c86868",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_2/day/day.json": "9050c46f103ee54758ee03dd177ef5d082b61e2b2de64dd6a3a7a684ef50b98e",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_2/day/run.execution.json": "01829fbd868480d985514ba0e3d5a5c12cdad70a20b4714da0aeb3b306a03424",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_2/receipt.json": "5c815ff37519882f7c112c35b36fc94665ef1a8a7e4f2198862e0deabc3f3ca2",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_3/balanced/manifest.json": "818153a79a814c4ee7332164a11946c7b399a79d4a01fc9e225e2dd2afeab883",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_3/balanced/mm.json": "86809fef129a2a57fe2640e663fb1ab8d2ec2dfc9aa89c6ac84379031ab99f60",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_3/checkpoint.json": "b24bc3842a3d10f285a59f07acce236431fcca1627cd4cfdc5655b2927396a1c",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_3/day/access_0.json": "7ada9f332095d0bdce1ab0aa1926022b7284726f55120a9470f547edfd19be07",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_3/day/day.json": "499a595f8e0bb947434dba14a761fc55f268f02c830aaac07f5aea565e09b462",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_3/day/run.execution.json": "e5026a17745a57fb39955b9617568d6343028493d8df03788126a5668c5d591d",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_3/receipt.json": "7183b78b0f8019526ba9458c33293bd8831fcc0224eec9b3a609809548f0b87a",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_4/balanced/manifest.json": "4ca08653c5857bbfddaca9a67012819ac77a541109f2f7a237847f5baa9b857e",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_4/balanced/mm.json": "8a87a2ea2b16355f3e14f0ef7b826f31c455ee2f222f4e93cf3925986754ffc4",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_4/checkpoint.json": "ca7fbff6bc2f4a7098c148a326a2851c9a393ffb3ded38bcfdeb5c590a958c87",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_4/day/access_0.json": "2e78b1b5de5de2920645e5d5a64d5746a128b61ed5c066e5a0d52aed34af7b5f",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_4/day/day.json": "72c6f716c2d7a5865ac6651d479f04519e285c72fb7b6768625924ba94db452f",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_4/day/run.execution.json": "2b1fef59bc16be7ae832a3db6b0ad24771550986c35e7cb6d0ed5484ad93670c",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_4/receipt.json": "85afea463661abae1446f03312422820ea2ace64768f0fcc6cbc43e7d7106d9e",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_5/balanced/manifest.json": "818153a79a814c4ee7332164a11946c7b399a79d4a01fc9e225e2dd2afeab883",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_5/balanced/mm.json": "826d7f0675120fbb07f6b7a815d752870752625c5793fdaa9c06a7fe95787528",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_5/checkpoint.json": "b654435029ec9e2ffd99fdd1721a3dd41f079b684c09bbd7f9b36f69ad1d8c2e",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_5/day/access_0.json": "c7242f0a32cafae76f674a3f7ed94fd9c623488152fd039f7ae9be8da5bae6e6",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_5/day/day.json": "99ac359f7a09ae126352765d93eecb5b8e4062f8cb06372d459b4585fef779d7",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_5/day/run.execution.json": "1a1ea6d50c8e2453a96c241ea5075d0d1bad6971b3e61261a2bd7376c3bba74e",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_5/receipt.json": "4ecc5b312546c40a0f651b005c86f435efbf380b37bb7f4c64d5e355c98c877e",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_6/balanced/manifest.json": "4ca08653c5857bbfddaca9a67012819ac77a541109f2f7a237847f5baa9b857e",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_6/balanced/mm.json": "78f6ba1834cb7c88c98cd39aec4ac2b3cf999addcb9ac6a5e2ce754a9c77402f",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_6/checkpoint.json": "f1ca3fb7813419416c6c7f7b948aa4805965cccca3d4bc7644b68d950fdb1731",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_6/day/access_0.json": "31f42c5bd4166b13de1923460e6804f7fe91b5a8e39c30f4690c5e488f4d6a64",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_6/day/day.json": "6d82933694644c9dc87d18f985f947162c5f275f257cf5347e135586c36bfdf3",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_6/day/run.execution.json": "60393c42054465aef2c7008dd46e3465109d763a0774d99e0d8f32f82c4f785d",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_6/receipt.json": "dae748ee8b18d16dc94f2895ff0c9fafb570b76b6203830bb7c3b87352305e19",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_7/balanced/manifest.json": "818153a79a814c4ee7332164a11946c7b399a79d4a01fc9e225e2dd2afeab883",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_7/balanced/mm.json": "80861c34dc8bdea85782f11028999bca9c4d919b90b58d53f0957c5ec2de3eee",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_7/checkpoint.json": "933ff21f6875e727c3ebda67ee1e9afc7990e89b3018d83870b188065277cc5f",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_7/day/access_0.json": "b6bebe68a69c297cedfcee3d0ea8b0f9a6760708f95872a25ed003a93d038116",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_7/day/day.json": "bb46d7fbb88d6b7a56e342f1b703622b2df8f4911a64a515a4e61e10c3b7d48f",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_7/day/run.execution.json": "1804ddf92e015511191791fc2df884cff607c33745fcc18e3d716c572c7f2d14",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_7/receipt.json": "b1883cf2724007e5be57b5a960bcb210b110d6ef5495fd875f0c3bf6b3942d89",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_8/balanced/manifest.json": "4ca08653c5857bbfddaca9a67012819ac77a541109f2f7a237847f5baa9b857e",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_8/balanced/mm.json": "0d2b60f395b12b9dc1d9cd7f936e79855849333a4905aaf7025b86b533315472",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_8/checkpoint.json": "09062835035313a9be328d03db2259ac8a71a2db0e5b52ef7f23134c380db520",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_8/day/access_0.json": "62c93d1541b69ee15a044dbc0fb865c31803d03bd7e4677e743bc2391dd15b01",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_8/day/day.json": "cb2b41df34157b320c5b265bca7499024af766c3ea155afcaa38b638fdc17f65",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_8/day/run.execution.json": "70584a6aa582a3ccbd8d1c1beb63c3eb60b92a9818af9f9dae5ede6ea0ed4c88",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_8/receipt.json": "c7ed4cd3caa5482d317d14b678a7bd8ed0932cd26415e61b1cc1de0dfb25e258"
+  },
+  "endpoint_checks": {
+    "a_quota": true,
+    "actual_observed_rates_inside": true,
+    "b_quota": true,
+    "back_image_subset_a": true,
+    "full_endpoint_reconstruction": true
+  },
+  "endpoint_reconstructions": [
+    {
+      "all_mm_except_response_and_identity_equal": true,
+      "complete_manifest_equal": true,
+      "decoded_mm_equal": true,
+      "from": 3,
+      "next_rate": {
+        "bits": "3fc336f6879a5710",
+        "value": 0.15011483784899626
+      },
+      "physical_input_reconstructed": true,
+      "prior_rate": {
+        "bits": "3fc337d742cdb38e",
+        "value": 0.15014162790194202
+      },
+      "to_input": 4,
+      "transfer": {
+        "T_new": 3.241851231905457e-12,
+        "T_old": 3.241851231905457e-12,
+        "coarse_bound": 0.0,
+        "mandatory_quota_mode": "q04-rounded-aggregate-v1",
+        "population_after": 103000.0,
+        "population_before": 103000.0,
+        "rate_after": 0.15011483784899626,
+        "rate_before": 0.15014162790194202,
+        "row_bound": 0.0,
+        "school": 5150.0,
+        "school_continuous": 5150.0,
+        "school_quantization_delta": 0.0,
+        "service": 15462.0,
+        "service_cap_loss": 0.0,
+        "service_continuous": 15461.828298446615,
+        "service_mechanical_delta": 0.0,
+        "service_quantization_delta": 0.1717015533849917,
+        "service_rate_delta": -3.0,
+        "service_requested": 15462.0,
+        "service_requested_continuous": 15461.828298446615,
+        "service_total_delta": -3.0,
+        "stock": 40000.0,
+        "transferred_rows": 654,
+        "work": 40000.0,
+        "work_continuous": 40000.0,
+        "work_quantization_delta": 0.0
+      }
+    },
+    {
+      "all_mm_except_response_and_identity_equal": true,
+      "complete_manifest_equal": true,
+      "decoded_mm_equal": true,
+      "from": 3,
+      "next_rate": {
+        "bits": "3fc33706879a5710",
+        "value": 0.15011674519762908
+      },
+      "physical_input_reconstructed": true,
+      "prior_rate": {
+        "bits": "3fc337f742cdb38e",
+        "value": 0.15014544259920765
+      },
+      "to_input": 4,
+      "transfer": {
+        "T_new": 3.241851231905457e-12,
+        "T_old": 3.241851231905457e-12,
+        "coarse_bound": 0.0,
+        "mandatory_quota_mode": "q04-rounded-aggregate-v1",
+        "population_after": 103000.0,
+        "population_before": 103000.0,
+        "rate_after": 0.15011674519762908,
+        "rate_before": 0.15014544259920765,
+        "row_bound": 0.0,
+        "school": 5150.0,
+        "school_continuous": 5150.0,
+        "school_quantization_delta": 0.0,
+        "service": 15462.0,
+        "service_cap_loss": 0.0,
+        "service_continuous": 15462.024755355795,
+        "service_mechanical_delta": 0.0,
+        "service_quantization_delta": -0.024755355794695788,
+        "service_rate_delta": -3.0,
+        "service_requested": 15462.0,
+        "service_requested_continuous": 15462.024755355795,
+        "service_total_delta": -3.0,
+        "stock": 40000.0,
+        "transferred_rows": 654,
+        "work": 40000.0,
+        "work_continuous": 40000.0,
+        "work_quantization_delta": 0.0
+      }
+    },
+    {
+      "all_mm_except_response_and_identity_equal": true,
+      "complete_manifest_equal": true,
+      "decoded_mm_equal": true,
+      "from": 4,
+      "next_rate": {
+        "bits": "3fc337e387b0a7ae",
+        "value": 0.15014309049121038
+      },
+      "physical_input_reconstructed": true,
+      "prior_rate": {
+        "bits": "3fc336f6879a5710",
+        "value": 0.15011483784899626
+      },
+      "to_input": 3,
+      "transfer": {
+        "T_new": 3.241851231905457e-12,
+        "T_old": 3.241851231905457e-12,
+        "coarse_bound": 0.0,
+        "mandatory_quota_mode": "q04-rounded-aggregate-v1",
+        "population_after": 103000.0,
+        "population_before": 103000.0,
+        "rate_after": 0.15014309049121038,
+        "rate_before": 0.15011483784899626,
+        "row_bound": 0.0,
+        "school": 5150.0,
+        "school_continuous": 5150.0,
+        "school_quantization_delta": 0.0,
+        "service": 15465.0,
+        "service_cap_loss": 0.0,
+        "service_continuous": 15464.73832059467,
+        "service_mechanical_delta": 0.0,
+        "service_quantization_delta": 0.2616794053301419,
+        "service_rate_delta": 3.0,
+        "service_requested": 15465.0,
+        "service_requested_continuous": 15464.73832059467,
+        "service_total_delta": 3.0,
+        "stock": 40000.0,
+        "transferred_rows": 654,
+        "work": 40000.0,
+        "work_continuous": 40000.0,
+        "work_quantization_delta": 0.0
+      }
+    },
+    {
+      "all_mm_except_response_and_identity_equal": true,
+      "complete_manifest_equal": true,
+      "decoded_mm_equal": true,
+      "from": 4,
+      "next_rate": {
+        "bits": "3fc337eb87b0a7ae",
+        "value": 0.1501440441655268
+      },
+      "physical_input_reconstructed": true,
+      "prior_rate": {
+        "bits": "3fc33706879a5710",
+        "value": 0.15011674519762908
+      },
+      "to_input": 3,
+      "transfer": {
+        "T_new": 3.241851231905457e-12,
+        "T_old": 3.241851231905457e-12,
+        "coarse_bound": 0.0,
+        "mandatory_quota_mode": "q04-rounded-aggregate-v1",
+        "population_after": 103000.0,
+        "population_before": 103000.0,
+        "rate_after": 0.1501440441655268,
+        "rate_before": 0.15011674519762908,
+        "row_bound": 0.0,
+        "school": 5150.0,
+        "school_continuous": 5150.0,
+        "school_quantization_delta": 0.0,
+        "service": 15465.0,
+        "service_cap_loss": 0.0,
+        "service_continuous": 15464.83654904926,
+        "service_mechanical_delta": 0.0,
+        "service_quantization_delta": 0.16345095074029814,
+        "service_rate_delta": 3.0,
+        "service_requested": 15465.0,
+        "service_requested_continuous": 15464.83654904926,
+        "service_total_delta": 3.0,
+        "stock": 40000.0,
+        "transferred_rows": 654,
+        "work": 40000.0,
+        "work_continuous": 40000.0,
+        "work_quantization_delta": 0.0
+      }
+    }
+  ],
+  "eventual_exact_native_two_cycle": {
+    "a": {
+      "bits": "3fc337e79ea6f90e",
+      "value": 0.1501435780209665
+    },
+    "b": {
+      "bits": "3fc336feb586f9d0",
+      "value": 0.1501158129085085
+    },
+    "exact_two_step_fixed_bits": true,
+    "one_step_quotas": [
+      15465,
+      15462
+    ],
+    "two_step": 20
+  },
+  "first_observed_cycle_epoch": 3,
+  "frozen_contract_sha256": "5d04d13a1bbb777b29f090d684650edff30b1f5e8dcd027ee866a3d2ddeb2556",
+  "interval_a": {
+    "hi": {
+      "bits": "3fc337f742cdb38e",
+      "value": 0.15014544259920765
+    },
+    "lo": {
+      "bits": "3fc337d742cdb38e",
+      "value": 0.15014162790194202
+    },
+    "quota_hi": 15465,
+    "quota_lo": 15465
+  },
+  "interval_b": {
+    "hi": {
+      "bits": "3fc33706879a5710",
+      "value": 0.15011674519762908
+    },
+    "lo": {
+      "bits": "3fc336f6879a5710",
+      "value": 0.15011483784899626
+    },
+    "quota_hi": 15462,
+    "quota_lo": 15462
+  },
+  "local_physical_input_cycle_certified": true,
+  "native_scalar_tail_first8": [
+    {
+      "a": {
+        "bits": "3fc337d742cdb38e",
+        "value": 0.15014162790194202
+      },
+      "b": {
+        "bits": "3fc336f6879a5710",
+        "value": 0.15011483784899626
+      },
+      "next_a": {
+        "bits": "3fc337e387b0a7ae",
+        "value": 0.15014309049121038
+      },
+      "two_step": 1
+    },
+    {
+      "a": {
+        "bits": "3fc337e387b0a7ae",
+        "value": 0.15014309049121038
+      },
+      "b": {
+        "bits": "3fc336fcaa0bd120",
+        "value": 0.15011556914363045
+      },
+      "next_a": {
+        "bits": "3fc337e698e964b6",
+        "value": 0.15014345613852748
+      },
+      "two_step": 2
+    },
+    {
+      "a": {
+        "bits": "3fc337e698e964b6",
+        "value": 0.15014345613852748
+      },
+      "b": {
+        "bits": "3fc336fe32a82fa4",
+        "value": 0.150115751967289
+      },
+      "next_a": {
+        "bits": "3fc337e75d3793f8",
+        "value": 0.15014354755035675
+      },
+      "two_step": 3
+    },
+    {
+      "a": {
+        "bits": "3fc337e75d3793f8",
+        "value": 0.15014354755035675
+      },
+      "b": {
+        "bits": "3fc336fe94cf4746",
+        "value": 0.15011579767320365
+      },
+      "next_a": {
+        "bits": "3fc337e78e4b1fc8",
+        "value": 0.15014357040331405
+      },
+      "two_step": 4
+    },
+    {
+      "a": {
+        "bits": "3fc337e78e4b1fc8",
+        "value": 0.15014357040331405
+      },
+      "b": {
+        "bits": "3fc336fead590d2e",
+        "value": 0.1501158090996823
+      },
+      "next_a": {
+        "bits": "3fc337e79a9002bc",
+        "value": 0.15014357611655338
+      },
+      "two_step": 5
+    },
+    {
+      "a": {
+        "bits": "3fc337e79a9002bc",
+        "value": 0.15014357611655338
+      },
+      "b": {
+        "bits": "3fc336feb37b7ea8",
+        "value": 0.15011581195630197
+      },
+      "next_a": {
+        "bits": "3fc337e79da13b7a",
+        "value": 0.15014357754486324
+      },
+      "two_step": 6
+    },
+    {
+      "a": {
+        "bits": "3fc337e79da13b7a",
+        "value": 0.15014357754486324
+      },
+      "b": {
+        "bits": "3fc336feb5041b06",
+        "value": 0.15011581267045687
+      },
+      "next_a": {
+        "bits": "3fc337e79e6589a8",
+        "value": 0.15014357790194066
+      },
+      "two_step": 7
+    },
+    {
+      "a": {
+        "bits": "3fc337e79e6589a8",
+        "value": 0.15014357790194066
+      },
+      "b": {
+        "bits": "3fc336feb566421e",
+        "value": 0.1501158128489956
+      },
+      "next_a": {
+        "bits": "3fc337e79e969d34",
+        "value": 0.15014357799121003
+      },
+      "two_step": 8
+    }
+  ],
+  "native_targets": {
+    "a_cost": {
+      "bits": "408d6faeb55b97d1",
+      "value": 941.9603068500238
+    },
+    "a_target": {
+      "bits": "3fc33615cc66fa93",
+      "value": 0.15008804779605053
+    },
+    "b_cost": {
+      "bits": "408cfb397f2c61d0",
+      "value": 927.4030745951986
+    },
+    "b_target": {
+      "bits": "3fc338d087c6f84b",
+      "value": 0.15017134313342448
+    }
+  },
+  "new_physical_processes": 0,
+  "no_campaign_memoization_authorization": true,
+  "observations": [
+    {
+      "dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_0",
+      "metrics": {
+        "car_vehicles_offered": 92714,
+        "cargo_delivered_kg": 998.8250000000005,
+        "cargo_requested_kg": 998.825,
+        "completed": 60418,
+        "completed_car_crossing_use": 7318,
+        "requested": 60599,
+        "road_vehicles_offered": 109308,
+        "road_wait_vehicle_s": 2132040.4127534474,
+        "service_cost_s": 920.5412990805521,
+        "service_requested": 15450,
+        "source_hold_vehicle_s": 150841.91818111992,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 181,
+        "unsupported": 0,
+        "work_cost_s": 913.7801219840024,
+        "work_requested": 40009
+      },
+      "n": 0,
+      "native_cost": {
+        "bits": "408cc454949cc29c",
+        "value": 920.5412990805521
+      },
+      "q": 15450,
+      "r": {
+        "bits": "3fc3333333333333",
+        "value": 0.15
+      },
+      "source": {
+        "access_sha256": "1ad09b8aa99ad5ea4e2c9e323031dfe53601937be542ae481e57e71ac0ae58aa",
+        "day_sha256": "1a1ad521e46b795e63ba60d3cbb6c2638755a919216b447440680033263eca08",
+        "manifest_sha256": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306",
+        "mm_identity": "7e907bc5106e723769a00ab178a26fdbf8ad0ff48d1cae3fe2553cfe2de47943",
+        "mm_sha256": "1c7d544e9b7afe6638a1172b1cea759b0cbe6f1ae95b3e62a09b09bce88f48d2",
+        "schedule_identity": "309e58a58e27370e57c3e3332de3f1c659b2c1eb3b74ce2c110f9103d14f0625",
+        "static_identity": "aaebc3c3e113cee69507b6ca6f63e2d0f72a28543a53dafc4e5b0154856dc93d"
+      }
+    },
+    {
+      "dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_1",
+      "metrics": {
+        "car_vehicles_offered": 92732,
+        "cargo_delivered_kg": 998.8250000000004,
+        "cargo_requested_kg": 998.825,
+        "completed": 60418,
+        "completed_car_crossing_use": 7455,
+        "requested": 60612,
+        "road_vehicles_offered": 109326,
+        "road_wait_vehicle_s": 2012973.0996739618,
+        "service_cost_s": 912.5192756763536,
+        "service_requested": 15467,
+        "source_hold_vehicle_s": 150683.3363153221,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 194,
+        "unsupported": 0,
+        "work_cost_s": 941.9097211936577,
+        "work_requested": 39989
+      },
+      "n": 1,
+      "native_cost": {
+        "bits": "408c84277a017c60",
+        "value": 912.5192756763536
+      },
+      "q": 15461,
+      "r": {
+        "bits": "3fc336a68b2ced07",
+        "value": 0.15010530276945408
+      },
+      "source": {
+        "access_sha256": "ba3a48b8c90581fd5c40c745a97338675386c821b6b6b433b21524c95006f4a5",
+        "day_sha256": "60e8a6372c649dc588a5666d4f7b29a42e130affc17da1a4292f0b8eee3ca63f",
+        "manifest_sha256": "8b3313242ba71f7912708fd0110544dd01b99c822c4be5323f543e0db36e0229",
+        "mm_identity": "a86b2227e33cdbda838fe809112528303eef9a37cf1d971f3fe4234dd202bedb",
+        "mm_sha256": "5be7f5f9474dccf05c3db54ae745b236a6f96962cee1b7f664fe5b9d5df9466c",
+        "schedule_identity": "7ea1cc056bcb0cf8ff6fbfe3473999f5b555a48437ed34f32c759c54b91c8699",
+        "static_identity": "2d87bed615001cfe9319d530786f846057de33524fcf8c98afa8c67f26ed6fac"
+      }
+    },
+    {
+      "dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_2",
+      "metrics": {
+        "car_vehicles_offered": 92744,
+        "cargo_delivered_kg": 998.8250000000006,
+        "cargo_requested_kg": 998.825,
+        "completed": 60410,
+        "completed_car_crossing_use": 7023,
+        "requested": 60619,
+        "road_vehicles_offered": 109338,
+        "road_wait_vehicle_s": 2410140.4642999764,
+        "service_cost_s": 939.4605710590241,
+        "service_requested": 15463,
+        "source_hold_vehicle_s": 150798.0585316825,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 209,
+        "unsupported": 0,
+        "work_cost_s": 957.5880183470779,
+        "work_requested": 40007
+      },
+      "n": 2,
+      "native_cost": {
+        "bits": "408d5baf3fe11ff1",
+        "value": 939.4605710590241
+      },
+      "q": 15469,
+      "r": {
+        "bits": "3fc33920bd132586",
+        "value": 0.15018090469520134
+      },
+      "source": {
+        "access_sha256": "98522a6172c0d3b66e6cf3a546bd5a590f6f91ac280b1ce1ff3cd56808c86868",
+        "day_sha256": "9050c46f103ee54758ee03dd177ef5d082b61e2b2de64dd6a3a7a684ef50b98e",
+        "manifest_sha256": "2f9e059488334148fe8fc6d5e4e12492d731dd19b28155ef19d3080990cf901d",
+        "mm_identity": "c4ae6b2322f7a0c7964fc29f1eeb8fa43b0c5da909cf49f2d799e3cfebd7b0c0",
+        "mm_sha256": "7d202c48411093464e777d939d833c09117d603385d576e207d2040fddfb3233",
+        "schedule_identity": "7364d155e90bbbcbb7aeb0a5a5045c85f1462be5ca1170207c1d26690d52ca52",
+        "static_identity": "a8fbeb95c35fa6d58f52e3a5d6111e3e4896c37e70dbefb68215c40c54d86a20"
+      }
+    },
+    {
+      "dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_3",
+      "metrics": {
+        "car_vehicles_offered": 92738,
+        "cargo_delivered_kg": 998.8250000000004,
+        "cargo_requested_kg": 998.825,
+        "completed": 60413,
+        "completed_car_crossing_use": 7347,
+        "requested": 60615,
+        "road_vehicles_offered": 109332,
+        "road_wait_vehicle_s": 2195899.8256269,
+        "service_cost_s": 941.9603068500238,
+        "service_requested": 15472,
+        "source_hold_vehicle_s": 150331.55813344693,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 202,
+        "unsupported": 0,
+        "work_cost_s": 947.5545082397501,
+        "work_requested": 40001
+      },
+      "n": 3,
+      "native_cost": {
+        "bits": "408d6faeb55b97d1",
+        "value": 941.9603068500238
+      },
+      "q": 15465,
+      "r": {
+        "bits": "3fc337d742cdb38e",
+        "value": 0.15014162790194202
+      },
+      "source": {
+        "access_sha256": "7ada9f332095d0bdce1ab0aa1926022b7284726f55120a9470f547edfd19be07",
+        "day_sha256": "499a595f8e0bb947434dba14a761fc55f268f02c830aaac07f5aea565e09b462",
+        "manifest_sha256": "818153a79a814c4ee7332164a11946c7b399a79d4a01fc9e225e2dd2afeab883",
+        "mm_identity": "13183bc5a5b3850281b20052fb8c0bf5746f41d7c3efd5cc70fb3baf18f6911a",
+        "mm_sha256": "86809fef129a2a57fe2640e663fb1ab8d2ec2dfc9aa89c6ac84379031ab99f60",
+        "schedule_identity": "560765a3b12f614c038c585f6f3c989ac87035932df37f872bb44e4e11217f85",
+        "static_identity": "23348ecc7e8f6f61f2ccbe35ddcc33de015fc8696f9ca5ff8a7318e6361f70aa"
+      }
+    },
+    {
+      "dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_4",
+      "metrics": {
+        "car_vehicles_offered": 92732,
+        "cargo_delivered_kg": 998.8250000000005,
+        "cargo_requested_kg": 998.825,
+        "completed": 60404,
+        "completed_car_crossing_use": 6939,
+        "requested": 60612,
+        "road_vehicles_offered": 109326,
+        "road_wait_vehicle_s": 2306229.8393381066,
+        "service_cost_s": 927.4030745951986,
+        "service_requested": 15476,
+        "source_hold_vehicle_s": 151196.103939364,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 208,
+        "unsupported": 0,
+        "work_cost_s": 959.5174767592241,
+        "work_requested": 40003
+      },
+      "n": 4,
+      "native_cost": {
+        "bits": "408cfb397f2c61d0",
+        "value": 927.4030745951986
+      },
+      "q": 15462,
+      "r": {
+        "bits": "3fc336f6879a5710",
+        "value": 0.15011483784899626
+      },
+      "source": {
+        "access_sha256": "2e78b1b5de5de2920645e5d5a64d5746a128b61ed5c066e5a0d52aed34af7b5f",
+        "day_sha256": "72c6f716c2d7a5865ac6651d479f04519e285c72fb7b6768625924ba94db452f",
+        "manifest_sha256": "4ca08653c5857bbfddaca9a67012819ac77a541109f2f7a237847f5baa9b857e",
+        "mm_identity": "a472e76be94fc5fc0f9fd7087a78505e0367af66bb0af21493f1c567ac0c97c9",
+        "mm_sha256": "8a87a2ea2b16355f3e14f0ef7b826f31c455ee2f222f4e93cf3925986754ffc4",
+        "schedule_identity": "27f3e26a9c305cbf343de5d064c811c2fd7b4260e71be5cb59905894df0293ec",
+        "static_identity": "852fecbb991a2ff4f1de833ad8ad4124e7862c647512b1f8d8dec81cbb37226a"
+      }
+    },
+    {
+      "dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_5",
+      "metrics": {
+        "car_vehicles_offered": 92738,
+        "cargo_delivered_kg": 998.8250000000004,
+        "cargo_requested_kg": 998.825,
+        "completed": 60413,
+        "completed_car_crossing_use": 7347,
+        "requested": 60615,
+        "road_vehicles_offered": 109332,
+        "road_wait_vehicle_s": 2195899.8256269,
+        "service_cost_s": 941.9603068500238,
+        "service_requested": 15472,
+        "source_hold_vehicle_s": 150331.55813344693,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 202,
+        "unsupported": 0,
+        "work_cost_s": 947.5545082397501,
+        "work_requested": 40001
+      },
+      "n": 5,
+      "native_cost": {
+        "bits": "408d6faeb55b97d1",
+        "value": 941.9603068500238
+      },
+      "q": 15465,
+      "r": {
+        "bits": "3fc337e387b0a7ae",
+        "value": 0.15014309049121038
+      },
+      "source": {
+        "access_sha256": "c7242f0a32cafae76f674a3f7ed94fd9c623488152fd039f7ae9be8da5bae6e6",
+        "day_sha256": "99ac359f7a09ae126352765d93eecb5b8e4062f8cb06372d459b4585fef779d7",
+        "manifest_sha256": "818153a79a814c4ee7332164a11946c7b399a79d4a01fc9e225e2dd2afeab883",
+        "mm_identity": "67fadf46199b7585169cdce4697cad3a26e2d4c97001b4f0f8a4a5ab6a65a2dd",
+        "mm_sha256": "826d7f0675120fbb07f6b7a815d752870752625c5793fdaa9c06a7fe95787528",
+        "schedule_identity": "560765a3b12f614c038c585f6f3c989ac87035932df37f872bb44e4e11217f85",
+        "static_identity": "23348ecc7e8f6f61f2ccbe35ddcc33de015fc8696f9ca5ff8a7318e6361f70aa"
+      }
+    },
+    {
+      "dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_6",
+      "metrics": {
+        "car_vehicles_offered": 92732,
+        "cargo_delivered_kg": 998.8250000000005,
+        "cargo_requested_kg": 998.825,
+        "completed": 60404,
+        "completed_car_crossing_use": 6939,
+        "requested": 60612,
+        "road_vehicles_offered": 109326,
+        "road_wait_vehicle_s": 2306229.8393381066,
+        "service_cost_s": 927.4030745951986,
+        "service_requested": 15476,
+        "source_hold_vehicle_s": 151196.103939364,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 208,
+        "unsupported": 0,
+        "work_cost_s": 959.5174767592241,
+        "work_requested": 40003
+      },
+      "n": 6,
+      "native_cost": {
+        "bits": "408cfb397f2c61d0",
+        "value": 927.4030745951986
+      },
+      "q": 15462,
+      "r": {
+        "bits": "3fc336fcaa0bd120",
+        "value": 0.15011556914363045
+      },
+      "source": {
+        "access_sha256": "31f42c5bd4166b13de1923460e6804f7fe91b5a8e39c30f4690c5e488f4d6a64",
+        "day_sha256": "6d82933694644c9dc87d18f985f947162c5f275f257cf5347e135586c36bfdf3",
+        "manifest_sha256": "4ca08653c5857bbfddaca9a67012819ac77a541109f2f7a237847f5baa9b857e",
+        "mm_identity": "53cac7299f180985919ec4a4b443fec79bb27bbbc9eda651ee3423f13be960fa",
+        "mm_sha256": "78f6ba1834cb7c88c98cd39aec4ac2b3cf999addcb9ac6a5e2ce754a9c77402f",
+        "schedule_identity": "27f3e26a9c305cbf343de5d064c811c2fd7b4260e71be5cb59905894df0293ec",
+        "static_identity": "852fecbb991a2ff4f1de833ad8ad4124e7862c647512b1f8d8dec81cbb37226a"
+      }
+    },
+    {
+      "dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_7",
+      "metrics": {
+        "car_vehicles_offered": 92738,
+        "cargo_delivered_kg": 998.8250000000004,
+        "cargo_requested_kg": 998.825,
+        "completed": 60413,
+        "completed_car_crossing_use": 7347,
+        "requested": 60615,
+        "road_vehicles_offered": 109332,
+        "road_wait_vehicle_s": 2195899.8256269,
+        "service_cost_s": 941.9603068500238,
+        "service_requested": 15472,
+        "source_hold_vehicle_s": 150331.55813344693,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 202,
+        "unsupported": 0,
+        "work_cost_s": 947.5545082397501,
+        "work_requested": 40001
+      },
+      "n": 7,
+      "native_cost": {
+        "bits": "408d6faeb55b97d1",
+        "value": 941.9603068500238
+      },
+      "q": 15465,
+      "r": {
+        "bits": "3fc337e698e964b6",
+        "value": 0.15014345613852748
+      },
+      "source": {
+        "access_sha256": "b6bebe68a69c297cedfcee3d0ea8b0f9a6760708f95872a25ed003a93d038116",
+        "day_sha256": "bb46d7fbb88d6b7a56e342f1b703622b2df8f4911a64a515a4e61e10c3b7d48f",
+        "manifest_sha256": "818153a79a814c4ee7332164a11946c7b399a79d4a01fc9e225e2dd2afeab883",
+        "mm_identity": "c7f30794aefa1585722f66c69c91db0c4ed15ff92444471dc7770489a531d2f8",
+        "mm_sha256": "80861c34dc8bdea85782f11028999bca9c4d919b90b58d53f0957c5ec2de3eee",
+        "schedule_identity": "560765a3b12f614c038c585f6f3c989ac87035932df37f872bb44e4e11217f85",
+        "static_identity": "23348ecc7e8f6f61f2ccbe35ddcc33de015fc8696f9ca5ff8a7318e6361f70aa"
+      }
+    },
+    {
+      "dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_8",
+      "metrics": {
+        "car_vehicles_offered": 92732,
+        "cargo_delivered_kg": 998.8250000000005,
+        "cargo_requested_kg": 998.825,
+        "completed": 60404,
+        "completed_car_crossing_use": 6939,
+        "requested": 60612,
+        "road_vehicles_offered": 109326,
+        "road_wait_vehicle_s": 2306229.8393381066,
+        "service_cost_s": 927.4030745951986,
+        "service_requested": 15476,
+        "source_hold_vehicle_s": 151196.103939364,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 208,
+        "unsupported": 0,
+        "work_cost_s": 959.5174767592241,
+        "work_requested": 40003
+      },
+      "n": 8,
+      "native_cost": {
+        "bits": "408cfb397f2c61d0",
+        "value": 927.4030745951986
+      },
+      "q": 15462,
+      "r": {
+        "bits": "3fc336fe32a82fa4",
+        "value": 0.150115751967289
+      },
+      "source": {
+        "access_sha256": "62c93d1541b69ee15a044dbc0fb865c31803d03bd7e4677e743bc2391dd15b01",
+        "day_sha256": "cb2b41df34157b320c5b265bca7499024af766c3ea155afcaa38b638fdc17f65",
+        "manifest_sha256": "4ca08653c5857bbfddaca9a67012819ac77a541109f2f7a237847f5baa9b857e",
+        "mm_identity": "6d21ef87c2119f4aa4641aa1b9e90f5282e0691ed696cffab27eb7f60853d1b2",
+        "mm_sha256": "0d2b60f395b12b9dc1d9cd7f936e79855849333a4905aaf7025b86b533315472",
+        "schedule_identity": "27f3e26a9c305cbf343de5d064c811c2fd7b4260e71be5cb59905894df0293ec",
+        "static_identity": "852fecbb991a2ff4f1de833ad8ad4124e7862c647512b1f8d8dec81cbb37226a"
+      }
+    }
+  ],
+  "observed_through": 8,
+  "period": 2,
+  "phase_quotas": [
+    15465,
+    15462
+  ],
+  "q04_scientific_verdict": "NOT_EVALUATED",
+  "real_affine_two_step_slope": 0.25,
+  "real_cycle_center_binary64_approximation_only": {
+    "a": 0.15014357802096648,
+    "b": 0.1501158129085085
+  },
+  "requested_pair_checks": [
+    {
+      "a": 1,
+      "actual_cost_bits_equal": false,
+      "actual_metrics_equal": false,
+      "all_mm_except_response_and_identity_equal": false,
+      "b": 5,
+      "complete_manifest_equal": false,
+      "complete_physical_input_equal": false,
+      "decoded_mm_equal": false,
+      "physical_config_equal": true,
+      "q_a": 15461,
+      "q_b": 15465
+    },
+    {
+      "a": 2,
+      "actual_cost_bits_equal": false,
+      "actual_metrics_equal": false,
+      "all_mm_except_response_and_identity_equal": false,
+      "b": 6,
+      "complete_manifest_equal": false,
+      "complete_physical_input_equal": false,
+      "decoded_mm_equal": false,
+      "physical_config_equal": true,
+      "q_a": 15469,
+      "q_b": 15462
+    },
+    {
+      "a": 3,
+      "actual_cost_bits_equal": true,
+      "actual_metrics_equal": true,
+      "all_mm_except_response_and_identity_equal": true,
+      "b": 7,
+      "complete_manifest_equal": true,
+      "complete_physical_input_equal": true,
+      "decoded_mm_equal": true,
+      "physical_config_equal": true,
+      "q_a": 15465,
+      "q_b": 15465
+    },
+    {
+      "a": 4,
+      "actual_cost_bits_equal": true,
+      "actual_metrics_equal": true,
+      "all_mm_except_response_and_identity_equal": true,
+      "b": 8,
+      "complete_manifest_equal": true,
+      "complete_physical_input_equal": true,
+      "decoded_mm_equal": true,
+      "physical_config_equal": true,
+      "q_a": 15462,
+      "q_b": 15462
+    },
+    {
+      "a": 3,
+      "actual_cost_bits_equal": true,
+      "actual_metrics_equal": true,
+      "all_mm_except_response_and_identity_equal": true,
+      "b": 5,
+      "complete_manifest_equal": true,
+      "complete_physical_input_equal": true,
+      "decoded_mm_equal": true,
+      "physical_config_equal": true,
+      "q_a": 15465,
+      "q_b": 15465
+    },
+    {
+      "a": 4,
+      "actual_cost_bits_equal": true,
+      "actual_metrics_equal": true,
+      "all_mm_except_response_and_identity_equal": true,
+      "b": 6,
+      "complete_manifest_equal": true,
+      "complete_physical_input_equal": true,
+      "decoded_mm_equal": true,
+      "physical_config_equal": true,
+      "q_a": 15462,
+      "q_b": 15462
+    }
+  ],
+  "roundoff_bound": {
+    "asymptotic_phase_error_bound_from_real_cycle": 2.7755575615628914e-17,
+    "not_used_for_endpoint_acceptance": true,
+    "one_midpoint_absolute_error_at_most": 1.3877787807814457e-17,
+    "premise": "all midpoint outputs in [1/8,1/4); half multiplications exact",
+    "two_step_absolute_defect_at_most": 2.0816681711721685e-17
+  },
+  "saved_input_grid_s": 5,
+  "schema": "q04-native-local-two-cell-certificate-v1",
+  "scope": "Conditional local physical-input two-cycle under the frozen deterministic day law; scalar native diagnostic only. No broad convergence claim.",
+  "status": "LOCAL_TWO_CELL_CERTIFICATE",
+  "theorem_basis": "Native midpoint and Q are monotone; all rate-dependent physical manifest fields factor through Q at fixed canonical witness structure. Four endpoint native transfer/reseal reconstructions bind both cells to actual complete inputs. MM identity/response metadata affect provenance, not decoded dynamics.",
+  "unchanged_obligations": "Actual n10/n11/n12, both saved-input grids, original exact signs, fates, physical repetitions, restart and resources remain mandatory."
+}
