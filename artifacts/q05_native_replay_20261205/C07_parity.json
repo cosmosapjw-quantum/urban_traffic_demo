@@ -1,0 +1,56 @@
+{
+  "schema": "q05-replay-independent-oracle-v1",
+  "results": [
+    {
+      "city": "river",
+      "source_sha256": "26f6f8dc32b823764fdb7b2999f9e35400042b37ebfd8127c50ae19a71fd3db1",
+      "replay_sha256": "02a4cc5bac304dc5452620c17fcf2d7e210c6d3722ebd8071c9c3c2e42546037",
+      "source_bytes": 5149433,
+      "replay_bytes": 24105,
+      "minute_samples": 1440,
+      "bins": 72,
+      "hourly_rows": 24,
+      "sampled_peak_atoms": 2173.0,
+      "sampled_peak_pending": 5.0,
+      "native_hourly_peak_atoms": 2191.0,
+      "native_hourly_peak_pending": 21.0,
+      "exact_serial_parallel_bytes": true,
+      "all_native_ledgers_equal": true,
+      "all_envelopes_equal": true
+    },
+    {
+      "city": "coastal",
+      "source_sha256": "ac2a3be317bad6e0b17daee45d9d7919f95352c534a365e2922cf743cef8142c",
+      "replay_sha256": "eacd4e78df03340266c067de32cd8ba86af31368a49bde05413163c312f7f5db",
+      "source_bytes": 4267409,
+      "replay_bytes": 24086,
+      "minute_samples": 1440,
+      "bins": 72,
+      "hourly_rows": 24,
+      "sampled_peak_atoms": 1394.0,
+      "sampled_peak_pending": 3.0,
+      "native_hourly_peak_atoms": 1400.0,
+      "native_hourly_peak_pending": 16.0,
+      "exact_serial_parallel_bytes": true,
+      "all_native_ledgers_equal": true,
+      "all_envelopes_equal": true
+    },
+    {
+      "city": "valley",
+      "source_sha256": "a56b71b19dbe16f04275012197de63fa0bf8eccdc6509e85d10ee94155e6c64b",
+      "replay_sha256": "8d705ae1d5f2bfb0f34891bc6c60c6b38e91fb11561f633783bbdcbc756dc1f2",
+      "source_bytes": 3884134,
+      "replay_bytes": 24112,
+      "minute_samples": 1440,
+      "bins": 72,
+      "hourly_rows": 24,
+      "sampled_peak_atoms": 2133.0,
+      "sampled_peak_pending": 15.0,
+      "native_hourly_peak_atoms": 2152.0,
+      "native_hourly_peak_pending": 17.0,
+      "exact_serial_parallel_bytes": true,
+      "all_native_ledgers_equal": true,
+      "all_envelopes_equal": true
+    }
+  ]
+}
