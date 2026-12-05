@@ -128,10 +128,12 @@ impl<'de> Deserialize<'de> for Projection {
 struct HashReader<'a, R> {
     inner: R,
     hash: &'a mut Sha256,
+    bytes: &'a mut u64,
 }
 impl<R: Read> Read for HashReader<'_, R> {
     fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
         let n = self.inner.read(buf)?;
+        *self.bytes += n as u64;
         self.hash.update(&buf[..n]);
         Ok(n)
     }
@@ -154,18 +156,21 @@ fn read_projection(path: &Path, expected: &str) -> Result<Map<String, Value>> {
         "replay receipt exceeds 64 MiB",
     )?;
     let mut h = Sha256::new();
+    let mut bytes = 0;
     let projection = {
         let mut d = serde_json::Deserializer::from_reader(BufReader::with_capacity(
             65536,
             HashReader {
                 inner: f.take(MAX_BYTES + 1),
                 hash: &mut h,
+                bytes: &mut bytes,
             },
         ));
         let p = Projection::deserialize(&mut d).map_err(|e| format!("replay JSON: {e}"))?;
         d.end().map_err(|e| format!("replay JSON: {e}"))?;
         p
     };
+    require(bytes <= MAX_BYTES, "replay receipt exceeds 64 MiB")?;
     require(
         format!("{:x}", h.finalize()) == expected,
         "source receipt SHA-256 mismatch",
@@ -195,6 +200,10 @@ fn finite(v: &Value, label: &str) -> Result<f64> {
         .ok_or_else(|| format!("invalid nonnegative number: {label}"))
 }
 fn count(v: &Value, label: &str) -> Result<u64> {
+    if let Some(x) = v.as_u64() {
+        require(x <= (1u64 << 53), &format!("invalid exact count: {label}"))?;
+        return Ok(x);
+    }
     let x = finite(v, label)?;
     require(
         x <= 9007199254740992.0 && x.fract() == 0.0,

@@ -103,3 +103,33 @@ fn empty_and_single_sample_boundaries() {
     assert_eq!(out["bins"][0]["samples"], 1);
     assert_eq!(out["bins"][0]["atoms_min"], 3);
 }
+
+#[test]
+fn rejects_schema_nonintegral_and_missing_grid() {
+    let mut v = fixture();
+    v["schema"] = json!("metroflow_qim_restart_receipt_v1");
+    assert!(!invoke(&serde_json::to_vec(&v).unwrap(), "2", false, None)
+        .status
+        .success());
+    let mut v = fixture();
+    v["series_per_minute"][0][1] = json!(1.5);
+    assert!(!invoke(&serde_json::to_vec(&v).unwrap(), "2", false, None)
+        .status
+        .success());
+    let mut v = fixture();
+    v["hourly"][0]["max_atoms_on_road"] = json!(9007199254740993u64);
+    v["series_per_minute"][0][1] = json!(9007199254740993u64);
+    assert!(!invoke(&serde_json::to_vec(&v).unwrap(), "2", false, None)
+        .status
+        .success());
+    let mut v = fixture();
+    v["series_per_minute"].as_array_mut().unwrap().pop();
+    assert!(!invoke(&serde_json::to_vec(&v).unwrap(), "2", false, None)
+        .status
+        .success());
+    let mut v = fixture();
+    v["hourly"][0]["max_atoms_on_road"] = json!(5);
+    assert!(!invoke(&serde_json::to_vec(&v).unwrap(), "2", false, None)
+        .status
+        .success());
+}

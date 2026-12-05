@@ -1,0 +1,109 @@
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_q05_replay_20261205/crates/metroflow-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.25s
+     Running unittests src/lib.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow_control-3a4bdd8497560499)
+
+running 38 tests
+test compare::tests::same_tolerance_and_shape_as_historical_comparator ... ok
+test q03_campaign::tests::composition_uses_whole_outward_mass_and_measured_work_correction ... ok
+test q03_campaign::tests::fate_closure_includes_every_outcome_and_stranded_subset ... ok
+test q03_campaign::tests::capacity_only_rejects_nonwork_or_mode_edits ... ok
+test q03_campaign::tests::fixed_sidecar_rejects_supply_drift_but_allows_policy_records ... ok
+test qim_acceptance::tests::refinement_validates_means_and_every_bin ... ok
+test qim_plan::acceptance_tests::refinement_receipt_recomputes_means_and_curves ... ok
+test q03_gate::tests::evidence_rejects_changed_bytes ... ok
+test qim_plan::acceptance_tests::q03_keeps_existing_coastal_observation_horizon ... ok
+test qim_plan::acceptance_tests::status_only_or_incomplete_acceptance_is_rejected ... ok
+test qim_acceptance::tests::supplied_inputs_reject_tamper_and_foreign_case_before_resealing ... ok
+test qim_plan::q04_gate::tests::content_admission_rejects_changed_missing_and_unfrozen_bytes ... ok
+test q03_gate::tests::promotion_preserves_historical_failure_and_other_nodes ... ok
+test qim_plan::q04_gate::tests::exact_promotion_rejects_unrelated_status_and_contract_changes ... ok
+test qim_plan::q04_gate::tests::recorded_attempt_set_rejects_added_or_removed_evidence ... ok
+test qim_plan::q04_gate::tests::recorded_attempt_set_rejects_hidden_symlink_evidence ... ok
+test qim_plan::q04_gate::strict_json::tests::duplicate_science_keys_fail_at_any_depth ... ok
+test qim_plan::q04_gate::strict_json::tests::valid_serialization_controls_keep_exact_values ... ok
+test qim_plan::acceptance_tests::q04_revision_preserves_coastal_noon_and_weekday_horizons ... ok
+test terminal::tests::exact_partitions_and_merge ... ok
+test terminal::tests::distinct_source_days_not_cumulative_counts ... ok
+test terminal::pin_tests::rejects_wrong_bytes_and_parent_traversal ... ok
+test qim_plan::q04_gate::tests::published_components_reject_external_same_byte_symlink ... ok
+test qim_acceptance::tests::supplied_regridding_preserves_calendar_policy_and_dt5_bytes ... ok
+test q03_gate::tests::dense_inventory_rejects_missing_duplicate_or_foreign_inputs ... ok
+test q03_gate::tests::causal_chain_rejects_wrong_day_order_and_partial_acceptance ... ok
+test plan4::tests::cycle03_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle05_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle04_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle02_cannot_reuse_old_stage_or_unpin_parent ... ok
+test plan4::tests::cycle06_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle09_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle07_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle08_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::rejects_promotion_skipped_stage_and_changed_targets ... ok
+test terminal::day_tests::actual_valley_and_negative_clock_or_replay ... ok
+test q03_gate::tests::recorded_q03_campaign_and_factor_evidence_bind ... ok
+test qim_plan::q04_gate::tests::exact_historical_q03_evidence_and_source_snapshot_still_validate ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.31s
+
+     Running unittests src/main.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow-ad1db40c875b7326)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-akm3-k15.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow_akm3_k15-c5a0d24b6e728b43)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-qim-acceptance-merge.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow_qim_acceptance_merge-31717b83b90472a4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-qim-coastal-window.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow_qim_coastal_window-38e1e65b88522d97)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-qim-transfer-comparison.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow_qim_transfer_comparison-ff37199adf0b73b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/cli-01518a3ab6755a43)
+
+running 13 tests
+test missing_child_fails_closed ... ok
+test native_plan_and_comparison_use_real_sources ... ok
+test akm4_active_ledger_is_scoped_and_not_release ... ok
+test native_passthrough_and_manifest_do_not_invoke_python ... ok
+test akm4_cycle02_historical_and_parent_readable ... ok
+test akm4_cycle03_historical_and_earlier_cycles_readable ... ok
+test akm4_cycle04_historical_and_prior_readable ... ok
+test akm4_cycle05_historical_and_prior_readable ... ok
+test akm4_cycle06_historical_and_prior_readable ... ok
+test akm4_cycle07_historical_and_prior_readable ... ok
+test akm4_cycle08_historical_and_prior_readable ... ok
+test akm4_cycle09_active_and_prior_readable ... ok
+test primary_qim_contract_and_historical_exact_are_distinct has been running for over 60 seconds
+test primary_qim_contract_and_historical_exact_are_distinct ... FAILED
+
+failures:
+
+---- primary_qim_contract_and_historical_exact_are_distinct stdout ----
+
+thread 'primary_qim_contract_and_historical_exact_are_distinct' (721651) panicked at crates/metroflow-control/tests/cli.rs:374:5:
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    primary_qim_contract_and_historical_exact_are_distinct
+
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 97.61s
+
+error: test failed, to rerun pass `-p metroflow-control --test cli`
