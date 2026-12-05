@@ -1,0 +1,623 @@
+{
+  "schema": "metroflow.adaptive-routing.a01-contract.v1",
+  "status": "ACCEPTED_SCOPED",
+  "node": "A01",
+  "scope": "Carrier, input and model contract. City integration, physics validation and cost gates remain owned by their downstream nodes.",
+  "planning_commit": "2cb38b2e434902e6f26a34f3347b6a3559bbe1f6",
+  "q05_commit": "a3a27ade61db0355a592771ead61b6c636231515",
+  "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+  "sources_sha256": "7a783a285535cb04470a74d841c1664f298eaf246d6556b77e522f6fc70b7d87",
+  "historical_qim_plan_sha256": "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c",
+  "q05_release_accepted": false,
+  "carrier": "counting empirical measure per vehicle-trip; passenger, freight and PCU ledgers distinct. Physical state (edge,position,velocity,class,purpose); internal state (activation,memory,available information,control mode) retained only as a declared future test requires.",
+  "claims_column_order": [
+    "axiom",
+    "generator_and_units",
+    "preparation_or_intervention",
+    "receiver_and_test",
+    "evidence_class",
+    "sources"
+  ],
+  "claims": [
+    [
+      "A1",
+      "continuous link position s [m] and v [m/s]; ds/dt=v",
+      "split a physical link and continue the actual exit speed",
+      "passage [s] and exit speed [m/s], A03; at a stop bind a separate junction law",
+      "modelling axiom; finite-response law conditional",
+      "H05,H06,H12"
+    ],
+    [
+      "A2",
+      "class/purpose tags and route constraints",
+      "allowed car suffix only; hold bus stops/freight tour fixed",
+      "feasible next turn, unchanged purpose, terminal destination",
+      "modelling axiom; legal transitions implementation obligation",
+      "H01,H05,H12"
+    ],
+    [
+      "A3",
+      "available observations with source/release/decision epochs [s] and support",
+      "hold delivered messages and private state fixed; alter an unreleased or remote shock",
+      "pre-arrival decision parity; after-release divergence permitted",
+      "causal restriction; finite evaluation caps explicitly imposed",
+      "H05,H12,K01"
+    ],
+    [
+      "A4",
+      "positive counting measure on vehicle-trip states; phi=1 counts vehicles",
+      "split/coalesce equivalent batches preserving atom counts",
+      "integer entry-minus-exit, occupancy, zero-vacuum conditional mean undefined",
+      "counting identity derived; positive closure conditional",
+      "H05,H06,K01"
+    ],
+    [
+      "A5",
+      "marked joint gap/leader state when selected flux requires it",
+      "same marginal histories, different joint pairing",
+      "selected flow or passage; receiver-specific closure residual",
+      "counterexample and bounded closure duty",
+      "H05,H07,H08"
+    ],
+    [
+      "A6",
+      "route cost in seconds; acceleration in m/s²; mechanical energy in J; activity dimensionless",
+      "finite vs frozen response under the same available driver",
+      "decision gain [s], activity history; material claims require separate power ledger [W]",
+      "units and model-definition constraint",
+      "H04,H05,K02,K04"
+    ],
+    [
+      "A7",
+      "physical deposits -> released fields -> activation -> legal route -> new deposits",
+      "toggle policy or delayed information with matched OD, geometry and transport",
+      "downstream realized flux, observations, accounting and delayed access",
+      "closed-loop obligation; city causation open until matched A11 evidence",
+      "H01,H05,H11,H12,K03,K05"
+    ]
+  ],
+  "sources": [
+    {
+      "id": "H01",
+      "title": "Original MetroFlow product, traffic and routing design (2026-03-26 KST)",
+      "locations": [
+        {
+          "type": "git_file",
+          "path": "docs/PRD.md",
+          "commit_sha1": "049236458fdb5a7e327b0e494ab5f5cc3ad25b61",
+          "blob_sha1": "f8cc371410ca0e24b0947cda3d6772787efddc7a",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "f8cc371410ca0e24b0947cda3d6772787efddc7a"
+        },
+        {
+          "type": "git_file",
+          "path": "docs/TRAFFIC_DYNAMICS_DESIGN.md",
+          "commit_sha1": "049236458fdb5a7e327b0e494ab5f5cc3ad25b61",
+          "blob_sha1": "e76ce40b9f0d56c165cad042744ebf7e47cf8c04",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "e76ce40b9f0d56c165cad042744ebf7e47cf8c04"
+        },
+        {
+          "type": "git_file",
+          "path": "docs/ROUTING_AND_LEARNING_DESIGN.md",
+          "commit_sha1": "049236458fdb5a7e327b0e494ab5f5cc3ad25b61",
+          "blob_sha1": "43ae258bf224f336caa0e8bb1729499e134d97ae",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "43ae258bf224f336caa0e8bb1729499e134d97ae"
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "title": "Original architecture constitution (2026-03-26 KST)",
+      "locations": [
+        {
+          "type": "git_file",
+          "path": "memory/constitution.md",
+          "commit_sha1": "65245008af2387a8ce56e72d54a198394de3eee2",
+          "blob_sha1": "7c78e214c9558bcb1023854e55025f1c554aadee",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "7c78e214c9558bcb1023854e55025f1c554aadee"
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "title": "Bounded active mesoscopic prototype (2026-10-24)",
+      "locations": [
+        {
+          "type": "git_file",
+          "path": "docs/research/ACTIVE_MESO_DESIGN_20261024.md",
+          "commit_sha1": "3d83db01e9d028578de857ab66d98bf7964a5e3c",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "7809f9d5c8dcc9fc542fc668d4d34c059a0bde3a"
+        },
+        {
+          "type": "historical_code_reference",
+          "path": "src/metroflow/active_meso.py",
+          "current_check": "source-register evidence reused"
+        },
+        {
+          "type": "historical_code_reference",
+          "current_check": "source-register evidence reused"
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "title": "Continuous-state axiomatic correction and gap/characteristic derivation (2026-10-24)",
+      "locations": [
+        {
+          "type": "git_file",
+          "path": "docs/research/axiom_gap_20261024/DERIVATION_KO.md",
+          "commit_sha1": "123b22062bdbfb03573b3595d063303fbb3c0c62",
+          "blob_sha1": "4ef4d20de95f27c23c0c2b71af127c8d39f39f82",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "4ef4d20de95f27c23c0c2b71af127c8d39f39f82"
+        },
+        {
+          "type": "git_commit",
+          "commit_sha1": "6f45a3ccc75fe1da07e0820776d0b5ae617a7ae2",
+          "current_check": "source-register evidence reused"
+        },
+        {
+          "type": "git_commit",
+          "commit_sha1": "10737b2fb0e1396f1f8be97556cb66fdb5b6a9aa",
+          "current_check": "source-register evidence reused"
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "title": "Original seven traffic axioms v0.1 and recovery provenance",
+      "locations": [
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_9f7479b0bb0481919cdc47f1a33c9a0f",
+          "backing_file_id": "file_00000000240081fabb07d380646363a1",
+          "name": "AXIOMATIC_FOUNDATIONS_KO.md",
+          "current_check": "native file read, 282/282 lines, original axiomatic foundations v0.1"
+        },
+        {
+          "type": "git_file",
+          "path": "artifacts/akm2_gap_clock_20261129/R01_library_sources.md",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "e52e175ca3a412ad7f045076baad141ce61226bd"
+        },
+        {
+          "type": "git_commit",
+          "commit_sha1": "b9a955a209eb12ce42d4b9340a51240bceb4caa4",
+          "current_check": "source-register evidence reused"
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "title": "KCMB microscopic–kinetic–moment bridge (2026-11-18/19)",
+      "locations": [
+        {
+          "type": "git_file",
+          "path": "docs/research/KCMB_MICRO_KINETIC_MACRO_THEORY_R1_R10_20261118_KO.md",
+          "commit_sha1": "23b200d636ca9465942baacb2287ccb2830047bf",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "fd1adea2e9556cef1889b3dca90addb476a57b66"
+        },
+        {
+          "type": "git_file",
+          "path": "crates/metroflow-rust/src/v1_kcmb.rs",
+          "commit_sha1": "55e50ae787f85525f62e96e728bf699413354681",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "2af82cf8ffc97a0c53b0ffef57c2c2753eaa745c"
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "title": "AKM local closure and terminal joint-information counterexample (2026-11-28/29)",
+      "locations": [
+        {
+          "type": "git_file",
+          "path": "docs/research/ACTIVE_KINETIC_MESO_THEORY_20261128.md",
+          "commit_sha1": "c5a57b3aba8e23569838fda27e2a68797c9f0e30",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "d8be3386b43749113e37782c1581aaa519c9c584"
+        },
+        {
+          "type": "git_file",
+          "path": "docs/research/AKM_D13_TERMINAL_SYNTHESIS_20261129.md",
+          "commit_sha1": "2b1d21ed2774dc56a77ef7a8c09d65a71ba37926",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "1c349b80c021a479649177227c2513cf3b26c74e"
+        },
+        {
+          "type": "git_commit",
+          "commit_sha1": "4bd91eece722a251c5652c489640279cb00930af",
+          "current_check": "source-register evidence reused"
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "title": "AKM2 conditional gap, information and passage research (2026-11-29)",
+      "locations": [
+        {
+          "type": "git_file",
+          "path": "docs/akm2/THEORY_R01_R10_KO.md",
+          "commit_sha1": "bcbc8cee059fea5e298246087b38c1e150b71527",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "61df4fe9efe789647ffff125efe01dff2b2af3f9"
+        },
+        {
+          "type": "git_file",
+          "path": "docs/akm2/RESEARCH_SSOT_KO.md",
+          "commit_sha1": "bcbc8cee059fea5e298246087b38c1e150b71527",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "99aaf24855e23cbb114cdedf257e24cf63f166eb"
+        },
+        {
+          "type": "git_commit",
+          "commit_sha1": "84333198eaa0c8d0f1140b49c29c4cea0427d6d3",
+          "current_check": "source-register evidence reused"
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "title": "AKM3 coupled-city findings and negative witnesses (2026-11-29/30)",
+      "locations": [
+        {
+          "type": "git_file",
+          "path": "docs/akm3/RESEARCH_SSOT_KO.md",
+          "commit_sha1": "d72921f6380597f0d11995f0e5a0a934553e49ab",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "01c59a00751a437d5313c34811b40744906518eb"
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "title": "AKM4 original-goal separation (2026-11-30)",
+      "locations": [
+        {
+          "type": "git_file",
+          "path": "docs/akm4/RESEARCH_PLAN_KO.md",
+          "commit_sha1": "448c2c2984e72378dd79344b715c85f3801795f9",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "8c58c03eefff0eb77944684d8948dea2fb2977c8"
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "title": "QIM-KW primary event model and authority change (2026-12-02)",
+      "locations": [
+        {
+          "type": "git_file",
+          "path": "docs/qim/RESEARCH_SSOT_KO.md",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "17c22636b2b3bef377f0504e8adc7f9d8a60081c"
+        },
+        {
+          "type": "git_file",
+          "path": "docs/research/QIM_KW_PRIMARY_EVENT_THEORY_20261202.md",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "aabfcd1784ac7c7d4627a427ac6188195b9b1731"
+        },
+        {
+          "type": "git_commit",
+          "commit_sha1": "e28b7da59ada764e1b9a30ce29069478b34413e4",
+          "current_check": "source-register evidence reused"
+        },
+        {
+          "type": "git_commit",
+          "commit_sha1": "9eb3cc906191707afa6fb534616ef04cd18b3042",
+          "current_check": "source-register evidence reused"
+        },
+        {
+          "type": "git_commit",
+          "commit_sha1": "0d5431e0d2ed622f41a43b95c186c48251743263",
+          "current_check": "source-register evidence reused"
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "title": "Pinned Q05 native carrier, route, road and event implementation",
+      "locations": [
+        {
+          "type": "git_file",
+          "path": "crates/metroflow-rust/src/v1_qim_route.rs",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "76e88b85dce68d769aba6f509e640b7621893b96"
+        },
+        {
+          "type": "git_file",
+          "path": "crates/metroflow-rust/src/v1_qim_engine.rs",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "c3c10b1e64ae803d9efff7d67d2df1e0f266cc6f"
+        },
+        {
+          "type": "git_file",
+          "path": "crates/metroflow-rust/src/v1_qim_road.rs",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "06b8e81f41f56199c754681df4b9a5b8711e5fd0"
+        },
+        {
+          "type": "git_file",
+          "path": "crates/metroflow-rust/src/v1_qim_stream.rs",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "2a647fb768039426c8ae22ce4dc77635897c9cff"
+        },
+        {
+          "type": "git_file",
+          "path": "docs/qim/PLAN.json",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "e73365180293a33598e4005d89cc432485e11dd0"
+        },
+        {
+          "type": "git_file",
+          "path": "docs/qim/RESEARCH_SSOT_KO.md",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "current_check": "git object resolved",
+          "resolved_blob_sha1": "17c22636b2b3bef377f0504e8adc7f9d8a60081c"
+        },
+        {
+          "type": "git_commit",
+          "commit_sha1": "f34555102b8f6175da1d9a2bb79299d9c9add249",
+          "current_check": "source-register evidence reused"
+        }
+      ]
+    },
+    {
+      "id": "K01",
+      "title": "Current RKTE/BHIF consolidated formalism, 2026-12-05",
+      "locations": [
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_5e32059dd084819180f7b352e90a014a",
+          "backing_file_id": "file_0000000010808206a4269ed004ed2e43",
+          "name": "RKTE_BHIF_Final_REVTeX_20261205(1).pdf",
+          "current_check": "source-register evidence reused"
+        },
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_19403fc7375081919b5203d7a8125641",
+          "backing_file_id": "file_000000007ab481faa6a66d5b412a026b",
+          "name": "RKTE_BHIF_Final_REVTeX_20261205.pdf",
+          "current_check": "source-register evidence reused"
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "title": "Time-evolving activity and live source/force code",
+      "locations": [
+        {
+          "type": "remote_source_file",
+          "path": "/home/cosmosapjw/research_runs/RKTE_active_web_20261129/pm/live_pm.py",
+          "sha256": "d3c685ea8a46012df2929f4e1e3e5816ca95f76be403ce9e747f3188ee9e17b8",
+          "current_check": "matched raw SHA256"
+        }
+      ]
+    },
+    {
+      "id": "K03",
+      "title": "Active PM methods, native kernel provenance and ownership",
+      "locations": [
+        {
+          "type": "remote_source_file",
+          "path": "/home/cosmosapjw/research_runs/RKTE_active_web_20261129/pm/README.md",
+          "sha256": "77f647d488367bb55b7d831dcadf0f63369739ad64efd30733457d01d2c95cff",
+          "current_check": "matched raw SHA256"
+        },
+        {
+          "type": "remote_source_file",
+          "path": "/home/cosmosapjw/research_runs/RKTE_active_web_20261129/pm/live_cic.cpp",
+          "sha256": "955c4e3dc9d9d4aa8d8210a0f1145ba0811654a434e815bdb089af7a5fe0f930",
+          "current_check": "matched raw SHA256"
+        }
+      ]
+    },
+    {
+      "id": "K04",
+      "title": "Mechanical activeness, reservoir and dissipative alignment experiment",
+      "locations": [
+        {
+          "type": "remote_source_file",
+          "path": "/home/cosmosapjw/research_runs/RKTE_active_web_20261129/collective20261129/collective.py",
+          "sha256": "196308e13ac7eada14fd5ccd973daf6261e7fabe44ccd5832b7305b5ae24a537",
+          "current_check": "matched raw SHA256"
+        }
+      ]
+    },
+    {
+      "id": "K05",
+      "title": "Archived N128 active source/projection witness",
+      "locations": [
+        {
+          "type": "remote_source_file",
+          "path": "/home/cosmosapjw/research_runs/RKTE_active_web_20261129/joint20261129/N128_on_96_main/receipt.json",
+          "sha256": "f1a711bd1caa3d9cd3b6cc788ab0a14f4052efeb94171543abbbce8417a69ea1",
+          "current_check": "matched raw SHA256"
+        }
+      ]
+    },
+    {
+      "id": "K06",
+      "title": "RKTE application release2026.12.5 and declared verification scope",
+      "locations": [
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_4dc89d47ef948191bd862c02ce814e75",
+          "backing_file_id": "file_00000000a05881fa89478ca250cc414a",
+          "name": "RKTE_Application_Guide_20261205.md",
+          "current_check": "source-register evidence reused"
+        },
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_49824fa2d6048191b0274da67ad5dd7e",
+          "backing_file_id": "file_00000000ac2481faaf69111d1f63a883",
+          "name": "RKTE_RELEASE_NOTES_20261205.md",
+          "current_check": "source-register evidence reused"
+        },
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_fdb50e59e4808191a0757c6c8aa32868",
+          "backing_file_id": "file_000000002b5881faa2cfe7441df19df0",
+          "name": "RKTE_RELEASE_INDEX_20261205.json",
+          "current_check": "source-register evidence reused"
+        }
+      ]
+    }
+  ],
+  "frozen_inputs": {
+    "archive_path": "artifacts/q05_integration_20261205/metroflow_v1_review.zip",
+    "archive_sha256": "374c1ad81912d7a52e1de8e633c856b1924245779206789a783091fd3277fa14",
+    "source": {
+      "repository": "https://github.com/cosmosapjw-quantum/urban_traffic_demo",
+      "commit_sha": "99c01f8984bccb70fb6fda729f9fd711bc919aea",
+      "tree_sha": "60f72c3f4839760d95b117039458758e5f195b3a",
+      "native_producer_commit": "fd2523c3783434dbf97959c9c96169f968f72687"
+    },
+    "raw_member_identities": {
+      "inputs/base_city.json": {
+        "bytes": 1480059,
+        "sha256": "2cf6610ace6502402f18bceec802af0e3417c7c22b81c17beb3cd3b46d712395"
+      },
+      "inputs/baseline/manifest.json": {
+        "bytes": 2735421,
+        "sha256": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b"
+      },
+      "inputs/baseline/mm.json": {
+        "bytes": 167491,
+        "sha256": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56"
+      },
+      "inputs/detour/manifest.json": {
+        "bytes": 2735746,
+        "sha256": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306"
+      },
+      "inputs/detour/mm.json": {
+        "bytes": 167575,
+        "sha256": "1c7d544e9b7afe6638a1172b1cea759b0cbe6f1ae95b3e62a09b09bce88f48d2"
+      }
+    },
+    "shared_calendar_canonical_json_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+    "calendar_canonicalization": "UTF-8, sorted object keys, compact separators, preserve arrays; raw member hashes separately bind every source byte.",
+    "city_identity": "1e789fdb24b1518fdfa2c44b117af2fbffcda555f3a51f2fc4aaab236ef66977",
+    "schedule_identity": "309e58a58e27370e57c3e3332de3f1c659b2c1eb3b74ce2c110f9103d14f0625",
+    "resident_population": 103000.0,
+    "topologies": [
+      {
+        "id": "H0",
+        "static_identity": "aeeb003b6fb123001dd23955e9229395675af3c10a2678b0f08d303dbafdb247",
+        "directed_links": 1586,
+        "allowed_turns": 3314
+      },
+      {
+        "id": "H1",
+        "static_identity": "aaebc3c3e113cee69507b6ca6f63e2d0f72a28543a53dafc4e5b0154856dc93d",
+        "directed_links": 1587,
+        "allowed_turns": 3318
+      }
+    ],
+    "added_link_id": "b:g9:20>g9:22|0",
+    "q05_summary_declared_added_link": "b:g9:20>g9:22|0"
+  },
+  "model": {
+    "family": "metroflow-rkte-adaptive-routing-20261205",
+    "plan_commit": "2cb38b2e434902e6f26a34f3347b6a3559bbe1f6",
+    "primary_parameters": {
+      "tau_a_s": 120,
+      "kappa": 1,
+      "additional_information_latency_s": 60,
+      "information_refresh_s": 60,
+      "initial_activity": 0,
+      "t_star_s": 1,
+      "r_star": 1,
+      "route_candidate_count": 2,
+      "gain_absolute_s": 60,
+      "gain_relative": 0.15,
+      "switch_cap_per_trip": 2,
+      "successful_switch_cooldown_s": 300,
+      "evaluation_cap_per_trip": 32,
+      "all_attempt_review_interval_s": 300,
+      "road_dt_s": 5,
+      "od_calendar_seed": 7,
+      "policy_internal_seed": 7,
+      "initialization_scope": "vehicle-trip; no cross-trip memory inheritance",
+      "calibration_status": "research point; not empirically calibrated",
+      "inadmissible_primary_action": "restricted or blocked; no outcome-driven parameter reselection"
+    },
+    "arms": [
+      {
+        "id": "B0",
+        "label": "matched new transport, departure-only",
+        "enroute": false,
+        "activity_mode": "finite_memory",
+        "tau_a_s": 120,
+        "initial_activity": 0
+      },
+      {
+        "id": "B1",
+        "label": "enroute and instantaneous activity",
+        "enroute": true,
+        "activity_mode": "algebraic_current_available_driver",
+        "tau_a_s": 0,
+        "initial_activity": 0
+      },
+      {
+        "id": "B2",
+        "label": "enroute and finite memory",
+        "enroute": true,
+        "activity_mode": "finite_memory",
+        "tau_a_s": 120,
+        "initial_activity": 0
+      },
+      {
+        "id": "B3",
+        "label": "enroute and frozen initial activity",
+        "enroute": true,
+        "activity_mode": "frozen_initial_value",
+        "tau_a_s": null,
+        "initial_activity": 0
+      }
+    ],
+    "state_semantics": {
+      "identity": "vehicle-trip",
+      "cross_trip_memory_in_scope": false,
+      "legacy_off_parity": "preserve legacy road law, route schedule, codec and state order",
+      "kappa_zero_equals_legacy": false,
+      "new_model_enroute_off_equals_legacy": false,
+      "model_transport_parameters_shared_across_city_arms": true
+    },
+    "transport": "finite-response characteristic with transported exit-speed trace; same physical law in B0/B1/B2/B3. A03 must validate the mapping at the declared boundaries.",
+    "driver": "available nonnegative suffix delay / max(free reference,t_star), transformed r/(r_star+r)",
+    "decision": "preserve traversed prefix and destination; route gain in seconds >= max(g_abs,g_rel*T_old)*(1+kappa*(1-a)); K=2; no lookahead",
+    "information": "finite source support and released timestamps; only a prior announcement may communicate a future external schedule; no future realized state",
+    "car": "vehicle-trip mark initialized on entry; legal post-entry suffix commits only",
+    "bus": "preserve timetabled stop order and service; excluded from policy intervention",
+    "freight": "preserve tour and purpose; excluded from policy intervention",
+    "legacy": "dispatch unchanged Q05 engine and old codec for legacy identity; kappa=0 and B0 remain separately identified new arms"
+  },
+  "semantic_model_sha256": "d090d85f4a212e8fab18a8e26f6ff41184782049e0a7dff595b4d3129b9d563e",
+  "model_hash_encoding": "UTF-8 sorted-key compact JSON of model; raw input and native binary identity independent",
+  "acceptance": {
+    "A01-AC01": "ACCEPTED_SCOPED",
+    "A01-AC02": "ACCEPTED_SCOPED",
+    "A01-AC03": "ACCEPTED_SCOPED",
+    "A01-AC04": "ACCEPTED_SCOPED"
+  },
+  "drift_watchdog": {
+    "original_mission": "100k coupled city, mesoscopic transport, legal event-triggered reroutes, accessibility and lagged development, deterministic multirate replay (H01,H02).",
+    "preserved": "Q05 city, immutable input identity, trip carrier, route legality, native backend, and separate delayed LUTI axis.",
+    "known_gap": "Cross-trip persistent citizen learning is outside this vehicle-trip activation. The new contract has no validated city/material/cost claim."
+  }
+}
