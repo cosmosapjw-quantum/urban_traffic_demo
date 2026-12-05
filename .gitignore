@@ -46,3 +46,13 @@ target/
 /native_binding/
 /artifacts/v03_coding_reconstruction_20261123/*.bin
 /artifacts/v03_coding_reconstruction_20261123/*.bin.gz
+
+# Q05 raw/captured payloads are retained in the reviewed archive and backup.
+/artifacts/q05_integration_20261205/runs/
+/artifacts/q05_integration_20261205/projection/
+/artifacts/q05_integration_20261205/projection_attempt1/
+/artifacts/q05_integration_20261205/browser/frames/
+/artifacts/q05_integration_20261205/browser/*.png
+/artifacts/q05_integration_20261205/visual/
+/artifacts/q05_integration_20261205/review.html
+/artifacts/q05_integration_20261205/metroflow_v1_review/

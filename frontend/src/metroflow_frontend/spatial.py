@@ -115,7 +115,7 @@ if(review){
  put("cadence","Physical step "+review.physical_step_s+" s · observation "+review.observation_interval_s+" s");
  for(const [key,value] of Object.entries(review.summary||{})){if(value!==null&&typeof value==="object")continue;const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=key.replaceAll("_"," ");dd.textContent=format(value);byId("summary-values").append(dt,dd);}
 }
-put("overlay-note",overlayIds.size?"Blue halo: added legal detour links.":"");
+put("overlay-note",overlayIds.size?"Blue halo: added legal detour; endpoint connector is schematic. Physical length follows the native manifest.":"");
 let rows=[],paths=new Map(),timer=null;
 function decode(i){
  let j=i;while(j>0&&d.frames[j].encoding!=="dense")j--;

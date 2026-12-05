@@ -242,6 +242,12 @@ pub(super) fn validate(root: &Path, p: &Value) -> Result<()> {
         read(&root.join(super::AUTHORITY))? == *p,
         "Q04 parsed plan disagreement",
     )?;
+    validate_retained(root, p)
+}
+
+/// Revalidate the exact retained 1.3 plan after a later presentation revision.
+/// Its original scientific snapshot and every numerical predicate remain unchanged.
+pub(super) fn validate_retained(root: &Path, p: &Value) -> Result<()> {
     require(
         p["q04_prior_plan"] == PRIOR_PATH
             && p["q04_prior_plan_sha256"] == PRIOR_SHA

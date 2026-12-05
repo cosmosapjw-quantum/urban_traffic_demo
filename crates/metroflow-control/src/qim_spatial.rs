@@ -60,7 +60,7 @@ fn list<'a>(v: &'a Value, name: &str) -> Result<&'a Vec<Value>> {
 fn decode<T: serde::de::DeserializeOwned>(v: Value, name: &str) -> Result<T> {
     serde_json::from_value(v).map_err(|e| format!("{name}: {e}"))
 }
-fn seal(v: &mut Value, key: &str) -> Result<String> {
+pub(crate) fn seal(v: &mut Value, key: &str) -> Result<String> {
     let old = digest(&v[key], key)?;
     v[key] = json!("");
     // Canonical JSON bytes are identical to to_vec, without retaining a large
@@ -636,4 +636,126 @@ mod spatial_benchmark {
             println!("avx2 unavailable");
         }
     }
+}
+
+/// Geometry for a review export. The original city seal is verified before any
+/// presentation-only intervention is materialized. Historical qim-spatial stays strict.
+pub fn review_geometry(args: &[String]) -> Result<Value> {
+    require(
+        args.len() == 4,
+        "review geometry needs city/hash/manifest/hash",
+    )?;
+    let mut city = Value::Object(read_selected(Path::new(&args[0]), &args[1], None)?);
+    require(
+        city["schema"] == "metroflow_city_v1"
+            && city["identity_scheme"] == "metroflow_native_city_v1",
+        "native city schema",
+    )?;
+    let city_id = seal(&mut city, "identity")?;
+    let population = city["requested_population"].clone();
+    let mut m = Value::Object(read_selected(Path::new(&args[2]), &args[3], None)?);
+    require(
+        m["schema"] == "metroflow_native_declaration_v1"
+            && m["static"]["schema"] == "native_calendar_static_v1",
+        "native manifest schema",
+    )?;
+    let schedule = seal(&mut m["calendar"], "schedule_identity")?;
+    let calendar_sha = crate::sha(&serde_json::to_vec(&m["calendar"]).map_err(|e| e.to_string())?);
+    let static_id = seal(&mut m["static"], "identity")?;
+    require(
+        m["static"]["city_identity"] == city_id
+            && m["calendar"]["city_identity"] == city_id
+            && m["static"]["schedule_identity"] == schedule,
+        "review city/schedule binding",
+    )?;
+    let step = finite(&m["static"]["step_s"], "step_s")?;
+    let nodes: BTreeMap<String, [f64; 3]> =
+        decode::<Vec<Node>>(city["roadmap"]["nodes"].clone(), "nodes")?
+            .into_iter()
+            .map(|n| (n.id, n.xyz))
+            .collect();
+    let sections = list(&city["roadmap"]["sections"], "sections")?;
+    let mut known = BTreeSet::new();
+    for s in sections {
+        for (d, key) in [(0, "forward_lanes"), (1, "backward_lanes")] {
+            if count(&s[key], key)? > 0 {
+                known.insert(format!("{}|{d}", text(&s["id"], "section id")?));
+            }
+        }
+    }
+    let ids = list(&m["static"]["link_ids"], "links")?;
+    let groups = list(&m["static"]["groups"], "groups")?;
+    require(ids.len() == groups.len(), "review link/group mismatch")?;
+    let mut arcs = BTreeMap::new();
+    for a in list(&m["static"]["route_arcs"], "arcs")? {
+        let a = list(a, "arc")?;
+        require(a.len() == 3, "arc shape")?;
+        require(
+            arcs.insert(
+                text(&a[0], "link")?.to_owned(),
+                (
+                    text(&a[1], "tail")?.to_owned(),
+                    text(&a[2], "head")?.to_owned(),
+                ),
+            )
+            .is_none(),
+            "duplicate arc",
+        )?;
+    }
+    let mut overlay_ids = Vec::new();
+    let mut overlay_geometry = Vec::new();
+    let mut additions = Vec::new();
+    for (i, id) in ids.iter().enumerate() {
+        let id = text(id, "link id")?;
+        if known.contains(id) {
+            continue;
+        }
+        let (tail, head) = arcs.get(id).ok_or("overlay missing arc")?;
+        require(
+            id == format!("b:{tail}>{head}|0") && tail != head,
+            "only explicit native one-way bridge overlays are supported",
+        )?;
+        let a = nodes
+            .get(tail)
+            .ok_or("overlay tail absent from base city")?;
+        let b = nodes
+            .get(head)
+            .ok_or("overlay head absent from base city")?;
+        let length = finite(&groups[i][0], "overlay length")?;
+        let geometric = a
+            .iter()
+            .zip(b)
+            .map(|(x, y)| (x - y).powi(2))
+            .sum::<f64>()
+            .sqrt();
+        // The retained intervention declares topology and a physical length, but
+        // no surveyed/polyline geometry. Draw only the endpoint connector and
+        // disclose that it is schematic; never substitute its length in physics.
+        require(
+            length > 0.
+                && geometric.is_finite()
+                && geometric > 0.
+                && length + 1e-8 * length.max(1.) >= geometric,
+            "bridge physical length is shorter than endpoint chord",
+        )?;
+        overlay_geometry.push(json!({"link_id":id,"display_geometry":"schematic_endpoint_connector",
+            "endpoint_chord_m":geometric,"physical_length_m":length,
+            "polyline_observed":false,"physical_length_source":"native manifest groups length; display chord is not used in dynamics"}));
+        additions.push(json!({"id":id.strip_suffix("|0").unwrap(),"start":tail,"end":head,"length_m":length,
+            "points":[a,b],"forward_lanes":1,"backward_lanes":0,"facility":"manifest_bridge_overlay","hierarchy":"local"}));
+        overlay_ids.push(id.to_owned());
+    }
+    city["roadmap"]["sections"]
+        .as_array_mut()
+        .ok_or("sections")?
+        .extend(additions);
+    let (sections, links, view_box) = topology(&mut city, &m["static"])?;
+    let link_ids_sha =
+        crate::sha(&serde_json::to_vec(&m["static"]["link_ids"]).map_err(|e| e.to_string())?);
+    Ok(
+        json!({"city_sha256":args[1],"manifest_sha256":args[3],"city_identity":city_id,
+        "manifest_static_identity":static_id,"schedule_identity":schedule,"calendar_content_sha256":calendar_sha,
+        "population":population,"step_s":step,"link_ids_sha256":link_ids_sha,"sections":sections,"links":links,
+        "view_box":view_box,"overlay_link_ids":overlay_ids,"overlay_geometry":overlay_geometry,"windows":m["static"]["windows"]}),
+    )
 }

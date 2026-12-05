@@ -4,6 +4,8 @@ use serde_json::{json, Value};
 use std::path::Path;
 #[path = "q04_gate.rs"]
 mod q04_gate;
+#[path = "q05_gate.rs"]
+mod q05_gate;
 
 pub const AUTHORITY: &str = "docs/qim/PLAN.json";
 pub const MATRIX: &str = "scenarios/v1/release_matrix.json";
@@ -23,7 +25,7 @@ const HISTORICAL_SHA: &str = "80f64cb836782f1557f70eece21a1431e7e9f5aefdc0c20875
 /// Version 1.1 observes Coastal at noon because its frozen weekend calendar
 /// provides no completed car trips at 8 h. Other numerical predicates are unchanged.
 pub fn refinement_horizon(version: &str, case: &str) -> u64 {
-    if matches!(version, "1.1.0" | "1.2.0" | "1.3.0") && case == COASTAL_CASE {
+    if matches!(version, "1.1.0" | "1.2.0" | "1.3.0" | "1.4.0") && case == COASTAL_CASE {
         43200
     } else {
         28800
@@ -32,7 +34,10 @@ pub fn refinement_horizon(version: &str, case: &str) -> u64 {
 
 pub fn validate(root: &Path) -> Result<Value> {
     let p = read_json(&root.join(AUTHORITY))?;
-    let revised = matches!(p["version"].as_str(), Some("1.1.0" | "1.2.0" | "1.3.0"));
+    let revised = matches!(
+        p["version"].as_str(),
+        Some("1.1.0" | "1.2.0" | "1.3.0" | "1.4.0")
+    );
     require(
         p["schema"] == 1
             && (p["version"] == "1.0.0" || revised)
@@ -157,6 +162,8 @@ pub fn validate(root: &Path) -> Result<Value> {
         crate::q03_gate::validate_retained(root, &p)?;
     } else if p["version"] == "1.3.0" {
         q04_gate::validate(root, &p)?;
+    } else if p["version"] == "1.4.0" {
+        q05_gate::validate(root, &p)?;
     }
     Ok(p)
 }
@@ -521,6 +528,16 @@ pub fn validate_acceptance(e: &Value) -> Result<()> {
 
 #[cfg(test)]
 mod acceptance_tests {
+    #[test]
+    fn q05_revision_preserves_coastal_noon_and_weekday_horizons() {
+        assert_eq!(
+            super::refinement_horizon("1.4.0", super::COASTAL_CASE),
+            43200
+        );
+        for case in ["valley_weekday_s7", "river_weekday_s17"] {
+            assert_eq!(super::refinement_horizon("1.4.0", case), 28800);
+        }
+    }
     #[test]
     fn q04_revision_preserves_coastal_noon_and_weekday_horizons() {
         assert_eq!(

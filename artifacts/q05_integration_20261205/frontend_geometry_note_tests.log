@@ -1,0 +1,12 @@
+COMMAND: PYTHONPATH=frontend/src python3 -m unittest discover -s frontend/tests -p test_qim_spatial_view.py -v
+test_compare_reuses_two_native_projections_and_requires_same_times (test_qim_spatial_view.SpatialViewTests.test_compare_reuses_two_native_projections_and_requires_same_times) ... ok
+test_native_spatial_payload_and_matched_temporal_context (test_qim_spatial_view.SpatialViewTests.test_native_spatial_payload_and_matched_temporal_context) ... ok
+test_review_keeps_native_metrics_and_exposes_sample_playback (test_qim_spatial_view.SpatialViewTests.test_review_keeps_native_metrics_and_exposes_sample_playback) ... ok
+test_review_rejects_unaligned_native_link_metric_rows (test_qim_spatial_view.SpatialViewTests.test_review_rejects_unaligned_native_link_metric_rows) ... ok
+test_spatial_without_time_is_read_only (test_qim_spatial_view.SpatialViewTests.test_spatial_without_time_is_read_only) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.633s
+
+OK
+EXIT_CODE: 0

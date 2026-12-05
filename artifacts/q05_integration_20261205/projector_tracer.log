@@ -1,0 +1,25 @@
+{
+  "files": {
+    "route_probe.json": {
+      "bytes": 145,
+      "sha256": "cc21fb6d247da133d4a5be33cd0e0703ced6af04b798d18aa399cc4f875af375"
+    },
+    "spatial.json": {
+      "bytes": 9401493,
+      "sha256": "f6957e3c65bae846dccd05b859b8053942de2d4f8a5b780247d4e039bc5ac6fc"
+    },
+    "summary.json": {
+      "bytes": 11690,
+      "sha256": "8ce4be33815b0f4315cf459b13614264f772208613057c4779a28890343c1f5d"
+    },
+    "timeseries.jsonl": {
+      "bytes": 2231659,
+      "sha256": "e35abc461098d7e8269858590cf5acf4fb49968d554dfac027a33fe03dcc32c1"
+    }
+  },
+  "frames": 48,
+  "link_frame_checks": 76128,
+  "links": 1586,
+  "out": "/home/cosmosapjw/research_backups/metroflow_q05_integration_20261205/tracer_projection",
+  "status": "VERIFIED"
+}

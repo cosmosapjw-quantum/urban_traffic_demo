@@ -47,3 +47,7 @@ pub mod q03_gate;
 pub mod qim_replay;
 
 pub mod qim_spatial;
+
+pub mod qim_review;
+
+pub mod q05_validate;
