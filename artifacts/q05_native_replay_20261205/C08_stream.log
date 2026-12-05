@@ -1,0 +1,9 @@
+
+running 1 test
+{"exact_equal":true,"max_ms":16.151578,"median_ms":14.435197,"min_ms":13.586634,"mode":"stream","path":"/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_river/epoch_10/day/day.json","trials":9}
+{"exact_equal":true,"max_ms":17.184479999999997,"median_ms":13.710099,"min_ms":11.422293,"mode":"stream","path":"/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_coastal/epoch_10/day/day.json","trials":9}
+{"exact_equal":true,"max_ms":11.166756999999999,"median_ms":10.580433,"min_ms":10.479640999999999,"mode":"stream","path":"/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_10/day/day.json","trials":9}
+test qim_replay::benchmark::actual_input_bench ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.39s
+

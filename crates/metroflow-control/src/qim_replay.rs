@@ -386,3 +386,164 @@ pub fn command(args: &[String]) -> Result<Value> {
         args.len() == 4,
     )
 }
+
+#[cfg(test)]
+mod benchmark {
+    use super::*;
+    use std::{hint::black_box, time::Instant};
+
+    fn sources() -> Vec<(String, String)> {
+        std::fs::read_to_string(std::env::var("Q05_INPUTS").unwrap())
+            .unwrap()
+            .lines()
+            .map(|l| {
+                let (hash, path) = l.split_once("  ").unwrap();
+                (hash.into(), path.into())
+            })
+            .collect()
+    }
+
+    #[test]
+    #[ignore = "explicit actual-input performance experiment"]
+    fn actual_input_bench() {
+        let mode = std::env::var("Q05_BENCH_MODE").unwrap();
+        for (hash, path) in sources() {
+            let expected = project(
+                read_projection(Path::new(&path), &hash).unwrap(),
+                &hash,
+                72,
+                false,
+            )
+            .unwrap();
+            let mut timings = Vec::new();
+            for _ in 0..9 {
+                let t = Instant::now();
+                let m = if mode == "full" {
+                    let raw = std::fs::read(&path).unwrap();
+                    assert_eq!(crate::sha(&raw), hash);
+                    serde_json::from_slice::<Value>(&raw)
+                        .unwrap()
+                        .as_object()
+                        .unwrap()
+                        .clone()
+                } else {
+                    read_projection(Path::new(&path), &hash).unwrap()
+                };
+                let out = project(m, &hash, 72, mode == "parallel").unwrap();
+                let bytes = serde_json::to_vec_pretty(&out).unwrap();
+                timings.push(t.elapsed().as_secs_f64() * 1000.0);
+                assert_eq!(out, expected);
+                black_box(bytes);
+            }
+            timings.sort_by(f64::total_cmp);
+            println!(
+                "{}",
+                json!({"path":path,"mode":mode,"median_ms":timings[4],"min_ms":timings[0],"max_ms":timings[8],"trials":9,"exact_equal":true})
+            );
+        }
+    }
+
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx2")]
+    unsafe fn vector_minmax(s: &[u32]) -> (u32, u32) {
+        use std::arch::x86_64::*;
+        let mut lo = _mm256_set1_epi32(-1);
+        let mut hi = _mm256_setzero_si256();
+        let mut chunks = s.chunks_exact(8);
+        for c in &mut chunks {
+            // Each chunk has eight initialized u32 values. Unaligned load is intentional.
+            let x = unsafe { _mm256_loadu_si256(c.as_ptr().cast()) };
+            lo = _mm256_min_epu32(lo, x);
+            hi = _mm256_max_epu32(hi, x);
+        }
+        let (mut lows, mut highs) = ([0u32; 8], [0u32; 8]);
+        unsafe {
+            _mm256_storeu_si256(lows.as_mut_ptr().cast(), lo);
+            _mm256_storeu_si256(highs.as_mut_ptr().cast(), hi);
+        }
+        let mut low = *lows.iter().min().unwrap();
+        let mut high = *highs.iter().max().unwrap();
+        for &x in chunks.remainder() {
+            low = low.min(x);
+            high = high.max(x);
+        }
+        (low, high)
+    }
+
+    #[cfg(target_arch = "x86_64")]
+    #[test]
+    #[ignore = "explicit SIMD candidate experiment; not production"]
+    fn simd_candidate_bench() {
+        if !std::is_x86_feature_detected!("avx2") {
+            println!("{}", json!({"simd_candidate":"unavailable"}));
+            return;
+        }
+        for (hash, path) in sources() {
+            let m = read_projection(Path::new(&path), &hash).unwrap();
+            let samples: Vec<Sample> = m["series_per_minute"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|r| Sample {
+                    t: r[0].as_f64().unwrap(),
+                    atoms: count(&r[1], "atoms").unwrap(),
+                    pending: count(&r[2], "pending").unwrap(),
+                })
+                .collect();
+            assert!(samples
+                .iter()
+                .all(|x| x.atoms <= u32::MAX as u64 && x.pending <= u32::MAX as u64));
+            let n = samples.len();
+            let expected: Vec<_> = (0..72)
+                .map(|j| {
+                    let x = envelope(&samples[j * n / 72..(j + 1) * n / 72]);
+                    (x.atoms_min, x.atoms_max, x.pending_min, x.pending_max)
+                })
+                .collect();
+            let scalar = || {
+                (0..72)
+                    .map(|j| {
+                        let x = envelope(&samples[j * n / 72..(j + 1) * n / 72]);
+                        (x.atoms_min, x.atoms_max, x.pending_min, x.pending_max)
+                    })
+                    .collect::<Vec<_>>()
+            };
+            // Include AoS-to-SoA conversion in candidate cost; no amortization assumption.
+            let vector = || {
+                let a: Vec<u32> = samples.iter().map(|x| x.atoms as u32).collect();
+                let p: Vec<u32> = samples.iter().map(|x| x.pending as u32).collect();
+                (0..72)
+                    .map(|j| {
+                        let range = j * n / 72..(j + 1) * n / 72;
+                        // AVX2 runtime feature check above; all slices nonempty and bounded.
+                        let (al, ah) = unsafe { vector_minmax(&a[range.clone()]) };
+                        let (pl, ph) = unsafe { vector_minmax(&p[range]) };
+                        (al as u64, ah as u64, pl as u64, ph as u64)
+                    })
+                    .collect::<Vec<_>>()
+            };
+            assert_eq!(scalar(), expected);
+            assert_eq!(vector(), expected);
+            let mut st = Vec::new();
+            let mut vt = Vec::new();
+            for _ in 0..5 {
+                let t = Instant::now();
+                for _ in 0..2000 {
+                    black_box(scalar());
+                }
+                st.push(t.elapsed().as_secs_f64() * 1000.0 / 2000.0);
+                let t = Instant::now();
+                for _ in 0..2000 {
+                    black_box(vector());
+                }
+                vt.push(t.elapsed().as_secs_f64() * 1000.0 / 2000.0);
+            }
+            st.sort_by(f64::total_cmp);
+            vt.sort_by(f64::total_cmp);
+            println!(
+                "{}",
+                json!({"path":path,"simd_candidate":"avx2_u32","exact_equal":true,"scalar_median_ms":st[2],"simd_including_pack_median_ms":vt[2],"repetitions_per_trial":2000,"trials":5,"production_enabled":false})
+            );
+        }
+    }
+}

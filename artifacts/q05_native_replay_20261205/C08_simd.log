@@ -1,0 +1,9 @@
+
+running 1 test
+{"exact_equal":true,"path":"/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_river/epoch_10/day/day.json","production_enabled":false,"repetitions_per_trial":2000,"scalar_median_ms":0.0010836835,"simd_candidate":"avx2_u32","simd_including_pack_median_ms":0.001825829,"trials":5}
+{"exact_equal":true,"path":"/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_coastal/epoch_10/day/day.json","production_enabled":false,"repetitions_per_trial":2000,"scalar_median_ms":0.00107627,"simd_candidate":"avx2_u32","simd_including_pack_median_ms":0.001449544,"trials":5}
+{"exact_equal":true,"path":"/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_10/day/day.json","production_enabled":false,"repetitions_per_trial":2000,"scalar_median_ms":0.001079436,"simd_candidate":"avx2_u32","simd_including_pack_median_ms":0.001453687,"trials":5}
+test qim_replay::benchmark::simd_candidate_bench ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.12s
+
