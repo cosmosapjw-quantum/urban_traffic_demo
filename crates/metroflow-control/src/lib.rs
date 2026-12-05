@@ -43,3 +43,5 @@ pub fn read_json(path: &Path) -> Result<Value> {
 pub mod terminal;
 
 pub mod q03_gate;
+
+pub mod qim_replay;

@@ -8,6 +8,7 @@ description = "Native MetroFlow control, scientific plan and receipt verificatio
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 sha2 = "0.10"
+rayon = "1"
 
 [[bin]]
 name = "metroflow"
