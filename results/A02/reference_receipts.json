@@ -1,0 +1,17 @@
+{
+  "node": "A02",
+  "scope": "isolated native local reference and specified receiver tests",
+  "terminal_result": "VERIFIED_SCOPED",
+  "source_base": "2cb38b2e434902e6f26a34f3347b6a3559bbe1f6",
+  "reproduce": "cargo test --locked --offline -p metroflow-rust --lib --features native-cli adaptive_reference -- --nocapture --test-threads=1",
+  "executed_argv": [
+    "target/debug/deps/_metroflow_rust-3a82f89609a9edb2",
+    "adaptive_reference",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "binary_sha256": "0f7b5955509f0f61a04c791fe76f859c263e3578cb419b888074e52e07cfb19d",
+  "exit_code": 0,
+  "stdout": "\nrunning 4 tests\ntest v1_road::adaptive_reference::tests::adaptive_reference_activity_rates_and_vacuum ... ok\ntest v1_road::adaptive_reference::tests::adaptive_reference_drive_energy_and_memory ... A02 p_on_after_2s=0.300792242604, on/off initial acceleration difference=2 m/s2\nok\ntest v1_road::adaptive_reference::tests::adaptive_reference_stationary_generator ... ok\ntest v1_road::adaptive_reference::tests::adaptive_reference_transient_tube_and_nonviable_input ... A02 worst_closing=0.222222222222222 m; NONVIABLE_INPUT allowable_acceleration=[-2,-10] m/s2\nok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 507 filtered out; finished in 0.00s\n\n",
+  "notes": "externally powered local physical reference, positive-rate stationary density and zero-rate limits"
+}

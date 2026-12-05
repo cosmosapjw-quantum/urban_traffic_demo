@@ -29,6 +29,9 @@ mod v1_rank_projection;
 mod v1_ready_rank;
 #[path = "v1_e8_resident.rs"]
 mod v1_e8_resident;
+#[cfg(test)]
+#[path = "v1_qim_internal_reference.rs"]
+mod adaptive_reference;
 #[cfg(feature="native-cli")]
 #[path = "v1_qim_road.rs"]
 pub(crate) mod v1_qim_road;
