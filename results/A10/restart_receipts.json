@@ -1,0 +1,32 @@
+{
+  "source": "readout.json",
+  "completed": [
+    {
+      "id": "A10_F1_RESUME_NOMINAL_B",
+      "terminal_state_sha256": "49e4d627de95b7185a32495b0289d8a34333fcbc09cc3382b5ff7bda44d4f5b9"
+    },
+    {
+      "id": "A10_F3_RESUME_NOMINAL_B",
+      "terminal_state_sha256": "986c31a3501f2818b5a716d783c4b324ff369b64eaa3479046993f0032467012"
+    },
+    {
+      "id": "A10_F4_RESUME_NOMINAL_B",
+      "terminal_state_sha256": "e01216d031f40780bd71f2ce09995f48758f9a229267d60dab6a0872ab0bb386"
+    },
+    {
+      "id": "A10_F5_RESUME_NOMINAL_B",
+      "terminal_state_sha256": "bbf0a3319d29ece4ec30d3b868982208ccabaa2c303941099a9cf32c36ffebce"
+    },
+    {
+      "id": "A10_F6_RESUME_NOMINAL_B",
+      "terminal_state_sha256": "7b166327f6774eac2a19a7fcb0754eb5544a907752ad05f0292efc4747c258d6"
+    }
+  ],
+  "other": {
+    "A10_F2_RESUME_NOMINAL_B": {
+      "execution": "not_run",
+      "reason": "missing delayed-leader history receiver or its required source checkpoint",
+      "scope": "BLOCKED_DEPENDENCY"
+    }
+  }
+}

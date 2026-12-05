@@ -1,0 +1,35 @@
+{
+  "fixture": "feedback_witness.json",
+  "edges": [
+    [
+      "actual turn and physical queue",
+      "committed road segment",
+      "completed passage and queue snapshot"
+    ],
+    [
+      "sample and release clock",
+      "adaptive_release",
+      "two-turn local belief or free prior"
+    ],
+    [
+      "belief and held driver",
+      "on_context",
+      "vehicle-trip activity at decision time"
+    ],
+    [
+      "old/alternative finite-response costs and activity",
+      "adaptive_entry",
+      "signed gain, route/hold"
+    ],
+    [
+      "accepted suffix",
+      "resident road atom plus trip registry",
+      "future physical turn"
+    ],
+    [
+      "realized city output",
+      "QIM LUTI step",
+      "A11 next-epoch decision"
+    ]
+  ]
+}

@@ -1,0 +1,555 @@
+{
+  "source": "../A05/feedback_witness.json",
+  "units": "seconds",
+  "arms": [
+    {
+      "dt_s": 5.0,
+      "first_tag": 0,
+      "probes": [
+        {
+          "adaptive_context": {
+            "activity": 0.0,
+            "available_delay_s": 0.0,
+            "current_cell": 1,
+            "current_offset": 0,
+            "current_tag": 0,
+            "entry_speed_m_s": 0.0,
+            "phase": "offer",
+            "prepared_source_s": null,
+            "released_at_s": null,
+            "source_kind": "static_prior"
+          },
+          "candidate_known_cost_s": 32.899999742730955,
+          "candidate_path_cells": [
+            1,
+            2,
+            4
+          ],
+          "candidate_path_complete": true,
+          "decision": "kept_guard_or_same",
+          "decision_time_s": 0.0,
+          "ex_post": {
+            "censoring": "road_duration_observed",
+            "completion_observed": true,
+            "completion_s": 562.8943171483745,
+            "final_route_tag": 0,
+            "observation_horizon_s": 650.0,
+            "offered_s": 0.0,
+            "release_s": 0.0,
+            "release_to_completion_s": 562.8943171483745,
+            "remaining_road_s": 562.8943171483745,
+            "road_exit_observed": true,
+            "road_exit_s": 562.8943171483745,
+            "road_offer_to_exit_s": 562.8943171483745,
+            "road_prediction_error_s": 529.9943174056435,
+            "scheduled_completion_s": 562.8943171483745
+          },
+          "information_age_s": null,
+          "information_time_s": null,
+          "planned_known_cost_s": 32.899999742730955,
+          "planned_known_delay_s": 0.0,
+          "planned_path_cells": [
+            1,
+            2,
+            4
+          ],
+          "planned_path_complete": true,
+          "planned_tag": 0,
+          "required_gain_s": 120.0,
+          "selected_for": [
+            "first_evaluation_in_hour"
+          ],
+          "selected_known_cost_s": 32.899999742730955,
+          "selected_tag": 0,
+          "trip_id": 0
+        },
+        {
+          "adaptive_context": {
+            "activity": 0.27701461702219216,
+            "available_delay_s": 0.0,
+            "current_cell": 1,
+            "current_offset": 1,
+            "current_tag": 2,
+            "entry_speed_m_s": 10.0,
+            "phase": "link_entry",
+            "prepared_source_s": 300.0,
+            "released_at_s": 360.0,
+            "source_kind": "released"
+          },
+          "candidate_known_cost_s": 30.0,
+          "candidate_path_cells": [
+            1,
+            3,
+            4
+          ],
+          "candidate_path_complete": true,
+          "decision": "switched",
+          "decision_time_s": 382.9,
+          "ex_post": {
+            "censoring": "road_duration_observed",
+            "completion_observed": true,
+            "completion_s": 563.3943171483745,
+            "final_route_tag": 3,
+            "observation_horizon_s": 650.0,
+            "offered_s": 20.0,
+            "release_s": 20.0,
+            "release_to_completion_s": 543.3943171483745,
+            "remaining_road_s": 180.49431714837453,
+            "road_exit_observed": true,
+            "road_exit_s": 563.3943171483745,
+            "road_offer_to_exit_s": 543.3943171483745,
+            "road_prediction_error_s": 150.49431714837453,
+            "scheduled_completion_s": 563.3943171483745
+          },
+          "information_age_s": 82.89999999999998,
+          "information_time_s": 300.0,
+          "planned_known_cost_s": 309.9943553312106,
+          "planned_known_delay_s": 279.9943553312106,
+          "planned_path_cells": [
+            1,
+            2,
+            4
+          ],
+          "planned_path_complete": true,
+          "planned_tag": 2,
+          "required_gain_s": 103.37912297866848,
+          "selected_for": [
+            "first_switch_in_hour"
+          ],
+          "selected_known_cost_s": 30.0,
+          "selected_tag": 3,
+          "trip_id": 1
+        }
+      ]
+    },
+    {
+      "dt_s": 5.0,
+      "first_tag": 1,
+      "probes": [
+        {
+          "adaptive_context": {
+            "activity": 0.0,
+            "available_delay_s": 0.0,
+            "current_cell": 1,
+            "current_offset": 0,
+            "current_tag": 1,
+            "entry_speed_m_s": 0.0,
+            "phase": "offer",
+            "prepared_source_s": null,
+            "released_at_s": null,
+            "source_kind": "static_prior"
+          },
+          "candidate_known_cost_s": 32.899999742730955,
+          "candidate_path_cells": [
+            1,
+            2,
+            4
+          ],
+          "candidate_path_complete": true,
+          "decision": "kept_guard_or_same",
+          "decision_time_s": 0.0,
+          "ex_post": {
+            "censoring": "road_duration_observed",
+            "completion_observed": true,
+            "completion_s": 562.8943171483745,
+            "final_route_tag": 1,
+            "observation_horizon_s": 650.0,
+            "offered_s": 0.0,
+            "release_s": 0.0,
+            "release_to_completion_s": 562.8943171483745,
+            "remaining_road_s": 562.8943171483745,
+            "road_exit_observed": true,
+            "road_exit_s": 562.8943171483745,
+            "road_offer_to_exit_s": 562.8943171483745,
+            "road_prediction_error_s": 529.9943174056435,
+            "scheduled_completion_s": 562.8943171483745
+          },
+          "information_age_s": null,
+          "information_time_s": null,
+          "planned_known_cost_s": 32.899999742730955,
+          "planned_known_delay_s": 0.0,
+          "planned_path_cells": [
+            1,
+            3,
+            4
+          ],
+          "planned_path_complete": true,
+          "planned_tag": 1,
+          "required_gain_s": 120.0,
+          "selected_for": [
+            "first_evaluation_in_hour"
+          ],
+          "selected_known_cost_s": 32.899999742730955,
+          "selected_tag": 1,
+          "trip_id": 0
+        }
+      ]
+    },
+    {
+      "dt_s": 2.5,
+      "first_tag": 0,
+      "probes": [
+        {
+          "adaptive_context": {
+            "activity": 0.0,
+            "available_delay_s": 0.0,
+            "current_cell": 1,
+            "current_offset": 0,
+            "current_tag": 0,
+            "entry_speed_m_s": 0.0,
+            "phase": "offer",
+            "prepared_source_s": null,
+            "released_at_s": null,
+            "source_kind": "static_prior"
+          },
+          "candidate_known_cost_s": 32.899999742730955,
+          "candidate_path_cells": [
+            1,
+            2,
+            4
+          ],
+          "candidate_path_complete": true,
+          "decision": "kept_guard_or_same",
+          "decision_time_s": 0.0,
+          "ex_post": {
+            "censoring": "road_duration_observed",
+            "completion_observed": true,
+            "completion_s": 562.8943171483745,
+            "final_route_tag": 0,
+            "observation_horizon_s": 650.0,
+            "offered_s": 0.0,
+            "release_s": 0.0,
+            "release_to_completion_s": 562.8943171483745,
+            "remaining_road_s": 562.8943171483745,
+            "road_exit_observed": true,
+            "road_exit_s": 562.8943171483745,
+            "road_offer_to_exit_s": 562.8943171483745,
+            "road_prediction_error_s": 529.9943174056435,
+            "scheduled_completion_s": 562.8943171483745
+          },
+          "information_age_s": null,
+          "information_time_s": null,
+          "planned_known_cost_s": 32.899999742730955,
+          "planned_known_delay_s": 0.0,
+          "planned_path_cells": [
+            1,
+            2,
+            4
+          ],
+          "planned_path_complete": true,
+          "planned_tag": 0,
+          "required_gain_s": 120.0,
+          "selected_for": [
+            "first_evaluation_in_hour"
+          ],
+          "selected_known_cost_s": 32.899999742730955,
+          "selected_tag": 0,
+          "trip_id": 0
+        },
+        {
+          "adaptive_context": {
+            "activity": 0.27701461702219216,
+            "available_delay_s": 0.0,
+            "current_cell": 1,
+            "current_offset": 1,
+            "current_tag": 2,
+            "entry_speed_m_s": 10.0,
+            "phase": "link_entry",
+            "prepared_source_s": 300.0,
+            "released_at_s": 360.0,
+            "source_kind": "released"
+          },
+          "candidate_known_cost_s": 30.0,
+          "candidate_path_cells": [
+            1,
+            3,
+            4
+          ],
+          "candidate_path_complete": true,
+          "decision": "switched",
+          "decision_time_s": 382.9,
+          "ex_post": {
+            "censoring": "road_duration_observed",
+            "completion_observed": true,
+            "completion_s": 563.3943171483745,
+            "final_route_tag": 3,
+            "observation_horizon_s": 650.0,
+            "offered_s": 20.0,
+            "release_s": 20.0,
+            "release_to_completion_s": 543.3943171483745,
+            "remaining_road_s": 180.49431714837453,
+            "road_exit_observed": true,
+            "road_exit_s": 563.3943171483745,
+            "road_offer_to_exit_s": 543.3943171483745,
+            "road_prediction_error_s": 150.49431714837453,
+            "scheduled_completion_s": 563.3943171483745
+          },
+          "information_age_s": 82.89999999999998,
+          "information_time_s": 300.0,
+          "planned_known_cost_s": 309.9943553312106,
+          "planned_known_delay_s": 279.9943553312106,
+          "planned_path_cells": [
+            1,
+            2,
+            4
+          ],
+          "planned_path_complete": true,
+          "planned_tag": 2,
+          "required_gain_s": 103.37912297866848,
+          "selected_for": [
+            "first_switch_in_hour"
+          ],
+          "selected_known_cost_s": 30.0,
+          "selected_tag": 3,
+          "trip_id": 1
+        }
+      ]
+    },
+    {
+      "dt_s": 2.5,
+      "first_tag": 1,
+      "probes": [
+        {
+          "adaptive_context": {
+            "activity": 0.0,
+            "available_delay_s": 0.0,
+            "current_cell": 1,
+            "current_offset": 0,
+            "current_tag": 1,
+            "entry_speed_m_s": 0.0,
+            "phase": "offer",
+            "prepared_source_s": null,
+            "released_at_s": null,
+            "source_kind": "static_prior"
+          },
+          "candidate_known_cost_s": 32.899999742730955,
+          "candidate_path_cells": [
+            1,
+            2,
+            4
+          ],
+          "candidate_path_complete": true,
+          "decision": "kept_guard_or_same",
+          "decision_time_s": 0.0,
+          "ex_post": {
+            "censoring": "road_duration_observed",
+            "completion_observed": true,
+            "completion_s": 562.8943171483745,
+            "final_route_tag": 1,
+            "observation_horizon_s": 650.0,
+            "offered_s": 0.0,
+            "release_s": 0.0,
+            "release_to_completion_s": 562.8943171483745,
+            "remaining_road_s": 562.8943171483745,
+            "road_exit_observed": true,
+            "road_exit_s": 562.8943171483745,
+            "road_offer_to_exit_s": 562.8943171483745,
+            "road_prediction_error_s": 529.9943174056435,
+            "scheduled_completion_s": 562.8943171483745
+          },
+          "information_age_s": null,
+          "information_time_s": null,
+          "planned_known_cost_s": 32.899999742730955,
+          "planned_known_delay_s": 0.0,
+          "planned_path_cells": [
+            1,
+            3,
+            4
+          ],
+          "planned_path_complete": true,
+          "planned_tag": 1,
+          "required_gain_s": 120.0,
+          "selected_for": [
+            "first_evaluation_in_hour"
+          ],
+          "selected_known_cost_s": 32.899999742730955,
+          "selected_tag": 1,
+          "trip_id": 0
+        }
+      ]
+    },
+    {
+      "dt_s": 1.25,
+      "first_tag": 0,
+      "probes": [
+        {
+          "adaptive_context": {
+            "activity": 0.0,
+            "available_delay_s": 0.0,
+            "current_cell": 1,
+            "current_offset": 0,
+            "current_tag": 0,
+            "entry_speed_m_s": 0.0,
+            "phase": "offer",
+            "prepared_source_s": null,
+            "released_at_s": null,
+            "source_kind": "static_prior"
+          },
+          "candidate_known_cost_s": 32.899999742730955,
+          "candidate_path_cells": [
+            1,
+            2,
+            4
+          ],
+          "candidate_path_complete": true,
+          "decision": "kept_guard_or_same",
+          "decision_time_s": 0.0,
+          "ex_post": {
+            "censoring": "road_duration_observed",
+            "completion_observed": true,
+            "completion_s": 562.8943171483745,
+            "final_route_tag": 0,
+            "observation_horizon_s": 650.0,
+            "offered_s": 0.0,
+            "release_s": 0.0,
+            "release_to_completion_s": 562.8943171483745,
+            "remaining_road_s": 562.8943171483745,
+            "road_exit_observed": true,
+            "road_exit_s": 562.8943171483745,
+            "road_offer_to_exit_s": 562.8943171483745,
+            "road_prediction_error_s": 529.9943174056435,
+            "scheduled_completion_s": 562.8943171483745
+          },
+          "information_age_s": null,
+          "information_time_s": null,
+          "planned_known_cost_s": 32.899999742730955,
+          "planned_known_delay_s": 0.0,
+          "planned_path_cells": [
+            1,
+            2,
+            4
+          ],
+          "planned_path_complete": true,
+          "planned_tag": 0,
+          "required_gain_s": 120.0,
+          "selected_for": [
+            "first_evaluation_in_hour"
+          ],
+          "selected_known_cost_s": 32.899999742730955,
+          "selected_tag": 0,
+          "trip_id": 0
+        },
+        {
+          "adaptive_context": {
+            "activity": 0.27701461702219216,
+            "available_delay_s": 0.0,
+            "current_cell": 1,
+            "current_offset": 1,
+            "current_tag": 2,
+            "entry_speed_m_s": 10.0,
+            "phase": "link_entry",
+            "prepared_source_s": 300.0,
+            "released_at_s": 360.0,
+            "source_kind": "released"
+          },
+          "candidate_known_cost_s": 30.0,
+          "candidate_path_cells": [
+            1,
+            3,
+            4
+          ],
+          "candidate_path_complete": true,
+          "decision": "switched",
+          "decision_time_s": 382.9,
+          "ex_post": {
+            "censoring": "road_duration_observed",
+            "completion_observed": true,
+            "completion_s": 563.3943171483745,
+            "final_route_tag": 3,
+            "observation_horizon_s": 650.0,
+            "offered_s": 20.0,
+            "release_s": 20.0,
+            "release_to_completion_s": 543.3943171483745,
+            "remaining_road_s": 180.49431714837453,
+            "road_exit_observed": true,
+            "road_exit_s": 563.3943171483745,
+            "road_offer_to_exit_s": 543.3943171483745,
+            "road_prediction_error_s": 150.49431714837453,
+            "scheduled_completion_s": 563.3943171483745
+          },
+          "information_age_s": 82.89999999999998,
+          "information_time_s": 300.0,
+          "planned_known_cost_s": 309.9943553312106,
+          "planned_known_delay_s": 279.9943553312106,
+          "planned_path_cells": [
+            1,
+            2,
+            4
+          ],
+          "planned_path_complete": true,
+          "planned_tag": 2,
+          "required_gain_s": 103.37912297866848,
+          "selected_for": [
+            "first_switch_in_hour"
+          ],
+          "selected_known_cost_s": 30.0,
+          "selected_tag": 3,
+          "trip_id": 1
+        }
+      ]
+    },
+    {
+      "dt_s": 1.25,
+      "first_tag": 1,
+      "probes": [
+        {
+          "adaptive_context": {
+            "activity": 0.0,
+            "available_delay_s": 0.0,
+            "current_cell": 1,
+            "current_offset": 0,
+            "current_tag": 1,
+            "entry_speed_m_s": 0.0,
+            "phase": "offer",
+            "prepared_source_s": null,
+            "released_at_s": null,
+            "source_kind": "static_prior"
+          },
+          "candidate_known_cost_s": 32.899999742730955,
+          "candidate_path_cells": [
+            1,
+            2,
+            4
+          ],
+          "candidate_path_complete": true,
+          "decision": "kept_guard_or_same",
+          "decision_time_s": 0.0,
+          "ex_post": {
+            "censoring": "road_duration_observed",
+            "completion_observed": true,
+            "completion_s": 562.8943171483745,
+            "final_route_tag": 1,
+            "observation_horizon_s": 650.0,
+            "offered_s": 0.0,
+            "release_s": 0.0,
+            "release_to_completion_s": 562.8943171483745,
+            "remaining_road_s": 562.8943171483745,
+            "road_exit_observed": true,
+            "road_exit_s": 562.8943171483745,
+            "road_offer_to_exit_s": 562.8943171483745,
+            "road_prediction_error_s": 529.9943174056435,
+            "scheduled_completion_s": 562.8943171483745
+          },
+          "information_age_s": null,
+          "information_time_s": null,
+          "planned_known_cost_s": 32.899999742730955,
+          "planned_known_delay_s": 0.0,
+          "planned_path_cells": [
+            1,
+            3,
+            4
+          ],
+          "planned_path_complete": true,
+          "planned_tag": 1,
+          "required_gain_s": 120.0,
+          "selected_for": [
+            "first_evaluation_in_hour"
+          ],
+          "selected_known_cost_s": 32.899999742730955,
+          "selected_tag": 1,
+          "trip_id": 0
+        }
+      ]
+    }
+  ]
+}

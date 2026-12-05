@@ -1,0 +1,37 @@
+{
+  "source": "causal_proof.md",
+  "transitions": [
+    [
+      "noncar",
+      "keep fixed transit stops or freight tour"
+    ],
+    [
+      "clock_or_budget_ineligible",
+      "keep and record limited review"
+    ],
+    [
+      "no_admissible_suffix",
+      "keep current valid route"
+    ],
+    [
+      "same_route_or_insufficient_gain",
+      "keep"
+    ],
+    [
+      "candidate_fails_storage",
+      "keep and count footprint rejection"
+    ],
+    [
+      "accepted",
+      "retain current link and prefix, atomically change future suffix and route registry"
+    ],
+    [
+      "receiving_supply_exhausted",
+      "physical hold, retain vehicle and mass"
+    ],
+    [
+      "wall_cap",
+      "process termination, separate from no-path"
+    ]
+  ]
+}
