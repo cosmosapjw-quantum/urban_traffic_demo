@@ -1,0 +1,175 @@
+{
+  "schema": "metroflow_q05_observable_theory_check_v1",
+  "date_kst": "2026-12-05",
+  "status": "DERIVATION_AND_FINITE_SYMBOLIC_CHECK_COMPLETED",
+  "audited_base_commit": "d13ad87b45d10da682575866142b4acbbc5c24dc",
+  "branch_at_persistence": "research/q05-integration-review-20261205",
+  "source_sha256": {
+    "crates/metroflow-rust/src/v1_qim_stream.rs": "4c387099f130de9517579a5087f96f4435cdca6c4291f35de0b999327b9039b2",
+    "crates/metroflow-rust/src/v1_qim_road.rs": "932eabd92de70ab0f15de0200c2ef60e4526cca7654fbfa467c793971d634494",
+    "crates/metroflow-rust/src/v1_qim_route.rs": "ccf0886aceaad26d609e343a98b998ea5a6532c12f3187ea825c5ef00ae625cd",
+    "crates/metroflow-rust/src/v1_qim_engine.rs": "352841ca7f107f66dd1ab78cac017158cb531939c1d48a3dcca3fbcf24995953",
+    "crates/metroflow-control/src/qim_spatial.rs": "0997290aa27e74b5650f6d2c1fd6d76bad2c89ac40e52901463c50eb686ee153"
+  },
+  "source_identity_scope": "Read-only inspection of the listed source bytes at the initial commit. Later integration changes require their own implementation evidence.",
+  "selected_stages": [
+    "R5",
+    "R7"
+  ],
+  "skill_context_used": [
+    "PhysMath Research Loop 1.3.0: SKILL.md, STAGE_GUIDE_KO.md R5/R7, THEORY_LOOP.md R5/R7; parent-supplied bounded delegation and integrated policy excerpts",
+    "Mathbox proof-audit: SKILL.md and obligation-checklists.md, general logic/typing, computation-dependent claims and external sources",
+    "Project AGENTS.md and docs/qim/RESEARCH_SSOT_KO.md"
+  ],
+  "claims": [
+    {
+      "id": "link_conservation",
+      "evidence": "derived",
+      "hypotheses": [
+        "consistent initial stock and cumulative counters",
+        "no link-internal atom creation or destruction",
+        "matched entry and exit event updates"
+      ],
+      "statement": "N(t)-N(t0) = E(t)-E(t0)-X(t)+X(t0)",
+      "proof": "Entry changes N-E+X by 1-1=0; exit changes it by -1+1=0; internal evolution leaves it unchanged. Event induction gives invariance."
+    },
+    {
+      "id": "telescoping",
+      "evidence": "derived",
+      "statement": "Sum_j r_j equals endpoint stock difference minus cumulative entries plus cumulative exits.",
+      "finite_cas_support": true
+    },
+    {
+      "id": "density",
+      "evidence": "definition",
+      "statement": "1000*N/L is directed-link all-lanes atom density per km, not footprint occupancy or stop-line queue count."
+    },
+    {
+      "id": "throughput",
+      "evidence": "definition",
+      "statement": "Delta X / Delta t is interval-average exit throughput in atoms/s, not instantaneous speed."
+    },
+    {
+      "id": "speed_projection_counterexample",
+      "evidence": "derived",
+      "scope": "Arbitrary within-link motion with equal projected boundary counts; not a no-go for the full deterministic QIM state.",
+      "statement": "One atom moving 0 or 10 m inside a 1000 m link during 1 s has the same N=1 and Delta E=Delta X=0 but different average speeds."
+    },
+    {
+      "id": "native_stream",
+      "evidence": "source_inspected",
+      "statement": "Initial fixed-route stream uses queue.len, pending.len and integer cumulative entries/exits, checks E-X=N and monotonicity. Departure-only routing integration is a separate current implementation task."
+    }
+  ],
+  "external_tool_evidence": {
+    "wolfram_context": {
+      "tool": "mcp__codex_apps__wolfram_wolframcontext",
+      "status": "NO_RELEVANT_RESULT",
+      "used_as_physics_evidence": false
+    },
+    "wolfram_evaluation": {
+      "tool": "mcp__codex_apps__wolfram_wolframlanguageevaluator",
+      "time_constraint_s": 15,
+      "assertion_tested": "For each integer k from 1 through 32, exact Expand of the symbolic local-balance sum and symbolic telescope remainder is zero.",
+      "arithmetic": "exact symbolic",
+      "finite_domain": {
+        "k_min": 1,
+        "k_max": 32,
+        "cases": 32
+      },
+      "code": "Clear[e,x,n]; residuals=Table[Expand[Sum[(e[i]-x[i])-(e[i-1]-x[i-1])-(e[i]-e[i-1])+(x[i]-x[i-1]),{i,1,k}]],{k,1,32}]; telescope=Table[Expand[Sum[(e[i]-x[i])-(e[i-1]-x[i-1]),{i,1,k}]-(e[k]-x[k])+(e[0]-x[0])],{k,1,32}]; <|\"finite_cases\"->32,\"all_link_balances_zero\"->And@@Thread[residuals==ConstantArray[0,32]],\"all_telescope_zero\"->And@@Thread[telescope==ConstantArray[0,32]],\"speed_counterexample\"-><|\"L_m\"->1000,\"window_s\"->1,\"entry_exit_increments\"->{0,0},\"occupancy\"->1,\"start_position_m\"->100,\"path_A_end_m\"->100,\"path_B_end_m\"->110,\"path_A_speed_m_s\"->0,\"path_B_speed_m_s\"->10|>|>",
+      "raw_result": "Out[1]= <|\"finite_cases\" -> 32, \"all_link_balances_zero\" -> True, \"all_telescope_zero\" -> True, \"speed_counterexample\" -> <|\"L_m\" -> 1000, \"window_s\" -> 1, \"entry_exit_increments\" -> {0, 0}, \"occupancy\" -> 1, \"start_position_m\" -> 100, \"path_A_end_m\" -> 100, \"path_B_end_m\" -> 110, \"path_A_speed_m_s\" -> 0, \"path_B_speed_m_s\" -> 10|>|>",
+      "result": {
+        "finite_cases": 32,
+        "all_link_balances_zero": true,
+        "all_telescope_zero": true
+      },
+      "scope_note": "Finite symbolic check supports but does not replace the event-induction proof. This is not a native simulation run."
+    },
+    "exa": {
+      "tools": [
+        "mcp__codex_apps__exa_web_search_exa",
+        "mcp__codex_apps__exa_web_fetch_exa"
+      ],
+      "queries": [
+        "Original Edie 1963 definitions traffic stream flow density mean speed total distance total time space time region paper",
+        "Daiheng Ni John Leonard 2006 Direct Methods of Determining Traffic Stream Characteristics by Definition PDF author"
+      ],
+      "confirmed_author_bibliography": "https://people.umass.edu/ndh/Publication.html"
+    },
+    "scispace": {
+      "tool": "mcp__codex_apps__scispace_search",
+      "query": "What are Edie's original generalized definitions of traffic flow, density and speed over a space-time domain, and why can endpoint cumulative vehicle counts alone fail to measure instantaneous mean speed? limit:3",
+      "selected_paper": {
+        "id": "direct-methods-of-determining-traffic-stream-characteristics-3a67p6jeqv",
+        "title": "Direct Methods of Determining Traffic Stream Characteristics by Definition",
+        "year": 2006,
+        "url": "https://scispace.com/papers/direct-methods-of-determining-traffic-stream-characteristics-3a67p6jeqv"
+      },
+      "scope": "Discovery and abstract only; no full-text claim."
+    },
+    "parallel": {
+      "tools": [
+        "mcp__codex_apps__parallel_web_search",
+        "mcp__codex_apps__parallel_web_fetch"
+      ],
+      "session_id": "session_92bb581beb081e4bcb8b88257a001bc3",
+      "queries": [
+        "Newell simplified kinematic wave theory cumulative counts 1993",
+        "Daganzo cell transmission model 1994 conservation pdf"
+      ],
+      "primary_sources": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/0191261594900027",
+          "title": "The cell transmission model: A dynamic representation of highway traffic consistent with the hydrodynamic theory",
+          "doi": "10.1016/0191-2615(94)90002-7",
+          "support": "Publisher abstract reports discrete hydrodynamic correspondence and transient queue build-up, propagation and dissipation."
+        },
+        {
+          "url": "http://faculty.ce.berkeley.edu/daganzo/Publications/ISTTT_PA.PDF",
+          "title": "The Lagged Cell-Transmission Model",
+          "support": "Author-hosted text describes conservative cell-content updates by boundary-crossing counts."
+        }
+      ],
+      "failed_full_text_check": {
+        "requested_url": "https://works.bepress.com/daiheng_ni/26/download",
+        "extract_id": "extract_a226587102e2ec611f54a2e95b93ae73",
+        "observed": "SelectedWorks and the Expert Gallery Suite have been discontinued as of April 2025. The page you were attempting to reach is no longer available.",
+        "status": "REDIRECTED_TO_SERVICE_RETIREMENT",
+        "full_text_verified": false
+      }
+    }
+  },
+  "null_contract": {
+    "mean_speed_m_s": {
+      "value": null,
+      "status": "not_observed",
+      "reason": "No matched distance/time observations in four-count stream."
+    },
+    "first_interval_outflow": {
+      "value": null,
+      "status": "missing_previous_sample_unless_fresh_zero_initial_state_bound"
+    },
+    "uncompleted_trip_realized_cost": {
+      "value": null,
+      "status": "trip_unfinished_at_horizon"
+    },
+    "unrecorded_decision_cost": {
+      "value": null,
+      "status": "not_recorded_at_decision"
+    }
+  },
+  "integration_target": {
+    "routing": "existing dynamic departure-only native comparison pair",
+    "observation_interval_s": 300,
+    "mp4_duration_s": 72,
+    "video_interpolation": "sample-and-hold",
+    "physics_to_video_rate_for_24h": 1200,
+    "physical_interval_video_s": 0.25,
+    "implementation_evidence_status": "SEPARATE_CURRENT_TASK"
+  },
+  "novelty_claim": false,
+  "whole_model_convergence_claim": false,
+  "release_accepted": false,
+  "native_simulation_executed_by_this_task": false
+}
