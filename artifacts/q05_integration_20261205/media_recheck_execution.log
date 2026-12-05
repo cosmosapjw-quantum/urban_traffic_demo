@@ -1,0 +1,27 @@
+{
+  "schema": "metroflow_q05_media_verification_v1",
+  "status": "VERIFIED",
+  "duration_s": 72.0,
+  "frames": 1728,
+  "width": 1600,
+  "height": 1000,
+  "video_fps": 24,
+  "native_observations": 288,
+  "native_observation_interval_s": 300,
+  "repeat_frames_per_sample": 6,
+  "interpolation": false,
+  "decoder_exit": 0,
+  "decoder_out_time_us": 72000000,
+  "file": "visual/demo.mp4",
+  "bytes": 4439312,
+  "sha256": "8a84e9aed492506a6a90d28527a6ad2ef7ce7cd5716d6ec38fe9848240ce17d2",
+  "ffmpeg_version": "ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers",
+  "ffmpeg_executable_sha256": "e7e7fb30477f717e6f55f9180a70386c62677ef8a4d4d1a5d948f4098aa3eb99",
+  "encode_executed_in_this_invocation": false,
+  "original_encode_log": {
+    "path": "media_encode.log",
+    "sha256": "e4c8b77f5fccab6de586a1b719654605e899b90eb43e9c179515e2025f1d3c87"
+  },
+  "decode_log": "media_recheck.log",
+  "browser_evidence_sha256": "f71bb87b0847a04ee340dbad9f957a6e5eec4ce71d049339bc9a1ec8839419dd"
+}

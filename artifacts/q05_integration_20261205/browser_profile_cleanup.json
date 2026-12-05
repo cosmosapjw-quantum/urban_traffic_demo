@@ -1,0 +1,13 @@
+{
+  "schema": "metroflow_q05_browser_profile_cleanup_v1",
+  "status": "REMOVED_OWNED_TEMPORARY_PROFILE",
+  "completed_at_utc": "2026-12-05T03:05:33.278305+00:00",
+  "profile": "/tmp/metroflow-review-chrome-918gku",
+  "existed_before": true,
+  "exists_after": false,
+  "matched_profile_chrome_processes": [],
+  "terminated_processes": [],
+  "browser_evidence_sha256_before": "f71bb87b0847a04ee340dbad9f957a6e5eec4ce71d049339bc9a1ec8839419dd",
+  "browser_evidence_sha256_after": "f71bb87b0847a04ee340dbad9f957a6e5eec4ce71d049339bc9a1ec8839419dd",
+  "browser_evidence_unchanged": true
+}

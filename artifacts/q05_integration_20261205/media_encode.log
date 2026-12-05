@@ -1,0 +1,37 @@
+Input #0, image2, from '/home/cosmosapjw/metroflow_q05_replay_20261205/artifacts/q05_integration_20261205/browser/frames/frame_%06d.png':
+  Duration: 00:01:12.00, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 1600x1000, 4 fps, 4 tbr, 4 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+[libx264 @ 0x16d75d40] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x16d75d40] profile High, level 4.0, 4:2:0, 8-bit
+[libx264 @ 0x16d75d40] 264 - core 164 r3191 4613ac3 - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=31 lookahead_threads=5 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=24 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/home/cosmosapjw/metroflow_q05_replay_20261205/artifacts/q05_integration_20261205/visual/demo.mp4':
+  Metadata:
+    encoder         : Lavf61.1.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(progressive), 1600x1000, q=2-31, 24 fps, 12288 tbn
+      Metadata:
+        encoder         : Lavc61.3.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A    frame=   43 fps= 29 q=23.0 size=       0KiB time=00:00:01.70 bitrate=   0.2kbits/s speed=1.14x    frame=  159 fps= 79 q=23.0 size=       0KiB time=00:00:06.54 bitrate=   0.1kbits/s speed=3.27x    frame=  281 fps=112 q=23.0 size=     256KiB time=00:00:11.62 bitrate= 180.4kbits/s speed=4.65x    frame=  425 fps=142 q=23.0 size=     512KiB time=00:00:17.62 bitrate= 238.0kbits/s speed=5.87x    frame=  547 fps=156 q=23.0 size=     768KiB time=00:00:22.70 bitrate= 277.1kbits/s speed=6.49x    frame=  663 fps=166 q=23.0 size=    1280KiB time=00:00:27.54 bitrate= 380.7kbits/s speed=6.88x    frame=  774 fps=172 q=23.0 size=    1792KiB time=00:00:32.20 bitrate= 455.8kbits/s speed=7.15x    frame=  900 fps=180 q=23.0 size=    2048KiB time=00:00:37.41 bitrate= 448.4kbits/s speed=7.48x    frame=  987 fps=179 q=23.0 size=    2304KiB time=00:00:41.04 bitrate= 459.9kbits/s speed=7.46x    frame= 1077 fps=179 q=23.0 size=    2560KiB time=00:00:44.79 bitrate= 468.2kbits/s speed=7.46x    frame= 1183 fps=182 q=23.0 size=    2816KiB time=00:00:49.20 bitrate= 468.8kbits/s speed=7.57x    frame= 1277 fps=182 q=23.0 size=    3328KiB time=00:00:53.12 bitrate= 513.2kbits/s speed=7.59x    frame= 1368 fps=182 q=23.0 size=    3840KiB time=00:00:56.91 bitrate= 552.7kbits/s speed=7.59x    frame= 1470 fps=184 q=23.0 size=    3840KiB time=00:01:01.16 bitrate= 514.3kbits/s speed=7.64x    frame= 1575 fps=185 q=23.0 size=    4096KiB time=00:01:05.54 bitrate= 512.0kbits/s speed= 7.7x    [mp4 @ 0x16d7cec0] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0x16d7cd00] video:4314KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.489578%
+frame= 1728 fps=192 q=-1.0 Lsize=    4335KiB time=00:01:11.91 bitrate= 493.8kbits/s speed=   8x    
+[libx264 @ 0x16d75d40] frame I:7     Avg QP: 8.06  size:224024
+[libx264 @ 0x16d75d40] frame P:435   Avg QP:16.40  size:  6188
+[libx264 @ 0x16d75d40] frame B:1286  Avg QP: 8.34  size:   122
+[libx264 @ 0x16d75d40] consecutive B-frames:  0.8%  0.0%  0.2% 99.1%
+[libx264 @ 0x16d75d40] mb I  I16..4: 63.9%  1.1% 34.9%
+[libx264 @ 0x16d75d40] mb P  I16..4:  0.0%  0.0%  0.1%  P16..4:  1.6%  0.3%  0.5%  0.0%  0.0%    skip:97.4%
+[libx264 @ 0x16d75d40] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  1.4%  0.0%  0.0%  direct: 0.0%  skip:98.6%  L0:69.6% L1:30.4% BI: 0.0%
+[libx264 @ 0x16d75d40] 8x8 transform intra:2.6% inter:4.8%
+[libx264 @ 0x16d75d40] coded y,uvDC,uvAC intra: 27.2% 40.3% 39.6% inter: 0.2% 0.5% 0.4%
+[libx264 @ 0x16d75d40] i16 v,h,dc,p: 68% 29%  3%  0%
+[libx264 @ 0x16d75d40] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 21%  8% 66%  0%  1%  0%  1%  0%  3%
+[libx264 @ 0x16d75d40] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 38% 20% 17%  2%  3%  2% 10%  2%  6%
+[libx264 @ 0x16d75d40] i8c dc,h,v,p: 51% 23% 24%  2%
+[libx264 @ 0x16d75d40] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x16d75d40] ref P L0: 70.9%  4.2%  6.0% 19.0%
+[libx264 @ 0x16d75d40] ref B L0: 78.8% 20.9%  0.3%
+[libx264 @ 0x16d75d40] ref B L1: 99.4%  0.6%
+[libx264 @ 0x16d75d40] kb/s:490.78

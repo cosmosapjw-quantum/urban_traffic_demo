@@ -16,6 +16,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("artifacts",type=Path)
     p.add_argument("ffmpeg",type=Path)
+    p.add_argument("--verify-existing",action="store_true",help="Decode and verify an existing MP4 without encoding or overwriting it")
     a=p.parse_args()
     root, ffmpeg=a.artifacts.resolve(),a.ffmpeg.resolve()
     capture=json.loads((root/"browser/browser_validation.json").read_text())
@@ -33,21 +34,27 @@ def main():
     visual=root/"visual"
     visual.mkdir(exist_ok=True)
     target=visual/"demo.mp4"
-    assert not target.exists(), "video output must be new"
+    if a.verify_existing:
+        assert target.is_file() and target.stat().st_size>0, "existing video required"
+    else:
+        assert not target.exists(), "video output must be new"
     encode=[str(ffmpeg),"-hide_banner","-nostdin","-n","-framerate","4","-i",
             str(root/"browser/frames/frame_%06d.png"),"-vf","fps=24","-frames:v","1728",
             "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p",
             "-movflags","+faststart",str(target)]
-    with (root/"media_encode.log").open("x") as log:
-        subprocess.run(encode,stdout=log,stderr=subprocess.STDOUT,check=True)
-    progress=root/"media_decode.progress"
+    if not a.verify_existing:
+        with (root/"media_encode.log").open("x") as log:
+            subprocess.run(encode,stdout=log,stderr=subprocess.STDOUT,check=True)
+    progress=root/("media_recheck.progress" if a.verify_existing else "media_decode.progress")
+    assert not progress.exists(), "decode progress output must be new"
+    decode_log=root/("media_recheck.log" if a.verify_existing else "media_decode.log")
     decode=[str(ffmpeg),"-hide_banner","-nostdin","-xerror","-err_detect","explode",
             "-i",str(target),"-map","0:v:0","-progress",str(progress),"-nostats","-f","null","-"]
-    with (root/"media_decode.log").open("x") as log:
+    with decode_log.open("x") as log:
         z=subprocess.run(decode,stdout=log,stderr=subprocess.STDOUT)
     assert z.returncode==0, "complete video decode failed"
-    metadata=(root/"media_decode.log").read_text()
-    resolution=re.search(r"Video:.*?\b(\d+)x(\d+)\b",metadata)
+    metadata=decode_log.read_text()
+    resolution=re.search(r"Video:[^\n]*?,\s+(\d+)x(\d+)(?:[,\s])",metadata)
     duration=re.search(r"Duration: (\d+):(\d+):(\d+(?:\.\d+)?)",metadata)
     assert resolution and tuple(map(int,resolution.groups()))==(1600,1000)
     assert duration
@@ -64,6 +71,9 @@ def main():
             "file":"visual/demo.mp4","bytes":target.stat().st_size,"sha256":sha(target),
             "ffmpeg_version":version,"ffmpeg_executable_sha256":sha(ffmpeg),
             "encode_command":encode,"decode_command":decode,"input_frames":inputs,
+            "encode_executed_in_this_invocation":not a.verify_existing,
+            "original_encode_log":{"path":"media_encode.log","sha256":sha(root/"media_encode.log")},
+            "decode_log":str(decode_log.relative_to(root)),
             "browser_evidence_sha256":sha(root/"browser/browser_validation.json")}
     with (root/"media_verification.json").open("x") as f:
         json.dump(report,f,indent=2);f.write("\n")

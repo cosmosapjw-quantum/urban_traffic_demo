@@ -1,0 +1,19 @@
+{
+  "schema": "metroflow_q05_media_parser_failure_v1",
+  "failure_class": "verification_implementation_error",
+  "initial_script_exit_code": 1,
+  "original_error_log": "media_execution.log",
+  "decode_completed_before_parser_failure": true,
+  "actual_metadata_line": "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1600x1000, 490 kb/s, 24 fps, 24 tbr, 12288 tbn (default)",
+  "old_parser_dimensions": [
+    0,
+    31637661
+  ],
+  "corrected_parser_dimensions": [
+    1600,
+    1000
+  ],
+  "cause": "FourCC 0x31637661 was mistaken for frame dimensions",
+  "repair": "Require comma-delimited dimensions in the Video metadata line; verify the existing MP4 without re-encoding",
+  "existing_mp4_sha256": "8a84e9aed492506a6a90d28527a6ad2ef7ce7cd5716d6ec38fe9848240ce17d2"
+}
