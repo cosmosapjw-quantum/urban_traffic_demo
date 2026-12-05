@@ -1,6 +1,6 @@
 {
   "schema": "metroflow.adaptive-routing.a01-contract.v1",
-  "status": "ACCEPTED_SCOPED",
+  "status": "VERIFIED_SCOPED",
   "node": "A01",
   "scope": "Carrier, input and model contract. City integration, physics validation and cost gates remain owned by their downstream nodes.",
   "planning_commit": "2cb38b2e434902e6f26a34f3347b6a3559bbe1f6",
@@ -610,10 +610,10 @@
   "semantic_model_sha256": "d090d85f4a212e8fab18a8e26f6ff41184782049e0a7dff595b4d3129b9d563e",
   "model_hash_encoding": "UTF-8 sorted-key compact JSON of model; raw input and native binary identity independent",
   "acceptance": {
-    "A01-AC01": "ACCEPTED_SCOPED",
-    "A01-AC02": "ACCEPTED_SCOPED",
-    "A01-AC03": "ACCEPTED_SCOPED",
-    "A01-AC04": "ACCEPTED_SCOPED"
+    "A01-AC01": "VERIFIED_SCOPED",
+    "A01-AC02": "VERIFIED_SCOPED",
+    "A01-AC03": "VERIFIED_SCOPED",
+    "A01-AC04": "VERIFIED_SCOPED"
   },
   "drift_watchdog": {
     "original_mission": "100k coupled city, mesoscopic transport, legal event-triggered reroutes, accessibility and lagged development, deterministic multirate replay (H01,H02).",
