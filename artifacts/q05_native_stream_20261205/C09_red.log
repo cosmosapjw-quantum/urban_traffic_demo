@@ -1,0 +1,4 @@
+usage: metroflow-ui [-h] [--sha256 SHA256] [--time-replay TIME_REPLAY]
+                    [--time-replay-sha256 TIME_REPLAY_SHA256] [--raw | --html]
+                    receipt
+metroflow-ui: error: unrecognized arguments: --stream

@@ -5,6 +5,7 @@ import sys
 from . import presentation, read_receipt
 from .replay import render_html
 from .spatial import render_spatial_html
+from .stream_view import display_stream
 
 
 def main(argv=None):
@@ -16,8 +17,18 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--raw", action="store_true")
     mode.add_argument("--html", action="store_true")
+    mode.add_argument("--stream", action="store_true", help="Display bounded native JSONL from a path or - (stdin)")
     args = parser.parse_args(argv)
     try:
+        if args.stream:
+            if args.sha256 or args.time_replay or args.time_replay_sha256:
+                raise ValueError("--stream accepts a native JSONL path or stdin, not receipt-hash or replay options")
+            if args.receipt == "-":
+                display_stream(sys.stdin.buffer, sys.stdout)
+            else:
+                with open(args.receipt, "rb") as source:
+                    display_stream(source, sys.stdout)
+            return 0
         view = read_receipt(args.receipt, args.sha256)
         if args.time_replay_sha256 and not args.time_replay:
             raise ValueError("--time-replay-sha256 requires --time-replay")

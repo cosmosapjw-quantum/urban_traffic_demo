@@ -1,0 +1,4 @@
+MetroFlow native stream: 1586 directed links; 2 recorded frames; horizon 600.0 s
+[1/2] t=300.0 s | atoms=0 | pending=0 | nonempty links=0 | max/link=0 | dense
+[2/2] t=600.0 s | atoms=0 | pending=0 | nonempty links=0 | max/link=0 | delta
+Native stream ended: state SHA-256=62abe017009b1c39b00290dc85c0671cd7d250356a0fc916f09311eb51be8270; receipt SHA-256=3e6ec85582857f97e9fc72fbba1b8659552e44bc21ea8555862f556ddbeb2c05
