@@ -1,0 +1,20 @@
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_q05_replay_20261205/crates/metroflow-control)
+    Finished `release` profile [optimized] target(s) in 1.15s
+     Running tests/qim_spatial.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/release/deps/qim_spatial-d483ef41b15d7e5e)
+
+running 1 test
+
+thread 'maps_direction_and_never_invents_final_frame' (779228) panicked at crates/metroflow-control/tests/qim_spatial.rs:52:5:
+unknown command; metroflow --help
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test maps_direction_and_never_invents_final_frame ... FAILED
+
+failures:
+
+failures:
+    maps_direction_and_never_invents_final_frame
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-control --test qim_spatial`
