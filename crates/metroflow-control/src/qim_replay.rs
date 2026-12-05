@@ -2,7 +2,7 @@
 //! The envelopes describe sampled atoms, not integrated flux or physical density.
 use crate::{require, Result};
 use rayon::prelude::*;
-use serde::de::{self, IgnoredAny, MapAccess, SeqAccess, Visitor};
+use serde::de::{self, DeserializeSeed, IgnoredAny, MapAccess, SeqAccess, Visitor};
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{json, Map, Number, Value};
 use sha2::{Digest, Sha256};
@@ -94,35 +94,42 @@ impl<'de> Deserialize<'de> for Strict {
     }
 }
 
-struct Projection(Map<String, Value>);
-impl<'de> Deserialize<'de> for Projection {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
-        struct Project;
-        impl<'de> Visitor<'de> for Project {
-            type Value = Projection;
+struct ProjectionSeed<'a> {
+    fields: Option<&'a [&'a str]>,
+}
+impl<'de> DeserializeSeed<'de> for ProjectionSeed<'_> {
+    type Value = Map<String, Value>;
+    fn deserialize<D: Deserializer<'de>>(self, d: D) -> std::result::Result<Self::Value, D::Error> {
+        struct Project<'a> {
+            fields: Option<&'a [&'a str]>,
+        }
+        impl<'de> Visitor<'de> for Project<'_> {
+            type Value = Map<String, Value>;
             fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
-                f.write_str("QIM receipt object")
+                f.write_str("native receipt object")
             }
             fn visit_map<A: MapAccess<'de>>(
                 self,
                 mut a: A,
-            ) -> std::result::Result<Projection, A::Error> {
+            ) -> std::result::Result<Self::Value, A::Error> {
                 let mut seen = HashSet::new();
                 let mut m = Map::new();
                 while let Some(k) = a.next_key::<String>()? {
                     if !seen.insert(k.clone()) {
                         return Err(de::Error::custom(format!("duplicate root key: {k}")));
                     }
-                    if FIELDS.contains(&k.as_str()) {
+                    if self.fields.is_none_or(|f| f.contains(&k.as_str())) {
                         m.insert(k, a.next_value::<Strict>()?.0);
                     } else {
                         a.next_value::<IgnoredAny>()?;
                     }
                 }
-                Ok(Projection(m))
+                Ok(m)
             }
         }
-        d.deserialize_map(Project)
+        d.deserialize_map(Project {
+            fields: self.fields,
+        })
     }
 }
 struct HashReader<'a, R> {
@@ -143,7 +150,11 @@ fn digest_ok(s: &str) -> bool {
         && s.bytes()
             .all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
 }
-fn read_projection(path: &Path, expected: &str) -> Result<Map<String, Value>> {
+pub(crate) fn read_selected(
+    path: &Path,
+    expected: &str,
+    fields: Option<&[&str]>,
+) -> Result<Map<String, Value>> {
     require(
         digest_ok(expected),
         "expected SHA-256 must be lowercase hexadecimal",
@@ -166,7 +177,9 @@ fn read_projection(path: &Path, expected: &str) -> Result<Map<String, Value>> {
                 bytes: &mut bytes,
             },
         ));
-        let p = Projection::deserialize(&mut d).map_err(|e| format!("replay JSON: {e}"))?;
+        let p = ProjectionSeed { fields }
+            .deserialize(&mut d)
+            .map_err(|e| format!("replay JSON: {e}"))?;
         d.end().map_err(|e| format!("replay JSON: {e}"))?;
         p
     };
@@ -175,7 +188,10 @@ fn read_projection(path: &Path, expected: &str) -> Result<Map<String, Value>> {
         format!("{:x}", h.finalize()) == expected,
         "source receipt SHA-256 mismatch",
     )?;
-    Ok(projection.0)
+    Ok(projection)
+}
+fn read_projection(path: &Path, expected: &str) -> Result<Map<String, Value>> {
+    read_selected(path, expected, Some(FIELDS))
 }
 
 #[derive(Clone, Copy)]

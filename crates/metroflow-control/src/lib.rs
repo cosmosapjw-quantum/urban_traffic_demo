@@ -45,3 +45,5 @@ pub mod terminal;
 pub mod q03_gate;
 
 pub mod qim_replay;
+
+pub mod qim_spatial;
