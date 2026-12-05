@@ -2488,6 +2488,7 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
             return Err(bad("invalid stream digest anchors"));
         }
         o.header(&q,&cfg)?;
+        if cfg.routing.is_some() { q.enable_route_probes()?; }
     }
     for &c in checkpoints.iter().filter(|&&c| c > 0. && c < end_s) {
         if let Some(o)=observer.as_deref_mut(){o.advance_to(&mut q,c,&mut wall)?;}
@@ -2519,6 +2520,9 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
     drop(bytes);
     if q.route.is_some() {
         report["route_choice"] = q.route_report();
+    }
+    if let Some(probes) = q.route_probes_report() {
+        report["route_probes"] = probes;
     }
     if let Ok(p) = std::env::var("METROFLOW_QIM_TRIP_TABLE") {
         let watch: Vec<usize> = match std::env::var("METROFLOW_QIM_TRIP_CELLS") {
@@ -3328,6 +3332,89 @@ mod tests {
             "clock=events;routing=dynamic;enroute=off",
             "clock=anchors;routing=dynamic;enroute=off;mm=unused",
         ] { assert!(QimRunConfig::parse(&format!("{base};{suffix}")).is_err(),"{suffix}"); }
+    }
+
+    #[test]
+    fn qim_route_probes_preserve_state_and_bind_actual_information_and_outcomes() {
+        let road = anchor_route_road();
+        let h = 7.3_f64;
+        let mut control = anchor_route_fixture(&road,5.,h,vec![]);
+        let mut observed = anchor_route_fixture(&road,5.,h,vec![]);
+        assert!(control.route_probes_report().is_none());
+        observed.enable_route_probes().unwrap();
+        assert_eq!(observed.encode(),control.encode(),"enabling diagnostics changed modeled bytes");
+        control.advance(25.,&mut 0.).unwrap();
+        observed.advance(25.,&mut 0.).unwrap();
+        control.check().unwrap(); observed.check().unwrap();
+        assert_eq!(observed.encode(),control.encode(),"probes changed route decisions or physical state");
+        assert_eq!(observed.route_report(),control.route_report());
+        let report = observed.route_probes_report().unwrap();
+        assert_eq!(report["coverage"]["evaluations_seen"],2);
+        assert_eq!(report["coverage"]["switches_seen"],1);
+        assert_eq!(report["coverage"]["record_count"],1);
+        let p = &report["records"][0];
+        assert_eq!(p["trip_id"],1);
+        assert_eq!(p["decision"],"switched");
+        assert_eq!(p["decision_time_s"],f64::from_bits(h.to_bits()-1));
+        assert_eq!(p["information_time_s"],0.);
+        assert_eq!(p["planned_known_cost_s"],40.);
+        assert_eq!(p["candidate_known_cost_s"],38.);
+        assert_eq!(p["planned_path_cells"],serde_json::json!([0,1,3]));
+        assert_eq!(p["candidate_path_cells"],serde_json::json!([0,2,3]));
+        assert_eq!(p["selected_for"].as_array().unwrap().len(),2);
+        assert_eq!(p["ex_post"]["road_exit_observed"],false);
+        assert!(p["ex_post"]["road_offer_to_exit_s"].is_null());
+        assert!(report["instantaneous_reference_cost_s"].is_null());
+        let bytes = observed.encode();
+        let mut resumed = anchor_route_fixture(&road,5.,h,vec![]);
+        resumed.decode(&bytes).unwrap();
+        assert!(resumed.route_probes_report().is_none(),"diagnostic history entered checkpoint");
+        assert_eq!(resumed.encode(),bytes);
+        for q in [&mut control,&mut observed,&mut resumed] { q.advance(100.,&mut 0.).unwrap(); q.check().unwrap(); }
+        assert_eq!(observed.encode(),control.encode());
+        assert_eq!(resumed.encode(),control.encode());
+        let report = observed.route_probes_report().unwrap();
+        let v = &control.vtrips[1];
+        assert!(v.exit.is_finite() && v.complete.is_finite());
+        assert_eq!(report["records"][0]["ex_post"]["road_offer_to_exit_s"],v.exit-v.offered);
+        assert_eq!(report["records"][0]["ex_post"]["road_prediction_error_s"],v.exit-v.offered-38.);
+    }
+
+    #[test]
+    fn qim_route_probes_do_not_report_scheduled_future_egress_as_completion() {
+        let road = anchor_route_road();
+        let mut q = anchor_route_fixture(&road,5.,7.3,vec![]);
+        q.vtrips[1].egress = 200.;
+        q.enable_route_probes().unwrap();
+        q.advance(100.,&mut 0.).unwrap();
+        q.check().unwrap();
+        let report = q.route_probes_report().unwrap();
+        let p = &report["records"][0]["ex_post"];
+        assert_eq!(p["road_exit_observed"],true);
+        assert_eq!(p["completion_observed"],false);
+        assert!(p["scheduled_completion_s"].as_f64().unwrap()>100.);
+        assert!(p["completion_s"].is_null());
+        assert!(p["release_to_completion_s"].is_null());
+    }
+
+    #[test]
+    fn qim_route_probes_record_bounded_search_failure_as_unobserved_candidate() {
+        let road = anchor_route_road();
+        let mut q = anchor_route_fixture(&road,5.,7.3,vec![]);
+        q.route.as_mut().unwrap().spec.abs_gain = 3.;
+        q.enable_route_probes().unwrap();
+        q.advance(25.,&mut 0.).unwrap();
+        let report = q.route_probes_report().unwrap();
+        let p = &report["records"][0];
+        assert_eq!(p["decision"],"kept_no_candidate_within_gain_bound");
+        assert_eq!(p["required_gain_s"],3.);
+        assert_eq!(p["planned_known_cost_s"],40.);
+        assert!(p["candidate_known_cost_s"].is_null());
+        assert!(p["candidate_path_cells"].is_null());
+        assert_eq!(p["selected_known_cost_s"],40.);
+        assert_eq!(q.route.as_ref().unwrap().counters[2],0);
+        q.cfg.clock_anchors = false;
+        assert!(q.enable_route_probes().is_err());
     }
 
     #[test]

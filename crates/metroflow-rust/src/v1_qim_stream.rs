@@ -220,12 +220,12 @@ impl<'a> StreamObserver<'a> {
         if cfg.law != QimLaw::KinematicWave
             || cfg.replica != 1
             || !cfg.clock_anchors
-            || cfg.routing.is_some()
+            || cfg.routing.as_ref().is_some_and(|r| r.enroute)
             || cfg.mm.is_none()
             || q.dt != self.dt
             || q.road_state.cells.len() != self.n
         {
-            return Err(bad("stream requires fresh unit-replica anchors KW, fixed routing, multimodal and matched registry"));
+            return Err(bad("stream requires fresh unit-replica anchors KW, fixed or departure-only routing, multimodal and matched registry"));
         }
         send(
             self.writer,

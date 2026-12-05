@@ -1,0 +1,6 @@
+running 4 tests
+test v1_engine::v1_qim_engine::v1_qim_route::route_probe_tests::qim_route_probe_strata_are_bounded_and_path_truncation_is_explicit ... ok
+test v1_engine::v1_qim_engine::tests::qim_route_probes_record_bounded_search_failure_as_unobserved_candidate ... ok
+test v1_engine::v1_qim_engine::tests::qim_route_probes_do_not_report_scheduled_future_egress_as_completion ... ok
+test v1_engine::v1_qim_engine::tests::qim_route_probes_preserve_state_and_bind_actual_information_and_outcomes ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 494 filtered out; finished in 0.01s

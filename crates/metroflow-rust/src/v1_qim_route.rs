@@ -366,6 +366,97 @@ pub(crate) const ROUTE_COUNTERS: [&str; 11] = [
     "switches_rejected_storage",
 ];
 
+// A bounded presentation diagnostic. It is deliberately absent from QIMROUT2:
+// no decision, cost update, path search or checkpoint consumer reads these records.
+const PROBE_HOURS: usize = 24;
+const PROBE_PATH_CELLS: usize = 20_000;
+#[derive(serde::Serialize)]
+struct RouteProbeRecord {
+    trip_id: u32,
+    decision_time_s: f64,
+    information_time_s: f64,
+    information_age_s: f64,
+    planned_tag: u32,
+    selected_tag: u32,
+    planned_known_cost_s: f64,
+    planned_known_delay_s: f64,
+    candidate_known_cost_s: Option<f64>,
+    selected_known_cost_s: f64,
+    required_gain_s: f64,
+    planned_path_cells: Vec<usize>,
+    candidate_path_cells: Option<Vec<usize>>,
+    planned_path_complete: bool,
+    candidate_path_complete: bool,
+    decision: &'static str,
+    selected_for: Vec<&'static str>,
+}
+struct RouteProbeEvent<'a> {
+    id: u32,
+    t: f64,
+    information_t: f64,
+    planned_tag: u32,
+    selected_tag: u32,
+    planned: &'a [usize],
+    planned_cost: f64,
+    planned_delay: f64,
+    candidate: Option<(f64, &'a [usize])>,
+    need: f64,
+    decision: &'static str,
+}
+pub(crate) struct RouteProbes {
+    started_s: f64,
+    evaluations_seen: u64,
+    switches_seen: u64,
+    outside_day: u64,
+    evaluation_hours: [bool; PROBE_HOURS],
+    switch_hours: [bool; PROBE_HOURS],
+    records: Vec<RouteProbeRecord>,
+}
+impl RouteProbes {
+    fn new(started_s: f64) -> Self {
+        Self { started_s, evaluations_seen: 0, switches_seen: 0, outside_day: 0,
+            evaluation_hours: [false; PROBE_HOURS], switch_hours: [false; PROBE_HOURS],
+            records: Vec::with_capacity(2 * PROBE_HOURS) }
+    }
+    fn wants(&self, t: f64, switched: bool) -> bool {
+        if !t.is_finite() || !(0.0..86400.0).contains(&t) { return false; }
+        let h = (t / 3600.).floor() as usize;
+        !self.evaluation_hours[h] || (switched && !self.switch_hours[h])
+    }
+    fn record(&mut self, e: RouteProbeEvent<'_>) {
+        self.evaluations_seen += 1;
+        let switched = e.decision == "switched";
+        self.switches_seen += u64::from(switched);
+        if !e.t.is_finite() || !(0.0..86400.0).contains(&e.t) {
+            self.outside_day += 1;
+            return;
+        }
+        let h = (e.t / 3600.).floor() as usize;
+        let first_evaluation = !self.evaluation_hours[h];
+        let first_switch = switched && !self.switch_hours[h];
+        if !(first_evaluation || first_switch) { return; }
+        self.evaluation_hours[h] = true;
+        self.switch_hours[h] |= switched;
+        let mut selected_for = Vec::with_capacity(2);
+        if first_evaluation { selected_for.push("first_evaluation_in_hour"); }
+        if first_switch { selected_for.push("first_switch_in_hour"); }
+        let copy = |p: &[usize]| p[..p.len().min(PROBE_PATH_CELLS)].to_vec();
+        self.records.push(RouteProbeRecord {
+            trip_id: e.id, decision_time_s: e.t, information_time_s: e.information_t,
+            information_age_s: e.t - e.information_t, planned_tag: e.planned_tag,
+            selected_tag: e.selected_tag, planned_known_cost_s: e.planned_cost,
+            planned_known_delay_s: e.planned_delay,
+            candidate_known_cost_s: e.candidate.map(|x| x.0),
+            selected_known_cost_s: if switched { e.candidate.unwrap().0 } else { e.planned_cost },
+            required_gain_s: e.need, planned_path_cells: copy(e.planned),
+            candidate_path_cells: e.candidate.map(|x| copy(x.1)),
+            planned_path_complete: e.planned.len() <= PROBE_PATH_CELLS,
+            candidate_path_complete: e.candidate.map_or(true, |x| x.1.len() <= PROBE_PATH_CELLS),
+            decision: e.decision, selected_for,
+        });
+    }
+}
+
 /// Dynamic state of route choice (encoded in the QIM state when active).
 pub(crate) struct RouteState {
     pub spec: RoutingSpec,
@@ -398,6 +489,8 @@ pub(crate) struct RouteState {
     /// Diagnostics only (never in the state): time each road trip entered its first cell (source
     /// admission), recorded from its first move when a trip table is requested.
     pub src_enter: Option<BTreeMap<u32, f64>>,
+    /// Stream-only bounded decision diagnostics, never encoded or used by the model.
+    pub probes: Option<RouteProbes>,
 }
 
 impl<'a> QimEngine<'a> {
@@ -460,6 +553,7 @@ impl<'a> QimEngine<'a> {
                 .unwrap_or_default(),
             mov_diag: BTreeMap::new(),
             src_enter: std::env::var("METROFLOW_QIM_TRIP_TABLE").ok().map(|_| BTreeMap::new()),
+            probes: None,
         });
         self.router = Some(router);
         Ok(())
@@ -591,6 +685,21 @@ impl<'a> QimEngine<'a> {
         tag
     }
 
+    /// Enable only a presentation diagnostic, without changing the canonical model state.
+    pub(crate) fn enable_route_probes(&mut self) -> CoreResult<()> {
+        if !self.route_physical_clock() {
+            return Err(bad("decision probes require anchors departure-only dynamic routing"));
+        }
+        self.route.as_mut().unwrap().probes = Some(RouteProbes::new(self.road_state.t));
+        Ok(())
+    }
+
+    fn record_route_probe(&mut self, event: RouteProbeEvent<'_>) {
+        if let Some(p) = self.route.as_mut().and_then(|r| r.probes.as_mut()) {
+            p.record(event);
+        }
+    }
+
     /// Departure choice of car trip `id` offered at `te`; may change its route tag.
     pub(crate) fn route_departure(&mut self, id: u32, te: f64) {
         let tag = self.vtrips[id as usize].tag;
@@ -609,18 +718,37 @@ impl<'a> QimEngine<'a> {
         }
         r.counters[1] += 1;
         let need = (r.spec.rel_gain * cur).max(r.spec.abs_gain);
+        let information_t = r.last_update;
+        macro_rules! record {
+            ($candidate:expr, $selected:expr, $decision:expr) => {
+                self.record_route_probe(RouteProbeEvent { id, t: te, information_t,
+                    planned_tag: tag, selected_tag: $selected, planned: &path,
+                    planned_cost: cur, planned_delay: delay, candidate: $candidate,
+                    need, decision: $decision });
+            };
+        }
         let (best, settled) = router.td_path(&r.cost, path[0], *path.last().unwrap(), te, &[], cur - need + 1e-9);
         r.counters[5] += settled as u64;
-        let Some((c, p)) = best else { return };
+        let Some((c, p)) = best else {
+            record!(None, tag, "kept_no_candidate_within_gain_bound");
+            return;
+        };
         if !(cur - c >= need - 1e-9) || p == path {
+            record!(Some((c, p.as_slice())), tag, "kept_insufficient_gain_or_same_path");
             return;
         }
         if !self.route_fits(&p, class) {
             self.route.as_mut().unwrap().counters[10] += 1;
+            record!(Some((c, p.as_slice())), tag, "kept_candidate_storage_rejected");
             return;
         }
+        // route_intern consumes p. Copy only when this event could occupy one of the
+        // bounded diagnostic slots; unselected events retain no candidate path.
+        let probe_candidate = self.route.as_ref().and_then(|r| r.probes.as_ref())
+            .filter(|x| x.wants(te, true)).map(|_| p.clone());
         let new_tag = self.route_intern(p, class, tag);
         if new_tag == tag {
+            record!(Some((c, probe_candidate.as_deref().unwrap_or(&[]))), tag, "kept_same_interned_route");
             return;
         }
         let r = self.route.as_mut().unwrap();
@@ -629,6 +757,7 @@ impl<'a> QimEngine<'a> {
         e.departure = true;
         e.last_switch = te;
         self.vtrips[id as usize].tag = new_tag;
+        record!(Some((c, probe_candidate.as_deref().unwrap_or(&[]))), new_tag, "switched");
     }
 
     /// Observations (link delays of every move of the step) and en-route choice of cars that
@@ -913,6 +1042,54 @@ impl<'a> QimEngine<'a> {
         })
     }
 
+    /// Read-only join of bounded actual decision records with existing trip outcomes.
+    /// No instantaneous state is turned into a claim about future travel time.
+    pub(crate) fn route_probes_report(&self) -> Option<serde_json::Value> {
+        let p = self.route.as_ref()?.probes.as_ref()?;
+        let finite = |x: f64| x.is_finite().then_some(x);
+        let records: Vec<serde_json::Value> = p.records.iter().map(|r| {
+            let v = &self.vtrips[r.trip_id as usize];
+            let road_observed = v.exit.is_finite() && v.exit <= self.road_state.t;
+            let completion_observed = v.complete.is_finite() && v.complete <= self.road_state.t;
+            let road_s = if road_observed { finite(v.exit-v.offered) } else { None };
+            let mut row = serde_json::json!(r);
+            row["ex_post"] = serde_json::json!({
+                "release_s": finite(v.release), "offered_s": finite(v.offered),
+                "road_exit_s": if road_observed { finite(v.exit) } else { None },
+                "completion_s": if completion_observed { finite(v.complete) } else { None },
+                "scheduled_completion_s": finite(v.complete),
+                "final_route_tag": v.tag, "road_offer_to_exit_s": road_s,
+                "release_to_completion_s": if completion_observed { finite(v.complete-v.release) } else { None },
+                "road_prediction_error_s": road_s.map(|x| x-r.selected_known_cost_s),
+                "road_exit_observed": road_observed,
+                "completion_observed": completion_observed,
+                "observation_horizon_s": self.road_state.t,
+                "censoring": if road_observed {"road_duration_observed"} else {"right_censored_at_horizon"}
+            });
+            row
+        }).collect();
+        Some(serde_json::json!({
+            "schema": "metroflow_qim_route_probes_v1",
+            "diagnostic_only": true, "canonical_checkpoint_history_retained": false,
+            "selection": "first actual departure route evaluation and first successful switch in each absolute one-hour stratum [0,86400); one record may satisfy both",
+            "selection_is_population_sample": false,
+            "scope": "actual gain-bounded shortest-path candidates evaluated by the existing deterministic departure policy; no extra searches, refreshes, en-route decisions or inferred probabilities",
+            "coverage": {
+                "recording_started_s": p.started_s, "observed_through_s": self.road_state.t,
+                "evaluations_seen": p.evaluations_seen, "switches_seen": p.switches_seen,
+                "outside_supported_day": p.outside_day, "record_count": records.len(),
+                "record_limit": 2*PROBE_HOURS, "hour_width_s": 3600,
+                "path_cell_limit_per_path": PROBE_PATH_CELLS,
+                "retained_path_cells": p.records.iter().map(|r| r.planned_path_cells.len()
+                    +r.candidate_path_cells.as_ref().map_or(0,Vec::len)).sum::<usize>()
+            },
+            "instantaneous_reference_cost_s": serde_json::Value::Null,
+            "instantaneous_reference_cost_unavailable_reason": "not measured; a future realized path cost is not observable at departure, and no shadow snapshot estimator was run",
+            "predicted_cost_units": "seconds of road traversal under the stored information snapshot; separately compare ex-post road offer-to-exit, not door-to-door duration",
+            "records": records
+        }))
+    }
+
     /// Trip table (CSV) for analysis: per vehicle trip the original and final route, switches,
     /// times, free route costs and, per watched cell (bit k), use of the cell by the original and
     /// the final route.
@@ -1047,5 +1224,37 @@ mod tests {
         assert_eq!(s.canonical(), "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on");
         let bad = RoutingSpec { abs_gain: 0., ..RoutingSpec::default() };
         assert!(!bad.valid());
+    }
+}
+
+#[cfg(test)]
+mod route_probe_tests {
+    use super::*;
+    #[test]
+    fn qim_route_probe_strata_are_bounded_and_path_truncation_is_explicit() {
+        let mut p = RouteProbes::new(0.);
+        let long = vec![0; PROBE_PATH_CELLS+1];
+        for h in 0..24 {
+            for k in 0..10 {
+                let switched = k >= 1;
+                p.record(RouteProbeEvent { id: (h*10+k) as u32, t: (h*3600+k) as f64,
+                    information_t: (h*3600) as f64, planned_tag: 1, selected_tag: if switched {2} else {1},
+                    planned: if h==0 && k==0 {&long} else {&[0,1,3]}, planned_cost: 50.,
+                    planned_delay: 20., candidate: switched.then_some((38.,&[0,2,3][..])),
+                    need: 10., decision: if switched {"switched"} else {"kept_no_candidate_within_gain_bound"} });
+            }
+        }
+        assert_eq!(p.records.len(),48);
+        assert_eq!(p.evaluations_seen,240);
+        assert_eq!(p.switches_seen,216);
+        assert_eq!(p.records[0].planned_path_cells.len(),PROBE_PATH_CELLS);
+        assert!(!p.records[0].planned_path_complete);
+        assert!(p.records[1..].iter().all(|x|x.planned_path_complete && x.candidate_path_complete));
+        assert!(p.records.chunks(2).enumerate().all(|(h,r)|
+            r[0].trip_id==h as u32*10 && r[1].trip_id==h as u32*10+1));
+        assert!(!p.wants(86400.,true));
+        assert!(!p.wants(-1.,true));
+        assert!(!p.wants(f64::NAN,true));
+        assert!(!p.wants(1.,true));
     }
 }
