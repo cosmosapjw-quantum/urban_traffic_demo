@@ -1,0 +1,112 @@
+{
+  "schema": "metroflow_q05_native_validation_execution_v1",
+  "status": "VERIFIED",
+  "source_commit": "892362d11fd108593b5eeb0a2217e18a75bd3600",
+  "validator_source": {
+    "path": "crates/metroflow-control/src/q05_validate.rs",
+    "sha256": "a92946eb1fb3f1095497c49a2d8c57de95445bc7be206d978c2c56c884ebfaf6"
+  },
+  "validator_binary": {
+    "path": "/home/cosmosapjw/metroflow_q05_replay_target_20261205/release/metroflow",
+    "sha256": "1a751463f749beb8a7bc35ddb2751f5922f3df8498ab340c3d3b6e7ca4f91d77",
+    "verified_before_and_after": true
+  },
+  "native_binary": {
+    "path": "/home/cosmosapjw/research_backups/metroflow_q05_integration_20261205/bin/metroflow-qim-run",
+    "sha256": "64e88eb2d034929d0858140606ed7c846abd7e66d95c6fcbc3781f9b6b6a58fc",
+    "verified_before_and_after_each_rerun": true,
+    "changed": false
+  },
+  "validation": {
+    "receipt": "artifacts/q05_integration_20261205/native_validation.json",
+    "sha256": "1328a538f2dc13d61bdfa5a99f778409d5129166caaf2941dd207263af04fecc",
+    "exit_code": 0,
+    "gnu_time_wall_s": 4.82,
+    "internal_wall_s": 4.736830723,
+    "gnu_time_user_s": 0.43,
+    "gnu_time_system_s": 0.09,
+    "gnu_time_peak_rss_kib": 52924,
+    "time_log": "artifacts/q05_integration_20261205/native_validation_attempt2.time.txt",
+    "stderr_log": "artifacts/q05_integration_20261205/native_validation_attempt2.stderr.log",
+    "stdout_log": "artifacts/q05_integration_20261205/native_validation_attempt2.stdout.log"
+  },
+  "runs": [
+    {
+      "name": "baseline",
+      "physical_horizon_s": 86400,
+      "exit_code": 0,
+      "gnu_time_wall_s": 535.22,
+      "gnu_time_user_s": 519.07,
+      "gnu_time_system_s": 2.31,
+      "gnu_time_peak_rss_kib": 639576,
+      "native_receipt_wall_s": 532.95010177,
+      "native_receipt_peak_rss_bytes": 654925824,
+      "probe_records_checked": 20,
+      "retained_path_cells": 1052,
+      "additional_access_export_byte_equal_to_old": true,
+      "access_export_sha256": "41f7e769da9530b5c8f7d6e04eff890159e366608f62583480e8396b36135f2a"
+    },
+    {
+      "name": "detour",
+      "physical_horizon_s": 86400,
+      "exit_code": 0,
+      "gnu_time_wall_s": 546.07,
+      "gnu_time_user_s": 528.17,
+      "gnu_time_system_s": 2.47,
+      "gnu_time_peak_rss_kib": 639240,
+      "native_receipt_wall_s": 543.34310309,
+      "native_receipt_peak_rss_bytes": 654581760,
+      "probe_records_checked": 17,
+      "retained_path_cells": 762,
+      "additional_access_export_byte_equal_to_old": true,
+      "access_export_sha256": "1ad09b8aa99ad5ea4e2c9e323031dfe53601937be542ae481e57e71ac0ae58aa"
+    },
+    {
+      "name": "restart_prefix",
+      "physical_horizon_s": 27000,
+      "exit_code": 0,
+      "gnu_time_wall_s": 32.97,
+      "gnu_time_user_s": 32.04,
+      "gnu_time_system_s": 0.51,
+      "gnu_time_peak_rss_kib": 639448,
+      "native_receipt_wall_s": 32.848502322,
+      "native_receipt_peak_rss_bytes": 654794752,
+      "rerun": false
+    },
+    {
+      "name": "restart_resume",
+      "resumed_from_s": 27000,
+      "physical_horizon_s": 28800,
+      "exit_code": 0,
+      "gnu_time_wall_s": 35.34,
+      "gnu_time_user_s": 34.85,
+      "gnu_time_system_s": 0.48,
+      "gnu_time_peak_rss_kib": 639332,
+      "native_receipt_wall_s": 35.269111626,
+      "native_receipt_peak_rss_bytes": 654675968,
+      "rerun": false
+    }
+  ],
+  "rerun": {
+    "reproduction_script": "artifacts/q05_integration_20261205/rerun_choice_observers.sh",
+    "preserved_attempt1_root": "artifacts/q05_integration_20261205/runs/attempt1",
+    "failure_receipt": "artifacts/q05_integration_20261205/native_validation_attempt1_failure.json",
+    "reason": "The prior Q04 full-day launcher enabled ACCESS_OUT, CHOICE_OBSERVE=1 and DEST_OBSERVE=1. Attempt1 omitted these optional observers. Strict presence parity failed; the same immutable inputs and pinned native binary were rerun with matching observation settings.",
+    "validator_gate_weakened": false,
+    "validator_source_changed_after_failure": false,
+    "parallel_full_runs": 2,
+    "thread_count_per_run": 1,
+    "address_space_limit_bytes": 8589934592,
+    "timeout_s": 7200
+  },
+  "tests": {
+    "focused_validator_tests": {
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 49,
+      "log": "artifacts/q05_integration_20261205/native_validation_unit_tests.log"
+    }
+  },
+  "interpretation": "These measurements are observed execution costs of this concurrent run, not a controlled performance benchmark. Canonical state/trip parity and the actual route-probe checks do not establish continuous-time convergence, empirical traffic calibration or a future-cost oracle."
+}

@@ -118,6 +118,7 @@ def main():
     write(package / "data/route_probe.json", {"schema": "metroflow_q05_route_probe_pair_v1", "arms": probes})
     for source, name in [
         (artifacts / "native_validation.json", "native_validation.json"),
+        (artifacts / "native_validation_execution.json", "native_validation_execution.json"),
         (artifacts / "browser/browser_validation.json", "browser_validation.json"),
         (artifacts / "media_verification.json", "media_verification.json"),
         (artifacts / "projector_negative_checks.json", "projector_negative_checks.json"),

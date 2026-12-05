@@ -1,0 +1,25 @@
+{
+  "files": {
+    "route_probe.json": {
+      "bytes": 33771,
+      "sha256": "4eda6574ceb9b44e7ae0bae31f23b20715f997ed9db7bf227193d695f3940168"
+    },
+    "spatial.json": {
+      "bytes": 44343926,
+      "sha256": "499c2f8ae6a2acd5187d2b1f0d7f281db5c43493254db73b93bd38fbdc880a28"
+    },
+    "summary.json": {
+      "bytes": 12458,
+      "sha256": "05acdab0646dcf89c356f79fb361a9612ecfa7e107be6b8f51edfacf8f9726a2"
+    },
+    "timeseries.jsonl": {
+      "bytes": 10982157,
+      "sha256": "beb76fbf09b293193b8a1b94fcd6a56bba358bb6b8ac162371e46096d395f4af"
+    }
+  },
+  "frames": 288,
+  "link_frame_checks": 457056,
+  "links": 1587,
+  "out": "artifacts/q05_integration_20261205/projection/detour",
+  "status": "VERIFIED"
+}

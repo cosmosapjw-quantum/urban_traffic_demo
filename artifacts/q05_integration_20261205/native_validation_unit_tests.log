@@ -1,0 +1,13 @@
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_q05_replay_20261205/crates/metroflow-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.95s
+     Running unittests src/lib.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow_control-3a4bdd8497560499)
+
+running 5 tests
+test q05_validate::tests::digest_requires_unique_ordered_exact_anchor_and_canonical_bytes ... ok
+test q05_validate::tests::probe_future_scheduled_completion_is_censored ... ok
+test q05_validate::tests::probe_checks_reject_illegal_paths_future_information_and_invented_cost ... ok
+test q05_validate::tests::trip_csv_requires_complete_unique_ids_and_binds_selected_rows ... ok
+test q05_validate::tests::science_ignores_only_wall_time_and_requires_optional_presence_parity ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 49 filtered out; finished in 0.00s
+
