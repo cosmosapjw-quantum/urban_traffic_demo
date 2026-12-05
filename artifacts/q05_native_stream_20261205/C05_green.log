@@ -1,0 +1,9 @@
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_q05_replay_20261205/crates/metroflow-control)
+    Finished `release` profile [optimized] target(s) in 0.76s
+     Running tests/qim_stream.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/release/deps/qim_stream-d5f79fb91d81d010)
+
+running 1 test
+test forwards_explicit_native_stream_mode_with_checkpoint ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -186,6 +186,7 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
         "--mm",
         "--spec",
         "--digest-times",
+        "--stream-interval",
     ];
     for a in args.chunks(2) {
         require(a.len()==2&&keys.contains(&a[0].as_str()),"invalid manifest argument; use --manifest --until --checkpoint --out [--threads --engine --resume --prior-receipt --source-sha256]")?;
@@ -224,6 +225,13 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
             "invalid QIM spec or sidecar",
         )?;
         let spec = format!("{spec};mm={mm}");
+        if let Some(interval)=m.get("--stream-interval").copied() {
+            let period=interval.parse::<f64>().map_err(|_|"invalid stream interval")?;
+            require(period.is_finite()&&period>0.&&m.get("--resume").is_none(),"stream requires positive interval and fresh run")?;
+            let mut args=["--stream",manifest,until,out,interval,m.get("--digest-times").copied().unwrap_or(""),&spec].map(str::to_owned).to_vec();
+            if let Some(path)=m.get("--checkpoint"){args.push((*path).to_owned());}
+            return launch(dir,"qim-run",&args);
+        }
         let args: Vec<String> = match (m.get("--resume").copied(), m.get("--checkpoint").copied()) {
             (Some(_), Some(_)) => return Err("QIM resume does not save a second checkpoint".into()),
             (Some(resume), None) => {
@@ -233,10 +241,17 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
                 )?;
                 let previous = metroflow_control::read_json(Path::new(get("--prior-receipt")?))?;
                 let sidecar = metroflow_control::read_json(Path::new(mm))?;
+                let original_save=previous["schema"]=="metroflow_qim_restart_receipt_v1"&&previous["mode"]=="--save";
+                let last=previous["state_digests"].as_array().and_then(|x|x.last());
+                let stream_save=previous["schema"]=="metroflow_qim_receipt_v1"&&previous["stream"]["schema"]=="metroflow_qim_stream_v1"
+                    && previous["stream_checkpoint"].is_object()
+                    && last.is_some_and(|v|v["sha256"]==previous["stream_checkpoint"]["sha256"]&&v["state_bytes"]==previous["stream_checkpoint"]["state_bytes"]&&v["time_s"]==previous["time_s"])
+                    && previous["stream_checkpoint"]["time_s"]==previous["time_s"]
+                    && previous["stream_checkpoint"]["state_bytes"].as_u64()==Some(std::fs::metadata(resume).map_err(|e|e.to_string())?.len());
+                let saved_sha=if original_save{&previous["sha256"]}else{&previous["stream_checkpoint"]["sha256"]};
                 require(
-                    previous["schema"] == "metroflow_qim_restart_receipt_v1"
-                        && previous["mode"] == "--save"
-                        && previous["sha256"] == metroflow_control::file_sha(Path::new(resume))?
+                    (original_save||stream_save)
+                        && *saved_sha == metroflow_control::file_sha(Path::new(resume))?
                         && previous["manifest_sha256"]
                             == metroflow_control::file_sha(Path::new(manifest))?
                         && previous["time_s"]
@@ -279,7 +294,7 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
         return launch(dir, "qim-run", &args);
     }
     require(
-        m.get("--mm").is_none() && m.get("--spec").is_none() && m.get("--digest-times").is_none(),
+        m.get("--mm").is_none() && m.get("--spec").is_none() && m.get("--digest-times").is_none() && m.get("--stream-interval").is_none(),
         "QIM options require --engine qim",
     )?;
     let chk = get("--checkpoint")?;

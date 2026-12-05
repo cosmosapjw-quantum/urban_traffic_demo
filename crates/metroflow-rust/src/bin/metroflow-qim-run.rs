@@ -7,11 +7,11 @@
 //! Builds the unchanged original V03 registry from MANIFEST, runs the separate QIM
 //! law from t=0 to END_S and writes a JSON receipt. It never writes an original
 //! checkpoint and never touches the original acceptance lane.
-use _metroflow_rust::{qim_resume_state, qim_save_state, run_qim_native};
+use _metroflow_rust::{qim_resume_state, qim_save_state, run_qim_native, run_qim_stream_native};
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use std::fs::{File, OpenOptions};
-use std::io::{BufReader, Read};
+use std::io::{BufReader, BufWriter, Read, Write};
 use std::path::Path;
 use std::time::Instant;
 
@@ -41,6 +41,75 @@ fn rss() -> Option<u64> {
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a: Vec<String> = std::env::args().collect();
+    if a.get(1).is_some_and(|x| x == "--stream") {
+        if !(8..=9).contains(&a.len()) {
+            return Err(
+                "usage: --stream MANIFEST END RECEIPT INTERVAL DIGEST_TIMES SPEC [STATE_OUT]"
+                    .into(),
+            );
+        }
+        let started = Instant::now();
+        let output = Path::new(&a[4]);
+        let checkpoint = a.get(8).map(String::as_str);
+        if output.exists()
+            || checkpoint.is_some_and(|p| Path::new(p).exists() || Path::new(p) == output)
+        {
+            return Err("stream output or checkpoint exists or aliases receipt".into());
+        }
+        const MAX_MANIFEST: u64 = 64 * 1024 * 1024;
+        let mut raw = Vec::new();
+        File::open(&a[2])?
+            .take(MAX_MANIFEST + 1)
+            .read_to_end(&mut raw)?;
+        if raw.len() as u64 > MAX_MANIFEST {
+            return Err("stream manifest exceeds 64 MiB".into());
+        }
+        let manifest_hash = format!("{:x}", Sha256::digest(&raw));
+        let input: serde_json::Value = serde_json::from_slice(&raw)?;
+        drop(raw);
+        let times: Vec<f64> = if a[6].is_empty() {
+            Vec::new()
+        } else {
+            a[6].split(',')
+                .map(|x| x.trim().parse())
+                .collect::<Result<_, _>>()?
+        };
+        let mut writer = BufWriter::with_capacity(65536, std::io::stdout().lock());
+        let mut out = run_qim_stream_native(
+            input,
+            a[3].parse()?,
+            &times,
+            &a[7],
+            a[5].parse()?,
+            &manifest_hash,
+            &mut writer,
+            checkpoint,
+        )?;
+        if digest(Path::new(&a[2]))? != manifest_hash {
+            return Err("manifest changed during stream".into());
+        }
+        out["schema"] = json!("metroflow_qim_receipt_v1");
+        out["manifest_sha256"] = json!(manifest_hash);
+        out["executable_sha256"] = json!(digest(&std::env::current_exe()?)?);
+        out["peak_rss_bytes"] = json!(rss());
+        out["wall_s"] = json!(started.elapsed().as_secs_f64());
+        out["threads"] = json!(1);
+        out["python_runtime_dependency"] = json!("none");
+        let mut f = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(output)?;
+        serde_json::to_writer_pretty(&mut f, &out)?;
+        f.sync_all()?;
+        drop(f);
+        let terminal = json!({"kind":"end","schema":"metroflow_qim_stream_v1","frames":out["stream"]["frames"],
+            "time_s":out["time_s"],"state_sha256":out["state_digests"].as_array().and_then(|x|x.last()).ok_or("missing final digest")?["sha256"],
+            "receipt_sha256":digest(output)?,"checkpoint":out.get("stream_checkpoint")});
+        serde_json::to_writer(&mut writer, &terminal)?;
+        writer.write_all(b"\n")?;
+        writer.flush()?;
+        return Ok(());
+    }
     // --save MANIFEST AT_S LAW STATE_OUT RECEIPT | --resume MANIFEST STATE_IN END_S LAW RECEIPT
     if a.get(1).is_some_and(|x| x == "--save" || x == "--resume") {
         if a.len() != 7 {
@@ -66,12 +135,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         out["executable_sha256"] = json!(digest(&std::env::current_exe()?)?);
         out["peak_rss_bytes"] = json!(rss());
         out["wall_s"] = json!(started.elapsed().as_secs_f64());
-        serde_json::to_writer_pretty(OpenOptions::new().write(true).create_new(true).open(&a[6])?, &out)?;
-        println!("{}", serde_json::to_string(&json!({"mode": a[1], "state_digests": out["state_digests"], "sha256": out["sha256"], "wall_s": out["wall_s"]}))?);
+        serde_json::to_writer_pretty(
+            OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(&a[6])?,
+            &out,
+        )?;
+        println!(
+            "{}",
+            serde_json::to_string(
+                &json!({"mode": a[1], "state_digests": out["state_digests"], "sha256": out["sha256"], "wall_s": out["wall_s"]})
+            )?
+        );
         return Ok(());
     }
     if !(4..=6).contains(&a.len()) {
-        return Err("usage: metroflow-qim-run MANIFEST END_S RECEIPT [DIGEST_TIMES_CSV] [SPEC]".into());
+        return Err(
+            "usage: metroflow-qim-run MANIFEST END_S RECEIPT [DIGEST_TIMES_CSV] [SPEC]".into(),
+        );
     }
     let started = Instant::now();
     if Path::new(&a[3]).exists() {
@@ -81,7 +163,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let input: serde_json::Value = serde_json::from_reader(BufReader::new(File::open(&a[1])?))?;
     let end: f64 = a[2].parse()?;
     let times: Vec<f64> = match a.get(4) {
-        Some(s) if !s.is_empty() => s.split(',').map(|x| x.trim().parse::<f64>()).collect::<Result<_, _>>()?,
+        Some(s) if !s.is_empty() => s
+            .split(',')
+            .map(|x| x.trim().parse::<f64>())
+            .collect::<Result<_, _>>()?,
         _ => Vec::new(),
     };
     let law = a.get(5).map(String::as_str).unwrap_or("spatial-queue");
@@ -96,7 +181,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     out["wall_s"] = json!(started.elapsed().as_secs_f64());
     out["threads"] = json!(1);
     out["python_runtime_dependency"] = json!("none");
-    serde_json::to_writer_pretty(OpenOptions::new().write(true).create_new(true).open(&a[3])?, &out)?;
+    serde_json::to_writer_pretty(
+        OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&a[3])?,
+        &out,
+    )?;
     let short = json!({"time_s": out["time_s"], "wall_s": out["wall_s"], "peak_rss_bytes": out["peak_rss_bytes"],
         "max_atoms_on_road": out["max_atoms_on_road"], "max_node_iterations_per_step": out["max_node_iterations_per_step"],
         "persons": out["persons"], "vehicles": out["vehicles"]});

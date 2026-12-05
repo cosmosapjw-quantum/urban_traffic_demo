@@ -2382,7 +2382,23 @@ pub fn qim_spec_binding(manifest: &serde_json::Value, law: &str) -> CoreResult<s
 
 /// Run the QIM identity from t=0 to `end_s` on an unchanged original manifest.
 /// `digest_at` lists times at which the canonical dynamic-state digest is recorded.
+#[path = "v1_qim_stream.rs"]
+mod native_stream;
+
 pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str) -> CoreResult<serde_json::Value> {
+    run_qim_native_impl(manifest,end_s,digest_at,law,None)
+}
+
+/// Stream bounded observations from the same native physical path. Manifest SHA
+/// is supplied by the caller that parsed the original bytes.
+pub fn run_qim_stream_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str,
+    interval_s: f64, manifest_sha: &str, writer: &mut dyn std::io::Write, checkpoint: Option<&str>) -> CoreResult<serde_json::Value> {
+    let mut observer=native_stream::StreamObserver::new(&manifest,end_s,interval_s,manifest_sha,writer,checkpoint)?;
+    run_qim_native_impl(manifest,end_s,digest_at,law,Some(&mut observer))
+}
+
+fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str,
+    mut observer: Option<&mut native_stream::StreamObserver<'_>>) -> CoreResult<serde_json::Value> {
     let include_car_clusters = match std::env::var("METROFLOW_QIM_ACCESS_CAR_CLUSTERS") {
         Err(std::env::VarError::NotPresent) => false,
         Ok(v) if v == "0" => false,
@@ -2467,8 +2483,15 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
     let mut digests = Vec::new();
     let mut checkpoints = digest_at.to_vec();
     checkpoints.sort_by(|a, b| a.total_cmp(b));
+    if let Some(o)=observer.as_deref_mut() {
+        if checkpoints.len()>288 || checkpoints.iter().any(|&t|!t.is_finite()||t<0.||t>end_s||ticks_to(0.,t,dt).is_err()) {
+            return Err(bad("invalid stream digest anchors"));
+        }
+        o.header(&q,&cfg)?;
+    }
     for &c in checkpoints.iter().filter(|&&c| c > 0. && c < end_s) {
-        q.advance(c, &mut wall)?;
+        if let Some(o)=observer.as_deref_mut(){o.advance_to(&mut q,c,&mut wall)?;}
+        else {q.advance(c, &mut wall)?;}
         q.check()?;
         let bytes = q.encode();
         let rs = &q.road_state;
@@ -2482,14 +2505,18 @@ pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64]
                 "pending": rs.cells.iter().map(|x| x.pending.len()).collect::<Vec<_>>()},
             "totals": rs.totals, "ledger": rs.ledger}));
     }
-    q.advance(end_s, &mut wall)?;
+    if let Some(o)=observer.as_deref_mut(){o.advance_to(&mut q,end_s,&mut wall)?;}
+    else {q.advance(end_s, &mut wall)?;}
     let check_started = Instant::now();
     q.check()?;
     let bytes = q.encode();
     let encode_check_s = check_started.elapsed().as_secs_f64();
-    digests.push(serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes),
+    let final_sha=sha256_hex(&bytes);
+    digests.push(serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": final_sha,
         "jam_census": q.road.qim_jam_census(&q.road_state), "stuck_census": q.road.qim_stuck_census(&q.road_state)}));
     let mut report = q.report();
+    if let Some(o)=observer.as_deref_mut(){o.finish(&mut report,&bytes,&final_sha)?;}
+    drop(bytes);
     if q.route.is_some() {
         report["route_choice"] = q.route_report();
     }
