@@ -1,0 +1,963 @@
+{
+  "added_link": "b:g9:20>g9:22|0",
+  "arms": {
+    "baseline": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 46357,
+          "max": 2244.4722526694823,
+          "mean": 677.5821647044436,
+          "p50": 638.3599442332452,
+          "p95": 1247.586478789548
+        },
+        "return_release_to_completion": {
+          "count": 46357,
+          "max": 2302.619955377013,
+          "mean": 680.2002991160168,
+          "p50": 636.077676569992,
+          "p95": 1279.036352138719
+        },
+        "road_offer_to_exit": {
+          "count": 92714,
+          "max": 1897.0540772143358,
+          "mean": 407.60780254965596,
+          "p50": 368.63468461818775,
+          "p95": 971.4282897948506
+        }
+      },
+      "cargo_kg": {
+        "delivered": 998.8250000000005,
+        "requested": 998.825
+      },
+      "causal_event_audit": {
+        "bus_road_exit_lag": {
+          "boarding_extensions": 2523,
+          "boardings_ready_after_open": 153,
+          "door_checks": 18723,
+          "lag_max": 0.0,
+          "lag_sum": 0.0,
+          "road_exits": 16200
+        },
+        "events": [
+          {
+            "count": 0,
+            "kind": 0,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "offer"
+          },
+          {
+            "count": 0,
+            "kind": 1,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "arrive"
+          },
+          {
+            "count": 0,
+            "kind": 2,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "internal"
+          },
+          {
+            "count": 0,
+            "kind": 3,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "bus_depart"
+          },
+          {
+            "count": 0,
+            "kind": 4,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "freight_release"
+          },
+          {
+            "count": 0,
+            "kind": 5,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "bus_group_arrive"
+          },
+          {
+            "count": 0,
+            "kind": 6,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_release"
+          },
+          {
+            "count": 0,
+            "kind": 7,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_at_stop"
+          },
+          {
+            "count": 0,
+            "kind": 8,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_done"
+          },
+          {
+            "count": 0,
+            "kind": 9,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_run_start"
+          },
+          {
+            "count": 0,
+            "kind": 10,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_bus_stop"
+          },
+          {
+            "count": 0,
+            "kind": 11,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_bus_depart"
+          },
+          {
+            "count": 0,
+            "kind": 12,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_check_doors"
+          },
+          {
+            "count": 0,
+            "kind": 13,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_check_idle_doors"
+          }
+        ],
+        "scope": "whole run; strictly positive scheduled-time clamp lag, retained in checkpoint"
+      },
+      "city_identity": "1e789fdb24b1518fdfa2c44b117af2fbffcda555f3a51f2fc4aaab236ef66977",
+      "clock_event_audit": {
+        "boundary_visits": 328858,
+        "prefix_replays": 109308,
+        "preview_steps": 328858,
+        "scope": "whole run; actual event-driver work counters retained in checkpoint",
+        "zero_settlements": 657716
+      },
+      "density_scope": "unit-replica vehicle atoms per km of directed link, all lanes combined",
+      "directed_links": 1586,
+      "final_state_sha256": "fe95cbc4c1b2eb165d4a5e0c62dd67dcd460e617f277b20995e5dc9267868569",
+      "flow_scope": "boundary crossings divided by physical observation interval; initial counters are zero",
+      "frame_count": 288,
+      "freight": {
+        "consignment_delivery_delay_s": {
+          "count": 464,
+          "max": 4936.429459014304,
+          "mean": 2239.2423492676085,
+          "p50": 2273.6126629403952,
+          "p95": 4088.2738576916454
+        },
+        "consignment_owners": 232,
+        "consignments": 464,
+        "consignments_delivered": 464,
+        "plan": {
+          "cargo_kg": 998.825,
+          "consignments": 464,
+          "consignments_with_cargo": 464,
+          "dispatch_waves": 2,
+          "extension_routes": 187,
+          "fluid_truck_equivalents": 0.9988249999999993,
+          "legacy_per_source_trucks": 464,
+          "legs": 394,
+          "max_truck_load_kg": 122.1,
+          "planned_truck_path_m": 290704.95418843796,
+          "policy": "consolidated-depot-tours",
+          "stops": 394,
+          "tours_planned": 20,
+          "trucks": 20,
+          "unrouted_stop_to_stop_legs": 0
+        },
+        "truck_legs_on_road_or_pending": 0,
+        "trucks_completed": 20,
+        "trucks_dispatched": 20
+      },
+      "horizon_s": 86400.0,
+      "inputs": {
+        "city": {
+          "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a0/epoch_0/snapshot.json",
+          "sha256": "2cf6610ace6502402f18bceec802af0e3417c7c22b81c17beb3cd3b46d712395"
+        },
+        "manifest": {
+          "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a0/epoch_0/balanced/manifest.json",
+          "sha256": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b"
+        },
+        "receipt": {
+          "path": "artifacts/q05_integration_20261205/runs/baseline/day.json",
+          "sha256": "8fef08673ea622332c3927ff6e5e79e95f742704d63b9104bba02bac59fc1a13"
+        },
+        "stream": {
+          "path": "artifacts/q05_integration_20261205/runs/baseline/stream.jsonl",
+          "sha256": "6252e98cf30d8bba502eff9a72aaf135fb4c7c7c7b5bcc5d13183c6be93d167c"
+        }
+      },
+      "label": "H0 baseline · same OD",
+      "link_frame_checks": 456768,
+      "manifest_static_identity": "aeeb003b6fb123001dd23955e9229395675af3c10a2678b0f08d303dbafdb247",
+      "max_abs_link_balance_residual_atoms": 0,
+      "max_abs_link_interval_residual_atoms": 0,
+      "mean_speed_m_s": null,
+      "mean_speed_reason": "No matched per-link distance/time measurements; boundary flow divided by endpoint stock is not used as speed.",
+      "mean_speed_status": "not_observed",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+clock-anchors-v1+route-dyn-u60-r0.15-a60-m2-g300-departure-only+qim-mm-v3-0b4bc8eb9ffd",
+      "multimodal_access_city": [],
+      "observation_interval_s": 300.0,
+      "offer_entry_audit": {
+        "admission": "offer",
+        "rows": [
+          {
+            "entries_before_offer": 0.0,
+            "first_cell_entries": 92714.0,
+            "max_lead_s": 0.0,
+            "mean_lead_s": 0.0,
+            "mode": "car",
+            "releases_after_offer": 0.0
+          },
+          {
+            "entries_before_offer": 0.0,
+            "first_cell_entries": 394.0,
+            "max_lead_s": 0.0,
+            "mean_lead_s": 0.0,
+            "mode": "freight",
+            "releases_after_offer": 0.0
+          },
+          {
+            "entries_before_offer": 0.0,
+            "first_cell_entries": 16200.0,
+            "max_lead_s": 0.0,
+            "mean_lead_s": 0.0,
+            "mode": "bus_leg",
+            "releases_after_offer": 0.0
+          }
+        ],
+        "scope": "whole run (kept in the state)"
+      },
+      "overlay_geometry": [],
+      "overlay_link_ids": [],
+      "peak_frame_index": 102,
+      "peak_observed_atoms": 2343,
+      "peak_rss_bytes": 654925824,
+      "persons": {
+        "completed": [
+          115892,
+          1632,
+          0,
+          3312
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          115892,
+          1632,
+          0,
+          3493
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "producer_sha256": "64e88eb2d034929d0858140606ed7c846abd7e66d95c6fcbc3781f9b6b6a58fc",
+      "product": {
+        "bus": {
+          "bus_road_legs_completed": 16200,
+          "bus_road_legs_offered": 16200,
+          "passenger_groups": 0,
+          "passengers_alighted": 4576,
+          "passengers_boarded": 4576,
+          "vehicle_runs_completed": 810,
+          "vehicle_runs_offered": 810
+        },
+        "note": "vehicle trips and person-legs are separate ledgers; bus vehicle runs are not passenger completions",
+        "person_legs": {
+          "completed": [
+            115892,
+            1632,
+            0,
+            3312
+          ],
+          "modes": [
+            "car",
+            "internal_no_road",
+            "bus",
+            "multimodal_layer"
+          ],
+          "multimodal_completed": 3312,
+          "multimodal_released": 3493,
+          "multimodal_requested": 3674,
+          "multimodal_unreachable": 362,
+          "requested_supported": [
+            115892,
+            1632,
+            0
+          ],
+          "unsupported_requested": 0,
+          "unsupported_return_legs_seen": 0
+        },
+        "vehicle_trips": {
+          "classes": [
+            "car",
+            "freight_leg",
+            "bus_road_leg"
+          ],
+          "completed": [
+            92714,
+            394,
+            16200
+          ],
+          "offered": [
+            92714,
+            394,
+            16200
+          ]
+        }
+      },
+      "resource_limits_met": true,
+      "road_ledger_by_class": [
+        [
+          92714.0,
+          92714.0,
+          31875.42711760414,
+          2588486.745545066,
+          150339.12992767102
+        ],
+        [
+          394.0,
+          394.0,
+          193.95579969338723,
+          347.0719415935673,
+          592.7226216079434
+        ],
+        [
+          16200.0,
+          16200.0,
+          5133.595521597723,
+          41217.64641885628,
+          13402.825740191609
+        ]
+      ],
+      "road_totals": [
+        109308.0,
+        109308.0,
+        5053800127.896744,
+        5104963330.891599,
+        37202.978438895254,
+        164334.67828947463,
+        12585694.696744988
+      ],
+      "route_choice": {
+        "active": true,
+        "car_trips": 92714,
+        "counters": {
+          "car_departures_seen": 92714,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 14334,
+          "departure_switches": 8142,
+          "enroute_blocked_by_limits": 0,
+          "enroute_evaluations": 0,
+          "enroute_switches": 0,
+          "fifo_snapshot_violations": 59,
+          "routes_created": 4152,
+          "settled_labels": 14959530,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 4152,
+        "fifo_snapshot_violations": 59,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 546.3310434451463,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off",
+        "switch_rate": 0.08781845244515392,
+        "trips_switched": 8142,
+        "trips_switched_at_departure": 8142,
+        "trips_switched_en_route": 0
+      },
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off;mm=0b4bc8eb9ffd771fc59ebf14aeb38729088789be7d9ceb53c1ce41f5e9541dbd",
+      "schedule_identity": "309e58a58e27370e57c3e3332de3f1c659b2c1eb3b74ce2c110f9103d14f0625",
+      "schema": "metroflow_q05_review_summary_v1",
+      "scope": "actual unit-replica QIM-KW evolved city; person journeys are not unique residents",
+      "stats": {
+        "departure_switches": 8142,
+        "outward_max_s": 2244.4722526694823,
+        "outward_mean_s": 677.5821647044436,
+        "outward_p95_s": 1247.586478789548,
+        "person_completed_total": 120836,
+        "person_released_unfinished_total": 181,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 362,
+        "person_unreleased_total": 181,
+        "population": 103000,
+        "vehicle_completed_total": 109308,
+        "vehicle_offered_total": 109308
+      },
+      "step_s": 5.0,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "vehicles": {
+        "completed": [
+          92714,
+          394,
+          16200
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          92714,
+          394,
+          16200
+        ],
+        "on_road": 0,
+        "pending_entry": 0,
+        "trips_created": 109308
+      },
+      "wall_s": 532.95010177,
+      "windows": [
+        [
+          44,
+          21600.0,
+          86400.0,
+          0.1
+        ]
+      ]
+    },
+    "detour": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 46357,
+          "max": 3146.873699162781,
+          "mean": 642.3629441740981,
+          "p50": 623.6485098514422,
+          "p95": 1101.112398321413
+        },
+        "return_release_to_completion": {
+          "count": 46357,
+          "max": 2456.5709859519266,
+          "mean": 638.3477600492797,
+          "p50": 619.4534797138913,
+          "p95": 1090.5227578636259
+        },
+        "road_offer_to_exit": {
+          "count": 92714,
+          "max": 2252.396841904225,
+          "mean": 369.071922751112,
+          "p50": 356.2963703814312,
+          "p95": 720.6819588459912
+        }
+      },
+      "cargo_kg": {
+        "delivered": 998.8250000000005,
+        "requested": 998.825
+      },
+      "causal_event_audit": {
+        "bus_road_exit_lag": {
+          "boarding_extensions": 2518,
+          "boardings_ready_after_open": 147,
+          "door_checks": 18718,
+          "lag_max": 0.0,
+          "lag_sum": 0.0,
+          "road_exits": 16200
+        },
+        "events": [
+          {
+            "count": 0,
+            "kind": 0,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "offer"
+          },
+          {
+            "count": 0,
+            "kind": 1,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "arrive"
+          },
+          {
+            "count": 0,
+            "kind": 2,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "internal"
+          },
+          {
+            "count": 0,
+            "kind": 3,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "bus_depart"
+          },
+          {
+            "count": 0,
+            "kind": 4,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "freight_release"
+          },
+          {
+            "count": 0,
+            "kind": 5,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "bus_group_arrive"
+          },
+          {
+            "count": 0,
+            "kind": 6,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_release"
+          },
+          {
+            "count": 0,
+            "kind": 7,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_at_stop"
+          },
+          {
+            "count": 0,
+            "kind": 8,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_done"
+          },
+          {
+            "count": 0,
+            "kind": 9,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_run_start"
+          },
+          {
+            "count": 0,
+            "kind": 10,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_bus_stop"
+          },
+          {
+            "count": 0,
+            "kind": 11,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_bus_depart"
+          },
+          {
+            "count": 0,
+            "kind": 12,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_check_doors"
+          },
+          {
+            "count": 0,
+            "kind": 13,
+            "lag_max_s": 0.0,
+            "lag_sum_s": 0.0,
+            "name": "mm_check_idle_doors"
+          }
+        ],
+        "scope": "whole run; strictly positive scheduled-time clamp lag, retained in checkpoint"
+      },
+      "city_identity": "1e789fdb24b1518fdfa2c44b117af2fbffcda555f3a51f2fc4aaab236ef66977",
+      "clock_event_audit": {
+        "boundary_visits": 328875,
+        "prefix_replays": 109308,
+        "preview_steps": 328875,
+        "scope": "whole run; actual event-driver work counters retained in checkpoint",
+        "zero_settlements": 657750
+      },
+      "density_scope": "unit-replica vehicle atoms per km of directed link, all lanes combined",
+      "directed_links": 1587,
+      "final_state_sha256": "8cc8761485528029c5af75a9445bf651135cfa1306fe998083e7730c9f046236",
+      "flow_scope": "boundary crossings divided by physical observation interval; initial counters are zero",
+      "frame_count": 288,
+      "freight": {
+        "consignment_delivery_delay_s": {
+          "count": 464,
+          "max": 4833.4463168015645,
+          "mean": 2235.793667053168,
+          "p50": 2273.5116528393846,
+          "p95": 4088.2738576916454
+        },
+        "consignment_owners": 232,
+        "consignments": 464,
+        "consignments_delivered": 464,
+        "plan": {
+          "cargo_kg": 998.825,
+          "consignments": 464,
+          "consignments_with_cargo": 464,
+          "dispatch_waves": 2,
+          "extension_routes": 187,
+          "fluid_truck_equivalents": 0.9988249999999993,
+          "legacy_per_source_trucks": 464,
+          "legs": 394,
+          "max_truck_load_kg": 122.1,
+          "planned_truck_path_m": 290704.95418843796,
+          "policy": "consolidated-depot-tours",
+          "stops": 394,
+          "tours_planned": 20,
+          "trucks": 20,
+          "unrouted_stop_to_stop_legs": 0
+        },
+        "truck_legs_on_road_or_pending": 0,
+        "trucks_completed": 20,
+        "trucks_dispatched": 20
+      },
+      "horizon_s": 86400.0,
+      "inputs": {
+        "city": {
+          "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a0/epoch_0/snapshot.json",
+          "sha256": "2cf6610ace6502402f18bceec802af0e3417c7c22b81c17beb3cd3b46d712395"
+        },
+        "manifest": {
+          "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a0/epoch_0/balanced/manifest.json",
+          "sha256": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306"
+        },
+        "receipt": {
+          "path": "artifacts/q05_integration_20261205/runs/detour/day.json",
+          "sha256": "e9650a2aeccf5fead7ec3ffaaedb8e50c77cd23e44d3dbb75860b25c795110be"
+        },
+        "stream": {
+          "path": "artifacts/q05_integration_20261205/runs/detour/stream.jsonl",
+          "sha256": "452760ddab846af7a545a7e526631a8afe44297943afec598348546348e7fac9"
+        }
+      },
+      "label": "H1 legal detour · same OD",
+      "link_frame_checks": 457056,
+      "manifest_static_identity": "aaebc3c3e113cee69507b6ca6f63e2d0f72a28543a53dafc4e5b0154856dc93d",
+      "max_abs_link_balance_residual_atoms": 0,
+      "max_abs_link_interval_residual_atoms": 0,
+      "mean_speed_m_s": null,
+      "mean_speed_reason": "No matched per-link distance/time measurements; boundary flow divided by endpoint stock is not used as speed.",
+      "mean_speed_status": "not_observed",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+clock-anchors-v1+route-dyn-u60-r0.15-a60-m2-g300-departure-only+qim-mm-v3-7e907bc5106e",
+      "multimodal_access_city": [],
+      "observation_interval_s": 300.0,
+      "offer_entry_audit": {
+        "admission": "offer",
+        "rows": [
+          {
+            "entries_before_offer": 0.0,
+            "first_cell_entries": 92714.0,
+            "max_lead_s": 0.0,
+            "mean_lead_s": 0.0,
+            "mode": "car",
+            "releases_after_offer": 0.0
+          },
+          {
+            "entries_before_offer": 0.0,
+            "first_cell_entries": 394.0,
+            "max_lead_s": 0.0,
+            "mean_lead_s": 0.0,
+            "mode": "freight",
+            "releases_after_offer": 0.0
+          },
+          {
+            "entries_before_offer": 0.0,
+            "first_cell_entries": 16200.0,
+            "max_lead_s": 0.0,
+            "mean_lead_s": 0.0,
+            "mode": "bus_leg",
+            "releases_after_offer": 0.0
+          }
+        ],
+        "scope": "whole run (kept in the state)"
+      },
+      "overlay_geometry": [
+        {
+          "display_geometry": "schematic_endpoint_connector",
+          "endpoint_chord_m": 289.6064100929187,
+          "link_id": "b:g9:20>g9:22|0",
+          "physical_length_m": 290.4321242165713,
+          "physical_length_source": "native manifest groups length; display chord is not used in dynamics",
+          "polyline_observed": false
+        }
+      ],
+      "overlay_link_ids": [
+        "b:g9:20>g9:22|0"
+      ],
+      "peak_frame_index": 102,
+      "peak_observed_atoms": 2310,
+      "peak_rss_bytes": 654581760,
+      "persons": {
+        "completed": [
+          115892,
+          1632,
+          0,
+          3312
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          115892,
+          1632,
+          0,
+          3493
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "producer_sha256": "64e88eb2d034929d0858140606ed7c846abd7e66d95c6fcbc3781f9b6b6a58fc",
+      "product": {
+        "bus": {
+          "bus_road_legs_completed": 16200,
+          "bus_road_legs_offered": 16200,
+          "passenger_groups": 0,
+          "passengers_alighted": 4576,
+          "passengers_boarded": 4576,
+          "vehicle_runs_completed": 810,
+          "vehicle_runs_offered": 810
+        },
+        "note": "vehicle trips and person-legs are separate ledgers; bus vehicle runs are not passenger completions",
+        "person_legs": {
+          "completed": [
+            115892,
+            1632,
+            0,
+            3312
+          ],
+          "modes": [
+            "car",
+            "internal_no_road",
+            "bus",
+            "multimodal_layer"
+          ],
+          "multimodal_completed": 3312,
+          "multimodal_released": 3493,
+          "multimodal_requested": 3674,
+          "multimodal_unreachable": 362,
+          "requested_supported": [
+            115892,
+            1632,
+            0
+          ],
+          "unsupported_requested": 0,
+          "unsupported_return_legs_seen": 0
+        },
+        "vehicle_trips": {
+          "classes": [
+            "car",
+            "freight_leg",
+            "bus_road_leg"
+          ],
+          "completed": [
+            92714,
+            394,
+            16200
+          ],
+          "offered": [
+            92714,
+            394,
+            16200
+          ]
+        }
+      },
+      "resource_limits_met": true,
+      "road_ledger_by_class": [
+        [
+          92714.0,
+          92714.0,
+          56231.87333932438,
+          2046100.7143490948,
+          136664.89614175743
+        ],
+        [
+          394.0,
+          394.0,
+          202.3637052077247,
+          244.6070993270041,
+          596.7657989561267
+        ],
+        [
+          16200.0,
+          16200.0,
+          2778.3610682979343,
+          26482.493192195812,
+          13580.256240406357
+        ]
+      ],
+      "road_totals": [
+        109308.0,
+        109308.0,
+        5053764490.382706,
+        5101337317.245574,
+        59212.59811283004,
+        150841.9181811189,
+        12585694.696744988
+      ],
+      "route_choice": {
+        "active": true,
+        "car_trips": 92714,
+        "counters": {
+          "car_departures_seen": 92714,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 12064,
+          "departure_switches": 8733,
+          "enroute_blocked_by_limits": 0,
+          "enroute_evaluations": 0,
+          "enroute_switches": 0,
+          "fifo_snapshot_violations": 92,
+          "routes_created": 4971,
+          "settled_labels": 11164557,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 4971,
+        "fifo_snapshot_violations": 92,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 472.92989967880897,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off",
+        "switch_rate": 0.09419289427702397,
+        "trips_switched": 8733,
+        "trips_switched_at_departure": 8733,
+        "trips_switched_en_route": 0
+      },
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off;mm=7e907bc5106e723769a00ab178a26fdbf8ad0ff48d1cae3fe2553cfe2de47943",
+      "schedule_identity": "309e58a58e27370e57c3e3332de3f1c659b2c1eb3b74ce2c110f9103d14f0625",
+      "schema": "metroflow_q05_review_summary_v1",
+      "scope": "actual unit-replica QIM-KW evolved city; person journeys are not unique residents",
+      "stats": {
+        "departure_switches": 8733,
+        "outward_max_s": 3146.873699162781,
+        "outward_mean_s": 642.3629441740981,
+        "outward_p95_s": 1101.112398321413,
+        "person_completed_total": 120836,
+        "person_released_unfinished_total": 181,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 362,
+        "person_unreleased_total": 181,
+        "population": 103000,
+        "vehicle_completed_total": 109308,
+        "vehicle_offered_total": 109308
+      },
+      "step_s": 5.0,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "vehicles": {
+        "completed": [
+          92714,
+          394,
+          16200
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          92714,
+          394,
+          16200
+        ],
+        "on_road": 0,
+        "pending_entry": 0,
+        "trips_created": 109308
+      },
+      "wall_s": 543.34310309,
+      "windows": [
+        [
+          44,
+          21600.0,
+          86400.0,
+          0.1
+        ]
+      ]
+    }
+  },
+  "base_city_exactly_equal": true,
+  "calendar_exactly_equal": true,
+  "changed_static_fields": [
+    "allowed_turns",
+    "groups",
+    "identity",
+    "incoming",
+    "link_ids",
+    "route_arcs",
+    "route_costs",
+    "signals"
+  ],
+  "interpretation": "Fixed OD and departures; reactive departure-only choice. Mean and tail outcomes are distinct; this experiment is not a Braess-paradox proof.",
+  "multimodal_physical_inputs_equal": true,
+  "physical_and_route_spec_equal_except_bound_mm_identity": true,
+  "schema": "metroflow_q05_review_comparison_v1",
+  "status": "VERIFIED_MATCHED_PAIR",
+  "travel_time_effects": {
+    "outward_max_s": {
+      "baseline": 2244.4722526694823,
+      "detour": 3146.873699162781,
+      "difference_s": 902.4014464932989,
+      "relative_difference": 0.4020550690346116
+    },
+    "outward_mean_s": {
+      "baseline": 677.5821647044436,
+      "detour": 642.3629441740981,
+      "difference_s": -35.219220530345524,
+      "relative_difference": -0.05197778566929649
+    },
+    "outward_p95_s": {
+      "baseline": 1247.586478789548,
+      "detour": 1101.112398321413,
+      "difference_s": -146.47408046813507,
+      "relative_difference": -0.11740595378225752
+    }
+  }
+}

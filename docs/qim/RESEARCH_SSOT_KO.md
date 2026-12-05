@@ -25,3 +25,34 @@ Q01 수용 및 Q02 live scheduling은 개정 수용 범위에서 VERIFIED_SCOPED
 2026-12-05 (KST) PLAN 1.3.0은 동결된 v2 계약에 대한 native 과학 검증을 근거로 Q04를 VERIFIED_SCOPED로 승인한다. 범위는 synthetic 기준점의 성장·SERVICE 반응 보정과 여섯 민감도 경로, 세 도시 각각 자신의 이전 상태를 사용하는 26회 갱신, 네 고정 인구 witness arm의 12회 갱신 및 사전 고정된 10–12회 창의 두 격자 induced-demand 효과, 선택된 경제 frontier의 실제 epoch 15→16, 일곱 최종 물리 입력의 반복·격자·새 프로세스 재시작, 전체 느린 상태의 native epoch 13→14 재시작, 보존된 모든 실제 시도의 자원 한계다. 기준점은 합성 모형 내부의 calibration이며 외부 관측 적합이나 전역 평형·고정점 수렴, 개인 정수 직업 배정의 증명이 아니다. v1의 실패와 v2의 사전 등록된 단일 병목 종료시각 변경은 별개로 보존한다.
 
 과학적 권위는 `artifacts/qim_q04_entry_closure_20261204/C09/completion/SCIENTIFIC_GATE.json` (SHA-256 `f2b65e6149d8c852cdab5f8e2481e99c9203dbb2b1330ec2d82f416ca1220eca`) 및 그 정확한 여덟 component 보고서다. v2 계약 SHA-256은 `5d04d13a1bbb777b29f090d684650edff30b1f5e8dcd027ee866a3d2ddeb2556`이다. 실제 native `metroflow plan validate`가 PLAN 승격과 입력 해시·실행 목록 불변성을 다시 검사한다. Q05는 PLANNED이며 release_accepted=false를 유지한다. R01–R10/C01–C10의 정확한 단계 push, source/raw 실제 복원 검증과 증명된 중복의 정리 및 외부 최종 seal은 별도 행정 마감이다. 이 문단과 PLAN의 과학적 승인만으로 full_q04_completion을 선언하지 않으며, C10 최종 seal 전에는 publication_and_backup_pending=true, full_q04_completion=false다.
+
+
+## 2026-12-05 Q05 통합 마감 — 현재 상태
+
+Q05를 `VERIFIED_SCOPED`로 마감한다. 권위는 PLAN 1.4.0과
+`artifacts/q05_integration_20261205/Q05_GATE.json`의 다섯 SHA 결속 component다.
+기존 Q01–Q04, frozen 100,000명 acceptance, Coastal 43,200 s refinement 예외와
+`release_accepted=false`는 유지한다. 아래 103,000명 사례는 기존 Q04에서 진화한 별도 검토 대조쌍이다.
+
+- 같은 도시·OD·출발 달력의 기준/합법 우회로 두 86,400 s native 실행이 완료됐다.
+  기존 결과의 과학 필드 20개, 선택 통계 2개, hourly 행 24개(`wall_s` 제외),
+  28,800/86,400 s digest 객체 및 전체 trip CSV가 정확히 일치한다. `access_0.json`도 byte 동일하다.
+- 27,000 s checkpoint의 새 프로세스 28,800 s 재시작은 연속 실행의 canonical state와 road ledger가 같다.
+- Rust가 5 s 동역학에서 기록한 300 s 관측 288개씩을 검증·투영했다.
+  913,824개 link/frame에서 N=E-X와 구간 보존 잔차가 정수 0이다.
+  Python은 기존 SVG 표시를 구성하며 물리 관측량 계산은 Rust에 있다.
+- 실제 Chrome 288 frame의 표시값, 재생/정지·시각·방향 선택을 확인했다.
+  MP4는 1600×1000, 24 fps, 72 s, 1,728 frame이며 실제 sample 하나를 6 frame 유지한다.
+  보간된 차량 궤적은 없다. 검토 ZIP의 44개 member는 전체 CRC와 payload SHA가 확인됐다.
+- 사람 journey 121,198건 중 120,836건이 완료됐고, 362건은 unsupported-outward-tree 장부에 남는다.
+  차량/차량-leg 109,308건 완료와 구분한다. 평균·p95 감소와 최대 통행시간 증가를 모두 보고한다.
+- 평균속도와 동시 참조 true route cost는 측정하지 않아 null이다. 실제 운전자 정보 시각·perceived cost와
+  ex-post road duration은 bounded 37개 probe로 별도 기록하며 대표 표본이라 주장하지 않는다.
+- 추가 bridge는 원래 manifest가 기존 교량의 290.4321242165713 m 길이를 재사용한 것이다.
+  polyline이 없으므로 지도 끝점 chord만 schematic으로 표시하고 물리 길이는 바꾸지 않았다.
+
+새 연속시간 수렴, 평형, Braess 역설, 실측 보정 또는 전체 v1 release 인증을 주장하지 않는다.
+실행 설정 누락과 미디어 metadata parser 오류는 원인·실패 로그를 보존했고,
+각각 원래 관측 설정 복원과 parser 수정으로 해소했다. 검증 조건을 완화하거나 실패 필드를 합성하지 않았다.
+검토 패키지의 source/binary/input identity와 재현 진입점은
+`metroflow_v1_review.zip`의 `manifest.json` 및 `reproduce.sh`에 있다.
