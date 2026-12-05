@@ -1,0 +1,21 @@
+{
+  "schema": "q04-raw-restore-v1",
+  "status": "RAW_BASE_DELTA_ACTUALLY_RESTORED",
+  "phase": "C09",
+  "raw_chain_sha256": "300cf38ef7433bec1ee95bd0e546f3ebe115639ecbaaa6da859e94272d85cb21",
+  "final_manifest_sha256": "7145834d87a22ee8a2d0c85900750213939fc9bd4567d3677c57abbb2fe17c73",
+  "source_chain_sha256": "a1b259e9a95fe2a63f8c4cffdbcb2fc3efb527ae2de1be84000fd21ecc14b85f",
+  "destination": "/home/cosmosapjw/metroflow_q04_entry_closure_c09_raw_restore_20261204",
+  "original_raw_read_during_restore": false,
+  "symlinks_followed_during_verification": false,
+  "identity": "path type, regular bytes/size/mode, symlink target/size/mode; no symlink dereference",
+  "excluded_identity": [
+    "timestamps",
+    "uid/gid",
+    "ACLs",
+    "xattrs",
+    "allocation/inode/hardlink topology"
+  ],
+  "files": 6233,
+  "logical_bytes": 7401356556
+}

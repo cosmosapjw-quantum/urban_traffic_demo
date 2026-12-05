@@ -1,10 +1,10 @@
-# MetroFlow Q04: 보정된 성장·유도 수요·지연 LUTI 결과 — 과학·PLAN 검증 통과, 최종 마감 대기
+# MetroFlow Q04: 보정된 성장·유도 수요·지연 LUTI 결과 — 과학·PLAN 및 C09 복원 완료
 
-C09의 실제 과학·PLAN 검증을 정리한 보고서다. R01–R10 및 C01–C08의 공개 결과와 실제 v2 두 격자 효과, 세 도시의 26회·여섯 민감도 경로의 3회 producer 실행, 일곱 최종 물리 성분 및 C09의 실제 과학·PLAN·frontend 영수증을 반영했다. 동결 C07의 전체 과학 결합 판정과 PLAN 1.3 native admission은 실제 통과했다. 이 문서 작성 시점의 C09/C10 게시와 복원·행정 마감은 아직 완료되지 않았다. 링크는 이 문서의 디렉터리를 기준으로 하며, RAW는 /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204를 뜻한다.
+C09의 실제 과학·PLAN 검증을 정리한 보고서다. R01–R10 및 C01–C08의 공개 결과와 실제 v2 두 격자 효과, 세 도시의 26회·여섯 민감도 경로의 3회 producer 실행, 일곱 최종 물리 성분 및 C09의 실제 과학·PLAN·frontend 영수증을 반영했다. 동결 C07의 전체 과학 결합 판정과 PLAN 1.3 native admission은 실제 통과했다. C09의 실제 게시와 source/raw 독립 복원도 완료했다. 이 소스 고정 이후의 C10 게시·독립 복원·정리·최종 판정은 외부 영수증으로 결속한다. 링크는 이 문서의 디렉터리를 기준으로 하며, RAW는 /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204를 뜻한다.
 
 ## 1. 달성한 결과와 Q04 완료의 의미
 
-현재 확인된 핵심 결과는 **사전 고정한 v2 인프라 실험에서 초기 혼잡 완화, 실제 서비스 수요와 도로 차량 offer의 양의 상호작용, 후기의 부분 반등이 5 s와 2.5 s에서 모두 성립한다**는 것이다. 기존 nodewait 진입 조건도 원래 자료를 소비하는 Rust 평가기로 닫혔으며, 선택된 경제·토지 상태의 epoch 15→16 연속과 완전한 느린 상태의 재시작이 확인됐다. 원래 C05 producer의 전체 suite가 실제 exit 0으로 끝났으며, 세 도시 각각 26회와 여섯 민감도 경로 각각 3회의 출력이 보존됐다. 세 도시와 네 witness의 최종 물리 성분도 모두 닫혔다(**7/7**). 그 뒤 동결 C07 소비자의 실제 전체 결합 판정이 exit 0으로 끝나 SCIENTIFIC_GATE의 13개 gate가 모두 true가 됐다. 후속 실제 PLAN 1.3 admission도 통과했다. C09/C10의 게시·복원·행정 마감은 별도 미완료 항목이다.[R01], [C04], [C06], [C08], [실제 두 격자 효과], [최종 도시 producer 요약], [민감도 producer 요약], [Valley 최종 물리], [River 최종 물리], [Coastal 최종 물리]
+현재 확인된 핵심 결과는 **사전 고정한 v2 인프라 실험에서 초기 혼잡 완화, 실제 서비스 수요와 도로 차량 offer의 양의 상호작용, 후기의 부분 반등이 5 s와 2.5 s에서 모두 성립한다**는 것이다. 기존 nodewait 진입 조건도 원래 자료를 소비하는 Rust 평가기로 닫혔으며, 선택된 경제·토지 상태의 epoch 15→16 연속과 완전한 느린 상태의 재시작이 확인됐다. 원래 C05 producer의 전체 suite가 실제 exit 0으로 끝났으며, 세 도시 각각 26회와 여섯 민감도 경로 각각 3회의 출력이 보존됐다. 세 도시와 네 witness의 최종 물리 성분도 모두 닫혔다(**7/7**). 그 뒤 동결 C07 소비자의 실제 전체 결합 판정이 exit 0으로 끝나 SCIENTIFIC_GATE의 13개 gate가 모두 true가 됐다. 후속 실제 PLAN 1.3 admission도 통과했다. C09의 게시·독립 복원도 실제 완료했다. 이 소스 고정 후의 C10 게시·독립 복원·행정 마감은 별도 외부 영수증의 권위다.[R01], [C04], [C06], [C08], [실제 두 격자 효과], [최종 도시 producer 요약], [민감도 producer 요약], [Valley 최종 물리], [River 최종 물리], [Coastal 최종 물리]
 
 실제 SCI 실행은 2026-12-04 19:52:23.488592–19:58:38.503647 UTC이며, gate SHA256은 f2b65e6149d8c852cdab5f8e2481e99c9203dbb2b1330ec2d82f416ca1220eca다. 이 영수증은 13개 job·7개 최종 입력·18개 고유 전일 반복 프로세스·3636개 consumed-file pin과 여덟 component를 결속한다. native_scientific_consumer=true, scientific_q04_pass=true이지만 publication_and_backup_pending=true, full_q04_completion=false다. 양성 판정의 범위는 사전 고정된 v2의 유한 격자·합성 Q04 과학이며, 원래 v1 음성 결과는 보존된다.[C09], [SCI 실행 provenance]
 
@@ -285,7 +285,7 @@ River·Coastal의 28800→86400 s fresh restart는 각각 native q.report 과학
 
 실제 build inventory는298개 파일, 실제 emitted source248개, compiler artifact29개·dep-info29개를 기록한다. native executable·argv·PLAN·SCI·stdout·source inventory의 실제 SHA는 invocation provenance에 결속돼 있다.[실제 build source inventory], [PLAN 실제 provenance] 원래 V03의 acceptance_status=FAILED, historical_full_days=0/9, historical_refinements=0/3, original_v03=SUPERSEDED_HISTORICAL_BLOCKED를 그대로 보존한다. 이 역사적 수용 상태를 새 Q04 실패로 바꾸어 읽거나 지워서는 안 된다. 현재 amended_acceptance_status=VERIFIED_SCOPED와 제한된 Q04 승인, release_accepted=false를 함께 유지한다.[PLAN 실제 출력]
 
-ADMISSION_COMPLETE는 scientific_scope_admitted=true, stdout_byte_equal=true, stderr_byte_equal=true, original_failed_attempt_preserved=true다. 그러나 게시·복원·정리가 남았으므로 full_q04_completion=false, publication_and_backup_pending=true다. 이 두 상태의 구분은 실제 최종 외부 seal이 생긴 뒤에도 과학 소비자 원본에서는 유지한다.[실제 PLAN admission]
+ADMISSION_COMPLETE는 scientific_scope_admitted=true, stdout_byte_equal=true, stderr_byte_equal=true, original_failed_attempt_preserved=true다. 해당 영수증 생성 시점에는 게시·복원·정리가 남아 full_q04_completion=false, publication_and_backup_pending=true를 기록했다. 이 두 상태의 구분은 실제 최종 외부 seal이 생긴 뒤에도 과학 소비자 원본에서는 유지한다.[실제 PLAN admission]
 
 ## 7. 핵심 소스·실행·영수증 identity
 
@@ -330,7 +330,7 @@ ADMISSION_COMPLETE는 scientific_scope_admitted=true, stdout_byte_equal=true, st
 
 ## 8. R/C 단계 index
 
-아래 18개 단계는 보존된 push ledger에서 commit과 확인된 remote가 같았다. 각 단계의 완료 범위는 해당 문서에 한정된다.
+아래19개 완료 단계는 [19개 실제 push 기록]에서 commit과 당시 확인된 remote가 같다. 각 단계의 완료 범위는 해당 문서에 한정된다. C10의20번째 commit과 최종 외부 판정은 이 소스 게시 이후의 실제 영수증에 결속한다.
 
 | 단계 | 공개 내용 | commit = 확인된 remote |
 |---|---|---|
@@ -352,8 +352,8 @@ ADMISSION_COMPLETE는 scientific_scope_admitted=true, stdout_byte_equal=true, st
 | [C06] | 독립 completion 소비자·실제 frontier·자원 집계 결속 | 88452a6a732de4aac99a5ec30b5ce04dac9f0f9a |
 | [C07] | 실자료 수치 mutant·중복 I/O 제거·초기 물리 성분 | d976db226f661782e8cf7a037731aa66e22daa40 |
 | [C08] | 실행된 two-cell 인증·느린 restart·alias domain 검증 | fe2fd05849fe60a1c8ad944f04d25069578ed18e |
-| [C09] | 실제 전체 과학·PLAN 1.3 판정, aggregate control과 frontend 전달 통과; 게시·첫 복원 대기 | commit/remote 미완료 |
-| C10 | 최종 게시·추가 복원·검증된 중복 정리·외부 seal | 미완료 |
+| [C09] | 실제 전체 과학·PLAN 1.3 판정, aggregate control·frontend 전달·게시·source/raw 독립 복원 완료 | 323057b6c1c93fc5979d7f8d172efdce9f658019 |
+| [C10] | 실제 C09 복원 증거와 비순환 최종 인계; 게시 후 추가 복원·정리·외부 seal | 실제20번째 SHA는 외부 FINAL_CLOSEOUT에 결속 |
 
 [R01]: R01.md
 [R02]: R02.md
@@ -416,9 +416,15 @@ ADMISSION_COMPLETE는 scientific_scope_admitted=true, stdout_byte_equal=true, st
 [최초 admission 실패]: ../../../artifacts/qim_q04_entry_closure_20261204/C09/plan_admission/actual/initial_failure/FAILED.json
 [실제 SCI]: ../../../artifacts/qim_q04_entry_closure_20261204/C09/completion/SCIENTIFIC_GATE.json
 
-## 9. 실제 PLAN 1.3 승인과 C09/C10 행정 마감 경계
+[C10]: C10.md
+[19개 실제 push 기록]: ../../../artifacts/qim_q04_entry_closure_20261204/C10/push_receipts_before_C10.jsonl
+[C09 source 실제 복원]: ../../../artifacts/qim_q04_entry_closure_20261204/C10/c09_restore/SOURCE_C09_RESTORE.json
+[C09 RAW 실제 복원]: ../../../artifacts/qim_q04_entry_closure_20261204/C10/c09_restore/RAW_C09_RESTORE.json
+[C09 RAW 실제 manifest]: ../../../artifacts/qim_q04_entry_closure_20261204/C10/c09_restore/RAW_C09_MANIFEST.json
 
-아래에는 실제 완료 수치와 외부 seal만 추가한다. 현재 미완료 항목은 성공으로 간주하지 않는다.
+## 9. 실제 C09 복원과 C10 외부 최종 판정의 경계
+
+아래 표는 이 소스를 고정하기 전에 실제 완료한 C09까지의 상태다. C10의 후속 게시·복원·정리·최종 seal은 실행 이후의 외부 authority에 기록한다. 현재 미완료 항목을 성공으로 간주하지 않는다.
 
 | 완료 항목 | 현재 상태와 나중에 넣을 실제 근거 |
 |---|---|
@@ -430,7 +436,32 @@ ADMISSION_COMPLETE는 scientific_scope_admitted=true, stdout_byte_equal=true, st
 | SCIENTIFIC_GATE | 실제 exit0, 13/13 gate true, 여덟 component와3636개 consumed pin. SHA f2b65e6149d8c852cdab5f8e2481e99c9203dbb2b1330ec2d82f416ca1220eca; scientific_q04_pass=true, full_q04_completion=false |
 | aggregate adverse controls | 같은 native 전체 소비자에서 두 지정 domain 거부를 실제 확인. 31개 권위 pin·751개 execution 파일 불변, 새 물리 실행0 |
 | PLAN 1.3 admission | 실제 native exit0·ACTIVE_CONTRACT_VALIDATED/1.3.0, 기존 frontend stdout·stderr byte equality. 초기 행정 cwd 실패와 recovery1 성공을 함께 보존 |
-| C09/C10 게시 | 각각의 실제 commit·tree·remote equality를 추가하여 R01–R10/C01–C10 총 20행을 완성해야 함 |
-| source/raw 복원과 종료 | 실제 C09/C10 chain·payload·독립 restore 검증, 외부 consumed-file closure, RESTORE_VERIFIED_CLOSEOUT 및 실제 cleanup actions 뒤 FINAL_CLOSEOUT의 경로·SHA 추가 필요 |
+| C09 게시 | 실제 commit=remote323057b6c1c93fc5979d7f8d172efdce9f658019, tree70666bc7c4ab1e4276f6bd5190163caca7893cb2. 정확한19행 ledger 사본 보존 |
+| C09 source/raw 복원 | 실제 독립 복원 통과. source current ref124개·역사적 object92개·strict fsck0·alternates없음; RAW6233files·7401356556logicalB |
+| C10 게시·독립 복원·최종 정리 | 이 소스 게시 뒤 실제20번째 push와 새 C10 복원을 수행하고, 외부 preliminary seal·cleanup actions·FINAL_CLOSEOUT으로 결속 |
 
-C09의 실제 native 과학 소비자와 PLAN 1.3 admission은 통과했다. 게시·backup이 남은 현재 상태는 scientific_q04_pass=true, scientific_scope_admitted=true, publication_and_backup_pending=true, full_q04_completion=false다. 모든 요구와 실제 복원·종료 증거가 결합될 때만 **명시적 v2 범위의 Q04 COMPLETE**를 적는다. v1 음성 결과, 초기 실패·부분 실행, 보호 원본과 기존 backup 의존성은 그 결론에서도 보존한다.
+C09의 실제 native 과학 소비자·PLAN 1.3 admission·게시·첫 독립 복원은 완료했다. 과학·PLAN 영수증의 scientific_q04_pass=true, scientific_scope_admitted=true와 publication_and_backup_pending=true, full_q04_completion=false는 각 소비자의 원래 책임 범위를 유지한다. C10의 후속 실제 복원·종료 증거까지 외부 최종 authority가 결합했을 때만 **명시적 v2 범위의 Q04 COMPLETE**를 보고한다. v1 음성 결과, 초기 실패·부분 실행, 보호 원본과 기존 backup 의존성은 그 결론에서도 보존한다.
+
+### 실제 C09 게시와 독립 복원
+
+C09의 실제 commit과 확인된 remote는323057b6c1c93fc5979d7f8d172efdce9f658019, tree는70666bc7c4ab1e4276f6bd5190163caca7893cb2다. [19개 실제 push 기록]은 R01–R10/C01–C09의19행 원본 사본이며 SHA256은0fc0599a879927526eff0de53307200d4d79a133b35090699ed5849895ce603a다. 각 행의 commit=remote equality가 기록돼 있다.
+
+C09 source는 기존의 보호된 두 canonical bundle에 새 increment를 추가한 세 layer로 새 bare repository에 실제 복원됐다. current ref124개, 정확한 역사적 object→tree 대응92개, C09 commit/tree와 strict fsck exit0을 확인했고 alternates와 복원 중 원본 repository 읽기는 없었다.[C09 source 실제 복원]
+
+C09 RAW는 closure RAW·nodewait RAW·외부 consumed-input 사본의 세 root를 새 목적지에 실제 복원했다. manifest는7419개 path entry, regular file6233개, logical bytes7401356556이다. 압축 base의 실제 크기는2185556450 bytes다. 원본 RAW를 읽거나 symlink를 따라가며 복원 성공을 대신하지 않았다.[C09 RAW 실제 복원], [C09 RAW 실제 manifest]
+
+| 실제 C09 증거 | SHA-256 |
+|---|---|
+| SOURCE_CHAIN.C09.json | a1b259e9a95fe2a63f8c4cffdbcb2fc3efb527ae2de1be84000fd21ecc14b85f |
+| SOURCE_C09_RESTORE.json | ea4ae90de7e5374b4249223d51167b3488b9ec41e4a82879a87e70bcfaf1e340 |
+| RAW_CHAIN.C09.json | 300cf38ef7433bec1ee95bd0e546f3ebe115639ecbaaa6da859e94272d85cb21 |
+| RAW_C09_MANIFEST.json | 7145834d87a22ee8a2d0c85900750213939fc9bd4567d3677c57abbb2fe17c73 |
+| RAW_C09_RESTORE.json | 5e89c82cd77c6201f802f8225ea525cf1516d19a5edb17e80ac341bfd9da74e4 |
+
+복원 identity는 경로·유형·regular bytes/size/mode와 symlink target/size/mode다. timestamp·uid/gid·ACL·xattr·allocation/inode/hardlink topology는 포함하지 않는다. 열 개의 absolute launcher link는 원래 target 문자열을 유지하고 검증 중 따라가지 않으며, 외부 payload의 사본은 별도 root에 결속했다. 원래 base/delta locators가 필요한 이 복원을 다른 host의 완전한 실행 환경이나 경로 독립 실행으로 해석하지 않는다.[C10]
+
+기존 source-bundle의 현재 삭제 적격 집합은0개이며 남은13개는 필요한 canonical/dictionary chain이다. 이전47개 payload·6개 alias 정리를 이번 단계에서 다시 수행했다고 세지 않는다. 네 개의 소유된 C09/C10 source/raw 검증용 복원 working copy만 후속 실제 증거와 preliminary seal 뒤 삭제/유지 판정의 후보가 된다. 현재 문서 작성 시점에는 삭제 결과를 주장하지 않는다.[C10]
+
+### 외부 최종 판정의 비순환 결속
+
+이 소스의 C10 commit SHA와 그 뒤의 원격 확인·C10 독립 복원·cleanup은 이 소스가 게시된 뒤에야 생긴다. 따라서 이 파일에 미리20번째 SHA를 쓰거나 미래 복원 성공을 추가하지 않는다. [C10]이 지정한 외부 authority는 /home/cosmosapjw/research_backups/metroflow_q04_entry_closure_20261204/FINAL_CLOSEOUT.json이다. 그 실제 영수증이20개 push, C10 source/raw 복원, 정확한 과학·PLAN 권위, 원본·archive 보존과 실제 cleanup을 결속하여 full_q04_completion=true를 기록할 때만 Q04 COMPLETE를 보고한다. 최종 영수증의 SHA는 이후 전달 메시지/외부 사본에 결속하고 이 소스나 sealed RAW에 역으로 삽입하지 않는다.

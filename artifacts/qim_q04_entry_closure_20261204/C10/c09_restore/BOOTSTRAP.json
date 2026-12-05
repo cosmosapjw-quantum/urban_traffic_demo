@@ -1,0 +1,53 @@
+{
+  "schema": "q04-backup-bootstrap-v1",
+  "files": [
+    {
+      "file": "PLAN.md",
+      "sha256": "84bf97911646c437b7cfb41eda266cc45a4844f139d272162f81533e1d6af6cb"
+    },
+    {
+      "file": "classification.json",
+      "sha256": "801c07efcbe33151f6c78be690fceca06b64b0738328fef71757e6be30a2ffa0"
+    },
+    {
+      "file": "closure_inputs.json",
+      "sha256": "b5b0a81f4918537658972e151599d6ddb9dcc877a2743f4014320559c21eeaed"
+    },
+    {
+      "file": "manifest.py",
+      "sha256": "6d69d40ef2a40b0b6652feec2cae92ccf6feb8aa727882048463fd7f4ef698fc"
+    },
+    {
+      "file": "copy_consumed_inputs.py",
+      "sha256": "d72bdbe83045841e7d143a5dea06bd924d207a47a95218767bd3672f542d4c3a"
+    },
+    {
+      "file": "source_chain.py",
+      "sha256": "822c03db15b67d39f86a3f746961be91b216c44f23ec24acd72735cbd6eeba40"
+    },
+    {
+      "file": "raw_chain.py",
+      "sha256": "33617c26c42706a51ac71fa80b6abee8598720b8c2a50561245005f6b5077d5f"
+    },
+    {
+      "file": "cleanup_candidates.py",
+      "sha256": "b65879c767cca8443f257226261c9a28d784ec496af39de8260ae2c629f4964e"
+    },
+    {
+      "file": "run_phase.sh",
+      "sha256": "99e58f1d0b5169d9b8a02e005373ae07ec025b2962631532d73702a40565bc51"
+    },
+    {
+      "file": "restore_prior_chain.sh",
+      "sha256": "f9b2c20e8147c3e6e127ca1bd2d91762e073308fb75dfa89ab287c09e98ceca5"
+    },
+    {
+      "file": "checks.json",
+      "sha256": "12dff9ab9f75a4d8d4d6b6c1e4a88ec8816750bcb6ca4af63323ef6b98afec04"
+    },
+    {
+      "file": "provenance.json",
+      "sha256": "7b4f29718c5e68faaf3011b234a9922733896bc9054adaed28d6a1bbcccc0734"
+    }
+  ]
+}
