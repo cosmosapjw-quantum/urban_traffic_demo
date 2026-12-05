@@ -1,0 +1,11 @@
+{
+  "node": "A06",
+  "counting_convention": "Each attempted evaluation consumes clock and budget before branching on any outcome. Departures and road/transit/background simulation separately charged.",
+  "review_per_trip": "R_i <= min(32,1+floor(T_i[s]/300)); S_i <= min(2,R_i). For T_i=0 and no active entry, actual counts may be zero.",
+  "query_scope": "Each registered static nonnegative surrogate is a finite turn-expanded graph with no more than one settlement per vertex; include full per-edge closure-window scans. Any non-FIFO time-dependent surrogate needs its own label domain/ordering proof.",
+  "time": "Sum over attempts of [prefix-ban length + (V'+E')log(2+V'+E') + total edge evaluation work + two retained suffix lengths weighted by actual passage cost + materialization/intern lookup+commit cost] + event, observation, history and base city work. Worst-case comparisons of complete paths can cost their length.",
+  "memory": "O(N_active + retained completed trip ledgers + M_pending + bytes retained snapshots + workers*(V'+E') + capacity of dynamic paths and registry + base city and source/calendar state). Report allocated capacity, allocator overhead, temporary copies, published/reader-held route/snapshot epochs, not only logical lengths.",
+  "route_bound": "If J0 initial unique dynamic routes and D departure insertions, append-only committed en-route insertions J <= J0 + D + sum_i S_i. With maximum stored full path length Lmax, one dense logical copy is bounded by sizeof(index)*J*Lmax plus O(J) metadata. Scratch, capacity, keys, arena duplication and live historical snapshots must be added; J is not bounded by the simultaneous population alone.",
+  "q05_observed_ownership": "route_intern in v1_qim_route.rs stores extra_routes, dyn_routes and index keys for each newly interned extension and constructs temporary lookup keys. Arc::make_mut can clone a reader-held table. A one-copy memory estimate would undercount.",
+  "empirical_resource_acceptance": "Not measured by this node; A09/A11 own per-run process metrics."
+}

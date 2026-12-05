@@ -1,0 +1,47 @@
+{
+  "node": "A06",
+  "projection": "ROUTING_ONLY_PROJECTION",
+  "reference_revision": "2cb38b2e434902e6f26a34f3347b6a3559bbe1f6",
+  "applicable_model": "vehicle-trip routing policy with piecewise released observations and fixed road/queue law",
+  "receivers": [
+    [
+      "integer_vehicle_person_freight_ledger",
+      "exact at declared conservative source/exit/transfer events with original individual marks; compare each ledger exactly"
+    ],
+    [
+      "arrivals_and_routes",
+      "exact discrete route/arrival only when initial native physical state, law, inputs, beliefs, canonical event tie order, clocks and pending transactions agree; compare tagged event identity and time per native contract"
+    ],
+    [
+      "internal_activity",
+      "scalar held-input exact in real arithmetic; local numerical test roundoff <4e-16 for nominated case; do not compress different trip histories to their mean"
+    ],
+    [
+      "physical_free_passage",
+      "ODE interior passage conditional on same entry velocity, law, characteristic and outgoing velocity; position defect / minimum forward speed bounds transversal time defect"
+    ],
+    [
+      "queue_and_power",
+      "discrete FIFO/footprint/hold are physical model choices; no uniform material stop-line time, leader force, or power tolerance authorized"
+    ],
+    [
+      "message_and_slow_city_update",
+      "exact for each declared city receiver only when retained source marks, support, release/delivery queues, denominator, epoch input, and deterministic aggregation/order factorize; city runtime verification belongs to A08/A11"
+    ]
+  ],
+  "binding_controls": {
+    "legacy": "Original Q05 model/codec and road law, old route schedule.",
+    "new_model_control": "Same new road, stochastic laws and inputs for all arms; B0 turns off en-route proposals while preserving prescribed internal evolution.",
+    "zero_coupling": "When every physical/behavioral coupling from activity is zero, it cannot change public decisions at fixed initial physical/belief state, exogenous input and random keys. Internal trajectories may differ."
+  },
+  "invalidate_on": [
+    "topology or turn/closure policy change",
+    "release/support/availability or held driver change",
+    "route commit/goal absorption",
+    "change of class parameters, physical or internal generator",
+    "endpoint/queue regime change",
+    "unshared RNG conditioning",
+    "source or slow epoch changes"
+  ],
+  "verification": "See executable independent witnesses and node-specific integration receipts. A06 does not certify a city run."
+}
