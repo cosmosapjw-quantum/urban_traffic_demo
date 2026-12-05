@@ -1,0 +1,8 @@
+QIM_CLOCK_PROGRESS time_s=3600 boundary_visits=720 preview_steps=720 prefix_replays=0
+QIM_CLOCK_PROGRESS time_s=7200 boundary_visits=1440 preview_steps=1440 prefix_replays=0
+QIM_CLOCK_PROGRESS time_s=10800 boundary_visits=2160 preview_steps=2160 prefix_replays=0
+QIM_CLOCK_PROGRESS time_s=14400 boundary_visits=2880 preview_steps=2880 prefix_replays=0
+QIM_CLOCK_PROGRESS time_s=18000 boundary_visits=3600 preview_steps=3600 prefix_replays=0
+QIM_CLOCK_PROGRESS time_s=21600 boundary_visits=4320 preview_steps=4320 prefix_replays=0
+QIM_CLOCK_PROGRESS time_s=25200 boundary_visits=5937 preview_steps=5937 prefix_replays=897
+QIM_CLOCK_PROGRESS time_s=28800 boundary_visits=54007 preview_steps=54007 prefix_replays=17184
