@@ -1,0 +1,13 @@
+# A08 independent native event review
+
+At base A03 9343107f, inspect the adaptive additions to v1_qim_engine, v1_qim_route, v1_qim_adaptive_route and v1_qim_road. The source-causal anchor clock splits the positive segment at each scheduled heap, sampling and delivery deadline. A boundary visits the committed left-state sensor and queues/delivers due reports; next it settles ready physical movements, processes due offers, and settles their admission. Within a positive interval the CFL bound dt * vmax < min(length) prohibits traversing a newly entered link before the next visit. Committed source and inter-link entries are sorted by event time and trip ID. A rejected preview never reaches the decision owner. Current cell stays fixed and only a resident en-route trip can update its suffix. The previous approach and already-serviced movement are preserved. The independent A03 two-trip test checked two arrivals, two physical transfers, two absorptions and FIFO order.
+
+A direct source/receiver counterexample found during review concerned announced entry closures. At free passage end t=10 s, downstream receiving is closed on [8,15) and [18,23). Current sending closes on [14,20). The old prediction tested only sending at 10, and returned an open movement, although actual QIM multiplies both sending and receiving by their local capacity factors. The corrected predicted time is the first jointly open instant at or after the known-delay lower bound, giving 23 s here. Every iteration moves to a later finite window endpoint. The last cell tests only sending. The corrected routine leaves instantaneous zero-delay/no-closure free motion unchanged. Test invocation on the workstation:
+
+```
+cargo test --locked --offline -p metroflow-rust --lib --features native-cli adaptive_announced_receiving_and_sending_gate
+test v1_engine::v1_qim_engine::v1_qim_route::adaptive_announced_receiving_and_sending_gate ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 511 filtered out
+```
+
+Repeated route_refresh(t) previously could queue the same sample twice. The source/pending owner now checks whether the sampling epoch was already produced or released. Review of the predictor also fixes the interpretation of a report delivered mid-link: the held driver uses a forecast of the full residual *link sequence* from its last entry speed at the new context time. Within-link longitudinal position is absent from the QIM carrier; no reconstructed instantaneous-position travel-time claim follows. Before any delivery, static prior and source timestamp zero are distinct. The routing witness and campaign owners are responsible for their own measured city, intervention and checkpoint outcomes.

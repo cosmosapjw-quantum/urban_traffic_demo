@@ -193,6 +193,10 @@ impl QimRunConfig {
             holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, clock_events: false, clock_anchors: false, routing: None, live_transfers: false, live_binding: [0;32], mm: None, mm_id: None };
         let (mut cap, mut stops, mut legacy) = (2000f64, 20usize, false);
         let (mut rspec, mut dynamic, mut rkeys) = (RoutingSpec::default(), false, false);
+        let mut adaptive_mode=None;
+        let mut adaptive_config=crate::v1_qim_adaptive_information::Config::default();
+        let mut adaptive_keys=false;
+        let mut tau_explicit=false;
         let mut source_seen = false;
         let mut clock_seen = false;
         for p in parts {
@@ -203,6 +207,16 @@ impl QimRunConfig {
             let (k, v) = p.split_once('=').ok_or_else(|| bad("QIM spec option must be key=value"))?;
             let v = v.trim();
             match k.trim() {
+                "adaptive" => {
+                    use crate::v1_qim_adaptive_information::Mode::*;
+                    if adaptive_mode.is_some(){return Err(bad("duplicate adaptive mode"));}
+                    adaptive_mode=Some(match v{"finite"=>Finite,"instant"=>Instant,"frozen"=>Frozen,_=>return Err(bad("invalid adaptive mode"))});
+                    rkeys=true;
+                }
+                "activity_tau" => {adaptive_config.tau_s=v.parse().map_err(|_|bad("invalid tau"))?;tau_explicit=true;adaptive_keys=true;}
+                "activity_kappa" => {adaptive_config.kappa=v.parse().map_err(|_|bad("invalid kappa"))?;adaptive_keys=true;}
+                "info_latency" => {adaptive_config.latency_s=v.parse().map_err(|_|bad("invalid latency"))?;adaptive_keys=true;}
+                "policy_seed" => {adaptive_config.seed=v.parse().map_err(|_|bad("invalid seed"))?;adaptive_keys=true;}
                 "clock" => {
                     if clock_seen { return Err(bad("QIM clock option is repeated")); }
                     (c.clock_events, c.clock_anchors) = match v {
@@ -345,6 +359,13 @@ impl QimRunConfig {
             return Err(bad("QIM legacy freight is defined for replica 1 only"));
         }
         c.freight = if legacy { FreightPolicy::PerSourceLegacy } else { FreightPolicy::Consolidated { capacity_kg: cap, max_stops: stops } };
+        if let Some(mode)=adaptive_mode {
+            if !c.clock_anchors || !c.source_causal || !c.admit_offer {return Err(bad("adaptive routing needs causal anchors and offer admission"));}
+            adaptive_config.mode=mode;
+            if mode==crate::v1_qim_adaptive_information::Mode::Instant && !tau_explicit {adaptive_config.tau_s=0.;}
+            adaptive_config.refresh_s=rspec.update_s;
+            rspec.adaptive=Some(adaptive_config);
+        }else if adaptive_keys{return Err(bad("adaptive parameters need an adaptive model"));}
         if rkeys && !dynamic {
             return Err(bad("QIM spec route options need routing=dynamic"));
         }
@@ -358,7 +379,7 @@ impl QimRunConfig {
             c.routing = Some(rspec);
         }
         if c.clock_events && (!c.source_causal || !c.admit_offer
-            || c.routing.as_ref().map_or(false, |r| !c.clock_anchors || r.enroute)
+            || c.routing.as_ref().map_or(false, |r| !c.clock_anchors || (r.enroute && r.adaptive.is_none()))
             || (c.mm.is_some() && !c.live_transfers)) {
             return Err(bad("QIM event clocks require source=causal, admit=offer, fixed routing or anchors departure-only routing, and transfers=live with multimodal input"));
         }
@@ -1450,7 +1471,12 @@ impl<'a> QimEngine<'a> {
                 }
                 Ev::Offer => {
                     if self.vtrips[id as usize].mode == 0 && self.routing_active() {
-                        self.route_departure(id, te);
+                        if self.cfg.routing.as_ref().is_some_and(|s|s.adaptive.is_some()){
+                            self.adaptive_begin(id,te)?;
+                            let tag=self.vtrips[id as usize].tag;
+                            let cell=self.road.qim_path_ext(&self.road_state.extra_routes,tag)[0];
+                            self.adaptive_entry(id,cell,te,true)?;
+                        }else{self.route_departure(id, te);}
                     }
                     let v = &mut self.vtrips[id as usize];
                     v.offered = te;
@@ -1937,6 +1963,14 @@ impl<'a> QimEngine<'a> {
                 }
             }
         }
+        if let Some(free) = &self.road_state.adaptive_free {
+            b.extend_from_slice(b"QIMFREE1");
+            u(&mut b, free.len() as u64);
+            for (&id, row) in free {
+                u(&mut b, u64::from(id));
+                for &value in row { f(&mut b, value); }
+            }
+        }
         b
     }
 
@@ -2133,6 +2167,30 @@ impl<'a> QimEngine<'a> {
                 }
                 c.debt_epoch = epochs[0];
                 c.src_debt_epoch = epochs[1];
+            }
+        }
+        if let Some(free) = &mut rs.adaptive_free {
+            if bytes.get(r.i..r.i + 8) != Some(b"QIMFREE1") {
+                return Err(bad("adaptive passage checkpoint tag differs"));
+            }
+            r.i += 8;
+            let mut owners = std::collections::BTreeSet::new();
+            for atom in rs.cells.iter().flat_map(|cell| &cell.queue) {
+                if !owners.insert(atom.id) { return Err(bad("duplicate adaptive road trip")); }
+            }
+            let count = r.len(owners.len())?;
+            if count != owners.len() { return Err(bad("adaptive passage checkpoint omits resident trip")); }
+            free.clear();
+            let mut previous = None;
+            for _ in 0..count {
+                let id = u32::try_from(r.u()?).map_err(|_| bad("invalid adaptive trip ID"))?;
+                let row = [r.f()?, r.f()?, r.f()?];
+                if !owners.remove(&id) || previous.is_some_and(|p| p >= id)
+                    || row.iter().any(|x| !x.is_finite() || *x < 0.) {
+                    return Err(bad("adaptive passage checkpoint trip, order or state invalid"));
+                }
+                free.insert(id,row);
+                previous=Some(id);
             }
         }
         if r.i != bytes.len() { return Err(bad("QIM state trailing bytes")); }
@@ -2386,19 +2444,32 @@ pub fn qim_spec_binding(manifest: &serde_json::Value, law: &str) -> CoreResult<s
 mod native_stream;
 
 pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str) -> CoreResult<serde_json::Value> {
-    run_qim_native_impl(manifest,end_s,digest_at,law,None)
+    run_qim_native_impl(manifest,end_s,digest_at,law,None,None)
 }
 
 /// Stream bounded observations from the same native physical path. Manifest SHA
 /// is supplied by the caller that parsed the original bytes.
 pub fn run_qim_stream_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str,
     interval_s: f64, manifest_sha: &str, writer: &mut dyn std::io::Write, checkpoint: Option<&str>) -> CoreResult<serde_json::Value> {
+    run_qim_stream_checkpointed(manifest,end_s,digest_at,law,interval_s,manifest_sha,writer,checkpoint,None)
+}
+
+/// Save an intermediate canonical state at a requested digest anchor of the uninterrupted run.
+pub fn run_qim_stream_checkpointed(manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str,
+    interval_s: f64, manifest_sha: &str, writer: &mut dyn std::io::Write, checkpoint: Option<&str>,
+    intermediate: Option<(f64,&str)>) -> CoreResult<serde_json::Value> {
+    if let Some((t,path))=intermediate {
+        if !(t>0. && t<end_s) || digest_at.iter().filter(|&&a|a==t).count()!=1
+            || checkpoint==Some(path) || std::path::Path::new(path).exists() {
+            return Err(bad("intermediate checkpoint needs one distinct interior digest anchor and a fresh path"));
+        }
+    }
     let mut observer=native_stream::StreamObserver::new(&manifest,end_s,interval_s,manifest_sha,writer,checkpoint)?;
-    run_qim_native_impl(manifest,end_s,digest_at,law,Some(&mut observer))
+    run_qim_native_impl(manifest,end_s,digest_at,law,Some(&mut observer),intermediate)
 }
 
 fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str,
-    mut observer: Option<&mut native_stream::StreamObserver<'_>>) -> CoreResult<serde_json::Value> {
+    mut observer: Option<&mut native_stream::StreamObserver<'_>>, intermediate: Option<(f64,&str)>) -> CoreResult<serde_json::Value> {
     let include_car_clusters = match std::env::var("METROFLOW_QIM_ACCESS_CAR_CLUSTERS") {
         Err(std::env::VarError::NotPresent) => false,
         Ok(v) if v == "0" => false,
@@ -2495,6 +2566,11 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
         else {q.advance(c, &mut wall)?;}
         q.check()?;
         let bytes = q.encode();
+        if let Some((_,path))=intermediate.filter(|&(t,_)|t==c) {
+            use std::io::Write;
+            let mut file=std::fs::OpenOptions::new().create_new(true).write(true).open(path).map_err(|e|bad(e.to_string()))?;
+            file.write_all(&bytes).and_then(|_|file.sync_all()).map_err(|e|bad(e.to_string()))?;
+        }
         let rs = &q.road_state;
         digests.push(serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes),
             "jam_census": q.road.qim_jam_census(rs),
@@ -2674,6 +2750,8 @@ pub fn qim_resume_state(manifest: serde_json::Value, path: &str, end_s: f64, law
 
 #[cfg(test)]
 mod tests {
+    include!("v1_qim_a10_fixture.rs");
+    include!("v1_qim_adaptive_route_tests.rs");
     #[test]
     fn qim_checkpoint_clocks_must_be_finite_forward_and_on_grid() {
         assert_eq!(super::ticks_to(10.0,10.0,5.0).unwrap(),0);

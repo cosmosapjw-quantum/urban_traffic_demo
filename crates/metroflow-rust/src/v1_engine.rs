@@ -3276,4 +3276,4 @@ pub use v1_akm_engine::{run_akm_native,akm_support_audit};
 #[path="v1_qim_engine.rs"]
 mod v1_qim_engine;
 #[cfg(feature="native-cli")]
-pub use v1_qim_engine::{run_qim_native,qim_save_state,qim_resume_state,qim_spec_binding,run_qim_stream_native};
+pub use v1_qim_engine::{run_qim_native,qim_save_state,qim_resume_state,qim_spec_binding,run_qim_stream_native,run_qim_stream_checkpointed};

@@ -7,7 +7,7 @@
 //! Builds the unchanged original V03 registry from MANIFEST, runs the separate QIM
 //! law from t=0 to END_S and writes a JSON receipt. It never writes an original
 //! checkpoint and never touches the original acceptance lane.
-use _metroflow_rust::{qim_resume_state, qim_save_state, run_qim_native, run_qim_stream_native};
+use _metroflow_rust::{qim_resume_state, qim_save_state, run_qim_native, run_qim_stream_checkpointed};
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use std::fs::{File, OpenOptions};
@@ -42,15 +42,17 @@ fn rss() -> Option<u64> {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a: Vec<String> = std::env::args().collect();
     if a.get(1).is_some_and(|x| x == "--stream") {
-        if !(8..=9).contains(&a.len()) {
+        if !(8..=10).contains(&a.len()) {
             return Err(
-                "usage: --stream MANIFEST END RECEIPT INTERVAL DIGEST_TIMES SPEC [STATE_OUT]"
+                "usage: --stream MANIFEST END RECEIPT INTERVAL DIGEST_TIMES SPEC [STATE_OUT | MID_TIME MID_STATE_OUT]"
                     .into(),
             );
         }
         let started = Instant::now();
         let output = Path::new(&a[4]);
-        let checkpoint = a.get(8).map(String::as_str);
+        let checkpoint = (a.len()==9).then(||a[8].as_str());
+        let intermediate = if a.len()==10 { Some((a[8].parse::<f64>()?,a[9].as_str())) } else { None };
+        if intermediate.is_some_and(|(_,p)|Path::new(p)==output) {return Err("intermediate state aliases receipt".into());}
         if output.exists()
             || checkpoint.is_some_and(|p| Path::new(p).exists() || Path::new(p) == output)
         {
@@ -75,7 +77,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .collect::<Result<_, _>>()?
         };
         let mut writer = BufWriter::with_capacity(65536, std::io::stdout().lock());
-        let mut out = run_qim_stream_native(
+        let mut out = run_qim_stream_checkpointed(
             input,
             a[3].parse()?,
             &times,
@@ -83,7 +85,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             a[5].parse()?,
             &manifest_hash,
             &mut writer,
-            checkpoint,
+            checkpoint, intermediate,
         )?;
         if digest(Path::new(&a[2]))? != manifest_hash {
             return Err("manifest changed during stream".into());

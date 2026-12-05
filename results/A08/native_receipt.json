@@ -1,0 +1,52 @@
+{
+  "baseline": "2cb38b2e434902e6f26a34f3347b6a3559bbe1f6",
+  "current_file_sha256": {
+    "crates/metroflow-rust/src/adaptive_policy.rs": "58568b4740af93efcae757efda9e45b1eae2dc96f959a959f6292e0392d2b2cc",
+    "crates/metroflow-rust/src/v1_qim_adaptive_information.rs": "65c4618d067b64af0450b5997ff5e10f71c30a62bbfcbd38f5186d392c3e32ad",
+    "crates/metroflow-rust/src/v1_qim_adaptive_passage.rs": "926765c8efeed2ffc2a972e98a64e8e8ab26b44ab853d948997f9ca9b142944e",
+    "crates/metroflow-rust/src/v1_qim_adaptive_route.rs": "5fc09a5a92de679025bdd3addad8ea9907e48dc2ed0b1d0543f6409cc40b8a5f",
+    "crates/metroflow-rust/src/v1_qim_adaptive_route_tests.rs": "9cf347edecf515856c5140d820ad817767c17f4b4fcbcc2d8c70e283567e6bbf",
+    "crates/metroflow-rust/src/v1_qim_road.rs": "27ff956f2e70ce1d1fc5ea9a0f3164988b118eeb741b782d0417885a9531351c",
+    "crates/metroflow-rust/src/v1_qim_route.rs": "434d790dbb5ae13a9e702bf944dd8224e282ba59f095137f8d1a38422a5bd650"
+  },
+  "feedback_evidence": "../A05/feedback_witness.json",
+  "feedback_sha256": "9e001adbae0eab311002b31dc78cacb6470010e3bcfbde6a173660a8335eeeb2",
+  "implementation": "v1_qim_engine::advance_events -> accepted road_segment -> route_after_step/adaptive_moves -> adaptive_entry -> vtrip and resident atom commit",
+  "inputs": "matched fixture constructed by Rust from physical group, closure and two trip preparations",
+  "legacy_regression_note": "qim_ filter includes historical, active and explicitly ignored research cases. 5 ignored were not run.",
+  "matched_reporting_dt_s": [
+    5,
+    2.5,
+    1.25
+  ],
+  "model_scope": "actual bounded anchor-clock en-route, causal two-turn receiver support, finite-response interior, stop-line event approximation",
+  "node": "A08",
+  "pre_and_post_decision_exact_checkpoints": 12,
+  "research_point": {
+    "a0": 0,
+    "extra_latency_s": 60,
+    "kappa": 1,
+    "refresh_s": 60,
+    "tau_s": 120
+  },
+  "restart_times_s": [
+    355,
+    405
+  ],
+  "scoped_tests": [
+    {
+      "command": "cargo test -p metroflow-rust --features native-cli --lib adaptive_route -- --nocapture",
+      "result": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 512 filtered out; finished in 0.14s"
+    },
+    {
+      "command": "cargo test -p metroflow-rust --features native-cli --lib adaptive_announced_receiving_and_sending_gate",
+      "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 511 filtered out; finished in 0.00s"
+    },
+    {
+      "command": "cargo test -p metroflow-rust --features native-cli --lib qim_",
+      "result": "test result: ok. 121 passed; 0 failed; 5 ignored; 0 measured; 387 filtered out; finished in 117.14s"
+    }
+  ],
+  "terminal_result": "VERIFIED_SCOPED",
+  "uninterrupted_end_s": 650
+}

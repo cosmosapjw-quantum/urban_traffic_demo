@@ -70,6 +70,8 @@ struct Frame<'a> {
     dense_payload_bytes: usize,
     delta_payload_bytes: Option<usize>,
     rows: Payload<'a>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    adaptive: Option<Value>,
 }
 fn send(writer: &mut dyn Write, record: &impl Serialize) -> CoreResult<()> {
     serde_json::to_writer(&mut *writer, record)
@@ -123,10 +125,10 @@ impl<'a> StreamObserver<'a> {
         let dt = manifest["static"]["step_s"]
             .as_f64()
             .ok_or_else(|| bad("stream missing manifest step_s"))?;
-        // Restrict this lane to integer seconds: every admitted grid point is exact in f64.
+        // Restrict this lane to integer seconds and the two preregistered dyadic refinements: every admitted grid point is exact in f64.
         if !dt.is_finite()
             || dt <= 0.
-            || dt.fract() != 0.
+            || (dt.fract() != 0. && dt != 2.5 && dt != 1.25)
             || dt > 86400.
             || !end_s.is_finite()
             || end_s <= 0.
@@ -138,7 +140,7 @@ impl<'a> StreamObserver<'a> {
             || interval_s.fract() != 0.
         {
             return Err(bad(
-                "stream requires positive integer-second grid and horizon <= 86400",
+                "stream requires supported grid and positive integer-second horizon <= 86400",
             ));
         }
         let end_tick = ticks_to(0., end_s, dt)?;
@@ -220,12 +222,12 @@ impl<'a> StreamObserver<'a> {
         if cfg.law != QimLaw::KinematicWave
             || cfg.replica != 1
             || !cfg.clock_anchors
-            || cfg.routing.as_ref().is_some_and(|r| r.enroute)
+            || cfg.routing.as_ref().is_some_and(|r| r.enroute && r.adaptive.is_none())
             || cfg.mm.is_none()
             || q.dt != self.dt
             || q.road_state.cells.len() != self.n
         {
-            return Err(bad("stream requires fresh unit-replica anchors KW, fixed or departure-only routing, multimodal and matched registry"));
+            return Err(bad("stream requires fresh unit-replica anchors KW, fixed, departure-only or adaptive routing, multimodal and matched registry"));
         }
         send(
             self.writer,
@@ -327,6 +329,7 @@ impl<'a> StreamObserver<'a> {
             dense_payload_bytes: dense,
             delta_payload_bytes: delta,
             rows,
+            adaptive: q.adaptive_frame(),
         };
         send(self.writer, &f)?;
         self.dense_bytes += dense as u64;

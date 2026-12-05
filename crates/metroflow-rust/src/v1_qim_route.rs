@@ -40,10 +40,11 @@ pub(crate) struct RoutingSpec {
     pub max_switch: u32,
     pub min_gap_s: f64,
     pub enroute: bool,
+    pub adaptive: Option<MemoryConfig>,
 }
 impl Default for RoutingSpec {
     fn default() -> Self {
-        Self { update_s: 60., rel_gain: 0.15, abs_gain: 60., max_switch: 2, min_gap_s: 300., enroute: true }
+        Self { update_s: 60., rel_gain: 0.15, abs_gain: 60., max_switch: 2, min_gap_s: 300., enroute: true, adaptive: None }
     }
 }
 impl RoutingSpec {
@@ -57,6 +58,7 @@ impl RoutingSpec {
             && self.min_gap_s.is_finite()
             && self.min_gap_s >= 0.
             && self.max_switch <= 64
+            && self.adaptive.is_none_or(|c| InternalState::new(c).is_ok() && self.max_switch==2 && self.min_gap_s==300.)
     }
     pub(crate) fn canonical(&self) -> String {
         format!(
@@ -67,7 +69,7 @@ impl RoutingSpec {
             self.max_switch,
             self.min_gap_s,
             if self.enroute { "on" } else { "off" }
-        )
+        ) + &self.adaptive.map_or(String::new(), |c| format!(";adaptive={};activity_tau={};activity_kappa={};info_latency={};policy_seed={}",match c.mode{MemoryMode::Finite=>"finite",MemoryMode::Instant=>"instant",MemoryMode::Frozen=>"frozen"},c.tau_s,c.kappa,c.latency_s,c.seed))
     }
     pub(crate) fn identity(&self) -> String {
         format!(
@@ -78,7 +80,7 @@ impl RoutingSpec {
             self.max_switch,
             self.min_gap_s,
             if self.enroute { "" } else { "-departure-only" }
-        )
+        ) + &self.adaptive.map_or(String::new(), |_|format!("+adaptive-v1-{}", self.canonical()))
     }
 }
 
@@ -389,6 +391,8 @@ struct RouteProbeRecord {
     candidate_path_complete: bool,
     decision: &'static str,
     selected_for: Vec<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    adaptive_context: Option<serde_json::Value>,
 }
 struct RouteProbeEvent<'a> {
     id: u32,
@@ -452,7 +456,7 @@ impl RouteProbes {
             candidate_path_cells: e.candidate.map(|x| copy(x.1)),
             planned_path_complete: e.planned.len() <= PROBE_PATH_CELLS,
             candidate_path_complete: e.candidate.map_or(true, |x| x.1.len() <= PROBE_PATH_CELLS),
-            decision: e.decision, selected_for,
+            decision: e.decision, selected_for, adaptive_context:None,
         });
     }
 }
@@ -460,6 +464,7 @@ impl RouteProbes {
 /// Dynamic state of route choice (encoded in the QIM state when active).
 pub(crate) struct RouteState {
     pub spec: RoutingSpec,
+    pub(super) adaptive: Option<AdaptiveRouter>,
     /// Dynamic choice on; false: costs are kept for exports only and never change a route.
     pub active: bool,
     pub next_update: f64,
@@ -503,7 +508,7 @@ impl<'a> QimEngine<'a> {
         if spec.is_some() && (self.road_state.admission != QimAdmission::WholeFootprint || self.road_state.law == QimLaw::V03Bulk) {
             return Err(bad("QIM dynamic routing needs whole-footprint admission and a queue law"));
         }
-        if self.cfg.clock_events && spec.as_ref().map_or(false, |r| !self.cfg.clock_anchors || r.enroute) {
+        if self.cfg.clock_events && spec.as_ref().map_or(false, |r| !self.cfg.clock_anchors || (r.enroute && r.adaptive.is_none())) {
             return Err(bad("QIM event-clock routing is restricted to anchors with enroute=off"));
         }
         if self.cfg.clock_anchors && spec.is_some() {
@@ -526,7 +531,10 @@ impl<'a> QimEngine<'a> {
         }
         let mut od_times = od_times;
         od_times.sort_by(f64::total_cmp);
+        let adaptive = spec.as_ref().and_then(|s|s.adaptive).map(|c|AdaptiveRouter::new(&router,c)).transpose()?;
+        if adaptive.is_some() {self.road_state.adaptive_free=Some(BTreeMap::new());}
         self.route = Some(RouteState {
+            adaptive,
             active: spec.is_some(),
             spec: spec.unwrap_or_default(),
             next_update: self.road_state.t,
@@ -566,13 +574,20 @@ impl<'a> QimEngine<'a> {
     /// Only the newly admitted anchors/departure domain owns a physical routing clock.
     /// Historical dynamic routing and fixed-route diagnostic observers keep their old law.
     pub(crate) fn route_physical_clock(&self) -> bool {
-        self.cfg.clock_anchors && self.route.as_ref().map_or(false, |r| r.active && !r.spec.enroute)
+        self.cfg.clock_anchors && self.route.as_ref().map_or(false, |r| r.active && (!r.spec.enroute || r.adaptive.is_some()))
     }
 
     /// Called after the current boundary phase; every remaining request must be in the future.
     pub(crate) fn route_next_boundary(&self, t: f64, upper: f64) -> CoreResult<f64> {
         let Some(r) = self.route.as_ref().filter(|_| self.route_physical_clock()) else { return Ok(upper) };
         let mut next = upper;
+        if let Some(a)=&r.adaptive {
+            if let Some((source,_))=a.wire.pending.front(){
+                let release=source+r.spec.adaptive.unwrap().latency_s;
+                if release<=t{return Err(bad("adaptive release missed physical boundary"));}
+                next=next.min(release);
+            }
+        }
         for at in [Some(r.next_update),r.od_times.get(r.od_next).copied(),
             self.mm.as_ref().and_then(|m|m.access_times.get(m.access_next)).copied()].into_iter().flatten() {
             if !at.is_finite() || at <= t {
@@ -660,6 +675,7 @@ impl<'a> QimEngine<'a> {
             }
             r.od_next += 1;
         }
+        self.adaptive_release(t)?;
         Ok(())
     }
 
@@ -769,7 +785,10 @@ impl<'a> QimEngine<'a> {
             for e in moves {
                 let i = e.from as usize;
                 let k = self.road.qim_class_ext(&ext, e.atom.tag);
-                let x = (e.end - e.atom.enter - router.free_time(i, k)).max(0.);
+                let free = if r.adaptive.is_some(){
+                    *self.road_state.adaptive_passages.get(&e.atom.id).ok_or_else(||bad("missing measured passage"))?
+                }else{router.free_time(i,k)};
+                let x = (e.end - e.atom.enter - free).max(0.);
                 r.acc_sum[i] += x;
                 r.acc_n[i] += 1;
                 if let Some(se) = r.src_enter.as_mut() {
@@ -783,6 +802,7 @@ impl<'a> QimEngine<'a> {
                     m[2] = m[2].max(x);
                 }
             }
+            if r.adaptive.is_some() {return self.adaptive_moves(moves);}
             if !(r.active && r.spec.enroute) {
                 return Ok(());
             }
@@ -925,6 +945,11 @@ impl<'a> QimEngine<'a> {
             u(b, x);
         }
         f(b, r.max_fifo_excess);
+        if let Some(a)=&r.adaptive {
+            b.extend_from_slice(b"QIMADP01");
+            let encoded=serde_json::to_vec(&a.wire).expect("finite canonical adaptive state");
+            u(b,encoded.len() as u64);b.extend_from_slice(&encoded);
+        }
     }
 
     /// Decode the routing section; returns the dynamic routes to append to the extension.
@@ -1005,6 +1030,33 @@ impl<'a> QimEngine<'a> {
         }
         r.max_fifo_excess = f64::from_bits(take()?);
         drop(take);
+        if let Some(a)=&mut r.adaptive{
+            if bytes.get(i..i+8)!=Some(b"QIMADP01"){return Err(bad("adaptive checkpoint magic"));}
+            i+=8;
+            let length=u64::from_le_bytes(bytes.get(i..i+8).ok_or_else(||bad("adaptive checkpoint truncated"))?.try_into().unwrap());
+            i+=8;
+            let end=i.checked_add(usize::try_from(length).map_err(|_|bad("adaptive state length"))?).ok_or_else(||bad("adaptive checkpoint overflows"))?;
+            let wire:AdaptiveWire=serde_json::from_slice(bytes.get(i..end).ok_or_else(||bad("adaptive checkpoint truncated"))?).map_err(|e|bad(e.to_string()))?;
+            let cfg=r.spec.adaptive.unwrap();
+            InternalState::restore(&wire.memory.encode(),&cfg).map_err(bad)?;
+            if wire.delays.len()!=n || wire.delays.iter().any(|x|!x.is_finite()||*x<0.) ||
+                wire.pending.iter().any(|(s,d)|!s.is_finite()||*s<0.||d.len()!=n||d.iter().any(|x|!x.is_finite()||*x<0.)) ||
+                wire.positions.values().any(|p|!p.speed.is_finite()||p.speed<0.||p.offset>=n||p.tag as usize>=self.road.qim_route_count()+r.static_ext+dyn_routes.len()){
+                return Err(bad("adaptive checkpoint invalid snapshot, carrier or route"));
+            }
+            let stored_routes=wire.memory.active_routes().collect::<BTreeMap<_,_>>();
+            if stored_routes.len()!=wire.positions.len() || wire.positions.iter().any(|(id,p)| {
+                let route=p.tag as usize;
+                let len=if route<self.road.qim_route_count(){self.road.qim_route_path(route).len()}
+                else if route<self.road.qim_route_count()+r.static_ext{self.road_state.extra_routes[route-self.road.qim_route_count()].0.len()}
+                else {dyn_routes[route-self.road.qim_route_count()-r.static_ext].0.len()};
+                stored_routes.get(id)!=Some(&p.tag)||p.offset>=len
+            }) || wire.pending.iter().zip(wire.pending.iter().skip(1)).any(|(a,b)|a.0>=b.0) ||
+                wire.source.is_some_and(|s| !s.is_finite() || s<0. || wire.pending.front().is_some_and(|(t,_)|*t<=s)){
+                return Err(bad("adaptive checkpoint stale offset, route or report order"));
+            }
+            a.wire=wire;i=end;
+        }
         let base = self.road.qim_route_count() + r.static_ext;
         r.index.clear();
         for (k, (p, c)) in dyn_routes.iter().enumerate() {
@@ -1022,7 +1074,7 @@ impl<'a> QimEngine<'a> {
         let dep = r.trips.values().filter(|t| t.departure).count();
         let enr = r.trips.values().filter(|t| t.enroute > 0).count();
         let cars = self.vtrips.iter().filter(|v| v.mode == 0).count();
-        serde_json::json!({
+        let mut report=serde_json::json!({
             "active": r.active,
             "spec": if r.active { serde_json::json!(r.spec.canonical()) } else { serde_json::json!("fixed (observation only)") },
             "counters": counters,
@@ -1037,9 +1089,14 @@ impl<'a> QimEngine<'a> {
             "od_snapshots": r.od_next,
             "od_rows": r.od_rows.len(),
             "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+            "adaptive": r.adaptive.as_ref().map(|a|serde_json::json!({"source_time_s":a.wire.source,"pending_snapshots":a.wire.pending.len(),
+                "active_contexts":a.wire.positions.len(),"keep_switch_policy_no_path_storage_clock":a.wire.decisions,
+                "information_support":"current link and successors within two legal turns","seed_consumed":false})),
             "movement_delays": r.mov_diag.iter().map(|(&(i, j), m)| serde_json::json!({"from": i, "to": if j == u32::MAX { -1 } else { j as i64 },
                 "n": m[0], "mean_s": if m[0] > 0. { m[1] / m[0] } else { 0. }, "max_s": m[2]})).collect::<Vec<_>>(),
-        })
+        });
+        if r.adaptive.is_none(){report.as_object_mut().unwrap().remove("adaptive");}
+        report
     }
 
     /// Read-only join of bounded actual decision records with existing trip outcomes.
@@ -1066,14 +1123,22 @@ impl<'a> QimEngine<'a> {
                 "observation_horizon_s": self.road_state.t,
                 "censoring": if road_observed {"road_duration_observed"} else {"right_censored_at_horizon"}
             });
+            if r.adaptive_context.is_some() {
+                row["ex_post"]["remaining_road_s"]=serde_json::json!(if road_observed {finite(v.exit-r.decision_time_s)}else{None});
+                row["ex_post"]["road_prediction_error_s"]=serde_json::json!(if road_observed {finite(v.exit-r.decision_time_s-r.selected_known_cost_s)}else{None});
+                if r.adaptive_context.as_ref().unwrap()["source_kind"]=="static_prior" {
+                    row["information_time_s"]=serde_json::Value::Null; row["information_age_s"]=serde_json::Value::Null;
+                }
+            }
             row
         }).collect();
+        let adaptive=self.route.as_ref().is_some_and(|r| r.adaptive.is_some());
         Some(serde_json::json!({
-            "schema": "metroflow_qim_route_probes_v1",
+            "schema": if adaptive {"metroflow_adaptive_route_probes_v1"}else{"metroflow_qim_route_probes_v1"},
             "diagnostic_only": true, "canonical_checkpoint_history_retained": false,
-            "selection": "first actual departure route evaluation and first successful switch in each absolute one-hour stratum [0,86400); one record may satisfy both",
+            "selection": if adaptive {"first actual evaluation and first switch per hour, across car offer and committed link entry"}else{"first actual departure route evaluation and first successful switch in each absolute one-hour stratum [0,86400); one record may satisfy both"},
             "selection_is_population_sample": false,
-            "scope": "actual gain-bounded shortest-path candidates evaluated by the existing deterministic departure policy; no extra searches, refreshes, en-route decisions or inferred probabilities",
+            "scope": if adaptive {"released finite-support observations and announced schedules; frozen legal turn search followed by finite-response prediction of both suffixes"}else{"actual gain-bounded shortest-path candidates evaluated by the existing deterministic departure policy; no extra searches, refreshes, en-route decisions or inferred probabilities"},
             "coverage": {
                 "recording_started_s": p.started_s, "observed_through_s": self.road_state.t,
                 "evaluations_seen": p.evaluations_seen, "switches_seen": p.switches_seen,
@@ -1085,7 +1150,7 @@ impl<'a> QimEngine<'a> {
             },
             "instantaneous_reference_cost_s": serde_json::Value::Null,
             "instantaneous_reference_cost_unavailable_reason": "not measured; a future realized path cost is not observable at departure, and no shadow snapshot estimator was run",
-            "predicted_cost_units": "seconds of road traversal under the stored information snapshot; separately compare ex-post road offer-to-exit, not door-to-door duration",
+            "predicted_cost_units": if adaptive {"seconds from decision until road exit under the released snapshot"}else{"seconds of road traversal under the stored information snapshot; separately compare ex-post road offer-to-exit, not door-to-door duration"},
             "records": records
         }))
     }
@@ -1258,3 +1323,5 @@ mod route_probe_tests {
         assert!(!p.wants(1.,true));
     }
 }
+
+include!("v1_qim_adaptive_route.rs");
