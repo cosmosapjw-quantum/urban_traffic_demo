@@ -29,7 +29,7 @@
   "native_evidence": {
     "archive_source": "a3a27ade61db0355a592771ead61b6c636231515",
     "archive_executable_sha256": "64e88eb2d034929d0858140606ed7c846abd7e66d95c6fcbc3781f9b6b6a58fc",
-    "experiment_executable_sha256": "0e5ae12a072c2150f3a4c0e95099006ee4bf9366bd91598870400d81c07b8b9a",
+    "experiment_executable_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
     "manifest_sha256": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
     "multimodal_sha256": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56",
     "spec_new": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7;mm=0b4bc8eb9ffd771fc59ebf14aeb38729088789be7d9ceb53c1ce41f5e9541dbd",
@@ -99,18 +99,19 @@
         "source_time_s": 25440.0
       },
       "resource_measurements": {
-        "legacy": "wall=10.15 cpu_user=8.40 cpu_sys=0.58 maxRSS_kib=639764 exit=0",
-        "full": "wall=10.08 cpu_user=8.66 cpu_sys=0.50 maxRSS_kib=639196 exit=0",
-        "resumed": "wall=5.72 cpu_user=5.27 cpu_sys=0.45 maxRSS_kib=639700 exit=0"
+        "legacy": "wall=10.41 cpu_user=9.48 cpu_sys=0.53 maxRSS_kib=639896 exit=0",
+        "full": "wall=11.04 cpu_user=10.04 cpu_sys=0.57 maxRSS_kib=640684 exit=0",
+        "resumed": "wall=7.11 cpu_user=6.58 cpu_sys=0.53 maxRSS_kib=640364 exit=0"
       }
     },
     "artifacts_sha256": {
-      "legacy.json": "bec0956f82f798425f99316e6f25acf9b06191f288912357658bec3b3e9827f8",
-      "legacy.ndjson": "03502f58c298b732b29e2847f31540c86b924f4ddd8758a06928553147fa84fa",
-      "full.json": "6154999bea30958846dd6fc59464de3acda78e01ad5a8e4c16dd1c5a546857f0",
-      "full.ndjson": "46378443a97bcd96927dac13739560bc76efcbe5de837aecbe33fbd28485f846",
-      "resumed.json": "82e62adc40b2dc398a1a0f8fea488c93354015a6f723ea6ed42fb00fed599f79"
+      "legacy.json": "1f9c12524b13d60bfc3f8157d5e01556cbb8f52c194be7781e2750d052569769",
+      "legacy.ndjson": "571cb6bab36c6549c5d8374e3f95aa73111bb6c21384dbda22226b5e2686a6b9",
+      "full.json": "2f3180a2343d5dc31d0f2d6bf21373db6a8cdf54d8c586c16e5352e381f50ee1",
+      "full.ndjson": "bf131d4eaf0e5a2782ba9470606ffa8451110c9a34ffe79232f23a54b9bea3e4",
+      "resumed.json": "ee19c45f494d8e9c6e5bb0fd817de0c12b45e57a0b329c8777554880119c3d50"
     },
+    "tested_executable": "frozen A11 campaign binary, byte-identical across all positive and negative A07 executions",
     "negative_restarts": {
       "wrong-config": {
         "exit_status": "rejected",
