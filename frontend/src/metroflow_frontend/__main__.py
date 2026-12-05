@@ -4,7 +4,7 @@ import json
 import sys
 from . import presentation, read_receipt
 from .replay import render_html
-from .spatial import render_spatial_html
+from .spatial import render_spatial_html, render_comparison_html
 from .stream_view import display_stream
 
 
@@ -12,6 +12,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="metroflow-ui")
     parser.add_argument("receipt")
     parser.add_argument("--sha256")
+    parser.add_argument("--compare", help="Second native spatial projection for a shared recorded timeline")
+    parser.add_argument("--compare-sha256")
     parser.add_argument("--time-replay")
     parser.add_argument("--time-replay-sha256")
     mode = parser.add_mutually_exclusive_group()
@@ -21,7 +23,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.stream:
-            if args.sha256 or args.time_replay or args.time_replay_sha256:
+            if args.sha256 or args.time_replay or args.time_replay_sha256 or args.compare or args.compare_sha256:
                 raise ValueError("--stream accepts a native JSONL path or stdin, not receipt-hash or replay options")
             if args.receipt == "-":
                 display_stream(sys.stdin.buffer, sys.stdout)
@@ -30,6 +32,13 @@ def main(argv=None):
                     display_stream(source, sys.stdout)
             return 0
         view = read_receipt(args.receipt, args.sha256)
+        if args.compare_sha256 and not args.compare:
+            raise ValueError("--compare-sha256 requires --compare")
+        if args.compare:
+            if not args.html or args.time_replay or args.time_replay_sha256:
+                raise ValueError("--compare requires spatial --html without a time-replay argument")
+            print(render_comparison_html(view, read_receipt(args.compare, args.compare_sha256)))
+            return 0
         if args.time_replay_sha256 and not args.time_replay:
             raise ValueError("--time-replay-sha256 requires --time-replay")
         if args.time_replay and (not args.html or view.payload.get("schema") != "metroflow_qim_spatial_v1"):
