@@ -1,0 +1,11 @@
+/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_10/snapshot.json: OK
+/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_10/balanced/manifest.json: OK
+/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_10/day/day.json: OK
+/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_10/balanced/mm.json: OK
+/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-run: OK
+artifacts/q05_native_stream_20261205/full/day.json: OK
+artifacts/q05_native_stream_20261205/full/stream.jsonl: OK
+artifacts/q05_native_stream_20261205/prefix/day.json: OK
+artifacts/q05_native_stream_20261205/prefix/stream.jsonl: OK
+artifacts/q05_native_stream_20261205/prefix/state.bin: OK
+artifacts/q05_native_stream_20261205/prefix/resume.json: OK
