@@ -1,0 +1,18 @@
+{
+  "schema": "q05-stream-kernel-cost-v1",
+  "actual_frames": 48,
+  "adjacent_pairs": 47,
+  "links": 1586,
+  "repetitions": 40,
+  "trials": 7,
+  "median_us": {
+    "trial_serialization_us": 52.477072,
+    "scalar_formula_us": 8.211279,
+    "rayon4_formula_us": 8.97474,
+    "incremental_formula_us": 7.385701,
+    "avx2_no_packing_formula_us": 9.311019
+  },
+  "exact_cost_and_indices": true,
+  "scalar_speedup_vs_trial_serialization": 6.390852387307751,
+  "production_selection": "scalar exact formula retained; candidates test-only because observer cost is negligible in actual full day and no additional production mutation is justified without integrated rerun"
+}

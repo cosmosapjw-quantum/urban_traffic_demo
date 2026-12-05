@@ -422,3 +422,220 @@ mod tests {
         assert!(send(&mut Fail, &json!({"kind":"frame"})).is_err());
     }
 }
+
+#[cfg(test)]
+mod cost_benchmark {
+    use super::*;
+    use rayon::prelude::*;
+    use std::{hint::black_box, time::Instant};
+
+    fn actual_frames() -> Vec<Vec<Row>> {
+        let path = std::env::var("QIM_STREAM_BENCH_INPUT").unwrap();
+        let raw = std::fs::read(&path).unwrap();
+        let hash = std::env::var("QIM_STREAM_BENCH_SHA256").unwrap();
+        assert_eq!(sha256_hex(&raw), hash);
+        let mut previous = Vec::new();
+        let mut result = Vec::new();
+        for l in raw.split(|&b| b == b'\n').filter(|l| !l.is_empty()) {
+            let v: Value = serde_json::from_slice(l).unwrap();
+            if v["kind"] != "frame" {
+                continue;
+            }
+            if v["encoding"] == "dense" {
+                previous = serde_json::from_value(v["rows"].clone()).unwrap();
+            } else {
+                let d: Vec<(usize, Row)> = serde_json::from_value(v["rows"].clone()).unwrap();
+                for (i, r) in d {
+                    previous[i] = r;
+                }
+            }
+            result.push(previous.clone());
+        }
+        result
+    }
+    fn serialized_control(
+        prev: &[Row],
+        now: &[Row],
+        out: &mut Vec<usize>,
+    ) -> (usize, Option<usize>) {
+        out.clear();
+        for (i, (a, b)) in prev.iter().zip(now).enumerate() {
+            if a != b {
+                out.push(i);
+            }
+        }
+        (
+            serde_json::to_vec(now).unwrap().len(),
+            Some(
+                serde_json::to_vec(&Delta {
+                    rows: now,
+                    indices: out,
+                })
+                .unwrap()
+                .len(),
+            ),
+        )
+    }
+    fn parallel_candidate(
+        prev: &[Row],
+        now: &[Row],
+        out: &mut Vec<usize>,
+    ) -> (usize, Option<usize>) {
+        let partial: Vec<_> = prev
+            .par_chunks(256)
+            .zip(now.par_chunks(256))
+            .enumerate()
+            .map(|(chunk, (a, b))| {
+                let mut d = 0;
+                let mut s = 0;
+                let mut indices = Vec::new();
+                for (i, r) in b.iter().enumerate() {
+                    let len = row_len(r);
+                    d += len;
+                    if a[i] != *r {
+                        let k = chunk * 256 + i;
+                        s += 3 + digits(k as u64) + len;
+                        indices.push(k);
+                    }
+                }
+                (d, s, indices)
+            })
+            .collect();
+        let mut d = 2 + now.len().saturating_sub(1);
+        let mut s = 2;
+        out.clear();
+        for (a, b, indices) in partial {
+            d += a;
+            s += b;
+            out.extend(indices);
+        }
+        s += out.len().saturating_sub(1);
+        (d, Some(s))
+    }
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx2")]
+    unsafe fn avx_same(a: &Row, b: &Row) -> bool {
+        use std::arch::x86_64::*;
+        let aa = unsafe { _mm256_loadu_si256(a.as_ptr().cast()) };
+        let bb = unsafe { _mm256_loadu_si256(b.as_ptr().cast()) };
+        _mm256_movemask_epi8(_mm256_cmpeq_epi64(aa, bb)) == -1
+    }
+    #[cfg(target_arch = "x86_64")]
+    fn avx_candidate(prev: &[Row], now: &[Row], out: &mut Vec<usize>) -> (usize, Option<usize>) {
+        assert!(std::is_x86_feature_detected!("avx2"));
+        let mut d = 2 + now.len().saturating_sub(1);
+        let mut s = 2;
+        out.clear();
+        for (i, r) in now.iter().enumerate() {
+            let len = row_len(r);
+            d += len;
+            if !unsafe { avx_same(&prev[i], r) } {
+                if !out.is_empty() {
+                    s += 1;
+                }
+                s += 3 + digits(i as u64) + len;
+                out.push(i);
+            }
+        }
+        (d, Some(s))
+    }
+    fn incremental_candidate(
+        prev: &[Row],
+        now: &[Row],
+        previous_dense: usize,
+        out: &mut Vec<usize>,
+    ) -> (usize, Option<usize>) {
+        let mut d = previous_dense;
+        let mut s = 2;
+        out.clear();
+        for (i, r) in now.iter().enumerate() {
+            if prev[i] != *r {
+                let len = row_len(r);
+                d = d - row_len(&prev[i]) + len;
+                if !out.is_empty() {
+                    s += 1;
+                }
+                s += 3 + digits(i as u64) + len;
+                out.push(i);
+            }
+        }
+        (d, Some(s))
+    }
+    #[test]
+    #[ignore = "explicit actual stream row cost benchmark"]
+    fn actual_qim_stream_cost() {
+        let frames = actual_frames();
+        let pairs: Vec<_> = frames
+            .windows(2)
+            .map(|w| {
+                (
+                    &w[0][..],
+                    &w[1][..],
+                    serde_json::to_vec(&w[0]).unwrap().len(),
+                )
+            })
+            .collect();
+        assert!(!pairs.is_empty());
+        let mut a = Vec::with_capacity(frames[0].len());
+        let mut b = a.clone();
+        for &(p, n, prev_len) in &pairs {
+            let expected = serialized_control(p, n, &mut a);
+            assert_eq!(cost(Some(p), n, &mut b), expected);
+            assert_eq!(a, b);
+            assert_eq!(parallel_candidate(p, n, &mut b), expected);
+            assert_eq!(a, b);
+            assert_eq!(incremental_candidate(p, n, prev_len, &mut b), expected);
+            assert_eq!(a, b);
+            #[cfg(target_arch = "x86_64")]
+            if std::is_x86_feature_detected!("avx2") {
+                assert_eq!(avx_candidate(p, n, &mut b), expected);
+                assert_eq!(a, b);
+            }
+        }
+        fn bench(
+            pairs: &[(&[Row], &[Row], usize)],
+            f: impl Fn(&[Row], &[Row], usize, &mut Vec<usize>) -> (usize, Option<usize>),
+        ) -> f64 {
+            let mut out = Vec::with_capacity(pairs[0].0.len());
+            let mut times = Vec::new();
+            for _ in 0..7 {
+                let start = Instant::now();
+                for _ in 0..40 {
+                    for &(p, n, l) in pairs {
+                        black_box(f(black_box(p), black_box(n), l, &mut out));
+                        black_box(&out);
+                    }
+                }
+                times.push(start.elapsed().as_secs_f64() * 1e6 / (40 * pairs.len()) as f64);
+            }
+            times.sort_by(f64::total_cmp);
+            times[3]
+        }
+        println!("actual_frames={} adjacent_pairs={} links={} exact_cost_and_indices=true trials=7 repetitions=40",frames.len(),pairs.len(),frames[0].len());
+        println!(
+            "trial_serialization_us={:.6}",
+            bench(&pairs, |p, n, _, o| serialized_control(p, n, o))
+        );
+        println!(
+            "scalar_formula_us={:.6}",
+            bench(&pairs, |p, n, _, o| cost(Some(p), n, o))
+        );
+        println!(
+            "rayon4_formula_us={:.6}",
+            bench(&pairs, |p, n, _, o| parallel_candidate(p, n, o))
+        );
+        println!(
+            "incremental_formula_us={:.6}",
+            bench(&pairs, incremental_candidate)
+        );
+        #[cfg(target_arch = "x86_64")]
+        if std::is_x86_feature_detected!("avx2") {
+            println!(
+                "avx2_no_packing_formula_us={:.6}",
+                bench(&pairs, |p, n, _, o| avx_candidate(p, n, o))
+            );
+        } else {
+            println!("avx2 unavailable");
+        }
+    }
+}
