@@ -421,11 +421,10 @@ mod benchmark {
                 let m = if mode == "full" {
                     let raw = std::fs::read(&path).unwrap();
                     assert_eq!(crate::sha(&raw), hash);
-                    serde_json::from_slice::<Value>(&raw)
-                        .unwrap()
-                        .as_object()
-                        .unwrap()
-                        .clone()
+                    match serde_json::from_slice::<Value>(&raw).unwrap() {
+                        Value::Object(m) => m,
+                        _ => panic!("receipt root is not an object"),
+                    }
                 } else {
                     read_projection(Path::new(&path), &hash).unwrap()
                 };
