@@ -1,0 +1,26 @@
+[
+  {
+    "case": "river",
+    "html_sha256": "e988b593443215c644ec4c1b3df30b05e02b3613286c09308791629e73fda63b",
+    "bytes": 1934682,
+    "both_native_payloads_exact": true
+  },
+  {
+    "case": "coastal",
+    "html_sha256": "f8430387a2b832e58568ccc06c4680440361e44206a4c2fe6ba310f7fa7e20be",
+    "bytes": 1662128,
+    "both_native_payloads_exact": true
+  },
+  {
+    "case": "valley",
+    "html_sha256": "be115dea58e9bb4a6fc19a84287ec1f27a73a35bc4224102d81cd15ef6211811",
+    "bytes": 1006514,
+    "both_native_payloads_exact": true
+  },
+  {
+    "case": "valley_fresh",
+    "html_sha256": "3b81e5cc193ba44393e1f538b177c355317bcb31e1b85dfad5194b44327a4aa3",
+    "bytes": 1043696,
+    "both_native_payloads_exact": true
+  }
+]

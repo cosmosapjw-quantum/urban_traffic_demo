@@ -80,7 +80,7 @@ def _q04_schema(schema: Any) -> bool:
 
 def presentation(receipt: NativeReceipt) -> dict[str, Any]:
     """Select display fields verbatim; do not infer a scientific verdict."""
-    if receipt.payload.get("schema") == "metroflow_qim_replay_v1":
+    if receipt.payload.get("schema") in ("metroflow_qim_replay_v1", "metroflow_qim_spatial_v1"):
         return {**receipt.payload, "sha256": receipt.sha256}
     if _q04_schema(receipt.payload.get("schema")):
         return {"sha256": receipt.sha256, **{

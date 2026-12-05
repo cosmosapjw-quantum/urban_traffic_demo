@@ -4,20 +4,31 @@ import json
 import sys
 from . import presentation, read_receipt
 from .replay import render_html
+from .spatial import render_spatial_html
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="metroflow-ui")
     parser.add_argument("receipt")
     parser.add_argument("--sha256")
+    parser.add_argument("--time-replay")
+    parser.add_argument("--time-replay-sha256")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--raw", action="store_true")
     mode.add_argument("--html", action="store_true")
     args = parser.parse_args(argv)
     try:
         view = read_receipt(args.receipt, args.sha256)
+        if args.time_replay_sha256 and not args.time_replay:
+            raise ValueError("--time-replay-sha256 requires --time-replay")
+        if args.time_replay and (not args.html or view.payload.get("schema") != "metroflow_qim_spatial_v1"):
+            raise ValueError("--time-replay requires spatial --html")
         if args.html:
-            print(render_html(view))
+            if view.payload.get("schema") == "metroflow_qim_spatial_v1":
+                matched = read_receipt(args.time_replay, args.time_replay_sha256) if args.time_replay else None
+                print(render_spatial_html(view, matched))
+            else:
+                print(render_html(view))
         else:
             print(json.dumps(view.payload if args.raw else presentation(view),
                              ensure_ascii=False, indent=2, allow_nan=False))

@@ -1,0 +1,305 @@
+{
+  "schema": "metroflow-q05-browser-verification-v1",
+  "chrome_process": "isolated headless profile; no user profile",
+  "checks": [
+    {
+      "case": "valley_fresh",
+      "viewport": [
+        1280,
+        800
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1265,
+        "height": 800,
+        "view": 795.1875
+      },
+      "frames": [
+        {
+          "frame": "0",
+          "atoms": "0",
+          "pending": "0",
+          "state": "386c7c1b32bb5841770abe97ede5e1b3adbd0f9bf0c6c5ae8141076092f657b9",
+          "observed": "Recorded checkpoint: 21600 s. dense frame; no interpolation."
+        },
+        {
+          "frame": "1",
+          "atoms": "14",
+          "pending": "0",
+          "state": "504b7e1d20cd0a81e8ab3afaa790d92709547abde574c7d1176867ebbb695622",
+          "observed": "Recorded checkpoint: 25200 s. delta frame; no interpolation."
+        },
+        {
+          "frame": "2",
+          "atoms": "1526",
+          "pending": "0",
+          "state": "2c5ce24209e0efcd615ba30747a7371092ebe474e5006e70f255632a54f4231e",
+          "observed": "Recorded checkpoint: 27000 s. delta frame; no interpolation."
+        },
+        {
+          "frame": "3",
+          "atoms": "1488",
+          "pending": "0",
+          "state": "9d5f8a2869f5431a67aeef5f28438afb18d0b42c0bd2a002606a81374e87643c",
+          "observed": "Recorded checkpoint: 28800 s. delta frame; no interpolation."
+        }
+      ],
+      "directions": [
+        {
+          "direction": 0,
+          "index": 0,
+          "active": 793,
+          "atom_count": 7,
+          "id": "b:g10:20>g10:22|0"
+        },
+        {
+          "direction": 1,
+          "index": 1,
+          "active": 793,
+          "atom_count": 11,
+          "id": "b:g10:20>g10:22|1"
+        }
+      ],
+      "focus": "frame",
+      "keyboard_selected": "2",
+      "contrast": {
+        "ink": 16.293495425950333,
+        "muted": 7.577663953533317,
+        "focus": 7.562998081458594,
+        "empty": 4.351890556719358,
+        "low": 4.818898138867867,
+        "mid": 4.42127356053914,
+        "high": 7.057572019889251
+      },
+      "screenshot": "valley_1280x800.png"
+    },
+    {
+      "case": "valley_fresh",
+      "viewport": [
+        800,
+        900
+      ],
+      "layout": {
+        "width": 800,
+        "scroll": 785,
+        "height": 900,
+        "view": 465.1875
+      },
+      "frames": [
+        {
+          "frame": "0",
+          "atoms": "0",
+          "pending": "0",
+          "state": "386c7c1b32bb5841770abe97ede5e1b3adbd0f9bf0c6c5ae8141076092f657b9",
+          "observed": "Recorded checkpoint: 21600 s. dense frame; no interpolation."
+        },
+        {
+          "frame": "1",
+          "atoms": "14",
+          "pending": "0",
+          "state": "504b7e1d20cd0a81e8ab3afaa790d92709547abde574c7d1176867ebbb695622",
+          "observed": "Recorded checkpoint: 25200 s. delta frame; no interpolation."
+        },
+        {
+          "frame": "2",
+          "atoms": "1526",
+          "pending": "0",
+          "state": "2c5ce24209e0efcd615ba30747a7371092ebe474e5006e70f255632a54f4231e",
+          "observed": "Recorded checkpoint: 27000 s. delta frame; no interpolation."
+        },
+        {
+          "frame": "3",
+          "atoms": "1488",
+          "pending": "0",
+          "state": "9d5f8a2869f5431a67aeef5f28438afb18d0b42c0bd2a002606a81374e87643c",
+          "observed": "Recorded checkpoint: 28800 s. delta frame; no interpolation."
+        }
+      ],
+      "directions": [
+        {
+          "direction": 0,
+          "index": 0,
+          "active": 793,
+          "atom_count": 7,
+          "id": "b:g10:20>g10:22|0"
+        },
+        {
+          "direction": 1,
+          "index": 1,
+          "active": 793,
+          "atom_count": 11,
+          "id": "b:g10:20>g10:22|1"
+        }
+      ],
+      "focus": "frame",
+      "keyboard_selected": "2",
+      "contrast": {
+        "ink": 16.293495425950333,
+        "muted": 7.577663953533317,
+        "focus": 7.562998081458594,
+        "empty": 4.351890556719358,
+        "low": 4.818898138867867,
+        "mid": 4.42127356053914,
+        "high": 7.057572019889251
+      },
+      "screenshot": "valley_800x900.png"
+    },
+    {
+      "case": "valley_fresh",
+      "viewport": [
+        375,
+        812
+      ],
+      "layout": {
+        "width": 375,
+        "scroll": 360,
+        "height": 812,
+        "view": 300
+      },
+      "frames": [
+        {
+          "frame": "0",
+          "atoms": "0",
+          "pending": "0",
+          "state": "386c7c1b32bb5841770abe97ede5e1b3adbd0f9bf0c6c5ae8141076092f657b9",
+          "observed": "Recorded checkpoint: 21600 s. dense frame; no interpolation."
+        },
+        {
+          "frame": "1",
+          "atoms": "14",
+          "pending": "0",
+          "state": "504b7e1d20cd0a81e8ab3afaa790d92709547abde574c7d1176867ebbb695622",
+          "observed": "Recorded checkpoint: 25200 s. delta frame; no interpolation."
+        },
+        {
+          "frame": "2",
+          "atoms": "1526",
+          "pending": "0",
+          "state": "2c5ce24209e0efcd615ba30747a7371092ebe474e5006e70f255632a54f4231e",
+          "observed": "Recorded checkpoint: 27000 s. delta frame; no interpolation."
+        },
+        {
+          "frame": "3",
+          "atoms": "1488",
+          "pending": "0",
+          "state": "9d5f8a2869f5431a67aeef5f28438afb18d0b42c0bd2a002606a81374e87643c",
+          "observed": "Recorded checkpoint: 28800 s. delta frame; no interpolation."
+        }
+      ],
+      "directions": [
+        {
+          "direction": 0,
+          "index": 0,
+          "active": 793,
+          "atom_count": 7,
+          "id": "b:g10:20>g10:22|0"
+        },
+        {
+          "direction": 1,
+          "index": 1,
+          "active": 793,
+          "atom_count": 11,
+          "id": "b:g10:20>g10:22|1"
+        }
+      ],
+      "focus": "frame",
+      "keyboard_selected": "2",
+      "contrast": {
+        "ink": 16.293495425950333,
+        "muted": 7.577663953533317,
+        "focus": 7.562998081458594,
+        "empty": 4.351890556719358,
+        "low": 4.818898138867867,
+        "mid": 4.42127356053914,
+        "high": 7.057572019889251
+      },
+      "screenshot": "valley_375x812.png"
+    },
+    {
+      "case": "river",
+      "viewport": [
+        1280,
+        800
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1265,
+        "height": 800,
+        "view": 795.1875
+      },
+      "frame": {
+        "frame": "0",
+        "atoms": "1718",
+        "pending": "0",
+        "state": "8024dcc5fce14f8e760ff094cbde3182e1152384085ef8c202c1d5f768b91e8b",
+        "observed": "Recorded checkpoint: 28800 s. dense frame; no interpolation."
+      },
+      "direction": {
+        "direction": 0,
+        "index": 0,
+        "active": 1579,
+        "atom_count": 27,
+        "id": "b:g17:18>g19:18|0"
+      },
+      "single_frame_disabled": true
+    },
+    {
+      "case": "coastal",
+      "viewport": [
+        1280,
+        800
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1265,
+        "height": 800,
+        "view": 795.1875
+      },
+      "frame": {
+        "frame": "0",
+        "atoms": "8",
+        "pending": "0",
+        "state": "c241e95d92038bc2b4c5860e549d4cfbf6b61943225ca02a46a6054599b39534",
+        "observed": "Recorded checkpoint: 28800 s. dense frame; no interpolation."
+      },
+      "direction": {
+        "direction": 0,
+        "index": 1058,
+        "active": 1348,
+        "atom_count": 1,
+        "id": "s:g19:18>g19:19|0"
+      },
+      "single_frame_disabled": true
+    },
+    {
+      "case": "valley",
+      "viewport": [
+        1280,
+        800
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1265,
+        "height": 800,
+        "view": 795.1875
+      },
+      "frame": {
+        "frame": "0",
+        "atoms": "1488",
+        "pending": "0",
+        "state": "9d5f8a2869f5431a67aeef5f28438afb18d0b42c0bd2a002606a81374e87643c",
+        "observed": "Recorded checkpoint: 28800 s. dense frame; no interpolation."
+      },
+      "direction": {
+        "direction": 0,
+        "index": 0,
+        "active": 793,
+        "atom_count": 7,
+        "id": "b:g10:20>g10:22|0"
+      },
+      "single_frame_disabled": true
+    }
+  ],
+  "status": "PASS_SCOPED_BROWSER_INTERACTIONS",
+  "runtime_exceptions": 0
+}
