@@ -314,6 +314,27 @@ impl InternalState {
         self.now_s = t;
         Ok(())
     }
+    /// The stable route registry entries for every initialized, nonabsorbed trip.
+    pub fn active_routes(&self) -> impl Iterator<Item = (u32, u32)> + '_ {
+        self.slots
+            .iter()
+            .filter_map(|(&id, &i)| self.live[i].then_some((id, self.routes[i])))
+    }
+    /// Read the current held-driver trajectory without affecting a scientific state byte.
+    /// A pending release must be applied by the canonical owner before it can be observed.
+    pub fn activity_snapshot(&self, id: u32, t: f64) -> Option<f64> {
+        let i = self.slot(id).ok()?;
+        if !time(t)
+            || t < self.last_s[i]
+            || self
+                .pending
+                .first()
+                .is_some_and(|m| m.source_s + self.config.latency_s <= t)
+        {
+            return None;
+        }
+        Some(self.value_at(i, t))
+    }
     pub fn activity_at(&mut self, id: u32, t: f64) -> R<f64> {
         let i = self.slot(id)?;
         self.advance(t)?;
@@ -567,6 +588,20 @@ mod tests {
     fn adaptive_restart_pending_message_proposal_and_identity() {
         let c = Config::default();
         let mut s = trip(c);
+        s.register_route(
+            2,
+            vec![
+                Leg {
+                    cell: 4,
+                    free_s: 100.,
+                },
+                Leg {
+                    cell: 7,
+                    free_s: 5.,
+                },
+            ],
+        )
+        .unwrap();
         s.publish(observation(2, 4, 0, 400.)).unwrap();
         assert!(s.attempt(999, 30.).unwrap());
         s.propose(999, 30., 2).unwrap();
@@ -575,7 +610,7 @@ mod tests {
         assert_eq!(data, restored.encode());
         for x in [&mut s, &mut restored] {
             x.accept_switch(999, 30., 2).unwrap();
-            x.bind_suffix(999, 30., 1, 0).unwrap();
+            x.bind_suffix(999, 30., 2, 0).unwrap();
             x.advance(62.).unwrap();
             assert!(x.activity_at(999, 90.).unwrap() > 0.);
         }

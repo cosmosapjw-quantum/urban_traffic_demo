@@ -1,0 +1,132 @@
+{
+  "scope": "trip-state component and native resident free-passage codec",
+  "state": "VERIFIED_SCOPED_ON_NATIVE_H0_PREFIX",
+  "component_roundtrip": "exact canonical bytes immediately and after continuing with a queued unreleased message and unapplied route proposal",
+  "rng": "deterministic present policy uses no draws; config/seed are checkpoint identity, no mutable RNG counter exists",
+  "negative_cases": [
+    "config mismatch",
+    "codec version mismatch",
+    "route handle not in registered library",
+    "bad trip slot",
+    "duplicate trip initiation",
+    "empty population"
+  ],
+  "physical_codec": {
+    "tag": "QIMFREE1",
+    "active_mode": "present only if road_state.adaptive_free is Some",
+    "encoding": "sorted trip ID then entry speed, unconstrained free elapsed and free exit speed; exact f64 bits",
+    "decoder_checks": [
+      "queue ownership and cardinality",
+      "canonical strictly ascending ID",
+      "finite nonnegative coordinates",
+      "expected codec tag"
+    ]
+  },
+  "hot_columns_bytes_per_slot": "4+4+sizeof(Option<usize>)+3*8+1+8+sizeof(Option<f64>)+1+1 = 75 bytes assuming 64-bit target; separate slot index, capacities, snapshots and route/proposal maps",
+  "source": "crates/metroflow-rust/src/v1_qim_adaptive_information.rs and QIMFREE1 in v1_qim_engine.rs",
+  "test_log": "results/A04/rust_information_tests.log",
+  "integration_dependency": "Native model at 25,560 s with fresh-process 25,440-s continuation. Pending proposals exist in component-level checkpoints; native city checkpoints lie between atomic proposal and commit transactions.",
+  "native_evidence": {
+    "archive_source": "a3a27ade61db0355a592771ead61b6c636231515",
+    "archive_executable_sha256": "64e88eb2d034929d0858140606ed7c846abd7e66d95c6fcbc3781f9b6b6a58fc",
+    "experiment_executable_sha256": "0e5ae12a072c2150f3a4c0e95099006ee4bf9366bd91598870400d81c07b8b9a",
+    "manifest_sha256": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+    "multimodal_sha256": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56",
+    "spec_new": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7;mm=0b4bc8eb9ffd771fc59ebf14aeb38729088789be7d9ceb53c1ce41f5e9541dbd",
+    "spec_legacy": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off;mm=0b4bc8eb9ffd771fc59ebf14aeb38729088789be7d9ceb53c1ce41f5e9541dbd",
+    "exact_commands": {
+      "test_dir": "Use empty output paths. Both builds use the same H0 manifest and mm supplied by A01. Build original using git archive a3a27ade Cargo.toml Cargo.lock crates then cargo build --offline --release -p metroflow-rust --features native-cli --bin metroflow-qim-run; build treatment from recorded source.",
+      "legacy": "<each binary> --stream MANIFEST 25560 RECEIPT 1800 25440 'kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=off;mm=MM_PATH' STATE",
+      "new": "<new binary> --stream MANIFEST 25560 RECEIPT 1800 25440 'kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=finite;mm=MM_PATH' 25440 MID_STATE",
+      "resume": "<new binary> --resume MANIFEST MID_STATE 25560 SAME_NEW_SPEC RESUMED_RECEIPT"
+    },
+    "legacy": {
+      "time_s": 25560,
+      "canonical_checkpoint_sha256": "cea8f80aeb4ee2d4453587b6854289e7890faafc6bf85e1ec082be7b1e91c38e",
+      "physical_report_and_state_digests_equal": true,
+      "physical_stream_rows_equal": 16,
+      "scoped_exclusions": [
+        "execution time and RSS, including per-hour wall time",
+        "representation preview workspace byte estimates",
+        "executable identity and terminal receipt hash",
+        "absent/null adaptive diagnostic both mean legacy"
+      ],
+      "vehicles": {
+        "completed": [
+          129,
+          0,
+          1041
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          1158,
+          0,
+          1061
+        ],
+        "on_road": 946,
+        "pending_entry": 0,
+        "trips_created": 47547
+      }
+    },
+    "adaptive": {
+      "time_s": 25560,
+      "checkpoint_time_s": 25440,
+      "checkpoint_bytes": 20072652,
+      "active_drivers_at_checkpoint": 561,
+      "resident_road_atoms_at_checkpoint": 576,
+      "unreleased_snapshots_at_checkpoint": 1,
+      "checkpoint_sha256": "fa5ec2562a4c721eed0eb63996d0a1686f6446d38c6980e4e2224b142788d169",
+      "uninterrupted_terminal_digest": "e3a23dce391f0d22b7edf41d279d62134980333af320e9357c93ff92a0b0da94",
+      "resumed_terminal_digest": "e3a23dce391f0d22b7edf41d279d62134980333af320e9357c93ff92a0b0da94",
+      "terminal_state_bytes": 20219591,
+      "resumed_same_scientific_ledgers": true,
+      "route_counts": {
+        "active_contexts": 926,
+        "information_support": "current link and successors within two legal turns",
+        "keep_switch_policy_no_path_storage_clock": [
+          2288,
+          0,
+          0,
+          0,
+          5915
+        ],
+        "pending_snapshots": 1,
+        "seed_consumed": false,
+        "source_time_s": 25440.0
+      },
+      "resource_measurements": {
+        "legacy": "wall=10.15 cpu_user=8.40 cpu_sys=0.58 maxRSS_kib=639764 exit=0",
+        "full": "wall=10.08 cpu_user=8.66 cpu_sys=0.50 maxRSS_kib=639196 exit=0",
+        "resumed": "wall=5.72 cpu_user=5.27 cpu_sys=0.45 maxRSS_kib=639700 exit=0"
+      }
+    },
+    "artifacts_sha256": {
+      "legacy.json": "bec0956f82f798425f99316e6f25acf9b06191f288912357658bec3b3e9827f8",
+      "legacy.ndjson": "03502f58c298b732b29e2847f31540c86b924f4ddd8758a06928553147fa84fa",
+      "full.json": "6154999bea30958846dd6fc59464de3acda78e01ad5a8e4c16dd1c5a546857f0",
+      "full.ndjson": "46378443a97bcd96927dac13739560bc76efcbe5de837aecbe33fbd28485f846",
+      "resumed.json": "82e62adc40b2dc398a1a0f8fea488c93354015a6f723ea6ed42fb00fed599f79"
+    },
+    "negative_restarts": {
+      "wrong-config": {
+        "exit_status": "rejected",
+        "error": "Error: \"live checkpoint manifest, multimodal input or run specification differs\"",
+        "produced_receipt": false
+      },
+      "stale-trip": {
+        "exit_status": "rejected",
+        "error": "Error: \"adaptive passage checkpoint trip, order or state invalid\"",
+        "produced_receipt": false
+      }
+    }
+  },
+  "component_tests": {
+    "isolated_passed": 5,
+    "native_internal_tests": 3,
+    "native_restart_component_tests": 2
+  }
+}
