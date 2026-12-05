@@ -1,0 +1,911 @@
+{
+  "cells": {
+    "A11_L_H0_B0_E1": {
+      "day_sha256": "3aa02297bc7fb96df841344b53e83013a9f9e28412514308063e1a786571542c",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_L_H0_B0_E1/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/slow/A11_L_H0_B0_E1/inputs/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_L_H0_B0_E1/day.json",
+          "1800",
+          "",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=off;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/slow/A11_L_H0_B0_E1/inputs/mm.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_L_H0_B0_E1/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_L_H0_B0_E1/trips.csv"
+        },
+        "id": "A11_L_H0_B0_E1",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/slow/A11_L_H0_B0_E1/inputs/manifest.json": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+          "/tmp/metroflow-adaptive-20261205/slow/A11_L_H0_B0_E1/inputs/mm.json": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "2d23333db3ce1f65ecd523376da57f3f16b74d76"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 1.87,
+        "cpu_user_s": 891.83,
+        "exit_code": 0,
+        "id": "A11_L_H0_B0_E1",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 655384576,
+        "started_unix_s": 1796478390.3669508,
+        "wall_s": 895.09,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_L_H0_B2_E1": {
+      "day_sha256": "b33254ce5efe51dcf3259bf0d4f4a9ba62ef3eb9bb35ecfdccb4847279f2056a",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_L_H0_B2_E1/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/slow/A11_L_H0_B2_E1/inputs/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_L_H0_B2_E1/day.json",
+          "1800",
+          "43200",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/slow/A11_L_H0_B2_E1/inputs/mm.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_L_H0_B2_E1/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_L_H0_B2_E1/trips.csv"
+        },
+        "id": "A11_L_H0_B2_E1",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/slow/A11_L_H0_B2_E1/inputs/manifest.json": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+          "/tmp/metroflow-adaptive-20261205/slow/A11_L_H0_B2_E1/inputs/mm.json": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "2d23333db3ce1f65ecd523376da57f3f16b74d76"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 2.0,
+        "cpu_user_s": 903.86,
+        "exit_code": 0,
+        "id": "A11_L_H0_B2_E1",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 655650816,
+        "started_unix_s": 1796478390.3643572,
+        "wall_s": 907.16,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_M_H0_B0_PS7_DT5": {
+      "day_sha256": "54a2bc5603f16ba703af0341e8bf2843ffad8e56a813f5755caa015970748256",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B0_PS7_DT5/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B0_PS7_DT5/day.json",
+          "1800",
+          "",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=off;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/inputs/baseline/mm.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B0_PS7_DT5/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B0_PS7_DT5/trips.csv"
+        },
+        "id": "A11_M_H0_B0_PS7_DT5",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/manifest.json": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/mm.json": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "f0932878141f5c55a0c7d289f976c2f992639ec1"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 2.11,
+        "cpu_user_s": 1226.72,
+        "exit_code": 0,
+        "id": "A11_M_H0_B0_PS7_DT5",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 654929920,
+        "started_unix_s": 1796477019.2889864,
+        "wall_s": 1237.34,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_M_H0_B1_PS7_DT5": {
+      "day_sha256": "2d1e4114fdf35c19e60d65f8487d1315d4bab7376ce6b89ad574a86ae26cc9a2",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B1_PS7_DT5/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B1_PS7_DT5/day.json",
+          "1800",
+          "",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=instant;activity_tau=0;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/inputs/baseline/mm.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B1_PS7_DT5/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B1_PS7_DT5/trips.csv"
+        },
+        "id": "A11_M_H0_B1_PS7_DT5",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/manifest.json": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/mm.json": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "f0932878141f5c55a0c7d289f976c2f992639ec1"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 1.95,
+        "cpu_user_s": 1249.7,
+        "exit_code": 0,
+        "id": "A11_M_H0_B1_PS7_DT5",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 654798848,
+        "started_unix_s": 1796477019.2898805,
+        "wall_s": 1259.69,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_M_H0_B2_PS11_DT5": {
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "primary_day_sha256": "bcc106af64a9f684570d66bc07b9cc2a0000fc93ad696a9652711f2abdb324fd",
+      "primary_evidence": "A11_M_H0_B2_PS7_DT5",
+      "reason": "registered deterministic policy consumes no draw",
+      "status": "NOT_APPLICABLE"
+    },
+    "A11_M_H0_B2_PS23_DT5": {
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "primary_day_sha256": "bcc106af64a9f684570d66bc07b9cc2a0000fc93ad696a9652711f2abdb324fd",
+      "primary_evidence": "A11_M_H0_B2_PS7_DT5",
+      "reason": "registered deterministic policy consumes no draw",
+      "status": "NOT_APPLICABLE"
+    },
+    "A11_M_H0_B2_PS7_DT1p25": {
+      "day_sha256": "90a01bbe37a3cea306452f1e8acdebd88f58428750e1d7f6482d33dd2fcae9c1",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT1p25/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/refinement/baseline/dt1.25/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT1p25/day.json",
+          "1800",
+          "",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/refinement/baseline/dt1.25/mm.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT1p25/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT1p25/trips.csv"
+        },
+        "id": "A11_M_H0_B2_PS7_DT1p25",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/refinement/baseline/dt1.25/manifest.json": "4d0f769cde0b867fc57a41fd6ccf4a82acac9f24530584c29e284fe46e8024d4",
+          "/tmp/metroflow-adaptive-20261205/refinement/baseline/dt1.25/mm.json": "96883b55cbb7e1dbf0a5352f224baf00c10254530262fe76fcfe3814b7dc21b0"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "99facd92f6f0f80f03523ec2ee8faaa6c3e35205"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 2.36,
+        "cpu_user_s": 1396.69,
+        "exit_code": 0,
+        "id": "A11_M_H0_B2_PS7_DT1p25",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 654917632,
+        "started_unix_s": 1796477267.8419142,
+        "wall_s": 1411.28,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_M_H0_B2_PS7_DT2p5": {
+      "day_sha256": "821c57a3fc07a5cddd4dad330c4bb67b332d8063ac014f502bbd2c46d2fb5c85",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT2p5/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/refinement/baseline/dt2.5/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT2p5/day.json",
+          "1800",
+          "",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/refinement/baseline/dt2.5/mm.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT2p5/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT2p5/trips.csv"
+        },
+        "id": "A11_M_H0_B2_PS7_DT2p5",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/refinement/baseline/dt2.5/manifest.json": "c561a54659df6dd45075e4b968ba34cbed8f0ff11187acb3669c9168d584dc17",
+          "/tmp/metroflow-adaptive-20261205/refinement/baseline/dt2.5/mm.json": "ec2e60b57ad5a5bb63b36f059ceb9d86a64f84f5585bb3ba4714359ad27096ec"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "99facd92f6f0f80f03523ec2ee8faaa6c3e35205"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 2.08,
+        "cpu_user_s": 1272.74,
+        "exit_code": 0,
+        "id": "A11_M_H0_B2_PS7_DT2p5",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 655179776,
+        "started_unix_s": 1796477266.999669,
+        "wall_s": 1290.14,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_M_H0_B2_PS7_DT5": {
+      "day_sha256": "bcc106af64a9f684570d66bc07b9cc2a0000fc93ad696a9652711f2abdb324fd",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT5/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT5/day.json",
+          "1800",
+          "43200",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/inputs/baseline/mm.json",
+          "43200",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT5/mid.bin"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT5/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT5/trips.csv"
+        },
+        "id": "A11_M_H0_B2_PS7_DT5",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/manifest.json": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/mm.json": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "b50729b47a9d2472152db1fff95180db24bb845f"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 2.14,
+        "cpu_user_s": 1258.95,
+        "exit_code": 0,
+        "id": "A11_M_H0_B2_PS7_DT5",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 654397440,
+        "started_unix_s": 1796476988.1548936,
+        "wall_s": 1270.02,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_M_H0_B3_PS7_DT5": {
+      "day_sha256": "ba13bf7b39fe4b295dc55fe7d1e5997667eda7b783fa856262b9bccd159995b6",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B3_PS7_DT5/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B3_PS7_DT5/day.json",
+          "1800",
+          "",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=frozen;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/inputs/baseline/mm.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B3_PS7_DT5/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B3_PS7_DT5/trips.csv"
+        },
+        "id": "A11_M_H0_B3_PS7_DT5",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/manifest.json": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/mm.json": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "f0932878141f5c55a0c7d289f976c2f992639ec1"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 1.88,
+        "cpu_user_s": 1309.71,
+        "exit_code": 0,
+        "id": "A11_M_H0_B3_PS7_DT5",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 655249408,
+        "started_unix_s": 1796477094.4921367,
+        "wall_s": 1322.68,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_M_H1_B0_PS7_DT5": {
+      "day_sha256": "cae29f1914a2f668fa9682032137c9141ff449ed93f73288a72d8dbe6813379c",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B0_PS7_DT5/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B0_PS7_DT5/day.json",
+          "1800",
+          "",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=off;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/inputs/detour/mm.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B0_PS7_DT5/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B0_PS7_DT5/trips.csv"
+        },
+        "id": "A11_M_H1_B0_PS7_DT5",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/manifest.json": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306",
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/mm.json": "1c7d544e9b7afe6638a1172b1cea759b0cbe6f1ae95b3e62a09b09bce88f48d2"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "f0932878141f5c55a0c7d289f976c2f992639ec1"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 1.99,
+        "cpu_user_s": 1249.14,
+        "exit_code": 0,
+        "id": "A11_M_H1_B0_PS7_DT5",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 655323136,
+        "started_unix_s": 1796477019.2903495,
+        "wall_s": 1258.67,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_M_H1_B1_PS7_DT5": {
+      "day_sha256": "4ab36b508e5d1c3f6805fdeaafeb5db7bee4f941d0e62c34ecf2e5c8bc87f24f",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B1_PS7_DT5/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B1_PS7_DT5/day.json",
+          "1800",
+          "",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=instant;activity_tau=0;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/inputs/detour/mm.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B1_PS7_DT5/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B1_PS7_DT5/trips.csv"
+        },
+        "id": "A11_M_H1_B1_PS7_DT5",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/manifest.json": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306",
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/mm.json": "1c7d544e9b7afe6638a1172b1cea759b0cbe6f1ae95b3e62a09b09bce88f48d2"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "f0932878141f5c55a0c7d289f976c2f992639ec1"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 2.23,
+        "cpu_user_s": 1471.15,
+        "exit_code": 0,
+        "id": "A11_M_H1_B1_PS7_DT5",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 655843328,
+        "started_unix_s": 1796477093.9918694,
+        "wall_s": 1483.68,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_M_H1_B2_PS11_DT5": {
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "primary_day_sha256": "8f092ee89fe2182834d4b90b08a37a48f84f265be788a9f371d74b329ce380fb",
+      "primary_evidence": "A11_M_H1_B2_PS7_DT5",
+      "reason": "registered deterministic policy consumes no draw",
+      "status": "NOT_APPLICABLE"
+    },
+    "A11_M_H1_B2_PS23_DT5": {
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "primary_day_sha256": "8f092ee89fe2182834d4b90b08a37a48f84f265be788a9f371d74b329ce380fb",
+      "primary_evidence": "A11_M_H1_B2_PS7_DT5",
+      "reason": "registered deterministic policy consumes no draw",
+      "status": "NOT_APPLICABLE"
+    },
+    "A11_M_H1_B2_PS7_DT1p25": {
+      "day_sha256": "5da3e96cd519b64075574908e5832915f0ae98ab1c3dd6563b2a1e03167c299c",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT1p25/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/refinement/detour/dt1.25/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT1p25/day.json",
+          "1800",
+          "",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/refinement/detour/dt1.25/mm.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT1p25/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT1p25/trips.csv"
+        },
+        "id": "A11_M_H1_B2_PS7_DT1p25",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/refinement/detour/dt1.25/manifest.json": "58e98890048bb62a7d028c2759ccfce8459a79b49b77a8c956d97082c7fff693",
+          "/tmp/metroflow-adaptive-20261205/refinement/detour/dt1.25/mm.json": "cc269e6cb319707553aaf61c1128b7199b8b56f848438122ca9702e1f92df16c"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "99facd92f6f0f80f03523ec2ee8faaa6c3e35205"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 2.2,
+        "cpu_user_s": 1565.2,
+        "exit_code": 0,
+        "id": "A11_M_H1_B2_PS7_DT1p25",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 654438400,
+        "started_unix_s": 1796477268.2015893,
+        "wall_s": 1581.72,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_M_H1_B2_PS7_DT2p5": {
+      "day_sha256": "34c16a26d3ca0f5b7e6e68608997b749b1174510dfa68a4e9fc0654625b0a4d8",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT2p5/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/refinement/detour/dt2.5/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT2p5/day.json",
+          "1800",
+          "",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/refinement/detour/dt2.5/mm.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT2p5/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT2p5/trips.csv"
+        },
+        "id": "A11_M_H1_B2_PS7_DT2p5",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/refinement/detour/dt2.5/manifest.json": "6aaf3f0f17f529bfb8330d06c53b3475bc685ee3bcf4e220aa06b65b3e5bf31f",
+          "/tmp/metroflow-adaptive-20261205/refinement/detour/dt2.5/mm.json": "99b64fc37a4de75a825368405e4cad585269b7bd0e2956638e537b58623d84d1"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "99facd92f6f0f80f03523ec2ee8faaa6c3e35205"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 2.51,
+        "cpu_user_s": 1488.18,
+        "exit_code": 0,
+        "id": "A11_M_H1_B2_PS7_DT2p5",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 655446016,
+        "started_unix_s": 1796477267.387309,
+        "wall_s": 1506.91,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_M_H1_B2_PS7_DT5": {
+      "day_sha256": "8f092ee89fe2182834d4b90b08a37a48f84f265be788a9f371d74b329ce380fb",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT5/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT5/day.json",
+          "1800",
+          "43200",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/inputs/detour/mm.json",
+          "43200",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT5/mid.bin"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT5/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT5/trips.csv"
+        },
+        "id": "A11_M_H1_B2_PS7_DT5",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/manifest.json": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306",
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/mm.json": "1c7d544e9b7afe6638a1172b1cea759b0cbe6f1ae95b3e62a09b09bce88f48d2"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "f0932878141f5c55a0c7d289f976c2f992639ec1"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 2.4,
+        "cpu_user_s": 1471.22,
+        "exit_code": 0,
+        "id": "A11_M_H1_B2_PS7_DT5",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 654557184,
+        "started_unix_s": 1796477019.2891867,
+        "wall_s": 1479.79,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_M_H1_B3_PS7_DT5": {
+      "day_sha256": "bb053618f02d9242c74174b983c79818170f1a8a7d0648cdfb9b0d6de53aa865",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B3_PS7_DT5/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--stream",
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/manifest.json",
+          "86400",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B3_PS7_DT5/day.json",
+          "1800",
+          "",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=frozen;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/inputs/detour/mm.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {
+          "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B3_PS7_DT5/access_0.json",
+          "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+          "METROFLOW_QIM_DEST_OBSERVE": "1",
+          "METROFLOW_QIM_TRIP_CELLS": "1586",
+          "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B3_PS7_DT5/trips.csv"
+        },
+        "id": "A11_M_H1_B3_PS7_DT5",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/manifest.json": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306",
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/mm.json": "1c7d544e9b7afe6638a1172b1cea759b0cbe6f1ae95b3e62a09b09bce88f48d2"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "f0932878141f5c55a0c7d289f976c2f992639ec1"
+      },
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 1.93,
+        "cpu_user_s": 1324.85,
+        "exit_code": 0,
+        "id": "A11_M_H1_B3_PS7_DT5",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 655814656,
+        "started_unix_s": 1796477094.9851458,
+        "wall_s": 1335.01,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_R_H0_B2_PS7_T43200": {
+      "canonical_state_sha256": "d85d6775748be74d9d20c7fbbea7f8885249cb212728b1ec5c3d692f2a2fe55d",
+      "day_sha256": "7114881fb94380e7ed261250a3b2c8d8ce285850cb7d3ee8fc7716537fd4d058",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_R_H0_B2_PS7_T43200/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--resume",
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/manifest.json",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT5/mid.bin",
+          "86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/inputs/baseline/mm.json",
+          "/tmp/metroflow-adaptive-20261205/city/A11_R_H0_B2_PS7_T43200/day.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {},
+        "id": "A11_R_H0_B2_PS7_T43200",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT5/day.json": "bcc106af64a9f684570d66bc07b9cc2a0000fc93ad696a9652711f2abdb324fd",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H0_B2_PS7_DT5/mid.bin": "ea8157538f544bc832a5200a13b2944d5af5c921ef5efd36749c008557016cdf",
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/manifest.json": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+          "/tmp/metroflow-adaptive-20261205/inputs/baseline/mm.json": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "2d23333db3ce1f65ecd523376da57f3f16b74d76"
+      },
+      "matched_source_cell": "A11_M_H0_B2_PS7_DT5",
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 0.87,
+        "cpu_user_s": 501.51,
+        "exit_code": 0,
+        "id": "A11_R_H0_B2_PS7_T43200",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 666128384,
+        "started_unix_s": 1796478270.5309453,
+        "wall_s": 502.82,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    },
+    "A11_R_H1_B2_PS7_T43200": {
+      "canonical_state_sha256": "03031516905548dd92133833fda074b22ec909fa77a1faee48476e35480fc43c",
+      "day_sha256": "b4f476ffccffca50563f815ca04bf4ef6adb47520fe974aa556ba72e09de2598",
+      "launch": {
+        "argv": [
+          "/usr/bin/time",
+          "-o",
+          "/tmp/metroflow-adaptive-20261205/city/A11_R_H1_B2_PS7_T43200/usage.tsv",
+          "-f",
+          "%e\t%U\t%S\t%M",
+          "timeout",
+          "--kill-after=5s",
+          "7200",
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "/tmp/metroflow-adaptive-20261205/bin/metroflow-qim-run",
+          "--resume",
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/manifest.json",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT5/mid.bin",
+          "86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/inputs/detour/mm.json",
+          "/tmp/metroflow-adaptive-20261205/city/A11_R_H1_B2_PS7_T43200/day.json"
+        ],
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "env": {},
+        "id": "A11_R_H1_B2_PS7_T43200",
+        "inputs": {
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT5/day.json": "8f092ee89fe2182834d4b90b08a37a48f84f265be788a9f371d74b329ce380fb",
+          "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT5/mid.bin": "200450be6913a1512ae488c93f22a3919b9a849581148e0005c6ec2c4664ba02",
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/manifest.json": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306",
+          "/tmp/metroflow-adaptive-20261205/inputs/detour/mm.json": "1c7d544e9b7afe6638a1172b1cea759b0cbe6f1ae95b3e62a09b09bce88f48d2"
+        },
+        "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+        "source_head": "2d23333db3ce1f65ecd523376da57f3f16b74d76"
+      },
+      "matched_source_cell": "A11_M_H1_B2_PS7_DT5",
+      "process": {
+        "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+        "binary_unchanged": true,
+        "cpu_system_s": 0.64,
+        "cpu_user_s": 609.75,
+        "exit_code": 0,
+        "id": "A11_R_H1_B2_PS7_T43200",
+        "inputs_unchanged": true,
+        "peak_rss_bytes": 679612416,
+        "started_unix_s": 1796478510.5205343,
+        "wall_s": 610.81,
+        "within_caps": true
+      },
+      "status": "EXECUTED"
+    }
+  },
+  "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb"
+}

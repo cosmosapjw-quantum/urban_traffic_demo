@@ -1,0 +1,72 @@
+{
+  "calendar_equal_across_arms": true,
+  "changes": [
+    "manifest.static.step_s",
+    "manifest.static.identity",
+    "mm.manifest_static_identity",
+    "mm.identity"
+  ],
+  "rows": [
+    {
+      "arm": "baseline",
+      "calendar_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "dt_s": 2.5,
+      "frozen_manifest_sha256": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+      "frozen_mm_sha256": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56",
+      "input_directory": "baseline/dt2.5",
+      "links": 1586,
+      "links_sha256": "ad984974793355c8ea971ef7489e4055fb6e0d5c3039a8c3e373927ed805960a",
+      "manifest_sha256": "c561a54659df6dd45075e4b968ba34cbed8f0ff11187acb3669c9168d584dc17",
+      "mm_identity": "438588c4e5b0a132a65c8ef0909f4287f19671f6bcaa5408515d7ebf3a865d1b",
+      "mm_sha256": "ec2e60b57ad5a5bb63b36f059ceb9d86a64f84f5585bb3ba4714359ad27096ec",
+      "schedule_identity": "309e58a58e27370e57c3e3332de3f1c659b2c1eb3b74ce2c110f9103d14f0625",
+      "static_identity": "89dc89d539ffa89147b929de4f757a079576ec260b2d20437fc36d7faab2568a"
+    },
+    {
+      "arm": "baseline",
+      "calendar_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "dt_s": 1.25,
+      "frozen_manifest_sha256": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+      "frozen_mm_sha256": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56",
+      "input_directory": "baseline/dt1.25",
+      "links": 1586,
+      "links_sha256": "ad984974793355c8ea971ef7489e4055fb6e0d5c3039a8c3e373927ed805960a",
+      "manifest_sha256": "4d0f769cde0b867fc57a41fd6ccf4a82acac9f24530584c29e284fe46e8024d4",
+      "mm_identity": "0d6e36c43e109ebf99b52d2813eb1c3c4cfdb83883c954b0824827818c2c539f",
+      "mm_sha256": "96883b55cbb7e1dbf0a5352f224baf00c10254530262fe76fcfe3814b7dc21b0",
+      "schedule_identity": "309e58a58e27370e57c3e3332de3f1c659b2c1eb3b74ce2c110f9103d14f0625",
+      "static_identity": "155d2e566db8ddd2a857992ec7d2668fede9e7df9c8cc9fa4209249fbd9b70f0"
+    },
+    {
+      "arm": "detour",
+      "calendar_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "dt_s": 2.5,
+      "frozen_manifest_sha256": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306",
+      "frozen_mm_sha256": "1c7d544e9b7afe6638a1172b1cea759b0cbe6f1ae95b3e62a09b09bce88f48d2",
+      "input_directory": "detour/dt2.5",
+      "links": 1587,
+      "links_sha256": "a468138709bc171cebf695cc3f0c7f73c10c549647b3572efa40d036c8aea52b",
+      "manifest_sha256": "6aaf3f0f17f529bfb8330d06c53b3475bc685ee3bcf4e220aa06b65b3e5bf31f",
+      "mm_identity": "9ae293150d0d1ab46a21543e026a65b2f091184cb8509b4d29c1af84f6e3b36a",
+      "mm_sha256": "99b64fc37a4de75a825368405e4cad585269b7bd0e2956638e537b58623d84d1",
+      "schedule_identity": "309e58a58e27370e57c3e3332de3f1c659b2c1eb3b74ce2c110f9103d14f0625",
+      "static_identity": "4f4d3ec6cb1d0bd9fbcf679f14d5ba38de3086e835d098601f5a6c3e89fbabbd"
+    },
+    {
+      "arm": "detour",
+      "calendar_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "dt_s": 1.25,
+      "frozen_manifest_sha256": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306",
+      "frozen_mm_sha256": "1c7d544e9b7afe6638a1172b1cea759b0cbe6f1ae95b3e62a09b09bce88f48d2",
+      "input_directory": "detour/dt1.25",
+      "links": 1587,
+      "links_sha256": "a468138709bc171cebf695cc3f0c7f73c10c549647b3572efa40d036c8aea52b",
+      "manifest_sha256": "58e98890048bb62a7d028c2759ccfce8459a79b49b77a8c956d97082c7fff693",
+      "mm_identity": "2b72e5976e6066dc8a35afed50599265d6c08e07ad47b7210abe38c7572d382e",
+      "mm_sha256": "cc269e6cb319707553aaf61c1128b7199b8b56f848438122ca9702e1f92df16c",
+      "schedule_identity": "309e58a58e27370e57c3e3332de3f1c659b2c1eb3b74ce2c110f9103d14f0625",
+      "static_identity": "c281d78d37d718adcc93c75344b8a8aec54ecb1707f7cf4597239f82d2ae2052"
+    }
+  ],
+  "scope": "A11 matched-input preparation only"
+}

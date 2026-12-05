@@ -217,3 +217,18 @@ required-features = ["native-cli"]
 name = "metroflow-qim-economy"
 path = "src/bin/metroflow-qim-economy.rs"
 required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-adaptive-refine-input"
+path = "src/bin/metroflow-adaptive-refine-input.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-adaptive-query-bench"
+path = "src/bin/metroflow-adaptive-query-bench.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-adaptive-slow"
+path = "src/bin/metroflow-adaptive-slow.rs"
+required-features = ["native-cli"]

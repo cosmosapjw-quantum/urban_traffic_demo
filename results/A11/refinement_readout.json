@@ -1,0 +1,4016 @@
+{
+  "cells": {
+    "A11_M_H0_B0_PS7_DT5": {
+      "all_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60100.02899642225,
+          "mean": 23416.950084579184,
+          "min": 15.9245647478092,
+          "n": 71932,
+          "p50": 21235.307401356433,
+          "p95": 56736.017101717225
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60423.12236924349,
+          "mean": 23598.416870958274,
+          "min": 68.3046055656232,
+          "n": 71932,
+          "p50": 21369.888991629705,
+          "p95": 56902.787268500266
+        },
+        "completed_by_horizon": 27182,
+        "created": 71932,
+        "created_released_to_completion_observed_s": {
+          "max": 13811.488694713153,
+          "mean": 965.080430006633,
+          "min": 68.3046055656232,
+          "n": 27182,
+          "p50": 572.5349168644098,
+          "p95": 3550.9023745996637
+        },
+        "offered_at_horizon": 71932,
+        "released_at_horizon": 71932,
+        "road_exit_by_horizon": 27182,
+        "road_observed_s": {
+          "max": 13569.40111765408,
+          "mean": 712.1796398837815,
+          "min": 15.9245647478092,
+          "n": 27182,
+          "p50": 321.25409242819296,
+          "p95": 3235.156034457701
+        }
+      },
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "day_sha256": "54a2bc5603f16ba703af0341e8bf2843ffad8e56a813f5755caa015970748256",
+      "outward_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60100.02899642225,
+          "mean": 24010.669599164063,
+          "min": 15.9245647478092,
+          "n": 46357,
+          "p50": 1369.4528150741025,
+          "p95": 57449.993886272016
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60423.12236924349,
+          "mean": 24220.606372207945,
+          "min": 68.3046055656232,
+          "n": 46357,
+          "p50": 1689.456488890355,
+          "p95": 57590.36619872207
+        },
+        "completed_by_horizon": 25575,
+        "created": 46357,
+        "created_released_to_completion_observed_s": {
+          "max": 13811.488694713153,
+          "mean": 1000.7786527040334,
+          "min": 68.3046055656232,
+          "n": 25575,
+          "p50": 588.269572485322,
+          "p95": 3780.3019113672744
+        },
+        "offered_at_horizon": 46357,
+        "released_at_horizon": 46357,
+        "road_exit_by_horizon": 25575,
+        "road_observed_s": {
+          "max": 13569.40111765408,
+          "mean": 747.6220482276533,
+          "min": 15.9245647478092,
+          "n": 25575,
+          "p50": 337.4623702265635,
+          "p95": 3539.722779930529
+        }
+      },
+      "persons": {
+        "completed": [
+          34000,
+          1632,
+          0,
+          934
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          89921,
+          1632,
+          0,
+          2679
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "return_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 39544.15915904091,
+          "mean": 22340.77978007835,
+          "min": 15.9245647478092,
+          "n": 25575,
+          "p50": 22204.828803708442,
+          "p95": 37275.181778053004
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 39599.49814995343,
+          "mean": 22470.642141361415,
+          "min": 108.39101409456634,
+          "n": 25575,
+          "p50": 22314.74012550898,
+          "p95": 37391.10027925344
+        },
+        "completed_by_horizon": 1607,
+        "created": 25575,
+        "created_released_to_completion_observed_s": {
+          "max": 1414.284707875071,
+          "mean": 396.9522125293498,
+          "min": 108.39101409456634,
+          "n": 1607,
+          "p50": 370.0666395019507,
+          "p95": 703.1991060404034
+        },
+        "offered_at_horizon": 25575,
+        "released_at_horizon": 25575,
+        "road_exit_by_horizon": 1607,
+        "road_observed_s": {
+          "max": 759.9679502042563,
+          "mean": 148.12264337192553,
+          "min": 15.9245647478092,
+          "n": 1607,
+          "p50": 109.9861392118546,
+          "p95": 401.54614266590215
+        }
+      },
+      "route_counts": {
+        "car_departures_seen": 71135,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 71135,
+        "departure_switches": 29791,
+        "enroute_blocked_by_limits": 0,
+        "enroute_evaluations": 0,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 1206,
+        "routes_created": 14279,
+        "settled_labels": 38575362,
+        "switches_rejected_storage": 0
+      },
+      "topology_link_registry_sha256": "ad984974793355c8ea971ef7489e4055fb6e0d5c3039a8c3e373927ed805960a",
+      "trips_csv_sha256": "6524a7a4f53595a20d8dd702d244d77b46efdd57f1f99623e960e939a240e1a2",
+      "vehicles": {
+        "completed": [
+          27182,
+          58,
+          6586
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          71932,
+          77,
+          7080
+        ],
+        "on_road": 18891,
+        "pending_entry": 26372,
+        "trips_created": 79089
+      }
+    },
+    "A11_M_H0_B1_PS7_DT5": {
+      "all_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60573.89386416084,
+          "mean": 31979.926314347747,
+          "min": 15.9245647478092,
+          "n": 62030,
+          "p50": 37536.40315873082,
+          "p95": 57760.39358976811
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60762.6433269235,
+          "mean": 32144.967331487514,
+          "min": 68.3046055656232,
+          "n": 62030,
+          "p50": 37650.32310469542,
+          "p95": 57902.76297469871
+        },
+        "completed_by_horizon": 16392,
+        "created": 62030,
+        "created_released_to_completion_observed_s": {
+          "max": 4369.144314188488,
+          "mean": 589.8786355506375,
+          "min": 68.3046055656232,
+          "n": 16392,
+          "p50": 505.20296312149367,
+          "p95": 1290.2152340852663
+        },
+        "offered_at_horizon": 62030,
+        "released_at_horizon": 62030,
+        "road_exit_by_horizon": 16392,
+        "road_observed_s": {
+          "max": 3910.281167024885,
+          "mean": 361.49133605681493,
+          "min": 15.9245647478092,
+          "n": 16392,
+          "p50": 259.05795896034397,
+          "p95": 1094.1762593209787
+        }
+      },
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "day_sha256": "2d1e4114fdf35c19e60d65f8487d1315d4bab7376ce6b89ad574a86ae26cc9a2",
+      "outward_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60573.89386416084,
+          "mean": 35406.0961970191,
+          "min": 15.9245647478092,
+          "n": 46357,
+          "p50": 49075.26431822421,
+          "p95": 58127.58165227899
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60762.6433269235,
+          "mean": 35587.20297710924,
+          "min": 68.3046055656232,
+          "n": 46357,
+          "p50": 49214.4674160867,
+          "p95": 58258.12362147063
+        },
+        "completed_by_horizon": 15673,
+        "created": 46357,
+        "created_released_to_completion_observed_s": {
+          "max": 4369.144314188488,
+          "mean": 601.9351023390155,
+          "min": 68.3046055656232,
+          "n": 15673,
+          "p50": 516.5582695613557,
+          "p95": 1342.1273010647674
+        },
+        "offered_at_horizon": 46357,
+        "released_at_horizon": 46357,
+        "road_exit_by_horizon": 15673,
+        "road_observed_s": {
+          "max": 3910.281167024885,
+          "mean": 373.0539079661891,
+          "min": 15.9245647478092,
+          "n": 15673,
+          "p50": 271.4340242121907,
+          "p95": 1126.6131849294907
+        }
+      },
+      "persons": {
+        "completed": [
+          20442,
+          1632,
+          0,
+          570
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          77495,
+          1632,
+          0,
+          2309
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "return_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 39544.15915904091,
+          "mean": 21846.13206621388,
+          "min": 15.9245647478092,
+          "n": 15673,
+          "p50": 22367.788352589887,
+          "p95": 30867.02301949267
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 39596.184042372624,
+          "mean": 21963.654384120753,
+          "min": 108.39101409456634,
+          "n": 15673,
+          "p50": 22484.970539971255,
+          "p95": 30976.235259789973
+        },
+        "completed_by_horizon": 719,
+        "created": 15673,
+        "created_released_to_completion_observed_s": {
+          "max": 856.2884521462402,
+          "mean": 327.067781622635,
+          "min": 108.39101409456634,
+          "n": 719,
+          "p50": 306.72858625360095,
+          "p95": 568.634279026126
+        },
+        "offered_at_horizon": 15673,
+        "released_at_horizon": 15673,
+        "road_exit_by_horizon": 719,
+        "road_observed_s": {
+          "max": 469.2995815596223,
+          "mean": 109.44656618808027,
+          "min": 15.9245647478092,
+          "n": 719,
+          "p50": 76.03896574095415,
+          "p95": 319.7798674180449
+        }
+      },
+      "route_counts": {
+        "car_departures_seen": 61285,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 61285,
+        "departure_switches": 28514,
+        "enroute_blocked_by_limits": 281979,
+        "enroute_evaluations": 46503,
+        "enroute_switches": 1530,
+        "fifo_snapshot_violations": 107,
+        "routes_created": 15876,
+        "settled_labels": 53578612,
+        "switches_rejected_storage": 0
+      },
+      "topology_link_registry_sha256": "ad984974793355c8ea971ef7489e4055fb6e0d5c3039a8c3e373927ed805960a",
+      "trips_csv_sha256": "aa816061a9f4d4f9a5dc6694bea063baba2f360d6f8a82bc39a5306bf7765592",
+      "vehicles": {
+        "completed": [
+          16392,
+          4,
+          5502
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          62030,
+          24,
+          6089
+        ],
+        "on_road": 20012,
+        "pending_entry": 26233,
+        "trips_created": 68143
+      }
+    },
+    "A11_M_H0_B2_PS7_DT1p25": {
+      "all_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60491.01117596861,
+          "mean": 31684.371188460005,
+          "min": 15.9245647478092,
+          "n": 62283,
+          "p50": 31064.83953574451,
+          "p95": 57639.2168675189
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60762.6433269235,
+          "mean": 31849.65084334511,
+          "min": 68.3046055656232,
+          "n": 62283,
+          "p50": 31202.730443165638,
+          "p95": 57771.5487235963
+        },
+        "completed_by_horizon": 16617,
+        "created": 62283,
+        "created_released_to_completion_observed_s": {
+          "max": 4129.681099017242,
+          "mean": 592.135009763727,
+          "min": 68.3046055656232,
+          "n": 16617,
+          "p50": 508.385741641956,
+          "p95": 1267.3812023185346
+        },
+        "offered_at_horizon": 62283,
+        "released_at_horizon": 62283,
+        "road_exit_by_horizon": 16617,
+        "road_observed_s": {
+          "max": 3887.6960825269744,
+          "mean": 363.11448156021584,
+          "min": 15.9245647478092,
+          "n": 16617,
+          "p50": 261.44669098152735,
+          "p95": 1052.2711727534042
+        }
+      },
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "day_sha256": "90a01bbe37a3cea306452f1e8acdebd88f58428750e1d7f6482d33dd2fcae9c1",
+      "outward_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60491.01117596861,
+          "mean": 35077.253774476645,
+          "min": 15.9245647478092,
+          "n": 46357,
+          "p50": 48991.80636247978,
+          "p95": 57994.228529206695
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60762.6433269235,
+          "mean": 35258.961047229095,
+          "min": 68.3046055656232,
+          "n": 46357,
+          "p50": 49120.78668165486,
+          "p95": 58128.19457899088
+        },
+        "completed_by_horizon": 15926,
+        "created": 46357,
+        "created_released_to_completion_observed_s": {
+          "max": 4129.681099017242,
+          "mean": 603.722689046569,
+          "min": 68.3046055656232,
+          "n": 15926,
+          "p50": 518.5033683918991,
+          "p95": 1301.0581499460204
+        },
+        "offered_at_horizon": 46357,
+        "released_at_horizon": 46357,
+        "road_exit_by_horizon": 15926,
+        "road_observed_s": {
+          "max": 3887.6960825269744,
+          "mean": 374.4641622297156,
+          "min": 15.9245647478092,
+          "n": 15926,
+          "p50": 273.08472116630946,
+          "p95": 1082.4698724145856
+        }
+      },
+      "persons": {
+        "completed": [
+          20754,
+          1632,
+          0,
+          624
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          77832,
+          1632,
+          0,
+          2360
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "return_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 39544.15915904091,
+          "mean": 21808.45394370433,
+          "min": 15.9245647478092,
+          "n": 15926,
+          "p50": 22335.67518612888,
+          "p95": 29994.168777193343
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 39596.184042372624,
+          "mean": 21925.91650192582,
+          "min": 108.39101409456634,
+          "n": 15926,
+          "p50": 22457.1231569862,
+          "p95": 30116.507529700175
+        },
+        "completed_by_horizon": 691,
+        "created": 15926,
+        "created_released_to_completion_observed_s": {
+          "max": 856.2884521462402,
+          "mean": 325.0649949177805,
+          "min": 108.39101409456634,
+          "n": 691,
+          "p50": 303.4080126116314,
+          "p95": 568.634279026126
+        },
+        "offered_at_horizon": 15926,
+        "released_at_horizon": 15926,
+        "road_exit_by_horizon": 691,
+        "road_observed_s": {
+          "max": 475.5071756579782,
+          "mean": 101.52980089095787,
+          "min": 15.9245647478092,
+          "n": 691,
+          "p50": 64.64090810607013,
+          "p95": 325.1763066501444
+        }
+      },
+      "route_counts": {
+        "car_departures_seen": 61536,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 61536,
+        "departure_switches": 27738,
+        "enroute_blocked_by_limits": 286600,
+        "enroute_evaluations": 47632,
+        "enroute_switches": 1792,
+        "fifo_snapshot_violations": 110,
+        "routes_created": 15931,
+        "settled_labels": 53959424,
+        "switches_rejected_storage": 0
+      },
+      "topology_link_registry_sha256": "ad984974793355c8ea971ef7489e4055fb6e0d5c3039a8c3e373927ed805960a",
+      "trips_csv_sha256": "7dc19149bf98b5ae82c73c4201d19c7c4a71c53462f4620ada65002438c98b4d",
+      "vehicles": {
+        "completed": [
+          16617,
+          8,
+          5577
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          62283,
+          28,
+          6160
+        ],
+        "on_road": 20291,
+        "pending_entry": 25978,
+        "trips_created": 68471
+      }
+    },
+    "A11_M_H0_B2_PS7_DT2p5": {
+      "all_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60491.01117596861,
+          "mean": 31684.371188460005,
+          "min": 15.9245647478092,
+          "n": 62283,
+          "p50": 31064.83953574451,
+          "p95": 57639.2168675189
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60762.6433269235,
+          "mean": 31849.65084334511,
+          "min": 68.3046055656232,
+          "n": 62283,
+          "p50": 31202.730443165638,
+          "p95": 57771.5487235963
+        },
+        "completed_by_horizon": 16617,
+        "created": 62283,
+        "created_released_to_completion_observed_s": {
+          "max": 4129.681099017242,
+          "mean": 592.135009763727,
+          "min": 68.3046055656232,
+          "n": 16617,
+          "p50": 508.385741641956,
+          "p95": 1267.3812023185346
+        },
+        "offered_at_horizon": 62283,
+        "released_at_horizon": 62283,
+        "road_exit_by_horizon": 16617,
+        "road_observed_s": {
+          "max": 3887.6960825269744,
+          "mean": 363.11448156021584,
+          "min": 15.9245647478092,
+          "n": 16617,
+          "p50": 261.44669098152735,
+          "p95": 1052.2711727534042
+        }
+      },
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "day_sha256": "821c57a3fc07a5cddd4dad330c4bb67b332d8063ac014f502bbd2c46d2fb5c85",
+      "outward_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60491.01117596861,
+          "mean": 35077.253774476645,
+          "min": 15.9245647478092,
+          "n": 46357,
+          "p50": 48991.80636247978,
+          "p95": 57994.228529206695
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60762.6433269235,
+          "mean": 35258.961047229095,
+          "min": 68.3046055656232,
+          "n": 46357,
+          "p50": 49120.78668165486,
+          "p95": 58128.19457899088
+        },
+        "completed_by_horizon": 15926,
+        "created": 46357,
+        "created_released_to_completion_observed_s": {
+          "max": 4129.681099017242,
+          "mean": 603.722689046569,
+          "min": 68.3046055656232,
+          "n": 15926,
+          "p50": 518.5033683918991,
+          "p95": 1301.0581499460204
+        },
+        "offered_at_horizon": 46357,
+        "released_at_horizon": 46357,
+        "road_exit_by_horizon": 15926,
+        "road_observed_s": {
+          "max": 3887.6960825269744,
+          "mean": 374.4641622297156,
+          "min": 15.9245647478092,
+          "n": 15926,
+          "p50": 273.08472116630946,
+          "p95": 1082.4698724145856
+        }
+      },
+      "persons": {
+        "completed": [
+          20754,
+          1632,
+          0,
+          624
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          77832,
+          1632,
+          0,
+          2360
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "return_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 39544.15915904091,
+          "mean": 21808.45394370433,
+          "min": 15.9245647478092,
+          "n": 15926,
+          "p50": 22335.67518612888,
+          "p95": 29994.168777193343
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 39596.184042372624,
+          "mean": 21925.91650192582,
+          "min": 108.39101409456634,
+          "n": 15926,
+          "p50": 22457.1231569862,
+          "p95": 30116.507529700175
+        },
+        "completed_by_horizon": 691,
+        "created": 15926,
+        "created_released_to_completion_observed_s": {
+          "max": 856.2884521462402,
+          "mean": 325.0649949177805,
+          "min": 108.39101409456634,
+          "n": 691,
+          "p50": 303.4080126116314,
+          "p95": 568.634279026126
+        },
+        "offered_at_horizon": 15926,
+        "released_at_horizon": 15926,
+        "road_exit_by_horizon": 691,
+        "road_observed_s": {
+          "max": 475.5071756579782,
+          "mean": 101.52980089095787,
+          "min": 15.9245647478092,
+          "n": 691,
+          "p50": 64.64090810607013,
+          "p95": 325.1763066501444
+        }
+      },
+      "route_counts": {
+        "car_departures_seen": 61536,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 61536,
+        "departure_switches": 27738,
+        "enroute_blocked_by_limits": 286600,
+        "enroute_evaluations": 47632,
+        "enroute_switches": 1792,
+        "fifo_snapshot_violations": 110,
+        "routes_created": 15931,
+        "settled_labels": 53959424,
+        "switches_rejected_storage": 0
+      },
+      "topology_link_registry_sha256": "ad984974793355c8ea971ef7489e4055fb6e0d5c3039a8c3e373927ed805960a",
+      "trips_csv_sha256": "7dc19149bf98b5ae82c73c4201d19c7c4a71c53462f4620ada65002438c98b4d",
+      "vehicles": {
+        "completed": [
+          16617,
+          8,
+          5577
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          62283,
+          28,
+          6160
+        ],
+        "on_road": 20291,
+        "pending_entry": 25978,
+        "trips_created": 68471
+      }
+    },
+    "A11_M_H0_B2_PS7_DT5": {
+      "all_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60491.01117596861,
+          "mean": 31684.371188460005,
+          "min": 15.9245647478092,
+          "n": 62283,
+          "p50": 31064.83953574451,
+          "p95": 57639.2168675189
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60762.6433269235,
+          "mean": 31849.65084334511,
+          "min": 68.3046055656232,
+          "n": 62283,
+          "p50": 31202.730443165638,
+          "p95": 57771.5487235963
+        },
+        "completed_by_horizon": 16617,
+        "created": 62283,
+        "created_released_to_completion_observed_s": {
+          "max": 4129.681099017242,
+          "mean": 592.135009763727,
+          "min": 68.3046055656232,
+          "n": 16617,
+          "p50": 508.385741641956,
+          "p95": 1267.3812023185346
+        },
+        "offered_at_horizon": 62283,
+        "released_at_horizon": 62283,
+        "road_exit_by_horizon": 16617,
+        "road_observed_s": {
+          "max": 3887.6960825269744,
+          "mean": 363.11448156021584,
+          "min": 15.9245647478092,
+          "n": 16617,
+          "p50": 261.44669098152735,
+          "p95": 1052.2711727534042
+        }
+      },
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "day_sha256": "bcc106af64a9f684570d66bc07b9cc2a0000fc93ad696a9652711f2abdb324fd",
+      "outward_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60491.01117596861,
+          "mean": 35077.253774476645,
+          "min": 15.9245647478092,
+          "n": 46357,
+          "p50": 48991.80636247978,
+          "p95": 57994.228529206695
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60762.6433269235,
+          "mean": 35258.961047229095,
+          "min": 68.3046055656232,
+          "n": 46357,
+          "p50": 49120.78668165486,
+          "p95": 58128.19457899088
+        },
+        "completed_by_horizon": 15926,
+        "created": 46357,
+        "created_released_to_completion_observed_s": {
+          "max": 4129.681099017242,
+          "mean": 603.722689046569,
+          "min": 68.3046055656232,
+          "n": 15926,
+          "p50": 518.5033683918991,
+          "p95": 1301.0581499460204
+        },
+        "offered_at_horizon": 46357,
+        "released_at_horizon": 46357,
+        "road_exit_by_horizon": 15926,
+        "road_observed_s": {
+          "max": 3887.6960825269744,
+          "mean": 374.4641622297156,
+          "min": 15.9245647478092,
+          "n": 15926,
+          "p50": 273.08472116630946,
+          "p95": 1082.4698724145856
+        }
+      },
+      "persons": {
+        "completed": [
+          20754,
+          1632,
+          0,
+          624
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          77832,
+          1632,
+          0,
+          2360
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "return_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 39544.15915904091,
+          "mean": 21808.45394370433,
+          "min": 15.9245647478092,
+          "n": 15926,
+          "p50": 22335.67518612888,
+          "p95": 29994.168777193343
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 39596.184042372624,
+          "mean": 21925.91650192582,
+          "min": 108.39101409456634,
+          "n": 15926,
+          "p50": 22457.1231569862,
+          "p95": 30116.507529700175
+        },
+        "completed_by_horizon": 691,
+        "created": 15926,
+        "created_released_to_completion_observed_s": {
+          "max": 856.2884521462402,
+          "mean": 325.0649949177805,
+          "min": 108.39101409456634,
+          "n": 691,
+          "p50": 303.4080126116314,
+          "p95": 568.634279026126
+        },
+        "offered_at_horizon": 15926,
+        "released_at_horizon": 15926,
+        "road_exit_by_horizon": 691,
+        "road_observed_s": {
+          "max": 475.5071756579782,
+          "mean": 101.52980089095787,
+          "min": 15.9245647478092,
+          "n": 691,
+          "p50": 64.64090810607013,
+          "p95": 325.1763066501444
+        }
+      },
+      "route_counts": {
+        "car_departures_seen": 61536,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 61536,
+        "departure_switches": 27738,
+        "enroute_blocked_by_limits": 286600,
+        "enroute_evaluations": 47632,
+        "enroute_switches": 1792,
+        "fifo_snapshot_violations": 110,
+        "routes_created": 15931,
+        "settled_labels": 53959424,
+        "switches_rejected_storage": 0
+      },
+      "topology_link_registry_sha256": "ad984974793355c8ea971ef7489e4055fb6e0d5c3039a8c3e373927ed805960a",
+      "trips_csv_sha256": "7dc19149bf98b5ae82c73c4201d19c7c4a71c53462f4620ada65002438c98b4d",
+      "vehicles": {
+        "completed": [
+          16617,
+          8,
+          5577
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          62283,
+          28,
+          6160
+        ],
+        "on_road": 20291,
+        "pending_entry": 25978,
+        "trips_created": 68471
+      }
+    },
+    "A11_M_H0_B3_PS7_DT5": {
+      "all_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60439.81745940438,
+          "mean": 30306.571053058964,
+          "min": 15.9245647478092,
+          "n": 63563,
+          "p50": 24661.98482832627,
+          "p95": 57299.88969719397
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60762.6433269235,
+          "mean": 30474.022910322536,
+          "min": 68.3046055656232,
+          "n": 63563,
+          "p50": 24749.56906390412,
+          "p95": 57456.68896909077
+        },
+        "completed_by_horizon": 17984,
+        "created": 63563,
+        "created_released_to_completion_observed_s": {
+          "max": 5538.185635790705,
+          "mean": 642.8335749634839,
+          "min": 68.3046055656232,
+          "n": 17984,
+          "p50": 520.857667838096,
+          "p95": 1616.7979956212112
+        },
+        "offered_at_horizon": 63563,
+        "released_at_horizon": 63563,
+        "road_exit_by_horizon": 17984,
+        "road_observed_s": {
+          "max": 5259.303599164781,
+          "mean": 409.3297109788642,
+          "min": 15.9245647478092,
+          "n": 17984,
+          "p50": 269.9086260601107,
+          "p95": 1397.9556262603255
+        }
+      },
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "day_sha256": "ba13bf7b39fe4b295dc55fe7d1e5997667eda7b783fa856262b9bccd159995b6",
+      "outward_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60439.81745940438,
+          "mean": 33503.50486707291,
+          "min": 15.9245647478092,
+          "n": 46357,
+          "p50": 48571.57211753154,
+          "p95": 57691.138886090135
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60762.6433269235,
+          "mean": 33688.85311436791,
+          "min": 68.3046055656232,
+          "n": 46357,
+          "p50": 48709.73086541053,
+          "p95": 57822.96956805662
+        },
+        "completed_by_horizon": 17206,
+        "created": 46357,
+        "created_released_to_completion_observed_s": {
+          "max": 5538.185635790705,
+          "mean": 656.913218795686,
+          "min": 68.3046055656232,
+          "n": 17206,
+          "p50": 532.2237237800618,
+          "p95": 1659.9240989788996
+        },
+        "offered_at_horizon": 46357,
+        "released_at_horizon": 46357,
+        "road_exit_by_horizon": 17206,
+        "road_observed_s": {
+          "max": 5259.303599164781,
+          "mean": 423.1660081351813,
+          "min": 15.9245647478092,
+          "n": 17206,
+          "p50": 283.448920647239,
+          "p95": 1432.840328301656
+        }
+      },
+      "persons": {
+        "completed": [
+          22457,
+          1632,
+          0,
+          675
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          79435,
+          1632,
+          0,
+          2412
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "return_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 39487.842280171346,
+          "mean": 21693.281455462024,
+          "min": 15.9245647478092,
+          "n": 17206,
+          "p50": 22302.066437923226,
+          "p95": 29806.189346203566
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 39596.184042372624,
+          "mean": 21812.516240037443,
+          "min": 104.40182830067351,
+          "n": 17206,
+          "p50": 22415.85157375948,
+          "p95": 29940.886164503172
+        },
+        "completed_by_horizon": 778,
+        "created": 17206,
+        "created_released_to_completion_observed_s": {
+          "max": 867.5993123410735,
+          "mean": 331.45266008318157,
+          "min": 104.40182830067351,
+          "n": 778,
+          "p50": 308.9899964897195,
+          "p95": 578.1989903595968
+        },
+        "offered_at_horizon": 17206,
+        "released_at_horizon": 17206,
+        "road_exit_by_horizon": 778,
+        "road_observed_s": {
+          "max": 403.94240037955024,
+          "mean": 103.33057361177428,
+          "min": 15.9245647478092,
+          "n": 778,
+          "p50": 79.04498038893507,
+          "p95": 284.32351366507646
+        }
+      },
+      "route_counts": {
+        "car_departures_seen": 62809,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 62809,
+        "departure_switches": 27155,
+        "enroute_blocked_by_limits": 314741,
+        "enroute_evaluations": 52516,
+        "enroute_switches": 2838,
+        "fifo_snapshot_violations": 215,
+        "routes_created": 17004,
+        "settled_labels": 56812466,
+        "switches_rejected_storage": 0
+      },
+      "topology_link_registry_sha256": "ad984974793355c8ea971ef7489e4055fb6e0d5c3039a8c3e373927ed805960a",
+      "trips_csv_sha256": "6d393fc37af016e175ccc713a631108948523be10c287d4b6fa246ce7f63dc36",
+      "vehicles": {
+        "completed": [
+          17984,
+          8,
+          5710
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          63563,
+          28,
+          6291
+        ],
+        "on_road": 20581,
+        "pending_entry": 25599,
+        "trips_created": 69882
+      }
+    },
+    "A11_M_H1_B0_PS7_DT5": {
+      "all_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60094.968045882924,
+          "mean": 23288.281081246227,
+          "min": 15.9245647478092,
+          "n": 72080,
+          "p50": 21160.148075274126,
+          "p95": 56663.46427758983
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60423.12236924349,
+          "mean": 23469.906028514913,
+          "min": 68.3046055656232,
+          "n": 72080,
+          "p50": 21298.336599301547,
+          "p95": 56825.696205179454
+        },
+        "completed_by_horizon": 27283,
+        "created": 72080,
+        "created_released_to_completion_observed_s": {
+          "max": 13937.166601076096,
+          "mean": 1006.4873534196216,
+          "min": 68.3046055656232,
+          "n": 27283,
+          "p50": 575.1281124208435,
+          "p95": 3886.545346398503
+        },
+        "offered_at_horizon": 72080,
+        "released_at_horizon": 72080,
+        "road_exit_by_horizon": 27283,
+        "road_observed_s": {
+          "max": 13433.938496725277,
+          "mean": 752.603880248346,
+          "min": 15.9245647478092,
+          "n": 27283,
+          "p50": 323.3589433939014,
+          "p95": 3612.800642000191
+        }
+      },
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "day_sha256": "cae29f1914a2f668fa9682032137c9141ff449ed93f73288a72d8dbe6813379c",
+      "outward_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 60094.968045882924,
+          "mean": 23829.9920199506,
+          "min": 15.9245647478092,
+          "n": 46357,
+          "p50": 1398.2014388280113,
+          "p95": 57367.1887415761
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 60423.12236924349,
+          "mean": 24040.397357246355,
+          "min": 68.3046055656232,
+          "n": 46357,
+          "p50": 1713.6137225671955,
+          "p95": 57517.10623295512
+        },
+        "completed_by_horizon": 25723,
+        "created": 46357,
+        "created_released_to_completion_observed_s": {
+          "max": 13937.166601076096,
+          "mean": 1043.4739357643182,
+          "min": 68.3046055656232,
+          "n": 25723,
+          "p50": 589.5936580583366,
+          "p95": 4183.854701434575
+        },
+        "offered_at_horizon": 46357,
+        "released_at_horizon": 46357,
+        "road_exit_by_horizon": 25723,
+        "road_observed_s": {
+          "max": 13433.938496725277,
+          "mean": 789.4974113591397,
+          "min": 15.9245647478092,
+          "n": 25723,
+          "p50": 339.498670427929,
+          "p95": 3906.375353093128
+        }
+      },
+      "persons": {
+        "completed": [
+          34129,
+          1632,
+          0,
+          923
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          90110,
+          1632,
+          0,
+          2668
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "return_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 39544.15915904091,
+          "mean": 22312.03048895453,
+          "min": 15.9245647478092,
+          "n": 25723,
+          "p50": 22185.874167625625,
+          "p95": 37174.14053271231
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 39599.49814995343,
+          "mean": 22441.788525657026,
+          "min": 108.39101409456634,
+          "n": 25723,
+          "p50": 22295.605997821258,
+          "p95": 37297.54829944577
+        },
+        "completed_by_horizon": 1560,
+        "created": 25723,
+        "created_released_to_completion_observed_s": {
+          "max": 1414.284707875071,
+          "mean": 396.61180364234724,
+          "min": 108.39101409456634,
+          "n": 1560,
+          "p50": 369.5113172186466,
+          "p95": 708.6712435476438
+        },
+        "offered_at_horizon": 25723,
+        "released_at_horizon": 25723,
+        "road_exit_by_horizon": 1560,
+        "road_observed_s": {
+          "max": 759.9679502042563,
+          "mean": 144.2626618105379,
+          "min": 15.9245647478092,
+          "n": 1560,
+          "p50": 107.76081104883633,
+          "p95": 395.9160652250648
+        }
+      },
+      "route_counts": {
+        "car_departures_seen": 71279,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 71279,
+        "departure_switches": 29752,
+        "enroute_blocked_by_limits": 0,
+        "enroute_evaluations": 0,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 1401,
+        "routes_created": 14380,
+        "settled_labels": 38555014,
+        "switches_rejected_storage": 0
+      },
+      "topology_link_registry_sha256": "a468138709bc171cebf695cc3f0c7f73c10c549647b3572efa40d036c8aea52b",
+      "trips_csv_sha256": "5d2690feacc908f8d5dd0fcd17417d38793721bfb7170c9a93da218b7f1676e5",
+      "vehicles": {
+        "completed": [
+          27283,
+          54,
+          6559
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          72080,
+          73,
+          7054
+        ],
+        "on_road": 19529,
+        "pending_entry": 25782,
+        "trips_created": 79207
+      }
+    },
+    "A11_M_H1_B1_PS7_DT5": {
+      "all_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 58720.95809535665,
+          "mean": 22526.46735991353,
+          "min": 15.9245647478092,
+          "n": 72307,
+          "p50": 21027.318065856438,
+          "p95": 55534.796363174035
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 58875.118042625414,
+          "mean": 22707.994375444276,
+          "min": 68.3046055656232,
+          "n": 72307,
+          "p50": 21174.02660138905,
+          "p95": 55708.08833403133
+        },
+        "completed_by_horizon": 27455,
+        "created": 72307,
+        "created_released_to_completion_observed_s": {
+          "max": 5139.627126398165,
+          "mean": 724.1587745250832,
+          "min": 68.3046055656232,
+          "n": 27455,
+          "p50": 582.3971985446842,
+          "p95": 1873.4733734053953
+        },
+        "offered_at_horizon": 72307,
+        "released_at_horizon": 72307,
+        "road_exit_by_horizon": 27455,
+        "road_observed_s": {
+          "max": 4832.791407422024,
+          "mean": 472.3488646530174,
+          "min": 15.9245647478092,
+          "n": 27455,
+          "p50": 323.6912249746347,
+          "p95": 1622.3409378542055
+        }
+      },
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "day_sha256": "4ab36b508e5d1c3f6805fdeaafeb5db7bee4f941d0e62c34ecf2e5c8bc87f24f",
+      "outward_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 58720.95809535665,
+          "mean": 23025.75903017344,
+          "min": 15.9245647478092,
+          "n": 46357,
+          "p50": 1050.3935444395975,
+          "p95": 56036.13779790928
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 58875.118042625414,
+          "mean": 23236.592477046346,
+          "min": 68.3046055656232,
+          "n": 46357,
+          "p50": 1313.8807336663995,
+          "p95": 56206.171570258324
+        },
+        "completed_by_horizon": 25950,
+        "created": 46357,
+        "created_released_to_completion_observed_s": {
+          "max": 5139.627126398165,
+          "mean": 743.7767626939066,
+          "min": 68.3046055656232,
+          "n": 25950,
+          "p50": 599.6704155749794,
+          "p95": 1926.9883686529683
+        },
+        "offered_at_horizon": 46357,
+        "released_at_horizon": 46357,
+        "road_exit_by_horizon": 25950,
+        "road_observed_s": {
+          "max": 4832.791407422024,
+          "mean": 491.6949928053552,
+          "min": 15.9245647478092,
+          "n": 25950,
+          "p50": 341.305764980556,
+          "p95": 1664.2508236709473
+        }
+      },
+      "persons": {
+        "completed": [
+          34250,
+          1632,
+          0,
+          918
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          90303,
+          1632,
+          0,
+          2639
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "return_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 39544.15915904091,
+          "mean": 21634.534259403423,
+          "min": 15.9245647478092,
+          "n": 25950,
+          "p50": 22149.24404216912,
+          "p95": 31623.733882757573
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 39599.49814995343,
+          "mean": 21763.708356332078,
+          "min": 104.40182830067351,
+          "n": 25950,
+          "p50": 22265.411497056484,
+          "p95": 31733.739383378997
+        },
+        "completed_by_horizon": 1505,
+        "created": 25950,
+        "created_released_to_completion_observed_s": {
+          "max": 946.8141119573993,
+          "mean": 385.8951247038654,
+          "min": 104.40182830067351,
+          "n": 1505,
+          "p50": 366.041819260834,
+          "p95": 673.9461405527691
+        },
+        "offered_at_horizon": 25950,
+        "released_at_horizon": 25950,
+        "road_exit_by_horizon": 1505,
+        "road_observed_s": {
+          "max": 566.0407577075748,
+          "mean": 138.77276793996003,
+          "min": 15.9245647478092,
+          "n": 1505,
+          "p50": 97.17972913095582,
+          "p95": 379.61868481214333
+        }
+      },
+      "route_counts": {
+        "car_departures_seen": 71512,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 71512,
+        "departure_switches": 28530,
+        "enroute_blocked_by_limits": 460729,
+        "enroute_evaluations": 73109,
+        "enroute_switches": 6883,
+        "fifo_snapshot_violations": 617,
+        "routes_created": 21607,
+        "settled_labels": 68499023,
+        "switches_rejected_storage": 0
+      },
+      "topology_link_registry_sha256": "a468138709bc171cebf695cc3f0c7f73c10c549647b3572efa40d036c8aea52b",
+      "trips_csv_sha256": "9eed5c4e281e46d421f21e9168b7bc617dafa08d2b1b153b1c082a1c42466f30",
+      "vehicles": {
+        "completed": [
+          27455,
+          14,
+          6564
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          72307,
+          34,
+          7109
+        ],
+        "on_road": 20144,
+        "pending_entry": 25273,
+        "trips_created": 79450
+      }
+    },
+    "A11_M_H1_B2_PS7_DT1p25": {
+      "all_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 59036.447776094836,
+          "mean": 22974.29184718781,
+          "min": 15.9245647478092,
+          "n": 71832,
+          "p50": 21372.86704731739,
+          "p95": 55560.78328389487
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 59094.89805069296,
+          "mean": 23154.64625746408,
+          "min": 68.3046055656232,
+          "n": 71832,
+          "p50": 21525.25524953613,
+          "p95": 55736.733939214784
+        },
+        "completed_by_horizon": 26651,
+        "created": 71832,
+        "created_released_to_completion_observed_s": {
+          "max": 4911.840649459329,
+          "mean": 732.221425501918,
+          "min": 68.3046055656232,
+          "n": 26651,
+          "p50": 586.3204923219309,
+          "p95": 1914.0932186085993
+        },
+        "offered_at_horizon": 71832,
+        "released_at_horizon": 71832,
+        "road_exit_by_horizon": 26651,
+        "road_observed_s": {
+          "max": 4677.467959447593,
+          "mean": 480.8767550565263,
+          "min": 15.9245647478092,
+          "n": 26651,
+          "p50": 329.02496639384844,
+          "p95": 1654.371948752665
+        }
+      },
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "day_sha256": "5da3e96cd519b64075574908e5832915f0ae98ab1c3dd6563b2a1e03167c299c",
+      "outward_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 59036.447776094836,
+          "mean": 23576.05207574568,
+          "min": 15.9245647478092,
+          "n": 46357,
+          "p50": 1213.843891018303,
+          "p95": 56040.22395271057
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 59094.89805069296,
+          "mean": 23785.446988568143,
+          "min": 68.3046055656232,
+          "n": 46357,
+          "p50": 1490.6646343932043,
+          "p95": 56208.92325295846
+        },
+        "completed_by_horizon": 25475,
+        "created": 46357,
+        "created_released_to_completion_observed_s": {
+          "max": 4911.840649459329,
+          "mean": 748.9785844235175,
+          "min": 68.3046055656232,
+          "n": 25475,
+          "p50": 600.8766016271002,
+          "p95": 1949.2054471766605
+        },
+        "offered_at_horizon": 46357,
+        "released_at_horizon": 46357,
+        "road_exit_by_horizon": 25475,
+        "road_observed_s": {
+          "max": 4677.467959447593,
+          "mean": 498.09496557630695,
+          "min": 15.9245647478092,
+          "n": 25475,
+          "p50": 345.3530688248975,
+          "p95": 1691.3951907969677
+        }
+      },
+      "persons": {
+        "completed": [
+          33249,
+          1632,
+          0,
+          917
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          89720,
+          1632,
+          0,
+          2638
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "return_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 39544.15915904091,
+          "mean": 21879.265393203168,
+          "min": 15.9245647478092,
+          "n": 25475,
+          "p50": 22238.157898057754,
+          "p95": 31469.158071383128
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 39596.184042372624,
+          "mean": 22006.77463855209,
+          "min": 108.39101409456634,
+          "n": 25475,
+          "p50": 22347.71901522763,
+          "p95": 31607.286153850146
+        },
+        "completed_by_horizon": 1176,
+        "created": 25475,
+        "created_released_to_completion_observed_s": {
+          "max": 921.5849578194466,
+          "mean": 369.2208952912144,
+          "min": 108.39101409456634,
+          "n": 1176,
+          "p50": 337.66744076235045,
+          "p95": 674.0009481875168
+        },
+        "offered_at_horizon": 25475,
+        "released_at_horizon": 25475,
+        "road_exit_by_horizon": 1176,
+        "road_observed_s": {
+          "max": 540.3514914251718,
+          "mean": 107.88873380531906,
+          "min": 15.9245647478092,
+          "n": 1176,
+          "p50": 81.74141413829057,
+          "p95": 296.9627139182485
+        }
+      },
+      "route_counts": {
+        "car_departures_seen": 71026,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 71026,
+        "departure_switches": 28734,
+        "enroute_blocked_by_limits": 442061,
+        "enroute_evaluations": 70894,
+        "enroute_switches": 6937,
+        "fifo_snapshot_violations": 686,
+        "routes_created": 21412,
+        "settled_labels": 67461886,
+        "switches_rejected_storage": 0
+      },
+      "topology_link_registry_sha256": "a468138709bc171cebf695cc3f0c7f73c10c549647b3572efa40d036c8aea52b",
+      "trips_csv_sha256": "b575cd1dee5f73cab87e4c363e71e82c13c08314296940226389da238ca8f2f6",
+      "vehicles": {
+        "completed": [
+          26651,
+          14,
+          6522
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          71832,
+          34,
+          7072
+        ],
+        "on_road": 19338,
+        "pending_entry": 26413,
+        "trips_created": 78938
+      }
+    },
+    "A11_M_H1_B2_PS7_DT2p5": {
+      "all_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 59036.447776094836,
+          "mean": 22974.29184718781,
+          "min": 15.9245647478092,
+          "n": 71832,
+          "p50": 21372.86704731739,
+          "p95": 55560.78328389487
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 59094.89805069296,
+          "mean": 23154.64625746408,
+          "min": 68.3046055656232,
+          "n": 71832,
+          "p50": 21525.25524953613,
+          "p95": 55736.733939214784
+        },
+        "completed_by_horizon": 26651,
+        "created": 71832,
+        "created_released_to_completion_observed_s": {
+          "max": 4911.840649459329,
+          "mean": 732.221425501918,
+          "min": 68.3046055656232,
+          "n": 26651,
+          "p50": 586.3204923219309,
+          "p95": 1914.0932186085993
+        },
+        "offered_at_horizon": 71832,
+        "released_at_horizon": 71832,
+        "road_exit_by_horizon": 26651,
+        "road_observed_s": {
+          "max": 4677.467959447593,
+          "mean": 480.8767550565263,
+          "min": 15.9245647478092,
+          "n": 26651,
+          "p50": 329.02496639384844,
+          "p95": 1654.371948752665
+        }
+      },
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "day_sha256": "34c16a26d3ca0f5b7e6e68608997b749b1174510dfa68a4e9fc0654625b0a4d8",
+      "outward_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 59036.447776094836,
+          "mean": 23576.05207574568,
+          "min": 15.9245647478092,
+          "n": 46357,
+          "p50": 1213.843891018303,
+          "p95": 56040.22395271057
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 59094.89805069296,
+          "mean": 23785.446988568143,
+          "min": 68.3046055656232,
+          "n": 46357,
+          "p50": 1490.6646343932043,
+          "p95": 56208.92325295846
+        },
+        "completed_by_horizon": 25475,
+        "created": 46357,
+        "created_released_to_completion_observed_s": {
+          "max": 4911.840649459329,
+          "mean": 748.9785844235175,
+          "min": 68.3046055656232,
+          "n": 25475,
+          "p50": 600.8766016271002,
+          "p95": 1949.2054471766605
+        },
+        "offered_at_horizon": 46357,
+        "released_at_horizon": 46357,
+        "road_exit_by_horizon": 25475,
+        "road_observed_s": {
+          "max": 4677.467959447593,
+          "mean": 498.09496557630695,
+          "min": 15.9245647478092,
+          "n": 25475,
+          "p50": 345.3530688248975,
+          "p95": 1691.3951907969677
+        }
+      },
+      "persons": {
+        "completed": [
+          33249,
+          1632,
+          0,
+          917
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          89720,
+          1632,
+          0,
+          2638
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "return_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 39544.15915904091,
+          "mean": 21879.265393203168,
+          "min": 15.9245647478092,
+          "n": 25475,
+          "p50": 22238.157898057754,
+          "p95": 31469.158071383128
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 39596.184042372624,
+          "mean": 22006.77463855209,
+          "min": 108.39101409456634,
+          "n": 25475,
+          "p50": 22347.71901522763,
+          "p95": 31607.286153850146
+        },
+        "completed_by_horizon": 1176,
+        "created": 25475,
+        "created_released_to_completion_observed_s": {
+          "max": 921.5849578194466,
+          "mean": 369.2208952912144,
+          "min": 108.39101409456634,
+          "n": 1176,
+          "p50": 337.66744076235045,
+          "p95": 674.0009481875168
+        },
+        "offered_at_horizon": 25475,
+        "released_at_horizon": 25475,
+        "road_exit_by_horizon": 1176,
+        "road_observed_s": {
+          "max": 540.3514914251718,
+          "mean": 107.88873380531906,
+          "min": 15.9245647478092,
+          "n": 1176,
+          "p50": 81.74141413829057,
+          "p95": 296.9627139182485
+        }
+      },
+      "route_counts": {
+        "car_departures_seen": 71026,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 71026,
+        "departure_switches": 28734,
+        "enroute_blocked_by_limits": 442061,
+        "enroute_evaluations": 70894,
+        "enroute_switches": 6937,
+        "fifo_snapshot_violations": 686,
+        "routes_created": 21412,
+        "settled_labels": 67461886,
+        "switches_rejected_storage": 0
+      },
+      "topology_link_registry_sha256": "a468138709bc171cebf695cc3f0c7f73c10c549647b3572efa40d036c8aea52b",
+      "trips_csv_sha256": "b575cd1dee5f73cab87e4c363e71e82c13c08314296940226389da238ca8f2f6",
+      "vehicles": {
+        "completed": [
+          26651,
+          14,
+          6522
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          71832,
+          34,
+          7072
+        ],
+        "on_road": 19338,
+        "pending_entry": 26413,
+        "trips_created": 78938
+      }
+    },
+    "A11_M_H1_B2_PS7_DT5": {
+      "all_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 59036.447776094836,
+          "mean": 22974.29184718781,
+          "min": 15.9245647478092,
+          "n": 71832,
+          "p50": 21372.86704731739,
+          "p95": 55560.78328389487
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 59094.89805069296,
+          "mean": 23154.64625746408,
+          "min": 68.3046055656232,
+          "n": 71832,
+          "p50": 21525.25524953613,
+          "p95": 55736.733939214784
+        },
+        "completed_by_horizon": 26651,
+        "created": 71832,
+        "created_released_to_completion_observed_s": {
+          "max": 4911.840649459329,
+          "mean": 732.221425501918,
+          "min": 68.3046055656232,
+          "n": 26651,
+          "p50": 586.3204923219309,
+          "p95": 1914.0932186085993
+        },
+        "offered_at_horizon": 71832,
+        "released_at_horizon": 71832,
+        "road_exit_by_horizon": 26651,
+        "road_observed_s": {
+          "max": 4677.467959447593,
+          "mean": 480.8767550565263,
+          "min": 15.9245647478092,
+          "n": 26651,
+          "p50": 329.02496639384844,
+          "p95": 1654.371948752665
+        }
+      },
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "day_sha256": "8f092ee89fe2182834d4b90b08a37a48f84f265be788a9f371d74b329ce380fb",
+      "outward_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 59036.447776094836,
+          "mean": 23576.05207574568,
+          "min": 15.9245647478092,
+          "n": 46357,
+          "p50": 1213.843891018303,
+          "p95": 56040.22395271057
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 59094.89805069296,
+          "mean": 23785.446988568143,
+          "min": 68.3046055656232,
+          "n": 46357,
+          "p50": 1490.6646343932043,
+          "p95": 56208.92325295846
+        },
+        "completed_by_horizon": 25475,
+        "created": 46357,
+        "created_released_to_completion_observed_s": {
+          "max": 4911.840649459329,
+          "mean": 748.9785844235175,
+          "min": 68.3046055656232,
+          "n": 25475,
+          "p50": 600.8766016271002,
+          "p95": 1949.2054471766605
+        },
+        "offered_at_horizon": 46357,
+        "released_at_horizon": 46357,
+        "road_exit_by_horizon": 25475,
+        "road_observed_s": {
+          "max": 4677.467959447593,
+          "mean": 498.09496557630695,
+          "min": 15.9245647478092,
+          "n": 25475,
+          "p50": 345.3530688248975,
+          "p95": 1691.3951907969677
+        }
+      },
+      "persons": {
+        "completed": [
+          33249,
+          1632,
+          0,
+          917
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          89720,
+          1632,
+          0,
+          2638
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "return_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 39544.15915904091,
+          "mean": 21879.265393203168,
+          "min": 15.9245647478092,
+          "n": 25475,
+          "p50": 22238.157898057754,
+          "p95": 31469.158071383128
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 39596.184042372624,
+          "mean": 22006.77463855209,
+          "min": 108.39101409456634,
+          "n": 25475,
+          "p50": 22347.71901522763,
+          "p95": 31607.286153850146
+        },
+        "completed_by_horizon": 1176,
+        "created": 25475,
+        "created_released_to_completion_observed_s": {
+          "max": 921.5849578194466,
+          "mean": 369.2208952912144,
+          "min": 108.39101409456634,
+          "n": 1176,
+          "p50": 337.66744076235045,
+          "p95": 674.0009481875168
+        },
+        "offered_at_horizon": 25475,
+        "released_at_horizon": 25475,
+        "road_exit_by_horizon": 1176,
+        "road_observed_s": {
+          "max": 540.3514914251718,
+          "mean": 107.88873380531906,
+          "min": 15.9245647478092,
+          "n": 1176,
+          "p50": 81.74141413829057,
+          "p95": 296.9627139182485
+        }
+      },
+      "route_counts": {
+        "car_departures_seen": 71026,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 71026,
+        "departure_switches": 28734,
+        "enroute_blocked_by_limits": 442061,
+        "enroute_evaluations": 70894,
+        "enroute_switches": 6937,
+        "fifo_snapshot_violations": 686,
+        "routes_created": 21412,
+        "settled_labels": 67461886,
+        "switches_rejected_storage": 0
+      },
+      "topology_link_registry_sha256": "a468138709bc171cebf695cc3f0c7f73c10c549647b3572efa40d036c8aea52b",
+      "trips_csv_sha256": "b575cd1dee5f73cab87e4c363e71e82c13c08314296940226389da238ca8f2f6",
+      "vehicles": {
+        "completed": [
+          26651,
+          14,
+          6522
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          71832,
+          34,
+          7072
+        ],
+        "on_road": 19338,
+        "pending_entry": 26413,
+        "trips_created": 78938
+      }
+    },
+    "A11_M_H1_B3_PS7_DT5": {
+      "all_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 59222.12185578042,
+          "mean": 24839.30235470556,
+          "min": 15.9245647478092,
+          "n": 69483,
+          "p50": 22296.366701727107,
+          "p95": 56086.18477149361
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 59402.86526997149,
+          "mean": 25015.41961253182,
+          "min": 68.3046055656232,
+          "n": 69483,
+          "p50": 22411.899733752944,
+          "p95": 56256.61781565058
+        },
+        "completed_by_horizon": 24320,
+        "created": 69483,
+        "created_released_to_completion_observed_s": {
+          "max": 4787.452738487173,
+          "mean": 665.4256856436452,
+          "min": 68.3046055656232,
+          "n": 24320,
+          "p50": 556.5180158891962,
+          "p95": 1663.3460506843076
+        },
+        "offered_at_horizon": 69483,
+        "released_at_horizon": 69483,
+        "road_exit_by_horizon": 24320,
+        "road_observed_s": {
+          "max": 4314.37516285578,
+          "mean": 423.3429256483116,
+          "min": 15.9245647478092,
+          "n": 24320,
+          "p50": 303.1291046381957,
+          "p95": 1431.5841422450321
+        }
+      },
+      "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+      "day_sha256": "bb053618f02d9242c74174b983c79818170f1a8a7d0648cdfb9b0d6de53aa865",
+      "outward_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 59222.12185578042,
+          "mean": 26367.504992424256,
+          "min": 15.9245647478092,
+          "n": 46357,
+          "p50": 46537.292354389596,
+          "p95": 56520.47766448105
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 59402.86526997149,
+          "mean": 26569.382118433605,
+          "min": 68.3046055656232,
+          "n": 46357,
+          "p50": 46813.78167439252,
+          "p95": 56688.78239924088
+        },
+        "completed_by_horizon": 23126,
+        "created": 46357,
+        "created_released_to_completion_observed_s": {
+          "max": 4787.452738487173,
+          "mean": 681.0397259016028,
+          "min": 68.3046055656232,
+          "n": 23126,
+          "p50": 569.9613342454395,
+          "p95": 1708.2498545358976
+        },
+        "offered_at_horizon": 46357,
+        "released_at_horizon": 46357,
+        "road_exit_by_horizon": 23126,
+        "road_observed_s": {
+          "max": 4314.37516285578,
+          "mean": 438.19695932123676,
+          "min": 15.9245647478092,
+          "n": 23126,
+          "p50": 318.8747914108244,
+          "p95": 1463.7960097695031
+        }
+      },
+      "persons": {
+        "completed": [
+          30320,
+          1632,
+          0,
+          824
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          86790,
+          1632,
+          0,
+          2561
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "return_car": {
+        "all_offered_road_duration_accrued_by_horizon_s": {
+          "max": 39544.15915904091,
+          "mean": 21775.95851328301,
+          "min": 15.9245647478092,
+          "n": 23126,
+          "p50": 22280.257928963023,
+          "p95": 31566.541073117412
+        },
+        "all_released_duration_accrued_by_horizon_s": {
+          "max": 39596.184042372624,
+          "mean": 21900.4390760758,
+          "min": 104.40182830067351,
+          "n": 23126,
+          "p50": 22391.618692455813,
+          "p95": 31711.170590145048
+        },
+        "completed_by_horizon": 1194,
+        "created": 23126,
+        "created_released_to_completion_observed_s": {
+          "max": 867.5993123410735,
+          "mean": 363.00500305946014,
+          "min": 104.40182830067351,
+          "n": 1194,
+          "p50": 336.8898558914516,
+          "p95": 626.4365004351712
+        },
+        "offered_at_horizon": 23126,
+        "released_at_horizon": 23126,
+        "road_exit_by_horizon": 1194,
+        "road_observed_s": {
+          "max": 566.0407577075748,
+          "mean": 135.64243760806318,
+          "min": 15.9245647478092,
+          "n": 1194,
+          "p50": 96.01737577904714,
+          "p95": 370.46870883443626
+        }
+      },
+      "route_counts": {
+        "car_departures_seen": 68700,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 68700,
+        "departure_switches": 28052,
+        "enroute_blocked_by_limits": 399754,
+        "enroute_evaluations": 61301,
+        "enroute_switches": 3122,
+        "fifo_snapshot_violations": 291,
+        "routes_created": 17581,
+        "settled_labels": 62692570,
+        "switches_rejected_storage": 0
+      },
+      "topology_link_registry_sha256": "a468138709bc171cebf695cc3f0c7f73c10c549647b3572efa40d036c8aea52b",
+      "trips_csv_sha256": "2726317723ba9e1cc5355b62b12341e1c20a9e7b7c9c9c90062e5c9ea450a2b6",
+      "vehicles": {
+        "completed": [
+          24320,
+          10,
+          6100
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          69483,
+          30,
+          6656
+        ],
+        "on_road": 19554,
+        "pending_entry": 26185,
+        "trips_created": 76169
+      }
+    }
+  },
+  "contrasts": {
+    "H0_B0_5_to_B2_5": {
+      "all_car_delta_b_minus_a": {
+        "max": -9681.705035127106,
+        "mean": -349.0651583235657,
+        "p95": -2182.884861704297
+      },
+      "end_link_l1_occupied_pending_cumulative_in_out": [
+        11590,
+        14146,
+        222881,
+        221949
+      ],
+      "max_frame_link_l1_occupied_pending_cumulative_in_out": [
+        12278,
+        14146,
+        223069,
+        222117
+      ],
+      "max_one_link_one_bin_abs_entry_exit_difference": [
+        1251,
+        1245
+      ],
+      "outward_abs_road_delta_s": {
+        "max": 12642.56238121408,
+        "mean": 208.4169962628502,
+        "min": 0.0,
+        "n": 14594,
+        "p50": 0.0,
+        "p95": 495.8594859332952
+      },
+      "outward_both_exited": 14594,
+      "outward_departure_switch_flag_changed": 9589,
+      "outward_enroute_switch_count_changed": 1481,
+      "outward_exit_neither_A_only_B_only_both": [
+        19450,
+        10981,
+        1332,
+        14594
+      ],
+      "outward_faster_equal_slower_counts": [
+        2282,
+        10418,
+        1894
+      ],
+      "outward_faster_within_slower_one_second_counts": [
+        1799,
+        11325,
+        1470
+      ],
+      "outward_matched": 46357,
+      "outward_release_to_horizon_completion_delta_s": {
+        "max": 58668.05665355992,
+        "mean": 11038.354675020692,
+        "min": -58868.96500843699,
+        "n": 46357,
+        "p50": 0.0,
+        "p95": 56104.826751572036
+      },
+      "outward_road_delta_s": {
+        "max": 1070.1409455906105,
+        "mean": -189.92714239328984,
+        "min": -12642.56238121408,
+        "n": 14594,
+        "p50": 0.0,
+        "p95": 11.656233099252859
+      },
+      "sum_link_and_bin_l1_entry_exit_counts": [
+        280261,
+        274527
+      ],
+      "sum_sampled_occupied_link_l1": 366864,
+      "top_final_link_differences_by_column": [
+        [
+          {
+            "A": 116,
+            "B": 0,
+            "cell": 0,
+            "link": "b:g10:20>g10:22|0"
+          },
+          {
+            "A": 0,
+            "B": 114,
+            "cell": 1,
+            "link": "b:g10:20>g10:22|1"
+          },
+          {
+            "A": 0,
+            "B": 110,
+            "cell": 2,
+            "link": "b:g34:20>g34:22|0"
+          },
+          {
+            "A": 0,
+            "B": 91,
+            "cell": 843,
+            "link": "s:g28:24>g29:24|1"
+          },
+          {
+            "A": 0,
+            "B": 90,
+            "cell": 991,
+            "link": "s:g31:24>g32:24|1"
+          }
+        ],
+        [
+          {
+            "A": 605,
+            "B": 0,
+            "cell": 626,
+            "link": "s:g23:24>g24:24|0"
+          },
+          {
+            "A": 267,
+            "B": 648,
+            "cell": 587,
+            "link": "s:g22:24>g23:24|1"
+          },
+          {
+            "A": 594,
+            "B": 945,
+            "cell": 776,
+            "link": "s:g27:16>g27:17|0"
+          },
+          {
+            "A": 51,
+            "B": 344,
+            "cell": 63,
+            "link": "s:g10:25>g10:26|1"
+          },
+          {
+            "A": 1168,
+            "B": 875,
+            "cell": 1548,
+            "link": "s:g8:18>g9:18|0"
+          }
+        ],
+        [
+          {
+            "A": 5947,
+            "B": 1405,
+            "cell": 31,
+            "link": "s:g10:18>g10:19|1"
+          },
+          {
+            "A": 5497,
+            "B": 1341,
+            "cell": 37,
+            "link": "s:g10:19>g10:20|1"
+          },
+          {
+            "A": 5477,
+            "B": 1516,
+            "cell": 1,
+            "link": "b:g10:20>g10:22|1"
+          },
+          {
+            "A": 5331,
+            "B": 1528,
+            "cell": 45,
+            "link": "s:g10:22>g10:23|1"
+          },
+          {
+            "A": 5433,
+            "B": 1657,
+            "cell": 51,
+            "link": "s:g10:23>g10:24|1"
+          }
+        ],
+        [
+          {
+            "A": 5890,
+            "B": 1405,
+            "cell": 31,
+            "link": "s:g10:18>g10:19|1"
+          },
+          {
+            "A": 5478,
+            "B": 1285,
+            "cell": 37,
+            "link": "s:g10:19>g10:20|1"
+          },
+          {
+            "A": 5477,
+            "B": 1402,
+            "cell": 1,
+            "link": "b:g10:20>g10:22|1"
+          },
+          {
+            "A": 5331,
+            "B": 1475,
+            "cell": 45,
+            "link": "s:g10:22>g10:23|1"
+          },
+          {
+            "A": 5433,
+            "B": 1599,
+            "cell": 51,
+            "link": "s:g10:23>g10:24|1"
+          }
+        ]
+      ]
+    },
+    "H0_B1_5_to_B2_5": {
+      "all_car_delta_b_minus_a": {
+        "max": -22.58508449791043,
+        "mean": 1.623145503400906,
+        "p95": -41.90508656757447
+      },
+      "end_link_l1_occupied_pending_cumulative_in_out": [
+        3539,
+        3237,
+        22651,
+        22332
+      ],
+      "max_frame_link_l1_occupied_pending_cumulative_in_out": [
+        3546,
+        3237,
+        22651,
+        22332
+      ],
+      "max_one_link_one_bin_abs_entry_exit_difference": [
+        186,
+        186
+      ],
+      "outward_abs_road_delta_s": {
+        "max": 1472.5252525251053,
+        "mean": 12.047076188729521,
+        "min": 0.0,
+        "n": 14958,
+        "p50": 0.0,
+        "p95": 58.65940466345637
+      },
+      "outward_both_exited": 14958,
+      "outward_departure_switch_flag_changed": 2624,
+      "outward_enroute_switch_count_changed": 996,
+      "outward_exit_neither_A_only_B_only_both": [
+        29716,
+        715,
+        968,
+        14958
+      ],
+      "outward_faster_equal_slower_counts": [
+        2396,
+        10372,
+        2190
+      ],
+      "outward_faster_within_slower_one_second_counts": [
+        1821,
+        11527,
+        1610
+      ],
+      "outward_matched": 46357,
+      "outward_release_to_horizon_completion_delta_s": {
+        "max": 58748.2852904944,
+        "mean": -328.241929880095,
+        "min": -58587.58317060824,
+        "n": 46357,
+        "p50": 0.0,
+        "p95": 1.0259441929520108
+      },
+      "outward_road_delta_s": {
+        "max": 1472.5252525251053,
+        "mean": 0.11741584556269688,
+        "min": -1054.0034917277262,
+        "n": 14958,
+        "p50": 0.0,
+        "p95": 6.287864717727643
+      },
+      "sum_link_and_bin_l1_entry_exit_counts": [
+        36915,
+        34228
+      ],
+      "sum_sampled_occupied_link_l1": 101522,
+      "top_final_link_differences_by_column": [
+        [
+          {
+            "A": 0,
+            "B": 81,
+            "cell": 104,
+            "link": "s:g11:18>g12:18|0"
+          },
+          {
+            "A": 80,
+            "B": 0,
+            "cell": 32,
+            "link": "s:g10:18>g11:18|0"
+          },
+          {
+            "A": 0,
+            "B": 79,
+            "cell": 740,
+            "link": "s:g26:18>g27:18|0"
+          },
+          {
+            "A": 0,
+            "B": 78,
+            "cell": 33,
+            "link": "s:g10:18>g11:18|1"
+          },
+          {
+            "A": 78,
+            "B": 0,
+            "cell": 277,
+            "link": "s:g15:28>g16:28|1"
+          }
+        ],
+        [
+          {
+            "A": 0,
+            "B": 400,
+            "cell": 98,
+            "link": "s:g11:17>g11:18|0"
+          },
+          {
+            "A": 367,
+            "B": 92,
+            "cell": 134,
+            "link": "s:g12:16>g12:17|0"
+          },
+          {
+            "A": 174,
+            "B": 0,
+            "cell": 249,
+            "link": "s:g15:18>g15:19|1"
+          },
+          {
+            "A": 143,
+            "B": 0,
+            "cell": 31,
+            "link": "s:g10:18>g10:19|1"
+          },
+          {
+            "A": 0,
+            "B": 138,
+            "cell": 33,
+            "link": "s:g10:18>g11:18|1"
+          }
+        ],
+        [
+          {
+            "A": 832,
+            "B": 379,
+            "cell": 98,
+            "link": "s:g11:17>g11:18|0"
+          },
+          {
+            "A": 970,
+            "B": 647,
+            "cell": 33,
+            "link": "s:g10:18>g11:18|1"
+          },
+          {
+            "A": 793,
+            "B": 495,
+            "cell": 30,
+            "link": "s:g10:18>g10:19|0"
+          },
+          {
+            "A": 144,
+            "B": 416,
+            "cell": 134,
+            "link": "s:g12:16>g12:17|0"
+          },
+          {
+            "A": 825,
+            "B": 562,
+            "cell": 36,
+            "link": "s:g10:19>g10:20|0"
+          }
+        ],
+        [
+          {
+            "A": 832,
+            "B": 351,
+            "cell": 98,
+            "link": "s:g11:17>g11:18|0"
+          },
+          {
+            "A": 970,
+            "B": 569,
+            "cell": 33,
+            "link": "s:g10:18>g11:18|1"
+          },
+          {
+            "A": 793,
+            "B": 438,
+            "cell": 30,
+            "link": "s:g10:18>g10:19|0"
+          },
+          {
+            "A": 116,
+            "B": 388,
+            "cell": 134,
+            "link": "s:g12:16>g12:17|0"
+          },
+          {
+            "A": 825,
+            "B": 562,
+            "cell": 36,
+            "link": "s:g10:19>g10:20|0"
+          }
+        ]
+      ]
+    },
+    "H0_B2_2p5_to_B2_1p25": {
+      "all_car_delta_b_minus_a": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p95": 0.0
+      },
+      "end_link_l1_occupied_pending_cumulative_in_out": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_frame_link_l1_occupied_pending_cumulative_in_out": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_one_link_one_bin_abs_entry_exit_difference": [
+        0,
+        0
+      ],
+      "outward_abs_road_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 15926,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "outward_both_exited": 15926,
+      "outward_departure_switch_flag_changed": 0,
+      "outward_enroute_switch_count_changed": 0,
+      "outward_exit_neither_A_only_B_only_both": [
+        30431,
+        0,
+        0,
+        15926
+      ],
+      "outward_faster_equal_slower_counts": [
+        0,
+        15926,
+        0
+      ],
+      "outward_faster_within_slower_one_second_counts": [
+        0,
+        15926,
+        0
+      ],
+      "outward_matched": 46357,
+      "outward_release_to_horizon_completion_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 46357,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "outward_road_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 15926,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "sum_link_and_bin_l1_entry_exit_counts": [
+        0,
+        0
+      ],
+      "sum_sampled_occupied_link_l1": 0,
+      "top_final_link_differences_by_column": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "H0_B2_5_to_B2_1p25": {
+      "all_car_delta_b_minus_a": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p95": 0.0
+      },
+      "end_link_l1_occupied_pending_cumulative_in_out": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_frame_link_l1_occupied_pending_cumulative_in_out": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_one_link_one_bin_abs_entry_exit_difference": [
+        0,
+        0
+      ],
+      "outward_abs_road_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 15926,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "outward_both_exited": 15926,
+      "outward_departure_switch_flag_changed": 0,
+      "outward_enroute_switch_count_changed": 0,
+      "outward_exit_neither_A_only_B_only_both": [
+        30431,
+        0,
+        0,
+        15926
+      ],
+      "outward_faster_equal_slower_counts": [
+        0,
+        15926,
+        0
+      ],
+      "outward_faster_within_slower_one_second_counts": [
+        0,
+        15926,
+        0
+      ],
+      "outward_matched": 46357,
+      "outward_release_to_horizon_completion_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 46357,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "outward_road_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 15926,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "sum_link_and_bin_l1_entry_exit_counts": [
+        0,
+        0
+      ],
+      "sum_sampled_occupied_link_l1": 0,
+      "top_final_link_differences_by_column": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "H0_B2_5_to_B2_2p5": {
+      "all_car_delta_b_minus_a": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p95": 0.0
+      },
+      "end_link_l1_occupied_pending_cumulative_in_out": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_frame_link_l1_occupied_pending_cumulative_in_out": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_one_link_one_bin_abs_entry_exit_difference": [
+        0,
+        0
+      ],
+      "outward_abs_road_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 15926,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "outward_both_exited": 15926,
+      "outward_departure_switch_flag_changed": 0,
+      "outward_enroute_switch_count_changed": 0,
+      "outward_exit_neither_A_only_B_only_both": [
+        30431,
+        0,
+        0,
+        15926
+      ],
+      "outward_faster_equal_slower_counts": [
+        0,
+        15926,
+        0
+      ],
+      "outward_faster_within_slower_one_second_counts": [
+        0,
+        15926,
+        0
+      ],
+      "outward_matched": 46357,
+      "outward_release_to_horizon_completion_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 46357,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "outward_road_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 15926,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "sum_link_and_bin_l1_entry_exit_counts": [
+        0,
+        0
+      ],
+      "sum_sampled_occupied_link_l1": 0,
+      "top_final_link_differences_by_column": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "H0_B3_5_to_B2_5": {
+      "all_car_delta_b_minus_a": {
+        "max": -1371.6075166378068,
+        "mean": -46.21522941864839,
+        "p95": -345.6844535069213
+      },
+      "end_link_l1_occupied_pending_cumulative_in_out": [
+        4142,
+        3633,
+        43921,
+        42341
+      ],
+      "max_frame_link_l1_occupied_pending_cumulative_in_out": [
+        4147,
+        3633,
+        43921,
+        42341
+      ],
+      "max_one_link_one_bin_abs_entry_exit_difference": [
+        430,
+        432
+      ],
+      "outward_abs_road_delta_s": {
+        "max": 2765.287672747487,
+        "mean": 27.153026491011435,
+        "min": 0.0,
+        "n": 15513,
+        "p50": 0.0,
+        "p95": 143.46069058077046
+      },
+      "outward_both_exited": 15513,
+      "outward_departure_switch_flag_changed": 3017,
+      "outward_enroute_switch_count_changed": 1919,
+      "outward_exit_neither_A_only_B_only_both": [
+        28738,
+        1693,
+        413,
+        15513
+      ],
+      "outward_faster_equal_slower_counts": [
+        2214,
+        11555,
+        1744
+      ],
+      "outward_faster_within_slower_one_second_counts": [
+        1786,
+        12282,
+        1445
+      ],
+      "outward_matched": 46357,
+      "outward_release_to_horizon_completion_delta_s": {
+        "max": 58668.05665355992,
+        "mean": 1570.1079328611515,
+        "min": -58767.69656313538,
+        "n": 46357,
+        "p50": 0.0,
+        "p95": 18.18181818182711
+      },
+      "outward_road_delta_s": {
+        "max": 1330.3403937098992,
+        "mean": -9.416477490892317,
+        "min": -2765.287672747487,
+        "n": 15513,
+        "p50": 0.0,
+        "p95": 8.812152273334505
+      },
+      "sum_link_and_bin_l1_entry_exit_counts": [
+        61837,
+        58019
+      ],
+      "sum_sampled_occupied_link_l1": 116912,
+      "top_final_link_differences_by_column": [
+        [
+          {
+            "A": 97,
+            "B": 0,
+            "cell": 976,
+            "link": "s:g31:18>g32:18|0"
+          },
+          {
+            "A": 84,
+            "B": 0,
+            "cell": 1018,
+            "link": "s:g32:18>g33:18|0"
+          },
+          {
+            "A": 83,
+            "B": 0,
+            "cell": 174,
+            "link": "s:g13:18>g14:18|0"
+          },
+          {
+            "A": 80,
+            "B": 0,
+            "cell": 142,
+            "link": "s:g12:18>g13:18|0"
+          },
+          {
+            "A": 77,
+            "B": 0,
+            "cell": 516,
+            "link": "s:g20:28>g21:28|0"
+          }
+        ],
+        [
+          {
+            "A": 681,
+            "B": 875,
+            "cell": 1548,
+            "link": "s:g8:18>g9:18|0"
+          },
+          {
+            "A": 0,
+            "B": 190,
+            "cell": 941,
+            "link": "s:g30:18>g30:19|1"
+          },
+          {
+            "A": 387,
+            "B": 233,
+            "cell": 869,
+            "link": "s:g29:19>g29:20|1"
+          },
+          {
+            "A": 144,
+            "B": 0,
+            "cell": 31,
+            "link": "s:g10:18>g10:19|1"
+          },
+          {
+            "A": 29,
+            "B": 156,
+            "cell": 308,
+            "link": "s:g16:23>g16:24|0"
+          }
+        ],
+        [
+          {
+            "A": 2215,
+            "B": 1733,
+            "cell": 942,
+            "link": "s:g30:18>g31:18|0"
+          },
+          {
+            "A": 2306,
+            "B": 1879,
+            "cell": 653,
+            "link": "s:g24:18>g25:18|1"
+          },
+          {
+            "A": 2324,
+            "B": 1903,
+            "cell": 976,
+            "link": "s:g31:18>g32:18|0"
+          },
+          {
+            "A": 2340,
+            "B": 1925,
+            "cell": 741,
+            "link": "s:g26:18>g27:18|1"
+          },
+          {
+            "A": 2261,
+            "B": 1847,
+            "cell": 701,
+            "link": "s:g25:18>g26:18|1"
+          }
+        ],
+        [
+          {
+            "A": 2212,
+            "B": 1733,
+            "cell": 942,
+            "link": "s:g30:18>g31:18|0"
+          },
+          {
+            "A": 2221,
+            "B": 1794,
+            "cell": 653,
+            "link": "s:g24:18>g25:18|1"
+          },
+          {
+            "A": 2177,
+            "B": 1762,
+            "cell": 701,
+            "link": "s:g25:18>g26:18|1"
+          },
+          {
+            "A": 2261,
+            "B": 1847,
+            "cell": 741,
+            "link": "s:g26:18>g27:18|1"
+          },
+          {
+            "A": 2132,
+            "B": 1719,
+            "cell": 615,
+            "link": "s:g23:18>g24:18|1"
+          }
+        ]
+      ]
+    },
+    "H1_B0_5_to_B2_5": {
+      "all_car_delta_b_minus_a": {
+        "max": -8756.470537277684,
+        "mean": -271.72712519181965,
+        "p95": -1958.428693247526
+      },
+      "end_link_l1_occupied_pending_cumulative_in_out": [
+        11911,
+        14155,
+        183577,
+        183134
+      ],
+      "max_frame_link_l1_occupied_pending_cumulative_in_out": [
+        12573,
+        14155,
+        183577,
+        183134
+      ],
+      "max_one_link_one_bin_abs_entry_exit_difference": [
+        1263,
+        1268
+      ],
+      "outward_abs_road_delta_s": {
+        "max": 12679.910576229093,
+        "mean": 413.08961470377983,
+        "min": 0.0,
+        "n": 20090,
+        "p50": 0.5032227984447672,
+        "p95": 2597.5619222476016
+      },
+      "outward_both_exited": 20090,
+      "outward_departure_switch_flag_changed": 9904,
+      "outward_enroute_switch_count_changed": 5116,
+      "outward_exit_neither_A_only_B_only_both": [
+        15249,
+        5633,
+        5385,
+        20090
+      ],
+      "outward_faster_equal_slower_counts": [
+        5000,
+        9139,
+        5951
+      ],
+      "outward_faster_within_slower_one_second_counts": [
+        4195,
+        10794,
+        5101
+      ],
+      "outward_matched": 46357,
+      "outward_release_to_horizon_completion_delta_s": {
+        "max": 56475.338995603684,
+        "mean": -254.95036867854068,
+        "min": -59134.83449711409,
+        "n": 46357,
+        "p50": 0.0,
+        "p95": 53891.024161802285
+      },
+      "outward_road_delta_s": {
+        "max": 3821.1895978755238,
+        "mean": -381.37246330754914,
+        "min": -12679.910576229093,
+        "n": 20090,
+        "p50": 0.0,
+        "p95": 75.72200754852383
+      },
+      "sum_link_and_bin_l1_entry_exit_counts": [
+        302713,
+        295428
+      ],
+      "sum_sampled_occupied_link_l1": 371665,
+      "top_final_link_differences_by_column": [
+        [
+          {
+            "A": 116,
+            "B": 0,
+            "cell": 0,
+            "link": "b:g10:20>g10:22|0"
+          },
+          {
+            "A": 0,
+            "B": 110,
+            "cell": 2,
+            "link": "b:g34:20>g34:22|0"
+          },
+          {
+            "A": 96,
+            "B": 0,
+            "cell": 866,
+            "link": "s:g29:18>g30:18|0"
+          },
+          {
+            "A": 0,
+            "B": 91,
+            "cell": 843,
+            "link": "s:g28:24>g29:24|1"
+          },
+          {
+            "A": 0,
+            "B": 90,
+            "cell": 991,
+            "link": "s:g31:24>g32:24|1"
+          }
+        ],
+        [
+          {
+            "A": 112,
+            "B": 929,
+            "cell": 776,
+            "link": "s:g27:16>g27:17|0"
+          },
+          {
+            "A": 604,
+            "B": 0,
+            "cell": 626,
+            "link": "s:g23:24>g24:24|0"
+          },
+          {
+            "A": 267,
+            "B": 698,
+            "cell": 587,
+            "link": "s:g22:24>g23:24|1"
+          },
+          {
+            "A": 374,
+            "B": 0,
+            "cell": 98,
+            "link": "s:g11:17>g11:18|0"
+          },
+          {
+            "A": 159,
+            "B": 465,
+            "cell": 498,
+            "link": "s:g20:22>g20:23|0"
+          }
+        ],
+        [
+          {
+            "A": 5837,
+            "B": 2812,
+            "cell": 31,
+            "link": "s:g10:18>g10:19|1"
+          },
+          {
+            "A": 5456,
+            "B": 2680,
+            "cell": 37,
+            "link": "s:g10:19>g10:20|1"
+          },
+          {
+            "A": 5438,
+            "B": 2861,
+            "cell": 1,
+            "link": "b:g10:20>g10:22|1"
+          },
+          {
+            "A": 5307,
+            "B": 2831,
+            "cell": 45,
+            "link": "s:g10:22>g10:23|1"
+          },
+          {
+            "A": 5410,
+            "B": 2969,
+            "cell": 51,
+            "link": "s:g10:23>g10:24|1"
+          }
+        ],
+        [
+          {
+            "A": 5780,
+            "B": 2757,
+            "cell": 31,
+            "link": "s:g10:18>g10:19|1"
+          },
+          {
+            "A": 5400,
+            "B": 2624,
+            "cell": 37,
+            "link": "s:g10:19>g10:20|1"
+          },
+          {
+            "A": 5390,
+            "B": 2745,
+            "cell": 1,
+            "link": "b:g10:20>g10:22|1"
+          },
+          {
+            "A": 5307,
+            "B": 2777,
+            "cell": 45,
+            "link": "s:g10:22>g10:23|1"
+          },
+          {
+            "A": 5410,
+            "B": 2912,
+            "cell": 51,
+            "link": "s:g10:23>g10:24|1"
+          }
+        ]
+      ]
+    },
+    "H1_B1_5_to_B2_5": {
+      "all_car_delta_b_minus_a": {
+        "max": -155.32344797443147,
+        "mean": 8.527890403508877,
+        "p95": 32.0310108984595
+      },
+      "end_link_l1_occupied_pending_cumulative_in_out": [
+        4104,
+        3392,
+        41493,
+        41173
+      ],
+      "max_frame_link_l1_occupied_pending_cumulative_in_out": [
+        4130,
+        3392,
+        41500,
+        41173
+      ],
+      "max_one_link_one_bin_abs_entry_exit_difference": [
+        332,
+        321
+      ],
+      "outward_abs_road_delta_s": {
+        "max": 2394.1036418038275,
+        "mean": 37.6636333257224,
+        "min": 0.0,
+        "n": 24744,
+        "p50": 0.8185859225595777,
+        "p95": 179.08716175098743
+      },
+      "outward_both_exited": 24744,
+      "outward_departure_switch_flag_changed": 2562,
+      "outward_enroute_switch_count_changed": 2662,
+      "outward_exit_neither_A_only_B_only_both": [
+        19676,
+        1206,
+        731,
+        24744
+      ],
+      "outward_faster_equal_slower_counts": [
+        8001,
+        10548,
+        6195
+      ],
+      "outward_faster_within_slower_one_second_counts": [
+        6843,
+        12748,
+        5153
+      ],
+      "outward_matched": 46357,
+      "outward_release_to_horizon_completion_delta_s": {
+        "max": 57282.02807867329,
+        "mean": 548.8545115216982,
+        "min": -56283.34211342104,
+        "n": 46357,
+        "p50": 0.0,
+        "p95": 80.44623127188606
+      },
+      "outward_road_delta_s": {
+        "max": 2394.1036418038275,
+        "mean": 0.32685571849800465,
+        "min": -2374.02930999787,
+        "n": 24744,
+        "p50": 0.0,
+        "p95": 60.55017659884834
+      },
+      "sum_link_and_bin_l1_entry_exit_counts": [
+        65991,
+        62249
+      ],
+      "sum_sampled_occupied_link_l1": 120945,
+      "top_final_link_differences_by_column": [
+        [
+          {
+            "A": 83,
+            "B": 0,
+            "cell": 174,
+            "link": "s:g13:18>g14:18|0"
+          },
+          {
+            "A": 0,
+            "B": 80,
+            "cell": 33,
+            "link": "s:g10:18>g11:18|1"
+          },
+          {
+            "A": 73,
+            "B": 0,
+            "cell": 210,
+            "link": "s:g14:18>g15:18|0"
+          },
+          {
+            "A": 2,
+            "B": 73,
+            "cell": 211,
+            "link": "s:g14:18>g15:18|1"
+          },
+          {
+            "A": 76,
+            "B": 14,
+            "cell": 598,
+            "link": "s:g22:28>g23:28|0"
+          }
+        ],
+        [
+          {
+            "A": 0,
+            "B": 373,
+            "cell": 249,
+            "link": "s:g15:18>g15:19|1"
+          },
+          {
+            "A": 0,
+            "B": 198,
+            "cell": 941,
+            "link": "s:g30:18>g30:19|1"
+          },
+          {
+            "A": 0,
+            "B": 138,
+            "cell": 1576,
+            "link": "s:g9:14>g9:15|0"
+          },
+          {
+            "A": 330,
+            "B": 456,
+            "cell": 438,
+            "link": "s:g19:23>g19:24|0"
+          },
+          {
+            "A": 9,
+            "B": 123,
+            "cell": 143,
+            "link": "s:g12:18>g13:18|1"
+          }
+        ],
+        [
+          {
+            "A": 1487,
+            "B": 1084,
+            "cell": 33,
+            "link": "s:g10:18>g11:18|1"
+          },
+          {
+            "A": 4145,
+            "B": 3805,
+            "cell": 753,
+            "link": "s:g26:24>g27:24|1"
+          },
+          {
+            "A": 4221,
+            "B": 3885,
+            "cell": 665,
+            "link": "s:g24:24>g25:24|1"
+          },
+          {
+            "A": 4077,
+            "B": 3741,
+            "cell": 713,
+            "link": "s:g25:24>g26:24|1"
+          },
+          {
+            "A": 4209,
+            "B": 3876,
+            "cell": 801,
+            "link": "s:g27:24>g28:24|1"
+          }
+        ],
+        [
+          {
+            "A": 1487,
+            "B": 1004,
+            "cell": 33,
+            "link": "s:g10:18>g11:18|1"
+          },
+          {
+            "A": 4066,
+            "B": 3726,
+            "cell": 753,
+            "link": "s:g26:24>g27:24|1"
+          },
+          {
+            "A": 4137,
+            "B": 3801,
+            "cell": 665,
+            "link": "s:g24:24>g25:24|1"
+          },
+          {
+            "A": 3987,
+            "B": 3651,
+            "cell": 713,
+            "link": "s:g25:24>g26:24|1"
+          },
+          {
+            "A": 4117,
+            "B": 3784,
+            "cell": 801,
+            "link": "s:g27:24>g28:24|1"
+          }
+        ]
+      ]
+    },
+    "H1_B2_2p5_to_B2_1p25": {
+      "all_car_delta_b_minus_a": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p95": 0.0
+      },
+      "end_link_l1_occupied_pending_cumulative_in_out": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_frame_link_l1_occupied_pending_cumulative_in_out": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_one_link_one_bin_abs_entry_exit_difference": [
+        0,
+        0
+      ],
+      "outward_abs_road_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 25475,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "outward_both_exited": 25475,
+      "outward_departure_switch_flag_changed": 0,
+      "outward_enroute_switch_count_changed": 0,
+      "outward_exit_neither_A_only_B_only_both": [
+        20882,
+        0,
+        0,
+        25475
+      ],
+      "outward_faster_equal_slower_counts": [
+        0,
+        25475,
+        0
+      ],
+      "outward_faster_within_slower_one_second_counts": [
+        0,
+        25475,
+        0
+      ],
+      "outward_matched": 46357,
+      "outward_release_to_horizon_completion_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 46357,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "outward_road_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 25475,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "sum_link_and_bin_l1_entry_exit_counts": [
+        0,
+        0
+      ],
+      "sum_sampled_occupied_link_l1": 0,
+      "top_final_link_differences_by_column": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "H1_B2_5_to_B2_1p25": {
+      "all_car_delta_b_minus_a": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p95": 0.0
+      },
+      "end_link_l1_occupied_pending_cumulative_in_out": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_frame_link_l1_occupied_pending_cumulative_in_out": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_one_link_one_bin_abs_entry_exit_difference": [
+        0,
+        0
+      ],
+      "outward_abs_road_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 25475,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "outward_both_exited": 25475,
+      "outward_departure_switch_flag_changed": 0,
+      "outward_enroute_switch_count_changed": 0,
+      "outward_exit_neither_A_only_B_only_both": [
+        20882,
+        0,
+        0,
+        25475
+      ],
+      "outward_faster_equal_slower_counts": [
+        0,
+        25475,
+        0
+      ],
+      "outward_faster_within_slower_one_second_counts": [
+        0,
+        25475,
+        0
+      ],
+      "outward_matched": 46357,
+      "outward_release_to_horizon_completion_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 46357,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "outward_road_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 25475,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "sum_link_and_bin_l1_entry_exit_counts": [
+        0,
+        0
+      ],
+      "sum_sampled_occupied_link_l1": 0,
+      "top_final_link_differences_by_column": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "H1_B2_5_to_B2_2p5": {
+      "all_car_delta_b_minus_a": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p95": 0.0
+      },
+      "end_link_l1_occupied_pending_cumulative_in_out": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_frame_link_l1_occupied_pending_cumulative_in_out": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_one_link_one_bin_abs_entry_exit_difference": [
+        0,
+        0
+      ],
+      "outward_abs_road_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 25475,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "outward_both_exited": 25475,
+      "outward_departure_switch_flag_changed": 0,
+      "outward_enroute_switch_count_changed": 0,
+      "outward_exit_neither_A_only_B_only_both": [
+        20882,
+        0,
+        0,
+        25475
+      ],
+      "outward_faster_equal_slower_counts": [
+        0,
+        25475,
+        0
+      ],
+      "outward_faster_within_slower_one_second_counts": [
+        0,
+        25475,
+        0
+      ],
+      "outward_matched": 46357,
+      "outward_release_to_horizon_completion_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 46357,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "outward_road_delta_s": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 25475,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "sum_link_and_bin_l1_entry_exit_counts": [
+        0,
+        0
+      ],
+      "sum_sampled_occupied_link_l1": 0,
+      "top_final_link_differences_by_column": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "H1_B3_5_to_B2_5": {
+      "all_car_delta_b_minus_a": {
+        "max": 363.09279659181266,
+        "mean": 57.53382940821467,
+        "p95": 222.78780650763292
+      },
+      "end_link_l1_occupied_pending_cumulative_in_out": [
+        5414,
+        5248,
+        67520,
+        67446
+      ],
+      "max_frame_link_l1_occupied_pending_cumulative_in_out": [
+        5414,
+        5248,
+        67520,
+        67446
+      ],
+      "max_one_link_one_bin_abs_entry_exit_difference": [
+        425,
+        429
+      ],
+      "outward_abs_road_delta_s": {
+        "max": 2483.4737027694937,
+        "mean": 23.492103750311948,
+        "min": 0.0,
+        "n": 22597,
+        "p50": 0.0,
+        "p95": 93.97693449768849
+      },
+      "outward_both_exited": 22597,
+      "outward_departure_switch_flag_changed": 3365,
+      "outward_enroute_switch_count_changed": 3635,
+      "outward_exit_neither_A_only_B_only_both": [
+        20353,
+        529,
+        2878,
+        22597
+      ],
+      "outward_faster_equal_slower_counts": [
+        4420,
+        12490,
+        5687
+      ],
+      "outward_faster_within_slower_one_second_counts": [
+        3478,
+        14344,
+        4775
+      ],
+      "outward_matched": 46357,
+      "outward_release_to_horizon_completion_delta_s": {
+        "max": 57035.1475934027,
+        "mean": -2783.9351298655315,
+        "min": -57403.127016997474,
+        "n": 46357,
+        "p50": 0.0,
+        "p95": 16.772342177690007
+      },
+      "outward_road_delta_s": {
+        "max": 2198.0224968485636,
+        "mean": 4.2095927016867245,
+        "min": -2483.4737027694937,
+        "n": 22597,
+        "p50": 0.0,
+        "p95": 35.37589666302665
+      },
+      "sum_link_and_bin_l1_entry_exit_counts": [
+        103268,
+        99032
+      ],
+      "sum_sampled_occupied_link_l1": 144974,
+      "top_final_link_differences_by_column": [
+        [
+          {
+            "A": 85,
+            "B": 0,
+            "cell": 700,
+            "link": "s:g25:18>g26:18|0"
+          },
+          {
+            "A": 0,
+            "B": 85,
+            "cell": 1062,
+            "link": "s:g33:18>g34:18|0"
+          },
+          {
+            "A": 82,
+            "B": 0,
+            "cell": 652,
+            "link": "s:g24:18>g25:18|0"
+          },
+          {
+            "A": 0,
+            "B": 80,
+            "cell": 33,
+            "link": "s:g10:18>g11:18|1"
+          },
+          {
+            "A": 0,
+            "B": 80,
+            "cell": 142,
+            "link": "s:g12:18>g13:18|0"
+          }
+        ],
+        [
+          {
+            "A": 0,
+            "B": 373,
+            "cell": 249,
+            "link": "s:g15:18>g15:19|1"
+          },
+          {
+            "A": 0,
+            "B": 229,
+            "cell": 580,
+            "link": "s:g22:23>g22:24|0"
+          },
+          {
+            "A": 0,
+            "B": 198,
+            "cell": 941,
+            "link": "s:g30:18>g30:19|1"
+          },
+          {
+            "A": 0,
+            "B": 169,
+            "cell": 425,
+            "link": "s:g19:18>g19:19|1"
+          },
+          {
+            "A": 298,
+            "B": 456,
+            "cell": 438,
+            "link": "s:g19:23>g19:24|0"
+          }
+        ],
+        [
+          {
+            "A": 2525,
+            "B": 3186,
+            "cell": 3,
+            "link": "b:g34:20>g34:22|1"
+          },
+          {
+            "A": 2528,
+            "B": 3162,
+            "cell": 1115,
+            "link": "s:g34:22>g34:23|1"
+          },
+          {
+            "A": 2494,
+            "B": 3120,
+            "cell": 1119,
+            "link": "s:g34:23>g34:24|1"
+          },
+          {
+            "A": 2547,
+            "B": 3135,
+            "cell": 1109,
+            "link": "s:g34:19>g34:20|1"
+          },
+          {
+            "A": 2254,
+            "B": 2781,
+            "cell": 866,
+            "link": "s:g29:18>g30:18|0"
+          }
+        ],
+        [
+          {
+            "A": 2417,
+            "B": 3076,
+            "cell": 3,
+            "link": "b:g34:20>g34:22|1"
+          },
+          {
+            "A": 2472,
+            "B": 3107,
+            "cell": 1115,
+            "link": "s:g34:22>g34:23|1"
+          },
+          {
+            "A": 2437,
+            "B": 3064,
+            "cell": 1119,
+            "link": "s:g34:23>g34:24|1"
+          },
+          {
+            "A": 2489,
+            "B": 3077,
+            "cell": 1109,
+            "link": "s:g34:19>g34:20|1"
+          },
+          {
+            "A": 2254,
+            "B": 2781,
+            "cell": 866,
+            "link": "s:g29:18>g30:18|0"
+          }
+        ]
+      ]
+    }
+  },
+  "method": "Positive differences are B minus A. Nearest rounded index p*(n-1), as in the native producer. Accrued durations are restricted to the simulated day. Future scheduled completions are censored. Outward cars are allocated before the run in identical calendar order; exact (id,leg,orig_tag,origin,destination,release bits) checked within each topology. Endogenous return serial IDs are not paired. All-car and return-arm means/p95/max are marginal distributions.",
+  "units": "seconds per trip; link and bin differences in integer vehicle atoms, 1800-second bins"
+}

@@ -188,7 +188,7 @@ pub fn command(a: &[String]) -> Result<Value> {
             && interval > 0.
             && interval <= 86400.
             && end.fract() == 0.
-            && step.fract() == 0.
+            && (step.fract() == 0. || step == 2.5 || step == 1.25)
             && interval.fract() == 0.
             && end % step == 0.
             && interval % step == 0.,
@@ -380,7 +380,7 @@ pub fn command(a: &[String]) -> Result<Value> {
     geometry["row_fields"] = h["row_fields"].clone();
     geometry["unobserved_digest_times_s"] = json!([]);
     geometry["review"] = json!({"label":a[9],"population":geometry["population"],"physical_step_s":step,"observation_interval_s":interval,
-        "information_refresh_s":if r["route_choice"]["active"]==true {r["route_choice"]["spec"].as_str().and_then(|s|s.split(';').find_map(|v|v.strip_prefix("route_update=").and_then(|t|t.parse::<f64>().ok())))}else{None},"enroute":false,"playback_mode":"sample-and-hold","speed_status":"not_observed",
+        "information_refresh_s":if r["route_choice"]["active"]==true {r["route_choice"]["spec"].as_str().and_then(|s|s.split(';').find_map(|v|v.strip_prefix("route_update=").and_then(|t|t.parse::<f64>().ok())))}else{None},"enroute":r["run_spec"].as_str().is_some_and(|s|s.split(';').any(|field| field=="enroute=on")),"playback_mode":"sample-and-hold","speed_status":"not_observed",
         "sample_origin":"native_committed_state","overlay_link_ids":geometry["overlay_link_ids"],"peak_frame_index":peak,
         "summary":stats,"metric_fields":["density_vehicles_per_km","outflow_vehicles_per_s","inflow_vehicles_per_s"]});
     fs::create_dir_all(out).map_err(|e| e.to_string())?;
@@ -528,22 +528,28 @@ pub fn compare(a: &[String]) -> Result<Value> {
     let bt = arr(&lm["static"]["allowed_turns"])?;
     let dt = arr(&rm["static"]["allowed_turns"])?;
     require(bt.iter().all(|x| dt.contains(x)), "old legal turns removed")?;
-    require(
-        l["vehicles"]["offered"] == r["vehicles"]["offered"]
-            && l["persons"]["requested"] == r["persons"]["requested"],
-        "same demand ledgers differ",
-    )?;
+    let adaptive = l["run_spec"].as_str().is_some_and(|s| s.split(';').any(|x| x.starts_with("adaptive=")));
+    let offered_equal = l["vehicles"]["offered"] == r["vehicles"]["offered"];
+    // In the adaptive experiment a completed outward trip schedules its return. Bus and
+    // freight continuation offers are likewise receiver outcomes of the fixed calendar.
+    require(l["persons"]["requested"] == r["persons"]["requested"]
+        && (adaptive || offered_equal), "same demand ledgers differ")?;
     let mut effects = serde_json::Map::new();
     for key in ["outward_mean_s", "outward_p95_s", "outward_max_s"] {
         let b = f(&l["stats"][key])?;
         let d = f(&r["stats"][key])?;
         effects.insert(key.into(),json!({"baseline":b,"detour":d,"difference_s":d-b,"relative_difference":if b!=0.{Some((d-b)/b)}else{None}}));
     }
-    let v = json!({"schema":"metroflow_q05_review_comparison_v1","status":"VERIFIED_MATCHED_PAIR","calendar_exactly_equal":true,
+    let mut v = json!({"schema":"metroflow_q05_review_comparison_v1","status":"VERIFIED_MATCHED_PAIR","calendar_exactly_equal":true,
         "multimodal_physical_inputs_equal":true,"physical_and_route_spec_equal_except_bound_mm_identity":true,
         "base_city_exactly_equal":l["inputs"]["city"]["sha256"]==r["inputs"]["city"]["sha256"],"changed_static_fields":changed,
         "added_link":rm["static"]["link_ids"].as_array().unwrap().last(),"arms":{"baseline":l,"detour":r},
-        "travel_time_effects":effects,"interpretation":"Fixed OD and departures; reactive departure-only choice. Mean and tail outcomes are distinct; this experiment is not a Braess-paradox proof."});
+        "travel_time_effects":effects,"interpretation":if l["run_spec"].as_str().is_some_and(|s| s.split(';').any(|v| v=="enroute=on")) { "Fixed OD and departures; en-route choice enabled. Mean and tail outcomes are reported separately." } else { "Fixed OD and departures; reactive departure-only choice. Mean and tail outcomes are distinct; this experiment is not a Braess-paradox proof." }});
+    if adaptive {
+        v["interpretation"] = json!("The exogenous OD/calendar and requested person legs match. Vehicle offers include return trips and service continuations triggered by earlier outcomes. Completed-trip statistics use each arm's own denominator.");
+        v["realized_vehicle_offers"] = json!({"equal":offered_equal,
+            "baseline":l["vehicles"]["offered"],"detour":r["vehicles"]["offered"]});
+    }
     write_json(Path::new(&a[4]), &v)?;
     Ok(v)
 }

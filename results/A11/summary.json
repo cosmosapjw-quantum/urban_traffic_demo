@@ -1,0 +1,2405 @@
+{
+  "B2_minus_control": {
+    "H0": [
+      {
+        "control": "A11_M_H0_B0_PS7_DT5",
+        "delta_mean_outward_s": -397.0559636574644,
+        "delta_p95_outward_s": -2479.243761421254,
+        "delta_person_unfinished": 13556.0,
+        "treatment": "A11_M_H0_B2_PS7_DT5"
+      },
+      {
+        "control": "A11_M_H0_B1_PS7_DT5",
+        "delta_mean_outward_s": 1.787586707553487,
+        "delta_p95_outward_s": -41.06915111874696,
+        "delta_person_unfinished": -366.0,
+        "treatment": "A11_M_H0_B2_PS7_DT5"
+      },
+      {
+        "control": "A11_M_H0_B3_PS7_DT5",
+        "delta_mean_outward_s": -53.19052974911699,
+        "delta_p95_outward_s": -358.86594903287914,
+        "delta_person_unfinished": 1754.0,
+        "treatment": "A11_M_H0_B2_PS7_DT5"
+      }
+    ],
+    "H1": [
+      {
+        "control": "A11_M_H1_B0_PS7_DT5",
+        "delta_mean_outward_s": -294.49535134080065,
+        "delta_p95_outward_s": -2234.6492542579144,
+        "delta_person_unfinished": 886.0,
+        "treatment": "A11_M_H1_B2_PS7_DT5"
+      },
+      {
+        "control": "A11_M_H1_B1_PS7_DT5",
+        "delta_mean_outward_s": 5.20182172961097,
+        "delta_p95_outward_s": 22.21707852369218,
+        "delta_person_unfinished": 1002.0,
+        "treatment": "A11_M_H1_B2_PS7_DT5"
+      },
+      {
+        "control": "A11_M_H1_B3_PS7_DT5",
+        "delta_mean_outward_s": 67.93885852191477,
+        "delta_p95_outward_s": 240.95559264076292,
+        "delta_person_unfinished": -3022.0,
+        "treatment": "A11_M_H1_B2_PS7_DT5"
+      }
+    ]
+  },
+  "B2_step_refinement": [
+    {
+      "coarse": "A11_M_H0_B2_PS7_DT5",
+      "fine": "A11_M_H0_B2_PS7_DT2p5",
+      "fine_minus_coarse": {
+        "mean_outward_s": 0.0,
+        "p95_outward_s": 0.0,
+        "person_unfinished": 0.0
+      }
+    },
+    {
+      "coarse": "A11_M_H0_B2_PS7_DT2p5",
+      "fine": "A11_M_H0_B2_PS7_DT1p25",
+      "fine_minus_coarse": {
+        "mean_outward_s": 0.0,
+        "p95_outward_s": 0.0,
+        "person_unfinished": 0.0
+      }
+    },
+    {
+      "coarse": "A11_M_H1_B2_PS7_DT5",
+      "fine": "A11_M_H1_B2_PS7_DT2p5",
+      "fine_minus_coarse": {
+        "mean_outward_s": 0.0,
+        "p95_outward_s": 0.0,
+        "person_unfinished": 0.0
+      }
+    },
+    {
+      "coarse": "A11_M_H1_B2_PS7_DT2p5",
+      "fine": "A11_M_H1_B2_PS7_DT1p25",
+      "fine_minus_coarse": {
+        "mean_outward_s": 0.0,
+        "p95_outward_s": 0.0,
+        "person_unfinished": 0.0
+      }
+    }
+  ],
+  "cells": {
+    "A11_L_H0_B0_E1": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 25575,
+          "max": 13811.488694713153,
+          "mean": 1000.7786527040334,
+          "p50": 588.269572485322,
+          "p95": 3780.3019113672744
+        },
+        "return_release_to_completion": {
+          "count": 1607,
+          "max": 1414.284707875071,
+          "mean": 396.9522125293498,
+          "p50": 370.0666395019507,
+          "p95": 703.1991060404034
+        },
+        "road_offer_to_exit": {
+          "count": 27182,
+          "max": 13569.40111765408,
+          "mean": 712.1796398837815,
+          "p50": 321.25409242819296,
+          "p95": 3235.156034457701
+        }
+      },
+      "cargo_kg": {
+        "delivered": 106.35000000000001,
+        "requested": 998.825
+      },
+      "final_state_sha256": "c60cfc2739e68e1cffc1bb3046fb9bb9510ac9a5b5fded373a82a376a2c94c06",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76128,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 655384576,
+      "persons": {
+        "completed": [
+          34000,
+          1632,
+          0,
+          934
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          89921,
+          1632,
+          0,
+          2679
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 44750,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            41344,
+            29791,
+            0,
+            0,
+            0
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 71932,
+        "counters": {
+          "car_departures_seen": 71135,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 71135,
+          "departure_switches": 29791,
+          "enroute_blocked_by_limits": 0,
+          "enroute_evaluations": 0,
+          "enroute_switches": 0,
+          "fifo_snapshot_violations": 1206,
+          "routes_created": 14279,
+          "settled_labels": 38575362,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 14279,
+        "fifo_snapshot_violations": 1206,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 6232.944706415941,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.4141550353111272,
+        "trips_switched": 29791,
+        "trips_switched_at_departure": 29791,
+        "trips_switched_en_route": 0
+      },
+      "selected_probe_forecast": {
+        "censored": 12,
+        "mean_absolute_residual_s": 355.8476816556079,
+        "mean_residual_s": 355.8476816556079,
+        "observed": 3,
+        "recorded": 15,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 29791,
+        "outward_max_s": 13811.488694713153,
+        "outward_mean_s": 1000.7786527040334,
+        "outward_p95_s": 3780.3019113672744,
+        "person_completed_total": 36566,
+        "person_released_unfinished_total": 57666,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 84632,
+        "person_unreleased_total": 26966,
+        "population": 103000,
+        "vehicle_completed_total": 33826,
+        "vehicle_offered_total": 79089
+      },
+      "step_s": 5.0,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          27182,
+          58,
+          6586
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          71932,
+          77,
+          7080
+        ],
+        "on_road": 18891,
+        "pending_entry": 26372,
+        "trips_created": 79089
+      },
+      "wall_s": 895.09
+    },
+    "A11_L_H0_B2_E1": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 15926,
+          "max": 4129.681099017242,
+          "mean": 603.722689046569,
+          "p50": 518.5033683918991,
+          "p95": 1301.0581499460204
+        },
+        "return_release_to_completion": {
+          "count": 691,
+          "max": 856.2884521462402,
+          "mean": 325.0649949177805,
+          "p50": 303.4080126116314,
+          "p95": 568.634279026126
+        },
+        "road_offer_to_exit": {
+          "count": 16617,
+          "max": 3887.6960825269744,
+          "mean": 363.11448156021584,
+          "p50": 261.44669098152735,
+          "p95": 1052.2711727534042
+        }
+      },
+      "cargo_kg": {
+        "delivered": 2.625,
+        "requested": 998.825
+      },
+      "final_state_sha256": "d85d6775748be74d9d20c7fbbea7f8885249cb212728b1ec5c3d692f2a2fe55d",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76128,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 655650816,
+      "persons": {
+        "completed": [
+          20754,
+          1632,
+          0,
+          624
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          77832,
+          1632,
+          0,
+          2360
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 45666,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            79624,
+            29530,
+            14,
+            0,
+            286600
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 62283,
+        "counters": {
+          "car_departures_seen": 61536,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 61536,
+          "departure_switches": 27738,
+          "enroute_blocked_by_limits": 286600,
+          "enroute_evaluations": 47632,
+          "enroute_switches": 1792,
+          "fifo_snapshot_violations": 110,
+          "routes_created": 15931,
+          "settled_labels": 53959424,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 15931,
+        "fifo_snapshot_violations": 110,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 549.8704858386349,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.4667565788417385,
+        "trips_switched": 29071,
+        "trips_switched_at_departure": 27738,
+        "trips_switched_en_route": 1485
+      },
+      "selected_probe_forecast": {
+        "censored": 13,
+        "mean_absolute_residual_s": 339.12976555437854,
+        "mean_residual_s": 339.12976555437854,
+        "observed": 3,
+        "recorded": 16,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 27738,
+        "outward_max_s": 4129.681099017242,
+        "outward_mean_s": 603.722689046569,
+        "outward_p95_s": 1301.0581499460204,
+        "person_completed_total": 23010,
+        "person_released_unfinished_total": 58814,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 98188,
+        "person_unreleased_total": 39374,
+        "population": 103000,
+        "vehicle_completed_total": 22202,
+        "vehicle_offered_total": 68471
+      },
+      "step_s": 5.0,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          16617,
+          8,
+          5577
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          62283,
+          28,
+          6160
+        ],
+        "on_road": 20291,
+        "pending_entry": 25978,
+        "trips_created": 68471
+      },
+      "wall_s": 907.16
+    },
+    "A11_M_H0_B0_PS7_DT5": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 25575,
+          "max": 13811.488694713153,
+          "mean": 1000.7786527040334,
+          "p50": 588.269572485322,
+          "p95": 3780.3019113672744
+        },
+        "return_release_to_completion": {
+          "count": 1607,
+          "max": 1414.284707875071,
+          "mean": 396.9522125293498,
+          "p50": 370.0666395019507,
+          "p95": 703.1991060404034
+        },
+        "road_offer_to_exit": {
+          "count": 27182,
+          "max": 13569.40111765408,
+          "mean": 712.1796398837815,
+          "p50": 321.25409242819296,
+          "p95": 3235.156034457701
+        }
+      },
+      "cargo_kg": {
+        "delivered": 106.35000000000001,
+        "requested": 998.825
+      },
+      "final_state_sha256": "c60cfc2739e68e1cffc1bb3046fb9bb9510ac9a5b5fded373a82a376a2c94c06",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76128,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 654929920,
+      "persons": {
+        "completed": [
+          34000,
+          1632,
+          0,
+          934
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          89921,
+          1632,
+          0,
+          2679
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 44750,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            41344,
+            29791,
+            0,
+            0,
+            0
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 71932,
+        "counters": {
+          "car_departures_seen": 71135,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 71135,
+          "departure_switches": 29791,
+          "enroute_blocked_by_limits": 0,
+          "enroute_evaluations": 0,
+          "enroute_switches": 0,
+          "fifo_snapshot_violations": 1206,
+          "routes_created": 14279,
+          "settled_labels": 38575362,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 14279,
+        "fifo_snapshot_violations": 1206,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 6232.944706415941,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.4141550353111272,
+        "trips_switched": 29791,
+        "trips_switched_at_departure": 29791,
+        "trips_switched_en_route": 0
+      },
+      "selected_probe_forecast": {
+        "censored": 12,
+        "mean_absolute_residual_s": 355.8476816556079,
+        "mean_residual_s": 355.8476816556079,
+        "observed": 3,
+        "recorded": 15,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 29791,
+        "outward_max_s": 13811.488694713153,
+        "outward_mean_s": 1000.7786527040334,
+        "outward_p95_s": 3780.3019113672744,
+        "person_completed_total": 36566,
+        "person_released_unfinished_total": 57666,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 84632,
+        "person_unreleased_total": 26966,
+        "population": 103000,
+        "vehicle_completed_total": 33826,
+        "vehicle_offered_total": 79089
+      },
+      "step_s": 5.0,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          27182,
+          58,
+          6586
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          71932,
+          77,
+          7080
+        ],
+        "on_road": 18891,
+        "pending_entry": 26372,
+        "trips_created": 79089
+      },
+      "wall_s": 1237.34
+    },
+    "A11_M_H0_B1_PS7_DT5": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 15673,
+          "max": 4369.144314188488,
+          "mean": 601.9351023390155,
+          "p50": 516.5582695613557,
+          "p95": 1342.1273010647674
+        },
+        "return_release_to_completion": {
+          "count": 719,
+          "max": 856.2884521462402,
+          "mean": 327.067781622635,
+          "p50": 306.72858625360095,
+          "p95": 568.634279026126
+        },
+        "road_offer_to_exit": {
+          "count": 16392,
+          "max": 3910.281167024885,
+          "mean": 361.49133605681493,
+          "p50": 259.05795896034397,
+          "p95": 1094.1762593209787
+        }
+      },
+      "cargo_kg": {
+        "delivered": 1.5750000000000002,
+        "requested": 998.825
+      },
+      "final_state_sha256": "8dfec3c153b3a0cf97b19fb50cdcf42fc2294084f2180bb536849704b218d26a",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76128,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 654798848,
+      "persons": {
+        "completed": [
+          20442,
+          1632,
+          0,
+          570
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          77495,
+          1632,
+          0,
+          2309
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 45638,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            77732,
+            30044,
+            12,
+            0,
+            281979
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 62030,
+        "counters": {
+          "car_departures_seen": 61285,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 61285,
+          "departure_switches": 28514,
+          "enroute_blocked_by_limits": 281979,
+          "enroute_evaluations": 46503,
+          "enroute_switches": 1530,
+          "fifo_snapshot_violations": 107,
+          "routes_created": 15876,
+          "settled_labels": 53578612,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 15876,
+        "fifo_snapshot_violations": 107,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 549.8704858386349,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=instant;activity_tau=0;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.47891342898597455,
+        "trips_switched": 29707,
+        "trips_switched_at_departure": 28514,
+        "trips_switched_en_route": 1318
+      },
+      "selected_probe_forecast": {
+        "censored": 14,
+        "mean_absolute_residual_s": 520.2101270212861,
+        "mean_residual_s": 520.2101270212861,
+        "observed": 2,
+        "recorded": 16,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 28514,
+        "outward_max_s": 4369.144314188488,
+        "outward_mean_s": 601.9351023390155,
+        "outward_p95_s": 1342.1273010647674,
+        "person_completed_total": 22644,
+        "person_released_unfinished_total": 58792,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 98554,
+        "person_unreleased_total": 39762,
+        "population": 103000,
+        "vehicle_completed_total": 21898,
+        "vehicle_offered_total": 68143
+      },
+      "step_s": 5.0,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          16392,
+          4,
+          5502
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          62030,
+          24,
+          6089
+        ],
+        "on_road": 20012,
+        "pending_entry": 26233,
+        "trips_created": 68143
+      },
+      "wall_s": 1259.69
+    },
+    "A11_M_H0_B2_PS7_DT1p25": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 15926,
+          "max": 4129.681099017242,
+          "mean": 603.722689046569,
+          "p50": 518.5033683918991,
+          "p95": 1301.0581499460204
+        },
+        "return_release_to_completion": {
+          "count": 691,
+          "max": 856.2884521462402,
+          "mean": 325.0649949177805,
+          "p50": 303.4080126116314,
+          "p95": 568.634279026126
+        },
+        "road_offer_to_exit": {
+          "count": 16617,
+          "max": 3887.6960825269744,
+          "mean": 363.11448156021584,
+          "p50": 261.44669098152735,
+          "p95": 1052.2711727534042
+        }
+      },
+      "cargo_kg": {
+        "delivered": 2.625,
+        "requested": 998.825
+      },
+      "final_state_sha256": "1c9bc1fc05db82318be9e60376edcfdb8260389e29426b27baa2bfd6bcb9afcf",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76128,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 654917632,
+      "persons": {
+        "completed": [
+          20754,
+          1632,
+          0,
+          624
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          77832,
+          1632,
+          0,
+          2360
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 45666,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            79624,
+            29530,
+            14,
+            0,
+            286600
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 62283,
+        "counters": {
+          "car_departures_seen": 61536,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 61536,
+          "departure_switches": 27738,
+          "enroute_blocked_by_limits": 286600,
+          "enroute_evaluations": 47632,
+          "enroute_switches": 1792,
+          "fifo_snapshot_violations": 110,
+          "routes_created": 15931,
+          "settled_labels": 53959424,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 15931,
+        "fifo_snapshot_violations": 110,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 549.8704858386349,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.4667565788417385,
+        "trips_switched": 29071,
+        "trips_switched_at_departure": 27738,
+        "trips_switched_en_route": 1485
+      },
+      "selected_probe_forecast": {
+        "censored": 13,
+        "mean_absolute_residual_s": 339.12976555437854,
+        "mean_residual_s": 339.12976555437854,
+        "observed": 3,
+        "recorded": 16,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 27738,
+        "outward_max_s": 4129.681099017242,
+        "outward_mean_s": 603.722689046569,
+        "outward_p95_s": 1301.0581499460204,
+        "person_completed_total": 23010,
+        "person_released_unfinished_total": 58814,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 98188,
+        "person_unreleased_total": 39374,
+        "population": 103000,
+        "vehicle_completed_total": 22202,
+        "vehicle_offered_total": 68471
+      },
+      "step_s": 1.25,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          16617,
+          8,
+          5577
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          62283,
+          28,
+          6160
+        ],
+        "on_road": 20291,
+        "pending_entry": 25978,
+        "trips_created": 68471
+      },
+      "wall_s": 1411.28
+    },
+    "A11_M_H0_B2_PS7_DT2p5": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 15926,
+          "max": 4129.681099017242,
+          "mean": 603.722689046569,
+          "p50": 518.5033683918991,
+          "p95": 1301.0581499460204
+        },
+        "return_release_to_completion": {
+          "count": 691,
+          "max": 856.2884521462402,
+          "mean": 325.0649949177805,
+          "p50": 303.4080126116314,
+          "p95": 568.634279026126
+        },
+        "road_offer_to_exit": {
+          "count": 16617,
+          "max": 3887.6960825269744,
+          "mean": 363.11448156021584,
+          "p50": 261.44669098152735,
+          "p95": 1052.2711727534042
+        }
+      },
+      "cargo_kg": {
+        "delivered": 2.625,
+        "requested": 998.825
+      },
+      "final_state_sha256": "5cf178b87022284cffb2ca88c1ba91633d04df5df382ab0eedce63aa87de1a06",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76128,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 655179776,
+      "persons": {
+        "completed": [
+          20754,
+          1632,
+          0,
+          624
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          77832,
+          1632,
+          0,
+          2360
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 45666,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            79624,
+            29530,
+            14,
+            0,
+            286600
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 62283,
+        "counters": {
+          "car_departures_seen": 61536,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 61536,
+          "departure_switches": 27738,
+          "enroute_blocked_by_limits": 286600,
+          "enroute_evaluations": 47632,
+          "enroute_switches": 1792,
+          "fifo_snapshot_violations": 110,
+          "routes_created": 15931,
+          "settled_labels": 53959424,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 15931,
+        "fifo_snapshot_violations": 110,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 549.8704858386349,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.4667565788417385,
+        "trips_switched": 29071,
+        "trips_switched_at_departure": 27738,
+        "trips_switched_en_route": 1485
+      },
+      "selected_probe_forecast": {
+        "censored": 13,
+        "mean_absolute_residual_s": 339.12976555437854,
+        "mean_residual_s": 339.12976555437854,
+        "observed": 3,
+        "recorded": 16,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 27738,
+        "outward_max_s": 4129.681099017242,
+        "outward_mean_s": 603.722689046569,
+        "outward_p95_s": 1301.0581499460204,
+        "person_completed_total": 23010,
+        "person_released_unfinished_total": 58814,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 98188,
+        "person_unreleased_total": 39374,
+        "population": 103000,
+        "vehicle_completed_total": 22202,
+        "vehicle_offered_total": 68471
+      },
+      "step_s": 2.5,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          16617,
+          8,
+          5577
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          62283,
+          28,
+          6160
+        ],
+        "on_road": 20291,
+        "pending_entry": 25978,
+        "trips_created": 68471
+      },
+      "wall_s": 1290.14
+    },
+    "A11_M_H0_B2_PS7_DT5": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 15926,
+          "max": 4129.681099017242,
+          "mean": 603.722689046569,
+          "p50": 518.5033683918991,
+          "p95": 1301.0581499460204
+        },
+        "return_release_to_completion": {
+          "count": 691,
+          "max": 856.2884521462402,
+          "mean": 325.0649949177805,
+          "p50": 303.4080126116314,
+          "p95": 568.634279026126
+        },
+        "road_offer_to_exit": {
+          "count": 16617,
+          "max": 3887.6960825269744,
+          "mean": 363.11448156021584,
+          "p50": 261.44669098152735,
+          "p95": 1052.2711727534042
+        }
+      },
+      "cargo_kg": {
+        "delivered": 2.625,
+        "requested": 998.825
+      },
+      "final_state_sha256": "d85d6775748be74d9d20c7fbbea7f8885249cb212728b1ec5c3d692f2a2fe55d",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76128,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 654397440,
+      "persons": {
+        "completed": [
+          20754,
+          1632,
+          0,
+          624
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          77832,
+          1632,
+          0,
+          2360
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 45666,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            79624,
+            29530,
+            14,
+            0,
+            286600
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 62283,
+        "counters": {
+          "car_departures_seen": 61536,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 61536,
+          "departure_switches": 27738,
+          "enroute_blocked_by_limits": 286600,
+          "enroute_evaluations": 47632,
+          "enroute_switches": 1792,
+          "fifo_snapshot_violations": 110,
+          "routes_created": 15931,
+          "settled_labels": 53959424,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 15931,
+        "fifo_snapshot_violations": 110,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 549.8704858386349,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.4667565788417385,
+        "trips_switched": 29071,
+        "trips_switched_at_departure": 27738,
+        "trips_switched_en_route": 1485
+      },
+      "selected_probe_forecast": {
+        "censored": 13,
+        "mean_absolute_residual_s": 339.12976555437854,
+        "mean_residual_s": 339.12976555437854,
+        "observed": 3,
+        "recorded": 16,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 27738,
+        "outward_max_s": 4129.681099017242,
+        "outward_mean_s": 603.722689046569,
+        "outward_p95_s": 1301.0581499460204,
+        "person_completed_total": 23010,
+        "person_released_unfinished_total": 58814,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 98188,
+        "person_unreleased_total": 39374,
+        "population": 103000,
+        "vehicle_completed_total": 22202,
+        "vehicle_offered_total": 68471
+      },
+      "step_s": 5.0,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          16617,
+          8,
+          5577
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          62283,
+          28,
+          6160
+        ],
+        "on_road": 20291,
+        "pending_entry": 25978,
+        "trips_created": 68471
+      },
+      "wall_s": 1270.02
+    },
+    "A11_M_H0_B3_PS7_DT5": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 17206,
+          "max": 5538.185635790705,
+          "mean": 656.913218795686,
+          "p50": 532.2237237800618,
+          "p95": 1659.9240989788996
+        },
+        "return_release_to_completion": {
+          "count": 778,
+          "max": 867.5993123410735,
+          "mean": 331.45266008318157,
+          "p50": 308.9899964897195,
+          "p95": 578.1989903595968
+        },
+        "road_offer_to_exit": {
+          "count": 17984,
+          "max": 5259.303599164781,
+          "mean": 409.3297109788642,
+          "p50": 269.9086260601107,
+          "p95": 1397.9556262603255
+        }
+      },
+      "cargo_kg": {
+        "delivered": 2.625,
+        "requested": 998.825
+      },
+      "final_state_sha256": "780db2762ef7efe1f3512454c792bef987316d540865e53dc309e7a53f4c0abc",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76128,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 655249408,
+      "persons": {
+        "completed": [
+          22457,
+          1632,
+          0,
+          675
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          79435,
+          1632,
+          0,
+          2412
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 45579,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            85296,
+            29993,
+            36,
+            0,
+            314741
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 63563,
+        "counters": {
+          "car_departures_seen": 62809,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 62809,
+          "departure_switches": 27155,
+          "enroute_blocked_by_limits": 314741,
+          "enroute_evaluations": 52516,
+          "enroute_switches": 2838,
+          "fifo_snapshot_violations": 215,
+          "routes_created": 17004,
+          "settled_labels": 56812466,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 17004,
+        "fifo_snapshot_violations": 215,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 549.8704858386349,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=frozen;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.45710554882557464,
+        "trips_switched": 29055,
+        "trips_switched_at_departure": 27155,
+        "trips_switched_en_route": 2195
+      },
+      "selected_probe_forecast": {
+        "censored": 14,
+        "mean_absolute_residual_s": 410.3723555055285,
+        "mean_residual_s": 98.3222928260393,
+        "observed": 4,
+        "recorded": 18,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 27155,
+        "outward_max_s": 5538.185635790705,
+        "outward_mean_s": 656.913218795686,
+        "outward_p95_s": 1659.9240989788996,
+        "person_completed_total": 24764,
+        "person_released_unfinished_total": 58715,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 96434,
+        "person_unreleased_total": 37719,
+        "population": 103000,
+        "vehicle_completed_total": 23702,
+        "vehicle_offered_total": 69882
+      },
+      "step_s": 5.0,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          17984,
+          8,
+          5710
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          63563,
+          28,
+          6291
+        ],
+        "on_road": 20581,
+        "pending_entry": 25599,
+        "trips_created": 69882
+      },
+      "wall_s": 1322.68
+    },
+    "A11_M_H1_B0_PS7_DT5": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 25723,
+          "max": 13937.166601076096,
+          "mean": 1043.4739357643182,
+          "p50": 589.5936580583366,
+          "p95": 4183.854701434575
+        },
+        "return_release_to_completion": {
+          "count": 1560,
+          "max": 1414.284707875071,
+          "mean": 396.61180364234724,
+          "p50": 369.5113172186466,
+          "p95": 708.6712435476438
+        },
+        "road_offer_to_exit": {
+          "count": 27283,
+          "max": 13433.938496725277,
+          "mean": 752.603880248346,
+          "p50": 323.3589433939014,
+          "p95": 3612.800642000191
+        }
+      },
+      "cargo_kg": {
+        "delivered": 99.99,
+        "requested": 998.825
+      },
+      "final_state_sha256": "c2654021d4e365b3e3d7078c744fa16b3658cbf5adc78416ee17edfdaec3fe43",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76176,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 655323136,
+      "persons": {
+        "completed": [
+          34129,
+          1632,
+          0,
+          923
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          90110,
+          1632,
+          0,
+          2668
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 44797,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            41527,
+            29752,
+            0,
+            0,
+            0
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 72080,
+        "counters": {
+          "car_departures_seen": 71279,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 71279,
+          "departure_switches": 29752,
+          "enroute_blocked_by_limits": 0,
+          "enroute_evaluations": 0,
+          "enroute_switches": 0,
+          "fifo_snapshot_violations": 1401,
+          "routes_created": 14380,
+          "settled_labels": 38555014,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 14380,
+        "fifo_snapshot_violations": 1401,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 5077.8963011554,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.4127635960044395,
+        "trips_switched": 29752,
+        "trips_switched_at_departure": 29752,
+        "trips_switched_en_route": 0
+      },
+      "selected_probe_forecast": {
+        "censored": 12,
+        "mean_absolute_residual_s": 16.8299107185303,
+        "mean_residual_s": 16.514734034203382,
+        "observed": 3,
+        "recorded": 15,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 29752,
+        "outward_max_s": 13937.166601076096,
+        "outward_mean_s": 1043.4739357643182,
+        "outward_p95_s": 4183.854701434575,
+        "person_completed_total": 36684,
+        "person_released_unfinished_total": 57726,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 84514,
+        "person_unreleased_total": 26788,
+        "population": 103000,
+        "vehicle_completed_total": 33896,
+        "vehicle_offered_total": 79207
+      },
+      "step_s": 5.0,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          27283,
+          54,
+          6559
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          72080,
+          73,
+          7054
+        ],
+        "on_road": 19529,
+        "pending_entry": 25782,
+        "trips_created": 79207
+      },
+      "wall_s": 1258.67
+    },
+    "A11_M_H1_B1_PS7_DT5": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 25950,
+          "max": 5139.627126398165,
+          "mean": 743.7767626939066,
+          "p50": 599.6704155749794,
+          "p95": 1926.9883686529683
+        },
+        "return_release_to_completion": {
+          "count": 1505,
+          "max": 946.8141119573993,
+          "mean": 385.8951247038654,
+          "p50": 366.041819260834,
+          "p95": 673.9461405527691
+        },
+        "road_offer_to_exit": {
+          "count": 27455,
+          "max": 4832.791407422024,
+          "mean": 472.3488646530174,
+          "p50": 323.6912249746347,
+          "p95": 1622.3409378542055
+        }
+      },
+      "cargo_kg": {
+        "delivered": 9.119999999999997,
+        "requested": 998.825
+      },
+      "final_state_sha256": "c02dd8725ee27ac498d38385019d4033a70f9e88b0c9e0b064d9270aaa3dc59e",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76176,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 655843328,
+      "persons": {
+        "completed": [
+          34250,
+          1632,
+          0,
+          918
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          90303,
+          1632,
+          0,
+          2639
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 44852,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            109137,
+            35413,
+            71,
+            0,
+            460729
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 72307,
+        "counters": {
+          "car_departures_seen": 71512,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 71512,
+          "departure_switches": 28530,
+          "enroute_blocked_by_limits": 460729,
+          "enroute_evaluations": 73109,
+          "enroute_switches": 6883,
+          "fifo_snapshot_violations": 617,
+          "routes_created": 21607,
+          "settled_labels": 68499023,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 21607,
+        "fifo_snapshot_violations": 617,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 450.2473880399658,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=instant;activity_tau=0;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.456318198791265,
+        "trips_switched": 32995,
+        "trips_switched_at_departure": 28530,
+        "trips_switched_en_route": 5404
+      },
+      "selected_probe_forecast": {
+        "censored": 11,
+        "mean_absolute_residual_s": 151.70639924466272,
+        "mean_residual_s": -86.61946342972078,
+        "observed": 7,
+        "recorded": 18,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 28530,
+        "outward_max_s": 5139.627126398165,
+        "outward_mean_s": 743.7767626939066,
+        "outward_p95_s": 1926.9883686529683,
+        "person_completed_total": 36800,
+        "person_released_unfinished_total": 57774,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 84398,
+        "person_unreleased_total": 26624,
+        "population": 103000,
+        "vehicle_completed_total": 34033,
+        "vehicle_offered_total": 79450
+      },
+      "step_s": 5.0,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          27455,
+          14,
+          6564
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          72307,
+          34,
+          7109
+        ],
+        "on_road": 20144,
+        "pending_entry": 25273,
+        "trips_created": 79450
+      },
+      "wall_s": 1483.68
+    },
+    "A11_M_H1_B2_PS7_DT1p25": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 25475,
+          "max": 4911.840649459329,
+          "mean": 748.9785844235175,
+          "p50": 600.8766016271002,
+          "p95": 1949.2054471766605
+        },
+        "return_release_to_completion": {
+          "count": 1176,
+          "max": 921.5849578194466,
+          "mean": 369.2208952912144,
+          "p50": 337.66744076235045,
+          "p95": 674.0009481875168
+        },
+        "road_offer_to_exit": {
+          "count": 26651,
+          "max": 4677.467959447593,
+          "mean": 480.8767550565263,
+          "p50": 329.02496639384844,
+          "p95": 1654.371948752665
+        }
+      },
+      "cargo_kg": {
+        "delivered": 9.119999999999997,
+        "requested": 998.825
+      },
+      "final_state_sha256": "04496459ce2ab9ac3d5af364a565722f6f83f0b26e8f42df37f7e738bac90985",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76176,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 654438400,
+      "persons": {
+        "completed": [
+          33249,
+          1632,
+          0,
+          917
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          89720,
+          1632,
+          0,
+          2638
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 45181,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            106181,
+            35671,
+            68,
+            0,
+            442061
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 71832,
+        "counters": {
+          "car_departures_seen": 71026,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 71026,
+          "departure_switches": 28734,
+          "enroute_blocked_by_limits": 442061,
+          "enroute_evaluations": 70894,
+          "enroute_switches": 6937,
+          "fifo_snapshot_violations": 686,
+          "routes_created": 21412,
+          "settled_labels": 67461886,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 21412,
+        "fifo_snapshot_violations": 686,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 477.5411645543662,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.4609644726584252,
+        "trips_switched": 33112,
+        "trips_switched_at_departure": 28734,
+        "trips_switched_en_route": 5140
+      },
+      "selected_probe_forecast": {
+        "censored": 12,
+        "mean_absolute_residual_s": 222.46446681463712,
+        "mean_residual_s": 222.275360804041,
+        "observed": 5,
+        "recorded": 17,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 28734,
+        "outward_max_s": 4911.840649459329,
+        "outward_mean_s": 748.9785844235175,
+        "outward_p95_s": 1949.2054471766605,
+        "person_completed_total": 35798,
+        "person_released_unfinished_total": 58192,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 85400,
+        "person_unreleased_total": 27208,
+        "population": 103000,
+        "vehicle_completed_total": 33187,
+        "vehicle_offered_total": 78938
+      },
+      "step_s": 1.25,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          26651,
+          14,
+          6522
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          71832,
+          34,
+          7072
+        ],
+        "on_road": 19338,
+        "pending_entry": 26413,
+        "trips_created": 78938
+      },
+      "wall_s": 1581.72
+    },
+    "A11_M_H1_B2_PS7_DT2p5": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 25475,
+          "max": 4911.840649459329,
+          "mean": 748.9785844235175,
+          "p50": 600.8766016271002,
+          "p95": 1949.2054471766605
+        },
+        "return_release_to_completion": {
+          "count": 1176,
+          "max": 921.5849578194466,
+          "mean": 369.2208952912144,
+          "p50": 337.66744076235045,
+          "p95": 674.0009481875168
+        },
+        "road_offer_to_exit": {
+          "count": 26651,
+          "max": 4677.467959447593,
+          "mean": 480.8767550565263,
+          "p50": 329.02496639384844,
+          "p95": 1654.371948752665
+        }
+      },
+      "cargo_kg": {
+        "delivered": 9.119999999999997,
+        "requested": 998.825
+      },
+      "final_state_sha256": "983502f35057ed5177d33700133624dc32b4c353a8ac1b44dca97f5b23bec93f",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76176,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 655446016,
+      "persons": {
+        "completed": [
+          33249,
+          1632,
+          0,
+          917
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          89720,
+          1632,
+          0,
+          2638
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 45181,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            106181,
+            35671,
+            68,
+            0,
+            442061
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 71832,
+        "counters": {
+          "car_departures_seen": 71026,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 71026,
+          "departure_switches": 28734,
+          "enroute_blocked_by_limits": 442061,
+          "enroute_evaluations": 70894,
+          "enroute_switches": 6937,
+          "fifo_snapshot_violations": 686,
+          "routes_created": 21412,
+          "settled_labels": 67461886,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 21412,
+        "fifo_snapshot_violations": 686,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 477.5411645543662,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.4609644726584252,
+        "trips_switched": 33112,
+        "trips_switched_at_departure": 28734,
+        "trips_switched_en_route": 5140
+      },
+      "selected_probe_forecast": {
+        "censored": 12,
+        "mean_absolute_residual_s": 222.46446681463712,
+        "mean_residual_s": 222.275360804041,
+        "observed": 5,
+        "recorded": 17,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 28734,
+        "outward_max_s": 4911.840649459329,
+        "outward_mean_s": 748.9785844235175,
+        "outward_p95_s": 1949.2054471766605,
+        "person_completed_total": 35798,
+        "person_released_unfinished_total": 58192,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 85400,
+        "person_unreleased_total": 27208,
+        "population": 103000,
+        "vehicle_completed_total": 33187,
+        "vehicle_offered_total": 78938
+      },
+      "step_s": 2.5,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          26651,
+          14,
+          6522
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          71832,
+          34,
+          7072
+        ],
+        "on_road": 19338,
+        "pending_entry": 26413,
+        "trips_created": 78938
+      },
+      "wall_s": 1506.91
+    },
+    "A11_M_H1_B2_PS7_DT5": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 25475,
+          "max": 4911.840649459329,
+          "mean": 748.9785844235175,
+          "p50": 600.8766016271002,
+          "p95": 1949.2054471766605
+        },
+        "return_release_to_completion": {
+          "count": 1176,
+          "max": 921.5849578194466,
+          "mean": 369.2208952912144,
+          "p50": 337.66744076235045,
+          "p95": 674.0009481875168
+        },
+        "road_offer_to_exit": {
+          "count": 26651,
+          "max": 4677.467959447593,
+          "mean": 480.8767550565263,
+          "p50": 329.02496639384844,
+          "p95": 1654.371948752665
+        }
+      },
+      "cargo_kg": {
+        "delivered": 9.119999999999997,
+        "requested": 998.825
+      },
+      "final_state_sha256": "03031516905548dd92133833fda074b22ec909fa77a1faee48476e35480fc43c",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76176,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 654557184,
+      "persons": {
+        "completed": [
+          33249,
+          1632,
+          0,
+          917
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          89720,
+          1632,
+          0,
+          2638
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 45181,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            106181,
+            35671,
+            68,
+            0,
+            442061
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 71832,
+        "counters": {
+          "car_departures_seen": 71026,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 71026,
+          "departure_switches": 28734,
+          "enroute_blocked_by_limits": 442061,
+          "enroute_evaluations": 70894,
+          "enroute_switches": 6937,
+          "fifo_snapshot_violations": 686,
+          "routes_created": 21412,
+          "settled_labels": 67461886,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 21412,
+        "fifo_snapshot_violations": 686,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 477.5411645543662,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.4609644726584252,
+        "trips_switched": 33112,
+        "trips_switched_at_departure": 28734,
+        "trips_switched_en_route": 5140
+      },
+      "selected_probe_forecast": {
+        "censored": 12,
+        "mean_absolute_residual_s": 222.46446681463712,
+        "mean_residual_s": 222.275360804041,
+        "observed": 5,
+        "recorded": 17,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 28734,
+        "outward_max_s": 4911.840649459329,
+        "outward_mean_s": 748.9785844235175,
+        "outward_p95_s": 1949.2054471766605,
+        "person_completed_total": 35798,
+        "person_released_unfinished_total": 58192,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 85400,
+        "person_unreleased_total": 27208,
+        "population": 103000,
+        "vehicle_completed_total": 33187,
+        "vehicle_offered_total": 78938
+      },
+      "step_s": 5.0,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          26651,
+          14,
+          6522
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          71832,
+          34,
+          7072
+        ],
+        "on_road": 19338,
+        "pending_entry": 26413,
+        "trips_created": 78938
+      },
+      "wall_s": 1479.79
+    },
+    "A11_M_H1_B3_PS7_DT5": {
+      "calendar_content_sha256": "c786d445384a0959155649283df49a215c083eaeab7e9dd27173eb6e1aefdf8a",
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 23126,
+          "max": 4787.452738487173,
+          "mean": 681.0397259016028,
+          "p50": 569.9613342454395,
+          "p95": 1708.2498545358976
+        },
+        "return_release_to_completion": {
+          "count": 1194,
+          "max": 867.5993123410735,
+          "mean": 363.00500305946014,
+          "p50": 336.8898558914516,
+          "p95": 626.4365004351712
+        },
+        "road_offer_to_exit": {
+          "count": 24320,
+          "max": 4314.37516285578,
+          "mean": 423.3429256483116,
+          "p50": 303.1291046381957,
+          "p95": 1431.5841422450321
+        }
+      },
+      "cargo_kg": {
+        "delivered": 2.9250000000000003,
+        "requested": 998.825
+      },
+      "final_state_sha256": "cb54a33d9702eb49bdde8648aad5a7f2b146c3fa7f60ea3a840ef35185bf7677",
+      "horizon_s": 86400.0,
+      "link_frames_validated": 76176,
+      "max_link_balance_residual_atoms": 0,
+      "peak_rss_bytes": 655814656,
+      "persons": {
+        "completed": [
+          30320,
+          1632,
+          0,
+          824
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          86790,
+          1632,
+          0,
+          2561
+        ],
+        "requested": [
+          115892,
+          1632,
+          0,
+          3674
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          362
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice": {
+        "active": true,
+        "adaptive": {
+          "active_contexts": 45163,
+          "information_support": "current link and successors within two legal turns",
+          "keep_switch_policy_no_path_storage_clock": [
+            98790,
+            31174,
+            37,
+            0,
+            399754
+          ],
+          "pending_snapshots": 1,
+          "seed_consumed": false,
+          "source_time_s": 86280.0
+        },
+        "car_trips": 69483,
+        "counters": {
+          "car_departures_seen": 68700,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 68700,
+          "departure_switches": 28052,
+          "enroute_blocked_by_limits": 399754,
+          "enroute_evaluations": 61301,
+          "enroute_switches": 3122,
+          "fifo_snapshot_violations": 291,
+          "routes_created": 17581,
+          "settled_labels": 62692570,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 17581,
+        "fifo_snapshot_violations": 291,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 417.8113855315379,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=frozen;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+        "switch_rate": 0.43478260869565216,
+        "trips_switched": 30210,
+        "trips_switched_at_departure": 28052,
+        "trips_switched_en_route": 2482
+      },
+      "selected_probe_forecast": {
+        "censored": 14,
+        "mean_absolute_residual_s": 392.260811411302,
+        "mean_residual_s": 392.0717054007058,
+        "observed": 5,
+        "recorded": 19,
+        "scope": "selected diagnostic decisions only; later switches can alter realized remaining durations"
+      },
+      "stats": {
+        "departure_switches": 28052,
+        "outward_max_s": 4787.452738487173,
+        "outward_mean_s": 681.0397259016028,
+        "outward_p95_s": 1708.2498545358976,
+        "person_completed_total": 32776,
+        "person_released_unfinished_total": 58207,
+        "person_requested_total": 121198,
+        "person_unfinished_total": 88422,
+        "person_unreleased_total": 30215,
+        "population": 103000,
+        "vehicle_completed_total": 30430,
+        "vehicle_offered_total": 76169
+      },
+      "step_s": 5.0,
+      "terminal_vehicle_balance_residual_atoms": 0,
+      "travel_scope": "completed trips only; unfinished persons and vehicles explicitly reported",
+      "vehicles": {
+        "completed": [
+          24320,
+          10,
+          6100
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          69483,
+          30,
+          6656
+        ],
+        "on_road": 19554,
+        "pending_entry": 26185,
+        "trips_created": 76169
+      },
+      "wall_s": 1335.01
+    }
+  },
+  "effects": "Within-topology matched finite-memory routing, instantaneous and frozen-memory contrasts. No benefit threshold. Activity affects routing only in this city model.",
+  "projected_day_count": 14,
+  "resources": {
+    "maximum_process_rss_bytes": 679612416,
+    "peak_individual_wall_s": 1581.72,
+    "peak_rss_cell": "A11_R_H1_B2_PS7_T43200",
+    "peak_wall_cell": "A11_M_H1_B2_PS7_DT1p25",
+    "single_process_rss_cap_bytes": 8589934592,
+    "single_process_wall_cap_s": 7200,
+    "summed_process_wall_s": 19352.81,
+    "wall_sum_scope": "sum over physical invocations; simultaneous processes make this different from elapsed campaign wall time"
+  },
+  "topology": [
+    {
+      "H1_minus_H0": {
+        "mean_outward_s": 42.69528306028474,
+        "p95_outward_s": 403.5527900673005,
+        "person_unfinished": -118.0
+      },
+      "arm": "B0"
+    },
+    {
+      "H1_minus_H0": {
+        "mean_outward_s": 141.84166035489102,
+        "p95_outward_s": 584.861067588201,
+        "person_unfinished": -14156.0
+      },
+      "arm": "B1"
+    },
+    {
+      "H1_minus_H0": {
+        "mean_outward_s": 145.2558953769485,
+        "p95_outward_s": 648.1472972306401,
+        "person_unfinished": -12788.0
+      },
+      "arm": "B2"
+    },
+    {
+      "H1_minus_H0": {
+        "mean_outward_s": 24.126507105916744,
+        "p95_outward_s": 48.32575555699805,
+        "person_unfinished": -8012.0
+      },
+      "arm": "B3"
+    }
+  ],
+  "verified_continuations": 2
+}
