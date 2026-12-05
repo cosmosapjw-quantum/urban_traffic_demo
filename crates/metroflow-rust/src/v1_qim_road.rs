@@ -37,6 +37,8 @@ use super::*;
 use std::collections::VecDeque;
 #[path = "v1_qim_traversal_cache.rs"]
 mod traversal_cache;
+#[path = "v1_qim_adaptive_passage.rs"]
+pub(crate) mod adaptive_passage;
 
 pub(crate) const QIM_ROAD_ID: &str = "qim-road-v4";
 /// Default backward wave speed of the kinematic-wave law (m/s): jam spacing 5 m (the
@@ -321,6 +323,12 @@ impl QimConfig {
 
 #[derive(Clone, Debug)]
 pub(crate) struct QimRoadState {
+    /// Adaptive model only. Resident trip -> [entry speed, free elapsed, free exit speed].
+    pub adaptive_free: Option<BTreeMap<u32,[f64;3]>>,
+    /// Accepted source admissions of the most recent step; consumed before checkpoint.
+    pub adaptive_entries: Vec<(u32,u32,f64)>,
+    /// Free times of committed crossing events during this CFL-bounded step.
+    pub adaptive_passages: BTreeMap<u32,f64>,
     pub law: QimLaw,
     pub admission: QimAdmission,
     pub wave_speed: f64,
@@ -407,6 +415,7 @@ impl V1Road {
         }
         let cells = (0..self.groups.len()).map(|_| QimCell::blank()).collect();
         Ok(QimRoadState {
+            adaptive_free: None, adaptive_entries: Vec::new(), adaptive_passages: BTreeMap::new(),
             law: cfg.law,
             admission: cfg.admission,
             wave_speed: cfg.wave_speed,
@@ -528,6 +537,18 @@ impl V1Road {
             [distance, m.v0, m.target, m.tau, m.accel, m.brake],
             || m.passage(distance),
         )
+    }
+    pub(crate) fn qim_entry_speed(&self, k: usize) -> f64 {
+        self.classes[k][11]
+    }
+    pub(crate) fn qim_boundary_speed(&self, k: usize, exit_speed: f64, wait_s: f64) -> f64 {
+        adaptive_passage::boundary_speed(exit_speed, self.classes[k][3], wait_s)
+    }
+    pub(crate) fn qim_free_passage(&self, i: usize, k: usize, speed: f64) -> CoreResult<adaptive_passage::Passage> {
+        let class = self.classes.get(k).ok_or_else(|| val("invalid free passage class"))?;
+        let group = self.groups.get(i).ok_or_else(|| val("invalid free passage group"))?;
+        adaptive_passage::free_passage(group[0], speed, class[0].min(group[1]), class[1], class[2], class[3])?
+            .ok_or_else(|| val("no finite free passage"))
     }
     pub(crate) fn qim_cell_count(&self) -> usize {
         self.groups.len()
@@ -720,7 +741,12 @@ impl V1Road {
         if !dt.is_finite() || dt < 0. || (dt == 0. && !s.source_causal) {
             return Err(val("positive finite interval required (zero settlement only for causal source)"));
         }
+        s.adaptive_entries.clear();
+        s.adaptive_passages.clear();
         let anchors = s.clock_anchors;
+        if s.adaptive_free.is_some() && (!anchors || !matches!(s.law, QimLaw::PointQueue | QimLaw::KinematicWave)) {
+            return Err(val("adaptive free passage requires anchor-clock KW or point queue"));
+        }
         if anchors && (!s.clock_events || !s.source_causal) {
             return Err(val("anchor clock requires strict event clock and causal sources"));
         }
@@ -1200,6 +1226,12 @@ impl V1Road {
                         if waves {
                             c.holes.push_back((cross + self.groups[i][0] / wave_speed, fp));
                         }
+                        let adaptive_speed = if let Some(marks) = &mut s.adaptive_free {
+                            let [_, free_time, free_speed] = marks.remove(&a.id)
+                                .ok_or_else(|| val("missing active adaptive passage mark"))?;
+                            s.adaptive_passages.insert(a.id, free_time);
+                            Some(self.qim_boundary_speed(k, free_speed, cross-(a.enter+free_time)))
+                        } else { None };
                         emit(QimEvent { atom: a, from: i as u32, to: j.map(|x| x as u32), start: cross, end: cross });
                         if let Some(j) = j {
                             s.ledger[k][4] += a.mass * (end - cross);
@@ -1211,8 +1243,10 @@ impl V1Road {
                                 let lat = if rate_k == 0. { p0 } else { p0 + (self.classes[k][8] / rate_k - p0) * (-(-rate_k * cursor).exp_m1()) };
                                 (m.sample(cursor).1, lat)
                             } else {
-                                let waited = cross - a.target > 2.0;
-                                (if waited { 0. } else { self.qim_free_speed(i, k) }, self.classes[k][7])
+                                let speed = adaptive_speed.unwrap_or_else(|| {
+                                    if cross - a.target > 2.0 { 0. } else { self.qim_free_speed(i, k) }
+                                });
+                                (speed, self.classes[k][7])
                             };
                             let mut b = a;
                             b.offset += 1;
@@ -1870,7 +1904,17 @@ impl V1Road {
                 let mut added = 0.;
                 for (mut a, m) in rows {
                     let k = self.qim_class(ext, &a);
-                    let tt = (a.enter + self.qim_traversal(i, k, m.0)?).max(last);
+                    let free = if let Some(marks) = &mut s.adaptive_free {
+                        let passage = self.qim_free_passage(i, k, m.0)?;
+                        if marks.insert(a.id, [m.0, passage.elapsed_s, passage.exit_speed_m_s]).is_some() {
+                            return Err(val("duplicate active adaptive passage mark"));
+                        }
+                        if a.offset == 0 {
+                            s.adaptive_entries.push((a.id, i as u32, a.enter));
+                        }
+                        passage.elapsed_s
+                    } else { self.qim_traversal(i, k, m.0)? };
+                    let tt = (a.enter + free).max(last);
                     a.target = tt;
                     last = tt;
                     added += a.mass;
@@ -4403,6 +4447,43 @@ fn nodewait_anchor_inert_cut_case(anchors: bool) {
         cfg.clock_events = true;
         cfg.clock_anchors = true;
         cfg
+    }
+
+    #[test]
+    fn adaptive_passage_anchor_two_link_carry_and_absorption() {
+        let road = line_road(2, false);
+        let mut state = road.qim_blank_config(0., &nodewait_anchor_config()).unwrap();
+        state.adaptive_free = Some(BTreeMap::new());
+        let mut admitted = Vec::new();
+        let mut previously = BTreeMap::new();
+        let mut crossings = Vec::new();
+        for n in 0..120 {
+            let offers = if n == 0 {
+                (0..2).map(|id| QimAtom { id, tag:0,offset:0,mass:1.,birth:0.,target:0.,enter:0. }).collect()
+            } else {Vec::new()};
+            let mut events=Vec::new();
+            road.qim_step(&mut state,1.,offers,&mut |e| events.push(e)).unwrap();
+            admitted.extend_from_slice(&state.adaptive_entries);
+            for e in events {
+                let [_,time,exit]: [f64;3] = previously[&e.atom.id];
+                assert_eq!(state.adaptive_passages[&e.atom.id],time);
+                if e.to.is_some() {
+                    let now=state.adaptive_free.as_ref().unwrap()[&e.atom.id];
+                    assert_eq!(now[0],road.qim_boundary_speed(0,exit,e.start-(e.atom.enter+time)));
+                    assert_eq!(now[1],road.qim_free_passage(1,0,now[0]).unwrap().elapsed_s);
+                }
+                crossings.push(e);
+            }
+            road.qim_check(&state).unwrap();
+            let marks=state.adaptive_free.as_ref().unwrap();
+            assert_eq!(marks.len(),state.cells.iter().map(|c|c.queue.len()).sum::<usize>());
+            previously.clone_from(marks);
+        }
+        assert_eq!(admitted.len(),2);
+        assert_eq!(crossings.iter().filter(|e|e.to==Some(1)).count(),2);
+        assert_eq!(crossings.iter().filter(|e|e.to.is_none()).map(|e|e.atom.id).collect::<Vec<_>>(),vec![0,1]);
+        assert!(state.adaptive_free.as_ref().unwrap().is_empty());
+        println!("A03 anchor two links: 2 arrivals, 2 transfers, 2 sinks, exact free time receipts and FIFO order");
     }
 
     fn nodewait_anchor_changed_rate_case(source: bool, pieces: usize) -> (f64, f64) {

@@ -68,8 +68,11 @@ pub(super) fn refresh_state(target: &mut QimRoadState, source: &QimRoadState, pa
     let QimRoadState {
         law, admission, wave_speed, scale, extra_routes, holes_event, source_event,
         fair_merge, admit_offer, wait_from_offer, source_weighted, source_causal,
-        clock_events, clock_anchors, up_node, up_routes, t, cells, totals, ledger,
+        adaptive_free, adaptive_entries: _, adaptive_passages: _, clock_events, clock_anchors, up_node, up_routes, t, cells, totals, ledger,
     } = source;
+    target.adaptive_free.clone_from(adaptive_free);
+    target.adaptive_entries.clear();
+    target.adaptive_passages.clear();
     target.law = *law;
     target.admission = *admission;
     target.wave_speed = *wave_speed;
@@ -192,6 +195,9 @@ impl PreviewWorkspace {
         }
         // This private buffer is not a semantic state until snapshot fully refreshes it.
         // Detach before cap admission, including when this is the old Arc's sole owner.
+        state.adaptive_free = None;
+        state.adaptive_entries = Vec::new();
+        state.adaptive_passages.clear();
         state.extra_routes.clone_from(empty_retained_routes());
         let bytes = owned_capacity_bytes(&state);
         self.max_candidate_backing_bytes = self.max_candidate_backing_bytes.max(bytes);
@@ -344,6 +350,7 @@ mod tests {
 
     fn state(cells: usize, atoms: usize, seed: f64) -> QimRoadState {
         QimRoadState {
+            adaptive_free: None, adaptive_entries: Vec::new(), adaptive_passages: std::collections::BTreeMap::new(),
             law: if seed > 1. { QimLaw::KinematicWave } else { QimLaw::PointQueue },
             admission: if seed > 1. { QimAdmission::WholeFootprint } else { QimAdmission::FractionalV2 },
             wave_speed: seed + 5., scale: seed + 1.,

@@ -1,0 +1,17 @@
+{
+  "node": "A03",
+  "scope": "isolated native local reference and specified receiver tests",
+  "terminal_result": "RESTRICTED_RESULT",
+  "source_base": "2cb38b2e434902e6f26a34f3347b6a3559bbe1f6",
+  "reproduce": "cargo test --locked --offline -p metroflow-rust --lib --features native-cli adaptive_passage -- --nocapture --test-threads=1",
+  "executed_argv": [
+    "target/debug/deps/_metroflow_rust-3a82f89609a9edb2",
+    "adaptive_passage",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "binary_sha256": "0f7b5955509f0f61a04c791fe76f859c263e3578cb419b888074e52e07cfb19d",
+  "exit_code": 0,
+  "stdout": "\nrunning 3 tests\ntest v1_road::v1_qim_road::adaptive_passage::tests::adaptive_passage_exact_cache_cost ... A03 per_call_ns distinct_keys=5910 repeated_key=383 n=2048\nok\ntest v1_road::v1_qim_road::adaptive_passage::tests::adaptive_passage_split_rank_and_wait ... A03 split_s=10.288914049385017 whole_s=10.288914049385017 v1=5 rank_s=5.691750593543001/4.9299806722161295\nok\ntest v1_road::v1_qim_road::tests::adaptive_passage_anchor_two_link_carry_and_absorption ... A03 anchor two links: 2 arrivals, 2 transfers, 2 sinks, exact free time receipts and FIFO order\nok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 508 filtered out; finished in 0.02s\n\n",
+  "notes": "debug compiler profile; stdout timing specific to this run; model-on restricted to explicit boundary law"
+}
