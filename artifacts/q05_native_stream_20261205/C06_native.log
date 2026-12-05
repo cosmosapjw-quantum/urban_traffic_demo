@@ -1,0 +1,809 @@
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib) generated 1 warning
+   Compiling metroflow-rust v0.1.0 (/home/cosmosapjw/metroflow_q05_replay_20261205/crates/metroflow-rust)
+warning: unused import: `CoreError`
+ --> crates/metroflow-rust/src/v1_lineage_shadow.rs:6:25
+  |
+6 | use crate::core_error::{CoreError,CoreResult};
+  |                         ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `CoreError`
+  --> crates/metroflow-rust/src/v1_timed_incoming.rs:13:25
+   |
+13 | use crate::core_error::{CoreError,CoreResult};
+   |                         ^^^^^^^^^
+
+warning: unnecessary parentheses around closure body
+    --> crates/metroflow-rust/src/v1_road.rs:8555:34
+     |
+8555 |   ...   let actual=(0..3).map(|i|(
+     |  ________________________________^
+8556 | | ...       incoming[i].descriptor_capacity()*std::mem::size_of::<Vec<Part>>()
+     | |__________^
+8557 |   ...       +marks[i].chunks.capacity()*std::mem::size_of::<Vec<Mark>>()
+     |  _______________________________________________________________________^
+8558 | | ...   )).sum();
+     | |_______^
+     |
+     = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+     |
+8555 ~         let actual=(0..3).map(|i|incoming[i].descriptor_capacity()*std::mem::size_of::<Vec<Part>>()
+8556 ~             +marks[i].chunks.capacity()*std::mem::size_of::<Vec<Mark>>()).sum();
+     |
+
+warning: unused imports: `AgentBatchResult` and `FlowBatchResult`
+  --> crates/metroflow-rust/src/lib.rs:37:14
+   |
+37 | use common::{AgentBatchResult, FlowBatchResult};
+   |              ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused imports: `compute_multi_destination_dynamic_potentials_impl` and `compute_ranked_route_candidates_batch_impl`
+  --> crates/metroflow-rust/src/lib.rs:43:5
+   |
+43 |     compute_multi_destination_dynamic_potentials_impl, compute_next_link...
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+44 |     compute_ranked_route_candidates_batch_impl, compute_ranked_route_can...
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `BTreeSet`
+  --> crates/metroflow-rust/src/atlas_portals.rs:14:29
+   |
+14 |     collections::{BTreeMap, BTreeSet},
+   |                             ^^^^^^^^
+
+warning: unused import: `terrain_validation::Landscape`
+ --> crates/metroflow-rust/src/atlas_generate.rs:7:5
+  |
+7 |     terrain_validation::Landscape,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::BTreeMap`
+  --> crates/metroflow-rust/src/atlas_generate.rs:81:9
+   |
+81 |     use std::collections::BTreeMap;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `atlas_generate`
+ --> crates/metroflow-rust/src/next_epoch.rs:4:5
+  |
+4 |     atlas_generate,
+  |     ^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::BTreeSet`
+  --> crates/metroflow-rust/src/phase_runtime.rs:14:5
+   |
+14 | use std::collections::BTreeSet;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `rows`
+    --> crates/metroflow-rust/src/v1_road.rs:5647:17
+     |
+5647 |             let rows=stats.cell_parts.saturating_add(stats.pending_par...
+     |                 ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `n`
+    --> crates/metroflow-rust/src/v1_road.rs:6802:13
+     |
+6802 |         let n=parts.len();
+     |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: type `v1_road::Motion` is more private than the item `v1_qim_road::<impl v1_road::V1Road>::qim_motion`
+    --> crates/metroflow-rust/src/v1_qim_road.rs:557:5
+     |
+ 557 |     pub(crate) fn qim_motion(&self, i: usize, c: &QimCell, dt: f64, factor: f64) -> CoreResult<Motion> {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `v1_qim_road::<impl v1_road::V1Road>::qim_motion` is reachable at visibility `pub(crate)`
+     |
+note: but type `v1_road::Motion` is only usable at visibility `pub(self)`
+    --> crates/metroflow-rust/src/v1_road.rs:2044:1
+     |
+2044 | struct Motion {
+     | ^^^^^^^^^^^^^
+     = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `v1_road::Motion` is more private than the item `v1_qim_road::<impl v1_road::V1Road>::qim_motion_ext`
+    --> crates/metroflow-rust/src/v1_qim_road.rs:560:5
+     |
+ 560 |     pub(crate) fn qim_motion_ext(&self, ext: &[(Vec<usize>, usize)], i: usize, c: &QimCell, dt: f64, factor: f64) -> CoreResult<Motion> {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `v1_qim_road::<impl v1_road::V1Road>::qim_motion_ext` is reachable at visibility `pub(crate)`
+     |
+note: but type `v1_road::Motion` is only usable at visibility `pub(self)`
+    --> crates/metroflow-rust/src/v1_road.rs:2044:1
+     |
+2044 | struct Motion {
+     | ^^^^^^^^^^^^^
+
+warning: type `v1_qim_engine::Ev` is more private than the item `v1_qim_mm::<impl v1_qim_engine::QimEngine<'a>>::mm_event`
+   --> crates/metroflow-rust/src/v1_qim_mm.rs:908:5
+    |
+908 |     pub(crate) fn mm_event(&mut self, ev: Ev, id: u32, te: f64, t: f64, offers: &mut Vec<QimAtom>) -> CoreResult<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `v1_qim_mm::<impl v1_qim_engine::QimEngine<'a>>::mm_event` is reachable at visibility `pub(in crate::v1_engine)`
+    |
+note: but type `v1_qim_engine::Ev` is only usable at visibility `pub(self)`
+   --> crates/metroflow-rust/src/v1_qim_engine.rs:547:1
+    |
+547 | enum Ev {
+    | ^^^^^^^
+
+warning: function `compute_multi_destination_dynamic_potentials_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:912:15
+    |
+912 | pub(crate) fn compute_multi_destination_dynamic_potentials_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `compute_ranked_route_candidates_batch_impl` is never used
+   --> crates/metroflow-rust/src/routing.rs:974:15
+    |
+974 | pub(crate) fn compute_ranked_route_candidates_batch_impl(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `cached_destinations` and `potential_builds` are never used
+   --> crates/metroflow-rust/src/v1_routing.rs:268:8
+    |
+268 |     fn cached_destinations(&self) -> Vec<String> {
+    |        ^^^^^^^^^^^^^^^^^^^
+...
+276 |     fn potential_builds(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: type alias `Row` is never used
+ --> crates/metroflow-rust/src/v1_calendar.rs:9:6
+  |
+9 | type Row = (
+  |      ^^^
+
+warning: fields `cohort`, `released`, and `completed` are never read
+   --> crates/metroflow-rust/src/v1_calendar.rs:210:16
+    |
+208 | pub(crate) struct Leg {
+    |                   --- fields in this struct
+209 |     pub(crate) id: u64,
+210 |     pub(crate) cohort: u64,
+    |                ^^^^^^
+...
+215 |     pub(crate) released: f64,
+    |                ^^^^^^^^
+216 |     pub(crate) completed: f64,
+    |                ^^^^^^^^^
+    |
+    = note: `Leg` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: methods `key_existing` and `key` are never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:269:8
+    |
+253 | impl NativeCalendar {
+    | ------------------- methods in this implementation
+...
+269 |     fn key_existing(&self, text: &str) -> Option<u64> {
+    |        ^^^^^^^^^^^^
+...
+286 |     fn key(&mut self, text: &str) -> u64 {
+    |        ^^^
+
+warning: multiple methods are never used
+   --> crates/metroflow-rust/src/v1_calendar.rs:362:8
+    |
+362 |     fn binding(&self) -> (String, String) {
+    |        ^^^^^^^
+...
+386 |     fn label(&self, index: usize) -> CoreResult<String> {
+    |        ^^^^^
+...
+439 |     fn profile(&self, index: usize) -> CoreResult<Vec<(f64, f64, f64)>> {
+    |        ^^^^^^^
+...
+450 |     fn append(&mut self, rows: Vec<Row>) -> CoreResult<usize> {
+    |        ^^^^^^
+...
+599 |     fn leg(&self, index: usize) -> CoreResult<Row> {
+    |        ^^^
+...
+630 |     fn requested_totals(&self, start_s: f64, end_s: f64) -> CoreResult<...
+    |        ^^^^^^^^^^^^^^^^
+...
+663 |     fn initial_ledger_totals(&self) -> (f64, f64) {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+...
+674 |     fn storage_report(&self) -> (usize, usize, usize, usize, usize) {
+    |        ^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: type alias `PartRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:88:6
+   |
+88 | type PartRow = (usize, usize, f64, f64, Option<f64>, Option<f64>);
+   |      ^^^^^^^
+
+warning: type alias `PacketRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:89:6
+   |
+89 | type PacketRow = (f64, Vec<PartRow>);
+   |      ^^^^^^^^^
+
+warning: type alias `CellRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:90:6
+   |
+90 | type CellRow = (Vec<f64>, Vec<PacketRow>, Vec<(usize, f64)>);
+   |      ^^^^^^^
+
+warning: type alias `StateRow` is never used
+  --> crates/metroflow-rust/src/v1_road.rs:91:17
+   |
+91 | pub(crate) type StateRow = (
+   |                 ^^^^^^^^
+
+warning: method `pack_parts` is never used
+    --> crates/metroflow-rust/src/v1_road.rs:1098:8
+     |
+1097 | impl RoadDecodeBudget {
+     | --------------------- method in this implementation
+1098 |     fn pack_parts(&mut self, parts: Vec<Part>) -> CoreResult<PacketPar...
+     |        ^^^^^^^^^^
+
+warning: multiple methods are never used
+    --> crates/metroflow-rust/src/v1_road.rs:3594:19
+     |
+3548 | impl V1Road {
+     | ----------- methods in this implementation
+...
+3594 |     pub(crate) fn summary(&self) -> (&[f64; 7], &[[f64; 5]]) {
+     |                   ^^^^^^^
+...
+3752 |     pub(crate) fn read_state<R: Read>(&self,r:&mut R)->CoreResult<Road...
+     |                   ^^^^^^^^^^
+3753 |     pub(crate) fn read_state_codec<R:Read>(&self,r:&mut R,compact:bool...
+     |                   ^^^^^^^^^^^^^^^^
+...
+3901 |     pub(crate) fn arc_committed_snapshot_union(&self, supplied: &RoadS...
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+3978 |     pub(crate) fn event_resolution_stats(&self) -> (u64, f64, f64, f64) {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+6017 |     fn row(&self) -> StateRow {
+     |        ^^^
+...
+6042 |     fn row_packets(
+     |        ^^^^^^^^^^^
+...
+6076 |     fn from_row(&self, row: StateRow) -> CoreResult<RoadState> {
+     |        ^^^^^^^^
+
+warning: multiple methods are never used
+    --> crates/metroflow-rust/src/v1_road.rs:6224:8
+     |
+6224 |     fn storage_limits(&self) -> (Option<usize>, usize, usize, Option<u...
+     |        ^^^^^^^^^^^^^^
+...
+6237 |     fn event_resolution_diagnostics(&self) -> (u64, f64, f64, f64) {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+6245 |     fn storage_layout_bytes(&self) -> (usize, usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^^^
+...
+6258 |     fn packet_storage_counts(&self) -> (usize, usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^^^^
+...
+6321 |     fn snapshot(&self) -> StateRow {
+     |        ^^^^^^^^
+...
+6329 |     fn restore(&mut self, row: StateRow) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+6341 |     fn reset(&mut self, t: f64) -> CoreResult<()> {
+     |        ^^^^^
+...
+6390 |     fn registry_sizes(&self) -> (usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- methods in this implementation
+
+warning: methods `qim_dt` and `qim_class_count` are never used
+   --> crates/metroflow-rust/src/v1_qim_road.rs:544:19
+    |
+384 | impl V1Road {
+    | ----------- methods in this implementation
+...
+544 |     pub(crate) fn qim_dt(&self) -> f64 {
+    |                   ^^^^^^
+...
+547 |     pub(crate) fn qim_class_count(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^
+
+warning: method `get` is never used
+  --> crates/metroflow-rust/src/v1_moment_dict.rs:72:19
+   |
+65 | impl MomentDict{
+   | --------------- method in this implementation
+...
+72 |     pub(super) fn get(&self,i:usize)->&(f64,f64){&self.values[self.codes...
+   |                   ^^^
+
+warning: type alias `JourneyLeg` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:30:17
+   |
+30 | pub(crate) type JourneyLeg = (String, f64, Option<usize>, f64, Profile, ...
+   |                 ^^^^^^^^^^
+
+warning: type alias `BusMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:31:17
+   |
+31 | pub(crate) type BusMeta = (usize, f64, f64, f64, f64, Law); // leg, cale...
+   |                 ^^^^^^^
+
+warning: type alias `FreightMeta` is never used
+  --> crates/metroflow-rust/src/v1_journey.rs:32:17
+   |
+32 | pub(crate) type FreightMeta = (usize, f64, f64, Law);
+   |                 ^^^^^^^^^^^
+
+warning: fields `stage_capacity`, `dense_capacity_bytes`, `stage_mass`, and `ready_now` are never read
+   --> crates/metroflow-rust/src/v1_journey.rs:128:9
+    |
+126 | pub(crate) struct JourneyDebug {
+    |                   ------------ fields in this struct
+127 |     pub counts: [usize; 4],
+128 |     pub stage_capacity: [usize; 3],
+    |         ^^^^^^^^^^^^^^
+129 |     pub dense_capacity_bytes: usize,
+    |         ^^^^^^^^^^^^^^^^^^^^
+130 |     pub stage_mass: [f64; 3],
+    |         ^^^^^^^^^^
+131 |     pub ready_now: [usize; 3],
+    |         ^^^^^^^^^
+    |
+    = note: `JourneyDebug` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `start_s` and `before` are never read
+   --> crates/metroflow-rust/src/v1_journey.rs:156:9
+    |
+155 | pub(crate) struct JourneyAttempt {
+    |                   -------------- fields in this struct
+156 |     pub start_s: f64,
+    |         ^^^^^^^
+157 |     pub end_s: f64,
+158 |     pub before: [usize; 4],
+    |         ^^^^^^
+    |
+    = note: `JourneyAttempt` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: function `journey_decoded_storage_upper_bytes` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:207:15
+    |
+207 | pub(crate) fn journey_decoded_storage_upper_bytes(s: &Journey) -> usize {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type alias `JourneyRow` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:328:6
+    |
+328 | type JourneyRow = (
+    |      ^^^^^^^^^^
+
+warning: method `sources` is never used
+   --> crates/metroflow-rust/src/v1_journey.rs:514:19
+    |
+423 | impl NativeServiceCore {
+    | ---------------------- method in this implementation
+...
+514 |     pub(crate) fn sources(&self) -> (&[Source], &[Source]) {
+    |                   ^^^^^^^
+
+warning: methods `snapshot`, `storage_accounting`, `road_events`, `restore`, and `abort` are never used
+   --> crates/metroflow-rust/src/v1_journey.rs:787:8
+    |
+787 |     fn snapshot(&self) -> Service {
+    |        ^^^^^^^^
+...
+796 |     fn storage_accounting(&self) -> (usize, usize, usize) {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+808 |     fn road_events(&self) -> Vec<EventRow> {
+    |        ^^^^^^^^^^^
+...
+817 |     fn restore(&mut self, state: Service) -> CoreResult<()> {
+    |        ^^^^^^^
+...
+829 |     fn abort(&mut self) {
+    |        ^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- methods in this implementation
+
+warning: methods `owned_time`, `owned_phase_metrics`, `storage_budget`, and `last_attempt` are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1287:19
+     |
+ 989 | impl NativeJourneyCore {
+     | ---------------------- methods in this implementation
+...
+1287 |     pub(crate) fn owned_time(&self) -> f64 {
+     |                   ^^^^^^^^^^
+...
+1293 |     pub(crate) fn owned_phase_metrics(&self) -> &JourneyPhaseMetrics {
+     |                   ^^^^^^^^^^^^^^^^^^^
+...
+1342 |     pub(crate) fn storage_budget(&self) -> Option<usize> {
+     |                   ^^^^^^^^^^^^^^
+...
+1359 |     pub(crate) fn last_attempt(&self) -> Option<&JourneyAttempt> {
+     |                   ^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+    --> crates/metroflow-rust/src/v1_journey.rs:1994:8
+     |
+1994 |     fn new(
+     |        ^^^
+...
+2041 |     fn snapshot(&self) -> JourneyRow {
+     |        ^^^^^^^^
+...
+2060 |     fn storage_accounting(&self) -> (usize, usize, usize) {
+     |        ^^^^^^^^^^^^^^^^^^
+...
+2072 |     fn decoded_storage_upper_bytes(&self) -> usize {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+2082 |     fn advance_metrics(&self) -> (Vec<f64>, usize) {
+     |        ^^^^^^^^^^^^^^^
+...
+2090 |     fn queue_storage(&self) -> ([usize; 4], [usize; 3]) {
+     |        ^^^^^^^^^^^^^
+...
+2105 |     fn restore(&mut self, row: JourneyRow) -> CoreResult<()> {
+     |        ^^^^^^^
+...
+2129 |     fn abort(&mut self) {
+     |        ^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- associated items in this implementation
+
+warning: method `shared_prefix_rows` is never used
+   --> crates/metroflow-rust/src/v1_history.rs:622:8
+    |
+296 | impl ReceiptHistory {
+    | ------------------- method in this implementation
+...
+622 |     fn shared_prefix_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: struct `NativeReceiptHistory` is never constructed
+   --> crates/metroflow-rust/src/v1_history.rs:655:12
+    |
+655 | pub struct NativeReceiptHistory {
+    |            ^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_history.rs:663:8
+    |
+663 |     fn new(rows: Vec<Receipt>) -> CoreResult<Self> {
+    |        ^^^
+...
+674 |     fn append(&mut self, time: f64, fraction: f64) -> CoreResult<()> {
+    |        ^^^^^^
+...
+685 |     fn fork(&self) -> Self {
+    |        ^^^^
+...
+696 |     fn snapshot(&self) -> Vec<Receipt> {
+    |        ^^^^^^^^
+...
+705 |     fn total(&self) -> f64 {
+    |        ^^^^^
+...
+714 |     fn eligible(&self, dwell: f64, now: f64) -> CoreResult<f64> {
+    |        ^^^^^^^^
+...
+726 |     fn valid_at(&self, now: f64) -> bool {
+    |        ^^^^^^^^
+...
+744 |     fn storage_shape(&self) -> (usize, usize, usize) {
+    |        ^^^^^^^^^^^^^
+...
+757 |     fn shared_prefix_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+766 |     fn storage_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^
+...
+774 |     fn decoded_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+782 |     fn decoded_final_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+790 |     fn append_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: method `to_vec` is never used
+   --> crates/metroflow-rust/src/v1_stage.rs:423:19
+    |
+254 | impl StageQueue {
+    | --------------- method in this implementation
+...
+423 |     pub(crate) fn to_vec(&self) -> Vec<Access> {
+    |                   ^^^^^^
+
+warning: struct `NativeStageQueue` is never constructed
+   --> crates/metroflow-rust/src/v1_stage.rs:612:12
+    |
+612 | pub struct NativeStageQueue {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> crates/metroflow-rust/src/v1_stage.rs:627:8
+    |
+627 |     fn new(rows: Vec<Access>) -> CoreResult<Self> {
+    |        ^^^
+...
+638 |     fn fork(&self) -> Self {
+    |        ^^^^
+...
+648 |     fn append(&mut self, row: Access) -> CoreResult<()> {
+    |        ^^^^^^
+...
+660 |     fn snapshot(&self) -> Vec<Access> {
+    |        ^^^^^^^^
+...
+668 |     fn retire_due(&mut self, deadline: f64) -> CoreResult<Vec<Access>> {
+    |        ^^^^^^^^^^
+...
+681 |     fn due_count(&self, deadline: f64) -> CoreResult<usize> {
+    |        ^^^^^^^^^
+...
+692 |     fn append_upper_bytes(&self, additional: usize) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+700 |     fn decoded_storage_upper_bytes(&self) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+708 |     fn storage_shape(&self) -> (usize, usize, usize, usize) {
+    |        ^^^^^^^^^^^^^
+...
+721 |     fn shared_rows(&self, other: &Self) -> usize {
+    |        ^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- associated items in this implementation
+
+warning: method `model_identity` is never used
+   --> crates/metroflow-rust/src/v1_engine.rs:578:8
+    |
+578 |     fn model_identity(&self) -> String {
+    |        ^^^^^^^^^^^^^^
+    |
+   ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+    |
+ 14 |         impl $ty { $($($method)*)* }
+    |         -------- method in this implementation
+
+warning: fields `storage_policy`, `journey_storage_bytes`, `totals`, `passenger_available`, and `estimated_bytes` are never read
+   --> crates/metroflow-rust/src/v1_engine.rs:587:5
+    |
+584 | pub struct NativeWholeEngine {
+    |            ----------------- fields in this struct
+...
+587 |     storage_policy: String,
+    |     ^^^^^^^^^^^^^^
+588 |     road_storage_bytes: Option<usize>,
+589 |     journey_storage_bytes: Option<usize>,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+...
+602 |     totals: [f64; 3],
+    |     ^^^^^^
+...
+606 |     passenger_available: Vec<f64>,
+    |     ^^^^^^^^^^^^^^^^^^^
+...
+611 |     estimated_bytes: usize,
+    |     ^^^^^^^^^^^^^^^
+
+warning: methods `identity`, `native_threads`, `snapshot`, `check`, and `sample_legs` are never used
+    --> crates/metroflow-rust/src/v1_engine.rs:1532:8
+     |
+1532 |     fn identity(&self) -> String {
+     |        ^^^^^^^^
+...
+1540 |     fn native_threads(&self) -> usize {
+     |        ^^^^^^^^^^^^^^
+...
+1656 |     fn snapshot(&self) -> NativeWholeState {
+     |        ^^^^^^^^
+...
+1664 |     fn check(&self, state: &NativeWholeState) -> CoreResult<()> {
+     |        ^^^^^
+...
+1872 |     fn sample_legs(
+     |        ^^^^^^^^^^^
+     |
+    ::: crates/metroflow-rust/src/optional_binding.rs:14:9
+     |
+  14 |         impl $ty { $($($method)*)* }
+     |         -------- methods in this implementation
+
+warning: field `run` is never read
+   --> crates/metroflow-rust/src/v1_qim_engine.rs:614:5
+    |
+613 | struct BusGroup {
+    |        -------- field in this struct
+614 |     run: u32,
+    |     ^^^
+    |
+    = note: `BusGroup` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `bike_to`, `access_max`, and `transfer_max` are never read
+   --> crates/metroflow-rust/src/v1_qim_mm.rs:195:5
+    |
+186 | pub(crate) struct MmNet {
+    |                   ----- fields in this struct
+...
+195 |     bike_to: Vec<Vec<f32>>,
+    |     ^^^^^^^
+...
+204 |     access_max: f64,
+    |     ^^^^^^^^^^
+205 |     transfer_max: f64,
+    |     ^^^^^^^^^^^^
+
+warning: field `law_mean` is never read
+   --> crates/metroflow-rust/src/v1_qim_mm.rs:696:5
+    |
+690 | pub(crate) struct MmState {
+    |                   ------- field in this struct
+...
+696 |     law_mean: Vec<f64>,
+    |     ^^^^^^^^
+
+warning: `metroflow-rust` (lib test) generated 54 warnings (run `cargo fix --lib -p metroflow-rust --tests` to apply 12 suggestions)
+    Finished `release` profile [optimized] target(s) in 32.77s
+     Running unittests src/lib.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/release/deps/_metroflow_rust-5b4fba83e4130322)
+
+running 110 tests
+test qim_access_audit::factorial::tests::controlled_effects_and_interaction ... ok
+test qim_access_audit::factorial::tests::factor_requires_matching_margin_and_fixed_other_level ... ok
+test qim_access_audit::growth_pair::tests::explicit_entry_exit_and_empty ... ok
+test qim_access_audit::growth_pair::tests::asymmetric_shares_and_means ... ok
+test qim_access_audit::tests::qim_access_exact_integer_boundary_and_empty_completion ... ok
+test qim_access_audit::tests::optional_calendar_is_explicit ... ok
+test qim_luti::tests::controlled_placement_preserves_other_stocks_and_holds_unhoused_applicants ... ok
+test qim_luti::tests::c3_is_label_invariant_c2_is_not ... ok
+test qim_luti::tests::water_fill_respects_caps_and_is_proportional ... ok
+test qim_access_audit::tests::qim_access_sparse_rows_and_moments ... ok
+test qim_luti::tests::near_tie_moves_rule_a_not_rule_c ... ok
+test qim_mm_prepare::tests::qim_luti_lineage_requires_an_explicit_city_at_each_transition ... ok
+test v1_engine::v1_qim_engine::event_pass::tests::frozen_pass_defers_newly_scheduled_work ... ok
+test v1_engine::v1_qim_engine::event_pass::tests::live_rechecks_descendants_before_the_next_closure_and_leaves_future_entries ... ok
+test v1_engine::v1_qim_engine::snapshot::tests::qim_snapshot_matched_copy_benchmark ... ignored, isolated matched copy benchmark; --ignored --nocapture --test-threads=1
+test v1_engine::v1_qim_engine::native_stream::tests::failed_writer_never_acknowledges_frame ... ok
+test v1_engine::v1_qim_engine::snapshot::tests::qim_snapshot_clone_control_never_retains_and_modes_are_explicit ... ok
+test v1_engine::v1_qim_engine::native_stream::tests::exact_cost_and_boundaries ... ok
+test v1_engine::v1_qim_engine::snapshot::tests::qim_snapshot_retention_cap_and_saturation_only_evict_private_storage ... ok
+test v1_engine::v1_qim_engine::snapshot::tests::qim_snapshot_warm_refresh_preserves_existing_buffer_capacity_and_pointers ... ok
+test v1_engine::v1_qim_engine::tests::qim_anchor_route_refresh_and_od_never_run_early_or_twice ... ok
+test v1_engine::v1_qim_engine::tests::qim_anchor_clock_spec_and_earlier_wire_are_separate ... ok
+test v1_engine::v1_qim_engine::tests::qim_causal_lateness_counts_only_actual_clamping ... ok
+test v1_engine::v1_qim_engine::tests::qim_anchor_clock_nondyadic_feedback_is_preserved_across_reporting_grids ... ok
+test v1_engine::v1_qim_engine::tests::qim_causal_source_spec_is_explicit_and_rejects_incompatible_laws ... ok
+test v1_engine::v1_qim_engine::tests::qim_anchor_route_public_binding_uses_typed_canonical_spec ... ok
+test v1_engine::v1_qim_engine::tests::qim_anchor_route_spec_admits_only_departure_only_domain ... ok
+test v1_engine::v1_qim_engine::tests::qim_checkpoint_clocks_must_be_finite_forward_and_on_grid ... ok
+test v1_engine::v1_qim_engine::tests::qim_anchor_route_legacy_refresh_tolerance_and_slab_schedule_are_unchanged ... ok
+test v1_engine::v1_qim_engine::snapshot::tests::qim_snapshot_recycle_releases_sole_owned_large_route_payload ... ok
+test v1_engine::v1_qim_engine::snapshot::tests::qim_snapshot_refresh_replaces_poison_wrapped_queues_and_all_fields ... ok
+test qim_luti::tests::survivor_mean_prefers_the_failing_block_full_denominator_does_not ... ok
+test v1_engine::v1_qim_engine::snapshot::tests::qim_snapshot_refresh_grow_shrink_empty_and_route_replacement ... ok
+test v1_engine::v1_qim_engine::snapshot::tests::qim_snapshot_recycle_detaches_routes_without_forcing_committed_cow ... ok
+test v1_engine::v1_qim_engine::tests::qim_anchor_route_checkpoint_rejects_lost_phase_and_nonfinite_observations ... ok
+test v1_engine::v1_qim_engine::tests::qim_anchor_route_restart_at_and_between_refreshes_preserves_future_od ... ok
+test v1_engine::v1_qim_engine::tests::qim_anchor_route_discarded_previews_never_contribute_observations ... ok
+test v1_engine::v1_qim_engine::tests::qim_event_clock_non_mm_bus_does_not_board_a_future_ready_group ... ok
+test v1_engine::v1_qim_engine::tests::qim_anchor_route_nonaligned_refresh_offer_tie_and_legal_crossing_all_grids ... ok
+test v1_engine::v1_qim_engine::tests::qim_event_clock_non_mm_bus_waits_for_parent_completion_plus_dwell ... ok
+test v1_engine::v1_qim_engine::tests::qim_event_clock_spec_requires_the_supported_causal_domain ... ok
+test v1_engine::v1_qim_engine::tests::qim_event_clock_road_outputs_precede_equal_time_heap_closure ... ok
+test v1_engine::v1_qim_engine::v1_qim_mm::live::tests::mid_dwell_arrival_can_board_last_run_without_consuming_future_arrivals ... ok
+test v1_engine::v1_qim_engine::v1_qim_mm::tests::car_trip_cluster_cr0_matches_grouped_scores ... ok
+test v1_engine::v1_qim_engine::v1_qim_mm::tests::egress_at_a_stop_with_an_access_label ... ok
+test v1_engine::v1_qim_engine::v1_qim_mm::tests::itinerary_with_a_walk_after_a_ride_survives_a_better_walk_label ... ok
+test v1_engine::v1_qim_engine::tests::qim_event_clock_nondyadic_service_deadline_releases_zero_unload ... ok
+test v1_engine::v1_qim_engine::v1_qim_mm::tests::timetable_plan_transfer_egress_and_no_service ... ok
+test v1_engine::v1_qim_engine::v1_qim_route::tests::routing_spec_round_trip ... ok
+test v1_engine::v1_qim_engine::v1_qim_route::tests::td_path_closure_wait_is_fifo ... ok
+test v1_engine::v1_qim_engine::v1_qim_route::tests::td_path_free_flow_congestion_bans_and_discharge_rate ... ok
+test v1_engine::v1_qim_engine::tests::qim_event_clock_checkpoint_preserves_boundaries_work_and_law_identity ... ok
+test v1_engine::v1_qim_engine::v1_qim_mm::tests::replan_at_a_stop_skips_runs_that_already_left_it ... ok
+test v1_engine::v1_qim_engine::tests::qim_preview_storage_rejected_and_accepted_paths_keep_wire_and_observers ... ok
+test v1_engine::v1_qim_engine::tests::qim_event_clock_zero_unload_uses_the_actual_road_output_time ... ok
+test v1_road::v1_qim_road::tests::late_offer_clock_charges_each_interval_once_and_rejects_hidden_negative_walk ... ok
+test v1_road::v1_qim_road::tests::nodewait_absolute_ready_order_survives_split ... ok
+test v1_engine::v1_qim_engine::tests::qim_anchor_route_access_uses_refreshed_costs_strict_times_and_restart_cursor ... ok
+test v1_road::v1_qim_road::tests::kw_crossing_never_uses_immature_holes ... ok
+test v1_road::v1_qim_road::tests::g0_source_admission_and_pending_credit ... ok
+test v1_road::v1_qim_road::tests::kinematic_wave_delays_space_release_by_hole_travel_time ... ok
+test v1_road::v1_qim_road::tests::admit_offer_never_enters_before_the_offer ... ok
+test v1_road::v1_qim_road::tests::g0_merge_small_storage_v2_deadlocks_whole_footprint_drains ... ok
+test v1_road::v1_qim_road::tests::contested_storage_is_shared_by_the_node_model ... ok
+test v1_road::v1_qim_road::tests::nodewait_clock_hole_matures_at_its_represented_time ... ok
+test v1_road::v1_qim_road::tests::nodewait_anchor_inert_cut_preserves_downstream_start_speed ... ok
+test v1_road::v1_qim_road::tests::nodewait_anchor_isolated_source_rate_change_pause_and_resume ... ok
+test v1_road::v1_qim_road::tests::nodewait_anchor_state_rejects_unbound_and_corrupted_epochs ... ok
+test v1_road::v1_qim_road::tests::nodewait_anchor_road_rate_change_pause_and_resume ... ok
+test v1_engine::v1_qim_engine::tests::qim_anchor_clock_active_road_and_source_epochs_survive_restart ... ok
+test v1_road::v1_qim_road::tests::nodewait_event_clock_retains_inert_cut_control ... ok
+test v1_road::v1_qim_road::tests::nodewait_exact_boundary_settlement_is_idempotent ... ok
+test v1_road::v1_qim_road::tests::g0_finite_demand_truck_and_two_truck_gate ... ok
+test v1_road::v1_qim_road::tests::qim_export_g5_cases ... ignored
+test v1_road::v1_qim_road::tests::qim_export_reference_cases ... ignored
+test v1_road::v1_qim_road::tests::point_queue_has_no_spillback ... ok
+test v1_road::v1_qim_road::tests::qim_motion_matches_original_motion_bits ... ok
+test v1_road::v1_qim_road::tests::route_through_cell_smaller_than_footprint_is_rejected ... ok
+test v1_road::v1_qim_road::tests::spatial_queue_capacity_and_traversal ... ok
+test v1_road::v1_qim_road::tests::nodewait_guards_reject_before_offers_mutate_state ... ok
+test v1_road::v1_qim_road::tests::nodewait_fixed_history_trace_and_wait_survive_refinement ... ok
+test v1_road::v1_qim_road::tests::nodewait_isolated_source_respects_represented_boundary ... ok
+test v1_road::v1_qim_road::tests::nodewait_represented_deadline_rounds_down ... ok
+test v1_road::v1_qim_road::tests::nodewait_represented_deadline_rounds_up ... ok
+test v1_road::v1_qim_road::tests::nodewait_saturated_receive_cannot_admit_on_roundoff_residue ... ok
+test v1_road::v1_qim_road::tests::nodewait_source_partition_is_causal ... ok
+test v1_road::v1_qim_road::tests::nodewait_zero_residual_and_preemption_are_partition_consistent ... ok
+test v1_road::v1_qim_road::tests::qim_line_conserves_atoms_and_fifo ... ok
+test v1_road::v1_qim_road::traversal_cache::tests::traversal_cache_busy_table_uses_original_solver_without_publishing ... ok
+test v1_road::v1_qim_road::traversal_cache::tests::traversal_cache_native_solver_bits_cold_warm_and_adversarial_inputs ... ok
+test v1_road::v1_qim_road::traversal_cache::tests::traversal_cache_native_cold_thread_and_disabled_control_match ... ok
+test v1_road::v1_qim_road::traversal_cache::tests::traversal_cache_preserves_result_signs_and_does_not_cache_errors ... ok
+test v1_road::v1_qim_road::tests::spatial_queue_ddone_matches_lindley_recursion ... ok
+test v1_road::v1_qim_road::tests::original_bulk_law_absorbing_jam_and_spatial_queue_discharge ... ok
+test v1_road::v1_qim_road::tests::g0_existing_occupants_residual_space ... ok
+test v1_road::v1_qim_road::traversal_cache::tests::traversal_cache_full_key_collision_replacement_and_fixed_memory ... ok
+test v1_road::v1_qim_road::tests::weighted_source_shares_a_jammed_cell ... ok
+test v1_road::v1_qim_road::tests::contested_storage_follows_weights_and_is_label_invariant ... ok
+test v1_road::v1_qim_road::tests::passage_capacity_contract ... ok
+test v1_road::v1_qim_road::tests::traversal_cache_road_state_events_discarded_preview_and_cold_clone_parity ... ok
+test v1_road::v1_qim_road::tests::kw_jammed_corridor_front_moves_at_w ... ok
+test v1_road::v1_qim_road::tests::braided_corridor_interval_inheritance_multiplies_packets_not_mass ... ok
+test v1_road::v1_qim_road::tests::g0_ring_weighted_sources_have_no_reservation_deadlock ... ok
+test v1_road::v1_qim_road::tests::g0_ring_search_whole_footprint_has_no_reservation_deadlock ... ok
+test v1_road::v1_qim_road::tests::g0_ring_search_unequal_weights_has_no_reservation_deadlock ... ok
+test qim_mm_prepare::tests::qim_prepare_valley_bridge_detours_obey_both_stop_turns ... ok
+test v1_engine::v1_qim_engine::tests::qim_causal_checkpoint_audit_roundtrip_and_mode_separation ... ok
+test v1_engine::v1_qim_engine::tests::qim_multimodal_transit_contract_and_restart ... ok
+test v1_engine::v1_qim_engine::tests::qim_freight_tour_builder_contract ... ok
+test v1_engine::v1_qim_engine::tests::qim_dynamic_routing_switch_contract_and_restart ... ok
+
+test result: ok. 107 passed; 0 failed; 3 ignored; 0 measured; 383 filtered out; finished in 17.56s
+
