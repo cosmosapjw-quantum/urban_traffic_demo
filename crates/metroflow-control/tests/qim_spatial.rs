@@ -102,3 +102,86 @@ fn rejects_false_conservation_and_unbound_receipt() {
     r["replica_scale"] = json!(2);
     assert!(!invoke(&c, &m, &r, false, false).status.success());
 }
+
+#[test]
+fn sparse_replacement_and_dense_fallback_are_lossless() {
+    let (c, m, r) = fixture();
+    let o = invoke(&c, &m, &r, false, false);
+    assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+    let v: Value = serde_json::from_slice(&o.stdout).unwrap();
+    let fs = v["frames"].as_array().unwrap();
+    let mut current = Vec::<Value>::new();
+    for (j, f) in fs.iter().enumerate() {
+        let rows = f["rows"].as_array().unwrap();
+        match f["encoding"].as_str().unwrap() {
+            "dense" => current = rows.clone(),
+            "delta" => {
+                for update in rows {
+                    current[update[0].as_u64().unwrap() as usize] = update[1].clone();
+                }
+            }
+            e => panic!("bad encoding {e}"),
+        }
+        let cells = &r["state_digests"][j]["cells"];
+        let expected = (0..2)
+            .map(|i| {
+                json!([
+                    cells["mass"][i].as_u64().unwrap(),
+                    cells["pending"][i].as_u64().unwrap(),
+                    cells["entered"][i].as_f64().unwrap() as u64,
+                    cells["exited"][i].as_f64().unwrap() as u64,
+                    cells["speed"][i]
+                ])
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(current, expected);
+        let dense = f["dense_payload_bytes"].as_u64().unwrap() as usize;
+        let actual = serde_json::to_vec(rows).unwrap().len();
+        assert!(actual <= dense);
+    }
+    let (c, m, mut r) = fixture();
+    // Every row changes: dense must be selected when indices increase byte count.
+    r["state_digests"][1]["cells"]["entered"][0] = json!(4.0);
+    r["state_digests"][1]["cells"]["exited"][0] = json!(3.0);
+    let out = invoke(&c, &m, &r, false, false);
+    assert!(out.status.success());
+    let v: Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(v["frames"][1]["changed_count"], 2);
+    assert_eq!(v["frames"][1]["encoding"], "dense");
+    assert!(
+        v["frames"][1]["delta_payload_bytes"].as_u64().unwrap()
+            >= v["frames"][1]["dense_payload_bytes"].as_u64().unwrap()
+    );
+}
+fn bind_manifest(m: &mut Value, r: &mut Value) {
+    let static_id = seal(&mut m["static"], "identity");
+    r["original_identity"] = json!(format!(
+        "native-whole-v1:{static_id}:6442450944:bounded_bytes_v1:retained_capacity_v3"
+    ));
+    r["manifest_sha256"] = json!(sha(&serde_json::to_vec(m).unwrap()));
+}
+#[test]
+fn rejects_semantically_crosswired_geometry_and_clocks() {
+    let (c, mut m, mut r) = fixture();
+    // Reseal a genuinely incorrect endpoint, so hash checks alone cannot pass it.
+    m["static"]["route_arcs"][0][1] = json!("b");
+    bind_manifest(&mut m, &mut r);
+    assert!(!invoke(&c, &m, &r, false, false).status.success());
+    let (c, mut m, mut r) = fixture();
+    m["static"]["link_ids"][0] = json!("road|0");
+    bind_manifest(&mut m, &mut r);
+    assert!(!invoke(&c, &m, &r, false, false).status.success());
+    let (c, m, mut r) = fixture();
+    r["state_digests"][1]["cells"]["entered"][0] = json!(2.0);
+    r["state_digests"][1]["cells"]["exited"][0] = json!(1.0);
+    assert!(!invoke(&c, &m, &r, false, false).status.success());
+    let (c, m, mut r) = fixture();
+    r["series_per_minute"][0][1] = json!(2);
+    assert!(!invoke(&c, &m, &r, false, false).status.success());
+    let (c, m, mut r) = fixture();
+    r["state_digests"].as_array_mut().unwrap().pop();
+    assert!(!invoke(&c, &m, &r, false, false).status.success());
+    let (c, m, mut r) = fixture();
+    r["state_digests"][0]["cells"]["speed"] = json!([0.0]);
+    assert!(!invoke(&c, &m, &r, false, false).status.success());
+}
