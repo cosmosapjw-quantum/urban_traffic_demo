@@ -1,12 +1,13 @@
 //! Read-only, hash-bound spatial projection of actually recorded QIM checkpoints.
 //! No traffic evolution, inferred velocity, or reconstruction of unobserved times.
-use crate::{qim_replay::read_selected, require, sha, Result};
+use crate::{qim_replay::read_selected, require, Result};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
 use std::{
     collections::{BTreeMap, BTreeSet},
-    io::{self, Write},
+    io::{self, BufWriter, Write},
     path::Path,
 };
 
@@ -62,7 +63,25 @@ fn decode<T: serde::de::DeserializeOwned>(v: Value, name: &str) -> Result<T> {
 fn seal(v: &mut Value, key: &str) -> Result<String> {
     let old = digest(&v[key], key)?;
     v[key] = json!("");
-    let new = sha(&serde_json::to_vec(v).map_err(|e| e.to_string())?);
+    // Canonical JSON bytes are identical to to_vec, without retaining a large
+    // intermediate serialization buffer. Buffer tiny serializer writes.
+    struct Sink(Sha256);
+    impl Write for Sink {
+        fn write(&mut self, b: &[u8]) -> io::Result<usize> {
+            self.0.update(b);
+            Ok(b.len())
+        }
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+    let mut sink = Sink(Sha256::new());
+    {
+        let mut w = BufWriter::with_capacity(65536, &mut sink);
+        serde_json::to_writer(&mut w, v).map_err(|e| e.to_string())?;
+        w.flush().map_err(|e| e.to_string())?;
+    }
+    let new = format!("{:x}", sink.0.finalize());
     v[key] = json!(old);
     require(old == new, &format!("{key} canonical SHA mismatch"))?;
     Ok(old)
@@ -461,6 +480,12 @@ pub fn command(args: &[String]) -> Result<Value> {
             && m["static"]["schedule_identity"] == schedule,
         "city/schedule binding mismatch",
     )?;
+    let step = finite(&m["static"]["step_s"], "manifest step")?;
+    let (sections, links, view_box) = topology(&mut city, &m["static"])?;
+    // Geometry and registry now own precisely the needed fields. Release the
+    // full city and schedule before allocating the receipt/frame representation.
+    drop(city);
+    drop(m);
     let r = Value::Object(read_selected(
         Path::new(&args[4]),
         &args[5],
@@ -488,12 +513,11 @@ pub fn command(args: &[String]) -> Result<Value> {
         "requires fresh unit-replica kinematic-wave QIM",
     )?;
     require(
-        finite(&r["step_s"], "receipt step")? == finite(&m["static"]["step_s"], "manifest step")?,
+        finite(&r["step_s"], "receipt step")? == step,
         "step binding mismatch",
     )?;
     digest(&r["executable_sha256"], "producer sha")?;
     text(&r["model_identity"], "model identity")?;
-    let (sections, links, view_box) = topology(&mut city, &m["static"])?;
     let n = links.len();
     let (frames, absent) = if parallel {
         extract_with(&r, n, true)?
@@ -509,4 +533,107 @@ pub fn command(args: &[String]) -> Result<Value> {
         "row_fields":["atoms_on_road","pending_atoms","entered_atom_count","exited_atom_count","internal_speed_field_not_observed_velocity"],
         "view_box":view_box,"sections":sections,"links":links,"frames":frames,"unobserved_digest_times_s":absent
     }))
+}
+
+#[cfg(test)]
+mod spatial_benchmark {
+    use super::*;
+    use std::{hint::black_box, time::Instant};
+    fn actual_rows() -> Vec<Vec<Row>> {
+        let path = std::env::var("METROFLOW_SPATIAL_BENCH_DAY").unwrap();
+        let hash = std::env::var("METROFLOW_SPATIAL_BENCH_SHA").unwrap();
+        let r = Value::Object(read_selected(Path::new(&path), &hash, Some(REPORT_FIELDS)).unwrap());
+        r["state_digests"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|d| {
+                let c = d.get("cells")?;
+                Some(
+                    (0..c["mass"].as_array().unwrap().len())
+                        .map(|i| {
+                            let v = finite(&c["speed"][i], "speed").unwrap();
+                            Row(
+                                count(&c["mass"][i], "m").unwrap(),
+                                count(&c["pending"][i], "p").unwrap(),
+                                count(&c["entered"][i], "e").unwrap(),
+                                count(&c["exited"][i], "x").unwrap(),
+                                if v == 0. { 0. } else { v },
+                            )
+                        })
+                        .collect(),
+                )
+            })
+            .collect()
+    }
+    // Test-only AVX2 candidate. Packing is included in the measured cost.
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx2")]
+    unsafe fn avx_same(a: &[u64; 5], b: &[u64; 5]) -> bool {
+        use std::arch::x86_64::*;
+        let x = _mm256_loadu_si256(a.as_ptr() as *const __m256i);
+        let y = _mm256_loadu_si256(b.as_ptr() as *const __m256i);
+        _mm256_movemask_epi8(_mm256_cmpeq_epi64(x, y)) == -1 && a[4] == b[4]
+    }
+    #[cfg(target_arch = "x86_64")]
+    fn vector_candidate(a: &[Row], b: &[Row]) -> Vec<(usize, Row)> {
+        assert!(std::is_x86_feature_detected!("avx2"));
+        a.iter()
+            .zip(b)
+            .enumerate()
+            .filter_map(|(i, (a, b))| {
+                let aa = [a.0, a.1, a.2, a.3, a.4.to_bits()];
+                let bb = [b.0, b.1, b.2, b.3, b.4.to_bits()];
+                (!unsafe { avx_same(&aa, &bb) }).then_some((i, *b))
+            })
+            .collect()
+    }
+    #[test]
+    #[ignore = "explicit actual-data benchmark"]
+    fn actual_sparse_scan() {
+        let rows = actual_rows();
+        assert!(rows.len() >= 2);
+        let pairs = rows.windows(2).collect::<Vec<_>>();
+        for p in &pairs {
+            let a = changes(&p[0], &p[1], false);
+            assert_eq!(a, changes(&p[0], &p[1], true));
+            #[cfg(target_arch = "x86_64")]
+            if std::is_x86_feature_detected!("avx2") {
+                assert_eq!(a, vector_candidate(&p[0], &p[1]));
+            }
+        }
+        fn bench(pairs: &[&[Vec<Row>]], f: impl Fn(&[Row], &[Row]) -> Vec<(usize, Row)>) -> f64 {
+            let mut times = Vec::new();
+            const REPEAT: usize = 300;
+            for _ in 0..7 {
+                let start = Instant::now();
+                for _ in 0..REPEAT {
+                    for p in pairs {
+                        black_box(f(black_box(&p[0]), black_box(&p[1])));
+                    }
+                }
+                times.push(start.elapsed().as_secs_f64() * 1e6 / (REPEAT * pairs.len()) as f64);
+            }
+            times.sort_by(f64::total_cmp);
+            times[3]
+        }
+        let scalar = bench(&pairs, |a, b| changes(a, b, false));
+        let parallel = bench(&pairs, |a, b| changes(a, b, true));
+        println!(
+            "actual_pairs={} links={} scalar_median_us={:.6} rayon4_median_us={:.6}",
+            pairs.len(),
+            rows[0].len(),
+            scalar,
+            parallel
+        );
+        #[cfg(target_arch = "x86_64")]
+        if std::is_x86_feature_detected!("avx2") {
+            println!(
+                "avx2_packing_included_median_us={:.6}",
+                bench(&pairs, vector_candidate)
+            );
+        } else {
+            println!("avx2 unavailable");
+        }
+    }
 }
