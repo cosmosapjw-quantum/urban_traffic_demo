@@ -1,0 +1,1056 @@
+{
+  "schema": "metroflow_adaptive_research_sources_v1",
+  "version": "1.0.0",
+  "status": "source_inspected",
+  "planning_date": "2026-12-05",
+  "timezone": "Asia/Seoul",
+  "repository_baseline": {
+    "repository": "cosmosapjw-quantum/urban_traffic_demo",
+    "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo",
+    "worktree": "/home/cosmosapjw/metroflow_q05_replay_20261205",
+    "branch": "research/q05-integration-review-20261205",
+    "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+    "tree_sha1": "395de5908ac7f6159f3a9e175b94dbc9bf8270c1",
+    "observed_clean": true,
+    "observed_origin_equal_to_local": true,
+    "inspection_status": "source_inspected",
+    "authority": "Current source baseline for this proposed plan; no new adaptive runtime is implemented by this register."
+  },
+  "evidence_policy": {
+    "identity_domains": "Git commit/blob SHA1, raw file SHA256, Library identity, semantic model identity and numerical agreement are distinct.",
+    "unreported_hashes": "No missing blob/raw-file hash is invented; exact commit+path or returned Library identity remains the locator.",
+    "current_work": "Source archaeology, direct derivations, bounded counterexamples and exact arithmetic/CAS checks are current work; see CRITICAL_REVALIDATION_KO.md for current claims.",
+    "historical_execution": "Archived tests, city runs and RKTE application checks are not newly executed in this planning task.",
+    "scope": "This register supports a proposed12-node research plan; it does not activate a simulator plan or certify a new physics model.",
+    "q05_comparator": "Q05 is an archived reference only. A changed-transport adaptive experiment requires a newly matched non-adaptive control."
+  },
+  "sources": [
+    {
+      "id": "H01",
+      "title": "Original MetroFlow product, traffic and routing design (2026-03-26 KST)",
+      "kind": "project_primary_source",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "049236458fdb5a7e327b0e494ab5f5cc3ad25b61",
+          "path": "docs/PRD.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/049236458fdb5a7e327b0e494ab5f5cc3ad25b61/docs/PRD.md",
+          "blob_sha1": "f8cc371410ca0e24b0947cda3d6772787efddc7a"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "049236458fdb5a7e327b0e494ab5f5cc3ad25b61",
+          "path": "docs/TRAFFIC_DYNAMICS_DESIGN.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/049236458fdb5a7e327b0e494ab5f5cc3ad25b61/docs/TRAFFIC_DYNAMICS_DESIGN.md",
+          "blob_sha1": "e76ce40b9f0d56c165cad042744ebf7e47cf8c04"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "049236458fdb5a7e327b0e494ab5f5cc3ad25b61",
+          "path": "docs/ROUTING_AND_LEARNING_DESIGN.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/049236458fdb5a7e327b0e494ab5f5cc3ad25b61/docs/ROUTING_AND_LEARNING_DESIGN.md",
+          "blob_sha1": "43ae258bf224f336caa0e8bb1729499e134d97ae"
+        }
+      ],
+      "read_scope": "Historical Git versions and history were directly inspected by the source-archaeology agent; relevant persistent-citizen, commodity, multirate, active-matter and routing sections were read.",
+      "supports": [
+        "Persistent residents, mesoscopic traffic, generalized cost, candidate routes, conditional rerouting, accessibility and lagged land use were original goals.",
+        "Routing design explicitly names active-matter closure, density, queue, pressure, alignment EMA, urgency, preferences and noise."
+      ],
+      "limitations": [
+        "Target architecture is not proof that a continuous kinetic model was implemented or calibrated."
+      ],
+      "inspection_record": "metroflow_history_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "H02",
+      "title": "Original architecture constitution (2026-03-26 KST)",
+      "kind": "project_primary_source",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "65245008af2387a8ce56e72d54a198394de3eee2",
+          "path": "memory/constitution.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/65245008af2387a8ce56e72d54a198394de3eee2/memory/constitution.md",
+          "blob_sha1": "7c78e214c9558bcb1023854e55025f1c554aadee"
+        }
+      ],
+      "read_scope": "Historical constitution and its design constraints were directly inspected.",
+      "supports": [
+        "Immutable world state, explicit units, multirate scheduler, cache invalidation and deterministic replay were architectural commitments."
+      ],
+      "limitations": [
+        "Historical Python/JAX preferences are superseded by the current Rust-backend/Python-frontend instruction.",
+        "The constitution is a design authority, not physical validation."
+      ],
+      "inspection_record": "metroflow_history_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "H03",
+      "title": "Bounded active mesoscopic prototype (2026-10-24)",
+      "kind": "project_primary_source",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "3d83db01e9d028578de857ab66d98bf7964a5e3c",
+          "path": "docs/research/ACTIVE_MESO_DESIGN_20261024.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/3d83db01e9d028578de857ab66d98bf7964a5e3c/docs/research/ACTIVE_MESO_DESIGN_20261024.md"
+        },
+        {
+          "type": "historical_code_reference",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "path": "src/metroflow/active_meso.py",
+          "identity_scope": "Path preserved from the inspected history evidence note; an independently recorded exact code blob or code-file commit identity is not available in that note."
+        },
+        {
+          "type": "historical_code_reference",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "filename": "kinetic_routes.py",
+          "identity_scope": "Filename preserved as recorded in the history evidence note; parent directory and exact code blob/commit identity are not asserted here."
+        }
+      ],
+      "read_scope": "Historical design and corresponding prototype source were inspected for stopped/driving cohorts, residence stages, perceived costs and route admission.",
+      "supports": [
+        "Two-state activity and delayed route shares existed as a bounded computational closure.",
+        "Prototype-specific finite budgets: K<=8, at most512 Dijkstra calls and100000 state scalars."
+      ],
+      "limitations": [
+        "Those budgets are historical prototype constraints, not a theorem for the new model.",
+        "Archived finite synthetic checks were not rerun; city calibration, general FIFO, wave dynamics and time-dependent global optimality were not established."
+      ],
+      "inspection_record": "metroflow_history_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "H04",
+      "title": "Continuous-state axiomatic correction and gap/characteristic derivation (2026-10-24)",
+      "kind": "project_primary_source",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "123b22062bdbfb03573b3595d063303fbb3c0c62",
+          "path": "docs/research/axiom_gap_20261024/DERIVATION_KO.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/123b22062bdbfb03573b3595d063303fbb3c0c62/docs/research/axiom_gap_20261024/DERIVATION_KO.md",
+          "blob_sha1": "4ef4d20de95f27c23c0c2b71af127c8d39f39f82"
+        },
+        {
+          "type": "git_commit",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "6f45a3ccc75fe1da07e0820776d0b5ae617a7ae2",
+          "role": "code continuation"
+        },
+        {
+          "type": "git_commit",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "10737b2fb0e1396f1f8be97556cb66fdb5b6a9aa",
+          "role": "conditional gap and braking continuation"
+        }
+      ],
+      "read_scope": "Derivation and historical continuations were inspected; local PDMP, continuous velocity, first passage and conditional gap assumptions were extracted.",
+      "supports": [
+        "Binary control mode is distinct from continuous physical velocity.",
+        "Local fixed-coefficient moment closure and stationary Beta law are conditional exact results.",
+        "Same-characteristic travel time is the appropriate bridge to routing cost."
+      ],
+      "limitations": [
+        "Density-square hazards and mean-gap closure are additional constitutive assumptions.",
+        "General endogenous leader/gap closure and city-scale pair safety were not completed."
+      ],
+      "inspection_record": "metroflow_history_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "H05",
+      "title": "Original seven traffic axioms v0.1 and recovery provenance",
+      "kind": "project_primary_source",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_9f7479b0bb0481919cdc47f1a33c9a0f",
+          "name": "AXIOMATIC_FOUNDATIONS_KO.md",
+          "url": "https://chatgpt.com/library?file_id=libfile_9f7479b0bb0481919cdc47f1a33c9a0f&account_id=personal",
+          "raw_sha256_status": "not_newly_computed_in_this_investigation",
+          "backing_file_id": "file_00000000240081fabb07d380646363a1"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "path": "artifacts/akm2_gap_clock_20261129/R01_library_sources.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/a3a27ade61db0355a592771ead61b6c636231515/artifacts/akm2_gap_clock_20261129/R01_library_sources.md"
+        },
+        {
+          "type": "git_commit",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "b9a955a209eb12ce42d4b9340a51240bceb4caa4",
+          "role": "2026-11-29 recovery record"
+        }
+      ],
+      "read_scope": "Full282lines, sections0–9, directly read in this planning task by root and independent agents. Library metadata size29038bytes; raw file-byte SHA was not calculated.",
+      "supports": [
+        "A1 continuous motion, A2 type/purpose, A3 causal finite information, A4 positive kinetic observables, A5 correlations, A6 potential distinctions, A7 bottom-up/top-down coupling.",
+        "The original two-state closure was explicitly distinguished from foundational axioms.",
+        "The earlier failed search was superseded by actual recovery."
+      ],
+      "limitations": [
+        "The source calls itself a theoretical draft and direct derivation, not a new simulator or empirical validation.",
+        "Original historical seven arithmetic examples and Wolfram results were not treated as fresh runs; separate current audit checks are recorded in the critical-revalidation artifacts."
+      ],
+      "inspection_record": "rkte_axiom_audit.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "H06",
+      "title": "KCMB microscopic–kinetic–moment bridge (2026-11-18/19)",
+      "kind": "project_primary_source",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "23b200d636ca9465942baacb2287ccb2830047bf",
+          "path": "docs/research/KCMB_MICRO_KINETIC_MACRO_THEORY_R1_R10_20261118_KO.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/23b200d636ca9465942baacb2287ccb2830047bf/docs/research/KCMB_MICRO_KINETIC_MACRO_THEORY_R1_R10_20261118_KO.md"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "55e50ae787f85525f62e96e728bf699413354681",
+          "path": "crates/metroflow-rust/src/v1_kcmb.rs",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/55e50ae787f85525f62e96e728bf699413354681/crates/metroflow-rust/src/v1_kcmb.rs"
+        }
+      ],
+      "read_scope": "Historical theory and Rust implementation were read for generator action, continuous bounded velocity, Markov control and network-transfer scope.",
+      "supports": [
+        "Exact local intertwining for the declared frozen PDMP tests.",
+        "Positive conservative network transfer under specified quota/closure assumptions."
+      ],
+      "limitations": [
+        "Not arbitrary clipped-acceleration closure, full pair collision safety, strict class FIFO or a full-network kinetic limit.",
+        "Historical tests were inspected as records, not rerun."
+      ],
+      "inspection_record": "metroflow_history_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "H07",
+      "title": "AKM local closure and terminal joint-information counterexample (2026-11-28/29)",
+      "kind": "project_primary_source",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "c5a57b3aba8e23569838fda27e2a68797c9f0e30",
+          "path": "docs/research/ACTIVE_KINETIC_MESO_THEORY_20261128.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/c5a57b3aba8e23569838fda27e2a68797c9f0e30/docs/research/ACTIVE_KINETIC_MESO_THEORY_20261128.md"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "2b1d21ed2774dc56a77ef7a8c09d65a71ba37926",
+          "path": "docs/research/AKM_D13_TERMINAL_SYNTHESIS_20261129.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/2b1d21ed2774dc56a77ef7a8c09d65a71ba37926/docs/research/AKM_D13_TERMINAL_SYNTHESIS_20261129.md"
+        },
+        {
+          "type": "git_commit",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "4bd91eece722a251c5652c489640279cb00930af",
+          "role": "earlier theory revision"
+        }
+      ],
+      "read_scope": "Historical local theorem restrictions and terminal D13 synthesis were directly inspected.",
+      "supports": [
+        "Equal speed/birth marginals need not determine velocity-selected birth flux.",
+        "Fixed-support work bounds require supports to remain fixed.",
+        "A/B/D candidate nonacceptance and its exact scope must be preserved."
+      ],
+      "limitations": [
+        "NO_CANDIDATE was a finite candidate-family result, not a no-go for all mesoscopic models.",
+        "No historical city campaign was rerun."
+      ],
+      "inspection_record": "metroflow_history_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "H08",
+      "title": "AKM2 conditional gap, information and passage research (2026-11-29)",
+      "kind": "project_primary_source",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "bcbc8cee059fea5e298246087b38c1e150b71527",
+          "path": "docs/akm2/THEORY_R01_R10_KO.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/bcbc8cee059fea5e298246087b38c1e150b71527/docs/akm2/THEORY_R01_R10_KO.md"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "bcbc8cee059fea5e298246087b38c1e150b71527",
+          "path": "docs/akm2/RESEARCH_SSOT_KO.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/bcbc8cee059fea5e298246087b38c1e150b71527/docs/akm2/RESEARCH_SSOT_KO.md"
+        },
+        {
+          "type": "git_commit",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "84333198eaa0c8d0f1140b49c29c4cea0427d6d3",
+          "role": "initialization"
+        }
+      ],
+      "read_scope": "AKM2 theory/SSOT were inspected for original-source recovery, gap-dependent hazards, correlation hierarchy and passage clocks.",
+      "supports": [
+        "Nonlinear hazard depends on E[ell^2/(ell+h)^2], not density alone.",
+        "Gap-variance corrections and dVar(h)/dt=2Cov(h,w-v) expose missing joint information."
+      ],
+      "limitations": [
+        "A common entry clock preserves order under its assumptions but does not determine every individual first-passage time.",
+        "Retained finite-information/LUTI/native results are scoped historical assets."
+      ],
+      "inspection_record": "metroflow_history_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "H09",
+      "title": "AKM3 coupled-city findings and negative witnesses (2026-11-29/30)",
+      "kind": "project_primary_source",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "d72921f6380597f0d11995f0e5a0a934553e49ab",
+          "path": "docs/akm3/RESEARCH_SSOT_KO.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/d72921f6380597f0d11995f0e5a0a934553e49ab/docs/akm3/RESEARCH_SSOT_KO.md"
+        }
+      ],
+      "read_scope": "Terminal SSOT and relevant K01–K03/K11–K14 history reports were inspected; exact auxiliary filenames were not independently added to this register.",
+      "supports": [
+        "Fixed-order conditional ring improvements and city representation gains coexist with full-storage/gap/readiness failures.",
+        "The mandatory-stop merge did not complete by900s in the recorded experiment."
+      ],
+      "limitations": [
+        "Finite-horizon noncompletion is not by itself proof of permanent deadlock.",
+        "Weighted-rank full-day runs retained unsupported services and did not satisfy original V03 identity.",
+        "Historical runtimes and tests were not freshly executed."
+      ],
+      "inspection_record": "metroflow_history_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "H10",
+      "title": "AKM4 original-goal separation (2026-11-30)",
+      "kind": "project_primary_source",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "448c2c2984e72378dd79344b715c85f3801795f9",
+          "path": "docs/akm4/RESEARCH_PLAN_KO.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/448c2c2984e72378dd79344b715c85f3801795f9/docs/akm4/RESEARCH_PLAN_KO.md"
+        }
+      ],
+      "read_scope": "Historical research plan and its three goal axes were directly inspected.",
+      "supports": [
+        "KINETIC_FOUNDATION, COUPLED_CITY and ORIGINAL_V03 were explicitly separate obligations.",
+        "Same-generator passage, causal route/LUTI, service support and representation cost were identified independently."
+      ],
+      "limitations": [
+        "This plan reuses source facts and negative results; it does not restart or extend the old AKM4 DAG."
+      ],
+      "inspection_record": "metroflow_history_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "H11",
+      "title": "QIM-KW primary event model and authority change (2026-12-02)",
+      "kind": "project_primary_source",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "path": "docs/qim/RESEARCH_SSOT_KO.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/a3a27ade61db0355a592771ead61b6c636231515/docs/qim/RESEARCH_SSOT_KO.md"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "path": "docs/research/QIM_KW_PRIMARY_EVENT_THEORY_20261202.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/a3a27ade61db0355a592771ead61b6c636231515/docs/research/QIM_KW_PRIMARY_EVENT_THEORY_20261202.md"
+        },
+        {
+          "type": "git_commit",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "e28b7da59ada764e1b9a30ce29069478b34413e4",
+          "role": "historical QIM-KW model/authority transition"
+        },
+        {
+          "type": "git_commit",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "9eb3cc906191707afa6fb534616ef04cd18b3042",
+          "role": "historical QIM-KW model/authority transition"
+        },
+        {
+          "type": "git_commit",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "0d5431e0d2ed622f41a43b95c186c48251743263",
+          "role": "historical QIM-KW model/authority transition"
+        }
+      ],
+      "read_scope": "Current pinned SSOT/theory and historical authority commits were inspected.",
+      "supports": [
+        "QIM-KW became an explicitly authorized primary model; old exact V03 acceptance was retained separately.",
+        "Event visibility, simultaneous-event convention, restart sufficiency and conditional event-count bounds already have scoped derivations."
+      ],
+      "limitations": [
+        "Existing finite refinement checks are not a general continuous kinetic-limit theorem.",
+        "New internal and route events require compatible extension of these conditions."
+      ],
+      "inspection_record": "metroflow_history_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "H12",
+      "title": "Pinned Q05 native carrier, route, road and event implementation",
+      "kind": "project_primary_source",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "path": "crates/metroflow-rust/src/v1_qim_route.rs",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/a3a27ade61db0355a592771ead61b6c636231515/crates/metroflow-rust/src/v1_qim_route.rs"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "path": "crates/metroflow-rust/src/v1_qim_engine.rs",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/a3a27ade61db0355a592771ead61b6c636231515/crates/metroflow-rust/src/v1_qim_engine.rs"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "path": "crates/metroflow-rust/src/v1_qim_road.rs",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/a3a27ade61db0355a592771ead61b6c636231515/crates/metroflow-rust/src/v1_qim_road.rs"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "path": "crates/metroflow-rust/src/v1_qim_stream.rs",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/a3a27ade61db0355a592771ead61b6c636231515/crates/metroflow-rust/src/v1_qim_stream.rs"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "path": "docs/qim/PLAN.json",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/a3a27ade61db0355a592771ead61b6c636231515/docs/qim/PLAN.json"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "path": "docs/qim/RESEARCH_SSOT_KO.md",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/a3a27ade61db0355a592771ead61b6c636231515/docs/qim/RESEARCH_SSOT_KO.md"
+        },
+        {
+          "type": "git_commit",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "f34555102b8f6175da1d9a2bb79299d9c9add249",
+          "role": "routing introduction"
+        }
+      ],
+      "read_scope": "Current source inspected by root/history/code-audit agents. QimAtom identity/ownership, attach_routing/config guards, route_after_step, global sampled cost, free traversal and restart boundaries were read. No new native build or regression run was performed in this planning task.",
+      "supports": [
+        "Latent en-route suffix logic exists, but current anchor/event-clock admitted configuration requires enroute off.",
+        "Current algorithm preserves physical prefix and current link while changing future suffix and registry ownership.",
+        "Accepted-switch cap alone does not bound failed searches.",
+        "Current global timestamped information is not vehicle-local finite spatial information."
+      ],
+      "limitations": [
+        "Source presence is not evidence that the rejected anchor-clock/en-route combination is integrated.",
+        "Q05 is VERIFIED_SCOPED, PLAN1.4, release_accepted=false.",
+        "Continuous-velocity/source-to-cost equivalence is stronger than existing QIM event semantics."
+      ],
+      "inspection_record": "metroflow_history_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "K01",
+      "title": "Current RKTE/BHIF consolidated formalism, 2026-12-05",
+      "kind": "research_primary_report",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_5e32059dd084819180f7b352e90a014a",
+          "name": "RKTE_BHIF_Final_REVTeX_20261205(1).pdf",
+          "url": "https://chatgpt.com/library?file_id=libfile_5e32059dd084819180f7b352e90a014a&account_id=personal",
+          "raw_sha256_status": "not_newly_computed_in_this_investigation",
+          "backing_file_id": "file_0000000010808206a4269ed004ed2e43"
+        },
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_19403fc7375081919b5203d7a8125641",
+          "name": "RKTE_BHIF_Final_REVTeX_20261205.pdf",
+          "url": "https://chatgpt.com/library?file_id=libfile_19403fc7375081919b5203d7a8125641&account_id=personal",
+          "raw_sha256_status": "not_newly_computed_in_this_investigation",
+          "backing_file_id": "file_000000007ab481faa6a66d5b412a026b"
+        }
+      ],
+      "read_scope": "Latest872-page edition: title, §§II–IV pp5–8, §8.11 pp32–33, §15.11.2–3 p138 and §35.14.1 pp378–379 directly read. Earlier same-title edition additionally read §7.4 pp15–16, §32.15 p313 and §35.14 continuation. The entire PDF was not audited.",
+      "supports": [
+        "Positive internal-test functionals and physical pairing.",
+        "Actual streaming/collision/source law and material anchoring.",
+        "Predictive equivalence over allowed continuations; whole-fibre derivative/jump compatibility plus uniqueness and receiver factorization.",
+        "Exact initial-state memory term; spectator counterexample; bounded activity model."
+      ],
+      "limitations": [
+        "Minimal retained information does not imply finite dimension, measurable transition kernels or low computational cost.",
+        "A geometrical/positive state representation does not derive material ontology or source balance.",
+        "Matching inspected passages does not establish byte identity of the two PDF editions."
+      ],
+      "inspection_record": "rkte_metroflow_source_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "K02",
+      "title": "Time-evolving activity and live source/force code",
+      "kind": "research_primary_code",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "remote_source_file",
+          "device_id": "edd1b263-56a0-4391-8a2a-677dd00eabf5",
+          "path": "/home/cosmosapjw/research_runs/RKTE_active_web_20261129/pm/live_pm.py",
+          "sha256": "d3c685ea8a46012df2929f4e1e3e5816ca95f76be403ce9e747f3188ee9e17b8"
+        }
+      ],
+      "read_scope": "Entire150-line source directly read and SHA256 computed on the authorized remote device.",
+      "supports": [
+        "Per-carrier A in[0,1] evolves under tau_A A_dot=u-A.",
+        "Actual expm1/small-step piecewise-linear forcing update retains previous driver.",
+        "Carrier marks deposit to modified mass source; corresponding adjoint gather changes subsequent motion."
+      ],
+      "limitations": [
+        "Inspected, not rerun in this planning task.",
+        "Cosmological tau_A2Gyr and comoving units cannot be copied into traffic.",
+        "Full gas/engine stress-energy closure, separate gas velocity and empirical calibration remain outside this source model."
+      ],
+      "inspection_record": "rkte_metroflow_source_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "K03",
+      "title": "Active PM methods, native kernel provenance and ownership",
+      "kind": "research_primary_code_and_methods",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "remote_source_file",
+          "device_id": "edd1b263-56a0-4391-8a2a-677dd00eabf5",
+          "path": "/home/cosmosapjw/research_runs/RKTE_active_web_20261129/pm/README.md",
+          "sha256": "77f647d488367bb55b7d831dcadf0f63369739ad64efd30733457d01d2c95cff"
+        },
+        {
+          "type": "remote_source_file",
+          "device_id": "edd1b263-56a0-4391-8a2a-677dd00eabf5",
+          "path": "/home/cosmosapjw/research_runs/RKTE_active_web_20261129/pm/live_cic.cpp",
+          "sha256": "955c4e3dc9d9d4aa8d8210a0f1145ba0811654a434e815bdb089af7a5fe0f930"
+        }
+      ],
+      "read_scope": "PM README read in full; live_cic.cpp existence and SHA256 confirmed, but its full source was not independently reread. README names the predecessor ac_cosmo03/pm.cpp SHA2568779fd17b887aeb2565cbf0a19d208f61390f4eee32f53f1318ab383d06f86f9.",
+      "supports": [
+        "Stable Lagrangian IDs, particle/grid units, serial CIC deposition and adjoint gather source lineage.",
+        "Live and passive branches use matched initial state and declared weak-field PM approximations."
+      ],
+      "limitations": [
+        "Documentation provenance and kernel hash do not equal new numerical validation.",
+        "Historical adaptive convergence claims remain confined to their declared source bands and projection tests."
+      ],
+      "inspection_record": "rkte_metroflow_source_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "K04",
+      "title": "Mechanical activeness, reservoir and dissipative alignment experiment",
+      "kind": "research_primary_code",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "remote_source_file",
+          "device_id": "edd1b263-56a0-4391-8a2a-677dd00eabf5",
+          "path": "/home/cosmosapjw/research_runs/RKTE_active_web_20261129/collective20261129/collective.py",
+          "sha256": "196308e13ac7eada14fd5ccd973daf6261e7fabe44ccd5832b7305b5ae24a537"
+        }
+      ],
+      "read_scope": "Entire129-line source directly read and SHA256 computed.",
+      "supports": [
+        "Declared fuel inflow, positive-work debit, energy cap and negative-work record.",
+        "Reciprocal smoothed force and symmetric weighted alignment with dissipation assertion.",
+        "Mechanical energy accounting is additional to the bounded activity law."
+      ],
+      "limitations": [
+        "Not rerun; source assertions are not fresh passed tests.",
+        "This is a separate effective mechanical experiment, not the same model as density-only mark redistribution.",
+        "Units and assumed reservoir are application-specific and not a driver-behavior calibration."
+      ],
+      "inspection_record": "rkte_metroflow_source_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "K05",
+      "title": "Archived N128 active source/projection witness",
+      "kind": "archived_numerical_receipt",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "remote_source_file",
+          "device_id": "edd1b263-56a0-4391-8a2a-677dd00eabf5",
+          "path": "/home/cosmosapjw/research_runs/RKTE_active_web_20261129/joint20261129/N128_on_96_main/receipt.json",
+          "sha256": "f1a711bd1caa3d9cd3b6cc788ab0a14f4052efeb94171543abbbce8417a69ea1"
+        }
+      ],
+      "read_scope": "Entire23-line receipt directly read and SHA256 computed; simulation not rerun.",
+      "supports": [
+        "N128, nominal96steps, z0.5,2097152particles,512screen.",
+        "Archived mean_A0.2596781262827159, mean_static0.2596781300251081, RMS difference0.034067535376775426."
+      ],
+      "limitations": [
+        "Archived witness of time-history differences, not unique microscopic identifiability or empirical validation.",
+        "The receipt position_replay_max_Mpc_h is null; no exact position-replay result is inferred from it."
+      ],
+      "inspection_record": "rkte_metroflow_source_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "K06",
+      "title": "RKTE application release2026.12.5 and declared verification scope",
+      "kind": "application_release_documentation",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_4dc89d47ef948191bd862c02ce814e75",
+          "name": "RKTE_Application_Guide_20261205.md",
+          "url": "https://chatgpt.com/library?file_id=libfile_4dc89d47ef948191bd862c02ce814e75&account_id=personal",
+          "raw_sha256_status": "not_newly_computed_in_this_investigation",
+          "backing_file_id": "file_00000000a05881fa89478ca250cc414a"
+        },
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_49824fa2d6048191b0274da67ad5dd7e",
+          "name": "RKTE_RELEASE_NOTES_20261205.md",
+          "url": "https://chatgpt.com/library?file_id=libfile_49824fa2d6048191b0274da67ad5dd7e&account_id=personal",
+          "raw_sha256_status": "not_newly_computed_in_this_investigation",
+          "backing_file_id": "file_00000000ac2481faaf69111d1f63a883"
+        },
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_fdb50e59e4808191a0757c6c8aa32868",
+          "name": "RKTE_RELEASE_INDEX_20261205.json",
+          "url": "https://chatgpt.com/library?file_id=libfile_fdb50e59e4808191a0757c6c8aa32868&account_id=personal",
+          "raw_sha256_status": "not_newly_computed_in_this_investigation",
+          "backing_file_id": "file_000000002b5881faa2cfe7441df19df0"
+        }
+      ],
+      "read_scope": "Guide lines1–180 and388–439 directly read; release notes all27lines directly read; release-index metadata identified but full index was not read by this source agent.",
+      "supports": [
+        "Release records34 installed application packages and74 declared finite command checks.",
+        "AC_COSMO_03 and AC_FRB_05 preserve original numerical source and separate installation verification from physical qualification."
+      ],
+      "limitations": [
+        "Recorded installation/replay results are archived relative to this planning task, not newly executed here.",
+        "General physical closure, production/observational qualification and original failed scientific gates remain separate.",
+        "Original Python/C++/Rust/Fortran ownership does not override MetroFlow Rust production ownership."
+      ],
+      "inspection_record": "rkte_metroflow_source_evidence.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "L01",
+      "title": "Calvo, Nieto and Zagour (2019), Kinetic Model for Vehicular Traffic with Continuum Velocity and Mean Field Interactions",
+      "kind": "external_primary_literature",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "primary_publication",
+          "url": "https://www.mdpi.com/2073-8994/11/9/1093",
+          "doi": "10.3390/sym11091093",
+          "publication_date": "2019-09-02",
+          "journal": "Symmetry",
+          "volume": "11",
+          "article": "1093"
+        },
+        {
+          "type": "discovery_record",
+          "url": "https://scispace.com/papers/kinetic-model-for-vehicular-traffic-with-continuum-velocity-gho21ctwkp",
+          "authority_role": "discovery only; primary text governs"
+        }
+      ],
+      "read_scope": "Primary full text §§2.1–2.7 and Eq.(1)–(5) directly read by the physics-plan reviewer; publication date checked against received/revised/accepted dates. Root additionally fetched the official publisher text through section 2.5 and confirmed the fixed-activity assumption in section 2.2. Publisher body publication date is 2019-09-02; the search-wrapper date 2019-07-29 is submission, not publication.",
+      "supports": [
+        "Continuum velocity/activity state, nonnegative distribution, nonlocal mean field and normalized transition kernel."
+      ],
+      "limitations": [
+        "§2.2 assumes interactions do not change activity; it does not establish the new dynamic activeness law.",
+        "Single-lane periodic setting is not a city junction theorem.",
+        "Phenomenological interaction laws and external relaxation need their own conservation and calibration checks."
+      ],
+      "inspection_record": "metroflow_physics_plan_review.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "L02",
+      "title": "Krall et al. (2021), Obscuring digital route-choice information prevents delay-induced congestion",
+      "kind": "external_primary_literature",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "primary_preprint",
+          "url": "https://arxiv.org/html/2105.11790v2",
+          "arxiv": "2105.11790",
+          "version": "v2"
+        },
+        {
+          "type": "primary_publication",
+          "url": "https://pubs.aip.org/aip/cha/article/31/11/113120/342175/Obscuring-digital-route-choice-information",
+          "year": 2021,
+          "journal": "Chaos",
+          "volume": "31",
+          "article": "113120"
+        }
+      ],
+      "read_scope": "Exact preprint v2: §II.1.2, §II.1.3 and AppendixA Eq.(8)–(12) checked; larger-network scope inspected.",
+      "supports": [
+        "Delayed route choice can destabilize the stated two-road dynamics.",
+        "Temporal averaging can hurt near-current-information performance and stabilize sufficiently delayed information in the declared model."
+      ],
+      "limitations": [
+        "Not a universal stabilizing or performance theorem.",
+        "Larger network evidence is simulation; route entry selection is not arbitrary en-route control.",
+        "HTML rendering dates must not replace2021 publication date."
+      ],
+      "inspection_record": "metroflow_physics_plan_review.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "L03",
+      "title": "Bianchin and Pasqualetti, Navigation Systems May Deteriorate Stability in Traffic Networks",
+      "kind": "external_primary_literature",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "primary_preprint",
+          "url": "https://arxiv.org/html/2003.10018v3",
+          "arxiv": "2003.10018",
+          "version": "v3",
+          "version_date": "2023-12-18"
+        },
+        {
+          "type": "historical_preprint",
+          "url": "https://arxiv.org/html/2003.10018v2",
+          "arxiv": "2003.10018",
+          "version": "v2",
+          "role": "version comparison only"
+        }
+      ],
+      "read_scope": "v3 Assumptions1–3, RemarksII.1/II.7, PropositionsIII.1–III.3 and TheoremIV.1 directly checked. v2 Remark1 also read for excluded spillback; theorem numbering and hypotheses are not conflated.",
+      "supports": [
+        "Coupled traffic/routing stability depends on declared outflow, latency, demand and rate conditions."
+      ],
+      "limitations": [
+        "Strongly monotone own-link outflow has a free-flow interpretation.",
+        "Global conclusions do not directly apply to delayed heterogeneous QIM with congestion and spillback.",
+        "No source simulation was reproduced here."
+      ],
+      "inspection_record": "metroflow_physics_plan_review.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "L04",
+      "title": "Robert Geisberger and Christian Vetter (2011), Efficient Routing in Road Networks with Turn Costs",
+      "kind": "external_primary_literature",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "primary_paper_pdf",
+          "url": "https://ae.iti.kit.edu/download/turn_ch.pdf",
+          "authors": [
+            "Robert Geisberger",
+            "Christian Vetter"
+          ],
+          "year": 2011,
+          "web_reference": "turn707512499view3"
+        }
+      ],
+      "read_scope": "Root directly opened the primary PDF; introduction, turn-expanded/pseudodual representation and physical-node revisit under turn restrictions were read.",
+      "supports": [
+        "Turn legality needs incoming/outgoing-turn state.",
+        "A legal shortest path in turn-expanded state can revisit a physical graph node."
+      ],
+      "limitations": [
+        "The entire proof corpus and all pages were not independently verified.",
+        "No turn-cost algorithm benchmark was run; only representation/legality implications are used."
+      ],
+      "inspection_record": "root primary web read; confirmed in agent message",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "L05",
+      "title": "Udo Seifert (2012), Stochastic thermodynamics, fluctuation theorems and molecular machines",
+      "kind": "external_primary_literature",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "primary_author_version",
+          "url": "https://arxiv.org/html/1205.4176v1",
+          "arxiv": "1205.4176",
+          "version": "v1"
+        },
+        {
+          "type": "primary_publication",
+          "doi": "10.1088/0034-4885/75/12/126001",
+          "journal": "Reports on Progress in Physics",
+          "volume": "75",
+          "article": "126001",
+          "year": 2012
+        }
+      ],
+      "read_scope": "Author version extracted §6.1.2 Eq.(113), §9.4.5 Eq.(240)–(245), §10.2 and §12.1 directly read by the physics-plan reviewer.",
+      "supports": [
+        "Physical heat/work interpretation of stochastic entropy production requires a declared reservoir, energies and local detailed-balance interpretation."
+      ],
+      "limitations": [
+        "Route logit inverse-cost scale is not automatically inverse thermodynamic temperature.",
+        "An information/attention/search budget is not energy in joules.",
+        "No thermal interpretation is imported solely from a Markov or Shannon formula."
+      ],
+      "inspection_record": "metroflow_physics_plan_review.md",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false
+    },
+    {
+      "id": "B01",
+      "title": "Archived Q05 same-OD city pair; reference archive, not new matched-transport control",
+      "kind": "archived_project_execution",
+      "inspection_status": "source_inspected",
+      "locations": [
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "path": "artifacts/q05_integration_20261205/native_validation.json",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/a3a27ade61db0355a592771ead61b6c636231515/artifacts/q05_integration_20261205/native_validation.json"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "path": "artifacts/q05_integration_20261205/comparison.json",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/a3a27ade61db0355a592771ead61b6c636231515/artifacts/q05_integration_20261205/comparison.json"
+        },
+        {
+          "type": "git_file",
+          "repository": "cosmosapjw-quantum/urban_traffic_demo",
+          "commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+          "path": "artifacts/q05_integration_20261205/Q05_GATE.json",
+          "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/blob/a3a27ade61db0355a592771ead61b6c636231515/artifacts/q05_integration_20261205/Q05_GATE.json"
+        },
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_8b72bb4095b881918eeed20a19b17ab2",
+          "name": "metroflow_v1_review.zip",
+          "url": "https://chatgpt.com/library?file_id=libfile_8b72bb4095b881918eeed20a19b17ab2&account_id=personal",
+          "raw_sha256_status": "not_newly_computed_in_this_investigation"
+        },
+        {
+          "type": "chatgpt_library",
+          "library_file_id": "libfile_5364715213808191b2c108d004639ecb",
+          "name": "metroflow_q05_completion.json",
+          "url": "https://chatgpt.com/library?file_id=libfile_5364715213808191b2c108d004639ecb&account_id=personal",
+          "raw_sha256_status": "not_newly_computed_in_this_investigation"
+        }
+      ],
+      "read_scope": "Pinned Q05 source/closeout and previously verified package provenance are retained. Current planning work inspected source and archive metadata; the full-day runs, native validation, screenshots and package construction were completed in the preceding Q05 task, not rerun now.",
+      "supports": [
+        "Evolved synthetic103000-person city; same OD/calendar/seed7;86400s at road step5s.",
+        "Baseline1586directedlinks versus legal-detour1587links;109308vehicle legs.",
+        "Departure-only dynamic routing with60s updates and explicit enroute=off.",
+        "Observed Q05 wall535.22s/546.07s and peak RSS639576/639240KiB were within the declared7200s/8GiB caps."
+      ],
+      "limitations": [
+        "Not the original frozen100000-person V03 acceptance input.",
+        "Archived Q05 transport differs from a proposed repaired/extended transport; it is not silently reused as the matched B0 control.",
+        "B0 in the new research matrix must use the same new transport, information and demand as its corresponding adaptive arms, with routing mode as the controlled change.",
+        "Previous run times do not bound new solver performance.",
+        "Q05 scoped conservation, restart and presentation do not establish general kinetic closure or empirical traffic validity."
+      ],
+      "inspection_record": "Q05 prior verified delivery summary; metroflow_q05_completion.json; current history inspection",
+      "new_simulation_or_benchmark_executed_for_source_in_this_planning_task": false,
+      "archived_experiment": {
+        "population_persons": 103000,
+        "od_calendar_seed": 7,
+        "duration_s": 86400,
+        "road_step_s": 5,
+        "observation_interval_s": 300,
+        "route_refresh_s": 60,
+        "directed_links": {
+          "H0": 1586,
+          "H1": 1587
+        },
+        "vehicle_legs": 109308,
+        "enroute": false,
+        "native_producer_commit_sha1": "fd2523c3783434dbf97959c9c96169f968f72687",
+        "review_package_source_commit_sha1": "99c01f8984bccb70fb6fda729f9fd711bc919aea",
+        "evidence_closeout_commit_sha1": "a3a27ade61db0355a592771ead61b6c636231515",
+        "snapshot_sha256": "2cf6610ace6502402f18bceec802af0e3417c7c22b81c17beb3cd3b46d712395",
+        "input_manifest_sha256": {
+          "H0": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+          "H1": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306"
+        },
+        "native_binary_sha256": "64e88eb2d034929d0858140606ed7c846abd7e66d95c6fcbc3781f9b6b6a58fc",
+        "review_zip_sha256": "374c1ad81912d7a52e1de8e633c856b1924245779206789a783091fd3277fa14",
+        "native_validation_sha256": "1328a538f2dc13d61bdfa5a99f778409d5129166caaf2941dd207263af04fecc",
+        "q05_gate_sha256": "acec8e05610b44b623b2a6ff3d1c5de06841e4c0b55e82852615c4f67ef70c94",
+        "release_accepted": false
+      }
+    }
+  ],
+  "inspection_records": [
+    {
+      "name": "metroflow_history_evidence.md",
+      "workspace_path": "/workspace/scratch/a511d8fa77c2/metroflow_history_evidence.md",
+      "bytes": 15195,
+      "sha256": "c67d6d36292326f8856c0ad621187a2cf8a862302ff6ad9ef1bb6767da64bf2a",
+      "role": "inspection provenance and bounded current derivation; not a substitute for the identified primary source"
+    },
+    {
+      "name": "rkte_metroflow_source_evidence.md",
+      "workspace_path": "/workspace/scratch/a511d8fa77c2/rkte_metroflow_source_evidence.md",
+      "bytes": 15796,
+      "sha256": "f0ed31163ccda61ef5f89ca9fc75b742306262110bb4362c50959cacc94b9f3f",
+      "role": "inspection provenance and bounded current derivation; not a substitute for the identified primary source"
+    },
+    {
+      "name": "rkte_axiom_audit.md",
+      "workspace_path": "/workspace/scratch/a511d8fa77c2/rkte_axiom_audit.md",
+      "bytes": 20244,
+      "sha256": "8735a7bd70faac2dddbf9a2fb1e743bd8ced32cea5290f324dc59662fd3640b8",
+      "role": "inspection provenance and bounded current derivation; not a substitute for the identified primary source"
+    },
+    {
+      "name": "metroflow_physics_plan_review.md",
+      "workspace_path": "/workspace/scratch/a511d8fa77c2/metroflow_physics_plan_review.md",
+      "bytes": 16923,
+      "sha256": "3d6298bd4368c07a2f1fe6ad96907022bb9aae49213d530d601f6521ef9a1207",
+      "role": "inspection provenance and bounded current derivation; not a substitute for the identified primary source"
+    },
+    {
+      "name": "metroflow_principles_audit.md",
+      "workspace_path": "/workspace/scratch/a511d8fa77c2/metroflow_principles_audit.md",
+      "bytes": 20892,
+      "sha256": "41bbb80cedcb4b93b7d1570cd59c30557010a2091daffa399091896af80b684d",
+      "role": "inspection provenance and bounded current derivation; not a substitute for the identified primary source"
+    },
+    {
+      "name": "metroflow_axiom_code_audit.md",
+      "workspace_path": "/workspace/scratch/a511d8fa77c2/metroflow_axiom_code_audit.md",
+      "bytes": 18891,
+      "sha256": "c163994ea4b8354d4081e505453eb96812f52b06c3734c1f0f0c02fde4aae783",
+      "role": "inspection provenance and bounded current derivation; not a substitute for the identified primary source"
+    },
+    {
+      "name": "metroflow_q05_completion.json",
+      "workspace_path": "/workspace/scratch/a511d8fa77c2/metroflow_review/metroflow_q05_completion.json",
+      "bytes": 54993,
+      "sha256": "0a0fa81a20b4ebdf2bbab50f1b641a59f22802200d3ed6b0138a92d3f3e34d2c",
+      "role": "prior Q05 closeout and backup provenance, directly parsed for final identity"
+    }
+  ],
+  "current_revalidation_checks": {
+    "executed_on": "2026-12-05",
+    "timezone": "Asia/Seoul",
+    "scope": "Finite algebra/analytic counterexamples and source audit only; no new native solver, city run, build or benchmark.",
+    "wolfram": {
+      "root_symbolic_code": "Module[{alpha,beta,tau,u,p,m1,mix,m2,sol,rr,vv,h,z0,driver,w,ode,energy}, sol=FullSimplify[Solve[{0==alpha-(alpha+beta)*p,0==(u*p-m1)/tau,0==(u*p-mix)/tau+alpha*m1-(alpha+beta)*mix,0==2*(u*mix-m2)/tau},{p,m1,mix,m2}],Assumptions->alpha>0&&beta>0&&tau>0&&u>0]; rr=First[sol]; energy=FullSimplify[(u*mix-m2)/tau/.rr]; vv[t_]:=u*(1-Exp[-t/tau]); <|\"stationary_moments\"->rr,\"drive_minus_drag_per_mass\"->energy,\"stationary_variance\"->FullSimplify[(m2-m1^2)/.rr],\"finite_passage\"->{FullSimplify[Integrate[vv[t],{t,0,tau Log[2]}],Assumptions->tau>0&&u>0],FullSimplify[vv[tau Log[2]]],FullSimplify[tau Log[2]-tau(Log[2]-1/2)]},\"held_activity_semigroup_residual\"->FullSimplify[(driver+((driver+(z0-driver) Exp[-h/tau])-driver) Exp[-w/tau])-(driver+(z0-driver)Exp[-(h+w)/tau])],\"selected_activity_counterexample\"->{(0^2+1^2)/2,(1/2)^2}|>]",
+      "root_symbolic_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Out[1]= <|\"stationary_moments\" -> {p$84104 -> alpha$84104/(alpha$84104 + beta$84104), m1$84104 -> (alpha$84104*u$84104)/(alpha$84104 + beta$84104), mix$84104 -> (alpha$84104*(1 + alpha$84104*tau$84104)*u$84104)/(alpha$84104 + beta$84104 + (alpha$84104 + beta$84104)^2*tau$84104), m2$84104 -> (alpha$84104*(1 + alpha$84104*tau$84104)*u$84104^2)/(alpha$84104 + beta$84104 + (alpha$84104 + beta$84104)^2*tau$84104)}, \"drive_minus_drag_per_mass\" -> 0, \"stationary_variance\" -> (alpha$84104*beta$84104*u$84104^2)/((alpha$84104 + beta$84104)^2 + (alpha$84104 + beta$84104)^3*tau$84104), \"finite_passage\" -> {(tau$84104*u$84104*(-1 + Log[4]))/2, u$84104/2, tau$84104/2}, \"held_activity_semigroup_residual\" -> 0, \"selected_activity_counterexample\" -> {1/2, 1/4}|>"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "root_passage_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Out[1]= <|\"U_m_s\" -> 10.`16., \"tau_s\" -> 10.`16., \"L_m\" -> 19.31471805599453094172321214581765680748`16., \"first_passage_s\" -> 6.93147180559945309417232121458176568075`16., \"true_exit_speed_m_s\" -> 5.`16., \"free_baseline_s\" -> 1.93147180559945309417232121458176568075`16., \"unsplit_2L_passage_s\" -> 10.28891404938501715765653138860448382839`16., \"split_reset_to_U_passage_s\" -> 8.8629436111989061883446424291635313615`16., \"segmentation_difference_s\" -> 1.42597043818611096931188895944095246689`16.|>"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "additional_joint_density_check": "Separate reviewer reported zero forward-equation residual with Symbol::undefined2 warning. Direct derivative proof retained in CRITICAL_REVALIDATION_KO.md."
+    },
+    "exact_rational_checks": {
+      "kind": "exact rational algebra, not city simulation",
+      "two_state_stationary_current": "0",
+      "p_stationary": "2/5",
+      "mean_v": "8",
+      "E_sigma_v": "32/7",
+      "E_v2": "640/7",
+      "stationary_power_W": "1280000/7",
+      "stationary_dissipation_W": "1280000/7",
+      "stationary_power_minus_dissipation": "0",
+      "activity_half_endpoints_mean": "1/2",
+      "activity_midpoint_mean": "1/2",
+      "activity_half_endpoints_second_moment": "1/2",
+      "activity_midpoint_second_moment": "1/4",
+      "threshold_hazard_half_endpoints": "1/2",
+      "threshold_hazard_midpoint": "0",
+      "two_particle_direct_force": "1/2",
+      "same_empirical_meanfield_force": "1/2",
+      "sum_force": "1",
+      "delay_case_required_gap_m": "40",
+      "delay_case_gap_at_follower_stop_m": "-10",
+      "immediate_braking_required_gap_m": "20",
+      "transient_case_final_displacement_difference_m": "-27",
+      "transient_case_peak_time_s": "2/9",
+      "transient_case_peak_closing_m": "2/9",
+      "checks": "all exact assertions passed"
+    },
+    "exact_rational_check_exit_code": 0,
+    "exact_rational_sha256": "1dfcad2c1e893999df35a64fa100630f4385e05e042b53e16e7450ae84718271",
+    "git_source_locator_check": {
+      "commit_path_pairs": 26,
+      "errors": 0,
+      "method": "git rev-parse --verify commit:path plus available expected blob comparison on authorized repository",
+      "baseline_commit": "a3a27ade61db0355a592771ead61b6c636231515"
+    }
+  }
+}
