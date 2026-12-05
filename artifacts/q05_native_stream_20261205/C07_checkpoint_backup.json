@@ -1,0 +1,7 @@
+{
+  "sha256": "2c5ce24209e0efcd615ba30747a7371092ebe474e5006e70f255632a54f4231e",
+  "bytes": 20539798,
+  "local_backup": "/home/cosmosapjw/research_backups/metroflow_q05_stream_20261205/state.27000.bin",
+  "live_artifact": "/home/cosmosapjw/metroflow_q05_replay_20261205/artifacts/q05_native_stream_20261205/prefix/state.bin",
+  "byte_identity_verified": true
+}

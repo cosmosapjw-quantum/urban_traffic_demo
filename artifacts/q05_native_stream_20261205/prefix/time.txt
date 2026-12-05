@@ -1,0 +1,5 @@
+wall_s=27.67
+user_s=26.62
+sys_s=0.47
+peak_rss_kib=642456
+exit=0
