@@ -1,0 +1,6 @@
+river scalar/4-thread Rayon byte identity
+coastal scalar/4-thread Rayon byte identity
+valley scalar/4-thread Rayon byte identity
+valley_fresh scalar/4-thread Rayon byte identity
+independent oracle output exact
+Python dispatch -> actual Rust native byte identity
