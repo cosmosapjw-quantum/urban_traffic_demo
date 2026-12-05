@@ -1,0 +1,190 @@
+{
+  "native_samples": 48,
+  "frame_rate_ratio": [
+    2,
+    3
+  ],
+  "simulation_seconds_per_video_second": 1200,
+  "duration_s": 72.0,
+  "decoded_frames": 48,
+  "viewport": [
+    1600,
+    1000
+  ],
+  "interpolation": false,
+  "input_frame_hashes": [
+    "a932ae10b737a47cd6505438b91fc90927a0cfeb3e692e8baa3608182f1edacc",
+    "f1458dc4a8d7a1aa49da9a77abe46f5100fd022ddf2ab5c6aab37ef9a7445a93",
+    "9c660e1e1f057cc2e05d39c876002f4c330b33b18dae0ec4e590235e7cccd59a",
+    "08dc727c58044458360d7c6c76378690640eb900f0363a784e5c4b2c78952294",
+    "a880fc18c135c578442d46743c54a3881e059b85a37f15e2b2155822b7e0b737",
+    "9e2fdfc42358e7677e7fbc0792c4e71fb37a282d42e6995fe6cba20f3fdabdda",
+    "2008c7f66c34a6cb8c302c0d7bd3e167f47d6060abd6c66463beab7ac280dcf8",
+    "83d48c3931bf6fa07096c5609b23b7be0a9141d5fa8dbbd05798ecdf80a8986c",
+    "572de78a8439233f94d441aeb19d2fbaa06664fd29346beabe7ad41588b1f2c4",
+    "0cc8963db1481172f211dfbbcdd1ac47b8e30cc649e75b75510f0512b8446aa9",
+    "042d4febbea712ef2a12d805d7a6834b460d9652d32ab62db6c64949a2bcd783",
+    "9955b0af6e3a4c4ebc529ed67ef7587b956d53d5b223438c9f7b46618c654753",
+    "b2e4c47ac4ce1c7c2d21b1cf8051ba3f1a882e2403f2af61ff4ff393bf061488",
+    "e0c06a9ffe85b3cfa9d3ec0d251a5395a74cef649523eb231f1ebf9ca40278eb",
+    "c0f65c8ec99dffb70b8b656ef2ae00628ac2e2605f716f68d910fd898587132c",
+    "9b3edfba304788413dd1ff045f54b13e7838dcf127fbad8c830157ef9fa555fd",
+    "43f8f30fa9365b72dd18993ac904bae140e078796a51b123413182a49a374f1c",
+    "f423e67d827bcdfda7f2137341fa25f44e1478c5154cdbc302d4beb9ee639a38",
+    "c8b5f4358ef808dfff4bdec93454cb84ea972789bc86f227b21e58e155538c2c",
+    "ee07ad663d9986c5e62ae2183f065c45595a08591661114cce77fe25cfcc9620",
+    "0ef6e508c00fef509ba4dbe17a329738a47e0621fb4f6cfc89cfaba9abab3643",
+    "9644908f39727ca8872dc677c8c8165c5e59def0e86663cd559f8d6640579b30",
+    "8083f7a20bc8d755e58f6f2a2c2b04aa6cae0b7c7f0a9d8677f94f88bb5e35ce",
+    "509f3e4f8a2dd8b786cb056416b245b2a0457cb79d49b41e6c959deab704da98",
+    "dc307d4e2d6794ba3c9b821fc99bb3c8259f265d25b7877aea289c11fd126de0",
+    "38fa0e84fbb253aa17c3a2f645238a5e0c217609feb32d06ea5836cf1e7e2f97",
+    "b66329ff4292b9c94f6b95e7cf1fdf14ec0fb883f17f80f778cd4293a74461f5",
+    "c922fbab6df788c60732925bcdbd9b724b30d6e4f83f793c5c6fbc65cffafc97",
+    "1bd69cd1ac7e8c0e3bb79a7dd2386a2477d4adfd1b2ccabfb82b1745aa7241ae",
+    "47870d1afc6d297027958b852e681f5bad8210541c7b299e01470f4abc94ef76",
+    "6d397e13d070a721179b2d21d842f58543db632034f0359de5d9235a4bf81fd7",
+    "ca959a0d6ad890f95d2448358f48329fd312ac94f683a75bdec528d9d8fae7e5",
+    "bdc2ca8383ae9d887e0c7c54280f7b11226de87962fef64c03191a5d921590ef",
+    "fd7e6ccd442304496fdcfe58d50e6449c2d409ffbc6620e386399a9606241857",
+    "f3ea83ce3cfd79b59b37f97a6b9e28413996e0d825ed19224c0f4e2b8dea7e29",
+    "6cc1681881c1df1165601e569ec6a43d71b2204a38abcabcd82f417d562fa9e3",
+    "f59632f13991f3e13e201eefc3fd1bf5386ea8d83c648e462ebbf7237c70e279",
+    "78ce465631cf35ae312c8565bd080986f078572089beb062adf88c576ff527cd",
+    "42637da9c6ab12e168f1cf8186fdaa8801b65c3f44d33c0db50c1801fffc1752",
+    "3c9b4d65eca1d5885e5243d3a34e15d30aba34839d643edebb3f99edf2a0907e",
+    "ad3028c25355c9d35fe8d5ec9c103efe849c7c7f6c9c3de0f7ea1ab142e01167",
+    "37d7715388fa5d8685aa3cb3677bb13c964335ba3807f19e7de4a8356078ce5d",
+    "d6d63db93b378618a7150c1070310fd2d5cb2c897e99a7bee3f7e2642aef997f",
+    "744dc1cf356b4421d3c655328ca2d4462a806a11582cb3ab45e19fa8f1a5daeb",
+    "9e953adee7725234f0f7ffbbaaa8b24fe50aa1888e058e5f73e27b40f34285b4",
+    "69075611865eee6e95a3e4ab3b48847d3cf8b476914a7c7d34d367f42f7882f5",
+    "ba6e4e7a019de5d8a088cd8887100b854833b4e49fe4c1cc20a75be807f92de2",
+    "c7f00b8ee3e6c5416de5d213db3227766425c7dcb1b752e62fc43a93b7cdaf88"
+  ],
+  "codec": "H.264",
+  "media_runtime": "GStreamer 1.24.2",
+  "scope": "A11 same-demand native city topology pair",
+  "inputs": {
+    "baseline": {
+      "day": "bcc106af64a9f684570d66bc07b9cc2a0000fc93ad696a9652711f2abdb324fd",
+      "stream": "82d89b2bf02cee477191b5dcbc5a784635d66efc50989f2991010413666c8e2a",
+      "access": "ffbfddeed8bbac2ec04768175698db282664d9a5aac68203099f73b842044793",
+      "trips": "7dc19149bf98b5ae82c73c4201d19c7c4a71c53462f4620ada65002438c98b4d",
+      "manifest": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+      "mm": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56"
+    },
+    "detour": {
+      "day": "8f092ee89fe2182834d4b90b08a37a48f84f265be788a9f371d74b329ce380fb",
+      "stream": "0467d7a647aa13ebaa44cff9bc5ad18e0d3046ee06174a34496b0259575bc7f1",
+      "access": "c69278c4cbafae7322342ed3a8d3ed5697f295d1f6015b7b4067fca0edd40b6c",
+      "trips": "b575cd1dee5f73cab87e4c363e71e82c13c08314296940226389da238ca8f2f6",
+      "manifest": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306",
+      "mm": "1c7d544e9b7afe6638a1172b1cea759b0cbe6f1ae95b3e62a09b09bce88f48d2"
+    }
+  },
+  "observed_sample_times_s": [
+    1800,
+    3600,
+    5400,
+    7200,
+    9000,
+    10800,
+    12600,
+    14400,
+    16200,
+    18000,
+    19800,
+    21600,
+    23400,
+    25200,
+    27000,
+    28800,
+    30600,
+    32400,
+    34200,
+    36000,
+    37800,
+    39600,
+    41400,
+    43200,
+    45000,
+    46800,
+    48600,
+    50400,
+    52200,
+    54000,
+    55800,
+    57600,
+    59400,
+    61200,
+    63000,
+    64800,
+    66600,
+    68400,
+    70200,
+    72000,
+    73800,
+    75600,
+    77400,
+    79200,
+    81000,
+    82800,
+    84600,
+    86400
+  ],
+  "physical_road_step_s": 5,
+  "observed_sample_interval_s": 1800,
+  "screenshot_selection": "peak measured total road occupancy in H0",
+  "screenshot_time_s": 79200,
+  "route_arm": "B2",
+  "render_source": "frontend/src/metroflow_frontend/spatial.py",
+  "controller_sha256": "89e5da5ae3d52a62cd77734b702f9ec239bb59a195bd8bccd371526f576c8e12",
+  "browser_exceptions": 0,
+  "artifacts": {
+    "baseline_route_probe.json.gz": {
+      "bytes": 4601,
+      "sha256": "7bf8bbe203466c2b0e6006ad219c7bd164a1296c7fc819854f8f10a5ad4c89aa"
+    },
+    "baseline_summary.json.gz": {
+      "bytes": 4165,
+      "sha256": "bc1070322ece7390648eeb9de54e876b3b37c9b72efc118847b4b91b9bc84274"
+    },
+    "baseline_timeseries.jsonl.gz": {
+      "bytes": 301766,
+      "sha256": "b3a40b4c5671b47adb5c14523a8472086af01d21f10fe0931658240489aacafb"
+    },
+    "detour_route_probe.json.gz": {
+      "bytes": 5030,
+      "sha256": "19d3ed69059c5b916a6b03357bd68a6f679151bbed9cd3c78170027643586df1"
+    },
+    "detour_summary.json.gz": {
+      "bytes": 4311,
+      "sha256": "5b47e66e994a3ce32285e180e085ba949f1774cf7a049a63af6cd830107d2a77"
+    },
+    "detour_timeseries.jsonl.gz": {
+      "bytes": 302520,
+      "sha256": "ee98758a058e47a7246071af38a6f9590922b789fcb69404f59483555fff83ea"
+    },
+    "matched_comparison.json": {
+      "bytes": 31044,
+      "sha256": "49a62d1209f0b618ba7ef2ecb1e7d73b25e81322d23e6d55c82159b71ec52037"
+    },
+    "metroflow_a12_peak_occupancy.png": {
+      "bytes": 275977,
+      "sha256": "744dc1cf356b4421d3c655328ca2d4462a806a11582cb3ab45e19fa8f1a5daeb"
+    },
+    "metroflow_a12_review.html.gz": {
+      "bytes": 1267845,
+      "sha256": "07ae5f502be5053cee6959374d45669ec9df0a45d57173605f7165d4cbe96d62"
+    },
+    "metroflow_a12_review.mp4": {
+      "bytes": 3613380,
+      "sha256": "e72f4d802e931a895b1ae415ddddcc96fa3100e92169881d3ab5a95959974d3f"
+    },
+    "browser_validation.json": {
+      "bytes": 9164,
+      "sha256": "85bd4d2928995064b2929266278a92e3a4991e8c6692edecb7d2935d9443078a"
+    }
+  }
+}
