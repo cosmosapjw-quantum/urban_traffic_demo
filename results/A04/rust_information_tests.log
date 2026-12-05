@@ -1,0 +1,31 @@
+     Locking 11 packages to highest compatible versions
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.229
+   Compiling metroflow-adaptive-information-check v0.1.0 (/tmp/metroflow-adaptive-20261205/a04-crate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.19s
+     Running unittests /home/cosmosapjw/metroflow_q05_replay_20261205/crates/metroflow-rust/src/v1_qim_adaptive_information.rs (/tmp/metroflow-adaptive-20261205/a04-crate/target/debug/deps/metroflow_adaptive_information_check-65a417e21a3774f7)
+
+running 5 tests
+test tests::adaptive_internal_all_driver_changing_events_have_left_trace ... ok
+test tests::adaptive_internal_unreleased_support_and_fixed_driver ... ok
+test tests::adaptive_internal_limit_frozen_and_bad_messages ... ok
+test tests::adaptive_restart_all_attempts_and_no_observer_roundoff ... ok
+test tests::adaptive_restart_pending_message_proposal_and_identity ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests metroflow_adaptive_information_check
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1421,3 +1421,6 @@ pub mod akm_e4;
 
 #[cfg(feature="native-cli")]
 pub use v1_stage::e8_stage_probe;
+
+#[cfg(feature = "native-cli")]
+pub mod v1_qim_adaptive_information;
