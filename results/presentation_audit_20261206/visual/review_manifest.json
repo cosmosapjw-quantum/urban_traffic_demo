@@ -1,0 +1,190 @@
+{
+  "native_samples": 48,
+  "frame_rate_ratio": [
+    2,
+    3
+  ],
+  "simulation_seconds_per_video_second": 1200,
+  "duration_s": 72.0,
+  "decoded_frames": 48,
+  "viewport": [
+    1920,
+    1080
+  ],
+  "interpolation": false,
+  "input_frame_hashes": [
+    "ff689e51b919bfe0439630b8ae0d7999f9f6c738d7aa5899e4536e58403a8bb0",
+    "4fe6d84b773e883ae7df7698e5749306535c6c991a52b9535fed0cdc2c0ba7d9",
+    "63c85d296ebb5e27ddf35d7abe3ef96183ed7b328be6d256c3a0a5138d4743d6",
+    "653fbf155b9951acd6898a6e018dd2c1a6e8c39a952f961c399f5026e10911fe",
+    "0214498773c1edbbc114ab4793e2d38eaa09172b7346a668d94533b4305b9879",
+    "3f6b51fc2bc699994d869249c74e5efc15878f1775f5cc13a2b13d1383e58fa6",
+    "7a39a446640878fa1ec14e3641f7cd372e976b8ce6d4325eaa8a86c6e82bf61b",
+    "9ecf4b594bc8ff42ed9a88f61297d14a4d35a33b0ab48afe93278d8c4e03654d",
+    "4d21983bd142f98257a1b305b52621b8c2f1bae27a58c72ef52b41567a1956f3",
+    "76f3294224c13e08d11176ef021f999c1cd5f5d0bd9ddfb381ed8803be76f098",
+    "522061635d2a5623907bb1b195809cfdb629dbefb51c5a311a8940ff6ff76e71",
+    "be21b12bc0f332c99562746769d51bd2f856ff8f74f301c2579a88126a99d31c",
+    "99fde4d2e07e264fd399b42fff622776a89561d22fae961a97575f3acd020d9e",
+    "98eee7d1688270795a5a0c54a9210d14011c6fc0155d0ffcc8587edaf1d935ee",
+    "ae98e2a944d9cc000932dbab18c0463f4b32e5d00bb13b0ed966cbf5a8b31b87",
+    "d8eb7f2f5a3852a5c59e4181404dddee1bca03e1843661ac6c3f696a890dd278",
+    "e7e3eba6abc68e12374372feb1a994ef2465f871e585d28791f227fcc6f568e8",
+    "5c53422d242b7221b7c8733cdcf0a6a2b28625f05bd1e199d0165012d942e7c0",
+    "b6658d9df2045c7a7686660af5bcbd73f665520aaeb078e015206078597838c7",
+    "30cb290a71928d9f808b83e98a65bf63a1caedec979e1258edd136e9e54cb264",
+    "901ee1bc748442835ef96076d0cad7ac70ce092ca0a8a1557c2cba06b8a502cf",
+    "684232c29d30bb8f7807e38177d2a25a627f017af82c67153e713ebf0ce37839",
+    "c94ab0971afce599498132344f1822b6dd4e2ba7b3fe7e35abb739a792a3e89d",
+    "03867cc73fa9fdaf2ab42f9c8f6a30d182558ff519c85b8d0c8add7a639bfc54",
+    "7381a73cb625d017a138b9fd9e7a6ae0a1ebc1708637abfeb03bb1f18b9209a9",
+    "f0e0eaf6dd897847c749de82fed3a2aaa5d3b24c106508ab0790f8b5001a948c",
+    "68cedbb856156bc4a06054e08ee3ec4a8439aad0af5cf48e4b722aef6122bae6",
+    "0994f288d8a87916b6421affb81f0dbc507a0f5a96d920d4084f852b0a9178ce",
+    "ccac1acddd6b636d7f03c92994bc60cc4f2addad6d31bc8fd2ae4e20ff53f735",
+    "2ca871e6bfc8e9784a508c562a96781afd9458522007d8226a9c12c27644cfc5",
+    "edbfba0f74e1fec532b507008707df7007045b03861d8e332be6f0cc9de41d96",
+    "ab96087c8cf95e9425c12eb9fc53d19e87568e746d54613de79039d1d9c87702",
+    "4a286f6d6ae4fa58a88873c40d5d87008eda554ffb620a0f0032f6754944a381",
+    "a02046bb153d1621a5fd733dd10f161c079bfa58996e1b5551fdbd0b8a295365",
+    "71bc27dd6f0035e9f94f38fe7ed0e5b812ba01a24784a67dc32288f96ac74c61",
+    "1789542a710bd88c60622b772b520ec3b881fc28e00e5873ecce349739703817",
+    "68e577c0185fdfcf49f328007caf2446a2bfe2ac13d4db4ee9ee7ae7a00c7d32",
+    "be07051c1f2bf085d341c45070f5ce0a1bd8396000b0b859f5b563ca3842ec8a",
+    "16209a1d04f302dc4637d7dc263b8df142ad42642f63f6771865ccb9eace22e9",
+    "fcc1381c46ad19c04e7c95c2d0ddb5b8ab23a9c514e760b9a2496d96615b6017",
+    "47aa27fe0bc61303abc64c63a207c8a2e0f0a42952241f8bf252b217d541c02b",
+    "9d42c844450e9e9487741a15ad8d22bd1a40c2731050846dcb5d6e8d0e4f502a",
+    "7e215ae7d41065623174bbf04ecc3561b1419f0b6970d4b79408950e22bfbf44",
+    "f58f92ab738a626fe17c72822920b4ed74380d6a65cefc0d23c2b57e423faeaa",
+    "b5f538a9bbc46582105f8884265df0fa78eaeedf61a4bdd0d88e172aeb1aea05",
+    "cabc6db37c2bf29f5dcc51b7283b11db906cb2f823afa5bced1a944e27e1688b",
+    "d3f1abb9bdfc3b3c940eaa29600d04d938c17950a01cf5251464b1ec3e453241",
+    "b5eefcaa25efdfcde93c4308f9dd8145084f84bb1db0da7e0ed9d190b8cdd3c3"
+  ],
+  "codec": "H.264",
+  "media_runtime": "GStreamer 1.24.2",
+  "scope": "Native matched same-demand city observations with exact per-class stock replays",
+  "sources": {
+    "baseline": {
+      "city": "2cf6610ace6502402f18bceec802af0e3417c7c22b81c17beb3cd3b46d712395",
+      "manifest": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+      "day": "bcc106af64a9f684570d66bc07b9cc2a0000fc93ad696a9652711f2abdb324fd",
+      "stream": "82d89b2bf02cee477191b5dcbc5a784635d66efc50989f2991010413666c8e2a",
+      "class_stock": "422225d2f889044c6eb0a1d008940469ed80ca30913e33b8f60d2d9f941a09bc",
+      "spatial_projection": "e4c1479f24554d0c4624d381852ff50dd67035248cb54636c7de7af13c8d0879"
+    },
+    "detour": {
+      "city": "2cf6610ace6502402f18bceec802af0e3417c7c22b81c17beb3cd3b46d712395",
+      "manifest": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306",
+      "day": "8f092ee89fe2182834d4b90b08a37a48f84f265be788a9f371d74b329ce380fb",
+      "stream": "0467d7a647aa13ebaa44cff9bc5ad18e0d3046ee06174a34496b0259575bc7f1",
+      "class_stock": "75b284aa94e9088fedeafa693a7eabb71050cebb53dc91c0323eebb7b2c8b513",
+      "spatial_projection": "e1b1743ec97eaf0967be4e67f1ca58e4f640b9a843c92765674361ab0769ddf1"
+    }
+  },
+  "controller_sha256": "89e5da5ae3d52a62cd77734b702f9ec239bb59a195bd8bccd371526f576c8e12",
+  "observed_sample_times_s": [
+    1800,
+    3600,
+    5400,
+    7200,
+    9000,
+    10800,
+    12600,
+    14400,
+    16200,
+    18000,
+    19800,
+    21600,
+    23400,
+    25200,
+    27000,
+    28800,
+    30600,
+    32400,
+    34200,
+    36000,
+    37800,
+    39600,
+    41400,
+    43200,
+    45000,
+    46800,
+    48600,
+    50400,
+    52200,
+    54000,
+    55800,
+    57600,
+    59400,
+    61200,
+    63000,
+    64800,
+    66600,
+    68400,
+    70200,
+    72000,
+    73800,
+    75600,
+    77400,
+    79200,
+    81000,
+    82800,
+    84600,
+    86400
+  ],
+  "physical_road_step_s": 5,
+  "observed_sample_interval_s": 1800,
+  "browser_exceptions": 0,
+  "class_replay_verified": true,
+  "geometry": "native city blocks, water, protected reserve and polylines. Only added directed connector is schematic.",
+  "direction": "both directions, cartographic offsets",
+  "vehicle_symbols": "one marker per link holding that class; no individual locations or speed inferred",
+  "artifacts": {
+    "baseline_class_stock.json.gz": {
+      "bytes": 286886,
+      "sha256": "ee758c5f14f30a3ccbe7694757b4e687974c88a74797c18da91249cdd6637325"
+    },
+    "browser_validation.json": {
+      "bytes": 53995,
+      "sha256": "779177f1e36857ba40793a8f906929a543da82966acbce4983d683ba876e7aca"
+    },
+    "congestion.png": {
+      "bytes": 410095,
+      "sha256": "f58f92ab738a626fe17c72822920b4ed74380d6a65cefc0d23c2b57e423faeaa"
+    },
+    "decode_receipt.json": {
+      "bytes": 12140,
+      "sha256": "6f8eba87a45fe607f900fc614ba3669f4a7325858947d0fc6e53c055a728ceb0"
+    },
+    "detail_zoom.png": {
+      "bytes": 316211,
+      "sha256": "57206e552ac86aa2431ad56de2a91c40218e44d8d3b2d99566aef7aba43da0a3"
+    },
+    "detour_class_stock.json.gz": {
+      "bytes": 261552,
+      "sha256": "3bc9f99006ddecddf3bf9b50280e231977539b7080e8bd4d154d7be9fa46ddbc"
+    },
+    "first.png": {
+      "bytes": 325574,
+      "sha256": "ff689e51b919bfe0439630b8ae0d7999f9f6c738d7aa5899e4536e58403a8bb0"
+    },
+    "last.png": {
+      "bytes": 410201,
+      "sha256": "b5eefcaa25efdfcde93c4308f9dd8145084f84bb1db0da7e0ed9d190b8cdd3c3"
+    },
+    "metroflow_detailed_review.html": {
+      "bytes": 12268237,
+      "sha256": "c8539f611e26504be1b99e55b803bea92281f1e7674165d21f8ccee26b681d70"
+    },
+    "metroflow_detailed_review.mp4": {
+      "bytes": 4410704,
+      "sha256": "65c9847fc54047d7d127674cfccd58f79b3700d78f845970016742a96dfbd10e"
+    },
+    "overview.png": {
+      "bytes": 371937,
+      "sha256": "d8eb7f2f5a3852a5c59e4181404dddee1bca03e1843661ac6c3f696a890dd278"
+    }
+  }
+}

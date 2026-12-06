@@ -1,0 +1,2789 @@
+{
+  "schema": "metroflow_detailed_review_browser_v1",
+  "input_html_sha256": "c8539f611e26504be1b99e55b803bea92281f1e7674165d21f8ccee26b681d70",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "checks": [
+    {
+      "frame": 0,
+      "time_s": 1800,
+      "snapshot": [
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 1,
+      "time_s": 3600,
+      "snapshot": [
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 2,
+      "time_s": 5400,
+      "snapshot": [
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 3,
+      "time_s": 7200,
+      "snapshot": [
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 4,
+      "time_s": 9000,
+      "snapshot": [
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 5,
+      "time_s": 10800,
+      "snapshot": [
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 6,
+      "time_s": 12600,
+      "snapshot": [
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 7,
+      "time_s": 14400,
+      "snapshot": [
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 8,
+      "time_s": 16200,
+      "snapshot": [
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 9,
+      "time_s": 18000,
+      "snapshot": [
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 10,
+      "time_s": 19800,
+      "snapshot": [
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 11,
+      "time_s": 21600,
+      "snapshot": [
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 12,
+      "time_s": 23400,
+      "snapshot": [
+        {
+          "counts": [
+            "6",
+            "0",
+            "0",
+            "0",
+            "6"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "6",
+            "0",
+            "0",
+            "0",
+            "6"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 13,
+      "time_s": 25200,
+      "snapshot": [
+        {
+          "counts": [
+            "14",
+            "0",
+            "0",
+            "0",
+            "14"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "14",
+            "0",
+            "0",
+            "0",
+            "14"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 14,
+      "time_s": 27000,
+      "snapshot": [
+        {
+          "counts": [
+            "2,166",
+            "77",
+            "2,147",
+            "0",
+            "19"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "2,137",
+            "55",
+            "2,119",
+            "0",
+            "18"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 15,
+      "time_s": 28800,
+      "snapshot": [
+        {
+          "counts": [
+            "3,756",
+            "229",
+            "3,737",
+            "0",
+            "19"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "2,864",
+            "47",
+            "2,849",
+            "0",
+            "15"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 16,
+      "time_s": 30600,
+      "snapshot": [
+        {
+          "counts": [
+            "8,107",
+            "1,855",
+            "8,068",
+            "0",
+            "39"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "4,421",
+            "221",
+            "4,396",
+            "0",
+            "25"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 17,
+      "time_s": 32400,
+      "snapshot": [
+        {
+          "counts": [
+            "12,475",
+            "5,994",
+            "12,416",
+            "0",
+            "59"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "8,342",
+            "1,303",
+            "8,301",
+            "0",
+            "41"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 18,
+      "time_s": 34200,
+      "snapshot": [
+        {
+          "counts": [
+            "12,796",
+            "6,525",
+            "12,718",
+            "0",
+            "78"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "8,579",
+            "1,529",
+            "8,519",
+            "0",
+            "60"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 19,
+      "time_s": 36000,
+      "snapshot": [
+        {
+          "counts": [
+            "12,805",
+            "6,531",
+            "12,718",
+            "0",
+            "87"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "8,591",
+            "1,532",
+            "8,519",
+            "0",
+            "72"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 20,
+      "time_s": 37800,
+      "snapshot": [
+        {
+          "counts": [
+            "14,705",
+            "9,854",
+            "14,599",
+            "10",
+            "96"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "11,348",
+            "3,784",
+            "11,255",
+            "10",
+            "83"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 21,
+      "time_s": 39600,
+      "snapshot": [
+        {
+          "counts": [
+            "16,378",
+            "13,724",
+            "16,264",
+            "10",
+            "104"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "13,590",
+            "6,948",
+            "13,485",
+            "10",
+            "95"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 22,
+      "time_s": 41400,
+      "snapshot": [
+        {
+          "counts": [
+            "16,493",
+            "14,111",
+            "16,370",
+            "10",
+            "113"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "13,766",
+            "7,256",
+            "13,652",
+            "10",
+            "104"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 23,
+      "time_s": 43200,
+      "snapshot": [
+        {
+          "counts": [
+            "16,502",
+            "14,117",
+            "16,370",
+            "10",
+            "122"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "13,775",
+            "7,262",
+            "13,652",
+            "10",
+            "113"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 24,
+      "time_s": 45000,
+      "snapshot": [
+        {
+          "counts": [
+            "16,511",
+            "14,123",
+            "16,370",
+            "10",
+            "131"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "13,784",
+            "7,268",
+            "13,652",
+            "10",
+            "122"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 25,
+      "time_s": 46800,
+      "snapshot": [
+        {
+          "counts": [
+            "16,520",
+            "14,129",
+            "16,370",
+            "10",
+            "140"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "13,793",
+            "7,274",
+            "13,652",
+            "10",
+            "131"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 26,
+      "time_s": 48600,
+      "snapshot": [
+        {
+          "counts": [
+            "16,603",
+            "14,327",
+            "16,444",
+            "10",
+            "149"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "13,957",
+            "7,505",
+            "13,810",
+            "10",
+            "137"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 27,
+      "time_s": 50400,
+      "snapshot": [
+        {
+          "counts": [
+            "16,680",
+            "14,549",
+            "16,512",
+            "10",
+            "158"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "14,139",
+            "7,805",
+            "13,986",
+            "10",
+            "143"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 28,
+      "time_s": 52200,
+      "snapshot": [
+        {
+          "counts": [
+            "16,695",
+            "14,569",
+            "16,518",
+            "10",
+            "167"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "14,161",
+            "7,828",
+            "14,002",
+            "10",
+            "149"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 29,
+      "time_s": 54000,
+      "snapshot": [
+        {
+          "counts": [
+            "16,704",
+            "14,575",
+            "16,518",
+            "10",
+            "176"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "14,167",
+            "7,837",
+            "14,002",
+            "10",
+            "155"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 30,
+      "time_s": 55800,
+      "snapshot": [
+        {
+          "counts": [
+            "16,772",
+            "14,697",
+            "16,577",
+            "10",
+            "185"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "14,430",
+            "8,249",
+            "14,256",
+            "10",
+            "164"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 31,
+      "time_s": 57600,
+      "snapshot": [
+        {
+          "counts": [
+            "16,944",
+            "14,950",
+            "16,740",
+            "10",
+            "194"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "14,792",
+            "8,930",
+            "14,609",
+            "10",
+            "173"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 32,
+      "time_s": 59400,
+      "snapshot": [
+        {
+          "counts": [
+            "16,978",
+            "14,971",
+            "16,746",
+            "20",
+            "212"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "14,839",
+            "8,991",
+            "14,630",
+            "20",
+            "189"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 33,
+      "time_s": 61200,
+      "snapshot": [
+        {
+          "counts": [
+            "16,996",
+            "14,983",
+            "16,746",
+            "20",
+            "230"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "14,847",
+            "9,013",
+            "14,630",
+            "20",
+            "197"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 34,
+      "time_s": 63000,
+      "snapshot": [
+        {
+          "counts": [
+            "18,258",
+            "18,368",
+            "17,991",
+            "20",
+            "247"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "16,433",
+            "13,916",
+            "16,200",
+            "20",
+            "213"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 35,
+      "time_s": 64800,
+      "snapshot": [
+        {
+          "counts": [
+            "18,996",
+            "21,173",
+            "18,711",
+            "20",
+            "265"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "17,496",
+            "18,352",
+            "17,246",
+            "20",
+            "230"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 36,
+      "time_s": 66600,
+      "snapshot": [
+        {
+          "counts": [
+            "19,559",
+            "23,237",
+            "19,256",
+            "20",
+            "283"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "18,305",
+            "21,991",
+            "18,036",
+            "20",
+            "249"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 37,
+      "time_s": 68400,
+      "snapshot": [
+        {
+          "counts": [
+            "20,213",
+            "25,789",
+            "19,892",
+            "20",
+            "301"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "19,236",
+            "26,041",
+            "18,950",
+            "20",
+            "266"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 38,
+      "time_s": 70200,
+      "snapshot": [
+        {
+          "counts": [
+            "20,256",
+            "25,938",
+            "19,917",
+            "20",
+            "319"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "19,309",
+            "26,367",
+            "19,008",
+            "20",
+            "281"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 39,
+      "time_s": 72000,
+      "snapshot": [
+        {
+          "counts": [
+            "20,265",
+            "25,944",
+            "19,917",
+            "20",
+            "328"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "19,314",
+            "26,377",
+            "19,008",
+            "20",
+            "286"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 40,
+      "time_s": 73800,
+      "snapshot": [
+        {
+          "counts": [
+            "20,273",
+            "25,951",
+            "19,917",
+            "20",
+            "336"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "19,320",
+            "26,386",
+            "19,008",
+            "20",
+            "292"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 41,
+      "time_s": 75600,
+      "snapshot": [
+        {
+          "counts": [
+            "20,279",
+            "25,960",
+            "19,917",
+            "20",
+            "342"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "19,326",
+            "26,395",
+            "19,008",
+            "20",
+            "298"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 42,
+      "time_s": 77400,
+      "snapshot": [
+        {
+          "counts": [
+            "20,285",
+            "25,969",
+            "19,917",
+            "20",
+            "348"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "19,332",
+            "26,404",
+            "19,008",
+            "20",
+            "304"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 43,
+      "time_s": 79200,
+      "snapshot": [
+        {
+          "counts": [
+            "20,291",
+            "25,978",
+            "19,917",
+            "20",
+            "354"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "19,338",
+            "26,413",
+            "19,008",
+            "20",
+            "310"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 44,
+      "time_s": 81000,
+      "snapshot": [
+        {
+          "counts": [
+            "20,291",
+            "25,978",
+            "19,917",
+            "20",
+            "354"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "19,338",
+            "26,413",
+            "19,008",
+            "20",
+            "310"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 45,
+      "time_s": 82800,
+      "snapshot": [
+        {
+          "counts": [
+            "20,291",
+            "25,978",
+            "19,917",
+            "20",
+            "354"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "19,338",
+            "26,413",
+            "19,008",
+            "20",
+            "310"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 46,
+      "time_s": 84600,
+      "snapshot": [
+        {
+          "counts": [
+            "20,291",
+            "25,978",
+            "19,917",
+            "20",
+            "354"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "19,338",
+            "26,413",
+            "19,008",
+            "20",
+            "310"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 47,
+      "time_s": 86400,
+      "snapshot": [
+        {
+          "counts": [
+            "20,291",
+            "25,978",
+            "19,917",
+            "20",
+            "354"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        },
+        {
+          "counts": [
+            "19,338",
+            "26,413",
+            "19,008",
+            "20",
+            "310"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 87,
+        "svgSizes": [
+          [
+            912,
+            432
+          ],
+          [
+            912,
+            432
+          ]
+        ]
+      }
+    }
+  ],
+  "screenshots": {
+    "first": {
+      "path": "first.png",
+      "bytes": 325574,
+      "sha256": "ff689e51b919bfe0439630b8ae0d7999f9f6c738d7aa5899e4536e58403a8bb0",
+      "frame": 0,
+      "time_s": 1800
+    },
+    "overview": {
+      "path": "overview.png",
+      "bytes": 371937,
+      "sha256": "d8eb7f2f5a3852a5c59e4181404dddee1bca03e1843661ac6c3f696a890dd278",
+      "frame": 15,
+      "time_s": 28800
+    },
+    "congestion": {
+      "path": "congestion.png",
+      "bytes": 410095,
+      "sha256": "f58f92ab738a626fe17c72822920b4ed74380d6a65cefc0d23c2b57e423faeaa",
+      "frame": 43,
+      "time_s": 79200
+    },
+    "last": {
+      "path": "last.png",
+      "bytes": 410201,
+      "sha256": "b5eefcaa25efdfcde93c4308f9dd8145084f84bb1db0da7e0ed9d190b8cdd3c3",
+      "frame": 47,
+      "time_s": 86400
+    },
+    "detail": {
+      "path": "detail_zoom.png",
+      "bytes": 316211,
+      "sha256": "57206e552ac86aa2431ad56de2a91c40218e44d8d3b2d99566aef7aba43da0a3",
+      "count": 34,
+      "frame": 32,
+      "id": "s:g6:28>g7:28|0",
+      "time_s": 59400,
+      "selection": "maximum contemporaneous freight plus bus-leg stock on a directed link"
+    }
+  },
+  "responsive": [
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "doc": [
+        1265,
+        1054
+      ],
+      "scrolling_vertical": true,
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": [
+        375,
+        2791
+      ],
+      "scrolling_vertical": true,
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": [
+        320,
+        740
+      ],
+      "doc": [
+        305,
+        3015
+      ],
+      "scrolling_vertical": true,
+      "horizontal_overflow": false
+    }
+  ],
+  "runtime_exceptions": 0,
+  "mode": "all",
+  "interactions": {
+    "class_filters": true,
+    "both_directions": true,
+    "zoom_reset": true,
+    "link_block_selection": true,
+    "play_pause": true,
+    "keyboard": true
+  },
+  "frames": 48,
+  "status": "VERIFIED_NATIVE_PRESENTATION",
+  "profile_cleanup": "removed"
+}

@@ -72,6 +72,9 @@ struct Frame<'a> {
     rows: Payload<'a>,
     #[serde(skip_serializing_if = "Option::is_none")]
     adaptive: Option<Value>,
+    /// Optional dense resident/pending class counts in native link registry order.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    class_stock: Option<Vec<[u64; 6]>>,
 }
 fn send(writer: &mut dyn Write, record: &impl Serialize) -> CoreResult<()> {
     serde_json::to_writer(&mut *writer, record)
@@ -112,6 +115,7 @@ pub(super) struct StreamObserver<'a> {
     selected_bytes: u64,
     delta_frames: u64,
     observe_s: f64,
+    class_stock: bool,
 }
 impl<'a> StreamObserver<'a> {
     pub(super) fn new(
@@ -193,6 +197,13 @@ impl<'a> StreamObserver<'a> {
         if manifest["static"]["city_identity"] != city_id {
             return Err(bad("stream city binding differs"));
         }
+        let class_stock = std::env::var_os("METROFLOW_QIM_STREAM_CLASSES").as_deref()
+            == Some(std::ffi::OsStr::new("1"));
+        if class_stock && manifest["static"]["class_names"]
+            != json!(["car", "freight", "scheduled_bus"])
+        {
+            return Err(bad("class observation requires car, freight, scheduled_bus registry order"));
+        }
         Ok(Self {
             writer,
             checkpoint,
@@ -216,6 +227,7 @@ impl<'a> StreamObserver<'a> {
             selected_bytes: 0,
             delta_frames: 0,
             observe_s: 0.,
+            class_stock,
         })
     }
     pub(super) fn header(&mut self, q: &QimEngine<'_>, cfg: &QimRunConfig) -> CoreResult<()> {
@@ -229,15 +241,20 @@ impl<'a> StreamObserver<'a> {
         {
             return Err(bad("stream requires fresh unit-replica anchors KW, fixed, departure-only or adaptive routing, multimodal and matched registry"));
         }
-        send(
-            self.writer,
-            &json!({"kind":"header","schema":"metroflow_qim_stream_v1","manifest_sha256":self.manifest_sha,
+        let mut header = json!({"kind":"header","schema":"metroflow_qim_stream_v1","manifest_sha256":self.manifest_sha,
             "manifest_static_identity":self.static_id,"city_identity":self.city_id,"link_ids_sha256":self.link_hash,
             "model_identity":cfg.identity(),"run_spec":cfg.canonical(),"step_s":self.dt,"end_s":self.end_s,
             "interval_s":self.interval_s,"link_count":self.n,"expected_frames":self.expected,
             "row_fields":["atoms_on_road","pending_atoms","entered_atoms","exited_atoms"],
-            "scope":"recorded committed endpoints; no interpolation, speed inference or live interventions"}),
-        )
+            "scope":"recorded committed endpoints; no interpolation, speed inference or live interventions"});
+        if self.class_stock {
+            header["class_stock_fields"] = json!([
+                "car_on_road", "freight_on_road", "bus_on_road",
+                "car_pending_entry", "freight_pending_entry", "bus_pending_entry"
+            ]);
+            header["class_stock_scope"] = json!("dense link-aligned counts of resident or source-pending unit road atoms; no individual position");
+        }
+        send(self.writer, &header)
     }
     pub(super) fn advance_to(
         &mut self,
@@ -312,6 +329,51 @@ impl<'a> StreamObserver<'a> {
         } else {
             Payload::Dense(&self.current)
         };
+        let class_stock = if self.class_stock {
+            let mut rows = Vec::with_capacity(self.n);
+            let mut totals = [0u64; 3];
+            let mut seen = BTreeSet::new();
+            for cell in &q.road_state.cells {
+                let mut row = [0u64; 6];
+                for (offset, queue) in [(0, &cell.queue), (3, &cell.pending)] {
+                    for atom in queue {
+                        let trip = q.vtrips.get(atom.id as usize)
+                            .ok_or_else(|| bad("class observation missing vehicle trip"))?;
+                        let mode = trip.mode as usize;
+                        if mode >= 3 || atom.mass != 1.0 || trip.offered.is_nan()
+                            || !trip.exit.is_nan() || !seen.insert(atom.id)
+                            || q.road.qim_class_ext(&q.road_state.extra_routes, atom.tag) != mode
+                        {
+                            return Err(bad("invalid or duplicate class observation vehicle atom"));
+                        }
+                        row[offset + mode] += 1;
+                        totals[mode] += 1;
+                    }
+                }
+                if row[..3].iter().sum::<u64>() != cell.queue.len() as u64
+                    || row[3..].iter().sum::<u64>() != cell.pending.len() as u64
+                {
+                    return Err(bad("class observation per-link stock mismatch"));
+                }
+                rows.push(row);
+            }
+            // Independently count offered, unexited vehicle trips, including those
+            // waiting at their source; people in egress or on buses are separate.
+            let mut live = [0u64; 3];
+            for trip in &q.vtrips {
+                if !trip.offered.is_nan() && trip.exit.is_nan() {
+                    let counter = live.get_mut(trip.mode as usize)
+                        .ok_or_else(|| bad("class observation invalid trip mode"))?;
+                    *counter += 1;
+                }
+            }
+            if totals != live {
+                return Err(bad("class observation global vehicle-trip stock mismatch"));
+            }
+            Some(rows)
+        } else {
+            None
+        };
         let f = Frame {
             kind: "frame",
             seq: self.frames,
@@ -330,6 +392,7 @@ impl<'a> StreamObserver<'a> {
             delta_payload_bytes: delta,
             rows,
             adaptive: q.adaptive_frame(),
+            class_stock,
         };
         send(self.writer, &f)?;
         self.dense_bytes += dense as u64;
