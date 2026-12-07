@@ -594,7 +594,15 @@ pub fn prepare_lineage_detour(
     bridge_urban: bool,
     lineage: Option<(&Value, &Value)>,
 ) -> CoreResult<Value> {
-    prepare_inner(root, matrix, case, manifest, service, bridge_urban, lineage, true)
+    prepare_inner(root, matrix, case, manifest, service, bridge_urban, lineage, true, None)
+}
+
+/// As `prepare`, for a native `metroflow_city_v1` snapshot that is not one of the frozen
+/// release maps (a generated research city). The snapshot is validated by
+/// `frozen_city::bind_snapshot` and must be the city of the manifest; no frozen archive is read
+/// and no lineage applies. The multimodal input carries the snapshot's own identity.
+pub fn prepare_snapshot(matrix: &Matrix, case: &Case, manifest: &Value, snapshot: &Value, service: Service, bridge_urban: bool) -> CoreResult<Value> {
+    prepare_inner(Path::new("."), matrix, case, manifest, service, bridge_urban, None, false, Some(snapshot))
 }
 
 /// Doors (block -> door node index) of a manifest's activity rows.
@@ -648,7 +656,7 @@ pub fn prepare_lineage(
     bridge_urban: bool,
     lineage: Option<(&Value, &Value)>,
 ) -> CoreResult<Value> {
-    prepare_inner(root, matrix, case, manifest, service, bridge_urban, lineage, false)
+    prepare_inner(root, matrix, case, manifest, service, bridge_urban, lineage, false, None)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -661,16 +669,25 @@ fn prepare_inner(
     bridge_urban: bool,
     lineage: Option<(&Value, &Value)>,
     detour: bool,
+    snapshot: Option<&Value>,
 ) -> CoreResult<Value> {
     // Supply for a destination-choice intervention is deliberately fixed. The
     // legacy paired-lines demand heuristic does not consume conditional weights.
     if manifest["calendar"]["destination_choice"].as_array().is_some_and(|r| !r.is_empty()) {
         return Err(bad("adaptive destination calendar requires re-sealed fixed-service sidecar; supply re-preparation is not supported"));
     }
-    let city = frozen_city::load(root, case, matrix.population)?;
-    let raw = raw_city(root, case)?;
+    let (city, raw) = match snapshot {
+        Some(value) => {
+            let (bound, city) = frozen_city::bind_snapshot(value.clone())?;
+            (city, serde_json::from_value::<RCity>(bound).map_err(je)?)
+        }
+        None => (frozen_city::load(root, case, matrix.population)?, raw_city(root, case)?),
+    };
     let st = &manifest["static"];
     let mut lineage_json = Value::Null;
+    if snapshot.is_some() && (lineage.is_some() || st["city_identity"].as_str() != Some(city.identity.as_str())) {
+        return Err(bad("snapshot input: the manifest is not of this snapshot, or a lineage was given"));
+    }
     if st["city_identity"].as_str() != Some(city.identity.as_str()) {
         let Some((growth, base)) = lineage else {
             return Err(bad("manifest city identity differs from the frozen city"));
