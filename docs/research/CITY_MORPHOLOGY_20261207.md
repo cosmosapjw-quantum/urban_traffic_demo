@@ -994,6 +994,8 @@ Tests at `33d716fb`: lib 530 passed, 8 ignored (12 for `atlas_fabric`); frontend
 
 ### 10.11 Third independent review (2026-12-08)
 
+*Corrected in §10.12.*
+
 A third review (range `71e859b2..138c4fe6`) found no blocker, three important and ten minor
 issues. Commit `634673e7` acts on those in the code and in the validation script; this section
 corrects §10.10 where it said more than the files show. City identities do not change: the 46
@@ -1088,3 +1090,38 @@ the block-shape gap above, the stem angle (5-10 degrees above the towns, unexpla
 the weakest family, and the corridor and snapshot refusals of some mixed cities.
 
 Tests at `634673e7`: lib 530 passed, 8 ignored (12 for `atlas_fabric`); frontend 42 passed, 3 skipped.
+
+### 10.12 Fourth review (2026-12-08)
+
+A fourth review (range `138c4fe6..33402427`) found no blocker and no important issue. Commit
+`7a203fc2` acts on its minor findings. City identities stay the same: the 46 sweep cities
+(`fabric_v2/sweep_audit_7a203fc2.json`) and the estates held-out validation, regenerated from a new
+cache key (`fabric_v2/validation_holdout_estates_7a203fc2.json`), match `33d716fb` exactly.
+
+- §10.11 item 1: the block-elongation ratio of the mixed family at `5175fe68` is 1.00 (1.0047), not
+  1.01.
+- §10.11, forks: city by city (seeds 11-14, `stem_attribution_3b47d067.json`) the median stem
+  angle rises without forks in every estates and every mixed city, but in compact, fine-grain and
+  gridiron the paired differences change sign. That forks lower the angle is shown for estates and
+  mixed only.
+- §10.11, the reuse checks: the exercises on the estates run left no committed record. The checks
+  are now tests (`tests/research/test_fabric_validate_reuse_20261208.py`, six tests with the steps
+  simulated), and the validation script checks more: a measurement is reused only when it is
+  readable and names the identity of the city beside it (otherwise it is renamed `*.orphan` and
+  made again), measurements are written to a temporary file and renamed when complete, a receipt
+  must also name the style and the size, and an error inside the steps of one town is reported as
+  that town's failed step instead of ending the run.
+- The SSOT entry of the third review says that the slab fix matched only the 92.5% level; it
+  brought that level near the towns' in four families, not in mixed (3.99 against 4.39).
+- Module doc: the peel is also the fallback of a row street that cannot be laid, and starts from an
+  end chosen at random; a halving cuts a row across, and another cell larger than twice the
+  smallest block along its long side; a corridor break may also fall on an inner node of the
+  stretch. An arm whose junction distance falls past the end of the arm it leaves, or on an edge
+  that is no longer a street, starts at the centre; this is counted now
+  (`arms_started_at_the_centre`, 0 in the 46 sweep cities).
+- A test drives the main-road counters through `build`: a family without main-cell areas for its
+  bands counts its own draws, and main-road cells drawn below the smallest district leave cuts that
+  fail and are counted.
+
+Tests at `7a203fc2`: lib 531 passed, 8 ignored (13 for `atlas_fabric`); the six tests of the
+validation script pass; frontend 42 passed, 3 skipped.

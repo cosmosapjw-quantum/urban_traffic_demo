@@ -1,0 +1,1868 @@
+{
+ "schema": "metroflow_fabric_validation_v1",
+ "seeds": [
+  11,
+  12
+ ],
+ "terrain": "flat",
+ "population": 100000,
+ "distance": "1-Wasserstein between quantile functions (of logarithms for positive scale quantities); absolute difference for scalars",
+ "provenance": {
+  "git": {
+   "revision": "7a203fc2c452e26ddffc1b6d03ac9cb330e16a0e",
+   "commit_time": "2026-12-08T03:15:39+09:00",
+   "uncommitted_changes_to_tracked_files": false
+  },
+  "binary": "/home/cosmosapjw/metroflow_city_morphology_20261207/target/release/metroflow-morph-city",
+  "binary_sha256": "0f0b053b8076dc9cc529ce1f021d321b7931dafce7b2671a68a69151a5208e0c",
+  "binary_mtime": "2026-12-08T03:12:46+09:00",
+  "fingerprints_sha256": "19e671e845f17d0f1efa114e6ae7646524f445cee0b7ab2de232677c2b1852a9",
+  "scripts_sha256": {
+   "fabric_calibration.py": "f49d5596d9149b8b0dc4f4d67550aa7a08d0f00a72669a06eb53cef0269b4891",
+   "street_fabric_v2.py": "e905598a04772dd0c2612dfdfe66b924aff20a1629bf3d66a95873120c5c51c7",
+   "street_fabric.py": "0ff2435dfa0322c9c35198ff97ed8f5251d22b226805d6a3365a6af2e5b10914"
+  },
+  "python": "3.12.3",
+  "numpy": "2.4.2",
+  "scipy": "1.17.0",
+  "cache_key": "b22e6fde419e8a04"
+ },
+ "note": "the design of the generator was settled while looking at results on these same towns; the ratio tests the calibration of an unseen town, not the design",
+ "families": {
+  "estates": {
+   "towns": [
+    "gb_basildon",
+    "gb_bath",
+    "gb_bedford",
+    "gb_boston",
+    "gb_cambridge",
+    "gb_chelmsford",
+    "gb_colchester",
+    "gb_crawley",
+    "gb_grantham",
+    "gb_harlow",
+    "gb_ipswich",
+    "gb_lincoln",
+    "gb_luton",
+    "gb_peterborough",
+    "gb_taunton",
+    "gb_worthing",
+    "gb_yeovil"
+   ],
+   "held_out_without_city": [],
+   "failed_steps": 0,
+   "summary": {
+    "block_face_m2": {
+     "spread_median": 0.18575565191672738,
+     "generated_median": 0.42350672999024996,
+     "fidelity_median": 0.39839511807393435,
+     "ratio_generated_to_spread": 2.2799130234815372,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "block_elongation": {
+     "spread_median": 0.04775954973736527,
+     "generated_median": 0.06380144372857745,
+     "fidelity_median": 0.03761871326130456,
+     "ratio_generated_to_spread": 1.3358887192075348,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "segment_length_m": {
+     "spread_median": 0.07783551208926473,
+     "generated_median": 0.14243949107206352,
+     "fidelity_median": 0.11531610117195147,
+     "ratio_generated_to_spread": 1.8300064745345093,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "dead_end_length_m": {
+     "spread_median": 0.08796109891136628,
+     "generated_median": 0.23695075873085794,
+     "fidelity_median": 0.21582978085326965,
+     "ratio_generated_to_spread": 2.693813079457098,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "main_cell_face_ha": {
+     "spread_median": 0.2919984719411689,
+     "generated_median": 0.4939377520904824,
+     "fidelity_median": 0.30222791916144187,
+     "ratio_generated_to_spread": 1.691576496297555,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "stem_off_perpendicular_deg": {
+     "spread_median": 1.310125007571066,
+     "generated_median": 7.655360811361587,
+     "fidelity_median": 7.385735107426704,
+     "ratio_generated_to_spread": 5.843229285085097,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "through_deflection_deg": {
+     "spread_median": 0.6906432027658951,
+     "generated_median": 1.487654623252689,
+     "fidelity_median": 1.3017189895970325,
+     "ratio_generated_to_spread": 2.154013269507199,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "dead_end_share": {
+     "spread_median": 0.03252242671147332,
+     "generated_median": 0.13050955559809885,
+     "fidelity_median": 0.12759468583172193,
+     "ratio_generated_to_spread": 4.012909514899682,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "four_way_share": {
+     "spread_median": 0.0116771614674403,
+     "generated_median": 0.0422381304178601,
+     "fidelity_median": 0.03645000053830796,
+     "ratio_generated_to_spread": 3.6171573490384334,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "junctions_per_km2": {
+     "spread_median": 4.4256686250711255,
+     "generated_median": 30.058678471093216,
+     "fidelity_median": 31.29103598114967,
+     "ratio_generated_to_spread": 6.7918954213636225,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "street_km_per_km2": {
+     "spread_median": 0.6075981230177412,
+     "generated_median": 1.9686267246597637,
+     "fidelity_median": 1.9659576450642007,
+     "ratio_generated_to_spread": 3.2400144932677515,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "psi4": {
+     "spread_median": 0.06854154993891477,
+     "generated_median": 0.039985254316345024,
+     "fidelity_median": 0.05969893903061859,
+     "ratio_generated_to_spread": 0.5833724850398111,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "block_face_m2_band0": {
+     "spread_median": 0.2765141354274378,
+     "generated_median": 0.5276388802718353,
+     "fidelity_median": 0.4844397405669922,
+     "ratio_generated_to_spread": 1.908180496654201,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "block_face_m2_band1": {
+     "spread_median": 0.3090879114661521,
+     "generated_median": 0.436570854246585,
+     "fidelity_median": 0.3671007625436148,
+     "ratio_generated_to_spread": 1.4124488148880368,
+     "towns": 17,
+     "towns_generated": 17
+    },
+    "block_face_m2_band2": {
+     "spread_median": 0.22218562416552295,
+     "generated_median": 0.39203064460270637,
+     "fidelity_median": 0.3804212646897145,
+     "ratio_generated_to_spread": 1.7644284866542623,
+     "towns": 17,
+     "towns_generated": 17
+    }
+   },
+   "per_town": {
+    "gb_basildon": {
+     "spread": {
+      "block_face_m2": 0.3503949006209613,
+      "block_elongation": 0.11314676757469529,
+      "segment_length_m": 0.1787634494957345,
+      "dead_end_length_m": 0.16658786529513941,
+      "main_cell_face_ha": 0.4254956978375608,
+      "stem_off_perpendicular_deg": 1.6193158552477442,
+      "through_deflection_deg": 0.5184254498161858,
+      "dead_end_share": 0.05562568047654398,
+      "four_way_share": 0.014185777223660379,
+      "junctions_per_km2": 18.06802499530582,
+      "street_km_per_km2": 1.9226898288360363,
+      "psi4": 0.18730319373770205,
+      "block_face_m2_band0": 0.33589311648410375,
+      "block_face_m2_band1": 0.6833065774386532,
+      "block_face_m2_band2": 0.3627240922624658
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.4297053316082248,
+       "block_elongation": 0.14988044693235275,
+       "segment_length_m": 0.12008893134756593,
+       "dead_end_length_m": 0.06624238398614486,
+       "main_cell_face_ha": 0.5438179266816805,
+       "stem_off_perpendicular_deg": 7.88043841673683,
+       "through_deflection_deg": 1.3028371499149174,
+       "dead_end_share": 0.17900292546626262,
+       "four_way_share": 0.04593433720069119,
+       "junctions_per_km2": 11.058677104910487,
+       "street_km_per_km2": 0.13115069390050493,
+       "psi4": 0.24642578086588557,
+       "block_face_m2_band0": 0.4905128962073313,
+       "block_face_m2_band1": 0.6222618311034542,
+       "block_face_m2_band2": 0.4059733052304845
+      },
+      {
+       "block_face_m2": 0.41730812837227516,
+       "block_elongation": 0.09330115073289527,
+       "segment_length_m": 0.1609391851016589,
+       "dead_end_length_m": 0.07917572626779881,
+       "main_cell_face_ha": 0.7580867066398305,
+       "stem_off_perpendicular_deg": 7.311946551371622,
+       "through_deflection_deg": 1.6929228264217275,
+       "dead_end_share": 0.174275239128781,
+       "four_way_share": 0.041406035313898734,
+       "junctions_per_km2": 6.166914299317995,
+       "street_km_per_km2": 1.2629833161046697,
+       "psi4": 0.08682485455698641,
+       "block_face_m2_band0": 0.5320094114592148,
+       "block_face_m2_band1": 0.8257167175993043,
+       "block_face_m2_band2": 0.36871311211108726
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.3443795707219816,
+       "block_elongation": 0.047820956984704274,
+       "segment_length_m": 0.09716209375922129,
+       "dead_end_length_m": 0.19668403181738295,
+       "main_cell_face_ha": 0.22154973996598154,
+       "stem_off_perpendicular_deg": 7.411911113776822,
+       "through_deflection_deg": 1.1066546300366447,
+       "dead_end_share": 0.12337724498971864,
+       "four_way_share": 0.03174855997703081,
+       "junctions_per_km2": 29.126702100216306,
+       "street_km_per_km2": 2.0538405227365413,
+       "psi4": 0.05912258712818354,
+       "block_face_m2_band0": 0.38266452739890744,
+       "block_face_m2_band1": 0.26228660470280496,
+       "block_face_m2_band2": 0.39588333339368964
+      },
+      {
+       "block_face_m2": 0.20649100386382685,
+       "block_elongation": 0.039027134743471345,
+       "segment_length_m": 0.053719733263330995,
+       "dead_end_length_m": 0.16483861384316617,
+       "main_cell_face_ha": 0.34401037594805,
+       "stem_off_perpendicular_deg": 6.843419248411614,
+       "through_deflection_deg": 1.49678334915742,
+       "dead_end_share": 0.11864955865223703,
+       "four_way_share": 0.027220258090238356,
+       "junctions_per_km2": 11.901110695987825,
+       "street_km_per_km2": 0.6597065127313666,
+       "psi4": 0.10047833918071564,
+       "block_face_m2_band0": 0.29442909165757003,
+       "block_face_m2_band1": 0.23516183553774064,
+       "block_face_m2_band2": 0.24460599004162703
+      }
+     ],
+     "run": {
+      "table_sha256": "b27f3ed2737bb034000a78b1b730a3b51c296a467cc7df3ee92a4957563ab1d0",
+      "identities": {
+       "11": "a9938986d0cf2afcefe23f6d71073cbb88128a1675ab70c2412edf876371e14f",
+       "12": "ee56f6cf5968ee3e3612e2ccf0ee772000d7e189eb3b2e8c0cb223d43f1bcc06"
+      },
+      "failures": []
+     }
+    },
+    "gb_bath": {
+     "spread": {
+      "block_face_m2": 0.19954611969726616,
+      "block_elongation": 0.03219604782218875,
+      "segment_length_m": 0.04877945236730545,
+      "dead_end_length_m": 0.12588821210884485,
+      "main_cell_face_ha": 0.5374887586335384,
+      "stem_off_perpendicular_deg": 4.052764505471737,
+      "through_deflection_deg": 0.7279310561132396,
+      "dead_end_share": 0.03238771415819447,
+      "four_way_share": 0.03595292346961223,
+      "junctions_per_km2": 1.1864899567910783,
+      "street_km_per_km2": 0.22597287902074292,
+      "psi4": 0.11255595592726486,
+      "block_face_m2_band0": 0.33013383946879615,
+      "block_face_m2_band1": 0.22153676990207768,
+      "block_face_m2_band2": 0.10678758199594798
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.2261166962957543,
+       "block_elongation": 0.04650537784758124,
+       "segment_length_m": 0.17410279349465832,
+       "dead_end_length_m": 0.35460050657546416,
+       "main_cell_face_ha": 0.658653649885828,
+       "stem_off_perpendicular_deg": 4.86865008339083,
+       "through_deflection_deg": 1.1824063446703186,
+       "dead_end_share": 0.10017669057861411,
+       "four_way_share": 0.0029859338091372672,
+       "junctions_per_km2": 34.40756091502679,
+       "street_km_per_km2": 1.9826520561309167,
+       "psi4": 0.023914265596371748,
+       "block_face_m2_band0": 0.1908628272168506,
+       "block_face_m2_band1": 0.32878867544316254,
+       "block_face_m2_band2": 0.4000585573000082
+      },
+      {
+       "block_face_m2": 0.16890215350593282,
+       "block_elongation": 0.04360812887865504,
+       "segment_length_m": 0.1502456324117589,
+       "dead_end_length_m": 0.3617969582609301,
+       "main_cell_face_ha": 0.5951725594915432,
+       "stem_off_perpendicular_deg": 4.235629578450961,
+       "through_deflection_deg": 1.4460676471730733,
+       "dead_end_share": 0.0902372527684408,
+       "four_way_share": 0.006651360144005691,
+       "junctions_per_km2": 30.91505833485367,
+       "street_km_per_km2": 1.833068307186787,
+       "psi4": 0.044355297992942855,
+       "block_face_m2_band0": 0.177296624848367,
+       "block_face_m2_band1": 0.30060318280566045,
+       "block_face_m2_band2": 0.28666899601519047
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.41737147366807353,
+       "block_elongation": 0.02433946620633126,
+       "segment_length_m": 0.126868211977504,
+       "dead_end_length_m": 0.23433536883619008,
+       "main_cell_face_ha": 0.29676327595984253,
+       "stem_off_perpendicular_deg": 7.857006863651129,
+       "through_deflection_deg": 1.2908161649116967,
+       "dead_end_share": 0.13256440473680858,
+       "four_way_share": 0.03296698966047496,
+       "junctions_per_km2": 33.221070958235714,
+       "street_km_per_km2": 2.2086249351516596,
+       "psi4": 0.08864169033089311,
+       "block_face_m2_band0": 0.5005563325057156,
+       "block_face_m2_band1": 0.33525818900335447,
+       "block_face_m2_band2": 0.4670729444529552
+      },
+      {
+       "block_face_m2": 0.3304999120964244,
+       "block_elongation": 0.01978227032903294,
+       "segment_length_m": 0.10376399036639894,
+       "dead_end_length_m": 0.2380781520193386,
+       "main_cell_face_ha": 0.22693848646303078,
+       "stem_off_perpendicular_deg": 7.240978800330993,
+       "through_deflection_deg": 1.5543416354788795,
+       "dead_end_share": 0.12262496692663527,
+       "four_way_share": 0.029301563325606537,
+       "junctions_per_km2": 29.72856837806259,
+       "street_km_per_km2": 2.05904118620753,
+       "psi4": 0.068200657934322,
+       "block_face_m2_band0": 0.4499824080664787,
+       "block_face_m2_band1": 0.3105730922038187,
+       "block_face_m2_band2": 0.2937695849264738
+      }
+     ],
+     "run": {
+      "table_sha256": "726fca0d8be604afb1f412ceae752e2cea86671bc81b74cf8dbd07983b07d160",
+      "identities": {
+       "11": "826871853896ca196a3454ba1801d90de89f8b777b82b7e01638ad9aab935f32",
+       "12": "9e6f3916c31bdb9a1ecd2e37f393aa1d88f5e92a3de1d7bae9a761e7d826cbf0"
+      },
+      "failures": []
+     }
+    },
+    "gb_bedford": {
+     "spread": {
+      "block_face_m2": 0.10080887794633928,
+      "block_elongation": 0.03024845901311054,
+      "segment_length_m": 0.02315480222535644,
+      "dead_end_length_m": 0.08196518609296237,
+      "main_cell_face_ha": 0.15342517624791455,
+      "stem_off_perpendicular_deg": 1.310125007571066,
+      "through_deflection_deg": 0.5150933215070483,
+      "dead_end_share": 0.014705965402299126,
+      "four_way_share": 0.005644230826848784,
+      "junctions_per_km2": 5.718385570385074,
+      "street_km_per_km2": 0.6856490547128224,
+      "psi4": 0.043586595276242174,
+      "block_face_m2_band0": 0.2576997550145613,
+      "block_face_m2_band1": 0.23487223173687455,
+      "block_face_m2_band2": 0.191783089924164
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.21832884059263322,
+       "block_elongation": 0.037331769467150666,
+       "segment_length_m": 0.06504847675809418,
+       "dead_end_length_m": 0.15116261797623115,
+       "main_cell_face_ha": 0.19932266600185544,
+       "stem_off_perpendicular_deg": 7.048542505869486,
+       "through_deflection_deg": 1.4958774001515993,
+       "dead_end_share": 0.11516590504887392,
+       "four_way_share": 0.025804831625589247,
+       "junctions_per_km2": 22.16794663853876,
+       "street_km_per_km2": 1.913247949506646,
+       "psi4": 0.04682234457011876,
+       "block_face_m2_band0": 0.3220446849626378,
+       "block_face_m2_band1": 0.5579964595504354,
+       "block_face_m2_band2": 0.4364536953004551
+      },
+      {
+       "block_face_m2": 0.42083557314560893,
+       "block_elongation": 0.05073037530133282,
+       "segment_length_m": 0.10275905469137452,
+       "dead_end_length_m": 0.16818901362326494,
+       "main_cell_face_ha": 0.2881382158420621,
+       "stem_off_perpendicular_deg": 8.262179116853687,
+       "through_deflection_deg": 1.600102076702262,
+       "dead_end_share": 0.14585320614732378,
+       "four_way_share": 0.029991388447270798,
+       "junctions_per_km2": 31.624635215758808,
+       "street_km_per_km2": 2.4276254450021444,
+       "psi4": 0.02454668358986037,
+       "block_face_m2_band0": 0.5117898137966503,
+       "block_face_m2_band1": 0.4918230470806132,
+       "block_face_m2_band2": 0.3221899547173484
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.1789323063218684,
+       "block_elongation": 0.02340091029476378,
+       "segment_length_m": 0.05335946023804598,
+       "dead_end_length_m": 0.1504377149312675,
+       "main_cell_face_ha": 0.2824117004917225,
+       "stem_off_perpendicular_deg": 6.232459233963172,
+       "through_deflection_deg": 0.9809918076297646,
+       "dead_end_share": 0.10045993964657479,
+       "four_way_share": 0.03144906245243803,
+       "junctions_per_km2": 16.449561068153685,
+       "street_km_per_km2": 1.2275988947938234,
+       "psi4": 0.09040893984636093,
+       "block_face_m2_band0": 0.23823969986451723,
+       "block_face_m2_band1": 0.45578428477528066,
+       "block_face_m2_band2": 0.2894008667836877
+      },
+      {
+       "block_face_m2": 0.3702269492126834,
+       "block_elongation": 0.025749803385434627,
+       "segment_length_m": 0.09355242313699763,
+       "dead_end_length_m": 0.1887885491953075,
+       "main_cell_face_ha": 0.3913413772101338,
+       "stem_off_perpendicular_deg": 7.446095844947375,
+       "through_deflection_deg": 1.0852164841804275,
+       "dead_end_share": 0.13114724074502465,
+       "four_way_share": 0.03563561927411958,
+       "junctions_per_km2": 25.906249645373734,
+       "street_km_per_km2": 1.741976390289322,
+       "psi4": 0.019039911686381805,
+       "block_face_m2_band0": 0.42439824221004907,
+       "block_face_m2_band1": 0.3179512155705796,
+       "block_face_m2_band2": 0.3200491139931959
+      }
+     ],
+     "run": {
+      "table_sha256": "ac72dd5966e1a13256c8a95f52ed15d3b5f0d094807a717244b8a75ec3716eb7",
+      "identities": {
+       "11": "3fad1e9af8b6e13981fc1fb5656b2b329d7ffcb7e95b32b859d208b4f1293f20",
+       "12": "c16ced5e7222bf6a27ec98c2042e2eda021745602d5886bf9ce8c1103e674edf"
+      },
+      "failures": []
+     }
+    },
+    "gb_boston": {
+     "spread": {
+      "block_face_m2": 0.08284660694140929,
+      "block_elongation": 0.04372187723125306,
+      "segment_length_m": 0.07783551208926473,
+      "dead_end_length_m": 0.1102839141585864,
+      "main_cell_face_ha": 0.13038525748851454,
+      "stem_off_perpendicular_deg": 1.4656963194831383,
+      "through_deflection_deg": 0.6208791285083222,
+      "dead_end_share": 0.02175977665554807,
+      "four_way_share": 0.005972649211083883,
+      "junctions_per_km2": 7.710060205687412,
+      "street_km_per_km2": 0.6985370414255936,
+      "psi4": 0.10130649089998145,
+      "block_face_m2_band0": 0.09470763526495714,
+      "block_face_m2_band1": 0.21515277161454271,
+      "block_face_m2_band2": 0.2137367247274804
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.39190175048047904,
+       "block_elongation": 0.0576791257984058,
+       "segment_length_m": 0.1794645099193491,
+       "dead_end_length_m": 0.3264378785012041,
+       "main_cell_face_ha": 0.22218784431269772,
+       "stem_off_perpendicular_deg": 6.142633261708427,
+       "through_deflection_deg": 0.513966250921256,
+       "dead_end_share": 0.10241809274317018,
+       "four_way_share": 0.03677576293675365,
+       "junctions_per_km2": 39.68292855349408,
+       "street_km_per_km2": 2.9097938183199794,
+       "psi4": 0.182662344720958,
+       "block_face_m2_band0": 0.3710890752004147,
+       "block_face_m2_band1": 0.315861462063455,
+       "block_face_m2_band2": 0.550569870983656
+      },
+      {
+       "block_face_m2": 0.5415500389511008,
+       "block_elongation": 0.0699237616587491,
+       "segment_length_m": 0.216563749511822,
+       "dead_end_length_m": 0.31196852465821623,
+       "main_cell_face_ha": 0.32289356599235297,
+       "stem_off_perpendicular_deg": 5.814557325319927,
+       "through_deflection_deg": 0.6177850260465639,
+       "dead_end_share": 0.10715892106113278,
+       "four_way_share": 0.04806953656203003,
+       "junctions_per_km2": 44.833636628339534,
+       "street_km_per_km2": 3.1746532554430686,
+       "psi4": 0.23917231343589707,
+       "block_face_m2_band0": 0.6897672574429216,
+       "block_face_m2_band1": 0.4407899055316049,
+       "block_face_m2_band2": 0.5297536220593091
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.3513677532709548,
+       "block_elongation": 0.04994650312659291,
+       "segment_length_m": 0.10666177537971484,
+       "dead_end_length_m": 0.22394787248969011,
+       "main_cell_face_ha": 0.18700287187081793,
+       "stem_off_perpendicular_deg": 7.549773075620953,
+       "through_deflection_deg": 1.1336089734688628,
+       "dead_end_share": 0.12417786939871825,
+       "four_way_share": 0.030803113725669767,
+       "junctions_per_km2": 31.972868347806667,
+       "street_km_per_km2": 2.211256776894386,
+       "psi4": 0.08135585382097654,
+       "block_face_m2_band0": 0.4052870694575951,
+       "block_face_m2_band1": 0.2695022987032355,
+       "block_face_m2_band2": 0.3682983782715851
+      },
+      {
+       "block_face_m2": 0.5147611578046541,
+       "block_elongation": 0.07065787875451239,
+       "segment_length_m": 0.14212087472896165,
+       "dead_end_length_m": 0.2094052299074379,
+       "main_cell_face_ha": 0.3052205755116332,
+       "stem_off_perpendicular_deg": 7.221697139232456,
+       "through_deflection_deg": 1.2302992725493214,
+       "dead_end_share": 0.12891869771668085,
+       "four_way_share": 0.04209688735094615,
+       "junctions_per_km2": 37.12357642265212,
+       "street_km_per_km2": 2.476116214017475,
+       "psi4": 0.13786582253591562,
+       "block_face_m2_band0": 0.7270544960807472,
+       "block_face_m2_band1": 0.4483768821406137,
+       "block_face_m2_band2": 0.3587625487601475
+      }
+     ],
+     "run": {
+      "table_sha256": "5585deb4b16b3c4ef0e69a869451384b4e6b4c0009e019238a3ff9a9b8a67802",
+      "identities": {
+       "11": "ec4e7a3252587fd653bd821bcf15b7bd599c95b5eadd47020656652e4a8152dd",
+       "12": "41d9b7342ad03cca4e8cc4c78104433675876844e41660f50d5f028a059adbbc"
+      },
+      "failures": []
+     }
+    },
+    "gb_cambridge": {
+     "spread": {
+      "block_face_m2": 0.19320570753889807,
+      "block_elongation": 0.02988753050338443,
+      "segment_length_m": 0.059795368721096274,
+      "dead_end_length_m": 0.07770741274260082,
+      "main_cell_face_ha": 0.4403922527245264,
+      "stem_off_perpendicular_deg": 0.4778032645284114,
+      "through_deflection_deg": 0.6906432027658951,
+      "dead_end_share": 0.01619061861822657,
+      "four_way_share": 0.015103709353801072,
+      "junctions_per_km2": 7.32092913349733,
+      "street_km_per_km2": 0.6075981230177412,
+      "psi4": 0.042037489546841084,
+      "block_face_m2_band0": 0.17915306328237093,
+      "block_face_m2_band1": 0.4139345084103295,
+      "block_face_m2_band2": 0.30818201559624664
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.3214409005806852,
+       "block_elongation": 0.0344411246870838,
+       "segment_length_m": 0.15789028559179347,
+       "dead_end_length_m": 0.31697201608179276,
+       "main_cell_face_ha": 0.7367124684453602,
+       "stem_off_perpendicular_deg": 8.733023323819573,
+       "through_deflection_deg": 1.4838661511993099,
+       "dead_end_share": 0.13216472832647871,
+       "four_way_share": 0.027979444306638727,
+       "junctions_per_km2": 36.46462922956515,
+       "street_km_per_km2": 2.5658225020681673,
+       "psi4": 0.020489924253542707,
+       "block_face_m2_band0": 0.6728390062723972,
+       "block_face_m2_band1": 0.23525864620482478,
+       "block_face_m2_band2": 0.3165546761047414
+      },
+      {
+       "block_face_m2": 0.26457055290950604,
+       "block_elongation": 0.03500157238991727,
+       "segment_length_m": 0.13419397474727374,
+       "dead_end_length_m": 0.2535445735426728,
+       "main_cell_face_ha": 0.7838790486465779,
+       "stem_off_perpendicular_deg": 7.189233452369971,
+       "through_deflection_deg": 1.4897487814810972,
+       "dead_end_share": 0.1181295794752503,
+       "four_way_share": 0.01922853760098294,
+       "junctions_per_km2": 38.14935899175747,
+       "street_km_per_km2": 2.9380150653806147,
+       "psi4": 0.011959444308295653,
+       "block_face_m2_band0": 0.41177548224556204,
+       "block_face_m2_band1": 0.20103977778287216,
+       "block_face_m2_band2": 0.4675066131006713
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.49973274218657027,
+       "block_elongation": 0.036175037489191604,
+       "segment_length_m": 0.1038822915381098,
+       "dead_end_length_m": 0.24285642601179336,
+       "main_cell_face_ha": 0.3099885290055329,
+       "stem_off_perpendicular_deg": 8.444550426601364,
+       "through_deflection_deg": 1.5292958300478285,
+       "dead_end_share": 0.14835534694470529,
+       "four_way_share": 0.0430831536604398,
+       "junctions_per_km2": 29.143700096067818,
+       "street_km_per_km2": 1.9582243790504261,
+       "psi4": 0.06252741380038379,
+       "block_face_m2_band0": 0.7398664436439231,
+       "block_face_m2_band1": 0.47159762894126134,
+       "block_face_m2_band2": 0.3688971482478615
+      },
+      {
+       "block_face_m2": 0.32191574177745175,
+       "block_elongation": 0.04084182089264481,
+       "segment_length_m": 0.08143042451639089,
+       "dead_end_length_m": 0.18591655118159517,
+       "main_cell_face_ha": 0.3466233831097386,
+       "stem_off_perpendicular_deg": 6.900760555151763,
+       "through_deflection_deg": 1.5354923965040905,
+       "dead_end_share": 0.13432019809347687,
+       "four_way_share": 0.03433224695478401,
+       "junctions_per_km2": 30.828429858260137,
+       "street_km_per_km2": 2.3304169423628736,
+       "psi4": 0.053996933855136736,
+       "block_face_m2_band0": 0.313022591099995,
+       "block_face_m2_band1": 0.5307885302100137,
+       "block_face_m2_band2": 0.328371569902014
+      }
+     ],
+     "run": {
+      "table_sha256": "e08d0293163e9e967aacc9f99f4ad33ac8b03e2a5077c1a2af47ea604697e06d",
+      "identities": {
+       "11": "10627af4bbe137c5fcf3038bbb2e48ec76d8e7e7863bbc3b4299181a72e8c042",
+       "12": "a93aaed878befa9c81aafde7416d23c0fb83a7554018c38c4572ad077b67fa09"
+      },
+      "failures": []
+     }
+    },
+    "gb_chelmsford": {
+     "spread": {
+      "block_face_m2": 0.20221158423160382,
+      "block_elongation": 0.06642879274935914,
+      "segment_length_m": 0.02052317781085753,
+      "dead_end_length_m": 0.0660613723747939,
+      "main_cell_face_ha": 0.38286619046713877,
+      "stem_off_perpendicular_deg": 0.7862142144196888,
+      "through_deflection_deg": 0.6317504088273651,
+      "dead_end_share": 0.0035018406357286147,
+      "four_way_share": 0.0116771614674403,
+      "junctions_per_km2": 0.6076402619829651,
+      "street_km_per_km2": 0.02096623764976613,
+      "psi4": 0.06454430473128489,
+      "block_face_m2_band0": 0.46010220399859547,
+      "block_face_m2_band1": 0.3872817873781201,
+      "block_face_m2_band2": 0.17070756340153279
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.2804225892171439,
+       "block_elongation": 0.049867655384345476,
+       "segment_length_m": 0.06277355271089172,
+       "dead_end_length_m": 0.2307162539803934,
+       "main_cell_face_ha": 0.5660619902310251,
+       "stem_off_perpendicular_deg": 7.121578946353841,
+       "through_deflection_deg": 2.0615649203995234,
+       "dead_end_share": 0.13555583022608667,
+       "four_way_share": 0.04462179566411372,
+       "junctions_per_km2": 22.29574231395307,
+       "street_km_per_km2": 1.5796043609036037,
+       "psi4": 0.07869438642522972,
+       "block_face_m2_band0": 0.38138782355800377,
+       "block_face_m2_band1": 0.3546911777543551,
+       "block_face_m2_band2": 0.31298723973575365
+      },
+      {
+       "block_face_m2": 0.3571120526589981,
+       "block_elongation": 0.061489189957997716,
+       "segment_length_m": 0.06559899268289826,
+       "dead_end_length_m": 0.2591801733750878,
+       "main_cell_face_ha": 0.5067179357850458,
+       "stem_off_perpendicular_deg": 7.255195577929349,
+       "through_deflection_deg": 1.9828393169759444,
+       "dead_end_share": 0.14317111932179938,
+       "four_way_share": 0.06106847012150594,
+       "junctions_per_km2": 22.996767658061373,
+       "street_km_per_km2": 1.613270812226384,
+       "psi4": 0.04070349163600746,
+       "block_face_m2_band0": 0.2645755407965211,
+       "block_face_m2_band1": 0.5184505307388149,
+       "block_face_m2_band2": 0.42239751780683826
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.26856144395863524,
+       "block_elongation": 0.025475310206790246,
+       "segment_length_m": 0.05548075407203166,
+       "dead_end_length_m": 0.1754129621955944,
+       "main_cell_face_ha": 0.23663383420854353,
+       "stem_off_perpendicular_deg": 6.858898400882714,
+       "through_deflection_deg": 1.4332403803823006,
+       "dead_end_share": 0.13205398959035805,
+       "four_way_share": 0.03294463419667342,
+       "junctions_per_km2": 21.688102051970105,
+       "street_km_per_km2": 1.6005705985533698,
+       "psi4": 0.014150081693944827,
+       "block_face_m2_band0": 0.2781702202212037,
+       "block_face_m2_band1": 0.2791622021225753,
+       "block_face_m2_band2": 0.3359330987002758
+      },
+      {
+       "block_face_m2": 0.4425905008487664,
+       "block_elongation": 0.023593524418426468,
+       "segment_length_m": 0.06406086800593809,
+       "dead_end_length_m": 0.20074282363730517,
+       "main_cell_face_ha": 0.48014586040562096,
+       "stem_off_perpendicular_deg": 6.992515032458224,
+       "through_deflection_deg": 1.3545147769587216,
+       "dead_end_share": 0.13966927868607076,
+       "four_way_share": 0.04939130865406564,
+       "junctions_per_km2": 22.389127396078408,
+       "street_km_per_km2": 1.63423704987615,
+       "psi4": 0.10524779636729235,
+       "block_face_m2_band0": 0.4839494220516046,
+       "block_face_m2_band1": 0.4550393229646542,
+       "block_face_m2_band2": 0.4944933628118351
+      }
+     ],
+     "run": {
+      "table_sha256": "1bd494377e1804d974617069ec0200099a41192dbfabf70b6b872bfdfe52f189",
+      "identities": {
+       "11": "d7a58bd89058c94101c95052b6d3da5a2a0789114aa89d6f853f1b6109b36411",
+       "12": "268051bfed6bf080a679044807fdc1f3e5a9f21521dc25b57659cc6c145c192b"
+      },
+      "failures": []
+     }
+    },
+    "gb_colchester": {
+     "spread": {
+      "block_face_m2": 0.05317069100114043,
+      "block_elongation": 0.044548203018710944,
+      "segment_length_m": 0.07542111648319003,
+      "dead_end_length_m": 0.1009067573604647,
+      "main_cell_face_ha": 0.24384404403455867,
+      "stem_off_perpendicular_deg": 0.45625974817180825,
+      "through_deflection_deg": 0.995342100344405,
+      "dead_end_share": 0.01347638721825567,
+      "four_way_share": 0.015178152706208904,
+      "junctions_per_km2": 9.406898639408723,
+      "street_km_per_km2": 1.0220469494723758,
+      "psi4": 0.08143120859056713,
+      "block_face_m2_band0": 0.1166189817570383,
+      "block_face_m2_band1": 0.15784220049087777,
+      "block_face_m2_band2": 0.21029978891759607
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.3769873994600352,
+       "block_elongation": 0.018930316139975218,
+       "segment_length_m": 0.1635610571264639,
+       "dead_end_length_m": 0.27198906693885816,
+       "main_cell_face_ha": 0.1711988316894036,
+       "stem_off_perpendicular_deg": 7.458240370461773,
+       "through_deflection_deg": 2.1576888496263695,
+       "dead_end_share": 0.11322477647562496,
+       "four_way_share": 0.04951296575402807,
+       "junctions_per_km2": 30.565421924027092,
+       "street_km_per_km2": 2.142767106324067,
+       "psi4": 0.003223756344857817,
+       "block_face_m2_band0": 0.5898331288754953,
+       "block_face_m2_band1": 0.4683488001468672,
+       "block_face_m2_band2": 0.3631745221482115
+      },
+      {
+       "block_face_m2": 0.3155187558381511,
+       "block_elongation": 0.034572228708674435,
+       "segment_length_m": 0.11212728798287055,
+       "dead_end_length_m": 0.24408415446108092,
+       "main_cell_face_ha": 0.34098855652996185,
+       "stem_off_perpendicular_deg": 8.44416983486747,
+       "through_deflection_deg": 2.4444985306364773,
+       "dead_end_share": 0.13701683659989064,
+       "four_way_share": 0.06191383816041568,
+       "junctions_per_km2": 26.37045922668517,
+       "street_km_per_km2": 2.07510057193662,
+       "psi4": 0.04856494992057578,
+       "block_face_m2_band0": 0.504965217804173,
+       "block_face_m2_band1": 0.144276268131538,
+       "block_face_m2_band2": 0.37980591672172
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.41392312939761167,
+       "block_elongation": 0.05192983494918626,
+       "segment_length_m": 0.08813994064327388,
+       "dead_end_length_m": 0.18937959171817426,
+       "main_cell_face_ha": 0.28221263886435943,
+       "stem_off_perpendicular_deg": 7.04477122725758,
+       "through_deflection_deg": 1.162516616185595,
+       "dead_end_share": 0.12670116369388063,
+       "four_way_share": 0.034334813047819164,
+       "junctions_per_km2": 21.15852328461837,
+       "street_km_per_km2": 1.1207201568516911,
+       "psi4": 0.08465496493542495,
+       "block_face_m2_band0": 0.60474038373672,
+       "block_face_m2_band1": 0.4994914846059902,
+       "block_face_m2_band2": 0.18540510701162738
+      },
+      {
+       "block_face_m2": 0.3486999861061344,
+       "block_elongation": 0.041568183579194826,
+       "segment_length_m": 0.04143973258640059,
+       "dead_end_length_m": 0.1640369375496899,
+       "main_cell_face_ha": 0.25880349278734205,
+       "stem_off_perpendicular_deg": 8.030700691663275,
+       "through_deflection_deg": 1.4491564302920725,
+       "dead_end_share": 0.1504932238181463,
+       "four_way_share": 0.046735685454206775,
+       "junctions_per_km2": 16.963560587276447,
+       "street_km_per_km2": 1.053053622464244,
+       "psi4": 0.03286625866999135,
+       "block_face_m2_band0": 0.5204877416935443,
+       "block_face_m2_band1": 0.2495992599874639,
+       "block_face_m2_band2": 0.395193587716969
+      }
+     ],
+     "run": {
+      "table_sha256": "c20ca54d4e1b62e9fc288db7b8a64d17a19f2033bc8079478c1660fc360e6d45",
+      "identities": {
+       "11": "802173f70099da8169a66dc8aff93fb698375705e95c3a62d6a64a9f8dfd912d",
+       "12": "3a2bb19028d20e293f3ce58163ba3c442da98a4846a5801903bb311e03460813"
+      },
+      "failures": []
+     }
+    },
+    "gb_crawley": {
+     "spread": {
+      "block_face_m2": 0.17782421594464015,
+      "block_elongation": 0.07507421209365911,
+      "segment_length_m": 0.08510316582256469,
+      "dead_end_length_m": 0.08341236347963976,
+      "main_cell_face_ha": 0.279994866766062,
+      "stem_off_perpendicular_deg": 1.3908329902658825,
+      "through_deflection_deg": 0.436144470431299,
+      "dead_end_share": 0.03252242671147332,
+      "four_way_share": 0.028103632672037464,
+      "junctions_per_km2": 3.9773146206328533,
+      "street_km_per_km2": 0.2810107879919723,
+      "psi4": 0.016686855876374057,
+      "block_face_m2_band0": 0.5060616664350037,
+      "block_face_m2_band1": 0.2982753243575654,
+      "block_face_m2_band2": 0.22218562416552295
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.7745760693178456,
+       "block_elongation": 0.07296616197328404,
+       "segment_length_m": 0.08818057866505422,
+       "dead_end_length_m": 0.17863408395971597,
+       "main_cell_face_ha": 0.45691026557100434,
+       "stem_off_perpendicular_deg": 9.16924076049355,
+       "through_deflection_deg": 1.0985244742218285,
+       "dead_end_share": 0.19170791280956181,
+       "four_way_share": 0.08364570861682749,
+       "junctions_per_km2": 40.12430284296744,
+       "street_km_per_km2": 2.6760368343041865,
+       "psi4": 0.025208875932864305,
+       "block_face_m2_band0": 1.2709041799905914,
+       "block_face_m2_band1": 0.7717939605629627,
+       "block_face_m2_band2": 0.43113410854437817
+      },
+      {
+       "block_face_m2": 0.3151907179774878,
+       "block_elongation": 0.05668155275708202,
+       "segment_length_m": 0.0652813969413979,
+       "dead_end_length_m": 0.12762483308250835,
+       "main_cell_face_ha": 0.2955159738445971,
+       "stem_off_perpendicular_deg": 8.52620626297885,
+       "through_deflection_deg": 1.192896074952771,
+       "dead_end_share": 0.11857176956850479,
+       "four_way_share": 0.0508448564701807,
+       "junctions_per_km2": 18.70756867546821,
+       "street_km_per_km2": 1.261216615015341,
+       "psi4": 0.054761632699825744,
+       "block_face_m2_band0": 0.7759411809846383,
+       "block_face_m2_band1": 0.504133090247543,
+       "block_face_m2_band2": 0.493500861307159
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.7133735219068955,
+       "block_elongation": 0.04607916849120767,
+       "segment_length_m": 0.1707540078026714,
+       "dead_end_length_m": 0.24956995415853284,
+       "main_cell_face_ha": 0.3446515363749186,
+       "stem_off_perpendicular_deg": 7.778407770227668,
+       "through_deflection_deg": 1.0538104695565689,
+       "dead_end_share": 0.1591854860980885,
+       "four_way_share": 0.05554207594479002,
+       "junctions_per_km2": 44.10161746360029,
+       "street_km_per_km2": 2.957047622296159,
+       "psi4": 0.008522020056490248,
+       "block_face_m2_band0": 0.8135169007287072,
+       "block_face_m2_band1": 0.6848428508910139,
+       "block_face_m2_band2": 0.616813242537636
+      },
+      {
+       "block_face_m2": 0.14981571210036923,
+       "block_elongation": 0.02915825803140145,
+       "segment_length_m": 0.10804653942600624,
+       "dead_end_length_m": 0.1918039910439246,
+       "main_cell_face_ha": 0.37233930424738315,
+       "stem_off_perpendicular_deg": 7.135373272712968,
+       "through_deflection_deg": 1.06714626381133,
+       "dead_end_share": 0.08604934285703147,
+       "four_way_share": 0.022741223798143237,
+       "junctions_per_km2": 22.684883296101063,
+       "street_km_per_km2": 1.5422274030073133,
+       "psi4": 0.0714484885761998,
+       "block_face_m2_band0": 0.34123707180881524,
+       "block_face_m2_band1": 0.23398790381657605,
+       "block_face_m2_band2": 0.31456279572055945
+      }
+     ],
+     "run": {
+      "table_sha256": "588ff721cf2d2e4d29e2bac323d782bf6c69ddd1464a0357d4cb0547927d077c",
+      "identities": {
+       "11": "f6ca9d5713c531db387d94afffa626205aa4fd2f3e6994cbaf4e5086c8f88c97",
+       "12": "868408a153520f5fd203f4cf0cc9c3386ad653d1814613e1cd40d666bf204ea5"
+      },
+      "failures": []
+     }
+    },
+    "gb_grantham": {
+     "spread": {
+      "block_face_m2": 0.18575565191672738,
+      "block_elongation": 0.04775954973736527,
+      "segment_length_m": 0.055764413651689895,
+      "dead_end_length_m": 0.08796109891136628,
+      "main_cell_face_ha": 0.4518539616157929,
+      "stem_off_perpendicular_deg": 1.6354815245679961,
+      "through_deflection_deg": 1.0830518642924545,
+      "dead_end_share": 0.011479407692757182,
+      "four_way_share": 0.008659339759444315,
+      "junctions_per_km2": 9.386601283734954,
+      "street_km_per_km2": 1.3237699482458858,
+      "psi4": 0.052793414083108975,
+      "block_face_m2_band0": 0.19941346914229358,
+      "block_face_m2_band1": 0.22727584939873316,
+      "block_face_m2_band2": 0.2603398158652729
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.5401722754410135,
+       "block_elongation": 0.04117390251405136,
+       "segment_length_m": 0.1500977611649435,
+       "dead_end_length_m": 0.32322654918730237,
+       "main_cell_face_ha": 0.3972744450592566,
+       "stem_off_perpendicular_deg": 7.883061999989586,
+       "through_deflection_deg": 1.1121306568079312,
+       "dead_end_share": 0.14259730982168872,
+       "four_way_share": 0.053731188961057275,
+       "junctions_per_km2": 33.439435621528396,
+       "street_km_per_km2": 2.6557795126939627,
+       "psi4": 0.09493634312335747,
+       "block_face_m2_band0": 0.3885825704102907,
+       "block_face_m2_band1": 0.7051686722556328,
+       "block_face_m2_band2": 0.6098873955788315
+      },
+      {
+       "block_face_m2": 0.7484911919391252,
+       "block_elongation": 0.047247867349934074,
+       "segment_length_m": 0.1910122950068409,
+       "dead_end_length_m": 0.31752633583817363,
+       "main_cell_face_ha": 0.47728201720163643,
+       "stem_off_perpendicular_deg": 8.842019751583333,
+       "through_deflection_deg": 1.1510286573109318,
+       "dead_end_share": 0.15246501010017724,
+       "four_way_share": 0.05792786618295749,
+       "junctions_per_km2": 47.91583890824085,
+       "street_km_per_km2": 3.6500137071291263,
+       "psi4": 0.034343560629408756,
+       "block_face_m2_band0": 0.7641365118944505,
+       "block_face_m2_band1": 0.5718350004109979,
+       "block_face_m2_band2": 0.8731603401629358
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.39078225848068804,
+       "block_elongation": 0.025111362665202686,
+       "segment_length_m": 0.10569015796799656,
+       "dead_end_length_m": 0.24551113103310146,
+       "main_cell_face_ha": 0.2590365292286817,
+       "stem_off_perpendicular_deg": 7.049662989914222,
+       "through_deflection_deg": 1.1365820304334207,
+       "dead_end_share": 0.13111790212893154,
+       "four_way_share": 0.04507184920161296,
+       "junctions_per_km2": 24.052834337793442,
+       "street_km_per_km2": 1.332009564448077,
+       "psi4": 0.042142929040248495,
+       "block_face_m2_band0": 0.3175720902330565,
+       "block_face_m2_band1": 0.4950034466352782,
+       "block_face_m2_band2": 0.3755379684582405
+      },
+      {
+       "block_face_m2": 0.5704425589024903,
+       "block_elongation": 0.04385486302006913,
+       "segment_length_m": 0.14660469180989397,
+       "dead_end_length_m": 0.23591212810144685,
+       "main_cell_face_ha": 0.28219440262774664,
+       "stem_off_perpendicular_deg": 8.079892479823139,
+       "through_deflection_deg": 1.0327949372152334,
+       "dead_end_share": 0.14098560240742006,
+       "four_way_share": 0.049268526423513176,
+       "junctions_per_km2": 38.529237624505896,
+       "street_km_per_km2": 2.3262437588832405,
+       "psi4": 0.08713697471251773,
+       "block_face_m2_band0": 0.6907657302189896,
+       "block_face_m2_band1": 0.35255237611273366,
+       "block_face_m2_band2": 0.6255550861047489
+      }
+     ],
+     "run": {
+      "table_sha256": "fbf5bc57bd5f2a90fd7d52008958767391491ad4c16b55168443847f4a6aa366",
+      "identities": {
+       "11": "5c501bf2c63ab8637311ac827463fe286a2023a96503a67977d671519b87dd3e",
+       "12": "ac65fcfc78f11e914a9c0b082e7712393b14539d78e29753591fb7dc195794d7"
+      },
+      "failures": []
+     }
+    },
+    "gb_harlow": {
+     "spread": {
+      "block_face_m2": 0.4547780739398676,
+      "block_elongation": 0.1472211625285908,
+      "segment_length_m": 0.29242361594195365,
+      "dead_end_length_m": 0.23288513397807362,
+      "main_cell_face_ha": 0.3416817887906897,
+      "stem_off_perpendicular_deg": 1.647777988164814,
+      "through_deflection_deg": 0.9640729410160649,
+      "dead_end_share": 0.05996059038389295,
+      "four_way_share": 0.00013951548743805497,
+      "junctions_per_km2": 25.591320996585125,
+      "street_km_per_km2": 0.5361200081771198,
+      "psi4": 0.13106409710142983,
+      "block_face_m2_band0": 0.8383643066787808,
+      "block_face_m2_band1": 0.29417679420643544,
+      "block_face_m2_band2": 0.3214940499226976
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.31681390778950597,
+       "block_elongation": 0.10503626275145436,
+       "segment_length_m": 0.22020032433043374,
+       "dead_end_length_m": 0.066581624868624,
+       "main_cell_face_ha": 0.633950193208397,
+       "stem_off_perpendicular_deg": 9.75130459648365,
+       "through_deflection_deg": 0.5212699050025605,
+       "dead_end_share": 0.23274614179550884,
+       "four_way_share": 0.04545917651960146,
+       "junctions_per_km2": 10.938685658292641,
+       "street_km_per_km2": 2.085337469091659,
+       "psi4": 0.25489296559087415,
+       "block_face_m2_band0": 0.5547108568561644,
+       "block_face_m2_band1": 0.4615829035699365,
+       "block_face_m2_band2": 0.2997654288039183
+      },
+      {
+       "block_face_m2": 0.24959011586936003,
+       "block_elongation": 0.11636772863710583,
+       "segment_length_m": 0.1933919057523507,
+       "dead_end_length_m": 0.038363691765873974,
+       "main_cell_face_ha": 0.4627925907364018,
+       "stem_off_perpendicular_deg": 8.461339662190747,
+       "through_deflection_deg": 0.7662692000457979,
+       "dead_end_share": 0.18874667657730715,
+       "four_way_share": 0.020971114612427746,
+       "junctions_per_km2": 3.885030495313444,
+       "street_km_per_km2": 1.1005143364109102,
+       "psi4": 0.2210424131767807,
+       "block_face_m2_band0": 0.4339487635431065,
+       "block_face_m2_band1": 0.28602744800453916,
+       "block_face_m2_band2": 0.23423039512720473
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.4868596114088585,
+       "block_elongation": 0.04218489977713644,
+       "segment_length_m": 0.09458916211249098,
+       "dead_end_length_m": 0.18513495675437946,
+       "main_cell_face_ha": 0.42308377184726476,
+       "stem_off_perpendicular_deg": 8.760922561299221,
+       "through_deflection_deg": 1.2448432856142586,
+       "dead_end_share": 0.1727855514116159,
+       "four_way_share": 0.04559869200703952,
+       "junctions_per_km2": 36.530006654877766,
+       "street_km_per_km2": 2.6214574772687786,
+       "psi4": 0.12382886848944435,
+       "block_face_m2_band0": 0.4058277523594018,
+       "block_face_m2_band1": 0.6754627105719547,
+       "block_face_m2_band2": 0.3671770184532371
+      },
+      {
+       "block_face_m2": 0.4433796881120542,
+       "block_elongation": 0.03520670870686939,
+       "segment_length_m": 0.12030951025062113,
+       "dead_end_length_m": 0.21651681510923199,
+       "main_cell_face_ha": 0.3398171679486891,
+       "stem_off_perpendicular_deg": 7.52627582548971,
+       "through_deflection_deg": 1.6857264933227518,
+       "dead_end_share": 0.1287860861934142,
+       "four_way_share": 0.0211106300998658,
+       "junctions_per_km2": 29.47635149189857,
+       "street_km_per_km2": 1.63663434458803,
+       "psi4": 0.08997831607535085,
+       "block_face_m2_band0": 0.49701068137832777,
+       "block_face_m2_band1": 0.4998370840207051,
+       "block_face_m2_band2": 0.4294298751776136
+      }
+     ],
+     "run": {
+      "table_sha256": "305d2e4f580af7e555e7b1e5f2a3d418a8c13fe3a805685f5177136757c59f9c",
+      "identities": {
+       "11": "cb6802c75afd49e7ee78473a281134a6115d43659f221e2efb8f151fc0a63c60",
+       "12": "4714dc42bd279c84f1b2122332f0bbc0fd75fa0bc4a4eca6e1be0f7c38c8ef89"
+      },
+      "failures": []
+     }
+    },
+    "gb_ipswich": {
+     "spread": {
+      "block_face_m2": 0.19653376411310006,
+      "block_elongation": 0.04690978386850708,
+      "segment_length_m": 0.10097680057847296,
+      "dead_end_length_m": 0.055155969018056174,
+      "main_cell_face_ha": 0.4389665341743405,
+      "stem_off_perpendicular_deg": 0.5650970523374067,
+      "through_deflection_deg": 0.4992325362059648,
+      "dead_end_share": 0.06440509586643839,
+      "four_way_share": 0.013398847476693655,
+      "junctions_per_km2": 2.709679712119808,
+      "street_km_per_km2": 0.2080677337140422,
+      "psi4": 0.06854154993891477,
+      "block_face_m2_band0": 0.119857338151962,
+      "block_face_m2_band1": 0.38780133063489125,
+      "block_face_m2_band2": 0.27094458147141187
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.33143404872010795,
+       "block_elongation": 0.0496852532610579,
+       "segment_length_m": 0.21794890289057545,
+       "dead_end_length_m": 0.23825874999073524,
+       "main_cell_face_ha": 0.45469112421809205,
+       "stem_off_perpendicular_deg": 6.653427598948069,
+       "through_deflection_deg": 0.7227830951431751,
+       "dead_end_share": 0.023428668184870882,
+       "four_way_share": 0.006547303094815458,
+       "junctions_per_km2": 25.241974567169606,
+       "street_km_per_km2": 0.9307548978812168,
+       "psi4": 0.03425989138710457,
+       "block_face_m2_band0": 0.2652250519974788,
+       "block_face_m2_band1": 0.43871891674314123,
+       "block_face_m2_band2": 0.3962811590719824
+      },
+      {
+       "block_face_m2": 0.7693515464550159,
+       "block_elongation": 0.06810237021120244,
+       "segment_length_m": 0.30398571700846494,
+       "dead_end_length_m": 0.37436820185978203,
+       "main_cell_face_ha": 0.5331843799628728,
+       "stem_off_perpendicular_deg": 7.334465451771348,
+       "through_deflection_deg": 0.7079057526083885,
+       "dead_end_share": 0.07526763790130453,
+       "four_way_share": 0.029546493136161735,
+       "junctions_per_km2": 46.35638595286824,
+       "street_km_per_km2": 2.1776956842793513,
+       "psi4": 0.003132581499089959,
+       "block_face_m2_band0": 0.6482863476536939,
+       "block_face_m2_band1": 0.9586567018207395,
+       "block_face_m2_band2": 0.8702928729176806
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.2632292978680994,
+       "block_elongation": 0.014205630579139993,
+       "segment_length_m": 0.1199764795280793,
+       "dead_end_length_m": 0.19002308347967162,
+       "main_cell_face_ha": 0.26088165425775983,
+       "stem_off_perpendicular_deg": 6.664467597945259,
+       "through_deflection_deg": 1.04459124579988,
+       "dead_end_share": 0.08783376405130927,
+       "four_way_share": 0.019946150571509114,
+       "junctions_per_km2": 22.5322948550498,
+       "street_km_per_km2": 1.138822631595259,
+       "psi4": 0.0342816585518102,
+       "block_face_m2_band0": 0.3023050996442171,
+       "block_face_m2_band1": 0.09117780983887949,
+       "block_face_m2_band2": 0.38095256429546487
+      },
+      {
+       "block_face_m2": 0.6795718129482989,
+       "block_elongation": 0.05034974157814455,
+       "segment_length_m": 0.20601329364596882,
+       "dead_end_length_m": 0.3261325353487184,
+       "main_cell_face_ha": 0.34357418406512397,
+       "stem_off_perpendicular_deg": 7.345505450768539,
+       "through_deflection_deg": 0.826261749219606,
+       "dead_end_share": 0.13967273376774292,
+       "four_way_share": 0.04294534061285539,
+       "junctions_per_km2": 43.64670624074843,
+       "street_km_per_km2": 2.3857634179933935,
+       "psi4": 0.07167413143800473,
+       "block_face_m2_band0": 0.6827848242323384,
+       "block_face_m2_band1": 0.5995897778707563,
+       "block_face_m2_band2": 0.8629829792570011
+      }
+     ],
+     "run": {
+      "table_sha256": "4926efb931a7520cf630e7cdeced8cadbe475b1359a3704b90b5c61de5173158",
+      "identities": {
+       "11": "092bc4722e19bc6d17d45067a2615426e2b344fc0ce6aaa1f45b08c26f061036",
+       "12": "99a4fcb34ddf595352c7fb27fdd16f504f8fc78dd137f3450e8032937ec6616f"
+      },
+      "failures": []
+     }
+    },
+    "gb_lincoln": {
+     "spread": {
+      "block_face_m2": 0.15010433993361327,
+      "block_elongation": 0.061196149127998464,
+      "segment_length_m": 0.018308666916785565,
+      "dead_end_length_m": 0.03640119163769193,
+      "main_cell_face_ha": 0.4610893458775934,
+      "stem_off_perpendicular_deg": 0.37353412309057904,
+      "through_deflection_deg": 0.6980071885305043,
+      "dead_end_share": 0.013520165756792879,
+      "four_way_share": 0.01055986573550046,
+      "junctions_per_km2": 5.025152361855092,
+      "street_km_per_km2": 0.9502829860139563,
+      "psi4": 0.09919317158810406,
+      "block_face_m2_band0": 0.18174744622597389,
+      "block_face_m2_band1": 0.3090879114661521,
+      "block_face_m2_band2": 0.2387192579958584
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.4362752256436854,
+       "block_elongation": 0.06585522277979987,
+       "segment_length_m": 0.14826137800092237,
+       "dead_end_length_m": 0.251871229206254,
+       "main_cell_face_ha": 0.585187046317326,
+       "stem_off_perpendicular_deg": 7.1832292244584295,
+       "through_deflection_deg": 1.4505175798774266,
+       "dead_end_share": 0.13624243184171278,
+       "four_way_share": 0.033886086582411205,
+       "junctions_per_km2": 46.066237898295384,
+       "street_km_per_km2": 3.6614678061893215,
+       "psi4": 0.0577032577758852,
+       "block_face_m2_band0": 0.3066660830794816,
+       "block_face_m2_band1": 0.2935103267214444,
+       "block_face_m2_band2": 0.7520131282656836
+      },
+      {
+       "block_face_m2": 0.1581845985763545,
+       "block_elongation": 0.07193847049115648,
+       "segment_length_m": 0.13661760414320467,
+       "dead_end_length_m": 0.2220302882554619,
+       "main_cell_face_ha": 0.40516684710371065,
+       "stem_off_perpendicular_deg": 5.924117661202191,
+       "through_deflection_deg": 1.6803509694357572,
+       "dead_end_share": 0.08492914687459546,
+       "four_way_share": 0.007884962009181533,
+       "junctions_per_km2": 32.118993748527075,
+       "street_km_per_km2": 2.4316344785966226,
+       "psi4": 0.0002984671796654875,
+       "block_face_m2_band0": 0.2904411927813853,
+       "block_face_m2_band1": 0.19312544274200896,
+       "block_face_m2_band2": 0.38208850390895355
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.5280500226745463,
+       "block_elongation": 0.01739465704523722,
+       "segment_length_m": 0.14008862968873298,
+       "dead_end_length_m": 0.24194522727840756,
+       "main_cell_face_ha": 0.3013641581883038,
+       "stem_off_perpendicular_deg": 7.536384500365355,
+       "through_deflection_deg": 0.9727236898722987,
+       "dead_end_share": 0.14976259759850566,
+       "four_way_share": 0.044445952317911666,
+       "junctions_per_km2": 41.04108553644029,
+       "street_km_per_km2": 2.711184820175365,
+       "psi4": 0.041489913812218865,
+       "block_face_m2_band0": 0.40553049519902873,
+       "block_face_m2_band1": 0.41321961010453057,
+       "block_face_m2_band2": 0.7388688594167194
+      },
+      {
+       "block_face_m2": 0.24880912588626097,
+       "block_elongation": 0.01877709282129485,
+       "segment_length_m": 0.12936342918561586,
+       "dead_end_length_m": 0.2246953406773171,
+       "main_cell_face_ha": 0.2682548808338159,
+       "stem_off_perpendicular_deg": 6.277272937109115,
+       "through_deflection_deg": 1.142228380278119,
+       "dead_end_share": 0.09844931263138834,
+       "four_way_share": 0.018444827744681994,
+       "junctions_per_km2": 27.093841386671983,
+       "street_km_per_km2": 1.4813514925826663,
+       "psi4": 0.09949163876776955,
+       "block_face_m2_band0": 0.360219955862157,
+       "block_face_m2_band1": 0.2806062615549231,
+       "block_face_m2_band2": 0.3536122876525394
+      }
+     ],
+     "run": {
+      "table_sha256": "8df8d78d4ed37392cdd8f16eff6867238b548922a5c9711b203710bf2ade83eb",
+      "identities": {
+       "11": "12965448f392f231ffa11b80197ebd86455f25015bdc3189c984ba70a637a367",
+       "12": "8fb272d1a5b67017c3312a8fc1bd990fbcb7582c0f57dab821c45071dc1a8be5"
+      },
+      "failures": []
+     }
+    },
+    "gb_luton": {
+     "spread": {
+      "block_face_m2": 0.30041068105334373,
+      "block_elongation": 0.1198777326245849,
+      "segment_length_m": 0.08436117695450629,
+      "dead_end_length_m": 0.02106938749211156,
+      "main_cell_face_ha": 0.2741574235109082,
+      "stem_off_perpendicular_deg": 0.3569175954908966,
+      "through_deflection_deg": 0.35321884050038616,
+      "dead_end_share": 0.03528649116910476,
+      "four_way_share": 0.010285325270574804,
+      "junctions_per_km2": 0.3517630751592833,
+      "street_km_per_km2": 1.2955091745243248,
+      "psi4": 0.050934028124419536,
+      "block_face_m2_band0": 0.2765141354274378,
+      "block_face_m2_band1": 0.39478990038071576,
+      "block_face_m2_band2": 0.35224985112335755
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.5739066333704597,
+       "block_elongation": 0.17912044527629178,
+       "segment_length_m": 0.21430795919247086,
+       "dead_end_length_m": 0.2438880610317628,
+       "main_cell_face_ha": 0.5052341055261452,
+       "stem_off_perpendicular_deg": 6.758625106209465,
+       "through_deflection_deg": 1.0594500754738312,
+       "dead_end_share": 0.07913510235969512,
+       "four_way_share": 0.022242001873452565,
+       "junctions_per_km2": 32.602953507477324,
+       "street_km_per_km2": 0.7717575443876612,
+       "psi4": 0.04787174347977123,
+       "block_face_m2_band0": 0.5841019099346746,
+       "block_face_m2_band1": 0.7610864681424142,
+       "block_face_m2_band2": 0.5860428197018362
+      },
+      {
+       "block_face_m2": 0.5838602356572185,
+       "block_elongation": 0.13391133894735777,
+       "segment_length_m": 0.18522610815103402,
+       "dead_end_length_m": 0.19566262208089163,
+       "main_cell_face_ha": 0.7376972707769792,
+       "stem_off_perpendicular_deg": 7.369538014636177,
+       "through_deflection_deg": 0.8851590958510173,
+       "dead_end_share": 0.09861953666541753,
+       "four_way_share": 0.018101349235228208,
+       "junctions_per_km2": 34.54469151131531,
+       "street_km_per_km2": 1.187172261298338,
+       "psi4": 0.0016560064250836365,
+       "block_face_m2_band0": 0.4711758506089958,
+       "block_face_m2_band1": 0.7868581478868913,
+       "block_face_m2_band2": 0.6204524976342003
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.35074019110103694,
+       "block_elongation": 0.05924271265170691,
+       "segment_length_m": 0.13516476016302778,
+       "dead_end_length_m": 0.23994250032870523,
+       "main_cell_face_ha": 0.3384293510609063,
+       "stem_off_perpendicular_deg": 7.0132972404837854,
+       "through_deflection_deg": 1.3965681746992238,
+       "dead_end_share": 0.11442159352879988,
+       "four_way_share": 0.03252732714402737,
+       "junctions_per_km2": 32.95471658263661,
+       "street_km_per_km2": 2.067266718911986,
+       "psi4": 0.0030622846446483054,
+       "block_face_m2_band0": 0.4402023824107452,
+       "block_face_m2_band1": 0.4621698902616381,
+       "block_face_m2_band2": 0.31544097731133186
+      },
+      {
+       "block_face_m2": 0.36349065583960477,
+       "block_elongation": 0.0157707653382366,
+       "segment_length_m": 0.10812159046517592,
+       "dead_end_length_m": 0.1917170613778341,
+       "main_cell_face_ha": 0.4635398472660711,
+       "stem_off_perpendicular_deg": 7.624210148910497,
+       "through_deflection_deg": 1.2222039716148976,
+       "dead_end_share": 0.1339060278345223,
+       "four_way_share": 0.02838667450580301,
+       "junctions_per_km2": 34.89645458647459,
+       "street_km_per_km2": 2.4826814358226628,
+       "psi4": 0.0492780216993359,
+       "block_face_m2_band0": 0.32927666352332763,
+       "block_face_m2_band1": 0.4955644001297547,
+       "block_face_m2_band2": 0.36687628915767456
+      }
+     ],
+     "run": {
+      "table_sha256": "765a1e6e00ca18d160f714ab7c7a71b880293995bdde534ce90ccc78d449d39d",
+      "identities": {
+       "11": "b4ee84d50dc9f393b6a4d2d99a3fd394d7cfe7991f47b05b2098c32d6a84977d",
+       "12": "3cb1ba8a535a40486a48c0196fe56b19d0e8781bbe009192ea763db650b5c90f"
+      },
+      "failures": []
+     }
+    },
+    "gb_peterborough": {
+     "spread": {
+      "block_face_m2": 0.09155459508754422,
+      "block_elongation": 0.11113086695213066,
+      "segment_length_m": 0.033723712310579024,
+      "dead_end_length_m": 0.012757003769302533,
+      "main_cell_face_ha": 0.14092198196341507,
+      "stem_off_perpendicular_deg": 1.4525149946031088,
+      "through_deflection_deg": 0.6505918703833574,
+      "dead_end_share": 0.0425255180544411,
+      "four_way_share": 0.007916683403708297,
+      "junctions_per_km2": 4.4256686250711255,
+      "street_km_per_km2": 0.45509355140589314,
+      "psi4": 0.09344540320537473,
+      "block_face_m2_band0": 0.43413397617910154,
+      "block_face_m2_band1": 0.517396732497094,
+      "block_face_m2_band2": 0.0972442436670026
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.3060186306910403,
+       "block_elongation": 0.1612627000884645,
+       "segment_length_m": 0.07716068003957008,
+       "dead_end_length_m": 0.19435468455847904,
+       "main_cell_face_ha": 0.40914912714981755,
+       "stem_off_perpendicular_deg": 6.922401331126122,
+       "through_deflection_deg": 1.9555986670518177,
+       "dead_end_share": 0.153002478327315,
+       "four_way_share": 0.05082261532843753,
+       "junctions_per_km2": 22.614125759888708,
+       "street_km_per_km2": 0.5842252341590779,
+       "psi4": 0.04752070934705033,
+       "block_face_m2_band0": 0.48123623405028904,
+       "block_face_m2_band1": 0.41063078862887237,
+       "block_face_m2_band2": 0.30200278980665807
+      },
+      {
+       "block_face_m2": 0.46478554450067494,
+       "block_elongation": 0.12180898657180268,
+       "segment_length_m": 0.17682601674836335,
+       "dead_end_length_m": 0.2795370691864234,
+       "main_cell_face_ha": 0.19316276711044342,
+       "stem_off_perpendicular_deg": 7.644326781664484,
+       "through_deflection_deg": 1.7626556573718353,
+       "dead_end_share": 0.16646973206460497,
+       "four_way_share": 0.03365364550728267,
+       "junctions_per_km2": 38.75340084240946,
+       "street_km_per_km2": 1.3556372617419754,
+       "psi4": 0.076521972402329,
+       "block_face_m2_band0": 0.357929779937436,
+       "block_face_m2_band1": 0.4507612894281877,
+       "block_face_m2_band2": 0.36106039065833795
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.24866348696242704,
+       "block_elongation": 0.05024491278511565,
+       "segment_length_m": 0.07005658601440135,
+       "dead_end_length_m": 0.1961724676270205,
+       "main_cell_face_ha": 0.37244957028635584,
+       "stem_off_perpendicular_deg": 6.594177833429697,
+       "through_deflection_deg": 1.3064266499853812,
+       "dead_end_share": 0.1104769602728739,
+       "four_way_share": 0.04290593192472923,
+       "junctions_per_km2": 18.188457134817583,
+       "street_km_per_km2": 1.039318785564971,
+       "psi4": 0.0459246938583244,
+       "block_face_m2_band0": 0.28198907817428737,
+       "block_face_m2_band1": 0.3866481644354693,
+       "block_face_m2_band2": 0.27308853869333094
+      },
+      {
+       "block_face_m2": 0.5284052799463963,
+       "block_elongation": 0.03698317935215394,
+       "segment_length_m": 0.17957383175308,
+       "dead_end_length_m": 0.2813548522549648,
+       "main_cell_face_ha": 0.1730735081844345,
+       "stem_off_perpendicular_deg": 7.31610328396806,
+       "through_deflection_deg": 1.113483640305399,
+       "dead_end_share": 0.12394421401016387,
+       "four_way_share": 0.025736962103574373,
+       "junctions_per_km2": 34.32773221733834,
+       "street_km_per_km2": 1.8107308131478685,
+       "psi4": 0.01692343080304573,
+       "block_face_m2_band0": 0.7469352864133676,
+       "block_face_m2_band1": 0.2730747332778322,
+       "block_face_m2_band2": 0.4408567477051408
+      }
+     ],
+     "run": {
+      "table_sha256": "208e134af45aa5a679a32749cccbc960b328008c162fcdf9669fe09e6224c827",
+      "identities": {
+       "11": "15989131d046e28b4142f434252032a6b2f246e955c6beec4fe7a2924bf10132",
+       "12": "334dbc2fc6fff0c08ac2f10c822615a611ec3cdee1334626cc06ef85ddd75551"
+      },
+      "failures": []
+     }
+    },
+    "gb_taunton": {
+     "spread": {
+      "block_face_m2": 0.15453225657356867,
+      "block_elongation": 0.03108082887276269,
+      "segment_length_m": 0.11943466106236211,
+      "dead_end_length_m": 0.14737646922830566,
+      "main_cell_face_ha": 0.2919984719411689,
+      "stem_off_perpendicular_deg": 1.2049458885192916,
+      "through_deflection_deg": 1.0831410149856624,
+      "dead_end_share": 0.04245420138569067,
+      "four_way_share": 0.015998671500549302,
+      "junctions_per_km2": 2.031225617810449,
+      "street_km_per_km2": 0.5981859904975888,
+      "psi4": 0.05874130038136262,
+      "block_face_m2_band0": 0.2570161397348833,
+      "block_face_m2_band1": 0.14214225947609668,
+      "block_face_m2_band2": 0.15282444605721035
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.5187015142830405,
+       "block_elongation": 0.021231156350405088,
+       "segment_length_m": 0.054736946477315064,
+       "dead_end_length_m": 0.11029926799733732,
+       "main_cell_face_ha": 0.5957803939442077,
+       "stem_off_perpendicular_deg": 7.595537543326481,
+       "through_deflection_deg": 1.787672014585747,
+       "dead_end_share": 0.18088579757175183,
+       "four_way_share": 0.05844961650457654,
+       "junctions_per_km2": 32.42473292821586,
+       "street_km_per_km2": 2.791707136144119,
+       "psi4": 0.04888644209734887,
+       "block_face_m2_band0": 0.7414442250161741,
+       "block_face_m2_band1": 0.2337297136746994,
+       "block_face_m2_band2": 0.3990986603440132
+      },
+      {
+       "block_face_m2": 0.35212071089845737,
+       "block_elongation": 0.02878635629381342,
+       "segment_length_m": 0.06258570560443152,
+       "dead_end_length_m": 0.14914915007557555,
+       "main_cell_face_ha": 0.4168570069295767,
+       "stem_off_perpendicular_deg": 7.737966335790406,
+       "through_deflection_deg": 2.0035464581926807,
+       "dead_end_share": 0.17637289160745742,
+       "four_way_share": 0.04841845152033604,
+       "junctions_per_km2": 27.692624013970573,
+       "street_km_per_km2": 2.523956113136146,
+       "psi4": 0.0023512513098722793,
+       "block_face_m2_band0": 0.41917794065575664,
+       "block_face_m2_band1": 0.2134888247835119,
+       "block_face_m2_band2": 0.3829267226571895
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.4969680219763844,
+       "block_elongation": 0.024888925389955453,
+       "segment_length_m": 0.1303771516913081,
+       "dead_end_length_m": 0.2014259076116259,
+       "main_cell_face_ha": 0.35865274462279156,
+       "stem_off_perpendicular_deg": 6.650082811360416,
+       "through_deflection_deg": 0.7229021836320667,
+       "dead_end_share": 0.13843159618606116,
+       "four_way_share": 0.04245094500402724,
+       "junctions_per_km2": 34.45595854602631,
+       "street_km_per_km2": 2.19352114564653,
+       "psi4": 0.10762774247871149,
+       "block_face_m2_band0": 0.6699735426498433,
+       "block_face_m2_band1": 0.2639167495195311,
+       "block_face_m2_band2": 0.4156604033231769
+      },
+      {
+       "block_face_m2": 0.342671826050715,
+       "block_elongation": 0.03043108787515485,
+       "segment_length_m": 0.11506696723681265,
+       "dead_end_length_m": 0.2554122973418311,
+       "main_cell_face_ha": 0.288819323895616,
+       "stem_off_perpendicular_deg": 6.792511603824342,
+       "through_deflection_deg": 0.9210386513880003,
+       "dead_end_share": 0.13391869022176675,
+       "four_way_share": 0.03241978001978674,
+       "junctions_per_km2": 29.72384963178102,
+       "street_km_per_km2": 1.925770122638557,
+       "psi4": 0.0610925516912349,
+       "block_face_m2_band0": 0.3460080197545476,
+       "block_face_m2_band1": 0.3120487174776375,
+       "block_face_m2_band2": 0.41717108789397506
+      }
+     ],
+     "run": {
+      "table_sha256": "787b44e73a3182c29246edfc2a70f1c460b91911a7cf8d448dec5662b5d80088",
+      "identities": {
+       "11": "fc144d48745d6b4834e999b429dcefd7166c0dabf682c80f0b687f504739a095",
+       "12": "20650acec6711d8e38d440bd6168a56722446833e54b69a4d0060d67ae941cdc"
+      },
+      "failures": []
+     }
+    },
+    "gb_worthing": {
+     "spread": {
+      "block_face_m2": 0.4329511392728683,
+      "block_elongation": 0.044278181823073456,
+      "segment_length_m": 0.18789960156601876,
+      "dead_end_length_m": 0.19522005761567549,
+      "main_cell_face_ha": 0.20866562172988798,
+      "stem_off_perpendicular_deg": 1.62548903720376,
+      "through_deflection_deg": 2.4800234393203233,
+      "dead_end_share": 0.0992531023611164,
+      "four_way_share": 0.024180859560845938,
+      "junctions_per_km2": 0.6891356266181532,
+      "street_km_per_km2": 1.2365491818433494,
+      "psi4": 0.34128057397291484,
+      "block_face_m2_band0": 0.46421497002661755,
+      "block_face_m2_band1": 0.5426513576308052,
+      "block_face_m2_band2": 0.38850884537699215
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.7955984138297661,
+       "block_elongation": 0.08414146019833231,
+       "segment_length_m": 0.25981159195484455,
+       "dead_end_length_m": 0.36560780777642765,
+       "main_cell_face_ha": 0.3349457423495198,
+       "stem_off_perpendicular_deg": 9.12767756349599,
+       "through_deflection_deg": 1.5684064960773718,
+       "dead_end_share": 0.062420017278577794,
+       "four_way_share": 0.028963866472045588,
+       "junctions_per_km2": 23.05354769299538,
+       "street_km_per_km2": 0.04514132417637917,
+       "psi4": 0.37235211406923474,
+       "block_face_m2_band0": 0.853017795379634,
+       "block_face_m2_band1": 0.8667386015717049,
+       "block_face_m2_band2": 0.6567782363797269
+      },
+      {
+       "block_face_m2": 0.48848560994292656,
+       "block_elongation": 0.08341534400003103,
+       "segment_length_m": 0.21475606334364242,
+       "dead_end_length_m": 0.30641851561310407,
+       "main_cell_face_ha": 0.4518649393412689,
+       "stem_off_perpendicular_deg": 8.558469988695517,
+       "through_deflection_deg": 1.4069027504280065,
+       "dead_end_share": 0.032187946798351824,
+       "four_way_share": 0.0055435275483941004,
+       "junctions_per_km2": 17.9752887012054,
+       "street_km_per_km2": 0.08630191638769524,
+       "psi4": 0.35488552819183383,
+       "block_face_m2_band0": 0.45085236482442415,
+       "block_face_m2_band1": 0.7010913854840186,
+       "block_face_m2_band2": 0.4623878109663888
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.5481292314179125,
+       "block_elongation": 0.041288717884584346,
+       "segment_length_m": 0.09208284820876211,
+       "dead_end_length_m": 0.19299802793147297,
+       "main_cell_face_ha": 0.43221720044617784,
+       "stem_off_perpendicular_deg": 8.315326210928891,
+       "through_deflection_deg": 1.2327634657174025,
+       "dead_end_share": 0.1616731196396942,
+       "four_way_share": 0.053144726032891526,
+       "junctions_per_km2": 23.742683319613533,
+       "street_km_per_km2": 1.2816905060197286,
+       "psi4": 0.03107154009631992,
+       "block_face_m2_band0": 0.6713165154193776,
+       "block_face_m2_band1": 0.41192515153558834,
+       "block_face_m2_band2": 0.4491644836990292
+      },
+      {
+       "block_face_m2": 0.25134797028173833,
+       "block_elongation": 0.03913716217695758,
+       "segment_length_m": 0.049953150459467355,
+       "dead_end_length_m": 0.12950550354804002,
+       "main_cell_face_ha": 0.3313377777714464,
+       "stem_off_perpendicular_deg": 7.438989405482841,
+       "through_deflection_deg": 1.4612811220785604,
+       "dead_end_share": 0.13144104915946822,
+       "four_way_share": 0.02972438710924004,
+       "junctions_per_km2": 18.664424327823554,
+       "street_km_per_km2": 1.1502472654556541,
+       "psi4": 0.013604954218918996,
+       "block_face_m2_band0": 0.2975629657146067,
+       "block_face_m2_band1": 0.23157517364447228,
+       "block_face_m2_band2": 0.2547740582856911
+      }
+     ],
+     "run": {
+      "table_sha256": "9123e1c102ea7164fbdfec6a191326378286e4152b9fc9acfc1cd3801a93fc42",
+      "identities": {
+       "11": "4396b47b70ddcbd849683d1f989674891a35be7355f9bc9077f13d94e8d05d42",
+       "12": "e9e5bc5b9fcbaa8f3df582605e51748559068618cc364257aa240d92ede3e3b2"
+      },
+      "failures": []
+     }
+    },
+    "gb_yeovil": {
+     "spread": {
+      "block_face_m2": 0.175469528936346,
+      "block_elongation": 0.12218340382494444,
+      "segment_length_m": 0.09268052693639192,
+      "dead_end_length_m": 0.0900766959243828,
+      "main_cell_face_ha": 0.2410306873977523,
+      "stem_off_perpendicular_deg": 0.5092351966814073,
+      "through_deflection_deg": 1.5903113701470706,
+      "dead_end_share": 0.03350372106085031,
+      "four_way_share": 0.007573209237182195,
+      "junctions_per_km2": 2.788720818421922,
+      "street_km_per_km2": 0.2959092897772795,
+      "psi4": 0.023536921557830742,
+      "block_face_m2_band0": 0.46082047717134156,
+      "block_face_m2_band1": 0.592360315928033,
+      "block_face_m2_band2": 0.12257420639519592
+     },
+     "generated": [
+      {
+       "block_face_m2": 0.39995801678923826,
+       "block_elongation": 0.08121340156581716,
+       "segment_length_m": 0.08175465745177948,
+       "dead_end_length_m": 0.09087282825280849,
+       "main_cell_face_ha": 0.25031063017264515,
+       "stem_off_perpendicular_deg": 7.5354043023182005,
+       "through_deflection_deg": 2.7475460570606023,
+       "dead_end_share": 0.1747780024617549,
+       "four_way_share": 0.04383513005369872,
+       "junctions_per_km2": 21.200200309870866,
+       "street_km_per_km2": 2.124088819194453,
+       "psi4": 0.08515824556668385,
+       "block_face_m2_band0": 0.6597352518774955,
+       "block_face_m2_band1": 0.6738086855168373,
+       "block_face_m2_band2": 0.2537222371827654
+      },
+      {
+       "block_face_m2": 0.6277340614860651,
+       "block_elongation": 0.07438134201792022,
+       "segment_length_m": 0.043352891936042484,
+       "dead_end_length_m": 0.13450060927585633,
+       "main_cell_face_ha": 0.2759324519027178,
+       "stem_off_perpendicular_deg": 8.308291474754276,
+       "through_deflection_deg": 3.1176281060080018,
+       "dead_end_share": 0.19701156653078422,
+       "four_way_share": 0.05506306763973385,
+       "junctions_per_km2": 29.955867339119436,
+       "street_km_per_km2": 2.399645050488507,
+       "psi4": 0.13022424371919633,
+       "block_face_m2_band0": 0.9450788474798987,
+       "block_face_m2_band1": 0.5637415233164614,
+       "block_face_m2_band2": 0.5419933312116084
+      }
+     ],
+     "fidelity": [
+      {
+       "block_face_m2": 0.25534526534832014,
+       "block_elongation": 0.04495086141311153,
+       "segment_length_m": 0.06082126085464694,
+       "dead_end_length_m": 0.15569906004047326,
+       "main_cell_face_ha": 0.22851565017169723,
+       "stem_off_perpendicular_deg": 7.919709106630881,
+       "through_deflection_deg": 1.1728362848527483,
+       "dead_end_share": 0.1412742814009046,
+       "four_way_share": 0.036261920816516524,
+       "junctions_per_km2": 23.988921128292787,
+       "street_km_per_km2": 1.8281795294171737,
+       "psi4": 0.061621324008853104,
+       "block_face_m2_band0": 0.20835796492905603,
+       "block_face_m2_band1": 0.3271231194700381,
+       "block_face_m2_band2": 0.24029825230371366
+      },
+      {
+       "block_face_m2": 0.5414449707995486,
+       "block_elongation": 0.07484785173477801,
+       "segment_length_m": 0.10593554642972011,
+       "dead_end_length_m": 0.1925517006856553,
+       "main_cell_face_ha": 0.18925552582285737,
+       "stem_off_perpendicular_deg": 8.692596279066958,
+       "through_deflection_deg": 1.5421687873905798,
+       "dead_end_share": 0.1635078454699339,
+       "four_way_share": 0.047489858402551655,
+       "junctions_per_km2": 32.74458815754136,
+       "street_km_per_km2": 2.1037357607112277,
+       "psi4": 0.10668732216136559,
+       "block_face_m2_band0": 0.6506933861222611,
+       "block_face_m2_band1": 0.5568230709498205,
+       "block_face_m2_band2": 0.5279460267931373
+      }
+     ],
+     "run": {
+      "table_sha256": "b1042987e150a52f68caa7129485b03f0a0d618e786762d248f1e8edfd646c73",
+      "identities": {
+       "11": "15839009e7ca2f3c4a849f36bf8a4b7f5fce66d04b685f0345d205b2ace20b0f",
+       "12": "9a0636f60aa9bc59df981498da874e210ea830ebf8a8f865382290e68bd81ff5"
+      },
+      "failures": []
+     }
+    }
+   }
+  }
+ },
+ "comparison_with_33d716fb": {
+  "towns": 17,
+  "identities_equal": 17,
+  "largest_ratio_difference": 0.0
+ }
+}
