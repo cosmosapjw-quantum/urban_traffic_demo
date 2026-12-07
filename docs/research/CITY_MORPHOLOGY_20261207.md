@@ -706,6 +706,8 @@ Tests: `cargo test --release -p metroflow-rust --lib` 526 passed, 8 ignored (8 n
 
 ### 10.9 Independent review, corrections and a second repair (2026-12-08)
 
+*Corrected in §10.10.*
+
 §10.3-10.6 describe the build `5175fe68`. This section records the independent review of that
 build, corrects §10.4-10.5 where they said more than the files show, and reports two later builds:
 `f8b7d6af` (the review fixes) and `3b47d067` (rows cut to a plan of drawn block areas).
@@ -859,3 +861,131 @@ python tools/research/fabric_validate.py FAB2_DIR WORK OUT.json --seeds 11,12 --
 python tools/research/fabric_block_diagnosis.py FAB2_DIR WORK/<key> DIAG.json
 python tools/research/fabric_validation_figure.py OUT.json FIG.png results/city_morphology_20261207/fabric_v2/validation_holdout.json 5175fe68
 ```
+
+### 10.10 Second independent review (2026-12-08)
+
+A second review of the same kind (range `5175fe68..71e859b2`) found no blocker, five important and
+nine minor issues. The build `33d716fb` acts on them, and this section corrects §10.9 where it
+said more than the files show.
+
+1. **Slabs.** Repair 2 made both pieces of every cut that was not a strip peel-only. A wide
+   remainder, typically left where a street was continued, could then no longer lay a row and was
+   sliced across its long side. The 92.5% level of block elongation in the held-out cities rose
+   (gridiron 4.41 to 5.71, the other families by 0.3-0.5; towns 3.79-4.47). In `33d716fb` both
+   pieces keep the row status of their cell, and a planned piece of a cell that is not a row draws
+   an elongation and may lay a row; the 92.5% level is 3.95-4.41 again (`fabric_v2/per_seed_ratios.json`).
+   The new refine-level test (six square districts of 700 m) is only a sanity bound: no street is
+   continued in it, so it does not separate the two builds.
+2. **Validation cache.** The key now also hashes `street_fabric.py`, the terrain, the size and the
+   population, and a city is reused only when its receipt names the requested terrain, seed,
+   population and table.
+3. **The main-road rule.** Main roads still stop at √2 times the drawn main-cell area, and a piece
+   within the octave of the draw is a main-road cell. Step 2 of the module doc said "by the rule of
+   step 4", which since repair 2 describes planned rows, and §10.9, the SSOT entry and the message of
+   `3b47d067` said that the √2 stop rule was gone: that holds for blocks only. The rule is now
+   written out in step 2 and declared.
+4. **Claims of §10.9.**
+   - "Repair 2 removes the remainders" had not been measured. A trace of the final refine
+     (`fabric_v2/block_finish_trace_33d716fb.json`) finds 99.89-99.96% of blocks finishing as one
+     planned block; the rest are cells whose cut failed while holding several planned blocks
+     (median 2-6), 0.3-0.7% of block area. Refine nevertheless makes 1.09-1.24 times as many blocks
+     as the tile mixture of its districts would give, with a median block 0.81-0.90 of the
+     mixture's (the tile-mixture script of `block_size_mechanisms_5175fe68.json`, rerun on the
+     held-out cities of `33d716fb`). A likely mechanism, not tested: a row is planned with the count
+     whose sum of draws comes closest to its area, so a large draw that overshoots the end of a
+     short row is dropped or scaled down more often than a small one.
+   - The 77 open spurs of the `5175fe68` sweep were put down to corridor breaks without any record
+     per spur. The audit counts every dead end that ends in an open-space block, and a merged face
+     takes the land use of the old block that holds its centroid, so a dead end laid into a built
+     block can end in an open face too. Their origin is not established; in the final sweep 1,547 of
+     1,684 corridor dead ends go into unbuilt land.
+   - "The fit is unchanged" holds for the geometric mean of the 60 ratios (1.78, 1.85, 1.83 and 1.85
+     for `5175fe68`, `f8b7d6af`, `3b47d067` and `33d716fb`; the geometric means of the two seeds
+     alone lie 0.00-0.07 apart), not for every ratio. Shifts larger than the spread between seeds,
+     by build (per-seed ratios in brackets):
+
+     | statistic | 5175fe68 | f8b7d6af | 3b47d067 | 33d716fb |
+     |---|---|---|---|---|
+     | estates main-road cell area | 1.33 (1.22, 1.26) | 1.67 (1.77, 1.61) | 1.65 (1.68, 1.38) | 1.69 (1.56, 1.55) |
+     | gridiron grid order ψ4 | 2.97 (2.81, 3.21) | 3.50 (3.41, 3.52) | 3.50 (3.25, 3.36) | 3.41 (3.41, 3.37) |
+     | gridiron four-way share | 0.80 (0.86, 0.94) | 0.98 (0.97, 1.03) | 1.18 (1.18, 1.17) | 1.03 (1.04, 1.02) |
+     | fine-grain block elongation | 1.01 (0.98, 1.03) | 1.19 (1.33, 1.13) | 1.28 (1.32, 1.23) | 1.36 (1.53, 1.28) |
+
+     The main-cell and ψ4 shifts come with `f8b7d6af`, whose only change to main roads is the
+     squaring through the cut point: that fix is not neutral for the main-road web. The four-way
+     shift came with repair 2 and went with the fix of the slabs; fine-grain block elongation rose
+     with each build.
+5. **"Before" numbers.** The "4 before", "463 before" and "11" of §10.9 came from a binary built
+   from the working tree just before it was committed as `f8b7d6af`; its validation report records
+   the HEAD of that moment, `5175fe68`, with uncommitted changes. A fresh build of `f8b7d6af`
+   reproduces the city identities of all 46 sweep cities of that binary. Its reports are now in
+   `fabric_v2/validation_holdout_f8b7d6af.json` and `sweep_audit_f8b7d6af.json`, with that note.
+
+Minor findings:
+
+- stem angles: §10.9 quoted the 47.5% level as the median. The medians (`fabric_v2/stem_medians.json`):
+  towns 1.1-6.3°; the seed-11 held-out cities of `5175fe68` 10.2-14.8°; at `3b47d067` 10.1-15.4° as
+  built, 11.4-15.8° without forks and 8.5-15.6° without bends (mixed: 3 cities). Forks add nothing
+  measurable; bends add 1.6-3.1° in four families and none in compact. A gap of 5-10° stays
+  unexplained;
+- the flagship of `3b47d067`: §10.9 gave the wall times of `/usr/bin/time`; the run summaries say
+  52.4, 128.6 and 71.2 s. The save at 43,200 s is set by the raw-side pipeline script; its log
+  (`restart.log`) is now kept with each flagship;
+- `fabric_block_diagnosis.py` records its inputs and calls the top-10% share an approximation;
+  `--stream` refuses `--city` and `--zones` (a test); a test of the count rule of `plan_row`;
+  fallbacks that never fired on the compiled table (tiles from another band, the family's
+  main-cell areas, a default district use, a uniform tile draw) are counted in the ledger (none in
+  the final sweep); family dead-end lengths are counted per dead end laid (5 in the 46 sweep
+  cities); the remaining engine numbers are declared in the module doc (at least two arms, walks
+  to 1.6 L, the 40 m arm probe, the 7 m mean face width of the engine's admissibility rule, the
+  dead-end placement margins, four corridor passes); the validation report records the head
+  commit time and the binary's modification time, since its git revision is the HEAD when it runs;
+- not changed: `joined_without` allocates for each call (calls are few) and sees the network before
+  terrain; sweep generation times include machine load.
+
+**Validation of `33d716fb`** (`fabric_v2/validation_holdout_33d716fb.json`, figure
+`fabric_v2/fig_fabric_holdout_validation_r3.png`; `5175fe68` in brackets):
+
+| statistic | compact | fine-grain | estates | gridiron | mixed |
+|---|---|---|---|---|---|
+| block area | 1.35 (1.34) | 1.16 (1.20) | 2.28 (2.24) | 1.31 (1.24) | 1.37 (1.30) |
+| block elongation | 1.21 (1.04) | 1.36 (1.01) | 1.34 (1.45) | 1.98 (1.81) | 1.09 (1.00) |
+| main-road cell area | 1.23 (1.20) | 1.23 (1.20) | 1.69 (1.33) | 1.68 (1.49) | 1.63 (1.64) |
+| through-street deflection | 1.20 (1.20) | 1.08 (1.15) | 2.15 (2.27) | 1.15 (1.07) | 1.20 (1.43) |
+| four-way share | 0.84 (0.84) | 0.96 (1.07) | 3.62 (3.06) | 1.03 (0.80) | 0.95 (0.91) |
+| grid order ψ4 | 0.78 (0.91) | 0.96 (0.70) | 0.58 (0.79) | 3.41 (2.97) | 1.43 (1.48) |
+| dead-end share | 1.00 (1.24) | 1.43 (1.28) | 4.01 (4.25) | 1.82 (2.00) | 2.99 (2.82) |
+| segment length | 2.12 (1.88) | 1.38 (1.11) | 1.83 (1.50) | 2.21 (2.22) | 1.60 (1.34) |
+| dead-end length | 2.03 (2.01) | 1.62 (1.55) | 2.69 (2.95) | 3.23 (2.99) | 2.22 (2.34) |
+| street km per km² | 2.23 (2.11) | 2.32 (2.41) | 3.24 (3.45) | 1.70 (1.79) | 1.19 (1.33) |
+| stem angle off 90° | 3.66 (3.41) | 6.22 (5.92) | 5.84 (5.94) | 3.26 (3.01) | 1.83 (1.78) |
+| junctions per km² | 5.69 (5.03) | 3.43 (2.59) | 6.79 (6.58) | 4.59 (4.32) | 3.17 (3.03) |
+
+215 of 218 cities were generated: one was refused by the corridor gate (849 m), two by the snapshot
+bound on road groups (large mixed cities). The sweep (`fabric_v2/sweep_audit_33d716fb.json`) generated
+46 of 50: the `fabric-mixed` valley cities lack housing capacity, and the mixed coast cities of
+seeds 11 and 12 are refused by the corridor gate (860 and 981 m). In the 46 cities: no face under
+520 m² (201 joined), 17 corners under 30° and 1 under 20°, 79 open spurs, 336 blocks left uncut, 55
+of 308 calibrated arms not laid (gridiron 20 of 80). Block size against the held-out towns
+(`fabric_v2/block_size_diagnosis_33d716fb.json`): 1.54-2.61 times the blocks per km², the largest 10%
+of blocks 34-39% of block area (towns 42-52%), the median block 0.72-0.89 of the town's and the
+97.5% level 0.40-0.57. The block-size gap stays open after two repairs.
+
+**The flagship at `33d716fb`.** `fabric-compact`, river, 12 km, seed 11, 100,000 residents:
+identity `50df3ff7c46f2421`, 836 blocks, 2,838 sections, 2 bridges, nominal radius 2,021 m, 45
+zones on the map (`fabric_v2/sim_compact_river_s11_33d716fb/`; wall times from the run summaries):
+
+| run | persons completed | car offer-to-exit mean / p95 / p99 (s) | wall (s) | peak RSS (MB) |
+|---|---|---|---|---|
+| baseline | 116,082 of 119,998 (96.74%) | 214 / 410 / 507 | 47.5 | 162 |
+| fixed-time signals | 116,082 | 262 / 504 / 621 | 100.4 | 163 |
+| bridge closed 07:00-10:00 | 116,082 | 392 / 461 / 7,145 | 57.9 | 163 |
+
+3,916 persons are unreachable in every run (outward legs on the unsupported tree). Every car,
+freight and bus trip offered is completed. A repeat gives equal state digests (4 of 4), the dense
+calendar equal receipt sections, and the save at 43,200 s and resume the same final state
+(`2e7635ee…`). No physical gridlock; the limits hold with a wide margin. The spatial replay with
+zones was rebuilt for this city (`gui/fabric_compact_spatial_zones_33d716fb.html`, 08:00 frame
+`fabric_compact_spatial_zones_33d716fb_0800.png`).
+
+Tests at `33d716fb`: lib 530 passed, 8 ignored (12 for `atlas_fabric`); frontend 42 passed, 3 skipped.

@@ -1,0 +1,12 @@
+start 02:01:48
+{"source_sha256": "1e5abcdd14fe0161605f0c13d95041848ef3439253a641c79c9306d4a47fc55b", "output_sha256": "507e7792265592cf60c5156ed0a63fe85e6925ef0b6975aac2f4e2f82a76de2a", "static_identity": "e57e597b97b8400fa178fa1cb0bea4070573e6bfcc6739b39ff1ec7fabb3625a", "realization": "systematic_integer_v1"}
+run exit 0
+{"cells_in_physical_cycles":0,"frozen_hours_with_vehicles_on_road":[],"heads_waiting_physical":0,"horizon_s":86400.0,"last_hour_with_exits":22,"person_completion_share":0.9673661227687128,"persons_completed":116082.0,"persons_requested":119998.0,"physical_gridlock_cycles":0.0,"receipt":"/home/cosmosapjw/metroflow_city_morphology_raw_20261207/sim/fabric_compact_river_s11_r3/day_dt1.25.json","rule":"absorbing_gridlock: a closed cycle of full links at the last digest, or the last clock hour has veh
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:48.08
+	Maximum resident set size (kbytes): 166416
+baseline done 02:02:39 exit 0
+parallel runs done 02:04:28
+compare exit 0
+{"repeat_digests_equal": true, "n_digests": 4}
+{"continuous_final_sha256": "2e7635eeee8eed39e57a794498cf5c13abe39fe8c34794e8621cd5ff5d45b5f6", "resumed_final_sha256": "2e7635eeee8eed39e57a794498cf5c13abe39fe8c34794e8621cd5ff5d45b5f6", "equal": true, "time_s": [86400.0, 86400.0], "persons_completed": [[71648, 438, 0, 43996], [71648, 438, 0, 43996]]}
+done 02:04:29

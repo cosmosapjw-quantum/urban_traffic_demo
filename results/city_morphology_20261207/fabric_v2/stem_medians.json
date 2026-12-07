@@ -1,0 +1,86 @@
+{
+ "schema": "metroflow_fabric_stem_medians_v1",
+ "median": "the 50% level: the mean of mid-mass levels 9 and 10 of 20, then the median over towns or cities",
+ "families": {
+  "compact": {
+   "towns": 6.33,
+   "5175fe68_seed11_held_out": 14.77,
+   "3b47d067_base": {
+    "median": 15.37,
+    "cities": 4
+   },
+   "3b47d067_noforks": {
+    "median": 15.8,
+    "cities": 4
+   },
+   "3b47d067_nobends": {
+    "median": 15.6,
+    "cities": 4
+   }
+  },
+  "finegrain": {
+   "towns": 5.33,
+   "5175fe68_seed11_held_out": 13.02,
+   "3b47d067_base": {
+    "median": 14.34,
+    "cities": 4
+   },
+   "3b47d067_noforks": {
+    "median": 14.59,
+    "cities": 4
+   },
+   "3b47d067_nobends": {
+    "median": 11.25,
+    "cities": 4
+   }
+  },
+  "estates": {
+   "towns": 3.2,
+   "5175fe68_seed11_held_out": 10.8,
+   "3b47d067_base": {
+    "median": 10.06,
+    "cities": 4
+   },
+   "3b47d067_noforks": {
+    "median": 11.41,
+    "cities": 4
+   },
+   "3b47d067_nobends": {
+    "median": 8.47,
+    "cities": 4
+   }
+  },
+  "gridiron": {
+   "towns": 1.1,
+   "5175fe68_seed11_held_out": 10.2,
+   "3b47d067_base": {
+    "median": 11.01,
+    "cities": 4
+   },
+   "3b47d067_noforks": {
+    "median": 11.47,
+    "cities": 4
+   },
+   "3b47d067_nobends": {
+    "median": 8.9,
+    "cities": 4
+   }
+  },
+  "mixed": {
+   "towns": 5.13,
+   "5175fe68_seed11_held_out": 13.54,
+   "3b47d067_base": {
+    "median": 14.64,
+    "cities": 4
+   },
+   "3b47d067_noforks": {
+    "median": 15.46,
+    "cities": 4
+   },
+   "3b47d067_nobends": {
+    "median": 11.53,
+    "cities": 3
+   }
+  }
+ }
+}

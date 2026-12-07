@@ -1,0 +1,49 @@
+{
+ "schema": "metroflow_fabric_block_finish_trace_v1",
+ "build": "33d716fb, instrumented in a scratch copy",
+ "procedure": "refine() prints every finished cell: single = a cell holding one planned block; failed = a cell whose cut failed while holding several planned blocks; fabric-<family>, flat, seeds 11-14, compiled table",
+ "instrumentation_patch": "\"\"\"Instrument the planned refine (review-2 build): how blocks finish.\"\"\"\np = 'crates/metroflow-rust/src/atlas_fabric.rs'\ns = open(p).read()\nG = 'std::env::var_os(\"METROFLOW_TMP_REFINE_TRACE\").is_some()'\nreps = [\n    ('''        if plan.len() <= 1 {\n            done.push(c);\n            continue;\n        }''', '''        if plan.len() <= 1 {\n            if %s { eprintln!(\"TRACE single {} 1 {}\", area, row as u8); }\n            done.push(c);\n            continue;\n        }''' % G),\n    ('''            None => {\n                *failed += 1;\n                done.push(c)\n            }\n        }\n    }\n    mesh.kink = 0.;''', '''            None => {\n                if %s { eprintln!(\"TRACE failed {} {} {}\", area, plan.len(), row as u8); }\n                *failed += 1;\n                done.push(c)\n            }\n        }\n    }\n    mesh.kink = 0.;''' % G),\n]\nfor a, b in reps:\n    assert s.count(a) == 1, a[:60]\n    s = s.replace(a, b, 1)\nopen(p, 'w').write(s)\nprint('trace C applied')\n",
+ "analysis_script": "\"\"\"How blocks finish in the planned refine (traced build): single planned blocks against cells whose\ncut failed while holding several planned blocks. flat, seeds 11-14, compiled table.\"\"\"\nimport subprocess, sys, os, json, collections, numpy as np\nBIN, CAL, OUT = sys.argv[1:4]\nos.makedirs(OUT, exist_ok=True)\nenv = dict(os.environ, METROFLOW_TMP_REFINE_TRACE=\"1\")\ncal = json.load(open(CAL))['families']\nres = {}\nfor fam in cal:\n    single, failed = [], []\n    for seed in (11, 12, 13, 14):\n        p = subprocess.run([BIN, \"generate-with\", CAL, f\"fabric-{fam}\", \"flat\", \"12000\", str(seed), \"100000\", f\"{OUT}/{fam}_{seed}.json\", f\"{OUT}/{fam}_{seed}_r.json\"],\n                           capture_output=True, text=True, env=env)\n        if p.returncode:\n            continue\n        for line in p.stderr.splitlines():\n            if line.startswith(\"TRACE single\"):\n                single.append(float(line.split()[2]))\n            elif line.startswith(\"TRACE failed\"):\n                _, _, a, k, _ = line.split()\n                failed.append((float(a), int(k)))\n    n = len(single) + len(failed)\n    k = np.array([x[1] for x in failed]) if failed else np.array([0])\n    res[fam] = {\"blocks\": n, \"single_planned_share\": round(len(single) / n, 4), \"failed_share\": round(len(failed) / n, 4),\n                \"failed_planned_blocks_median\": float(np.median(k)), \"failed_planned_blocks_p90\": float(np.quantile(k, 0.9)),\n                \"failed_area_share\": round(sum(x[0] for x in failed) / (sum(single) + sum(x[0] for x in failed)), 4)}\n    print(fam, res[fam])\njson.dump(res, open(f\"{OUT}/trace_summary.json\", \"w\"), indent=1)\n",
+ "families": {
+  "compact": {
+   "blocks": 32200,
+   "single_planned_share": 0.9993,
+   "failed_share": 0.0007,
+   "failed_planned_blocks_median": 2.0,
+   "failed_planned_blocks_p90": 31.0,
+   "failed_area_share": 0.0061
+  },
+  "finegrain": {
+   "blocks": 48622,
+   "single_planned_share": 0.9991,
+   "failed_share": 0.0009,
+   "failed_planned_blocks_median": 2.0,
+   "failed_planned_blocks_p90": 35.60000000000001,
+   "failed_area_share": 0.0067
+  },
+  "estates": {
+   "blocks": 25356,
+   "single_planned_share": 0.9993,
+   "failed_share": 0.0007,
+   "failed_planned_blocks_median": 3.5,
+   "failed_planned_blocks_p90": 11.0,
+   "failed_area_share": 0.006
+  },
+  "gridiron": {
+   "blocks": 32184,
+   "single_planned_share": 0.9996,
+   "failed_share": 0.0004,
+   "failed_planned_blocks_median": 6.0,
+   "failed_planned_blocks_p90": 56.600000000000016,
+   "failed_area_share": 0.0056
+  },
+  "mixed": {
+   "blocks": 35095,
+   "single_planned_share": 0.9989,
+   "failed_share": 0.0011,
+   "failed_planned_blocks_median": 2.0,
+   "failed_planned_blocks_p90": 7.6000000000000085,
+   "failed_area_share": 0.0028
+  }
+ }
+}

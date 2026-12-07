@@ -1,0 +1,1064 @@
+{
+ "old": {
+  "compact": {
+   "block_face_m2": {
+    "ratio": 1.34,
+    "per_seed": [
+     1.35,
+     1.33
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.04,
+    "per_seed": [
+     0.98,
+     1.1
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.2,
+    "per_seed": [
+     1.12,
+     1.25
+    ]
+   },
+   "four_way_share": {
+    "ratio": 0.84,
+    "per_seed": [
+     0.77,
+     0.8
+    ]
+   },
+   "psi4": {
+    "ratio": 0.91,
+    "per_seed": [
+     1.13,
+     0.96
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 5.03,
+    "per_seed": [
+     4.87,
+     4.94
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 2.11,
+    "per_seed": [
+     1.97,
+     2.03
+    ]
+   },
+   "elong_p92_5": 4.2
+  },
+  "finegrain": {
+   "block_face_m2": {
+    "ratio": 1.2,
+    "per_seed": [
+     1.07,
+     1.4
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.01,
+    "per_seed": [
+     0.98,
+     1.03
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.2,
+    "per_seed": [
+     1.02,
+     1.42
+    ]
+   },
+   "four_way_share": {
+    "ratio": 1.07,
+    "per_seed": [
+     1.1,
+     1.17
+    ]
+   },
+   "psi4": {
+    "ratio": 0.7,
+    "per_seed": [
+     1.12,
+     0.84
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 2.59,
+    "per_seed": [
+     2.44,
+     2.76
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 2.41,
+    "per_seed": [
+     1.8,
+     2.42
+    ]
+   },
+   "elong_p92_5": 4.39
+  },
+  "estates": {
+   "block_face_m2": {
+    "ratio": 2.24,
+    "per_seed": [
+     2.53,
+     2.15
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.45,
+    "per_seed": [
+     1.35,
+     1.57
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.33,
+    "per_seed": [
+     1.22,
+     1.26
+    ]
+   },
+   "four_way_share": {
+    "ratio": 3.06,
+    "per_seed": [
+     3.34,
+     3.19
+    ]
+   },
+   "psi4": {
+    "ratio": 0.79,
+    "per_seed": [
+     1.15,
+     0.62
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 6.58,
+    "per_seed": [
+     6.24,
+     6.52
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 3.45,
+    "per_seed": [
+     3.07,
+     2.86
+    ]
+   },
+   "elong_p92_5": 4.58
+  },
+  "gridiron": {
+   "block_face_m2": {
+    "ratio": 1.24,
+    "per_seed": [
+     1.28,
+     1.41
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.81,
+    "per_seed": [
+     1.76,
+     1.97
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.49,
+    "per_seed": [
+     1.59,
+     1.7
+    ]
+   },
+   "four_way_share": {
+    "ratio": 0.8,
+    "per_seed": [
+     0.86,
+     0.94
+    ]
+   },
+   "psi4": {
+    "ratio": 2.97,
+    "per_seed": [
+     2.81,
+     3.21
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 4.32,
+    "per_seed": [
+     3.87,
+     4.25
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 1.79,
+    "per_seed": [
+     1.86,
+     1.88
+    ]
+   },
+   "elong_p92_5": 4.52
+  },
+  "mixed": {
+   "block_face_m2": {
+    "ratio": 1.3,
+    "per_seed": [
+     1.28,
+     1.28
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.0,
+    "per_seed": [
+     0.98,
+     1.19
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.64,
+    "per_seed": [
+     1.59,
+     1.83
+    ]
+   },
+   "four_way_share": {
+    "ratio": 0.91,
+    "per_seed": [
+     0.84,
+     1.14
+    ]
+   },
+   "psi4": {
+    "ratio": 1.48,
+    "per_seed": [
+     1.29,
+     2.01
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 3.03,
+    "per_seed": [
+     2.97,
+     3.07
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 1.33,
+    "per_seed": [
+     1.26,
+     1.25
+    ]
+   },
+   "elong_p92_5": 4.35
+  }
+ },
+ "A": {
+  "compact": {
+   "block_face_m2": {
+    "ratio": 1.37,
+    "per_seed": [
+     1.21,
+     1.3
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.16,
+    "per_seed": [
+     1.15,
+     1.1
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.21,
+    "per_seed": [
+     1.06,
+     1.29
+    ]
+   },
+   "four_way_share": {
+    "ratio": 0.73,
+    "per_seed": [
+     0.62,
+     0.9
+    ]
+   },
+   "psi4": {
+    "ratio": 0.79,
+    "per_seed": [
+     0.89,
+     0.73
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 5.93,
+    "per_seed": [
+     5.48,
+     5.22
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 2.18,
+    "per_seed": [
+     2.18,
+     2.31
+    ]
+   },
+   "elong_p92_5": 3.99
+  },
+  "finegrain": {
+   "block_face_m2": {
+    "ratio": 1.11,
+    "per_seed": [
+     1.25,
+     1.25
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.19,
+    "per_seed": [
+     1.33,
+     1.13
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.18,
+    "per_seed": [
+     1.13,
+     1.38
+    ]
+   },
+   "four_way_share": {
+    "ratio": 0.9,
+    "per_seed": [
+     1.14,
+     0.86
+    ]
+   },
+   "psi4": {
+    "ratio": 0.87,
+    "per_seed": [
+     1.14,
+     0.78
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 3.45,
+    "per_seed": [
+     2.93,
+     3.96
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 2.89,
+    "per_seed": [
+     2.83,
+     2.71
+    ]
+   },
+   "elong_p92_5": 4.02
+  },
+  "estates": {
+   "block_face_m2": {
+    "ratio": 2.24,
+    "per_seed": [
+     2.03,
+     2.23
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.26,
+    "per_seed": [
+     1.28,
+     1.21
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.67,
+    "per_seed": [
+     1.77,
+     1.61
+    ]
+   },
+   "four_way_share": {
+    "ratio": 3.62,
+    "per_seed": [
+     3.05,
+     3.46
+    ]
+   },
+   "psi4": {
+    "ratio": 0.57,
+    "per_seed": [
+     0.47,
+     0.62
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 6.29,
+    "per_seed": [
+     6.25,
+     5.1
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 3.61,
+    "per_seed": [
+     3.46,
+     2.47
+    ]
+   },
+   "elong_p92_5": 4.07
+  },
+  "gridiron": {
+   "block_face_m2": {
+    "ratio": 1.29,
+    "per_seed": [
+     1.25,
+     1.28
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.93,
+    "per_seed": [
+     1.98,
+     1.93
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.73,
+    "per_seed": [
+     1.55,
+     1.71
+    ]
+   },
+   "four_way_share": {
+    "ratio": 0.98,
+    "per_seed": [
+     0.97,
+     1.03
+    ]
+   },
+   "psi4": {
+    "ratio": 3.5,
+    "per_seed": [
+     3.41,
+     3.52
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 4.42,
+    "per_seed": [
+     4.06,
+     4.5
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 1.77,
+    "per_seed": [
+     1.82,
+     1.77
+    ]
+   },
+   "elong_p92_5": 4.41
+  },
+  "mixed": {
+   "block_face_m2": {
+    "ratio": 1.64,
+    "per_seed": [
+     1.37,
+     1.52
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.17,
+    "per_seed": [
+     1.29,
+     1.05
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.66,
+    "per_seed": [
+     1.64,
+     1.56
+    ]
+   },
+   "four_way_share": {
+    "ratio": 0.93,
+    "per_seed": [
+     0.98,
+     0.96
+    ]
+   },
+   "psi4": {
+    "ratio": 1.24,
+    "per_seed": [
+     1.36,
+     1.62
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 3.86,
+    "per_seed": [
+     3.61,
+     3.6
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 1.75,
+    "per_seed": [
+     1.43,
+     1.86
+    ]
+   },
+   "elong_p92_5": 4.02
+  }
+ },
+ "B": {
+  "compact": {
+   "block_face_m2": {
+    "ratio": 1.38,
+    "per_seed": [
+     1.36,
+     1.35
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.15,
+    "per_seed": [
+     1.18,
+     1.03
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.22,
+    "per_seed": [
+     1.09,
+     1.27
+    ]
+   },
+   "four_way_share": {
+    "ratio": 0.84,
+    "per_seed": [
+     0.93,
+     0.82
+    ]
+   },
+   "psi4": {
+    "ratio": 0.77,
+    "per_seed": [
+     0.8,
+     1.01
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 5.41,
+    "per_seed": [
+     5.47,
+     5.12
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 2.16,
+    "per_seed": [
+     1.91,
+     2.0
+    ]
+   },
+   "elong_p92_5": 4.45
+  },
+  "finegrain": {
+   "block_face_m2": {
+    "ratio": 1.21,
+    "per_seed": [
+     1.25,
+     1.23
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.28,
+    "per_seed": [
+     1.32,
+     1.23
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.24,
+    "per_seed": [
+     1.12,
+     1.36
+    ]
+   },
+   "four_way_share": {
+    "ratio": 1.09,
+    "per_seed": [
+     1.13,
+     1.02
+    ]
+   },
+   "psi4": {
+    "ratio": 0.9,
+    "per_seed": [
+     1.24,
+     0.59
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 3.12,
+    "per_seed": [
+     3.14,
+     2.99
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 2.56,
+    "per_seed": [
+     2.33,
+     2.12
+    ]
+   },
+   "elong_p92_5": 4.54
+  },
+  "estates": {
+   "block_face_m2": {
+    "ratio": 2.04,
+    "per_seed": [
+     2.22,
+     1.91
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.38,
+    "per_seed": [
+     1.56,
+     1.26
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.65,
+    "per_seed": [
+     1.68,
+     1.38
+    ]
+   },
+   "four_way_share": {
+    "ratio": 3.65,
+    "per_seed": [
+     3.6,
+     3.65
+    ]
+   },
+   "psi4": {
+    "ratio": 0.92,
+    "per_seed": [
+     0.81,
+     0.84
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 6.68,
+    "per_seed": [
+     5.94,
+     6.47
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 3.43,
+    "per_seed": [
+     2.92,
+     3.45
+    ]
+   },
+   "elong_p92_5": 4.4
+  },
+  "gridiron": {
+   "block_face_m2": {
+    "ratio": 1.38,
+    "per_seed": [
+     1.29,
+     1.47
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.65,
+    "per_seed": [
+     1.64,
+     1.64
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.7,
+    "per_seed": [
+     1.62,
+     1.6
+    ]
+   },
+   "four_way_share": {
+    "ratio": 1.18,
+    "per_seed": [
+     1.18,
+     1.17
+    ]
+   },
+   "psi4": {
+    "ratio": 3.5,
+    "per_seed": [
+     3.25,
+     3.36
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 4.43,
+    "per_seed": [
+     4.16,
+     4.86
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 1.93,
+    "per_seed": [
+     1.71,
+     2.14
+    ]
+   },
+   "elong_p92_5": 5.71
+  },
+  "mixed": {
+   "block_face_m2": {
+    "ratio": 1.27,
+    "per_seed": [
+     1.33,
+     1.23
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.02,
+    "per_seed": [
+     0.97,
+     1.12
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.65,
+    "per_seed": [
+     1.64,
+     1.63
+    ]
+   },
+   "four_way_share": {
+    "ratio": 0.79,
+    "per_seed": [
+     0.79,
+     1.09
+    ]
+   },
+   "psi4": {
+    "ratio": 1.43,
+    "per_seed": [
+     1.28,
+     1.53
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 2.92,
+    "per_seed": [
+     2.63,
+     2.91
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 1.2,
+    "per_seed": [
+     1.06,
+     1.49
+    ]
+   },
+   "elong_p92_5": 4.34
+  }
+ },
+ "towns_elong_p92_5": {
+  "compact": 3.94,
+  "finegrain": 3.94,
+  "estates": 3.79,
+  "gridiron": 4.47,
+  "mixed": 4.39
+ },
+ "C": {
+  "compact": {
+   "block_face_m2": {
+    "ratio": 1.35,
+    "per_seed": [
+     1.43,
+     1.25
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.21,
+    "per_seed": [
+     1.15,
+     1.3
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.23,
+    "per_seed": [
+     1.12,
+     1.16
+    ]
+   },
+   "four_way_share": {
+    "ratio": 0.84,
+    "per_seed": [
+     0.88,
+     0.84
+    ]
+   },
+   "psi4": {
+    "ratio": 0.78,
+    "per_seed": [
+     0.64,
+     0.95
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 5.69,
+    "per_seed": [
+     6.07,
+     5.43
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 2.23,
+    "per_seed": [
+     2.61,
+     2.06
+    ]
+   },
+   "elong_p92_5": 3.95
+  },
+  "finegrain": {
+   "block_face_m2": {
+    "ratio": 1.16,
+    "per_seed": [
+     1.06,
+     1.37
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.36,
+    "per_seed": [
+     1.53,
+     1.28
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.23,
+    "per_seed": [
+     1.11,
+     1.24
+    ]
+   },
+   "four_way_share": {
+    "ratio": 0.96,
+    "per_seed": [
+     0.94,
+     0.97
+    ]
+   },
+   "psi4": {
+    "ratio": 0.96,
+    "per_seed": [
+     1.1,
+     0.78
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 3.43,
+    "per_seed": [
+     3.07,
+     3.71
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 2.32,
+    "per_seed": [
+     2.24,
+     2.24
+    ]
+   },
+   "elong_p92_5": 4.03
+  },
+  "estates": {
+   "block_face_m2": {
+    "ratio": 2.28,
+    "per_seed": [
+     2.11,
+     2.25
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.34,
+    "per_seed": [
+     1.21,
+     1.43
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.69,
+    "per_seed": [
+     1.56,
+     1.55
+    ]
+   },
+   "four_way_share": {
+    "ratio": 3.62,
+    "per_seed": [
+     3.75,
+     2.88
+    ]
+   },
+   "psi4": {
+    "ratio": 0.58,
+    "per_seed": [
+     0.71,
+     0.65
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 6.79,
+    "per_seed": [
+     6.91,
+     6.99
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 3.24,
+    "per_seed": [
+     3.43,
+     3.42
+    ]
+   },
+   "elong_p92_5": 4.0
+  },
+  "gridiron": {
+   "block_face_m2": {
+    "ratio": 1.31,
+    "per_seed": [
+     1.34,
+     1.29
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.98,
+    "per_seed": [
+     1.99,
+     2.02
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.68,
+    "per_seed": [
+     1.57,
+     1.67
+    ]
+   },
+   "four_way_share": {
+    "ratio": 1.03,
+    "per_seed": [
+     1.04,
+     1.02
+    ]
+   },
+   "psi4": {
+    "ratio": 3.41,
+    "per_seed": [
+     3.41,
+     3.37
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 4.59,
+    "per_seed": [
+     4.26,
+     4.86
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 1.7,
+    "per_seed": [
+     1.82,
+     1.82
+    ]
+   },
+   "elong_p92_5": 4.41
+  },
+  "mixed": {
+   "block_face_m2": {
+    "ratio": 1.37,
+    "per_seed": [
+     1.43,
+     1.14
+    ]
+   },
+   "block_elongation": {
+    "ratio": 1.09,
+    "per_seed": [
+     1.13,
+     1.48
+    ]
+   },
+   "main_cell_face_ha": {
+    "ratio": 1.63,
+    "per_seed": [
+     1.6,
+     1.56
+    ]
+   },
+   "four_way_share": {
+    "ratio": 0.95,
+    "per_seed": [
+     0.85,
+     1.11
+    ]
+   },
+   "psi4": {
+    "ratio": 1.43,
+    "per_seed": [
+     1.52,
+     1.24
+    ]
+   },
+   "junctions_per_km2": {
+    "ratio": 3.17,
+    "per_seed": [
+     3.06,
+     2.86
+    ]
+   },
+   "street_km_per_km2": {
+    "ratio": 1.19,
+    "per_seed": [
+     1.35,
+     1.29
+    ]
+   },
+   "elong_p92_5": 3.99
+  }
+ },
+ "builds": {
+  "old": "5175fe68",
+  "A": "f8b7d6af",
+  "B": "3b47d067",
+  "C": "33d716fb"
+ },
+ "note": "ratio: as in the validation reports (per town the mean distance over seeds 11 and 12, then the median over towns, over the median spread); per_seed: the median over towns of the distance for that seed alone, over the median spread; elong_p92_5: median over held-out cities of the 92.5% mid-mass level of block elongation; towns_elong_p92_5: the same over the family towns"
+}
