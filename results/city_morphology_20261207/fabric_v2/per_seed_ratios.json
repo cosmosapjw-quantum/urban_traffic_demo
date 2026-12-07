@@ -1,1064 +1,1779 @@
 {
- "old": {
-  "compact": {
-   "block_face_m2": {
-    "ratio": 1.34,
-    "per_seed": [
-     1.35,
-     1.33
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.04,
-    "per_seed": [
-     0.98,
-     1.1
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.2,
-    "per_seed": [
-     1.12,
-     1.25
-    ]
-   },
-   "four_way_share": {
-    "ratio": 0.84,
-    "per_seed": [
-     0.77,
-     0.8
-    ]
-   },
-   "psi4": {
-    "ratio": 0.91,
-    "per_seed": [
-     1.13,
-     0.96
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 5.03,
-    "per_seed": [
-     4.87,
-     4.94
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 2.11,
-    "per_seed": [
-     1.97,
-     2.03
-    ]
-   },
-   "elong_p92_5": 4.2
-  },
-  "finegrain": {
-   "block_face_m2": {
-    "ratio": 1.2,
-    "per_seed": [
-     1.07,
-     1.4
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.01,
-    "per_seed": [
-     0.98,
-     1.03
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.2,
-    "per_seed": [
-     1.02,
-     1.42
-    ]
-   },
-   "four_way_share": {
-    "ratio": 1.07,
-    "per_seed": [
-     1.1,
-     1.17
-    ]
-   },
-   "psi4": {
-    "ratio": 0.7,
-    "per_seed": [
-     1.12,
-     0.84
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 2.59,
-    "per_seed": [
-     2.44,
-     2.76
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 2.41,
-    "per_seed": [
-     1.8,
-     2.42
-    ]
-   },
-   "elong_p92_5": 4.39
-  },
-  "estates": {
-   "block_face_m2": {
-    "ratio": 2.24,
-    "per_seed": [
-     2.53,
-     2.15
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.45,
-    "per_seed": [
-     1.35,
-     1.57
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.33,
-    "per_seed": [
-     1.22,
-     1.26
-    ]
-   },
-   "four_way_share": {
-    "ratio": 3.06,
-    "per_seed": [
-     3.34,
-     3.19
-    ]
-   },
-   "psi4": {
-    "ratio": 0.79,
-    "per_seed": [
-     1.15,
-     0.62
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 6.58,
-    "per_seed": [
-     6.24,
-     6.52
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 3.45,
-    "per_seed": [
-     3.07,
-     2.86
-    ]
-   },
-   "elong_p92_5": 4.58
-  },
-  "gridiron": {
-   "block_face_m2": {
-    "ratio": 1.24,
-    "per_seed": [
-     1.28,
-     1.41
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.81,
-    "per_seed": [
-     1.76,
-     1.97
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.49,
-    "per_seed": [
-     1.59,
-     1.7
-    ]
-   },
-   "four_way_share": {
-    "ratio": 0.8,
-    "per_seed": [
-     0.86,
-     0.94
-    ]
-   },
-   "psi4": {
-    "ratio": 2.97,
-    "per_seed": [
-     2.81,
-     3.21
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 4.32,
-    "per_seed": [
-     3.87,
-     4.25
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 1.79,
-    "per_seed": [
-     1.86,
-     1.88
-    ]
-   },
-   "elong_p92_5": 4.52
-  },
-  "mixed": {
-   "block_face_m2": {
-    "ratio": 1.3,
-    "per_seed": [
-     1.28,
-     1.28
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.0,
-    "per_seed": [
-     0.98,
-     1.19
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.64,
-    "per_seed": [
-     1.59,
-     1.83
-    ]
-   },
-   "four_way_share": {
-    "ratio": 0.91,
-    "per_seed": [
-     0.84,
-     1.14
-    ]
-   },
-   "psi4": {
-    "ratio": 1.48,
-    "per_seed": [
-     1.29,
-     2.01
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 3.03,
-    "per_seed": [
-     2.97,
-     3.07
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 1.33,
-    "per_seed": [
-     1.26,
-     1.25
-    ]
-   },
-   "elong_p92_5": 4.35
-  }
- },
- "A": {
-  "compact": {
-   "block_face_m2": {
-    "ratio": 1.37,
-    "per_seed": [
-     1.21,
-     1.3
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.16,
-    "per_seed": [
-     1.15,
-     1.1
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.21,
-    "per_seed": [
-     1.06,
-     1.29
-    ]
-   },
-   "four_way_share": {
-    "ratio": 0.73,
-    "per_seed": [
-     0.62,
-     0.9
-    ]
-   },
-   "psi4": {
-    "ratio": 0.79,
-    "per_seed": [
-     0.89,
-     0.73
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 5.93,
-    "per_seed": [
-     5.48,
-     5.22
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 2.18,
-    "per_seed": [
-     2.18,
-     2.31
-    ]
-   },
-   "elong_p92_5": 3.99
-  },
-  "finegrain": {
-   "block_face_m2": {
-    "ratio": 1.11,
-    "per_seed": [
-     1.25,
-     1.25
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.19,
-    "per_seed": [
-     1.33,
-     1.13
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.18,
-    "per_seed": [
-     1.13,
-     1.38
-    ]
-   },
-   "four_way_share": {
-    "ratio": 0.9,
-    "per_seed": [
-     1.14,
-     0.86
-    ]
-   },
-   "psi4": {
-    "ratio": 0.87,
-    "per_seed": [
-     1.14,
-     0.78
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 3.45,
-    "per_seed": [
-     2.93,
-     3.96
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 2.89,
-    "per_seed": [
-     2.83,
-     2.71
-    ]
-   },
-   "elong_p92_5": 4.02
-  },
-  "estates": {
-   "block_face_m2": {
-    "ratio": 2.24,
-    "per_seed": [
-     2.03,
-     2.23
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.26,
-    "per_seed": [
-     1.28,
-     1.21
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.67,
-    "per_seed": [
-     1.77,
-     1.61
-    ]
-   },
-   "four_way_share": {
-    "ratio": 3.62,
-    "per_seed": [
-     3.05,
-     3.46
-    ]
-   },
-   "psi4": {
-    "ratio": 0.57,
-    "per_seed": [
-     0.47,
-     0.62
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 6.29,
-    "per_seed": [
-     6.25,
-     5.1
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 3.61,
-    "per_seed": [
-     3.46,
-     2.47
-    ]
-   },
-   "elong_p92_5": 4.07
-  },
-  "gridiron": {
-   "block_face_m2": {
-    "ratio": 1.29,
-    "per_seed": [
-     1.25,
-     1.28
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.93,
-    "per_seed": [
-     1.98,
-     1.93
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.73,
-    "per_seed": [
-     1.55,
-     1.71
-    ]
-   },
-   "four_way_share": {
-    "ratio": 0.98,
-    "per_seed": [
-     0.97,
-     1.03
-    ]
-   },
-   "psi4": {
-    "ratio": 3.5,
-    "per_seed": [
-     3.41,
-     3.52
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 4.42,
-    "per_seed": [
-     4.06,
-     4.5
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 1.77,
-    "per_seed": [
-     1.82,
-     1.77
-    ]
-   },
-   "elong_p92_5": 4.41
-  },
-  "mixed": {
-   "block_face_m2": {
-    "ratio": 1.64,
-    "per_seed": [
-     1.37,
-     1.52
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.17,
-    "per_seed": [
-     1.29,
-     1.05
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.66,
-    "per_seed": [
-     1.64,
-     1.56
-    ]
-   },
-   "four_way_share": {
-    "ratio": 0.93,
-    "per_seed": [
-     0.98,
-     0.96
-    ]
-   },
-   "psi4": {
-    "ratio": 1.24,
-    "per_seed": [
-     1.36,
-     1.62
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 3.86,
-    "per_seed": [
-     3.61,
-     3.6
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 1.75,
-    "per_seed": [
-     1.43,
-     1.86
-    ]
-   },
-   "elong_p92_5": 4.02
-  }
- },
- "B": {
-  "compact": {
-   "block_face_m2": {
-    "ratio": 1.38,
-    "per_seed": [
-     1.36,
-     1.35
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.15,
-    "per_seed": [
-     1.18,
-     1.03
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.22,
-    "per_seed": [
-     1.09,
-     1.27
-    ]
-   },
-   "four_way_share": {
-    "ratio": 0.84,
-    "per_seed": [
-     0.93,
-     0.82
-    ]
-   },
-   "psi4": {
-    "ratio": 0.77,
-    "per_seed": [
-     0.8,
-     1.01
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 5.41,
-    "per_seed": [
-     5.47,
-     5.12
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 2.16,
-    "per_seed": [
-     1.91,
-     2.0
-    ]
-   },
-   "elong_p92_5": 4.45
-  },
-  "finegrain": {
-   "block_face_m2": {
-    "ratio": 1.21,
-    "per_seed": [
-     1.25,
-     1.23
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.28,
-    "per_seed": [
-     1.32,
-     1.23
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.24,
-    "per_seed": [
-     1.12,
-     1.36
-    ]
-   },
-   "four_way_share": {
-    "ratio": 1.09,
-    "per_seed": [
-     1.13,
-     1.02
-    ]
-   },
-   "psi4": {
-    "ratio": 0.9,
-    "per_seed": [
-     1.24,
-     0.59
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 3.12,
-    "per_seed": [
-     3.14,
-     2.99
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 2.56,
-    "per_seed": [
-     2.33,
-     2.12
-    ]
-   },
-   "elong_p92_5": 4.54
-  },
-  "estates": {
-   "block_face_m2": {
-    "ratio": 2.04,
-    "per_seed": [
-     2.22,
-     1.91
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.38,
-    "per_seed": [
-     1.56,
-     1.26
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.65,
-    "per_seed": [
-     1.68,
-     1.38
-    ]
-   },
-   "four_way_share": {
-    "ratio": 3.65,
-    "per_seed": [
-     3.6,
-     3.65
-    ]
-   },
-   "psi4": {
-    "ratio": 0.92,
-    "per_seed": [
-     0.81,
-     0.84
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 6.68,
-    "per_seed": [
-     5.94,
-     6.47
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 3.43,
-    "per_seed": [
-     2.92,
-     3.45
-    ]
-   },
-   "elong_p92_5": 4.4
-  },
-  "gridiron": {
-   "block_face_m2": {
-    "ratio": 1.38,
-    "per_seed": [
-     1.29,
-     1.47
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.65,
-    "per_seed": [
-     1.64,
-     1.64
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.7,
-    "per_seed": [
-     1.62,
-     1.6
-    ]
-   },
-   "four_way_share": {
-    "ratio": 1.18,
-    "per_seed": [
-     1.18,
-     1.17
-    ]
-   },
-   "psi4": {
-    "ratio": 3.5,
-    "per_seed": [
-     3.25,
-     3.36
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 4.43,
-    "per_seed": [
-     4.16,
-     4.86
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 1.93,
-    "per_seed": [
-     1.71,
-     2.14
-    ]
-   },
-   "elong_p92_5": 5.71
-  },
-  "mixed": {
-   "block_face_m2": {
-    "ratio": 1.27,
-    "per_seed": [
-     1.33,
-     1.23
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.02,
-    "per_seed": [
-     0.97,
-     1.12
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.65,
-    "per_seed": [
-     1.64,
-     1.63
-    ]
-   },
-   "four_way_share": {
-    "ratio": 0.79,
-    "per_seed": [
-     0.79,
-     1.09
-    ]
-   },
-   "psi4": {
-    "ratio": 1.43,
-    "per_seed": [
-     1.28,
-     1.53
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 2.92,
-    "per_seed": [
-     2.63,
-     2.91
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 1.2,
-    "per_seed": [
-     1.06,
-     1.49
-    ]
-   },
-   "elong_p92_5": 4.34
-  }
- },
- "towns_elong_p92_5": {
-  "compact": 3.94,
-  "finegrain": 3.94,
-  "estates": 3.79,
-  "gridiron": 4.47,
-  "mixed": 4.39
- },
- "C": {
-  "compact": {
-   "block_face_m2": {
-    "ratio": 1.35,
-    "per_seed": [
-     1.43,
-     1.25
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.21,
-    "per_seed": [
-     1.15,
-     1.3
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.23,
-    "per_seed": [
-     1.12,
-     1.16
-    ]
-   },
-   "four_way_share": {
-    "ratio": 0.84,
-    "per_seed": [
-     0.88,
-     0.84
-    ]
-   },
-   "psi4": {
-    "ratio": 0.78,
-    "per_seed": [
-     0.64,
-     0.95
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 5.69,
-    "per_seed": [
-     6.07,
-     5.43
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 2.23,
-    "per_seed": [
-     2.61,
-     2.06
-    ]
-   },
-   "elong_p92_5": 3.95
-  },
-  "finegrain": {
-   "block_face_m2": {
-    "ratio": 1.16,
-    "per_seed": [
-     1.06,
-     1.37
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.36,
-    "per_seed": [
-     1.53,
-     1.28
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.23,
-    "per_seed": [
-     1.11,
-     1.24
-    ]
-   },
-   "four_way_share": {
-    "ratio": 0.96,
-    "per_seed": [
-     0.94,
-     0.97
-    ]
-   },
-   "psi4": {
-    "ratio": 0.96,
-    "per_seed": [
-     1.1,
-     0.78
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 3.43,
-    "per_seed": [
-     3.07,
-     3.71
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 2.32,
-    "per_seed": [
-     2.24,
-     2.24
-    ]
-   },
-   "elong_p92_5": 4.03
-  },
-  "estates": {
-   "block_face_m2": {
-    "ratio": 2.28,
-    "per_seed": [
-     2.11,
-     2.25
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.34,
-    "per_seed": [
-     1.21,
-     1.43
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.69,
-    "per_seed": [
-     1.56,
-     1.55
-    ]
-   },
-   "four_way_share": {
-    "ratio": 3.62,
-    "per_seed": [
-     3.75,
-     2.88
-    ]
-   },
-   "psi4": {
-    "ratio": 0.58,
-    "per_seed": [
-     0.71,
-     0.65
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 6.79,
-    "per_seed": [
-     6.91,
-     6.99
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 3.24,
-    "per_seed": [
-     3.43,
-     3.42
-    ]
-   },
-   "elong_p92_5": 4.0
-  },
-  "gridiron": {
-   "block_face_m2": {
-    "ratio": 1.31,
-    "per_seed": [
-     1.34,
-     1.29
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.98,
-    "per_seed": [
-     1.99,
-     2.02
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.68,
-    "per_seed": [
-     1.57,
-     1.67
-    ]
-   },
-   "four_way_share": {
-    "ratio": 1.03,
-    "per_seed": [
-     1.04,
-     1.02
-    ]
-   },
-   "psi4": {
-    "ratio": 3.41,
-    "per_seed": [
-     3.41,
-     3.37
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 4.59,
-    "per_seed": [
-     4.26,
-     4.86
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 1.7,
-    "per_seed": [
-     1.82,
-     1.82
-    ]
-   },
-   "elong_p92_5": 4.41
-  },
-  "mixed": {
-   "block_face_m2": {
-    "ratio": 1.37,
-    "per_seed": [
-     1.43,
-     1.14
-    ]
-   },
-   "block_elongation": {
-    "ratio": 1.09,
-    "per_seed": [
-     1.13,
-     1.48
-    ]
-   },
-   "main_cell_face_ha": {
-    "ratio": 1.63,
-    "per_seed": [
-     1.6,
-     1.56
-    ]
-   },
-   "four_way_share": {
-    "ratio": 0.95,
-    "per_seed": [
-     0.85,
-     1.11
-    ]
-   },
-   "psi4": {
-    "ratio": 1.43,
-    "per_seed": [
-     1.52,
-     1.24
-    ]
-   },
-   "junctions_per_km2": {
-    "ratio": 3.17,
-    "per_seed": [
-     3.06,
-     2.86
-    ]
-   },
-   "street_km_per_km2": {
-    "ratio": 1.19,
-    "per_seed": [
-     1.35,
-     1.29
-    ]
-   },
-   "elong_p92_5": 3.99
-  }
- },
+ "schema": "metroflow_fabric_per_seed_ratios_v2",
+ "note": "ratio: as in the validation reports (per town the mean distance over seeds 11 and 12, then the median over towns, over the median spread); per_seed: the median over towns of the distance of that seed's city alone, over the median spread, each measured city keyed by its seed (from run.identities, or for the build without them from the fab_<seed>.json files of its work directory); geometric_mean: of the 60 ratios (12 statistics, 5 families); version 1 of this file assigned the measured cities to seeds by position, which put seed 12 in place of seed 11 where seed 11 failed",
  "builds": {
-  "old": "5175fe68",
-  "A": "f8b7d6af",
-  "B": "3b47d067",
-  "C": "33d716fb"
+  "O": {
+   "commit": "5175fe68",
+   "families": {
+    "compact": {
+     "block_face_m2": {
+      "ratio": 1.342,
+      "per_seed": {
+       "11": 1.351,
+       "12": 1.33
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.041,
+      "per_seed": {
+       "11": 0.977,
+       "12": 1.101
+      }
+     },
+     "segment_length_m": {
+      "ratio": 1.876,
+      "per_seed": {
+       "11": 2.013,
+       "12": 1.837
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 2.008,
+      "per_seed": {
+       "11": 1.901,
+       "12": 1.821
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.202,
+      "per_seed": {
+       "11": 1.119,
+       "12": 1.248
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 3.41,
+      "per_seed": {
+       "11": 3.43,
+       "12": 3.538
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.196,
+      "per_seed": {
+       "11": 1.117,
+       "12": 1.097
+      }
+     },
+     "dead_end_share": {
+      "ratio": 1.241,
+      "per_seed": {
+       "11": 1.279,
+       "12": 1.369
+      }
+     },
+     "four_way_share": {
+      "ratio": 0.84,
+      "per_seed": {
+       "11": 0.773,
+       "12": 0.804
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 5.03,
+      "per_seed": {
+       "11": 4.872,
+       "12": 4.942
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 2.112,
+      "per_seed": {
+       "11": 1.965,
+       "12": 2.029
+      }
+     },
+     "psi4": {
+      "ratio": 0.905,
+      "per_seed": {
+       "11": 1.129,
+       "12": 0.959
+      }
+     }
+    },
+    "finegrain": {
+     "block_face_m2": {
+      "ratio": 1.196,
+      "per_seed": {
+       "11": 1.041,
+       "12": 1.377
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.014,
+      "per_seed": {
+       "11": 0.961,
+       "12": 1.031
+      }
+     },
+     "segment_length_m": {
+      "ratio": 1.109,
+      "per_seed": {
+       "11": 1.212,
+       "12": 1.299
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 1.549,
+      "per_seed": {
+       "11": 1.369,
+       "12": 1.658
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.197,
+      "per_seed": {
+       "11": 1.114,
+       "12": 1.384
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 5.916,
+      "per_seed": {
+       "11": 5.995,
+       "12": 6.03
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.154,
+      "per_seed": {
+       "11": 0.983,
+       "12": 1.163
+      }
+     },
+     "dead_end_share": {
+      "ratio": 1.28,
+      "per_seed": {
+       "11": 1.502,
+       "12": 1.275
+      }
+     },
+     "four_way_share": {
+      "ratio": 1.069,
+      "per_seed": {
+       "11": 1.089,
+       "12": 1.203
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 2.587,
+      "per_seed": {
+       "11": 2.625,
+       "12": 2.678
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 2.407,
+      "per_seed": {
+       "11": 1.858,
+       "12": 2.298
+      }
+     },
+     "psi4": {
+      "ratio": 0.702,
+      "per_seed": {
+       "11": 1.177,
+       "12": 0.825
+      }
+     }
+    },
+    "estates": {
+     "block_face_m2": {
+      "ratio": 2.243,
+      "per_seed": {
+       "11": 2.527,
+       "12": 2.153
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.448,
+      "per_seed": {
+       "11": 1.355,
+       "12": 1.567
+      }
+     },
+     "segment_length_m": {
+      "ratio": 1.501,
+      "per_seed": {
+       "11": 1.785,
+       "12": 1.529
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 2.948,
+      "per_seed": {
+       "11": 2.872,
+       "12": 2.915
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.331,
+      "per_seed": {
+       "11": 1.216,
+       "12": 1.259
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 5.939,
+      "per_seed": {
+       "11": 6.292,
+       "12": 6.082
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 2.266,
+      "per_seed": {
+       "11": 2.07,
+       "12": 2.326
+      }
+     },
+     "dead_end_share": {
+      "ratio": 4.253,
+      "per_seed": {
+       "11": 4.114,
+       "12": 4.194
+      }
+     },
+     "four_way_share": {
+      "ratio": 3.057,
+      "per_seed": {
+       "11": 3.343,
+       "12": 3.19
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 6.581,
+      "per_seed": {
+       "11": 6.238,
+       "12": 6.524
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 3.453,
+      "per_seed": {
+       "11": 3.07,
+       "12": 2.857
+      }
+     },
+     "psi4": {
+      "ratio": 0.79,
+      "per_seed": {
+       "11": 1.151,
+       "12": 0.622
+      }
+     }
+    },
+    "gridiron": {
+     "block_face_m2": {
+      "ratio": 1.245,
+      "per_seed": {
+       "11": 1.284,
+       "12": 1.407
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.81,
+      "per_seed": {
+       "11": 1.764,
+       "12": 1.966
+      }
+     },
+     "segment_length_m": {
+      "ratio": 2.223,
+      "per_seed": {
+       "11": 2.155,
+       "12": 2.127
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 2.992,
+      "per_seed": {
+       "11": 2.984,
+       "12": 3.244
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.49,
+      "per_seed": {
+       "11": 1.587,
+       "12": 1.697
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 3.008,
+      "per_seed": {
+       "11": 3.026,
+       "12": 3.119
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.068,
+      "per_seed": {
+       "11": 1.16,
+       "12": 1.1
+      }
+     },
+     "dead_end_share": {
+      "ratio": 2.0,
+      "per_seed": {
+       "11": 1.765,
+       "12": 2.054
+      }
+     },
+     "four_way_share": {
+      "ratio": 0.801,
+      "per_seed": {
+       "11": 0.863,
+       "12": 0.935
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 4.319,
+      "per_seed": {
+       "11": 3.871,
+       "12": 4.246
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 1.793,
+      "per_seed": {
+       "11": 1.865,
+       "12": 1.878
+      }
+     },
+     "psi4": {
+      "ratio": 2.973,
+      "per_seed": {
+       "11": 2.808,
+       "12": 3.213
+      }
+     }
+    },
+    "mixed": {
+     "block_face_m2": {
+      "ratio": 1.296,
+      "per_seed": {
+       "11": 1.228,
+       "12": 1.304
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.005,
+      "per_seed": {
+       "11": 1.018,
+       "12": 1.074
+      }
+     },
+     "segment_length_m": {
+      "ratio": 1.345,
+      "per_seed": {
+       "11": 1.24,
+       "12": 1.354
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 2.342,
+      "per_seed": {
+       "11": 2.448,
+       "12": 2.175
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.638,
+      "per_seed": {
+       "11": 1.568,
+       "12": 1.81
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 1.783,
+      "per_seed": {
+       "11": 1.702,
+       "12": 1.889
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.432,
+      "per_seed": {
+       "11": 1.374,
+       "12": 1.489
+      }
+     },
+     "dead_end_share": {
+      "ratio": 2.816,
+      "per_seed": {
+       "11": 2.923,
+       "12": 3.059
+      }
+     },
+     "four_way_share": {
+      "ratio": 0.909,
+      "per_seed": {
+       "11": 0.81,
+       "12": 1.178
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 3.03,
+      "per_seed": {
+       "11": 2.895,
+       "12": 3.139
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 1.33,
+      "per_seed": {
+       "11": 1.186,
+       "12": 1.438
+      }
+     },
+     "psi4": {
+      "ratio": 1.479,
+      "per_seed": {
+       "11": 1.258,
+       "12": 2.037
+      }
+     }
+    }
+   },
+   "seed_assignment": [
+    "fab files in the work directory"
+   ],
+   "geometric_mean": 1.781,
+   "geometric_mean_per_seed": {
+    "11": 1.768,
+    "12": 1.845
+   }
+  },
+  "A": {
+   "commit": "f8b7d6af",
+   "families": {
+    "compact": {
+     "block_face_m2": {
+      "ratio": 1.366,
+      "per_seed": {
+       "11": 1.205,
+       "12": 1.304
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.158,
+      "per_seed": {
+       "11": 1.153,
+       "12": 1.096
+      }
+     },
+     "segment_length_m": {
+      "ratio": 2.028,
+      "per_seed": {
+       "11": 2.11,
+       "12": 1.693
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 1.977,
+      "per_seed": {
+       "11": 2.077,
+       "12": 1.897
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.208,
+      "per_seed": {
+       "11": 1.065,
+       "12": 1.287
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 3.494,
+      "per_seed": {
+       "11": 3.532,
+       "12": 3.452
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.237,
+      "per_seed": {
+       "11": 1.07,
+       "12": 1.27
+      }
+     },
+     "dead_end_share": {
+      "ratio": 1.164,
+      "per_seed": {
+       "11": 1.101,
+       "12": 1.151
+      }
+     },
+     "four_way_share": {
+      "ratio": 0.727,
+      "per_seed": {
+       "11": 0.624,
+       "12": 0.903
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 5.935,
+      "per_seed": {
+       "11": 5.477,
+       "12": 5.219
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 2.175,
+      "per_seed": {
+       "11": 2.182,
+       "12": 2.305
+      }
+     },
+     "psi4": {
+      "ratio": 0.791,
+      "per_seed": {
+       "11": 0.886,
+       "12": 0.734
+      }
+     }
+    },
+    "finegrain": {
+     "block_face_m2": {
+      "ratio": 1.105,
+      "per_seed": {
+       "11": 1.251,
+       "12": 1.253
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.194,
+      "per_seed": {
+       "11": 1.328,
+       "12": 1.131
+      }
+     },
+     "segment_length_m": {
+      "ratio": 1.159,
+      "per_seed": {
+       "11": 1.106,
+       "12": 1.255
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 1.657,
+      "per_seed": {
+       "11": 1.701,
+       "12": 1.535
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.181,
+      "per_seed": {
+       "11": 1.13,
+       "12": 1.378
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 6.016,
+      "per_seed": {
+       "11": 6.139,
+       "12": 6.322
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.125,
+      "per_seed": {
+       "11": 0.994,
+       "12": 1.149
+      }
+     },
+     "dead_end_share": {
+      "ratio": 1.266,
+      "per_seed": {
+       "11": 1.316,
+       "12": 1.148
+      }
+     },
+     "four_way_share": {
+      "ratio": 0.897,
+      "per_seed": {
+       "11": 1.142,
+       "12": 0.861
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 3.454,
+      "per_seed": {
+       "11": 2.934,
+       "12": 3.965
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 2.886,
+      "per_seed": {
+       "11": 2.834,
+       "12": 2.707
+      }
+     },
+     "psi4": {
+      "ratio": 0.866,
+      "per_seed": {
+       "11": 1.138,
+       "12": 0.777
+      }
+     }
+    },
+    "estates": {
+     "block_face_m2": {
+      "ratio": 2.244,
+      "per_seed": {
+       "11": 2.025,
+       "12": 2.232
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.265,
+      "per_seed": {
+       "11": 1.281,
+       "12": 1.205
+      }
+     },
+     "segment_length_m": {
+      "ratio": 1.321,
+      "per_seed": {
+       "11": 1.537,
+       "12": 1.327
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 2.253,
+      "per_seed": {
+       "11": 2.459,
+       "12": 2.182
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.673,
+      "per_seed": {
+       "11": 1.77,
+       "12": 1.607
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 5.957,
+      "per_seed": {
+       "11": 6.015,
+       "12": 6.173
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 2.208,
+      "per_seed": {
+       "11": 2.129,
+       "12": 2.504
+      }
+     },
+     "dead_end_share": {
+      "ratio": 4.566,
+      "per_seed": {
+       "11": 4.499,
+       "12": 4.609
+      }
+     },
+     "four_way_share": {
+      "ratio": 3.617,
+      "per_seed": {
+       "11": 3.046,
+       "12": 3.458
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 6.292,
+      "per_seed": {
+       "11": 6.255,
+       "12": 5.095
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 3.607,
+      "per_seed": {
+       "11": 3.455,
+       "12": 2.469
+      }
+     },
+     "psi4": {
+      "ratio": 0.573,
+      "per_seed": {
+       "11": 0.467,
+       "12": 0.62
+      }
+     }
+    },
+    "gridiron": {
+     "block_face_m2": {
+      "ratio": 1.294,
+      "per_seed": {
+       "11": 1.251,
+       "12": 1.278
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.928,
+      "per_seed": {
+       "11": 1.977,
+       "12": 1.927
+      }
+     },
+     "segment_length_m": {
+      "ratio": 2.24,
+      "per_seed": {
+       "11": 2.196,
+       "12": 2.285
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 3.112,
+      "per_seed": {
+       "11": 3.16,
+       "12": 3.144
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.733,
+      "per_seed": {
+       "11": 1.554,
+       "12": 1.711
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 3.154,
+      "per_seed": {
+       "11": 3.289,
+       "12": 3.111
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.071,
+      "per_seed": {
+       "11": 1.09,
+       "12": 1.092
+      }
+     },
+     "dead_end_share": {
+      "ratio": 1.943,
+      "per_seed": {
+       "11": 1.909,
+       "12": 1.977
+      }
+     },
+     "four_way_share": {
+      "ratio": 0.977,
+      "per_seed": {
+       "11": 0.967,
+       "12": 1.025
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 4.417,
+      "per_seed": {
+       "11": 4.06,
+       "12": 4.497
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 1.773,
+      "per_seed": {
+       "11": 1.818,
+       "12": 1.768
+      }
+     },
+     "psi4": {
+      "ratio": 3.498,
+      "per_seed": {
+       "11": 3.405,
+       "12": 3.521
+      }
+     }
+    },
+    "mixed": {
+     "block_face_m2": {
+      "ratio": 1.639,
+      "per_seed": {
+       "11": 1.366,
+       "12": 1.519
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.171,
+      "per_seed": {
+       "11": 1.29,
+       "12": 1.051
+      }
+     },
+     "segment_length_m": {
+      "ratio": 2.013,
+      "per_seed": {
+       "11": 1.799,
+       "12": 1.778
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 2.248,
+      "per_seed": {
+       "11": 2.341,
+       "12": 2.2
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.662,
+      "per_seed": {
+       "11": 1.644,
+       "12": 1.563
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 1.871,
+      "per_seed": {
+       "11": 1.905,
+       "12": 1.913
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.285,
+      "per_seed": {
+       "11": 1.219,
+       "12": 1.436
+      }
+     },
+     "dead_end_share": {
+      "ratio": 2.917,
+      "per_seed": {
+       "11": 2.896,
+       "12": 2.862
+      }
+     },
+     "four_way_share": {
+      "ratio": 0.933,
+      "per_seed": {
+       "11": 0.975,
+       "12": 0.958
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 3.861,
+      "per_seed": {
+       "11": 3.606,
+       "12": 3.601
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 1.75,
+      "per_seed": {
+       "11": 1.425,
+       "12": 1.859
+      }
+     },
+     "psi4": {
+      "ratio": 1.244,
+      "per_seed": {
+       "11": 1.356,
+       "12": 1.621
+      }
+     }
+    }
+   },
+   "seed_assignment": [
+    "run.identities"
+   ],
+   "geometric_mean": 1.846,
+   "geometric_mean_per_seed": {
+    "11": 1.821,
+    "12": 1.832
+   }
+  },
+  "B": {
+   "commit": "3b47d067",
+   "families": {
+    "compact": {
+     "block_face_m2": {
+      "ratio": 1.382,
+      "per_seed": {
+       "11": 1.363,
+       "12": 1.349
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.15,
+      "per_seed": {
+       "11": 1.182,
+       "12": 1.027
+      }
+     },
+     "segment_length_m": {
+      "ratio": 1.963,
+      "per_seed": {
+       "11": 1.92,
+       "12": 1.91
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 1.833,
+      "per_seed": {
+       "11": 2.25,
+       "12": 1.897
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.22,
+      "per_seed": {
+       "11": 1.094,
+       "12": 1.266
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 3.626,
+      "per_seed": {
+       "11": 3.661,
+       "12": 3.825
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.127,
+      "per_seed": {
+       "11": 1.016,
+       "12": 1.13
+      }
+     },
+     "dead_end_share": {
+      "ratio": 1.228,
+      "per_seed": {
+       "11": 1.185,
+       "12": 1.285
+      }
+     },
+     "four_way_share": {
+      "ratio": 0.835,
+      "per_seed": {
+       "11": 0.927,
+       "12": 0.825
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 5.405,
+      "per_seed": {
+       "11": 5.473,
+       "12": 5.124
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 2.155,
+      "per_seed": {
+       "11": 1.911,
+       "12": 1.996
+      }
+     },
+     "psi4": {
+      "ratio": 0.769,
+      "per_seed": {
+       "11": 0.797,
+       "12": 1.014
+      }
+     }
+    },
+    "finegrain": {
+     "block_face_m2": {
+      "ratio": 1.212,
+      "per_seed": {
+       "11": 1.247,
+       "12": 1.228
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.278,
+      "per_seed": {
+       "11": 1.32,
+       "12": 1.234
+      }
+     },
+     "segment_length_m": {
+      "ratio": 1.145,
+      "per_seed": {
+       "11": 1.056,
+       "12": 1.254
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 1.582,
+      "per_seed": {
+       "11": 1.508,
+       "12": 1.775
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.239,
+      "per_seed": {
+       "11": 1.117,
+       "12": 1.362
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 6.772,
+      "per_seed": {
+       "11": 6.971,
+       "12": 6.511
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.075,
+      "per_seed": {
+       "11": 1.023,
+       "12": 1.122
+      }
+     },
+     "dead_end_share": {
+      "ratio": 1.411,
+      "per_seed": {
+       "11": 1.323,
+       "12": 1.456
+      }
+     },
+     "four_way_share": {
+      "ratio": 1.09,
+      "per_seed": {
+       "11": 1.133,
+       "12": 1.021
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 3.121,
+      "per_seed": {
+       "11": 3.144,
+       "12": 2.991
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 2.56,
+      "per_seed": {
+       "11": 2.334,
+       "12": 2.123
+      }
+     },
+     "psi4": {
+      "ratio": 0.899,
+      "per_seed": {
+       "11": 1.239,
+       "12": 0.589
+      }
+     }
+    },
+    "estates": {
+     "block_face_m2": {
+      "ratio": 2.037,
+      "per_seed": {
+       "11": 2.222,
+       "12": 1.913
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.376,
+      "per_seed": {
+       "11": 1.561,
+       "12": 1.263
+      }
+     },
+     "segment_length_m": {
+      "ratio": 1.461,
+      "per_seed": {
+       "11": 1.686,
+       "12": 1.384
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 2.243,
+      "per_seed": {
+       "11": 2.313,
+       "12": 2.438
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.647,
+      "per_seed": {
+       "11": 1.682,
+       "12": 1.378
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 6.032,
+      "per_seed": {
+       "11": 6.028,
+       "12": 6.037
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 2.094,
+      "per_seed": {
+       "11": 1.871,
+       "12": 2.076
+      }
+     },
+     "dead_end_share": {
+      "ratio": 3.994,
+      "per_seed": {
+       "11": 3.945,
+       "12": 3.932
+      }
+     },
+     "four_way_share": {
+      "ratio": 3.646,
+      "per_seed": {
+       "11": 3.604,
+       "12": 3.647
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 6.681,
+      "per_seed": {
+       "11": 5.939,
+       "12": 6.474
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 3.428,
+      "per_seed": {
+       "11": 2.919,
+       "12": 3.454
+      }
+     },
+     "psi4": {
+      "ratio": 0.923,
+      "per_seed": {
+       "11": 0.813,
+       "12": 0.841
+      }
+     }
+    },
+    "gridiron": {
+     "block_face_m2": {
+      "ratio": 1.378,
+      "per_seed": {
+       "11": 1.401,
+       "12": 1.392
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.647,
+      "per_seed": {
+       "11": 1.587,
+       "12": 1.657
+      }
+     },
+     "segment_length_m": {
+      "ratio": 2.243,
+      "per_seed": {
+       "11": 2.159,
+       "12": 2.5
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 3.231,
+      "per_seed": {
+       "11": 3.1,
+       "12": 3.197
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.705,
+      "per_seed": {
+       "11": 1.51,
+       "12": 1.659
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 3.189,
+      "per_seed": {
+       "11": 3.261,
+       "12": 3.116
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.012,
+      "per_seed": {
+       "11": 0.922,
+       "12": 1.166
+      }
+     },
+     "dead_end_share": {
+      "ratio": 1.997,
+      "per_seed": {
+       "11": 1.988,
+       "12": 2.134
+      }
+     },
+     "four_way_share": {
+      "ratio": 1.177,
+      "per_seed": {
+       "11": 1.098,
+       "12": 1.174
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 4.43,
+      "per_seed": {
+       "11": 4.196,
+       "12": 4.8
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 1.928,
+      "per_seed": {
+       "11": 1.724,
+       "12": 2.055
+      }
+     },
+     "psi4": {
+      "ratio": 3.499,
+      "per_seed": {
+       "11": 3.325,
+       "12": 3.333
+      }
+     }
+    },
+    "mixed": {
+     "block_face_m2": {
+      "ratio": 1.268,
+      "per_seed": {
+       "11": 1.33,
+       "12": 1.228
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.017,
+      "per_seed": {
+       "11": 0.973,
+       "12": 1.122
+      }
+     },
+     "segment_length_m": {
+      "ratio": 1.386,
+      "per_seed": {
+       "11": 1.447,
+       "12": 1.462
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 2.28,
+      "per_seed": {
+       "11": 2.006,
+       "12": 2.337
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.652,
+      "per_seed": {
+       "11": 1.638,
+       "12": 1.626
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 1.918,
+      "per_seed": {
+       "11": 1.904,
+       "12": 1.932
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.374,
+      "per_seed": {
+       "11": 1.304,
+       "12": 1.413
+      }
+     },
+     "dead_end_share": {
+      "ratio": 2.957,
+      "per_seed": {
+       "11": 2.912,
+       "12": 2.85
+      }
+     },
+     "four_way_share": {
+      "ratio": 0.792,
+      "per_seed": {
+       "11": 0.787,
+       "12": 1.088
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 2.917,
+      "per_seed": {
+       "11": 2.625,
+       "12": 2.907
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 1.2,
+      "per_seed": {
+       "11": 1.064,
+       "12": 1.49
+      }
+     },
+     "psi4": {
+      "ratio": 1.43,
+      "per_seed": {
+       "11": 1.278,
+       "12": 1.531
+      }
+     }
+    }
+   },
+   "seed_assignment": [
+    "run.identities"
+   ],
+   "geometric_mean": 1.831,
+   "geometric_mean_per_seed": {
+    "11": 1.794,
+    "12": 1.843
+   }
+  },
+  "C": {
+   "commit": "33d716fb",
+   "families": {
+    "compact": {
+     "block_face_m2": {
+      "ratio": 1.351,
+      "per_seed": {
+       "11": 1.427,
+       "12": 1.25
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.213,
+      "per_seed": {
+       "11": 1.147,
+       "12": 1.296
+      }
+     },
+     "segment_length_m": {
+      "ratio": 2.119,
+      "per_seed": {
+       "11": 2.213,
+       "12": 2.088
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 2.028,
+      "per_seed": {
+       "11": 2.019,
+       "12": 2.443
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.23,
+      "per_seed": {
+       "11": 1.123,
+       "12": 1.159
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 3.656,
+      "per_seed": {
+       "11": 3.55,
+       "12": 3.654
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.198,
+      "per_seed": {
+       "11": 1.214,
+       "12": 1.149
+      }
+     },
+     "dead_end_share": {
+      "ratio": 1.003,
+      "per_seed": {
+       "11": 1.324,
+       "12": 0.855
+      }
+     },
+     "four_way_share": {
+      "ratio": 0.838,
+      "per_seed": {
+       "11": 0.879,
+       "12": 0.839
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 5.689,
+      "per_seed": {
+       "11": 6.072,
+       "12": 5.429
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 2.234,
+      "per_seed": {
+       "11": 2.608,
+       "12": 2.06
+      }
+     },
+     "psi4": {
+      "ratio": 0.782,
+      "per_seed": {
+       "11": 0.645,
+       "12": 0.955
+      }
+     }
+    },
+    "finegrain": {
+     "block_face_m2": {
+      "ratio": 1.162,
+      "per_seed": {
+       "11": 1.06,
+       "12": 1.369
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.362,
+      "per_seed": {
+       "11": 1.533,
+       "12": 1.284
+      }
+     },
+     "segment_length_m": {
+      "ratio": 1.383,
+      "per_seed": {
+       "11": 1.303,
+       "12": 1.67
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 1.623,
+      "per_seed": {
+       "11": 1.784,
+       "12": 1.589
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.23,
+      "per_seed": {
+       "11": 1.109,
+       "12": 1.242
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 6.218,
+      "per_seed": {
+       "11": 6.266,
+       "12": 6.205
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.077,
+      "per_seed": {
+       "11": 1.101,
+       "12": 1.086
+      }
+     },
+     "dead_end_share": {
+      "ratio": 1.427,
+      "per_seed": {
+       "11": 1.122,
+       "12": 1.385
+      }
+     },
+     "four_way_share": {
+      "ratio": 0.959,
+      "per_seed": {
+       "11": 0.938,
+       "12": 0.972
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 3.431,
+      "per_seed": {
+       "11": 3.072,
+       "12": 3.71
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 2.315,
+      "per_seed": {
+       "11": 2.24,
+       "12": 2.237
+      }
+     },
+     "psi4": {
+      "ratio": 0.962,
+      "per_seed": {
+       "11": 1.096,
+       "12": 0.778
+      }
+     }
+    },
+    "estates": {
+     "block_face_m2": {
+      "ratio": 2.28,
+      "per_seed": {
+       "11": 2.11,
+       "12": 2.247
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.336,
+      "per_seed": {
+       "11": 1.208,
+       "12": 1.426
+      }
+     },
+     "segment_length_m": {
+      "ratio": 1.83,
+      "per_seed": {
+       "11": 1.928,
+       "12": 1.93
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 2.694,
+      "per_seed": {
+       "11": 2.709,
+       "12": 2.775
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.692,
+      "per_seed": {
+       "11": 1.565,
+       "12": 1.547
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 5.843,
+      "per_seed": {
+       "11": 5.693,
+       "12": 5.835
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 2.154,
+      "per_seed": {
+       "11": 2.1,
+       "12": 2.157
+      }
+     },
+     "dead_end_share": {
+      "ratio": 4.013,
+      "per_seed": {
+       "11": 4.168,
+       "12": 4.213
+      }
+     },
+     "four_way_share": {
+      "ratio": 3.617,
+      "per_seed": {
+       "11": 3.754,
+       "12": 2.882
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 6.792,
+      "per_seed": {
+       "11": 6.906,
+       "12": 6.985
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 3.24,
+      "per_seed": {
+       "11": 3.432,
+       "12": 3.415
+      }
+     },
+     "psi4": {
+      "ratio": 0.583,
+      "per_seed": {
+       "11": 0.713,
+       "12": 0.647
+      }
+     }
+    },
+    "gridiron": {
+     "block_face_m2": {
+      "ratio": 1.315,
+      "per_seed": {
+       "11": 1.344,
+       "12": 1.285
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.981,
+      "per_seed": {
+       "11": 1.993,
+       "12": 2.022
+      }
+     },
+     "segment_length_m": {
+      "ratio": 2.21,
+      "per_seed": {
+       "11": 2.234,
+       "12": 2.303
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 3.228,
+      "per_seed": {
+       "11": 3.219,
+       "12": 3.104
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.682,
+      "per_seed": {
+       "11": 1.57,
+       "12": 1.669
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 3.255,
+      "per_seed": {
+       "11": 3.215,
+       "12": 3.279
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.154,
+      "per_seed": {
+       "11": 0.998,
+       "12": 1.3
+      }
+     },
+     "dead_end_share": {
+      "ratio": 1.818,
+      "per_seed": {
+       "11": 1.849,
+       "12": 1.82
+      }
+     },
+     "four_way_share": {
+      "ratio": 1.034,
+      "per_seed": {
+       "11": 1.039,
+       "12": 1.024
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 4.594,
+      "per_seed": {
+       "11": 4.262,
+       "12": 4.86
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 1.704,
+      "per_seed": {
+       "11": 1.817,
+       "12": 1.816
+      }
+     },
+     "psi4": {
+      "ratio": 3.411,
+      "per_seed": {
+       "11": 3.411,
+       "12": 3.369
+      }
+     }
+    },
+    "mixed": {
+     "block_face_m2": {
+      "ratio": 1.367,
+      "per_seed": {
+       "11": 1.356,
+       "12": 1.324
+      }
+     },
+     "block_elongation": {
+      "ratio": 1.086,
+      "per_seed": {
+       "11": 1.26,
+       "12": 1.107
+      }
+     },
+     "segment_length_m": {
+      "ratio": 1.599,
+      "per_seed": {
+       "11": 1.32,
+       "12": 1.413
+      }
+     },
+     "dead_end_length_m": {
+      "ratio": 2.215,
+      "per_seed": {
+       "11": 2.143,
+       "12": 2.06
+      }
+     },
+     "main_cell_face_ha": {
+      "ratio": 1.627,
+      "per_seed": {
+       "11": 1.541,
+       "12": 1.639
+      }
+     },
+     "stem_off_perpendicular_deg": {
+      "ratio": 1.831,
+      "per_seed": {
+       "11": 1.961,
+       "12": 1.903
+      }
+     },
+     "through_deflection_deg": {
+      "ratio": 1.204,
+      "per_seed": {
+       "11": 1.338,
+       "12": 1.207
+      }
+     },
+     "dead_end_share": {
+      "ratio": 2.99,
+      "per_seed": {
+       "11": 3.094,
+       "12": 2.974
+      }
+     },
+     "four_way_share": {
+      "ratio": 0.954,
+      "per_seed": {
+       "11": 0.792,
+       "12": 1.259
+      }
+     },
+     "junctions_per_km2": {
+      "ratio": 3.17,
+      "per_seed": {
+       "11": 3.035,
+       "12": 3.131
+      }
+     },
+     "street_km_per_km2": {
+      "ratio": 1.188,
+      "per_seed": {
+       "11": 1.128,
+       "12": 1.344
+      }
+     },
+     "psi4": {
+      "ratio": 1.432,
+      "per_seed": {
+       "11": 1.516,
+       "12": 1.24
+      }
+     }
+    }
+   },
+   "seed_assignment": [
+    "run.identities"
+   ],
+   "geometric_mean": 1.848,
+   "geometric_mean_per_seed": {
+    "11": 1.84,
+    "12": 1.86
+   }
+  }
  },
- "note": "ratio: as in the validation reports (per town the mean distance over seeds 11 and 12, then the median over towns, over the median spread); per_seed: the median over towns of the distance for that seed alone, over the median spread; elong_p92_5: median over held-out cities of the 92.5% mid-mass level of block elongation; towns_elong_p92_5: the same over the family towns"
+ "analysis_script": "\"\"\"Third-review analyses (raw side): per-seed ratios keyed by seed, block-elongation levels by build,\nand refine's block count against the tile mixture, for the builds O, A, B, C.\nusage: review3_analysis.py OUT_DIR\"\"\"\nimport json, glob, os, sys, collections\nimport numpy as np\n\nR = '/home/cosmosapjw/metroflow_city_morphology_raw_20261207'\nFV = f'{R}/fab_v2'\nBUILDS = {  # name: (commit, validation json, work dir)\n    'O': ('5175fe68', f'{FV}/loto.json', f'{FV}/loto'),\n    'A': ('f8b7d6af', f'{FV}/loto_a.json', f'{FV}/loto_a/e71c73d4ccb22f4d'),\n    'B': ('3b47d067', f'{FV}/loto_r2.json', f'{FV}/loto_r2/698e2109e97c7554'),\n    'C': ('33d716fb', f'{FV}/loto_r3.json', f'{FV}/loto_r3/aa0b1c08e21d688e'),\n}\nFAMS = ['compact', 'finegrain', 'estates', 'gridiron', 'mixed']\nFC = {'compact': ('kr', 'es', 'uy'), 'finegrain': ('jp', 'np', 'tn'), 'estates': ('gb',), 'gridiron': ('us',), 'mixed': ('de', 'nl', 'ee', 'lu', 'fr')}\nSTATS = ['block_face_m2', 'block_elongation', 'segment_length_m', 'dead_end_length_m', 'main_cell_face_ha', 'stem_off_perpendicular_deg',\n         'through_deflection_deg', 'dead_end_share', 'four_way_share', 'junctions_per_km2', 'street_km_per_km2', 'psi4']\nSEEDS = (11, 12)\nfam_of = lambda k: next((f for f, c in FC.items() if k.split('_')[0] in c), None)\nout_dir = sys.argv[1]\nos.makedirs(out_dir, exist_ok=True)\n\n\ndef seeds_of(h, r, work):\n    \"\"\"Seeds whose measured city is in r['generated'], in that order.\"\"\"\n    run = r.get('run') or {}\n    if run.get('identities') is not None:\n        ok = [int(s) for s in run['identities']]\n        how = 'run.identities'\n    else:\n        ok = [s for s in SEEDS if os.path.exists(f'{work}/{h}/fab_{s}.json')]\n        how = 'fab files in the work directory'\n    if len(ok) != len(r['generated']):\n        raise SystemExit(f'{h}: {len(ok)} seeds by {how} but {len(r[\"generated\"])} measured cities')\n    return ok, how\n\n\n# 1. per-seed ratios keyed by seed\nper_seed = {'schema': 'metroflow_fabric_per_seed_ratios_v2',\n            'note': ('ratio: as in the validation reports (per town the mean distance over seeds 11 and 12, then the median over towns, over the median '\n                     'spread); per_seed: the median over towns of the distance of that seed\\'s city alone, over the median spread, each measured city '\n                     'keyed by its seed (from run.identities, or for the build without them from the fab_<seed>.json files of its work directory); '\n                     'geometric_mean: of the 60 ratios (12 statistics, 5 families); version 1 of this file assigned the measured cities to seeds by '\n                     'position, which put seed 12 in place of seed 11 where seed 11 failed'),\n            'builds': {}}\nfor name, (commit, vpath, work) in BUILDS.items():\n    v = json.load(open(vpath))\n    b = {'commit': commit, 'families': {}, 'seed_assignment': set()}\n    logs = {s: [] for s in SEEDS}\n    comb = []\n    for f in FAMS:\n        F = v['families'][f]\n        rows = F['per_town']\n        keyed = {}\n        for h, r in rows.items():\n            ok, how = seeds_of(h, r, work)\n            b['seed_assignment'].add(how)\n            keyed[h] = dict(zip(ok, r['generated']))\n        b['families'][f] = {}\n        for s in STATS:\n            sp = np.median([r['spread'][s] for r in rows.values() if r['spread'][s] is not None])\n            ratio = F['summary'][s]['ratio_generated_to_spread']\n            comb.append(np.log(ratio))\n            ps = {}\n            for seed in SEEDS:\n                g = [keyed[h][seed][s] for h in rows if seed in keyed[h] and keyed[h][seed][s] is not None]\n                ps[str(seed)] = float(np.median(g) / sp) if g else None\n                if ps[str(seed)]:\n                    logs[seed].append(np.log(ps[str(seed)]))\n            b['families'][f][s] = {'ratio': round(ratio, 3), 'per_seed': {k: (round(x, 3) if x else None) for k, x in ps.items()}}\n    b['geometric_mean'] = round(float(np.exp(np.mean(comb))), 3)\n    b['geometric_mean_per_seed'] = {str(s): round(float(np.exp(np.mean(logs[s]))), 3) for s in SEEDS}\n    b['seed_assignment'] = sorted(b['seed_assignment'])\n    per_seed['builds'][name] = b\njson.dump(per_seed, open(f'{out_dir}/per_seed_ratios.json', 'w'), indent=1)\n\n# 2. block elongation, level by level\ntowns = collections.defaultdict(list)\nfor p in glob.glob(f'{R}/osm/fab2/*.json'):\n    t = json.load(open(p))\n    f = fam_of(t['key'])\n    if f:\n        towns[f].append(t['town']['blocks']['face_elong_q'])\nel = {'schema': 'metroflow_fabric_block_elongation_levels_v1',\n      'levels': 'mid-mass levels (k + 0.5) / 20, k = 0..19',\n      'note': ('towns: the median over the family towns of each level; a build: the median over its held-out cities (both seeds) of each level; '\n               'ratio: the block_elongation ratio of the build\\'s validation report; below_towns: the levels at which the build lies below the towns'),\n      'families': {}}\nfor f in FAMS:\n    tq = np.median(np.asarray(towns[f], float), axis=0)\n    e = {'towns': [round(float(x), 3) for x in tq], 'town_count': len(towns[f])}\n    for name, (commit, vpath, work) in BUILDS.items():\n        qs = [json.load(open(p))['town']['blocks']['face_elong_q'] for p in glob.glob(f'{work}/*/fab_*.json') if fam_of(p.split('/')[-2]) == f]\n        gq = np.median(np.asarray(qs, float), axis=0)\n        v = json.load(open(vpath))\n        e[name] = {'commit': commit, 'levels': [round(float(x), 3) for x in gq], 'cities': len(qs),\n                   'ratio': round(v['families'][f]['summary']['block_elongation']['ratio_generated_to_spread'], 3),\n                   'below_towns': [k for k in range(20) if gq[k] < tq[k]]}\n    el['families'][f] = e\njson.dump(el, open(f'{out_dir}/block_elongation_levels.json', 'w'), indent=1)\n\n# 3. blocks made by refine against the tile mixture of its districts (seed 11)\nBUILT_SKIP = {'open', 'forest', 'farm', 'water'}\n\n\ndef shoelace(r):\n    a = np.asarray(r, float)\n    x, y = a[:, 0], a[:, 1]\n    return abs(0.5 * np.sum(x * np.roll(y, -1) - np.roll(x, -1) * y))\n\n\ndef mid_q(x, w, K=20):\n    x, w = np.asarray(x, float), np.asarray(w, float)\n    o = np.argsort(x)\n    x, w = x[o], w[o]\n    c = (np.cumsum(w) - 0.5 * w) / w.sum()\n    return np.interp((np.arange(K) + 0.5) / K, c, x)\n\n\nLV = [0, 4, 9, 14, 18, 19]\ntm = {'schema': 'metroflow_fabric_tile_mixture_v1',\n      'procedure': ('for every held-out city of seed 11: each built district (a zone with a donor tile) is expected to hold, for every tile of its band, '\n                    'its area over the tile\\'s mean block area, weighted by the tile\\'s share of the district\\'s use (the generator\\'s draw); '\n                    'blocks_made_over_expected: blocks made over that expectation, the median over towns; generated_over_mixture: the generated '\n                    'block-area quantiles over those of the expected mixture, the geometric mean over towns, at mid-mass levels 2.5, 22.5, 47.5, '\n                    '72.5, 92.5 and 97.5%; mixture_over_family: the mixture over the family\\'s block-area quantile function. Same procedure as '\n                    'raw scripts/tile_mixture_dir.py'),\n      'levels_pct': [2.5, 22.5, 47.5, 72.5, 92.5, 97.5], 'builds': {}}\nfor name, (commit, vpath, work) in BUILDS.items():\n    acc = collections.defaultdict(lambda: {'rc': [], 'rg': [], 'cnt': []})\n    for d in sorted(glob.glob(work + '/*/')):\n        town = d.rstrip('/').split('/')[-1]\n        f = fam_of(town)\n        try:\n            cal = json.load(open(d + 'calibration.json'))['families'][f]\n            rc = json.load(open(d + 'receipt_11.json'))\n            gen = json.load(open(d + 'fab_11.json'))['town']['blocks']['face_q']\n            zones = rc['zones']\n        except (OSError, KeyError, ValueError):\n            continue\n        area_by = collections.defaultdict(float)\n        got = 0\n        for z in zones:\n            if z['class'] in BUILT_SKIP or not z.get('donor_town'):\n                continue\n            area_by[(min(z['band'], len(cal['tiles_by_band']) - 1), z['class'])] += shoelace(z['ring'])\n            got += z['blocks']\n        xs, ws, expn = [], [], 0.\n        for (b, cls), A in area_by.items():\n            pool = cal['tiles_by_band'][b] or next(p for p in cal['tiles_by_band'] if p)\n            wt = np.array([t['landuse'].get(cls, 0.) for t in pool])\n            wt = wt / wt.sum() if wt.sum() > 0 else np.ones(len(pool)) / len(pool)\n            for t, p in zip(pool, wt):\n                if p <= 0:\n                    continue\n                q = np.asarray(t['face_q'], float)\n                n = A / q.mean()\n                expn += p * n\n                xs.extend(q)\n                ws.extend([p * n / len(q)] * len(q))\n        mix = mid_q(xs, ws)\n        a = acc[f]\n        a['rc'].append(mix / np.asarray(cal['face_q'], float))\n        a['rg'].append(np.asarray(gen, float) / mix)\n        a['cnt'].append(got / expn)\n    res = {'commit': commit, 'families': {}}\n    for f in FAMS:\n        a = acc[f]\n        if not a['cnt']:\n            res['families'][f] = None\n            continue\n        rc_ = np.exp(np.mean(np.log(a['rc']), 0))\n        rg_ = np.exp(np.mean(np.log(a['rg']), 0))\n        res['families'][f] = {'towns': len(a['cnt']), 'blocks_made_over_expected': round(float(np.median(a['cnt'])), 3),\n                              'generated_over_mixture': [round(float(rg_[i]), 3) for i in LV],\n                              'mixture_over_family': [round(float(rc_[i]), 3) for i in LV]}\n    tm['builds'][name] = res\njson.dump(tm, open(f'{out_dir}/block_count_vs_tile_mixture.json', 'w'), indent=1)\n\n# summary\nfor name, b in per_seed['builds'].items():\n    print(name, b['commit'], 'gm', b['geometric_mean'], 'per seed', b['geometric_mean_per_seed'], b['seed_assignment'])\nfor f in ('estates', 'gridiron', 'finegrain'):\n    for s in ('main_cell_face_ha', 'psi4', 'four_way_share', 'block_elongation'):\n        print(f, s, {n: (b['families'][f][s]['ratio'], b['families'][f][s]['per_seed']) for n, b in per_seed['builds'].items()})\nfor f in FAMS:\n    e = el['families'][f]\n    print(f, 'elong ratio', {n: e[n]['ratio'] for n in BUILDS}, 'C below towns at', e['C']['below_towns'])\n    print('  l9/l14/l18/l19 towns', [e['towns'][k] for k in (9, 14, 18, 19)], {n: [e[n]['levels'][k] for k in (9, 14, 18, 19)] for n in BUILDS})\nfor name, r in tm['builds'].items():\n    print(name, {f: (x['blocks_made_over_expected'], x['generated_over_mixture'][2]) if x else None for f, x in r['families'].items()})\n"
 }

@@ -1440,13 +1440,15 @@
   "small_faces_joined": 103,
   "sharp_corners_opened": 336,
   "districts_with_family_lists": 246,
-  "dead_ends_with_family_lengths": 0,
-  "districts_tiles_from_another_band": 0,
-  "main_cells_from_family_areas": 0,
-  "districts_use_defaulted": 0,
-  "districts_tile_drawn_uniformly": 0,
+  "dead_ends_with_family_lengths": null,
+  "districts_tiles_from_another_band": null,
+  "main_cells_from_family_areas": null,
+  "main_cells_left_uncut": null,
+  "districts_use_defaulted": null,
+  "districts_tile_drawn_uniformly": null,
   "corridor_access_streets": 1574,
   "corridor_streets_into_unbuilt_land": 1451
  },
- "provenance_note": "binary fab_v2/bin_a, built from the working tree later committed as f8b7d6af (built before the commit; the git revision recorded below is the HEAD at run time, 5175fe68, with uncommitted changes). A fresh build of f8b7d6af reproduces the city identities of 46 of 46 sweep cities of this binary."
+ "provenance_note": "binary fab_v2/bin_a, built from the working tree later committed as f8b7d6af (built before the commit; the git revision recorded below is the HEAD at run time, 5175fe68, with uncommitted changes). A fresh build of f8b7d6af reproduces the city identities of 46 of 46 sweep cities of this binary. fab_v2/bin_f8b7d6af, built from `git archive f8b7d6af` in a scratch tree (raw scripts/check_f8b7.sh, logs/f8b7_build.log), has the same SHA-256 as bin_a (0f710415674230dc...).",
+ "counters_note": "a counter that the source of f8b7d6af does not have is null; districts_with_family_lists there counted the districts given any list of their family, dead-end lengths included (33d716fb counts dead-end lengths per dead end laid)"
 }

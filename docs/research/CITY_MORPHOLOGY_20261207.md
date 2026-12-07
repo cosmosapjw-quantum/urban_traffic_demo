@@ -864,6 +864,8 @@ python tools/research/fabric_validation_figure.py OUT.json FIG.png results/city_
 
 ### 10.10 Second independent review (2026-12-08)
 
+*Corrected in §10.11.*
+
 A second review of the same kind (range `5175fe68..71e859b2`) found no blocker, five important and
 nine minor issues. The build `33d716fb` acts on them, and this section corrects §10.9 where it
 said more than the files show.
@@ -989,3 +991,100 @@ zones was rebuilt for this city (`gui/fabric_compact_spatial_zones_33d716fb.html
 `fabric_compact_spatial_zones_33d716fb_0800.png`).
 
 Tests at `33d716fb`: lib 530 passed, 8 ignored (12 for `atlas_fabric`); frontend 42 passed, 3 skipped.
+
+### 10.11 Third independent review (2026-12-08)
+
+A third review (range `71e859b2..138c4fe6`) found no blocker, three important and ten minor
+issues. Commit `634673e7` acts on those in the code and in the validation script; this section
+corrects §10.10 where it said more than the files show. City identities do not change: the 46
+sweep cities of `33d716fb`, the flagship among them, come out the same
+(`fabric_v2/sweep_audit_634673e7.json`), and the held-out validation of the estates family gives
+the same identities and the same ratios (`fabric_v2/validation_holdout_estates_634673e7.json`). The
+results of §10.10 therefore hold for `634673e7`, with the corrections below.
+
+1. **Block elongation got worse, not back.** §10.10 judged the fix of the slabs on the 92.5% level
+   alone. Level by level (`fabric_v2/block_elongation_levels.json`), the blocks of `33d716fb` are
+   less elongated than the towns' at 16 to 19 of the 20 levels in every family; at the 47.5% level
+   they reach 1.68-1.75 where the towns reach 1.77-2.16. The fix brought the 92.5% level near the
+   towns' in four families (compact 3.95 against 3.94, fine-grain 4.03 against 3.94, estates 4.00
+   against 3.79, gridiron 4.41 against 4.47; mixed 3.99 against 4.39), while the validation ratio of
+   block elongation rose from `3b47d067` in four families: compact 1.15 to 1.21, fine-grain 1.28 to
+   1.36, gridiron 1.65 to 1.98 and mixed 1.02 to 1.09 (estates 1.38 to 1.34). Against `5175fe68`,
+   before the reviews, it is higher in the same four families (1.04, 1.01, 1.81 and 1.01 then; estates
+   1.45). The rises came with `f8b7d6af` (the fixes of the first review, the squaring through the
+   cut point among them) and with `33d716fb`, for fine-grain also with `3b47d067`; the measurements
+   do not say which rule causes them. Block shape is recorded as an open gap of its own.
+2. **Refine's excess blocks came back.** Blocks made per block expected from the tile mixture of the
+   districts (seed 11, median over the held-out towns; `fabric_v2/block_count_vs_tile_mixture.json`):
+   1.05-1.18 at `5175fe68`, 1.12-1.24 at `f8b7d6af`, 1.04-1.13 at `3b47d067` and 1.09-1.24 at
+   `33d716fb`. Repair 2 had lowered the excess and the fix of the slabs gave most of it back.
+   §10.10 gave 1.09-1.24 without the earlier builds and called the count rule of `plan_row` a likely
+   mechanism; no ablation was run, so no mechanism is named here. Two candidates stay open: that
+   count rule, and the strip cut, which plans the strip and the rest of its cell afresh and drops
+   the cell's other planned blocks (`33d716fb` made it reachable for every planned piece of a cell
+   that is not a row). The block-size gap stays open after two repairs.
+3. **Undeclared rules and an uncounted fallback.** The module doc said that the planned blocks are
+   dealt after every cut; a strip cut plans afresh, and the doc now says so. A main-road cut that
+   fails left a district larger than the sqrt 2 rule allows without a count; it is counted now
+   (`main_cells_left_uncut`, 0 in the 46 sweep cities). A table with fewer than three lists of tiles
+   took the last band without a count; it is refused now (a test). The rules the review found
+   undeclared are declared in the module doc: the smallest block (520 m2) and district (12,000 m2),
+   the lot bounds (up to 18 ha, at most 200 corners), the network frame 75 m inside the map, the
+   centre set by the terrain with its 180 m clearing, the arm rules (the most nearly opposite pair
+   first; further arms leaving the nearer arm j / 2 + 1 drawn main-road lengths from the centre;
+   straight fallbacks; steps of at least `SHORT` + 1 m; turns back towards the bearing), the
+   bounds of a row (at most half its cell deep, only in a cell larger than twice the smallest
+   piece), the spacing of dead ends (`TIP` + 1 m) and of corridor breaks. §10.10 and the SSOT said
+   that the remaining engine numbers are declared; what holds is that the numbers the reviews found
+   are declared.
+
+Minor findings:
+
+- per-seed ratios: the first version of `per_seed_ratios.json` assigned the measured cities to
+  seeds by position, which put seed 12 in place of seed 11 where seed 11 failed. Keyed by seed, the
+  table of §10.10 changes in three places: `5175fe68` fine-grain block elongation (0.96, 1.03),
+  `3b47d067` gridiron grid order (3.325, 3.333) and gridiron four-way share (1.10, 1.17). The
+  geometric means of the two seeds lie 0.01-0.08 apart (1.77 and 1.85 at `5175fe68`, 1.82 and 1.83
+  at `f8b7d6af`, 1.79 and 1.84 at `3b47d067`, 1.84 and 1.86 at `33d716fb`), not 0.00-0.07. The
+  conclusions drawn from the table stand;
+- "median": the "median block 0.72-0.89 of the town's" and the "median block 0.81-0.90 of the
+  mixture's" of §10.10 are the 47.5% level of block area, a geometric mean over the cities and over
+  the towns, as is the "중앙값" of the SSOT entry;
+- numbers without a committed source: the tile-mixture figures are now in
+  `block_count_vs_tile_mixture.json`. The save time of the restart check (43,200 s) is an argument
+  of the raw-side pipeline script (`grown_flagship.sh`) and does not appear in the committed
+  `restart.log`, which records the equal final states. "The limits hold with a wide margin": the
+  runs took 47.5-100.4 s and at most 164 MiB, under `prlimit --as=8589934592` and a 7,200 s
+  `timeout` in the raw-side run scripts, against the design targets stated at the top of this report;
+- claims beyond the files: the two snapshot refusals (de_tuebingen and ee_tartu, seed 11) record
+  only the bound on road groups, not that the cities are large; "typically left where a street was
+  continued" was not traced and is withdrawn; without forks the median stem angle of the
+  `3b47d067` cities is higher in all five families, by 0.25-1.35 degrees (4 cities each), so forks
+  lower it slightly rather than adding nothing;
+- the trace: its share of blocks that finish as one planned block (99.89-99.96%) is close to 100%
+  by construction, since `deal` scales each plan to the pieces actually cut; it confirms the code
+  path, not that blocks follow their draws, and it traces `33d716fb`, not repair 2. The SSOT's
+  "생성 10.1-15.4°" is a number of `3b47d067`;
+- `main_cells_from_family_areas` also counted draws for cells that were finished or beyond the
+  reach; it now counts the draws that decide a cell (zero on the compiled table either way). Every
+  fallback and failure counter is now written to the receipt, zero included;
+- `sweep_audit_f8b7d6af.json` gave zero for five counters that the source of `f8b7d6af` does not
+  have; they are null now, with a note that `districts_with_family_lists` counted differently there;
+- `fabric_validate.py`: a stale city is reported, not replaced (as designed); a measurement without
+  its city crashed the run and is now made again with the city (files left without their city are
+  renamed `*.orphan`; nothing is deleted); the receipt's identity is compared with the city's; a
+  calibration is reused only when it leaves out the held-out town; the numpy and scipy versions are
+  in the key and the provenance. These paths were exercised on the estates run: a second run reuses
+  every file; a missing city is made again with the same identity and the same measurement; an
+  altered receipt and a calibration for another town are refused;
+- RSS: the flagship's peak RSS is 162.5, 163.0 and 163.9 MiB (`peak_rss_bytes` of the run
+  summaries); §10.10 printed them truncated and labelled MB;
+- `f8b7d6af`: `bin_f8b7d6af`, built from `git archive f8b7d6af` in a scratch tree, has the same
+  SHA-256 as `bin_a`, which is stronger than the 46 equal identities; the note in
+  `sweep_audit_f8b7d6af.json` says so.
+
+Open after three reviews: the block-size gap (1.54-2.61 times the blocks per km2; two repairs made),
+the block-shape gap above, the stem angle (5-10 degrees above the towns, unexplained), estates as
+the weakest family, and the corridor and snapshot refusals of some mixed cities.
+
+Tests at `634673e7`: lib 530 passed, 8 ignored (12 for `atlas_fabric`); frontend 42 passed, 3 skipped.
