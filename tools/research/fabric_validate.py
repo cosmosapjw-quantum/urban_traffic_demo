@@ -18,12 +18,14 @@ the absolute difference of a scalar. Per band of r / R the same for block areas.
 are not read here; only the v2 fingerprints (aggregates) and generated cities.
 
 Provenance: generated files are kept under WORK_DIR/<key>/, where the key hashes the generator
-binary, the fingerprints and the two measuring scripts, so a rerun never takes outputs of another
-generator for its own. The report records the git revision, those hashes, the table hash and the
+binary, the fingerprints, the measuring scripts and the modules they import, the terrain, the size
+and the population, so a rerun never takes outputs of another generator or request for its own; a
+city is reused only when its receipt names the requested terrain, seed, population and table. The report records the git revision, those hashes, the table hash and the
 identities of every held-out run, and every failed step with the end of its log. The design of the
 generator was settled while looking at results on these same towns: the leave-one-town-out ratio
 tests the calibration of a town it did not see, not the design.
 """
+import datetime
 import hashlib
 import json
 import os
@@ -147,9 +149,27 @@ def tail(path, n=12):
 
 
 def git_state():
+    """HEAD when the validation runs (not necessarily the binary's source: compare its commit time
+    with the binary's modification time; the binary hash is the identity)."""
     rev = subprocess.run(["git", "-C", WT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    when = subprocess.run(["git", "-C", WT, "log", "-1", "--format=%cI"], capture_output=True, text=True).stdout.strip()
     dirty = subprocess.run(["git", "-C", WT, "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True).stdout.strip()
-    return {"revision": rev, "uncommitted_changes": bool(dirty)}
+    return {"revision": rev, "commit_time": when, "uncommitted_changes_to_tracked_files": bool(dirty)}
+
+
+def stale(rec, terrain, seed, population, table_sha):
+    """Why an existing receipt does not answer the request (None when it does)."""
+    try:
+        r = json.load(open(rec))
+    except (OSError, ValueError) as e:
+        return f"unreadable receipt: {e}"
+    want = {"terrain": terrain, "seed": seed, "population": population}
+    for k, v in want.items():
+        if r.get(k) != v:
+            return f"receipt {k} {r.get(k)!r} is not {v!r}"
+    if r.get("calibration", {}).get("sha256") != table_sha:
+        return "receipt table hash differs from the table"
+    return None
 
 
 def one(job):
@@ -167,8 +187,14 @@ def one(job):
             failures.append({"step": "calibrate", "returncode": rc, "log_tail": tail(log)})
             return held, [], None, {}, failures
     made, identities = [], {}
+    table_sha = sha256_file(cal)
     for seed in seeds:
         city, rec, fab = (os.path.join(d, f"{x}_{seed}.json") for x in ("city", "receipt", "fab"))
+        if os.path.exists(city):
+            why = stale(rec, terrain, seed, population, table_sha)
+            if why:
+                failures.append({"step": "reuse", "seed": seed, "returncode": None, "log_tail": [why]})
+                continue
         if not os.path.exists(fab):
             if not os.path.exists(city):
                 rc = run([binary, "generate-with", cal, f"fabric-{family}", terrain, "12000", str(seed), str(population), city, rec], log)
@@ -181,7 +207,7 @@ def one(job):
                 continue
         identities[str(seed)] = json.load(open(city)).get("identity")
         made.append(json.load(open(fab))["town"])
-    return held, made, sha256_file(cal), identities, failures
+    return held, made, table_sha, identities, failures
 
 
 def main(argv):
@@ -198,10 +224,12 @@ def main(argv):
             if f.get("schema") == "metroflow_street_fabric_v2" and fc.family_of(f["key"]):
                 fabs[f["key"]] = f
                 digest.update(name.encode() + bytes.fromhex(sha256_file(path)))
-    scripts = {x: sha256_file(os.path.join(HERE, x)) for x in ("fabric_calibration.py", "street_fabric_v2.py")}
-    provenance = {"git": git_state(), "binary": binary, "binary_sha256": sha256_file(binary), "fingerprints_sha256": digest.hexdigest(),
-                  "scripts_sha256": scripts, "python": platform.python_version()}
-    key = hashlib.sha256(json.dumps([provenance["binary_sha256"], provenance["fingerprints_sha256"], scripts], sort_keys=True).encode()).hexdigest()[:16]
+    scripts = {x: sha256_file(os.path.join(HERE, x)) for x in ("fabric_calibration.py", "street_fabric_v2.py", "street_fabric.py")}
+    provenance = {"git": git_state(), "binary": binary, "binary_sha256": sha256_file(binary),
+                  "binary_mtime": datetime.datetime.fromtimestamp(os.path.getmtime(binary)).astimezone().isoformat(timespec="seconds"),
+                  "fingerprints_sha256": digest.hexdigest(), "scripts_sha256": scripts, "python": platform.python_version()}
+    key = hashlib.sha256(json.dumps([provenance["binary_sha256"], provenance["fingerprints_sha256"], scripts, terrain, population, 12000],
+                                    sort_keys=True).encode()).hexdigest()[:16]
     provenance["cache_key"] = key
     families = opt.get("families", ",".join(fc.FAMILIES)).split(",")
     work = os.path.join(work, key)

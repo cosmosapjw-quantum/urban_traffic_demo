@@ -11,9 +11,13 @@
 //!    r = R (R: radius of a disc with the town's footprint at the family's density); an arm is a
 //!    walk whose steps are main-road segment lengths and whose turns are through deflections at
 //!    junctions, both drawn from the family's distributions;
-//! 2. main roads cut the cells of the arms until each is no larger than a main-road cell drawn
-//!    for its band of r / R from the family's face-equivalent main-cell areas, by the rule of
-//!    step 4 with main-cell elongations;
+//! 2. main roads cut the cells of the arms until each is no larger than sqrt 2 times a main-road
+//!    cell drawn for its band of r / R from the family's face-equivalent main-cell areas: a cell
+//!    wider than the long side of a drawn cell (with a drawn main-cell elongation) first gets a
+//!    main road along its long side, a row that keeps the draw until its first cell is cut;
+//!    otherwise a cell of the drawn area is peeled, or the cell is halved where the draw is half
+//!    of it or more; a piece within the octave (a factor of sqrt 2) of the draw is a main-road
+//!    cell at once; every other piece draws again;
 //! 3. every district draws a dominant land use for its band (water excepted: the terrain owns
 //!    water), then a donor tile of its band, each
 //!    tile weighted by its share of that use; the tile gives the district its block size and
@@ -29,8 +33,9 @@
 //!    side that far in: a row, planned the same way from that first block, and only peeled; else
 //!    the first planned block is peeled across the long side of the cell. After every cut the
 //!    planned blocks are dealt to the two pieces, to the peeled piece as many as come closest (in
-//!    ratio) to its area, each share scaled to its piece, so a row ends on a planned block and
-//!    never on a leftover; a
+//!    ratio) to its area, each share scaled to its piece, and keeps the row status of the cell
+//!    (a piece of a cell that is not a row may still lay a row); a row ends on a planned block,
+//!    and only a cell whose cut fails keeps several planned blocks as one; a
 //!    street that ends on the cell is continued instead (a four-way junction) while the
 //!    district's share of four-way junctions is below the tile's; every street is squared to the
 //!    two sides it crosses, then deviates by a drawn stem angle and bends to a drawn sinuosity;
@@ -50,11 +55,18 @@
 //! original zoning, the smallest developable lot (600 m2, 9 m mean width), the share of housing
 //! capacity in use (0.75) and the job densities of the grown generator; and the frozen gate of
 //! the PRD, which every emitted city passes. Also declared: the reach of the town, 2.3 R + 500 m,
-//! beyond which cells stay open land; arm bearings spread uniformly within k equal sectors; the
-//! octave (a factor of sqrt 2) within which a cut piece or a continued street counts as the drawn
-//! block where a street is continued; five tries for each dead end; and the family's axis alignment (the share of its tiles
-//! whose street axis follows the town's) used as the probability that a district takes the
-//! town's axis.
+//! beyond which cells stay open land; at least two arms, their bearings uniform within k equal
+//! sectors, each walked out to 1.6 L and started from the cell found 40 m along its bearing; the
+//! main-road rule of step 2 (stop at sqrt 2 times the draw, a piece within the octave of the draw
+//! is a main-road cell); the octave within which a continued street counts as the planned block;
+//! a new face at least 7 m wide on average (twice its area over its perimeter, the engine's
+//! admissibility rule); five tries for each dead end, placed on an edge at least 2 SNAP + 8 m long,
+//! at least SNAP + 3 m from its ends, and at least SHORT + 3 m long; four passes of corridor breaks;
+//! and the family's axis alignment (the share of its tiles whose street axis follows the town's)
+//! used as the probability that a district takes the town's axis (never, for a table without
+//! it). Fallbacks are counted in the ledger: a band without tiles takes the first band with tiles,
+//! a band without main-cell areas the family's areas, a band without district uses residential,
+//! and a district whose use no tile of its band holds a tile drawn uniformly.
 use crate::{
     atlas_grow::{
         add, dir, dot, extents, frame_of, inside, line_angle, point_segment, ray_hit, rotate, segment_segment, sub, unit_of, District, End, Fabric, Mesh, Rng,
@@ -174,25 +186,23 @@ pub(crate) fn calibration(text: &str) -> CoreResult<Calibration> {
     Ok(c)
 }
 
-/// A tile with every empty list replaced by the family's; true where a list the tile draws from
-/// was replaced (dead-end lengths are drawn only where the tile has dead ends).
-fn completed(t: &Tile, fam: &Family) -> (Tile, bool) {
+/// A tile with every empty list replaced by the family's; whether one of its block and street
+/// lists was replaced, and whether its dead-end lengths were (the ledger counts the dead ends laid
+/// with family lengths, where they are drawn).
+fn completed(t: &Tile, fam: &Family) -> (Tile, bool, bool) {
     let mut t = t.clone();
-    let mut filled = false;
-    let dead_ends = t.dead_ends_per_km2 > 0.;
-    for (mine, family, drawn) in [
-        (&mut t.face_q, &fam.face_q, true),
-        (&mut t.face_elong_q, &fam.face_elong_q, true),
-        (&mut t.stem_q, &fam.stem_q, true),
-        (&mut t.sinuosity_q, &fam.sinuosity_q, true),
-        (&mut t.dead_end_length_q, &fam.dead_end_length_q, dead_ends),
-    ] {
+    let mut lists = false;
+    for (mine, family) in [(&mut t.face_q, &fam.face_q), (&mut t.face_elong_q, &fam.face_elong_q), (&mut t.stem_q, &fam.stem_q), (&mut t.sinuosity_q, &fam.sinuosity_q)] {
         if mine.is_empty() {
             mine.clone_from(family);
-            filled |= drawn;
+            lists = true;
         }
     }
-    (t, filled)
+    let lengths = t.dead_end_length_q.is_empty();
+    if lengths {
+        t.dead_end_length_q.clone_from(&fam.dead_end_length_q);
+    }
+    (t, lists, lengths)
 }
 
 /// Value at level `u` (0..1) of a quantile function given at the mid-mass levels (k + 1/2) / K:
@@ -542,8 +552,11 @@ fn refine(mesh: &mut Mesh, start: usize, alpha: f64, tile: &Tile, fam: &Family, 
                 continue;
             }
             (plan_row(area, t, q, rng), e)
-        } else {
+        } else if row {
             (plan, 1.)
+        } else {
+            // a piece of a cell that is not a row keeps its plan and may still lay a row
+            (plan, draw(&tile.face_elong_q, rng.unit(), true).max(1.))
         };
         if plan.len() <= 1 {
             done.push(c);
@@ -570,12 +583,13 @@ fn refine(mesh: &mut Mesh, start: usize, alpha: f64, tile: &Tile, fam: &Family, 
                     stack.push((s, rows, true));
                     continue;
                 }
-                // the peeled piece is the one nearer the first planned block; a planned cell is a row
+                // the peeled piece is the one nearer the first planned block; both pieces keep the
+                // row status of the cell (a row is only peeled; a piece of another cell may lay a row)
                 let (pa, pb) = (mesh.area(a).abs(), mesh.area(b).abs());
                 let (near, other) = if (pa / target).ln().abs() <= (pb / target).ln().abs() { (a, b) } else { (b, a) };
                 let (mine, rest) = deal(&plan, mesh.area(near).abs(), mesh.area(other).abs());
-                stack.push((other, rest, true));
-                stack.push((near, mine, true));
+                stack.push((other, rest, row));
+                stack.push((near, mine, row));
             }
             None => {
                 *failed += 1;
@@ -1112,7 +1126,11 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
         let near = if inside(&ps, c0) { 0. } else { (0..ps.len()).map(|i| point_segment(c0, ps[i], ps[(i + 1) % ps.len()])).fold(f64::INFINITY, f64::min) };
         let outside = near > reach;
         let b = band_of(x, &cal.bands);
-        let q = fam.main_cell_face_ha_by_band.get(b).filter(|q| !q.is_empty()).unwrap_or(&fam.main_cell_face_ha_q);
+        let by_band = fam.main_cell_face_ha_by_band.get(b).filter(|q| !q.is_empty());
+        if by_band.is_none() && kept.is_none() {
+            *ledger.entry("main_cells_from_family_areas").or_default() += 1;
+        }
+        let q = by_band.unwrap_or(&fam.main_cell_face_ha_q);
         let (goal, elong) = kept.unwrap_or_else(|| {
             let g = 1e4 * draw(q, rng.unit(), true);
             // without measured main-cell shapes a main road only peels
@@ -1138,7 +1156,13 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
         let class = if outside || (blocked(mid) && ps.iter().all(|&p| blocked(p))) {
             "open"
         } else {
-            fam.district_use_by_band.get(b).map(|s| s.iter().filter(|x| x.0 != "water").map(|(k, v)| (k.clone(), *v)).collect::<BTreeMap<String, f64>>()).and_then(|s| pick(&s, &mut rng).map(class_name)).unwrap_or("residential")
+            match fam.district_use_by_band.get(b).map(|s| s.iter().filter(|x| x.0 != "water").map(|(k, v)| (k.clone(), *v)).collect::<BTreeMap<String, f64>>()).and_then(|s| pick(&s, &mut rng).map(class_name)) {
+                Some(u) => u,
+                None => {
+                    *ledger.entry("districts_use_defaulted").or_default() += 1;
+                    "residential"
+                }
+            }
         };
         mesh.cells[c].district = districts.len() as u32;
         mesh.cells[c].frame = if rng.unit() < fam.axis_alignment.unwrap_or(0.) { rot } else { frame_of(&ps) };
@@ -1147,7 +1171,7 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
     }
     ledger.insert("districts", districts.len());
     // 3. blocks, land use, dead ends; a tile's empty lists are the family's
-    let tiles: Vec<Vec<(Tile, bool)>> = fam.tiles_by_band.iter().map(|b| b.iter().map(|t| completed(t, fam)).collect()).collect();
+    let tiles: Vec<Vec<(Tile, bool, bool)>> = fam.tiles_by_band.iter().map(|b| b.iter().map(|t| completed(t, fam)).collect()).collect();
     let mut blocks: Vec<(usize, &'static str, usize)> = vec![];
     let mut zones: Vec<Zone> = vec![];
     let (mut dead, mut beyond, mut fours, mut failed) = (0usize, 0usize, 0usize, 0usize);
@@ -1159,11 +1183,19 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
             continue;
         }
         let pool = &tiles[b.min(tiles.len() - 1)];
-        let pool: &Vec<(Tile, bool)> = if pool.is_empty() { tiles.iter().find(|x| !x.is_empty()).ok_or_else(|| bad("calibration without tiles"))? } else { pool };
+        let pool: &Vec<(Tile, bool, bool)> = if pool.is_empty() {
+            *ledger.entry("districts_tiles_from_another_band").or_default() += 1;
+            tiles.iter().find(|x| !x.is_empty()).ok_or_else(|| bad("calibration without tiles"))?
+        } else {
+            pool
+        };
         // a tile is chosen with weight equal to its share of the district's land use
-        let weight = |t: &(Tile, bool)| t.0.landuse.get(class).copied().unwrap_or(0.);
+        let weight = |t: &(Tile, bool, bool)| t.0.landuse.get(class).copied().unwrap_or(0.);
         let total: f64 = pool.iter().map(weight).sum();
-        let (tile, filled) = if total > 0. {
+        if !(total > 0.) {
+            *ledger.entry("districts_tile_drawn_uniformly").or_default() += 1;
+        }
+        let (tile, lists, lengths) = if total > 0. {
             let mut u = rng.unit() * total;
             let mut chosen = &pool[pool.len() - 1];
             for t in pool {
@@ -1178,7 +1210,7 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
         } else {
             &pool[(rng.unit() * pool.len() as f64) as usize % pool.len()]
         };
-        if *filled {
+        if *lists {
             *ledger.entry("districts_with_family_lists").or_default() += 1;
         }
         let alpha = mesh.cells[c].frame;
@@ -1197,6 +1229,9 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
         let count = tile.dead_ends_per_km2 * hectares / 100.;
         let count = count.floor() as usize + (rng.unit() < count.fract()) as usize;
         let (m, n) = dead_ends(&mut mesh, &built_cells, count, tile, fam, (t3, t4), &mut rng);
+        if *lengths {
+            *ledger.entry("dead_ends_with_family_lengths").or_default() += m;
+        }
         dead += m;
         beyond += n;
         fours += t4;
@@ -1543,15 +1578,11 @@ mod tests {
         let mut t = fam.tiles_by_band.iter().flatten().next().unwrap().clone();
         t.dead_end_length_q.clear();
         t.dead_ends_per_km2 = 0.;
-        let (done, filled) = completed(&t, fam);
-        assert!(!filled, "lengths a tile without dead ends never draws are not counted");
+        let (done, lists, lengths) = completed(&t, fam);
+        assert!(!lists && lengths);
         assert_eq!(done.dead_end_length_q, fam.dead_end_length_q);
-        t.dead_ends_per_km2 = 12.;
-        let (done, filled) = completed(&t, fam);
-        assert!(filled);
-        assert_eq!(done.dead_end_length_q, fam.dead_end_length_q);
-        let (again, refilled) = completed(&done, fam);
-        assert!(!refilled && again.face_q == done.face_q);
+        let (again, lists, lengths) = completed(&done, fam);
+        assert!(!lists && !lengths && again.face_q == done.face_q);
         // a tile may lack a list only where its family has it, and a family needs its own lists
         let mut v: serde_json::Value = serde_json::from_str(CALIBRATION).unwrap();
         v["families"]["compact"]["tiles_by_band"][0][0]["sinuosity_q"] = serde_json::json!([]);
@@ -1582,6 +1613,39 @@ mod tests {
         // never all to one piece
         let (mine, rest) = deal(&[1000., 1000.], 1990., 10.);
         assert_eq!((mine.len(), rest.len()), (1, 1));
+        // the count is the one whose sum is closest in ratio: 3 x 1000 for 3400 m2, 4 x 1000 for 3600
+        let flat = [1000., 1000.];
+        let three = plan_row(3400., 1000., &flat, &mut rng);
+        assert!(three.len() == 3 && three.iter().all(|&x| (x - 3400. / 3.).abs() < 1e-9));
+        let four = plan_row(3600., 1000., &flat, &mut rng);
+        assert!(four.len() == 4 && four.iter().all(|&x| (x - 900.).abs() < 1e-9));
+    }
+
+    #[test]
+    fn a_refined_district_keeps_its_blocks_compact() {
+        // a sanity bound on the planned refine: six square districts of 700 m cut with compact
+        // tiles keep their blocks compact (elongation from extents along the frame); the slab
+        // regression of the second review shows in held-out cities, not in this setting
+        let cal = calibration(CALIBRATION).unwrap();
+        let fam = &cal.families["compact"];
+        let mut all = vec![];
+        for (k, t) in fam.tiles_by_band[0].iter().take(6).enumerate() {
+            let (tile, _, _) = completed(t, fam);
+            let mut mesh = Mesh::new(700., 0., 3 + k as u64);
+            let mut rng = Rng::new(3 + k as u64, 1);
+            let (mut done, mut failed) = (vec![], 0usize);
+            refine(&mut mesh, 0, 0., &tile, fam, &mut rng, &mut done, &mut failed);
+            for &c in &done {
+                let ps = mesh.pts(c);
+                let e = extents(&ps, centroid(&ps, shoelace(&ps)), 0.);
+                let (u, v) = (e[1] - e[0], e[3] - e[2]);
+                all.push(u.max(v) / u.min(v));
+            }
+        }
+        all.sort_by(|a, b| a.total_cmp(b));
+        let p = |f: f64| all[((all.len() - 1) as f64 * f) as usize];
+        eprintln!("ELONG n {} p50 {:.2} p90 {:.2} p99 {:.2} max {:.2}", all.len(), p(0.5), p(0.9), p(0.99), all[all.len() - 1]);
+        assert!(p(0.9) < 3.5 && p(0.99) < 8., "elongation p90 {} p99 {}", p(0.9), p(0.99));
     }
 
     #[test]

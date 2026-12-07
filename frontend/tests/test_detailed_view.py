@@ -111,3 +111,17 @@ class CityZoneTests(unittest.TestCase):
         for spatial in ({}, {"city_identity": "other"}):
             with self.assertRaises(ValueError):
                 _city_layer(spatial, self.city(), None)
+
+class CityOptionRefusalTests(unittest.TestCase):
+    """--city and --zones are refused where no view would use them."""
+
+    def test_stream_and_zones_without_city_are_refused(self):
+        import contextlib
+        import io
+        from metroflow_frontend.__main__ import main
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(main(["-", "--stream", "--city", "city.json"]), 2)
+        self.assertIn("--city and --zones", err.getvalue())
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(main(["view.json", "--zones", "receipt.json"]), 2)
+        self.assertIn("--zones needs --city", err.getvalue())

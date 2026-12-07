@@ -35,6 +35,8 @@ def main(argv=None):
         if args.stream:
             if args.sha256 or args.time_replay or args.time_replay_sha256 or args.compare or args.compare_sha256:
                 raise ValueError("--stream accepts a native JSONL path or stdin, not receipt-hash or replay options")
+            if args.city or args.zones:
+                raise ValueError("--city and --zones apply to HTML views only")
             if args.receipt == "-":
                 display_stream(sys.stdin.buffer, sys.stdout)
             else:
