@@ -1043,7 +1043,8 @@ pub(crate) struct Finish<'a> {
 pub(crate) struct Finished {
     pub value: Value,
     pub outside: usize,
-    /// Sections kept beyond the footprint: roads out of town, then corridor breaks.
+    /// Sections kept beyond the footprint: main roads that leave it, then corridor breaks
+    /// (leaving local streets, or streets of any class across an undeveloped hole).
     pub exits: [usize; 2],
     pub footprint_faces: usize,
     pub upgraded: usize,
@@ -1057,16 +1058,18 @@ pub(crate) struct Finished {
     pub housing: u64,
     pub jobs: u64,
 }
-/// Streets that left the footprint (state 4) and keep their first section, as roads out of
-/// town. Pruning turns the junctions where such streets met the footprint into bends, so the
-/// edge of a town would otherwise be ringed by long junction-free segments. Every main road
-/// that leaves keeps its first section; then, while a junction-free surface segment of the
-/// footprint is longer than 800 m (the frozen corridor rule), the leaving local street
-/// nearest to the middle of that segment keeps its first section too, or a pruned street of
-/// at most 400 m that crosses an undeveloped hole between two footprint nodes is kept. A kept
-/// leaving section never shares its outer end with another one; a kept crossing street splits
-/// a face outside the footprint, which becomes open space. Returns the kept main sections and
-/// the kept local sections.
+/// Streets that left the footprint (state 4) and keep their first section. Pruning turns the
+/// junctions where such streets met the footprint into bends, so the edge of a town would
+/// otherwise be ringed by long junction-free segments. "Leaving" means one end on the
+/// footprint: a road out of town, and also a road into an undeveloped hole inside the town,
+/// whose open-space block then holds the kept section as a spur of its boundary. Every main
+/// road that leaves keeps its first section; then, while a junction-free surface segment of
+/// the footprint is longer than 800 m planar (the frozen corridor rule measures along the
+/// ground), the leaving local street nearest to the middle of that segment keeps its first
+/// section too, or a pruned street of any class and at most 400 m that crosses an undeveloped
+/// hole between two footprint nodes is kept. Of two leaving sections with one outer end only
+/// the first is kept; a kept crossing street splits a face outside the footprint, which
+/// becomes open space. Returns the kept main sections and the kept corridor breaks.
 fn exits(xy: &[Point], edges: &mut [Edge]) -> [usize; 2] {
     let mut inside = vec![false; xy.len()];
     for e in edges.iter().filter(|e| e.state == 0) {
