@@ -1289,6 +1289,8 @@ Tests: the eight tests of the ablation tool and the six of the validation script
 
 ### 10.15 Second review of the ablation round (2026-12-08)
 
+*Corrected in §10.16.*
+
 A second review (range `75510586..b66509cd`, read and run only) found no blocker, one important
 and two minor issues, and four nits. It reran the tool (byte-identical to the committed file),
 found every earlier value unchanged by the rerun of §10.14, and checked the numbers of §10.14
@@ -1326,3 +1328,43 @@ and that every traced tile mean is the mean of a tile of the district's band fro
 §10.13 only up to §10.14.
 
 Tests: the eleven tests of the ablation tool and the six of the validation script pass.
+
+### 10.16 Third review of the ablation round (2026-12-08)
+
+A third review (range `b66509cd..da9073d1`, read and run only) found no blocker and no
+important issue, three minor issues and four nits. It reran the tool (byte-identical to the
+committed file), confirmed that the trace lists the districts in the order refine takes them, and
+checked the numbers of §10.15. Commit `f118f372` acts on the findings in the tool and its tests;
+this section corrects §10.15. No number of §10.13, §10.14 or §10.15 changes.
+
+1. **Both callers of the fork (minor).** `Mesh::fork` is called by refine's cuts and also by the
+   dead ends laid after each district's refine (`dead_ends` in `atlas_fabric.rs`, with
+   probability 1), before the next district is planned. A dead end on a district's boundary
+   therefore gives area to the neighbour as well; how the moved area divides between the two
+   callers was not measured, and an ablation of the fork would have to cover both. A fork moves its
+   junction only where the move is at least 1.5 m and the clearance, simplicity and guard tests
+   pass: it may move it, not always.
+2. **Two yardsticks for `nostrip` (minor).** §10.15 item 1 changed the yardstick rather than
+   corrected §10.14 item 2. On the plan-time areas `nostrip` keeps 0-3% (§10.14); on the ring areas
+   it keeps 1.5-4.9% where `both` keeps 0.6-1.5%, so what `nostrip` keeps beyond `both` is
+   0.9-3.4 points by family (medians).
+3. **Where the moved area comes from (nit, now measured).** That a later district is planned for
+   area an earlier one was planned for too was read from the code. It holds where plans are dealt
+   (`nostrip`, `both`) and for the forks of the dead ends; in `trace` and `count` a strip cut
+   re-plans its pieces on their areas after the forks so far. The tool now separates the later
+   districts that touch an earlier refined district (a vertex of either ring within 1 m of the
+   other ring) from those that do not. As built, the 50,353 that touch one have cell / ring
+   medians of 1.004-1.013 and means of 1.013-1.026 by family; the 3,760 that touch none have
+   medians and means of 1.0000. Summed over a city without weights, cell / ring is 1.010-1.020
+   (medians), the range of the weighted factor of §10.15; with `both`, the planned blocks left at
+   the end over the ring areas (1.010-1.019) equal that factor (1.010-1.019).
+4. **Medians (nit).** The 0.6-1.5% left with both rules removed is a range of family medians;
+   35 of the 217 `both` cities lie below 1.
+5. **Tests (minor).** The yardstick test now gives its two districts different cell / ring, the
+   sharing test reorders the zones and adds one that the other city lacks, and new tests cover
+   rings that touch along part of an edge or at a corner and paired cities of different layouts;
+   `sharing()` compares tiles only between cities of the same layout. The remaining nit (the
+   label of the weighted factor) is answered by the unweighted ratio in item 3.
+
+Tests: the thirteen tests of the ablation tool and the six of the validation script pass. These
+corrections were checked by script against the committed files but not reviewed again.
