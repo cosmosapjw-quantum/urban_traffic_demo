@@ -320,9 +320,18 @@ fn compile_section(s: &Section, nodes: &BTreeMap<String, Node>) -> CoreResult<Ve
     }
     Ok(links)
 }
+/// Directed-link guard of the three original frozen cities (unchanged).
+const FROZEN_LINK_BOUND: usize = 10000;
+/// Directed-link guard of native snapshots. The bound of the frozen cities was a resource
+/// guard without an engine reason (link indices are 32-bit; memory does not depend on the
+/// link count). Thirty-eight mapped towns of about 100,000 residents need up to 19,120
+/// directed links for the public street network and up to 20,348 with access roads
+/// (docs/research/CITY_MORPHOLOGY_20261207.md), so the guard for generated cities is 40,000.
+pub(crate) const SNAPSHOT_LINK_BOUND: usize = 40000;
 fn compile_links(
     sections: &[Section],
     nodes: &BTreeMap<String, Node>,
+    bound: usize,
 ) -> CoreResult<(Vec<Link>, Vec<(String, String)>, Vec<Vec<usize>>)> {
     let ids = sections
         .iter()
@@ -340,7 +349,7 @@ fn compile_links(
         links.extend(r?)
     }
     links.sort_by(|a, b| a.id.cmp(&b.id));
-    if links.is_empty() || links.len() > 10000 {
+    if links.is_empty() || links.len() > bound {
         return Err(CoreError::resource("road group bound"));
     }
     let (mut incoming, mut outgoing): (BTreeMap<&str, Vec<usize>>, BTreeMap<&str, Vec<usize>>) =
@@ -413,7 +422,7 @@ pub(crate) fn load(root: &Path, case: &Case, population: u64) -> CoreResult<City
     }
     raw.portals = patch.portals;
     raw.identity = audit.identity;
-    compile_raw(raw, source_sha, audit.patch_sha256)
+    compile_raw(raw, source_sha, audit.patch_sha256, FROZEN_LINK_BOUND)
 }
 
 /// New native identity is a SHA of the exact typed snapshot payload with the
@@ -433,11 +442,11 @@ pub(crate) fn bind_snapshot(mut value: Value) -> CoreResult<(Value, City)> {
     }
     value["identity"] = json!(id);
     let raw: RawCity = serde_json::from_value(value.clone()).map_err(|e| bad(e.to_string()))?;
-    let city = compile_raw(raw, id.clone(), id)?;
+    let city = compile_raw(raw, id.clone(), id, SNAPSHOT_LINK_BOUND)?;
     Ok((value, city))
 }
 
-fn compile_raw(raw: RawCity, source_sha: String, patch_sha: String) -> CoreResult<City> {
+fn compile_raw(raw: RawCity, source_sha: String, patch_sha: String, link_bound: usize) -> CoreResult<City> {
     let population = raw.requested_population;
     let count = raw.roadmap.nodes.len();
     let nodes: BTreeMap<_, _> = raw
@@ -536,7 +545,7 @@ fn compile_raw(raw: RawCity, source_sha: String, patch_sha: String) -> CoreResul
             return Err(bad("invalid registered portal"));
         }
     }
-    let (links, turns, incoming) = compile_links(&raw.roadmap.sections, &nodes)?;
+    let (links, turns, incoming) = compile_links(&raw.roadmap.sections, &nodes, link_bound)?;
     let developed: Vec<_> = blocks
         .iter()
         .filter(|b| b.housing_capacity > 0 || b.job_capacity > 0)

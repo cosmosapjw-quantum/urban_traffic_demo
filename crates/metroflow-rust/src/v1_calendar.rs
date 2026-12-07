@@ -684,23 +684,19 @@ crate::optional_binding::optional_pymethods!(NativeCalendar,
 );
 
 impl NativeCalendar {
-    fn build_factorized_owned(
-        &mut self,
-        homes: Vec<HomeFactor>,
-        targets: Vec<TargetFactor>,
-        modes: Vec<ModeFactor>,
-        laws: Vec<(u32, u32, u32, u32)>,
-        freight: Vec<FreightFactor>,
+    /// Input checks of a factorized declaration; returns the intrazonal-law map.
+    #[allow(clippy::too_many_arguments)]
+    fn checked_laws(
+        &self,
+        homes: &[HomeFactor],
+        targets: &[TargetFactor],
+        modes: &[ModeFactor],
+        laws: &[(u32, u32, u32, u32)],
+        freight: &[FreightFactor],
         config: (f64, f64, f64, f64, f64),
-        labels: Vec<u32>,
+        labels: &[u32],
         freight_profile: u32,
-        choice_rows: Vec<ChoiceRow>,
-    ) -> CoreResult<usize> {
-        if !self.legs.is_empty() || !self.texts.is_empty() {
-            return Err(CoreError::value(
-                "direct generation requires an empty calendar",
-            ));
-        }
+    ) -> CoreResult<HashMap<(u32, u32, u32), u32>> {
         let label_ok = |i: u32| (i as usize) < self.labels.len();
         let profile_ok = |i: u32| (i as usize) < self.profiles.len();
         let positive = |x: f64| x.is_finite() && x > 0.0;
@@ -732,7 +728,7 @@ impl NativeCalendar {
         {
             return Err(CoreError::value("invalid registered factorized input"));
         }
-        for (purpose, outward, back, total, support, external, destinations) in &targets {
+        for (purpose, outward, back, total, support, external, destinations) in targets {
             if !label_ok(*purpose)
                 || !profile_ok(*outward)
                 || !profile_ok(*back)
@@ -750,7 +746,7 @@ impl NativeCalendar {
             }
         }
         let mut law_map = HashMap::new();
-        for &(home, destination, purpose, law) in &laws {
+        for &(home, destination, purpose, law) in laws {
             if [home, destination, purpose, law]
                 .iter()
                 .any(|&i| !label_ok(i))
@@ -762,7 +758,7 @@ impl NativeCalendar {
             }
         }
         let mut freight_ids = HashSet::new();
-        for (id, destination, cargo) in &freight {
+        for (id, destination, cargo) in freight {
             if !id.starts_with("freight:")
                 || !freight_ids.insert(id)
                 || !label_ok(*destination)
@@ -773,6 +769,27 @@ impl NativeCalendar {
                 ));
             }
         }
+        Ok(law_map)
+    }
+    fn build_factorized_owned(
+        &mut self,
+        homes: Vec<HomeFactor>,
+        targets: Vec<TargetFactor>,
+        modes: Vec<ModeFactor>,
+        laws: Vec<(u32, u32, u32, u32)>,
+        freight: Vec<FreightFactor>,
+        config: (f64, f64, f64, f64, f64),
+        labels: Vec<u32>,
+        freight_profile: u32,
+        choice_rows: Vec<ChoiceRow>,
+    ) -> CoreResult<usize> {
+        if !self.legs.is_empty() || !self.texts.is_empty() {
+            return Err(CoreError::value(
+                "direct generation requires an empty calendar",
+            ));
+        }
+        let law_map = self.checked_laws(&homes, &targets, &modes, &laws, &freight, config, &labels, freight_profile)?;
+        let nonnegative = |x: f64| x.is_finite() && x >= 0.0;
         // Conservative transient charge for decoded rows, position maps and sorted index.
         let choice_bytes=if choice_rows.is_empty() {0} else {
             choice_rows.iter().try_fold(
@@ -877,6 +894,190 @@ impl NativeCalendar {
     }
 }
 
+/// Name of the only integer realization.
+pub(crate) const REALIZATION: &str = "systematic_integer_v1";
+/// Integer realization made before the registry (QIM input only): which rows of the dense
+/// calendar are kept and how many vehicles or persons the systematic sampling gave them.
+/// The dense calendar has one leg per home, purpose, destination and mode, almost all of
+/// them with a mass far below one traveller; memory then grows with blocks squared. The
+/// sampling is the one the QIM engine applies to the dense calendar (`systematic`, same
+/// order, same arithmetic), so the kept rows and their counts are the same.
+pub struct SparseRealization {
+    /// Row in the dense calendar of every kept leg: the phase key of the QIM samplers.
+    pub(crate) ordinals: Vec<u32>,
+    /// Vehicles (category 1) or persons (2, 3) of a kept outward leg; 0 for return and freight legs.
+    pub(crate) counts: Vec<u32>,
+    /// 1 car with a road route, 2 internal, 3 not carried by a car (multimodal), 4 freight, 0 return leg.
+    pub(crate) category: Vec<u8>,
+    pub(crate) dense_legs: usize,
+    /// Fluid mass and integer total of categories 1 to 3 over the whole dense calendar.
+    pub(crate) fluid: [f64; 3],
+    pub(crate) integer: [u64; 3],
+}
+/// Running form of `v1_qim_engine::systematic`: the same operations in the same order.
+#[derive(Clone, Copy)]
+pub(crate) struct Systematic {
+    acc: f64,
+    comp: f64,
+    prev: f64,
+}
+impl Systematic {
+    pub(crate) fn new() -> Self {
+        Self { acc: 0., comp: 0., prev: 0.5f64.floor() }
+    }
+    pub(crate) fn take(&mut self, m: f64) -> u32 {
+        let m = if m.is_finite() && m > 0. { m } else { 0. };
+        let y = m - self.comp;
+        let t = self.acc + y;
+        self.comp = (t - self.acc) - y;
+        self.acc = t;
+        let now = (self.acc + 0.5).floor();
+        let n = (now - self.prev).max(0.) as u32;
+        self.prev = now;
+        n
+    }
+}
+#[cfg(feature = "native-cli")]
+impl NativeCalendar {
+    #[allow(clippy::too_many_arguments)]
+    fn build_factorized_sparse(
+        &mut self,
+        homes: Vec<HomeFactor>,
+        targets: Vec<TargetFactor>,
+        modes: Vec<ModeFactor>,
+        laws: Vec<(u32, u32, u32, u32)>,
+        freight: Vec<FreightFactor>,
+        config: (f64, f64, f64, f64, f64),
+        labels: Vec<u32>,
+        freight_profile: u32,
+        choice_rows: Vec<ChoiceRow>,
+        car_node: &HashMap<String, Option<String>>,
+    ) -> CoreResult<SparseRealization> {
+        if !self.legs.is_empty() || !self.texts.is_empty() {
+            return Err(CoreError::value("direct generation requires an empty calendar"));
+        }
+        let law_map = self.checked_laws(&homes, &targets, &modes, &laws, &freight, config, &labels, freight_profile)?;
+        let choice = choice_index(&choice_rows, &homes, &targets)?;
+        let extra = freight.iter().try_fold(0usize, |n, (id, _, _)| {
+            n.checked_add(id.len().saturating_mul(2).saturating_add(128)).ok_or_else(|| CoreError::resource("factorized storage overflow"))
+        })?;
+        // The registry's own rule for the kind of a leg (v1_engine build), on label indices.
+        let mut node_ids: HashMap<&str, u32> = HashMap::new();
+        let node: Vec<Option<u32>> = self
+            .labels
+            .iter()
+            .map(|label| {
+                car_node.get(label).and_then(|n| n.as_deref()).map(|n| {
+                    let next = node_ids.len() as u32;
+                    *node_ids.entry(n).or_insert(next)
+                })
+            })
+            .collect();
+        let flag = |name: &str| -> Vec<bool> { self.labels.iter().map(|x| x == name).collect() };
+        let (car, noncar, intra, inter) = (flag("\"car\""), flag("\"noncar\""), flag("\"intrazonal\""), flag("\"interzonal\""));
+        let category = |leg: &Leg| -> usize {
+            let m = leg.metadata;
+            let (mode, endpoint) = (m[3] as usize, m[7] as usize);
+            if intra[endpoint] && (car[mode] || noncar[mode]) {
+                2
+            } else if car[mode] && inter[endpoint] {
+                match (node[m[0] as usize], node[m[1] as usize]) {
+                    (Some(a), Some(b)) if a == b => 2,
+                    (Some(_), Some(_)) => 1,
+                    _ => 3,
+                }
+            } else {
+                3
+            }
+        };
+        let mut pick = [Systematic::new(); 3];
+        let (mut fluid, mut integer) = ([0f64; 3], [0u64; 3]);
+        let mut selected: Vec<(u32, u32, u8)> = Vec::new();
+        let (mut dense, mut kept) = (0usize, 0usize);
+        let mut sums = [0.0_f64; 3];
+        let mut corrections = [0.0_f64; 3];
+        let mut carried = false;
+        let nonnegative = |x: f64| x.is_finite() && x >= 0.0;
+        visit_factorized(&homes, &targets, &modes, &law_map, &freight, config, &labels, freight_profile, &choice, |leg| {
+            if dense >= u32::MAX as usize - 1 {
+                return Err(CoreError::resource("factorized storage overflow"));
+            }
+            for (i, x) in leg.amounts.into_iter().enumerate() {
+                let next = sums[i] + x;
+                if !nonnegative(x) || !next.is_finite() {
+                    return Err(CoreError::value("factorized calendar amount overflow"));
+                }
+                corrections[i] += if sums[i].abs() >= x.abs() { (sums[i] - next) + x } else { (x - next) + sums[i] };
+                sums[i] = next;
+            }
+            if leg.id >> 62 == 3 {
+                kept += 1;
+            } else if leg.parent.is_none() {
+                let c = category(&leg);
+                let mass = if c == 1 { leg.amounts[1] } else { leg.amounts[0] };
+                let n = pick[c - 1].take(mass);
+                fluid[c - 1] += mass;
+                integer[c - 1] += n as u64;
+                carried = n > 0;
+                if carried {
+                    selected.push((dense as u32, n, c as u8));
+                    kept += 1;
+                }
+            } else if carried {
+                kept += 1;
+            }
+            dense += 1;
+            Ok(())
+        })?;
+        self.budget(kept, extra)?;
+        self.legs.try_reserve_exact(kept).map_err(|_| CoreError::resource("calendar allocation failed"))?;
+        self.indices.try_reserve(kept).map_err(|_| CoreError::resource("calendar index allocation failed"))?;
+        self.texts.try_reserve_exact(freight.len()).map_err(|_| CoreError::resource("calendar text allocation failed"))?;
+        self.text_indices.try_reserve(freight.len()).map_err(|_| CoreError::resource("calendar text index allocation failed"))?;
+        let (mut ordinals, mut counts, mut cats) = (Vec::with_capacity(kept), Vec::with_capacity(kept), Vec::with_capacity(kept));
+        let (mut row, mut next) = (0usize, 0usize);
+        let mut parent: Option<u32> = None;
+        visit_factorized(&homes, &targets, &modes, &law_map, &freight, config, &labels, freight_profile, &choice, |mut leg| {
+            let here = row;
+            row += 1;
+            let (count, cat) = if leg.id >> 62 == 3 {
+                (0, 4)
+            } else if leg.parent.is_none() {
+                if selected.get(next).is_some_and(|s| s.0 as usize == here) {
+                    let s = selected[next];
+                    next += 1;
+                    parent = Some(self.legs.len() as u32);
+                    (s.1, s.2)
+                } else {
+                    parent = None;
+                    return Ok(());
+                }
+            } else {
+                let Some(p) = parent.take() else { return Ok(()) };
+                leg.parent = Some(p);
+                (0, 0)
+            };
+            self.indices.insert(leg.id, self.legs.len() as u32);
+            self.legs.push(leg);
+            ordinals.push(here as u32);
+            counts.push(count);
+            cats.push(cat);
+            Ok(())
+        })?;
+        if row != dense || next != selected.len() || self.legs.len() != kept {
+            return Err(CoreError::value("integer realization is not reproducible"));
+        }
+        for (i, (id, _, _)) in freight.into_iter().enumerate() {
+            self.texts.push(id.clone());
+            self.text_indices.insert(id, i as u64);
+        }
+        // Totals stay those of the declared (dense) calendar.
+        self.amount_sums = sums;
+        self.amount_corrections = corrections;
+        Ok(SparseRealization { ordinals, counts, category: cats, dense_legs: dense, fluid, integer })
+    }
+}
+
 /// Language-neutral marginal declaration, not a Python TripLeg export.
 #[cfg(feature = "native-cli")]
 #[derive(serde::Deserialize)]
@@ -896,10 +1097,15 @@ pub(crate) struct FactorizedDeclaration {
     pub freight_profile: u32,
     #[serde(default)]
     pub destination_choice: Vec<ChoiceRow>,
+    /// `systematic_integer_v1`: the integer realization is made before the registry and only
+    /// legs that carry a vehicle or a person are stored (QIM input; absent in original manifests).
+    #[serde(default)]
+    pub realization: Option<String>,
 }
 #[cfg(feature = "native-cli")]
 impl FactorizedDeclaration {
     pub(crate) fn compile(self, budget:usize)->CoreResult<NativeCalendar>{
+        if self.realization.is_some(){return Err(CoreError::value("the calendar declares an integer realization; only the QIM runner reads it"))}
         let mut calendar=NativeCalendar::new(budget,self.city_identity,self.schedule_identity)?;
         for (i,label) in self.labels.into_iter().enumerate(){
             if calendar.intern_label(label)? as usize!=i{return Err(CoreError::value("duplicate declaration label"))}
@@ -910,6 +1116,47 @@ impl FactorizedDeclaration {
         calendar.build_factorized_owned(self.homes,self.targets,self.modes,self.laws,self.freight,self.config,self.constants,self.freight_profile,self.destination_choice)?;
         Ok(calendar)
     }
+    /// The calendar with its integer realization. `car_node` gives the road access node of every
+    /// activity label (None: no car access), as the registry reads it from `static.activities`.
+    pub(crate) fn compile_realized(self, budget: usize, car_node: &HashMap<String, Option<String>>) -> CoreResult<(NativeCalendar, SparseRealization)> {
+        if self.realization.as_deref() != Some(REALIZATION) {
+            return Err(CoreError::value("unknown calendar realization"));
+        }
+        let mut calendar = NativeCalendar::new(budget, self.city_identity, self.schedule_identity)?;
+        for (i, label) in self.labels.into_iter().enumerate() {
+            if calendar.intern_label(label)? as usize != i {
+                return Err(CoreError::value("duplicate declaration label"));
+            }
+        }
+        for (i, profile) in self.profiles.into_iter().enumerate() {
+            if calendar.intern_profile(profile)? as usize != i {
+                return Err(CoreError::value("duplicate declaration profile"));
+            }
+        }
+        let realization = calendar.build_factorized_sparse(self.homes, self.targets, self.modes, self.laws, self.freight, self.config, self.constants,
+            self.freight_profile, self.destination_choice, car_node)?;
+        Ok((calendar, realization))
+    }
+}
+/// Calendar of a native declaration as the registry and the multimodal layer read it: dense,
+/// or realized when the declaration says so and the caller is the QIM runner.
+#[cfg(feature = "native-cli")]
+pub(crate) fn compile_manifest(manifest: &serde_json::Value, budget: usize, realized: bool) -> CoreResult<(NativeCalendar, Option<SparseRealization>)> {
+    let decl: FactorizedDeclaration = serde_json::from_value(manifest.get("calendar").cloned().ok_or_else(|| CoreError::value("calendar missing"))?)
+        .map_err(|e| CoreError::value(format!("calendar declaration: {e}")))?;
+    if decl.realization.is_none() {
+        return Ok((decl.compile(budget)?, None));
+    }
+    if !realized {
+        return Err(CoreError::value("the calendar declares an integer realization; only the QIM runner reads it"));
+    }
+    let mut car = HashMap::new();
+    for a in manifest["static"]["activities"].as_array().ok_or_else(|| CoreError::value("static activities missing"))? {
+        let label = a[0].as_str().ok_or_else(|| CoreError::value("activity label"))?;
+        car.insert(label.to_owned(), a[2].as_str().map(str::to_owned));
+    }
+    let (calendar, realization) = decl.compile_realized(budget, &car)?;
+    Ok((calendar, Some(realization)))
 }
 
 #[cfg(all(test, feature = "native-cli"))]
@@ -955,5 +1202,112 @@ mod destination_choice_tests {
                 assert!(dec.compile(1024*1024).is_err());
             }
         }
+    }
+}
+
+#[cfg(all(test, feature = "native-cli"))]
+mod realization_tests {
+    use super::*;
+    /// Three homes, four destinations, car / bus / noncar. h0-d0 is a same-block pair
+    /// (intrazonal law), h1 and d1 share a road access node, d3 has no car access.
+    fn fixture() -> serde_json::Value {
+        serde_json::json!({
+            "city_identity":"toy-city","schedule_identity":"toy-calendar",
+            "labels":["null","h0","h1","h2","d0","d1","d2","d3","\"work\"","\"car\"","\"bus\"","\"scheduled_bus\"","\"noncar\"",
+                "\"return_home\"","\"interzonal\"","\"intrazonal\"","\"external\"","\"delivery\"","\"freight\"","law0","svc"],
+            "profiles":[[[0.,3600.,1.]]],
+            "homes":[[1,70.,0],[2,50.,1],[3,30.,0]],
+            "targets":[[8,0,0,90.,120.,false,[[4,30.],[5,40.],[6,20.],[7,30.]]]],
+            "modes":[[9,9,0.6,1.25,false],[10,11,0.25,25.,false],[12,0,0.15,1.,true]],
+            "laws":[[1,4,8,19]],"freight":[["freight:a",20,4.]],
+            "config":[150.,0.2,0.,3600.,1000.],"constants":[0,13,14,15,16,17,18,18],
+            "freight_profile":0
+        })
+    }
+    fn car_nodes() -> HashMap<String, Option<String>> {
+        [("h0", Some("na")), ("h1", Some("nb")), ("h2", Some("nc")), ("d0", Some("nd")), ("d1", Some("nb")), ("d2", Some("ne")), ("d3", None)]
+            .into_iter()
+            .map(|(k, v)| (k.to_owned(), v.map(str::to_owned)))
+            .collect()
+    }
+    /// Batch form written out again here: floor(C_i + 1/2) - floor(C_{i-1} + 1/2) with a compensated sum.
+    fn batch(masses: &[f64]) -> Vec<u32> {
+        let (mut acc, mut comp, mut prev, mut out) = (0f64, 0f64, 0f64, vec![]);
+        for &m in masses {
+            let y = m - comp;
+            let t = acc + y;
+            comp = (t - acc) - y;
+            acc = t;
+            let now = (acc + 0.5).floor();
+            out.push((now - prev) as u32);
+            prev = now;
+        }
+        out
+    }
+    #[test]
+    fn realization_keeps_exactly_the_sampled_rows() {
+        let dense = serde_json::from_value::<FactorizedDeclaration>(fixture()).unwrap().compile(1 << 20).unwrap();
+        let mut v = fixture();
+        v["realization"] = serde_json::json!(REALIZATION);
+        assert!(serde_json::from_value::<FactorizedDeclaration>(v.clone()).unwrap().compile(1 << 20).is_err());
+        let (sparse, real) = serde_json::from_value::<FactorizedDeclaration>(v).unwrap().compile_realized(1 << 20, &car_nodes()).unwrap();
+        let rows = dense.owned_legs();
+        let labels = dense.owned_labels();
+        let nodes = car_nodes();
+        // Reference classification from the label text, then the batch sampler per category.
+        let class = |l: &Leg| -> usize {
+            let (mode, end) = (labels[l.metadata[3] as usize].as_str(), labels[l.metadata[7] as usize].as_str());
+            let node = |k: u32| nodes.get(&labels[k as usize]).cloned().flatten();
+            if end == "\"intrazonal\"" && mode != "\"bus\"" {
+                2
+            } else if mode == "\"car\"" {
+                match (node(l.metadata[0]), node(l.metadata[1])) {
+                    (Some(a), Some(b)) => 1 + (a == b) as usize,
+                    _ => 3,
+                }
+            } else {
+                3
+            }
+        };
+        let outward: Vec<usize> = (0..rows.len()).filter(|&i| rows[i].parent.is_none() && rows[i].id >> 62 != 3).collect();
+        let mut count = vec![0u32; rows.len()];
+        let mut seen = [0usize; 3];
+        for c in 1..=3 {
+            let members: Vec<usize> = outward.iter().copied().filter(|&i| class(&rows[i]) == c).collect();
+            seen[c - 1] = members.len();
+            let masses: Vec<f64> = members.iter().map(|&i| rows[i].amounts[if c == 1 { 1 } else { 0 }]).collect();
+            for (&i, n) in members.iter().zip(batch(&masses)) {
+                count[i] = n;
+            }
+            assert_eq!(real.integer[c - 1], members.iter().map(|&i| count[i] as u64).sum::<u64>());
+            assert!((real.fluid[c - 1] - masses.iter().sum::<f64>()).abs() < 1e-9);
+            assert!((real.fluid[c - 1] - real.integer[c - 1] as f64).abs() <= 0.5 + 1e-9);
+        }
+        assert!(seen.iter().all(|&n| n > 0), "every category must occur in the fixture: {seen:?}");
+        let mut expected = vec![];
+        for &i in &outward {
+            if count[i] > 0 {
+                expected.push((i, count[i], class(&rows[i]) as u8));
+                expected.push((i + 1, 0, 0));
+            }
+        }
+        expected.push((rows.len() - 1, 0, 4));
+        assert!(expected.len() < rows.len() && expected.len() > 3);
+        let kept = sparse.owned_legs();
+        assert_eq!(kept.len(), expected.len());
+        assert_eq!(real.dense_legs, rows.len());
+        let mut last_outward = None;
+        for (k, &(i, n, c)) in expected.iter().enumerate() {
+            assert_eq!((real.ordinals[k] as usize, real.counts[k], real.category[k]), (i, n, c));
+            assert_eq!((kept[k].id, kept[k].cohort, kept[k].metadata, kept[k].amounts, kept[k].dwell), (rows[i].id, rows[i].cohort, rows[i].metadata, rows[i].amounts, rows[i].dwell));
+            if c == 0 {
+                assert_eq!(kept[k].parent, last_outward);
+                assert_eq!(rows[i].parent, Some(i as u32 - 1));
+            } else {
+                assert_eq!(kept[k].parent, None);
+                last_outward = Some(k as u32);
+            }
+        }
+        assert_eq!(sparse.totals(), dense.totals());
     }
 }

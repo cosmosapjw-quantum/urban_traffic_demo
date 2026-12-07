@@ -770,8 +770,7 @@ impl<'a> QimEngine<'a> {
         }
         let law_mean_v: Vec<f64> = laws.iter().map(|l| law_mean(l)).collect();
         // Calendar metadata (same compilation and order as the registry's legs).
-        let decl: crate::v1_calendar::FactorizedDeclaration = serde_json::from_value(manifest["calendar"].clone()).map_err(je)?;
-        let cal = decl.compile(6 * 1024usize.pow(3))?;
+        let (cal, _) = crate::v1_calendar::compile_manifest(manifest, 6 * 1024usize.pow(3), true)?;
         let (rows, labels) = (cal.owned_legs(), cal.owned_labels());
         if rows.len() != self.legs.len() || rows.iter().zip(&self.legs).any(|(r, l)| r.parent.map(|p| p as usize) != l.2) {
             return Err(bad("calendar legs differ from the registry"));
@@ -848,7 +847,8 @@ impl<'a> QimEngine<'a> {
             if md == MODE_UNSUPPORTED {
                 continue;
             }
-            let (phi, psi, chi) = (frac((l as f64 + 1.) * GOLD), frac((l as f64 + 1.) * PLASTIC), frac((l as f64 + 1.) * SILVER));
+            let key = self.sparse.as_ref().map_or(l as f64, |s| s.ordinals[l as usize] as f64);
+            let (phi, psi, chi) = (frac((key + 1.) * GOLD), frac((key + 1.) * PLASTIC), frac((key + 1.) * SILVER));
             let profile = self.legs[l].4.clone();
             for k in 0..c {
                 let u = (k as f64 + phi) / c as f64;
@@ -1091,7 +1091,7 @@ impl<'a> QimEngine<'a> {
                     continue;
                 }
                 let (dwell, profile) = (self.legs[r as usize].3, self.legs[r as usize].4.clone());
-                let rf = r as f64 + 1.;
+                let rf = self.sparse.as_ref().map_or(r as f64, |s| s.ordinals[r as usize] as f64) + 1.;
                 let (phi, psi, chi) = (frac(rf * GOLD), frac(rf * PLASTIC), frac(rf * SILVER));
                 let u = ((slot as f64 + phi) / total).min(1.);
                 let release = inv_profile(&profile, u).max(te + dwell);

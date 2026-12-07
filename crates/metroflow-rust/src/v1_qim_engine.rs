@@ -753,6 +753,8 @@ pub(crate) struct QimEngine<'a> {
     /// Multimodal layer (spec mm=): the unsupported census kept for the attach, then the state.
     mm_seed: Option<(Vec<usize>, Vec<u32>)>,
     mm: Option<Box<MmState>>,
+    /// Integer realization made before the registry: counts and phase keys of the kept legs.
+    sparse: Option<Arc<crate::v1_calendar::SparseRealization>>,
     /// Offer/entry audit per vehicle mode (car, freight, bus leg): [first-cell entries,
     /// entries before the offer, largest lead (s), summed lead (s), releases after the offer].
     pub(crate) offer_audit: [[f64; 5]; 3],
@@ -769,6 +771,9 @@ impl<'a> QimEngine<'a> {
 
     pub(crate) fn new(engine: &'a NativeWholeEngine, cfg: &QimRunConfig, routing: Option<&mut QimRouting>) -> CoreResult<Self> {
         let m = cfg.replica as f64;
+        if engine.realization.is_some() && (cfg.replica != 1 || cfg.mm.is_none()) {
+            return Err(bad("the integer calendar realization needs replica=1 and the multimodal layer (mm=)"));
+        }
         let road = &engine.road;
         let dt = engine.step;
         let legs: Vec<SharedJourneyLeg> = engine.journey.legs().to_vec();
@@ -874,6 +879,7 @@ impl<'a> QimEngine<'a> {
             route: None,
             mm_seed: None,
             mm: None,
+            sparse: engine.realization.clone(),
             offer_audit: [[0.; 5]; 3],
             causal_event_lag: [EventLag::default(); 14],
             clock_event_audit: [0; 4],
@@ -1136,7 +1142,15 @@ impl<'a> QimEngine<'a> {
             .filter(|&l| self.legs[l].2.is_none() && self.legs[l].5 == 1 && self.leg_tag[l].is_some())
             .collect();
         let m = self.cfg.replica as f64;
-        let veh = systematic(&car_out.iter().map(|&l| self.amounts[l][1] * m).collect::<Vec<_>>());
+        let veh = match &self.sparse {
+            Some(s) => {
+                if car_out.iter().any(|&l| s.category[l] != 1) || s.category.iter().filter(|&&c| c == 1).count() != car_out.len() {
+                    return Err(bad("integer realization: car legs differ from the registry (a selected pair has no road route)"));
+                }
+                car_out.iter().map(|&l| s.counts[l]).collect()
+            }
+            None => systematic(&car_out.iter().map(|&l| self.amounts[l][1] * m).collect::<Vec<_>>()),
+        };
         let mut hour_int: BTreeMap<i64, f64> = BTreeMap::new();
         let mut occ_extra_mass = Vec::new();
         let mut fluid_car_persons = 0.;
@@ -1157,9 +1171,10 @@ impl<'a> QimEngine<'a> {
         for (idx, &l) in car_out.iter().enumerate() {
             let v = veh[idx];
             self.leg_vehicles[l] = v;
-            let phi = frac((l as f64 + 1.) * GOLD);
-            let psi = frac((l as f64 + 1.) * PLASTIC);
-            let chi = frac((l as f64 + 1.) * SILVER);
+            let key = self.sparse.as_ref().map_or(l as f64, |s| s.ordinals[l as usize] as f64);
+            let phi = frac((key + 1.) * GOLD);
+            let psi = frac((key + 1.) * PLASTIC);
+            let chi = frac((key + 1.) * SILVER);
             let profile = self.legs[l].4.clone();
             let access = self.legs[l].6.clone();
             let egress = self.legs[l].7.clone();
@@ -1193,13 +1208,22 @@ impl<'a> QimEngine<'a> {
         }
         // Internal outward legs: integer persons.
         let int_out: Vec<usize> = (0..n).filter(|&l| self.legs[l].2.is_none() && self.legs[l].5 == 2).collect();
-        let per = systematic(&int_out.iter().map(|&l| self.amounts[l][0] * m).collect::<Vec<_>>());
+        let per = match &self.sparse {
+            Some(s) => {
+                if int_out.iter().any(|&l| s.category[l] != 2) || s.category.iter().filter(|&&c| c == 2).count() != int_out.len() {
+                    return Err(bad("integer realization: internal legs differ from the registry"));
+                }
+                int_out.iter().map(|&l| s.counts[l]).collect()
+            }
+            None => systematic(&int_out.iter().map(|&l| self.amounts[l][0] * m).collect::<Vec<_>>()),
+        };
         let mut internal_persons = 0u64;
         let mut internal_return = 0u64;
         for (idx, &l) in int_out.iter().enumerate() {
             let c = per[idx];
-            let phi = frac((l as f64 + 1.) * GOLD);
-            let psi = frac((l as f64 + 1.) * PLASTIC);
+            let key = self.sparse.as_ref().map_or(l as f64, |s| s.ordinals[l as usize] as f64);
+            let phi = frac((key + 1.) * GOLD);
+            let psi = frac((key + 1.) * PLASTIC);
             let profile = self.legs[l].4.clone();
             let law = self.legs[l].6.clone();
             for k in 0..c {
@@ -1225,7 +1249,15 @@ impl<'a> QimEngine<'a> {
                     && self.amounts[l][2] == 0.
             })
             .collect();
-        let uns = systematic(&uns_out.iter().map(|&l| self.amounts[l][0] * m).collect::<Vec<_>>());
+        let uns = match &self.sparse {
+            Some(s) => {
+                if uns_out.iter().any(|&l| s.category[l] != 3) || s.category.iter().filter(|&&c| c == 3).count() != uns_out.len() {
+                    return Err(bad("integer realization: legs outside the road differ from the registry"));
+                }
+                uns_out.iter().map(|&l| s.counts[l]).collect()
+            }
+            None => systematic(&uns_out.iter().map(|&l| self.amounts[l][0] * m).collect::<Vec<_>>()),
+        };
         let unsupported_persons: u64 = uns.iter().map(|&x| x as u64).sum();
         let unsupported_return: u64 = uns_out.iter().zip(&uns).map(|(&l, &c)| c as u64 * self.children[l].len() as u64).sum();
         let bus_persons: u64 = self.bus_groups.iter().map(|g| g.persons as u64).sum();
@@ -1247,7 +1279,12 @@ impl<'a> QimEngine<'a> {
         }
         let int_fluid: f64 = int_out.iter().map(|&l| self.amounts[l][0]).sum();
         let uns_fluid: f64 = uns_out.iter().map(|&l| self.amounts[l][0]).sum();
-        let audit = self.integerization_audit(&car_out, &veh, &hour_int);
+        let audit = match &self.sparse {
+            Some(s) => serde_json::json!({"realized_before_registry": crate::v1_calendar::REALIZATION, "dense_legs": s.dense_legs, "kept_legs": n,
+                "categories": ["car vehicles", "internal persons", "persons not carried by a car"], "fluid": s.fluid, "integer": s.integer,
+                "guaranteed": "the systematic sampling of the dense calendar, made while it is enumerated; |integer - fluid| <= 1/2 per category"}),
+            None => self.integerization_audit(&car_out, &veh, &hour_int),
+        };
         self.integerization = serde_json::json!({
             "replica_scale": self.cfg.replica,
             "audit": audit,
@@ -1387,9 +1424,10 @@ impl<'a> QimEngine<'a> {
                 let c = &self.legs[r];
                 (c.3, c.5, c.4.clone(), c.6.clone(), c.7.clone())
             };
-            let phi = frac((r as f64 + 1.) * GOLD);
-            let psi = frac((r as f64 + 1.) * PLASTIC);
-            let chi = frac((r as f64 + 1.) * SILVER);
+            let key = self.sparse.as_ref().map_or(r as f64, |s| s.ordinals[r as usize] as f64);
+            let phi = frac((key + 1.) * GOLD);
+            let psi = frac((key + 1.) * PLASTIC);
+            let chi = frac((key + 1.) * SILVER);
             let u = ((slot as f64 + phi) / total as f64).min(1.);
             let release = inv_profile(&profile, u).max(completion + dwell);
             match (kind, self.leg_tag[r]) {
@@ -2499,7 +2537,7 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
         None
     };
     let build_started = Instant::now();
-    let (engine, calendar_legs, calendar_totals) = build_native_input(manifest, 1)?;
+    let (engine, calendar_legs, calendar_totals) = build_native_input_realized(manifest, 1)?;
     let original_build_s = build_started.elapsed().as_secs_f64();
     let init_started = Instant::now();
     let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
@@ -2654,6 +2692,10 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
     }
     report["original_identity"] = serde_json::json!(engine.identity);
     report["calendar_legs"] = serde_json::json!(calendar_legs);
+    if let Some(r) = &engine.realization {
+        report["calendar_realization"] = serde_json::json!({"name": crate::v1_calendar::REALIZATION, "dense_legs": r.dense_legs, "kept_legs": calendar_legs,
+            "categories": ["car vehicles", "internal persons", "persons not carried by a car"], "fluid": r.fluid, "integer": r.integer});
+    }
     report["calendar_totals_fluid"] = serde_json::json!([calendar_totals.0, calendar_totals.1, calendar_totals.2]);
     report["unique_paths"] = serde_json::json!(engine.unique_paths);
     report["timing_s"] = serde_json::json!({"original_registry_build": original_build_s, "qim_integerize": init_s,
@@ -2691,7 +2733,7 @@ pub fn qim_save_state(manifest: serde_json::Value, at_s: f64, law: &str, path: &
     let mm_manifest = mm_input.as_ref().map(|_| manifest.clone());
     let mut routing = QimRouting::from_manifest(&manifest)?;
     let router = if cfg.routing.is_some() || mm_input.is_some() { Some(QimRouter::from_manifest(&manifest)?) } else { None };
-    let (engine, _, _) = build_native_input(manifest, 1)?;
+    let (engine, _, _) = build_native_input_realized(manifest, 1)?;
     let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
     if let (Some(inp), Some(man)) = (mm_input.as_ref(), mm_manifest.as_ref()) {
         q.mm_attach(inp, man)?;
@@ -2717,7 +2759,7 @@ pub fn qim_resume_state(manifest: serde_json::Value, path: &str, end_s: f64, law
     let mm_manifest = mm_input.as_ref().map(|_| manifest.clone());
     let mut routing = QimRouting::from_manifest(&manifest)?;
     let router = if cfg.routing.is_some() || mm_input.is_some() { Some(QimRouter::from_manifest(&manifest)?) } else { None };
-    let (engine, _, _) = build_native_input(manifest, 1)?;
+    let (engine, _, _) = build_native_input_realized(manifest, 1)?;
     let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
     if let (Some(inp), Some(man)) = (mm_input.as_ref(), mm_manifest.as_ref()) {
         q.mm_attach(inp, man)?;
@@ -2923,7 +2965,7 @@ mod tests {
             vehicles_offered: [0,1,0], vehicles_completed: [0;3],
             cargo_requested: 0., cargo_delivered: 0., consignment_kg: vec![], consignment_done: vec![],
             trucks_dispatched: 1, trucks_completed: 0, watch: vec![], watch_rows: vec![], series: vec![],
-            integerization: serde_json::Value::Null, router: None, route: None, mm_seed: None, mm: None,
+            integerization: serde_json::Value::Null, router: None, route: None, mm_seed: None, mm: None, sparse: None,
             offer_audit: [[0.;5];3], causal_event_lag: [EventLag::default();14], clock_event_audit: [0;4],
         }
     }
@@ -3984,5 +4026,33 @@ mod tests {
         assert_eq!(tr["stranded_by_reason"]["replan_limit"].as_u64(), Some(0), "a replan loop reached its bound");
         assert_eq!(full["product"]["bus"]["vehicle_runs_offered"].as_u64(), Some(m[5]));
         let _ = std::fs::remove_file(&path);
+    }
+}
+
+#[cfg(test)]
+mod realization_sampler_tests {
+    /// The running sampler of the calendar and the batch sampler of this engine are one rule.
+    #[test]
+    fn running_sampler_equals_the_batch_one() {
+        let mut z = 0x9E37_79B9_7F4A_7C15u64;
+        let mut masses = Vec::new();
+        for i in 0..20000 {
+            z ^= z << 13;
+            z ^= z >> 7;
+            z ^= z << 17;
+            let u = (z >> 11) as f64 / 9007199254740992.;
+            masses.push(match i % 7 {
+                0 => 0.,
+                1 => u * 3.,
+                2 => f64::NAN,
+                3 => 0.25,
+                _ => u * 0.05,
+            });
+        }
+        let batch = super::systematic(&masses);
+        let mut run = crate::v1_calendar::Systematic::new();
+        let stream: Vec<u32> = masses.iter().map(|&m| run.take(m)).collect();
+        assert_eq!(batch, stream);
+        assert!(batch.iter().map(|&x| x as u64).sum::<u64>() > 1000);
     }
 }

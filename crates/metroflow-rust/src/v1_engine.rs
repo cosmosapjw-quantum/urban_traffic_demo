@@ -614,6 +614,8 @@ pub struct NativeWholeEngine {
     event_limit: usize,
     group_count: usize,
     car_tag_legs: Vec<Option<usize>>,
+    /// Integer realization of the calendar made before the registry (QIM input only).
+    pub(crate) realization: Option<Arc<crate::v1_calendar::SparseRealization>>,
 }
 fn fraction(profile: &[(f64, f64, f64)], end: f64) -> f64 {
     fsum(
@@ -1220,6 +1222,7 @@ impl NativeWholeEngine {
             event_limit,
             group_count,
             car_tag_legs,
+            realization: None,
         })
     }
     fn reset_phase_ceilings(&mut self) -> CoreResult<()> {
@@ -2365,6 +2368,16 @@ impl NativeWholeEngine {
 
 #[cfg(feature="native-cli")]
 fn build_native_input(manifest:serde_json::Value,threads:usize)->CoreResult<(NativeWholeEngine,usize,(f64,f64,f64))>{
+    build_native_input_with(manifest,threads,false)
+}
+/// As `build_native_input`, for the QIM runner: a calendar that declares an integer
+/// realization is compiled sparse (only legs that carry a vehicle or a person).
+#[cfg(feature="native-cli")]
+pub(crate) fn build_native_input_realized(manifest:serde_json::Value,threads:usize)->CoreResult<(NativeWholeEngine,usize,(f64,f64,f64))>{
+    build_native_input_with(manifest,threads,true)
+}
+#[cfg(feature="native-cli")]
+fn build_native_input_with(manifest:serde_json::Value,threads:usize,realized:bool)->CoreResult<(NativeWholeEngine,usize,(f64,f64,f64))>{
     if manifest.get("schema").and_then(|v|v.as_str())!=Some("metroflow_native_declaration_v1"){
         return Err(bad("native declaration schema differs"))
     }
@@ -2379,13 +2392,23 @@ fn build_native_input(manifest:serde_json::Value,threads:usize)->CoreResult<(Nat
         .map_err(|e|bad(format!("calendar declaration: {e}")))?;
     let raw=manifest.get("static").cloned().ok_or_else(||bad("static missing"))?;
     if raw.get("schema").and_then(|v|v.as_str())!=Some("native_calendar_static_v1"){return Err(bad("static schema differs"))}
+    let mut car_nodes=HashMap::new();
+    if calendar.realization.is_some(){
+        if !realized{return Err(bad("the calendar declares an integer realization; only the QIM runner reads it"))}
+        for a in raw.get("activities").and_then(|v|v.as_array()).ok_or_else(||bad("static activities missing"))?{
+            car_nodes.insert(a[0].as_str().ok_or_else(||bad("activity label"))?.to_owned(),a[2].as_str().map(str::to_owned));
+        }
+    }
     let s:Static=serde_json::from_value(raw).map_err(|e|bad(format!("static declaration: {e}")))?;
-    let calendar=calendar.compile(budget)?;
+    let (calendar,realization)=if calendar.realization.is_some(){
+        let (c,r)=calendar.compile_realized(budget,&car_nodes)?;(c,Some(Arc::new(r)))
+    }else{(calendar.compile(budget)?,None)};
     let calendar_legs=calendar.owned_legs().len();
     let calendar_totals=calendar.totals();
     let parallel=ParallelPolicy::new(threads).map_err(bad)?;
     let mut engine=NativeWholeEngine::build(&calendar,s,budget,parallel,"bounded_bytes_v1".to_owned())?;
     drop(calendar);
+    if realization.is_some(){engine.identity.push_str(":systematic-integer-v1");engine.realization=realization;}
     if manifest.get("research_interval_bins").is_some()&&manifest.get("research_rank_bins").is_some(){return Err(bad("research closures are mutually exclusive"))}
     if let Some(v)=manifest.get("research_rank_bins"){
         let bins=v.as_u64().and_then(|v|usize::try_from(v).ok()).ok_or_else(||bad("invalid research rank bins"))?;
