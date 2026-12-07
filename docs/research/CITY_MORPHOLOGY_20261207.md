@@ -24,8 +24,10 @@ of this size need more: over the 38 towns of section 3 the street network (driva
 pedestrian streets and service alleys) has 1,744 to 19,120 directed links (median 6,600) and
 the access network 2,156 to 20,348 (median 9,800); 8 towns exceed 10,000 on the first, 17 on
 the second. The bound for native snapshots is now 40,000 (`frozen_city::SNAPSHOT_LINK_BOUND`);
-frozen cities keep 10,000. The engine cost grows with links (about 3.7 ms per link per
-simulated day at a 2.5 s step), well inside the limits at 20,000 links.
+frozen cities keep 10,000. The engine cost grows with links: about 3.7 ms per link per
+simulated day on the lattice cities at a 2.5 s step, and 172 s of simulation for the 8,636
+links of the grown city of section 6 at 1.25 s (on a machine shared with other jobs). Scaled to
+20,000 links that is under 7 minutes, well inside the 7,200 s limit.
 
 **Memory.** The dense demand calendar emits an outward and a return leg for every home block,
 purpose, destination block and mode, so it grows as 18·H·D (H home blocks, D job blocks). Five
@@ -260,7 +262,9 @@ vehicles per direction per day in the baseline):
   bridge reopened at 10:00; the evening peak raised them to 9,700 by 19:00, and from 20:00 the
   count stayed at 9,587. The verdict is `absorbing_gridlock`: at the last digest a closed cycle
   of 7 full links holds, 10,354 vehicles are on the road and 2,921 wait to enter, and the hours
-  22 and 23 have vehicles on the road with no exit. 40,962 of 53,688 car trips that were created
+  22 and 23 have vehicles on the road with no exit. The locked cycle is a ring of about 380 m at
+  the eastern head of the closed bridge: the two arterial links next to the bridge and five
+  local links of the block beside them. 40,962 of 53,688 car trips that were created
   were completed (12,726 unfinished); completed trips took 653.0 s on average with a tail to
   11,417 s (p99 9,654 s); bus journeys completed fell from 27,112 to 14,306; person completion
   fell from 97.7 % to 69.7 %. Wall time 184.9 s.
