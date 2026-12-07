@@ -189,7 +189,12 @@ def main(argv):
                         "validation_ratio": {fam: {s: F["summary"].get(s, {}).get("ratio_generated_to_spread") for s in VALIDATION_STATS}
                                              for fam, F in rep["families"].items()},
                         "held_out_without_city": {fam: F["held_out_without_city"] for fam, F in rep["families"].items()},
-                        "failed_steps": {fam: F["failed_steps"] for fam, F in rep["families"].items()}}
+                        "failed_steps": {fam: F["failed_steps"] for fam, F in rep["families"].items()},
+                        # each failed step with the last error line of its log
+                        "failures": [{"family": fam, "town": town, "seed": f.get("seed"), "step": f.get("step"),
+                                      "error": ([x for x in f.get("log_tail", []) if "Error" in x] or f.get("log_tail", [""]) or [""])[-1]}
+                                     for fam, F in rep["families"].items() for town, row in F["per_town"].items()
+                                     for f in (row.get("run") or {}).get("failures", [])]}
         rs = []
         for fam, F in rep["families"].items():
             for town, row in F["per_town"].items():

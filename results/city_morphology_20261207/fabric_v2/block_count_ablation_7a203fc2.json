@@ -3,7 +3,7 @@
  "base": "trace",
  "note": "scratch builds for a diagnosis; no ablated rule is in the generator. Medians over the held-out cities of a family (seeds 11 and 12; _seed11 for seed 11 alone); paired changes against the base build by (town, seed), median of the ratio with a 2000-draw bootstrap over towns (generator seed 20261208).",
  "provenance": {
-  "tool_sha256": "1fd1a59924ec02d10d81d674b29a317a85a2eb4d8d48991f92867931a46c26f4",
+  "tool_sha256": "3cfefa626dce62e48116de50d3f9cffcc4555246810a0f2b558339c21a887b1d",
   "fingerprints": "/home/cosmosapjw/metroflow_city_morphology_raw_20261207/osm/fab2",
   "builds": {
    "F": {
@@ -87,7 +87,30 @@
      "estates": 0,
      "gridiron": 0,
      "mixed": 3
-    }
+    },
+    "failures": [
+     {
+      "family": "mixed",
+      "town": "de_ravensburg",
+      "seed": 12,
+      "step": "generate",
+      "error": "Error: CoreError { kind: Value, message: \"fabric city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 849 m)\" }"
+     },
+     {
+      "family": "mixed",
+      "town": "de_tuebingen",
+      "seed": 11,
+      "step": "generate",
+      "error": "Error: CoreError { kind: Value, message: \"snapshot validation: road group bound\" }"
+     },
+     {
+      "family": "mixed",
+      "town": "ee_tartu",
+      "seed": 11,
+      "step": "generate",
+      "error": "Error: CoreError { kind: Value, message: \"snapshot validation: road group bound\" }"
+     }
+    ]
    },
    "trace": {
     "report": "/home/cosmosapjw/metroflow_city_morphology_raw_20261207/fab_v2/abl_trace.json",
@@ -170,7 +193,30 @@
      "estates": 0,
      "gridiron": 0,
      "mixed": 3
-    }
+    },
+    "failures": [
+     {
+      "family": "mixed",
+      "town": "de_ravensburg",
+      "seed": 12,
+      "step": "generate",
+      "error": "Error: CoreError { kind: Value, message: \"fabric city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 849 m)\" }"
+     },
+     {
+      "family": "mixed",
+      "town": "de_tuebingen",
+      "seed": 11,
+      "step": "generate",
+      "error": "Error: CoreError { kind: Value, message: \"snapshot validation: road group bound\" }"
+     },
+     {
+      "family": "mixed",
+      "town": "ee_tartu",
+      "seed": 11,
+      "step": "generate",
+      "error": "Error: CoreError { kind: Value, message: \"snapshot validation: road group bound\" }"
+     }
+    ]
    },
    "nostrip": {
     "report": "/home/cosmosapjw/metroflow_city_morphology_raw_20261207/fab_v2/abl_nostrip.json",
@@ -253,7 +299,30 @@
      "estates": 0,
      "gridiron": 2,
      "mixed": 1
-    }
+    },
+    "failures": [
+     {
+      "family": "gridiron",
+      "town": "us_boulder",
+      "seed": 11,
+      "step": "generate",
+      "error": "Error: CoreError { kind: Value, message: \"fabric city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 805 m)\" }"
+     },
+     {
+      "family": "gridiron",
+      "town": "us_davenport",
+      "seed": 12,
+      "step": "generate",
+      "error": "Error: CoreError { kind: Value, message: \"fabric city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 812 m)\" }"
+     },
+     {
+      "family": "mixed",
+      "town": "de_ravensburg",
+      "seed": 12,
+      "step": "generate",
+      "error": "Error: CoreError { kind: Value, message: \"fabric city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 840 m)\" }"
+     }
+    ]
    },
    "count": {
     "report": "/home/cosmosapjw/metroflow_city_morphology_raw_20261207/fab_v2/abl_count.json",
@@ -336,7 +405,16 @@
      "estates": 0,
      "gridiron": 1,
      "mixed": 0
-    }
+    },
+    "failures": [
+     {
+      "family": "gridiron",
+      "town": "us_greeley",
+      "seed": 11,
+      "step": "generate",
+      "error": "Error: CoreError { kind: Value, message: \"fabric city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 821 m)\" }"
+     }
+    ]
    },
    "both": {
     "report": "/home/cosmosapjw/metroflow_city_morphology_raw_20261207/fab_v2/abl_both.json",
@@ -419,7 +497,16 @@
      "estates": 0,
      "gridiron": 0,
      "mixed": 1
-    }
+    },
+    "failures": [
+     {
+      "family": "mixed",
+      "town": "de_friedrichshafen",
+      "seed": 12,
+      "step": "generate",
+      "error": "Error: CoreError { kind: Value, message: \"fabric city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 801 m)\" }"
+     }
+    ]
    }
   }
  },
