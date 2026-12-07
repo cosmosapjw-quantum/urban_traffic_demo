@@ -89,6 +89,11 @@ path = "src/bin/metroflow-atlas-generate.rs"
 required-features = ["native-cli"]
 
 [[bin]]
+name = "metroflow-qim-regime"
+path = "src/bin/metroflow-qim-regime.rs"
+required-features = ["native-cli"]
+
+[[bin]]
 name = "metroflow-atlas-parity"
 path = "src/bin/metroflow-atlas-parity.rs"
 required-features = ["native-cli"]
