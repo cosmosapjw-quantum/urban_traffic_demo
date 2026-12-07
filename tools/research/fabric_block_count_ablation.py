@@ -22,6 +22,12 @@ Per city (refined districts only, as the tile-mixture script of the third review
   yardsticks          made / mixture over made / actual_draw, split into three factors: the tiles
                       drawn against the mixture's expectation over tiles (at the receipt's ring
                       areas), refine's cell areas against those ring areas, and mu_q / mu_draw;
+  made / ring_draw    blocks made over the ring areas of the districts over the drawn means: a fork
+                      in refine moves its junction into the cell being cut, so a district refined
+                      later is planned for a cell that holds area moved out of its refined
+                      neighbours (cell / ring of the first district refined and of the later ones);
+  shared              of paired cities: the same zone layout, the same tile for the first refined
+                      district, and the share of later districts that draw the same tile;
   per plan            (planned blocks - sum of area / mu_draw) / plans, over the plans plan_row made;
   blocks per km2, largest-10% share, 47.5% and 97.5% levels of block area against the held-out
   town (as fabric_block_diagnosis.py).
@@ -72,13 +78,14 @@ def top10(q):
 def mixture(rc, fam):
     """Blocks made in the refined districts and blocks expected from their tile mixture."""
     area_by = collections.defaultdict(float)
-    made = 0
+    made, counted = 0, []
     bands = fam["tiles_by_band"]
-    for z in rc["zones"]:
+    for i, z in enumerate(rc["zones"]):
         if z["class"] in BUILT_SKIP or not z.get("donor_town"):
             continue
         area_by[(min(z["band"], len(bands) - 1), z["class"])] += shoelace(z["ring"])
         made += z["blocks"]
+        counted.append(i)
     expected, filled, levels = 0.0, 0, set()
     for (b, cls), area in area_by.items():
         pool = bands[b] or next(p for p in bands if p)
@@ -93,14 +100,14 @@ def mixture(rc, fam):
             filled += not t["face_q"]
             levels.add(len(q))
             expected += p * area / float(np.mean(q))
-    return made, expected, filled, sorted(levels)
+    return made, expected, filled, sorted(levels), counted
 
 
 def city_row(d, seed, town_fp, fam_name):
     rc = json.load(open(os.path.join(d, f"receipt_{seed}.json")))
     cal = json.load(open(os.path.join(d, "calibration.json")))["families"][fam_name]
     g = json.load(open(os.path.join(d, f"fab_{seed}.json")))["town"]
-    made, expected, filled, levels = mixture(rc, cal)
+    made, expected, filled, levels, counted = mixture(rc, cal)
     tq, gq = np.asarray(town_fp["blocks"]["face_q"], float), np.asarray(g["blocks"]["face_q"], float)
     row = {"seed": seed, "identity": rc["identity"], "made": made, "expected_mixture": expected, "tiles_without_face_q": filled,
            "tile_face_levels": levels,
@@ -112,12 +119,19 @@ def city_row(d, seed, town_fp, fam_name):
     if tr is None:
         return row
     s = {k: 0.0 for k in TRACE_SUMS}
-    s["expected_actual_q"] = s["expected_actual_draw"] = s["ring_area"] = s["expected_ring_q"] = 0.0
+    s["expected_actual_q"] = s["expected_actual_draw"] = s["ring_area"] = s["expected_ring_q"] = s["expected_ring_draw"] = 0.0
+    # the refined districts of the trace are the districts the mixture counts
+    assert sorted(t["zone"] for t in tr["zones"]) == counted, (d, seed)
+    bands = cal["tiles_by_band"]
+    cell_over_ring, tiles_drawn = [], {}
     for t in tr["zones"]:
         z = rc["zones"][t["zone"]]
         # the trace and the receipt agree, and refine's planned blocks are conserved
         assert z["blocks"] == t["blocks"] == t["done"], (d, seed, t["zone"])
         assert abs((t["planned_created"] - t["planned_dropped"]) - (t["done"] - t["failed"] + t["planned_in_failed"])) < 1e-9, (d, seed, t["zone"])
+        # mu_q is the mean face area of a tile of the district's band pool from its donor town
+        pool = bands[min(z["band"], len(bands) - 1)] or next(p for p in bands if p)
+        assert any(u["town"] == z["donor_town"] and abs(float(np.mean(u["face_q"] or cal["face_q"])) - t["mu_q"]) <= 1e-9 * t["mu_q"] for u in pool), (d, seed, t["zone"])
         for k in TRACE_SUMS:
             s[k] += t[k]
         s["expected_actual_q"] += t["area"] / t["mu_q"]
@@ -125,13 +139,23 @@ def city_row(d, seed, town_fp, fam_name):
         ring = shoelace(z["ring"])
         s["ring_area"] += ring
         s["expected_ring_q"] += ring / t["mu_q"]
+        s["expected_ring_draw"] += ring / t["mu_draw"]
+        cell_over_ring.append(t["area"] / ring)
+        tiles_drawn[t["zone"]] = [z["donor_town"], t["mu_q"], t["mu_draw"]]
     assert int(s["done"]) == made, (d, seed, s["done"], made)
+    assert len(cell_over_ring) > 1, (d, seed)
     # made / mixture over made / actual_draw = tiles drawn x cell areas x levels
     tiles, cells, lv = s["expected_ring_q"] / expected, s["expected_actual_q"] / s["expected_ring_q"], s["expected_actual_draw"] / s["expected_actual_q"]
-    assert abs(tiles * cells * lv - s["expected_actual_draw"] / expected) < 1e-9, (d, seed)
-    row.update({"ring_area": s["ring_area"], "expected_ring_q": s["expected_ring_q"], "yardstick_tiles": tiles, "yardstick_area": cells,
-                "yardstick_levels": lv, "yardstick_ratio": s["expected_actual_draw"] / expected})
     planned_final = s["planned_created"] - s["planned_dropped"]
+    row.update({"ring_area": s["ring_area"], "expected_ring_q": s["expected_ring_q"], "yardstick_tiles": tiles, "yardstick_area": cells,
+                "yardstick_levels": lv, "yardstick_ratio": s["expected_actual_draw"] / expected,
+                # refine plans each district for the area of its cell when its turn comes (refine order is trace order)
+                "expected_ring_draw": s["expected_ring_draw"], "made_over_ring_draw": made / s["expected_ring_draw"],
+                "planned_final_over_ring_draw": planned_final / s["expected_ring_draw"],
+                "area_first_over_ring": cell_over_ring[0], "area_later_over_ring_median": float(np.median(cell_over_ring[1:])),
+                # for the paired comparison only; dropped before the report is written
+                "_layout": hashlib.sha256(json.dumps([[z["class"], z["band"], z["ring"]] for z in rc["zones"]]).encode()).hexdigest(),
+                "_first_zone": tr["zones"][0]["zone"], "_tiles": tiles_drawn})
     row.update({"variant": tr["variant"], "districts": len(tr["zones"]), **{k: s[k] for k in TRACE_SUMS},
                 "expected_actual_q": s["expected_actual_q"], "expected_actual_draw": s["expected_actual_draw"],
                 "made_over_actual_q": made / s["expected_actual_q"], "made_over_actual_draw": made / s["expected_actual_draw"],
@@ -151,7 +175,8 @@ def summary(rows):
     for k in ("made_over_mixture", "made_over_actual_q", "made_over_actual_draw", "mu_draw_over_mu_q", "planned_final_over_actual_draw",
               "made_over_planned_final", "excess_per_plan", "plans_per_expected_block", "strip_replans_per_expected_block",
               "blocks_per_km2_ratio", "top10_area_share", "top10_area_share_town",
-              "yardstick_tiles", "yardstick_area", "yardstick_levels", "yardstick_ratio"):
+              "yardstick_tiles", "yardstick_area", "yardstick_levels", "yardstick_ratio",
+              "made_over_ring_draw", "planned_final_over_ring_draw", "area_first_over_ring", "area_later_over_ring_median"):
         v = med(k, rows)
         if v is not None:
             out[k + "_median"] = v
@@ -163,6 +188,25 @@ def summary(rows):
     for k in ("level_47_5_ratio", "level_97_5_ratio"):
         out[k + "_geometric_mean"] = float(np.exp(np.mean([np.log(r[k]) for r in rows])))
     out["tile_face_levels"] = sorted({n for r in rows for n in r["tile_face_levels"]})
+    return out
+
+
+def sharing(base, other):
+    """What the paired cities (town, seed) of two traced builds share: the zone layout, the tile of
+    the first refined district, and the tiles of the later ones (same donor town and tile means)."""
+    b = {(r["town"], r["seed"]): r for r in base}
+    out = {"pairs": 0, "same_layout": 0, "first_district_same_tile": 0, "later_districts": 0, "later_districts_same_tile": 0}
+    for r in other:
+        q = b.get((r["town"], r["seed"]))
+        if q is None or "_tiles" not in r or "_tiles" not in q:
+            continue
+        out["pairs"] += 1
+        out["same_layout"] += r["_layout"] == q["_layout"]
+        out["first_district_same_tile"] += r["_first_zone"] == q["_first_zone"] and r["_tiles"][r["_first_zone"]] == q["_tiles"][q["_first_zone"]]
+        for zone, tile in r["_tiles"].items():
+            if zone != r["_first_zone"] and zone in q["_tiles"]:
+                out["later_districts"] += 1
+                out["later_districts_same_tile"] += tile == q["_tiles"][zone]
     return out
 
 
@@ -243,8 +287,9 @@ def main(argv):
             # the draws of the four statistics above stay as they were
             if br and orr and all("made_over_actual_draw" in r for r in [*br, *orr]):
                 F["paired_against_base"][n]["made_over_actual_draw"] = paired(br, orr, "made_over_actual_draw", rng_draw)
+                F.setdefault("shared_with_base", {})[n] = sharing(br, orr)
         out["families"][fam] = F
-    out["per_city"] = rows
+    out["per_city"] = {n: [{k: v for k, v in r.items() if not k.startswith("_")} for r in rs] for n, rs in rows.items()}
     with open(target, "w") as fh:
         json.dump(out, fh, indent=1)
     for fam in fams:

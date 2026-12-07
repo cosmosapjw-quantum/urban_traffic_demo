@@ -1,6 +1,6 @@
 """Checks of tools/research/fabric_block_count_ablation.py on small hand-made receipts (no city is
-generated here): the tile-mixture expectation, the checks on the refine trace, the split of the
-two yardsticks, the paired change."""
+generated here): the tile-mixture expectation, the checks on the refine trace, the yardsticks, what
+paired cities share, the paired change."""
 import json
 from pathlib import Path
 import sys
@@ -20,9 +20,9 @@ def square(w, h):
 FAMILY = {
     "face_q": [50.0, 150.0],
     "tiles_by_band": [
-        [{"face_q": [100.0, 300.0], "landuse": {"residential": 1.0}},
-         {"face_q": [400.0, 400.0], "landuse": {"residential": 1.0, "commercial": 1.0}}],
-        [{"face_q": [], "landuse": {"residential": 0.0}}],
+        [{"town": "x", "face_q": [100.0, 300.0], "landuse": {"residential": 1.0}},
+         {"town": "z", "face_q": [400.0, 400.0], "landuse": {"residential": 1.0, "commercial": 1.0}}],
+        [{"town": "y", "face_q": [], "landuse": {"residential": 0.0}}],
         [],
     ],
 }
@@ -37,26 +37,33 @@ ZONES = [
 
 class MixtureTest(unittest.TestCase):
     def test_tiles_weighted_by_use_with_the_generator_fallbacks(self):
-        made, expected, filled, levels = ab.mixture({"zones": ZONES}, FAMILY)
+        made, expected, filled, levels, counted = ab.mixture({"zones": ZONES}, FAMILY)
         # band 0: tiles of means 200 and 400 at equal weight; band 2 has no tiles and takes band 0's;
         # band 1: no tile holds the use, so the tiles weigh alike, and the empty face list is the family's (mean 100)
         self.assertEqual(made, 52)
         self.assertAlmostEqual(expected, 10000 * (0.5 / 200 + 0.5 / 400) + 2000 * (0.5 / 200 + 0.5 / 400) + 1000 / 100)
         self.assertEqual(filled, 1)
         self.assertEqual(levels, [2])
+        self.assertEqual(counted, [0, 1, 3])
+
+
+def district(zone, area, mu_q, mu_draw, blocks, plans, planned, expected, replans, dropped, failed, kept, strips, dealt):
+    return {"zone": zone, "area": area, "mu_draw": mu_draw, "mu_q": mu_q, "blocks": blocks, "plans_created": plans, "planned_created": planned,
+            "expected_created_draw": expected, "strip_replans": replans, "planned_dropped": dropped, "done": float(blocks), "failed": failed,
+            "planned_in_failed": kept, "strip_cuts": strips, "dealt_cuts": dealt}
 
 
 class TraceTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.d = Path(self.tmp.name)
-        zones = json.loads(json.dumps([ZONES[0], ZONES[2]]))  # a copy: tests below alter it
-        # one refined district whose mesh cell (10,500 m2) is 5% larger than its receipt ring (10,000 m2):
-        # 44 blocks planned by 3 plans, a strip re-plan dropped 2, one failed cut kept 3 as one
-        trace = {"zone": 0, "area": 10500.0, "mu_draw": 250.0, "mu_q": 200.0, "blocks": 40, "plans_created": 3.0, "planned_created": 44.0,
-                 "expected_created_draw": 41.5, "strip_replans": 1.0, "planned_dropped": 2.0, "done": 40.0, "failed": 1.0,
-                 "planned_in_failed": 3.0, "strip_cuts": 1.0, "dealt_cuts": 30.0}
-        self.receipt = {"identity": "c1", "zones": zones, "ablation_trace": {"variant": "trace", "zones": [trace]}}
+        zones = json.loads(json.dumps([ZONES[0], ZONES[2], ZONES[3]]))  # a copy: tests below alter it
+        # two refined districts, refined in this order; each cell is 5% larger than its receipt ring.
+        # The first: 44 blocks planned by 3 plans, a strip re-plan dropped 2, one failed cut kept 3 as one;
+        # the second: 3 blocks planned by one plan.
+        trace = [district(0, 10500.0, 200.0, 250.0, 40, 3.0, 44.0, 41.5, 1.0, 2.0, 1.0, 3.0, 1.0, 30.0),
+                 district(2, 2100.0, 400.0, 500.0, 3, 1.0, 3.0, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0)]
+        self.receipt = {"identity": "c1", "zones": zones, "ablation_trace": {"variant": "trace", "zones": trace}}
         (self.d / "calibration.json").write_text(json.dumps({"families": {"compact": FAMILY}}))
         q = list(np.geomspace(300, 30000, 20))
         (self.d / "fab_11.json").write_text(json.dumps({"town": {"blocks": {"per_km2": 300.0, "face_q": q}}}))
@@ -71,23 +78,27 @@ class TraceTest(unittest.TestCase):
 
     def test_ratios_from_the_trace(self):
         r = self.row()
-        self.assertEqual(r["made"], 40)
-        self.assertAlmostEqual(r["made_over_actual_draw"], 40 / (10500 / 250))
-        self.assertAlmostEqual(r["made_over_actual_q"], 40 / (10500 / 200))
+        self.assertEqual(r["made"], 43)
+        self.assertAlmostEqual(r["made_over_actual_draw"], 43 / (10500 / 250 + 2100 / 500))
+        self.assertAlmostEqual(r["made_over_actual_q"], 43 / (10500 / 200 + 2100 / 400))
         self.assertAlmostEqual(r["mu_draw_over_mu_q"], 1.25)
-        self.assertAlmostEqual(r["excess_per_plan"], (44 - 41.5) / 3)
-        self.assertAlmostEqual(r["planned_final_over_actual_draw"], 42 / 42)
+        self.assertAlmostEqual(r["excess_per_plan"], (47 - 45.7) / 4)
+        self.assertAlmostEqual(r["planned_final_over_actual_draw"], 45 / 46.2)
         self.assertAlmostEqual(r["blocks_per_km2_ratio"], 2.0)
         self.assertAlmostEqual(r["level_47_5_ratio"], 0.5)
 
-    def test_the_two_yardsticks_split_into_tiles_areas_and_levels(self):
+    def test_the_yardsticks(self):
         r = self.row()
-        mixture = 10000 * (0.5 / 200 + 0.5 / 400)  # the ring area, tiles of the band by use
-        self.assertAlmostEqual(r["yardstick_tiles"], (10000 / 200) / mixture)
+        mixture = 12000 * (0.5 / 200 + 0.5 / 400)  # the ring areas, tiles of the band (band 2 takes band 0's) by use
+        self.assertAlmostEqual(r["yardstick_tiles"], (10000 / 200 + 2000 / 400) / mixture)
         self.assertAlmostEqual(r["yardstick_area"], 1.05)
-        self.assertAlmostEqual(r["yardstick_levels"], 200 / 250)
+        self.assertAlmostEqual(r["yardstick_levels"], 0.8)
         self.assertAlmostEqual(r["yardstick_ratio"], r["made_over_mixture"] / r["made_over_actual_draw"])
         self.assertAlmostEqual(r["yardstick_tiles"] * r["yardstick_area"] * r["yardstick_levels"], r["yardstick_ratio"])
+        self.assertAlmostEqual(r["made_over_ring_draw"], 43 / (10000 / 250 + 2000 / 500))
+        self.assertAlmostEqual(r["planned_final_over_ring_draw"], 45 / 44)
+        self.assertAlmostEqual(r["area_first_over_ring"], 1.05)
+        self.assertAlmostEqual(r["area_later_over_ring_median"], 1.05)
 
     def test_unconserved_planned_blocks_are_refused(self):
         self.receipt["ablation_trace"]["zones"][0]["planned_dropped"] = 1.0
@@ -98,6 +109,25 @@ class TraceTest(unittest.TestCase):
         self.receipt["zones"][0]["blocks"] = 39
         with self.assertRaises(AssertionError):
             self.row()
+
+    def test_a_trace_without_every_refined_district_is_refused(self):
+        self.receipt["ablation_trace"]["zones"].pop()
+        with self.assertRaises(AssertionError):
+            self.row()
+
+    def test_a_tile_mean_from_no_tile_of_the_donor_town_is_refused(self):
+        self.receipt["ablation_trace"]["zones"][0]["mu_q"] = 400.0  # the mean of a tile of another town
+        with self.assertRaises(AssertionError):
+            self.row()
+
+
+class SharingTest(unittest.TestCase):
+    def test_layout_and_tiles_of_paired_cities(self):
+        a = {"town": "t", "seed": 11, "_layout": "L", "_first_zone": 0, "_tiles": {0: ["x", 1.0, 2.0], 3: ["x", 1.0, 2.0], 5: ["y", 3.0, 4.0]}}
+        b = {"town": "t", "seed": 11, "_layout": "L", "_first_zone": 0, "_tiles": {0: ["x", 1.0, 2.0], 3: ["z", 1.5, 2.5], 5: ["y", 3.0, 4.0]}}
+        c = {"town": "u", "seed": 11, "_layout": "M"}  # an untraced city is left out
+        s = ab.sharing([a, c], [b, c])
+        self.assertEqual(s, {"pairs": 1, "same_layout": 1, "first_district_same_tile": 1, "later_districts": 2, "later_districts_same_tile": 1})
 
 
 class PairedTest(unittest.TestCase):
