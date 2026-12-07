@@ -18,10 +18,16 @@ the absolute difference of a scalar. Per band of r / R the same for block areas.
 are not read here; only the v2 fingerprints (aggregates) and generated cities.
 
 Provenance: generated files are kept under WORK_DIR/<key>/, where the key hashes the generator
-binary, the fingerprints, the measuring scripts and the modules they import, the terrain, the size
-and the population, so a rerun never takes outputs of another generator or request for its own; a
-city is reused only when its receipt names the requested terrain, seed, population and table. The report records the git revision, those hashes, the table hash and the
-identities of every held-out run, and every failed step with the end of its log. The design of the
+binary, the fingerprints, the measuring scripts and the modules they import, the numpy and scipy
+versions, the terrain, the size and the population, so a rerun never takes outputs of another
+generator or request for its own. Within a key, a calibration is reused only when it leaves out
+the held-out town; a city only when its receipt names the requested terrain, seed, population and
+table and the city's own identity; a measurement only with the city it measured (a receipt or a
+measurement without its city is renamed to *.orphan and made again with the city). A reuse that
+fails these checks is reported as a failed step, and the files are left as they are; nothing is
+deleted. The report records the git revision, those
+hashes, the table hash and the identities of every held-out run, and every failed step with the
+end of its log. The design of the
 generator was settled while looking at results on these same towns: the leave-one-town-out ratio
 tests the calibration of a town it did not see, not the design.
 """
@@ -35,6 +41,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
+import scipy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -157,8 +164,17 @@ def git_state():
     return {"revision": rev, "commit_time": when, "uncommitted_changes_to_tracked_files": bool(dirty)}
 
 
-def stale(rec, terrain, seed, population, table_sha):
-    """Why an existing receipt does not answer the request (None when it does)."""
+def keep_aside(path):
+    """Rename a file that is not reused to <path>.orphan (or .orphan1, ...): nothing is deleted."""
+    k, dest = 0, path + ".orphan"
+    while os.path.exists(dest):
+        k += 1
+        dest = f"{path}.orphan{k}"
+    os.rename(path, dest)
+
+
+def stale(rec, terrain, seed, population, table_sha, city):
+    """Why an existing city and its receipt do not answer the request (None when they do)."""
     try:
         r = json.load(open(rec))
     except (OSError, ValueError) as e:
@@ -169,6 +185,12 @@ def stale(rec, terrain, seed, population, table_sha):
             return f"receipt {k} {r.get(k)!r} is not {v!r}"
     if r.get("calibration", {}).get("sha256") != table_sha:
         return "receipt table hash differs from the table"
+    try:
+        ident = json.load(open(city)).get("identity")
+    except (OSError, ValueError) as e:
+        return f"unreadable city: {e}"
+    if not ident or r.get("identity") != ident:
+        return "receipt identity differs from the city's"
     return None
 
 
@@ -181,7 +203,15 @@ def one(job):
     cal = os.path.join(d, "calibration.json")
     log = os.path.join(d, "log.txt")
     failures = []
-    if not os.path.exists(cal):
+    if os.path.exists(cal):
+        try:
+            left_out = json.load(open(cal)).get("excluded")
+        except (OSError, ValueError) as e:
+            left_out = f"unreadable: {e}"
+        if left_out != [held]:
+            failures.append({"step": "reuse", "returncode": None, "log_tail": [f"calibration leaves out {left_out!r}, not [{held!r}]"]})
+            return held, [], None, {}, failures
+    else:
         rc = run([sys.executable, os.path.join(HERE, "fabric_calibration.py"), fab_dir, cal, "--exclude", held], log)
         if rc != 0 or not os.path.exists(cal):
             failures.append({"step": "calibrate", "returncode": rc, "log_tail": tail(log)})
@@ -190,19 +220,25 @@ def one(job):
     table_sha = sha256_file(cal)
     for seed in seeds:
         city, rec, fab = (os.path.join(d, f"{x}_{seed}.json") for x in ("city", "receipt", "fab"))
-        if os.path.exists(city):
-            why = stale(rec, terrain, seed, population, table_sha)
+        fresh = not os.path.exists(city)
+        if fresh:
+            # a receipt or measurement left without its city is kept aside and made again with it
+            for x in (rec, fab):
+                if os.path.exists(x):
+                    keep_aside(x)
+            rc = run([binary, "generate-with", cal, f"fabric-{family}", terrain, "12000", str(seed), str(population), city, rec], log)
+            if rc != 0 or not os.path.exists(city):
+                failures.append({"step": "generate", "seed": seed, "returncode": rc, "log_tail": tail(log)})
+                continue
+        else:
+            why = stale(rec, terrain, seed, population, table_sha, city)
             if why:
                 failures.append({"step": "reuse", "seed": seed, "returncode": None, "log_tail": [why]})
                 continue
-        if not os.path.exists(fab):
-            if not os.path.exists(city):
-                rc = run([binary, "generate-with", cal, f"fabric-{family}", terrain, "12000", str(seed), str(population), city, rec], log)
-                if rc != 0:
-                    failures.append({"step": "generate", "seed": seed, "returncode": rc, "log_tail": tail(log)})
-                    continue
+        # a measurement is kept only with the city it measured
+        if fresh or not os.path.exists(fab):
             rc = run([sys.executable, os.path.join(HERE, "street_fabric_v2.py"), "city", city, fab], log)
-            if rc != 0:
+            if rc != 0 or not os.path.exists(fab):
                 failures.append({"step": "measure", "seed": seed, "returncode": rc, "log_tail": tail(log)})
                 continue
         identities[str(seed)] = json.load(open(city)).get("identity")
@@ -227,9 +263,10 @@ def main(argv):
     scripts = {x: sha256_file(os.path.join(HERE, x)) for x in ("fabric_calibration.py", "street_fabric_v2.py", "street_fabric.py")}
     provenance = {"git": git_state(), "binary": binary, "binary_sha256": sha256_file(binary),
                   "binary_mtime": datetime.datetime.fromtimestamp(os.path.getmtime(binary)).astimezone().isoformat(timespec="seconds"),
-                  "fingerprints_sha256": digest.hexdigest(), "scripts_sha256": scripts, "python": platform.python_version()}
-    key = hashlib.sha256(json.dumps([provenance["binary_sha256"], provenance["fingerprints_sha256"], scripts, terrain, population, 12000],
-                                    sort_keys=True).encode()).hexdigest()[:16]
+                  "fingerprints_sha256": digest.hexdigest(), "scripts_sha256": scripts, "python": platform.python_version(),
+                  "numpy": np.__version__, "scipy": scipy.__version__}
+    key = hashlib.sha256(json.dumps([provenance["binary_sha256"], provenance["fingerprints_sha256"], scripts, np.__version__, scipy.__version__,
+                                     terrain, population, 12000], sort_keys=True).encode()).hexdigest()[:16]
     provenance["cache_key"] = key
     families = opt.get("families", ",".join(fc.FAMILIES)).split(",")
     work = os.path.join(work, key)

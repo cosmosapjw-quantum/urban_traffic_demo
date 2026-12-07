@@ -17,7 +17,8 @@
 //!    main road along its long side, a row that keeps the draw until its first cell is cut;
 //!    otherwise a cell of the drawn area is peeled, or the cell is halved where the draw is half
 //!    of it or more; a piece within the octave (a factor of sqrt 2) of the draw is a main-road
-//!    cell at once; every other piece draws again;
+//!    cell at once; every other piece draws again; a cell whose cut fails stays a district,
+//!    larger than the rule allows (counted in the ledger);
 //! 3. every district draws a dominant land use for its band (water excepted: the terrain owns
 //!    water), then a donor tile of its band, each
 //!    tile weighted by its share of that use; the tile gives the district its block size and
@@ -30,12 +31,14 @@
 //!    tile, as many as bring their sum closest (in ratio) to the cell's area, scaled to fill it;
 //!    one block: the cell is a block. Where the cell is wider than the long side of a block of the
 //!    first area and an elongation drawn from the tile, a street is first laid along the long
-//!    side that far in: a row, planned the same way from that first block, and only peeled; else
-//!    the first planned block is peeled across the long side of the cell. After every cut the
-//!    planned blocks are dealt to the two pieces, to the peeled piece as many as come closest (in
-//!    ratio) to its area, each share scaled to its piece, and keeps the row status of the cell
-//!    (a piece of a cell that is not a row may still lay a row); a row ends on a planned block,
-//!    and only a cell whose cut fails keeps several planned blocks as one; a
+//!    side that far in: a row, planned afresh the same way from that first block and only peeled,
+//!    while the rest of the cell is planned afresh (the cell's other planned blocks are dropped);
+//!    else the first planned block is peeled across the long side of the cell (failing that, from
+//!    the other end, then the cell is halved). After every other cut the planned blocks are dealt
+//!    to the two pieces, to the peeled piece as many as come closest (in ratio) to its area, each
+//!    share scaled to its piece, and each piece keeps the row status of the cell (a piece of a
+//!    cell that is not a row draws a new elongation and may still lay a row); a row ends on a
+//!    planned block, and only a cell whose cut fails keeps several planned blocks as one; a
 //!    street that ends on the cell is continued instead (a four-way junction) while the
 //!    district's share of four-way junctions is below the tile's; every street is squared to the
 //!    two sides it crosses, then deviates by a drawn stem angle and bends to a drawn sinuosity;
@@ -50,23 +53,41 @@
 //!
 //! Fixed rules of the engine, declared and not calibrated: the shortest street (`SHORT`, set by
 //! the 1.25 s engine step), the clearances `NEAR`, `TIP`, the smallest angle `ANGLE` and the
-//! snapping distance `SNAP` of the subdivision, the corridor break (650 m planar, below the
-//! frozen 800 m), bridges at least 450 m apart, the 120 m housing buffer around industry of the
-//! original zoning, the smallest developable lot (600 m2, 9 m mean width), the share of housing
+//! snapping distance `SNAP` of the subdivision, the smallest block `MIN_BLOCK` (520 m2: the
+//! smallest piece a block cut leaves, and the face that step 7 joins to a neighbour) and the
+//! smallest district `MIN_DISTRICT` (12,000 m2: the smallest piece an arm or main-road cut
+//! leaves), the corridor break (650 m planar, below the frozen 800 m), bridges at least 450 m
+//! apart, the 120 m housing buffer around industry of the original zoning, the developable lot
+//! (600 m2 to 18 ha, 9 m mean width, an outline of at most 200 corners), the share of housing
 //! capacity in use (0.75) and the job densities of the grown generator; and the frozen gate of
-//! the PRD, which every emitted city passes. Also declared: the reach of the town, 2.3 R + 500 m,
+//! the PRD, which every emitted city passes. Also declared: the street network inside a frame
+//! 75 m in from the map edge; the centre at a point set by the terrain (river 0.52 L, 0.50 L;
+//! valley 0.50 L, 0.548 L; coast 0.30 L, 0.50 L; lake 0.378 L, 0.485 L; else the middle), or the
+//! first point on rings 100 m apart about it (16 directions) at least 180 m from water and
+//! protected land and more than 400 m inside the map edge; the reach of the town, 2.3 R + 500 m,
 //! beyond which cells stay open land; at least two arms, their bearings uniform within k equal
-//! sectors, each walked out to 1.6 L and started from the cell found 40 m along its bearing; the
-//! main-road rule of step 2 (stop at sqrt 2 times the draw, a piece within the octave of the draw
-//! is a main-road cell); the octave within which a continued street counts as the planned block;
-//! a new face at least 7 m wide on average (twice its area over its perimeter, the engine's
-//! admissibility rule); five tries for each dead end, placed on an edge at least 2 SNAP + 8 m long,
-//! at least SNAP + 3 m from its ends, and at least SHORT + 3 m long; four passes of corridor breaks;
-//! and the family's axis alignment (the share of its tiles whose street axis follows the town's)
-//! used as the probability that a district takes the town's axis (never, for a table without
-//! it). Fallbacks are counted in the ledger: a band without tiles takes the first band with tiles,
-//! a band without main-cell areas the family's areas, a band without district uses residential,
-//! and a district whose use no tile of its band holds a tile drawn uniformly.
+//! sectors; the first two arms the first bearing and the one nearest its opposite, laid through
+//! the centre as one street, or as a straight street along the first bearing and its opposite
+//! where the walks cannot be laid; every further arm (j = 0, 1, ...) leaving the nearer of the
+//! two at a junction j / 2 + 1 (integer division) drawn main-road lengths along it from the
+//! centre (at the centre where the arm is shorter), from the cell found 40 m along its bearing
+//! (no such cell: the arm is not laid, counted in the ledger), and laid straight where its walk
+//! cannot be; every arm walked out to 1.6 L in steps of at least SHORT + 1 m, each turn back
+//! towards its bearing; the main-road rule of step 2 (stop at sqrt 2 times the draw, a piece
+//! within the octave of the draw is a main-road cell); a row at most half its cell deep, laid only
+//! in a cell larger than twice the smallest piece the cut may leave; the octave within which a
+//! continued street counts as the planned block; a new face at least 7 m wide on average (twice
+//! its area over its perimeter, the engine's admissibility rule); five tries for each dead end,
+//! placed on an edge at least 2 SNAP + 8 m long, at least SNAP + 3 m from its ends, at least
+//! SHORT + 3 m long and at least TIP + 1 m from the other dead ends of its block; four passes of
+//! corridor breaks, a break at least SHORT + 2 m from the ends of a street segment, tried every
+//! SHORT + NEAR m out from the middle of the junction-free stretch; and the family's axis
+//! alignment (the share of its tiles whose street axis follows the town's) used as the
+//! probability that a district takes the town's axis (never, for a table without it). Fallbacks
+//! are counted in the ledger: a band without tiles takes the first band with tiles (a table holds
+//! one list of tiles for each of the three bands, or is refused), a band without main-cell areas
+//! the family's areas, a band without district uses residential, and a district whose use no tile
+//! of its band holds a tile drawn uniformly; a main-road cell whose cut fails is counted too.
 use crate::{
     atlas_grow::{
         add, dir, dot, extents, frame_of, inside, line_angle, point_segment, ray_hit, rotate, segment_segment, sub, unit_of, District, End, Fabric, Mesh, Rng,
@@ -169,6 +190,11 @@ pub(crate) fn calibration(text: &str) -> CoreResult<Calibration> {
         }
         if f.tiles_by_band.iter().all(|b| b.is_empty()) {
             return Err(bad(format!("calibration table: family {name} has no tiles")));
+        }
+        // one list of tiles for each of the three bands of `band_of` (an empty one is a counted
+        // fallback; a missing one would silently take another band)
+        if f.tiles_by_band.len() != 3 {
+            return Err(bad(format!("calibration table: family {name} has {} lists of tiles, not one for each of 3 bands", f.tiles_by_band.len())));
         }
         for t in f.tiles_by_band.iter().flatten() {
             let lists = [
@@ -1035,6 +1061,19 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
     mesh.fork_guard = true;
     let reach = 2.3 * radius + 500.;
     let mut ledger: BTreeMap<&'static str, usize> = BTreeMap::new();
+    // every fallback and failure counter is in the receipt, zero included
+    for k in [
+        "arms_not_laid",
+        "main_cells_from_family_areas",
+        "main_cells_left_uncut",
+        "districts_use_defaulted",
+        "districts_tiles_from_another_band",
+        "districts_tile_drawn_uniformly",
+        "districts_with_family_lists",
+        "dead_ends_with_family_lengths",
+    ] {
+        ledger.insert(k, 0);
+    }
     // 1. arms: the first two leave the centre in opposite directions as one street
     let k = (fam.arterial_crossings.round().max(2.)) as usize;
     let mut angles: Vec<f64> = (0..k).map(|i| rot + 2. * PI * (i as f64 + rng.unit() - 0.5) / k as f64).collect();
@@ -1127,15 +1166,16 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
         let outside = near > reach;
         let b = band_of(x, &cal.bands);
         let by_band = fam.main_cell_face_ha_by_band.get(b).filter(|q| !q.is_empty());
-        if by_band.is_none() && kept.is_none() {
-            *ledger.entry("main_cells_from_family_areas").or_default() += 1;
-        }
         let q = by_band.unwrap_or(&fam.main_cell_face_ha_q);
         let (goal, elong) = kept.unwrap_or_else(|| {
             let g = 1e4 * draw(q, rng.unit(), true);
             // without measured main-cell shapes a main road only peels
             (g, if fam.main_cell_elong_q.is_empty() { f64::INFINITY } else { draw(&fam.main_cell_elong_q, rng.unit(), true).max(1.) })
         });
+        // a draw that decides nothing (the cell is finished or beyond the reach) is not counted
+        if by_band.is_none() && kept.is_none() && !last && !outside {
+            *ledger.entry("main_cells_from_family_areas").or_default() += 1;
+        }
         if !last && !outside && area.abs() > SQRT_2 * goal {
             if let Some((a2, b2, _, strip)) = cut(&mut mesh, c, frame_of(&ps), goal, elong, 1, MIN_DISTRICT, &fam.stem_q, &fam.main_sinuosity_q, &mut rng, row, false) {
                 *ledger.entry("main_cuts").or_default() += 1;
@@ -1151,6 +1191,8 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
                 queue.push((near, None, row, off(near) <= SQRT_2.ln()));
                 continue;
             }
+            // the cut failed: the cell stays a district larger than the rule of step 2 allows
+            *ledger.entry("main_cells_left_uncut").or_default() += 1;
         }
         // the cell is a district: a dominant land use for its band, then a donor tile of the band
         let class = if outside || (blocked(mid) && ps.iter().all(|&p| blocked(p))) {
@@ -1592,6 +1634,12 @@ mod tests {
         let mut w: serde_json::Value = serde_json::from_str(CALIBRATION).unwrap();
         w["families"]["mixed"]["stem_q"] = serde_json::json!([]);
         assert!(calibration(&w.to_string()).is_err());
+        // one list of tiles for each of the three bands: a band may be empty, not missing
+        let mut x: serde_json::Value = serde_json::from_str(CALIBRATION).unwrap();
+        x["families"]["gridiron"]["tiles_by_band"][2] = serde_json::json!([]);
+        assert!(calibration(&x.to_string()).is_ok());
+        x["families"]["gridiron"]["tiles_by_band"].as_array_mut().unwrap().pop();
+        assert!(calibration(&x.to_string()).is_err());
     }
 
     #[test]
