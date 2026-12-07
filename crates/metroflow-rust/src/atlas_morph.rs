@@ -1331,12 +1331,23 @@ pub(crate) fn finish(cx: &Finish<'_>, xy: &[Point], edges: &mut Vec<Edge>, f: &F
         }
     }
     let plan = |e: &Edge| dist(xy[e.a], xy[e.b]);
-    let along = |e: &Edge| crate::atlas_roads::ground(&land.terrain, xy[e.a], xy[e.b]).map_or_else(|_| dist(xy[e.a], xy[e.b]), |x| x.1);
+    // a street whose length along the ground cannot be had stops the city, not the gate's check
+    let unmeasured = std::cell::Cell::new(false);
+    let along = |e: &Edge| match crate::atlas_roads::ground(&land.terrain, xy[e.a], xy[e.b]) {
+        Ok(x) => x.1,
+        Err(_) => {
+            unmeasured.set(true);
+            dist(xy[e.a], xy[e.b])
+        }
+    };
     let kept = match (cx.exits, cx.ground_corridor) {
         (false, _) => [0, 0],
         (true, false) => exits(xy, edges, &plan),
         (true, true) => exits(xy, edges, &along),
     };
+    if unmeasured.get() {
+        return Err(bad("a street has no length along the ground"));
+    }
     outside -= kept[0] + kept[1];
     if keep_largest(xy.len(), edges) > 0 {
         return Err(bad("urban footprint not connected"));

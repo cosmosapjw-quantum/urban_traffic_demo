@@ -103,3 +103,11 @@ class CityZoneTests(unittest.TestCase):
         for wrong in ({**receipt, "identity": "other"}, {**receipt, "schema": "other"}):
             with self.assertRaises(ValueError):
                 city_zones(self.city(), wrong)
+
+    def test_city_layer_needs_a_projection_that_names_the_city(self):
+        from metroflow_frontend.spatial import _city_layer
+        layer = _city_layer({"city_identity": "city"}, self.city(), None)
+        self.assertEqual(len(layer["blocks"]), 3)
+        for spatial in ({}, {"city_identity": "other"}):
+            with self.assertRaises(ValueError):
+                _city_layer(spatial, self.city(), None)

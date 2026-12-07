@@ -24,7 +24,9 @@ def _validate_spatial(spatial):
 
 def _city_layer(spatial, city, zone_receipt):
     """Blocks and zones of the authoritative city input, in the projection's frame (x, -y)."""
-    if spatial.get("city_identity") not in (None, city.get("identity")):
+    if spatial.get("city_identity") is None:
+        raise ValueError("the projection names no city identity to bind the city to")
+    if spatial["city_identity"] != city.get("identity"):
         raise ValueError("city identity differs")
     from .zones import city_zones
     xy = {n["id"]: (n["xyz"][0], -n["xyz"][1]) for n in city["roadmap"]["nodes"]}

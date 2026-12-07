@@ -44,3 +44,7 @@ countries (about 2,000 highway ways per window), so Korean values understate the
   Unlike the first pass, these aggregates are inputs of a generator, by the user's decision of
   2026-12-07; the generator is checked on towns left out of its table
   (`tools/research/fabric_validate.py`).
+- Declared after the independent review of 2026-12-08: a v2 file also holds `mask.centre_offset_m`,
+  the offset (on the 25 m grid of the measurement) from the label point to the peak of junction
+  density, about which the bands of r / R are drawn, and the mask's area and radius R. With the
+  label point it locates the town's centre to 25 m; it holds no street or land-use geometry.

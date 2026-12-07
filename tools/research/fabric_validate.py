@@ -2,7 +2,7 @@
 """Held-out validation of the v2 street generator (atlas_fabric): leave one town out.
 
 usage: fabric_validate.py FAB2_DIR WORK_DIR OUT_JSON [--seeds 11,12] [--terrain flat] [--jobs 8]
-       [--population 100000] [--families compact,finegrain,...]
+       [--population 100000] [--families compact,finegrain,...] [--bin PATH]
 
 For every town h of every family: the family is calibrated without h (fabric_calibration.py
 --exclude h), cities are generated from that table (metroflow-morph-city generate-with) and measured
@@ -16,9 +16,18 @@ and the ratio generated / spread (1 for a generator that makes the typical town 
 1-Wasserstein distance between quantile functions (of logarithms for positive scale quantities) or
 the absolute difference of a scalar. Per band of r / R the same for block areas. Raw OSM extracts
 are not read here; only the v2 fingerprints (aggregates) and generated cities.
+
+Provenance: generated files are kept under WORK_DIR/<key>/, where the key hashes the generator
+binary, the fingerprints and the two measuring scripts, so a rerun never takes outputs of another
+generator for its own. The report records the git revision, those hashes, the table hash and the
+identities of every held-out run, and every failed step with the end of its log. The design of the
+generator was settled while looking at results on these same towns: the leave-one-town-out ratio
+tests the calibration of a town it did not see, not the design.
 """
+import hashlib
 import json
 import os
+import platform
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -121,25 +130,58 @@ def run(cmd, log):
         return subprocess.run(cmd, stdout=fh, stderr=fh).returncode
 
 
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def tail(path, n=12):
+    try:
+        with open(path, errors="replace") as fh:
+            return fh.read().splitlines()[-n:]
+    except OSError:
+        return []
+
+
+def git_state():
+    rev = subprocess.run(["git", "-C", WT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "-C", WT, "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True).stdout.strip()
+    return {"revision": rev, "uncommitted_changes": bool(dirty)}
+
+
 def one(job):
-    """Calibrate without the held-out town, generate the seeds, measure them."""
-    fab_dir, work, family, held, seeds, terrain, population = job
+    """Calibrate without the held-out town, generate the seeds, measure them. Returns the held-out
+    town, its measured cities, the table hash, the city identities and the failed steps."""
+    fab_dir, work, family, held, seeds, terrain, population, binary = job
     d = os.path.join(work, held)
     os.makedirs(d, exist_ok=True)
     cal = os.path.join(d, "calibration.json")
     log = os.path.join(d, "log.txt")
+    failures = []
     if not os.path.exists(cal):
-        run([sys.executable, os.path.join(HERE, "fabric_calibration.py"), fab_dir, cal, "--exclude", held], log)
-    made = []
+        rc = run([sys.executable, os.path.join(HERE, "fabric_calibration.py"), fab_dir, cal, "--exclude", held], log)
+        if rc != 0 or not os.path.exists(cal):
+            failures.append({"step": "calibrate", "returncode": rc, "log_tail": tail(log)})
+            return held, [], None, {}, failures
+    made, identities = [], {}
     for seed in seeds:
         city, rec, fab = (os.path.join(d, f"{x}_{seed}.json") for x in ("city", "receipt", "fab"))
         if not os.path.exists(fab):
-            if not os.path.exists(city) and run([BIN, "generate-with", cal, f"fabric-{family}", terrain, "12000", str(seed), str(population), city, rec], log) != 0:
+            if not os.path.exists(city):
+                rc = run([binary, "generate-with", cal, f"fabric-{family}", terrain, "12000", str(seed), str(population), city, rec], log)
+                if rc != 0:
+                    failures.append({"step": "generate", "seed": seed, "returncode": rc, "log_tail": tail(log)})
+                    continue
+            rc = run([sys.executable, os.path.join(HERE, "street_fabric_v2.py"), "city", city, fab], log)
+            if rc != 0:
+                failures.append({"step": "measure", "seed": seed, "returncode": rc, "log_tail": tail(log)})
                 continue
-            if run([sys.executable, os.path.join(HERE, "street_fabric_v2.py"), "city", city, fab], log) != 0:
-                continue
+        identities[str(seed)] = json.load(open(city)).get("identity")
         made.append(json.load(open(fab))["town"])
-    return held, made
+    return held, made, sha256_file(cal), identities, failures
 
 
 def main(argv):
@@ -147,19 +189,32 @@ def main(argv):
     opt = {a[2:]: argv[i + 1] for i, a in enumerate(argv) if a.startswith("--")}
     seeds = [int(x) for x in opt.get("seeds", "11,12").split(",")]
     terrain, jobs, population = opt.get("terrain", "flat"), int(opt.get("jobs", "8")), int(opt.get("population", "100000"))
-    fabs = {}
+    binary = os.path.abspath(opt.get("bin", BIN))
+    fabs, digest = {}, hashlib.sha256()
     for name in sorted(os.listdir(fab_dir)):
         if name.endswith(".json"):
-            f = json.load(open(os.path.join(fab_dir, name)))
+            path = os.path.join(fab_dir, name)
+            f = json.load(open(path))
             if f.get("schema") == "metroflow_street_fabric_v2" and fc.family_of(f["key"]):
                 fabs[f["key"]] = f
+                digest.update(name.encode() + bytes.fromhex(sha256_file(path)))
+    scripts = {x: sha256_file(os.path.join(HERE, x)) for x in ("fabric_calibration.py", "street_fabric_v2.py")}
+    provenance = {"git": git_state(), "binary": binary, "binary_sha256": sha256_file(binary), "fingerprints_sha256": digest.hexdigest(),
+                  "scripts_sha256": scripts, "python": platform.python_version()}
+    key = hashlib.sha256(json.dumps([provenance["binary_sha256"], provenance["fingerprints_sha256"], scripts], sort_keys=True).encode()).hexdigest()[:16]
+    provenance["cache_key"] = key
     families = opt.get("families", ",".join(fc.FAMILIES)).split(",")
-    todo = [(fab_dir, work, fc.family_of(k), k, seeds, terrain, population) for k in sorted(fabs) if fc.family_of(k) in families]
+    work = os.path.join(work, key)
+    todo = [(fab_dir, work, fc.family_of(k), k, seeds, terrain, population, binary) for k in sorted(fabs) if fc.family_of(k) in families]
     os.makedirs(work, exist_ok=True)
     with ThreadPoolExecutor(jobs) as pool:
-        generated = dict(pool.map(one, todo))
+        results = list(pool.map(one, todo))
+    generated = {r[0]: r[1] for r in results}
+    runs = {r[0]: {"table_sha256": r[2], "identities": r[3], "failures": r[4]} for r in results}
     report = {"schema": "metroflow_fabric_validation_v1", "seeds": seeds, "terrain": terrain, "population": population,
               "distance": "1-Wasserstein between quantile functions (of logarithms for positive scale quantities); absolute difference for scalars",
+              "provenance": provenance,
+              "note": "the design of the generator was settled while looking at results on these same towns; the ratio tests the calibration of an unseen town, not the design",
               "families": {}}
     for family in families:
         keys = [k for k in sorted(fabs) if fc.family_of(k) == family]
@@ -169,7 +224,7 @@ def main(argv):
             bary = barycentre(rest)
             town = fabs[h]["town"]
             g = generated.get(h, [])
-            per = {"spread": distances(town, bary), "generated": [], "fidelity": []}
+            per = {"spread": distances(town, bary), "generated": [], "fidelity": [], "run": runs.get(h)}
             for city in g:
                 per["generated"].append(distances(city, town))
                 per["fidelity"].append(distances(city, bary))
@@ -186,11 +241,13 @@ def main(argv):
                           "ratio_generated_to_spread": float(np.median(ge) / np.median(sp)) if np.median(sp) > 0 else None,
                           "towns": len(sp), "towns_generated": len(ge)}
         failed = [h for h in keys if not generated.get(h)]
-        report["families"][family] = {"towns": keys, "held_out_without_city": failed, "summary": summary, "per_town": rows}
+        report["families"][family] = {"towns": keys, "held_out_without_city": failed,
+                                      "failed_steps": sum(len(runs[h]["failures"]) for h in keys if h in runs),
+                                      "summary": summary, "per_town": rows}
     with open(target, "w") as fh:
         json.dump(report, fh, indent=1)
     for family, F in report["families"].items():
-        print(family, len(F["towns"]), "towns; no city for", F["held_out_without_city"])
+        print(family, len(F["towns"]), "towns; no city for", F["held_out_without_city"], "; failed steps", F["failed_steps"])
         for s, v in F["summary"].items():
             print(f"  {s:28s} spread {v['spread_median']:8.3f} generated {v['generated_median']:8.3f} fidelity {v['fidelity_median']:8.3f} ratio {v['ratio_generated_to_spread'] or float('nan'):5.2f}")
 

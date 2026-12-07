@@ -64,12 +64,18 @@ def main(argv=None):
         if args.html:
             if view.payload.get("schema") == "metroflow_qim_spatial_v1":
                 matched = read_receipt(args.time_replay, args.time_replay_sha256) if args.time_replay else None
+                if args.city and not view.payload.get("city_sha256"):
+                    raise ValueError("the projection names no city input to bind --city to")
                 city = read_receipt(args.city, view.payload.get("city_sha256")).payload if args.city else None
                 zones = read_receipt(args.zones).payload if args.zones else None
                 print(render_spatial_html(view, matched, city, zones))
             else:
+                if args.city or args.zones:
+                    raise ValueError("--city and --zones apply to a spatial projection or a detailed comparison")
                 print(render_html(view))
         else:
+            if args.city or args.zones:
+                raise ValueError("--city and --zones apply to HTML views only")
             print(json.dumps(view.payload if args.raw else presentation(view),
                              ensure_ascii=False, indent=2, allow_nan=False))
         return 0

@@ -17,7 +17,11 @@
 //! 3. every district draws a dominant land use for its band (water excepted: the terrain owns
 //!    water), then a donor tile of its band, each
 //!    tile weighted by its share of that use; the tile gives the district its block size and
-//!    shape, junction mix, stem angles, sinuosity, fork share and dead ends;
+//!    shape, junction mix, stem angles, sinuosity and dead ends (a list the tile lacks is the
+//!    family's, and the districts given one are counted in the ledger); every fork moves its
+//!    junction along the new street so that the street it meets turns by a through deflection
+//!    drawn from the family (the drawn deflections hold the straight-through forks, so every fork
+//!    draws one);
 //! 4. blocks: a cell is cut until it is no larger than a block area drawn from the tile (the cut
 //!    stops at the geometric middle of the octave around the draw); a cut peels a block of the
 //!    drawn area across the long side of the cell, or, where the cell is wider than the long side
@@ -42,7 +46,12 @@
 //! frozen 800 m), bridges at least 450 m apart, the 120 m housing buffer around industry of the
 //! original zoning, the smallest developable lot (600 m2, 9 m mean width), the share of housing
 //! capacity in use (0.75) and the job densities of the grown generator; and the frozen gate of
-//! the PRD, which every emitted city passes.
+//! the PRD, which every emitted city passes. Also declared: the reach of the town, 2.3 R + 500 m,
+//! beyond which cells stay open land; arm bearings spread uniformly within k equal sectors; the
+//! octave (a factor of sqrt 2) within which a cut piece or a continued street counts as the drawn
+//! block; five tries for each dead end; and the family's axis alignment (the share of its tiles
+//! whose street axis follows the town's) used as the probability that a district takes the
+//! town's axis.
 use crate::{
     atlas_grow::{
         add, dir, dot, extents, frame_of, inside, line_angle, point_segment, ray_hit, rotate, segment_segment, sub, unit_of, District, End, Fabric, Mesh, Rng,
@@ -71,7 +80,6 @@ pub(crate) struct Tile {
     pub face_elong_q: Vec<f64>,
     pub dead_ends_per_km2: f64,
     pub four_way_ratio: f64,
-    pub through_within_15: Option<f64>,
     pub stem_q: Vec<f64>,
     pub sinuosity_q: Vec<f64>,
     pub dead_end_length_q: Vec<f64>,
@@ -93,6 +101,11 @@ pub(crate) struct Family {
     #[serde(rename = "arterial_crossings_R")]
     pub arterial_crossings: f64,
     pub face_q: Vec<f64>,
+    /// Block elongation and local-street sinuosity of the family (they fill a tile's empty lists).
+    #[serde(default)]
+    pub face_elong_q: Vec<f64>,
+    #[serde(default)]
+    pub sinuosity_q: Vec<f64>,
     pub main_length_q: Vec<f64>,
     pub main_sinuosity_q: Vec<f64>,
     pub through_deflection_q: Vec<f64>,
@@ -103,7 +116,6 @@ pub(crate) struct Family {
     /// Elongation of main-road cells (absent in early tables: main roads then only peel).
     #[serde(default)]
     pub main_cell_elong_q: Vec<f64>,
-    pub through_within_15: f64,
     pub axis_alignment: Option<f64>,
     pub district_use_by_band: Vec<BTreeMap<String, f64>>,
     pub block_mix: BTreeMap<String, BTreeMap<String, f64>>,
@@ -125,7 +137,57 @@ pub(crate) fn calibration(text: &str) -> CoreResult<Calibration> {
     if c.schema != "metroflow_fabric_calibration_v2" || c.bands.len() < 3 {
         return Err(bad("calibration table: wrong schema"));
     }
+    // a list is drawn from, never silently skipped: the family's own lists must be there, and a
+    // tile may lack one only where the family has it
+    for (name, f) in &c.families {
+        let own: [(&str, &Vec<f64>); 7] = [
+            ("face_q", &f.face_q),
+            ("main_length_q", &f.main_length_q),
+            ("main_sinuosity_q", &f.main_sinuosity_q),
+            ("through_deflection_q", &f.through_deflection_q),
+            ("stem_q", &f.stem_q),
+            ("dead_end_length_q", &f.dead_end_length_q),
+            ("main_cell_face_ha_q", &f.main_cell_face_ha_q),
+        ];
+        if let Some((k, _)) = own.iter().find(|x| x.1.is_empty()) {
+            return Err(bad(format!("calibration table: family {name} has no {k}")));
+        }
+        if f.tiles_by_band.iter().all(|b| b.is_empty()) {
+            return Err(bad(format!("calibration table: family {name} has no tiles")));
+        }
+        for t in f.tiles_by_band.iter().flatten() {
+            let lists = [
+                ("face_q", &t.face_q, &f.face_q),
+                ("face_elong_q", &t.face_elong_q, &f.face_elong_q),
+                ("stem_q", &t.stem_q, &f.stem_q),
+                ("sinuosity_q", &t.sinuosity_q, &f.sinuosity_q),
+                ("dead_end_length_q", &t.dead_end_length_q, &f.dead_end_length_q),
+            ];
+            if let Some((k, _, _)) = lists.iter().find(|x| x.1.is_empty() && x.2.is_empty()) {
+                return Err(bad(format!("calibration table: a tile of {} lacks {k} and family {name} has none", t.town)));
+            }
+        }
+    }
     Ok(c)
+}
+
+/// A tile with every empty list replaced by the family's; true where one was replaced.
+fn completed(t: &Tile, fam: &Family) -> (Tile, bool) {
+    let mut t = t.clone();
+    let mut filled = false;
+    for (mine, family) in [
+        (&mut t.face_q, &fam.face_q),
+        (&mut t.face_elong_q, &fam.face_elong_q),
+        (&mut t.stem_q, &fam.stem_q),
+        (&mut t.sinuosity_q, &fam.sinuosity_q),
+        (&mut t.dead_end_length_q, &fam.dead_end_length_q),
+    ] {
+        if mine.is_empty() {
+            mine.clone_from(family);
+            filled = true;
+        }
+    }
+    (t, filled)
 }
 
 /// Value at level `u` (0..1) of a quantile function given at the mid-mass levels (k + 1/2) / K:
@@ -364,7 +426,12 @@ fn cut(
         tries.push((long_dir, 0.5 * area, false));
     }
     for &(d0, below, strip) in &tries {
+        // squared to the sides the street crosses where it runs: through the cut point found for
+        // the line squared through the centroid, then placed again along the new axis
         let (d, axis) = squared(&ps, mid, d0);
+        let (lo, hi) = span(&ps, mid, axis);
+        let o = add(mid, axis, position_for(&ps, mid, axis, lo, hi, below));
+        let (d, axis) = squared(&ps, o, d);
         let (lo, hi) = span(&ps, mid, axis);
         let o = add(mid, axis, position_for(&ps, mid, axis, lo, hi, below));
         let chord = crossings_of(&ps, o, d).map_or(width, |((a, _), (b, _))| a + b);
@@ -410,6 +477,7 @@ fn continue_stem(mesh: &mut Mesh, c: usize, target: f64, class: u8, min_area: f6
 /// pushed to `done`. Returns the junctions made: (three-way, four-way).
 fn refine(mesh: &mut Mesh, start: usize, alpha: f64, tile: &Tile, fam: &Family, rng: &mut Rng, done: &mut Vec<usize>, failed: &mut usize) -> (usize, usize) {
     let (mut t3, mut t4) = (0usize, 0usize);
+    // every fork draws a deflection: the drawn distribution holds the straight-through forks
     mesh.kink = 1.;
     mesh.fork_deflection = fam.through_deflection_q.clone();
     // a row keeps the draw it was laid for until that block is cut from it, and is only peeled
@@ -478,7 +546,6 @@ fn dead_ends(mesh: &mut Mesh, cells: &[usize], count: usize, tile: &Tile, fam: &
     }
     let weights: Vec<f64> = cells.iter().map(|&c| mesh.area(c).abs()).collect();
     let total: f64 = weights.iter().sum();
-    let _ = tile.through_within_15.unwrap_or(fam.through_within_15);
     mesh.fork_deflection = fam.through_deflection_q.clone();
     let mut placed: HashMap<usize, Vec<(u32, u32)>> = HashMap::new();
     let mut used: Vec<u32> = vec![];
@@ -617,16 +684,24 @@ fn open_sharp_corners(mesh: &mut Mesh) -> usize {
             }
             around.sort_by(|a, b| a.0.total_cmp(&b.0));
             let n = around.len();
-            let sharp = (0..n).find(|&i| {
-                let gap = (around[(i + 1) % n].0 - around[i].0).rem_euclid(2. * PI);
-                (if n == 2 { gap.min(2. * PI - gap) } else { gap }) < ANGLE
-            });
-            let Some(i) = sharp else { break };
-            let pair = [around[i], around[(i + 1) % n]];
             let length = |x: u32| dist(p, mesh.xy[x as usize]);
-            let mut options: Vec<(bool, f64, u32)> = pair.iter().filter(|o| o.2 || (mesh.class.get(&Mesh::key(v, o.1)) == Some(&0) && keeps(mesh, v, o.1) && keeps(mesh, o.1, v))).map(|o| (!o.2, length(o.1), o.1)).collect();
-            options.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.total_cmp(&b.1)));
-            let Some(&(street, _, x)) = options.first() else { break };
+            // the first sharp pair at the node that can lose one of its two streets
+            let choice = (0..n)
+                .filter(|&i| {
+                    let gap = (around[(i + 1) % n].0 - around[i].0).rem_euclid(2. * PI);
+                    (if n == 2 { gap.min(2. * PI - gap) } else { gap }) < ANGLE
+                })
+                .find_map(|i| {
+                    let pair = [around[i], around[(i + 1) % n]];
+                    let mut options: Vec<(bool, f64, u32)> = pair
+                        .iter()
+                        .filter(|o| o.2 || (mesh.class.get(&Mesh::key(v, o.1)) == Some(&0) && keeps(mesh, v, o.1) && keeps(mesh, o.1, v) && joined_without(mesh, v, o.1)))
+                        .map(|o| (!o.2, length(o.1), o.1))
+                        .collect();
+                    options.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.total_cmp(&b.1)));
+                    options.first().copied()
+                });
+            let Some((street, _, x)) = choice else { break };
             if street {
                 mesh.class.remove(&Mesh::key(v, x));
                 mesh.adj[v as usize].retain(|&y| y != x);
@@ -638,6 +713,26 @@ fn open_sharp_corners(mesh: &mut Mesh) -> usize {
         }
     }
     removed
+}
+
+/// Whether nodes `a` and `b` stay joined by streets without the street between them.
+fn joined_without(mesh: &Mesh, a: u32, b: u32) -> bool {
+    let mut seen = vec![false; mesh.xy.len()];
+    let mut stack = vec![a];
+    seen[a as usize] = true;
+    while let Some(v) = stack.pop() {
+        if v == b {
+            return true;
+        }
+        for &x in mesh.adj.get(v as usize).map_or(&[][..], |x| x.as_slice()) {
+            if (v == a && x == b) || (v == b && x == a) || seen[x as usize] || mesh.class.get(&Mesh::key(v, x)) == Some(&FRAME) {
+                continue;
+            }
+            seen[x as usize] = true;
+            stack.push(x);
+        }
+    }
+    false
 }
 
 /// Faces smaller than `MIN_BLOCK` (left where several streets meet near one point) join a
@@ -658,7 +753,7 @@ fn join_small_faces(mesh: &mut Mesh) -> usize {
             if mesh.class.get(&Mesh::key(a, b)) != Some(&0) || mesh.left.get(&(b, a)).is_none_or(|&o| o as usize == c) {
                 continue;
             }
-            if keeps(mesh, a, b) && keeps(mesh, b, a) {
+            if keeps(mesh, a, b) && keeps(mesh, b, a) && joined_without(mesh, a, b) {
                 let length = dist(mesh.xy[a as usize], mesh.xy[b as usize]);
                 if best.is_none_or(|x| length > x.0) {
                     best = Some((length, a, b));
@@ -995,7 +1090,8 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
         homes.push((c, class, b));
     }
     ledger.insert("districts", districts.len());
-    // 3. blocks, land use, dead ends
+    // 3. blocks, land use, dead ends; a tile's empty lists are the family's
+    let tiles: Vec<Vec<(Tile, bool)>> = fam.tiles_by_band.iter().map(|b| b.iter().map(|t| completed(t, fam)).collect()).collect();
     let mut blocks: Vec<(usize, &'static str, usize)> = vec![];
     let mut zones: Vec<Zone> = vec![];
     let (mut dead, mut beyond, mut fours, mut failed) = (0usize, 0usize, 0usize, 0usize);
@@ -1006,12 +1102,12 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
             zones.push(Zone { ring, class, band: b, donor: None, blocks: 1 });
             continue;
         }
-        let pool = &fam.tiles_by_band[b.min(fam.tiles_by_band.len() - 1)];
-        let pool: &Vec<Tile> = if pool.is_empty() { fam.tiles_by_band.iter().find(|x| !x.is_empty()).ok_or_else(|| bad("calibration without tiles"))? } else { pool };
+        let pool = &tiles[b.min(tiles.len() - 1)];
+        let pool: &Vec<(Tile, bool)> = if pool.is_empty() { tiles.iter().find(|x| !x.is_empty()).ok_or_else(|| bad("calibration without tiles"))? } else { pool };
         // a tile is chosen with weight equal to its share of the district's land use
-        let weight = |t: &Tile| t.landuse.get(class).copied().unwrap_or(0.);
+        let weight = |t: &(Tile, bool)| t.0.landuse.get(class).copied().unwrap_or(0.);
         let total: f64 = pool.iter().map(weight).sum();
-        let tile = if total > 0. {
+        let (tile, filled) = if total > 0. {
             let mut u = rng.unit() * total;
             let mut chosen = &pool[pool.len() - 1];
             for t in pool {
@@ -1026,6 +1122,9 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
         } else {
             &pool[(rng.unit() * pool.len() as f64) as usize % pool.len()]
         };
+        if *filled {
+            *ledger.entry("districts_with_family_lists").or_default() += 1;
+        }
         let alpha = mesh.cells[c].frame;
         let mut done = vec![];
         let (t3, t4) = refine(&mut mesh, c, alpha, tile, fam, &mut rng, &mut done, &mut failed);
@@ -1263,7 +1362,7 @@ pub fn generate_with(table: &str, name: &str, kind: &str, l: f64, seed: u64, pop
         "nodes":done.nodes,"sections":done.sections,"bridges":done.bridges,"blocks":done.blocks,"registered_portals":done.portals,"backbone_links":done.backbone,"door_rounds":done.rounds,
         "housing_capacity":done.housing,"job_capacity":done.jobs,"shortest_section_m":morphology["street"]["min_section_length_m"],"design_shortest_section_m":SHORT,"engine_step_s":1.25,
         "zones":zones,"morphology":morphology,"wall_s":started.elapsed().as_secs_f64(),
-        "scope":"street fabric by subdivision with every morphology number drawn from OpenStreetMap town statistics (aggregates; no mapped geometry is read); distinct research identity; the native snapshot validator accepted the output"});
+        "scope":"street fabric by subdivision whose morphology distributions are drawn from OpenStreetMap town statistics (aggregates; no mapped geometry is read), under the declared fixed rules of the engine; distinct research identity; the native snapshot validator accepted the output"});
     let _ = lot_class;
     Ok((done.value, receipt))
 }
@@ -1379,5 +1478,48 @@ mod tests {
         let (b, rb) = generate_with(&other, "compact", "flat", 12_000., 11, 100_000, 1.).unwrap();
         assert_ne!(a["identity"], b["identity"]);
         assert_eq!(rb["calibration"]["excluded"][0].as_str(), Some(town.as_str()));
+    }
+
+    #[test]
+    fn empty_lists_are_filled_from_the_family_or_refused() {
+        let cal = calibration(CALIBRATION).unwrap();
+        let fam = &cal.families["compact"];
+        let mut t = fam.tiles_by_band.iter().flatten().next().unwrap().clone();
+        t.dead_end_length_q.clear();
+        let (done, filled) = completed(&t, fam);
+        assert!(filled);
+        assert_eq!(done.dead_end_length_q, fam.dead_end_length_q);
+        let (again, refilled) = completed(&done, fam);
+        assert!(!refilled && again.face_q == done.face_q);
+        // a tile may lack a list only where its family has it, and a family needs its own lists
+        let mut v: serde_json::Value = serde_json::from_str(CALIBRATION).unwrap();
+        v["families"]["compact"]["tiles_by_band"][0][0]["sinuosity_q"] = serde_json::json!([]);
+        assert!(calibration(&v.to_string()).is_ok());
+        v["families"]["compact"]["sinuosity_q"] = serde_json::json!([]);
+        assert!(calibration(&v.to_string()).is_err());
+        let mut w: serde_json::Value = serde_json::from_str(CALIBRATION).unwrap();
+        w["families"]["mixed"]["stem_q"] = serde_json::json!([]);
+        assert!(calibration(&w.to_string()).is_err());
+    }
+
+    #[test]
+    fn a_sharp_corner_never_cuts_the_network() {
+        let mut m = Mesh::new(400., 0., 1);
+        let base = m.xy.len() as u32;
+        // v, a1, a2, y, x, b1, b2, a3: the street v-x is the only link to the triangle x-b1-b2
+        // and meets v-y at 8.5 degrees; v-y can go, v-x cannot
+        m.xy.extend([[100., 100.], [60., 200.], [20., 100.], [200., 115.], [200., 100.], [240., 140.], [240., 60.], [230., 200.]]);
+        m.adj = vec![vec![]; m.xy.len()];
+        let (v, a1, a2, y, x, b1, b2, a3) = (base, base + 1, base + 2, base + 3, base + 4, base + 5, base + 6, base + 7);
+        for (p, q) in [(v, a1), (v, a2), (a1, a2), (v, y), (y, a1), (y, a3), (a3, a1), (v, x), (x, b1), (x, b2), (b1, b2)] {
+            m.class.insert(Mesh::key(p, q), 0);
+            m.adj[p as usize].push(q);
+            m.adj[q as usize].push(p);
+        }
+        assert!(!joined_without(&m, v, x) && joined_without(&m, v, y));
+        assert_eq!(open_sharp_corners(&mut m), 1);
+        assert!(m.class.contains_key(&Mesh::key(v, x)));
+        assert!(!m.class.contains_key(&Mesh::key(v, y)));
+        assert!(joined_without(&m, a3, b2));
     }
 }
