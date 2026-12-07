@@ -22,9 +22,26 @@ def _validate_spatial(spatial):
         raise ValueError("invalid native review metadata")
 
 
-def render_spatial_html(receipt: NativeReceipt, time_replay: NativeReceipt | None = None) -> str:
+def _city_layer(spatial, city, zone_receipt):
+    """Blocks and zones of the authoritative city input, in the projection's frame (x, -y)."""
+    if spatial.get("city_identity") not in (None, city.get("identity")):
+        raise ValueError("city identity differs")
+    from .zones import city_zones
+    xy = {n["id"]: (n["xyz"][0], -n["xyz"][1]) for n in city["roadmap"]["nodes"]}
+    blocks = [{"id": b["id"], "use": b["use"], "residents": b["residents"], "jobs": b["jobs"], "area_m2": b["area_m2"],
+               "ring": [[round(xy[n][0], 1), round(xy[n][1], 1)] for n in b["boundary"]]} for b in city["blocks"]]
+    zones = []
+    for z in city_zones(city, zone_receipt):
+        segments = [[round(c, 1) for c in (*xy[a], *xy[b])] for a, b in z.pop("outline")]
+        zones.append({**z, "segments": segments, "label_xy": [z["label_xy"][0], -z["label_xy"][1]]})
+    return {"blocks": blocks, "zones": zones}
+
+
+def render_spatial_html(receipt: NativeReceipt, time_replay: NativeReceipt | None = None, city=None, zone_receipt=None) -> str:
     spatial = receipt.payload
     _validate_spatial(spatial)
+    if zone_receipt is not None and city is None:
+        raise ValueError("zones need the city input")
     temporal = None
     if time_replay is not None:
         temporal = time_replay.payload
@@ -35,7 +52,10 @@ def render_spatial_html(receipt: NativeReceipt, time_replay: NativeReceipt | Non
                 raise ValueError(f"spatial/time replay binding differs: {key}")
         if not isinstance(temporal.get("bins"), list):
             raise ValueError("invalid matched time replay bins")
-    return _SPATIAL_PAGE.replace("__DIGEST__", html.escape(receipt.sha256)).replace("__DATA__", _encoded({"spatial": spatial, "temporal": temporal}))
+    data = {"spatial": spatial, "temporal": temporal}
+    if city is not None:
+        data["city"] = _city_layer(spatial, city, zone_receipt)
+    return _SPATIAL_PAGE.replace("__DIGEST__", html.escape(receipt.sha256)).replace("__DATA__", _encoded(data))
 
 
 _SPATIAL_PAGE = """<!doctype html>
@@ -55,6 +75,9 @@ section,aside,details{background:var(--paper);border:1px solid var(--border);bor
 .map-wrap{background:#edf1f4;border:1px solid var(--border);border-radius:6px}
 svg{display:block;width:100%;height:clamp(300px,52vh,550px)}
 .base-road{fill:none;stroke:#c0c7d0;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
+.block{stroke:#b3bcaf;stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer}.block.chosen{stroke:#14213d;stroke-width:2}
+.zone-line{fill:none;stroke:#0d4d5c;stroke-width:1.6;stroke-dasharray:6 3;vector-effect:non-scaling-stroke;pointer-events:none}.zone-line.chosen{stroke:#be123c;stroke-width:3;stroke-dasharray:none}
+.zone-label{fill:#0d3b47;font-weight:700;paint-order:stroke;stroke:#ffffffd0;stroke-width:3px;stroke-linejoin:round;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .link-road{fill:none;stroke-width:2.2;vector-effect:non-scaling-stroke;cursor:pointer;stroke-linecap:round;stroke-linejoin:round}
 .link-road.empty{stroke:var(--empty);stroke-width:1.35}.link-road.low{stroke:var(--low)}.link-road.mid{stroke:var(--mid);stroke-width:3}.link-road.high{stroke:var(--high);stroke-width:4}
 .link-road.selected{stroke:#14213d;stroke-width:5}.overlay-road{fill:none;stroke:#2563eb;stroke-width:8;stroke-opacity:.3;vector-effect:non-scaling-stroke;pointer-events:none}
@@ -79,13 +102,15 @@ html[data-embedded] .network-inline{display:block} .network-inline{display:none;
 <div><label for="metric">Map measure</label><select id="metric"><option value="atoms">Atoms on road</option><option value="density">Vehicle density (veh/km)</option></select></div>
 <div><label for="speed">Playback rate</label><select id="speed"><option value="300">300×</option><option value="600">600×</option><option value="1200" selected>1200×</option><option value="2400">2400×</option></select></div></section>
 <div class="playback"><button id="previous" type="button">Previous</button><button id="play" type="button">Play</button><button id="next" type="button">Next</button><span id="clock" class="big"></span><span id="cadence" class="muted"></span></div>
-<div class="layout"><section class="network-map"><h2 id="map-label">Road network · atoms</h2><div class="map-wrap"><svg id="map" role="img" aria-label="Synthetic city road network; select a directed link using the link control"><g id="base"></g><g id="overlay"></g><g id="active"></g></svg></div>
+<div class="layout"><section class="network-map"><h2 id="map-label">Road network · atoms</h2><div class="map-wrap"><svg id="map" role="img" aria-label="Synthetic city road network; select a directed link using the link control"><g id="land"></g><g id="zone-lines"></g><g id="base"></g><g id="overlay"></g><g id="active"></g><g id="zone-names"></g></svg></div>
 <div class="legend" aria-label="Map measure legend"><span><i class="swatch" style="background:var(--empty)"></i>0</span><span><i class="swatch" style="background:var(--low)"></i><b id="legend-low">1–4</b></span><span><i class="swatch" style="background:var(--mid)"></i><b id="legend-mid">5–14</b></span><span><i class="swatch" style="background:var(--high)"></i><b id="legend-high">15+</b></span><span id="legend-unit">atoms / link</span><span>Dark: selected link</span></div>
+<div class="legend" id="land-legend" hidden></div>
 <p id="overlay-note" class="muted"></p><p class="muted context-note">Gray context roads do not imply a measured empty opposite direction. Direction follows the stored section orientation.</p>
 <p id="observed" class="status" role="status" aria-live="polite"></p></section>
 <aside><h2>Observed network</h2><p class="muted">Atoms on road</p><div id="total-atoms" class="big"></div>
 <dl><dt>Pending atoms</dt><dd id="total-pending"></dd><dt>Nonempty links</dt><dd id="nonempty"></dd><dt>Maximum atoms / link</dt><dd id="maximum"></dd><dt>Maximum vehicle density (veh/km)</dt><dd id="max-density"></dd><dt>Directed links</dt><dd id="link-count"></dd></dl>
 <h2>Selected link</h2><p id="selected-id"></p><dl><dt>From</dt><dd id="tail"></dd><dt>To</dt><dd id="head"></dd><dt>Length (m)</dt><dd id="length"></dd><dt>Atoms on road</dt><dd id="link-atoms"></dd><dt>Pending atoms</dt><dd id="link-pending"></dd><dt>Cumulative entered</dt><dd id="link-entered"></dd><dt>Cumulative exited</dt><dd id="link-exited"></dd><dt>Density (veh/km)</dt><dd id="link-density"></dd><dt>Outflow (veh/s)</dt><dd id="link-outflow"></dd><dt>Inflow (veh/s)</dt><dd id="link-inflow"></dd><dt>Travel speed</dt><dd>Not observed</dd></dl>
+<div id="zone-box" hidden><h2>Selected zone</h2><p id="zone-title"></p><dl id="zone-values"></dl></div>
 <h2>Matched time replay</h2><p id="time-context" class="muted">No matched time replay supplied.</p><dl id="time-values"></dl></aside></div>
 <details id="review-summary"><summary>Native run summary</summary><dl id="summary-values"></dl></details>
 <details><summary>Source identity and unobserved times</summary><p>Spatial projection SHA-256: <code>__DIGEST__</code></p><p>Source receipt SHA-256: <code id="source"></code></p><p>Model: <code id="model"></code></p><p>Canonical state SHA-256: <code id="state"></code></p><p id="missing"></p><p>The internal solver speed field is retained in historical data but not presented as observed travel speed.</p></details>
@@ -101,6 +126,29 @@ const frame=byId("frame"),direction=byId("direction"),link=byId("link"),metric=b
 const ns="http://www.w3.org/2000/svg",hasMetrics=d.frames.every(f=>Array.isArray(f.link_metrics)),overlayIds=new Set(review?.overlay_link_ids||[]);
 const road=(points,cls)=>{const p=document.createElementNS(ns,"polyline");p.setAttribute("points",points);p.setAttribute("class",cls);return p;};
 map.setAttribute("viewBox",d.view_box.join(" "));
+const city=data.city,uses={residential:["#dbe7c5","Residential"],mixed:["#f0dfac","Mixed use"],commercial:["#eed2c4","Commercial"],industrial:["#cfc4df","Industrial"],open_space:["#bed7bc","Open space"],buffer:["#d8e2dd","Buffer"]};
+const zoneOf=new Map(),zoneLines=new Map(),blockShapes=new Map();let chosenZone=null;
+function showZone(z){
+ chosenZone=z;for(const [id,p] of zoneLines)p.setAttribute("class","zone-line"+(z&&z.id===id?" chosen":""));
+ byId("zone-box").hidden=!z;if(!z)return;
+ put("zone-title",z.id+" · mostly "+(uses[z.use]?.[1]??z.use).toLowerCase());
+ const dl=byId("zone-values");dl.replaceChildren();
+ const rows=[["Area (ha)",format(z.area_m2/1e4)],["Blocks",z.blocks.length],["Residents",format(z.residents)],["Jobs",format(z.jobs)],["Land use by area",z.mix.map(([u,x])=>(uses[u]?.[1]??u).toLowerCase()+" "+Math.round(100*x)+"%").join(", ")]];
+ if(z.district)rows.push(["Generator district",z.district.class+" · "+z.district.band+" band"],["Block statistics from",z.district.donor_town??"none (unbuilt land)"]);
+ for(const [k,v] of rows){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k;dd.textContent=String(v);dl.append(dt,dd);}
+}
+if(city){
+ const size=d.view_box[2]/70;
+ for(const z of city.zones){for(const id of z.blocks)zoneOf.set(id,z);
+  const p=document.createElementNS(ns,"path");p.setAttribute("d",z.segments.map(s=>"M"+s[0]+","+s[1]+"L"+s[2]+","+s[3]).join(""));p.setAttribute("class","zone-line");byId("zone-lines").append(p);zoneLines.set(z.id,p);
+  const t=document.createElementNS(ns,"text");t.setAttribute("x",z.label_xy[0]);t.setAttribute("y",z.label_xy[1]);t.setAttribute("font-size",size.toFixed(1));t.setAttribute("class","zone-label");t.textContent=z.id;byId("zone-names").append(t);}
+ for(const b of city.blocks){const p=document.createElementNS(ns,"polygon");p.setAttribute("points",b.ring.map(q=>q.join(",")).join(" "));p.setAttribute("class","block");p.setAttribute("fill",uses[b.use]?.[0]??"#e5e7eb");
+  p.addEventListener("click",()=>{for(const q of blockShapes.values())q.classList.remove("chosen");p.classList.add("chosen");showZone(zoneOf.get(b.id)??null);});byId("land").append(p);blockShapes.set(b.id,p);}
+ const legend=byId("land-legend");legend.hidden=false;
+ for(const [u,[c,name]] of Object.entries(uses)){const sp=document.createElement("span"),i=document.createElement("i");i.className="swatch";i.style.background=c;i.style.height="10px";sp.append(i,document.createTextNode(name));legend.append(sp);}
+ const zs=document.createElement("span");zs.textContent="Dashed: zone outline (blocks joined across local streets) · "+city.zones.length+" zones"+(city.zones.some(z=>z.district)?", named by the generator's districts":"");legend.append(zs);
+ showZone(city.zones[0]??null);
+}
 for(const s of d.sections)base.append(road(s.points_xy,"base-road"));
 for(let i=0;i<d.frames.length;i++){const f=d.frames[i],o=document.createElement("option");o.value=String(i);o.textContent=clock(f.time_s)+" · "+f.time_s+" s";frame.append(o);}
 frame.value=String(review?0:d.frames.length-1);frame.disabled=d.frames.length===1;
@@ -173,8 +221,13 @@ byId("previous").addEventListener("click",()=>{pause();setFrame(Number(frame.val
 byId("next").addEventListener("click",()=>{pause();setFrame(Number(frame.value)+1);});
 byId("speed").addEventListener("change",()=>{if(timer!==null){clearTimeout(timer);schedule();}});
 frame.addEventListener("change",()=>{pause();show();});direction.addEventListener("change",setDirection);link.addEventListener("change",paint);metric.addEventListener("change",paint);
-window.metroflowPresentation=Object.freeze({setFrame:index=>{pause();return setFrame(index);},get currentFrame(){return Number(frame.value);},get frameCount(){return d.frames.length;}});
-show();setDirection();document.documentElement.dataset.ready="true";
+window.metroflowPresentation=Object.freeze({setFrame:index=>{pause();return setFrame(index);},get currentFrame(){return Number(frame.value);},get frameCount(){return d.frames.length;},get zones(){return city?city.zones.length:0;},get chosenZone(){return chosenZone?.id??null;}});
+// deep links: ?frame=INDEX selects a recorded checkpoint, ?zone=ID a zone
+const query=new URLSearchParams(location.search);
+if(query.has("frame")){const k=Number(query.get("frame"));if(Number.isInteger(k)&&k>=0&&k<d.frames.length)frame.value=String(k);}
+show();setDirection();
+if(city&&query.has("zone"))showZone(city.zones.find(z=>z.id===query.get("zone"))??chosenZone);
+document.documentElement.dataset.ready="true";
 </script></main></body></html>"""
 
 

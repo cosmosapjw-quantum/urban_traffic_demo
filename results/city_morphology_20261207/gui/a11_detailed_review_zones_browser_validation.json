@@ -1,0 +1,349 @@
+{
+  "schema": "metroflow_detailed_review_browser_v1",
+  "input_html_sha256": "8911d1450452a31833396473d256d678aff5be2ea53559f1bd866d89eeff8ac2",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "checks": [
+    {
+      "frame": 0,
+      "time_s": 1800,
+      "snapshot": [
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130",
+          "selectedZone": "Z7",
+          "zones": 22,
+          "zoneLayer": "outline"
+        },
+        {
+          "counts": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130",
+          "selectedZone": "Z7",
+          "zones": 22,
+          "zoneLayer": "outline"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 102,
+        "svgSizes": [
+          [
+            912,
+            378
+          ],
+          [
+            912,
+            378
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 15,
+      "time_s": 28800,
+      "snapshot": [
+        {
+          "counts": [
+            "3,756",
+            "229",
+            "3,737",
+            "0",
+            "19"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130",
+          "selectedZone": "Z7",
+          "zones": 22,
+          "zoneLayer": "outline"
+        },
+        {
+          "counts": [
+            "2,864",
+            "47",
+            "2,849",
+            "0",
+            "15"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130",
+          "selectedZone": "Z7",
+          "zones": 22,
+          "zoneLayer": "outline"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 102,
+        "svgSizes": [
+          [
+            912,
+            378
+          ],
+          [
+            912,
+            378
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 43,
+      "time_s": 79200,
+      "snapshot": [
+        {
+          "counts": [
+            "20,291",
+            "25,978",
+            "19,917",
+            "20",
+            "354"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130",
+          "selectedZone": "Z7",
+          "zones": 22,
+          "zoneLayer": "outline"
+        },
+        {
+          "counts": [
+            "19,338",
+            "26,413",
+            "19,008",
+            "20",
+            "310"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130",
+          "selectedZone": "Z7",
+          "zones": 22,
+          "zoneLayer": "outline"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 102,
+        "svgSizes": [
+          [
+            912,
+            378
+          ],
+          [
+            912,
+            378
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 47,
+      "time_s": 86400,
+      "snapshot": [
+        {
+          "counts": [
+            "20,291",
+            "25,978",
+            "19,917",
+            "20",
+            "354"
+          ],
+          "links": 1586,
+          "visible": 1586,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130",
+          "selectedZone": "Z7",
+          "zones": 22,
+          "zoneLayer": "outline"
+        },
+        {
+          "counts": [
+            "19,338",
+            "26,413",
+            "19,008",
+            "20",
+            "310"
+          ],
+          "links": 1587,
+          "visible": 1587,
+          "selectedLink": "s:g10:22>g10:23|0",
+          "selectedBlock": "130",
+          "selectedZone": "Z7",
+          "zones": 22,
+          "zoneLayer": "outline"
+        }
+      ],
+      "all_link_bins_and_class_markers_match": true,
+      "layout": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "doc": [
+          1920,
+          1080
+        ],
+        "outside": [],
+        "overlap": [],
+        "checkedTextRects": 102,
+        "svgSizes": [
+          [
+            912,
+            378
+          ],
+          [
+            912,
+            378
+          ]
+        ]
+      }
+    }
+  ],
+  "screenshots": {
+    "first": {
+      "path": "first.png",
+      "bytes": 317438,
+      "sha256": "083045353520a00167251e99a3a7902f88b477c87750f21a75bb3b103e83a44a",
+      "frame": 0,
+      "time_s": 1800
+    },
+    "overview": {
+      "path": "overview.png",
+      "bytes": 360843,
+      "sha256": "e7211f0333c9e172eb3bba97d53ea3cf41b8411c78068b3908f90cd0c7c25e2f",
+      "frame": 15,
+      "time_s": 28800
+    },
+    "congestion": {
+      "path": "congestion.png",
+      "bytes": 382802,
+      "sha256": "9b9b5550991dadc253e2e087619f05e02f22441aa276fcfeb790092118d7fa14",
+      "frame": 43,
+      "time_s": 79200
+    },
+    "last": {
+      "path": "last.png",
+      "bytes": 381296,
+      "sha256": "02e66445c28df0ce9a7c35b99c7659c163557cb48a4a29d7d0a03bdbca409246",
+      "frame": 47,
+      "time_s": 86400
+    },
+    "detail": {
+      "path": "detail_zoom.png",
+      "bytes": 323367,
+      "sha256": "b32e932e84814e0f985eff63abb2593c50ceaa29cdd67f61523cc8717c797388",
+      "count": 34,
+      "frame": 32,
+      "id": "s:g6:28>g7:28|0",
+      "time_s": 59400,
+      "selection": "maximum contemporaneous freight plus bus-leg stock on a directed link"
+    }
+  },
+  "responsive": [
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "doc": [
+        1265,
+        1121
+      ],
+      "scrolling_vertical": true,
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": [
+        375,
+        3073
+      ],
+      "scrolling_vertical": true,
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": [
+        320,
+        740
+      ],
+      "doc": [
+        305,
+        3335
+      ],
+      "scrolling_vertical": true,
+      "horizontal_overflow": false
+    }
+  ],
+  "runtime_exceptions": 0,
+  "mode": "layout",
+  "interactions": {
+    "class_filters": true,
+    "both_directions": true,
+    "zoom_reset": true,
+    "link_block_selection": true,
+    "play_pause": true,
+    "keyboard": true
+  },
+  "frames": 4,
+  "status": "VERIFIED_LAYOUT_FIXTURE",
+  "profile_cleanup": "removed"
+}

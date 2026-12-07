@@ -18,6 +18,7 @@ def main(argv=None):
     parser.add_argument("--city", help="Authoritative city geometry for detailed paired replay")
     parser.add_argument("--class-stock", help="Native observation of vehicle classes for the first arm")
     parser.add_argument("--compare-class-stock", help="Native observation of vehicle classes for the second arm")
+    parser.add_argument("--zones", help="Fabric generator receipt of the same city, naming the districts of its zones")
     parser.add_argument("--time-replay")
     parser.add_argument("--time-replay-sha256")
     mode = parser.add_mutually_exclusive_group()
@@ -26,9 +27,11 @@ def main(argv=None):
     mode.add_argument("--stream", action="store_true", help="Display bounded native JSONL from a path or - (stdin)")
     args = parser.parse_args(argv)
     try:
-        detail = bool(args.city or args.class_stock or args.compare_class_stock)
+        detail = bool(args.class_stock or args.compare_class_stock or (args.city and args.compare))
         if detail and not (args.city and args.class_stock and args.compare_class_stock and args.compare and args.html):
             raise ValueError("detailed replay needs --html --compare --city --class-stock --compare-class-stock")
+        if args.zones and not args.city:
+            raise ValueError("--zones needs --city")
         if args.stream:
             if args.sha256 or args.time_replay or args.time_replay_sha256 or args.compare or args.compare_sha256:
                 raise ValueError("--stream accepts a native JSONL path or stdin, not receipt-hash or replay options")
@@ -49,7 +52,8 @@ def main(argv=None):
                 city = read_receipt(args.city, view.payload["city_sha256"])
                 if other.payload["city_sha256"] != city.sha256:
                     raise ValueError("comparison city byte identity differs")
-                print(render_detailed_html(view, other, city.payload, read_receipt(args.class_stock).payload, read_receipt(args.compare_class_stock).payload))
+                zones = read_receipt(args.zones).payload if args.zones else None
+                print(render_detailed_html(view, other, city.payload, read_receipt(args.class_stock).payload, read_receipt(args.compare_class_stock).payload, zones))
             else:
                 print(render_comparison_html(view, other))
             return 0
@@ -60,7 +64,9 @@ def main(argv=None):
         if args.html:
             if view.payload.get("schema") == "metroflow_qim_spatial_v1":
                 matched = read_receipt(args.time_replay, args.time_replay_sha256) if args.time_replay else None
-                print(render_spatial_html(view, matched))
+                city = read_receipt(args.city, view.payload.get("city_sha256")).payload if args.city else None
+                zones = read_receipt(args.zones).payload if args.zones else None
+                print(render_spatial_html(view, matched, city, zones))
             else:
                 print(render_html(view))
         else:
