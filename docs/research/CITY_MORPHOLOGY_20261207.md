@@ -1125,3 +1125,100 @@ cache key (`fabric_v2/validation_holdout_estates_7a203fc2.json`), match `33d716f
 
 Tests at `7a203fc2`: lib 531 passed, 8 ignored (13 for `atlas_fabric`); the six tests of the
 validation script pass; frontend 42 passed, 3 skipped.
+
+### 10.13 Block-count ablation and the full held-out validation of `7a203fc2` (2026-12-08)
+
+Two open items of §10.11 and §10.12 were measured: the identities of the held-out cities at
+`7a203fc2`, and the mechanism of refine's excess blocks. The generator did not change. The
+ablated rules were built only in scratch copies of the source of `7a203fc2` (HEAD `b012f63b` holds
+the same `crates/`), and block size keeps the two repairs it has had.
+
+**Held-out validation of `7a203fc2`** (`fabric_v2/validation_holdout_7a203fc2.json`; all families,
+seeds 11 and 12; binary `0f0b053b8076dc9c`, cache key `b22e6fde419e8a04`; under
+`prlimit --as=8589934592` and `timeout 7200`). 215 of 218 cities were generated. They have the
+identities of the 215 cities of `33d716fb` (`fabric_v2/validation_holdout_33d716fb.json`), the
+same three refusals (de_ravensburg seed 12 by the corridor gate at 849 m; de_tuebingen and ee_tartu
+seed 11 by the snapshot bound on road groups), and the 450 summary numbers of the two reports agree
+exactly. §10.12 had shown equal identities for the sweep and for estates only; for the other four
+families they are now measured.
+
+**Ablation.** Four scratch builds of that source (`fabric_v2/ablation/*.diff`; each applies to
+`atlas_fabric.rs` of `7a203fc2` and gives the source that was built):
+
+- `trace`: counters only, with no draw added or moved. Its 215 held-out cities have the identities
+  of `7a203fc2` and its report the same 450 numbers. For every refined district the receipt
+  records the area, the mean block area of the donor tile at its 20 mid-mass levels (μ_q) and of
+  the distribution the generator draws from (μ_draw, the exact mean of `draw` with its continued
+  ends), and refine's counters: plans made by `plan_row` and their planned blocks, strip re-plans
+  and the planned blocks they dropped, and cells whose cut failed.
+- `nostrip`: a strip cut deals the cell's planned blocks to the strip (a row) and to the rest, as
+  after any other cut, instead of planning both afresh and dropping the plan.
+- `count`: `plan_row` takes area / μ_draw blocks, rounded at random so that this ratio is the
+  expected count (at least one), instead of the count whose sum of draws comes closest in ratio
+  to the area.
+- `both`: `nostrip` and `count` together.
+
+The builds made 215, 215, 217 and 217 of the 218 held-out cities; every refusal of the three
+ablated builds is by the corridor gate (801-840 m). `tools/research/fabric_block_count_ablation.py`
+measures them (`fabric_v2/block_count_ablation_7a203fc2.json`). Its tile-mixture expectation is the
+procedure of `block_count_vs_tile_mixture.json` and reproduces that file's seed-11 values for
+`33d716fb` (1.141, 1.101, 1.236, 1.093, 1.130). On every district it checks that the trace agrees
+with the receipt and that planned blocks are conserved (planned blocks made minus dropped equal the
+cells finished, a cell whose cut failed counted with the planned blocks it kept).
+
+Medians over the held-out cities of both seeds (compact / fine-grain / estates / gridiron / mixed;
+the two levels of block area are geometric means over the cities, as in §10.10):
+
+| statistic | as built (`trace`) | `nostrip` | `count` | `both` |
+|---|---|---|---|---|
+| blocks made / tile-mixture expectation | 1.14 / 1.11 / 1.21 / 1.10 / 1.12 | 1.01 / 0.98 / 1.02 / 1.01 / 1.00 | 0.97 / 0.98 / 0.98 / 0.98 / 0.98 | 0.96 / 0.98 / 0.99 / 1.00 / 0.99 |
+| planned blocks per plan beyond area / μ_draw (pooled) | 0.78 / 0.76 / 0.86 / 0.57 / 0.76 | 0.70 / 0.50 / 0.75 / 0.51 / 0.65 | 0.03 / 0.03 / 0.03 / 0.02 / 0.03 | 0.00 / 0.00 / 0.00 / 0.01 / -0.01 |
+| plans per expected block | 0.40 / 0.36 / 0.50 / 0.43 / 0.41 | 0.030 / 0.022 / 0.044 / 0.045 / 0.031 | 0.38 / 0.33 / 0.46 / 0.41 / 0.38 | 0.031 / 0.022 / 0.044 / 0.044 / 0.031 |
+| blocks per km² / held-out town | 1.64 / 1.54 / 2.61 / 1.69 / 1.83 | 1.51 / 1.43 / 2.30 / 1.66 / 1.78 | 1.49 / 1.47 / 2.18 / 1.55 / 1.76 | 1.40 / 1.47 / 2.31 / 1.57 / 1.67 |
+| 47.5% level of block area / town | 0.89 / 0.78 / 0.72 / 0.85 / 0.82 | 0.95 / 0.84 / 0.84 / 0.90 / 0.87 | 1.15 / 0.97 / 1.05 / 0.99 / 1.01 | 1.02 / 0.86 / 0.87 / 0.92 / 0.90 |
+| 97.5% level of block area / town | 0.45 / 0.57 / 0.40 / 0.56 / 0.45 | 0.50 / 0.64 / 0.45 / 0.63 / 0.51 | 0.48 / 0.56 / 0.41 / 0.56 / 0.44 | 0.53 / 0.62 / 0.45 / 0.61 / 0.50 |
+
+1. **The excess over the tile mixture needs both rules.** As built, the count of `plan_row` gives
+   0.57-0.86 planned blocks per plan more than the plan's area over μ_draw, and strip cuts re-plan
+   so often (0.17-0.23 strip re-plans per expected block; 0.36-0.50 plans per expected block)
+   that the planned blocks left at the end exceed the districts' area over μ_draw by a factor
+   1.12-1.21. With the strip cut dealing its plan, the surplus per plan stays (0.50-0.75), but
+   plans fall to 0.022-0.045 per expected block and blocks made over the tile mixture to
+   0.98-1.02. With the unbiased count, plans stay as frequent, the surplus per plan is 0.02-0.03
+   (the floor of one block) and the ratio falls to 0.97-0.98; with both, 0.96-1.00. Paired by
+   town and seed against the as-built cities, the ratio falls by a factor 0.84-0.91 (`nostrip`),
+   0.82-0.89 (`count`) and 0.82-0.90 (`both`), with bootstrap intervals over towns below 1 in every
+   family. Against the drawn means of the tiles the districts drew, the `count` cities lie at
+   0.99-1.00; the tile mixture uses the mean of the 20 levels, 1.4-2.3% below the drawn mean
+   (μ_draw / μ_q 1.014-1.023).
+2. **The density gap to the towns is mostly elsewhere.** With both rules ablated, the cities still
+   have 1.40-2.31 times the towns' blocks per km² (as built 1.54-2.61); paired, the ablations lower
+   it by a factor 0.82-0.94. The largest blocks stay too small (97.5% level 0.41-0.64 of the
+   towns' in the ablated builds, 0.40-0.57 as built). The two rules account for refine's excess
+   over the tile mixture of the districts, not for the gap between the cities and the towns; what
+   makes the rest was not tested here.
+3. **Effects on the validation, for the record.** In the held-out ratios of the ablated builds
+   (`validation_ratio` of each build in the JSON, over the cities that build made), junctions per
+   km² and street km per km² fall in every family and build (junctions per km² 3.17-6.79 as built,
+   2.38-4.78 with `both`; street km per km² 1.19-3.24 as built, 1.17-2.47 with `both`). The
+   block-area ratio moves both ways (with `both`: estates 2.28 to 1.66, mixed 1.37 to 0.99,
+   fine-grain 1.16 to 1.33), and so does block elongation (compact 1.21 to 1.34, fine-grain 1.36 to
+   1.22). Block size has had its two repairs, so neither rule goes into the generator.
+4. **Block shape.** By the owner's decision of this round, the block-shape gap (§10.11 item 1)
+   counts as a cause separate from block size, with up to two differentiated repairs of its own;
+   none was made in this round. The ablated rules move the elongation ratio both ways (item 3) and
+   do not single out its cause.
+
+Reproduction (raw side: `scripts/ablation_patch.py`, `ablation_build.sh`, `ablation_all.sh`):
+
+```
+git archive 7a203fc2 Cargo.toml Cargo.lock crates | tar -x -C SCRATCH
+(cd SCRATCH && patch -p1 < results/city_morphology_20261207/fabric_v2/ablation/VARIANT.diff)
+(cd SCRATCH && cargo build --locked --offline --release -p metroflow-rust --bin metroflow-morph-city)
+prlimit --as=8589934592 timeout 7200 python tools/research/fabric_validate.py FAB2_DIR WORK_V REPORT_V.json --jobs 8 --bin BIN_V
+python tools/research/fabric_block_count_ablation.py FAB2_DIR OUT.json F=REPORT_F.json:WORK_F trace=REPORT_T.json:WORK_T \
+    nostrip=... count=... both=... --base trace
+```
+
+Tests: the six tests of the ablation tool (`tests/research/test_fabric_block_count_ablation_20261208.py`)
+and the six of the validation script pass; the generator and its tests are those of `7a203fc2`.
