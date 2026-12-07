@@ -1227,6 +1227,8 @@ and the six of the validation script pass; the generator and its tests are those
 
 ### 10.14 Independent review of the ablation round (2026-12-08)
 
+*Corrected in §10.15.*
+
 A review of the range `b012f63b..75510586` (read and run only) found no blocker, one important
 and six minor issues. It reproduced the identities of §10.13, a rerun of the ablation tool equal
 to the committed file, the patches (each applies to `7a203fc2` and gives the built source;
@@ -1284,3 +1286,43 @@ test that needs no build (each town's own tile mixture against its measured bloc
 was done in this round.
 
 Tests: the eight tests of the ablation tool and the six of the validation script pass.
+
+### 10.15 Second review of the ablation round (2026-12-08)
+
+A second review (range `75510586..b66509cd`, read and run only) found no blocker, one important
+and two minor issues, and four nits. It reran the tool (byte-identical to the committed file),
+found every earlier value unchanged by the rerun of §10.14, and checked the numbers of §10.14
+against the JSON. Commit `a6af2f08` acts on the findings in the tool and its tests; this section
+corrects §10.14. The numbers of the §10.13 table do not change.
+
+1. **The area factor comes from refine's forks (important).** §10.14 item 1 called refine's cells
+   larger than the rings of the receipt. Refine is not what makes a district's own cell larger: a
+   fork (`Mesh::fork` in `atlas_grow.rs`) moves each new junction into the cell being cut, which
+   moves the street the junction sits on, and a junction on a district's boundary gives area to the
+   neighbouring district. The first district refined has a cell equal to its ring (median cell /
+   ring 1.0000-1.0001); the districts refined later have larger cells (median per city
+   1.003-1.012, as built). A district refined later is therefore planned for area that an earlier
+   district was planned for too, and the plan-time areas sum to 1.010-1.020 times the rings.
+   Against the drawn means of the ring areas (`made_over_ring_draw`), blocks made are 1.128-1.226
+   as built, 1.015-1.049 with `nostrip`, 1.000-1.018 with `count` and 1.006-1.015 with `both`; the
+   planned blocks left at the end over the same expectation are 1.010-1.019 with `both`. On the
+   plan-time areas of §10.14 item 2 the same builds read 1.12-1.20, 1.00-1.03, 0.99-1.00 and
+   0.99-1.00. So with both rules removed, blocks made exceed what the ring areas call for by
+   0.6-1.5%, and `nostrip` keeps 1.5-4.9%, not 0-3%; no ablation of the fork was run.
+2. **Refusals (minor).** §10.14 item 4 put the different refusal sets down to the corridor gate.
+   The as-built build (`trace`) also refuses de_tuebingen 11 and ee_tartu 11 by the snapshot bound
+   on road groups, and all three ablated builds make both; the sets differ at both gates.
+3. **Tiles of paired cities (minor).** Every pair has the same zone layout and the same tile for
+   its first refined district; of the later districts, 99.0-99.1% draw another tile (the same tile:
+   538 of 53,438 with `nostrip`, 475 of 53,764 with `count`, 505 of 53,849 with `both`). The tool
+   records this (`shared_with_base`).
+
+Nits: §10.14 said that the conclusions of §10.13 do not change, but its items 2 and 3 qualify
+two of them. The mechanism of §10.14 item 5 (scaled draws pull short plans towards equal blocks)
+is read from the code, not measured. The tool's check of the product of the three factors could
+only catch a missing number; it now checks that the trace's districts are those the mixture counts
+and that every traced tile mean is the mean of a tile of the district's band from its donor town
+(both hold in all traced cities). The script that checks the numbers of this report now reads
+§10.13 only up to §10.14.
+
+Tests: the eleven tests of the ablation tool and the six of the validation script pass.
