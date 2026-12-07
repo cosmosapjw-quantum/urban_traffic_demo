@@ -601,6 +601,8 @@ realised block areas (W1 in log 0.15 against the target), rows reproduce them (0
 
 ### 10.4 The four open issues of the grown generator
 
+*Corrected in §10.9.*
+
 | issue (§9) | change in `fabric-*` | 48 generated cities |
 |---|---|---|
 | `exits()` measured in plan, the gate along the ground | `Finish::ground_corridor`: runs and the 400 m crossing measured along the ground | corridor gate passes in every emitted city |
@@ -616,6 +618,8 @@ a bend between two local streets at a node with no third street; the tidy step r
 where no dead end results, so it leaves such a bend.
 
 ### 10.5 Held-out validation
+
+*Corrected in §10.9; the build `3b47d067` is validated there.*
 
 `tools/research/fabric_validate.py`: each of the 109 family towns is left out, the table is rebuilt
 without it, two cities are generated (flat, 100,000 residents) and measured like the towns.
@@ -699,3 +703,159 @@ python -m metroflow_frontend spatial.json --html --city city.json --zones receip
 
 Tests: `cargo test --release -p metroflow-rust --lib` 526 passed, 8 ignored (8 new for
 `atlas_fabric`); frontend `python -m unittest discover -s tests` 40 passed, 3 skipped.
+
+### 10.9 Independent review, corrections and a second repair (2026-12-08)
+
+§10.3-10.6 describe the build `5175fe68`. This section records the independent review of that
+build, corrects §10.4-10.5 where they said more than the files show, and reports two later builds:
+`f8b7d6af` (the review fixes) and `3b47d067` (rows cut to a plan of drawn block areas).
+
+The review (a scientific-diff-reviewer agent, read-and-run, range `056ab302..5175fe68`) found no
+blocker and five important issues. v1 output is unchanged by construction: the new fork code runs
+only when `atlas_fabric` sets it, and the plan length of `exits()` equals the old inline one.
+
+1. **A silent fallback.** A draw from an empty quantile list returned NaN, which `min` and `max`
+   dropped without a trace. 47 compiled tiles have no dead-end lengths (dead-end nodes are counted
+   by tile, their segments by midpoint); five of them have dead ends (es_caceres band 2, jp_anan 0,
+   jp_hofu 1, us_lawton 1, us_greeley 2), and a district given one laid dead ends of full block
+   depth. Now the table loader refuses a family that lacks one of its own lists and a tile list
+   missing in both tile and family; an empty tile list is the family's, and the ledger counts the
+   districts given a list they draw from (`districts_with_family_lists`).
+2. **Forks.** The tile's fork share was read and thrown away, and every fork turned its street
+   (`kink` = 1). That rate is kept and declared: every fork draws its deflection from the family's
+   measured through deflections, which hold the straight-through forks, so a separate share would
+   count those twice. The unused read is gone. Forks as a cause of the stem-angle gap are measured
+   below.
+3. **Squaring.** `cut` squared a street to the sides crossed by the line through the centroid of
+   the cell, not through the cut point. It now squares the line where the street runs and places
+   it again.
+4. **Undeclared numbers**, now declared in the module doc and here: the reach of the town,
+   2.3 R + 500 m, beyond which cells stay open land; arm bearings uniform within k equal sectors;
+   the octave (a factor of √2) within which a continued street counts as the planned block; five
+   tries for each dead end; and the family's axis alignment, the share of its tiles whose street
+   axis follows the town's, used as the probability that a district takes the town's axis. The
+   √2 stop rule of the block cut is gone (repair 2 below). The receipt no longer says that every
+   morphology number is drawn from OpenStreetMap. The ledgers held shortfalls that §10.3-10.4 did
+   not report: in the 48 cities of `5175fe68`, 57 of 324 calibrated arms were not laid (gridiron
+   20 of 80) and 855 blocks were left uncut.
+5. **Provenance of the validation.** `fabric_validate.py` reused any output file that existed and
+   recorded neither failures nor versions, so a rerun in an old directory returned old numbers.
+   It now keeps its outputs under a key that hashes the binary, the fingerprints and the measuring
+   scripts, records every failed step with the end of its log, and writes the git revision, those
+   hashes and the city identities into the report. The statement of §10.5 that a Pareto tail
+   "changed none of these numbers" is withdrawn: that run left no record and cannot be told apart
+   from a reuse of old outputs. The design of the generator was settled while looking at results
+   on these same 109 towns, so the held-out ratio tests the calibration of a town the table did not
+   see, not the design.
+
+Corrections to §10.4-10.5:
+
+- the 77 open spurs of the `5175fe68` sweep are corridor breaks of the 650 m rule beside unbuilt
+  land; whether the frozen 800 m rule needs each of them was not checked;
+- the stem-angle ratios (1.8-5.9) compare distances (generated city to held-out town, against town
+  to town) and carry no direction. The direction is in the quantiles: the generated stems of the
+  seed-11 held-out cities lie 9-14° off 90° at the median, against 1-5.5° in the towns;
+- the mixed family's main-road cells are at 1.64, outside "1.0-1.6"; gridiron grid order ψ4 (2.97)
+  and block elongation (1.81) are gaps too;
+- the cause given for the block-size gap (whole districts that the footprint by capacity does not
+  take in) is withdrawn, here and in the SSOT;
+- "1.6-2.8 times as many blocks per km²" came from comparisons that the repository did not keep.
+  `tools/research/fabric_block_diagnosis.py` now measures every held-out city against its own town
+  (`fabric_v2/block_size_diagnosis_5175fe68.json`): 1.42-2.56 times the blocks per km² of the held-out town (median by family: compact 1.59, fine-grain 1.42, estates 2.56, gridiron 1.71, mixed 1.95), the largest 10% of blocks holding 33-40% of block area against 43-52% in the towns, and unbuilt land a similar share of block area in both (generated 0.07-0.19, towns 0.05-0.23).
+
+Minor findings acted on: `open_sharp_corners` and `join_small_faces` remove a street only where its
+ends stay joined (`joined_without`; a test builds a corner whose shorter street is the only link
+and checks that the other street goes), and every sharp pair at a node is tried; a street with no
+length along the ground stops the city instead of falling back to its plan length; the spatial view
+refuses a city when the projection names none, and `--city`/`--zones` are refused where they do not
+apply (a test); `osm/README.md` declares `mask.centre_offset_m`. Not changed: a face merged by a
+join takes its land use from the old block that holds its centroid, as before.
+
+**The block-size gap after two repairs.** Three measurements on `5175fe68` split the gap
+(`fabric_v2/block_size_mechanisms_5175fe68.json`, with the scripts and the instrumentation patch):
+
+- the tiles: a town's own 1 km tiles, pooled by their block counts, give the town's block areas at
+  the middle levels (0.95-1.08 of the town's at levels 4-14 of 20) but not its top (0.81-0.89 at the
+  92.5% level, 0.61-0.73 at 97.5%). The tile pool leaves out 3-15% of a town's blocks (tiles less
+  than half urban or with fewer than 8 blocks) and summarises each tile by 10 levels; which of the
+  two loses the top was not measured. Weighted as the generator draws them, the districts of a
+  generated city hold a mixture at 0.84-1.01 of the family's median and 0.53-0.73 of its 97.5% level;
+- the cut: a trace of refine (4 seeds × 5 families) found 67-72% of blocks finishing as the piece
+  cut for a draw, at a median 0.99-1.00 of it, and 28-32% as cells accepted whole, at a median 0.67-0.77
+  of their draw: the remainders of peeling;
+- against that tile mixture the generated faces lie at 0.82-0.94 at the median and 0.67-0.81 at
+  97.5%.
+
+Repair 2 (`3b47d067`) removes the remainders: a cell is planned as a row of blocks whose areas are
+successive draws, as many as bring their sum closest in ratio to the cell's area, scaled to fill it,
+and after every cut the planned blocks are dealt to the two pieces, so a row ends on a planned block.
+The √2 stop rule is gone with it. The result (`fabric_v2/block_size_diagnosis_3b47d067.json`): 1.51-2.56
+times the blocks per km² of the held-out town, the largest 10% of blocks 34-40% of block area (towns
+42-52%), the median block 0.73-0.92 of the town's and the 97.5% level 0.41-0.62. The remainders were
+not what kept the blocks small. With the Pareto attempt this is the second repair for the same cause,
+so the cause is recorded as open: the tile pool lacks the towns' largest blocks, and a shortfall of
+8-27% at the median of the faces is not explained. Following one block from its draw to its face,
+through dead ends, corridor breaks and joins, is the next step. Repair 2 is kept: it removes a fixed
+rule at the same fit, and it was refused in 1 of 218 held-out cities (4 before) and left 244 blocks
+uncut in the sweep (463 before), at the cost of more corners under 30° (23 against 11 in 46 cities).
+
+**Stem angles.** With every fork switched off, the generated stems lie 10-15° off 90° at the median;
+with every bend switched off, 8-15°; with both, as built, 9-14° (4 cities per family, flat terrain;
+towns 1-5.5°; `fabric_v2/stem_attribution_3b47d067.json`). Neither forks nor bends make the gap, and its
+cause is not found. Snapping to junctions within 16 m and squaring to diverging sides were not tested.
+
+**Validation of `3b47d067`** (`fabric_v2/validation_holdout_3b47d067.json`, figure
+`fabric_v2/fig_fabric_holdout_validation_r2.png`; ratios as in §10.5, `5175fe68` in brackets):
+
+| statistic | compact | fine-grain | estates | gridiron | mixed |
+|---|---|---|---|---|---|
+| block area | 1.38 (1.34) | 1.21 (1.20) | 2.04 (2.24) | 1.38 (1.24) | 1.27 (1.30) |
+| block elongation | 1.15 (1.04) | 1.28 (1.01) | 1.38 (1.45) | 1.65 (1.81) | 1.02 (1.00) |
+| main-road cell area | 1.22 (1.20) | 1.24 (1.20) | 1.65 (1.33) | 1.70 (1.49) | 1.65 (1.64) |
+| through-street deflection | 1.13 (1.20) | 1.07 (1.15) | 2.09 (2.27) | 1.01 (1.07) | 1.37 (1.43) |
+| four-way share | 0.84 (0.84) | 1.09 (1.07) | 3.65 (3.06) | 1.18 (0.80) | 0.79 (0.91) |
+| grid order ψ4 | 0.77 (0.91) | 0.90 (0.70) | 0.92 (0.79) | 3.50 (2.97) | 1.43 (1.48) |
+| dead-end share | 1.23 (1.24) | 1.41 (1.28) | 3.99 (4.25) | 2.00 (2.00) | 2.96 (2.82) |
+| segment length | 1.96 (1.88) | 1.15 (1.11) | 1.46 (1.50) | 2.24 (2.22) | 1.39 (1.34) |
+| dead-end length | 1.83 (2.01) | 1.58 (1.55) | 2.24 (2.95) | 3.23 (2.99) | 2.28 (2.34) |
+| street km per km² | 2.16 (2.11) | 2.56 (2.41) | 3.43 (3.45) | 1.93 (1.79) | 1.20 (1.33) |
+| stem angle off 90° | 3.63 (3.41) | 6.77 (5.92) | 6.03 (5.94) | 3.19 (3.01) | 1.92 (1.78) |
+| junctions per km² | 5.41 (5.03) | 3.12 (2.59) | 6.68 (6.58) | 4.43 (4.32) | 2.92 (3.03) |
+
+217 of 218 cities were generated; the one refused (gridiron, us_cedar_rapids left out, seed 11)
+failed the corridor gate with a junction-free run of 1,032 m, and the report keeps its message. Over
+the 60 ratios the geometric mean is 1.83, against 1.78 for `5175fe68`: with two seeds per town the fit
+is unchanged, and the gaps of §10.5, as corrected above, remain. The sweep of 5 styles × 5 terrains ×
+2 seeds (`fabric_v2/sweep_audit_3b47d067.json`) generated 46 of 50 cities: the two `fabric-mixed` valley
+cities lack housing capacity as before, and two are refused by the corridor gate (gridiron lake and
+mixed coast, seed 12; runs of 819 and 981 m). In the 46 cities: no face under 520 m² (176 joined), 23
+corners under 30° and 2 under 20°, 66 open spurs, 244 blocks left uncut, 53 of 308 calibrated arms not
+laid (gridiron 18 of 72) and 19 districts given a family list they draw from.
+
+**The flagship rebuilt.** `fabric-compact`, river, 12 km, seed 11, 100,000 residents, built at `3b47d067`:
+identity `375f5552052f8d98`, 728 blocks, 2,454 sections, 2 bridges, nominal radius 2,021 m, 42 zones
+on the map. Same pipeline as §10.6 (`fabric_v2/sim_compact_river_s11_3b47d067/`):
+
+| run | persons completed | car offer-to-exit mean / p95 / p99 (s) | wall (s) | peak RSS (MB) |
+|---|---|---|---|---|
+| baseline | 116,184 of 120,000 (96.82%) | 213 / 410 / 498 | 53 | 155 |
+| fixed-time signals | 116,184 | 258 / 507 / 610 | 129 | 156 |
+| bridge closed 07:00-10:00 | 116,184 | 434 / 465 / 8,307 | 72 | 156 |
+
+3,816 persons are unreachable in every run (outward legs on the unsupported tree; 2,440 in the
+`5175fe68` city). Every car, freight and bus trip offered is completed. A repeat gives equal state
+digests (4 of 4), the dense calendar equal receipt sections, and a save at 43,200 s and resume the same
+final state (`06b13379…`). No physical gridlock. The wall times include other work that ran on the
+machine; all stay far below the 600 s design target, and the 7,200 s / 8 GiB limits (address space
+enforced) hold. The spatial replay with zones was rebuilt for this city
+(`gui/fabric_compact_spatial_zones_3b47d067.html`, 08:00 frame `fabric_compact_spatial_zones_3b47d067_0800.png`);
+the A11 review of §10.7 shows another city and is unchanged.
+
+Tests at `3b47d067`: `cargo test --release -p metroflow-rust --lib` 529 passed, 8 ignored (11 for
+`atlas_fabric`, 3 of them new); frontend 41 passed, 3 skipped. Reproduction, besides §10.8:
+
+```
+python tools/research/fabric_validate.py FAB2_DIR WORK OUT.json --seeds 11,12 --bin target/release/metroflow-morph-city
+python tools/research/fabric_block_diagnosis.py FAB2_DIR WORK/<key> DIAG.json
+python tools/research/fabric_validation_figure.py OUT.json FIG.png results/city_morphology_20261207/fabric_v2/validation_holdout.json 5175fe68
+```
