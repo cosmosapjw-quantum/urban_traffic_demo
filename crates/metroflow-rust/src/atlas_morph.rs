@@ -28,9 +28,9 @@ use std::{
     time::Instant,
 };
 
-type P3 = [f64; 3];
+pub(crate) type P3 = [f64; 3];
 /// Domain inset for every node (m).
-const MARGIN: f64 = 60.;
+pub(crate) const MARGIN: f64 = 60.;
 /// Side nodes of two cells closer than this along a skeleton side are one junction (m).
 const SNAP: f64 = 32.;
 /// Every non-corner node is displaced by at most this much per axis (m), so that no block
@@ -40,10 +40,10 @@ const MICRO: f64 = 0.3;
 /// Shortest admissible section (m): a 2.5 s engine step needs links longer than 25 m.
 const SHORTEST: f64 = 26.;
 /// Clearance added to the validator's footprint half-width (m).
-const CLEAR: f64 = 3.;
+pub(crate) const CLEAR: f64 = 3.;
 /// Developable block area band (m2); the upper bound is the original zoning bound.
 const AMIN: f64 = 2000.;
-const AMAX: f64 = 180_000.;
+pub(crate) const AMAX: f64 = 180_000.;
 /// Housing capacity per km2 of footprint used only to size the nominal radius.
 const NOMINAL_CAPACITY_KM2: f64 = 9000.;
 pub const STYLES: [&str; 8] = [
@@ -57,7 +57,7 @@ pub const STYLES: [&str; 8] = [
     "composite",
 ];
 
-fn bad(s: impl Into<String>) -> CoreError {
+pub(crate) fn bad(s: impl Into<String>) -> CoreError {
     CoreError::value(s)
 }
 fn mix(mut z: u64) -> u64 {
@@ -67,7 +67,7 @@ fn mix(mut z: u64) -> u64 {
     z ^ (z >> 31)
 }
 /// Order-independent uniform variate in [0, 1) from the seed and an integer key (SplitMix64).
-fn unit(seed: u64, key: [i64; 4]) -> f64 {
+pub(crate) fn unit(seed: u64, key: [i64; 4]) -> f64 {
     let mut z = mix(seed);
     for v in key {
         z = mix(z ^ (v as u64));
@@ -286,32 +286,32 @@ fn preset(name: &str) -> CoreResult<Style> {
     })
 }
 
-struct Edge {
-    a: usize,
-    b: usize,
+pub(crate) struct Edge {
+    pub a: usize,
+    pub b: usize,
     /// 0 local, 1 collector, 2 arterial.
-    class: u8,
+    pub class: u8,
     /// 0 admissible, 1 water, 2 protected, 3 grade or domain, 4 retired.
-    state: u8,
-    deck: Option<Vec<P3>>,
+    pub state: u8,
+    pub deck: Option<Vec<P3>>,
 }
-fn poly(xy: &[Point], ids: &[usize]) -> Vec<Point> {
+pub(crate) fn poly(xy: &[Point], ids: &[usize]) -> Vec<Point> {
     ids.iter().map(|&k| xy[k]).collect()
 }
-fn ring(ps: &[Point]) -> impl Iterator<Item = (Point, Point)> + '_ {
+pub(crate) fn ring(ps: &[Point]) -> impl Iterator<Item = (Point, Point)> + '_ {
     ps.iter().copied().zip(ps.iter().copied().cycle().skip(1)).take(ps.len())
 }
-fn shoelace(ps: &[Point]) -> f64 {
+pub(crate) fn shoelace(ps: &[Point]) -> f64 {
     0.5 * fsum(ring(ps).map(|(a, b)| a[0] * b[1] - b[0] * a[1]))
 }
-fn perimeter(ps: &[Point]) -> f64 {
+pub(crate) fn perimeter(ps: &[Point]) -> f64 {
     fsum(ring(ps).map(|(a, b)| dist(a, b)))
 }
-fn centroid(ps: &[Point], area: f64) -> Point {
+pub(crate) fn centroid(ps: &[Point], area: f64) -> Point {
     std::array::from_fn(|k| fsum(ring(ps).map(|(a, b)| (a[k] + b[k]) * (a[0] * b[1] - b[0] * a[1]))) / (6. * area))
 }
 /// Land point nearest to `target` that keeps `clearance` from water and reserve.
-fn clear_point(land: &Landscape, l: f64, target: Point, clearance: f64) -> CoreResult<Point> {
+pub(crate) fn clear_point(land: &Landscape, l: f64, target: Point, clearance: f64) -> CoreResult<Point> {
     for r in 0..40 {
         for k in 0..if r == 0 { 1 } else { 16 } {
             let a = 2. * PI * k as f64 / 16.;
@@ -328,7 +328,7 @@ fn clear_point(land: &Landscape, l: f64, target: Point, clearance: f64) -> CoreR
     Err(bad("no clear centre"))
 }
 /// Simple boundary of a face walk: dead-end spurs (x, tip, x) are removed.
-fn strip(cycle: &[usize]) -> Vec<usize> {
+pub(crate) fn strip(cycle: &[usize]) -> Vec<usize> {
     let mut s: Vec<usize> = Vec::with_capacity(cycle.len());
     for &v in cycle {
         if s.len() >= 2 && s[s.len() - 2] == v {
@@ -351,7 +351,7 @@ fn strip(cycle: &[usize]) -> Vec<usize> {
     s
 }
 /// Original zoning slope rule: every terrain cell under the bounding box at most 0.12.
-fn steep(land: &Landscape, ps: &[Point]) -> bool {
+pub(crate) fn steep(land: &Landscape, ps: &[Point]) -> bool {
     let t = &land.terrain;
     let b = bounds(ps);
     let x0 = (b[0] / t.spacing_m) as usize;
@@ -380,7 +380,7 @@ fn find(p: &mut [usize], mut x: usize) -> usize {
     x
 }
 /// Keep the largest connected component over admissible edges; retire the rest.
-fn keep_largest(n: usize, edges: &mut [Edge]) -> usize {
+pub(crate) fn keep_largest(n: usize, edges: &mut [Edge]) -> usize {
     let mut parent: Vec<usize> = (0..n).collect();
     for e in edges.iter().filter(|e| e.state == 0) {
         let (a, b) = (find(&mut parent, e.a), find(&mut parent, e.b));
@@ -404,14 +404,14 @@ fn keep_largest(n: usize, edges: &mut [Edge]) -> usize {
     }
     dropped
 }
-struct Faces {
-    cycles: Vec<Vec<usize>>,
-    area: Vec<f64>,
+pub(crate) struct Faces {
+    pub cycles: Vec<Vec<usize>>,
+    pub area: Vec<f64>,
     /// Face on the left of each directed half-edge.
-    of: HashMap<(usize, usize), usize>,
+    pub of: HashMap<(usize, usize), usize>,
 }
 /// Half-edge face walk over admissible edges of one connected planar graph, with Euler ledger.
-fn faces(xy: &[Point], edges: &[Edge]) -> CoreResult<Faces> {
+pub(crate) fn faces(xy: &[Point], edges: &[Edge]) -> CoreResult<Faces> {
     let mut adj = vec![Vec::new(); xy.len()];
     let mut count = 0usize;
     for e in edges.iter().filter(|e| e.state == 0) {
@@ -715,7 +715,7 @@ impl Lattice<'_> {
 }
 
 /// Terrain admissibility of a straight ground edge with the validator's clearance test.
-fn admit(land: &Landscape, l: f64, a: Point, b: Point, class: u8) -> u8 {
+pub(crate) fn admit(land: &Landscape, l: f64, a: Point, b: Point, class: u8) -> u8 {
     if [a, b].iter().flatten().any(|&v| !(MARGIN..=l - MARGIN).contains(&v)) {
         return 3;
     }
@@ -773,7 +773,7 @@ impl Hash {
 }
 /// Bridges where a skeleton line crosses water: straight arched deck between the two
 /// land nodes that end the blocked run (same deck profile and limits as the original).
-fn bridges(xy: &[Point], edges: &mut Vec<Edge>, land: &Landscape, gap: f64) -> CoreResult<usize> {
+pub(crate) fn bridges(xy: &[Point], edges: &mut Vec<Edge>, land: &Landscape, gap: f64) -> CoreResult<usize> {
     let mut adj = vec![Vec::new(); xy.len()];
     for (k, e) in edges.iter().enumerate() {
         adj[e.a].push(k);
@@ -990,16 +990,18 @@ fn bend(lat: &Lattice<'_>, land: &Landscape, l: f64, xy: &mut Vec<Point>, edges:
     bent
 }
 
-struct Lot {
-    face: usize,
-    simple: Vec<usize>,
-    area: f64,
-    d: f64,
-    usage: &'static str,
+pub(crate) struct Lot {
+    pub face: usize,
+    pub simple: Vec<usize>,
+    pub area: f64,
+    pub d: f64,
+    pub usage: &'static str,
     /// Highest street class on the boundary.
-    front: u8,
+    pub front: u8,
+    /// Density tier read by the capacity rule of the generator.
+    pub tier: u8,
 }
-fn ring_ids(c: &[usize]) -> impl Iterator<Item = (usize, usize)> + '_ {
+pub(crate) fn ring_ids(c: &[usize]) -> impl Iterator<Item = (usize, usize)> + '_ {
     c.iter().copied().zip(c.iter().copied().cycle().skip(1)).take(c.len())
 }
 /// Stock capacity per net hectare (0.65 of the face), original zoning coefficients except
@@ -1017,8 +1019,506 @@ fn capacity(usage: &str, area: f64) -> (u64, u64) {
     ((net * h).floor() as u64, (net * j).floor() as u64)
 }
 
+/// What the shared tail needs from a generator.
+pub(crate) struct Finish<'a> {
+    /// `roadmap.style` of the snapshot.
+    pub label: String,
+    pub kind: &'a str,
+    pub seed: u64,
+    pub population: u64,
+    pub land: &'a Landscape,
+    /// Length scale of the stock weights exp(-d / radius).
+    pub radius: f64,
+    /// Target share of housing capacity in use.
+    pub fill: f64,
+    /// Shortest admissible surface section (m).
+    pub shortest: f64,
+    /// Stock capacity of a face: (use, density tier, area in m2) -> (housing, jobs).
+    pub capacity: &'a dyn Fn(&str, u8, f64) -> (u64, u64),
+    /// Rejection ledger rows that precede `outside_footprint`.
+    pub ledger: Vec<(&'static str, usize)>,
+    /// Streets that leave the footprint keep their first section (see `exits`).
+    pub exits: bool,
+}
+pub(crate) struct Finished {
+    pub value: Value,
+    pub outside: usize,
+    /// Sections kept beyond the footprint: roads out of town, then corridor breaks.
+    pub exits: [usize; 2],
+    pub footprint_faces: usize,
+    pub upgraded: usize,
+    pub nodes: usize,
+    pub sections: usize,
+    pub bridges: usize,
+    pub blocks: usize,
+    pub portals: usize,
+    pub backbone: usize,
+    pub rounds: usize,
+    pub housing: u64,
+    pub jobs: u64,
+}
+/// Streets that left the footprint (state 4) and keep their first section, as roads out of
+/// town. Pruning turns the junctions where such streets met the footprint into bends, so the
+/// edge of a town would otherwise be ringed by long junction-free segments. Every main road
+/// that leaves keeps its first section; then, while a junction-free surface segment of the
+/// footprint is longer than 800 m (the frozen corridor rule), the leaving local street
+/// nearest to the middle of that segment keeps its first section too, or a pruned street of
+/// at most 400 m that crosses an undeveloped hole between two footprint nodes is kept. A kept
+/// leaving section never shares its outer end with another one; a kept crossing street splits
+/// a face outside the footprint, which becomes open space. Returns the kept main sections and
+/// the kept local sections.
+fn exits(xy: &[Point], edges: &mut [Edge]) -> [usize; 2] {
+    let mut inside = vec![false; xy.len()];
+    for e in edges.iter().filter(|e| e.state == 0) {
+        inside[e.a] = true;
+        inside[e.b] = true;
+    }
+    let mut far = vec![false; xy.len()];
+    let mut kept = [0usize; 2];
+    let leaving = |e: &Edge| e.state == 4 && e.deck.is_none() && inside[e.a] != inside[e.b];
+    let keep = |k: usize, edges: &mut [Edge], far: &mut Vec<bool>| -> bool {
+        if inside[edges[k].a] && inside[edges[k].b] {
+            edges[k].state = 0; // a street across a hole of the footprint
+            return true;
+        }
+        let outer = if inside[edges[k].a] { edges[k].b } else { edges[k].a };
+        if far[outer] {
+            return false;
+        }
+        far[outer] = true;
+        edges[k].state = 0;
+        true
+    };
+    for k in 0..edges.len() {
+        if edges[k].class >= 1 && leaving(&edges[k]) && keep(k, edges, &mut far) {
+            kept[0] += 1;
+        }
+    }
+    // leaving local streets by footprint node, then streets across an undeveloped hole of the
+    // footprint (both ends on it, at most 400 m): either may break a long segment
+    let mut local: HashMap<usize, Vec<usize>> = HashMap::new();
+    for (k, e) in edges.iter().enumerate() {
+        if e.class == 0 && leaving(e) {
+            local.entry(if inside[e.a] { e.a } else { e.b }).or_default().push(k);
+        }
+    }
+    for (k, e) in edges.iter().enumerate() {
+        if e.state == 4 && e.deck.is_none() && inside[e.a] && inside[e.b] && dist(xy[e.a], xy[e.b]) <= 400. {
+            local.entry(e.a).or_default().push(k);
+            local.entry(e.b).or_default().push(k);
+        }
+    }
+    for _ in 0..400 {
+        // the longest junction-free surface segment of the footprint network
+        let mut adj: Vec<Vec<usize>> = vec![vec![]; xy.len()];
+        for (k, e) in edges.iter().enumerate().filter(|x| x.1.state == 0) {
+            adj[e.a].push(k);
+            adj[e.b].push(k);
+        }
+        let mut best: (f64, Vec<(usize, f64)>) = (800., vec![]);
+        let mut seen = vec![false; edges.len()];
+        for v in 0..xy.len() {
+            if adj[v].is_empty() || adj[v].len() == 2 {
+                continue;
+            }
+            for &k in &adj[v] {
+                if seen[k] {
+                    continue;
+                }
+                seen[k] = true;
+                let (mut cur, mut last, mut run, mut deck) = (if edges[k].a == v { edges[k].b } else { edges[k].a }, k, dist(xy[edges[k].a], xy[edges[k].b]), edges[k].deck.is_some());
+                let mut interior: Vec<(usize, f64)> = vec![];
+                while adj[cur].len() == 2 {
+                    interior.push((cur, run));
+                    let next = if adj[cur][0] == last { adj[cur][1] } else { adj[cur][0] };
+                    if seen[next] {
+                        break;
+                    }
+                    seen[next] = true;
+                    run += dist(xy[edges[next].a], xy[edges[next].b]);
+                    deck |= edges[next].deck.is_some();
+                    cur = if edges[next].a == cur { edges[next].b } else { edges[next].a };
+                    last = next;
+                }
+                if !deck && run > best.0 {
+                    best = (run, interior.into_iter().map(|(n, d)| (n, (d - run / 2.).abs())).collect());
+                }
+            }
+        }
+        if best.1.is_empty() {
+            break;
+        }
+        let mut order = best.1;
+        order.sort_by(|a, b| a.1.total_cmp(&b.1).then(a.0.cmp(&b.0)));
+        let mut done = false;
+        for (n, _) in order {
+            for &k in local.get(&n).map(|x| x.as_slice()).unwrap_or(&[]) {
+                if edges[k].state == 4 && keep(k, edges, &mut far) {
+                    kept[1] += 1;
+                    done = true;
+                    break;
+                }
+            }
+            if done {
+                break;
+            }
+        }
+        if !done {
+            break;
+        }
+    }
+    kept
+}
+/// Shared tail of the generators: connected footprint by capacity, pruning, snapshot
+/// assembly, stock and doors. `frozen_city::bind_snapshot` accepts or refuses the result.
+pub(crate) fn finish(cx: &Finish<'_>, xy: &[Point], edges: &mut Vec<Edge>, f: &Faces, lots: &mut [Lot]) -> CoreResult<Finished> {
+    let (land, kind, seed, population, radius) = (cx.land, cx.kind, cx.seed, cx.population, cx.radius);
+    // Connected footprint: best-first growth over faces that share a node (or a bridge)
+    // with the footprint, ordered by the footprint metric, until the stock fits.
+    let mut touch: Vec<Vec<usize>> = vec![vec![]; xy.len()];
+    for (k, x) in lots.iter().enumerate() {
+        for &n in &f.cycles[x.face] {
+            if !touch[n].contains(&k) {
+                touch[n].push(k);
+            }
+        }
+    }
+    // A bridge serves the footprint through its approaches: the shortest admissible path
+    // (at most 700 m) from each bridge head to a node that touches a developable face.
+    let mut near: Vec<Vec<(usize, usize)>> = vec![vec![]; xy.len()];
+    for (k, e) in edges.iter().enumerate().filter(|x| x.1.state == 0 && x.1.deck.is_none()) {
+        near[e.a].push((k, e.b));
+        near[e.b].push((k, e.a));
+    }
+    let approach = |from: usize| -> Option<(usize, Vec<usize>)> {
+        let mut best: HashMap<usize, (f64, Option<(usize, usize)>)> = HashMap::from([(from, (0., None))]);
+        let mut heap = BinaryHeap::from([Reverse((0i64, from))]);
+        while let Some(Reverse((d, n))) = heap.pop() {
+            let dn = best[&n].0;
+            if d > (dn * 1000.) as i64 {
+                continue;
+            }
+            if !touch[n].is_empty() {
+                let (mut path, mut cur) = (vec![], n);
+                while let Some((back, e)) = best[&cur].1 {
+                    path.push(e);
+                    cur = back;
+                }
+                return Some((n, path));
+            }
+            for &(e, m) in &near[n] {
+                let nd = dn + dist(xy[n], xy[m]);
+                if nd <= 700. && best.get(&m).is_none_or(|x| nd < x.0) {
+                    best.insert(m, (nd, Some((n, e))));
+                    heap.push(Reverse(((nd * 1000.) as i64, m)));
+                }
+            }
+        }
+        None
+    };
+    let mut span: Vec<Vec<usize>> = vec![vec![]; xy.len()];
+    let mut links: Vec<(usize, usize, usize, Vec<usize>)> = vec![];
+    for (k, e) in edges.iter().enumerate().filter(|x| x.1.state == 0 && x.1.deck.is_some()) {
+        if let (Some((a, mut path)), Some((b, other))) = (approach(e.a), approach(e.b)) {
+            if a != b {
+                path.extend(other);
+                span[a].push(b);
+                span[b].push(a);
+                links.push((k, a, b, path));
+            }
+        }
+    }
+    let need_h = (population as f64 / cx.fill).ceil() as u64;
+    let need_j = (0.4 * population as f64 / 0.75).ceil() as u64;
+    let start = lots
+        .iter()
+        .enumerate()
+        .filter(|x| x.1.usage != "open_space" && x.1.usage != "buffer")
+        .min_by(|a, b| a.1.d.total_cmp(&b.1.d))
+        .map(|x| x.0)
+        .ok_or_else(|| bad("no developable face"))?;
+    let mut chosen = vec![false; lots.len()];
+    let mut queued = vec![false; lots.len()];
+    let mut reached = vec![false; xy.len()];
+    let mut heap = BinaryHeap::new();
+    heap.push(Reverse(((lots[start].d * 1000.) as i64, start)));
+    queued[start] = true;
+    let (mut have_h, mut have_j) = (0u64, 0u64);
+    let mut upgraded = 0usize;
+    loop {
+        if have_h >= need_h {
+            if have_j < need_j {
+                // Employment top-up: housing faces on main streets become mixed, centre first.
+                let mut order: Vec<usize> = (0..lots.len())
+                    .filter(|&k| chosen[k] && lots[k].usage == "residential" && lots[k].front > 0)
+                    .collect();
+                order.sort_by(|&a, &b| {
+                    lots[b].front.cmp(&lots[a].front).then(lots[a].d.total_cmp(&lots[b].d)).then(a.cmp(&b))
+                });
+                for k in order {
+                    if have_j >= need_j {
+                        break;
+                    }
+                    let (old, new) = ((cx.capacity)("residential", lots[k].tier, lots[k].area), (cx.capacity)("mixed", lots[k].tier, lots[k].area));
+                    lots[k].usage = "mixed";
+                    have_h = have_h - old.0 + new.0;
+                    have_j += new.1;
+                    upgraded += 1;
+                }
+            }
+            if have_j >= need_j {
+                break;
+            }
+        }
+        let Some(Reverse((_, k))) = heap.pop() else {
+            // what the connected footprint reached against what the whole domain holds
+            let total = lots.iter().map(|x| (cx.capacity)(x.usage, x.tier, x.area)).fold((0u64, 0u64), |a, b| (a.0 + b.0, a.1 + b.1));
+            let taken = chosen.iter().filter(|&&x| x).count();
+            return Err(bad(format!(
+                "insufficient developable capacity inside the domain: housing {have_h} of {need_h}, jobs {have_j} of {need_j} over {taken} connected faces; all {} developable faces hold housing {} and jobs {}",
+                lots.len(),
+                total.0,
+                total.1
+            )));
+        };
+        chosen[k] = true;
+        let (h, j) = (cx.capacity)(lots[k].usage, lots[k].tier, lots[k].area);
+        have_h += h;
+        have_j += j;
+        let mut stack: Vec<usize> = f.cycles[lots[k].face].clone();
+        while let Some(n) = stack.pop() {
+            if std::mem::replace(&mut reached[n], true) {
+                continue;
+            }
+            for &t in &touch[n] {
+                if !std::mem::replace(&mut queued[t], true) {
+                    heap.push(Reverse(((lots[t].d * 1000.) as i64, t)));
+                }
+            }
+            stack.extend(span[n].iter().copied());
+        }
+    }
+    // Streets with no footprint face on either side leave; a bridge stays with its two
+    // approaches when both of them end at the footprint.
+    let mut urban = vec![false; f.cycles.len()];
+    for (k, x) in lots.iter().enumerate() {
+        urban[x.face] = chosen[k];
+    }
+    let mut protect = vec![false; edges.len()];
+    for (k, a, b, path) in &links {
+        if touch[*a].iter().any(|&t| chosen[t]) && touch[*b].iter().any(|&t| chosen[t]) {
+            protect[*k] = true;
+            for &e in path {
+                protect[e] = true;
+            }
+        }
+    }
+    let mut outside = 0usize;
+    for (k, e) in edges.iter_mut().enumerate().filter(|x| x.1.state == 0) {
+        if !(protect[k] || e.deck.is_none() && (urban[f.of[&(e.a, e.b)]] || urban[f.of[&(e.b, e.a)]])) {
+            e.state = 4;
+            outside += 1;
+        }
+    }
+    let kept = if cx.exits { exits(xy, edges) } else { [0, 0] };
+    outside -= kept[0] + kept[1];
+    if keep_largest(xy.len(), edges) > 0 {
+        return Err(bad("urban footprint not connected"));
+    }
+    let g = faces(&xy, &edges).map_err(|x| bad(format!("footprint faces: {x}")))?;
+    let key_of = |cycle: &[usize]| ring_ids(cycle).min().unwrap();
+    let by_key: HashMap<(usize, usize), usize> = lots
+        .iter()
+        .enumerate()
+        .filter(|x| chosen[x.0])
+        .map(|(k, x)| (key_of(&f.cycles[x.face]), k))
+        .collect();
+    let ids: Vec<String> = (0..xy.len()).map(|k| format!("n{k}")).collect();
+    let mut blocks: Vec<Block> = vec![];
+    let mut weight: Vec<f64> = vec![];
+    let mut matched = 0usize;
+    for (face, cycle) in g.cycles.iter().enumerate() {
+        if g.area[face] <= 1e-6 {
+            continue;
+        }
+        let (boundary, usage, d, tier) = match by_key.get(&key_of(cycle)) {
+            Some(&k) => {
+                matched += 1;
+                (lots[k].simple.clone(), lots[k].usage, lots[k].d, lots[k].tier)
+            }
+            None => (cycle.clone(), "open_space", f64::INFINITY, 0),
+        };
+        let ps = poly(&xy, &boundary);
+        let area = shoelace(&ps);
+        let (h, j) = (cx.capacity)(usage, tier, area);
+        blocks.push(Block {
+            id: blocks.len().to_string(),
+            boundary: boundary.iter().map(|&n| ids[n].clone()).collect(),
+            xy: centroid(&ps, area),
+            area_m2: area,
+            perimeter_m: perimeter(&ps),
+            r#use: usage.into(),
+            housing_capacity: h,
+            job_capacity: j,
+            residents: 0,
+            jobs: 0,
+        });
+        weight.push((-d / radius).exp());
+    }
+    if matched != by_key.len() {
+        return Err(bad("urban face lost in pruning"));
+    }
+    let mut used = vec![false; xy.len()];
+    let mut sections: Vec<Road> = vec![];
+    let mut decks = 0usize;
+    for e in edges.iter().filter(|e| e.state == 0) {
+        used[e.a] = true;
+        used[e.b] = true;
+        let lanes = if e.class == 2 { 2 } else { 1 };
+        let (id, facility, points, length_m, max_grade, failure_group) = match &e.deck {
+            Some(deck) => {
+                let mut pts = deck.clone();
+                let (first, last) = (xy[e.a], xy[e.b]);
+                pts[0] = [first[0], first[1], land.terrain.elevation(first)?];
+                *pts.last_mut().unwrap() = [last[0], last[1], land.terrain.elevation(last)?];
+                let (mut length, mut grade) = (0., 0f64);
+                for w in pts.windows(2) {
+                    let run = dist([w[0][0], w[0][1]], [w[1][0], w[1][1]]);
+                    length += run.hypot(w[1][2] - w[0][2]);
+                    grade = grade.max((w[1][2] - w[0][2]).abs() / run);
+                }
+                decks += 1;
+                (format!("b{}-{}", e.a, e.b), "bridge", pts, length, grade, Some(format!("bridge:{decks}")))
+            }
+            None => {
+                let (sampled, length, grade) = ground(&land.terrain, xy[e.a], xy[e.b])
+                    .map_err(|x| bad(format!("section n{}-n{} {:?} {:?}: {x}", e.a, e.b, xy[e.a], xy[e.b])))?;
+                // Terrain samples closer than 1 mm (two raster lines crossed almost at once) are
+                // merged: the consumer's curvature test rejects near-coincident triples. The
+                // end points, the declared length and the declared grade are unchanged.
+                let end = *sampled.last().unwrap();
+                let mut points: Vec<P3> = Vec::with_capacity(sampled.len());
+                for p in sampled {
+                    if points.last().is_none_or(|q| dist([q[0], q[1]], [p[0], p[1]]) >= 1e-3) {
+                        points.push(p);
+                    }
+                }
+                *points.last_mut().unwrap() = end;
+                (format!("s{}-{}", e.a, e.b), "surface", points, length, grade, None)
+            }
+        };
+        if e.deck.is_none() && dist(xy[e.a], xy[e.b]) < cx.shortest {
+            return Err(bad(format!("section n{}-n{} shorter than {} m", e.a, e.b, cx.shortest)));
+        }
+        sections.push(Road {
+            id,
+            start: ids[e.a].clone(),
+            end: ids[e.b].clone(),
+            points,
+            hierarchy: ["local", "collector", "arterial"][e.class as usize].into(),
+            facility: facility.into(),
+            forward_lanes: lanes,
+            backward_lanes: lanes,
+            length_m,
+            max_grade,
+            failure_group,
+            ramp_purpose: None,
+        });
+    }
+    let nodes: Vec<Node> = (0..xy.len())
+        .filter(|&k| used[k])
+        .map(|k| {
+            Ok(Node {
+                id: ids[k].clone(),
+                xyz: [xy[k][0], xy[k][1], land.terrain.elevation(xy[k])?],
+                layer: 0,
+            })
+        })
+        .collect::<CoreResult<_>>()?;
+    let mut landscape = serde_json::to_value(&land).map_err(|e| bad(e.to_string()))?;
+    landscape["kind"] = json!(kind);
+    landscape["seed"] = json!(seed);
+    let name = match kind {
+        "river" => "river",
+        "valley" => "valley_river",
+        "coast" => "sea",
+        "lake" => "lake",
+        _ => "",
+    };
+    for p in landscape["water"].as_array_mut().unwrap() {
+        p["name"] = json!(name)
+    }
+    for p in landscape["protected"].as_array_mut().unwrap() {
+        p["name"] = json!("reserve")
+    }
+    let mut rejected: Vec<Value> = cx.ledger.iter().map(|(name, n)| json!([name, n])).collect();
+    rejected.push(json!(["outside_footprint", outside]));
+    let rejected = Value::Array(rejected);
+    // Stock, then one door per active block; a block without a legal door loses its
+    // capacity and the stock is apportioned again (bounded rounds).
+    let mut rounds = 0;
+    let (value, entries, backbone) = loop {
+        rounds += 1;
+        let (cap_h, cap_j): (Vec<u64>, Vec<u64>) = blocks.iter().map(|b| (b.housing_capacity, b.job_capacity)).unzip();
+        if cap_h.iter().sum::<u64>() < population {
+            return Err(bad("housing capacity below population after door assignment"));
+        }
+        let scale = |cap: &[u64]| cap.iter().zip(&weight).map(|(&c, &w)| c as f64 * w).collect::<Vec<_>>();
+        let employed = ((0.4 * population as f64).round_ties_even() as u64).min(cap_j.iter().sum());
+        let residents = apportion(population, &cap_h, &scale(&cap_h))?;
+        let jobs = apportion(employed, &cap_j, &scale(&cap_j))?;
+        for ((b, r), j) in blocks.iter_mut().zip(residents).zip(jobs) {
+            b.residents = r;
+            b.jobs = j;
+        }
+        let mut sorted = blocks.clone();
+        sorted.sort_by(|a, b| a.id.cmp(&b.id));
+        let draft = json!({"schema":"metroflow_city_v1","identity_scheme":"metroflow_native_city_v1","identity":"","roadmap":{"style":cx.label,"terrain":land.terrain,"nodes":nodes,"sections":sections,"rejected":rejected},"landscape":landscape,"blocks":sorted,"portals":[],"requested_population":population,"unplaced_residents":0});
+        let (mut bound, city) = frozen_city::bind_snapshot(draft).map_err(|x| bad(format!("snapshot validation: {x}")))?;
+        let (entries, backbone) = atlas_portals::generate(&city, &land).map_err(|x| bad(format!("door assignment: {x}")))?;
+        let served: BTreeSet<&str> = entries.iter().map(|e| e.block_id.as_str()).collect();
+        let unserved: Vec<usize> = blocks
+            .iter()
+            .enumerate()
+            .filter(|(_, b)| (b.residents > 0 || b.jobs > 0) && !served.contains(b.id.as_str()))
+            .map(|x| x.0)
+            .collect();
+        if unserved.is_empty() {
+            bound["portals"] = json!(entries.iter().map(|e| json!({"id":e.id,"block_id":e.block_id,"node_id":e.node_id})).collect::<Vec<_>>());
+            bound["identity"] = json!("");
+            break (frozen_city::bind_snapshot(bound)?.0, entries, backbone);
+        }
+        if rounds == 4 {
+            return Err(bad("blocks without a legal door remain"));
+        }
+        for k in unserved {
+            blocks[k].housing_capacity = 0;
+            blocks[k].job_capacity = 0;
+            blocks[k].r#use = "open_space".into();
+        }
+    };
+    Ok(Finished {
+        value,
+        outside,
+        exits: kept,
+        footprint_faces: by_key.len(),
+        upgraded,
+        nodes: nodes.len(),
+        sections: sections.len(),
+        bridges: decks,
+        blocks: blocks.len(),
+        portals: entries.len(),
+        backbone,
+        rounds,
+        housing: blocks.iter().map(|b| b.housing_capacity).sum(),
+        jobs: blocks.iter().map(|b| b.job_capacity).sum(),
+    })
+}
 /// Generate one morphology-typed city as a native `metroflow_city_v1` snapshot and a receipt.
 pub fn generate(style: &str, kind: &str, l: f64, seed: u64, population: u64, grain: f64) -> CoreResult<(Value, Value)> {
+    if let Some(name) = style.strip_prefix("patch-") {
+        return crate::atlas_grow::generate(name, kind, l, seed, population, grain);
+    }
     let started = Instant::now();
     let st = preset(style)?;
     if !(1000..=2_000_000).contains(&population) {
@@ -1142,6 +1642,7 @@ pub fn generate(style: &str, kind: &str, l: f64, seed: u64, population: u64, gra
             d,
             usage,
             front,
+            tier: 0,
         });
     }
     // Original buffer rule: housing within 120 m of industry stays empty.
@@ -1163,325 +1664,28 @@ pub fn generate(style: &str, kind: &str, l: f64, seed: u64, population: u64, gra
             x.usage = "buffer";
         }
     }
-    // Connected footprint: best-first growth over faces that share a node (or a bridge)
-    // with the footprint, ordered by the footprint metric, until the stock fits.
-    let mut touch: Vec<Vec<usize>> = vec![vec![]; xy.len()];
-    for (k, x) in lots.iter().enumerate() {
-        for &n in &f.cycles[x.face] {
-            if !touch[n].contains(&k) {
-                touch[n].push(k);
-            }
-        }
-    }
-    // A bridge serves the footprint through its approaches: the shortest admissible path
-    // (at most 700 m) from each bridge head to a node that touches a developable face.
-    let mut near: Vec<Vec<(usize, usize)>> = vec![vec![]; xy.len()];
-    for (k, e) in edges.iter().enumerate().filter(|x| x.1.state == 0 && x.1.deck.is_none()) {
-        near[e.a].push((k, e.b));
-        near[e.b].push((k, e.a));
-    }
-    let approach = |from: usize| -> Option<(usize, Vec<usize>)> {
-        let mut best: HashMap<usize, (f64, Option<(usize, usize)>)> = HashMap::from([(from, (0., None))]);
-        let mut heap = BinaryHeap::from([Reverse((0i64, from))]);
-        while let Some(Reverse((d, n))) = heap.pop() {
-            let dn = best[&n].0;
-            if d > (dn * 1000.) as i64 {
-                continue;
-            }
-            if !touch[n].is_empty() {
-                let (mut path, mut cur) = (vec![], n);
-                while let Some((back, e)) = best[&cur].1 {
-                    path.push(e);
-                    cur = back;
-                }
-                return Some((n, path));
-            }
-            for &(e, m) in &near[n] {
-                let nd = dn + dist(xy[n], xy[m]);
-                if nd <= 700. && best.get(&m).is_none_or(|x| nd < x.0) {
-                    best.insert(m, (nd, Some((n, e))));
-                    heap.push(Reverse(((nd * 1000.) as i64, m)));
-                }
-            }
-        }
-        None
+    let cx = Finish {
+        exits: false,
+        label: format!("morph:{style}"),
+        kind,
+        seed,
+        population,
+        land: &land,
+        radius,
+        fill: st.fill,
+        shortest: SHORTEST,
+        capacity: &|usage, _tier, area| capacity(usage, area),
+        ledger: vec![("water", ledger[1]), ("protected", ledger[2]), ("grade_or_domain", ledger[3]), ("islands", islands), ("thinned", thinned), ("cut_to_stub", stubs)],
     };
-    let mut span: Vec<Vec<usize>> = vec![vec![]; xy.len()];
-    let mut links: Vec<(usize, usize, usize, Vec<usize>)> = vec![];
-    for (k, e) in edges.iter().enumerate().filter(|x| x.1.state == 0 && x.1.deck.is_some()) {
-        if let (Some((a, mut path)), Some((b, other))) = (approach(e.a), approach(e.b)) {
-            if a != b {
-                path.extend(other);
-                span[a].push(b);
-                span[b].push(a);
-                links.push((k, a, b, path));
-            }
-        }
-    }
-    let need_h = (population as f64 / st.fill).ceil() as u64;
-    let need_j = (0.4 * population as f64 / 0.75).ceil() as u64;
-    let start = lots
-        .iter()
-        .enumerate()
-        .filter(|x| x.1.usage != "open_space" && x.1.usage != "buffer")
-        .min_by(|a, b| a.1.d.total_cmp(&b.1.d))
-        .map(|x| x.0)
-        .ok_or_else(|| bad("no developable face"))?;
-    let mut chosen = vec![false; lots.len()];
-    let mut queued = vec![false; lots.len()];
-    let mut reached = vec![false; xy.len()];
-    let mut heap = BinaryHeap::new();
-    heap.push(Reverse(((lots[start].d * 1000.) as i64, start)));
-    queued[start] = true;
-    let (mut have_h, mut have_j) = (0u64, 0u64);
-    let mut upgraded = 0usize;
-    loop {
-        if have_h >= need_h {
-            if have_j < need_j {
-                // Employment top-up: housing faces on main streets become mixed, centre first.
-                let mut order: Vec<usize> = (0..lots.len())
-                    .filter(|&k| chosen[k] && lots[k].usage == "residential" && lots[k].front > 0)
-                    .collect();
-                order.sort_by(|&a, &b| {
-                    lots[b].front.cmp(&lots[a].front).then(lots[a].d.total_cmp(&lots[b].d)).then(a.cmp(&b))
-                });
-                for k in order {
-                    if have_j >= need_j {
-                        break;
-                    }
-                    let (old, new) = (capacity("residential", lots[k].area), capacity("mixed", lots[k].area));
-                    lots[k].usage = "mixed";
-                    have_h = have_h - old.0 + new.0;
-                    have_j += new.1;
-                    upgraded += 1;
-                }
-            }
-            if have_j >= need_j {
-                break;
-            }
-        }
-        let Some(Reverse((_, k))) = heap.pop() else {
-            return Err(bad("insufficient developable capacity inside the domain"));
-        };
-        chosen[k] = true;
-        let (h, j) = capacity(lots[k].usage, lots[k].area);
-        have_h += h;
-        have_j += j;
-        let mut stack: Vec<usize> = f.cycles[lots[k].face].clone();
-        while let Some(n) = stack.pop() {
-            if std::mem::replace(&mut reached[n], true) {
-                continue;
-            }
-            for &t in &touch[n] {
-                if !std::mem::replace(&mut queued[t], true) {
-                    heap.push(Reverse(((lots[t].d * 1000.) as i64, t)));
-                }
-            }
-            stack.extend(span[n].iter().copied());
-        }
-    }
-    // Streets with no footprint face on either side leave; a bridge stays with its two
-    // approaches when both of them end at the footprint.
-    let mut urban = vec![false; f.cycles.len()];
-    for (k, x) in lots.iter().enumerate() {
-        urban[x.face] = chosen[k];
-    }
-    let mut protect = vec![false; edges.len()];
-    for (k, a, b, path) in &links {
-        if touch[*a].iter().any(|&t| chosen[t]) && touch[*b].iter().any(|&t| chosen[t]) {
-            protect[*k] = true;
-            for &e in path {
-                protect[e] = true;
-            }
-        }
-    }
-    let mut outside = 0usize;
-    for (k, e) in edges.iter_mut().enumerate().filter(|x| x.1.state == 0) {
-        if !(protect[k] || e.deck.is_none() && (urban[f.of[&(e.a, e.b)]] || urban[f.of[&(e.b, e.a)]])) {
-            e.state = 4;
-            outside += 1;
-        }
-    }
-    if keep_largest(xy.len(), &mut edges) > 0 {
-        return Err(bad("urban footprint not connected"));
-    }
-    let g = faces(&xy, &edges).map_err(|x| bad(format!("footprint faces: {x}")))?;
-    let key_of = |cycle: &[usize]| ring_ids(cycle).min().unwrap();
-    let by_key: HashMap<(usize, usize), usize> = lots
-        .iter()
-        .enumerate()
-        .filter(|x| chosen[x.0])
-        .map(|(k, x)| (key_of(&f.cycles[x.face]), k))
-        .collect();
-    let ids: Vec<String> = (0..xy.len()).map(|k| format!("n{k}")).collect();
-    let mut blocks: Vec<Block> = vec![];
-    let mut weight: Vec<f64> = vec![];
-    let mut matched = 0usize;
-    for (face, cycle) in g.cycles.iter().enumerate() {
-        if g.area[face] <= 1e-6 {
-            continue;
-        }
-        let (boundary, usage, d) = match by_key.get(&key_of(cycle)) {
-            Some(&k) => {
-                matched += 1;
-                (lots[k].simple.clone(), lots[k].usage, lots[k].d)
-            }
-            None => (cycle.clone(), "open_space", f64::INFINITY),
-        };
-        let ps = poly(&xy, &boundary);
-        let area = shoelace(&ps);
-        let (h, j) = capacity(usage, area);
-        blocks.push(Block {
-            id: blocks.len().to_string(),
-            boundary: boundary.iter().map(|&n| ids[n].clone()).collect(),
-            xy: centroid(&ps, area),
-            area_m2: area,
-            perimeter_m: perimeter(&ps),
-            r#use: usage.into(),
-            housing_capacity: h,
-            job_capacity: j,
-            residents: 0,
-            jobs: 0,
-        });
-        weight.push((-d / radius).exp());
-    }
-    if matched != by_key.len() {
-        return Err(bad("urban face lost in pruning"));
-    }
-    let mut used = vec![false; xy.len()];
-    let mut sections: Vec<Road> = vec![];
-    let mut decks = 0usize;
-    for e in edges.iter().filter(|e| e.state == 0) {
-        used[e.a] = true;
-        used[e.b] = true;
-        let lanes = if e.class == 2 { 2 } else { 1 };
-        let (id, facility, points, length_m, max_grade, failure_group) = match &e.deck {
-            Some(deck) => {
-                let mut pts = deck.clone();
-                let (first, last) = (xy[e.a], xy[e.b]);
-                pts[0] = [first[0], first[1], land.terrain.elevation(first)?];
-                *pts.last_mut().unwrap() = [last[0], last[1], land.terrain.elevation(last)?];
-                let (mut length, mut grade) = (0., 0f64);
-                for w in pts.windows(2) {
-                    let run = dist([w[0][0], w[0][1]], [w[1][0], w[1][1]]);
-                    length += run.hypot(w[1][2] - w[0][2]);
-                    grade = grade.max((w[1][2] - w[0][2]).abs() / run);
-                }
-                decks += 1;
-                (format!("b{}-{}", e.a, e.b), "bridge", pts, length, grade, Some(format!("bridge:{decks}")))
-            }
-            None => {
-                let (sampled, length, grade) = ground(&land.terrain, xy[e.a], xy[e.b])
-                    .map_err(|x| bad(format!("section n{}-n{} {:?} {:?}: {x}", e.a, e.b, xy[e.a], xy[e.b])))?;
-                // Terrain samples closer than 1 mm (two raster lines crossed almost at once) are
-                // merged: the consumer's curvature test rejects near-coincident triples. The
-                // end points, the declared length and the declared grade are unchanged.
-                let end = *sampled.last().unwrap();
-                let mut points: Vec<P3> = Vec::with_capacity(sampled.len());
-                for p in sampled {
-                    if points.last().is_none_or(|q| dist([q[0], q[1]], [p[0], p[1]]) >= 1e-3) {
-                        points.push(p);
-                    }
-                }
-                *points.last_mut().unwrap() = end;
-                (format!("s{}-{}", e.a, e.b), "surface", points, length, grade, None)
-            }
-        };
-        if e.deck.is_none() && dist(xy[e.a], xy[e.b]) < SHORTEST {
-            return Err(bad(format!("section n{}-n{} shorter than {SHORTEST} m", e.a, e.b)));
-        }
-        sections.push(Road {
-            id,
-            start: ids[e.a].clone(),
-            end: ids[e.b].clone(),
-            points,
-            hierarchy: ["local", "collector", "arterial"][e.class as usize].into(),
-            facility: facility.into(),
-            forward_lanes: lanes,
-            backward_lanes: lanes,
-            length_m,
-            max_grade,
-            failure_group,
-            ramp_purpose: None,
-        });
-    }
-    let nodes: Vec<Node> = (0..xy.len())
-        .filter(|&k| used[k])
-        .map(|k| {
-            Ok(Node {
-                id: ids[k].clone(),
-                xyz: [xy[k][0], xy[k][1], land.terrain.elevation(xy[k])?],
-                layer: 0,
-            })
-        })
-        .collect::<CoreResult<_>>()?;
-    let mut landscape = serde_json::to_value(&land).map_err(|e| bad(e.to_string()))?;
-    landscape["kind"] = json!(kind);
-    landscape["seed"] = json!(seed);
-    let name = match kind {
-        "river" => "river",
-        "valley" => "valley_river",
-        "coast" => "sea",
-        "lake" => "lake",
-        _ => "",
-    };
-    for p in landscape["water"].as_array_mut().unwrap() {
-        p["name"] = json!(name)
-    }
-    for p in landscape["protected"].as_array_mut().unwrap() {
-        p["name"] = json!("reserve")
-    }
-    let rejected = json!([["water", ledger[1]], ["protected", ledger[2]], ["grade_or_domain", ledger[3]], ["islands", islands], ["thinned", thinned], ["cut_to_stub", stubs], ["outside_footprint", outside]]);
-    // Stock, then one door per active block; a block without a legal door loses its
-    // capacity and the stock is apportioned again (bounded rounds).
-    let mut rounds = 0;
-    let (value, entries, backbone) = loop {
-        rounds += 1;
-        let (cap_h, cap_j): (Vec<u64>, Vec<u64>) = blocks.iter().map(|b| (b.housing_capacity, b.job_capacity)).unzip();
-        if cap_h.iter().sum::<u64>() < population {
-            return Err(bad("housing capacity below population after door assignment"));
-        }
-        let scale = |cap: &[u64]| cap.iter().zip(&weight).map(|(&c, &w)| c as f64 * w).collect::<Vec<_>>();
-        let employed = ((0.4 * population as f64).round_ties_even() as u64).min(cap_j.iter().sum());
-        let residents = apportion(population, &cap_h, &scale(&cap_h))?;
-        let jobs = apportion(employed, &cap_j, &scale(&cap_j))?;
-        for ((b, r), j) in blocks.iter_mut().zip(residents).zip(jobs) {
-            b.residents = r;
-            b.jobs = j;
-        }
-        let mut sorted = blocks.clone();
-        sorted.sort_by(|a, b| a.id.cmp(&b.id));
-        let draft = json!({"schema":"metroflow_city_v1","identity_scheme":"metroflow_native_city_v1","identity":"","roadmap":{"style":format!("morph:{style}"),"terrain":land.terrain,"nodes":nodes,"sections":sections,"rejected":rejected},"landscape":landscape,"blocks":sorted,"portals":[],"requested_population":population,"unplaced_residents":0});
-        let (mut bound, city) = frozen_city::bind_snapshot(draft).map_err(|x| bad(format!("snapshot validation: {x}")))?;
-        let (entries, backbone) = atlas_portals::generate(&city, &land).map_err(|x| bad(format!("door assignment: {x}")))?;
-        let served: BTreeSet<&str> = entries.iter().map(|e| e.block_id.as_str()).collect();
-        let unserved: Vec<usize> = blocks
-            .iter()
-            .enumerate()
-            .filter(|(_, b)| (b.residents > 0 || b.jobs > 0) && !served.contains(b.id.as_str()))
-            .map(|x| x.0)
-            .collect();
-        if unserved.is_empty() {
-            bound["portals"] = json!(entries.iter().map(|e| json!({"id":e.id,"block_id":e.block_id,"node_id":e.node_id})).collect::<Vec<_>>());
-            bound["identity"] = json!("");
-            break (frozen_city::bind_snapshot(bound)?.0, entries, backbone);
-        }
-        if rounds == 4 {
-            return Err(bad("blocks without a legal door remain"));
-        }
-        for k in unserved {
-            blocks[k].housing_capacity = 0;
-            blocks[k].job_capacity = 0;
-            blocks[k].r#use = "open_space".into();
-        }
-    };
+    let done = finish(&cx, &xy, &mut edges, &f, &mut lots)?;
+    let value = done.value;
     let morphology = metrics(&value)?;
     let receipt = json!({"schema":"metroflow_morphology_city_receipt_v1","identity":value["identity"],"style":style,"terrain":kind,"size_m":l,"seed":seed,"population":population,"grain":grain,"axis_rad":lat.axis,"rotation_rad":lat.rot,
         "nominal_radius_m":radius,"centre":c0,"sub_centres":lat.subs,"industrial_site":if site[0].is_finite() { json!(site) } else { Value::Null },"polar_radials":ni,
         "lattice_nodes":xy.len(),"lattice_edges":lattice_edges,"blocked":{"water":ledger[1],"protected":ledger[2],"grade_or_domain":ledger[3]},"bridge_spans_found":spans,"island_edges":islands,
-        "thinned_edges":thinned,"stub_streets":stubs,"bent_streets":bent,"outside_footprint_edges":outside,"developable_faces":lots.len(),"footprint_faces":by_key.len(),"mixed_upgrades":upgraded,
-        "nodes":nodes.len(),"sections":sections.len(),"bridges":decks,"blocks":blocks.len(),"registered_portals":entries.len(),"backbone_links":backbone,"door_rounds":rounds,
-        "housing_capacity":blocks.iter().map(|b| b.housing_capacity).sum::<u64>(),"job_capacity":blocks.iter().map(|b| b.job_capacity).sum::<u64>(),
+        "thinned_edges":thinned,"stub_streets":stubs,"bent_streets":bent,"outside_footprint_edges":done.outside,"developable_faces":lots.len(),"footprint_faces":done.footprint_faces,"mixed_upgrades":done.upgraded,
+        "nodes":done.nodes,"sections":done.sections,"bridges":done.bridges,"blocks":done.blocks,"registered_portals":done.portals,"backbone_links":done.backbone,"door_rounds":done.rounds,
+        "housing_capacity":done.housing,"job_capacity":done.jobs,
         "morphology":morphology,"wall_s":started.elapsed().as_secs_f64(),
         "scope":"morphology-typed terrain city generator; distinct research identity; engineering priors, not calibrated to an observed city; the native snapshot validator accepted the output"});
     Ok((value, receipt))
@@ -1693,6 +1897,7 @@ pub fn metrics(city: &Value) -> CoreResult<Value> {
     let checks = json!({
         "single_component": components == 1,
         "directed_links_within_10000": 2 * sections.len() <= 10000,
+        "directed_links_within_snapshot_bound": 2 * sections.len() <= crate::frozen_city::SNAPSHOT_LINK_BOUND,
         "median_segment_40_to_180_m": (40. ..=180.).contains(&median),
         "segments_under_10_m_at_most_2_percent": lens.iter().filter(|&&x| x < 10.).count() as f64 <= 0.02 * lens.len() as f64,
         "branch_free_corridor_at_most_800_m": longest_surface <= 800.,
@@ -1701,6 +1906,7 @@ pub fn metrics(city: &Value) -> CoreResult<Value> {
         "block_access_bound_at_most_400_m": access <= 400.,
         "no_unplaced_residents": city["unplaced_residents"].as_u64() == Some(0),
         "sections_longer_than_25_m": shortest > 25.,
+        "sections_longer_than_12_5_m": shortest > 12.5,
     });
     Ok(json!({
         "schema":"metroflow_morphology_metrics_v1",

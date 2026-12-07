@@ -30,7 +30,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let city: serde_json::Value = serde_json::from_reader(BufReader::new(File::open(&a[2])?))?;
             serde_json::to_writer_pretty(create(&a[3])?, &atlas_morph::metrics(&city)?)?;
         }
-        Some("styles") if a.len() == 2 => println!("{}", atlas_morph::STYLES.join(" ")),
+        Some("styles") if a.len() == 2 => println!("{} {}", atlas_morph::STYLES.join(" "), _metroflow_rust::atlas_grow::STYLES.join(" ")),
         _ => {
             return Err("usage: metroflow-morph-city generate STYLE TERRAIN SIZE_M SEED POPULATION CITY_JSON RECEIPT_JSON [GRAIN] | metrics CITY_JSON METRICS_JSON | styles".into())
         }
