@@ -1128,6 +1128,8 @@ validation script pass; frontend 42 passed, 3 skipped.
 
 ### 10.13 Block-count ablation and the full held-out validation of `7a203fc2` (2026-12-08)
 
+*Corrected in §10.14.*
+
 Two open items of §10.11 and §10.12 were measured: the identities of the held-out cities at
 `7a203fc2`, and the mechanism of refine's excess blocks. The generator did not change. The
 ablated rules were built only in scratch copies of the source of `7a203fc2` (HEAD `b012f63b` holds
@@ -1222,3 +1224,63 @@ python tools/research/fabric_block_count_ablation.py FAB2_DIR OUT.json F=REPORT_
 
 Tests: the six tests of the ablation tool (`tests/research/test_fabric_block_count_ablation_20261208.py`)
 and the six of the validation script pass; the generator and its tests are those of `7a203fc2`.
+
+### 10.14 Independent review of the ablation round (2026-12-08)
+
+A review of the range `b012f63b..75510586` (read and run only) found no blocker, one important
+and six minor issues. It reproduced the identities of §10.13, a rerun of the ablation tool equal
+to the committed file, the patches (each applies to `7a203fc2` and gives the built source;
+`trace` adds no draw), `mean_draw` against quadrature of a replica of `draw`, and the
+tile-mixture procedure. Commit `25b1e25b` acts on the findings in the tool and its tests, and
+this section corrects §10.13. The cities of the ablation, the numbers of the §10.13 table and its
+conclusions do not change; the rerun of the tool adds keys and leaves every earlier value as it was.
+
+1. **The two yardsticks (important).** A tile summarises its block areas by 10 mid-mass levels, not
+   20 as §10.13 said (a family and a town by 20; the tool now records 10 for every tile used).
+   Item 1 of §10.13 also put the difference between its two yardsticks, blocks made over the tile
+   mixture and over the drawn means of the tiles the districts drew, down to the mean of the levels
+   alone. The two differ by three factors, now in the JSON for every city (`yardstick_*`; medians
+   over the cities): the tiles drawn against the mixture's expectation over the tiles of a band,
+   at the ring areas of the receipt; the area of the mesh cells that refine cuts against those ring
+   areas (refine's cells are larger); and the mean of the 10 levels against the drawn mean. For
+   `count` they are 0.990-0.999, 1.010-1.020 and 0.978-0.986, together 0.982-0.996; as built,
+   0.987-1.008, 1.010-1.020 and 0.977-0.986, together 0.984-1.004. The level mean is largely
+   offset by the area, so it does not alone explain why `count` lies at 0.97-0.98 against the
+   mixture and at 0.99-1.00 against the drawn means. "1.4-2.3% below the drawn mean" should read:
+   the drawn mean lies 1.4-2.3% above the mean of the 10 levels (μ_draw / μ_q 1.014-1.023).
+2. **On the drawn means, `nostrip` keeps a little (minor).** Blocks made over the drawn means of
+   the tiles drawn are 1.12-1.20 as built, 1.00-1.03 with `nostrip`, 0.99-1.00 with `count` and
+   0.99-1.00 with `both`; the planned blocks left at the end over the same means are 1.01-1.03
+   with `nostrip`. With the strip cut dealing its plan, the surplus of the count rule still acts
+   on the plan of each district, so "needs both rules" holds for most of the excess and `nostrip`
+   leaves 0-3%. Paired by town and seed, blocks made over the drawn means fall by a factor
+   0.86-0.91 (`nostrip`), 0.83-0.89 (`count`) and 0.83-0.89 (`both`), in every pair.
+3. **The gap to the towns (minor).** "Not for the gap between the cities and the towns" (§10.13
+   item 2) says too much: the paired factors 0.82-0.94 against as-built gaps of 1.54-2.61 are a
+   part of that gap, and most of it lies elsewhere, as the SSOT entry says.
+4. **What the pairs share and what they do not (minor).** The ablations change only refine, which
+   starts after the districts are laid, so a pair has the same districts and the same tile for its
+   first district; the draws part after the first refine, and later districts may draw other
+   tiles. The corridor gate depends on the outcome, so the builds refuse different cities (`nostrip`
+   us_boulder 11, us_davenport 12, de_ravensburg 12; `count` us_greeley 11; `both`
+   de_friedrichshafen 12): the medians of the §10.13 table are over each build's own cities, and
+   pairs use the cities both builds made. Against the mixture, 92-100% of the pairs fall.
+5. **`count` also changes block sizes (minor).** With the count fixed by the area, the draws of a
+   plan are scaled by the area over their sum, which pulls short plans towards equal blocks: the
+   paired change of the 47.5% level of block area is 1.16-1.48 with `count` and 1.08-1.20 with
+   `both`. The size rows of `count` are not a pure count effect; item 3 of §10.13 uses `both`.
+6. **Reproduction (minor).** The second line of the block in §10.13 fails as written (the relative
+   path resolves inside SCRATCH). It should read
+   `patch -d SCRATCH -p1 < results/city_morphology_20261207/fabric_v2/ablation/VARIANT.diff`.
+7. **Limits (minor).** The command of the full validation of `7a203fc2` was run inline; it is now
+   kept on the raw side as `scripts/loto_f_all.sh`. The address-space limit of `prlimit` applies to
+   each process and every generator run inherits it (eight ran at once); the 7,200 s timeout
+   bounds the whole batch.
+
+Minor fixes: a test comment gave 12 planned blocks for 44; `paired()` refuses a ratio that is not
+finite and positive (a test); blocks made over the drawn means are paired too, with a bootstrap
+generator of their own. The review also suggested a split of the remaining gap to the towns and a
+test that needs no build (each town's own tile mixture against its measured block count); neither
+was done in this round.
+
+Tests: the eight tests of the ablation tool and the six of the validation script pass.
