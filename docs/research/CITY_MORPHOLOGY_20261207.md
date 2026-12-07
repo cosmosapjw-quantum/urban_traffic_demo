@@ -1,0 +1,332 @@
+# City morphology, limits and a grown 100,000-resident city (2026-12-07)
+
+Branch `research/city-morphology-audit-20261207`, from `51d03e51`. Research identity throughout:
+no main merge, no release, no change to the original V03 exact lane, its 0/9 and 0/3 status, the
+original checkpoint, or the AKM4 E1 and E9 verdicts. The 600 s / 4 GiB design targets and the
+7,200 s / 8 GiB hard limits are unchanged; every run below is under `prlimit --as=8589934592`
+and `timeout 7200`.
+
+## 1. What was asked and what this round did
+
+After the adversarial audit (`docs/research/audit_20261207/`, appendix of
+`metroflow_scientific_report.md`) the request was a wider range of city types and a realistic
+city of about 100,000 residents, simulated. The first generator of this round (`atlas_morph`,
+lattice-based, commit `b6809bc8`) produced valid cities, but its maps read as planned towns
+without fine local streets. Mapped towns were therefore studied (aggregate statistics only;
+no geometry transplanted, nothing fetched at runtime), the two limits that kept generated
+cities coarse were reconsidered, and a second generator (`atlas_grow`) grows the street
+fabric by subdivision.
+
+## 2. Limits reconsidered
+
+**Link guard.** Frozen cities are compiled with a bound of 10,000 directed links. Mapped towns
+of this size need more: over the 38 towns of section 3 the street network (drivable roads,
+pedestrian streets and service alleys) has 1,744 to 19,120 directed links (median 6,600) and
+the access network 2,156 to 20,348 (median 9,800); 8 towns exceed 10,000 on the first, 17 on
+the second. The bound for native snapshots is now 40,000 (`frozen_city::SNAPSHOT_LINK_BOUND`);
+frozen cities keep 10,000. The engine cost grows with links (about 3.7 ms per link per
+simulated day at a 2.5 s step), well inside the limits at 20,000 links.
+
+**Memory.** The dense demand calendar emits an outward and a return leg for every home block,
+purpose, destination block and mode, so it grows as 18·H·D (H home blocks, D job blocks). Five
+lattice cities with the same 57,400 car trips used 0.98 to 4.67 million legs and 0.69 to
+3.19 GB peak RSS, 0.68 to 0.75 kB per leg whatever the number of links
+(`results/city_morphology_20261207/limits/dense_scaling.json`). A town with fine blocks has
+many more H and D, so the dense calendar, not the road network, would hit 8 GiB first. The
+8 GiB limit stays; the calendar changed instead. With `calendar.realization =
+"systematic_integer_v1"` the same systematic sampling that QIM applies to the dense calendar
+runs while the calendar is enumerated, and only legs that receive a vehicle or a person are
+stored, with their fractional amounts unchanged and their dense row ordinals kept as phase keys.
+On the lattice flagship this kept 105,859 of 2,603,009 legs, cut peak RSS from 1.79 to 0.166 GB
+and wall time from 72.9 to 31.0 s, with every vehicle trip (81,644 rows) and person trip
+(47,960 rows) identical to the dense run; the same held with signals and a bridge closure, on
+the organic coast city (4,669,659 to 105,965 legs, 3.195 to 0.201 GB), and across a save at
+43,200 s and resume (`results/city_morphology_20261207/limits/realization_*.json`). The
+realization needs `replica=1` and the multimodal layer; other runners refuse such a manifest.
+
+## 3. Street fabric of 38 mapped towns
+
+**Sample.** 38 towns of roughly 100,000 residents in 14 countries
+(`tools/research/osm_cities.json`): 7 Korean, 3 Japanese, 3 Dutch, 3 German, 3 English,
+2 Spanish, 9 United States towns, and Tartu, Luxembourg, Limoges, Bhaktapur, Kandy, Galle,
+Kairouan and Salto. Data © OpenStreetMap contributors (ODbL 1.0), Geofabrik regional extracts
+of 2026-12-07; the extracts and the 8 km windows stay outside the repository.
+
+**Fingerprint.** `tools/research/street_fabric.py` computes the same statistics for a mapped
+window and for a generated snapshot: topology from shared node ids, degree-two chains merged,
+roundabouts and segments under 12 m contracted, twin carriageways merged, an urban mask where
+the junction density (Gaussian, σ = 300 m) exceeds 25 per km²; then degree shares, segment
+lengths, strokes (continuation within 45°), orientation order globally and per 1 km tile,
+junction geometry and sinuosity, and from a 2 m raster the blocks (land more than 5 m from a
+centreline), their depth and elongation. Three nested networks are kept for mapped towns
+(drive, street, access); comparisons use the street network. Korean minor streets are mapped
+more thinly than elsewhere (about 2,000 highway ways per window), so Korean values understate
+the fine grain.
+
+**Groups.** `tools/research/fabric_envelope.py` places a generated city in the range of a group
+(minimum to maximum, widened by 10 % of the range on each side) and gives the group median:
+compact (7 Korean towns, Cáceres, Badajoz, Salto), finegrain (3 Japanese towns, Bhaktapur,
+Kairouan), estates (Bath, Lincoln, Cambridge), gridiron (9 United States towns) and mixed
+(3 German, 3 Dutch towns, Tartu, Luxembourg, Limoges). The estates group has three towns, so its
+ranges are narrow; a value near its median can still fall outside.
+
+**What mapped towns look like.** Over the 38 towns (street network, inside the urban mask;
+minimum, median and maximum over the towns):
+
+| statistic | min | median | max |
+|---|---|---|---|
+| segment median (m) | 53 | 75 | 109 |
+| segment length CV | 0.64 | 0.98 | 2.33 |
+| segments under 26 m | 2.0 % | 8.6 % | 15.5 % |
+| segments under 50 m | 13 % | 31 % | 45 % |
+| dead-end share of junctions and ends | 5.1 % | 16.1 % | 35.6 % |
+| three-way share | 40 % | 61 % | 71 % |
+| four-way share | 5.7 % | 20.5 % | 50.7 % |
+| block median (m²) | 3,000 | 7,030 | 22,900 |
+| block area Gini | 0.45 | 0.67 | 0.75 |
+| block depth median (m) | 23 | 31 | 54 |
+| block elongation median | 1.37 | 2.11 | 3.09 |
+| global orientation order | 0.005 | 0.066 | 0.80 |
+| stroke median (m) | 96 | 175 | 403 |
+| stroke p90 (m) | 433 | 729 | 1,714 |
+| segments with sinuosity over 1.05 | 3.8 % | 13.4 % | 39.1 % |
+| main-road share of length | 17 % | 28 % | 46 % |
+
+Dead ends separate the regions: 34 to 36 % in the English towns, 19 to 29 % in the Japanese,
+5 to 17 % in the Korean and 7 to 21 % in the United States towns. Global orientation order is
+high only in grid towns (up to 0.80 in the United States sample, 0.76 in Salto).
+
+**The lattice baseline.** Against the compact group the lattice flagship (composite, river,
+seed 11) lies inside 15 of 27 ranges. It has no segment under 26 m (towns: 6 to 15 %), a
+segment median of 114 m (towns 58 to 107 m), a segment-length CV of 0.44 (towns 0.64 to 2.3),
+a block-area Gini of 0.33 (towns 0.45 to 0.75), almost no sharp corners, and two thirds of its
+length in strokes over 1 km (towns 0.25 to 0.62). Its global orientation order of 0.71 is inside
+only because one town of the group is a grid town; the group median is 0.08.
+
+## 4. The grown generator
+
+`crates/metroflow-rust/src/atlas_grow.rs`, styles `patch-compact`, `patch-finegrain`,
+`patch-estates`, `patch-gridiron`, `patch-mixed` of `metroflow-morph-city generate`. The domain
+is a planar mesh: a square frame, cut by chords. Every cut lies inside one face, so the network
+stays planar by construction; the mesh keeps, for every directed ring edge, the cell on its left,
+and a test checks that cuts, forks, loops, dead ends and corridor streets leave a tiling of the
+frame with simple counter-clockwise rings.
+
+1. *Main web.* Two arms leave the centre in roughly opposite directions as one main street; the
+   other arms leave that street at junctions 130 to 430 m from the centre. One or two ring roads
+   join the arms. Main roads then cut the cells of the web down to district size (9 to 45 ha
+   depending on type and distance from the centre); a street that ends on a cell near its middle
+   is extended through it, so main roads run on across several cells. A cell larger than `web`
+   districts is cut by a main road, a smaller one by an ordinary street. A cell is beyond the
+   town only when all of it is farther than 2.3 nominal radii plus 500 m.
+2. *Districts.* Each district draws a tissue from a zone-dependent mix: old core, narrow-block
+   grid, square grid, estate, housing complex, works, or open land. A grid district takes the
+   frame of the town with a type-dependent probability (always in the gridiron type, with one
+   lattice for the whole town), otherwise the dominant direction of its own boundary.
+3. *Blocks.* Chords cut a district down to blocks: along its lattice (grids) or freely (old core,
+   estates), with a lognormal block size, small direction noise and frame drift; a chord may
+   bend, continues a street that ends on the far side of the cell, ends on an existing street as
+   a T unless it reaches a junction, and may pull the street it meets into a fork. Cells more
+   than 4.2 times longer than wide are cut across; some cells stay large (a school, a works, a
+   park), never more than half the largest developable block.
+4. *Access.* Dead ends per hectare of block (straight, with an elbow, off an earlier dead end of
+   the block, or continuing a street from the far side) and loop streets with a small island.
+   Finally no junction-free street of the fabric is longer than 650 m: a longer one gets a
+   junction near its middle and a short access street into each side.
+5. *Shared tail* (`atlas_morph::finish`, used by both generators): terrain admission, bridges,
+   the largest component, faces, land use by tissue, a connected footprint grown face by face
+   in order of travel cost from the centre until housing and jobs fit, pruning of streets with
+   no footprint face beside them, stock and doors. Grown cities keep the first section of every
+   main road that leaves the footprint (roads out of town) and, where a fringe segment would
+   exceed 800 m, of a leaving local street. The lattice generator does not; its identities are
+   unchanged (composite, river, seed 11 is still `2cdae6102bd79c46`).
+
+The snapshot validator (`frozen_city::bind_snapshot`) accepts or refuses every city. In
+addition the grown generator refuses a city outside any frozen check of
+`docs/PRD_REALISTIC_SYNTHETIC_CITY.md` (segment median 40 to 180 m, segments under 10 m at most
+2 %, block median 3,000 to 30,000 m², block p95 at most 120,000 m², access distance at most
+400 m, junction-free corridor at most 800 m), the 1.25 s engine minimum (sections longer than
+12.5 m; the generator keeps them at 13.5 m or more and declares `engine_step_s` 1.25), the
+40,000-link snapshot bound, one component, or an unplaced resident. Every emitted grown city
+therefore meets all of them.
+
+**Parameters.** Block sizes, spreads, bend and fork probabilities, dead-end and loop rates,
+the share of large cells, snapping radii, the tissue mixes, densities and the housing per net
+hectare are engineering priors chosen while comparing fingerprints with the groups of
+section 3. They are not calibrated physical values, and the comparison groups are not training
+data: no mapped geometry or statistic is read by the generator. Base tissue rules (block size
+across × along in m, before the type's size factor; dead ends per ha; probability of a bend,
+of a fork, of continuing a street):
+
+| tissue | block m | spread | bends | forks | dead ends/ha | loops/ha | continue |
+|---|---|---|---|---|---|---|---|
+| old core | 56 × 100 | 0.50 | 0.50 | 0.50 | 0.45 | 0.02 | 0.6 |
+| narrow-block grid | 52 × 120 | 0.30 | 0.14 | 0.08 | 0.20 | 0 | 0.7 |
+| square grid | 86 × 108 | 0.30 | 0.14 | 0.05 | 0.10 | 0 | 0.7 |
+| estate | 92 × 180 | 0.40 | 0.70 | 0.45 | 0.90 | 0.07 | 0.2 |
+| housing complex | 210 × 290 | 0.35 | 0.30 | 0.20 | 0.35 | 0.06 | 0.2 |
+| works | 170 × 250 | 0.40 | 0.08 | 0.05 | 0.12 | 0.01 | 0.5 |
+
+Town types scale these (dead ends ×0.45 to ×2.3, block size ×1.16 to ×1.6 except the old core,
+curvature ×1.0 to ×1.7, share of large cells ×1 to ×4) and set the main web (4 to 7 arms, ring
+roads, district sizes), the tissue mix by zone, and the residents per km² of the nominal
+footprint (3,000 to 8,500).
+
+## 5. Grown cities against mapped towns
+
+**Envelopes** (`results/city_morphology_20261207/grown/envelope_flat_s11.json`; flat terrain,
+seed 11, 12 km domain, 100,000 residents). Statistics of 27 inside the range of the type's group:
+
+| type | group | inside | directed links | blocks | footprint km² |
+|---|---|---|---|---|---|
+| compact | 10 towns (KR, ES, UY) | 27 | 9,908 | 1,301 | 17.8 |
+| finegrain | 5 towns (JP, NP, TN) | 23 | 14,576 | 1,637 | 19.9 |
+| estates | 3 towns (GB) | 13 | 18,940 | 1,206 | 36.3 |
+| gridiron | 9 towns (US) | 23 | 16,892 | 1,972 | 47.3 |
+| mixed | 9 towns (DE, NL, EE, LU, FR) | 26 | 11,696 | 1,158 | 23.1 |
+| lattice baseline (composite, river, 8 km) | compact group | 15 | 5,250 | 740 | 14.3 |
+
+Deviations shared by the grown types: the segment-length CV is 0.67 to 0.78, below most mapped
+towns (group medians 0.80 to 1.04), because mapped towns also have very long rural or bypass
+segments and very short ones at complex junctions; sinuosity and very elongated blocks (p90
+elongation) are somewhat lower than mapped. The estates type sits near the medians of its three
+towns in most statistics but outside their narrow ranges in 14; the gridiron type is more
+ordered than the median United States town (global orientation order 0.72 against 0.50) and
+has fewer acute corners.
+
+**Robustness** (`results/city_morphology_20261207/grown/sweep.json`): 5 types × 5 terrains
+(flat, river, valley, coast, lake) × 4 seeds at 100,000 residents on a 12 km domain. 95 cities
+were emitted and every one passed the snapshot validator and every frozen check (directed
+links 5,846 to 20,756, generation at most 5.3 s, doors placed in one round, longest
+junction-free surface segment at most 797 m). 5 were refused with the reason stated: 2 for a
+junction-free segment of 939 and 1,005 m (mixed coast 3, estates flat 3) and 3 for
+insufficient developable capacity on the valley terrain (estates 29 and 47, gridiron 3): the
+steep valley sides leave too little land for these low-density types, or, in estates 29, the
+river splits the footprint where no main road gives a bridge (441 of 1,230 developable faces
+reachable).
+
+## 6. A grown city of 100,000 residents, simulated for 24 hours
+
+**City.** `patch-compact` on the river terrain, 12 km domain, seed 11 (identity
+`933845ebbf0d81f3`): 4,318 sections (8,636 directed links), 1,119 blocks of which 824 hold homes
+and 201 jobs, 6 bridges, a footprint of 14.9 km², every frozen check met, longest junction-free
+surface segment 632 m, shortest section 13.5 m or more. Results are in
+`results/city_morphology_20261207/grown_sim/`.
+
+**Set-up.** Case `morph_weekday_a` of `scenarios/morph/matrix.json` (120,000 person journeys:
+71,962 by car, 46 inside one zone, 47,992 not carried by a car and served by walking, cycling or
+bus), engine step 1.25 s, `kinematic-wave;admit=offer;routing=dynamic` with the multimodal layer
+(bus lines along arterial chains; option `bridge_urban`, an explicit counterfactual in which
+bridges carry sidewalks and cyclists as urban streets do, as in the lattice runs), the integer
+realization of the
+demand calendar, one thread, `prlimit --as=8 GiB`, `timeout 7200`. The calendar has 2,981,433
+dense legs; the realization keeps 92,689.
+
+**Baseline day.** All 57,570 car trips, 396 freight trips and 13,500 bus road legs were
+completed; the regime verdict is `cleared` (no physical gridlock, no frozen hour with vehicles on
+the road, last exits in hour 21). Car trips from release to completion took 465.5 s on average
+(median 450.5 s, p95 769.5 s, maximum 1,173.9 s; 78.2 s on average over the free-flow time of
+the chosen route); at most 951 vehicles were on the road at once. Of the 120,000 person
+journeys 117,238 were completed. The other 2,762 are bus journeys
+left in the ledger as unreachable: 1,291 outward journeys with no stop within the access
+distance, 90 with no line connection, and the 1,381 returns of those journeys, which were not
+created. None of them was given a cost or moved to another mode. Bus riders waited long:
+6,637 persons were denied boarding at least once, and the bus door-to-door time averaged
+2,366 s (p95 5,572 s). Walking (6,620) and cycling (11,498) journeys were all completed. Wall
+time 188.6 s (registry 14.8 s, simulation 172.0 s), peak RSS 0.21 GB.
+
+**Determinism.** A repeat run gave the same four state digests (28,800, 43,200, 64,800,
+86,400 s). A save at 43,200 s and a resume in a new process reached the same final state hash
+as the continuous run (`6b98aa474aac…`). The dense calendar on the same city (2,981,433 legs,
+peak RSS 2.15 GB, wall 244 s) produced the same 71,466 vehicle trips and 46,611 person trips,
+row for row, as the integer realization.
+
+**Signals.** Fixed-time two-phase signals (cycle 60 s, green 27.5 s, engineering prior) at the
+150 junctions where at least three main approaches meet: car trips took 554.1 s on average
+(p95 928.9 s, maximum 1,441.2 s; 157.3 s over free flow), up to 1,295 vehicles were on the
+road, and 5,968 drivers switched route at departure and 4,323 en route. Every journey that
+the baseline completed was completed; verdict `cleared`. Wall time 321.5 s.
+
+**Bridge closures, 07:00 to 10:00.** The scenario rule closes the bridge nearest the centroid
+of the developed blocks (rank 0, `b485-4426`). That bridge carried no vehicle in the baseline,
+so closing it changed nothing: the state digests and every trip equal the baseline's. We keep
+this null result and closed the busiest bridge instead (rank 2, `b4363-6506`, about 3,100
+vehicles per direction per day in the baseline):
+
+- *Closed.* Demand does not adapt beyond route choice (no cancelled or shifted trips, no change
+  of mode). 15,968 drivers switched route at departure and 1,907 en route, onto the five other
+  crossings, which are minor (together 685 vehicles per direction per day in the
+  baseline). Queues reached 3,480 vehicles on the road by 09:00 and did not dissolve when the
+  bridge reopened at 10:00; the evening peak raised them to 9,700 by 19:00, and from 20:00 the
+  count stayed at 9,587. The verdict is `absorbing_gridlock`: at the last digest a closed cycle
+  of 7 full links holds, 10,354 vehicles are on the road and 2,921 wait to enter, and the hours
+  22 and 23 have vehicles on the road with no exit. 40,962 of 53,688 car trips that were created
+  were completed (12,726 unfinished); completed trips took 653.0 s on average with a tail to
+  11,417 s (p99 9,654 s); bus journeys completed fell from 27,112 to 14,306; person completion
+  fell from 97.7 % to 69.7 %. Wall time 184.9 s.
+- *Half capacity.* With the same bridge at half capacity for the same window, nothing that
+  matters changed: car trips took 465.5 s on average as in the baseline, at most 950 vehicles
+  were on the road, no driver switched route, and the verdict is `cleared`. The bridge carries
+  far less than its capacity; it is the full closure, which sends its traffic to minor
+  crossings and local streets, that locks the network.
+
+The grown network concentrates the river crossing on one arterial bridge, as the main web of
+this type and seed laid it out; its minor bridges were not designed as relief routes. With
+rigid demand the model has no mechanism that dissolves a locked cycle of full links, so this is
+a stress test of the network's redundancy, not a forecast of what drivers would do.
+
+## 7. Limitations
+
+- **Morphology is compared, not calibrated.** The groups of mapped towns are small (3 to 10
+  towns), Korean minor streets are mapped thinly, and the envelope widens each range by 10 %.
+  Inside a range means "not distinguishable from these towns by this statistic", nothing more.
+  The grown cities have a narrower spread of segment lengths than mapped towns and somewhat
+  fewer sinuous segments and very elongated blocks. Generator parameters are engineering
+  priors.
+- **Terrain and footprint.** Five synthetic terrains on a 12 km square; no rail, no motorway
+  junctions, no buildings. The footprint grows by travel cost from one centre; real towns have
+  several centres, villages absorbed at the fringe and land held back from development.
+- **Demand is the existing synthetic calendar** (`morph_weekday_a`): 1.2 trips per resident, three
+  purposes whose destinations are job blocks chosen in proportion to jobs and independent of
+  distance, fixed mode shares (car 0.60, bus 0.25, non-car 0.15), no external trips. A larger or
+  more irregular footprint therefore lengthens trips by construction, and it stresses the bus
+  layer in a way an observed origin-destination matrix might not.
+- **Transit design.** Bus lines are laid along arterial chains by `metroflow-qim-mm-prepare`
+  (`arterial-high`); stops are not placed for coverage. In the grown city some origins have no
+  stop within the access distance; they stay in the ledger as unreachable, with no cost assigned
+  and no change of mode.
+- **Road model.** Speed by street class; no turning delays except the fixed-time signals of the
+  scenario; a dead end with no demand is inert under the U-turn rule. Signal timings are an
+  engineering prior.
+- **Open from the audit.** The adaptive-law status of audit B is unchanged by this round.
+
+## 8. Reproduction
+
+Binaries from this branch (`cargo build --release -p metroflow-rust --bin <name>`); the run
+limits are those of section 6.
+
+```text
+# generated city (identity 933845ebbf0d81f3)
+metroflow-morph-city generate patch-compact river 12000 11 100000 city.json receipt.json
+# demand, multimodal layer, integer realization
+metroflow-native-city prepare scenarios/morph/matrix.json morph_weekday_a 8 1.25 prep city.json
+metroflow-qim-mm-prepare . scenarios/morph/matrix.json morph_weekday_a prep/manifest.json arterial-high mm.json bridge_urban snapshot=city.json
+python3 tools/research/qim_realize.py prep/manifest.json manifest.sparse.json
+# one day (add METROFLOW_QIM_TRIP_TABLE, _MM_TRIPS, _CELL_FLAGS for trip tables and link volumes)
+env -i PATH=/usr/bin:/bin LC_ALL=C RAYON_NUM_THREADS=1 timeout 7200 prlimit --as=8589934592 -- \
+  metroflow-qim-run manifest.sparse.json 86400 day.json 28800,43200,64800,86400 \
+  "kinematic-wave;admit=offer;routing=dynamic;mm=mm.json"
+metroflow-qim-regime day.json
+# scenarios: derived manifests, then their own multimodal input and realization
+python3 tools/research/morph_scenarios.py signals city.json prep/manifest.json signals.json
+python3 tools/research/morph_scenarios.py closure city.json prep/manifest.json closure2.json 25200 36000 0 2
+python3 tools/research/morph_scenarios.py closure city.json prep/manifest.json halfcap2.json 25200 36000 0.5 2
+# fingerprint and envelope
+python3 tools/research/street_fabric.py city city.json fabric.json
+python3 tools/research/fabric_envelope.py results/city_morphology_20261207/osm/fabric compact fabric.json
+```
+
+Figures: `results/city_morphology_20261207/figures/fig_maps_generated_vs_mapped.png` is drawn by
+`tools/research/morph_map_figure.py` where the mapped windows are (they are not in the
+repository). The envelope and simulation figures are drawn from the files in
+`results/city_morphology_20261207/{osm,grown,grown_sim}/`.

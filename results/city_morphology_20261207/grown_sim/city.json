@@ -1,0 +1,134 @@
+{
+ "schema": "metroflow_grown_flagship_city_v1",
+ "identity": "933845ebbf0d81f3830f0017c2a6dc125305a6168d2f2657100ab14612e9d58a",
+ "style": "patch-compact",
+ "terrain": "river",
+ "size_m": 12000.0,
+ "seed": 11,
+ "population": 100000,
+ "sections": 4318,
+ "directed_links": 8636,
+ "blocks": 1119,
+ "bridges": 6,
+ "nodes": 3200,
+ "footprint_km2": 14.902141542134512,
+ "home_blocks": 824,
+ "job_blocks": 201,
+ "fabric": {
+  "corridor_access_streets": 146,
+  "dead_end_streets": 1316,
+  "dead_ends_continuing_a_street": 182,
+  "districts": 421,
+  "fabric_cells": 5597,
+  "large_blocks": 347,
+  "loop_streets": 144,
+  "main_cuts": 190,
+  "main_roads_extended": 216,
+  "streets_continued": 1147
+ },
+ "exit_sections_kept": {
+  "local": 0,
+  "main": 66
+ },
+ "checks": {
+  "block_access_bound_at_most_400_m": true,
+  "branch_free_corridor_at_most_800_m": true,
+  "directed_links_within_10000": true,
+  "directed_links_within_snapshot_bound": true,
+  "median_block_3000_to_30000_m2": true,
+  "median_segment_40_to_180_m": true,
+  "no_unplaced_residents": true,
+  "p95_block_at_most_120000_m2": true,
+  "sections_longer_than_12_5_m": true,
+  "sections_longer_than_25_m": false,
+  "segments_under_10_m_at_most_2_percent": true,
+  "single_component": true
+ },
+ "street": {
+  "median_segment_length_m": 68.29472873621386,
+  "dead_end_share": 0.13724643936124298,
+  "four_way_share": 0.22313336210617177,
+  "max_bridge_free_segment_length_m": 631.9826310780297,
+  "min_section_length_m": 14.942918429931668,
+  "orientation_order": 0.05469233552585551
+ },
+ "blocks_metrics": {
+  "access_bound_m": 183.04023374048697,
+  "area_cv": 1.2813836795659734,
+  "developed": 918,
+  "door_distance_max_m": 303.0006046157451,
+  "door_distance_mean_m": 124.41398503647352,
+  "faces": 1119,
+  "max_area_m2": 141476.0880581066,
+  "median_area_m2": 7144.448981774971,
+  "min_area_m2": 625.5616797432303,
+  "p95_area_m2": 43406.539627229584,
+  "use": {
+   "buffer": 139,
+   "commercial": 34,
+   "industrial": 60,
+   "mixed": 107,
+   "open_space": 62,
+   "residential": 717
+  }
+ },
+ "prepare": {
+  "calendar": {
+   "calendar_legs": 2981433,
+   "cargo_kg": 1000.0,
+   "persons": 120000.0,
+   "vehicles": 58801.0
+  },
+  "case": "morph_weekday_a",
+  "city_identity": "933845ebbf0d81f3830f0017c2a6dc125305a6168d2f2657100ab14612e9d58a",
+  "schedule_identity": "4540b9a22cfbad760a560069f40900579725b4c0767dd610de61e18432cd07f4",
+  "peak_rss_kib": 465644
+ },
+ "multimodal_design": {
+  "bike_edges": 8636,
+  "bus_km": 5081.633398176397,
+  "case": "morph_weekday_a",
+  "doors": 918,
+  "identity": "5d9f1663cd61ecb9aae1d122fda9e8d561ee1c327f8660f8f341ac8cfd2a4da5",
+  "lines": 12,
+  "matrix_sha256": "88e3e4b8f270f8d4955589057cb16398ea3f2d3b18c02042cf7175ee7713dc2a",
+  "profiles": [
+   [
+    "bridge:arterial:urban",
+    2,
+    783.7926110719436
+   ],
+   [
+    "bridge:collector:urban",
+    4,
+    1748.2227919420518
+   ],
+   [
+    "surface:arterial:urban",
+    310,
+    21295.296639776847
+   ],
+   [
+    "surface:collector:urban",
+    1056,
+    73344.48542780156
+   ],
+   [
+    "surface:local:urban",
+    2946,
+    204208.78035903498
+   ]
+  ],
+  "residents_within_s": {
+   "300": 0.58854,
+   "600": 0.86857,
+   "900": 0.94637,
+   "reachable": 1.0
+  },
+  "runs": 1620,
+  "service": "arterial-high",
+  "stops": 54,
+  "walk_edges": 4318
+ },
+ "bus_lines": 6
+}
