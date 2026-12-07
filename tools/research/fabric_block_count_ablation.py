@@ -7,8 +7,9 @@ usage: fabric_block_count_ablation.py FAB2_DIR OUT_JSON NAME=REPORT_JSON:WORK_DI
 Each NAME is a build whose held-out cities fabric_validate.py made (REPORT_JSON its report,
 WORK_DIR the WORK_DIR it was given; the cities are under WORK_DIR/<cache key>/<town>/). Builds from
 the scratch patch (tools of the raw side) write "ablation_trace" into the receipt: one record per
-refined district with its area, the mean block area of its donor tile at the 20 mid-mass levels
-(mu_q) and of the drawn distribution (mu_draw, exact), and refine's counters (plans made by
+refined district with its area (of the mesh cell that refine cuts), the mean of its donor tile's
+face quantiles (mu_q; a tile holds 10 mid-mass levels, a family and a town 20) and of the
+distribution the generator draws from (mu_draw, exact), and refine's counters (plans made by
 plan_row, planned blocks, strip re-plans and the planned blocks they dropped, cells finished, cuts
 that failed and the planned blocks they kept as one).
 
@@ -18,6 +19,9 @@ Per city (refined districts only, as the tile-mixture script of the third review
                       band weighted by their share of its use (the script of block_count_vs_tile_mixture.json);
   made / actual_q     the same with the tile each district drew;
   made / actual_draw  the same with the mean of the distribution the generator draws from;
+  yardsticks          made / mixture over made / actual_draw, split into three factors: the tiles
+                      drawn against the mixture's expectation over tiles (at the receipt's ring
+                      areas), refine's cell areas against those ring areas, and mu_q / mu_draw;
   per plan            (planned blocks - sum of area / mu_draw) / plans, over the plans plan_row made;
   blocks per km2, largest-10% share, 47.5% and 97.5% levels of block area against the held-out
   town (as fabric_block_diagnosis.py).
@@ -75,7 +79,7 @@ def mixture(rc, fam):
             continue
         area_by[(min(z["band"], len(bands) - 1), z["class"])] += shoelace(z["ring"])
         made += z["blocks"]
-    expected, filled = 0.0, 0
+    expected, filled, levels = 0.0, 0, set()
     for (b, cls), area in area_by.items():
         pool = bands[b] or next(p for p in bands if p)
         wt = np.array([t["landuse"].get(cls, 0.0) for t in pool])
@@ -87,17 +91,19 @@ def mixture(rc, fam):
                 continue
             q = t["face_q"] or fam["face_q"]
             filled += not t["face_q"]
+            levels.add(len(q))
             expected += p * area / float(np.mean(q))
-    return made, expected, filled
+    return made, expected, filled, sorted(levels)
 
 
 def city_row(d, seed, town_fp, fam_name):
     rc = json.load(open(os.path.join(d, f"receipt_{seed}.json")))
     cal = json.load(open(os.path.join(d, "calibration.json")))["families"][fam_name]
     g = json.load(open(os.path.join(d, f"fab_{seed}.json")))["town"]
-    made, expected, filled = mixture(rc, cal)
+    made, expected, filled, levels = mixture(rc, cal)
     tq, gq = np.asarray(town_fp["blocks"]["face_q"], float), np.asarray(g["blocks"]["face_q"], float)
     row = {"seed": seed, "identity": rc["identity"], "made": made, "expected_mixture": expected, "tiles_without_face_q": filled,
+           "tile_face_levels": levels,
            "made_over_mixture": made / expected,
            "blocks_per_km2_ratio": g["blocks"]["per_km2"] / town_fp["blocks"]["per_km2"],
            "top10_area_share": top10(gq), "top10_area_share_town": top10(tq),
@@ -106,7 +112,7 @@ def city_row(d, seed, town_fp, fam_name):
     if tr is None:
         return row
     s = {k: 0.0 for k in TRACE_SUMS}
-    s["expected_actual_q"] = s["expected_actual_draw"] = 0.0
+    s["expected_actual_q"] = s["expected_actual_draw"] = s["ring_area"] = s["expected_ring_q"] = 0.0
     for t in tr["zones"]:
         z = rc["zones"][t["zone"]]
         # the trace and the receipt agree, and refine's planned blocks are conserved
@@ -116,7 +122,15 @@ def city_row(d, seed, town_fp, fam_name):
             s[k] += t[k]
         s["expected_actual_q"] += t["area"] / t["mu_q"]
         s["expected_actual_draw"] += t["area"] / t["mu_draw"]
+        ring = shoelace(z["ring"])
+        s["ring_area"] += ring
+        s["expected_ring_q"] += ring / t["mu_q"]
     assert int(s["done"]) == made, (d, seed, s["done"], made)
+    # made / mixture over made / actual_draw = tiles drawn x cell areas x levels
+    tiles, cells, lv = s["expected_ring_q"] / expected, s["expected_actual_q"] / s["expected_ring_q"], s["expected_actual_draw"] / s["expected_actual_q"]
+    assert abs(tiles * cells * lv - s["expected_actual_draw"] / expected) < 1e-9, (d, seed)
+    row.update({"ring_area": s["ring_area"], "expected_ring_q": s["expected_ring_q"], "yardstick_tiles": tiles, "yardstick_area": cells,
+                "yardstick_levels": lv, "yardstick_ratio": s["expected_actual_draw"] / expected})
     planned_final = s["planned_created"] - s["planned_dropped"]
     row.update({"variant": tr["variant"], "districts": len(tr["zones"]), **{k: s[k] for k in TRACE_SUMS},
                 "expected_actual_q": s["expected_actual_q"], "expected_actual_draw": s["expected_actual_draw"],
@@ -136,7 +150,8 @@ def summary(rows):
     seed11 = [r for r in rows if r["seed"] == 11]
     for k in ("made_over_mixture", "made_over_actual_q", "made_over_actual_draw", "mu_draw_over_mu_q", "planned_final_over_actual_draw",
               "made_over_planned_final", "excess_per_plan", "plans_per_expected_block", "strip_replans_per_expected_block",
-              "blocks_per_km2_ratio", "top10_area_share", "top10_area_share_town"):
+              "blocks_per_km2_ratio", "top10_area_share", "top10_area_share_town",
+              "yardstick_tiles", "yardstick_area", "yardstick_levels", "yardstick_ratio"):
         v = med(k, rows)
         if v is not None:
             out[k + "_median"] = v
@@ -147,11 +162,14 @@ def summary(rows):
         out["excess_per_plan_pooled"] = (tot("planned_created") - tot("expected_created_draw")) / tot("plans_created")
     for k in ("level_47_5_ratio", "level_97_5_ratio"):
         out[k + "_geometric_mean"] = float(np.exp(np.mean([np.log(r[k]) for r in rows])))
+    out["tile_face_levels"] = sorted({n for r in rows for n in r["tile_face_levels"]})
     return out
 
 
 def paired(base, other, key, rng):
     """Change of log(key) from the base build, pair by pair (town, seed): median, bootstrap over towns."""
+    # a ratio that is not finite and positive has no logarithm: refuse it rather than pass a NaN on
+    assert all(np.isfinite(r[key]) and r[key] > 0 for r in [*base, *other]), key
     b = {(r["town"], r["seed"]): r[key] for r in base}
     pairs = [(r["town"], np.log(r[key]) - np.log(b[(r["town"], r["seed"])])) for r in other if (r["town"], r["seed"]) in b]
     if not pairs:
@@ -205,11 +223,13 @@ def main(argv):
                     rs.append(r)
         rows[name] = rs
     rng = np.random.default_rng(20261208)
+    rng_draw = np.random.default_rng(20261209)
     fams = list(fc.FAMILIES)
     out = {"schema": "metroflow_fabric_block_count_ablation_v1", "base": base,
            "note": "scratch builds for a diagnosis; no ablated rule is in the generator. Medians over the held-out cities of a family "
                    "(seeds 11 and 12; _seed11 for seed 11 alone); paired changes against the base build by (town, seed), median of the "
-                   f"ratio with a {BOOTSTRAP}-draw bootstrap over towns (generator seed 20261208).",
+                   f"ratio with a {BOOTSTRAP}-draw bootstrap over towns (generator seed 20261208; 20261209 for made_over_actual_draw). "
+                   "Medians are over the cities each build made; the builds refuse different cities (provenance: failures).",
            "provenance": {"tool_sha256": sha256_file(__file__), "fingerprints": os.path.abspath(fab_dir), "builds": builds},
            "families": {}}
     for fam in fams:
@@ -219,6 +239,10 @@ def main(argv):
                 continue
             br, orr = [r for r in rows[base] if r["family"] == fam], [r for r in rows[n] if r["family"] == fam]
             F["paired_against_base"][n] = {k: paired(br, orr, k, rng) for k in ("made_over_mixture", "blocks_per_km2_ratio", "level_47_5_ratio", "level_97_5_ratio")}
+            # against the drawn means (traced builds only), with its own bootstrap generator so that
+            # the draws of the four statistics above stay as they were
+            if br and orr and all("made_over_actual_draw" in r for r in [*br, *orr]):
+                F["paired_against_base"][n]["made_over_actual_draw"] = paired(br, orr, "made_over_actual_draw", rng_draw)
         out["families"][fam] = F
     out["per_city"] = rows
     with open(target, "w") as fh:
