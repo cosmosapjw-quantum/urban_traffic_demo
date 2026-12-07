@@ -1,0 +1,147 @@
+{
+ "schema": "metroflow_qim_realization_compare_v1",
+ "receipt_sections_equal": {
+  "persons": true,
+  "vehicles": true,
+  "car_travel_time_s": true,
+  "hourly_ledger": true,
+  "series_per_minute": true,
+  "max_atoms_on_road": true,
+  "road_totals": true,
+  "road_ledger_by_class": true,
+  "cargo_kg": true,
+  "freight": true,
+  "product": true,
+  "offer_entry_audit": true,
+  "multimodal_by_mode": true,
+  "route_counters": true
+ },
+ "calendar_legs": [
+  2549085,
+  95081
+ ],
+ "unique_paths": [
+  223344,
+  36180
+ ],
+ "calendar_totals_fluid": [
+  [
+   120000.0,
+   58801.0,
+   1000.0
+  ],
+  [
+   120000.0,
+   58801.0,
+   1000.0
+  ]
+ ],
+ "realization": {
+  "categories": [
+   "car vehicles",
+   "internal persons",
+   "persons not carried by a car"
+  ],
+  "dense_legs": 2549085,
+  "fluid": [
+   28613.1945095961,
+   290.2064715000002,
+   23943.30039149248
+  ],
+  "integer": [
+   28613,
+   290,
+   23943
+  ],
+  "kept_legs": 95081,
+  "name": "systematic_integer_v1"
+ },
+ "peak_rss_bytes": [
+  1788866560,
+  164343808
+ ],
+ "wall_s": [
+  96.502424899,
+  46.428861526
+ ],
+ "timing_s": [
+  {
+   "final_check_encode": 0.03875382,
+   "original_registry_build": 54.109910979,
+   "qim_integerize": 2.8458381790000002,
+   "simulation": 38.34966618799971
+  },
+  {
+   "final_check_encode": 0.010325132,
+   "original_registry_build": 8.016167663,
+   "qim_integerize": 0.510682592,
+   "simulation": 37.54817716199962
+  }
+ ],
+ "final_state_sha256": [
+  "2e29576326c45c15b2fb134bc51da21e5975f347427746e625fbff26240b1a97",
+  "0ba19b5a83f61f97fdb2aa9a965201278f1327230e67390f3fd3ce893d58b0b1"
+ ],
+ "vehicle_trips": {
+  "header_equal": true,
+  "rows": 63884,
+  "rows_equal": 63884,
+  "extra_rows_in_one_file": 0,
+  "columns_compared": [
+   "id",
+   "mode",
+   "first_cell",
+   "last_cell",
+   "dep_switch",
+   "enroute_switches",
+   "release",
+   "offered",
+   "exit",
+   "complete",
+   "orig_mask",
+   "final_mask",
+   "orig_free_s",
+   "final_free_s",
+   "entered"
+  ],
+  "columns_not_compared": [
+   "final_tag",
+   "leg",
+   "orig_tag"
+  ],
+  "rows_differing_by_column": {},
+  "largest_absolute_difference": {}
+ },
+ "person_trips": {
+  "header_equal": true,
+  "rows": 46666,
+  "rows_equal": 46666,
+  "extra_rows_in_one_file": 0,
+  "columns_compared": [
+   "id",
+   "mode",
+   "purpose",
+   "origin",
+   "destination",
+   "release",
+   "access",
+   "egress",
+   "status",
+   "reason",
+   "complete",
+   "wait",
+   "denied",
+   "replans",
+   "rides",
+   "planned_arrival"
+  ],
+  "columns_not_compared": [
+   "leg",
+   "parent"
+  ],
+  "rows_differing_by_column": {},
+  "largest_absolute_difference": {}
+ },
+ "trips_identical": true,
+ "receipts_identical_on_compared_sections": true
+}

@@ -530,3 +530,172 @@ It found no blocker and nothing important.
   - The comment of `SHORT` now says that a street can end up to 0.85 m shorter than laid.
 - *Also seen.* In finegrain lake 7, two pairs of streets (not dead ends) lie 8.62 m apart.
   This belongs to the open item on sharp wedges.
+
+## 10. Second-generation generator: tissue numbers from OSM towns (2026-12-08)
+
+Branch `research/city-generator-v2-20261207` (from the audit branch at `056ab302`). The request:
+resolve the open issues of the grown generator; upgrade the generator so that its numbers come
+from external OSM data instead of hand-set values, after a survey of city-morphology work and
+open code; show the zones of the city on the map of the real-time viewer.
+
+### 10.1 Prior work
+
+`docs/research/CITY_GENERATOR_PRIOR_WORK_20261207.md` (28 sources, each DOI resolved). No published
+generator calibrates a block-level network on measured towns and tests it on towns left out.
+Three findings shaped the design. Block areas share a heavy tail across cities, so what separates
+types is area and shape together (Louf and Barthelemy 2014). Pooling towns gives a mixture wider
+than any town, so towns are combined by averaging quantile functions (a typical town). Arterials
+laid before the fabric carry the realistic betweenness (Strano 2012, Barthelemy 2025). The closest
+open pipeline, CityStack (Post 2026), publishes no geometric check against real cities.
+
+### 10.2 Data
+
+`results/city_morphology_20261207/osm/fab2/`: 111 towns (73 added), each reduced to quantile
+functions (20 mid-mass levels) and 1 km tiles; land use from mapped polygons, unmapped blocks
+counted as residential (the mapped share is kept per town). Families by country, as in §3:
+
+| family | towns | mask density (residents / km², median) | arterial crossings at r = R |
+|---|---|---|---|
+| compact (KR, ES, UY) | 26 | 7,792 | 4.3 |
+| fine-grain (JP, NP, TN) | 24 | 3,858 | 5.7 |
+| estates (GB) | 17 | 3,666 | 7.9 |
+| gridiron (US) | 24 | 2,754 | 7.5 |
+| mixed (DE, NL, EE, LU, FR) | 18 | 3,367 | 7.6 |
+
+Two Sri Lankan towns belong to no family and are not used. Korean densities divide municipal
+populations, which include rural areas, by the urban mask; they are used as measured.
+
+### 10.3 The generator `fabric-*` (Rust `atlas_fabric`)
+
+A separate identity: style names `fabric-compact` … `fabric-mixed`, schema of the receipt
+`metroflow_fabric_city_receipt_v1`; v1 (`patch-*`) and the lattice baseline regenerate
+byte-identically (flagship `933845ebbf0d81f3`, lattice `2cdae6102bd79c46`, the five `patch-*`
+flat seed-11 identities of §9). The table `crates/metroflow-rust/data/fabric_calibration_v2.json` is
+compiled in; `metroflow-morph-city generate-with TABLE …` takes another table.
+
+Drawn from the data (family barycentre or a donor tile):
+
+1. arms: as many as the mean count of arterial crossings of r = R; steps from main-road segment
+   lengths, turns of drawn size from through deflections, each turning back towards the arm's
+   bearing;
+2. main-road cells: areas by band of r / R and elongations, cut by the rule of step 4;
+3. districts: dominant land use by band (water excepted: the terrain owns water); a donor tile of
+   the band, weighted by its share of that use;
+4. blocks: areas and elongations from the tile. A cell wider than the drawn block's long side
+   first gets a street along its long side at that depth (a row, which keeps the draw); rows are
+   then peeled into blocks of drawn areas. A street that ends on the cell is continued instead
+   (a four-way) while the district's four-way share is below the tile's. Every street is squared
+   to the sides it crosses, then turned by a drawn stem angle and bent to a drawn sinuosity;
+   forks move a junction until the crossed street turns by a drawn deflection;
+5. block land use from the family's mix for the district's use;
+6. dead ends at the tile's density and lengths, into built blocks only;
+7. corridor breaks (junction-free streets over 650 m) with family stem angles and dead-end
+   lengths, into a built block where one lies alongside.
+
+Declared, not calibrated: the engine's feasibility rules (`SHORT` 13.5 m, `NEAR` 9 m, `TIP` 13 m,
+`ANGLE` 30°, `SNAP` 16 m, smallest block 520 m², smallest district 12,000 m²); the 650 m corridor
+break; bridges 450 m apart; the 120 m industry buffer; lots of 600 m² and 9 m width; capacity in use
+0.75 and the job densities of the grown generator; the frozen gate. A rectangle prototype
+(cloud cell, 400 districts) showed why rows keep their draw: re-drawing at every visit narrows the
+realised block areas (W1 in log 0.15 against the target), rows reproduce them (0.05).
+
+### 10.4 The four open issues of the grown generator
+
+| issue (§9) | change in `fabric-*` | 48 generated cities |
+|---|---|---|
+| `exits()` measured in plan, the gate along the ground | `Finish::ground_corridor`: runs and the 400 m crossing measured along the ground | corridor gate passes in every emitted city |
+| dead ends in open-space blocks | dead ends only into built blocks; corridor breaks prefer a built block | 77 remain, all corridor breaks beside unbuilt land that the 800 m rule needs |
+| faces under 520 m² | forks keep the cells at the junction at 520 m² or more; a smaller face joins a neighbour (its longest local street goes, where no dead end or sharp corner results) | 0 (73 joined) |
+| sharp corners | bends keep their corner at 30° or more; a corner under 30° loses a dead end or a local street on the same terms | 20 under 30°, 1 under 20° (before: 115 and 2) |
+
+Sweep: 5 styles × 5 terrains × seeds 11 and 12 (`results/city_morphology_20261207/fabric_v2/sweep_audit.json`);
+48 of 50 cities generated. `fabric-mixed` on the valley terrain is refused both times: the
+12 km domain holds housing for 95,049 and 67,918 of the 133,334 places that 100,000 residents need at
+the family's density. The remaining corner under 20° (18.8°, `fabric-finegrain`, valley, seed 11) is
+a bend between two local streets at a node with no third street; the tidy step removes a street only
+where no dead end results, so it leaves such a bend.
+
+### 10.5 Held-out validation
+
+`tools/research/fabric_validate.py`: each of the 109 family towns is left out, the table is rebuilt
+without it, two cities are generated (flat, 100,000 residents) and measured like the towns.
+212 of 218 cities were generated; 6 were refused by the gate (4 corridor, 2 snapshot bound for
+large `mixed` cities). For each statistic the median distance to the held-out town is divided by
+the median distance of the held-out town to the barycentre of the other towns
+(`fabric_v2/validation_holdout.json`, figure `fabric_v2/fig_fabric_holdout_validation.png`):
+
+| statistic | compact | fine-grain | estates | gridiron | mixed |
+|---|---|---|---|---|---|
+| block area | 1.34 | 1.20 | 2.24 | 1.24 | 1.30 |
+| block elongation | 1.04 | 1.01 | 1.45 | 1.81 | 1.00 |
+| main-road cell area | 1.20 | 1.20 | 1.33 | 1.49 | 1.64 |
+| through-street deflection | 1.20 | 1.15 | 2.27 | 1.07 | 1.43 |
+| four-way share | 0.84 | 1.07 | 3.06 | 0.80 | 0.91 |
+| grid order ψ4 | 0.91 | 0.70 | 0.79 | 2.97 | 1.48 |
+| dead-end share | 1.24 | 1.28 | 4.25 | 2.00 | 2.82 |
+| segment length | 1.88 | 1.11 | 1.50 | 2.22 | 1.34 |
+| dead-end length | 2.01 | 1.55 | 2.95 | 2.99 | 2.34 |
+| street km per km² | 2.11 | 2.41 | 3.45 | 1.79 | 1.33 |
+| stem angle off 90° | 3.41 | 5.92 | 5.94 | 3.01 | 1.78 |
+| junctions per km² | 5.03 | 2.59 | 6.58 | 4.32 | 3.03 |
+
+A ratio of 1 means as close as a typical town of the family. Block area and shape, main-road
+cells, deflection, four-way share and grid order lie within 1.0-1.6 of that spread for compact,
+fine-grain and mixed towns, and mostly for gridiron towns. Four gaps remain:
+
+- junctions and street length per km² are too high. The generated blocks match by count, but the
+  largest 10% of blocks hold 33-40% of block area in generated cities against 42-52% in towns
+  (median by family), so a generated city packs 1.6-2.8 times as many blocks into a km². A Pareto
+  tail on drawn areas was tried and changed nothing measurable (the cells bound the draws), and was
+  withdrawn; the missing large blocks are whole districts (campuses, parks, works, farmland) that
+  the footprint by capacity does not take in as towns do;
+- stems leave streets 3-6 times further from 90° than in towns: snapping to nearby junctions and
+  squaring to diverging sides add angle to the drawn one;
+- dead ends are too long or too short by 1.5-3 times the spread;
+- the estates family (GB) is the weakest: block area 2.24, dead-end share 4.25.
+
+### 10.6 A `fabric-compact` city simulated for 24 h
+
+`fabric-compact`, river terrain, 12 km, seed 11, 100,000 residents: identity `5950dcbac5304679`,
+794 blocks, 2,716 sections, nominal radius 2,021 m, 39 zones. The grown flagship pipeline
+(§6, 1.25 s step, sparse integer calendar, dynamic routing):
+
+| run | persons completed | car offer-to-exit mean / p95 / p99 (s) | wall (s) | peak RSS (MB) |
+|---|---|---|---|---|
+| baseline | 116,691 of 119,998 (97.24%) | 205 / 379 / 444 | 46 | 164 |
+| fixed-time signals | 116,668 | 273 / 520 / 624 | 98 | 196 |
+| bridge closed 07:00-10:00 | 116,690 | 281 / 391 / 4,304 | 51 | 164 |
+
+2,440 persons are unreachable in every run (outward legs on the unsupported tree), as in §6. A
+repeat gives equal state digests (4 of 4); the dense calendar gives equal receipt sections; a
+save at 43,200 s and resume ends in the same final state (`0ba19b5a…`). No physical gridlock.
+The design targets (600 s, 4 GiB) and the hard limits (7,200 s, 8 GiB, address space enforced)
+hold with a wide margin.
+
+### 10.7 Zones on the map
+
+A zone is a connected group of blocks that no collector or arterial separates (a cell of the
+main-road network), computed from the city input (`frontend/src/metroflow_frontend/zones.py`);
+the fabric receipt, when given, names the district each zone lies in (drawn land use, band, donor
+town). The detailed observatory shows zone outlines and names (Outline / Colour / Off), a zone
+selector, a zone panel (area, blocks, residents, jobs, land-use mix, district) and a header taken
+from the city. The single-run spatial replay takes `--city` and `--zones` and draws blocks by land
+use under the traffic layer, with the same zones. The delivered A11 review was re-rendered from
+its embedded, hash-bound data (`tools/adaptive_routing/rerender_detailed.py`); the browser check
+of `capture_detailed.cjs` passes (layout, 4 frames, no overflow).
+
+### 10.8 Reproduction
+
+```
+python tools/research/osm_landuse.py PBF EXTRACT tools/research/osm_cities.json WIN_DIR
+python tools/research/street_fabric_v2.py osm WIN_DIR/KEY.json.gz OUT/KEY.json
+python tools/research/fabric_calibration.py FAB2_DIR crates/metroflow-rust/data/fabric_calibration_v2.json --summary
+cargo build --release -p metroflow-rust --bin metroflow-morph-city
+target/release/metroflow-morph-city generate fabric-compact river 12000 11 100000 city.json receipt.json
+python tools/research/city_fabric_audit.py city.json
+python tools/research/fabric_validate.py FAB2_DIR WORK OUT.json --seeds 11,12 --terrain flat
+python -m metroflow_frontend spatial.json --html --city city.json --zones receipt.json > view.html
+```
+
+Tests: `cargo test --release -p metroflow-rust --lib` 526 passed, 8 ignored (8 new for
+`atlas_fabric`); frontend `python -m unittest discover -s tests` 40 passed, 3 skipped.
