@@ -1,0 +1,4067 @@
+{
+ "schema": "metroflow_grown_review_sweep_v1",
+ "summary": {
+  "cities": 100,
+  "unchanged_cities": 27,
+  "changed_or_status_changed": 73,
+  "old": {
+   "generated": 95,
+   "refused": 5,
+   "refused_by": {
+    "capacity": 3,
+    "corridor": 2
+   },
+   "cities_with_a_tip_under_9_m": 15,
+   "tips_under_9_m": 16,
+   "cities_with_a_tip_under_12_5_m": 48,
+   "min_tip_m": 5.84,
+   "shortest_section_m": 13.159
+  },
+  "new": {
+   "generated": 92,
+   "refused": 8,
+   "refused_by": {
+    "capacity": 3,
+    "corridor": 5
+   },
+   "cities_with_a_tip_under_9_m": 0,
+   "tips_under_9_m": 0,
+   "cities_with_a_tip_under_12_5_m": 1,
+   "min_tip_m": 11.17,
+   "shortest_section_m": 13.159
+  }
+ },
+ "rows": [
+  {
+   "style": "compact",
+   "terrain": "coast",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "ce7f9937c01a4d4e",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n2147",
+     "m": 13.01,
+     "near": "s224-2144",
+     "tip_section": [
+      "local",
+      41.4,
+      "s2146-2147"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "ce7f9937c01a4d4e",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n2147",
+     "m": 13.01,
+     "near": "s224-2144",
+     "tip_section": [
+      "local",
+      41.4,
+      "s2146-2147"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "coast",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "b9fd4545202441d5",
+    "min_tip_m": 13.05,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n4134",
+     "m": 13.05,
+     "near": "s4079-4082",
+     "tip_section": [
+      "local",
+      57.5,
+      "s4076-4134"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "b9fd4545202441d5",
+    "min_tip_m": 13.05,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n4134",
+     "m": 13.05,
+     "near": "s4079-4082",
+     "tip_section": [
+      "local",
+      57.5,
+      "s4076-4134"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "coast",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "a5e3daae18fdbf3f",
+    "min_tip_m": 13.23,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n2007",
+     "m": 13.23,
+     "near": "s1953-1955",
+     "tip_section": [
+      "local",
+      33.3,
+      "s2006-2007"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "a5e3daae18fdbf3f",
+    "min_tip_m": 13.23,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n2007",
+     "m": 13.23,
+     "near": "s1953-1955",
+     "tip_section": [
+      "local",
+      33.3,
+      "s2006-2007"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "coast",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "ee94349f25dd8377",
+    "min_tip_m": 13.17,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.398,
+    "worst": {
+     "tip": "n10346",
+     "m": 13.17,
+     "near": "s10330-10331",
+     "tip_section": [
+      "local",
+      47.0,
+      "s10341-10346"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "ee94349f25dd8377",
+    "min_tip_m": 13.17,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.398,
+    "worst": {
+     "tip": "n10346",
+     "m": 13.17,
+     "near": "s10330-10331",
+     "tip_section": [
+      "local",
+      47.0,
+      "s10341-10346"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "flat",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "ef5502cd0c0ff070",
+    "min_tip_m": 12.94,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n11865",
+     "m": 12.94,
+     "near": "s40-11866",
+     "tip_section": [
+      "local",
+      67.2,
+      "s11864-11865"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "6d9e3db60d73ecbb",
+    "min_tip_m": 13.24,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n4321",
+     "m": 13.24,
+     "near": "s4263-4265",
+     "tip_section": [
+      "local",
+      26.9,
+      "s4320-4321"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "compact",
+   "terrain": "flat",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "50178df040fe6b62",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n6176",
+     "m": 13.03,
+     "near": "s6150-6154",
+     "tip_section": [
+      "local",
+      49.4,
+      "s6175-6176"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "50178df040fe6b62",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n6176",
+     "m": 13.03,
+     "near": "s6150-6154",
+     "tip_section": [
+      "local",
+      49.4,
+      "s6175-6176"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "flat",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "c6ea447572de088b",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n6108",
+     "m": 13.03,
+     "near": "s6087-6091",
+     "tip_section": [
+      "local",
+      18.9,
+      "s6107-6108"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "c6ea447572de088b",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n6108",
+     "m": 13.03,
+     "near": "s6087-6091",
+     "tip_section": [
+      "local",
+      18.9,
+      "s6107-6108"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "flat",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "4339e551d3d7e93c",
+    "min_tip_m": 13.06,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.729,
+    "worst": {
+     "tip": "n8281",
+     "m": 13.06,
+     "near": "s8192-8217",
+     "tip_section": [
+      "local",
+      49.4,
+      "s8280-8281"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "4339e551d3d7e93c",
+    "min_tip_m": 13.06,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.729,
+    "worst": {
+     "tip": "n8281",
+     "m": 13.06,
+     "near": "s8192-8217",
+     "tip_section": [
+      "local",
+      49.4,
+      "s8280-8281"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "lake",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "e9ddd845fd357473",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n12162",
+     "m": 13.04,
+     "near": "s12132-12134",
+     "tip_section": [
+      "local",
+      30.5,
+      "s12161-12162"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "97a119bac4e8108d",
+    "min_tip_m": 13.28,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n3597",
+     "m": 13.28,
+     "near": "s3594-3595",
+     "tip_section": [
+      "local",
+      29.4,
+      "s3596-3597"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "compact",
+   "terrain": "lake",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "5c0b0c2a364b9c71",
+    "min_tip_m": 13.37,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.531,
+    "worst": {
+     "tip": "n6696",
+     "m": 13.37,
+     "near": "s6649-6658",
+     "tip_section": [
+      "local",
+      113.3,
+      "s6695-6696"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "5c0b0c2a364b9c71",
+    "min_tip_m": 13.37,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.531,
+    "worst": {
+     "tip": "n6696",
+     "m": 13.37,
+     "near": "s6649-6658",
+     "tip_section": [
+      "local",
+      113.3,
+      "s6695-6696"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "lake",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "eaa14a9864e7a328",
+    "min_tip_m": 13.17,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n3986",
+     "m": 13.17,
+     "near": "s3642-3943",
+     "tip_section": [
+      "local",
+      19.7,
+      "s3644-3986"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "eaa14a9864e7a328",
+    "min_tip_m": 13.17,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n3986",
+     "m": 13.17,
+     "near": "s3642-3943",
+     "tip_section": [
+      "local",
+      19.7,
+      "s3644-3986"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "lake",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "6043ffb8a3e5c2d9",
+    "min_tip_m": 13.15,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n13658",
+     "m": 13.15,
+     "near": "s13629-13634",
+     "tip_section": [
+      "local",
+      31.2,
+      "s13657-13658"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "6043ffb8a3e5c2d9",
+    "min_tip_m": 13.15,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n13658",
+     "m": 13.15,
+     "near": "s13629-13634",
+     "tip_section": [
+      "local",
+      31.2,
+      "s13657-13658"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "river",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "f287bf17322b2072",
+    "min_tip_m": 13.28,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n12673",
+     "m": 13.28,
+     "near": "s12650-12671",
+     "tip_section": [
+      "local",
+      29.3,
+      "s12609-12673"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "f287bf17322b2072",
+    "min_tip_m": 13.28,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n12673",
+     "m": 13.28,
+     "near": "s12650-12671",
+     "tip_section": [
+      "local",
+      29.3,
+      "s12609-12673"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "river",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "933845ebbf0d81f3",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.943,
+    "worst": {
+     "tip": "n12416",
+     "m": 13.03,
+     "near": "s12365-12366",
+     "tip_section": [
+      "local",
+      33.9,
+      "s12369-12416"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "933845ebbf0d81f3",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.943,
+    "worst": {
+     "tip": "n12416",
+     "m": 13.03,
+     "near": "s12365-12366",
+     "tip_section": [
+      "local",
+      33.9,
+      "s12369-12416"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "river",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "5856fb66d1d010bd",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.074,
+    "worst": {
+     "tip": "n12294",
+     "m": 13.01,
+     "near": "s131-1353",
+     "tip_section": [
+      "local",
+      50.4,
+      "s12293-12294"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "f6bd05c9c07d65d1",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n15517",
+     "m": 13.03,
+     "near": "s15434-15482",
+     "tip_section": [
+      "local",
+      23.0,
+      "s15516-15517"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "compact",
+   "terrain": "river",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "d4a0da8b6b6c087b",
+    "min_tip_m": 13.09,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.533,
+    "worst": {
+     "tip": "n2897",
+     "m": 13.09,
+     "near": "s2844-2893",
+     "tip_section": [
+      "local",
+      20.6,
+      "s2896-2897"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "4896b7f3b86239ae",
+    "min_tip_m": 13.39,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.533,
+    "worst": {
+     "tip": "n2626",
+     "m": 13.39,
+     "near": "s2609-2611",
+     "tip_section": [
+      "local",
+      107.1,
+      "s2625-2626"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "compact",
+   "terrain": "valley",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "2b8c8abd9128a96e",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.501,
+    "worst": {
+     "tip": "n12050",
+     "m": 13.01,
+     "near": "s12038-12040",
+     "tip_section": [
+      "local",
+      81.0,
+      "s12049-12050"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "2b8c8abd9128a96e",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.501,
+    "worst": {
+     "tip": "n12050",
+     "m": 13.01,
+     "near": "s12038-12040",
+     "tip_section": [
+      "local",
+      81.0,
+      "s12049-12050"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "valley",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "79d7f851cf5d5d8e",
+    "min_tip_m": 13.05,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.278,
+    "worst": {
+     "tip": "n12428",
+     "m": 13.05,
+     "near": "s12379-12385",
+     "tip_section": [
+      "local",
+      21.3,
+      "s12427-12428"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "79d7f851cf5d5d8e",
+    "min_tip_m": 13.05,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.278,
+    "worst": {
+     "tip": "n12428",
+     "m": 13.05,
+     "near": "s12379-12385",
+     "tip_section": [
+      "local",
+      21.3,
+      "s12427-12428"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "valley",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "da78a2850dc7b60a",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.159,
+    "worst": {
+     "tip": "n2150",
+     "m": 13.0,
+     "near": "s2127-2128",
+     "tip_section": [
+      "local",
+      80.3,
+      "s2130-2150"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "da78a2850dc7b60a",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.159,
+    "worst": {
+     "tip": "n2150",
+     "m": 13.0,
+     "near": "s2127-2128",
+     "tip_section": [
+      "local",
+      80.3,
+      "s2130-2150"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "compact",
+   "terrain": "valley",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "37f849571298fbf2",
+    "min_tip_m": 13.17,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.101,
+    "worst": {
+     "tip": "n4045",
+     "m": 13.17,
+     "near": "s4020-4021",
+     "tip_section": [
+      "local",
+      29.4,
+      "s4045-4046"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "37f849571298fbf2",
+    "min_tip_m": 13.17,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.101,
+    "worst": {
+     "tip": "n4045",
+     "m": 13.17,
+     "near": "s4020-4021",
+     "tip_section": [
+      "local",
+      29.4,
+      "s4045-4046"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "estates",
+   "terrain": "coast",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "453487ba9b93f4f0",
+    "min_tip_m": 8.34,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 8,
+    "shortest_section_m": 13.975,
+    "worst": {
+     "tip": "n17094",
+     "m": 8.34,
+     "near": "s16935-17095",
+     "tip_section": [
+      "local",
+      64.1,
+      "s17093-17094"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "4ade43b3854f7941",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n10033",
+     "m": 13.03,
+     "near": "s10007-10030",
+     "tip_section": [
+      "local",
+      20.7,
+      "s10032-10033"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "coast",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "e5042fc3e832238d",
+    "min_tip_m": 12.78,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.754,
+    "worst": {
+     "tip": "n7506",
+     "m": 12.78,
+     "near": "s7454-7507",
+     "tip_section": [
+      "local",
+      26.2,
+      "s7505-7506"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "94df64a074c2a374",
+    "min_tip_m": 13.06,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.399,
+    "worst": {
+     "tip": "n13335",
+     "m": 13.06,
+     "near": "s1240-13245",
+     "tip_section": [
+      "local",
+      26.9,
+      "s13334-13335"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "coast",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "489cdfe160fd47f8",
+    "min_tip_m": 8.1,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 3,
+    "shortest_section_m": 14.192,
+    "worst": {
+     "tip": "n18289",
+     "m": 8.1,
+     "near": "s18174-18290",
+     "tip_section": [
+      "local",
+      69.1,
+      "s18288-18289"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "e1b24b7cbda22abb",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.394,
+    "worst": {
+     "tip": "n17530",
+     "m": 13.01,
+     "near": "s17470-17524",
+     "tip_section": [
+      "local",
+      26.2,
+      "s17529-17530"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "coast",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "2ec084e50b7a9ed0",
+    "min_tip_m": 12.18,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n12917",
+     "m": 12.18,
+     "near": "s12896-12918",
+     "tip_section": [
+      "local",
+      58.6,
+      "s12916-12917"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "91a53ed7fac8e70d",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n10587",
+     "m": 13.01,
+     "near": "s10480-10483",
+     "tip_section": [
+      "local",
+      16.4,
+      "s10586-10587"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "flat",
+   "seed": 3,
+   "old": {
+    "status": "refused",
+    "reason": "corridor",
+    "message": "Error: CoreError { kind: Value, message: \"grown city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 1005 m)\" }"
+   },
+   "new": {
+    "status": "refused",
+    "reason": "corridor",
+    "message": "Error: CoreError { kind: Value, message: \"grown city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 1005 m)\" }"
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "flat",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "65685e2a7dae9f58",
+    "min_tip_m": 11.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 2,
+    "shortest_section_m": 13.721,
+    "worst": {
+     "tip": "n22370",
+     "m": 11.02,
+     "near": "s22374-22375",
+     "tip_section": [
+      "local",
+      49.2,
+      "s22369-22370"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "b76beeb594ba4e92",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.266,
+    "worst": {
+     "tip": "n20736",
+     "m": 13.0,
+     "near": "s1305-18956",
+     "tip_section": [
+      "local",
+      28.6,
+      "s20735-20736"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "flat",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "59158ed1c37d34e4",
+    "min_tip_m": 9.27,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 12,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n25624",
+     "m": 9.27,
+     "near": "s268-25630",
+     "tip_section": [
+      "local",
+      31.8,
+      "s25623-25624"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "fd62e29adafd1a18",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n21176",
+     "m": 13.0,
+     "near": "s1308-21093",
+     "tip_section": [
+      "local",
+      22.4,
+      "s21175-21176"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "flat",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "4f5ae9fecbf5a65d",
+    "min_tip_m": 9.14,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 4,
+    "shortest_section_m": 14.792,
+    "worst": {
+     "tip": "n19446",
+     "m": 9.14,
+     "near": "s19378-19447",
+     "tip_section": [
+      "local",
+      78.2,
+      "s19445-19446"
+     ]
+    }
+   },
+   "new": {
+    "status": "refused",
+    "reason": "corridor",
+    "message": "Error: CoreError { kind: Value, message: \"grown city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 871 m)\" }"
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "lake",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "64fc79003b601e82",
+    "min_tip_m": 9.42,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 5,
+    "shortest_section_m": 15.234,
+    "worst": {
+     "tip": "n21159",
+     "m": 9.42,
+     "near": "s21036-21196",
+     "tip_section": [
+      "local",
+      43.5,
+      "s21159-21160"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "045b17552ec01439",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.433,
+    "worst": {
+     "tip": "n21049",
+     "m": 13.0,
+     "near": "s20971-21039",
+     "tip_section": [
+      "local",
+      34.1,
+      "s21048-21049"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "lake",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "12ee561d3c98328c",
+    "min_tip_m": 8.15,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 7,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n5520",
+     "m": 8.15,
+     "near": "s5429-5521",
+     "tip_section": [
+      "local",
+      48.3,
+      "s5519-5520"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "abc0aca1f100a087",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n19428",
+     "m": 13.01,
+     "near": "s19344-19346",
+     "tip_section": [
+      "local",
+      52.2,
+      "s19427-19428"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "lake",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "1e91a1f7cf003ddc",
+    "min_tip_m": 7.83,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 6,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n14323",
+     "m": 7.83,
+     "near": "s14324-14329",
+     "tip_section": [
+      "local",
+      68.1,
+      "s14322-14323"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "07d8c9ac0d29a859",
+    "min_tip_m": 13.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.282,
+    "worst": {
+     "tip": "n16677",
+     "m": 13.02,
+     "near": "s1161-16588",
+     "tip_section": [
+      "local",
+      34.7,
+      "s16676-16677"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "lake",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "505ec233ec8d08c5",
+    "min_tip_m": 7.76,
+    "tips_under_9_m": 2,
+    "tips_under_12_5_m": 4,
+    "shortest_section_m": 14.28,
+    "worst": {
+     "tip": "n16625",
+     "m": 7.76,
+     "near": "s16456-16626",
+     "tip_section": [
+      "local",
+      29.1,
+      "s16625-16628"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "251f338931aad8d7",
+    "min_tip_m": 13.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n24276",
+     "m": 13.02,
+     "near": "s24239-24240",
+     "tip_section": [
+      "local",
+      33.3,
+      "s24210-24276"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "river",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "4172c29912937eb2",
+    "min_tip_m": 10.3,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 7,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n13452",
+     "m": 10.3,
+     "near": "s768-13455",
+     "tip_section": [
+      "local",
+      54.1,
+      "s13451-13452"
+     ]
+    }
+   },
+   "new": {
+    "status": "refused",
+    "reason": "corridor",
+    "message": "Error: CoreError { kind: Value, message: \"grown city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 926 m)\" }"
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "river",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "39a37530cd273c13",
+    "min_tip_m": 8.84,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 10,
+    "shortest_section_m": 15.235,
+    "worst": {
+     "tip": "n17411",
+     "m": 8.84,
+     "near": "s1160-17412",
+     "tip_section": [
+      "local",
+      40.1,
+      "s17410-17411"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "b68397d03675b627",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.895,
+    "worst": {
+     "tip": "n11359",
+     "m": 13.01,
+     "near": "s812-11288",
+     "tip_section": [
+      "local",
+      15.9,
+      "s11358-11359"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "river",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "1f543ed33ab8bf23",
+    "min_tip_m": 7.36,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 9,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n23245",
+     "m": 7.36,
+     "near": "s23139-23246",
+     "tip_section": [
+      "local",
+      23.9,
+      "s23244-23245"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "d862d3cb743cd871",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.164,
+    "worst": {
+     "tip": "n10021",
+     "m": 13.0,
+     "near": "s9910-9913",
+     "tip_section": [
+      "local",
+      29.0,
+      "s10020-10021"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "river",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "c9da4fee98dc5f57",
+    "min_tip_m": 10.12,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 5,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n24762",
+     "m": 10.12,
+     "near": "s24717-24767",
+     "tip_section": [
+      "local",
+      144.1,
+      "s24761-24762"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "905e21ff1aa48310",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.882,
+    "worst": {
+     "tip": "n9038",
+     "m": 13.04,
+     "near": "s9016-9018",
+     "tip_section": [
+      "local",
+      30.6,
+      "s9037-9038"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "valley",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "716fcd85871c09b9",
+    "min_tip_m": 9.62,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 3,
+    "shortest_section_m": 14.869,
+    "worst": {
+     "tip": "n25062",
+     "m": 9.62,
+     "near": "s24939-25063",
+     "tip_section": [
+      "local",
+      95.0,
+      "s25061-25062"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "dc87bb7c7bb0b4d0",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n23174",
+     "m": 13.01,
+     "near": "s23148-23154",
+     "tip_section": [
+      "local",
+      20.4,
+      "s23173-23174"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "valley",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "6392ccf615620764",
+    "min_tip_m": 5.94,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n8123",
+     "m": 5.94,
+     "near": "s8120-8126",
+     "tip_section": [
+      "local",
+      59.9,
+      "s8122-8123"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "449639100d46288e",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.158,
+    "worst": {
+     "tip": "n19304",
+     "m": 13.0,
+     "near": "s19297-19317",
+     "tip_section": [
+      "local",
+      26.2,
+      "s19303-19304"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "valley",
+   "seed": 29,
+   "old": {
+    "status": "refused",
+    "reason": "capacity",
+    "message": "Error: CoreError { kind: Value, message: \"insufficient developable capacity inside the domain: housing 57287 of 133334, jobs 17249 of 53334 over 441 connected faces; all 1230 developable faces hold ho"
+   },
+   "new": {
+    "status": "refused",
+    "reason": "capacity",
+    "message": "Error: CoreError { kind: Value, message: \"insufficient developable capacity inside the domain: housing 116895 of 133334, jobs 61603 of 53334 over 981 connected faces; all 1387 developable faces hold h"
+   },
+   "same_city": false
+  },
+  {
+   "style": "estates",
+   "terrain": "valley",
+   "seed": 47,
+   "old": {
+    "status": "refused",
+    "reason": "capacity",
+    "message": "Error: CoreError { kind: Value, message: \"insufficient developable capacity inside the domain: housing 132685 of 133334, jobs 65012 of 53334 over 941 connected faces; all 1022 developable faces hold h"
+   },
+   "new": {
+    "status": "refused",
+    "reason": "capacity",
+    "message": "Error: CoreError { kind: Value, message: \"insufficient developable capacity inside the domain: housing 119666 of 133334, jobs 60754 of 53334 over 884 connected faces; all 1047 developable faces hold h"
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "coast",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "8571261653a9d8a4",
+    "min_tip_m": 11.81,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 14.362,
+    "worst": {
+     "tip": "n4649",
+     "m": 11.81,
+     "near": "s4601-4650",
+     "tip_section": [
+      "local",
+      40.2,
+      "s4648-4649"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "95a8d8c9ff9286b4",
+    "min_tip_m": 13.05,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.396,
+    "worst": {
+     "tip": "n19340",
+     "m": 13.05,
+     "near": "s19288-19310",
+     "tip_section": [
+      "local",
+      17.6,
+      "s19340-19341"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "coast",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "0afb971413bc5c28",
+    "min_tip_m": 5.84,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 2,
+    "shortest_section_m": 14.712,
+    "worst": {
+     "tip": "n3373",
+     "m": 5.84,
+     "near": "s306-3374",
+     "tip_section": [
+      "local",
+      46.3,
+      "s3372-3373"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "11300c0c8a6dc6ff",
+    "min_tip_m": 12.84,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n16372",
+     "m": 12.84,
+     "near": "s16373-16401",
+     "tip_section": [
+      "local",
+      34.9,
+      "s16371-16372"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "coast",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "101c66cd88b03146",
+    "min_tip_m": 9.52,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 13.806,
+    "worst": {
+     "tip": "n13689",
+     "m": 9.52,
+     "near": "s1504-13704",
+     "tip_section": [
+      "local",
+      27.4,
+      "s13688-13689"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "522323728140fad6",
+    "min_tip_m": 13.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.844,
+    "worst": {
+     "tip": "n21266",
+     "m": 13.02,
+     "near": "s21221-21223",
+     "tip_section": [
+      "local",
+      24.4,
+      "s21265-21266"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "coast",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "dc8acfd531c6250d",
+    "min_tip_m": 10.25,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 14.233,
+    "worst": {
+     "tip": "n14065",
+     "m": 10.25,
+     "near": "s1915-14072",
+     "tip_section": [
+      "local",
+      35.7,
+      "s14065-14066"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "54b894b46bded3aa",
+    "min_tip_m": 11.17,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 14.405,
+    "worst": {
+     "tip": "n16888",
+     "m": 11.17,
+     "near": "b207-17113",
+     "tip_section": [
+      "local",
+      28.8,
+      "s16887-16888"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "flat",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "6f4631a798aa122b",
+    "min_tip_m": 12.3,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 14.992,
+    "worst": {
+     "tip": "n3453",
+     "m": 12.3,
+     "near": "s289-3454",
+     "tip_section": [
+      "local",
+      90.0,
+      "s3452-3453"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "e312bd0f8d4e20a9",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.353,
+    "worst": {
+     "tip": "n8404",
+     "m": 13.01,
+     "near": "s8383-8388",
+     "tip_section": [
+      "local",
+      27.4,
+      "s8403-8404"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "flat",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "6c69797ebdd0b2af",
+    "min_tip_m": 10.36,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 2,
+    "shortest_section_m": 14.868,
+    "worst": {
+     "tip": "n29065",
+     "m": 10.36,
+     "near": "s2944-29066",
+     "tip_section": [
+      "local",
+      68.8,
+      "s29017-29065"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "468a4ca2e6cc006a",
+    "min_tip_m": 12.99,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.354,
+    "worst": {
+     "tip": "n8471",
+     "m": 12.99,
+     "near": "s8452-8474",
+     "tip_section": [
+      "local",
+      23.1,
+      "s8470-8471"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "flat",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "26275de87c503883",
+    "min_tip_m": 12.87,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.393,
+    "worst": {
+     "tip": "n19017",
+     "m": 12.87,
+     "near": "s19014-19058",
+     "tip_section": [
+      "local",
+      41.7,
+      "s19016-19017"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "0f088b879651512e",
+    "min_tip_m": 13.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.938,
+    "worst": {
+     "tip": "n18978",
+     "m": 13.02,
+     "near": "s18949-18950",
+     "tip_section": [
+      "local",
+      15.5,
+      "s18977-18978"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "flat",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "d563ad6b3b68bd71",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.355,
+    "worst": {
+     "tip": "n28191",
+     "m": 13.03,
+     "near": "s28180-28182",
+     "tip_section": [
+      "local",
+      43.8,
+      "s28101-28191"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "b895b36e02290f68",
+    "min_tip_m": 12.94,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.266,
+    "worst": {
+     "tip": "n12146",
+     "m": 12.94,
+     "near": "s12109-12151",
+     "tip_section": [
+      "local",
+      42.3,
+      "s12145-12146"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "lake",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "9b8663047cd946c0",
+    "min_tip_m": 8.92,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 13.702,
+    "worst": {
+     "tip": "n15064",
+     "m": 8.92,
+     "near": "s14990-15091",
+     "tip_section": [
+      "local",
+      22.1,
+      "s15064-15072"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "d68f6f8fca742a39",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.622,
+    "worst": {
+     "tip": "n11312",
+     "m": 13.04,
+     "near": "s47-11305",
+     "tip_section": [
+      "local",
+      27.5,
+      "s11311-11312"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "lake",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "f68d8156577c0a7d",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n22382",
+     "m": 13.0,
+     "near": "s22336-22337",
+     "tip_section": [
+      "local",
+      19.1,
+      "s22381-22382"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "18f7c791f449a063",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.807,
+    "worst": {
+     "tip": "n8205",
+     "m": 13.01,
+     "near": "s8142-8173",
+     "tip_section": [
+      "local",
+      47.9,
+      "s8204-8205"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "lake",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "08085b8dd78277fd",
+    "min_tip_m": 9.24,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 3,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n10925",
+     "m": 9.24,
+     "near": "s189-10949",
+     "tip_section": [
+      "local",
+      93.4,
+      "s10925-10926"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "cc4a97cda205755a",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.432,
+    "worst": {
+     "tip": "n6627",
+     "m": 13.0,
+     "near": "s663-6640",
+     "tip_section": [
+      "local",
+      24.8,
+      "s6626-6627"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "lake",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "c1af64092d04c15d",
+    "min_tip_m": 9.85,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 15.219,
+    "worst": {
+     "tip": "n6721",
+     "m": 9.85,
+     "near": "s225-6730",
+     "tip_section": [
+      "local",
+      17.5,
+      "s6720-6721"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "0756c589e0aefa57",
+    "min_tip_m": 13.05,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.369,
+    "worst": {
+     "tip": "n25066",
+     "m": 13.05,
+     "near": "s25051-25052",
+     "tip_section": [
+      "local",
+      52.8,
+      "s25065-25066"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "river",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "56ecaf8c40330e0f",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n31134",
+     "m": 13.0,
+     "near": "s29655-31073",
+     "tip_section": [
+      "local",
+      43.4,
+      "s31133-31134"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "3fe86a615ccb27d6",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n30949",
+     "m": 13.01,
+     "near": "s30933-30934",
+     "tip_section": [
+      "local",
+      22.4,
+      "s30948-30949"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "river",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "95daa31caad824f7",
+    "min_tip_m": 9.16,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 6,
+    "shortest_section_m": 14.207,
+    "worst": {
+     "tip": "n30522",
+     "m": 9.16,
+     "near": "s3145-30533",
+     "tip_section": [
+      "local",
+      20.8,
+      "s30521-30522"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "4030431e120106a1",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n9216",
+     "m": 13.04,
+     "near": "s9186-9191",
+     "tip_section": [
+      "local",
+      22.5,
+      "s9215-9216"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "river",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "1b87e4c80466f6c0",
+    "min_tip_m": 11.41,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 14.947,
+    "worst": {
+     "tip": "n25183",
+     "m": 11.41,
+     "near": "s25185-25226",
+     "tip_section": [
+      "local",
+      49.9,
+      "s25182-25183"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "2366e5a4515caab7",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.215,
+    "worst": {
+     "tip": "n10999",
+     "m": 13.01,
+     "near": "s10940-10942",
+     "tip_section": [
+      "local",
+      16.1,
+      "s10998-10999"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "river",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "f496395c1beb0119",
+    "min_tip_m": 12.42,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 14.903,
+    "worst": {
+     "tip": "n14298",
+     "m": 12.42,
+     "near": "s1519-14302",
+     "tip_section": [
+      "local",
+      60.0,
+      "s14297-14298"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "a1ce4ef9b7d7473c",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n24008",
+     "m": 13.0,
+     "near": "s78-23985",
+     "tip_section": [
+      "local",
+      39.8,
+      "s23993-24008"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "valley",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "f240f3aa110a1ae0",
+    "min_tip_m": 12.17,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 14.209,
+    "worst": {
+     "tip": "n30399",
+     "m": 12.17,
+     "near": "s2991-30410",
+     "tip_section": [
+      "local",
+      35.8,
+      "s30399-30406"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "fcc7865d1a051961",
+    "min_tip_m": 12.97,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.544,
+    "worst": {
+     "tip": "n17287",
+     "m": 12.97,
+     "near": "s1671-17288",
+     "tip_section": [
+      "local",
+      67.3,
+      "s17286-17287"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "valley",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "9b82407d20ecefc5",
+    "min_tip_m": 10.53,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 14.352,
+    "worst": {
+     "tip": "n8919",
+     "m": 10.53,
+     "near": "s8870-8920",
+     "tip_section": [
+      "local",
+      20.2,
+      "s8918-8919"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "fde1bf01db83b387",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n23291",
+     "m": 13.04,
+     "near": "s23234-23245",
+     "tip_section": [
+      "local",
+      17.7,
+      "s23290-23291"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "valley",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "b1bf79bd694866e0",
+    "min_tip_m": 13.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.597,
+    "worst": {
+     "tip": "n25701",
+     "m": 13.02,
+     "near": "s25631-25644",
+     "tip_section": [
+      "local",
+      42.2,
+      "s25634-25701"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "88267b0004e0a189",
+    "min_tip_m": 12.97,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.478,
+    "worst": {
+     "tip": "n25204",
+     "m": 12.97,
+     "near": "s212-29899",
+     "tip_section": [
+      "local",
+      18.7,
+      "s25203-25204"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "finegrain",
+   "terrain": "valley",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "4f0ffb6d680aabc9",
+    "min_tip_m": 7.46,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 3,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n29642",
+     "m": 7.46,
+     "near": "s29647-29664",
+     "tip_section": [
+      "local",
+      127.2,
+      "s29641-29642"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "486b7b283ae97708",
+    "min_tip_m": 12.98,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.807,
+    "worst": {
+     "tip": "n16068",
+     "m": 12.98,
+     "near": "s16041-16074",
+     "tip_section": [
+      "local",
+      24.4,
+      "s16067-16068"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "gridiron",
+   "terrain": "coast",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "c8b232642089c11e",
+    "min_tip_m": 13.06,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n7222",
+     "m": 13.06,
+     "near": "s7211-7225",
+     "tip_section": [
+      "local",
+      28.2,
+      "s7221-7222"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "c8b232642089c11e",
+    "min_tip_m": 13.06,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n7222",
+     "m": 13.06,
+     "near": "s7211-7225",
+     "tip_section": [
+      "local",
+      28.2,
+      "s7221-7222"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "gridiron",
+   "terrain": "coast",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "c19f2d41ed4fe910",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n6969",
+     "m": 13.03,
+     "near": "s26-264",
+     "tip_section": [
+      "local",
+      34.5,
+      "s6968-6969"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "c19f2d41ed4fe910",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n6969",
+     "m": 13.03,
+     "near": "s26-264",
+     "tip_section": [
+      "local",
+      34.5,
+      "s6968-6969"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "gridiron",
+   "terrain": "coast",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "c19859efb6f767da",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.63,
+    "worst": {
+     "tip": "n7695",
+     "m": 13.03,
+     "near": "s7654-7656",
+     "tip_section": [
+      "local",
+      16.1,
+      "s7694-7695"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "c19859efb6f767da",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.63,
+    "worst": {
+     "tip": "n7695",
+     "m": 13.03,
+     "near": "s7654-7656",
+     "tip_section": [
+      "local",
+      16.1,
+      "s7694-7695"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "gridiron",
+   "terrain": "coast",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "c94857300c48097f",
+    "min_tip_m": 9.34,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 2,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n11465",
+     "m": 9.34,
+     "near": "s11440-11466",
+     "tip_section": [
+      "local",
+      67.6,
+      "s11447-11465"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "c5d6e037e6c5968e",
+    "min_tip_m": 13.2,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n5160",
+     "m": 13.2,
+     "near": "s5151-5152",
+     "tip_section": [
+      "local",
+      34.2,
+      "s5159-5160"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "gridiron",
+   "terrain": "flat",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "75fe0c46853a5629",
+    "min_tip_m": 12.1,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n10214",
+     "m": 12.1,
+     "near": "s10177-10217",
+     "tip_section": [
+      "local",
+      39.6,
+      "s10213-10214"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "4c11e1a6b8140aaa",
+    "min_tip_m": 13.24,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n3652",
+     "m": 13.24,
+     "near": "s261-270",
+     "tip_section": [
+      "local",
+      169.9,
+      "s3651-3652"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "gridiron",
+   "terrain": "flat",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "d4d9422012ab1f77",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n12191",
+     "m": 13.04,
+     "near": "s12138-12140",
+     "tip_section": [
+      "local",
+      46.9,
+      "s12190-12191"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "d4d9422012ab1f77",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n12191",
+     "m": 13.04,
+     "near": "s12138-12140",
+     "tip_section": [
+      "local",
+      46.9,
+      "s12190-12191"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "gridiron",
+   "terrain": "flat",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "6f336869611c12af",
+    "min_tip_m": 13.14,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.945,
+    "worst": {
+     "tip": "n8877",
+     "m": 13.14,
+     "near": "s8842-8854",
+     "tip_section": [
+      "local",
+      21.9,
+      "s8854-8877"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "43db3e7512215c34",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n3939",
+     "m": 13.03,
+     "near": "s3907-3908",
+     "tip_section": [
+      "local",
+      22.5,
+      "s3938-3939"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "gridiron",
+   "terrain": "flat",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "8867c3bf3c254f6d",
+    "min_tip_m": 13.21,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n2236",
+     "m": 13.21,
+     "near": "s2233-2234",
+     "tip_section": [
+      "local",
+      36.3,
+      "s2235-2236"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "8867c3bf3c254f6d",
+    "min_tip_m": 13.21,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n2236",
+     "m": 13.21,
+     "near": "s2233-2234",
+     "tip_section": [
+      "local",
+      36.3,
+      "s2235-2236"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "gridiron",
+   "terrain": "lake",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "563ad1d9a1a29f15",
+    "min_tip_m": 13.28,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.86,
+    "worst": {
+     "tip": "n3232",
+     "m": 13.28,
+     "near": "s3218-3220",
+     "tip_section": [
+      "local",
+      94.0,
+      "s3231-3232"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "563ad1d9a1a29f15",
+    "min_tip_m": 13.28,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.86,
+    "worst": {
+     "tip": "n3232",
+     "m": 13.28,
+     "near": "s3218-3220",
+     "tip_section": [
+      "local",
+      94.0,
+      "s3231-3232"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "gridiron",
+   "terrain": "lake",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "6e679c483d410c3e",
+    "min_tip_m": 13.15,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n13859",
+     "m": 13.15,
+     "near": "s13802-13814",
+     "tip_section": [
+      "local",
+      98.8,
+      "s13858-13859"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "6e679c483d410c3e",
+    "min_tip_m": 13.15,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n13859",
+     "m": 13.15,
+     "near": "s13802-13814",
+     "tip_section": [
+      "local",
+      98.8,
+      "s13858-13859"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "gridiron",
+   "terrain": "lake",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "7eb623a082ef9ee9",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n15359",
+     "m": 13.04,
+     "near": "s971-15338",
+     "tip_section": [
+      "local",
+      28.2,
+      "s15358-15359"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "7eb623a082ef9ee9",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n15359",
+     "m": 13.04,
+     "near": "s971-15338",
+     "tip_section": [
+      "local",
+      28.2,
+      "s15358-15359"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "gridiron",
+   "terrain": "lake",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "65f46c2a5b1d42b3",
+    "min_tip_m": 11.31,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n8897",
+     "m": 11.31,
+     "near": "s8878-8898",
+     "tip_section": [
+      "local",
+      106.2,
+      "s8896-8897"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "1219f0f1a268f1d0",
+    "min_tip_m": 12.88,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n8719",
+     "m": 12.88,
+     "near": "s8768-8776",
+     "tip_section": [
+      "local",
+      87.8,
+      "s8718-8719"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "gridiron",
+   "terrain": "river",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "a63c769bb8a80102",
+    "min_tip_m": 9.8,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n12961",
+     "m": 9.8,
+     "near": "s12916-12962",
+     "tip_section": [
+      "local",
+      51.1,
+      "s12960-12961"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "40d3580916107958",
+    "min_tip_m": 13.05,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n13342",
+     "m": 13.05,
+     "near": "s13152-13153",
+     "tip_section": [
+      "local",
+      34.8,
+      "s13341-13342"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "gridiron",
+   "terrain": "river",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "961e1b08d6512aef",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.838,
+    "worst": {
+     "tip": "n2536",
+     "m": 13.04,
+     "near": "s2495-2503",
+     "tip_section": [
+      "local",
+      19.0,
+      "s2535-2536"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "b11c6b321ae6dec7",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n2536",
+     "m": 13.04,
+     "near": "s2495-2503",
+     "tip_section": [
+      "local",
+      19.0,
+      "s2535-2536"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "gridiron",
+   "terrain": "river",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "aabe3b9e42b18fd7",
+    "min_tip_m": 13.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n12648",
+     "m": 13.02,
+     "near": "s12630-12632",
+     "tip_section": [
+      "local",
+      30.4,
+      "s12647-12648"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "aabe3b9e42b18fd7",
+    "min_tip_m": 13.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n12648",
+     "m": 13.02,
+     "near": "s12630-12632",
+     "tip_section": [
+      "local",
+      30.4,
+      "s12647-12648"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "gridiron",
+   "terrain": "river",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "69894bfecfefa42a",
+    "min_tip_m": 10.73,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n11516",
+     "m": 10.73,
+     "near": "s11487-11519",
+     "tip_section": [
+      "local",
+      41.7,
+      "s11515-11516"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "f77bbac5f65fb82e",
+    "min_tip_m": 13.09,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n9402",
+     "m": 13.09,
+     "near": "s539-9387",
+     "tip_section": [
+      "local",
+      28.3,
+      "s9401-9402"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "gridiron",
+   "terrain": "valley",
+   "seed": 3,
+   "old": {
+    "status": "refused",
+    "reason": "capacity",
+    "message": "Error: CoreError { kind: Value, message: \"insufficient developable capacity inside the domain: housing 130828 of 133334, jobs 117624 of 53334 over 1848 connected faces; all 1858 developable faces hold"
+   },
+   "new": {
+    "status": "refused",
+    "reason": "capacity",
+    "message": "Error: CoreError { kind: Value, message: \"insufficient developable capacity inside the domain: housing 130828 of 133334, jobs 117624 of 53334 over 1848 connected faces; all 1858 developable faces hold"
+   },
+   "same_city": false
+  },
+  {
+   "style": "gridiron",
+   "terrain": "valley",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "2f3d2e228db98e99",
+    "min_tip_m": 13.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.502,
+    "worst": {
+     "tip": "n12184",
+     "m": 13.02,
+     "near": "s12171-12172",
+     "tip_section": [
+      "local",
+      32.4,
+      "s12183-12184"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "d876c5ace2963969",
+    "min_tip_m": 13.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n12184",
+     "m": 13.02,
+     "near": "s12171-12172",
+     "tip_section": [
+      "local",
+      32.4,
+      "s12183-12184"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "gridiron",
+   "terrain": "valley",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "70ae4c9b026cfbd5",
+    "min_tip_m": 13.05,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n16323",
+     "m": 13.05,
+     "near": "s16317-16318",
+     "tip_section": [
+      "local",
+      18.4,
+      "s16322-16323"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "70ae4c9b026cfbd5",
+    "min_tip_m": 13.05,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n16323",
+     "m": 13.05,
+     "near": "s16317-16318",
+     "tip_section": [
+      "local",
+      18.4,
+      "s16322-16323"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "gridiron",
+   "terrain": "valley",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "ce28cd0bf776a7c0",
+    "min_tip_m": 13.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n16094",
+     "m": 13.02,
+     "near": "s981-16088",
+     "tip_section": [
+      "local",
+      35.3,
+      "s16093-16094"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "ce28cd0bf776a7c0",
+    "min_tip_m": 13.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n16094",
+     "m": 13.02,
+     "near": "s981-16088",
+     "tip_section": [
+      "local",
+      35.3,
+      "s16093-16094"
+     ]
+    }
+   },
+   "same_city": true
+  },
+  {
+   "style": "mixed",
+   "terrain": "coast",
+   "seed": 3,
+   "old": {
+    "status": "refused",
+    "reason": "corridor",
+    "message": "Error: CoreError { kind: Value, message: \"grown city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 939 m)\" }"
+   },
+   "new": {
+    "status": "refused",
+    "reason": "corridor",
+    "message": "Error: CoreError { kind: Value, message: \"grown city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 939 m)\" }"
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "coast",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "a015b5e72552abe4",
+    "min_tip_m": 11.6,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 2,
+    "shortest_section_m": 15.288,
+    "worst": {
+     "tip": "n10974",
+     "m": 11.6,
+     "near": "s1638-10975",
+     "tip_section": [
+      "local",
+      30.9,
+      "s10973-10974"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "e00a292fd240711b",
+    "min_tip_m": 13.12,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.126,
+    "worst": {
+     "tip": "n6933",
+     "m": 13.12,
+     "near": "s6881-6926",
+     "tip_section": [
+      "local",
+      95.0,
+      "s6932-6933"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "coast",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "1cf6c44bd314a383",
+    "min_tip_m": 7.82,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 13.71,
+    "worst": {
+     "tip": "n11260",
+     "m": 7.82,
+     "near": "s1543-11261",
+     "tip_section": [
+      "local",
+      15.5,
+      "s11259-11260"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "b0c0ada14c92b3e9",
+    "min_tip_m": 13.09,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.71,
+    "worst": {
+     "tip": "n3566",
+     "m": 13.09,
+     "near": "s48-3562",
+     "tip_section": [
+      "local",
+      80.1,
+      "s3565-3566"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "coast",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "5563fe29a3c71a88",
+    "min_tip_m": 8.16,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 15.104,
+    "worst": {
+     "tip": "n7592",
+     "m": 8.16,
+     "near": "s7536-7593",
+     "tip_section": [
+      "local",
+      20.0,
+      "s7591-7592"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "513219a25eeb42b9",
+    "min_tip_m": 13.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.412,
+    "worst": {
+     "tip": "n6017",
+     "m": 13.02,
+     "near": "s5967-6008",
+     "tip_section": [
+      "local",
+      61.5,
+      "s6016-6017"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "flat",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "82d4eccb5c7af15d",
+    "min_tip_m": 12.29,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 15.427,
+    "worst": {
+     "tip": "n2336",
+     "m": 12.29,
+     "near": "s2332-2337",
+     "tip_section": [
+      "local",
+      48.6,
+      "s2335-2336"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "41863b31746501b6",
+    "min_tip_m": 13.23,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n2693",
+     "m": 13.23,
+     "near": "s2688-2690",
+     "tip_section": [
+      "local",
+      58.2,
+      "s2692-2693"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "flat",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "aa586e9cc90244d2",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n18423",
+     "m": 13.04,
+     "near": "s18409-18410",
+     "tip_section": [
+      "local",
+      31.1,
+      "s18422-18423"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "9eefbebf4a921887",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.48,
+    "worst": {
+     "tip": "n16894",
+     "m": 13.04,
+     "near": "s1757-16889",
+     "tip_section": [
+      "local",
+      80.1,
+      "s16893-16894"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "flat",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "d561645b33e68319",
+    "min_tip_m": 13.19,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.758,
+    "worst": {
+     "tip": "n10288",
+     "m": 13.19,
+     "near": "s10271-10272",
+     "tip_section": [
+      "local",
+      28.5,
+      "s10287-10288"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "9fb64a756f9f098d",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.758,
+    "worst": {
+     "tip": "n18237",
+     "m": 13.0,
+     "near": "s18223-18224",
+     "tip_section": [
+      "local",
+      160.1,
+      "s18236-18237"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "flat",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "62d2749dc33a6f63",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.14,
+    "worst": {
+     "tip": "n12666",
+     "m": 13.03,
+     "near": "s12588-12597",
+     "tip_section": [
+      "local",
+      49.4,
+      "s12665-12666"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "527ae5c4d8daeb2f",
+    "min_tip_m": 13.12,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.632,
+    "worst": {
+     "tip": "n6096",
+     "m": 13.12,
+     "near": "s6081-6099",
+     "tip_section": [
+      "local",
+      43.9,
+      "s6086-6096"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "lake",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "0fc9e69654c94700",
+    "min_tip_m": 7.15,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 2,
+    "shortest_section_m": 13.897,
+    "worst": {
+     "tip": "n15632",
+     "m": 7.15,
+     "near": "s15604-15633",
+     "tip_section": [
+      "local",
+      24.0,
+      "s15631-15632"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "e811b8d360250bdb",
+    "min_tip_m": 13.02,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.195,
+    "worst": {
+     "tip": "n15733",
+     "m": 13.02,
+     "near": "s1969-1971",
+     "tip_section": [
+      "local",
+      97.7,
+      "s15732-15733"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "lake",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "4759ec0cb6098e0f",
+    "min_tip_m": 12.91,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.912,
+    "worst": {
+     "tip": "n18048",
+     "m": 12.91,
+     "near": "s17935-18047",
+     "tip_section": [
+      "local",
+      15.5,
+      "s18047-18048"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "0d42021cf663ef20",
+    "min_tip_m": 13.01,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n6111",
+     "m": 13.01,
+     "near": "s6103-6104",
+     "tip_section": [
+      "local",
+      39.5,
+      "s4997-6111"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "lake",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "d2a539289309e133",
+    "min_tip_m": 6.9,
+    "tips_under_9_m": 1,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 15.04,
+    "worst": {
+     "tip": "n7184",
+     "m": 6.9,
+     "near": "s7185-7187",
+     "tip_section": [
+      "local",
+      68.1,
+      "s7183-7184"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "b835f2de2e06b68b",
+    "min_tip_m": 13.03,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.39,
+    "worst": {
+     "tip": "n10690",
+     "m": 13.03,
+     "near": "s1027-1035",
+     "tip_section": [
+      "local",
+      94.7,
+      "s10689-10690"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "lake",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "dee5e029511199c7",
+    "min_tip_m": 12.64,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.901,
+    "worst": {
+     "tip": "n2306",
+     "m": 12.64,
+     "near": "s239-2307",
+     "tip_section": [
+      "local",
+      59.7,
+      "s2305-2306"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "e23b36a872f04143",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n3065",
+     "m": 13.04,
+     "near": "s382-389",
+     "tip_section": [
+      "local",
+      15.5,
+      "s3064-3065"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "river",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "53cea6aaa1fe73c6",
+    "min_tip_m": 10.1,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n13360",
+     "m": 10.1,
+     "near": "s1406-13363",
+     "tip_section": [
+      "local",
+      23.3,
+      "s13359-13360"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "51ea49e4233548d8",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.362,
+    "worst": {
+     "tip": "n12815",
+     "m": 13.04,
+     "near": "s12761-12812",
+     "tip_section": [
+      "local",
+      34.8,
+      "s12814-12815"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "river",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "060faeeff7f50fa2",
+    "min_tip_m": 13.05,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.605,
+    "worst": {
+     "tip": "n4971",
+     "m": 13.05,
+     "near": "s4868-4891",
+     "tip_section": [
+      "local",
+      33.4,
+      "s4970-4971"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "e53ecfe026bc5e84",
+    "min_tip_m": 13.05,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.605,
+    "worst": {
+     "tip": "n4971",
+     "m": 13.05,
+     "near": "s4868-4891",
+     "tip_section": [
+      "local",
+      33.4,
+      "s4970-4971"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "river",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "b38a246bd81a1116",
+    "min_tip_m": 11.64,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 2,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n18559",
+     "m": 11.64,
+     "near": "s18504-18563",
+     "tip_section": [
+      "local",
+      18.8,
+      "s18558-18559"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "b704eb5a1b18159a",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 13.696,
+    "worst": {
+     "tip": "n8771",
+     "m": 13.0,
+     "near": "s6889-8760",
+     "tip_section": [
+      "local",
+      16.6,
+      "s8770-8771"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "river",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "ae25257b95ff5b53",
+    "min_tip_m": 11.26,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 14.071,
+    "worst": {
+     "tip": "n5373",
+     "m": 11.26,
+     "near": "s5334-5371",
+     "tip_section": [
+      "local",
+      23.0,
+      "s5372-5373"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "0fb75393c6ceb890",
+    "min_tip_m": 13.0,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 14.071,
+    "worst": {
+     "tip": "n5358",
+     "m": 13.0,
+     "near": "s5355-5356",
+     "tip_section": [
+      "local",
+      17.7,
+      "s5357-5358"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "valley",
+   "seed": 3,
+   "old": {
+    "status": "ok",
+    "identity": "abae1b0c7765dec6",
+    "min_tip_m": 11.49,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n12713",
+     "m": 11.49,
+     "near": "s12684-12714",
+     "tip_section": [
+      "local",
+      33.8,
+      "s12712-12713"
+     ]
+    }
+   },
+   "new": {
+    "status": "refused",
+    "reason": "corridor",
+    "message": "Error: CoreError { kind: Value, message: \"grown city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 813 m)\" }"
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "valley",
+   "seed": 11,
+   "old": {
+    "status": "ok",
+    "identity": "c97f0dba57056d90",
+    "min_tip_m": 11.47,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 14.263,
+    "worst": {
+     "tip": "n4887",
+     "m": 11.47,
+     "near": "s335-4893",
+     "tip_section": [
+      "local",
+      16.6,
+      "s4887-4897"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "f9bcfe6cf09d3855",
+    "min_tip_m": 13.04,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n8110",
+     "m": 13.04,
+     "near": "s8052-8055",
+     "tip_section": [
+      "local",
+      43.8,
+      "s8109-8110"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "valley",
+   "seed": 29,
+   "old": {
+    "status": "ok",
+    "identity": "800d8f5bc84537aa",
+    "min_tip_m": 12.09,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 1,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n1942",
+     "m": 12.09,
+     "near": "s17679-17681",
+     "tip_section": [
+      "collector",
+      60.3,
+      "s1942-17678"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "d0870a9c24cd0abe",
+    "min_tip_m": 13.09,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n11360",
+     "m": 13.09,
+     "near": "s1112-11301",
+     "tip_section": [
+      "local",
+      15.6,
+      "s11359-11360"
+     ]
+    }
+   },
+   "same_city": false
+  },
+  {
+   "style": "mixed",
+   "terrain": "valley",
+   "seed": 47,
+   "old": {
+    "status": "ok",
+    "identity": "250614ff684fbdd0",
+    "min_tip_m": 13.23,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n14355",
+     "m": 13.23,
+     "near": "s1599-1600",
+     "tip_section": [
+      "local",
+      32.1,
+      "s14354-14355"
+     ]
+    }
+   },
+   "new": {
+    "status": "ok",
+    "identity": "3f4c2482ab3047c0",
+    "min_tip_m": 13.08,
+    "tips_under_9_m": 0,
+    "tips_under_12_5_m": 0,
+    "shortest_section_m": 15.5,
+    "worst": {
+     "tip": "n14857",
+     "m": 13.08,
+     "near": "s14830-14832",
+     "tip_section": [
+      "local",
+      15.5,
+      "s14856-14857"
+     ]
+    }
+   },
+   "same_city": false
+  }
+ ]
+}

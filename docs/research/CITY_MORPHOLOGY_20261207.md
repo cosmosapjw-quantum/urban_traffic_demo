@@ -334,3 +334,148 @@ Figures: `results/city_morphology_20261207/figures/fig_maps_generated_vs_mapped.
 `tools/research/morph_map_figure.py` where the mapped windows are (they are not in the
 repository). The envelope and simulation figures are drawn from the files in
 `results/city_morphology_20261207/{osm,grown,grown_sim}/`.
+
+## 9. Independent review of the grown generator, and corrections
+
+A separate reviewer agent, which read and ran code but did not edit it, reviewed `cda5edd8`
+(the diff `5760fa6d..cda5edd8`). It worked on a clean clone, with probe tests and read-only
+counters in a scratch worktree. It found no blocker, two important defects and six minor
+ones. All tests of that commit passed on its own build. The corrections are in `91f2e4b9`.
+The results of the corrected generator are in `results/city_morphology_20261207/grown/review/`.
+The files of section 5 stay as they were, so section 5 still matches the files it cites.
+
+**1. A fork broke the clearance of dead ends laid earlier** (important). `Mesh::fork` moves a
+new junction up to about 12 m into its block. Its test looked only at the vertices of the
+block's ring, never at the block's dead ends. A dead end laid earlier could therefore end up
+nearer to the moved street than its rules allow (tip 13 m from the streets of its block,
+pieces 9 m). The reviewer found tips 5.84, 5.94 and 7.15 m from a street in emitted cities.
+We generated the same 200 cities (seeds 3, 11, 29, 47 and 5, 7, 13, 17) with the `cda5edd8`
+binary and measured every node of degree one (`tools/research/city_dead_ends.py`):
+
+- 41 tips lay under 9 m from a street, in 35 of the 191 cities (smallest 4.44 m);
+- 94 cities had a node of degree one under 12.5 m from a street.
+
+All 35 of those cities are among the 141 that the correction below changes; the 59 cities it
+leaves byte-identical had none.
+
+*Correction.* `fork` now refuses a move that would bring either half of the crossed street
+nearer to a dead end of its cell than the rules allow. A piece must stay 9 m away, or, where
+it starts at the far end of a half, at 30° from it there; a tip must stay 13 m away. This holds
+for the dead ends already laid and for the dead end about to be laid from the junction. A dead
+end that was already nearer than a rule before the move may not get nearer still.
+
+These tests only refuse a move; they draw no random number. A city in which no such move
+occurs is therefore byte-identical to before. With the corrected binary, on the same 200
+cities:
+
+- no tip lies under 9 m from a street;
+- 4 cities have a node of degree one under 12.5 m (10.7 to 12.4 m), and none of these is a
+  tip near a street it does not touch:
+  - one is a dead end 11.2 m from a bridge deck, which the terrain step adds after the street
+    fabric;
+  - in the other three, the nearby section meets the node's own section at the junction at
+    its base. Two are main roads kept where they leave the footprint, about 30° from a
+    neighbouring street. One is a branched dead end, 12.4 m from its other branch; the rules do
+    not hold a tip 13 m from another branch of its own dead end.
+
+The two per-city comparisons are `compare_cda5edd8_seeds_*.json`.
+
+**2. Sections shorter than 13.5 m** (important). A fork shortened a half of the crossed street
+to about 0.82 of its length, so a half could fall to about 13.1 m. The receipt nevertheless
+declared `shortest_section_m` 13.5, and section 4 and the commit said that grown cities keep
+sections of 13.5 m or more.
+
+*Correction.* `fork` keeps both halves at least 13.5 m long. The receipt now reports the
+measured shortest section (`shortest_section_m`, along the ground) beside the design value
+(`design_shortest_section_m`). The fabric check names the value it tests (12.5 m).
+
+A street laid at 13.5 m can still end up to 0.85 m shorter. The reason is the 0.3 m
+displacement (in each coordinate) of a junction made on an existing street, which keeps three
+boundary nodes from lying exactly in a line, as the door search needs. The test of the mesh
+asserts this floor (12.65 m). The engine minimum, 12.5 m along the ground with refusal below,
+is unaffected. The shortest section over the corrected sweeps is 13.12 m.
+
+**Minor findings.**
+
+3. *Kept main roads into holes.* `exits()` also keeps main roads that lead into an undeveloped
+   hole inside the town, not only roads out of town. The open-space block of such a hole then
+   holds the kept section as a spur of its boundary. No consumer reads the boundary of an
+   inactive block, and the street fingerprint builds its blocks from the sections itself. The
+   comment is corrected; the behaviour is kept, because changing it would change most grown
+   cities.
+4. *Plan length in `exits()`.* `exits()` measures junction-free runs in plan, whereas the
+   frozen check measures along the ground. A run of 794 to 800 m in plan on a steep slope would
+   therefore be refused rather than repaired. This is not changed: every corridor refusal in the
+   400 sweep runs (both binaries) reported a run of 811 m or more along the ground. At the
+   12 % grade limit that is more than 805 m in plan, a run `exits()` already tries to break. The
+   second exit counter (`exit_sections_kept.local`) counted streets of any class; it is now
+   `corridor_breaks`.
+5. *Faces below the block size.* Forks and the displacement of split junctions act after the
+   face-size test, so 0 to 21 faces per fabric fall below 520 m². These faces cannot be
+   developed and no check depends on them. Recorded, not changed.
+6. *Tests that could not fail.* The subdivision test now covers six tissues on 18 seeds each,
+   including the seeds on which the reviewer saw it fail. It checks the tip and piece clearance
+   of the dead ends after the dead ends and again after the corridor breaks, and the section
+   floor. On `cda5edd8` it failed in its first case (a tip 8.30 m from a street). After the
+   correction it passes: smallest tip clearance 12.80 m, piece clearance 9.06 m, street
+   13.387 m over 108 meshes.
+
+   Its claim that the cells tile the frame now rests on simple counter-clockwise rings with
+   every street used once in each direction (the winding numbers then sum to one), not on the
+   sum of areas alone. A new test refuses a morphology whose frozen check is false, missing or
+   anything but `true`.
+7. *Skips that were not counted.* The receipt now counts arms that are not laid or that start
+   at the centre node, ring sectors with no cell, and faces whose centroid lies in no district
+   ring. None of these occurs in the flagship city or in the five envelope cities. Two cases are
+   recorded but not changed:
+   - a continuation junction is used up by a failed dead-end attempt;
+   - district rings are copied before later forks, so a fork near a district edge can make them
+     stale.
+8. *Statements that said more than the code does.*
+   - "Planar by construction" (module documentation and section 4) is wrong as stated: cuts
+     are chords inside one face, forks and dead ends are tested against their block, and the
+     snapshot validator refuses any crossing that remains.
+   - A large site is entered by no dead end or loop street, but a corridor access street may
+     enter it.
+   - Three of the ten frozen gate entries (the 40,000-link bound, one component and no unplaced
+     resident) cannot be the named failure in practice, because the snapshot validator and
+     `finish` refuse such a city first. The gate stays as a second line of defence.
+   - The lattice baseline `2cdae6102bd79c46` is composite style, river terrain, 8,000 m domain,
+     seed 11, 100,000 residents, grain 1. It was regenerated identically after the correction.
+
+**Effect on the results.**
+
+- *Flagship.* The flagship city is unchanged: identity `933845ebbf0d81f3`, regenerated by the
+  corrected binary. Its smallest tip clearance is 13.03 m and its shortest section 14.94 m.
+  Section 6 stands as written.
+- *Lattice generator.* Its identities are unchanged.
+- *Envelope* (`grown/review/envelope_flat_s11.json`). The compact and gridiron cities are
+  unchanged (27 and 23 of 27). Finegrain, estates and mixed changed:
+
+  | type | inside | directed links | blocks | footprint km² |
+  |---|---|---|---|---|
+  | finegrain | 24 | 14,268 | 1,620 | 19.1 |
+  | estates | 11 | 17,774 | 1,093 | 33.7 |
+  | mixed | 26 | 10,864 | 1,101 | 20.0 |
+
+  The estates count moves most because its group is three towns with narrow ranges.
+- *Sweep* (`grown/review/sweep.json`, seeds 3, 11, 29, 47).
+  - 92 cities were emitted, every frozen check met; directed links 5,846 to 21,196; generation
+    at most 3.0 s on an idle machine; doors in one round; longest junction-free surface segment
+    at most 797 m.
+  - 8 were refused: 5 for a junction-free segment of 813 to 1,005 m, and 3 for capacity on the
+    valley terrain (the same three as before).
+  - On the second hundred (seeds 5, 7, 13, 17), 98 were emitted and 2 refused.
+  - Over all 200 cities, the corrected binary refuses 10 and `cda5edd8` refused 9. This
+    difference is not evidence of a change in robustness: 59 of the 200 cities are identical,
+    and in the others a refused fork reshapes everything grown after it, as a different seed
+    would.
+
+Open after the review:
+
+- the plan-versus-ground measure in `exits()` (item 4);
+- spurs in the boundary rings of open-space blocks (item 3);
+- faces under 520 m² (item 5);
+- sharp wedges between streets at a few fabric junctions. A test mesh shows two streets leaving
+  one junction 16° apart; the 30° rule binds new streets and forks, not every pair of streets
+  at a junction.
