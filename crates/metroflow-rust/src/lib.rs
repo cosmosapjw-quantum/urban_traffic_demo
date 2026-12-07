@@ -1365,6 +1365,8 @@ pub mod atlas_morph;
 #[cfg(feature="native-cli")]
 pub mod atlas_grow;
 #[cfg(feature="native-cli")]
+pub mod atlas_fabric;
+#[cfg(feature="native-cli")]
 pub mod qim_regime;
 #[cfg(feature="native-cli")]
 pub mod next_epoch;

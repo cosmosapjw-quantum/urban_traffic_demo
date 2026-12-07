@@ -1039,6 +1039,9 @@ pub(crate) struct Finish<'a> {
     pub ledger: Vec<(&'static str, usize)>,
     /// Streets that leave the footprint keep their first section (see `exits`).
     pub exits: bool,
+    /// `exits` measures junction-free runs along the ground, as the frozen corridor check does
+    /// (false: planar, the rule of the generators that predate this field).
+    pub ground_corridor: bool,
 }
 pub(crate) struct Finished {
     pub value: Value,
@@ -1070,7 +1073,11 @@ pub(crate) struct Finished {
 /// hole between two footprint nodes is kept. Of two leaving sections with one outer end only
 /// the first is kept; a kept crossing street splits a face outside the footprint, which
 /// becomes open space. Returns the kept main sections and the kept corridor breaks.
-fn exits(xy: &[Point], edges: &mut [Edge]) -> [usize; 2] {
+/// `length` gives the length of an edge for the run and crossing bounds: the planar length for
+/// the generators that predate `Finish::ground_corridor`, the length along the ground for those
+/// that set it (the frozen corridor check measures along the ground).
+fn exits(xy: &[Point], edges: &mut [Edge], length: &dyn Fn(&Edge) -> f64) -> [usize; 2] {
+    let len_of: Vec<f64> = edges.iter().map(length).collect();
     let mut inside = vec![false; xy.len()];
     for e in edges.iter().filter(|e| e.state == 0) {
         inside[e.a] = true;
@@ -1106,7 +1113,7 @@ fn exits(xy: &[Point], edges: &mut [Edge]) -> [usize; 2] {
         }
     }
     for (k, e) in edges.iter().enumerate() {
-        if e.state == 4 && e.deck.is_none() && inside[e.a] && inside[e.b] && dist(xy[e.a], xy[e.b]) <= 400. {
+        if e.state == 4 && e.deck.is_none() && inside[e.a] && inside[e.b] && len_of[k] <= 400. {
             local.entry(e.a).or_default().push(k);
             local.entry(e.b).or_default().push(k);
         }
@@ -1129,7 +1136,7 @@ fn exits(xy: &[Point], edges: &mut [Edge]) -> [usize; 2] {
                     continue;
                 }
                 seen[k] = true;
-                let (mut cur, mut last, mut run, mut deck) = (if edges[k].a == v { edges[k].b } else { edges[k].a }, k, dist(xy[edges[k].a], xy[edges[k].b]), edges[k].deck.is_some());
+                let (mut cur, mut last, mut run, mut deck) = (if edges[k].a == v { edges[k].b } else { edges[k].a }, k, len_of[k], edges[k].deck.is_some());
                 let mut interior: Vec<(usize, f64)> = vec![];
                 while adj[cur].len() == 2 {
                     interior.push((cur, run));
@@ -1138,7 +1145,7 @@ fn exits(xy: &[Point], edges: &mut [Edge]) -> [usize; 2] {
                         break;
                     }
                     seen[next] = true;
-                    run += dist(xy[edges[next].a], xy[edges[next].b]);
+                    run += len_of[next];
                     deck |= edges[next].deck.is_some();
                     cur = if edges[next].a == cur { edges[next].b } else { edges[next].a };
                     last = next;
@@ -1323,7 +1330,13 @@ pub(crate) fn finish(cx: &Finish<'_>, xy: &[Point], edges: &mut Vec<Edge>, f: &F
             outside += 1;
         }
     }
-    let kept = if cx.exits { exits(xy, edges) } else { [0, 0] };
+    let plan = |e: &Edge| dist(xy[e.a], xy[e.b]);
+    let along = |e: &Edge| crate::atlas_roads::ground(&land.terrain, xy[e.a], xy[e.b]).map_or_else(|_| dist(xy[e.a], xy[e.b]), |x| x.1);
+    let kept = match (cx.exits, cx.ground_corridor) {
+        (false, _) => [0, 0],
+        (true, false) => exits(xy, edges, &plan),
+        (true, true) => exits(xy, edges, &along),
+    };
     outside -= kept[0] + kept[1];
     if keep_largest(xy.len(), edges) > 0 {
         return Err(bad("urban footprint not connected"));
@@ -1522,6 +1535,9 @@ pub fn generate(style: &str, kind: &str, l: f64, seed: u64, population: u64, gra
     if let Some(name) = style.strip_prefix("patch-") {
         return crate::atlas_grow::generate(name, kind, l, seed, population, grain);
     }
+    if let Some(name) = style.strip_prefix("fabric-") {
+        return crate::atlas_fabric::generate(name, kind, l, seed, population, grain);
+    }
     let started = Instant::now();
     let st = preset(style)?;
     if !(1000..=2_000_000).contains(&population) {
@@ -1669,6 +1685,7 @@ pub fn generate(style: &str, kind: &str, l: f64, seed: u64, population: u64, gra
     }
     let cx = Finish {
         exits: false,
+        ground_corridor: false,
         label: format!("morph:{style}"),
         kind,
         seed,

@@ -1,0 +1,1383 @@
+//! Fabric generator (v2, research identity): the subdivision engine of `atlas_grow` with every
+//! morphology number drawn from street statistics measured on mapped towns.
+//!
+//! Calibration: tools/research/street_fabric_v2.py measures every OpenStreetMap study town and
+//! tools/research/fabric_calibration.py combines the towns of a family by averaging their
+//! quantile functions level by level (a typical town, not the pooled mixture of their blocks)
+//! and keeps their 1 km tiles. The table is compiled in (data/fabric_calibration_v2.json);
+//! `generate_with` takes another table, for held-out validation. No mapped geometry is read.
+//!
+//! 1. arterials: as many arms as the family's mean count of arterial crossings of the circle
+//!    r = R (R: radius of a disc with the town's footprint at the family's density); an arm is a
+//!    walk whose steps are main-road segment lengths and whose turns are through deflections at
+//!    junctions, both drawn from the family's distributions;
+//! 2. main roads cut the cells of the arms until each is no larger than a main-road cell drawn
+//!    for its band of r / R from the family's face-equivalent main-cell areas, by the rule of
+//!    step 4 with main-cell elongations;
+//! 3. every district draws a dominant land use for its band (water excepted: the terrain owns
+//!    water), then a donor tile of its band, each
+//!    tile weighted by its share of that use; the tile gives the district its block size and
+//!    shape, junction mix, stem angles, sinuosity, fork share and dead ends;
+//! 4. blocks: a cell is cut until it is no larger than a block area drawn from the tile (the cut
+//!    stops at the geometric middle of the octave around the draw); a cut peels a block of the
+//!    drawn area across the long side of the cell, or, where the cell is wider than the long side
+//!    of a block of the drawn area and an elongation drawn from the tile, first lays a street
+//!    along the long side that far in: a row, which keeps the draw until its block is peeled and
+//!    is then only peeled further (a row of blocks of drawn areas); a
+//!    street that ends on the cell is continued instead (a four-way junction) while the
+//!    district's share of four-way junctions is below the tile's; every street is squared to the
+//!    two sides it crosses, then deviates by a drawn stem angle and bends to a drawn sinuosity;
+//!    draws continue a quantile function at its end slopes beyond its outermost levels;
+//! 5. every block draws its land use from the family's mix for the district's dominant use;
+//! 6. dead ends at the tile's density, with lengths drawn from the tile, into built blocks only;
+//! 7. a face smaller than the smallest block joins a neighbour (its longest local street goes,
+//!    where no dead end or corner sharper than `ANGLE` results), and a corner sharper than
+//!    `ANGLE` loses a dead end or a local street on the same terms; junction-free streets longer
+//!    than 650 m get a dead end, into a built block where one lies alongside the middle stretch,
+//!    its stem angle and length drawn from the family.
+//!
+//! Fixed rules of the engine, declared and not calibrated: the shortest street (`SHORT`, set by
+//! the 1.25 s engine step), the clearances `NEAR`, `TIP`, the smallest angle `ANGLE` and the
+//! snapping distance `SNAP` of the subdivision, the corridor break (650 m planar, below the
+//! frozen 800 m), bridges at least 450 m apart, the 120 m housing buffer around industry of the
+//! original zoning, the smallest developable lot (600 m2, 9 m mean width), the share of housing
+//! capacity in use (0.75) and the job densities of the grown generator; and the frozen gate of
+//! the PRD, which every emitted city passes.
+use crate::{
+    atlas_grow::{
+        add, dir, dot, extents, frame_of, inside, line_angle, point_segment, ray_hit, rotate, segment_segment, sub, unit_of, District, End, Fabric, Mesh, Rng,
+        ANGLE, FRAME, LOT_MIN, LOT_WIDTH, MIN_BLOCK, MIN_DISTRICT, NEAR, SHORT, SNAP, SPEED, TIP,
+    },
+    atlas_morph::{bad, centroid, shoelace},
+    core_error::CoreResult,
+    v1_area::{dist, Point},
+};
+use serde::Deserialize;
+use std::collections::{BTreeMap, HashMap};
+use std::f64::consts::{PI, SQRT_2};
+
+pub const STYLES: [&str; 5] = ["fabric-compact", "fabric-finegrain", "fabric-estates", "fabric-gridiron", "fabric-mixed"];
+/// Calibration table compiled into the generator.
+pub const CALIBRATION: &str = include_str!("../data/fabric_calibration_v2.json");
+
+/// One 1 km tile of a mapped town (aggregates only).
+#[derive(Deserialize, Clone)]
+pub(crate) struct Tile {
+    pub town: String,
+    /// Normalised radius r / R of the tile centre (the band is implied by the list it is in).
+    #[allow(dead_code)]
+    pub r: f64,
+    pub face_q: Vec<f64>,
+    pub face_elong_q: Vec<f64>,
+    pub dead_ends_per_km2: f64,
+    pub four_way_ratio: f64,
+    pub through_within_15: Option<f64>,
+    pub stem_q: Vec<f64>,
+    pub sinuosity_q: Vec<f64>,
+    pub dead_end_length_q: Vec<f64>,
+    #[serde(default)]
+    pub landuse: BTreeMap<String, f64>,
+    /// Share of the tile's blocks with mapped land use (the others count as residential).
+    #[serde(default)]
+    #[allow(dead_code)]
+    pub landuse_cover: f64,
+}
+
+/// Statistics of one family of towns.
+#[derive(Deserialize, Clone)]
+pub(crate) struct Family {
+    pub towns: Vec<String>,
+    pub density_per_km2: f64,
+    pub face_share_of_mask: f64,
+    pub residential_face_share: f64,
+    #[serde(rename = "arterial_crossings_R")]
+    pub arterial_crossings: f64,
+    pub face_q: Vec<f64>,
+    pub main_length_q: Vec<f64>,
+    pub main_sinuosity_q: Vec<f64>,
+    pub through_deflection_q: Vec<f64>,
+    pub stem_q: Vec<f64>,
+    pub dead_end_length_q: Vec<f64>,
+    pub main_cell_face_ha_by_band: Vec<Vec<f64>>,
+    pub main_cell_face_ha_q: Vec<f64>,
+    /// Elongation of main-road cells (absent in early tables: main roads then only peel).
+    #[serde(default)]
+    pub main_cell_elong_q: Vec<f64>,
+    pub through_within_15: f64,
+    pub axis_alignment: Option<f64>,
+    pub district_use_by_band: Vec<BTreeMap<String, f64>>,
+    pub block_mix: BTreeMap<String, BTreeMap<String, f64>>,
+    pub tiles_by_band: Vec<Vec<Tile>>,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct Calibration {
+    pub schema: String,
+    #[serde(rename = "bands_r_over_R")]
+    pub bands: Vec<f64>,
+    pub families: BTreeMap<String, Family>,
+    #[serde(default)]
+    pub excluded: Vec<String>,
+}
+
+pub(crate) fn calibration(text: &str) -> CoreResult<Calibration> {
+    let c: Calibration = serde_json::from_str(text).map_err(|e| bad(format!("calibration table: {e}")))?;
+    if c.schema != "metroflow_fabric_calibration_v2" || c.bands.len() < 3 {
+        return Err(bad("calibration table: wrong schema"));
+    }
+    Ok(c)
+}
+
+/// Value at level `u` (0..1) of a quantile function given at the mid-mass levels (k + 1/2) / K:
+/// linear between the given levels (in logarithm for a positive scale quantity) and continued at
+/// the end slopes over the half interval beyond the outermost levels, out to levels 0 and 1.
+pub(crate) fn draw(q: &[f64], u: f64, log: bool) -> f64 {
+    let k = q.len();
+    if k == 0 {
+        return f64::NAN;
+    }
+    if k == 1 {
+        return q[0];
+    }
+    let x = (u.clamp(0., 1.) * k as f64 - 0.5).clamp(-0.5, k as f64 - 0.5);
+    let i = (x.floor().max(0.) as usize).min(k - 2);
+    let t = x - i as f64;
+    if log && q.iter().all(|&v| v > 0.) {
+        (q[i].ln() * (1. - t) + q[i + 1].ln() * t).exp()
+    } else {
+        q[i] * (1. - t) + q[i + 1] * t
+    }
+}
+
+/// Band of a normalised radius: equal-area thirds of the nominal disc, the last one open.
+fn band_of(x: f64, bands: &[f64]) -> usize {
+    if x < bands[1] {
+        0
+    } else if x < bands[2] {
+        1
+    } else {
+        2
+    }
+}
+
+/// A class drawn from a discrete distribution given as shares.
+fn pick<'a>(shares: &'a BTreeMap<String, f64>, rng: &mut Rng) -> Option<&'a str> {
+    let total: f64 = shares.values().filter(|v| v.is_finite() && **v > 0.).sum();
+    if total <= 0. {
+        return None;
+    }
+    let mut u = rng.unit() * total;
+    for (k, &v) in shares {
+        if !(v.is_finite() && v > 0.) {
+            continue;
+        }
+        if u < v {
+            return Some(k);
+        }
+        u -= v;
+    }
+    shares.iter().rev().find(|x| x.1.is_finite() && *x.1 > 0.).map(|x| x.0.as_str())
+}
+
+/// A signed angle (rad) whose size is drawn from a quantile function in degrees.
+fn signed(q: &[f64], rng: &mut Rng) -> f64 {
+    let a = draw(q, rng.unit(), false).max(0.).to_radians();
+    if rng.unit() < 0.5 {
+        -a
+    } else {
+        a
+    }
+}
+
+/// Mid-point offset that gives a two-piece street of chord `chord` the sinuosity `s`, at most the
+/// sinuosity whose bend keeps the smallest corner `ANGLE` (1 / sin(ANGLE / 2)).
+fn bend_for(chord: f64, s: f64) -> f64 {
+    if !(s > 1.) {
+        return 0.;
+    }
+    let s = s.min(1. / (0.5 * ANGLE).sin());
+    0.5 * chord * (s * s - 1.).sqrt()
+}
+
+/// Area of the part of polygon `ps` where (p - origin) . axis <= t (half-plane clip).
+fn area_below(ps: &[Point], origin: Point, axis: Point, t: f64) -> f64 {
+    let f = |p: Point| dot(sub(p, origin), axis) - t;
+    let n = ps.len();
+    let mut out: Vec<Point> = Vec::with_capacity(n + 2);
+    for i in 0..n {
+        let (a, b) = (ps[i], ps[(i + 1) % n]);
+        let (fa, fb) = (f(a), f(b));
+        if fa <= 0. {
+            out.push(a);
+        }
+        if (fa <= 0.) != (fb <= 0.) {
+            out.push(add(a, sub(b, a), fa / (fa - fb)));
+        }
+    }
+    if out.len() < 3 {
+        0.
+    } else {
+        shoelace(&out).abs()
+    }
+}
+
+/// Position t along `axis` (between lo and hi) at which the part of the polygon below t has the
+/// area `target` (bisection; the area below grows with t).
+fn position_for(ps: &[Point], origin: Point, axis: Point, lo: f64, hi: f64, target: f64) -> f64 {
+    let (mut a, mut b) = (lo, hi);
+    for _ in 0..48 {
+        let m = 0.5 * (a + b);
+        if area_below(ps, origin, axis, m) < target {
+            a = m;
+        } else {
+            b = m;
+        }
+    }
+    0.5 * (a + b)
+}
+
+/// A main road leaving `start` in direction `theta` out to `reach`: steps drawn from the family's
+/// main-road segment lengths, after every step a turn of a size drawn from its through
+/// deflections, towards the arm's bearing (so that the arm keeps its bearing on the whole).
+fn walk(start: Point, theta: f64, reach: f64, fam: &Family, rng: &mut Rng) -> Vec<Point> {
+    let (mut p, mut h, mut run) = (start, theta, 0.);
+    let mut out = vec![];
+    while run < reach {
+        let step = draw(&fam.main_length_q, rng.unit(), true).max(SHORT + 1.);
+        p = add(p, dir(h), step);
+        out.push(p);
+        run += step;
+        // a turn of drawn size, back towards the bearing of the arm (either way when on it)
+        let turn = draw(&fam.through_deflection_q, rng.unit(), false).max(0.).to_radians();
+        let off = (h - theta + PI).rem_euclid(2. * PI) - PI;
+        h += if off > 0. || (off == 0. && rng.unit() < 0.5) { -turn } else { turn };
+    }
+    out
+}
+
+/// Kind of junction at each end of a new street: (new three-way, three-way made four-way).
+fn ends_made(mesh: &Mesh, chain: &[u32], before: usize) -> (usize, usize) {
+    let (mut three, mut four) = (0, 0);
+    for &e in [chain[0], *chain.last().unwrap()].iter() {
+        let degree = mesh.adj.get(e as usize).map_or(0, |x| x.len());
+        if (e as usize) >= before || degree == 3 {
+            three += 1;
+        } else if degree >= 4 {
+            four += 1;
+        }
+    }
+    (three, four)
+}
+
+/// Nearest crossings of the line through `o` along `d` with the ring `ps`, ahead and behind:
+/// (distance, edge index) each.
+fn crossings_of(ps: &[Point], o: Point, d: Point) -> Option<((f64, usize), (f64, usize))> {
+    let n = ps.len();
+    let back = [-d[0], -d[1]];
+    let (mut ahead, mut behind): (Option<(f64, usize)>, Option<(f64, usize)>) = (None, None);
+    for i in 0..n {
+        let (a, b) = (ps[i], ps[(i + 1) % n]);
+        if let Some(s) = ray_hit(o, d, a, b) {
+            if ahead.is_none_or(|x| s < x.0) {
+                ahead = Some((s, i));
+            }
+        }
+        if let Some(s) = ray_hit(o, back, a, b) {
+            if behind.is_none_or(|x| s < x.0) {
+                behind = Some((s, i));
+            }
+        }
+    }
+    Some((ahead?, behind?))
+}
+
+/// The line through `o` along `d` turned square to the two sides it crosses: across the mean of
+/// their directions, each weighted by how squarely the line crosses it (at right angles to both
+/// where they are parallel, at equal angles where they diverge symmetrically). Returns (line,
+/// axis across it).
+fn squared(ps: &[Point], o: Point, d: Point) -> (Point, Point) {
+    let n = ps.len();
+    let side = [-d[1], d[0]];
+    let Some(((_, i), (_, j))) = crossings_of(ps, o, d) else { return (d, side) };
+    let along = |k: usize| {
+        let e = unit_of(sub(ps[(k + 1) % n], ps[k]));
+        let e = if dot(e, side) < 0. { [-e[0], -e[1]] } else { e };
+        let w = dot(e, side);
+        [w * e[0], w * e[1]]
+    };
+    let m = add(along(i), along(j), 1.);
+    let len = (m[0] * m[0] + m[1] * m[1]).sqrt();
+    if !(len > 1e-6) {
+        return (d, side);
+    }
+    let m = [m[0] / len, m[1] / len];
+    let u = [m[1], -m[0]];
+    (if dot(u, d) < 0. { [-u[0], -u[1]] } else { u }, m)
+}
+
+/// Extent of ring `ps` along `axis` about `o`: (lowest, highest).
+fn span(ps: &[Point], o: Point, axis: Point) -> (f64, f64) {
+    ps.iter().map(|&p| dot(sub(p, o), axis)).fold((f64::INFINITY, f64::NEG_INFINITY), |(lo, hi), x| (lo.min(x), hi.max(x)))
+}
+
+/// Cut cell `c` (frame `alpha`) towards blocks of area `target` and elongation `elong`: peel a
+/// piece of that area across the long side of the cell; or, where the cell is wider than the long
+/// side of such a block (sqrt(target x elong)), first lay a street along the long side that far
+/// in from one edge: a row, whose first block is the drawn one. A row (`peel_only`) is only
+/// peeled. Every street is squared to the two sides it crosses (`squared`), then deviates by an
+/// angle drawn from `stem_q` (degrees) and bends to a sinuosity drawn from `sin_q`; the squared
+/// street unbent is the fallback, then the other end, then a halving (across a row, along the long
+/// side elsewhere).
+/// Returns the two new cells, the chain of the street and, for a new row, its intended area.
+#[allow(clippy::too_many_arguments)]
+fn cut(
+    mesh: &mut Mesh, c: usize, alpha: f64, target: f64, elong: f64, class: u8, min_area: f64, stem_q: &[f64], sin_q: &[f64], rng: &mut Rng, peel_only: bool,
+) -> Option<(usize, usize, Vec<u32>, Option<f64>)> {
+    let ps = mesh.pts(c);
+    let signed_area = shoelace(&ps);
+    let area = signed_area.abs();
+    let mid = centroid(&ps, signed_area);
+    let e = extents(&ps, mid, alpha);
+    let (su, sv) = (e[1] - e[0], e[3] - e[2]);
+    let (long_dir, width) = if su >= sv { (dir(alpha), sv) } else { (dir(alpha + PI / 2.), su) };
+    let across = [-long_dir[1], long_dir[0]];
+    // (direction of the street, area to leave behind it along its axis, strip?)
+    let mut tries: Vec<(Point, f64, bool)> = vec![];
+    let deep = (target * elong).sqrt();
+    if !peel_only && width > deep && area > 2. * min_area {
+        let strip = (area * deep / width).min(0.5 * area);
+        tries.push((long_dir, if rng.unit() < 0.5 { strip } else { area - strip }, true));
+    }
+    if target >= 0.5 * area {
+        tries.push((across, 0.5 * area, false));
+    } else {
+        // from either end, the other end next
+        let first = rng.unit() < 0.5;
+        for end in [first, !first] {
+            tries.push((across, if end { target } else { area - target }, false));
+        }
+        if peel_only {
+            tries.push((across, 0.5 * area, false));
+        }
+    }
+    if !peel_only && area > 2. * min_area {
+        tries.push((long_dir, 0.5 * area, false));
+    }
+    for &(d0, below, strip) in &tries {
+        let (d, axis) = squared(&ps, mid, d0);
+        let (lo, hi) = span(&ps, mid, axis);
+        let o = add(mid, axis, position_for(&ps, mid, axis, lo, hi, below));
+        let chord = crossings_of(&ps, o, d).map_or(width, |((a, _), (b, _))| a + b);
+        let u = rotate(d, signed(stem_q, rng));
+        let offset = bend_for(chord, draw(sin_q, rng.unit(), false));
+        let made = mesh.slice(c, o, u, class, offset, 2, min_area, SNAP, rng).or_else(|| mesh.slice(c, o, d, class, 0., 2, min_area, SNAP, rng));
+        if let Some((a, b, chain)) = made {
+            return Some((a, b, chain, strip.then_some(below.min(area - below))));
+        }
+    }
+    None
+}
+
+/// Continue into cell `c` the street that ends on it whose continuation leaves the piece closest
+/// to `target`, within the octave about it: a four-way junction where a peel would go.
+fn continue_stem(mesh: &mut Mesh, c: usize, target: f64, class: u8, min_area: f64, sin_q: &[f64], rng: &mut Rng) -> Option<(usize, usize, Vec<u32>)> {
+    let ps = mesh.pts(c);
+    let area = shoelace(&ps).abs();
+    let n = ps.len();
+    let mut best: Option<(f64, usize, Point)> = None;
+    for (i, d, _) in mesh.stems(c) {
+        let normal = [-d[1], d[0]];
+        let below = area_below(&ps, ps[i], normal, 0.);
+        let piece = below.min(area - below);
+        if piece < target / SQRT_2 || piece > SQRT_2 * target {
+            continue;
+        }
+        let score = (piece / target).ln().abs();
+        if best.is_none_or(|b| score < b.0) {
+            best = Some((score, i, d));
+        }
+    }
+    let (_, i, d) = best?;
+    let chord = (0..n)
+        .filter(|&q| q != i && (q + 1) % n != i)
+        .filter_map(|q| ray_hit(ps[i], d, ps[q], ps[(q + 1) % n]))
+        .fold(f64::INFINITY, f64::min);
+    let offset = if chord.is_finite() { bend_for(chord, draw(sin_q, rng.unit(), false)) } else { 0. };
+    mesh.slice(c, ps[i], d, class, offset, 2, min_area, SNAP, rng).or_else(|| mesh.slice(c, ps[i], d, class, 0., 2, min_area, SNAP, rng))
+}
+
+/// Cut one district down to blocks from the statistics of its donor tile. Finished cells are
+/// pushed to `done`. Returns the junctions made: (three-way, four-way).
+fn refine(mesh: &mut Mesh, start: usize, alpha: f64, tile: &Tile, fam: &Family, rng: &mut Rng, done: &mut Vec<usize>, failed: &mut usize) -> (usize, usize) {
+    let (mut t3, mut t4) = (0usize, 0usize);
+    mesh.kink = 1.;
+    mesh.fork_deflection = fam.through_deflection_q.clone();
+    // a row keeps the draw it was laid for until that block is cut from it, and is only peeled
+    let mut stack: Vec<(usize, Option<(f64, f64)>, bool)> = vec![(start, None, false)];
+    while let Some((c, kept, row)) = stack.pop() {
+        let area = mesh.area(c).abs();
+        let (target, elong) = kept.unwrap_or_else(|| {
+            let t = draw(if tile.face_q.is_empty() { &fam.face_q } else { &tile.face_q }, rng.unit(), true);
+            (t, draw(&tile.face_elong_q, rng.unit(), true).max(1.))
+        });
+        if !(target > 0.) || area <= SQRT_2 * target {
+            done.push(c);
+            continue;
+        }
+        let before = mesh.xy.len();
+        let want_four = (t4 as f64) < tile.four_way_ratio * ((t3 + t4) as f64);
+        let made = if want_four { continue_stem(mesh, c, target, 0, MIN_BLOCK, &tile.sinuosity_q, rng).map(|(a, b, x)| (a, b, x, None)) } else { None }
+            .or_else(|| cut(mesh, c, alpha, target, elong, 0, MIN_BLOCK, &tile.stem_q, &tile.sinuosity_q, rng, row));
+        match made {
+            Some((a, b, chain, strip)) => {
+                let (three, four) = ends_made(mesh, &chain, before);
+                t3 = (t3 + three).saturating_sub(four);
+                t4 += four;
+                for k in [a, b] {
+                    mesh.cells[k].frame = alpha;
+                }
+                if let Some(want) = strip {
+                    let (s, o) = if (mesh.area(a).abs() - want).abs() <= (mesh.area(b).abs() - want).abs() { (a, b) } else { (b, a) };
+                    stack.push((o, None, row));
+                    stack.push((s, Some((target, elong)), true));
+                    continue;
+                }
+                // the piece within the octave about the drawn area is a block at once: a cell
+                // that drew again at every visit would stop early, at a smaller block
+                let (oa, ob) = ((mesh.area(a).abs() / target).ln().abs(), (mesh.area(b).abs() / target).ln().abs());
+                let (near, other, close) = if oa <= ob { (a, b, oa) } else { (b, a, ob) };
+                if close <= SQRT_2.ln() {
+                    done.push(near);
+                    stack.push((other, None, row));
+                } else {
+                    stack.extend([(a, None, row), (b, None, row)]);
+                }
+            }
+            None => {
+                *failed += 1;
+                done.push(c)
+            }
+        }
+    }
+    mesh.kink = 0.;
+    mesh.fork_deflection.clear();
+    (t3, t4)
+}
+
+/// Dead ends into the built blocks `cells` (weighted by area): `count` of them, each from a point
+/// of the block's edge (a street that ends on the block is continued instead while the district's
+/// share of four-way junctions is below the tile's), inward and deviating by a drawn stem angle,
+/// with a length drawn from the tile and kept `TIP` short of the far side. Returns the dead ends
+/// laid and those that continue a street.
+#[allow(clippy::too_many_arguments)]
+fn dead_ends(mesh: &mut Mesh, cells: &[usize], count: usize, tile: &Tile, fam: &Family, four: (usize, usize), rng: &mut Rng) -> (usize, usize) {
+    let (mut made, mut beyond) = (0usize, 0usize);
+    let (mut t3, mut t4) = four;
+    if cells.is_empty() {
+        return (0, 0);
+    }
+    let weights: Vec<f64> = cells.iter().map(|&c| mesh.area(c).abs()).collect();
+    let total: f64 = weights.iter().sum();
+    let _ = tile.through_within_15.unwrap_or(fam.through_within_15);
+    mesh.fork_deflection = fam.through_deflection_q.clone();
+    let mut placed: HashMap<usize, Vec<(u32, u32)>> = HashMap::new();
+    let mut used: Vec<u32> = vec![];
+    for _ in 0..count {
+        for _ in 0..5 {
+            let mut pick_w = rng.unit() * total;
+            let mut k = cells.len() - 1;
+            for (i, &w) in weights.iter().enumerate() {
+                if pick_w < w {
+                    k = i;
+                    break;
+                }
+                pick_w -= w;
+            }
+            let c = cells[k];
+            let ring = mesh.cells[c].ring.clone();
+            let ps = mesh.pts(c);
+            let n = ring.len();
+            let side = |i: usize| dist(ps[i], ps[(i + 1) % n]);
+            let mine: Vec<(u32, u32)> = placed.get(&c).cloned().unwrap_or_default();
+            let piece = |x: (u32, u32)| (mesh.xy[x.0 as usize], mesh.xy[x.1 as usize]);
+            let want_four = (t4 as f64) < tile.four_way_ratio * ((t3 + t4) as f64);
+            let ahead: Vec<(usize, Point)> = mesh.stems(c).into_iter().filter(|&(i, d, _)| !used.contains(&ring[i]) && inside(&ps, add(ps[i], d, 2.5))).map(|x| (x.0, x.1)).collect();
+            let mut junction = None;
+            let (base, d, edge) = if want_four && !ahead.is_empty() {
+                let (i, d) = ahead[(rng.unit() * ahead.len() as f64) as usize % ahead.len()];
+                junction = Some(i);
+                (ps[i], d, usize::MAX)
+            } else {
+                let cand: Vec<usize> = (0..n).filter(|&i| side(i) >= 2. * SNAP + 8. && mesh.class[&Mesh::key(ring[i], ring[(i + 1) % n])] != FRAME).collect();
+                if cand.is_empty() {
+                    continue;
+                }
+                let mut at = rng.unit() * cand.iter().map(|&i| side(i)).sum::<f64>();
+                let mut i = cand[cand.len() - 1];
+                for &q in &cand {
+                    if at <= side(q) {
+                        i = q;
+                        break;
+                    }
+                    at -= side(q);
+                }
+                let e = unit_of(sub(ps[(i + 1) % n], ps[i]));
+                // the interior of a counter-clockwise ring lies on the left of its edges
+                (add(ps[i], e, rng.range(SNAP + 3., side(i) - SNAP - 3.)), rotate([-e[1], e[0]], signed(&tile.stem_q, rng)), i)
+            };
+            let own = |q: usize| q == edge || junction.is_some_and(|i| q == i || (q + 1) % n == i);
+            let mut far = (0..n).filter(|&q| !own(q)).filter_map(|q| ray_hit(base, d, ps[q], ps[(q + 1) % n])).fold(f64::INFINITY, f64::min);
+            for &x in &mine {
+                let (a, b) = piece(x);
+                far = far.min(ray_hit(base, d, a, b).unwrap_or(f64::INFINITY));
+            }
+            if !far.is_finite() {
+                continue;
+            }
+            let length = draw(&tile.dead_end_length_q, rng.unit(), true).min(far - TIP);
+            if !(length >= SHORT + 3.) {
+                continue;
+            }
+            let tip = add(base, d, length);
+            let from = add(base, d, 1.);
+            let at_edge_ok = edge == usize::MAX || line_angle(d, sub(ps[(edge + 1) % n], ps[edge])) >= ANGLE;
+            let at_junction_ok = junction.is_none_or(|i| line_angle(d, sub(ps[(i + 1) % n], ps[i])) >= ANGLE && line_angle(d, sub(ps[(i + n - 1) % n], ps[i])) >= ANGLE);
+            let clear = at_edge_ok
+                && at_junction_ok
+                && inside(&ps, tip)
+                && (0..n).all(|q| own(q) || segment_segment(from, tip, ps[q], ps[(q + 1) % n]) >= NEAR)
+                && mine.iter().all(|&x| {
+                    let (a, b) = piece(x);
+                    segment_segment(from, tip, a, b) >= TIP + 1.
+                })
+                && (0..n).all(|q| point_segment(tip, ps[q], ps[(q + 1) % n]) >= TIP);
+            if !clear {
+                continue;
+            }
+            let at = match junction {
+                Some(i) => {
+                    used.push(ring[i]);
+                    beyond += 1;
+                    t4 += 1;
+                    t3 = t3.saturating_sub(1);
+                    ring[i]
+                }
+                None => {
+                    let m = mesh.split_edge(ring[edge], ring[(edge + 1) % n], base);
+                    mesh.fork(c, m, tip, 1., &[tip]);
+                    t3 += 1;
+                    m
+                }
+            };
+            let t = mesh.xy.len() as u32;
+            mesh.xy.push(tip);
+            mesh.spurs.push((at, t));
+            placed.entry(c).or_default().push((at, t));
+            made += 1;
+            break;
+        }
+    }
+    mesh.fork_deflection.clear();
+    (made, beyond)
+}
+
+/// Whether node `v` keeps three streets, or two that meet at `ANGLE` or more, without its street
+/// to `gone`.
+fn keeps(mesh: &Mesh, v: u32, gone: u32) -> bool {
+    let spurs = mesh.spurs.iter().filter(|x| x.0 == v || x.1 == v).count();
+    let rest: Vec<u32> = mesh.adj[v as usize].iter().copied().filter(|&x| x != gone && mesh.class[&Mesh::key(v, x)] != FRAME).collect();
+    match rest.len() + spurs {
+        0 | 1 => false,
+        2 if spurs == 0 => {
+            let (p, a, b) = (mesh.xy[v as usize], mesh.xy[rest[0] as usize], mesh.xy[rest[1] as usize]);
+            dot(unit_of(sub(a, p)), unit_of(sub(b, p))).clamp(-1., 1.).acos() >= ANGLE
+        }
+        _ => true,
+    }
+}
+
+/// Corners sharper than `ANGLE` between two streets at a node (left by snapping and forks)
+/// lose one of the two streets: a dead end first, else the shorter local street whose ends both
+/// keep three streets or two at `ANGLE` or more. Returns the streets removed.
+fn open_sharp_corners(mesh: &mut Mesh) -> usize {
+    let mut removed = 0;
+    for v in 0..mesh.xy.len() as u32 {
+        if mesh.adj.get(v as usize).is_none() {
+            continue;
+        }
+        loop {
+            let p = mesh.xy[v as usize];
+            // (bearing, other end, a dead end?)
+            let mut around: Vec<(f64, u32, bool)> = mesh.adj[v as usize].iter().filter(|&&x| mesh.class[&Mesh::key(v, x)] != FRAME).map(|&x| (x, false)).chain(mesh.spurs.iter().filter(|s| s.0 == v || s.1 == v).map(|s| (if s.0 == v { s.1 } else { s.0 }, true))).map(|(x, spur)| {
+                let d = sub(mesh.xy[x as usize], p);
+                (d[1].atan2(d[0]), x, spur)
+            }).collect();
+            if around.len() < 2 {
+                break;
+            }
+            around.sort_by(|a, b| a.0.total_cmp(&b.0));
+            let n = around.len();
+            let sharp = (0..n).find(|&i| {
+                let gap = (around[(i + 1) % n].0 - around[i].0).rem_euclid(2. * PI);
+                (if n == 2 { gap.min(2. * PI - gap) } else { gap }) < ANGLE
+            });
+            let Some(i) = sharp else { break };
+            let pair = [around[i], around[(i + 1) % n]];
+            let length = |x: u32| dist(p, mesh.xy[x as usize]);
+            let mut options: Vec<(bool, f64, u32)> = pair.iter().filter(|o| o.2 || (mesh.class.get(&Mesh::key(v, o.1)) == Some(&0) && keeps(mesh, v, o.1) && keeps(mesh, o.1, v))).map(|o| (!o.2, length(o.1), o.1)).collect();
+            options.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.total_cmp(&b.1)));
+            let Some(&(street, _, x)) = options.first() else { break };
+            if street {
+                mesh.class.remove(&Mesh::key(v, x));
+                mesh.adj[v as usize].retain(|&y| y != x);
+                mesh.adj[x as usize].retain(|&y| y != v);
+            } else {
+                mesh.spurs.retain(|s| !(s.0 == v && s.1 == x || s.0 == x && s.1 == v));
+            }
+            removed += 1;
+        }
+    }
+    removed
+}
+
+/// Faces smaller than `MIN_BLOCK` (left where several streets meet near one point) join a
+/// neighbour: the longest local street between the face and another goes, provided each of its
+/// ends keeps three streets, or two that meet at `ANGLE` or more. Returns the faces joined.
+fn join_small_faces(mesh: &mut Mesh) -> usize {
+    let mut joined = 0;
+    let mut stale = std::collections::HashSet::new();
+    for c in 0..mesh.cells.len() {
+        if !mesh.cells[c].alive || stale.contains(&c) || mesh.area(c).abs() >= MIN_BLOCK {
+            continue;
+        }
+        let ring = mesh.cells[c].ring.clone();
+        let n = ring.len();
+        let mut best: Option<(f64, u32, u32)> = None;
+        for i in 0..n {
+            let (a, b) = (ring[i], ring[(i + 1) % n]);
+            if mesh.class.get(&Mesh::key(a, b)) != Some(&0) || mesh.left.get(&(b, a)).is_none_or(|&o| o as usize == c) {
+                continue;
+            }
+            if keeps(mesh, a, b) && keeps(mesh, b, a) {
+                let length = dist(mesh.xy[a as usize], mesh.xy[b as usize]);
+                if best.is_none_or(|x| length > x.0) {
+                    best = Some((length, a, b));
+                }
+            }
+        }
+        if let Some((_, a, b)) = best {
+            stale.insert(mesh.left[&(b, a)] as usize);
+            mesh.class.remove(&Mesh::key(a, b));
+            mesh.adj[a as usize].retain(|&x| x != b);
+            mesh.adj[b as usize].retain(|&x| x != a);
+            joined += 1;
+        }
+    }
+    joined
+}
+
+/// Junction-free chains of streets longer than `corridor` (m, planar) get a dead end that breaks
+/// them, within the stretch that leaves both parts no longer than `corridor` (on a chain longer
+/// than twice that, no shorter, to be broken again in the next pass): at a bend or an
+/// inner point of an edge, places beside a built block first, then nearest the middle; into the
+/// built side (a side drawn where both or neither are built), squared to the street, deviating by
+/// a stem angle and as long as a dead end, both drawn from the family, and kept `TIP` short of the
+/// far side. Returns (dead ends laid, of them into unbuilt land).
+fn corridors(mesh: &mut Mesh, corridor: f64, built: &dyn Fn(usize) -> bool, fam: &Family, rng: &mut Rng) -> (usize, usize) {
+    let (mut laid, mut open) = (0usize, 0usize);
+    for _ in 0..4 {
+        let mut degree = vec![0usize; mesh.xy.len()];
+        for (&(a, b), &class) in &mesh.class {
+            if class != FRAME {
+                degree[a as usize] += 1;
+                degree[b as usize] += 1;
+            }
+        }
+        for &(a, b) in &mesh.spurs {
+            degree[a as usize] += 1;
+            degree[b as usize] += 1;
+        }
+        let mut seen: std::collections::BTreeSet<(u32, u32)> = Default::default();
+        let mut long: Vec<(f64, Vec<u32>)> = vec![];
+        for v in 0..mesh.xy.len() as u32 {
+            if degree[v as usize] == 0 || degree[v as usize] == 2 {
+                continue;
+            }
+            let Some(around) = mesh.adj.get(v as usize) else { continue };
+            for &w in around {
+                if mesh.class[&Mesh::key(v, w)] == FRAME || seen.contains(&Mesh::key(v, w)) {
+                    continue;
+                }
+                let mut chain = vec![v, w];
+                seen.insert(Mesh::key(v, w));
+                let mut run = dist(mesh.xy[v as usize], mesh.xy[w as usize]);
+                while degree[*chain.last().unwrap() as usize] == 2 {
+                    let (cur, prev) = (chain[chain.len() - 1], chain[chain.len() - 2]);
+                    let Some(&next) = mesh.adj[cur as usize].iter().find(|&&x| x != prev && mesh.class[&Mesh::key(cur, x)] != FRAME) else { break };
+                    if !seen.insert(Mesh::key(cur, next)) {
+                        break;
+                    }
+                    run += dist(mesh.xy[cur as usize], mesh.xy[next as usize]);
+                    chain.push(next);
+                }
+                if run > corridor {
+                    long.push((run, chain));
+                }
+            }
+        }
+        if long.is_empty() {
+            break;
+        }
+        long.sort_by(|a, b| b.0.total_cmp(&a.0));
+        let mut progress = false;
+        for (run, chain) in long {
+            if chain.windows(2).any(|w| !mesh.class.contains_key(&Mesh::key(w[0], w[1]))) {
+                continue; // changed in this pass
+            }
+            // the stretch whose points leave both parts no longer than `corridor`; on a chain
+            // longer than twice that, the stretch whose points leave both parts no shorter (the
+            // next pass breaks them again)
+            let (lo, hi) = ((run - corridor).max(0.).min(corridor), (run - corridor).max(corridor).min(run));
+            // places to break the chain: (no built block alongside, distance from the middle,
+            // edge (a, b) and offset along it, offset 0 being the chain's node a)
+            let mut places: Vec<(bool, f64, u32, u32, f64)> = vec![];
+            let beside = |a: u32, b: u32| [mesh.left.get(&(a, b)), mesh.left.get(&(b, a))].iter().any(|c| c.is_some_and(|&c| built(c as usize)));
+            let mut at = 0.;
+            for (k, w) in chain.windows(2).enumerate() {
+                let step = dist(mesh.xy[w[0] as usize], mesh.xy[w[1] as usize]);
+                if k > 0 && (lo..=hi).contains(&at) {
+                    places.push((!beside(w[0], w[1]), (at - 0.5 * run).abs(), w[0], w[1], 0.));
+                }
+                let (s0, s1) = ((lo - at).max(SHORT + 2.), (hi - at).min(step - SHORT - 2.));
+                if s1 >= s0 {
+                    // the point nearest the middle, then points every SHORT + NEAR from it
+                    let centre = (0.5 * run - at).clamp(s0, s1);
+                    let ways = (((centre - s0).max(s1 - centre)) / (SHORT + NEAR)).floor() as usize;
+                    for j in 0..=ways {
+                        for s in [centre - j as f64 * (SHORT + NEAR), centre + j as f64 * (SHORT + NEAR)] {
+                            if (s0..=s1).contains(&s) && (j > 0 || s == centre) {
+                                places.push((!beside(w[0], w[1]), (at + s - 0.5 * run).abs(), w[0], w[1], s));
+                            }
+                        }
+                    }
+                }
+                at += step;
+            }
+            places.sort_by(|x, y| x.0.cmp(&y.0).then(x.1.total_cmp(&y.1)));
+            for &(_, _, a, b, s) in &places {
+                if !mesh.class.contains_key(&Mesh::key(a, b)) {
+                    continue;
+                }
+                let (pa, pb) = (mesh.xy[a as usize], mesh.xy[b as usize]);
+                let e = unit_of(sub(pb, pa));
+                let (left, right) = (mesh.left.get(&(a, b)).copied(), mesh.left.get(&(b, a)).copied());
+                let ok = |c: Option<u32>| c.is_some_and(|c| built(c as usize));
+                let first = match (ok(left), ok(right)) {
+                    (true, false) => 0,
+                    (false, true) => 1,
+                    _ => (rng.unit() < 0.5) as usize,
+                };
+                // the stub, tried on the preferred side first; the edge is split only for a stub
+                let mut made = None;
+                for k in [first, 1 - first] {
+                    let (cell, normal) = if k == 0 { (left, [-e[1], e[0]]) } else { (right, [e[1], -e[0]]) };
+                    let Some(c) = cell else { continue };
+                    let c = c as usize;
+                    let ps = mesh.pts(c);
+                    let n = ps.len();
+                    let base = add(pa, e, s);
+                    let d = rotate(normal, signed(&fam.stem_q, rng));
+                    let own = |i: usize| mesh.cells[c].ring[i] == a && mesh.cells[c].ring[(i + 1) % n] == b || mesh.cells[c].ring[i] == b && mesh.cells[c].ring[(i + 1) % n] == a || s == 0. && (mesh.cells[c].ring[i] == a || mesh.cells[c].ring[(i + 1) % n] == a);
+                    let far = (0..n).filter(|&i| !own(i)).filter_map(|i| ray_hit(base, d, ps[i], ps[(i + 1) % n])).fold(f64::INFINITY, f64::min);
+                    if !far.is_finite() {
+                        continue;
+                    }
+                    let length = draw(&fam.dead_end_length_q, rng.unit(), true).min(far - TIP);
+                    if !(length >= SHORT + 3.) {
+                        continue;
+                    }
+                    let tip = add(base, d, length);
+                    let from = add(base, d, 1.);
+                    let clear = inside(&ps, tip)
+                        && line_angle(d, e) >= ANGLE
+                        && (0..n).all(|i| own(i) || segment_segment(from, tip, ps[i], ps[(i + 1) % n]) >= NEAR)
+                        && (0..n).all(|i| own(i) || point_segment(tip, ps[i], ps[(i + 1) % n]) >= TIP)
+                        && mesh.spurs.iter().all(|&(x, y)| segment_segment(from, tip, mesh.xy[x as usize], mesh.xy[y as usize]) >= TIP + 1.);
+                    if clear {
+                        made = Some((tip, c));
+                        break;
+                    }
+                }
+                let Some((tip, c)) = made else { continue };
+                let m = if s == 0. { a } else { mesh.split_edge(a, b, add(pa, e, s)) };
+                let t = mesh.xy.len() as u32;
+                mesh.xy.push(tip);
+                mesh.spurs.push((m, t));
+                laid += 1;
+                open += (!built(c)) as usize;
+                progress = true;
+                break;
+            }
+        }
+        if !progress {
+            break;
+        }
+    }
+    (laid, open)
+}
+
+/// Land-use classes of the calibration as static names.
+fn class_name(s: &str) -> &'static str {
+    match s {
+        "residential" => "residential",
+        "commercial" => "commercial",
+        "industrial" => "industrial",
+        "civic" => "civic",
+        "forest" => "forest",
+        "farm" => "farm",
+        "water" => "water",
+        _ => "open",
+    }
+}
+/// Whether blocks of a class are built on (and take dead ends).
+fn built(class: &str) -> bool {
+    matches!(class, "residential" | "commercial" | "industrial" | "civic")
+}
+
+/// One district of a generated town, for the zone map of the observatory.
+pub(crate) struct Zone {
+    pub ring: Vec<Point>,
+    /// Dominant land-use class drawn for the district ("open" for land beyond the town).
+    pub class: &'static str,
+    /// Band of r / R (0, 1, 2) and the mapped town whose 1 km tile gave the fabric.
+    pub band: usize,
+    pub donor: Option<String>,
+    pub blocks: usize,
+}
+
+pub(crate) struct Built {
+    pub fabric: Fabric,
+    /// Ring, land-use class and district of every block of the fabric.
+    pub blocks: Vec<(Vec<Point>, &'static str, usize)>,
+    pub zones: Vec<Zone>,
+}
+
+/// The street network before terrain, with block land use and districts.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Point, radius: f64, rot: f64, blocked: &dyn Fn(Point) -> bool) -> CoreResult<Built> {
+    let mut rng = Rng::new(seed, 17);
+    let mut mesh = Mesh::new(l, crate::atlas_morph::MARGIN + 15., seed);
+    mesh.fork_guard = true;
+    let reach = 2.3 * radius + 500.;
+    let mut ledger: BTreeMap<&'static str, usize> = BTreeMap::new();
+    // 1. arms: the first two leave the centre in opposite directions as one street
+    let k = (fam.arterial_crossings.round().max(2.)) as usize;
+    let mut angles: Vec<f64> = (0..k).map(|i| rot + 2. * PI * (i as f64 + rng.unit() - 0.5) / k as f64).collect();
+    let opposite = (1..k)
+        .min_by(|&a, &b| {
+            let off = |i: usize| ((angles[i] - angles[0] - PI + 3. * PI).rem_euclid(2. * PI) - PI).abs();
+            off(a).total_cmp(&off(b))
+        })
+        .unwrap();
+    angles.swap(1, opposite);
+    let far = 1.6 * l;
+    let first = walk(c0, angles[0], far, fam, &mut rng);
+    let second = walk(c0, angles[1], far, fam, &mut rng);
+    let mut at = 0;
+    let carved = match (mesh.clip(0, c0, &first), mesh.clip(0, c0, &second)) {
+        (Some((keep_a, end_a)), Some((keep_b, end_b))) => {
+            let mut via: Vec<Point> = keep_b.iter().rev().copied().collect();
+            at = via.len();
+            via.push(c0);
+            via.extend(keep_a.iter());
+            mesh.carve(0, end_b, &via, end_a, 2, MIN_DISTRICT)
+        }
+        _ => None,
+    };
+    let (_, _, chain) = match carved {
+        Some(x) => x,
+        None => {
+            at = 0;
+            let (a, b) = (mesh.clip(0, c0, &[add(c0, dir(angles[0]), far)]), mesh.clip(0, c0, &[add(c0, dir(angles[0] + PI), far)]));
+            let (a, b) = (a.ok_or_else(|| bad("no axis"))?.1, b.ok_or_else(|| bad("no axis"))?.1);
+            mesh.carve(0, b, &[c0], a, 2, MIN_DISTRICT).ok_or_else(|| bad("the first main road cannot be laid"))?
+        }
+    };
+    let centre = chain.iter().copied().find(|&n| dist(mesh.xy[n as usize], c0) < 1e-6).unwrap_or(chain[(at + 1).min(chain.len() - 1)]);
+    let centre_at = chain.iter().position(|&n| n == centre).unwrap();
+    let mut arms: Vec<(f64, Vec<u32>)> = vec![(angles[0], chain[centre_at..].to_vec()), (angles[1], chain[..=centre_at].iter().rev().copied().collect())];
+    // the other arms leave the main street at its junctions, spaced by main-road segment lengths
+    for (j, &theta) in angles[2..].iter().enumerate() {
+        let side = if (theta - angles[0]).cos() >= (theta - angles[1]).cos() { 0 } else { 1 };
+        let along: f64 = (0..=j / 2).map(|_| draw(&fam.main_length_q, rng.unit(), true)).sum();
+        let mut start = centre;
+        let mut run = 0.;
+        for i in 0..arms[side].1.len() - 1 {
+            let (a, b) = (arms[side].1[i], arms[side].1[i + 1]);
+            let (pa, pb) = (mesh.xy[a as usize], mesh.xy[b as usize]);
+            let step = dist(pa, pb);
+            if run + step >= along {
+                if mesh.class.contains_key(&Mesh::key(a, b)) {
+                    start = mesh.node_at(a, b, add(pa, sub(pb, pa), (along - run) / step));
+                    if start != a && start != b {
+                        arms[side].1.insert(i + 1, start);
+                    }
+                }
+                break;
+            }
+            run += step;
+        }
+        let p = mesh.xy[start as usize];
+        let Some(c) = mesh.cell_at(add(p, dir(theta), 40.)) else {
+            *ledger.entry("arms_not_laid").or_default() += 1;
+            continue;
+        };
+        let line = walk(p, theta, far, fam, &mut rng);
+        let mut laid = None;
+        if let Some((keep, end)) = mesh.clip(c, p, &line) {
+            laid = mesh.carve(c, End::Node(start), &keep, end, 2, MIN_DISTRICT);
+        }
+        if laid.is_none() {
+            if let Some((_, end)) = mesh.clip(c, p, &[add(p, dir(theta), far)]) {
+                laid = mesh.carve(c, End::Node(start), &[], end, 2, MIN_DISTRICT);
+            }
+        }
+        match laid {
+            Some((_, _, chain)) => arms.push((theta, chain)),
+            None => *ledger.entry("arms_not_laid").or_default() += 1,
+        }
+    }
+    ledger.insert("arms", arms.len());
+    // 2. main roads cut the cells of the arms down to main-road cells of their band
+    // (cell, draw kept by a row, row, finished)
+    let mut queue: Vec<(usize, Option<(f64, f64)>, bool, bool)> = (0..mesh.cells.len()).filter(|&c| mesh.cells[c].alive).map(|c| (c, None, false, false)).collect();
+    let mut districts: Vec<District> = vec![];
+    let mut homes: Vec<(usize, &'static str, usize)> = vec![];
+    while let Some((c, kept, row, last)) = queue.pop() {
+        let ps = mesh.pts(c);
+        let area = shoelace(&ps);
+        let mid = centroid(&ps, area);
+        let x = dist(mid, c0) / radius;
+        let near = if inside(&ps, c0) { 0. } else { (0..ps.len()).map(|i| point_segment(c0, ps[i], ps[(i + 1) % ps.len()])).fold(f64::INFINITY, f64::min) };
+        let outside = near > reach;
+        let b = band_of(x, &cal.bands);
+        let q = fam.main_cell_face_ha_by_band.get(b).filter(|q| !q.is_empty()).unwrap_or(&fam.main_cell_face_ha_q);
+        let (goal, elong) = kept.unwrap_or_else(|| {
+            let g = 1e4 * draw(q, rng.unit(), true);
+            // without measured main-cell shapes a main road only peels
+            (g, if fam.main_cell_elong_q.is_empty() { f64::INFINITY } else { draw(&fam.main_cell_elong_q, rng.unit(), true).max(1.) })
+        });
+        if !last && !outside && area.abs() > SQRT_2 * goal {
+            if let Some((a2, b2, _, strip)) = cut(&mut mesh, c, frame_of(&ps), goal, elong, 1, MIN_DISTRICT, &fam.stem_q, &fam.main_sinuosity_q, &mut rng, row) {
+                *ledger.entry("main_cuts").or_default() += 1;
+                if let Some(want) = strip {
+                    let (s2, o2) = if (mesh.area(a2).abs() - want).abs() <= (mesh.area(b2).abs() - want).abs() { (a2, b2) } else { (b2, a2) };
+                    queue.push((o2, None, row, false));
+                    queue.push((s2, Some((goal, elong)), true, false));
+                    continue;
+                }
+                let off = |k: usize| (mesh.area(k).abs() / goal).ln().abs();
+                let (near, other) = if off(a2) <= off(b2) { (a2, b2) } else { (b2, a2) };
+                queue.push((other, None, row, false));
+                queue.push((near, None, row, off(near) <= SQRT_2.ln()));
+                continue;
+            }
+        }
+        // the cell is a district: a dominant land use for its band, then a donor tile of the band
+        let class = if outside || (blocked(mid) && ps.iter().all(|&p| blocked(p))) {
+            "open"
+        } else {
+            fam.district_use_by_band.get(b).map(|s| s.iter().filter(|x| x.0 != "water").map(|(k, v)| (k.clone(), *v)).collect::<BTreeMap<String, f64>>()).and_then(|s| pick(&s, &mut rng).map(class_name)).unwrap_or("residential")
+        };
+        mesh.cells[c].district = districts.len() as u32;
+        mesh.cells[c].frame = if rng.unit() < fam.axis_alignment.unwrap_or(0.) { rot } else { frame_of(&ps) };
+        districts.push(District { tissue: if class == "open" { crate::atlas_grow::OPEN } else { 0 }, ring: ps, centre: mid, delay: 1. });
+        homes.push((c, class, b));
+    }
+    ledger.insert("districts", districts.len());
+    // 3. blocks, land use, dead ends
+    let mut blocks: Vec<(usize, &'static str, usize)> = vec![];
+    let mut zones: Vec<Zone> = vec![];
+    let (mut dead, mut beyond, mut fours, mut failed) = (0usize, 0usize, 0usize, 0usize);
+    for (d, &(c, class, b)) in homes.iter().enumerate() {
+        let ring = districts[d].ring.clone();
+        if class == "open" || matches!(class, "forest" | "farm" | "water") {
+            blocks.push((c, class, d));
+            zones.push(Zone { ring, class, band: b, donor: None, blocks: 1 });
+            continue;
+        }
+        let pool = &fam.tiles_by_band[b.min(fam.tiles_by_band.len() - 1)];
+        let pool: &Vec<Tile> = if pool.is_empty() { fam.tiles_by_band.iter().find(|x| !x.is_empty()).ok_or_else(|| bad("calibration without tiles"))? } else { pool };
+        // a tile is chosen with weight equal to its share of the district's land use
+        let weight = |t: &Tile| t.landuse.get(class).copied().unwrap_or(0.);
+        let total: f64 = pool.iter().map(weight).sum();
+        let tile = if total > 0. {
+            let mut u = rng.unit() * total;
+            let mut chosen = &pool[pool.len() - 1];
+            for t in pool {
+                let w = weight(t);
+                if u < w {
+                    chosen = t;
+                    break;
+                }
+                u -= w;
+            }
+            chosen
+        } else {
+            &pool[(rng.unit() * pool.len() as f64) as usize % pool.len()]
+        };
+        let alpha = mesh.cells[c].frame;
+        let mut done = vec![];
+        let (t3, t4) = refine(&mut mesh, c, alpha, tile, fam, &mut rng, &mut done, &mut failed);
+        let mix = fam.block_mix.get(class);
+        let mut built_cells = vec![];
+        for &k in &done {
+            let use_ = mix.and_then(|m| pick(m, &mut rng)).map(class_name).unwrap_or(class);
+            if built(use_) {
+                built_cells.push(k);
+            }
+            blocks.push((k, use_, d));
+        }
+        let hectares = shoelace(&districts[d].ring).abs() / 1e4;
+        let count = tile.dead_ends_per_km2 * hectares / 100.;
+        let count = count.floor() as usize + (rng.unit() < count.fract()) as usize;
+        let (m, n) = dead_ends(&mut mesh, &built_cells, count, tile, fam, (t3, t4), &mut rng);
+        dead += m;
+        beyond += n;
+        fours += t4;
+        zones.push(Zone { ring, class, band: b, donor: Some(tile.town.clone()), blocks: done.len() });
+    }
+    ledger.insert("dead_end_streets", dead);
+    ledger.insert("dead_ends_continuing_a_street", beyond);
+    ledger.insert("four_way_continuations", fours);
+    ledger.insert("blocks_left_uncut", failed);
+    ledger.insert("small_faces_joined", join_small_faces(&mut mesh));
+    ledger.insert("sharp_corners_opened", open_sharp_corners(&mut mesh));
+    // 4. no junction-free street longer than 650 m planar (the frozen corridor rule is 800 m)
+    let built_cells: HashMap<usize, bool> = blocks.iter().map(|&(c, u, _)| (c, built(u))).collect();
+    let (laid, open) = corridors(&mut mesh, 650., &|c| built_cells.get(&c).copied().unwrap_or(false), fam, &mut rng);
+    ledger.insert("corridor_access_streets", laid);
+    ledger.insert("corridor_streets_into_unbuilt_land", open);
+    let mut edges: Vec<(usize, usize, u8)> = mesh.class.iter().filter(|x| *x.1 != FRAME).map(|(&(a, b), &class)| (a as usize, b as usize, class)).collect();
+    edges.extend(mesh.spurs.iter().map(|&(a, b)| ((a.min(b)) as usize, (a.max(b)) as usize, 0)));
+    edges.sort();
+    if edges.windows(2).any(|w| (w[0].0, w[0].1) == (w[1].0, w[1].1)) {
+        return Err(bad("duplicate street"));
+    }
+    for &(a, b, _) in &edges {
+        if dist(mesh.xy[a], mesh.xy[b]) < SHORT - 1. {
+            return Err(bad(format!("street n{a}-n{b} shorter than {} m", SHORT - 1.)));
+        }
+    }
+    let blocks = blocks.into_iter().map(|(c, u, d)| (mesh.pts(c), u, d)).collect();
+    Ok(Built { fabric: Fabric { xy: mesh.xy, edges, districts, ledger }, blocks, zones })
+}
+
+/// Generate one fabric city from the compiled calibration table. `name` is the style without its
+/// `fabric-` prefix.
+pub fn generate(name: &str, kind: &str, l: f64, seed: u64, population: u64, grain: f64) -> CoreResult<(serde_json::Value, serde_json::Value)> {
+    generate_with(CALIBRATION, name, kind, l, seed, population, grain)
+}
+
+/// Generate one fabric city as a native `metroflow_city_v1` snapshot and a receipt, from the
+/// calibration table `table` (the compiled one, or a held-out fold).
+pub fn generate_with(table: &str, name: &str, kind: &str, l: f64, seed: u64, population: u64, grain: f64) -> CoreResult<(serde_json::Value, serde_json::Value)> {
+    use crate::atlas_morph::{admit, bridges, clear_point, faces, finish, keep_largest, metrics, perimeter, poly, ring_ids, steep, strip, unit, Edge, Finish, Lot, AMAX};
+    use crate::terrain_validation::{bounds, segment_clear, Region};
+    use serde_json::json;
+    use sha2::{Digest, Sha256};
+    let started = std::time::Instant::now();
+    let cal = calibration(table)?;
+    let fam = cal.families.get(name).ok_or_else(|| bad(format!("unknown fabric style; one of {STYLES:?} without the prefix")))?;
+    if !(1000..=2_000_000).contains(&population) {
+        return Err(bad("population domain"));
+    }
+    if grain != 1. {
+        return Err(bad("the fabric generator is calibrated at grain 1 only"));
+    }
+    if !(fam.density_per_km2 > 0. && fam.face_share_of_mask > 0. && fam.residential_face_share > 0.) {
+        return Err(bad("calibration family without density or land use"));
+    }
+    let digest = format!("{:x}", Sha256::digest(table.as_bytes()));
+    let land = crate::atlas_seed::landscape(kind, l, seed)?;
+    let radius = 1000. * (population as f64 / fam.density_per_km2 / PI).sqrt();
+    let target = match kind {
+        "river" => [0.52 * l, 0.50 * l],
+        "valley" => [0.50 * l, 0.548 * l],
+        "coast" => [0.30 * l, 0.50 * l],
+        "lake" => [0.378 * l, 0.485 * l],
+        _ => [0.5 * l, 0.5 * l],
+    };
+    let c0 = clear_point(&land, l, target, 180.)?;
+    let rot = 2. * PI * unit(seed, [11, 0, 0, 0]);
+    let clear = |p: Point, margin: f64| {
+        let q = [p[0] + 0.01, p[1]];
+        segment_clear(p, q, &land.water, margin) && segment_clear(p, q, &land.protected, margin)
+    };
+    let made = build(&cal, fam, l, seed, c0, radius, rot, &|p| !clear(p, 0.))?;
+    let fabric = made.fabric;
+    let xy = fabric.xy;
+    let mut ledger = [0usize; 4];
+    let mut edges: Vec<Edge> = fabric
+        .edges
+        .iter()
+        .map(|&(a, b, class)| {
+            let state = admit(&land, l, xy[a], xy[b], class);
+            ledger[state as usize] += 1;
+            Edge { a, b, class, state, deck: None }
+        })
+        .collect();
+    let fabric_edges = edges.len();
+    let spans = bridges(&xy, &mut edges, &land, BRIDGE_GAP).map_err(|x| bad(format!("bridges: {x}")))?;
+    let islands = keep_largest(xy.len(), &mut edges);
+    let f = faces(&xy, &edges).map_err(|x| bad(format!("faces: {x}")))?;
+    // footprint metric: travel cost from the centre over the admitted streets
+    let mut near: Vec<Vec<(usize, f64)>> = vec![vec![]; xy.len()];
+    for e in edges.iter().filter(|e| e.state == 0) {
+        let cost = dist(xy[e.a], xy[e.b]) / SPEED[e.class.min(2) as usize];
+        near[e.a].push((e.b, cost));
+        near[e.b].push((e.a, cost));
+    }
+    let origin = (0..xy.len())
+        .filter(|&k| !near[k].is_empty())
+        .min_by(|&a, &b| dist(xy[a], c0).total_cmp(&dist(xy[b], c0)).then(a.cmp(&b)))
+        .ok_or_else(|| bad("no street survives the terrain"))?;
+    let mut cost = vec![f64::INFINITY; xy.len()];
+    let mut heap = std::collections::BinaryHeap::from([std::cmp::Reverse((0u64, origin))]);
+    cost[origin] = 0.;
+    while let Some(std::cmp::Reverse((d, n))) = heap.pop() {
+        if d > (cost[n] * 1000.) as u64 {
+            continue;
+        }
+        for &(m, w) in &near[n] {
+            if cost[n] + w < cost[m] {
+                cost[m] = cost[n] + w;
+                heap.push(std::cmp::Reverse(((cost[m] * 1000.) as u64, m)));
+            }
+        }
+    }
+    let class: HashMap<(usize, usize), u8> = edges.iter().filter(|e| e.state == 0).map(|e| ((e.a.min(e.b), e.a.max(e.b)), e.class)).collect();
+    let mut lots: Vec<Lot> = vec![];
+    let mut lot_class: Vec<&'static str> = vec![];
+    let mut by_class: BTreeMap<&'static str, usize> = BTreeMap::new();
+    let mut no_block = 0usize;
+    for (face, cycle) in f.cycles.iter().enumerate() {
+        if f.area[face] <= 1e-6 {
+            continue;
+        }
+        let simple = strip(cycle);
+        if simple.len() < 3 || simple.len() > 200 || simple.iter().collect::<std::collections::BTreeSet<_>>().len() != simple.len() {
+            continue;
+        }
+        let ps = poly(&xy, &simple);
+        let (area, per) = (shoelace(&ps), perimeter(&ps));
+        if !(LOT_MIN..=AMAX).contains(&area) || 2. * area / per < LOT_WIDTH || steep(&land, &ps) || land.developed_face(&ps).is_err() {
+            continue;
+        }
+        let c = centroid(&ps, area);
+        let Some(&(_, block_class, _)) = made.blocks.iter().find(|b| inside(&b.0, c)) else {
+            no_block += 1;
+            continue;
+        };
+        let front = ring_ids(&simple).map(|(a, b)| class[&(a.min(b), a.max(b))]).max().unwrap_or(0);
+        let d = simple.iter().map(|&n| cost[n]).fold(f64::INFINITY, f64::min);
+        let usage = match block_class {
+            "residential" => "residential",
+            "commercial" | "civic" => "commercial",
+            "industrial" => "industrial",
+            _ => "open_space",
+        };
+        *by_class.entry(block_class).or_default() += 1;
+        lots.push(Lot { face, simple, area, d, usage, front, tier: 0 });
+        lot_class.push(block_class);
+    }
+    // Original buffer rule: housing within 120 m of industry stays empty.
+    let industrial: Vec<Region> = lots
+        .iter()
+        .filter(|x| x.usage == "industrial")
+        .map(|x| {
+            let points = poly(&xy, &x.simple);
+            Region { bounds: bounds(&points), points }
+        })
+        .collect();
+    for x in lots.iter_mut() {
+        if matches!(x.usage, "mixed" | "residential") {
+            let ps = poly(&xy, &x.simple);
+            if (0..ps.len()).any(|k| !segment_clear(ps[k], ps[(k + 1) % ps.len()], &industrial, 120.)) {
+                x.usage = "buffer";
+            }
+        }
+    }
+    // Housing at the family's measured density: residents per hectare of residential block (face
+    // area) = residents per km2 of mask / (100 ha x block share of the mask x residential share of
+    // block area), held at FILL of capacity.
+    let residents_ha = fam.density_per_km2 / (100. * fam.face_share_of_mask * fam.residential_face_share);
+    let housing_ha = residents_ha / FILL;
+    let capacity = move |usage: &str, _tier: u8, area: f64| -> (u64, u64) {
+        let ha = area / 10000.;
+        let (h, j) = match usage {
+            "residential" => (housing_ha, 0.),
+            "mixed" => (housing_ha, 0.65 * 250.),
+            "commercial" => (0., 0.65 * 450.),
+            "industrial" => (0., 0.65 * 140.),
+            _ => (0., 0.),
+        };
+        ((ha * h).floor() as u64, (ha * j).floor() as u64)
+    };
+    let cx = Finish {
+        exits: true,
+        ground_corridor: true,
+        label: format!("fabric:{name}"),
+        kind,
+        seed,
+        population,
+        land: &land,
+        radius,
+        fill: FILL,
+        shortest: 12.6,
+        capacity: &capacity,
+        ledger: vec![("water", ledger[1]), ("protected", ledger[2]), ("grade_or_domain", ledger[3]), ("islands", islands)],
+    };
+    let lot_count = lots.len();
+    let done = finish(&cx, &xy, &mut edges, &f, &mut lots)?;
+    let morphology = metrics(&done.value)?;
+    let failed = crate::atlas_grow::frozen_failures(&morphology);
+    if !failed.is_empty() {
+        let longest = morphology["street"]["max_bridge_free_segment_length_m"].as_f64().unwrap_or(f64::NAN);
+        return Err(bad(format!("fabric city outside frozen checks {failed:?} (longest junction-free surface segment {longest:.0} m)")));
+    }
+    let round = |p: Point| [(p[0] * 10.).round() / 10., (p[1] * 10.).round() / 10.];
+    let zones: Vec<serde_json::Value> = made
+        .zones
+        .iter()
+        .enumerate()
+        .map(|(i, z)| json!({"id": i, "class": z.class, "band": z.band, "donor_town": z.donor, "blocks": z.blocks, "ring": z.ring.iter().map(|&p| round(p)).collect::<Vec<_>>()}))
+        .collect();
+    let receipt = json!({"schema":"metroflow_fabric_city_receipt_v1","identity":done.value["identity"],"style":format!("fabric-{name}"),"terrain":kind,"size_m":l,"seed":seed,
+        "population":population,"rotation_rad":rot,"nominal_radius_m":radius,"centre":c0,
+        "calibration":{"schema":cal.schema,"sha256":digest,"towns":fam.towns,"excluded":cal.excluded,"density_per_km2":fam.density_per_km2,
+            "residents_per_residential_ha":residents_ha,"arms":fam.arterial_crossings},
+        "fabric":fabric.ledger,"fabric_nodes":xy.len(),"fabric_edges":fabric_edges,"blocked":{"water":ledger[1],"protected":ledger[2],"grade_or_domain":ledger[3]},
+        "bridge_spans_found":spans,"island_edges":islands,"developable_faces":lot_count,"developable_faces_by_class":by_class,"faces_in_no_block":no_block,
+        "outside_footprint_edges":done.outside,"exit_sections_kept":{"main":done.exits[0],"corridor_breaks":done.exits[1]},"footprint_faces":done.footprint_faces,"mixed_upgrades":done.upgraded,
+        "nodes":done.nodes,"sections":done.sections,"bridges":done.bridges,"blocks":done.blocks,"registered_portals":done.portals,"backbone_links":done.backbone,"door_rounds":done.rounds,
+        "housing_capacity":done.housing,"job_capacity":done.jobs,"shortest_section_m":morphology["street"]["min_section_length_m"],"design_shortest_section_m":SHORT,"engine_step_s":1.25,
+        "zones":zones,"morphology":morphology,"wall_s":started.elapsed().as_secs_f64(),
+        "scope":"street fabric by subdivision with every morphology number drawn from OpenStreetMap town statistics (aggregates; no mapped geometry is read); distinct research identity; the native snapshot validator accepted the output"});
+    let _ = lot_class;
+    Ok((done.value, receipt))
+}
+
+/// Bridges at least this far apart (m): an engineering prior of the grown generator.
+const BRIDGE_GAP: f64 = 450.;
+/// Share of housing capacity in use: the population prior of the grown generator.
+const FILL: f64 = 0.75;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn draws_interpolate_and_continue_at_the_end_slopes() {
+        let q = [1., 2., 3., 4.];
+        assert!((draw(&q, 0.125, false) - 1.).abs() < 1e-12);
+        assert!((draw(&q, 0.5, false) - 2.5).abs() < 1e-12);
+        assert!((draw(&q, 0., false) - 0.5).abs() < 1e-12);
+        assert!((draw(&q, 1., false) - 4.5).abs() < 1e-12);
+        assert!((draw(&[1., 100.], 0.5, true) - 10.).abs() < 1e-9);
+        let mut last = f64::NEG_INFINITY;
+        for k in 0..=200 {
+            let x = draw(&[3., 3., 7., 20., 21.], k as f64 / 200., true);
+            assert!(x >= last - 1e-12);
+            last = x;
+        }
+    }
+
+    #[test]
+    fn a_peel_leaves_the_drawn_area() {
+        let square = [[0., 0.], [10., 0.], [10., 10.], [0., 10.]];
+        assert!((area_below(&square, [0., 0.], [1., 0.], 3.) - 30.).abs() < 1e-9);
+        assert!((position_for(&square, [0., 0.], [1., 0.], 0., 10., 25.) - 2.5).abs() < 1e-9);
+        let quad = [[0., 0.], [40., -5.], [52., 30.], [-6., 26.]];
+        let axis = unit_of([1., 0.2]);
+        let (lo, hi) = span(&quad, [0., 0.], axis);
+        let t = position_for(&quad, [0., 0.], axis, lo, hi, 600.);
+        assert!((area_below(&quad, [0., 0.], axis, t) - 600.).abs() < 1e-6);
+    }
+
+    #[test]
+    fn a_squared_street_meets_its_sides_square() {
+        // parallel sides: at right angles, whatever the first direction
+        let strip = [[0., 0.], [200., 0.], [200., 60.], [0., 60.]];
+        let (u, _) = squared(&strip, [100., 30.], unit_of([0.3, 1.]));
+        assert!(u[0].abs() < 1e-12 && (u[1] - 1.).abs() < 1e-12);
+        // sides diverging symmetrically by 20 degrees: equal angles with both
+        let (a, b) = (10f64.to_radians(), 60.);
+        let fan = [[0., 0.], [100. * a.cos(), -100. * a.sin()], [100. * a.cos(), b + 100. * a.sin()], [0., b]];
+        let (u, _) = squared(&fan, [50., 30.], [0., 1.]);
+        let (bottom, top) = (sub(fan[1], fan[0]), sub(fan[2], fan[3]));
+        assert!((line_angle(u, bottom) - line_angle(u, top)).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_bend_keeps_the_smallest_corner() {
+        let chord = 100.;
+        let apex = 2. * ((0.5 * chord) / bend_for(chord, 50.)).atan();
+        assert!((apex - ANGLE).abs() < 1e-9);
+        assert_eq!(bend_for(chord, 1.), 0.);
+        assert!((bend_for(chord, 1.25) - 50. * (1.25f64 * 1.25 - 1.).sqrt()).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_moved_junction_changes_the_area_of_its_cells() {
+        let mesh = Mesh::new(100., 0., 1);
+        assert!((mesh.area_with(0, 0, [0., 0.]) - 10_000.).abs() < 1e-9);
+        assert!((mesh.area_with(0, 0, [10., 10.]) - shoelace(&[[10., 10.], [100., 0.], [100., 100.], [0., 100.]]).abs()).abs() < 1e-9);
+    }
+
+    #[test]
+    fn the_compiled_table_holds_every_style() {
+        let cal = calibration(CALIBRATION).unwrap();
+        assert!(cal.excluded.is_empty());
+        for style in STYLES {
+            let f = &cal.families[style.trim_start_matches("fabric-")];
+            assert!(f.density_per_km2 > 0. && f.towns.len() >= 10, "{style}");
+            assert_eq!(f.tiles_by_band.len(), 3);
+            assert!(f.tiles_by_band.iter().all(|b| !b.is_empty()));
+            assert!(!f.dead_end_length_q.is_empty() && !f.main_cell_elong_q.is_empty());
+        }
+    }
+
+    /// Every style on flat land: the frozen gate passes (generate refuses otherwise), no face is
+    /// smaller than the smallest block, zones cover the developed blocks, and the receipt names
+    /// the compiled table.
+    #[test]
+    fn every_fabric_style_yields_an_accepted_city() {
+        use sha2::{Digest, Sha256};
+        for style in STYLES {
+            let name = style.trim_start_matches("fabric-");
+            let (city, receipt) = generate(name, "flat", 12_000., 11, 100_000, 1.).unwrap_or_else(|e| panic!("{style}: {e:?}"));
+            let small = city["blocks"].as_array().unwrap().iter().filter(|b| b["area_m2"].as_f64().unwrap() < MIN_BLOCK).count();
+            assert_eq!(small, 0, "{style}: faces under {MIN_BLOCK} m2");
+            assert!(!receipt["zones"].as_array().unwrap().is_empty());
+            assert_eq!(receipt["calibration"]["sha256"].as_str().unwrap(), format!("{:x}", Sha256::digest(CALIBRATION.as_bytes())));
+        }
+    }
+
+    /// A table without one town is another calibration: the same seed makes another city, and
+    /// its receipt records the town left out.
+    #[test]
+    fn a_held_out_table_makes_another_city() {
+        let mut v: serde_json::Value = serde_json::from_str(CALIBRATION).unwrap();
+        let town = v["families"]["compact"]["towns"][0].as_str().unwrap().to_string();
+        for band in v["families"]["compact"]["tiles_by_band"].as_array_mut().unwrap() {
+            band.as_array_mut().unwrap().retain(|t| t["town"] != town.as_str());
+        }
+        v["excluded"] = serde_json::json!([town]);
+        let other = serde_json::to_string(&v).unwrap();
+        let (a, _) = generate_with(CALIBRATION, "compact", "flat", 12_000., 11, 100_000, 1.).unwrap();
+        let (b, rb) = generate_with(&other, "compact", "flat", 12_000., 11, 100_000, 1.).unwrap();
+        assert_ne!(a["identity"], b["identity"]);
+        assert_eq!(rb["calibration"]["excluded"][0].as_str(), Some(town.as_str()));
+    }
+}

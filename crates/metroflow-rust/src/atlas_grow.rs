@@ -32,15 +32,15 @@ use std::f64::consts::PI;
 /// (`split_edge`), so a street can end up to 0.85 m shorter than laid.
 pub(crate) const SHORT: f64 = 13.5;
 /// A chord end closer than this to an existing junction joins it (m).
-const SNAP: f64 = 16.;
+pub(crate) const SNAP: f64 = 16.;
 /// Smallest distance between a new street and a junction it does not use (m).
-const NEAR: f64 = 9.;
+pub(crate) const NEAR: f64 = 9.;
 /// Smallest distance between the tip of a dead end and the streets of its block (m).
-const TIP: f64 = 13.;
+pub(crate) const TIP: f64 = 13.;
 /// Smallest angle between a new street and the street it meets.
-const ANGLE: f64 = 30. * PI / 180.;
+pub(crate) const ANGLE: f64 = 30. * PI / 180.;
 /// Street class of the frame of the domain: not a street.
-const FRAME: u8 = 9;
+pub(crate) const FRAME: u8 = 9;
 
 pub(crate) struct Rng(u64);
 impl Rng {
@@ -66,37 +66,37 @@ impl Rng {
     }
 }
 
-fn sub(a: Point, b: Point) -> Point {
+pub(crate) fn sub(a: Point, b: Point) -> Point {
     [a[0] - b[0], a[1] - b[1]]
 }
-fn add(a: Point, b: Point, t: f64) -> Point {
+pub(crate) fn add(a: Point, b: Point, t: f64) -> Point {
     [a[0] + t * b[0], a[1] + t * b[1]]
 }
-fn dot(a: Point, b: Point) -> f64 {
+pub(crate) fn dot(a: Point, b: Point) -> f64 {
     a[0] * b[0] + a[1] * b[1]
 }
-fn cross(a: Point, b: Point) -> f64 {
+pub(crate) fn cross(a: Point, b: Point) -> f64 {
     a[0] * b[1] - a[1] * b[0]
 }
-fn dir(angle: f64) -> Point {
+pub(crate) fn dir(angle: f64) -> Point {
     [angle.cos(), angle.sin()]
 }
-fn unit_of(v: Point) -> Point {
+pub(crate) fn unit_of(v: Point) -> Point {
     let n = v[0].hypot(v[1]);
     [v[0] / n, v[1] / n]
 }
-fn point_segment(p: Point, a: Point, b: Point) -> f64 {
+pub(crate) fn point_segment(p: Point, a: Point, b: Point) -> f64 {
     let ab = sub(b, a);
     let t = (dot(sub(p, a), ab) / dot(ab, ab)).clamp(0., 1.);
     dist(p, add(a, ab, t))
 }
-fn segment_segment(a: Point, b: Point, c: Point, d: Point) -> f64 {
+pub(crate) fn segment_segment(a: Point, b: Point, c: Point, d: Point) -> f64 {
     if crossing(a, b, c, d).is_some() {
         return 0.;
     }
     point_segment(a, c, d).min(point_segment(b, c, d)).min(point_segment(c, a, b)).min(point_segment(d, a, b))
 }
-fn inside(ps: &[Point], p: Point) -> bool {
+pub(crate) fn inside(ps: &[Point], p: Point) -> bool {
     let mut odd = false;
     for k in 0..ps.len() {
         let (a, b) = (ps[k], ps[(k + 1) % ps.len()]);
@@ -107,14 +107,14 @@ fn inside(ps: &[Point], p: Point) -> bool {
     odd
 }
 /// Angle between two directions as lines (0 to pi/2).
-fn line_angle(u: Point, v: Point) -> f64 {
+pub(crate) fn line_angle(u: Point, v: Point) -> f64 {
     let (u, v) = (unit_of(u), unit_of(v));
     cross(u, v).abs().atan2(dot(u, v).abs())
 }
 
 /// One end of a new street: an existing junction, or a point on the edge (a, b) of the face.
 #[derive(Clone, Copy)]
-enum End {
+pub(crate) enum End {
     Node(u32),
     Edge(u32, u32, Point),
 }
@@ -136,22 +136,31 @@ pub(crate) struct Mesh {
     pub xy: Vec<Point>,
     pub cells: Vec<Cell>,
     /// Cell on the left of every directed ring edge.
-    left: HashMap<(u32, u32), u32>,
+    pub(crate) left: HashMap<(u32, u32), u32>,
     /// Class of every undirected edge (smaller index first).
     pub class: BTreeMap<(u32, u32), u8>,
     /// Dead-end streets: (junction, tip).
     pub spurs: Vec<(u32, u32)>,
     /// Neighbours of every node over the classed edges (dead ends are not in it).
-    adj: Vec<Vec<u32>>,
+    pub(crate) adj: Vec<Vec<u32>>,
     /// Probability that a new junction on an existing street pulls that street into a fork.
-    kink: f64,
+    pub(crate) kink: f64,
     seed: u64,
+    /// A fork also keeps `ANGLE` at the far ends of the two halves it moves, between each moved
+    /// half and the other streets there (or loses no angle where one was smaller already), and
+    /// keeps the cells that hold the junction at `MIN_BLOCK` or more (likewise).
+    /// Off for this generator; the fabric generator (atlas_fabric) sets it.
+    pub(crate) fork_guard: bool,
+    /// Through deflections (degrees, a quantile function) that forks draw from: the junction
+    /// moves along the new street until the crossed street turns by the drawn angle. Empty for
+    /// this generator, whose forks move by a share of the shorter half.
+    pub(crate) fork_deflection: Vec<f64>,
 }
 
 impl Mesh {
     pub(crate) fn new(l: f64, inset: f64, seed: u64) -> Self {
         let xy = vec![[inset, inset], [l - inset, inset], [l - inset, l - inset], [inset, l - inset]];
-        let mut m = Mesh { xy, cells: vec![], left: HashMap::new(), class: BTreeMap::new(), spurs: vec![], adj: vec![], kink: 0., seed };
+        let mut m = Mesh { xy, cells: vec![], left: HashMap::new(), class: BTreeMap::new(), spurs: vec![], adj: vec![], kink: 0., seed, fork_guard: false, fork_deflection: vec![] };
         m.cells.push(Cell { ring: vec![0, 1, 2, 3], alive: true, district: u32::MAX, frame: 0., factor: 1. });
         for k in 0..4u32 {
             m.left.insert((k, (k + 1) % 4), 0);
@@ -160,7 +169,7 @@ impl Mesh {
         }
         m
     }
-    fn link(&mut self, a: u32, b: u32) {
+    pub(crate) fn link(&mut self, a: u32, b: u32) {
         if self.adj.len() < self.xy.len() {
             self.adj.resize(self.xy.len(), vec![]);
         }
@@ -169,7 +178,7 @@ impl Mesh {
     }
     /// Streets that end on the ring of cell `c` from outside: ring position of the junction,
     /// direction of the street continued into the cell, class of the street.
-    fn stems(&self, c: usize) -> Vec<(usize, Point, u8)> {
+    pub(crate) fn stems(&self, c: usize) -> Vec<(usize, Point, u8)> {
         let ring = &self.cells[c].ring;
         let n = ring.len();
         let mut out = vec![];
@@ -197,12 +206,12 @@ impl Mesh {
         let a = shoelace(&ps);
         centroid(&ps, a)
     }
-    fn key(a: u32, b: u32) -> (u32, u32) {
+    pub(crate) fn key(a: u32, b: u32) -> (u32, u32) {
         (a.min(b), a.max(b))
     }
     /// New node on the edge (a, b), displaced by at most 0.3 m so that no three consecutive
     /// boundary nodes are exactly collinear and equally spaced (the door search needs that).
-    fn split_edge(&mut self, a: u32, b: u32, p: Point) -> u32 {
+    pub(crate) fn split_edge(&mut self, a: u32, b: u32, p: Point) -> u32 {
         let m = self.xy.len() as u32;
         let h = |salt: i64| crate::atlas_morph::unit(self.seed, [91, salt, (p[0] * 16.) as i64, (p[1] * 16.) as i64]) - 0.5;
         self.xy.push([p[0] + 0.6 * h(1), p[1] + 0.6 * h(2)]);
@@ -224,14 +233,14 @@ impl Mesh {
         }
         m
     }
-    fn end_point(&self, e: End) -> Point {
+    pub(crate) fn end_point(&self, e: End) -> Point {
         match e {
             End::Node(n) => self.xy[n as usize],
             End::Edge(_, _, p) => p,
         }
     }
     /// Whether the street from -> via -> to may be cut into cell `c`.
-    fn admissible(&self, c: usize, from: End, via: &[Point], to: End, min_area: f64) -> bool {
+    pub(crate) fn admissible(&self, c: usize, from: End, via: &[Point], to: End, min_area: f64) -> bool {
         let ring = &self.cells[c].ring;
         let ps = self.pts(c);
         let n = ring.len();
@@ -319,7 +328,7 @@ impl Mesh {
         true
     }
     /// Ring of cell `c` as points with the two ends in place, and the positions of the ends.
-    fn tentative(&self, c: usize, from: End, to: End) -> Option<(Vec<Point>, usize, usize)> {
+    pub(crate) fn tentative(&self, c: usize, from: End, to: End) -> Option<(Vec<Point>, usize, usize)> {
         let ring = &self.cells[c].ring;
         let n = ring.len();
         let mut q: Vec<(Point, u8)> = Vec::with_capacity(n + 2);
@@ -353,7 +362,7 @@ impl Mesh {
     }
     /// Cut the street from -> via -> to into cell `c`. Returns the two new cells and the chain
     /// of node indices from `from` to `to`. The caller has checked `admissible`.
-    fn commit(&mut self, c: usize, from: End, via: &[Point], to: End, class: u8) -> (usize, usize, Vec<u32>) {
+    pub(crate) fn commit(&mut self, c: usize, from: End, via: &[Point], to: End, class: u8) -> (usize, usize, Vec<u32>) {
         let mut ends = [0u32; 2];
         let mut fresh = [false; 2];
         let mut first: Option<(u32, u32, u32)> = None;
@@ -430,7 +439,7 @@ impl Mesh {
     /// the ring stays clear, both halves stay at least `SHORT` long and the dead ends of the
     /// cell keep their clearance (`dead_ends_clear`): those already laid, and the one about to be
     /// laid from `m` through the points `planned` (empty when the new street is not a dead end).
-    fn fork(&mut self, c: usize, m: u32, toward: Point, probability: f64, planned: &[Point]) {
+    pub(crate) fn fork(&mut self, c: usize, m: u32, toward: Point, probability: f64, planned: &[Point]) {
         let p = self.xy[m as usize];
         let h = |salt: i64| crate::atlas_morph::unit(self.seed, [salt, (p[0] * 16.) as i64, (p[1] * 16.) as i64, 0]);
         let nb = self.adj[m as usize].clone();
@@ -438,7 +447,23 @@ impl Mesh {
             return;
         }
         let short = nb.iter().map(|&q| dist(p, self.xy[q as usize])).fold(f64::INFINITY, f64::min);
-        let delta = ((0.08 + 0.14 * h(94)) * short.min(55.)).min(dist(p, toward) - SHORT - 2.);
+        let delta = if self.fork_deflection.is_empty() {
+            ((0.08 + 0.14 * h(94)) * short.min(55.)).min(dist(p, toward) - SHORT - 2.)
+        } else {
+            // a move by d along the new street turns the crossed street by atan(d/s1) + atan(d/s2)
+            let theta = crate::atlas_fabric::draw(&self.fork_deflection, h(94), false).to_radians();
+            let (s1, s2) = (dist(p, self.xy[nb[0] as usize]), dist(p, self.xy[nb[1] as usize]));
+            let (mut lo, mut hi) = (0., short);
+            for _ in 0..40 {
+                let mid = 0.5 * (lo + hi);
+                if (mid / s1).atan() + (mid / s2).atan() < theta {
+                    lo = mid;
+                } else {
+                    hi = mid;
+                }
+            }
+            (0.5 * (lo + hi)).min(dist(p, toward) - SHORT - 2.)
+        };
         if delta < 1.5 {
             return;
         }
@@ -456,7 +481,8 @@ impl Mesh {
             })
             && line_angle(sub(a, q), sub(toward, q)) >= ANGLE
             && line_angle(sub(b, q), sub(toward, q)) >= ANGLE
-            && self.dead_ends_clear(&ps, [nb[0], nb[1]], p, q, planned);
+            && self.dead_ends_clear(&ps, [nb[0], nb[1]], p, q, planned)
+            && (!self.fork_guard || self.far_ends_clear(m, [nb[0], nb[1]], p, q));
         if !clear {
             return;
         }
@@ -464,9 +490,16 @@ impl Mesh {
         let mut cells: Vec<u32> = [(m, nb[0]), (nb[0], m), (m, nb[1]), (nb[1], m)].iter().filter_map(|k| self.left.get(k).copied()).collect();
         cells.sort_unstable();
         cells.dedup();
-        if cells.into_iter().all(|x| self.simple_with(x as usize, m, q)) {
+        // with the guard, no cell that holds the junction falls below MIN_BLOCK (or loses area
+        // where it was smaller already)
+        if cells.into_iter().all(|x| self.simple_with(x as usize, m, q) && (!self.fork_guard || self.area_with(x as usize, m, q) >= MIN_BLOCK.min(self.area(x as usize).abs()))) {
             self.xy[m as usize] = q;
         }
+    }
+    /// Area of cell `c` with node `m` moved to `q`.
+    pub(crate) fn area_with(&self, c: usize, m: u32, q: Point) -> f64 {
+        let ps: Vec<Point> = self.cells[c].ring.iter().map(|&n| if n == m { q } else { self.xy[n as usize] }).collect();
+        shoelace(&ps).abs()
     }
     /// Whether the dead ends of the cell with ring `ps` keep the clearance they were laid with
     /// when the junction between the streets that end at `ends` moves from `p` to `q`: every
@@ -477,7 +510,7 @@ impl Mesh {
     /// the junction with its first piece (the caller tests the angles there); its later pieces
     /// and its tip are held to the same rules. The dead ends of the neighbouring cell need no
     /// test: the halves move away from them.
-    fn dead_ends_clear(&self, ps: &[Point], ends: [u32; 2], p: Point, q: Point, planned: &[Point]) -> bool {
+    pub(crate) fn dead_ends_clear(&self, ps: &[Point], ends: [u32; 2], p: Point, q: Point, planned: &[Point]) -> bool {
         let (a, b) = (self.xy[ends[0] as usize], self.xy[ends[1] as usize]);
         let lo = [a[0].min(b[0]).min(q[0]) - TIP, a[1].min(b[1]).min(q[1]) - TIP];
         let hi = [a[0].max(b[0]).max(q[0]) + TIP, a[1].max(b[1]).max(q[1]) + TIP];
@@ -509,9 +542,23 @@ impl Mesh {
             })
         })
     }
+    /// Whether, when junction `m` moves from `p` to `q`, each moved half keeps `ANGLE` at its far
+    /// end `r` to every other street there (classed streets and dead ends), or loses no angle
+    /// where it was smaller before the move.
+    pub(crate) fn far_ends_clear(&self, m: u32, ends: [u32; 2], p: Point, q: Point) -> bool {
+        ends.iter().all(|&r| {
+            let h = self.xy[r as usize];
+            let others = self.adj[r as usize].iter().copied().filter(|&s| s != m).chain(self.spurs.iter().filter(|x| x.0 == r).map(|x| x.1)).chain(self.spurs.iter().filter(|x| x.1 == r).map(|x| x.0));
+            others.into_iter().all(|s| {
+                let o = sub(self.xy[s as usize], h);
+                let (now, then) = (line_angle(sub(q, h), o), line_angle(sub(p, h), o));
+                now >= ANGLE.min(then)
+            })
+        })
+    }
     /// Whether the ring of cell `c` stays simple, with every vertex at least 1 m from the
     /// edges it is not on, when node `m` moves to `q`.
-    fn simple_with(&self, c: usize, m: u32, q: Point) -> bool {
+    pub(crate) fn simple_with(&self, c: usize, m: u32, q: Point) -> bool {
         let ring = &self.cells[c].ring;
         let ps: Vec<Point> = ring.iter().map(|&k| if k == m { q } else { self.xy[k as usize] }).collect();
         let n = ps.len();
@@ -534,7 +581,7 @@ impl Mesh {
         true
     }
     /// Try the street; `None` leaves the mesh untouched.
-    fn carve(&mut self, c: usize, from: End, via: &[Point], to: End, class: u8, min_area: f64) -> Option<(usize, usize, Vec<u32>)> {
+    pub(crate) fn carve(&mut self, c: usize, from: End, via: &[Point], to: End, class: u8, min_area: f64) -> Option<(usize, usize, Vec<u32>)> {
         if self.admissible(c, from, via, to, min_area) {
             Some(self.commit(c, from, via, to, class))
         } else {
@@ -544,8 +591,8 @@ impl Mesh {
 }
 
 /// Smallest face a street may leave (m2).
-const MIN_BLOCK: f64 = 520.;
-const MIN_DISTRICT: f64 = 12_000.;
+pub(crate) const MIN_BLOCK: f64 = 520.;
+pub(crate) const MIN_DISTRICT: f64 = 12_000.;
 
 /// Rule of one tissue: the fabric of a neighbourhood.
 #[derive(Clone, Copy)]
@@ -595,12 +642,12 @@ pub(crate) struct District {
     pub delay: f64,
 }
 
-fn rotate(v: Point, angle: f64) -> Point {
+pub(crate) fn rotate(v: Point, angle: f64) -> Point {
     let (s, c) = angle.sin_cos();
     [v[0] * c - v[1] * s, v[0] * s + v[1] * c]
 }
 /// Dominant edge direction of a polygon modulo a quarter turn (four-fold mean of its sides).
-fn frame_of(ps: &[Point]) -> f64 {
+pub(crate) fn frame_of(ps: &[Point]) -> f64 {
     let (mut re, mut im) = (0., 0.);
     for k in 0..ps.len() {
         let e = sub(ps[(k + 1) % ps.len()], ps[k]);
@@ -611,7 +658,7 @@ fn frame_of(ps: &[Point]) -> f64 {
     im.atan2(re) / 4.
 }
 /// Extents of a polygon along the axes of a frame through `origin`: (u0, u1, v0, v1).
-fn extents(ps: &[Point], origin: Point, alpha: f64) -> [f64; 4] {
+pub(crate) fn extents(ps: &[Point], origin: Point, alpha: f64) -> [f64; 4] {
     let (e1, e2) = (dir(alpha), dir(alpha + PI / 2.));
     let mut x = [f64::INFINITY, f64::NEG_INFINITY, f64::INFINITY, f64::NEG_INFINITY];
     for &p in ps {
@@ -621,7 +668,7 @@ fn extents(ps: &[Point], origin: Point, alpha: f64) -> [f64; 4] {
     x
 }
 /// Distance along the ray (o, d) to the segment (a, b), if it is hit.
-fn ray_hit(o: Point, d: Point, a: Point, b: Point) -> Option<f64> {
+pub(crate) fn ray_hit(o: Point, d: Point, a: Point, b: Point) -> Option<f64> {
     let e = sub(b, a);
     let den = cross(d, e);
     if den.abs() < 1e-12 {
@@ -634,7 +681,7 @@ fn ray_hit(o: Point, d: Point, a: Point, b: Point) -> Option<f64> {
 
 impl Mesh {
     /// End of a street that reaches ring edge `i` of cell `c` at point `p`.
-    fn end_on(&self, c: usize, i: usize, p: Point, snap: f64) -> End {
+    pub(crate) fn end_on(&self, c: usize, i: usize, p: Point, snap: f64) -> End {
         let ring = &self.cells[c].ring;
         let (a, b) = (ring[i], ring[(i + 1) % ring.len()]);
         let (da, db) = (dist(p, self.xy[a as usize]), dist(p, self.xy[b as usize]));
@@ -648,7 +695,7 @@ impl Mesh {
     }
     /// Cut cell `c` by the line through `o` with direction `u`; `pieces` > 1 bends the street.
     #[allow(clippy::too_many_arguments)]
-    fn slice(&mut self, c: usize, o: Point, u: Point, class: u8, offset: f64, pieces: usize, min_area: f64, snap: f64, rng: &mut Rng) -> Option<(usize, usize, Vec<u32>)> {
+    pub(crate) fn slice(&mut self, c: usize, o: Point, u: Point, class: u8, offset: f64, pieces: usize, min_area: f64, snap: f64, rng: &mut Rng) -> Option<(usize, usize, Vec<u32>)> {
         let ps = self.pts(c);
         let n = ps.len();
         let mut hits: Vec<(f64, usize, Point)> = vec![];
@@ -948,7 +995,7 @@ impl Mesh {
     /// Corridor rule: no junction-free street of the fabric is longer than `corridor` (m). A
     /// longer chain gets a junction near its middle and a short access street into each of
     /// the two cells beside it, where one fits. Returns the access streets laid.
-    fn corridors(&mut self, corridor: f64, rng: &mut Rng) -> usize {
+    pub(crate) fn corridors(&mut self, corridor: f64, rng: &mut Rng) -> usize {
         let mut laid = 0;
         for _ in 0..4 {
             let mut degree = vec![0usize; self.xy.len()];
@@ -1061,7 +1108,7 @@ impl Mesh {
         laid
     }
     /// Node of a main road at point `p` of its edge (a, b): an end of the edge when near, else new.
-    fn node_at(&mut self, a: u32, b: u32, p: Point) -> u32 {
+    pub(crate) fn node_at(&mut self, a: u32, b: u32, p: Point) -> u32 {
         if dist(p, self.xy[a as usize]) < 1.5 * SNAP {
             a
         } else if dist(p, self.xy[b as usize]) < 1.5 * SNAP {
@@ -1071,16 +1118,16 @@ impl Mesh {
         }
     }
     /// Alive cell whose ring holds both nodes.
-    fn cell_with(&self, a: u32, b: u32) -> Option<usize> {
+    pub(crate) fn cell_with(&self, a: u32, b: u32) -> Option<usize> {
         (0..self.cells.len()).find(|&c| self.cells[c].alive && self.cells[c].ring.contains(&a) && self.cells[c].ring.contains(&b))
     }
     /// Alive cell that contains the point.
-    fn cell_at(&self, p: Point) -> Option<usize> {
+    pub(crate) fn cell_at(&self, p: Point) -> Option<usize> {
         (0..self.cells.len()).find(|&c| self.cells[c].alive && inside(&self.pts(c), p))
     }
     /// First ring edge of cell `c` crossed by the polyline that starts at `start` (a vertex of the
     /// ring or a point inside): the points kept before the crossing and the end on the ring.
-    fn clip(&self, c: usize, start: Point, line: &[Point]) -> Option<(Vec<Point>, End)> {
+    pub(crate) fn clip(&self, c: usize, start: Point, line: &[Point]) -> Option<(Vec<Point>, End)> {
         let ps = self.pts(c);
         let n = ps.len();
         let mut kept: Vec<Point> = vec![];
@@ -1603,14 +1650,14 @@ const FROZEN: [&str; 10] = [
 ];
 /// Frozen checks that the morphology of a city does not pass: a check that is false, missing or
 /// anything but `true` fails.
-fn frozen_failures(morphology: &serde_json::Value) -> Vec<&'static str> {
+pub(crate) fn frozen_failures(morphology: &serde_json::Value) -> Vec<&'static str> {
     FROZEN.iter().copied().filter(|k| morphology["checks"][*k] != serde_json::Value::Bool(true)).collect()
 }
 /// Smallest developable block (m2) and smallest mean width (m) of the grown fabric.
-const LOT_MIN: f64 = 600.;
-const LOT_WIDTH: f64 = 9.;
+pub(crate) const LOT_MIN: f64 = 600.;
+pub(crate) const LOT_WIDTH: f64 = 9.;
 /// Relative speed of local, collector and arterial streets in the footprint metric.
-const SPEED: [f64; 3] = [1., 1.25, 1.6];
+pub(crate) const SPEED: [f64; 3] = [1., 1.25, 1.6];
 
 /// Generate one grown city as a native `metroflow_city_v1` snapshot and a receipt.
 /// `name` is the style without its `patch-` prefix.
@@ -1763,6 +1810,7 @@ pub fn generate(name: &str, kind: &str, l: f64, seed: u64, population: u64, grai
     };
     let cx = Finish {
         exits: true,
+        ground_corridor: false,
         label: format!("grown:{name}"),
         kind,
         seed,
