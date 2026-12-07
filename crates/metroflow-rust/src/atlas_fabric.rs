@@ -22,12 +22,15 @@
 //!    junction along the new street so that the street it meets turns by a through deflection
 //!    drawn from the family (the drawn deflections hold the straight-through forks, so every fork
 //!    draws one);
-//! 4. blocks: a cell is cut until it is no larger than a block area drawn from the tile (the cut
-//!    stops at the geometric middle of the octave around the draw); a cut peels a block of the
-//!    drawn area across the long side of the cell, or, where the cell is wider than the long side
-//!    of a block of the drawn area and an elongation drawn from the tile, first lays a street
-//!    along the long side that far in: a row, which keeps the draw until its block is peeled and
-//!    is then only peeled further (a row of blocks of drawn areas); a
+//! 4. blocks: a cell is planned as a row of blocks whose areas are successive draws from the
+//!    tile, as many as bring their sum closest (in ratio) to the cell's area, scaled to fill it;
+//!    one block: the cell is a block. Where the cell is wider than the long side of a block of the
+//!    first area and an elongation drawn from the tile, a street is first laid along the long
+//!    side that far in: a row, planned the same way from that first block, and only peeled; else
+//!    the first planned block is peeled across the long side of the cell. After every cut the
+//!    planned blocks are dealt to the two pieces, to the peeled piece as many as come closest (in
+//!    ratio) to its area, each share scaled to its piece, so a row ends on a planned block and
+//!    never on a leftover; a
 //!    street that ends on the cell is continued instead (a four-way junction) while the
 //!    district's share of four-way junctions is below the tile's; every street is squared to the
 //!    two sides it crosses, then deviates by a drawn stem angle and bends to a drawn sinuosity;
@@ -49,7 +52,7 @@
 //! the PRD, which every emitted city passes. Also declared: the reach of the town, 2.3 R + 500 m,
 //! beyond which cells stay open land; arm bearings spread uniformly within k equal sectors; the
 //! octave (a factor of sqrt 2) within which a cut piece or a continued street counts as the drawn
-//! block; five tries for each dead end; and the family's axis alignment (the share of its tiles
+//! block where a street is continued; five tries for each dead end; and the family's axis alignment (the share of its tiles
 //! whose street axis follows the town's) used as the probability that a district takes the
 //! town's axis.
 use crate::{
@@ -171,20 +174,22 @@ pub(crate) fn calibration(text: &str) -> CoreResult<Calibration> {
     Ok(c)
 }
 
-/// A tile with every empty list replaced by the family's; true where one was replaced.
+/// A tile with every empty list replaced by the family's; true where a list the tile draws from
+/// was replaced (dead-end lengths are drawn only where the tile has dead ends).
 fn completed(t: &Tile, fam: &Family) -> (Tile, bool) {
     let mut t = t.clone();
     let mut filled = false;
-    for (mine, family) in [
-        (&mut t.face_q, &fam.face_q),
-        (&mut t.face_elong_q, &fam.face_elong_q),
-        (&mut t.stem_q, &fam.stem_q),
-        (&mut t.sinuosity_q, &fam.sinuosity_q),
-        (&mut t.dead_end_length_q, &fam.dead_end_length_q),
+    let dead_ends = t.dead_ends_per_km2 > 0.;
+    for (mine, family, drawn) in [
+        (&mut t.face_q, &fam.face_q, true),
+        (&mut t.face_elong_q, &fam.face_elong_q, true),
+        (&mut t.stem_q, &fam.stem_q, true),
+        (&mut t.sinuosity_q, &fam.sinuosity_q, true),
+        (&mut t.dead_end_length_q, &fam.dead_end_length_q, dead_ends),
     ] {
         if mine.is_empty() {
             mine.clone_from(family);
-            filled = true;
+            filled |= drawn;
         }
     }
     (t, filled)
@@ -390,10 +395,11 @@ fn span(ps: &[Point], o: Point, axis: Point) -> (f64, f64) {
 /// angle drawn from `stem_q` (degrees) and bends to a sinuosity drawn from `sin_q`; the squared
 /// street unbent is the fallback, then the other end, then a halving (across a row, along the long
 /// side elsewhere).
+/// With `exact`, the drawn area is peeled even where it is half the cell or more (a planned row).
 /// Returns the two new cells, the chain of the street and, for a new row, its intended area.
 #[allow(clippy::too_many_arguments)]
 fn cut(
-    mesh: &mut Mesh, c: usize, alpha: f64, target: f64, elong: f64, class: u8, min_area: f64, stem_q: &[f64], sin_q: &[f64], rng: &mut Rng, peel_only: bool,
+    mesh: &mut Mesh, c: usize, alpha: f64, target: f64, elong: f64, class: u8, min_area: f64, stem_q: &[f64], sin_q: &[f64], rng: &mut Rng, peel_only: bool, exact: bool,
 ) -> Option<(usize, usize, Vec<u32>, Option<f64>)> {
     let ps = mesh.pts(c);
     let signed_area = shoelace(&ps);
@@ -410,7 +416,7 @@ fn cut(
         let strip = (area * deep / width).min(0.5 * area);
         tries.push((long_dir, if rng.unit() < 0.5 { strip } else { area - strip }, true));
     }
-    if target >= 0.5 * area {
+    if target >= 0.5 * area && !exact {
         tries.push((across, 0.5 * area, false));
     } else {
         // from either end, the other end next
@@ -473,6 +479,49 @@ fn continue_stem(mesh: &mut Mesh, c: usize, target: f64, class: u8, min_area: f6
     mesh.slice(c, ps[i], d, class, offset, 2, min_area, SNAP, rng).or_else(|| mesh.slice(c, ps[i], d, class, 0., 2, min_area, SNAP, rng))
 }
 
+/// Areas of the blocks of a row of area `area`: successive draws from `q`, the first `first`, as
+/// many as bring their sum closest in ratio to the area, scaled to fill it.
+fn plan_row(area: f64, first: f64, q: &[f64], rng: &mut Rng) -> Vec<f64> {
+    let mut ts = vec![first];
+    let mut sum = first;
+    let mut best = ((first / area).ln().abs(), 1usize);
+    while sum < area {
+        let t = draw(q, rng.unit(), true);
+        if !(t > 0.) {
+            break;
+        }
+        ts.push(t);
+        sum += t;
+        let off = (sum / area).ln().abs();
+        if off < best.0 {
+            best = (off, ts.len());
+        }
+    }
+    ts.truncate(best.1);
+    let f = area / ts.iter().sum::<f64>();
+    ts.iter().map(|t| t * f).collect()
+}
+
+/// The planned blocks of a cut cell dealt to its pieces: to the peeled piece the first ones, as
+/// many as come closest in ratio to its area (one at least, and one at least left), the rest to
+/// the other piece; each share scaled to its piece.
+fn deal(plan: &[f64], peeled: f64, other: f64) -> (Vec<f64>, Vec<f64>) {
+    let mut best = (f64::INFINITY, 1usize);
+    let mut sum = 0.;
+    for j in 1..plan.len() {
+        sum += plan[j - 1];
+        let off = (sum / peeled).ln().abs();
+        if off < best.0 {
+            best = (off, j);
+        }
+    }
+    let scaled = |v: &[f64], a: f64| {
+        let s: f64 = v.iter().sum();
+        v.iter().map(|x| x * a / s).collect::<Vec<f64>>()
+    };
+    (scaled(&plan[..best.1], peeled), scaled(&plan[best.1..], other))
+}
+
 /// Cut one district down to blocks from the statistics of its donor tile. Finished cells are
 /// pushed to `done`. Returns the junctions made: (three-way, four-way).
 fn refine(mesh: &mut Mesh, start: usize, alpha: f64, tile: &Tile, fam: &Family, rng: &mut Rng, done: &mut Vec<usize>, failed: &mut usize) -> (usize, usize) {
@@ -480,22 +529,31 @@ fn refine(mesh: &mut Mesh, start: usize, alpha: f64, tile: &Tile, fam: &Family, 
     // every fork draws a deflection: the drawn distribution holds the straight-through forks
     mesh.kink = 1.;
     mesh.fork_deflection = fam.through_deflection_q.clone();
-    // a row keeps the draw it was laid for until that block is cut from it, and is only peeled
-    let mut stack: Vec<(usize, Option<(f64, f64)>, bool)> = vec![(start, None, false)];
-    while let Some((c, kept, row)) = stack.pop() {
+    let q: &[f64] = if tile.face_q.is_empty() { &fam.face_q } else { &tile.face_q };
+    // (cell, its planned blocks: none yet for a cell to plan afresh, a row?)
+    let mut stack: Vec<(usize, Vec<f64>, bool)> = vec![(start, vec![], false)];
+    while let Some((c, plan, row)) = stack.pop() {
         let area = mesh.area(c).abs();
-        let (target, elong) = kept.unwrap_or_else(|| {
-            let t = draw(if tile.face_q.is_empty() { &fam.face_q } else { &tile.face_q }, rng.unit(), true);
-            (t, draw(&tile.face_elong_q, rng.unit(), true).max(1.))
-        });
-        if !(target > 0.) || area <= SQRT_2 * target {
+        let (plan, elong) = if plan.is_empty() {
+            let t = draw(q, rng.unit(), true);
+            let e = draw(&tile.face_elong_q, rng.unit(), true).max(1.);
+            if !(t > 0. && area > 0.) {
+                done.push(c);
+                continue;
+            }
+            (plan_row(area, t, q, rng), e)
+        } else {
+            (plan, 1.)
+        };
+        if plan.len() <= 1 {
             done.push(c);
             continue;
         }
+        let target = plan[0];
         let before = mesh.xy.len();
         let want_four = (t4 as f64) < tile.four_way_ratio * ((t3 + t4) as f64);
         let made = if want_four { continue_stem(mesh, c, target, 0, MIN_BLOCK, &tile.sinuosity_q, rng).map(|(a, b, x)| (a, b, x, None)) } else { None }
-            .or_else(|| cut(mesh, c, alpha, target, elong, 0, MIN_BLOCK, &tile.stem_q, &tile.sinuosity_q, rng, row));
+            .or_else(|| cut(mesh, c, alpha, target, elong, 0, MIN_BLOCK, &tile.stem_q, &tile.sinuosity_q, rng, row, true));
         match made {
             Some((a, b, chain, strip)) => {
                 let (three, four) = ends_made(mesh, &chain, before);
@@ -505,21 +563,19 @@ fn refine(mesh: &mut Mesh, start: usize, alpha: f64, tile: &Tile, fam: &Family, 
                     mesh.cells[k].frame = alpha;
                 }
                 if let Some(want) = strip {
+                    // a new row: planned from the block that set its depth; the rest plans afresh
                     let (s, o) = if (mesh.area(a).abs() - want).abs() <= (mesh.area(b).abs() - want).abs() { (a, b) } else { (b, a) };
-                    stack.push((o, None, row));
-                    stack.push((s, Some((target, elong)), true));
+                    let rows = plan_row(mesh.area(s).abs(), target, q, rng);
+                    stack.push((o, vec![], row));
+                    stack.push((s, rows, true));
                     continue;
                 }
-                // the piece within the octave about the drawn area is a block at once: a cell
-                // that drew again at every visit would stop early, at a smaller block
-                let (oa, ob) = ((mesh.area(a).abs() / target).ln().abs(), (mesh.area(b).abs() / target).ln().abs());
-                let (near, other, close) = if oa <= ob { (a, b, oa) } else { (b, a, ob) };
-                if close <= SQRT_2.ln() {
-                    done.push(near);
-                    stack.push((other, None, row));
-                } else {
-                    stack.extend([(a, None, row), (b, None, row)]);
-                }
+                // the peeled piece is the one nearer the first planned block; a planned cell is a row
+                let (pa, pb) = (mesh.area(a).abs(), mesh.area(b).abs());
+                let (near, other) = if (pa / target).ln().abs() <= (pb / target).ln().abs() { (a, b) } else { (b, a) };
+                let (mine, rest) = deal(&plan, mesh.area(near).abs(), mesh.area(other).abs());
+                stack.push((other, rest, true));
+                stack.push((near, mine, true));
             }
             None => {
                 *failed += 1;
@@ -1063,7 +1119,7 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
             (g, if fam.main_cell_elong_q.is_empty() { f64::INFINITY } else { draw(&fam.main_cell_elong_q, rng.unit(), true).max(1.) })
         });
         if !last && !outside && area.abs() > SQRT_2 * goal {
-            if let Some((a2, b2, _, strip)) = cut(&mut mesh, c, frame_of(&ps), goal, elong, 1, MIN_DISTRICT, &fam.stem_q, &fam.main_sinuosity_q, &mut rng, row) {
+            if let Some((a2, b2, _, strip)) = cut(&mut mesh, c, frame_of(&ps), goal, elong, 1, MIN_DISTRICT, &fam.stem_q, &fam.main_sinuosity_q, &mut rng, row, false) {
                 *ledger.entry("main_cuts").or_default() += 1;
                 if let Some(want) = strip {
                     let (s2, o2) = if (mesh.area(a2).abs() - want).abs() <= (mesh.area(b2).abs() - want).abs() { (a2, b2) } else { (b2, a2) };
@@ -1486,6 +1542,11 @@ mod tests {
         let fam = &cal.families["compact"];
         let mut t = fam.tiles_by_band.iter().flatten().next().unwrap().clone();
         t.dead_end_length_q.clear();
+        t.dead_ends_per_km2 = 0.;
+        let (done, filled) = completed(&t, fam);
+        assert!(!filled, "lengths a tile without dead ends never draws are not counted");
+        assert_eq!(done.dead_end_length_q, fam.dead_end_length_q);
+        t.dead_ends_per_km2 = 12.;
         let (done, filled) = completed(&t, fam);
         assert!(filled);
         assert_eq!(done.dead_end_length_q, fam.dead_end_length_q);
@@ -1500,6 +1561,27 @@ mod tests {
         let mut w: serde_json::Value = serde_json::from_str(CALIBRATION).unwrap();
         w["families"]["mixed"]["stem_q"] = serde_json::json!([]);
         assert!(calibration(&w.to_string()).is_err());
+    }
+
+    #[test]
+    fn a_row_is_planned_from_draws_and_dealt_to_its_pieces() {
+        let q = [400., 800., 1600., 3200.];
+        let mut rng = Rng::new(5, 1);
+        for &(area, first) in &[(9000., 1500.), (1200., 1500.), (50_000., 300.)] {
+            let plan = plan_row(area, first, &q, &mut rng);
+            assert!((plan.iter().sum::<f64>() - area).abs() < 1e-6 * area);
+            assert!(plan.iter().all(|&x| x > 0.));
+            if first >= area {
+                assert_eq!(plan.len(), 1);
+            }
+        }
+        // three planned blocks, a peeled piece of about the first two
+        let (mine, rest) = deal(&[1000., 1100., 900.], 2050., 950.);
+        assert_eq!((mine.len(), rest.len()), (2, 1));
+        assert!((mine.iter().sum::<f64>() - 2050.).abs() < 1e-9 && (rest[0] - 950.).abs() < 1e-9);
+        // never all to one piece
+        let (mine, rest) = deal(&[1000., 1000.], 1990., 10.);
+        assert_eq!((mine.len(), rest.len()), (1, 1));
     }
 
     #[test]
