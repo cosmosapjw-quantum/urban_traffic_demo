@@ -21,13 +21,15 @@ Provenance: generated files are kept under WORK_DIR/<key>/, where the key hashes
 binary, the fingerprints, the measuring scripts and the modules they import, the numpy and scipy
 versions, the terrain, the size and the population, so a rerun never takes outputs of another
 generator or request for its own. Within a key, a calibration is reused only when it leaves out
-the held-out town; a city only when its receipt names the requested terrain, seed, population and
-table and the city's own identity; a measurement only with the city it measured (a receipt or a
-measurement without its city is renamed to *.orphan and made again with the city). A reuse that
-fails these checks is reported as a failed step, and the files are left as they are; nothing is
-deleted. The report records the git revision, those
-hashes, the table hash and the identities of every held-out run, and every failed step with the
-end of its log. The design of the
+the held-out town; a city only when its receipt names the requested style, terrain, size, seed,
+population and table and the city's own identity; a measurement only when it is readable and names
+the identity of the city beside it. A receipt or measurement without its city, and a measurement
+that is unreadable or of another city, is renamed to *.orphan (nothing is deleted) and made again;
+measurements are written to a temporary file and renamed when complete. A calibration or city that
+fails these checks is reported as a failed step and left as it is, and an error inside the steps of
+one held-out town is reported as a failed step of that town. The report records the git revision,
+those hashes, the table hash and the identities of every held-out run, and every failed step with
+the end of its log. The design of the
 generator was settled while looking at results on these same towns: the leave-one-town-out ratio
 tests the calibration of a town it did not see, not the design.
 """
@@ -173,13 +175,22 @@ def keep_aside(path):
     os.rename(path, dest)
 
 
-def stale(rec, terrain, seed, population, table_sha, city):
+def measures(fab, city):
+    """Whether the measurement `fab` is readable and is of the city `city`."""
+    try:
+        m = json.load(open(fab))
+        return "town" in m and m.get("identity") is not None and m.get("identity") == json.load(open(city)).get("identity")
+    except (OSError, ValueError):
+        return False
+
+
+def stale(rec, family, terrain, seed, population, table_sha, city):
     """Why an existing city and its receipt do not answer the request (None when they do)."""
     try:
         r = json.load(open(rec))
     except (OSError, ValueError) as e:
         return f"unreadable receipt: {e}"
-    want = {"terrain": terrain, "seed": seed, "population": population}
+    want = {"style": f"fabric-{family}", "terrain": terrain, "size_m": 12000.0, "seed": seed, "population": population}
     for k, v in want.items():
         if r.get(k) != v:
             return f"receipt {k} {r.get(k)!r} is not {v!r}"
@@ -231,19 +242,31 @@ def one(job):
                 failures.append({"step": "generate", "seed": seed, "returncode": rc, "log_tail": tail(log)})
                 continue
         else:
-            why = stale(rec, terrain, seed, population, table_sha, city)
+            why = stale(rec, family, terrain, seed, population, table_sha, city)
             if why:
                 failures.append({"step": "reuse", "seed": seed, "returncode": None, "log_tail": [why]})
                 continue
-        # a measurement is kept only with the city it measured
+            # a measurement is kept only when it is readable and of this city
+            if os.path.exists(fab) and not measures(fab, city):
+                keep_aside(fab)
         if fresh or not os.path.exists(fab):
-            rc = run([sys.executable, os.path.join(HERE, "street_fabric_v2.py"), "city", city, fab], log)
-            if rc != 0 or not os.path.exists(fab):
+            part = fab + ".part"
+            rc = run([sys.executable, os.path.join(HERE, "street_fabric_v2.py"), "city", city, part], log)
+            if rc != 0 or not measures(part, city):
                 failures.append({"step": "measure", "seed": seed, "returncode": rc, "log_tail": tail(log)})
                 continue
+            os.replace(part, fab)
         identities[str(seed)] = json.load(open(city)).get("identity")
         made.append(json.load(open(fab))["town"])
     return held, made, table_sha, identities, failures
+
+
+def one_safe(job):
+    """`one`, with an error inside the steps of a held-out town reported as its failed step."""
+    try:
+        return one(job)
+    except Exception as e:  # noqa: BLE001 - recorded in the report, the other towns go on
+        return job[3], [], None, {}, [{"step": "error", "returncode": None, "log_tail": [f"{type(e).__name__}: {e}"]}]
 
 
 def main(argv):
@@ -273,7 +296,7 @@ def main(argv):
     todo = [(fab_dir, work, fc.family_of(k), k, seeds, terrain, population, binary) for k in sorted(fabs) if fc.family_of(k) in families]
     os.makedirs(work, exist_ok=True)
     with ThreadPoolExecutor(jobs) as pool:
-        results = list(pool.map(one, todo))
+        results = list(pool.map(one_safe, todo))
     generated = {r[0]: r[1] for r in results}
     runs = {r[0]: {"table_sha256": r[2], "identities": r[3], "failures": r[4]} for r in results}
     report = {"schema": "metroflow_fabric_validation_v1", "seeds": seeds, "terrain": terrain, "population": population,

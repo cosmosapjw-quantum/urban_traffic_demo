@@ -33,8 +33,10 @@
 //!    first area and an elongation drawn from the tile, a street is first laid along the long
 //!    side that far in: a row, planned afresh the same way from that first block and only peeled,
 //!    while the rest of the cell is planned afresh (the cell's other planned blocks are dropped);
-//!    else the first planned block is peeled across the long side of the cell (failing that, from
-//!    the other end, then the cell is halved). After every other cut the planned blocks are dealt
+//!    else, or where that street cannot be laid, the first planned block is peeled across the long
+//!    side of the cell from an end chosen at random (failing that, from the other end; then a row
+//!    is halved across, and another cell larger than twice the smallest block is halved along its
+//!    long side). After every other cut the planned blocks are dealt
 //!    to the two pieces, to the peeled piece as many as come closest (in ratio) to its area, each
 //!    share scaled to its piece, and each piece keeps the row status of the cell (a piece of a
 //!    cell that is not a row draws a new elongation and may still lay a row); a row ends on a
@@ -70,7 +72,8 @@
 //! the centre as one street, or as a straight street along the first bearing and its opposite
 //! where the walks cannot be laid; every further arm (j = 0, 1, ...) leaving the nearer of the
 //! two at a junction j / 2 + 1 (integer division) drawn main-road lengths along it from the
-//! centre (at the centre where the arm is shorter), from the cell found 40 m along its bearing
+//! centre (at the centre where the arm is shorter or its edge there is no longer a street, counted
+//! in the ledger), from the cell found 40 m along its bearing
 //! (no such cell: the arm is not laid, counted in the ledger), and laid straight where its walk
 //! cannot be; every arm walked out to 1.6 L in steps of at least SHORT + 1 m, each turn back
 //! towards its bearing; the main-road rule of step 2 (stop at sqrt 2 times the draw, a piece
@@ -80,8 +83,9 @@
 //! its area over its perimeter, the engine's admissibility rule); five tries for each dead end,
 //! placed on an edge at least 2 SNAP + 8 m long, at least SNAP + 3 m from its ends, at least
 //! SHORT + 3 m long and at least TIP + 1 m from the other dead ends of its block; four passes of
-//! corridor breaks, a break at least SHORT + 2 m from the ends of a street segment, tried every
-//! SHORT + NEAR m out from the middle of the junction-free stretch; and the family's axis
+//! corridor breaks, a break at an inner node of the junction-free stretch or at least SHORT + 2 m
+//! from the ends of a street segment, tried every SHORT + NEAR m out from the middle of the
+//! stretch; and the family's axis
 //! alignment (the share of its tiles whose street axis follows the town's) used as the
 //! probability that a district takes the town's axis (never, for a table without it). Fallbacks
 //! are counted in the ledger: a band without tiles takes the first band with tiles (a table holds
@@ -1064,6 +1068,7 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
     // every fallback and failure counter is in the receipt, zero included
     for k in [
         "arms_not_laid",
+        "arms_started_at_the_centre",
         "main_cells_from_family_areas",
         "main_cells_left_uncut",
         "districts_use_defaulted",
@@ -1116,6 +1121,7 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
         let along: f64 = (0..=j / 2).map(|_| draw(&fam.main_length_q, rng.unit(), true)).sum();
         let mut start = centre;
         let mut run = 0.;
+        let mut placed = false;
         for i in 0..arms[side].1.len() - 1 {
             let (a, b) = (arms[side].1[i], arms[side].1[i + 1]);
             let (pa, pb) = (mesh.xy[a as usize], mesh.xy[b as usize]);
@@ -1123,6 +1129,7 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
             if run + step >= along {
                 if mesh.class.contains_key(&Mesh::key(a, b)) {
                     start = mesh.node_at(a, b, add(pa, sub(pb, pa), (along - run) / step));
+                    placed = true;
                     if start != a && start != b {
                         arms[side].1.insert(i + 1, start);
                     }
@@ -1130,6 +1137,10 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
                 break;
             }
             run += step;
+        }
+        if !placed {
+            // the arm is shorter, or its edge there is no longer a street: the arm leaves the centre
+            *ledger.entry("arms_started_at_the_centre").or_default() += 1;
         }
         let p = mesh.xy[start as usize];
         let Some(c) = mesh.cell_at(add(p, dir(theta), 40.)) else {
@@ -1694,6 +1705,26 @@ mod tests {
         let p = |f: f64| all[((all.len() - 1) as f64 * f) as usize];
         eprintln!("ELONG n {} p50 {:.2} p90 {:.2} p99 {:.2} max {:.2}", all.len(), p(0.5), p(0.9), p(0.99), all[all.len() - 1]);
         assert!(p(0.9) < 3.5 && p(0.99) < 8., "elongation p90 {} p99 {}", p(0.9), p(0.99));
+    }
+
+    /// The main-road fallbacks are counted: a family without main-cell areas for its bands draws
+    /// its own areas, and main-road cells drawn below the smallest district leave cuts that fail.
+    #[test]
+    fn the_main_road_fallbacks_are_counted() {
+        let cal = calibration(CALIBRATION).unwrap();
+        let base = cal.families["compact"].clone();
+        let radius = 1000. * (100_000. / base.density_per_km2 / PI).sqrt();
+        let ledger = |fam: &Family| build(&cal, fam, 12_000., 11, [6000., 6000.], radius, 0., &|_| false).unwrap().fabric.ledger;
+        let mut own = base.clone();
+        own.main_cell_face_ha_by_band = vec![vec![], vec![], vec![]];
+        let l = ledger(&own);
+        assert!(l["main_cells_from_family_areas"] > 0, "{l:?}");
+        let mut small = own.clone();
+        small.main_cell_face_ha_q = vec![0.6; 20];
+        let l = ledger(&small);
+        assert!(l["main_cells_left_uncut"] > 0, "{l:?}");
+        let l = ledger(&base);
+        assert_eq!(l["main_cells_from_family_areas"], 0, "{l:?}");
     }
 
     #[test]
