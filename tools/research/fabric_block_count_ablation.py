@@ -22,10 +22,14 @@ Per city (refined districts only, as the tile-mixture script of the third review
   yardsticks          made / mixture over made / actual_draw, split into three factors: the tiles
                       drawn against the mixture's expectation over tiles (at the receipt's ring
                       areas), refine's cell areas against those ring areas, and mu_q / mu_draw;
-  made / ring_draw    blocks made over the ring areas of the districts over the drawn means: a fork
-                      in refine moves its junction into the cell being cut, so a district refined
-                      later is planned for a cell that holds area moved out of its refined
-                      neighbours (cell / ring of the first district refined and of the later ones);
+  made / ring_draw    blocks made over the ring areas of the districts over the drawn means. A fork
+                      (Mesh::fork) may move a new junction into the cell being cut, in refine and
+                      in the dead ends laid after each district's refine, so a district refined
+                      later can be planned for a cell that holds area moved out of its refined
+                      neighbours: cell / ring of the first district refined and of the later ones,
+                      cell / ring summed over a city, and cell / ring of the later districts that
+                      touch an earlier refined district (a vertex of either ring within 1 m of the
+                      other ring) and of those that do not, pooled over the districts of a family;
   shared              of paired cities: the same zone layout, the same tile for the first refined
                       district, and the share of later districts that draw the same tile;
   per plan            (planned blocks - sum of area / mu_draw) / plans, over the plans plan_row made;
@@ -54,6 +58,7 @@ TRACE_SUMS = ("area", "plans_created", "planned_created", "expected_created_draw
 VALIDATION_STATS = ("block_face_m2", "block_elongation", "segment_length_m", "dead_end_share", "four_way_share",
                     "junctions_per_km2", "street_km_per_km2", "block_face_m2_band0", "block_face_m2_band1", "block_face_m2_band2")
 BOOTSTRAP = 2000
+TOUCH_M = 1.0  # diagnostic: two districts touch where a vertex of either ring lies within 1 m of the other ring (rings are kept to 0.1 m)
 
 
 def sha256_file(path):
@@ -68,6 +73,47 @@ def shoelace(r):
     a = np.asarray(r, float)
     x, y = a[:, 0], a[:, 1]
     return abs(0.5 * np.sum(x * np.roll(y, -1) - np.roll(x, -1) * y))
+
+
+def point_segment(p, a, b):
+    ax, ay, bx, by = a[0], a[1], b[0], b[1]
+    dx, dy = bx - ax, by - ay
+    t = ((p[0] - ax) * dx + (p[1] - ay) * dy) / (dx * dx + dy * dy) if dx or dy else 0.0
+    t = min(1.0, max(0.0, t))
+    return float(np.hypot(p[0] - ax - t * dx, p[1] - ay - t * dy))
+
+
+class Rings:
+    """Rings on a 50 m grid; near(ring): whether a vertex of either ring lies within TOUCH_M of the
+    other's boundary (rings that share part of an edge have such a vertex at its ends)."""
+    G = 50.0
+
+    def __init__(self):
+        self.segs, self.verts = collections.defaultdict(list), collections.defaultdict(list)
+
+    def _cells(self, a, b):
+        lo = [int(np.floor((min(a[k], b[k]) - TOUCH_M) / self.G)) for k in (0, 1)]
+        hi = [int(np.floor((max(a[k], b[k]) + TOUCH_M) / self.G)) for k in (0, 1)]
+        return [(i, j) for i in range(lo[0], hi[0] + 1) for j in range(lo[1], hi[1] + 1)]
+
+    def near(self, ring):
+        n = len(ring)
+        for v in ring:
+            if any(point_segment(v, a, b) <= TOUCH_M for c in self._cells(v, v) for a, b in self.segs[c]):
+                return True
+        for k in range(n):
+            a, b = ring[k], ring[(k + 1) % n]
+            if any(point_segment(v, a, b) <= TOUCH_M for c in self._cells(a, b) for v in self.verts[c]):
+                return True
+        return False
+
+    def add(self, ring):
+        n = len(ring)
+        for k in range(n):
+            a, b = ring[k], ring[(k + 1) % n]
+            for c in self._cells(a, b):
+                self.segs[c].append((a, b))
+            self.verts[(int(np.floor(a[0] / self.G)), int(np.floor(a[1] / self.G)))].append(a)  # the cell that holds it
 
 
 def top10(q):
@@ -123,9 +169,13 @@ def city_row(d, seed, town_fp, fam_name):
     # the refined districts of the trace are the districts the mixture counts
     assert sorted(t["zone"] for t in tr["zones"]) == counted, (d, seed)
     bands = cal["tiles_by_band"]
-    cell_over_ring, tiles_drawn = [], {}
+    cell_over_ring, tiles_drawn, touching, apart = [], {}, [], []
+    refined = Rings()  # the rings of the districts refined so far
     for t in tr["zones"]:
         z = rc["zones"][t["zone"]]
+        if cell_over_ring:
+            (touching if refined.near(z["ring"]) else apart).append(t["area"] / shoelace(z["ring"]))
+        refined.add(z["ring"])
         # the trace and the receipt agree, and refine's planned blocks are conserved
         assert z["blocks"] == t["blocks"] == t["done"], (d, seed, t["zone"])
         assert abs((t["planned_created"] - t["planned_dropped"]) - (t["done"] - t["failed"] + t["planned_in_failed"])) < 1e-9, (d, seed, t["zone"])
@@ -153,6 +203,7 @@ def city_row(d, seed, town_fp, fam_name):
                 "expected_ring_draw": s["expected_ring_draw"], "made_over_ring_draw": made / s["expected_ring_draw"],
                 "planned_final_over_ring_draw": planned_final / s["expected_ring_draw"],
                 "area_first_over_ring": cell_over_ring[0], "area_later_over_ring_median": float(np.median(cell_over_ring[1:])),
+                "area_over_ring": s["area"] / s["ring_area"], "_touching": touching, "_apart": apart,
                 # for the paired comparison only; dropped before the report is written
                 "_layout": hashlib.sha256(json.dumps([[z["class"], z["band"], z["ring"]] for z in rc["zones"]]).encode()).hexdigest(),
                 "_first_zone": tr["zones"][0]["zone"], "_tiles": tiles_drawn})
@@ -176,7 +227,7 @@ def summary(rows):
               "made_over_planned_final", "excess_per_plan", "plans_per_expected_block", "strip_replans_per_expected_block",
               "blocks_per_km2_ratio", "top10_area_share", "top10_area_share_town",
               "yardstick_tiles", "yardstick_area", "yardstick_levels", "yardstick_ratio",
-              "made_over_ring_draw", "planned_final_over_ring_draw", "area_first_over_ring", "area_later_over_ring_median"):
+              "made_over_ring_draw", "planned_final_over_ring_draw", "area_first_over_ring", "area_later_over_ring_median", "area_over_ring"):
         v = med(k, rows)
         if v is not None:
             out[k + "_median"] = v
@@ -201,7 +252,9 @@ def sharing(base, other):
         if q is None or "_tiles" not in r or "_tiles" not in q:
             continue
         out["pairs"] += 1
-        out["same_layout"] += r["_layout"] == q["_layout"]
+        if r["_layout"] != q["_layout"]:
+            continue  # zones of different layouts are not the same districts
+        out["same_layout"] += 1
         out["first_district_same_tile"] += r["_first_zone"] == q["_first_zone"] and r["_tiles"][r["_first_zone"]] == q["_tiles"][q["_first_zone"]]
         for zone, tile in r["_tiles"].items():
             if zone != r["_first_zone"] and zone in q["_tiles"]:
@@ -278,6 +331,13 @@ def main(argv):
            "families": {}}
     for fam in fams:
         F = {"by_build": {n: summary([r for r in rows[n] if r["family"] == fam]) for n in rows}, "paired_against_base": {}}
+        # cell / ring of the later districts, pooled over the districts of the family's cities
+        for n in rows:
+            rs = [r for r in rows[n] if r["family"] == fam and "_touching" in r]
+            if rs:
+                pool = {"touching": [x for r in rs for x in r["_touching"]], "apart": [x for r in rs for x in r["_apart"]]}
+                F["by_build"][n]["later_districts_cell_over_ring"] = {
+                    k: {"districts": len(v), "median": float(np.median(v)) if v else None, "mean": float(np.mean(v)) if v else None} for k, v in pool.items()}
         for n in rows:
             if n == base:
                 continue

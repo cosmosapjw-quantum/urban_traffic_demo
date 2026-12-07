@@ -58,11 +58,12 @@ class TraceTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.d = Path(self.tmp.name)
         zones = json.loads(json.dumps([ZONES[0], ZONES[2], ZONES[3]]))  # a copy: tests below alter it
-        # two refined districts, refined in this order; each cell is 5% larger than its receipt ring.
+        # two refined districts, refined in this order, which share the corner (0, 0); each cell is larger
+        # than its receipt ring, the first by 5%, the second by 2.5%.
         # The first: 44 blocks planned by 3 plans, a strip re-plan dropped 2, one failed cut kept 3 as one;
         # the second: 3 blocks planned by one plan.
         trace = [district(0, 10500.0, 200.0, 250.0, 40, 3.0, 44.0, 41.5, 1.0, 2.0, 1.0, 3.0, 1.0, 30.0),
-                 district(2, 2100.0, 400.0, 500.0, 3, 1.0, 3.0, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0)]
+                 district(2, 2050.0, 400.0, 500.0, 3, 1.0, 3.0, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0)]
         self.receipt = {"identity": "c1", "zones": zones, "ablation_trace": {"variant": "trace", "zones": trace}}
         (self.d / "calibration.json").write_text(json.dumps({"families": {"compact": FAMILY}}))
         q = list(np.geomspace(300, 30000, 20))
@@ -79,11 +80,11 @@ class TraceTest(unittest.TestCase):
     def test_ratios_from_the_trace(self):
         r = self.row()
         self.assertEqual(r["made"], 43)
-        self.assertAlmostEqual(r["made_over_actual_draw"], 43 / (10500 / 250 + 2100 / 500))
-        self.assertAlmostEqual(r["made_over_actual_q"], 43 / (10500 / 200 + 2100 / 400))
+        self.assertAlmostEqual(r["made_over_actual_draw"], 43 / (10500 / 250 + 2050 / 500))
+        self.assertAlmostEqual(r["made_over_actual_q"], 43 / (10500 / 200 + 2050 / 400))
         self.assertAlmostEqual(r["mu_draw_over_mu_q"], 1.25)
         self.assertAlmostEqual(r["excess_per_plan"], (47 - 45.7) / 4)
-        self.assertAlmostEqual(r["planned_final_over_actual_draw"], 45 / 46.2)
+        self.assertAlmostEqual(r["planned_final_over_actual_draw"], 45 / (10500 / 250 + 2050 / 500))
         self.assertAlmostEqual(r["blocks_per_km2_ratio"], 2.0)
         self.assertAlmostEqual(r["level_47_5_ratio"], 0.5)
 
@@ -91,14 +92,23 @@ class TraceTest(unittest.TestCase):
         r = self.row()
         mixture = 12000 * (0.5 / 200 + 0.5 / 400)  # the ring areas, tiles of the band (band 2 takes band 0's) by use
         self.assertAlmostEqual(r["yardstick_tiles"], (10000 / 200 + 2000 / 400) / mixture)
-        self.assertAlmostEqual(r["yardstick_area"], 1.05)
+        self.assertAlmostEqual(r["yardstick_area"], (10500 / 200 + 2050 / 400) / (10000 / 200 + 2000 / 400))
         self.assertAlmostEqual(r["yardstick_levels"], 0.8)
         self.assertAlmostEqual(r["yardstick_ratio"], r["made_over_mixture"] / r["made_over_actual_draw"])
         self.assertAlmostEqual(r["yardstick_tiles"] * r["yardstick_area"] * r["yardstick_levels"], r["yardstick_ratio"])
         self.assertAlmostEqual(r["made_over_ring_draw"], 43 / (10000 / 250 + 2000 / 500))
         self.assertAlmostEqual(r["planned_final_over_ring_draw"], 45 / 44)
         self.assertAlmostEqual(r["area_first_over_ring"], 1.05)
-        self.assertAlmostEqual(r["area_later_over_ring_median"], 1.05)
+        self.assertAlmostEqual(r["area_later_over_ring_median"], 1.025)
+        self.assertAlmostEqual(r["area_over_ring"], 12550 / 12000)
+        self.assertEqual((len(r["_touching"]), r["_apart"]), (1, []))  # the second district touches the first
+        self.assertAlmostEqual(r["_touching"][0], 1.025)
+
+    def test_a_later_district_apart_from_the_earlier_ones(self):
+        self.receipt["zones"][2]["ring"] = [[x + 500.0, y + 500.0] for x, y in self.receipt["zones"][2]["ring"]]
+        r = self.row()
+        self.assertEqual((r["_touching"], len(r["_apart"])), ([], 1))
+        self.assertAlmostEqual(r["_apart"][0], 1.025)
 
     def test_unconserved_planned_blocks_are_refused(self):
         self.receipt["ablation_trace"]["zones"][0]["planned_dropped"] = 1.0
@@ -121,13 +131,26 @@ class TraceTest(unittest.TestCase):
             self.row()
 
 
+class RingsTest(unittest.TestCase):
+    def test_districts_touch_along_a_part_of_an_edge_or_at_a_corner(self):
+        r = ab.Rings()
+        r.add(square(100, 100))
+        self.assertTrue(r.near([[30.0, 100.0], [60.0, 100.0], [60.0, 150.0], [30.0, 150.0]]))  # on the top edge, no shared vertex
+        self.assertTrue(r.near([[-50.0, 100.0], [150.0, 100.0], [150.0, 200.0], [-50.0, 200.0]]))  # the old corners lie on its edge
+        self.assertTrue(r.near([[100.0, 100.0], [150.0, 100.0], [150.0, 150.0], [100.0, 150.0]]))  # a shared corner
+        self.assertFalse(r.near([[30.0, 102.0], [60.0, 102.0], [60.0, 150.0], [30.0, 150.0]]))  # 2 m away
+
+
 class SharingTest(unittest.TestCase):
     def test_layout_and_tiles_of_paired_cities(self):
         a = {"town": "t", "seed": 11, "_layout": "L", "_first_zone": 0, "_tiles": {0: ["x", 1.0, 2.0], 3: ["x", 1.0, 2.0], 5: ["y", 3.0, 4.0]}}
-        b = {"town": "t", "seed": 11, "_layout": "L", "_first_zone": 0, "_tiles": {0: ["x", 1.0, 2.0], 3: ["z", 1.5, 2.5], 5: ["y", 3.0, 4.0]}}
+        # zones in another order, one that a lacks: districts are matched by zone, not by position
+        b = {"town": "t", "seed": 11, "_layout": "L", "_first_zone": 0, "_tiles": {5: ["y", 3.0, 4.0], 0: ["x", 1.0, 2.0], 7: ["w", 5.0, 6.0], 3: ["z", 1.5, 2.5]}}
         c = {"town": "u", "seed": 11, "_layout": "M"}  # an untraced city is left out
-        s = ab.sharing([a, c], [b, c])
-        self.assertEqual(s, {"pairs": 1, "same_layout": 1, "first_district_same_tile": 1, "later_districts": 2, "later_districts_same_tile": 1})
+        d1 = {"town": "v", "seed": 12, "_layout": "P", "_first_zone": 0, "_tiles": {0: ["x", 1.0, 2.0], 2: ["x", 1.0, 2.0]}}
+        d2 = {"town": "v", "seed": 12, "_layout": "Q", "_first_zone": 0, "_tiles": {0: ["x", 1.0, 2.0], 2: ["x", 1.0, 2.0]}}  # another layout
+        s = ab.sharing([a, c, d1], [b, c, d2])
+        self.assertEqual(s, {"pairs": 2, "same_layout": 1, "first_district_same_tile": 1, "later_districts": 2, "later_districts_same_tile": 1})
 
 
 class PairedTest(unittest.TestCase):
