@@ -479,3 +479,54 @@ Open after the review:
 - sharp wedges between streets at a few fabric junctions. A test mesh shows two streets leaving
   one junction 16° apart; the 30° rule binds new streets and forks, not every pair of streets
   at a junction.
+
+### 9.1 Re-review of the corrections
+
+The same reviewer re-checked `0c3536d1..91f2e4b9` and the record in `376e7f60`. It used:
+
+- an audit of its own of every executed fork move, separate from `dead_ends_clear`: 85,475
+  moves in 20 full fabrics and 470,764 in 720 test meshes;
+- builds in which each new rule is switched off in turn;
+- regenerated cities.
+
+It found no blocker and nothing important.
+
+- *What the audit found.*
+  - No executed move broke a piece, tip or angle rule, including for the dead end being laid
+    from the junction.
+  - The shortest half of a crossed street after a move was 13.97 m.
+  - In the 20 fabrics, the dead-end pieces lying within 9 m of a moved street fell from 41 with
+    `cda5edd8` to 0.
+  - The three emitted cities named in the first review now have their nearest tip at 12.84,
+    13.00 and 13.02 m.
+- *Agreement with the record.*
+  - 38 regenerated sweep runs match the result files exactly.
+  - The flagship city and the lattice baseline are byte-identical between the two binaries.
+  - Generation time is unchanged within run-to-run noise.
+- *Correction to item 2.* The fork mechanism described there was possible in principle but did
+  not occur.
+  - None of 122,057 fork moves of `cda5edd8` (20 fabrics and the 108 test meshes) left a half
+    under 13.5 m; the shortest half was 14.50 m.
+  - Every short section that was cited comes from the 0.3 m displacement of split junctions,
+    which item 2's second paragraph describes: 13.37 to 13.48 m in the test meshes and in
+    finegrain lake 7, and the sweep minimum of 13.16 m.
+  - The guard that keeps halves at 13.5 m stays in place, but it has never fired, and the
+    test's street floor (12.65 m) would not notice its removal.
+  - The same correction applies to the SSOT line and to the message of `91f2e4b9`.
+  - A true 13.5 m floor would need the displacement applied before the length test of
+    `admissible`. This is not done: the engine minimum is met with margin, and the change would
+    alter most cities.
+- *Correction to item 1.* The bridge case is a tip 11.2 m from a section that it does not
+  touch. The 13 m tip rule binds the street fabric; a bridge deck added at the terrain step is
+  not held to it.
+- *Tests.* Some of the new rules were never exercised by the tests.
+  - The subdivision meshes never trigger the planned-dead-end rule or the angle rule; either
+    could be switched off with every test passing.
+  - Both rules bind in emitted cities. Without the planned rule, finegrain river 11 keeps a tip
+    11.16 m from the street it leaves. Without the angle rule, 3 of 50 cities change.
+  - A unit test now checks each rule of `dead_ends_clear` on a constructed case. With each rule
+    switched off in turn, it fails four times out of four.
+  - The subdivision test now states its tolerances: 0.5 m for a tip, 1 m for a piece.
+  - The comment of `SHORT` now says that a street can end up to 0.85 m shorter than laid.
+- *Also seen.* In finegrain lake 7, two pairs of streets (not dead ends) lie 8.62 m apart.
+  This belongs to the open item on sharp wedges.

@@ -27,7 +27,9 @@ use crate::{
 use std::collections::{BTreeMap, HashMap};
 use std::f64::consts::PI;
 
-/// Shortest section (m): a 1.25 s engine step needs links longer than 12.5 m.
+/// Shortest street laid (m): a 1.25 s engine step needs links longer than 12.5 m. A junction
+/// made later at an end of the street is displaced by up to 0.3 m in each coordinate
+/// (`split_edge`), so a street can end up to 0.85 m shorter than laid.
 pub(crate) const SHORT: f64 = 13.5;
 /// A chord end closer than this to an existing junction joins it (m).
 const SNAP: f64 = 16.;
@@ -1852,7 +1854,9 @@ mod tests {
     /// it. Every dead end is at least `SHORT` long, and every street too up to the displacement
     /// of its end junctions; every dead-end tip stays `TIP` from the streets and every dead-end
     /// piece `NEAR` from the streets of its block that it does not touch, up to the displacement
-    /// of later junctions (0.3 m in each coordinate). All six built tissues, eighteen seeds each.
+    /// of split junctions (0.3 m in each coordinate): 0.5 m for a tip, whose nearest street may
+    /// have a displaced end, and 1 m for a piece, whose own base may be displaced too. All six
+    /// built tissues, eighteen seeds each.
     #[test]
     fn subdivision_keeps_the_mesh_a_tiling() {
         let l = 2400.;
@@ -1925,6 +1929,44 @@ mod tests {
             }
         }
         eprintln!("108 meshes: smallest tip clearance {worst_tip:.2} m, piece clearance {worst_piece:.2} m, street {shortest:.3} m");
+    }
+
+    /// Each rule of `dead_ends_clear` on a constructed case: the junction made at (200, 0) on the
+    /// lower side of a 400 m square moves to (200, 10), so that side becomes two halves that lean
+    /// into the square. In every refused case the named rule is the only one that fails.
+    #[test]
+    fn a_fork_keeps_the_dead_ends_of_its_cell_clear() {
+        // dead ends as (start, end, starts at the corner node 0 at the far end of a half)
+        let case = |dead: &[(Point, Point, bool)], planned: &[Point]| -> bool {
+            let mut mesh = Mesh::new(400., 0., 1);
+            for &(x, y, corner) in dead {
+                let u = if corner {
+                    0
+                } else {
+                    mesh.xy.push(x);
+                    mesh.xy.len() as u32 - 1
+                };
+                mesh.xy.push(y);
+                let v = mesh.xy.len() as u32 - 1;
+                mesh.spurs.push((u, v));
+            }
+            let ps = mesh.pts(0);
+            mesh.dead_ends_clear(&ps, [0, 1], [200., 0.], [200., 10.], planned)
+        };
+        let towards = |deg: f64| [40. * deg.to_radians().cos(), 40. * deg.to_radians().sin()];
+        // a piece 12 m from the side would come 7.0 m from the moved half (piece rule, 9 m)
+        assert!(!case(&[([100., 12.], [100., 40.], false)], &[]));
+        // a tip 15 m from the side would come 10.0 m from it (tip rule, 13 m)
+        assert!(!case(&[([300., 60.], [300., 15.], false)], &[]));
+        // a piece leaving the far end of a half at 32 deg would make 29 deg with it (angle rule)
+        assert!(!case(&[([0., 0.], towards(32.), true)], &[]));
+        assert!(case(&[([0., 0.], towards(36.), true)], &[]));
+        // the dead end about to be laid from the junction: its elbow piece turns back to a tip
+        // 10.2 m from the moved half (tip rule for the planned dead end)
+        assert!(!case(&[], &[[200., 40.], [225., 19.]]));
+        assert!(case(&[], &[[200., 40.], [240., 34.]]));
+        // dead ends clear of the move pass, and so does one beyond the side, in the next cell
+        assert!(case(&[([100., 30.], [100., 60.], false), ([100., -5.], [100., -30.], false)], &[]));
     }
 
     /// The gate refuses a city when any frozen check fails, is missing or is not `true`.
