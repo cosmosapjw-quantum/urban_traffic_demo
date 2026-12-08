@@ -1,0 +1,149 @@
+{
+  "schema": "metroflow_q06_convergent_campaign_v1",
+  "python_runtime_dependency": "none",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 7200,
+  "flagships": {
+    "fabric_compact_river_s11": {
+      "bit_identical_all_digests": true,
+      "n_digests": 4,
+      "final_state_sha256": "0ba19b5a83f61f97fdb2aa9a965201278f1327230e67390f3fd3ce893d58b0b1",
+      "final_state_bytes": 13057462,
+      "original_identity": "native-whole-v1:52b8042ce0072da62e132ca2a148b72038fe7d988f048292486b667d6a05d728:6442450944:bounded_bytes_v1:retained_capacity_v3:systematic-integer-v1",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+route-dyn-u60-r0.15-a60-m2-g300+qim-mm-v3-c8ad76423abd",
+      "calendar_legs": 95081,
+      "unique_paths": 36180,
+      "baseline_wall_s": 46.428861526,
+      "optimized_wall_s": 30.107737234,
+      "wall_speedup": 1.5421,
+      "baseline_registry_build_s": 8.016167663,
+      "optimized_registry_build_s": 0.696858744,
+      "registry_build_speedup": 11.5033,
+      "baseline_integerize_s": 0.510682592,
+      "optimized_integerize_s": 0.552648755,
+      "baseline_simulation_s": 37.54817716199962,
+      "optimized_simulation_s": 28.6376648900002,
+      "simulation_speedup": 1.3111,
+      "baseline_peak_rss_bytes": 164343808,
+      "optimized_peak_rss_bytes": 241442816,
+      "within_600s_4gib_target": true
+    },
+    "composite_river_s11": {
+      "bit_identical_all_digests": true,
+      "n_digests": 4,
+      "final_state_sha256": "549bca838d47a9684ab348162a0d936f6c23feeeadc83a53419ad6b0cbf01ebe",
+      "final_state_bytes": 55155878,
+      "original_identity": "native-whole-v1:dd26b9c52c08af28cd91c273f6a09220644ac322ba3d03c14397ef090144b034:6442450944:bounded_bytes_v1:retained_capacity_v3",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+route-dyn-u60-r0.15-a60-m2-g300+qim-mm-v3-90e819364444",
+      "calendar_legs": 2603009,
+      "unique_paths": 225508,
+      "baseline_wall_s": 145.543640856,
+      "optimized_wall_s": 37.354986391,
+      "wall_speedup": 3.8962,
+      "baseline_registry_build_s": 71.658382161,
+      "optimized_registry_build_s": 6.45954466,
+      "registry_build_speedup": 11.0934,
+      "baseline_integerize_s": 6.447945284,
+      "optimized_integerize_s": 3.020901231,
+      "baseline_simulation_s": 64.6860397189999,
+      "optimized_simulation_s": 26.819578809999918,
+      "simulation_speedup": 2.4119,
+      "baseline_peak_rss_bytes": 1789947904,
+      "optimized_peak_rss_bytes": 2063126528,
+      "within_600s_4gib_target": true
+    }
+  },
+  "save_resume_43200s": {
+    "city": "fabric_compact_river_s11",
+    "checkpoint_sha256": "3142a2bf92057fc8e0b93f560a117555e6651e40d1a1f9f8ca2c6c0fea3bbfa1",
+    "save_wall_s": 16.352806541,
+    "resume_wall_s": 15.199089992,
+    "resumed_final_sha256": "0ba19b5a83f61f97fdb2aa9a965201278f1327230e67390f3fd3ce893d58b0b1",
+    "continuous_final_sha256": "0ba19b5a83f61f97fdb2aa9a965201278f1327230e67390f3fd3ce893d58b0b1",
+    "bit_identical": true
+  },
+  "active_flow_closure_verification": {
+    "city": "fabric_compact_river_s11",
+    "ranking_mode": "baseline_flow_desc",
+    "selected_bridges": [
+      "b833-13394"
+    ],
+    "chosen_baseline_daily_flows": [
+      1540.0
+    ],
+    "storage_cycle_girth": {
+      "anchor_node": "n833",
+      "min_cycle_car_footprints": 177,
+      "min_cycle_links": 9,
+      "min_cycle_storage_m": 912.6395002823458
+    },
+    "closure_wall_s": 28.966844658,
+    "closure_max_atoms_on_road": 1169,
+    "route_choice_counters": {
+      "car_departures_seen": 57226,
+      "cost_refreshes": 1440,
+      "departure_evaluations": 665,
+      "departure_switches": 368,
+      "enroute_blocked_by_limits": 4553,
+      "enroute_evaluations": 2961,
+      "enroute_switches": 79,
+      "fifo_snapshot_violations": 273,
+      "routes_created": 435,
+      "settled_labels": 1378631,
+      "switches_rejected_storage": 0
+    },
+    "matches_historical_closure0_bit_identical": true
+  },
+  "multimodal_coverage_diagnosis": {
+    "access_walk_max_s": 900.0,
+    "active_bridge_walk_edges": 2,
+    "bridge_sections_total": 2,
+    "bridge_urban_rule": true,
+    "doors_beyond_access_max_even_with_urban_bridges": 93,
+    "doors_bridge_walk_barrier": 0,
+    "doors_saved_by_active_bridge_urban": 0,
+    "doors_total": 642,
+    "doors_unreachable_active": 93,
+    "doors_within_access_max": 549,
+    "nodes": 1923,
+    "python_runtime_dependency": "none",
+    "receipt_transit": {
+      "completed": 26713,
+      "paired_return_exact": true,
+      "requested": 30020,
+      "stranded": 867,
+      "unreachable": 2440,
+      "unreachable_reasons": {
+        "no_stop_within_access": 1220
+      }
+    },
+    "schema": "metroflow_q06_mm_diagnose_v1",
+    "transit_stops": 24,
+    "unreachable_door_walk_s": {
+      "disconnected_count": 0,
+      "finite_count": 93,
+      "max_s": 1706.9791522201444,
+      "min_s": 905.9291883604151,
+      "p50_s": 1126.725634663186,
+      "p90_s": 1452.5778571827614
+    },
+    "urban_bridge_sections": 2,
+    "walk_edges": 2716
+  },
+  "pure_rust_pipeline_and_release_benchmarks": {
+    "day_summary_matches_baseline": true,
+    "link_volumes_csv_bytes": 378064,
+    "zones_json_bytes": 86882,
+    "spatial_city_layer_zones": 88,
+    "frontend_zero_compute_html_bytes": 3056088,
+    "audit_rust_s": 0.043418,
+    "audit_py_s": 0.107631,
+    "audit_speedup": 2.48,
+    "fabric_city_rust_s": 0.299048,
+    "fabric_city_py_s": 1.544639,
+    "fabric_city_speedup": 5.17,
+    "fabric_calibrate_109_rust_s": 0.147957,
+    "fabric_calibrate_109_py_s": 0.445876,
+    "fabric_calibrate_109_speedup": 3.01
+  }
+}

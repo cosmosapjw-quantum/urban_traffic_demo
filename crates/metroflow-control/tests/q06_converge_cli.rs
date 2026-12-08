@@ -52,3 +52,60 @@ fn c01_census_reports_python_targets_and_baseline_receipt() {
     assert!(out_json.is_file());
     let _ = std::fs::remove_dir_all(&tmp);
 }
+
+#[test]
+fn c09_diagnose_mm_partitions_bridge_barrier_and_far_doors() {
+    let tmp = std::env::temp_dir().join(format!("mf_c09_diag_mm_{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&tmp);
+    std::fs::create_dir_all(&tmp).unwrap();
+    let city_p = tmp.join("city.json");
+    let mm_p = tmp.join("mm.json");
+    let out_p = tmp.join("diag.json");
+
+    // Nodes: n0 (stop) --200s-- n1 (door near) --bridge 140m (100s)-- n2 (door across river) --1500s-- n3 (door far)
+    std::fs::write(
+        &city_p,
+        serde_json::to_vec(&json!({
+            "roadmap": {
+                "sections": [
+                    {"id": "s0", "start": "n0", "end": "n1", "facility": "surface", "hierarchy": "local", "length_m": 280.0, "max_grade": 0.0},
+                    {"id": "sb", "start": "n1", "end": "n2", "facility": "bridge", "hierarchy": "arterial", "length_m": 140.0, "max_grade": 0.0},
+                    {"id": "s2", "start": "n2", "end": "n3", "facility": "surface", "hierarchy": "local", "length_m": 2100.0, "max_grade": 0.0}
+                ]
+            }
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+    // Active walk excludes the bridge edge (bridge_urban = false)
+    std::fs::write(
+        &mm_p,
+        serde_json::to_vec(&json!({
+            "nodes": ["n0", "n1", "n2", "n3"],
+            "walk": [
+                [0, 1, 200.0, 200.0],
+                [2, 3, 1500.0, 1500.0]
+            ],
+            "doors": [["b0", 0], ["b1", 1], ["b2", 2], ["b3", 3]],
+            "rules": {"access_walk_max_s": 900.0, "walk_mps": 1.4, "walk_grade_k": 3.0, "bridge_urban": false},
+            "service": {"lines": [{"id": "l0", "stops": [0]}]}
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+
+    let args = vec![
+        "diagnose-mm".to_owned(),
+        city_p.display().to_string(),
+        mm_p.display().to_string(),
+        "--out".to_owned(),
+        out_p.display().to_string(),
+    ];
+    let doc = qim_converge::command(&args).unwrap();
+    assert_eq!(doc["doors_total"], 4);
+    assert_eq!(doc["doors_within_access_max"], 2);
+    assert_eq!(doc["doors_bridge_walk_barrier"], 1);
+    assert_eq!(doc["doors_beyond_access_max_even_with_urban_bridges"], 1);
+    assert!(out_p.is_file());
+    let _ = std::fs::remove_dir_all(&tmp);
+}

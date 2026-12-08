@@ -162,7 +162,8 @@ pub fn census(args: &[String]) -> Result<Value> {
 pub fn command(args: &[String]) -> Result<Value> {
     match args.first().map(String::as_str) {
         Some("census") => census(&args[1..]),
-        _ => Err("usage: metroflow qim-converge census [--root REPO] [--baseline NAME=RECEIPT]... [--out FILE]".into()),
+        Some("diagnose-mm") => diagnose_mm(&args[1..]),
+        _ => Err("usage: metroflow qim-converge census [--root REPO] [--baseline NAME=RECEIPT]... [--out FILE] | diagnose-mm CITY_JSON MM_JSON [RECEIPT_JSON] [--out FILE]".into()),
     }
 }
 
@@ -1229,4 +1230,240 @@ pub fn qim_link_volumes(args: &[String]) -> Result<Value> {
         "total_entries": total,
         "max": max_e,
     }))
+}
+
+fn multi_source_reverse_dijkstra(n: usize, rev_adj: &[Vec<(usize, f64)>], sources: &[usize]) -> Vec<f64> {
+    let mut dist = vec![f64::INFINITY; n];
+    let mut heap: BinaryHeap<Reverse<(u64, usize)>> = BinaryHeap::new();
+    for &s in sources {
+        if s < n && dist[s] > 0.0 {
+            dist[s] = 0.0;
+            heap.push(Reverse((0.0_f64.to_bits(), s)));
+        }
+    }
+    while let Some(Reverse((bits, u))) = heap.pop() {
+        let du = f64::from_bits(bits);
+        if du > dist[u] {
+            continue;
+        }
+        for &(prev, w) in &rev_adj[u] {
+            let nd = du + w;
+            if nd < dist[prev] {
+                dist[prev] = nd;
+                heap.push(Reverse((nd.to_bits(), prev)));
+            }
+        }
+    }
+    dist
+}
+
+/// Theorem R08.1: Voronoi walk-access reachability partition of multimodal doors
+/// comparing active `G_W`, `G_W \ E_bridge`, and `G_W U E_urban_bridge`.
+pub fn diagnose_mm(args: &[String]) -> Result<Value> {
+    let mut positional: Vec<&str> = Vec::new();
+    let mut out_path: Option<PathBuf> = None;
+    let mut i = 0usize;
+    while i < args.len() {
+        if args[i] == "--out" {
+            require(i + 1 < args.len(), "--out requires a path")?;
+            out_path = Some(PathBuf::from(&args[i + 1]));
+            i += 2;
+        } else {
+            positional.push(&args[i]);
+            i += 1;
+        }
+    }
+    require(
+        positional.len() == 2 || positional.len() == 3,
+        "usage: metroflow qim-converge diagnose-mm CITY_JSON MM_JSON [RECEIPT_JSON] [--out FILE]",
+    )?;
+    let city = read_json(Path::new(positional[0]))?;
+    let mm = read_json(Path::new(positional[1]))?;
+    let receipt = positional.get(2).map(|p| read_json(Path::new(p))).transpose()?;
+
+    let nodes = mm["nodes"].as_array().ok_or("mm.nodes missing")?;
+    let n = nodes.len();
+    let mut node_idx: HashMap<&str, usize> = HashMap::with_capacity(n);
+    for (idx, nv) in nodes.iter().enumerate() {
+        if let Some(s) = nv.as_str() {
+            node_idx.insert(s, idx);
+        }
+    }
+    let rules = &mm["rules"];
+    let access_max = rules["access_walk_max_s"].as_f64().unwrap_or(900.0);
+    let walk_mps = rules["walk_mps"].as_f64().unwrap_or(1.4);
+    let walk_grade_k = rules["walk_grade_k"].as_f64().unwrap_or(3.0);
+    let bridge_urban = rules["bridge_urban"].as_bool().unwrap_or(false);
+
+    // Map city bridge sections to node index pairs
+    let mut bridge_pairs: HashMap<(usize, usize), (f64, String)> = HashMap::new();
+    let mut bridge_sections_total = 0usize;
+    let mut urban_bridge_sections = 0usize;
+    for s in city["roadmap"]["sections"].as_array().ok_or("city.roadmap.sections")? {
+        if s["facility"].as_str() == Some("bridge") {
+            bridge_sections_total += 1;
+            let hier = s["hierarchy"].as_str().unwrap_or("local").to_owned();
+            let is_urban_bridge = !matches!(hier.as_str(), "expressway" | "motorway" | "ramp");
+            if is_urban_bridge {
+                urban_bridge_sections += 1;
+            }
+            if let (Some(su), Some(sv)) = (s["start"].as_str(), s["end"].as_str()) {
+                if let (Some(&u), Some(&v)) = (node_idx.get(su), node_idx.get(sv)) {
+                    let len = s["length_m"].as_f64().unwrap_or(0.0);
+                    let grade = s["max_grade"].as_f64().unwrap_or(0.0).abs();
+                    let w_s = len / (walk_mps / (1.0 + walk_grade_k * grade));
+                    let key = if u <= v { (u, v) } else { (v, u) };
+                    bridge_pairs.insert(key, (w_s, hier));
+                }
+            }
+        }
+    }
+
+    let walk = mm["walk"].as_array().ok_or("mm.walk missing")?;
+    let mut rev_active: Vec<Vec<(usize, f64)>> = vec![Vec::new(); n];
+    let mut rev_no_bridge: Vec<Vec<(usize, f64)>> = vec![Vec::new(); n];
+    let mut rev_with_urban: Vec<Vec<(usize, f64)>> = vec![Vec::new(); n];
+    let mut active_bridge_edges = 0usize;
+    let mut active_edges_set: std::collections::HashSet<(usize, usize)> = std::collections::HashSet::with_capacity(walk.len());
+
+    for e in walk {
+        let arr = e.as_array().ok_or("walk edge")?;
+        let u = arr[0].as_u64().ok_or("walk u")? as usize;
+        let v = arr[1].as_u64().ok_or("walk v")? as usize;
+        let fwd = arr[2].as_f64().ok_or("walk fwd")?;
+        let rev = arr[3].as_f64().ok_or("walk rev")?;
+        let key = if u <= v { (u, v) } else { (v, u) };
+        active_edges_set.insert(key);
+        let is_bridge = bridge_pairs.contains_key(&key);
+        if is_bridge {
+            active_bridge_edges += 1;
+        }
+        // Reverse edge for distance TO stop: if u->v costs fwd, rev_adj[v] has (u, fwd)
+        if u < n && v < n {
+            rev_active[v].push((u, fwd));
+            rev_active[u].push((v, rev));
+            rev_with_urban[v].push((u, fwd));
+            rev_with_urban[u].push((v, rev));
+            if !is_bridge {
+                rev_no_bridge[v].push((u, fwd));
+                rev_no_bridge[u].push((v, rev));
+            }
+        }
+    }
+    for (&(u, v), (w_s, hier)) in &bridge_pairs {
+        let is_urban = !matches!(hier.as_str(), "expressway" | "motorway" | "ramp");
+        if is_urban && !active_edges_set.contains(&(u, v)) && u < n && v < n {
+            rev_with_urban[v].push((u, *w_s));
+            rev_with_urban[u].push((v, *w_s));
+        }
+    }
+
+    let mut stops: Vec<usize> = Vec::new();
+    if let Some(lines) = mm["service"]["lines"].as_array() {
+        for line in lines {
+            if let Some(st) = line["stops"].as_array() {
+                for sv in st {
+                    if let Some(idx) = sv.as_u64() {
+                        stops.push(idx as usize);
+                    }
+                }
+            }
+        }
+    }
+    stops.sort_unstable();
+    stops.dedup();
+
+    let d_active = multi_source_reverse_dijkstra(n, &rev_active, &stops);
+    let d_no_bridge = multi_source_reverse_dijkstra(n, &rev_no_bridge, &stops);
+    let d_with_urban = multi_source_reverse_dijkstra(n, &rev_with_urban, &stops);
+
+    let doors = mm["doors"].as_array().ok_or("mm.doors missing")?;
+    let mut within_access_max = 0usize;
+    let mut bridge_walk_barrier = 0usize;
+    let mut beyond_even_with_urban_bridges = 0usize;
+    let mut saved_by_active_bridge_urban = 0usize;
+    let mut unreach_finite_s: Vec<f64> = Vec::new();
+    let mut unreach_disconnected = 0usize;
+
+    for dv in doors {
+        let arr = dv.as_array().ok_or("door row")?;
+        let dn = arr[1].as_u64().ok_or("door node")? as usize;
+        let da = d_active.get(dn).copied().unwrap_or(f64::INFINITY);
+        let dnb = d_no_bridge.get(dn).copied().unwrap_or(f64::INFINITY);
+        let dwu = d_with_urban.get(dn).copied().unwrap_or(f64::INFINITY);
+        if da <= access_max {
+            within_access_max += 1;
+            if dnb > access_max {
+                saved_by_active_bridge_urban += 1;
+            }
+        } else {
+            if da.is_finite() {
+                unreach_finite_s.push(da);
+            } else {
+                unreach_disconnected += 1;
+            }
+            if dwu <= access_max {
+                bridge_walk_barrier += 1;
+            } else {
+                beyond_even_with_urban_bridges += 1;
+            }
+        }
+    }
+    unreach_finite_s.sort_by(f64::total_cmp);
+    let q_at = |v: &[f64], p: f64| -> Value {
+        if v.is_empty() {
+            Value::Null
+        } else {
+            let pos = p * (v.len() - 1) as f64;
+            let lo = pos.floor() as usize;
+            let hi = (lo + 1).min(v.len() - 1);
+            json!(v[lo] + (pos - lo as f64) * (v[hi] - v[lo]))
+        }
+    };
+
+    let receipt_transit = receipt.as_ref().map(|r| {
+        let tr = &r["multimodal"]["by_mode"]["transit"];
+        let unreach = tr["unreachable"].as_u64().unwrap_or(0);
+        let no_stop = tr["unreachable_reasons"]["no_stop_within_access"].as_u64().unwrap_or(0);
+        json!({
+            "requested": tr["requested"],
+            "completed": tr["completed"],
+            "unreachable": unreach,
+            "unreachable_reasons": tr["unreachable_reasons"],
+            "stranded": tr["stranded"],
+            "paired_return_exact": unreach == 2 * no_stop && no_stop > 0,
+        })
+    });
+
+    let doc = json!({
+        "schema": "metroflow_q06_mm_diagnose_v1",
+        "python_runtime_dependency": "none",
+        "access_walk_max_s": access_max,
+        "bridge_urban_rule": bridge_urban,
+        "nodes": n,
+        "walk_edges": walk.len(),
+        "bridge_sections_total": bridge_sections_total,
+        "urban_bridge_sections": urban_bridge_sections,
+        "active_bridge_walk_edges": active_bridge_edges,
+        "transit_stops": stops.len(),
+        "doors_total": doors.len(),
+        "doors_within_access_max": within_access_max,
+        "doors_unreachable_active": doors.len() - within_access_max,
+        "doors_bridge_walk_barrier": bridge_walk_barrier,
+        "doors_beyond_access_max_even_with_urban_bridges": beyond_even_with_urban_bridges,
+        "doors_saved_by_active_bridge_urban": saved_by_active_bridge_urban,
+        "unreachable_door_walk_s": {
+            "finite_count": unreach_finite_s.len(),
+            "disconnected_count": unreach_disconnected,
+            "min_s": q_at(&unreach_finite_s, 0.0),
+            "p50_s": q_at(&unreach_finite_s, 0.5),
+            "p90_s": q_at(&unreach_finite_s, 0.9),
+            "max_s": q_at(&unreach_finite_s, 1.0),
+        },
+        "receipt_transit": receipt_transit,
+    });
+    if let Some(p) = out_path {
+        write_json_new(&p, &doc)?;
+    }
+    Ok(doc)
 }
