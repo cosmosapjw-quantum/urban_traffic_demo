@@ -182,4 +182,36 @@ fn parallel_k1_matches_sequential_on_flagship_manifest() {
             "flagship mismatch for {o} -> {d}"
         );
     }
+
+    // Also verify the production compact budgeted solver (threads=1, threads=4, tight budget abort).
+    let arc_ids = g_par.arc_ids();
+    let arc_idx: std::collections::HashMap<&str, u32> = arc_ids
+        .iter()
+        .enumerate()
+        .map(|(i, s)| (s.as_str(), i as u32))
+        .collect();
+    let arc_to_link: Vec<u32> = (0..arc_ids.len()).map(|i| i as u32).collect();
+    let pair_refs: Vec<(&str, &str)> = pairs.iter().map(|(o, d)| (o.as_str(), d.as_str())).collect();
+    assert!(
+        g_par
+            .solve_pairs_k1_compact_budgeted(&pair_refs, &arc_to_link, 2000, 64, 4)
+            .is_none(),
+        "tight budget must abort cleanly"
+    );
+    let (compact_t1, b1) = g_par
+        .solve_pairs_k1_compact_budgeted(&pair_refs, &arc_to_link, 2000, 64 << 20, 1)
+        .expect("compact threads=1");
+    let (compact_t4, b4) = g_par
+        .solve_pairs_k1_compact_budgeted(&pair_refs, &arc_to_link, 2000, 64 << 20, 4)
+        .expect("compact threads=4");
+    assert_eq!(compact_t1, compact_t4);
+    assert_eq!(b1, b4);
+    for ((o, d), seq) in pairs.iter().zip(seq_res.iter()) {
+        let key = (g_par.node_rank(o).unwrap(), g_par.node_rank(d).unwrap());
+        let expected: Option<Vec<u32>> = seq
+            .as_ref()
+            .map(|ids| ids.iter().map(|id| arc_idx[id.as_str()]).collect());
+        let got: Option<Vec<u32>> = compact_t1.get(&key).unwrap().as_ref().map(|b| b.to_vec());
+        assert_eq!(got, expected, "compact budgeted mismatch for {o} -> {d}");
+    }
 }

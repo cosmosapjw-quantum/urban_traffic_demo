@@ -1712,7 +1712,7 @@ impl<'a> QimEngine<'a> {
         let mut output = RoadOutput::default();
         let observe = self.route.is_some();
         let stats = if self.ablate_c08 {
-            self.road.qim_step(&mut self.road_state, dt, offers, &mut |e| output.push(e, observe))?
+            self.road.qim_step_ablated(&mut self.road_state, dt, offers, &mut |e| output.push(e, observe))?
         } else {
             self.road.qim_step_with_scratch(&mut self.road_state, dt, offers, &mut self.step_scratch, &mut |e| output.push(e, observe))?
         };
@@ -1865,7 +1865,7 @@ impl<'a> QimEngine<'a> {
                 let mut output = RoadOutput::default();
                 let observe = self.route.is_some();
                 let preview_stats = if self.ablate_c08 {
-                    self.road.qim_step(&mut preview, next - t, Vec::new(), &mut |e| output.push(e, observe))?
+                    self.road.qim_step_ablated(&mut preview, next - t, Vec::new(), &mut |e| output.push(e, observe))?
                 } else {
                     self.road.qim_step_with_scratch(&mut preview, next - t, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe))?
                 };
@@ -3060,7 +3060,7 @@ mod tests {
             preview_workspace: PreviewWorkspace::new(snapshot::PreviewStorage::Reuse),
             step_scratch: QimStepScratch::default(),
             preview_scratch: QimStepScratch::default(),
-            ablate_c08: false,
+            ablate_c08: ablate_c08(),
             vtrips: vec![VTrip { tag: 0, leg: 0, mode: 1, vehicle: 0, occupants: 0,
                 release: 0., offered: 0., exit: NAN, complete: NAN, egress: 0., cargo: 0., run: 0 }],
             itrips: vec![], bus_groups: vec![], leg_completed: vec![], leg_completion_times: vec![], leg_vehicles: vec![],

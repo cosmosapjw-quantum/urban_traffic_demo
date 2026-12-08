@@ -201,14 +201,18 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
     let out = get("--out")?;
     let end = until.parse::<f64>().map_err(|_| "invalid --until")?;
     require(end.is_finite() && end >= 0., "invalid physical horizon")?;
-    let threads = m.get("--threads").copied().unwrap_or("1");
-    require(
-        threads.parse::<usize>().is_ok_and(|n| n > 0),
-        "invalid thread count",
-    )?;
+    let explicit_threads = m.get("--threads").copied();
+    let parsed_threads: usize = explicit_threads
+        .unwrap_or("1")
+        .parse::<usize>()
+        .ok()
+        .filter(|&n| n > 0)
+        .ok_or("invalid thread count")?;
+    let threads_str = parsed_threads.to_string();
     let engine = m.get("--engine").copied().unwrap_or("qim");
     if engine == "qim" {
-        let thread_prefix: Option<String> = (threads != "1").then(|| format!("--threads={threads}"));
+        let thread_prefix: Option<String> =
+            explicit_threads.map(|_| format!("--threads={parsed_threads}"));
         require(end > 0., "QIM requires positive horizon")?;
         require(
             m.get("--resume").is_some() == m.get("--prior-receipt").is_some()
@@ -313,7 +317,7 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
             resume.is_some() == prior.is_some() && source.is_none(),
             "exact resume requires --resume and --prior-receipt",
         )?;
-        argv.extend([manifest, until, threads, out, chk].map(str::to_owned));
+        argv.extend([manifest, until, threads_str.as_str(), out, chk].map(str::to_owned));
         if let (Some(r), Some(p)) = (resume, prior) {
             argv.extend([p, r].map(str::to_owned));
         }
@@ -338,7 +342,7 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
                 resume.unwrap_or("-"),
                 source.unwrap_or("-"),
                 until,
-                threads,
+                threads_str.as_str(),
                 chk,
                 out,
             ]

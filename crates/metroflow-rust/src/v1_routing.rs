@@ -177,11 +177,11 @@ impl V1RoutingGraph {
         (found, expanded, truncated)
     }
 
-    pub(crate) fn node_rank(&self, node: &str) -> Option<u32> {
+    pub fn node_rank(&self, node: &str) -> Option<u32> {
         self.node_ranks.get(node).and_then(|&r| u32::try_from(r).ok())
     }
 
-    pub(crate) fn arc_ids(&self) -> &[String] {
+    pub fn arc_ids(&self) -> &[String] {
         &self.ids
     }
 
@@ -243,16 +243,16 @@ impl V1RoutingGraph {
     /// - Tracks entry, path, and chunk potential bytes against `available_budget`; returns
     ///   `None` (aborting cleanly without OOM) if the budget would be exceeded so the caller
     ///   falls back to sequential leg-order routing and fail-closed budget enforcement.
-    pub(crate) fn solve_pairs_k1_compact_budgeted(
+    pub fn solve_pairs_k1_compact_budgeted(
         &self,
         pairs: &[(&str, &str)],
         arc_to_link: &[u32],
         expansion_budget: usize,
         available_budget: usize,
         active_threads: usize,
-    ) -> Option<HashMap<(u32, u32), Option<Box<[u32]>>>> {
+    ) -> Option<(HashMap<(u32, u32), Option<Box<[u32]>>>, usize)> {
         if pairs.is_empty() || arc_to_link.len() != self.ids.len() {
-            return Some(HashMap::new());
+            return Some((HashMap::new(), 0));
         }
         let mut by_dest: HashMap<&str, (u32, Vec<(&str, u32)>)> = HashMap::new();
         for &(o, d) in pairs {
@@ -266,7 +266,7 @@ impl V1RoutingGraph {
                 .push((o, or));
         }
         if by_dest.is_empty() {
-            return Some(HashMap::new());
+            return Some((HashMap::new(), 0));
         }
         let mut groups: Vec<(&str, u32, Vec<(&str, u32)>)> = by_dest
             .into_iter()
@@ -287,9 +287,23 @@ impl V1RoutingGraph {
         }
 
         let mut out: HashMap<(u32, u32), Option<Box<[u32]>>> = HashMap::with_capacity(total_pairs);
-        let mut used_bytes: usize = 0;
+        let mut used_bytes: usize = min_map_bytes;
 
-        if active_threads <= 1 {
+        let max_chunk_by_budget = if per_dest_pot_bytes == 0 {
+            32usize
+        } else {
+            available_budget.saturating_sub(used_bytes) / per_dest_pot_bytes
+        };
+        if max_chunk_by_budget == 0 {
+            return None;
+        }
+        let parallel_chunk = if active_threads <= 1 {
+            1usize
+        } else {
+            active_threads.clamp(1, 32).min(max_chunk_by_budget)
+        };
+
+        if parallel_chunk <= 1 {
             for (d, dr, origins) in &groups {
                 if used_bytes.saturating_add(per_dest_pot_bytes) > available_budget {
                     return None;
@@ -306,23 +320,43 @@ impl V1RoutingGraph {
                     let path_bytes = path
                         .as_ref()
                         .map_or(0, |p| p.len().saturating_mul(std::mem::size_of::<u32>()));
-                    used_bytes = used_bytes
-                        .saturating_add(entry_overhead)
-                        .saturating_add(path_bytes);
+                    used_bytes = used_bytes.saturating_add(path_bytes);
                     if used_bytes.saturating_add(per_dest_pot_bytes) > available_budget {
                         return None;
                     }
                     out.insert((or, *dr), path);
                 }
             }
-            return Some(out);
+            return Some((out, used_bytes));
         }
 
-        let chunk_size = active_threads.clamp(2, 32);
-        for chunk in groups.chunks(chunk_size) {
+        for chunk in groups.chunks(parallel_chunk) {
             let chunk_pot_bytes = chunk.len().saturating_mul(per_dest_pot_bytes);
             if used_bytes.saturating_add(chunk_pot_bytes) > available_budget {
-                return None;
+                for (d, dr, origins) in chunk {
+                    if used_bytes.saturating_add(per_dest_pot_bytes) > available_budget {
+                        return None;
+                    }
+                    let values = self.potential_readonly(d);
+                    for &(o, or) in origins {
+                        let path = self.search_k1_mapped_with_potential(
+                            o,
+                            *dr as usize,
+                            &values,
+                            arc_to_link,
+                            expansion_budget,
+                        );
+                        let path_bytes = path
+                            .as_ref()
+                            .map_or(0, |p| p.len().saturating_mul(std::mem::size_of::<u32>()));
+                        used_bytes = used_bytes.saturating_add(path_bytes);
+                        if used_bytes.saturating_add(per_dest_pot_bytes) > available_budget {
+                            return None;
+                        }
+                        out.insert((or, *dr), path);
+                    }
+                }
+                continue;
             }
             let chunk_results: Vec<Vec<((u32, u32), Option<Box<[u32]>>)>> = chunk
                 .par_iter()
@@ -348,9 +382,7 @@ impl V1RoutingGraph {
                     let path_bytes = path
                         .as_ref()
                         .map_or(0, |p| p.len().saturating_mul(std::mem::size_of::<u32>()));
-                    used_bytes = used_bytes
-                        .saturating_add(entry_overhead)
-                        .saturating_add(path_bytes);
+                    used_bytes = used_bytes.saturating_add(path_bytes);
                     if used_bytes > available_budget {
                         return None;
                     }
@@ -358,7 +390,7 @@ impl V1RoutingGraph {
                 }
             }
         }
-        Some(out)
+        Some((out, used_bytes))
     }
 
     /// Theorem R03.2: Precompute unique destination potentials in parallel, then solve
@@ -607,13 +639,15 @@ mod pure_routing_tests {
             .is_none());
 
         // Ample budget produces exact sequential parity for both threads=1 and threads=4.
-        let seq_map = g
+        let (seq_map, seq_bytes) = g
             .solve_pairs_k1_compact_budgeted(&pairs, &arc_to_link, 2000, 1 << 20, 1)
             .expect("threads=1 precompute");
-        let par_map = g
+        let (par_map, par_bytes) = g
             .solve_pairs_k1_compact_budgeted(&pairs, &arc_to_link, 2000, 1 << 20, 4)
             .expect("threads=4 precompute");
         assert_eq!(seq_map, par_map);
+        assert_eq!(seq_bytes, par_bytes);
+        assert!(seq_bytes >= 2 * 64);
 
         for (o, d) in [("origin", "dest"), ("n2", "dest")] {
             let (found, _, _) = g.search_inner(o, d, 1, 2000).unwrap();

@@ -146,5 +146,53 @@ fn c09_diagnose_mm_partitions_bridge_barrier_and_far_doors() {
     assert_eq!(attr["bus_outward_no_stop_within_access"], 70);
     assert_eq!(attr["bus_total_no_stop_unreachable"], 140);
     assert!(out_p.is_file());
+
+    // Regression test for `calendar.destination_choice` (`ChoiceRow = (home, purpose, [(dest, weight)])`):
+    // Shift h0's work trips from 50/50 (w1/w3) to 80/20 (preserving stock sum 100.0):
+    // h0->w1 becomes 48 (reachable), h0->w3 becomes 12 (dest unreach); h2 stays 20/20.
+    let man_dc = tmp.join("manifest_dc.json");
+    let out_dc = tmp.join("diag_dc.json");
+    std::fs::write(
+        &man_dc,
+        serde_json::to_vec(&json!({
+            "static": {
+                "activities": [
+                    ["\"h0\"", "b0", "n0"],
+                    ["\"h2\"", "b2", "n2"],
+                    ["\"w1\"", "b1", "n1"],
+                    ["\"w3\"", "b3", "n3"]
+                ]
+            },
+            "calendar": {
+                "labels": ["null", "\"h0\"", "\"h2\"", "\"w1\"", "\"w3\"", "\"work\"", "\"bus\"", "\"interzonal\"", "\"intrazonal\"", "\"external\""],
+                "constants": [0, 0, 7, 8, 9],
+                "config": [100.0, 0.0, 0.0, 0.0, 1.0],
+                "homes": [[1, 60.0, 0], [2, 40.0, 0]],
+                "targets": [[5, 0, 0, 100.0, 100.0, false, [[3, 50.0], [4, 50.0]]]],
+                "modes": [[6, 6, 1.0, 25.0, false]],
+                "laws": [],
+                "destination_choice": [[1, 5, [[3, 80.0], [4, 20.0]]]]
+            }
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+    let doc_dc = qim_converge::command(&[
+        "diagnose-mm".to_owned(),
+        city_p.display().to_string(),
+        mm_p.display().to_string(),
+        "--manifest".to_owned(),
+        man_dc.display().to_string(),
+        "--out".to_owned(),
+        out_dc.display().to_string(),
+    ])
+    .unwrap();
+    let attr_dc = &doc_dc["manifest_bus_attribution"];
+    assert_eq!(attr_dc["bus_outward_requested"], 100);
+    assert_eq!(attr_dc["bus_outward_origin_unreach_only"], 20);
+    assert_eq!(attr_dc["bus_outward_dest_unreach_only"], 12);
+    assert_eq!(attr_dc["bus_outward_both_unreach"], 20);
+    assert_eq!(attr_dc["bus_outward_no_stop_within_access"], 52);
+    assert_eq!(attr_dc["bus_total_no_stop_unreachable"], 104);
     let _ = std::fs::remove_dir_all(&tmp);
 }

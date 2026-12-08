@@ -267,32 +267,34 @@ def run_exp_a_flagship_ab(
 def run_exp_b_ablation(
     manifest: Path,
     mm: Path,
+    pre_c06_bin: Path,
     q07_bin: Path,
     work_dir: Path,
     repeats: int,
     expected_digests: list[dict[str, Any]],
     reuse_existing: bool = False,
 ) -> dict[str, Any]:
-    print(f"[Exp B] Component ablation C06/C07/C08 (N={repeats} per arm, fabric 24h)...", flush=True)
+    print(f"[Exp B] Component ablation pre_c06 + C06/C07/C08 (8 arms, N={repeats} interleaved, fabric 24h)...", flush=True)
     law = f"{FLAGSHIP_LAW_BASE};mm={mm}"
     abl_dir = work_dir / "exp_b_ablation"
     abl_dir.mkdir(parents=True, exist_ok=True)
-    specs: list[tuple[str, list[str], dict[str, str]]] = [
-        ("all_ablated_t1", [], {"METROFLOW_QIM_ABLATE_C06": "1", "METROFLOW_QIM_ABLATE_C07": "1", "METROFLOW_QIM_ABLATE_C08": "1"}),
-        ("c06_only_t1", [], {"METROFLOW_QIM_ABLATE_C07": "1", "METROFLOW_QIM_ABLATE_C08": "1"}),
-        ("c06_only_t24", ["--threads=24"], {"METROFLOW_QIM_ABLATE_C07": "1", "METROFLOW_QIM_ABLATE_C08": "1"}),
-        ("c06_c07_t1", [], {"METROFLOW_QIM_ABLATE_C08": "1"}),
-        ("c06_c07_t24", ["--threads=24"], {"METROFLOW_QIM_ABLATE_C08": "1"}),
-        ("full_q07_t1", [], {}),
-        ("full_q07_t24", ["--threads=24"], {}),
+    specs: list[tuple[str, Path, list[str], dict[str, str]]] = [
+        ("pre_c06", pre_c06_bin, [], {}),
+        ("all_ablated_t1", q07_bin, [], {"METROFLOW_QIM_ABLATE_C06": "1", "METROFLOW_QIM_ABLATE_C07": "1", "METROFLOW_QIM_ABLATE_C08": "1"}),
+        ("c06_only_t1", q07_bin, [], {"METROFLOW_QIM_ABLATE_C07": "1", "METROFLOW_QIM_ABLATE_C08": "1"}),
+        ("c06_only_t24", q07_bin, ["--threads=24"], {"METROFLOW_QIM_ABLATE_C07": "1", "METROFLOW_QIM_ABLATE_C08": "1"}),
+        ("c06_c07_t1", q07_bin, [], {"METROFLOW_QIM_ABLATE_C08": "1"}),
+        ("c06_c08_t1", q07_bin, [], {"METROFLOW_QIM_ABLATE_C07": "1"}),
+        ("full_q07_t1", q07_bin, [], {}),
+        ("full_q07_t24", q07_bin, ["--threads=24"], {}),
     ]
-    arm_runs: dict[str, list[dict[str, Any]]] = {name: [] for name, _, _ in specs}
+    arm_runs: dict[str, list[dict[str, Any]]] = {name: [] for name, _, _, _ in specs}
     for rep in range(repeats):
-        for name, extra, env_extra in specs:
+        for name, exe, extra, env_extra in specs:
             rec = abl_dir / f"{name}_r{rep}.json"
             tm = abl_dir / f"{name}_r{rep}.time"
             res = run_bounded_qim(
-                q07_bin,
+                exe,
                 [*extra, str(manifest), "86400", str(rec), DIGEST_TIMES_24H, law],
                 rec,
                 tm,
@@ -308,18 +310,25 @@ def run_exp_b_ablation(
             )
 
     arms = {name: summarize_arm(runs, expected_digests) for name, runs in arm_runs.items()}
+    pre = arms["pre_c06"]
     t1_all = arms["all_ablated_t1"]
     t1_c06 = arms["c06_only_t1"]
-    t1_c06_c07 = arms["c06_c07_t1"]
-    t1_full = arms["full_q07_t1"]
     t24_c06 = arms["c06_only_t24"]
+    t1_c06_c07 = arms["c06_c07_t1"]
+    t1_c06_c08 = arms["c06_c08_t1"]
+    t1_full = arms["full_q07_t1"]
     t24_full = arms["full_q07_t24"]
     deltas = {
+        "unablated_residual_wall_vs_pre_c06_s": pre["wall_s"]["median"] - t1_all["wall_s"]["median"],
+        "unablated_residual_sim_vs_pre_c06_s": pre["simulation_s"]["median"] - t1_all["simulation_s"]["median"],
         "c06_single_thread_registry_saved_s": t1_all["registry_build_s"]["median"] - t1_c06["registry_build_s"]["median"],
-        "c06_parallel_extra_registry_saved_s": t1_c06["registry_build_s"]["median"] - t24_c06["registry_build_s"]["median"],
-        "c07_single_thread_simulation_saved_s": t1_c06["simulation_s"]["median"] - t1_c06_c07["simulation_s"]["median"],
-        "c08_single_thread_simulation_saved_s": t1_c06_c07["simulation_s"]["median"] - t1_full["simulation_s"]["median"],
-        "total_single_thread_wall_saved_s": t1_all["wall_s"]["median"] - t1_full["wall_s"]["median"],
+        "c06_parallel_24t_extra_registry_saved_s": t1_c06["registry_build_s"]["median"] - t24_c06["registry_build_s"]["median"],
+        "c06_cross_phase_sim_shift_under_ablate_c08_s": t1_all["simulation_s"]["median"] - t1_c06["simulation_s"]["median"],
+        "c07_leave_one_out_simulation_saved_s": t1_c06_c08["simulation_s"]["median"] - t1_full["simulation_s"]["median"],
+        "c07_cumulative_under_ablate_c08_simulation_saved_s": t1_c06["simulation_s"]["median"] - t1_c06_c07["simulation_s"]["median"],
+        "c08_leave_one_out_simulation_saved_s": t1_c06_c07["simulation_s"]["median"] - t1_full["simulation_s"]["median"],
+        "total_single_thread_wall_saved_vs_pre_c06_s": pre["wall_s"]["median"] - t1_full["wall_s"]["median"],
+        "total_single_thread_wall_saved_vs_all_ablated_s": t1_all["wall_s"]["median"] - t1_full["wall_s"]["median"],
         "extra_parallel_24t_wall_saved_s": t1_full["wall_s"]["median"] - t24_full["wall_s"]["median"],
     }
     return {
@@ -656,8 +665,15 @@ def run_smoke_fixture(repo_root: Path, q07_bin: Path, out_json: Path) -> dict[st
             wd / "ra.time",
             env_extra={"METROFLOW_QIM_ABLATE_C06": "1", "METROFLOW_QIM_ABLATE_C07": "1", "METROFLOW_QIM_ABLATE_C08": "1"},
         )
+        rc7 = run_bounded_qim(
+            q07_bin,
+            [str(fix), "120", str(wd / "rc7.json"), "60,120", law],
+            wd / "rc7.json",
+            wd / "rc7.time",
+            env_extra={"METROFLOW_QIM_ABLATE_C07": "1"},
+        )
         assert r1["threads"] == 1 and r4["threads"] == 4
-        assert r1["digests"] == r4["digests"] == ra["digests"]
+        assert r1["digests"] == r4["digests"] == ra["digests"] == rc7["digests"]
         doc = {
             "schema": "metroflow_q07_benchmark_smoke_v1",
             "fixture_sha256": sha256_file(fix),
@@ -665,6 +681,7 @@ def run_smoke_fixture(repo_root: Path, q07_bin: Path, out_json: Path) -> dict[st
             "t1": summarize_arm([r1]),
             "t4": summarize_arm([r4], r1["digests"]),
             "all_ablated": summarize_arm([ra], r1["digests"]),
+            "c07_ablated": summarize_arm([rc7], r1["digests"]),
         }
         out_json.parent.mkdir(parents=True, exist_ok=True)
         out_json.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
@@ -680,7 +697,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--scipy-python", type=Path, default=None)
     ap.add_argument("--work-dir", type=Path, default=None)
     ap.add_argument("--repeats", type=int, default=5)
-    ap.add_argument("--ablation-repeats", type=int, default=3)
+    ap.add_argument("--ablation-repeats", type=int, default=5)
     ap.add_argument("--out-json", type=Path, required=True)
     ap.add_argument("--smoke-fixture", action="store_true")
     ap.add_argument("--reuse-existing", action="store_true")
@@ -734,6 +751,7 @@ def main(argv: list[str] | None = None) -> int:
     exp_b = run_exp_b_ablation(
         fab_dir / "prep_1.25/manifest.sparse.json",
         fab_dir / "mm_1.25.json",
+        args.pre_c06_bin,
         q07_bin,
         args.work_dir,
         args.ablation_repeats,

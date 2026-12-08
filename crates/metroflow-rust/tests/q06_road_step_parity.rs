@@ -90,11 +90,21 @@ fn self_contained_multi_law_and_signalized_c08_ablation_parity() {
         let save_p = tmp.join(format!("{label}_save.json"));
         let res_p = tmp.join(format!("{label}_resume.json"));
         let st_s = Command::new(bin)
+            .env_remove("METROFLOW_THREADS")
+            .env_remove("RAYON_NUM_THREADS")
+            .env_remove("METROFLOW_QIM_ABLATE_C06")
+            .env_remove("METROFLOW_QIM_ABLATE_C07")
+            .env_remove("METROFLOW_QIM_ABLATE_C08")
             .args(["--save", man_p.to_str().unwrap(), "90", law, ckpt.to_str().unwrap(), save_p.to_str().unwrap()])
             .output()
             .expect("save");
         assert!(st_s.status.success(), "{}", String::from_utf8_lossy(&st_s.stderr));
         let st_r = Command::new(bin)
+            .env_remove("METROFLOW_THREADS")
+            .env_remove("RAYON_NUM_THREADS")
+            .env_remove("METROFLOW_QIM_ABLATE_C06")
+            .env_remove("METROFLOW_QIM_ABLATE_C07")
+            .env_remove("METROFLOW_QIM_ABLATE_C08")
             .args(["--resume", man_p.to_str().unwrap(), ckpt.to_str().unwrap(), "180", law, res_p.to_str().unwrap()])
             .output()
             .expect("resume");

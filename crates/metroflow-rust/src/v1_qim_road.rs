@@ -307,6 +307,7 @@ pub(crate) struct QimStepScratch {
     sig_cache_clock: bool,
     sig_cache_t: f64,
     sig_cache_min_edge: f64,
+    ablate_inner: bool,
 }
 
 /// Static configuration of a QIM road run.
@@ -769,6 +770,23 @@ impl V1Road {
         self.qim_step_with_scratch(s, dt, offers, &mut scratch, emit)
     }
 
+    /// Complete C08 ablation path (`METROFLOW_QIM_ABLATE_C08=1`): disables cross-step
+    /// scratch reuse, signal-edge caching, empty-window/empty-cell short-circuits, and
+    /// the `!bulk` idle `Motion`-struct skip to match pre-C08 step allocation work.
+    pub(crate) fn qim_step_ablated(
+        &self,
+        s: &mut QimRoadState,
+        dt: f64,
+        offers: Vec<QimAtom>,
+        emit: &mut dyn FnMut(QimEvent),
+    ) -> CoreResult<QimTickStats> {
+        let mut scratch = QimStepScratch {
+            ablate_inner: true,
+            ..QimStepScratch::default()
+        };
+        self.qim_step_with_scratch(s, dt, offers, &mut scratch, emit)
+    }
+
     /// Zero-allocation SoA scratch implementation of `qim_step` (Theorems R05.1–R05.2).
     /// Bit-identical to `qim_step` across all laws, clocks, and admission modes.
     pub(crate) fn qim_step_with_scratch(
@@ -812,7 +830,8 @@ impl V1Road {
             }
         }
         let road_ptr = self as *const V1Road as usize;
-        let sig_hit = scratch.sig_cache_valid
+        let sig_hit = !scratch.ablate_inner
+            && scratch.sig_cache_valid
             && scratch.sig_cache_road_ptr == road_ptr
             && scratch.sig_cache_clock == s.clock_events
             && t >= scratch.sig_cache_t
@@ -871,7 +890,7 @@ impl V1Road {
         }
         let n = self.groups.len();
         scratch.factor.resize(n, 1.0);
-        if self.windows.is_empty() {
+        if !scratch.ablate_inner && self.windows.is_empty() {
             scratch.factor.fill(1.0);
         } else {
             let mid = t + dt / 2.;
@@ -943,12 +962,12 @@ impl V1Road {
         scratch.space.resize(n, 0.0);
         for i in 0..n {
             let c = &s.cells[i];
-            let occ = if c.queue.is_empty() {
+            let occ = if !scratch.ablate_inner && c.queue.is_empty() {
                 0.0
             } else {
                 sum(c.queue.iter().map(|a| a.mass * self.qim_footprint(ext, a.tag)))
             };
-            let holes = if !waves || c.holes.is_empty() {
+            let holes = if !waves || (!scratch.ablate_inner && c.holes.is_empty()) {
                 0.0
             } else {
                 sum(c.holes.iter().map(|h| h.1))
@@ -974,7 +993,11 @@ impl V1Road {
         // Motion of every cell from the old state; ready times of the atoms that can
         // reach the downstream end inside this step. Atoms are ordered by target.
         let bulk = s.law == QimLaw::V03Bulk;
-        let mut motions: Vec<(Motion, f64)> = if bulk { Vec::with_capacity(n) } else { Vec::new() };
+        let mut motions: Vec<(Motion, f64)> = if bulk || scratch.ablate_inner {
+            Vec::with_capacity(n)
+        } else {
+            Vec::new()
+        };
         if scratch.ready.len() < n {
             scratch.ready.resize_with(n, Vec::new);
         }
@@ -991,6 +1014,21 @@ impl V1Road {
                     } else {
                         break;
                     }
+                }
+                if scratch.ablate_inner {
+                    let idle = Motion {
+                        dx: 0.,
+                        speed: 0.,
+                        v0: 0.,
+                        target: 0.,
+                        tau: 1.,
+                        accel: 1.,
+                        brake: 1.,
+                        latent: BTreeMap::new(),
+                        initial: BTreeMap::new(),
+                        hazards: BTreeMap::new(),
+                    };
+                    motions.push((idle, 0.));
                 }
                 continue;
             }
@@ -1016,6 +1054,9 @@ impl V1Road {
                 }
             }
             motions.push((m, distance));
+        }
+        if scratch.ablate_inner {
+            std::hint::black_box(&motions);
         }
         for i in 0..n {
             if !bulk {

@@ -1232,17 +1232,17 @@ pub fn qim_link_volumes(args: &[String]) -> Result<Value> {
     }))
 }
 
-fn multi_source_reverse_dijkstra(n: usize, rev_adj: &[Vec<(usize, f64)>], sources: &[usize]) -> Vec<f64> {
-    let mut dist = vec![f64::INFINITY; n];
-    let mut heap: BinaryHeap<Reverse<(u64, usize)>> = BinaryHeap::new();
+fn multi_source_reverse_dijkstra(n: usize, rev_adj: &[Vec<(usize, f32)>], sources: &[usize]) -> Vec<f32> {
+    let mut dist = vec![f32::INFINITY; n];
+    let mut heap: BinaryHeap<Reverse<(u32, usize)>> = BinaryHeap::new();
     for &s in sources {
         if s < n && dist[s] > 0.0 {
             dist[s] = 0.0;
-            heap.push(Reverse((0.0_f64.to_bits(), s)));
+            heap.push(Reverse((0.0_f32.to_bits(), s)));
         }
     }
     while let Some(Reverse((bits, u))) = heap.pop() {
-        let du = f64::from_bits(bits);
+        let du = f32::from_bits(bits);
         if du > dist[u] {
             continue;
         }
@@ -1327,28 +1327,64 @@ fn attribute_manifest_bus_legs(
         .into_iter()
         .map(|(h, d, p, l)| ((h, d, p), l))
         .collect();
-    let choice_rows: Vec<(u32, u32, u32, f64)> = match cal.get("choice") {
+    #[allow(clippy::type_complexity)]
+    let choice_rows: Vec<(u32, u32, Vec<(u32, f64)>)> = match cal.get("destination_choice") {
         Some(v) if !v.is_null() => serde_json::from_value(v.clone())
-            .map_err(|e| format!("calendar.choice: {e}"))?,
+            .map_err(|e| format!("calendar.destination_choice: {e}"))?,
         _ => Vec::new(),
     };
     let mut choice_index: HashMap<(u32, u32), Vec<(usize, f64)>> = HashMap::new();
     if !choice_rows.is_empty() {
-        let mut target_dest_idx: HashMap<u32, HashMap<u32, usize>> = HashMap::new();
+        let home_ids: std::collections::HashSet<u32> = homes.iter().map(|h| h.0).collect();
+        require(home_ids.len() == homes.len(), "duplicate choice home")?;
+        #[allow(clippy::type_complexity)]
+        let mut support: HashMap<u32, (&(u32, u32, u32, f64, f64, bool, Vec<(u32, f64)>), HashMap<u32, usize>)> =
+            HashMap::new();
         for t in &targets {
-            let mut m = HashMap::new();
-            for (di, &(d, _)) in t.6.iter().enumerate() {
-                m.insert(d, di);
+            let mut positions = HashMap::new();
+            for (di, &(d, w)) in t.6.iter().enumerate() {
+                require(
+                    w.is_finite() && w >= 0.0 && positions.insert(d, di).is_none(),
+                    "invalid choice stock support",
+                )?;
             }
-            target_dest_idx.insert(t.0, m);
+            require(
+                support.insert(t.0, (t, positions)).is_none(),
+                "duplicate choice purpose",
+            )?;
         }
-        for (h, p, d, w) in choice_rows {
-            if let Some(di) = target_dest_idx.get(&p).and_then(|m| m.get(&d)).copied() {
-                choice_index.entry((h, p)).or_default().push((di, w));
+        for (h, g, weights) in choice_rows {
+            let &(t, ref positions) = support.get(&g).ok_or("unknown choice purpose")?;
+            require(
+                home_ids.contains(&h) && !t.5 && t.3 > 0.0 && !weights.is_empty(),
+                "invalid destination_choice row",
+            )?;
+            let mut row = Vec::with_capacity(weights.len());
+            for (d, w) in weights {
+                let di = *positions.get(&d).ok_or("unknown choice destination")?;
+                require(
+                    t.6[di].1 > 0.0 && w.is_finite() && w > 0.0,
+                    "destination_choice must preserve positive stock support",
+                )?;
+                row.push((di, w));
             }
-        }
-        for v in choice_index.values_mut() {
-            v.sort_by_key(|x| x.0);
+            row.sort_unstable_by_key(|r| r.0);
+            require(
+                !row.windows(2).any(|r| r[0].0 == r[1].0),
+                "duplicate choice destination",
+            )?;
+            let before: f64 = row.iter().map(|r| t.6[r.0].1).sum();
+            let after: f64 = row.iter().map(|r| r.1).sum();
+            require(
+                before.is_finite()
+                    && after.is_finite()
+                    && (after - before).abs() <= 1e-12 * before,
+                "destination_choice row mass differs from stock",
+            )?;
+            require(
+                choice_index.insert((h, g), row).is_none(),
+                "duplicate destination_choice row",
+            )?;
         }
     }
 
@@ -1597,9 +1633,9 @@ pub fn diagnose_mm(args: &[String]) -> Result<Value> {
     }
 
     let walk = mm["walk"].as_array().ok_or("mm.walk missing")?;
-    let mut rev_active: Vec<Vec<(usize, f64)>> = vec![Vec::new(); n];
-    let mut rev_no_bridge: Vec<Vec<(usize, f64)>> = vec![Vec::new(); n];
-    let mut rev_with_urban: Vec<Vec<(usize, f64)>> = vec![Vec::new(); n];
+    let mut rev_active: Vec<Vec<(usize, f32)>> = vec![Vec::new(); n];
+    let mut rev_no_bridge: Vec<Vec<(usize, f32)>> = vec![Vec::new(); n];
+    let mut rev_with_urban: Vec<Vec<(usize, f32)>> = vec![Vec::new(); n];
     let mut active_bridge_edges = 0usize;
     let mut active_edges_set: std::collections::HashSet<(usize, usize)> = std::collections::HashSet::with_capacity(walk.len());
 
@@ -1607,9 +1643,9 @@ pub fn diagnose_mm(args: &[String]) -> Result<Value> {
         let arr = e.as_array().ok_or("walk edge")?;
         let u = arr[0].as_u64().ok_or("walk u")? as usize;
         let v = arr[1].as_u64().ok_or("walk v")? as usize;
-        // `mm.walk` tuple format is `[u, v, length_m, walk_time_s]` (symmetric walk_time_s),
+        // `mm.walk` tuple format is `[u, v, length_m, walk_time_s]` (symmetric `f32` walk_time_s),
         // matching `v1_qim_mm::MmNet::build`.
-        let walk_s = arr[3].as_f64().ok_or("walk time_s")?;
+        let walk_s = arr[3].as_f64().ok_or("walk time_s")? as f32;
         let key = if u <= v { (u, v) } else { (v, u) };
         active_edges_set.insert(key);
         let is_bridge = bridge_pairs.contains_key(&key);
@@ -1630,8 +1666,9 @@ pub fn diagnose_mm(args: &[String]) -> Result<Value> {
     for (&(u, v), (w_s, hier)) in &bridge_pairs {
         let is_urban = !matches!(hier.as_str(), "expressway" | "motorway" | "ramp");
         if is_urban && !active_edges_set.contains(&(u, v)) && u < n && v < n {
-            rev_with_urban[v].push((u, *w_s));
-            rev_with_urban[u].push((v, *w_s));
+            let wf = *w_s as f32;
+            rev_with_urban[v].push((u, wf));
+            rev_with_urban[u].push((v, wf));
         }
     }
 
@@ -1668,10 +1705,10 @@ pub fn diagnose_mm(args: &[String]) -> Result<Value> {
         let arr = dv.as_array().ok_or("door row")?;
         let blk = arr[0].as_str().ok_or("door block")?;
         let dn = arr[1].as_u64().ok_or("door node")? as usize;
-        let da = d_active.get(dn).copied().unwrap_or(f64::INFINITY);
-        let dnb = d_no_bridge.get(dn).copied().unwrap_or(f64::INFINITY);
-        let dwu = d_with_urban.get(dn).copied().unwrap_or(f64::INFINITY);
-        let unreach = da > access_max;
+        let da = d_active.get(dn).copied().unwrap_or(f32::INFINITY) as f64;
+        let dnb = d_no_bridge.get(dn).copied().unwrap_or(f32::INFINITY) as f64;
+        let dwu = d_with_urban.get(dn).copied().unwrap_or(f32::INFINITY) as f64;
+        let unreach = !da.is_finite() || da > access_max;
         block_unreach.insert(blk, unreach);
         if !unreach {
             within_access_max += 1;

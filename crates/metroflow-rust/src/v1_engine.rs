@@ -487,6 +487,7 @@ struct Router {
     link_indices: HashMap<String, usize>,
     pairs: HashMap<(String, String), Option<usize>>,
     precomputed: HashMap<(u32, u32), Option<Box<[u32]>>>,
+    precomputed_bytes: usize,
     paths: Vec<Vec<usize>>,
     path_indices: HashMap<Vec<usize>, usize>,
     estimated: usize,
@@ -536,7 +537,12 @@ impl Router {
         }
         let or = self.graph.node_rank(a)?;
         let dr = self.graph.node_rank(b)?;
-        self.precomputed.remove(&(or, dr))
+        let entry = self.precomputed.remove(&(or, dr))?;
+        let path_bytes = entry
+            .as_ref()
+            .map_or(0, |p| p.len().saturating_mul(std::mem::size_of::<u32>()));
+        self.precomputed_bytes = self.precomputed_bytes.saturating_sub(path_bytes);
+        Some(entry)
     }
     fn route_inner(&mut self, a: &str, b: &str) -> CoreResult<Option<usize>> {
         let key = (a.to_owned(), b.to_owned());
@@ -560,7 +566,7 @@ impl Router {
             }
         };
         self.estimated = self.estimated.saturating_add(a.len() + b.len() + 128);
-        if self.estimated > self.budget {
+        if self.estimated.saturating_add(self.precomputed_bytes) > self.budget {
             return Err(CoreError::resource(
                 "whole-calendar route cache budget exceeded; no demand omitted",
             ));
@@ -694,6 +700,7 @@ impl NativeWholeEngine {
         byte_budget: usize,
         parallel: ParallelPolicy,
         storage_policy: String,
+        qim_precompute_threads: Option<usize>,
     ) -> CoreResult<Self> {
         let (city, schedule) = calendar.owned_binding();
         if city != s.city
@@ -797,6 +804,7 @@ impl NativeWholeEngine {
             link_indices: indices,
             pairs: HashMap::new(),
             precomputed: HashMap::new(),
+            precomputed_bytes: 0,
             paths: Vec::new(),
             path_indices: HashMap::new(),
             estimated: estimate,
@@ -909,18 +917,29 @@ impl NativeWholeEngine {
                 let available = byte_budget.saturating_sub(router.estimated);
                 if !uniq.is_empty() && available > 0 {
                     let pairs_vec: Vec<(&str, &str)> = uniq.into_iter().collect();
-                    #[cfg(feature = "native-cli")]
-                    let threads = v1_qim_engine::active_qim_threads();
-                    #[cfg(not(feature = "native-cli"))]
-                    let threads = 1usize;
-                    if let Some(pre) = router.graph.solve_pairs_k1_compact_budgeted(
-                        &pairs_vec,
-                        &arc_to_link,
-                        2000,
-                        available,
-                        threads,
-                    ) {
+                    let solved = if let Some(qim_threads) = qim_precompute_threads {
+                        router.graph.solve_pairs_k1_compact_budgeted(
+                            &pairs_vec,
+                            &arc_to_link,
+                            2000,
+                            available,
+                            qim_threads,
+                        )
+                    } else {
+                        let p_threads = parallel.threads();
+                        parallel.run(|| {
+                            router.graph.solve_pairs_k1_compact_budgeted(
+                                &pairs_vec,
+                                &arc_to_link,
+                                2000,
+                                available,
+                                p_threads,
+                            )
+                        })
+                    };
+                    if let Some((pre, pre_bytes)) = solved {
                         router.precomputed = pre;
+                        router.precomputed_bytes = pre_bytes;
                     }
                 }
             }
@@ -1123,6 +1142,7 @@ impl NativeWholeEngine {
             if (people.len() + freight.len())
                 .saturating_mul(512)
                 .saturating_add(router.estimated)
+                .saturating_add(router.precomputed_bytes)
                 > byte_budget
             {
                 return Err(CoreError::resource(
@@ -1132,6 +1152,7 @@ impl NativeWholeEngine {
         }
         router.precomputed.clear();
         router.precomputed.shrink_to_fit();
+        router.precomputed_bytes = 0;
         if helper_required && supported[1] + supported[2] == 0 {
             return Err(bad("no supported route or internal delay in bounded set; BLOCKED_IMPLEMENTATION_DEPENDENCY"));
         }
@@ -1615,7 +1636,7 @@ crate::optional_binding::optional_pymethods!(NativeWholeEngine,
         let parallel = ParallelPolicy::new(native_threads).map_err(bad)?;
         let source: &NativeCalendar = &calendar;
         py.allow_threads(|| {
-            Self::build(source, s, byte_budget, parallel, storage_policy.to_owned())
+            Self::build(source, s, byte_budget, parallel, storage_policy.to_owned(), None)
         }).map_err(Into::into)
     }
     }
@@ -2459,16 +2480,16 @@ impl NativeWholeEngine {
 
 #[cfg(feature="native-cli")]
 fn build_native_input(manifest:serde_json::Value,threads:usize)->CoreResult<(NativeWholeEngine,usize,(f64,f64,f64))>{
-    build_native_input_with(manifest,threads,false)
+    build_native_input_with(manifest,threads,false,None)
 }
 /// As `build_native_input`, for the QIM runner: a calendar that declares an integer
 /// realization is compiled sparse (only legs that carry a vehicle or a person).
 #[cfg(feature="native-cli")]
 pub(crate) fn build_native_input_realized(manifest:serde_json::Value,threads:usize)->CoreResult<(NativeWholeEngine,usize,(f64,f64,f64))>{
-    build_native_input_with(manifest,threads,true)
+    build_native_input_with(manifest,threads,true,Some(v1_qim_engine::active_qim_threads()))
 }
 #[cfg(feature="native-cli")]
-fn build_native_input_with(manifest:serde_json::Value,threads:usize,realized:bool)->CoreResult<(NativeWholeEngine,usize,(f64,f64,f64))>{
+fn build_native_input_with(manifest:serde_json::Value,threads:usize,realized:bool,qim_precompute_threads:Option<usize>)->CoreResult<(NativeWholeEngine,usize,(f64,f64,f64))>{
     if manifest.get("schema").and_then(|v|v.as_str())!=Some("metroflow_native_declaration_v1"){
         return Err(bad("native declaration schema differs"))
     }
@@ -2497,7 +2518,7 @@ fn build_native_input_with(manifest:serde_json::Value,threads:usize,realized:boo
     let calendar_legs=calendar.owned_legs().len();
     let calendar_totals=calendar.totals();
     let parallel=ParallelPolicy::new(threads).map_err(bad)?;
-    let mut engine=NativeWholeEngine::build(&calendar,s,budget,parallel,"bounded_bytes_v1".to_owned())?;
+    let mut engine=NativeWholeEngine::build(&calendar,s,budget,parallel,"bounded_bytes_v1".to_owned(),qim_precompute_threads)?;
     drop(calendar);
     if realization.is_some(){engine.identity.push_str(":systematic-integer-v1");engine.realization=realization;}
     if manifest.get("research_interval_bins").is_some()&&manifest.get("research_rank_bins").is_some(){return Err(bad("research closures are mutually exclusive"))}
