@@ -325,4 +325,94 @@ fn r03_systematic_discrepancy_and_parallel_k1_route_equivalence() {
     assert_eq!(seq_leg_tags, par_leg_tags);
 }
 
+#[test]
+fn r04_fifo_closure_wait_and_parallel_observer_theorem() {
+    use rayon::prelude::*;
+    use std::cmp::Reverse;
+    use std::collections::BinaryHeap;
+
+    // Overlapping closures on link c: [100, 200), [180, 260), [300, 350)
+    let windows = vec![(100.0, 200.0, 0.0), (180.0, 260.0, 0.0), (300.0, 350.0, 0.0)];
+    let closure_wait = |t: f64| -> f64 {
+        let mut x = t;
+        for _ in 0..64 {
+            match windows
+                .iter()
+                .filter(|w| w.2 <= 0.0 && w.0 <= x && x < w.1)
+                .map(|w| w.1)
+                .fold(None, |m: Option<f64>, e| Some(m.map_or(e, |y| y.max(e))))
+            {
+                Some(e) => x = e,
+                None => break,
+            }
+        }
+        x - t
+    };
+    let through = |cost: f64, t: f64| -> f64 {
+        let a = t + closure_wait(t) + cost;
+        a + closure_wait(a)
+    };
+
+    // Theorem R04.1: verify FIFO monotonicity tau_c(t1) <= tau_c(t2) across dense grid & boundary jumps
+    for &cost in &[0.0, 12.5, 45.0, 150.0] {
+        let mut prev = f64::NEG_INFINITY;
+        for step in 0..=800 {
+            let t = step as f64 * 0.5;
+            let arr = through(cost, t);
+            assert!(arr >= prev, "FIFO violated at cost={cost}, t={t}: {arr} < {prev}");
+            assert!(arr >= t + cost);
+            prev = arr;
+        }
+    }
+
+    // Proposition R04.2: parallel multi-origin one_to_all with reused heap matches sequential bit-for-bit
+    let n = 40usize;
+    let mut succ = vec![Vec::<usize>::new(); n];
+    let mut costs = vec![0.0f64; n];
+    for u in 0..n {
+        costs[u] = 5.0 + (u % 7) as f64 * 2.5;
+        succ[u].push((u + 1) % n);
+        succ[u].push((u + 3) % n);
+        succ[u].sort_unstable();
+    }
+    let run_ota = |start: usize, heap: &mut BinaryHeap<Reverse<(u64, u32)>>| -> Vec<f64> {
+        let mut dist = vec![f64::INFINITY; n];
+        let mut done = vec![false; n];
+        heap.clear();
+        let a0 = through(costs[start], 95.0);
+        dist[start] = a0;
+        heap.push(Reverse((a0.to_bits(), start as u32)));
+        while let Some(Reverse((k, u))) = heap.pop() {
+            let u = u as usize;
+            if done[u] { continue; }
+            done[u] = true;
+            let du = f64::from_bits(k);
+            for &v in &succ[u] {
+                if done[v] { continue; }
+                let a = through(costs[v], du);
+                if a < dist[v] {
+                    dist[v] = a;
+                    heap.push(Reverse((a.to_bits(), v as u32)));
+                }
+            }
+        }
+        dist.into_iter().map(|d| if d.is_finite() { d - 95.0 } else { f64::INFINITY }).collect()
+    };
+    let origins: Vec<usize> = (0..n).collect();
+    let mut seq_heap = BinaryHeap::new();
+    let seq: Vec<Vec<u64>> = origins
+        .iter()
+        .map(|&o| run_ota(o, &mut seq_heap).into_iter().map(f64::to_bits).collect())
+        .collect();
+    let par: Vec<Vec<u64>> = origins
+        .par_iter()
+        .map(|&o| {
+            let mut h = BinaryHeap::new();
+            run_ota(o, &mut h).into_iter().map(f64::to_bits).collect()
+        })
+        .collect();
+    assert_eq!(seq, par);
+}
+
+
 
