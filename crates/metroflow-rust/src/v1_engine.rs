@@ -486,6 +486,7 @@ struct Router {
     graph: V1RoutingGraph,
     link_indices: HashMap<String, usize>,
     pairs: HashMap<(String, String), Option<usize>>,
+    precomputed: HashMap<(String, String), Option<Vec<String>>>,
     paths: Vec<Vec<usize>>,
     path_indices: HashMap<Vec<usize>, usize>,
     estimated: usize,
@@ -535,11 +536,19 @@ impl Router {
             self.metrics.cache_hits += 1;
             return Ok(*v);
         }
-        let (found, _, _) = self.graph.search_inner(a, b, 1, 2000).map_err(bad)?;
-        let value = if let Some(path) = found.first().filter(|p| !p.is_empty()) {
-            Some(self.declared(path)?)
+        let value = if let Some(pre) = self.precomputed.remove(&key) {
+            if let Some(path) = pre.as_deref().filter(|p| !p.is_empty()) {
+                Some(self.declared(path)?)
+            } else {
+                None
+            }
         } else {
-            None
+            let (found, _, _) = self.graph.search_inner(a, b, 1, 2000).map_err(bad)?;
+            if let Some(path) = found.first().filter(|p| !p.is_empty()) {
+                Some(self.declared(path)?)
+            } else {
+                None
+            }
         };
         self.estimated = self.estimated.saturating_add(a.len() + b.len() + 128);
         if self.estimated > self.budget {
@@ -778,6 +787,7 @@ impl NativeWholeEngine {
             graph: V1RoutingGraph::new(s.arcs, ordered_costs, Some(s.turns), 8)?,
             link_indices: indices,
             pairs: HashMap::new(),
+            precomputed: HashMap::new(),
             paths: Vec::new(),
             path_indices: HashMap::new(),
             estimated: estimate,
@@ -836,6 +846,41 @@ impl NativeWholeEngine {
         let mut supported = [0usize; 3];
         let mut convolution: HashMap<(usize, usize), SharedLaw> = HashMap::new();
         let mut helper_required = false;
+        // Theorem R03.2: precompute unique (origin, destination) loopless k=1 paths in
+        // parallel across destinations and pairs before sequential leg-order interning.
+        {
+            let labels = calendar.owned_labels();
+            let mut uniq: HashSet<(&str, &str)> = HashSet::new();
+            for leg in calendar.owned_legs() {
+                let m = leg.metadata;
+                let mode = labels[m[3] as usize].as_str();
+                let endpoint = labels[m[7] as usize].as_str();
+                if mode == "\"car\"" && endpoint == "\"interzonal\"" {
+                    if let (Some(a), Some(b)) = (activities.get(&(m[0] as usize)), activities.get(&(m[1] as usize))) {
+                        if let (Some(an), Some(bn)) = (a.car.as_deref(), b.car.as_deref()) {
+                            if an != bn {
+                                uniq.insert((an, bn));
+                            }
+                        }
+                    }
+                } else if mode == "\"freight\"" {
+                    if let Some(b) = activities.get(&(m[1] as usize)) {
+                        if let (Some(block), Some(a), Some(node)) = (&s.depot, s.depot_node.as_deref(), b.service.as_deref()) {
+                            if block != &b.block {
+                                uniq.insert((a, node));
+                            }
+                        }
+                    }
+                }
+            }
+            if !uniq.is_empty() && uniq.len().saturating_mul(128) <= byte_budget {
+                let pairs_vec: Vec<(String, String)> = uniq
+                    .into_iter()
+                    .map(|(a, b)| (a.to_owned(), b.to_owned()))
+                    .collect();
+                router.precomputed = router.graph.solve_pairs_k1_parallel(&pairs_vec, 2000);
+            }
+        }
         let mut pending_sums = [Sum::default(), Sum::default(), Sum::default()];
         for (i, leg) in calendar.owned_legs().iter().enumerate() {
             let id = calendar
