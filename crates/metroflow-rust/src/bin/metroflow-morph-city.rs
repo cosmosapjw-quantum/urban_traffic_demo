@@ -2,6 +2,10 @@
 //! usage: metroflow-morph-city generate STYLE TERRAIN SIZE_M SEED POPULATION CITY_JSON RECEIPT_JSON [GRAIN]
 //!        metroflow-morph-city generate-with CALIBRATION_JSON STYLE TERRAIN SIZE_M SEED POPULATION CITY_JSON RECEIPT_JSON
 //!        metroflow-morph-city metrics CITY_JSON METRICS_JSON
+//!        metroflow-morph-city audit CITY_JSON [LABEL] [--out OUT_JSON]
+//!        metroflow-morph-city fabric-city CITY_JSON OUT_JSON
+//!        metroflow-morph-city fabric-calibrate FAB2_DIR OUT_JSON [--exclude TOWN ...]
+//!        metroflow-morph-city fabric-validate FAB2_DIR OUT_JSON [--seeds 11,12] [--terrain flat] [--size 8000] [--population 100000] [--families f1,f2]
 //!        metroflow-morph-city styles
 //! `generate-with` runs the fabric generator (fabric-* styles) from another calibration table,
 //! such as a held-out fold of tools/research/fabric_calibration.py.
@@ -73,6 +77,100 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             println!("{}", serde_json::to_string(&res)?);
         }
+        Some("fabric-city") if a.len() == 4 => {
+            let t0 = std::time::Instant::now();
+            let city: serde_json::Value = serde_json::from_reader(BufReader::new(File::open(&a[2])?))?;
+            let res = _metroflow_rust::fabric_eval::fabric_city(&city)?;
+            serde_json::to_writer_pretty(create(&a[3])?, &res)?;
+            println!(
+                "{}",
+                serde_json::json!({
+                    "schema": res["schema"],
+                    "mask_km2": res["mask"]["km2"],
+                    "blocks_n": res["town"]["blocks"]["n"],
+                    "tiles_n": res["tiles"].as_array().map(Vec::len).unwrap_or(0),
+                    "wall_s": t0.elapsed().as_secs_f64()
+                })
+            );
+        }
+        Some("fabric-calibrate") if a.len() >= 4 => {
+            let mut exclude = Vec::<String>::new();
+            let mut i = 4usize;
+            while i < a.len() {
+                if a[i] == "--exclude" {
+                    i += 1;
+                    while i < a.len() && !a[i].starts_with("--") {
+                        exclude.push(a[i].clone());
+                        i += 1;
+                    }
+                } else {
+                    return Err(format!("unexpected fabric-calibrate argument: {}", a[i]).into());
+                }
+            }
+            let res = _metroflow_rust::fabric_eval::fabric_calibrate(std::path::Path::new(&a[2]), &exclude)?;
+            serde_json::to_writer_pretty(create(&a[3])?, &res)?;
+            println!("{}", serde_json::json!({"schema": res["schema"], "families": res["families"].as_object().map(|m| m.len()).unwrap_or(0), "excluded": exclude}));
+        }
+        Some("fabric-validate") if a.len() >= 4 => {
+            let mut seeds: Vec<u64> = vec![11, 12];
+            let mut terrain = "flat".to_owned();
+            let mut size_m = 8000.0_f64;
+            let mut population = 100_000_u64;
+            let mut families: Option<Vec<String>> = None;
+            let mut i = 4usize;
+            while i < a.len() {
+                match a[i].as_str() {
+                    "--seeds" => {
+                        i += 1;
+                        let s = a.get(i).ok_or("--seeds requires a value")?;
+                        seeds = s.split(',').filter(|x| !x.is_empty()).map(|x| x.parse::<u64>()).collect::<Result<Vec<_>, _>>()?;
+                        i += 1;
+                    }
+                    "--terrain" => {
+                        i += 1;
+                        terrain = a.get(i).ok_or("--terrain requires a value")?.clone();
+                        i += 1;
+                    }
+                    "--size" => {
+                        i += 1;
+                        size_m = a.get(i).ok_or("--size requires a value")?.parse()?;
+                        i += 1;
+                    }
+                    "--population" => {
+                        i += 1;
+                        population = a.get(i).ok_or("--population requires a value")?.parse()?;
+                        i += 1;
+                    }
+                    "--families" => {
+                        i += 1;
+                        let s = a.get(i).ok_or("--families requires a value")?;
+                        families = Some(s.split(',').filter(|x| !x.is_empty()).map(str::to_owned).collect());
+                        i += 1;
+                    }
+                    other => return Err(format!("unexpected fabric-validate argument: {other}").into()),
+                }
+            }
+            let t0 = std::time::Instant::now();
+            let res = _metroflow_rust::fabric_eval::fabric_validate(
+                std::path::Path::new(&a[2]),
+                &seeds,
+                &terrain,
+                size_m,
+                population,
+                families.as_deref(),
+            )?;
+            serde_json::to_writer_pretty(create(&a[3])?, &res)?;
+            println!(
+                "{}",
+                serde_json::json!({
+                    "schema": res["schema"],
+                    "requested": res["requested"],
+                    "built": res["built"],
+                    "failed": res["failed"].as_array().map(Vec::len).unwrap_or(0),
+                    "wall_s": t0.elapsed().as_secs_f64()
+                })
+            );
+        }
         Some("styles") if a.len() == 2 => println!(
             "{} {} {}",
             atlas_morph::STYLES.join(" "),
@@ -80,7 +178,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             _metroflow_rust::atlas_fabric::STYLES.join(" ")
         ),
         _ => {
-            return Err("usage: metroflow-morph-city generate STYLE TERRAIN SIZE_M SEED POPULATION CITY_JSON RECEIPT_JSON [GRAIN] | generate-with CALIBRATION_JSON STYLE TERRAIN SIZE_M SEED POPULATION CITY_JSON RECEIPT_JSON | metrics CITY_JSON METRICS_JSON | styles".into())
+            return Err("usage: metroflow-morph-city generate STYLE TERRAIN SIZE_M SEED POPULATION CITY_JSON RECEIPT_JSON [GRAIN] | generate-with CALIBRATION_JSON STYLE TERRAIN SIZE_M SEED POPULATION CITY_JSON RECEIPT_JSON | metrics CITY_JSON METRICS_JSON | audit CITY_JSON [LABEL] [--out OUT_JSON] | fabric-city CITY_JSON OUT_JSON | fabric-calibrate FAB2_DIR OUT_JSON [--exclude TOWN ...] | fabric-validate FAB2_DIR OUT_JSON [...] | styles".into())
         }
     }
     Ok(())
