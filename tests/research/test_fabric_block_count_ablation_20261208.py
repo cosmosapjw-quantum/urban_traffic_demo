@@ -175,43 +175,53 @@ class PairedTest(unittest.TestCase):
                 ab.paired(base, [{"town": "a", "seed": 11, "m": bad}], "m", np.random.default_rng(0))
 
     def test_main_adds_ring_draw_and_area_over_ring_paired_without_shifting_earlier_rngs(self):
-        # End-to-end check of main() on two traced mock builds across all 5 families: verifies
-        # made_over_ring_draw and area_over_ring are emitted in paired_against_base and that
-        # rng (20261208) and rng_draw (20261209) produce identical bootstrap intervals.
+        # End-to-end check of main() on two traced mock builds with 2 distinct towns per family
+        # across all 5 families: verifies made_over_ring_draw and area_over_ring are emitted in
+        # paired_against_base and that rng (20261208) and rng_draw (20261209) produce non-degenerate
+        # bootstrap_95 intervals identical to standalone paired() calls without rng_ring.
         fam_towns = {
-            "compact": "es_badajoz",
-            "finegrain": "jp_anan",
-            "estates": "gb_basildon",
-            "gridiron": "us_boulder",
-            "mixed": "de_friedrichshafen",
+            "compact": ["es_badajoz", "es_caceres"],
+            "finegrain": ["jp_anan", "jp_hofu"],
+            "estates": ["gb_basildon", "gb_bath"],
+            "gridiron": ["us_boulder", "us_cedar_rapids"],
+            "mixed": ["de_friedrichshafen", "de_ravensburg"],
         }
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             fab_dir = root / "fab"
             fab_dir.mkdir()
             q = list(np.geomspace(300, 30000, 20))
-            for fam, town in fam_towns.items():
-                town_fp = {"schema": "metroflow_street_fabric_v2", "key": town,
-                           "town": {"blocks": {"per_km2": 150.0, "face_q": [2 * x for x in q]}}}
-                (fab_dir / f"{town}.json").write_text(json.dumps(town_fp))
+            for fam, towns in fam_towns.items():
+                for town in towns:
+                    town_fp = {"schema": "metroflow_street_fabric_v2", "key": town,
+                               "town": {"blocks": {"per_km2": 150.0, "face_q": [2 * x for x in q]}}}
+                    (fab_dir / f"{town}.json").write_text(json.dumps(town_fp))
 
             zones = json.loads(json.dumps([ZONES[0], ZONES[2], ZONES[3]]))
-            for name, area0, area2, blocks0 in (("base_b", 10500.0, 2050.0, 42), ("nofork_b", 10000.0, 2000.0, 40)):
+            # Per-town settings (town index 0 vs 1) give distinct ratios so town bootstrap_95 is non-degenerate
+            specs = {
+                "base_b": [(10500.0, 2050.0, 42, 300.0, 1.0), (10800.0, 2100.0, 46, 330.0, 1.1)],
+                "nofork_b": [(10000.0, 2000.0, 40, 290.0, 1.05), (10000.0, 2000.0, 41, 300.0, 1.2)],
+            }
+            for name, per_idx in specs.items():
                 work = root / f"work_{name}"
                 fams_rep = {}
-                for fam, town in fam_towns.items():
-                    cdir = work / "ck1" / town
-                    cdir.mkdir(parents=True)
-                    (cdir / "calibration.json").write_text(json.dumps({"families": {fam: FAMILY}}))
-                    (cdir / "fab_11.json").write_text(json.dumps({"town": {"blocks": {"per_km2": 300.0, "face_q": q}}}))
-                    z_copy = json.loads(json.dumps(zones))
-                    z_copy[0]["blocks"] = blocks0
-                    tr = [district(0, area0, 200.0, 250.0, blocks0, 1.0, float(blocks0), area0 / 250.0, 0.0, 0.0, 0.0, 0.0, 0.0, float(blocks0 - 1)),
-                          district(2, area2, 400.0, 500.0, 3, 1.0, 3.0, area2 / 500.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0)]
-                    (cdir / "receipt_11.json").write_text(json.dumps({"identity": f"id_{name}_{town}", "zones": z_copy,
-                                                                      "ablation_trace": {"variant": name, "zones": tr}}))
-                    fams_rep[fam] = {"summary": {}, "held_out_without_city": [], "failed_steps": 0,
-                                     "per_town": {town: {"run": {"identities": {"11": f"id_{name}_{town}"}, "failures": []}}}}
+                for fam, towns in fam_towns.items():
+                    per_town = {}
+                    for ti, town in enumerate(towns):
+                        area0, area2, blocks0, per_km2, qscale = per_idx[ti]
+                        cdir = work / "ck1" / town
+                        cdir.mkdir(parents=True)
+                        (cdir / "calibration.json").write_text(json.dumps({"families": {fam: FAMILY}}))
+                        (cdir / "fab_11.json").write_text(json.dumps({"town": {"blocks": {"per_km2": per_km2, "face_q": [qscale * x for x in q]}}}))
+                        z_copy = json.loads(json.dumps(zones))
+                        z_copy[0]["blocks"] = blocks0
+                        tr = [district(0, area0, 200.0, 250.0, blocks0, 1.0, float(blocks0), area0 / 250.0, 0.0, 0.0, 0.0, 0.0, 0.0, float(blocks0 - 1)),
+                              district(2, area2, 400.0, 500.0, 3, 1.0, 3.0, area2 / 500.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0)]
+                        (cdir / "receipt_11.json").write_text(json.dumps({"identity": f"id_{name}_{town}", "zones": z_copy,
+                                                                          "ablation_trace": {"variant": name, "zones": tr}}))
+                        per_town[town] = {"run": {"identities": {"11": f"id_{name}_{town}"}, "failures": []}}
+                    fams_rep[fam] = {"summary": {}, "held_out_without_city": [], "failed_steps": 0, "per_town": per_town}
                 rep = {"provenance": {"cache_key": "ck1", "binary_sha256": "0" * 64}, "families": fams_rep}
                 (root / f"{name}.json").write_text(json.dumps(rep))
 
@@ -221,13 +231,25 @@ class PairedTest(unittest.TestCase):
                      f"nofork_b={root / 'nofork_b.json'}:{root / 'work_nofork_b'}",
                      "--base", "base_b"])
             out = json.loads(out_path.read_text())
-            for fam in fam_towns:
+
+            # Recompute standalone RNG streams (20261208 and 20261209) without rng_ring and verify bit-identity
+            ref_rng = np.random.default_rng(20261208)
+            ref_rng_draw = np.random.default_rng(20261209)
+            for fam in ab.fc.FAMILIES:
+                br = [r for r in out["per_city"]["base_b"] if r["family"] == fam]
+                orr = [r for r in out["per_city"]["nofork_b"] if r["family"] == fam]
                 p = out["families"][fam]["paired_against_base"]["nofork_b"]
-                for k in ("made_over_mixture", "blocks_per_km2_ratio", "level_47_5_ratio", "level_97_5_ratio",
-                          "made_over_actual_draw", "made_over_ring_draw", "area_over_ring"):
-                    self.assertIn(k, p)
-                self.assertAlmostEqual(p["made_over_ring_draw"]["median_ratio_change"], 43.0 / 45.0)
-                self.assertAlmostEqual(p["area_over_ring"]["median_ratio_change"], 12000.0 / 12550.0)
+                for k in ("made_over_mixture", "blocks_per_km2_ratio", "level_47_5_ratio", "level_97_5_ratio"):
+                    expected = ab.paired(br, orr, k, ref_rng)
+                    self.assertEqual(p[k], expected)
+                    self.assertLess(p[k]["bootstrap_95"][0], p[k]["bootstrap_95"][1])
+                expected_draw = ab.paired(br, orr, "made_over_actual_draw", ref_rng_draw)
+                self.assertEqual(p["made_over_actual_draw"], expected_draw)
+                self.assertLess(p["made_over_actual_draw"]["bootstrap_95"][0], p["made_over_actual_draw"]["bootstrap_95"][1])
+                self.assertIn("made_over_ring_draw", p)
+                self.assertIn("area_over_ring", p)
+                self.assertLess(p["made_over_ring_draw"]["bootstrap_95"][0], p["made_over_ring_draw"]["bootstrap_95"][1])
+                self.assertLess(p["area_over_ring"]["bootstrap_95"][0], p["area_over_ring"]["bootstrap_95"][1])
 
 
 if __name__ == "__main__":
