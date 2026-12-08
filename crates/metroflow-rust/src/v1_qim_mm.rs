@@ -1746,7 +1746,7 @@ impl<'a> QimEngine<'a> {
         // Theorem R04.2: parallelize read-only multi-origin car `one_to_all` Dijkstra
         // across homes via Rayon, then fold aggregates sequentially in exact `homes` order.
         let car_arrs: Vec<Vec<f64>> = match (car_cost.as_ref(), router.as_mut()) {
-            (Some(cost), Some(rt0)) if homes.len() > 1 && super::active_qim_threads() > 1 => {
+            (Some(cost), Some(rt0)) if homes.len() > 1 && super::active_qim_threads() > 1 && !rt0.ablate_c07 => {
                 use rayon::prelude::*;
                 let door_node = &mm.net.door_node;
                 let node_out = &mm.net.node_out;

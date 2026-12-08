@@ -1396,7 +1396,11 @@ pub use v1_routing::V1RoutingGraph;
 #[cfg(feature="native-cli")]
 pub use v1_engine::compare_native_rank_states;
 #[cfg(feature="native-cli")]
-pub use v1_engine::{run_qim_native,qim_save_state,qim_resume_state,qim_spec_binding,run_qim_stream_native,run_qim_stream_checkpointed};
+pub use v1_engine::{
+    active_ablation_flags, active_qim_threads, configure_qim_threads, qim_resume_state,
+    qim_save_state, qim_spec_binding, run_qim_native, run_qim_stream_checkpointed,
+    run_qim_stream_native,
+};
 #[cfg(feature="native-cli")]
 pub use v1_journey::allocation_probe_outlet_and_wire;
 

@@ -7,7 +7,10 @@
 //! Builds the unchanged original V03 registry from MANIFEST, runs the separate QIM
 //! law from t=0 to END_S and writes a JSON receipt. It never writes an original
 //! checkpoint and never touches the original acceptance lane.
-use _metroflow_rust::{qim_resume_state, qim_save_state, run_qim_native, run_qim_stream_checkpointed};
+use _metroflow_rust::{
+    active_ablation_flags, configure_qim_threads, qim_resume_state, qim_save_state, run_qim_native,
+    run_qim_stream_checkpointed,
+};
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use std::fs::{File, OpenOptions};
@@ -39,8 +42,41 @@ fn rss() -> Option<u64> {
         .ok()?
         .checked_mul(1024)
 }
+fn parse_leading_threads(raw: Vec<String>) -> Result<(Option<usize>, Vec<String>), Box<dyn std::error::Error>> {
+    let mut out = Vec::with_capacity(raw.len());
+    let mut iter = raw.into_iter();
+    if let Some(exe) = iter.next() {
+        out.push(exe);
+    }
+    let mut threads: Option<usize> = None;
+    let mut leading = true;
+    while let Some(arg) = iter.next() {
+        if leading {
+            if let Some(val) = arg.strip_prefix("--threads=") {
+                if threads.is_some() {
+                    return Err("duplicate --threads option".into());
+                }
+                threads = Some(val.parse::<usize>().map_err(|_| "invalid --threads value")?);
+                continue;
+            }
+            if arg == "--threads" {
+                if threads.is_some() {
+                    return Err("duplicate --threads option".into());
+                }
+                let val = iter.next().ok_or("missing value for --threads")?;
+                threads = Some(val.parse::<usize>().map_err(|_| "invalid --threads value")?);
+                continue;
+            }
+            leading = false;
+        }
+        out.push(arg);
+    }
+    Ok((threads, out))
+}
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let a: Vec<String> = std::env::args().collect();
+    let (cli_threads, a) = parse_leading_threads(std::env::args().collect())?;
+    let active_threads = configure_qim_threads(cli_threads).map_err(|e| -> Box<dyn std::error::Error> { e.into() })?;
+    let ablate_flags = active_ablation_flags();
     if a.get(1).is_some_and(|x| x == "--stream") {
         if !(8..=10).contains(&a.len()) {
             return Err(
@@ -95,7 +131,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         out["executable_sha256"] = json!(digest(&std::env::current_exe()?)?);
         out["peak_rss_bytes"] = json!(rss());
         out["wall_s"] = json!(started.elapsed().as_secs_f64());
-        out["threads"] = json!(1);
+        out["threads"] = json!(active_threads);
+        if !ablate_flags.is_empty() {
+            out["ablation_flags"] = json!(ablate_flags);
+        }
         out["python_runtime_dependency"] = json!("none");
         let mut f = OpenOptions::new()
             .write(true)
@@ -137,6 +176,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         out["executable_sha256"] = json!(digest(&std::env::current_exe()?)?);
         out["peak_rss_bytes"] = json!(rss());
         out["wall_s"] = json!(started.elapsed().as_secs_f64());
+        out["threads"] = json!(active_threads);
+        if !ablate_flags.is_empty() {
+            out["ablation_flags"] = json!(ablate_flags);
+        }
         serde_json::to_writer_pretty(
             OpenOptions::new()
                 .write(true)
@@ -181,7 +224,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     out["executable_sha256"] = json!(digest(&std::env::current_exe()?)?);
     out["peak_rss_bytes"] = json!(rss());
     out["wall_s"] = json!(started.elapsed().as_secs_f64());
-    out["threads"] = json!(1);
+    out["threads"] = json!(active_threads);
+    if !ablate_flags.is_empty() {
+        out["ablation_flags"] = json!(ablate_flags);
+    }
     out["python_runtime_dependency"] = json!("none");
     serde_json::to_writer_pretty(
         OpenOptions::new()

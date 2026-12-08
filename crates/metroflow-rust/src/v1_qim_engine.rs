@@ -96,6 +96,36 @@ pub fn configure_qim_threads(cli_threads: Option<usize>) -> Result<usize, String
     QIM_ACTIVE_THREADS.store(resolved, std::sync::atomic::Ordering::Relaxed);
     Ok(resolved)
 }
+
+fn env_flag(name: &str) -> bool {
+    std::env::var(name).is_ok_and(|v| matches!(v.trim(), "1" | "true" | "TRUE" | "on"))
+}
+
+pub fn ablate_c06() -> bool {
+    env_flag("METROFLOW_QIM_ABLATE_C06")
+}
+
+pub fn ablate_c07() -> bool {
+    env_flag("METROFLOW_QIM_ABLATE_C07")
+}
+
+pub fn ablate_c08() -> bool {
+    env_flag("METROFLOW_QIM_ABLATE_C08")
+}
+
+pub fn active_ablation_flags() -> Vec<&'static str> {
+    let mut flags = Vec::new();
+    if ablate_c06() {
+        flags.push("C06");
+    }
+    if ablate_c07() {
+        flags.push("C07");
+    }
+    if ablate_c08() {
+        flags.push("C08");
+    }
+    flags
+}
 const GOLD: f64 = 0.618_033_988_749_894_9;
 const PLASTIC: f64 = 0.754_877_666_246_692_7;
 const SILVER: f64 = 0.414_213_562_373_095_1;
@@ -780,6 +810,7 @@ pub(crate) struct QimEngine<'a> {
     preview_workspace: PreviewWorkspace,
     step_scratch: QimStepScratch,
     preview_scratch: QimStepScratch,
+    ablate_c08: bool,
     vtrips: Vec<VTrip>,
     itrips: Vec<ITrip>,
     bus_groups: Vec<BusGroup>,
@@ -912,6 +943,7 @@ impl<'a> QimEngine<'a> {
             preview_workspace: PreviewWorkspace::from_env()?,
             step_scratch: QimStepScratch::default(),
             preview_scratch: QimStepScratch::default(),
+            ablate_c08: ablate_c08(),
             vtrips: Vec::new(),
             itrips: Vec::new(),
             bus_groups,
@@ -1679,7 +1711,11 @@ impl<'a> QimEngine<'a> {
     fn road_segment(&mut self, dt: f64, offers: Vec<QimAtom>) -> CoreResult<(QimTickStats, RoadOutput)> {
         let mut output = RoadOutput::default();
         let observe = self.route.is_some();
-        let stats = self.road.qim_step_with_scratch(&mut self.road_state, dt, offers, &mut self.step_scratch, &mut |e| output.push(e, observe))?;
+        let stats = if self.ablate_c08 {
+            self.road.qim_step(&mut self.road_state, dt, offers, &mut |e| output.push(e, observe))?
+        } else {
+            self.road.qim_step_with_scratch(&mut self.road_state, dt, offers, &mut self.step_scratch, &mut |e| output.push(e, observe))?
+        };
         Ok((stats, output))
     }
 
@@ -1828,7 +1864,11 @@ impl<'a> QimEngine<'a> {
                 let mut preview = self.preview_workspace.snapshot(&self.road_state);
                 let mut output = RoadOutput::default();
                 let observe = self.route.is_some();
-                let preview_stats = self.road.qim_step_with_scratch(&mut preview, next - t, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe))?;
+                let preview_stats = if self.ablate_c08 {
+                    self.road.qim_step(&mut preview, next - t, Vec::new(), &mut |e| output.push(e, observe))?
+                } else {
+                    self.road.qim_step_with_scratch(&mut preview, next - t, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe))?
+                };
                 self.clock_event_audit[1] += 1;
                 let first = output.sinks.iter().map(|e| e.end).min_by(f64::total_cmp);
                 let (stats, output) = match first {
@@ -3020,6 +3060,7 @@ mod tests {
             preview_workspace: PreviewWorkspace::new(snapshot::PreviewStorage::Reuse),
             step_scratch: QimStepScratch::default(),
             preview_scratch: QimStepScratch::default(),
+            ablate_c08: false,
             vtrips: vec![VTrip { tag: 0, leg: 0, mode: 1, vehicle: 0, occupants: 0,
                 release: 0., offered: 0., exit: NAN, complete: NAN, egress: 0., cargo: 0., run: 0 }],
             itrips: vec![], bus_groups: vec![], leg_completed: vec![], leg_completion_times: vec![], leg_vehicles: vec![],

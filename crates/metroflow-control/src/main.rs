@@ -208,10 +208,7 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
     )?;
     let engine = m.get("--engine").copied().unwrap_or("qim");
     if engine == "qim" {
-        require(
-            threads == "1",
-            "QIM currently supports one simulation thread per process",
-        )?;
+        let thread_prefix: Option<String> = (threads != "1").then(|| format!("--threads={threads}"));
         require(end > 0., "QIM requires positive horizon")?;
         require(
             m.get("--resume").is_some() == m.get("--prior-receipt").is_some()
@@ -228,11 +225,15 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
         if let Some(interval)=m.get("--stream-interval").copied() {
             let period=interval.parse::<f64>().map_err(|_|"invalid stream interval")?;
             require(period.is_finite()&&period>0.&&m.get("--resume").is_none(),"stream requires positive interval and fresh run")?;
-            let mut args=["--stream",manifest,until,out,interval,m.get("--digest-times").copied().unwrap_or(""),&spec].map(str::to_owned).to_vec();
+            let mut args = Vec::new();
+            if let Some(flag) = thread_prefix { args.push(flag); }
+            args.extend(["--stream",manifest,until,out,interval,m.get("--digest-times").copied().unwrap_or(""),&spec].map(str::to_owned));
             if let Some(path)=m.get("--checkpoint"){args.push((*path).to_owned());}
             return launch(dir,"qim-run",&args);
         }
-        let args: Vec<String> = match (m.get("--resume").copied(), m.get("--checkpoint").copied()) {
+        let mut args: Vec<String> = Vec::new();
+        if let Some(flag) = thread_prefix { args.push(flag); }
+        let rest: Vec<String> = match (m.get("--resume").copied(), m.get("--checkpoint").copied()) {
             (Some(_), Some(_)) => return Err("QIM resume does not save a second checkpoint".into()),
             (Some(resume), None) => {
                 require(
@@ -291,6 +292,7 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
             .map(str::to_owned)
             .to_vec(),
         };
+        args.extend(rest);
         return launch(dir, "qim-run", &args);
     }
     require(
@@ -356,7 +358,7 @@ fn run() -> Result<u8> {
     }
     match a.first().map(String::as_str) {
         None | Some("help" | "--help" | "-h") => {
-            println!("metroflow [--bin-dir DIR] capabilities\nmetroflow plan validate|next|render [--root REPO]\nmetroflow plan-akm4|plan-akm4-first|plan-akm4-second|plan-akm4-third|plan-akm4-fourth|plan-akm4-fifth|plan-akm4-sixth|plan-akm4-seventh|plan-akm4-eighth|plan-akm3 validate|next|render [--root REPO]\nmetroflow qim-acceptance --root REPO --out NEW_DIR [--case CASE [--manifest FILE --mm FILE]]\nmetroflow qim-q03-campaign --root REPO --inputs INPUT_ROOT --out NEW_DIR [--case CASE]\nmetroflow native list|ALIAS [ARGS...]\nmetroflow run --manifest FILE --mm SIDECAR --until SECONDS --out FILE [--checkpoint FILE | --resume FILE --prior-receipt FILE] [--spec LAW] [--digest-times CSV]\nmetroflow run --engine exact|akm|hybrid|interface|pilot|cohort --manifest FILE --until SECONDS --checkpoint FILE --out FILE [--threads N]\nmetroflow qim-replay RECEIPT EXPECTED_SHA256 BINS [--parallel]\nmetroflow qim-spatial CITY CITY_SHA MANIFEST MANIFEST_SHA RECEIPT RECEIPT_SHA [--parallel]\nmetroflow qim-review CITY CITY_SHA MANIFEST MANIFEST_SHA RECEIPT RECEIPT_SHA STREAM STREAM_SHA NEW_OUT LABEL\nmetroflow qim-review-compare BASE_OUT DETOUR_OUT BASE_MM DETOUR_MM NEW_COMPARISON_JSON\nmetroflow qim-review-validate NEW_RUNS_ROOT OLD_CAMPAIGN_ROOT OUTPUT_JSON\nmetroflow inventory [--root REPO]\nmetroflow compare-v1-report DIRECTORY");
+            println!("metroflow [--bin-dir DIR] capabilities\nmetroflow plan validate|next|render [--root REPO]\nmetroflow plan-akm4|plan-akm4-first|plan-akm4-second|plan-akm4-third|plan-akm4-fourth|plan-akm4-fifth|plan-akm4-sixth|plan-akm4-seventh|plan-akm4-eighth|plan-akm3 validate|next|render [--root REPO]\nmetroflow qim-acceptance --root REPO --out NEW_DIR [--case CASE [--manifest FILE --mm FILE]]\nmetroflow qim-q03-campaign --root REPO --inputs INPUT_ROOT --out NEW_DIR [--case CASE]\nmetroflow native list|ALIAS [ARGS...]\nmetroflow run --manifest FILE --mm SIDECAR --until SECONDS --out FILE [--threads N] [--checkpoint FILE | --resume FILE --prior-receipt FILE] [--spec LAW] [--digest-times CSV]\nmetroflow run --engine exact|akm|hybrid|interface|pilot|cohort --manifest FILE --until SECONDS --checkpoint FILE --out FILE [--threads N]\nmetroflow qim-replay RECEIPT EXPECTED_SHA256 BINS [--parallel]\nmetroflow qim-spatial CITY CITY_SHA MANIFEST MANIFEST_SHA RECEIPT RECEIPT_SHA [--parallel]\nmetroflow qim-review CITY CITY_SHA MANIFEST MANIFEST_SHA RECEIPT RECEIPT_SHA STREAM STREAM_SHA NEW_OUT LABEL\nmetroflow qim-review-compare BASE_OUT DETOUR_OUT BASE_MM DETOUR_MM NEW_COMPARISON_JSON\nmetroflow qim-review-validate NEW_RUNS_ROOT OLD_CAMPAIGN_ROOT OUTPUT_JSON\nmetroflow inventory [--root REPO]\nmetroflow compare-v1-report DIRECTORY");
             Ok(0)
         }
         Some("capabilities") if a.len() == 1 => {

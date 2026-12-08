@@ -144,6 +144,26 @@ fn native_passthrough_and_manifest_do_not_invoke_python() {
         "--threads",
         "4",
     ]);
+    assert_eq!(a.status.code(), Some(37));
+    assert_eq!(
+        String::from_utf8_lossy(&a.stdout),
+        "--threads=4\nm.json\n10\nr.json\n\nkinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=mm.json\n"
+    );
+    let a = cli(&[
+        "--bin-dir",
+        bin,
+        "run",
+        "--manifest",
+        "m.json",
+        "--mm",
+        "mm.json",
+        "--until",
+        "10",
+        "--out",
+        "r.json",
+        "--threads",
+        "0",
+    ]);
     assert_eq!(a.status.code(), Some(2));
     let a = cli(&[
         "--bin-dir",

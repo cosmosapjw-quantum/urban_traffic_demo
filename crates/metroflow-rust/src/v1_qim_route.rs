@@ -138,6 +138,7 @@ pub(crate) struct QimRouter {
     pub recv: Vec<f64>,
     pub storage: Vec<f64>,
     pub footprint: Vec<f64>,
+    pub(crate) ablate_c07: bool,
     scratch: QimSearchScratch,
 }
 
@@ -238,6 +239,7 @@ impl QimRouter {
             recv,
             storage,
             footprint,
+            ablate_c07: super::ablate_c07(),
             scratch: QimSearchScratch::new(n, nn),
         })
     }
@@ -324,7 +326,11 @@ impl QimRouter {
         scratch.dist[start] = a0;
         scratch.pred[start] = u32::MAX;
         scratch.seen[start] = sid;
-        scratch.heap.clear();
+        if self.ablate_c07 {
+            scratch.heap = BinaryHeap::new();
+        } else {
+            scratch.heap.clear();
+        }
         scratch.heap.push(Reverse((a0.to_bits(), start as u32)));
         let mut settled = 0usize;
         while let Some(Reverse((k, u))) = scratch.heap.pop() {
@@ -711,7 +717,7 @@ impl<'a> QimEngine<'a> {
             if physical && r.od_times[r.od_next] != t {
                 return Err(bad("QIM routing OD observer skipped its physical boundary"));
             }
-            if r.od_origins.len() > 1 && super::active_qim_threads() > 1 {
+            if r.od_origins.len() > 1 && super::active_qim_threads() > 1 && !router.ablate_c07 {
                 use rayon::prelude::*;
                 let cost = &r.cost;
                 let free = &router.free;
@@ -800,8 +806,20 @@ impl<'a> QimEngine<'a> {
         let tag = self.vtrips[id as usize].tag;
         let (Some(r), Some(router)) = (self.route.as_mut(), self.router.as_mut()) else { return };
         r.counters[9] += 1;
-        // Theorem R04.2: zero-alloc borrowed-slice early-exit gate before copying path.
-        let (cur, delay, class, path) = {
+        // Theorem R04.2: zero-alloc borrowed-slice early-exit gate before copying path
+        // (ablated back to upfront clone when METROFLOW_QIM_ABLATE_C07=1).
+        let (cur, delay, class, path) = if router.ablate_c07 {
+            let path = self.road.qim_path_ext(&self.road_state.extra_routes, tag).to_vec();
+            if path.len() < 2 {
+                return;
+            }
+            let (cur, delay) = router.path_cost(&r.cost, &r.delay, &path, te);
+            if delay < r.spec.abs_gain {
+                return;
+            }
+            let class = self.road.qim_class_ext(&self.road_state.extra_routes, tag);
+            (cur, delay, class, path)
+        } else {
             let path_slice = self.road.qim_path_ext(&self.road_state.extra_routes, tag);
             if path_slice.len() < 2 {
                 return;
@@ -906,17 +924,32 @@ impl<'a> QimEngine<'a> {
             let tag = e.atom.tag;
             let k = e.atom.offset as usize + 1;
             let (cur, class, path) = {
-                let path_slice = self.road.qim_path_ext(&self.road_state.extra_routes, tag);
-                if k + 1 >= path_slice.len() || path_slice[k] != j {
-                    continue;
+                let ablate = self.router.as_ref().is_some_and(|rt| rt.ablate_c07);
+                if ablate {
+                    let path = self.road.qim_path_ext(&self.road_state.extra_routes, tag).to_vec();
+                    if k + 1 >= path.len() || path[k] != j {
+                        continue;
+                    }
+                    let (r, router) = (self.route.as_mut().unwrap(), self.router.as_mut().unwrap());
+                    let (cur, delay) = router.path_cost(&r.cost, &r.delay, &path[k..], tau);
+                    if delay < r.spec.abs_gain {
+                        continue;
+                    }
+                    let class = self.road.qim_class_ext(&self.road_state.extra_routes, tag);
+                    (cur, class, path)
+                } else {
+                    let path_slice = self.road.qim_path_ext(&self.road_state.extra_routes, tag);
+                    if k + 1 >= path_slice.len() || path_slice[k] != j {
+                        continue;
+                    }
+                    let (r, router) = (self.route.as_mut().unwrap(), self.router.as_mut().unwrap());
+                    let (cur, delay) = router.path_cost(&r.cost, &r.delay, &path_slice[k..], tau);
+                    if delay < r.spec.abs_gain {
+                        continue;
+                    }
+                    let class = self.road.qim_class_ext(&self.road_state.extra_routes, tag);
+                    (cur, class, path_slice.to_vec())
                 }
-                let (r, router) = (self.route.as_mut().unwrap(), self.router.as_mut().unwrap());
-                let (cur, delay) = router.path_cost(&r.cost, &r.delay, &path_slice[k..], tau);
-                if delay < r.spec.abs_gain {
-                    continue;
-                }
-                let class = self.road.qim_class_ext(&self.road_state.extra_routes, tag);
-                (cur, class, path_slice.to_vec())
             };
             let (r, router) = (self.route.as_mut().unwrap(), self.router.as_mut().unwrap());
             r.counters[3] += 1;
