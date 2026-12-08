@@ -1,0 +1,279 @@
+{
+  "architecture_boundary": "Rust backend - Python presentation frontend",
+  "baselines": {
+    "composite_river_s11": {
+      "calendar_legs": 2603009,
+      "final_state_bytes": 55155878,
+      "final_state_sha256": "549bca838d47a9684ab348162a0d936f6c23feeeadc83a53419ad6b0cbf01ebe",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+route-dyn-u60-r0.15-a60-m2-g300+qim-mm-v3-90e819364444",
+      "original_identity": "native-whole-v1:dd26b9c52c08af28cd91c273f6a09220644ac322ba3d03c14397ef090144b034:6442450944:bounded_bytes_v1:retained_capacity_v3",
+      "peak_rss_bytes": 1789947904,
+      "persons": {
+        "completed": [
+          71820,
+          218,
+          0,
+          47960
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          71820,
+          218,
+          0,
+          47960
+        ],
+        "requested": [
+          71820,
+          218,
+          0,
+          47960
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice_counters": {
+        "car_departures_seen": 57456,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 0,
+        "departure_switches": 0,
+        "enroute_blocked_by_limits": 0,
+        "enroute_evaluations": 0,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 0,
+        "routes_created": 0,
+        "settled_labels": 0,
+        "switches_rejected_storage": 0
+      },
+      "schema": "metroflow_qim_receipt_v1",
+      "step_s": 1.25,
+      "time_s": 86400.0,
+      "timing_s": {
+        "final_check_encode": 0.093819536,
+        "original_registry_build": 71.658382161,
+        "qim_integerize": 6.447945284,
+        "simulation": 64.6860397189999
+      },
+      "transit_stranded": 0,
+      "transit_unreachable": 0,
+      "transit_unreachable_reasons": {},
+      "unique_paths": 225508,
+      "vehicles": {
+        "completed": [
+          57456,
+          428,
+          23760
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          57456,
+          428,
+          23760
+        ],
+        "on_road": 0,
+        "pending_entry": 0,
+        "trips_created": 81644
+      },
+      "wall_s": 145.543640856
+    },
+    "fabric_compact_river_s11": {
+      "calendar_legs": 95081,
+      "final_state_bytes": 13057462,
+      "final_state_sha256": "0ba19b5a83f61f97fdb2aa9a965201278f1327230e67390f3fd3ce893d58b0b1",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+route-dyn-u60-r0.15-a60-m2-g300+qim-mm-v3-c8ad76423abd",
+      "original_identity": "native-whole-v1:52b8042ce0072da62e132ca2a148b72038fe7d988f048292486b667d6a05d728:6442450944:bounded_bytes_v1:retained_capacity_v3:systematic-integer-v1",
+      "peak_rss_bytes": 164343808,
+      "persons": {
+        "completed": [
+          71532,
+          580,
+          0,
+          44579
+        ],
+        "modes": [
+          "car",
+          "internal",
+          "bus",
+          "unsupported_outward_tree"
+        ],
+        "released": [
+          71532,
+          580,
+          0,
+          46666
+        ],
+        "requested": [
+          71532,
+          580,
+          0,
+          47886
+        ],
+        "unreachable": [
+          0,
+          0,
+          0,
+          2440
+        ],
+        "unsupported": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "route_choice_counters": {
+        "car_departures_seen": 57226,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 0,
+        "departure_switches": 0,
+        "enroute_blocked_by_limits": 0,
+        "enroute_evaluations": 0,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 0,
+        "routes_created": 0,
+        "settled_labels": 0,
+        "switches_rejected_storage": 0
+      },
+      "schema": "metroflow_qim_receipt_v1",
+      "step_s": 1.25,
+      "time_s": 86400.0,
+      "timing_s": {
+        "final_check_encode": 0.010325132,
+        "original_registry_build": 8.016167663,
+        "qim_integerize": 0.510682592,
+        "simulation": 37.54817716199962
+      },
+      "transit_stranded": 867,
+      "transit_unreachable": 2440,
+      "transit_unreachable_reasons": {
+        "no_stop_within_access": 1220
+      },
+      "unique_paths": 36180,
+      "vehicles": {
+        "completed": [
+          57226,
+          448,
+          6210
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          57226,
+          448,
+          6210
+        ],
+        "on_road": 0,
+        "pending_entry": 0,
+        "trips_created": 63884
+      },
+      "wall_s": 46.428861526
+    }
+  },
+  "control_language": "Rust",
+  "frontend_python_files_bytes": {
+    "__init__.py": 8129,
+    "__main__.py": 5189,
+    "detailed.py": 28975,
+    "dispatch.py": 1269,
+    "replay.py": 4632,
+    "spatial.py": 31204,
+    "stream_view.py": 4309,
+    "zones.py": 4443
+  },
+  "python_compute_targets": [
+    {
+      "bytes": 1338,
+      "migration_stage": "C02",
+      "present": true,
+      "python_path": "tools/research/qim_realize.py",
+      "rust_target": "metroflow qim-realize"
+    },
+    {
+      "bytes": 5661,
+      "migration_stage": "C02",
+      "present": true,
+      "python_path": "tools/research/morph_scenarios.py",
+      "rust_target": "metroflow qim-scenario"
+    },
+    {
+      "bytes": 4811,
+      "migration_stage": "C03",
+      "present": true,
+      "python_path": "tools/research/morph_day_summary.py",
+      "rust_target": "metroflow qim-day-summary"
+    },
+    {
+      "bytes": 4849,
+      "migration_stage": "C03",
+      "present": true,
+      "python_path": "tools/research/qim_realization_compare.py",
+      "rust_target": "metroflow qim-realization-compare"
+    },
+    {
+      "bytes": 1576,
+      "migration_stage": "C03",
+      "present": true,
+      "python_path": "tools/research/qim_link_volumes.py",
+      "rust_target": "metroflow qim-link-volumes"
+    },
+    {
+      "bytes": 4443,
+      "migration_stage": "C04",
+      "present": true,
+      "python_path": "frontend/src/metroflow_frontend/zones.py",
+      "rust_target": "metroflow qim-zones / qim-spatial --zones"
+    },
+    {
+      "bytes": 3929,
+      "migration_stage": "C04",
+      "present": true,
+      "python_path": "tools/research/city_fabric_audit.py",
+      "rust_target": "metroflow-morph-city audit"
+    },
+    {
+      "bytes": 21471,
+      "migration_stage": "C05",
+      "present": true,
+      "python_path": "tools/research/street_fabric_v2.py",
+      "rust_target": "metroflow-morph-city fabric-city"
+    },
+    {
+      "bytes": 8908,
+      "migration_stage": "C05",
+      "present": true,
+      "python_path": "tools/research/fabric_calibration.py",
+      "rust_target": "metroflow-morph-city fabric-calibrate"
+    },
+    {
+      "bytes": 18123,
+      "migration_stage": "C05",
+      "present": true,
+      "python_path": "tools/research/fabric_validate.py",
+      "rust_target": "metroflow-morph-city fabric-validate"
+    }
+  ],
+  "python_compute_total_bytes": 75109,
+  "python_runtime_dependency": "none",
+  "schema": "metroflow_q06_converge_census_v1"
+}

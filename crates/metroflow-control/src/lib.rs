@@ -51,3 +51,5 @@ pub mod qim_spatial;
 pub mod qim_review;
 
 pub mod q05_validate;
+
+pub mod qim_converge;
