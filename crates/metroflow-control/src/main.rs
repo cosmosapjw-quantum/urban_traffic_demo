@@ -414,6 +414,8 @@ fn run() -> Result<u8> {
         }
         Some("qim-review-validate") => { print(&metroflow_control::q05_validate::command(&a[1..])?)?; Ok(0) },
         Some("qim-converge") => { print(&metroflow_control::qim_converge::command(&a[1..])?)?; Ok(0) },
+        Some("qim-realize") => { print(&metroflow_control::qim_converge::qim_realize(&a[1..])?)?; Ok(0) },
+        Some("qim-scenario") => { print(&metroflow_control::qim_converge::qim_scenario(&a[1..])?)?; Ok(0) },
         Some("qim-review") => { print(&metroflow_control::qim_review::command(&a[1..])?)?; Ok(0) },
         Some("qim-review-compare") => { print(&metroflow_control::qim_review::compare(&a[1..])?)?; Ok(0) },
         Some("qim-spatial") => {
