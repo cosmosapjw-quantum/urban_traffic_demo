@@ -39,6 +39,63 @@ mod v1_qim_mm;
 pub(crate) use v1_qim_mm::MmState;
 
 pub const QIM_ENGINE_ID: &str = "qim-engine-v2";
+static QIM_ACTIVE_THREADS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+/// Returns the active QIM thread budget (defaulting to 1 unless explicitly configured
+/// via `configure_qim_threads` or `METROFLOW_THREADS` / `RAYON_NUM_THREADS`).
+pub fn active_qim_threads() -> usize {
+    let cached = QIM_ACTIVE_THREADS.load(std::sync::atomic::Ordering::Relaxed);
+    if cached > 0 {
+        return cached;
+    }
+    for key in ["METROFLOW_THREADS", "RAYON_NUM_THREADS"] {
+        if let Ok(raw) = std::env::var(key) {
+            if let Ok(n) = raw.trim().parse::<usize>() {
+                if n >= 1 {
+                    return n;
+                }
+            }
+        }
+    }
+    1
+}
+
+/// Configure the process-wide QIM thread count (`cli_threads` -> `METROFLOW_THREADS`
+/// -> `RAYON_NUM_THREADS` -> default `1`). When `n == 1`, parallel observers and OD
+/// precompute run directly on the calling thread without spawning a Rayon pool.
+pub fn configure_qim_threads(cli_threads: Option<usize>) -> Result<usize, String> {
+    let resolved = if let Some(n) = cli_threads {
+        n
+    } else if let Ok(raw) = std::env::var("METROFLOW_THREADS") {
+        raw.trim()
+            .parse::<usize>()
+            .map_err(|_| format!("invalid METROFLOW_THREADS={raw:?}"))?
+    } else if let Ok(raw) = std::env::var("RAYON_NUM_THREADS") {
+        raw.trim()
+            .parse::<usize>()
+            .map_err(|_| format!("invalid RAYON_NUM_THREADS={raw:?}"))?
+    } else {
+        1
+    };
+    if resolved == 0 {
+        return Err("invalid thread count: must be >= 1".to_owned());
+    }
+    if resolved > 1 {
+        if let Err(err) = rayon::ThreadPoolBuilder::new()
+            .num_threads(resolved)
+            .build_global()
+        {
+            let current = rayon::current_num_threads();
+            if current != resolved {
+                return Err(format!(
+                    "cannot configure Rayon pool to {resolved} threads (already initialized with {current}): {err}"
+                ));
+            }
+        }
+    }
+    QIM_ACTIVE_THREADS.store(resolved, std::sync::atomic::Ordering::Relaxed);
+    Ok(resolved)
+}
 const GOLD: f64 = 0.618_033_988_749_894_9;
 const PLASTIC: f64 = 0.754_877_666_246_692_7;
 const SILVER: f64 = 0.414_213_562_373_095_1;

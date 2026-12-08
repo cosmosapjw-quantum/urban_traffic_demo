@@ -84,6 +84,44 @@ impl RoutingSpec {
     }
 }
 
+/// Per-search mutable workspace for `QimRouter` Dijkstra queries.
+/// Parallel read-only observers allocate only this lightweight scratch per worker
+/// instead of cloning the immutable network tables in `QimRouter`.
+#[derive(Default)]
+pub(crate) struct QimSearchScratch {
+    dist: Vec<f64>,
+    pred: Vec<u32>,
+    seen: Vec<u32>,
+    done: Vec<u32>,
+    ban: Vec<u32>,
+    heap: BinaryHeap<Reverse<(u64, u32)>>,
+    sid: u32,
+}
+
+impl QimSearchScratch {
+    fn new(cells: usize, nodes: usize) -> Self {
+        Self {
+            dist: vec![0.; cells],
+            pred: vec![u32::MAX; cells],
+            seen: vec![0; cells],
+            done: vec![0; cells],
+            ban: vec![0; nodes],
+            heap: BinaryHeap::new(),
+            sid: 0,
+        }
+    }
+    fn next_search(&mut self) -> u32 {
+        self.sid = self.sid.wrapping_add(1);
+        if self.sid == 0 {
+            self.seen.iter_mut().for_each(|x| *x = 0);
+            self.done.iter_mut().for_each(|x| *x = 0);
+            self.ban.iter_mut().for_each(|x| *x = 0);
+            self.sid = 1;
+        }
+        self.sid
+    }
+}
+
 /// Static routing tables rebuilt from the manifest (cell index = link index).
 pub(crate) struct QimRouter {
     pub tail: Vec<u32>,
@@ -100,13 +138,7 @@ pub(crate) struct QimRouter {
     pub recv: Vec<f64>,
     pub storage: Vec<f64>,
     pub footprint: Vec<f64>,
-    dist: Vec<f64>,
-    pred: Vec<u32>,
-    seen: Vec<u32>,
-    done: Vec<u32>,
-    ban: Vec<u32>,
-    heap: BinaryHeap<Reverse<(u64, u32)>>,
-    sid: u32,
+    scratch: QimSearchScratch,
 }
 
 impl QimRouter {
@@ -206,42 +238,13 @@ impl QimRouter {
             recv,
             storage,
             footprint,
-            dist: vec![0.; n],
-            pred: vec![u32::MAX; n],
-            seen: vec![0; n],
-            done: vec![0; n],
-            ban: vec![0; nn],
-            heap: BinaryHeap::new(),
-            sid: 0,
+            scratch: QimSearchScratch::new(n, nn),
         })
     }
-    /// Read-only graph clone with fresh scratch buffers for parallel multi-origin observers.
-    pub(crate) fn clone_for_observer(&self) -> Self {
-        let n = self.free.len();
-        let nn = self.ban.len();
-        Self {
-            tail: self.tail.clone(),
-            head: self.head.clone(),
-            succ: self.succ.clone(),
-            free: self.free.clone(),
-            send: self.send.clone(),
-            share: self.share.clone(),
-            windows: self.windows.clone(),
-            nodes: Vec::new(),
-            length: self.length.clone(),
-            vlink: self.vlink.clone(),
-            vclass: self.vclass.clone(),
-            recv: self.recv.clone(),
-            storage: self.storage.clone(),
-            footprint: self.footprint.clone(),
-            dist: vec![0.; n],
-            pred: vec![u32::MAX; n],
-            seen: vec![0; n],
-            done: vec![0; n],
-            ban: vec![0; nn],
-            heap: BinaryHeap::new(),
-            sid: 0,
-        }
+    /// Allocate lightweight search-only scratch buffers for a parallel read-only observer
+    /// worker that borrows `&QimRouter` without cloning graph tables.
+    pub(crate) fn new_scratch(&self) -> QimSearchScratch {
+        QimSearchScratch::new(self.free.len(), self.nodes.len())
     }
     pub(crate) fn cells(&self) -> usize {
         self.free.len()
@@ -302,48 +305,44 @@ impl QimRouter {
         }
         (t - t0, d)
     }
-    fn next_search(&mut self) -> u32 {
-        self.sid = self.sid.wrapping_add(1);
-        if self.sid == 0 {
-            self.seen.iter_mut().for_each(|x| *x = 0);
-            self.done.iter_mut().for_each(|x| *x = 0);
-            self.ban.iter_mut().for_each(|x| *x = 0);
-            self.sid = 1;
-        }
-        self.sid
-    }
-    /// Time-dependent shortest path from the upstream end of `start` (at t0) to the downstream
-    /// end of `target`, avoiding links whose head node is in `banned`, abandoned once every
-    /// remaining label exceeds `bound` (relative to t0). Returns (cost, path) and the number of
-    /// settled links.
-    pub(crate) fn td_path(&mut self, cost: &[f64], start: usize, target: usize, t0: f64, banned: &[u32], bound: f64) -> (Option<(f64, Vec<usize>)>, usize) {
-        let sid = self.next_search();
+    /// Time-dependent shortest path using caller-owned scratch (`&self` borrowable across threads).
+    pub(crate) fn td_path_with_scratch(
+        &self,
+        scratch: &mut QimSearchScratch,
+        cost: &[f64],
+        start: usize,
+        target: usize,
+        t0: f64,
+        banned: &[u32],
+        bound: f64,
+    ) -> (Option<(f64, Vec<usize>)>, usize) {
+        let sid = scratch.next_search();
         for &b in banned {
-            self.ban[b as usize] = sid;
+            scratch.ban[b as usize] = sid;
         }
         let a0 = self.through(cost, start, t0);
-        self.dist[start] = a0;
-        self.pred[start] = u32::MAX;
-        self.seen[start] = sid;
-        self.heap.clear();
-        self.heap.push(Reverse((a0.to_bits(), start as u32)));
+        scratch.dist[start] = a0;
+        scratch.pred[start] = u32::MAX;
+        scratch.seen[start] = sid;
+        scratch.heap.clear();
+        scratch.heap.push(Reverse((a0.to_bits(), start as u32)));
         let mut settled = 0usize;
-        while let Some(Reverse((k, u))) = self.heap.pop() {
+        while let Some(Reverse((k, u))) = scratch.heap.pop() {
             let u = u as usize;
-            if self.done[u] == sid {
+            if scratch.done[u] == sid {
                 continue;
             }
             let du = f64::from_bits(k);
             if du - t0 > bound {
                 break;
             }
-            self.done[u] = sid;
+            scratch.done[u] = sid;
             settled += 1;
             if u == target {
                 let mut path = vec![u];
                 let mut x = u;
-                while self.pred[x] != u32::MAX {
-                    x = self.pred[x] as usize;
+                while scratch.pred[x] != u32::MAX {
+                    x = scratch.pred[x] as usize;
                     path.push(x);
                 }
                 path.reverse();
@@ -351,26 +350,45 @@ impl QimRouter {
             }
             for k in 0..self.succ[u].len() {
                 let c = self.succ[u][k] as usize;
-                if self.done[c] == sid || self.ban[self.head[c] as usize] == sid {
+                if scratch.done[c] == sid || scratch.ban[self.head[c] as usize] == sid {
                     continue;
                 }
                 let a = self.through(cost, c, du);
-                if self.seen[c] != sid || a < self.dist[c] {
-                    self.seen[c] = sid;
-                    self.dist[c] = a;
-                    self.pred[c] = u as u32;
-                    self.heap.push(Reverse((a.to_bits(), c as u32)));
+                if scratch.seen[c] != sid || a < scratch.dist[c] {
+                    scratch.seen[c] = sid;
+                    scratch.dist[c] = a;
+                    scratch.pred[c] = u as u32;
+                    scratch.heap.push(Reverse((a.to_bits(), c as u32)));
                 }
             }
         }
         (None, settled)
     }
+    /// Time-dependent shortest path from the upstream end of `start` (at t0) to the downstream
+    /// end of `target`, avoiding links whose head node is in `banned`, abandoned once every
+    /// remaining label exceeds `bound` (relative to t0). Returns (cost, path) and the number of
+    /// settled links.
+    pub(crate) fn td_path(&mut self, cost: &[f64], start: usize, target: usize, t0: f64, banned: &[u32], bound: f64) -> (Option<(f64, Vec<usize>)>, usize) {
+        let mut scratch = std::mem::take(&mut self.scratch);
+        let res = self.td_path_with_scratch(&mut scratch, cost, start, target, t0, banned, bound);
+        self.scratch = scratch;
+        res
+    }
+    /// One-to-all time-dependent costs using caller-owned scratch (`&self` borrowable across threads).
+    pub(crate) fn one_to_all_with_scratch(&self, scratch: &mut QimSearchScratch, cost: &[f64], start: usize, t0: f64) -> Vec<f64> {
+        let _ = self.td_path_with_scratch(scratch, cost, start, usize::MAX, t0, &[], f64::INFINITY);
+        let sid = scratch.sid;
+        (0..self.cells())
+            .map(|c| if scratch.done[c] == sid { scratch.dist[c] - t0 } else { f64::INFINITY })
+            .collect()
+    }
     /// One-to-all time-dependent costs from the upstream end of `start` at t0 to the downstream
     /// end of every cell (infinite when unreachable).
     pub(crate) fn one_to_all(&mut self, cost: &[f64], start: usize, t0: f64) -> Vec<f64> {
-        let _ = self.td_path(cost, start, usize::MAX, t0, &[], f64::INFINITY);
-        let sid = self.sid;
-        (0..self.cells()).map(|c| if self.done[c] == sid { self.dist[c] - t0 } else { f64::INFINITY }).collect()
+        let mut scratch = std::mem::take(&mut self.scratch);
+        let res = self.one_to_all_with_scratch(&mut scratch, cost, start, t0);
+        self.scratch = scratch;
+        res
     }
 }
 
@@ -693,19 +711,20 @@ impl<'a> QimEngine<'a> {
             if physical && r.od_times[r.od_next] != t {
                 return Err(bad("QIM routing OD observer skipped its physical boundary"));
             }
-            if r.od_origins.len() > 1 {
+            if r.od_origins.len() > 1 && super::active_qim_threads() > 1 {
                 use rayon::prelude::*;
                 let cost = &r.cost;
                 let free = &router.free;
                 let od_dests = &r.od_dests;
+                let rt_ref: &QimRouter = router;
                 let chunks: Vec<Vec<(f64, u32, u32, f32, f32)>> = r
                     .od_origins
                     .par_iter()
                     .map_init(
-                        || router.clone_for_observer(),
-                        |rt, &o| {
-                            let now = rt.one_to_all(cost, o, t);
-                            let ff = rt.one_to_all(free, o, t);
+                        || rt_ref.new_scratch(),
+                        |scratch, &o| {
+                            let now = rt_ref.one_to_all_with_scratch(scratch, cost, o, t);
+                            let ff = rt_ref.one_to_all_with_scratch(scratch, free, o, t);
                             let mut out = Vec::new();
                             for &d in od_dests {
                                 if now[d].is_finite() {
@@ -720,16 +739,18 @@ impl<'a> QimEngine<'a> {
                     r.od_rows.extend(chunk);
                 }
             } else {
-                let free = router.free.clone();
+                let mut scratch = std::mem::take(&mut router.scratch);
+                let free = &router.free;
                 for &o in &r.od_origins {
-                    let now = router.one_to_all(&r.cost, o, t);
-                    let ff = router.one_to_all(&free, o, t);
+                    let now = router.one_to_all_with_scratch(&mut scratch, &r.cost, o, t);
+                    let ff = router.one_to_all_with_scratch(&mut scratch, free, o, t);
                     for &d in &r.od_dests {
                         if now[d].is_finite() {
                             r.od_rows.push((t, o as u32, d as u32, now[d] as f32, ff[d] as f32));
                         }
                     }
                 }
+                router.scratch = scratch;
             }
             r.od_next += 1;
         }
@@ -1365,20 +1386,27 @@ mod tests {
         assert_eq!(r1, r3, "reused heap must produce bit-identical td_path after bound abort");
         assert!(r2.0.is_none());
 
-        // Parallel clone_for_observer one_to_all vs sequential one_to_all
+        // Parallel zero-copy scratch one_to_all vs sequential one_to_all
         let origins = [0usize, 1, 2, 3, 4];
         let seq: Vec<Vec<u64>> = origins
             .iter()
             .map(|&o| x.one_to_all(&free, o, 985.).into_iter().map(f64::to_bits).collect())
             .collect();
+        let x_ref = &x;
         let par: Vec<Vec<u64>> = origins
             .par_iter()
             .map_init(
-                || x.clone_for_observer(),
-                |rt, &o| rt.one_to_all(&free, o, 985.).into_iter().map(f64::to_bits).collect(),
+                || x_ref.new_scratch(),
+                |scratch, &o| {
+                    x_ref
+                        .one_to_all_with_scratch(scratch, &free, o, 985.)
+                        .into_iter()
+                        .map(f64::to_bits)
+                        .collect()
+                },
             )
             .collect();
-        assert_eq!(par, seq, "parallel clone_for_observer one_to_all must be bit-identical");
+        assert_eq!(par, seq, "parallel zero-copy scratch one_to_all must be bit-identical");
     }
 }
 

@@ -486,7 +486,7 @@ struct Router {
     graph: V1RoutingGraph,
     link_indices: HashMap<String, usize>,
     pairs: HashMap<(String, String), Option<usize>>,
-    precomputed: HashMap<(String, String), Option<Vec<String>>>,
+    precomputed: HashMap<(u32, u32), Option<Box<[u32]>>>,
     paths: Vec<Vec<usize>>,
     path_indices: HashMap<Vec<usize>, usize>,
     estimated: usize,
@@ -530,15 +530,24 @@ impl Router {
             .record(started.elapsed().as_nanos(), result.is_err());
         result
     }
+    fn take_precomputed(&mut self, a: &str, b: &str) -> Option<Option<Box<[u32]>>> {
+        if self.precomputed.is_empty() {
+            return None;
+        }
+        let or = self.graph.node_rank(a)?;
+        let dr = self.graph.node_rank(b)?;
+        self.precomputed.remove(&(or, dr))
+    }
     fn route_inner(&mut self, a: &str, b: &str) -> CoreResult<Option<usize>> {
         let key = (a.to_owned(), b.to_owned());
         if let Some(v) = self.pairs.get(&key) {
             self.metrics.cache_hits += 1;
             return Ok(*v);
         }
-        let value = if let Some(pre) = self.precomputed.remove(&key) {
-            if let Some(path) = pre.as_deref().filter(|p| !p.is_empty()) {
-                Some(self.declared(path)?)
+        let value = if let Some(pre) = self.take_precomputed(a, b) {
+            if let Some(links) = pre.as_deref().filter(|p| !p.is_empty()) {
+                let path: Vec<usize> = links.iter().map(|&idx| idx as usize).collect();
+                Some(self.intern(path)?)
             } else {
                 None
             }
@@ -846,39 +855,70 @@ impl NativeWholeEngine {
         let mut supported = [0usize; 3];
         let mut convolution: HashMap<(usize, usize), SharedLaw> = HashMap::new();
         let mut helper_required = false;
-        // Theorem R03.2: precompute unique (origin, destination) loopless k=1 paths in
-        // parallel across destinations and pairs before sequential leg-order interning.
+        // Theorem R03.2: precompute unique (origin, destination) loopless k=1 paths
+        // grouped by destination into compact `(u32, u32) -> Box<[u32]>` link indices,
+        // strictly bounded by `byte_budget - router.estimated`. If the precomputation
+        // would exceed available budget, it aborts cleanly and sequential leg-order
+        // routing enforces the fail-closed budget contract without unbudgeted memory growth.
         {
-            let labels = calendar.owned_labels();
-            let mut uniq: HashSet<(&str, &str)> = HashSet::new();
-            for leg in calendar.owned_legs() {
-                let m = leg.metadata;
-                let mode = labels[m[3] as usize].as_str();
-                let endpoint = labels[m[7] as usize].as_str();
-                if mode == "\"car\"" && endpoint == "\"interzonal\"" {
-                    if let (Some(a), Some(b)) = (activities.get(&(m[0] as usize)), activities.get(&(m[1] as usize))) {
-                        if let (Some(an), Some(bn)) = (a.car.as_deref(), b.car.as_deref()) {
-                            if an != bn {
-                                uniq.insert((an, bn));
+            let arc_to_link: Option<Vec<u32>> = router
+                .graph
+                .arc_ids()
+                .iter()
+                .map(|id| {
+                    router
+                        .link_indices
+                        .get(id)
+                        .and_then(|&idx| u32::try_from(idx).ok())
+                })
+                .collect();
+            if let Some(arc_to_link) = arc_to_link {
+                let labels = calendar.owned_labels();
+                let mut uniq: HashSet<(&str, &str)> = HashSet::new();
+                for leg in calendar.owned_legs() {
+                    let m = leg.metadata;
+                    let mode = labels[m[3] as usize].as_str();
+                    let endpoint = labels[m[7] as usize].as_str();
+                    if mode == "\"car\"" && endpoint == "\"interzonal\"" {
+                        if let (Some(a), Some(b)) = (
+                            activities.get(&(m[0] as usize)),
+                            activities.get(&(m[1] as usize)),
+                        ) {
+                            if let (Some(an), Some(bn)) = (a.car.as_deref(), b.car.as_deref()) {
+                                if an != bn {
+                                    uniq.insert((an, bn));
+                                }
                             }
                         }
-                    }
-                } else if mode == "\"freight\"" {
-                    if let Some(b) = activities.get(&(m[1] as usize)) {
-                        if let (Some(block), Some(a), Some(node)) = (&s.depot, s.depot_node.as_deref(), b.service.as_deref()) {
-                            if block != &b.block {
-                                uniq.insert((a, node));
+                    } else if mode == "\"freight\"" {
+                        if let Some(b) = activities.get(&(m[1] as usize)) {
+                            if let (Some(block), Some(a), Some(node)) =
+                                (&s.depot, s.depot_node.as_deref(), b.service.as_deref())
+                            {
+                                if block != &b.block {
+                                    uniq.insert((a, node));
+                                }
                             }
                         }
                     }
                 }
-            }
-            if !uniq.is_empty() && uniq.len().saturating_mul(128) <= byte_budget {
-                let pairs_vec: Vec<(String, String)> = uniq
-                    .into_iter()
-                    .map(|(a, b)| (a.to_owned(), b.to_owned()))
-                    .collect();
-                router.precomputed = router.graph.solve_pairs_k1_parallel(&pairs_vec, 2000);
+                let available = byte_budget.saturating_sub(router.estimated);
+                if !uniq.is_empty() && available > 0 {
+                    let pairs_vec: Vec<(&str, &str)> = uniq.into_iter().collect();
+                    #[cfg(feature = "native-cli")]
+                    let threads = v1_qim_engine::active_qim_threads();
+                    #[cfg(not(feature = "native-cli"))]
+                    let threads = 1usize;
+                    if let Some(pre) = router.graph.solve_pairs_k1_compact_budgeted(
+                        &pairs_vec,
+                        &arc_to_link,
+                        2000,
+                        available,
+                        threads,
+                    ) {
+                        router.precomputed = pre;
+                    }
+                }
             }
         }
         let mut pending_sums = [Sum::default(), Sum::default(), Sum::default()];
@@ -1086,6 +1126,8 @@ impl NativeWholeEngine {
                 ));
             }
         }
+        router.precomputed.clear();
+        router.precomputed.shrink_to_fit();
         if helper_required && supported[1] + supported[2] == 0 {
             return Err(bad("no supported route or internal delay in bounded set; BLOCKED_IMPLEMENTATION_DEPENDENCY"));
         }
@@ -3274,6 +3316,19 @@ mod canonical_variant_fixture_tests{
         }
         assert!(switched&&exited);assert!(state.value.journey.5[owner]>0.);
         engine.validate_bundle(&state.value).unwrap();
+    }
+    #[test]fn tight_byte_budget_fails_closed_without_unbudgeted_precompute(){
+        let mut m=manifest();
+        let (calendar,_)=crate::v1_calendar::compile_manifest(&m,1<<20,true).unwrap();
+        let estimate=calendar.owned_legs().len().saturating_mul(896)
+            .saturating_add(calendar.owned_bytes())
+            .saturating_add(64*1024*1024);
+        // Preflight passes, but available budget is too small for route precompute or storage;
+        // precompute must abort cleanly and sequential Router must fail closed with resource error.
+        m["byte_budget"]=json!(estimate+100);
+        let err=build_native_input(m,1).err().expect("tight budget must fail closed");
+        let msg=err.to_string();
+        assert!(msg.contains("budget exceeded; no demand omitted"),"unexpected error: {msg}");
     }
 }
 

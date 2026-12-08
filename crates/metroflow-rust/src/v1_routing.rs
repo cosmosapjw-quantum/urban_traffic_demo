@@ -177,6 +177,190 @@ impl V1RoutingGraph {
         (found, expanded, truncated)
     }
 
+    pub(crate) fn node_rank(&self, node: &str) -> Option<u32> {
+        self.node_ranks.get(node).and_then(|&r| u32::try_from(r).ok())
+    }
+
+    pub(crate) fn arc_ids(&self) -> &[String] {
+        &self.ids
+    }
+
+    fn search_k1_mapped_with_potential(
+        &self,
+        origin: &str,
+        destination_rank: usize,
+        values: &[f64],
+        arc_to_link: &[u32],
+        expansion_budget: usize,
+    ) -> Option<Box<[u32]>> {
+        let mut heap = BinaryHeap::new();
+        let &origin_rank = self.node_ranks.get(origin)?;
+        for &i in self.outgoing.get(origin).into_iter().flatten() {
+            if values[i].is_finite() {
+                heap.push(Candidate {
+                    estimate: values[i],
+                    cost: self.costs[i],
+                    path: vec![i],
+                    visited: vec![origin_rank, self.head_ranks[i]],
+                });
+            }
+        }
+        let mut expanded = 0;
+        while !heap.is_empty() && expanded < expansion_budget {
+            let current = heap.pop().unwrap();
+            expanded += 1;
+            let i = *current.path.last().unwrap();
+            if self.head_ranks[i] == destination_rank {
+                let mapped: Box<[u32]> = current.path.iter().map(|&n| arc_to_link[n]).collect();
+                return (!mapped.is_empty()).then_some(mapped);
+            }
+            for &j in &self.successors[i] {
+                if current.visited.contains(&self.head_ranks[j]) || !values[j].is_finite() {
+                    continue;
+                }
+                let mut path = current.path.clone();
+                path.push(j);
+                let mut visited = current.visited.clone();
+                visited.push(self.head_ranks[j]);
+                heap.push(Candidate {
+                    estimate: current.cost + values[j],
+                    cost: current.cost + self.costs[j],
+                    path,
+                    visited,
+                });
+            }
+        }
+        None
+    }
+
+    /// Budget-accounted compact OD k=1 precomputation grouped by destination.
+    ///
+    /// - Stores `(origin_rank: u32, dest_rank: u32) -> Option<Box<[u32]>>` where link indices
+    ///   are already resolved through `arc_to_link`, avoiding heap `String` duplication.
+    /// - When `active_threads <= 1`, solves one destination at a time sequentially (`O(|E|)`
+    ///   temporary potential memory, zero Rayon pool spawn).
+    /// - When `active_threads > 1`, solves destinations in bounded chunks (`<= 32` at a time).
+    /// - Tracks entry, path, and chunk potential bytes against `available_budget`; returns
+    ///   `None` (aborting cleanly without OOM) if the budget would be exceeded so the caller
+    ///   falls back to sequential leg-order routing and fail-closed budget enforcement.
+    pub(crate) fn solve_pairs_k1_compact_budgeted(
+        &self,
+        pairs: &[(&str, &str)],
+        arc_to_link: &[u32],
+        expansion_budget: usize,
+        available_budget: usize,
+        active_threads: usize,
+    ) -> Option<HashMap<(u32, u32), Option<Box<[u32]>>>> {
+        if pairs.is_empty() || arc_to_link.len() != self.ids.len() {
+            return Some(HashMap::new());
+        }
+        let mut by_dest: HashMap<&str, (u32, Vec<(&str, u32)>)> = HashMap::new();
+        for &(o, d) in pairs {
+            let (Some(or), Some(dr)) = (self.node_rank(o), self.node_rank(d)) else {
+                continue;
+            };
+            by_dest
+                .entry(d)
+                .or_insert_with(|| (dr, Vec::new()))
+                .1
+                .push((o, or));
+        }
+        if by_dest.is_empty() {
+            return Some(HashMap::new());
+        }
+        let mut groups: Vec<(&str, u32, Vec<(&str, u32)>)> = by_dest
+            .into_iter()
+            .map(|(d, (dr, mut origins))| {
+                origins.sort_unstable_by_key(|&(_, or)| or);
+                origins.dedup_by_key(|x| x.1);
+                (d, dr, origins)
+            })
+            .collect();
+        groups.sort_unstable_by_key(|&(_, dr, _)| dr);
+
+        let per_dest_pot_bytes = self.ids.len().saturating_mul(std::mem::size_of::<f64>());
+        let entry_overhead = 64usize;
+        let total_pairs: usize = groups.iter().map(|g| g.2.len()).sum();
+        let min_map_bytes = total_pairs.saturating_mul(entry_overhead);
+        if min_map_bytes.saturating_add(per_dest_pot_bytes) > available_budget {
+            return None;
+        }
+
+        let mut out: HashMap<(u32, u32), Option<Box<[u32]>>> = HashMap::with_capacity(total_pairs);
+        let mut used_bytes: usize = 0;
+
+        if active_threads <= 1 {
+            for (d, dr, origins) in &groups {
+                if used_bytes.saturating_add(per_dest_pot_bytes) > available_budget {
+                    return None;
+                }
+                let values = self.potential_readonly(d);
+                for &(o, or) in origins {
+                    let path = self.search_k1_mapped_with_potential(
+                        o,
+                        *dr as usize,
+                        &values,
+                        arc_to_link,
+                        expansion_budget,
+                    );
+                    let path_bytes = path
+                        .as_ref()
+                        .map_or(0, |p| p.len().saturating_mul(std::mem::size_of::<u32>()));
+                    used_bytes = used_bytes
+                        .saturating_add(entry_overhead)
+                        .saturating_add(path_bytes);
+                    if used_bytes.saturating_add(per_dest_pot_bytes) > available_budget {
+                        return None;
+                    }
+                    out.insert((or, *dr), path);
+                }
+            }
+            return Some(out);
+        }
+
+        let chunk_size = active_threads.clamp(2, 32);
+        for chunk in groups.chunks(chunk_size) {
+            let chunk_pot_bytes = chunk.len().saturating_mul(per_dest_pot_bytes);
+            if used_bytes.saturating_add(chunk_pot_bytes) > available_budget {
+                return None;
+            }
+            let chunk_results: Vec<Vec<((u32, u32), Option<Box<[u32]>>)>> = chunk
+                .par_iter()
+                .map(|(d, dr, origins)| {
+                    let values = self.potential_readonly(d);
+                    origins
+                        .iter()
+                        .map(|&(o, or)| {
+                            let path = self.search_k1_mapped_with_potential(
+                                o,
+                                *dr as usize,
+                                &values,
+                                arc_to_link,
+                                expansion_budget,
+                            );
+                            ((or, *dr), path)
+                        })
+                        .collect()
+                })
+                .collect();
+            for group_rows in chunk_results {
+                for (key, path) in group_rows {
+                    let path_bytes = path
+                        .as_ref()
+                        .map_or(0, |p| p.len().saturating_mul(std::mem::size_of::<u32>()));
+                    used_bytes = used_bytes
+                        .saturating_add(entry_overhead)
+                        .saturating_add(path_bytes);
+                    if used_bytes > available_budget {
+                        return None;
+                    }
+                    out.insert(key, path);
+                }
+            }
+        }
+        Some(out)
+    }
+
     /// Theorem R03.2: Precompute unique destination potentials in parallel, then solve
     /// all unique `(origin, destination)` loopless `k=1` A* queries in parallel with
     /// exact `Candidate::cmp` tie-breaking. Results are bit-identical to sequential
@@ -396,5 +580,54 @@ mod pure_routing_tests {
         let (paths,_,truncated)=g.search_inner("origin","dest",2,2000).unwrap();
         assert_eq!(paths,vec![vec!["e0","e2"],vec!["e1","e3"]]);assert!(!truncated);
         assert_eq!(g.search_inner("absent","dest",1,2000).unwrap(),(vec![],0,false));
+    }
+
+    #[test]
+    fn compact_budgeted_precompute_matches_seq_and_aborts_on_tight_budget() {
+        let arcs = vec![
+            ("e0", "origin", "n2"),
+            ("e1", "origin", "n10"),
+            ("e2", "n2", "dest"),
+            ("e3", "n10", "dest"),
+            ("e4", "n2", "origin"),
+        ]
+        .into_iter()
+        .map(|(a, b, c)| (a.into(), b.into(), c.into()))
+        .collect();
+        let mut g = V1RoutingGraph::new(arcs, vec![1.0; 5], None, 2).unwrap();
+        let arc_to_link: Vec<u32> = (0..g.arc_ids().len()).map(|i| (i as u32) + 10).collect();
+        let pairs = vec![("origin", "dest"), ("n2", "dest"), ("absent", "dest")];
+
+        // Tight budget (less than one potential + entry overhead) aborts cleanly without allocating.
+        assert!(g
+            .solve_pairs_k1_compact_budgeted(&pairs, &arc_to_link, 2000, 32, 1)
+            .is_none());
+        assert!(g
+            .solve_pairs_k1_compact_budgeted(&pairs, &arc_to_link, 2000, 32, 4)
+            .is_none());
+
+        // Ample budget produces exact sequential parity for both threads=1 and threads=4.
+        let seq_map = g
+            .solve_pairs_k1_compact_budgeted(&pairs, &arc_to_link, 2000, 1 << 20, 1)
+            .expect("threads=1 precompute");
+        let par_map = g
+            .solve_pairs_k1_compact_budgeted(&pairs, &arc_to_link, 2000, 1 << 20, 4)
+            .expect("threads=4 precompute");
+        assert_eq!(seq_map, par_map);
+
+        for (o, d) in [("origin", "dest"), ("n2", "dest")] {
+            let (found, _, _) = g.search_inner(o, d, 1, 2000).unwrap();
+            let expected: Option<Vec<u32>> = found.into_iter().next().map(|ids| {
+                ids.iter()
+                    .map(|id| {
+                        let idx = g.arc_ids().iter().position(|x| x == id).unwrap();
+                        arc_to_link[idx]
+                    })
+                    .collect()
+            });
+            let key = (g.node_rank(o).unwrap(), g.node_rank(d).unwrap());
+            let got = seq_map.get(&key).unwrap().as_ref().map(|b| b.to_vec());
+            assert_eq!(got, expected);
+        }
     }
 }
