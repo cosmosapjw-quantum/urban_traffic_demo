@@ -150,3 +150,179 @@ fn r02_conservation_and_absorbing_gridlock_cycle_theorem() {
     assert_eq!(find_absorbing_gridlock_cycle(&with_hole, fp, 110.0), None);
 }
 
+fn kahan_systematic(masses: &[f64]) -> Vec<u32> {
+    let (mut acc, mut comp, mut prev) = (0.0f64, 0.0f64, 0.5f64.floor());
+    let mut out = Vec::with_capacity(masses.len());
+    for &m in masses {
+        let m = if m.is_finite() && m > 0.0 { m } else { 0.0 };
+        let y = m - comp;
+        let t = acc + y;
+        comp = (t - acc) - y;
+        acc = t;
+        let now = (acc + 0.5).floor();
+        out.push((now - prev).max(0.0) as u32);
+        prev = now;
+    }
+    out
+}
+
+#[test]
+fn r03_systematic_discrepancy_and_parallel_k1_route_equivalence() {
+    use rayon::prelude::*;
+    use std::cmp::Ordering;
+    use std::collections::{BinaryHeap, HashMap, HashSet};
+
+    // Part 1: Theorem R03.1 contiguous block discrepancy < 1 and grand total <= 0.5
+    let mut z = 0x9E37_79B9_7F4A_7C15u64;
+    let mut masses = Vec::with_capacity(600);
+    for _ in 0..600 {
+        z ^= z << 13;
+        z ^= z >> 7;
+        z ^= z << 17;
+        masses.push(((z >> 11) as f64 / (1u64 << 53) as f64) * 2.5);
+    }
+    let ints = kahan_systematic(&masses);
+    let mut pm = vec![0.0f64; masses.len() + 1];
+    let mut pc = vec![0.0f64; masses.len() + 1];
+    for i in 0..masses.len() {
+        pm[i + 1] = pm[i] + masses[i];
+        pc[i + 1] = pc[i] + ints[i] as f64;
+    }
+    assert!((pc[masses.len()] - pm[masses.len()]).abs() <= 0.5 + 1e-12);
+    for a in (0..masses.len()).step_by(7) {
+        for b in (a + 1..=masses.len()).step_by(11) {
+            let err = ((pc[b] - pc[a]) - (pm[b] - pm[a])).abs();
+            assert!(err < 1.0 + 1e-12, "block [{a},{b}) discrepancy {err} >= 1");
+        }
+    }
+
+    // Part 2: Theorem R03.2 exact parity between sequential and Rayon parallel destination-potential k=1 A*
+    #[derive(Clone, PartialEq)]
+    struct Cand { est: f64, cost: f64, path: Vec<usize>, vis: Vec<usize> }
+    impl Eq for Cand {}
+    impl Ord for Cand {
+        fn cmp(&self, o: &Self) -> Ordering {
+            o.est.partial_cmp(&self.est).unwrap()
+                .then_with(|| o.cost.partial_cmp(&self.cost).unwrap())
+                .then_with(|| o.path.cmp(&self.path))
+                .then_with(|| o.vis.cmp(&self.vis))
+        }
+    }
+    impl PartialOrd for Cand { fn partial_cmp(&self, o: &Self) -> Option<Ordering> { Some(self.cmp(o)) } }
+
+    #[derive(Clone, PartialEq)]
+    struct Dist(f64, usize);
+    impl Eq for Dist {}
+    impl Ord for Dist {
+        fn cmp(&self, o: &Self) -> Ordering {
+            o.0.partial_cmp(&self.0).unwrap().then_with(|| o.1.cmp(&self.1))
+        }
+    }
+    impl PartialOrd for Dist { fn partial_cmp(&self, o: &Self) -> Option<Ordering> { Some(self.cmp(o)) } }
+
+    // Construct a 25-node turn-restricted grid graph with deliberate equal-cost ties.
+    let n_nodes = 25usize;
+    let mut arcs: Vec<(usize, usize, f64)> = Vec::new();
+    for r in 0..5 {
+        for c in 0..5 {
+            let u = r * 5 + c;
+            if c + 1 < 5 { arcs.push((u, u + 1, 10.0)); arcs.push((u + 1, u, 10.0)); }
+            if r + 1 < 5 { arcs.push((u, u + 5, 10.0)); arcs.push((u + 5, u, 10.0)); }
+        }
+    }
+    let m = arcs.len();
+    let mut outgoing = vec![Vec::new(); n_nodes];
+    for (i, &(u, _, _)) in arcs.iter().enumerate() { outgoing[u].push(i); }
+    let mut succ = vec![Vec::new(); m];
+    let mut pred = vec![Vec::new(); m];
+    for i in 0..m {
+        let (u, v, _) = arcs[i];
+        for &j in &outgoing[v] {
+            if arcs[j].1 != u && !((i + j) % 13 == 0) {
+                succ[i].push(j);
+                pred[j].push(i);
+            }
+        }
+    }
+    let potential = |dest: usize| -> Vec<f64> {
+        let mut val = vec![f64::INFINITY; m];
+        let mut h = BinaryHeap::new();
+        for (i, &(_, v, cost)) in arcs.iter().enumerate() {
+            if v == dest { val[i] = cost; h.push(Dist(cost, i)); }
+        }
+        while let Some(Dist(v, j)) = h.pop() {
+            if v != val[j] { continue; }
+            for &i in &pred[j] {
+                let alt = arcs[i].2 + v;
+                if alt < val[i] { val[i] = alt; h.push(Dist(alt, i)); }
+            }
+        }
+        val
+    };
+    let search_k1 = |orig: usize, dest: usize, pot: &[f64]| -> Option<Vec<usize>> {
+        let mut h = BinaryHeap::new();
+        for &i in &outgoing[orig] {
+            if pot[i].is_finite() {
+                h.push(Cand { est: pot[i], cost: arcs[i].2, path: vec![i], vis: vec![orig, arcs[i].1] });
+            }
+        }
+        let mut expanded = 0usize;
+        while let Some(cur) = h.pop() {
+            expanded += 1;
+            if expanded > 2000 { break; }
+            let i = *cur.path.last().unwrap();
+            if arcs[i].1 == dest { return Some(cur.path); }
+            for &j in &succ[i] {
+                if cur.vis.contains(&arcs[j].1) || !pot[j].is_finite() { continue; }
+                let mut path = cur.path.clone(); path.push(j);
+                let mut vis = cur.vis.clone(); vis.push(arcs[j].1);
+                h.push(Cand { est: cur.cost + pot[j], cost: cur.cost + arcs[j].2, path, vis });
+            }
+        }
+        None
+    };
+
+    // Legs traverse all (orig, dest) in outer-home / inner-dest order (guaranteed LRU-8 thrashing!).
+    let mut legs = Vec::new();
+    for o in 0..n_nodes {
+        for d in 0..n_nodes {
+            if o != d { legs.push((o, d)); }
+        }
+    }
+    // Sequential baseline
+    let mut seq_paths: Vec<Vec<usize>> = Vec::new();
+    let mut seq_idx: HashMap<Vec<usize>, usize> = HashMap::new();
+    let mut seq_leg_tags: Vec<Option<usize>> = Vec::new();
+    for &(o, d) in &legs {
+        let pot = potential(d);
+        let tag = search_k1(o, d, &pot).map(|p| {
+            if let Some(&id) = seq_idx.get(&p) { id } else {
+                let id = seq_paths.len(); seq_idx.insert(p.clone(), id); seq_paths.push(p); id
+            }
+        });
+        seq_leg_tags.push(tag);
+    }
+    // Parallel destination potentials + parallel k=1 searches + sequential leg-order interning
+    let uniq_dests: Vec<usize> = legs.iter().map(|x| x.1).collect::<HashSet<_>>().into_iter().collect();
+    let pots: HashMap<usize, Vec<f64>> = uniq_dests.par_iter().map(|&d| (d, potential(d))).collect();
+    let uniq_pairs: Vec<(usize, usize)> = legs.iter().copied().collect::<HashSet<_>>().into_iter().collect();
+    let solved: HashMap<(usize, usize), Option<Vec<usize>>> = uniq_pairs
+        .par_iter()
+        .map(|&(o, d)| ((o, d), search_k1(o, d, &pots[&d])))
+        .collect();
+    let mut par_paths: Vec<Vec<usize>> = Vec::new();
+    let mut par_idx: HashMap<Vec<usize>, usize> = HashMap::new();
+    let mut par_leg_tags: Vec<Option<usize>> = Vec::new();
+    for &(o, d) in &legs {
+        let tag = solved[&(o, d)].as_ref().map(|p| {
+            if let Some(&id) = par_idx.get(p) { id } else {
+                let id = par_paths.len(); par_idx.insert(p.clone(), id); par_paths.push(p.clone()); id
+            }
+        });
+        par_leg_tags.push(tag);
+    }
+    assert_eq!(seq_paths, par_paths);
+    assert_eq!(seq_leg_tags, par_leg_tags);
+}
+
+
