@@ -321,11 +321,13 @@ def main(argv):
         rows[name] = rs
     rng = np.random.default_rng(20261208)
     rng_draw = np.random.default_rng(20261209)
+    rng_ring = np.random.default_rng(20261210)
     fams = list(fc.FAMILIES)
     out = {"schema": "metroflow_fabric_block_count_ablation_v1", "base": base,
            "note": "scratch builds for a diagnosis; no ablated rule is in the generator. Medians over the held-out cities of a family "
                    "(seeds 11 and 12; _seed11 for seed 11 alone); paired changes against the base build by (town, seed), median of the "
-                   f"ratio with a {BOOTSTRAP}-draw bootstrap over towns (generator seed 20261208; 20261209 for made_over_actual_draw). "
+                   f"ratio with a {BOOTSTRAP}-draw bootstrap over towns (generator seed 20261208; 20261209 for made_over_actual_draw; "
+                   "20261210 for made_over_ring_draw and area_over_ring). "
                    "Medians are over the cities each build made; the builds refuse different cities (provenance: failures).",
            "provenance": {"tool_sha256": sha256_file(__file__), "fingerprints": os.path.abspath(fab_dir), "builds": builds},
            "families": {}}
@@ -347,6 +349,8 @@ def main(argv):
             # the draws of the four statistics above stay as they were
             if br and orr and all("made_over_actual_draw" in r for r in [*br, *orr]):
                 F["paired_against_base"][n]["made_over_actual_draw"] = paired(br, orr, "made_over_actual_draw", rng_draw)
+                F["paired_against_base"][n]["made_over_ring_draw"] = paired(br, orr, "made_over_ring_draw", rng_ring)
+                F["paired_against_base"][n]["area_over_ring"] = paired(br, orr, "area_over_ring", rng_ring)
                 F.setdefault("shared_with_base", {})[n] = sharing(br, orr)
         out["families"][fam] = F
     out["per_city"] = {n: [{k: v for k, v in r.items() if not k.startswith("_")} for r in rs] for n, rs in rows.items()}
