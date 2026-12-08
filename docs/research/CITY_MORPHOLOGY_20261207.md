@@ -1368,3 +1368,138 @@ this section corrects §10.15. No number of §10.13, §10.14 or §10.15 changes.
 
 Tests: the thirteen tests of the ablation tool and the six of the validation script pass. These
 corrections were checked by script against the committed files but not reviewed again.
+
+### 10.17 Density-gap split, fork ablation, and block-shape repair 1 (2026-12-08)
+
+Three follow-up steps ran on the research branch (`3e683cc4`, `06ab8eea`, `18ff0987`, `f008671f`,
+`3c65f9ab`): a build-free split of the remaining block-density gap, a scratch ablation of
+`Mesh::fork` on top of `both`, and the first of up to two differentiated repairs for block shape
+(`block_elongation`), which was validated in full and withdrawn after failing non-regression checks.
+At `3c65f9ab`, `crates/` matches `7a203fc2` byte for byte (`git diff 7a203fc2 -- crates/` is empty).
+
+1. **Build-free split of the remaining block-density gap (`3e683cc4`, `fabric_v2/density_gap_split_7a203fc2.json`,
+   `tools/research/fabric_density_gap_split.py`).** Across all 109 family towns (zero missing-tile
+   towns), each town's own 1 km tiles already imply more blocks than the town's measured block count
+   (ranges are family medians over towns): the 20-level mid-mass mean of block face area lies below
+   the true mean face area by `town_tail_over_q20` of 1.053-1.128; weighting a town's own tiles by
+   block count over its measured face area gives 1.177-1.299 times the measured block count;
+   weighting tiles by mask area over measured face area gives 1.212-1.441 (and by band-use draw
+   weights 1.218-1.448); applying that own-tile rate to the town's entire urban mask gives
+   1.579-2.793 because block faces cover only 0.531-0.765 of the town urban mask (lowest in estates
+   at 0.531, highest in gridiron at 0.765).
+
+   For every held-out city of `trace` (215 cities) and `both` (217 cities), the measured density
+   ratio `gen.blocks.per_km2 / town.blocks.per_km2` factors identically (max relative error below
+   1e-15) into five multiplicative terms whose family geometric means multiply exactly (splitting
+   `measured_over_refined_density` into `footprint_over_refined_density` times
+   `raster_over_footprint_density` gives six exact factors). For `both` (family medians 1.403-2.313,
+   family geometric means 1.454-2.215):
+
+   | family | cities | blocks/km² median (GM) | own tile / town (GM) | held-out mix / own (GM) | made / mix (GM) | footprint / refined (GM) | raster / footprint (GM) | face share ratio (GM) |
+   |---|---|---|---|---|---|---|---|---|
+   | compact | 52 | 1.403 (1.464) | 1.416 | 0.895 | 0.970 | 1.080 | 1.051 | 1.049 |
+   | fine-grain | 48 | 1.466 (1.472) | 1.301 | 0.973 | 0.980 | 1.069 | 1.058 | 1.049 |
+   | estates | 34 | 2.313 (2.215) | 1.457 | 0.998 | 0.988 | 1.044 | 1.081 | 1.366 |
+   | gridiron | 48 | 1.566 (1.454) | 1.215 | 0.943 | 0.995 | 1.092 | 1.043 | 1.119 |
+   | mixed | 35 | 1.667 (1.670) | 1.330 | 1.100 | 0.988 | 0.909 | 1.112 | 1.143 |
+
+   In `trace` (family medians 1.537-2.607, family geometric means 1.569-2.555), the same factors
+   have geometric means of 1.215-1.457 (`own_tile_over_town`), 0.895-1.081 (`heldout_mix_over_own_tile`),
+   1.099-1.210 (`made_over_mixture`), 0.904-1.081 (`footprint_over_refined_density`), 1.042-1.109
+   (`raster_over_footprint_density`), and 1.012-1.349 (`face_share_ratio`, 1.349 in estates).
+   Generated cities fill 0.708-0.848 of their urban mask with block faces in `both` (0.692-0.840 in
+   `trace`; family medians) against 0.531-0.765 in the held-out towns. Most of the remaining density
+   gap after removing both refine rules therefore already lies in the town tile statistics and in
+   the higher face share of the urban mask (especially in estates), not in refine's block count.
+
+2. **`Mesh::fork` diagnostic ablation on top of `both` (`06ab8eea`, `fabric_v2/fork_ablation_7a203fc2.json`,
+   scratch patches `fabric_v2/ablation/{both_nofork_refine,both_nofork_dead,both_nofork}.diff`).**
+   Three scratch builds on `git archive 7a203fc2` (under `ulimit -v 8388608` and
+   `prlimit --as=8589934592`, 7,200 s timeout; no ablated rule is put into the generator) disable
+   `Mesh::fork` in `refine` (`mesh.kink = 0.`), in `dead_ends` (probability `0.`), and in both
+   callers together. Held-out validation generated 217 of 218 cities for `both_nofork_refine` (1
+   corridor refusal: kr_gongju 12 at 1,311 m), 216 for `both_nofork_dead` (2 corridor refusals:
+   tn_gabes 12 at 818 m, de_ravensburg 11 at 809 m), and 214 for `both_nofork` (4 corridor refusals:
+   jp_uwajima 11 at 1,326 m, us_norman 12 at 937 m, de_friedrichshafen 11 at 1,149 m,
+   de_ravensburg 11 at 874 m), against 217 for `both`.
+
+   | metric (family medians across the 5 families, except touching/apart pooled by family) | `both` | `both_nofork_refine` | `both_nofork_dead` | `both_nofork` |
+   |---|---|---|---|---|
+   | unweighted cell / ring (`area_over_ring`) | 1.0099-1.0205 | 1.0002-1.0028 | 1.0095-1.0186 | 1.0000-1.0000 |
+   | later touching districts cell / ring (pooled median) | 1.0035-1.0125 | 1.0000-1.0008 | 1.0034-1.0096 | 1.0000-1.0000 |
+   | later apart districts cell / ring (pooled median) | 1.0000-1.0000 | 1.0000-1.0000 | 1.0000-1.0000 | 1.0000-1.0000 |
+   | blocks made / ring drawn expectation (`made_over_ring_draw`) | 1.006-1.015 | 0.992-0.999 | 1.006-1.014 | 0.990-0.998 |
+   | blocks made / cell drawn expectation (`made_over_actual_draw`) | 0.991-0.997 | 0.992-0.998 | 0.990-0.998 | 0.990-0.998 |
+
+   Paired by `(town, seed)` against `both` (2,000-draw bootstrap over towns, seed 20261210):
+   disabling both callers (`both_nofork`) reduces `area_over_ring` by 0.9799-0.9903 (upper 95%
+   bootstrap bound at most 0.99062 across all five families) and reduces `made_over_ring_draw` by
+   0.980-0.990 (upper 95% bound at most 0.9944 in every family); pooled touching cell / ring
+   collapses to 1.0000 (both median and mean across all five families, 50,033 touching districts and
+   3,732 apart districts). Disabling `refine`'s forks alone (`both_nofork_refine`) removes most of
+   the shift (`area_over_ring` paired ratio 0.9824-0.9904, `made_over_ring_draw` 0.982-0.989),
+   leaving 0.28% unweighted cell / ring in estates (1.0028) and 0.02-0.06% in the other four
+   families. Disabling `dead_ends`' forks alone (`both_nofork_dead`) moves `area_over_ring` by
+   0.99795 in estates (95% CI [0.99710, 0.99928]) and 0.99947-0.99988 elsewhere (`made_over_ring_draw`
+   paired ratio 0.998-1.001). This ablation confirms that `Mesh::fork` accounts for the 0.6-1.5%
+   ring-area residue of `both`, chiefly through `refine`'s cuts with a smaller dead-end share
+   largest in estates.
+
+3. **Block-shape (`block_elongation`) repair 1 of 2 attempted and withdrawn (`18ff0987`, results
+   `f008671f`, withdrawal `3c65f9ab`).** Before code changes, `tools/research/fabric_elongation_diagnosis.py`
+   verified the `7a203fc2` baseline on the existing validation metrics (`fabric_v2/elongation_repair_18ff0987.json`):
+   `block_elongation` ratios of 1.213 (compact), 1.362 (fine-grain), 1.336 (estates), 1.981
+   (gridiron), and 1.086 (mixed), 60-ratio geometric mean 1.848 (seed 11: 1.840, seed 12: 1.860),
+   below the town medians at 16-19 of the 20 mid-mass levels (47.5% level 1.681-1.745 against towns
+   1.772-2.163; true 50% median `0.5*(q[9]+q[10])` 1.719-1.788 against towns 1.823-2.235; 92.5%
+   level 3.954-4.407 against towns 3.792-4.472).
+
+   Repair 1 (`18ff0987`, parameter-free, in `atlas_fabric.rs` only; `plan_row`, strip re-planning,
+   `deal`, `MIN_BLOCK`, `SNAP`, main-road step 2, v1, and lattice left untouched) drew a block
+   elongation on rows as well as non-row cells, compared peeling `plan[0]` alone against peeling a
+   two-block pack (`plan[0] + plan[1]`) and splitting it perpendicular to the peel street (or
+   splitting a two-block cell directly along `long_dir`) under existing `SNAP` clearance bounds
+   (`prefer_two_pack`), and aligned `continue_stem` within pi/4 of the intended cut while skipping
+   `continue_stem` when a non-row cell met the strip condition (`will_strip`). The clean post-commit
+   binary (`3e49312bcb78e37b`, `uncommitted_changes_to_tracked_files: false`) preserved v1
+   (`933845ebbf0d81f3`) and lattice (`2cdae6102bd79c46`) identities byte for byte.
+
+   Full held-out validation (`fabric_v2/validation_holdout_18ff0987.json`, cache key
+   `8d9eb4123b278ff7`, figure `fabric_v2/fig_fabric_holdout_validation_r4.png`) generated 217 of 218
+   cities (1 corridor refusal: mixed nl_gouda 12 at 804 m), and the 5×5×2 sweep
+   (`fabric_v2/sweep_audit_18ff0987.json`) generated 47 of 50 cities (0 small faces, 7 corners under
+   30°, 1 under 20° at 10.49° on `fabric-mixed` flat seed 11, 85 open spurs, 269 blocks left uncut;
+   0 of 46 identities equal to `7a203fc2`). Comparison against `7a203fc2`
+   (`fabric_v2/elongation_repair_18ff0987.json`, `fabric_v2/block_size_diagnosis_18ff0987.json`):
+
+   | family | `block_elongation` ratio (`7a203fc2` → `18ff0987`) | paired log-W1 change [95% town CI] | 47.5% level (town) | 50% median (town) | 92.5% level (town) | `made/mix` median | blocks/km² median |
+   |---|---|---|---|---|---|---|---|
+   | compact | 1.213 → 1.431 | 1.137 [1.015, 1.184] | 1.700 → 1.687 (1.812) | 1.738 → 1.725 (1.870) | 3.954 → 3.841 (3.942) | 1.137 → 1.129 | 1.641 → 1.577 |
+   | fine-grain | 1.362 → 1.538 | 1.033 [0.953, 1.117] | 1.681 → 1.671 (1.818) | 1.719 → 1.710 (1.871) | 4.029 → 3.831 (3.944) | 1.108 → 1.135 | 1.537 → 1.609 |
+   | estates | 1.336 → 1.346 | 0.977 [0.881, 1.098] | 1.709 → 1.717 (1.772) | 1.750 → 1.762 (1.823) | 4.004 → 4.025 (3.792) | 1.210 → 1.203 | 2.607 → 2.668 |
+   | gridiron | 1.981 → 1.758 | 0.913 [0.867, 0.972] | 1.745 → 1.784 (2.163) | 1.788 → 1.836 (2.235) | 4.407 → 4.323 (4.472) | 1.103 → 1.123 | 1.692 → 1.736 |
+   | mixed | 1.086 → 1.311 | 1.021 [0.921, 1.053] | 1.705 → 1.702 (1.844) | 1.742 → 1.741 (1.891) | 3.986 → 3.896 (4.386) | 1.119 → 1.140 | 1.830 → 2.002 |
+
+   Across the 60 validation ratios, the geometric mean rose from 1.848 to 1.896 (seed 11: 1.840 to
+   1.879; seed 12: 1.860 to 1.889); in `block_size_diagnosis_18ff0987.json`, blocks per km² were
+   1.58-2.67 times the held-out towns (largest 10% share 33.3-39.4% against towns 42.4-52.4%;
+   47.5% block-area ratio geometric mean 0.712-0.906; 97.5% level 0.392-0.552). While `18ff0987`
+   improved `gridiron` `block_elongation` (1.981 to 1.758, paired log-W1 0.913), it worsened the
+   other four families (including a 95% CI above 1 in compact) and increased `made_over_mixture`
+   and `blocks_per_km2` in fine-grain and mixed. Algebraically, a two-block pack of equal areas
+   doubles peel length and halves width (shifting aspect ratio by a factor of 4), and `18ff0987`
+   also skipped `continue_stem` under `will_strip`; these sub-changes inside `18ff0987` were not
+   separately ablated, so neither is attributed as the sole cause of the regressions.
+
+   Because `18ff0987` failed the multi-family and density non-regression checks, it was withdrawn
+   from `crates/metroflow-rust/src/atlas_fabric.rs` in `3c65f9ab` while retaining all committed
+   validation artifacts (`f008671f`) and the diagnosis tool. Rebuilding `target/release/metroflow-morph-city`
+   after `3c65f9ab` reproduced the active `fabric-compact` flagship (`50df3ff7c46f2421`), `v1`
+   (`933845ebbf0d81f3`), and `lattice` (`2cdae6102bd79c46`) byte for byte. Under rule 8, block shape
+   now stands at 1 of 2 repairs used (attempted and withdrawn) with 1 differentiated repair remaining;
+   block size remains closed at 2 of 2 repairs used.
+
+Tests at `3c65f9ab`: Rust `--lib` 531 passed, 8 ignored (at `18ff0987`: 532 passed, 8 ignored);
+frontend 42 passed, 3 skipped; research pytest 26 passed (5 density-gap split, 14 block-count
+ablation, 1 elongation diagnosis, 6 validation reuse). All numbers above are script-checked against
+committed JSON files (`check_docs_r10.py` on the raw side).
