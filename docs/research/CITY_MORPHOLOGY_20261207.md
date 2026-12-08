@@ -1371,6 +1371,8 @@ corrections were checked by script against the committed files but not reviewed 
 
 ### 10.17 Density-gap split, fork ablation, and block-shape repair 1 (2026-12-08)
 
+*Corrected in §10.18.*
+
 Three follow-up steps ran on the research branch (`3e683cc4`, `06ab8eea`, `18ff0987`, `f008671f`,
 `3c65f9ab`): a build-free split of the remaining block-density gap, a scratch ablation of
 `Mesh::fork` on top of `both`, and the first of up to two differentiated repairs for block shape
@@ -1503,3 +1505,82 @@ Tests at `3c65f9ab`: Rust `--lib` 531 passed, 8 ignored (at `18ff0987`: 532 pass
 frontend 42 passed, 3 skipped; research pytest 26 passed (5 density-gap split, 14 block-count
 ablation, 1 elongation diagnosis, 6 validation reuse). All numbers above are script-checked against
 committed JSON files (`check_docs_r10.py` on the raw side).
+
+### 10.18 Independent review of §10.16 and §10.17 (2026-12-08)
+
+An independent read-only review audited both the unreviewed §10.16 (`da9073d1..7573891f`) and all
+commits of this round (`7573891f..f926cd64`). It found no blocker, four important findings, six
+minor findings, and four nits. It verified that `git diff 7a203fc2 -- crates/` is empty at
+`f926cd64`, `origin/main` stays at `01c80b43`, all three `both_nofork*.diff` patches apply cleanly
+to `git archive 7a203fc2`, `validation_holdout_18ff0987.json` has clean provenance
+(`uncommitted_changes_to_tracked_files: false`, `commit_time <= binary_mtime`), `density_gap_split_7a203fc2.json`,
+`elongation_repair_18ff0987.json`, and `block_size_diagnosis_18ff0987.json` reproduce byte for byte,
+every number in §10.16 passes on strict section slices before §10.17 (0 banned words), and all
+reported numbers in §10.17 and its SSOT entry match the committed JSONs. Commit `bf3d541e` fixes
+the unit-test finding; this section corrects and clarifies §10.17. No number of §10.16 or §10.17
+changes.
+
+1. **`own_tile_over_town` basis and density-factor definitions (important).** In the 5- and 6-factor
+   split of §10.17 item 1 (`fabric_v2/density_gap_split_7a203fc2.json`), `own_tile_over_town` uses
+   the **mask-area-weighted face-area basis** (`own_mask_weighted_face_over_measured`:
+   $F_h \cdot (\sum_t M_t / \mu_{q,t} / \sum_t M_t) / N_h$, the mask-weighted mean of tile density
+   $1/\mu_{q,t}$ applied to town face area $F_h$). By contrast, `own_block_weighted_face_over_measured`
+   (1.177-1.299) divides $F_h$ by the block-count-weighted arithmetic mean of $\mu_{q,t}$
+   ($F_h / (\sum_t n_t \mu_{q,t} / \sum_t n_t) / N_h$); the ratio between the two is
+   `tile_spatial_weighting` (family medians 1.022-1.179). On the alternative band-use draw basis
+   (weighting the three equal-area radial bands 1/3 each), `own_band_use_over_town` has family
+   geometric means 1.224-1.502 in `both` (compact 1.405, fine-grain 1.343, estates 1.502, gridiron
+   1.224, mixed 1.353) and `heldout_mix_over_own_band_use` is 0.902-1.082. The two geometry-vs-raster
+   sub-factors are `footprint_over_refined_density` = `(city_blocks / city_block_area) / (made / A_ring)`
+   and `raster_over_footprint_density` = `(fab_blocks / fab_face_area) / (city_blocks / city_block_area)`.
+2. **Two-block pack oriented ratio vs unoriented elongation (important).** §10.17 item 3 stated that
+   a two-block pack of equal areas shifts aspect ratio by a factor of 4. Precisely, for a single peel
+   of length $L_1 = A/w$ across chord width $w$, the two-block pack doubles peel length ($L_2 = 2 L_1$)
+   and halves split width ($w_2 = w/2$), shifting the **oriented** length-to-width ratio $L/w$ by a
+   factor of 4 ($L_2/w_2 = 4 L_1/w$). Unoriented elongation $\max(a,b)/\min(a,b) \ge 1$ shifts by a
+   factor of 4 only when $L_1/w \ge 1$, by 1/4 when $L_1/w \le 1/4$, and by an intermediate factor
+   (including 1 at $L_1/w = 0.5$) for $1/4 < L_1/w < 1$.
+3. **Complete family list for `18ff0987` density regressions (important).** §10.17 item 3 prose (and
+   its SSOT entry) named `fine-grain` and `mixed` for rising `made_over_mixture` and `blocks_per_km2`,
+   omitting `gridiron` and `estates` even though both appear in the §10.17 table. In
+   `elongation_repair_18ff0987.json`, `made_over_mixture` medians rose in three of five families:
+   `fine-grain` (1.108 to 1.135; paired ratio 1.017, 95% CI [1.003, 1.032]), `gridiron` (1.103 to
+   1.123; paired ratio 1.013, 95% CI [1.000, 1.028]), and `mixed` (1.119 to 1.140; paired ratio
+   1.026, 95% CI [0.989, 1.047]). `blocks_per_km2_ratio_median` rose in four families: `fine-grain`
+   (1.537 to 1.609; paired 1.047 [1.018, 1.070]), `estates` (2.607 to 2.668; paired 0.988 [0.953,
+   1.059]), `gridiron` (1.692 to 1.736; paired 1.004 [0.984, 1.031]), and `mixed` (1.830 to 2.002;
+   paired 1.034 [0.981, 1.055]).
+4. **Checker coverage (important).** A new raw-side checker `check_docs_r11.py` (leaving
+   `check_docs_r9.py` and `check_docs_r10.py` unmodified) verifies strict-sliced §10.16 (including
+   banned words and SSOT KO `0-3%`), closes all hardcoded/unanchored/omitted checks flagged in
+   `check_docs_r10.py` (failure towns/seeds/lengths against JSON, `small_faces == 0`,
+   `identities_against_7a203fc2`, anchored `trace` factor labels, `commit_time <= binary_mtime`,
+   all SSOT KO ranges, and reference identity hashes), and checks every number in §10.18 and its
+   SSOT entry.
+
+Minor findings and nits recorded or fixed:
+- `test_main_adds_ring_draw_and_area_over_ring_paired_without_shifting_earlier_rngs` (`bf3d541e`)
+  now uses 2 distinct towns per family across all 5 families and asserts non-degenerate
+  `bootstrap_95` intervals bit-identical to standalone `paired()` calls on `default_rng(20261208)`
+  and `default_rng(20261209)`;
+- phrasing in §10.17 item 2 ("reduces `area_over_ring` by 0.9799-0.9903", "reduces `made_over_ring_draw`
+  by 0.980-0.990", "moves `area_over_ring` by 0.99795") denotes multiplicative paired ratios (a
+  factor of 0.9799-0.9903, i.e., a 1.0-2.0% reduction, not a 98% reduction);
+- for `both_nofork_dead` paired against `both`, `area_over_ring` 95% CIs exclude 1 in `estates`
+  ([0.99710, 0.99928]) and `gridiron` ([0.99910, 0.99995]) but straddle 1 in `compact` ([0.99922,
+  1.00038]), `fine-grain` ([0.99900, 1.00017]), and `mixed` ([0.99906, 1.00013]), and all five
+  `made_over_ring_draw` CIs straddle 1; `both_nofork` lands slightly below 1 on `made_over_ring_draw`
+  (0.990-0.998, matching `made_over_actual_draw`) because failed cuts keep multiple planned blocks as
+  one, so `Mesh::fork` accounts for the entire +0.6-1.5% positive ring-area residue;
+- three minor implementation details of the withdrawn `18ff0987` commit: rows with `plan.len() == 1`
+  drew and discarded `elong`; halving fallbacks matched `near` against `0.5 * area` instead of
+  `plan[0]`; `prefer_two_pack` measured chord width `w` at the fixed `lo` end at `plan[0].min(0.5 * area)`;
+- table headers `blocks/km² median` in §10.17 denote `blocks_per_km2_ratio_median` (ratio to
+  held-out towns); `per_seed_validation` in `fabric_elongation_diagnosis.py` inherits the
+  insertion-order seed assumption of `review3_analysis.py`; `later_districts_cell_over_ring.touching.mean`
+  differs by 1-2 ULP (`2e-16`) between `block_count_ablation_7a203fc2.json` and
+  `fork_ablation_7a203fc2.json` while `per_city` is identical.
+
+Tests at `bf3d541e`: research pytest 26 passed (14 block-count ablation, 5 density-gap split, 1
+elongation diagnosis, 6 validation reuse); Rust `--lib` 531 passed, 8 ignored; frontend 42 passed,
+3 skipped; `check_docs_r9.py`, `check_docs_r10.py`, and `check_docs_r11.py` all pass.
