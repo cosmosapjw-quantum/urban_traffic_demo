@@ -498,6 +498,152 @@ fn r05_soa_scratch_and_signal_edge_cache_equivalence() {
     }
 }
 
+fn exact_edt_sq(w: usize, h: usize, obs: &[bool]) -> Vec<u32> {
+    use rayon::prelude::*;
+    assert_eq!(obs.len(), w * h);
+    let inf_d = (w + h) as u32;
+    let inf_sq = (inf_d as u64) * (inf_d as u64);
+    // Phase 1: column 1D vertical squared distances
+    let mut g_cols: Vec<Vec<u64>> = (0..w)
+        .into_par_iter()
+        .map(|x| {
+            let mut g = vec![inf_d; h];
+            for y in 0..h {
+                if obs[y * w + x] {
+                    g[y] = 0;
+                } else if y > 0 {
+                    g[y] = (g[y - 1] + 1).min(inf_d);
+                }
+            }
+            for y in (0..h.saturating_sub(1)).rev() {
+                let cand = g[y + 1] + 1;
+                if cand < g[y] {
+                    g[y] = cand;
+                }
+            }
+            g.into_iter()
+                .map(|d| if d >= inf_d { inf_sq } else { (d as u64) * (d as u64) })
+                .collect()
+        })
+        .collect();
+    // Transpose to row-major or read g_cols[x][y] in Phase 2 (parallel over rows)
+    let g_ref = &g_cols;
+    let rows: Vec<Vec<u32>> = (0..h)
+        .into_par_iter()
+        .map(|y| {
+            let mut s = vec![0usize; w];
+            let mut t = vec![0isize; w];
+            let mut q: isize = -1;
+            let sep = |v: usize, u: usize| -> isize {
+                let gv = g_ref[v][y] as i128;
+                let gu = g_ref[u][y] as i128;
+                let num = (u as i128 * u as i128 + gu) - (v as i128 * v as i128 + gv);
+                let den = 2 * (u as i128 - v as i128);
+                num.div_euclid(den) as isize
+            };
+            for u in 0..w {
+                if g_ref[u][y] >= inf_sq {
+                    continue;
+                }
+                while q >= 0 {
+                    let v = s[q as usize];
+                    let x_int = sep(v, u);
+                    if x_int < t[q as usize] {
+                        q -= 1;
+                    } else {
+                        break;
+                    }
+                }
+                if q < 0 {
+                    q = 0;
+                    s[0] = u;
+                    t[0] = 0;
+                } else {
+                    let v = s[q as usize];
+                    let w_start = sep(v, u) + 1;
+                    if w_start < w as isize {
+                        q += 1;
+                        s[q as usize] = u;
+                        t[q as usize] = w_start.max(0);
+                    }
+                }
+            }
+            let mut out = vec![u32::MAX; w];
+            if q < 0 {
+                return out;
+            }
+            for x in (0..w).rev() {
+                while q > 0 && (x as isize) < t[q as usize] {
+                    q -= 1;
+                }
+                let u = s[q as usize];
+                let dx = (x as i64 - u as i64).unsigned_abs();
+                out[x] = (dx * dx + g_ref[u][y]) as u32;
+            }
+            out
+        })
+        .collect();
+    g_cols.clear();
+    let mut flat = Vec::with_capacity(w * h);
+    for r in rows {
+        flat.extend_from_slice(&r);
+    }
+    flat
+}
+
+#[test]
+fn r06_exact_separable_edt_and_planar_zone_quotient_theorem() {
+    use std::collections::HashSet;
+
+    // Part 1: Theorem R06.1 exactness against brute-force L2^2 on sparse, corner, and random grids
+    for &(w, h, seed) in &[(17usize, 13usize, 1u64), (29, 23, 42), (11, 19, 999)] {
+        let mut z = seed.wrapping_mul(0x9E37_79B9_7F4A_7C15).wrapping_add(1);
+        let mut obs = vec![false; w * h];
+        let mut pts = Vec::new();
+        for y in 0..h {
+            for x in 0..w {
+                z ^= z << 13; z ^= z >> 7; z ^= z << 17;
+                if z % 19 == 0 {
+                    obs[y * w + x] = true;
+                    pts.push((x as i64, y as i64));
+                }
+            }
+        }
+        if pts.is_empty() {
+            obs[0] = true;
+            pts.push((0, 0));
+        }
+        let fast = exact_edt_sq(w, h, &obs);
+        for y in 0..h {
+            for x in 0..w {
+                let brute = pts
+                    .iter()
+                    .map(|&(px, py)| ((x as i64 - px).pow(2) + (y as i64 - py).pow(2)) as u32)
+                    .min()
+                    .unwrap();
+                assert_eq!(fast[y * w + x], brute, "EDT mismatch at ({x},{y}) on {w}x{h}");
+            }
+        }
+    }
+
+    // Part 2: Theorem R06.2 planar two-block local-street merge cancels interior directed edge
+    // Block 0: (0->1->4->3->0), Block 1: (1->2->5->4->1), shared local street {1, 4}
+    let b0 = [(0u32, 1u32), (1, 4), (4, 3), (3, 0)];
+    let b1 = [(1u32, 2u32), (2, 5), (5, 4), (4, 1)];
+    let mut half_edges: HashSet<(u32, u32)> = HashSet::new();
+    half_edges.extend(b0);
+    half_edges.extend(b1);
+    let mut outline: Vec<(u32, u32)> = half_edges
+        .iter()
+        .copied()
+        .filter(|&(u, v)| !half_edges.contains(&(v, u)))
+        .collect();
+    outline.sort();
+    // Only the 6 exterior edges survive; internal (1,4) and (4,1) cancel exactly.
+    assert_eq!(outline, vec![(0, 1), (1, 2), (2, 5), (3, 0), (4, 3), (5, 4)]);
+}
+
+
 
 
 
