@@ -423,6 +423,7 @@ fn run() -> Result<u8> {
             Ok(if ok { 0 } else { 1 })
         }
         Some("qim-link-volumes") => { print(&metroflow_control::qim_converge::qim_link_volumes(&a[1..])?)?; Ok(0) },
+        Some("qim-zones") => { print(&metroflow_control::qim_zones::command(&a[1..])?)?; Ok(0) },
         Some("qim-review") => { print(&metroflow_control::qim_review::command(&a[1..])?)?; Ok(0) },
         Some("qim-review-compare") => { print(&metroflow_control::qim_review::compare(&a[1..])?)?; Ok(0) },
         Some("qim-spatial") => {

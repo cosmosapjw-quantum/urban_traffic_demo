@@ -456,9 +456,34 @@ fn extract_with(receipt: &Value, n: usize, parallel: bool) -> Result<(Vec<Frame>
     Ok((frames, absent))
 }
 pub fn command(args: &[String]) -> Result<Value> {
-    require(args.len()==6||(args.len()==7&&args[6]=="--parallel"),
-        "usage: metroflow qim-spatial CITY CITY_SHA MANIFEST MANIFEST_SHA RECEIPT RECEIPT_SHA [--parallel]")?;
-    let parallel = args.len() == 7;
+    require(
+        args.len() >= 6,
+        "usage: metroflow qim-spatial CITY CITY_SHA MANIFEST MANIFEST_SHA RECEIPT RECEIPT_SHA [--parallel] [--zones [ZONE_RECEIPT_JSON]]",
+    )?;
+    let mut parallel = false;
+    let mut include_zones = false;
+    let mut zone_receipt_path: Option<&str> = None;
+    let mut idx = 6usize;
+    while idx < args.len() {
+        match args[idx].as_str() {
+            "--parallel" => {
+                parallel = true;
+                idx += 1;
+            }
+            "--zones" => {
+                include_zones = true;
+                if idx + 1 < args.len() && !args[idx + 1].starts_with("--") {
+                    zone_receipt_path = Some(args[idx + 1].as_str());
+                    idx += 2;
+                } else {
+                    idx += 1;
+                }
+            }
+            _ => {
+                return Err("usage: metroflow qim-spatial CITY CITY_SHA MANIFEST MANIFEST_SHA RECEIPT RECEIPT_SHA [--parallel] [--zones [ZONE_RECEIPT_JSON]]".into());
+            }
+        }
+    }
     let mut city = Value::Object(read_selected(Path::new(&args[0]), &args[1], None)?);
     require(
         city["schema"] == "metroflow_city_v1"
@@ -466,6 +491,14 @@ pub fn command(args: &[String]) -> Result<Value> {
         "native city schema",
     )?;
     let city_id = seal(&mut city, "identity")?;
+    let city_layer = if include_zones {
+        let zrec = zone_receipt_path
+            .map(|p| crate::read_json(Path::new(p)))
+            .transpose()?;
+        Some(crate::qim_zones::city_layer_value(&city, zrec.as_ref())?)
+    } else {
+        None
+    };
     let mut m = Value::Object(read_selected(Path::new(&args[2]), &args[3], None)?);
     require(
         m["schema"] == "metroflow_native_declaration_v1"
@@ -524,7 +557,7 @@ pub fn command(args: &[String]) -> Result<Value> {
     } else {
         extract(&r, n)?
     };
-    Ok(json!({"schema":"metroflow_qim_spatial_v1",
+    let mut out = json!({"schema":"metroflow_qim_spatial_v1",
         "scope":"actual recorded directed link samples; XY synthetic city; no interpolation or acceptance verdict",
         "city_sha256":args[1],"manifest_sha256":args[3],"source_sha256":args[5],
         "city_identity":city_id,"manifest_static_identity":static_id,"schedule_identity":schedule,
@@ -532,7 +565,11 @@ pub fn command(args: &[String]) -> Result<Value> {
         "time_s":r["time_s"],"step_s":r["step_s"],"replica_scale":1,"link_count":n,
         "row_fields":["atoms_on_road","pending_atoms","entered_atom_count","exited_atom_count","internal_speed_field_not_observed_velocity"],
         "view_box":view_box,"sections":sections,"links":links,"frames":frames,"unobserved_digest_times_s":absent
-    }))
+    });
+    if let Some(layer) = city_layer {
+        out["city_layer"] = layer;
+    }
+    Ok(out)
 }
 
 #[cfg(test)]

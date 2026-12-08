@@ -1956,6 +1956,170 @@ pub fn metrics(city: &Value) -> CoreResult<Value> {
     }))
 }
 
+/// Geometry audit of a generated `metroflow_city_v1` snapshot (native Rust port of
+/// `tools/research/city_fabric_audit.py`).
+pub fn fabric_audit(city: &Value, label: Option<&str>) -> CoreResult<Value> {
+    let r = &city["roadmap"];
+    let sections = r["sections"]
+        .as_array()
+        .ok_or_else(|| bad("city.roadmap.sections missing"))?;
+    let blocks = city["blocks"]
+        .as_array()
+        .ok_or_else(|| bad("city.blocks missing"))?;
+    let direction = |pts: &[[f64; 2]]| -> f64 {
+        let (x0, y0) = (pts[0][0], pts[0][1]);
+        let mut run = 0.0_f64;
+        for w in pts.windows(2) {
+            run += (w[1][0] - w[0][0]).hypot(w[1][1] - w[0][1]);
+            if run >= 15.0 {
+                return (w[1][1] - y0).atan2(w[1][0] - x0);
+            }
+        }
+        let q = *pts.last().unwrap();
+        (q[1] - y0).atan2(q[0] - x0)
+    };
+
+    let mut arms: BTreeMap<String, Vec<f64>> = BTreeMap::new();
+    let mut degree: HashMap<String, usize> = HashMap::new();
+    let mut inc: BTreeMap<String, Vec<usize>> = BTreeMap::new();
+    let mut sec_meta: Vec<(String, String, f64, bool)> = Vec::with_capacity(sections.len());
+    for (i, s) in sections.iter().enumerate() {
+        let start = s["start"].as_str().ok_or_else(|| bad("section.start"))?.to_owned();
+        let end = s["end"].as_str().ok_or_else(|| bad("section.end"))?.to_owned();
+        let length_m = s["length_m"].as_f64().unwrap_or(0.0);
+        let is_bridge = s["facility"].as_str() == Some("bridge");
+        let pts_arr = s["points"].as_array().ok_or_else(|| bad("section.points"))?;
+        let mut pts: Vec<[f64; 2]> = Vec::with_capacity(pts_arr.len());
+        for p in pts_arr {
+            let pa = p.as_array().ok_or_else(|| bad("point"))?;
+            pts.push([pa[0].as_f64().unwrap_or(0.0), pa[1].as_f64().unwrap_or(0.0)]);
+        }
+        arms.entry(start.clone()).or_default().push(direction(&pts));
+        let rev: Vec<[f64; 2]> = pts.iter().copied().rev().collect();
+        arms.entry(end.clone()).or_default().push(direction(&rev));
+        *degree.entry(start.clone()).or_insert(0) += 1;
+        *degree.entry(end.clone()).or_insert(0) += 1;
+        inc.entry(start.clone()).or_default().push(i);
+        inc.entry(end.clone()).or_default().push(i);
+        sec_meta.push((start, end, length_m, is_bridge));
+    }
+
+    let (mut smallest, mut under30, mut under20) = (180.0_f64, 0usize, 0usize);
+    let mut worst: Option<String> = None;
+    for (n, a) in &arms {
+        if a.len() < 2 {
+            continue;
+        }
+        let mut b: Vec<f64> = a.iter().map(|&x| x.to_degrees().rem_euclid(360.0)).collect();
+        b.sort_by(f64::total_cmp);
+        let mut g = 360.0_f64;
+        for k in 0..b.len() {
+            let gap = if k + 1 < b.len() {
+                b[k + 1] - b[k]
+            } else {
+                b[0] + 360.0 - b[b.len() - 1]
+            };
+            if gap < 30.0 {
+                under30 += 1;
+            }
+            if gap < 20.0 {
+                under20 += 1;
+            }
+            if gap < g {
+                g = gap;
+            }
+        }
+        if g < smallest {
+            smallest = g;
+            worst = Some(n.clone());
+        }
+    }
+
+    let mut small_count = 0usize;
+    let mut smallest_face: Option<f64> = None;
+    let mut open_spurs = 0usize;
+    for b in blocks {
+        let area = b["area_m2"].as_f64().unwrap_or(0.0);
+        if area < 520.0 {
+            small_count += 1;
+            smallest_face = Some(smallest_face.map_or(area, |m| m.min(area)));
+        }
+        if b["use"].as_str() == Some("open_space") {
+            if let Some(ids) = b["boundary"].as_array() {
+                let k = ids.len();
+                for i in 0..k {
+                    let cur = ids[i].as_str().unwrap_or("");
+                    if degree.get(cur) == Some(&1)
+                        && ids[(i + k - 1) % k].as_str() == ids[(i + 1) % k].as_str()
+                    {
+                        open_spurs += 1;
+                    }
+                }
+            }
+        }
+    }
+
+    let mut seen = vec![false; sections.len()];
+    let mut longest = 0.0_f64;
+    for (n, ks) in &inc {
+        if ks.len() == 2 {
+            continue;
+        }
+        for &k in ks {
+            if seen[k] {
+                continue;
+            }
+            seen[k] = true;
+            let (ref s_start, ref s_end, s_len, s_bridge) = sec_meta[k];
+            if s_bridge {
+                continue;
+            }
+            let mut run = s_len;
+            let mut cur = if s_start == n { s_end.as_str() } else { s_start.as_str() };
+            let mut last = k;
+            while inc.get(cur).is_some_and(|v| v.len() == 2) {
+                let v = &inc[cur];
+                let nxt = if v[1] == last { v[0] } else { v[1] };
+                if seen[nxt] {
+                    break;
+                }
+                seen[nxt] = true;
+                let (ref t_start, ref t_end, t_len, t_bridge) = sec_meta[nxt];
+                if t_bridge {
+                    run = 0.0;
+                    break;
+                }
+                run += t_len;
+                cur = if t_start == cur { t_end.as_str() } else { t_start.as_str() };
+                last = nxt;
+            }
+            if run > longest {
+                longest = run;
+            }
+        }
+    }
+
+    let ident = city["identity"].as_str().unwrap_or("");
+    let lbl = label.unwrap_or_else(|| &ident[..ident.len().min(16)]);
+    let round2 = |x: f64| (x * 100.0).round() / 100.0;
+    let round1 = |x: f64| (x * 10.0).round() / 10.0;
+    Ok(json!({
+        "label": lbl,
+        "identity": ident,
+        "style": r.get("style").cloned().unwrap_or(Value::Null),
+        "sections": sections.len(),
+        "blocks": blocks.len(),
+        "corner_min_deg": round2(smallest),
+        "corners_under_30": under30,
+        "corners_under_20": under20,
+        "worst_node": worst,
+        "small_faces": small_count,
+        "smallest_face_m2": smallest_face.map(round1),
+        "open_spurs": open_spurs,
+        "corridor_ground_m": round1(longest),
+    }))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

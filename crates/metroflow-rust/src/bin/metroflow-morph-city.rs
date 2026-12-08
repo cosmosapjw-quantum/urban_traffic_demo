@@ -48,6 +48,31 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let city: serde_json::Value = serde_json::from_reader(BufReader::new(File::open(&a[2])?))?;
             serde_json::to_writer_pretty(create(&a[3])?, &atlas_morph::metrics(&city)?)?;
         }
+        Some("audit") if (3..=6).contains(&a.len()) => {
+            let city: serde_json::Value = serde_json::from_reader(BufReader::new(File::open(&a[2])?))?;
+            let mut label: Option<&str> = None;
+            let mut out_path: Option<&str> = None;
+            let mut i = 3usize;
+            while i < a.len() {
+                if a[i] == "--out" {
+                    if i + 1 >= a.len() {
+                        return Err("--out requires a path".into());
+                    }
+                    out_path = Some(&a[i + 1]);
+                    i += 2;
+                } else if label.is_none() {
+                    label = Some(&a[i]);
+                    i += 1;
+                } else {
+                    return Err("unexpected audit argument".into());
+                }
+            }
+            let res = atlas_morph::fabric_audit(&city, label)?;
+            if let Some(p) = out_path {
+                serde_json::to_writer_pretty(create(p)?, &res)?;
+            }
+            println!("{}", serde_json::to_string(&res)?);
+        }
         Some("styles") if a.len() == 2 => println!(
             "{} {} {}",
             atlas_morph::STYLES.join(" "),

@@ -55,7 +55,11 @@ def render_spatial_html(receipt: NativeReceipt, time_replay: NativeReceipt | Non
         if not isinstance(temporal.get("bins"), list):
             raise ValueError("invalid matched time replay bins")
     data = {"spatial": spatial, "temporal": temporal}
-    if city is not None:
+    if isinstance(spatial.get("city_layer"), dict) and zone_receipt is None:
+        if city is not None and spatial.get("city_identity") != city.get("identity"):
+            raise ValueError("city identity differs")
+        data["city"] = spatial["city_layer"]
+    elif city is not None:
         data["city"] = _city_layer(spatial, city, zone_receipt)
     return _SPATIAL_PAGE.replace("__DIGEST__", html.escape(receipt.sha256)).replace("__DATA__", _encoded(data))
 

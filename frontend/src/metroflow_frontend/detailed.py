@@ -36,8 +36,9 @@ def render_detailed_html(left, right, city, left_classes, right_classes, zone_re
     style = str(city.get("roadmap", {}).get("style", "synthetic")).replace("fabric:", "calibrated fabric, ").replace("-", " ")
     kind = city.get("landscape", {}).get("kind")
     header = f"{residents:,} residents · {style} city" + (f" on {kind} terrain" if kind else "") + " · finite-memory adaptive routing"
+    zones = arms[0].get("city_zones") if isinstance(arms[0].get("city_zones"), list) and zone_receipt is None else city_zones(city, zone_receipt)
     data = {"arms": arms, "city": city, "class_stock": [left_classes, right_classes],
-            "projection_sha256": [left.sha256, right.sha256], "zones": city_zones(city, zone_receipt), "header": header}
+            "projection_sha256": [left.sha256, right.sha256], "zones": zones, "header": header}
     return _PAGE.replace("__DATA__", _encoded(data))
 
 _PAGE = r"""<!doctype html>
