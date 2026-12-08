@@ -503,10 +503,9 @@ fn rasterize(segments: &[&EdgeRec], half: f64) -> (Vec<bool>, usize) {
 pub fn exact_edt_sq_2d(w: usize, h: usize, obs: &[bool]) -> Vec<u32> {
     assert_eq!(obs.len(), w * h);
     let inf_d = (w + h) as u32;
-    let inf_sq = (inf_d as u64) * (inf_d as u64);
-    // Phase 1: column-wise vertical 1D distance -> store row-major? Column-major avoids false sharing!
-    // Store in column-major Vec<u64> chunks (each column length h), computed in parallel.
-    let g_cols: Vec<Vec<u64>> = (0..w)
+    // Phase 1: column-wise vertical 1D distance stored directly as Vec<Vec<u32>> (4*W*H bytes;
+    // total peak EDT storage with `out: Vec<u32>` is 8*W*H bytes = 288 MB at 6,000^2).
+    let g_cols: Vec<Vec<u32>> = (0..w)
         .into_par_iter()
         .map(|x| {
             let mut g = vec![inf_d; h];
@@ -523,9 +522,7 @@ pub fn exact_edt_sq_2d(w: usize, h: usize, obs: &[bool]) -> Vec<u32> {
                     g[y] = cand;
                 }
             }
-            g.into_iter()
-                .map(|d| if d >= inf_d { inf_sq } else { (d as u64) * (d as u64) })
-                .collect()
+            g
         })
         .collect();
     // Phase 2: row-wise parabolic lower envelope in parallel, writing directly into flat row-major Vec<u32>.
@@ -535,14 +532,14 @@ pub fn exact_edt_sq_2d(w: usize, h: usize, obs: &[bool]) -> Vec<u32> {
         let mut t = vec![0isize; w];
         let mut q: isize = -1;
         let sep = |v: usize, u: usize| -> isize {
-            let gv = g_cols[v][y] as i128;
-            let gu = g_cols[u][y] as i128;
-            let num = (u as i128 * u as i128 + gu) - (v as i128 * v as i128 + gv);
+            let dv = g_cols[v][y] as i128;
+            let du = g_cols[u][y] as i128;
+            let num = (u as i128 * u as i128 + du * du) - (v as i128 * v as i128 + dv * dv);
             let den = 2 * (u as i128 - v as i128);
             num.div_euclid(den) as isize
         };
         for u in 0..w {
-            if g_cols[u][y] >= inf_sq {
+            if g_cols[u][y] >= inf_d {
                 continue;
             }
             while q >= 0 {
@@ -576,7 +573,8 @@ pub fn exact_edt_sq_2d(w: usize, h: usize, obs: &[bool]) -> Vec<u32> {
             }
             let u = s[q as usize];
             let dx = (x as i64 - u as i64).unsigned_abs();
-            row_out[x] = (dx * dx + g_cols[u][y]).min(u32::MAX as u64) as u32;
+            let dy = g_cols[u][y] as u64;
+            row_out[x] = (dx * dx + dy * dy).min(u32::MAX as u64) as u32;
         }
     });
     out
@@ -1378,7 +1376,9 @@ pub fn fabric_calibrate(fab2_dir: &Path, exclude: &[String]) -> CoreResult<Value
                 let mut im = 0.0_f64;
                 let mut wsum = 0.0_f64;
                 for t in f["tiles"].as_array()? {
-                    let a = t["axis_deg"].as_f64().filter(|x| x.is_finite())?;
+                    let Some(a) = t["axis_deg"].as_f64().filter(|x| x.is_finite()) else {
+                        continue;
+                    };
                     let nb = t["n_blocks"].as_f64().unwrap_or(0.0);
                     let ang = 4.0 * a.to_radians();
                     re += nb * ang.cos();

@@ -255,6 +255,26 @@ fn fabric_calibrate_and_validate_parity() {
     assert_eq!(val["built"].as_u64(), Some(2), "failed={:?}", val["failed"]);
     assert!(val["families"]["compact"]["stats"]["block_face_m2"]["generated"].as_f64().unwrap().is_finite());
 
+    // Regression test (C10 review MINOR #1): injecting a tile with axis_deg=null must skip
+    // only that tile and preserve exact finite axis_alignment in Rust fabric_calibrate.
+    let null_dir = tmp.join("fab2_null_tile");
+    fs::create_dir_all(&null_dir).unwrap();
+    let mut k1: Value = serde_json::from_slice(&fs::read(fab_dir.join("kr_synth1.json")).unwrap()).unwrap();
+    if let Some(tiles) = k1["tiles"].as_array_mut() {
+        if let Some(mut extra) = tiles.first().cloned() {
+            extra["axis_deg"] = Value::Null;
+            tiles.push(extra);
+        }
+    }
+    fs::write(null_dir.join("kr_synth1.json"), serde_json::to_vec(&k1).unwrap()).unwrap();
+    fs::copy(fab_dir.join("kr_synth2.json"), null_dir.join("kr_synth2.json")).unwrap();
+    let cal_null = fabric_eval::fabric_calibrate(&null_dir, &[]).expect("calibrate with null axis_deg tile");
+    assert_eq!(
+        cal_null["families"]["compact"]["axis_alignment"],
+        cal_r["families"]["compact"]["axis_alignment"],
+        "null axis_deg tile must be skipped without dropping town axis_alignment"
+    );
+
     // Also test full 109-town real OSM calibration parity if raw osm/fab2 exists
     let real_fab2 = Path::new("/home/cosmosapjw/metroflow_city_morphology_raw_20261207/osm/fab2");
     if real_fab2.exists() {

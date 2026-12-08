@@ -303,6 +303,7 @@ pub(crate) struct QimStepScratch {
     fair_out: Vec<(f64, usize)>,
     future: Vec<f64>,
     sig_cache_valid: bool,
+    sig_cache_road_ptr: usize,
     sig_cache_clock: bool,
     sig_cache_t: f64,
     sig_cache_min_edge: f64,
@@ -810,7 +811,9 @@ impl V1Road {
                 return Err(val("interval crosses a closure boundary"));
             }
         }
+        let road_ptr = self as *const V1Road as usize;
         let sig_hit = scratch.sig_cache_valid
+            && scratch.sig_cache_road_ptr == road_ptr
             && scratch.sig_cache_clock == s.clock_events
             && t >= scratch.sig_cache_t
             && end <= scratch.sig_cache_min_edge - 1e-9;
@@ -832,6 +835,7 @@ impl V1Road {
             }
             if all_finite {
                 scratch.sig_cache_valid = true;
+                scratch.sig_cache_road_ptr = road_ptr;
                 scratch.sig_cache_clock = s.clock_events;
                 scratch.sig_cache_t = t;
                 scratch.sig_cache_min_edge = min_edge;

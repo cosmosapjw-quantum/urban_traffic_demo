@@ -491,11 +491,14 @@ pub fn command(args: &[String]) -> Result<Value> {
         "native city schema",
     )?;
     let city_id = seal(&mut city, "identity")?;
-    let city_layer = if include_zones {
+    let city_zones_bundle = if include_zones {
         let zrec = zone_receipt_path
             .map(|p| crate::read_json(Path::new(p)))
             .transpose()?;
-        Some(crate::qim_zones::city_layer_value(&city, zrec.as_ref())?)
+        Some((
+            crate::qim_zones::city_layer_value(&city, zrec.as_ref())?,
+            crate::qim_zones::city_zones_value(&city, zrec.as_ref())?,
+        ))
     } else {
         None
     };
@@ -566,8 +569,9 @@ pub fn command(args: &[String]) -> Result<Value> {
         "row_fields":["atoms_on_road","pending_atoms","entered_atom_count","exited_atom_count","internal_speed_field_not_observed_velocity"],
         "view_box":view_box,"sections":sections,"links":links,"frames":frames,"unobserved_digest_times_s":absent
     });
-    if let Some(layer) = city_layer {
+    if let Some((layer, zones)) = city_zones_bundle {
         out["city_layer"] = layer;
+        out["city_zones"] = Value::Array(zones);
     }
     Ok(out)
 }

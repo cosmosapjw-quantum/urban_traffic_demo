@@ -1745,7 +1745,7 @@ impl<'a> QimEngine<'a> {
         let mut rows = Vec::new();
         // Theorem R04.2: parallelize read-only multi-origin car `one_to_all` Dijkstra
         // across homes via Rayon, then fold aggregates sequentially in exact `homes` order.
-        let car_arrs: Vec<Vec<f64>> = match (car_cost.as_ref(), router.as_ref()) {
+        let car_arrs: Vec<Vec<f64>> = match (car_cost.as_ref(), router.as_mut()) {
             (Some(cost), Some(rt0)) if homes.len() > 1 => {
                 use rayon::prelude::*;
                 let door_node = &mm.net.door_node;
@@ -1773,11 +1773,10 @@ impl<'a> QimEngine<'a> {
                     )
                     .collect()
             }
-            (Some(cost), _) => homes
+            (Some(cost), Some(rt)) => homes
                 .iter()
                 .map(|&(o, _residents, a_o)| {
                     let t0 = t + a_o;
-                    let rt = router.as_mut().unwrap();
                     let node = mm.net.door_node[o as usize] as usize;
                     let mut best = vec![f64::INFINITY; jobs.len()];
                     for &c in &mm.net.node_out[node] {
