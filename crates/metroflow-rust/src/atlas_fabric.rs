@@ -29,29 +29,22 @@
 //!    draws one);
 //! 4. blocks: a cell is planned as a row of blocks whose areas are successive draws from the
 //!    tile, as many as bring their sum closest (in ratio) to the cell's area, scaled to fill it;
-//!    one block: the cell is a block. Every cell (rows included, except the inner split of an
-//!    already-peeled two-block pack) draws an elongation from the tile. Where a non-row cell is
-//!    wider than the long side of a block of the first area and that elongation, a street is
-//!    first laid along the long side that far in: a row, planned afresh the same way from that
-//!    first block and only peeled, while the rest of the cell is planned afresh (the cell's other
-//!    planned blocks are dropped); else, or where that street cannot be laid, `refine` checks
-//!    whether peeling the next two planned blocks together across the cell and dividing that pair
-//!    perpendicular to the peel street (where all resulting widths stay at least `SNAP`) brings
-//!    their rectangle elongations closer in log-ratio to the drawn elongation than peeling the
-//!    first block alone (or, for a two-block cell, dividing directly along the long side); where
-//!    so it lays that two-block peel (and splits the peeled pair perpendicular to the peel street
-//!    next), falling back to peeling the first planned block across the long side from an end
-//!    chosen at random (failing that, from the other end; then a row is halved across, and
-//!    another cell larger than twice the smallest block is halved along its long side). After
-//!    every other cut the planned blocks are dealt to the two pieces, to the peeled piece as many
-//!    as come closest (in ratio) to its area, each share scaled to its piece, and each piece
-//!    keeps the row status of the cell (a piece of a cell that is not a row may still lay a row);
-//!    a row ends on a planned block, and only a cell whose cut fails keeps several planned blocks
-//!    as one; a street that ends on the cell is continued instead (a four-way junction, aligned
-//!    within pi/4 of the intended cut) while the district's share of four-way junctions is below
-//!    the tile's; every street is squared to the two sides it crosses, then deviates by a drawn
-//!    stem angle and bends to a drawn sinuosity; draws continue a quantile function at its end
-//!    slopes beyond its outermost levels;
+//!    one block: the cell is a block. Where the cell is wider than the long side of a block of the
+//!    first area and an elongation drawn from the tile, a street is first laid along the long
+//!    side that far in: a row, planned afresh the same way from that first block and only peeled,
+//!    while the rest of the cell is planned afresh (the cell's other planned blocks are dropped);
+//!    else, or where that street cannot be laid, the first planned block is peeled across the long
+//!    side of the cell from an end chosen at random (failing that, from the other end; then a row
+//!    is halved across, and another cell larger than twice the smallest block is halved along its
+//!    long side). After every other cut the planned blocks are dealt
+//!    to the two pieces, to the peeled piece as many as come closest (in ratio) to its area, each
+//!    share scaled to its piece, and each piece keeps the row status of the cell (a piece of a
+//!    cell that is not a row draws a new elongation and may still lay a row); a row ends on a
+//!    planned block, and only a cell whose cut fails keeps several planned blocks as one; a
+//!    street that ends on the cell is continued instead (a four-way junction) while the
+//!    district's share of four-way junctions is below the tile's; every street is squared to the
+//!    two sides it crosses, then deviates by a drawn stem angle and bends to a drawn sinuosity;
+//!    draws continue a quantile function at its end slopes beyond its outermost levels;
 //! 5. every block draws its land use from the family's mix for the district's dominant use;
 //! 6. dead ends at the tile's density, with lengths drawn from the tile, into built blocks only;
 //! 7. a face smaller than the smallest block joins a neighbour (its longest local street goes,
@@ -434,79 +427,20 @@ fn span(ps: &[Point], o: Point, axis: Point) -> (f64, f64) {
     ps.iter().map(|&p| dot(sub(p, o), axis)).fold((f64::INFINITY, f64::NEG_INFINITY), |(lo, hi), x| (lo.min(x), hi.max(x)))
 }
 
-#[derive(Clone, Copy)]
-enum CutKind {
-    Strip(f64),
-    Peel(f64, Option<Point>),
-}
-
-fn rect_elong(a: f64, b: f64) -> f64 {
-    let (hi, lo) = (a.max(b), a.min(b));
-    if lo > 0. {
-        hi / lo
-    } else {
-        f64::INFINITY
-    }
-}
-
-/// Whether peeling the next two planned blocks together (`plan[0] + plan[1]`) across the cell and
-/// splitting that two-block pack perpendicular to the peel street brings block elongation closer
-/// (in log-ratio) to the drawn `elong` than peeling `plan[0]` alone across the squared chord `w`.
-/// Uses only existing `SNAP` clearance bounds; introduces no new parameter.
-fn prefer_two_pack(ps: &[Point], mid: Point, across: Point, width_fallback: f64, area: f64, plan: &[f64], elong: f64) -> bool {
-    if plan.len() < 2 {
-        return false;
-    }
-    let (d, axis) = squared(ps, mid, across);
-    let (lo, hi) = span(ps, mid, axis);
-    let a1 = plan[0];
-    let s2 = plan[0] + plan[1];
-    if !(a1 > 0. && s2 > a1 && area > a1) {
-        return false;
-    }
-    let o1 = add(mid, axis, position_for(ps, mid, axis, lo, hi, a1.min(0.5 * area)));
-    let (d1, _) = squared(ps, o1, d);
-    let w = crossings_of(ps, o1, d1).map_or(width_fallback, |((a, _), (b, _))| a + b);
-    if !(w > SNAP) {
-        return false;
-    }
-    let err1 = if plan.len() == 2 {
-        0.5 * ((rect_elong(a1 / w, w) / elong).ln().abs() + (rect_elong((area - a1).max(0.) / w, w) / elong).ln().abs())
-    } else {
-        (rect_elong(a1 / w, w) / elong).ln().abs()
-    };
-    if plan.len() > 2 && s2 >= area {
-        return false;
-    }
-    let pack_area = if plan.len() == 2 { area } else { s2 };
-    let pack_l = pack_area / w;
-    let wa = w * plan[0] / s2;
-    let wb = w * plan[1] / s2;
-    let rem_ok = plan.len() == 2 || (area - s2).max(0.) / w >= SNAP;
-    if !(pack_l >= SNAP && wa >= SNAP && wb >= SNAP && rem_ok) {
-        return false;
-    }
-    let err2 = 0.5 * ((rect_elong(pack_l, wa) / elong).ln().abs() + (rect_elong(pack_l, wb) / elong).ln().abs());
-    err2 < err1
-}
-
 /// Cut cell `c` (frame `alpha`) towards blocks of area `target` and elongation `elong`: peel a
 /// piece of that area across the long side of the cell; or, where the cell is wider than the long
 /// side of such a block (sqrt(target x elong)), first lay a street along the long side that far
 /// in from one edge: a row, whose first block is the drawn one. A row (`peel_only`) is only
-/// peeled. With `exact` (block refinement), before peeling one block across the cell, checks
-/// whether a two-block pack divided perpendicular to the peel street (`prefer_two_pack`) matches
-/// `elong` better, and if `pack_dir` is set splits an already-peeled two-block pack along
-/// `pack_dir`. Every street is squared to the two sides it crosses (`squared`), then deviates by
-/// an angle drawn from `stem_q` (degrees) and bends to a sinuosity drawn from `sin_q`; the squared
+/// peeled. Every street is squared to the two sides it crosses (`squared`), then deviates by an
+/// angle drawn from `stem_q` (degrees) and bends to a sinuosity drawn from `sin_q`; the squared
 /// street unbent is the fallback, then the other end, then a halving (across a row, along the long
 /// side elsewhere).
-/// Returns the two new cells, the chain of the street and its `CutKind`.
+/// With `exact`, the drawn area is peeled even where it is half the cell or more (a planned row).
+/// Returns the two new cells, the chain of the street and, for a new row, its intended area.
 #[allow(clippy::too_many_arguments)]
 fn cut(
     mesh: &mut Mesh, c: usize, alpha: f64, target: f64, elong: f64, class: u8, min_area: f64, stem_q: &[f64], sin_q: &[f64], rng: &mut Rng, peel_only: bool, exact: bool,
-    plan: &[f64], pack_dir: Option<Point>,
-) -> Option<(usize, usize, Vec<u32>, CutKind)> {
+) -> Option<(usize, usize, Vec<u32>, Option<f64>)> {
     let ps = mesh.pts(c);
     let signed_area = shoelace(&ps);
     let area = signed_area.abs();
@@ -515,61 +449,29 @@ fn cut(
     let (su, sv) = (e[1] - e[0], e[3] - e[2]);
     let (long_dir, width) = if su >= sv { (dir(alpha), sv) } else { (dir(alpha + PI / 2.), su) };
     let across = [-long_dir[1], long_dir[0]];
-    // (direction of the street, area to leave behind it along its axis, cut kind)
-    let mut tries: Vec<(Point, f64, CutKind)> = vec![];
-    if let Some(pd) = pack_dir {
+    // (direction of the street, area to leave behind it along its axis, strip?)
+    let mut tries: Vec<(Point, f64, bool)> = vec![];
+    let deep = (target * elong).sqrt();
+    if !peel_only && width > deep && area > 2. * min_area {
+        let strip = (area * deep / width).min(0.5 * area);
+        tries.push((long_dir, if rng.unit() < 0.5 { strip } else { area - strip }, true));
+    }
+    if target >= 0.5 * area && !exact {
+        tries.push((across, 0.5 * area, false));
+    } else {
+        // from either end, the other end next
         let first = rng.unit() < 0.5;
         for end in [first, !first] {
-            tries.push((pd, if end { target } else { area - target }, CutKind::Peel(target, None)));
+            tries.push((across, if end { target } else { area - target }, false));
         }
-        tries.push((across, 0.5 * area, CutKind::Peel(0.5 * area, None)));
-    } else {
-        let deep = (target * elong).sqrt();
-        if !peel_only && width > deep && area > 2. * min_area {
-            let strip = (area * deep / width).min(0.5 * area);
-            tries.push((long_dir, if rng.unit() < 0.5 { strip } else { area - strip }, CutKind::Strip(strip)));
-        }
-        let two_pack = exact && prefer_two_pack(&ps, mid, across, width, area, plan, elong);
-        if two_pack && plan.len() == 2 {
-            let first = rng.unit() < 0.5;
-            for end in [first, !first] {
-                tries.push((long_dir, if end { target } else { area - target }, CutKind::Peel(target, None)));
-            }
-            for end in [first, !first] {
-                tries.push((across, if end { target } else { area - target }, CutKind::Peel(target, None)));
-            }
-            if peel_only {
-                tries.push((across, 0.5 * area, CutKind::Peel(0.5 * area, None)));
-            }
-        } else if two_pack {
-            let s2 = plan[0] + plan[1];
-            let first = rng.unit() < 0.5;
-            for end in [first, !first] {
-                tries.push((across, if end { s2 } else { area - s2 }, CutKind::Peel(s2, Some([0., 0.]))));
-            }
-            for end in [first, !first] {
-                tries.push((across, if end { target } else { area - target }, CutKind::Peel(target, None)));
-            }
-            if peel_only {
-                tries.push((across, 0.5 * area, CutKind::Peel(0.5 * area, None)));
-            }
-        } else if target >= 0.5 * area && !exact {
-            tries.push((across, 0.5 * area, CutKind::Peel(0.5 * area, None)));
-        } else {
-            // from either end, the other end next
-            let first = rng.unit() < 0.5;
-            for end in [first, !first] {
-                tries.push((across, if end { target } else { area - target }, CutKind::Peel(target, None)));
-            }
-            if peel_only {
-                tries.push((across, 0.5 * area, CutKind::Peel(0.5 * area, None)));
-            }
-        }
-        if !peel_only && area > 2. * min_area {
-            tries.push((long_dir, 0.5 * area, CutKind::Peel(0.5 * area, None)));
+        if peel_only {
+            tries.push((across, 0.5 * area, false));
         }
     }
-    for &(d0, below, kind) in &tries {
+    if !peel_only && area > 2. * min_area {
+        tries.push((long_dir, 0.5 * area, false));
+    }
+    for &(d0, below, strip) in &tries {
         // squared to the sides the street crosses where it runs: through the cut point found for
         // the line squared through the centroid, then placed again along the new axis
         let (d, axis) = squared(&ps, mid, d0);
@@ -583,35 +485,20 @@ fn cut(
         let offset = bend_for(chord, draw(sin_q, rng.unit(), false));
         let made = mesh.slice(c, o, u, class, offset, 2, min_area, SNAP, rng).or_else(|| mesh.slice(c, o, d, class, 0., 2, min_area, SNAP, rng));
         if let Some((a, b, chain)) = made {
-            let out_kind = match kind {
-                CutKind::Strip(_) => CutKind::Strip(below.min(area - below)),
-                CutKind::Peel(w, Some(_)) => CutKind::Peel(w, Some([-d[1], d[0]])),
-                CutKind::Peel(w, None) => CutKind::Peel(w, None),
-            };
-            return Some((a, b, chain, out_kind));
+            return Some((a, b, chain, strip.then_some(below.min(area - below))));
         }
     }
     None
 }
 
 /// Continue into cell `c` the street that ends on it whose continuation leaves the piece closest
-/// to `target`, within the octave about it (and aligned within pi/4 of `dir_filter` when given):
-/// a four-way junction where a peel would go. Returns the two cells, the chain, and the stem's
-/// unit direction.
-#[allow(clippy::too_many_arguments)]
-fn continue_stem(
-    mesh: &mut Mesh, c: usize, target: f64, class: u8, min_area: f64, sin_q: &[f64], rng: &mut Rng, dir_filter: Option<Point>,
-) -> Option<(usize, usize, Vec<u32>, Point)> {
+/// to `target`, within the octave about it: a four-way junction where a peel would go.
+fn continue_stem(mesh: &mut Mesh, c: usize, target: f64, class: u8, min_area: f64, sin_q: &[f64], rng: &mut Rng) -> Option<(usize, usize, Vec<u32>)> {
     let ps = mesh.pts(c);
     let area = shoelace(&ps).abs();
     let n = ps.len();
     let mut best: Option<(f64, usize, Point)> = None;
     for (i, d, _) in mesh.stems(c) {
-        if let Some(u) = dir_filter {
-            if line_angle(d, u) >= PI / 4. {
-                continue;
-            }
-        }
         let normal = [-d[1], d[0]];
         let below = area_below(&ps, ps[i], normal, 0.);
         let piece = below.min(area - below);
@@ -629,9 +516,7 @@ fn continue_stem(
         .filter_map(|q| ray_hit(ps[i], d, ps[q], ps[(q + 1) % n]))
         .fold(f64::INFINITY, f64::min);
     let offset = if chord.is_finite() { bend_for(chord, draw(sin_q, rng.unit(), false)) } else { 0. };
-    mesh.slice(c, ps[i], d, class, offset, 2, min_area, SNAP, rng)
-        .or_else(|| mesh.slice(c, ps[i], d, class, 0., 2, min_area, SNAP, rng))
-        .map(|(a, b, chain)| (a, b, chain, d))
+    mesh.slice(c, ps[i], d, class, offset, 2, min_area, SNAP, rng).or_else(|| mesh.slice(c, ps[i], d, class, 0., 2, min_area, SNAP, rng))
 }
 
 /// Areas of the blocks of a row of area `area`: successive draws from `q`, the first `first`, as
@@ -685,9 +570,9 @@ fn refine(mesh: &mut Mesh, start: usize, alpha: f64, tile: &Tile, fam: &Family, 
     mesh.kink = 1.;
     mesh.fork_deflection = fam.through_deflection_q.clone();
     let q: &[f64] = if tile.face_q.is_empty() { &fam.face_q } else { &tile.face_q };
-    // (cell, its planned blocks: none yet for a cell to plan afresh, a row?, two-block pack split direction)
-    let mut stack: Vec<(usize, Vec<f64>, bool, Option<Point>)> = vec![(start, vec![], false, None)];
-    while let Some((c, plan, row, pack_dir)) = stack.pop() {
+    // (cell, its planned blocks: none yet for a cell to plan afresh, a row?)
+    let mut stack: Vec<(usize, Vec<f64>, bool)> = vec![(start, vec![], false)];
+    while let Some((c, plan, row)) = stack.pop() {
         let area = mesh.area(c).abs();
         let (plan, elong) = if plan.is_empty() {
             let t = draw(q, rng.unit(), true);
@@ -697,10 +582,10 @@ fn refine(mesh: &mut Mesh, start: usize, alpha: f64, tile: &Tile, fam: &Family, 
                 continue;
             }
             (plan_row(area, t, q, rng), e)
-        } else if pack_dir.is_some() {
+        } else if row {
             (plan, 1.)
         } else {
-            // both rows and non-row cells draw a block elongation for shape-aware two-block packing
+            // a piece of a cell that is not a row keeps its plan and may still lay a row
             (plan, draw(&tile.face_elong_q, rng.unit(), true).max(1.))
         };
         if plan.len() <= 1 {
@@ -710,64 +595,31 @@ fn refine(mesh: &mut Mesh, start: usize, alpha: f64, tile: &Tile, fam: &Family, 
         let target = plan[0];
         let before = mesh.xy.len();
         let want_four = (t4 as f64) < tile.four_way_ratio * ((t3 + t4) as f64);
-        let made = if want_four {
-            let ps = mesh.pts(c);
-            let sa = shoelace(&ps);
-            let mid = centroid(&ps, sa);
-            let ext = extents(&ps, mid, alpha);
-            let (su, sv) = (ext[1] - ext[0], ext[3] - ext[2]);
-            let (long_dir, width) = if su >= sv { (dir(alpha), sv) } else { (dir(alpha + PI / 2.), su) };
-            let across = [-long_dir[1], long_dir[0]];
-            let will_strip = pack_dir.is_none() && !row && width > (target * elong).sqrt() && area > 2. * MIN_BLOCK;
-            let stem_choice: Option<(f64, Option<Point>, bool)> = if let Some(pd) = pack_dir {
-                Some((target, Some(pd), false))
-            } else if will_strip {
-                None
-            } else if prefer_two_pack(&ps, mid, across, width, area, &plan, elong) {
-                if plan.len() == 2 {
-                    Some((target, Some(long_dir), false))
-                } else {
-                    Some((plan[0] + plan[1], Some(across), true))
-                }
-            } else {
-                Some((target, Some(across), false))
-            };
-            stem_choice.and_then(|(st_want, st_dir, is_pack)| {
-                continue_stem(mesh, c, st_want, 0, MIN_BLOCK, &tile.sinuosity_q, rng, st_dir)
-                    .map(|(a, b, x, d_used)| (a, b, x, CutKind::Peel(st_want, is_pack.then_some([-d_used[1], d_used[0]]))))
-            })
-        } else {
-            None
-        }
-        .or_else(|| cut(mesh, c, alpha, target, elong, 0, MIN_BLOCK, &tile.stem_q, &tile.sinuosity_q, rng, row, true, &plan, pack_dir));
+        let made = if want_four { continue_stem(mesh, c, target, 0, MIN_BLOCK, &tile.sinuosity_q, rng).map(|(a, b, x)| (a, b, x, None)) } else { None }
+            .or_else(|| cut(mesh, c, alpha, target, elong, 0, MIN_BLOCK, &tile.stem_q, &tile.sinuosity_q, rng, row, true));
         match made {
-            Some((a, b, chain, kind)) => {
+            Some((a, b, chain, strip)) => {
                 let (three, four) = ends_made(mesh, &chain, before);
                 t3 = (t3 + three).saturating_sub(four);
                 t4 += four;
                 for k in [a, b] {
                     mesh.cells[k].frame = alpha;
                 }
-                match kind {
-                    CutKind::Strip(want) => {
-                        // a new row: planned from the block that set its depth; the rest plans afresh
-                        let (s, o) = if (mesh.area(a).abs() - want).abs() <= (mesh.area(b).abs() - want).abs() { (a, b) } else { (b, a) };
-                        let rows = plan_row(mesh.area(s).abs(), target, q, rng);
-                        stack.push((o, vec![], row, None));
-                        stack.push((s, rows, true, None));
-                    }
-                    CutKind::Peel(want, next_pack) => {
-                        // the peeled piece is the one nearer the intended peel area (`want`: either
-                        // the first planned block or the sum of the first two for a two-block pack);
-                        // both pieces keep the row status of the cell
-                        let (pa, pb) = (mesh.area(a).abs(), mesh.area(b).abs());
-                        let (near, other) = if (pa / want).ln().abs() <= (pb / want).ln().abs() { (a, b) } else { (b, a) };
-                        let (mine, rest) = deal(&plan, mesh.area(near).abs(), mesh.area(other).abs());
-                        let keep_pack = if mine.len() == 2 { next_pack } else { None };
-                        stack.push((other, rest, row, None));
-                        stack.push((near, mine, row, keep_pack));
-                    }
+                if let Some(want) = strip {
+                    // a new row: planned from the block that set its depth; the rest plans afresh
+                    let (s, o) = if (mesh.area(a).abs() - want).abs() <= (mesh.area(b).abs() - want).abs() { (a, b) } else { (b, a) };
+                    let rows = plan_row(mesh.area(s).abs(), target, q, rng);
+                    stack.push((o, vec![], row));
+                    stack.push((s, rows, true));
+                    continue;
                 }
+                // the peeled piece is the one nearer the first planned block; both pieces keep the
+                // row status of the cell (a row is only peeled; a piece of another cell may lay a row)
+                let (pa, pb) = (mesh.area(a).abs(), mesh.area(b).abs());
+                let (near, other) = if (pa / target).ln().abs() <= (pb / target).ln().abs() { (a, b) } else { (b, a) };
+                let (mine, rest) = deal(&plan, mesh.area(near).abs(), mesh.area(other).abs());
+                stack.push((other, rest, row));
+                stack.push((near, mine, row));
             }
             None => {
                 *failed += 1;
@@ -1336,9 +1188,9 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
             *ledger.entry("main_cells_from_family_areas").or_default() += 1;
         }
         if !last && !outside && area.abs() > SQRT_2 * goal {
-            if let Some((a2, b2, _, kind)) = cut(&mut mesh, c, frame_of(&ps), goal, elong, 1, MIN_DISTRICT, &fam.stem_q, &fam.main_sinuosity_q, &mut rng, row, false, &[], None) {
+            if let Some((a2, b2, _, strip)) = cut(&mut mesh, c, frame_of(&ps), goal, elong, 1, MIN_DISTRICT, &fam.stem_q, &fam.main_sinuosity_q, &mut rng, row, false) {
                 *ledger.entry("main_cuts").or_default() += 1;
-                if let CutKind::Strip(want) = kind {
+                if let Some(want) = strip {
                     let (s2, o2) = if (mesh.area(a2).abs() - want).abs() <= (mesh.area(b2).abs() - want).abs() { (a2, b2) } else { (b2, a2) };
                     queue.push((o2, None, row, false));
                     queue.push((s2, Some((goal, elong)), true, false));
@@ -1853,42 +1705,6 @@ mod tests {
         let p = |f: f64| all[((all.len() - 1) as f64 * f) as usize];
         eprintln!("ELONG n {} p50 {:.2} p90 {:.2} p99 {:.2} max {:.2}", all.len(), p(0.5), p(0.9), p(0.99), all[all.len() - 1]);
         assert!(p(0.9) < 3.5 && p(0.99) < 8., "elongation p90 {} p99 {}", p(0.9), p(0.99));
-    }
-
-    #[test]
-    fn refine_follows_the_tile_block_elongation() {
-        let cal = calibration(CALIBRATION).unwrap();
-        let fam = &cal.families["gridiron"];
-        let (base_tile, _, _) = completed(&fam.tiles_by_band[0][0], fam);
-        let run_with = |elong_target: f64| -> (f64, f64) {
-            let mut tile = base_tile.clone();
-            tile.face_q = vec![3500.; 10];
-            tile.face_elong_q = vec![elong_target; 10];
-            tile.stem_q = vec![0.; 10];
-            tile.sinuosity_q = vec![1.; 10];
-            let mut all = vec![];
-            for seed in 11..17u64 {
-                let mut mesh = Mesh::new(600., 0., seed);
-                let mut rng = Rng::new(seed, 1);
-                let (mut done, mut failed) = (vec![], 0usize);
-                refine(&mut mesh, 0, 0., &tile, fam, &mut rng, &mut done, &mut failed);
-                for &c in &done {
-                    let ps = mesh.pts(c);
-                    let e = extents(&ps, centroid(&ps, shoelace(&ps)), 0.);
-                    let (u, v) = (e[1] - e[0], e[3] - e[2]);
-                    all.push(u.max(v) / u.min(v));
-                }
-            }
-            all.sort_by(|a, b| a.total_cmp(b));
-            let p = |f: f64| all[((all.len() - 1) as f64 * f) as usize];
-            (p(0.5), p(0.99))
-        };
-        let (med_low, p99_low) = run_with(1.3);
-        let (med_high, p99_high) = run_with(2.6);
-        assert!(
-            med_high - med_low >= 0.35 && p99_low < 8. && p99_high < 8.,
-            "expected higher tile elongation to produce more elongated blocks: low med={med_low:.3} p99={p99_low:.3}, high med={med_high:.3} p99={p99_high:.3}"
-        );
     }
 
     /// The main-road fallbacks are counted: a family without main-cell areas for its bands draws
