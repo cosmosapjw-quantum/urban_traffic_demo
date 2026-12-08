@@ -769,6 +769,111 @@ fn r08_multimodal_coverage_and_streaming_stock_conservation() {
     }
 }
 
+fn bucket_w_ulp_exact(u: f64, width: f64, k_max: usize) -> usize {
+    if !u.is_finite() {
+        return k_max + 1;
+    }
+    let mut b = (u / width).ceil().clamp(1.0, (k_max + 1) as f64) as usize;
+    while b > 1 && u <= (b - 1) as f64 * width {
+        b -= 1;
+    }
+    while b <= k_max && u > b as f64 * width {
+        b += 1;
+    }
+    b
+}
+
+#[test]
+fn r09_adversarial_edge_case_audit() {
+    use std::collections::HashMap;
+    // 1. Lemma R09.1: test 1-ULP below, exact, and 1-ULP above EVERY width*k boundary for k=1..=288
+    const K: usize = 288;
+    for k in 1..=K {
+        let exact = (k * 300) as f64;
+        let below = f64::from_bits(exact.to_bits() - 1);
+        let above = f64::from_bits(exact.to_bits() + 1);
+        assert_eq!(bucket_w_ulp_exact(below, 300.0, K), k);
+        assert_eq!(bucket_w_ulp_exact(exact, 300.0, K), k);
+        assert_eq!(bucket_w_ulp_exact(above, 300.0, K), k + 1);
+    }
+    // Non-dyadic bin width 7.3 s exhibits genuine naive ceil(u / 7.3) rounding discrepancies,
+    // which bucket_w_ulp_exact eliminates completely.
+    let mut non_dyadic_naive_fails = 0usize;
+    for k in 1..=K {
+        let exact = k as f64 * 7.3;
+        let below = f64::from_bits(exact.to_bits() - 1);
+        let above = f64::from_bits(exact.to_bits() + 1);
+        if ((exact / 7.3).ceil() as usize) != k || ((above / 7.3).ceil() as usize) <= k || ((below / 7.3).ceil() as usize) > k {
+            non_dyadic_naive_fails += 1;
+        }
+        assert_eq!(bucket_w_ulp_exact(below, 7.3, K), k);
+        assert_eq!(bucket_w_ulp_exact(exact, 7.3, K), k);
+        assert_eq!(bucket_w_ulp_exact(above, 7.3, K), k + 1);
+    }
+    assert!(non_dyadic_naive_fails > 0, "expected naive ceil(k*7.3/7.3) IEEE-754 discrepancy");
+    assert_eq!(bucket_w_ulp_exact(-5.0, 300.0, K), 1);
+    assert_eq!(bucket_w_ulp_exact(f64::NAN, 300.0, K), K + 1);
+    assert_eq!(bucket_w_ulp_exact(f64::INFINITY, 300.0, K), K + 1);
+
+    // 2. R03.2 sequential byte-budget replay fails on the exact same leg index as sequential routing
+    let legs = vec![("a", "b"), ("c", "d"), ("a", "b"), ("e", "f"), ("g", "h")];
+    let precomputed: HashMap<(&str, &str), Vec<usize>> = [
+        (("a", "b"), vec![0, 1, 2]),
+        (("c", "d"), vec![3, 4]),
+        (("e", "f"), vec![5, 6, 7, 8]),
+        (("g", "h"), vec![9]),
+    ]
+    .into_iter()
+    .collect();
+    let run_budget = |budget: usize| -> Result<(usize, usize), usize> {
+        let mut est = 0usize;
+        let mut pairs: HashMap<(&str, &str), usize> = HashMap::new();
+        let mut path_idx: HashMap<Vec<usize>, usize> = HashMap::new();
+        let mut hits = 0usize;
+        for (i, &(a, b)) in legs.iter().enumerate() {
+            if pairs.contains_key(&(a, b)) {
+                hits += 1;
+                continue;
+            }
+            let p = &precomputed[&(a, b)];
+            let id = if let Some(&k) = path_idx.get(p) {
+                k
+            } else {
+                est += p.len() * 16 + 256;
+                if est > budget { return Err(i); }
+                let k = path_idx.len();
+                path_idx.insert(p.clone(), k);
+                k
+            };
+            est += a.len() + b.len() + 128;
+            if est > budget { return Err(i); }
+            pairs.insert((a, b), id);
+        }
+        Ok((est, hits))
+    };
+    assert_eq!(run_budget(700), Err(1));
+    assert_eq!(run_budget(1000), Err(3));
+    assert_eq!(run_budget(2000), Ok((1704, 1)));
+
+    // 3. Empty obstacle grid & single-corner EDT edge cases (R06.1)
+    let empty_edt = exact_edt_sq(12, 9, &vec![false; 12 * 9]);
+    assert!(empty_edt.iter().all(|&d| d == u32::MAX));
+    let mut corner = vec![false; 10 * 10];
+    corner[9 * 10 + 9] = true;
+    let corner_edt = exact_edt_sq(10, 10, &corner);
+    assert_eq!(corner_edt[0], 9 * 9 + 9 * 9);
+    assert_eq!(corner_edt[9 * 10 + 9], 0);
+
+    // 4. Exact integer squared thresholds match float sqrt(d_sq) * 2.0 comparisons for all d_sq <= 2500
+    for d_sq in 0u32..=2500 {
+        let d_m = (d_sq as f64).sqrt() * 2.0;
+        assert_eq!(d_m > 5.0, d_sq >= 7);
+        assert_eq!(d_m > 8.0, d_sq >= 17);
+        assert_eq!(d_m <= 80.0, d_sq <= 1600);
+    }
+}
+
+
 
 
 
