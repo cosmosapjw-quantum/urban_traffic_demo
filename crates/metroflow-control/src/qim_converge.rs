@@ -8,8 +8,8 @@ use sha2::{Digest, Sha256};
 use std::{
     cmp::Reverse,
     collections::{BTreeMap, BinaryHeap, HashMap},
-    fs::{self, OpenOptions},
-    io::Write,
+    fs::{self, File, OpenOptions},
+    io::{BufRead, BufReader, BufWriter, Write},
     path::{Path, PathBuf},
 };
 
@@ -669,4 +669,564 @@ pub fn qim_scenario(args: &[String]) -> Result<Value> {
         }
         other => Err(format!("unknown qim-scenario mode: {other}")),
     }
+}
+
+fn kahan_sum(vals: &[f64]) -> f64 {
+    let (mut acc, mut c) = (0.0_f64, 0.0_f64);
+    for &v in vals {
+        let y = v - c;
+        let t = acc + y;
+        c = (t - acc) - y;
+        acc = t;
+    }
+    acc
+}
+
+fn linear_quantile(sorted: &[f64], q: f64) -> f64 {
+    let x = q * (sorted.len() - 1) as f64;
+    let i = x.floor() as usize;
+    let j = (i + 1).min(sorted.len() - 1);
+    sorted[i] + (x - i as f64) * (sorted[j] - sorted[i])
+}
+
+fn stats_json(mut vals: Vec<f64>) -> Value {
+    if vals.is_empty() {
+        return json!({"n": 0});
+    }
+    vals.sort_by(f64::total_cmp);
+    let n = vals.len();
+    json!({
+        "n": n,
+        "mean": kahan_sum(&vals) / n as f64,
+        "p50": linear_quantile(&vals, 0.5),
+        "p90": linear_quantile(&vals, 0.9),
+        "p95": linear_quantile(&vals, 0.95),
+        "p99": linear_quantile(&vals, 0.99),
+        "max": vals[n - 1],
+    })
+}
+
+fn parse_csv_f64(s: &str) -> f64 {
+    let t = s.trim();
+    if t.is_empty() || t.eq_ignore_ascii_case("nan") {
+        f64::NAN
+    } else {
+        t.parse::<f64>().unwrap_or(f64::NAN)
+    }
+}
+
+/// Native Rust single-pass streaming equivalent of tools/research/morph_day_summary.py.
+pub fn qim_day_summary(args: &[String]) -> Result<Value> {
+    require(
+        args.len() == 4,
+        "usage: metroflow qim-day-summary RECEIPT_JSON TRIPS_CSV REGIME_JSON OUT_JSON",
+    )?;
+    let day = read_json(Path::new(&args[0]))?;
+    let regime = read_json(Path::new(&args[2]))?;
+    let out_path = Path::new(&args[3]);
+    let digests = day["state_digests"]
+        .as_array()
+        .filter(|a| !a.is_empty())
+        .ok_or("receipt missing state_digests")?;
+    let last_digest = digests.last().unwrap();
+    let horizon = last_digest["time_s"]
+        .as_f64()
+        .filter(|x| x.is_finite() && *x > 0.0)
+        .ok_or("invalid horizon")?;
+    let slots = (horizon / 300.0).floor() as usize;
+    require(slots > 0, "horizon must be at least 300 s")?;
+
+    let mut entered = vec![0i64; slots];
+    let mut left = vec![0i64; slots];
+    let mut road: Vec<f64> = Vec::new();
+    let mut door: Vec<f64> = Vec::new();
+    let mut delay: Vec<f64> = Vec::new();
+    let mut ratio: Vec<f64> = Vec::new();
+    let mut histogram = vec![0u64; 121];
+    let (mut cars, mut switched_dep, mut switched_enr, mut unfinished) = (0u64, 0u64, 0u64, 0u64);
+
+    let file = File::open(&args[1]).map_err(|e| format!("{}: {e}", args[1]))?;
+    let mut reader = BufReader::with_capacity(1 << 16, file);
+    let mut line = String::new();
+    let nread = reader.read_line(&mut line).map_err(|e| e.to_string())?;
+    require(nread > 0, "empty trips CSV")?;
+    let header: Vec<String> = line
+        .trim_end_matches(&['\r', '\n'][..])
+        .split(',')
+        .map(str::to_owned)
+        .collect();
+    let col = |name: &str| -> Result<usize> {
+        header
+            .iter()
+            .position(|h| h == name)
+            .ok_or_else(|| format!("trips CSV missing column {name}"))
+    };
+    let (c_mode, c_dep, c_enr, c_off, c_exit, c_comp, c_ent, c_free, c_rel) = (
+        col("mode")?,
+        col("dep_switch")?,
+        col("enroute_switches")?,
+        col("offered")?,
+        col("exit")?,
+        col("complete")?,
+        col("entered")?,
+        col("final_free_s")?,
+        col("release")?,
+    );
+    let max_col = [c_mode, c_dep, c_enr, c_off, c_exit, c_comp, c_ent, c_free, c_rel]
+        .into_iter()
+        .max()
+        .unwrap();
+
+    let mut spans: Vec<(usize, usize)> = Vec::with_capacity(header.len());
+    let split_spans = |s: &str, out: &mut Vec<(usize, usize)>| {
+        out.clear();
+        let mut start = 0usize;
+        for (i, b) in s.bytes().enumerate() {
+            if b == b',' {
+                out.push((start, i));
+                start = i + 1;
+            }
+        }
+        out.push((start, s.len()));
+    };
+    loop {
+        line.clear();
+        if reader.read_line(&mut line).map_err(|e| e.to_string())? == 0 {
+            break;
+        }
+        let trimmed = line.trim_end_matches(&['\r', '\n'][..]);
+        if trimmed.is_empty() {
+            continue;
+        }
+        split_spans(trimmed, &mut spans);
+        if spans.len() <= max_col {
+            return Err("malformed trips CSV row".into());
+        }
+        let field = |k: usize| -> &str {
+            let (a, b) = spans[k];
+            &trimmed[a..b]
+        };
+        if field(c_mode) != "0" {
+            continue;
+        }
+        cars += 1;
+        if field(c_dep) != "0" {
+            switched_dep += 1;
+        }
+        if field(c_enr) != "0" {
+            switched_enr += 1;
+        }
+        let offered = parse_csv_f64(field(c_off));
+        let out = parse_csv_f64(field(c_exit));
+        let done = parse_csv_f64(field(c_comp));
+        let begin = parse_csv_f64(field(c_ent));
+        if !(out.is_finite() && done.is_finite() && (0.0..=horizon).contains(&out)) {
+            unfinished += 1;
+            if begin.is_finite() && begin >= 0.0 && begin < horizon {
+                let idx = ((begin / 300.0).floor() as usize).min(slots - 1);
+                entered[idx] += 1;
+            }
+            continue;
+        }
+        if begin.is_finite() && begin >= 0.0 {
+            let idx = ((begin / 300.0).floor() as usize).min(slots - 1);
+            entered[idx] += 1;
+        }
+        let lidx = ((out / 300.0).floor() as usize).min(slots - 1);
+        left[lidx] += 1;
+        let free = parse_csv_f64(field(c_free));
+        let rel = parse_csv_f64(field(c_rel));
+        let rt = out - offered;
+        road.push(rt);
+        door.push(done - rel);
+        delay.push(rt - free);
+        ratio.push(rt / free);
+        let hbin = if rt < 0.0 {
+            0
+        } else {
+            ((rt / 30.0).floor() as usize).min(120)
+        };
+        histogram[hbin] += 1;
+    }
+
+    let mut on_road = Vec::with_capacity(slots);
+    let mut stock = 0i64;
+    for (&a, &b) in entered.iter().zip(left.iter()) {
+        stock += a - b;
+        on_road.push(stock);
+    }
+
+    let hourly: Vec<Value> = day["hourly"]
+        .as_array()
+        .map(|arr| {
+            arr.iter()
+                .map(|h| {
+                    json!({
+                        "hour": h["hour"],
+                        "admissions": h["admissions"],
+                        "sinks": h["sinks"],
+                        "transfers": h["transfers"],
+                        "max_atoms_on_road": h["max_atoms_on_road"],
+                        "max_pending": h["max_pending"],
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+
+    let mut mm_out = serde_json::Map::new();
+    let mut transit_detail = serde_json::Map::new();
+    if let Some(by_mode) = day["multimodal"]["by_mode"].as_object() {
+        for (m, v) in by_mode {
+            if let Some(obj) = v.as_object() {
+                if obj.contains_key("requested") {
+                    let mut sub = serde_json::Map::new();
+                    for k in ["requested", "completed", "unreachable", "door_to_door_s"] {
+                        if let Some(val) = obj.get(k) {
+                            sub.insert(k.to_owned(), val.clone());
+                        }
+                    }
+                    mm_out.insert(m.clone(), Value::Object(sub));
+                }
+            }
+        }
+        if let Some(tr) = by_mode.get("transit").and_then(Value::as_object) {
+            for k in [
+                "persons_denied_at_least_once",
+                "rides_per_completed_trip",
+                "realized_minus_planned_arrival_s",
+            ] {
+                if let Some(val) = tr.get(k) {
+                    transit_detail.insert(k.to_owned(), val.clone());
+                }
+            }
+        }
+    }
+    let mut freight_out = serde_json::Map::new();
+    if let Some(fr) = day["freight"].as_object() {
+        for k in ["consignments", "consignments_delivered"] {
+            if let Some(val) = fr.get(k) {
+                freight_out.insert(k.to_owned(), val.clone());
+            }
+        }
+    }
+
+    let road_stats = stats_json(road);
+    let road_mean = road_stats.get("mean").cloned().unwrap_or(Value::Null);
+    let verdict = regime.get("verdict").cloned().unwrap_or(Value::Null);
+    let summary = json!({
+        "schema": "metroflow_morph_day_summary_v1",
+        "run_spec": day["run_spec"],
+        "manifest_sha256": day["manifest_sha256"],
+        "final_state_sha256": last_digest["sha256"],
+        "step_s": day["step_s"],
+        "wall_s": day["wall_s"],
+        "peak_rss_bytes": day["peak_rss_bytes"],
+        "calendar_legs": day["calendar_legs"],
+        "unique_paths": day["unique_paths"],
+        "persons": day["persons"],
+        "vehicles": day["vehicles"],
+        "max_vehicles_on_road": day["max_atoms_on_road"],
+        "route_choice": day["route_choice"]["counters"],
+        "regime": regime,
+        "hourly": hourly,
+        "car_trips": {
+            "count": cars,
+            "unfinished": unfinished,
+            "switched_at_departure": switched_dep,
+            "switched_en_route": switched_enr,
+            "road_offer_to_exit_s": road_stats,
+            "release_to_completion_s": stats_json(door),
+            "delay_over_free_s": stats_json(delay),
+            "road_time_over_free_time": stats_json(ratio),
+            "road_time_histogram_30s": histogram,
+        },
+        "cars_entering_per_5_min": entered,
+        "cars_leaving_per_5_min": left,
+        "cars_on_road_at_5_min_ends": on_road,
+        "multimodal": Value::Object(mm_out),
+        "transit_detail": Value::Object(transit_detail),
+        "bus": day["product"]["bus"],
+        "freight": Value::Object(freight_out),
+    });
+    write_compact_json(out_path, &summary, false)?;
+    Ok(json!({
+        "cars": cars,
+        "unfinished": unfinished,
+        "road_mean_s": road_mean,
+        "verdict": verdict,
+    }))
+}
+
+fn compare_csv_tables(path_a: &Path, path_b: &Path) -> Result<Value> {
+    const INDEX_COLS: &[&str] = &["leg", "orig_tag", "final_tag", "tag", "parent"];
+    let mut ra = BufReader::with_capacity(1 << 16, File::open(path_a).map_err(|e| format!("{}: {e}", path_a.display()))?);
+    let mut rb = BufReader::with_capacity(1 << 16, File::open(path_b).map_err(|e| format!("{}: {e}", path_b.display()))?);
+    let (mut la, mut lb) = (String::new(), String::new());
+    require(ra.read_line(&mut la).map_err(|e| e.to_string())? > 0, "empty dense csv")?;
+    require(rb.read_line(&mut lb).map_err(|e| e.to_string())? > 0, "empty realized csv")?;
+    let ha: Vec<String> = la.trim_end_matches(&['\r', '\n'][..]).split(',').map(str::to_owned).collect();
+    let hb: Vec<String> = lb.trim_end_matches(&['\r', '\n'][..]).split(',').map(str::to_owned).collect();
+    if ha != hb {
+        return Ok(json!({"header_equal": false, "dense_header": ha, "realized_header": hb}));
+    }
+    let keep: Vec<usize> = (0..ha.len())
+        .filter(|&k| !INDEX_COLS.contains(&ha[k].as_str()))
+        .collect();
+    let mut not_compared: Vec<String> = ha
+        .iter()
+        .filter(|h| INDEX_COLS.contains(&h.as_str()))
+        .cloned()
+        .collect();
+    not_compared.sort();
+    not_compared.dedup();
+    let (mut rows, mut equal) = (0u64, 0u64);
+    let tail: u64;
+    let mut differing: BTreeMap<String, u64> = BTreeMap::new();
+    let mut largest: BTreeMap<String, f64> = BTreeMap::new();
+    let (mut sa, mut sb) = (Vec::<(usize, usize)>::with_capacity(ha.len()), Vec::<(usize, usize)>::with_capacity(ha.len()));
+    let split_spans = |s: &str, out: &mut Vec<(usize, usize)>| {
+        out.clear();
+        let mut start = 0usize;
+        for (i, b) in s.bytes().enumerate() {
+            if b == b',' {
+                out.push((start, i));
+                start = i + 1;
+            }
+        }
+        out.push((start, s.len()));
+    };
+    loop {
+        la.clear();
+        lb.clear();
+        let na = ra.read_line(&mut la).map_err(|e| e.to_string())?;
+        let nb = rb.read_line(&mut lb).map_err(|e| e.to_string())?;
+        if na == 0 || nb == 0 {
+            tail = u64::from(na > 0) + u64::from(nb > 0);
+            break;
+        }
+        rows += 1;
+        let ta = la.trim_end_matches(&['\r', '\n'][..]);
+        let tb = lb.trim_end_matches(&['\r', '\n'][..]);
+        split_spans(ta, &mut sa);
+        split_spans(tb, &mut sb);
+        let mut same = true;
+        for &k in &keep {
+            let va = sa.get(k).map_or("", |&(x, y)| &ta[x..y]);
+            let vb = sb.get(k).map_or("", |&(x, y)| &tb[x..y]);
+            if va != vb {
+                same = false;
+                *differing.entry(ha[k].clone()).or_insert(0) += 1;
+                if let (Ok(xa), Ok(xb)) = (va.parse::<f64>(), vb.parse::<f64>()) {
+                    let d = (xa - xb).abs();
+                    if d.is_finite() {
+                        let e = largest.entry(ha[k].clone()).or_insert(0.0);
+                        if d > *e {
+                            *e = d;
+                        }
+                    }
+                }
+            }
+        }
+        if same {
+            equal += 1;
+        }
+    }
+    Ok(json!({
+        "header_equal": true,
+        "rows": rows,
+        "rows_equal": equal,
+        "extra_rows_in_one_file": tail,
+        "columns_compared": keep.iter().map(|&k| ha[k].clone()).collect::<Vec<_>>(),
+        "columns_not_compared": not_compared,
+        "rows_differing_by_column": differing,
+        "largest_absolute_difference": largest,
+    }))
+}
+
+/// Native Rust equivalent of tools/research/qim_realization_compare.py.
+/// Returns `(result_json, trips_identical)` so CLI can exit 1 when trips differ.
+pub fn qim_realization_compare(args: &[String]) -> Result<(Value, bool)> {
+    require(
+        args.len() == 2 || args.len() == 3,
+        "usage: metroflow qim-realization-compare DENSE_PREFIX REALIZED_PREFIX [OUT_JSON]",
+    )?;
+    let (dense, realized) = (&args[0], &args[1]);
+    let a = read_json(Path::new(&format!("{dense}.json")))?;
+    let b = read_json(Path::new(&format!("{realized}.json")))?;
+    let view = |r: &Value| -> BTreeMap<&'static str, Value> {
+        let hourly: Value = Value::Array(
+            r["hourly"]
+                .as_array()
+                .map(|arr| {
+                    arr.iter()
+                        .map(|h| {
+                            json!({
+                                "hour": h["hour"],
+                                "admissions": h["admissions"],
+                                "sinks": h["sinks"],
+                                "transfers": h["transfers"],
+                                "max_atoms_on_road": h["max_atoms_on_road"],
+                                "max_pending": h["max_pending"],
+                            })
+                        })
+                        .collect()
+                })
+                .unwrap_or_default(),
+        );
+        let mut m = BTreeMap::new();
+        m.insert("persons", r["persons"].clone());
+        m.insert("vehicles", r["vehicles"].clone());
+        m.insert("car_travel_time_s", r["car_travel_time_s"].clone());
+        m.insert("hourly_ledger", hourly);
+        m.insert("series_per_minute", r["series_per_minute"].clone());
+        m.insert("max_atoms_on_road", r["max_atoms_on_road"].clone());
+        m.insert("road_totals", r["road_totals"].clone());
+        m.insert("road_ledger_by_class", r["road_ledger_by_class"].clone());
+        m.insert("cargo_kg", r.get("cargo_kg").cloned().unwrap_or(Value::Null));
+        m.insert("freight", r.get("freight").cloned().unwrap_or(Value::Null));
+        m.insert("product", r.get("product").cloned().unwrap_or(Value::Null));
+        m.insert("offer_entry_audit", r.get("offer_entry_audit").cloned().unwrap_or(Value::Null));
+        m.insert("multimodal_by_mode", r["multimodal"]["by_mode"].clone());
+        m.insert("route_counters", r["route_choice"]["counters"].clone());
+        m
+    };
+    let (va, vb) = (view(&a), view(&b));
+    let mut eq_map = serde_json::Map::new();
+    let mut all_sections_eq = true;
+    for (k, val_a) in &va {
+        let same = val_a == &vb[k];
+        all_sections_eq &= same;
+        eq_map.insert((*k).to_owned(), json!(same));
+    }
+    let veh = compare_csv_tables(
+        Path::new(&format!("{dense}.trips.csv")),
+        Path::new(&format!("{realized}.trips.csv")),
+    )?;
+    let mm_a = PathBuf::from(format!("{dense}.mmtrips.csv"));
+    let mm_b = PathBuf::from(format!("{realized}.mmtrips.csv"));
+    let person = if mm_a.is_file() || mm_b.is_file() {
+        compare_csv_tables(&mm_a, &mm_b)?
+    } else {
+        Value::Null
+    };
+    let table_ok = |t: &Value| {
+        t["header_equal"] == true
+            && t["rows"] == t["rows_equal"]
+            && t["extra_rows_in_one_file"] == 0
+    };
+    let trips_identical = table_ok(&veh) && (person.is_null() || table_ok(&person));
+    let last_sha = |r: &Value| {
+        r["state_digests"]
+            .as_array()
+            .and_then(|x| x.last())
+            .and_then(|x| x.get("sha256"))
+            .cloned()
+            .unwrap_or(Value::Null)
+    };
+    let doc = json!({
+        "schema": "metroflow_qim_realization_compare_v1",
+        "receipt_sections_equal": Value::Object(eq_map),
+        "calendar_legs": [a["calendar_legs"], b["calendar_legs"]],
+        "unique_paths": [a["unique_paths"], b["unique_paths"]],
+        "calendar_totals_fluid": [a["calendar_totals_fluid"], b["calendar_totals_fluid"]],
+        "realization": b.get("calendar_realization").cloned().unwrap_or(Value::Null),
+        "peak_rss_bytes": [a["peak_rss_bytes"], b["peak_rss_bytes"]],
+        "wall_s": [a["wall_s"], b["wall_s"]],
+        "timing_s": [a["timing_s"], b["timing_s"]],
+        "final_state_sha256": [last_sha(&a), last_sha(&b)],
+        "vehicle_trips": veh,
+        "person_trips": person,
+        "trips_identical": trips_identical,
+        "receipts_identical_on_compared_sections": all_sections_eq,
+    });
+    if let Some(out) = args.get(2) {
+        let mut f = File::create(out).map_err(|e| format!("{out}: {e}"))?;
+        let text = serde_json::to_string_pretty(&doc).map_err(|e| e.to_string())?;
+        f.write_all(text.as_bytes()).map_err(|e| e.to_string())?;
+    }
+    Ok((doc, trips_identical))
+}
+
+/// Native Rust equivalent of tools/research/qim_link_volumes.py.
+pub fn qim_link_volumes(args: &[String]) -> Result<Value> {
+    require(
+        args.len() == 4,
+        "usage: metroflow qim-link-volumes CITY_JSON MANIFEST RECEIPT OUT_CSV",
+    )?;
+    let city = read_json(Path::new(&args[0]))?;
+    let manifest = read_json(Path::new(&args[1]))?;
+    let rec = read_json(Path::new(&args[2]))?;
+    let out = Path::new(&args[3]);
+    let mut xy: HashMap<String, [f64; 2]> = HashMap::new();
+    for n in city["roadmap"]["nodes"].as_array().ok_or("nodes")? {
+        let id = n["id"].as_str().ok_or("node id")?.to_owned();
+        let c = n["xyz"].as_array().ok_or("node xyz")?;
+        xy.insert(id, [c[0].as_f64().ok_or("x")?, c[1].as_f64().ok_or("y")?]);
+    }
+    let mut hier: HashMap<(String, String), (String, String, String)> = HashMap::new();
+    for s in city["roadmap"]["sections"].as_array().ok_or("sections")? {
+        let u = s["start"].as_str().ok_or("start")?.to_owned();
+        let v = s["end"].as_str().ok_or("end")?.to_owned();
+        let val = (
+            s["hierarchy"].as_str().unwrap_or("local").to_owned(),
+            s["facility"].as_str().unwrap_or("surface").to_owned(),
+            s["id"].as_str().ok_or("section id")?.to_owned(),
+        );
+        hier.insert((u.clone(), v.clone()), val.clone());
+        hier.insert((v, u), val);
+    }
+    let st = &manifest["static"];
+    let links = st["link_ids"].as_array().ok_or("link_ids")?;
+    let arcs = st["route_arcs"].as_array().ok_or("route_arcs")?;
+    let entered = rec["cell_entered_end"]
+        .as_array()
+        .ok_or("receipt missing cell_entered_end")?;
+    require(
+        entered.len() == links.len() && arcs.len() == links.len(),
+        "cells against links: no one-to-one map",
+    )?;
+    if let Some(parent) = out.parent() {
+        if !parent.as_os_str().is_empty() {
+            fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+        }
+    }
+    let mut w = BufWriter::new(File::create(out).map_err(|e| format!("{}: {e}", out.display()))?);
+    writeln!(w, "link,section,hierarchy,facility,x0,y0,x1,y1,entered_per_day").map_err(|e| e.to_string())?;
+    let (mut total, mut max_e) = (0.0_f64, 0.0_f64);
+    for (k, (lv, av)) in links.iter().zip(arcs.iter()).enumerate() {
+        let link = lv.as_str().ok_or("link")?;
+        let arc = av.as_array().ok_or("arc")?;
+        require(arc.len() >= 3 && arc[0].as_str() == Some(link), "route_arcs and link_ids disagree")?;
+        let tail = arc[arc.len() - 2].as_str().ok_or("tail")?;
+        let head = arc[arc.len() - 1].as_str().ok_or("head")?;
+        let (h, fac, sec) = hier
+            .get(&(tail.to_owned(), head.to_owned()))
+            .map(|(a, b, c)| (a.as_str(), b.as_str(), c.as_str()))
+            .unwrap_or(("?", "?", "?"));
+        let p0 = xy.get(tail).ok_or("tail xy")?;
+        let p1 = xy.get(head).ok_or("head xy")?;
+        let ent = entered[k].as_f64().ok_or("entered value")?;
+        total += ent;
+        if k == 0 || ent > max_e {
+            max_e = ent;
+        }
+        let r1 = |x: f64| (x * 10.0).round() / 10.0;
+        writeln!(
+            w,
+            "{link},{sec},{h},{fac},{},{},{},{},{}",
+            py_float_str(r1(p0[0])),
+            py_float_str(r1(p0[1])),
+            py_float_str(r1(p1[0])),
+            py_float_str(r1(p1[1])),
+            ent
+        )
+        .map_err(|e| e.to_string())?;
+    }
+    w.flush().map_err(|e| e.to_string())?;
+    Ok(json!({
+        "links": links.len(),
+        "total_entries": total,
+        "max": max_e,
+    }))
 }

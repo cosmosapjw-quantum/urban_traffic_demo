@@ -416,6 +416,13 @@ fn run() -> Result<u8> {
         Some("qim-converge") => { print(&metroflow_control::qim_converge::command(&a[1..])?)?; Ok(0) },
         Some("qim-realize") => { print(&metroflow_control::qim_converge::qim_realize(&a[1..])?)?; Ok(0) },
         Some("qim-scenario") => { print(&metroflow_control::qim_converge::qim_scenario(&a[1..])?)?; Ok(0) },
+        Some("qim-day-summary") => { print(&metroflow_control::qim_converge::qim_day_summary(&a[1..])?)?; Ok(0) },
+        Some("qim-realization-compare") => {
+            let (doc, ok) = metroflow_control::qim_converge::qim_realization_compare(&a[1..])?;
+            print(&doc)?;
+            Ok(if ok { 0 } else { 1 })
+        }
+        Some("qim-link-volumes") => { print(&metroflow_control::qim_converge::qim_link_volumes(&a[1..])?)?; Ok(0) },
         Some("qim-review") => { print(&metroflow_control::qim_review::command(&a[1..])?)?; Ok(0) },
         Some("qim-review-compare") => { print(&metroflow_control::qim_review::compare(&a[1..])?)?; Ok(0) },
         Some("qim-spatial") => {
