@@ -643,6 +643,52 @@ fn r06_exact_separable_edt_and_planar_zone_quotient_theorem() {
     assert_eq!(outline, vec![(0, 1), (1, 2), (2, 5), (3, 0), (4, 3), (5, 4)]);
 }
 
+#[test]
+fn r07_strip_aspect_folding_and_stem_kink_theorem() {
+    // Theorem R07.1: aspect-ratio folding & erosion attenuation
+    let e1 = 2.0_f64;
+    let a1 = 4000.0_f64;
+    // When A_k = 2 * A_1 with f = 1, block k collapses to a 1:1 square (E_k = 1.0)!
+    let d = (a1 * e1).sqrt();
+    let a2 = 8000.0_f64;
+    let w2 = a2 / d;
+    let e2_geom = (d / w2).max(w2 / d);
+    let e2_formula = (e1.ln() + a1.ln() - a2.ln()).abs().exp();
+    assert!((e2_geom - 1.0).abs() < 1e-12);
+    assert!((e2_geom - e2_formula).abs() < 1e-12);
+
+    // Erosion-dilation shrinkage inequality: (l0 + 2d)/(w0 + 2d) < l0/w0 for l0 > w0 > 0, d = 5 m
+    let erode = 5.0_f64;
+    for &(l0, w0) in &[(40.0, 20.0), (100.0, 30.0), (25.0, 10.0)] {
+        let raw_ratio = l0 / w0;
+        let recon_ratio = (l0 + 2.0 * erode) / (w0 + 2.0 * erode);
+        assert!(recon_ratio >= 1.0 && recon_ratio < raw_ratio);
+    }
+
+    // Theorem R07.2: exact V-kink endpoint angle beta(s) = arccos(1/s) == atan(sqrt(s^2 - 1))
+    for &(s, expected_deg) in &[(1.01_f64, 8.069301_f64), (1.02, 11.364877), (1.03, 13.862432)] {
+        let chord = 120.0_f64;
+        let delta = 0.5 * chord * (s * s - 1.0).sqrt();
+        let beta_atan = (delta / (0.5 * chord)).atan();
+        let beta_acos = (1.0 / s).acos();
+        assert!((beta_atan - beta_acos).abs() < 1e-12);
+        assert!((beta_acos.to_degrees() - expected_deg).abs() < 1e-4);
+    }
+
+    // Verify Jensen lower bound E[|psi + sigma * beta|] >= max(E[|psi|], E[beta])
+    let psi_vals = [-3.0_f64, 3.0_f64];
+    let beta = (1.0 / 1.02_f64).acos().to_degrees();
+    let mut sum = 0.0;
+    for &p in &psi_vals {
+        for &sig in &[-1.0_f64, 1.0_f64] {
+            sum += (p + sig * beta).abs();
+        }
+    }
+    let mean_theta = sum / 4.0;
+    assert!(mean_theta >= 3.0 - 1e-12 && mean_theta >= beta - 1e-12);
+}
+
+
 
 
 
