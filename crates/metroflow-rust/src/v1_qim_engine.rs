@@ -21,7 +21,7 @@
 //! canonical state encoding is QIMSTAT4 (configuration and transition modes, claims, approach
 //! and source debts, merge shares, holes, consignments); QIMSTAT3 states are not migrated.
 use super::*;
-use crate::v1_road::v1_qim_road::{QimAdmission, QimAtom, QimConfig, QimEvent, QimLaw, QimRoadState, QimServiceEpoch, QimTickStats,
+use crate::v1_road::v1_qim_road::{QimAdmission, QimAtom, QimConfig, QimEvent, QimLaw, QimRoadState, QimServiceEpoch, QimStepScratch, QimTickStats,
     QIM_DEFAULT_WAVE_SPEED, QIM_ROAD_ID};
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BinaryHeap};
@@ -721,6 +721,8 @@ pub(crate) struct QimEngine<'a> {
     road_state: QimRoadState,
     /// Private execution storage: never encoded or included in model identity.
     preview_workspace: PreviewWorkspace,
+    step_scratch: QimStepScratch,
+    preview_scratch: QimStepScratch,
     vtrips: Vec<VTrip>,
     itrips: Vec<ITrip>,
     bus_groups: Vec<BusGroup>,
@@ -851,6 +853,8 @@ impl<'a> QimEngine<'a> {
             freight_plan,
             road_state: road.qim_blank_config(0., &road_cfg)?,
             preview_workspace: PreviewWorkspace::from_env()?,
+            step_scratch: QimStepScratch::default(),
+            preview_scratch: QimStepScratch::default(),
             vtrips: Vec::new(),
             itrips: Vec::new(),
             bus_groups,
@@ -1618,7 +1622,7 @@ impl<'a> QimEngine<'a> {
     fn road_segment(&mut self, dt: f64, offers: Vec<QimAtom>) -> CoreResult<(QimTickStats, RoadOutput)> {
         let mut output = RoadOutput::default();
         let observe = self.route.is_some();
-        let stats = self.road.qim_step(&mut self.road_state, dt, offers, &mut |e| output.push(e, observe))?;
+        let stats = self.road.qim_step_with_scratch(&mut self.road_state, dt, offers, &mut self.step_scratch, &mut |e| output.push(e, observe))?;
         Ok((stats, output))
     }
 
@@ -1767,7 +1771,7 @@ impl<'a> QimEngine<'a> {
                 let mut preview = self.preview_workspace.snapshot(&self.road_state);
                 let mut output = RoadOutput::default();
                 let observe = self.route.is_some();
-                let preview_stats = self.road.qim_step(&mut preview, next - t, Vec::new(), &mut |e| output.push(e, observe))?;
+                let preview_stats = self.road.qim_step_with_scratch(&mut preview, next - t, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe))?;
                 self.clock_event_audit[1] += 1;
                 let first = output.sinks.iter().map(|e| e.end).min_by(f64::total_cmp);
                 let (stats, output) = match first {
@@ -2957,6 +2961,8 @@ mod tests {
             consignments: vec![], tours: vec![Tour { depart: 0., legs }], freight_plan: serde_json::Value::Null,
             road_state: rs,
             preview_workspace: PreviewWorkspace::new(snapshot::PreviewStorage::Reuse),
+            step_scratch: QimStepScratch::default(),
+            preview_scratch: QimStepScratch::default(),
             vtrips: vec![VTrip { tag: 0, leg: 0, mode: 1, vehicle: 0, occupants: 0,
                 release: 0., offered: 0., exit: NAN, complete: NAN, egress: 0., cargo: 0., run: 0 }],
             itrips: vec![], bus_groups: vec![], leg_completed: vec![], leg_completion_times: vec![], leg_vehicles: vec![],

@@ -279,6 +279,35 @@ impl QimAdmission {
     }
 }
 
+/// Theorem R05.1–R05.2: Private per-step SoA scratch buffers and monotone signal-edge cache.
+/// Never encoded into `QIMSTAT4`/`QIMSTAT5` or model identity; every buffer is overwritten
+/// or cleared before read inside `qim_step_with_scratch`.
+#[derive(Default)]
+pub(crate) struct QimStepScratch {
+    factor: Vec<f64>,
+    receive: Vec<f64>,
+    free: Vec<f64>,
+    start_holes: Vec<usize>,
+    mat_ptr: Vec<usize>,
+    reserved: Vec<f64>,
+    space: Vec<f64>,
+    space_start: Vec<f64>,
+    position: Vec<usize>,
+    ready: Vec<Vec<f64>>,
+    cross_in: Vec<Vec<(f64, f64)>>,
+    use_ev: Vec<Vec<(f64, f64, f64)>>,
+    incoming: Vec<Vec<(QimAtom, (f64, f64))>>,
+    node_srcs: Vec<Vec<usize>>,
+    cands: Vec<(f64, usize)>,
+    el: Vec<(f64, usize, usize, f64)>,
+    fair_out: Vec<(f64, usize)>,
+    future: Vec<f64>,
+    sig_cache_valid: bool,
+    sig_cache_clock: bool,
+    sig_cache_t: f64,
+    sig_cache_min_edge: f64,
+}
+
 /// Static configuration of a QIM road run.
 #[derive(Clone, Debug)]
 pub(crate) struct QimConfig {
@@ -735,6 +764,20 @@ impl V1Road {
         offers: Vec<QimAtom>,
         emit: &mut dyn FnMut(QimEvent),
     ) -> CoreResult<QimTickStats> {
+        let mut scratch = QimStepScratch::default();
+        self.qim_step_with_scratch(s, dt, offers, &mut scratch, emit)
+    }
+
+    /// Zero-allocation SoA scratch implementation of `qim_step` (Theorems R05.1–R05.2).
+    /// Bit-identical to `qim_step` across all laws, clocks, and admission modes.
+    pub(crate) fn qim_step_with_scratch(
+        &self,
+        s: &mut QimRoadState,
+        dt: f64,
+        offers: Vec<QimAtom>,
+        scratch: &mut QimStepScratch,
+        emit: &mut dyn FnMut(QimEvent),
+    ) -> CoreResult<QimTickStats> {
         if self.classes.len() > 3 {
             return Err(val("QIM supports at most three vehicle classes (latent array)"));
         }
@@ -767,12 +810,33 @@ impl V1Road {
                 return Err(val("interval crosses a closure boundary"));
             }
         }
-        for &(cycle, green, offset) in self.signals.iter().flatten() {
-            for phase in [0., green] {
-                let edge = offset + phase + (((t - offset - phase) / cycle).floor() + 1.) * cycle;
-                if if s.clock_events { t < edge && edge < end } else { t + 1e-10 < edge && edge < end - 1e-10 } {
-                    return Err(val("interval crosses a signal boundary"));
+        let sig_hit = scratch.sig_cache_valid
+            && scratch.sig_cache_clock == s.clock_events
+            && t >= scratch.sig_cache_t
+            && end <= scratch.sig_cache_min_edge - 1e-9;
+        if !sig_hit {
+            let mut min_edge = f64::INFINITY;
+            let mut all_finite = true;
+            for &(cycle, green, offset) in self.signals.iter().flatten() {
+                for phase in [0., green] {
+                    let edge = offset + phase + (((t - offset - phase) / cycle).floor() + 1.) * cycle;
+                    if !edge.is_finite() {
+                        all_finite = false;
+                    } else if edge < min_edge {
+                        min_edge = edge;
+                    }
+                    if if s.clock_events { t < edge && edge < end } else { t + 1e-10 < edge && edge < end - 1e-10 } {
+                        return Err(val("interval crosses a signal boundary"));
+                    }
                 }
+            }
+            if all_finite {
+                scratch.sig_cache_valid = true;
+                scratch.sig_cache_clock = s.clock_events;
+                scratch.sig_cache_t = t;
+                scratch.sig_cache_min_edge = min_edge;
+            } else {
+                scratch.sig_cache_valid = false;
             }
         }
         if s.source_causal { self.qim_prepare_causal(s, dt)?; }
@@ -802,22 +866,27 @@ impl V1Road {
             }
         }
         let n = self.groups.len();
-        let factor: Vec<f64> = (0..n).map(|i| self.factor(i, t + dt / 2.)).collect();
-        let receive: Vec<f64> = (0..n).map(|i| self.groups[i][2] * factor[i] * scale).collect();
-        // At zero duration this is instantaneous receiving eligibility, not a service
-        // budget. Settlement commits a passage/debt but never repays positive service.
-        let mut free: Vec<f64> = receive.iter().map(|r| if settle { *r } else { r * dt }).collect();
+        scratch.factor.resize(n, 1.0);
+        if self.windows.is_empty() {
+            scratch.factor.fill(1.0);
+        } else {
+            let mid = t + dt / 2.;
+            for i in 0..n {
+                scratch.factor[i] = self.factor(i, mid);
+            }
+        }
+        scratch.receive.resize(n, 0.0);
+        scratch.free.resize(n, 0.0);
+        for i in 0..n {
+            let r = self.groups[i][2] * scratch.factor[i] * scale;
+            scratch.receive[i] = r;
+            scratch.free[i] = if settle { r } else { r * dt };
+        }
         // Kinematic wave: a hole that reaches the upstream end by the end of this step is
         // available to this step's receiving budget (the LTM receiving function uses
         // N_down(t + dt - L/w)).
         let holes_event = waves && whole && s.holes_event;
         let fair = whole && s.fair_merge;
-        // v4 (`holes_event`): only the holes that reached the upstream end by the step start are
-        // released here. A hole arriving inside the step stays subtracted from the storage and
-        // is released at its own arrival time, an event boundary of the node loop (review 2.1).
-        // v3 released at the step start every hole arriving by the step end, so a vehicle could
-        // cross into storage that had not yet been freed. Holes created inside the step are
-        // released from the next step on (conservative, independent of node order).
         let cutoff = if holes_event { t } else { end };
         if waves {
             for c in s.cells.iter_mut() {
@@ -830,23 +899,28 @@ impl V1Road {
                 }
             }
         }
-        let start_holes: Vec<usize> = if holes_event { s.cells.iter().map(|c| c.holes.len()).collect() } else { Vec::new() };
-        let mut mat_ptr = vec![0usize; if holes_event { n } else { 0 }];
-        // Storage held by vehicles that have started service. Whole-footprint rule: a claim
-        // of the whole footprint on the next cell (head) or on the first cell (source). Legacy
-        // v2 rule: credit x footprint, the share the fluid law would already have moved.
-        let mut reserved = vec![0f64; n];
+        scratch.start_holes.clear();
+        scratch.mat_ptr.clear();
+        if holes_event {
+            scratch.start_holes.reserve(n);
+            for c in &s.cells {
+                scratch.start_holes.push(c.holes.len());
+            }
+            scratch.mat_ptr.resize(n, 0);
+        }
+        scratch.reserved.resize(n, 0.0);
+        scratch.reserved.fill(0.0);
         for c in s.cells.iter() {
             if let Some(a) = c.queue.front() {
                 if whole {
                     if c.head_claim {
                         if let Some(j) = self.qim_dest(ext, a) {
-                            reserved[j] += a.mass * self.qim_footprint(ext, a.tag);
+                            scratch.reserved[j] += a.mass * self.qim_footprint(ext, a.tag);
                         }
                     }
                 } else if c.credit > 0. {
                     if let Some(j) = self.qim_dest(ext, a) {
-                        reserved[j] += c.credit * self.qim_footprint(ext, a.tag);
+                        scratch.reserved[j] += c.credit * self.qim_footprint(ext, a.tag);
                     }
                 }
             }
@@ -855,35 +929,57 @@ impl V1Road {
             if let Some(a) = c.pending.front() {
                 if whole {
                     if c.pending_claim {
-                        reserved[i] += a.mass * self.qim_footprint(ext, a.tag);
+                        scratch.reserved[i] += a.mass * self.qim_footprint(ext, a.tag);
                     }
                 } else if c.pending_credit > 0. {
-                    reserved[i] += c.pending_credit * self.qim_footprint(ext, a.tag);
+                    scratch.reserved[i] += c.pending_credit * self.qim_footprint(ext, a.tag);
                 }
             }
         }
-        let mut space: Vec<f64> = (0..n)
-            .map(|i| {
-                let occ = sum(s.cells[i].queue.iter().map(|a| a.mass * self.qim_footprint(ext, a.tag)));
-                let holes = if waves { sum(s.cells[i].holes.iter().map(|h| h.1)) } else { 0. };
-                (self.qim_storage(s, i) - occ - reserved[i] - holes).max(0.)
-            })
-            .collect();
+        scratch.space.resize(n, 0.0);
+        for i in 0..n {
+            let c = &s.cells[i];
+            let occ = if c.queue.is_empty() {
+                0.0
+            } else {
+                sum(c.queue.iter().map(|a| a.mass * self.qim_footprint(ext, a.tag)))
+            };
+            let holes = if !waves || c.holes.is_empty() {
+                0.0
+            } else {
+                sum(c.holes.iter().map(|h| h.1))
+            };
+            scratch.space[i] = (self.qim_storage(s, i) - occ - scratch.reserved[i] - holes).max(0.);
+        }
         // v4 event-time sources: storage profile and residual receiving rate of every cell,
         // recorded while the node loop runs (crossings into the cell, node service rates).
-        let space_start: Vec<f64> = if source_event { space.clone() } else { Vec::new() };
-        let mut cross_in: Vec<Vec<(f64, f64)>> = if source_event { vec![Vec::new(); n] } else { Vec::new() };
-        let mut use_ev: Vec<Vec<(f64, f64, f64)>> = if source_event { vec![Vec::new(); n] } else { Vec::new() };
+        if source_event {
+            scratch.space_start.clear();
+            scratch.space_start.extend_from_slice(&scratch.space[..n]);
+            if scratch.cross_in.len() < n {
+                scratch.cross_in.resize_with(n, Vec::new);
+            }
+            if scratch.use_ev.len() < n {
+                scratch.use_ev.resize_with(n, Vec::new);
+            }
+            for i in 0..n {
+                if !scratch.cross_in[i].is_empty() { scratch.cross_in[i].clear(); }
+                if !scratch.use_ev[i].is_empty() { scratch.use_ev[i].clear(); }
+            }
+        }
         // Motion of every cell from the old state; ready times of the atoms that can
         // reach the downstream end inside this step. Atoms are ordered by target.
-        let mut motions = Vec::with_capacity(n);
-        let mut ready: Vec<Vec<f64>> = Vec::with_capacity(n);
         let bulk = s.law == QimLaw::V03Bulk;
+        let mut motions: Vec<(Motion, f64)> = if bulk { Vec::with_capacity(n) } else { Vec::new() };
+        if scratch.ready.len() < n {
+            scratch.ready.resize_with(n, Vec::new);
+        }
         for i in 0..n {
+            let r = &mut scratch.ready[i];
+            if !r.is_empty() { r.clear(); }
             let c = &s.cells[i];
             if !bulk {
                 // Queue laws: absolute ready times stored in `target`, FIFO-monotone.
-                let mut r = Vec::new();
                 for a in &c.queue {
                     let off = a.target - t;
                     if off <= dt + 1e-10 {
@@ -892,17 +988,10 @@ impl V1Road {
                         break;
                     }
                 }
-                ready.push(r);
-                let idle = Motion {
-                    dx: 0., speed: 0., v0: 0., target: 0., tau: 1., accel: 1., brake: 1.,
-                    latent: BTreeMap::new(), initial: BTreeMap::new(), hazards: BTreeMap::new(),
-                };
-                motions.push((idle, 0.));
                 continue;
             }
-            let m = self.qim_motion_ext(ext, i, c, dt, factor[i])?;
+            let m = self.qim_motion_ext(ext, i, c, dt, scratch.factor[i])?;
             let distance = sum(c.queue.iter().map(|a| a.mass * m.dx.min((a.target - c.x).max(0.))));
-            let mut r = Vec::new();
             let mut cached: Option<(u64, f64)> = None;
             for a in &c.queue {
                 let d = a.target - c.x;
@@ -922,7 +1011,6 @@ impl V1Road {
                     break;
                 }
             }
-            ready.push(r);
             motions.push((m, distance));
         }
         for i in 0..n {
@@ -944,7 +1032,6 @@ impl V1Road {
         let weighted = source_event && s.source_weighted;
         let causal = source_event && s.source_causal;
         let joined = weighted || causal;
-        let mut node_srcs: Vec<Vec<usize>> = Vec::new();
         if joined {
             let total = self.routes.len() + ext.len();
             if s.up_node.len() != n {
@@ -967,17 +1054,49 @@ impl V1Road {
                 }
                 s.up_routes = total;
             }
-            node_srcs = vec![Vec::new(); self.incoming.len()];
+            let nnodes = self.incoming.len();
+            if scratch.node_srcs.len() < nnodes {
+                scratch.node_srcs.resize_with(nnodes, Vec::new);
+            }
+            for v in &mut scratch.node_srcs[..nnodes] {
+                if !v.is_empty() { v.clear(); }
+            }
             for i in 0..n {
                 let u = s.up_node[i];
                 if u != usize::MAX && (!s.cells[i].pending.is_empty() || s.cells[i].source_busy(anchors)) {
-                    node_srcs[u].push(i);
+                    scratch.node_srcs[u].push(i);
                 }
             }
         }
         // Node service: event-driven within the step, indivisible vehicles.
-        let mut position = vec![0usize; n];
-        let mut incoming: Vec<Vec<(QimAtom, (f64, f64))>> = vec![Vec::new(); n];
+        scratch.position.resize(n, 0);
+        scratch.position.fill(0);
+        if scratch.incoming.len() < n {
+            scratch.incoming.resize_with(n, Vec::new);
+        }
+        for v in &mut scratch.incoming[..n] {
+            if !v.is_empty() { v.clear(); }
+        }
+        let QimStepScratch {
+            ref factor,
+            ref receive,
+            ref mut free,
+            ref start_holes,
+            ref mut mat_ptr,
+            ref mut space,
+            ref space_start,
+            ref mut position,
+            ref ready,
+            ref mut cross_in,
+            ref mut use_ev,
+            ref mut incoming,
+            ref node_srcs,
+            ref mut cands,
+            ref mut el,
+            ref mut fair_out,
+            ref mut future,
+            ..
+        } = *scratch;
         let (mut sink, mut exit1, mut hold) = (0., 0., 0.);
         let send_of = |i: usize| self.groups[i][3] * factor[i] * scale * if self.green(i, t + dt / 2.) { 1. } else { 0. };
         if whole {
@@ -1015,7 +1134,7 @@ impl V1Road {
                     if iterations > 4_000_000 {
                         return Err(budget("QIM node event bound (4e6) exceeded"));
                     }
-                    let mut cands: Vec<(f64, usize)> = Vec::new();
+                    cands.clear();
                     for &i in inc {
                         let c = &s.cells[i];
                         let p = position[i];
@@ -1049,12 +1168,12 @@ impl V1Road {
                         };
                         cands.sort_by(|x, y| (x.1 >= n).cmp(&(y.1 >= n))
                             .then_with(|| rank(x.1).total_cmp(&rank(y.1))).then(x.1.cmp(&y.1)));
-                    } else {
+                    } else if cands.len() > 1 {
                         cands.sort_by(|x, y| x.0.total_cmp(&y.0).then(x.1.cmp(&y.1)));
                     }
                     // v4: holes of the candidates' destinations that have arrived by now.
                     if holes_event {
-                        for &(_, i) in &cands {
+                        for &(_, i) in cands.iter() {
                             if i >= n {
                                 let j = i - n;
                                 space[j] += qim_mature_until(&s.cells[j].holes, start_holes[j], &mut mat_ptr[j], now, s.clock_events);
@@ -1066,16 +1185,10 @@ impl V1Road {
                             }
                         }
                     }
-                    // v4 contested storage (review 2.2). When two or more eligible approaches of
-                    // this node compete for one receiving cell that cannot hold all their
-                    // footprints, the storage goes to them by sequential apportionment with the
-                    // node model's weights (groups[i][5], the progressive-filling weights of
-                    // `rates`): the eligible approach with the largest entitlement that fits
-                    // crosses, every contender gains its weight share of that crossing, the
-                    // winner pays one vehicle. Without contention the order is unchanged.
-                    let cands: Vec<(f64, usize)> = if fair && cands.len() >= 2 {
-                        let mut el: Vec<(f64, usize, usize, f64)> = Vec::new();
-                        for &(r, i) in &cands {
+                    // v4 contested storage (review 2.2).
+                    if fair && cands.len() >= 2 {
+                        el.clear();
+                        for &(r, i) in cands.iter() {
                             if i >= n {
                                 if causal { continue; } // Sources do not change road storage weights.
                                 let j = i - n;
@@ -1104,13 +1217,11 @@ impl V1Road {
                             .filter(|(&j, ks)| ks.len() >= 2 && sum(ks.iter().map(|&k| el[k].3)) > space[j] + QIM_SPACE_EPS)
                             .map(|(&j, _)| j)
                             .collect();
-                        if contested.is_empty() {
-                            cands
-                        } else {
-                            let mut out: Vec<(f64, usize)> = Vec::with_capacity(cands.len());
+                        if !contested.is_empty() {
+                            fair_out.clear();
                             let mut emitted: Vec<usize> = Vec::new();
-                            for &(r, i) in &cands {
-                                if causal && i >= n { out.push((r, i)); continue; }
+                            for &(r, i) in cands.iter() {
+                                if causal && i >= n { fair_out.push((r, i)); continue; }
                                 let dest = if i >= n { Some(i - n) } else { self.qim_dest(ext, &s.cells[i].queue[position[i]]) };
                                 match dest {
                                     Some(j) if contested.contains(&j) => {
@@ -1152,21 +1263,19 @@ impl V1Road {
                                             } else {
                                                 s.cells[wk].share -= 1.;
                                             }
-                                            out.push((el[ks[m]].0, el[ks[m]].1));
+                                            fair_out.push((el[ks[m]].0, el[ks[m]].1));
                                         }
                                     }
-                                    _ => out.push((r, i)),
+                                    _ => fair_out.push((r, i)),
                                 }
                             }
-                            out
+                            std::mem::swap(cands, fair_out);
                         }
-                    } else {
-                        cands
-                    };
+                    }
                     // Cached once after all current road crossings; source admissions cannot
                     // change road debt. Reused for the service interval below.
                     let mut causal_road_rates: Option<BTreeMap<usize, f64>> = None;
-                    for (r, i) in cands {
+                    for &(r, i) in cands.iter() {
                         if i >= n {
                             // Weighted source admission at the loop instant: receiving budget and
                             // whole-footprint residual storage of its cell, then one passage owed.
@@ -1263,7 +1372,7 @@ impl V1Road {
                     if settle { break; }
                     // Service of the outstanding debts at the original node allocation rates.
                     let mut beta: BTreeMap<usize, BTreeMap<usize, f64>> = BTreeMap::new();
-                    let mut future: Vec<f64> = Vec::new();
+                    future.clear();
                     for &i in inc {
                         let c = &s.cells[i];
                         if c.road_busy(anchors) {
@@ -1370,7 +1479,7 @@ impl V1Road {
                         .collect();
                     let mut h = if anchors { end - now } else { dt - cursor };
                     let mut anchor_next = end;
-                    for &x in &future {
+                    for &x in future.iter() {
                         let remaining = if anchors { x - now } else { x - cursor };
                         if remaining > 0. && remaining < h {
                             h = remaining;
@@ -1698,11 +1807,11 @@ impl V1Road {
                     }
                     continue;
                 }
-                let mut uses = std::mem::take(&mut use_ev[i]);
+                let uses = &mut use_ev[i];
                 uses.sort_by(|x, y| x.0.total_cmp(&y.0));
                 let mut segs: Vec<(f64, f64, f64)> = Vec::new();
                 let mut x0 = 0f64;
-                for (a, b, r) in uses {
+                for &(a, b, r) in uses.iter() {
                     if a > x0 + if s.clock_events { 0. } else { 1e-15 } {
                         segs.push((x0, a, receive[i]));
                     }
@@ -1712,7 +1821,7 @@ impl V1Road {
                 if x0 < dt {
                     segs.push((x0, dt, receive[i]));
                 }
-                let mut ev: Vec<(f64, f64)> = std::mem::take(&mut cross_in[i]).into_iter().map(|(tt, fp)| (tt, -fp)).collect();
+                let mut ev: Vec<(f64, f64)> = cross_in[i].iter().map(|&(tt, fp)| (tt, -fp)).collect();
                 if holes_event {
                     let h = &s.cells[i].holes;
                     for k in 0..start_holes[i] {
@@ -1891,18 +2000,16 @@ impl V1Road {
             if incoming[i].is_empty() {
                 continue;
             }
-            let rows = std::mem::take(&mut incoming[i]);
             if !bulk {
                 // qim-road-v1: an atom enters the downstream lane group at the instant its
                 // service completed (`enter`), not at the end of the step. Each lane group is
                 // fed by one node whose events are processed in time order, and admissions
                 // carry the step end, so `rows` is already ordered by `enter`; the stable sort
                 // only guards that invariant.
-                let mut rows = rows;
-                rows.sort_by(|x, y| x.0.enter.total_cmp(&y.0.enter));
+                incoming[i].sort_by(|x, y| x.0.enter.total_cmp(&y.0.enter));
                 let mut last = s.cells[i].queue.back().map(|a| a.target).unwrap_or(f64::NEG_INFINITY);
                 let mut added = 0.;
-                for (mut a, m) in rows {
+                for (mut a, m) in incoming[i].drain(..) {
                     let k = self.qim_class(ext, &a);
                     let free = if let Some(marks) = &mut s.adaptive_free {
                         let passage = self.qim_free_passage(i, k, m.0)?;
@@ -1926,18 +2033,19 @@ impl V1Road {
             }
             let c = &mut s.cells[i];
             let old = sum(c.queue.iter().map(|a| a.mass));
-            let weighted_speed = sum(rows.iter().map(|(a, m)| a.mass * m.0));
+            let weighted_speed = sum(incoming[i].iter().map(|(a, m)| a.mass * m.0));
             let mut byclass: BTreeMap<usize, ClassMoments> = BTreeMap::new();
             for a in &c.queue {
                 let k = self.qim_class(ext, a);
                 byclass.entry(k).or_default().add(a.mass, c.latent[k].unwrap_or(self.classes[k][7]));
             }
-            for (a, m) in &rows {
+            for (a, m) in incoming[i].iter() {
                 let k = self.qim_class(ext, a);
                 byclass.entry(k).or_default().add(a.mass, m.1);
             }
-            let added = sum(rows.iter().map(|(a, _)| a.mass));
+            let added = sum(incoming[i].iter().map(|(a, _)| a.mass));
             if added == 0. {
+                incoming[i].clear();
                 continue;
             }
             c.speed = (old * c.speed + weighted_speed) / (old + added);
@@ -1946,7 +2054,7 @@ impl V1Road {
                 c.latent[k] = Some(v.mean());
             }
             let target = c.x + self.groups[i][0];
-            for (mut a, _) in rows {
+            for (mut a, _) in incoming[i].drain(..) {
                 a.target = target;
                 c.queue.push_back(a);
             }
@@ -4623,6 +4731,97 @@ fn nodewait_anchor_inert_cut_case(anchors: bool) {
         let mut incompatible = nodewait_anchor_config();
         incompatible.clock_events = false;
         assert!(road.qim_blank_config(t,&incompatible).is_err());
+    }
+
+    #[test]
+    fn q06_scratch_reuse_and_signal_cache_bit_identity() {
+        // 3-link merge into link 2 with signal (cycle=30, green=15, offset=5) and closure window
+        let road = V1Road::new_shared_routes(
+            "q06-scratch-parity".into(),
+            1.25,
+            vec![
+                vec![120., 12., 0.8, 0.8, 30., 1.0],
+                vec![120., 12., 0.8, 0.8, 30., 1.5],
+                vec![150., 12., 0.8, 0.8, 25., 1.0],
+            ],
+            vec![Some((30., 15., 5.)), Some((30., 15., 20.)), None],
+            vec![vec![0, 2], vec![1, 2]],
+            vec![(0, 0), (1, 0)],
+            vec![car_class()],
+            vec![vec![0, 1], vec![2]],
+            vec![(2, 60., 75., 0.25)],
+            10_000_000,
+            Some(10_000_000),
+            true,
+        )
+        .unwrap();
+        let cfg = QimConfig {
+            law: QimLaw::KinematicWave,
+            admission: QimAdmission::WholeFootprint,
+            wave_speed: 5.0,
+            scale: 1.0,
+            extra_routes: Arc::new(Vec::new()),
+            holes_event: true,
+            source_event: true,
+            fair_merge: true,
+            admit_offer: true,
+            wait_from_offer: true,
+            source_weighted: false,
+            source_causal: false,
+            clock_events: false,
+            clock_anchors: false,
+        };
+        let mut s_fresh = road.qim_blank_config(0., &cfg).unwrap();
+        let mut s_reuse = road.qim_blank_config(0., &cfg).unwrap();
+        let mut scratch = QimStepScratch::default();
+        let mut next_id = 1u32;
+        for step in 0..120usize {
+            let t = step as f64 * 1.25;
+            let mut offers = Vec::new();
+            if step < 80 {
+                for tag in 0..2u32 {
+                    offers.push(QimAtom {
+                        id: next_id,
+                        tag,
+                        offset: 0,
+                        mass: 1.0,
+                        birth: t,
+                        target: t,
+                        enter: t,
+                    });
+                    next_id += 1;
+                }
+            }
+            let mut ev_f = Vec::new();
+            let mut ev_r = Vec::new();
+            let st_f = road.qim_step(&mut s_fresh, 1.25, offers.clone(), &mut |e| ev_f.push(e)).unwrap();
+            let st_r = road.qim_step_with_scratch(&mut s_reuse, 1.25, offers, &mut scratch, &mut |e| ev_r.push(e)).unwrap();
+            assert_eq!(st_f.transfers, st_r.transfers, "transfers step {step}");
+            assert_eq!(st_f.sinks, st_r.sinks, "sinks step {step}");
+            assert_eq!(st_f.admissions, st_r.admissions, "admissions step {step}");
+            assert_eq!(ev_f.len(), ev_r.len(), "events len step {step}");
+            for (a, b) in ev_f.iter().zip(ev_r.iter()) {
+                assert_eq!(a.atom.id, b.atom.id);
+                assert_eq!(a.from, b.from);
+                assert_eq!(a.to, b.to);
+                assert_eq!(a.start.to_bits(), b.start.to_bits());
+                assert_eq!(a.end.to_bits(), b.end.to_bits());
+            }
+            assert_eq!(s_fresh.t.to_bits(), s_reuse.t.to_bits());
+            assert_eq!(s_fresh.totals.map(f64::to_bits), s_reuse.totals.map(f64::to_bits));
+            assert_eq!(s_fresh.ledger[0].map(f64::to_bits), s_reuse.ledger[0].map(f64::to_bits));
+            for i in 0..3 {
+                assert_eq!(s_fresh.cells[i].queue.len(), s_reuse.cells[i].queue.len());
+                assert_eq!(s_fresh.cells[i].holes.len(), s_reuse.cells[i].holes.len());
+                assert_eq!(s_fresh.cells[i].debt.to_bits(), s_reuse.cells[i].debt.to_bits());
+                assert_eq!(s_fresh.cells[i].share.to_bits(), s_reuse.cells[i].share.to_bits());
+            }
+        }
+        // Signal boundary crossing rejection must also match identically with warm cache
+        let mut s_err = road.qim_blank_config(0., &cfg).unwrap();
+        let err_f = road.qim_step(&mut s_err.clone(), 10.0, vec![], &mut |_| {});
+        let err_r = road.qim_step_with_scratch(&mut s_err, 10.0, vec![], &mut scratch, &mut |_| {});
+        assert!(err_f.is_err() && err_r.is_err(), "signal boundary crossing must fail identically");
     }
 
 }
