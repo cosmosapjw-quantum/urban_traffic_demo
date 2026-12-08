@@ -688,6 +688,88 @@ fn r07_strip_aspect_folding_and_stem_kink_theorem() {
     assert!(mean_theta >= 3.0 - 1e-12 && mean_theta >= beta - 1e-12);
 }
 
+#[test]
+fn r08_multimodal_coverage_and_streaming_stock_conservation() {
+    // Theorem R08.1: multi-source walk Dijkstra partition into reachable vs bridge-isolated vs far
+    // Nodes 0-1 (west bank, stop at 0), bridge 1-2 (excluded in G_W), nodes 2-3 (east bank, no stop)
+    let run_ms_dijkstra = |n: usize, edges: &[(usize, usize, f64)], stops: &[usize]| -> Vec<f64> {
+        use std::cmp::Reverse;
+        use std::collections::BinaryHeap;
+        let mut adj = vec![Vec::new(); n];
+        for &(u, v, w) in edges {
+            adj[u].push((v, w));
+            adj[v].push((u, w));
+        }
+        let mut dist = vec![f64::INFINITY; n];
+        let mut h = BinaryHeap::new();
+        for &s in stops {
+            dist[s] = 0.0;
+            h.push(Reverse((0.0f64.to_bits(), s)));
+        }
+        while let Some(Reverse((kb, u))) = h.pop() {
+            let d = f64::from_bits(kb);
+            if d > dist[u] { continue; }
+            for &(v, w) in &adj[u] {
+                if d + w < dist[v] {
+                    dist[v] = d + w;
+                    h.push(Reverse(((d + w).to_bits(), v)));
+                }
+            }
+        }
+        dist
+    };
+    let urban_edges = vec![(0, 1, 200.0), (2, 3, 200.0), (3, 4, 1500.0)];
+    let mut with_bridges = urban_edges.clone();
+    with_bridges.push((1, 2, 150.0));
+    let d_urban = run_ms_dijkstra(5, &urban_edges, &[0]);
+    let d_bridge = run_ms_dijkstra(5, &with_bridges, &[0]);
+    // Node 2 & 3: unreachable without urban bridge, reachable (<= 900 s) with urban bridge
+    assert!(d_urban[2] > 900.0 && d_bridge[2] <= 900.0);
+    assert!(d_urban[3] > 900.0 && d_bridge[3] <= 900.0);
+    // Node 4: beyond 900 s even with urban bridges
+    assert!(d_urban[4] > 900.0 && d_bridge[4] > 900.0);
+
+    // Theorem R08.2: O(N + 288) bucketed prefix sum equals O(288 * N) direct scan
+    // including exact multiples of 300 s, t = 0, exit = offered, and NaN (gridlocked) exits!
+    let trips: Vec<(f64, Option<f64>)> = vec![
+        (0.0, Some(0.0)),
+        (0.0, Some(300.0)),
+        (299.9999, Some(300.0)),
+        (300.0, Some(300.0001)),
+        (300.0, Some(600.0)),
+        (600.0, None),        // gridlocked / unfinished
+        (25200.0, None),      // stuck from morning peak
+        (86399.5, Some(86400.0)),
+        (86400.0, Some(86500.0)),
+        (86400.1, Some(86500.0)),
+    ];
+    const K: usize = 288;
+    let mut de = vec![0usize; K + 1];
+    let mut dl = vec![0usize; K + 1];
+    for &(o, x) in &trips {
+        let bo = (o / 300.0).ceil().max(1.0) as usize;
+        if bo <= K { de[bo] += 1; }
+        if let Some(ex) = x {
+            assert!(ex >= o);
+            let bx = (ex / 300.0).ceil().max(1.0) as usize;
+            if bx <= K { dl[bx] += 1; }
+        }
+    }
+    let (mut e_acc, mut l_acc) = (0usize, 0usize);
+    for k in 1..=K {
+        let t = (k * 300) as f64;
+        e_acc += de[k];
+        l_acc += dl[k];
+        let e_ref = trips.iter().filter(|&&(o, _)| o <= t).count();
+        let l_ref = trips.iter().filter(|&&(_, x)| x.is_some_and(|ex| ex <= t)).count();
+        let r_ref = trips.iter().filter(|&&(o, x)| o <= t && x.map_or(true, |ex| t < ex)).count();
+        assert_eq!(e_acc, e_ref, "entered mismatch at t={t}");
+        assert_eq!(l_acc, l_ref, "left mismatch at t={t}");
+        assert_eq!(e_acc - l_acc, r_ref, "on_road mismatch at t={t}");
+    }
+}
+
+
 
 
 
