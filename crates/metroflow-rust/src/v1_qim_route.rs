@@ -105,6 +105,7 @@ pub(crate) struct QimRouter {
     seen: Vec<u32>,
     done: Vec<u32>,
     ban: Vec<u32>,
+    heap: BinaryHeap<Reverse<(u64, u32)>>,
     sid: u32,
 }
 
@@ -210,8 +211,37 @@ impl QimRouter {
             seen: vec![0; n],
             done: vec![0; n],
             ban: vec![0; nn],
+            heap: BinaryHeap::new(),
             sid: 0,
         })
+    }
+    /// Read-only graph clone with fresh scratch buffers for parallel multi-origin observers.
+    pub(crate) fn clone_for_observer(&self) -> Self {
+        let n = self.free.len();
+        let nn = self.ban.len();
+        Self {
+            tail: self.tail.clone(),
+            head: self.head.clone(),
+            succ: self.succ.clone(),
+            free: self.free.clone(),
+            send: self.send.clone(),
+            share: self.share.clone(),
+            windows: self.windows.clone(),
+            nodes: Vec::new(),
+            length: self.length.clone(),
+            vlink: self.vlink.clone(),
+            vclass: self.vclass.clone(),
+            recv: self.recv.clone(),
+            storage: self.storage.clone(),
+            footprint: self.footprint.clone(),
+            dist: vec![0.; n],
+            pred: vec![u32::MAX; n],
+            seen: vec![0; n],
+            done: vec![0; n],
+            ban: vec![0; nn],
+            heap: BinaryHeap::new(),
+            sid: 0,
+        }
     }
     pub(crate) fn cells(&self) -> usize {
         self.free.len()
@@ -295,10 +325,10 @@ impl QimRouter {
         self.dist[start] = a0;
         self.pred[start] = u32::MAX;
         self.seen[start] = sid;
-        let mut heap: BinaryHeap<Reverse<(u64, u32)>> = BinaryHeap::new();
-        heap.push(Reverse((a0.to_bits(), start as u32)));
+        self.heap.clear();
+        self.heap.push(Reverse((a0.to_bits(), start as u32)));
         let mut settled = 0usize;
-        while let Some(Reverse((k, u))) = heap.pop() {
+        while let Some(Reverse((k, u))) = self.heap.pop() {
             let u = u as usize;
             if self.done[u] == sid {
                 continue;
@@ -329,7 +359,7 @@ impl QimRouter {
                     self.seen[c] = sid;
                     self.dist[c] = a;
                     self.pred[c] = u as u32;
-                    heap.push(Reverse((a.to_bits(), c as u32)));
+                    self.heap.push(Reverse((a.to_bits(), c as u32)));
                 }
             }
         }
@@ -663,13 +693,41 @@ impl<'a> QimEngine<'a> {
             if physical && r.od_times[r.od_next] != t {
                 return Err(bad("QIM routing OD observer skipped its physical boundary"));
             }
-            let free = router.free.clone();
-            for &o in &r.od_origins {
-                let now = router.one_to_all(&r.cost, o, t);
-                let ff = router.one_to_all(&free, o, t);
-                for &d in &r.od_dests {
-                    if now[d].is_finite() {
-                        r.od_rows.push((t, o as u32, d as u32, now[d] as f32, ff[d] as f32));
+            if r.od_origins.len() > 1 {
+                use rayon::prelude::*;
+                let cost = &r.cost;
+                let free = &router.free;
+                let od_dests = &r.od_dests;
+                let chunks: Vec<Vec<(f64, u32, u32, f32, f32)>> = r
+                    .od_origins
+                    .par_iter()
+                    .map_init(
+                        || router.clone_for_observer(),
+                        |rt, &o| {
+                            let now = rt.one_to_all(cost, o, t);
+                            let ff = rt.one_to_all(free, o, t);
+                            let mut out = Vec::new();
+                            for &d in od_dests {
+                                if now[d].is_finite() {
+                                    out.push((t, o as u32, d as u32, now[d] as f32, ff[d] as f32));
+                                }
+                            }
+                            out
+                        },
+                    )
+                    .collect();
+                for chunk in chunks {
+                    r.od_rows.extend(chunk);
+                }
+            } else {
+                let free = router.free.clone();
+                for &o in &r.od_origins {
+                    let now = router.one_to_all(&r.cost, o, t);
+                    let ff = router.one_to_all(&free, o, t);
+                    for &d in &r.od_dests {
+                        if now[d].is_finite() {
+                            r.od_rows.push((t, o as u32, d as u32, now[d] as f32, ff[d] as f32));
+                        }
                     }
                 }
             }
@@ -719,19 +777,21 @@ impl<'a> QimEngine<'a> {
     /// Departure choice of car trip `id` offered at `te`; may change its route tag.
     pub(crate) fn route_departure(&mut self, id: u32, te: f64) {
         let tag = self.vtrips[id as usize].tag;
-        let ext = self.road_state.extra_routes.clone();
-        let path = self.road.qim_path_ext(&ext, tag).to_vec();
-        let class = self.road.qim_class_ext(&ext, tag);
-        drop(ext);
         let (Some(r), Some(router)) = (self.route.as_mut(), self.router.as_mut()) else { return };
         r.counters[9] += 1;
-        if path.len() < 2 {
-            return;
-        }
-        let (cur, delay) = router.path_cost(&r.cost, &r.delay, &path, te);
-        if delay < r.spec.abs_gain {
-            return;
-        }
+        // Theorem R04.2: zero-alloc borrowed-slice early-exit gate before copying path.
+        let (cur, delay, class, path) = {
+            let path_slice = self.road.qim_path_ext(&self.road_state.extra_routes, tag);
+            if path_slice.len() < 2 {
+                return;
+            }
+            let (cur, delay) = router.path_cost(&r.cost, &r.delay, path_slice, te);
+            if delay < r.spec.abs_gain {
+                return;
+            }
+            let class = self.road.qim_class_ext(&self.road_state.extra_routes, tag);
+            (cur, delay, class, path_slice.to_vec())
+        };
         r.counters[1] += 1;
         let need = (r.spec.rel_gain * cur).max(r.spec.abs_gain);
         let information_t = r.last_update;
@@ -780,11 +840,11 @@ impl<'a> QimEngine<'a> {
     /// entered a link during the step; switches are applied to the atoms in their new cells.
     pub(crate) fn route_after_step(&mut self, moves: &[QimEvent]) -> CoreResult<()> {
         {
-            let ext = self.road_state.extra_routes.clone();
+            let ext = &self.road_state.extra_routes;
             let (Some(r), Some(router)) = (self.route.as_mut(), self.router.as_ref()) else { return Ok(()) };
             for e in moves {
                 let i = e.from as usize;
-                let k = self.road.qim_class_ext(&ext, e.atom.tag);
+                let k = self.road.qim_class_ext(ext, e.atom.tag);
                 let free = if r.adaptive.is_some(){
                     *self.road_state.adaptive_passages.get(&e.atom.id).ok_or_else(||bad("missing measured passage"))?
                 }else{router.free_time(i,k)};
@@ -823,19 +883,21 @@ impl<'a> QimEngine<'a> {
                 }
             }
             let tag = e.atom.tag;
-            let ext = self.road_state.extra_routes.clone();
-            let path = self.road.qim_path_ext(&ext, tag).to_vec();
-            let class = self.road.qim_class_ext(&ext, tag);
-            drop(ext);
             let k = e.atom.offset as usize + 1;
-            if k + 1 >= path.len() || path[k] != j {
-                continue;
-            }
+            let (cur, class, path) = {
+                let path_slice = self.road.qim_path_ext(&self.road_state.extra_routes, tag);
+                if k + 1 >= path_slice.len() || path_slice[k] != j {
+                    continue;
+                }
+                let (r, router) = (self.route.as_mut().unwrap(), self.router.as_mut().unwrap());
+                let (cur, delay) = router.path_cost(&r.cost, &r.delay, &path_slice[k..], tau);
+                if delay < r.spec.abs_gain {
+                    continue;
+                }
+                let class = self.road.qim_class_ext(&self.road_state.extra_routes, tag);
+                (cur, class, path_slice.to_vec())
+            };
             let (r, router) = (self.route.as_mut().unwrap(), self.router.as_mut().unwrap());
-            let (cur, delay) = router.path_cost(&r.cost, &r.delay, &path[k..], tau);
-            if delay < r.spec.abs_gain {
-                continue;
-            }
             r.counters[3] += 1;
             let need = (r.spec.rel_gain * cur).max(r.spec.abs_gain);
             let banned: Vec<u32> = path[..=k].iter().map(|&c| router.tail[c]).collect();
@@ -1289,6 +1351,34 @@ mod tests {
         assert_eq!(s.canonical(), "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on");
         let bad = RoutingSpec { abs_gain: 0., ..RoutingSpec::default() };
         assert!(!bad.valid());
+    }
+
+    #[test]
+    fn q06_heap_reuse_and_parallel_observer_bit_identity() {
+        use rayon::prelude::*;
+        let mut x = router(serde_json::json!([[2, 1010.0, 1100.0, 0.0]]));
+        let free = x.free.clone();
+        // Repeated td_path calls reusing persistent heap (including early target return & bound abort)
+        let r1 = x.td_path(&free, 0, 4, 985., &[], f64::INFINITY);
+        let r2 = x.td_path(&free, 0, 4, 985., &[], 10.0); // aborted by bound
+        let r3 = x.td_path(&free, 0, 4, 985., &[], f64::INFINITY);
+        assert_eq!(r1, r3, "reused heap must produce bit-identical td_path after bound abort");
+        assert!(r2.0.is_none());
+
+        // Parallel clone_for_observer one_to_all vs sequential one_to_all
+        let origins = [0usize, 1, 2, 3, 4];
+        let seq: Vec<Vec<u64>> = origins
+            .iter()
+            .map(|&o| x.one_to_all(&free, o, 985.).into_iter().map(f64::to_bits).collect())
+            .collect();
+        let par: Vec<Vec<u64>> = origins
+            .par_iter()
+            .map_init(
+                || x.clone_for_observer(),
+                |rt, &o| rt.one_to_all(&free, o, 985.).into_iter().map(f64::to_bits).collect(),
+            )
+            .collect();
+        assert_eq!(par, seq, "parallel clone_for_observer one_to_all must be bit-identical");
     }
 }
 

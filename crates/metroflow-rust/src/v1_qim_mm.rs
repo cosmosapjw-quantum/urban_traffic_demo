@@ -1743,10 +1743,41 @@ impl<'a> QimEngine<'a> {
         let mut agg = [[0f64; 3]; 6];
         let mut res_total = 0.;
         let mut rows = Vec::new();
-        for &(o, residents, a_o) in &homes {
-            let t0 = t + a_o;
-            let car_arr: Vec<f64> = match (car_cost.as_ref(), router.as_mut()) {
-                (Some(cost), Some(rt)) => {
+        // Theorem R04.2: parallelize read-only multi-origin car `one_to_all` Dijkstra
+        // across homes via Rayon, then fold aggregates sequentially in exact `homes` order.
+        let car_arrs: Vec<Vec<f64>> = match (car_cost.as_ref(), router.as_ref()) {
+            (Some(cost), Some(rt0)) if homes.len() > 1 => {
+                use rayon::prelude::*;
+                let door_node = &mm.net.door_node;
+                let node_out = &mm.net.node_out;
+                let node_in = &mm.net.node_in;
+                homes
+                    .par_iter()
+                    .map_init(
+                        || rt0.clone_for_observer(),
+                        |rt, &(o, _residents, a_o)| {
+                            let t0 = t + a_o;
+                            let node = door_node[o as usize] as usize;
+                            let mut best = vec![f64::INFINITY; jobs.len()];
+                            for &c in &node_out[node] {
+                                let dist = rt.one_to_all(cost, c as usize, t0);
+                                for (k, j) in jobs.iter().enumerate() {
+                                    let jn = door_node[j.0 as usize] as usize;
+                                    for &ci in &node_in[jn] {
+                                        best[k] = best[k].min(dist[ci as usize]);
+                                    }
+                                }
+                            }
+                            best
+                        },
+                    )
+                    .collect()
+            }
+            (Some(cost), _) => homes
+                .iter()
+                .map(|&(o, _residents, a_o)| {
+                    let t0 = t + a_o;
+                    let rt = router.as_mut().unwrap();
                     let node = mm.net.door_node[o as usize] as usize;
                     let mut best = vec![f64::INFINITY; jobs.len()];
                     for &c in &mm.net.node_out[node] {
@@ -1759,9 +1790,12 @@ impl<'a> QimEngine<'a> {
                         }
                     }
                     best
-                }
-                _ => vec![f64::NAN; jobs.len()],
-            };
+                })
+                .collect(),
+            _ => vec![vec![f64::NAN; jobs.len()]; homes.len()],
+        };
+        for (&(o, residents, a_o), car_arr) in homes.iter().zip(car_arrs.iter()) {
+            let t0 = t + a_o;
             let tr_all = mm.net.transit_all(o, t0, 7200.);
             let mut c = [vec![0f64; jobs.len()], vec![0f64; jobs.len()], vec![0f64; jobs.len()], vec![0f64; jobs.len()], vec![0f64; jobs.len()]];
             for (k, j) in jobs.iter().enumerate() {
