@@ -4,7 +4,6 @@ use crate::{
     atlas_portals, atlas_roads, atlas_zoning,
     core_error::{CoreError, CoreResult},
     frozen_city,
-    terrain_validation::Landscape,
 };
 use serde_json::{json, Value};
 use std::time::Instant;
@@ -78,7 +77,6 @@ pub fn generate(
 /// Ignore representation-only identity and float serialization differences;
 /// every discrete field is exact and each physical numeric field bounded.
 pub fn compare_snapshots(new: &Value, old: &Value) -> CoreResult<Value> {
-    use std::collections::BTreeMap;
     let mut mismatch = vec![];
     let mut numeric = 0usize;
     let mut max_scaled = 0f64;

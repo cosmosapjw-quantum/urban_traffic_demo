@@ -14,9 +14,10 @@ jobs:
       - name: Rust primary build and tests
         run: |
           cargo test --locked --workspace --lib
+          cargo test --locked -p metroflow-rust --tests
           cargo test --locked -p metroflow-control
           cargo build --locked --release --workspace --bins
-          target/release/metroflow plan validate --root .
+          target/release/metroflow plan validate-repo --root .
       - name: Native report and calendar smoke
         run: |
           target/release/metroflow compare-v1-report artifacts/v1_rust_runtime_20261116

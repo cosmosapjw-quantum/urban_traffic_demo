@@ -5,45 +5,72 @@ mod optional_binding;
 use pyo3::exceptions::PyValueError;
 #[cfg(feature="python-extension")]
 use pyo3::prelude::*;
+#[cfg(any(test, feature = "python-extension"))]
 mod agent;
+#[cfg(any(test, feature = "python-extension"))]
 mod common;
+#[cfg(any(test, feature = "python-extension"))]
 mod edge;
+#[cfg(any(test, feature = "python-extension"))]
 mod flow;
+#[cfg(any(test, feature = "python-extension"))]
 mod reroute;
+#[cfg(any(test, feature = "python-extension"))]
+#[allow(dead_code)]
 mod routing;
+#[allow(dead_code)]
 mod v1_routing;
+#[allow(dead_code)]
 mod v1_calendar;
+#[allow(dead_code)]
 mod v1_area;
+#[allow(dead_code)]
 mod v1_road;
+#[allow(dead_code)]
 mod v1_kcmb;
+#[allow(dead_code)]
 mod v1_kcmb_node;
+#[allow(dead_code)]
 mod v1_journey;
+#[allow(dead_code)]
 mod v1_history;
+#[allow(dead_code)]
 mod v1_stage;
+#[allow(dead_code)]
 mod v1_engine;
 #[cfg(feature="akm-research")]
 mod v1_akm;
 #[cfg(feature="akm-research")]
 mod v1_akm_interface;
 #[cfg(feature="akm-research")]
+#[allow(dead_code)]
 pub mod akm_d07;
 #[cfg(feature="akm-research")]
 pub mod akm_d08;
 mod v1_parallel;
 mod v1_trace;
 
+#[cfg(any(test, feature = "python-extension"))]
 use agent::advance_active_agents_batch_impl;
 #[cfg(test)]
 use common::ROUTING_INF_COST;
+#[cfg(feature = "python-extension")]
 use common::{AgentBatchResult, FlowBatchResult};
+#[cfg(any(test, feature = "python-extension"))]
 use edge::evolve_edges_batch_impl;
+#[cfg(any(test, feature = "python-extension"))]
 use flow::compute_baseline_flow_arrays_batch_impl;
+#[cfg(any(test, feature = "python-extension"))]
 use reroute::compute_reroute_decision_batch_impl;
+#[cfg(any(test, feature = "python-extension"))]
 use routing::{
     compute_dynamic_potential_node_costs_impl, compute_greedy_route_candidate_impl,
-    compute_multi_destination_dynamic_potentials_impl, compute_next_link_action_costs_impl,
-    compute_ranked_route_candidates_batch_impl, compute_ranked_route_candidates_impl,
+    compute_next_link_action_costs_impl, compute_ranked_route_candidates_impl,
     compute_route_candidate_metadata_impl, select_route_candidate_index_impl,
+};
+#[cfg(feature = "python-extension")]
+use routing::{
+    compute_multi_destination_dynamic_potentials_impl, compute_ranked_route_candidates_batch_impl,
 };
 
 #[cfg(feature="python-extension")]
@@ -1349,6 +1376,7 @@ pub mod transit_plan;
 mod terrain_validation;
 #[cfg(feature="native-cli")]
 pub mod feedback_audit;
+#[allow(dead_code)]
 pub mod geometry_simd;
 #[cfg(feature="native-cli")]
 mod atlas_seed;
@@ -1363,6 +1391,7 @@ pub mod atlas_generate;
 #[cfg(feature="native-cli")]
 pub mod atlas_morph;
 #[cfg(feature="native-cli")]
+#[allow(dead_code)]
 pub mod atlas_grow;
 #[cfg(feature="native-cli")]
 pub mod atlas_fabric;

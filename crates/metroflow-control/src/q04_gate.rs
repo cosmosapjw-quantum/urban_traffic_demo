@@ -204,8 +204,14 @@ fn consumed_unchanged(g: &Value) -> Result<()> {
     require(!files.is_empty(), "Q04 consumed-file inventory empty")?;
     for (name, expected) in files {
         let p = Path::new(name);
+        let canonical = p.canonicalize().map_err(|e| {
+            format!(
+                "Q04 external raw archive missing or non-canonical ({}): {e}",
+                p.display()
+            )
+        })?;
         require(
-            p.is_absolute() && p.canonicalize().map_err(|e| e.to_string())? == p,
+            p.is_absolute() && canonical == p,
             "Q04 consumed path is not the original canonical file",
         )?;
         pinned(
@@ -248,6 +254,16 @@ pub(super) fn validate(root: &Path, p: &Value) -> Result<()> {
 /// Revalidate the exact retained 1.3 plan after a later presentation revision.
 /// Its original scientific snapshot and every numerical predicate remain unchanged.
 pub(super) fn validate_retained(root: &Path, p: &Value) -> Result<()> {
+    validate_retained_inner(root, p, true)
+}
+
+/// Validate all committed repository-internal Q04 SHA-256 bindings and component
+/// reports without requiring the external host-local Q04 raw archive directory.
+pub(super) fn validate_retained_repo_only(root: &Path, p: &Value) -> Result<()> {
+    validate_retained_inner(root, p, false)
+}
+
+fn validate_retained_inner(root: &Path, p: &Value, check_external_raw: bool) -> Result<()> {
     require(
         p["q04_prior_plan"] == PRIOR_PATH
             && p["q04_prior_plan_sha256"] == PRIOR_SHA
@@ -269,7 +285,9 @@ pub(super) fn validate_retained(root: &Path, p: &Value) -> Result<()> {
     let g = read(&scientific)?;
     scientific_shape(&g)?;
     components_unchanged(root, &g)?;
-    consumed_unchanged(&g)?;
+    if check_external_raw {
+        consumed_unchanged(&g)?;
+    }
     pinned(&scientific, SCIENTIFIC_SHA)?;
     Ok(())
 }

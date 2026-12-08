@@ -33,6 +33,16 @@ pub fn refinement_horizon(version: &str, case: &str) -> u64 {
 }
 
 pub fn validate(root: &Path) -> Result<Value> {
+    validate_inner(root, true)
+}
+
+/// Validate all committed repository-internal plan and evidence SHA-256 chains
+/// without requiring external host-local Q04 raw archive files.
+pub fn validate_repo(root: &Path) -> Result<Value> {
+    validate_inner(root, false)
+}
+
+fn validate_inner(root: &Path, check_external_q04_raw: bool) -> Result<Value> {
     let p = read_json(&root.join(AUTHORITY))?;
     let revised = matches!(
         p["version"].as_str(),
@@ -161,21 +171,55 @@ pub fn validate(root: &Path) -> Result<Value> {
         )?;
         crate::q03_gate::validate_retained(root, &p)?;
     } else if p["version"] == "1.3.0" {
-        q04_gate::validate(root, &p)?;
+        if check_external_q04_raw {
+            q04_gate::validate(root, &p)?;
+        } else {
+            q04_gate::validate_retained_repo_only(root, &p)?;
+        }
     } else if p["version"] == "1.4.0" {
-        q05_gate::validate(root, &p)?;
+        if check_external_q04_raw {
+            q05_gate::validate(root, &p)?;
+        } else {
+            q05_gate::validate_repo_only(root, &p)?;
+        }
     }
     Ok(p)
 }
 
 pub fn command(root: &Path, action: &str) -> Result<Value> {
+    if action == "validate-repo" {
+        let p = validate_repo(root)?;
+        let next = p["nodes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|n| (n["status"] == "READY").then(|| n["id"].clone()))
+            .collect::<Vec<_>>();
+        return Ok(json!({
+            "plan_id": p["plan_id"],
+            "version": p["version"],
+            "status": "REPO_ARTIFACTS_VALIDATED",
+            "scope": "committed_repo_artifacts_only",
+            "external_q04_raw_verified": false,
+            "nodes": p["nodes"].as_array().unwrap().len(),
+            "next": next,
+            "plan_authority": AUTHORITY,
+            "acceptance_status": p["acceptance_status"],
+            "amended_acceptance_status": p["amended_acceptance_status"],
+            "release_accepted": false,
+            "original_v03": "SUPERSEDED_HISTORICAL_BLOCKED",
+            "historical_full_days": "0/9",
+            "historical_refinements": "0/3",
+            "automatic_restart": false,
+        }));
+    }
     let p = validate(root)?;
     if action == "render" {
         return Ok(p);
     }
     require(
         matches!(action, "validate" | "next"),
-        "usage: metroflow plan [validate|next|render] --root REPO",
+        "usage: metroflow plan [validate|validate-repo|next|render] --root REPO",
     )?;
     let next = p["nodes"]
         .as_array()

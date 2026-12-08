@@ -8,9 +8,7 @@
 //! row must be decoded with the SAME table used by push_checked. Moving either
 //! owner preserves all indices; dropping a cell never drops the shared table.
 
-#[cfg(feature="python-extension")]
-use pyo3::prelude::*;
-use crate::core_error::{CoreError,CoreResult};
+use crate::core_error::CoreResult;
 use super::{arithmetic, budget, checkpoint_vec, ChunkedEvents, Mark, PackedTime, Part};
 use std::mem::size_of;
 

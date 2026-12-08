@@ -605,10 +605,10 @@ impl V1Road {
     /// Original `motion` arithmetic with class masses taken from atoms. For any cell
     /// whose packets contain the same multiset of (class, mass) rows this returns a
     /// bit-identical `Motion` (the class reduction is an exactly rounded sum).
-    pub(crate) fn qim_motion(&self, i: usize, c: &QimCell, dt: f64, factor: f64) -> CoreResult<Motion> {
+    fn qim_motion(&self, i: usize, c: &QimCell, dt: f64, factor: f64) -> CoreResult<Motion> {
         self.qim_motion_ext(&[], i, c, dt, factor)
     }
-    pub(crate) fn qim_motion_ext(&self, ext: &[(Vec<usize>, usize)], i: usize, c: &QimCell, dt: f64, factor: f64) -> CoreResult<Motion> {
+    fn qim_motion_ext(&self, ext: &[(Vec<usize>, usize)], i: usize, c: &QimCell, dt: f64, factor: f64) -> CoreResult<Motion> {
         let mut counts: BTreeMap<usize, RoadExpansion> = BTreeMap::new();
         for a in &c.queue {
             counts.entry(self.qim_class_ext(ext, a.tag)).or_default().add_finite(a.mass)?;

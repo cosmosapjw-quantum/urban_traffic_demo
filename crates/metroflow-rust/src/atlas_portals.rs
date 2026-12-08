@@ -11,7 +11,7 @@ use rayon::prelude::*;
 use serde::Serialize;
 use std::{
     cmp::Ordering,
-    collections::{BTreeMap, BTreeSet},
+    collections::BTreeMap,
 };
 fn bad(s: impl Into<String>) -> CoreError {
     CoreError::value(s)

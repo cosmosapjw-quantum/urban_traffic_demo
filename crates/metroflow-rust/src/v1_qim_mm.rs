@@ -905,7 +905,7 @@ impl<'a> QimEngine<'a> {
 
     /// Handle a multimodal event at its exact time `te` (raw event time) within the step starting
     /// at t (offers of this step are admitted no earlier than their birth, at most t + dt).
-    pub(crate) fn mm_event(&mut self, ev: Ev, id: u32, te: f64, t: f64, offers: &mut Vec<QimAtom>) -> CoreResult<()> {
+    pub(super) fn mm_event(&mut self, ev: Ev, id: u32, te: f64, t: f64, offers: &mut Vec<QimAtom>) -> CoreResult<()> {
         match ev {
             Ev::MmRelease => self.mm_release(id, te, t + self.dt - 1e-10),
             Ev::MmAtStop => {

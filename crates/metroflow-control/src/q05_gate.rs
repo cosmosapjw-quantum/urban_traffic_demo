@@ -178,6 +178,16 @@ fn components(root: &Path, gate: &Value) -> Result<()> {
 }
 
 pub(super) fn validate(root: &Path, p: &Value) -> Result<()> {
+    validate_inner(root, p, true)
+}
+
+/// Validate all committed repository-internal Q05 and prior Q04/Q03 bindings without
+/// requiring the external host-local Q04 raw archive directory.
+pub(super) fn validate_repo_only(root: &Path, p: &Value) -> Result<()> {
+    validate_inner(root, p, false)
+}
+
+fn validate_inner(root: &Path, p: &Value, check_external_q04_raw: bool) -> Result<()> {
     require(
         read(&root.join(super::AUTHORITY))? == *p,
         "Q05 parsed plan disagreement",
@@ -191,7 +201,11 @@ pub(super) fn validate(root: &Path, p: &Value) -> Result<()> {
         old["version"] == "1.3.0" && old["nodes"][4]["status"] == "PLANNED",
         "Q05 prior integration stage",
     )?;
-    super::q04_gate::validate_retained(root, &old)?;
+    if check_external_q04_raw {
+        super::q04_gate::validate_retained(root, &old)?;
+    } else {
+        super::q04_gate::validate_retained_repo_only(root, &old)?;
+    }
     promotion(&old, p)?;
     let gate = bound(
         root,

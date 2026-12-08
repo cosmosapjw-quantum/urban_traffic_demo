@@ -136,6 +136,7 @@ const K11: &str = "artifacts/akm3_k11_original_preflight_20261130/manifests";
 const K12: &str = "artifacts/akm3_k12_valley_full_day_20261130";
 const K13: &str = "artifacts/akm3_k13_heldout_cities_20261130";
 const HIST: &str = "artifacts/v03_adaptive_rank_20261128";
+#[allow(dead_code)]
 const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
 const Q: u64 = 16_000_000_000;
 const MANIFESTS: [&str; 3] = [

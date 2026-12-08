@@ -4,7 +4,9 @@
 use pyo3::prelude::*;
 use crate::core_error::{CoreError,CoreResult};
 use crate::v1_parallel::ordered_map;
-use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
+#[cfg(test)]
+use std::collections::BTreeSet;
 use std::hash::{Hash, Hasher};
 use std::io::{Read, Write};
 use std::sync::{Arc, Mutex};
@@ -5009,6 +5011,7 @@ impl V1Road {
         let mut e8_all=[0u64;16];
         // QIM audit diagnostic only (env METROFLOW_QIM_TICK_TRACE=1): per-step node iteration census.
         let qim_trace=cfg!(feature="native-cli")&&std::env::var_os("METROFLOW_QIM_TICK_TRACE").as_deref()==Some(std::ffi::OsStr::new("1"));
+        #[allow(unused_variables, unused_assignments)]
         let (mut qim_iter_sum,mut qim_iter_max,mut qim_iter_node)=(0u64,0u64,0usize);
         for (e8_node,inc) in self.incoming.iter().enumerate() {
             // Stack-only counters, never used in the physical recurrence.
@@ -5016,6 +5019,7 @@ impl V1Road {
             // horizon, readiness, head, free, space, retired, partial, subulp,
             // positive no-retirement, unchanged clock pair]
             let mut e8=[0u64;16];
+            #[allow(unused_variables)]
             let e8_start_events=events.len();
             let mut e8_memo=e8_memo_enabled.then(E8RateMemo::default);
             let mut clock = EventClock::default();
@@ -5459,6 +5463,7 @@ impl V1Road {
                     return Err(budget("packet transfer budget"));
                 }
             }
+            #[allow(unused_assignments)]
             if qim_trace{qim_iter_sum+=iterations as u64;if iterations as u64>qim_iter_max{qim_iter_max=iterations as u64;qim_iter_node=e8_node;}}
             // A rounded boundary subtraction can put the represented pair a
             // fraction of an ULP beyond dt. Keep that explicit and bounded.
@@ -5647,7 +5652,7 @@ impl V1Road {
             drop(motions);drop(queues);drop(position);drop(last_serve);
             drop(free);drop(space);
             let stats=s.debug_stats();
-            let rows=stats.cell_parts.saturating_add(stats.pending_parts);
+            let _rows=stats.cell_parts.saturating_add(stats.pending_parts);
             let old=s.retained_storage_bytes().max(self.retained_input_bytes);
             let candidate=out.retained_storage_bytes();
             let source_observation_bytes=self.source_observation_reserve(s,&stats);
@@ -6802,7 +6807,7 @@ mod unique_arc_backing_account_tests {
         }
     }
     fn example_state(parts: Vec<PacketParts>) -> RoadState {
-        let n=parts.len();
+        let _n=parts.len();
         RoadState {
             t: 0.0,
             cells: vec![Cell {
@@ -8555,10 +8560,10 @@ mod exact_pending_pack_live_descriptor_tests {
                 marks[j].push_checked(compact_mark(part.mass,part.birth)).unwrap();
             }
         }
-        let actual=(0..3).map(|i|(
+        let actual=(0..3).map(|i|
             incoming[i].descriptor_capacity()*std::mem::size_of::<Vec<Part>>()
             +marks[i].chunks.capacity()*std::mem::size_of::<Vec<Mark>>()
-        )).sum();
+        ).sum();
         let old=segmented_incoming_exact_cell_pages_charge(
             386,3,5,true,None,
         );

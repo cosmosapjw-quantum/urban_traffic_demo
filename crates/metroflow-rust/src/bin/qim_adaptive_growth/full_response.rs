@@ -11,6 +11,7 @@
 //! blob 464022bce219bb78aa8d0973c4a1959b12315b75. It uses the same
 //! nonnegative strictly causal recurrence, not an imported ODE driver.
 
+#![allow(dead_code)]
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;

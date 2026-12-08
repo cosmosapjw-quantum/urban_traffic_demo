@@ -1,7 +1,6 @@
 //! Actual original completed accessibility -> explicit site growth -> native
 //! canonical city -> next-day factorized manifest. No current traffic hot swap.
 use crate::{
-    atlas_generate,
     core_error::{CoreError, CoreResult},
     frozen_city::{self, Case, Matrix},
     lagged_growth::{self, Accessibility, Block, Entry, Growth, Site},

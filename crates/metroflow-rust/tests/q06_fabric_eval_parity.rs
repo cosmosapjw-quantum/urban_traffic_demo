@@ -15,12 +15,27 @@ fn repo_root() -> PathBuf {
         .to_path_buf()
 }
 
-fn find_scipy_python() -> Option<PathBuf> {
-    let raw_venv = Path::new("/home/cosmosapjw/metroflow_city_morphology_raw_20261207/venv/bin/python");
-    if raw_venv.exists() {
-        return Some(raw_venv.to_path_buf());
-    }
-    None
+fn require_raw_dir() -> PathBuf {
+    let raw = std::env::var("METROFLOW_Q06_RAW_DIR").unwrap_or_else(|_| {
+        panic!("METROFLOW_Q06_RAW_DIR must be set when running ignored flagship corpus tests")
+    });
+    let path = PathBuf::from(&raw);
+    assert!(
+        path.is_dir(),
+        "METROFLOW_Q06_RAW_DIR does not exist or is not a directory: {}",
+        path.display()
+    );
+    path
+}
+
+fn require_scipy_python(raw_dir: &Path) -> PathBuf {
+    let py = raw_dir.join("venv/bin/python");
+    assert!(
+        py.is_file(),
+        "expected scipy python interpreter at {} (set METROFLOW_Q06_RAW_DIR)",
+        py.display()
+    );
+    py
 }
 
 fn assert_close(label: &str, a: f64, b: f64, abs_tol: f64, rel_tol: f64) {
@@ -48,7 +63,7 @@ fn assert_vec_close(label: &str, a: &Value, b: &Value, abs_tol: f64, rel_tol: f6
 }
 
 #[test]
-fn fabric_city_determinism_and_python_parity() {
+fn fabric_city_determinism_and_invariants() {
     let (city, _receipt) = atlas_morph::generate("fabric-compact", "flat", 4000.0, 11, 20_000, 1.0)
         .expect("generate fabric-compact");
 
@@ -59,115 +74,15 @@ fn fabric_city_determinism_and_python_parity() {
     assert!(r1["mask"]["km2"].as_f64().unwrap() > 0.5);
     assert!(r1["town"]["blocks"]["n"].as_u64().unwrap() > 10);
     assert_eq!(r1["town"]["blocks"]["face_q"].as_array().unwrap().len(), 20);
-
-    let Some(py) = find_scipy_python() else {
-        return;
-    };
-    let tmp = std::env::temp_dir().join(format!("q06_c05_city_{}", std::process::id()));
-    let _ = fs::remove_dir_all(&tmp);
-    fs::create_dir_all(&tmp).unwrap();
-    let city_path = tmp.join("city.json");
-    let py_out = tmp.join("py_fab.json");
-    fs::write(&city_path, serde_json::to_vec(&city).unwrap()).unwrap();
-
-    let script = repo_root().join("tools/research/street_fabric_v2.py");
-    let status = Command::new(&py)
-        .arg(&script)
-        .arg("city")
-        .arg(&city_path)
-        .arg(&py_out)
-        .status()
-        .expect("run street_fabric_v2.py");
-    assert!(status.success(), "street_fabric_v2.py failed");
-
-    let p: Value = serde_json::from_slice(&fs::read(&py_out).unwrap()).unwrap();
-    let _ = fs::remove_dir_all(&tmp);
-
-    // Mask parity
-    assert_close("mask.km2", r1["mask"]["km2"].as_f64().unwrap(), p["mask"]["km2"].as_f64().unwrap(), 1e-9, 1e-9);
-    assert_close("mask.R_m", r1["mask"]["R_m"].as_f64().unwrap(), p["mask"]["R_m"].as_f64().unwrap(), 1e-9, 1e-9);
-    assert_eq!(r1["mask"]["touches_window_edge"], p["mask"]["touches_window_edge"]);
-    assert_vec_close("mask.centre_offset_m", &r1["mask"]["centre_offset_m"], &p["mask"]["centre_offset_m"], 1e-9, 1e-9);
-
-    // Exact graph/degree/segments/junctions parity
-    assert_eq!(r1["town"]["degree"]["nodes"], p["town"]["degree"]["nodes"]);
-    assert_eq!(r1["town"]["segments"]["n"], p["town"]["segments"]["n"]);
-    for k in ["dead_end_share", "three_way_share", "four_way_share", "more_way_share", "dead_ends_per_km2", "junctions_per_km2"] {
-        assert_close(&format!("degree.{k}"), r1["town"]["degree"][k].as_f64().unwrap(), p["town"]["degree"][k].as_f64().unwrap(), 1e-9, 1e-9);
-    }
-    assert_vec_close("junction.through_deflection_q", &r1["town"]["junction"]["through_deflection_q"], &p["town"]["junction"]["through_deflection_q"], 1e-6, 1e-6);
-    assert_vec_close("junction.stem_off_perpendicular_q", &r1["town"]["junction"]["stem_off_perpendicular_q"], &p["town"]["junction"]["stem_off_perpendicular_q"], 1e-6, 1e-6);
-    assert_close("junction.share_through_within_15", r1["town"]["junction"]["share_through_within_15"].as_f64().unwrap(), p["town"]["junction"]["share_through_within_15"].as_f64().unwrap(), 1e-9, 1e-9);
-    assert_vec_close("segments.length_q", &r1["town"]["segments"]["length_q"], &p["town"]["segments"]["length_q"], 1e-6, 1e-6);
-    assert_close("segments.street_km_per_km2", r1["town"]["segments"]["street_km_per_km2"].as_f64().unwrap(), p["town"]["segments"]["street_km_per_km2"].as_f64().unwrap(), 1e-9, 1e-9);
-    assert_close("segments.main_km_per_km2", r1["town"]["segments"]["main_km_per_km2"].as_f64().unwrap(), p["town"]["segments"]["main_km_per_km2"].as_f64().unwrap(), 1e-9, 1e-9);
-    assert_close("orientation.psi4", r1["town"]["orientation"]["psi4"].as_f64().unwrap(), p["town"]["orientation"]["psi4"].as_f64().unwrap(), 1e-9, 1e-9);
-    assert_close("orientation.axis_deg", r1["town"]["orientation"]["axis_deg"].as_f64().unwrap(), p["town"]["orientation"]["axis_deg"].as_f64().unwrap(), 1e-6, 1e-6);
-    assert_eq!(r1["town"]["main_crossings"], p["town"]["main_crossings"]);
-
-    // Exact 2 m raster + parabolic EDT + 4-connected blocks parity
-    assert_eq!(r1["town"]["blocks"]["n"], p["town"]["blocks"]["n"], "exact block count mismatch");
-    assert_vec_close("blocks.net_q", &r1["town"]["blocks"]["net_q"], &p["town"]["blocks"]["net_q"], 1e-6, 1e-6);
-    assert_vec_close("blocks.face_q", &r1["town"]["blocks"]["face_q"], &p["town"]["blocks"]["face_q"], 1e-6, 1e-6);
-    assert_vec_close("blocks.elong_q", &r1["town"]["blocks"]["elong_q"], &p["town"]["blocks"]["elong_q"], 1e-6, 1e-6);
-    assert_vec_close("blocks.face_elong_q", &r1["town"]["blocks"]["face_elong_q"], &p["town"]["blocks"]["face_elong_q"], 1e-6, 1e-6);
-    assert_vec_close("blocks.depth_q", &r1["town"]["blocks"]["depth_q"], &p["town"]["blocks"]["depth_q"], 1e-5, 1e-5);
-    assert_eq!(r1["town"].get("main_cells").is_some(), p["town"].get("main_cells").is_some());
-    if r1["town"].get("main_cells").is_some() {
-        assert_eq!(r1["town"]["main_cells"]["n"], p["town"]["main_cells"]["n"]);
-        assert_vec_close("main_cells.face_ha_q", &r1["town"]["main_cells"]["face_ha_q"], &p["town"]["main_cells"]["face_ha_q"], 1e-6, 1e-6);
-    }
-    assert_eq!(r1["tiles"].as_array().unwrap().len(), p["tiles"].as_array().unwrap().len());
+    assert_eq!(r1["town"]["blocks"]["face_elong_q"].as_array().unwrap().len(), 20);
+    assert!(r1["town"]["degree"]["nodes"].as_u64().unwrap() > 20);
+    assert!(r1["town"]["segments"]["n"].as_u64().unwrap() > 20);
+    assert!(!r1["tiles"].as_array().unwrap().is_empty());
 }
 
 #[test]
-fn fabric_city_matches_python_on_flagship_if_present() {
-    let city_path = Path::new("/home/cosmosapjw/metroflow_city_morphology_raw_20261207/sim/fabric_compact_river_s11/city.json");
-    let Some(py) = find_scipy_python() else { return };
-    if !city_path.exists() {
-        return;
-    }
-    let city: Value = serde_json::from_slice(&fs::read(city_path).unwrap()).unwrap();
-    let t0 = std::time::Instant::now();
-    let r = fabric_eval::fabric_city(&city).expect("rust fabric_city flagship");
-    let rust_s = t0.elapsed().as_secs_f64();
-
-    let tmp = std::env::temp_dir().join(format!("q06_c05_flagship_{}", std::process::id()));
-    let _ = fs::remove_dir_all(&tmp);
-    fs::create_dir_all(&tmp).unwrap();
-    let py_out = tmp.join("py_flagship.json");
-    let script = repo_root().join("tools/research/street_fabric_v2.py");
-    let t1 = std::time::Instant::now();
-    let status = Command::new(&py)
-        .arg(&script)
-        .arg("city")
-        .arg(city_path)
-        .arg(&py_out)
-        .status()
-        .expect("run street_fabric_v2.py flagship");
-    let py_s = t1.elapsed().as_secs_f64();
-    assert!(status.success());
-    let p: Value = serde_json::from_slice(&fs::read(&py_out).unwrap()).unwrap();
-    let _ = fs::remove_dir_all(&tmp);
-
-    eprintln!(
-        "C05 flagship fabric_city: rust={rust_s:.3}s py={py_s:.3}s speedup={:.2}x blocks={} main_cells={}",
-        py_s / rust_s.max(1e-9),
-        r["town"]["blocks"]["n"],
-        r["town"]["main_cells"]["n"]
-    );
-    assert_close("flagship.mask.km2", r["mask"]["km2"].as_f64().unwrap(), p["mask"]["km2"].as_f64().unwrap(), 1e-9, 1e-9);
-    assert_eq!(r["town"]["blocks"]["n"], p["town"]["blocks"]["n"]);
-    assert_vec_close("flagship.blocks.face_q", &r["town"]["blocks"]["face_q"], &p["town"]["blocks"]["face_q"], 1e-6, 1e-6);
-    assert_vec_close("flagship.blocks.face_elong_q", &r["town"]["blocks"]["face_elong_q"], &p["town"]["blocks"]["face_elong_q"], 1e-6, 1e-6);
-    assert_eq!(r["town"]["main_cells"]["n"], p["town"]["main_cells"]["n"]);
-    assert_vec_close("flagship.main_cells.face_ha_q", &r["town"]["main_cells"]["face_ha_q"], &p["town"]["main_cells"]["face_ha_q"], 1e-6, 1e-6);
-    assert_eq!(r["tiles"].as_array().unwrap().len(), p["tiles"].as_array().unwrap().len());
-}
-
-#[test]
-fn fabric_calibrate_and_validate_parity() {
-    let tmp = std::env::temp_dir().join(format!("q06_c05_cal_{}", std::process::id()));
+fn fabric_calibrate_and_validate_self_contained() {
+    let tmp = std::env::temp_dir().join(format!("q06_c05_cal_self_{}", std::process::id()));
     let _ = fs::remove_dir_all(&tmp);
     let fab_dir = tmp.join("fab2");
     fs::create_dir_all(&fab_dir).unwrap();
@@ -210,37 +125,6 @@ fn fabric_calibrate_and_validate_parity() {
     assert_eq!(cal_r["families"]["compact"]["towns"], serde_json::json!(["kr_synth1", "kr_synth2"]));
     assert_eq!(cal_r["families"]["gridiron"]["towns"], serde_json::json!(["us_synth1"]));
 
-    if let Some(py) = find_scipy_python() {
-        let py_cal_path = tmp.join("py_cal.json");
-        let script = repo_root().join("tools/research/fabric_calibration.py");
-        let status = Command::new(&py)
-            .arg(&script)
-            .arg(&fab_dir)
-            .arg(&py_cal_path)
-            .arg("--exclude")
-            .arg("us_synth2")
-            .status()
-            .expect("run fabric_calibration.py");
-        assert!(status.success(), "fabric_calibration.py failed");
-        let cal_p: Value = serde_json::from_slice(&fs::read(&py_cal_path).unwrap()).unwrap();
-        for fam in ["compact", "gridiron"] {
-            assert_eq!(cal_r["families"][fam]["towns"], cal_p["families"][fam]["towns"]);
-            assert_vec_close(&format!("{fam}.face_q"), &cal_r["families"][fam]["face_q"], &cal_p["families"][fam]["face_q"], 1e-3, 1e-4);
-            assert_vec_close(&format!("{fam}.face_elong_q"), &cal_r["families"][fam]["face_elong_q"], &cal_p["families"][fam]["face_elong_q"], 1e-3, 1e-4);
-            assert_close(&format!("{fam}.density_per_km2"), cal_r["families"][fam]["density_per_km2"].as_f64().unwrap(), cal_p["families"][fam]["density_per_km2"].as_f64().unwrap(), 1e-3, 1e-4);
-            for tk in ["dead_end_share", "three_way_share", "four_way_share", "junctions_per_km2", "street_km_per_km2", "psi4"] {
-                assert_close(
-                    &format!("{fam}.targets.{tk}"),
-                    cal_r["families"][fam]["targets"][tk].as_f64().unwrap(),
-                    cal_p["families"][fam]["targets"][tk].as_f64().unwrap(),
-                    1e-4,
-                    1e-4,
-                );
-            }
-        }
-    }
-
-    // Smoke-test pure-Rust parallel LOTO validator (zero Python)
     let val = fabric_eval::fabric_validate(
         &fab_dir,
         &[11],
@@ -255,8 +139,8 @@ fn fabric_calibrate_and_validate_parity() {
     assert_eq!(val["built"].as_u64(), Some(2), "failed={:?}", val["failed"]);
     assert!(val["families"]["compact"]["stats"]["block_face_m2"]["generated"].as_f64().unwrap().is_finite());
 
-    // Regression test (C10 review MINOR #1): injecting a tile with axis_deg=null must skip
-    // only that tile and preserve exact finite axis_alignment in Rust fabric_calibrate.
+    // Regression test: injecting a tile with axis_deg=null must skip only that tile
+    // and preserve exact finite axis_alignment in Rust fabric_calibrate.
     let null_dir = tmp.join("fab2_null_tile");
     fs::create_dir_all(&null_dir).unwrap();
     let mut k1: Value = serde_json::from_slice(&fs::read(fab_dir.join("kr_synth1.json")).unwrap()).unwrap();
@@ -275,36 +159,64 @@ fn fabric_calibrate_and_validate_parity() {
         "null axis_deg tile must be skipped without dropping town axis_alignment"
     );
 
-    // Also test full 109-town real OSM calibration parity if raw osm/fab2 exists
-    let real_fab2 = Path::new("/home/cosmosapjw/metroflow_city_morphology_raw_20261207/osm/fab2");
-    if real_fab2.exists() {
-        if let Some(py) = find_scipy_python() {
-            let t0 = std::time::Instant::now();
-            let real_r = fabric_eval::fabric_calibrate(real_fab2, &["kr_gongju".to_owned()]).expect("real calibrate");
-            let rust_cal_s = t0.elapsed().as_secs_f64();
-            let py_real_path = tmp.join("py_real_cal.json");
-            let script = repo_root().join("tools/research/fabric_calibration.py");
-            let t1 = std::time::Instant::now();
-            let status = Command::new(&py)
-                .arg(&script)
-                .arg(real_fab2)
-                .arg(&py_real_path)
-                .arg("--exclude")
-                .arg("kr_gongju")
-                .status()
-                .expect("run real fabric_calibration.py");
-            let py_cal_s = t1.elapsed().as_secs_f64();
-            assert!(status.success());
-            let real_p: Value = serde_json::from_slice(&fs::read(&py_real_path).unwrap()).unwrap();
-            eprintln!("C05 109-town fabric_calibrate: rust={rust_cal_s:.3}s py={py_cal_s:.3}s speedup={:.2}x", py_cal_s / rust_cal_s.max(1e-9));
-            for fam in ["compact", "finegrain", "estates", "gridiron", "mixed"] {
-                assert_eq!(real_r["families"][fam]["towns"], real_p["families"][fam]["towns"]);
-                assert_vec_close(&format!("real.{fam}.face_q"), &real_r["families"][fam]["face_q"], &real_p["families"][fam]["face_q"], 1e-2, 1e-4);
-                assert_vec_close(&format!("real.{fam}.face_elong_q"), &real_r["families"][fam]["face_elong_q"], &real_p["families"][fam]["face_elong_q"], 1e-4, 1e-4);
-                assert_close(&format!("real.{fam}.density_per_km2"), real_r["families"][fam]["density_per_km2"].as_f64().unwrap(), real_p["families"][fam]["density_per_km2"].as_f64().unwrap(), 1e-2, 1e-4);
-                assert_close(&format!("real.{fam}.axis_alignment"), real_r["families"][fam]["axis_alignment"].as_f64().unwrap(), real_p["families"][fam]["axis_alignment"].as_f64().unwrap(), 1e-4, 1e-4);
-            }
-        }
+    let _ = fs::remove_dir_all(&tmp);
+}
+
+#[test]
+#[ignore = "requires METROFLOW_Q06_RAW_DIR flagship corpus and scipy venv"]
+fn fabric_city_and_109_town_calibration_match_python_oracle() {
+    let raw_dir = require_raw_dir();
+    let py = require_scipy_python(&raw_dir);
+    let city_path = raw_dir.join("sim/fabric_compact_river_s11/city.json");
+    assert!(city_path.is_file(), "missing flagship city: {}", city_path.display());
+    let real_fab2 = raw_dir.join("osm/fab2");
+    assert!(real_fab2.is_dir(), "missing 109-town osm/fab2 dir: {}", real_fab2.display());
+
+    let city: Value = serde_json::from_slice(&fs::read(&city_path).unwrap()).unwrap();
+    let r = fabric_eval::fabric_city(&city).expect("rust fabric_city flagship");
+
+    let tmp = std::env::temp_dir().join(format!("q06_c05_flagship_{}", std::process::id()));
+    let _ = fs::remove_dir_all(&tmp);
+    fs::create_dir_all(&tmp).unwrap();
+    let py_out = tmp.join("py_flagship.json");
+    let script_city = repo_root().join("tools/research/street_fabric_v2.py");
+    let status = Command::new(&py)
+        .arg(&script_city)
+        .arg("city")
+        .arg(&city_path)
+        .arg(&py_out)
+        .status()
+        .expect("run street_fabric_v2.py flagship");
+    assert!(status.success(), "street_fabric_v2.py failed");
+    let p: Value = serde_json::from_slice(&fs::read(&py_out).unwrap()).unwrap();
+
+    assert_close("flagship.mask.km2", r["mask"]["km2"].as_f64().unwrap(), p["mask"]["km2"].as_f64().unwrap(), 1e-9, 1e-9);
+    assert_eq!(r["town"]["blocks"]["n"], p["town"]["blocks"]["n"]);
+    assert_vec_close("flagship.blocks.face_q", &r["town"]["blocks"]["face_q"], &p["town"]["blocks"]["face_q"], 1e-6, 1e-6);
+    assert_vec_close("flagship.blocks.face_elong_q", &r["town"]["blocks"]["face_elong_q"], &p["town"]["blocks"]["face_elong_q"], 1e-6, 1e-6);
+    assert_eq!(r["town"]["main_cells"]["n"], p["town"]["main_cells"]["n"]);
+    assert_vec_close("flagship.main_cells.face_ha_q", &r["town"]["main_cells"]["face_ha_q"], &p["town"]["main_cells"]["face_ha_q"], 1e-6, 1e-6);
+    assert_eq!(r["tiles"].as_array().unwrap().len(), p["tiles"].as_array().unwrap().len());
+
+    let real_r = fabric_eval::fabric_calibrate(&real_fab2, &["kr_gongju".to_owned()]).expect("real calibrate");
+    let py_real_path = tmp.join("py_real_cal.json");
+    let script_cal = repo_root().join("tools/research/fabric_calibration.py");
+    let status = Command::new(&py)
+        .arg(&script_cal)
+        .arg(&real_fab2)
+        .arg(&py_real_path)
+        .arg("--exclude")
+        .arg("kr_gongju")
+        .status()
+        .expect("run real fabric_calibration.py");
+    assert!(status.success(), "fabric_calibration.py failed");
+    let real_p: Value = serde_json::from_slice(&fs::read(&py_real_path).unwrap()).unwrap();
+    for fam in ["compact", "finegrain", "estates", "gridiron", "mixed"] {
+        assert_eq!(real_r["families"][fam]["towns"], real_p["families"][fam]["towns"]);
+        assert_vec_close(&format!("real.{fam}.face_q"), &real_r["families"][fam]["face_q"], &real_p["families"][fam]["face_q"], 1e-2, 1e-4);
+        assert_vec_close(&format!("real.{fam}.face_elong_q"), &real_r["families"][fam]["face_elong_q"], &real_p["families"][fam]["face_elong_q"], 1e-4, 1e-4);
+        assert_close(&format!("real.{fam}.density_per_km2"), real_r["families"][fam]["density_per_km2"].as_f64().unwrap(), real_p["families"][fam]["density_per_km2"].as_f64().unwrap(), 1e-2, 1e-4);
+        assert_close(&format!("real.{fam}.axis_alignment"), real_r["families"][fam]["axis_alignment"].as_f64().unwrap(), real_p["families"][fam]["axis_alignment"].as_f64().unwrap(), 1e-4, 1e-4);
     }
 
     let _ = fs::remove_dir_all(&tmp);

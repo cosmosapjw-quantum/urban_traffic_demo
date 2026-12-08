@@ -3,8 +3,25 @@
 use _metroflow_rust::V1RoutingGraph;
 use serde_json::Value;
 use std::fs;
-use std::path::Path;
-use std::time::Instant;
+use std::path::PathBuf;
+use std::process::Command;
+
+fn fixture_manifest_path() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("fixtures/native_declaration.json")
+}
+
+fn require_raw_dir() -> PathBuf {
+    let raw = std::env::var("METROFLOW_Q06_RAW_DIR").unwrap_or_else(|_| {
+        panic!("METROFLOW_Q06_RAW_DIR must be set when running ignored flagship corpus tests")
+    });
+    let path = PathBuf::from(&raw);
+    assert!(
+        path.is_dir(),
+        "METROFLOW_Q06_RAW_DIR does not exist or is not a directory: {}",
+        path.display()
+    );
+    path
+}
 
 #[test]
 fn parallel_k1_exact_parity_on_tied_grid_graph() {
@@ -44,7 +61,6 @@ fn parallel_k1_exact_parity_on_tied_grid_graph() {
             }
         }
     }
-    // Include unreachable / unknown endpoints
     pairs.push(("absent".to_owned(), "n_0_0".to_owned()));
     pairs.push(("n_0_0".to_owned(), "absent".to_owned()));
 
@@ -65,12 +81,70 @@ fn parallel_k1_exact_parity_on_tied_grid_graph() {
 }
 
 #[test]
-fn parallel_k1_matches_sequential_on_flagship_manifest_if_present() {
-    let path = Path::new("/home/cosmosapjw/metroflow_city_morphology_raw_20261207/sim/fabric_compact_river_s11/prep_1.25/manifest.json");
-    if !path.exists() {
-        return;
-    }
-    let m: Value = serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
+fn qim_run_c06_ablation_and_thread_provenance_parity_on_fixture() {
+    let bin = env!("CARGO_BIN_EXE_metroflow-qim-run");
+    let fix = fixture_manifest_path();
+    assert!(fix.is_file(), "committed fixture missing: {}", fix.display());
+
+    let tmp = std::env::temp_dir().join(format!("q06_c06_fix_{}", std::process::id()));
+    let _ = fs::remove_dir_all(&tmp);
+    fs::create_dir_all(&tmp).unwrap();
+
+    let r1_p = tmp.join("t1.json");
+    let r4_p = tmp.join("t4.json");
+    let rab_p = tmp.join("ablate_c06.json");
+
+    let run = |extra: &[&str], out: &PathBuf, envs: &[(&str, &str)]| -> Value {
+        let mut cmd = Command::new(bin);
+        cmd.env_remove("METROFLOW_THREADS")
+            .env_remove("RAYON_NUM_THREADS")
+            .env_remove("METROFLOW_QIM_ABLATE_C06")
+            .env_remove("METROFLOW_QIM_ABLATE_C07")
+            .env_remove("METROFLOW_QIM_ABLATE_C08");
+        for &(k, v) in envs {
+            cmd.env(k, v);
+        }
+        cmd.args(extra)
+            .arg(&fix)
+            .arg("120")
+            .arg(out)
+            .arg("60,120")
+            .arg("kinematic-wave;w=5;admission=whole;holes=event;source=event;merge=fair;admit=offer");
+        let output = cmd.output().expect("spawn metroflow-qim-run");
+        assert!(
+            output.status.success(),
+            "metroflow-qim-run failed: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        serde_json::from_slice(&fs::read(out).unwrap()).unwrap()
+    };
+
+    let r1 = run(&[], &r1_p, &[]);
+    let r4 = run(&["--threads=4"], &r4_p, &[]);
+    let rab = run(&[], &rab_p, &[("METROFLOW_QIM_ABLATE_C06", "1")]);
+
+    assert_eq!(r1["threads"], 1);
+    assert!(r1.get("ablation_flags").is_none());
+    assert_eq!(r4["threads"], 4);
+    assert!(r4.get("ablation_flags").is_none());
+    assert_eq!(rab["threads"], 1);
+    assert_eq!(rab["ablation_flags"], serde_json::json!(["C06"]));
+    assert_eq!(r1["original_identity"], rab["original_identity"]);
+    assert_eq!(r1["original_identity"], r4["original_identity"]);
+    assert_eq!(r1["state_digests"], rab["state_digests"]);
+    assert_eq!(r1["state_digests"], r4["state_digests"]);
+
+    let _ = fs::remove_dir_all(&tmp);
+}
+
+#[test]
+#[ignore = "requires METROFLOW_Q06_RAW_DIR flagship corpus"]
+fn parallel_k1_matches_sequential_on_flagship_manifest() {
+    let raw_dir = require_raw_dir();
+    let path = raw_dir.join("sim/fabric_compact_river_s11/prep_1.25/manifest.json");
+    assert!(path.is_file(), "missing flagship manifest: {}", path.display());
+
+    let m: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
     let st = &m["static"];
     let arcs: Vec<(String, String, String)> = serde_json::from_value(st["route_arcs"].clone()).unwrap();
     let raw_costs: Vec<(String, f64)> = serde_json::from_value(st["route_costs"].clone()).unwrap();
@@ -95,24 +169,17 @@ fn parallel_k1_matches_sequential_on_flagship_manifest_if_present() {
     let mut g_seq = V1RoutingGraph::from_arcs(arcs.clone(), costs.clone(), Some(turns.clone()), 8).unwrap();
     let g_par = V1RoutingGraph::from_arcs(arcs, costs, Some(turns), 8).unwrap();
 
-    let t0 = Instant::now();
-    let mut seq_res = Vec::with_capacity(pairs.len());
-    for (o, d) in &pairs {
-        seq_res.push(g_seq.search_k1_seq(o, d, 2000));
-    }
-    let seq_s = t0.elapsed().as_secs_f64();
-
-    let t1 = Instant::now();
+    let seq_res: Vec<Option<Vec<String>>> = pairs
+        .iter()
+        .map(|(o, d)| g_seq.search_k1_seq(o, d, 2000))
+        .collect();
     let par_map = g_par.solve_pairs_k1_parallel(&pairs, 2000);
-    let par_s = t1.elapsed().as_secs_f64();
 
     for ((o, d), seq) in pairs.iter().zip(seq_res.iter()) {
-        assert_eq!(par_map.get(&(o.clone(), d.clone())).unwrap(), seq, "flagship mismatch for {o} -> {d}");
+        assert_eq!(
+            par_map.get(&(o.clone(), d.clone())).unwrap(),
+            seq,
+            "flagship mismatch for {o} -> {d}"
+        );
     }
-    eprintln!(
-        "C06 flagship manifest ({} pairs across {} dests): seq={seq_s:.3}s par={par_s:.3}s speedup={:.2}x",
-        pairs.len(),
-        sample.len(),
-        seq_s / par_s.max(1e-9)
-    );
 }

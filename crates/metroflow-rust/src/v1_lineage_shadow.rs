@@ -3,7 +3,7 @@
 
 #[cfg(feature="python-extension")]
 use pyo3::prelude::*;
-use crate::core_error::{CoreError,CoreResult};
+use crate::core_error::CoreResult;
 use super::{Part, PackedTime, PacketParts, portion};
 use std::sync::Arc;
 

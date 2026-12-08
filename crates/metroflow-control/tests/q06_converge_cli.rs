@@ -77,18 +77,45 @@ fn c09_diagnose_mm_partitions_bridge_barrier_and_far_doors() {
         .unwrap(),
     )
     .unwrap();
-    // Active walk excludes the bridge edge (bridge_urban = false)
+    // Active walk excludes the bridge edge (bridge_urban = false).
+    // Walk tuples are `[u, v, length_m, walk_time_s]` where length_m != walk_time_s
+    // (regression check against treating length_m as seconds).
     std::fs::write(
         &mm_p,
         serde_json::to_vec(&json!({
             "nodes": ["n0", "n1", "n2", "n3"],
             "walk": [
-                [0, 1, 200.0, 200.0],
-                [2, 3, 1500.0, 1500.0]
+                [0, 1, 1120.0, 800.0],
+                [2, 3, 2100.0, 1500.0]
             ],
             "doors": [["b0", 0], ["b1", 1], ["b2", 2], ["b3", 3]],
             "rules": {"access_walk_max_s": 900.0, "walk_mps": 1.4, "walk_grade_k": 3.0, "bridge_urban": false},
             "service": {"lines": [{"id": "l0", "stops": [0]}]}
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+    let man_p = tmp.join("manifest.json");
+    std::fs::write(
+        &man_p,
+        serde_json::to_vec(&json!({
+            "static": {
+                "activities": [
+                    ["\"h0\"", "b0", "n0"],
+                    ["\"h2\"", "b2", "n2"],
+                    ["\"w1\"", "b1", "n1"],
+                    ["\"w3\"", "b3", "n3"]
+                ]
+            },
+            "calendar": {
+                "labels": ["null", "\"h0\"", "\"h2\"", "\"w1\"", "\"w3\"", "\"work\"", "\"bus\"", "\"interzonal\"", "\"intrazonal\"", "\"external\""],
+                "constants": [0, 0, 7, 8, 9],
+                "config": [100.0, 0.0, 0.0, 0.0, 1.0],
+                "homes": [[1, 60.0, 0], [2, 40.0, 0]],
+                "targets": [[5, 0, 0, 100.0, 100.0, false, [[3, 50.0], [4, 50.0]]]],
+                "modes": [[6, 6, 1.0, 25.0, false]],
+                "laws": []
+            }
         }))
         .unwrap(),
     )
@@ -98,14 +125,26 @@ fn c09_diagnose_mm_partitions_bridge_barrier_and_far_doors() {
         "diagnose-mm".to_owned(),
         city_p.display().to_string(),
         mm_p.display().to_string(),
+        "--manifest".to_owned(),
+        man_p.display().to_string(),
         "--out".to_owned(),
         out_p.display().to_string(),
     ];
     let doc = qim_converge::command(&args).unwrap();
+    // n1 is 800s <= 900s (would falsely exceed 900s if length_m=1120 were read as seconds!).
+    // n2 is 800s + 100s = 900s <= 900s with urban bridge (bridge_walk_barrier = 1).
     assert_eq!(doc["doors_total"], 4);
     assert_eq!(doc["doors_within_access_max"], 2);
     assert_eq!(doc["doors_bridge_walk_barrier"], 1);
     assert_eq!(doc["doors_beyond_access_max_even_with_urban_bridges"], 1);
+    // Outward trips: h0->w1 (30, ok), h0->w3 (30, dest unreach), h2->w1 (20, orig unreach), h2->w3 (20, both unreach)
+    let attr = &doc["manifest_bus_attribution"];
+    assert_eq!(attr["bus_outward_requested"], 100);
+    assert_eq!(attr["bus_outward_origin_unreach_only"], 20);
+    assert_eq!(attr["bus_outward_dest_unreach_only"], 30);
+    assert_eq!(attr["bus_outward_both_unreach"], 20);
+    assert_eq!(attr["bus_outward_no_stop_within_access"], 70);
+    assert_eq!(attr["bus_total_no_stop_unreachable"], 140);
     assert!(out_p.is_file());
     let _ = std::fs::remove_dir_all(&tmp);
 }

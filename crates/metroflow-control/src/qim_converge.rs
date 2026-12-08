@@ -163,7 +163,7 @@ pub fn command(args: &[String]) -> Result<Value> {
     match args.first().map(String::as_str) {
         Some("census") => census(&args[1..]),
         Some("diagnose-mm") => diagnose_mm(&args[1..]),
-        _ => Err("usage: metroflow qim-converge census [--root REPO] [--baseline NAME=RECEIPT]... [--out FILE] | diagnose-mm CITY_JSON MM_JSON [RECEIPT_JSON] [--out FILE]".into()),
+        _ => Err("usage: metroflow qim-converge census [--root REPO] [--baseline NAME=RECEIPT]... [--out FILE] | diagnose-mm CITY_JSON MM_JSON [RECEIPT_JSON] [--manifest FILE] [--out FILE]".into()),
     }
 }
 
@@ -1257,16 +1257,292 @@ fn multi_source_reverse_dijkstra(n: usize, rev_adj: &[Vec<(usize, f64)>], source
     dist
 }
 
+#[derive(Clone, Copy)]
+struct SystematicSampler {
+    acc: f64,
+    comp: f64,
+    prev: f64,
+}
+impl SystematicSampler {
+    fn new() -> Self {
+        Self { acc: 0.0, comp: 0.0, prev: 0.5f64.floor() }
+    }
+    fn take(&mut self, m: f64) -> u32 {
+        let m = if m.is_finite() && m > 0.0 { m } else { 0.0 };
+        let y = m - self.comp;
+        let t = self.acc + y;
+        self.comp = (t - self.acc) - y;
+        self.acc = t;
+        let now = (self.acc + 0.5).floor();
+        let n = (now - self.prev).max(0.0) as u32;
+        self.prev = now;
+        n
+    }
+}
+
+/// Replicate `v1_calendar::visit_factorized` + category-3 systematic sampling to
+/// attribute exact integer bus outward and paired-return person-trips to doors
+/// whose walk distance to the nearest transit stop exceeds `access_walk_max_s`.
+fn attribute_manifest_bus_legs(
+    manifest: &Value,
+    block_unreach: &HashMap<&str, bool>,
+) -> Result<Value> {
+    let cal = manifest.get("calendar").ok_or("manifest.calendar missing")?;
+    let st = manifest.get("static").ok_or("manifest.static missing")?;
+    let labels: Vec<String> = serde_json::from_value(
+        cal.get("labels").cloned().ok_or("calendar.labels missing")?,
+    )
+    .map_err(|e| format!("calendar.labels: {e}"))?;
+    let constants: Vec<u32> = serde_json::from_value(
+        cal.get("constants")
+            .cloned()
+            .ok_or("calendar.constants missing")?,
+    )
+    .map_err(|e| format!("calendar.constants: {e}"))?;
+    require(constants.len() >= 5, "calendar.constants requires >= 5 entries")?;
+    let config: (f64, f64, f64, f64, f64) = serde_json::from_value(
+        cal.get("config").cloned().ok_or("calendar.config missing")?,
+    )
+    .map_err(|e| format!("calendar.config: {e}"))?;
+    let homes: Vec<(u32, f64, u32)> = serde_json::from_value(
+        cal.get("homes").cloned().ok_or("calendar.homes missing")?,
+    )
+    .map_err(|e| format!("calendar.homes: {e}"))?;
+    #[allow(clippy::type_complexity)]
+    let targets: Vec<(u32, u32, u32, f64, f64, bool, Vec<(u32, f64)>)> = serde_json::from_value(
+        cal.get("targets")
+            .cloned()
+            .ok_or("calendar.targets missing")?,
+    )
+    .map_err(|e| format!("calendar.targets: {e}"))?;
+    let modes: Vec<(u32, u32, f64, f64, bool)> = serde_json::from_value(
+        cal.get("modes").cloned().ok_or("calendar.modes missing")?,
+    )
+    .map_err(|e| format!("calendar.modes: {e}"))?;
+    let laws_raw: Vec<(u32, u32, u32, u32)> = serde_json::from_value(
+        cal.get("laws").cloned().ok_or("calendar.laws missing")?,
+    )
+    .map_err(|e| format!("calendar.laws: {e}"))?;
+    let law_map: HashMap<(u32, u32, u32), u32> = laws_raw
+        .into_iter()
+        .map(|(h, d, p, l)| ((h, d, p), l))
+        .collect();
+    let choice_rows: Vec<(u32, u32, u32, f64)> = match cal.get("choice") {
+        Some(v) if !v.is_null() => serde_json::from_value(v.clone())
+            .map_err(|e| format!("calendar.choice: {e}"))?,
+        _ => Vec::new(),
+    };
+    let mut choice_index: HashMap<(u32, u32), Vec<(usize, f64)>> = HashMap::new();
+    if !choice_rows.is_empty() {
+        let mut target_dest_idx: HashMap<u32, HashMap<u32, usize>> = HashMap::new();
+        for t in &targets {
+            let mut m = HashMap::new();
+            for (di, &(d, _)) in t.6.iter().enumerate() {
+                m.insert(d, di);
+            }
+            target_dest_idx.insert(t.0, m);
+        }
+        for (h, p, d, w) in choice_rows {
+            if let Some(di) = target_dest_idx.get(&p).and_then(|m| m.get(&d)).copied() {
+                choice_index.entry((h, p)).or_default().push((di, w));
+            }
+        }
+        for v in choice_index.values_mut() {
+            v.sort_by_key(|x| x.0);
+        }
+    }
+
+    // Map activity label -> (block_id, car_node_id)
+    let mut act_block: HashMap<&str, &str> = HashMap::new();
+    let mut act_car_node: HashMap<&str, &str> = HashMap::new();
+    for a in st["activities"]
+        .as_array()
+        .ok_or("manifest.static.activities missing")?
+    {
+        if let (Some(lbl), Some(blk)) = (a[0].as_str(), a[1].as_str()) {
+            act_block.insert(lbl, blk);
+            if let Some(cn) = a[2].as_str() {
+                act_car_node.insert(lbl, cn);
+            }
+        }
+    }
+    let mut car_node_ids: HashMap<&str, u32> = HashMap::new();
+    let label_car_node: Vec<Option<u32>> = labels
+        .iter()
+        .map(|l| {
+            act_car_node.get(l.as_str()).map(|&cn| {
+                let next = car_node_ids.len() as u32;
+                *car_node_ids.entry(cn).or_insert(next)
+            })
+        })
+        .collect();
+    let label_door_unreach: Vec<Option<bool>> = labels
+        .iter()
+        .map(|l| {
+            act_block
+                .get(l.as_str())
+                .and_then(|blk| block_unreach.get(blk).copied())
+        })
+        .collect();
+    let flag = |name: &str| -> Vec<bool> { labels.iter().map(|x| x == name).collect() };
+    let is_car = flag("\"car\"");
+    let is_bus = flag("\"bus\"");
+    let is_noncar = flag("\"noncar\"");
+    let is_intra = flag("\"intrazonal\"");
+    let is_inter = flag("\"interzonal\"");
+
+    let (population, service_fraction, external_fraction, _, _) = config;
+    let mut pick = [SystematicSampler::new(); 3];
+    let mut bus_outward_requested = 0u64;
+    let mut bus_return_requested = 0u64;
+    let mut bus_outward_no_door = 0u64;
+    let mut bus_outward_origin_unreach_only = 0u64;
+    let mut bus_outward_dest_unreach_only = 0u64;
+    let mut bus_outward_both_unreach = 0u64;
+    let mut bus_return_implied_unreach = 0u64;
+    let mut distinct_unreach_origin_blocks: std::collections::BTreeSet<String> =
+        std::collections::BTreeSet::new();
+    let mut distinct_unreach_dest_blocks: std::collections::BTreeSet<String> =
+        std::collections::BTreeSet::new();
+
+    for &(home, home_mass, _stationary) in &homes {
+        let ratio = home_mass / population;
+        for (purpose, _out_prof, _ret_prof, total, support, external, destinations) in &targets {
+            if *total == 0.0 {
+                continue;
+            }
+            let overrides = choice_index
+                .get(&(home, *purpose))
+                .map(Vec::as_slice)
+                .unwrap_or(&[]);
+            let mut k = 0usize;
+            for (di, &(destination, stock)) in destinations.iter().enumerate() {
+                let destination_mass = if overrides.get(k).is_some_and(|r| r.0 == di) {
+                    let w = overrides[k].1;
+                    k += 1;
+                    w
+                } else {
+                    stock
+                };
+                for &(mode, _class, share, occupancy, noncar) in &modes {
+                    let mass = if *external {
+                        home_mass * service_fraction * external_fraction * share
+                    } else {
+                        total * ratio * destination_mass / support * share
+                    };
+                    if mass <= 0.0 {
+                        continue;
+                    }
+                    let law = law_map
+                        .get(&(home, destination, *purpose))
+                        .copied()
+                        .unwrap_or(constants[0]);
+                    let endpoint = if *external {
+                        constants[4]
+                    } else if law != constants[0] {
+                        constants[3]
+                    } else {
+                        constants[2]
+                    };
+                    let m_idx = mode as usize;
+                    let e_idx = endpoint as usize;
+                    let cat = if is_intra[e_idx] && (is_car[m_idx] || is_noncar[m_idx]) {
+                        2
+                    } else if is_car[m_idx] && is_inter[e_idx] {
+                        match (label_car_node[home as usize], label_car_node[destination as usize]) {
+                            (Some(a), Some(b)) if a == b => 2,
+                            (Some(_), Some(_)) => 1,
+                            _ => 3,
+                        }
+                    } else {
+                        3
+                    };
+                    let sample_mass = if cat == 1 {
+                        if noncar { 0.0 } else { mass / occupancy }
+                    } else {
+                        mass
+                    };
+                    let count = pick[cat - 1].take(sample_mass) as u64;
+                    if count == 0 || *external || !is_bus[m_idx] {
+                        continue;
+                    }
+                    // Every non-external outward bus leg has one paired return child leg.
+                    bus_outward_requested += count;
+                    bus_return_requested += count;
+                    match (
+                        label_door_unreach[home as usize],
+                        label_door_unreach[destination as usize],
+                    ) {
+                        (None, _) | (_, None) => {
+                            bus_outward_no_door += count;
+                        }
+                        (Some(ou), Some(du)) => {
+                            if ou && du {
+                                bus_outward_both_unreach += count;
+                                bus_return_implied_unreach += count;
+                                if let Some(b) = act_block.get(labels[home as usize].as_str()) {
+                                    distinct_unreach_origin_blocks.insert((*b).to_owned());
+                                }
+                                if let Some(b) = act_block.get(labels[destination as usize].as_str()) {
+                                    distinct_unreach_dest_blocks.insert((*b).to_owned());
+                                }
+                            } else if ou {
+                                bus_outward_origin_unreach_only += count;
+                                bus_return_implied_unreach += count;
+                                if let Some(b) = act_block.get(labels[home as usize].as_str()) {
+                                    distinct_unreach_origin_blocks.insert((*b).to_owned());
+                                }
+                            } else if du {
+                                bus_outward_dest_unreach_only += count;
+                                bus_return_implied_unreach += count;
+                                if let Some(b) = act_block.get(labels[destination as usize].as_str()) {
+                                    distinct_unreach_dest_blocks.insert((*b).to_owned());
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let outward_no_stop =
+        bus_outward_origin_unreach_only + bus_outward_dest_unreach_only + bus_outward_both_unreach;
+    let mut union_blocks = distinct_unreach_origin_blocks.clone();
+    union_blocks.extend(distinct_unreach_dest_blocks.iter().cloned());
+    Ok(json!({
+        "bus_outward_requested": bus_outward_requested,
+        "bus_return_requested": bus_return_requested,
+        "bus_total_requested": bus_outward_requested + bus_return_requested,
+        "bus_outward_no_door": bus_outward_no_door,
+        "bus_outward_no_stop_within_access": outward_no_stop,
+        "bus_outward_origin_unreach_only": bus_outward_origin_unreach_only,
+        "bus_outward_dest_unreach_only": bus_outward_dest_unreach_only,
+        "bus_outward_both_unreach": bus_outward_both_unreach,
+        "bus_return_implied_unreachable": bus_return_implied_unreach,
+        "bus_total_no_stop_unreachable": outward_no_stop + bus_return_implied_unreach,
+        "unreach_doors_carrying_origin_bus_trips": distinct_unreach_origin_blocks.len(),
+        "unreach_doors_carrying_dest_bus_trips": distinct_unreach_dest_blocks.len(),
+        "unreach_doors_carrying_any_bus_trips": union_blocks.len(),
+    }))
+}
+
 /// Theorem R08.1: Voronoi walk-access reachability partition of multimodal doors
 /// comparing active `G_W`, `G_W \ E_bridge`, and `G_W U E_urban_bridge`.
+/// Note: `mm.walk` rows are `[u, v, length_m, walk_time_s]` (symmetric `walk_time_s`
+/// on both directions, matching `v1_qim_mm::MmNet::build`).
 pub fn diagnose_mm(args: &[String]) -> Result<Value> {
     let mut positional: Vec<&str> = Vec::new();
     let mut out_path: Option<PathBuf> = None;
+    let mut manifest_path: Option<PathBuf> = None;
     let mut i = 0usize;
     while i < args.len() {
         if args[i] == "--out" {
             require(i + 1 < args.len(), "--out requires a path")?;
             out_path = Some(PathBuf::from(&args[i + 1]));
+            i += 2;
+        } else if args[i] == "--manifest" {
+            require(i + 1 < args.len(), "--manifest requires a path")?;
+            manifest_path = Some(PathBuf::from(&args[i + 1]));
             i += 2;
         } else {
             positional.push(&args[i]);
@@ -1275,11 +1551,12 @@ pub fn diagnose_mm(args: &[String]) -> Result<Value> {
     }
     require(
         positional.len() == 2 || positional.len() == 3,
-        "usage: metroflow qim-converge diagnose-mm CITY_JSON MM_JSON [RECEIPT_JSON] [--out FILE]",
+        "usage: metroflow qim-converge diagnose-mm CITY_JSON MM_JSON [RECEIPT_JSON] [--manifest FILE] [--out FILE]",
     )?;
     let city = read_json(Path::new(positional[0]))?;
     let mm = read_json(Path::new(positional[1]))?;
     let receipt = positional.get(2).map(|p| read_json(Path::new(p))).transpose()?;
+    let manifest = manifest_path.as_ref().map(|p| read_json(p)).transpose()?;
 
     let nodes = mm["nodes"].as_array().ok_or("mm.nodes missing")?;
     let n = nodes.len();
@@ -1330,23 +1607,23 @@ pub fn diagnose_mm(args: &[String]) -> Result<Value> {
         let arr = e.as_array().ok_or("walk edge")?;
         let u = arr[0].as_u64().ok_or("walk u")? as usize;
         let v = arr[1].as_u64().ok_or("walk v")? as usize;
-        let fwd = arr[2].as_f64().ok_or("walk fwd")?;
-        let rev = arr[3].as_f64().ok_or("walk rev")?;
+        // `mm.walk` tuple format is `[u, v, length_m, walk_time_s]` (symmetric walk_time_s),
+        // matching `v1_qim_mm::MmNet::build`.
+        let walk_s = arr[3].as_f64().ok_or("walk time_s")?;
         let key = if u <= v { (u, v) } else { (v, u) };
         active_edges_set.insert(key);
         let is_bridge = bridge_pairs.contains_key(&key);
         if is_bridge {
             active_bridge_edges += 1;
         }
-        // Reverse edge for distance TO stop: if u->v costs fwd, rev_adj[v] has (u, fwd)
         if u < n && v < n {
-            rev_active[v].push((u, fwd));
-            rev_active[u].push((v, rev));
-            rev_with_urban[v].push((u, fwd));
-            rev_with_urban[u].push((v, rev));
+            rev_active[v].push((u, walk_s));
+            rev_active[u].push((v, walk_s));
+            rev_with_urban[v].push((u, walk_s));
+            rev_with_urban[u].push((v, walk_s));
             if !is_bridge {
-                rev_no_bridge[v].push((u, fwd));
-                rev_no_bridge[u].push((v, rev));
+                rev_no_bridge[v].push((u, walk_s));
+                rev_no_bridge[u].push((v, walk_s));
             }
         }
     }
@@ -1385,13 +1662,18 @@ pub fn diagnose_mm(args: &[String]) -> Result<Value> {
     let mut unreach_finite_s: Vec<f64> = Vec::new();
     let mut unreach_disconnected = 0usize;
 
+    let mut block_unreach: HashMap<&str, bool> = HashMap::with_capacity(doors.len());
+
     for dv in doors {
         let arr = dv.as_array().ok_or("door row")?;
+        let blk = arr[0].as_str().ok_or("door block")?;
         let dn = arr[1].as_u64().ok_or("door node")? as usize;
         let da = d_active.get(dn).copied().unwrap_or(f64::INFINITY);
         let dnb = d_no_bridge.get(dn).copied().unwrap_or(f64::INFINITY);
         let dwu = d_with_urban.get(dn).copied().unwrap_or(f64::INFINITY);
-        if da <= access_max {
+        let unreach = da > access_max;
+        block_unreach.insert(blk, unreach);
+        if !unreach {
             within_access_max += 1;
             if dnb > access_max {
                 saved_by_active_bridge_urban += 1;
@@ -1435,6 +1717,24 @@ pub fn diagnose_mm(args: &[String]) -> Result<Value> {
         })
     });
 
+    let mut manifest_attribution = manifest
+        .as_ref()
+        .map(|m| attribute_manifest_bus_legs(m, &block_unreach))
+        .transpose()?;
+    if let (Some(attr), Some(rt)) = (manifest_attribution.as_mut(), receipt_transit.as_ref()) {
+        let r_no_stop = rt["unreachable_reasons"]["no_stop_within_access"]
+            .as_u64()
+            .unwrap_or(0);
+        let r_unreach = rt["unreachable"].as_u64().unwrap_or(0);
+        let r_req = rt["requested"].as_u64().unwrap_or(0);
+        let a_out = attr["bus_outward_no_stop_within_access"].as_u64().unwrap_or(0);
+        let a_tot = attr["bus_total_no_stop_unreachable"].as_u64().unwrap_or(0);
+        let a_req = attr["bus_total_requested"].as_u64().unwrap_or(0);
+        attr["matches_receipt_requested"] = json!(a_req == r_req);
+        attr["matches_receipt_no_stop_outward"] = json!(a_out == r_no_stop);
+        attr["matches_receipt_unreachable_total"] = json!(a_tot == r_unreach);
+    }
+
     let doc = json!({
         "schema": "metroflow_q06_mm_diagnose_v1",
         "python_runtime_dependency": "none",
@@ -1461,6 +1761,7 @@ pub fn diagnose_mm(args: &[String]) -> Result<Value> {
             "max_s": q_at(&unreach_finite_s, 1.0),
         },
         "receipt_transit": receipt_transit,
+        "manifest_bus_attribution": manifest_attribution,
     });
     if let Some(p) = out_path {
         write_json_new(&p, &doc)?;
