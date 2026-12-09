@@ -498,12 +498,13 @@ impl Router {
         if let Some(&i) = self.path_indices.get(&path) {
             return Ok(i);
         }
-        self.estimated = self.estimated.saturating_add(path.len() * 16 + 256);
-        if self.estimated > self.budget {
+        let estimated = self.estimated.saturating_add(path.len().saturating_mul(16)).saturating_add(256);
+        if estimated.saturating_add(self.precomputed_bytes) > self.budget {
             return Err(CoreError::resource(
                 "whole-calendar route storage budget exceeded; no demand omitted",
             ));
         }
+        self.estimated = estimated;
         let i = self.paths.len();
         self.path_indices.insert(path.clone(), i);
         self.paths.push(path);
@@ -3341,6 +3342,27 @@ mod canonical_variant_fixture_tests{
         }
         assert!(switched&&exited);assert!(state.value.journey.5[owner]>0.);
         engine.validate_bundle(&state.value).unwrap();
+    }
+    #[test]
+    fn declared_path_budget_includes_live_precomputation() {
+        let mut router = Router {
+            metrics: NativeRouteMetrics::new(),
+            graph: V1RoutingGraph::new(vec![], vec![], None, 8).unwrap(),
+            link_indices: HashMap::from([("road".into(), 0)]),
+            pairs: HashMap::new(),
+            precomputed: HashMap::from([((1, 2), Some(vec![0].into_boxed_slice()))]),
+            precomputed_bytes: 4,
+            paths: Vec::new(),
+            path_indices: HashMap::new(),
+            estimated: 100,
+            budget: 100 + 272 + 4 - 1,
+        };
+        let path = ["road".to_owned()];
+        assert!(router.declared(&path).is_err(), "one byte over budget");
+        assert!(router.paths.is_empty());
+        router.budget += 1;
+        assert_eq!(router.declared(&path).unwrap(), 0, "exact fit");
+        assert_eq!(router.declared(&path).unwrap(), 0, "reuse without charge");
     }
     #[test]fn tight_byte_budget_fails_closed_without_unbudgeted_precompute(){
         let mut m=manifest();

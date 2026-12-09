@@ -1873,7 +1873,13 @@ impl<'a> QimEngine<'a> {
                 let first = output.sinks.iter().map(|e| e.end).min_by(f64::total_cmp);
                 let (stats, output) = match first {
                     Some(at) if at <= t || !at.is_finite() => {
-                        return Err(bad("event-clock road preview found an output before or at its settled start"));
+                        let e = output.sinks.iter().min_by(|a, b| a.end.total_cmp(&b.end)).unwrap();
+                        let cell = &self.road_state.cells[e.from as usize];
+                        return Err(bad(format!(
+                            "event-clock road preview found an output before or at its settled start: \
+                             start={t:?} next={next:?} sink={e:?} road_debt={} debt_to={} head={:?}",
+                            cell.debt, cell.debt_to, cell.queue.front()
+                        )));
                     }
                     Some(at) if at < next => {
                         self.clock_event_audit[2] += 1;

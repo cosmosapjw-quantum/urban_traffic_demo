@@ -1414,7 +1414,16 @@ impl V1Road {
                             stats.sinks += 1;
                         }
                     }
-                    if settle { break; }
+                    if settle {
+                        // On the non-anchor event clock, a change in allocation can
+                        // put a positive residual's represented deadline at `now`.
+                        // Check actual rates below only if a rate ceiling allows it.
+                        let due = |debt: f64, rate: f64| debt > 0. && rate > 0. && now + debt / rate == now;
+                        if anchors || !s.clock_events || !(inc.iter().any(|&i| due(s.cells[i].debt, send_of(i)))
+                            || srcs.iter().any(|&j| due(s.cells[j].src_debt, receive[j]))) {
+                            break;
+                        }
+                    }
                     // Service of the outstanding debts at the original node allocation rates.
                     let mut beta: BTreeMap<usize, BTreeMap<usize, f64>> = BTreeMap::new();
                     future.clear();
@@ -1497,6 +1506,27 @@ impl V1Road {
                     } else {
                         self.rates_w(&beta, &send, &rec, &|k| if k >= n { self.groups[k - n][5] } else { self.groups[k][5] })?.into_iter().filter(|(_, r)| *r > 0.).collect()
                     };
+                    if settle {
+                        let mut paid = false;
+                        for (&i, &rate) in &rates {
+                            if i >= n {
+                                let cell = &mut s.cells[i - n];
+                                if now + cell.src_debt / rate == now {
+                                    cell.src_debt = 0.;
+                                    paid = true;
+                                }
+                            } else {
+                                let cell = &mut s.cells[i];
+                                if now + cell.debt / rate == now {
+                                    cell.debt = 0.;
+                                    cell.debt_to = usize::MAX;
+                                    paid = true;
+                                }
+                            }
+                        }
+                        if paid { continue; }
+                        break;
+                    }
                     if anchors {
                         // Missing positive allocation is a genuine pause, including preemption
                         // and an exhausted receiving budget. Inert cuts preserve equal-rate epochs.
@@ -4409,6 +4439,34 @@ mod tests {
         let mut legacy=road.qim_blank_config(0.,&nodewait_config(false)).unwrap();
         assert!(road.qim_step(&mut legacy,0.,vec![],&mut |_|{}).is_err());
         assert!(road.qim_step(&mut q,-1.,vec![],&mut |_|{}).is_err());
+    }
+
+    #[test]
+    fn event_clock_settles_only_service_due_at_the_represented_start() {
+        let t = 39906.936302484566_f64;
+        let ulp = f64::from_bits(t.to_bits() + 1) - t;
+        let road = V1Road::new_shared_routes("coastal-residual".into(), 1.,
+            vec![vec![100.,10.,1.,1.,100.,1.]], vec![None], vec![vec![0]],
+            vec![(0,0)], vec![car_class()], vec![vec![0]], vec![],
+            10_000_000, Some(10_000_000), true).unwrap();
+        let mut cfg = nodewait_config(true);
+        cfg.clock_events = true;
+        for remaining in [ulp, 2.910366392328001e-12] {
+            let mut q = road.qim_blank_config(t, &cfg).unwrap();
+            q.cells[0].queue.push_back(QimAtom {
+                id: 1, tag: 0, offset: 0, mass: 1., birth: 0., target: t, enter: 0.,
+            });
+            q.cells[0].debt = remaining;
+            q.cells[0].debt_to = 1;
+            let mut times = Vec::new();
+            road.qim_step(&mut q, 0., vec![], &mut |e| times.push(e.end)).unwrap();
+            if t + remaining == t {
+                assert_eq!(times, [t]);
+            } else {
+                assert!(times.is_empty());
+                assert_eq!(q.cells[0].debt, remaining);
+            }
+        }
     }
 
     fn nodewait_represented_service_deadline(rate:f64) {
