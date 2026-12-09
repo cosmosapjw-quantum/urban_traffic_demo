@@ -1,0 +1,380 @@
+{
+  "schema": "metroflow_q08_s2_feeder_validation_v1",
+  "case": "fabric_compact_river_s11",
+  "scope": "Combined bridge platform, feeder service and timetable intervention. No isolated causal effect of the platform is estimated.",
+  "input_sha256": {
+    "original_city": "7c2f17917573390cd0ef959e90b5a0ee807b92f889a21707095ac22da648bce3",
+    "derived_city": "44ca662be5d03a5dbeff0c5f2d017ec0e9153c00d40d4f5abf1223fd39c83b98",
+    "manifest": "a2116efd76c97dd817f8f42307b3957637a6cba8991a2ae31237dd0ccd6e93e8",
+    "mm": "d078bf4b41481263125387f31e6fd384075eb9bcebb89f1f66aa805bacc7fd69"
+  },
+  "baseline": {
+    "access_walk_max_s": 900.0,
+    "active_bridge_walk_edges": 2,
+    "bridge_sections_total": 2,
+    "bridge_urban_rule": true,
+    "doors_beyond_access_max_even_with_urban_bridges": 60,
+    "doors_bridge_walk_barrier": 0,
+    "doors_saved_by_active_bridge_urban": 0,
+    "doors_total": 642,
+    "doors_unreachable_active": 60,
+    "doors_within_access_max": 582,
+    "manifest_bus_attribution": {
+      "bus_outward_both_unreach": 15,
+      "bus_outward_dest_unreach_only": 144,
+      "bus_outward_no_door": 0,
+      "bus_outward_no_stop_within_access": 1220,
+      "bus_outward_origin_unreach_only": 1061,
+      "bus_outward_requested": 15010,
+      "bus_return_implied_unreachable": 1220,
+      "bus_return_requested": 15010,
+      "bus_total_no_stop_unreachable": 2440,
+      "bus_total_requested": 30020,
+      "matches_receipt_no_stop_outward": true,
+      "matches_receipt_requested": true,
+      "matches_receipt_unreachable_total": true,
+      "unreach_doors_carrying_any_bus_trips": 60,
+      "unreach_doors_carrying_dest_bus_trips": 2,
+      "unreach_doors_carrying_origin_bus_trips": 58
+    },
+    "nodes": 1923,
+    "python_runtime_dependency": "none",
+    "receipt_transit": {
+      "completed": 26713,
+      "paired_return_exact": true,
+      "requested": 30020,
+      "stranded": 867,
+      "unreachable": 2440,
+      "unreachable_reasons": {
+        "no_stop_within_access": 1220
+      }
+    },
+    "schema": "metroflow_q06_mm_diagnose_v1",
+    "transit_stops": 24,
+    "unreachable_door_walk_s": {
+      "disconnected_count": 0,
+      "finite_count": 60,
+      "max_s": 1398.6968994140625,
+      "min_s": 909.4299926757812,
+      "p50_s": 1079.7247314453125,
+      "p90_s": 1262.1455688476562
+    },
+    "urban_bridge_sections": 2,
+    "walk_edges": 2716
+  },
+  "coverage": {
+    "access_walk_max_s": 900.0,
+    "active_bridge_walk_edges": 5,
+    "bridge_sections_total": 5,
+    "bridge_urban_rule": true,
+    "doors_beyond_access_max_even_with_urban_bridges": 0,
+    "doors_bridge_walk_barrier": 0,
+    "doors_saved_by_active_bridge_urban": 0,
+    "doors_total": 642,
+    "doors_unreachable_active": 0,
+    "doors_within_access_max": 642,
+    "manifest_bus_attribution": {
+      "bus_calendar_requested_before_access_guard": 30020,
+      "bus_outward_both_unreach": 0,
+      "bus_outward_dest_unreach_only": 0,
+      "bus_outward_no_door": 0,
+      "bus_outward_no_stop_within_access": 0,
+      "bus_outward_origin_unreach_only": 0,
+      "bus_outward_requested": 15010,
+      "bus_return_implied_unreachable": 0,
+      "bus_return_requested": 15010,
+      "bus_total_no_stop_unreachable": 0,
+      "bus_total_requested": 30020,
+      "matches_receipt_no_stop_outward": true,
+      "matches_receipt_requested": true,
+      "matches_receipt_unreachable_total": true,
+      "person_legs_reassigned_to_noncar": 0,
+      "unreach_doors_carrying_any_bus_trips": 0,
+      "unreach_doors_carrying_dest_bus_trips": 0,
+      "unreach_doors_carrying_origin_bus_trips": 0
+    },
+    "nodes": 1926,
+    "python_runtime_dependency": "none",
+    "receipt_transit": {
+      "completed": 30020,
+      "paired_return_exact": false,
+      "requested": 30020,
+      "stranded": 0,
+      "unreachable": 0,
+      "unreachable_reasons": {}
+    },
+    "schema": "metroflow_q06_mm_diagnose_v1",
+    "transit_stops": 36,
+    "unreachable_door_walk_s": {
+      "disconnected_count": 0,
+      "finite_count": 0,
+      "max_s": null,
+      "min_s": null,
+      "p50_s": null,
+      "p90_s": null
+    },
+    "urban_bridge_sections": 5,
+    "walk_edges": 2719
+  },
+  "feeder_legs": [
+    {
+      "from": 148,
+      "length_m": 448.0148011535333,
+      "to": 514
+    },
+    {
+      "from": 514,
+      "length_m": 431.0729816484114,
+      "to": 549
+    },
+    {
+      "from": 549,
+      "length_m": 417.5004654641001,
+      "to": 714
+    },
+    {
+      "from": 714,
+      "length_m": 417.50046546410016,
+      "to": 549
+    },
+    {
+      "from": 549,
+      "length_m": 431.07298164841137,
+      "to": 514
+    },
+    {
+      "from": 514,
+      "length_m": 448.0148011535333,
+      "to": 148
+    },
+    {
+      "from": 78,
+      "length_m": 409.71390662874444,
+      "to": 32
+    },
+    {
+      "from": 32,
+      "length_m": 439.8570215465442,
+      "to": 51
+    },
+    {
+      "from": 51,
+      "length_m": 419.4097722156524,
+      "to": 60
+    },
+    {
+      "from": 60,
+      "length_m": 535.3000563228759,
+      "to": 1924
+    },
+    {
+      "from": 1924,
+      "length_m": 430.9827454501093,
+      "to": 13
+    },
+    {
+      "from": 13,
+      "length_m": 426.79620571761416,
+      "to": 142
+    },
+    {
+      "from": 142,
+      "length_m": 426.7962057176142,
+      "to": 13
+    },
+    {
+      "from": 13,
+      "length_m": 430.98274545010935,
+      "to": 1924
+    },
+    {
+      "from": 1924,
+      "length_m": 571.0531882866021,
+      "to": 39
+    },
+    {
+      "from": 39,
+      "length_m": 403.2487237076829,
+      "to": 36
+    },
+    {
+      "from": 36,
+      "length_m": 420.2649380907874,
+      "to": 32
+    },
+    {
+      "from": 32,
+      "length_m": 409.7139066287444,
+      "to": 78
+    },
+    {
+      "from": 1593,
+      "length_m": 438.87971089217444,
+      "to": 1557
+    },
+    {
+      "from": 1557,
+      "length_m": 438.8797108921744,
+      "to": 1593
+    }
+  ],
+  "platform_activity": [
+    {
+      "node": "platform:b833-13394:2",
+      "arrival_to_offer_sum_s": 1377.5,
+      "bus_legs_offered": 432,
+      "completed_no_replan_alightings": 85,
+      "completed_no_replan_boardings": 84,
+      "node_index": 1924
+    }
+  ],
+  "service_span": {
+    "latest_transit_return_release_s": 68399.60784008726,
+    "maximum_line_p95_completed_run_s": 1361.815019476242,
+    "quantile_rule": "sorted observations at round((n-1)*0.95), zero-based",
+    "transfer_walk_max_s": 300.0,
+    "service_end_s": 86400.0
+  },
+  "transit": {
+    "completed": 30020,
+    "completion_of_requested": 1.0,
+    "door_to_door_s": {
+      "max": 12799.15514119347,
+      "mean": 2613.898034638706,
+      "n": 30020,
+      "p50": 1633.9544928152573,
+      "p90": 6338.422516946986,
+      "p95": 7861.024886480009,
+      "p99": 11600.785409724856
+    },
+    "in_transit": 0,
+    "not_released_yet": 0,
+    "persons_denied_at_least_once": 10072,
+    "persons_replanned": 0,
+    "realized_minus_planned_arrival_s": {
+      "max": 11172.08262996743,
+      "mean": 1437.160175080409,
+      "n": 30020,
+      "p50": 369.9638866975729,
+      "p90": 4996.865527053211,
+      "p95": 6579.23577875839,
+      "p99": 10249.687773753583
+    },
+    "released": 30020,
+    "requested": 30020,
+    "returns_not_created": 0,
+    "returns_not_created_outward_unfinished": 0,
+    "returns_of_unreachable_outward": 0,
+    "rides_per_completed_trip": {
+      "max": 6.0,
+      "mean": 1.5781479013990674,
+      "n": 30020,
+      "p50": 1.0,
+      "p90": 3.0,
+      "p95": 3.0,
+      "p99": 4.0
+    },
+    "stranded": 0,
+    "stranded_by_reason": {
+      "no_itinerary_left": 0,
+      "replan_limit": 0
+    },
+    "supported": 30020,
+    "trips_created": 30020,
+    "unfinished": 0,
+    "unfinished_by_state": {
+      "on_board": 0,
+      "stranded_no_itinerary_left": 0,
+      "waiting_after_denial": 0,
+      "waiting_without_denial": 0,
+      "walking": 0
+    },
+    "unreachable": 0,
+    "unreachable_decided": 0,
+    "unreachable_reasons": {},
+    "wait_incl_unfinished_s": {
+      "max": 10810.887756554948,
+      "mean": 1344.4172819580715,
+      "n": 30020,
+      "p50": 279.34984108116623,
+      "p90": 4667.026136347435,
+      "p95": 6439.823216230448,
+      "p99": 10176.838131191944
+    },
+    "wait_s": {
+      "max": 10810.887756554948,
+      "mean": 1344.4172819580715,
+      "n": 30020,
+      "p50": 279.34984108116623,
+      "p90": 4667.026136347435,
+      "p95": 6439.823216230448,
+      "p99": 10176.838131191944
+    },
+    "waiting": 0
+  },
+  "runs": 2160,
+  "original_runs": 540,
+  "boardings": 47376,
+  "alightings": 47376,
+  "source_receipt_sha256": "08f61b8c1e5c702f66268a65d577d0fc8a9632d91afec96a438a8e8c8aa50239",
+  "observer_executable_sha256": "b7ea87846a3f2cd8c4fd2747d073bffdfafdcac2f345f87c51f7b1548bdf35c8",
+  "replay": {
+    "state_digests": [
+      [
+        43200.0,
+        "bac6c4a8692bc2b1ccffde05e030b786c150bb7aa92fc5c260569be7edebcab3"
+      ],
+      [
+        86400.0,
+        "f3ca7213388cc038979fdd811d891d05a67ef337d28a440acc0b586499c55cd0"
+      ]
+    ],
+    "checkpoint_format": "QIMSTAT4",
+    "runs": {
+      "t1": {
+        "time_s": 86400.0,
+        "threads": 1,
+        "peak_rss_bytes": 1760743424,
+        "wall_s": 40.736395717,
+        "manifest_sha256": "a2116efd76c97dd817f8f42307b3957637a6cba8991a2ae31237dd0ccd6e93e8",
+        "executable_sha256": "b7ea87846a3f2cd8c4fd2747d073bffdfafdcac2f345f87c51f7b1548bdf35c8",
+        "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;mm=b7cb977d14681412a0fe7327aeb1fd4e2aaa10843fa94fad3707cf5acc284de5",
+        "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+route-dyn-u60-r0.15-a60-m2-g300+qim-mm-v3-b7cb977d1468",
+        "receipt_sha256": "08f61b8c1e5c702f66268a65d577d0fc8a9632d91afec96a438a8e8c8aa50239"
+      },
+      "t8": {
+        "time_s": 86400.0,
+        "threads": 8,
+        "peak_rss_bytes": 1788129280,
+        "wall_s": 52.397938028,
+        "manifest_sha256": "a2116efd76c97dd817f8f42307b3957637a6cba8991a2ae31237dd0ccd6e93e8",
+        "executable_sha256": "b7ea87846a3f2cd8c4fd2747d073bffdfafdcac2f345f87c51f7b1548bdf35c8",
+        "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;mm=b7cb977d14681412a0fe7327aeb1fd4e2aaa10843fa94fad3707cf5acc284de5",
+        "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+route-dyn-u60-r0.15-a60-m2-g300+qim-mm-v3-b7cb977d1468",
+        "receipt_sha256": "5ace5805aec81af560fe6d41a233f0178c5abb8b73716f54f6596551aca16d61"
+      },
+      "save": {
+        "time_s": 43200.0,
+        "threads": 1,
+        "peak_rss_bytes": 1762070528,
+        "wall_s": 43.522459062,
+        "manifest_sha256": "a2116efd76c97dd817f8f42307b3957637a6cba8991a2ae31237dd0ccd6e93e8",
+        "executable_sha256": "b7ea87846a3f2cd8c4fd2747d073bffdfafdcac2f345f87c51f7b1548bdf35c8",
+        "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;mm=b7cb977d14681412a0fe7327aeb1fd4e2aaa10843fa94fad3707cf5acc284de5",
+        "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+route-dyn-u60-r0.15-a60-m2-g300+qim-mm-v3-b7cb977d1468",
+        "receipt_sha256": "869ebc9b7373d6459c7c7b21289fd4bf8d512c9dc2d74ae134d9953d6c800f7b"
+      },
+      "resume": {
+        "time_s": 86400.0,
+        "threads": 8,
+        "peak_rss_bytes": 1787985920,
+        "wall_s": 21.892004925,
+        "manifest_sha256": "a2116efd76c97dd817f8f42307b3957637a6cba8991a2ae31237dd0ccd6e93e8",
+        "executable_sha256": "b7ea87846a3f2cd8c4fd2747d073bffdfafdcac2f345f87c51f7b1548bdf35c8",
+        "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;mm=b7cb977d14681412a0fe7327aeb1fd4e2aaa10843fa94fad3707cf5acc284de5",
+        "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+route-dyn-u60-r0.15-a60-m2-g300+qim-mm-v3-b7cb977d1468",
+        "receipt_sha256": "c930d1a73cfde200699dceee45a7cb300340e32fbc1a6167e86ca9a3b8146b80"
+      }
+    }
+  }
+}

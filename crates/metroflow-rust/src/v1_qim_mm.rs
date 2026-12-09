@@ -800,9 +800,10 @@ impl<'a> QimEngine<'a> {
                 MODE_UNSUPPORTED
             } else {
                 match mode {
-                    "\"bus\"" => MODE_TRANSIT,
-                    "\"noncar\"" if od == u32::MAX || dd == u32::MAX || net.crow(od, dd) <= net.walk_max_crow => MODE_WALK,
-                    "\"noncar\"" => MODE_BIKE,
+                    "\"bus\"" if input["service"]["id"] != "arterial-feeder" ||
+                        [od, dd].iter().all(|&door| net.door_stops.get(door as usize).is_some_and(|s| !s.is_empty())) => MODE_TRANSIT,
+                    "\"noncar\"" | "\"bus\"" if od == u32::MAX || dd == u32::MAX || net.crow(od, dd) <= net.walk_max_crow => MODE_WALK,
+                    "\"noncar\"" | "\"bus\"" => MODE_BIKE,
                     _ => MODE_UNSUPPORTED,
                 }
             };
@@ -1690,14 +1691,45 @@ impl<'a> QimEngine<'a> {
         }
         let detour_tags: HashSet<u32> = mm.net.lines.iter().flat_map(|l| l.detour.iter().flatten().copied()).collect();
         let detour_legs = self.vtrips.iter().filter(|v| v.mode == 2 && detour_tags.contains(&v.tag)).count();
-        serde_json::json!({
+        let mut report = serde_json::json!({
             "bus_legs_on_detour": detour_legs, "detour_legs_available": detour_tags.len(),
             "identity": MM_ID, "input_identity": mm.net.identity, "service": mm.net.service, "time_s": now,
             "by_mode": modes, "lines": lines, "peak_active_runs": peak, "counters": counters,
             "line_attribution": {"rule": "first ride of each transit person (exact for one-ride trips)", "multi_ride_persons_denied": multi_ride_denied},
             "runs": mm.runs.len(), "bus_road_legs_offered": self.vehicles_offered[2], "bus_road_legs_completed": self.vehicles_completed[2],
             "stops": mm.net.stop_nodes.len(), "connections": mm.net.conns.len(),
-        })
+        });
+        if mm.net.service == "arterial-feeder" {
+            // Completed passengers without replans retain their entire executed itinerary.
+            let mut visits = vec![[0_u64;2]; mm.net.stop_nodes.len()];
+            for person in mm.trips.iter().filter(|p| p.mode == MODE_TRANSIT && p.status == ST_DONE && p.replans == 0) {
+                for &(line,board,alight,_) in &person.plan {
+                    let stops = &mm.net.lines[line as usize].stops;
+                    visits[stops[board as usize] as usize][0] += 1;
+                    visits[stops[alight as usize] as usize][1] += 1;
+                }
+            }
+            let mut last_exit = vec![None;mm.runs.len()];
+            let mut dwell_s = vec![0.;visits.len()];
+            let mut legs = vec![0_u64;visits.len()];
+            for bus in self.vtrips.iter().filter(|v| v.mode == 2) {
+                let r = bus.run as usize;
+                let line = &mm.net.lines[mm.net.run_line[r] as usize];
+                let stop = line.stops[bus.leg as usize] as usize;
+                let arrival = last_exit[r].unwrap_or(mm.runs[r].start);
+                dwell_s[stop] += bus.offered-arrival;
+                legs[stop] += 1;
+                last_exit[r] = Some(bus.exit);
+            }
+            report["stop_activity"] = serde_json::json!(mm.net.stop_nodes.iter().enumerate().map(|(i,node)|
+                serde_json::json!({"node_index":node,"completed_no_replan_boardings":visits[i][0],
+                "completed_no_replan_alightings":visits[i][1],"bus_legs_offered":legs[i],
+                "arrival_to_offer_sum_s":dwell_s[i]})).collect::<Vec<_>>());
+            report["latest_return_release_s"] = serde_json::json!(mm.trips.iter()
+                .filter(|p| p.mode == MODE_TRANSIT && self.legs[p.leg as usize].2.is_some())
+                .map(|p|p.release).max_by(f64::total_cmp));
+        }
+        report
     }
 }
 

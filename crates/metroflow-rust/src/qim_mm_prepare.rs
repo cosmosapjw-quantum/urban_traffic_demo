@@ -150,6 +150,8 @@ pub enum Service {
     ArterialBase,
     /// Arterial corridor lines, 5 min peak / 10 min base headway, 60 persons.
     ArterialHigh,
+    /// Bidirectional feeder legs and a full-day high-frequency arterial service.
+    ArterialFeeder,
     /// Arterial-base lines with the base headways halved on one chain only (`arterial-targeted:N`,
     /// chain N of the arterial design); the planner picks N from an earlier day's observed loads.
     ArterialTargeted(u8),
@@ -165,6 +167,7 @@ impl Service {
             "k12paired48" => Service::K12Paired48,
             "arterial-base" => Service::ArterialBase,
             "arterial-high" => Service::ArterialHigh,
+            "arterial-feeder" => Service::ArterialFeeder,
             t if t.starts_with("arterial-targeted:") => {
                 let c: u8 = t["arterial-targeted:".len()..].parse().map_err(|_| bad("arterial-targeted:N with a chain number N >= 1"))?;
                 if c == 0 || c > 64 {
@@ -183,7 +186,7 @@ impl Service {
                 }
                 Service::ArterialUpgrade(mask)
             }
-            _ => return Err(bad("service must be none, original24, k12paired48, arterial-base, arterial-high, arterial-targeted:N or arterial-upgrade:C1,C2")),
+            _ => return Err(bad("service must be none, original24, k12paired48, arterial-base, arterial-high, arterial-feeder, arterial-targeted:N or arterial-upgrade:C1,C2")),
         })
     }
     fn id(&self) -> String {
@@ -200,6 +203,7 @@ impl Service {
             Service::K12Paired48 => "k12paired48",
             Service::ArterialBase => "arterial-base",
             Service::ArterialHigh => "arterial-high",
+            Service::ArterialFeeder => "arterial-feeder",
             Service::ArterialTargeted(_) | Service::ArterialUpgrade(_) => unreachable!(),
         }
         .to_string()
@@ -579,6 +583,12 @@ fn walk_field(n: usize, edges: &[(usize, usize, f64)], sources: &[usize]) -> Vec
     dist
 }
 
+#[path = "qim_feeders.rs"]
+mod feeders;
+#[path = "qim_feeder_snapshot.rs"]
+mod feeder_snapshot;
+pub use feeder_snapshot::with_bridge_platforms;
+
 /// Build the multimodal input of `case` (identity: SHA-256 of the JSON with a blank identity).
 pub fn prepare(root: &Path, matrix: &Matrix, case: &Case, manifest: &Value, service: Service, bridge_urban: bool) -> CoreResult<Value> {
     prepare_lineage(root, matrix, case, manifest, service, bridge_urban, None)
@@ -821,6 +831,12 @@ fn prepare_inner(
         }
         Service::ArterialBase => arterial_lines(&sections, &node_ix, &xy, &net, &ids, &base_periods, 60., None)?,
         Service::ArterialHigh => arterial_lines(&sections, &node_ix, &xy, &net, &ids, &high_periods, 60., None)?,
+        Service::ArterialFeeder => {
+            let periods = [(high_periods[0].0, matrix.horizon_s, high_periods[1].2)];
+            let (mut lines, mut design) = arterial_lines(&sections, &node_ix, &xy, &net, &ids, &periods, 60., None)?;
+            design["feeders"] = feeders::extend(&mut lines, &doors, &wedges, &xy, &ids, &net, &periods)?;
+            (lines, design)
+        }
         Service::ArterialTargeted(c) => {
             let (l, d) = arterial_lines(&sections, &node_ix, &xy, &net, &ids, &base_periods, 60., Some((1u64 << (c - 1), &high_periods[..], true)))?;
             if !l.iter().any(|x| x.id.starts_with(&format!("art-{:02}-", c))) {

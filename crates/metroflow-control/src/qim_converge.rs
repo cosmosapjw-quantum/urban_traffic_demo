@@ -1232,17 +1232,17 @@ pub fn qim_link_volumes(args: &[String]) -> Result<Value> {
     }))
 }
 
-fn multi_source_reverse_dijkstra(n: usize, rev_adj: &[Vec<(usize, f32)>], sources: &[usize]) -> Vec<f32> {
-    let mut dist = vec![f32::INFINITY; n];
-    let mut heap: BinaryHeap<Reverse<(u32, usize)>> = BinaryHeap::new();
+fn multi_source_reverse_dijkstra(n: usize, rev_adj: &[Vec<(usize, f64)>], sources: &[usize]) -> Vec<f32> {
+    let mut dist = vec![f64::INFINITY; n];
+    let mut heap: BinaryHeap<Reverse<(u64, usize)>> = BinaryHeap::new();
     for &s in sources {
         if s < n && dist[s] > 0.0 {
             dist[s] = 0.0;
-            heap.push(Reverse((0.0_f32.to_bits(), s)));
+            heap.push(Reverse((0.0_f64.to_bits(), s)));
         }
     }
     while let Some(Reverse((bits, u))) = heap.pop() {
-        let du = f32::from_bits(bits);
+        let du = f64::from_bits(bits);
         if du > dist[u] {
             continue;
         }
@@ -1254,7 +1254,7 @@ fn multi_source_reverse_dijkstra(n: usize, rev_adj: &[Vec<(usize, f32)>], source
             }
         }
     }
-    dist
+    dist.into_iter().map(|d| d as f32).collect()
 }
 
 #[derive(Clone, Copy)]
@@ -1286,6 +1286,7 @@ impl SystematicSampler {
 fn attribute_manifest_bus_legs(
     manifest: &Value,
     block_unreach: &HashMap<&str, bool>,
+    require_stop_access: bool,
 ) -> Result<Value> {
     let cal = manifest.get("calendar").ok_or("manifest.calendar missing")?;
     let st = manifest.get("static").ok_or("manifest.static missing")?;
@@ -1430,6 +1431,7 @@ fn attribute_manifest_bus_legs(
     let (population, service_fraction, external_fraction, _, _) = config;
     let mut pick = [SystematicSampler::new(); 3];
     let mut bus_outward_requested = 0u64;
+    let mut reassigned_legs = 0u64;
     let mut bus_return_requested = 0u64;
     let mut bus_outward_no_door = 0u64;
     let mut bus_outward_origin_unreach_only = 0u64;
@@ -1503,12 +1505,14 @@ fn attribute_manifest_bus_legs(
                         continue;
                     }
                     // Every non-external outward bus leg has one paired return child leg.
+                    let endpoints = (label_door_unreach[home as usize], label_door_unreach[destination as usize]);
+                    if require_stop_access && endpoints != (Some(false), Some(false)) {
+                        reassigned_legs += 2 * count;
+                        continue;
+                    }
                     bus_outward_requested += count;
                     bus_return_requested += count;
-                    match (
-                        label_door_unreach[home as usize],
-                        label_door_unreach[destination as usize],
-                    ) {
+                    match endpoints {
                         (None, _) | (_, None) => {
                             bus_outward_no_door += count;
                         }
@@ -1545,7 +1549,7 @@ fn attribute_manifest_bus_legs(
         bus_outward_origin_unreach_only + bus_outward_dest_unreach_only + bus_outward_both_unreach;
     let mut union_blocks = distinct_unreach_origin_blocks.clone();
     union_blocks.extend(distinct_unreach_dest_blocks.iter().cloned());
-    Ok(json!({
+    let mut report = json!({
         "bus_outward_requested": bus_outward_requested,
         "bus_return_requested": bus_return_requested,
         "bus_total_requested": bus_outward_requested + bus_return_requested,
@@ -1559,7 +1563,12 @@ fn attribute_manifest_bus_legs(
         "unreach_doors_carrying_origin_bus_trips": distinct_unreach_origin_blocks.len(),
         "unreach_doors_carrying_dest_bus_trips": distinct_unreach_dest_blocks.len(),
         "unreach_doors_carrying_any_bus_trips": union_blocks.len(),
-    }))
+    });
+    if require_stop_access {
+        report["bus_calendar_requested_before_access_guard"] = json!(bus_outward_requested + bus_return_requested + reassigned_legs);
+        report["person_legs_reassigned_to_noncar"] = json!(reassigned_legs);
+    }
+    Ok(report)
 }
 
 /// Theorem R08.1: Voronoi walk-access reachability partition of multimodal doors
@@ -1633,9 +1642,9 @@ pub fn diagnose_mm(args: &[String]) -> Result<Value> {
     }
 
     let walk = mm["walk"].as_array().ok_or("mm.walk missing")?;
-    let mut rev_active: Vec<Vec<(usize, f32)>> = vec![Vec::new(); n];
-    let mut rev_no_bridge: Vec<Vec<(usize, f32)>> = vec![Vec::new(); n];
-    let mut rev_with_urban: Vec<Vec<(usize, f32)>> = vec![Vec::new(); n];
+    let mut rev_active = vec![Vec::new(); n];
+    let mut rev_no_bridge = vec![Vec::new(); n];
+    let mut rev_with_urban = vec![Vec::new(); n];
     let mut active_bridge_edges = 0usize;
     let mut active_edges_set: std::collections::HashSet<(usize, usize)> = std::collections::HashSet::with_capacity(walk.len());
 
@@ -1643,9 +1652,8 @@ pub fn diagnose_mm(args: &[String]) -> Result<Value> {
         let arr = e.as_array().ok_or("walk edge")?;
         let u = arr[0].as_u64().ok_or("walk u")? as usize;
         let v = arr[1].as_u64().ok_or("walk v")? as usize;
-        // `mm.walk` tuple format is `[u, v, length_m, walk_time_s]` (symmetric `f32` walk_time_s),
-        // matching `v1_qim_mm::MmNet::build`.
-        let walk_s = arr[3].as_f64().ok_or("walk time_s")? as f32;
+        // MmNet sums f64 edge times, then stores each finished walk field in f32.
+        let walk_s = arr[3].as_f64().ok_or("walk time_s")?;
         let key = if u <= v { (u, v) } else { (v, u) };
         active_edges_set.insert(key);
         let is_bridge = bridge_pairs.contains_key(&key);
@@ -1666,7 +1674,7 @@ pub fn diagnose_mm(args: &[String]) -> Result<Value> {
     for (&(u, v), (w_s, hier)) in &bridge_pairs {
         let is_urban = !matches!(hier.as_str(), "expressway" | "motorway" | "ramp");
         if is_urban && !active_edges_set.contains(&(u, v)) && u < n && v < n {
-            let wf = *w_s as f32;
+            let wf = *w_s;
             rev_with_urban[v].push((u, wf));
             rev_with_urban[u].push((v, wf));
         }
@@ -1756,7 +1764,7 @@ pub fn diagnose_mm(args: &[String]) -> Result<Value> {
 
     let mut manifest_attribution = manifest
         .as_ref()
-        .map(|m| attribute_manifest_bus_legs(m, &block_unreach))
+        .map(|m| attribute_manifest_bus_legs(m, &block_unreach, mm["service"]["id"] == "arterial-feeder"))
         .transpose()?;
     if let (Some(attr), Some(rt)) = (manifest_attribution.as_mut(), receipt_transit.as_ref()) {
         let r_no_stop = rt["unreachable_reasons"]["no_stop_within_access"]

@@ -7,12 +7,13 @@
 //!        metroflow-morph-city fabric-calibrate FAB2_DIR OUT_JSON [--exclude TOWN ...]
 //!        metroflow-morph-city fabric-validate FAB2_DIR OUT_JSON [--seeds 11,12] [--terrain flat] [--size 8000] [--population 100000] [--families f1,f2]
 //!        metroflow-morph-city styles
+//!        metroflow-morph-city feeder-platforms CITY_JSON NEW_CITY_JSON
 //! `generate-with` runs the fabric generator (fabric-* styles) from another calibration table,
 //! such as a held-out fold of tools/research/fabric_calibration.py.
 use _metroflow_rust::atlas_morph;
 use std::{
     fs::{File, OpenOptions},
-    io::{BufReader, BufWriter},
+    io::{BufReader, BufWriter, Write},
 };
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a: Vec<String> = std::env::args().collect();
@@ -25,6 +26,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         )
     };
     match a.get(1).map(String::as_str) {
+        Some("feeder-platforms") if a.len() == 4 => {
+            let city = serde_json::from_reader(BufReader::new(File::open(&a[2])?))?;
+            let result = _metroflow_rust::qim_mm_prepare::with_bridge_platforms(city)?;
+            let mut out = create(&a[3])?;
+            serde_json::to_writer(&mut out, &result)?;
+            out.flush()?;
+        }
         Some("generate") if a.len() == 9 || a.len() == 10 => {
             let size: f64 = a[4].parse()?;
             let grain: f64 = a.get(9).map_or(Ok(1.), |x| x.parse())?;
@@ -178,7 +186,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             _metroflow_rust::atlas_fabric::STYLES.join(" ")
         ),
         _ => {
-            return Err("usage: metroflow-morph-city generate STYLE TERRAIN SIZE_M SEED POPULATION CITY_JSON RECEIPT_JSON [GRAIN] | generate-with CALIBRATION_JSON STYLE TERRAIN SIZE_M SEED POPULATION CITY_JSON RECEIPT_JSON | metrics CITY_JSON METRICS_JSON | audit CITY_JSON [LABEL] [--out OUT_JSON] | fabric-city CITY_JSON OUT_JSON | fabric-calibrate FAB2_DIR OUT_JSON [--exclude TOWN ...] | fabric-validate FAB2_DIR OUT_JSON [...] | styles".into())
+            return Err("usage: metroflow-morph-city generate STYLE TERRAIN SIZE_M SEED POPULATION CITY_JSON RECEIPT_JSON [GRAIN] | generate-with CALIBRATION_JSON STYLE TERRAIN SIZE_M SEED POPULATION CITY_JSON RECEIPT_JSON | feeder-platforms CITY_JSON NEW_CITY_JSON | metrics CITY_JSON METRICS_JSON | audit CITY_JSON [LABEL] [--out OUT_JSON] | fabric-city CITY_JSON OUT_JSON | fabric-calibrate FAB2_DIR OUT_JSON [--exclude TOWN ...] | fabric-validate FAB2_DIR OUT_JSON [...] | styles".into())
         }
     }
     Ok(())

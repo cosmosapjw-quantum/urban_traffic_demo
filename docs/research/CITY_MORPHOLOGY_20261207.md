@@ -1584,3 +1584,9 @@ Minor findings and nits recorded or fixed:
 Tests at `bf3d541e`: research pytest 26 passed (14 block-count ablation, 5 density-gap split, 1
 elongation diagnosis, 6 validation reuse); Rust `--lib` 531 passed, 8 ignored; frontend 42 passed,
 3 skipped; `check_docs_r9.py`, `check_docs_r10.py`, and `check_docs_r11.py` all pass.
+
+### Q08 S2: transit on a derived bridge network
+
+`metroflow-morph-city feeder-platforms` splits long urban bridge decks along their original 3D centreline in a separately bound native snapshot. Build its manifest with `metroflow-native-city prepare` and use `arterial-feeder` with `metroflow-qim-mm-prepare`. Use the matching manifest, sidecar and checkpoint identity together. The original fabric remains the morphology reference.
+
+On the seed-11 fabric river city, the combined feeder and timetable candidate served all 642 doors within 900 walking seconds. All 30,020 requested transit trips completed; no trips were reassigned. Scheduled runs changed from 540 to 2,160. The mid-bridge stop on `b833-13394` recorded 84 boardings and 85 alightings among completed trips without replanning. These are joint-intervention results, not a platform-only effect. Counts, exposure, replay digests and inputs: `results/q08_release_candidate_20261209/s2_transit_validation.json`.
