@@ -28,3 +28,5 @@ jobs:
         run: PYTHONPATH=frontend/src python3 -S -m unittest discover -s frontend/tests
       - name: Verify committed Q06/Q07 documentation and guardrails
         run: python3 tools/research/q06_check_docs.py .
+      - name: Verify Q08 machine-readable readiness design package
+        run: python3 tools/research/q08_validate_design_package.py .

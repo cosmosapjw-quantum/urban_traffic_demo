@@ -1,0 +1,53 @@
+{
+  "schema": "metroflow_q08_design_package_manifest_v1",
+  "package_dir": "docs/qim/q08_readiness_design_20261209",
+  "status": "DESIGN_SPECIFIED",
+  "parent_q07_commit": "726f277b",
+  "file_count": 6,
+  "total_payload_bytes": 55896,
+  "max_package_bytes_guardrail": 64000,
+  "files": [
+    {
+      "filename": "00_q07_baseline_readiness_report.json",
+      "schema": "metroflow_q07_readiness_upgrade_final_report_v1",
+      "bytes": 17307,
+      "sha256": "c77325179ed36b15e5a8867468b919c46f8e0741508aec75ea7dd5b26b3b9d93",
+      "summary": "Verbatim Q07 U01-U06 verified baseline readiness report JSON"
+    },
+    {
+      "filename": "01_blocker_taxonomy_and_governance_gates.json",
+      "schema": "metroflow_q08_blocker_taxonomy_v1",
+      "bytes": 12295,
+      "sha256": "36e49402615627f3418a9921f7026e8921f6f6f0d253379c7befab04d8bd324b",
+      "summary": "Causal NOT_READY blocker registry (BLK-T1/T2) and 4 mandatory User Governance Decision gates (UGD-1..4)"
+    },
+    {
+      "filename": "02_track_t1_scientific_and_morphology_design.json",
+      "schema": "metroflow_q08_track_t1_design_v1",
+      "bytes": 8545,
+      "sha256": "4e791b7301cebcb5aa65497424d7c42892d3d218d3304ac24a9ebe9531c5c1c0",
+      "summary": "Track T1 behavior-cluster design (S1-S4) for scientific calibration and urban morphology paper readiness"
+    },
+    {
+      "filename": "03_track_t2_production_and_release_design.json",
+      "schema": "metroflow_q08_track_t2_design_v1",
+      "bytes": 7090,
+      "sha256": "21ce40b05b16bfa944002081f351d0d978429021fec01d6308fa42fd828a9ad6",
+      "summary": "Track T2 behavior-cluster design (P1-P4) for portable production/release-candidate readiness"
+    },
+    {
+      "filename": "04_execution_dag_tdd_and_verification_contract.json",
+      "schema": "metroflow_q08_execution_dag_v1",
+      "bytes": 6767,
+      "sha256": "5c482059315c6ba742084ce8c057eba3a44557ed609027a63f2c053b8eb30750",
+      "summary": "Acyclic execution DAG (D00..B01), behavior-cluster TDD, process-inflation guardrails, and resource envelope"
+    },
+    {
+      "filename": "05_agent_handoff_protocol.json",
+      "schema": "metroflow_q08_agent_handoff_v1",
+      "bytes": 3892,
+      "sha256": "c40c6290f8865c86cfe4230f39f90e45daaa8e36445e39ef4f21a5d76ba6905f",
+      "summary": "Machine-readable next-agent handoff protocol, state verification invariants, and documentation rules"
+    }
+  ]
+}

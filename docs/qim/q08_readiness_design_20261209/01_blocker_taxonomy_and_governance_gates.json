@@ -1,0 +1,306 @@
+{
+  "schema": "metroflow_q08_blocker_taxonomy_v1",
+  "status": "DESIGN_SPECIFIED",
+  "parent_q07_commit": "726f277b",
+  "baseline_report_file": "00_q07_baseline_readiness_report.json",
+  "protected_invariants": {
+    "origin_main_sha": "01c80b43",
+    "plan_json_path": "docs/qim/PLAN.json",
+    "plan_json_sha256": "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c",
+    "plan_json_acceptance_status": "FAILED",
+    "plan_json_release_accepted": false,
+    "rule8_generator_sha256": {
+      "crates/metroflow-rust/src/atlas_fabric.rs": "82513ff8393b8037084da21f2007b2e2a4dc7fc492d40aefe179e10fc0266f18",
+      "crates/metroflow-rust/src/atlas_grow.rs": "caa5b64695ce1d962a62d4211223cb3d5fd9f0fd0c9ee664fbcf605a79f40453"
+    },
+    "rule8_repair_budget_status": {
+      "block_size_v2": {
+        "used": 2,
+        "max": 2,
+        "remaining": 0,
+        "closed": true
+      },
+      "block_shape_elongation_v2": {
+        "used": 1,
+        "max": 2,
+        "remaining": 1,
+        "withdrawn_attempt_commit": "18ff0987",
+        "reverted_in_commit": "3c65f9ab"
+      }
+    },
+    "q04_scientific_gate_path": "artifacts/qim_q04_entry_closure_20261204/C09/completion/SCIENTIFIC_GATE.json",
+    "q04_publication_and_backup_pending": true,
+    "q04_consumed_files_count": 3636
+  },
+  "user_governance_decisions": [
+    {
+      "id": "UGD-1",
+      "topic": "morphology_density_scope",
+      "status": "PENDING_USER_DECISION",
+      "question_ko": "Rule 8상 v2 블록 크기 수리는 2/2 소진 상태이며 잔여 밀도 격차(both 1.403–2.313x)의 주원인은 방사 대역 토지이용 사전확률(own_band_use_over_town 기하평균 1.224–1.502)입니다. 어느 경로를 승인할까요?",
+      "recommended_option": "OPTION_A_BAND_PRIOR_CALIBRATION",
+      "options": [
+        {
+          "code": "OPTION_A_BAND_PRIOR_CALIBRATION",
+          "summary_ko": "v2 plan_row 블록 크기 규칙은 유지한 채 109개 보정 도시에서 추정한 방사 대역 토지이용·타일 분위수 사전확률만 LOTO 교차검증으로 보정하고, Rule 8 잔여 1회 블록 형상(elongation) 수리를 병행"
+        },
+        {
+          "code": "OPTION_B_AUTHORIZE_FABRIC_V3_BRANCH",
+          "summary_ko": "신규 research/city-generator-v3-* 브랜치 계약을 열어 방사 대역 사전확률 + plan_row 개수/스트립 + Mesh::fork(+0.6–1.5% 잔여) 통합 재설계를 승인"
+        },
+        {
+          "code": "OPTION_C_V2_ELONGATION_ONLY_BOUNDED_SCOPE",
+          "summary_ko": "v2에서는 잔여 1회 블록 형상(elongation) 수리만 수행하고, 밀도 격차는 분해 정리 중심의 경계형 진단 논문으로 한정"
+        }
+      ]
+    },
+    {
+      "id": "UGD-2",
+      "topic": "traffic_physics_validation_scope",
+      "status": "PENDING_USER_DECISION",
+      "question_ko": "AGENTS.md의 external-data learning 금지 원칙 하에서 과학적 교통동역학 검증 범위를 어떻게 설정할까요?",
+      "recommended_option": "OPTION_A_FIRST_PRINCIPLES_STYLIZED_FACTS",
+      "options": [
+        {
+          "code": "OPTION_A_FIRST_PRINCIPLES_STYLIZED_FACTS",
+          "summary_ko": "외부 학습 0건 유지: SI 도로 기하학에서 유도한 삼각 기본도(vf, w, kj)로 4-격자 dt 수렴(10/5/2.5/1.25 s), 네트워크 MFD 이력 현상, 동적 경로 후회 감소 및 OpenAlex 문헌 법칙 대비 검증 수행"
+        },
+        {
+          "code": "OPTION_B_READONLY_EMPIRICAL_BENCHMARK",
+          "summary_ko": "파라미터 학습·피팅 없이 오프라인 공개 도시 OD/교통량 벤치마크 1건과의 읽기 전용 거시 관측치 비교를 명시적으로 허용"
+        }
+      ]
+    },
+    {
+      "id": "UGD-3",
+      "topic": "q04_external_archive_disposition",
+      "status": "PENDING_USER_DECISION",
+      "question_ko": "metroflow plan validate가 미마운트 호스트 절대경로(Q04 외부 원시 아카이브 3,636파일) 때문에 fail-closed 상태입니다. 어느 방식으로 릴리스 게이트 이식성을 닫을까요?",
+      "recommended_option": "OPTION_A_PROMOTE_PORTABLE_PLAN_V1_5",
+      "options": [
+        {
+          "code": "OPTION_A_PROMOTE_PORTABLE_PLAN_V1_5",
+          "summary_ko": "현 PLAN.json(v1.4.0)을 불변 PLAN_1_4.json으로 보존(validate-repo 검증)하고, 호스트 절대경로 0건의 저장소 상대경로·SHA-256 결합 PLAN v1.5.0 + q08_gate.rs를 승격해 임의 머신·CI에서 plan validate 통과 달성"
+        },
+        {
+          "code": "OPTION_B_MOUNT_AND_SEAL_Q04_RAW",
+          "summary_ko": "로컬 cosmosapjw에 원본 Q04 외부 원시 아카이브를 복원·마운트해 기존 C10 봉인을 완료"
+        }
+      ]
+    },
+    {
+      "id": "UGD-4",
+      "topic": "release_signoff_boundary",
+      "status": "PENDING_USER_DECISION",
+      "question_ko": "에이전트 완료 목표를 연구 브랜치 상의 기술적 릴리스 후보 검증 완료(VERIFIED_RELEASE_CANDIDATE, release_accepted=false 유지)로 두고, 최종 release_accepted=true 전환 및 main 병합은 소유자 직접 승인으로 분리할까요?",
+      "recommended_option": "OPTION_A_RELEASE_CANDIDATE_HUMAN_SIGNOFF",
+      "options": [
+        {
+          "code": "OPTION_A_RELEASE_CANDIDATE_HUMAN_SIGNOFF",
+          "summary_ko": "기술 게이트 전부 통과(VERIFIED_RELEASE_CANDIDATE)까지 에이전트가 완수하고, 최종 release_accepted=true 및 main 병합은 사용자 수동 승인으로 분리 유지"
+        },
+        {
+          "code": "OPTION_B_PREPARE_FINAL_RELEASE_PATCH_ONLY",
+          "summary_ko": "기술 게이트 통과 후 별도 미적용 release_signoff 패치만 생성해 사용자 검토 후 적용"
+        }
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "id": "BLK-T1-01",
+      "target_track": "T1_SCIENTIFIC_AND_MORPHOLOGY_PAPER",
+      "severity": "P0",
+      "title": "Morphology block-density gap (1.403–2.313x both; 1.537–2.607x trace) and gridiron block_elongation gap (1.981)",
+      "evidence_files": [
+        "results/city_morphology_20261207/fabric_v2/density_gap_split_7a203fc2.json",
+        "results/city_morphology_20261207/fabric_v2/elongation_repair_18ff0987.json",
+        "docs/research/CITY_MORPHOLOGY_20261207.md"
+      ],
+      "baseline_metrics": {
+        "trace_blocks_per_km2_ratio_median_by_family": {
+          "compact": 1.641,
+          "finegrain": 1.537,
+          "estates": 2.607,
+          "gridiron": 1.692,
+          "mixed": 1.830
+        },
+        "both_blocks_per_km2_ratio_median_by_family": {
+          "compact": 1.403,
+          "finegrain": 1.466,
+          "estates": 2.313,
+          "gridiron": 1.566,
+          "mixed": 1.667
+        },
+        "own_band_use_over_town_geomean_by_family": {
+          "compact": 1.405,
+          "finegrain": 1.343,
+          "estates": 1.502,
+          "gridiron": 1.224,
+          "mixed": 1.353
+        },
+        "gridiron_elongation_ratio_7a203fc2": 1.981
+      },
+      "requires_decisions": [
+        "UGD-1"
+      ],
+      "addressed_by_clusters": [
+        "S1"
+      ]
+    },
+    {
+      "id": "BLK-T1-02",
+      "target_track": "T1_SCIENTIFIC_AND_MORPHOLOGY_PAPER",
+      "severity": "P0",
+      "title": "Multimodal transit completion 89.0% (2,440 no_stop_within_access from 60/642 doors > 900 s + 867 stranded)",
+      "evidence_files": [
+        "results/q06_convergence_20261208/u06_verified_ablation_and_readiness.json",
+        "crates/metroflow-control/src/qim_converge.rs",
+        "crates/metroflow-rust/src/v1_qim_mm.rs"
+      ],
+      "baseline_metrics": {
+        "transit_completed": 26713,
+        "transit_requested": 30020,
+        "transit_completion_pct": 89.0,
+        "no_stop_within_access_total": 2440,
+        "doors_unreachable": 60,
+        "doors_total": 642,
+        "doors_unreachable_pct": 9.3,
+        "bridge_walk_barrier_doors": 0,
+        "stranded_total": 867
+      },
+      "requires_decisions": [],
+      "addressed_by_clusters": [
+        "S2"
+      ]
+    },
+    {
+      "id": "BLK-T1-03",
+      "target_track": "T1_SCIENTIFIC_AND_MORPHOLOGY_PAPER",
+      "severity": "P0",
+      "title": "Synthetic traffic dynamics lack 4-grid dt convergence and macroscopic physical-regime validation",
+      "evidence_files": [
+        "docs/qim/PLAN.json",
+        "docs/qim/q06_convergence_20261208/U05_READINESS_UPGRADE.md"
+      ],
+      "baseline_metrics": {
+        "external_data_learning_prohibited": true,
+        "fabric_flagship_dt_grids_verified": 1,
+        "mfd_hysteresis_certificate_present": false
+      },
+      "requires_decisions": [
+        "UGD-2"
+      ],
+      "addressed_by_clusters": [
+        "S3"
+      ]
+    },
+    {
+      "id": "BLK-T1-04",
+      "target_track": "T1_SCIENTIFIC_AND_MORPHOLOGY_PAPER",
+      "severity": "P1",
+      "title": "R01–R10 theorems backed only by hand derivations and 9 finite spot tests rather than property-based/mechanized proofs",
+      "evidence_files": [
+        "crates/metroflow-rust/tests/q06_theory_checks.rs",
+        "docs/qim/q06_convergence_20261208/R01.md"
+      ],
+      "baseline_metrics": {
+        "spot_test_count": 9,
+        "randomized_property_trials_per_theorem": 0,
+        "mechanized_lean4_theorems": 0
+      },
+      "requires_decisions": [],
+      "addressed_by_clusters": [
+        "S4"
+      ]
+    },
+    {
+      "id": "BLK-T2-01",
+      "target_track": "T2_PRODUCTION_AND_RELEASE",
+      "severity": "P0",
+      "title": "metroflow plan validate fails closed on unmounted host-local Q04 external raw archive (3,636 absolute paths)",
+      "evidence_files": [
+        "crates/metroflow-control/src/q04_gate.rs",
+        "artifacts/qim_q04_entry_closure_20261204/C09/completion/SCIENTIFIC_GATE.json"
+      ],
+      "baseline_metrics": {
+        "plan_validate_repo_passes": true,
+        "plan_validate_passes_off_host": false,
+        "publication_and_backup_pending": true,
+        "consumed_files_count": 3636
+      },
+      "requires_decisions": [
+        "UGD-3"
+      ],
+      "addressed_by_clusters": [
+        "P1"
+      ]
+    },
+    {
+      "id": "BLK-T2-02",
+      "target_track": "T2_PRODUCTION_AND_RELEASE",
+      "severity": "P0",
+      "title": "docs/qim/PLAN.json v1.4.0 holds acceptance_status=FAILED and release_accepted=false",
+      "evidence_files": [
+        "docs/qim/PLAN.json",
+        "crates/metroflow-control/src/qim_plan.rs"
+      ],
+      "baseline_metrics": {
+        "version": "1.4.0",
+        "acceptance_status": "FAILED",
+        "amended_acceptance_status": "VERIFIED_SCOPED",
+        "release_accepted": false
+      },
+      "requires_decisions": [
+        "UGD-3",
+        "UGD-4"
+      ],
+      "addressed_by_clusters": [
+        "P1",
+        "P4"
+      ]
+    },
+    {
+      "id": "BLK-T2-03",
+      "target_track": "T2_PRODUCTION_AND_RELEASE",
+      "severity": "P1",
+      "title": "Anchor/causal event clocks not flagship-verified (24h, threads=1 vs 8, save/resume) plus NIT-R2-2 Router::intern 1-path margin",
+      "evidence_files": [
+        "crates/metroflow-rust/src/v1_qim_road.rs",
+        "crates/metroflow-rust/src/v1_qim_engine.rs",
+        "crates/metroflow-rust/src/v1_engine.rs"
+      ],
+      "baseline_metrics": {
+        "anchor_clock_flagship_24h_verified": false,
+        "causal_clock_flagship_24h_verified": false,
+        "router_intern_checks_precomputed_bytes": false
+      },
+      "requires_decisions": [],
+      "addressed_by_clusters": [
+        "P2"
+      ]
+    },
+    {
+      "id": "BLK-T2-04",
+      "target_track": "T2_PRODUCTION_AND_RELEASE",
+      "severity": "P1",
+      "title": "No rust-toolchain.toml pin (broken local 1.99.0 rustup manifest), no external corpus CLI verifier, no clean-room wheel/CLI smoke check",
+      "evidence_files": [
+        "Cargo.lock",
+        "docs/qim/q06_convergence_20261208/U05_READINESS_UPGRADE.md",
+        "crates/metroflow-control/src/main.rs"
+      ],
+      "baseline_metrics": {
+        "rust_toolchain_toml_present": false,
+        "cargo_lock_sha256": "d7ee04ca3f77da29b69841a41fa87a25d456060b766a7290a9eab480fb4d9049",
+        "corpus_verify_cli_present": false,
+        "clean_room_package_smoke_verified": false
+      },
+      "requires_decisions": [],
+      "addressed_by_clusters": [
+        "P3",
+        "P4"
+      ]
+    }
+  ]
+}

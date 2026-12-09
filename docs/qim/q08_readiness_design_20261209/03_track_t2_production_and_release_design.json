@@ -1,0 +1,129 @@
+{
+  "schema": "metroflow_q08_track_t2_design_v1",
+  "status": "DESIGN_SPECIFIED",
+  "track_id": "T2_PRODUCTION_AND_RELEASE",
+  "target_row_ko": "프로덕션/릴리스",
+  "from_verdict": "NOT_READY",
+  "to_verdict": "READY (VERIFIED_RELEASE_CANDIDATE awaiting human release_accepted)",
+  "personal_research_scope_boundary": "Single-user personal research code per AGENTS.md; multi-user auth/RBAC, attacker threat models, and anti-tamper signing remain out of scope. Checksums/manifests serve reproducibility and accidental-corruption detection only.",
+  "clusters": [
+    {
+      "id": "P1",
+      "name": "portable_plan_v1_5_and_archive_closure",
+      "addresses_blockers": [
+        "BLK-T2-01",
+        "BLK-T2-02"
+      ],
+      "requires_decisions": [
+        "UGD-3"
+      ],
+      "target_files": [
+        "crates/metroflow-control/src/qim_plan.rs",
+        "crates/metroflow-control/src/q08_gate.rs",
+        "crates/metroflow-control/tests/cli.rs",
+        "artifacts/q08_release_candidate_20261209/PLAN_1_4.json",
+        "docs/qim/PLAN.json"
+      ],
+      "design_invariants": [
+        "Snapshot existing docs/qim/PLAN.json (SHA-256 2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c) verbatim into artifacts/q08_release_candidate_20261209/PLAN_1_4.json without modifying q03_gate.rs, q04_gate.rs, or q05_gate.rs historical validators",
+        "Under UGD-3 OPTION_A: promote PLAN v1.5.0 validated by q08_gate.rs using duplicate-rejecting strict_json and strictly repository-relative normal component paths + SHA-256 bindings (zero /home/cosmosapjw absolute paths), preserving historical v1.0/v1.4 records via validate_repo while making `metroflow plan validate --root .` exit 0 on any clean checkout/CI",
+        "Under UGD-3 OPTION_B: restore and verify canonical external Q04 raw archive (3,636 files) and seal C10 publication receipt without weakening q04_gate.rs"
+      ],
+      "public_tdd_red_green_tests": [
+        "crates/metroflow-control/tests/q08_plan_v1_5_gate.rs (RED: rejects duplicate JSON keys, path traversal, host-absolute paths, altered PLAN_1_4.json bytes, or mismatched receipt SHA-256; GREEN: passes on clean checkout without external /home paths)"
+      ],
+      "acceptance_gates": {
+        "metroflow_plan_validate_exits_0_off_host": true,
+        "host_absolute_paths_in_active_plan_evidence": 0,
+        "historical_gate_modules_unweakened": true,
+        "release_accepted_stays_false_until_human_signoff": true
+      }
+    },
+    {
+      "id": "P2",
+      "name": "anchor_causal_clock_and_strict_budget_closure",
+      "addresses_blockers": [
+        "BLK-T2-03"
+      ],
+      "requires_decisions": [],
+      "target_files": [
+        "crates/metroflow-rust/src/v1_engine.rs",
+        "crates/metroflow-rust/tests/q08_clock_flagship_parity.rs",
+        "tools/research/q08_release_matrix_runner.py"
+      ],
+      "design_invariants": [
+        "Fix NIT-R2-2 in v1_engine.rs Router::intern (~line 501): assert self.estimated.saturating_add(self.precomputed_bytes) <= self.budget so even a single-path transient overshoot above byte_budget fails closed immediately",
+        "Run 24h flagship and 3-city release-matrix campaigns on both clock=events;source=causal and clock=anchors (including adaptive_free on kinematic-wave and point-queue) under timeout 7200 prlimit --as=8589934592",
+        "Verify threads=1 vs threads=8 bit-identical state_digests, 43,200 s fresh-process --save/--resume QIMSTAT5 SHA-256 bit-identity, and peak RSS < 4 GiB design target"
+      ],
+      "public_tdd_red_green_tests": [
+        "crates/metroflow-rust/src/v1_engine.rs (unit test: Router::intern rejects exact boundary when estimated + precomputed_bytes > budget)",
+        "crates/metroflow-rust/tests/q08_clock_flagship_parity.rs (self-contained anchor/causal multi-law + save/resume parity; #[ignore] flagship 24h check under METROFLOW_Q06_RAW_DIR)"
+      ],
+      "acceptance_gates": {
+        "anchor_clock_24h_bit_identical_t1_vs_t8_and_resume": true,
+        "causal_clock_24h_bit_identical_t1_vs_t8_and_resume": true,
+        "peak_rss_bytes_max": 4294967296,
+        "wall_s_hard_limit": 7200,
+        "router_intern_zero_overshoot_tested": true
+      }
+    },
+    {
+      "id": "P3",
+      "name": "reproducible_toolchain_and_external_corpus_verifier",
+      "addresses_blockers": [
+        "BLK-T2-04"
+      ],
+      "requires_decisions": [],
+      "target_files": [
+        "rust-toolchain.toml",
+        "crates/metroflow-control/src/main.rs",
+        "crates/metroflow-control/src/qim_corpus.rs",
+        "results/q08_release_candidate_20261209/external_corpus_manifest.json",
+        ".github/workflows/akm3-native.yml"
+      ],
+      "design_invariants": [
+        "Resolve NIT-R2-3: repair/validate local rustup toolchain manifest or pin exact supported Rust channel in rust-toolchain.toml verified with `cargo test --locked --workspace` (0 warnings on default and python-extension)",
+        "Add `metroflow corpus verify --manifest <MANIFEST_JSON> --raw-dir <DIR>` verifying SHA-256, byte length, and ODbL attribution metadata for all external OSM and flagship inputs fail-closed without committing raw OSM bytes to git"
+      ],
+      "public_tdd_red_green_tests": [
+        "crates/metroflow-control/tests/q08_corpus_verify_cli.rs (RED: fails closed on missing file, wrong SHA-256, or path traversal; GREEN: passes on valid synthetic and external corpus manifests)"
+      ],
+      "acceptance_gates": {
+        "rust_toolchain_toml_locked_build_passes": true,
+        "compiler_warnings_default_and_pyext": 0,
+        "corpus_verify_cli_fail_closed_tested": true,
+        "raw_osm_committed_to_git": false
+      }
+    },
+    {
+      "id": "P4",
+      "name": "clean_room_packaging_and_human_release_gate",
+      "addresses_blockers": [
+        "BLK-T2-02",
+        "BLK-T2-04"
+      ],
+      "requires_decisions": [
+        "UGD-4"
+      ],
+      "target_files": [
+        "artifacts/q08_release_candidate_20261209/Q08_RELEASE_CANDIDATE_GATE.json",
+        "tools/research/q08_cleanroom_smoke.py"
+      ],
+      "design_invariants": [
+        "Verify standalone release CLI binaries (metroflow, metroflow-qim-run, metroflow-morph-city), PyO3 wheel (--no-default-features --features python-extension, 0 warnings), and zero-scientific-Python stdlib frontend/src viewer in a clean isolated temporary directory",
+        "Emit Q08_RELEASE_CANDIDATE_GATE.json recording technical_readiness=READY, release_accepted=false, awaiting_human_release_approval=true (preserving qim_plan.rs:114 and Hard Rule #3)"
+      ],
+      "public_tdd_red_green_tests": [
+        "tests/research/test_q08_cleanroom_smoke_20261209.py (RED->GREEN: isolated binary + wheel + frontend smoke exits 0 with zero scientific Python imports)"
+      ],
+      "acceptance_gates": {
+        "standalone_cli_smoke_pass": true,
+        "pyo3_wheel_build_and_import_pass": true,
+        "frontend_zero_scientific_python_imports": true,
+        "technical_release_candidate_ready": true,
+        "release_accepted_human_gate_preserved": true
+      }
+    }
+  ]
+}
