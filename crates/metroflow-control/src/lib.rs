@@ -6,6 +6,7 @@ pub mod inventory;
 pub mod plan;
 pub mod plan4;
 pub mod qim_plan;
+pub mod qim_corpus;
 pub mod qim_acceptance;
 pub mod q03_campaign;
 pub type Result<T> = std::result::Result<T, String>;

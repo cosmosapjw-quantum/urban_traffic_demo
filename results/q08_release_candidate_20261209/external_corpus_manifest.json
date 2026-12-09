@@ -1,0 +1,1770 @@
+{
+  "schema": "metroflow_external_corpus_v1",
+  "osm_attribution": "(c) OpenStreetMap contributors, ODbL 1.0; regional extracts from download.geofabrik.de, fetched 2026-12-07",
+  "files": [
+    {
+      "path": "osm/pbf/africa_tunisia.osm.pbf",
+      "kind": "osm",
+      "bytes": 85087242,
+      "sha256": "e856e227a6aeb4e05a65498777242166547cd3d1373fa9b6d6556b0b985c9009"
+    },
+    {
+      "path": "osm/pbf/asia_japan_chugoku.osm.pbf",
+      "kind": "osm",
+      "bytes": 239663592,
+      "sha256": "06ac08799c7a8bde5c9af29bf5965c0687adf9579e3299e7978b0b9aaa1c4c54"
+    },
+    {
+      "path": "osm/pbf/asia_japan_shikoku.osm.pbf",
+      "kind": "osm",
+      "bytes": 92677064,
+      "sha256": "a438591324ee000a1a52f1c91a716c2b6ef87cdd05a806254f58c28f2e3ddc04"
+    },
+    {
+      "path": "osm/pbf/asia_nepal.osm.pbf",
+      "kind": "osm",
+      "bytes": 415422043,
+      "sha256": "7b8dc8229286a84ca62effaa95f7855df6bb311a044114311d5ed79b7f80aaa6"
+    },
+    {
+      "path": "osm/pbf/asia_south-korea.osm.pbf",
+      "kind": "osm",
+      "bytes": 293633816,
+      "sha256": "ccdc203962a01c7e9147485c9bfb92df4570f4dbf7abafc447c5a0ab796c67fc"
+    },
+    {
+      "path": "osm/pbf/asia_sri-lanka.osm.pbf",
+      "kind": "osm",
+      "bytes": 144900211,
+      "sha256": "5a4c1ef9124dfe535775bb68aaa331b4f35e844c3e9630679b7b6a28db93624d"
+    },
+    {
+      "path": "osm/pbf/europe_estonia.osm.pbf",
+      "kind": "osm",
+      "bytes": 124953043,
+      "sha256": "6b9e12d94e84c4a14add06a2053094cb4bd2c34baa554e52066faaaddf20a9ae"
+    },
+    {
+      "path": "osm/pbf/europe_france_limousin.osm.pbf",
+      "kind": "osm",
+      "bytes": 99483930,
+      "sha256": "4af242568cadc89560403f8a7dc8eb267106e703f171c9cf979bd17300ec1da7"
+    },
+    {
+      "path": "osm/pbf/europe_germany_baden-wuerttemberg_tuebingen-regbez.osm.pbf",
+      "kind": "osm",
+      "bytes": 129375119,
+      "sha256": "686c1aed87c3990659feda1e9283a3b2ac24fe5cf2353739a5827bdbe49c6d4c"
+    },
+    {
+      "path": "osm/pbf/europe_luxembourg.osm.pbf",
+      "kind": "osm",
+      "bytes": 48104567,
+      "sha256": "9df76c499a9c9f1e256436c960cbd5c3155f02ad7f548d14324af0dc391fbe10"
+    },
+    {
+      "path": "osm/pbf/europe_netherlands_zuid-holland.osm.pbf",
+      "kind": "osm",
+      "bytes": 213387410,
+      "sha256": "60cf2222671b434d050e59a2cabf635140510b0a33dbe503806e7641a1d9967e"
+    },
+    {
+      "path": "osm/pbf/europe_spain_extremadura.osm.pbf",
+      "kind": "osm",
+      "bytes": 40445406,
+      "sha256": "3e390b1e2ee0575b138c7fea6da6ec5cce309b8250e9a78f1a81c59793a79d0c"
+    },
+    {
+      "path": "osm/pbf/europe_united-kingdom_england_bedfordshire.osm.pbf",
+      "kind": "osm",
+      "bytes": 15267441,
+      "sha256": "a912ecbfa4cd1adf10abb9ed5d9d50a1dcc6948e82ea3e53e42f5df556d39623"
+    },
+    {
+      "path": "osm/pbf/europe_united-kingdom_england_cambridgeshire.osm.pbf",
+      "kind": "osm",
+      "bytes": 35218025,
+      "sha256": "e1871fe65d96495b199ad4e34b9be131e1e0e17ec4951ecf30892f3d95bd458e"
+    },
+    {
+      "path": "osm/pbf/europe_united-kingdom_england_essex.osm.pbf",
+      "kind": "osm",
+      "bytes": 50343578,
+      "sha256": "df2f8ac7d3b3ffe3b2a6feb3a59da3f2af8df18068ee08f79fd8dfd746ed1b34"
+    },
+    {
+      "path": "osm/pbf/europe_united-kingdom_england_lincolnshire.osm.pbf",
+      "kind": "osm",
+      "bytes": 43435916,
+      "sha256": "29d3295821a96b7578aed8c931b1d2cedb966deb33b91196c6caa2cb3c980211"
+    },
+    {
+      "path": "osm/pbf/europe_united-kingdom_england_somerset.osm.pbf",
+      "kind": "osm",
+      "bytes": 50415947,
+      "sha256": "1261af966e4c94f6f5c0787f865c621e51937d69bb997332f498f70e62a95794"
+    },
+    {
+      "path": "osm/pbf/europe_united-kingdom_england_suffolk.osm.pbf",
+      "kind": "osm",
+      "bytes": 33799587,
+      "sha256": "494a10ce64f0bce96c7a39d6e18b5fe5bd439079bf350b9252e5b7e4dc1c8765"
+    },
+    {
+      "path": "osm/pbf/europe_united-kingdom_england_west-sussex.osm.pbf",
+      "kind": "osm",
+      "bytes": 50318586,
+      "sha256": "9b2e361386b93409bd8a7137307d85ae2950a74e5e8980841eca9813c9df9899"
+    },
+    {
+      "path": "osm/pbf/north-america_us_colorado.osm.pbf",
+      "kind": "osm",
+      "bytes": 390337256,
+      "sha256": "925a0bf7cc01ed935b664bc22743838c54ec026f97715472fd74d6e0cadffa82"
+    },
+    {
+      "path": "osm/pbf/north-america_us_iowa.osm.pbf",
+      "kind": "osm",
+      "bytes": 134834155,
+      "sha256": "81b6720f9e7483ed84ed385ba117e5d79cdd1946d68a6807d5573d8f9ccec684"
+    },
+    {
+      "path": "osm/pbf/north-america_us_kansas.osm.pbf",
+      "kind": "osm",
+      "bytes": 118535488,
+      "sha256": "acd394ca9cf15188e4b33780b9d35b08dd5c605db70f0cb0bcacda824992aac1"
+    },
+    {
+      "path": "osm/pbf/north-america_us_new-hampshire.osm.pbf",
+      "kind": "osm",
+      "bytes": 73057594,
+      "sha256": "bdf4d53ed63665142176535f5561c1a52ca75697ebcf607633b7709b25933f75"
+    },
+    {
+      "path": "osm/pbf/north-america_us_new-mexico.osm.pbf",
+      "kind": "osm",
+      "bytes": 137129370,
+      "sha256": "050db7d867489097643775f6a98433ed777cd90bafa786b004c3b85f046083e3"
+    },
+    {
+      "path": "osm/pbf/north-america_us_oklahoma.osm.pbf",
+      "kind": "osm",
+      "bytes": 171373308,
+      "sha256": "8236e57f9595e6b78b24ef76c25a7e91242c11413f1682c759d7e86fdf3b7aed"
+    },
+    {
+      "path": "osm/pbf/south-america_uruguay.osm.pbf",
+      "kind": "osm",
+      "bytes": 56768670,
+      "sha256": "2ec3c1f0d22d70b3ea95ba2dc4812fff19808e0eb4d336e5f1eaa250d29b30f9"
+    },
+    {
+      "path": "osm/win/de_friedrichshafen.json.gz",
+      "kind": "osm",
+      "bytes": 799901,
+      "sha256": "0f9a694e9e9658ab3fdfe03a6721d545e85dd559d38d2897e5ee2f839675f4bc"
+    },
+    {
+      "path": "osm/win/de_friedrichshafen.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 369295,
+      "sha256": "582cf2956652213d7a8e0990658942a45c542bd6513ae754c3abb35f0cf4baff"
+    },
+    {
+      "path": "osm/win/de_ravensburg.json.gz",
+      "kind": "osm",
+      "bytes": 829733,
+      "sha256": "08849efbbccac49d7b1dcab7b4b32eec34607a98668e2c72aed30070f4ed9b10"
+    },
+    {
+      "path": "osm/win/de_ravensburg.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 378442,
+      "sha256": "20c04bc9b3e7a8c730f1e8a590bcb3a777efafa20113ed8b4f8e7885fa2331ed"
+    },
+    {
+      "path": "osm/win/de_reutlingen.json.gz",
+      "kind": "osm",
+      "bytes": 1168345,
+      "sha256": "a78954685c3d196b1429346963753f6e2a6181a910a573ee31b6793dbcf43ab1"
+    },
+    {
+      "path": "osm/win/de_reutlingen.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 350037,
+      "sha256": "88f1ef1c14cdc2f7d6d15fb1dc0b35223f7ffe07fd71bc5569290d1ab15238cd"
+    },
+    {
+      "path": "osm/win/de_tuebingen.json.gz",
+      "kind": "osm",
+      "bytes": 1597143,
+      "sha256": "7dbe55ba4e27717c780023028faf52dd54bcca37010c92ad8f38da24f8d6b282"
+    },
+    {
+      "path": "osm/win/de_tuebingen.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 583259,
+      "sha256": "c1cb0a158878b08274e637f582c0bcdffa251664e5702dfc707250361a85a3e3"
+    },
+    {
+      "path": "osm/win/de_ulm.json.gz",
+      "kind": "osm",
+      "bytes": 1501794,
+      "sha256": "e02f98f6031fa4ce1c315f6ed9db4ce7988f4b3bf07a1137dc7a1bd2bde16425"
+    },
+    {
+      "path": "osm/win/de_ulm.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 273390,
+      "sha256": "8c573f876a393b6bb00a5e389f019bff110d26b4871703f7cdb49f4a6a137ae1"
+    },
+    {
+      "path": "osm/win/ee_narva.json.gz",
+      "kind": "osm",
+      "bytes": 386454,
+      "sha256": "5b1b17d3bbd09b3e285b8a575f1aa657ed9dbb02393c34425ff996e56fa96504"
+    },
+    {
+      "path": "osm/win/ee_narva.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 258210,
+      "sha256": "e6b75c4050bede5272bf4fd92350366f473a7b395adcde6f6aaadd05759f95f9"
+    },
+    {
+      "path": "osm/win/ee_parnu.json.gz",
+      "kind": "osm",
+      "bytes": 572595,
+      "sha256": "fa5f0948dec2c19d93de453ead8376f75e961664f566f5f71933d1c310591d58"
+    },
+    {
+      "path": "osm/win/ee_parnu.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 434464,
+      "sha256": "952129b320b45b520bc976ae5bfcbed3f25847a2add44767767d6947e4e09209"
+    },
+    {
+      "path": "osm/win/ee_tartu.json.gz",
+      "kind": "osm",
+      "bytes": 1287270,
+      "sha256": "15d24ff8e252208f54ce045670a89375f7fafd77c5c88df52f6f2099924a6022"
+    },
+    {
+      "path": "osm/win/ee_tartu.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 631506,
+      "sha256": "debaee411a2e6ffc98007d4f15c71b1673a24f2395d488b18f38dd26a1d4c2af"
+    },
+    {
+      "path": "osm/win/es_badajoz.json.gz",
+      "kind": "osm",
+      "bytes": 782315,
+      "sha256": "343d20a2e722ad4d2497a0651a64dcaaa9ddc0b186df028cf7f1061a67aa143b"
+    },
+    {
+      "path": "osm/win/es_badajoz.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 409837,
+      "sha256": "131ff335c0f8173caefdd77e51ef98ab649d5200f3e557a9c706c405c88f661b"
+    },
+    {
+      "path": "osm/win/es_caceres.json.gz",
+      "kind": "osm",
+      "bytes": 687104,
+      "sha256": "53f06c048bb24ec57b006dabf34128997f5777f2d20cba858cb837bd7dfb2db4"
+    },
+    {
+      "path": "osm/win/es_caceres.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 160097,
+      "sha256": "ca4bb9a67d4cc227e83ffb064e2ccaca52565a70ef1eae749ec19afc96dba773"
+    },
+    {
+      "path": "osm/win/es_merida.json.gz",
+      "kind": "osm",
+      "bytes": 350473,
+      "sha256": "ed56fea1b8be5c0e3fee01239ab221e8c13a0f84e1f8690e32ec032b711f539f"
+    },
+    {
+      "path": "osm/win/es_merida.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 79780,
+      "sha256": "647b6f60b7d2cccd21f0b8314f91554b4f930c8adc30d3cf75d83898b79b1e02"
+    },
+    {
+      "path": "osm/win/es_plasencia.json.gz",
+      "kind": "osm",
+      "bytes": 325999,
+      "sha256": "c212cab28d12e713a2a316ac77e96538a7738aec37514dbd588a0c9ac2a4fd03"
+    },
+    {
+      "path": "osm/win/es_plasencia.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 60079,
+      "sha256": "055f04d18a23ccfb85a214d89874de572ce2d42332ebf00ea7093a2fb823130e"
+    },
+    {
+      "path": "osm/win/fr_brive.json.gz",
+      "kind": "osm",
+      "bytes": 712459,
+      "sha256": "24df009ca3d95104d18284f31fbee7bb12745bd7b4b4f3dee94dc05062aae055"
+    },
+    {
+      "path": "osm/win/fr_brive.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 245832,
+      "sha256": "7b8940e65e60a0e53b6c7223e046527201758b3a3a57443277939b894da67f6c"
+    },
+    {
+      "path": "osm/win/fr_limoges.json.gz",
+      "kind": "osm",
+      "bytes": 1520212,
+      "sha256": "9d9f7243d8dbeb570d652249a7ee91bd688e8f2a08c4acc6112170c6a13b5f00"
+    },
+    {
+      "path": "osm/win/fr_limoges.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 366288,
+      "sha256": "7673b1fb59f6c15e6d29998f781aed31ba1a29207d06b7ee36d929052e5b0fe8"
+    },
+    {
+      "path": "osm/win/gb_basildon.json.gz",
+      "kind": "osm",
+      "bytes": 1070300,
+      "sha256": "a54c56d2558618ee711d958ef9c9275f7a89af40a9e5f4fbdc17df718daa4627"
+    },
+    {
+      "path": "osm/win/gb_basildon.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 320654,
+      "sha256": "a74f93031440eec1146796debc98a628f342113587ddbcde778c1415e7ec7223"
+    },
+    {
+      "path": "osm/win/gb_bath.json.gz",
+      "kind": "osm",
+      "bytes": 1022511,
+      "sha256": "a7dbd513a28a30e6795a212d8fc5b00ad285eb13b464a561c58200cddc206c26"
+    },
+    {
+      "path": "osm/win/gb_bath.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 375635,
+      "sha256": "a2d6f9ea90f017733c52b849b4f2639fb9d52bec7a268dde3a415f5b6ed3cb14"
+    },
+    {
+      "path": "osm/win/gb_bedford.json.gz",
+      "kind": "osm",
+      "bytes": 900672,
+      "sha256": "0bc8ca3bf70388877bd3b8f3dae0738ed17072a78580e4005c090209648df057"
+    },
+    {
+      "path": "osm/win/gb_bedford.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 204244,
+      "sha256": "f3551ba4e5b4eb629c1fd13a86aa108821895c3ad221b2f1190ed416ebc1daba"
+    },
+    {
+      "path": "osm/win/gb_boston.json.gz",
+      "kind": "osm",
+      "bytes": 603330,
+      "sha256": "abd7b308a62b279f374c76a9eefaff9851e58643abd8e1ed5a8c1c6c891d7d30"
+    },
+    {
+      "path": "osm/win/gb_boston.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 510609,
+      "sha256": "6125f5bb71b67531ca694b8cd3acc1375447bc4a77bc95263f80566872430eba"
+    },
+    {
+      "path": "osm/win/gb_cambridge.json.gz",
+      "kind": "osm",
+      "bytes": 1551230,
+      "sha256": "394aeb8f71b19a5185725a8ea8943837d7a4b92dbd3cd24f86c3f073757ac43b"
+    },
+    {
+      "path": "osm/win/gb_cambridge.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 600016,
+      "sha256": "bab410fc9f697a01ca15d29c8164d4e3936b09c839e6acc92a5588a28a5767c2"
+    },
+    {
+      "path": "osm/win/gb_chelmsford.json.gz",
+      "kind": "osm",
+      "bytes": 1088919,
+      "sha256": "6cb4aeea4de99fa212ec69e7b1057609b53ef773b52f3d2443ac94fd3bf1fbbc"
+    },
+    {
+      "path": "osm/win/gb_chelmsford.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 420180,
+      "sha256": "e7a619c2559f605a4baf354ee01159e1bc138fa3db6d1f22cc92aac8853095e0"
+    },
+    {
+      "path": "osm/win/gb_colchester.json.gz",
+      "kind": "osm",
+      "bytes": 1302093,
+      "sha256": "14797f063fd362360bfea2baf2f3ce9a587a74d62f9214bd57eb9498f62869b9"
+    },
+    {
+      "path": "osm/win/gb_colchester.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 461689,
+      "sha256": "5a87acccc49784796ec7c29c763adc78bc9bfc87f8bcbfc7656730eaa85f0549"
+    },
+    {
+      "path": "osm/win/gb_crawley.json.gz",
+      "kind": "osm",
+      "bytes": 2152795,
+      "sha256": "5399bbcaa9adc936890aece6cfba1b6ea27ab40e90cdcc38e3f015e59054fd5a"
+    },
+    {
+      "path": "osm/win/gb_crawley.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 1661429,
+      "sha256": "279ba1a33081251c600bbda34553d12dc47b128b2888ccc3ae2bf232776631fb"
+    },
+    {
+      "path": "osm/win/gb_grantham.json.gz",
+      "kind": "osm",
+      "bytes": 410081,
+      "sha256": "ac42bf6d5176c8cfa4e46eaca7b6076f6f5ce66a4f32873a8596438ac9cdd364"
+    },
+    {
+      "path": "osm/win/gb_grantham.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 81645,
+      "sha256": "34591650f4264d0f2968d71666672769febb2ff417c1913aed3ffd1afc14d46f"
+    },
+    {
+      "path": "osm/win/gb_harlow.json.gz",
+      "kind": "osm",
+      "bytes": 832319,
+      "sha256": "bb08353069e7e659674b93fd9f1964bf119cc1f8e4f9ebeb2d1fcdb5306c09c3"
+    },
+    {
+      "path": "osm/win/gb_harlow.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 322999,
+      "sha256": "3b0343a6ddf317c13144758c9ea22c68d0aa0958ce7ecfb267dfad4144e3d994"
+    },
+    {
+      "path": "osm/win/gb_ipswich.json.gz",
+      "kind": "osm",
+      "bytes": 1351966,
+      "sha256": "097d1d97247e35a320c7fa4f78d3891b9d1bf7d0587a357871d5a76e478f71a2"
+    },
+    {
+      "path": "osm/win/gb_ipswich.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 449676,
+      "sha256": "24e602562fd9f2b878b53ca0d34092220119228c87ed50fb65358bf66c6127f6"
+    },
+    {
+      "path": "osm/win/gb_lincoln.json.gz",
+      "kind": "osm",
+      "bytes": 852184,
+      "sha256": "22b2cc00ebdf5502004e364fb58f4e9ca44e6f8983c080613ffa36eac9f7652b"
+    },
+    {
+      "path": "osm/win/gb_lincoln.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 223220,
+      "sha256": "09f931d460ff91d0ddf63c847404088e7b8a8834e4c3b41ca03956642a04a521"
+    },
+    {
+      "path": "osm/win/gb_luton.json.gz",
+      "kind": "osm",
+      "bytes": 818767,
+      "sha256": "5ada7715cce8934f3a314c46751075fb991ef399b2c08598590bda92686d7edc"
+    },
+    {
+      "path": "osm/win/gb_luton.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 200478,
+      "sha256": "914b6b17bdde7f66ebcc3c3d2db1faba4664606a43295e34ea5dd6bf02c1638c"
+    },
+    {
+      "path": "osm/win/gb_peterborough.json.gz",
+      "kind": "osm",
+      "bytes": 1310020,
+      "sha256": "d78c24ae23989f3b8b45d4801231cdb8f88f1565bca675ce636f49c13e81098e"
+    },
+    {
+      "path": "osm/win/gb_peterborough.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 320634,
+      "sha256": "097fc38e7ab4ad4c32b81ac77b3d0d10cefe5a01b5b9d99321bfb21b4088437c"
+    },
+    {
+      "path": "osm/win/gb_taunton.json.gz",
+      "kind": "osm",
+      "bytes": 1442408,
+      "sha256": "99e00cc0833d1dcbc180a7aaf3eae615ad162e4ace9673da0d54f1372482bad0"
+    },
+    {
+      "path": "osm/win/gb_taunton.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 814635,
+      "sha256": "fac789b4699ec53558a5dd23039bf358cf4c209db7d9e0c3bb129962045f8bda"
+    },
+    {
+      "path": "osm/win/gb_worthing.json.gz",
+      "kind": "osm",
+      "bytes": 550829,
+      "sha256": "0694406276513b4f01544f4c5c5f52ad240933c7281e58b283b6c2b93dc5104a"
+    },
+    {
+      "path": "osm/win/gb_worthing.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 128022,
+      "sha256": "efc62160764e6674f77725a9aa36c2ee75bc4d3b8fe59cd6120edd9eed648bdc"
+    },
+    {
+      "path": "osm/win/gb_yeovil.json.gz",
+      "kind": "osm",
+      "bytes": 430375,
+      "sha256": "5c310f7837f476048b2b29a6bca9f996489bdfd648e3839b054479af27892527"
+    },
+    {
+      "path": "osm/win/gb_yeovil.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 125034,
+      "sha256": "71e37e5627a33154f0999a03913f2e05fcf0ad5aa005409df4168f9c25c88219"
+    },
+    {
+      "path": "osm/win/jp_anan.json.gz",
+      "kind": "osm",
+      "bytes": 492981,
+      "sha256": "20d45d8ec4d79d2097846fbf7586d1643febe51fb5447421486f083f6af73245"
+    },
+    {
+      "path": "osm/win/jp_anan.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 147684,
+      "sha256": "181d73280b4b8187b08e1362bcadd3aceec9033aaf0159a291694fc6d59fb670"
+    },
+    {
+      "path": "osm/win/jp_hofu.json.gz",
+      "kind": "osm",
+      "bytes": 517809,
+      "sha256": "1bc420939153e793bc9e4cf401198363714820017237708cc0d951bb7c24f60b"
+    },
+    {
+      "path": "osm/win/jp_hofu.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 185437,
+      "sha256": "793aa225b5242c60596bbd39e6a7f92c75d488b24fbafa545fb1c6ae6856c8f3"
+    },
+    {
+      "path": "osm/win/jp_imabari.json.gz",
+      "kind": "osm",
+      "bytes": 610500,
+      "sha256": "7d0de0dd0d458b04b728725ffc47e98d8903b30700ee7b7c2bdbe94972bbded5"
+    },
+    {
+      "path": "osm/win/jp_imabari.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 215264,
+      "sha256": "134739b958c0acc241895a73dd8d43db02f231e824d5f62dab518a92ae882c7d"
+    },
+    {
+      "path": "osm/win/jp_iwakuni.json.gz",
+      "kind": "osm",
+      "bytes": 430345,
+      "sha256": "1434131f76b81857c69ea2ab1e193af581a852ea53d34f11cdc536e42a9721a5"
+    },
+    {
+      "path": "osm/win/jp_iwakuni.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 203964,
+      "sha256": "e336a3c0285000639c5504ba192f1fd0227fd9e580dbbaf188dc454a62e29964"
+    },
+    {
+      "path": "osm/win/jp_izumo.json.gz",
+      "kind": "osm",
+      "bytes": 452728,
+      "sha256": "da891e56c8016b161efa3e267361862d5609b25f0be3598651cb0ea9f190ec0f"
+    },
+    {
+      "path": "osm/win/jp_izumo.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 257232,
+      "sha256": "a94adb227382c763cbdde50c8a52c561a90a08a658b1913fee92dcc9af7da979"
+    },
+    {
+      "path": "osm/win/jp_marugame.json.gz",
+      "kind": "osm",
+      "bytes": 840679,
+      "sha256": "830baa43b4255be5d8fbe21f131a83fd83390dd7aa01ef7c00e337711e074cc1"
+    },
+    {
+      "path": "osm/win/jp_marugame.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 124787,
+      "sha256": "713e35b5318804c8ca3c56c8200fb0c25dcfe764dbe4a65a1c7efe7bbc4baabe"
+    },
+    {
+      "path": "osm/win/jp_naruto.json.gz",
+      "kind": "osm",
+      "bytes": 364090,
+      "sha256": "89e780fab4578a67bde9ffa60c1f23340c1a94cb0a6e09c8a30c5c63da59f653"
+    },
+    {
+      "path": "osm/win/jp_naruto.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 121640,
+      "sha256": "628e6a21ba952e60e76db1d172cf0a3e2fdd3cd0df865abd70e93022b5f15590"
+    },
+    {
+      "path": "osm/win/jp_niihama.json.gz",
+      "kind": "osm",
+      "bytes": 469108,
+      "sha256": "4dfacca15d351d672aa765e34a9b31534614cb2ee0555131d912c29d227e62b8"
+    },
+    {
+      "path": "osm/win/jp_niihama.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 120075,
+      "sha256": "2789c04a8e353939f419f1719dafb1f3cdee1dc1546b578071ea3118a3048c11"
+    },
+    {
+      "path": "osm/win/jp_onomichi.json.gz",
+      "kind": "osm",
+      "bytes": 723469,
+      "sha256": "9ac68f7acab617f7ced9c9531c2df5d61d5b1219676fe0d2c492724533c13a62"
+    },
+    {
+      "path": "osm/win/jp_onomichi.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 274622,
+      "sha256": "db5217d8c8555d31aae4e2446b112068dcc50847396f06e9567ab90ce975a80a"
+    },
+    {
+      "path": "osm/win/jp_saijo.json.gz",
+      "kind": "osm",
+      "bytes": 463707,
+      "sha256": "83f50d9c5d06ded8b6c3991c36cdab359d223b0342ced46a28e514673254702d"
+    },
+    {
+      "path": "osm/win/jp_saijo.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 124812,
+      "sha256": "71c5e439ffe80750c5f31e52345aa3c18fb0d231bdca7bbc53c731b27c7419a6"
+    },
+    {
+      "path": "osm/win/jp_shikokuchuo.json.gz",
+      "kind": "osm",
+      "bytes": 340388,
+      "sha256": "83eaab11df875ab9cee7b112307204137967476e16d8e7e0b4e1c16388ce7547"
+    },
+    {
+      "path": "osm/win/jp_shikokuchuo.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 63823,
+      "sha256": "5c2b4f0406562cd0b3151def939b4fefed5a349e6582a76928803bd21a1815f7"
+    },
+    {
+      "path": "osm/win/jp_shunan.json.gz",
+      "kind": "osm",
+      "bytes": 480080,
+      "sha256": "9b6fb880157e390703a196adaf93586ab3bb0b9c87667ccf8dd27e29b0d53df3"
+    },
+    {
+      "path": "osm/win/jp_shunan.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 138936,
+      "sha256": "151f61392c0cf62e800b7048ee485e178b0a4614e94130175959af45290072f2"
+    },
+    {
+      "path": "osm/win/jp_ube.json.gz",
+      "kind": "osm",
+      "bytes": 636157,
+      "sha256": "0437fd957024273807da218f3a975f4311abd66e7299bb3172068b6ac145ee5a"
+    },
+    {
+      "path": "osm/win/jp_ube.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 151441,
+      "sha256": "2d2db1ede2b1331e4fe9eef9365269e06dd670ebc9b7bf6cfa04939d11e007c3"
+    },
+    {
+      "path": "osm/win/jp_uwajima.json.gz",
+      "kind": "osm",
+      "bytes": 471816,
+      "sha256": "56befa4ea218eeacff969f0d2daf9253f8734e24063235abf0e985562069091b"
+    },
+    {
+      "path": "osm/win/jp_uwajima.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 192303,
+      "sha256": "2968f1126c649801eda184af0a8d002ef51469f166098083658f0560d2f43b43"
+    },
+    {
+      "path": "osm/win/jp_yonago.json.gz",
+      "kind": "osm",
+      "bytes": 1190053,
+      "sha256": "eea5660f955a72234c761eff76866a27855b5f4fea3e63e6494ec2d6a627b313"
+    },
+    {
+      "path": "osm/win/jp_yonago.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 523684,
+      "sha256": "473b328c5ce944f8c8cd66b430419fff73bd7d7e45adb1dbdc1b44822b3ba5a0"
+    },
+    {
+      "path": "osm/win/kr_andong.json.gz",
+      "kind": "osm",
+      "bytes": 253293,
+      "sha256": "fa537ab265f6d9c6a717a81051ed5d439aa7c782eabf2b50daff8dc78524da2a"
+    },
+    {
+      "path": "osm/win/kr_andong.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 247052,
+      "sha256": "6557aec828813eed0b9cb0b3aa2ceac15a49808fb35d239b792b1f92a6a92cba"
+    },
+    {
+      "path": "osm/win/kr_boryeong.json.gz",
+      "kind": "osm",
+      "bytes": 402981,
+      "sha256": "9a96a5e9a4a7120e6f81be1644ff7ce7e76b9d87f4a772bcc61f8e6e68a75f96"
+    },
+    {
+      "path": "osm/win/kr_boryeong.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 133802,
+      "sha256": "ad07790913714a482f00268b16699359de41e8fb07bc3f6c3537ddc8ab8393c9"
+    },
+    {
+      "path": "osm/win/kr_dangjin.json.gz",
+      "kind": "osm",
+      "bytes": 345305,
+      "sha256": "7234bb5d47def0267a58bbdfedf0516dff950d9fc03b45f2ad7c7c3581663522"
+    },
+    {
+      "path": "osm/win/kr_dangjin.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 114152,
+      "sha256": "53f16b55f6a39dcb55fbab7b47893a9c3f8187b71b28cafd81c3e6bf2ad759b5"
+    },
+    {
+      "path": "osm/win/kr_gimcheon.json.gz",
+      "kind": "osm",
+      "bytes": 278258,
+      "sha256": "4c2bb1db8bf2833e3bc04585132eb222b85a7e8feddbe81c854dc7c3746956a4"
+    },
+    {
+      "path": "osm/win/kr_gimcheon.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 75538,
+      "sha256": "550ea70dd7bdecfe2d1ee1c1df4089587a3314f2470fa1413c1846146656252d"
+    },
+    {
+      "path": "osm/win/kr_gimje.json.gz",
+      "kind": "osm",
+      "bytes": 412298,
+      "sha256": "da4add8281e692e6fe83e2f2330d4fa5f1c7d24ba25cf0b5fe43a7f6d818514c"
+    },
+    {
+      "path": "osm/win/kr_gimje.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 456293,
+      "sha256": "3d529471f611eef0486118190b3ea06fd872c1f095eaed3db49594364a1c0743"
+    },
+    {
+      "path": "osm/win/kr_gongju.json.gz",
+      "kind": "osm",
+      "bytes": 375131,
+      "sha256": "34044351869be5445b7f94ac78e6847a9077368ecaea5ce60b9fed0ca778c92f"
+    },
+    {
+      "path": "osm/win/kr_gongju.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 128007,
+      "sha256": "1da9916745c04cef6a02019d03828f873c3841cb1ec2523ebf1b3a343f339968"
+    },
+    {
+      "path": "osm/win/kr_gwangyang.json.gz",
+      "kind": "osm",
+      "bytes": 318508,
+      "sha256": "4e8567892517509cec4ba96b7b526a3fbe073ce759e535ba9d3936299b5c7fad"
+    },
+    {
+      "path": "osm/win/kr_gwangyang.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 113605,
+      "sha256": "878fe3eba02f37793c8644360de05200801930dafa4d5dc3c84d1eae530c9d7a"
+    },
+    {
+      "path": "osm/win/kr_jecheon.json.gz",
+      "kind": "osm",
+      "bytes": 337904,
+      "sha256": "254c06865a53831b31fe0c6e4236c884ee798baa461180cb6f5da5e2c910e346"
+    },
+    {
+      "path": "osm/win/kr_jecheon.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 82956,
+      "sha256": "b9bd927cb7ecbdf14ec0888ce05f19f605a1bd2b9fad403624280734271132c8"
+    },
+    {
+      "path": "osm/win/kr_jeongeup.json.gz",
+      "kind": "osm",
+      "bytes": 248676,
+      "sha256": "7faaeda12cf118638850be2405ecaaeab547b97491c3645a93a406081b1bb434"
+    },
+    {
+      "path": "osm/win/kr_jeongeup.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 41551,
+      "sha256": "a67f9201d4d3d7f9d65a02cf5d079b6047780f875f4cd6673c38d5e5f4b60f80"
+    },
+    {
+      "path": "osm/win/kr_miryang.json.gz",
+      "kind": "osm",
+      "bytes": 274257,
+      "sha256": "db0a79af144222680cdf1ccc6e2ee2526923f1ddce4c60f2cf12c02a60c7655b"
+    },
+    {
+      "path": "osm/win/kr_miryang.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 66292,
+      "sha256": "bf65a10ac62d81d6ba17acaa824c726ba475dcb9ad7e715abbf1ca134bac4a19"
+    },
+    {
+      "path": "osm/win/kr_naju.json.gz",
+      "kind": "osm",
+      "bytes": 341402,
+      "sha256": "cd3671806e3a3da907326e3d8314c9a092583ce5a9b01aaf9b7ba1ac74e16142"
+    },
+    {
+      "path": "osm/win/kr_naju.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 59231,
+      "sha256": "1fc5ead1e9ed627440e52af7c49c80562314cd771b83f331eaf90f09562fba4d"
+    },
+    {
+      "path": "osm/win/kr_namwon.json.gz",
+      "kind": "osm",
+      "bytes": 310705,
+      "sha256": "5ba397a973cd432d73d51d1a66a19b1e3cc68362702ff3321b54b080868d6782"
+    },
+    {
+      "path": "osm/win/kr_namwon.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 100079,
+      "sha256": "711592b47235eb860797f0bde4058eeb2cd5f8d5f59a2266da4460bf9b11bba4"
+    },
+    {
+      "path": "osm/win/kr_nonsan.json.gz",
+      "kind": "osm",
+      "bytes": 292411,
+      "sha256": "449b8f2ee3bc700df83d11bf1c9620b243906a4ad03ca46a60fc9ab9d04d8388"
+    },
+    {
+      "path": "osm/win/kr_nonsan.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 37654,
+      "sha256": "a4c955d189b80aae0a2990b24ab0a547cafdd44ddfa0e14970f5063cbff48c88"
+    },
+    {
+      "path": "osm/win/kr_sangju.json.gz",
+      "kind": "osm",
+      "bytes": 244684,
+      "sha256": "267abdfd4a8536eabf53fdf45dc493c8aeb4145585aebe511fd0a817ab55df5e"
+    },
+    {
+      "path": "osm/win/kr_sangju.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 62285,
+      "sha256": "faa30fe10368a570fd0d2135d7f627c636ffa47fb9dc0ba88aa09db8c55c372a"
+    },
+    {
+      "path": "osm/win/kr_seosan.json.gz",
+      "kind": "osm",
+      "bytes": 477354,
+      "sha256": "ac2f6886acf2807aa167aea8a14258c38f1517adc2820ff05798a5fd47426700"
+    },
+    {
+      "path": "osm/win/kr_seosan.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 70266,
+      "sha256": "709656ae7ebf32dcba8827378b985aa588a7b68cb17dca2a1594407893e43306"
+    },
+    {
+      "path": "osm/win/kr_sokcho.json.gz",
+      "kind": "osm",
+      "bytes": 245893,
+      "sha256": "bac3610209f46d77488f43e5e6faf74de4d56765c24943398a28e4721117c027"
+    },
+    {
+      "path": "osm/win/kr_sokcho.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 140155,
+      "sha256": "4a0b1396f759ea173cdc9ba0130fb7c87844525ed3d888298e16ebe23bc1fcaa"
+    },
+    {
+      "path": "osm/win/kr_tongyeong.json.gz",
+      "kind": "osm",
+      "bytes": 292386,
+      "sha256": "1dec703e9e999adeda0e3d6e3269cdc05151b2dee8be8f1e03ff0730e00d37ee"
+    },
+    {
+      "path": "osm/win/kr_tongyeong.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 124192,
+      "sha256": "f2d23a465dd0b6ee4787c8f7026d6d728d969d8602726ee46169aed2d7feb083"
+    },
+    {
+      "path": "osm/win/kr_yeongcheon.json.gz",
+      "kind": "osm",
+      "bytes": 229698,
+      "sha256": "a6681841aa71649bdadc3acc410175369006436f28afefc598794814681ee5f2"
+    },
+    {
+      "path": "osm/win/kr_yeongcheon.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 91052,
+      "sha256": "de7dff74c206e929262c895eb0b163b724df8683043ba748499a896721341afd"
+    },
+    {
+      "path": "osm/win/kr_yeongju.json.gz",
+      "kind": "osm",
+      "bytes": 193544,
+      "sha256": "d354562da68dc086c1a2af365bf6ca08fdbccb2ff3dc3e44a2ee3607bbb8f02c"
+    },
+    {
+      "path": "osm/win/kr_yeongju.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 116370,
+      "sha256": "b98ea7f1eaba7d5d94a7e3e509460e9da59cc2f0bc2e231dac81ae4f84ad4a2b"
+    },
+    {
+      "path": "osm/win/lk_galle.json.gz",
+      "kind": "osm",
+      "bytes": 278991,
+      "sha256": "6d04375c712b01b1113cc3237eb848c5cdceb6f4e2d485a09974f9637884364e"
+    },
+    {
+      "path": "osm/win/lk_galle.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 127626,
+      "sha256": "443a200c22d02fdf605c36cdec6d1d39d6fd5b8171bde1cf40bb109ae19e62c0"
+    },
+    {
+      "path": "osm/win/lk_kandy.json.gz",
+      "kind": "osm",
+      "bytes": 452200,
+      "sha256": "b6a7d9db4100ff0c6dd457b42c5201537254c58478dec36abf38b2d7ca933a46"
+    },
+    {
+      "path": "osm/win/lk_kandy.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 95075,
+      "sha256": "7c43296981f6c2ecbc64dba6200e614d5bb281500f0fba20160fbd588456f469"
+    },
+    {
+      "path": "osm/win/lu_luxembourg.json.gz",
+      "kind": "osm",
+      "bytes": 1578438,
+      "sha256": "7e579b9d89e74322a6d2ec82c2d8ed9f6f7bc4d2dc8bddacfe81e698edf0a8bf"
+    },
+    {
+      "path": "osm/win/lu_luxembourg.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 705256,
+      "sha256": "de730a5c9e74f1ba1023477d056ccd9dec38f7fa102c557078a638f2f314263d"
+    },
+    {
+      "path": "osm/win/nl_alphen.json.gz",
+      "kind": "osm",
+      "bytes": 1551850,
+      "sha256": "f8c6998b2b8e82478b5de6f5708b27ae9b655b82e4b9fe2e103f694913e06846"
+    },
+    {
+      "path": "osm/win/nl_alphen.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 1207678,
+      "sha256": "3ba862bceef19b69d5e6542e3289dbbcb2283c4253e90e62d7d035b9b7b7f189"
+    },
+    {
+      "path": "osm/win/nl_delft.json.gz",
+      "kind": "osm",
+      "bytes": 2633460,
+      "sha256": "10cd2bde42fa94573be8bb1bd1874a1cb07fe82ec31242bc34cd307300d6d04b"
+    },
+    {
+      "path": "osm/win/nl_delft.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 1565579,
+      "sha256": "4357eab73c656ad2ccd273af36bf997b30a08b9efa5fb7060c9131da807b5bf6"
+    },
+    {
+      "path": "osm/win/nl_dordrecht.json.gz",
+      "kind": "osm",
+      "bytes": 2323196,
+      "sha256": "bd940b448211cc2f9e089f9d9dcdc3876be2d8e7e5a6311d8616321671e7e848"
+    },
+    {
+      "path": "osm/win/nl_dordrecht.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 1359458,
+      "sha256": "6d12ce4aadfefec592454f0fb2ee514540cd55fc1ec57a6ded676befd80e5100"
+    },
+    {
+      "path": "osm/win/nl_gouda.json.gz",
+      "kind": "osm",
+      "bytes": 2294398,
+      "sha256": "48c0a44555e83b8d93806acaf46bc0729896e70c26f9f734bb586f5ee7c4d44f"
+    },
+    {
+      "path": "osm/win/nl_gouda.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 1899617,
+      "sha256": "94584bb43c25f49cb751a6c04ca6c11e826c1a09f54085a3d4c3a21ef244e6aa"
+    },
+    {
+      "path": "osm/win/nl_leiden.json.gz",
+      "kind": "osm",
+      "bytes": 2921134,
+      "sha256": "f876806ebcef1685233dfa534fa10714e58a5ba85eee6bd6ddb97a1313ea3c9a"
+    },
+    {
+      "path": "osm/win/nl_leiden.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 1719647,
+      "sha256": "a1d8900eeb198c7499d39bbb038018b9bdf251f11aced316d6e1324827a63f5c"
+    },
+    {
+      "path": "osm/win/nl_schiedam.json.gz",
+      "kind": "osm",
+      "bytes": 2110866,
+      "sha256": "a93619a8df653c8f330e5543d75ee61839f6a50a23ba049b1a2373ed4d6aefbf"
+    },
+    {
+      "path": "osm/win/nl_schiedam.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 1185266,
+      "sha256": "379dfe2c84f03de3497de6fcf0267149178c4846ab90ba0a181a9f31b4507d4d"
+    },
+    {
+      "path": "osm/win/nl_zoetermeer.json.gz",
+      "kind": "osm",
+      "bytes": 1938906,
+      "sha256": "89486860be008a591244528d5fe101f248be13d5402f6276562ac6529673ba6e"
+    },
+    {
+      "path": "osm/win/nl_zoetermeer.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 1212137,
+      "sha256": "270c964d15120fcfe0445293d7927d28d4194f70892b699d9e50c3c04c50c853"
+    },
+    {
+      "path": "osm/win/np_bhaktapur.json.gz",
+      "kind": "osm",
+      "bytes": 703739,
+      "sha256": "2be1bbc160e9b0b5d3a036fb45ef58a9fb51356fd6dc5fed1fcb98f3251bfd9f"
+    },
+    {
+      "path": "osm/win/np_bhaktapur.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 111860,
+      "sha256": "4d17b72de1bc07a25f0828de459f330549eff06886d66737b3b37188a85766b8"
+    },
+    {
+      "path": "osm/win/np_butwal.json.gz",
+      "kind": "osm",
+      "bytes": 314985,
+      "sha256": "6a364d9e53ecebc625a1c22b2f3b5b420d41266b883934a9ddc10e058d6139e5"
+    },
+    {
+      "path": "osm/win/np_butwal.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 188801,
+      "sha256": "b0eadbe12fc3744f08b8fd8e6b42e42fd140ab30bbac3fd5585ccb97fdf2e883"
+    },
+    {
+      "path": "osm/win/np_dharan.json.gz",
+      "kind": "osm",
+      "bytes": 544822,
+      "sha256": "ee525314f3a5f3ffa801329d9192f0866e89d3df6a9bd8ce2255c03bf205b841"
+    },
+    {
+      "path": "osm/win/np_dharan.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 192342,
+      "sha256": "40b61cfff461b54127b0813e5be440f0cc0e78347e1d5a6131adaacd853acc96"
+    },
+    {
+      "path": "osm/win/np_hetauda.json.gz",
+      "kind": "osm",
+      "bytes": 370855,
+      "sha256": "c7be94ef3015c46fd44ec77ccc709ffc6474d97379fd4e426de106eb5050a775"
+    },
+    {
+      "path": "osm/win/np_hetauda.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 104505,
+      "sha256": "718a1a3656735048dc50c5a6b10db521a152dafb8cb31c529458b62e3faa70b8"
+    },
+    {
+      "path": "osm/win/tn_bizerte.json.gz",
+      "kind": "osm",
+      "bytes": 373787,
+      "sha256": "dc8c6c42455a130f8facadbbd6562531ed6d39b4ea661b1b2cb6a5447273db21"
+    },
+    {
+      "path": "osm/win/tn_bizerte.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 58305,
+      "sha256": "bfa25710494e9676091374685496e3a2361eacba9fc11bdafb66142de5878df4"
+    },
+    {
+      "path": "osm/win/tn_gabes.json.gz",
+      "kind": "osm",
+      "bytes": 360977,
+      "sha256": "fbf60fc77ac1296af8ea8e15cf1879e8eb3cc952ec2a142d1941e539890d0444"
+    },
+    {
+      "path": "osm/win/tn_gabes.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 53872,
+      "sha256": "5471af4f282c2481aeda2620d00b5e16c7ee5d08b98c975b1d125f45830a4ffd"
+    },
+    {
+      "path": "osm/win/tn_gafsa.json.gz",
+      "kind": "osm",
+      "bytes": 296209,
+      "sha256": "ccf0ab11d826c672287cb182ec9ce9e214956ef0469deb5dab1649e2d2ea9eef"
+    },
+    {
+      "path": "osm/win/tn_gafsa.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 24213,
+      "sha256": "ee3c711c19f6aa5c6a2ec2050cd280f4cf00184c94e1e314ff4a641e94539b9b"
+    },
+    {
+      "path": "osm/win/tn_kairouan.json.gz",
+      "kind": "osm",
+      "bytes": 294925,
+      "sha256": "0c182301556f10272b15fc63e3e78a3d56c75413685b3a7ecd707d548b4a9869"
+    },
+    {
+      "path": "osm/win/tn_kairouan.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 15998,
+      "sha256": "5864a090139709cce36c08460e367e6e78b97494b6c3ee0627fed102a848108d"
+    },
+    {
+      "path": "osm/win/tn_monastir.json.gz",
+      "kind": "osm",
+      "bytes": 214124,
+      "sha256": "8247643a648f6f376022ee62526a30bffbecac06a1ef4bd13081e966141654ed"
+    },
+    {
+      "path": "osm/win/tn_monastir.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 30704,
+      "sha256": "9d27557ab9c3e8c9525ad497688a5d2ed9b38bcb4d87f7025e16825a69bc9921"
+    },
+    {
+      "path": "osm/win/us_boulder.json.gz",
+      "kind": "osm",
+      "bytes": 1376200,
+      "sha256": "e445d43b9e247d1128f4dab4e70bb0b0684018a2443291d9e7023de1810d1214"
+    },
+    {
+      "path": "osm/win/us_boulder.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 188045,
+      "sha256": "7f68324568c63f2e41e92901c7413476e6952a746d562ddc2d9df84992d21f31"
+    },
+    {
+      "path": "osm/win/us_cedar_rapids.json.gz",
+      "kind": "osm",
+      "bytes": 1274849,
+      "sha256": "cb0f6886babf1003f6d9e0e092a6fdbbb4fe9237d3a091f07118ca4c54a117f7"
+    },
+    {
+      "path": "osm/win/us_cedar_rapids.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 216410,
+      "sha256": "a9ec253d8aa85f09dc152530e9acf076574ca41767fb30fcbd21f7254ef9a3fb"
+    },
+    {
+      "path": "osm/win/us_concord_nh.json.gz",
+      "kind": "osm",
+      "bytes": 747618,
+      "sha256": "38253c38b1e819a04a277f1eb650614a5402b4379cd3cc4889290a8e614e0d62"
+    },
+    {
+      "path": "osm/win/us_concord_nh.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 149998,
+      "sha256": "1046cda4833dfd605e1052e4be273099be9b3c3fdf1b190226a83bf3e0aa3310"
+    },
+    {
+      "path": "osm/win/us_davenport.json.gz",
+      "kind": "osm",
+      "bytes": 492874,
+      "sha256": "3377a881b467788b9ead21ee3c28d6643fcd45d0faf7a7d11df4a6e50225142e"
+    },
+    {
+      "path": "osm/win/us_davenport.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 268503,
+      "sha256": "fc9982e27ff99f52385c5f867528d4d3c97ca0df65b1083789ef207acbc7154b"
+    },
+    {
+      "path": "osm/win/us_grand_junction.json.gz",
+      "kind": "osm",
+      "bytes": 1331419,
+      "sha256": "29ddf74a91bc44a18ab7b795d83f45521a8fb409f07f215b46d35059a540be88"
+    },
+    {
+      "path": "osm/win/us_grand_junction.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 302632,
+      "sha256": "84aee683c06a8023c11fd4d98961dbb7cecba17b438cfba31922aa69b8fd95d9"
+    },
+    {
+      "path": "osm/win/us_greeley.json.gz",
+      "kind": "osm",
+      "bytes": 920914,
+      "sha256": "3d3bf453510f41af4987c153f4128e4e2dc7b9bddf0faa51574b80fd6113da65"
+    },
+    {
+      "path": "osm/win/us_greeley.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 234284,
+      "sha256": "94d1049e1a67ce3e4523ea47a687c421870ef33ee422624d33b9aab5ab18d66a"
+    },
+    {
+      "path": "osm/win/us_iowa_city.json.gz",
+      "kind": "osm",
+      "bytes": 1246217,
+      "sha256": "b4403dbc4f9163b39f6a30e66e59c04fd701f69f746a2c9a9b99b7ce7d0b0ab2"
+    },
+    {
+      "path": "osm/win/us_iowa_city.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 248378,
+      "sha256": "855407c18e89b87e9c8a9d5180674fc3c734e65ca7833bffa6251bc57300b0a5"
+    },
+    {
+      "path": "osm/win/us_las_cruces.json.gz",
+      "kind": "osm",
+      "bytes": 735342,
+      "sha256": "cfd3a50a02c56f6ed122ab5ef16777bbf9c578fb94469cf5884ddc2ea6c5539b"
+    },
+    {
+      "path": "osm/win/us_las_cruces.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 156550,
+      "sha256": "8ab3ac01fccce406e97a897bd1a344483f12b185ddca6d98f90e01baf335fcab"
+    },
+    {
+      "path": "osm/win/us_lawrence.json.gz",
+      "kind": "osm",
+      "bytes": 1065507,
+      "sha256": "f9bd588aaf438d2e23a9cb84ffd060292b643bf8bb8f44f745680a85eb81050e"
+    },
+    {
+      "path": "osm/win/us_lawrence.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 432705,
+      "sha256": "27fa080205de7d2840a29e52aad48d530bec3d61bbdcda741bc2ed3ee229d529"
+    },
+    {
+      "path": "osm/win/us_lawton.json.gz",
+      "kind": "osm",
+      "bytes": 404903,
+      "sha256": "4d63e6e449ba7d597b03d0dce1b64eef55b67217e58bcac7d5982fa814f7fabe"
+    },
+    {
+      "path": "osm/win/us_lawton.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 38142,
+      "sha256": "233088d4f9cb966c3966da8b97bc63940b4ca4ab4073d47947a844cb5e6e7dc8"
+    },
+    {
+      "path": "osm/win/us_longmont.json.gz",
+      "kind": "osm",
+      "bytes": 1680075,
+      "sha256": "0fd32e9d04351a3ae2afc49547154fa5133c212c7eb6089b0895ac2b9e2c9c4d"
+    },
+    {
+      "path": "osm/win/us_longmont.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 91513,
+      "sha256": "c8afb9765e57f3019e360a10c02ff0b5986b7f805665adb517c0ff32ed160adb"
+    },
+    {
+      "path": "osm/win/us_loveland.json.gz",
+      "kind": "osm",
+      "bytes": 726454,
+      "sha256": "469dc5cc71d9905942b5ab6eb32f28a3fedd349b612dee9852d73de926d6557b"
+    },
+    {
+      "path": "osm/win/us_loveland.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 91841,
+      "sha256": "e2ee28b831dbbe31a7c56b370921d0917577935e597f3228a9fac823c4a16b17"
+    },
+    {
+      "path": "osm/win/us_manchester_nh.json.gz",
+      "kind": "osm",
+      "bytes": 1215629,
+      "sha256": "a90a7328244374c976aba17cac6636e2a3c2a1c2de9cc4fd2cef0f7ca988cc9b"
+    },
+    {
+      "path": "osm/win/us_manchester_nh.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 338061,
+      "sha256": "2e72bad9af892d86a8d2b41c6621809d4ba21afc71293c60bba6b9cf1fe2bef1"
+    },
+    {
+      "path": "osm/win/us_manhattan_ks.json.gz",
+      "kind": "osm",
+      "bytes": 972901,
+      "sha256": "134c85d13866392e322eac9388f0ef18104731ab0eb3892ec2c05059b1ac3e32"
+    },
+    {
+      "path": "osm/win/us_manhattan_ks.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 521804,
+      "sha256": "78d01bacc42076464533cc81e2798a6db69ec4add822a6e8b36dd7331067fdc2"
+    },
+    {
+      "path": "osm/win/us_nashua.json.gz",
+      "kind": "osm",
+      "bytes": 1241387,
+      "sha256": "91c8f11397fb2512d82c40152440b093deb18c6235281131c327d0274dc8b79d"
+    },
+    {
+      "path": "osm/win/us_nashua.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 151480,
+      "sha256": "953c907c8b2254c906fb582f831790ce9e05040348998658bfffb4c8c55af3a3"
+    },
+    {
+      "path": "osm/win/us_norman.json.gz",
+      "kind": "osm",
+      "bytes": 1099956,
+      "sha256": "df6ad2b33e79f53c02f29a3f00b6f6b39b91d7631cb0f13ddae605a5448cce8f"
+    },
+    {
+      "path": "osm/win/us_norman.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 159968,
+      "sha256": "fed9dea0e2901ba06812e22b3c24bb67fffc43278009ebb48e64c2e1b47362f1"
+    },
+    {
+      "path": "osm/win/us_pueblo.json.gz",
+      "kind": "osm",
+      "bytes": 825627,
+      "sha256": "1b1cc2def52d378a8c21df7595da65ec1bb79f730e773e06b48a78ff0ef4ea17"
+    },
+    {
+      "path": "osm/win/us_pueblo.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 225039,
+      "sha256": "cd9f921903aec787668167d40968c3c7fbb97dd08d58c4c6658df087a646a535"
+    },
+    {
+      "path": "osm/win/us_rio_rancho.json.gz",
+      "kind": "osm",
+      "bytes": 259820,
+      "sha256": "8fa477570fb1d7192332b04673fb18c1d71a4bc7c3c8c0c11a20397f047fa5d6"
+    },
+    {
+      "path": "osm/win/us_rio_rancho.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 131232,
+      "sha256": "6da475c085ac90d26041d92b7b157440a36f190ad8de41907a1008585ab9d85c"
+    },
+    {
+      "path": "osm/win/us_roswell.json.gz",
+      "kind": "osm",
+      "bytes": 289061,
+      "sha256": "12649cae62216f6dc74cffdad195ca8f9f9cb722796de8c8cb2e9c3c48f3556b"
+    },
+    {
+      "path": "osm/win/us_roswell.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 45445,
+      "sha256": "81e65cde5c2e5def9cb50ff0bca2229f841c936c8bd82e28881ccd81c6cdb881"
+    },
+    {
+      "path": "osm/win/us_salina.json.gz",
+      "kind": "osm",
+      "bytes": 342151,
+      "sha256": "61c8e7c3a049bcaa95a1811f94cad60c7c0a05ef5d24fbb7c33be567050edab3"
+    },
+    {
+      "path": "osm/win/us_salina.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 47025,
+      "sha256": "38fd17ca7dbbc32e7d4768ff0a902dfe808dc29b741fa127e8ee8d4e54ee668d"
+    },
+    {
+      "path": "osm/win/us_santa_fe.json.gz",
+      "kind": "osm",
+      "bytes": 1353991,
+      "sha256": "162514b42388d3217023c339f7521c1d741c0f40c0f937901a8148ef06ef1366"
+    },
+    {
+      "path": "osm/win/us_santa_fe.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 249353,
+      "sha256": "fa35baec524bae5c58993ee7b82ba04cbe62097ee684afb5b73b664fb12a98f2"
+    },
+    {
+      "path": "osm/win/us_sioux_city.json.gz",
+      "kind": "osm",
+      "bytes": 444859,
+      "sha256": "204866360278952bed8d06da950f97b45d00aef5a53741b84ea916379ab8bbaf"
+    },
+    {
+      "path": "osm/win/us_sioux_city.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 198559,
+      "sha256": "8480718e60a065055c4834fb2fdb8526b10c3711d155a65dce4e0593cb9b283c"
+    },
+    {
+      "path": "osm/win/us_topeka.json.gz",
+      "kind": "osm",
+      "bytes": 831706,
+      "sha256": "4f0c6fe548a545381fadcc54c116a1e75db603c16515fbd54d32d26eeb4d723b"
+    },
+    {
+      "path": "osm/win/us_topeka.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 155186,
+      "sha256": "66bd21776aa51cb6bdcae47798f8273517deed000e9102bcb24fb320ff6d9727"
+    },
+    {
+      "path": "osm/win/us_waterloo_ia.json.gz",
+      "kind": "osm",
+      "bytes": 644881,
+      "sha256": "12e9274d22b9efe8260393e3fb4e7a5e0b631d7eebfff791ec4413590725f594"
+    },
+    {
+      "path": "osm/win/us_waterloo_ia.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 90879,
+      "sha256": "8d73e704d02d4837d16777abb33ea5336c63061b2da5eaa1055f9d5c2f576fcf"
+    },
+    {
+      "path": "osm/win/uy_paysandu.json.gz",
+      "kind": "osm",
+      "bytes": 110376,
+      "sha256": "82249ffb7b740d14c04557ed27e207c790405dd215d2b71a55478ca085dc53ee"
+    },
+    {
+      "path": "osm/win/uy_paysandu.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 559459,
+      "sha256": "38c3977a72157d3f182d1130e8f543b94cd29ad2fcab550992515da950b51b1d"
+    },
+    {
+      "path": "osm/win/uy_rivera.json.gz",
+      "kind": "osm",
+      "bytes": 154431,
+      "sha256": "fa0ee051f28735f4c75f889b79c40835a078dfa9c637323da4045a9d1925872c"
+    },
+    {
+      "path": "osm/win/uy_rivera.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 560292,
+      "sha256": "667c7839dc25542c859ddb84df97cca27fb43fd2259456c9d8fba855da35ac77"
+    },
+    {
+      "path": "osm/win/uy_salto.json.gz",
+      "kind": "osm",
+      "bytes": 153327,
+      "sha256": "6ac73363a7510476a7a26512466665f6ff80a72a317c0e107e5ebd17ad54e9df"
+    },
+    {
+      "path": "osm/win/uy_salto.landuse.json.gz",
+      "kind": "osm",
+      "bytes": 557838,
+      "sha256": "ac47947ecfd0bd88af8f4bd46512b3a1a41ab35ebc740d1e83a0c0be207f7cfa"
+    },
+    {
+      "path": "q06_c09/closure_active.manifest.json",
+      "kind": "flagship",
+      "bytes": 2465705,
+      "sha256": "0648d0e7beb7623cf95a864283182319a00f538e974ccad0be77949ee4980ff1"
+    },
+    {
+      "path": "q06_c09/closure_active.mm.json",
+      "kind": "flagship",
+      "bytes": 493567,
+      "sha256": "bf892a12fcfebd00c3e7df30314eb1ce87235b21ebdbcae909d4550d54f0b90f"
+    },
+    {
+      "path": "sim/composite_river_s11/city.json",
+      "kind": "flagship",
+      "bytes": 3432835,
+      "sha256": "22aedb163580bcf7af3ecb4ee3df2e6837f82b6397a1c24adf7bf1e98040b538"
+    },
+    {
+      "path": "sim/composite_river_s11/closure0.mm.json",
+      "kind": "flagship",
+      "bytes": 507948,
+      "sha256": "a4244ef05034d90b032154715b51af42a721d711adc7383ced2c07fce3136246"
+    },
+    {
+      "path": "sim/composite_river_s11/cmp_sigclo.mm.json",
+      "kind": "flagship",
+      "bytes": 507948,
+      "sha256": "54cf9935a9905987b762dc13386538fbb2bf749c860f8a6893090c97f8849e27"
+    },
+    {
+      "path": "sim/composite_river_s11/manifest_closure0.json",
+      "kind": "flagship",
+      "bytes": 2088009,
+      "sha256": "08c80cfeeeb81c804cdd9dae647ba8193fc0a4bfd1e36762538ab7fb48b7b69a"
+    },
+    {
+      "path": "sim/composite_river_s11/manifest_signals.json",
+      "kind": "flagship",
+      "bytes": 2091814,
+      "sha256": "5e45c08724c7e2ddc7472e50d1fbf999d4d97bd52fcac8093b13fcbb8e55c813"
+    },
+    {
+      "path": "sim/composite_river_s11/manifest_signals_closure0.json",
+      "kind": "flagship",
+      "bytes": 2091861,
+      "sha256": "5be6bc17e2b0b18128bca7b6ae9d88655975e1dc39944fb5b109f5ea1654300d"
+    },
+    {
+      "path": "sim/composite_river_s11/manifest_sparse_2.5.json",
+      "kind": "flagship",
+      "bytes": 2088000,
+      "sha256": "99a9ffaaf62adda3eadc3ced557ab22f390c43dd5f9bbd645aff50b13a671074"
+    },
+    {
+      "path": "sim/composite_river_s11/manifest_sparse_sigclo.json",
+      "kind": "flagship",
+      "bytes": 2091899,
+      "sha256": "4826b4c361d3467e83d5dc9578ec4dfdb1b24f863c637a1049b369a058457b10"
+    },
+    {
+      "path": "sim/composite_river_s11/mm_1.25.json",
+      "kind": "flagship",
+      "bytes": 507948,
+      "sha256": "7bd65457173a731579e82775abe0dbce459c403c33b25051f16d9235d239d63c"
+    },
+    {
+      "path": "sim/composite_river_s11/mm_2.5.json",
+      "kind": "flagship",
+      "bytes": 507948,
+      "sha256": "7512fe670e7b2205453a46b53efedfecd4a3811ef10b3b02ae5c0015b4201e58"
+    },
+    {
+      "path": "sim/composite_river_s11/prep_1.25/city.json",
+      "kind": "flagship",
+      "bytes": 3432835,
+      "sha256": "22aedb163580bcf7af3ecb4ee3df2e6837f82b6397a1c24adf7bf1e98040b538"
+    },
+    {
+      "path": "sim/composite_river_s11/prep_1.25/manifest.json",
+      "kind": "flagship",
+      "bytes": 2088017,
+      "sha256": "18c70100a5d7d89883cd1dc2482bd6e0d7aa369d56386db851133d0022a2aec3"
+    },
+    {
+      "path": "sim/composite_river_s11/prep_2.5/city.json",
+      "kind": "flagship",
+      "bytes": 3432835,
+      "sha256": "22aedb163580bcf7af3ecb4ee3df2e6837f82b6397a1c24adf7bf1e98040b538"
+    },
+    {
+      "path": "sim/composite_river_s11/prep_2.5/manifest.json",
+      "kind": "flagship",
+      "bytes": 2088016,
+      "sha256": "bb49a12ff1597db2081464f67834d15a7f82f36190a761fae8fb472da83abf15"
+    },
+    {
+      "path": "sim/composite_river_s11/signals.mm.json",
+      "kind": "flagship",
+      "bytes": 507948,
+      "sha256": "971e75d024afb014c7f4b5f48c230c871685b4cdec3d5bcbdfa7e7f867ebb1b6"
+    },
+    {
+      "path": "sim/composite_river_s11/signals_closure0.mm.json",
+      "kind": "flagship",
+      "bytes": 507948,
+      "sha256": "54cf9935a9905987b762dc13386538fbb2bf749c860f8a6893090c97f8849e27"
+    },
+    {
+      "path": "sim/fabric_compact_river_s11/city.json",
+      "kind": "flagship",
+      "bytes": 3157825,
+      "sha256": "7c2f17917573390cd0ef959e90b5a0ee807b92f889a21707095ac22da648bce3"
+    },
+    {
+      "path": "sim/fabric_compact_river_s11/closure0.manifest.json",
+      "kind": "flagship",
+      "bytes": 2465387,
+      "sha256": "cdd0b189a96711e7aebd1eb9b593c086d84bd37ce7e89fdd78a505b08c05fbb1"
+    },
+    {
+      "path": "sim/fabric_compact_river_s11/closure0.manifest.sparse.json",
+      "kind": "flagship",
+      "bytes": 2465425,
+      "sha256": "22ce4f7d543307e3cdf06d14699450124a3bdf29cf56ce84b955684b2f78da4a"
+    },
+    {
+      "path": "sim/fabric_compact_river_s11/closure0.mm.json",
+      "kind": "flagship",
+      "bytes": 493567,
+      "sha256": "bf892a12fcfebd00c3e7df30314eb1ce87235b21ebdbcae909d4550d54f0b90f"
+    },
+    {
+      "path": "sim/fabric_compact_river_s11/mm_1.25.json",
+      "kind": "flagship",
+      "bytes": 493567,
+      "sha256": "9aa68ce640ee086ddf894f61cf9561ffa17b08ffeb473295075997c8e81602b9"
+    },
+    {
+      "path": "sim/fabric_compact_river_s11/prep_1.25/city.json",
+      "kind": "flagship",
+      "bytes": 3157825,
+      "sha256": "7c2f17917573390cd0ef959e90b5a0ee807b92f889a21707095ac22da648bce3"
+    },
+    {
+      "path": "sim/fabric_compact_river_s11/prep_1.25/manifest.json",
+      "kind": "flagship",
+      "bytes": 2465620,
+      "sha256": "7a98d7990c95309644b0bf3182f9070a2e9e9000bce5d65a84e73b107c965219"
+    },
+    {
+      "path": "sim/fabric_compact_river_s11/prep_1.25/manifest.sparse.json",
+      "kind": "flagship",
+      "bytes": 2465378,
+      "sha256": "588bae403650159365d95b3b4d2408620d1367a185cf720c027c5862eb9bcf58"
+    },
+    {
+      "path": "sim/fabric_compact_river_s11/signals.manifest.json",
+      "kind": "flagship",
+      "bytes": 2467608,
+      "sha256": "d4580aaf47bd8045fc37ce8eae43a99fb50c3f91383980b2fff60e0d8a12f2fa"
+    },
+    {
+      "path": "sim/fabric_compact_river_s11/signals.manifest.sparse.json",
+      "kind": "flagship",
+      "bytes": 2467646,
+      "sha256": "9eeafe3176307f4622d44378f635ec3fe6bea6f2b85a9fa4d96f88ff0e6ec440"
+    },
+    {
+      "path": "sim/fabric_compact_river_s11/signals.mm.json",
+      "kind": "flagship",
+      "bytes": 493567,
+      "sha256": "c55f64f1dc6832bac35a41da7b96f605261f726c5aa8be85e1819edd114d8ce4"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/city.json",
+      "kind": "flagship",
+      "bytes": 4911609,
+      "sha256": "f7947f4073885f60540d145bdb5e78983603bc7e0fd71700d1f4c54ba54e7a3a"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/closure0.manifest.json",
+      "kind": "flagship",
+      "bytes": 2966229,
+      "sha256": "4afe678c9a5c51165cfbe02dab7f18a20b4d4b2534aad474f7bacd7e10d2ddf3"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/closure0.manifest.sparse.json",
+      "kind": "flagship",
+      "bytes": 2966267,
+      "sha256": "21cd0a4ee959558ee524f485c67ea600ed7bf12afedba0df533cfdeea5c215d0"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/closure0.mm.json",
+      "kind": "flagship",
+      "bytes": 804207,
+      "sha256": "6305056d1123bd58155a73b2f58aee489662e5f3651a0e7a85aceba48ae2c73d"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/closure2.manifest.json",
+      "kind": "flagship",
+      "bytes": 2966227,
+      "sha256": "fe7c22235ded44b986a6a5072a17e09cc32d20fe9d93570dabcc9ba2588f20c4"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/closure2.manifest.sparse.json",
+      "kind": "flagship",
+      "bytes": 2966265,
+      "sha256": "ef4e0d8e6a8e25455f7f47f5f00b2fce3860f91f895361ca59b61798db597f04"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/closure2.mm.json",
+      "kind": "flagship",
+      "bytes": 804207,
+      "sha256": "e4a2fc0af71d395e65a01b3575f59ad39cba7bbbd01fdfd547f945184dc20ad5"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/halfcap2.manifest.json",
+      "kind": "flagship",
+      "bytes": 2966227,
+      "sha256": "0b4fa4ad8903c961266b001c95f1e89ee0ff43cd9bf7feffa31a9d5535d3823c"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/halfcap2.manifest.sparse.json",
+      "kind": "flagship",
+      "bytes": 2966265,
+      "sha256": "5389351a51a996fa08ad0abd4e7cc47edea703de88abe743b77ccdc84437d67c"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/halfcap2.mm.json",
+      "kind": "flagship",
+      "bytes": 804207,
+      "sha256": "0d29152679116cc09fd68bf5ceea4a82930933b79572e0c6785da75393d70094"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/mm_1.25.json",
+      "kind": "flagship",
+      "bytes": 804207,
+      "sha256": "c351aa357ff1eb6c2231da8c1c840b3a1c7690e495fe4c0444e7b902110cc2e0"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/prep_1.25/city.json",
+      "kind": "flagship",
+      "bytes": 4911609,
+      "sha256": "f7947f4073885f60540d145bdb5e78983603bc7e0fd71700d1f4c54ba54e7a3a"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/prep_1.25/manifest.json",
+      "kind": "flagship",
+      "bytes": 2966222,
+      "sha256": "874c5c047a87e278101b1dc76dc0a2cc8774ab513bce302aace135d4e7c2a520"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/prep_1.25/manifest.sparse.json",
+      "kind": "flagship",
+      "bytes": 2966218,
+      "sha256": "b45ff368b42b21e53bebe53c94c9978ecc543342797ec06678a4baccf5bf5a2d"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/signals.manifest.json",
+      "kind": "flagship",
+      "bytes": 2972688,
+      "sha256": "152fe8bc0161ddf1fde6d7d2bfc25fd40143e32143de5693b0b9d5145f1faca7"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/signals.manifest.sparse.json",
+      "kind": "flagship",
+      "bytes": 2972726,
+      "sha256": "d17f68e8373e468e6efd84f3680d126eb9a368426daa18f3f1af541745d3a8ce"
+    },
+    {
+      "path": "sim/grown_compact_river_s11/signals.mm.json",
+      "kind": "flagship",
+      "bytes": 804207,
+      "sha256": "743d6c3bd4a409bb1c9c1b421f65e37ffbf77c78225f255243f7feba2c9ec1e8"
+    }
+  ]
+}
