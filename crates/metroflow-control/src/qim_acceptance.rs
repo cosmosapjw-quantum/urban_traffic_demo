@@ -18,13 +18,13 @@ const BINS: [&str; 4] = [
 ];
 const CHECKPOINTS: &str = "28800,43200,86400";
 
-pub(crate) fn path(p: &Path) -> Result<String> {
+pub fn path(p: &Path) -> Result<String> {
     p.to_str()
         .map(str::to_owned)
         .ok_or_else(|| format!("non-UTF8 path {}", p.display()))
 }
 
-pub(crate) fn write(p: &Path, v: &Value) -> Result<()> {
+pub fn write(p: &Path, v: &Value) -> Result<()> {
     let file = OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -65,7 +65,7 @@ fn digest_ok(v: &Value) -> bool {
     })
 }
 
-pub(crate) struct Harness {
+pub struct Harness {
     pub(crate) root: PathBuf,
     pub(crate) bins: PathBuf,
     pub(crate) hashes: BTreeMap<String, String>,
@@ -74,14 +74,14 @@ impl Harness {
     fn new(root: PathBuf, bins: PathBuf) -> Result<Self> {
         Self::with_extra(root, bins, &[])
     }
-    pub(crate) fn with_extra(root: PathBuf, bins: PathBuf, extra: &[&str]) -> Result<Self> {
+    pub fn with_extra(root: PathBuf, bins: PathBuf, extra: &[&str]) -> Result<Self> {
         let mut hashes = BTreeMap::new();
         for bin in BINS.into_iter().chain(extra.iter().copied()) {
             hashes.insert(bin.to_string(), file_sha(&bins.join(bin))?);
         }
         Ok(Self { root, bins, hashes })
     }
-    pub(crate) fn unchanged(&self) -> Result<()> {
+    pub fn unchanged(&self) -> Result<()> {
         for (bin, sha) in &self.hashes {
             require(
                 file_sha(&self.bins.join(bin))? == *sha,
@@ -109,6 +109,17 @@ impl Harness {
         stem: &Path,
         access: Option<&Path>,
         observe_choices: bool,
+    ) -> Result<f64> {
+        self.launch_recorded(bin, args, stem, access, observe_choices, &[])
+    }
+    pub fn launch_recorded(
+        &self,
+        bin: &str,
+        args: &[String],
+        stem: &Path,
+        access: Option<&Path>,
+        observe_choices: bool,
+        extras: &[(&str, String)],
     ) -> Result<f64> {
         let exe = self.bins.join(bin);
         require(
@@ -147,6 +158,18 @@ impl Harness {
             cmd.env("METROFLOW_QIM_CHOICE_OBSERVE", "1")
                 .env("METROFLOW_QIM_DEST_OBSERVE", "1");
         }
+        for (key, value) in extras {
+            require(
+                matches!(
+                    *key,
+                    "METROFLOW_QIM_TRIP_TABLE"
+                        | "METROFLOW_QIM_PHYSICS"
+                        | "METROFLOW_QIM_TRIP_CELLS"
+                ),
+                "unknown observational output",
+            )?;
+            cmd.env(key, value);
+        }
         let status = cmd.status().map_err(|e| e.to_string());
         let wall = t.elapsed().as_secs_f64();
         let rusage = fs::read_to_string(&rusage_path).ok().and_then(|s| {
@@ -158,13 +181,24 @@ impl Harness {
                 .ok()?;
             (v.len() == 3 && v.iter().all(|n| n.is_finite() && *n >= 0.)).then_some(v)
         });
-        write(
-            &stem.with_extension("execution.json"),
-            &json!({"bin":bin,"sha256":self.hashes[bin],"args":args,
+        let mut execution = json!({"bin":bin,"sha256":self.hashes[bin],"args":args,
             "wall_s":wall,"rusage_user_system_maxrss_kib":rusage,"address_space_bytes":plan::BYTES,"threads":1,"access_out":access,
             "exit_code":status.as_ref().ok().and_then(|s|s.code()),"launch_error":status.as_ref().err(),
-            "choice_observers":observe_choices}),
-        )?;
+            "choice_observers":observe_choices});
+        if !extras.is_empty() {
+            execution["observation_env"] = json!(extras);
+            let mut hashes = serde_json::Map::new();
+            for (key, path) in extras {
+                if matches!(*key, "METROFLOW_QIM_TRIP_TABLE" | "METROFLOW_QIM_PHYSICS")
+                    && Path::new(path).is_file()
+                {
+                    hashes.insert((*key).to_owned(), json!(file_sha(Path::new(path))?));
+                }
+            }
+            execution["observed_file_sha256"] = Value::Object(hashes);
+        }
+        write(&stem.with_extension("execution.json"), &execution)?;
+
         require(
             status?.success(),
             &format!("{bin} invocation failed at {}", stem.display()),
@@ -297,14 +331,14 @@ pub(crate) struct Prepared {
     pub(crate) manifest_value: Value,
     pub(crate) mm_value: Value,
 }
-fn reseal(v: &mut Value, key: &str) -> Result<String> {
+pub fn reseal(v: &mut Value, key: &str) -> Result<String> {
     require(v.as_object().is_some(), "identity owner must be an object")?;
     v[key] = json!("");
     let id = sha(&serde_json::to_vec(v).map_err(|e| e.to_string())?);
     v[key] = json!(id);
     Ok(id)
 }
-fn verify_seal(v: &Value, key: &str) -> Result<()> {
+pub(crate) fn verify_seal(v: &Value, key: &str) -> Result<()> {
     require(
         digest_ok(&v[key]),
         "supplied input identity is missing or malformed",
@@ -315,7 +349,7 @@ fn verify_seal(v: &Value, key: &str) -> Result<()> {
         "supplied input identity mismatch",
     )
 }
-fn validate_supplied_values(m: &Value, mm: &Value, case: &str) -> Result<()> {
+pub(crate) fn validate_supplied_values(m: &Value, mm: &Value, case: &str) -> Result<()> {
     require(
         m["schema"] == "metroflow_native_declaration_v1"
             && mm["schema"] == "qim_multimodal_input_v1",
@@ -517,7 +551,7 @@ impl Prepared {
     }
 }
 
-fn equal_inputs(a: &Prepared, b: &Prepared) -> Result<()> {
+pub(crate) fn equal_inputs(a: &Prepared, b: &Prepared) -> Result<()> {
     let mut a_man = a.manifest_value.clone();
     let mut b_man = b.manifest_value.clone();
     for m in [&mut a_man, &mut b_man] {

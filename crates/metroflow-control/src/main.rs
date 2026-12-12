@@ -430,6 +430,11 @@ fn run() -> Result<u8> {
             })
         }
         Some("qim-review-validate") => { print(&metroflow_control::q05_validate::command(&a[1..])?)?; Ok(0) },
+        Some("qim-converge") if a.get(1).map(String::as_str) == Some("physics-audit") => {
+            let report = metroflow_control::qim_physics_audit::command(&a[2..])?;
+            print(&report)?;
+            Ok(if report["pass"] == true { 0 } else { 2 })
+        }
         Some("qim-converge") => { print(&metroflow_control::qim_converge::command(&a[1..])?)?; Ok(0) },
         Some("qim-realize") => { print(&metroflow_control::qim_converge::qim_realize(&a[1..])?)?; Ok(0) },
         Some("qim-scenario") => { print(&metroflow_control::qim_converge::qim_scenario(&a[1..])?)?; Ok(0) },

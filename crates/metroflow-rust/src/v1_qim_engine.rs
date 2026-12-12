@@ -26,6 +26,8 @@ use crate::v1_road::v1_qim_road::{QimAdmission, QimAtom, QimConfig, QimEvent, Qi
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BinaryHeap};
 
+#[path = "v1_qim_physics.rs"]
+mod physics;
 #[path = "v1_qim_event_pass.rs"]
 mod event_pass;
 #[path = "v1_qim_snapshot.rs"]
@@ -851,6 +853,7 @@ pub(crate) struct QimEngine<'a> {
     causal_event_lag: [EventLag; 14],
     /// [boundary visits, road previews, committed prefix replays, zero settlements].
     clock_event_audit: [u64; 4],
+    physics: Option<Box<physics::Observer>>,
 }
 
 impl<'a> QimEngine<'a> {
@@ -976,6 +979,7 @@ impl<'a> QimEngine<'a> {
             offer_audit: [[0.; 5]; 3],
             causal_event_lag: [EventLag::default(); 14],
             clock_event_audit: [0; 4],
+            physics: None,
         };
         s.integerize(&freight)?;
         Ok(s)
@@ -1710,7 +1714,7 @@ impl<'a> QimEngine<'a> {
 
     fn road_segment(&mut self, dt: f64, offers: Vec<QimAtom>) -> CoreResult<(QimTickStats, RoadOutput)> {
         let mut output = RoadOutput::default();
-        let observe = self.route.is_some();
+        let observe = self.route.is_some() || self.physics.is_some();
         let stats = if self.ablate_c08 {
             self.road.qim_step_ablated(&mut self.road_state, dt, offers, &mut |e| output.push(e, observe))?
         } else {
@@ -1722,6 +1726,7 @@ impl<'a> QimEngine<'a> {
     /// Commit observer and engine effects once, never for a discarded road preview.
     fn accept_road_output(&mut self, output: RoadOutput) -> CoreResult<()> {
         let RoadOutput { firsts, moves, sinks } = output;
+        if let Some(audit) = self.physics.as_mut() { audit.commit(&self.road_state, &moves)?; }
         let observe = self.route.is_some();
         for (id, entered) in firsts {
             let v = &self.vtrips[id as usize];
@@ -1863,7 +1868,7 @@ impl<'a> QimEngine<'a> {
 
                 let mut preview = self.preview_workspace.snapshot(&self.road_state);
                 let mut output = RoadOutput::default();
-                let observe = self.route.is_some();
+                let observe = self.route.is_some() || self.physics.is_some();
                 let preview_stats = if self.ablate_c08 {
                     self.road.qim_step_ablated(&mut preview, next - t, Vec::new(), &mut |e| output.push(e, observe))?
                 } else {
@@ -2669,6 +2674,7 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
     if let Some(router) = router {
         q.attach_routing(router, cfg.routing.clone(), od_times)?;
     }
+    q.physics = physics::Observer::from_env(q.road, &q.road_state, q.dt)?;
     let init_s = init_started.elapsed().as_secs_f64();
     // Diagnostics for G4: METROFLOW_QIM_WATCH_UPSTREAM=<cell index>:<hops> records the load of
     // the cell and of the cells upstream of it on registered routes after every step.
@@ -2829,6 +2835,7 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
     report["max_node_iterations_per_step"] = serde_json::json!(q.series.iter().map(|r| r[6] as u64).max().unwrap_or(0));
     report["steps"] = serde_json::json!(q.series.len());
     report["step_s"] = serde_json::json!(dt);
+    if let Some(audit) = q.physics.as_mut() { audit.finish(&binding, &report)?; }
     Ok(report)
 }
 
@@ -2901,6 +2908,32 @@ pub fn qim_resume_state(manifest: serde_json::Value, path: &str, end_s: f64, law
 mod tests {
     include!("v1_qim_a10_fixture.rs");
     include!("v1_qim_adaptive_route_tests.rs");
+    #[test]
+    fn physics_observer_keeps_state_and_rejects_existing_output() {
+        let road = event_clock_road();
+        for events in [false, true] {
+            let mut reference = event_clock_freight_fixture(&road, 1., events);
+            let mut q = event_clock_freight_fixture(&road, 1., events);
+            let path = std::env::temp_dir().join(format!("qim_audit_{}_{}.json", std::process::id(), events));
+            q.physics = Some(Box::new(physics::Observer::new(&road, &q.road_state, path.clone()).unwrap()));
+            reference.advance(12., &mut 0.).unwrap();
+            q.advance(12., &mut 0.).unwrap();
+            assert_eq!(reference.encode(), q.encode());
+            let report = serde_json::json!({"state_digests":[], "steps":2, "step_s":1.});
+            let a = q.physics.as_mut().unwrap();
+            a.finish(&serde_json::Value::Null, &report).unwrap();
+            assert!(a.finish(&serde_json::Value::Null, &report).is_err());
+            let v: serde_json::Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+            std::fs::remove_file(path).unwrap();
+            assert_eq!(v["fifo_checks"], 1);
+            assert_eq!(v["fifo_violations"], 0);
+            assert_eq!(v["conservation_violations"], 0);
+            assert_eq!(v["intervals"][0]["production_veh_m_s"], 50.);
+            assert_eq!(v["intervals"][0]["stock_end_veh"], 1);
+            if events { assert_eq!(v["intervals"][0]["accumulation_veh"], 1.); }
+        }
+    }
+
     #[test]
     fn qim_checkpoint_clocks_must_be_finite_forward_and_on_grid() {
         assert_eq!(super::ticks_to(10.0,10.0,5.0).unwrap(),0);
@@ -3077,6 +3110,7 @@ mod tests {
             trucks_dispatched: 1, trucks_completed: 0, watch: vec![], watch_rows: vec![], series: vec![],
             integerization: serde_json::Value::Null, router: None, route: None, mm_seed: None, mm: None, sparse: None,
             offer_audit: [[0.;5];3], causal_event_lag: [EventLag::default();14], clock_event_audit: [0;4],
+            physics: None,
         }
     }
 

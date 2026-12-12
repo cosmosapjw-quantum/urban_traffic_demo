@@ -56,3 +56,6 @@ pub mod q05_validate;
 pub mod qim_converge;
 
 pub mod qim_zones;
+pub mod qim_grid_run;
+pub mod qim_grid;
+pub mod qim_physics_audit;
