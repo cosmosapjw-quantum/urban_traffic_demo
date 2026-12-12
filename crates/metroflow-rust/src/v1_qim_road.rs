@@ -35,6 +35,8 @@
 //! Nothing in the original `V1Road` state, checkpoint or acceptance lane is changed.
 use super::*;
 use std::collections::VecDeque;
+#[path = "v1_capacity.rs"]
+mod capacity;
 #[path = "v1_qim_traversal_cache.rs"]
 mod traversal_cache;
 #[path = "v1_queue_lock.rs"]
@@ -899,8 +901,8 @@ impl V1Road {
         }
         let n = self.groups.len();
         scratch.factor.resize(n, 1.0);
-        if !scratch.ablate_inner && self.windows.is_empty() {
-            scratch.factor.fill(1.0);
+        if !scratch.ablate_inner {
+            capacity::factors(&mut scratch.factor, &self.windows, t + dt / 2.);
         } else {
             let mid = t + dt / 2.;
             for i in 0..n {
@@ -912,7 +914,11 @@ impl V1Road {
         for i in 0..n {
             let r = self.groups[i][2] * scratch.factor[i] * scale;
             scratch.receive[i] = r;
-            scratch.free[i] = if settle { r } else { r * dt };
+            if scratch.ablate_inner { scratch.free[i] = if settle { r } else { r * dt }; }
+        }
+        if !scratch.ablate_inner {
+            if settle { scratch.free.copy_from_slice(&scratch.receive); }
+            else { capacity::budgets(&scratch.receive, &mut scratch.free, dt); }
         }
         // Kinematic wave: a hole that reaches the upstream end by the end of this step is
         // available to this step's receiving budget (the LTM receiving function uses
