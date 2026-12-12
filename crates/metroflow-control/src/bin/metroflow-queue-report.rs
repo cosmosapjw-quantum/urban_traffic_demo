@@ -215,7 +215,12 @@ fn one(dir: &Path, group: &str, step: f64, old: &Path) -> Result<(Value, Value)>
     }
     x["clock_event_audit"] = d["clock_event_audit"].clone();
     if group == "anchors" {
-        x["road_segment_evaluations"] = json!(event_cost(&d["clock_event_audit"])?);
+        let fast =
+            rows(&exec, "observation_env")?.contains(&json!(["METROFLOW_QIM_EVENT_FAST", "1"]));
+        x["road_segment_evaluations"] = json!(physical_cost(&d, fast)?);
+        if fast {
+            x["event_work"] = d["event_work"].clone();
+        }
     }
     let pending = n(v, "pending_entry")?;
     let completed = rows(v, "completed")?.iter().try_fold(0u64, |s, a| {
@@ -403,4 +408,29 @@ fn each_event_settles_twice_and_previews_once() {
     a["prefix_replays"] = json!(0);
     a["zero_settlements"] = json!(7);
     assert!(event_cost(&a).is_err());
+}
+#[test]
+fn account_physical_work_independently() {
+    let mut d = json!({
+        "clock_event_audit":{"scope":"logical","boundary_visits":4,"preview_steps":4,"zero_settlements":8,"prefix_replays":3},
+        "event_work":{"visits":4,"skipped_settlements":2,"direct_steps":1,"snapshots":3,"replays":3,"road_evaluations":13},
+        "preview_workspace":{"storage":"reuse","snapshots":3,"accepted":0,"rejected":3,"deep_clones":1,"refreshes":2,
+           "retention_cap_bytes":67108864,"retained_backing_bytes":3,"max_retained_backing_bytes":4,"max_candidate_backing_bytes":4}
+    });
+    assert_eq!(physical_cost(&d, true).unwrap(), 13);
+    assert!(physical_cost(&d, false).is_err());
+    d["preview_workspace"]["snapshots"] = json!(4);
+    assert!(physical_cost(&d, true).is_err());
+    d.as_object_mut().unwrap().remove("event_work");
+    assert_eq!(physical_cost(&d, false).unwrap(), 15);
+    assert!(physical_cost(&d, true).is_err());
+}
+fn physical_cost(d: &Value, fast: bool) -> Result<u64> {
+    if fast {
+        let counts = metroflow_control::event_work::work(d, true)?;
+        n(&counts, "road_evaluations")
+    } else {
+        require(d.get("event_work").is_none(), "unrecorded fast work")?;
+        event_cost(&d["clock_event_audit"])
+    }
 }

@@ -1,0 +1,97 @@
+{
+  "ratio_of_sums": 1.1511740445198309,
+  "ratios": [
+    1.1499463540812,
+    1.1522188591097628
+  ],
+  "samples": [
+    {
+      "executable_sha256": "a0da7d51d4b50410edc8a0495dcad3ff2fc4beb388c80f4b124d6e2d7c90fcfe",
+      "execution_sha256": "f51ac1650c3aa5c38063f57574ac3a07d5181cf31c83355c2fcf03d71896bd2a",
+      "fast": false,
+      "locks_sha256": "5eb338f4e39acfd338d97530ea4310b60f8b7c2f5d76542b85510b56a136e29a",
+      "logical": {
+        "boundary_visits": 52571,
+        "prefix_replays": 2976,
+        "preview_steps": 52571,
+        "scope": "whole run; actual event-driver work counters retained in checkpoint",
+        "zero_settlements": 105142
+      },
+      "peak_rss_bytes": 139706368,
+      "receipt_sha256": "b6778942a88c4032b693238453aa677a8a3725cb99b8918979e0ad5ca4436c69",
+      "state_sha256": "c3964241d45347495119db9e9357a2127c908e6abd3f54af11b3b46623c7e79b",
+      "wall_s": 85.072816427,
+      "work": null
+    },
+    {
+      "executable_sha256": "a0da7d51d4b50410edc8a0495dcad3ff2fc4beb388c80f4b124d6e2d7c90fcfe",
+      "execution_sha256": "c99714521f8c31c8d95ce61a263f3c2d0b2dd26cbf30dcdf6604ef94b2aa044d",
+      "fast": true,
+      "locks_sha256": "1a3075a70ac15d8621e980383fc7047083689bd0b9731e85e13b9d92b4107d3f",
+      "logical": {
+        "boundary_visits": 52571,
+        "prefix_replays": 2976,
+        "preview_steps": 52571,
+        "scope": "logical event-clock operations retained in checkpoint",
+        "zero_settlements": 105142
+      },
+      "peak_rss_bytes": 140521472,
+      "receipt_sha256": "d9cb6e481b90c2e9abe4330c4cf778c7f72ef9f4440d9d78ee3699e8a4d9cf56",
+      "state_sha256": "c3964241d45347495119db9e9357a2127c908e6abd3f54af11b3b46623c7e79b",
+      "wall_s": 73.979813167,
+      "work": {
+        "direct_steps": 23870,
+        "replays": 2976,
+        "road_evaluations": 120665,
+        "skipped_settlements": 40024,
+        "snapshots": 28701,
+        "visits": 52571
+      }
+    },
+    {
+      "executable_sha256": "a0da7d51d4b50410edc8a0495dcad3ff2fc4beb388c80f4b124d6e2d7c90fcfe",
+      "execution_sha256": "8f386c580f2fd6a87dc2c0503d98a90ab7cd77470d606e519cf5ee472d75eece",
+      "fast": true,
+      "locks_sha256": "16f834004a2283f2d89a6cc7297dc58edd647dcec62e7fa538bd62f066cb2155",
+      "logical": {
+        "boundary_visits": 52571,
+        "prefix_replays": 2976,
+        "preview_steps": 52571,
+        "scope": "logical event-clock operations retained in checkpoint",
+        "zero_settlements": 105142
+      },
+      "peak_rss_bytes": 139984896,
+      "receipt_sha256": "6eb60e236bc78f41333866c4f709cc7c94e727dd3e80d27860629ca524e63525",
+      "state_sha256": "c3964241d45347495119db9e9357a2127c908e6abd3f54af11b3b46623c7e79b",
+      "wall_s": 86.928638011,
+      "work": {
+        "direct_steps": 23870,
+        "replays": 2976,
+        "road_evaluations": 120665,
+        "skipped_settlements": 40024,
+        "snapshots": 28701,
+        "visits": 52571
+      }
+    },
+    {
+      "executable_sha256": "a0da7d51d4b50410edc8a0495dcad3ff2fc4beb388c80f4b124d6e2d7c90fcfe",
+      "execution_sha256": "875c031f730666c8432c473f34bf104efcc1a2c401e0d160c80f3ca98a699759",
+      "fast": false,
+      "locks_sha256": "72cf3d249c5b774a1e4a5abae2117d46a631da2fef824b2528bfdaa9363b8849",
+      "logical": {
+        "boundary_visits": 52571,
+        "prefix_replays": 2976,
+        "preview_steps": 52571,
+        "scope": "whole run; actual event-driver work counters retained in checkpoint",
+        "zero_settlements": 105142
+      },
+      "peak_rss_bytes": 139837440,
+      "receipt_sha256": "376bb67d6c497076368b7ecef00a8d2d596b5da95f0ebefd59f74563a92eb68d",
+      "state_sha256": "c3964241d45347495119db9e9357a2127c908e6abd3f54af11b3b46623c7e79b",
+      "wall_s": 100.160816113,
+      "work": null
+    }
+  ],
+  "scope": "00:00–08:00 coarse fixed anchors; identical binary, sequential crossover, shared host",
+  "step_s": 1.25
+}

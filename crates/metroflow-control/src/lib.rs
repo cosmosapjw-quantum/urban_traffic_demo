@@ -2,6 +2,7 @@ use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::path::Path;
 pub mod compare;
+pub mod event_work;
 pub mod inventory;
 pub mod plan;
 pub mod plan4;
