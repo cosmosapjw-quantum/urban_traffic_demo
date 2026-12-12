@@ -37,6 +37,8 @@ use super::*;
 use std::collections::VecDeque;
 #[path = "v1_qim_traversal_cache.rs"]
 mod traversal_cache;
+#[path = "v1_queue_lock.rs"]
+pub(crate) mod queue_lock;
 #[path = "v1_qim_adaptive_passage.rs"]
 pub(crate) mod adaptive_passage;
 

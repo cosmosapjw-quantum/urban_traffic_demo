@@ -164,6 +164,7 @@ impl Harness {
                     *key,
                     "METROFLOW_QIM_TRIP_TABLE"
                         | "METROFLOW_QIM_PHYSICS"
+                        | "METROFLOW_QIM_QUEUE_CERT"
                         | "METROFLOW_QIM_TRIP_CELLS"
                 ),
                 "unknown observational output",
@@ -189,7 +190,7 @@ impl Harness {
             execution["observation_env"] = json!(extras);
             let mut hashes = serde_json::Map::new();
             for (key, path) in extras {
-                if matches!(*key, "METROFLOW_QIM_TRIP_TABLE" | "METROFLOW_QIM_PHYSICS")
+                if matches!(*key, "METROFLOW_QIM_TRIP_TABLE" | "METROFLOW_QIM_PHYSICS" | "METROFLOW_QIM_QUEUE_CERT")
                     && Path::new(path).is_file()
                 {
                     hashes.insert((*key).to_owned(), json!(file_sha(Path::new(path))?));
