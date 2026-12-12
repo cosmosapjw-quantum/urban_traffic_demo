@@ -1,6 +1,8 @@
 //! Read-only, after all route updates. Fresh whole-vehicle KW runs only.
 use super::{val, CoreResult, QimAdmission, QimLaw, QimRoadState, V1Road, QIM_SPACE_EPS};
-pub(crate) const NONE: u32 = u32::MAX;
+#[path = "v1_lock_graph.rs"]
+mod graph;
+use graph::NONE;
 #[derive(Default)]
 pub(crate) struct Frame {
     // One row per road, never per vehicle. need=0 suppresses a candidate.
