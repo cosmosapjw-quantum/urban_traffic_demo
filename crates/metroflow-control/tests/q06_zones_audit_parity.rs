@@ -77,3 +77,53 @@ fn c04_zones_and_city_layer_match_independent_grid_geometry() {
     assert_eq!(layer["zones"][0]["label_xy"], json!([100.0, -50.0]));
     assert_eq!(layer["zones"][1]["label_xy"], json!([250.0, -50.0]));
 }
+
+#[test]
+fn zone_summary_counts_placed_residents_and_rejects_bad_ledgers() {
+    let mut city = json!({
+        "identity":"city",
+        "requested_population":205, "unplaced_residents":5,
+        "blocks":[
+            {"id":"a","boundary":[],"area_m2":1.0,"residents":120},
+            {"id":"b","boundary":[],"area_m2":1.0,"residents":80}
+        ]
+    });
+    let summary = qim_zones::city_summary_value(&city, None).unwrap();
+    assert_eq!(summary["residents"], 200);
+    assert_eq!(
+        summary["zones"],
+        json!(qim_zones::city_zones_value(&city, None).unwrap())
+    );
+    assert!(
+        qim_zones::city_summary_value(&json!({"identity":"city"}), None).unwrap()["residents"]
+            .is_null()
+    );
+    assert_eq!(
+        qim_zones::city_summary_value(&json!({"blocks":[]}), None).unwrap()["residents"],
+        0
+    );
+    assert!(qim_zones::city_summary_value(&json!({"blocks":null}), None).is_err());
+    let large = json!({"blocks":[{"boundary":[],"area_m2":1.0,"residents":9007199254740993u64}]});
+    let exact = qim_zones::city_summary_value(&large, None).unwrap();
+    assert_eq!(exact["residents"], 9007199254740993u64);
+    assert_eq!(exact["zones"][0]["residents"], exact["residents"]);
+    let other = json!({"schema":qim_zones::FABRIC_RECEIPT,"identity":"other"});
+    assert!(qim_zones::city_summary_value(&city, Some(&other)).is_err());
+    city["unplaced_residents"] = json!(4);
+    assert!(qim_zones::city_summary_value(&city, None).is_err());
+    city["unplaced_residents"] = json!(u64::MAX);
+    assert!(qim_zones::city_summary_value(&city, None).is_err());
+    city.as_object_mut().unwrap().remove("requested_population");
+    city.as_object_mut().unwrap().remove("unplaced_residents");
+    for x in [json!(-1), json!(1.5), json!(null), json!(u64::MAX)] {
+        city["blocks"][0]["residents"] = x;
+        assert!(qim_zones::city_summary_value(&city, None).is_err());
+    }
+}
+
+#[test]
+fn zone_cli_rejects_mixed_views() {
+    let err =
+        qim_zones::command(&["no-city".into(), "--summary".into(), "--layer".into()]).unwrap_err();
+    assert!(err.contains("view"));
+}

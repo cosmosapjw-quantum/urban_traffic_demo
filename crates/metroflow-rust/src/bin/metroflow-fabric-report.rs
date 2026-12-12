@@ -9,11 +9,19 @@ fn main() {
 
 #[cfg(feature = "native-cli")]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    if std::env::args().len() > 1 {
+        folds::cli(std::env::args().skip(1).collect()).map_err(|e| e.to_string())?;
+        return Ok(());
+    }
     let request = serde_json::from_reader(std::io::stdin().lock())?;
     let result = native::evaluate(&request)?;
     serde_json::to_writer(std::io::stdout().lock(), &result)?;
     Ok(())
 }
+
+#[cfg(feature = "native-cli")]
+#[path = "fabric_report/folds.rs"]
+mod folds;
 
 #[cfg(feature = "native-cli")]
 mod native {

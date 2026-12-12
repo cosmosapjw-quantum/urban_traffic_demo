@@ -43,6 +43,27 @@ class DetailedReviewTests(unittest.TestCase):
         self.assertIn("native-data", html)
         self.assertNotIn("<iframe", html)
 
+    def test_header_uses_placed_residents_only(self):
+        self.city.update({
+            "requested_population": 205, "unplaced_residents": 5,
+            "blocks": [{"id": "a", "area_m2": 1, "boundary": [], "residents": 200}],
+        })
+        html = self.render(self.stock)
+        self.assertIn("200 residents", html)
+        self.assertNotIn("205 residents", html)
+        self.city["unplaced_residents"] = 3
+        with self.assertRaises(ValueError):
+            self.render(self.stock)
+
+    def test_projected_layer_uses_native_coordinate_rounding(self):
+        from metroflow_frontend.spatial import _city_layer
+        self.city.update({
+            "roadmap": {"nodes": [{"id": "n", "xyz": [1.25, 2.25, 0]}]},
+            "blocks": [{"id": "a", "area_m2": 1, "boundary": ["n"], "residents": 200}],
+        })
+        layer = _city_layer(self.arm, self.city, None)
+        self.assertEqual(layer["blocks"][0]["ring"], [[1.3, -2.3]])
+
     def test_incompatible_native_receipts_fail(self):
         for key, value in [("status", "UNVERIFIED"), ("manifest_sha256", "different"),
                            ("original_stream_sha256", "different"), ("link_ids", ["wrong"]),

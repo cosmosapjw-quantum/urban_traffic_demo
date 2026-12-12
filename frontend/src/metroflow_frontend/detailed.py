@@ -32,11 +32,13 @@ def render_detailed_html(left, right, city, left_classes, right_classes, zone_re
             raise ValueError("class stock final state differs")
     # Static geometry alone is taken from the authoritative city input; zones are its main-road
     # cells, named by the fabric receipt of the same city where one is given.
-    residents = sum(b["residents"] for b in city.get("blocks", []))
+    summary = city_zones(city, zone_receipt, view="summary")
+    residents = summary["residents"]
+    prefix = f"{residents:,} residents · " if residents is not None else ""
     style = str(city.get("roadmap", {}).get("style", "synthetic")).replace("fabric:", "calibrated fabric, ").replace("-", " ")
     kind = city.get("landscape", {}).get("kind")
-    header = f"{residents:,} residents · {style} city" + (f" on {kind} terrain" if kind else "") + " · finite-memory adaptive routing"
-    zones = arms[0].get("city_zones") if isinstance(arms[0].get("city_zones"), list) and zone_receipt is None else city_zones(city, zone_receipt)
+    header = f"{prefix}{style} city" + (f" on {kind} terrain" if kind else "") + " · finite-memory adaptive routing"
+    zones = arms[0].get("city_zones") if isinstance(arms[0].get("city_zones"), list) and zone_receipt is None else summary["zones"]
     data = {"arms": arms, "city": city, "class_stock": [left_classes, right_classes],
             "projection_sha256": [left.sha256, right.sha256], "zones": zones, "header": header}
     return _PAGE.replace("__DATA__", _encoded(data))

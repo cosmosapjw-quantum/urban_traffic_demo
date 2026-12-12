@@ -11,8 +11,10 @@ FABRIC_RECEIPT = "metroflow_fabric_city_receipt_v1"
 BANDS = ("inner", "middle", "outer")
 
 
-def city_zones(city, receipt=None):
-    """Request central-first zones from the same Rust command as the CLI."""
+def city_zones(city, receipt=None, *, view=None):
+    """Request zones, a placed-resident summary or the projected SVG city layer."""
+    if view not in (None, "summary", "layer"):
+        raise ValueError("unknown native zone view")
     directory = os.environ.get("METROFLOW_NATIVE_BIN_DIR")
     executable = os.environ.get("METROFLOW_CONTROL") or (
         str((Path(directory).expanduser() / "metroflow").resolve())
@@ -34,6 +36,8 @@ def city_zones(city, receipt=None):
             with path.open("w", encoding="utf-8") as stream:
                 json.dump(payload, stream, allow_nan=False)
             command.append(str(path))
+        if view is not None:
+            command.append(f"--{view}")
         try:
             result = subprocess.run(command, capture_output=True, check=False)
         except OSError as exc:

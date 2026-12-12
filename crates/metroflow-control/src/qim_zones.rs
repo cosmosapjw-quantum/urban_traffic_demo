@@ -180,15 +180,25 @@ pub fn city_zones_value(city: &Value, receipt: Option<&Value>) -> Result<Vec<Val
             .map(|&i| blocks[i]["id"].as_str().unwrap_or("").to_owned())
             .collect();
         block_ids.sort();
-        let res_sum: f64 = members.iter().map(|&i| blocks[i]["residents"].as_f64().unwrap_or(0.0)).sum();
+        let residents = if members.iter().all(|&i| blocks[i]["residents"].is_u64()) {
+            let n = members.iter().try_fold(0u64, |n, &i| {
+                n.checked_add(blocks[i]["residents"].as_u64()?)
+            });
+            json!(n.ok_or("zone population overflow")?)
+        } else {
+            // Legacy fractional map layers are separate from the integer city summary.
+            json!(members
+                .iter()
+                .map(|&i| blocks[i]["residents"].as_f64().unwrap_or(0.0))
+                .sum::<f64>())
+        };
         let job_sum: f64 = members.iter().map(|&i| blocks[i]["jobs"].as_f64().unwrap_or(0.0)).sum();
-        let all_int_res = members.iter().all(|&i| blocks[i]["residents"].is_u64() || blocks[i]["residents"].is_i64());
         let all_int_job = members.iter().all(|&i| blocks[i]["jobs"].is_u64() || blocks[i]["jobs"].is_i64());
         raw_zones.push(RawZone {
             blocks: block_ids,
             area_m2: area,
             mix: mix.into_iter().map(|(u, v)| (u, round_dec(v, 4))).collect(),
-            residents: if all_int_res { json!(res_sum.round() as i64) } else { json!(res_sum) },
+            residents,
             jobs: if all_int_job { json!(job_sum.round() as i64) } else { json!(job_sum) },
             use_name,
             label_xy: [x, y],
@@ -312,25 +322,57 @@ pub fn city_layer_value(city: &Value, receipt: Option<&Value>) -> Result<Value> 
     }))
 }
 
+/// The map shows residents placed on blocks. The requested population may
+/// include unplaced residents. An identity-only preview has no such ledger.
+pub fn city_summary_value(city: &Value, receipt: Option<&Value>) -> Result<Value> {
+    let residents = match city.get("blocks") {
+        None => None,
+        Some(blocks) => {
+            let placed = blocks
+                .as_array()
+                .ok_or("invalid city blocks")?
+                .iter()
+                .try_fold(0u64, |total, b| {
+                    let count = b["residents"].as_u64().ok_or("invalid block residents")?;
+                    total.checked_add(count).ok_or("block population overflow")
+                })?;
+            if let (Some(requested), Some(unplaced)) = (
+                city.get("requested_population"),
+                city.get("unplaced_residents"),
+            ) {
+                let requested = requested.as_u64().ok_or("invalid requested population")?;
+                let unplaced = unplaced.as_u64().ok_or("invalid unplaced residents")?;
+                require(
+                    placed.checked_add(unplaced) == Some(requested),
+                    "city population ledger",
+                )?;
+            }
+            Some(placed)
+        }
+    };
+    Ok(json!({"residents": residents, "zones": city_zones_value(city, receipt)?}))
+}
+
 pub fn command(args: &[String]) -> Result<Value> {
-    let mut layer = false;
+    let mut view = None;
     let mut pos: Vec<&str> = Vec::new();
     for a in args {
-        if a == "--layer" {
-            layer = true;
+        if matches!(a.as_str(), "--layer" | "--summary") {
+            require(view.is_none(), "choose one zone view")?;
+            view = Some(a.as_str());
         } else {
             pos.push(a.as_str());
         }
     }
     require(
         pos.len() == 1 || pos.len() == 2,
-        "usage: metroflow qim-zones CITY_JSON [ZONE_RECEIPT_JSON] [--layer]",
+        "usage: metroflow qim-zones CITY_JSON [ZONE_RECEIPT_JSON] [--layer|--summary]",
     )?;
     let city = read_json(Path::new(pos[0]))?;
     let rec = pos.get(1).map(|p| read_json(Path::new(p))).transpose()?;
-    if layer {
-        city_layer_value(&city, rec.as_ref())
-    } else {
-        Ok(Value::Array(city_zones_value(&city, rec.as_ref())?))
+    match view {
+        Some("--layer") => city_layer_value(&city, rec.as_ref()),
+        Some("--summary") => city_summary_value(&city, rec.as_ref()),
+        _ => Ok(Value::Array(city_zones_value(&city, rec.as_ref())?)),
     }
 }

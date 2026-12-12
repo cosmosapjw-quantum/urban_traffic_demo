@@ -29,14 +29,7 @@ def _city_layer(spatial, city, zone_receipt):
     if spatial["city_identity"] != city.get("identity"):
         raise ValueError("city identity differs")
     from .zones import city_zones
-    xy = {n["id"]: (n["xyz"][0], -n["xyz"][1]) for n in city["roadmap"]["nodes"]}
-    blocks = [{"id": b["id"], "use": b["use"], "residents": b["residents"], "jobs": b["jobs"], "area_m2": b["area_m2"],
-               "ring": [[round(xy[n][0], 1), round(xy[n][1], 1)] for n in b["boundary"]]} for b in city["blocks"]]
-    zones = []
-    for z in city_zones(city, zone_receipt):
-        segments = [[round(c, 1) for c in (*xy[a], *xy[b])] for a, b in z.pop("outline")]
-        zones.append({**z, "segments": segments, "label_xy": [z["label_xy"][0], -z["label_xy"][1]]})
-    return {"blocks": blocks, "zones": zones}
+    return city_zones(city, zone_receipt, view="layer")
 
 
 def render_spatial_html(receipt: NativeReceipt, time_replay: NativeReceipt | None = None, city=None, zone_receipt=None) -> str:
