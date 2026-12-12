@@ -404,6 +404,7 @@ pub(crate) struct QimEvent {
 
 #[derive(Clone, Copy, Debug, Default)]
 pub(crate) struct QimTickStats {
+    pub repeat_blocked: bool,
     pub atoms_on_road: usize,
     pub atoms_pending: usize,
     pub transfers: usize,
@@ -697,6 +698,12 @@ impl V1Road {
     }
     fn qim_dest(&self, ext: &[(Vec<usize>, usize)], a: &QimAtom) -> Option<usize> {
         self.qim_path_ext(ext, a.tag).get(a.offset as usize + 1).copied()
+    }
+    // All positions matter. A preceding vehicle can leave the queue during this segment.
+    pub(crate) fn qim_no_sink_before(&self, s: &QimRoadState, end: f64) -> bool {
+        end.is_finite() && s.cells.iter().all(|c| c.queue.iter().all(|a|
+            a.target.is_finite() && (a.target >= end || self.qim_dest(&s.extra_routes, a).is_some())
+        ))
     }
 
     /// Validate offers and push them, in the given order, into the pending (source)
@@ -1294,6 +1301,7 @@ impl V1Road {
                                                 };
                                             }
                                             let Some(m) = best else { break };
+                                            stats.repeat_blocked = true;
                                             done[m] = true;
                                             room = (room - el[ks[m]].3).max(0.);
                                             for &k in ks {
@@ -1856,6 +1864,7 @@ impl V1Road {
                 if joined && s.up_node[i] != usize::MAX {
                     for a in &s.cells[i].pending {
                         let b = ((if admit_offer { a.target } else { a.birth }) - t).max(0.);
+                        stats.repeat_blocked |= b != 0.;
                         let kc = self.qim_class(ext, a);
                         s.ledger[kc][2] += a.mass * (dt - b);
                         source_wait += a.mass * (dt - b);

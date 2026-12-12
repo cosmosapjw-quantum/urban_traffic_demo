@@ -26,6 +26,8 @@ use crate::v1_road::v1_qim_road::{QimAdmission, QimAtom, QimConfig, QimEvent, Qi
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BinaryHeap};
 
+#[path = "v1_event_fast.rs"]
+mod event_fast;
 #[path = "v1_qim_physics.rs"]
 mod physics;
 use crate::v1_road::v1_qim_road::queue_lock::Audit as QueueAudit;
@@ -853,6 +855,7 @@ pub(crate) struct QimEngine<'a> {
     pub(crate) offer_audit: [[f64; 5]; 3],
     causal_event_lag: [EventLag; 14],
     /// [boundary visits, road previews, committed prefix replays, zero settlements].
+    event_fast: event_fast::Work,
     clock_event_audit: [u64; 4],
     physics: Option<Box<physics::Observer>>,
     queue_audit: Option<Box<QueueAudit>>,
@@ -980,6 +983,7 @@ impl<'a> QimEngine<'a> {
             sparse: engine.realization.clone(),
             offer_audit: [[0.; 5]; 3],
             causal_event_lag: [EventLag::default(); 14],
+            event_fast: event_fast::Work::default(),
             clock_event_audit: [0; 4],
             physics: None,
             queue_audit: None,
@@ -1806,6 +1810,7 @@ impl<'a> QimEngine<'a> {
 
     /// Event times subdivide the reporting slab; no hidden fixed microstep is introduced.
     fn advance_events(&mut self, end_s: f64, wall: &mut f64) -> CoreResult<()> {
+        let fast = self.event_fast.enabled;
         let ticks = ticks_to(self.road_state.t, end_s, self.dt)?;
         let physical_routing = self.route_physical_clock();
         for _ in 0..ticks {
@@ -1840,13 +1845,20 @@ impl<'a> QimEngine<'a> {
                     }
                 }
                 let (stats, output) = self.road_segment(0., Vec::new())?;
+                if fast { self.event_fast.evaluations += 1; }
                 self.clock_event_audit[3] += 1;
                 add_tick_stats(&mut total, stats);
                 self.accept_road_output(output)?;
                 // All ready road outputs now participate in the existing same-time
                 // non-closing/closing heap order before any positive time is advanced.
                 let offers = self.heap_offers(t, t, true)?;
-                let (stats, output) = self.road_segment(0., offers)?;
+                let (stats, output) = if self.event_fast.reuse(stats, offers.is_empty()) {
+                    self.event_fast.skipped += 1;
+                    (stats, RoadOutput::default())
+                } else {
+                    if fast { self.event_fast.evaluations += 1; }
+                    self.road_segment(0., offers)?
+                };
                 self.clock_event_audit[3] += 1;
                 add_tick_stats(&mut total, stats);
                 if !output.sinks.is_empty() {
@@ -1869,36 +1881,52 @@ impl<'a> QimEngine<'a> {
                 let next = if physical_routing { self.route_next_boundary(t, next)? } else { next };
                 if !(next > t) { return Err(bad("event-clock next boundary does not advance time")); }
 
-                let mut preview = self.preview_workspace.snapshot(&self.road_state);
-                let mut output = RoadOutput::default();
-                let observe = self.route.is_some() || self.physics.is_some();
-                let preview_stats = if self.ablate_c08 {
-                    self.road.qim_step_ablated(&mut preview, next - t, Vec::new(), &mut |e| output.push(e, observe))?
+                let (stats, output) = if fast && self.road.qim_no_sink_before(&self.road_state, t + (next - t)) {
+                    let mut output = RoadOutput::default();
+                    let observe = self.route.is_some() || self.physics.is_some();
+                    let stats = self.road.qim_step_with_scratch(&mut self.road_state, next - t, Vec::new(),
+                        &mut self.preview_scratch, &mut |e| output.push(e, observe))?;
+                    self.clock_event_audit[1] += 1;
+                    self.event_fast.direct += 1;
+                    self.event_fast.evaluations += 1;
+                    (stats, output)
                 } else {
-                    self.road.qim_step_with_scratch(&mut preview, next - t, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe))?
-                };
-                self.clock_event_audit[1] += 1;
-                let first = output.sinks.iter().map(|e| e.end).min_by(f64::total_cmp);
-                let (stats, output) = match first {
-                    Some(at) if at <= t || !at.is_finite() => {
-                        let e = output.sinks.iter().min_by(|a, b| a.end.total_cmp(&b.end)).unwrap();
-                        let cell = &self.road_state.cells[e.from as usize];
-                        return Err(bad(format!(
-                            "event-clock road preview found an output before or at its settled start: \
-                             start={t:?} next={next:?} sink={e:?} road_debt={} debt_to={} head={:?}",
-                            cell.debt, cell.debt_to, cell.queue.front()
-                        )));
+                    if fast {
+                        self.event_fast.snapshots += 1;
+                        self.event_fast.evaluations += 1;
                     }
-                    Some(at) if at < next => {
-                        self.clock_event_audit[2] += 1;
-                        self.preview_workspace.recycle(preview, false);
-                        drop(output);
-                        self.road_segment(at - t, Vec::new())?
-                    }
-                    _ => {
-                        std::mem::swap(&mut self.road_state, &mut preview);
-                        self.preview_workspace.recycle(preview, true);
-                        (preview_stats, output)
+                    let mut preview = self.preview_workspace.snapshot(&self.road_state);
+                    let mut output = RoadOutput::default();
+                    let observe = self.route.is_some() || self.physics.is_some();
+                    let preview_stats = if self.ablate_c08 {
+                        self.road.qim_step_ablated(&mut preview, next - t, Vec::new(), &mut |e| output.push(e, observe))?
+                    } else {
+                        self.road.qim_step_with_scratch(&mut preview, next - t, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe))?
+                    };
+                    self.clock_event_audit[1] += 1;
+                    let first = output.sinks.iter().map(|e| e.end).min_by(f64::total_cmp);
+                    match first {
+                        Some(at) if at <= t || !at.is_finite() => {
+                            let e = output.sinks.iter().min_by(|a, b| a.end.total_cmp(&b.end)).unwrap();
+                            let cell = &self.road_state.cells[e.from as usize];
+                            return Err(bad(format!(
+                                "event-clock road preview found an output before or at its settled start: \
+                                 start={t:?} next={next:?} sink={e:?} road_debt={} debt_to={} head={:?}",
+                                cell.debt, cell.debt_to, cell.queue.front()
+                            )));
+                        }
+                        Some(at) if at < next => {
+                            self.clock_event_audit[2] += 1;
+                            if fast { self.event_fast.evaluations += 1; }
+                            self.preview_workspace.recycle(preview, false);
+                            drop(output);
+                            self.road_segment(at - t, Vec::new())?
+                        }
+                        _ => {
+                            std::mem::swap(&mut self.road_state, &mut preview);
+                            self.preview_workspace.recycle(preview, true);
+                            (preview_stats, output)
+                        }
                     }
                 };
                 // Positive segments are half open. The next loop settles their right
@@ -2509,6 +2537,7 @@ impl<'a> QimEngine<'a> {
                 "prefix_replays": self.clock_event_audit[2],
                 "zero_settlements": self.clock_event_audit[3],
             });
+            self.report_work(&mut report);
         }
         report
     }
@@ -3116,6 +3145,7 @@ mod tests {
             cargo_requested: 0., cargo_delivered: 0., consignment_kg: vec![], consignment_done: vec![],
             trucks_dispatched: 1, trucks_completed: 0, watch: vec![], watch_rows: vec![], series: vec![],
             integerization: serde_json::Value::Null, router: None, route: None, mm_seed: None, mm: None, sparse: None,
+            event_fast: event_fast::Work::default(),
             offer_audit: [[0.;5];3], causal_event_lag: [EventLag::default();14], clock_event_audit: [0;4],
             physics: None,
             queue_audit: None,
@@ -3387,6 +3417,35 @@ mod tests {
         assert_eq!(event_clock_bus_boundary(false,true,128.),1, "legacy tolerance changed");
     }
 
+
+    // Independent fast and legacy workspaces.
+    #[test]
+    fn event_fast_anchor_checkpoints_and_guard() {
+        let road = event_clock_road();
+        for dt in [1., 0.5, 0.25] {
+            let mut a = event_anchor_fixture(&road, dt);
+            let mut b = event_anchor_fixture(&road, dt);
+            assert!(b.enable_event_fast());
+            assert!(road.qim_no_sink_before(&b.road_state, 10.25));
+            assert!(!road.qim_no_sink_before(&b.road_state, f64::from_bits(10.25_f64.to_bits()+1)));
+            for end in [11., 12.] {
+                a.advance(end, &mut 0.).unwrap();
+                b.advance(end, &mut 0.).unwrap();
+                b.check().unwrap();
+                assert_eq!(a.encode(), b.encode());
+            }
+            let work = &b.report()["event_work"];
+            assert!(work["skipped_settlements"].as_u64().unwrap() > 0);
+            assert!(work["direct_steps"].as_u64().unwrap() > 0);
+            assert_eq!(b.vtrips[1].offered, 10.25);
+            assert!(a.report().get("event_work").is_none());
+        }
+        let mut old = event_clock_freight_fixture(&road, 1., true);
+        assert!(!old.enable_event_fast());
+        let mut old = event_anchor_fixture(&road, 1.);
+        old.ablate_c08 = true;
+        assert!(!old.enable_event_fast());
+    }
 
     fn event_anchor_fixture<'a>(road: &'a V1Road, dt: f64) -> QimEngine<'a> {
         let mut q = event_clock_freight_fixture(road, dt, true);
