@@ -3645,6 +3645,62 @@ mod tests {
         q
     }
 
+    #[test]
+    fn event_fast_late_fifo_sink_and_future_accounting() {
+        let road = anchor_route_road();
+        let mut q = anchor_route_fixture(&road, 1., 10., Vec::new());
+        let s = &mut q.road_state;
+        assert_eq!(s.extra_routes.len(), 0);
+        Arc::make_mut(&mut s.extra_routes).extend([(vec![0], 0), (vec![1], 0)]);
+        let atom = |id, tag, target| QimAtom {
+            id, tag, offset: 0, mass: 1., birth: 0., target, enter: 0.,
+        };
+        s.cells[0].queue.push_back(atom(1, 2, 0.125));
+        s.cells[0].queue.push_back(atom(2, 3, 0.25));
+        assert!(!road.qim_no_sink_before(s, 1.));
+        assert!(road.qim_no_sink_before(s, 0.25));
+        s.cells[0].queue[1].target = f64::NAN;
+        assert!(!road.qim_no_sink_before(s, 1.));
+        s.cells[0].queue.clear();
+        // Malformed future offer in a source with a registered upstream movement.
+        s.cells[1].pending.push_back(atom(1, 4, 1.));
+        let (stats, _) = q.road_segment(0., Vec::new()).unwrap();
+        assert_eq!((stats.transfers, stats.admissions, stats.sinks), (0, 0, 0));
+        assert!(stats.repeat_blocked);
+    }
+
+    #[test]
+    fn event_fast_allows_passive_observation_only() {
+        let road = anchor_route_road();
+        let passive = || {
+            let mut q = anchor_route_fixture(&road, 1., 10., Vec::new());
+            assert!(!q.enable_event_fast());
+            q.cfg.routing = None;
+            q.attach_routing(QimRouter::from_manifest(&anchor_route_manifest()).unwrap(),
+                None, Vec::new()).unwrap();
+            q.route.as_mut().unwrap().mov_watch = (0..6).collect();
+            q
+        };
+        let mut a = passive();
+        let mut b = passive();
+        assert!(b.enable_event_fast());
+        for end in [10., 11., 13., 20.] {
+            a.advance(end, &mut 0.).unwrap();
+            b.advance(end, &mut 0.).unwrap();
+            assert_eq!(a.encode(), b.encode());
+            assert_eq!(anchor_route_wire(&a), anchor_route_wire(&b));
+            let x = a.route.as_ref().unwrap();
+            let y = b.route.as_ref().unwrap();
+            assert_eq!(x.acc_sum, y.acc_sum);
+            assert_eq!(x.acc_n, y.acc_n);
+            assert_eq!(x.obs, y.obs);
+            assert_eq!(x.mov_diag, y.mov_diag);
+            assert_eq!(a.route_report(), b.route_report());
+        }
+        assert!(!b.route.as_ref().unwrap().mov_diag.is_empty());
+        assert!(b.event_fast.direct > 0 && b.event_fast.skipped > 0);
+    }
+
     fn anchor_route_wire(q: &QimEngine<'_>) -> Vec<u8> {
         let mut bytes = Vec::new();
         q.route_encode(&mut bytes);

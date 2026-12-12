@@ -30,7 +30,8 @@ impl QimEngine<'_> {
             && self.cfg.admission == QimAdmission::WholeFootprint
             && self.road_state.clock_anchors
             && self.road_state.clock_events
-            && self.route.is_none()
+            && self.cfg.routing.is_none()
+            && !self.routing_active()
             && self.road_state.adaptive_free.is_none()
             && !self.ablate_c08
             && self.clock_event_audit == [0; 4];
