@@ -1,0 +1,231 @@
+{
+  "all": {
+    "dynamic_avoided_original_site": 8455,
+    "dynamic_censored": 0,
+    "dynamic_changed_route": 13530,
+    "dynamic_faster": 24547,
+    "dynamic_minus_static_s": -5247.52982768508,
+    "dynamic_pair_regret_reduced": true,
+    "dynamic_slower": 1845,
+    "mean_cost_s": {
+      "dynamic": 2071.9252611121633,
+      "static": 7319.455088797246
+    },
+    "n": 28613,
+    "pair_regret_s": {
+      "dynamic": 40.93987375499449,
+      "static": 5288.4697014400745
+    },
+    "static_censored": 0,
+    "ties": 2221
+  },
+  "arms": {
+    "dynamic": {
+      "area": 29870527.681802735,
+      "consecutive_zero_flow_hours_at_end": 1,
+      "conservation_errors": 0,
+      "created_by_mode": [
+        57226,
+        448,
+        6210
+      ],
+      "csv_sha256": "9c0df49477b29de4f27e84bfdb8e083d8071c72880103f21af2c858c87422070",
+      "execution_sha256": "d294506fd90ea7a212f550e78e3fdc19454ea9aa5d59367e88dad35766094bc0",
+      "fifo_checks": 1999875,
+      "fifo_violations": 0,
+      "negative_occupancy": 0,
+      "on_road": 0,
+      "outward_completed_only": {
+        "count": 28613,
+        "max": 12330.868706980247,
+        "mean": 2071.9252611121615,
+        "p50": 519.1072769573439,
+        "p95": 8524.335544842936
+      },
+      "pending": 0,
+      "physics_sha256": "47b6ba1800069674f2f0f2f853797a35e2bb7265545b1056b7827cefaae22f4d",
+      "process_peak_rss_kib": 208636.0,
+      "process_wall_s": 72.686312881,
+      "receipt_sha256": "e423cfd90bcdd7f33b0c5b24c369d6164dc5f5c6d1898756cffeb3975e4d6f2b",
+      "route_choice": {
+        "active": true,
+        "car_trips": 57226,
+        "counters": {
+          "car_departures_seen": 57226,
+          "cost_refreshes": 8640,
+          "departure_evaluations": 13958,
+          "departure_switches": 13059,
+          "enroute_blocked_by_limits": 499769,
+          "enroute_evaluations": 35469,
+          "enroute_switches": 7322,
+          "fifo_snapshot_violations": 9575,
+          "routes_created": 19882,
+          "settled_labels": 169121997,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 19882,
+        "fifo_snapshot_violations": 9575,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 6534.948201307383,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "routing=dynamic;route_update=10;route_rel=0.15;route_abs=300;route_max=2;route_gap=300;enroute=on",
+        "switch_rate": 0.23643099290532277,
+        "trips_switched": 13530,
+        "trips_switched_at_departure": 13059,
+        "trips_switched_en_route": 5194
+      },
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;wait_clock=offer;transfers=live;routing=dynamic;route_update=10;route_rel=0.15;route_abs=300;route_max=2;route_gap=300;enroute=on;mm=cc2638b22a8a52539bed91b7c5de96289d7715c4c2a8329a672cc9a3316210f4",
+      "transit_completed": 26803
+    },
+    "static": {
+      "area": 57980296.81669388,
+      "consecutive_zero_flow_hours_at_end": 1,
+      "conservation_errors": 0,
+      "created_by_mode": [
+        57226,
+        448,
+        6210
+      ],
+      "csv_sha256": "373309ec934ad0a3fbb986d0d4774f90d18e2dfaddb50b3c1631840713fa6142",
+      "execution_sha256": "fb0650979b4623305337f017bd6fbd585d4542c88ce1a1fe0062f5dc5c913d94",
+      "fifo_checks": 1845080,
+      "fifo_violations": 0,
+      "negative_occupancy": 0,
+      "on_road": 0,
+      "outward_completed_only": {
+        "count": 28613,
+        "max": 17294.74380028987,
+        "mean": 7319.455088797249,
+        "p50": 8376.00164773599,
+        "p95": 13412.313206051804
+      },
+      "pending": 0,
+      "physics_sha256": "688fdc56fd56e6b71172b1222daabc51741745335dee44bfea0882d66502c22a",
+      "process_peak_rss_kib": 154512.0,
+      "process_wall_s": 52.360677177,
+      "receipt_sha256": "ad067d89fa3aaf20eb482f5cda7c7da28389e1a48eb730a3ad0a0a113bfc1288",
+      "route_choice": {
+        "active": false,
+        "car_trips": 57226,
+        "counters": {
+          "car_departures_seen": 0,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 0,
+          "departure_switches": 0,
+          "enroute_blocked_by_limits": 0,
+          "enroute_evaluations": 0,
+          "enroute_switches": 0,
+          "fifo_snapshot_violations": 11097,
+          "routes_created": 0,
+          "settled_labels": 0,
+          "switches_rejected_storage": 0
+        },
+        "dynamic_routes": 0,
+        "fifo_snapshot_violations": 11097,
+        "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+        "max_fifo_snapshot_excess_s": 9341.17371105414,
+        "movement_delays": [],
+        "od_rows": 0,
+        "od_snapshots": 0,
+        "spec": "fixed (observation only)",
+        "switch_rate": 0.0,
+        "trips_switched": 0,
+        "trips_switched_at_departure": 0,
+        "trips_switched_en_route": 0
+      },
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;wait_clock=offer;transfers=live;mm=cc2638b22a8a52539bed91b7c5de96289d7715c4c2a8329a672cc9a3316210f4",
+      "transit_completed": 26659
+    }
+  },
+  "closure_half_open_s": [
+    25200,
+    36000
+  ],
+  "comparison_hash_scope": "Post-run hashes verified before and after analysis.",
+  "connected_control": true,
+  "cost": "min(door completion, horizon) - release in seconds. Missing completion is censored at horizon.",
+  "dynamic_vs_static_closure_regret_proxy_reduced": true,
+  "dynamic_vs_static_closure_regret_proxy_scope": "all_outward",
+  "executable_sha256": "59a511b8f1be0a37f1d592fe6a8839bfa5fe5c8bd8c068da9b786bf50bce0984",
+  "fifo_note": "route_choice.fifo_snapshot_violations measures decreasing predicted arrival across separate cost refreshes, independent of physical link discharge order.",
+  "horizon_s": 86400.0,
+  "manifest_sha256": "844fa3b71d2347240312e8d1db6bd01b2ecbdb9548dfb082cbbcc68bd2928b4e",
+  "mm_identity": "cc2638b22a8a52539bed91b7c5de96289d7715c4c2a8329a672cc9a3316210f4",
+  "original_site": {
+    "dynamic_avoided_original_site": 8455,
+    "dynamic_censored": 0,
+    "dynamic_changed_route": 9230,
+    "dynamic_faster": 10666,
+    "dynamic_minus_static_s": -5681.405031899275,
+    "dynamic_pair_regret_reduced": true,
+    "dynamic_slower": 579,
+    "mean_cost_s": {
+      "dynamic": 2855.3886634488736,
+      "static": 8536.793695348142
+    },
+    "n": 11245,
+    "pair_regret_s": {
+      "dynamic": 17.17497497307896,
+      "static": 5698.580006872354
+    },
+    "static_censored": 0,
+    "ties": 0
+  },
+  "original_site_released_during_closure": {
+    "dynamic_avoided_original_site": 7768,
+    "dynamic_censored": 0,
+    "dynamic_changed_route": 8344,
+    "dynamic_faster": 7907,
+    "dynamic_minus_static_s": -6781.0798406524755,
+    "dynamic_pair_regret_reduced": true,
+    "dynamic_slower": 526,
+    "mean_cost_s": {
+      "dynamic": 3589.6678648331667,
+      "static": 10370.747705485648
+    },
+    "n": 8433,
+    "pair_regret_s": {
+      "dynamic": 21.659779497394414,
+      "static": 6802.7396201498705
+    },
+    "static_censored": 0,
+    "ties": 0
+  },
+  "other_original_routes": {
+    "dynamic_avoided_original_site": 0,
+    "dynamic_censored": 0,
+    "dynamic_changed_route": 4300,
+    "dynamic_faster": 13881,
+    "dynamic_minus_static_s": -4966.615118369753,
+    "dynamic_pair_regret_reduced": true,
+    "dynamic_slower": 1266,
+    "mean_cost_s": {
+      "dynamic": 1564.6678935812754,
+      "static": 6531.28301195101
+    },
+    "n": 17368,
+    "pair_regret_s": {
+      "dynamic": 56.32657843041123,
+      "static": 5022.941696800163
+    },
+    "static_censored": 0,
+    "ties": 2221
+  },
+  "pair_regret_reduced_by_scope": {
+    "all_outward": true,
+    "original_site": true,
+    "original_site_released_during_closure": true
+  },
+  "policy_variant": "gain300",
+  "population": "All outward cars. Scheduled return releases depend on outward outcomes and are excluded. Original site cohort defined before rerouting.",
+  "reference": "For each matched car, subtract the smaller of two realized costs. The paired contrast equals the mean cost contrast. Not an optimal path or unilateral best response in a fixed traffic field.",
+  "schema": "metroflow_q08_closure_pair_v1",
+  "site": "s65-197",
+  "step_s": 1.25,
+  "watch_cells": [
+    3116,
+    3117
+  ]
+}

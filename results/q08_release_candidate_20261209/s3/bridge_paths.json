@@ -1,0 +1,40 @@
+{
+  "directed_cells": 5432,
+  "distinct_origins": 16,
+  "legal_turns": 11088,
+  "manifest_sha256": "22ce4f7d543307e3cdf06d14699450124a3bdf29cf56ce84b955684b2f78da4a",
+  "original_bridge": {
+    "cars": 770,
+    "closed_first_or_last_cell": 15,
+    "distinct_cell_pairs": 565,
+    "feasible_only_via_other_bridge": 0,
+    "legal_detour": 0,
+    "pairs_with_storage_feasible_detour": 0,
+    "reachable_ignoring_turn_restrictions": 0,
+    "storage_feasible_detour": 0,
+    "unreachable_even_ignoring_turn_restrictions": 770
+  },
+  "original_bridge_released_during_closure": {
+    "cars": 575,
+    "closed_first_or_last_cell": 12,
+    "distinct_cell_pairs": 469,
+    "feasible_only_via_other_bridge": 0,
+    "legal_detour": 0,
+    "pairs_with_storage_feasible_detour": 0,
+    "reachable_ignoring_turn_restrictions": 0,
+    "storage_feasible_detour": 0,
+    "unreachable_even_ignoring_turn_restrictions": 575
+  },
+  "other_bridge": [
+    0,
+    1
+  ],
+  "removed": [
+    2,
+    3
+  ],
+  "schema": "metroflow_bridge_paths_v1",
+  "scope": "Reachability after deleting both b833-13394 cells, with original directed first and last cells fixed. Every selected pair is reachable with all links open. Relaxed turns allow any head-to-tail movement. Feasibility uses unit car footprint and permanent storage, not observed spare room, waiting, routing costs or optimality.",
+  "static_trips_sha256": "f82f994a81dcf38ec20b09c497525e8d8623acfe660e743b1b5a65f31c056d1b",
+  "storage_ineligible_cells": 0
+}

@@ -1,0 +1,446 @@
+{
+  "pairs": [
+    {
+      "network": "baseline",
+      "pass": true,
+      "refinement": {
+        "curve": {
+          "cumulative_sinks": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              393.0,
+              9686.0,
+              21889.0,
+              23373.0,
+              30388.0,
+              31307.0,
+              31586.0,
+              38352.0,
+              39294.0,
+              41767.0,
+              42710.0,
+              51989.0,
+              61977.0,
+              63318.0,
+              63597.0,
+              63877.0,
+              63884.0,
+              63884.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              394.0,
+              9685.0,
+              21889.0,
+              23373.0,
+              30387.0,
+              31307.0,
+              31586.0,
+              38352.0,
+              39294.0,
+              41766.0,
+              42710.0,
+              51988.0,
+              61978.0,
+              63318.0,
+              63597.0,
+              63876.0,
+              63884.0,
+              63884.0
+            ]
+          ],
+          "denominator_full_day_vehicles": 63884.0,
+          "max_absolute_fraction": 0.000015653371736271994,
+          "passed": true,
+          "tolerance": 0.02
+        },
+        "means": {
+          "outward_release_to_completion": {
+            "counts": [
+              28613,
+              28613
+            ],
+            "difference_s": 0.03904190239671834,
+            "means_s": [
+              414.7503742098267,
+              414.7894161122234
+            ],
+            "passed": true,
+            "tolerance_s": 8.29578832224447
+          },
+          "return_release_to_completion": {
+            "counts": [
+              28613,
+              28613
+            ],
+            "difference_s": 0.01733817203756871,
+            "means_s": [
+              414.0003574485305,
+              414.0176956205681
+            ],
+            "passed": true,
+            "tolerance_s": 8.280353912411362
+          },
+          "road_offer_to_exit": {
+            "counts": [
+              57226,
+              57226
+            ],
+            "difference_s": 0.02819003721822355,
+            "means_s": [
+              204.68170541605315,
+              204.70989545327137
+            ],
+            "passed": true,
+            "tolerance_s": 4.094197909065428
+          }
+        },
+        "passed": true
+      },
+      "runs": [
+        {
+          "baseline_digests_reproduced": 1,
+          "conservation_errors": 0,
+          "early_ready": 0,
+          "fifo_checks": 1845080,
+          "fifo_violations": 0,
+          "half": false,
+          "manifest_sha256": "1cf9ddd56900281c722995c4d8fb6a83857d4ad106080c2bbe8b782a3f6e5cb9",
+          "max_rss_kib": 1720088.0,
+          "negative": 0,
+          "physics_sha256": "8e2860ba9284b696677eea678ea3dc07d537c4cebc64b0992028580879d33ab4",
+          "policy": {
+            "halvings": 3,
+            "min_length_m": 13.970295033439852,
+            "physical_step_s": 1.25,
+            "requested_cap_s": 10.0,
+            "strict_upper_bound_s": 1.3970295033439852,
+            "travel_fraction_bound": 0.8947556204131341,
+            "upper_speed_m_s": 10.0,
+            "wave_speed_m_s": 5.0
+          },
+          "receipt_sha256": "3fedc6df5828f7b4939ac8a3da9c610f4ffa45df18cdbbcc1589654f94bcd4f4",
+          "solver": "59a511b8f1be0a37f1d592fe6a8839bfa5fe5c8bd8c068da9b786bf50bce0984",
+          "step_s": 1.25,
+          "terminal": "fd27cbd485702d2653c45bc58cbfcbc43f78ac951808a16f83a85104949d049b",
+          "transit": [
+            30020,
+            26666,
+            914
+          ],
+          "travel": {
+            "outward_release_to_completion": {
+              "count": 28613,
+              "max": 1045.300419193467,
+              "mean": 414.7503742098267,
+              "p50": 401.8790563358343,
+              "p95": 672.2850121407319
+            },
+            "return_release_to_completion": {
+              "count": 28613,
+              "max": 1030.966309514537,
+              "mean": 414.0003574485305,
+              "p50": 401.7906116697195,
+              "p95": 669.631730803485
+            },
+            "road_offer_to_exit": {
+              "count": 57226,
+              "max": 566.7850498360276,
+              "mean": 204.68170541605315,
+              "p50": 197.84536570760974,
+              "p95": 378.6035208224166
+            }
+          },
+          "wall_s": 49.286756086
+        },
+        {
+          "baseline_digests_reproduced": 0,
+          "conservation_errors": 0,
+          "early_ready": 0,
+          "fifo_checks": 1845080,
+          "fifo_violations": 0,
+          "half": true,
+          "manifest_sha256": "0166295c30f5a9f38e8afd29cf6138799897a1b466806ed896da80f820789314",
+          "max_rss_kib": 1719844.0,
+          "negative": 0,
+          "physics_sha256": "08c287f439d7600b76e3e22722244b715d042552d96d5d6e4a5424325cde196b",
+          "policy": {
+            "halvings": 3,
+            "min_length_m": 13.970295033439852,
+            "physical_step_s": 1.25,
+            "requested_cap_s": 10.0,
+            "strict_upper_bound_s": 1.3970295033439852,
+            "travel_fraction_bound": 0.8947556204131341,
+            "upper_speed_m_s": 10.0,
+            "wave_speed_m_s": 5.0
+          },
+          "receipt_sha256": "be11b4ef2b5a9017e64af2aef6978ef79ba9436c37f5567a78a6aed1a56558f9",
+          "solver": "59a511b8f1be0a37f1d592fe6a8839bfa5fe5c8bd8c068da9b786bf50bce0984",
+          "step_s": 0.625,
+          "terminal": "481b102049c9c21c8b92bdcf80f7601ce071bc1f9aee6cadebd280d51858089a",
+          "transit": [
+            30020,
+            26665,
+            915
+          ],
+          "travel": {
+            "outward_release_to_completion": {
+              "count": 28613,
+              "max": 1045.300419193467,
+              "mean": 414.7894161122234,
+              "p50": 401.8230325283512,
+              "p95": 672.4845352333796
+            },
+            "return_release_to_completion": {
+              "count": 28613,
+              "max": 1026.6824537313369,
+              "mean": 414.0176956205681,
+              "p50": 401.89718750338216,
+              "p95": 669.4462937230564
+            },
+            "road_offer_to_exit": {
+              "count": 57226,
+              "max": 567.8759589269357,
+              "mean": 204.70989545327137,
+              "p50": 197.783489574922,
+              "p95": 378.8386788932403
+            }
+          },
+          "wall_s": 76.338694464
+        }
+      ]
+    },
+    {
+      "network": "feeder",
+      "pass": true,
+      "refinement": {
+        "curve": {
+          "cumulative_sinks": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              770.0,
+              10302.0,
+              22741.0,
+              24583.0,
+              32105.0,
+              33551.0,
+              34359.0,
+              41610.0,
+              43102.0,
+              46072.0,
+              47301.0,
+              56800.0,
+              67028.0,
+              68723.0,
+              69532.0,
+              70324.0,
+              71116.0,
+              71908.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              772.0,
+              10300.0,
+              22738.0,
+              24584.0,
+              32104.0,
+              33552.0,
+              34361.0,
+              41610.0,
+              43104.0,
+              46072.0,
+              47303.0,
+              56799.0,
+              67029.0,
+              68723.0,
+              69534.0,
+              70326.0,
+              71118.0,
+              71910.0
+            ]
+          ],
+          "denominator_full_day_vehicles": 71908.0,
+          "max_absolute_fraction": 0.00004171997552428102,
+          "passed": true,
+          "tolerance": 0.02
+        },
+        "means": {
+          "outward_release_to_completion": {
+            "counts": [
+              28613,
+              28613
+            ],
+            "difference_s": 0.03774239856920758,
+            "means_s": [
+              414.76957961282966,
+              414.80732201139887
+            ],
+            "passed": true,
+            "tolerance_s": 8.296146440227977
+          },
+          "return_release_to_completion": {
+            "counts": [
+              28613,
+              28613
+            ],
+            "difference_s": 0.0030780896443616257,
+            "means_s": [
+              414.04617178345364,
+              414.049249873098
+            ],
+            "passed": true,
+            "tolerance_s": 8.28098499746196
+          },
+          "road_offer_to_exit": {
+            "counts": [
+              57226,
+              57226
+            ],
+            "difference_s": 0.020410244106130904,
+            "means_s": [
+              204.71421528502054,
+              204.73462552912667
+            ],
+            "passed": true,
+            "tolerance_s": 4.094692510582534
+          }
+        },
+        "passed": true
+      },
+      "runs": [
+        {
+          "baseline_digests_reproduced": 3,
+          "conservation_errors": 0,
+          "early_ready": 0,
+          "fifo_checks": 1902506,
+          "fifo_violations": 0,
+          "half": false,
+          "manifest_sha256": "35cafd4a3e73d7b0227eef702b16927efacf4f8f677e344536f221535023d9b1",
+          "max_rss_kib": 1720276.0,
+          "negative": 0,
+          "physics_sha256": "0ba5dcb350472ccc431d10dac19f5b78519ce088b43b47b10262107ba9dd25aa",
+          "policy": {
+            "halvings": 3,
+            "min_length_m": 13.970295033439852,
+            "physical_step_s": 1.25,
+            "requested_cap_s": 10.0,
+            "strict_upper_bound_s": 1.3970295033439852,
+            "travel_fraction_bound": 0.8947556204131341,
+            "upper_speed_m_s": 10.0,
+            "wave_speed_m_s": 5.0
+          },
+          "receipt_sha256": "f3298b57c3eb0e69caa7867b1156171e1b7c3d1430642d3de5b552c16eec6f38",
+          "solver": "59a511b8f1be0a37f1d592fe6a8839bfa5fe5c8bd8c068da9b786bf50bce0984",
+          "step_s": 1.25,
+          "terminal": "f3ca7213388cc038979fdd811d891d05a67ef337d28a440acc0b586499c55cd0",
+          "transit": [
+            30020,
+            30020,
+            0
+          ],
+          "travel": {
+            "outward_release_to_completion": {
+              "count": 28613,
+              "max": 1045.300419193467,
+              "mean": 414.76957961282966,
+              "p50": 401.91371591481584,
+              "p95": 672.2241551095976
+            },
+            "return_release_to_completion": {
+              "count": 28613,
+              "max": 1030.7251715923921,
+              "mean": 414.04617178345364,
+              "p50": 401.9026043572594,
+              "p95": 669.9446909799735
+            },
+            "road_offer_to_exit": {
+              "count": 57226,
+              "max": 567.8759589269357,
+              "mean": 204.71421528502054,
+              "p50": 197.79866245573066,
+              "p95": 378.66598019174126
+            }
+          },
+          "wall_s": 49.263937554
+        },
+        {
+          "baseline_digests_reproduced": 0,
+          "conservation_errors": 0,
+          "early_ready": 0,
+          "fifo_checks": 1902511,
+          "fifo_violations": 0,
+          "half": true,
+          "manifest_sha256": "17d3ce8bb8403dcad9fc6b8795d1b8163b6abfe0226b99d5ba900480dc89e1a2",
+          "max_rss_kib": 1720820.0,
+          "negative": 0,
+          "physics_sha256": "e16761b49cbeb46c7f45ec6d57e71d9de3cb4f68ae9a5566c91fb3ba797191e0",
+          "policy": {
+            "halvings": 3,
+            "min_length_m": 13.970295033439852,
+            "physical_step_s": 1.25,
+            "requested_cap_s": 10.0,
+            "strict_upper_bound_s": 1.3970295033439852,
+            "travel_fraction_bound": 0.8947556204131341,
+            "upper_speed_m_s": 10.0,
+            "wave_speed_m_s": 5.0
+          },
+          "receipt_sha256": "60f44937f8e90e605ddd45da6dc8da37648dfbc75e374dc7ca38cf8e62ee1766",
+          "solver": "59a511b8f1be0a37f1d592fe6a8839bfa5fe5c8bd8c068da9b786bf50bce0984",
+          "step_s": 0.625,
+          "terminal": "93f4c5d148e0753ec930f04035698cd2ffddd41197a28b1d4351667b1e2612ad",
+          "transit": [
+            30020,
+            30020,
+            0
+          ],
+          "travel": {
+            "outward_release_to_completion": {
+              "count": 28613,
+              "max": 1045.300419193467,
+              "mean": 414.80732201139887,
+              "p50": 401.9743119606901,
+              "p95": 672.2172363081263
+            },
+            "return_release_to_completion": {
+              "count": 28613,
+              "max": 1022.8535099603032,
+              "mean": 414.049249873098,
+              "p50": 401.8990851607814,
+              "p95": 669.8963612315565
+            },
+            "road_offer_to_exit": {
+              "count": 57226,
+              "max": 567.8759589269357,
+              "mean": 204.73462552912667,
+              "p50": 197.80409563717694,
+              "p95": 378.78427123917936
+            }
+          },
+          "wall_s": 76.127594902
+        }
+      ]
+    }
+  ],
+  "schema": "metroflow_geometry_bound_v1",
+  "scope": "Fresh full-day numerical comparison. Step selection uses lengths and speeds only. This does not change the original four-step result."
+}

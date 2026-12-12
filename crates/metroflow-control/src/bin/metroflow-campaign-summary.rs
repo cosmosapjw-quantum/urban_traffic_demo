@@ -74,8 +74,8 @@ fn scan(root: &Path, dir: &Path, inventory: &mut BTreeMap<String, Value>) -> Res
     }
     Ok(())
 }
-fn tie(delta: f64, missing: u64, n: u64) -> Option<f64> {
-    (delta < 0. && missing > 0).then(|| -delta * n as f64 / missing as f64)
+fn tie(delta: f64, missing: u64, n: u64, static_missing: u64) -> Option<f64> {
+    (static_missing == 0 && delta < 0. && missing > 0).then(|| -delta * n as f64 / missing as f64)
 }
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
@@ -126,7 +126,11 @@ fn main() -> Result<()> {
         require(
             report["site"] == "s65-197"
                 && report["policy_variant"] == variant
-                && row["static_censored"] == 0
+                && row["static_censored"].as_u64().and_then(|m| {
+                    report["arms"]["static"]["outward_completed_only"]["count"]
+                        .as_u64()
+                        .map(|n| n.checked_add(m) == Some(28613))
+                }) == Some(true)
                 && row["n"] == 28613
                 && report["arms"]["static"]["receipt_sha256"]
                     == inventory[static_key]["receipt_sha256"]
@@ -136,9 +140,17 @@ fn main() -> Result<()> {
         )?;
         let delta = row["dynamic_minus_static_s"].as_f64().ok_or("contrast")?;
         let censored = row["dynamic_censored"].as_u64().ok_or("censor count")?;
-        let bound = tie(delta, censored, 28613);
+        let fixed_missing = row["static_censored"]
+            .as_u64()
+            .ok_or("static censor count")?;
+        require(
+            censored <= 28613
+                && a["outward_completed_only"]["count"].as_u64() == Some(28613 - censored),
+            "inconsistent censor count",
+        )?;
+        let bound = tie(delta, censored, 28613, fixed_missing);
         costs.insert(group, delta);
-        contrasts.insert(group,json!({"delta_s":delta,"unfinished_outward":censored,"mean_additional_s_per_unfinished_to_tie_static":bound,"outward_completed_only_mean_s":a["outward_completed_only"]["mean"],"all_road_and_pending_empty":a["pending"]==0&&a["on_road"]==0,"transit_completed":a["transit_completed"]}));
+        contrasts.insert(group,json!({"delta_s":delta,"static_unfinished_outward":fixed_missing,"unfinished_outward":censored,"mean_additional_s_per_unfinished_to_tie_static":bound,"outward_completed_only_mean_s":a["outward_completed_only"]["mean"],"all_road_and_pending_empty":a["pending"]==0&&a["on_road"]==0,"transit_completed":a["transit_completed"]}));
     }
     let on = costs["fast"] - costs["connected"];
     let off = costs["fast-departure"] - costs["departure"];
@@ -168,14 +180,27 @@ fn main() -> Result<()> {
                 "unexpected fixed demand",
             )?;
         }
-        checks.insert(
-            label,
-            metroflow_control::qim_acceptance::refinement(&c, &f, 63884., 24)?,
-        );
+        let mut comparison = metroflow_control::qim_acceptance::refinement(&c, &f, 63884., 24)?;
+        let series = comparison["curve"]["cumulative_sinks"]
+            .as_array()
+            .ok_or("curve")?;
+        let differences: Vec<f64> = (0..24)
+            .map(|i| {
+                Ok(series[1][i].as_f64().ok_or("fine count")?
+                    - series[0][i].as_f64().ok_or("coarse count")?)
+            })
+            .collect::<Result<_>>()?;
+        comparison["first_hour_end_above_2pct"] = json!(differences
+            .iter()
+            .position(|x| x.abs() > 0.02 * 63884.)
+            .map(|i| i + 1));
+        comparison["hourly_cumulative_fine_minus_coarse"] = json!(differences);
+        checks.insert(label, comparison);
     }
+
     let result = json!({"schema":"metroflow_q08_native_inventory_v1","solver_runs":inventory.len(),"full_days":full,"executions":inventory,"connected":contrasts,"closure_refinements_fixed_denominator":checks,
     "contrast_10_minus_60_s":{"enroute_on":on,"enroute_off":off,"difference_on_minus_off":on-off},
-    "scope":"Realized horizons, not trip completion counts. Post-run hashes. A positive tie threshold assumes only unfinished outward cars incur extra time beyond midnight and no change to the realized prefix. Null when there is no positive finite tie. No assumption about actual clearance."});
+    "scope":"Realized horizons, not trip completion counts. Post-run hashes. A positive tie threshold assumes the static arm finishes and only unfinished dynamic outward cars incur extra time beyond midnight and no change to the realized prefix. Null for censored static or no positive finite tie. No assumption about actual clearance."});
     println!(
         "{}",
         serde_json::to_string_pretty(&result).map_err(|e| e.to_string())?
@@ -186,8 +211,9 @@ fn main() -> Result<()> {
 mod tests {
     #[test]
     fn residual_cost_threshold() {
-        assert_eq!(super::tie(-10., 5, 100), Some(200.));
-        assert_eq!(super::tie(-10., 0, 100), None);
-        assert_eq!(super::tie(10., 5, 100), None);
+        assert_eq!(super::tie(-10., 5, 100, 3), None);
+        assert_eq!(super::tie(-10., 5, 100, 0), Some(200.));
+        assert_eq!(super::tie(-10., 0, 100, 0), None);
+        assert_eq!(super::tie(10., 5, 100, 0), None);
     }
 }

@@ -3,11 +3,16 @@
 Metroflow는 결정론적 합성 도시, mesoscopic link/node flow, 동적 경로 탐색,
 active agents, replay 및 지연 도시발전 연구용 프로토타입이다.
 
-**현재 실행 권위 (QIM-KW Primary v1.1.0, 2026-12-02): Rust backend, Python frontend only.**
+**현재 실행 권위 (QIM-KW Primary v1.4.0): Rust backend, Python frontend only.**
 [과학 정본](docs/qim/RESEARCH_SSOT_KO.md)과 [활성 수용 계획](docs/qim/PLAN.json)을 따른다.
 원본 exact V03은 역사적 참조 모형으로 보존하며, 25,760 s의 미완주 기록과 이전 수용 계약은
 변경 없이 유지한다. QIM-KW는 100,000명 세 도시 실제 24h replay 기반의 개발 엔진이다.
 새 후보 수용과 제품 release는 별도 판정한다.
+
+[교통 물리와 경로 선택 실험](docs/research/Q08_TRAFFIC_PHYSICS_KO.md) · [실험 결과](results/q08_release_candidate_20261209/s3/)
+
+네 시간 간격 비교는 Rust 실행기 `metroflow-grid`와 `metroflow qim-converge physics-audit`로 수행한다.
+물리 관측은 선택 사항이며 경로 정책을 자동으로 바꾸지 않는다.
 
 ```sh
 cargo build --release --workspace --bins

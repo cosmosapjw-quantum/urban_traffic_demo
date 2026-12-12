@@ -1,0 +1,1517 @@
+{
+  "all_days_transit_completed": true,
+  "case": "fabric_compact_river_s11",
+  "common_input_sha256": "94eac2b3463cb561e47501ef49821719706a94a5a1a9502aabcbf56fcf65a034",
+  "demand_full_day_dt5_vehicles": 71908,
+  "inputs": {
+    "bins": {
+      "metroflow-frozen-prepare": "50f7bdc3203c42f53cd539a375629b0f51df08b09a5ace21fcd894d1750a1efb",
+      "metroflow-native-city": "d4007425b6baeac7ef5c175c394be97f50a103671841a787e821d0d9d3ef51d3",
+      "metroflow-qim-access-audit": "3f9b093267afde2b8e06a9d54cee0e3e169f79487b5b4c0d553150ce64a515df",
+      "metroflow-qim-mm-prepare": "537e8b9c1dd1bf8203bd9873ad360f5fc872fca4672d5f8a7db41632fe1e678b",
+      "metroflow-qim-run": "8fcf2e76e171a019635ab947b81cae99d8c2a156646eaddc88e7977bd6583dbe"
+    },
+    "cases": [
+      "fabric_compact_river_s11"
+    ],
+    "city": "44ca662be5d03a5dbeff0c5f2d017ec0e9153c00d40d4f5abf1223fd39c83b98",
+    "controller": "ae25b301290ff074a3aca785f5e2715c501c39f2359bbd4297781373f73bd68a",
+    "feeder": true,
+    "parallel_processes": 4,
+    "plan": "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c",
+    "steps_s": [
+      "10",
+      "5",
+      "2.5",
+      "1.25"
+    ]
+  },
+  "inputs_sha256": "b6464e5cceecf255a42d2dd2288d784be9d4c80132a42439ab7ff39348fb6f18",
+  "numerical_pass": false,
+  "runs": [
+    {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 8162,
+          "max": 1226.8795891048394,
+          "mean": 502.20952935240797,
+          "p50": 488.10119019854756,
+          "p95": 821.6258287201999
+        },
+        "return_release_to_completion": {
+          "count": 0
+        },
+        "road_offer_to_exit": {
+          "count": 8162,
+          "max": 941.5487686248634,
+          "mean": 319.7098544500143,
+          "p50": 305.1255295727751,
+          "p95": 613.6966584196089
+        }
+      },
+      "execution_sha256": "c8f712c227568ffd9a76fbd0bfe6524cd804008bf46e28fb7301da3a5306335d",
+      "horizon_s": 28800,
+      "manifest_sha256": "680265684b35e58a5bffac0703c078b8f1a940c53d4daf1580e1c73132660575",
+      "mm_sha256": "9c5c54770b393d1e51206eddce33ca19d5fbc63c7251c689719691bee008560d",
+      "peak_rss_bytes": 1761968128,
+      "receipt_sha256": "2caaaefd81663b52a2f253b71f6a6f3fc399510977ff99264d826cda24353dbc",
+      "route_counters": {
+        "car_departures_seen": 9331,
+        "cost_refreshes": 480,
+        "departure_evaluations": 6897,
+        "departure_switches": 938,
+        "enroute_blocked_by_limits": 30604,
+        "enroute_evaluations": 119066,
+        "enroute_switches": 345,
+        "fifo_snapshot_violations": 0,
+        "routes_created": 1265,
+        "settled_labels": 200548720,
+        "switches_rejected_storage": 0
+      },
+      "solver_peak_rss_bytes": 1761968128,
+      "solver_wall_s": 33.473689948,
+      "state_sha256": [
+        "b5b09b38c8d7026744fc341d1f730a3a6fbf280a74423906431b88aaad601c05"
+      ],
+      "state_times_s": [
+        28800
+      ],
+      "step_s": 10.0,
+      "transit": {
+        "alightings": 4569,
+        "boardings": 5183,
+        "bus_road_legs_completed": 1482,
+        "bus_road_legs_offered": 1494,
+        "completed": 2369,
+        "completed_door_to_door_s": {
+          "max": 3460.5288721321413,
+          "mean": 1474.1326484047263,
+          "n": 2369,
+          "p50": 1431.2550582330186,
+          "p90": 2148.896678700454,
+          "p95": 2331.303521624821,
+          "p99": 2863.434287634671
+        },
+        "denied_boardings": 3031,
+        "on_board": 614,
+        "persons_denied_at_least_once": 1154,
+        "requested": 30020,
+        "runs_completed": 220,
+        "runs_started": 240,
+        "scheduled_runs": 2160,
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "unfinished": 27651,
+        "unreachable": 0,
+        "wait_incl_unfinished_s": {
+          "max": 2457.9397229151873,
+          "mean": 341.09293403426585,
+          "n": 5014,
+          "p50": 215.3021845864896,
+          "p90": 904.8405825740665,
+          "p95": 1289.3285242507409,
+          "p99": 2001.0254321389875
+        },
+        "waiting": 1013
+      },
+      "vehicles": {
+        "completed": [
+          8162,
+          0,
+          1482
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          9331,
+          0,
+          1494
+        ],
+        "on_road": 861,
+        "pending_entry": 5,
+        "trips_created": 38269
+      },
+      "wall_s": 33.589677335
+    },
+    {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 28613,
+          "max": 2360.5987649804047,
+          "mean": 540.9415645491418,
+          "p50": 524.0797828561444,
+          "p95": 883.4840714660713
+        },
+        "return_release_to_completion": {
+          "count": 28613,
+          "max": 2894.34734197901,
+          "mean": 540.0525582647765,
+          "p50": 522.8795826286951,
+          "p95": 878.455255038134
+        },
+        "road_offer_to_exit": {
+          "count": 57226,
+          "max": 2793.152636243394,
+          "mean": 330.803400993837,
+          "p50": 314.6372046390752,
+          "p95": 630.9402757822172
+        }
+      },
+      "execution_sha256": "c9b12516e2fb93feda1ca4ecd177f76e09752709f32c2f53ae73ee9f94be4341",
+      "horizon_s": 86400,
+      "manifest_sha256": "680265684b35e58a5bffac0703c078b8f1a940c53d4daf1580e1c73132660575",
+      "mm_sha256": "9c5c54770b393d1e51206eddce33ca19d5fbc63c7251c689719691bee008560d",
+      "peak_rss_bytes": 1762721792,
+      "receipt_sha256": "547a247334c35db0fd1f38e5c0f77c923af6684e9d7c2bcd092ba88fa401df9e",
+      "route_counters": {
+        "car_departures_seen": 57226,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 42907,
+        "departure_switches": 6365,
+        "enroute_blocked_by_limits": 209624,
+        "enroute_evaluations": 725228,
+        "enroute_switches": 1931,
+        "fifo_snapshot_violations": 7,
+        "routes_created": 7877,
+        "settled_labels": 1258091520,
+        "switches_rejected_storage": 0
+      },
+      "solver_peak_rss_bytes": 1762721792,
+      "solver_wall_s": 91.50600757,
+      "state_sha256": [
+        "b5b09b38c8d7026744fc341d1f730a3a6fbf280a74423906431b88aaad601c05",
+        "72d302158f8cc0dee43143b83229926350ef766843b2cb48e18252efc92a84d6",
+        "0d38919655bac76b94c2a7930556125c41c42279e2b9a9b1000a07401bc4da9c"
+      ],
+      "state_times_s": [
+        28800,
+        43200,
+        86400
+      ],
+      "step_s": 10.0,
+      "transit": {
+        "alightings": 47404,
+        "boardings": 47404,
+        "bus_road_legs_completed": 14192,
+        "bus_road_legs_offered": 14204,
+        "completed": 30020,
+        "completed_door_to_door_s": {
+          "max": 13119.732666881682,
+          "mean": 2743.2151190432683,
+          "n": 30020,
+          "p50": 1771.977607309589,
+          "p90": 6620.179000861623,
+          "p95": 7987.66082253871,
+          "p99": 11820.246003600405
+        },
+        "denied_boardings": 112459,
+        "on_board": 0,
+        "persons_denied_at_least_once": 9955,
+        "requested": 30020,
+        "runs_completed": 2148,
+        "runs_started": 2160,
+        "scheduled_runs": 2160,
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "unfinished": 0,
+        "unreachable": 0,
+        "wait_incl_unfinished_s": {
+          "max": 11022.661097547352,
+          "mean": 1338.2891318864379,
+          "n": 30020,
+          "p50": 288.0926227523378,
+          "p90": 4646.319096592786,
+          "p95": 6391.443514219358,
+          "p99": 10249.743338978162
+        },
+        "waiting": 0
+      },
+      "vehicles": {
+        "completed": [
+          57226,
+          448,
+          14192
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          57226,
+          448,
+          14204
+        ],
+        "on_road": 11,
+        "pending_entry": 0,
+        "trips_created": 71878
+      },
+      "wall_s": 91.986990851
+    },
+    {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 8441,
+          "max": 947.7886800139313,
+          "mean": 400.29385465736834,
+          "p50": 391.68756783386925,
+          "p95": 628.6284394851064
+        },
+        "return_release_to_completion": {
+          "count": 0
+        },
+        "road_offer_to_exit": {
+          "count": 8441,
+          "max": 628.7829735070263,
+          "mean": 217.40449341656836,
+          "p50": 208.66806357098903,
+          "p95": 406.66152732556657
+        }
+      },
+      "execution_sha256": "d58019eb8ebd0babf376739723e258ad82990ae6fe95f2fb12a963e06c48dd3e",
+      "horizon_s": 28800,
+      "manifest_sha256": "b8cf0cb2740f7764cf2c8f16a60e2d0fc013c62334f62dec005c28fd1ee2d7bf",
+      "mm_sha256": "1f9acab707d2e76112d54cf6fa63936dc89f5dd184e297a681e1d9c4163c72d4",
+      "peak_rss_bytes": 1762058240,
+      "receipt_sha256": "b505596ad148475c8bf9da630a0a817a0363542282939fbf33b0c47f94f5962d",
+      "route_counters": {
+        "car_departures_seen": 9331,
+        "cost_refreshes": 480,
+        "departure_evaluations": 185,
+        "departure_switches": 0,
+        "enroute_blocked_by_limits": 0,
+        "enroute_evaluations": 1541,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 0,
+        "routes_created": 0,
+        "settled_labels": 6027327,
+        "switches_rejected_storage": 0
+      },
+      "solver_peak_rss_bytes": 1762058240,
+      "solver_wall_s": 22.449784951,
+      "state_sha256": [
+        "039bb59e643453b048bb8cbb7286db7a4f468e24e3e8184199f22b4dba842ab4"
+      ],
+      "state_times_s": [
+        28800
+      ],
+      "step_s": 5.0,
+      "transit": {
+        "alightings": 4725,
+        "boardings": 5203,
+        "bus_road_legs_completed": 1509,
+        "bus_road_legs_offered": 1520,
+        "completed": 2484,
+        "completed_door_to_door_s": {
+          "max": 3414.1606143151694,
+          "mean": 1391.8512525885012,
+          "n": 2484,
+          "p50": 1347.3164239550533,
+          "p90": 2006.8059861919755,
+          "p95": 2281.1227461750277,
+          "p99": 2646.0833121825526
+        },
+        "denied_boardings": 3001,
+        "on_board": 478,
+        "persons_denied_at_least_once": 1137,
+        "requested": 30020,
+        "runs_completed": 225,
+        "runs_started": 240,
+        "scheduled_runs": 2160,
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "unfinished": 27536,
+        "unreachable": 0,
+        "wait_incl_unfinished_s": {
+          "max": 2546.839898369184,
+          "mean": 347.4654103134365,
+          "n": 5014,
+          "p50": 198.82559879524706,
+          "p90": 982.4713168076523,
+          "p95": 1351.5333113137713,
+          "p99": 2058.1392273871825
+        },
+        "waiting": 1074
+      },
+      "vehicles": {
+        "completed": [
+          8441,
+          0,
+          1509
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          9331,
+          0,
+          1520
+        ],
+        "on_road": 602,
+        "pending_entry": 0,
+        "trips_created": 38574
+      },
+      "wall_s": 22.569914789
+    },
+    {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 28613,
+          "max": 1063.810842275765,
+          "mean": 432.0435116011121,
+          "p50": 419.22273846682947,
+          "p95": 697.2337169293096
+        },
+        "return_release_to_completion": {
+          "count": 28613,
+          "max": 1050.7177201221348,
+          "mean": 430.7227866095828,
+          "p50": 417.8162802534498,
+          "p95": 695.2525591624872
+        },
+        "road_offer_to_exit": {
+          "count": 57226,
+          "max": 659.806122591639,
+          "mean": 221.689488692228,
+          "p50": 213.73124379804358,
+          "p95": 412.6889359996603
+        }
+      },
+      "execution_sha256": "12a7da1546a7e6a65d601abf9e21e6ed5c2489e1fc53139738dadc751639f9ae",
+      "horizon_s": 86400,
+      "manifest_sha256": "b8cf0cb2740f7764cf2c8f16a60e2d0fc013c62334f62dec005c28fd1ee2d7bf",
+      "mm_sha256": "1f9acab707d2e76112d54cf6fa63936dc89f5dd184e297a681e1d9c4163c72d4",
+      "peak_rss_bytes": 1762418688,
+      "receipt_sha256": "18c8fa1c2484acece74c8069b0ae78ce526bf161b460ea78ba177599e64a4bbc",
+      "route_counters": {
+        "car_departures_seen": 57226,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 1854,
+        "departure_switches": 3,
+        "enroute_blocked_by_limits": 144,
+        "enroute_evaluations": 17694,
+        "enroute_switches": 2,
+        "fifo_snapshot_violations": 0,
+        "routes_created": 5,
+        "settled_labels": 61096827,
+        "switches_rejected_storage": 0
+      },
+      "solver_peak_rss_bytes": 1762418688,
+      "solver_wall_s": 31.905677189,
+      "state_sha256": [
+        "039bb59e643453b048bb8cbb7286db7a4f468e24e3e8184199f22b4dba842ab4",
+        "e17e6aee9bfc6d99941dad05eb8afe91cedc0fbddd40328c8e2c66e739846529",
+        "64670640e5a7fc00c2982607e60baddca1d0929111e3aed993cc2302b060389a"
+      ],
+      "state_times_s": [
+        28800,
+        43200,
+        86400
+      ],
+      "step_s": 5.0,
+      "transit": {
+        "alightings": 47363,
+        "boardings": 47363,
+        "bus_road_legs_completed": 14226,
+        "bus_road_legs_offered": 14234,
+        "completed": 30020,
+        "completed_door_to_door_s": {
+          "max": 12842.096837356767,
+          "mean": 2632.2241178634818,
+          "n": 30020,
+          "p50": 1648.8925751463903,
+          "p90": 6373.650375322803,
+          "p95": 7881.593720379293,
+          "p99": 11634.990774766396
+        },
+        "denied_boardings": 113731,
+        "on_board": 0,
+        "persons_denied_at_least_once": 9968,
+        "requested": 30020,
+        "runs_completed": 2152,
+        "runs_started": 2160,
+        "scheduled_runs": 2160,
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "unfinished": 0,
+        "unreachable": 0,
+        "wait_incl_unfinished_s": {
+          "max": 11094.146857326275,
+          "mean": 1347.1727044900767,
+          "n": 30020,
+          "p50": 277.33154065793497,
+          "p90": 4672.132448503915,
+          "p95": 6434.3916031171975,
+          "p99": 10168.17506948921
+        },
+        "waiting": 0
+      },
+      "vehicles": {
+        "completed": [
+          57226,
+          448,
+          14226
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          57226,
+          448,
+          14234
+        ],
+        "on_road": 6,
+        "pending_entry": 0,
+        "trips_created": 71908
+      },
+      "wall_s": 32.494538733
+    },
+    {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 8486,
+          "max": 895.1527512337016,
+          "mean": 384.24530280062777,
+          "p50": 376.2017472003172,
+          "p95": 599.2050924440591
+        },
+        "return_release_to_completion": {
+          "count": 0
+        },
+        "road_offer_to_exit": {
+          "count": 8486,
+          "max": 565.809756255614,
+          "mean": 201.39682117345433,
+          "p50": 194.54299762306619,
+          "p95": 371.93609091513645
+        }
+      },
+      "execution_sha256": "4ff64ee1ec84e7c51e1b6f73d540f4a0e2f781dda197262f3c5d67ce5bf67bef",
+      "horizon_s": 28800,
+      "manifest_sha256": "73437a1e0c11509a3cb367eaf8788a2d9fe4e16c5a554402b22db2d99dab8f01",
+      "mm_sha256": "2c4c7198c87e896c3a016886dac6d6aa70064f726301a2613e9322ba70aeafc0",
+      "peak_rss_bytes": 1762078720,
+      "receipt_sha256": "d1ecaa380ac497a184c79078b914573a86207b34ec2a192d72ac27bc03f5110b",
+      "route_counters": {
+        "car_departures_seen": 9331,
+        "cost_refreshes": 480,
+        "departure_evaluations": 0,
+        "departure_switches": 0,
+        "enroute_blocked_by_limits": 0,
+        "enroute_evaluations": 0,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 0,
+        "routes_created": 0,
+        "settled_labels": 0,
+        "switches_rejected_storage": 0
+      },
+      "solver_peak_rss_bytes": 1762078720,
+      "solver_wall_s": 25.312739505,
+      "state_sha256": [
+        "06648c7d94c9904250686f488e635f1bd06495d05be0b80a6b287635d1ae08ce"
+      ],
+      "state_times_s": [
+        28800
+      ],
+      "step_s": 2.5,
+      "transit": {
+        "alightings": 4794,
+        "boardings": 5244,
+        "bus_road_legs_completed": 1515,
+        "bus_road_legs_offered": 1523,
+        "completed": 2498,
+        "completed_door_to_door_s": {
+          "max": 3363.8443357492106,
+          "mean": 1378.6381434374903,
+          "n": 2498,
+          "p50": 1335.6973051878304,
+          "p90": 1995.7871847711394,
+          "p95": 2262.208295858909,
+          "p99": 2619.1947625862595
+        },
+        "denied_boardings": 2994,
+        "on_board": 450,
+        "persons_denied_at_least_once": 1137,
+        "requested": 30020,
+        "runs_completed": 225,
+        "runs_started": 240,
+        "scheduled_runs": 2160,
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "unfinished": 27522,
+        "unreachable": 0,
+        "wait_incl_unfinished_s": {
+          "max": 2553.729162004518,
+          "mean": 347.6257785661042,
+          "n": 5014,
+          "p50": 195.00424419456613,
+          "p90": 994.7089249182027,
+          "p95": 1365.2836318786067,
+          "p99": 2062.7009245034424
+        },
+        "waiting": 1036
+      },
+      "vehicles": {
+        "completed": [
+          8486,
+          0,
+          1515
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          9331,
+          0,
+          1523
+        ],
+        "on_road": 558,
+        "pending_entry": 0,
+        "trips_created": 38622
+      },
+      "wall_s": 25.420498665
+    },
+    {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 28613,
+          "max": 1046.9942700164465,
+          "mean": 414.9334936882964,
+          "p50": 402.0140417679868,
+          "p95": 672.6857925481563
+        },
+        "return_release_to_completion": {
+          "count": 28613,
+          "max": 1026.6824537313369,
+          "mean": 414.19572448379716,
+          "p50": 401.9552221503254,
+          "p95": 670.405736810746
+        },
+        "road_offer_to_exit": {
+          "count": 57226,
+          "max": 565.809756255614,
+          "mean": 204.87094867292083,
+          "p50": 197.91804892929576,
+          "p95": 379.27977606206696
+        }
+      },
+      "execution_sha256": "3afb3ecb160c1ed7ca5424128f8f659c785e50ef513072e0698dcd3425ff6d21",
+      "horizon_s": 86400,
+      "manifest_sha256": "73437a1e0c11509a3cb367eaf8788a2d9fe4e16c5a554402b22db2d99dab8f01",
+      "mm_sha256": "2c4c7198c87e896c3a016886dac6d6aa70064f726301a2613e9322ba70aeafc0",
+      "peak_rss_bytes": 1763500032,
+      "receipt_sha256": "5531aa1ce8406301117ca08f59cd11939cd9211ab6506773a4ec8e4329775d65",
+      "route_counters": {
+        "car_departures_seen": 57226,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 0,
+        "departure_switches": 0,
+        "enroute_blocked_by_limits": 0,
+        "enroute_evaluations": 0,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 0,
+        "routes_created": 0,
+        "settled_labels": 0,
+        "switches_rejected_storage": 0
+      },
+      "solver_peak_rss_bytes": 1763500032,
+      "solver_wall_s": 33.670815282,
+      "state_sha256": [
+        "06648c7d94c9904250686f488e635f1bd06495d05be0b80a6b287635d1ae08ce",
+        "a06b40e1c79b4a0fb1bf4339921a697bf4835a3f462ed7d6ee8f50659b3c9141",
+        "a7364c37a91f7dd426536180d194ae219a62700430de8e05f7be676c529a49e7"
+      ],
+      "state_times_s": [
+        28800,
+        43200,
+        86400
+      ],
+      "step_s": 2.5,
+      "transit": {
+        "alightings": 47383,
+        "boardings": 47383,
+        "bus_road_legs_completed": 14232,
+        "bus_road_legs_offered": 14240,
+        "completed": 30020,
+        "completed_door_to_door_s": {
+          "max": 12799.15514119347,
+          "mean": 2612.879249582355,
+          "n": 30020,
+          "p50": 1633.399646131409,
+          "p90": 6338.79524721473,
+          "p95": 7867.588948585129,
+          "p99": 11602.125553269354
+        },
+        "denied_boardings": 113814,
+        "on_board": 0,
+        "persons_denied_at_least_once": 10034,
+        "requested": 30020,
+        "runs_completed": 2152,
+        "runs_started": 2160,
+        "scheduled_runs": 2160,
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "unfinished": 0,
+        "unreachable": 0,
+        "wait_incl_unfinished_s": {
+          "max": 10912.919877451572,
+          "mean": 1343.2213635055662,
+          "n": 30020,
+          "p50": 277.74932088636706,
+          "p90": 4659.846861924667,
+          "p95": 6452.4381496749265,
+          "p99": 10177.213765963348
+        },
+        "waiting": 0
+      },
+      "vehicles": {
+        "completed": [
+          57226,
+          448,
+          14232
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          57226,
+          448,
+          14240
+        ],
+        "on_road": 8,
+        "pending_entry": 0,
+        "trips_created": 71914
+      },
+      "wall_s": 34.140819289
+    },
+    {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 8489,
+          "max": 895.1527512337016,
+          "mean": 384.1124509102539,
+          "p50": 376.0045197388681,
+          "p95": 599.4986648843333
+        },
+        "return_release_to_completion": {
+          "count": 0
+        },
+        "road_offer_to_exit": {
+          "count": 8489,
+          "max": 564.0720810848434,
+          "mean": 201.25806873880234,
+          "p50": 194.17191996343536,
+          "p95": 371.93609091513645
+        }
+      },
+      "execution_sha256": "94915af1de81ea12fa6b98daae22190b9d64d5be1254d8ed7ba331632057069d",
+      "horizon_s": 28800,
+      "manifest_sha256": "a2116efd76c97dd817f8f42307b3957637a6cba8991a2ae31237dd0ccd6e93e8",
+      "mm_sha256": "d078bf4b41481263125387f31e6fd384075eb9bcebb89f1f66aa805bacc7fd69",
+      "peak_rss_bytes": 1762045952,
+      "receipt_sha256": "73f07ed709508c781399c7b5f54b53437c2364329d8188881017ae94316488a7",
+      "route_counters": {
+        "car_departures_seen": 9331,
+        "cost_refreshes": 480,
+        "departure_evaluations": 0,
+        "departure_switches": 0,
+        "enroute_blocked_by_limits": 0,
+        "enroute_evaluations": 0,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 0,
+        "routes_created": 0,
+        "settled_labels": 0,
+        "switches_rejected_storage": 0
+      },
+      "solver_peak_rss_bytes": 1762045952,
+      "solver_wall_s": 27.528222541,
+      "state_sha256": [
+        "71c62c641532c962a3ced89faf99167e2f31fdd0958a9b035c4bed15825af82e"
+      ],
+      "state_times_s": [
+        28800
+      ],
+      "step_s": 1.25,
+      "transit": {
+        "alightings": 4795,
+        "boardings": 5240,
+        "bus_road_legs_completed": 1516,
+        "bus_road_legs_offered": 1523,
+        "completed": 2498,
+        "completed_door_to_door_s": {
+          "max": 3363.775811760861,
+          "mean": 1378.6458676171953,
+          "n": 2498,
+          "p50": 1335.4625443346595,
+          "p90": 1987.17376072329,
+          "p95": 2258.432105166932,
+          "p99": 2617.743766978463
+        },
+        "denied_boardings": 3008,
+        "on_board": 445,
+        "persons_denied_at_least_once": 1139,
+        "requested": 30020,
+        "runs_completed": 225,
+        "runs_started": 240,
+        "scheduled_runs": 2160,
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "unfinished": 27522,
+        "unreachable": 0,
+        "wait_incl_unfinished_s": {
+          "max": 2553.729162004518,
+          "mean": 348.99755554779426,
+          "n": 5014,
+          "p50": 195.16022281200276,
+          "p90": 1011.4530991319989,
+          "p95": 1367.8652997951067,
+          "p99": 2069.674909722613
+        },
+        "waiting": 1039
+      },
+      "vehicles": {
+        "completed": [
+          8489,
+          0,
+          1516
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          9331,
+          0,
+          1523
+        ],
+        "on_road": 552,
+        "pending_entry": 0,
+        "trips_created": 38625
+      },
+      "wall_s": 27.658764534
+    },
+    {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 28613,
+          "max": 1045.300419193467,
+          "mean": 414.76957961282966,
+          "p50": 401.91371591481584,
+          "p95": 672.2241551095976
+        },
+        "return_release_to_completion": {
+          "count": 28613,
+          "max": 1030.7251715923921,
+          "mean": 414.04617178345364,
+          "p50": 401.9026043572594,
+          "p95": 669.9446909799735
+        },
+        "road_offer_to_exit": {
+          "count": 57226,
+          "max": 567.8759589269357,
+          "mean": 204.71421528502054,
+          "p50": 197.79866245573066,
+          "p95": 378.66598019174126
+        }
+      },
+      "execution_sha256": "6a93d28f306715ae1b7dc262a84e12f3628847b83c901366344df19f87173017",
+      "horizon_s": 86400,
+      "manifest_sha256": "a2116efd76c97dd817f8f42307b3957637a6cba8991a2ae31237dd0ccd6e93e8",
+      "mm_sha256": "d078bf4b41481263125387f31e6fd384075eb9bcebb89f1f66aa805bacc7fd69",
+      "peak_rss_bytes": 1762058240,
+      "receipt_sha256": "74f1558969a84e7d59070d54df75e7078d879a85618418aaf3c766f9d73abceb",
+      "route_counters": {
+        "car_departures_seen": 57226,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 0,
+        "departure_switches": 0,
+        "enroute_blocked_by_limits": 0,
+        "enroute_evaluations": 0,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 0,
+        "routes_created": 0,
+        "settled_labels": 0,
+        "switches_rejected_storage": 0
+      },
+      "solver_peak_rss_bytes": 1762058240,
+      "solver_wall_s": 44.762082363,
+      "state_sha256": [
+        "71c62c641532c962a3ced89faf99167e2f31fdd0958a9b035c4bed15825af82e",
+        "bac6c4a8692bc2b1ccffde05e030b786c150bb7aa92fc5c260569be7edebcab3",
+        "f3ca7213388cc038979fdd811d891d05a67ef337d28a440acc0b586499c55cd0"
+      ],
+      "state_times_s": [
+        28800,
+        43200,
+        86400
+      ],
+      "step_s": 1.25,
+      "transit": {
+        "alightings": 47376,
+        "boardings": 47376,
+        "bus_road_legs_completed": 14234,
+        "bus_road_legs_offered": 14241,
+        "completed": 30020,
+        "completed_door_to_door_s": {
+          "max": 12799.15514119347,
+          "mean": 2613.898034638706,
+          "n": 30020,
+          "p50": 1633.9544928152573,
+          "p90": 6338.422516946986,
+          "p95": 7861.024886480009,
+          "p99": 11600.785409724856
+        },
+        "denied_boardings": 114095,
+        "on_board": 0,
+        "persons_denied_at_least_once": 10072,
+        "requested": 30020,
+        "runs_completed": 2153,
+        "runs_started": 2160,
+        "scheduled_runs": 2160,
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "unfinished": 0,
+        "unreachable": 0,
+        "wait_incl_unfinished_s": {
+          "max": 10810.887756554948,
+          "mean": 1344.4172819580715,
+          "n": 30020,
+          "p50": 279.34984108116623,
+          "p90": 4667.026136347435,
+          "p95": 6439.823216230448,
+          "p99": 10176.838131191944
+        },
+        "waiting": 0
+      },
+      "vehicles": {
+        "completed": [
+          57226,
+          448,
+          14234
+        ],
+        "modes": [
+          "car",
+          "freight",
+          "bus"
+        ],
+        "offered": [
+          57226,
+          448,
+          14241
+        ],
+        "on_road": 7,
+        "pending_entry": 0,
+        "trips_created": 71915
+      },
+      "wall_s": 45.232955883
+    }
+  ],
+  "s2_reference": {
+    "different_fields": [],
+    "digest_match": true,
+    "equal_observables": true,
+    "receipt_sha256": "08f61b8c1e5c702f66268a65d577d0fc8a9632d91afec96a438a8e8c8aa50239",
+    "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;mm=b7cb977d14681412a0fe7327aeb1fd4e2aaa10843fa94fad3707cf5acc284de5",
+    "same_executable": false,
+    "solver_sha256": "b7ea87846a3f2cd8c4fd2747d073bffdfafdcac2f345f87c51f7b1548bdf35c8",
+    "state_sha256": [
+      "bac6c4a8692bc2b1ccffde05e030b786c150bb7aa92fc5c260569be7edebcab3",
+      "f3ca7213388cc038979fdd811d891d05a67ef337d28a440acc0b586499c55cd0"
+    ],
+    "step_s": 1.25,
+    "times_s": [
+      43200,
+      86400
+    ]
+  },
+  "schema": "metroflow_q08_feeder_grid_v1",
+  "scope": "Derived bridge network, arterial-feeder, dynamic routing and S2 clocks. Separate from fixed PLAN controls. Car-mean and road-exit tolerances only; no release inference.",
+  "verified_prefixes": 4,
+  "windows": [
+    {
+      "horizon_s": 28800,
+      "pairs": [
+        {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                729.0,
+                9959.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                764.0,
+                10249.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 71908.0,
+            "max_absolute_fraction": 0.004032930967347166,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                8162,
+                8441
+              ],
+              "difference_s": 101.91567469503963,
+              "means_s": [
+                502.20952935240797,
+                400.29385465736834
+              ],
+              "passed": false,
+              "tolerance_s": 8.005877093147367
+            },
+            "return_release_to_completion": {
+              "counts": [
+                0,
+                0
+              ],
+              "passed": true,
+              "status": "NA_NO_COMPLETION_IN_BOTH"
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                8162,
+                8441
+              ],
+              "difference_s": 102.30536103344593,
+              "means_s": [
+                319.7098544500143,
+                217.40449341656836
+              ],
+              "passed": false,
+              "tolerance_s": 4.348089868331368
+            }
+          },
+          "passed": false,
+          "step_s": [
+            10.0,
+            5.0
+          ]
+        },
+        {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                764.0,
+                10249.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                768.0,
+                10296.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 71908.0,
+            "max_absolute_fraction": 0.0006536129498804028,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                8441,
+                8486
+              ],
+              "difference_s": 16.048551856740573,
+              "means_s": [
+                400.29385465736834,
+                384.24530280062777
+              ],
+              "passed": false,
+              "tolerance_s": 7.684906056012555
+            },
+            "return_release_to_completion": {
+              "counts": [
+                0,
+                0
+              ],
+              "passed": true,
+              "status": "NA_NO_COMPLETION_IN_BOTH"
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                8441,
+                8486
+              ],
+              "difference_s": 16.00767224311403,
+              "means_s": [
+                217.40449341656836,
+                201.39682117345433
+              ],
+              "passed": false,
+              "tolerance_s": 4.027936423469087
+            }
+          },
+          "passed": false,
+          "step_s": [
+            5.0,
+            2.5
+          ]
+        },
+        {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                768.0,
+                10296.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                770.0,
+                10302.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 71908.0,
+            "max_absolute_fraction": 0.00008343995104856205,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                8486,
+                8489
+              ],
+              "difference_s": 0.1328518903738427,
+              "means_s": [
+                384.24530280062777,
+                384.1124509102539
+              ],
+              "passed": true,
+              "tolerance_s": 7.682249018205079
+            },
+            "return_release_to_completion": {
+              "counts": [
+                0,
+                0
+              ],
+              "passed": true,
+              "status": "NA_NO_COMPLETION_IN_BOTH"
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                8486,
+                8489
+              ],
+              "difference_s": 0.13875243465199105,
+              "means_s": [
+                201.39682117345433,
+                201.25806873880234
+              ],
+              "passed": true,
+              "tolerance_s": 4.025161374776046
+            }
+          },
+          "passed": true,
+          "step_s": [
+            2.5,
+            1.25
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "horizon_s": 86400,
+      "pairs": [
+        {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                729.0,
+                9959.0,
+                22273.0,
+                24545.0,
+                31818.0,
+                33514.0,
+                34318.0,
+                41309.0,
+                43061.0,
+                45961.0,
+                47257.0,
+                56419.0,
+                66603.0,
+                68686.0,
+                69491.0,
+                70283.0,
+                71075.0,
+                71867.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                764.0,
+                10249.0,
+                22670.0,
+                24581.0,
+                32063.0,
+                33547.0,
+                34353.0,
+                41571.0,
+                43096.0,
+                46056.0,
+                47295.0,
+                56751.0,
+                66971.0,
+                68718.0,
+                69526.0,
+                70318.0,
+                71110.0,
+                71902.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 71908.0,
+            "max_absolute_fraction": 0.005520943427713189,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 108.89805294802977,
+              "means_s": [
+                540.9415645491418,
+                432.0435116011121
+              ],
+              "passed": false,
+              "tolerance_s": 8.640870232022241
+            },
+            "return_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 109.32977165519372,
+              "means_s": [
+                540.0525582647765,
+                430.7227866095828
+              ],
+              "passed": false,
+              "tolerance_s": 8.614455732191656
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                57226,
+                57226
+              ],
+              "difference_s": 109.11391230160899,
+              "means_s": [
+                330.803400993837,
+                221.689488692228
+              ],
+              "passed": false,
+              "tolerance_s": 4.43378977384456
+            }
+          },
+          "passed": false,
+          "step_s": [
+            10.0,
+            5.0
+          ]
+        },
+        {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                764.0,
+                10249.0,
+                22670.0,
+                24581.0,
+                32063.0,
+                33547.0,
+                34353.0,
+                41571.0,
+                43096.0,
+                46056.0,
+                47295.0,
+                56751.0,
+                66971.0,
+                68718.0,
+                69526.0,
+                70318.0,
+                71110.0,
+                71902.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                768.0,
+                10296.0,
+                22741.0,
+                24581.0,
+                32104.0,
+                33549.0,
+                34357.0,
+                41610.0,
+                43100.0,
+                46072.0,
+                47299.0,
+                56798.0,
+                67026.0,
+                68721.0,
+                69530.0,
+                70322.0,
+                71114.0,
+                71906.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 71908.0,
+            "max_absolute_fraction": 0.0009873727540746508,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 17.110017912815692,
+              "means_s": [
+                432.0435116011121,
+                414.9334936882964
+              ],
+              "passed": false,
+              "tolerance_s": 8.298669873765927
+            },
+            "return_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 16.52706212578562,
+              "means_s": [
+                430.7227866095828,
+                414.19572448379716
+              ],
+              "passed": false,
+              "tolerance_s": 8.283914489675944
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                57226,
+                57226
+              ],
+              "difference_s": 16.818540019307164,
+              "means_s": [
+                221.689488692228,
+                204.87094867292083
+              ],
+              "passed": false,
+              "tolerance_s": 4.097418973458416
+            }
+          },
+          "passed": false,
+          "step_s": [
+            5.0,
+            2.5
+          ]
+        },
+        {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                768.0,
+                10296.0,
+                22741.0,
+                24581.0,
+                32104.0,
+                33549.0,
+                34357.0,
+                41610.0,
+                43100.0,
+                46072.0,
+                47299.0,
+                56798.0,
+                67026.0,
+                68721.0,
+                69530.0,
+                70322.0,
+                71114.0,
+                71906.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                770.0,
+                10302.0,
+                22741.0,
+                24583.0,
+                32105.0,
+                33551.0,
+                34359.0,
+                41610.0,
+                43102.0,
+                46072.0,
+                47301.0,
+                56800.0,
+                67028.0,
+                68723.0,
+                69532.0,
+                70324.0,
+                71116.0,
+                71908.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 71908.0,
+            "max_absolute_fraction": 0.00008343995104856205,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.163914075466721,
+              "means_s": [
+                414.9334936882964,
+                414.76957961282966
+              ],
+              "passed": true,
+              "tolerance_s": 8.295391592256593
+            },
+            "return_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.14955270034351997,
+              "means_s": [
+                414.19572448379716,
+                414.04617178345364
+              ],
+              "passed": true,
+              "tolerance_s": 8.280923435669074
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                57226,
+                57226
+              ],
+              "difference_s": 0.1567333879002888,
+              "means_s": [
+                204.87094867292083,
+                204.71421528502054
+              ],
+              "passed": true,
+              "tolerance_s": 4.094284305700411
+            }
+          },
+          "passed": true,
+          "step_s": [
+            2.5,
+            1.25
+          ]
+        }
+      ],
+      "passed": false
+    }
+  ]
+}
