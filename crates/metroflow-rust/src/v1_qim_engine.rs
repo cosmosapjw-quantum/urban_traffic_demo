@@ -2710,6 +2710,9 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
     }
     q.physics = physics::Observer::from_env(q.road, &q.road_state, q.dt)?;
     q.queue_audit = QueueAudit::open(q.dt, end_s)?;
+    if std::env::var_os("METROFLOW_QIM_EVENT_FAST").as_deref() == Some(std::ffi::OsStr::new("1")) {
+        q.enable_event_fast();
+    }
     let init_s = init_started.elapsed().as_secs_f64();
     // Diagnostics for G4: METROFLOW_QIM_WATCH_UPSTREAM=<cell index>:<hops> records the load of
     // the cell and of the cells upstream of it on registered routes after every step.

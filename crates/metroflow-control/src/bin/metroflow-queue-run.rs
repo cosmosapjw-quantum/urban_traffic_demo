@@ -103,19 +103,23 @@ fn run(h: &Harness, old: &Path, dir: &Path, inv: &Value, group: &str, fine: bool
         &dest.join("inputs.json"),
         &json!({"group":group,"step_s":step,"argv":args,"manifest_sha256":baseline["manifest_sha256"],"mm_sha256":mm_hash,"reference":expected,"reference_states":baseline_hashes}),
     )?;
-    let wall = h.launch_recorded(
-        SOLVER,
-        &args,
-        &dest.join("day"),
-        None,
-        false,
-        &[(OBS, path(&locks)?)],
-    )?;
+    let fast = group == "anchors"
+        && std::env::var_os("METROFLOW_QIM_EVENT_FAST").as_deref()
+            == Some(std::ffi::OsStr::new("1"));
+    let mut extra = vec![(OBS, path(&locks)?)];
+    if fast {
+        extra.push(("METROFLOW_QIM_EVENT_FAST", "1".into()));
+    }
+    let wall = h.launch_recorded(SOLVER, &args, &dest.join("day"), None, false, &extra)?;
     check()?;
     let r = read_json(&output)?;
     let execution = dest.join("day.execution.json");
     let launch = read_json(&execution)?;
     let lock_sha = file_sha(&locks)?;
+    require(
+        r["event_work"].is_object() == fast,
+        "unexpected event work path",
+    )?;
     require(
         launch["observed_file_sha256"][OBS] == lock_sha
             && r["executable_sha256"] == launch["sha256"]

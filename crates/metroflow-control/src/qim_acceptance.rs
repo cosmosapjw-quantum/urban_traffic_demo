@@ -162,6 +162,7 @@ impl Harness {
             require(
                 matches!(
                     *key,
+                    "METROFLOW_QIM_EVENT_FAST" |
                     "METROFLOW_QIM_TRIP_TABLE"
                         | "METROFLOW_QIM_PHYSICS"
                         | "METROFLOW_QIM_QUEUE_CERT"
