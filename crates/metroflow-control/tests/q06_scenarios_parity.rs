@@ -1,7 +1,5 @@
 use metroflow_control::qim_converge;
 use serde_json::json;
-use std::path::PathBuf;
-use std::process::Command;
 
 fn toy_city_and_manifest() -> (serde_json::Value, serde_json::Value) {
     // 4-way junction J surrounded by N, E, S, W plus two river bridges:
@@ -67,8 +65,7 @@ fn toy_city_and_manifest() -> (serde_json::Value, serde_json::Value) {
 }
 
 #[test]
-fn c02_realize_and_scenarios_match_python_and_flow_rank_resolves_zero_flow_bridge() {
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+fn c02_check_analytic_signals_and_distance_or_flow_ranked_closures() {
     let tmp = std::env::temp_dir().join(format!("mf_c02_test_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&tmp);
     std::fs::create_dir_all(&tmp).unwrap();
@@ -78,27 +75,25 @@ fn c02_realize_and_scenarios_match_python_and_flow_rank_resolves_zero_flow_bridg
     std::fs::write(&city_p, serde_json::to_vec(&city).unwrap()).unwrap();
     std::fs::write(&man_p, serde_json::to_vec(&manifest).unwrap()).unwrap();
 
-    // 1. qim-realize parity against tools/research/qim_realize.py
+    // 1. Realization changes only the declared calendar field
     let rust_real = tmp.join("rust_real.json");
-    let py_real = tmp.join("py_real.json");
-    let r_res = qim_converge::qim_realize(&[man_p.display().to_string(), rust_real.display().to_string()]).unwrap();
+    let r_res =
+        qim_converge::qim_realize(&[man_p.display().to_string(), rust_real.display().to_string()])
+            .unwrap();
     assert_eq!(r_res["realization"], "systematic_integer_v1");
-    let py_out = Command::new("python3")
-        .args([
-            root.join("tools/research/qim_realize.py").to_str().unwrap(),
-            man_p.to_str().unwrap(),
-            py_real.to_str().unwrap(),
-        ])
-        .output()
-        .unwrap();
-    assert!(py_out.status.success(), "{}", String::from_utf8_lossy(&py_out.stderr));
-    let rust_m: serde_json::Value = serde_json::from_slice(&std::fs::read(&rust_real).unwrap()).unwrap();
-    let py_m: serde_json::Value = serde_json::from_slice(&std::fs::read(&py_real).unwrap()).unwrap();
-    assert_eq!(rust_m, py_m);
+    let rust_m: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&rust_real).unwrap()).unwrap();
+    let mut expected = manifest.clone();
+    expected["calendar"]["realization"] = json!("systematic_integer_v1");
+    assert_eq!(rust_m, expected);
+    assert!(qim_converge::qim_realize(&[
+        man_p.display().to_string(),
+        rust_real.display().to_string()
+    ])
+    .is_err());
 
-    // 2. qim-scenario signals exact identity & signal plan parity against morph_scenarios.py
+    // 2. Signal identity and geometry
     let rust_sig = tmp.join("rust_sig.json");
-    let py_sig = tmp.join("py_sig.json");
     let sig_res = qim_converge::qim_scenario(&[
         "signals".into(),
         city_p.display().to_string(),
@@ -106,28 +101,34 @@ fn c02_realize_and_scenarios_match_python_and_flow_rank_resolves_zero_flow_bridg
         rust_sig.display().to_string(),
     ])
     .unwrap();
-    let py_out = Command::new("python3")
-        .args([
-            root.join("tools/research/morph_scenarios.py").to_str().unwrap(),
-            "signals",
-            city_p.to_str().unwrap(),
-            man_p.to_str().unwrap(),
-            py_sig.to_str().unwrap(),
-        ])
-        .output()
-        .unwrap();
-    assert!(py_out.status.success(), "{}", String::from_utf8_lossy(&py_out.stderr));
-    let py_json: serde_json::Value = serde_json::from_slice(&py_out.stdout).unwrap();
-    assert_eq!(sig_res["new_identity"], py_json["new_identity"], "signals identity diverged from Python");
-    assert_eq!(sig_res["signalised_junctions"], py_json["signalised_junctions"]);
-    assert_eq!(sig_res["signalised_links"], py_json["signalised_links"]);
+    // Legacy identity preimage uses the exact source identity plus
+    // :signals+{"rule": "two-phase fixed-time at main junctions", "cycle_s": 60.0, "green_s": 27.5}
+    assert_eq!(
+        sig_res["new_identity"],
+        "7b2ac379510fc7400b257ee6ad0ac735cef1ed71817d1c1c1bed55d33bb61a17"
+    );
+    assert_eq!(sig_res["signalised_junctions"], 2);
+    assert_eq!(sig_res["signalised_links"], 7);
+    // J has N/S as its lead axis, E has horizontal as its lead. First
+    // SHA-256 octets of their names are 0x6d and 0xa9, on 24 phase slots.
+    let mut expected = manifest.clone();
+    for (link, offset) in [
+        (1, 32.5),
+        (3, 32.5),
+        (5, 2.5),
+        (7, 2.5),
+        (6, 2.5),
+        (11, 2.5),
+        (14, 32.5),
+    ] {
+        expected["static"]["signals"][link] = json!([60.0, 27.5, offset]);
+    }
+    expected["static"]["identity"] = sig_res["new_identity"].clone();
     let rm: serde_json::Value = serde_json::from_slice(&std::fs::read(&rust_sig).unwrap()).unwrap();
-    let pm: serde_json::Value = serde_json::from_slice(&std::fs::read(&py_sig).unwrap()).unwrap();
-    assert_eq!(rm["static"]["signals"], pm["static"]["signals"]);
+    assert_eq!(rm, expected);
 
-    // 3. qim-scenario closure distance-rank parity against morph_scenarios.py
+    // 3. Closure ranking by distance
     let rust_cl = tmp.join("rust_cl.json");
-    let py_cl = tmp.join("py_cl.json");
     let cl_res = qim_converge::qim_scenario(&[
         "closure".into(),
         city_p.display().to_string(),
@@ -139,23 +140,17 @@ fn c02_realize_and_scenarios_match_python_and_flow_rank_resolves_zero_flow_bridg
         "0".into(),
     ])
     .unwrap();
-    let py_out = Command::new("python3")
-        .args([
-            root.join("tools/research/morph_scenarios.py").to_str().unwrap(),
-            "closure",
-            city_p.to_str().unwrap(),
-            man_p.to_str().unwrap(),
-            py_cl.to_str().unwrap(),
-            "25200",
-            "36000",
-            "0",
-            "0",
-        ])
-        .output()
-        .unwrap();
-    assert!(py_out.status.success(), "{}", String::from_utf8_lossy(&py_out.stderr));
-    let py_cl_json: serde_json::Value = serde_json::from_slice(&py_out.stdout).unwrap();
-    assert_eq!(cl_res["new_identity"], py_cl_json["new_identity"]);
+    // Legacy identity preimage suffix is :windows+[[8, 25200.0, 36000.0, 0.0], [9, 25200.0, 36000.0, 0.0]]
+    assert_eq!(
+        cl_res["new_identity"],
+        "17ae3cb42c269380935192c32371cee74f0a519987ea7187d1022ce9682c674d"
+    );
+    let mut expected = manifest.clone();
+    expected["static"]["identity"] = cl_res["new_identity"].clone();
+    expected["static"]["windows"] = json!([[8, 25200., 36000., 0.], [9, 25200., 36000., 0.]]);
+    let closed: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&rust_cl).unwrap()).unwrap();
+    assert_eq!(closed, expected);
     assert_eq!(cl_res["bridges"], json!(["b_zero"])); // centroid distance picks zero-flow bridge!
 
     // 4. R02.3 --flow-receipt picks active b_main and computes east-bank 3-link storage cycle girth (60 cars)
@@ -165,7 +160,11 @@ fn c02_realize_and_scenarios_match_python_and_flow_rank_resolves_zero_flow_bridg
     // b_main is section index 3 -> links 6, 7
     entered[6] = 4200.0;
     entered[7] = 3800.0;
-    std::fs::write(&flow_rec, serde_json::to_vec(&json!({"cell_entered_end": entered})).unwrap()).unwrap();
+    std::fs::write(
+        &flow_rec,
+        serde_json::to_vec(&json!({"cell_entered_end": entered})).unwrap(),
+    )
+    .unwrap();
     let rust_flow_cl = tmp.join("rust_flow_cl.json");
     let fcl = qim_converge::qim_scenario(&[
         "closure".into(),

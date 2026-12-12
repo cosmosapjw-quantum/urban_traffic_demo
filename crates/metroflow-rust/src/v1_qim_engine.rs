@@ -28,6 +28,7 @@ use std::collections::{BTreeMap, BinaryHeap};
 
 #[path = "v1_qim_physics.rs"]
 mod physics;
+use crate::v1_road::v1_qim_road::queue_lock::Audit as QueueAudit;
 #[path = "v1_qim_event_pass.rs"]
 mod event_pass;
 #[path = "v1_qim_snapshot.rs"]
@@ -854,6 +855,7 @@ pub(crate) struct QimEngine<'a> {
     /// [boundary visits, road previews, committed prefix replays, zero settlements].
     clock_event_audit: [u64; 4],
     physics: Option<Box<physics::Observer>>,
+    queue_audit: Option<Box<QueueAudit>>,
 }
 
 impl<'a> QimEngine<'a> {
@@ -980,6 +982,7 @@ impl<'a> QimEngine<'a> {
             causal_event_lag: [EventLag::default(); 14],
             clock_event_audit: [0; 4],
             physics: None,
+            queue_audit: None,
         };
         s.integerize(&freight)?;
         Ok(s)
@@ -1909,6 +1912,7 @@ impl<'a> QimEngine<'a> {
                 add_tick_stats(&mut total, stats);
                 self.accept_road_output(output)?;
             }
+            if let Some(a) = self.queue_audit.as_mut() { a.sample(self.road, &self.road_state)?; }
             self.record_outer_tick(total, started, wall);
         }
         Ok(())
@@ -1932,6 +1936,7 @@ impl<'a> QimEngine<'a> {
             let offers = self.heap_offers(t, horizon, self.cfg.live_transfers)?;
             let (stats, output) = self.road_segment(self.dt, offers)?;
             self.accept_road_output(output)?;
+            if let Some(a) = self.queue_audit.as_mut() { a.sample(self.road, &self.road_state)?; }
             self.record_outer_tick(stats, started, wall);
         }
         Ok(())
@@ -2675,6 +2680,7 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
         q.attach_routing(router, cfg.routing.clone(), od_times)?;
     }
     q.physics = physics::Observer::from_env(q.road, &q.road_state, q.dt)?;
+    q.queue_audit = QueueAudit::open(q.dt)?;
     let init_s = init_started.elapsed().as_secs_f64();
     // Diagnostics for G4: METROFLOW_QIM_WATCH_UPSTREAM=<cell index>:<hops> records the load of
     // the cell and of the cells upstream of it on registered routes after every step.
@@ -2835,6 +2841,7 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
     report["max_node_iterations_per_step"] = serde_json::json!(q.series.iter().map(|r| r[6] as u64).max().unwrap_or(0));
     report["steps"] = serde_json::json!(q.series.len());
     report["step_s"] = serde_json::json!(dt);
+    if let Some(a) = q.queue_audit.as_ref() { a.finish(&report, &binding)?; }
     if let Some(audit) = q.physics.as_mut() { audit.finish(&binding, &report)?; }
     Ok(report)
 }
@@ -3111,6 +3118,7 @@ mod tests {
             integerization: serde_json::Value::Null, router: None, route: None, mm_seed: None, mm: None, sparse: None,
             offer_audit: [[0.;5];3], causal_event_lag: [EventLag::default();14], clock_event_audit: [0;4],
             physics: None,
+            queue_audit: None,
         }
     }
 

@@ -1,16 +1,13 @@
 use metroflow_control::qim_converge;
 use serde_json::json;
-use std::path::PathBuf;
-use std::process::Command;
 
 #[test]
-fn c03_day_summary_compare_and_link_volumes_match_python_exactly() {
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+fn c03_day_summary_and_link_volumes_use_independent_fixtures() {
     let tmp = std::env::temp_dir().join(format!("mf_c03_test_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&tmp);
     std::fs::create_dir_all(&tmp).unwrap();
 
-    // 1. qim-day-summary parity against morph_day_summary.py (including unfinished/NaN gridlock trip!)
+    // 1. Independent day summary (including unfinished/NaN gridlock trip!)
     let receipt = json!({
         "run_spec": "kinematic-wave",
         "manifest_sha256": "a".repeat(64),
@@ -48,7 +45,6 @@ id,leg,mode,orig_tag,final_tag,dep_switch,enroute_switches,release,offered,enter
     let reg_p = tmp.join("regime.json");
     let csv_p = tmp.join("dense.trips.csv");
     let rust_sum = tmp.join("rust_sum.json");
-    let py_sum = tmp.join("py_sum.json");
     std::fs::write(&rec_p, serde_json::to_vec(&receipt).unwrap()).unwrap();
     std::fs::write(&reg_p, serde_json::to_vec(&regime).unwrap()).unwrap();
     std::fs::write(&csv_p, trips_csv).unwrap();
@@ -60,35 +56,70 @@ id,leg,mode,orig_tag,final_tag,dep_switch,enroute_switches,release,offered,enter
         rust_sum.display().to_string(),
     ])
     .unwrap();
-    let py_out = Command::new("python3")
-        .args([
-            root.join("tools/research/morph_day_summary.py").to_str().unwrap(),
-            rec_p.to_str().unwrap(),
-            csv_p.to_str().unwrap(),
-            reg_p.to_str().unwrap(),
-            py_sum.to_str().unwrap(),
-        ])
-        .output()
-        .unwrap();
-    assert!(py_out.status.success(), "{}", String::from_utf8_lossy(&py_out.stderr));
+    // Hand-derived from the four outward rows. The fourth is still on the road.
     let rs: serde_json::Value = serde_json::from_slice(&std::fs::read(&rust_sum).unwrap()).unwrap();
-    let ps: serde_json::Value = serde_json::from_slice(&std::fs::read(&py_sum).unwrap()).unwrap();
-    assert_eq!(rs["cars_entering_per_5_min"], ps["cars_entering_per_5_min"]);
-    assert_eq!(rs["cars_leaving_per_5_min"], ps["cars_leaving_per_5_min"]);
-    assert_eq!(rs["cars_on_road_at_5_min_ends"], ps["cars_on_road_at_5_min_ends"]);
-    assert_eq!(rs["car_trips"]["road_time_histogram_30s"], ps["car_trips"]["road_time_histogram_30s"]);
-    assert_eq!(rs["car_trips"]["count"], ps["car_trips"]["count"]);
-    assert_eq!(rs["car_trips"]["unfinished"], ps["car_trips"]["unfinished"]);
-    assert_eq!(rs["car_trips"]["switched_at_departure"], ps["car_trips"]["switched_at_departure"]);
-    assert_eq!(rs["car_trips"]["switched_en_route"], ps["car_trips"]["switched_en_route"]);
-    for k in ["road_offer_to_exit_s", "release_to_completion_s", "delay_over_free_s", "road_time_over_free_time"] {
-        for stat in ["mean", "p50", "p90", "p95", "p99", "max"] {
-            let a = rs["car_trips"][k][stat].as_f64().unwrap();
-            let b = ps["car_trips"][k][stat].as_f64().unwrap();
-            assert!((a - b).abs() < 1e-12, "mismatch {k}.{stat}: {a} vs {b}");
+    assert_eq!(rs["cars_entering_per_5_min"], json!([3, 1, 0, 0, 0, 0]));
+    assert_eq!(rs["cars_leaving_per_5_min"], json!([1, 0, 1, 1, 0, 0]));
+    assert_eq!(rs["cars_on_road_at_5_min_ends"], json!([2, 3, 2, 1, 1, 1]));
+    let trips = &rs["car_trips"];
+    let mut bins = vec![0; 121];
+    for i in [4, 20, 30] {
+        bins[i] = 1;
+    }
+    assert_eq!(trips["road_time_histogram_30s"], json!(bins));
+    assert_eq!(trips["count"], 4);
+    assert_eq!(trips["unfinished"], 1);
+    // The historical ledger uses any scheduled door arrival following a
+    // physical road exit. Also distinguish observed completion by H.
+    let h_csv = tmp.join("horizon.csv");
+    let h_sum = tmp.join("horizon.json");
+    let shifted = trips_csv
+        .replace(",140.0,", ",1800.0,")
+        .replace(",970.0,", ",1800.5,");
+    std::fs::write(&h_csv, shifted).unwrap();
+    qim_converge::qim_day_summary(&[
+        rec_p.display().to_string(),
+        h_csv.display().to_string(),
+        reg_p.display().to_string(),
+        h_sum.display().to_string(),
+    ])
+    .unwrap();
+    let shifted: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(h_sum).unwrap()).unwrap();
+    assert_eq!(shifted["car_trips"]["unfinished"], 1);
+    assert_eq!(shifted["car_trips"]["scheduled_after_horizon"], 1);
+    assert_eq!(shifted["car_trips"]["unfinished_at_horizon"], 2);
+    assert_eq!(
+        shifted["cars_on_road_at_5_min_ends"],
+        rs["cars_on_road_at_5_min_ends"]
+    );
+    assert_eq!(trips["switched_at_departure"], 1);
+    assert_eq!(trips["switched_en_route"], 1);
+    // For exactly three ordered observations, the upper quantiles are
+    // convex combinations of the second and third values.
+    for (name, [a, b, c]) in [
+        ("road_offer_to_exit_s", [120., 600., 900.]),
+        ("release_to_completion_s", [130., 610., 920.]),
+        ("delay_over_free_s", [20., 400., 600.]),
+        ("road_time_over_free_time", [1.2, 3., 3.]),
+    ] {
+        let observed = &trips[name];
+        assert_eq!(observed["n"], 3);
+        for (stat, expected) in [
+            ("mean", (a + b + c) / 3.),
+            ("p50", b),
+            ("p90", (b + 4. * c) / 5.),
+            ("p95", (b + 9. * c) / 10.),
+            ("p99", (b + 49. * c) / 50.),
+            ("max", c),
+        ] {
+            let actual = observed[stat].as_f64().unwrap();
+            assert!(
+                (actual - expected).abs() < 1e-12,
+                "{name}.{stat}: {actual} vs {expected}"
+            );
         }
     }
-
     // 2. qim-realization-compare: differs ONLY in index columns (`leg`, `orig_tag`, `final_tag`) -> identical!
     let real_csv = trips_csv.replace(",10,0,1,1,", ",0,0,99,99,");
     std::fs::write(tmp.join("real.json"), serde_json::to_vec(&receipt).unwrap()).unwrap();
@@ -98,9 +129,32 @@ id,leg,mode,orig_tag,final_tag,dep_switch,enroute_switches,release,offered,enter
         tmp.join("real").display().to_string(),
     ])
     .unwrap();
-    assert!(ok && cmp_doc["trips_identical"] == true && cmp_doc["receipts_identical_on_compared_sections"] == true);
+    assert!(
+        ok && cmp_doc["trips_identical"] == true
+            && cmp_doc["receipts_identical_on_compared_sections"] == true
+    );
+    // Changing a physical field must fail the same comparison.
+    std::fs::write(
+        tmp.join("real.trips.csv"),
+        real_csv.replace("135.0", "136.0"),
+    )
+    .unwrap();
+    let (changed, ok) = qim_converge::qim_realization_compare(&[
+        tmp.join("dense").display().to_string(),
+        tmp.join("real").display().to_string(),
+    ])
+    .unwrap();
+    assert!(!ok);
+    assert_eq!(
+        changed["vehicle_trips"]["rows_differing_by_column"],
+        json!({"exit":1})
+    );
+    assert_eq!(
+        changed["vehicle_trips"]["largest_absolute_difference"]["exit"],
+        1.
+    );
 
-    // 3. qim-link-volumes parity against qim_link_volumes.py
+    // 3. Directed link volumes
     let city = json!({
         "roadmap": {
             "nodes": [{"id": "A", "xyz": [1.24, 2.36, 0.0]}, {"id": "B", "xyz": [10.0, 20.0, 0.0]}],
@@ -116,7 +170,6 @@ id,leg,mode,orig_tag,final_tag,dep_switch,enroute_switches,release,offered,enter
     let city_p = tmp.join("city.json");
     let man_p = tmp.join("man.json");
     let rust_vol = tmp.join("rust_vol.csv");
-    let py_vol = tmp.join("py_vol.csv");
     std::fs::write(&city_p, serde_json::to_vec(&city).unwrap()).unwrap();
     std::fs::write(&man_p, serde_json::to_vec(&man).unwrap()).unwrap();
     let vres = qim_converge::qim_link_volumes(&[
@@ -128,28 +181,35 @@ id,leg,mode,orig_tag,final_tag,dep_switch,enroute_switches,release,offered,enter
     .unwrap();
     assert_eq!(vres["links"], 2);
     assert_eq!(vres["total_entries"], 17.0);
-    let py_vout = Command::new("python3")
-        .args([
-            root.join("tools/research/qim_link_volumes.py").to_str().unwrap(),
-            city_p.to_str().unwrap(),
-            man_p.to_str().unwrap(),
-            rec_p.to_str().unwrap(),
-            py_vol.to_str().unwrap(),
-        ])
-        .output()
-        .unwrap();
-    assert!(py_vout.status.success(), "{}", String::from_utf8_lossy(&py_vout.stderr));
-    let rv_lines: Vec<String> = std::fs::read_to_string(&rust_vol).unwrap().lines().map(str::to_owned).collect();
-    let pv_lines: Vec<String> = std::fs::read_to_string(&py_vol).unwrap().lines().map(str::to_owned).collect();
-    assert_eq!(rv_lines.len(), pv_lines.len());
-    assert_eq!(rv_lines[0], pv_lines[0]);
-    // Verify identical link metadata & coordinates (numeric last column 12 vs 12.0 compared numerically)
-    for (a, b) in rv_lines[1..].iter().zip(pv_lines[1..].iter()) {
-        let ca: Vec<&str> = a.split(',').collect();
-        let cb: Vec<&str> = b.split(',').collect();
-        assert_eq!(ca[..8], cb[..8]);
-        assert!((ca[8].parse::<f64>().unwrap() - cb[8].parse::<f64>().unwrap()).abs() < 1e-12);
-    }
-
-    let _ = std::fs::remove_dir_all(&tmp);
+    let content = std::fs::read_to_string(&rust_vol).unwrap();
+    assert_eq!(
+        content.lines().collect::<Vec<_>>(),
+        [
+            "link,section,hierarchy,facility,x0,y0,x1,y1,entered_per_day",
+            "s0|0,s0,arterial,surface,1.2,2.4,10.0,20.0,12",
+            "s0|1,s0,arterial,surface,10.0,20.0,1.2,2.4,5",
+        ]
+    );
+    // Exact halfway ties must round to even. The section name requires
+    // both CSV quoting and escaping, regardless of the numeric columns.
+    let mut exotic = city.clone();
+    exotic["roadmap"]["nodes"][0]["xyz"] = json!([1.25, -1.25, 0.0]);
+    exotic["roadmap"]["sections"][0]["id"] = json!("s,\"quoted\"");
+    std::fs::write(&city_p, serde_json::to_vec(&exotic).unwrap()).unwrap();
+    qim_converge::qim_link_volumes(&[
+        city_p.display().to_string(),
+        man_p.display().to_string(),
+        rec_p.display().to_string(),
+        rust_vol.display().to_string(),
+    ])
+    .unwrap();
+    assert_eq!(
+        std::fs::read_to_string(&rust_vol)
+            .unwrap()
+            .lines()
+            .nth(1)
+            .unwrap(),
+        r#"s0|0,"s,""quoted""",arterial,surface,1.2,-1.2,10.0,20.0,12"#
+    );
+    let _ = std::fs::remove_dir_all(tmp);
 }

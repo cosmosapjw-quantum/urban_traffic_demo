@@ -197,7 +197,7 @@ fn py_float_str(x: f64) -> String {
     }
 }
 
-/// Native Rust equivalent of tools/research/qim_realize.py:
+/// Native realization behind the qim_realize.py compatibility entry point:
 /// Adds calendar.realization = "systematic_integer_v1" without altering factor tables or identities.
 pub fn qim_realize(args: &[String]) -> Result<Value> {
     require(args.len() == 2, "usage: metroflow qim-realize MANIFEST OUT")?;
@@ -349,7 +349,7 @@ fn min_storage_cycle_girth(
     })
 }
 
-/// Native Rust equivalent of tools/research/morph_scenarios.py (`signals` and `closure`),
+/// Native scenario builder for the morph_scenarios.py compatibility entry point (`signals` and `closure`),
 /// plus `--flow-receipt RECEIPT_JSON` active-flow bridge ranking & storage-cycle girth (`R02.3`).
 pub fn qim_scenario(args: &[String]) -> Result<Value> {
     require(
@@ -716,7 +716,7 @@ fn parse_csv_f64(s: &str) -> f64 {
     }
 }
 
-/// Native Rust single-pass streaming equivalent of tools/research/morph_day_summary.py.
+/// Streaming day summary behind the morph_day_summary.py compatibility entry point.
 pub fn qim_day_summary(args: &[String]) -> Result<Value> {
     require(
         args.len() == 4,
@@ -745,6 +745,7 @@ pub fn qim_day_summary(args: &[String]) -> Result<Value> {
     let mut ratio: Vec<f64> = Vec::new();
     let mut histogram = vec![0u64; 121];
     let (mut cars, mut switched_dep, mut switched_enr, mut unfinished) = (0u64, 0u64, 0u64, 0u64);
+    let mut scheduled_after_horizon = 0u64;
 
     let file = File::open(&args[1]).map_err(|e| format!("{}: {e}", args[1]))?;
     let mut reader = BufReader::with_capacity(1 << 16, file);
@@ -833,6 +834,8 @@ pub fn qim_day_summary(args: &[String]) -> Result<Value> {
             let idx = ((begin / 300.0).floor() as usize).min(slots - 1);
             entered[idx] += 1;
         }
+        // Keep the legacy scheduled-arrival statistics and count right censoring separately.
+        scheduled_after_horizon += u64::from(done > horizon);
         let lidx = ((out / 300.0).floor() as usize).min(slots - 1);
         left[lidx] += 1;
         let free = parse_csv_f64(field(c_free));
@@ -934,6 +937,8 @@ pub fn qim_day_summary(args: &[String]) -> Result<Value> {
         "car_trips": {
             "count": cars,
             "unfinished": unfinished,
+            "scheduled_after_horizon": scheduled_after_horizon,
+            "unfinished_at_horizon": unfinished + scheduled_after_horizon,
             "switched_at_departure": switched_dep,
             "switched_en_route": switched_enr,
             "road_offer_to_exit_s": road_stats,
@@ -1045,7 +1050,7 @@ fn compare_csv_tables(path_a: &Path, path_b: &Path) -> Result<Value> {
     }))
 }
 
-/// Native Rust equivalent of tools/research/qim_realization_compare.py.
+/// Native comparison behind the qim_realization_compare.py compatibility entry point.
 /// Returns `(result_json, trips_identical)` so CLI can exit 1 when trips differ.
 pub fn qim_realization_compare(args: &[String]) -> Result<(Value, bool)> {
     require(
@@ -1149,7 +1154,16 @@ pub fn qim_realization_compare(args: &[String]) -> Result<(Value, bool)> {
     Ok((doc, trips_identical))
 }
 
-/// Native Rust equivalent of tools/research/qim_link_volumes.py.
+/// Metadata may contain commas, quotes or newlines. Keep ordinary IDs borrowed.
+fn csv_metadata(field: &str) -> std::borrow::Cow<'_, str> {
+    if field.contains([',', '"', '\r', '\n']) {
+        format!("\"{}\"", field.replace('"', "\"\"")).into()
+    } else {
+        field.into()
+    }
+}
+
+/// Native volume export behind the qim_link_volumes.py compatibility entry point.
 pub fn qim_link_volumes(args: &[String]) -> Result<Value> {
     require(
         args.len() == 4,
@@ -1163,6 +1177,7 @@ pub fn qim_link_volumes(args: &[String]) -> Result<Value> {
     for n in city["roadmap"]["nodes"].as_array().ok_or("nodes")? {
         let id = n["id"].as_str().ok_or("node id")?.to_owned();
         let c = n["xyz"].as_array().ok_or("node xyz")?;
+        require(c.len() >= 2, "node xyz requires x and y")?;
         xy.insert(id, [c[0].as_f64().ok_or("x")?, c[1].as_f64().ok_or("y")?]);
     }
     let mut hier: HashMap<(String, String), (String, String, String)> = HashMap::new();
@@ -1212,15 +1227,16 @@ pub fn qim_link_volumes(args: &[String]) -> Result<Value> {
         if k == 0 || ent > max_e {
             max_e = ent;
         }
-        let r1 = |x: f64| (x * 10.0).round() / 10.0;
+        // One decimal directly from f64 avoids a second rounding after *10.
+        // Fixed-point display rounds exact halfway values to the even digit.
         writeln!(
             w,
-            "{link},{sec},{h},{fac},{},{},{},{},{}",
-            py_float_str(r1(p0[0])),
-            py_float_str(r1(p0[1])),
-            py_float_str(r1(p1[0])),
-            py_float_str(r1(p1[1])),
-            ent
+            "{},{},{},{},{:.1},{:.1},{:.1},{:.1},{}",
+            csv_metadata(link),
+            csv_metadata(sec),
+            csv_metadata(h),
+            csv_metadata(fac),
+            p0[0], p0[1], p1[0], p1[1], ent
         )
         .map_err(|e| e.to_string())?;
     }

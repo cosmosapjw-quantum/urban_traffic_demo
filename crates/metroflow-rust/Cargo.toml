@@ -242,3 +242,8 @@ required-features = ["native-cli"]
 name = "metroflow-adaptive-slow"
 path = "src/bin/metroflow-adaptive-slow.rs"
 required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-q08-matrix"
+path = "src/bin/metroflow-q08-matrix.rs"
+required-features = ["native-cli"]
