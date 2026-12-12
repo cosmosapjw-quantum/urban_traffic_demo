@@ -1,16 +1,9 @@
 use metroflow_control::qim_zones;
 use serde_json::json;
-use std::path::PathBuf;
-use std::process::Command;
 
 #[test]
-fn c04_zones_and_city_layer_match_python_frontend_exactly() {
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let tmp = std::env::temp_dir().join(format!("mf_c04_test_{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&tmp);
-    std::fs::create_dir_all(&tmp).unwrap();
-
-    // Two blocks joined across a local street (n1-n4) + a third block separated by an arterial (n2-n5)
+fn c04_zones_and_city_layer_match_independent_grid_geometry() {
+    // Two blocks joined across a local street (n1-n5) + a third block separated by an arterial (n2-n6)
     let city = json!({
         "schema": "metroflow_city_v1",
         "identity": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
@@ -53,28 +46,34 @@ fn c04_zones_and_city_layer_match_python_frontend_exactly() {
             {"id": 1, "class": "commercial", "band": 1, "donor_town": "es_madrid", "ring": [[205.0,-10.0],[310.0,-10.0],[310.0,110.0],[205.0,110.0]]}
         ]
     });
-    let city_p = tmp.join("city.json");
-    let rec_p = tmp.join("rec.json");
-    std::fs::write(&city_p, serde_json::to_vec(&city).unwrap()).unwrap();
-    std::fs::write(&rec_p, serde_json::to_vec(&receipt).unwrap()).unwrap();
-
-    let rust_zones = serde_json::Value::Array(qim_zones::city_zones_value(&city, Some(&receipt)).unwrap());
-    let py_code = format!(
-        "import json, sys; sys.path.insert(0, {:?}); from metroflow_frontend.zones import city_zones; print(json.dumps(city_zones(json.load(open({:?})), json.load(open({:?})))))",
-        root.join("frontend/src").to_str().unwrap(),
-        city_p.to_str().unwrap(),
-        rec_p.to_str().unwrap()
-    );
-    let py_out = Command::new("python3").args(["-c", &py_code]).output().unwrap();
-    assert!(py_out.status.success(), "{}", String::from_utf8_lossy(&py_out.stderr));
-    let py_zones: serde_json::Value = serde_json::from_slice(&py_out.stdout).unwrap();
-    assert_eq!(rust_zones, py_zones);
-
-    // Also verify pre-projected city_layer has expected blocks & segments with inverted Y
+    // Hand-counted 100 m squares. The west pair share an interior edge,
+    // so their boundary has six segments. Equal areas break ties by use name.
+    let west = json!({
+        "id":"Z1", "blocks":["b0","b1"], "area_m2":20000.0,
+        "mix":[["mixed",0.5],["residential",0.5]],
+        "residents":200,"jobs":60,"use":"mixed","label_xy":[100.0,50.0],
+        "outline":[["n0","n1"],["n0","n4"],["n1","n2"],["n2","n6"],["n4","n5"],["n5","n6"]],
+        "district":{"class":"residential","band":"inner","donor_town":"kr_seoul","receipt_zone":0}
+    });
+    let east = json!({
+        "id":"Z2","blocks":["b2"],"area_m2":10000.0,"mix":[["commercial",1.0]],
+        "residents":0,"jobs":150,"use":"commercial","label_xy":[250.0,50.0],
+        "outline":[["n2","n3"],["n2","n6"],["n3","n7"],["n6","n7"]],
+        "district":{"class":"commercial","band":"middle","donor_town":"es_madrid","receipt_zone":1}
+    });
+    let zones = qim_zones::city_zones_value(&city, Some(&receipt)).unwrap();
+    assert_eq!(zones, [west, east]);
+    let bare = qim_zones::city_zones_value(&city, None).unwrap();
+    assert_eq!(bare.len(), 2);
+    assert!(bare.iter().all(|z| z["district"].is_null()));
+    for field in ["identity", "schema"] {
+        let mut invalid = receipt.clone();
+        invalid[field] = json!("other");
+        assert!(qim_zones::city_zones_value(&city, Some(&invalid)).is_err());
+    }
     let layer = qim_zones::city_layer_value(&city, Some(&receipt)).unwrap();
     assert_eq!(layer["blocks"].as_array().unwrap().len(), 3);
     assert_eq!(layer["zones"].as_array().unwrap().len(), 2);
     assert_eq!(layer["zones"][0]["label_xy"], json!([100.0, -50.0]));
-
-    let _ = std::fs::remove_dir_all(&tmp);
+    assert_eq!(layer["zones"][1]["label_xy"], json!([250.0, -50.0]));
 }

@@ -155,6 +155,7 @@ pub(crate) struct Audit {
     prev: Vec<u32>,
     rows: Vec<Value>,
     cycles: Vec<Value>,
+    seen: Vec<bool>,
     elapsed: f64,
     scan: f64,
     walk: f64,
@@ -225,13 +226,15 @@ impl Audit {
             self.first.get_or_insert(s.t);
         }
         let nc = self.graph.cycles.len();
+        self.seen.resize(f.next.len(), false);
         let cyclic: usize = self.graph.cycles.iter().map(Vec::len).sum();
         // Only retain a cycle when first observed. Identical cycles can rotate.
         for c in &self.graph.cycles {
             let k = *c.iter().min().ok_or_else(|| val("empty cycle"))?;
-            if self.cycles.iter().any(|v| v["min_cell"] == k) {
+            if self.seen[k as usize] {
                 continue;
             }
+            self.seen[k as usize] = true;
             let edges: Vec<_> = c
                 .iter()
                 .map(|&v| {
@@ -267,5 +270,56 @@ impl Audit {
         out.write_all(v.to_string().as_bytes())
             .map_err(|e| val(&e.to_string()))?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod gate_tests {
+    use super::*;
+    #[test]
+    fn all_lanes_offsets_and_saturation() {
+        for n in 0..=67 {
+            for seed in [0u16, 1, 32766, 32767, 32768, 65534, 65535] {
+                let p: Vec<u16> = (0..n).map(|i| seed.wrapping_add(i as u16)).collect();
+                let a: Vec<u16> = (0..n)
+                    .map(|i| p[i].wrapping_add((i % 3) as u16).wrapping_sub(1))
+                    .collect();
+                let mut dst: Vec<_> = (0..n as u32).collect();
+                filter(&mut dst, &p, &a);
+                for i in 0..n {
+                    assert_eq!(dst[i], if p[i] > a[i] { i as u32 } else { NONE })
+                }
+            }
+        }
+    }
+    #[test]
+    fn strict_float_gate_agrees_with_packed_metres() {
+        for m in [0., 1., 4., 5., 10., 12., 65535., 100000.] {
+            for d in [-2e-9, -1e-9, -0.5e-9, 0., 1e-9] {
+                let a = (m + d as f64).max(0.) + QIM_SPACE_EPS;
+                for p in [1u16, 5, 10, 12, 65535] {
+                    assert_eq!(p > a as u16, p as f64 > a);
+                }
+            }
+        }
+    }
+    #[test]
+    fn counterexample_and_upstream_closure() {
+        let mut g = graph::Graph::default();
+        for (mut next, need, room, expected) in [
+            ([1, 0, 1], [5, 5, 5], [4, 0, 4], 6),
+            ([1, 0, 1], [5, 5, 5], [5, 0, 5], 0),
+            ([NONE, NONE, NONE], [0; 3], [0; 3], 0),
+        ] {
+            filter(&mut next, &need, &room);
+            g.solve(&next);
+            assert_eq!(
+                (0..3)
+                    .filter(|&i| g.locked(i))
+                    .map(|i| [2, 1, 3][i])
+                    .sum::<i32>(),
+                expected
+            );
+        }
     }
 }

@@ -1826,8 +1826,9 @@ impl V1Road {
         for i in 0..n {
             let c = &mut s.cells[i];
             let p = position[i];
-            for (idx, a) in c.queue.iter().enumerate().skip(p) {
-                let r = ready[i].get(idx).copied().unwrap_or(f64::INFINITY);
+            // Unready suffix has infinite ready offset. Its finite wait increment is exactly +0.
+            for (idx, a) in c.queue.iter().enumerate().take(ready[i].len()).skip(p) {
+                let r = ready[i][idx];
                 let k = self.qim_class(ext, a);
                 s.ledger[k][3] += a.mass * (dt - r).max(0.);
             }
