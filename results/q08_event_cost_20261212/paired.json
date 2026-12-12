@@ -1,0 +1,537 @@
+{
+  "coarse": {
+    "baseline": {
+      "executable_sha256": "f4cdf6aa5a2400df3bed39e56ae7f8d2c446e7c6cdef8c972813e1a89a8e29d8",
+      "inputs_sha256": "284e426a1225ae805ecafcee654342f9ab521db30122ae0cf418ae16caff86ab",
+      "peak_rss_bytes": 160710656,
+      "preview_workspace": {
+        "accepted": 306266,
+        "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+        "deep_clones": 1,
+        "evictions": 0,
+        "max_candidate_backing_bytes": 4715832,
+        "max_retained_backing_bytes": 4715832,
+        "refreshes": 370147,
+        "rejected": 63882,
+        "retained_backing_bytes": 4715464,
+        "retention_cap_bytes": 67108864,
+        "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+        "snapshots": 370148,
+        "state_header_bytes": 264,
+        "storage": "reuse"
+      },
+      "queue_audit_s": 0.05429990200000001,
+      "receipt": {
+        "group": "anchors",
+        "launch_sha256": "d5a38c1c7419c50b0966f0a17deff1a98f82f2ecd91847a9a2116e19a72925ad",
+        "locks_sha256": "232e191558c10fea5dd901620078c105e2508713c0aae76b49d0fae53ea67469",
+        "receipt_sha256": "3870a6029a8e4c8a4e9aa9b0a1d44b870d9743347ebcc4548c9f7754d05f5fb1",
+        "reference_digest_match": null,
+        "state_sha256": [
+          "c3964241d45347495119db9e9357a2127c908e6abd3f54af11b3b46623c7e79b",
+          "23c95e28776c62c07bbaa0f1e6840fae1d4509a4becfc7989ba151fefeeba4af",
+          "fc18211f780dff6943b15a97d413575c68b968f54f12bfe51bc91e54a3f87da5",
+          "e96dddd112cec0f520a3ec1896d12ea3abe988d1dee34f78be5a1594a4314e2e"
+        ],
+        "step_s": 1.25,
+        "wall_s": 925.828560896
+      },
+      "rusage_user_system_maxrss_kib": [
+        920.17,
+        1.36,
+        156944.0
+      ],
+      "timing_s": {
+        "final_check_encode": 0.013299502,
+        "original_registry_build": 1.187148655,
+        "qim_integerize": 0.577332134,
+        "simulation": 922.8772412539989
+      },
+      "wall_s": 925.828560896,
+      "work": {
+        "direct_steps": 0,
+        "replays": 63882,
+        "road_evaluations": 1174326,
+        "road_evaluations_saved_fraction": 0.0,
+        "skipped_settlements": 0,
+        "snapshots": 370148,
+        "snapshots_saved_fraction": 0.0,
+        "visits": 370148
+      }
+    },
+    "completed_by_mode": [
+      57226,
+      448,
+      6210
+    ],
+    "fast": {
+      "executable_sha256": "a0da7d51d4b50410edc8a0495dcad3ff2fc4beb388c80f4b124d6e2d7c90fcfe",
+      "inputs_sha256": "75c783b26e6c195b9f1b05e4e624a603a61dd7c6de5a95978d8d60db81512a4d",
+      "peak_rss_bytes": 160415744,
+      "preview_workspace": {
+        "accepted": 125580,
+        "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+        "deep_clones": 1,
+        "evictions": 0,
+        "max_candidate_backing_bytes": 4718840,
+        "max_retained_backing_bytes": 4718840,
+        "refreshes": 189461,
+        "rejected": 63882,
+        "retained_backing_bytes": 4711816,
+        "retention_cap_bytes": 67108864,
+        "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+        "snapshots": 189462,
+        "state_header_bytes": 264,
+        "storage": "reuse"
+      },
+      "queue_audit_s": 0.04302477900000001,
+      "receipt": {
+        "group": "anchors",
+        "launch_sha256": "f31a809ef75be0e4b4974a0b26e735148e8f79a55cd0a1f83b1a325ebeba69dd",
+        "locks_sha256": "ea4cbcc77702eebf29c24fe35356bd2321030f14f5134848406fe6acc7a53e30",
+        "receipt_sha256": "cebfead6b3669a312f662c02c64bf278a443fe72c65497e73c127f04889cfbaf",
+        "reference_digest_match": null,
+        "state_sha256": [
+          "c3964241d45347495119db9e9357a2127c908e6abd3f54af11b3b46623c7e79b",
+          "23c95e28776c62c07bbaa0f1e6840fae1d4509a4becfc7989ba151fefeeba4af",
+          "fc18211f780dff6943b15a97d413575c68b968f54f12bfe51bc91e54a3f87da5",
+          "e96dddd112cec0f520a3ec1896d12ea3abe988d1dee34f78be5a1594a4314e2e"
+        ],
+        "step_s": 1.25,
+        "wall_s": 693.164338146
+      },
+      "rusage_user_system_maxrss_kib": [
+        690.66,
+        1.12,
+        156656.0
+      ],
+      "timing_s": {
+        "final_check_encode": 0.009824621,
+        "original_registry_build": 1.130463756,
+        "qim_integerize": 0.569979489,
+        "simulation": 690.617690895017
+      },
+      "wall_s": 693.164338146,
+      "work": {
+        "direct_steps": 180686,
+        "replays": 63882,
+        "road_evaluations": 930281,
+        "road_evaluations_saved_fraction": 0.2078170797546848,
+        "skipped_settlements": 244045,
+        "snapshots": 189462,
+        "snapshots_saved_fraction": 0.4881452824275695,
+        "visits": 370148
+      }
+    },
+    "locked_end": 0,
+    "manifest_sha256": "844fa3b71d2347240312e8d1db6bd01b2ecbdb9548dfb082cbbcc68bd2928b4e",
+    "mm_sha256": "089424e4f66ab3e85a1d237666cce7b269513d426e3f65902b7e500c477e07ff",
+    "normalized_day_sha256": "fd2e3e2a9d9deb43d16a910aaf50959d6fcc3f70e549956ef2b9705758d61db9",
+    "normalized_locks_sha256": "8b176e3841fd5ec27d84e513744dfb192008a35a65d5a34e89aa00eea15dc55b",
+    "physical_report_equal": true,
+    "queue_samples_equal": 288,
+    "state_digests_equal": 4,
+    "transit": {
+      "completed": 26718,
+      "completion_of_requested": 0.8900066622251832,
+      "door_to_door_s": {
+        "max": 35249.17830392796,
+        "mean": 8668.123909858856,
+        "n": 26718,
+        "p50": 6334.232447959628,
+        "p90": 18505.97075197922,
+        "p95": 24074.460465599528,
+        "p99": 30623.53742562657
+      },
+      "in_transit": 0,
+      "not_released_yet": 0,
+      "persons_denied_at_least_once": 17597,
+      "persons_replanned": 862,
+      "realized_minus_planned_arrival_s": {
+        "max": 33568.089355419754,
+        "mean": 7426.1071385425275,
+        "n": 26718,
+        "p50": 5052.340315481255,
+        "p90": 17103.241400588726,
+        "p95": 22774.520843104336,
+        "p99": 28977.07930277039
+      },
+      "released": 28800,
+      "requested": 30020,
+      "returns_not_created": 1220,
+      "returns_not_created_outward_unfinished": 0,
+      "returns_of_unreachable_outward": 1220,
+      "rides_per_completed_trip": {
+        "max": 4.0,
+        "mean": 1.4632083239763456,
+        "n": 26718,
+        "p50": 1.0,
+        "p90": 2.0,
+        "p95": 3.0,
+        "p99": 4.0
+      },
+      "stranded": 862,
+      "stranded_by_reason": {
+        "no_itinerary_left": 862,
+        "replan_limit": 0
+      },
+      "supported": 27580,
+      "trips_created": 28800,
+      "unfinished": 862,
+      "unfinished_by_state": {
+        "on_board": 0,
+        "stranded_no_itinerary_left": 862,
+        "waiting_after_denial": 0,
+        "waiting_without_denial": 0,
+        "walking": 0
+      },
+      "unreachable": 2440,
+      "unreachable_decided": 1220,
+      "unreachable_reasons": {
+        "no_stop_within_access": 1220
+      },
+      "wait_incl_unfinished_s": {
+        "max": 33219.097797115,
+        "mean": 6452.8429595203625,
+        "n": 27580,
+        "p50": 3790.2075269521083,
+        "p90": 16157.65850935087,
+        "p95": 21581.092503000542,
+        "p99": 28781.87780609228
+      },
+      "wait_s": {
+        "max": 33219.097797115,
+        "mean": 6244.0291655509445,
+        "n": 26718,
+        "p50": 3549.2737954031472,
+        "p90": 16243.132753458758,
+        "p95": 21672.703531171355,
+        "p99": 28780.00840366499
+      },
+      "waiting": 0
+    },
+    "wall_ratio_baseline_over_fast": 1.3356552118250988
+  },
+  "fine": {
+    "baseline": {
+      "executable_sha256": "f4cdf6aa5a2400df3bed39e56ae7f8d2c446e7c6cdef8c972813e1a89a8e29d8",
+      "inputs_sha256": "d8d8326d02c96929f2dd2868f74d080714cb0a22fad0a64f96c1b11afbc1669c",
+      "peak_rss_bytes": 167854080,
+      "preview_workspace": {
+        "accepted": 375386,
+        "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+        "deep_clones": 1,
+        "evictions": 0,
+        "max_candidate_backing_bytes": 4715400,
+        "max_retained_backing_bytes": 4715400,
+        "refreshes": 439267,
+        "rejected": 63882,
+        "retained_backing_bytes": 4715400,
+        "retention_cap_bytes": 67108864,
+        "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+        "snapshots": 439268,
+        "state_header_bytes": 264,
+        "storage": "reuse"
+      },
+      "queue_audit_s": 0.05180038199999999,
+      "receipt": {
+        "group": "anchors",
+        "launch_sha256": "92c7a11f57b846d0fa963a7c97065b9037df98fa87edea8f21d418deba1ef69e",
+        "locks_sha256": "5a34408a275b5df7a56b8e34a7a91985e5134917da004a9e19392c0b9fe41085",
+        "receipt_sha256": "395bc02dfd4c45fdb6b36ed337e115dbc239433db370acfc8f918764ae5eb2f3",
+        "reference_digest_match": null,
+        "state_sha256": [
+          "cc3d8e989d8f2f790904d07f90b70376f657c4f29c72075c991ab547ee3f444c",
+          "f80bfedea20442a9963b344635430cc3cc30f1bfa14ce3104e95204d80b1fece",
+          "a0e5f0a73f073571cb301c4f673dde61900f43229bf9eafd5931da2690fd2721",
+          "f4cb027c6073d886be01bd3020a4b739877b7106f4f7124baf2986d409cf907e"
+        ],
+        "step_s": 0.625,
+        "wall_s": 1129.050425113
+      },
+      "rusage_user_system_maxrss_kib": [
+        1088.33,
+        1.52,
+        163920.0
+      ],
+      "timing_s": {
+        "final_check_encode": 0.010833733,
+        "original_registry_build": 1.148904872,
+        "qim_integerize": 0.562863894,
+        "simulation": 1094.038505253984
+      },
+      "wall_s": 1129.050425113,
+      "work": {
+        "direct_steps": 0,
+        "replays": 63882,
+        "road_evaluations": 1381686,
+        "road_evaluations_saved_fraction": 0.0,
+        "skipped_settlements": 0,
+        "snapshots": 439268,
+        "snapshots_saved_fraction": 0.0,
+        "visits": 439268
+      }
+    },
+    "completed_by_mode": [
+      57226,
+      448,
+      6210
+    ],
+    "fast": {
+      "executable_sha256": "a0da7d51d4b50410edc8a0495dcad3ff2fc4beb388c80f4b124d6e2d7c90fcfe",
+      "inputs_sha256": "3af9131ec868e32ce128230107e73e69048b6df4036d1943769f1e7513d7a1f5",
+      "peak_rss_bytes": 167944192,
+      "preview_workspace": {
+        "accepted": 139851,
+        "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+        "deep_clones": 1,
+        "evictions": 0,
+        "max_candidate_backing_bytes": 4717432,
+        "max_retained_backing_bytes": 4717432,
+        "refreshes": 203732,
+        "rejected": 63882,
+        "retained_backing_bytes": 4713224,
+        "retention_cap_bytes": 67108864,
+        "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+        "snapshots": 203733,
+        "state_header_bytes": 264,
+        "storage": "reuse"
+      },
+      "queue_audit_s": 0.044610725000000004,
+      "receipt": {
+        "group": "anchors",
+        "launch_sha256": "a73082184076c4e72e55562c3e0137e48c215b3f385375aa037478df2176dcf1",
+        "locks_sha256": "60fc8a69b857bea6bcbb98927018013612cd2c1c2b2ce7440eaa7ba7a921c877",
+        "receipt_sha256": "bc2a46079669b1c7f0d62e6c7facf4e07a4a3d4394a3fa5050cbed63ce43de49",
+        "reference_digest_match": null,
+        "state_sha256": [
+          "cc3d8e989d8f2f790904d07f90b70376f657c4f29c72075c991ab547ee3f444c",
+          "f80bfedea20442a9963b344635430cc3cc30f1bfa14ce3104e95204d80b1fece",
+          "a0e5f0a73f073571cb301c4f673dde61900f43229bf9eafd5931da2690fd2721",
+          "f4cb027c6073d886be01bd3020a4b739877b7106f4f7124baf2986d409cf907e"
+        ],
+        "step_s": 0.625,
+        "wall_s": 762.125303634
+      },
+      "rusage_user_system_maxrss_kib": [
+        759.05,
+        1.49,
+        164008.0
+      ],
+      "timing_s": {
+        "final_check_encode": 0.011652758,
+        "original_registry_build": 1.127795686,
+        "qim_integerize": 0.552936106,
+        "simulation": 759.4572604750018
+      },
+      "wall_s": 762.125303634,
+      "work": {
+        "direct_steps": 235535,
+        "replays": 63882,
+        "road_evaluations": 1068521,
+        "road_evaluations_saved_fraction": 0.2266542470575804,
+        "skipped_settlements": 313165,
+        "snapshots": 203733,
+        "snapshots_saved_fraction": 0.5361988581002941,
+        "visits": 439268
+      }
+    },
+    "locked_end": 0,
+    "manifest_sha256": "918a0b0a79b10ad6be58c7b26b5259615fc2c314e44f5e39de30c0eadfc2b0bf",
+    "mm_sha256": "ce2c4efe291cbff828fb8c2508511b04d8b7efe8377b1d07f1285905b83f7d01",
+    "normalized_day_sha256": "c9d195c3d13df5cfdb729bc70ce64e13737f16eaf1d70d05c12287cb96d0228e",
+    "normalized_locks_sha256": "6e983881dbfa3d887e6afeac0fba7400425f8e2c0c16571acf471bbba0799c16",
+    "physical_report_equal": true,
+    "queue_samples_equal": 288,
+    "state_digests_equal": 4,
+    "transit": {
+      "completed": 26718,
+      "completion_of_requested": 0.8900066622251832,
+      "door_to_door_s": {
+        "max": 35249.17830392796,
+        "mean": 8668.123909858856,
+        "n": 26718,
+        "p50": 6334.232447959628,
+        "p90": 18505.97075197922,
+        "p95": 24074.460465599528,
+        "p99": 30623.53742562657
+      },
+      "in_transit": 0,
+      "not_released_yet": 0,
+      "persons_denied_at_least_once": 17597,
+      "persons_replanned": 862,
+      "realized_minus_planned_arrival_s": {
+        "max": 33568.089355419754,
+        "mean": 7426.1071385425275,
+        "n": 26718,
+        "p50": 5052.340315481255,
+        "p90": 17103.241400588726,
+        "p95": 22774.520843104336,
+        "p99": 28977.07930277039
+      },
+      "released": 28800,
+      "requested": 30020,
+      "returns_not_created": 1220,
+      "returns_not_created_outward_unfinished": 0,
+      "returns_of_unreachable_outward": 1220,
+      "rides_per_completed_trip": {
+        "max": 4.0,
+        "mean": 1.4632083239763456,
+        "n": 26718,
+        "p50": 1.0,
+        "p90": 2.0,
+        "p95": 3.0,
+        "p99": 4.0
+      },
+      "stranded": 862,
+      "stranded_by_reason": {
+        "no_itinerary_left": 862,
+        "replan_limit": 0
+      },
+      "supported": 27580,
+      "trips_created": 28800,
+      "unfinished": 862,
+      "unfinished_by_state": {
+        "on_board": 0,
+        "stranded_no_itinerary_left": 862,
+        "waiting_after_denial": 0,
+        "waiting_without_denial": 0,
+        "walking": 0
+      },
+      "unreachable": 2440,
+      "unreachable_decided": 1220,
+      "unreachable_reasons": {
+        "no_stop_within_access": 1220
+      },
+      "wait_incl_unfinished_s": {
+        "max": 33219.097797115,
+        "mean": 6452.8429595203625,
+        "n": 27580,
+        "p50": 3790.2075269521083,
+        "p90": 16157.65850935087,
+        "p95": 21581.092503000542,
+        "p99": 28781.87780609228
+      },
+      "wait_s": {
+        "max": 33219.097797115,
+        "mean": 6244.0291655509445,
+        "n": 26718,
+        "p50": 3549.2737954031472,
+        "p90": 16243.132753458758,
+        "p95": 21672.703531171355,
+        "p99": 28780.00840366499
+      },
+      "waiting": 0
+    },
+    "wall_ratio_baseline_over_fast": 1.4814498609735318
+  },
+  "fresh_same_binary_control": false,
+  "reference_sha256": "ba5a411474d79e22cc2cf5de3caa4ae3b82897bfd066bae3be91820bdb703508",
+  "refinement": {
+    "curve": {
+      "cumulative_sinks": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          394.0,
+          2976.0,
+          3633.0,
+          3773.0,
+          17907.0,
+          29693.0,
+          31581.0,
+          38351.0,
+          39293.0,
+          41767.0,
+          42708.0,
+          51991.0,
+          61981.0,
+          63319.0,
+          63597.0,
+          63876.0,
+          63884.0,
+          63884.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          394.0,
+          2976.0,
+          3633.0,
+          3773.0,
+          17907.0,
+          29693.0,
+          31581.0,
+          38351.0,
+          39293.0,
+          41767.0,
+          42708.0,
+          51991.0,
+          61981.0,
+          63319.0,
+          63597.0,
+          63876.0,
+          63884.0,
+          63884.0
+        ]
+      ],
+      "denominator_full_day_vehicles": 63884.0,
+      "max_absolute_fraction": 0.0,
+      "passed": true,
+      "tolerance": 0.02
+    },
+    "means": {
+      "outward_release_to_completion": {
+        "counts": [
+          28613,
+          28613
+        ],
+        "difference_s": 0.0,
+        "means_s": [
+          7133.559499352978,
+          7133.559499352978
+        ],
+        "passed": true,
+        "tolerance_s": 142.67118998705956
+      },
+      "return_release_to_completion": {
+        "counts": [
+          28613,
+          28613
+        ],
+        "difference_s": 0.0,
+        "means_s": [
+          414.0425259062591,
+          414.0425259062591
+        ],
+        "passed": true,
+        "tolerance_s": 8.280850518125181
+      },
+      "road_offer_to_exit": {
+        "counts": [
+          57226,
+          57226
+        ],
+        "difference_s": 0.0,
+        "means_s": [
+          3564.107352216542,
+          3564.107352216542
+        ],
+        "passed": true,
+        "tolerance_s": 71.28214704433084
+      }
+    },
+    "passed": true
+  },
+  "refinement_equal": true,
+  "schema": "metroflow_event_cost_v1",
+  "scope": "One full day per grid and variant. Snapshot counts and backing capacities do not measure cumulative bytes copied. Single-run timings are descriptive."
+}
