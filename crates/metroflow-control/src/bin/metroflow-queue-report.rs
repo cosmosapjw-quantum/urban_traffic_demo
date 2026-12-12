@@ -21,7 +21,7 @@ fn check(l: &Value, road: u64) -> Result<Value> {
     let mut cells = BTreeSet::new();
     let mut vehicles = BTreeSet::new();
     let mut cycles = vec![];
-    let mut add = vec![(0usize, 0usize); 289];
+    let mut add = [(0usize, 0usize); 289];
     for c in rows(l, "cycles")? {
         let t = real(c, "first_sample_s")?;
         require(
@@ -106,7 +106,7 @@ fn check(l: &Value, road: u64) -> Result<Value> {
         json!({"first_sample_s":first,"cycles":cycles,"locked_vehicles":mass,"locked_cells":locked,"cyclic_cells":ne,"on_road":road,"audit_s":real(l,"audit_s")?,"scan_s":real(l,"scan_s")?,"graph_s":real(l,"graph_s")?}),
     )
 }
-fn one(dir: &Path, group: &str, step: f64) -> Result<(Value, Value)> {
+fn one(dir: &Path, group: &str, step: f64, old: &Path) -> Result<(Value, Value)> {
     let d = read_json(&dir.join("day.json"))?;
     let l = read_json(&dir.join("day.locks.json"))?;
     let s = read_json(&dir.join("summary.json"))?;
@@ -161,11 +161,64 @@ fn one(dir: &Path, group: &str, step: f64) -> Result<(Value, Value)> {
     }
     let v = &d["vehicles"];
     let mut x = check(&l, n(v, "on_road")?)?;
-    let pending = n(v, "pending_entry")?;
-    let completed = rows(v, "completed")?
+    let (cell, stem) = match (group == "gain300", step == 0.625) {
+        (false, false) => ("connected", "static"),
+        (false, true) => ("fine-standard", "static"),
+        (true, false) => ("gain300", "dynamic"),
+        (true, true) => ("fine-gain300", "dynamic"),
+    };
+    let source = old.join(cell);
+    let previous = source.join(format!("{stem}.json"));
+    let inventory = read_json(Path::new(
+        "results/q08_release_candidate_20261209/s3/inventory.json",
+    ))?;
+    let reference = &inventory["executions"][format!("{cell}/{stem}.execution.json")];
+    require(
+        reference == &inputs["reference"] && file_sha(&previous)? == reference["receipt_sha256"],
+        "old reference mismatch",
+    )?;
+    let day = read_json(&previous)?;
+    let manifest = source.join("closure0.manifest.sparse.json");
+    let raw = read_json(&manifest)?;
+    let frozen = &raw["static"];
+    let mut policy = day["run_spec"].as_str().ok_or("missing policy")?.to_owned();
+    if matches!(group, "causal" | "anchors") {
+        policy = policy.replace(";source=event;", ";source=causal;");
+    }
+    if group == "anchors" {
+        policy = policy.replace(";transfers=live;", ";transfers=live;clock=anchors;");
+    }
+    require(
+        policy == d["run_spec"]
+            && file_sha(&manifest)? == d["manifest_sha256"]
+            && day["manifest_sha256"] == d["manifest_sha256"]
+            && frozen["city_identity"] == b["city_identity"]
+            && frozen["identity"] == mid
+            && exec["args"] == inputs["argv"]
+            && exec["exit_code"] == 0
+            && inputs["step_s"] == step
+            && inputs["group"] == group
+            && day["integerization"] == d["integerization"]
+            && day["multimodal"]["input_identity"] == d["multimodal"]["input_identity"],
+        "policy or frozen manifest mismatch",
+    )?;
+    let hashes: Vec<_> = rows(&day, "state_digests")?
         .iter()
-        .map(|a| a.as_u64().ok_or("invalid completion"))
-        .sum::<std::result::Result<u64, _>>()?;
+        .map(|h| &h["sha256"])
+        .collect();
+    require(
+        json!(hashes) == inputs["reference_states"],
+        "historical digests mismatch",
+    )?;
+    for (idx, c) in rows(&l, "cycles")?.iter().enumerate() {
+        x["cycles"][idx]["static_relaxation"] = relax(c, frozen)?;
+    }
+    x["clock_event_audit"] = d["clock_event_audit"].clone();
+    let pending = n(v, "pending_entry")?;
+    let completed = rows(v, "completed")?.iter().try_fold(0u64, |s, a| {
+        s.checked_add(a.as_u64().ok_or("invalid completion")?)
+            .ok_or("completion overflow")
+    })?;
     require(
         completed
             .checked_add(pending)
@@ -191,20 +244,21 @@ fn one(dir: &Path, group: &str, step: f64) -> Result<(Value, Value)> {
 fn main() -> Result<()> {
     let a: Vec<_> = std::env::args().collect();
     require(
-        a.len() >= 3,
-        "usage: metroflow-queue-report RUN_ROOT GROUP...",
+        a.len() >= 4,
+        "usage: metroflow-queue-report RUN_ROOT OLD GROUP...",
     )?;
     let mut result = json!({});
     let mut ident = None;
-    for g in &a[2..] {
+    let old = Path::new(&a[2]);
+    for g in &a[3..] {
         require(
             matches!(g.as_str(), "base" | "gain300" | "causal" | "anchors")
                 && result.get(g).is_none(),
             "invalid group",
         )?;
         let dir = Path::new(&a[1]).join(format!("{g}-pair")).join(g);
-        let (c, x) = one(&dir.join("coarse"), g, 1.25)?;
-        let (f, y) = one(&dir.join("fine"), g, 0.625)?;
+        let (c, x) = one(&dir.join("coarse"), g, 1.25, old)?;
+        let (f, y) = one(&dir.join("fine"), g, 0.625, old)?;
         for item in [&x, &y] {
             let key = (&item["city_identity"], &item["executable_sha256"]);
             let current = json!(key);
@@ -220,4 +274,85 @@ fn main() -> Result<()> {
         serde_json::to_string_pretty(&result).map_err(|e| e.to_string())?
     );
     Ok(())
+}
+// At first detection only. No claim about service, signals or future locks.
+fn relax(c: &Value, frozen: &Value) -> Result<Value> {
+    let mut best = u64::MAX;
+    let mut targets = vec![];
+    for edge in rows(c, "edges")? {
+        let j = n(edge, "to")? as usize;
+        let cap = real(edge, "target_storage_m")?;
+        let occ = n(edge, "target_used_m")? as f64;
+        let need = n(edge, "required_m")? as f64;
+        require(
+            frozen["groups"][j][4].as_f64() == Some(cap),
+            "capacity differs from input",
+        )?;
+        let fits = |k: u64| ((cap + k as f64) - occ).max(0.) + 1e-9 >= need;
+        let (mut lo, mut hi) = (0u64, n(edge, "target_used_m")? + n(edge, "required_m")?);
+        require(!fits(lo) && fits(hi), "no bracket")?;
+        while hi - lo > 1 {
+            let mid = lo + (hi - lo) / 2;
+            if fits(mid) {
+                hi = mid;
+            } else {
+                lo = mid;
+            }
+        }
+        if hi < best {
+            best = hi;
+            targets.clear();
+        }
+        if hi == best {
+            targets.push(
+                json!({"cell":j,"link":frozen["link_ids"][j].as_str().ok_or("missing link")?}),
+            );
+        }
+    }
+    require(!targets.is_empty(), "no minimum")?;
+    Ok(json!({"integer_m":best,"tied_targets":targets}))
+}
+#[cfg(test)]
+mod adversarial {
+    use super::*;
+    #[test]
+    fn rejects_false_positives() {
+        let l: Value = serde_json::from_str(include_str!(
+            "../../../../results/q08_queue_research_20261212/base-fine.json"
+        ))
+        .unwrap();
+        assert!(check(&l, 11348).is_ok());
+        for (ptr, x) in [
+            ("/cycles/0/edges/0/target_used_m", json!(250)),
+            ("/cycles/0/edges/0/target_return_queue_empty", json!(false)),
+            ("/cycles/0/edges/0/to", json!(0)),
+            (
+                "/cycles/0/edges/1/vehicle",
+                l["cycles"][0]["edges"][0]["vehicle"].clone(),
+            ),
+            ("/cycles/0/first_sample_s", json!(39600.)),
+            ("/samples/287/t", json!(86399.)),
+            ("/samples/287/locked_vehicles", json!(11349)),
+            ("/samples/287/locked_cells", json!(0)),
+            ("/samples/287/locked_vehicles", json!(0)),
+            ("/first_sample_s", Value::Null),
+        ] {
+            let mut bad = l.clone();
+            *bad.pointer_mut(ptr).unwrap() = x;
+            assert!(check(&bad, 11348).is_err(), "accepted {ptr}");
+        }
+        let mut bad = l.clone();
+        bad["samples"].as_array_mut().unwrap().pop();
+        assert!(check(&bad, 11348).is_err());
+    }
+    #[test]
+    fn threshold_is_minimal_and_ties_are_retained() {
+        let c = json!({"edges":[{"to":0,"required_m":5,"target_storage_m":9.0,"target_used_m":5},{"to":1,"required_m":5,"target_storage_m":9.5,"target_used_m":5}]});
+        let mut m = json!({"groups":[[0,0,0,0,9.0],[0,0,0,0,9.5]],"link_ids":["a","b"]});
+        let a = relax(&c, &m).unwrap();
+        assert_eq!(a["integer_m"], 1);
+        assert_eq!(a["tied_targets"].as_array().unwrap().len(), 2);
+        m["groups"][0][4] = json!(8.9);
+        assert!(relax(&c, &m).is_err());
+    }
 }

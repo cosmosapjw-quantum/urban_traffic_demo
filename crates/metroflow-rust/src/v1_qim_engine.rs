@@ -2680,7 +2680,7 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
         q.attach_routing(router, cfg.routing.clone(), od_times)?;
     }
     q.physics = physics::Observer::from_env(q.road, &q.road_state, q.dt)?;
-    q.queue_audit = QueueAudit::open(q.dt)?;
+    q.queue_audit = QueueAudit::open(q.dt, end_s)?;
     let init_s = init_started.elapsed().as_secs_f64();
     // Diagnostics for G4: METROFLOW_QIM_WATCH_UPSTREAM=<cell index>:<hops> records the load of
     // the cell and of the cells upstream of it on registered routes after every step.

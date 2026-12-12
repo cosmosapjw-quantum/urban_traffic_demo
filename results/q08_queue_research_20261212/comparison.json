@@ -3,6 +3,7 @@
     "coarse": {
       "audit_s": 0.06250921899999999,
       "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
+      "clock_event_audit": null,
       "cycles": [],
       "cyclic_cells": 0,
       "executable_sha256": "f4cdf6aa5a2400df3bed39e56ae7f8d2c446e7c6cdef8c972813e1a89a8e29d8",
@@ -35,10 +36,24 @@
     "fine": {
       "audit_s": 0.07782061099999996,
       "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
+      "clock_event_audit": null,
       "cycles": [
         {
           "length": 23,
           "min_cell": 568,
+          "static_relaxation": {
+            "integer_m": 1,
+            "tied_targets": [
+              {
+                "cell": 1233,
+                "link": "s301-2149|1"
+              },
+              {
+                "cell": 1281,
+                "link": "s310-2320|1"
+              }
+            ]
+          },
           "time_s": 39900.0
         }
       ],
@@ -179,10 +194,24 @@
     "coarse": {
       "audit_s": 0.08161259099999998,
       "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
+      "clock_event_audit": null,
       "cycles": [
         {
           "length": 23,
           "min_cell": 568,
+          "static_relaxation": {
+            "integer_m": 1,
+            "tied_targets": [
+              {
+                "cell": 1233,
+                "link": "s301-2149|1"
+              },
+              {
+                "cell": 1281,
+                "link": "s310-2320|1"
+              }
+            ]
+          },
           "time_s": 39600.0
         }
       ],
@@ -217,10 +246,24 @@
     "fine": {
       "audit_s": 0.08509626000000002,
       "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
+      "clock_event_audit": null,
       "cycles": [
         {
           "length": 23,
           "min_cell": 568,
+          "static_relaxation": {
+            "integer_m": 1,
+            "tied_targets": [
+              {
+                "cell": 1233,
+                "link": "s301-2149|1"
+              },
+              {
+                "cell": 1281,
+                "link": "s310-2320|1"
+              }
+            ]
+          },
           "time_s": 39900.0
         }
       ],
@@ -361,6 +404,7 @@
     "coarse": {
       "audit_s": 0.05779926400000001,
       "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
+      "clock_event_audit": null,
       "cycles": [],
       "cyclic_cells": 0,
       "executable_sha256": "f4cdf6aa5a2400df3bed39e56ae7f8d2c446e7c6cdef8c972813e1a89a8e29d8",
@@ -393,15 +437,42 @@
     "fine": {
       "audit_s": 0.07323528800000002,
       "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
+      "clock_event_audit": null,
       "cycles": [
         {
           "length": 9,
           "min_cell": 373,
+          "static_relaxation": {
+            "integer_m": 1,
+            "tied_targets": [
+              {
+                "cell": 461,
+                "link": "s2148-2165|1"
+              },
+              {
+                "cell": 464,
+                "link": "s2148-2314|0"
+              }
+            ]
+          },
           "time_s": 37200.0
         },
         {
           "length": 9,
           "min_cell": 1330,
+          "static_relaxation": {
+            "integer_m": 1,
+            "tied_targets": [
+              {
+                "cell": 1333,
+                "link": "s411-4245|1"
+              },
+              {
+                "cell": 1330,
+                "link": "s411-4242|0"
+              }
+            ]
+          },
           "time_s": 37500.0
         }
       ],

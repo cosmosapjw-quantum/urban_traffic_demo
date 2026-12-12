@@ -163,10 +163,11 @@ pub(crate) struct Audit {
     first: Option<f64>,
 }
 impl Audit {
-    pub(crate) fn open(dt: f64) -> CoreResult<Option<Box<Self>>> {
+    pub(crate) fn open(dt: f64, end_s: f64) -> CoreResult<Option<Box<Self>>> {
         let Some(p) = std::env::var_os("METROFLOW_QIM_QUEUE_CERT") else {
             return Ok(None);
         };
+        sample_count(end_s)?;
         let file = PathBuf::from(p);
         if !file.is_absolute()
             || file.exists()
@@ -257,6 +258,14 @@ impl Audit {
         Ok(())
     }
     pub(crate) fn finish(&self, run: &Value, binding: &Value) -> CoreResult<()> {
+        let end = run["time_s"]
+            .as_f64()
+            .ok_or_else(|| val("missing horizon"))?;
+        if self.rows.len() != sample_count(end)?
+            || self.rows.last().and_then(|r| r["t"].as_f64()) != Some(end)
+        {
+            return Err(val("missing final queue sample"));
+        }
         let v = json!({"schema":"metroflow_queue_bound_v1","binding":binding,
             "digests":run["state_digests"].as_array().ok_or_else(||val("no state evidence"))?.iter().map(|v|v["sha256"].clone()).collect::<Vec<_>>(),
             "sample_s":300,"first_sample_s":self.first,"locked_end":self.last,
@@ -321,5 +330,30 @@ mod gate_tests {
                 expected
             );
         }
+    }
+}
+
+fn sample_count(s: f64) -> CoreResult<usize> {
+    if !s.is_finite() || s <= 0. || s % 300. != 0. || s / 300. >= usize::MAX as f64 {
+        return Err(val(
+            "queue observation horizon must be a positive multiple of 300 seconds",
+        ));
+    }
+    Ok((s / 300.) as usize)
+}
+
+#[cfg(test)]
+mod complete_horizon {
+    use super::*;
+    #[test]
+    fn no_stale_end_claim() {
+        for end in [0., 180., 450., -300., f64::NAN, f64::INFINITY] {
+            assert!(sample_count(end).is_err());
+        }
+        assert_eq!(sample_count(86400.).unwrap(), 288);
+        let mut q = Audit::default();
+        q.rows.push(json!({"t":300.}));
+        let err = q.finish(&json!({"time_s":600.}), &Value::Null).unwrap_err();
+        assert!(format!("{err:?}").contains("missing final queue sample"));
     }
 }
