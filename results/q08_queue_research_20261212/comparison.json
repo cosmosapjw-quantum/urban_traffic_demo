@@ -1,9 +1,223 @@
 {
+  "anchors": {
+    "coarse": {
+      "audit_s": 0.05429990200000001,
+      "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
+      "clock_event_audit": {
+        "boundary_visits": 370148,
+        "prefix_replays": 63882,
+        "preview_steps": 370148,
+        "scope": "whole run; actual event-driver work counters retained in checkpoint",
+        "zero_settlements": 740296
+      },
+      "completed_by_mode": [
+        57226,
+        448,
+        6210
+      ],
+      "cycles": [],
+      "cyclic_cells": 0,
+      "executable_sha256": "f4cdf6aa5a2400df3bed39e56ae7f8d2c446e7c6cdef8c972813e1a89a8e29d8",
+      "first_sample_s": null,
+      "graph_s": 0.008202865,
+      "locked_cells": 0,
+      "locked_vehicles": 0,
+      "on_road": 0,
+      "outward_unfinished": 0,
+      "peak_rss_bytes": 160710656,
+      "pending_entry": 0,
+      "receipt": {
+        "group": "anchors",
+        "launch_sha256": "d5a38c1c7419c50b0966f0a17deff1a98f82f2ecd91847a9a2116e19a72925ad",
+        "locks_sha256": "232e191558c10fea5dd901620078c105e2508713c0aae76b49d0fae53ea67469",
+        "receipt_sha256": "3870a6029a8e4c8a4e9aa9b0a1d44b870d9743347ebcc4548c9f7754d05f5fb1",
+        "reference_digest_match": null,
+        "state_sha256": [
+          "c3964241d45347495119db9e9357a2127c908e6abd3f54af11b3b46623c7e79b",
+          "23c95e28776c62c07bbaa0f1e6840fae1d4509a4becfc7989ba151fefeeba4af",
+          "fc18211f780dff6943b15a97d413575c68b968f54f12bfe51bc91e54a3f87da5",
+          "e96dddd112cec0f520a3ec1896d12ea3abe988d1dee34f78be5a1594a4314e2e"
+        ],
+        "step_s": 1.25,
+        "wall_s": 925.828560896
+      },
+      "road_segment_evaluations": 1174326,
+      "scan_s": 0.04044767200000001,
+      "transit_completed": 26718,
+      "transit_requested": 30020,
+      "transit_stranded": 862,
+      "transit_unfinished": 862,
+      "transit_unreachable": 2440
+    },
+    "fine": {
+      "audit_s": 0.05180038199999999,
+      "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
+      "clock_event_audit": {
+        "boundary_visits": 439268,
+        "prefix_replays": 63882,
+        "preview_steps": 439268,
+        "scope": "whole run; actual event-driver work counters retained in checkpoint",
+        "zero_settlements": 878536
+      },
+      "completed_by_mode": [
+        57226,
+        448,
+        6210
+      ],
+      "cycles": [],
+      "cyclic_cells": 0,
+      "executable_sha256": "f4cdf6aa5a2400df3bed39e56ae7f8d2c446e7c6cdef8c972813e1a89a8e29d8",
+      "first_sample_s": null,
+      "graph_s": 0.007501935000000003,
+      "locked_cells": 0,
+      "locked_vehicles": 0,
+      "on_road": 0,
+      "outward_unfinished": 0,
+      "peak_rss_bytes": 167854080,
+      "pending_entry": 0,
+      "receipt": {
+        "group": "anchors",
+        "launch_sha256": "92c7a11f57b846d0fa963a7c97065b9037df98fa87edea8f21d418deba1ef69e",
+        "locks_sha256": "5a34408a275b5df7a56b8e34a7a91985e5134917da004a9e19392c0b9fe41085",
+        "receipt_sha256": "395bc02dfd4c45fdb6b36ed337e115dbc239433db370acfc8f918764ae5eb2f3",
+        "reference_digest_match": null,
+        "state_sha256": [
+          "cc3d8e989d8f2f790904d07f90b70376f657c4f29c72075c991ab547ee3f444c",
+          "f80bfedea20442a9963b344635430cc3cc30f1bfa14ce3104e95204d80b1fece",
+          "a0e5f0a73f073571cb301c4f673dde61900f43229bf9eafd5931da2690fd2721",
+          "f4cb027c6073d886be01bd3020a4b739877b7106f4f7124baf2986d409cf907e"
+        ],
+        "step_s": 0.625,
+        "wall_s": 1129.050425113
+      },
+      "road_segment_evaluations": 1381686,
+      "scan_s": 0.03924751299999999,
+      "transit_completed": 26718,
+      "transit_requested": 30020,
+      "transit_stranded": 862,
+      "transit_unfinished": 862,
+      "transit_unreachable": 2440
+    },
+    "refinement": {
+      "curve": {
+        "cumulative_sinks": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            394.0,
+            2976.0,
+            3633.0,
+            3773.0,
+            17907.0,
+            29693.0,
+            31581.0,
+            38351.0,
+            39293.0,
+            41767.0,
+            42708.0,
+            51991.0,
+            61981.0,
+            63319.0,
+            63597.0,
+            63876.0,
+            63884.0,
+            63884.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            394.0,
+            2976.0,
+            3633.0,
+            3773.0,
+            17907.0,
+            29693.0,
+            31581.0,
+            38351.0,
+            39293.0,
+            41767.0,
+            42708.0,
+            51991.0,
+            61981.0,
+            63319.0,
+            63597.0,
+            63876.0,
+            63884.0,
+            63884.0
+          ]
+        ],
+        "denominator_full_day_vehicles": 63884.0,
+        "max_absolute_fraction": 0.0,
+        "passed": true,
+        "tolerance": 0.02
+      },
+      "means": {
+        "outward_release_to_completion": {
+          "counts": [
+            28613,
+            28613
+          ],
+          "difference_s": 0.0,
+          "means_s": [
+            7133.559499352978,
+            7133.559499352978
+          ],
+          "passed": true,
+          "tolerance_s": 142.67118998705956
+        },
+        "return_release_to_completion": {
+          "counts": [
+            28613,
+            28613
+          ],
+          "difference_s": 0.0,
+          "means_s": [
+            414.0425259062591,
+            414.0425259062591
+          ],
+          "passed": true,
+          "tolerance_s": 8.280850518125181
+        },
+        "road_offer_to_exit": {
+          "counts": [
+            57226,
+            57226
+          ],
+          "difference_s": 0.0,
+          "means_s": [
+            3564.107352216542,
+            3564.107352216542
+          ],
+          "passed": true,
+          "tolerance_s": 71.28214704433084
+        }
+      },
+      "passed": true
+    },
+    "road_stock_comparison": {
+      "different": 0,
+      "max_absolute_vehicles": 0,
+      "samples": 288
+    }
+  },
   "base": {
     "coarse": {
       "audit_s": 0.06250921899999999,
       "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
       "clock_event_audit": null,
+      "completed_by_mode": [
+        57226,
+        448,
+        6210
+      ],
       "cycles": [],
       "cyclic_cells": 0,
       "executable_sha256": "f4cdf6aa5a2400df3bed39e56ae7f8d2c446e7c6cdef8c972813e1a89a8e29d8",
@@ -31,12 +245,21 @@
         "wall_s": 53.598748931
       },
       "scan_s": 0.04618109899999998,
-      "transit_completed": 26659
+      "transit_completed": 26659,
+      "transit_requested": 30020,
+      "transit_stranded": 921,
+      "transit_unfinished": 921,
+      "transit_unreachable": 2440
     },
     "fine": {
       "audit_s": 0.07782061099999996,
       "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
       "clock_event_audit": null,
+      "completed_by_mode": [
+        21854,
+        2,
+        1511
+      ],
       "cycles": [
         {
           "length": 23,
@@ -83,7 +306,11 @@
         "wall_s": 116.923346545
       },
       "scan_s": 0.06129285699999995,
-      "transit_completed": 2867
+      "transit_completed": 2867,
+      "transit_requested": 30020,
+      "transit_stranded": 0,
+      "transit_unfinished": 24713,
+      "transit_unreachable": 2440
     },
     "refinement": {
       "curve": {
@@ -188,6 +415,11 @@
         }
       },
       "passed": false
+    },
+    "road_stock_comparison": {
+      "different": 194,
+      "max_absolute_vehicles": 11348,
+      "samples": 288
     }
   },
   "causal": {
@@ -195,6 +427,11 @@
       "audit_s": 0.08161259099999998,
       "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
       "clock_event_audit": null,
+      "completed_by_mode": [
+        19262,
+        2,
+        1322
+      ],
       "cycles": [
         {
           "length": 23,
@@ -241,12 +478,21 @@
         "wall_s": 77.757533818
       },
       "scan_s": 0.066525835,
-      "transit_completed": 2656
+      "transit_completed": 2656,
+      "transit_requested": 30020,
+      "transit_stranded": 0,
+      "transit_unfinished": 24924,
+      "transit_unreachable": 2440
     },
     "fine": {
       "audit_s": 0.08509626000000002,
       "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
       "clock_event_audit": null,
+      "completed_by_mode": [
+        21239,
+        2,
+        1511
+      ],
       "cycles": [
         {
           "length": 23,
@@ -293,7 +539,11 @@
         "wall_s": 150.748657217
       },
       "scan_s": 0.06950812,
-      "transit_completed": 2860
+      "transit_completed": 2860,
+      "transit_requested": 30020,
+      "transit_stranded": 0,
+      "transit_unfinished": 24720,
+      "transit_unreachable": 2440
     },
     "refinement": {
       "curve": {
@@ -398,6 +648,11 @@
         }
       },
       "passed": false
+    },
+    "road_stock_comparison": {
+      "different": 189,
+      "max_absolute_vehicles": 943,
+      "samples": 288
     }
   },
   "gain300": {
@@ -405,6 +660,11 @@
       "audit_s": 0.05779926400000001,
       "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
       "clock_event_audit": null,
+      "completed_by_mode": [
+        57226,
+        448,
+        6210
+      ],
       "cycles": [],
       "cyclic_cells": 0,
       "executable_sha256": "f4cdf6aa5a2400df3bed39e56ae7f8d2c446e7c6cdef8c972813e1a89a8e29d8",
@@ -432,12 +692,21 @@
         "wall_s": 66.603037678
       },
       "scan_s": 0.042689717999999995,
-      "transit_completed": 26803
+      "transit_completed": 26803,
+      "transit_requested": 30020,
+      "transit_stranded": 777,
+      "transit_unfinished": 777,
+      "transit_unreachable": 2440
     },
     "fine": {
       "audit_s": 0.07323528800000002,
       "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
       "clock_event_audit": null,
+      "completed_by_mode": [
+        30893,
+        156,
+        2647
+      ],
       "cycles": [
         {
           "length": 9,
@@ -502,7 +771,11 @@
         "wall_s": 146.413091938
       },
       "scan_s": 0.058346458000000004,
-      "transit_completed": 6083
+      "transit_completed": 6083,
+      "transit_requested": 30020,
+      "transit_stranded": 0,
+      "transit_unfinished": 21497,
+      "transit_unreachable": 2440
     },
     "refinement": {
       "curve": {
@@ -607,6 +880,11 @@
         }
       },
       "passed": false
+    },
+    "road_stock_comparison": {
+      "different": 213,
+      "max_absolute_vehicles": 12105,
+      "samples": 288
     }
   }
 }

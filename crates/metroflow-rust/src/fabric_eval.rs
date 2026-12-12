@@ -1257,9 +1257,9 @@ fn round_sig5(x: f64) -> f64 {
     if !x.is_finite() || x == 0.0 {
         return x;
     }
-    let exp = x.abs().log10().floor() as i32;
-    let factor = 10.0_f64.powi(4 - exp);
-    (x * factor).round() / factor
+    // Round the original binary value once to five significant decimal digits.
+    // Decimal scaling can introduce a second tie before rounding.
+    format!("{x:.4e}").parse().expect("valid scientific notation")
 }
 
 fn r4_value(v: Value) -> Value {
@@ -1781,4 +1781,13 @@ pub fn fabric_validate(
         "failed": failed,
         "families": Value::Object(summary_by_fam),
     }))
+}
+
+#[test]
+fn calibration_rounds_exact_halfway_decimals_to_even() {
+    assert_eq!(round_sig5(0.953125), 0.95312);
+    assert_eq!(round_sig5(0.046875), 0.046875);
+    assert_eq!(round_sig5(-0.140625), -0.14062);
+    assert_eq!(round_sig5(1.03125), 1.0312);
+    assert_eq!(round_sig5(1.09375), 1.0938);
 }

@@ -1979,6 +1979,9 @@ pub fn fabric_audit(city: &Value, label: Option<&str>) -> CoreResult<Value> {
         (q[1] - y0).atan2(q[0] - x0)
     };
 
+    // Equal minima retain the first junction seen in the section stream.
+    // Traverse chains in that order as well, including bridge interruptions.
+    let mut node_order = Vec::new();
     let mut arms: BTreeMap<String, Vec<f64>> = BTreeMap::new();
     let mut degree: HashMap<String, usize> = HashMap::new();
     let mut inc: BTreeMap<String, Vec<usize>> = BTreeMap::new();
@@ -1994,8 +1997,10 @@ pub fn fabric_audit(city: &Value, label: Option<&str>) -> CoreResult<Value> {
             let pa = p.as_array().ok_or_else(|| bad("point"))?;
             pts.push([pa[0].as_f64().unwrap_or(0.0), pa[1].as_f64().unwrap_or(0.0)]);
         }
+        if !arms.contains_key(&start) { node_order.push(start.clone()); }
         arms.entry(start.clone()).or_default().push(direction(&pts));
         let rev: Vec<[f64; 2]> = pts.iter().copied().rev().collect();
+        if !arms.contains_key(&end) { node_order.push(end.clone()); }
         arms.entry(end.clone()).or_default().push(direction(&rev));
         *degree.entry(start.clone()).or_insert(0) += 1;
         *degree.entry(end.clone()).or_insert(0) += 1;
@@ -2006,7 +2011,8 @@ pub fn fabric_audit(city: &Value, label: Option<&str>) -> CoreResult<Value> {
 
     let (mut smallest, mut under30, mut under20) = (180.0_f64, 0usize, 0usize);
     let mut worst: Option<String> = None;
-    for (n, a) in &arms {
+    for n in &node_order {
+        let a = &arms[n];
         if a.len() < 2 {
             continue;
         }
@@ -2061,7 +2067,8 @@ pub fn fabric_audit(city: &Value, label: Option<&str>) -> CoreResult<Value> {
 
     let mut seen = vec![false; sections.len()];
     let mut longest = 0.0_f64;
-    for (n, ks) in &inc {
+    for n in &node_order {
+        let ks = &inc[n];
         if ks.len() == 2 {
             continue;
         }
@@ -2101,8 +2108,8 @@ pub fn fabric_audit(city: &Value, label: Option<&str>) -> CoreResult<Value> {
 
     let ident = city["identity"].as_str().unwrap_or("");
     let lbl = label.unwrap_or_else(|| &ident[..ident.len().min(16)]);
-    let round2 = |x: f64| (x * 100.0).round() / 100.0;
-    let round1 = |x: f64| (x * 10.0).round() / 10.0;
+    let round2 = |x: f64| format!("{x:.2}").parse::<f64>().unwrap();
+    let round1 = |x: f64| format!("{x:.1}").parse::<f64>().unwrap();
     Ok(json!({
         "label": lbl,
         "identity": ident,

@@ -214,6 +214,9 @@ fn one(dir: &Path, group: &str, step: f64, old: &Path) -> Result<(Value, Value)>
         x["cycles"][idx]["static_relaxation"] = relax(c, frozen)?;
     }
     x["clock_event_audit"] = d["clock_event_audit"].clone();
+    if group == "anchors" {
+        x["road_segment_evaluations"] = json!(event_cost(&d["clock_event_audit"])?);
+    }
     let pending = n(v, "pending_entry")?;
     let completed = rows(v, "completed")?.iter().try_fold(0u64, |s, a| {
         s.checked_add(a.as_u64().ok_or("invalid completion")?)
@@ -235,14 +238,24 @@ fn one(dir: &Path, group: &str, step: f64, old: &Path) -> Result<(Value, Value)>
     x["outward_unfinished"] = json!(trips - cars);
     x["pending_entry"] = json!(pending);
     x["transit_completed"] = d["multimodal"]["by_mode"]["transit"]["completed"].clone();
+    let pt = &d["multimodal"]["by_mode"]["transit"];
+    for k in ["requested", "unreachable", "unfinished", "stranded"] {
+        x[format!("transit_{k}")] = json!(n(pt, k)?);
+    }
+    x["completed_by_mode"] = v["completed"].clone();
     x["peak_rss_bytes"] = d["peak_rss_bytes"].clone();
     x["receipt"] = s;
     x["city_identity"] = b["city_identity"].clone();
     x["executable_sha256"] = d["executable_sha256"].clone();
     Ok((d, x))
 }
+#[path = "queue_report/trials.rs"]
+mod trials;
 fn main() -> Result<()> {
     let a: Vec<_> = std::env::args().collect();
+    if a.get(1).is_some_and(|arg| arg == "--trials") {
+        return trials::evaluate(&a);
+    }
     require(
         a.len() >= 4,
         "usage: metroflow-queue-report RUN_ROOT OLD GROUP...",
@@ -268,6 +281,14 @@ fn main() -> Result<()> {
             )?;
         }
         result[g] = json!({"coarse":x,"fine":y,"refinement":refinement(&c,&f,63884.,24)?});
+        let u = read_json(&dir.join("coarse/day.locks.json"))?;
+        let v = read_json(&dir.join("fine/day.locks.json"))?;
+        let diffs = rows(&u, "samples")?
+            .iter()
+            .zip(rows(&v, "samples")?)
+            .map(|(a, b)| Ok(n(a, "on_road")?.abs_diff(n(b, "on_road")?)))
+            .collect::<Result<Vec<_>>>()?;
+        result[g]["road_stock_comparison"] = json!({"samples":diffs.len(),"different":diffs.iter().filter(|x|**x!=0).count(),"max_absolute_vehicles":diffs.iter().max()});
     }
     println!(
         "{}",
@@ -355,4 +376,31 @@ mod adversarial {
         m["groups"][0][4] = json!(8.9);
         assert!(relax(&c, &m).is_err());
     }
+}
+
+fn event_cost(a: &Value) -> Result<u64> {
+    let visits = n(a, "boundary_visits")?;
+    let replays = n(a, "prefix_replays")?;
+    require(
+        visits > 0
+            && n(a, "preview_steps")? == visits
+            && Some(n(a, "zero_settlements")?) == visits.checked_mul(2)
+            && replays <= visits,
+        "inconsistent event work",
+    )?;
+    visits
+        .checked_mul(3)
+        .and_then(|v| v.checked_add(replays))
+        .ok_or_else(|| "event count overflow".into())
+}
+#[test]
+fn each_event_settles_twice_and_previews_once() {
+    let mut a =
+        json!({"boundary_visits":4,"preview_steps":4,"zero_settlements":8,"prefix_replays":3});
+    assert_eq!(event_cost(&a).unwrap(), 15);
+    a["prefix_replays"] = json!(5);
+    assert!(event_cost(&a).is_err());
+    a["prefix_replays"] = json!(0);
+    a["zero_settlements"] = json!(7);
+    assert!(event_cost(&a).is_err());
 }

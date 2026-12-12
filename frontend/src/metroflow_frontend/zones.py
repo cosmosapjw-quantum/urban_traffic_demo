@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -17,6 +18,13 @@ def city_zones(city, receipt=None):
         str((Path(directory).expanduser() / "metroflow").resolve())
         if directory else "metroflow"
     )
+    if not directory and not os.environ.get("METROFLOW_CONTROL") and not shutil.which("metroflow"):
+        target = Path(os.environ.get("CARGO_TARGET_DIR", Path(__file__).resolve().parents[3] / "target"))
+        for profile in ("release", "debug"):
+            candidate = target / profile / "metroflow"
+            if candidate.is_file():
+                executable = str(candidate.resolve())
+                break
     with TemporaryDirectory(prefix="metroflow-zones-") as tmp:
         command = [executable, "qim-zones"]
         for name, payload in (("city", city), ("receipt", receipt)):
