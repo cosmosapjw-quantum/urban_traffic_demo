@@ -35,8 +35,35 @@ impl PreviewStorage {
     }
 }
 
+fn cell_dynamic_bytes(cell: &QimCell) -> u64 {
+    (cell.queue.len() as u64)
+        .saturating_mul(size_of::<QimAtom>() as u64)
+        .saturating_add((cell.pending.len() as u64).saturating_mul(size_of::<QimAtom>() as u64))
+        .saturating_add((cell.holes.len() as u64).saturating_mul(size_of::<(f64, f64)>() as u64))
+}
+
+fn state_fixed_copy_bytes(source: &QimRoadState) -> u64 {
+    let adaptive = source.adaptive_free.as_ref().map_or(0u64, |m| {
+        (m.len() as u64).saturating_mul((size_of::<u32>() + size_of::<[f64; 3]>()) as u64)
+    });
+    (size_of::<QimRoadState>() as u64)
+        .saturating_add((source.up_node.len() as u64).saturating_mul(size_of::<usize>() as u64))
+        .saturating_add((source.ledger.len() as u64).saturating_mul(size_of::<[f64; 5]>() as u64))
+        .saturating_add((source.cells.len() as u64).saturating_mul(size_of::<QimCell>() as u64))
+        .saturating_add(adaptive)
+}
+
+/// Semantic payload bytes copied by one road-state snapshot.
+pub(super) fn semantic_copy_bytes(source: &QimRoadState) -> u64 {
+    let mut bytes = state_fixed_copy_bytes(source);
+    for cell in &source.cells {
+        bytes = bytes.saturating_add(cell_dynamic_bytes(cell));
+    }
+    bytes
+}
+
 /// Use an exhaustive pattern so adding a field to QimCell requires updating this copy.
-fn refresh_cell(target: &mut QimCell, source: &QimCell) {
+fn refresh_cell(target: &mut QimCell, source: &QimCell) -> u64 {
     let QimCell {
         x, speed, latent, counters, queue, credit, head_start, pending, pending_credit,
         head_claim, pending_claim, holes, debt, debt_epoch, debt_to, src_share,
@@ -61,10 +88,11 @@ fn refresh_cell(target: &mut QimCell, source: &QimCell) {
     target.src_debt = *src_debt;
     target.src_debt_epoch = *src_debt_epoch;
     target.share = *share;
+    cell_dynamic_bytes(source)
 }
 
 /// Each parallel operation reads one immutable cell and writes one distinct target cell.
-pub(super) fn refresh_state(target: &mut QimRoadState, source: &QimRoadState, parallel: bool) {
+pub(super) fn refresh_state(target: &mut QimRoadState, source: &QimRoadState, parallel: bool) -> u64 {
     let QimRoadState {
         law, admission, wave_speed, scale, extra_routes, holes_event, source_event,
         fair_merge, admit_offer, wait_from_offer, source_weighted, source_causal,
@@ -94,17 +122,25 @@ pub(super) fn refresh_state(target: &mut QimRoadState, source: &QimRoadState, pa
     target.ledger.clone_from(ledger);
 
     let common = target.cells.len().min(cells.len());
-    if parallel {
-        target.cells[..common].par_iter_mut().zip_eq(cells[..common].par_iter())
-            .for_each(|(to, from)| refresh_cell(to, from));
+    let mut dyn_bytes = if parallel {
+        target.cells[..common]
+            .par_iter_mut()
+            .zip_eq(cells[..common].par_iter())
+            .map(|(to, from)| refresh_cell(to, from))
+            .reduce(|| 0u64, u64::saturating_add)
     } else {
-        for (to, from) in target.cells[..common].iter_mut().zip(&cells[..common]) {
-            refresh_cell(to, from);
-        }
-    }
+        target.cells[..common]
+            .iter_mut()
+            .zip(&cells[..common])
+            .fold(0u64, |acc, (to, from)| acc.saturating_add(refresh_cell(to, from)))
+    };
     target.cells.truncate(cells.len());
     // Existing cells retain their nested buffers; only genuinely appended cells are cloned.
+    for cell in &cells[common..] {
+        dyn_bytes = dyn_bytes.saturating_add(cell_dynamic_bytes(cell));
+    }
     target.cells.extend(cells[common..].iter().cloned());
+    state_fixed_copy_bytes(source).saturating_add(dyn_bytes)
 }
 
 fn add_capacity(bytes: usize, capacity: usize, width: usize) -> usize {
@@ -145,6 +181,7 @@ pub(super) struct PreviewWorkspace {
     accepted: u64,
     rejected: u64,
     evictions: u64,
+    copied_bytes: u64,
     max_candidate_backing_bytes: usize,
     max_retained_backing_bytes: usize,
 }
@@ -154,8 +191,12 @@ impl PreviewWorkspace {
         Self {
             mode, retained: None, cap_bytes: RETENTION_CAP_BYTES,
             snapshots: 0, deep_clones: 0, refreshes: 0, accepted: 0, rejected: 0,
-            evictions: 0, max_candidate_backing_bytes: 0, max_retained_backing_bytes: 0,
+            evictions: 0, copied_bytes: 0, max_candidate_backing_bytes: 0, max_retained_backing_bytes: 0,
         }
+    }
+
+    pub(super) fn snapshots(&self) -> u64 {
+        self.snapshots
     }
 
     pub(super) fn from_env() -> CoreResult<Self> {
@@ -173,11 +214,13 @@ impl PreviewWorkspace {
         self.snapshots = self.snapshots.saturating_add(1);
         if self.mode != PreviewStorage::Clone {
             if let Some(mut state) = self.retained.take() {
-                refresh_state(&mut state, source, self.mode == PreviewStorage::Parallel);
+                let copied = refresh_state(&mut state, source, self.mode == PreviewStorage::Parallel);
+                self.copied_bytes = self.copied_bytes.saturating_add(copied);
                 self.refreshes = self.refreshes.saturating_add(1);
                 return state;
             }
         }
+        self.copied_bytes = self.copied_bytes.saturating_add(semantic_copy_bytes(source));
         self.deep_clones = self.deep_clones.saturating_add(1);
         source.clone()
     }
@@ -220,7 +263,8 @@ impl PreviewWorkspace {
             "max_candidate_backing_bytes": self.max_candidate_backing_bytes,
             "snapshots": self.snapshots, "deep_clones": self.deep_clones,
             "refreshes": self.refreshes, "accepted": self.accepted, "rejected": self.rejected,
-            "evictions": self.evictions,
+            "evictions": self.evictions, "copied_bytes": self.copied_bytes,
+            "copied_bytes_accounting": "cumulative semantic payload bytes copied across all snapshots (QimRoadState header, up_node, ledger, QimCell array, and live queue/pending/holes/adaptive_free elements; excludes shared extra_routes Arc refcount, unused VecDeque ring capacity, and allocator metadata)",
             "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
         })
     }
@@ -561,6 +605,34 @@ mod tests {
         assert_eq!(PreviewStorage::parse("reuse").unwrap(), PreviewStorage::Reuse);
         assert_eq!(PreviewStorage::parse("parallel").unwrap(), PreviewStorage::Parallel);
         for token in ["", "auto", "REUSE", "reuse "] { assert!(PreviewStorage::parse(token).is_err()); }
+    }
+
+    #[test]
+    fn copied_bytes_matches_semantic_payload_across_modes_and_sessions() {
+        let s1 = state(5, 11, 4.);
+        let s2 = state(8, 7, 2.);
+        let expected_each = semantic_copy_bytes(&s1) + semantic_copy_bytes(&s2);
+        assert!(expected_each > 0);
+        for mode in [PreviewStorage::Clone, PreviewStorage::Reuse, PreviewStorage::Parallel] {
+            let mut w = PreviewWorkspace::new(mode);
+            assert_eq!(w.report()["copied_bytes"], 0);
+            let c1 = w.snapshot(&s1);
+            w.recycle(c1, true);
+            let c2 = w.snapshot(&s2);
+            w.recycle(c2, false);
+            assert_eq!(w.report()["copied_bytes"].as_u64().unwrap(), expected_each);
+        }
+        let mut a = PreviewWorkspace::new(PreviewStorage::Reuse);
+        let mut b = PreviewWorkspace::new(PreviewStorage::Reuse);
+        let ca = a.snapshot(&s1);
+        a.recycle(ca, true);
+        let cb = b.snapshot(&s2);
+        b.recycle(cb, false);
+        assert_eq!(
+            a.report()["copied_bytes"].as_u64().unwrap()
+                + b.report()["copied_bytes"].as_u64().unwrap(),
+            expected_each
+        );
     }
 
     #[test]

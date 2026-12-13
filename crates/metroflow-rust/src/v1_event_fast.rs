@@ -4,6 +4,8 @@ use super::{QimAdmission, QimEngine, QimTickStats};
 #[derive(Clone, Copy, Default)]
 pub(super) struct Work {
     pub(super) enabled: bool,
+    pub(super) start_visits: u64,
+    pub(super) start_replays: u64,
     pub(super) skipped: u64,
     pub(super) direct: u64,
     pub(super) snapshots: u64,
@@ -23,7 +25,7 @@ impl Work {
 
 impl QimEngine<'_> {
     pub(super) fn enable_event_fast(&mut self) -> bool {
-        self.event_fast.enabled = self.cfg.clock_events
+        let ok = self.cfg.clock_events
             && self.cfg.clock_anchors
             && self.cfg.source_causal
             && self.cfg.admit_offer
@@ -34,14 +36,27 @@ impl QimEngine<'_> {
             && !self.routing_active()
             && self.road_state.adaptive_free.is_none()
             && !self.ablate_c08
-            && self.clock_event_audit == [0; 4];
-        self.event_fast.enabled
+            && self.series.is_empty()
+            && self.preview_workspace.snapshots() == 0
+            && self.event_fast.evaluations == 0
+            && self.clock_event_audit[0] == self.clock_event_audit[1]
+            && self.clock_event_audit[3] == 2 * self.clock_event_audit[0]
+            && self.clock_event_audit[2] <= self.clock_event_audit[0];
+        if !ok {
+            return false;
+        }
+        self.event_fast.enabled = true;
+        self.event_fast.start_visits = self.clock_event_audit[0];
+        self.event_fast.start_replays = self.clock_event_audit[2];
+        true
     }
 
     pub(super) fn report_work(&self, report: &mut serde_json::Value) {
         let w = self.event_fast;
         if w.enabled {
-            let [v, _, r, _] = self.clock_event_audit;
+            let [v_cum, _, r_cum, _] = self.clock_event_audit;
+            let v = v_cum.checked_sub(w.start_visits).expect("monotone visits");
+            let r = r_cum.checked_sub(w.start_replays).expect("monotone replays");
             report["clock_event_audit"]["scope"] =
                 "logical event-clock operations retained in checkpoint".into();
             report["event_work"] = serde_json::json!({

@@ -2940,13 +2940,26 @@ pub fn qim_save_state(manifest: serde_json::Value, at_s: f64, law: &str, path: &
     if let Some(router) = router {
         q.attach_routing(router, cfg.routing.clone(), Vec::new())?;
     }
+    if std::env::var_os("METROFLOW_QIM_EVENT_FAST").as_deref() == Some(std::ffi::OsStr::new("1")) {
+        q.enable_event_fast();
+    }
     let mut wall = 0.;
     q.advance(at_s, &mut wall)?;
     q.check()?;
     let bytes = q.encode();
     std::fs::write(path, &bytes).map_err(|e| bad(e.to_string()))?;
-    Ok(serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes), "simulation_s": wall,
-        "run_spec": cfg.canonical(), "model_identity": cfg.identity(), "state_census": q.state_census()}))
+    let mut out = serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes), "simulation_s": wall,
+        "run_spec": cfg.canonical(), "model_identity": cfg.identity(), "state_census": q.state_census(),
+        "event_fast_active": q.event_fast.enabled});
+    let rep = q.report();
+    if q.cfg.clock_events {
+        out["clock_event_audit"] = rep["clock_event_audit"].clone();
+        out["preview_workspace"] = rep["preview_workspace"].clone();
+    }
+    if let Some(ew) = rep.get("event_work") {
+        out["event_work"] = ew.clone();
+    }
+    Ok(out)
 }
 
 /// Fresh-process resume: rebuild registries from the manifest, decode the saved state,
@@ -2971,6 +2984,9 @@ pub fn qim_resume_state(manifest: serde_json::Value, path: &str, end_s: f64, law
     let reencoded = q.encode();
     if reencoded != bytes {
         return Err(bad("QIM decode/encode round trip differs"));
+    }
+    if std::env::var_os("METROFLOW_QIM_EVENT_FAST").as_deref() == Some(std::ffi::OsStr::new("1")) {
+        q.enable_event_fast();
     }
     let start = q.road_state.t;
     let mut wall = 0.;
@@ -3523,6 +3539,80 @@ mod tests {
         let mut old = event_anchor_fixture(&road, 1.);
         old.ablate_c08 = true;
         assert!(!old.enable_event_fast());
+    }
+
+    #[test]
+    fn event_fast_save_resume_preserves_wire_and_interval_work() {
+        let road = event_clock_road();
+        for dt in [1., 0.5, 0.25] {
+            let mut full_plain = event_anchor_fixture(&road, dt);
+            full_plain.advance(12., &mut 0.).unwrap();
+            full_plain.check().unwrap();
+            let full_plain_bytes = full_plain.encode();
+
+            let mut full_fast = event_anchor_fixture(&road, dt);
+            assert!(full_fast.enable_event_fast());
+            full_fast.advance(12., &mut 0.).unwrap();
+            full_fast.check().unwrap();
+            assert_eq!(full_fast.encode(), full_plain_bytes);
+            let full_rep = full_fast.report();
+            let fw = &full_rep["event_work"];
+            let full_copied = full_rep["preview_workspace"]["copied_bytes"].as_u64().unwrap();
+
+            for (save_fast, resume_fast) in [(false, false), (false, true), (true, false), (true, true)] {
+                let mut first = event_anchor_fixture(&road, dt);
+                if save_fast {
+                    assert!(first.enable_event_fast());
+                }
+                first.advance(11., &mut 0.).unwrap();
+                first.check().unwrap();
+                // Mid-process toggling must be refused after advancing.
+                assert!(!first.enable_event_fast());
+                let ckpt = first.encode();
+                let r1 = first.report();
+
+                let mut second = event_anchor_fixture(&road, dt);
+                second.decode(&ckpt).unwrap();
+                assert_eq!(second.encode(), ckpt);
+                if resume_fast {
+                    assert!(second.enable_event_fast());
+                }
+                second.advance(12., &mut 0.).unwrap();
+                second.check().unwrap();
+                assert_eq!(second.encode(), full_plain_bytes);
+                let r2 = second.report();
+
+                if save_fast && resume_fast {
+                    let w1 = &r1["event_work"];
+                    let w2 = &r2["event_work"];
+                    for k in [
+                        "visits",
+                        "replays",
+                        "skipped_settlements",
+                        "direct_steps",
+                        "road_evaluations",
+                        "snapshots",
+                    ] {
+                        assert_eq!(
+                            w1[k].as_u64().unwrap() + w2[k].as_u64().unwrap(),
+                            fw[k].as_u64().unwrap(),
+                            "interval additivity failed for {k} at dt={dt}"
+                        );
+                    }
+                    for w in [w1, w2] {
+                        let v = w["visits"].as_u64().unwrap();
+                        let r = w["replays"].as_u64().unwrap();
+                        let z = w["skipped_settlements"].as_u64().unwrap();
+                        let d = w["direct_steps"].as_u64().unwrap();
+                        assert_eq!(w["road_evaluations"].as_u64().unwrap(), 3 * v + r - z);
+                        assert_eq!(w["snapshots"].as_u64().unwrap(), v - d);
+                    }
+                    let c1 = r1["preview_workspace"]["copied_bytes"].as_u64().unwrap();
+                    let c2 = r2["preview_workspace"]["copied_bytes"].as_u64().unwrap();
+                    assert_eq!(c1 + c2, full_copied, "copied_bytes additivity failed at dt={dt}");
+                }
+            }
+        }
     }
 
     fn event_anchor_fixture<'a>(road: &'a V1Road, dt: f64) -> QimEngine<'a> {

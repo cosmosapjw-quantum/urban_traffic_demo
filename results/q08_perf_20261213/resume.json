@@ -1,0 +1,538 @@
+{
+  "crossover_ab_ba_ab": {
+    "coarse": {
+      "executable_sha256": "e047b43090dc80eb6fcb9ec977b07a9608b5094f76ae3d255f27d72151553cfb",
+      "grid": "coarse",
+      "pairs": [
+        {
+          "copied_bytes_saved": 365734875104,
+          "copied_bytes_saved_fraction": 0.4435651720013913,
+          "cpu_diff_plain_minus_fast_s": 140.19000000000005,
+          "fast_copied_bytes": 458799822816,
+          "fast_cpu_s": 593.99,
+          "fast_load1": [
+            14.71,
+            12.24
+          ],
+          "fast_peak_rss_bytes": 160911360,
+          "fast_sim_wall_s": 591.7962598110017,
+          "fast_slot": 1,
+          "fast_wall_s": 594.451166846,
+          "order": "AB",
+          "pair_index": 0,
+          "peak_rss_diff_plain_minus_fast_bytes": 700416,
+          "plain_copied_bytes": 824534697920,
+          "plain_cpu_s": 734.1800000000001,
+          "plain_load1": [
+            15.6,
+            15.3
+          ],
+          "plain_peak_rss_bytes": 161611776,
+          "plain_sim_wall_s": 732.2360065350058,
+          "plain_slot": 0,
+          "plain_wall_s": 734.896274556,
+          "sim_wall_diff_plain_minus_fast_s": 140.43974672400407,
+          "wall_diff_plain_minus_fast_s": 140.44510771,
+          "wall_ratio_plain_over_fast": 1.236260126218886
+        },
+        {
+          "copied_bytes_saved": 365734875104,
+          "copied_bytes_saved_fraction": 0.4435651720013913,
+          "cpu_diff_plain_minus_fast_s": 91.38000000000011,
+          "fast_copied_bytes": 458799822816,
+          "fast_cpu_s": 613.2199999999999,
+          "fast_load1": [
+            10.74,
+            9.36
+          ],
+          "fast_peak_rss_bytes": 161136640,
+          "fast_sim_wall_s": 611.5558376099976,
+          "fast_slot": 2,
+          "fast_wall_s": 614.054934856,
+          "order": "BA",
+          "pair_index": 1,
+          "peak_rss_diff_plain_minus_fast_bytes": -778240,
+          "plain_copied_bytes": 824534697920,
+          "plain_cpu_s": 704.6,
+          "plain_load1": [
+            9.36,
+            9.17
+          ],
+          "plain_peak_rss_bytes": 160358400,
+          "plain_sim_wall_s": 702.4964922279969,
+          "plain_slot": 3,
+          "plain_wall_s": 705.011121611,
+          "sim_wall_diff_plain_minus_fast_s": 90.94065461799926,
+          "wall_diff_plain_minus_fast_s": 90.95618675499998,
+          "wall_ratio_plain_over_fast": 1.148123859270555
+        },
+        {
+          "copied_bytes_saved": 365734875104,
+          "copied_bytes_saved_fraction": 0.4435651720013913,
+          "cpu_diff_plain_minus_fast_s": 131.61,
+          "fast_copied_bytes": 458799822816,
+          "fast_cpu_s": 564.27,
+          "fast_load1": [
+            11.19,
+            7.72
+          ],
+          "fast_peak_rss_bytes": 161533952,
+          "fast_sim_wall_s": 566.0178213369946,
+          "fast_slot": 5,
+          "fast_wall_s": 568.550286728,
+          "order": "AB",
+          "pair_index": 2,
+          "peak_rss_diff_plain_minus_fast_bytes": -962560,
+          "plain_copied_bytes": 824534697920,
+          "plain_cpu_s": 695.88,
+          "plain_load1": [
+            9.17,
+            11.19
+          ],
+          "plain_peak_rss_bytes": 160571392,
+          "plain_sim_wall_s": 693.7719247819997,
+          "plain_slot": 4,
+          "plain_wall_s": 696.290987746,
+          "sim_wall_diff_plain_minus_fast_s": 127.75410344500506,
+          "wall_diff_plain_minus_fast_s": 127.7407010180001,
+          "wall_ratio_plain_over_fast": 1.224677929111858
+        }
+      ],
+      "step_s": 1.25,
+      "summary": {
+        "all_3_pairs_wall_reduced": true,
+        "copied_bytes_fast": 458799822816,
+        "copied_bytes_plain": 824534697920,
+        "copied_bytes_saved": 365734875104,
+        "copied_bytes_saved_fraction": 0.4435651720013913,
+        "max_peak_rss_bytes": 161611776,
+        "median_cpu_diff_plain_minus_fast_s": 131.61,
+        "median_fast_wall_s": 594.451166846,
+        "median_plain_wall_s": 705.011121611,
+        "median_sim_wall_diff_plain_minus_fast_s": 127.75410344500506,
+        "median_wall_diff_plain_minus_fast_s": 127.7407010180001,
+        "median_wall_ratio_plain_over_fast": 1.224677929111858,
+        "meets_4gib_design_target_all": true,
+        "meets_600s_design_target_all": false,
+        "meets_600s_design_target_median": true,
+        "meets_hard_limits_7200s_8gib": true,
+        "speedup_supported_on_grid": true,
+        "work_fast": {
+          "direct_steps": 180686,
+          "replays": 63882,
+          "road_evaluations": 930281,
+          "road_evaluations_saved_fraction": 0.2078170797546848,
+          "skipped_settlements": 244045,
+          "snapshots": 189462,
+          "snapshots_saved_fraction": 0.4881452824275695,
+          "visits": 370148
+        },
+        "work_plain": {
+          "direct_steps": 0,
+          "replays": 63882,
+          "road_evaluations": 1174326,
+          "road_evaluations_saved_fraction": 0.0,
+          "skipped_settlements": 0,
+          "snapshots": 370148,
+          "snapshots_saved_fraction": 0.0,
+          "visits": 370148
+        }
+      }
+    },
+    "fine": {
+      "executable_sha256": "e047b43090dc80eb6fcb9ec977b07a9608b5094f76ae3d255f27d72151553cfb",
+      "grid": "fine",
+      "pairs": [
+        {
+          "copied_bytes_saved": 475802108000,
+          "copied_bytes_saved_fraction": 0.4900593353043836,
+          "cpu_diff_plain_minus_fast_s": 161.55000000000007,
+          "fast_copied_bytes": 495105032672,
+          "fast_cpu_s": 616.85,
+          "fast_load1": [
+            6.01,
+            7.18
+          ],
+          "fast_peak_rss_bytes": 167522304,
+          "fast_sim_wall_s": 614.6788543219956,
+          "fast_slot": 1,
+          "fast_wall_s": 617.173210908,
+          "order": "AB",
+          "pair_index": 0,
+          "peak_rss_diff_plain_minus_fast_bytes": 5287936,
+          "plain_copied_bytes": 970907140672,
+          "plain_cpu_s": 778.4000000000001,
+          "plain_load1": [
+            7.68,
+            6.01
+          ],
+          "plain_peak_rss_bytes": 172810240,
+          "plain_sim_wall_s": 776.4034150299817,
+          "plain_slot": 0,
+          "plain_wall_s": 778.899542685,
+          "sim_wall_diff_plain_minus_fast_s": 161.72456070798614,
+          "wall_diff_plain_minus_fast_s": 161.72633177700004,
+          "wall_ratio_plain_over_fast": 1.2620436676748565
+        },
+        {
+          "copied_bytes_saved": 475802108000,
+          "copied_bytes_saved_fraction": 0.4900593353043836,
+          "cpu_diff_plain_minus_fast_s": 158.65999999999997,
+          "fast_copied_bytes": 495105032672,
+          "fast_cpu_s": 627.27,
+          "fast_load1": [
+            7.18,
+            7.78
+          ],
+          "fast_peak_rss_bytes": 167829504,
+          "fast_sim_wall_s": 625.3588803349893,
+          "fast_slot": 2,
+          "fast_wall_s": 627.819681366,
+          "order": "BA",
+          "pair_index": 1,
+          "peak_rss_diff_plain_minus_fast_bytes": 4771840,
+          "plain_copied_bytes": 970907140672,
+          "plain_cpu_s": 785.93,
+          "plain_load1": [
+            7.31,
+            6.79
+          ],
+          "plain_peak_rss_bytes": 172601344,
+          "plain_sim_wall_s": 784.1485050670086,
+          "plain_slot": 3,
+          "plain_wall_s": 786.630644399,
+          "sim_wall_diff_plain_minus_fast_s": 158.78962473201932,
+          "wall_diff_plain_minus_fast_s": 158.8109630329999,
+          "wall_ratio_plain_over_fast": 1.25295633084879
+        },
+        {
+          "copied_bytes_saved": 475802108000,
+          "copied_bytes_saved_fraction": 0.4900593353043836,
+          "cpu_diff_plain_minus_fast_s": 141.19000000000005,
+          "fast_copied_bytes": 495105032672,
+          "fast_cpu_s": 622.5799999999999,
+          "fast_load1": [
+            6.07,
+            10.38
+          ],
+          "fast_peak_rss_bytes": 162213888,
+          "fast_sim_wall_s": 630.9718075529972,
+          "fast_slot": 5,
+          "fast_wall_s": 634.345655536,
+          "order": "AB",
+          "pair_index": 2,
+          "peak_rss_diff_plain_minus_fast_bytes": 10276864,
+          "plain_copied_bytes": 970907140672,
+          "plain_cpu_s": 763.77,
+          "plain_load1": [
+            6.79,
+            6.07
+          ],
+          "plain_peak_rss_bytes": 172490752,
+          "plain_sim_wall_s": 761.6681902129966,
+          "plain_slot": 4,
+          "plain_wall_s": 764.143863346,
+          "sim_wall_diff_plain_minus_fast_s": 130.69638265999936,
+          "wall_diff_plain_minus_fast_s": 129.79820781,
+          "wall_ratio_plain_over_fast": 1.2046174773599183
+        }
+      ],
+      "step_s": 0.625,
+      "summary": {
+        "all_3_pairs_wall_reduced": true,
+        "copied_bytes_fast": 495105032672,
+        "copied_bytes_plain": 970907140672,
+        "copied_bytes_saved": 475802108000,
+        "copied_bytes_saved_fraction": 0.4900593353043836,
+        "max_peak_rss_bytes": 172810240,
+        "median_cpu_diff_plain_minus_fast_s": 158.65999999999997,
+        "median_fast_wall_s": 627.819681366,
+        "median_plain_wall_s": 778.899542685,
+        "median_sim_wall_diff_plain_minus_fast_s": 158.78962473201932,
+        "median_wall_diff_plain_minus_fast_s": 158.8109630329999,
+        "median_wall_ratio_plain_over_fast": 1.25295633084879,
+        "meets_4gib_design_target_all": true,
+        "meets_600s_design_target_all": false,
+        "meets_600s_design_target_median": false,
+        "meets_hard_limits_7200s_8gib": true,
+        "speedup_supported_on_grid": true,
+        "work_fast": {
+          "direct_steps": 235535,
+          "replays": 63882,
+          "road_evaluations": 1068521,
+          "road_evaluations_saved_fraction": 0.2266542470575804,
+          "skipped_settlements": 313165,
+          "snapshots": 203733,
+          "snapshots_saved_fraction": 0.5361988581002941,
+          "visits": 439268
+        },
+        "work_plain": {
+          "direct_steps": 0,
+          "replays": 63882,
+          "road_evaluations": 1381686,
+          "road_evaluations_saved_fraction": 0.0,
+          "skipped_settlements": 0,
+          "snapshots": 439268,
+          "snapshots_saved_fraction": 0.0,
+          "visits": 439268
+        }
+      }
+    }
+  },
+  "executable_sha256": "e047b43090dc80eb6fcb9ec977b07a9608b5094f76ae3d255f27d72151553cfb",
+  "restart_43200": {
+    "coarse": {
+      "checkpoint_43200_bytes": 12307886,
+      "checkpoint_43200_sha256": "23c95e28776c62c07bbaa0f1e6840fae1d4509a4becfc7989ba151fefeeba4af",
+      "end_86400_sha256": "e96dddd112cec0f520a3ec1896d12ea3abe988d1dee34f78be5a1594a4314e2e",
+      "interval_work_and_copied_bytes_additivity": {
+        "C": {
+          "exact_match": true,
+          "interval_0_43200": 149894,
+          "interval_43200_86400": 39568,
+          "sum": 189462,
+          "uninterrupted_0_86400": 189462
+        },
+        "D": {
+          "exact_match": true,
+          "interval_0_43200": 24358,
+          "interval_43200_86400": 156328,
+          "sum": 180686,
+          "uninterrupted_0_86400": 180686
+        },
+        "N": {
+          "exact_match": true,
+          "interval_0_43200": 437973,
+          "interval_43200_86400": 492308,
+          "sum": 930281,
+          "uninterrupted_0_86400": 930281
+        },
+        "R": {
+          "exact_match": true,
+          "interval_0_43200": 29692,
+          "interval_43200_86400": 34190,
+          "sum": 63882,
+          "uninterrupted_0_86400": 63882
+        },
+        "V": {
+          "exact_match": true,
+          "interval_0_43200": 174252,
+          "interval_43200_86400": 195896,
+          "sum": 370148,
+          "uninterrupted_0_86400": 370148
+        },
+        "Z": {
+          "exact_match": true,
+          "interval_0_43200": 114475,
+          "interval_43200_86400": 129570,
+          "sum": 244045,
+          "uninterrupted_0_86400": 244045
+        },
+        "copied_bytes": {
+          "exact_match": true,
+          "interval_0_43200": 378321241760,
+          "interval_43200_86400": 80478581056,
+          "sum": 458799822816,
+          "uninterrupted_0_86400": 458799822816
+        }
+      },
+      "matches_uninterrupted_43200_and_86400_digests": true,
+      "matches_uninterrupted_retained_science_fields": true,
+      "resume_interval_43200_86400": {
+        "C": 39568,
+        "D": 156328,
+        "N": 492308,
+        "R": 34190,
+        "V": 195896,
+        "Z": 129570,
+        "copied_bytes": 80478581056,
+        "end_s": 86400.0,
+        "fast_active": true,
+        "loadavg_after": [
+          16.64,
+          18.18,
+          16.28
+        ],
+        "loadavg_before": [
+          16.17,
+          17.37,
+          15.39
+        ],
+        "peak_rss_bytes": 186662912,
+        "rusage_user_system_maxrss_kib": [
+          235.67,
+          0.3,
+          182288.0
+        ],
+        "sim_wall_s": 234.40833838099934,
+        "start_s": 43200.0,
+        "state_sha256": "e96dddd112cec0f520a3ec1896d12ea3abe988d1dee34f78be5a1594a4314e2e",
+        "wall_s": 236.71176811
+      },
+      "save_interval_0_43200": {
+        "C": 149894,
+        "D": 24358,
+        "N": 437973,
+        "R": 29692,
+        "V": 174252,
+        "Z": 114475,
+        "copied_bytes": 378321241760,
+        "end_s": 43200.0,
+        "fast_active": true,
+        "loadavg_after": [
+          16.17,
+          17.37,
+          15.39
+        ],
+        "loadavg_before": [
+          12.24,
+          12.24,
+          13.09
+        ],
+        "peak_rss_bytes": 151240704,
+        "rusage_user_system_maxrss_kib": [
+          396.69,
+          0.33,
+          147696.0
+        ],
+        "sim_wall_s": 413.35167993499863,
+        "start_s": 0.0,
+        "state_sha256": "23c95e28776c62c07bbaa0f1e6840fae1d4509a4becfc7989ba151fefeeba4af",
+        "wall_s": 415.193161488
+      },
+      "step_s": 1.25
+    },
+    "fine": {
+      "checkpoint_43200_bytes": 12307886,
+      "checkpoint_43200_sha256": "f80bfedea20442a9963b344635430cc3cc30f1bfa14ce3104e95204d80b1fece",
+      "end_86400_sha256": "f4cb027c6073d886be01bd3020a4b739877b7106f4f7124baf2986d409cf907e",
+      "interval_work_and_copied_bytes_additivity": {
+        "C": {
+          "exact_match": true,
+          "interval_0_43200": 163698,
+          "interval_43200_86400": 40035,
+          "sum": 203733,
+          "uninterrupted_0_86400": 203733
+        },
+        "D": {
+          "exact_match": true,
+          "interval_0_43200": 45114,
+          "interval_43200_86400": 190421,
+          "sum": 235535,
+          "uninterrupted_0_86400": 235535
+        },
+        "N": {
+          "exact_match": true,
+          "interval_0_43200": 507093,
+          "interval_43200_86400": 561428,
+          "sum": 1068521,
+          "uninterrupted_0_86400": 1068521
+        },
+        "R": {
+          "exact_match": true,
+          "interval_0_43200": 29692,
+          "interval_43200_86400": 34190,
+          "sum": 63882,
+          "uninterrupted_0_86400": 63882
+        },
+        "V": {
+          "exact_match": true,
+          "interval_0_43200": 208812,
+          "interval_43200_86400": 230456,
+          "sum": 439268,
+          "uninterrupted_0_86400": 439268
+        },
+        "Z": {
+          "exact_match": true,
+          "interval_0_43200": 149035,
+          "interval_43200_86400": 164130,
+          "sum": 313165,
+          "uninterrupted_0_86400": 313165
+        },
+        "copied_bytes": {
+          "exact_match": true,
+          "interval_0_43200": 413673724496,
+          "interval_43200_86400": 81431308176,
+          "sum": 495105032672,
+          "uninterrupted_0_86400": 495105032672
+        }
+      },
+      "matches_uninterrupted_43200_and_86400_digests": true,
+      "matches_uninterrupted_retained_science_fields": true,
+      "resume_interval_43200_86400": {
+        "C": 40035,
+        "D": 190421,
+        "N": 561428,
+        "R": 34190,
+        "V": 230456,
+        "Z": 164130,
+        "copied_bytes": 81431308176,
+        "end_s": 86400.0,
+        "fast_active": true,
+        "loadavg_after": [
+          10.82,
+          12.55,
+          14.17
+        ],
+        "loadavg_before": [
+          12.34,
+          13.74,
+          14.89
+        ],
+        "peak_rss_bytes": 189005824,
+        "rusage_user_system_maxrss_kib": [
+          247.34,
+          0.19,
+          184576.0
+        ],
+        "sim_wall_s": 245.69192212099938,
+        "start_s": 43200.0,
+        "state_sha256": "f4cb027c6073d886be01bd3020a4b739877b7106f4f7124baf2986d409cf907e",
+        "wall_s": 247.692901915
+      },
+      "save_interval_0_43200": {
+        "C": 163698,
+        "D": 45114,
+        "N": 507093,
+        "R": 29692,
+        "V": 208812,
+        "Z": 149035,
+        "copied_bytes": 413673724496,
+        "end_s": 43200.0,
+        "fast_active": true,
+        "loadavg_after": [
+          12.34,
+          13.74,
+          14.89
+        ],
+        "loadavg_before": [
+          16.64,
+          18.18,
+          16.28
+        ],
+        "peak_rss_bytes": 152743936,
+        "rusage_user_system_maxrss_kib": [
+          433.67,
+          0.38,
+          149164.0
+        ],
+        "sim_wall_s": 432.5761421079985,
+        "start_s": 0.0,
+        "state_sha256": "f80bfedea20442a9963b344635430cc3cc30f1bfa14ce3104e95204d80b1fece",
+        "wall_s": 434.760958256
+      },
+      "step_s": 0.625
+    }
+  },
+  "run_budget": {
+    "full_day_budget_cap": 12,
+    "full_day_runs": 12,
+    "half_day_budget_cap": 4,
+    "half_day_runs": 4,
+    "isolation_mode": "strictly_sequential_single_metroflow_process_1_thread",
+    "throughput_vs_latency_note": "All wall_s figures measure single-execution 1-thread latency in isolation (no concurrent MetroFlow runs); multi-process throughput across independent scenarios is not conflated with single-run latency."
+  },
+  "schema": "metroflow_q08_perf_crossover_v1",
+  "scope": "Isolated 1-thread same-binary AB-BA-AB crossover (A=plain, B=METROFLOW_QIM_EVENT_FAST=1) on 1.25 s and 0.625 s s65-197 fixed-route anchors (12 full-day runs) plus 43,200 s fresh-process save/resume checks (4 half-day runs). Distinguishes single-execution latency from multi-process throughput, reports host loadavg per run, and flags the separate 600 s / 4 GiB design targets without relaxing the 7,200 s / 8 GiB hard caps.",
+  "timing_csv_sha256": "e0f5a048a64513205f51d4cbe9e1b31ae6d0fefecfc327cd6f5af652c37e3290"
+}
