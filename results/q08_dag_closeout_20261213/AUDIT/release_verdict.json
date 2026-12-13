@@ -1,0 +1,81 @@
+{
+  "assurance_guardrail": {
+    "passed": true,
+    "ratio": 0.04288007263412182,
+    "stage_md_bytes": 13224,
+    "stage_rs_bytes": 308395
+  },
+  "class_a_engineering_defects_open": 0,
+  "class_b_protected_blockers": [
+    {
+      "id": "B01_PLAN_V1_4_0_FAILED",
+      "node": "BASE",
+      "summary": "docs/qim/PLAN.json v1.4.0 remains acceptance_status=FAILED, release_accepted=false.",
+      "ugd": "UGD-2"
+    },
+    {
+      "id": "B02_FOUR_GRID_13_OF_15",
+      "node": "VALIDATE",
+      "summary": "15-cell 4-grid (10/5/2.5/1.25 s) dt-convergence matrix fails on 2 coarse fabric pairs (13/15 passed, max diff 146.66 s).",
+      "ugd": "UGD-2"
+    },
+    {
+      "id": "B03_Q04_ARCHIVE_MISSING_1671",
+      "node": "ARCHIVE",
+      "summary": "1,671 consumed external Q04 raw archive files missing (plan validate rc=2).",
+      "ugd": "UGD-3"
+    },
+    {
+      "id": "B04_MORPHOLOGY_BLK_T1_01",
+      "node": "SHAPE",
+      "summary": "109-town LOTO density ratio 1.403-2.313x and gridiron elongation 1.981 fail targets; Rule 8 generators frozen.",
+      "ugd": "UGD-1"
+    },
+    {
+      "id": "B05_ADAPTIVE_HERD_GRIDLOCK",
+      "node": "ROUTE",
+      "summary": "Finite-horizon adaptive rerouting under s65-197 closure induces absorbing gridlock (locked_end=13,699 / 16,758; cost +25,798 s / +40,042 s); unilateral Wardrop regret UNIDENTIFIED.",
+      "ugd": "NONE"
+    },
+    {
+      "id": "B06_FEEDER_MIXED_TRAFFIC_GRIDLOCK",
+      "node": "SERVICE",
+      "summary": "feeder_2160 eliminates 2,440 unreachables (0) yet triggers bus-road gridlock under s65-197 closure (locked_end=11,102, completion 4,813/30,020 = 16.03% < 98.5% gate).",
+      "ugd": "NONE"
+    },
+    {
+      "id": "B07_FORMAL_PROOFS_0_OF_5",
+      "node": "PROOF",
+      "summary": "13,200/13,200 randomized property trials pass (10 Rust kernel clusters + R08 reference ledger), but 0/5 S4 Lean 4 theorems are mechanized (UNVERIFIED_FORMAL_PROOF).",
+      "ugd": "NONE"
+    },
+    {
+      "id": "B08_PERF_600S_TARGET_FINE",
+      "node": "PERF",
+      "summary": "1-thread runs meet 7,200 s / 8 GiB hard limits and 4 GiB design goal, but 0.625 s fast median (627.8 s) misses the separate 600 s design target.",
+      "ugd": "NONE"
+    },
+    {
+      "id": "B09_PUBLIC_PACKAGING_UGD4",
+      "node": "PACKAGE",
+      "summary": "Clean-room build, 0-warning, stdlib-only frontend, and single-scenario 288-sample display checks pass, but UGD-4 public release sign-off is pending.",
+      "ugd": "UGD-4"
+    }
+  ],
+  "class_b_protected_blockers_count": 9,
+  "convergent_audit_max_rounds": 5,
+  "convergent_audit_rounds_run": 2,
+  "production_release_verdict": "NO_GO_HOLD",
+  "release_accepted": false,
+  "schema": "metroflow_q08_release_verdict_v1",
+  "scoped_research_dag_verdict": "VERIFIED_SCOPED_16_OF_16",
+  "unblocking_requirements_for_future_production_release": [
+    "UGD-1 decision on BLK-T1-01 morphology density (1.403-2.313x) and gridiron elongation (1.981) repair path",
+    "UGD-2 decision on PLAN.json v1.4.0 15-cell 4-grid (10/5/2.5/1.25 s) coarse dt failure scope",
+    "UGD-3 decision on 1,671 missing external Q04 raw campaign archive files",
+    "UGD-4 decision on public packaging, versioning, and external release freeze",
+    "Dedicated transit right-of-way or signal-priority / demand-aware adaptive routing design to eliminate closure-induced gridlock observed in ROUTE (13,699/16,758) and SERVICE feeder_2160 (11,102)",
+    "Mechanized Lean 4 proofs for all 5 S4 theorem obligations (R02.1, R03.1, R04.1, R05.2, R08.2/R09.1)",
+    "Optional algorithmic optimization if the separate 600 s design target on 0.625 s is elevated to a release requirement"
+  ]
+}

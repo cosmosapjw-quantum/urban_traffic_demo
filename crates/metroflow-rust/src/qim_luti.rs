@@ -1055,8 +1055,10 @@ mod tests {
         };
         assert!(init_with_step(root, &matrix, case, cfg.clone(), 0.0).is_err());
         assert!(init_with_step(root, &matrix, case, cfg.clone(), -1.25).is_err());
-        let (s1, _snap1, m1) = init_with_step(root, &matrix, case, cfg.clone(), 1.25).expect("1.25");
+        let (s1, snap1, m1) = init_with_step(root, &matrix, case, cfg.clone(), 1.25).expect("1.25");
         let (s2, _snap2, m2) = init_with_step(root, &matrix, case, cfg, 0.625).expect("0.625");
+        assert!(step_with_step(&matrix, case, &s1, snap1.clone(), &json!({}), 0.0).is_err());
+        assert!(step_with_step(&matrix, case, &s1, snap1, &json!({}), -0.625).is_err());
         assert_eq!(s1.city_identity, s2.city_identity);
         assert_eq!(m1["calendar"]["schedule_identity"], m2["calendar"]["schedule_identity"]);
         assert_eq!(m1["static"]["step_s"], 1.25);

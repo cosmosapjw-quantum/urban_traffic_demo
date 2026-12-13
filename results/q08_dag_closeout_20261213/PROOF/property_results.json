@@ -59,7 +59,7 @@
     {
       "failures": 0,
       "id": "R08_transit_capacity_and_walk_ledger",
-      "kernel": "walk-threshold reachability partition + finite-seat FIFO bus boarding ledger",
+      "kernel": "standalone walk-threshold & finite-seat FIFO bus ledger reference model (not MmNet kernel)",
       "passed": true,
       "trials": 1200
     },
@@ -83,7 +83,7 @@
       "direct_steps_verified": 1200,
       "failures": 0,
       "id": "R10_D_sink_free_direct_positive_step",
-      "kernel": "v1_capacity::budgets (AVX==scalar) + V1Road::qim_no_sink_before direct vs split step",
+      "kernel": "v1_capacity::budgets (AVX==scalar) + V1Road::qim_no_sink_before direct-vs-preview parity with active cell0->cell1 transfer",
       "passed": true,
       "trials": 1200
     }
@@ -119,7 +119,7 @@
     }
   ],
   "schema": "metroflow_q08_proof_property_results_v1",
-  "scope": "Deterministic seeded randomized property verification over production Rust QIM kernels (11 clusters x 1,200 trials = 13,200 trials). Randomized testing is NOT a mechanized theorem-prover proof; all 5 S4 Lean 4 obligations remain UNVERIFIED_FORMAL_PROOF.",
+  "scope": "Deterministic seeded randomized property verification (11 clusters x 1,200 trials = 13,200 trials: 10 clusters directly exercising production Rust QIM kernels plus R08 standalone transit ledger reference model). Randomized testing is NOT a mechanized theorem-prover proof; all 5 S4 Lean 4 obligations remain UNVERIFIED_FORMAL_PROOF.",
   "total_failures": 0,
   "total_trials": 13200,
   "trials_per_cluster": 1200

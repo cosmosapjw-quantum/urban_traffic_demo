@@ -30,11 +30,13 @@ fn q08_luti_fine_rank_margin_conservation_and_replay_hold() {
         true
     );
 
-    // Every policy x epoch common-X_n comparison must certify 0 outer-band inversions.
+    // Every policy x epoch common-X_n comparison must certify 0 outer-band inversions and eps_max == 0.0.
+    assert_eq!(rm["arm_epoch_records"].as_object().unwrap().len(), 12);
     for pol in ["fixed_base", "prior_denied"] {
         for ep in ["epoch_0", "epoch_1", "epoch_2"] {
             let c = &rm["comparisons"][pol][ep]["common_xn_125_vs_0625"];
             assert_eq!(c["outer_band_inversions"], 0, "triangle inequality failed {pol}/{ep}");
+            assert_eq!(c["eps_max"], 0.0, "expected eps_max==0.0 on {pol}/{ep}");
             assert_eq!(c["triangle_inequality_certified"], true);
         }
     }

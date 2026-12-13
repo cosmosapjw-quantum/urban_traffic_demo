@@ -1,0 +1,117 @@
+{
+  "clean_room_cargo_checks": {
+    "python_extension_offline_locked_deny_warnings": true,
+    "workspace_offline_locked_deny_warnings": true
+  },
+  "display_adapter_288_sample_audit": {
+    "bins_rendered": 288,
+    "end_stock_veh": 0,
+    "hourly_rows": 24,
+    "html_bytes": 38041,
+    "physics_recomputed_in_python": false,
+    "projection_sha256": "9b61f27377e4a12b0e4a743a1fefa7cb03278b0534b08f4763064f841017d772",
+    "scientific_python_loaded": false,
+    "single_scenario_unmixed": true,
+    "source_artifact": "results/q08_release_candidate_20261209/s3/static.physics.json",
+    "source_scenario": "b833-13394_bridge_closure_static_1_25s",
+    "source_static_physics_sha256": "cbe39280c9bd9951233911bbbfedd455c33eceac48c81047ac76dba963b8228e",
+    "total_interval_exits": 1845080
+  },
+  "frontend_isolated_pytest": {
+    "note": "3 skipped tests are explicit env-gated native fixture hooks (METROFLOW_Q04_NATIVE_FIXTURE_ROOT).",
+    "passed": true,
+    "plugin_autoload_disabled": true,
+    "summary": "41 passed, 3 skipped, 19 subtests passed in 0.78s"
+  },
+  "frontend_python_boundary": {
+    "files": [
+      {
+        "file": "__init__.py",
+        "sha256": "d086aaf55ae18b78ddaba8538a93dc0a67f5b424bfa9df1796191daee6e9a2ef",
+        "top_level_imports": [
+          "dataclasses",
+          "hashlib",
+          "json",
+          "pathlib",
+          "typing"
+        ]
+      },
+      {
+        "file": "__main__.py",
+        "sha256": "45095cd5c960988cc492df4efe459a3064358db0dc73f2b1db96f7d3e7268a5b",
+        "top_level_imports": [
+          "argparse",
+          "json",
+          "sys"
+        ]
+      },
+      {
+        "file": "detailed.py",
+        "sha256": "2b54ccc80de4147e876095ba83df068adfd5840340eb454d97502e79d7460c6e",
+        "top_level_imports": []
+      },
+      {
+        "file": "dispatch.py",
+        "sha256": "dede93be2dd271645bdd531b4dac05198d60b529379f726a77d4d02d3237a3a1",
+        "top_level_imports": [
+          "os",
+          "pathlib",
+          "shutil",
+          "subprocess",
+          "sys"
+        ]
+      },
+      {
+        "file": "replay.py",
+        "sha256": "fd4fecb1830d4910ba7a85ac0007efca9ccc60d8729b5a95b9cbc894c9cc8b9b",
+        "top_level_imports": [
+          "html",
+          "json"
+        ]
+      },
+      {
+        "file": "spatial.py",
+        "sha256": "eb151f2b1cf5d5c820acaec630244a4dbb3de622af543e2e2bd893031bc4317f",
+        "top_level_imports": [
+          "html",
+          "json"
+        ]
+      },
+      {
+        "file": "stream_view.py",
+        "sha256": "96a976617d50d318aa075f852b4780a9597bcfc426a225671ed996176f9f5e9f",
+        "top_level_imports": [
+          "json",
+          "math",
+          "typing"
+        ]
+      },
+      {
+        "file": "zones.py",
+        "sha256": "32af6f930d06dc3400c0ccd4ee14a4609aaa65364259d225c06f531a2b539970",
+        "top_level_imports": [
+          "json",
+          "os",
+          "pathlib",
+          "shutil",
+          "subprocess",
+          "tempfile"
+        ]
+      }
+    ],
+    "files_audited": 8,
+    "forbidden_import_violations": [],
+    "stdlib_only_verified": true
+  },
+  "governance_status": "BLOCKED_ON_UGD_4",
+  "node": "PACKAGE",
+  "release_accepted": false,
+  "rust_toolchain": {
+    "channel": "1.99.0",
+    "path": "rust-toolchain.toml",
+    "profile": "minimal",
+    "sha256": "515c80a149c1e927d497dbebc399e241822aa0197e8f778c21bf5c136c90afd2"
+  },
+  "schema": "metroflow_q08_package_reproduction_v1",
+  "stop_boundary": "UGD-4 (public packaging / release scope sign-off) remains pending; all clean-room build, Python-boundary, isolated frontend test, and single-scenario 288-sample read-only display checks completed without promoting release_accepted."
+}

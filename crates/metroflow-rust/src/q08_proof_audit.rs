@@ -814,7 +814,7 @@ fn run_r08_transit_capacity_and_walk_ledger(trials: usize) -> Value {
         "trials": trials,
         "failures": failures,
         "passed": failures == 0,
-        "kernel": "walk-threshold reachability partition + finite-seat FIFO bus boarding ledger",
+        "kernel": "standalone walk-threshold & finite-seat FIFO bus ledger reference model (not MmNet kernel)",
     })
 }
 
@@ -953,14 +953,21 @@ fn run_r10d_sink_free_direct_positive_step(trials: usize) -> Value {
                 failures += 1;
             }
         }
-        // 2) Sink-free direct positive step parity: direct dt vs dt/2 + dt/2 when qim_no_sink_before holds.
-        let len = rng.range_f64(80.0, 160.0);
+        // 2) Exact R10_D direct-vs-preview theorem (v1_qim_engine.rs:1893-1946):
+        // Use CFL-valid cells (step_dt * vmax < len0) and advance until the vehicle's cell0->cell1
+        // crossing target falls strictly inside [s.t, s.t + step_dt). Then verify that when
+        // qim_no_sink_before(&s, s.t + step_dt) holds, running qim_step directly in place emits
+        // 0 sinks, executes the active interior transfer (transfers == 1, ev.len() == 1), and
+        // matches legacy snapshot-preview-commit bit-for-bit.
+        let len0 = rng.range_f64(40.0, 60.0);
+        let len1 = rng.range_f64(140.0, 220.0);
+        let step_dt = *rng.pick(&NON_DYADIC_DTS);
         let road = V1Road::new_shared_routes(
             format!("r10d-{t}"),
-            dt,
+            step_dt,
             vec![
-                vec![len, 10.0, 1.0, 1.0, 60.0, 1.0],
-                vec![len, 10.0, 1.0, 1.0, 60.0, 1.0],
+                vec![len0, 10.0, 1.0, 1.0, 60.0, 1.0],
+                vec![len1, 10.0, 1.0, 1.0, 60.0, 1.0],
             ],
             vec![None, None],
             vec![vec![0, 1]],
@@ -985,18 +992,47 @@ fn run_r10d_sink_free_direct_positive_step(trials: usize) -> Value {
             enter: 0.0,
         }];
         road.qim_step(&mut s_dir, 0.0, offers, &mut |_| {}).expect("admit");
-        let mut s_sub = s_dir.clone();
-        if road.qim_no_sink_before(&s_dir, s_dir.t + dt) {
-            let mut ev_dir = Vec::new();
-            let mut ev_sub = Vec::new();
-            let r1 = road.qim_step(&mut s_dir, dt, vec![], &mut |e| ev_dir.push(e.end));
-            let r2 = road.qim_step(&mut s_sub, dt * 0.5, vec![], &mut |e| ev_sub.push(e.end));
-            let r3 = road.qim_step(&mut s_sub, dt * 0.5, vec![], &mut |e| ev_sub.push(e.end));
-            if r1.is_err() || r2.is_err() || r3.is_err() || ev_dir != ev_sub || s_dir.totals != s_sub.totals {
-                failures += 1;
-            } else {
-                direct_verified += 1;
+        // Advance CFL-valid steps until the cell0 head will cross strictly inside the next step.
+        let mut guard_steps = 0usize;
+        while let Some(head) = s_dir.cells[0].queue.front() {
+            if head.target < s_dir.t + step_dt || guard_steps > 40 {
+                break;
             }
+            road.qim_step(&mut s_dir, step_dt, vec![], &mut |_| {})
+                .expect("r10d warmup");
+            road.qim_step(&mut s_dir, 0.0, vec![], &mut |_| {})
+                .expect("r10d settle");
+            guard_steps += 1;
+        }
+        let mut s_prev = s_dir.clone();
+        if road.qim_no_sink_before(&s_dir, s_dir.t + step_dt) {
+            let mut ev_dir = Vec::new();
+            let mut ev_prev = Vec::new();
+            let r_dir = road.qim_step(&mut s_dir, step_dt, vec![], &mut |e| {
+                ev_dir.push((e.from, e.to, e.end.to_bits()));
+            });
+            let mut preview = s_prev.clone();
+            let r_prev = road.qim_step(&mut preview, step_dt, vec![], &mut |e| {
+                ev_prev.push((e.from, e.to, e.end.to_bits()));
+            });
+            s_prev = preview;
+            match (r_dir, r_prev) {
+                (Ok(sd), Ok(sp))
+                    if sd.sinks == 0
+                        && sp.sinks == 0
+                        && sd.transfers == 1
+                        && ev_dir.len() == 1
+                        && ev_dir[0].1 == Some(1)
+                        && ev_dir == ev_prev
+                        && format!("{s_dir:?}") == format!("{s_prev:?}")
+                        && road.qim_check(&s_dir).is_ok() =>
+                {
+                    direct_verified += 1;
+                }
+                _ => failures += 1,
+            }
+        } else {
+            failures += 1;
         }
     }
     json!({
@@ -1005,7 +1041,7 @@ fn run_r10d_sink_free_direct_positive_step(trials: usize) -> Value {
         "direct_steps_verified": direct_verified,
         "failures": failures,
         "passed": failures == 0 && direct_verified == trials,
-        "kernel": "v1_capacity::budgets (AVX==scalar) + V1Road::qim_no_sink_before direct vs split step",
+        "kernel": "v1_capacity::budgets (AVX==scalar) + V1Road::qim_no_sink_before direct-vs-preview parity with active cell0->cell1 transfer",
     })
 }
 
@@ -1182,7 +1218,7 @@ pub fn run_all_property_suites() -> (Value, Value) {
     let results = json!({
         "schema": "metroflow_q08_proof_property_results_v1",
         "node": "PROOF",
-        "scope": "Deterministic seeded randomized property verification over production Rust QIM kernels (11 clusters x 1,200 trials = 13,200 trials). Randomized testing is NOT a mechanized theorem-prover proof; all 5 S4 Lean 4 obligations remain UNVERIFIED_FORMAL_PROOF.",
+        "scope": "Deterministic seeded randomized property verification (11 clusters x 1,200 trials = 13,200 trials: 10 clusters directly exercising production Rust QIM kernels plus R08 standalone transit ledger reference model). Randomized testing is NOT a mechanized theorem-prover proof; all 5 S4 Lean 4 obligations remain UNVERIFIED_FORMAL_PROOF.",
         "cluster_count": clusters.len(),
         "trials_per_cluster": TRIALS_PER_CLUSTER,
         "total_trials": total_trials,

@@ -44,9 +44,20 @@ fn q08_validate_proof_shape_artifacts_match_governance_and_invariants() {
     assert_eq!(m15["physical_invariant_totals"]["fifo_violations"], 0);
     assert_eq!(m15["physical_invariant_totals"]["negative_occupancy_cells"], 0);
     assert_eq!(m15["physical_invariant_totals"]["conservation_violations"], 0);
+    assert_eq!(m15["grid3_full_day_s65_197"]["refinement_1.25_vs_0.625_passed"], true);
+    assert_eq!(m15["grid3_full_day_s65_197"]["refinement_0.625_vs_0.3125_passed"], true);
     assert_eq!(reg["wardrop_unilateral_regret_status"], "UNIDENTIFIED");
     assert_eq!(reg["bridge_closure_b833_13394_observations"]["both_clockwise_hysteresis"], true);
-    assert_eq!(reg["arterial_closure_s65_197_regimes"]["adaptive_cost_reduction_supported"], false);
+    let art = &reg["arterial_closure_s65_197_regimes"];
+    assert_eq!(art["adaptive_cost_reduction_supported"], false);
+    assert!(art["fixed_anchors_outward_mean_s"].as_f64().unwrap() > 7000.0);
+    assert!(art["adaptive_enroute_off_outward_mean_s"].as_f64().unwrap() > 30000.0);
+    assert!(art["adaptive_enroute_on_outward_mean_s"].as_f64().unwrap() > 45000.0);
+    assert_eq!(art["causal_outer_step_lock_detected_in_LOCK"]["control_locked_end"], 11348);
+    assert_eq!(
+        art["causal_outer_step_lock_detected_in_LOCK"]["cycle_classification"],
+        "permanent_storage_deadlock_under_fixed_route"
+    );
 
     // PROOF assertions
     assert_eq!(pr["cluster_count"], 11);

@@ -454,8 +454,8 @@
   ],
   "governance_status": "BLOCKED_ON_UGD_2",
   "grid3_full_day_s65_197": {
-    "refinement_0.625_vs_0.3125_passed": null,
-    "refinement_1.25_vs_0.625_passed": null,
+    "refinement_0.625_vs_0.3125_passed": true,
+    "refinement_1.25_vs_0.625_passed": true,
     "source_sha256": "9605ee24307bdd7ce7bc45ca64661704a6aa5ca7bf570809ea52a8490692445f",
     "step_sequence_s": [
       1.25,

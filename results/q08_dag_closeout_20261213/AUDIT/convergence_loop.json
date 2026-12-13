@@ -1,0 +1,67 @@
+{
+  "converged_to_zero_class_a": true,
+  "iterations": [
+    {
+      "assurance_md_bytes": 12014,
+      "assurance_ratio": 0.04216622209743086,
+      "assurance_rs_bytes": 284920,
+      "class_a_defects": [
+        {
+          "detail": "unexpected null JSON field at `grid3_full_day_s65_197.refinement_0.625_vs_0.3125_passed`",
+          "file": "results/q08_dag_closeout_20261213/VALIDATE/matrix15.json",
+          "id": "A05_UNEXPECTED_NULL_FIELD",
+          "severity": "CLASS_A_FIXABLE"
+        },
+        {
+          "detail": "unexpected null JSON field at `grid3_full_day_s65_197.refinement_1.25_vs_0.625_passed`",
+          "file": "results/q08_dag_closeout_20261213/VALIDATE/matrix15.json",
+          "id": "A05_UNEXPECTED_NULL_FIELD",
+          "severity": "CLASS_A_FIXABLE"
+        },
+        {
+          "detail": "unexpected null JSON field at `arterial_closure_s65_197_regimes.adaptive_enroute_off_outward_mean_s`",
+          "file": "results/q08_dag_closeout_20261213/VALIDATE/regimes.json",
+          "id": "A05_UNEXPECTED_NULL_FIELD",
+          "severity": "CLASS_A_FIXABLE"
+        },
+        {
+          "detail": "unexpected null JSON field at `arterial_closure_s65_197_regimes.adaptive_enroute_on_outward_mean_s`",
+          "file": "results/q08_dag_closeout_20261213/VALIDATE/regimes.json",
+          "id": "A05_UNEXPECTED_NULL_FIELD",
+          "severity": "CLASS_A_FIXABLE"
+        },
+        {
+          "detail": "unexpected null JSON field at `arterial_closure_s65_197_regimes.causal_outer_step_lock_detected_in_LOCK`",
+          "file": "results/q08_dag_closeout_20261213/VALIDATE/regimes.json",
+          "id": "A05_UNEXPECTED_NULL_FIELD",
+          "severity": "CLASS_A_FIXABLE"
+        },
+        {
+          "detail": "unexpected null JSON field at `arterial_closure_s65_197_regimes.fixed_anchors_outward_mean_s`",
+          "file": "results/q08_dag_closeout_20261213/VALIDATE/regimes.json",
+          "id": "A05_UNEXPECTED_NULL_FIELD",
+          "severity": "CLASS_A_FIXABLE"
+        }
+      ],
+      "class_a_defects_open": 6,
+      "converged": false,
+      "note": "Round 1 initial deterministic adversarial audit",
+      "round": 1,
+      "strict_json_files_verified": 21
+    },
+    {
+      "assurance_md_bytes": 13224,
+      "assurance_ratio": 0.04288007263412182,
+      "assurance_rs_bytes": 308395,
+      "class_a_defects": [],
+      "class_a_defects_open": 0,
+      "converged": true,
+      "note": "Round 2 fix pass: resolved all 11 null JSON fields (VALIDATE+SYNTH), fixed master doc ROUTE transit counts, eliminated PACKAGE cross-scenario splicing, aligned PROOF R08/R10_D with v1_qim_engine direct-vs-preview theorem, and hardened release-audit/replay.sh/SHA256SUMS",
+      "round": 2,
+      "strict_json_files_verified": 23
+    }
+  ],
+  "iterations_executed": 2,
+  "max_iterations_allowed": 5,
+  "schema": "metroflow_q08_convergence_loop_v1"
+}

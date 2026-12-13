@@ -147,8 +147,12 @@ fn emit_validate(root: &Path, out_root: &Path) -> Result<()> {
         "grid3_full_day_s65_197": {
             "source_sha256": file_sha(&grid3_p)?,
             "step_sequence_s": [1.25, 0.625, 0.3125],
-            "refinement_1.25_vs_0.625_passed": grid3["refinement_1.25_vs_0.625"]["passed"],
-            "refinement_0.625_vs_0.3125_passed": grid3["refinement_0.625_vs_0.3125"]["passed"],
+            "refinement_1.25_vs_0.625_passed": grid3["adjacent_refinement"]["1.25_to_0.625"]["refinement"]["passed"]
+                .as_bool()
+                .ok_or("grid3 1.25_to_0.625 passed missing")?,
+            "refinement_0.625_vs_0.3125_passed": grid3["adjacent_refinement"]["0.625_to_0.3125"]["refinement"]["passed"]
+                .as_bool()
+                .ok_or("grid3 0.625_to_0.3125 passed missing")?,
         },
         "physical_invariant_totals": {
             "fifo_violations": fifo_v,
@@ -175,18 +179,35 @@ fn emit_validate(root: &Path, out_root: &Path) -> Result<()> {
             "route_grid_sha256": file_sha(&route_p)?,
             "service_arms_sha256": file_sha(&serv_p)?,
             "fixed_anchors_locked_end": route_g["arms"]["fixed"]["grids"]["ufine"]["ledger"]["locked_end"],
-            "fixed_anchors_outward_mean_s": route_g["arms"]["fixed"]["grids"]["ufine"]["cohorts"]["all_outward_28613"]["mean_s"],
+            "fixed_anchors_outward_mean_s": route_g["arms"]["fixed"]["grids"]["ufine"]["cohorts_vs_fixed"]["all_outward_28613"]["cand_mean_cost_s"]
+                .as_f64()
+                .ok_or("fixed outward mean missing")?,
             "adaptive_enroute_off_locked_end": route_g["arms"]["enroute_off"]["grids"]["ufine"]["ledger"]["locked_end"],
-            "adaptive_enroute_off_outward_mean_s": route_g["arms"]["enroute_off"]["grids"]["ufine"]["cohorts"]["all_outward_28613"]["mean_s"],
+            "adaptive_enroute_off_outward_mean_s": route_g["arms"]["enroute_off"]["grids"]["ufine"]["cohorts_vs_fixed"]["all_outward_28613"]["cand_mean_cost_s"]
+                .as_f64()
+                .ok_or("enroute_off outward mean missing")?,
             "adaptive_enroute_on_locked_end": route_g["arms"]["enroute_on"]["grids"]["ufine"]["ledger"]["locked_end"],
-            "adaptive_enroute_on_outward_mean_s": route_g["arms"]["enroute_on"]["grids"]["ufine"]["cohorts"]["all_outward_28613"]["mean_s"],
-            "adaptive_cost_reduction_supported": false,
+            "adaptive_enroute_on_outward_mean_s": route_g["arms"]["enroute_on"]["grids"]["ufine"]["cohorts_vs_fixed"]["all_outward_28613"]["cand_mean_cost_s"]
+                .as_f64()
+                .ok_or("enroute_on outward mean missing")?,
+            "adaptive_cost_reduction_supported": route_g["verdicts_vs_fixed"]["enroute_off"]["all_outward_28613"]["cost_reduction_supported"]
+                .as_bool()
+                .ok_or("route enroute_off verdict missing")?
+                || route_g["verdicts_vs_fixed"]["enroute_on"]["all_outward_28613"]["cost_reduction_supported"]
+                    .as_bool()
+                    .ok_or("route enroute_on verdict missing")?,
             "service_orig_540_locked_end": serv_a["arms"]["orig_540"]["grids"]["coarse"]["locked_end"],
             "service_orig_2160_locked_end": serv_a["arms"]["orig_2160"]["grids"]["coarse"]["locked_end"],
             "service_feeder_540_locked_end": serv_a["arms"]["feeder_540"]["grids"]["coarse"]["locked_end"],
             "service_feeder_2160_locked_end": serv_a["arms"]["feeder_2160"]["grids"]["coarse"]["locked_end"],
             "service_feeder_2160_transit_completion_pct": serv_a["arms"]["feeder_2160"]["grids"]["coarse"]["transit"]["completion_pct"],
-            "causal_outer_step_lock_detected_in_LOCK": lock_w["causal_lock_summary"],
+            "causal_outer_step_lock_detected_in_LOCK": {
+                "control_locked_end": lock_w["arms"]["control"]["locked_end"].as_u64().ok_or("lock control locked_end")?,
+                "cell1233_locked_end": lock_w["arms"]["cell1233"]["locked_end"].as_u64().ok_or("lock cell1233 locked_end")?,
+                "cell1281_locked_end": lock_w["arms"]["cell1281"]["locked_end"].as_u64().ok_or("lock cell1281 locked_end")?,
+                "first_sample_s": lock_w["arms"]["control"]["first_sample_s"].as_f64().ok_or("lock first_sample_s")?,
+                "cycle_classification": lock_w["arms"]["control"]["cycle_audit"]["classification"].as_str().ok_or("lock classification")?,
+            },
         },
         "all_physics_observations": obs_summary,
     });

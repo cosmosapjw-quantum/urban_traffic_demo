@@ -1,0 +1,441 @@
+{
+  "amended_scoped_status": "VERIFIED_SCOPED",
+  "dag_nodes_completed": 16,
+  "dag_nodes_total": 16,
+  "node": "SYNTH",
+  "nodes": [
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_clock_20261213/base_parity.json",
+          "sha256": "8f0104e78a1f3b2d4afd64d544cb8fd5a9e4236a83666f44fffcad6cc3d190e1"
+        }
+      ],
+      "node": "BASE",
+      "status": "VERIFIED_SCOPED",
+      "summary": {
+        "archived_parity_byte_equal": true,
+        "plan_validate_full_rc": 2
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_clock_20261213/clock_pairs.json",
+          "sha256": "34bcede479bfa83f0c2df664b8935fc9b22b82f72113f6329b9bb04be05bcd78"
+        },
+        {
+          "path": "results/q08_clock_20261213/first_divergence.json",
+          "sha256": "41cf884c94af0952e06d73b2dbef572a68ea3000f9b52c93e84cf930fcf2546a"
+        }
+      ],
+      "node": "CLOCK",
+      "status": "VERIFIED_SCOPED",
+      "summary": {
+        "anchors_clock_passed": true,
+        "causal_slab_passed": false,
+        "events_clock_passed": true,
+        "events_vs_anchors_exact_state_equal": {
+          "coarse": false,
+          "fine": false
+        },
+        "interaction_identified": false,
+        "interaction_note": "No slab-clock arm with persistent service epochs exists; events->anchors identifies the conditional effect of persistent service reference time given event subdivision.",
+        "verdict_code": "event_subdivision_sufficient_in_this_case_anchors_effect_secondary_or_null"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_clock_20261213/transit_balance.json",
+          "sha256": "d20842fdb27f01d92e468225a08152db8eb1a48cbe881786209cfd37e5b3a2eb"
+        }
+      ],
+      "node": "TRIP",
+      "status": "VERIFIED_SCOPED",
+      "summary": {
+        "completed": 26718,
+        "requested": 30020,
+        "unfinished": 862,
+        "unreachable": 2440
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_clock_20261213/lock_witness.json",
+          "sha256": "1c8167df5f7031d40fac0431c08d5b8a5f1d9d085ae1ef938bfce42479df31ea"
+        }
+      ],
+      "node": "LOCK",
+      "status": "VERIFIED_SCOPED",
+      "summary": {
+        "control_locked_end": 11348,
+        "first_div_keys": [
+          "cell1233",
+          "cell1281"
+        ]
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_clock_20261213/grid3.json",
+          "sha256": "9605ee24307bdd7ce7bc45ca64661704a6aa5ca7bf570809ea52a8490692445f"
+        }
+      ],
+      "node": "GRID3",
+      "status": "VERIFIED_SCOPED",
+      "summary": {
+        "both_adjacent_refinements_passed": true,
+        "grid3_passed": true,
+        "ufine_completed_63884_zero_end_stock_zero_locked": true
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_perf_20261213/timing.csv",
+          "sha256": "e0f5a048a64513205f51d4cbe9e1b31ae6d0fefecfc327cd6f5af652c37e3290"
+        },
+        {
+          "path": "results/q08_perf_20261213/resume.json",
+          "sha256": "d4f651d3de8fa76e6f85be6f381713619d1d8be8ad4fe82c4d443a94ea01b26a"
+        }
+      ],
+      "node": "PERF",
+      "status": "VERIFIED_SCOPED",
+      "summary": {
+        "coarse_ratio": 1.224677929111858,
+        "fine_ratio": 1.25295633084879,
+        "meets_600s_fine_median": false
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_dag_closeout_20261213/ARCHIVE/validation.log",
+          "sha256": "271ee902729da4aab7ce6e0869f6a427606570cef94e0f94fcc686bcedbe3419"
+        },
+        {
+          "path": "results/q08_dag_closeout_20261213/ARCHIVE/missing_inputs.json",
+          "sha256": "7b65c70149f26bce4d5472197e941a96fc911034a015b8c3700c7682d0507bbc"
+        }
+      ],
+      "node": "ARCHIVE",
+      "status": "BLOCKED_ON_UGD_3",
+      "summary": {
+        "missing_q04_files": 1671,
+        "plan_validate_rc": 2
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_dag_closeout_20261213/PORT/backend_inventory.json",
+          "sha256": "18cb7025a3514586ff7e63629cf79e0b72948e967c2bb98b10e421345f76b724"
+        },
+        {
+          "path": "results/q08_dag_closeout_20261213/PORT/fold_parity.json",
+          "sha256": "290cc15e6422fab08a84cba41419fd3a32cc07daf22d4de4ef72a9c8754ea873"
+        }
+      ],
+      "node": "PORT",
+      "status": "VERIFIED_SCOPED",
+      "summary": {
+        "external_corpus_verified": 294,
+        "loto_parity_max_diff": 2.842170943040401e-14
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_dag_closeout_20261213/ROUTE/route_grid.json",
+          "sha256": "6ede07722b1853895aceb3585fdf231c532c05fa7bd79840582781d3fcf4aca1"
+        },
+        {
+          "path": "results/q08_dag_closeout_20261213/ROUTE/route_costs.csv",
+          "sha256": "c5e520f8c3b9980a562c9d0c1a86b36bd857154fa1ad4051d21b40277a26f512"
+        }
+      ],
+      "node": "ROUTE",
+      "status": "FALSIFIED_HYPOTHESIS",
+      "summary": {
+        "cost_reduction_supported": false,
+        "enroute_off_locked": 13699,
+        "enroute_on_locked": 16758
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_dag_closeout_20261213/SERVICE/service_arms.json",
+          "sha256": "c9bf0fff0f498e3bcc251ed375f92f8d1cb2ccf5a51c8fa71ccd38dba92ecf8c"
+        },
+        {
+          "path": "results/q08_dag_closeout_20261213/SERVICE/paired_passengers.csv",
+          "sha256": "2cc86104ea9306736aa180357cf9ca339cde1ed692307cdc9945d421ab996682"
+        }
+      ],
+      "node": "SERVICE",
+      "status": "FALSIFIED_HYPOTHESIS",
+      "summary": {
+        "candidate_98_5_gate_passed": false,
+        "feeder_2160_completed": 4813,
+        "feeder_2160_locked_end": 11102,
+        "orig_2160_completed": 27580
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_dag_closeout_20261213/VALIDATE/matrix15.json",
+          "sha256": "669ce851d5c36b4e89daef7b4f352bf0bad5d4c1e9dd59d3a30979d1779c77a5"
+        },
+        {
+          "path": "results/q08_dag_closeout_20261213/VALIDATE/regimes.json",
+          "sha256": "08ebcacbaf2145470eb2c09a7af6f54836efb920a17100d4699593e865bd4939"
+        }
+      ],
+      "node": "VALIDATE",
+      "status": "BLOCKED_ON_UGD_2",
+      "summary": {
+        "matrix_passed": 13,
+        "matrix_total": 15,
+        "wardrop_regret": "UNIDENTIFIED"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_dag_closeout_20261213/PROOF/property_results.json",
+          "sha256": "158d058d9ab698a90fcbbe043428a75c0ccecede3133abad34992db337a5fed5"
+        },
+        {
+          "path": "results/q08_dag_closeout_20261213/PROOF/counterexamples.json",
+          "sha256": "6782f2f604294ccadcd1b60b1e2f060135aa01ef82443064653ea95a647a6c2d"
+        },
+        {
+          "path": "results/q08_dag_closeout_20261213/PROOF/proof_scope.md",
+          "sha256": "2bceae5233ea2484c3e584e36d5795fb1220f53979fe5d4a7d38978b3fdc6307"
+        }
+      ],
+      "node": "PROOF",
+      "status": "VERIFIED_SCOPED",
+      "summary": {
+        "mechanized_formal_proofs": 0,
+        "property_failures": 0,
+        "property_trials": 13200
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_dag_closeout_20261213/SHAPE/folds.json",
+          "sha256": "9675887a6a722cf729bf056ee2d4557f3fda303ac59e3ee61833b9ac9375e4e9"
+        },
+        {
+          "path": "results/q08_dag_closeout_20261213/SHAPE/shape_decision.md",
+          "sha256": "f6217c2559758e230a5ddca8c9b8af5575f3c99637bf71460029bf1be244bd20"
+        }
+      ],
+      "node": "SHAPE",
+      "status": "BLOCKED_ON_UGD_1",
+      "summary": {
+        "density_range": [
+          1.402681452376415,
+          2.312934710080862
+        ],
+        "gridiron_elongation": 1.9805397536789704,
+        "loto_evaluations": 218
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_dag_closeout_20261213/LUTI/epoch_ledger.csv",
+          "sha256": "e692baef5ef387883b633f53412dd23d528838675dff81743be5ed122bf10c16"
+        },
+        {
+          "path": "results/q08_dag_closeout_20261213/LUTI/rank_margin.json",
+          "sha256": "1d4c59dc0e191058a3d7ed4c6fe8c4d19c6b1f14d79e96d2ab1a3d5899425f50"
+        }
+      ],
+      "node": "LUTI",
+      "status": "VERIFIED_SCOPED",
+      "summary": {
+        "eps_max_all_epochs": 0.0,
+        "replay_bit_identical": true,
+        "runs": 13
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_dag_closeout_20261213/PACKAGE/reproduction.json",
+          "sha256": "038c2dd3aa3fac22decfb8ab54ee58072d6b797be2851d518428e1cda026053b"
+        },
+        {
+          "path": "results/q08_dag_closeout_20261213/PACKAGE/display_review.md",
+          "sha256": "981dc6d1db698e6451dfa1b34481b2239a5ec75b027ff61d772eef6d5017a022"
+        }
+      ],
+      "node": "PACKAGE",
+      "status": "BLOCKED_ON_UGD_4",
+      "summary": {
+        "deny_warnings_passed": true,
+        "frontend_stdlib_only": true,
+        "release_accepted": false
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "path": "results/q08_dag_closeout_20261213/SYNTH/claims.json",
+          "sha256": "SELF"
+        },
+        {
+          "path": "results/q08_dag_closeout_20261213/SYNTH/synthesis_ko.md",
+          "sha256": "COMPANION"
+        }
+      ],
+      "node": "SYNTH",
+      "status": "VERIFIED_SCOPED",
+      "summary": {
+        "nodes_completed": 16,
+        "release_accepted": false
+      }
+    }
+  ],
+  "plan_acceptance_status": "FAILED",
+  "release_accepted": false,
+  "schema": "metroflow_q08_synth_claims_v1",
+  "seven_scientific_dimensions": {
+    "adaptive_routing_and_gridlock": {
+      "claim": "Naive finite-horizon adaptive rerouting under s65-197 closure triggers severe herd-rerouting absorbing gridlock (enroute_off locked_end=13,699, enroute_on locked_end=16,758; mean outward cost +25,798 s / +40,042 s); unilateral Wardrop regret remains UNIDENTIFIED.",
+      "classification": "FALSIFIED_HYPOTHESIS",
+      "evidence_nodes": [
+        "ROUTE",
+        "LOCK",
+        "VALIDATE"
+      ]
+    },
+    "clock_separation": {
+      "claim": "On s65-197 [07:00, 10:00), event subdivision (clock=events) suffices to eliminate causal outer-step lock; persistent service-reference anchors (clock=anchors) produce distinct microscopic state hashes with zero coarse/fine aggregate drift, while interaction without slab-anchors remains UNIDENTIFIED.",
+      "classification": "VERIFIED_SCOPED",
+      "evidence_nodes": [
+        "BASE",
+        "CLOCK",
+        "LOCK"
+      ]
+    },
+    "dt_refinement_scope": {
+      "claim": "Fine-grid refinement 1.25->0.625->0.3125 s passes under clock=anchors on s65-197, but PLAN.json v1.4.0 4-grid 10/5/2.5/1.25 s matrix remains FAILED (13/15).",
+      "classification": "BLOCKED_ON_UGD_2",
+      "evidence_nodes": [
+        "GRID3",
+        "VALIDATE"
+      ]
+    },
+    "luti_coupling_and_formal_proof_boundary": {
+      "claim": "Fine-grid LUTI (1.25 vs 0.625 s) achieves eps_max=0.0 across 508 blocks and 3 epochs with bit-identical Epoch-1 save/restore replay, and 13,200/13,200 property trials pass (10 Rust kernel clusters + R08 reference ledger), but 0/5 S4 Lean 4 theorems are mechanized and UGD-4 packaging approval is pending.",
+      "classification": "UNVERIFIED_FORMAL_PROOF",
+      "evidence_nodes": [
+        "LUTI",
+        "PROOF",
+        "PACKAGE"
+      ]
+    },
+    "morphology_and_rust_port": {
+      "claim": "Rust backend owns 294/294 external OSM corpus and 109-town LOTO spread parity (<=1e-12), while BLK-T1-01 density (1.403-2.313x) and gridiron elongation (1.981) remain BLOCKED_ON_UGD_1 and 1,671 Q04 external raw archive files remain BLOCKED_ON_UGD_3.",
+      "classification": "BLOCKED_ON_UGD_1",
+      "evidence_nodes": [
+        "PORT",
+        "SHAPE",
+        "ARCHIVE"
+      ]
+    },
+    "solver_performance_and_equivalence": {
+      "claim": "event_fast achieves exact bit-for-bit state parity and 1.225x (1.25 s, 594.5 s median) / 1.253x (0.625 s, 627.8 s median) speedup within 7,200 s / 8 GiB hard limits and 4 GiB design goal, but misses the separate 600 s design target on 0.625 s.",
+      "classification": "VERIFIED_SCOPED",
+      "evidence_nodes": [
+        "PERF"
+      ]
+    },
+    "transit_trip_attribution_and_service": {
+      "claim": "2,440 unreachable vs 862 stranded trips are cleanly separated; orig_2160 resolves 100% of reachable trips (27,580/30,020), whereas feeder_2160 eliminates all 2,440 unreachables (unreachable=0) yet induces mixed-traffic bus-road gridlock (locked_end=11,102, completion=4,813/30,020=16.03%), falsifying the 98.5% completion gate under closure.",
+      "classification": "FALSIFIED_HYPOTHESIS",
+      "evidence_nodes": [
+        "TRIP",
+        "SERVICE"
+      ]
+    }
+  },
+  "transport_conservation_ledger_first": {
+    "river_weekday_s17_LUTI_3_epochs": {
+      "all_epochs_vehicle_transit_inmigrant_residuals": 0,
+      "fixed_base_e2_pending_cum": 238,
+      "fixed_base_e2_placed_cum": 5762,
+      "fixed_base_e2_requested_cum": 6000,
+      "prior_denied_e2_pending_cum": 27,
+      "prior_denied_e2_placed_cum": 5973,
+      "prior_denied_e2_requested_cum": 6000,
+      "prior_denied_e2_transit_completed": 24488,
+      "prior_denied_e2_transit_requested": 30506,
+      "prior_denied_e2_vehicles_offered": 71750
+    },
+    "rule": "Road vehicle leg completion and transit person request completion are NEVER interchangeable; unfinished, unreachable, and gridlocked counts are reported first.",
+    "s65_197_adaptive_routing_ROUTE": {
+      "enroute_off_completed": 15380,
+      "enroute_off_conservation_residual": 0,
+      "enroute_off_locked_end": 13699,
+      "enroute_off_offered": 43432,
+      "enroute_off_outward_unfinished": 16163,
+      "enroute_off_transit_completed": 2391,
+      "enroute_off_transit_unfinished": 25189,
+      "enroute_on_completed": 5377,
+      "enroute_on_conservation_residual": 0,
+      "enroute_on_locked_end": 16758,
+      "enroute_on_offered": 34250,
+      "enroute_on_outward_unfinished": 24535,
+      "enroute_on_transit_completed": 1208,
+      "enroute_on_transit_unfinished": 26372
+    },
+    "s65_197_fixed_anchors_baseline": {
+      "transit_bus_vehicle_legs_completed": 6210,
+      "transit_person_completed": 26718,
+      "transit_person_conservation_residual": 0,
+      "transit_person_requested": 30020,
+      "transit_person_unfinished_stranded": 862,
+      "transit_person_unreachable_no_stop": 2440,
+      "vehicle_conservation_residual": 0,
+      "vehicles_completed": 63884,
+      "vehicles_locked_end": 0,
+      "vehicles_offered": 63884
+    },
+    "s65_197_transit_supply_SERVICE_coarse": {
+      "all_arms_conservation_residual": 0,
+      "feeder_2160_locked_end": 11102,
+      "feeder_2160_transit_completed": 4813,
+      "feeder_2160_transit_unfinished": 25207,
+      "feeder_2160_transit_unreachable": 0,
+      "feeder_2160_vehicles_completed": 26604,
+      "feeder_2160_vehicles_offered": 54633,
+      "feeder_540_locked_end": 0,
+      "feeder_540_transit_completed": 21293,
+      "feeder_540_transit_unfinished": 8170,
+      "feeder_540_transit_unreachable": 557,
+      "feeder_540_vehicles_completed": 61238,
+      "feeder_540_vehicles_offered": 61238,
+      "orig_2160_locked_end": 0,
+      "orig_2160_transit_completed": 27580,
+      "orig_2160_transit_unfinished": 0,
+      "orig_2160_transit_unreachable": 2440,
+      "orig_2160_vehicles_completed": 82432,
+      "orig_2160_vehicles_offered": 82446,
+      "orig_2160_vehicles_on_road_end": 14,
+      "orig_540_locked_end": 0,
+      "orig_540_transit_completed": 26718
+    }
+  }
+}

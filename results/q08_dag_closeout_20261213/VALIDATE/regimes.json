@@ -100,12 +100,18 @@
   "arterial_closure_s65_197_regimes": {
     "adaptive_cost_reduction_supported": false,
     "adaptive_enroute_off_locked_end": 13699,
-    "adaptive_enroute_off_outward_mean_s": null,
+    "adaptive_enroute_off_outward_mean_s": 32931.923524180536,
     "adaptive_enroute_on_locked_end": 16758,
-    "adaptive_enroute_on_outward_mean_s": null,
-    "causal_outer_step_lock_detected_in_LOCK": null,
+    "adaptive_enroute_on_outward_mean_s": 47175.88054707311,
+    "causal_outer_step_lock_detected_in_LOCK": {
+      "cell1233_locked_end": 11348,
+      "cell1281_locked_end": 11349,
+      "control_locked_end": 11348,
+      "cycle_classification": "permanent_storage_deadlock_under_fixed_route",
+      "first_sample_s": 39900.0
+    },
     "fixed_anchors_locked_end": 0,
-    "fixed_anchors_outward_mean_s": null,
+    "fixed_anchors_outward_mean_s": 7133.5594993530185,
     "lock_witness_sha256": "1c8167df5f7031d40fac0431c08d5b8a5f1d9d085ae1ef938bfce42479df31ea",
     "route_grid_sha256": "6ede07722b1853895aceb3585fdf231c532c05fa7bd79840582781d3fcf4aca1",
     "service_arms_sha256": "c9bf0fff0f498e3bcc251ed375f92f8d1cb2ccf5a51c8fa71ccd38dba92ecf8c",
