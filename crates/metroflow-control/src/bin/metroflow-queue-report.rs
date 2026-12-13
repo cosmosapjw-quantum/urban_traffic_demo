@@ -106,6 +106,74 @@ fn check(l: &Value, road: u64) -> Result<Value> {
         json!({"first_sample_s":first,"cycles":cycles,"locked_vehicles":mass,"locked_cells":locked,"cyclic_cells":ne,"on_road":road,"audit_s":real(l,"audit_s")?,"scan_s":real(l,"scan_s")?,"graph_s":real(l,"graph_s")?}),
     )
 }
+fn canonical_policy(group: &str, old: &str) -> Result<String> {
+    require(
+        matches!(group, "base" | "gain300" | "causal" | "events" | "anchors"),
+        "invalid group",
+    )?;
+    require(!old.contains(";clock="), "reference spec already has clock")?;
+    let mut policy = old.to_owned();
+    if matches!(group, "causal" | "events" | "anchors") {
+        require(
+            policy.contains(";source=event;"),
+            "reference spec missing source=event",
+        )?;
+        policy = policy.replace(";source=event;", ";source=causal;");
+    }
+    if matches!(group, "events" | "anchors") {
+        require(
+            policy.contains(";transfers=live;"),
+            "reference spec missing transfers=live",
+        )?;
+        policy = policy.replace(
+            ";transfers=live;",
+            &format!(";transfers=live;clock={group};"),
+        );
+    }
+    Ok(policy)
+}
+
+fn validate_observation_env(group: &str, exec: &Value, locks_sha: &Value) -> Result<bool> {
+    require(
+        matches!(group, "base" | "gain300" | "causal" | "events" | "anchors"),
+        "invalid group",
+    )?;
+    require(
+        exec["observed_file_sha256"]["METROFLOW_QIM_QUEUE_CERT"] == *locks_sha,
+        "queue observation digest mismatch",
+    )?;
+    let vars = rows(exec, "observation_env")?;
+    let mut cert_count = 0usize;
+    let mut fast_count = 0usize;
+    for entry in vars {
+        let pair = entry
+            .as_array()
+            .filter(|a| a.len() == 2)
+            .ok_or("malformed observation_env entry")?;
+        let key = pair[0].as_str().ok_or("observation_env key")?;
+        let val = pair[1].as_str().ok_or("observation_env value")?;
+        match key {
+            "METROFLOW_QIM_QUEUE_CERT" => {
+                require(val.ends_with("/day.locks.json"), "unexpected queue cert path")?;
+                cert_count += 1;
+            }
+            "METROFLOW_QIM_EVENT_FAST" => {
+                require(
+                    group == "anchors" && val == "1",
+                    "invalid METROFLOW_QIM_EVENT_FAST selector",
+                )?;
+                fast_count += 1;
+            }
+            _ => return Err(format!("unexpected observation selector {key}")),
+        }
+    }
+    require(
+        cert_count == 1 && fast_count <= 1,
+        "duplicate or missing observation selector",
+    )?;
+    Ok(fast_count == 1)
+}
+
 fn one(dir: &Path, group: &str, step: f64, old: &Path) -> Result<(Value, Value)> {
     let d = read_json(&dir.join("day.json"))?;
     let l = read_json(&dir.join("day.locks.json"))?;
@@ -181,13 +249,7 @@ fn one(dir: &Path, group: &str, step: f64, old: &Path) -> Result<(Value, Value)>
     let manifest = source.join("closure0.manifest.sparse.json");
     let raw = read_json(&manifest)?;
     let frozen = &raw["static"];
-    let mut policy = day["run_spec"].as_str().ok_or("missing policy")?.to_owned();
-    if matches!(group, "causal" | "anchors") {
-        policy = policy.replace(";source=event;", ";source=causal;");
-    }
-    if group == "anchors" {
-        policy = policy.replace(";transfers=live;", ";transfers=live;clock=anchors;");
-    }
+    let policy = canonical_policy(group, day["run_spec"].as_str().ok_or("missing policy")?)?;
     require(
         policy == d["run_spec"]
             && file_sha(&manifest)? == d["manifest_sha256"]
@@ -214,13 +276,17 @@ fn one(dir: &Path, group: &str, step: f64, old: &Path) -> Result<(Value, Value)>
         x["cycles"][idx]["static_relaxation"] = relax(c, frozen)?;
     }
     x["clock_event_audit"] = d["clock_event_audit"].clone();
-    if group == "anchors" {
-        let fast =
-            rows(&exec, "observation_env")?.contains(&json!(["METROFLOW_QIM_EVENT_FAST", "1"]));
+    let fast = validate_observation_env(group, &exec, &s["locks_sha256"])?;
+    if matches!(group, "events" | "anchors") {
         x["road_segment_evaluations"] = json!(physical_cost(&d, fast)?);
         if fast {
             x["event_work"] = d["event_work"].clone();
         }
+    } else {
+        require(
+            d.get("clock_event_audit").is_none() && d.get("event_work").is_none(),
+            "unexpected event audit on slab clock",
+        )?;
     }
     let pending = n(v, "pending_entry")?;
     let completed = rows(v, "completed")?.iter().try_fold(0u64, |s, a| {
@@ -270,7 +336,7 @@ fn main() -> Result<()> {
     let old = Path::new(&a[2]);
     for g in &a[3..] {
         require(
-            matches!(g.as_str(), "base" | "gain300" | "causal" | "anchors")
+            matches!(g.as_str(), "base" | "gain300" | "causal" | "events" | "anchors")
                 && result.get(g).is_none(),
             "invalid group",
         )?;
@@ -432,5 +498,71 @@ fn physical_cost(d: &Value, fast: bool) -> Result<u64> {
     } else {
         require(d.get("event_work").is_none(), "unrecorded fast work")?;
         event_cost(&d["clock_event_audit"])
+    }
+}
+
+#[cfg(test)]
+mod events_and_selectors {
+    use super::*;
+    #[test]
+    fn events_policy_and_output_binding_reject_bad_selectors() {
+        let old = "kw;source=event;transfers=live;mm=x";
+        assert_eq!(
+            canonical_policy("events", old).unwrap(),
+            "kw;source=causal;transfers=live;clock=events;mm=x"
+        );
+        assert_eq!(
+            canonical_policy("anchors", old).unwrap(),
+            "kw;source=causal;transfers=live;clock=anchors;mm=x"
+        );
+        assert_eq!(
+            canonical_policy("causal", old).unwrap(),
+            "kw;source=causal;transfers=live;mm=x"
+        );
+        assert_eq!(canonical_policy("base", old).unwrap(), old);
+        assert!(canonical_policy("unknown", old).is_err());
+        assert!(
+            canonical_policy("events", "kw;source=event;transfers=live;clock=anchors;mm=x")
+                .is_err()
+        );
+
+        let lock_sha = json!("a".repeat(64));
+        let plain_exec = json!({
+            "observation_env": [["METROFLOW_QIM_QUEUE_CERT", "/tmp/x/day.locks.json"]],
+            "observed_file_sha256": {"METROFLOW_QIM_QUEUE_CERT": lock_sha}
+        });
+        assert!(!validate_observation_env("events", &plain_exec, &lock_sha).unwrap());
+        assert!(!validate_observation_env("causal", &plain_exec, &lock_sha).unwrap());
+        assert!(!validate_observation_env("anchors", &plain_exec, &lock_sha).unwrap());
+
+        let fast_exec = json!({
+            "observation_env": [
+                ["METROFLOW_QIM_QUEUE_CERT", "/tmp/x/day.locks.json"],
+                ["METROFLOW_QIM_EVENT_FAST", "1"]
+            ],
+            "observed_file_sha256": {"METROFLOW_QIM_QUEUE_CERT": lock_sha}
+        });
+        assert!(validate_observation_env("anchors", &fast_exec, &lock_sha).unwrap());
+        for group in ["events", "causal", "base", "gain300"] {
+            assert!(
+                validate_observation_env(group, &fast_exec, &lock_sha).is_err(),
+                "accepted fast flag on {group}"
+            );
+        }
+
+        let mut bad_val = fast_exec.clone();
+        bad_val["observation_env"][1][1] = json!("0");
+        assert!(validate_observation_env("anchors", &bad_val, &lock_sha).is_err());
+
+        let mut bad_sha = plain_exec.clone();
+        bad_sha["observed_file_sha256"]["METROFLOW_QIM_QUEUE_CERT"] = json!("b".repeat(64));
+        assert!(validate_observation_env("events", &bad_sha, &lock_sha).is_err());
+
+        let mut bad_extra = plain_exec.clone();
+        bad_extra["observation_env"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!(["UNKNOWN_FLAG", "1"]));
+        assert!(validate_observation_env("events", &bad_extra, &lock_sha).is_err());
     }
 }

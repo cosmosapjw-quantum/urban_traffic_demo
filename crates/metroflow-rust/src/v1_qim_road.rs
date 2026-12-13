@@ -283,6 +283,87 @@ impl QimAdmission {
     }
 }
 
+/// Read-only rejection record for bounded movement/rejection trace auditing.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct QimRejectEvent {
+    pub t: f64,
+    pub from: u32,
+    pub to: u32,
+    pub vehicle: u32,
+    pub ready_s: f64,
+    pub reason: u8,
+    pub required_m: f64,
+    pub space_m: f64,
+    pub holes_m: f64,
+    pub next_hole_s: f64,
+    pub dest_storage_m: f64,
+    pub dest_occ_m: f64,
+    pub green: bool,
+    pub dest_road_busy: bool,
+    pub dest_debt: f64,
+    pub dest_deadline_s: f64,
+}
+
+#[allow(clippy::too_many_arguments)]
+fn record_reject(
+    rejs: &mut Vec<QimRejectEvent>,
+    road: &V1Road,
+    s: &QimRoadState,
+    start_holes: &[usize],
+    mat_ptr: &[usize],
+    anchors: bool,
+    t: f64,
+    eval_t: f64,
+    from: Option<usize>,
+    to: Option<usize>,
+    vehicle: u32,
+    ready_s: f64,
+    reason: u8,
+    required_m: f64,
+    space_m: f64,
+) {
+    let green = from.map_or(true, |i| road.green(i, eval_t));
+    let (dest_storage_m, holes_m, next_hole_s, dest_occ_m, dest_road_busy, dest_debt, dest_deadline_s) =
+        if let Some(j) = to {
+            let stor = road.qim_storage(s, j);
+            let h_end = start_holes[j];
+            let h_start = mat_ptr[j].min(h_end);
+            let hm: f64 = s.cells[j].holes.iter().skip(h_start).take(h_end - h_start).map(|h| h.1).sum();
+            let nh = if h_start < h_end { s.cells[j].holes[h_start].0 } else { f64::INFINITY };
+            let occ = if space_m.is_finite() { (stor - space_m - hm).max(0.) } else { f64::NAN };
+            let c = &s.cells[j];
+            (
+                stor,
+                hm,
+                nh,
+                occ,
+                c.road_busy(anchors),
+                c.debt,
+                c.debt_epoch.map_or(f64::NAN, |ep| ep.deadline),
+            )
+        } else {
+            (f64::NAN, 0., f64::INFINITY, f64::NAN, false, 0., f64::NAN)
+        };
+    rejs.push(QimRejectEvent {
+        t,
+        from: from.map_or(u32::MAX, |i| i as u32),
+        to: to.map_or(u32::MAX, |j| j as u32),
+        vehicle,
+        ready_s,
+        reason,
+        required_m,
+        space_m,
+        holes_m,
+        next_hole_s,
+        dest_storage_m,
+        dest_occ_m,
+        green,
+        dest_road_busy,
+        dest_debt,
+        dest_deadline_s,
+    });
+}
+
 /// Theorem R05.1–R05.2: Private per-step SoA scratch buffers and monotone signal-edge cache.
 /// Never encoded into `QIMSTAT4`/`QIMSTAT5` or model identity; every buffer is overwritten
 /// or cleared before read inside `qim_step_with_scratch`.
@@ -312,6 +393,7 @@ pub(crate) struct QimStepScratch {
     sig_cache_t: f64,
     sig_cache_min_edge: f64,
     ablate_inner: bool,
+    pub(crate) rej_capture: Option<Vec<QimRejectEvent>>,
 }
 
 /// Static configuration of a QIM road run.
@@ -543,7 +625,7 @@ impl V1Road {
         if r < self.routes.len() { self.routes[r].1 } else { ext[r - self.routes.len()].1 }
     }
     /// Storage of cell i (m) under the law and replica scale.
-    fn qim_storage(&self, s: &QimRoadState, i: usize) -> f64 {
+    pub(crate) fn qim_storage(&self, s: &QimRoadState, i: usize) -> f64 {
         if s.law == QimLaw::PointQueue { f64::INFINITY } else { self.groups[i][4] * s.scale }
     }
     /// Free speed of class k on cell i under the original parameters.
@@ -816,6 +898,9 @@ impl V1Road {
         }
         s.adaptive_entries.clear();
         s.adaptive_passages.clear();
+        if let Some(rejs) = scratch.rej_capture.as_mut() {
+            rejs.clear();
+        }
         let anchors = s.clock_anchors;
         if s.adaptive_free.is_some() && (!anchors || !matches!(s.law, QimLaw::PointQueue | QimLaw::KinematicWave)) {
             return Err(val("adaptive free passage requires anchor-clock KW or point queue"));
@@ -1155,6 +1240,7 @@ impl V1Road {
             ref mut el,
             ref mut fair_out,
             ref mut future,
+            ref mut rej_capture,
             ..
         } = *scratch;
         let (mut sink, mut exit1, mut hold) = (0., 0., 0.);
@@ -1326,6 +1412,25 @@ impl V1Road {
                                             }
                                             fair_out.push((el[ks[m]].0, el[ks[m]].1));
                                         }
+                                        if let Some(rejs) = rej_capture.as_mut() {
+                                            for (m, &k) in ks.iter().enumerate() {
+                                                if done[m] {
+                                                    continue;
+                                                }
+                                                let ci = el[k].1;
+                                                let (from_opt, vid, ready_s) = if ci >= n {
+                                                    let a0 = s.cells[ci - n].pending.front().copied().unwrap();
+                                                    (None, a0.id, if admit_offer { a0.target } else { a0.birth })
+                                                } else {
+                                                    let a0 = s.cells[ci].queue[position[ci]];
+                                                    (Some(ci), a0.id, a0.target)
+                                                };
+                                                record_reject(
+                                                    rejs, self, s, start_holes, mat_ptr, anchors, now, t + dt / 2.,
+                                                    from_opt, Some(j), vid, ready_s, 2, el[k].3, room,
+                                                );
+                                            }
+                                        }
                                     }
                                     _ => fair_out.push((r, i)),
                                 }
@@ -1344,6 +1449,14 @@ impl V1Road {
                             let Some(a0) = s.cells[j].pending.front().copied() else { continue };
                             let fp = a0.mass * self.qim_footprint(ext, a0.tag);
                             if !(receive[j] > 0.) || !(free[j] > 1e-13) || space[j] + QIM_SPACE_EPS < fp {
+                                if let Some(rejs) = rej_capture.as_mut() {
+                                    let reason = if !(receive[j] > 0.) { 1 } else if !(free[j] > 1e-13) { 3 } else { 4 };
+                                    record_reject(
+                                        rejs, self, s, start_holes, mat_ptr, anchors, now, t + dt / 2.,
+                                        None, Some(j), a0.id, if admit_offer { a0.target } else { a0.birth },
+                                        reason, fp, space[j],
+                                    );
+                                }
                                 continue;
                             }
                             if causal {
@@ -1352,7 +1465,16 @@ impl V1Road {
                                 }
                                 let used = sum(causal_road_rates.as_ref().unwrap().iter()
                                     .filter(|(key, _)| s.cells[**key].debt_to == j).map(|(_, &r)| r));
-                                if qim_causal_residual(receive[j], used) == 0. { continue; }
+                                if qim_causal_residual(receive[j], used) == 0. {
+                                    if let Some(rejs) = rej_capture.as_mut() {
+                                        record_reject(
+                                            rejs, self, s, start_holes, mat_ptr, anchors, now, t + dt / 2.,
+                                            None, Some(j), a0.id, if admit_offer { a0.target } else { a0.birth },
+                                            5, fp, space[j],
+                                        );
+                                    }
+                                    continue;
+                                }
                             }
                             space[j] = (space[j] - fp).max(0.);
                             let mut a = s.cells[j].pending.pop_front().unwrap();
@@ -1369,6 +1491,16 @@ impl V1Road {
                             continue;
                         }
                         if !(send_of(i) > 0.) {
+                            if let Some(rejs) = rej_capture.as_mut() {
+                                let a = s.cells[i].queue[position[i]];
+                                let j = self.qim_dest(ext, &a);
+                                let fp = a.mass * self.qim_footprint(ext, a.tag);
+                                let sp = j.map_or(f64::NAN, |x| space[x]);
+                                record_reject(
+                                    rejs, self, s, start_holes, mat_ptr, anchors, now, t + dt / 2.,
+                                    Some(i), j, a.id, a.target, 1, fp, sp,
+                                );
+                            }
                             continue;
                         }
                         let a = s.cells[i].queue[position[i]];
@@ -1376,6 +1508,13 @@ impl V1Road {
                         let fp = a.mass * self.qim_footprint(ext, a.tag);
                         if let Some(j) = j {
                             if !(free[j] > 1e-13) || space[j] + QIM_SPACE_EPS < fp {
+                                if let Some(rejs) = rej_capture.as_mut() {
+                                    let reason = if !(free[j] > 1e-13) { 3 } else { 4 };
+                                    record_reject(
+                                        rejs, self, s, start_holes, mat_ptr, anchors, now, t + dt / 2.,
+                                        Some(i), Some(j), a.id, a.target, reason, fp, space[j],
+                                    );
+                                }
                                 continue;
                             }
                             space[j] = (space[j] - fp).max(0.);

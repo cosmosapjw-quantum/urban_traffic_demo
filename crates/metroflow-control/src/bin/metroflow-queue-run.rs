@@ -15,20 +15,45 @@ fn suffix(group: &str) -> Result<&'static str> {
     match group {
         "base" => Ok(""),
         "causal" => Ok(";source=causal"),
+        "events" => Ok(";source=causal;clock=events"),
         "anchors" => Ok(";source=causal;clock=anchors"),
         "gain300" => Ok(";routing=dynamic;route_update=10;route_abs=300"),
         _ => Err(format!("unknown group {group}")),
     }
 }
 
+fn fast_selector(group: &str, raw: Option<&std::ffi::OsStr>) -> Result<bool> {
+    suffix(group)?;
+    match raw {
+        None => Ok(false),
+        Some(v) if v == std::ffi::OsStr::new("1") && group == "anchors" => Ok(true),
+        Some(v) if v == std::ffi::OsStr::new("1") => {
+            Err(format!("METROFLOW_QIM_EVENT_FAST is invalid for group {group}"))
+        }
+        Some(_) => Err("invalid METROFLOW_QIM_EVENT_FAST selector".into()),
+    }
+}
+
 fn canonical(group: &str, old: &str) -> Result<String> {
     suffix(group)?;
+    require(!old.contains(";clock="), "reference spec already has clock")?;
     let mut s = old.to_owned();
-    if matches!(group, "causal" | "anchors") {
+    if matches!(group, "causal" | "events" | "anchors") {
+        require(
+            s.contains(";source=event;"),
+            "reference spec missing source=event",
+        )?;
         s = s.replace(";source=event;", ";source=causal;");
     }
-    if group == "anchors" {
-        s = s.replace(";transfers=live;", ";transfers=live;clock=anchors;");
+    if matches!(group, "events" | "anchors") {
+        require(
+            s.contains(";transfers=live;"),
+            "reference spec missing transfers=live",
+        )?;
+        s = s.replace(
+            ";transfers=live;",
+            &format!(";transfers=live;clock={group};"),
+        );
     }
     Ok(s)
 }
@@ -103,9 +128,7 @@ fn run(h: &Harness, old: &Path, dir: &Path, inv: &Value, group: &str, fine: bool
         &dest.join("inputs.json"),
         &json!({"group":group,"step_s":step,"argv":args,"manifest_sha256":baseline["manifest_sha256"],"mm_sha256":mm_hash,"reference":expected,"reference_states":baseline_hashes}),
     )?;
-    let fast = group == "anchors"
-        && std::env::var_os("METROFLOW_QIM_EVENT_FAST").as_deref()
-            == Some(std::ffi::OsStr::new("1"));
+    let fast = fast_selector(group, std::env::var_os("METROFLOW_QIM_EVENT_FAST").as_deref())?;
     let mut extra = vec![(OBS, path(&locks)?)];
     if fast {
         extra.push(("METROFLOW_QIM_EVENT_FAST", "1".into()));
@@ -151,7 +174,7 @@ fn main() -> Result<()> {
     let a: Vec<_> = std::env::args().skip(1).collect();
     require(
         (3..=4).contains(&a.len()),
-        "usage: metroflow-queue-run BINS OLD NEW [base|causal|anchors|gain300]",
+        "usage: metroflow-queue-run BINS OLD NEW [base|causal|events|anchors|gain300]",
     )?;
     let groups = if let Some(g) = a.get(3) {
         suffix(g)?;
@@ -159,6 +182,10 @@ fn main() -> Result<()> {
     } else {
         vec!["base", "causal", "anchors"]
     };
+    let fast_env = std::env::var_os("METROFLOW_QIM_EVENT_FAST");
+    for g in &groups {
+        fast_selector(g, fast_env.as_deref())?;
+    }
     let root = std::env::current_dir().map_err(|e| e.to_string())?;
     let bins = fs::canonicalize(&a[0]).map_err(|e| e.to_string())?;
     let old = fs::canonicalize(&a[1]).map_err(|e| e.to_string())?;
@@ -192,6 +219,7 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::ffi::OsStr;
     #[test]
     fn clocks_have_distinct_specs() {
         let old = "kw;source=event;transfers=live;mm=x";
@@ -200,11 +228,41 @@ mod tests {
             "kw;source=causal;transfers=live;clock=anchors;mm=x"
         );
         assert_eq!(
+            canonical("events", old).unwrap(),
+            "kw;source=causal;transfers=live;clock=events;mm=x"
+        );
+        assert_eq!(
             canonical("causal", old).unwrap(),
             "kw;source=causal;transfers=live;mm=x"
         );
         assert_eq!(canonical("base", old).unwrap(), old);
+        assert_eq!(suffix("events").unwrap(), ";source=causal;clock=events");
         assert!(suffix("other").is_err());
+        assert!(suffix("slab").is_err());
+        assert!(canonical("events", "kw;source=event;transfers=live;clock=events;mm=x").is_err());
+        assert!(canonical("events", "kw;transfers=live;mm=x").is_err());
+    }
+    #[test]
+    fn fast_selector_rejects_invalid_group_or_value() {
+        assert!(!fast_selector("anchors", None).unwrap());
+        assert!(!fast_selector("events", None).unwrap());
+        assert!(!fast_selector("causal", None).unwrap());
+        assert!(fast_selector("anchors", Some(OsStr::new("1"))).unwrap());
+        for (group, val) in [
+            ("events", "1"),
+            ("causal", "1"),
+            ("base", "1"),
+            ("gain300", "1"),
+            ("anchors", "0"),
+            ("anchors", ""),
+            ("anchors", "true"),
+            ("events", "0"),
+        ] {
+            assert!(
+                fast_selector(group, Some(OsStr::new(val))).is_err(),
+                "accepted {group} with METROFLOW_QIM_EVENT_FAST={val:?}"
+            );
+        }
     }
     #[test]
     fn reject_incomplete_digests() {

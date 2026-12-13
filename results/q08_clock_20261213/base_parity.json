@@ -1,0 +1,112 @@
+{
+  "archived_compare_byte_equal_to_paired": true,
+  "archived_parity_summary": {
+    "coarse": {
+      "baseline_peak_rss_bytes": 160710656,
+      "baseline_wall_s": 925.828560896,
+      "baseline_work": {
+        "direct_steps": 0,
+        "replays": 63882,
+        "road_evaluations": 1174326,
+        "road_evaluations_saved_fraction": 0.0,
+        "skipped_settlements": 0,
+        "snapshots": 370148,
+        "snapshots_saved_fraction": 0.0,
+        "visits": 370148
+      },
+      "completed_by_mode": [
+        57226,
+        448,
+        6210
+      ],
+      "fast_peak_rss_bytes": 160415744,
+      "fast_wall_s": 693.164338146,
+      "fast_work": {
+        "direct_steps": 180686,
+        "replays": 63882,
+        "road_evaluations": 930281,
+        "road_evaluations_saved_fraction": 0.2078170797546848,
+        "skipped_settlements": 244045,
+        "snapshots": 189462,
+        "snapshots_saved_fraction": 0.4881452824275695,
+        "visits": 370148
+      },
+      "locked_end": 0,
+      "physical_report_equal": true,
+      "queue_samples_equal": 288,
+      "state_digests_equal": 4
+    },
+    "fine": {
+      "baseline_peak_rss_bytes": 167854080,
+      "baseline_wall_s": 1129.050425113,
+      "baseline_work": {
+        "direct_steps": 0,
+        "replays": 63882,
+        "road_evaluations": 1381686,
+        "road_evaluations_saved_fraction": 0.0,
+        "skipped_settlements": 0,
+        "snapshots": 439268,
+        "snapshots_saved_fraction": 0.0,
+        "visits": 439268
+      },
+      "completed_by_mode": [
+        57226,
+        448,
+        6210
+      ],
+      "fast_peak_rss_bytes": 167944192,
+      "fast_wall_s": 762.125303634,
+      "fast_work": {
+        "direct_steps": 235535,
+        "replays": 63882,
+        "road_evaluations": 1068521,
+        "road_evaluations_saved_fraction": 0.2266542470575804,
+        "skipped_settlements": 313165,
+        "snapshots": 203733,
+        "snapshots_saved_fraction": 0.5361988581002941,
+        "visits": 439268
+      },
+      "locked_end": 0,
+      "physical_report_equal": true,
+      "queue_samples_equal": 288,
+      "state_digests_equal": 4
+    }
+  },
+  "base_commit": "85ace690a3c457f0dc3a49b41f44d039bea7c5ed",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+  "event_paired_sha256": "c77c8fbaeb501a5825fc8aba573903df7c7fd42cb1f49fa1c45a651b2885da2b",
+  "plan_validate_full_exit_code": 2,
+  "plan_validate_full_reason": "Q04 external raw archive missing or non-canonical (C03_binary_receipt.json)",
+  "plan_validate_repo": {
+    "acceptance_status": "FAILED",
+    "amended_acceptance_status": "VERIFIED_SCOPED",
+    "automatic_restart": false,
+    "external_q04_raw_verified": false,
+    "historical_full_days": "0/9",
+    "historical_refinements": "0/3",
+    "next": [],
+    "nodes": 5,
+    "original_v03": "SUPERSEDED_HISTORICAL_BLOCKED",
+    "plan_authority": "docs/qim/PLAN.json",
+    "plan_id": "METROFLOW-QIM-KW-PRIMARY",
+    "release_accepted": false,
+    "scope": "committed_repo_artifacts_only",
+    "status": "REPO_ARTIFACTS_VALIDATED",
+    "version": "1.4.0"
+  },
+  "queue_comparison_sha256": "ba5a411474d79e22cc2cf5de3caa4ae3b82897bfd066bae3be91820bdb703508",
+  "refinement_equal": true,
+  "refinement_passed": true,
+  "release_binaries_sha256": {
+    "metroflow": "acf0ecb5b394ed77458bf78b75b26f2e1989b42f2b987e891ff21fcfb9552e94",
+    "metroflow-event-compare": "26c82dfca04a6fe5dc6d64b6af23942618a303290fc20b9ba93484945053d7af",
+    "metroflow-q04-inventory-gap": "0e556d0bbd600b290979dddfb5f6417f23221b15148e8da020775772ecead1e4",
+    "metroflow-qim-run": "eda6458a9007883962452163e159ef992cfa2f896f1c63eac0ac91197b9c0615",
+    "metroflow-queue-report": "6bdb08dba4ac1cf4f0227e96baa469b60cb5ee1a2c6cc0830ef659538ca14498",
+    "metroflow-queue-run": "157c07d4b4d9a416df6a76b758d845f040b98f750869f8f739b792cb1bfe1a57"
+  },
+  "replay_inputs_sha256_file_sha256": "abc1f9e875f610cb3d1ef421ab512b96366cfc59d6f2187fe5d3584fbdd92702",
+  "replay_inputs_tar_sha256": "863f14a903c9f65dc5b325e5eb7101f363d641787147ffabe94cbf32b6eeb423",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "schema": "metroflow_q08_base_identity_v1"
+}

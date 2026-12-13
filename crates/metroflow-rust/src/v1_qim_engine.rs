@@ -28,6 +28,8 @@ use std::collections::{BTreeMap, BinaryHeap};
 
 #[path = "v1_event_fast.rs"]
 mod event_fast;
+#[path = "v1_move_trace.rs"]
+mod move_trace;
 #[path = "v1_qim_physics.rs"]
 mod physics;
 use crate::v1_road::v1_qim_road::queue_lock::Audit as QueueAudit;
@@ -774,6 +776,7 @@ struct RoadOutput {
     firsts: Vec<(u32, f64)>,
     moves: Vec<QimEvent>,
     sinks: Vec<QimEvent>,
+    rejections: Vec<crate::v1_road::v1_qim_road::QimRejectEvent>,
 }
 impl RoadOutput {
     fn push(&mut self, e: QimEvent, observe: bool) {
@@ -859,6 +862,7 @@ pub(crate) struct QimEngine<'a> {
     clock_event_audit: [u64; 4],
     physics: Option<Box<physics::Observer>>,
     queue_audit: Option<Box<QueueAudit>>,
+    move_trace: Option<Box<move_trace::Observer>>,
 }
 
 impl<'a> QimEngine<'a> {
@@ -987,6 +991,7 @@ impl<'a> QimEngine<'a> {
             clock_event_audit: [0; 4],
             physics: None,
             queue_audit: None,
+            move_trace: None,
         };
         s.integerize(&freight)?;
         Ok(s)
@@ -1721,19 +1726,23 @@ impl<'a> QimEngine<'a> {
 
     fn road_segment(&mut self, dt: f64, offers: Vec<QimAtom>) -> CoreResult<(QimTickStats, RoadOutput)> {
         let mut output = RoadOutput::default();
-        let observe = self.route.is_some() || self.physics.is_some();
+        let observe = self.route.is_some() || self.physics.is_some() || self.move_trace.is_some();
         let stats = if self.ablate_c08 {
             self.road.qim_step_ablated(&mut self.road_state, dt, offers, &mut |e| output.push(e, observe))?
         } else {
             self.road.qim_step_with_scratch(&mut self.road_state, dt, offers, &mut self.step_scratch, &mut |e| output.push(e, observe))?
         };
+        if let Some(rejs) = self.step_scratch.rej_capture.as_mut() {
+            output.rejections.append(rejs);
+        }
         Ok((stats, output))
     }
 
     /// Commit observer and engine effects once, never for a discarded road preview.
     fn accept_road_output(&mut self, output: RoadOutput) -> CoreResult<()> {
-        let RoadOutput { firsts, moves, sinks } = output;
+        let RoadOutput { firsts, moves, sinks, rejections } = output;
         if let Some(audit) = self.physics.as_mut() { audit.commit(&self.road_state, &moves)?; }
+        if let Some(tr) = self.move_trace.as_mut() { tr.commit(self.road, &self.road_state, &moves, &rejections); }
         let observe = self.route.is_some();
         for (id, entered) in firsts {
             let v = &self.vtrips[id as usize];
@@ -1883,9 +1892,12 @@ impl<'a> QimEngine<'a> {
 
                 let (stats, output) = if fast && self.road.qim_no_sink_before(&self.road_state, t + (next - t)) {
                     let mut output = RoadOutput::default();
-                    let observe = self.route.is_some() || self.physics.is_some();
+                    let observe = self.route.is_some() || self.physics.is_some() || self.move_trace.is_some();
                     let stats = self.road.qim_step_with_scratch(&mut self.road_state, next - t, Vec::new(),
                         &mut self.preview_scratch, &mut |e| output.push(e, observe))?;
+                    if let Some(rejs) = self.preview_scratch.rej_capture.as_mut() {
+                        output.rejections.append(rejs);
+                    }
                     self.clock_event_audit[1] += 1;
                     self.event_fast.direct += 1;
                     self.event_fast.evaluations += 1;
@@ -1897,12 +1909,15 @@ impl<'a> QimEngine<'a> {
                     }
                     let mut preview = self.preview_workspace.snapshot(&self.road_state);
                     let mut output = RoadOutput::default();
-                    let observe = self.route.is_some() || self.physics.is_some();
+                    let observe = self.route.is_some() || self.physics.is_some() || self.move_trace.is_some();
                     let preview_stats = if self.ablate_c08 {
                         self.road.qim_step_ablated(&mut preview, next - t, Vec::new(), &mut |e| output.push(e, observe))?
                     } else {
                         self.road.qim_step_with_scratch(&mut preview, next - t, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe))?
                     };
+                    if let Some(rejs) = self.preview_scratch.rej_capture.as_mut() {
+                        output.rejections.append(rejs);
+                    }
                     self.clock_event_audit[1] += 1;
                     let first = output.sinks.iter().map(|e| e.end).min_by(f64::total_cmp);
                     match first {
@@ -2710,6 +2725,11 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
     }
     q.physics = physics::Observer::from_env(q.road, &q.road_state, q.dt)?;
     q.queue_audit = QueueAudit::open(q.dt, end_s)?;
+    q.move_trace = move_trace::Observer::from_env()?;
+    if q.move_trace.is_some() {
+        q.step_scratch.rej_capture = Some(Vec::new());
+        q.preview_scratch.rej_capture = Some(Vec::new());
+    }
     if std::env::var_os("METROFLOW_QIM_EVENT_FAST").as_deref() == Some(std::ffi::OsStr::new("1")) {
         q.enable_event_fast();
     }
@@ -2875,6 +2895,7 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
     report["step_s"] = serde_json::json!(dt);
     if let Some(a) = q.queue_audit.as_ref() { a.finish(&report, &binding)?; }
     if let Some(audit) = q.physics.as_mut() { audit.finish(&binding, &report)?; }
+    if let Some(tr) = q.move_trace.as_mut() { tr.finish(&binding, &report)?; }
     Ok(report)
 }
 
@@ -3152,7 +3173,37 @@ mod tests {
             offer_audit: [[0.;5];3], causal_event_lag: [EventLag::default();14], clock_event_audit: [0;4],
             physics: None,
             queue_audit: None,
+            move_trace: None,
         }
+    }
+
+    #[test]
+    fn move_trace_preserves_wire_state_and_skips_discarded_previews() {
+        let road = event_clock_road();
+        let mut plain = event_clock_freight_fixture(&road, 1.0, true);
+        plain.advance(12., &mut 0.).unwrap();
+        let expected_bytes = plain.encode();
+
+        let out = std::env::temp_dir().join(format!("qim_move_trace_test_{}.json", std::process::id()));
+        let _ = std::fs::remove_file(&out);
+        let mut traced = event_clock_freight_fixture(&road, 1.0, true);
+        traced.move_trace = Some(Box::new(move_trace::Observer::open(out.clone(), Some("moves:0:8")).unwrap()));
+        traced.step_scratch.rej_capture = Some(Vec::new());
+        traced.preview_scratch.rej_capture = Some(Vec::new());
+        traced.advance(12., &mut 0.).unwrap();
+        assert_eq!(traced.encode(), expected_bytes, "move_trace altered wire state");
+        assert!(traced.clock_event_audit[2] >= 1, "expected at least one discarded preview replay");
+        let rep = traced.report();
+        traced.move_trace.as_mut().unwrap().finish(&serde_json::json!({}), &rep).unwrap();
+        let doc: serde_json::Value = serde_json::from_slice(&std::fs::read(&out).unwrap()).unwrap();
+        // Leg 0 exits cell 0 at t=10.25 (1 committed move); leg 1 stays on cell 1 at t=12.0.
+        // Discarded preview replay must not double-count leg 0's exit.
+        assert!(traced.vtrips[1].exit.is_nan());
+        assert_eq!(doc["total_moves"].as_u64(), Some(1));
+        assert_eq!(doc["window_moves"].as_array().unwrap().len(), 1);
+        // Existing file path must fail closed
+        assert!(move_trace::Observer::open(out.clone(), None).is_err());
+        let _ = std::fs::remove_file(&out);
     }
 
     #[test]

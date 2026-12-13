@@ -4308,7 +4308,7 @@ impl V1Road {
             .filter(|w| w.0 == i && w.1 <= t && t < w.2)
             .fold(1.0, |a, w| a * w.3)
     }
-    fn green(&self, i: usize, t: f64) -> bool {
+    pub(crate) fn green(&self, i: usize, t: f64) -> bool {
         self.signals[i].map_or(true, |(c, g, o)| (t - o).rem_euclid(c) < g)
     }
     fn blank(&self, t: f64) -> RoadState {
