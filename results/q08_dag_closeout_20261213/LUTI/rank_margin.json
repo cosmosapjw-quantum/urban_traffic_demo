@@ -1,0 +1,582 @@
+{
+  "adapter": "full",
+  "arm_epoch_records": {
+    "fixed_base_coarse_e0": {
+      "city_identity_after": "52644a370440f6ba8a2beeacde18b55ca384f72f4cba6cee14b9b18f0538dda2",
+      "city_identity_before": "faa8295ea1fdaaf5b7eddc1f39c9699e11b8440f1ff7651d806eb95364922073",
+      "eligible_blocks": 508,
+      "next_service": "arterial-base",
+      "peak_rss_bytes": 3344125952,
+      "pending_cum": 0,
+      "placed_cum": 2000,
+      "placed_epoch": 2000,
+      "projects": 5,
+      "requested_cum": 2000,
+      "service": "arterial-base",
+      "state_sha256": [
+        "b410354312aff9efea201d1b77518062f86518162b23efea6639dca5054a72be",
+        "b2992d95a0acc84d9938957bc59277d5c4355d8373b813d55f0bb9d9faeeb4b0",
+        "24dffe19099499fafc40b8006832d893fe629d8723bdebbb93d675c4bb0577eb",
+        "4dd6ae460c4772c425644531e3c5e7c27d34b3e9b806152f84392b8138db3feb"
+      ],
+      "transit": {
+        "completed": 23029,
+        "requested": 30022,
+        "residual": 0,
+        "unfinished": 1116,
+        "unreachable": 5877
+      },
+      "vehicles": {
+        "completed": 66636,
+        "offered": 66636,
+        "residual": 0
+      },
+      "wall_s": 406.66429958
+    },
+    "fixed_base_coarse_e1": {
+      "city_identity_after": "75bbc9a150d6e98a6512b7ec8945afee0d1463cf134a298192ff686d92083562",
+      "city_identity_before": "52644a370440f6ba8a2beeacde18b55ca384f72f4cba6cee14b9b18f0538dda2",
+      "eligible_blocks": 508,
+      "next_service": "arterial-base",
+      "peak_rss_bytes": 3343986688,
+      "pending_cum": 0,
+      "placed_cum": 4000,
+      "placed_epoch": 2000,
+      "projects": 6,
+      "requested_cum": 4000,
+      "service": "arterial-base",
+      "state_sha256": [
+        "94ab9db97475f894fbdcf450a3ffe6e026181ab417f02e6d0065a0698c4a758b",
+        "ef07e958b78dc5db71fae7906814c69e6b666bfd5ccb6b6633507beb88ed9dc7",
+        "7991f080d6c99289a5381dc3543cbc3721da56bec3bf84b667bbacfc87650f41",
+        "af5065bcc5a5480729f023f03de3fcde8a1059b2b6b0e28ee39e508bfcbb0a61"
+      ],
+      "transit": {
+        "completed": 23422,
+        "requested": 30054,
+        "residual": 0,
+        "unfinished": 1071,
+        "unreachable": 5561
+      },
+      "vehicles": {
+        "completed": 67016,
+        "offered": 67016,
+        "residual": 0
+      },
+      "wall_s": 359.3815395
+    },
+    "fixed_base_coarse_e2": {
+      "city_identity_after": "accfb9aacd9121f677188806d9f365c6102871802d79559c0780a103db8d07af",
+      "city_identity_before": "75bbc9a150d6e98a6512b7ec8945afee0d1463cf134a298192ff686d92083562",
+      "eligible_blocks": 508,
+      "next_service": "arterial-base",
+      "peak_rss_bytes": 3344109568,
+      "pending_cum": 238,
+      "placed_cum": 5762,
+      "placed_epoch": 1762,
+      "projects": 10,
+      "requested_cum": 6000,
+      "service": "arterial-base",
+      "state_sha256": [
+        "4084a3fa121d2d308c15fd1182ac57177ba059c52955bf7359b2756f2780465e",
+        "aec1e5a6724e2c97e1cc26a1b5e3b40ad8d88e3588948af400d590d382144110",
+        "bd03ed9e2e82a2cfaa819fca407d87c8e6f7ee6b8b5594fbe4a277b7d19fc0df",
+        "7115d621f62eb09838fdeb211a440295fdb65bdc9a0c7c99e08dbc64c0dbd94b"
+      ],
+      "transit": {
+        "completed": 23393,
+        "requested": 30374,
+        "residual": 0,
+        "unfinished": 1304,
+        "unreachable": 5677
+      },
+      "vehicles": {
+        "completed": 67396,
+        "offered": 67396,
+        "residual": 0
+      },
+      "wall_s": 368.768093608
+    },
+    "fixed_base_fine_e0": {
+      "city_identity_after": "52644a370440f6ba8a2beeacde18b55ca384f72f4cba6cee14b9b18f0538dda2",
+      "city_identity_before": "faa8295ea1fdaaf5b7eddc1f39c9699e11b8440f1ff7651d806eb95364922073",
+      "eligible_blocks": 508,
+      "next_service": "arterial-base",
+      "peak_rss_bytes": 3343941632,
+      "pending_cum": 0,
+      "placed_cum": 2000,
+      "placed_epoch": 2000,
+      "projects": 5,
+      "requested_cum": 2000,
+      "service": "arterial-base",
+      "state_sha256": [
+        "ca65b3a17e6284dbfc7ac0dbbc17bc6c60ba92671280ff2fd7c33695c2cfff9f",
+        "a84fdc918278665ccbdc066500b4482fcd14b2bf6354ca75776278168a9daaf5",
+        "e1595fb80373041ccdbf3416cd31b6529a319479fe0fb502989527573cb98489",
+        "e6566d9af10878d233293555ee739a4b7264782c25ebd0c3de74b9efcc96a8c4"
+      ],
+      "transit": {
+        "completed": 23029,
+        "requested": 30022,
+        "residual": 0,
+        "unfinished": 1116,
+        "unreachable": 5877
+      },
+      "vehicles": {
+        "completed": 66636,
+        "offered": 66636,
+        "residual": 0
+      },
+      "wall_s": 416.0949735
+    },
+    "fixed_base_fine_e1": {
+      "city_identity_after": "75bbc9a150d6e98a6512b7ec8945afee0d1463cf134a298192ff686d92083562",
+      "city_identity_before": "52644a370440f6ba8a2beeacde18b55ca384f72f4cba6cee14b9b18f0538dda2",
+      "eligible_blocks": 508,
+      "next_service": "arterial-base",
+      "peak_rss_bytes": 3344027648,
+      "pending_cum": 0,
+      "placed_cum": 4000,
+      "placed_epoch": 2000,
+      "projects": 6,
+      "requested_cum": 4000,
+      "service": "arterial-base",
+      "state_sha256": [
+        "8a7268bd27caeda46bc4d0787159f499b6835f089dc3c3dbd2c908ffc3b7b05c",
+        "7385d32564bbf0aca66913aaf91b5f90aebd31cf2b20058ae0edde3e951e1ec7",
+        "a531d4a5863866ab57b1658e3d2aeab4b8102b1a3a02d093e11572fe575976e1",
+        "3778c176727a16e83c1202d911b9cb52f21a87bc8210b47618eff2fc40a51412"
+      ],
+      "transit": {
+        "completed": 23422,
+        "requested": 30054,
+        "residual": 0,
+        "unfinished": 1071,
+        "unreachable": 5561
+      },
+      "vehicles": {
+        "completed": 67016,
+        "offered": 67016,
+        "residual": 0
+      },
+      "wall_s": 412.485287669
+    },
+    "fixed_base_fine_e2": {
+      "city_identity_after": "accfb9aacd9121f677188806d9f365c6102871802d79559c0780a103db8d07af",
+      "city_identity_before": "75bbc9a150d6e98a6512b7ec8945afee0d1463cf134a298192ff686d92083562",
+      "eligible_blocks": 508,
+      "next_service": "arterial-base",
+      "peak_rss_bytes": 3345473536,
+      "pending_cum": 238,
+      "placed_cum": 5762,
+      "placed_epoch": 1762,
+      "projects": 10,
+      "requested_cum": 6000,
+      "service": "arterial-base",
+      "state_sha256": [
+        "cf484f6acc40b016a10c6b57d3193b75cd1e8936a8aa8087efa161e586598ae1",
+        "6533425736666a8bb62690ff025a814007acd457fec962751dbe5405e865b590",
+        "ced2081a26239837ca7a139037fa7f2a6e6b8467e1b72883fc2d33bd05c627a7",
+        "66a0e4159063b16b15630967e13ebd5de12e35d7ab0e887a21157614eb6ee63a"
+      ],
+      "transit": {
+        "completed": 23393,
+        "requested": 30374,
+        "residual": 0,
+        "unfinished": 1304,
+        "unreachable": 5677
+      },
+      "vehicles": {
+        "completed": 67396,
+        "offered": 67396,
+        "residual": 0
+      },
+      "wall_s": 407.11675776
+    },
+    "prior_denied_coarse_e0": {
+      "city_identity_after": "52644a370440f6ba8a2beeacde18b55ca384f72f4cba6cee14b9b18f0538dda2",
+      "city_identity_before": "faa8295ea1fdaaf5b7eddc1f39c9699e11b8440f1ff7651d806eb95364922073",
+      "eligible_blocks": 508,
+      "next_service": "arterial-upgrade:2",
+      "peak_rss_bytes": 3343036416,
+      "pending_cum": 0,
+      "placed_cum": 2000,
+      "placed_epoch": 2000,
+      "projects": 5,
+      "requested_cum": 2000,
+      "service": "arterial-base",
+      "state_sha256": [
+        "b410354312aff9efea201d1b77518062f86518162b23efea6639dca5054a72be",
+        "b2992d95a0acc84d9938957bc59277d5c4355d8373b813d55f0bb9d9faeeb4b0",
+        "24dffe19099499fafc40b8006832d893fe629d8723bdebbb93d675c4bb0577eb",
+        "4dd6ae460c4772c425644531e3c5e7c27d34b3e9b806152f84392b8138db3feb"
+      ],
+      "transit": {
+        "completed": 23029,
+        "requested": 30022,
+        "residual": 0,
+        "unfinished": 1116,
+        "unreachable": 5877
+      },
+      "vehicles": {
+        "completed": 66636,
+        "offered": 66636,
+        "residual": 0
+      },
+      "wall_s": 406.014945127
+    },
+    "prior_denied_coarse_e1": {
+      "city_identity_after": "84b3f4f95d4203809bb5d4b4ca0d6ee0902af73c5513424db704a61579f06930",
+      "city_identity_before": "52644a370440f6ba8a2beeacde18b55ca384f72f4cba6cee14b9b18f0538dda2",
+      "eligible_blocks": 508,
+      "next_service": "arterial-upgrade:2",
+      "peak_rss_bytes": 3343794176,
+      "pending_cum": 0,
+      "placed_cum": 4000,
+      "placed_epoch": 2000,
+      "projects": 7,
+      "requested_cum": 4000,
+      "service": "arterial-upgrade:2",
+      "state_sha256": [
+        "e92455522392cac9e7cec5524e0fe2bb3611df294b517459e3fda263a367b941",
+        "71c8f08b1b03d314899b9ba7d71ef00d67914894c7fd76b693eef8bce18c9f66",
+        "076f04c31b6a03c989d1516e36e68a7827201beae592d21ea0fb839f4b6b506f",
+        "4010ddc5b7b147ad3c15e58c5b1d46a4e90146c71fe2ecb0d71c5fb4ec88c3dd"
+      ],
+      "transit": {
+        "completed": 24449,
+        "requested": 30054,
+        "residual": 0,
+        "unfinished": 55,
+        "unreachable": 5550
+      },
+      "vehicles": {
+        "completed": 71368,
+        "offered": 71368,
+        "residual": 0
+      },
+      "wall_s": 373.937098517
+    },
+    "prior_denied_coarse_e2": {
+      "city_identity_after": "f4b8b33270bc347cc197a78bddb7e51cdfcfaa51bcd64927e81b9a74f69194d9",
+      "city_identity_before": "84b3f4f95d4203809bb5d4b4ca0d6ee0902af73c5513424db704a61579f06930",
+      "eligible_blocks": 508,
+      "next_service": "arterial-upgrade:2",
+      "peak_rss_bytes": 3343929344,
+      "pending_cum": 27,
+      "placed_cum": 5973,
+      "placed_epoch": 1973,
+      "projects": 10,
+      "requested_cum": 6000,
+      "service": "arterial-upgrade:2",
+      "state_sha256": [
+        "8c4e912dae19d457cf5cc38ec926c20dd7fec0d1265bf6a5104b3cff0ad60181",
+        "8dbf76772d5b2220458c2a76118522de54242d55ee0637dc8488db8717c2a2f3",
+        "edbfaf4c407abd9af92b8e187e4191209a5aa01a5f94b8c711f1ef6cc7478904",
+        "cc28e8f1ead9d6e3dddb6f40f997b06d72c03287bef6f4b6785e52661e963313"
+      ],
+      "transit": {
+        "completed": 24488,
+        "requested": 30506,
+        "residual": 0,
+        "unfinished": 164,
+        "unreachable": 5854
+      },
+      "vehicles": {
+        "completed": 71750,
+        "offered": 71750,
+        "residual": 0
+      },
+      "wall_s": 371.783373799
+    },
+    "prior_denied_fine_e0": {
+      "city_identity_after": "52644a370440f6ba8a2beeacde18b55ca384f72f4cba6cee14b9b18f0538dda2",
+      "city_identity_before": "faa8295ea1fdaaf5b7eddc1f39c9699e11b8440f1ff7651d806eb95364922073",
+      "eligible_blocks": 508,
+      "next_service": "arterial-upgrade:2",
+      "peak_rss_bytes": 3343974400,
+      "pending_cum": 0,
+      "placed_cum": 2000,
+      "placed_epoch": 2000,
+      "projects": 5,
+      "requested_cum": 2000,
+      "service": "arterial-base",
+      "state_sha256": [
+        "ca65b3a17e6284dbfc7ac0dbbc17bc6c60ba92671280ff2fd7c33695c2cfff9f",
+        "a84fdc918278665ccbdc066500b4482fcd14b2bf6354ca75776278168a9daaf5",
+        "e1595fb80373041ccdbf3416cd31b6529a319479fe0fb502989527573cb98489",
+        "e6566d9af10878d233293555ee739a4b7264782c25ebd0c3de74b9efcc96a8c4"
+      ],
+      "transit": {
+        "completed": 23029,
+        "requested": 30022,
+        "residual": 0,
+        "unfinished": 1116,
+        "unreachable": 5877
+      },
+      "vehicles": {
+        "completed": 66636,
+        "offered": 66636,
+        "residual": 0
+      },
+      "wall_s": 419.344309926
+    },
+    "prior_denied_fine_e1": {
+      "city_identity_after": "84b3f4f95d4203809bb5d4b4ca0d6ee0902af73c5513424db704a61579f06930",
+      "city_identity_before": "52644a370440f6ba8a2beeacde18b55ca384f72f4cba6cee14b9b18f0538dda2",
+      "eligible_blocks": 508,
+      "next_service": "arterial-upgrade:2",
+      "peak_rss_bytes": 3343572992,
+      "pending_cum": 0,
+      "placed_cum": 4000,
+      "placed_epoch": 2000,
+      "projects": 7,
+      "requested_cum": 4000,
+      "service": "arterial-upgrade:2",
+      "state_sha256": [
+        "7367abd5dbb695379dcf4d5e1832df47b8cb02dfaac224396b00a2a48f78b87c",
+        "c4c584a616683e66fff7959678afc1dc861a9691c5ce78f890d1b8a7fe6d741e",
+        "fa9e4503d8d06bd0725c93a67dcc2112bff24cfc0b4b82656fd571b6f15a4ad3",
+        "d560bb438575f7491aecd4ca44206874bc217e87e432bb8b239db1019c1a905e"
+      ],
+      "transit": {
+        "completed": 24449,
+        "requested": 30054,
+        "residual": 0,
+        "unfinished": 55,
+        "unreachable": 5550
+      },
+      "vehicles": {
+        "completed": 71368,
+        "offered": 71368,
+        "residual": 0
+      },
+      "wall_s": 422.913211174
+    },
+    "prior_denied_fine_e2": {
+      "city_identity_after": "f4b8b33270bc347cc197a78bddb7e51cdfcfaa51bcd64927e81b9a74f69194d9",
+      "city_identity_before": "84b3f4f95d4203809bb5d4b4ca0d6ee0902af73c5513424db704a61579f06930",
+      "eligible_blocks": 508,
+      "next_service": "arterial-upgrade:2",
+      "peak_rss_bytes": 3344531456,
+      "pending_cum": 27,
+      "placed_cum": 5973,
+      "placed_epoch": 1973,
+      "projects": 10,
+      "requested_cum": 6000,
+      "service": "arterial-upgrade:2",
+      "state_sha256": [
+        "8cf1e594d5d7363389a5b0d06c82f48f7b5516d48e7205dc65d58e2cfe0eb6e7",
+        "ea28fda40171b041edc4083100b7908e035aaf3357e0ba3cd3f2e30d1599f965",
+        "f92fdc699ea1b7c80af95b0a1a09015ca646eabcdb74ba6f2613cd63d199758d",
+        "21c11ab1b5bec4ae755f3d77f30fdfba7c37850ced23bc02ac2c5aa743d1cb78"
+      ],
+      "transit": {
+        "completed": 24488,
+        "requested": 30506,
+        "residual": 0,
+        "unfinished": 164,
+        "unreachable": 5854
+      },
+      "vehicles": {
+        "completed": 71750,
+        "offered": 71750,
+        "residual": 0
+      },
+      "wall_s": 420.716103649
+    }
+  },
+  "case": "river_weekday_s17",
+  "comparisons": {
+    "fixed_base": {
+      "epoch_0": {
+        "common_xn_125_vs_0625": {
+          "common_city_identity": "faa8295ea1fdaaf5b7eddc1f39c9699e11b8440f1ff7651d806eb95364922073",
+          "eligibility_flips": 0,
+          "eligible_both_blocks": 508,
+          "eps_max": 0.0,
+          "eps_median": 0.0,
+          "eps_p95": 0.0,
+          "inner_band_inversions": 0,
+          "inner_band_pairs": 0,
+          "outer_band_inversions": 0,
+          "outer_band_pairs": 128778,
+          "rule_a_projects_0625": 5,
+          "rule_a_projects_125": 5,
+          "rule_a_projects_overlap": 5,
+          "rule_a_residents_moved_half_l1": 0.0,
+          "total_candidate_pairs": 128778,
+          "triangle_inequality_certified": true,
+          "two_eps_max": 0.0
+        },
+        "evolved_city_identity_match_after": true,
+        "evolved_residents_half_l1_after": 0.0,
+        "evolved_residents_half_l1_before": 0.0,
+        "evolved_same_stock_and_service_at_start": true,
+        "evolved_service_0625": "arterial-base",
+        "evolved_service_125": "arterial-base",
+        "shadow_common_xn_run_executed": false
+      },
+      "epoch_1": {
+        "common_xn_125_vs_0625": {
+          "common_city_identity": "52644a370440f6ba8a2beeacde18b55ca384f72f4cba6cee14b9b18f0538dda2",
+          "eligibility_flips": 0,
+          "eligible_both_blocks": 508,
+          "eps_max": 0.0,
+          "eps_median": 0.0,
+          "eps_p95": 0.0,
+          "inner_band_inversions": 0,
+          "inner_band_pairs": 0,
+          "outer_band_inversions": 0,
+          "outer_band_pairs": 128778,
+          "rule_a_projects_0625": 6,
+          "rule_a_projects_125": 6,
+          "rule_a_projects_overlap": 6,
+          "rule_a_residents_moved_half_l1": 0.0,
+          "total_candidate_pairs": 128778,
+          "triangle_inequality_certified": true,
+          "two_eps_max": 0.0
+        },
+        "evolved_city_identity_match_after": true,
+        "evolved_residents_half_l1_after": 0.0,
+        "evolved_residents_half_l1_before": 0.0,
+        "evolved_same_stock_and_service_at_start": true,
+        "evolved_service_0625": "arterial-base",
+        "evolved_service_125": "arterial-base",
+        "shadow_common_xn_run_executed": false
+      },
+      "epoch_2": {
+        "common_xn_125_vs_0625": {
+          "common_city_identity": "75bbc9a150d6e98a6512b7ec8945afee0d1463cf134a298192ff686d92083562",
+          "eligibility_flips": 0,
+          "eligible_both_blocks": 508,
+          "eps_max": 0.0,
+          "eps_median": 0.0,
+          "eps_p95": 0.0,
+          "inner_band_inversions": 0,
+          "inner_band_pairs": 0,
+          "outer_band_inversions": 0,
+          "outer_band_pairs": 128778,
+          "rule_a_projects_0625": 10,
+          "rule_a_projects_125": 10,
+          "rule_a_projects_overlap": 10,
+          "rule_a_residents_moved_half_l1": 0.0,
+          "total_candidate_pairs": 128778,
+          "triangle_inequality_certified": true,
+          "two_eps_max": 0.0
+        },
+        "evolved_city_identity_match_after": true,
+        "evolved_residents_half_l1_after": 0.0,
+        "evolved_residents_half_l1_before": 0.0,
+        "evolved_same_stock_and_service_at_start": true,
+        "evolved_service_0625": "arterial-base",
+        "evolved_service_125": "arterial-base",
+        "shadow_common_xn_run_executed": false
+      }
+    },
+    "prior_denied": {
+      "epoch_0": {
+        "common_xn_125_vs_0625": {
+          "common_city_identity": "faa8295ea1fdaaf5b7eddc1f39c9699e11b8440f1ff7651d806eb95364922073",
+          "eligibility_flips": 0,
+          "eligible_both_blocks": 508,
+          "eps_max": 0.0,
+          "eps_median": 0.0,
+          "eps_p95": 0.0,
+          "inner_band_inversions": 0,
+          "inner_band_pairs": 0,
+          "outer_band_inversions": 0,
+          "outer_band_pairs": 128778,
+          "rule_a_projects_0625": 5,
+          "rule_a_projects_125": 5,
+          "rule_a_projects_overlap": 5,
+          "rule_a_residents_moved_half_l1": 0.0,
+          "total_candidate_pairs": 128778,
+          "triangle_inequality_certified": true,
+          "two_eps_max": 0.0
+        },
+        "evolved_city_identity_match_after": true,
+        "evolved_residents_half_l1_after": 0.0,
+        "evolved_residents_half_l1_before": 0.0,
+        "evolved_same_stock_and_service_at_start": true,
+        "evolved_service_0625": "arterial-base",
+        "evolved_service_125": "arterial-base",
+        "shadow_common_xn_run_executed": false
+      },
+      "epoch_1": {
+        "common_xn_125_vs_0625": {
+          "common_city_identity": "52644a370440f6ba8a2beeacde18b55ca384f72f4cba6cee14b9b18f0538dda2",
+          "eligibility_flips": 0,
+          "eligible_both_blocks": 508,
+          "eps_max": 0.0,
+          "eps_median": 0.0,
+          "eps_p95": 0.0,
+          "inner_band_inversions": 0,
+          "inner_band_pairs": 0,
+          "outer_band_inversions": 0,
+          "outer_band_pairs": 128778,
+          "rule_a_projects_0625": 7,
+          "rule_a_projects_125": 7,
+          "rule_a_projects_overlap": 7,
+          "rule_a_residents_moved_half_l1": 0.0,
+          "total_candidate_pairs": 128778,
+          "triangle_inequality_certified": true,
+          "two_eps_max": 0.0
+        },
+        "evolved_city_identity_match_after": true,
+        "evolved_residents_half_l1_after": 0.0,
+        "evolved_residents_half_l1_before": 0.0,
+        "evolved_same_stock_and_service_at_start": true,
+        "evolved_service_0625": "arterial-upgrade:2",
+        "evolved_service_125": "arterial-upgrade:2",
+        "shadow_common_xn_run_executed": false
+      },
+      "epoch_2": {
+        "common_xn_125_vs_0625": {
+          "common_city_identity": "84b3f4f95d4203809bb5d4b4ca0d6ee0902af73c5513424db704a61579f06930",
+          "eligibility_flips": 0,
+          "eligible_both_blocks": 508,
+          "eps_max": 0.0,
+          "eps_median": 0.0,
+          "eps_p95": 0.0,
+          "inner_band_inversions": 0,
+          "inner_band_pairs": 0,
+          "outer_band_inversions": 0,
+          "outer_band_pairs": 128778,
+          "rule_a_projects_0625": 10,
+          "rule_a_projects_125": 10,
+          "rule_a_projects_overlap": 10,
+          "rule_a_residents_moved_half_l1": 0.0,
+          "total_candidate_pairs": 128778,
+          "triangle_inequality_certified": true,
+          "two_eps_max": 0.0
+        },
+        "evolved_city_identity_match_after": true,
+        "evolved_residents_half_l1_after": 0.0,
+        "evolved_residents_half_l1_before": 0.0,
+        "evolved_same_stock_and_service_at_start": true,
+        "evolved_service_0625": "arterial-upgrade:2",
+        "evolved_service_125": "arterial-upgrade:2",
+        "shadow_common_xn_run_executed": false
+      }
+    }
+  },
+  "dag_run_budget_max": 36,
+  "epoch1_save_restore_replay": {
+    "policy": "prior_denied",
+    "replay_peak_rss_bytes": 3344453632,
+    "replay_wall_s": 341.681564586,
+    "snapshot2_sha256": "4c8b666ae9bb0f040d31361a4444e1fb9e1ad3ed9fc7fa89208569e82c5d1b59",
+    "state2_and_snapshot2_bit_identical": true,
+    "state_sha256_bit_identical": true,
+    "step_s": 1.25
+  },
+  "epoch_ledger_csv_sha256": "e692baef5ef387883b633f53412dd23d528838675dff81743be5ed122bf10c16",
+  "epochs": 3,
+  "increment_per_epoch": 2000,
+  "node": "LUTI",
+  "rule": "A",
+  "schema": "metroflow_q08_luti_fine_rank_margin_v1",
+  "scope": "Fine-grid (1.25 s vs 0.625 s) 3-epoch causal LUTI coupling on river_weekday_s17 (adapter=full, rule=A, increment=2000/epoch, SLOW=7d) under source=causal;clock=anchors (METROFLOW_QIM_EVENT_FAST unset, --threads=1), contrasting fixed arterial-base vs causal prior:denied transit updates, decomposing common-X_n discretization error from evolved-X_n stock divergence, and certifying Epoch-1 save/restore replay.",
+  "total_transport_runs_executed": 13
+}

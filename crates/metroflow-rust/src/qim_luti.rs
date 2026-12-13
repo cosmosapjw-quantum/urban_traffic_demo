@@ -250,13 +250,20 @@ fn config_prior(s: &str) -> bool {
 }
 
 pub fn init(root: &Path, matrix: &Matrix, case: &Case, config: Config) -> CoreResult<(State, Value, Value)> {
+    init_with_step(root, matrix, case, config, STEP_S)
+}
+
+pub fn init_with_step(root: &Path, matrix: &Matrix, case: &Case, config: Config, step_s: f64) -> CoreResult<(State, Value, Value)> {
+    if !(step_s.is_finite() && step_s > 0.) {
+        return Err(bad("LUTI step_s must be finite and positive"));
+    }
     config.check()?;
     let s_cfg_service = config.service.clone();
     if config.case != case.id {
         return Err(bad("LUTI config case"));
     }
     let (snapshot, city) = crate::qim_mm_prepare::native_snapshot(root, case, matrix)?;
-    let (mut manifest, _) = crate::v1_prepare_city::prepare(root, case, matrix, STEP_S)?;
+    let (mut manifest, _) = crate::v1_prepare_city::prepare(root, case, matrix, step_s)?;
     apply_road_patch(&mut manifest, &config.road_patch)?;
     let mut stocks: Vec<Stock> = city.blocks.iter().map(|b| Stock { id: b.0.clone(), original: b.1, inmigrants: 0, base_capacity: b.2, added: 0 }).collect();
     stocks.sort_by(|a, b| a.id.cmp(&b.id));
@@ -775,6 +782,13 @@ pub fn perturb_scores(access: &Value, eps: f64, sample: u64) -> Value {
 /// One slow epoch: growth from the completed day's access record, the next city snapshot, its
 /// calendar manifest and the growth summary. `snapshot` is X_n.
 pub fn step(matrix: &Matrix, case: &Case, state: &State, snapshot: Value, access: &Value) -> CoreResult<(State, Value, Value, Value)> {
+    step_with_step(matrix, case, state, snapshot, access, STEP_S)
+}
+
+pub fn step_with_step(matrix: &Matrix, case: &Case, state: &State, snapshot: Value, access: &Value, step_s: f64) -> CoreResult<(State, Value, Value, Value)> {
+    if !(step_s.is_finite() && step_s > 0.) {
+        return Err(bad("LUTI step_s must be finite and positive"));
+    }
     state.check()?;
     let (base, city) = frozen_city::bind_snapshot(snapshot)?;
     if city.identity != state.city_identity {
@@ -835,7 +849,7 @@ pub fn step(matrix: &Matrix, case: &Case, state: &State, snapshot: Value, access
     snap["unplaced_residents"] = json!(0);
     snap["identity"] = json!("");
     let (snap, next_city) = frozen_city::bind_snapshot(snap)?;
-    let (mut manifest, report) = crate::v1_prepare_city::prepare_snapshot(snap.clone(), case, matrix, STEP_S)?;
+    let (mut manifest, report) = crate::v1_prepare_city::prepare_snapshot(snap.clone(), case, matrix, step_s)?;
     let road_patch = apply_road_patch(&mut manifest, &state.config.road_patch)?;
     next.epoch = state.epoch + 1;
     next.time_s = state.time_s + SLOW;
@@ -1021,5 +1035,32 @@ mod tests {
         assert!(cfg.check().is_err());
         cfg.service = "prior:load@1600".into();
         assert!(cfg.check().is_ok());
+    }
+
+    #[test]
+    fn init_with_step_preserves_city_and_calendar_schedule_across_fine_grids() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().parent().unwrap();
+        let (matrix, _) = Matrix::load(&root.join("scenarios/v1/release_matrix.json")).expect("release_matrix");
+        let case = matrix.cases.iter().find(|c| c.id == "river_weekday_s17").expect("river_weekday_s17");
+        let cfg = Config {
+            case: "river_weekday_s17".into(),
+            adapter: "full".into(),
+            rule: "A".into(),
+            fixed_placements: BTreeMap::new(),
+            increment: 2000,
+            service: "arterial-base".into(),
+            bridge_urban: false,
+            tie_z: 1.0,
+            road_patch: None,
+        };
+        assert!(init_with_step(root, &matrix, case, cfg.clone(), 0.0).is_err());
+        assert!(init_with_step(root, &matrix, case, cfg.clone(), -1.25).is_err());
+        let (s1, _snap1, m1) = init_with_step(root, &matrix, case, cfg.clone(), 1.25).expect("1.25");
+        let (s2, _snap2, m2) = init_with_step(root, &matrix, case, cfg, 0.625).expect("0.625");
+        assert_eq!(s1.city_identity, s2.city_identity);
+        assert_eq!(m1["calendar"]["schedule_identity"], m2["calendar"]["schedule_identity"]);
+        assert_eq!(m1["static"]["step_s"], 1.25);
+        assert_eq!(m2["static"]["step_s"], 0.625);
+        assert_ne!(m1["static"]["identity"], m2["static"]["identity"]);
     }
 }
