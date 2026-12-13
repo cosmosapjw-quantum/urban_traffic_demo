@@ -423,14 +423,35 @@ fn primary_qim_contract_and_historical_exact_are_distinct() {
     let rv: serde_json::Value = serde_json::from_slice(&repo_r.stdout).unwrap();
     assert_eq!(rv["plan_id"], "METROFLOW-QIM-KW-PRIMARY");
     assert_eq!(rv["original_v03"], "SUPERSEDED_HISTORICAL_BLOCKED");
-    assert_eq!(rv["release_accepted"], false);
+    assert_eq!(rv["acceptance_status"], "FAILED");
     assert_eq!(rv["scope"], "committed_repo_artifacts_only");
     assert_eq!(rv["external_q04_raw_verified"], false);
+    if rv["version"] == "1.5.0" {
+        assert!(
+            (rv["production_release_status"] == "APPROVED" && rv["release_accepted"] == true)
+                || (rv["production_release_status"] == "CANDIDATE_READY"
+                    && rv["release_accepted"] == false),
+            "unexpected v1.5.0 release status pair: {rv}"
+        );
+    } else {
+        assert_eq!(rv["release_accepted"], false);
+    }
 
-    // Full `plan validate` remains fail-closed: passes only when the external Q04 raw
-    // archive is mounted, otherwise fails with an explicit external-archive diagnostic.
+    // Full `plan validate`: self-contained exit 0 under v1.5.0; fail-closed external check for < 1.5.0.
     let r = cli(&["plan", "validate", "--root", p.to_str().unwrap()]);
-    if r.status.success() {
+    if rv["version"] == "1.5.0" {
+        assert!(
+            r.status.success(),
+            "v1.5.0 plan validate failed: {}",
+            String::from_utf8_lossy(&r.stderr)
+        );
+        let v: serde_json::Value = serde_json::from_slice(&r.stdout).unwrap();
+        assert_eq!(v["plan_id"], "METROFLOW-QIM-KW-PRIMARY");
+        assert_eq!(v["original_v03"], "SUPERSEDED_HISTORICAL_BLOCKED");
+        assert_eq!(v["version"], "1.5.0");
+        assert_eq!(v["production_release_status"], rv["production_release_status"]);
+        assert_eq!(v["release_accepted"], rv["release_accepted"]);
+    } else if r.status.success() {
         let v: serde_json::Value = serde_json::from_slice(&r.stdout).unwrap();
         assert_eq!(v["plan_id"], "METROFLOW-QIM-KW-PRIMARY");
         assert_eq!(v["original_v03"], "SUPERSEDED_HISTORICAL_BLOCKED");

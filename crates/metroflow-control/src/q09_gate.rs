@@ -4,6 +4,7 @@
 //! SHA-256s, and enforces the fail-closed CANDIDATE_READY vs APPROVED release boundary.
 use crate::{file_sha, require, Result};
 use serde_json::{json, Value};
+use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Component, Path, PathBuf};
 
@@ -160,6 +161,22 @@ fn verify_q05_repo_bindings(root: &Path) -> Result<()> {
     Ok(())
 }
 
+fn collect_tree_files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
+    let mut entries: Vec<PathBuf> = fs::read_dir(dir)
+        .map_err(|e| format!("{}: {e}", dir.display()))?
+        .filter_map(|e| e.ok().map(|x| x.path()))
+        .collect();
+    entries.sort();
+    for p in entries {
+        if p.is_dir() {
+            collect_tree_files(&p, out)?;
+        } else if p.is_file() {
+            out.push(p);
+        }
+    }
+    Ok(())
+}
+
 fn verify_sha256sums_tree(tree_root: &Path) -> Result<()> {
     let sums_path = tree_root.join("SHA256SUMS");
     let raw = fs::read_to_string(&sums_path)
@@ -168,7 +185,7 @@ fn verify_sha256sums_tree(tree_root: &Path) -> Result<()> {
         !raw.contains("/home/"),
         "Q09 SHA256SUMS contains forbidden /home/ path",
     )?;
-    let mut count = 0usize;
+    let mut listed = BTreeSet::new();
     for line in raw.lines() {
         let line = line.trim();
         if line.is_empty() {
@@ -178,14 +195,43 @@ fn verify_sha256sums_tree(tree_root: &Path) -> Result<()> {
         let digest = parts.next().ok_or("malformed SHA256SUMS line")?;
         let rel = parts.next().ok_or("malformed SHA256SUMS separator")?;
         check_sha_format(digest)?;
+        require(
+            listed.insert(rel.to_owned()),
+            &format!("Q09 SHA256SUMS duplicate entry: {rel}"),
+        )?;
         let target = relative(tree_root, rel)?;
         require(
             file_sha(&target)? == digest,
             &format!("Q09 SHA256SUMS mismatch on {rel}"),
         )?;
-        count += 1;
     }
-    require(count >= 14, "Q09 SHA256SUMS covers too few artifacts")
+    let mut on_disk = Vec::new();
+    collect_tree_files(tree_root, &mut on_disk)?;
+    for p in on_disk {
+        if p.file_name().and_then(|s| s.to_str()) == Some("SHA256SUMS") {
+            continue;
+        }
+        let rel = p
+            .strip_prefix(tree_root)
+            .map_err(|e| e.to_string())?
+            .to_string_lossy()
+            .to_string();
+        require(
+            listed.contains(&rel),
+            &format!("Q09 SHA256SUMS missing on-disk file: {rel}"),
+        )?;
+    }
+    for req_rel in [
+        "AUDIT/release_verdict.json",
+        "AUDIT/convergence_loop.json",
+        "SYNTH/claims_v1_5.json",
+    ] {
+        require(
+            listed.contains(req_rel),
+            &format!("Q09 SHA256SUMS missing required audit artifact: {req_rel}"),
+        )?;
+    }
+    require(listed.len() >= 14, "Q09 SHA256SUMS covers too few artifacts")
 }
 
 fn verify_evidence(root: &Path, gate: &Value) -> Result<()> {
@@ -255,8 +301,12 @@ fn verify_evidence(root: &Path, gate: &Value) -> Result<()> {
                 "Q09 N04 spillback routing gate failed",
             )?,
             "route_wardrop" => require(
-                v["schema"] == "metroflow_q09_wardrop_regret_v1",
-                "Q09 N04 wardrop regret schema mismatch",
+                v["schema"] == "metroflow_q09_wardrop_regret_v1"
+                    && v["wardrop_unilateral_regret_status"] == "IDENTIFIED"
+                    && v["mean_regret_comparison_s"]
+                        ["spillback_reduces_regret_vs_fixed_and_uncontrolled"]
+                        == true,
+                "Q09 N04 wardrop regret identification or reduction check failed",
             )?,
             "service_row" => require(
                 v["schema"] == "metroflow_q09_service_dedicated_row_v1"
@@ -268,18 +318,38 @@ fn verify_evidence(root: &Path, gate: &Value) -> Result<()> {
                     && v["fine_0.625s"]["transit_completion_pct"].as_f64() == Some(100.0),
                 "Q09 N05 dedicated ROW service gate failed",
             )?,
-            "service_ablation" => require(
-                v["schema"] == "metroflow_q09_service_hypothesis_ablation_v1",
-                "Q09 N05 hypothesis ablation schema mismatch",
-            )?,
+            "service_ablation" => {
+                require(
+                    v["schema"] == "metroflow_q09_service_hypothesis_ablation_v1",
+                    "Q09 N05 hypothesis ablation schema mismatch",
+                )?;
+                let arms = &v["arms_coarse_1.25s"];
+                for arm in [
+                    "dedicated_row_transitway_open",
+                    "dedicated_row_also_closed_on_s65_197",
+                    "mixed_noclosure_control",
+                ] {
+                    require(
+                        arms[arm]["transit_completion_pct"].as_f64() == Some(100.0)
+                            && arms[arm]["locked_end"].as_u64() == Some(0)
+                            && arms[arm]["transit_stranded"].as_u64() == Some(0),
+                        &format!("Q09 N05 hypothesis ablation arm check failed: {arm}"),
+                    )?;
+                }
+            }
             "lean4_verify" => require(
                 v["schema"] == "metroflow_q09_lean4_verification_v1"
                     && v["gate_pass"] == true
                     && v["lake_build_passed"] == true
                     && v["leanchecker_passed"] == true
                     && v["axioms_standard_only"] == true
-                    && v["s4_obligations_verified"].as_u64() == Some(5),
-                "Q09 N06 Lean 4 verification gate failed",
+                    && v["s4_obligations_verified"].as_u64() == Some(5)
+                    && v["source_hygiene"]["sorry_count"].as_u64() == Some(0)
+                    && v["source_hygiene"]["admit_count"].as_u64() == Some(0)
+                    && v["source_hygiene"]["custom_axiom_count"].as_u64() == Some(0)
+                    && v["source_sha256"]["MetroflowQim/Theorems.lean"]
+                        == ev["lean4_theorems"]["sha256"],
+                "Q09 N06 Lean 4 verification or Theorems.lean cross-binding gate failed",
             )?,
             "property_v2" => require(
                 v["schema"] == "metroflow_q09_proof_property_results_v2"

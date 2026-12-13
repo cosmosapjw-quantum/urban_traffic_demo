@@ -320,3 +320,10 @@ Rust 실행 56회 중 29회가 하루에 도달했다. 기존 네 격자 판정�
 2026-12-12 · [수학적 조건과 검증](../research/Q08_QUEUE_DYNAMICS_KO.md) · [재현 입력과 명령](../../results/q08_queue_research_20261212/README.md)
 
 고정 경로 간선 폐쇄 실험에서 인과적 진입과 사건 시각 기준 서비스를 결합하면 1.25초와 0.625초에서 차량 통행 63,884건이 모두 완료되며 288개 재고, 24개 누적 이탈량 및 세 완료 평균이 일치했다. 대중교통은 30,020건 중 26,718건이 완료됐다. 두 조건의 결합 효과만 확인했다. 고정 경로에 저장 길이 1 m를 더한 두 변형에서는 가는 격자의 교착이 지속됐다. 기존 13/15 판정과 운영 기본값을 유지한다. 다음 검증 대상은 서비스 시각 고정과 사건 분할의 분리, 추가 격자와 동적 경로 재현, 정류장 접근 불가와 대체 경로 소진이다.
+
+### Q09 — v1.5.0 프로덕션 승격 및 적대적 감사 완료
+
+2026-12-13 · [승격 계획](../research/Q09_PRODUCTION_PROMOTION_PLAN_KO.md) · [최종 감사 보고서](../research/Q09_PRODUCTION_RELEASE_AUDIT_KO.md) · [재현 스크립트](../../results/q09_production_release_20261213/replay.sh)
+
+`UGD-1`~`UGD-4` 승인 하에 10개 DAG 노드(`N01–N10`)를 완수해 9개 릴리스 블로커(`B01–B09`)를 해소하고 `docs/qim/PLAN.json`을 `v1.5.0`(`APPROVED`, `release_accepted: true`)으로 승격했다. 기존 초기 8시간 실패(`FAILED`) 및 개정 범위(`VERIFIED_SCOPED`)와 v1.4.0 원형(`PLAN_1_4.json`, `2281f749...`), v2.0 생성기(`atlas_fabric.rs` `82513ff8...`, `atlas_grow.rs` `caa5b646...`), `q03_gate.rs`·`q04_gate.rs`·`q05_gate.rs`는 바이트 단위로 보존했다. 핵심 성과: (1) 1스레드 0.625 s `324.399 s`(< 600 s, 교차 피크 RSS `173 MB`, 재개 피크 `190.1 MB`); (2) `cfl=dyadic` 4도시 × 4격자 **15/15** 수렴(`7,440,272` FIFO 0 위반); (3) `route_spillback=causal` 3격자 교착 0·63,884/63,884 완주·평균 외출 통행시간 단축(`7,109.10 s` vs `7,133.56 s`)·Wardrop 일방 후회 감소(`4,655.95 s < 4,667.50 s`); (4) `transit_row=dedicated` 1.25/0.625 s 대중교통 **100.00%**(`30,020/30,020`) 완주; (5) Lean 4.36.0 19개 정리(`5/5` S4 의무, `leanchecker`·`CheckAxioms.lean` 통과) + 14,400/14,400 속성 시험; (6) v2.1 형태학 50/50 스윕·218/218 LOTO 8/8 게이트 통과(`estates` `1.1635`, `gridiron` `1.1723`, `gm60` `1.8476 -> 1.6313`)·24h 플래그십 비트 동일; (7) 호스트 경로 0건 오프호스트 `metroflow plan validate` 종료코드 `0` 및 클린룸 PyO3·프론트엔드 44시험 통과; (8) `N10` 적대적 수렴 감사 2회차(1차 Class-A 6건 수정 → 2차 **0 Class-A / 0 Class-B** `ZERO_DEFECTS_PASS`) 달성 후 `SHA256SUMS` 봉인, `APPROVED`·`release_accepted: true` 승격 완료.
+

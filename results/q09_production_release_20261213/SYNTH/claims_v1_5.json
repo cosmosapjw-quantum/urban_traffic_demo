@@ -1,0 +1,204 @@
+{
+  "schema": "metroflow_q09_claims_v1_5",
+  "version": "1.5.0",
+  "blockers": [
+    {
+      "id": "B01_PLAN_V1_4_0_FAILED",
+      "owner_node": "N08_PORTABLE_PLAN_V15",
+      "status": "RESOLVED",
+      "summary": "Retained PLAN_1_4.json (2281f749...) verbatim and promoted docs/qim/PLAN.json to v1.5.0 with fail-closed q09_gate.rs.",
+      "evidence": [
+        {
+          "path": "artifacts/q09_production_release_20261213/PLAN_1_4.json",
+          "sha256": "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c"
+        },
+        {
+          "path": "crates/metroflow-control/src/q09_gate.rs",
+          "sha256": "a9b607b04107460d70d663acd35ad97d1abcf3b71070843e2cdd3d46f066c82c"
+        },
+        {
+          "path": "crates/metroflow-control/tests/q09_plan_v1_5_gate.rs",
+          "sha256": "d4999ceb76dd1e91f9a56f5cf68c6994a0afb9cdfa1a0d9cfd582b4ec9bbc6da"
+        }
+      ]
+    },
+    {
+      "id": "B02_FOUR_GRID_13_OF_15",
+      "owner_node": "N03_CFL_4GRID",
+      "status": "RESOLVED",
+      "summary": "Opt-in cfl=dyadic achieves 15/15 PASS across 4 cities x 4 grids (10/5/2.5/1.25 s), 7,440,272 FIFO checks with 0 violations.",
+      "evidence": [
+        {
+          "path": "results/q09_production_release_20261213/N03_VALIDATE/matrix15_cfl_dyadic.json",
+          "sha256": "4cbb6ba80cdac2f91db871c9e1fd1aaba462bae87c9c9f4ad8fa4b0259f41a9a"
+        }
+      ]
+    },
+    {
+      "id": "B03_Q04_ARCHIVE_MISSING_1671",
+      "owner_node": "N08_PORTABLE_PLAN_V15",
+      "status": "RESOLVED",
+      "summary": "Zero host home paths; off-host HOME=/nonexistent_cleanroom_home metroflow plan validate exits 0 via retained repo-only chain.",
+      "evidence": [
+        {
+          "path": "crates/metroflow-control/src/q09_gate.rs",
+          "sha256": "a9b607b04107460d70d663acd35ad97d1abcf3b71070843e2cdd3d46f066c82c"
+        },
+        {
+          "path": "crates/metroflow-control/tests/q09_plan_v1_5_gate.rs",
+          "sha256": "d4999ceb76dd1e91f9a56f5cf68c6994a0afb9cdfa1a0d9cfd582b4ec9bbc6da"
+        }
+      ]
+    },
+    {
+      "id": "B04_MORPHOLOGY_BLK_T1_01",
+      "owner_node": "N07_MORPH_LOTO_V21",
+      "status": "RESOLVED",
+      "summary": "v2.1 out-of-fold LOTO passes 50/50 sweep, 218/218 LOTO (all 8 gates true; estates 1.1635; gridiron elong 1.1723 CI95 [0.544,0.768]; gm60 1.8476->1.6313), and 24h flagship sim while keeping v2.0 generators byte-intact.",
+      "evidence": [
+        {
+          "path": "results/q09_production_release_20261213/N07_SHAPE/sweep_50_prod.json",
+          "sha256": "4bf93d7301ba5860338b0e5e6ff1b7e120882fe47be3232efa78476896b8108a"
+        },
+        {
+          "path": "results/q09_production_release_20261213/N07_SHAPE/loto_218_prod.json",
+          "sha256": "c1d4c4af84f3c85e05abb466d43a6a4a0fe849db03420bae24712e6b63b6d143"
+        },
+        {
+          "path": "results/q09_production_release_20261213/N07_SHAPE/flagship_prod_24h.json",
+          "sha256": "7689c5b6d7b550c1cc79521386e4fd083449845f227926069be5c95ec7720398"
+        },
+        {
+          "path": "crates/metroflow-rust/src/atlas_fabric.rs",
+          "sha256": "82513ff8393b8037084da21f2007b2e2a4dc7fc492d40aefe179e10fc0266f18"
+        },
+        {
+          "path": "crates/metroflow-rust/src/atlas_grow.rs",
+          "sha256": "caa5b64695ce1d962a62d4211223cb3d5fd9f0fd0c9ee664fbcf605a79f40453"
+        }
+      ]
+    },
+    {
+      "id": "B05_ADAPTIVE_HERD_GRIDLOCK",
+      "owner_node": "N04_ROUTE_STORAGE",
+      "status": "RESOLVED",
+      "summary": "Opt-in route_spillback=causal achieves 0 locked on 1.25/0.625/0.3125 s, 3-grid refinement pass, 63,884/63,884 vehicles completed (0 unfinished), mean outward travel time beats fixed (7,109.10 s vs 7,133.56 s), and Wardrop unilateral regret reduced (4,655.95 s < 4,667.50 s < 34,326.41 s).",
+      "evidence": [
+        {
+          "path": "results/q09_production_release_20261213/N04_ROUTE/route_spillback_grid.json",
+          "sha256": "1937b523f6aefb7745d1b22617f2bca760c771b7aae7d9ec2113a909267663b8"
+        },
+        {
+          "path": "results/q09_production_release_20261213/N04_ROUTE/wardrop_regret.json",
+          "sha256": "19d28271663cb9e3dcc107d23dca5b88b224c71632154d807ddcaa92c32e33e8"
+        }
+      ]
+    },
+    {
+      "id": "B06_FEEDER_MIXED_TRAFFIC_GRIDLOCK",
+      "owner_node": "N05_SERVICE_ROW",
+      "status": "RESOLVED",
+      "summary": "Opt-in transit_row=dedicated achieves 100.00% (30,020/30,020) transit completion on 1.25 s and 0.625 s with 0 locked, 0 stranded, bit-identical repeat and 43,200 s restart.",
+      "evidence": [
+        {
+          "path": "results/q09_production_release_20261213/N05_SERVICE/dedicated_row_closure.json",
+          "sha256": "3f0f96e2e391ccdbb0429da3fb671bbb07b54395494b71d0990e98ce2b270717"
+        },
+        {
+          "path": "results/q09_production_release_20261213/N05_SERVICE/hypothesis_ablation.json",
+          "sha256": "c185f697782c689fe0b675db001fa16079032ea179d3ab89e301bbd0a1b76098"
+        }
+      ]
+    },
+    {
+      "id": "B07_FORMAL_PROOFS_0_OF_5",
+      "owner_node": "N06_LEAN4_PROOFS",
+      "status": "RESOLVED",
+      "summary": "19 Lean 4.36.0 theorems (5/5 S4 obligations, 0 sorry, standard axioms only, leanchecker and CheckAxioms.lean PASS) plus 14,400/14,400 property trials PASS.",
+      "evidence": [
+        {
+          "path": "formal/metroflow_qim_theorems/MetroflowQim/Theorems.lean",
+          "sha256": "48dcef043160d049c36d8dc9fe12797b510e5d32903d660589f7337242b14405"
+        },
+        {
+          "path": "results/q09_production_release_20261213/N06_PROOF/lean4_verification.json",
+          "sha256": "3375a197dee86d20aedc3ff63ab46fc1c458e2b99d296d984289f5727917e13a"
+        },
+        {
+          "path": "results/q09_production_release_20261213/N06_PROOF/property_results_v2.json",
+          "sha256": "80f5ec34734d6b3c8b749247947e405a77e7f347ad5179a533b359d28eb67641"
+        }
+      ]
+    },
+    {
+      "id": "B08_PERF_600S_TARGET_FINE",
+      "owner_node": "N02_PERF_FAST600",
+      "status": "RESOLVED",
+      "summary": "Isolated 1-thread AB-BA-AB crossover meets <600 s and <4 GiB across all pairs (coarse 320.535 s, fine 324.399 s, crossover peak RSS 173 MB, 43,200 s resume peak RSS 190.1 MB), bit-identical 43,200 s restart and t1 vs t8 parity.",
+      "evidence": [
+        {
+          "path": "results/q09_production_release_20261213/N02_PERF/perf_600s.json",
+          "sha256": "d452c456371b6e5f817264648b4c2a9ec9893ba6397bfb7f2f7817848e033dca"
+        },
+        {
+          "path": "results/q09_production_release_20261213/N02_PERF/clock_flagship_parity.json",
+          "sha256": "140b11bad40fd35a8effba58114967e855d6d9d10fc7d408dacc2e82692357ca"
+        }
+      ]
+    },
+    {
+      "id": "B09_PUBLIC_PACKAGING_UGD4",
+      "owner_node": "N09_CLEANROOM_PACKAGE",
+      "status": "RESOLVED",
+      "summary": "-D warnings workspace check and PyO3 cdylib build, isolated python3 -S import (25 symbols + metroflow_frontend), 44 frontend unittests PASS, 0 scientific imports in frontend/src.",
+      "evidence": [
+        {
+          "path": "results/q09_production_release_20261213/N09_PACKAGE/cleanroom_smoke.json",
+          "sha256": "86575f657f129a579724de5050a10dfca3dd816253bce2680f39957e68ed4ee8"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N01_PLAN_DAG",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "N02_PERF_FAST600",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "N03_CFL_4GRID",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "N04_ROUTE_STORAGE",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "N05_SERVICE_ROW",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "N06_LEAN4_PROOFS",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "N07_MORPH_LOTO_V21",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "N08_PORTABLE_PLAN_V15",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "N09_CLEANROOM_PACKAGE",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "N10_ADVERSARIAL_RELEASE_GATE",
+      "status": "COMPLETED"
+    }
+  ]
+}
