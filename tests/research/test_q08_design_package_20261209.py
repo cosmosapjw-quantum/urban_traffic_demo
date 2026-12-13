@@ -29,13 +29,17 @@ def _mirror_for_validation(root: Path, dst: Path) -> None:
         "results/q06_convergence_20261208/u06_verified_ablation_and_readiness.json",
         "results/city_morphology_20261207/fabric_v2/density_gap_split_7a203fc2.json",
         "docs/qim/PLAN.json",
+        "artifacts/q09_production_release_20261213/PLAN_1_4.json",
         "artifacts/qim_q04_entry_closure_20261204/C09/completion/SCIENTIFIC_GATE.json",
         "crates/metroflow-rust/src/atlas_fabric.rs",
         "crates/metroflow-rust/src/atlas_grow.rs",
     ):
+        src = root / rel
+        if not src.is_file():
+            continue
         target = dst / rel
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(root / rel, target)
+        shutil.copy2(src, target)
 
 
 def test_q08_design_package_validates_on_repository():

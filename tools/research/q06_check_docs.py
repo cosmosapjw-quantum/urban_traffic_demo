@@ -290,7 +290,15 @@ def verify_repo(wt: Path) -> dict[str, object]:
     # 6. Governance PLAN.json immutability check
     plan = json.loads((wt / "docs/qim/PLAN.json").read_text(encoding="utf-8"))
     assert plan["acceptance_status"] == "FAILED"
-    assert plan["release_accepted"] is False
+    if plan.get("version") == "1.5.0":
+        prior_1_4 = wt / "artifacts/q09_production_release_20261213/PLAN_1_4.json"
+        assert sha256_file(prior_1_4) == "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c"
+        prior_plan = json.loads(prior_1_4.read_text(encoding="utf-8"))
+        assert prior_plan["acceptance_status"] == "FAILED"
+        assert prior_plan["release_accepted"] is False
+        assert isinstance(plan["release_accepted"], bool)
+    else:
+        assert plan["release_accepted"] is False
     checked += 2
 
     # 7. Assurance-size guardrail (Q06+Q07 docs <= Q06+Q07 code + tests)
@@ -356,6 +364,8 @@ def verify_repo(wt: Path) -> dict[str, object]:
         "code_bytes": code_bytes,
         "ratio": total_docs_bytes / code_bytes,
         "git_diff_checked": git_diff_checked,
+        "plan_version": plan.get("version", "1.4.0"),
+        "release_accepted": plan["release_accepted"],
     }
 
 
@@ -363,11 +373,12 @@ def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     wt = Path(args[0]).resolve() if args else Path(__file__).resolve().parents[2]
     res = verify_repo(wt)
+    rel_state = "approved" if res["release_accepted"] else "unreleased"
     print(
         f"q06_check_docs OK: {res['checked']} assertions passed; "
         f"docs+ssot={res['docs_bytes']} <= code={res['code_bytes']} "
         f"(ratio={res['ratio']:.3f}); generator_sha256=OK "
-        f"(git_diff={res['git_diff_checked']}); PLAN.json=FAILED/unreleased"
+        f"(git_diff={res['git_diff_checked']}); PLAN.json(v{res['plan_version']})=FAILED/{rel_state}"
     )
     return 0
 

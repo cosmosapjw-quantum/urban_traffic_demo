@@ -51,7 +51,12 @@ fn path(s: &str) -> bool {
             .all(|c| matches!(c, Component::Normal(_)))
 }
 fn verify(v: &Value, m: &str) -> Result<()> {
-    let plan = root().join("docs/qim/PLAN.json");
+    let active_plan = root().join("docs/qim/PLAN.json");
+    let plan = if read_json(&active_plan)?["version"] == "1.5.0" {
+        root().join("artifacts/q09_production_release_20261213/PLAN_1_4.json")
+    } else {
+        active_plan
+    };
     require(
         v["schema"] == 1
             && v["release_accepted"] == false

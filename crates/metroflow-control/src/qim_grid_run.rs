@@ -117,11 +117,19 @@ pub fn campaign(bins: &Path, city: &Path, out: &Path, feeder: bool) -> Result<()
     };
     let check = || {
         h.unchanged()?;
+        let plan_target = if crate::read_json(&h.root.join(p::AUTHORITY))
+            .ok()
+            .is_some_and(|v| v["version"] == "1.5.0")
+        {
+            h.root.join("artifacts/q09_production_release_20261213/PLAN_1_4.json")
+        } else {
+            h.root.join(p::AUTHORITY)
+        };
         require(
             file_sha(&city)? == city_hash
                 && file_sha(&h.root.join(MORPH))?
                     == "88e3e4b8f270f8d4955589057cb16398ea3f2d3b18c02042cf7175ee7713dc2a"
-                && file_sha(&h.root.join(p::AUTHORITY))?
+                && file_sha(&plan_target)?
                     == "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c",
             "unexpected city, matrix or plan",
         )

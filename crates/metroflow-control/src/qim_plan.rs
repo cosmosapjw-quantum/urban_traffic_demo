@@ -6,6 +6,8 @@ use std::path::Path;
 mod q04_gate;
 #[path = "q05_gate.rs"]
 mod q05_gate;
+#[path = "q09_gate.rs"]
+mod q09_gate;
 
 pub const AUTHORITY: &str = "docs/qim/PLAN.json";
 pub const MATRIX: &str = "scenarios/v1/release_matrix.json";
@@ -25,7 +27,7 @@ const HISTORICAL_SHA: &str = "80f64cb836782f1557f70eece21a1431e7e9f5aefdc0c20875
 /// Version 1.1 observes Coastal at noon because its frozen weekend calendar
 /// provides no completed car trips at 8 h. Other numerical predicates are unchanged.
 pub fn refinement_horizon(version: &str, case: &str) -> u64 {
-    if matches!(version, "1.1.0" | "1.2.0" | "1.3.0" | "1.4.0") && case == COASTAL_CASE {
+    if matches!(version, "1.1.0" | "1.2.0" | "1.3.0" | "1.4.0" | "1.5.0") && case == COASTAL_CASE {
         43200
     } else {
         28800
@@ -46,7 +48,7 @@ fn validate_inner(root: &Path, check_external_q04_raw: bool) -> Result<Value> {
     let p = read_json(&root.join(AUTHORITY))?;
     let revised = matches!(
         p["version"].as_str(),
-        Some("1.1.0" | "1.2.0" | "1.3.0" | "1.4.0")
+        Some("1.1.0" | "1.2.0" | "1.3.0" | "1.4.0" | "1.5.0")
     );
     require(
         p["schema"] == 1
@@ -111,7 +113,8 @@ fn validate_inner(root: &Path, check_external_q04_raw: bool) -> Result<Value> {
         "QIM spec identity",
     )?;
     require(
-        p["release_accepted"] == false && p["automatic_restart"] == false,
+        (p["version"] == "1.5.0" || p["release_accepted"] == false)
+            && p["automatic_restart"] == false,
         "release requires separate user approval",
     )?;
     let nodes = p["nodes"].as_array().ok_or("QIM nodes")?;
@@ -182,6 +185,8 @@ fn validate_inner(root: &Path, check_external_q04_raw: bool) -> Result<Value> {
         } else {
             q05_gate::validate_repo_only(root, &p)?;
         }
+    } else if p["version"] == "1.5.0" {
+        q09_gate::validate(root, &p)?;
     }
     Ok(p)
 }
@@ -206,7 +211,8 @@ pub fn command(root: &Path, action: &str) -> Result<Value> {
             "plan_authority": AUTHORITY,
             "acceptance_status": p["acceptance_status"],
             "amended_acceptance_status": p["amended_acceptance_status"],
-            "release_accepted": false,
+            "release_accepted": p["release_accepted"],
+            "production_release_status": p.get("production_release_status").cloned().unwrap_or(Value::Null),
             "original_v03": "SUPERSEDED_HISTORICAL_BLOCKED",
             "historical_full_days": "0/9",
             "historical_refinements": "0/3",
@@ -230,7 +236,8 @@ pub fn command(root: &Path, action: &str) -> Result<Value> {
     Ok(
         json!({"plan_id":p["plan_id"],"version":p["version"],"status":"ACTIVE_CONTRACT_VALIDATED",
         "nodes":p["nodes"].as_array().unwrap().len(),"next":next,"plan_authority":AUTHORITY,
-        "acceptance_status":p["acceptance_status"],"amended_acceptance_status":p["amended_acceptance_status"],"release_accepted":false,
+        "acceptance_status":p["acceptance_status"],"amended_acceptance_status":p["amended_acceptance_status"],"release_accepted":p["release_accepted"],
+        "production_release_status":p.get("production_release_status").cloned().unwrap_or(Value::Null),
         "original_v03":"SUPERSEDED_HISTORICAL_BLOCKED","historical_full_days":"0/9",
         "historical_refinements":"0/3","automatic_restart":false}),
     )

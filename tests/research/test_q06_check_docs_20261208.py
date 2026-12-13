@@ -44,15 +44,19 @@ def test_q06_check_docs_works_without_git_history_and_detects_generator_mutation
     for rel in (
         "docs/qim/RESEARCH_SSOT_KO.md",
         "docs/qim/PLAN.json",
+        "artifacts/q09_production_release_20261213/PLAN_1_4.json",
         "crates/metroflow-rust/src/atlas_fabric.rs",
         "crates/metroflow-rust/src/atlas_grow.rs",
         "crates/metroflow-rust/src/fabric_eval.rs",
         "crates/metroflow-control/src/qim_converge.rs",
         "crates/metroflow-control/src/qim_zones.rs",
     ):
+        src = root / rel
+        if not src.is_file():
+            continue
         dst = tmp_path / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(root / rel, dst)
+        shutil.copy2(src, dst)
     for glob_dir in ("crates/metroflow-rust/tests", "crates/metroflow-control/tests"):
         dst_dir = tmp_path / glob_dir
         dst_dir.mkdir(parents=True, exist_ok=True)

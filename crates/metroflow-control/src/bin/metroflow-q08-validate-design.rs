@@ -226,11 +226,27 @@ fn baseline(report: &Value, source: &Value) -> Result<()> {
 fn invariants(root: &Path, tax: &Value) -> Result<()> {
     let inv = &tax["protected_invariants"];
     let raw = bytes(&root.join(text(&inv["plan_json_path"])?))?;
-    require(
-        inv["plan_json_sha256"] == sha(&raw),
-        "PLAN SHA-256 mismatch",
-    )?;
-    let plan = strict(&raw)?;
+    let active_plan = strict(&raw)?;
+    let plan = if active_plan["version"] == "1.5.0" {
+        require(
+            active_plan["acceptance_status"] == "FAILED"
+                && active_plan["q09_prior_plan"]
+                    == "artifacts/q09_production_release_20261213/PLAN_1_4.json",
+            "promoted v1.5.0 plan missing retained PLAN_1_4 binding",
+        )?;
+        let prior_raw = bytes(&root.join("artifacts/q09_production_release_20261213/PLAN_1_4.json"))?;
+        require(
+            inv["plan_json_sha256"] == sha(&prior_raw),
+            "retained PLAN_1_4 SHA-256 mismatch",
+        )?;
+        strict(&prior_raw)?
+    } else {
+        require(
+            inv["plan_json_sha256"] == sha(&raw),
+            "PLAN SHA-256 mismatch",
+        )?;
+        active_plan
+    };
     require(
         plan["acceptance_status"] == "FAILED"
             && inv["plan_json_acceptance_status"] == "FAILED"

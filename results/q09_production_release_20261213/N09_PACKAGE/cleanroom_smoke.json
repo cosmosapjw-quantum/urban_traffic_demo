@@ -1,0 +1,33 @@
+{
+  "frontend_module": "metroflow_frontend",
+  "frontend_py_files_scanned": 11,
+  "frontend_scientific_import_violations": [],
+  "frontend_unittest_count": 44,
+  "frontend_unittest_passed": true,
+  "gate_pass": true,
+  "isolated_home_env": "/nonexistent_cleanroom_home",
+  "isolated_python_s_import_passed": true,
+  "node": "N09_CLEANROOM_PACKAGE",
+  "pyo3_cdylib_build_d_warnings_passed": true,
+  "pyo3_cdylib_build_wall_s": 102.212,
+  "pyo3_cdylib_sha256": "65f0560547d4efd40f189c6fa58570ba060be91035e6d2c08cde33e5c36c5e89",
+  "pyo3_export_count": 25,
+  "pyo3_sample_exports": [
+    "NativeCalendar",
+    "NativeJourneyCore",
+    "NativeKCMBCorridor",
+    "NativeReceiptHistory",
+    "NativeServiceCore",
+    "NativeStageQueue",
+    "NativeWholeEngine",
+    "NativeWholeState",
+    "V1Road",
+    "V1RoutingGraph",
+    "advance_active_agents_batch",
+    "advance_native_joint"
+  ],
+  "resolves_blocker": "B09_PACKAGING_CLEANROOM_HYGIENE",
+  "schema": "metroflow_q09_cleanroom_smoke_v1",
+  "workspace_check_d_warnings_passed": true,
+  "workspace_check_wall_s": 16.984
+}

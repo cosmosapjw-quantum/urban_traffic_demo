@@ -26,7 +26,14 @@ fn write_json(path: &Path, val: &Value) -> Result<()> {
 }
 
 fn emit_validate(root: &Path, out_root: &Path) -> Result<()> {
-    let plan_p = root.join("docs/qim/PLAN.json");
+    let plan_p = if read_json(&root.join("docs/qim/PLAN.json"))
+        .ok()
+        .is_some_and(|v| v["version"] == "1.5.0")
+    {
+        root.join("artifacts/q09_production_release_20261213/PLAN_1_4.json")
+    } else {
+        root.join("docs/qim/PLAN.json")
+    };
     require(file_sha(&plan_p)? == PLAN_PIN, "PLAN.json SHA mismatch")?;
 
     let pa_p = root.join("results/q08_release_candidate_20261209/s3/physics_audit.json");

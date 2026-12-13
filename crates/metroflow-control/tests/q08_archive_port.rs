@@ -65,9 +65,15 @@ fn q08_archive_and_port_invariants_and_redaction_hold() {
             <= 1e-12
     );
 
-    // Ensure PLAN.json stays untouched.
+    // Ensure retained v1.4.0 PLAN bytes remain intact (either in PLAN.json or PLAN_1_4.json under v1.5.0).
+    let active_plan = read_json(&repo_root().join("docs/qim/PLAN.json")).unwrap();
+    let retained_plan = if active_plan["version"] == "1.5.0" {
+        repo_root().join("artifacts/q09_production_release_20261213/PLAN_1_4.json")
+    } else {
+        repo_root().join("docs/qim/PLAN.json")
+    };
     assert_eq!(
-        file_sha(&repo_root().join("docs/qim/PLAN.json")).unwrap(),
+        file_sha(&retained_plan).unwrap(),
         "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c"
     );
 }

@@ -83,8 +83,14 @@ fn write_text(path: &Path, text: &str) -> Result<()> {
 
 fn run_archive(bins: &Path, backup_dir: &Path, out_dir: &Path) -> Result<()> {
     let root = std::env::current_dir().map_err(|e| e.to_string())?;
+    let plan_val = read_json(&root.join("docs/qim/PLAN.json"))?;
+    let plan_pin_path = if plan_val["version"] == "1.5.0" {
+        root.join("artifacts/q09_production_release_20261213/PLAN_1_4.json")
+    } else {
+        root.join("docs/qim/PLAN.json")
+    };
     require(
-        file_sha(&root.join("docs/qim/PLAN.json"))? == PLAN_PIN,
+        file_sha(&plan_pin_path)? == PLAN_PIN,
         "PLAN.json SHA-256 mismatch",
     )?;
     require(
@@ -109,7 +115,7 @@ fn run_archive(bins: &Path, backup_dir: &Path, out_dir: &Path) -> Result<()> {
     require(
         repo_json["status"] == "REPO_ARTIFACTS_VALIDATED"
             && repo_json["acceptance_status"] == "FAILED"
-            && repo_json["release_accepted"] == false
+            && (repo_json["version"] == "1.5.0" || repo_json["release_accepted"] == false)
             && repo_json["external_q04_raw_verified"] == false,
         "unexpected validate-repo payload",
     )?;

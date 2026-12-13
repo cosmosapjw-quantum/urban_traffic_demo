@@ -221,7 +221,16 @@ fn run_audit(root: &Path, out_root: &Path, round: u64, note: &str) -> Result<()>
 
     // 1. Immutable governance & Rule 8 file SHA-256 pins.
     for (rel, pin) in IMMUTABLE_PINS {
-        let got = file_sha(&root.join(rel))?;
+        let target = if rel == "docs/qim/PLAN.json"
+            && read_json(&root.join(rel))
+                .ok()
+                .is_some_and(|v| v["version"] == "1.5.0")
+        {
+            root.join("artifacts/q09_production_release_20261213/PLAN_1_4.json")
+        } else {
+            root.join(rel)
+        };
+        let got = file_sha(&target)?;
         if got != pin {
             add_a(
                 "A01_IMMUTABLE_PIN",

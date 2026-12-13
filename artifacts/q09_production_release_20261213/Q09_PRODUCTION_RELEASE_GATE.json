@@ -1,0 +1,77 @@
+{
+  "schema": "metroflow_q09_production_release_gate_v1",
+  "version": "1.5.0",
+  "production_release_status": "CANDIDATE_READY",
+  "release_accepted": false,
+  "prior_plan_path": "artifacts/q09_production_release_20261213/PLAN_1_4.json",
+  "prior_plan_sha256": "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c",
+  "q04_archive_policy": "repo_self_contained_retained_chain_v1_5",
+  "protected_generators": {
+    "atlas_fabric_rs_path": "crates/metroflow-rust/src/atlas_fabric.rs",
+    "atlas_fabric_rs_sha256": "82513ff8393b8037084da21f2007b2e2a4dc7fc492d40aefe179e10fc0266f18",
+    "atlas_grow_rs_path": "crates/metroflow-rust/src/atlas_grow.rs",
+    "atlas_grow_rs_sha256": "caa5b64695ce1d962a62d4211223cb3d5fd9f0fd0c9ee664fbcf605a79f40453"
+  },
+  "evidence": {
+    "dag": {
+      "path": "results/q09_production_release_20261213/production_dag.json",
+      "sha256": "4b957df5a53e4ab8ce0bc21cbae188105227d77ce8f36c3c09b113d3ef2d0d31"
+    },
+    "perf_600s": {
+      "path": "results/q09_production_release_20261213/N02_PERF/perf_600s.json",
+      "sha256": "d452c456371b6e5f817264648b4c2a9ec9893ba6397bfb7f2f7817848e033dca"
+    },
+    "clock_parity": {
+      "path": "results/q09_production_release_20261213/N02_PERF/clock_flagship_parity.json",
+      "sha256": "140b11bad40fd35a8effba58114967e855d6d9d10fc7d408dacc2e82692357ca"
+    },
+    "cfl_matrix15": {
+      "path": "results/q09_production_release_20261213/N03_VALIDATE/matrix15_cfl_dyadic.json",
+      "sha256": "4cbb6ba80cdac2f91db871c9e1fd1aaba462bae87c9c9f4ad8fa4b0259f41a9a"
+    },
+    "route_spillback": {
+      "path": "results/q09_production_release_20261213/N04_ROUTE/route_spillback_grid.json",
+      "sha256": "1937b523f6aefb7745d1b22617f2bca760c771b7aae7d9ec2113a909267663b8"
+    },
+    "route_wardrop": {
+      "path": "results/q09_production_release_20261213/N04_ROUTE/wardrop_regret.json",
+      "sha256": "19d28271663cb9e3dcc107d23dca5b88b224c71632154d807ddcaa92c32e33e8"
+    },
+    "service_row": {
+      "path": "results/q09_production_release_20261213/N05_SERVICE/dedicated_row_closure.json",
+      "sha256": "3f0f96e2e391ccdbb0429da3fb671bbb07b54395494b71d0990e98ce2b270717"
+    },
+    "service_ablation": {
+      "path": "results/q09_production_release_20261213/N05_SERVICE/hypothesis_ablation.json",
+      "sha256": "c185f697782c689fe0b675db001fa16079032ea179d3ab89e301bbd0a1b76098"
+    },
+    "lean4_verify": {
+      "path": "results/q09_production_release_20261213/N06_PROOF/lean4_verification.json",
+      "sha256": "3375a197dee86d20aedc3ff63ab46fc1c458e2b99d296d984289f5727917e13a"
+    },
+    "lean4_theorems": {
+      "path": "formal/metroflow_qim_theorems/MetroflowQim/Theorems.lean",
+      "sha256": "48dcef043160d049c36d8dc9fe12797b510e5d32903d660589f7337242b14405"
+    },
+    "property_v2": {
+      "path": "results/q09_production_release_20261213/N06_PROOF/property_results_v2.json",
+      "sha256": "80f5ec34734d6b3c8b749247947e405a77e7f347ad5179a533b359d28eb67641"
+    },
+    "morph_sweep50": {
+      "path": "results/q09_production_release_20261213/N07_SHAPE/sweep_50_prod.json",
+      "sha256": "4bf93d7301ba5860338b0e5e6ff1b7e120882fe47be3232efa78476896b8108a"
+    },
+    "morph_loto218": {
+      "path": "results/q09_production_release_20261213/N07_SHAPE/loto_218_prod.json",
+      "sha256": "c1d4c4af84f3c85e05abb466d43a6a4a0fe849db03420bae24712e6b63b6d143"
+    },
+    "morph_flagship24h": {
+      "path": "results/q09_production_release_20261213/N07_SHAPE/flagship_prod_24h.json",
+      "sha256": "7689c5b6d7b550c1cc79521386e4fd083449845f227926069be5c95ec7720398"
+    },
+    "cleanroom_smoke": {
+      "path": "results/q09_production_release_20261213/N09_PACKAGE/cleanroom_smoke.json",
+      "sha256": "86575f657f129a579724de5050a10dfca3dd816253bce2680f39957e68ed4ee8"
+    }
+  }
+}

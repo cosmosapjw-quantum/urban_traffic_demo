@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "plan_id": "METROFLOW-QIM-KW-PRIMARY",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "basis_commit": "174cffac10ac83b1ddcb0551d2b33ba12d190d61",
   "theory_commit": "d36adbb73663fe1073a7dbc74996563fa4dcb839",
   "scientific_authority": "docs/qim/RESEARCH_SSOT_KO.md",
@@ -127,5 +127,11 @@
   "q05_prior_plan": "artifacts/q05_integration_20261205/PLAN_1_3.json",
   "q05_prior_plan_sha256": "04a16989966b0f736a42d308666d4e2237a386868fbca7c3042724aecfe6e04f",
   "q05_evidence": "artifacts/q05_integration_20261205/Q05_GATE.json",
-  "q05_evidence_sha256": "acec8e05610b44b623b2a6ff3d1c5de06841e4c0b55e82852615c4f67ef70c94"
+  "q05_evidence_sha256": "acec8e05610b44b623b2a6ff3d1c5de06841e4c0b55e82852615c4f67ef70c94",
+  "production_release_status": "CANDIDATE_READY",
+  "q04_archive_policy": "repo_self_contained_retained_chain_v1_5",
+  "q09_prior_plan": "artifacts/q09_production_release_20261213/PLAN_1_4.json",
+  "q09_prior_plan_sha256": "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c",
+  "q09_evidence": "artifacts/q09_production_release_20261213/Q09_PRODUCTION_RELEASE_GATE.json",
+  "q09_evidence_sha256": "417740bb1284b8827e34fefe44a95fd4cdfc7ccbd9a1a67d4c00e7a52613c565"
 }
