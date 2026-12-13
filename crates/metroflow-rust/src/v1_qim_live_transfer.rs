@@ -103,6 +103,7 @@ impl<'a> QimEngine<'a> {
 
         // A refusal is counted once at the final closing, including riders
         // who became eligible during the last boarding service interval.
+        let stop_node = mm.net.stop_nodes[line.stops[pos as usize] as usize];
         if let Some(q) = mm.queues.get(&(li, pos)) {
             for &id in q {
                 let tr = &mut mm.trips[id as usize];
@@ -111,6 +112,15 @@ impl<'a> QimEngine<'a> {
                 }
                 tr.denied += 1;
                 mm.counters[2] += 1;
+                if tr.denied == 1 {
+                    if let Some(obs) = mm.cause_obs.as_mut().and_then(|v| v.get_mut(id as usize)) {
+                        obs.first_denied_t = te;
+                        obs.first_denied_line = li;
+                        obs.first_denied_pos = pos;
+                        obs.first_denied_stop = stop_node;
+                        obs.first_denied_run = run;
+                    }
+                }
             }
         }
         rs.pass_m += rs.onboard.len() as f64 * line.leg_m[pos as usize];
@@ -125,6 +135,16 @@ impl<'a> QimEngine<'a> {
                 for &id in &queue {
                     let tr = &mut mm.trips[id as usize];
                     tr.wait += (te - tr.stop_t).max(0.0);
+                    if let Some(obs) = mm.cause_obs.as_mut().and_then(|v| v.get_mut(id as usize)) {
+                        if obs.missed_mode == 0 {
+                            obs.missed_mode = 1;
+                            obs.last_run_t = te;
+                            obs.last_run_line = li;
+                            obs.last_run_pos = pos;
+                            obs.last_run_stop = stop_node;
+                            obs.last_run_id = run;
+                        }
+                    }
                 }
                 // The live calendar has never queued a future stop arrival.
                 // These zero-walk replans re-enter before the next equal-time closing.

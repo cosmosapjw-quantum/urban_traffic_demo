@@ -687,6 +687,55 @@ const MM_COUNTERS: [&str; 9] = [
     "return_trips_created",
     "runs_started",
 ];
+#[derive(Clone, Copy, Debug)]
+pub(super) struct TripCauseObs {
+    pub(super) outward_slot: u32,
+    pub(super) return_slot: u32,
+    pub(super) parent_trip_id: i64,
+    pub(super) first_denied_t: f64,
+    pub(super) first_denied_line: u32,
+    pub(super) first_denied_pos: u16,
+    pub(super) first_denied_stop: u32,
+    pub(super) first_denied_run: u32,
+    pub(super) last_run_t: f64,
+    pub(super) last_run_line: u32,
+    pub(super) last_run_pos: u16,
+    pub(super) last_run_stop: u32,
+    pub(super) last_run_id: u32,
+    pub(super) missed_mode: u8,
+    pub(super) replan_fail_t: f64,
+    pub(super) replan_fail_line: u32,
+    pub(super) replan_fail_pos: u16,
+    pub(super) replan_fail_stop: u32,
+    pub(super) replan_fail_ride_idx: u8,
+}
+
+impl TripCauseObs {
+    fn new(outward_slot: u32, return_slot: u32, parent_trip_id: i64) -> Self {
+        Self {
+            outward_slot,
+            return_slot,
+            parent_trip_id,
+            first_denied_t: NAN,
+            first_denied_line: u32::MAX,
+            first_denied_pos: 0,
+            first_denied_stop: u32::MAX,
+            first_denied_run: u32::MAX,
+            last_run_t: NAN,
+            last_run_line: u32::MAX,
+            last_run_pos: 0,
+            last_run_stop: u32::MAX,
+            last_run_id: u32::MAX,
+            missed_mode: 0,
+            replan_fail_t: NAN,
+            replan_fail_line: u32::MAX,
+            replan_fail_pos: 0,
+            replan_fail_stop: u32::MAX,
+            replan_fail_ride_idx: 0,
+        }
+    }
+}
+
 pub(crate) struct MmState {
     pub net: MmNet,
     /// Per calendar leg: (mode, origin door, destination door, origin law, destination law);
@@ -716,6 +765,8 @@ pub(crate) struct MmState {
     leg_doors: Vec<(u32, u32)>,
     leg_purpose: Vec<u8>,
     purposes: Vec<String>,
+    /// Read-only per-trip cause trace (never encoded in wire state).
+    pub(super) cause_obs: Option<Vec<TripCauseObs>>,
 }
 
 fn law_mean(l: &[(f64, f64)]) -> f64 {
@@ -834,6 +885,8 @@ impl<'a> QimEngine<'a> {
         let shares = [share("car"), share("bus"), share("noncar")];
         drop(cal);
         // Outward persons (same integer counts as the unsupported census).
+        let track_causes = std::env::var_os("METROFLOW_QIM_TRIP_CAUSES").is_some();
+        let mut cause_obs = track_causes.then(Vec::new);
         let mut requested = [0u64; 4];
         let mut leg_persons = HashMap::new();
         let mut trips = Vec::new();
@@ -858,6 +911,9 @@ impl<'a> QimEngine<'a> {
                 let egress = if dl == u32::MAX { 0. } else { law_pick(&laws[dl as usize], frac((k as f64 + chi) / c as f64)) };
                 trips.push(PTrip { leg: l as u32, mode: md, status: ST_PENDING, reason: R_NONE, k: 0, origin: od, dest: dd, release, access, egress,
                     complete: NAN, stop_t: NAN, wait: 0., sched_arr: NAN, denied: 0, replans: 0, run: u32::MAX, walk_last: 0., plan: Vec::new() });
+                if let Some(obs) = cause_obs.as_mut() {
+                    obs.push(TripCauseObs::new(k, 0, -1));
+                }
             }
         }
         if requested.iter().sum::<u64>() != self.persons_requested[3] {
@@ -894,6 +950,7 @@ impl<'a> QimEngine<'a> {
             leg_doors,
             leg_purpose,
             purposes,
+            cause_obs,
         }));
         Ok(())
     }
@@ -1026,6 +1083,16 @@ impl<'a> QimEngine<'a> {
                     None
                 } else {
                     let s = l.stops[pos as usize];
+                    if let Some(obs) = mm.cause_obs.as_mut().and_then(|v| v.get_mut(p as usize)) {
+                        if obs.missed_mode == 0 {
+                            obs.missed_mode = 2;
+                            obs.last_run_t = te;
+                            obs.last_run_line = line;
+                            obs.last_run_pos = pos;
+                            obs.last_run_stop = mm.net.stop_nodes[s as usize];
+                            obs.last_run_id = l.runs.last().copied().unwrap_or(u32::MAX);
+                        }
+                    }
                     let mut src = vec![(s, te)];
                     src.extend(mm.net.stop_walk[s as usize].iter().filter(|x| x.0 != s).map(|&(s2, w)| (s2, te + w as f64)));
                     let d = tr.dest;
@@ -1048,6 +1115,13 @@ impl<'a> QimEngine<'a> {
                             tr.reason = if other.is_some() { R_REPLAN_LIMIT } else { R_NO_ITINERARY_LEFT };
                             tr.stop_t = te;
                             mm.counters[4] += 1;
+                            if let Some(obs) = mm.cause_obs.as_mut().and_then(|v| v.get_mut(p as usize)) {
+                                obs.replan_fail_t = te;
+                                obs.replan_fail_line = line;
+                                obs.replan_fail_pos = pos;
+                                obs.replan_fail_stop = mm.net.stop_nodes[s as usize];
+                                obs.replan_fail_ride_idx = tr.k;
+                            }
                             None
                         }
                     }
@@ -1073,18 +1147,23 @@ impl<'a> QimEngine<'a> {
             tr.leg
         };
         if self.legs[leg as usize].2.is_none() {
-            self.mm_spawn_returns(leg, te);
+            self.mm_spawn_returns(p, leg, te);
         }
     }
 
     /// Return legs of a completed outward multimodal person (slot order as for road trips).
-    fn mm_spawn_returns(&mut self, leg: u32, te: f64) {
+    fn mm_spawn_returns(&mut self, parent_trip: u32, leg: u32, te: f64) {
         let children = self.children[leg as usize].clone();
         let mut new = Vec::new();
         {
             let Some(mm) = self.mm.as_mut() else { return };
             let slot = *mm.leg_done.get(&leg).unwrap_or(&0);
             mm.leg_done.insert(leg, slot + 1);
+            let outward_slot = mm
+                .cause_obs
+                .as_ref()
+                .and_then(|v| v.get(parent_trip as usize))
+                .map_or(slot, |o| o.outward_slot);
             let total = mm.leg_persons.get(&leg).copied().unwrap_or(1).max(1) as f64;
             for &r in &children {
                 let (md, od, dd, ol, dl) = mm.leg_mm[r as usize];
@@ -1101,6 +1180,9 @@ impl<'a> QimEngine<'a> {
                 let id = mm.trips.len() as u32;
                 mm.trips.push(PTrip { leg: r, mode: md, status: ST_PENDING, reason: R_NONE, k: 0, origin: od, dest: dd, release, access, egress,
                     complete: NAN, stop_t: NAN, wait: 0., sched_arr: NAN, denied: 0, replans: 0, run: u32::MAX, walk_last: 0., plan: Vec::new() });
+                if let Some(obs) = mm.cause_obs.as_mut() {
+                    obs.push(TripCauseObs::new(outward_slot, slot, parent_trip as i64));
+                }
                 mm.counters[7] += 1;
                 new.push((release, id));
             }
@@ -1151,6 +1233,16 @@ impl<'a> QimEngine<'a> {
                             } else {
                                 tr.denied += 1;
                                 mm.counters[2] += 1;
+                                if tr.denied == 1 {
+                                    if let Some(obs) = mm.cause_obs.as_mut().and_then(|v| v.get_mut(x as usize)) {
+                                        let s = mm.net.lines[li as usize].stops[pos as usize];
+                                        obs.first_denied_t = te;
+                                        obs.first_denied_line = li;
+                                        obs.first_denied_pos = pos;
+                                        obs.first_denied_stop = mm.net.stop_nodes[s as usize];
+                                        obs.first_denied_run = run;
+                                    }
+                                }
                                 keep.push_back(x);
                             }
                         } else {
@@ -1203,11 +1295,23 @@ impl<'a> QimEngine<'a> {
                     !rs2.done && rs2.next <= pos
                 });
                 if !more {
+                    let s = mm.net.lines[li as usize].stops[pos as usize];
+                    let stop_node = mm.net.stop_nodes[s as usize];
                     if let Some(q) = mm.queues.remove(&(li, pos)) {
                         for x in q {
                             let tr = &mut mm.trips[x as usize];
                             let at = tr.stop_t.max(te);
                             tr.wait += (te - tr.stop_t).max(0.);
+                            if let Some(obs) = mm.cause_obs.as_mut().and_then(|v| v.get_mut(x as usize)) {
+                                if obs.missed_mode == 0 {
+                                    obs.missed_mode = 1;
+                                    obs.last_run_t = te;
+                                    obs.last_run_line = li;
+                                    obs.last_run_pos = pos;
+                                    obs.last_run_stop = stop_node;
+                                    obs.last_run_id = run;
+                                }
+                            }
                             actions.push((x, Next::Enqueue(at)));
                         }
                     }
@@ -2413,6 +2517,198 @@ impl<'a> QimEngine<'a> {
             ));
         }
         s
+    }
+
+    /// Complete per-request transit cause export (outward + paired return requests, 1 row per request).
+    pub(crate) fn mm_trip_causes_json(&self, binding: &serde_json::Value) -> CoreResult<serde_json::Value> {
+        let Some(mm) = self.mm.as_ref() else {
+            return Err(bad("METROFLOW_QIM_TRIP_CAUSES requires multimodal layer"));
+        };
+        let obs_vec = mm
+            .cause_obs
+            .as_ref()
+            .ok_or_else(|| bad("trip cause side-table not initialized"))?;
+        let block = |d: u32| -> &str {
+            if d == u32::MAX { "" } else { mm.net.door_block[d as usize].as_str() }
+        };
+        let nearest_stop_walk = |d: u32| -> f64 {
+            if d == u32::MAX {
+                return f64::INFINITY;
+            }
+            mm.net
+                .stop_nodes
+                .iter()
+                .map(|&sn| mm.net.walk_door[d as usize][sn as usize] as f64)
+                .fold(f64::INFINITY, f64::min)
+        };
+        let line_id = |li: u32| -> serde_json::Value {
+            mm.net
+                .lines
+                .get(li as usize)
+                .map_or(serde_json::Value::Null, |l| serde_json::json!(l.id))
+        };
+        let opt_f = |x: f64| -> serde_json::Value {
+            if x.is_finite() { serde_json::json!(x) } else { serde_json::Value::Null }
+        };
+        let opt_u = |x: u32| -> serde_json::Value {
+            if x == u32::MAX { serde_json::Value::Null } else { serde_json::json!(x) }
+        };
+        let missed_str = |m: u8| -> &'static str {
+            match m {
+                1 => "queued_when_last_run_left",
+                2 => "arrived_after_last_run_left",
+                _ => "none",
+            }
+        };
+
+        let mut rows = Vec::with_capacity(mm.requested[MODE_TRANSIT as usize] as usize);
+        for (i, t) in mm.trips.iter().enumerate() {
+            if t.mode != MODE_TRANSIT {
+                continue;
+            }
+            let obs = obs_vec[i];
+            let parent_leg = self.legs[t.leg as usize].2;
+            let (direction, req_id, out_leg) = match parent_leg {
+                None => ("outward", format!("out:{}:{}", t.leg, obs.outward_slot), t.leg),
+                Some(p) => ("return", format!("ret:{}:{}:{}", p, t.leg, obs.outward_slot), p as u32),
+            };
+            let terminal = match (t.status, t.reason) {
+                (ST_DONE, _) => "completed",
+                (ST_UNREACHABLE, _) => "unreachable_outward",
+                (ST_STRANDED, R_NO_ITINERARY_LEFT) => "stranded_no_itinerary_left",
+                (ST_STRANDED, R_REPLAN_LIMIT) => "stranded_replan_limit",
+                (ST_STRANDED, _) => "stranded_other",
+                (ST_WAITING, _) => "waiting_end",
+                (ST_ONBOARD, _) => "on_board_end",
+                (ST_MOVING, _) => "walking_end",
+                _ => "pending_end",
+            };
+            let purpose = mm
+                .purposes
+                .get(mm.leg_purpose[t.leg as usize] as usize)
+                .map_or("", |x| x.trim_matches('"'));
+            let ow = nearest_stop_walk(t.origin);
+            let dw = nearest_stop_walk(t.dest);
+            rows.push(serde_json::json!({
+                "request_id": req_id,
+                "direction": direction,
+                "outward_leg": out_leg,
+                "leg": t.leg,
+                "outward_slot": obs.outward_slot,
+                "return_slot": if parent_leg.is_some() { serde_json::json!(obs.return_slot) } else { serde_json::Value::Null },
+                "trip_id": i,
+                "parent_trip_id": if obs.parent_trip_id >= 0 { serde_json::json!(obs.parent_trip_id) } else { serde_json::Value::Null },
+                "purpose": purpose,
+                "origin_door": opt_u(t.origin),
+                "dest_door": opt_u(t.dest),
+                "origin_block": block(t.origin),
+                "dest_block": block(t.dest),
+                "origin_nearest_stop_walk_s": opt_f(ow),
+                "dest_nearest_stop_walk_s": opt_f(dw),
+                "origin_gt_900s": ow > mm.net.access_max,
+                "dest_gt_900s": dw > mm.net.access_max,
+                "release_s": opt_f(t.release),
+                "complete_s": opt_f(t.complete),
+                "wait_s": t.wait,
+                "terminal_status": terminal,
+                "reason": REASONS[t.reason as usize],
+                "denied_total": t.denied,
+                "replans": t.replans,
+                "rides_planned": t.plan.len(),
+                "first_denied_t_s": opt_f(obs.first_denied_t),
+                "first_denied_line": line_id(obs.first_denied_line),
+                "first_denied_stop_pos": if obs.first_denied_line == u32::MAX { serde_json::Value::Null } else { serde_json::json!(obs.first_denied_pos) },
+                "first_denied_stop_node": opt_u(obs.first_denied_stop),
+                "first_denied_run": opt_u(obs.first_denied_run),
+                "last_run_missed_mode": missed_str(obs.missed_mode),
+                "last_run_t_s": opt_f(obs.last_run_t),
+                "last_run_line": line_id(obs.last_run_line),
+                "last_run_stop_pos": if obs.last_run_line == u32::MAX { serde_json::Value::Null } else { serde_json::json!(obs.last_run_pos) },
+                "last_run_stop_node": opt_u(obs.last_run_stop),
+                "last_run_id": opt_u(obs.last_run_id),
+                "replan_fail_t_s": opt_f(obs.replan_fail_t),
+                "replan_fail_line": line_id(obs.replan_fail_line),
+                "replan_fail_stop_pos": if obs.replan_fail_line == u32::MAX { serde_json::Value::Null } else { serde_json::json!(obs.replan_fail_pos) },
+                "replan_fail_stop_node": opt_u(obs.replan_fail_stop),
+                "replan_fail_ride_idx": if obs.replan_fail_line == u32::MAX { serde_json::Value::Null } else { serde_json::json!(obs.replan_fail_ride_idx) },
+            }));
+            if parent_leg.is_none() && t.status != ST_DONE {
+                for &child in &self.children[t.leg as usize] {
+                    let (cmd, cod, cdd, _, _) = mm.leg_mm[child as usize];
+                    if cmd != MODE_TRANSIT {
+                        continue;
+                    }
+                    let terminal_ret = if t.status == ST_UNREACHABLE {
+                        "unreachable_paired_return"
+                    } else {
+                        "uncreated_return_of_unfinished_outward"
+                    };
+                    let cow = nearest_stop_walk(cod);
+                    let cdw = nearest_stop_walk(cdd);
+                    let cpurp = mm
+                        .purposes
+                        .get(mm.leg_purpose[child as usize] as usize)
+                        .map_or("", |x| x.trim_matches('"'));
+                    rows.push(serde_json::json!({
+                        "request_id": format!("ret:{}:{}:{}", t.leg, child, obs.outward_slot),
+                        "direction": "return",
+                        "outward_leg": t.leg,
+                        "leg": child,
+                        "outward_slot": obs.outward_slot,
+                        "return_slot": serde_json::Value::Null,
+                        "trip_id": serde_json::Value::Null,
+                        "parent_trip_id": i,
+                        "purpose": cpurp,
+                        "origin_door": opt_u(cod),
+                        "dest_door": opt_u(cdd),
+                        "origin_block": block(cod),
+                        "dest_block": block(cdd),
+                        "origin_nearest_stop_walk_s": opt_f(cow),
+                        "dest_nearest_stop_walk_s": opt_f(cdw),
+                        "origin_gt_900s": cow > mm.net.access_max,
+                        "dest_gt_900s": cdw > mm.net.access_max,
+                        "release_s": serde_json::Value::Null,
+                        "complete_s": serde_json::Value::Null,
+                        "wait_s": 0.0,
+                        "terminal_status": terminal_ret,
+                        "reason": REASONS[t.reason as usize],
+                        "denied_total": 0,
+                        "replans": 0,
+                        "rides_planned": 0,
+                        "first_denied_t_s": serde_json::Value::Null,
+                        "first_denied_line": serde_json::Value::Null,
+                        "first_denied_stop_pos": serde_json::Value::Null,
+                        "first_denied_stop_node": serde_json::Value::Null,
+                        "first_denied_run": serde_json::Value::Null,
+                        "last_run_missed_mode": "none",
+                        "last_run_t_s": serde_json::Value::Null,
+                        "last_run_line": serde_json::Value::Null,
+                        "last_run_stop_pos": serde_json::Value::Null,
+                        "last_run_stop_node": serde_json::Value::Null,
+                        "last_run_id": serde_json::Value::Null,
+                        "replan_fail_t_s": serde_json::Value::Null,
+                        "replan_fail_line": serde_json::Value::Null,
+                        "replan_fail_stop_pos": serde_json::Value::Null,
+                        "replan_fail_stop_node": serde_json::Value::Null,
+                        "replan_fail_ride_idx": serde_json::Value::Null,
+                    }));
+                }
+            }
+        }
+        if rows.len() as u64 != mm.requested[MODE_TRANSIT as usize] {
+            return Err(bad(format!(
+                "trip cause export count {} != transit requested {}",
+                rows.len(),
+                mm.requested[MODE_TRANSIT as usize]
+            )));
+        }
+        Ok(serde_json::json!({
+            "schema": "metroflow_qim_trip_causes_v1",
+            "binding": binding,
+            "access_walk_max_s": mm.net.access_max,
+            "requested_transit": mm.requested[MODE_TRANSIT as usize],
+            "requests": rows,
+        }))
     }
 }
 

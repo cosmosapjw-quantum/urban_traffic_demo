@@ -2726,6 +2726,15 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
     q.physics = physics::Observer::from_env(q.road, &q.road_state, q.dt)?;
     q.queue_audit = QueueAudit::open(q.dt, end_s)?;
     q.move_trace = move_trace::Observer::from_env()?;
+    if let Some(p) = std::env::var_os("METROFLOW_QIM_TRIP_CAUSES") {
+        let path = std::path::PathBuf::from(p);
+        if !path.is_absolute() || path.exists() || !path.parent().is_some_and(|d| d.is_dir()) {
+            return Err(bad("METROFLOW_QIM_TRIP_CAUSES requires a fresh absolute path under an existing directory"));
+        }
+        if !q.mm_active() {
+            return Err(bad("METROFLOW_QIM_TRIP_CAUSES requires multimodal layer"));
+        }
+    }
     if q.move_trace.is_some() {
         q.step_scratch.rej_capture = Some(Vec::new());
         q.preview_scratch.rej_capture = Some(Vec::new());
@@ -2835,6 +2844,21 @@ fn run_qim_native_impl(manifest: serde_json::Value, end_s: f64, digest_at: &[f64
         }
         if let Ok(p) = std::env::var("METROFLOW_QIM_MM_TRIPS") {
             std::fs::write(&p, q.mm_trips_csv()).map_err(|e| bad(e.to_string()))?;
+        }
+        if let Some(p) = std::env::var_os("METROFLOW_QIM_TRIP_CAUSES") {
+            let path = std::path::PathBuf::from(p);
+            if !path.is_absolute() || path.exists() || !path.parent().is_some_and(|d| d.is_dir()) {
+                return Err(bad("METROFLOW_QIM_TRIP_CAUSES requires a fresh absolute path under an existing directory"));
+            }
+            let doc = q.mm_trip_causes_json(&binding)?;
+            let mut f = std::fs::OpenOptions::new()
+                .create_new(true)
+                .write(true)
+                .open(&path)
+                .map_err(|e| bad(e.to_string()))?;
+            use std::io::Write as _;
+            f.write_all(serde_json::to_vec(&doc).map_err(|e| bad(e.to_string()))?.as_slice())
+                .map_err(|e| bad(e.to_string()))?;
         }
         if let Ok(p) = std::env::var("METROFLOW_QIM_ACCESS_OUT") {
             let mut binding = binding.clone();
