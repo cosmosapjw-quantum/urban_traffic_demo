@@ -247,3 +247,8 @@ required-features = ["native-cli"]
 name = "metroflow-q08-matrix"
 path = "src/bin/metroflow-q08-matrix.rs"
 required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-proof-audit"
+path = "src/bin/metroflow-proof-audit.rs"
+required-features = ["native-cli"]

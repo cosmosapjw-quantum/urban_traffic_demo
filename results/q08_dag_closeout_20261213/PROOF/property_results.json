@@ -1,0 +1,126 @@
+{
+  "all_property_clusters_passed": true,
+  "cluster_count": 11,
+  "clusters": [
+    {
+      "failures": 0,
+      "id": "R01_demand_supply_box_invariance",
+      "kernel": "V1Road::qim_step + V1Road::qim_check + V1Road::qim_storage",
+      "max_storage_ratio_observed": 1.0,
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R02_conservation_and_nonnegativity",
+      "kernel": "V1Road::qim_step + ledger + PhaseWindow::append_tick/publish",
+      "max_conservation_residual_veh": 0.0,
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "fifo_checks": 11798,
+      "id": "R03_fifo_within_link_order",
+      "kernel": "V1Road::qim_step event discharge order under closures and signals",
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R04_signal_and_closure_zero_flux",
+      "kernel": "v1_capacity::factors + V1Road::qim_step half-open [a, b) closure window",
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R05_fair_merge_proportional_allocation",
+      "kernel": "V1Road::qim_step fair_merge=true determinism and non-starvation",
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "cycles_checked": 1544,
+      "failures": 0,
+      "id": "R06_absorbing_cycle_deadlock_witness",
+      "kernel": "v1_lock_graph::Graph::solve + V1Road 3-cell absorbing ring",
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R07_anchor_vs_interval_clock_separation",
+      "kernel": "V1Road::qim_step clock_events=true + clock_anchors=true dt vs dt/2 invariance",
+      "max_anchor_exit_diff_s": 0.0,
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R08_transit_capacity_and_walk_ledger",
+      "kernel": "walk-threshold reachability partition + finite-seat FIFO bus boarding ledger",
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R09_ieee754_vs_exact_rational_gap",
+      "kernel": "v1_journey::fsum exact cancellation vs naive sequential binary64 accumulation",
+      "max_naive_f64_step_drift_s": 2.1316282072803006e-13,
+      "max_shewchuk_fsum_cancellation_err": 0.0,
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R10_Z_zero_step_settlement_elision",
+      "kernel": "V1Road::qim_step(dt=0.0) idempotence matching v1_event_fast::Work::reuse",
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "direct_steps_verified": 1200,
+      "failures": 0,
+      "id": "R10_D_sink_free_direct_positive_step",
+      "kernel": "v1_capacity::budgets (AVX==scalar) + V1Road::qim_no_sink_before direct vs split step",
+      "passed": true,
+      "trials": 1200
+    }
+  ],
+  "mechanized_formal_theorems_required": 5,
+  "mechanized_formal_theorems_verified": 0,
+  "node": "PROOF",
+  "s4_formal_proof_obligations": [
+    {
+      "status": "UNVERIFIED_FORMAL_PROOF",
+      "theorem": "R02.1",
+      "title": "atom-hole conservation"
+    },
+    {
+      "status": "UNVERIFIED_FORMAL_PROOF",
+      "theorem": "R03.1",
+      "title": "Kahan/systematic interval discrepancy"
+    },
+    {
+      "status": "UNVERIFIED_FORMAL_PROOF",
+      "theorem": "R04.1",
+      "title": "FIFO closure-wait monotonicity"
+    },
+    {
+      "status": "UNVERIFIED_FORMAL_PROOF",
+      "theorem": "R05.2",
+      "title": "monotone signal-edge horizon soundness"
+    },
+    {
+      "status": "UNVERIFIED_FORMAL_PROOF",
+      "theorem": "R08.2/R09.1",
+      "title": "bucket partition conservation"
+    }
+  ],
+  "schema": "metroflow_q08_proof_property_results_v1",
+  "scope": "Deterministic seeded randomized property verification over production Rust QIM kernels (11 clusters x 1,200 trials = 13,200 trials). Randomized testing is NOT a mechanized theorem-prover proof; all 5 S4 Lean 4 obligations remain UNVERIFIED_FORMAL_PROOF.",
+  "total_failures": 0,
+  "total_trials": 13200,
+  "trials_per_cluster": 1200
+}

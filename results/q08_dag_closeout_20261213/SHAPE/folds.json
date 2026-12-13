@@ -1,0 +1,118 @@
+{
+  "blocker_id": "BLK-T1-01",
+  "families": {
+    "compact": {
+      "density_ratio_median_both": 1.402681452376415,
+      "density_ratio_median_trace": 1.641128722081041,
+      "elongation_ratio_18ff0987_withdrawn": 1.4313450155744596,
+      "elongation_ratio_7a203fc2": 1.2126565999542493,
+      "loto_city_trials": 52,
+      "made_over_mixture_median_both": 0.964129392040303,
+      "own_band_use_over_town_median_both": 1.3532831853027794,
+      "paired_18ff_vs_7a_log_w1_ci95": [
+        1.0153489023349733,
+        1.183765120407116
+      ],
+      "paired_18ff_vs_7a_log_w1_ratio": 1.1373285983955888,
+      "towns": 26
+    },
+    "estates": {
+      "density_ratio_median_both": 2.312934710080862,
+      "density_ratio_median_trace": 2.606908327348487,
+      "elongation_ratio_18ff0987_withdrawn": 1.3455089576261061,
+      "elongation_ratio_7a203fc2": 1.3358887192075348,
+      "loto_city_trials": 34,
+      "made_over_mixture_median_both": 0.9925405402079948,
+      "own_band_use_over_town_median_both": 1.448057743374514,
+      "paired_18ff_vs_7a_log_w1_ci95": [
+        0.8809029814347805,
+        1.098340670118632
+      ],
+      "paired_18ff_vs_7a_log_w1_ratio": 0.9770524886034212,
+      "towns": 17
+    },
+    "finegrain": {
+      "density_ratio_median_both": 1.4661051179911566,
+      "density_ratio_median_trace": 1.5373073511264876,
+      "elongation_ratio_18ff0987_withdrawn": 1.5383920918232463,
+      "elongation_ratio_7a203fc2": 1.3616924944595388,
+      "loto_city_trials": 48,
+      "made_over_mixture_median_both": 0.9832748790590083,
+      "own_band_use_over_town_median_both": 1.3221081943856299,
+      "paired_18ff_vs_7a_log_w1_ci95": [
+        0.952679971313624,
+        1.1174777429092126
+      ],
+      "paired_18ff_vs_7a_log_w1_ratio": 1.0327670040622527,
+      "towns": 24
+    },
+    "gridiron": {
+      "density_ratio_median_both": 1.5660824300530876,
+      "density_ratio_median_trace": 1.6923808196702073,
+      "elongation_ratio_18ff0987_withdrawn": 1.7584254351466568,
+      "elongation_ratio_7a203fc2": 1.9805397536789704,
+      "loto_city_trials": 48,
+      "made_over_mixture_median_both": 0.9991427061300107,
+      "own_band_use_over_town_median_both": 1.217561212990933,
+      "paired_18ff_vs_7a_log_w1_ci95": [
+        0.8671167392234997,
+        0.9716856209310767
+      ],
+      "paired_18ff_vs_7a_log_w1_ratio": 0.9125256210359435,
+      "towns": 24
+    },
+    "mixed": {
+      "density_ratio_median_both": 1.6674694891349957,
+      "density_ratio_median_trace": 1.830151522614948,
+      "elongation_ratio_18ff0987_withdrawn": 1.310760941872867,
+      "elongation_ratio_7a203fc2": 1.0859167318337137,
+      "loto_city_trials": 36,
+      "made_over_mixture_median_both": 0.9921114299844384,
+      "own_band_use_over_town_median_both": 1.3193596926402282,
+      "paired_18ff_vs_7a_log_w1_ci95": [
+        0.9213574586733445,
+        1.052699476730178
+      ],
+      "paired_18ff_vs_7a_log_w1_ratio": 1.0214761892945774,
+      "towns": 18
+    }
+  },
+  "governance_status": "BLOCKED_ON_UGD_1",
+  "loto_coverage": {
+    "failed_generation_steps_18ff0987": 1,
+    "failed_generation_steps_7a203fc2": 3,
+    "geometric_mean_60_18ff0987": 1.8963007144722945,
+    "geometric_mean_60_7a203fc2": 1.8475533378079052,
+    "seeds": [
+      11,
+      12
+    ],
+    "total_city_evaluations": 218,
+    "towns": 109
+  },
+  "node": "SHAPE",
+  "rule8_generator_invariance": {
+    "atlas_fabric_rs_sha256": "82513ff8393b8037084da21f2007b2e2a4dc7fc492d40aefe179e10fc0266f18",
+    "atlas_grow_rs_sha256": "caa5b64695ce1d962a62d4211223cb3d5fd9f0fd0c9ee664fbcf605a79f40453",
+    "generators_mutated": false,
+    "rule8_block_shape_slots_remaining": 1,
+    "rule8_block_size_slots_remaining": 0
+  },
+  "schema": "metroflow_q08_shape_folds_v1",
+  "source_artifacts": {
+    "density_gap_split_sha256": "4b0806d745c47609770705bd2f25f37e44a6d7aa90c63e39258859f086f20fae",
+    "elongation_repair_sha256": "aa0d902e0c0a82491ed19b34e6129b987b452d5823e96feb9f74b410cb564674",
+    "raw_loto_18ff0987_sha256": "f975023866387da4670a492c1a0b160f5286f6bfa5f879b937dbc56f3f4563f3",
+    "raw_loto_7a203fc2_sha256": "299ba95c3a6ab6720d684fdea8d04907413e09e308049f9f0e7c94f3602e16c7"
+  },
+  "summary_gaps": {
+    "both_blocks_per_km2_ratio_median_range": [
+      1.402681452376415,
+      2.312934710080862
+    ],
+    "density_gap_pass": false,
+    "gridiron_elongation_pass": false,
+    "gridiron_elongation_ratio_7a203fc2": 1.9805397536789704,
+    "withdrawn_18ff0987_regressed_compact_ci95_above_1": true
+  }
+}

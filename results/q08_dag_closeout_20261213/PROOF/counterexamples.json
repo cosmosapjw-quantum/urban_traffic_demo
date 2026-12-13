@@ -1,0 +1,89 @@
+{
+  "counterexamples": [
+    {
+      "id": "C01_footprint_exceeds_storage_rejected",
+      "minimal_instance": {
+        "cells": 1,
+        "footprint_m": 12.0,
+        "storage_m": 10.0
+      },
+      "observed_behavior": "QIM PHYSICAL_INFEASIBLE: a footprint exceeds the storage of a cell on its route",
+      "properly_rejected_by_kernel": true,
+      "violated_premise": "Assumption A5: vehicle footprint <= cell storage on route"
+    },
+    {
+      "id": "C02_active_sink_inside_direct_step",
+      "minimal_instance": {
+        "cell_len_m": 5.0,
+        "cells": 1,
+        "dt_s": 3.0,
+        "free_speed_m_s": 10.0,
+        "sink_target_s": 2.23606797749979
+      },
+      "properly_guarded_by_kernel": true,
+      "qim_no_sink_before_returned": false,
+      "violated_premise": "R10_D premise: qim_no_sink_before(state, t + dt) == true"
+    },
+    {
+      "id": "C03_window_order_ieee754_nonassociativity",
+      "minimal_instance": {
+        "mid_s": 1.0,
+        "windows": [
+          [
+            0,
+            0.0,
+            2.0,
+            0.1
+          ],
+          [
+            0,
+            0.0,
+            2.0,
+            0.3
+          ],
+          [
+            0,
+            0.0,
+            2.0,
+            0.7
+          ]
+        ]
+      },
+      "product_order_123": 0.020999999999999998,
+      "product_order_231": 0.021,
+      "separates_real_vs_binary64": true,
+      "ulp_difference": 1,
+      "violated_premise": "v1_capacity contract: window order fixed across runs"
+    },
+    {
+      "deadline_f64": 0.3,
+      "exact_rational_le_deadline": true,
+      "gap_s": 5.551115123125783e-17,
+      "id": "C04_non_dyadic_f64_boundary_tie_flip",
+      "minimal_instance": {
+        "deadline_s": 0.3,
+        "dt_s": 0.1,
+        "k": 3
+      },
+      "naive_f64_sum": 0.30000000000000004,
+      "naive_le_deadline": false,
+      "violated_premise": "Real arithmetic exactness for non-dyadic dt=0.1"
+    },
+    {
+      "exited_box": true,
+      "id": "C05_unclamped_courant_overstep_negative_occupancy",
+      "minimal_instance": {
+        "capacity": 1.0,
+        "cfl": 1.25,
+        "dt_s": 1.25,
+        "n0": 1.0,
+        "q_out": 1.0
+      },
+      "unclamped_n1": -0.25,
+      "violated_premise": "R01 Courant / supply-demand box clamp (CFL <= 1)"
+    }
+  ],
+  "node": "PROOF",
+  "note": "Minimal shrunk counterexamples demonstrating that dropping explicit theorem premises breaks the corresponding invariant; all 11 clusters pass with 0 failures when premises hold.",
+  "schema": "metroflow_q08_proof_counterexamples_v1"
+}
