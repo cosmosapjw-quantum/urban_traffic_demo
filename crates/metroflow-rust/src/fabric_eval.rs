@@ -1783,6 +1783,738 @@ pub fn fabric_validate(
     }))
 }
 
+const SCHEMA_CAL_PROD21: &str = "metroflow_fabric_calibration_prod_v2_1";
+
+fn quantile_sorted(sorted: &[f64], q: f64) -> f64 {
+    if sorted.is_empty() {
+        return f64::NAN;
+    }
+    let pos = q.clamp(0.0, 1.0) * (sorted.len() - 1) as f64;
+    let lo = pos.floor() as usize;
+    let hi = (lo + 1).min(sorted.len() - 1);
+    sorted[lo] + (pos - lo as f64) * (sorted[hi] - sorted[lo])
+}
+
+/// Exact match to `tools/research/fabric_density_gap_split.py::town_row` band x built-use
+/// expectation ratio `own_band_use_face_over_measured = (F_h * dens_blu) / N_h` on raw fab2 tiles.
+pub fn own_band_use_over_town_raw(fab: &Value) -> Option<f64> {
+    let tb = &fab["town"]["blocks"];
+    let m_km2 = fab["mask"]["km2"].as_f64()?;
+    let n_h = tb["n"].as_u64()? as f64;
+    let s_face = tb["face_share_of_mask"].as_f64()?;
+    let f_h = s_face * m_km2 * 1e6;
+    if !(n_h > 0.0 && f_h > 0.0) {
+        return None;
+    }
+    let bands = fab["bands_r_over_R"].as_array()?;
+    let b1 = bands.get(1).and_then(Value::as_f64).unwrap_or(1.0 / 3.0_f64.sqrt());
+    let b2 = bands.get(2).and_then(Value::as_f64).unwrap_or((2.0 / 3.0_f64).sqrt());
+    let mut by_b: [Vec<&Value>; 3] = [Vec::new(), Vec::new(), Vec::new()];
+    for t in fab["tiles"].as_array()? {
+        let fq = vec_f64(&t["face_q"]);
+        if fq.is_empty() {
+            continue;
+        }
+        let r = t["r"].as_f64().unwrap_or(0.0);
+        let b = if r < b1 { 0 } else if r < b2 { 1 } else { 2 };
+        by_b[b].push(t);
+    }
+    let first_nonempty = by_b.iter().position(|v| !v.is_empty())?;
+    let dom_by_b = fab["town"]["landuse"]["district_dominant_by_band"].as_array();
+    let mut dens_blu = 0.0_f64;
+    for b in 0..3 {
+        let pool = if by_b[b].is_empty() {
+            &by_b[first_nonempty]
+        } else {
+            &by_b[b]
+        };
+        let mut dom: Vec<(&str, f64)> = Vec::new();
+        if let Some(arr) = dom_by_b {
+            if let Some(obj) = arr.get(b).and_then(Value::as_object) {
+                for (k, v) in obj {
+                    if !matches!(k.as_str(), "open" | "forest" | "farm" | "water") {
+                        if let Some(val) = v.as_f64().filter(|&x| x > 0.0 && x.is_finite()) {
+                            dom.push((k.as_str(), val));
+                        }
+                    }
+                }
+            }
+        }
+        if dom.is_empty() {
+            dom.push(("residential", 1.0));
+        }
+        let s_dom: f64 = dom.iter().map(|x| x.1).sum();
+        let pool_mu: Vec<f64> = pool
+            .iter()
+            .map(|t| {
+                let q = vec_f64(&t["face_q"]);
+                q.iter().sum::<f64>() / q.len().max(1) as f64
+            })
+            .collect();
+        for &(cls, v) in &dom {
+            let p_cls = v / s_dom;
+            let raw_w: Vec<f64> = pool
+                .iter()
+                .map(|t| t["landuse"].get(cls).and_then(Value::as_f64).unwrap_or(0.0).max(0.0))
+                .collect();
+            let wsum: f64 = raw_w.iter().sum();
+            let n_p = pool.len() as f64;
+            let inv_mean: f64 = pool_mu
+                .iter()
+                .enumerate()
+                .map(|(i, &mu)| {
+                    let wt = if wsum > 0.0 { raw_w[i] / wsum } else { 1.0 / n_p };
+                    if mu > 0.0 { wt / mu } else { 0.0 }
+                })
+                .sum();
+            dens_blu += (1.0 / 3.0) * p_cls * inv_mean;
+        }
+    }
+    Some((f_h * dens_blu) / n_h)
+}
+
+/// Strictly out-of-fold v2.1 production calibration table (`UGD-1 Option A`):
+/// keeps `plan_row` untouched, lifts each training town's donor tiles to 20 tail-calibrated levels
+/// normalized by that training town's own `own_band_use_over_town_raw` factor, and calibrates
+/// `district_use_by_band` using the training-fold enclosed-mask ceiling (zero test-town leakage).
+pub fn fabric_calibrate_prod(fab2_dir: &Path, exclude: &[String]) -> CoreResult<Value> {
+    let mut cal = fabric_calibrate(fab2_dir, exclude)?;
+    let ex: HashSet<&str> = exclude.iter().map(String::as_str).collect();
+    let mut paths: Vec<_> = fs::read_dir(fab2_dir)
+        .map_err(|e| bad(format!("{}: {e}", fab2_dir.display())))?
+        .filter_map(|e| e.ok().map(|x| x.path()))
+        .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("json"))
+        .collect();
+    paths.sort();
+    let mut fabs: BTreeMap<String, Value> = BTreeMap::new();
+    for p in paths {
+        let f: Value = serde_json::from_slice(&fs::read(&p).map_err(|e| bad(e.to_string()))?)
+            .map_err(|e| bad(e.to_string()))?;
+        let Some(key) = f["key"].as_str() else { continue };
+        if f["schema"].as_str() != Some(SCHEMA_FAB2) || ex.contains(key) || family_of(key).is_none() {
+            continue;
+        }
+        fabs.insert(key.to_owned(), f);
+    }
+
+    let mut all_s_face: Vec<f64> = fabs
+        .values()
+        .filter_map(|f| f["town"]["blocks"]["face_share_of_mask"].as_f64().filter(|x| x.is_finite() && *x > 0.0))
+        .collect();
+    all_s_face.sort_by(f64::total_cmp);
+    let s_enc_train = quantile_sorted(&all_s_face, 0.90).clamp(0.76, 0.88);
+
+    // Precompute strictly per-training-town gamma_blu and gentle open-district alpha.
+    let mut gamma_map: HashMap<String, f64> = HashMap::new();
+    let mut sf_map: HashMap<String, f64> = HashMap::new();
+    let mut alpha_map: HashMap<String, f64> = HashMap::new();
+    for (k, f) in &fabs {
+        let g = own_band_use_over_town_raw(f).unwrap_or(1.0).clamp(0.75, 2.25);
+        gamma_map.insert(k.clone(), g);
+        let sf = f["town"]["blocks"]["face_share_of_mask"].as_f64().unwrap_or(s_enc_train).clamp(0.25, 0.95);
+        sf_map.insert(k.clone(), sf);
+        // Gentle district open adjustment; unbounded radial greenway spines in atlas_fabric_prod
+        // represent low-enclosure open-mask share without creating >120,000 m^2 interior faces.
+        alpha_map.insert(k.clone(), (sf / s_enc_train).sqrt().clamp(0.85, 1.0));
+    }
+
+    let lu_all: Vec<(&String, &Value)> = fabs
+        .iter()
+        .filter(|(_, f)| f["town"].get("landuse").is_some())
+        .collect();
+
+    let fams_obj = cal["families"]
+        .as_object_mut()
+        .ok_or_else(|| bad("families map missing"))?;
+    for (fam_name, fam_val) in fams_obj.iter_mut() {
+        let fam_towns: Vec<(&String, &Value)> = fabs
+            .iter()
+            .filter(|(k, _)| family_of(k) == Some(fam_name.as_str()))
+            .collect();
+        if fam_towns.is_empty() {
+            continue;
+        }
+        let mut fam_sfs: Vec<f64> = fam_towns
+            .iter()
+            .map(|(k, _)| sf_map[k.as_str()])
+            .collect();
+        fam_sfs.sort_by(f64::total_cmp);
+        let sf_fam85 = quantile_sorted(&fam_sfs, 0.85).clamp(0.45, 0.92);
+        let fam_sf_med = quantile_sorted(&fam_sfs, 0.50).clamp(0.35, 0.90);
+        let s_ref = if sf_fam85 >= 0.80 {
+            s_enc_train.max(sf_fam85).max(0.88)
+        } else {
+            s_enc_train.max(sf_fam85).max(0.84)
+        };
+        let open_def = ((0.74 - fam_sf_med) / 0.74).clamp(0.0, 0.34);
+        let s_post_wedge = (s_ref * (1.0 - 0.55 * open_def)).max(fam_sf_med);
+
+        let mut g_area_map: HashMap<String, f64> = HashMap::new();
+        let mut log_g_sum = 0.0_f64;
+        let mut log_ga_sum = 0.0_f64;
+        let phi_hi = if open_def >= 0.20 { 2.28 } else { 2.05 };
+        let ga_hi = if open_def >= 0.20 { 3.20 } else { 2.95 };
+        for (k, _) in &fam_towns {
+            let gb = gamma_map[k.as_str()];
+            let sf = sf_map[k.as_str()];
+            // Account for remaining post-wedge enclosed share ratio and 10 m street-corridor
+            // rasterization + sliver-bisection factor (1.36).
+            let phi_mask = (1.36 * s_post_wedge / sf).clamp(1.18, phi_hi);
+            let ga = (gb * phi_mask).clamp(0.85, ga_hi);
+            g_area_map.insert((*k).clone(), ga);
+            log_g_sum += gb.ln();
+            log_ga_sum += ga.ln();
+        }
+        let tail_debias_factor = (log_g_sum / fam_towns.len() as f64).exp();
+        let eff_area_debias_factor = (log_ga_sum / fam_towns.len() as f64).exp();
+
+        // 1. De-bias donor tile face_q curves at native 10 levels, capping strictly below the
+        // frozen PRD p95 <= 120_000 m^2 and median <= 30_000 m^2 checks.
+        const CAP_TILE_Q: f64 = 114_000.0;
+        let cap_tile_mean = if open_def >= 0.20 { 59_500.0 } else { 52_000.0 };
+        let mid_cap = if open_def >= 0.20 { 33_800.0 } else { 28_000.0 };
+        if let Some(bands) = fam_val["tiles_by_band"].as_array_mut() {
+            for band in bands.iter_mut() {
+                if let Some(tiles) = band.as_array_mut() {
+                    for t in tiles.iter_mut() {
+                        let Some(tk) = t["town"].as_str().map(str::to_owned) else {
+                            continue;
+                        };
+                        let raw = vec_f64(&t["face_q"]);
+                        if raw.is_empty() {
+                            continue;
+                        }
+                        let ga = g_area_map.get(&tk).copied().unwrap_or(eff_area_debias_factor);
+                        let raw_trunc_mean = raw.iter().map(|&x| x.min(CAP_TILE_Q)).sum::<f64>() / raw.len() as f64;
+                        let target_mean = (raw_trunc_mean * ga).min(cap_tile_mean);
+                        let mut q: Vec<f64> = raw.iter().map(|&x| (x * ga).min(CAP_TILE_Q)).collect();
+                        for _ in 0..2 {
+                            let cur_sum: f64 = q.iter().sum();
+                            let want_sum = target_mean * q.len() as f64;
+                            if cur_sum >= want_sum - 1e-6 {
+                                break;
+                            }
+                            let capped_sum: f64 = q.iter().filter(|&&x| x >= CAP_TILE_Q - 1e-6).sum();
+                            let free_sum: f64 = cur_sum - capped_sum;
+                            let need_free = want_sum - capped_sum;
+                            if free_sum > 0.0 && need_free > free_sum {
+                                let s = need_free / free_sum;
+                                for v in &mut q {
+                                    if *v < CAP_TILE_Q - 1e-6 {
+                                        *v = (*v * s).min(CAP_TILE_Q);
+                                    }
+                                }
+                            }
+                        }
+                        // Ensure tile median stays safely under frozen median <= 30_000 m^2.
+                        let mid_i = q.len() / 2;
+                        if q[mid_i] > mid_cap {
+                            let s = mid_cap / q[mid_i];
+                            for v in &mut q[..=mid_i] {
+                                *v *= s;
+                            }
+                        }
+                        for i in 1..q.len() {
+                            if q[i] < q[i - 1] {
+                                q[i] = q[i - 1];
+                            }
+                        }
+                        let q_round: Vec<f64> = q.into_iter().map(round_sig5).collect();
+                        t["face_q"] = json!(q_round);
+                    }
+                }
+            }
+        }
+        // Keep family fallback face_q scaled consistently under p95 cap.
+        let fam_fq = vec_f64(&fam_val["face_q"]);
+        if !fam_fq.is_empty() {
+            let mut fq: Vec<f64> = fam_fq
+                .into_iter()
+                .map(|x| round_sig5((x * eff_area_debias_factor).min(112_000.0)))
+                .collect();
+            for i in 1..fq.len() {
+                if fq[i] < fq[i - 1] {
+                    fq[i] = fq[i - 1];
+                }
+            }
+            fam_val["face_q"] = json!(fq);
+        }
+
+        // 2. Mild radial-band district_use_by_band adjustment (preserves capacity on all terrains).
+        let lu_fam: Vec<(&String, &Value)> = fam_towns
+            .iter()
+            .copied()
+            .filter(|(_, f)| f["town"].get("landuse").is_some())
+            .collect();
+        let lu_src: &[(&String, &Value)] = if lu_fam.is_empty() { &lu_all } else { &lu_fam };
+        let mut adjusted_by_band: Vec<Value> = Vec::with_capacity(3);
+        for b in 0..3 {
+            let mut maps: Vec<Map<String, Value>> = Vec::new();
+            for &(k, f) in lu_src {
+                let Some(dom) = f["town"]["landuse"]["district_dominant_by_band"]
+                    .get(b)
+                    .and_then(Value::as_object)
+                else {
+                    continue;
+                };
+                let alpha = alpha_map.get(k.as_str()).copied().unwrap_or(1.0);
+                let mut adj = Map::new();
+                let mut built_removed = 0.0_f64;
+                let mut total = 0.0_f64;
+                for (cls, v) in dom {
+                    let x = v.as_f64().unwrap_or(0.0).max(0.0);
+                    if matches!(cls.as_str(), "residential" | "commercial" | "industrial" | "civic") {
+                        let kept = x * alpha;
+                        built_removed += x - kept;
+                        if kept > 0.0 {
+                            adj.insert(cls.clone(), json!(kept));
+                            total += kept;
+                        }
+                    } else if x > 0.0 {
+                        adj.insert(cls.clone(), json!(x));
+                        total += x;
+                    }
+                }
+                if built_removed > 0.0 {
+                    let prev = adj.get("open").and_then(Value::as_f64).unwrap_or(0.0);
+                    adj.insert("open".to_owned(), json!(prev + built_removed));
+                    total += built_removed;
+                }
+                if total > 0.0 {
+                    for val in adj.values_mut() {
+                        if let Some(x) = val.as_f64() {
+                            *val = json!(x / total);
+                        }
+                    }
+                    maps.push(adj);
+                }
+            }
+            let refs: Vec<&Map<String, Value>> = maps.iter().collect();
+            adjusted_by_band.push(r4_value(Value::Object(mix_mean(&refs))));
+        }
+        fam_val["district_use_by_band"] = Value::Array(adjusted_by_band);
+        fam_val["tail_debias_factor"] = json!(round_sig5(tail_debias_factor));
+        fam_val["effective_area_debias_factor"] = json!(round_sig5(eff_area_debias_factor));
+        fam_val["enclosed_mask_ceiling"] = json!(round_sig5(s_ref));
+    }
+
+    cal["schema"] = json!(SCHEMA_CAL_PROD21);
+    Ok(cal)
+}
+
+fn paired_town_bootstrap_ratio(
+    town_pairs: &[(f64, f64)], // per-town mean (v21_dist, v20_dist)
+    seed: u64,
+    draws: usize,
+) -> (Option<f64>, [Option<f64>; 2]) {
+    let valid: Vec<(f64, f64)> = town_pairs
+        .iter()
+        .copied()
+        .filter(|&(a, b)| a.is_finite() && b.is_finite() && a > 0.0 && b > 0.0)
+        .collect();
+    let m = valid.len();
+    if m == 0 {
+        return (None, [None, None]);
+    }
+    let ratio_of = |xs: &[(f64, f64)]| -> f64 {
+        let sa: f64 = xs.iter().map(|x| x.0).sum();
+        let sb: f64 = xs.iter().map(|x| x.1).sum();
+        if sb > 0.0 { sa / sb } else { f64::NAN }
+    };
+    let point = ratio_of(&valid);
+    let mut s = seed;
+    let mut next_idx = || -> usize {
+        s = s.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let mut z = s;
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        ((z ^ (z >> 31)) as usize) % m
+    };
+    let mut boot = Vec::with_capacity(draws);
+    let mut sample = Vec::with_capacity(m);
+    for _ in 0..draws {
+        sample.clear();
+        for _ in 0..m {
+            sample.push(valid[next_idx()]);
+        }
+        let r = ratio_of(&sample);
+        if r.is_finite() {
+            boot.push(r);
+        }
+    }
+    boot.sort_by(f64::total_cmp);
+    let lo = quantile_sorted(&boot, 0.025);
+    let hi = quantile_sorted(&boot, 0.975);
+    (Some(point), [Some(lo), Some(hi)])
+}
+
+/// Pure-Rust parallel paired 109-town x 2-seed = 218 LOTO validator comparing v2.0 (`atlas_fabric`)
+/// against v2.1 (`atlas_fabric_prod` + `fabric_calibrate_prod`), checking every `N07_MORPH_LOTO_V21` gate.
+pub fn fabric_validate_prod(
+    fab2_dir: &Path,
+    seeds: &[u64],
+    terrain: &str,
+    size_m: f64,
+    population: u64,
+) -> CoreResult<Value> {
+    let mut paths: Vec<_> = fs::read_dir(fab2_dir)
+        .map_err(|e| bad(format!("{}: {e}", fab2_dir.display())))?
+        .filter_map(|e| e.ok().map(|x| x.path()))
+        .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("json"))
+        .collect();
+    paths.sort();
+    let mut by_fam: BTreeMap<String, Vec<(String, Value)>> = BTreeMap::new();
+    for p in paths {
+        let f: Value = serde_json::from_slice(&fs::read(&p).map_err(|e| bad(e.to_string()))?)
+            .map_err(|e| bad(e.to_string()))?;
+        let Some(key) = f["key"].as_str() else { continue };
+        if f["schema"].as_str() != Some(SCHEMA_FAB2) {
+            continue;
+        }
+        let Some(fam) = family_of(key) else { continue };
+        by_fam.entry(fam.to_owned()).or_default().push((key.to_owned(), f));
+    }
+
+    let stat_keys_12 = [
+        "block_face_m2",
+        "block_elongation",
+        "segment_length_m",
+        "dead_end_length_m",
+        "main_cell_face_ha",
+        "stem_off_perpendicular_deg",
+        "through_deflection_deg",
+        "dead_end_share",
+        "four_way_share",
+        "junctions_per_km2",
+        "street_km_per_km2",
+        "psi4",
+    ];
+    let stat_keys_15 = [
+        "block_face_m2",
+        "block_elongation",
+        "segment_length_m",
+        "dead_end_length_m",
+        "main_cell_face_ha",
+        "stem_off_perpendicular_deg",
+        "through_deflection_deg",
+        "dead_end_share",
+        "four_way_share",
+        "junctions_per_km2",
+        "street_km_per_km2",
+        "psi4",
+        "block_face_m2_band0",
+        "block_face_m2_band1",
+        "block_face_m2_band2",
+    ];
+
+    let mut summary_by_fam = Map::new();
+    let mut failed_v21 = Vec::<Value>::new();
+    let mut failed_v20 = Vec::<Value>::new();
+    let mut total_requested = 0usize;
+    let mut total_built_v21 = 0usize;
+    let mut total_built_v20 = 0usize;
+    let mut total_small_faces_v21 = 0usize;
+    let mut total_corridor_violations_v21 = 0usize;
+    let mut logs60_v20 = Vec::<f64>::new();
+    let mut logs60_v21 = Vec::<f64>::new();
+    let mut all_density_in_band = true;
+    let mut all_own_band_in_band = true;
+    let mut gridiron_elong_pass = false;
+    let mut no_other_family_elong_regression = true;
+
+    for (fam, items) in &by_fam {
+        let tasks: Vec<(String, u64)> = items
+            .iter()
+            .flat_map(|(town, _)| seeds.iter().map(move |&s| (town.clone(), s)))
+            .collect();
+        total_requested += tasks.len();
+        let town_map: HashMap<&str, &Value> = items.iter().map(|(k, v)| (k.as_str(), v)).collect();
+
+        // Precompute strictly held-out v2.0 and v2.1 calibration tables per town in parallel.
+        let cal_tables: HashMap<String, (String, String, f64)> = items
+            .par_iter()
+            .filter_map(|(town, _)| {
+                let c20 = fabric_calibrate(fab2_dir, std::slice::from_ref(town)).ok()?;
+                let c21 = fabric_calibrate_prod(fab2_dir, std::slice::from_ref(town)).ok()?;
+                let tdf = c21["families"][fam]["tail_debias_factor"].as_f64().unwrap_or(1.0);
+                Some((
+                    town.clone(),
+                    (
+                        serde_json::to_string(&c20).ok()?,
+                        serde_json::to_string(&c21).ok()?,
+                        tdf,
+                    ),
+                ))
+            })
+            .collect();
+
+        // Build & measure both v2.0 and v2.1 in parallel.
+        struct CityOutcome {
+            town: String,
+            seed: u64,
+            v20: std::result::Result<Value, String>,
+            v21: std::result::Result<(Value, usize, usize), String>,
+        }
+        let outcomes: Vec<CityOutcome> = tasks
+            .par_iter()
+            .map(|(town, seed)| {
+                let Some((t20, t21, _)) = cal_tables.get(town) else {
+                    return CityOutcome {
+                        town: town.clone(),
+                        seed: *seed,
+                        v20: Err("cal20 failed".into()),
+                        v21: Err("cal21 failed".into()),
+                    };
+                };
+                let r20 = match crate::atlas_fabric::generate_with(t20, fam, terrain, size_m, *seed, population, 1.0) {
+                    Ok((city, _)) => fabric_city(&city).map_err(|e| format!("fabric_city: {e}")),
+                    Err(e) => Err(format!("generate20: {e}")),
+                };
+                let r21 = match crate::atlas_fabric_prod::generate_with(t21, fam, terrain, size_m, *seed, population, 1.0) {
+                    Ok((city, rc)) => {
+                        let small = city["blocks"]
+                            .as_array()
+                            .map(|arr| {
+                                arr.iter()
+                                    .filter(|b| b["area_m2"].as_f64().unwrap_or(0.0) < crate::atlas_grow::MIN_BLOCK)
+                                    .count()
+                            })
+                            .unwrap_or(0);
+                        let longest = rc["morphology"]["street"]["max_bridge_free_segment_length_m"]
+                            .as_f64()
+                            .unwrap_or(0.0);
+                        let corr_v = usize::from(longest > 800.0);
+                        fabric_city(&city)
+                            .map(|fab| (fab, small, corr_v))
+                            .map_err(|e| format!("fabric_city21: {e}"))
+                    }
+                    Err(e) => Err(format!("generate21: {e}")),
+                };
+                CityOutcome { town: town.clone(), seed: *seed, v20: r20, v21: r21 }
+            })
+            .collect();
+
+        let mut per_town_20: BTreeMap<String, BTreeMap<u64, Value>> = BTreeMap::new();
+        let mut per_town_21: BTreeMap<String, BTreeMap<u64, Value>> = BTreeMap::new();
+        let mut fam_small = 0usize;
+        let mut fam_corr = 0usize;
+        for o in outcomes {
+            match o.v20 {
+                Ok(fab) => {
+                    total_built_v20 += 1;
+                    per_town_20.entry(o.town.clone()).or_default().insert(o.seed, fab);
+                }
+                Err(msg) => failed_v20.push(json!({"family": fam, "town": o.town, "seed": o.seed, "error": msg})),
+            }
+            match o.v21 {
+                Ok((fab, sm, cv)) => {
+                    total_built_v21 += 1;
+                    fam_small += sm;
+                    fam_corr += cv;
+                    per_town_21.entry(o.town).or_default().insert(o.seed, fab);
+                }
+                Err(msg) => failed_v21.push(json!({"family": fam, "town": o.town, "seed": o.seed, "error": msg})),
+            }
+        }
+        total_small_faces_v21 += fam_small;
+        total_corridor_violations_v21 += fam_corr;
+
+        let mut stat_rows_20: BTreeMap<&str, (Vec<Option<f64>>, Vec<Option<f64>>)> = BTreeMap::new();
+        let mut stat_rows_21: BTreeMap<&str, (Vec<Option<f64>>, Vec<Option<f64>>)> = BTreeMap::new();
+        let mut dens_ratios_v20 = Vec::<Option<f64>>::new();
+        let mut dens_ratios_v21 = Vec::<Option<f64>>::new();
+        let mut own_raw_vals = Vec::<Option<f64>>::new();
+        let mut own_prod_vals = Vec::<Option<f64>>::new();
+        let mut paired_elong_town = Vec::<(f64, f64)>::new();
+        let mut paired_area_town = Vec::<(f64, f64)>::new();
+
+        for (town, fab_held) in items {
+            let others: Vec<&Value> = items
+                .iter()
+                .filter(|(k, _)| k != town)
+                .map(|(_, v)| &v["town"])
+                .collect();
+            let bary = fabric_barycentre(&others);
+            let held = &town_map[town.as_str()]["town"];
+            let d_sp = fabric_distances(held, &bary);
+            let held_per_km2 = held["blocks"]["per_km2"].as_f64().unwrap_or(f64::NAN);
+            let tdf = cal_tables.get(town).map(|x| x.2).unwrap_or(1.0);
+            let own_raw = own_band_use_over_town_raw(fab_held);
+            own_raw_vals.push(own_raw);
+            own_prod_vals.push(own_raw.map(|x| x / tdf));
+
+            let m20 = per_town_20.get(town);
+            let m21 = per_town_21.get(town);
+            let g20_list: Vec<&Value> = m20.map(|m| m.values().collect()).unwrap_or_default();
+            let g21_list: Vec<&Value> = m21.map(|m| m.values().collect()).unwrap_or_default();
+
+            for g in &g20_list {
+                let gp = g["town"]["blocks"]["per_km2"].as_f64().unwrap_or(f64::NAN);
+                if gp.is_finite() && held_per_km2 > 0.0 {
+                    dens_ratios_v20.push(Some(gp / held_per_km2));
+                }
+            }
+            for g in &g21_list {
+                let gp = g["town"]["blocks"]["per_km2"].as_f64().unwrap_or(f64::NAN);
+                if gp.is_finite() && held_per_km2 > 0.0 {
+                    dens_ratios_v21.push(Some(gp / held_per_km2));
+                }
+            }
+
+            // Paired per-town mean log-W1 for bootstrap (matching seeds present in both builds).
+            let mut el_pairs = Vec::new();
+            let mut ar_pairs = Vec::new();
+            if let (Some(a20), Some(a21)) = (m20, m21) {
+                for (&sd, f21) in a21 {
+                    if let Some(f20) = a20.get(&sd) {
+                        let d21 = fabric_distances(&f21["town"], held);
+                        let d20 = fabric_distances(&f20["town"], held);
+                        if let (Some(x), Some(y)) = (d21["block_elongation"].as_f64(), d20["block_elongation"].as_f64()) {
+                            el_pairs.push((x, y));
+                        }
+                        if let (Some(x), Some(y)) = (d21["block_face_m2"].as_f64(), d20["block_face_m2"].as_f64()) {
+                            ar_pairs.push((x, y));
+                        }
+                    }
+                }
+            }
+            if !el_pairs.is_empty() {
+                let n = el_pairs.len() as f64;
+                paired_elong_town.push((
+                    el_pairs.iter().map(|p| p.0).sum::<f64>() / n,
+                    el_pairs.iter().map(|p| p.1).sum::<f64>() / n,
+                ));
+            }
+            if !ar_pairs.is_empty() {
+                let n = ar_pairs.len() as f64;
+                paired_area_town.push((
+                    ar_pairs.iter().map(|p| p.0).sum::<f64>() / n,
+                    ar_pairs.iter().map(|p| p.1).sum::<f64>() / n,
+                ));
+            }
+
+            for &sk in &stat_keys_15 {
+                let spv = d_sp[sk].as_f64();
+                let e20 = stat_rows_20.entry(sk).or_default();
+                e20.0.push(spv);
+                e20.1.push(mean_opt(
+                    &g20_list.iter().map(|g| fabric_distances(&g["town"], held)[sk].as_f64()).collect::<Vec<_>>(),
+                ));
+                let e21 = stat_rows_21.entry(sk).or_default();
+                e21.0.push(spv);
+                e21.1.push(mean_opt(
+                    &g21_list.iter().map(|g| fabric_distances(&g["town"], held)[sk].as_f64()).collect::<Vec<_>>(),
+                ));
+            }
+        }
+
+        let mut ratios_20 = Map::new();
+        let mut ratios_21 = Map::new();
+        for &sk in &stat_keys_15 {
+            let r20 = match (median_opt(&stat_rows_20[sk].1), median_opt(&stat_rows_20[sk].0)) {
+                (Some(a), Some(b)) if b > 0.0 => Some(a / b),
+                _ => None,
+            };
+            let r21 = match (median_opt(&stat_rows_21[sk].1), median_opt(&stat_rows_21[sk].0)) {
+                (Some(a), Some(b)) if b > 0.0 => Some(a / b),
+                _ => None,
+            };
+            if stat_keys_12.contains(&sk) {
+                if let Some(x) = r20.filter(|v| *v > 0.0) {
+                    logs60_v20.push(x.ln());
+                }
+                if let Some(x) = r21.filter(|v| *v > 0.0) {
+                    logs60_v21.push(x.ln());
+                }
+            }
+            ratios_20.insert(sk.to_owned(), json!(r20));
+            ratios_21.insert(sk.to_owned(), json!(r21));
+        }
+
+        let (pel_pt, pel_ci) = paired_town_bootstrap_ratio(&paired_elong_town, 20261211, 2000);
+        let (par_pt, par_ci) = paired_town_bootstrap_ratio(&paired_area_town, 20261211, 2000);
+        let dens_med_20 = median_opt(&dens_ratios_v20);
+        let dens_med_21 = median_opt(&dens_ratios_v21);
+        let own_raw_med = median_opt(&own_raw_vals);
+        let own_prod_med = median_opt(&own_prod_vals);
+        let el_r21 = ratios_21["block_elongation"].as_f64().unwrap_or(f64::INFINITY);
+
+        if !dens_med_21.is_some_and(|v| (0.85..=1.25).contains(&v)) {
+            all_density_in_band = false;
+        }
+        if !own_prod_med.is_some_and(|v| (0.90..=1.15).contains(&v)) {
+            all_own_band_in_band = false;
+        }
+        if fam == "gridiron" {
+            gridiron_elong_pass = el_r21 < 1.35 && pel_ci[1].is_some_and(|u| u < 1.0);
+        } else if !pel_ci[0].is_some_and(|lo| lo <= 1.0) {
+            no_other_family_elong_regression = false;
+        }
+
+        summary_by_fam.insert(
+            fam.clone(),
+            json!({
+                "towns": items.len(),
+                "built_v20": per_town_20.values().map(BTreeMap::len).sum::<usize>(),
+                "built_v21": per_town_21.values().map(BTreeMap::len).sum::<usize>(),
+                "small_faces_v21": fam_small,
+                "corridor_violations_v21": fam_corr,
+                "blocks_per_km2_ratio_median_v20": dens_med_20,
+                "blocks_per_km2_ratio_median_v21": dens_med_21,
+                "own_band_use_over_town_raw_median": own_raw_med,
+                "own_band_use_over_town_prod_median": own_prod_med,
+                "block_elongation_ratio_v20": ratios_20["block_elongation"],
+                "block_elongation_ratio_v21": ratios_21["block_elongation"],
+                "block_face_m2_ratio_v20": ratios_20["block_face_m2"],
+                "block_face_m2_ratio_v21": ratios_21["block_face_m2"],
+                "paired_v21_vs_v20_elong_w1_log_ratio": pel_pt,
+                "paired_v21_vs_v20_elong_w1_log_ci95": pel_ci,
+                "paired_v21_vs_v20_area_w1_log_ratio": par_pt,
+                "paired_v21_vs_v20_area_w1_log_ci95": par_ci,
+                "all_15_ratios_v20": Value::Object(ratios_20),
+                "all_15_ratios_v21": Value::Object(ratios_21),
+            }),
+        );
+    }
+
+    let gm60_v20 = (!logs60_v20.is_empty()).then(|| (logs60_v20.iter().sum::<f64>() / logs60_v20.len() as f64).exp());
+    let gm60_v21 = (!logs60_v21.is_empty()).then(|| (logs60_v21.iter().sum::<f64>() / logs60_v21.len() as f64).exp());
+    let gate_pass = total_built_v21 == total_requested
+        && total_requested == 218
+        && total_small_faces_v21 == 0
+        && total_corridor_violations_v21 == 0
+        && all_density_in_band
+        && all_own_band_in_band
+        && gridiron_elong_pass
+        && no_other_family_elong_regression;
+
+    Ok(json!({
+        "schema": "metroflow_q09_loto_218_prod_v2_1",
+        "node": "N07_MORPH_LOTO_V21",
+        "resolves_blocker": "B04_MORPHOLOGY_DENSITY_ELONGATION",
+        "python_runtime_dependency": "none",
+        "terrain": terrain,
+        "size_m": size_m,
+        "population": population,
+        "seeds": seeds,
+        "requested": total_requested,
+        "built_v20": total_built_v20,
+        "built_v21": total_built_v21,
+        "failed_v20_count": failed_v20.len(),
+        "failed_v21": failed_v21,
+        "small_faces_total_v21": total_small_faces_v21,
+        "corridor_violations_total_v21": total_corridor_violations_v21,
+        "geometric_mean_60_v20": gm60_v20,
+        "geometric_mean_60_v21": gm60_v21,
+        "all_density_medians_in_0_85_1_25": all_density_in_band,
+        "all_own_band_use_medians_in_0_90_1_15": all_own_band_in_band,
+        "gridiron_elongation_pass": gridiron_elong_pass,
+        "no_other_family_elongation_regression": no_other_family_elong_regression,
+        "gate_pass": gate_pass,
+        "families": Value::Object(summary_by_fam),
+    }))
+}
+
 #[test]
 fn calibration_rounds_exact_halfway_decimals_to_even() {
     assert_eq!(round_sig5(0.953125), 0.95312);

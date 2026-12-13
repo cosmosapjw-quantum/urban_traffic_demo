@@ -1546,6 +1546,9 @@ pub fn generate(style: &str, kind: &str, l: f64, seed: u64, population: u64, gra
     if let Some(name) = style.strip_prefix("patch-") {
         return crate::atlas_grow::generate(name, kind, l, seed, population, grain);
     }
+    if let Some(name) = style.strip_prefix("fabric-prod-") {
+        return crate::atlas_fabric_prod::generate(name, kind, l, seed, population, grain);
+    }
     if let Some(name) = style.strip_prefix("fabric-") {
         return crate::atlas_fabric::generate(name, kind, l, seed, population, grain);
     }

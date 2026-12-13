@@ -1396,6 +1396,7 @@ pub mod atlas_morph;
 pub mod atlas_grow;
 #[cfg(feature="native-cli")]
 pub mod atlas_fabric;
+pub mod atlas_fabric_prod;
 #[cfg(feature="native-cli")]
 pub mod fabric_eval;
 #[cfg(feature="native-cli")]
