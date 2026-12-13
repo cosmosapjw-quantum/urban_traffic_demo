@@ -751,6 +751,39 @@ impl V1Road {
     pub(crate) fn qim_cell_length(&self, i: usize) -> f64 {
         self.groups[i][0]
     }
+    /// Maximum physical characteristic speed across all vehicle classes (free or entry)
+    /// and the backward kinematic wave speed `w` (used for dyadic CFL sub-step selection).
+    pub(crate) fn qim_max_characteristic_speed(&self, wave_speed: f64) -> f64 {
+        let mut v = wave_speed.max(0.0);
+        for c in &self.classes {
+            if let Some(&vf) = c.first() {
+                if vf.is_finite() {
+                    v = v.max(vf);
+                }
+            }
+            if let Some(&ve) = c.get(11) {
+                if ve.is_finite() {
+                    v = v.max(ve);
+                }
+            }
+        }
+        v
+    }
+    /// Exact physical occupied storage in meters on cell `i` at the current road state
+    /// (resident queue footprints plus in-transit backward-wave holes).
+    pub(crate) fn qim_cell_used_storage_m(&self, s: &QimRoadState, i: usize) -> f64 {
+        let ext = &s.extra_routes;
+        let cell = &s.cells[i];
+        let mut used = 0.0_f64;
+        for a in &cell.queue {
+            let k = self.qim_class_ext(ext, a.tag);
+            used += self.classes[k][12] * a.mass;
+        }
+        for &(_, hole_m) in &cell.holes {
+            used += hole_m;
+        }
+        used
+    }
 
     /// Original `motion` arithmetic with class masses taken from atoms. For any cell
     /// whose packets contain the same multiset of (class, mass) rows this returns a

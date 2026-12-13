@@ -1,0 +1,1514 @@
+{
+  "cases": [
+    {
+      "case": "fabric_compact_river_s11",
+      "demand_full_day_dt5_vehicles": 63884.0,
+      "windows": [
+        {
+          "horizon_s": 28800,
+          "pairs": [
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    394.0,
+                    9685.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    394.0,
+                    9685.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 63884.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    8487,
+                    8487
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    384.1782013908123,
+                    384.1782013908123
+                  ],
+                  "passed": true,
+                  "tolerance_s": 7.683564027816247
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    0,
+                    0
+                  ],
+                  "passed": true,
+                  "status": "NA_NO_COMPLETION_IN_BOTH"
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    8487,
+                    8487
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    201.28980421692572,
+                    201.28980421692572
+                  ],
+                  "passed": true,
+                  "tolerance_s": 4.0257960843385145
+                }
+              },
+              "passed": true,
+              "step_s": [
+                10.0,
+                5.0
+              ]
+            },
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    394.0,
+                    9685.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    394.0,
+                    9685.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 63884.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    8487,
+                    8487
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    384.1782013908123,
+                    384.1782013908123
+                  ],
+                  "passed": true,
+                  "tolerance_s": 7.683564027816247
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    0,
+                    0
+                  ],
+                  "passed": true,
+                  "status": "NA_NO_COMPLETION_IN_BOTH"
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    8487,
+                    8487
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    201.28980421692572,
+                    201.28980421692572
+                  ],
+                  "passed": true,
+                  "tolerance_s": 4.0257960843385145
+                }
+              },
+              "passed": true,
+              "step_s": [
+                5.0,
+                2.5
+              ]
+            },
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    394.0,
+                    9685.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    394.0,
+                    9685.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 63884.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    8487,
+                    8487
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    384.1782013908123,
+                    384.1782013908123
+                  ],
+                  "passed": true,
+                  "tolerance_s": 7.683564027816247
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    0,
+                    0
+                  ],
+                  "passed": true,
+                  "status": "NA_NO_COMPLETION_IN_BOTH"
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    8487,
+                    8487
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    201.28980421692572,
+                    201.28980421692572
+                  ],
+                  "passed": true,
+                  "tolerance_s": 4.0257960843385145
+                }
+              },
+              "passed": true,
+              "step_s": [
+                2.5,
+                1.25
+              ]
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "river_weekday_s17",
+      "demand_full_day_dt5_vehicles": 75068.0,
+      "windows": [
+        {
+          "horizon_s": 28800,
+          "pairs": [
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    974.0,
+                    10587.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    974.0,
+                    10587.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 75068.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    7855,
+                    7855
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    653.6024693349078,
+                    653.6024693349078
+                  ],
+                  "passed": true,
+                  "tolerance_s": 13.072049386698156
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    0,
+                    0
+                  ],
+                  "passed": true,
+                  "status": "NA_NO_COMPLETION_IN_BOTH"
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    7855,
+                    7855
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    380.7285266731831,
+                    380.7285266731831
+                  ],
+                  "passed": true,
+                  "tolerance_s": 7.614570533463663
+                }
+              },
+              "passed": true,
+              "step_s": [
+                10.0,
+                5.0
+              ]
+            },
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    974.0,
+                    10587.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    974.0,
+                    10587.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 75068.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    7855,
+                    7855
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    653.6024693349078,
+                    653.6024693349078
+                  ],
+                  "passed": true,
+                  "tolerance_s": 13.072049386698156
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    0,
+                    0
+                  ],
+                  "passed": true,
+                  "status": "NA_NO_COMPLETION_IN_BOTH"
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    7855,
+                    7855
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    380.7285266731831,
+                    380.7285266731831
+                  ],
+                  "passed": true,
+                  "tolerance_s": 7.614570533463663
+                }
+              },
+              "passed": true,
+              "step_s": [
+                5.0,
+                2.5
+              ]
+            },
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    974.0,
+                    10587.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    974.0,
+                    10587.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 75068.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    7855,
+                    7855
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    653.6024693349078,
+                    653.6024693349078
+                  ],
+                  "passed": true,
+                  "tolerance_s": 13.072049386698156
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    0,
+                    0
+                  ],
+                  "passed": true,
+                  "status": "NA_NO_COMPLETION_IN_BOTH"
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    7855,
+                    7855
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    380.7285266731831,
+                    380.7285266731831
+                  ],
+                  "passed": true,
+                  "tolerance_s": 7.614570533463663
+                }
+              },
+              "passed": true,
+              "step_s": [
+                2.5,
+                1.25
+              ]
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "demand_full_day_dt5_vehicles": 62160.0,
+      "windows": [
+        {
+          "horizon_s": 43200,
+          "pairs": [
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    855.0,
+                    2055.0,
+                    3255.0,
+                    8338.0,
+                    18164.0,
+                    28387.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    855.0,
+                    2055.0,
+                    3255.0,
+                    8338.0,
+                    18164.0,
+                    28387.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 62160.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    22204,
+                    22204
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    615.9281417459242,
+                    615.9281417459242
+                  ],
+                  "passed": true,
+                  "tolerance_s": 12.318562834918485
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    0,
+                    0
+                  ],
+                  "passed": true,
+                  "status": "NA_NO_COMPLETION_IN_BOTH"
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    22204,
+                    22204
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    335.80616121610365,
+                    335.80616121610365
+                  ],
+                  "passed": true,
+                  "tolerance_s": 6.716123224322073
+                }
+              },
+              "passed": true,
+              "step_s": [
+                10.0,
+                5.0
+              ]
+            },
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    855.0,
+                    2055.0,
+                    3255.0,
+                    8338.0,
+                    18164.0,
+                    28387.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    855.0,
+                    2055.0,
+                    3255.0,
+                    8338.0,
+                    18164.0,
+                    28387.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 62160.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    22204,
+                    22204
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    615.9281417459242,
+                    615.9281417459242
+                  ],
+                  "passed": true,
+                  "tolerance_s": 12.318562834918485
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    0,
+                    0
+                  ],
+                  "passed": true,
+                  "status": "NA_NO_COMPLETION_IN_BOTH"
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    22204,
+                    22204
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    335.80616121610365,
+                    335.80616121610365
+                  ],
+                  "passed": true,
+                  "tolerance_s": 6.716123224322073
+                }
+              },
+              "passed": true,
+              "step_s": [
+                5.0,
+                2.5
+              ]
+            },
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    855.0,
+                    2055.0,
+                    3255.0,
+                    8338.0,
+                    18164.0,
+                    28387.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    855.0,
+                    2055.0,
+                    3255.0,
+                    8338.0,
+                    18164.0,
+                    28387.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 62160.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    22204,
+                    22204
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    615.9281417459242,
+                    615.9281417459242
+                  ],
+                  "passed": true,
+                  "tolerance_s": 12.318562834918485
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    0,
+                    0
+                  ],
+                  "passed": true,
+                  "status": "NA_NO_COMPLETION_IN_BOTH"
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    22204,
+                    22204
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    335.80616121610365,
+                    335.80616121610365
+                  ],
+                  "passed": true,
+                  "tolerance_s": 6.716123224322073
+                }
+              },
+              "passed": true,
+              "step_s": [
+                2.5,
+                1.25
+              ]
+            }
+          ],
+          "passed": true
+        },
+        {
+          "horizon_s": 86400,
+          "pairs": [
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    855.0,
+                    2055.0,
+                    3255.0,
+                    8338.0,
+                    18164.0,
+                    28387.0,
+                    30300.0,
+                    30914.0,
+                    35613.0,
+                    36895.0,
+                    46754.0,
+                    57463.0,
+                    60010.0,
+                    60951.0,
+                    61551.0,
+                    62151.0,
+                    62160.0,
+                    62160.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    855.0,
+                    2055.0,
+                    3255.0,
+                    8338.0,
+                    18164.0,
+                    28387.0,
+                    30300.0,
+                    30914.0,
+                    35613.0,
+                    36895.0,
+                    46754.0,
+                    57463.0,
+                    60010.0,
+                    60951.0,
+                    61551.0,
+                    62151.0,
+                    62160.0,
+                    62160.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 62160.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    23907,
+                    23907
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    623.1821633668717,
+                    623.1821633668717
+                  ],
+                  "passed": true,
+                  "tolerance_s": 12.463643267337433
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    23907,
+                    23907
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    625.3109234542462,
+                    625.3109234542462
+                  ],
+                  "passed": true,
+                  "tolerance_s": 12.506218469084924
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    47814,
+                    47814
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    340.27335045260384,
+                    340.27335045260384
+                  ],
+                  "passed": true,
+                  "tolerance_s": 6.805467009052077
+                }
+              },
+              "passed": true,
+              "step_s": [
+                10.0,
+                5.0
+              ]
+            },
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    855.0,
+                    2055.0,
+                    3255.0,
+                    8338.0,
+                    18164.0,
+                    28387.0,
+                    30300.0,
+                    30914.0,
+                    35613.0,
+                    36895.0,
+                    46754.0,
+                    57463.0,
+                    60010.0,
+                    60951.0,
+                    61551.0,
+                    62151.0,
+                    62160.0,
+                    62160.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    855.0,
+                    2055.0,
+                    3255.0,
+                    8338.0,
+                    18164.0,
+                    28387.0,
+                    30300.0,
+                    30914.0,
+                    35613.0,
+                    36895.0,
+                    46754.0,
+                    57463.0,
+                    60010.0,
+                    60951.0,
+                    61551.0,
+                    62151.0,
+                    62160.0,
+                    62160.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 62160.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    23907,
+                    23907
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    623.1821633668717,
+                    623.1821633668717
+                  ],
+                  "passed": true,
+                  "tolerance_s": 12.463643267337433
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    23907,
+                    23907
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    625.3109234542462,
+                    625.3109234542462
+                  ],
+                  "passed": true,
+                  "tolerance_s": 12.506218469084924
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    47814,
+                    47814
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    340.27335045260384,
+                    340.27335045260384
+                  ],
+                  "passed": true,
+                  "tolerance_s": 6.805467009052077
+                }
+              },
+              "passed": true,
+              "step_s": [
+                5.0,
+                2.5
+              ]
+            },
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    855.0,
+                    2055.0,
+                    3255.0,
+                    8338.0,
+                    18164.0,
+                    28387.0,
+                    30300.0,
+                    30914.0,
+                    35613.0,
+                    36895.0,
+                    46754.0,
+                    57463.0,
+                    60010.0,
+                    60951.0,
+                    61551.0,
+                    62151.0,
+                    62160.0,
+                    62160.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    855.0,
+                    2055.0,
+                    3255.0,
+                    8338.0,
+                    18164.0,
+                    28387.0,
+                    30300.0,
+                    30914.0,
+                    35613.0,
+                    36895.0,
+                    46754.0,
+                    57463.0,
+                    60010.0,
+                    60951.0,
+                    61551.0,
+                    62151.0,
+                    62160.0,
+                    62160.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 62160.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    23907,
+                    23907
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    623.1821633668717,
+                    623.1821633668717
+                  ],
+                  "passed": true,
+                  "tolerance_s": 12.463643267337433
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    23907,
+                    23907
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    625.3109234542462,
+                    625.3109234542462
+                  ],
+                  "passed": true,
+                  "tolerance_s": 12.506218469084924
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    47814,
+                    47814
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    340.27335045260384,
+                    340.27335045260384
+                  ],
+                  "passed": true,
+                  "tolerance_s": 6.805467009052077
+                }
+              },
+              "passed": true,
+              "step_s": [
+                2.5,
+                1.25
+              ]
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "valley_weekday_s7",
+      "demand_full_day_dt5_vehicles": 73690.0,
+      "windows": [
+        {
+          "horizon_s": 28800,
+          "pairs": [
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    897.0,
+                    10382.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    897.0,
+                    10382.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 73690.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    7870,
+                    7870
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    585.3135417746931,
+                    585.3135417746931
+                  ],
+                  "passed": true,
+                  "tolerance_s": 11.706270835493862
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    0,
+                    0
+                  ],
+                  "passed": true,
+                  "status": "NA_NO_COMPLETION_IN_BOTH"
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    7870,
+                    7870
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    357.73917631572147,
+                    357.73917631572147
+                  ],
+                  "passed": true,
+                  "tolerance_s": 7.1547835263144295
+                }
+              },
+              "passed": true,
+              "step_s": [
+                10.0,
+                5.0
+              ]
+            },
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    897.0,
+                    10382.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    897.0,
+                    10382.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 73690.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    7870,
+                    7870
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    585.3135417746931,
+                    585.3135417746931
+                  ],
+                  "passed": true,
+                  "tolerance_s": 11.706270835493862
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    0,
+                    0
+                  ],
+                  "passed": true,
+                  "status": "NA_NO_COMPLETION_IN_BOTH"
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    7870,
+                    7870
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    357.73917631572147,
+                    357.73917631572147
+                  ],
+                  "passed": true,
+                  "tolerance_s": 7.1547835263144295
+                }
+              },
+              "passed": true,
+              "step_s": [
+                5.0,
+                2.5
+              ]
+            },
+            {
+              "curve": {
+                "cumulative_sinks": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    897.0,
+                    10382.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    897.0,
+                    10382.0
+                  ]
+                ],
+                "denominator_full_day_vehicles": 73690.0,
+                "max_absolute_fraction": 0.0,
+                "passed": true,
+                "tolerance": 0.02
+              },
+              "means": {
+                "outward_release_to_completion": {
+                  "counts": [
+                    7870,
+                    7870
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    585.3135417746931,
+                    585.3135417746931
+                  ],
+                  "passed": true,
+                  "tolerance_s": 11.706270835493862
+                },
+                "return_release_to_completion": {
+                  "counts": [
+                    0,
+                    0
+                  ],
+                  "passed": true,
+                  "status": "NA_NO_COMPLETION_IN_BOTH"
+                },
+                "road_offer_to_exit": {
+                  "counts": [
+                    7870,
+                    7870
+                  ],
+                  "difference_s": 0.0,
+                  "means_s": [
+                    357.73917631572147,
+                    357.73917631572147
+                  ],
+                  "passed": true,
+                  "tolerance_s": 7.1547835263144295
+                }
+              },
+              "passed": true,
+              "step_s": [
+                2.5,
+                1.25
+              ]
+            }
+          ],
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "case": "fabric_compact_river_s11",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "case": "fabric_compact_river_s11",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        5.0,
+        2.5
+      ]
+    },
+    {
+      "case": "fabric_compact_river_s11",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        2.5,
+        1.25
+      ]
+    },
+    {
+      "case": "river_weekday_s17",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "case": "river_weekday_s17",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        5.0,
+        2.5
+      ]
+    },
+    {
+      "case": "river_weekday_s17",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        2.5,
+        1.25
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 43200,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 43200,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        5.0,
+        2.5
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 43200,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        2.5,
+        1.25
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 86400,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 86400,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        5.0,
+        2.5
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 86400,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        2.5,
+        1.25
+      ]
+    },
+    {
+      "case": "valley_weekday_s7",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "case": "valley_weekday_s7",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        5.0,
+        2.5
+      ]
+    },
+    {
+      "case": "valley_weekday_s7",
+      "curve_max_abs_fraction": 0.0,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.0,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0,
+      "road_passed": true,
+      "step_pair_s": [
+        2.5,
+        1.25
+      ]
+    }
+  ],
+  "fabric_city_sha256": "7c2f17917573390cd0ef959e90b5a0ee807b92f889a21707095ac22da648bce3",
+  "four_grid_steps_s": [
+    10.0,
+    5.0,
+    2.5,
+    1.25
+  ],
+  "matrix_pairs_failed": 0,
+  "matrix_pairs_passed": 15,
+  "matrix_pairs_total": 15,
+  "matrix_pass": true,
+  "node": "N03_CFL_4GRID",
+  "physical_invariant_totals": {
+    "conservation_violations": 0,
+    "fifo_checks": 7440272,
+    "fifo_violations": 0,
+    "negative_occupancy_cells": 0
+  },
+  "prefix_digests_verified": 7,
+  "resolves_blocker": "B02_FOUR_GRID_13_OF_15",
+  "resource_summary": {
+    "hard_mem_limit_bytes": 8589934592,
+    "hard_wall_limit_s": 7200,
+    "max_single_run_peak_rss_bytes": 3345420288,
+    "max_single_run_wall_s": 299.832577143
+  },
+  "schema": "metroflow_q09_matrix15_cfl_dyadic_v1",
+  "solver_sha256": "b5cda8c791f676abed80d5c01b8177408b5e7d743c1fa6679f4e4dfc0edf8aff",
+  "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cfl=dyadic"
+}

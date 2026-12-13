@@ -41,10 +41,12 @@ pub(crate) struct RoutingSpec {
     pub min_gap_s: f64,
     pub enroute: bool,
     pub adaptive: Option<MemoryConfig>,
+    /// Opt-in causal released-storage spillback-aware damped routing (`route_spillback=causal`).
+    pub spillback: bool,
 }
 impl Default for RoutingSpec {
     fn default() -> Self {
-        Self { update_s: 60., rel_gain: 0.15, abs_gain: 60., max_switch: 2, min_gap_s: 300., enroute: true, adaptive: None }
+        Self { update_s: 60., rel_gain: 0.15, abs_gain: 60., max_switch: 2, min_gap_s: 300., enroute: true, adaptive: None, spillback: false }
     }
 }
 impl RoutingSpec {
@@ -59,6 +61,7 @@ impl RoutingSpec {
             && self.min_gap_s >= 0.
             && self.max_switch <= 64
             && self.adaptive.is_none_or(|c| InternalState::new(c).is_ok() && self.max_switch==2 && self.min_gap_s==300.)
+            && (!self.spillback || self.adaptive.is_some())
     }
     pub(crate) fn canonical(&self) -> String {
         format!(
@@ -70,6 +73,7 @@ impl RoutingSpec {
             self.min_gap_s,
             if self.enroute { "on" } else { "off" }
         ) + &self.adaptive.map_or(String::new(), |c| format!(";adaptive={};activity_tau={};activity_kappa={};info_latency={};policy_seed={}",match c.mode{MemoryMode::Finite=>"finite",MemoryMode::Instant=>"instant",MemoryMode::Frozen=>"frozen"},c.tau_s,c.kappa,c.latency_s,c.seed))
+          + if self.spillback { ";route_spillback=causal" } else { "" }
     }
     pub(crate) fn identity(&self) -> String {
         format!(
@@ -81,6 +85,7 @@ impl RoutingSpec {
             self.min_gap_s,
             if self.enroute { "" } else { "-departure-only" }
         ) + &self.adaptive.map_or(String::new(), |_|format!("+adaptive-v1-{}", self.canonical()))
+          + if self.spillback { "+spillback-causal-v1" } else { "" }
     }
 }
 
@@ -550,6 +555,12 @@ pub(crate) struct RouteState {
     pub src_enter: Option<BTreeMap<u32, f64>>,
     /// Stream-only bounded decision diagnostics, never encoded or used by the model.
     pub probes: Option<RouteProbes>,
+    /// Read-only diagnostic (never encoded or read by model): per-60s-bin realized link
+    /// delay accumulator for counterfactual single-agent Wardrop regret evaluation.
+    /// Map key = (bin_idx_60s, cell_idx) -> (sum_delay_s, count).
+    pub link_traj: Option<BTreeMap<(u32, u32), (f64, u32)>>,
+    /// Fallback per-60s-bin queue-delay snapshot when a cell is blocked with 0 exits in that bin.
+    pub link_traj_queue: Option<BTreeMap<(u32, u32), f64>>,
 }
 
 impl<'a> QimEngine<'a> {
@@ -585,8 +596,9 @@ impl<'a> QimEngine<'a> {
         }
         let mut od_times = od_times;
         od_times.sort_by(f64::total_cmp);
-        let adaptive = spec.as_ref().and_then(|s|s.adaptive).map(|c|AdaptiveRouter::new(&router,c)).transpose()?;
+        let adaptive = spec.as_ref().and_then(|s|s.adaptive).map(|c|AdaptiveRouter::new(&router,c,spec.as_ref().is_some_and(|s| s.spillback))).transpose()?;
         if adaptive.is_some() {self.road_state.adaptive_free=Some(BTreeMap::new());}
+        let track_traj = std::env::var_os("METROFLOW_QIM_LINK_TRAJ").is_some();
         self.route = Some(RouteState {
             adaptive,
             active: spec.is_some(),
@@ -616,6 +628,8 @@ impl<'a> QimEngine<'a> {
             mov_diag: BTreeMap::new(),
             src_enter: std::env::var("METROFLOW_QIM_TRIP_TABLE").ok().map(|_| BTreeMap::new()),
             probes: None,
+            link_traj: track_traj.then(BTreeMap::new),
+            link_traj_queue: track_traj.then(BTreeMap::new),
         });
         self.router = Some(router);
         Ok(())
@@ -709,6 +723,15 @@ impl<'a> QimEngine<'a> {
                 }
                 r.delay[c] = d;
                 r.cost[c] = cost;
+                if let Some(ltq) = r.link_traj_queue.as_mut() {
+                    if d > 0.0 && t >= 0.0 && t < 86400.0 {
+                        let bin = (t / 60.0).floor() as u32;
+                        let e = ltq.entry((bin, c as u32)).or_insert(0.0);
+                        if d > *e {
+                            *e = d;
+                        }
+                    }
+                }
             }
             r.last_update = t;
             r.counters[0] += 1;
@@ -890,6 +913,14 @@ impl<'a> QimEngine<'a> {
                 let x = (e.end - e.atom.enter - free).max(0.);
                 r.acc_sum[i] += x;
                 r.acc_n[i] += 1;
+                if let Some(lt) = r.link_traj.as_mut() {
+                    if e.end >= 0.0 && e.end < 86400.0 {
+                        let bin = (e.end / 60.0).floor() as u32;
+                        let entry = lt.entry((bin, i as u32)).or_insert((0.0, 0));
+                        entry.0 += x;
+                        entry.1 += 1;
+                    }
+                }
                 if let Some(se) = r.src_enter.as_mut() {
                     se.entry(e.atom.id).or_insert(e.atom.enter);
                 }
@@ -1033,7 +1064,7 @@ impl<'a> QimEngine<'a> {
         for x in [r.spec.update_s, r.spec.rel_gain, r.spec.abs_gain, r.spec.min_gap_s] {
             f(b, x);
         }
-        u(b, ((r.spec.max_switch as u64) << 1) | r.spec.enroute as u64);
+        u(b, ((r.spec.max_switch as u64) << 1) | r.spec.enroute as u64 | ((r.spec.spillback as u64) << 16));
         f(b, r.next_update);
         f(b, r.last_update);
         u(b, r.cost.len() as u64);
@@ -1089,7 +1120,7 @@ impl<'a> QimEngine<'a> {
             || spec[1].to_bits() != r.spec.rel_gain.to_bits()
             || spec[2].to_bits() != r.spec.abs_gain.to_bits()
             || spec[3].to_bits() != r.spec.min_gap_s.to_bits()
-            || w != (((r.spec.max_switch as u64) << 1) | r.spec.enroute as u64)
+            || w != (((r.spec.max_switch as u64) << 1) | r.spec.enroute as u64 | ((r.spec.spillback as u64) << 16))
         {
             return Err(bad("QIM routing state specification differs"));
         }
@@ -1157,7 +1188,11 @@ impl<'a> QimEngine<'a> {
             InternalState::restore(&wire.memory.encode(),&cfg).map_err(bad)?;
             if wire.delays.len()!=n || wire.delays.iter().any(|x|!x.is_finite()||*x<0.) ||
                 wire.pending.iter().any(|(s,d)|!s.is_finite()||*s<0.||d.len()!=n||d.iter().any(|x|!x.is_finite()||*x<0.)) ||
-                wire.positions.values().any(|p|!p.speed.is_finite()||p.speed<0.||p.offset>=n||p.tag as usize>=self.road.qim_route_count()+r.static_ext+dyn_routes.len()){
+                wire.positions.values().any(|p|!p.speed.is_finite()||p.speed<0.||p.offset>=n||p.tag as usize>=self.road.qim_route_count()+r.static_ext+dyn_routes.len()) ||
+                (r.spec.spillback && (wire.occ_ratio.len()!=n || wire.free_storage_m.len()!=n || wire.detour_load_m.len()!=n
+                    || wire.occ_ratio.iter().any(|x|!x.is_finite()||*x<0.)
+                    || wire.free_storage_m.iter().any(|x|!x.is_finite()||*x<0.)
+                    || wire.detour_load_m.iter().any(|x|!x.is_finite()||*x<0.))){
                 return Err(bad("adaptive checkpoint invalid snapshot, carrier or route"));
             }
             let stored_routes=wire.memory.active_routes().collect::<BTreeMap<_,_>>();
@@ -1207,7 +1242,9 @@ impl<'a> QimEngine<'a> {
             "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
             "adaptive": r.adaptive.as_ref().map(|a|serde_json::json!({"source_time_s":a.wire.source,"pending_snapshots":a.wire.pending.len(),
                 "active_contexts":a.wire.positions.len(),"keep_switch_policy_no_path_storage_clock":a.wire.decisions,
-                "information_support":"current link and successors within two legal turns","seed_consumed":false})),
+                "information_support": if r.spec.spillback { "global causal released delays and cell storage occupancy with per-window detour headroom dispersion" } else { "current link and successors within two legal turns" },
+                "spillback_causal": r.spec.spillback,
+                "seed_consumed": r.spec.spillback})),
             "movement_delays": r.mov_diag.iter().map(|(&(i, j), m)| serde_json::json!({"from": i, "to": if j == u32::MAX { -1 } else { j as i64 },
                 "n": m[0], "mean_s": if m[0] > 0. { m[1] / m[0] } else { 0. }, "max_s": m[2]})).collect::<Vec<_>>(),
         });
@@ -1269,6 +1306,47 @@ impl<'a> QimEngine<'a> {
             "predicted_cost_units": if adaptive {"seconds from decision until road exit under the released snapshot"}else{"seconds of road traversal under the stored information snapshot; separately compare ex-post road offer-to-exit, not door-to-door duration"},
             "records": records
         }))
+    }
+
+    /// Read-only diagnostic export of realized 60 s per-cell link delays for counterfactual
+    /// single-agent unilateral Wardrop regret computation (never read by simulation state).
+    pub(crate) fn link_traj_json(&self) -> serde_json::Value {
+        let Some(r) = self.route.as_ref() else {
+            return serde_json::json!({"schema": "metroflow_qim_link_traj_v1", "bin_s": 60.0, "bins": 1440, "entries": []});
+        };
+        let mut merged: BTreeMap<(u32, u32), f64> = BTreeMap::new();
+        if let Some(ltq) = r.link_traj_queue.as_ref() {
+            for (&k, &d) in ltq {
+                if d > 0.0 && d.is_finite() {
+                    merged.insert(k, d);
+                }
+            }
+        }
+        if let Some(lt) = r.link_traj.as_ref() {
+            for (&k, &(sum, n)) in lt {
+                if n > 0 {
+                    let mean = sum / n as f64;
+                    if mean > 0.0 && mean.is_finite() {
+                        let e = merged.entry(k).or_insert(0.0);
+                        if mean > *e {
+                            *e = mean;
+                        }
+                    }
+                }
+            }
+        }
+        let entries: Vec<[f64; 3]> = merged
+            .into_iter()
+            .filter(|(_, d)| *d > 1e-6)
+            .map(|((b, c), d)| [b as f64, c as f64, (d * 1000.0).round() / 1000.0])
+            .collect();
+        serde_json::json!({
+            "schema": "metroflow_qim_link_traj_v1",
+            "bin_s": 60.0,
+            "bins": 1440,
+            "cells": self.road.qim_cell_count(),
+            "entries": entries,
+        })
     }
 
     /// Trip table (CSV) for analysis: per vehicle trip the original and final route, switches,

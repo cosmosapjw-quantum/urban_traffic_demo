@@ -1,0 +1,215 @@
+{
+  "arm": "feeder_2160_dedicated_bus_row",
+  "coarse_1.25s": {
+    "car_travel_time_s": {
+      "outward_release_to_completion": {
+        "count": 28613,
+        "max": 16258.109469305338,
+        "mean": 7017.648477328993,
+        "p50": 8329.582219799879,
+        "p95": 12580.011892864852
+      },
+      "return_release_to_completion": {
+        "count": 28613,
+        "max": 1030.7251715923921,
+        "mean": 413.92001348548075,
+        "p50": 401.7968623783963,
+        "p95": 669.4462937230564
+      },
+      "road_offer_to_exit": {
+        "count": 57226,
+        "max": 15911.422956983177,
+        "mean": 3506.090584994108,
+        "p50": 316.02378871031397,
+        "p95": 11507.683959074406
+      }
+    },
+    "locked_end": 0,
+    "on_road_end": 6,
+    "passenger_conservation_residual": 0,
+    "peak_rss_bytes": 1798578176,
+    "pending_entry_end": 0,
+    "state_sha256": [
+      "450b2e4bd6145ed22a30aec9ee4c93116289456e9de6acd5cb3099f83e6d29de",
+      "9bf517b70b2b85d3840cf7323796a64da5fef3d3ddd870fe82239b135c43d88c",
+      "b5aed03f3fdb49c104f2a05e518c5232fa03ac0cf57c139adb5b31e5d4d496fe",
+      "fa7ade43510086ef9ee7d3c8450977094ec55c18dc4ce271fc7881f1f37fe217"
+    ],
+    "transit_completed": 30020,
+    "transit_completion_pct": 100.0,
+    "transit_requested": 30020,
+    "transit_stranded": 0,
+    "transit_stranded_pct": 0.0,
+    "transit_unfinished": 0,
+    "transit_unreachable": 0,
+    "vehicle_conservation_residual": 0,
+    "vehicles_exited": 71910,
+    "vehicles_offered": 71916,
+    "wall_s": 1041.101680995
+  },
+  "fine_0.625s": {
+    "car_travel_time_s": {
+      "outward_release_to_completion": {
+        "count": 28613,
+        "max": 16258.109469305338,
+        "mean": 7017.648477328993,
+        "p50": 8329.582219799879,
+        "p95": 12580.011892864852
+      },
+      "return_release_to_completion": {
+        "count": 28613,
+        "max": 1030.7251715923921,
+        "mean": 413.92001348548075,
+        "p50": 401.7968623783963,
+        "p95": 669.4462937230564
+      },
+      "road_offer_to_exit": {
+        "count": 57226,
+        "max": 15911.422956983177,
+        "mean": 3506.090584994108,
+        "p50": 316.02378871031397,
+        "p95": 11507.683959074406
+      }
+    },
+    "locked_end": 0,
+    "on_road_end": 6,
+    "passenger_conservation_residual": 0,
+    "peak_rss_bytes": 1807413248,
+    "pending_entry_end": 0,
+    "state_sha256": [
+      "f5aaaf05b8cbea087ae6621895a3ba7fb6ebe301ce1911b0053e79e0b71ac464",
+      "3a6a2fd1b9eb8ded5eb395b1fe653d709406fbd1b28626e1641180d97a9fd882",
+      "01a4d28e4cfc6da4a0de57a62e8ef3d5d2d4bd2ddb27e41cce20802d7873d7cd",
+      "3886992593df55da75ee1e37c043e946df7567d3ced9e77a3ce68128560ebbe8"
+    ],
+    "transit_completed": 30020,
+    "transit_completion_pct": 100.0,
+    "transit_requested": 30020,
+    "transit_stranded": 0,
+    "transit_stranded_pct": 0.0,
+    "transit_unfinished": 0,
+    "transit_unreachable": 0,
+    "vehicle_conservation_residual": 0,
+    "vehicles_exited": 71910,
+    "vehicles_offered": 71916,
+    "wall_s": 1086.464417031
+  },
+  "gate_pass": true,
+  "node": "N05_SERVICE_ROW",
+  "platform_city_sha256": "44ca662be5d03a5dbeff0c5f2d017ec0e9153c00d40d4f5abf1223fd39c83b98",
+  "refinement_1.25_to_0.625": {
+    "curve": {
+      "cumulative_sinks": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          772.0,
+          3910.0,
+          5196.0,
+          6040.0,
+          21250.0,
+          32729.0,
+          34361.0,
+          41611.0,
+          43104.0,
+          46072.0,
+          47303.0,
+          56801.0,
+          67029.0,
+          68724.0,
+          69534.0,
+          70326.0,
+          71118.0,
+          71910.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          772.0,
+          3910.0,
+          5196.0,
+          6040.0,
+          21250.0,
+          32729.0,
+          34361.0,
+          41611.0,
+          43104.0,
+          46072.0,
+          47303.0,
+          56801.0,
+          67029.0,
+          68724.0,
+          69534.0,
+          70326.0,
+          71118.0,
+          71910.0
+        ]
+      ],
+      "denominator_full_day_vehicles": 71916.0,
+      "max_absolute_fraction": 0.0,
+      "passed": true,
+      "tolerance": 0.02
+    },
+    "means": {
+      "outward_release_to_completion": {
+        "counts": [
+          28613,
+          28613
+        ],
+        "difference_s": 0.0,
+        "means_s": [
+          7017.648477328993,
+          7017.648477328993
+        ],
+        "passed": true,
+        "tolerance_s": 140.35296954657986
+      },
+      "return_release_to_completion": {
+        "counts": [
+          28613,
+          28613
+        ],
+        "difference_s": 0.0,
+        "means_s": [
+          413.92001348548075,
+          413.92001348548075
+        ],
+        "passed": true,
+        "tolerance_s": 8.278400269709616
+      },
+      "road_offer_to_exit": {
+        "counts": [
+          57226,
+          57226
+        ],
+        "difference_s": 0.0,
+        "means_s": [
+          3506.090584994108,
+          3506.090584994108
+        ],
+        "passed": true,
+        "tolerance_s": 70.12181169988217
+      }
+    },
+    "passed": true
+  },
+  "repeat_coarse_bit_identical": true,
+  "repeat_fine_bit_identical": true,
+  "resolves_blocker": "B06_FEEDER_MIXED_TRAFFIC_GRIDLOCK",
+  "restart_43200_coarse_bit_identical": true,
+  "s65_197_general_traffic_closure_cells": [
+    3122,
+    3123
+  ],
+  "schema": "metroflow_q09_service_dedicated_row_v1",
+  "solver_sha256": "810abc72bc000c7f70b0dd906146b7e1ab8cf8a06a205bf00075403fdbe874b9",
+  "spec_suffix": ";source=causal;clock=anchors;transit_row=dedicated"
+}

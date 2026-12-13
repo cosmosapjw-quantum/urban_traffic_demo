@@ -1,0 +1,154 @@
+{
+  "arms_coarse_1.25s": {
+    "dedicated_row_also_closed_on_s65_197": {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 28613,
+          "max": 16258.109469305338,
+          "mean": 7017.648477328993,
+          "p50": 8329.582219799879,
+          "p95": 12580.011892864852
+        },
+        "return_release_to_completion": {
+          "count": 28613,
+          "max": 1030.7251715923921,
+          "mean": 413.92001348548075,
+          "p50": 401.7968623783963,
+          "p95": 669.4462937230564
+        },
+        "road_offer_to_exit": {
+          "count": 57226,
+          "max": 15911.422956983177,
+          "mean": 3506.090584994108,
+          "p50": 316.02378871031397,
+          "p95": 11507.683959074406
+        }
+      },
+      "locked_end": 0,
+      "on_road_end": 6,
+      "passenger_conservation_residual": 0,
+      "peak_rss_bytes": 1798701056,
+      "pending_entry_end": 0,
+      "state_sha256": [
+        "1c178d4efe3a22a0f46a78c63a79d1d449784fc1c0db3e1eda45e97679662d70",
+        "872c96cca30c759380fe545e44c5c6818a273ca75eb274a232120d6cc92342cc",
+        "589568ddddbaa463821a15994bff504b850aa00fabe46efe8b45742b8317bf51",
+        "bd47e90d5c796f2d36544a5684347d896ba0a7fdae8445d4b2c15740c4cd1fee"
+      ],
+      "transit_completed": 30020,
+      "transit_completion_pct": 100.0,
+      "transit_requested": 30020,
+      "transit_stranded": 0,
+      "transit_stranded_pct": 0.0,
+      "transit_unfinished": 0,
+      "transit_unreachable": 0,
+      "vehicle_conservation_residual": 0,
+      "vehicles_exited": 71910,
+      "vehicles_offered": 71916,
+      "wall_s": 1225.504820474
+    },
+    "dedicated_row_transitway_open": {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 28613,
+          "max": 16258.109469305338,
+          "mean": 7017.648477328993,
+          "p50": 8329.582219799879,
+          "p95": 12580.011892864852
+        },
+        "return_release_to_completion": {
+          "count": 28613,
+          "max": 1030.7251715923921,
+          "mean": 413.92001348548075,
+          "p50": 401.7968623783963,
+          "p95": 669.4462937230564
+        },
+        "road_offer_to_exit": {
+          "count": 57226,
+          "max": 15911.422956983177,
+          "mean": 3506.090584994108,
+          "p50": 316.02378871031397,
+          "p95": 11507.683959074406
+        }
+      },
+      "locked_end": 0,
+      "on_road_end": 6,
+      "passenger_conservation_residual": 0,
+      "peak_rss_bytes": 1798578176,
+      "pending_entry_end": 0,
+      "state_sha256": [
+        "450b2e4bd6145ed22a30aec9ee4c93116289456e9de6acd5cb3099f83e6d29de",
+        "9bf517b70b2b85d3840cf7323796a64da5fef3d3ddd870fe82239b135c43d88c",
+        "b5aed03f3fdb49c104f2a05e518c5232fa03ac0cf57c139adb5b31e5d4d496fe",
+        "fa7ade43510086ef9ee7d3c8450977094ec55c18dc4ce271fc7881f1f37fe217"
+      ],
+      "transit_completed": 30020,
+      "transit_completion_pct": 100.0,
+      "transit_requested": 30020,
+      "transit_stranded": 0,
+      "transit_stranded_pct": 0.0,
+      "transit_unfinished": 0,
+      "transit_unreachable": 0,
+      "vehicle_conservation_residual": 0,
+      "vehicles_exited": 71910,
+      "vehicles_offered": 71916,
+      "wall_s": 1041.101680995
+    },
+    "mixed_noclosure_control": {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 28613,
+          "max": 1045.300419193467,
+          "mean": 414.8070299062332,
+          "p50": 401.66721368655635,
+          "p95": 672.2172363081263
+        },
+        "return_release_to_completion": {
+          "count": 28613,
+          "max": 1030.7251715923921,
+          "mean": 414.06669807856565,
+          "p50": 401.9026043572594,
+          "p95": 669.631730803485
+        },
+        "road_offer_to_exit": {
+          "count": 57226,
+          "max": 568.39100597578,
+          "mean": 204.74320357927633,
+          "p50": 197.77323170421005,
+          "p95": 378.56843014011974
+        }
+      },
+      "locked_end": 0,
+      "on_road_end": 6,
+      "passenger_conservation_residual": 0,
+      "peak_rss_bytes": 1792856064,
+      "pending_entry_end": 0,
+      "state_sha256": [
+        "078fb74d492c90229462f20a6085d4f09bbba2fb1babb4d3092e5c479c80b177",
+        "ebe1e42865e769e4821d2627c915ec34f207ae7cdd914cbcfc832d357d385e22",
+        "34d7a486ff0babcada0eca5c64eb569ecadc8b87f69ba2ecc66b16a3d07fd7ec",
+        "3b2711f14fd25d5791d1522a96796d400318a477e690e940686fcf42e673877c"
+      ],
+      "transit_completed": 30020,
+      "transit_completion_pct": 100.0,
+      "transit_requested": 30020,
+      "transit_stranded": 0,
+      "transit_stranded_pct": 0.0,
+      "transit_unfinished": 0,
+      "transit_unreachable": 0,
+      "vehicle_conservation_residual": 0,
+      "vehicles_exited": 71910,
+      "vehicles_offered": 71916,
+      "wall_s": 390.413097505
+    },
+    "q08_mixed_closure_historical_reference": {
+      "locked_end": 11102,
+      "source": "results/q08_dag_closeout_20261213/SERVICE/service_arms.json",
+      "transit_completed": 4813,
+      "transit_completion_pct": 16.032644903397735
+    }
+  },
+  "node": "N05_SERVICE_ROW",
+  "question": "Separate mixed-traffic car-queue coupling from s65-197 arterial closure impact on feeder_2160 transit gridlock.",
+  "schema": "metroflow_q09_service_hypothesis_ablation_v1"
+}

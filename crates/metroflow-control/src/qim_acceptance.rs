@@ -33,7 +33,7 @@ pub fn write(p: &Path, v: &Value) -> Result<()> {
     serde_json::to_writer_pretty(file, v).map_err(|e| e.to_string())
 }
 
-pub(crate) fn number(v: &Value, field: &str) -> Result<f64> {
+pub fn number(v: &Value, field: &str) -> Result<f64> {
     v.as_f64()
         .filter(|x| x.is_finite() && *x >= 0.)
         .ok_or_else(|| format!("missing/invalid nonnegative {field}"))
@@ -45,7 +45,7 @@ fn array(v: &Value, n: usize, field: &str) -> Result<Vec<f64>> {
     a.iter().map(|x| number(x, field)).collect()
 }
 
-pub(crate) fn count(v: &Value, field: &str) -> Result<u64> {
+pub fn count(v: &Value, field: &str) -> Result<u64> {
     if let Some(x) = v.as_u64() {
         require(x <= 1 << 53, "unsafe integer count")?;
         return Ok(x);
@@ -171,6 +171,7 @@ impl Harness {
                         | "METROFLOW_QIM_MOVE_TRACE"
                         | "METROFLOW_QIM_TRACE_WINDOW"
                         | "METROFLOW_QIM_TRIP_CAUSES"
+                        | "METROFLOW_QIM_LINK_TRAJ"
                 ),
                 "unknown observational output",
             )?;
@@ -336,7 +337,7 @@ impl Harness {
     }
 }
 
-pub(crate) struct Prepared {
+pub struct Prepared {
     pub(crate) dt: f64,
     pub(crate) manifest: PathBuf,
     pub(crate) mm: PathBuf,
@@ -565,7 +566,7 @@ impl Prepared {
     }
 }
 
-pub(crate) fn equal_inputs(a: &Prepared, b: &Prepared) -> Result<()> {
+pub fn equal_inputs(a: &Prepared, b: &Prepared) -> Result<()> {
     let mut a_man = a.manifest_value.clone();
     let mut b_man = b.manifest_value.clone();
     for m in [&mut a_man, &mut b_man] {

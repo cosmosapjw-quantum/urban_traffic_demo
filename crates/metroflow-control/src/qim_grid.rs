@@ -41,7 +41,7 @@ fn reference(case: &str) -> Result<(&'static str, &'static str)> {
     }
 }
 
-pub(crate) fn inputs(cell: &Path, case: &str, dt: f64) -> Result<Prepared> {
+pub fn inputs(cell: &Path, case: &str, dt: f64) -> Result<Prepared> {
     let (rel, label) = if case == FABRIC {
         ("prepared/manifest.json", "morph_weekday_a")
     } else {
@@ -74,7 +74,7 @@ pub(crate) fn inputs(cell: &Path, case: &str, dt: f64) -> Result<Prepared> {
 
 // The sink counts are physical road exits. Person completions and the vehicle
 // completion event (after unloading or egress) are different observations.
-pub(crate) fn validate_observables(r: &Value, hours: usize) -> Result<u64> {
+pub fn validate_observables(r: &Value, hours: usize) -> Result<u64> {
     let v = &r["vehicles"];
     require(
         v["modes"] == json!(["car", "freight", "bus"]),
