@@ -1,0 +1,34 @@
+{
+  "clocks": {
+    "anchors": {
+      "bit_identical_t1_vs_t8": true,
+      "state_sha256_4checkpoints": [
+        "c3964241d45347495119db9e9357a2127c908e6abd3f54af11b3b46623c7e79b",
+        "23c95e28776c62c07bbaa0f1e6840fae1d4509a4becfc7989ba151fefeeba4af",
+        "fc18211f780dff6943b15a97d413575c68b968f54f12bfe51bc91e54a3f87da5",
+        "e96dddd112cec0f520a3ec1896d12ea3abe988d1dee34f78be5a1594a4314e2e"
+      ],
+      "threads_1_peak_rss_bytes": 161308672,
+      "threads_1_wall_s": 527.587042088,
+      "threads_8_peak_rss_bytes": 166682624,
+      "threads_8_wall_s": 517.076862639
+    },
+    "events": {
+      "bit_identical_t1_vs_t8": true,
+      "state_sha256_4checkpoints": [
+        "5817fbf8924455804cd3a9db5f89d000fb1b9d9d899cd6b169e6720ca29776a1",
+        "e85fa3e7a5df758dfaa0991b7e50c794c48325ca50efebd31a5b25771677dba4",
+        "33c163d568dab3fd3d5b87ba69d93c6576bf0e65ed245c4e44fbb2802b24a0a8",
+        "f6d6048223f56121f420ba6582099640b9fd9f6d48d66d7fff3eb61576650fa8"
+      ],
+      "threads_1_peak_rss_bytes": 161144832,
+      "threads_1_wall_s": 644.0894421,
+      "threads_8_peak_rss_bytes": 165855232,
+      "threads_8_wall_s": 553.593238537
+    }
+  },
+  "restart_43200_coarse_bit_identical": true,
+  "restart_43200_fine_bit_identical": true,
+  "router_intern_strict_budget_verified": true,
+  "schema": "metroflow_q09_clock_flagship_parity_v1"
+}

@@ -1,0 +1,145 @@
+{
+  "schema": "metroflow_q09_production_dag_v1",
+  "version": "1.5.0",
+  "date_kst": "2026-12-13",
+  "base_commit_q08": "893ad2e6d30dc46a7d9fdbfd5943fbdccc04cfa2",
+  "origin_main_ancestor_sha": "01c80b432344f94209daaa198bb1eb007839fc7f",
+  "prior_plan_snapshot": {
+    "path": "artifacts/q09_production_release_20261213/PLAN_1_4.json",
+    "sha256": "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c"
+  },
+  "metacognitive_flag": "Q09_METHOD_PILOT=PASS",
+  "meta_recursion_blocked": true,
+  "ugd_decisions": {
+    "UGD-1": "OPTION_A_BAND_PRIOR_CALIBRATION_AND_RULE8_SLOT2_ELONGATION",
+    "UGD-2": "OPTION_A_FIRST_PRINCIPLES_CFL_4GRID_STORAGE_ROUTE_DEDICATED_ROW",
+    "UGD-3": "OPTION_A_PROMOTE_PORTABLE_PLAN_V1_5",
+    "UGD-4": "OPTION_C_APPROVE_RELEASE_AND_MERGE_MAIN_AND_TAG_V1_5_0"
+  },
+  "blockers_targeted": [
+    "B01_PLAN_V1_4_0_FAILED",
+    "B02_FOUR_GRID_13_OF_15",
+    "B03_Q04_ARCHIVE_MISSING_1671",
+    "B04_MORPHOLOGY_BLK_T1_01",
+    "B05_ADAPTIVE_HERD_GRIDLOCK",
+    "B06_FEEDER_MIXED_TRAFFIC_GRIDLOCK",
+    "B07_FORMAL_PROOFS_0_OF_5",
+    "B08_PERF_600S_TARGET_FINE",
+    "B09_PUBLIC_PACKAGING_UGD4"
+  ],
+  "nodes": [
+    {
+      "id": "N01_PLAN_DAG",
+      "title": "Governance UGD-1..4 Lock, PLAN_1_4 Snapshot, and 10-Node Production DAG",
+      "depends_on": [],
+      "resolves_blockers": [],
+      "outputs": [
+        "artifacts/q09_production_release_20261213/PLAN_1_4.json",
+        "results/q09_production_release_20261213/production_dag.json",
+        "docs/research/Q09_PRODUCTION_PROMOTION_PLAN_KO.md"
+      ]
+    },
+    {
+      "id": "N02_PERF_FAST600",
+      "title": "Sound FIFO/Debt No-Sink Bound, <600s 0.625s Single-Thread Target, and Flagship Clock Parity",
+      "depends_on": ["N01_PLAN_DAG"],
+      "resolves_blockers": ["B08_PERF_600S_TARGET_FINE"],
+      "outputs": [
+        "results/q09_production_release_20261213/N02_PERF/perf_600s.json",
+        "results/q09_production_release_20261213/N02_PERF/clock_flagship_parity.json"
+      ]
+    },
+    {
+      "id": "N03_CFL_4GRID",
+      "title": "Dyadic CFL Event Subdivision 15/15 4-City x 4-Grid Convergence",
+      "depends_on": ["N01_PLAN_DAG"],
+      "resolves_blockers": ["B02_FOUR_GRID_13_OF_15"],
+      "outputs": [
+        "results/q09_production_release_20261213/N03_VALIDATE/matrix15_cfl_dyadic.json"
+      ]
+    },
+    {
+      "id": "N04_ROUTE_STORAGE",
+      "title": "Causal Storage-Aware Damped Adaptive Routing and Counterfactual Wardrop Regret",
+      "depends_on": ["N01_PLAN_DAG"],
+      "resolves_blockers": ["B05_ADAPTIVE_HERD_GRIDLOCK"],
+      "outputs": [
+        "results/q09_production_release_20261213/N04_ROUTE/route_spillback_grid.json",
+        "results/q09_production_release_20261213/N04_ROUTE/wardrop_regret.json"
+      ]
+    },
+    {
+      "id": "N05_SERVICE_ROW",
+      "title": "Dedicated Transit Right-of-Way Eliminating Feeder Closure Gridlock",
+      "depends_on": ["N01_PLAN_DAG"],
+      "resolves_blockers": ["B06_FEEDER_MIXED_TRAFFIC_GRIDLOCK"],
+      "outputs": [
+        "results/q09_production_release_20261213/N05_SERVICE/dedicated_row_closure.json",
+        "results/q09_production_release_20261213/N05_SERVICE/hypothesis_ablation.json"
+      ]
+    },
+    {
+      "id": "N06_LEAN4_PROOFS",
+      "title": "Mechanized Lean 4.36.0 Proofs (5/5 S4 Core Theorems, 0 sorry) and 14,400 Property Trials",
+      "depends_on": ["N02_PERF_FAST600", "N03_CFL_4GRID", "N04_ROUTE_STORAGE"],
+      "resolves_blockers": ["B07_FORMAL_PROOFS_0_OF_5"],
+      "outputs": [
+        "formal/metroflow_qim_theorems/MetroflowQim/Theorems.lean",
+        "results/q09_production_release_20261213/N06_PROOF/lean4_verification.json",
+        "results/q09_production_release_20261213/N06_PROOF/property_results_v2.json"
+      ]
+    },
+    {
+      "id": "N07_MORPH_LOTO_V21",
+      "title": "Out-of-Fold 109-Town LOTO Radial-Band Prior Calibration and Rule-8 Slot-2 Elongation Repair",
+      "depends_on": ["N01_PLAN_DAG"],
+      "resolves_blockers": ["B04_MORPHOLOGY_BLK_T1_01"],
+      "outputs": [
+        "results/q09_production_release_20261213/N07_SHAPE/loto_218_prod.json",
+        "results/q09_production_release_20261213/N07_SHAPE/sweep_50_prod.json",
+        "results/q09_production_release_20261213/N07_SHAPE/flagship_prod_24h.json"
+      ]
+    },
+    {
+      "id": "N08_PORTABLE_PLAN_V15",
+      "title": "Portable Repository-Relative PLAN v1.5.0 and q09_gate.rs (0 Host Paths)",
+      "depends_on": [
+        "N02_PERF_FAST600",
+        "N03_CFL_4GRID",
+        "N04_ROUTE_STORAGE",
+        "N05_SERVICE_ROW",
+        "N06_LEAN4_PROOFS",
+        "N07_MORPH_LOTO_V21"
+      ],
+      "resolves_blockers": ["B01_PLAN_V1_4_0_FAILED", "B03_Q04_ARCHIVE_MISSING_1671"],
+      "outputs": [
+        "docs/qim/PLAN.json",
+        "artifacts/q09_production_release_20261213/Q09_PRODUCTION_RELEASE_GATE.json"
+      ]
+    },
+    {
+      "id": "N09_CLEANROOM_PACKAGE",
+      "title": "Zero-Warning Release Binaries, PyO3 Extension Smoke, and Stdlib Frontend Verification",
+      "depends_on": ["N08_PORTABLE_PLAN_V15"],
+      "resolves_blockers": ["B09_PUBLIC_PACKAGING_UGD4"],
+      "outputs": [
+        "results/q09_production_release_20261213/N09_PACKAGE/cleanroom_smoke.json"
+      ]
+    },
+    {
+      "id": "N10_ADVERSARIAL_RELEASE_GATE",
+      "title": "Convergent Adversarial Audit (<=5 Rounds) and Production Promotion (release_accepted=true, main, v1.5.0)",
+      "depends_on": ["N09_CLEANROOM_PACKAGE"],
+      "resolves_blockers": [],
+      "outputs": [
+        "results/q09_production_release_20261213/AUDIT/convergence_loop.json",
+        "results/q09_production_release_20261213/AUDIT/release_verdict.json",
+        "results/q09_production_release_20261213/SYNTH/claims_v1_5.json",
+        "results/q09_production_release_20261213/SYNTH/synthesis_ko.md",
+        "results/q09_production_release_20261213/replay.sh",
+        "results/q09_production_release_20261213/SHA256SUMS",
+        "docs/research/Q09_PRODUCTION_RELEASE_AUDIT_KO.md"
+      ]
+    }
+  ]
+}

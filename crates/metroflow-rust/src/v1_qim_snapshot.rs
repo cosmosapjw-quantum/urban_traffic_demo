@@ -73,14 +73,26 @@ fn refresh_cell(target: &mut QimCell, source: &QimCell) -> u64 {
     target.speed = *speed;
     target.latent = *latent;
     target.counters = *counters;
-    target.queue.clone_from(queue);
+    if queue.is_empty() {
+        target.queue.clear();
+    } else {
+        target.queue.clone_from(queue);
+    }
     target.credit = *credit;
     target.head_start = *head_start;
-    target.pending.clone_from(pending);
+    if pending.is_empty() {
+        target.pending.clear();
+    } else {
+        target.pending.clone_from(pending);
+    }
     target.pending_credit = *pending_credit;
     target.head_claim = *head_claim;
     target.pending_claim = *pending_claim;
-    target.holes.clone_from(holes);
+    if holes.is_empty() {
+        target.holes.clear();
+    } else {
+        target.holes.clone_from(holes);
+    }
     target.debt = *debt;
     target.debt_epoch = *debt_epoch;
     target.debt_to = *debt_to;

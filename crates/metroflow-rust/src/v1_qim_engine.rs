@@ -1890,7 +1890,7 @@ impl<'a> QimEngine<'a> {
                 let next = if physical_routing { self.route_next_boundary(t, next)? } else { next };
                 if !(next > t) { return Err(bad("event-clock next boundary does not advance time")); }
 
-                let (stats, output) = if fast && self.road.qim_no_sink_before(&self.road_state, t + (next - t)) {
+                let (stats, output) = if fast && self.road.qim_no_sink_before_strict(&self.road_state, t + (next - t)) {
                     let mut output = RoadOutput::default();
                     let observe = self.route.is_some() || self.physics.is_some() || self.move_trace.is_some();
                     let stats = self.road.qim_step_with_scratch(&mut self.road_state, next - t, Vec::new(),
