@@ -1,0 +1,6 @@
+name = "metroflow_qim_theorems"
+version = "1.5.0"
+defaultTargets = ["MetroflowQim"]
+
+[[lean_lib]]
+name = "MetroflowQim"

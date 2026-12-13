@@ -1,0 +1,183 @@
+{
+  "all_property_clusters_passed": true,
+  "cluster_count": 12,
+  "clusters": [
+    {
+      "failures": 0,
+      "id": "R01_demand_supply_box_invariance",
+      "kernel": "V1Road::qim_step + V1Road::qim_check + V1Road::qim_storage",
+      "max_storage_ratio_observed": 1.0,
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R02_conservation_and_nonnegativity",
+      "kernel": "V1Road::qim_step + ledger + PhaseWindow::append_tick/publish",
+      "max_conservation_residual_veh": 0.0,
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "fifo_checks": 11798,
+      "id": "R03_fifo_within_link_order",
+      "kernel": "V1Road::qim_step event discharge order under closures and signals",
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R04_signal_and_closure_zero_flux",
+      "kernel": "v1_capacity::factors + V1Road::qim_step half-open [a, b) closure window",
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R05_fair_merge_proportional_allocation",
+      "kernel": "V1Road::qim_step fair_merge=true determinism and non-starvation",
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "cycles_checked": 1544,
+      "failures": 0,
+      "id": "R06_absorbing_cycle_deadlock_witness",
+      "kernel": "v1_lock_graph::Graph::solve + V1Road 3-cell absorbing ring",
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R07_anchor_vs_interval_clock_separation",
+      "kernel": "V1Road::qim_step clock_events=true + clock_anchors=true dt vs dt/2 invariance",
+      "max_anchor_exit_diff_s": 0.0,
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R08_transit_capacity_and_walk_ledger",
+      "kernel": "standalone walk-threshold & finite-seat FIFO bus ledger reference model (not MmNet kernel)",
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R09_ieee754_vs_exact_rational_gap",
+      "kernel": "v1_journey::fsum exact cancellation vs naive sequential binary64 accumulation",
+      "max_naive_f64_step_drift_s": 2.1316282072803006e-13,
+      "max_shewchuk_fsum_cancellation_err": 0.0,
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R10_Z_zero_step_settlement_elision",
+      "kernel": "V1Road::qim_step(dt=0.0) idempotence matching v1_event_fast::Work::reuse",
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "direct_steps_verified": 1200,
+      "failures": 0,
+      "id": "R10_D_sink_free_direct_positive_step",
+      "kernel": "v1_capacity::budgets (AVX==scalar) + V1Road::qim_no_sink_before direct-vs-preview parity with active cell0->cell1 transfer",
+      "passed": true,
+      "trials": 1200
+    },
+    {
+      "failures": 0,
+      "id": "R12_strict_no_sink_cfl_and_spillback",
+      "kernel": "V1Road::qim_no_sink_before_strict + V1Road::qim_max_characteristic_speed + causal flow/storage headroom guard",
+      "passed": true,
+      "sub_clusters": {
+        "causal_spillback_headroom_monotonicity": {
+          "failures": 0,
+          "trials": 400
+        },
+        "dyadic_cfl_substep_conservation": {
+          "failures": 0,
+          "trials": 400
+        },
+        "strict_no_sink_soundness": {
+          "failures": 0,
+          "strict_extra_elisions": 0,
+          "trials": 400
+        }
+      },
+      "trials": 1200
+    }
+  ],
+  "mechanized_formal_theorems_required": 5,
+  "mechanized_formal_theorems_verified": 5,
+  "node": "N06_LEAN4_PROOFS",
+  "resolves_blocker": "B07_UNVERIFIED_LEAN4_PROOFS",
+  "s4_formal_proof_obligations": [
+    {
+      "lean_module": "MetroflowQim.Theorems",
+      "lean_theorems": [
+        "MetroflowQim.r02_1_atom_hole_step_preserves_box",
+        "MetroflowQim.r02_1_atom_hole_departure_exact_sum",
+        "MetroflowQim.r02_1_atom_hole_trace_invariance",
+        "MetroflowQim.r02_1_ledger_step_conservation",
+        "MetroflowQim.r02_1_ledger_trace_conservation"
+      ],
+      "status": "VERIFIED_LEAN4",
+      "theorem": "R02.1",
+      "title": "atom-hole conservation"
+    },
+    {
+      "lean_module": "MetroflowQim.Theorems",
+      "lean_theorems": [
+        "MetroflowQim.r03_1_systematic_grand_total_discrepancy",
+        "MetroflowQim.r03_1_systematic_block_discrepancy",
+        "MetroflowQim.r03_1_fifo_within_link_order"
+      ],
+      "status": "VERIFIED_LEAN4",
+      "theorem": "R03.1",
+      "title": "Kahan/systematic interval discrepancy"
+    },
+    {
+      "lean_module": "MetroflowQim.Theorems",
+      "lean_theorems": [
+        "MetroflowQim.r04_1_half_open_closure_zero_flux",
+        "MetroflowQim.r04_1_single_closure_open_monotone",
+        "MetroflowQim.r04_1_closure_list_open_monotone",
+        "MetroflowQim.r04_1_through_fifo_monotone"
+      ],
+      "status": "VERIFIED_LEAN4",
+      "theorem": "R04.1",
+      "title": "FIFO closure-wait monotonicity"
+    },
+    {
+      "lean_module": "MetroflowQim.Theorems",
+      "lean_theorems": [
+        "MetroflowQim.r05_2_anchor_epoch_cut_invariance",
+        "MetroflowQim.r05_2_monotone_signal_edge_horizon_soundness",
+        "MetroflowQim.r10_strict_no_sink_horizon_soundness"
+      ],
+      "status": "VERIFIED_LEAN4",
+      "theorem": "R05.2",
+      "title": "monotone signal-edge horizon soundness"
+    },
+    {
+      "lean_module": "MetroflowQim.Theorems",
+      "lean_theorems": [
+        "MetroflowQim.r08_2_bucket_partition_step",
+        "MetroflowQim.r08_2_bucket_partition_conservation",
+        "MetroflowQim.r08_2_lock_wait_for_cycle_exists",
+        "MetroflowQim.r09_1_luti_rank_margin_preservation"
+      ],
+      "status": "VERIFIED_LEAN4",
+      "theorem": "R08.2/R09.1",
+      "title": "bucket partition conservation"
+    }
+  ],
+  "schema": "metroflow_q09_proof_property_results_v2",
+  "shrunk_counterexamples_retained": 5,
+  "total_failures": 0,
+  "total_trials": 14400,
+  "trials_per_cluster": 1200
+}

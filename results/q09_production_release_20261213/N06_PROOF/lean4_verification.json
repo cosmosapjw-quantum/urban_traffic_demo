@@ -1,0 +1,191 @@
+{
+  "axioms_standard_only": true,
+  "external_dependencies": 0,
+  "gate_pass": true,
+  "lake_build_passed": true,
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "leanchecker_passed": true,
+  "node": "N06_LEAN4_PROOFS",
+  "package_relpath": "formal/metroflow_qim_theorems",
+  "resolves_blocker": "B07_UNVERIFIED_LEAN4_PROOFS",
+  "s4_obligations_required": 5,
+  "s4_obligations_verified": 5,
+  "schema": "metroflow_q09_lean4_verification_v1",
+  "source_hygiene": {
+    "admit_count": 0,
+    "custom_axiom_count": 0,
+    "sorry_count": 0
+  },
+  "source_sha256": {
+    "MetroflowQim.lean": "011809b14097ad9791169b5eb0922c757f0d1742e6ec3f932ca4632231d9adb4",
+    "MetroflowQim/CheckAxioms.lean": "ff645413c4a5432ed314179694e47177900ee3ff1e1dcf0b79e8a506d7534a60",
+    "MetroflowQim/Theorems.lean": "48dcef043160d049c36d8dc9fe12797b510e5d32903d660589f7337242b14405",
+    "lakefile_toml": "7c9e817f32a24f3130fe526e37892d6b5fe8a5b611d06ce04148b9e9f8e2b8ed",
+    "lean_toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "theorem_axioms": [
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r02_1_atom_hole_step_preserves_box"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r02_1_atom_hole_departure_exact_sum"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r02_1_atom_hole_trace_invariance"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r02_1_ledger_step_conservation"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r02_1_ledger_trace_conservation"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r03_1_systematic_grand_total_discrepancy"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r03_1_systematic_block_discrepancy"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r03_1_fifo_within_link_order"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r04_1_half_open_closure_zero_flux"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r04_1_single_closure_open_monotone"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r04_1_closure_list_open_monotone"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r04_1_through_fifo_monotone"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r05_2_anchor_epoch_cut_invariance"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r05_2_monotone_signal_edge_horizon_soundness"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r10_strict_no_sink_horizon_soundness"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r08_2_bucket_partition_step"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r08_2_bucket_partition_conservation"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r08_2_lock_wait_for_cycle_exists"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true,
+      "theorem": "MetroflowQim.r09_1_luti_rank_margin_preservation"
+    }
+  ],
+  "theorems_verified_count": 19
+}
