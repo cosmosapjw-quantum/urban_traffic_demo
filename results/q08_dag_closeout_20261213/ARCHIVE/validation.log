@@ -1,0 +1,27 @@
+# ARCHIVE validation log (host home paths redacted to <HOST_HOME>)
+plan_sha256=2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c
+scientific_gate_sha256=f2b65e6149d8c852cdab5f8e2481e99c9203dbb2b1330ec2d82f416ca1220eca
+metroflow_sha256=f465abe13b69abf8e7281327ca48c88d41f61fea63af0ffee220fffbf865105f
+q04_inventory_gap_sha256=fb2c0b391d20b00b02dd3ee188cea01e11a394e50440eb276ffcc61b5227cec9
+
+[validate-repo] exit_code=0
+{
+  "acceptance_status": "FAILED",
+  "amended_acceptance_status": "VERIFIED_SCOPED",
+  "automatic_restart": false,
+  "external_q04_raw_verified": false,
+  "historical_full_days": "0/9",
+  "historical_refinements": "0/3",
+  "next": [],
+  "nodes": 5,
+  "original_v03": "SUPERSEDED_HISTORICAL_BLOCKED",
+  "plan_authority": "docs/qim/PLAN.json",
+  "plan_id": "METROFLOW-QIM-KW-PRIMARY",
+  "release_accepted": false,
+  "scope": "committed_repo_artifacts_only",
+  "status": "REPO_ARTIFACTS_VALIDATED",
+  "version": "1.4.0"
+}
+[validate-full] exit_code=2 raw_stderr_sha256=3bd12f4836c4a70ddfc35082dd6b906526e9635bd94bb9d208129c9aff2a44bd
+Q04 external raw archive missing or non-canonical (<HOST_HOME>/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/C03/C03_binary_receipt.json): No such file or directory (os error 2)
+[q04-inventory-gap] exit_code=0 raw_verified=false paths_required=3636 paths_listed=1965 paths_unlisted=1671 unique_required=3059 unique_listed=1649 unique_unlisted=1410

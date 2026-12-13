@@ -1,0 +1,97 @@
+{
+  "fail_closed_rejections": {
+    "duplicate_seed_rejected": true,
+    "duplicate_town_key_rejected": true,
+    "unknown_family_rejected": true,
+    "zero_jobs_rejected": true
+  },
+  "full_109_town_loto_audit": {
+    "by_family": {
+      "compact": {
+        "failed_steps": 0,
+        "generated_seed_records": 52,
+        "held_out_without_city": 0,
+        "towns": 26
+      },
+      "estates": {
+        "failed_steps": 0,
+        "generated_seed_records": 34,
+        "held_out_without_city": 0,
+        "towns": 17
+      },
+      "finegrain": {
+        "failed_steps": 0,
+        "generated_seed_records": 48,
+        "held_out_without_city": 0,
+        "towns": 24
+      },
+      "gridiron": {
+        "failed_steps": 0,
+        "generated_seed_records": 48,
+        "held_out_without_city": 0,
+        "towns": 24
+      },
+      "mixed": {
+        "failed_steps": 3,
+        "generated_seed_records": 33,
+        "held_out_without_city": 0,
+        "towns": 18
+      }
+    },
+    "external_109_town_data_available": true,
+    "failed_steps_total": 3,
+    "generated_seed_records_total": 215,
+    "held_out_exclusion_verified": true,
+    "loto_reference_sha256": "299ba95c3a6ab6720d684fdea8d04907413e09e308049f9f0e7c94f3602e16c7",
+    "rust_recomputed_max_spread_median_abs_diff": 2.842170943040401e-14,
+    "rust_recomputed_spread_stats_checked": 1634,
+    "towns_total": 109
+  },
+  "node": "PORT",
+  "pinned_subset_check": {
+    "estates_towns": [
+      "gb_basildon",
+      "gb_bath",
+      "gb_bedford",
+      "gb_boston"
+    ],
+    "failed_steps": 0,
+    "held_out_calibration_exclusions_verified": 4,
+    "pinned_towns_verified": 20,
+    "population": 100000,
+    "runs": {
+      "workers_1": {
+        "output_sha256": "54ae71f419cca166e6e1dc491a6c9eb89dd9e4c0b8da487f9a955bbaa15fe9cb",
+        "peak_rss_bytes": 226205696,
+        "wall_s": 12.883732
+      },
+      "workers_4_fresh": {
+        "output_sha256": "54ae71f419cca166e6e1dc491a6c9eb89dd9e4c0b8da487f9a955bbaa15fe9cb",
+        "peak_rss_bytes": 226254848,
+        "wall_s": 4.444087757
+      },
+      "workers_4_reuse": {
+        "output_sha256": "54ae71f419cca166e6e1dc491a6c9eb89dd9e4c0b8da487f9a955bbaa15fe9cb",
+        "peak_rss_bytes": 35434496,
+        "wall_s": 0.078811914
+      }
+    },
+    "seeds": [
+      11
+    ],
+    "source_manifest": "results/q08_event_cost_20261212/fabric-checks.sha256",
+    "summary_psi4": {
+      "fidelity_median": 0.0846206481262625,
+      "generated_median": 0.1565690057658765,
+      "ratio_generated_to_spread": 1.1221162383474426,
+      "spread_median": 0.13953011320507938,
+      "towns": 4,
+      "towns_generated": 4
+    },
+    "terrain": "flat",
+    "workers_1_vs_4_vs_reuse_exact_bytes_equal": true,
+    "workers_1_vs_4_vs_reuse_semantic_equal": true
+  },
+  "schema": "metroflow_q08_port_fold_parity_v1",
+  "status": "VERIFIED"
+}

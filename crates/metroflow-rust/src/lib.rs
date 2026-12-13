@@ -1,5 +1,6 @@
 pub mod core_error;
 pub mod adaptive_policy;
+pub mod osm_window_port;
 mod optional_binding;
 #[cfg(feature="python-extension")]
 use pyo3::exceptions::PyValueError;
