@@ -175,17 +175,28 @@ fn select(s: &Value, city: &Value, csv: &str) -> Result<Value> {
     Ok(winner)
 }
 
+fn grid_step_and_ablate(arg: Option<&str>) -> (Option<f64>, Option<&str>) {
+    match arg {
+        Some(s) if s.starts_with("ufine-") => (
+            Some(0.3125),
+            s.strip_prefix("ufine-").filter(|r| *r != "standard"),
+        ),
+        Some(s) if s.starts_with("fine-") => (
+            Some(0.625),
+            s.strip_prefix("fine-").filter(|r| *r != "standard"),
+        ),
+        Some(s) => (None, Some(s).filter(|r| *r != "standard")),
+        None => (None, None),
+    }
+}
+
 fn main() -> Result<()> {
     let arg = std::env::args().nth(5);
-    let fine = arg.as_deref().is_some_and(|s| s.starts_with("fine-"));
-    let ablate = arg
-        .as_deref()
-        .map(|s| s.strip_prefix("fine-").unwrap_or(s))
-        .filter(|s| *s != "standard");
+    let (step_override, ablate) = grid_step_and_ablate(arg.as_deref());
     let a: Vec<_> = std::env::args().skip(1).collect();
     require(
         a.len()==4 || (a.len()==5 && a[4]!="standard"),
-        "usage: metroflow-connected-control BINS ORIGINAL_DIR STATIC_CSV NEW_DIR [departure|fast|fast-departure|gain300|gain900|gain1800|fine-standard|fine-fast|fine-gain300]",
+        "usage: metroflow-connected-control BINS ORIGINAL_DIR STATIC_CSV NEW_DIR [departure|fast|fast-departure|gain300|gain900|gain1800|fine-standard|fine-fast|fine-gain300|ufine-standard|ufine-fast|ufine-gain300]",
     )?;
     let flags = closure_policy::settings(ablate.unwrap_or("standard"))?.0;
     let src = Path::new(&a[1]);
@@ -212,8 +223,8 @@ fn main() -> Result<()> {
     for i in 0..2 {
         m["static"]["windows"][i][0] = choice["cells"][i].clone();
     }
-    if fine {
-        m["static"]["step_s"] = json!(0.625);
+    if let Some(dt) = step_override {
+        m["static"]["step_s"] = json!(dt);
     }
     choice["step_s"] = m["static"]["step_s"].clone();
     s["manifest_static_identity"] = json!(reseal(&mut m["static"], "identity")?);
@@ -319,5 +330,23 @@ mod tests {
         assert_eq!(d[3], 4.);
         assert_eq!(p[3], 2);
         assert!(reach(&g, 0, [2, 4])[3]);
+    }
+    #[test]
+    fn ufine_and_fine_step_parsing() {
+        assert_eq!(grid_step_and_ablate(None), (None, None));
+        assert_eq!(grid_step_and_ablate(Some("gain300")), (None, Some("gain300")));
+        assert_eq!(grid_step_and_ablate(Some("fine-standard")), (Some(0.625), None));
+        assert_eq!(
+            grid_step_and_ablate(Some("fine-gain300")),
+            (Some(0.625), Some("gain300"))
+        );
+        assert_eq!(
+            grid_step_and_ablate(Some("ufine-standard")),
+            (Some(0.3125), None)
+        );
+        assert_eq!(
+            grid_step_and_ablate(Some("ufine-gain300")),
+            (Some(0.3125), Some("gain300"))
+        );
     }
 }
