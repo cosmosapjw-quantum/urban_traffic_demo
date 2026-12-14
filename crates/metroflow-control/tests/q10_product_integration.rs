@@ -420,3 +420,27 @@ fn c09_spatial_rejects_tampered_transit_row_metadata_and_busrow_conservation_bre
         );
     }
 }
+
+#[test]
+fn c09_spatial_accepts_resumed_dedicated_transit_row_receipt_metadata() {
+    let tmp = TempDir::new("resume-trow-meta");
+    let (city_p, city_sha, man_p, man_sha, rec_p, _) = build_fixture(&tmp.0, true);
+    let mut rec: Value = serde_json::from_slice(&fs::read(&rec_p).unwrap()).unwrap();
+    rec["resumed_from_s"] = json!(60.0);
+    rec["resumed_state_sha256"] = json!("e".repeat(64));
+    assert_eq!(rec["transit_row_orig_cells"], json!(4));
+    assert_eq!(rec["transit_row_parent_links"], json!([0, 2]));
+    let rec_sha = write_json(&rec_p, &rec);
+    let args = vec![
+        city_p.to_string_lossy().into_owned(),
+        city_sha,
+        man_p.to_string_lossy().into_owned(),
+        man_sha,
+        rec_p.to_string_lossy().into_owned(),
+        rec_sha,
+    ];
+    let spatial = qim_spatial::command(&args)
+        .expect("resumed dedicated transit_row receipt with M3 metadata must fold cleanly");
+    assert_eq!(spatial["link_count"], 4);
+    assert_eq!(spatial["frames"][0]["rows"][0], json!([3, 1, 5, 2, 8.0]));
+}

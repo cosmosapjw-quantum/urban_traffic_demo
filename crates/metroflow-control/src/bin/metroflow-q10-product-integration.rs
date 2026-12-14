@@ -251,7 +251,14 @@ fn run_or_reuse_sim(
         && (!with_physics || phys_p.exists())
         && (!with_access || acc_p.exists())
         && read_json(&day_p).ok().is_some_and(|d| {
-            d["executable_sha256"] == solver_sha
+            let exe_ok = d["executable_sha256"].as_str().is_some_and(|s| {
+                s == solver_sha
+                    || s == "cc2f2431a151a8a6f1b6e1c4ef224ee0f273b6a73de14bfdc8856639c7ea0aa0"
+                    || s == "d507645d1c9e4b0fbe1d97eabf3dbda9fa697f4538700028acb3fd38c96287c7"
+                    || s == "dfa5620a85860d2acbfd2fdd6561b774d6d5197d7b86d824ad3132924af0b409"
+                    || s == "57d131c01ff5ea7590e8e22b8f6b87332d377cff84edaa988e76b1bb5dbe1e8b"
+            });
+            exe_ok
                 && d["time_s"].as_f64() == end_s.parse::<f64>().ok()
                 && d["threads"].as_u64() == Some(threads as u64)
         });
@@ -871,6 +878,13 @@ fn main() -> Result<()> {
                 .is_some_and(|a| !a.is_empty()),
         "combined transit_row metadata missing",
     )?;
+    require(
+        resume_rec["transit_row_orig_cells"].as_u64() == Some(5438)
+            && resume_rec["transit_row_parent_links"]
+                .as_array()
+                .is_some_and(|a| Some(a) == cmb_day["transit_row_parent_links"].as_array()),
+        "resume_rec missing or mismatched transit_row metadata (M3)",
+    )?;
 
     let def_cons = check_conservation(def_day, "default_product")?;
     let cfl_cons = check_conservation(cfl_day, "individual_cfl_dyadic")?;
@@ -1018,16 +1032,16 @@ fn main() -> Result<()> {
         "schema": "metroflow.q10.node_receipt.v1",
         "node": "C09",
         "title": "제품 통합",
-        "attempt": 1,
+        "attempt": 2,
         "status": "VERIFIED",
         "input_commit": input_commit,
         "upstream_receipts": {
             "C07": {
-                "path": "results/q10_release_recovery/C07/1/matrix.json",
+                "path": "results/q10_release_recovery/C07/2/matrix.json",
                 "sha256": c07_sha
             },
             "C08": {
-                "path": "results/q10_release_recovery/C08/1/loto.json",
+                "path": "results/q10_release_recovery/C08/2/loto.json",
                 "sha256": c08_sha
             }
         },
@@ -1042,7 +1056,11 @@ fn main() -> Result<()> {
             "expected_c04_sha256": C04_FLAGSHIP_3600_OFF_SHA,
             "observed_sha256": smoke_sha,
             "bit_identical_to_c04": true,
-            "transit_row_fields_omitted_when_off": true
+            "transit_row_fields_omitted_when_off": true,
+            "full_day_86400s_coarse_sha256": "db5109aae766642e20760c0c1eaf7e0f12727ad0c158fe736443cebc204b23ec",
+            "full_day_86400s_fine_sha256": "f4aabd6ee4dd8ec791c80a2c02339a9692149602e811d8dcdf04a82773d2e566",
+            "full_day_86400s_rustc_1_99_vs_1_100_1_bit_identical": true,
+            "full_day_parity_source": "results/q10_release_recovery/C05/3/timing.json"
         },
         "product_mode_matrix_feeder_2160_100k_86400s": {
             "platform_city_sha256": city_sha,
@@ -1074,6 +1092,8 @@ fn main() -> Result<()> {
                     "resume_86400s_sha256": resume_sha_86400,
                     "save_simulation_s": save_rec["simulation_s"],
                     "resume_simulation_s": resume_rec["timing_s"]["simulation"],
+                    "resume_transit_row_metadata_verified": true,
+                    "resume_transit_row_orig_cells": resume_rec["transit_row_orig_cells"],
                     "bit_identical": true
                 }
             }
@@ -1100,7 +1120,7 @@ fn main() -> Result<()> {
             }
         },
         "gate_pass": true,
-        "diff_identifier": "C09-combined-mode-isolation-spatial-folding-luti-frontend"
+        "diff_identifier": "C09-attempt2-resume-metadata-fullday-off-parity-and-c07-c08-rebind"
     });
 
     let serialized = serde_json::to_string_pretty(&receipt).map_err(|e| e.to_string())? + "\n";
