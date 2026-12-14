@@ -1,0 +1,217 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "V01",
+  "title": "격리 재현",
+  "attempt": 2,
+  "status": "VERIFIED",
+  "cleanroom_passed": true,
+  "input_commit": "61da62bd7912da7f76092c8ecc0b31cc9e0ca7dc",
+  "prior_failed_attempt": {
+    "path": "results/q10_release_recovery/V01/1/cleanroom.json",
+    "sha256": "25fcf47d8a1cacc0324219f800483629cfeea610306f2cd41d4cd37352ea6108",
+    "resolved_by_commit": "61da62bd7912da7f76092c8ecc0b31cc9e0ca7dc"
+  },
+  "upstream_receipts": {
+    "C10": {
+      "path": "results/q10_release_recovery/C10/1/gate.json",
+      "sha256": "76e1eb5d1ad4e5864162963c465cbb43c4c8e9ef694b1e37ec6dabbae181303b"
+    }
+  },
+  "toolchain_and_environment": {
+    "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+    "cargo_version": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "python_version": "Python 3.12.3",
+    "cpu_info": "CPU(s):                                  24\nOn-line CPU(s) list:                     0-23\nModel name:                              AMD Ryzen 9 5900X 12-Core Processor\nCPU(s) scaling MHz:                      79%\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap",
+    "compile_flags": "CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings' --offline --locked",
+    "isolated_empty_home": true,
+    "compiler_warnings": 0
+  },
+  "rust_workspace_tests": {
+    "workspace_lib": {
+      "suites": 3,
+      "passed": 887,
+      "failed": 0,
+      "ignored": 12
+    },
+    "metroflow_rust_integration": {
+      "suites": 61,
+      "passed": 835,
+      "failed": 0,
+      "ignored": 17
+    },
+    "metroflow_control_integration": {
+      "suites": 78,
+      "passed": 216,
+      "failed": 0,
+      "ignored": 5
+    },
+    "total_rust_tests_passed": 1938,
+    "total_rust_tests_failed": 0,
+    "handoff_pinned_tests_passed": [
+      "q08_convergence_dag",
+      "q09_physics_route_service",
+      "q09_plan_v1_5_gate",
+      "q09_production_dag",
+      "q09_lean_and_property_v2",
+      "q09_morphology_prod_invariants"
+    ],
+    "q10_new_tests_passed": [
+      "q10_theory_suite",
+      "q10_route_oracle",
+      "q10_route_solver",
+      "q10_systematic_counts",
+      "q10_event_skip",
+      "q10_perf_reaggregation",
+      "q10_morphology_loto",
+      "q10_product_integration",
+      "q10_release_gate"
+    ]
+  },
+  "property_trials_total": 16400,
+  "property_trials_breakdown": {
+    "q09_property_v2_trials": 14400,
+    "c04_positive_strict_elision_trials": 2000,
+    "total_failures": 0
+  },
+  "lean4_theorems_total": 40,
+  "lean4_verification": {
+    "lake_build_passed": true,
+    "leanchecker_q09_passed": true,
+    "leanchecker_q10_passed": true,
+    "sorry_count": 0,
+    "standard_axioms_only": true,
+    "q09_theorems": {
+      "count": 19,
+      "theorems": [
+        "MetroflowQim.r02_1_atom_hole_step_preserves_box",
+        "MetroflowQim.r02_1_atom_hole_departure_exact_sum",
+        "MetroflowQim.r02_1_atom_hole_trace_invariance",
+        "MetroflowQim.r02_1_ledger_step_conservation",
+        "MetroflowQim.r02_1_ledger_trace_conservation",
+        "MetroflowQim.r03_1_systematic_grand_total_discrepancy",
+        "MetroflowQim.r03_1_systematic_block_discrepancy",
+        "MetroflowQim.r03_1_fifo_within_link_order",
+        "MetroflowQim.r04_1_half_open_closure_zero_flux",
+        "MetroflowQim.r04_1_single_closure_open_monotone",
+        "MetroflowQim.r04_1_closure_list_open_monotone",
+        "MetroflowQim.r04_1_through_fifo_monotone",
+        "MetroflowQim.r05_2_anchor_epoch_cut_invariance",
+        "MetroflowQim.r05_2_monotone_signal_edge_horizon_soundness",
+        "MetroflowQim.r10_strict_no_sink_horizon_soundness",
+        "MetroflowQim.r08_2_bucket_partition_step",
+        "MetroflowQim.r08_2_bucket_partition_conservation",
+        "MetroflowQim.r08_2_lock_wait_for_cycle_exists",
+        "MetroflowQim.r09_1_luti_rank_margin_preservation"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "q10_theorems": {
+      "count": 21,
+      "theorems": [
+        "MetroflowQimQ10.q10_r02_fifo_composition_monotone",
+        "MetroflowQimQ10.q10_r02_fifo_path_monotone",
+        "MetroflowQimQ10.q10_r02_delay_drop_non_fifo_counterexample",
+        "MetroflowQimQ10.q10_r02_minimal_59_60_merge_witness",
+        "MetroflowQimQ10.q10_r02_fixed_point_closure_open_monotone",
+        "MetroflowQimQ10.q10_r02_entry_exit_closure_fifo_monotone",
+        "MetroflowQimQ10.q10_r03_fifo_lower_envelope_sound",
+        "MetroflowQimQ10.q10_r03_frontier_sound_bound",
+        "MetroflowQimQ10.q10_r03_positive_step_walk_length_bound",
+        "MetroflowQimQ10.q10_r03_backward_supremum_pruning_sound",
+        "MetroflowQimQ10.q10_r04_regret_interval_monotone",
+        "MetroflowQimQ10.q10_r04_sum_regret_outer_interval",
+        "MetroflowQimQ10.q10_r04_policy_dominance_strict_separation",
+        "MetroflowQimQ10.q10_r04_overlapping_intervals_inconclusive_witness",
+        "MetroflowQimQ10.q10_r05_systematic_grand_total_half_bound",
+        "MetroflowQimQ10.q10_r05_systematic_strict_block_bound",
+        "MetroflowQimQ10.q10_r05_half_minus_ulp_witness",
+        "MetroflowQimQ10.q10_r05_quantization_plus_systematic_error_split",
+        "MetroflowQimQ10.q10_r06_fifo_chain_lower_bound",
+        "MetroflowQimQ10.q10_r06_strict_no_sink_derived_from_fifo_debt_and_closure",
+        "MetroflowQimQ10.q10_r06_closed_endpoint_fires_at_next"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "cleanroom_packaging_and_frontend": {
+    "release_binaries_and_pyo3_cdylib": {
+      "metroflow": {
+        "sha256": "02f9cc8f7c92b5da6a942d9e41c015a5d17532ad2129411ef652ed4db81a45c8",
+        "bytes": 3586296
+      },
+      "metroflow-qim-run": {
+        "sha256": "70d9e6fb7fcaf541cf4deb1be531b898a772e25632ce2cf1cf225d599a2139d3",
+        "bytes": 5790368
+      },
+      "metroflow-q10-release-gate": {
+        "sha256": "606bcc53028ba4bbebff84a3420f1a2c0167e2b88e9843c8ea26dabd21d899b2",
+        "bytes": 1440976
+      },
+      "metroflow-q08-validate-design": {
+        "sha256": "3ef341e9d41e84a6833df2b245e90cb78b1c32d29464776944308d4a01ebbbb8",
+        "bytes": 975344
+      },
+      "metroflow-morph-city": {
+        "sha256": "37509a517cfb441a95ac9998aa5b52e9abbbacc09317bd0891d0efade96f4c50",
+        "bytes": 11397240
+      },
+      "metroflow-qim-luti-step": {
+        "sha256": "c0b1910611b8e7bf4cd05bf1ad4a940d2cda577039d0005277357556894f21a0",
+        "bytes": 3620792
+      },
+      "lib_metroflow_rust.so": {
+        "sha256": "54f03db0f81cc90e550d7da0fdbc82f0a5439b9b15b00730348a236b9b371570",
+        "bytes": 3913104
+      }
+    },
+    "pyo3_no_default_features_build_passed": true,
+    "isolated_python_s_import": {
+      "pyo3_export_count": 25,
+      "sample_exports": [
+        "NativeCalendar",
+        "NativeJourneyCore",
+        "NativeKCMBCorridor",
+        "NativeReceiptHistory",
+        "NativeServiceCore",
+        "NativeStageQueue",
+        "NativeWholeEngine",
+        "NativeWholeState",
+        "V1Road",
+        "V1RoutingGraph",
+        "advance_active_agents_batch",
+        "advance_native_joint",
+        "allocate_kcmb_nodes",
+        "budget_trace_snapshot",
+        "compute_baseline_flow_arrays_batch"
+      ],
+      "frontend_ok": true
+    },
+    "frontend_unittests_ran": 44,
+    "frontend_unittests_wall_s": 0.644,
+    "frontend_unittests_passed": true
+  },
+  "separate_repo_vs_external_raw_verdicts": {
+    "repo_self_contained_status": "VERIFIED",
+    "repo_only_plan_validate_repo": "REPO_ARTIFACTS_VALIDATED",
+    "repo_only_plan_validate_v1_5_1": "ACTIVE_CONTRACT_VALIDATED",
+    "retained_v1_5_0_baseline_plan_validate": "ACTIVE_CONTRACT_VALIDATED",
+    "q10_release_gate_candidate_mode": true,
+    "q06_check_docs": "q06_check_docs OK: 363 assertions passed; docs+ssot=116847 <= code=347991 (ratio=0.336); generator_sha256=OK (git_diff=False); PLAN.json(v1.5.1)=FAILED/unreleased",
+    "q08_validate_design_package": "q08_validate_design_package OK: 66 assertions passed across 7 JSON files (58299 <= 64000 B); blockers=8/8, ugds=4, dag_stages=11 acyclic",
+    "external_raw_scientific_status": "VERIFIED_CROSS_TOOLCHAIN_DETERMINISM",
+    "external_raw_3600s_smoke_rustc_1_100_1_sha256": "c2d44a2026a31bd49b6f54018508dd5e3c46d81f2ef79ce39527c01befd7d131",
+    "external_raw_3600s_matches_c04_rustc_1_99_0_bit_for_bit": true,
+    "external_raw_3600s_wall_s": 2.182684514,
+    "external_raw_3600s_peak_rss_bytes": 139993088
+  },
+  "diff_identifier": "V01-attempt2-cleanroom-verified"
+}
