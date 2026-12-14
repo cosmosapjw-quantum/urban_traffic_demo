@@ -280,3 +280,27 @@ fn r07_strict_performance_budget_rejects_equality_nan_and_bounds_scratch() {
     let per_thread = r07_route_scratch_bytes_per_thread(5_432, 100_000);
     assert!(per_thread * 8 < 64 * 1024 * 1024);
 }
+
+#[test]
+fn r08_dyadic_cfl_identical_internal_step_blocks_pde_order_inference() {
+    use metroflow_control::q10_theory::{
+        r08_allows_pde_order_inference, r08_check_conservation, r08_dyadic_dt_cfl,
+    };
+    // With min_len = 14.5 m and v_char = 15 m/s, all 4 external grids {10, 5, 2.5, 1.25} s collapse to dt_cfl = 0.625 s.
+    let (d10, m10) = r08_dyadic_dt_cfl(10.0, 14.5, 15.0);
+    let (d5, m5) = r08_dyadic_dt_cfl(5.0, 14.5, 15.0);
+    let (d25, m25) = r08_dyadic_dt_cfl(2.5, 14.5, 15.0);
+    let (d125, m125) = r08_dyadic_dt_cfl(1.25, 14.5, 15.0);
+    assert_eq!((d10, d5, d25, d125), (0.625, 0.625, 0.625, 0.625));
+    assert_eq!((m10, m5, m25, m125), (4, 3, 2, 1));
+    assert!(!r08_allows_pde_order_inference(d10, d5));
+    assert!(!r08_allows_pde_order_inference(d25, d125));
+    // Distinct internal step (0.625 -> 0.3125 s) permits empirical convergence-order inference.
+    let (d03125, m03125) = r08_dyadic_dt_cfl(0.3125, 14.5, 15.0);
+    assert_eq!((d03125, m03125), (0.3125, 0));
+    assert!(r08_allows_pde_order_inference(d125, d03125));
+
+    // Conservation positive & negative checks.
+    assert!(r08_check_conservation(&[(2.0, 5.0, 3.0), (-1.0, 3.0, 4.0)], 5.0, 4.0, 1.0, 0.0, 1e-12));
+    assert!(!r08_check_conservation(&[(2.5, 5.0, 3.0)], 5.0, 4.0, 1.0, 0.0, 1e-12));
+}

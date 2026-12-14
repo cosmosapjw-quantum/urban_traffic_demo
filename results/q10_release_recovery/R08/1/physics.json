@@ -1,0 +1,101 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "R08",
+  "title": "물리와 서비스",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "df6a04293f5e20427b0332a65d7423620749adca",
+  "upstream_receipts": {
+    "R01": {
+      "path": "results/q10_release_recovery/R01/1/domain.json",
+      "sha256": "7f28fb71af813dd20450ca22aafd77ca56b62f0a02b6c51a92d437505385e29c"
+    },
+    "R06": {
+      "path": "results/q10_release_recovery/R06/1/event.json",
+      "sha256": "f84e7bf531245e459ca424d42f7342404c34880807c5a1968ba46ed32dd6e747"
+    }
+  },
+  "physics_and_service_specification": {
+    "conservation_equations": {
+      "per_cell_stock": "Delta_stock_i = inflow_i - outflow_i (veh, m^2 footprint)",
+      "network_internal_cancellation": "Sum_i (internal_inflow_i - internal_outflow_i) = 0",
+      "external_ledger": "offered = completed + on_road + pending (vehicles, persons, freight units separately tracked; residual == 0)"
+    },
+    "cfl_substep_derivation": {
+      "formula": "dt_cfl = dt_outer * 2^(-m) with smallest m in 0..=12 such that dt_cfl * v_char < min_cell_len_m",
+      "characteristic_speed": "v_char = max(max_free_speed_mps, wave_speed_mps)",
+      "external_vs_internal_distinction": "For min_len=14.5 m, v_char=15 m/s, external grids {10, 5, 2.5, 1.25} s ALL collapse to dt_cfl = 0.625 s (m=4,3,2,1). Comparing identical internal dt_cfl verifies reporting-slab invariance ONLY and MUST NOT be used to infer empirical PDE convergence order; convergence order requires distinct dt_cfl_fine < dt_cfl_coarse (e.g. 0.625 s vs 0.3125 s)."
+    },
+    "fifteen_pair_cfl_matrix": {
+      "grids_s": [10.0, 5.0, 2.5, 1.25],
+      "adjacent_pairs_per_run": 3,
+      "runs": [
+        "3 non-coastal cities x 8h = 9 pairs",
+        "coastal city 12h = 3 pairs",
+        "coastal city 24h = 3 pairs"
+      ],
+      "total_pairs": 15,
+      "hard_invariants": {
+        "fifo_violations": 0,
+        "negative_stock_violations": 0,
+        "conservation_violations": 0,
+        "retain_all_existing_refinement_tolerances": true
+      }
+    },
+    "service_2x2_factorial": {
+      "factors": {
+        "right_of_way": ["mixed", "dedicated"],
+        "closure_regime": ["no_closure", "s65_197_07_10_closure"]
+      },
+      "capacity_distinction": "transit_row=dedicated adds dedicated bus-only right-of-way cells (separate from reallocating existing mixed lanes) and MUST be reported explicitly alongside dedicated_closed ablation.",
+      "grids_s": [1.25, 0.625],
+      "transit_passenger_denominator": 30020,
+      "dedicated_targets": {
+        "unreachable": 0,
+        "deadlock": 0,
+        "ledger_residual": 0,
+        "completion_rate_min": 0.985,
+        "stranded_rate_max": 0.005,
+        "report_delta_vs_100pct": true
+      },
+      "failed_control_preservation": "mixed + s65_197_closure failure/degradation controls are preserved in C07 receipts without substitution."
+    }
+  },
+  "tools": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "commands": [
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked -j3 -p metroflow-control --test q10_theory_suite",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "identical_dt_cfl_blocks_pde_order": {
+      "expected": false,
+      "measured": false,
+      "unit": "bool (allows_pde_order)",
+      "tolerance": "exact"
+    },
+    "distinct_dt_cfl_allows_pde_order": {
+      "expected": true,
+      "measured": true,
+      "unit": "bool (allows_pde_order)",
+      "tolerance": "exact"
+    },
+    "unit_tests_passed": {
+      "expected": 10,
+      "measured": 10,
+      "unit": "tests",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "r08_dyadic_dt_cfl({10, 5, 2.5, 1.25}, 14.5, 15.0) all return 0.625 s; r08_allows_pde_order_inference(0.625, 0.625) returns false.",
+  "diff_identifier": "R08-physics-cfl-and-service-factorial-spec",
+  "resources": {
+    "test_wall_s": 4.0
+  },
+  "residual_risks": [
+    "C07 must record the exact internal dt_cfl distribution for every city and grid in the 15-pair matrix so reporting-slab invariance is never conflated with PDE order."
+  ]
+}

@@ -970,3 +970,40 @@ pub fn r07_route_scratch_bytes_per_thread(n_cells: usize, max_frontier_entries: 
     // Per-thread reusable arrays: dist (8B) + seen (4B) + stamp/latest (8B) + pred (4B) + frontier (32B/entry)
     n_cells * 24 + max_frontier_entries * 32
 }
+
+/// R08 exact dyadic CFL internal substep formula matching `v1_qim_engine.rs::dt_cfl()`.
+pub fn r08_dyadic_dt_cfl(outer_dt: f64, min_len_m: f64, v_char_mps: f64) -> (f64, u32) {
+    let mut sub = outer_dt;
+    let mut m = 0u32;
+    if min_len_m.is_finite() && min_len_m > 0.0 && v_char_mps.is_finite() && v_char_mps > 0.0 {
+        while sub * v_char_mps >= min_len_m && m < 12 {
+            sub *= 0.5;
+            m += 1;
+        }
+    }
+    (sub, m)
+}
+
+/// R08 guard against invalid PDE convergence-order inference: empirical order `p` is ONLY
+/// admissible when the internal effective step actually refined (`dt_cfl_fine < dt_cfl_coarse`).
+pub fn r08_allows_pde_order_inference(dt_cfl_coarse: f64, dt_cfl_fine: f64) -> bool {
+    dt_cfl_coarse.is_finite() && dt_cfl_fine.is_finite() && dt_cfl_fine < dt_cfl_coarse - 1e-12
+}
+
+/// R08 network stock & ledger conservation check:
+/// per-cell `delta_stock == inflow - outflow` and network-wide internal transfers cancel so
+/// `offered == completed + on_road + pending` (residual == 0 within `eps`).
+pub fn r08_check_conservation(
+    cell_deltas: &[(f64, f64, f64)], // `(delta_stock, inflow, outflow)`
+    offered: f64,
+    completed: f64,
+    on_road: f64,
+    pending: f64,
+    eps: f64,
+) -> bool {
+    let cells_ok = cell_deltas
+        .iter()
+        .all(|&(ds, inf, out)| (ds - (inf - out)).abs() <= eps);
+    let ledger_ok = (offered - (completed + on_road + pending)).abs() <= eps;
+    cells_ok && ledger_ok
+}
