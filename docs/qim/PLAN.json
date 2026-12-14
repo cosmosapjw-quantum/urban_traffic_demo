@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "plan_id": "METROFLOW-QIM-KW-PRIMARY",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "basis_commit": "174cffac10ac83b1ddcb0551d2b33ba12d190d61",
   "theory_commit": "d36adbb73663fe1073a7dbc74996563fa4dcb839",
   "scientific_authority": "docs/qim/RESEARCH_SSOT_KO.md",
@@ -81,7 +81,7 @@
   },
   "checkpoint_s": 28800,
   "acceptance_status": "FAILED",
-  "release_accepted": true,
+  "release_accepted": false,
   "automatic_restart": false,
   "nodes": [
     {
@@ -128,10 +128,14 @@
   "q05_prior_plan_sha256": "04a16989966b0f736a42d308666d4e2237a386868fbca7c3042724aecfe6e04f",
   "q05_evidence": "artifacts/q05_integration_20261205/Q05_GATE.json",
   "q05_evidence_sha256": "acec8e05610b44b623b2a6ff3d1c5de06841e4c0b55e82852615c4f67ef70c94",
-  "production_release_status": "APPROVED",
+  "production_release_status": "CANDIDATE_READY",
   "q04_archive_policy": "repo_self_contained_retained_chain_v1_5",
   "q09_prior_plan": "artifacts/q09_production_release_20261213/PLAN_1_4.json",
   "q09_prior_plan_sha256": "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c",
   "q09_evidence": "artifacts/q09_production_release_20261213/Q09_PRODUCTION_RELEASE_GATE.json",
-  "q09_evidence_sha256": "059e3e98b753b8f4704f4fb9d3ec4ac7eecf3f08ed668969b0dd2c20b69ac840"
+  "q09_evidence_sha256": "059e3e98b753b8f4704f4fb9d3ec4ac7eecf3f08ed668969b0dd2c20b69ac840",
+  "q10_prior_plan": "artifacts/q10_release_recovery_20261214/PLAN_1_5_0.json",
+  "q10_prior_plan_sha256": "64da13b08f7a59edb1c1b57e1f5cd916435c9bf7773e42cb350ee99ca0918220",
+  "q10_evidence": "artifacts/q10_release_recovery_20261214/Q10_RELEASE_GATE.json",
+  "q10_evidence_sha256": "1864bea418646a52cfd8ffefea694af69d3f1a5a0357a839ab51b2f2854a8d85"
 }

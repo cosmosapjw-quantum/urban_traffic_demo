@@ -52,7 +52,7 @@ fn path(s: &str) -> bool {
 }
 fn verify(v: &Value, m: &str) -> Result<()> {
     let active_plan = root().join("docs/qim/PLAN.json");
-    let plan = if read_json(&active_plan)?["version"] == "1.5.0" {
+    let plan = if matches!(read_json(&active_plan)?["version"].as_str(), Some("1.5.0" | "1.5.1")) {
         root().join("artifacts/q09_production_release_20261213/PLAN_1_4.json")
     } else {
         active_plan

@@ -28,7 +28,7 @@ fn write_json(path: &Path, val: &Value) -> Result<()> {
 fn emit_validate(root: &Path, out_root: &Path) -> Result<()> {
     let plan_p = if read_json(&root.join("docs/qim/PLAN.json"))
         .ok()
-        .is_some_and(|v| v["version"] == "1.5.0")
+        .is_some_and(|v| matches!(v["version"].as_str(), Some("1.5.0" | "1.5.1")))
     {
         root.join("artifacts/q09_production_release_20261213/PLAN_1_4.json")
     } else {

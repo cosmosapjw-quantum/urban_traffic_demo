@@ -227,12 +227,12 @@ fn invariants(root: &Path, tax: &Value) -> Result<()> {
     let inv = &tax["protected_invariants"];
     let raw = bytes(&root.join(text(&inv["plan_json_path"])?))?;
     let active_plan = strict(&raw)?;
-    let plan = if active_plan["version"] == "1.5.0" {
+    let plan = if matches!(active_plan["version"].as_str(), Some("1.5.0" | "1.5.1")) {
         require(
             active_plan["acceptance_status"] == "FAILED"
                 && active_plan["q09_prior_plan"]
                     == "artifacts/q09_production_release_20261213/PLAN_1_4.json",
-            "promoted v1.5.0 plan missing retained PLAN_1_4 binding",
+            "promoted v1.5.x plan missing retained PLAN_1_4 binding",
         )?;
         let prior_raw = bytes(&root.join("artifacts/q09_production_release_20261213/PLAN_1_4.json"))?;
         require(

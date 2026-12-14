@@ -77,6 +77,17 @@ fn mirror_repo_for_v1_5(tag: &str) -> TempRepo {
     ] {
         copy_tree(&root.join(dir), &dst.join(dir));
     }
+    // Preserve pinned v1.5.0 baseline reproduction when active PLAN.json has advanced to v1.5.1.
+    let retained_1_5 = root.join("artifacts/q10_release_recovery_20261214/PLAN_1_5_0.json");
+    if retained_1_5.is_file()
+        && read_json(&root.join("docs/qim/PLAN.json"))
+            .ok()
+            .is_some_and(|v| v["version"] != "1.5.0")
+    {
+        let target = dst.join("docs/qim/PLAN.json");
+        let _ = fs::remove_file(&target);
+        fs::copy(&retained_1_5, &target).expect("restore retained PLAN_1_5_0.json for v1.5.0 gate test");
+    }
     TempRepo(dst)
 }
 

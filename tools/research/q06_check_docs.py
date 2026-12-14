@@ -290,7 +290,7 @@ def verify_repo(wt: Path) -> dict[str, object]:
     # 6. Governance PLAN.json immutability check
     plan = json.loads((wt / "docs/qim/PLAN.json").read_text(encoding="utf-8"))
     assert plan["acceptance_status"] == "FAILED"
-    if plan.get("version") == "1.5.0":
+    if plan.get("version") in ("1.5.0", "1.5.1"):
         prior_1_4 = wt / "artifacts/q09_production_release_20261213/PLAN_1_4.json"
         assert sha256_file(prior_1_4) == "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c"
         prior_plan = json.loads(prior_1_4.read_text(encoding="utf-8"))
