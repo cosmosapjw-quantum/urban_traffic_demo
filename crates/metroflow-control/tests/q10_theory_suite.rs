@@ -304,3 +304,45 @@ fn r08_dyadic_cfl_identical_internal_step_blocks_pde_order_inference() {
     assert!(r08_check_conservation(&[(2.0, 5.0, 3.0), (-1.0, 3.0, 4.0)], 5.0, 4.0, 1.0, 0.0, 1e-12));
     assert!(!r08_check_conservation(&[(2.5, 5.0, 3.0)], 5.0, 4.0, 1.0, 0.0, 1e-12));
 }
+
+#[test]
+fn r09_estimand_ci_binding_rejects_q09_mislabel_and_seed_permutation_invariant() {
+    use metroflow_control::q10_theory::{r09_town_clustered_log_ratio_ci95, BoundMorphEstimand};
+    // NEGATIVE: Q09 mislabeled 1.1723 (block_elongation_ratio_v21) with [0.5440, 0.7683] (w1_log_ratio CI95) -> REJECTED!
+    let bad_mislabel = BoundMorphEstimand {
+        estimand_id: "block_elongation_ratio_v21".into(),
+        unit: "ratio".into(),
+        n_towns: 24,
+        n_seeds_per_town: 2,
+        point_estimate: 1.172299284114999,
+        ci95_estimand_id: "paired_v21_vs_v20_elong_w1_log_ratio".into(),
+        ci95: Some((0.5440162160014388, 0.7682715739423621)),
+    };
+    assert!(bad_mislabel.validate().is_err());
+
+    // NEGATIVE: Even if someone fakes the label ID, 1.1723 lies outside [0.5440, 0.7683] -> REJECTED!
+    let bad_outside = BoundMorphEstimand {
+        ci95_estimand_id: "block_elongation_ratio_v21".into(),
+        ..bad_mislabel
+    };
+    assert!(bad_outside.validate().is_err());
+
+    // POSITIVE: Correct binding of 0.6406 to [0.5440, 0.7683] -> ACCEPTED!
+    let good = BoundMorphEstimand {
+        estimand_id: "paired_v21_vs_v20_elong_w1_log_ratio".into(),
+        unit: "ratio_of_w1_log".into(),
+        n_towns: 24,
+        n_seeds_per_town: 2,
+        point_estimate: 0.6406116132176418,
+        ci95_estimand_id: "paired_v21_vs_v20_elong_w1_log_ratio".into(),
+        ci95: Some((0.5440162160014388, 0.7682715739423621)),
+    };
+    good.validate().unwrap();
+
+    // Seed permutation invariance: swapping seed0 and seed1 inside towns yields bit-identical point & CI95.
+    let towns = vec![(-0.5, -0.3), (-0.4, -0.6), (-0.2, -0.45), (-0.55, -0.35)];
+    let swapped: Vec<(f64, f64)> = towns.iter().map(|&(a, b)| (b, a)).collect();
+    let r1 = r09_town_clustered_log_ratio_ci95(&towns, 1000, 20261214).unwrap();
+    let r2 = r09_town_clustered_log_ratio_ci95(&swapped, 1000, 20261214).unwrap();
+    assert_eq!(r1, r2);
+}

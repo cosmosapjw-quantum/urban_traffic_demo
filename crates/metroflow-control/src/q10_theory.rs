@@ -1007,3 +1007,80 @@ pub fn r08_check_conservation(
     let ledger_ok = (offered - (completed + on_road + pending)).abs() <= eps;
     cells_ok && ledger_ok
 }
+
+/// R09 typed estimand binding: binds a point estimate strictly to its OWN matched
+/// town-clustered CI95 (`ci95_lo <= point <= ci95_hi` when symmetric/contained, exact
+/// estimand ID match, and town-cluster count `n_towns < n_realizations`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct BoundMorphEstimand {
+    pub estimand_id: String,
+    pub unit: String,
+    pub n_towns: usize,
+    pub n_seeds_per_town: usize,
+    pub point_estimate: f64,
+    pub ci95_estimand_id: String,
+    pub ci95: Option<(f64, f64)>,
+}
+
+impl BoundMorphEstimand {
+    pub fn validate(&self) -> Result<()> {
+        require(!self.estimand_id.is_empty(), "empty estimand_id")?;
+        require(self.n_towns > 0 && self.n_seeds_per_town >= 2, "invalid town-cluster design")?;
+        require(self.point_estimate.is_finite(), "non-finite point_estimate")?;
+        if let Some((lo, hi)) = self.ci95 {
+            require(
+                self.ci95_estimand_id == self.estimand_id,
+                &format!(
+                    "estimand/CI mismatch: point is '{}' but CI95 belongs to '{}'",
+                    self.estimand_id, self.ci95_estimand_id
+                ),
+            )?;
+            require(lo.is_finite() && hi.is_finite() && lo <= hi, "invalid CI95 bounds")?;
+            require(
+                lo <= self.point_estimate + 1e-12 && self.point_estimate <= hi + 1e-12,
+                &format!(
+                    "point_estimate {} lies outside its own CI95 [{lo}, {hi}]",
+                    self.point_estimate
+                ),
+            )?;
+        }
+        Ok(())
+    }
+}
+
+/// Deterministic town-clustered paired geometric-mean ratio bootstrap CI95 (`M` towns,
+/// collapsing each town's seeds to its town-mean log-ratio before resampling towns).
+/// Invariant to permuting seed order within any town.
+pub fn r09_town_clustered_log_ratio_ci95(
+    town_seed_pairs: &[(f64, f64)], // per town: `(seed0_log_diff, seed1_log_diff)`
+    n_boot: usize,
+    seed: u64,
+) -> Result<(f64, (f64, f64))> {
+    require(!town_seed_pairs.is_empty() && n_boot >= 100, "invalid bootstrap inputs")?;
+    let town_means: Vec<f64> = town_seed_pairs
+        .iter()
+        .map(|&(a, b)| 0.5 * (a + b))
+        .collect();
+    let m = town_means.len();
+    let point = (town_means.iter().sum::<f64>() / m as f64).exp();
+    let mut state = seed ^ 0x9e37_79b9_7f4a_7c15;
+    let mut next_u64 = || {
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        state
+    };
+    let mut draws = Vec::with_capacity(n_boot);
+    for _ in 0..n_boot {
+        let mut s = 0.0;
+        for _ in 0..m {
+            let idx = (next_u64() as usize) % m;
+            s += town_means[idx];
+        }
+        draws.push((s / m as f64).exp());
+    }
+    draws.sort_by(f64::total_cmp);
+    let lo = draws[((0.025 * (n_boot as f64)).floor() as usize).min(n_boot - 1)];
+    let hi = draws[((0.975 * (n_boot as f64)).ceil() as usize).min(n_boot - 1)];
+    Ok((point, (lo, hi)))
+}
