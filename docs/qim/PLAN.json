@@ -81,7 +81,7 @@
   },
   "checkpoint_s": 28800,
   "acceptance_status": "FAILED",
-  "release_accepted": false,
+  "release_accepted": true,
   "automatic_restart": false,
   "nodes": [
     {
@@ -128,7 +128,7 @@
   "q05_prior_plan_sha256": "04a16989966b0f736a42d308666d4e2237a386868fbca7c3042724aecfe6e04f",
   "q05_evidence": "artifacts/q05_integration_20261205/Q05_GATE.json",
   "q05_evidence_sha256": "acec8e05610b44b623b2a6ff3d1c5de06841e4c0b55e82852615c4f67ef70c94",
-  "production_release_status": "CANDIDATE_READY",
+  "production_release_status": "APPROVED",
   "q04_archive_policy": "repo_self_contained_retained_chain_v1_5",
   "q09_prior_plan": "artifacts/q09_production_release_20261213/PLAN_1_4.json",
   "q09_prior_plan_sha256": "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c",
@@ -137,5 +137,5 @@
   "q10_prior_plan": "artifacts/q10_release_recovery_20261214/PLAN_1_5_0.json",
   "q10_prior_plan_sha256": "64da13b08f7a59edb1c1b57e1f5cd916435c9bf7773e42cb350ee99ca0918220",
   "q10_evidence": "artifacts/q10_release_recovery_20261214/Q10_RELEASE_GATE.json",
-  "q10_evidence_sha256": "b3c4ad09f4f382b5d84ecda5d2a0b74ce52fc1daf3569df7ab688f4a1ba0b296"
+  "q10_evidence_sha256": "2cd62547b33ac4d27b72eda9f4746f1c03dfad681ddaee5cd03a31d3a7a2a61e"
 }

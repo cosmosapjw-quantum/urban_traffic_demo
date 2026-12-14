@@ -1,8 +1,8 @@
 {
   "schema": "metroflow_q10_release_gate_v1",
   "version": "1.5.1",
-  "production_release_status": "CANDIDATE_READY",
-  "release_accepted": false,
+  "production_release_status": "APPROVED",
+  "release_accepted": true,
   "prior_plan": "artifacts/q10_release_recovery_20261214/PLAN_1_5_0.json",
   "prior_plan_sha256": "64da13b08f7a59edb1c1b57e1f5cd916435c9bf7773e42cb350ee99ca0918220",
   "verification_contract": "artifacts/q10_release_recovery_20261214/Q10_VERIFICATION_CONTRACT.json",
@@ -202,6 +202,28 @@
       "verified_tests_count": 4,
       "summary": "BoundMorphEstimand enforces estimand_id == ci95_estimand_id, separating gridiron barycentre elongation 1.1723 from both R09 10,000-draw seed-20261214 geometric-mean ratio 0.6319 CI95 [0.5239, 0.7847] and retained Q09 arithmetic ratio 0.6406 CI95 [0.5440, 0.7683].",
       "contract_witness_id": "W5_MORPHOLOGY_CI95_MISLABELING_AND_LOTO_LEAKAGE"
+    }
+  },
+  "release_manifest": {
+    "path": "artifacts/q10_release_recovery_20261214/Q10_RELEASE_MANIFEST.json",
+    "sha256": "7ff9c072b8cc96ddf210e1c985db4617131b0fbd753c23e146aab3b90d0c7fb1"
+  },
+  "approval_evidence": {
+    "C10": {
+      "path": "results/q10_release_recovery/C10/2/gate.json",
+      "sha256": "e721217ad9d44a0fff0735e6f924f1d58f5203c793c8d80b0044f3a154fa82d1"
+    },
+    "V01": {
+      "path": "results/q10_release_recovery/V01/3/cleanroom.json",
+      "sha256": "d5c2ce80cdb7deb0401b3704f9c93e9641e5be85ddc98f61eb0411e628ed030e"
+    },
+    "V02": {
+      "path": "results/q10_release_recovery/V02/2/audit.json",
+      "sha256": "05ef6336fe72c44830250f2d393241255538ff7e11af015ba1f3091aaebdf044"
+    },
+    "V03": {
+      "path": "results/q10_release_recovery/V03/1/candidate.json",
+      "sha256": "52c9017b2dec8e7d540d89b4e0ede498d7fae73978bad4114680dba389582261"
     }
   }
 }

@@ -1,0 +1,177 @@
+{
+  "schema": "metroflow.q10.release_manifest.v1",
+  "target_version": "1.5.1",
+  "tag_candidate": "v1.5.1",
+  "input_commit": "8ff1782aaf42596004b4371dbf76aba3b6e9918a",
+  "preserved_legacy_tag": {
+    "tag": "v1.5.0",
+    "tag_object_sha": "aefd9ffea3604259f47d0d2cedca5b231deab561",
+    "peeled_commit_sha": "01c80b432344f94209daaa198bb1eb007839fc7f",
+    "plan_snapshot": "artifacts/q10_release_recovery_20261214/PLAN_1_5_0.json",
+    "plan_snapshot_sha256": "64da13b08f7a59edb1c1b57e1f5cd916435c9bf7773e42cb350ee99ca0918220"
+  },
+  "toolchain": {
+    "rust_toolchain_toml": "channel = \"stable\"",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "lean": "Lean 4.36.0",
+    "python_frontend": "Python 3.12 stdlib only (python3 -S, 0 scientific imports)"
+  },
+  "protected_pins": {
+    "q09_gate_rs_sha256": "a9b607b04107460d70d663acd35ad97d1abcf3b71070843e2cdd3d46f066c82c",
+    "atlas_fabric_rs_sha256": "82513ff8393b8037084da21f2007b2e2a4dc7fc492d40aefe179e10fc0266f18",
+    "atlas_grow_rs_sha256": "caa5b64695ce1d962a62d4211223cb3d5fd9f0fd0c9ee664fbcf605a79f40453",
+    "q09_theorems_lean_sha256": "48dcef043160d049c36d8dc9fe12797b510e5d32903d660589f7337242b14405",
+    "q10_theorems_lean_sha256": "316660f55042ec90de558bfe54937b38344b4fbb8cfe80efb457f0c644fcbed5",
+    "verification_contract_sha256": "e97dfe8411593312357a895d5abb0c1a318b26851187320a57875e9f896eb15d"
+  },
+  "verified_node_receipts": {
+    "B00": {
+      "path": "results/q10_release_recovery/B00/1/baseline.json",
+      "sha256": "f39318dfb034013a574bf4aa27ef994f86e751fa760d85817b77af3ffe9b1159"
+    },
+    "B01": {
+      "path": "results/q10_release_recovery/B01/1/witness.json",
+      "sha256": "0ce9c7c0732060e3a0a558c2a24e2c09eeae89ee475d1cdf5281e9303d935a80"
+    },
+    "R01": {
+      "path": "results/q10_release_recovery/R01/1/domain.json",
+      "sha256": "7f28fb71af813dd20450ca22aafd77ca56b62f0a02b6c51a92d437505385e29c"
+    },
+    "R02": {
+      "path": "results/q10_release_recovery/R02/1/fifo.json",
+      "sha256": "2c349d416ee20b376062484507d0b634c2d78d78e14b7c7f814f55766b4f728e"
+    },
+    "R03": {
+      "path": "results/q10_release_recovery/R03/1/bounds.json",
+      "sha256": "f2742785636401b04c96bd0549594313df1c2410d062b2df26323d3521a6fa60"
+    },
+    "R04": {
+      "path": "results/q10_release_recovery/R04/1/decision.json",
+      "sha256": "174434b9897033366aac05203bcc48976da4bf1c04b5555473f00ce2f0f840b4"
+    },
+    "R05": {
+      "path": "results/q10_release_recovery/R05/1/rounding.json",
+      "sha256": "dc818b8eb210f90f21d0e9271aea4b1628a9412d9140368b935e9e1c458bb530"
+    },
+    "R06": {
+      "path": "results/q10_release_recovery/R06/1/event.json",
+      "sha256": "f84e7bf531245e459ca424d42f7342404c34880807c5a1968ba46ed32dd6e747"
+    },
+    "R07": {
+      "path": "results/q10_release_recovery/R07/1/budget.json",
+      "sha256": "f37031a81667d8c9503a9d550b361be95f6e18458a14b10378ae401272fedb7d"
+    },
+    "R08": {
+      "path": "results/q10_release_recovery/R08/1/physics.json",
+      "sha256": "848e34196df982139c5c38e9b1bf69de99e4675e698051e8f9bfac9b84924d6d"
+    },
+    "R09": {
+      "path": "results/q10_release_recovery/R09/1/shape.json",
+      "sha256": "d67d5b766c3170b3c2dec58cde9693db511dd311d44507ac608689eb4bf3823e"
+    },
+    "R10": {
+      "path": "results/q10_release_recovery/R10/1/spec.json",
+      "sha256": "5b616871d7af9022dedbf54c89cd016ee7fb3c6f5c1a709c7603867c69d7ddc9"
+    },
+    "C01": {
+      "path": "results/q10_release_recovery/C01/1/oracle.json",
+      "sha256": "7a32c387a852c836f053cb42661c86d2f5069930d792ddc6ba2d1f528fd48041"
+    },
+    "C02": {
+      "path": "results/q10_release_recovery/C02/2/solver.json",
+      "sha256": "5e33113957b93aed996ef290db7fdaa710f83ceb5ff6c1fda6aa7bfe3529c969"
+    },
+    "C03": {
+      "path": "results/q10_release_recovery/C03/1/counts.json",
+      "sha256": "946ec6fb2f5f152c97bbdf8d69849f1dd149fc5dcd80c2e854e3d04d20bfea93"
+    },
+    "C04": {
+      "path": "results/q10_release_recovery/C04/1/skip.json",
+      "sha256": "17a940b6bfc5aa80a28cbb69e19b98bd427d13e0389d3a3c0ec04e4d698b5c34"
+    },
+    "C05_CSV": {
+      "path": "results/q10_release_recovery/C05/3/timing.csv",
+      "sha256": "8e163a8014b924afffb51f287e2c59e4f7115bc73bd908dc1a4cb51a17340f6c"
+    },
+    "C05": {
+      "path": "results/q10_release_recovery/C05/3/timing.json",
+      "sha256": "4033b024dd4d41e12dfc748bb49ff88be84649f847e70174ba77a9aabdcc449b"
+    },
+    "C06": {
+      "path": "results/q10_release_recovery/C06/2/policy.json",
+      "sha256": "8fa6651fdb0012eddeae663ab8bfd3c31d24a6825eb8e3ee467a641c1b6f781c"
+    },
+    "C07": {
+      "path": "results/q10_release_recovery/C07/2/matrix.json",
+      "sha256": "78e97c17ed6ec4f036a0fb42fe216e4108d7aaafbbba456b44756df0cd1be0a6"
+    },
+    "C08": {
+      "path": "results/q10_release_recovery/C08/2/loto.json",
+      "sha256": "7af72bd58b2efeaf45358785a637bc44d5f3f5b11f3863b0f80750a120c64550"
+    },
+    "C09": {
+      "path": "results/q10_release_recovery/C09/2/combined.json",
+      "sha256": "60679515afd82b8dd0d616319ed39a954cc4531d0ff95a2e98761903dcdac3e6"
+    },
+    "C10": {
+      "path": "results/q10_release_recovery/C10/2/gate.json",
+      "sha256": "e721217ad9d44a0fff0735e6f924f1d58f5203c793c8d80b0044f3a154fa82d1"
+    },
+    "V01": {
+      "path": "results/q10_release_recovery/V01/3/cleanroom.json",
+      "sha256": "d5c2ce80cdb7deb0401b3704f9c93e9641e5be85ddc98f61eb0411e628ed030e"
+    },
+    "V02": {
+      "path": "results/q10_release_recovery/V02/2/audit.json",
+      "sha256": "05ef6336fe72c44830250f2d393241255538ff7e11af015ba1f3091aaebdf044"
+    }
+  },
+  "preserved_failure_and_superseded_receipts": {
+    "C05_attempt2_ntfs_stall_failed": {
+      "path": "results/q10_release_recovery/C05/2/timing.json",
+      "sha256": "8f6b061c68d0cc05ee7076425d7d4f474a0646912119d7c05321cc7b3a44006c"
+    },
+    "V01_attempt1_pyo3_cfg_failed": {
+      "path": "results/q10_release_recovery/V01/1/cleanroom.json",
+      "sha256": "25fcf47d8a1cacc0324219f800483629cfeea610306f2cd41d4cd37352ea6108"
+    },
+    "V02_round1_adversarial_failed": {
+      "path": "results/q10_release_recovery/V02/1/audit.json",
+      "sha256": "9f092908c62ff79e4694d3ef0e1b2a1922b78de04b16609712a6b332c1f7a8d3"
+    }
+  },
+  "data_and_checkpoint_compatibility": {
+    "manifest_schema": "metroflow_native_declaration_v1 (backward compatible)",
+    "checkpoint_formats": [
+      "QIMSTAT4",
+      "QIMSTAT5"
+    ],
+    "cli_modes_supported": [
+      "default (kinematic-wave;admit=offer;wait_clock=offer;transfers=live)",
+      "cfl=dyadic",
+      "route_spillback=causal",
+      "transit_row=dedicated",
+      "transit_row=dedicated_closed",
+      "combined (cfl=dyadic + route_spillback=causal + transit_row=dedicated)"
+    ]
+  },
+  "scientific_scope_and_limits": [
+    "100,000-agent synthetic city and 109-town LOTO morphology validation do not establish empirical validity for uncalibrated real-world cities.",
+    "Historical initial 8h acceptance failure (FAILED) and scoped revision (VERIFIED_SCOPED) remain preserved verbatim.",
+    "R04 policy comparisons report interval dominance honestly (PROVEN_REDUCTION vs uncontrolled, INCONCLUSIVE vs fixed)."
+  ],
+  "rollback_procedure": {
+    "target_tag": "v1.5.0",
+    "target_commit": "01c80b432344f94209daaa198bb1eb007839fc7f",
+    "steps": [
+      "git checkout v1.5.0 (or restore verified git bundle from external release backup)",
+      "Verify PLAN_1_5_0.json SHA-256 64da13b08f7a59edb1c1b57e1f5cd916435c9bf7773e42cb350ee99ca0918220",
+      "Rebuild CLI and PyO3 frontend via cargo build --offline --locked --release"
+    ]
+  },
+  "assurance_byte_budget": {
+    "q10_markdown_bytes": 36677,
+    "q10_rust_and_lean_bytes": 495430,
+    "ratio": 0.074
+  }
+}
