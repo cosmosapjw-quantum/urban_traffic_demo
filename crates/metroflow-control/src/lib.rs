@@ -62,3 +62,4 @@ pub mod qim_grid;
 pub mod qim_physics_audit;
 pub mod q10_theory;
 pub mod q10_tdsp;
+pub mod q10_perf_verify;
