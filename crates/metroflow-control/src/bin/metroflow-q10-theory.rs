@@ -25,6 +25,10 @@ fn run() -> Result<()> {
             let r = raw_root.ok_or("r02 requires <raw_root>")?;
             q10_theory::audit_r02_fifo(&r)?
         }
+        "r03" => {
+            let r = raw_root.ok_or("r03 requires <raw_root>")?;
+            q10_theory::audit_r03_bounds(&r)?
+        }
         other => return Err(format!("unknown theory command: {other}")),
     };
     println!(

@@ -6,3 +6,7 @@ import MetroflowQim.Q10Theorems
 #print axioms MetroflowQimQ10.q10_r02_minimal_59_60_merge_witness
 #print axioms MetroflowQimQ10.q10_r02_fixed_point_closure_open_monotone
 #print axioms MetroflowQimQ10.q10_r02_entry_exit_closure_fifo_monotone
+#print axioms MetroflowQimQ10.q10_r03_fifo_lower_envelope_sound
+#print axioms MetroflowQimQ10.q10_r03_frontier_sound_bound
+#print axioms MetroflowQimQ10.q10_r03_positive_step_walk_length_bound
+#print axioms MetroflowQimQ10.q10_r03_backward_supremum_pruning_sound

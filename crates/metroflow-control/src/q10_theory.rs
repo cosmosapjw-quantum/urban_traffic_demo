@@ -489,3 +489,150 @@ pub fn audit_r02_fifo(raw_root: &Path) -> Result<Value> {
         }
     }))
 }
+
+/// Reverse free-flow shortest-path remaining travel time `h_free(u)` AFTER exiting cell `u`
+/// (so `h_free(target) = 0`, preventing double-counting of `start` or `target`).
+pub fn reverse_h_free(g: &ExPostGraph, target: usize) -> Vec<f64> {
+    use std::cmp::Reverse;
+    use std::collections::BinaryHeap;
+    let mut rev: Vec<Vec<u32>> = vec![Vec::new(); g.n_cells];
+    for (u, row) in g.succ.iter().enumerate() {
+        for &v in row {
+            rev[v as usize].push(u as u32);
+        }
+    }
+    let mut h = vec![f64::INFINITY; g.n_cells];
+    let mut heap: BinaryHeap<Reverse<(u64, u32)>> = BinaryHeap::new();
+    h[target] = 0.0;
+    heap.push(Reverse((0.0_f64.to_bits(), target as u32)));
+    while let Some(Reverse((bits, v))) = heap.pop() {
+        let v = v as usize;
+        let dv = f64::from_bits(bits);
+        if dv > h[v] {
+            continue;
+        }
+        let step = g.car_free[v] + dv;
+        for &u_u32 in &rev[v] {
+            let u = u_u32 as usize;
+            if step < h[u] {
+                h[u] = step;
+                heap.push(Reverse((step.to_bits(), u_u32)));
+            }
+        }
+    }
+    h
+}
+
+/// Pointwise FIFO lower envelope `E_c(t) = inf_{tau >= t} through(c, tau)` represented by
+/// per-bin suffix minima of `through(c, 60*b)` (plus `+-1 ULP` boundary guard).
+pub struct FifoLowerEnvelope {
+    /// For each cell `c`, `suffix_min[c][b] = min_{b' >= b} through(c, 60 * b')` (only for delayed cells; empty => FIFO).
+    pub suffix_min: Vec<Vec<f64>>,
+}
+
+impl FifoLowerEnvelope {
+    pub fn build(g: &ExPostGraph) -> Self {
+        let mut suffix_min = vec![Vec::new(); g.n_cells];
+        for c in 0..g.n_cells {
+            let mut has_drop = false;
+            let mut prev = g.bin_delays[0].get(&(c as u32)).copied().unwrap_or(0.0);
+            for b in 1..N_BINS {
+                let d = g.bin_delays[b].get(&(c as u32)).copied().unwrap_or(0.0);
+                if d < prev {
+                    has_drop = true;
+                    break;
+                }
+                prev = d;
+            }
+            if !has_drop {
+                continue;
+            }
+            let mut suf = vec![f64::INFINITY; N_BINS];
+            // Bin 1439 extends to +inf; minimum on [60*b, +inf) is achieved either at `t` itself or at a future bin start `60*b'`.
+            let mut run = f64::INFINITY;
+            for b in (0..N_BINS).rev() {
+                let tb = (b as f64) * BIN_WIDTH_S;
+                let v = g.through(c, tb);
+                if v < run {
+                    run = v;
+                }
+                suf[b] = run;
+            }
+            suffix_min[c] = suf;
+        }
+        Self { suffix_min }
+    }
+
+    /// Evaluates sound monotone lower envelope `E_c(t) <= through(c, t)` with `+-1 ULP`
+    /// guard across 60 s bin boundaries.
+    pub fn eval(&self, g: &ExPostGraph, c: usize, t: f64) -> f64 {
+        let cur = g.through(c, t);
+        let suf = &self.suffix_min[c];
+        if suf.is_empty() {
+            return cur;
+        }
+        // Check bin of `t` and next bin (+-1 ULP guard against rounding onto 60*k boundary).
+        let t_hi = if t.is_finite() { f64::from_bits(t.to_bits().saturating_add(1)) } else { t };
+        let b_lo = bin_index_clamped(t);
+        let b_hi = bin_index_clamped(t_hi);
+        let mut lb = cur;
+        if b_lo + 1 < N_BINS {
+            lb = lb.min(suf[b_lo + 1]);
+        }
+        if b_hi < N_BINS && b_hi > b_lo {
+            lb = lb.min(suf[b_hi]);
+        }
+        // Step down 1 ULP for strict floating-point soundness margin.
+        if lb > 0.0 && lb.is_finite() {
+            f64::from_bits(lb.to_bits() - 1)
+        } else {
+            lb
+        }
+    }
+}
+
+/// R03 empirical verification of reverse `h_free`, FIFO lower envelope, and walk-length cap
+/// on the flagship network (`spillback_enroute_on`).
+pub fn audit_r03_bounds(raw_root: &Path) -> Result<Value> {
+    let man = raw_root.join("input/connected/closure0.manifest.sparse.json");
+    let dir = raw_root.join("n04_route/runs/spillback_enroute_on/coarse");
+    let g = ExPostGraph::load(&man, &dir.join("link_traj.json"))?;
+    let t0 = std::time::Instant::now();
+    let env = FifoLowerEnvelope::build(&g);
+    let env_build_ms = t0.elapsed().as_secs_f64() * 1e3;
+
+    // Spot-check envelope soundness & monotonicity on cell 2750 across all 1440 bin starts and midpoints.
+    let mut sound_violations = 0usize;
+    let mut mono_violations = 0usize;
+    let mut prev_e = -f64::INFINITY;
+    for b in 0..N_BINS {
+        for off in [0.0_f64, 30.0, 59.999] {
+            let t = (b as f64) * BIN_WIDTH_S + off;
+            let e = env.eval(&g, 2750, t);
+            let actual = g.through(2750, t);
+            if e > actual {
+                sound_violations += 1;
+            }
+            if e + 1e-9 < prev_e {
+                mono_violations += 1;
+            }
+            prev_e = e;
+        }
+    }
+    let h_trip13 = reverse_h_free(&g, 2750);
+    let min_free = g.car_free.iter().copied().fold(f64::INFINITY, f64::min);
+    let walk_cap_at_1000s = (1000.0 / min_free).floor() as usize;
+    Ok(json!({
+        "envelope_build_ms": env_build_ms,
+        "envelope_cells_with_suffix_table": env.suffix_min.iter().filter(|v| !v.is_empty()).count(),
+        "cell_2750_envelope_samples": N_BINS * 3,
+        "cell_2750_sound_violations": sound_violations,
+        "cell_2750_monotonicity_violations": mono_violations,
+        "cell_2750_env_at_41339_s": env.eval(&g, 2750, 41_339.0),
+        "cell_2750_actual_at_41339_s": g.through(2750, 41_339.0),
+        "h_free_target_zero_check": h_trip13[2750],
+        "h_free_reachable_cells_to_2750": h_trip13.iter().filter(|x| x.is_finite()).count(),
+        "min_car_free_delta_s": min_free,
+        "walk_max_cells_for_U_1000s": walk_cap_at_1000s,
+    }))
+}

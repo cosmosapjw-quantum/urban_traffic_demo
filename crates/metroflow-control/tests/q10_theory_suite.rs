@@ -122,3 +122,35 @@ fn r02_minimal_59_60_merge_and_fifo_vs_non_fifo_detection() {
     assert_eq!(rep_fifo["non_fifo_cells"], 0);
     assert_eq!(rep_fifo["total_drop_boundaries"], 0);
 }
+
+#[test]
+fn r03_reverse_h_free_and_fifo_lower_envelope_soundness() {
+    use metroflow_control::q10_theory::{reverse_h_free, FifoLowerEnvelope};
+    // 0 -> 1 -> 2, free times 5, 10, 20; cell 2 has non-FIFO delay 100 in bin 0 -> 0 in bin 1.
+    let mut bd = vec![HashMap::new(); 1440];
+    bd[0].insert(2u32, 100.0);
+    let g = ExPostGraph {
+        n_cells: 3,
+        succ: vec![vec![1], vec![2], vec![]],
+        car_free: vec![5.0, 10.0, 20.0],
+        v_car: 10.0,
+        windows: vec![vec![]; 3],
+        bin_delays: bd,
+        n_turns: 2,
+        n_windows: 0,
+        n_delay_entries: 1,
+    };
+    let h = reverse_h_free(&g, 2);
+    // Excludes start/target double counting: h[2] = 0, h[1] = free[2] = 20, h[0] = free[1]+free[2] = 30.
+    assert_eq!(h[2], 0.0);
+    assert_eq!(h[1], 20.0);
+    assert_eq!(h[0], 30.0);
+
+    let env = FifoLowerEnvelope::build(&g);
+    let e59 = env.eval(&g, 2, 59.0);
+    let e60 = env.eval(&g, 2, 60.0);
+    assert!(e59 <= g.through(2, 59.0), "envelope must lower-bound through(59)");
+    assert!(e60 <= g.through(2, 60.0), "envelope must lower-bound through(60)");
+    assert!(e59 <= e60 + 1e-12, "envelope must be monotone: e59={e59} e60={e60}");
+    assert!(e59 <= 80.0, "envelope at 59s must see future bin-1 drop to 60+20=80s");
+}

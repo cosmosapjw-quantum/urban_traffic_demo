@@ -132,4 +132,64 @@ theorem q10_r02_entry_exit_closure_fifo_monotone (ws : List ClosureWin) (k : Nat
   have h1 := hm t1 t2 hle
   exact hm (closureIter ws k t1 + cost) (closureIter ws k t2 + cost) (by omega)
 
+/-! ## R03 — Search Bounds (FIFO Lower Envelope, Frontier Soundness, Walk Length Bound, Backward Pruning) -/
+
+/-- Pointwise FIFO lower envelope soundness: if `E_i` is FIFO-monotone and `E_i(t) ≤ A_i(t)`
+    for every cell `i` along a path, then the composed envelope arrival is `≤` the true arrival. -/
+theorem q10_r03_fifo_lower_envelope_sound
+    (pairs : List ((Int → Int) × (Int → Int)))
+    (hMono : ∀ p ∈ pairs, FifoArrival p.1)
+    (hLe   : ∀ p ∈ pairs, ∀ t : Int, p.1 t ≤ p.2 t) :
+    ∀ tE tA : Int, tE ≤ tA →
+      pathArrival (pairs.map Prod.fst) tE ≤ pathArrival (pairs.map Prod.snd) tA := by
+  induction pairs with
+  | nil =>
+      intro tE tA hle
+      exact hle
+  | cons p rest ih =>
+      intro tE tA hle
+      have hpMono : FifoArrival p.1 := hMono p (List.Mem.head _)
+      have hpLe   : ∀ t, p.1 t ≤ p.2 t := hLe p (List.Mem.head _)
+      have hStep  : p.1 tE ≤ p.2 tA := Int.le_trans (hpMono tE tA hle) (hpLe tA)
+      have hRestMono : ∀ q ∈ rest, FifoArrival q.1 := fun q hq => hMono q (List.Mem.tail _ hq)
+      have hRestLe   : ∀ q ∈ rest, ∀ t, q.1 t ≤ q.2 t := fun q hq => hLe q (List.Mem.tail _ hq)
+      exact ih hRestMono hRestLe (p.1 tE) (p.2 tA) hStep
+
+/-- Anytime frontier lower-bound soundness (including in-flight / aborted branches):
+    if `bStar ≤ U` (incumbent legal path) and either `U ≤ bStar` or some branch in frontier `F`
+    (whose minimum admissible `f = g + h` is `minF`) satisfies `minF ≤ bStar`, then
+    `min U minF ≤ bStar ≤ U`. -/
+theorem q10_r03_frontier_sound_bound
+    (bStar U minF : Int)
+    (hIncumbent : bStar ≤ U)
+    (hCover : U ≤ bStar ∨ minF ≤ bStar) :
+    min U minF ≤ bStar ∧ bStar ≤ U := by
+  cases hCover with
+  | inl hU => exact ⟨by omega, hIncumbent⟩
+  | inr hF => exact ⟨by omega, hIncumbent⟩
+
+/-- Positive-step walk length bound (`Walk` domain termination):
+    if every cell step costs at least `delta > 0` and a walk of `k` steps has total cost `≤ U`,
+    then `k * delta ≤ U` and `k ≤ U / delta`. -/
+theorem q10_r03_positive_step_walk_length_bound
+    (k delta U : Nat)
+    (hDelta : delta > 0)
+    (hCost : k * delta ≤ U) :
+    k ≤ U / delta := by
+  exact (Nat.le_div_iff_mul_le hDelta).2 hCost
+
+/-- Backward supremum lossless pruning soundness:
+    if every time `t` from which `u` can reach target with arrival `≤ T_cap` satisfies
+    `t ≤ latestExit`, then any prefix arriving at `u` with `t_u > latestExit` cannot reach
+    target with arrival `≤ T_cap`. -/
+theorem q10_r03_backward_supremum_pruning_sound
+    (CanReachWithin : Int → Prop)
+    (latestExit t_u : Int)
+    (hSup : ∀ t : Int, CanReachWithin t → t ≤ latestExit)
+    (hPrune : latestExit < t_u) :
+    ¬ CanReachWithin t_u := by
+  intro hReach
+  have hle := hSup t_u hReach
+  omega
+
 end MetroflowQimQ10
