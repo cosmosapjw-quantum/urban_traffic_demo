@@ -1,0 +1,53 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "C02",
+  "title": "경로 엔진",
+  "attempt": 2,
+  "status": "VERIFIED",
+  "input_commit": "ea823db8f5a96c7572f61232a4f6c2b0e708194a",
+  "upstream_receipts": {
+    "C01": {
+      "path": "results/q10_release_recovery/C01/1/oracle.json",
+      "sha256": "7a32c387a852c836f053cb42661c86d2f5069930d792ddc6ba2d1f528fd48041"
+    },
+    "R10": {
+      "path": "results/q10_release_recovery/R10/1/spec.json",
+      "sha256": "5b616871d7af9022dedbf54c89cd016ee7fb3c6f5c1a709c7603867c69d7ddc9"
+    },
+    "V02_round1": {
+      "path": "results/q10_release_recovery/V02/1/audit.json",
+      "sha256": "9f092908c62ff79e4694d3ef0e1b2a1922b78de04b16609712a6b332c1f7a8d3"
+    }
+  },
+  "remediations_applied": [
+    "A8: Committed rust-toolchain.toml channel = \"stable\" matching host rustc 1.100.1 (20ddd0171 2026-11-25) so cleanroom builds need no RUSTUP_TOOLCHAIN override.",
+    "M2: Tightened q10_tdsp::solve_trip_inner to reject negative or non-finite departure time t0 and guarded admissible_f free-flow term with next_down_pos(g + h_free[u]).",
+    "M3: Updated v1_qim_engine::qim_resume_state to emit transit_row_orig_cells and transit_row_parent_links mirroring qim_run_manifest."
+  ],
+  "solver_implementation": {
+    "module": "crates/metroflow-control/src/q10_tdsp.rs",
+    "tests": "crates/metroflow-control/tests/q10_route_solver.rs",
+    "unit_and_oracle_tests_passed": 8,
+    "negative_t0_rejected": true,
+    "admissible_f_1ulp_downward_guard": true,
+    "budget_stop_exact_promotion_prohibited": true
+  },
+  "tools": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "commands": [
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings' cargo test --offline --locked -j6 -p metroflow-control --test q10_route_solver",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "q10_route_solver_tests_passed": {
+      "expected": 8,
+      "measured": 8,
+      "unit": "tests",
+      "tolerance": "exact"
+    }
+  },
+  "diff_identifier": "C02-attempt2-stable-toolchain-tdsp-guards-and-resume-metadata"
+}

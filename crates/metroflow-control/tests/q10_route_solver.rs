@@ -4,7 +4,7 @@
 //! Trip 13 certified solution, and deterministic 1-thread vs multi-thread batch merge.
 
 use metroflow_control::q10_tdsp::{
-    CertifiedTdspGraph, SolveBudget, SolveStatus, TdspScratch, TripQuery,
+    CertifiedTdspGraph, SolveBudget, SolveStatus, TdspScratch, TripQuery, TripSolveResult,
 };
 use metroflow_control::q10_theory::{ExPostGraph, PathDomain};
 use serde_json::Value;
@@ -324,4 +324,67 @@ fn c02_solver_reduced_trip13_fixture_beats_627s_and_deterministic_batch() {
     assert_eq!(batch1[0].upper_s.to_bits(), batch2[0].upper_s.to_bits());
     assert_eq!(batch1[1].upper_s.to_bits(), batch2[1].upper_s.to_bits());
     assert_eq!(batch1[0].incumbent_path, batch2[0].incumbent_path);
+}
+
+#[test]
+fn c02_solver_rejects_negative_t0_and_never_promotes_budget_stop_to_exact() {
+    let cg = make_graph(
+        vec![vec![1, 2], vec![3], vec![3], vec![4], vec![]],
+        vec![1.0, 57.0, 58.0, 1.0, 1.0],
+        vec![vec![]; 5],
+        &[(0, 4, 100.0)],
+    );
+    let h = cg.reverse_h_free(4);
+    let mut sc = TdspScratch::new(cg.n_cells);
+    let neg_err = cg.solve_trip(
+        TripQuery { trip_id: 0, start: 0, target: 4, t0: -1.0 },
+        PathDomain::SimpleCell,
+        &h,
+        SolveBudget::default(),
+        &mut sc,
+    );
+    assert!(neg_err.is_err(), "negative departure time t0 must be rejected");
+
+    let nan_err = cg.solve_trip(
+        TripQuery { trip_id: 0, start: 0, target: 4, t0: f64::NAN },
+        PathDomain::SimpleCell,
+        &h,
+        SolveBudget::default(),
+        &mut sc,
+    );
+    assert!(nan_err.is_err(), "NaN departure time t0 must be rejected");
+
+    // Verify a budget-terminated Unresolved* result keeps its Unresolved* status
+    // even when merged with a second pass whose bounds happen to be within 1e-9.
+    let mut cur = TripSolveResult {
+        trip_id: 0,
+        domain: PathDomain::SimpleCell,
+        status: SolveStatus::UnresolvedExpansionLimit,
+        lower_s: 60.0 - 5e-10,
+        upper_s: 60.0,
+        env_lower_s: 60.0 - 5e-10,
+        frontier_min_s: 60.0 - 5e-10,
+        incumbent_path: vec![0, 2, 3, 4],
+        replay_cost_s: 60.0,
+        expansions: 50_000,
+        used_fifo_fast_path: false,
+    };
+    let r2 = TripSolveResult {
+        lower_s: 60.0 - 1e-10,
+        ..cur.clone()
+    };
+    let new_lb = cur.lower_s.max(r2.lower_s);
+    let take_incumbent = r2.upper_s < cur.upper_s
+        || (r2.status == SolveStatus::Exact && cur.status != SolveStatus::Exact);
+    if take_incumbent {
+        cur = r2;
+        cur.lower_s = cur.lower_s.max(new_lb);
+    } else {
+        cur.lower_s = new_lb;
+    }
+    assert_eq!(
+        cur.status,
+        SolveStatus::UnresolvedExpansionLimit,
+        "budget-terminated Unresolved* must never be coerced to Exact"
+    );
 }

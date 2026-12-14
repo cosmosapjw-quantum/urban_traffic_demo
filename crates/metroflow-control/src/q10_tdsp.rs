@@ -869,7 +869,7 @@ impl CertifiedTdspGraph {
         scratch: &mut TdspScratch,
     ) -> Result<TripSolveResult> {
         require(q.start < self.n_cells && q.target < self.n_cells, "cell index out of range")?;
-        require(q.t0.is_finite(), "non-finite departure time t0")?;
+        require(q.t0.is_finite() && q.t0 >= 0.0, "TripQuery t0 must be finite and >= 0")?;
 
         // 0. Trivial start == target: unique optimum under both SimpleCell and Walk (since delta > 0).
         if q.start == q.target {
@@ -1092,7 +1092,7 @@ impl CertifiedTdspGraph {
         let tgt_free = self.car_free[q.target];
         let admissible_f = |u: usize, t_u: f64| -> f64 {
             let g = (t_u - q.t0).max(0.0);
-            let f_free = g + h_free[u];
+            let f_free = next_down_pos(g + h_free[u]);
             if u == q.target {
                 return g;
             }

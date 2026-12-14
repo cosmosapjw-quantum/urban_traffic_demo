@@ -3389,6 +3389,10 @@ pub fn qim_resume_state(mut manifest: serde_json::Value, path: &str, end_s: f64,
     }
     report["resumed_from_s"] = serde_json::json!(start);
     report["resumed_state_sha256"] = serde_json::json!(sha256_hex(&bytes));
+    if let Some((orig_n, ref parents)) = trow_info {
+        report["transit_row_orig_cells"] = serde_json::json!(orig_n);
+        report["transit_row_parent_links"] = serde_json::json!(parents);
+    }
     report["state_digests"] = serde_json::json!([{"time_s": q.road_state.t, "state_bytes": out.len(), "sha256": sha256_hex(&out)}]);
     report["timing_s"] = serde_json::json!({"simulation": wall});
     Ok(report)
