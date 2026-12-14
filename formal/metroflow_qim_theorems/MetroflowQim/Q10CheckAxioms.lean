@@ -10,3 +10,7 @@ import MetroflowQim.Q10Theorems
 #print axioms MetroflowQimQ10.q10_r03_frontier_sound_bound
 #print axioms MetroflowQimQ10.q10_r03_positive_step_walk_length_bound
 #print axioms MetroflowQimQ10.q10_r03_backward_supremum_pruning_sound
+#print axioms MetroflowQimQ10.q10_r04_regret_interval_monotone
+#print axioms MetroflowQimQ10.q10_r04_sum_regret_outer_interval
+#print axioms MetroflowQimQ10.q10_r04_policy_dominance_strict_separation
+#print axioms MetroflowQimQ10.q10_r04_overlapping_intervals_inconclusive_witness

@@ -192,4 +192,55 @@ theorem q10_r03_backward_supremum_pruning_sound
   have hle := hSup t_u hReach
   omega
 
+/-! ## R04 — Unilateral Regret Interval Bounds & Strict Policy Dominance Decision -/
+
+/-- Positive part `[x]_+ = max 0 x`. -/
+def posPart (x : Int) : Int :=
+  max 0 x
+
+/-- Regret interval monotonicity (`R04`):
+    for realized cost `C ∈ [cLo, cHi]` and optimal best-response cost `bStar ∈ [L, U]`,
+    `[cLo - U]_+ ≤ [C - bStar]_+ ≤ [cHi - L]_+`. -/
+theorem q10_r04_regret_interval_monotone
+    (cLo c cHi L bStar U : Int)
+    (hC : cLo ≤ c ∧ c ≤ cHi)
+    (hB : L ≤ bStar ∧ bStar ≤ U) :
+    posPart (cLo - U) ≤ posPart (c - bStar) ∧
+    posPart (c - bStar) ≤ posPart (cHi - L) := by
+  unfold posPart
+  omega
+
+/-- Outward-directed sum of per-trip regret intervals bounds the true total regret. -/
+theorem q10_r04_sum_regret_outer_interval
+    (rows : List (Int × Int × Int))
+    (hRows : ∀ r ∈ rows, r.1 ≤ r.2.1 ∧ r.2.1 ≤ r.2.2) :
+    (rows.map Prod.fst).sum ≤ (rows.map (fun r => r.2.1)).sum ∧
+    (rows.map (fun r => r.2.1)).sum ≤ (rows.map (fun r => r.2.2)).sum := by
+  induction rows with
+  | nil => simp
+  | cons r rest ih =>
+      have hr := hRows r (List.Mem.head _)
+      have hrest := ih (fun q hq => hRows q (List.Mem.tail _ hq))
+      simp only [List.map_cons, List.sum_cons]
+      omega
+
+/-- Strict policy dominance (`R04`): if the improved arm's regret upper bound is strictly
+    below the control arm's regret lower bound (`uImp < lCtrl`), then strictly `rImp < rCtrl`. -/
+theorem q10_r04_policy_dominance_strict_separation
+    (lImp rImp uImp lCtrl rCtrl uCtrl : Int)
+    (hImp  : lImp ≤ rImp ∧ rImp ≤ uImp)
+    (hCtrl : lCtrl ≤ rCtrl ∧ rCtrl ≤ uCtrl)
+    (hSep  : uImp < lCtrl) :
+    rImp < rCtrl := by
+  omega
+
+/-- Overlapping intervals `[1, 5]` vs `[2, 3]` have ordered lower bounds (`1 < 2`) yet admit
+    BOTH `rImp < rCtrl` (`1 < 3`) and `rImp > rCtrl` (`5 > 2`), proving lower-bound ordering
+    alone is INCONCLUSIVE. -/
+theorem q10_r04_overlapping_intervals_inconclusive_witness :
+    (1 : Int) < 2 ∧
+    (∃ rImp rCtrl : Int, (1 ≤ rImp ∧ rImp ≤ 5) ∧ (2 ≤ rCtrl ∧ rCtrl ≤ 3) ∧ rImp < rCtrl) ∧
+    (∃ rImp rCtrl : Int, (1 ≤ rImp ∧ rImp ≤ 5) ∧ (2 ≤ rCtrl ∧ rCtrl ≤ 3) ∧ rCtrl < rImp) := by
+  refine ⟨by omega, ⟨1, 3, by omega, by omega, by omega⟩, ⟨5, 2, by omega, by omega, by omega⟩⟩
+
 end MetroflowQimQ10

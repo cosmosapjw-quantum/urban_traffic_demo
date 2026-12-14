@@ -154,3 +154,37 @@ fn r03_reverse_h_free_and_fifo_lower_envelope_soundness() {
     assert!(e59 <= e60 + 1e-12, "envelope must be monotone: e59={e59} e60={e60}");
     assert!(e59 <= 80.0, "envelope at 59s must see future bin-1 drop to 60+20=80s");
 }
+
+#[test]
+fn r04_regret_intervals_overlapping_inconclusive_and_no_zero_coercion() {
+    use metroflow_control::q10_theory::{
+        compare_policy_intervals, outward_mean_regret, trip_regret_interval,
+        widest_gap_refinement_order, PolicyDominanceVerdict,
+    };
+    // [1, 5] vs [2, 3]: lower bounds ordered (1 < 2), but intervals overlap -> Inconclusive.
+    assert_eq!(
+        compare_policy_intervals((1.0, 5.0), (2.0, 3.0)),
+        PolicyDominanceVerdict::Inconclusive
+    );
+    // Strict separation [1, 1.99] vs [2.0, 3.0] -> ProvenReduction.
+    assert_eq!(
+        compare_policy_intervals((1.0, 1.99), (2.0, 3.0)),
+        PolicyDominanceVerdict::ProvenReduction
+    );
+    // Unreachable trip must NOT be coerced to 0.
+    let unreach = trip_regret_interval(0, 500.0, 500.0, f64::INFINITY, f64::INFINITY, false, false).unwrap();
+    assert!(!unreach.reachable);
+    assert!(outward_mean_regret(&[unreach], &[0]).is_err());
+
+    // Duplicate/missing ID rejected.
+    let r0 = trip_regret_interval(0, 100.0, 100.0, 40.0, 60.0, false, false).unwrap();
+    let r1 = trip_regret_interval(1, 100.0, 100.0, 10.0, 80.0, false, false).unwrap();
+    assert!(outward_mean_regret(&[r0, r0], &[0, 1]).is_err());
+    assert!(outward_mean_regret(&[r0], &[0, 1]).is_err());
+
+    let (mlo, mhi, cens) = outward_mean_regret(&[r0, r1], &[0, 1]).unwrap();
+    // Exact mean lower = (40 + 20)/2 = 30, exact mean upper = (60 + 90)/2 = 75 -> outward bracket contains [30, 75].
+    assert!(mlo <= 30.0 && mhi >= 75.0 && cens == 0);
+    // Widest-gap refinement prioritizes trip 1 (gap 70) before trip 0 (gap 20).
+    assert_eq!(widest_gap_refinement_order(&[r0, r1]), vec![1, 0]);
+}

@@ -636,3 +636,120 @@ pub fn audit_r03_bounds(raw_root: &Path) -> Result<Value> {
         "walk_max_cells_for_U_1000s": walk_cap_at_1000s,
     }))
 }
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RegretInterval {
+    pub trip_id: usize,
+    pub lower_s: f64,
+    pub upper_s: f64,
+    pub exact: bool,
+    pub reachable: bool,
+    pub censored: bool,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum PolicyDominanceVerdict {
+    /// `U_improved < L_control` (strictly proven reduction).
+    ProvenReduction,
+    /// `U_control < L_improved` (strictly proven regression).
+    ProvenRegression,
+    /// Intervals overlap (e.g., `[1,5]` vs `[2,3]`): lower-bound order alone is insufficient.
+    Inconclusive,
+    /// One or more trips are unreachable, missing, duplicate, or non-finite.
+    InvalidOrIncomplete,
+}
+
+/// Computes single-trip sound regret interval `[max(0, c_lo - u), max(0, c_hi - l)]`.
+/// Never coerces unreachable (`!l.is_finite() || !u.is_finite()`) to `0.0`.
+pub fn trip_regret_interval(
+    trip_id: usize,
+    c_lo: f64,
+    c_hi: f64,
+    best_l: f64,
+    best_u: f64,
+    exact: bool,
+    censored: bool,
+) -> Result<RegretInterval> {
+    require(c_lo.is_finite() && c_hi.is_finite() && c_lo <= c_hi, "invalid realized cost interval")?;
+    if !best_l.is_finite() || !best_u.is_finite() {
+        return Ok(RegretInterval {
+            trip_id,
+            lower_s: f64::NAN,
+            upper_s: f64::NAN,
+            exact: false,
+            reachable: false,
+            censored,
+        });
+    }
+    require(best_l <= best_u + 1e-12, "inverted best-response bound L > U")?;
+    let lo_raw = (c_lo - best_u).max(0.0);
+    let hi_raw = (c_hi - best_l).max(0.0);
+    // Outward 1-ULP step on positive values to absorb subtraction rounding.
+    let lower_s = if lo_raw > 0.0 { f64::from_bits(lo_raw.to_bits() - 1) } else { 0.0 };
+    let upper_s = if hi_raw > 0.0 { f64::from_bits(hi_raw.to_bits() + 1) } else { 0.0 };
+    Ok(RegretInterval {
+        trip_id,
+        lower_s,
+        upper_s,
+        exact,
+        reachable: true,
+        censored,
+    })
+}
+
+/// Outward-rounded mean regret interval `[L_mean, U_mean]` with strict ID matching,
+/// rejecting missing, duplicate, or unreachable trips (never coercing them to 0).
+pub fn outward_mean_regret(rows: &[RegretInterval], expected_ids: &[usize]) -> Result<(f64, f64, usize)> {
+    require(!expected_ids.is_empty(), "empty expected trip ID set")?;
+    require(rows.len() == expected_ids.len(), "trip row count mismatch (missing or extra IDs)")?;
+    let mut seen = std::collections::HashSet::with_capacity(rows.len());
+    let mut sum_lo = 0.0_f64;
+    let mut sum_hi = 0.0_f64;
+    let mut censored_n = 0usize;
+    for (r, &eid) in rows.iter().zip(expected_ids.iter()) {
+        require(r.trip_id == eid, "trip ID order/identity mismatch")?;
+        require(seen.insert(r.trip_id), "duplicate trip ID")?;
+        require(r.reachable && r.lower_s.is_finite() && r.upper_s.is_finite(), "unreachable or non-finite trip cannot be coerced to 0")?;
+        if r.censored {
+            censored_n += 1;
+        }
+        sum_lo += r.lower_s;
+        sum_hi += r.upper_s;
+    }
+    let n = rows.len() as f64;
+    // Conservative outward rounding margin covering N-term accumulation (`N * eps_mach`).
+    let margin_lo = (sum_lo * (n * f64::EPSILON)).max(0.0);
+    let margin_hi = (sum_hi * (n * f64::EPSILON)).max(0.0);
+    let mean_lo = ((sum_lo - margin_lo) / n).max(0.0);
+    let mean_hi = (sum_hi + margin_hi) / n;
+    let mean_lo = if mean_lo > 0.0 { f64::from_bits(mean_lo.to_bits() - 1) } else { 0.0 };
+    let mean_hi = if mean_hi > 0.0 { f64::from_bits(mean_hi.to_bits() + 1) } else { 0.0 };
+    Ok((mean_lo, mean_hi, censored_n))
+}
+
+/// Strict policy comparison decision rule (`R04`): requires `U_imp < L_ctrl` for proven reduction.
+pub fn compare_policy_intervals(imp: (f64, f64), ctrl: (f64, f64)) -> PolicyDominanceVerdict {
+    if !imp.0.is_finite() || !imp.1.is_finite() || !ctrl.0.is_finite() || !ctrl.1.is_finite()
+        || imp.0 > imp.1 || ctrl.0 > ctrl.1
+    {
+        return PolicyDominanceVerdict::InvalidOrIncomplete;
+    }
+    if imp.1 < ctrl.0 {
+        PolicyDominanceVerdict::ProvenReduction
+    } else if ctrl.1 < imp.0 {
+        PolicyDominanceVerdict::ProvenRegression
+    } else {
+        PolicyDominanceVerdict::Inconclusive
+    }
+}
+
+/// Orders trip indices by descending bound width `U - L` for widest-gap-first refinement.
+pub fn widest_gap_refinement_order(rows: &[RegretInterval]) -> Vec<usize> {
+    let mut idxs: Vec<usize> = (0..rows.len()).collect();
+    idxs.sort_by(|&a, &b| {
+        let wa = rows[a].upper_s - rows[a].lower_s;
+        let wb = rows[b].upper_s - rows[b].lower_s;
+        wb.total_cmp(&wa).then_with(|| rows[a].trip_id.cmp(&rows[b].trip_id))
+    });
+    idxs
+}
