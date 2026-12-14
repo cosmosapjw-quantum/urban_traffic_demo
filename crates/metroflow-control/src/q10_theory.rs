@@ -1,0 +1,394 @@
+//! Read-only Q10 theoretical specification & empirical verifier (`R01`..`R10`).
+//! Contains zero simulation engine mutations; audits frozen Q09/Q10 data, exact
+//! mathematical models, boundary cases, and contract bindings.
+
+use crate::{read_json, require, Result};
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
+use std::collections::HashMap;
+use std::fs::File;
+use std::io::{BufRead, BufReader};
+use std::path::Path;
+
+pub const BIN_WIDTH_S: f64 = 60.0;
+pub const N_BINS: usize = 1440;
+pub const HORIZON_S: f64 = 86_400.0;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum PathDomain {
+    /// No repeated cells allowed (matches online simulator simple-path remainder rule).
+    SimpleCell,
+    /// Repeated cells allowed (finite optimal walk when all `free_s >= delta > 0` and `U < inf`).
+    Walk,
+}
+
+#[derive(Clone, Debug)]
+pub struct OutwardCarTrip {
+    pub id: usize,
+    pub first: usize,
+    pub last: usize,
+    pub dep_switch: usize,
+    pub enroute_switches: usize,
+    pub release: f64,
+    pub offer: f64,
+    pub exit: f64,
+    pub complete: f64,
+    pub orig_mask: usize,
+    pub final_mask: usize,
+}
+
+impl OutwardCarTrip {
+    /// Horizon-capped realized road duration `min(exit, 86400) - offer`, matching
+    /// Q09's censoring convention while keeping `is_horizon_censored()` explicit.
+    pub fn road_cost_s(&self) -> f64 {
+        let ex = if !self.exit.is_finite() || self.exit > HORIZON_S {
+            HORIZON_S
+        } else {
+            self.exit
+        };
+        (ex - self.offer).max(0.0)
+    }
+
+    pub fn pre_offer_wait_s(&self) -> f64 {
+        (self.offer - self.release).max(0.0)
+    }
+
+    pub fn post_exit_s(&self) -> f64 {
+        if !self.complete.is_finite() || !self.exit.is_finite() {
+            return 0.0;
+        }
+        (self.complete - self.exit).max(0.0)
+    }
+
+    pub fn peak_exposed(&self) -> bool {
+        (25_200.0..36_000.0).contains(&self.release) && self.orig_mask != 0
+    }
+
+    pub fn is_horizon_censored(&self) -> bool {
+        !self.exit.is_finite() || self.exit > HORIZON_S
+    }
+}
+
+/// Static network + realized 60 s link delay trajectory (read-only).
+#[derive(Clone, Debug)]
+pub struct ExPostGraph {
+    pub n_cells: usize,
+    pub succ: Vec<Vec<u32>>,
+    pub car_free: Vec<f64>,
+    pub v_car: f64,
+    /// Half-open closure windows `(start_s, end_s, factor)` per cell.
+    pub windows: Vec<Vec<(f64, f64, f64)>>,
+    /// Per 60 s bin (`0..1440`), sparse map `cell -> delay_s`.
+    pub bin_delays: Vec<HashMap<u32, f64>>,
+    pub n_turns: usize,
+    pub n_windows: usize,
+    pub n_delay_entries: usize,
+}
+
+/// Exact fixed-point closure wait over arbitrary overlapping half-open windows `[a, b)`
+/// with `factor <= 0.0`. Terminates in at most `windows.len()` iterations because each
+/// strictly advancing step consumes at least one distinct window upper endpoint `b`.
+pub fn closure_wait_exact(windows: &[(f64, f64, f64)], t: f64) -> f64 {
+    if windows.is_empty() || !t.is_finite() {
+        return 0.0;
+    }
+    let mut x = t;
+    // Upper bound `windows.len() + 1` guarantees exact convergence even for >= 33 overlaps.
+    for _ in 0..=windows.len() {
+        let mut nxt: Option<f64> = None;
+        for &(a, b, f) in windows {
+            if f <= 0.0 && a.is_finite() && b.is_finite() && a <= x && x < b {
+                nxt = Some(nxt.map_or(b, |y| y.max(b)));
+            }
+        }
+        match nxt {
+            Some(e) if e > x => x = e,
+            _ => break,
+        }
+    }
+    x - t
+}
+
+/// Legacy Q09 32-iteration capped closure wait (preserved strictly for counterexample contrast).
+pub fn closure_wait_legacy_32(windows: &[(f64, f64, f64)], t: f64) -> f64 {
+    if windows.is_empty() || !t.is_finite() {
+        return 0.0;
+    }
+    let mut x = t;
+    for _ in 0..32 {
+        let nxt = windows
+            .iter()
+            .filter(|w| w.2 <= 0.0 && w.0 <= x && x < w.1)
+            .map(|w| w.1)
+            .fold(None, |m: Option<f64>, e| Some(m.map_or(e, |y| y.max(e))));
+        match nxt {
+            Some(e) => x = e,
+            None => break,
+        }
+    }
+    x - t
+}
+
+/// Half-open 60 s bin mapping `[60k, 60(k+1))`, clamped to `0` for `t < 0` and
+/// `1439` (post-86,400 s constant-last-bin extension) for `t >= 86400`.
+pub fn bin_index_clamped(t: f64) -> usize {
+    ((t / BIN_WIDTH_S).floor() as isize).clamp(0, (N_BINS - 1) as isize) as usize
+}
+
+impl ExPostGraph {
+    pub fn load(manifest_path: &Path, traj_path: &Path) -> Result<Self> {
+        let m = read_json(manifest_path)?;
+        let st = &m["static"];
+        let links: Vec<String> =
+            serde_json::from_value(st["link_ids"].clone()).map_err(|e| e.to_string())?;
+        let turns: Vec<(String, String)> =
+            serde_json::from_value(st["allowed_turns"].clone()).map_err(|e| e.to_string())?;
+        let groups: Vec<Vec<f64>> =
+            serde_json::from_value(st["groups"].clone()).map_err(|e| e.to_string())?;
+        let classes: Vec<Vec<f64>> =
+            serde_json::from_value(st["classes"].clone()).map_err(|e| e.to_string())?;
+        let wins: Vec<(usize, f64, f64, f64)> =
+            serde_json::from_value(st["windows"].clone()).map_err(|e| e.to_string())?;
+        let n = links.len();
+        let idx: HashMap<&str, usize> =
+            links.iter().enumerate().map(|(i, s)| (s.as_str(), i)).collect();
+        let mut succ = vec![Vec::<u32>::new(); n];
+        for (a, b) in &turns {
+            if let (Some(&i), Some(&j)) = (idx.get(a.as_str()), idx.get(b.as_str())) {
+                succ[i].push(j as u32);
+            }
+        }
+        let mut n_turns = 0usize;
+        for s in &mut succ {
+            s.sort_unstable();
+            s.dedup();
+            n_turns += s.len();
+        }
+        let v_car = classes[0][0];
+        let car_free: Vec<f64> = groups
+            .iter()
+            .map(|g| {
+                let v = v_car.min(g[1]);
+                if v > 0.0 { g[0] / v } else { 0.0 }
+            })
+            .collect();
+        let mut windows = vec![Vec::new(); n];
+        let mut n_windows = 0usize;
+        for (c, a, b, f) in wins {
+            if c < n {
+                windows[c].push((a, b, f));
+                n_windows += 1;
+            }
+        }
+        let traj = read_json(traj_path)?;
+        let mut bin_delays = vec![HashMap::new(); N_BINS];
+        let mut n_delay_entries = 0usize;
+        if let Some(arr) = traj["entries"].as_array() {
+            for e in arr {
+                let b = e[0].as_f64().unwrap_or(0.0) as usize;
+                let c = e[1].as_f64().unwrap_or(0.0) as u32;
+                let d = e[2].as_f64().unwrap_or(0.0);
+                if b < N_BINS && (c as usize) < n && d > 0.0 {
+                    bin_delays[b].insert(c, d);
+                    n_delay_entries += 1;
+                }
+            }
+        }
+        Ok(Self {
+            n_cells: n,
+            succ,
+            car_free,
+            v_car,
+            windows,
+            bin_delays,
+            n_turns,
+            n_windows,
+            n_delay_entries,
+        })
+    }
+
+    pub fn closure_wait(&self, c: usize, t: f64) -> f64 {
+        closure_wait_exact(&self.windows[c], t)
+    }
+
+    pub fn delay_at(&self, c: usize, t_in: f64) -> f64 {
+        let bin = bin_index_clamped(t_in);
+        self.bin_delays[bin].get(&(c as u32)).copied().unwrap_or(0.0)
+    }
+
+    /// Exact baseline ex-post link traversal arrival time without voluntary waiting:
+    /// entry closure wait -> bin delay at `t_in` -> free travel -> exit closure wait.
+    pub fn through(&self, c: usize, t: f64) -> f64 {
+        let t_in = t + self.closure_wait(c, t);
+        let d = self.delay_at(c, t_in);
+        let a = t_in + self.car_free[c] + d;
+        a + self.closure_wait(c, a)
+    }
+
+    /// Replay a sequence of cells `[c_0, c_1, ..., c_k]` from `t0 = offer`, validating
+    /// start, target, allowed turns, and path-domain admissibility (`SimpleCell` vs `Walk`).
+    pub fn replay_path(
+        &self,
+        path: &[usize],
+        start: usize,
+        target: usize,
+        t0: f64,
+        domain: PathDomain,
+    ) -> Result<f64> {
+        require(!path.is_empty(), "empty path")?;
+        require(path[0] == start, "path start mismatch")?;
+        require(*path.last().unwrap() == target, "path target mismatch")?;
+        if domain == PathDomain::SimpleCell {
+            let mut seen = std::collections::HashSet::with_capacity(path.len());
+            for &c in path {
+                require(seen.insert(c), "simple-cell path revisits cell")?;
+            }
+        }
+        for w in path.windows(2) {
+            require(
+                self.succ[w[0]].binary_search(&(w[1] as u32)).is_ok(),
+                "disallowed turn in path",
+            )?;
+        }
+        let mut t = t0;
+        for &c in path {
+            require(c < self.n_cells, "cell out of bounds")?;
+            t = self.through(c, t);
+        }
+        Ok((t - t0).max(0.0))
+    }
+}
+
+pub fn load_outward_cars(csv_path: &Path) -> Result<Vec<OutwardCarTrip>> {
+    let f = File::open(csv_path).map_err(|e| format!("{}: {e}", csv_path.display()))?;
+    let mut lines = BufReader::new(f).lines();
+    let header = lines
+        .next()
+        .ok_or("empty trips.csv")?
+        .map_err(|e| e.to_string())?;
+    require(header.starts_with("id,mode,leg,"), "unexpected trips.csv header")?;
+    let mut out = Vec::with_capacity(28_613);
+    for (idx, row) in lines.enumerate() {
+        let line = row.map_err(|e| e.to_string())?;
+        let p: Vec<&str> = line.split(',').collect();
+        require(p.len() == 18, "trips.csv column count")?;
+        let mode: usize = p[1].parse().map_err(|_| "mode")?;
+        let leg: usize = p[2].parse().map_err(|_| "leg")?;
+        if mode != 0 || leg % 2 != 0 {
+            continue;
+        }
+        let id: usize = p[0].parse().map_err(|_| "id")?;
+        require(id == idx, "expected outward cars in prefix order")?;
+        out.push(OutwardCarTrip {
+            id,
+            first: p[5].parse().map_err(|_| "first")?,
+            last: p[6].parse().map_err(|_| "last")?,
+            dep_switch: p[7].parse().map_err(|_| "dep")?,
+            enroute_switches: p[8].parse().map_err(|_| "enroute")?,
+            release: p[9].parse().map_err(|_| "release")?,
+            offer: p[10].parse().map_err(|_| "offer")?,
+            exit: p[11].parse().map_err(|_| "exit")?,
+            complete: p[12].parse().map_err(|_| "complete")?,
+            orig_mask: p[13].parse().map_err(|_| "orig_mask")?,
+            final_mask: p[14].parse().map_err(|_| "final_mask")?,
+        });
+    }
+    Ok(out)
+}
+
+/// R01 empirical domain audit across the manifest and 4 frozen Q09 arms.
+pub fn audit_r01_domain(raw_root: &Path) -> Result<Value> {
+    let man = raw_root.join("input/connected/closure0.manifest.sparse.json");
+    let arms = [
+        "fixed",
+        "spillback_enroute_off",
+        "spillback_enroute_on",
+        "uncontrolled_q08_enroute_on",
+    ];
+    let mut arm_reports = serde_json::Map::new();
+    let mut network_summary = Value::Null;
+    for arm in arms {
+        let dir = raw_root.join("n04_route/runs").join(arm).join("coarse");
+        let g = ExPostGraph::load(&man, &dir.join("link_traj.json"))?;
+        if network_summary.is_null() {
+            let min_free = g.car_free.iter().copied().fold(f64::INFINITY, f64::min);
+            let max_free = g.car_free.iter().copied().fold(0.0_f64, f64::max);
+            let zero_free = g.car_free.iter().filter(|&&x| !(x > 0.0)).count();
+            network_summary = json!({
+                "n_cells": g.n_cells,
+                "n_turns": g.n_turns,
+                "n_closure_windows": g.n_windows,
+                "v_car_mps": g.v_car,
+                "min_car_free_s": min_free,
+                "max_car_free_s": max_free,
+                "nonpositive_free_cells": zero_free,
+                "bin_width_s": BIN_WIDTH_S,
+                "n_bins": N_BINS,
+                "horizon_s": HORIZON_S,
+            });
+        }
+        let trips = load_outward_cars(&dir.join("trips.csv"))?;
+        let n = trips.len();
+        let peak_n = trips.iter().filter(|t| t.peak_exposed()).count();
+        let same_start_end = trips.iter().filter(|t| t.first == t.last).count();
+        let offer_lt_release = trips.iter().filter(|t| t.offer < t.release - 1e-12).count();
+        let exit_lt_offer = trips
+            .iter()
+            .filter(|t| t.exit.is_finite() && t.exit < t.offer - 1e-12)
+            .count();
+        let complete_lt_exit = trips
+            .iter()
+            .filter(|t| t.complete.is_finite() && t.exit.is_finite() && t.complete < t.exit - 1e-12)
+            .count();
+        let pre_offer_gt0 = trips.iter().filter(|t| t.pre_offer_wait_s() > 1e-9).count();
+        let post_exit_gt0 = trips.iter().filter(|t| t.post_exit_s() > 1e-9).count();
+        let censored_ge_86400 = trips.iter().filter(|t| t.is_horizon_censored()).count();
+        let dep_switched = trips.iter().filter(|t| t.dep_switch > 0).count();
+        let enroute_switched = trips.iter().filter(|t| t.enroute_switches > 0).count();
+        let max_exit = trips
+            .iter()
+            .filter(|t| t.exit.is_finite())
+            .map(|t| t.exit)
+            .fold(0.0_f64, f64::max);
+        let min_offer = trips.iter().map(|t| t.offer).fold(f64::INFINITY, f64::min);
+        arm_reports.insert(
+            arm.to_owned(),
+            json!({
+                "n_outward_cars": n,
+                "n_peak_exposed": peak_n,
+                "n_delay_entries": g.n_delay_entries,
+                "same_start_end_count": same_start_end,
+                "offer_lt_release_count": offer_lt_release,
+                "exit_lt_offer_count": exit_lt_offer,
+                "complete_lt_exit_count": complete_lt_exit,
+                "pre_offer_wait_positive_count": pre_offer_gt0,
+                "post_exit_positive_count": post_exit_gt0,
+                "horizon_censored_ge_86400_count": censored_ge_86400,
+                "dep_switched_count": dep_switched,
+                "enroute_switched_count": enroute_switched,
+                "min_offer_s": min_offer,
+                "max_exit_s": max_exit,
+            }),
+        );
+    }
+    // Check 35 strictly overlapping closure windows [i - 0.1, i + 1.0) requiring 35 advances (> legacy 32 cap).
+    let chain35: Vec<(f64, f64, f64)> = (0..35)
+        .map(|i| ((i as f64 - 0.1).max(0.0), (i as f64) + 1.0, 0.0))
+        .collect();
+    let legacy_35 = closure_wait_legacy_32(&chain35, 0.0);
+    let exact_35 = closure_wait_exact(&chain35, 0.0);
+    Ok(json!({
+        "network": network_summary,
+        "arms": arm_reports,
+        "boundary_checks": {
+            "bin_neg_1s": bin_index_clamped(-1.0),
+            "bin_0s": bin_index_clamped(0.0),
+            "bin_59_999s": bin_index_clamped(59.999),
+            "bin_60s": bin_index_clamped(60.0),
+            "bin_86399_999s": bin_index_clamped(86_399.999),
+            "bin_86400s_post_horizon_extension": bin_index_clamped(86_400.0),
+            "overlapping_35_closures_legacy_32_wait_s": legacy_35,
+            "overlapping_35_closures_exact_wait_s": exact_35,
+        }
+    }))
+}
