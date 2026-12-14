@@ -914,27 +914,17 @@ pub struct SparseRealization {
     pub(crate) fluid: [f64; 3],
     pub(crate) integer: [u64; 3],
 }
-/// Running form of `v1_qim_engine::systematic`: the same operations in the same order.
+/// Running form of `v1_qim_engine::systematic`: exact 1152-bit dyadic accumulator.
 #[derive(Clone, Copy)]
 pub(crate) struct Systematic {
-    acc: f64,
-    comp: f64,
-    prev: f64,
+    inner: crate::q10_systematic::ExactDyadicSystematic,
 }
 impl Systematic {
     pub(crate) fn new() -> Self {
-        Self { acc: 0., comp: 0., prev: 0.5f64.floor() }
+        Self { inner: crate::q10_systematic::ExactDyadicSystematic::new() }
     }
-    pub(crate) fn take(&mut self, m: f64) -> u32 {
-        let m = if m.is_finite() && m > 0. { m } else { 0. };
-        let y = m - self.comp;
-        let t = self.acc + y;
-        self.comp = (t - self.acc) - y;
-        self.acc = t;
-        let now = (self.acc + 0.5).floor();
-        let n = (now - self.prev).max(0.) as u32;
-        self.prev = now;
-        n
+    pub(crate) fn try_take(&mut self, m: f64) -> CoreResult<u32> {
+        self.inner.try_take(m)
     }
 }
 #[cfg(feature = "native-cli")]
@@ -1015,7 +1005,7 @@ impl NativeCalendar {
             } else if leg.parent.is_none() {
                 let c = category(&leg);
                 let mass = if c == 1 { leg.amounts[1] } else { leg.amounts[0] };
-                let n = pick[c - 1].take(mass);
+                let n = pick[c - 1].try_take(mass)?;
                 fluid[c - 1] += mass;
                 integer[c - 1] += n as u64;
                 carried = n > 0;

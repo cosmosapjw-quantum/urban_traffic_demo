@@ -1273,26 +1273,16 @@ fn multi_source_reverse_dijkstra(n: usize, rev_adj: &[Vec<(usize, f64)>], source
     dist.into_iter().map(|d| d as f32).collect()
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 struct SystematicSampler {
-    acc: f64,
-    comp: f64,
-    prev: f64,
+    inner: crate::q10_theory::ExactDyadicSystematic,
 }
 impl SystematicSampler {
     fn new() -> Self {
-        Self { acc: 0.0, comp: 0.0, prev: 0.5f64.floor() }
+        Self { inner: crate::q10_theory::ExactDyadicSystematic::new() }
     }
-    fn take(&mut self, m: f64) -> u32 {
-        let m = if m.is_finite() && m > 0.0 { m } else { 0.0 };
-        let y = m - self.comp;
-        let t = self.acc + y;
-        self.comp = (t - self.acc) - y;
-        self.acc = t;
-        let now = (self.acc + 0.5).floor();
-        let n = (now - self.prev).max(0.0) as u32;
-        self.prev = now;
-        n
+    fn take(&mut self, m: f64) -> Result<u32> {
+        self.inner.push(m)
     }
 }
 
@@ -1445,7 +1435,11 @@ fn attribute_manifest_bus_legs(
     let is_inter = flag("\"interzonal\"");
 
     let (population, service_fraction, external_fraction, _, _) = config;
-    let mut pick = [SystematicSampler::new(); 3];
+    let mut pick = [
+        SystematicSampler::new(),
+        SystematicSampler::new(),
+        SystematicSampler::new(),
+    ];
     let mut bus_outward_requested = 0u64;
     let mut reassigned_legs = 0u64;
     let mut bus_return_requested = 0u64;
@@ -1516,7 +1510,7 @@ fn attribute_manifest_bus_legs(
                     } else {
                         mass
                     };
-                    let count = pick[cat - 1].take(sample_mass) as u64;
+                    let count = pick[cat - 1].take(sample_mass)? as u64;
                     if count == 0 || *external || !is_bus[m_idx] {
                         continue;
                     }

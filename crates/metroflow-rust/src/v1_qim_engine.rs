@@ -141,26 +141,12 @@ const NAN: f64 = f64::NAN;
 fn frac(x: f64) -> f64 {
     x - x.floor()
 }
-/// Deterministic systematic integerization: item i receives
-/// floor(C_i + 1/2) - floor(C_{i-1} + 1/2) where C is the running sum of masses.
-/// Every contiguous block keeps its total within +-1 and the grand total within 1/2.
-pub(crate) fn systematic(masses: &[f64]) -> Vec<u32> {
-    let mut out = Vec::with_capacity(masses.len());
-    let mut acc = 0.0f64;
-    let mut comp = 0.0f64;
-    let mut prev = 0.5f64.floor();
-    for &m in masses {
-        let m = if m.is_finite() && m > 0. { m } else { 0. };
-        // Kahan-compensated running sum keeps the 1/2 offset rounding stable.
-        let y = m - comp;
-        let t = acc + y;
-        comp = (t - acc) - y;
-        acc = t;
-        let now = (acc + 0.5).floor();
-        out.push((now - prev).max(0.) as u32);
-        prev = now;
-    }
-    out
+/// Deterministic exact binary-rational systematic integerization: item i receives
+/// floor(C_i + 1/2) - floor(C_{i-1} + 1/2) computed with zero rounding error via
+/// `crate::q10_systematic::systematic_checked`.
+/// Every contiguous block keeps its total strictly within (-1, +1) and grand total within 1/2.
+pub(crate) fn systematic(masses: &[f64]) -> CoreResult<Vec<u32>> {
+    crate::q10_systematic::systematic_checked(masses)
 }
 /// Inverse of the original release fraction (windows sorted by start, cumulative
 /// weights, the same ordering as the original `birth_between`).
@@ -960,7 +946,7 @@ impl<'a> QimEngine<'a> {
         }
         let mut groups_by_run = vec![Vec::new(); buses.len()];
         let group_mass: Vec<f64> = people.iter().map(|p| p.4 * m).collect();
-        let group_persons = systematic(&group_mass);
+        let group_persons = systematic(&group_mass)?;
         let mut bus_groups = Vec::new();
         let mut group_egress = Vec::new();
         for (k, p) in people.iter().enumerate() {
@@ -1086,7 +1072,7 @@ impl<'a> QimEngine<'a> {
         }
         let law_of = |f: usize| meta.get(f).map(|m| m.3.clone()).unwrap_or_else(|| Arc::new(vec![(0., 1.)]));
         let fluid_trucks: f64 = freight.iter().map(|f| f.2).sum();
-        let mut legacy_trucks = systematic(&freight.iter().map(|f| f.2).collect::<Vec<_>>());
+        let mut legacy_trucks = systematic(&freight.iter().map(|f| f.2).collect::<Vec<_>>())?;
         for (f, c) in cons.iter().enumerate() {
             legacy_trucks[f] = legacy_trucks[f].max((c.cargo / 2000.).ceil() as u32);
         }
@@ -1310,7 +1296,7 @@ impl<'a> QimEngine<'a> {
                 }
                 car_out.iter().map(|&l| s.counts[l]).collect()
             }
-            None => systematic(&car_out.iter().map(|&l| self.amounts[l][1] * m).collect::<Vec<_>>()),
+            None => systematic(&car_out.iter().map(|&l| self.amounts[l][1] * m).collect::<Vec<_>>())?,
         };
         let mut hour_int: BTreeMap<i64, f64> = BTreeMap::new();
         let mut occ_extra_mass = Vec::new();
@@ -1324,7 +1310,7 @@ impl<'a> QimEngine<'a> {
                 occ_extra_mass.push((occupancy - 1.).max(0.));
             }
         }
-        let extra = systematic(&occ_extra_mass);
+        let extra = systematic(&occ_extra_mass)?;
         let mut vehicle_counter = 0u32;
         let mut extra_iter = extra.into_iter();
         let mut car_persons_int = 0u64;
@@ -1376,7 +1362,7 @@ impl<'a> QimEngine<'a> {
                 }
                 int_out.iter().map(|&l| s.counts[l]).collect()
             }
-            None => systematic(&int_out.iter().map(|&l| self.amounts[l][0] * m).collect::<Vec<_>>()),
+            None => systematic(&int_out.iter().map(|&l| self.amounts[l][0] * m).collect::<Vec<_>>())?,
         };
         let mut internal_persons = 0u64;
         let mut internal_return = 0u64;
@@ -1417,7 +1403,7 @@ impl<'a> QimEngine<'a> {
                 }
                 uns_out.iter().map(|&l| s.counts[l]).collect()
             }
-            None => systematic(&uns_out.iter().map(|&l| self.amounts[l][0] * m).collect::<Vec<_>>()),
+            None => systematic(&uns_out.iter().map(|&l| self.amounts[l][0] * m).collect::<Vec<_>>())?,
         };
         let unsupported_persons: u64 = uns.iter().map(|&x| x as u64).sum();
         let unsupported_return: u64 = uns_out.iter().zip(&uns).map(|(&l, &c)| c as u64 * self.children[l].len() as u64).sum();
@@ -4874,15 +4860,21 @@ mod realization_sampler_tests {
             masses.push(match i % 7 {
                 0 => 0.,
                 1 => u * 3.,
-                2 => f64::NAN,
+                2 => f64::from_bits(0.5_f64.to_bits() - 1),
                 3 => 0.25,
                 _ => u * 0.05,
             });
         }
-        let batch = super::systematic(&masses);
+        let batch = super::systematic(&masses).unwrap();
         let mut run = crate::v1_calendar::Systematic::new();
-        let stream: Vec<u32> = masses.iter().map(|&m| run.take(m)).collect();
+        let stream: Vec<u32> = masses.iter().map(|&m| run.try_take(m).unwrap()).collect();
         assert_eq!(batch, stream);
         assert!(batch.iter().map(|&x| x as u64).sum::<u64>() > 1000);
+        // Fail-closed parity on invalid / saturating inputs
+        for bad in [f64::NAN, -1e-9, f64::INFINITY, 4_294_967_296.0] {
+            assert!(super::systematic(&[bad]).is_err());
+            let mut r = crate::v1_calendar::Systematic::new();
+            assert!(r.try_take(bad).is_err());
+        }
     }
 }
