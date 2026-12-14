@@ -67,7 +67,7 @@ fn run(
     let report = q10_gate::validate_with_mode(root, &plan, require_approved)?;
 
     if let Some((out_path, input_commit)) = emit_c10 {
-        let c09_sha = file_sha(&root.join("results/q10_release_recovery/C09/1/combined.json"))?;
+        let c09_sha = file_sha(&root.join("results/q10_release_recovery/C09/2/combined.json"))?;
         let plan_sha = file_sha(&root.join(qim_plan::AUTHORITY))?;
         let gate_sha = file_sha(
             &root.join("artifacts/q10_release_recovery_20261214/Q10_RELEASE_GATE.json"),
@@ -76,12 +76,12 @@ fn run(
             "schema": "metroflow.q10.node_receipt.v1",
             "node": "C10",
             "title": "출시 판정기",
-            "attempt": 1,
+            "attempt": 2,
             "status": "VERIFIED",
             "input_commit": input_commit,
             "upstream_receipts": {
                 "C09": {
-                    "path": "results/q10_release_recovery/C09/1/combined.json",
+                    "path": "results/q10_release_recovery/C09/2/combined.json",
                     "sha256": c09_sha
                 }
             },
@@ -113,10 +113,11 @@ fn run(
                 "forced_proven_reduction_on_overlapping_r04_intervals",
                 "resealed_920s_timing_csv_with_updated_sha256",
                 "host_path_leak_home_or_mnt",
-                "require_approved_rejects_candidate_ready"
+                "require_approved_rejects_candidate_ready",
+                "r04_proven_regression_vs_proven_worsening_tamper"
             ],
             "gate_validation_report": report,
-            "diff_identifier": "C10-v1.5.1-release-gate-and-plan-transition"
+            "diff_identifier": "C10-attempt2-hardened-release-gate-and-tamper-tests"
         });
         let text = serde_json::to_string_pretty(&receipt).map_err(|e| e.to_string())? + "\n";
         require(

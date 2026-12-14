@@ -147,7 +147,9 @@ fn q10_v1_5_1_rejects_all_8_tamper_and_forgery_classes() {
     // 1. Missing receipt fails closed.
     {
         let m = mirror_repo_for_v1_5_1("missing");
-        fs::remove_file(m.0.join("results/q10_release_recovery/C08/1/loto.json")).unwrap();
+        let gate = read_json(&m.0.join("artifacts/q10_release_recovery_20261214/Q10_RELEASE_GATE.json")).unwrap();
+        let c08_rel = gate["evidence"]["C08"]["path"].as_str().unwrap();
+        fs::remove_file(m.0.join(c08_rel)).unwrap();
         assert!(qim_plan::validate(&m.0).is_err(), "missing receipt must fail");
     }
 
@@ -164,7 +166,9 @@ fn q10_v1_5_1_rejects_all_8_tamper_and_forgery_classes() {
     // 3. Foreign candidate hash mismatch (1-byte change to C09 receipt without matching gate).
     {
         let m = mirror_repo_for_v1_5_1("foreign");
-        let p = m.0.join("results/q10_release_recovery/C09/1/combined.json");
+        let gate = read_json(&m.0.join("artifacts/q10_release_recovery_20261214/Q10_RELEASE_GATE.json")).unwrap();
+        let c09_rel = gate["evidence"]["C09"]["path"].as_str().unwrap();
+        let p = m.0.join(c09_rel);
         let mut bytes = fs::read(&p).unwrap();
         bytes.push(b' ');
         fs::write(&p, bytes).unwrap();
@@ -199,52 +203,71 @@ fn q10_v1_5_1_rejects_all_8_tamper_and_forgery_classes() {
     // 6. Forced `PROVEN_REDUCTION` verdict on overlapping C06 R04 intervals (even when resealed!) fails closed!
     {
         let m = mirror_repo_for_v1_5_1("forced-verdict");
-        let c06_p = m.0.join("results/q10_release_recovery/C06/1/policy.json");
+        let gate_p = m.0.join("artifacts/q10_release_recovery_20261214/Q10_RELEASE_GATE.json");
+        let mut gate = read_json(&gate_p).unwrap();
+        let c06_rel = gate["evidence"]["C06"]["path"].as_str().unwrap().to_owned();
+        let c06_p = m.0.join(&c06_rel);
         let mut c06 = read_json(&c06_p).unwrap();
         c06["fresh_q10_c04_engine_evaluation"]["interval_dominance"]
             ["spillback_enroute_on_vs_fixed"]["outward_28613"]["verdict"] =
             json!("PROVEN_REDUCTION");
         fs::write(&c06_p, serde_json::to_vec_pretty(&c06).unwrap()).unwrap();
         let new_c06_sha = file_sha(&c06_p).unwrap();
-        let gate_p = m.0.join("artifacts/q10_release_recovery_20261214/Q10_RELEASE_GATE.json");
-        let mut gate = read_json(&gate_p).unwrap();
         gate["evidence"]["C06"]["sha256"] = json!(new_c06_sha);
+        gate["production_release_status"] = json!("CANDIDATE_READY");
+        gate["release_accepted"] = json!(false);
+        gate.as_object_mut().unwrap().remove("approval_evidence");
         reseal_gate_and_plan(&m.0, &gate);
+        let err = qim_plan::validate(&m.0).unwrap_err();
         assert!(
-            qim_plan::validate(&m.0).is_err(),
-            "forced PROVEN_REDUCTION on overlapping R04 intervals must fail even when resealed"
+            err.contains("INCONCLUSIVE"),
+            "forced PROVEN_REDUCTION on overlapping R04 intervals must fail citing INCONCLUSIVE, got: {err}"
         );
     }
 
-    // 7. B01 resealed `920.534734 s` timing.csv row with updated SHA-256 across C05 + gate fails closed!
-    {
-        let m = mirror_repo_for_v1_5_1("resealed-920s");
-        let csv_p = m.0.join("results/q10_release_recovery/C05/1/timing.csv");
+    // 7. B01 resealed `920.534734 s` timing.csv row (testing BOTH meets_600s_target=false and true) fails closed!
+    for meets_flag in ["false", "true"] {
+        let m = mirror_repo_for_v1_5_1(&format!("resealed-920s-{meets_flag}"));
+        let gate_p = m.0.join("artifacts/q10_release_recovery_20261214/Q10_RELEASE_GATE.json");
+        let mut gate = read_json(&gate_p).unwrap();
+        let csv_rel = gate["evidence"]["C05_CSV"]["path"].as_str().unwrap().to_owned();
+        let c05_rel = gate["evidence"]["C05"]["path"].as_str().unwrap().to_owned();
+        let csv_p = m.0.join(&csv_rel);
         let csv_orig = fs::read_to_string(&csv_p).unwrap();
         let mut lines: Vec<String> = csv_orig.lines().map(str::to_owned).collect();
+        let header: Vec<&str> = lines[0].split(',').collect();
+        let wall_idx = header.iter().position(|&h| h == "wall_s").expect("wall_s column");
+        let meets_idx = header
+            .iter()
+            .position(|&h| h == "meets_600s_target")
+            .expect("meets_600s_target column");
+        assert_eq!(wall_idx, 10);
+        assert_eq!(meets_idx, 24);
         let idx = lines
             .iter()
             .position(|l| l.contains(",B_fast,") && l.contains(",coarse,"))
             .expect("find coarse B_fast row");
         let mut cols: Vec<String> = lines[idx].split(',').map(str::to_owned).collect();
-        // wall_s is column 6 in C05 timing.csv
-        cols[6] = "920.534734".into();
+        cols[wall_idx] = "920.534734".into();
+        cols[meets_idx] = meets_flag.into();
         lines[idx] = cols.join(",");
         fs::write(&csv_p, lines.join("\n") + "\n").unwrap();
         let new_csv_sha = file_sha(&csv_p).unwrap();
-        let c05_p = m.0.join("results/q10_release_recovery/C05/1/timing.json");
+        let c05_p = m.0.join(&c05_rel);
         let mut c05 = read_json(&c05_p).unwrap();
         c05["timing_csv_sha256"] = json!(new_csv_sha);
         fs::write(&c05_p, serde_json::to_vec_pretty(&c05).unwrap()).unwrap();
         let new_c05_sha = file_sha(&c05_p).unwrap();
-        let gate_p = m.0.join("artifacts/q10_release_recovery_20261214/Q10_RELEASE_GATE.json");
-        let mut gate = read_json(&gate_p).unwrap();
         gate["evidence"]["C05_CSV"]["sha256"] = json!(new_csv_sha);
         gate["evidence"]["C05"]["sha256"] = json!(new_c05_sha);
+        gate["production_release_status"] = json!("CANDIDATE_READY");
+        gate["release_accepted"] = json!(false);
+        gate.as_object_mut().unwrap().remove("approval_evidence");
         reseal_gate_and_plan(&m.0, &gate);
+        let err = qim_plan::validate(&m.0).unwrap_err();
         assert!(
-            qim_plan::validate(&m.0).is_err(),
-            "resealed 920.534734 s timing.csv must fail independent raw-row re-aggregation"
+            err.contains("600.0") || err.contains("meets_600s_target"),
+            "resealed 920.534734 s timing.csv ({meets_flag}) must fail raw-row 600 s re-aggregation, got: {err}"
         );
     }
 
@@ -257,5 +280,42 @@ fn q10_v1_5_1_rejects_all_8_tamper_and_forgery_classes() {
             json!(concat!("leaked ", "/", "mnt/extdrive/secret"));
         reseal_gate_and_plan(&m.0, &gate);
         assert!(qim_plan::validate(&m.0).is_err(), "leaked /mnt/ host path must fail");
+    }
+
+    // 9. R04 strictly separated regression (`cand=[20, 25] > ctrl=[5, 10]`) requires `PROVEN_REGRESSION`
+    //    and rejects stale `PROVEN_WORSENING` or `INCONCLUSIVE` even when resealed!
+    for (verdict, expect_ok) in [
+        ("PROVEN_REGRESSION", true),
+        ("PROVEN_WORSENING", false),
+        ("INCONCLUSIVE", false),
+    ] {
+        let m = mirror_repo_for_v1_5_1(&format!("r04-reg-{verdict}"));
+        let gate_p = m.0.join("artifacts/q10_release_recovery_20261214/Q10_RELEASE_GATE.json");
+        let mut gate = read_json(&gate_p).unwrap();
+        let c06_rel = gate["evidence"]["C06"]["path"].as_str().unwrap().to_owned();
+        let c06_p = m.0.join(&c06_rel);
+        let mut c06 = read_json(&c06_p).unwrap();
+        let entry = &mut c06["fresh_q10_c04_engine_evaluation"]["interval_dominance"]
+            ["spillback_enroute_on_vs_fixed"]["outward_28613"];
+        entry["candidate_interval_s"] = json!([20.0, 25.0]);
+        entry["control_interval_s"] = json!([5.0, 10.0]);
+        entry["verdict"] = json!(verdict);
+        fs::write(&c06_p, serde_json::to_vec_pretty(&c06).unwrap()).unwrap();
+        let new_c06_sha = file_sha(&c06_p).unwrap();
+        gate["evidence"]["C06"]["sha256"] = json!(new_c06_sha);
+        gate["production_release_status"] = json!("CANDIDATE_READY");
+        gate["release_accepted"] = json!(false);
+        gate.as_object_mut().unwrap().remove("approval_evidence");
+        reseal_gate_and_plan(&m.0, &gate);
+        let res = qim_plan::validate(&m.0);
+        if expect_ok {
+            assert!(res.is_ok(), "PROVEN_REGRESSION on [20,25] vs [5,10] must pass, got: {res:?}");
+        } else {
+            let err = res.unwrap_err();
+            assert!(
+                err.contains("PROVEN_REGRESSION"),
+                "verdict `{verdict}` on [20,25] vs [5,10] must fail citing PROVEN_REGRESSION, got: {err}"
+            );
+        }
     }
 }

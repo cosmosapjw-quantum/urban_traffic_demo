@@ -341,7 +341,7 @@ fn verify_r04_interval_entry(entry: &Value, label: &str) -> Result<()> {
     let expected = if cu < rl {
         "PROVEN_REDUCTION"
     } else if cl > ru {
-        "PROVEN_WORSENING"
+        "PROVEN_REGRESSION"
     } else {
         "INCONCLUSIVE"
     };
@@ -353,68 +353,103 @@ fn verify_r04_interval_entry(entry: &Value, label: &str) -> Result<()> {
     )
 }
 
+fn verify_c06_arm(a: &Value, label: &str) -> Result<()> {
+    let psc = a["proof_status_counts"]
+        .as_object()
+        .ok_or_else(|| format!("{label}: missing proof_status_counts"))?;
+    let total: u64 = psc.values().map(|v| v.as_u64().unwrap_or(0)).sum();
+    require(
+        total == 28_613 && psc["unreachable"].as_u64() == Some(0),
+        &format!("{label}: trip total={total} != 28613 or unreachable > 0"),
+    )?;
+    let max_err = a["replay_max_abs_err_s"]
+        .as_f64()
+        .ok_or_else(|| format!("{label}: missing replay_max_abs_err_s"))?;
+    require(
+        max_err.is_finite() && max_err <= 1e-6,
+        &format!("{label}: replay error {max_err} > 1e-6"),
+    )?;
+    let out = &a["outward_28613"];
+    let pk = &a["peak_exposed"];
+    let out_n = out["n"].as_u64().ok_or_else(|| format!("{label}: missing outward_28613.n"))?;
+    let out_cens = out["censored_count"].as_u64().ok_or_else(|| format!("{label}: missing outward_28613.censored_count"))?;
+    let out_uncens = out["uncensored_count"].as_u64().ok_or_else(|| format!("{label}: missing outward_28613.uncensored_count"))?;
+    let pk_n = pk["n"].as_u64().ok_or_else(|| format!("{label}: missing peak_exposed.n"))?;
+    let pk_cens = pk["censored_count"].as_u64().ok_or_else(|| format!("{label}: missing peak_exposed.censored_count"))?;
+    let pk_uncens = pk["uncensored_count"].as_u64().ok_or_else(|| format!("{label}: missing peak_exposed.uncensored_count"))?;
+    require(
+        out_n == 28_613
+            && out_cens + out_uncens == 28_613
+            && pk_n == 8_433
+            && pk_cens + pk_uncens == 8_433,
+        &format!(
+            "{label}: sample count invariant failed (out_n={out_n}, out_cens={out_cens}, out_uncens={out_uncens}, pk_n={pk_n}, pk_cens={pk_cens}, pk_uncens={pk_uncens})"
+        ),
+    )
+}
+
 fn verify_c06_policy(c06: &Value) -> Result<Value> {
-    let eval = &c06["fresh_q10_c04_engine_evaluation"];
-    let dom = &eval["interval_dominance"];
-    verify_r04_interval_entry(
-        &dom["spillback_enroute_on_vs_uncontrolled_q08"]["outward_28613"],
-        "C06.spillback_vs_uncontrolled.outward",
-    )?;
-    require(
-        dom["spillback_enroute_on_vs_uncontrolled_q08"]["outward_28613"]["verdict"]
-            == "PROVEN_REDUCTION",
-        "C06 spillback vs uncontrolled must be PROVEN_REDUCTION",
-    )?;
-    verify_r04_interval_entry(
-        &dom["spillback_enroute_on_vs_fixed"]["outward_28613"],
-        "C06.spillback_on_vs_fixed.outward",
-    )?;
-    verify_r04_interval_entry(
-        &dom["spillback_enroute_off_vs_fixed"]["outward_28613"],
-        "C06.spillback_off_vs_fixed.outward",
-    )?;
-    verify_r04_interval_entry(
-        &dom["spillback_enroute_on_vs_fixed"]["peak_exposed"],
-        "C06.spillback_on_vs_fixed.peak",
-    )?;
-    require(
-        dom["spillback_on_vs_off_realization_audit"]["treated_as_single_realization"] == true,
-        "C06 must disclose spillback on/off single physical realization",
-    )?;
-    let arms = eval["arms"].as_object().ok_or("C06 fresh arms missing")?;
-    for name in [
-        "fixed",
-        "spillback_enroute_off",
-        "spillback_enroute_on",
-        "uncontrolled_q08_enroute_on",
+    let mut arms_verified = 0usize;
+    for (sec_key, sec_lbl) in [
+        ("fresh_q10_c04_engine_evaluation", "C06.fresh"),
+        ("frozen_q09_re_evaluation", "C06.frozen"),
     ] {
-        let a = arms
-            .get(name)
-            .ok_or_else(|| format!("C06 missing fresh arm {name}"))?;
-        let psc = a["proof_status_counts"]
+        let eval = &c06[sec_key];
+        let dom = &eval["interval_dominance"];
+        for (cmp_key, req_reduction) in [
+            ("spillback_enroute_on_vs_uncontrolled_q08", true),
+            ("spillback_enroute_on_vs_fixed", false),
+            ("spillback_enroute_off_vs_fixed", false),
+        ] {
+            for pop in ["outward_28613", "peak_exposed"] {
+                let lbl = format!("{sec_lbl}.{cmp_key}.{pop}");
+                verify_r04_interval_entry(&dom[cmp_key][pop], &lbl)?;
+                if req_reduction {
+                    require(
+                        dom[cmp_key][pop]["verdict"] == "PROVEN_REDUCTION",
+                        &format!("{lbl} must be PROVEN_REDUCTION"),
+                    )?;
+                }
+            }
+        }
+        require(
+            dom["spillback_on_vs_off_realization_audit"]["treated_as_single_realization"] == true,
+            &format!("{sec_lbl}: must disclose spillback on/off single physical realization"),
+        )?;
+        let arms = eval["arms"]
             .as_object()
-            .ok_or("C06 proof_status_counts")?;
-        let total: u64 = psc
-            .values()
-            .map(|v| v.as_u64().unwrap_or(0))
-            .sum();
-        require(
-            total == 28_613 && psc["unreachable"].as_u64() == Some(0),
-            &format!("C06 arm {name} trip total={total} != 28613 or unreachable > 0"),
-        )?;
-        let max_err = a["replay_max_abs_err_s"]
-            .as_f64()
-            .ok_or("C06 replay_max_abs_err_s")?;
-        require(
-            max_err.is_finite() && max_err <= 1e-6,
-            &format!("C06 arm {name} replay error {max_err} > 1e-6"),
-        )?;
+            .ok_or_else(|| format!("{sec_lbl}: arms missing"))?;
+        for name in [
+            "fixed",
+            "spillback_enroute_off",
+            "spillback_enroute_on",
+            "uncontrolled_q08_enroute_on",
+        ] {
+            let a = arms
+                .get(name)
+                .ok_or_else(|| format!("{sec_lbl}: missing arm {name}"))?;
+            verify_c06_arm(a, &format!("{sec_lbl}.{name}"))?;
+            arms_verified += 1;
+        }
     }
+    let br = &c06["branch_active_enroute_control_cases"];
+    let flag_iso = &br["flagship_uncontrolled_enroute_isolation"];
+    verify_c06_arm(&flag_iso["enroute_off"], "C06.branch_active.enroute_off")?;
+    arms_verified += 1;
+    require(
+        flag_iso["distinct_trips_csv_sha256"] == true
+            && flag_iso["enroute_on_switches"].as_u64().is_some_and(|n| n > 0)
+            && br["causal_spillback_midtrip_closure_witness"]["enroute_on"]["enroute_switches"]
+                .as_u64()
+                .is_some_and(|n| n > 0),
+        "C06 branch-active en-route control cases must have active switches",
+    )?;
+    let dom = &c06["fresh_q10_c04_engine_evaluation"]["interval_dominance"];
     Ok(json!({
         "spillback_vs_uncontrolled": dom["spillback_enroute_on_vs_uncontrolled_q08"]["outward_28613"]["verdict"],
         "spillback_on_vs_fixed": dom["spillback_enroute_on_vs_fixed"]["outward_28613"]["verdict"],
         "single_realization_disclosed": true,
-        "arms_verified": 4
+        "arms_verified": arms_verified
     }))
 }
 
@@ -463,17 +498,29 @@ fn verify_c07_matrix(c07: &Value) -> Result<Value> {
     }
     require(rows_checked == 9, "C07 expected 9 routing regret rows")?;
     let svc = &c07["service_2x2_factorial_125_0625"];
+    let dcl = &svc["dedicated_closed_ablation"];
+    for g in ["coarse_1.25s", "fine_0.625s"] {
+        let dm = &dcl[g];
+        require(
+            dm["transit_requested"].as_u64() == Some(30_020)
+                && dm["vehicle_conservation_residual"].as_i64() == Some(0)
+                && dm["passenger_conservation_residual"].as_i64() == Some(0),
+            &format!("C07 dedicated_closed_ablation.{g} conservation/denominator check failed"),
+        )?;
+    }
     require(
         svc["gate_pass"] == true
             && svc["transit_passenger_denominator"].as_u64() == Some(30_020)
             && svc["dedicated_closure_restart_43200_bit_identical"] == true
+            && svc["dedicated_closure_resume_metadata_verified"] == true
             && svc["failed_mixed_closure_control_preserved"] == true,
-        "C07 Part 3 2x2 service factorial gate failed",
+        "C07 Part 3 2x2 service factorial + dedicated_closed ablation gate failed",
     )?;
     Ok(json!({
         "cfl_pairs_passed": 15,
         "routing_regret_rows_verified": rows_checked,
-        "service_denominator": 30_020
+        "service_denominator": 30_020,
+        "dedicated_closed_ablation_verified": true
     }))
 }
 
@@ -500,16 +547,29 @@ fn verify_c08_loto(c08: &Value) -> Result<Value> {
     let gr = &loto["bound_estimands_by_family"]["gridiron"];
     let elong = &gr["paired_elong_w1_log_estimand"];
     let ci = elong["ci95"].as_array().ok_or("C08 gridiron elong ci95")?;
+    let proto = &gr["r09_bootstrap_protocol"];
+    let q09_el = &gr["retained_q09_town_mean_ratio_elong_estimand"];
+    let q09_ci = q09_el["ci95"]
+        .as_array()
+        .ok_or("C08 gridiron retained Q09 elong ci95")?;
     require(
         ci.len() == 2
+            && q09_ci.len() == 2
+            && proto["bootstrap_draws"].as_u64() == Some(10_000)
+            && proto["bootstrap_seed"].as_u64() == Some(20_261_214)
+            && proto["seed_permutation_bit_identical"] == true
+            && elong["unit"] == "dimensionless_ratio_exp_mean_log_w1"
             && elong["estimand_id"] == elong["ci95_estimand_id"]
             && elong["n_towns"].as_u64() == Some(24)
             && elong["n_seeds_per_town"].as_u64() == Some(2)
             && ci[1].as_f64().is_some_and(|u| u < 1.0)
+            && q09_el["unit"] == "dimensionless_ratio_of_town_mean_w1_log"
+            && q09_el["estimand_id"] == q09_el["ci95_estimand_id"]
+            && q09_ci[1].as_f64().is_some_and(|u| u < 1.0)
             && gr["block_elongation_barycentre_ratio_v21"]
                 .as_f64()
                 .is_some_and(|r| r > 1.0),
-        "C08 bound estimand separation (0.6406 CI95 < 1 vs 1.1723 barycentre) failed",
+        "C08 bound estimand separation (R09 10k geom CI95 < 1, Q09 2k arith CI95 < 1, vs 1.1723 barycentre) failed",
     )?;
     require(
         c08["leakage_injection_audit"]["strict_sensitivity_detected"] == true
@@ -528,7 +588,9 @@ fn verify_c08_loto(c08: &Value) -> Result<Value> {
 fn verify_c09_combined(c09: &Value) -> Result<Value> {
     require(
         c09["gate_pass"] == true
-            && c09["transit_row_off_regression_check"]["bit_identical_to_c04"] == true,
+            && c09["transit_row_off_regression_check"]["bit_identical_to_c04"] == true
+            && c09["transit_row_off_regression_check"]["full_day_86400s_rustc_1_99_vs_1_100_1_bit_identical"]
+                == true,
         "C09 gate_pass or TransitRowMode::Off parity failed",
     )?;
     let mat = &c09["product_mode_matrix_feeder_2160_100k_86400s"];
@@ -538,6 +600,7 @@ fn verify_c09_combined(c09: &Value) -> Result<Value> {
             && cmb["post_advance_transit_row_isolation_verified"] == true
             && cmb["threads_1_vs_8_parity"]["bit_identical"] == true
             && cmb["restart_43200s_parity"]["bit_identical"] == true
+            && cmb["restart_43200s_parity"]["resume_transit_row_metadata_verified"] == true
             && cmb["route_switches_total"].as_u64().is_some_and(|s| s > 0)
             && cmb["transit_completion_pct"]
                 .as_f64()
@@ -734,6 +797,22 @@ pub fn validate_with_mode(root: &Path, p: &Value, require_approved: bool) -> Res
         )?;
     }
 
+    let contract = bound_json(
+        root,
+        &json!({"path": CONTRACT_PATH, "sha256": CONTRACT_SHA}),
+        true,
+    )?;
+    let mut contract_witness_ids: BTreeSet<String> = BTreeSet::new();
+    for item in contract["witness_to_verification_bindings"]
+        .as_array()
+        .ok_or("Q10 contract witness_to_verification_bindings missing")?
+    {
+        let wid = item["witness_id"]
+            .as_str()
+            .ok_or("Q10 contract witness_id missing")?;
+        contract_witness_ids.insert(wid.to_owned());
+    }
+
     let witnesses = gate["b01_witnesses_resolution"]
         .as_object()
         .ok_or("Q10 b01_witnesses_resolution missing")?;
@@ -742,12 +821,20 @@ pub fn validate_with_mode(root: &Path, p: &Value, require_approved: bool) -> Res
             && Q10_WITNESS_IDS.iter().all(|w| witnesses.contains_key(*w)),
         "Q10 b01_witnesses_resolution must cover all 5 B01 witnesses",
     )?;
+    let mut seen_contract_ids: BTreeSet<String> = BTreeSet::new();
     for w in Q10_WITNESS_IDS {
         let entry = &witnesses[w];
         let owner = entry["owner_node"].as_str().ok_or("witness owner_node")?;
         let tests_n = entry["verified_tests_count"]
             .as_u64()
             .ok_or("witness verified_tests_count")?;
+        let cwid = entry["contract_witness_id"]
+            .as_str()
+            .ok_or("witness contract_witness_id missing")?;
+        require(
+            contract_witness_ids.contains(cwid) && seen_contract_ids.insert(cwid.to_owned()),
+            &format!("Q10 witness {w} has unknown or duplicate contract_witness_id `{cwid}`"),
+        )?;
         require(
             entry["status"] == "VERIFIED"
                 && (loaded.contains_key(owner) || owner == "C10")
@@ -755,6 +842,10 @@ pub fn validate_with_mode(root: &Path, p: &Value, require_approved: bool) -> Res
             &format!("Q10 witness {w} unresolved or zero test count"),
         )?;
     }
+    require(
+        seen_contract_ids == contract_witness_ids,
+        "Q10 b01_witnesses_resolution contract_witness_id coverage mismatch",
+    )?;
 
     // 4. Enforce strict CANDIDATE_READY vs APPROVED separation (no self-approval, no Q09 inheritance).
     let status = p["production_release_status"]

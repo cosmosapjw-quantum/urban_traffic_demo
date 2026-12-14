@@ -75,8 +75,8 @@
       "sha256": "7a32c387a852c836f053cb42661c86d2f5069930d792ddc6ba2d1f528fd48041"
     },
     "C02": {
-      "path": "results/q10_release_recovery/C02/1/solver.json",
-      "sha256": "642f54f7c960275b2021f4a7459dd42aa7766896d7ced05ec34776e04c72d579"
+      "path": "results/q10_release_recovery/C02/2/solver.json",
+      "sha256": "5e33113957b93aed996ef290db7fdaa710f83ceb5ff6c1fda6aa7bfe3529c969"
     },
     "C03": {
       "path": "results/q10_release_recovery/C03/1/counts.json",
@@ -87,35 +87,35 @@
       "sha256": "17a940b6bfc5aa80a28cbb69e19b98bd427d13e0389d3a3c0ec04e4d698b5c34"
     },
     "C05_CSV": {
-      "path": "results/q10_release_recovery/C05/1/timing.csv",
-      "sha256": "e143c63d05e8ea953c62bbfcde52f36a86d7f729eff378ee6791a430fd3b6492"
+      "path": "results/q10_release_recovery/C05/3/timing.csv",
+      "sha256": "8e163a8014b924afffb51f287e2c59e4f7115bc73bd908dc1a4cb51a17340f6c"
     },
     "C05": {
-      "path": "results/q10_release_recovery/C05/1/timing.json",
-      "sha256": "11a28a3274d894ac02378fa999b28e69d5485974d07445dc750f489f9b18006e"
+      "path": "results/q10_release_recovery/C05/3/timing.json",
+      "sha256": "4033b024dd4d41e12dfc748bb49ff88be84649f847e70174ba77a9aabdcc449b"
     },
     "C06": {
-      "path": "results/q10_release_recovery/C06/1/policy.json",
-      "sha256": "a5b92b9e38f7c27eae83ed1fb8779953e20c98cce9ad3b7a200db99ceb5fc3be"
+      "path": "results/q10_release_recovery/C06/2/policy.json",
+      "sha256": "8fa6651fdb0012eddeae663ab8bfd3c31d24a6825eb8e3ee467a641c1b6f781c"
     },
     "C07": {
-      "path": "results/q10_release_recovery/C07/1/matrix.json",
-      "sha256": "e3af7014b713c898986ab8c229b55b7d5a1f5e04c9716db63d5b0b8a4eb00b5d"
+      "path": "results/q10_release_recovery/C07/2/matrix.json",
+      "sha256": "78e97c17ed6ec4f036a0fb42fe216e4108d7aaafbbba456b44756df0cd1be0a6"
     },
     "C08": {
-      "path": "results/q10_release_recovery/C08/1/loto.json",
-      "sha256": "a5f63bc73fe3a9a0bbb83264911f330582a1278c6a9cc11a4df3d79a6a906c84"
+      "path": "results/q10_release_recovery/C08/2/loto.json",
+      "sha256": "7af72bd58b2efeaf45358785a637bc44d5f3f5b11f3863b0f80750a120c64550"
     },
     "C09": {
-      "path": "results/q10_release_recovery/C09/1/combined.json",
-      "sha256": "c43341c2bb391cb5c49d0beb2d90b6003a4803b441d72e1b4eed2fdf5d9e6f3d"
+      "path": "results/q10_release_recovery/C09/2/combined.json",
+      "sha256": "60679515afd82b8dd0d616319ed39a954cc4531d0ff95a2e98761903dcdac3e6"
     }
   },
   "blockers_resolution": {
     "B01_PLAN_V1_4_0_FAILED": {
       "owner_node": "C10",
       "status": "VERIFIED",
-      "verified_tests_count": 9,
+      "verified_tests_count": 10,
       "summary": "Retained PLAN_1_4.json and PLAN_1_5_0.json verbatim; separated v1.5.1 q10_gate.rs from untouched q09_gate.rs with unapproved CANDIDATE_READY start."
     },
     "B02_FOUR_GRID_13_OF_15": {
@@ -127,7 +127,7 @@
     "B03_Q04_ARCHIVE_MISSING_1671": {
       "owner_node": "C10",
       "status": "VERIFIED",
-      "verified_tests_count": 9,
+      "verified_tests_count": 10,
       "summary": "Repo-self-contained v1.5.1 plan validation runs with zero host paths under HOME=/nonexistent_cleanroom_home."
     },
     "B04_MORPHOLOGY_BLK_T1_01": {
@@ -145,8 +145,8 @@
     "B06_FEEDER_MIXED_TRAFFIC_GRIDLOCK": {
       "owner_node": "C07",
       "status": "VERIFIED",
-      "verified_tests_count": 8,
-      "summary": "2x2 service factorial verifies 30,020/30,020 (100%) transit completion on dedicated ROW (coarse/fine + 43,200s restart) while preserving failed mixed_closure control."
+      "verified_tests_count": 10,
+      "summary": "2x2 service factorial plus mandatory R08 dedicated_closed ablation verify 30,020/30,020 (100%) transit completion on dedicated ROW (coarse/fine + 43,200s restart with resume metadata) while preserving failed mixed_closure control."
     },
     "B07_FORMAL_PROOFS_0_OF_5": {
       "owner_node": "C04",
@@ -157,13 +157,13 @@
     "B08_PERF_600S_TARGET_FINE": {
       "owner_node": "C05",
       "status": "VERIFIED",
-      "verified_tests_count": 11,
-      "summary": "Independent raw-row re-aggregation verifies 1-thread isolated AB-BA-AB fast medians (516.938 s coarse, 358.951 s fine, max 531.265 s < 600 s, max RSS 160.5 MiB < 4 GiB) and exact state parity."
+      "verified_tests_count": 12,
+      "summary": "Independent raw-row re-aggregation verifies 1-thread NVMe AB-BA-AB fast medians under rustc 1.100.1 (273.081 s coarse, 323.091 s fine, max 325.121 s < 600 s, max RSS 161.4 MiB < 4 GiB), uncensored_trips=28613, and 100% bit-identical 86,400 s state parity."
     },
     "B09_PUBLIC_PACKAGING_UGD4": {
       "owner_node": "C09",
       "status": "VERIFIED",
-      "verified_tests_count": 46,
+      "verified_tests_count": 47,
       "summary": "Combined cfl=dyadic + route_spillback=causal + transit_row=dedicated integration verified end-to-end with spatial folding, LUTI next-demand coupling, and isolated python3 -S frontend."
     }
   },
@@ -172,31 +172,36 @@
       "owner_node": "C02",
       "status": "VERIFIED",
       "verified_tests_count": 12,
-      "summary": "Exact rational oracle (C01) and non-FIFO certified TDSP solver (C02) eliminate single-label non-FIFO optimality claims and enforce R04 interval dominance (C06)."
+      "summary": "Exact rational oracle (C01) and non-FIFO certified TDSP solver (C02) eliminate single-label non-FIFO optimality claims and enforce R04 interval dominance (C06).",
+      "contract_witness_id": "W1_NON_FIFO_TDSP_AND_FALSE_EXACT"
     },
     "W2_SYSTEMATIC_ROUNDING_OVERFLOW": {
       "owner_node": "C03",
       "status": "VERIFIED",
       "verified_tests_count": 5,
-      "summary": "Unified exact 1152-bit dyadic accumulator fixes 0.5-1ULP -> [0] and eliminates u32::MAX saturation across engine, calendar, and converge."
+      "summary": "Unified exact 1152-bit dyadic accumulator fixes 0.5-1ULP -> [0] and eliminates u32::MAX saturation across engine, calendar, and converge.",
+      "contract_witness_id": "W2_SYSTEMATIC_ROUNDING_AND_U32_SATURATION"
     },
     "W3_R12_STRICT_ELISION_GAP": {
       "owner_node": "C04",
       "status": "VERIFIED",
       "verified_tests_count": 3,
-      "summary": "Unified strict elision predicate with 1-ULP guard, closed-endpoint !clock_events protection, and verified positive strict_extra_elisions (125,331/139,580 on flagship, 0 missed sinks)."
+      "summary": "Unified strict elision predicate with 1-ULP guard, closed-endpoint !clock_events protection, and verified positive strict_extra_elisions (125,331/139,580 on flagship, 0 missed sinks).",
+      "contract_witness_id": "W3_STRICT_NO_SINK_CLOSED_ENDPOINT_AND_ZERO_ELISIONS"
     },
     "W4_RESEALED_PERF_CSV": {
       "owner_node": "C05",
       "status": "VERIFIED",
-      "verified_tests_count": 11,
-      "summary": "Independent Rust raw CSV re-aggregator rejects resealed 920.534734 s rows, duplicates, NaNs, boundary equality, and mismatched summaries even with updated SHA-256."
+      "verified_tests_count": 12,
+      "summary": "Independent Rust raw CSV re-aggregator rejects resealed 920.534734 s rows, duplicates, NaNs, boundary equality, and mismatched summaries even with updated SHA-256.",
+      "contract_witness_id": "W4_RESEALED_920S_TIMING_CSV_AND_RAW_REAGGREGATION"
     },
     "W5_N07_ESTIMAND_MISLABEL": {
       "owner_node": "C08",
       "status": "VERIFIED",
       "verified_tests_count": 4,
-      "summary": "BoundMorphEstimand enforces estimand_id == ci95_estimand_id separating gridiron barycentre elongation 1.1723 from paired log-W1 ratio 0.6406 CI95 [0.5440, 0.7683]."
+      "summary": "BoundMorphEstimand enforces estimand_id == ci95_estimand_id, separating gridiron barycentre elongation 1.1723 from both R09 10,000-draw seed-20261214 geometric-mean ratio 0.6319 CI95 [0.5239, 0.7847] and retained Q09 arithmetic ratio 0.6406 CI95 [0.5440, 0.7683].",
+      "contract_witness_id": "W5_MORPHOLOGY_CI95_MISLABELING_AND_LOTO_LEAKAGE"
     }
   }
 }

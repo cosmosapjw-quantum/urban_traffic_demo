@@ -137,5 +137,5 @@
   "q10_prior_plan": "artifacts/q10_release_recovery_20261214/PLAN_1_5_0.json",
   "q10_prior_plan_sha256": "64da13b08f7a59edb1c1b57e1f5cd916435c9bf7773e42cb350ee99ca0918220",
   "q10_evidence": "artifacts/q10_release_recovery_20261214/Q10_RELEASE_GATE.json",
-  "q10_evidence_sha256": "1864bea418646a52cfd8ffefea694af69d3f1a5a0357a839ab51b2f2854a8d85"
+  "q10_evidence_sha256": "b3c4ad09f4f382b5d84ecda5d2a0b74ce52fc1daf3569df7ab688f4a1ba0b296"
 }
