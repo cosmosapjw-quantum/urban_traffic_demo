@@ -14,3 +14,7 @@ import MetroflowQim.Q10Theorems
 #print axioms MetroflowQimQ10.q10_r04_sum_regret_outer_interval
 #print axioms MetroflowQimQ10.q10_r04_policy_dominance_strict_separation
 #print axioms MetroflowQimQ10.q10_r04_overlapping_intervals_inconclusive_witness
+#print axioms MetroflowQimQ10.q10_r05_systematic_grand_total_half_bound
+#print axioms MetroflowQimQ10.q10_r05_systematic_strict_block_bound
+#print axioms MetroflowQimQ10.q10_r05_half_minus_ulp_witness
+#print axioms MetroflowQimQ10.q10_r05_quantization_plus_systematic_error_split

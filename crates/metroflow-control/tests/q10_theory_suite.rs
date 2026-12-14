@@ -188,3 +188,34 @@ fn r04_regret_intervals_overlapping_inconclusive_and_no_zero_coercion() {
     // Widest-gap refinement prioritizes trip 1 (gap 70) before trip 0 (gap 20).
     assert_eq!(widest_gap_refinement_order(&[r0, r1]), vec![1, 0]);
 }
+
+#[test]
+fn r05_exact_dyadic_systematic_threshold_subnormal_and_overflow() {
+    use metroflow_control::q10_theory::ExactDyadicSystematic;
+    let half_minus_1ulp = f64::from_bits(0.5_f64.to_bits() - 1);
+    let half_plus_1ulp = f64::from_bits(0.5_f64.to_bits() + 1);
+    assert_eq!(ExactDyadicSystematic::batch(&[0.0]).unwrap(), vec![0]);
+    assert_eq!(ExactDyadicSystematic::batch(&[half_minus_1ulp]).unwrap(), vec![0]);
+    assert_eq!(ExactDyadicSystematic::batch(&[0.5]).unwrap(), vec![1]);
+    assert_eq!(ExactDyadicSystematic::batch(&[half_plus_1ulp]).unwrap(), vec![1]);
+    // Adding 2^-54 to (0.5 - 2^-54) reaches exact 0.5 -> emits 1.
+    assert_eq!(
+        ExactDyadicSystematic::batch(&[half_minus_1ulp, 2.0_f64.powi(-54)]).unwrap(),
+        vec![0, 1]
+    );
+    // Exact subnormal accumulation: 2^-1074 added to 0.5 - 2^-54 stays strictly < 0.5 -> 0.
+    assert_eq!(
+        ExactDyadicSystematic::batch(&[half_minus_1ulp, f64::from_bits(1)]).unwrap(),
+        vec![0, 0]
+    );
+    // u32::MAX allowed, 2^32 rejected (no silent saturation).
+    assert_eq!(
+        ExactDyadicSystematic::batch(&[u32::MAX as f64]).unwrap(),
+        vec![u32::MAX]
+    );
+    assert!(ExactDyadicSystematic::batch(&[4_294_967_296.0]).is_err());
+    // Negative, NaN, Inf fail-closed.
+    assert!(ExactDyadicSystematic::batch(&[-1e-12]).is_err());
+    assert!(ExactDyadicSystematic::batch(&[f64::NAN]).is_err());
+    assert!(ExactDyadicSystematic::batch(&[f64::INFINITY]).is_err());
+}

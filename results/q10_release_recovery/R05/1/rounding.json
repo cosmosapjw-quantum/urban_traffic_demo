@@ -1,0 +1,86 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "R05",
+  "title": "정수화",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "75f0629166be5efbf180d699bb9d810fed36b3f5",
+  "upstream_receipts": {
+    "B01": {
+      "path": "results/q10_release_recovery/B01/1/witness.json",
+      "sha256": "0ce9c7c0732060e3a0a558c2a24e2c09eeae89ee475d1cdf5281e9303d935a80"
+    }
+  },
+  "lean_proofs": {
+    "file": "formal/metroflow_qim_theorems/MetroflowQim/Q10Theorems.lean",
+    "axioms_file": "formal/metroflow_qim_theorems/MetroflowQim/Q10CheckAxioms.lean",
+    "leanchecker_passed": true,
+    "sorry_count": 0,
+    "theorems": [
+      "MetroflowQimQ10.q10_r05_systematic_grand_total_half_bound",
+      "MetroflowQimQ10.q10_r05_systematic_strict_block_bound",
+      "MetroflowQimQ10.q10_r05_half_minus_ulp_witness",
+      "MetroflowQimQ10.q10_r05_quantization_plus_systematic_error_split"
+    ],
+    "axioms_used": ["propext", "Classical.choice", "Quot.sound"],
+    "upgrades_q09_weak_inequality_to_strict_less_than_1": true
+  },
+  "rounding_specification": {
+    "exact_arithmetic_representation": "Exact 1152-bit binary-rational (dyadic) fixed-point accumulator (int_sum: u128, frac: [u64; 18]) representing every finite non-negative IEEE-754 f64 (down to smallest subnormal 2^-1074) with zero rounding error.",
+    "cumulative_formula": "floor(C + 1/2) = int_sum + (frac[0] >> 63), exact equivalent of floor((2*c + S)/(2*S)) for S = 2^1152.",
+    "strict_block_bound": "2*S*(n_j - n_i) - 2*(c_j - c_i) = r_i - r_j with 0 <= r_k < 2*S => |(n_j - n_i) - (c_j - c_i)/S| < 1 strictly; grand total |n - c/S| <= 1/2.",
+    "quantization_and_systematic_split": "Prior input quantization error |q - x| <= eps_q and exact systematic rounding error |n - q| < 1 combine strictly as |n - x| < eps_q + 1.",
+    "error_and_overflow_policy": {
+      "negative_input": "fail-closed Err (never clamped silently to 0)",
+      "nan_or_infinity": "fail-closed Err",
+      "step_exceeding_u32_max": "fail-closed Err (eliminates Q09 silent .min(u32::MAX) saturation on 2^32); output range is not shrunk to fit proofs"
+    },
+    "unification_target_c03": [
+      "crates/metroflow-rust/src/v1_qim_engine.rs::systematic",
+      "crates/metroflow-rust/src/v1_calendar.rs::Systematic",
+      "crates/metroflow-control/src/qim_converge.rs::SystematicSampler"
+    ]
+  },
+  "tools": {
+    "lean": "Lean 4.36.0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "commands": [
+    {
+      "cmd": "cd formal/metroflow_qim_theorems && lake build MetroflowQim.Theorems MetroflowQim.Q10Theorems && lake env leanchecker MetroflowQim.Q10Theorems && lake env lean MetroflowQim/Q10CheckAxioms.lean",
+      "exit_code": 0
+    },
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked -j3 -p metroflow-control --test q10_theory_suite",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "half_minus_1ulp_exact_output": {
+      "expected": 0,
+      "measured": 0,
+      "unit": "count",
+      "tolerance": "exact"
+    },
+    "exact_half_output": {
+      "expected": 1,
+      "measured": 1,
+      "unit": "count",
+      "tolerance": "exact"
+    },
+    "two_pow_32_rejected_fail_closed": {
+      "expected": true,
+      "measured": true,
+      "unit": "bool",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "Input [f64::from_bits(0.5f64.to_bits() - 1)] produces [1] in Q09 Kahan f64 vs [0] in ExactDyadicSystematic; input [4294967296.0] saturates to [4294967295] in Q09 vs Err in ExactDyadicSystematic.",
+  "diff_identifier": "R05-lean-strict-block-bound-and-dyadic-spec",
+  "resources": {
+    "lean_and_rust_wall_s": 11.0
+  },
+  "residual_risks": [
+    "Switching production calendar/demand generation to ExactDyadicSystematic in C03 changes ~152 outward person rows / ~8 vehicle rows on the flagship manifest, requiring full before/after delta reporting and downstream re-execution in C03..C09."
+  ]
+}

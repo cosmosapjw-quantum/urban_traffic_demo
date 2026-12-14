@@ -243,4 +243,94 @@ theorem q10_r04_overlapping_intervals_inconclusive_witness :
     (∃ rImp rCtrl : Int, (1 ≤ rImp ∧ rImp ≤ 5) ∧ (2 ≤ rCtrl ∧ rCtrl ≤ 3) ∧ rCtrl < rImp) := by
   refine ⟨by omega, ⟨1, 3, by omega, by omega, by omega⟩, ⟨5, 2, by omega, by omega, by omega⟩⟩
 
+/-! ## R05 — Exact Systematic Integerization (Strict `< 1` Block Bound & Exact `1/2 - 2^-54` Witness) -/
+
+/-- Exact nearest-half systematic cumulative count `floor((2*c + S) / (2*S))`. -/
+def sysCum (S c : Nat) : Nat :=
+  (2 * c + S) / (2 * S)
+
+/-- Exact remainder `r = (2*c + S) mod (2*S) ∈ [0, 2*S)`. -/
+def sysRem (S c : Nat) : Nat :=
+  (2 * c + S) % (2 * S)
+
+/-- Grand total discrepancy of systematic integerization is at most `1/2` unit:
+    `|2 * N * S - 2 * c| ≤ S`. -/
+theorem q10_r05_systematic_grand_total_half_bound (S c : Nat) (hS : S > 0) :
+    2 * c ≤ 2 * (sysCum S c * S) + S ∧
+    2 * (sysCum S c * S) ≤ 2 * c + S := by
+  unfold sysCum
+  have h2S : 2 * S > 0 := by omega
+  have hdiv := Nat.div_add_mod (2 * c + S) (2 * S)
+  have hmod := Nat.mod_lt (2 * c + S) h2S
+  have hcomm : 2 * S * ((2 * c + S) / (2 * S)) = 2 * (((2 * c + S) / (2 * S)) * S) := by
+    rw [Nat.mul_assoc, Nat.mul_comm S]
+  omega
+
+/-- Exact remainder identity and STRICT `< 1` unit block discrepancy (`R05`, upgrading Q09's
+    weak `≤` bound):
+    `2*S*(n_j - n_i) - 2*(c_j - c_i) = r_i - r_j` and `|(n_j - n_i)*S - (c_j - c_i)| < S`. -/
+theorem q10_r05_systematic_strict_block_bound (S ci cj : Nat) (hS : S > 0) (hle : ci ≤ cj) :
+    let ni := sysCum S ci
+    let nj := sysCum S cj
+    let ri := sysRem S ci
+    let rj := sysRem S cj
+    ni ≤ nj ∧
+    2 * (S : Int) * ((nj : Int) - (ni : Int)) - 2 * ((cj : Int) - (ci : Int)) = (ri : Int) - (rj : Int) ∧
+    ((cj : Int) - (ci : Int)) < ((nj : Int) - (ni : Int)) * (S : Int) + (S : Int) ∧
+    ((nj : Int) - (ni : Int)) * (S : Int) < ((cj : Int) - (ci : Int)) + (S : Int) := by
+  have h2S : 2 * S > 0 := by omega
+  have hmono : sysCum S ci ≤ sysCum S cj := by
+    unfold sysCum
+    exact Nat.div_le_div_right (by omega)
+  have hdivI := Nat.div_add_mod (2 * ci + S) (2 * S)
+  have hdivJ := Nat.div_add_mod (2 * cj + S) (2 * S)
+  have hmodI := Nat.mod_lt (2 * ci + S) h2S
+  have hmodJ := Nat.mod_lt (2 * cj + S) h2S
+  have hEqI : 2 * (S : Int) * (sysCum S ci : Int) + (sysRem S ci : Int) = 2 * (ci : Int) + (S : Int) := by
+    unfold sysCum sysRem
+    have hNat : 2 * S * ((2 * ci + S) / (2 * S)) + (2 * ci + S) % (2 * S) = 2 * ci + S := hdivI
+    have hCast : ((2 * S * ((2 * ci + S) / (2 * S)) + (2 * ci + S) % (2 * S) : Nat) : Int) = ((2 * ci + S : Nat) : Int) :=
+      congrArg Int.ofNat hNat
+    push_cast at hCast
+    exact hCast
+  have hEqJ : 2 * (S : Int) * (sysCum S cj : Int) + (sysRem S cj : Int) = 2 * (cj : Int) + (S : Int) := by
+    unfold sysCum sysRem
+    have hNat : 2 * S * ((2 * cj + S) / (2 * S)) + (2 * cj + S) % (2 * S) = 2 * cj + S := hdivJ
+    have hCast : ((2 * S * ((2 * cj + S) / (2 * S)) + (2 * cj + S) % (2 * S) : Nat) : Int) = ((2 * cj + S : Nat) : Int) :=
+      congrArg Int.ofNat hNat
+    push_cast at hCast
+    exact hCast
+  have hIdent :
+      2 * (S : Int) * ((sysCum S cj : Int) - (sysCum S ci : Int)) - 2 * ((cj : Int) - (ci : Int)) =
+      (sysRem S ci : Int) - (sysRem S cj : Int) := by
+    have hmul : 2 * (S : Int) * ((sysCum S cj : Int) - (sysCum S ci : Int)) =
+        2 * (S : Int) * (sysCum S cj : Int) - 2 * (S : Int) * (sysCum S ci : Int) :=
+      Int.mul_sub (2 * (S : Int)) (sysCum S cj : Int) (sysCum S ci : Int)
+    omega
+  have hAssoc :
+      2 * (S : Int) * ((sysCum S cj : Int) - (sysCum S ci : Int)) =
+      2 * (((sysCum S cj : Int) - (sysCum S ci : Int)) * (S : Int)) := by
+    rw [Int.mul_assoc, Int.mul_comm (S : Int)]
+  have hRemI : 0 ≤ (sysRem S ci : Int) ∧ (sysRem S ci : Int) < 2 * (S : Int) := by
+    unfold sysRem; omega
+  have hRemJ : 0 ≤ (sysRem S cj : Int) ∧ (sysRem S cj : Int) < 2 * (S : Int) := by
+    unfold sysRem; omega
+  refine ⟨hmono, hIdent, ?_, ?_⟩ <;> omega
+
+/-- Exact binary-rational threshold witness for `m = 1/2 - 2^(-54)` (`S = 2^54`):
+    `sysCum (2^54) (2^53 - 1) = 0`, whereas `sysCum (2^54) (2^53) = 1`. -/
+theorem q10_r05_half_minus_ulp_witness :
+    sysCum (2 ^ 54) (2 ^ 53 - 1) = 0 ∧ sysCum (2 ^ 54) (2 ^ 53) = 1 := by
+  unfold sysCum
+  decide
+
+/-- Decomposition separating prior quantization error `|q - x| ≤ epsQ` from strict systematic
+    rounding error `|n*S - q| < S` yields strict combined bound `|n*S - x| < epsQ + S`. -/
+theorem q10_r05_quantization_plus_systematic_error_split
+    (x q nS epsQ S : Int)
+    (hQuant : -epsQ ≤ q - x ∧ q - x ≤ epsQ)
+    (hSys   : -S < nS - q ∧ nS - q < S) :
+    -(epsQ + S) < nS - x ∧ nS - x < epsQ + S := by
+  omega
+
 end MetroflowQimQ10
