@@ -262,3 +262,21 @@ fn r06_strict_no_sink_regimes_and_closed_endpoint_rejection() {
     let zero_dt = StrictElisionPremise { dt: 0.0, ..ok_prem };
     assert!(!r06_cell_no_sink_strict(zero_dt, 1.0, 0.0, &[]));
 }
+
+#[test]
+fn r07_strict_performance_budget_rejects_equality_nan_and_bounds_scratch() {
+    use metroflow_control::q10_theory::{
+        r07_meets_strict_fast_budget, r07_route_scratch_bytes_per_thread, PERF_RSS_LIMIT_BYTES,
+        PERF_WALL_LIMIT_S,
+    };
+    assert!(r07_meets_strict_fast_budget(599.999_999, PERF_RSS_LIMIT_BYTES - 1));
+    // Strict inequality: exact boundary equality MUST FAIL!
+    assert!(!r07_meets_strict_fast_budget(PERF_WALL_LIMIT_S, 160_000_000));
+    assert!(!r07_meets_strict_fast_budget(320.0, PERF_RSS_LIMIT_BYTES));
+    assert!(!r07_meets_strict_fast_budget(f64::NAN, 160_000_000));
+    assert!(!r07_meets_strict_fast_budget(0.0, 160_000_000));
+    assert!(!r07_meets_strict_fast_budget(320.0, 0));
+    // Scratch bound for 5,432 cells & 100k frontier cap fits far below 4 GiB even across 8 threads.
+    let per_thread = r07_route_scratch_bytes_per_thread(5_432, 100_000);
+    assert!(per_thread * 8 < 64 * 1024 * 1024);
+}

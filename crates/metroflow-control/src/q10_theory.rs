@@ -949,3 +949,24 @@ pub fn r06_cell_no_sink_strict(
     }
     true
 }
+
+pub const PERF_WALL_LIMIT_S: f64 = 600.0;
+pub const PERF_RSS_LIMIT_BYTES: u64 = 4 * 1024 * 1024 * 1024; // 4 GiB = 4,294,967,296 bytes
+pub const GENERAL_SIM_WALL_LIMIT_S: f64 = 7_200.0;
+pub const GENERAL_SIM_RSS_LIMIT_BYTES: u64 = 8 * 1024 * 1024 * 1024; // 8 GiB
+
+/// R07 strict target check: BOTH wall time and peak RSS must satisfy strict `<`
+/// (equality `wall_s == 600.0` or `peak_rss_bytes == 4 GiB` MUST fail).
+pub fn r07_meets_strict_fast_budget(wall_s: f64, peak_rss_bytes: u64) -> bool {
+    wall_s.is_finite()
+        && wall_s > 0.0
+        && wall_s < PERF_WALL_LIMIT_S
+        && peak_rss_bytes > 0
+        && peak_rss_bytes < PERF_RSS_LIMIT_BYTES
+}
+
+/// R07 per-thread scratch memory upper bound for C02 parallel route certification.
+pub fn r07_route_scratch_bytes_per_thread(n_cells: usize, max_frontier_entries: usize) -> usize {
+    // Per-thread reusable arrays: dist (8B) + seen (4B) + stamp/latest (8B) + pred (4B) + frontier (32B/entry)
+    n_cells * 24 + max_frontier_entries * 32
+}
