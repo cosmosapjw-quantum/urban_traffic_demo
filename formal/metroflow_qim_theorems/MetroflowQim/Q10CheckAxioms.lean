@@ -18,3 +18,6 @@ import MetroflowQim.Q10Theorems
 #print axioms MetroflowQimQ10.q10_r05_systematic_strict_block_bound
 #print axioms MetroflowQimQ10.q10_r05_half_minus_ulp_witness
 #print axioms MetroflowQimQ10.q10_r05_quantization_plus_systematic_error_split
+#print axioms MetroflowQimQ10.q10_r06_fifo_chain_lower_bound
+#print axioms MetroflowQimQ10.q10_r06_strict_no_sink_derived_from_fifo_debt_and_closure
+#print axioms MetroflowQimQ10.q10_r06_closed_endpoint_fires_at_next

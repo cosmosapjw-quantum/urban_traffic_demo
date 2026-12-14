@@ -857,3 +857,95 @@ impl ExactDyadicSystematic {
         Ok(out)
     }
 }
+
+/// R06 strict no-sink elision eligibility contract (mirrors the exact C04 engine guard).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct StrictElisionPremise {
+    pub is_v03_bulk: bool,
+    pub is_whole_footprint: bool,
+    pub clock_events: bool,
+    pub clock_anchors: bool,
+    pub t_now: f64,
+    pub dt: f64,
+}
+
+impl StrictElisionPremise {
+    pub fn eligible(&self) -> bool {
+        !self.is_v03_bulk
+            && self.is_whole_footprint
+            && self.clock_events
+            && self.clock_anchors
+            && self.t_now.is_finite()
+            && self.dt.is_finite()
+            && self.dt > 0.0
+            && (self.t_now + self.dt).is_finite()
+            && (self.t_now + self.dt) > self.t_now
+    }
+}
+
+/// Conservative lower bound on earliest sink crossing time in a FIFO cell under R06.
+/// Returns `true` ONLY when no sink can fire in half-open `[t_now, t_now + dt)`.
+pub fn r06_cell_no_sink_strict(
+    prem: StrictElisionPremise,
+    send_hi: f64,
+    debt_rem: f64,
+    // `(target_s, mass, is_sink, downstream_rec_rate, downstream_space_ub_ok)`
+    queue: &[(f64, f64, bool, f64, bool)],
+) -> bool {
+    if !prem.eligible() {
+        return false;
+    }
+    if queue.is_empty() {
+        return true;
+    }
+    let end = prem.t_now + prem.dt;
+    let has_ready_sink = queue.iter().any(|&(tgt, _, is_sink, _, _)| {
+        !tgt.is_finite() || (is_sink && tgt < end)
+    });
+    if queue.iter().any(|&(tgt, m, _, _, _)| !tgt.is_finite() || !m.is_finite() || m <= 0.0) {
+        return false;
+    }
+    if !has_ready_sink {
+        return true;
+    }
+    if !(send_hi.is_finite() && send_hi > 0.0) {
+        return true; // Zero send capacity (closed or red): zero departures possible.
+    }
+    if !debt_rem.is_finite() || debt_rem < 0.0 {
+        return false;
+    }
+    let t_free_raw = if debt_rem > 0.0 {
+        prem.t_now + (debt_rem / send_hi) * (1.0 - 1e-12)
+    } else {
+        prem.t_now
+    };
+    let mut earliest = if t_free_raw > prem.t_now {
+        f64::from_bits(t_free_raw.to_bits() - 1)
+    } else {
+        prem.t_now
+    };
+    for &(tgt, mass, is_sink, rec_j, space_ok) in queue {
+        let cross = tgt.max(earliest);
+        if cross >= end {
+            break;
+        }
+        if is_sink {
+            return false;
+        }
+        // Downstream receiving budget blocked (conservative 1e-14 threshold vs 1e-13 runtime cutoff).
+        if !(rec_j.is_finite() && rec_j * prem.dt > 1e-14) {
+            break;
+        }
+        // Downstream pre-existing storage upper bound insufficient (new holes do not mature same step).
+        if !space_ok {
+            break;
+        }
+        let next_e = cross + (mass / send_hi) * (1.0 - 1e-12);
+        earliest = if next_e > cross {
+            f64::from_bits(next_e.to_bits() - 1)
+        } else {
+            cross
+        };
+    }
+    true
+}

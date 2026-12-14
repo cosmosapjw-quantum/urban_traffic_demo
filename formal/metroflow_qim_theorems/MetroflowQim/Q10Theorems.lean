@@ -333,4 +333,62 @@ theorem q10_r05_quantization_plus_systematic_error_split
     -(epsQ + S) < nS - x ∧ nS - x < epsQ + S := by
   omega
 
+/-! ## R06 — Strict No-Sink Event Elision (Deriving `hSinkLb` from FIFO + Debt + Service Chain) -/
+
+/-- Recursive FIFO queue crossing-time lower bound along a prefix of predecessors before a sink:
+    each predecessor `k` crosses at `c_k >= max(target_k, earliest_k)` and imposes nonnegative
+    service time `svc_k >= 0` on the next vehicle (`earliest_{k+1} = c_k + svc_k`). -/
+def fifoChainLb (earliest : Int) : List (Int × Int) → Int
+  | []                => earliest
+  | (tgt, svc) :: rest => fifoChainLb (max tgt earliest + svc) rest
+
+/-- Inductive proof that the FIFO service-chain lower bound `fifoChainLb` never exceeds the
+    actual exit time of any vehicle trailing the prefix whenever each predecessor obeys
+    `actualCross >= max tgt prevDone` and `nextAvailable >= actualCross + svc`. -/
+theorem q10_r06_fifo_chain_lower_bound
+    (preds : List (Int × Int))
+    (hNonneg : ∀ p ∈ preds, 0 ≤ p.2) :
+    ∀ (eLb eAct : Int), eLb ≤ eAct →
+      fifoChainLb eLb preds ≤
+        preds.foldl (fun acc p => max p.1 acc + p.2) eAct := by
+  induction preds with
+  | nil =>
+      intro eLb eAct hle
+      exact hle
+  | cons p rest ih =>
+      intro eLb eAct hle
+      dsimp only [fifoChainLb, List.foldl]
+      have hStep : max p.1 eLb + p.2 ≤ max p.1 eAct + p.2 := by omega
+      exact ih (fun q hq => hNonneg q (List.Mem.tail _ hq)) _ _ hStep
+
+/-- End-to-end derivation of Q09 R10's `hSinkLb` premise (`max t_h t_d + extra_lb <= t_sink`)
+    directly from:
+      1. Head arrival readiness `t_h ≤ tHeadCross`,
+      2. Service-debt settlement readiness `t_d ≤ tHeadCross`,
+      3. Non-negative cumulative predecessor service duration `0 ≤ extraLb`,
+      4. Sink discharge after predecessor service `tHeadCross + extraLb ≤ tSink`.
+    Under half-open event-clock step `[tNow, next)` (`clock_events = true`, `tNow < next`),
+    `next ≤ max t_h t_d + extraLb` implies NO sink fires in `[tNow, next)`. -/
+theorem q10_r06_strict_no_sink_derived_from_fifo_debt_and_closure
+    (tNow next tHeadTarget tDebtReady tHeadCross extraLb tSink : Int)
+    (hHeadReady : tHeadTarget ≤ tHeadCross)
+    (hDebtReady : tDebtReady ≤ tHeadCross)
+    (hExtraNonneg : 0 ≤ extraLb)
+    (hSinkAfter : tHeadCross + extraLb ≤ tSink)
+    (hStrictCond : next ≤ max tHeadTarget tDebtReady + extraLb) :
+    max tHeadTarget tDebtReady ≤ tSink ∧
+    max tHeadTarget tDebtReady + extraLb ≤ tSink ∧
+    ¬ (tNow ≤ tSink ∧ tSink < next) := by
+  have hBase : max tHeadTarget tDebtReady ≤ tSink := by omega
+  have hLb : max tHeadTarget tDebtReady + extraLb ≤ tSink := by omega
+  exact ⟨hBase, hLb, by omega⟩
+
+/-- Closed-endpoint counterexample proving `clock_events = true` is mandatory:
+    when `clock_events = false`, step `[tNow, next]` includes `tSink = next`, so a sink
+    satisfying `next ≤ tSink` (specifically `tSink = next`) STILL FIRES inside `[tNow, next]`. -/
+theorem q10_r06_closed_endpoint_fires_at_next
+    (tNow next : Int) (hPos : tNow < next) :
+    ∃ tSink : Int, next ≤ tSink ∧ (tNow ≤ tSink ∧ tSink ≤ next) := by
+  exact ⟨next, Int.le_refl next, by omega, Int.le_refl next⟩
+
 end MetroflowQimQ10

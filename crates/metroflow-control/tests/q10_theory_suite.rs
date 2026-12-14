@@ -219,3 +219,46 @@ fn r05_exact_dyadic_systematic_threshold_subnormal_and_overflow() {
     assert!(ExactDyadicSystematic::batch(&[f64::NAN]).is_err());
     assert!(ExactDyadicSystematic::batch(&[f64::INFINITY]).is_err());
 }
+
+#[test]
+fn r06_strict_no_sink_regimes_and_closed_endpoint_rejection() {
+    use metroflow_control::q10_theory::{r06_cell_no_sink_strict, StrictElisionPremise};
+    let ok_prem = StrictElisionPremise {
+        is_v03_bulk: false,
+        is_whole_footprint: true,
+        clock_events: true,
+        clock_anchors: true,
+        t_now: 10.0,
+        dt: 1.25,
+    };
+    // 1. Positive strict extra elision: ready sink at t=10.5 sits behind non-sink head taking 1.0s + debt 0.5s -> cross >= 11.5 >= 11.25.
+    let q_elided = vec![
+        (10.0, 1.0, false, 1.0, true), // non-sink head
+        (10.5, 1.0, true, 0.0, true),  // sink behind head
+    ];
+    assert!(r06_cell_no_sink_strict(ok_prem, 1.0, 0.5, &q_elided));
+
+    // 2. Zero capacity (closure/red): no departure possible -> elision safe.
+    let q_direct_sink = vec![(10.5, 1.0, true, 0.0, true)];
+    assert!(r06_cell_no_sink_strict(ok_prem, 0.0, 0.0, &q_direct_sink));
+
+    // 3. Closure reopen (positive capacity, zero debt, ready sink < end): MUST return false!
+    assert!(!r06_cell_no_sink_strict(ok_prem, 1.0, 0.0, &q_direct_sink));
+
+    // 4. Downstream storage blocked (non-sink head blocked by full downstream): sink behind cannot discharge -> true.
+    let q_blocked_head = vec![
+        (10.0, 1.0, false, 1.0, false),
+        (10.5, 1.0, true, 0.0, true),
+    ];
+    assert!(r06_cell_no_sink_strict(ok_prem, 1.0, 0.0, &q_blocked_head));
+
+    // 5. NEGATIVE: `!clock_events` closed-endpoint [10.0, 11.25] MUST reject even when sink target == 11.25!
+    let bad_clock = StrictElisionPremise {
+        clock_events: false,
+        ..ok_prem
+    };
+    assert!(!r06_cell_no_sink_strict(bad_clock, 1.0, 0.0, &[(11.25, 1.0, true, 0.0, true)]));
+    // 6. NEGATIVE: `dt == 0.0` (settle) MUST reject!
+    let zero_dt = StrictElisionPremise { dt: 0.0, ..ok_prem };
+    assert!(!r06_cell_no_sink_strict(zero_dt, 1.0, 0.0, &[]));
+}
