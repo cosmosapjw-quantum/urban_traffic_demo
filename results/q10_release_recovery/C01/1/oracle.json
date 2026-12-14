@@ -1,0 +1,85 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "C01",
+  "title": "경로 전수검사",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "6dfb141e6a6b05215279f2a4b71931931f54415c",
+  "upstream_receipts": {
+    "R10": {
+      "path": "results/q10_release_recovery/R10/1/spec.json",
+      "sha256": "5b616871d7af9022dedbf54c89cd016ee7fb3c6f5c1a709c7603867c69d7ddc9"
+    }
+  },
+  "oracle_artifacts": {
+    "test_file": "crates/metroflow-control/tests/q10_route_oracle.rs",
+    "shares_product_solver_code": false,
+    "exact_arithmetic": "Reduced rational Rat(i128, i128) with exact Euclidean floor_div_60",
+    "reduced_trip13_fixture": {
+      "path": "artifacts/q10_release_recovery_20261214/c01_trip13_fixture.json",
+      "sha256": "0a21aa986ad550847a54b9a2493671c8e75976b5d4f73017585c0895fbc42d86",
+      "cells": 67,
+      "turns": 66,
+      "candidate_is_certified_global_optimum": false
+    }
+  },
+  "oracle_cases": {
+    "merge_59_60_non_fifo": {
+      "single_label_s": 160,
+      "exact_simple_opt_s": 61,
+      "exact_path": [0, 2, 3, 4]
+    },
+    "same_start_target_35_overlapping_closures": {
+      "exact_opt_s": 37,
+      "exact_path": [0]
+    },
+    "disconnected_graph": {
+      "simple_opt": null,
+      "walk_opt": null,
+      "coerced_to_zero": false
+    },
+    "walk_beats_simple_via_revisit_cycle": {
+      "exact_simple_opt_s": 256,
+      "exact_simple_path": [0, 1, 2],
+      "exact_walk_opt_s": 66,
+      "exact_walk_path": [0, 1, 3, 1, 2]
+    },
+    "fifo_control": {
+      "single_label_s": 60,
+      "exact_simple_opt_s": 60,
+      "exact_walk_opt_s": 60
+    },
+    "real_cell_2750_and_trip_13": {
+      "cell_2750_t41339_exit_s": 55356.19783108028,
+      "cell_2750_t41340_exit_s": 51559.49883108028,
+      "trip_13_single_label_s": 627.2043538490398,
+      "trip_13_spliced_candidate_s": 621.0177479381891,
+      "spliced_candidate_pinned_as_optimum": false
+    }
+  },
+  "tools": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "commands": [
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked -j3 -p metroflow-control --test q10_route_oracle",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "oracle_tests_passed": {
+      "expected": 5,
+      "measured": 5,
+      "unit": "tests",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "Run cargo test -p metroflow-control --test q10_route_oracle; naive single-label Dijkstra produces 160s on the 59s/60s merge vs exact rational optimum 61s.",
+  "diff_identifier": "C01-independent-exact-rational-route-oracle",
+  "resources": {
+    "test_wall_s": 0.4
+  },
+  "residual_risks": [
+    "C02 must implement the certified production TDSP solver and match every C01 exact oracle case under both SimpleCell and Walk domains."
+  ]
+}
