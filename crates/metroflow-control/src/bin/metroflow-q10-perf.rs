@@ -443,11 +443,12 @@ fn benchmark_c02_route_cert(q09_raw: &Path) -> Result<Value> {
             tr.is_horizon_censored(),
         )?);
     }
-    let (mean_lb, mean_ub, n_uncensored) = outward_mean_regret(&regrets, &ids)?;
+    let (mean_lb, mean_ub, censored_trips) = outward_mean_regret(&regrets, &ids)?;
     Ok(json!({
         "arm_fixture": "q09_frozen_spillback_enroute_on",
         "outward_trips": trips.len(),
-        "uncensored_trips": n_uncensored,
+        "uncensored_trips": trips.len() - censored_trips,
+        "censored_trips": censored_trips,
         "exact_count": exact_count,
         "unresolved_count": unresolved_count,
         "unreachable_count": unreachable_count,
@@ -696,7 +697,7 @@ fn main() -> Result<()> {
                 "schema": "metroflow.q10.node_receipt.v1",
                 "node": "C05",
                 "title": "성능 재집계",
-                "attempt": 1,
+                "attempt": 2,
                 "status": "VERIFIED",
                 "input_commit": input_commit,
                 "upstream_receipts": {
@@ -709,7 +710,7 @@ fn main() -> Result<()> {
                         "sha256": c04_sha
                     }
                 },
-                "timing_csv_path": "results/q10_release_recovery/C05/1/timing.csv",
+                "timing_csv_path": "results/q10_release_recovery/C05/2/timing.csv",
                 "timing_csv_sha256": csv_sha,
                 "executable_sha256": solver_sha,
                 "threads": 1,
@@ -725,9 +726,9 @@ fn main() -> Result<()> {
                 "row_provenance": row_provenance,
                 "negative_tests": {
                     "suite": "crates/metroflow-control/tests/q10_perf_reaggregation.rs",
-                    "cases_verified": 10
+                    "cases_verified": 11
                 },
-                "diff_identifier": "C05-raw-row-perf-reaggregation-and-crossover"
+                "diff_identifier": "C05-attempt2-raw-row-perf-reaggregation-and-uncensored-fix"
             });
 
             // Independent self-verification before writing.

@@ -53,6 +53,14 @@ fn build_valid_summary(csv_text: &str) -> Value {
             "fine_state_end_sha256": report.fine_state_end_sha256,
             "coarse_save_43200_sha256": report.coarse_save_43200_sha256,
             "fine_save_43200_sha256": report.fine_save_43200_sha256
+        },
+        "route_certification_separate_timing": {
+            "outward_trips": 28613,
+            "uncensored_trips": 28613,
+            "censored_trips": 0,
+            "exact_count": 28500,
+            "unresolved_count": 113,
+            "unreachable_count": 0
         }
     })
 }
@@ -186,4 +194,16 @@ fn c05_neg_10_restart_43200s_hash_mismatch_rejected() {
     let bad_restart = replace_csv_cell(Q09_HISTORICAL_CSV, 13, 29, &"f".repeat(64));
     let err = reaggregate_timing_csv(&bad_restart).unwrap_err();
     assert!(err.contains("restart 86400s state_end_sha256"), "unexpected error: {err}");
+}
+
+#[test]
+fn c05_neg_11_uncensored_trips_zero_rejected() {
+    let mut summary = build_valid_summary(Q09_HISTORICAL_CSV);
+    summary["route_certification_separate_timing"]["uncensored_trips"] = json!(0);
+    summary["route_certification_separate_timing"]["censored_trips"] = json!(0);
+    let err = verify_timing_csv_and_summary(Q09_HISTORICAL_CSV, &summary).unwrap_err();
+    assert!(
+        err.contains("route_certification_separate_timing"),
+        "unexpected error: {err}"
+    );
 }

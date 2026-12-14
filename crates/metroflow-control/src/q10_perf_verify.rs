@@ -568,5 +568,33 @@ pub fn verify_timing_csv_and_summary(csv_text: &str, summary: &Value) -> Result<
                 == Some(report.fine_save_43200_sha256.as_str()),
         "summary state_sha256 disagrees with raw timing.csv",
     )?;
+
+    let rc = &summary["route_certification_separate_timing"];
+    let outward = rc["outward_trips"]
+        .as_u64()
+        .ok_or("missing route_certification_separate_timing.outward_trips")?;
+    let uncensored = rc["uncensored_trips"]
+        .as_u64()
+        .ok_or("missing route_certification_separate_timing.uncensored_trips")?;
+    let censored = rc["censored_trips"]
+        .as_u64()
+        .ok_or("missing route_certification_separate_timing.censored_trips")?;
+    let exact_c = rc["exact_count"]
+        .as_u64()
+        .ok_or("missing route_certification_separate_timing.exact_count")?;
+    let unres_c = rc["unresolved_count"]
+        .as_u64()
+        .ok_or("missing route_certification_separate_timing.unresolved_count")?;
+    let unreach_c = rc["unreachable_count"]
+        .as_u64()
+        .ok_or("missing route_certification_separate_timing.unreachable_count")?;
+    require(
+        outward == 28_613
+            && uncensored + censored == outward
+            && exact_c + unres_c + unreach_c == outward,
+        &format!(
+            "route_certification_separate_timing count invariant failed: outward={outward} uncensored={uncensored} censored={censored} exact={exact_c} unres={unres_c} unreach={unreach_c}"
+        ),
+    )?;
     Ok(report)
 }

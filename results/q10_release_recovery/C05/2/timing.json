@@ -1,0 +1,34 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "C05",
+  "title": "성능 재집계",
+  "attempt": 2,
+  "status": "FAILED",
+  "input_commit": "081a6a7be56688227b5a139e8a315f2605003a2f",
+  "upstream_receipts": {
+    "R10": {
+      "path": "results/q10_release_recovery/R10/1/spec.json",
+      "sha256": "5b616871d7af9022dedbf54c89cd016ee7fb3c6f5c1a709c7603867c69d7ddc9"
+    },
+    "C04": {
+      "path": "results/q10_release_recovery/C04/1/skip.json",
+      "sha256": "17a940b6bfc5aa80a28cbb69e19b98bd427d13e0389d3a3c0ec04e4d698b5c34"
+    }
+  },
+  "timing_csv_path": "results/q10_release_recovery/C05/2/timing.csv",
+  "timing_csv_sha256": "2f97f88aa8593add5e4df7d0369300ec48b228e77ef1017f6aa7a2b04a6a6caf",
+  "executable_sha256": "d507645d1c9e4b0fbe1d97eabf3dbda9fa697f4538700028acb3fd38c96287c7",
+  "tools": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "failure_reason": "External USB NTFS fuseblk scratch directory stalled 564.5 s on fine/slot_1 flush (wall_s=888.619397 >= 600.0 vs sim_wall_s=318.496122, total_cpu_s=324.110); strict < 600.0 s target gate rejected attempt 2 honestly.",
+  "state_digest_parity_observed": {
+    "coarse_state_end_sha256": "db5109aae766642e20760c0c1eaf7e0f12727ad0c158fe736443cebc204b23ec",
+    "coarse_save_43200_sha256": "626921452fc8908bc461ef526580286bf09cef8c5c187434fea1d146be21f16e",
+    "fine_state_end_sha256": "f4aabd6ee4dd8ec791c80a2c02339a9692149602e811d8dcdf04a82773d2e566",
+    "fine_save_43200_sha256": "81e7fc6569c2e205f4ad18f3204a78591edaa4b19947e8082ef7a886268d35ab",
+    "bit_identical_to_c05_attempt1_rustc_1_99_0": true
+  },
+  "remediation_plan": "Preserve C05/2 FAILED receipt untouched and re-run complete contiguous 16-row AB-BA-AB crossover as C05/3 using local NVMe ext4 scratch storage.",
+  "diff_identifier": "C05-attempt2-failed-external-fs-flush-stall-preserved"
+}
