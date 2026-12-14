@@ -1,0 +1,70 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "P02",
+  "title": "배포본 재검증",
+  "attempt": 1,
+  "status": "RC_READY_AWAITING_AUTHORIZATION",
+  "scope_note": "Verified against uncached remote GitHub clone of research/city-generator-v2-20261207 at sealed RC commit and staged dist_v1.5.1 archives. Promotion to RELEASED_VERIFIED requires P01 main/tag v1.5.1 publication and re-download verification of the published tag and release assets.",
+  "target_version": "1.5.1",
+  "tag_candidate": "v1.5.1",
+  "rc_commit": "523d4a6cb606a26c62980e66d5b5d7096e9de5e4",
+  "remote_clone_verification": {
+    "remote_url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo.git",
+    "branch": "research/city-generator-v2-20261207",
+    "cloned_head_sha": "523d4a6cb606a26c62980e66d5b5d7096e9de5e4",
+    "matched_rc_commit": true,
+    "uncached_target_dir": true,
+    "rustup_toolchain_override_unset": true,
+    "empty_home_isolation": true
+  },
+  "staged_distribution_verification": {
+    "sha256sums_passed": 4,
+    "sha256sums_total": 4,
+    "cli_archive_sha256": "86877ae6410dd0422c6b089501da9e107f7ec2e3caa1ec0462b566a1851d5d56",
+    "python_frontend_archive_sha256": "fe613737bc226fb98b2f464a91f6c74bd6c24ca0c3fbd5ae3a5014a010f3fff3",
+    "manifest_sha256": "7ff9c072b8cc96ddf210e1c985db4617131b0fbd753c23e146aab3b90d0c7fb1",
+    "release_notes_sha256": "b26461d23d1da13839373adbe07f038374218e57ee41d50b4be23f3d1854409f"
+  },
+  "installed_cli_verification": {
+    "plan_validate_repo_passed": true,
+    "plan_validate_passed": true,
+    "q10_release_gate_require_approved_passed": true
+  },
+  "installed_pyo3_and_frontend_verification": {
+    "python_flags": "-S",
+    "pyo3_public_exports": 25,
+    "scientific_python_imports": 0,
+    "unittest_discovered": 44,
+    "unittest_passed": 41,
+    "unittest_skipped_optional_external_q04": 3,
+    "unittest_failed": 0,
+    "unittest_errors": 0,
+    "duration_s": 0.666
+  },
+  "installed_flagship_3600s_smoke": {
+    "threads": 1,
+    "horizon_s": 3600,
+    "state_sha256": "c2d44a2026a31bd49b6f54018508dd5e3c46d81f2ef79ce39527c01befd7d131",
+    "bit_identical_to_c04_and_c09": true,
+    "wall_s": 2.231898298,
+    "peak_rss_bytes": 140091392
+  },
+  "uncached_rust_b01_and_q10_regression_suites": {
+    "rustflags": "-D warnings",
+    "warnings": 0,
+    "total_passed": 54,
+    "total_failed": 0,
+    "suites": {
+      "q10_event_skip": 3,
+      "q10_systematic_counts": 5,
+      "q10_morphology_loto": 4,
+      "q10_perf_reaggregation": 12,
+      "q10_product_integration": 3,
+      "q10_release_gate": 2,
+      "q10_route_oracle": 5,
+      "q10_route_solver": 8,
+      "q10_theory_suite": 12
+    }
+  },
+  "diff_identifier": "P02-v1.5.1-uncached-remote-clone-and-staged-dist-verified"
+}
