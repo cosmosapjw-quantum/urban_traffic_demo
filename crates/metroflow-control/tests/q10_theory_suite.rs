@@ -346,3 +346,28 @@ fn r09_estimand_ci_binding_rejects_q09_mislabel_and_seed_permutation_invariant()
     let r2 = r09_town_clustered_log_ratio_ci95(&swapped, 1000, 20261214).unwrap();
     assert_eq!(r1, r2);
 }
+
+#[test]
+fn r10_verification_contract_binds_all_theory_receipts_and_witnesses() {
+    use metroflow_control::{file_sha, read_json};
+    use std::path::Path;
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().parent().unwrap();
+    let contract_path = root.join("artifacts/q10_release_recovery_20261214/Q10_VERIFICATION_CONTRACT.json");
+    let raw = std::fs::read_to_string(&contract_path).unwrap();
+    assert!(!raw.contains("/home/") && !raw.contains("/mnt/"));
+    let v = read_json(&contract_path).unwrap();
+    assert_eq!(v["target_version"], "1.5.1");
+    assert_eq!(v["preserved_legacy_tag"], "v1.5.0");
+    assert_eq!(v["tolerances_and_exhaustion_policy"]["no_threshold_relaxation"], true);
+    let pins = v["theory_receipt_pins"].as_object().unwrap();
+    for id in ["B00", "B01", "R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09"] {
+        let entry = pins.get(id).unwrap_or_else(|| panic!("missing theory pin {id}"));
+        let p = root.join(entry["path"].as_str().unwrap());
+        let expected = entry["sha256"].as_str().unwrap();
+        assert_eq!(file_sha(&p).unwrap(), expected, "receipt SHA mismatch on {id}");
+        let rec = read_json(&p).unwrap();
+        assert_eq!(rec["status"], "VERIFIED", "upstream node {id} not VERIFIED");
+    }
+    let bindings = v["witness_to_verification_bindings"].as_array().unwrap();
+    assert_eq!(bindings.len(), 5);
+}

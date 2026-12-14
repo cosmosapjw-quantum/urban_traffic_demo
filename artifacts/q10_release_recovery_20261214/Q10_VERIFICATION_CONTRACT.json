@@ -1,0 +1,136 @@
+{
+  "schema": "metroflow.q10.verification_contract.v1",
+  "target_version": "1.5.1",
+  "preserved_legacy_tag": "v1.5.0",
+  "q09_immutable_policy": "All results/q09_*, artifacts/q09_*, results/q08_*, atlas_fabric.rs, atlas_grow.rs, and the 5 Q09-pinned Lean files remain byte-immutable.",
+  "namespace_separation": {
+    "q09_blockers_namespace": ["Q09-B01", "Q09-B02", "Q09-B03", "Q09-B04", "Q09-B05", "Q09-B06", "Q09-B07", "Q09-B08", "Q09-B09"],
+    "q10_dag_nodes_namespace": [
+      "B00", "B01", "R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10",
+      "C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10",
+      "V01", "V02", "V03", "P01", "P02"
+    ],
+    "q09_to_q10_node_mapping": {
+      "N02": ["C05"],
+      "N03": ["C07"],
+      "N04": ["C01", "C02", "C06"],
+      "N05": ["C07"],
+      "N06": ["C03", "C04", "V01"],
+      "N07": ["C08"],
+      "N08": ["C10", "V01"],
+      "N09": ["C10", "V01"],
+      "N10": ["V02", "V03", "P01", "P02"]
+    }
+  },
+  "theory_receipt_pins": {
+    "B00": { "path": "results/q10_release_recovery/B00/1/baseline.json", "sha256": "f39318dfb034013a574bf4aa27ef994f86e751fa760d85817b77af3ffe9b1159" },
+    "B01": { "path": "results/q10_release_recovery/B01/1/witness.json", "sha256": "0ce9c7c0732060e3a0a558c2a24e2c09eeae89ee475d1cdf5281e9303d935a80" },
+    "R01": { "path": "results/q10_release_recovery/R01/1/domain.json", "sha256": "7f28fb71af813dd20450ca22aafd77ca56b62f0a02b6c51a92d437505385e29c" },
+    "R02": { "path": "results/q10_release_recovery/R02/1/fifo.json", "sha256": "2c349d416ee20b376062484507d0b634c2d78d78e14b7c7f814f55766b4f728e" },
+    "R03": { "path": "results/q10_release_recovery/R03/1/bounds.json", "sha256": "f2742785636401b04c96bd0549594313df1c2410d062b2df26323d3521a6fa60" },
+    "R04": { "path": "results/q10_release_recovery/R04/1/decision.json", "sha256": "174434b9897033366aac05203bcc48976da4bf1c04b5555473f00ce2f0f840b4" },
+    "R05": { "path": "results/q10_release_recovery/R05/1/rounding.json", "sha256": "dc818b8eb210f90f21d0e9271aea4b1628a9412d9140368b935e9e1c458bb530" },
+    "R06": { "path": "results/q10_release_recovery/R06/1/event.json", "sha256": "f84e7bf531245e459ca424d42f7342404c34880807c5a1968ba46ed32dd6e747" },
+    "R07": { "path": "results/q10_release_recovery/R07/1/budget.json", "sha256": "f37031a81667d8c9503a9d550b361be95f6e18458a14b10378ae401272fedb7d" },
+    "R08": { "path": "results/q10_release_recovery/R08/1/physics.json", "sha256": "848e34196df982139c5c38e9b1bf69de99e4675e698051e8f9bfac9b84924d6d" },
+    "R09": { "path": "results/q10_release_recovery/R09/1/shape.json", "sha256": "d67d5b766c3170b3c2dec58cde9693db511dd311d44507ac608689eb4bf3823e" }
+  },
+  "witness_to_verification_bindings": [
+    {
+      "witness_id": "W1_NON_FIFO_TDSP_AND_FALSE_EXACT",
+      "propositions": ["R01", "R02", "R03", "R04"],
+      "lean_theorems": [
+        "q10_r02_delay_drop_non_fifo_counterexample",
+        "q10_r02_fixed_point_closure_open_monotone",
+        "q10_r03_fifo_lower_envelope_sound",
+        "q10_r03_frontier_sound_bound",
+        "q10_r03_positive_step_walk_length_bound",
+        "q10_r03_backward_supremum_pruning_sound",
+        "q10_r04_regret_interval_monotone",
+        "q10_r04_policy_dominance_strict_separation"
+      ],
+      "assumptions_and_units": "Fixed departure t0=offer (s), car class 0 (min_free_s > 0), half-open [60k, 60(k+1)) bins, exact closure fixed-point, SimpleCell vs Walk separated.",
+      "implementing_functions": [
+        "crates/metroflow-control/src/q10_tdsp.rs::CertifiedTdspGraph::solve_trip",
+        "crates/metroflow-control/src/bin/metroflow-q10-policy-eval.rs"
+      ],
+      "positive_tests": ["crates/metroflow-control/tests/q10_route_oracle.rs", "crates/metroflow-control/tests/q10_route_solver.rs"],
+      "rejection_tests": ["59s/60s merge vs single-label", "tiny step/time cap must still bracket oracle b* with L <= b* <= U and Unresolved status", "Unreachable never coerced to 0", "[1,5] vs [2,3] returns Inconclusive"],
+      "receipt_fields": ["C01/1/oracle.json", "C02/1/solver.json", "C06/1/policy.json"]
+    },
+    {
+      "witness_id": "W2_SYSTEMATIC_ROUNDING_AND_U32_SATURATION",
+      "propositions": ["R05"],
+      "lean_theorems": [
+        "q10_r05_systematic_strict_block_bound",
+        "q10_r05_systematic_grand_total_half_bound",
+        "q10_r05_half_minus_ulp_witness",
+        "q10_r05_quantization_plus_systematic_error_split"
+      ],
+      "assumptions_and_units": "Non-negative finite f64 inputs (dimensionless count expectations), exact 1152-bit dyadic accumulator, strict < 1 block bound, <= 1/2 grand total.",
+      "implementing_functions": [
+        "crates/metroflow-rust/src/q10_systematic.rs::ExactDyadicSystematic",
+        "crates/metroflow-rust/src/v1_qim_engine.rs::systematic",
+        "crates/metroflow-rust/src/v1_calendar.rs::Systematic",
+        "crates/metroflow-control/src/qim_converge.rs::SystematicSampler"
+      ],
+      "positive_tests": ["crates/metroflow-rust/tests/q10_systematic_counts.rs"],
+      "rejection_tests": ["0.5 - 2^-54 -> 0", "2^32 -> fail-closed Err", "negative/NaN/Inf -> fail-closed Err"],
+      "receipt_fields": ["C03/1/counts.json"]
+    },
+    {
+      "witness_id": "W3_STRICT_NO_SINK_CLOSED_ENDPOINT_AND_ZERO_ELISIONS",
+      "propositions": ["R06"],
+      "lean_theorems": [
+        "q10_r06_fifo_chain_lower_bound",
+        "q10_r06_strict_no_sink_derived_from_fifo_debt_and_closure",
+        "q10_r06_closed_endpoint_fires_at_next"
+      ],
+      "assumptions_and_units": "Half-open [t, t+dt) with clock_events && clock_anchors && dt > 0, direct dt passing, pre-existing start_holes[j], 1-ULP downward safety margin.",
+      "implementing_functions": [
+        "crates/metroflow-rust/src/v1_qim_road.rs::qim_strict_elision_eligible",
+        "crates/metroflow-rust/src/v1_qim_road.rs::qim_no_sink_before_strict_dt"
+      ],
+      "positive_tests": ["crates/metroflow-rust/tests/q10_event_skip.rs (strict_extra_elisions > 0, missed_sink_events == 0, t1 == t8, 43200s resume)"],
+      "rejection_tests": ["clock_events=false with sink target == end rejected fail-closed", "dt == 0 rejected"],
+      "receipt_fields": ["C04/1/skip.json"]
+    },
+    {
+      "witness_id": "W4_RESEALED_920S_TIMING_CSV_AND_RAW_REAGGREGATION",
+      "propositions": ["R07"],
+      "lean_theorems": [],
+      "assumptions_and_units": "1-thread AB-BA-AB on 1.25/0.625 s; wall_s < 600.0 s (strict) and peak_rss_bytes < 4,294,967,296 bytes (strict) on both medians and all 6 fast rows.",
+      "implementing_functions": [
+        "crates/metroflow-control/src/q10_perf_verify.rs",
+        "crates/metroflow-control/src/bin/metroflow-q10-perf.rs",
+        "crates/metroflow-control/src/q10_gate.rs"
+      ],
+      "positive_tests": ["crates/metroflow-control/tests/q10_perf_reaggregation.rs"],
+      "rejection_tests": ["B01 920.534734 s reseal", "duplicate/missing row", "wrong units", "NaN", "exact 600.0 s / 4 GiB equality", "cross-input hash", "fast_active=false", "false summary"],
+      "receipt_fields": ["C05/1/timing.csv", "C05/1/timing.json", "C10/1/gate.json"]
+    },
+    {
+      "witness_id": "W5_MORPHOLOGY_CI95_MISLABELING_AND_LOTO_LEAKAGE",
+      "propositions": ["R09"],
+      "lean_theorems": [],
+      "assumptions_and_units": "M=109 town clusters x 2 seeds (never 218 independent), matched estimand_id/unit/CI95 containment, atlas_fabric.rs and atlas_grow.rs immutable.",
+      "implementing_functions": [
+        "crates/metroflow-control/src/bin/metroflow-q10-morphology.rs",
+        "crates/metroflow-control/src/q10_gate.rs"
+      ],
+      "positive_tests": ["crates/metroflow-control/tests/q10_morphology_loto.rs"],
+      "rejection_tests": ["1.1723 paired with [0.5440, 0.7683] rejected", "held-out leakage injection rejected", "within-town seed permutation invariant", "held-out town swap shifts OOF error"],
+      "receipt_fields": ["C08/1/loto.json", "C10/1/gate.json"]
+    }
+  ],
+  "tolerances_and_exhaustion_policy": {
+    "no_threshold_relaxation": true,
+    "fast_wall_limit_s_strict_lt": 600.0,
+    "fast_rss_limit_bytes_strict_lt": 4294967296,
+    "general_sim_wall_limit_s_le": 7200.0,
+    "general_sim_rss_limit_bytes_le": 8589934592,
+    "route_replay_abs_tol_s": 1e-9,
+    "conservation_residual_tol": 1e-9,
+    "unresolved_policy": "Any search or sub-experiment terminated by step, time, or memory budget MUST emit status=Unresolved with sound bounds and NEVER be promoted to Exact or PASS."
+  }
+}
