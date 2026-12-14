@@ -1,0 +1,30 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "V01",
+  "title": "격리 재현",
+  "attempt": 1,
+  "status": "FAILED",
+  "failure_category": "implementation",
+  "input_commit": "e01f34191b8a987c459621f79326c3dee8c7b3f3",
+  "upstream_receipts": {
+    "C10": {
+      "path": "results/q10_release_recovery/C10/1/gate.json",
+      "sha256": "76e1eb5d1ad4e5864162963c465cbb43c4c8e9ef694b1e37ec6dabbae181303b"
+    }
+  },
+  "passed_stages": {
+    "workspace_lib_tests": "580 passed, 0 failed, 8 ignored (RUSTFLAGS=-D warnings)",
+    "metroflow_rust_integration_tests": "all passed (incl. q09_lean_and_property_v2 14,400 trials, q10_event_skip 2,000 trials, q10_systematic_counts)",
+    "metroflow_control_integration_tests": "all passed (incl. q08_convergence_dag, q09_physics_route_service, q09_plan_v1_5_gate, q09_production_dag, all q10_* suites)",
+    "lean4_theorems": "40/40 passed (19 Q09 + 21 Q10, Lean 4.36.0, leanchecker + CheckAxioms + Q10CheckAxioms)",
+    "release_standalone_binaries": "6/6 built with 0 warnings"
+  },
+  "minimal_counterexample": {
+    "command": "CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings' cargo build --offline --locked --release -p metroflow-rust --no-default-features --features python-extension",
+    "exit_code": 101,
+    "root_cause": "Pre-existing Q09 modules `pub mod atlas_fabric_prod;` (line 1400) and `pub mod q09_proof_audit;` (line 1480) in `crates/metroflow-rust/src/lib.rs` lacked `#[cfg(feature = \"native-cli\")]`, causing 46 unresolved-import errors (`serde_json`, `atlas_grow`, `atlas_morph`, `terrain_validation`) when building PyO3 cdylib under `--no-default-features --features python-extension` (also exercised by `.github/workflows/akm3-native.yml` line 19).",
+    "remediation": "Add `#[cfg(feature = \"native-cli\")]` immediately above `pub mod atlas_fabric_prod;` and `pub mod q09_proof_audit;` in `crates/metroflow-rust/src/lib.rs`, and declare `required-features = [\"native-cli\"]` for `metroflow-q09-proof-audit` in `crates/metroflow-rust/Cargo.toml` (zero AST/behavioral change under default/native-cli features), then re-run full cleanroom reproduction as V01 attempt 2."
+  },
+  "cleanroom_passed": false,
+  "diff_identifier": "V01-attempt1-failed-pyo3-feature-gate"
+}

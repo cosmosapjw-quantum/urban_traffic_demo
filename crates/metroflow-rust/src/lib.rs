@@ -1397,6 +1397,7 @@ pub mod atlas_morph;
 pub mod atlas_grow;
 #[cfg(feature="native-cli")]
 pub mod atlas_fabric;
+#[cfg(feature="native-cli")]
 pub mod atlas_fabric_prod;
 #[cfg(feature="native-cli")]
 pub mod fabric_eval;
@@ -1477,4 +1478,5 @@ pub mod v1_qim_adaptive_information;
 pub mod q08_proof_audit;
 #[cfg(feature = "native-cli")]
 pub mod q10_event_skip;
+#[cfg(feature = "native-cli")]
 pub mod q09_proof_audit;

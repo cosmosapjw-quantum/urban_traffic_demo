@@ -257,3 +257,8 @@ required-features = ["native-cli"]
 name = "metroflow-luti-fine"
 path = "src/bin/metroflow-luti-fine.rs"
 required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-q09-proof-audit"
+path = "src/bin/metroflow-q09-proof-audit.rs"
+required-features = ["native-cli"]
