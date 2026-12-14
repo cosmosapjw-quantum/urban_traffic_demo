@@ -76,6 +76,16 @@ pub(crate) struct QimAtom {
 /// One outstanding passage under a fixed represented service rate.
 /// Reporting cuts may update the cached debt but never this epoch. A new passage
 /// always creates a new epoch, even if its rate equals the previous passage's rate.
+/// Outcome of one unified strict no-sink elision evaluation on `[s.t, s.t + dt)`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct QimStrictDecision {
+    pub candidate: bool,
+    pub eligible: bool,
+    pub basic_holds: bool,
+    pub strict_holds: bool,
+    pub extra_elision: bool,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) struct QimServiceEpoch {
     pub start: f64,
@@ -85,7 +95,7 @@ pub(crate) struct QimServiceEpoch {
     pub deadline: f64,
 }
 impl QimServiceEpoch {
-    fn new(start: f64, debt: f64, rate: f64) -> CoreResult<Self> {
+    pub(crate) fn new(start: f64, debt: f64, rate: f64) -> CoreResult<Self> {
         if !(start.is_finite() && start >= 0. && debt.is_finite() && debt > 0.
             && rate.is_finite() && rate >= 0.) {
             return Err(arithmetic("QIM service epoch has invalid start, debt or rate"));
@@ -885,32 +895,52 @@ impl V1Road {
         ))
     }
 
-    /// Sound FIFO + signal/window + persistent service-debt + kinematic-wave downstream-storage
-    /// horizon check used by `METROFLOW_QIM_EVENT_FAST=1`. Whenever this returns `true`,
-    /// advancing `[s.t, end)` emits zero sink events, preserving bit-identical trajectories.
-    pub(crate) fn qim_no_sink_before_strict(&self, s: &QimRoadState, end: f64) -> bool {
-        if !end.is_finite() {
-            return false;
+    /// Unified R06/C04 eligibility predicate shared across `v1_qim_road.rs` and `v1_qim_engine.rs`.
+    /// When this returns `false`, strict event-skip elision is forbidden.
+    pub(crate) fn qim_strict_elision_eligible(s: &QimRoadState, dt: f64) -> bool {
+        s.law != QimLaw::V03Bulk
+            && s.admission == QimAdmission::WholeFootprint
+            && s.clock_events
+            && s.clock_anchors
+            && s.t.is_finite()
+            && dt.is_finite()
+            && dt > 0.0
+            && (s.t + dt).is_finite()
+            && (s.t + dt) > s.t
+    }
+
+    /// Single-pass strict no-sink decision directly parameterized by `dt` (matching
+    /// `qim_step_with_scratch` midpoint/endpoint arithmetic bit-for-bit) and separating
+    /// candidate, premise eligibility, basic check, strict check, and extra strict elisions.
+    pub(crate) fn qim_no_sink_decision_dt(&self, s: &QimRoadState, dt: f64) -> QimStrictDecision {
+        if !Self::qim_strict_elision_eligible(s, dt) {
+            return QimStrictDecision {
+                candidate: true,
+                eligible: false,
+                basic_holds: false,
+                strict_holds: false,
+                extra_elision: false,
+            };
         }
-        if s.law == QimLaw::V03Bulk
-            || s.admission != QimAdmission::WholeFootprint
-            || !s.clock_anchors
-            || !(end > s.t)
-        {
-            return self.qim_no_sink_before(s, end);
-        }
-        let dt = end - s.t;
+        let end = s.t + dt;
         let mid = s.t + dt / 2.0;
         let ext: &[(Vec<usize>, usize)] = &s.extra_routes;
         let waves_causal = s.law == QimLaw::KinematicWave && s.holes_event && s.source_causal;
+        let mut any_ready_sink = false;
         for (i, c) in s.cells.iter().enumerate() {
             if c.queue.is_empty() {
                 continue;
             }
             let mut has_ready_sink = false;
             for a in &c.queue {
-                if !a.target.is_finite() {
-                    return false;
+                if !a.target.is_finite() || !a.mass.is_finite() || !(a.mass > 0.0) {
+                    return QimStrictDecision {
+                        candidate: true,
+                        eligible: true,
+                        basic_holds: false,
+                        strict_holds: false,
+                        extra_elision: false,
+                    };
                 }
                 if a.target < end && self.qim_dest(ext, a).is_none() {
                     has_ready_sink = true;
@@ -919,6 +949,7 @@ impl V1Road {
             if !has_ready_sink {
                 continue;
             }
+            any_ready_sink = true;
             let send_hi =
                 self.groups[i][3] * self.factor(i, mid) * s.scale * if self.green(i, mid) { 1.0 } else { 0.0 };
             if !(send_hi > 0.0) {
@@ -927,8 +958,8 @@ impl V1Road {
             let t_free = match c.debt_epoch {
                 Some(ep) if !ep.due(s.t) => {
                     let rem = ep.remaining(s.t);
-                    if rem > 0.0 {
-                        s.t + (rem / send_hi) * (1.0 - 1e-12)
+                    if rem > 0.0 && rem.is_finite() {
+                        (s.t + (rem / send_hi) * (1.0 - 1e-12)).next_down().max(s.t)
                     } else {
                         s.t
                     }
@@ -942,13 +973,22 @@ impl V1Road {
                     break;
                 }
                 match self.qim_dest(ext, a) {
-                    None => return false,
+                    None => {
+                        return QimStrictDecision {
+                            candidate: true,
+                            eligible: true,
+                            basic_holds: false,
+                            strict_holds: false,
+                            extra_elision: false,
+                        };
+                    }
                     Some(j) => {
                         let rec_j = self.groups[j][2] * self.factor(j, mid) * s.scale;
-                        if !(rec_j * dt > 1e-13) {
+                        // Conservative margin below `qim_step`'s `free[j] > 1e-13` threshold.
+                        if !(rec_j * dt > 1e-14) {
                             break;
                         }
-                        if waves_causal {
+                        if waves_causal && dt * s.wave_speed < self.groups[j][0] {
                             let cj = &s.cells[j];
                             let occ_j: f64 = cj
                                 .queue
@@ -967,12 +1007,33 @@ impl V1Road {
                                 break;
                             }
                         }
-                        earliest = cross + (a.mass / send_hi) * (1.0 - 1e-12);
+                        earliest = (cross + (a.mass / send_hi) * (1.0 - 1e-12)).next_down().max(cross);
                     }
                 }
             }
         }
-        true
+        let basic_holds = !any_ready_sink;
+        QimStrictDecision {
+            candidate: true,
+            eligible: true,
+            basic_holds,
+            strict_holds: true,
+            extra_elision: !basic_holds,
+        }
+    }
+
+    /// Sound FIFO + signal/window + persistent service-debt + kinematic-wave downstream-storage
+    /// horizon check directly parameterized by `dt`. Returns `false` whenever R06 premises fail.
+    pub(crate) fn qim_no_sink_before_strict_dt(&self, s: &QimRoadState, dt: f64) -> bool {
+        self.qim_no_sink_decision_dt(s, dt).strict_holds
+    }
+
+    /// Endpoint wrapper delegating directly to `qim_no_sink_before_strict_dt`.
+    pub(crate) fn qim_no_sink_before_strict(&self, s: &QimRoadState, end: f64) -> bool {
+        if !end.is_finite() || !s.t.is_finite() || !(end > s.t) {
+            return false;
+        }
+        self.qim_no_sink_before_strict_dt(s, end - s.t)
     }
 
     /// Validate offers and push them, in the given order, into the pending (source)

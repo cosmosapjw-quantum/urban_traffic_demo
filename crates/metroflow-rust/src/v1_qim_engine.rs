@@ -1940,13 +1940,32 @@ impl<'a> QimEngine<'a> {
                 };
                 if !(next > t) { return Err(bad("event-clock next boundary does not advance time")); }
 
-                let (stats, output) = if fast && self.road.qim_no_sink_before_strict(&self.road_state, t + (next - t)) {
+                let seg_dt = next - t;
+                let strict_dec = if fast {
+                    let dec = self.road.qim_no_sink_decision_dt(&self.road_state, seg_dt);
+                    if dec.candidate {
+                        self.event_fast.strict_candidates += 1;
+                    }
+                    if dec.strict_holds {
+                        self.event_fast.strict_holds += 1;
+                    }
+                    if dec.extra_elision {
+                        self.event_fast.strict_extra_elisions += 1;
+                    }
+                    Some(dec)
+                } else {
+                    None
+                };
+                let (stats, output) = if strict_dec.is_some_and(|d| d.strict_holds) {
                     let mut output = RoadOutput::default();
                     let observe = self.route.is_some() || self.physics.is_some() || self.move_trace.is_some();
-                    let stats = self.road.qim_step_with_scratch(&mut self.road_state, next - t, Vec::new(),
+                    let stats = self.road.qim_step_with_scratch(&mut self.road_state, seg_dt, Vec::new(),
                         &mut self.preview_scratch, &mut |e| output.push(e, observe))?;
                     if let Some(rejs) = self.preview_scratch.rej_capture.as_mut() {
                         output.rejections.append(rejs);
+                    }
+                    if !output.sinks.is_empty() {
+                        self.event_fast.missed_sink_events += output.sinks.len() as u64;
                     }
                     self.clock_event_audit[1] += 1;
                     self.event_fast.direct += 1;
@@ -1961,9 +1980,9 @@ impl<'a> QimEngine<'a> {
                     let mut output = RoadOutput::default();
                     let observe = self.route.is_some() || self.physics.is_some() || self.move_trace.is_some();
                     let preview_stats = if self.ablate_c08 {
-                        self.road.qim_step_ablated(&mut preview, next - t, Vec::new(), &mut |e| output.push(e, observe))?
+                        self.road.qim_step_ablated(&mut preview, seg_dt, Vec::new(), &mut |e| output.push(e, observe))?
                     } else {
-                        self.road.qim_step_with_scratch(&mut preview, next - t, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe))?
+                        self.road.qim_step_with_scratch(&mut preview, seg_dt, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe))?
                     };
                     if let Some(rejs) = self.preview_scratch.rej_capture.as_mut() {
                         output.rejections.append(rejs);
@@ -3973,6 +3992,10 @@ mod tests {
                         "direct_steps",
                         "road_evaluations",
                         "snapshots",
+                        "strict_candidates",
+                        "strict_holds",
+                        "strict_extra_elisions",
+                        "missed_sink_events",
                     ] {
                         assert_eq!(
                             w1[k].as_u64().unwrap() + w2[k].as_u64().unwrap(),

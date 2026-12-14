@@ -1475,4 +1475,6 @@ pub use v1_stage::e8_stage_probe;
 pub mod v1_qim_adaptive_information;
 #[cfg(feature = "native-cli")]
 pub mod q08_proof_audit;
+#[cfg(feature = "native-cli")]
+pub mod q10_event_skip;
 pub mod q09_proof_audit;

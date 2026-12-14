@@ -10,6 +10,10 @@ pub(super) struct Work {
     pub(super) direct: u64,
     pub(super) snapshots: u64,
     pub(super) evaluations: u64,
+    pub(super) strict_candidates: u64,
+    pub(super) strict_holds: u64,
+    pub(super) strict_extra_elisions: u64,
+    pub(super) missed_sink_events: u64,
 }
 
 impl Work {
@@ -61,7 +65,10 @@ impl QimEngine<'_> {
                 "logical event-clock operations retained in checkpoint".into();
             report["event_work"] = serde_json::json!({
                 "visits":v, "skipped_settlements":w.skipped, "direct_steps":w.direct,
-                "replays":r, "road_evaluations":w.evaluations, "snapshots":w.snapshots
+                "replays":r, "road_evaluations":w.evaluations, "snapshots":w.snapshots,
+                "strict_candidates":w.strict_candidates, "strict_holds":w.strict_holds,
+                "strict_extra_elisions":w.strict_extra_elisions,
+                "missed_sink_events":w.missed_sink_events
             });
         }
     }
