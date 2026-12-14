@@ -2790,13 +2790,14 @@ pub fn run_qim_stream_checkpointed(manifest: serde_json::Value, end_s: f64, dige
 /// Construct parallel SI-geometry dedicated transit right-of-way cells in `manifest["static"]`
 /// for every corridor cell used by scheduled buses in `mm_input`, isolating bus storage and
 /// node discharge from general-traffic car queues while preserving exact kinematic-wave physics.
-/// Returns the original general-traffic cell count `orig_n` so callers can assert zero car/freight
-/// leakage onto dedicated bus cells `>= orig_n`.
+/// Returns the original general-traffic cell count `orig_n` and parent link indices of each
+/// appended dedicated bus cell `orig_n + k` so callers can assert zero car/freight leakage
+/// onto dedicated bus cells `>= orig_n` and fold corridor projections cleanly.
 fn apply_transit_row(
     manifest: &mut serde_json::Value,
     mm_input: &mut serde_json::Value,
     mode: TransitRowMode,
-) -> CoreResult<Option<usize>> {
+) -> CoreResult<Option<(usize, Vec<usize>)>> {
     if mode == TransitRowMode::Off {
         return Ok(None);
     }
@@ -2991,7 +2992,8 @@ fn apply_transit_row(
             }
         }
     }
-    Ok(Some(orig_n))
+    let parent_links: Vec<usize> = bus_cells_set.iter().copied().collect();
+    Ok(Some((orig_n, parent_links)))
 }
 
 fn verify_transit_row_isolation(q: &QimEngine<'_>, orig_n: Option<usize>) -> CoreResult<()> {
@@ -3023,11 +3025,12 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
     };
     let mut cfg = QimRunConfig::parse(law)?;
     let mut mm_input = cfg.load_mm(&manifest)?;
-    let orig_cells_trow = if let Some(inp) = mm_input.as_mut() {
+    let trow_info = if let Some(inp) = mm_input.as_mut() {
         apply_transit_row(&mut manifest, inp, cfg.transit_row)?
     } else {
         None
     };
+    let orig_cells_trow = trow_info.as_ref().map(|(n0, _)| *n0);
     let mm_manifest = mm_input.as_ref().map(|_| manifest.clone());
     let binding = serde_json::json!({"manifest_static_identity": manifest["static"]["identity"],
         "city_identity": manifest["calendar"]["city_identity"], "model_identity": cfg.identity(), "run_spec": cfg.canonical()});
@@ -3043,11 +3046,14 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
             .collect::<CoreResult<Vec<_>>>()?,
         Err(_) => Vec::new(),
     };
-    let router = if cfg.routing.is_some() || !od_times.is_empty() || std::env::var("METROFLOW_QIM_TRIP_TABLE").is_ok() || std::env::var_os("METROFLOW_QIM_LINK_TRAJ").is_some() || mm_input.is_some() {
+    let mut router = if cfg.routing.is_some() || !od_times.is_empty() || std::env::var("METROFLOW_QIM_TRIP_TABLE").is_ok() || std::env::var_os("METROFLOW_QIM_LINK_TRAJ").is_some() || mm_input.is_some() {
         Some(QimRouter::from_manifest(&manifest)?)
     } else {
         None
     };
+    if let Some(r) = router.as_mut() {
+        r.bus_only_from = orig_cells_trow;
+    }
     let build_started = Instant::now();
     let (engine, calendar_legs, calendar_totals) = build_native_input_realized(manifest, 1)?;
     let original_build_s = build_started.elapsed().as_secs_f64();
@@ -3156,6 +3162,7 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
     else {q.advance(end_s, &mut wall)?;}
     let check_started = Instant::now();
     q.check()?;
+    verify_transit_row_isolation(&q, orig_cells_trow)?;
     let bytes = q.encode();
     let encode_check_s = check_started.elapsed().as_secs_f64();
     let final_sha=sha256_hex(&bytes);
@@ -3274,6 +3281,10 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
     report["max_node_iterations_per_step"] = serde_json::json!(q.series.iter().map(|r| r[6] as u64).max().unwrap_or(0));
     report["steps"] = serde_json::json!(q.series.len());
     report["step_s"] = serde_json::json!(dt);
+    if let Some((orig_n, ref parents)) = trow_info {
+        report["transit_row_orig_cells"] = serde_json::json!(orig_n);
+        report["transit_row_parent_links"] = serde_json::json!(parents);
+    }
     if let Some(a) = q.queue_audit.as_ref() { a.finish(&report, &binding)?; }
     if let Some(audit) = q.physics.as_mut() { audit.finish(&binding, &report)?; }
     if let Some(tr) = q.move_trace.as_mut() { tr.finish(&binding, &report)?; }
@@ -3285,14 +3296,18 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
 pub fn qim_save_state(mut manifest: serde_json::Value, at_s: f64, law: &str, path: &str) -> CoreResult<serde_json::Value> {
     let mut cfg = QimRunConfig::parse(law)?;
     let mut mm_input = cfg.load_mm(&manifest)?;
-    let orig_cells_trow = if let Some(inp) = mm_input.as_mut() {
+    let trow_info = if let Some(inp) = mm_input.as_mut() {
         apply_transit_row(&mut manifest, inp, cfg.transit_row)?
     } else {
         None
     };
+    let orig_cells_trow = trow_info.as_ref().map(|(n0, _)| *n0);
     let mm_manifest = mm_input.as_ref().map(|_| manifest.clone());
     let mut routing = QimRouting::from_manifest(&manifest)?;
-    let router = if cfg.routing.is_some() || mm_input.is_some() { Some(QimRouter::from_manifest(&manifest)?) } else { None };
+    let mut router = if cfg.routing.is_some() || mm_input.is_some() { Some(QimRouter::from_manifest(&manifest)?) } else { None };
+    if let Some(r) = router.as_mut() {
+        r.bus_only_from = orig_cells_trow;
+    }
     let (engine, _, _) = build_native_input_realized(manifest, 1)?;
     let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
     verify_transit_row_isolation(&q, orig_cells_trow)?;
@@ -3309,6 +3324,7 @@ pub fn qim_save_state(mut manifest: serde_json::Value, at_s: f64, law: &str, pat
     let mut wall = 0.;
     q.advance(at_s, &mut wall)?;
     q.check()?;
+    verify_transit_row_isolation(&q, orig_cells_trow)?;
     let bytes = q.encode();
     std::fs::write(path, &bytes).map_err(|e| bad(e.to_string()))?;
     let mut out = serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes), "simulation_s": wall,
@@ -3330,14 +3346,18 @@ pub fn qim_save_state(mut manifest: serde_json::Value, at_s: f64, law: &str, pat
 pub fn qim_resume_state(mut manifest: serde_json::Value, path: &str, end_s: f64, law: &str) -> CoreResult<serde_json::Value> {
     let mut cfg = QimRunConfig::parse(law)?;
     let mut mm_input = cfg.load_mm(&manifest)?;
-    let orig_cells_trow = if let Some(inp) = mm_input.as_mut() {
+    let trow_info = if let Some(inp) = mm_input.as_mut() {
         apply_transit_row(&mut manifest, inp, cfg.transit_row)?
     } else {
         None
     };
+    let orig_cells_trow = trow_info.as_ref().map(|(n0, _)| *n0);
     let mm_manifest = mm_input.as_ref().map(|_| manifest.clone());
     let mut routing = QimRouting::from_manifest(&manifest)?;
-    let router = if cfg.routing.is_some() || mm_input.is_some() { Some(QimRouter::from_manifest(&manifest)?) } else { None };
+    let mut router = if cfg.routing.is_some() || mm_input.is_some() { Some(QimRouter::from_manifest(&manifest)?) } else { None };
+    if let Some(r) = router.as_mut() {
+        r.bus_only_from = orig_cells_trow;
+    }
     let (engine, _, _) = build_native_input_realized(manifest, 1)?;
     let mut q = QimEngine::new(&engine, &cfg, Some(&mut routing))?;
     verify_transit_row_isolation(&q, orig_cells_trow)?;
@@ -3361,6 +3381,7 @@ pub fn qim_resume_state(mut manifest: serde_json::Value, path: &str, end_s: f64,
     let mut wall = 0.;
     q.advance(end_s, &mut wall)?;
     q.check()?;
+    verify_transit_row_isolation(&q, orig_cells_trow)?;
     let out = q.encode();
     let mut report = q.report();
     if q.route.is_some() {

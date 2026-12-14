@@ -143,6 +143,7 @@ pub(crate) struct QimRouter {
     pub recv: Vec<f64>,
     pub storage: Vec<f64>,
     pub footprint: Vec<f64>,
+    pub(crate) bus_only_from: Option<usize>,
     pub(crate) ablate_c07: bool,
     scratch: QimSearchScratch,
 }
@@ -244,6 +245,7 @@ impl QimRouter {
             recv,
             storage,
             footprint,
+            bus_only_from: None,
             ablate_c07: super::ablate_c07(),
             scratch: QimSearchScratch::new(n, nn),
         })

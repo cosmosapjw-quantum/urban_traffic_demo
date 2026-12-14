@@ -494,6 +494,12 @@ impl<'a> QimEngine<'a> {
                     costs.push(base_free + delay_rel);
                     continue;
                 }
+                // Dedicated bus-only ROW cells (>= bus_only_from) are strictly inadmissible to general traffic.
+                if router.bus_only_from.is_some_and(|n0| c >= n0) {
+                    admissible[c] = false;
+                    costs.push(1.0e9);
+                    continue;
+                }
                 // Every interior cell MUST stay outside the causal static closure trunk.
                 if a.closure_trunk[c] {
                     admissible[c] = false;
@@ -545,6 +551,11 @@ impl<'a> QimEngine<'a> {
                 costs[c] += a.wire.delays[c];
             }
             let mut forbidden = vec![false; router.cells()];
+            if let Some(n0) = router.bus_only_from {
+                for slot in forbidden.iter_mut().skip(n0) {
+                    *slot = true;
+                }
+            }
             for &past in &path[..=k] {
                 for (v, &head) in router.head.iter().enumerate() {
                     if head == router.tail[past] {

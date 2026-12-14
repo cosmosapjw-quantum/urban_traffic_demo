@@ -24,6 +24,8 @@ const REPORT_FIELDS: &[&str] = &[
     "step_s",
     "state_digests",
     "series_per_minute",
+    "transit_row_orig_cells",
+    "transit_row_parent_links",
 ];
 fn text<'a>(v: &'a Value, name: &str) -> Result<&'a str> {
     v.as_str()
@@ -353,7 +355,39 @@ fn extract_with(receipt: &Value, n: usize, parallel: bool) -> Result<(Vec<Frame>
             "duplicate minute time",
         )?;
     }
+    let trow_parents: Option<Vec<usize>> = if let Some(raw_parents) =
+        receipt.get("transit_row_parent_links")
+    {
+        require(
+            receipt
+                .get("transit_row_orig_cells")
+                .and_then(Value::as_u64)
+                == Some(n as u64),
+            "transit_row_orig_cells does not match physical link count",
+        )?;
+        let plist = list(raw_parents, "transit_row_parent_links")?;
+        require(
+            !plist.is_empty(),
+            "transit_row_parent_links must be non-empty when present",
+        )?;
+        let mut parents = Vec::with_capacity(plist.len());
+        let mut last: Option<usize> = None;
+        for item in plist {
+            let p = count(item, "transit_row parent link index")? as usize;
+            require(
+                p < n && last.is_none_or(|prev| p > prev),
+                "transit_row_parent_links must be strictly increasing physical indices",
+            )?;
+            last = Some(p);
+            parents.push(p);
+        }
+        Some(parents)
+    } else {
+        None
+    };
+    let expected_raw_len = n + trow_parents.as_ref().map_or(0, Vec::len);
     let mut previous: Option<Vec<Row>> = None;
+    let mut previous_raw: Option<Vec<(u64, u64)>> = None;
     let mut t0 = 0.;
     let mut frames = Vec::new();
     let mut absent = Vec::new();
@@ -380,10 +414,11 @@ fn extract_with(receipt: &Value, n: usize, parallel: bool) -> Result<(Vec<Frame>
             .map(|k| list(&cells[*k], k))
             .collect::<Result<_>>()?;
         require(
-            a.iter().all(|v| v.len() == n),
+            a.iter().all(|v| v.len() == expected_raw_len),
             "cell arrays do not match link count",
         )?;
         let mut rows = Vec::with_capacity(n);
+        let mut raw_eo = Vec::with_capacity(expected_raw_len);
         let (mut total_atoms, mut total_pending, mut max_atoms, mut nonempty_links) =
             (0u64, 0u64, 0u64, 0usize);
         for i in 0..n {
@@ -396,21 +431,68 @@ fn extract_with(receipt: &Value, n: usize, parallel: bool) -> Result<(Vec<Frame>
                 v >= 0. && e.checked_sub(o) == Some(m),
                 &format!("local conservation failure at {i}"),
             )?;
-            let row = Row(m, p, e, o, if v == 0. { 0. } else { v });
-            if let Some(prev) = &previous {
+            if let Some(prev) = &previous_raw {
                 require(
-                    e >= prev[i].2 && o >= prev[i].3,
+                    e >= prev[i].0 && o >= prev[i].1,
                     "cumulative count decreased",
                 )?;
             }
-            total_atoms = total_atoms.checked_add(m).ok_or("atom total overflow")?;
-            total_pending = total_pending
-                .checked_add(p)
-                .ok_or("pending total overflow")?;
-            max_atoms = max_atoms.max(m);
-            nonempty_links += usize::from(m > 0);
-            rows.push(row);
+            raw_eo.push((e, o));
+            rows.push(Row(m, p, e, o, if v == 0. { 0. } else { v }));
         }
+        if let Some(parents) = &trow_parents {
+            for (k, &parent_idx) in parents.iter().enumerate() {
+                let raw_i = n + k;
+                let mb = count(&a[0][raw_i], "busrow atom stock")?;
+                let pb = count(&a[1][raw_i], "busrow pending stock")?;
+                let eb = count(&a[2][raw_i], "busrow entered")?;
+                let ob = count(&a[3][raw_i], "busrow exited")?;
+                let vb = finite(&a[4][raw_i], "busrow internal speed field")?;
+                require(
+                    vb >= 0. && eb.checked_sub(ob) == Some(mb),
+                    &format!("local conservation failure at busrow cell {raw_i}"),
+                )?;
+                if let Some(prev) = &previous_raw {
+                    require(
+                        eb >= prev[raw_i].0 && ob >= prev[raw_i].1,
+                        "cumulative count decreased on busrow cell",
+                    )?;
+                }
+                raw_eo.push((eb, ob));
+                let slot = &mut rows[parent_idx];
+                let m0 = slot.0;
+                let v0 = slot.4;
+                let m_sum = m0.checked_add(mb).ok_or("folded atom overflow")?;
+                let p_sum = slot.1.checked_add(pb).ok_or("folded pending overflow")?;
+                let e_sum = slot.2.checked_add(eb).ok_or("folded entered overflow")?;
+                let o_sum = slot.3.checked_add(ob).ok_or("folded exited overflow")?;
+                require(
+                    e_sum.checked_sub(o_sum) == Some(m_sum),
+                    &format!("folded conservation failure at {parent_idx}"),
+                )?;
+                let v_fold = if m_sum > 0 {
+                    (m0 as f64 * v0 + mb as f64 * vb) / (m_sum as f64)
+                } else {
+                    v0.max(vb)
+                };
+                *slot = Row(m_sum, p_sum, e_sum, o_sum, if v_fold == 0. { 0. } else { v_fold });
+            }
+        }
+        for (i, row) in rows.iter().enumerate() {
+            if let Some(prev) = &previous {
+                require(
+                    row.2 >= prev[i].2 && row.3 >= prev[i].3,
+                    "cumulative count decreased",
+                )?;
+            }
+            total_atoms = total_atoms.checked_add(row.0).ok_or("atom total overflow")?;
+            total_pending = total_pending
+                .checked_add(row.1)
+                .ok_or("pending total overflow")?;
+            max_atoms = max_atoms.max(row.0);
+            nonempty_links += usize::from(row.0 > 0);
+        }
+        previous_raw = Some(raw_eo);
         require(
             total_atoms <= SAFE && total_pending <= SAFE,
             "unsafe display total",
