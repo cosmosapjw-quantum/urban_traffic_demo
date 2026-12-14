@@ -1,0 +1,1350 @@
+{
+  "attempt": 2,
+  "branch_active_enroute_control_cases": {
+    "causal_spillback_midtrip_closure_witness": {
+      "distinct_trips_csv_sha256": true,
+      "enroute_off": {
+        "end_state_sha256": "b25e20464abbcb02e9f020cdff6fb76e722acd9b9ca0243207f57f4e785c6835",
+        "enroute": "off",
+        "enroute_evaluations": 0,
+        "enroute_switches": 0,
+        "outward_mean_s": 3012.5946598552323,
+        "road_mean_s": 1515.2470972968606,
+        "trips_csv_sha256": "8c3c53579f9e44b1b4b2acd3dc22fbfed5f956f8ac2d9851e9ced246b2ee90dc",
+        "trips_switched_at_departure": 0,
+        "trips_switched_en_route": 0
+      },
+      "enroute_on": {
+        "end_state_sha256": "b71d5381ade8431ae8f426460325b24545a392b7092baa79dd33b96dc2b26a43",
+        "enroute": "on",
+        "enroute_evaluations": 8,
+        "enroute_switches": 4,
+        "outward_mean_s": 722.9,
+        "road_mean_s": 370.39976736924444,
+        "trips_csv_sha256": "c94999527c9b78dd15fb35ca6c4a860ef290c3feb1fd3fc38cfdd45196c56f57",
+        "trips_switched_at_departure": 0,
+        "trips_switched_en_route": 4
+      },
+      "enroute_on_reduces_mean_road_cost_s": 1144.847329927616,
+      "enroute_on_switches_positive": true,
+      "geometry": "9-link diamond (of1=3300m > route_gap 300s, f2a=3000m > 2800m closure_trunk so junction f1f2 lies outside trunk; ac closed [200,3000) after t=0..40 departure)",
+      "spec_base": "kinematic-wave;admit=offer;wait_clock=offer;source=causal;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7;route_spillback=causal"
+    },
+    "flagship_uncontrolled_enroute_isolation": {
+      "distinct_trips_csv_sha256": true,
+      "enroute_off": {
+        "arm": "uncontrolled_q08_enroute_off",
+        "certification_wall_s": 83.903119144,
+        "dep_switched_outward": 11133,
+        "end_state_sha256": "9dc96ad6d361e2eaec6543b7cfe89bb33ee4473f18fcbf23bc719959d92dcb01",
+        "enroute_switches_outward": 0,
+        "horizon_censored_outward_trips": 16152,
+        "link_traj_sha256": "04d9075c977dcaa18ca3cd71f70e0058ea2610ad65fb5360b2ff036575eeb7ea",
+        "locked_end": 13729,
+        "on_road_end": 13729,
+        "outward_28613": {
+          "censored_count": 16152,
+          "mean_regret_gap_s": 83.16302731432006,
+          "mean_regret_lb_s": 28751.2660944319,
+          "mean_regret_ub_s": 28834.42912174622,
+          "n": 28613,
+          "realized_max_s": 60953.24306812865,
+          "realized_mean_road_cost_s": 32771.478198174074,
+          "realized_p50_s": 47766.91320685472,
+          "realized_p90_s": 57451.92296198779,
+          "realized_p95_s": 58429.56168795627,
+          "regret_lb_max_s": 60523.061609065895,
+          "regret_lb_p50_s": 37588.380692162486,
+          "regret_lb_p90_s": 56385.59207368755,
+          "regret_lb_p95_s": 57699.93703674715,
+          "regret_ub_max_s": 60523.06160906591,
+          "regret_ub_p50_s": 37741.38026735186,
+          "regret_ub_p90_s": 56385.59207368756,
+          "regret_ub_p95_s": 57699.937036747164,
+          "uncensored_count": 12461
+        },
+        "pass1_exact_count": 25549,
+        "pass2_refined_trips": 3000,
+        "peak_exposed": {
+          "censored_count": 4613,
+          "mean_regret_gap_s": 122.20614200705313,
+          "mean_regret_lb_s": 31869.48124496459,
+          "mean_regret_ub_s": 31991.687386971644,
+          "n": 8433,
+          "realized_max_s": 60953.24306812865,
+          "realized_mean_road_cost_s": 35128.21995940769,
+          "realized_p50_s": 54326.11344259823,
+          "realized_p90_s": 58293.02591401551,
+          "realized_p95_s": 59005.282887954076,
+          "regret_lb_max_s": 59736.94071259119,
+          "regret_lb_p50_s": 46998.248304248016,
+          "regret_lb_p90_s": 57420.14109554051,
+          "regret_lb_p95_s": 58410.82136430051,
+          "regret_ub_max_s": 59736.940712591204,
+          "regret_ub_p50_s": 48010.337150787345,
+          "regret_ub_p90_s": 57420.14109554052,
+          "regret_ub_p95_s": 58410.82136430052,
+          "uncensored_count": 3820
+        },
+        "proof_status_counts": {
+          "exact": 25596,
+          "unreachable": 0,
+          "unresolved_expansion_limit": 3017,
+          "unresolved_frontier_limit": 0,
+          "unresolved_time_limit": 0
+        },
+        "replay_max_abs_err_s": 0.0,
+        "replay_verified_paths": 28613,
+        "route_choice_engine_counters": {
+          "active": true,
+          "adaptive": {
+            "active_contexts": 27651,
+            "information_support": "current link and successors within two legal turns",
+            "keep_switch_policy_no_path_storage_clock": [
+              21988,
+              18935,
+              0,
+              0,
+              0
+            ],
+            "pending_snapshots": 1,
+            "seed_consumed": false,
+            "source_time_s": 86280.0,
+            "spillback_causal": false
+          },
+          "car_trips": 41074,
+          "counters": {
+            "car_departures_seen": 40923,
+            "cost_refreshes": 1440,
+            "departure_evaluations": 40923,
+            "departure_switches": 18935,
+            "enroute_blocked_by_limits": 0,
+            "enroute_evaluations": 0,
+            "enroute_switches": 0,
+            "fifo_snapshot_violations": 6027,
+            "routes_created": 14195,
+            "settled_labels": 72092400,
+            "switches_rejected_storage": 0
+          },
+          "dynamic_routes": 14195,
+          "fifo_snapshot_violations": 6027,
+          "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+          "max_fifo_snapshot_excess_s": 10620.64795847725,
+          "movement_delays": [],
+          "od_rows": 0,
+          "od_snapshots": 0,
+          "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+          "switch_rate": 0.4609972245215952,
+          "trips_switched": 18935,
+          "trips_switched_at_departure": 18935,
+          "trips_switched_en_route": 0
+        },
+        "trip_13_witness": {
+          "best_lower_s": 722.6900738025797,
+          "best_upper_s": 722.6900738025797,
+          "expansions": 768,
+          "first_cell": 4922,
+          "incumbent_path_len": 90,
+          "last_cell": 3058,
+          "offer_s": 38463.85771734326,
+          "realized_road_cost_s": 47936.14228265674,
+          "status": "Exact",
+          "trip_id": 13
+        },
+        "trips_csv_sha256": "02ddcba7e7b62a04caeeca4f745c5136d4a004f055f1bb453c0c17131b7530bf"
+      },
+      "enroute_off_switches": 0,
+      "enroute_on_ref": "fresh_q10_c04_engine_evaluation.arms.uncontrolled_q08_enroute_on",
+      "enroute_on_switches": 5402,
+      "outward_interval_verdict_on_vs_off": "PROVEN_REGRESSION",
+      "peak_interval_verdict_on_vs_off": "PROVEN_REGRESSION"
+    }
+  },
+  "c03_od_and_peak_sample_correspondence": {
+    "changed_trips": [
+      {
+        "q09_first": 2676,
+        "q09_last": 1485,
+        "q09_peak_exposed": false,
+        "q09_release": 27633.901877515018,
+        "q10_first": 2676,
+        "q10_last": 3761,
+        "q10_peak_exposed": false,
+        "q10_release": 25532.970191538334,
+        "trip_id": 16321
+      }
+    ],
+    "changed_trips_count": 1,
+    "correspondence_rule": "Outward cars indexed by trip_id 0..28613 (mode==0 && leg%2==0); peak cohort defined independently per realization by release in [25200, 36000) and orig_mask != 0.",
+    "identical_id_od_release_count": 28612,
+    "outward_total": 28613,
+    "peak_exposed_overlap_count": 8433,
+    "peak_ids_only_in_q09": [],
+    "peak_ids_only_in_q10": [],
+    "q09_peak_exposed_count": 8433,
+    "q10_peak_exposed_count": 8433
+  },
+  "diff_identifier": "C06-attempt2-fixed-n-counts-and-no-pass2-exact-promotion",
+  "executable_sha256": "d507645d1c9e4b0fbe1d97eabf3dbda9fa697f4538700028acb3fd38c96287c7",
+  "fresh_q10_c04_engine_evaluation": {
+    "arms": {
+      "fixed": {
+        "arm": "fixed",
+        "certification_wall_s": 98.565039976,
+        "dep_switched_outward": 0,
+        "end_state_sha256": "db5109aae766642e20760c0c1eaf7e0f12727ad0c158fe736443cebc204b23ec",
+        "enroute_switches_outward": 0,
+        "horizon_censored_outward_trips": 0,
+        "link_traj_sha256": "8ed1dfcdd7d2866036c7cef076e868a40bfda0ce25a2fbd7b90f71cdbbe4d68e",
+        "locked_end": 0,
+        "on_road_end": 0,
+        "outward_28613": {
+          "censored_count": 0,
+          "mean_regret_gap_s": 37.69646361253399,
+          "mean_regret_lb_s": 4699.281933332531,
+          "mean_regret_ub_s": 4736.978396945065,
+          "n": 28613,
+          "realized_max_s": 16201.005074373003,
+          "realized_mean_road_cost_s": 6924.093494043505,
+          "realized_p50_s": 8173.716062604653,
+          "realized_p90_s": 11779.51012232167,
+          "realized_p95_s": 12670.141236860396,
+          "regret_lb_max_s": 15578.96329649208,
+          "regret_lb_p50_s": 3767.9182020888325,
+          "regret_lb_p90_s": 10692.351539052843,
+          "regret_lb_p95_s": 11608.415544108606,
+          "regret_ub_max_s": 15578.963296492084,
+          "regret_ub_p50_s": 3880.5530365760137,
+          "regret_ub_p90_s": 10692.351539052846,
+          "regret_ub_p95_s": 11608.41554410861,
+          "uncensored_count": 28613
+        },
+        "pass1_exact_count": 26096,
+        "pass2_refined_trips": 3000,
+        "peak_exposed": {
+          "censored_count": 0,
+          "mean_regret_gap_s": 72.57521585023642,
+          "mean_regret_lb_s": 7227.49653207752,
+          "mean_regret_ub_s": 7300.071747927756,
+          "n": 8433,
+          "realized_max_s": 16201.005074373003,
+          "realized_mean_road_cost_s": 9975.64204375099,
+          "realized_p50_s": 10271.996177627603,
+          "realized_p90_s": 12562.759734868057,
+          "realized_p95_s": 13386.571260446042,
+          "regret_lb_max_s": 15467.728155490457,
+          "regret_lb_p50_s": 8338.897832052708,
+          "regret_lb_p90_s": 11293.36749162388,
+          "regret_lb_p95_s": 12258.424927924088,
+          "regret_ub_max_s": 15467.72815549046,
+          "regret_ub_p50_s": 8338.897832052711,
+          "regret_ub_p90_s": 11293.367491623883,
+          "regret_ub_p95_s": 12258.424927924092,
+          "uncensored_count": 8433
+        },
+        "proof_status_counts": {
+          "exact": 26177,
+          "unreachable": 0,
+          "unresolved_expansion_limit": 2436,
+          "unresolved_frontier_limit": 0,
+          "unresolved_time_limit": 0
+        },
+        "replay_max_abs_err_s": 0.0,
+        "replay_verified_paths": 28613,
+        "route_choice_engine_counters": {
+          "active": false,
+          "car_trips": 57226,
+          "counters": {
+            "car_departures_seen": 0,
+            "cost_refreshes": 1440,
+            "departure_evaluations": 0,
+            "departure_switches": 0,
+            "enroute_blocked_by_limits": 0,
+            "enroute_evaluations": 0,
+            "enroute_switches": 0,
+            "fifo_snapshot_violations": 10429,
+            "routes_created": 0,
+            "settled_labels": 0,
+            "switches_rejected_storage": 0
+          },
+          "dynamic_routes": 0,
+          "fifo_snapshot_violations": 10429,
+          "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+          "max_fifo_snapshot_excess_s": 10612.208508534817,
+          "movement_delays": [],
+          "od_rows": 0,
+          "od_snapshots": 0,
+          "spec": "fixed (observation only)",
+          "switch_rate": 0.0,
+          "trips_switched": 0,
+          "trips_switched_at_departure": 0,
+          "trips_switched_en_route": 0
+        },
+        "trip_13_witness": {
+          "best_lower_s": 623.4693538490319,
+          "best_upper_s": 623.4693538490319,
+          "expansions": 63,
+          "first_cell": 4922,
+          "incumbent_path_len": 64,
+          "last_cell": 3058,
+          "offer_s": 38463.85771734326,
+          "realized_road_cost_s": 4776.167026220988,
+          "status": "Exact",
+          "trip_id": 13
+        },
+        "trips_csv_sha256": "853d33e9077532ed3a0eabe4ffbf9113436cdf4eb0ab704bf3f0b0d00f468a33"
+      },
+      "spillback_enroute_off": {
+        "arm": "spillback_enroute_off",
+        "certification_wall_s": 79.937510975,
+        "dep_switched_outward": 13,
+        "end_state_sha256": "8d5a6018b6911aee7a685caf57338e4952213374b8557026a6399d74da7f9453",
+        "enroute_switches_outward": 0,
+        "horizon_censored_outward_trips": 0,
+        "link_traj_sha256": "cf4d0fbcc1470435a7bcc724f8b78909fc2e3861925cf259639ac6b606f9b212",
+        "locked_end": 0,
+        "on_road_end": 0,
+        "outward_28613": {
+          "censored_count": 0,
+          "mean_regret_gap_s": 36.985602677273164,
+          "mean_regret_lb_s": 4684.729809234666,
+          "mean_regret_ub_s": 4721.71541191194,
+          "n": 28613,
+          "realized_max_s": 16194.259487521624,
+          "realized_mean_road_cost_s": 6897.13288795609,
+          "realized_p50_s": 8169.16458520752,
+          "realized_p90_s": 11724.338024377972,
+          "realized_p95_s": 12652.261061407495,
+          "regret_lb_max_s": 16141.361295787765,
+          "regret_lb_p50_s": 3731.2987443477464,
+          "regret_lb_p90_s": 10665.877634596212,
+          "regret_lb_p95_s": 11563.08316460005,
+          "regret_ub_max_s": 16141.361295787769,
+          "regret_ub_p50_s": 3858.5144260830934,
+          "regret_ub_p90_s": 10665.877634596216,
+          "regret_ub_p95_s": 11563.083164600053,
+          "uncensored_count": 28613
+        },
+        "pass1_exact_count": 26089,
+        "pass2_refined_trips": 3000,
+        "peak_exposed": {
+          "censored_count": 0,
+          "mean_regret_gap_s": 73.11498806500276,
+          "mean_regret_lb_s": 7220.923036503519,
+          "mean_regret_ub_s": 7294.038024568522,
+          "n": 8433,
+          "realized_max_s": 16020.28884678545,
+          "realized_mean_road_cost_s": 9956.111499618168,
+          "realized_p50_s": 10254.770001152934,
+          "realized_p90_s": 12565.267036710007,
+          "realized_p95_s": 13401.41195293584,
+          "regret_lb_max_s": 15349.644927902902,
+          "regret_lb_p50_s": 8335.976951503866,
+          "regret_lb_p90_s": 11272.48987088591,
+          "regret_lb_p95_s": 12294.751948282008,
+          "regret_ub_max_s": 15349.644927902906,
+          "regret_ub_p50_s": 8335.97695150387,
+          "regret_ub_p90_s": 11272.489870885913,
+          "regret_ub_p95_s": 12294.751948282012,
+          "uncensored_count": 8433
+        },
+        "proof_status_counts": {
+          "exact": 26171,
+          "unreachable": 0,
+          "unresolved_expansion_limit": 2442,
+          "unresolved_frontier_limit": 0,
+          "unresolved_time_limit": 0
+        },
+        "replay_max_abs_err_s": 0.0,
+        "replay_verified_paths": 28613,
+        "route_choice_engine_counters": {
+          "active": true,
+          "adaptive": {
+            "active_contexts": 0,
+            "information_support": "global causal released delays and cell storage occupancy with per-window detour headroom dispersion",
+            "keep_switch_policy_no_path_storage_clock": [
+              56963,
+              13,
+              82,
+              0,
+              0
+            ],
+            "pending_snapshots": 1,
+            "seed_consumed": true,
+            "source_time_s": 86280.0,
+            "spillback_causal": true
+          },
+          "car_trips": 57226,
+          "counters": {
+            "car_departures_seen": 57058,
+            "cost_refreshes": 1440,
+            "departure_evaluations": 57058,
+            "departure_switches": 13,
+            "enroute_blocked_by_limits": 0,
+            "enroute_evaluations": 0,
+            "enroute_switches": 0,
+            "fifo_snapshot_violations": 10387,
+            "routes_created": 13,
+            "settled_labels": 170041,
+            "switches_rejected_storage": 0
+          },
+          "dynamic_routes": 13,
+          "fifo_snapshot_violations": 10387,
+          "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+          "max_fifo_snapshot_excess_s": 10618.143480731098,
+          "movement_delays": [],
+          "od_rows": 0,
+          "od_snapshots": 0,
+          "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7;route_spillback=causal",
+          "switch_rate": 0.00022716946842344388,
+          "trips_switched": 13,
+          "trips_switched_at_departure": 13,
+          "trips_switched_en_route": 0
+        },
+        "trip_13_witness": {
+          "best_lower_s": 621.0177479381891,
+          "best_upper_s": 621.0177479381891,
+          "expansions": 92,
+          "first_cell": 4922,
+          "incumbent_path_len": 64,
+          "last_cell": 3058,
+          "offer_s": 38463.85771734326,
+          "realized_road_cost_s": 4781.84898612641,
+          "status": "Exact",
+          "trip_id": 13
+        },
+        "trips_csv_sha256": "8e70b31d28cf3b868d3fd0b58c4e2c62883f277c62cbd35a17e56470219d771d"
+      },
+      "spillback_enroute_on": {
+        "arm": "spillback_enroute_on",
+        "certification_wall_s": 75.911468745,
+        "dep_switched_outward": 13,
+        "end_state_sha256": "44aae8e49b98681d05ac5c82abdf0a9e889727ad3026b5f2e48873161572872a",
+        "enroute_switches_outward": 0,
+        "horizon_censored_outward_trips": 0,
+        "link_traj_sha256": "cf4d0fbcc1470435a7bcc724f8b78909fc2e3861925cf259639ac6b606f9b212",
+        "locked_end": 0,
+        "on_road_end": 0,
+        "outward_28613": {
+          "censored_count": 0,
+          "mean_regret_gap_s": 36.985602677273164,
+          "mean_regret_lb_s": 4684.729809234666,
+          "mean_regret_ub_s": 4721.71541191194,
+          "n": 28613,
+          "realized_max_s": 16194.259487521624,
+          "realized_mean_road_cost_s": 6897.13288795609,
+          "realized_p50_s": 8169.16458520752,
+          "realized_p90_s": 11724.338024377972,
+          "realized_p95_s": 12652.261061407495,
+          "regret_lb_max_s": 16141.361295787765,
+          "regret_lb_p50_s": 3731.2987443477464,
+          "regret_lb_p90_s": 10665.877634596212,
+          "regret_lb_p95_s": 11563.08316460005,
+          "regret_ub_max_s": 16141.361295787769,
+          "regret_ub_p50_s": 3858.5144260830934,
+          "regret_ub_p90_s": 10665.877634596216,
+          "regret_ub_p95_s": 11563.083164600053,
+          "uncensored_count": 28613
+        },
+        "pass1_exact_count": 26089,
+        "pass2_refined_trips": 3000,
+        "peak_exposed": {
+          "censored_count": 0,
+          "mean_regret_gap_s": 73.11498806500276,
+          "mean_regret_lb_s": 7220.923036503519,
+          "mean_regret_ub_s": 7294.038024568522,
+          "n": 8433,
+          "realized_max_s": 16020.28884678545,
+          "realized_mean_road_cost_s": 9956.111499618168,
+          "realized_p50_s": 10254.770001152934,
+          "realized_p90_s": 12565.267036710007,
+          "realized_p95_s": 13401.41195293584,
+          "regret_lb_max_s": 15349.644927902902,
+          "regret_lb_p50_s": 8335.976951503866,
+          "regret_lb_p90_s": 11272.48987088591,
+          "regret_lb_p95_s": 12294.751948282008,
+          "regret_ub_max_s": 15349.644927902906,
+          "regret_ub_p50_s": 8335.97695150387,
+          "regret_ub_p90_s": 11272.489870885913,
+          "regret_ub_p95_s": 12294.751948282012,
+          "uncensored_count": 8433
+        },
+        "proof_status_counts": {
+          "exact": 26171,
+          "unreachable": 0,
+          "unresolved_expansion_limit": 2442,
+          "unresolved_frontier_limit": 0,
+          "unresolved_time_limit": 0
+        },
+        "replay_max_abs_err_s": 0.0,
+        "replay_verified_paths": 28613,
+        "route_choice_engine_counters": {
+          "active": true,
+          "adaptive": {
+            "active_contexts": 0,
+            "information_support": "global causal released delays and cell storage occupancy with per-window detour headroom dispersion",
+            "keep_switch_policy_no_path_storage_clock": [
+              173207,
+              13,
+              82,
+              0,
+              1627324
+            ],
+            "pending_snapshots": 1,
+            "seed_consumed": true,
+            "source_time_s": 86280.0,
+            "spillback_causal": true
+          },
+          "car_trips": 57226,
+          "counters": {
+            "car_departures_seen": 57058,
+            "cost_refreshes": 1440,
+            "departure_evaluations": 57058,
+            "departure_switches": 13,
+            "enroute_blocked_by_limits": 1627324,
+            "enroute_evaluations": 116244,
+            "enroute_switches": 0,
+            "fifo_snapshot_violations": 10387,
+            "routes_created": 13,
+            "settled_labels": 170041,
+            "switches_rejected_storage": 0
+          },
+          "dynamic_routes": 13,
+          "fifo_snapshot_violations": 10387,
+          "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+          "max_fifo_snapshot_excess_s": 10618.143480731098,
+          "movement_delays": [],
+          "od_rows": 0,
+          "od_snapshots": 0,
+          "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7;route_spillback=causal",
+          "switch_rate": 0.00022716946842344388,
+          "trips_switched": 13,
+          "trips_switched_at_departure": 13,
+          "trips_switched_en_route": 0
+        },
+        "trip_13_witness": {
+          "best_lower_s": 621.0177479381891,
+          "best_upper_s": 621.0177479381891,
+          "expansions": 92,
+          "first_cell": 4922,
+          "incumbent_path_len": 64,
+          "last_cell": 3058,
+          "offer_s": 38463.85771734326,
+          "realized_road_cost_s": 4781.84898612641,
+          "status": "Exact",
+          "trip_id": 13
+        },
+        "trips_csv_sha256": "8e70b31d28cf3b868d3fd0b58c4e2c62883f277c62cbd35a17e56470219d771d"
+      },
+      "uncontrolled_q08_enroute_on": {
+        "arm": "uncontrolled_q08_enroute_on",
+        "certification_wall_s": 78.460204318,
+        "dep_switched_outward": 11813,
+        "end_state_sha256": "1958f399b758bf196993ce1124da3eabb8a36d399c6f0886bed1c9334ed4137c",
+        "enroute_switches_outward": 5402,
+        "horizon_censored_outward_trips": 24535,
+        "link_traj_sha256": "6e14e218540dcc3248df3207c697f28d677ed8b6484349fdf17e9f699ba0b404",
+        "locked_end": 16758,
+        "on_road_end": 16758,
+        "outward_28613": {
+          "censored_count": 24535,
+          "mean_regret_gap_s": 324.25316474166175,
+          "mean_regret_lb_s": 34380.12841415615,
+          "mean_regret_ub_s": 34704.38157889781,
+          "n": 28613,
+          "realized_max_s": 61119.44671202506,
+          "realized_mean_road_cost_s": 47067.71069975452,
+          "realized_p50_s": 54957.877149310254,
+          "realized_p90_s": 59120.517852697296,
+          "realized_p95_s": 59879.66536052832,
+          "regret_lb_max_s": 60829.19110348647,
+          "regret_lb_p50_s": 47545.31761146534,
+          "regret_lb_p90_s": 58561.04601261611,
+          "regret_lb_p95_s": 59481.44636256276,
+          "regret_ub_max_s": 60829.19110348648,
+          "regret_ub_p50_s": 48616.858826175274,
+          "regret_ub_p90_s": 58561.04601261613,
+          "regret_ub_p95_s": 59481.446362562776,
+          "uncensored_count": 4078
+        },
+        "pass1_exact_count": 26736,
+        "pass2_refined_trips": 3000,
+        "peak_exposed": {
+          "censored_count": 8258,
+          "mean_regret_gap_s": 534.9872073795341,
+          "mean_regret_lb_s": 49498.56933588556,
+          "mean_regret_ub_s": 50033.55654326509,
+          "n": 8433,
+          "realized_max_s": 61119.44671202506,
+          "realized_mean_road_cost_s": 56280.54548865188,
+          "realized_p50_s": 57026.984992121244,
+          "realized_p90_s": 60171.278788341595,
+          "realized_p95_s": 60563.873565145776,
+          "regret_lb_max_s": 60829.19110348647,
+          "regret_lb_p50_s": 55200.37938598953,
+          "regret_lb_p90_s": 59790.36493200725,
+          "regret_lb_p95_s": 60211.02564713313,
+          "regret_ub_max_s": 60829.19110348648,
+          "regret_ub_p50_s": 55200.379385989545,
+          "regret_ub_p90_s": 59790.364932007265,
+          "regret_ub_p95_s": 60211.025647133145,
+          "uncensored_count": 175
+        },
+        "proof_status_counts": {
+          "exact": 26764,
+          "unreachable": 0,
+          "unresolved_expansion_limit": 1849,
+          "unresolved_frontier_limit": 0,
+          "unresolved_time_limit": 0
+        },
+        "replay_max_abs_err_s": 0.0,
+        "replay_verified_paths": 28613,
+        "route_choice_engine_counters": {
+          "active": true,
+          "adaptive": {
+            "active_contexts": 28381,
+            "information_support": "current link and successors within two legal turns",
+            "keep_switch_policy_no_path_storage_clock": [
+              39860,
+              19673,
+              3,
+              0,
+              178588
+            ],
+            "pending_snapshots": 1,
+            "seed_consumed": false,
+            "source_time_s": 86280.0,
+            "spillback_causal": false
+          },
+          "car_trips": 32691,
+          "counters": {
+            "car_departures_seen": 32553,
+            "cost_refreshes": 1440,
+            "departure_evaluations": 32553,
+            "departure_switches": 14271,
+            "enroute_blocked_by_limits": 178588,
+            "enroute_evaluations": 26983,
+            "enroute_switches": 5402,
+            "fifo_snapshot_violations": 2738,
+            "routes_created": 16509,
+            "settled_labels": 100437923,
+            "switches_rejected_storage": 0
+          },
+          "dynamic_routes": 16509,
+          "fifo_snapshot_violations": 2738,
+          "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+          "max_fifo_snapshot_excess_s": 10508.738812708492,
+          "movement_delays": [],
+          "od_rows": 0,
+          "od_snapshots": 0,
+          "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+          "switch_rate": 0.5792725826680126,
+          "trips_switched": 18937,
+          "trips_switched_at_departure": 14271,
+          "trips_switched_en_route": 5388
+        },
+        "trip_13_witness": {
+          "best_lower_s": 98730.02430911586,
+          "best_upper_s": 98730.02430911586,
+          "expansions": 99,
+          "first_cell": 4922,
+          "incumbent_path_len": 100,
+          "last_cell": 3058,
+          "offer_s": 38463.85771734326,
+          "realized_road_cost_s": 47936.14228265674,
+          "status": "Exact",
+          "trip_id": 13
+        },
+        "trips_csv_sha256": "dd0c48db35910eedc6f8b79840e058050ffe114899da703ee5cb13e48cdd5577"
+      }
+    },
+    "interval_dominance": {
+      "spillback_enroute_off_vs_fixed": {
+        "candidate": "spillback_enroute_off",
+        "control": "fixed",
+        "outward_28613": {
+          "candidate_interval_s": [
+            4684.729809234666,
+            4721.71541191194
+          ],
+          "control_interval_s": [
+            4699.281933332531,
+            4736.978396945065
+          ],
+          "strict_separation_margin_s": -22.433478579408984,
+          "verdict": "INCONCLUSIVE"
+        },
+        "peak_exposed": {
+          "candidate_interval_s": [
+            7220.923036503519,
+            7294.038024568522
+          ],
+          "control_interval_s": [
+            7227.49653207752,
+            7300.071747927756
+          ],
+          "strict_separation_margin_s": -66.54149249100192,
+          "verdict": "INCONCLUSIVE"
+        }
+      },
+      "spillback_enroute_on_vs_fixed": {
+        "candidate": "spillback_enroute_on",
+        "control": "fixed",
+        "outward_28613": {
+          "candidate_interval_s": [
+            4684.729809234666,
+            4721.71541191194
+          ],
+          "control_interval_s": [
+            4699.281933332531,
+            4736.978396945065
+          ],
+          "strict_separation_margin_s": -22.433478579408984,
+          "verdict": "INCONCLUSIVE"
+        },
+        "peak_exposed": {
+          "candidate_interval_s": [
+            7220.923036503519,
+            7294.038024568522
+          ],
+          "control_interval_s": [
+            7227.49653207752,
+            7300.071747927756
+          ],
+          "strict_separation_margin_s": -66.54149249100192,
+          "verdict": "INCONCLUSIVE"
+        }
+      },
+      "spillback_enroute_on_vs_uncontrolled_q08": {
+        "candidate": "spillback_enroute_on",
+        "control": "uncontrolled_q08_enroute_on",
+        "outward_28613": {
+          "candidate_interval_s": [
+            4684.729809234666,
+            4721.71541191194
+          ],
+          "control_interval_s": [
+            34380.12841415615,
+            34704.38157889781
+          ],
+          "strict_separation_margin_s": 29658.413002244208,
+          "verdict": "PROVEN_REDUCTION"
+        },
+        "peak_exposed": {
+          "candidate_interval_s": [
+            7220.923036503519,
+            7294.038024568522
+          ],
+          "control_interval_s": [
+            49498.56933588556,
+            50033.55654326509
+          ],
+          "strict_separation_margin_s": 42204.531311317034,
+          "verdict": "PROVEN_REDUCTION"
+        }
+      },
+      "spillback_on_vs_off_realization_audit": {
+        "identical_end_state_sha256": false,
+        "identical_link_traj_sha256": true,
+        "identical_trips_csv_sha256": true,
+        "off_dep_switched": 13,
+        "off_enroute_switches": 0,
+        "on_dep_switched": 13,
+        "on_enroute_switches": 0,
+        "root_cause": "Under route_update=60/route_gap=300/route_spillback=causal, Gate A (announced closure exposure) + Gate B (no en-route switching inside 2800m closure_trunk or j_occ>0.25/delay>10s) block all en-route switches; both arms produce bit-identical trips.csv and link_traj.json (state_digests differ only in wire decision evaluation counters).",
+        "treated_as_single_realization": true
+      }
+    }
+  },
+  "frozen_q09_re_evaluation": {
+    "arms": {
+      "fixed": {
+        "arm": "fixed",
+        "certification_wall_s": 83.097016025,
+        "dep_switched_outward": 0,
+        "end_state_sha256": "e96dddd112cec0f520a3ec1896d12ea3abe988d1dee34f78be5a1594a4314e2e",
+        "enroute_switches_outward": 0,
+        "horizon_censored_outward_trips": 0,
+        "link_traj_sha256": "7bfb7d2ceac2c0f57e7d103ba2026a73b897ea677ee6099e68c2adfc102669b8",
+        "locked_end": 0,
+        "on_road_end": 0,
+        "outward_28613": {
+          "censored_count": 0,
+          "mean_regret_gap_s": 37.707327825772154,
+          "mean_regret_lb_s": 4698.7005756931985,
+          "mean_regret_ub_s": 4736.407903518971,
+          "n": 28613,
+          "realized_max_s": 16076.825467543404,
+          "realized_mean_road_cost_s": 6923.803655260007,
+          "realized_p50_s": 8175.23947112176,
+          "realized_p90_s": 11778.723947337778,
+          "realized_p95_s": 12658.231646615619,
+          "regret_lb_max_s": 15558.771795514587,
+          "regret_lb_p50_s": 3767.2867820234164,
+          "regret_lb_p90_s": 10690.201005735556,
+          "regret_lb_p95_s": 11598.546939404607,
+          "regret_ub_max_s": 15558.77179551459,
+          "regret_ub_p50_s": 3880.5530365760137,
+          "regret_ub_p90_s": 10690.20100573556,
+          "regret_ub_p95_s": 11598.54693940461,
+          "uncensored_count": 28613
+        },
+        "pass1_exact_count": 26097,
+        "pass2_refined_trips": 3000,
+        "peak_exposed": {
+          "censored_count": 0,
+          "mean_regret_gap_s": 72.57582303430354,
+          "mean_regret_lb_s": 7225.065931849786,
+          "mean_regret_ub_s": 7297.641754884089,
+          "n": 8433,
+          "realized_max_s": 15956.731513322498,
+          "realized_mean_road_cost_s": 9972.880300884794,
+          "realized_p50_s": 10279.379465976152,
+          "realized_p90_s": 12543.177587501737,
+          "realized_p95_s": 13355.314728115405,
+          "regret_lb_max_s": 15223.454594439952,
+          "regret_lb_p50_s": 8338.897832052708,
+          "regret_lb_p90_s": 11282.80635573316,
+          "regret_lb_p95_s": 12249.189823927778,
+          "regret_ub_max_s": 15223.454594439956,
+          "regret_ub_p50_s": 8338.897832052711,
+          "regret_ub_p90_s": 11282.806355733164,
+          "regret_ub_p95_s": 12249.189823927782,
+          "uncensored_count": 8433
+        },
+        "proof_status_counts": {
+          "exact": 26177,
+          "unreachable": 0,
+          "unresolved_expansion_limit": 2436,
+          "unresolved_frontier_limit": 0,
+          "unresolved_time_limit": 0
+        },
+        "replay_max_abs_err_s": 0.0,
+        "replay_verified_paths": 28613,
+        "route_choice_engine_counters": {
+          "active": false,
+          "car_trips": 57226,
+          "counters": {
+            "car_departures_seen": 0,
+            "cost_refreshes": 1440,
+            "departure_evaluations": 0,
+            "departure_switches": 0,
+            "enroute_blocked_by_limits": 0,
+            "enroute_evaluations": 0,
+            "enroute_switches": 0,
+            "fifo_snapshot_violations": 10425,
+            "routes_created": 0,
+            "settled_labels": 0,
+            "switches_rejected_storage": 0
+          },
+          "dynamic_routes": 0,
+          "fifo_snapshot_violations": 10425,
+          "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+          "max_fifo_snapshot_excess_s": 10612.208508534817,
+          "movement_delays": [],
+          "od_rows": 0,
+          "od_snapshots": 0,
+          "spec": "fixed (observation only)",
+          "switch_rate": 0.0,
+          "trips_switched": 0,
+          "trips_switched_at_departure": 0,
+          "trips_switched_en_route": 0
+        },
+        "trip_13_witness": {
+          "best_lower_s": 623.4693538490319,
+          "best_upper_s": 623.4693538490319,
+          "expansions": 63,
+          "first_cell": 4922,
+          "incumbent_path_len": 64,
+          "last_cell": 3058,
+          "offer_s": 38463.85771734326,
+          "realized_road_cost_s": 4802.306412390288,
+          "status": "Exact",
+          "trip_id": 13
+        },
+        "trips_csv_sha256": "5f6b2bc9cc778452d42733e78ac53487950b490ca39876f60024d7b67bc68e39"
+      },
+      "spillback_enroute_off": {
+        "arm": "spillback_enroute_off",
+        "certification_wall_s": 88.000688952,
+        "dep_switched_outward": 13,
+        "end_state_sha256": "9e88d7b4401a5563299087dd614ace8d75805484b19bcce248697e5f6d8720dc",
+        "enroute_switches_outward": 0,
+        "horizon_censored_outward_trips": 0,
+        "link_traj_sha256": "82e68a35defbf9255767c8f8d0eaa3e26b22395ad8113000e3d064957c1e045f",
+        "locked_end": 0,
+        "on_road_end": 0,
+        "outward_28613": {
+          "censored_count": 0,
+          "mean_regret_gap_s": 37.03840547085565,
+          "mean_regret_lb_s": 4685.890203308476,
+          "mean_regret_ub_s": 4722.928608779332,
+          "n": 28613,
+          "realized_max_s": 16201.421121030711,
+          "realized_mean_road_cost_s": 6899.343596134111,
+          "realized_p50_s": 8171.30587050099,
+          "realized_p90_s": 11723.88119199391,
+          "realized_p95_s": 12657.642584434612,
+          "regret_lb_max_s": 16148.522929296852,
+          "regret_lb_p50_s": 3743.383874779581,
+          "regret_lb_p90_s": 10663.026185376775,
+          "regret_lb_p95_s": 11574.1786641835,
+          "regret_ub_max_s": 16148.522929296856,
+          "regret_ub_p50_s": 3863.310943360479,
+          "regret_ub_p90_s": 10663.026185376779,
+          "regret_ub_p95_s": 11574.178664183504,
+          "uncensored_count": 28613
+        },
+        "pass1_exact_count": 26088,
+        "pass2_refined_trips": 3000,
+        "peak_exposed": {
+          "censored_count": 0,
+          "mean_regret_gap_s": 73.10606913381253,
+          "mean_regret_lb_s": 7222.899042243658,
+          "mean_regret_ub_s": 7296.005111377471,
+          "n": 8433,
+          "realized_max_s": 16027.450480294538,
+          "realized_mean_road_cost_s": 9958.315823779836,
+          "realized_p50_s": 10261.93833319777,
+          "realized_p90_s": 12568.9797402947,
+          "realized_p95_s": 13395.202413684648,
+          "regret_lb_max_s": 15356.80656141199,
+          "regret_lb_p50_s": 8335.976951503866,
+          "regret_lb_p90_s": 11286.623159179739,
+          "regret_lb_p95_s": 12303.553919111846,
+          "regret_ub_max_s": 15356.806561411993,
+          "regret_ub_p50_s": 8335.97695150387,
+          "regret_ub_p90_s": 11286.623159179742,
+          "regret_ub_p95_s": 12303.55391911185,
+          "uncensored_count": 8433
+        },
+        "proof_status_counts": {
+          "exact": 26169,
+          "unreachable": 0,
+          "unresolved_expansion_limit": 2444,
+          "unresolved_frontier_limit": 0,
+          "unresolved_time_limit": 0
+        },
+        "replay_max_abs_err_s": 0.0,
+        "replay_verified_paths": 28613,
+        "route_choice_engine_counters": {
+          "active": true,
+          "adaptive": {
+            "active_contexts": 0,
+            "information_support": "global causal released delays and cell storage occupancy with per-window detour headroom dispersion",
+            "keep_switch_policy_no_path_storage_clock": [
+              56963,
+              13,
+              82,
+              0,
+              0
+            ],
+            "pending_snapshots": 1,
+            "seed_consumed": true,
+            "source_time_s": 86280.0,
+            "spillback_causal": true
+          },
+          "car_trips": 57226,
+          "counters": {
+            "car_departures_seen": 57058,
+            "cost_refreshes": 1440,
+            "departure_evaluations": 57058,
+            "departure_switches": 13,
+            "enroute_blocked_by_limits": 0,
+            "enroute_evaluations": 0,
+            "enroute_switches": 0,
+            "fifo_snapshot_violations": 10391,
+            "routes_created": 13,
+            "settled_labels": 170041,
+            "switches_rejected_storage": 0
+          },
+          "dynamic_routes": 13,
+          "fifo_snapshot_violations": 10391,
+          "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+          "max_fifo_snapshot_excess_s": 10618.143480731098,
+          "movement_delays": [],
+          "od_rows": 0,
+          "od_snapshots": 0,
+          "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7;route_spillback=causal",
+          "switch_rate": 0.00022716946842344388,
+          "trips_switched": 13,
+          "trips_switched_at_departure": 13,
+          "trips_switched_en_route": 0
+        },
+        "trip_13_witness": {
+          "best_lower_s": 621.0177479381891,
+          "best_upper_s": 621.0177479381891,
+          "expansions": 92,
+          "first_cell": 4922,
+          "incumbent_path_len": 64,
+          "last_cell": 3058,
+          "offer_s": 38463.85771734326,
+          "realized_road_cost_s": 4801.986575796676,
+          "status": "Exact",
+          "trip_id": 13
+        },
+        "trips_csv_sha256": "811a89e382711cd8bdca22a5c4013fe74691ead3b114ede8c6f0d64bbb20ad47"
+      },
+      "spillback_enroute_on": {
+        "arm": "spillback_enroute_on",
+        "certification_wall_s": 82.05794285,
+        "dep_switched_outward": 13,
+        "end_state_sha256": "694bf9e3e3700896d882d09a64d60b4b7c13cc794677e7c875b44dda03373ff5",
+        "enroute_switches_outward": 0,
+        "horizon_censored_outward_trips": 0,
+        "link_traj_sha256": "82e68a35defbf9255767c8f8d0eaa3e26b22395ad8113000e3d064957c1e045f",
+        "locked_end": 0,
+        "on_road_end": 0,
+        "outward_28613": {
+          "censored_count": 0,
+          "mean_regret_gap_s": 37.03840547085565,
+          "mean_regret_lb_s": 4685.890203308476,
+          "mean_regret_ub_s": 4722.928608779332,
+          "n": 28613,
+          "realized_max_s": 16201.421121030711,
+          "realized_mean_road_cost_s": 6899.343596134111,
+          "realized_p50_s": 8171.30587050099,
+          "realized_p90_s": 11723.88119199391,
+          "realized_p95_s": 12657.642584434612,
+          "regret_lb_max_s": 16148.522929296852,
+          "regret_lb_p50_s": 3743.383874779581,
+          "regret_lb_p90_s": 10663.026185376775,
+          "regret_lb_p95_s": 11574.1786641835,
+          "regret_ub_max_s": 16148.522929296856,
+          "regret_ub_p50_s": 3863.310943360479,
+          "regret_ub_p90_s": 10663.026185376779,
+          "regret_ub_p95_s": 11574.178664183504,
+          "uncensored_count": 28613
+        },
+        "pass1_exact_count": 26088,
+        "pass2_refined_trips": 3000,
+        "peak_exposed": {
+          "censored_count": 0,
+          "mean_regret_gap_s": 73.10606913381253,
+          "mean_regret_lb_s": 7222.899042243658,
+          "mean_regret_ub_s": 7296.005111377471,
+          "n": 8433,
+          "realized_max_s": 16027.450480294538,
+          "realized_mean_road_cost_s": 9958.315823779836,
+          "realized_p50_s": 10261.93833319777,
+          "realized_p90_s": 12568.9797402947,
+          "realized_p95_s": 13395.202413684648,
+          "regret_lb_max_s": 15356.80656141199,
+          "regret_lb_p50_s": 8335.976951503866,
+          "regret_lb_p90_s": 11286.623159179739,
+          "regret_lb_p95_s": 12303.553919111846,
+          "regret_ub_max_s": 15356.806561411993,
+          "regret_ub_p50_s": 8335.97695150387,
+          "regret_ub_p90_s": 11286.623159179742,
+          "regret_ub_p95_s": 12303.55391911185,
+          "uncensored_count": 8433
+        },
+        "proof_status_counts": {
+          "exact": 26169,
+          "unreachable": 0,
+          "unresolved_expansion_limit": 2444,
+          "unresolved_frontier_limit": 0,
+          "unresolved_time_limit": 0
+        },
+        "replay_max_abs_err_s": 0.0,
+        "replay_verified_paths": 28613,
+        "route_choice_engine_counters": {
+          "active": true,
+          "adaptive": {
+            "active_contexts": 0,
+            "information_support": "global causal released delays and cell storage occupancy with per-window detour headroom dispersion",
+            "keep_switch_policy_no_path_storage_clock": [
+              173247,
+              13,
+              82,
+              0,
+              1627284
+            ],
+            "pending_snapshots": 1,
+            "seed_consumed": true,
+            "source_time_s": 86280.0,
+            "spillback_causal": true
+          },
+          "car_trips": 57226,
+          "counters": {
+            "car_departures_seen": 57058,
+            "cost_refreshes": 1440,
+            "departure_evaluations": 57058,
+            "departure_switches": 13,
+            "enroute_blocked_by_limits": 1627284,
+            "enroute_evaluations": 116284,
+            "enroute_switches": 0,
+            "fifo_snapshot_violations": 10391,
+            "routes_created": 13,
+            "settled_labels": 170041,
+            "switches_rejected_storage": 0
+          },
+          "dynamic_routes": 13,
+          "fifo_snapshot_violations": 10391,
+          "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+          "max_fifo_snapshot_excess_s": 10618.143480731098,
+          "movement_delays": [],
+          "od_rows": 0,
+          "od_snapshots": 0,
+          "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7;route_spillback=causal",
+          "switch_rate": 0.00022716946842344388,
+          "trips_switched": 13,
+          "trips_switched_at_departure": 13,
+          "trips_switched_en_route": 0
+        },
+        "trip_13_witness": {
+          "best_lower_s": 621.0177479381891,
+          "best_upper_s": 621.0177479381891,
+          "expansions": 92,
+          "first_cell": 4922,
+          "incumbent_path_len": 64,
+          "last_cell": 3058,
+          "offer_s": 38463.85771734326,
+          "realized_road_cost_s": 4801.986575796676,
+          "status": "Exact",
+          "trip_id": 13
+        },
+        "trips_csv_sha256": "811a89e382711cd8bdca22a5c4013fe74691ead3b114ede8c6f0d64bbb20ad47"
+      },
+      "uncontrolled_q08_enroute_on": {
+        "arm": "uncontrolled_q08_enroute_on",
+        "certification_wall_s": 80.733534232,
+        "dep_switched_outward": 11813,
+        "end_state_sha256": "55d39388b7e0164f645336785ee2acf5c04d2e708516d3f011d960f23a58fd44",
+        "enroute_switches_outward": 5402,
+        "horizon_censored_outward_trips": 24535,
+        "link_traj_sha256": "e7d01ec578aeb1a4776adda563f9b3af80e46be95dd851e31aad5c0402d4fc7d",
+        "locked_end": 16758,
+        "on_road_end": 16758,
+        "outward_28613": {
+          "censored_count": 24535,
+          "mean_regret_gap_s": 323.9741083199551,
+          "mean_regret_lb_s": 34381.351783868566,
+          "mean_regret_ub_s": 34705.32589218852,
+          "n": 28613,
+          "realized_max_s": 61119.44671202506,
+          "realized_mean_road_cost_s": 47068.01160276285,
+          "realized_p50_s": 54959.09444307186,
+          "realized_p90_s": 59120.517852697296,
+          "realized_p95_s": 59879.66536052832,
+          "regret_lb_max_s": 60829.19110348647,
+          "regret_lb_p50_s": 47545.59861146534,
+          "regret_lb_p90_s": 58561.04601261611,
+          "regret_lb_p95_s": 59481.44636256276,
+          "regret_ub_max_s": 60829.19110348648,
+          "regret_ub_p50_s": 48617.13982617527,
+          "regret_ub_p90_s": 58561.04601261613,
+          "regret_ub_p95_s": 59481.446362562776,
+          "uncensored_count": 4078
+        },
+        "pass1_exact_count": 26734,
+        "pass2_refined_trips": 3000,
+        "peak_exposed": {
+          "censored_count": 8258,
+          "mean_regret_gap_s": 534.8885044946292,
+          "mean_regret_lb_s": 49498.67169535212,
+          "mean_regret_ub_s": 50033.56019984675,
+          "n": 8433,
+          "realized_max_s": 61119.44671202506,
+          "realized_mean_road_cost_s": 56280.54548865188,
+          "realized_p50_s": 57026.984992121244,
+          "realized_p90_s": 60171.278788341595,
+          "realized_p95_s": 60563.873565145776,
+          "regret_lb_max_s": 60829.19110348647,
+          "regret_lb_p50_s": 55200.37938598953,
+          "regret_lb_p90_s": 59790.36493200725,
+          "regret_lb_p95_s": 60211.02564713313,
+          "regret_ub_max_s": 60829.19110348648,
+          "regret_ub_p50_s": 55200.379385989545,
+          "regret_ub_p90_s": 59790.364932007265,
+          "regret_ub_p95_s": 60211.025647133145,
+          "uncensored_count": 175
+        },
+        "proof_status_counts": {
+          "exact": 26762,
+          "unreachable": 0,
+          "unresolved_expansion_limit": 1851,
+          "unresolved_frontier_limit": 0,
+          "unresolved_time_limit": 0
+        },
+        "replay_max_abs_err_s": 0.0,
+        "replay_verified_paths": 28613,
+        "route_choice_engine_counters": {
+          "active": true,
+          "adaptive": {
+            "active_contexts": 28381,
+            "information_support": "current link and successors within two legal turns",
+            "keep_switch_policy_no_path_storage_clock": [
+              39862,
+              19673,
+              3,
+              0,
+              178607
+            ],
+            "pending_snapshots": 1,
+            "seed_consumed": false,
+            "source_time_s": 86280.0,
+            "spillback_causal": false
+          },
+          "car_trips": 32691,
+          "counters": {
+            "car_departures_seen": 32553,
+            "cost_refreshes": 1440,
+            "departure_evaluations": 32553,
+            "departure_switches": 14271,
+            "enroute_blocked_by_limits": 178607,
+            "enroute_evaluations": 26985,
+            "enroute_switches": 5402,
+            "fifo_snapshot_violations": 2744,
+            "routes_created": 16511,
+            "settled_labels": 100430110,
+            "switches_rejected_storage": 0
+          },
+          "dynamic_routes": 16511,
+          "fifo_snapshot_violations": 2744,
+          "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+          "max_fifo_snapshot_excess_s": 10508.738812708492,
+          "movement_delays": [],
+          "od_rows": 0,
+          "od_snapshots": 0,
+          "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7",
+          "switch_rate": 0.5792725826680126,
+          "trips_switched": 18937,
+          "trips_switched_at_departure": 14271,
+          "trips_switched_en_route": 5389
+        },
+        "trip_13_witness": {
+          "best_lower_s": 98730.02430911586,
+          "best_upper_s": 98730.02430911586,
+          "expansions": 99,
+          "first_cell": 4922,
+          "incumbent_path_len": 100,
+          "last_cell": 3058,
+          "offer_s": 38463.85771734326,
+          "realized_road_cost_s": 47936.14228265674,
+          "status": "Exact",
+          "trip_id": 13
+        },
+        "trips_csv_sha256": "298faabd36a0bca797466a593fca08375f2188a6bfb531b64aa8841a06ead532"
+      }
+    },
+    "interval_dominance": {
+      "spillback_enroute_off_vs_fixed": {
+        "candidate": "spillback_enroute_off",
+        "control": "fixed",
+        "outward_28613": {
+          "candidate_interval_s": [
+            4685.890203308476,
+            4722.928608779332
+          ],
+          "control_interval_s": [
+            4698.7005756931985,
+            4736.407903518971
+          ],
+          "strict_separation_margin_s": -24.22803308613311,
+          "verdict": "INCONCLUSIVE"
+        },
+        "peak_exposed": {
+          "candidate_interval_s": [
+            7222.899042243658,
+            7296.005111377471
+          ],
+          "control_interval_s": [
+            7225.065931849786,
+            7297.641754884089
+          ],
+          "strict_separation_margin_s": -70.93917952768516,
+          "verdict": "INCONCLUSIVE"
+        }
+      },
+      "spillback_enroute_on_vs_fixed": {
+        "candidate": "spillback_enroute_on",
+        "control": "fixed",
+        "outward_28613": {
+          "candidate_interval_s": [
+            4685.890203308476,
+            4722.928608779332
+          ],
+          "control_interval_s": [
+            4698.7005756931985,
+            4736.407903518971
+          ],
+          "strict_separation_margin_s": -24.22803308613311,
+          "verdict": "INCONCLUSIVE"
+        },
+        "peak_exposed": {
+          "candidate_interval_s": [
+            7222.899042243658,
+            7296.005111377471
+          ],
+          "control_interval_s": [
+            7225.065931849786,
+            7297.641754884089
+          ],
+          "strict_separation_margin_s": -70.93917952768516,
+          "verdict": "INCONCLUSIVE"
+        }
+      },
+      "spillback_enroute_on_vs_uncontrolled_q08": {
+        "candidate": "spillback_enroute_on",
+        "control": "uncontrolled_q08_enroute_on",
+        "outward_28613": {
+          "candidate_interval_s": [
+            4685.890203308476,
+            4722.928608779332
+          ],
+          "control_interval_s": [
+            34381.351783868566,
+            34705.32589218852
+          ],
+          "strict_separation_margin_s": 29658.423175089236,
+          "verdict": "PROVEN_REDUCTION"
+        },
+        "peak_exposed": {
+          "candidate_interval_s": [
+            7222.899042243658,
+            7296.005111377471
+          ],
+          "control_interval_s": [
+            49498.67169535212,
+            50033.56019984675
+          ],
+          "strict_separation_margin_s": 42202.66658397465,
+          "verdict": "PROVEN_REDUCTION"
+        }
+      },
+      "spillback_on_vs_off_realization_audit": {
+        "identical_end_state_sha256": false,
+        "identical_link_traj_sha256": true,
+        "identical_trips_csv_sha256": true,
+        "off_dep_switched": 13,
+        "off_enroute_switches": 0,
+        "on_dep_switched": 13,
+        "on_enroute_switches": 0,
+        "root_cause": "Under route_update=60/route_gap=300/route_spillback=causal, Gate A (announced closure exposure) + Gate B (no en-route switching inside 2800m closure_trunk or j_occ>0.25/delay>10s) block all en-route switches; both arms produce bit-identical trips.csv and link_traj.json (state_digests differ only in wire decision evaluation counters).",
+        "treated_as_single_realization": true
+      }
+    }
+  },
+  "input_commit": "84d729a340c1701a17777b8347c79a195203a0a9",
+  "manifest_sha256": "844fa3b71d2347240312e8d1db6bd01b2ecbdb9548dfb082cbbcc68bd2928b4e",
+  "mm_sha256": "089424e4f66ab3e85a1d237666cce7b269513d426e3f65902b7e500c477e07ff",
+  "node": "C06",
+  "q09_control_binary_preserved": "crates/metroflow-control/src/bin/metroflow-q09-route-service.rs (untouched)",
+  "rustc_1_100_1_full_day_parity_verified": true,
+  "rustc_1_100_1_solver_sha256": "d507645d1c9e4b0fbe1d97eabf3dbda9fa697f4538700028acb3fd38c96287c7",
+  "schema": "metroflow.q10.node_receipt.v1",
+  "simulation_executable_sha256": "57d131c01ff5ea7590e8e22b8f6b87332d377cff84edaa988e76b1bb5dbe1e8b",
+  "status": "VERIFIED",
+  "title": "정책 재평가",
+  "upstream_receipts": {
+    "C02": {
+      "path": "results/q10_release_recovery/C02/2/solver.json",
+      "sha256": "5e33113957b93aed996ef290db7fdaa710f83ceb5ff6c1fda6aa7bfe3529c969"
+    },
+    "C04": {
+      "path": "results/q10_release_recovery/C04/1/skip.json",
+      "sha256": "17a940b6bfc5aa80a28cbb69e19b98bd427d13e0389d3a3c0ec04e4d698b5c34"
+    }
+  }
+}
