@@ -1,0 +1,8 @@
+import MetroflowQim.Q10Theorems
+
+#print axioms MetroflowQimQ10.q10_r02_fifo_composition_monotone
+#print axioms MetroflowQimQ10.q10_r02_fifo_path_monotone
+#print axioms MetroflowQimQ10.q10_r02_delay_drop_non_fifo_counterexample
+#print axioms MetroflowQimQ10.q10_r02_minimal_59_60_merge_witness
+#print axioms MetroflowQimQ10.q10_r02_fixed_point_closure_open_monotone
+#print axioms MetroflowQimQ10.q10_r02_entry_exit_closure_fifo_monotone

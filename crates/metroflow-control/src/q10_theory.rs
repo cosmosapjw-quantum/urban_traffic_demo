@@ -392,3 +392,100 @@ pub fn audit_r01_domain(raw_root: &Path) -> Result<Value> {
         }
     }))
 }
+
+/// R02 FIFO audit on an `ExPostGraph`: detects every cell & 60 s bin boundary where
+/// `through(c, 60*k - eps) > through(c, 60*k)` (true non-FIFO delay drop exceeding bin width),
+/// WITHOUT monotonizing or adding voluntary waiting.
+pub fn scan_expost_fifo_violations(g: &ExPostGraph) -> Value {
+    let mut non_fifo_cells = 0usize;
+    let mut total_drop_boundaries = 0usize;
+    let mut max_inversion_s = 0.0_f64;
+    let mut worst_cell = 0usize;
+    let mut worst_boundary_s = 0.0_f64;
+
+    for c in 0..g.n_cells {
+        let mut cell_drops = 0usize;
+        let mut prev_d = g.bin_delays[0].get(&(c as u32)).copied().unwrap_or(0.0);
+        for b in 1..N_BINS {
+            let cur_d = g.bin_delays[b].get(&(c as u32)).copied().unwrap_or(0.0);
+            if prev_d > cur_d {
+                // Check exact left-limit (1 ULP below boundary 60*b) vs boundary 60*b through full closure+delay map.
+                let tb = (b as f64) * BIN_WIDTH_S;
+                let t_left = f64::from_bits(tb.to_bits() - 1);
+                let out_left = g.through(c, t_left);
+                let out_right = g.through(c, tb);
+                if out_left > out_right {
+                    cell_drops += 1;
+                    total_drop_boundaries += 1;
+                    let inv = out_left - out_right;
+                    if inv > max_inversion_s {
+                        max_inversion_s = inv;
+                        worst_cell = c;
+                        worst_boundary_s = tb;
+                    }
+                }
+            }
+            prev_d = cur_d;
+        }
+        if cell_drops > 0 {
+            non_fifo_cells += 1;
+        }
+    }
+    let c2750_41339 = if g.n_cells > 2750 { g.through(2750, 41_339.0) } else { f64::NAN };
+    let c2750_41340 = if g.n_cells > 2750 { g.through(2750, 41_340.0) } else { f64::NAN };
+    json!({
+        "n_cells": g.n_cells,
+        "non_fifo_cells": non_fifo_cells,
+        "fifo_cells": g.n_cells - non_fifo_cells,
+        "total_drop_boundaries": total_drop_boundaries,
+        "max_inversion_s": max_inversion_s,
+        "worst_cell": worst_cell,
+        "worst_boundary_s": worst_boundary_s,
+        "cell_2750_at_41339_s": c2750_41339,
+        "cell_2750_at_41340_s": c2750_41340,
+        "cell_2750_inversion_s": c2750_41339 - c2750_41340,
+    })
+}
+
+/// R02 empirical FIFO audit across all 4 frozen Q09 arms + minimal 59s/60s merge witness.
+pub fn audit_r02_fifo(raw_root: &Path) -> Result<Value> {
+    let man = raw_root.join("input/connected/closure0.manifest.sparse.json");
+    let arms = [
+        "fixed",
+        "spillback_enroute_off",
+        "spillback_enroute_on",
+        "uncontrolled_q08_enroute_on",
+    ];
+    let mut arm_reports = serde_json::Map::new();
+    for arm in arms {
+        let dir = raw_root.join("n04_route/runs").join(arm).join("coarse");
+        let g = ExPostGraph::load(&man, &dir.join("link_traj.json"))?;
+        arm_reports.insert(arm.to_owned(), scan_expost_fifo_violations(&g));
+    }
+    // Minimal branch-and-merge counterexample: cell 0 (59s) vs cell 1 (60s) -> cell 2 (free=1s, delay 100 -> 0 at 60s).
+    let mut bd = vec![HashMap::new(); N_BINS];
+    bd[0].insert(2u32, 100.0);
+    let mini = ExPostGraph {
+        n_cells: 3,
+        succ: vec![vec![2], vec![2], vec![]],
+        car_free: vec![59.0, 60.0, 1.0],
+        v_car: 10.0,
+        windows: vec![vec![]; 3],
+        bin_delays: bd,
+        n_turns: 2,
+        n_windows: 0,
+        n_delay_entries: 1,
+    };
+    let fast_prefix_exit = mini.replay_path(&[0, 2], 0, 2, 0.0, PathDomain::SimpleCell)?;
+    let slow_prefix_exit = mini.replay_path(&[1, 2], 1, 2, 0.0, PathDomain::SimpleCell)?;
+    Ok(json!({
+        "expost_delay_table_fifo_by_arm": arm_reports,
+        "minimal_59_60_merge_graph": {
+            "fast_prefix_arrival_at_merge_s": 59.0,
+            "slow_prefix_arrival_at_merge_s": 60.0,
+            "fast_prefix_final_exit_s": fast_prefix_exit,
+            "slow_prefix_final_exit_s": slow_prefix_exit,
+            "inversion_s": fast_prefix_exit - slow_prefix_exit,
+        }
+    }))
+}

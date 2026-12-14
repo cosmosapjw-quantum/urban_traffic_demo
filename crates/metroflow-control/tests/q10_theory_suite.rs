@@ -85,3 +85,40 @@ fn r01_simple_cell_vs_walk_domain_and_entry_exit_closure() {
     // Negative: disallowed turn rejected.
     assert!(g.replay_path(&[0, 0], 0, 0, 0.0, PathDomain::Walk).is_err());
 }
+
+#[test]
+fn r02_minimal_59_60_merge_and_fifo_vs_non_fifo_detection() {
+    use metroflow_control::q10_theory::scan_expost_fifo_violations;
+    // Non-FIFO merge graph: 59s -> 160s, 60s -> 61s.
+    let mut bd = vec![HashMap::new(); 1440];
+    bd[0].insert(2u32, 100.0);
+    let g_non_fifo = ExPostGraph {
+        n_cells: 3,
+        succ: vec![vec![2], vec![2], vec![]],
+        car_free: vec![59.0, 60.0, 1.0],
+        v_car: 10.0,
+        windows: vec![vec![]; 3],
+        bin_delays: bd,
+        n_turns: 2,
+        n_windows: 0,
+        n_delay_entries: 1,
+    };
+    assert_eq!(g_non_fifo.through(2, 59.0), 160.0);
+    assert_eq!(g_non_fifo.through(2, 60.0), 61.0);
+    let rep = scan_expost_fifo_violations(&g_non_fifo);
+    assert_eq!(rep["non_fifo_cells"], 1);
+    assert_eq!(rep["total_drop_boundaries"], 1);
+
+    // FIFO control: delay is monotonically non-decreasing (0 in bin 0, 100 in bins 1..1440) -> 0 non-FIFO cells.
+    let mut bd_fifo = vec![HashMap::new(); 1440];
+    for slot in bd_fifo.iter_mut().skip(1) {
+        slot.insert(2u32, 100.0);
+    }
+    let g_fifo = ExPostGraph {
+        bin_delays: bd_fifo,
+        ..g_non_fifo
+    };
+    let rep_fifo = scan_expost_fifo_violations(&g_fifo);
+    assert_eq!(rep_fifo["non_fifo_cells"], 0);
+    assert_eq!(rep_fifo["total_drop_boundaries"], 0);
+}
