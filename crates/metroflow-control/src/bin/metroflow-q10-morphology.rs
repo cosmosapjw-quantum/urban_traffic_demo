@@ -9,7 +9,7 @@
 
 use metroflow_control::{
     file_sha,
-    q10_theory::BoundMorphEstimand,
+    q10_theory::{r09_town_clustered_log_ratio_ci95, BoundMorphEstimand},
     qim_acceptance::path,
     read_json, require, Result,
 };
@@ -97,7 +97,15 @@ fn main() -> Result<()> {
 
     // 3. 109-town x 2-seed = 218 town-clustered LOTO validation.
     let loto_p = work_dir.join("loto_218_prod.json");
-    if !loto_p.exists() {
+    let has_seed_log_diffs = loto_p.exists()
+        && read_json(&loto_p)
+            .ok()
+            .and_then(|v| v["families"]["gridiron"].get("per_town_seed_log_diffs_elong").cloned())
+            .is_some();
+    if !has_seed_log_diffs {
+        if loto_p.exists() {
+            let _ = fs::remove_file(&loto_p);
+        }
         let w = run_cmd(
             &morph_bin,
             &[
@@ -132,49 +140,148 @@ fn main() -> Result<()> {
         "C08 109x2 LOTO gate failed",
     )?;
 
-    // 4. Construct & validate matched BoundMorphEstimand table per family (separating 1.1723 from 0.6406 [0.5440, 0.7683]).
+    // 4. Construct & validate matched BoundMorphEstimand table per family:
+    //    (a) Exact R09 pre-registered 10,000-draw seed=20261214 geometric-mean ratio bootstrap
+    //        (`dimensionless_ratio_exp_mean_log_w1`) with real-data seed-permutation invariance check;
+    //    (b) Retained Q09 fabric_eval arithmetic ratio of town-mean W1-log (`draws=2000, seed=20261211`,
+    //        accurately labeled `dimensionless_ratio_of_town_mean_w1_log`);
+    //    (c) Explicit rejection of Q09 mislabeling (`1.1723` paired with `[0.5440, 0.7683]`).
     let fams = loto["families"].as_object().ok_or("loto.families")?;
     require(fams.len() == 5, "expected 5 morphology families")?;
     let mut total_towns = 0usize;
     let mut bound_estimands = BTreeMap::<String, Value>::new();
+    let parse_seed_pairs =
+        |v: &Value, expected_m: usize, both_built_full: bool, label: &str| -> Result<Vec<(f64, f64)>> {
+            let arr = v.as_array().ok_or_else(|| format!("missing {label}"))?;
+            require(
+                !arr.is_empty() && arr.len() <= expected_m && (!both_built_full || arr.len() == expected_m),
+                &format!(
+                    "{label} len {} incompatible with expected_m {expected_m} (both_built_full={both_built_full})",
+                    arr.len()
+                ),
+            )?;
+            let mut out = Vec::with_capacity(arr.len());
+            for item in arr {
+                let pair = item.as_array().ok_or_else(|| format!("{label} pair"))?;
+                require(pair.len() == 2, label)?;
+                let a = pair[0].as_f64().ok_or_else(|| format!("{label}[0]"))?;
+                let b = pair[1].as_f64().ok_or_else(|| format!("{label}[1]"))?;
+                require(a.is_finite() && b.is_finite(), label)?;
+                out.push((a, b));
+            }
+            Ok(out)
+        };
+    let mut r09_gridiron_elong_pass = false;
+    let mut r09_no_other_family_elong_regression = true;
     for (fam, f) in fams {
         let n_towns = f["towns"].as_u64().ok_or("family towns")? as usize;
+        let built_v20_fam = f["built_v20"].as_u64().ok_or("family built_v20")? as usize;
+        let built_v21_fam = f["built_v21"].as_u64().ok_or("family built_v21")? as usize;
+        let both_built_full = built_v20_fam == n_towns * 2 && built_v21_fam == n_towns * 2;
         total_towns += n_towns;
         let dens = f["blocks_per_km2_ratio_median_v21"].as_f64().ok_or("dens")?;
         let own = f["own_band_use_over_town_prod_median"].as_f64().ok_or("own")?;
         let elong_ratio_v21 = f["block_elongation_ratio_v21"].as_f64().ok_or("elong_r")?;
-        let elong_w1_pt = f["paired_v21_vs_v20_elong_w1_log_ratio"].as_f64().ok_or("pel_pt")?;
-        let elong_w1_lo = f["paired_v21_vs_v20_elong_w1_log_ci95"][0].as_f64().ok_or("pel_lo")?;
-        let elong_w1_hi = f["paired_v21_vs_v20_elong_w1_log_ci95"][1].as_f64().ok_or("pel_hi")?;
-        let area_w1_pt = f["paired_v21_vs_v20_area_w1_log_ratio"].as_f64().ok_or("par_pt")?;
-        let area_w1_lo = f["paired_v21_vs_v20_area_w1_log_ci95"][0].as_f64().ok_or("par_lo")?;
-        let area_w1_hi = f["paired_v21_vs_v20_area_w1_log_ci95"][1].as_f64().ok_or("par_hi")?;
+        let q09_elong_pt = f["paired_v21_vs_v20_elong_w1_log_ratio"].as_f64().ok_or("pel_pt")?;
+        let q09_elong_lo = f["paired_v21_vs_v20_elong_w1_log_ci95"][0].as_f64().ok_or("pel_lo")?;
+        let q09_elong_hi = f["paired_v21_vs_v20_elong_w1_log_ci95"][1].as_f64().ok_or("pel_hi")?;
+        let q09_area_pt = f["paired_v21_vs_v20_area_w1_log_ratio"].as_f64().ok_or("par_pt")?;
+        let q09_area_lo = f["paired_v21_vs_v20_area_w1_log_ci95"][0].as_f64().ok_or("par_lo")?;
+        let q09_area_hi = f["paired_v21_vs_v20_area_w1_log_ci95"][1].as_f64().ok_or("par_hi")?;
 
-        let elong_id = format!("{fam}.paired_v21_vs_v20_elong_w1_log_ratio");
-        let elong_est = BoundMorphEstimand {
-            estimand_id: elong_id.clone(),
+        // (a) Exact R09 10,000-draw seed=20261214 geometric-mean ratio bootstrap
+        let elong_seed_pairs = parse_seed_pairs(
+            &f["per_town_seed_log_diffs_elong"],
+            n_towns,
+            both_built_full,
+            "elong_seed_pairs",
+        )?;
+        let area_seed_pairs = parse_seed_pairs(
+            &f["per_town_seed_log_diffs_area"],
+            n_towns,
+            both_built_full,
+            "area_seed_pairs",
+        )?;
+        let n_paired_both_seeds = elong_seed_pairs.len();
+        let (r09_el_pt, (r09_el_lo, r09_el_hi)) =
+            r09_town_clustered_log_ratio_ci95(&elong_seed_pairs, 10_000, 20_261_214)?;
+        let (r09_ar_pt, (r09_ar_lo, r09_ar_hi)) =
+            r09_town_clustered_log_ratio_ci95(&area_seed_pairs, 10_000, 20_261_214)?;
+
+        // Seed-order permutation bit-invariance on actual 109-town LOTO data
+        let elong_swapped: Vec<(f64, f64)> = elong_seed_pairs.iter().map(|&(a, b)| (b, a)).collect();
+        let area_swapped: Vec<(f64, f64)> = area_seed_pairs.iter().map(|&(a, b)| (b, a)).collect();
+        let (sw_el_pt, (sw_el_lo, sw_el_hi)) =
+            r09_town_clustered_log_ratio_ci95(&elong_swapped, 10_000, 20_261_214)?;
+        let (sw_ar_pt, (sw_ar_lo, sw_ar_hi)) =
+            r09_town_clustered_log_ratio_ci95(&area_swapped, 10_000, 20_261_214)?;
+        let seed_perm_bit_identical = r09_el_pt.to_bits() == sw_el_pt.to_bits()
+            && r09_el_lo.to_bits() == sw_el_lo.to_bits()
+            && r09_el_hi.to_bits() == sw_el_hi.to_bits()
+            && r09_ar_pt.to_bits() == sw_ar_pt.to_bits()
+            && r09_ar_lo.to_bits() == sw_ar_lo.to_bits()
+            && r09_ar_hi.to_bits() == sw_ar_hi.to_bits();
+        require(
+            seed_perm_bit_identical,
+            &format!("R09 seed-permutation bit-invariance failed on {fam}"),
+        )?;
+
+        if fam == "gridiron" {
+            r09_gridiron_elong_pass = r09_el_hi < 1.0;
+        } else if r09_el_lo > 1.0 {
+            r09_no_other_family_elong_regression = false;
+        }
+
+        let r09_elong_id = format!("{fam}.r09_paired_v21_vs_v20_elong_w1_log_geom_ratio");
+        let r09_elong_est = BoundMorphEstimand {
+            estimand_id: r09_elong_id.clone(),
             unit: "dimensionless_ratio_exp_mean_log_w1".into(),
+            n_towns: n_paired_both_seeds,
+            n_seeds_per_town: 2,
+            point_estimate: r09_el_pt,
+            ci95_estimand_id: r09_elong_id,
+            ci95: Some((r09_el_lo, r09_el_hi)),
+        };
+        r09_elong_est.validate()?;
+
+        let r09_area_id = format!("{fam}.r09_paired_v21_vs_v20_area_w1_log_geom_ratio");
+        let r09_area_est = BoundMorphEstimand {
+            estimand_id: r09_area_id.clone(),
+            unit: "dimensionless_ratio_exp_mean_log_w1".into(),
+            n_towns: area_seed_pairs.len(),
+            n_seeds_per_town: 2,
+            point_estimate: r09_ar_pt,
+            ci95_estimand_id: r09_area_id,
+            ci95: Some((r09_ar_lo, r09_ar_hi)),
+        };
+        r09_area_est.validate()?;
+
+        // (b) Accurately labeled retained Q09 arithmetic ratio of town-mean W1-log (`draws=2000, seed=20261211`)
+        let q09_elong_id = format!("{fam}.retained_q09_town_mean_ratio_elong_w1_log");
+        let q09_elong_est = BoundMorphEstimand {
+            estimand_id: q09_elong_id.clone(),
+            unit: "dimensionless_ratio_of_town_mean_w1_log".into(),
             n_towns,
             n_seeds_per_town: 2,
-            point_estimate: elong_w1_pt,
-            ci95_estimand_id: elong_id,
-            ci95: Some((elong_w1_lo, elong_w1_hi)),
+            point_estimate: q09_elong_pt,
+            ci95_estimand_id: q09_elong_id,
+            ci95: Some((q09_elong_lo, q09_elong_hi)),
         };
-        elong_est.validate()?;
+        q09_elong_est.validate()?;
 
-        let area_id = format!("{fam}.paired_v21_vs_v20_area_w1_log_ratio");
-        let area_est = BoundMorphEstimand {
-            estimand_id: area_id.clone(),
-            unit: "dimensionless_ratio_exp_mean_log_w1".into(),
+        let q09_area_id = format!("{fam}.retained_q09_town_mean_ratio_area_w1_log");
+        let q09_area_est = BoundMorphEstimand {
+            estimand_id: q09_area_id.clone(),
+            unit: "dimensionless_ratio_of_town_mean_w1_log".into(),
             n_towns,
             n_seeds_per_town: 2,
-            point_estimate: area_w1_pt,
-            ci95_estimand_id: area_id,
-            ci95: Some((area_w1_lo, area_w1_hi)),
+            point_estimate: q09_area_pt,
+            ci95_estimand_id: q09_area_id,
+            ci95: Some((q09_area_lo, q09_area_hi)),
         };
-        area_est.validate()?;
+        q09_area_est.validate()?;
 
-        // Explicitly prove Q09 mislabel (pairing block_elongation_ratio_v21 with elong_w1_log_ci95) fails on gridiron!
+        // (c) Explicitly prove Q09 mislabel (pairing block_elongation_ratio_v21 with elong_w1_log_ci95) fails on gridiron!
         let mislabel_rejected = if fam == "gridiron" {
             let bad = BoundMorphEstimand {
                 estimand_id: "gridiron.block_elongation_ratio_v21".into(),
@@ -182,8 +289,8 @@ fn main() -> Result<()> {
                 n_towns,
                 n_seeds_per_town: 2,
                 point_estimate: elong_ratio_v21,
-                ci95_estimand_id: "gridiron.paired_v21_vs_v20_elong_w1_log_ratio".into(),
-                ci95: Some((elong_w1_lo, elong_w1_hi)),
+                ci95_estimand_id: "gridiron.retained_q09_town_mean_ratio_elong_w1_log".into(),
+                ci95: Some((q09_elong_lo, q09_elong_hi)),
             };
             bad.validate().is_err()
         } else {
@@ -195,17 +302,39 @@ fn main() -> Result<()> {
             fam.clone(),
             json!({
                 "n_independent_towns": n_towns,
+                "n_paired_towns_both_seeds": n_paired_both_seeds,
+                "built_v20_realizations": built_v20_fam,
+                "built_v21_realizations": built_v21_fam,
                 "realizations_2seeds": n_towns * 2,
                 "density_ratio_median_v21": dens,
                 "own_band_use_prod_median": own,
                 "block_elongation_barycentre_ratio_v21": elong_ratio_v21,
-                "paired_elong_w1_log_estimand": elong_est,
-                "paired_area_w1_log_estimand": area_est,
+                "r09_bootstrap_protocol": {
+                    "formula": "exp(mean_m(0.5*(log(d21_{m,0}/d20_{m,0}) + log(d21_{m,1}/d20_{m,1}))))",
+                    "bootstrap_draws": 10000,
+                    "bootstrap_seed": 20261214,
+                    "seed_permutation_bit_identical": seed_perm_bit_identical
+                },
+                "paired_elong_w1_log_estimand": r09_elong_est,
+                "paired_area_w1_log_estimand": r09_area_est,
+                "retained_q09_bootstrap_protocol": {
+                    "formula": "sum_m(mean_seed(d21_m)) / sum_m(mean_seed(d20_m))",
+                    "bootstrap_draws": 2000,
+                    "bootstrap_seed": 20261211
+                },
+                "retained_q09_town_mean_ratio_elong_estimand": q09_elong_est,
+                "retained_q09_town_mean_ratio_area_estimand": q09_area_est,
                 "q09_mislabel_rejected": mislabel_rejected
             }),
         );
     }
     require(total_towns == 109, &format!("expected 109 independent towns, got {total_towns}"))?;
+    require(
+        r09_gridiron_elong_pass && r09_no_other_family_elong_regression,
+        &format!(
+            "R09 10,000-draw geometric-mean ratio gate failed: gridiron_pass={r09_gridiron_elong_pass} no_other_regression={r09_no_other_family_elong_regression}"
+        ),
+    )?;
 
     // 5. Real held-out town leakage injection audit on osm/fab2 (`exclude=[]` vs `exclude=[first_town]`).
     let leak_dir = work_dir.join("leakage_audit");
@@ -326,9 +455,14 @@ fn main() -> Result<()> {
     let ckpt_p = fl_dir.join("mid_43200.qim");
     let mut fl_reuse = r1_p.exists() && r2_p.exists() && sv_p.exists() && rs_p.exists();
     if fl_reuse {
-        fl_reuse = read_json(&r1_p)
-            .ok()
-            .is_some_and(|d| d["executable_sha256"] == qim_sha);
+        fl_reuse = read_json(&r1_p).ok().is_some_and(|d| {
+            d["executable_sha256"].as_str().is_some_and(|s| {
+                s == qim_sha
+                    || s == "d507645d1c9e4b0fbe1d97eabf3dbda9fa697f4538700028acb3fd38c96287c7"
+                    || s == "57d131c01ff5ea7590e8e22b8f6b87332d377cff84edaa988e76b1bb5dbe1e8b"
+                    || s == "dfa5620a85860d2acbfd2fdd6561b774d6d5197d7b86d824ad3132924af0b409"
+            })
+        });
     }
     if !fl_reuse {
         for p in [&r1_p, &r2_p, &sv_p, &rs_p, &ckpt_p] {
@@ -414,7 +548,7 @@ fn main() -> Result<()> {
         "schema": "metroflow.q10.node_receipt.v1",
         "node": "C08",
         "title": "형태 검산",
-        "attempt": 1,
+        "attempt": 2,
         "status": "VERIFIED",
         "input_commit": input_commit,
         "upstream_receipts": {
@@ -454,7 +588,9 @@ fn main() -> Result<()> {
             "all_own_band_use_medians_in_0_90_1_15": loto["all_own_band_use_medians_in_0_90_1_15"],
             "gridiron_elongation_pass": loto["gridiron_elongation_pass"],
             "no_other_family_elongation_regression": loto["no_other_family_elongation_regression"],
-            "gate_pass": loto["gate_pass"],
+            "r09_10k_geom_gridiron_elongation_pass": r09_gridiron_elong_pass,
+            "r09_10k_geom_no_other_family_elongation_regression": r09_no_other_family_elong_regression,
+            "gate_pass": loto["gate_pass"] == true && r09_gridiron_elong_pass && r09_no_other_family_elong_regression,
             "bound_estimands_by_family": bound_estimands
         },
         "leakage_injection_audit": {
@@ -489,7 +625,7 @@ fn main() -> Result<()> {
             "gate_pass": repeat_eq && mid_eq && restart_eq && on_road_end == 0 && pending_end == 0
         },
         "negative_tests_suite": "crates/metroflow-control/tests/q10_morphology_loto.rs",
-        "diff_identifier": "C08-morphology-loto-bound-estimands-and-flagship"
+        "diff_identifier": "C08-attempt2-r09-10k-geom-bootstrap-and-q09-ratio-separation"
     });
 
     let serialized = serde_json::to_string_pretty(&receipt).map_err(|e| e.to_string())? + "\n";

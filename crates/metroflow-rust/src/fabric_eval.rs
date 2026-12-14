@@ -2327,6 +2327,8 @@ pub fn fabric_validate_prod(
         let mut own_prod_vals = Vec::<Option<f64>>::new();
         let mut paired_elong_town = Vec::<(f64, f64)>::new();
         let mut paired_area_town = Vec::<(f64, f64)>::new();
+        let mut paired_elong_seed_log_diffs = Vec::<[f64; 2]>::new();
+        let mut paired_area_seed_log_diffs = Vec::<[f64; 2]>::new();
 
         for (town, fab_held) in items {
             let others: Vec<&Value> = items
@@ -2384,6 +2386,16 @@ pub fn fabric_validate_prod(
                     el_pairs.iter().map(|p| p.0).sum::<f64>() / n,
                     el_pairs.iter().map(|p| p.1).sum::<f64>() / n,
                 ));
+                if el_pairs.len() == 2
+                    && el_pairs
+                        .iter()
+                        .all(|&(a, b)| a.is_finite() && b.is_finite() && a > 0.0 && b > 0.0)
+                {
+                    paired_elong_seed_log_diffs.push([
+                        (el_pairs[0].0 / el_pairs[0].1).ln(),
+                        (el_pairs[1].0 / el_pairs[1].1).ln(),
+                    ]);
+                }
             }
             if !ar_pairs.is_empty() {
                 let n = ar_pairs.len() as f64;
@@ -2391,6 +2403,16 @@ pub fn fabric_validate_prod(
                     ar_pairs.iter().map(|p| p.0).sum::<f64>() / n,
                     ar_pairs.iter().map(|p| p.1).sum::<f64>() / n,
                 ));
+                if ar_pairs.len() == 2
+                    && ar_pairs
+                        .iter()
+                        .all(|&(a, b)| a.is_finite() && b.is_finite() && a > 0.0 && b > 0.0)
+                {
+                    paired_area_seed_log_diffs.push([
+                        (ar_pairs[0].0 / ar_pairs[0].1).ln(),
+                        (ar_pairs[1].0 / ar_pairs[1].1).ln(),
+                    ]);
+                }
             }
 
             for &sk in &stat_keys_15 {
@@ -2471,6 +2493,8 @@ pub fn fabric_validate_prod(
                 "paired_v21_vs_v20_elong_w1_log_ci95": pel_ci,
                 "paired_v21_vs_v20_area_w1_log_ratio": par_pt,
                 "paired_v21_vs_v20_area_w1_log_ci95": par_ci,
+                "per_town_seed_log_diffs_elong": paired_elong_seed_log_diffs,
+                "per_town_seed_log_diffs_area": paired_area_seed_log_diffs,
                 "all_15_ratios_v20": Value::Object(ratios_20),
                 "all_15_ratios_v21": Value::Object(ratios_21),
             }),
