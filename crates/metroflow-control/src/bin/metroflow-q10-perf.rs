@@ -697,7 +697,7 @@ fn main() -> Result<()> {
                 "schema": "metroflow.q10.node_receipt.v1",
                 "node": "C05",
                 "title": "성능 재집계",
-                "attempt": 2,
+                "attempt": 3,
                 "status": "VERIFIED",
                 "input_commit": input_commit,
                 "upstream_receipts": {
@@ -710,7 +710,7 @@ fn main() -> Result<()> {
                         "sha256": c04_sha
                     }
                 },
-                "timing_csv_path": "results/q10_release_recovery/C05/2/timing.csv",
+                "timing_csv_path": "results/q10_release_recovery/C05/3/timing.csv",
                 "timing_csv_sha256": csv_sha,
                 "executable_sha256": solver_sha,
                 "threads": 1,
@@ -728,7 +728,7 @@ fn main() -> Result<()> {
                     "suite": "crates/metroflow-control/tests/q10_perf_reaggregation.rs",
                     "cases_verified": 11
                 },
-                "diff_identifier": "C05-attempt2-raw-row-perf-reaggregation-and-uncensored-fix"
+                "diff_identifier": "C05-attempt3-nvme-raw-row-perf-reaggregation-and-uncensored-fix"
             });
 
             // Independent self-verification before writing.
