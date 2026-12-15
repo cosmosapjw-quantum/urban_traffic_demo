@@ -2251,8 +2251,32 @@ impl RoadExpansion {
     }
 }
 fn sum<I: IntoIterator<Item = f64>>(values: I) -> f64 {
+    // Q12 fast path, bit-identical to the expansion below: for one or two finite summands
+    // whose IEEE sum is finite, `RoadExpansion::finish` returns the correctly rounded exact
+    // sum, which is the IEEE sum itself (two-sum is exact without overflow), except that the
+    // expansion never stores zeros and so returns +0.0 where IEEE gives -0.0; adding +0.0
+    // makes that one correction. Every other input takes the expansion unchanged.
+    let mut it = values.into_iter();
+    let Some(a) = it.next() else { return 0.0 };
+    let b = it.next();
+    let c = if b.is_some() { it.next() } else { None };
+    if c.is_none() {
+        let s = a + b.unwrap_or(0.0);
+        if a.is_finite() && b.is_none_or(f64::is_finite) && s.is_finite() {
+            return s + 0.0;
+        }
+    }
     let mut acc = RoadExpansion::default();
-    for x in values { acc.add(x); }
+    acc.add(a);
+    if let Some(b) = b { acc.add(b); }
+    if let Some(c) = c { acc.add(c); }
+    for x in it { acc.add(x); }
+    acc.finish()
+}
+#[cfg(test)]
+fn sum_expansion_only(values: &[f64]) -> f64 {
+    let mut acc = RoadExpansion::default();
+    for &x in values { acc.add(x); }
     acc.finish()
 }
 #[derive(Default)]
@@ -10366,5 +10390,44 @@ impl V1Road{
         if old.len()!=new.len()||old.iter().any(|(tag,m)|(new.get(tag).copied().unwrap_or(0.)-m).abs()>1e-9*m.max(1.)){return Err(val("AKM projection tag mass differs"))}
         if (out.active_mass()-(s.totals[0]-s.totals[1])).abs()>1e-9*s.totals[0].max(1.){return Err(val("AKM projection total mass differs"))}
         Ok((out,n))
+    }
+}
+
+#[cfg(test)]
+mod sum_q12_tests {
+    use super::{sum, sum_expansion_only};
+
+    fn next(s: &mut u64) -> u64 {
+        *s ^= *s << 13;
+        *s ^= *s >> 7;
+        *s ^= *s << 17;
+        *s
+    }
+
+    fn draw(s: &mut u64) -> f64 {
+        match next(s) % 8 {
+            0 => f64::from_bits(next(s)),                       // any bit pattern: NaN, inf, subnormal
+            1 => [0.0, -0.0, f64::MIN_POSITIVE, -f64::MIN_POSITIVE, 5e-324, -5e-324, f64::MAX, -f64::MAX][(next(s) % 8) as usize],
+            2 => 1.0 + (next(s) % 4) as f64 * f64::EPSILON / 2.0, // near ties around 1
+            3 => -((next(s) >> 11) as f64) / (1u64 << 30) as f64,
+            4 => 1e308 * (1.0 + (next(s) % 3) as f64 / 4.0),
+            _ => ((next(s) >> 11) as f64 / (1u64 << 52) as f64 - 0.5) * 10f64.powi((next(s) % 40) as i32 - 20),
+        }
+    }
+
+    #[test]
+    fn fast_sum_is_bit_identical_to_the_expansion() {
+        let mut s = 0x2545_F491_4F6C_DD1Du64;
+        for _ in 0..2_000_000 {
+            let n = (next(&mut s) % 4) as usize;
+            let v: Vec<f64> = (0..n).map(|_| draw(&mut s)).collect();
+            let a = sum(v.iter().copied());
+            let b = sum_expansion_only(&v);
+            assert!(a.to_bits() == b.to_bits(), "{v:?}: fast {a:e} ({:#x}) expansion {b:e} ({:#x})", a.to_bits(), b.to_bits());
+        }
+        // Signed zeros and exact cancellation.
+        for v in [vec![-0.0], vec![-0.0, -0.0], vec![0.0, -0.0], vec![1.0, -1.0], vec![-1.0, 1.0], vec![]] {
+            assert_eq!(sum(v.iter().copied()).to_bits(), sum_expansion_only(&v).to_bits(), "{v:?}");
+        }
     }
 }
