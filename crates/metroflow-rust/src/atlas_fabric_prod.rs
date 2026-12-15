@@ -1,6 +1,15 @@
 //! Fabric generator (v2, research identity): the subdivision engine of `atlas_grow` with every
 //! morphology number drawn from street statistics measured on mapped towns.
 //!
+//! Production v2.2 (Q11, 2026-12-15) corrects the v2.1 block-area calibration at its three
+//! measured causes instead of scaling every block-area level: (A) a row plans the expected count
+//! of blocks and a strip deals the cell's plan to its pieces; (B) a donor tile keeps its measured
+//! block-area levels, only the half interval above its highest level is re-sloped so that the
+//! mean drawn area is its town's measured mean (`face_mean_m2`), and a tile is drawn by the
+//! expected face area of the district's use in it; (C) open land removes the share
+//! `(f_base - f_target) / f_base` of face area, with `f_base` measured on the same city without
+//! open land by the validation's own measurement.
+//!
 //! Calibration: tools/research/street_fabric_v2.py measures every OpenStreetMap study town and
 //! tools/research/fabric_calibration.py combines the towns of a family by averaging their
 //! quantile functions level by level (a typical town, not the pooled mixture of their blocks)
@@ -135,6 +144,12 @@ pub(crate) struct Tile {
     #[serde(default)]
     #[allow(dead_code)]
     pub landuse_cover: f64,
+    /// Blocks of the tile in its town (with `face_mean_m2`, the tile's expected face area).
+    #[serde(default)]
+    pub n_blocks: f64,
+    /// Mean block face area restored from the town's measured mean (0: the drawn mean as it is).
+    #[serde(default)]
+    pub face_mean_m2: f64,
 }
 
 /// Statistics of one family of towns.
@@ -232,6 +247,10 @@ pub(crate) fn calibration(text: &str) -> CoreResult<Calibration> {
 fn completed(t: &Tile, fam: &Family) -> (Tile, bool, bool) {
     let mut t = t.clone();
     let mut lists = false;
+    if t.face_q.is_empty() {
+        // a tile without its own block areas draws the family's, without a restored mean
+        t.face_mean_m2 = 0.;
+    }
     for (mine, family) in [(&mut t.face_q, &fam.face_q), (&mut t.face_elong_q, &fam.face_elong_q), (&mut t.stem_q, &fam.stem_q), (&mut t.sinuosity_q, &fam.sinuosity_q)] {
         if mine.is_empty() {
             mine.clone_from(family);
@@ -263,6 +282,129 @@ pub(crate) fn draw(q: &[f64], u: f64, log: bool) -> f64 {
         (q[i].ln() * (1. - t) + q[i + 1].ln() * t).exp()
     } else {
         q[i] * (1. - t) + q[i + 1] * t
+    }
+}
+
+/// Largest face that the measurement counts as a block (`fabric_eval`, `extract_components`):
+/// the restored tail of a block-area draw ends at most here.
+pub(crate) const FACE_SUPPORT_M2: f64 = 500_000.;
+
+/// Range of the open-land deficit of the radial greenways (unchanged from v2.1).
+pub(crate) const OPEN_DEFICIT_MAX: f64 = 0.34;
+
+/// Mean of `draw(q, U, true)` for U uniform on (0, 1), exactly, piece by piece (x = U K - 1/2).
+pub(crate) fn mean_draw(q: &[f64]) -> f64 {
+    let k = q.len();
+    if k == 0 {
+        return f64::NAN;
+    }
+    if k == 1 {
+        return q[0];
+    }
+    let log = q.iter().all(|&v| v > 0.);
+    let mut total = 0.;
+    for i in 0..k - 1 {
+        let lo = if i == 0 { -0.5 } else { i as f64 };
+        let hi = if i == k - 2 { k as f64 - 0.5 } else { (i + 1) as f64 };
+        let (t1, t2) = (lo - i as f64, hi - i as f64);
+        if log {
+            let (a, b) = (q[i].ln(), q[i + 1].ln());
+            let sl = b - a;
+            total += if sl.abs() < 1e-12 { a.exp() * (t2 - t1) } else { ((a + sl * t2).exp() - (a + sl * t1).exp()) / sl };
+        } else {
+            let (a, b) = (q[i], q[i + 1]);
+            let f = |t: f64| a * t + 0.5 * (b - a) * t * t;
+            total += f(t2) - f(t1);
+        }
+    }
+    total / k as f64
+}
+
+/// Mean over the half interval above the highest level of a log-linear ramp of slope `s` per
+/// level, relative to the highest level: (exp(s / 2) - 1) / s.
+fn half_ramp(s: f64) -> f64 {
+    if s.abs() < 1e-12 {
+        0.5
+    } else {
+        ((0.5 * s).exp() - 1.) / s
+    }
+}
+
+/// Slope (in logarithm, per level) of the half interval above the highest measured level that
+/// makes the mean drawn block area `target`. `None` keeps the continued end slope of `draw`: a
+/// target at or below the present mean, or levels that are not all positive. The ramp ends at
+/// most at `FACE_SUPPORT_M2`.
+pub(crate) fn tail_slope(q: &[f64], target: f64) -> Option<f64> {
+    let k = q.len();
+    if k < 2 || !(target > 0.) || !q.iter().all(|&v| v > 0. && v.is_finite()) {
+        return None;
+    }
+    let top = q[k - 1];
+    let s0 = (top / q[k - 2]).ln();
+    let body = mean_draw(q) - top / k as f64 * half_ramp(s0);
+    let need = (target - body) * k as f64 / top;
+    // a target within rounding of the present mean keeps the end slope
+    if !(need > half_ramp(s0) * (1. + 1e-12)) {
+        return None;
+    }
+    let s_max = 2. * (FACE_SUPPORT_M2 / top).ln();
+    if !(s_max > s0) {
+        return None;
+    }
+    if need >= half_ramp(s_max) {
+        return Some(s_max);
+    }
+    let (mut lo, mut hi) = (s0, s_max);
+    for _ in 0..200 {
+        let mid = 0.5 * (lo + hi);
+        if half_ramp(mid) < need {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    Some(0.5 * (lo + hi))
+}
+
+/// A block area drawn at level `u` from `q`: `draw` up to the highest level, and above it the
+/// re-sloped ramp `tail` where one is given.
+pub(crate) fn draw_area(q: &[f64], tail: Option<f64>, u: f64) -> f64 {
+    let k = q.len();
+    if let Some(s) = tail {
+        if k >= 2 {
+            let x = (u.clamp(0., 1.) * k as f64 - 0.5).clamp(-0.5, k as f64 - 0.5);
+            if x > (k - 1) as f64 {
+                return q[k - 1] * (s * (x - (k - 1) as f64)).exp();
+            }
+        }
+    }
+    draw(q, u, true)
+}
+
+/// Mean of `draw_area(q, tail, U)` for U uniform on (0, 1).
+pub(crate) fn mean_area(q: &[f64], tail: Option<f64>) -> f64 {
+    let k = q.len();
+    match tail {
+        Some(s) if k >= 2 => {
+            let top = q[k - 1];
+            mean_draw(q) - top / k as f64 * (half_ramp((top / q[k - 2]).ln()) - half_ramp(s))
+        }
+        _ => mean_draw(q),
+    }
+}
+
+/// Expected block face area of a tile (its blocks times their mean area); 1 for every tile of a
+/// table that does not record blocks per tile.
+fn face_weight(t: &Tile) -> f64 {
+    if t.n_blocks > 0. {
+        let m = if t.face_mean_m2 > 0. { t.face_mean_m2 } else { mean_draw(&t.face_q) };
+        if m.is_finite() && m > 0. {
+            t.n_blocks * m
+        } else {
+            0.
+        }
+    } else {
+        1.
     }
 }
 
@@ -609,25 +751,20 @@ fn continue_stem(mesh: &mut Mesh, c: usize, target: f64, class: u8, min_area: f6
     mesh.slice(c, ps[i], d, class, offset, 2, min_area, SNAP, rng).or_else(|| mesh.slice(c, ps[i], d, class, 0., 2, min_area, SNAP, rng))
 }
 
-/// Areas of the blocks of a row of area `area`: successive draws from `q`, the first `first`, as
-/// many as bring their sum closest in ratio to the area, scaled to fill it.
-fn plan_row(area: f64, first: f64, q: &[f64], rng: &mut Rng) -> Vec<f64> {
+/// Areas of the blocks of a row of area `area`: the expected count `area / E[area]`, rounded at
+/// random so that its mean is that ratio (one at least), the first `first` and the others drawn
+/// from `q` (with its restored tail), scaled to fill the area.
+fn plan_row(area: f64, first: f64, q: &[f64], tail: Option<f64>, rng: &mut Rng) -> Vec<f64> {
+    let x = area / mean_area(q, tail);
+    let n = if x.is_finite() && x > 0. { (x.floor() as usize + usize::from(rng.unit() < x.fract())).max(1) } else { 1 };
     let mut ts = vec![first];
-    let mut sum = first;
-    let mut best = ((first / area).ln().abs(), 1usize);
-    while sum < area {
-        let t = draw(q, rng.unit(), true);
+    while ts.len() < n {
+        let t = draw_area(q, tail, rng.unit());
         if !(t > 0.) {
             break;
         }
         ts.push(t);
-        sum += t;
-        let off = (sum / area).ln().abs();
-        if off < best.0 {
-            best = (off, ts.len());
-        }
     }
-    ts.truncate(best.1);
     let f = area / ts.iter().sum::<f64>();
     ts.iter().map(|t| t * f).collect()
 }
@@ -660,6 +797,7 @@ fn refine(mesh: &mut Mesh, start: usize, alpha: f64, tile: &Tile, fam: &Family, 
     mesh.kink = 1.;
     mesh.fork_deflection = fam.through_deflection_q.clone();
     let q: &[f64] = if tile.face_q.is_empty() { &fam.face_q } else { &tile.face_q };
+    let tail = tail_slope(q, tile.face_mean_m2);
     let q_med = q[q.len() / 2].max(MIN_BLOCK_PROD);
     let fam_elong_med = if fam.face_elong_q.is_empty() {
         2.0
@@ -677,13 +815,13 @@ fn refine(mesh: &mut Mesh, start: usize, alpha: f64, tile: &Tile, fam: &Family, 
     while let Some((c, plan, row, sliver_done)) = stack.pop() {
         let area = mesh.area(c).abs();
         let (plan, elong) = if plan.is_empty() {
-            let t = draw(q, rng.unit(), true);
+            let t = draw_area(q, tail, rng.unit());
             let e = draw(&tile.face_elong_q, rng.unit(), true).max(1.);
             if !(t > 0. && area > 0.) {
                 done.push(c);
                 continue;
             }
-            (plan_row(area, t, q, rng), e)
+            (plan_row(area, t, q, tail, rng), e)
         } else {
             // Draw target elongation on every step (both row and non-row) without touching plan_row/deal.
             (plan, draw(&tile.face_elong_q, rng.unit(), true).max(1.))
@@ -770,11 +908,11 @@ fn refine(mesh: &mut Mesh, start: usize, alpha: f64, tile: &Tile, fam: &Family, 
                     mesh.cells[k].frame = alpha;
                 }
                 if let Some(want) = strip {
-                    // a new row: planned from the block that set its depth; the rest plans afresh
+                    // a new row: the cell's planned blocks are dealt to the strip and to the rest
                     let (s, o) = if (mesh.area(a).abs() - want).abs() <= (mesh.area(b).abs() - want).abs() { (a, b) } else { (b, a) };
-                    let rows = plan_row(mesh.area(s).abs(), target, q, rng);
-                    stack.push((o, vec![], row, false));
-                    stack.push((s, rows, true, false));
+                    let (mine, rest) = deal(&plan, mesh.area(s).abs(), mesh.area(o).abs());
+                    stack.push((o, rest, row, false));
+                    stack.push((s, mine, true, false));
                     continue;
                 }
                 // the peeled piece is the one nearer the first planned block; both pieces keep the
@@ -1474,8 +1612,9 @@ pub(crate) fn build(cal: &Calibration, fam: &Family, l: f64, seed: u64, c0: Poin
         } else {
             pool
         };
-        // a tile is chosen with weight equal to its share of the district's land use
-        let weight = |t: &(Tile, bool, bool)| t.0.landuse.get(class).copied().unwrap_or(0.);
+        // a tile is chosen with weight equal to the expected face area of the district's land use
+        // in it: its share of that use times its blocks times their mean area
+        let weight = |t: &(Tile, bool, bool)| t.0.landuse.get(class).copied().unwrap_or(0.) * face_weight(&t.0);
         let total: f64 = pool.iter().map(weight).sum();
         if !(total > 0.) {
             *ledger.entry("districts_tile_drawn_uniformly").or_default() += 1;
@@ -1558,8 +1697,37 @@ pub fn generate(name: &str, kind: &str, l: f64, seed: u64, population: u64, grai
 }
 
 /// Generate one fabric city as a native `metroflow_city_v1` snapshot and a receipt, from the
-/// calibration table `table` (the compiled one, or a held-out fold).
+/// calibration table `table` (the compiled one, or a held-out fold). The open land laid along
+/// radial greenways removes the share `(f_base - f_target) / f_base` (at most
+/// `OPEN_DEFICIT_MAX`) of the face area, where `f_base` is the face share that the validation's
+/// own measurement (`fabric_eval::fabric_city`) finds on the same city laid without open land and
+/// `f_target` is the family's measured face share.
 pub fn generate_with(table: &str, name: &str, kind: &str, l: f64, seed: u64, population: u64, grain: f64) -> CoreResult<(serde_json::Value, serde_json::Value)> {
+    let cal = calibration(table)?;
+    let target = cal
+        .families
+        .get(name)
+        .map(|f| f.face_share_of_mask)
+        .ok_or_else(|| bad(format!("unknown fabric style; one of {STYLES:?} without the prefix")))?;
+    let (city0, rc0) = generate_open(table, name, kind, l, seed, population, grain, 0.)?;
+    let base = crate::fabric_eval::fabric_city(&city0)?["town"]["blocks"]["face_share_of_mask"]
+        .as_f64()
+        .filter(|x| x.is_finite() && *x > 0.)
+        .ok_or_else(|| bad("face share of the city without open land not measured"))?;
+    let open_deficit = if target > 0. { ((base - target) / base).clamp(0., OPEN_DEFICIT_MAX) } else { 0. };
+    let (city, mut rc) = if open_deficit > 0. { generate_open(table, name, kind, l, seed, population, grain, open_deficit)? } else { (city0, rc0) };
+    rc["open_land"] = serde_json::json!({
+        "rule": "open_deficit = (f_base - f_target) / f_base in [0, OPEN_DEFICIT_MAX], f_base measured by fabric_eval::fabric_city on the city without open land",
+        "base_face_share_measured": base,
+        "target_face_share": target,
+        "open_deficit": open_deficit,
+    });
+    Ok((city, rc))
+}
+
+/// One fabric city with the given open-land deficit (see `generate_with`).
+#[allow(clippy::too_many_arguments)]
+fn generate_open(table: &str, name: &str, kind: &str, l: f64, seed: u64, population: u64, grain: f64, open_deficit: f64) -> CoreResult<(serde_json::Value, serde_json::Value)> {
     use crate::atlas_morph::{admit, bridges, clear_point, faces, finish, keep_largest, metrics, perimeter, poly, ring_ids, steep, strip, unit, Edge, Finish, Lot, AMAX};
     use crate::terrain_validation::{bounds, segment_clear, Region};
     use serde_json::json;
@@ -1623,7 +1791,7 @@ pub fn generate_with(table: &str, name: &str, kind: &str, l: f64, seed: u64, pop
         }
         if inside_disc > 0 { buildable as f64 / inside_disc as f64 } else { 1.0 }
     };
-    let open_deficit = ((0.74 - fam.face_share_of_mask) / 0.74).clamp(0.0, 0.34);
+    // `open_deficit` comes from `generate_with`: measured base face share (Q11, C)
     let wedge_area_factor = if open_deficit >= 0.20 { 0.90 } else { 0.85 };
     let area_keep = (clear_frac * (1.0 - wedge_area_factor * open_deficit)).clamp(0.35, 1.0);
     let radius = if area_keep >= 0.99 {
@@ -2258,6 +2426,47 @@ mod tests {
     }
 
     #[test]
+    fn a_restored_tail_keeps_the_levels_and_reaches_the_mean() {
+        let q = [2471., 4934., 7118., 9422., 11419., 13258., 15100., 18566., 22745., 60476.];
+        let m = mean_draw(&q);
+        let n = 400_000;
+        let mid = |f: &dyn Fn(f64) -> f64| (0..n).map(|i| f((i as f64 + 0.5) / n as f64)).sum::<f64>() / n as f64;
+        assert!((mid(&|u| draw(&q, u, true)) / m - 1.).abs() < 1e-6);
+        assert!(tail_slope(&q, m).is_none() && tail_slope(&q, 0.9 * m).is_none());
+        for want in [1.1 * m, 1.3 * m] {
+            let s = tail_slope(&q, want).unwrap();
+            assert!((mean_area(&q, Some(s)) / want - 1.).abs() < 1e-9);
+            assert!((mid(&|u| draw_area(&q, Some(s), u)) / want - 1.).abs() < 1e-5);
+            // every level up to the highest measured one is drawn as before
+            for i in 0..=950 {
+                let u = i as f64 / 1000.;
+                assert_eq!(draw_area(&q, Some(s), u), draw(&q, u, true));
+            }
+            assert!(draw_area(&q, Some(s), 1.) <= FACE_SUPPORT_M2 * (1. + 1e-12));
+        }
+        // an unreachable mean stops at the largest face the measurement counts
+        let s = tail_slope(&q, 100. * m).unwrap();
+        assert!((draw_area(&q, Some(s), 1.) / FACE_SUPPORT_M2 - 1.).abs() < 1e-9);
+        assert_eq!(mean_area(&q, None), m);
+    }
+
+    #[test]
+    fn a_tile_weighs_by_its_expected_face_area() {
+        let cal = calibration(CALIBRATION).unwrap();
+        for fam in cal.families.values() {
+            for t in fam.tiles_by_band.iter().flatten().filter(|t| !t.face_q.is_empty()) {
+                assert!(t.n_blocks >= 0. && t.face_mean_m2 >= mean_draw(&t.face_q) * (1. - 1e-4));
+                if t.n_blocks > 0. {
+                    assert!((face_weight(t) / (t.n_blocks * t.face_mean_m2) - 1.).abs() < 1e-12);
+                }
+            }
+        }
+        let mut t = cal.families.values().next().unwrap().tiles_by_band.iter().flatten().next().unwrap().clone();
+        t.n_blocks = 0.;
+        assert_eq!(face_weight(&t), 1.);
+    }
+
+    #[test]
     fn a_peel_leaves_the_drawn_area() {
         let square = [[0., 0.], [10., 0.], [10., 10.], [0., 10.]];
         assert!((area_below(&square, [0., 0.], [1., 0.], 3.) - 30.).abs() < 1e-9);
@@ -2324,6 +2533,9 @@ mod tests {
             let small = city["blocks"].as_array().unwrap().iter().filter(|b| b["area_m2"].as_f64().unwrap() < MIN_BLOCK).count();
             assert_eq!(small, 0, "{style}: faces under {MIN_BLOCK} m2");
             assert!(!receipt["zones"].as_array().unwrap().is_empty());
+            let od = receipt["open_land"]["open_deficit"].as_f64().unwrap();
+            assert!((0. ..=OPEN_DEFICIT_MAX).contains(&od), "{style}: open deficit {od}");
+            assert!(receipt["open_land"]["base_face_share_measured"].as_f64().unwrap() > 0.);
             assert_eq!(receipt["calibration"]["sha256"].as_str().unwrap(), format!("{:x}", Sha256::digest(CALIBRATION.as_bytes())));
         }
     }
@@ -2379,7 +2591,7 @@ mod tests {
         let q = [400., 800., 1600., 3200.];
         let mut rng = Rng::new(5, 1);
         for &(area, first) in &[(9000., 1500.), (1200., 1500.), (50_000., 300.)] {
-            let plan = plan_row(area, first, &q, &mut rng);
+            let plan = plan_row(area, first, &q, None, &mut rng);
             assert!((plan.iter().sum::<f64>() - area).abs() < 1e-6 * area);
             assert!(plan.iter().all(|&x| x > 0.));
             if first >= area {
@@ -2393,12 +2605,19 @@ mod tests {
         // never all to one piece
         let (mine, rest) = deal(&[1000., 1000.], 1990., 10.);
         assert_eq!((mine.len(), rest.len()), (1, 1));
-        // the count is the one whose sum is closest in ratio: 3 x 1000 for 3400 m2, 4 x 1000 for 3600
+        // the count is the expected one rounded at random: 3 or 4 blocks for 3400 m2 of 1000 m2
+        // draws, 3.4 on average; exactly 3 for 3000 m2
         let flat = [1000., 1000.];
-        let three = plan_row(3400., 1000., &flat, &mut rng);
-        assert!(three.len() == 3 && three.iter().all(|&x| (x - 3400. / 3.).abs() < 1e-9));
-        let four = plan_row(3600., 1000., &flat, &mut rng);
-        assert!(four.len() == 4 && four.iter().all(|&x| (x - 900.).abs() < 1e-9));
+        let mut total = 0usize;
+        for _ in 0..4000 {
+            let p = plan_row(3400., 1000., &flat, None, &mut rng);
+            assert!(p.len() == 3 || p.len() == 4);
+            assert!((p.iter().sum::<f64>() - 3400.).abs() < 1e-6);
+            total += p.len();
+        }
+        assert!((total as f64 / 4000. - 3.4).abs() < 0.05);
+        let three = plan_row(3000., 1000., &flat, None, &mut rng);
+        assert!(three.len() == 3 && three.iter().all(|&x| (x - 1000.).abs() < 1e-9));
     }
 
     #[test]

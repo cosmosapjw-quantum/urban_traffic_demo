@@ -136,7 +136,9 @@ fn main() -> Result<()> {
             && loto["all_density_medians_in_0_85_1_25"] == true
             && loto["all_own_band_use_medians_in_0_90_1_15"] == true
             && loto["gridiron_elongation_pass"] == true
-            && loto["no_other_family_elongation_regression"] == true,
+            && loto["no_other_family_elongation_regression"] == true
+            && loto["no_family_block_area_regression"] == true
+            && loto["geometric_mean_60_below_v20"] == true,
         "C08 109x2 LOTO gate failed",
     )?;
 
@@ -588,6 +590,8 @@ fn main() -> Result<()> {
             "all_own_band_use_medians_in_0_90_1_15": loto["all_own_band_use_medians_in_0_90_1_15"],
             "gridiron_elongation_pass": loto["gridiron_elongation_pass"],
             "no_other_family_elongation_regression": loto["no_other_family_elongation_regression"],
+            "no_family_block_area_regression": loto["no_family_block_area_regression"],
+            "geometric_mean_60_below_v20": loto["geometric_mean_60_below_v20"],
             "r09_10k_geom_gridiron_elongation_pass": r09_gridiron_elong_pass,
             "r09_10k_geom_no_other_family_elongation_regression": r09_no_other_family_elong_regression,
             "gate_pass": loto["gate_pass"] == true && r09_gridiron_elong_pass && r09_no_other_family_elong_regression,
