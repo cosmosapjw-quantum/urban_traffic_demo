@@ -1,0 +1,11 @@
+r06 bounds=v151 budget=1000000 instances=2001 exact=2001 unresolved=0 wrong_exact=1 bracket_missing_optimum=0 lower_above_optimum=1
+r06 bounds=v151 budget=50 instances=2001 exact=1997 unresolved=4 wrong_exact=0 bracket_missing_optimum=1 lower_above_optimum=1
+r06 bounds=v151 budget=10 instances=2001 exact=1953 unresolved=48 wrong_exact=0 bracket_missing_optimum=4 lower_above_optimum=4
+r06 bounds=v151 budget=3 instances=2001 exact=1812 unresolved=189 wrong_exact=0 bracket_missing_optimum=3 lower_above_optimum=3
+r06 bounds=safe budget=1000000 instances=2001 exact=2001 unresolved=0 wrong_exact=0 bracket_missing_optimum=0 lower_above_optimum=0
+r06 bounds=safe budget=50 instances=2001 exact=1997 unresolved=4 wrong_exact=0 bracket_missing_optimum=0 lower_above_optimum=0
+r06 bounds=safe budget=10 instances=2001 exact=1954 unresolved=47 wrong_exact=0 bracket_missing_optimum=0 lower_above_optimum=0
+r06 bounds=safe budget=3 instances=2001 exact=1832 unresolved=169 wrong_exact=0 bracket_missing_optimum=0 lower_above_optimum=0
+r06 walk_cap free=1.8189894035458565e-11 ulp=1.4551915228366852e-11 direct_cost=1.6000412870198488e-6 best_walk_cost=1.4000252122059464e-6 loops=48103 cells=96209 v151_depth_cap=87964 cut_by_v151_cap=true safe_rule_min_free_le_delta=true (delta=2.9103830456733704e-11)
+r06 zero_progress_cycle start=100000 after_two_cells=100000 state_repeats=true
+exit=0

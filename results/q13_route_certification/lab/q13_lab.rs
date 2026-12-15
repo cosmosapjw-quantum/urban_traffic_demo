@@ -1124,6 +1124,257 @@ fn r05() {
         (1u32..32).filter(|m| !failing_combos.contains(m)).map(|m| (0..5).filter(|i| m >> i & 1 == 1).map(|i| names[i]).collect::<Vec<_>>()).collect::<Vec<_>>());
 }
 
+// ---------- R06: stopping, brackets and termination ----------
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum St {
+    Exact,
+    Unresolved,
+}
+
+/// Replica of the v1.5.1 SimpleCell multi-label A* core (incumbent from single-label Dijkstra,
+/// envelope lower bound, optional backward pruning, expansion budget, bracket on stop).
+/// `safe = false` uses the v1.5.1 f_free/f_tgt and two-ulp backward; `safe = true` uses g/f_R04
+/// and the exact backward inverse with the exact cost cap.
+fn astar(inst: &Inst, safe: bool, max_exp: usize) -> (St, f64, f64) {
+    let g = &inst.g;
+    let (t0, tgt, n) = (inst.t0, inst.target, inst.g.n());
+    let h = g.h_free(tgt);
+    // incumbent: single-label Dijkstra on through
+    let mut dist = vec![f64::INFINITY; n];
+    let mut pred = vec![usize::MAX; n];
+    let mut hp = BinaryHeap::new();
+    dist[0] = g.through_fl(0, t0);
+    hp.push(Reverse((dist[0].to_bits(), 0usize)));
+    while let Some(Reverse((b, u))) = hp.pop() {
+        if f64::from_bits(b) > dist[u] {
+            continue;
+        }
+        for &v in &g.succ[u] {
+            let av = g.through_fl(v, dist[u]);
+            if av < dist[v] {
+                dist[v] = av;
+                pred[v] = u;
+                hp.push(Reverse((av.to_bits(), v)));
+            }
+        }
+    }
+    if !dist[tgt].is_finite() {
+        return (St::Exact, f64::INFINITY, f64::INFINITY);
+    }
+    let mut path = vec![tgt];
+    while *path.last().unwrap() != 0 {
+        path.push(pred[*path.last().unwrap()]);
+    }
+    path.reverse();
+    let mut best_u = g.replay_fl(&path, t0);
+    // envelope lower bound (single-label Dijkstra on through_env_v151 of every cell)
+    let envs: Vec<Option<Vec<f64>>> = (0..n).map(|c| g.env_row(c)).collect();
+    let mut de = vec![f64::INFINITY; n];
+    de[0] = g.through_fl(0, t0);
+    let mut hp = BinaryHeap::new();
+    hp.push(Reverse((de[0].to_bits(), 0usize)));
+    while let Some(Reverse((b, u))) = hp.pop() {
+        if f64::from_bits(b) > de[u] {
+            continue;
+        }
+        for &v in &g.succ[u] {
+            let av = g.through_env_v151(v, de[u], &envs[v]);
+            if av < de[v] {
+                de[v] = av;
+                hp.push(Reverse((av.to_bits(), v)));
+            }
+        }
+    }
+    let env_lb = next_down_pos((de[tgt] - t0).max(0.0));
+    // bounds
+    let tmax_guess = t0 + best_u;
+    let delta = ulp_at(2.0 * tmax_guess.max(1.0));
+    let pre_lo = pre_lo_exact(g, tgt, delta);
+    let suf = suffix_starts(g, tgt);
+    let env_t = &envs[tgt];
+    let f_of = |u: usize, t: f64| -> f64 {
+        let gc = (t - t0).max(0.0);
+        if u == tgt {
+            return gc;
+        }
+        if safe {
+            match pre_lo[u] {
+                Some(pl) => gc.max((env_exact_suffix(g, tgt, dy_floor_f64(Dy::from_f64(t).add(pl)), &suf) - t0).max(0.0)),
+                None => f64::INFINITY,
+            }
+        } else {
+            let f_free = next_down_pos(gc + h[u]);
+            let pre = (h[u] - g.free[tgt]).max(0.0);
+            let f_tgt = next_down_pos((g.through_env_v151(tgt, next_down_pos(t + pre), env_t) - t0).max(0.0));
+            f_free.max(f_tgt)
+        }
+    };
+    let latest = if safe {
+        bprune(g, tgt, cap_exact(t0, best_u), t0, &sup_entry_exact)
+    } else {
+        bprune(g, tgt, next_up_nonneg(next_up_nonneg(t0 + best_u)), t0, &ble_v151)
+    };
+    // multi-label A*
+    let mut arena: Vec<(usize, usize, f64)> = Vec::new(); // (cell, parent, t_exit)
+    let mut heap = BinaryHeap::new();
+    let a0 = g.through_fl(0, t0);
+    let f0 = f_of(0, a0);
+    if f0 < best_u && a0 <= latest[0] {
+        arena.push((0, usize::MAX, a0));
+        heap.push(Reverse((f0.to_bits(), a0.to_bits(), 0usize)));
+    }
+    let mut exp = 0usize;
+    let mut stop: Option<f64> = None;
+    while let Some(Reverse((fb, _, idx))) = heap.pop() {
+        let fv = f64::from_bits(fb);
+        if fv >= best_u {
+            break;
+        }
+        if exp >= max_exp {
+            stop = Some(fv);
+            break;
+        }
+        exp += 1;
+        let (u, _, tu) = arena[idx];
+        if tu > latest[u] {
+            continue;
+        }
+        if u == tgt {
+            let mut p = vec![];
+            let mut k = idx;
+            while k != usize::MAX {
+                p.push(arena[k].0);
+                k = arena[k].1;
+            }
+            p.reverse();
+            let c = g.replay_fl(&p, t0);
+            if c < best_u {
+                best_u = c;
+            }
+            continue;
+        }
+        for &v in &g.succ[u] {
+            let mut k = idx;
+            let mut on_path = false;
+            while k != usize::MAX {
+                if arena[k].0 == v {
+                    on_path = true;
+                    break;
+                }
+                k = arena[k].1;
+            }
+            if on_path {
+                continue;
+            }
+            let tv = g.through_fl(v, tu);
+            if tv > latest[v] {
+                continue;
+            }
+            let fc = f_of(v, tv);
+            if fc >= best_u {
+                continue;
+            }
+            arena.push((v, idx, tv));
+            heap.push(Reverse((fc.to_bits(), tv.to_bits(), arena.len() - 1)));
+        }
+    }
+    match stop {
+        None => (St::Exact, best_u, best_u),
+        Some(ff) => (St::Unresolved, next_down_pos(env_lb.max(ff.min(best_u)).min(best_u)), best_u),
+    }
+}
+
+fn r06() {
+    let n_inst: u64 = std::env::args().nth(2).and_then(|s| s.parse().ok()).unwrap_or(2000);
+    for &(label, safe) in &[("v151", false), ("safe", true)] {
+        for &budget in &[1_000_000usize, 50, 10, 3] {
+            let mut r = Rng(0xd6e8feb86659fd93);
+            let (mut n, mut exact, mut unres, mut wrong_exact, mut bad_bracket, mut env_bad) = (0u64, 0u64, 0u64, 0u64, 0u64, 0u64);
+            for idx in 0..=n_inst {
+                let inst = if idx == 0 {
+                    let (g, t0, t) = witness();
+                    Inst { g, t0, target: t }
+                } else {
+                    random_inst(&mut r)
+                };
+                let paths = enum_simple(&inst, 4000);
+                if paths.is_empty() || paths.len() >= 4000 {
+                    continue;
+                }
+                let bstar = paths.iter().map(|(_, ts)| (ts.last().unwrap() - inst.t0).max(0.0)).fold(f64::INFINITY, f64::min);
+                let (st, l, u) = astar(&inst, safe, budget);
+                n += 1;
+                match st {
+                    St::Exact => {
+                        exact += 1;
+                        if u.to_bits() != bstar.to_bits() {
+                            wrong_exact += 1;
+                        }
+                    }
+                    St::Unresolved => {
+                        unres += 1;
+                        if !(l <= bstar && bstar <= u) {
+                            bad_bracket += 1;
+                        }
+                    }
+                }
+                if l > bstar {
+                    env_bad += 1;
+                }
+            }
+            println!("r06 bounds={label} budget={budget} instances={n} exact={exact} unresolved={unres} wrong_exact={wrong_exact} bracket_missing_optimum={bad_bracket} lower_above_optimum={env_bad}");
+        }
+    }
+    // Walk depth cap counterexample: a 2-cycle of tiny free times lets a walk wait past a delay bin,
+    // but each step advances only one ulp, so the cheaper walk needs more cells than floor(U/min_free)+1.
+    let edge: f64 = 60.0 * 1400.0; // 84000 s, an in-range bin edge
+    let u_ulp = ulp_at(edge.next_down());
+    let f = 1.25 * u_ulp; // each fl step advances one ulp
+    let d_big = 1.6e-6;
+    let gap = 1.4e-6;
+    let start_t = edge - gap;
+    // cells: 0 start, 1 and 2 the 2-cycle, 3 target with delay d_big in bin 1399
+    let mut g = G::new(4);
+    g.free = vec![f, f, f, f];
+    g.succ[0] = vec![1];
+    g.succ[1] = vec![2, 3];
+    g.succ[2] = vec![1];
+    g.delay[3].insert(1399, d_big);
+    let t0 = start_t;
+    let direct = g.replay_fl(&[0, 1, 3], t0);
+    // best walk: loop k times through (2,1) then exit to 3
+    let mut best = (direct, 0usize);
+    let mut t = g.through_fl(1, g.through_fl(0, t0));
+    let mut k = 0usize;
+    while k < 400_000 {
+        let fin = g.through_fl(3, t);
+        let c = (fin - t0).max(0.0);
+        if c < best.0 {
+            best = (c, k);
+        }
+        if g.d(3, bin_fl(t)) == 0.0 && bin_fl(t) > 1399 {
+            break;
+        }
+        t = g.through_fl(1, g.through_fl(2, t));
+        k += 1;
+    }
+    let cells = 3 + 2 * best.1;
+    let cap_v151 = ((direct / f).floor() as u64).saturating_add(1);
+    let tmax = t0 + direct;
+    let delta = ulp_at(2.0 * tmax);
+    println!(
+        "r06 walk_cap free={f:e} ulp={u_ulp:e} direct_cost={direct:e} best_walk_cost={:e} loops={} cells={cells} v151_depth_cap={cap_v151} cut_by_v151_cap={} safe_rule_min_free_le_delta={} (delta={delta:e})",
+        best.0, best.1, (cells as u64) > cap_v151, f <= delta
+    );
+    // zero-progress cycle: free below half an ulp, the (cell, time) state repeats exactly
+    let mut gz = G::new(2);
+    gz.free = vec![ulp_at(1.0e5) * 0.25, ulp_at(1.0e5) * 0.25];
+    gz.succ[0] = vec![1];
+    gz.succ[1] = vec![0];
+    let t1 = gz.through_fl(1, gz.through_fl(0, 1.0e5));
+    println!("r06 zero_progress_cycle start=100000 after_two_cells={t1} state_repeats={}", t1 == 1.0e5);
+}
+
 fn main() {
     let arg = std::env::args().nth(1).unwrap_or_default();
     match arg.as_str() {
@@ -1132,8 +1383,9 @@ fn main() {
         "r03" => r03_r04("r03"),
         "r04" => r03_r04("r04"),
         "r05" => r05(),
+        "r06" => r06(),
         _ => {
-            eprintln!("usage: q13_lab r01|r02|r03 [N]|r04 [N]|r05 [N]");
+            eprintln!("usage: q13_lab r01|r02|r03 [N]|r04 [N]|r05 [N]|r06 [N]");
             std::process::exit(2);
         }
     }
