@@ -1,0 +1,81 @@
+{
+ "schema": "metroflow.q11.rc_receipt.v1",
+ "node": "Q11-RC",
+ "attempt": 2,
+ "title": "v1.5.1 release candidate after the independent review corrections",
+ "status": "RC_READY_AWAITING_AUTHORIZATION",
+ "target_version": "1.5.1",
+ "tag_candidate": "v1.5.1",
+ "commit_verified_by_ci": "5af12c3521d7085e1ac60bb23488ebe9dcd6fdd8",
+ "previous_receipt": {
+  "path": "results/q11_first_production_release_20261215/rc/receipt.json",
+  "sha256": "d4dae8f13f64605cebef350290134f0e82d62b7782e286a05468049f53a65ca0"
+ },
+ "supersedes_rc": "523d4a6cb606a26c62980e66d5b5d7096e9de5e4",
+ "product_code_diff_vs_superseded_rc": [
+  "crates/metroflow-control/tests/cli.rs"
+ ],
+ "product_ci": {
+  "workflow": ".github/workflows/product-ci.yml",
+  "run_id": 49454114663,
+  "event": "pull_request",
+  "head_sha": "5af12c3521d7085e1ac60bb23488ebe9dcd6fdd8",
+  "conclusion": "success",
+  "jobs": {
+   "rust workspace tests": "success",
+   "python frontend tests": "success",
+   "ci gate": "success"
+  }
+ },
+ "independent_review": {
+  "verdict": "PASS WITH B-FINDINGS",
+  "class_a": 0,
+  "class_b": 3,
+  "b_findings_resolved_in": "5af12c3521d7085e1ac60bb23488ebe9dcd6fdd8",
+  "resolution": [
+   "B1 Repair-1 direction: paired medians cited, estates claim withdrawn",
+   "B2 unsigned block_face_m2 ratio: 'larger blocks' withdrawn everywhere",
+   "B3 duplicate 'ci gate' job name: archival ci.yml job renamed"
+  ]
+ },
+ "doc_check": "q11_check_release_docs OK: 71 doc assertions against committed records",
+ "local_release_profile_workspace_suite": {
+  "command": "research-storage cargo test --release --workspace --locked --offline --no-fail-fast",
+  "toolchain": "rustc 1.100.1",
+  "passed": 1332,
+  "failed": 0,
+  "ignored": 22,
+  "test_binaries": 193,
+  "log_sha256": "dd41338f8cc18046f9c3cda67fc8ed86deed9dfed835195654c5a9616203f934"
+ },
+ "release_binaries_identical_to_q10_staged_cli_archive": {
+  "q10_cli_archive_sha256": "86877ae6410dd0422c6b089501da9e107f7ec2e3caa1ec0462b566a1851d5d56",
+  "binaries": {
+   "metroflow": "25d86317948d054eba89fd06e5a83bab159dbe178bdeedc9427315c4198b1f3d",
+   "metroflow-morph-city": "ba091d542baf45572c51116163f40c90eb7ba1a3555d083d4e504fb7a47a1f06",
+   "metroflow-q08-validate-design": "c94c0d50658cdbc2f00080bb4f85cd5abdd5369d999bcbd32b48d85146d90a74",
+   "metroflow-q10-release-gate": "29efd740bb3a20a2d6b9c4a95e7dc97f28a0c1224d9a4a82f87ab84fe1866817",
+   "metroflow-qim-luti-step": "0204cede6803b0867eb48a0bd07fa132ed008004f9dbaa90d6628071c655bc3d",
+   "metroflow-qim-run": "cc2f2431a151a8a6f1b6e1c4ef224ee0f273b6a73de14bfdc8856639c7ea0aa0"
+  },
+  "rebuilt_from": "release-profile workspace test build of 99d105ac + cli.rs fix (src identical to 962f238f)",
+  "all_identical": true
+ },
+ "synchronized_documents_sha256": {
+  "README.md": "1aec59676e11faf369eb5066003c48b0a081a8c6445b13d407ecce130fdb716b",
+  "docs/qim/RESEARCH_SSOT_KO.md": "c70c9d3184c5bd01f3ec6a4516ebe428041e7c4a14f49eadeb9255db6265c447",
+  "docs/research/CITY_MORPHOLOGY_20261207.md": "320f161fb4eac7e00cd20f5a56eba946c51861eb1e949e8ca68271e2acdff297",
+  "docs/qim/q11_first_production_release_20261215/PREREGISTRATION.md": "d4de3bdc07ae1741e5afc1a55e3d92c6cd82adb3c318cc3f55080404836ddc64",
+  "docs/qim/q11_first_production_release_20261215/RELEASE_NOTES_v1.5.1_KO.md": "3e3a0c00bda365d5fbc5d29c39fdd5f614c965b705799359f25f31c398faaa45",
+  ".github/workflows/product-ci.yml": "2aaa8776ea585d8e279fc3625df2e1e4881d58c2655d43022d83105d46da9022",
+  ".github/workflows/ci.yml": "5757fcc633d7f10253985bd343bf6580a1ccce19805a16450f9ec513a2ad4992",
+  "tools/research/q11_check_release_docs.py": "e84a734bba5f6a361e940ce1dfbfeebb0e4f3d0d4ae01e1a61e429e4f2f269d5"
+ },
+ "operator_actions_not_taken": [
+  "merge PR #42",
+  "tag v1.5.1",
+  "GitHub Release v1.5.1",
+  "move or delete tag v1.5.0"
+ ],
+ "non_self_referential_seal_note": "The final RC commit (this receipt's commit) and its CI run, the release gate, plan validation and the q06/q08 doc checks in a standalone clone are sealed outside the tracked tree."
+}
