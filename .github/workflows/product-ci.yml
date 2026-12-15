@@ -1,0 +1,70 @@
+name: product CI
+
+# Product gate (Q11, 2026-12-15) for the native Rust backend and the dependency-free Python
+# frontend. Its last job is named `ci gate`: the status check that main's branch protection
+# requires. The legacy Python oracle CI (ci.yml) stays manual and archival. The Lean proofs and
+# the release receipts are checked by the release gate, not here.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  rust:
+    name: rust workspace tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Latest stable toolchain (rust-toolchain.toml)
+        run: |
+          rustup update stable --no-self-update
+          rustc -vV
+          cargo -V
+      - name: Workspace tests (locked)
+        run: cargo test --workspace --locked
+      - name: Production fabric generator tests (release)
+        run: cargo test --release --locked -p metroflow-rust --features native-cli --lib atlas_fabric_prod
+
+  frontend:
+    name: python frontend tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ./frontend
+      - run: python -m unittest discover -s frontend/tests -p 'test_*.py' -v
+
+  ci-gate:
+    name: ci gate
+    if: ${{ always() }}
+    needs: [rust, frontend]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every product surface to pass
+        env:
+          RUST_RESULT: ${{ needs.rust.result }}
+          FRONTEND_RESULT: ${{ needs.frontend.result }}
+        run: |
+          for result in "$RUST_RESULT" "$FRONTEND_RESULT"; do
+            if [[ "$result" != "success" ]]; then
+              echo "Required product surface did not pass: $result" >&2
+              exit 1
+            fi
+          done
