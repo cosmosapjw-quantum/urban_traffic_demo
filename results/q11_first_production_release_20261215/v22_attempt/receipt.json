@@ -1,0 +1,35 @@
+{
+  "schema": "metroflow.q11.attempt_receipt.v1",
+  "node": "Q11-C08/3",
+  "title": "one-shot cause correction of the v2.1 block-area regression (v2.2)",
+  "status": "WITHDRAWN_FAILED_PREREGISTERED_CRITERIA",
+  "preregistration": {"path": "docs/qim/q11_first_production_release_20261215/PREREGISTRATION.md", "commit": "444dddbc"},
+  "input_commit": "377b2746654ab8f33d4416e74c195cec24ac3b05",
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25); RUSTFLAGS='-D warnings'; cargo --release --locked --offline",
+  "binaries_sha256": {
+    "metroflow-morph-city": "527a954d28602873b4b7a1ab1748ebb41cc1d73a0fbcae426dcac6cfb31f83b8",
+    "metroflow-qim-run": "7166dd7c328de013567810ff8f735f0242fe2adf7bda96720e4742be02aef05a"
+  },
+  "commands": [
+    "metroflow-morph-city sweep-prod sweep_50_prod.json",
+    "metroflow-morph-city fabric-validate-prod <osm/fab2> loto_218_prod.json --seeds 11,12 --terrain flat --size 12000 --population 100000"
+  ],
+  "limits": {"ulimit_v_kib": 8388608, "prlimit_as_bytes": 8589934592, "timeout_s": 7200, "rayon_threads": 8},
+  "wall_s": {"sweep_prod": 45.441198348, "fabric_validate_prod": 466.87860442},
+  "outputs": {"sweep": "sweep_50_prod.json", "loto": "loto_218_prod.json"},
+  "criteria": {
+    "K1": {"pass": false, "built": 217, "requested": 218, "small_faces": 0, "corridor_violations": 0,
+           "refusal": "estates gb_harlow seed 12: frozen check p95_block_at_most_120000_m2"},
+    "K2": {"pass": false, "density_median_by_family": {"compact": 0.981, "finegrain": 1.106, "estates": 1.403, "gridiron": 1.325, "mixed": 1.148}},
+    "K3": {"pass": true},
+    "K4": {"pass": true},
+    "K5": {"pass": true, "geometric_mean_60_v20": 1.8476, "geometric_mean_60_v22": 1.5180, "geometric_mean_60_v21_committed": 1.6313},
+    "K6": {"pass": true, "built": 50, "small_faces": 0, "corridor_violations": 0},
+    "K7": {"pass": null, "note": "not run: the C08 tool stops at the failed LOTO gate before the flagship"}
+  },
+  "decision": "Withdrawn as pre-registered. Generator, calibration table and C08 tool restored byte for byte to 37ef5a76 (v2.1). No second attempt.",
+  "not_gating_observations": {
+    "block_face_m2_ratio_v20_v22_v21": {"compact": [1.351, 1.501, 3.781], "finegrain": [1.162, 1.208, 2.159], "estates": [2.280, 1.527, 2.791], "gridiron": [1.315, 1.269, 1.644], "mixed": [1.367, 0.979, 2.537]},
+    "block_elongation_ratio_v20_v22_v21": {"compact": [1.213, 1.229, 1.180], "finegrain": [1.362, 0.990, 1.045], "estates": [1.336, 1.302, 1.304], "gridiron": [1.981, 1.202, 1.172], "mixed": [1.086, 0.992, 1.027]}
+  }
+}
