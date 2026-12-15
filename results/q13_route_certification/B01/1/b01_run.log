@@ -1,0 +1,25 @@
+head=b2b64c10ce9baf5ca52c3bc835cb83dfd2f962ad tree=bf0cd79479a357a548cd15682f991c1b4d00c7c6 q10_tdsp_blob=790911e71c23ad08f787bd9c7fc508f38f30f1f3
+crates/ unchanged vs HEAD
+docs/qim/q13_route_certification_20261215/metroflow_boundary.rs: OK
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+boundary exit=101
+Command exited with non-zero status 101
+wall=23.25 user=38.10 sys=9.41 maxrss_kb=766556
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stdout.txt:choices=(1,4) target_entry=39600.00000000000000000 cost=130.49999999989813659
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stdout.txt:choices=(1,5) target_entry=39601.00000000000000000 cost=131.49999999989813659
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stdout.txt:choices=(2,4) target_entry=39601.00000000000000000 cost=131.49999999989813659
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stdout.txt:choices=(2,5) target_entry=39599.99999999995634425 cost=76.49999999985448085
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stdout.txt:choices=(1,4) target_entry=39600.00000000000000000 cost=130.49999999989813659
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stdout.txt:choices=(1,5) target_entry=39601.00000000000000000 cost=131.49999999989813659
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stdout.txt:choices=(2,4) target_entry=39601.00000000000000000 cost=131.49999999989813659
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stdout.txt:choices=(2,5) target_entry=39599.99999999995634425 cost=76.49999999985448085
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stdout.txt:test replay_matches_independent_four_path_enumeration ... ok
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stdout.txt:status=Exact returned=[130.49999999989814, 130.49999999989814] four_path_min=76.49999999985448
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stdout.txt:test batch_certificate_must_contain_the_feasible_minimum ... FAILED
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stdout.txt:test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stderr.txt:thread 'batch_certificate_must_contain_the_feasible_minimum' (826897) panicked at crates/metroflow-control/tests/metroflow_boundary.rs:70:5:
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stderr.txt:invalid lower/upper certificate
+/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stderr.txt:error: test failed, to rerun pass `-p metroflow-control --test metroflow_boundary`
+bb709bded4d9a90c9017518266756ec7f09aa10e4f060572638589fc0fceedd5  /home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stdout.txt
+ae5e030e19dcdc747cc1af6f6f2cea32fe7ad7d27ad564149dd88a9ef7b5223c  /home/cosmosapjw/metroflow_city_morphology_raw_20261207/q13/B01/test_stderr.txt

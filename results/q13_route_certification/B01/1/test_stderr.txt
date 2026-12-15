@@ -1,0 +1,18 @@
+/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2 pins 0
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling generic-array v0.14.7
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling serde v1.0.229
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_city_morphology_20261207/crates/metroflow-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 23.05s
+     Running tests/metroflow_boundary.rs (/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2/debug/build/metroflow-control/8a47bcd6e9ccfa2d/out/metroflow_boundary-8a47bcd6e9ccfa2d)
+
+thread 'batch_certificate_must_contain_the_feasible_minimum' (826897) panicked at crates/metroflow-control/tests/metroflow_boundary.rs:70:5:
+invalid lower/upper certificate
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p metroflow-control --test metroflow_boundary`

@@ -1,0 +1,5 @@
+# Raw command output under this folder is kept byte-identical to what the
+# commands printed (its SHA-256 is recorded in each receipt). Whitespace
+# checks apply to code and documents, not to captured evidence.
+*.txt -whitespace
+*.log -whitespace
