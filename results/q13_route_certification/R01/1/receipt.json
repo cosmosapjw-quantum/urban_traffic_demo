@@ -1,0 +1,26 @@
+{
+ "schema": "metroflow.q13.node_receipt.v1",
+ "node": "R01",
+ "attempt": 1,
+ "title": "비용의 정의",
+ "status": "VERIFIED",
+ "executed_at": "2026-12-15T15:43:00+09:00",
+ "source": {"head_before_commit": "fbc7bc30fdb52625da2c90d941bafe2e2429c1ff", "product_files_read": ["crates/metroflow-control/src/q10_tdsp.rs (blob 790911e7)", "crates/metroflow-control/src/q10_theory.rs", "crates/metroflow-control/src/bin/metroflow-q10-policy-eval.rs"]},
+ "tools": {"rustc": "1.100.1 (20ddd0171 2026-11-25)"},
+ "prior_receipts": [{"path": "results/q13_route_certification/B01/1/receipt.json", "commit": "fbc7bc30fdb52625da2c90d941bafe2e2429c1ff"}],
+ "inputs": [{"path": "results/q13_route_certification/lab/q13_lab.rs", "sha256": "3ce98a4de010cd5538f4204a19f07db65f495e0d51c83819dd5757241a3f6f43"}],
+ "command": "rustc --edition=2021 -O -D warnings lab/q13_lab.rs -o q13_lab && ./q13_lab r01",
+ "exit": 0,
+ "propositions": [
+  {"id": "R01.1", "claim": "the cost model is the sequential binary64 replay of CertifiedTdspGraph (open_exact; floor(fl(t/60)) clamped; fl(fl(t_in+free)+d); open_exact; max(fl(T-t0),0))", "evidence": "lab replica reproduces the product's four witness costs and entry times character-for-character", "result": "witness_replica_matches_product_bits=true"},
+  {"id": "R01.2", "claim": "real (exact dyadic) arithmetic gives a different optimum than the model", "evidence": "exact costs (1,4) 130.50000000004365630, (2,5) 130.50000000000000056; binary64 (2,5) 76.49999999985448085", "result": "differ by 54 s; all four paths in bin 660 under real arithmetic, (2,5) in bin 659 under binary64"},
+  {"id": "R01.3", "claim": "floor(fl(t/60)) equals the exact bin for representable t", "evidence": "4000 boundary points (60k and next_down(60k), k=1..2000) and 2,000,000 uniform points in [0,200000)", "result": "0 mismatches"},
+  {"id": "R01.4", "claim": "ExPostGraph::through (t+(x-t)) and CertifiedTdspGraph::through (x) are not interchangeable", "evidence": "2,000,000 random closure entries", "result": "54,357 differ by +-1 ulp"},
+  {"id": "R01.5", "claim": "replay_path coerces a non-finite start time to cost 0", "evidence": "max(NaN,0)=0 and max(inf-inf,0)=0 in the replay formula", "result": "contract gap; C02 must reject"}
+ ],
+ "expected_vs_measured": {"witness_min_s": {"expected": "76.49999999985448", "measured": "76.49999999985448085"}, "bin_mismatches": {"expected": 0, "measured": 0}},
+ "outputs": {"R01.md": "2f800210175503a3812252ad368b5a7bc04127ff57d73043c93bd2f9fa0827ad", "lab_r01.out": "635fe49dd65f250b719d4f97a4431500a5e75f01854e8d882ca72f60ba0464b6"},
+ "time": {"lab_run_wall_s": "< 2", "max_rss": "not measured (pure arithmetic, < 10 MB)"},
+ "contract_for_later_nodes": ["C01 oracle uses the open_exact form", "C02 rejects non-finite t0 in replay and non-finite/negative delays at construction", "R02-R05 bounds must follow binary64 operation order"],
+ "unresolved": []
+}

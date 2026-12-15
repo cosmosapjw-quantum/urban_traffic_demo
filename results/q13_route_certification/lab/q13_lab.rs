@@ -1,0 +1,460 @@
+//! Q13 theory lab. Dependency-free replica of the v1.5.1 route-cost arithmetic
+//! (`CertifiedTdspGraph::through` / `replay_path` in crates/metroflow-control/src/q10_tdsp.rs)
+//! next to exact dyadic arithmetic, used as executable evidence for the R nodes.
+//! It does not link the product crate; every replicated formula names its source.
+//! Build and run:  rustc --edition=2021 -O q13_lab.rs -o q13_lab && ./q13_lab r01
+use std::cmp::Reverse;
+use std::collections::{BTreeMap, BinaryHeap};
+
+const BIN_W: f64 = 60.0;
+const N_BINS: usize = 1440;
+
+/// q10_theory.rs `bin_index_clamped`: floor(fl(t/60)) clamped to 0..=1439.
+fn bin_fl(t: f64) -> usize {
+    ((t / BIN_W).floor() as isize).clamp(0, (N_BINS - 1) as isize) as usize
+}
+
+// ---------- exact dyadic numbers: value = v * 2^-SH ----------
+const SH: i32 = 64;
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+struct Dy(i128);
+impl Dy {
+    fn from_f64(x: f64) -> Dy {
+        assert!(x.is_finite(), "non-finite");
+        if x == 0.0 {
+            return Dy(0);
+        }
+        let bits = x.to_bits();
+        let neg = bits >> 63 == 1;
+        let exp = ((bits >> 52) & 0x7ff) as i32;
+        let frac = (bits & ((1u64 << 52) - 1)) as i128;
+        let (m, e) = if exp == 0 { (frac, -1074) } else { (frac | (1i128 << 52), exp - 1075) };
+        let s = e + SH;
+        let v = if s >= 0 {
+            assert!(s < 70, "too large for the lab scale");
+            m << s
+        } else {
+            assert!(m & ((1i128 << (-s)) - 1) == 0, "finer than 2^-64");
+            m >> (-s)
+        };
+        Dy(if neg { -v } else { v })
+    }
+    fn add(self, o: Dy) -> Dy {
+        Dy(self.0 + o.0)
+    }
+    fn sub(self, o: Dy) -> Dy {
+        Dy(self.0 - o.0)
+    }
+    fn bin(self) -> usize {
+        let unit: i128 = 60i128 << SH;
+        self.0.div_euclid(unit).clamp(0, (N_BINS - 1) as i128) as usize
+    }
+    /// Exact decimal string with `digits` fractional digits (truncated).
+    fn dec(self, digits: usize) -> String {
+        let neg = self.0 < 0;
+        let a = self.0.unsigned_abs();
+        let ip = a >> SH;
+        let mut fr = a & ((1u128 << SH) - 1);
+        let mut s = format!("{}{}.", if neg { "-" } else { "" }, ip);
+        for _ in 0..digits {
+            fr *= 10;
+            s.push(char::from(b'0' + (fr >> SH) as u8));
+            fr &= (1u128 << SH) - 1;
+        }
+        s
+    }
+}
+
+// ---------- graph replica ----------
+struct G {
+    succ: Vec<Vec<usize>>,
+    free: Vec<f64>,
+    delay: Vec<BTreeMap<usize, f64>>,
+    /// merged, sorted, disjoint closure intervals [a, b) per cell
+    clo: Vec<Vec<(f64, f64)>>,
+}
+impl G {
+    fn new(n: usize) -> G {
+        G { succ: vec![vec![]; n], free: vec![1.0; n], delay: vec![BTreeMap::new(); n], clo: vec![vec![]; n] }
+    }
+    fn n(&self) -> usize {
+        self.free.len()
+    }
+    fn d(&self, c: usize, b: usize) -> f64 {
+        *self.delay[c].get(&b).unwrap_or(&0.0)
+    }
+    /// q10_tdsp.rs `open_exact`
+    fn open_fl(&self, c: usize, t: f64) -> f64 {
+        if !t.is_finite() {
+            return t;
+        }
+        for &(a, b) in &self.clo[c] {
+            if a <= t && t < b {
+                return b;
+            }
+        }
+        t
+    }
+    /// q10_tdsp.rs `through_from_tin`: open(t_in + free + delay(bin(t_in))), left to right.
+    fn tft_fl(&self, c: usize, t_in: f64) -> f64 {
+        let a = t_in + self.free[c] + self.d(c, bin_fl(t_in));
+        self.open_fl(c, a)
+    }
+    fn through_fl(&self, c: usize, t: f64) -> f64 {
+        let t_in = self.open_fl(c, t);
+        self.tft_fl(c, t_in)
+    }
+    /// q10_tdsp.rs `replay_path` arithmetic (without the path checks).
+    fn replay_fl(&self, p: &[usize], t0: f64) -> f64 {
+        let mut t = t0;
+        for &c in p {
+            t = self.through_fl(c, t);
+        }
+        (t - t0).max(0.0)
+    }
+    fn open_ex(&self, c: usize, t: Dy) -> Dy {
+        for &(a, b) in &self.clo[c] {
+            if Dy::from_f64(a) <= t && t < Dy::from_f64(b) {
+                return Dy::from_f64(b);
+            }
+        }
+        t
+    }
+    fn through_ex(&self, c: usize, t: Dy) -> Dy {
+        let t_in = self.open_ex(c, t);
+        let a = t_in.add(Dy::from_f64(self.free[c])).add(Dy::from_f64(self.d(c, t_in.bin())));
+        self.open_ex(c, a)
+    }
+    fn replay_ex(&self, p: &[usize], t0: f64) -> Dy {
+        let mut t = Dy::from_f64(t0);
+        for &c in p {
+            t = self.through_ex(c, t);
+        }
+        t.sub(Dy::from_f64(t0))
+    }
+    /// q10_tdsp.rs `reverse_h_free_with_next`: reverse Dijkstra on free times, keyed by f64 bits.
+    fn h_free(&self, target: usize) -> Vec<f64> {
+        let n = self.n();
+        let mut rev = vec![vec![]; n];
+        for u in 0..n {
+            for &v in &self.succ[u] {
+                rev[v].push(u);
+            }
+        }
+        let mut h = vec![f64::INFINITY; n];
+        let mut hp = BinaryHeap::new();
+        h[target] = 0.0;
+        hp.push(Reverse((0.0f64.to_bits(), target)));
+        while let Some(Reverse((bits, v))) = hp.pop() {
+            let dv = f64::from_bits(bits);
+            if dv > h[v] {
+                continue;
+            }
+            let step = self.free[v] + dv;
+            for &u in &rev[v] {
+                if step < h[u] {
+                    h[u] = step;
+                    hp.push(Reverse((step.to_bits(), u)));
+                }
+            }
+        }
+        h
+    }
+    /// q10_tdsp.rs FIFO test + suffix-minimum envelope rows (from_expost).
+    fn env_row(&self, c: usize) -> Option<Vec<f64>> {
+        if self.delay[c].is_empty() {
+            return None;
+        }
+        let mut non_fifo = false;
+        for b in 1..N_BINS {
+            if self.d(c, b - 1) > self.d(c, b) {
+                let tb = b as f64 * BIN_W;
+                let tl = f64::from_bits(tb.to_bits() - 1);
+                if self.tft_fl(c, tl) > self.tft_fl(c, tb) {
+                    non_fifo = true;
+                    break;
+                }
+            }
+        }
+        if !non_fifo {
+            return None;
+        }
+        let mut suf = vec![f64::INFINITY; N_BINS];
+        let mut run = f64::INFINITY;
+        for b in (0..N_BINS).rev() {
+            let v = self.tft_fl(c, b as f64 * BIN_W);
+            if v < run {
+                run = v;
+            }
+            suf[b] = run;
+        }
+        Some(suf)
+    }
+    /// q10_tdsp.rs `through_env` (v1.5.1).
+    fn through_env_v151(&self, c: usize, t: f64, env: &Option<Vec<f64>>) -> f64 {
+        let t_in = self.open_fl(c, t);
+        let cur = self.tft_fl(c, t_in);
+        let suf = match env {
+            None => return cur,
+            Some(s) => s,
+        };
+        let b_lo = bin_fl(t_in);
+        let b_hi = bin_fl(next_up_nonneg(t_in));
+        let mut lb = cur;
+        if b_lo + 1 < N_BINS {
+            lb = lb.min(suf[b_lo + 1]);
+        }
+        if b_hi < N_BINS && b_hi > b_lo {
+            lb = lb.min(suf[b_hi]);
+        }
+        next_down_pos(lb)
+    }
+}
+
+fn next_down_pos(x: f64) -> f64 {
+    if x.is_finite() && x > 0.0 { f64::from_bits(x.to_bits() - 1) } else { x }
+}
+fn next_up_nonneg(x: f64) -> f64 {
+    if x.is_finite() && x >= 0.0 { f64::from_bits(x.to_bits() + 1) } else { x }
+}
+fn ulp_at(x: f64) -> f64 {
+    f64::from_bits(x.to_bits() + 1) - x
+}
+
+/// The frozen witness of docs/qim/q13_route_certification_20261215/metroflow_boundary.rs.
+fn witness() -> (G, f64, usize) {
+    let target = 107usize;
+    let mut g = G::new(108);
+    g.succ[0] = vec![1, 2];
+    g.succ[1] = vec![3];
+    g.succ[2] = vec![3];
+    g.succ[3] = vec![4, 5];
+    g.succ[4] = vec![6];
+    g.succ[5] = vec![6];
+    for i in 6..target {
+        g.succ[i] = vec![i + 1];
+    }
+    let mut free = vec![1.0, 1.0, 2.0, 1.0, 1.0, 2.0];
+    free.extend([0.1; 100]);
+    free.extend([59.5, 1.0]);
+    g.free = free;
+    let penalty = 2.0 + 6.0 * (39600.0f64.next_up() - 39600.0);
+    g.delay[106].insert(658, penalty);
+    g.delay[107].insert(660, 54.0);
+    (g, f64::from_bits(4675665019499708430), target)
+}
+fn witness_path(a: usize, b: usize) -> Vec<usize> {
+    let mut p = vec![0, a, 3, b];
+    p.extend(6..=107);
+    p
+}
+
+struct Rng(u64);
+impl Rng {
+    fn next(&mut self) -> u64 {
+        self.0 ^= self.0 << 13;
+        self.0 ^= self.0 >> 7;
+        self.0 ^= self.0 << 17;
+        self.0
+    }
+    fn unif(&mut self) -> f64 {
+        (self.next() >> 11) as f64 / (1u64 << 53) as f64
+    }
+}
+
+fn r01() {
+    println!("R01 cost definition checks");
+    // 1. witness replica vs the B01 product output (strings printed by the product test)
+    let (g, t0, _) = witness();
+    let expected = [
+        ((1, 4), "39600.00000000000000000", "130.49999999989813659"),
+        ((1, 5), "39601.00000000000000000", "131.49999999989813659"),
+        ((2, 4), "39601.00000000000000000", "131.49999999989813659"),
+        ((2, 5), "39599.99999999995634425", "76.49999999985448085"),
+    ];
+    let mut all_match = true;
+    for ((a, b), e_entry, e_cost) in expected {
+        let p = witness_path(a, b);
+        let mut t = t0;
+        for &c in &p[..p.len() - 1] {
+            t = g.through_fl(c, t);
+        }
+        let entry = t;
+        let cost = g.replay_fl(&p, t0);
+        let m = format!("{entry:.17}") == e_entry && format!("{cost:.17}") == e_cost;
+        all_match &= m;
+        let ex = g.replay_ex(&p, t0);
+        let mut te = Dy::from_f64(t0);
+        for &c in &p[..p.len() - 1] {
+            te = g.through_ex(c, te);
+        }
+        println!(
+            "witness ({a},{b}) fl_entry={entry:.17} bin={} fl_cost={cost:.17} bits={} matches_product={m} | exact_entry={} bin={} exact_cost={}",
+            bin_fl(entry), cost.to_bits(), te.dec(20), te.bin(), ex.dec(20)
+        );
+    }
+    println!("witness_replica_matches_product_bits={all_match}");
+    // 2. bin index exactness at every boundary and on random times
+    let mut bad = 0;
+    for k in 1..=2000u32 {
+        let tb = 60.0 * k as f64;
+        let tl = f64::from_bits(tb.to_bits() - 1);
+        for &t in &[tb, tl] {
+            if bin_fl(t) != Dy::from_f64(t).bin() {
+                bad += 1;
+            }
+        }
+    }
+    let mut r = Rng(0x9e3779b97f4a7c15);
+    let mut bad_rand = 0;
+    let n_rand = 2_000_000;
+    for _ in 0..n_rand {
+        let t = r.unif() * 200_000.0;
+        if bin_fl(t) != Dy::from_f64(t).bin() {
+            bad_rand += 1;
+        }
+    }
+    println!("bin_exactness boundary_points=4000 mismatches={bad} random_points={n_rand} mismatches={bad_rand}");
+    // 3. ExPostGraph::through closure arithmetic t + (x - t) versus open_exact's x
+    let mut r = Rng(0x243f6a8885a308d3);
+    let mut diff = 0;
+    let mut shown = 0;
+    let n_cl = 2_000_000;
+    for _ in 0..n_cl {
+        let x = (r.unif() * 86_400.0).max(1.0);
+        let t = r.unif() * x;
+        if t >= x {
+            continue;
+        }
+        let alt = t + (x - t);
+        if alt != x {
+            diff += 1;
+            if shown < 3 {
+                shown += 1;
+                println!(
+                    "closure_formula_example t={t:e} (bits {}) closure_end={x:.17} t+(x-t)={alt:.17} ulps_off={}",
+                    t.to_bits(), (alt.to_bits() as i64 - x.to_bits() as i64)
+                );
+            }
+        }
+    }
+    println!("closure_formula_divergence samples={n_cl} differing={diff}");
+    // 4. edge cases of the replay arithmetic
+    println!("edge nan_minus_t0_max0={} inf_minus_inf_max0={} (replay_path returns this as cost)", (f64::NAN - 1.0).max(0.0), (f64::INFINITY - f64::INFINITY).max(0.0));
+    let mut g2 = G::new(2);
+    g2.succ[0] = vec![1];
+    g2.free = vec![2.0, 3.0];
+    println!("edge start_eq_target cost={} (through(start,t0)-t0, positive)", g2.replay_fl(&[0], 100.0));
+    g2.delay[1].insert(1439, 5.0);
+    println!("edge post_horizon bin(90000)={} delay_used={} cost={}", bin_fl(90000.0), g2.d(1, bin_fl(90000.0)), g2.replay_fl(&[0, 1], 89990.0));
+    let mut g3 = G::new(1);
+    g3.free = vec![1.0];
+    g3.clo[0] = vec![(10.0, 30.0)]; // merged form of [10,20) and [20,30)
+    println!("edge adjacent_closures_merged entry_at_15 exit={}", g3.through_fl(0, 15.0));
+}
+
+fn r02() {
+    println!("R02 boundary and accumulated error");
+    let (g, t0, target) = witness();
+    let u_ulp = ulp_at(39600.0f64.next_down());
+    println!("ulp_below_39600={u_ulp:e} (2^-37={:e})", 2f64.powi(-37));
+    // forward trace of the optimal path (2,5) and of (1,4)
+    for (a, b) in [(2usize, 5usize), (1, 4)] {
+        let p = witness_path(a, b);
+        let mut t = t0;
+        let mut te = Dy::from_f64(t0);
+        let mut drift_at_106 = String::new();
+        for (i, &c) in p.iter().enumerate() {
+            if c == 106 {
+                drift_at_106 = format!(
+                    "entry106_fl={t:.17} exact={} bin_fl={} bin_ex={} fl_minus_exact_ulps={:.3}",
+                    te.dec(17), bin_fl(t), te.bin(),
+                    (Dy::from_f64(t).sub(te)).0 as f64 / (Dy::from_f64(u_ulp)).0 as f64
+                );
+            }
+            t = g.through_fl(c, t);
+            te = g.through_ex(c, te);
+            let _ = i;
+        }
+        println!("path ({a},{b}) {drift_at_106}");
+    }
+    // v1.5.1 admissible_f on every prefix of the optimal path (2,5)
+    let h = g.h_free(target);
+    let env = g.env_row(target);
+    let tgt_free = g.free[target];
+    let u_inc = 130.49999999989814f64; // incumbent returned by v1.5.1
+    let p = witness_path(2, 5);
+    let mut t = t0;
+    let mut first_pruned = None;
+    for (k, &u) in p.iter().enumerate() {
+        t = g.through_fl(u, t); // exit time of u
+        if u == target {
+            break;
+        }
+        let gcost = (t - t0).max(0.0);
+        let f_free = next_down_pos(gcost + h[u]);
+        let pre = (h[u] - tgt_free).max(0.0);
+        let t_in_lb = next_down_pos(t + pre);
+        let exit_lb = g.through_env_v151(target, t_in_lb, &env);
+        let f_tgt = next_down_pos((exit_lb - t0).max(0.0));
+        let f = f_free.max(f_tgt);
+        if first_pruned.is_none() && f >= u_inc {
+            first_pruned = Some(k);
+        }
+        if k < 6 || u == 105 || u == 106 || (f >= u_inc && first_pruned == Some(k)) {
+            println!(
+                "prefix k={k} cell={u} exit={t:.17} f_free={f_free:.11} t_in_lb={t_in_lb:.17} bin={} f_tgt={f_tgt:.11} pruned_vs_U={}",
+                bin_fl(t_in_lb), f >= u_inc
+            );
+        }
+    }
+    println!("first_pruned_prefix_index={first_pruned:?} (cell {:?})", first_pruned.map(|k| p[k]));
+    // true target entry versus the bound computed at cell 5
+    let mut t5 = t0;
+    for &c in &p[..4] {
+        t5 = g.through_fl(c, t5);
+    }
+    let lb = t5 + (h[5] - tgt_free);
+    let mut entry = t0;
+    for &c in &p[..p.len() - 1] {
+        entry = g.through_fl(c, entry);
+    }
+    println!(
+        "at_cell5 t_u={t5:.17} pre_tgt={:.17} t_u+pre={lb:.17} next_down={:.17} true_entry={entry:.17} gap_ulps={}",
+        h[5] - tgt_free, next_down_pos(lb), lb.to_bits() as i64 - entry.to_bits() as i64
+    );
+    // 59 -> 60 inversion: 600 sequential additions of 0.1 from t=0
+    let mut s = 0.0f64;
+    let mut se = Dy(0);
+    for _ in 0..600 {
+        s += 0.1;
+        se = se.add(Dy::from_f64(0.1));
+    }
+    println!("inversion_59_60 fl_sum={s:.17} bin_fl={} exact_sum={} bin_ex={}", bin_fl(s), se.dec(20), se.bin());
+    // 100 -> 0 -> 100: interior minimum that an endpoint-only rule misses
+    let mut g4 = G::new(1);
+    g4.free = vec![1.0];
+    g4.delay[0].insert(9, 100.0);
+    g4.delay[0].insert(11, 100.0);
+    let a_x = g4.tft_fl(0, 550.0); // query in bin 9
+    let interior = g4.tft_fl(0, 600.0); // first value of bin 10
+    let end_only = a_x.min(g4.tft_fl(0, 660.0)); // query point and the next-bin endpoint only
+    let mut suffix = f64::INFINITY;
+    for b in 10..N_BINS {
+        suffix = suffix.min(g4.tft_fl(0, b as f64 * BIN_W));
+    }
+    let true_env = a_x.min(suffix);
+    println!("delay_100_0_100 A(550)={a_x} A(600)={interior} endpoint_only_bound={end_only} suffix_min_bound={true_env} endpoint_rule_misses={}", end_only > true_env);
+}
+
+fn main() {
+    let arg = std::env::args().nth(1).unwrap_or_default();
+    match arg.as_str() {
+        "r01" => r01(),
+        "r02" => r02(),
+        _ => {
+            eprintln!("usage: q13_lab r01|r02");
+            std::process::exit(2);
+        }
+    }
+}
