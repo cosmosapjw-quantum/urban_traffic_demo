@@ -1,0 +1,101 @@
+{
+ "schema": "metroflow.q11.rc_receipt.v1",
+ "node": "Q11-RC",
+ "title": "v1.5.1 first production release candidate (Q10 RC + Q11 test fix, CI, records)",
+ "status": "RC_READY_AWAITING_AUTHORIZATION",
+ "target_version": "1.5.1",
+ "tag_candidate": "v1.5.1",
+ "code_commit_verified_by_ci": "962f238f03d37b9c1239ae517e1623e5394cb4ad",
+ "records_commit": "96cf855e8f5270d511ef6ded4a9cef467f220f53",
+ "supersedes_rc": "523d4a6cb606a26c62980e66d5b5d7096e9de5e4",
+ "product_code_diff_vs_superseded_rc": [
+  "crates/metroflow-control/tests/cli.rs"
+ ],
+ "product_ci": {
+  "workflow": ".github/workflows/product-ci.yml",
+  "run_id": 49447756884,
+  "event": "pull_request",
+  "head_sha": "962f238f03d37b9c1239ae517e1623e5394cb4ad",
+  "conclusion": "success",
+  "jobs": {
+   "rust workspace tests": "success",
+   "python frontend tests": "success",
+   "ci gate": "success"
+  }
+ },
+ "local_release_profile_workspace_suite": {
+  "command": "research-storage cargo test --release --workspace --locked --offline --no-fail-fast",
+  "toolchain": "rustc 1.100.1",
+  "passed": 1332,
+  "failed": 0,
+  "ignored": 22,
+  "test_binaries": 193,
+  "log_sha256": "dd41338f8cc18046f9c3cda67fc8ed86deed9dfed835195654c5a9616203f934"
+ },
+ "local_frontend_suite": {
+  "tests": 44,
+  "skipped": 3,
+  "failed": 0,
+  "native_binary": "METROFLOW_NATIVE_BIN_DIR"
+ },
+ "release_gate_require_approved": {
+  "gate_passed": true,
+  "version": "1.5.1",
+  "production_release_status": "APPROVED",
+  "release_accepted": true,
+  "require_approved": true,
+  "q10_sha256sums_entries_verified": 41,
+  "core_evidence_verified": 22,
+  "witnesses_verified": 5,
+  "blockers_verified": 9
+ },
+ "plan_validate": {
+  "plan_id": "METROFLOW-QIM-KW-PRIMARY",
+  "version": "1.5.1",
+  "production_release_status": "APPROVED",
+  "release_accepted": true,
+  "original_v03": "SUPERSEDED_HISTORICAL_BLOCKED"
+ },
+ "plan_json_sha256": "59f5a367f39e20cd92943dfa41b1025b6b31701ecf2d23a06696d8f45af656e8",
+ "q10_sha256sums_sha256": "de35daeb832b5cf4207e775eefaf1a6b863cbd68436bd2ecb8f96635a5475e60",
+ "doc_checks": [
+  "q06_check_docs OK: 364 assertions passed; docs+ssot=123185 <= code=349153 (ratio=0.353); generator_sha256=OK (git_diff=True); PLAN.json(v1.5.1)=FAILED/approved",
+  "q08_validate_design_package OK: 66 assertions passed across 7 JSON files (58299 <= 64000 B); blockers=8/8, ugds=4, dag_stages=11 acyclic",
+  "q11_check_release_docs OK: 58 doc assertions against committed records"
+ ],
+ "synchronized_documents_sha256": {
+  "README.md": "afcb051b1eb04842516dd010489c9aec38e5a2eef70e60c5c8d90f8218d43665",
+  "docs/qim/RESEARCH_SSOT_KO.md": "bf112fbc17ff8aa13e04f2af7fb751257e4a569a6b7b2667c0a4b277ad5ad3f8",
+  "docs/research/CITY_MORPHOLOGY_20261207.md": "789b8992757c638e97306b865e9eed84bf616301555f02611343546493f1d6a3",
+  "docs/qim/q11_first_production_release_20261215/PREREGISTRATION.md": "d4de3bdc07ae1741e5afc1a55e3d92c6cd82adb3c318cc3f55080404836ddc64",
+  "docs/qim/q11_first_production_release_20261215/RELEASE_NOTES_v1.5.1_KO.md": "6da391c7d459ef1ec31ea9e9c7639a5419cb3a43fa4d9483ec0603e83a2fa79d",
+  ".github/workflows/product-ci.yml": "2aaa8776ea585d8e279fc3625df2e1e4881d58c2655d43022d83105d46da9022",
+  "tools/research/q11_check_release_docs.py": "a7d9af7ae1170dd18919e2f899439f237c5c29ccc879fe7c7aa1654c84b1a3fc"
+ },
+ "withdrawn_v22_attempt": {
+  "status": "WITHDRAWN_FAILED_PREREGISTERED_CRITERIA",
+  "receipt_sha256": "95a0fa5ee517c72b2162bc5a53eff68d7d4958a4ea180aa2bf30fd7b41c19d2d",
+  "loto_sha256": "70c39bfba98a1ab2fe81b47a893f5d4e8ce779f2c004b81412a7896e73a97785",
+  "sweep_sha256": "55b2e9cb93a4d2b0b5c8c845fdfc9dd9b2c008e5a013256f0cc667d1a64f1d9a"
+ },
+ "release_binaries_identical_to_q10_staged_cli_archive": {
+  "q10_cli_archive_sha256": "86877ae6410dd0422c6b089501da9e107f7ec2e3caa1ec0462b566a1851d5d56",
+  "binaries": {
+   "metroflow": "25d86317948d054eba89fd06e5a83bab159dbe178bdeedc9427315c4198b1f3d",
+   "metroflow-morph-city": "ba091d542baf45572c51116163f40c90eb7ba1a3555d083d4e504fb7a47a1f06",
+   "metroflow-q08-validate-design": "c94c0d50658cdbc2f00080bb4f85cd5abdd5369d999bcbd32b48d85146d90a74",
+   "metroflow-q10-release-gate": "29efd740bb3a20a2d6b9c4a95e7dc97f28a0c1224d9a4a82f87ab84fe1866817",
+   "metroflow-qim-luti-step": "0204cede6803b0867eb48a0bd07fa132ed008004f9dbaa90d6628071c655bc3d",
+   "metroflow-qim-run": "cc2f2431a151a8a6f1b6e1c4ef224ee0f273b6a73de14bfdc8856639c7ea0aa0"
+  },
+  "rebuilt_from": "release-profile workspace test build of 99d105ac + cli.rs fix (src identical to 962f238f)",
+  "all_identical": true
+ },
+ "operator_actions_not_taken": [
+  "merge PR #42",
+  "tag v1.5.1",
+  "GitHub Release v1.5.1",
+  "move or delete tag v1.5.0"
+ ],
+ "non_self_referential_seal_note": "The final RC commit (records_commit plus this receipt) and its CI run are sealed outside the tracked tree."
+}
