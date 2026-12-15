@@ -1375,6 +1375,99 @@ fn r06() {
     println!("r06 zero_progress_cycle start=100000 after_two_cells={t1} state_repeats={}", t1 == 1.0e5);
 }
 
+// ---------- R07: regret intervals, aggregation and censoring ----------
+/// q10_theory.rs `trip_regret_interval` arithmetic (finite inputs).
+fn regret_v151(c_lo: f64, c_hi: f64, l: f64, u: f64) -> (f64, f64) {
+    let lo_raw = (c_lo - u).max(0.0);
+    let hi_raw = (c_hi - l).max(0.0);
+    let lo = if lo_raw > 0.0 { f64::from_bits(lo_raw.to_bits() - 1) } else { 0.0 };
+    let hi = if hi_raw > 0.0 { f64::from_bits(hi_raw.to_bits() + 1) } else { 0.0 };
+    (lo, hi)
+}
+
+/// q10_theory.rs `outward_mean_regret` arithmetic on (lo, hi) rows in the given order.
+fn mean_v151(rows: &[(f64, f64)]) -> (f64, f64) {
+    let (mut s_lo, mut s_hi) = (0.0f64, 0.0f64);
+    for &(a, b) in rows {
+        s_lo += a;
+        s_hi += b;
+    }
+    let n = rows.len() as f64;
+    let m_lo = (s_lo * (n * f64::EPSILON)).max(0.0);
+    let m_hi = (s_hi * (n * f64::EPSILON)).max(0.0);
+    let lo = ((s_lo - m_lo) / n).max(0.0);
+    let hi = (s_hi + m_hi) / n;
+    let lo = if lo > 0.0 { f64::from_bits(lo.to_bits() - 1) } else { 0.0 };
+    let hi = if hi > 0.0 { f64::from_bits(hi.to_bits() + 1) } else { 0.0 };
+    (lo, hi)
+}
+
+fn r07() {
+    let mut r = Rng(0x8cb92ba72f3d8dd7);
+    // (a) single-trip regret interval contains the exact regret [C - b*]+
+    let (mut n_a, mut bad_a) = (0u64, 0u64);
+    for _ in 0..2_000_000 {
+        let b = r.unif() * 3000.0;
+        let l = b - r.unif() * if r.next() % 3 == 0 { 0.0 } else { 50.0 };
+        let u = b + r.unif() * if r.next() % 3 == 0 { 0.0 } else { 50.0 };
+        let c = (b + (r.unif() - 0.3) * 4000.0).max(0.0);
+        let (lo, hi) = regret_v151(c, c, l.max(0.0), u);
+        let ex = Dy::from_f64(c).sub(Dy::from_f64(b));
+        let ex = if ex.0 < 0 { Dy(0) } else { ex };
+        n_a += 1;
+        if Dy::from_f64(lo) > ex || Dy::from_f64(hi) < ex {
+            bad_a += 1;
+        }
+    }
+    println!("r07 trip_interval samples={n_a} exact_regret_outside={bad_a}");
+    // (b) mean interval contains the exact mean for any summation order
+    let (mut n_b, mut bad_b, mut perm_changes) = (0u64, 0u64, 0u64);
+    for _ in 0..200 {
+        let n = 1 + (r.next() % 30_000) as usize;
+        let mut rows: Vec<(f64, f64)> = (0..n)
+            .map(|_| {
+                let lo = if r.next() % 4 == 0 { 0.0 } else { r.unif() * 5000.0 };
+                (lo, lo + r.unif() * if r.next() % 5 == 0 { 0.0 } else { 300.0 })
+            })
+            .collect();
+        let (sl, sh) = rows.iter().fold((Dy(0), Dy(0)), |(a, b), &(x, y)| (a.add(Dy::from_f64(x)), b.add(Dy::from_f64(y))));
+        let (lo1, hi1) = mean_v151(&rows);
+        // exact mean comparisons: lo1 * n <= sum_lo and hi1 * n >= sum_hi (exact products via repeated addition is too slow; use i128 multiply)
+        let nn = n as i128;
+        let ok1 = Dy::from_f64(lo1).0 * nn <= sl.0 && Dy::from_f64(hi1).0 * nn >= sh.0;
+        // reverse and shuffle the order
+        rows.reverse();
+        for i in (1..rows.len()).rev() {
+            let j = (r.next() % (i as u64 + 1)) as usize;
+            rows.swap(i, j);
+        }
+        let (lo2, hi2) = mean_v151(&rows);
+        let ok2 = Dy::from_f64(lo2).0 * nn <= sl.0 && Dy::from_f64(hi2).0 * nn >= sh.0;
+        n_b += 2;
+        if !ok1 {
+            bad_b += 1;
+        }
+        if !ok2 {
+            bad_b += 1;
+        }
+        if lo1 != lo2 || hi1 != hi2 {
+            perm_changes += 1;
+        }
+    }
+    println!("r07 mean_interval samples={n_b} exact_mean_outside={bad_b} order_changed_bounds={perm_changes}/200 (containment is what must hold)");
+    // (c) censoring: the capped realized cost understates the true cost, so [C_capped - L]+ is not an upper bound
+    let offer = 80_000.0;
+    let capped = 86_400.0 - offer;
+    let true_exit = 91_250.0;
+    let true_cost = true_exit - offer;
+    let (l, u) = (900.0, 1_000.0);
+    let (lo, hi) = regret_v151(capped, capped, l, u);
+    println!(
+        "r07 censored_example offer={offer} capped_cost={capped} true_cost={true_cost} reported=[{lo},{hi}] true_regret_range=[{},{}] upper_violated={}",
+        true_cost - u, true_cost - l, true_cost - l > hi
+    );
+}
+
 fn main() {
     let arg = std::env::args().nth(1).unwrap_or_default();
     match arg.as_str() {
@@ -1384,8 +1477,9 @@ fn main() {
         "r04" => r03_r04("r04"),
         "r05" => r05(),
         "r06" => r06(),
+        "r07" => r07(),
         _ => {
-            eprintln!("usage: q13_lab r01|r02|r03 [N]|r04 [N]|r05 [N]|r06 [N]");
+            eprintln!("usage: q13_lab r01|r02|r03 [N]|r04 [N]|r05 [N]|r06 [N]|r07");
             std::process::exit(2);
         }
     }
