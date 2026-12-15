@@ -1660,3 +1660,24 @@ differs from `37ef5a76`.
    PR #23 on `main`, which holds no Q09 or Q10 file and no `docs/qim/PLAN.json`. The Q09 release
    state is `46287c81` (2026-12-14 07:32; `PLAN.json` = `PLAN_1_5_0.json`, `64da13b0...`). The
    tag is left as it is. A rollback to the Q09 release means `46287c81`, not the tag.
+8. **Corrections after the independent review of the release candidate (2026-12-15).**
+   (a) Item 2 compared unpaired family medians, and in mixed the two builds hold different city
+   sets (33 and 35 cities). The paired (town, seed) changes of the 50% elongation level in the
+   same record (`paired_against_base`: median ratio, pairs lower/higher) are compact 0.991
+   (36/16), fine-grain 0.995 (31/17), estates 1.002 (15/19), gridiron 1.030 (7/41) and mixed
+   0.997 (20/12). Only gridiron shows a clear rise; the statement that `18ff0987` raised the
+   level in estates is withdrawn. (b) The held-out `block_face_m2` ratio has no sign: it is
+   the median distance between the log block-area quantiles of each generated city and its
+   held-out town, over the median distance of the held-out towns from the barycentre of the
+   other towns. Items 3 and 5 show that v2.1 is farther from the towns than v2.0 in its
+   block-area distribution; they do not show whether its blocks are larger or smaller. The
+   phrase "block areas larger than the held-out towns" in item 5, and the same claim in the Q11
+   SSOT entry, the README line and the v1.5.1 release notes, is withdrawn; no committed v2.1
+   record compares block sizes with a sign. (c) `effective_area_debias_factor` (1.94-2.592) is
+   the family geometric mean of per-town factors, each clamped to [0.85, 2.95] (to 3.20 where
+   the open deficit is at least 0.20). (d) The identity of item 1 holds by construction (the
+   three factors telescope); it shows that the split is exact. That the factors are generator
+   choices rests on their definitions, not on the identity. (e) "`crates/` equals `37ef5a76`"
+   in the SSOT Q11 entry holds at `99d105ac`; at the release candidate
+   `crates/metroflow-control/tests/cli.rs` differs (item 6). (f) The archival `ci.yml` also had
+   a job named `ci gate`; it is renamed so that only the product CI reports that check.
