@@ -840,6 +840,290 @@ fn r04_extra() {
     println!("r04 delta_used={delta:e} (ulp(2*Tmax), Tmax={tmax:.6})");
 }
 
+// ---------- R05: backward pruning and the other pruning premises ----------
+const NEG: f64 = f64::NEG_INFINITY;
+
+/// q10_tdsp.rs `backward_latest_entry` (v1.5.1).
+fn ble_v151(g: &G, w: usize, t_cap: f64, t_min: f64) -> f64 {
+    if !t_cap.is_finite() {
+        return f64::INFINITY;
+    }
+    let free = g.free[w];
+    let max_possible = t_cap - free;
+    let t_in_min = g.open_fl(w, t_min);
+    if max_possible < t_in_min {
+        return NEG;
+    }
+    let b_top = bin_fl(max_possible);
+    let b_min = bin_fl(t_in_min);
+    if g.delay[w].is_empty() {
+        if g.tft_fl(w, t_in_min) > t_cap {
+            return NEG;
+        }
+        return next_up_nonneg(next_up_nonneg(max_possible));
+    }
+    let mut b = b_top;
+    loop {
+        let probe = (b as f64 * BIN_W).max(t_in_min);
+        if g.tft_fl(w, probe) <= t_cap {
+            let raw_hi = t_cap - free - g.d(w, b);
+            let bin_upper = if b + 1 < N_BINS { (b + 1) as f64 * BIN_W } else { f64::INFINITY };
+            let hi = raw_hi.min(bin_upper);
+            if hi >= t_in_min {
+                return next_up_nonneg(next_up_nonneg(hi));
+            }
+        }
+        if b == b_min {
+            break;
+        }
+        b -= 1;
+    }
+    NEG
+}
+
+/// Exact supremum of feasible entry times: the largest representable t_in >= open(t_min)
+/// with A0_w(t_in) <= t_cap, found per bin by bisection on the (monotone) bit pattern.
+fn sup_entry_exact(g: &G, w: usize, t_cap: f64, t_min: f64) -> f64 {
+    let t_in_min = g.open_fl(w, t_min);
+    if !t_cap.is_finite() || t_cap < t_in_min {
+        return NEG;
+    }
+    let b_top = bin_fl(t_cap);
+    let b_min = bin_fl(t_in_min);
+    let mut b = b_top;
+    loop {
+        let lo = (b as f64 * BIN_W).max(t_in_min);
+        let hi_ex = if b + 1 < N_BINS { (b + 1) as f64 * BIN_W } else { t_cap.next_up() };
+        if lo < hi_ex && g.tft_fl(w, lo) <= t_cap {
+            let (mut a, mut z) = (lo.to_bits(), hi_ex.next_down().to_bits());
+            while a < z {
+                let m = a + (z - a + 1) / 2;
+                if g.tft_fl(w, f64::from_bits(m)) <= t_cap { a = m } else { z = m - 1 }
+            }
+            return f64::from_bits(a);
+        }
+        if b == b_min {
+            break;
+        }
+        b -= 1;
+    }
+    NEG
+}
+
+/// Largest T with fl(T - t0) <= u (bisection on bits; the predicate is monotone in T).
+fn cap_exact(t0: f64, u: f64) -> f64 {
+    let (mut a, mut z) = (t0.to_bits(), (4.0 * (t0 + u) + 1.0).to_bits());
+    while a < z {
+        let m = a + (z - a + 1) / 2;
+        if (f64::from_bits(m) - t0) <= u { a = m } else { z = m - 1 }
+    }
+    f64::from_bits(a)
+}
+
+/// q10_tdsp.rs `backward_prune` with a pluggable per-cell inverse; returns latest exit per cell.
+fn bprune(g: &G, target: usize, cap_hi: f64, t_min: f64, inv: &dyn Fn(&G, usize, f64, f64) -> f64) -> Vec<f64> {
+    let n = g.n();
+    let mut latest = vec![NEG; n];
+    let lat_tgt = inv(g, target, cap_hi, t_min);
+    if !lat_tgt.is_finite() || lat_tgt < t_min {
+        return latest;
+    }
+    let mut rev = vec![vec![]; n];
+    for u in 0..n {
+        for &v in &g.succ[u] {
+            rev[v].push(u);
+        }
+    }
+    let h = g.h_free(target);
+    latest[target] = cap_hi;
+    let mut hp = BinaryHeap::new();
+    hp.push((cap_hi.to_bits(), target));
+    while let Some((bits, v)) = hp.pop() {
+        let lv = f64::from_bits(bits);
+        if lv < latest[v] {
+            continue;
+        }
+        let entry_v = inv(g, v, lv, t_min);
+        if !entry_v.is_finite() || entry_v < t_min {
+            continue;
+        }
+        for &u in &rev[v] {
+            if !h[u].is_finite() {
+                continue;
+            }
+            if entry_v > latest[u] {
+                latest[u] = entry_v;
+                hp.push((entry_v.to_bits(), u));
+            }
+        }
+    }
+    latest
+}
+
+fn r05() {
+    let n_inst: u64 = std::env::args().nth(2).and_then(|s| s.parse().ok()).unwrap_or(3000);
+    // (a) per-cell inverse: v1.5.1 latest entry versus the exact supremum
+    let mut r = Rng(0x94d049bb133111eb);
+    let (mut inv_n, mut inv_unsound, mut inv_max_short) = (0u64, 0u64, 0i64);
+    let mut inv_example = None;
+    for _ in 0..1500 {
+        let inst = random_inst(&mut r);
+        for w in 0..inst.g.n() {
+            for _ in 0..60 {
+                let t_cap = inst.t0 + 1.0 + r.unif() * 150.0;
+                let t_min = inst.t0;
+                let v = ble_v151(&inst.g, w, t_cap, t_min);
+                let s = sup_entry_exact(&inst.g, w, t_cap, t_min);
+                inv_n += 1;
+                if s.is_finite() && (!v.is_finite() || v < s) {
+                    inv_unsound += 1;
+                    let short = if v.is_finite() { s.to_bits() as i64 - v.to_bits() as i64 } else { i64::MAX };
+                    inv_max_short = inv_max_short.max(short);
+                    if inv_example.is_none() {
+                        inv_example = Some(format!("cell={w} free={} cap={t_cap:.17} v151={v:.17} exact_sup={s:.17}", inst.g.free[w]));
+                    }
+                }
+            }
+        }
+    }
+    println!("r05 inverse samples={inv_n} v151_below_exact_sup={inv_unsound} max_shortfall_ulps={inv_max_short}");
+    if let Some(e) = inv_example {
+        println!("r05 inverse_example {e}");
+    }
+    // (a2) adversarial: the cap just above a binade edge, the entry just below it
+    let (mut adv_n, mut adv_bad, mut adv_max) = (0u64, 0u64, 0i64);
+    let mut adv_ex = None;
+    for &edge in &[4096.0f64, 8192.0, 16384.0, 32768.0, 65536.0, 131072.0] {
+        for k in 0..400u64 {
+            let t_cap = f64::from_bits(edge.to_bits() + k * 7 + (r.next() % 7));
+            for _ in 0..40 {
+                let f = 0.05 + r.unif() * 20.0;
+                let d = if r.next() % 2 == 0 { 0.0 } else { r.unif() * 3.0 };
+                let mut g = G::new(1);
+                g.free = vec![f];
+                if d > 0.0 {
+                    let b = bin_fl(t_cap - f - d);
+                    g.delay[0].insert(b, d);
+                }
+                let t_min = (t_cap - f - d - 30.0).max(0.0);
+                let v = ble_v151(&g, 0, t_cap, t_min);
+                let s = sup_entry_exact(&g, 0, t_cap, t_min);
+                adv_n += 1;
+                if s.is_finite() && (!v.is_finite() || v < s) {
+                    adv_bad += 1;
+                    let short = if v.is_finite() { s.to_bits() as i64 - v.to_bits() as i64 } else { i64::MAX };
+                    adv_max = adv_max.max(short);
+                    if adv_ex.is_none() {
+                        adv_ex = Some(format!("cap={t_cap:.17} free={f:.17} delay={d:.17} v151={v:.17} exact_sup={s:.17}"));
+                    }
+                }
+            }
+        }
+    }
+    println!("r05 inverse_binade_edges samples={adv_n} v151_below_exact_sup={adv_bad} max_shortfall_ulps={adv_max}");
+    if let Some(e) = adv_ex {
+        println!("r05 inverse_binade_example {e}");
+    }
+    // (b) cost cap: largest T with fl(T - t0) <= U versus next_up(next_up(fl(t0 + U)))
+    let (mut cap_n, mut cap_bad, mut cap_beyond_fl) = (0u64, 0u64, 0u64);
+    for _ in 0..1_000_000 {
+        let t0 = r.unif() * 90_000.0;
+        let u = r.unif() * if r.next() % 2 == 0 { 200.0 } else { 90_000.0 };
+        let v = next_up_nonneg(next_up_nonneg(t0 + u));
+        let e = cap_exact(t0, u);
+        cap_n += 1;
+        if e > v {
+            cap_bad += 1;
+        }
+        if e > t0 + u {
+            cap_beyond_fl += 1;
+        }
+    }
+    println!("r05 cap samples={cap_n} exact_cap_above_fl(t0+U)={cap_beyond_fl} exact_cap_above_v151_cap={cap_bad}");
+    // (c) optimal-path survival with the runner-up as incumbent, per term
+    let mut r = Rng(0xbf58476d1ce4e5b9);
+    let names = ["v151_f_free", "v151_f_tgt", "v151_backward", "r04_bound", "exact_backward"];
+    let mut cut = [0u64; 5];
+    let mut tested = 0u64;
+    let (wg, wt0, wt) = witness();
+    let witness_inst = Inst { g: wg, t0: wt0, target: wt };
+    let mut per_inst_cut: Vec<[bool; 5]> = Vec::new();
+    for idx in 0..=n_inst {
+        let inst = if idx == 0 { Inst { g: G { succ: witness_inst.g.succ.clone(), free: witness_inst.g.free.clone(), delay: witness_inst.g.delay.clone(), clo: witness_inst.g.clo.clone() }, t0: witness_inst.t0, target: witness_inst.target } } else { random_inst(&mut r) };
+        let paths = enum_simple(&inst, 4000);
+        if paths.len() < 2 {
+            continue;
+        }
+        let t0 = inst.t0;
+        let costs: Vec<f64> = paths.iter().map(|(_, ts)| (ts.last().unwrap() - t0).max(0.0)).collect();
+        let bstar = costs.iter().cloned().fold(f64::INFINITY, f64::min);
+        let runner = costs.iter().cloned().filter(|&c| c > bstar).fold(f64::INFINITY, f64::min);
+        if !runner.is_finite() {
+            continue;
+        }
+        tested += 1;
+        let g = &inst.g;
+        let h = g.h_free(inst.target);
+        let env = g.env_row(inst.target);
+        let tgt_free = g.free[inst.target];
+        let tmax = paths.iter().map(|(_, ts)| *ts.last().unwrap()).fold(0.0f64, f64::max);
+        let delta = ulp_at(2.0 * tmax.max(1.0));
+        let pre_lo = pre_lo_exact(g, inst.target, delta);
+        let suf = suffix_starts(g, inst.target);
+        let lat_v151 = bprune(g, inst.target, next_up_nonneg(next_up_nonneg(t0 + runner)), t0, &ble_v151);
+        let lat_exact = bprune(g, inst.target, cap_exact(t0, runner), t0, &sup_entry_exact);
+        let mut this = [false; 5];
+        for (p, ts) in paths.iter().zip(&costs).filter(|(_, &c)| c == bstar).map(|(pt, _)| (&pt.0, &pt.1)) {
+            for k in 0..p.len() {
+                let (u, tu) = (p[k], ts[k]);
+                let gc = (tu - t0).max(0.0);
+                if tu > lat_v151[u] {
+                    this[2] = true;
+                }
+                if tu > lat_exact[u] {
+                    this[4] = true;
+                }
+                if u == inst.target {
+                    continue;
+                }
+                if next_down_pos(gc + h[u]) >= runner {
+                    this[0] = true;
+                }
+                let pre = (h[u] - tgt_free).max(0.0);
+                if next_down_pos((g.through_env_v151(inst.target, next_down_pos(tu + pre), &env) - t0).max(0.0)) >= runner {
+                    this[1] = true;
+                }
+                if let Some(pl) = pre_lo[u] {
+                    let lo = dy_floor_f64(Dy::from_f64(tu).add(pl));
+                    if gc.max((env_exact_suffix(g, inst.target, lo, &suf) - t0).max(0.0)) >= runner {
+                        this[3] = true;
+                    }
+                }
+            }
+        }
+        if idx == 0 {
+            println!("r05 witness optimum_cut_by {:?}", names.iter().zip(this).filter(|(_, c)| *c).map(|(n, _)| *n).collect::<Vec<_>>());
+        }
+        for i in 0..5 {
+            if this[i] {
+                cut[i] += 1;
+            }
+        }
+        per_inst_cut.push(this);
+    }
+    for i in 0..5 {
+        println!("r05 survival term={} instances_tested={tested} optimum_cut={}", names[i], cut[i]);
+    }
+    let mut failing_combos = Vec::new();
+    for mask in 1u32..32 {
+        if per_inst_cut.iter().any(|c| (0..5).any(|i| mask >> i & 1 == 1 && c[i])) {
+            failing_combos.push(mask);
+        }
+    }
+    println!("r05 combinations=31 failing={} safe_combinations={:?}", failing_combos.len(),
+        (1u32..32).filter(|m| !failing_combos.contains(m)).map(|m| (0..5).filter(|i| m >> i & 1 == 1).map(|i| names[i]).collect::<Vec<_>>()).collect::<Vec<_>>());
+}
+
 fn main() {
     let arg = std::env::args().nth(1).unwrap_or_default();
     match arg.as_str() {
@@ -847,8 +1131,9 @@ fn main() {
         "r02" => r02(),
         "r03" => r03_r04("r03"),
         "r04" => r03_r04("r04"),
+        "r05" => r05(),
         _ => {
-            eprintln!("usage: q13_lab r01|r02|r03 [N]|r04 [N]");
+            eprintln!("usage: q13_lab r01|r02|r03 [N]|r04 [N]|r05 [N]");
             std::process::exit(2);
         }
     }
