@@ -100,3 +100,14 @@ the full-day crossover is recorded in `results/q12_perf_gpu_20261215/lane_qim_86
 `extract_components` is still sequential: its moment sums are integers below 2^53 for sides up to
 2^15, so a parallel reduction would be exact, but the union-find pass and the label order were not
 changed. No change was made inside `qim_step_with_scratch` beyond the sum.
+
+## Full-day QIM crossover (added after the run ended)
+
+The coarse benchmark to 86,400 s, release binary (A) against the Q12 binary (B), ABBAAB in the
+network-less sandbox (`results/q12_perf_gpu_20261215/lane_qim_86400.json`). All six runs end at the state
+digest `db5109aa...` of Q10 C05, and the six day files are identical apart from their timing fields.
+Wall and CPU seconds per slot: A 906.7/794.7, B 613.3/585.3, B 756.3/666.7, A 750.2/685.3, A 590.7/557.3,
+B 491.2/473.4. Medians: wall 750.2 s against 613.3 s, CPU 685.3 s against 585.3 s. B was faster in two of
+the three adjacent A/B pairs and level in the third; the load average moved between about 25 and 43
+during the 70 minutes, so the identity is established and the size of the speed-up is not. For scale,
+Q10 C05 measured 273 s for the same run on an idle machine.
