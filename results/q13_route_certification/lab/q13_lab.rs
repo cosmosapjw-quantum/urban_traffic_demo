@@ -423,14 +423,52 @@ fn r02() {
         "at_cell5 t_u={t5:.17} pre_tgt={:.17} t_u+pre={lb:.17} next_down={:.17} true_entry={entry:.17} gap_ulps={}",
         h[5] - tgt_free, next_down_pos(lb), lb.to_bits() as i64 - entry.to_bits() as i64
     );
-    // 59 -> 60 inversion: 600 sequential additions of 0.1 from t=0
+    // 59 -> 60 inversion: 600 sequential additions of 0.1 from t=0 (no inversion: both bin 1)
     let mut s = 0.0f64;
     let mut se = Dy(0);
     for _ in 0..600 {
         s += 0.1;
         se = se.add(Dy::from_f64(0.1));
     }
-    println!("inversion_59_60 fl_sum={s:.17} bin_fl={} exact_sum={} bin_ex={}", bin_fl(s), se.dec(20), se.bin());
+    println!("no_inversion_600x0.1 fl_sum={s:.17} bin_fl={} exact_sum={} bin_ex={}", bin_fl(s), se.dec(20), se.bin());
+    // search both inversion directions at the 60 s boundary: start near 60 - k f, k sequential additions of f
+    let mut found_down = None;
+    let mut found_up = None;
+    'outer: for &f in &[0.1f64, 0.2, 0.3, 0.7, 1.1, 0.35] {
+        for k in 2..=60usize {
+            let base = 60.0 - k as f64 * f;
+            if base <= 0.0 {
+                continue;
+            }
+            for j in -64i64..=64 {
+                let t0s = f64::from_bits((base.to_bits() as i64 + j) as u64);
+                let mut s = t0s;
+                let mut se = Dy::from_f64(t0s);
+                for _ in 0..k {
+                    s += f;
+                    se = se.add(Dy::from_f64(f));
+                }
+                if bin_fl(s) < se.bin() && found_down.is_none() {
+                    found_down = Some((f, k, t0s, s, se));
+                }
+                if bin_fl(s) > se.bin() && found_up.is_none() {
+                    found_up = Some((f, k, t0s, s, se));
+                }
+                if found_down.is_some() && found_up.is_some() {
+                    break 'outer;
+                }
+            }
+        }
+    }
+    for (name, v) in [("fl_below_exact_above", found_down), ("fl_above_exact_below", found_up)] {
+        match v {
+            Some((f, k, t0s, s, se)) => println!(
+                "inversion_59_60 {name} free={f} k={k} start={t0s:.17} start_bits={} fl_end={s:.17} bin_fl={} exact_end={} bin_ex={}",
+                t0s.to_bits(), bin_fl(s), se.dec(20), se.bin()
+            ),
+            None => println!("inversion_59_60 {name} none_found"),
+        }
+    }
     // 100 -> 0 -> 100: interior minimum that an endpoint-only rule misses
     let mut g4 = G::new(1);
     g4.free = vec![1.0];

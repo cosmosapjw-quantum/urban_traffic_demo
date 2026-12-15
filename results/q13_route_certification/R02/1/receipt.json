@@ -1,0 +1,27 @@
+{
+ "schema": "metroflow.q13.node_receipt.v1",
+ "node": "R02",
+ "attempt": 1,
+ "title": "경계와 누적 오차",
+ "status": "VERIFIED",
+ "executed_at": "2026-12-15T15:52:00+09:00",
+ "source": {"head_before_commit": "43437fae120623075e9454e2219d44b2baa36a7a", "product_formulas_replicated": ["q10_tdsp.rs reverse_h_free_with_next", "q10_tdsp.rs solve_trip_inner admissible_f (f_free, f_tgt)", "q10_tdsp.rs through_env and the env_rows suffix minima"]},
+ "tools": {"rustc": "1.100.1 (20ddd0171 2026-11-25)"},
+ "prior_receipts": [{"path": "results/q13_route_certification/R01/1/receipt.json", "commit": "43437fae120623075e9454e2219d44b2baa36a7a"}],
+ "inputs": [{"path": "results/q13_route_certification/lab/q13_lab.rs", "sha256": "d45127e71b8a9e962a5b9ab2066638ed7af214befb2f389b15231209820bd855"}, {"path": "results/q13_route_certification/B01/1/test_stdout.txt", "sha256": "bb709bded4d9a90c9017518266756ec7f09aa10e4f060572638589fc0fceedd5"}],
+ "command": "rustc --edition=2021 -O -D warnings lab/q13_lab.rs -o q13_lab && ./q13_lab r02",
+ "exit": 0,
+ "propositions": [
+  {"id": "R02.1", "claim": "the v1.5.1 target bound t_u + pre_tgt exceeds the real sequential target entry of the optimal path", "result": "at cell 5: 39600.00000000010186341 vs entry 39599.99999999995634425, 20 ulps (2^-37) above; next_down leaves it in bin 660"},
+  {"id": "R02.2", "claim": "the first pruned prefix of the optimal path", "result": "path (2,5), prefix index 3 (cell 5), f_tgt 130.49999999999 >= U 130.4999999998981"},
+  {"id": "R02.3", "claim": "f_free is not a lower bound of the sequential model either", "result": "cell 5: f_free 76.50000000000 > true cost 76.49999999985448"},
+  {"id": "R02.4", "claim": "the minimum overestimate that moves the optimal entry across 39600", "result": "6 ulps = 4.3655745685e-11 s"},
+  {"id": "R02.5", "claim": "forward accumulation and reverse distance sums err differently", "result": "forward: -20 ulps at cell 106 entry after 100 additions of 0.1; reverse h_free: 69.49999999999967315 vs real 69.50000000000000056"},
+  {"id": "R02.6", "claim": "binary64 and real arithmetic can put an arrival on either side of a 60 s boundary", "result": "59.10000000000000142 + 3x0.3: fl bin 0, real bin 1; 59.79999999999999716 + 2x0.1: fl bin 1, real bin 0"},
+  {"id": "R02.7", "claim": "an endpoint-only envelope misses an interior minimum (delay 100->0->100)", "result": "endpoint rule 651 vs suffix minimum 601; v1.5.1 uses the suffix minimum"}
+ ],
+ "expected_vs_measured": {"first_pruned_cell": {"expected": "a prefix of (2,5) before cell 105", "measured": 5}, "gap_ulps_at_cell5": {"measured": 20}},
+ "outputs": {"R02.md": "see git blob", "lab_r02.out": "23df4cb480c113a75ff9fc98be449cf01c65608c736cdefa4ff6c0841d78bb90"},
+ "rejected": ["any fixed k-ulp guard on t_u + pre_tgt", "real-arithmetic bounds for bin decisions", "tolerance widening to hide the 54 s error"],
+ "unresolved": []
+}
