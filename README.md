@@ -11,6 +11,7 @@ v1.5.1 승인 검증은 `metroflow-q10-release-gate --root . --require-approved`
 새 후보 수용과 제품 release는 별도 판정한다.
 v1.5.1 후보 정비 기록(Q11)은 [과학 정본 Q11](docs/qim/RESEARCH_SSOT_KO.md)과 [형태 기록 §10.19](docs/research/CITY_MORPHOLOGY_20261207.md)에 있다. 생산 생성기 v2.1(`fabric-prod-*`)의 블록은 held-out 도시보다 크며, 사전 등록한 v2.2 교정은 기준 미달로 철회했다. 기존 `v1.5.0` 태그는 Q09 코드가 없는 `01c80b43`을 가리키고, Q09 릴리스 상태는 `46287c81`이다.
 정정: 위 "블록이 held-out 도시보다 크다"는 기록이 뒷받침하지 않아 철회한다. v2.1은 v2.0보다 도시의 블록 면적 분포에서 멀다(부호 없는 거리 비). 블록 크기의 대소는 기록에 없다.
+연구 브랜치 Q12([기록](docs/qim/q12_perf_gpu_20261215/README.md))의 형태 측정 GPU 경로는 선택 사항이다: `cargo build --release -p metroflow-rust --features gpu-cuda`로 빌드하고 `METROFLOW_EDT_BACKEND=cuda`로 켠다. 결과는 CPU와 비트 단위로 같고, 기본값은 CPU다.
 
 [교통 물리와 경로 선택 실험](docs/research/Q08_TRAFFIC_PHYSICS_KO.md) · [실험 결과](results/q08_release_candidate_20261209/s3/)
 

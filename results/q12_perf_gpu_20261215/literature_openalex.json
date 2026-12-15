@@ -1,0 +1,13 @@
+{
+ "schema": "metroflow.q12.literature.v1",
+ "source": "OpenAlex resolve_references and search_works, 2026-12-15",
+ "use": "exact integer squared Euclidean distance transforms on CPU and GPU; an approximate method is excluded because outputs must stay bit-identical",
+ "works": [
+  {"openalex": "W1517229131", "doi": "10.1007/0-306-47025-x_36", "title": "A General Algorithm for Computing Distance Transforms in Linear Time", "authors": "Meijster, Roerdink, Hesselink", "role": "the algorithm of exact_edt_sq_2d (CPU and CUDA)"},
+  {"openalex": "W2134560790", "doi": "10.1109/tpami.2003.1177156", "title": "A linear time algorithm for computing exact Euclidean distance transforms of binary images in arbitrary dimensions", "authors": "Maurer, Qi, Raghavan", "year": 2003, "role": "exact separable alternative"},
+  {"openalex": "W2027917757", "doi": "10.1145/1730804.1730818", "title": "Parallel Banding Algorithm to compute exact distance transform with the GPU", "authors": "Cao, Tang, Anis, Tan", "year": 2010, "role": "exact GPU method; banding not adopted in this first path"},
+  {"openalex": "W2024915064", "doi": "10.1145/1322432.1322434", "title": "2D Euclidean distance transform algorithms: A comparative survey", "authors": "Fabbri, Costa, Torelli, Bruno", "year": 2008, "role": "survey"},
+  {"openalex": "W2061702899", "doi": "10.1145/1111411.1111431", "title": "Jump flooding in GPU with applications to Voronoi diagram and distance transform", "authors": "Rong, Tan", "year": 2006, "role": "excluded: approximate, cannot be bit-identical"}
+ ],
+ "not_found": ["Felzenszwalb and Huttenlocher, Distance Transforms of Sampled Functions (Theory of Computing 2012): no convincing OpenAlex match"]
+}

@@ -1,0 +1,119 @@
+{
+ "schema": "metroflow.q12.autosim_native.v1",
+ "dataset": "mfq",
+ "proofs": {
+  "recurrence": {
+   "outer_network_namespace": "net:[4026533275]",
+   "inner_bwrap": true,
+   "version": "0.1.2",
+   "data_sha256": "4b0d648bcce6a444ee035fa98c5164a0ba508470abb86f6e438ea54e9de1cd69",
+   "agent_sha256": "6136071f0874d16e4fe7df932ad8e2543b551efa529e909eac38a49da55d5bda",
+   "manifest_sha256": "3c1fd9c3fdcfdca7b1b4ef894314fa762c0cbda0b5383ddc6944e45b352735d8",
+   "runtime": {
+    "version": "0.1.2",
+    "reviewed_source": "8f0032876af2f2e016c39d44746590cfbeb2adaa",
+    "lock_sha256": "f1f4650b4d05fc6e4cf370cc9b596938842f7db53cec4734b87206851fab8094",
+    "eval_sha256": "343cb9619e46e3bc6361f6ec89840a765423474d9bfeecbe88bb47f9b58c320a",
+    "cli_sha256": "f80eed63dce9ae121b1f8d4ec31ed321b3bf3b9939623feef0c391c3f634166b"
+   }
+  },
+  "direct": {
+   "outer_network_namespace": "net:[4026533277]",
+   "inner_bwrap": true,
+   "version": "0.1.2",
+   "data_sha256": "4b0d648bcce6a444ee035fa98c5164a0ba508470abb86f6e438ea54e9de1cd69",
+   "agent_sha256": "6136071f0874d16e4fe7df932ad8e2543b551efa529e909eac38a49da55d5bda",
+   "manifest_sha256": "3c1fd9c3fdcfdca7b1b4ef894314fa762c0cbda0b5383ddc6944e45b352735d8",
+   "runtime": {
+    "version": "0.1.2",
+    "reviewed_source": "8f0032876af2f2e016c39d44746590cfbeb2adaa",
+    "lock_sha256": "f1f4650b4d05fc6e4cf370cc9b596938842f7db53cec4734b87206851fab8094",
+    "eval_sha256": "343cb9619e46e3bc6361f6ec89840a765423474d9bfeecbe88bb47f9b58c320a",
+    "cli_sha256": "f80eed63dce9ae121b1f8d4ec31ed321b3bf3b9939623feef0c391c3f634166b"
+   }
+  },
+  "prefix": {
+   "outer_network_namespace": "net:[4026533275]",
+   "inner_bwrap": true,
+   "version": "0.1.2",
+   "data_sha256": "4b0d648bcce6a444ee035fa98c5164a0ba508470abb86f6e438ea54e9de1cd69",
+   "agent_sha256": "6136071f0874d16e4fe7df932ad8e2543b551efa529e909eac38a49da55d5bda",
+   "manifest_sha256": "3c1fd9c3fdcfdca7b1b4ef894314fa762c0cbda0b5383ddc6944e45b352735d8",
+   "runtime": {
+    "version": "0.1.2",
+    "reviewed_source": "8f0032876af2f2e016c39d44746590cfbeb2adaa",
+    "lock_sha256": "f1f4650b4d05fc6e4cf370cc9b596938842f7db53cec4734b87206851fab8094",
+    "eval_sha256": "343cb9619e46e3bc6361f6ec89840a765423474d9bfeecbe88bb47f9b58c320a",
+    "cli_sha256": "f80eed63dce9ae121b1f8d4ec31ed321b3bf3b9939623feef0c391c3f634166b"
+   }
+  }
+ },
+ "candidates": [
+  {
+   "candidate": {
+    "mode": "Numerical",
+    "scheme": "recurrence"
+   },
+   "iteration": 0,
+   "attempt": "03126cbe-5c70-4ba5-bedf-6ab6d5c31b8f",
+   "native_id": "mfq-v1",
+   "parent": null,
+   "candidate_sha256": "07c02dab4aece818f3386e66448813e124374b8570239d93a91e3223109dae3d",
+   "event_sha256": "5fc3cf67e0c206aa4a1d5544d9c5a2f74473d2981c27a71c275351a9ab19f7d6",
+   "native_admitted": true,
+   "native_val_rmse": 0,
+   "independent": {
+    "bit_exact": true,
+    "max_abs_error": 0.0,
+    "median_s_per_case": 0.0006675600307062268
+   },
+   "eligible": true
+  },
+  {
+   "candidate": {
+    "mode": "Numerical",
+    "scheme": "direct"
+   },
+   "iteration": 0,
+   "attempt": "d574a138-bef5-4220-b30d-d13a6a7351be",
+   "native_id": "mfq-v1",
+   "parent": null,
+   "candidate_sha256": "e847884a980c0876c32cb2c84f2f37771ddfd4d36a3a065d398de849f1865660",
+   "event_sha256": "f4fabac14ec7f18b34c81a12f63f75549b465e292972623a0c85cb8712c979d4",
+   "native_admitted": true,
+   "native_val_rmse": 0,
+   "independent": {
+    "bit_exact": true,
+    "max_abs_error": 0.0,
+    "median_s_per_case": 0.21027070400305092
+   },
+   "eligible": true
+  },
+  {
+   "candidate": {
+    "mode": "Numerical",
+    "scheme": "prefix"
+   },
+   "iteration": 0,
+   "attempt": "cd7541f9-e94c-4845-a0ed-aa816c11db44",
+   "native_id": "mfq-v1",
+   "parent": null,
+   "candidate_sha256": "608f6a7354050a33b980e7dc96dea03fc2be8d15ba4637eab4c7248d61e98f0d",
+   "event_sha256": "c8dd1cef84a5cd0531592b8f5f0710f1ec980a3e314f692e3ecfc1ff330427b6",
+   "native_admitted": true,
+   "native_val_rmse": 0,
+   "independent": {
+    "bit_exact": true,
+    "max_abs_error": 0.0,
+    "median_s_per_case": 9.272503666579723e-05
+   },
+   "eligible": true
+  }
+ ],
+ "kb_sha256": {
+  "recurrence": "f91b0e59a1621677a2d20b94cee135fec83ac2403016997161781cd0a4e113ec",
+  "direct": "48d24bdc5fc5f8d998f07e2d09085bb300a83e6676c87c9155b888b858034ad2",
+  "prefix": "82c9cd31c2e07d2526159834e8d462bf9e7fc6941d8b22447cb96622389b26ff"
+ },
+ "promotion": "none (eligibility only; adoption is a separate reviewed commit)"
+}

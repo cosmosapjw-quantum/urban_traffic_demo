@@ -1,0 +1,97 @@
+{
+ "schema": "metroflow.q12.lane.v1",
+ "kind": "qim",
+ "order": "ABBAAB",
+ "bins": {
+  "A": "/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q11/bin_base",
+  "B": "/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q12/bin_cand"
+ },
+ "load1_end": 28.224609375,
+ "rows": [
+  {
+   "item": "connected",
+   "slot": 0,
+   "arm": "A",
+   "wall_s": 48.25,
+   "cpu_s": 41.300000000000004,
+   "out_sha256": "5d624b621e3ec2c5ae6dc36853263dd5ca5227d44f80c49fe1e7f7664d9ca845",
+   "bin_sha256": "cc2f2431a151a8a6f1b6e1c4ef224ee0f273b6a73de14bfdc8856639c7ea0aa0",
+   "state_sha256": [
+    "ea638084d9882378aaf7489766341fad5a3a4b859d2113842e3ada815e02f6ee"
+   ]
+  },
+  {
+   "item": "connected",
+   "slot": 1,
+   "arm": "B",
+   "wall_s": 48.05,
+   "cpu_s": 40.61,
+   "out_sha256": "5d624b621e3ec2c5ae6dc36853263dd5ca5227d44f80c49fe1e7f7664d9ca845",
+   "bin_sha256": "226428ac4f4a621ff61e1df83e596ec5f44ac7e921db5cb092397b653d5f9889",
+   "state_sha256": [
+    "ea638084d9882378aaf7489766341fad5a3a4b859d2113842e3ada815e02f6ee"
+   ]
+  },
+  {
+   "item": "connected",
+   "slot": 2,
+   "arm": "B",
+   "wall_s": 57.94,
+   "cpu_s": 46.0,
+   "out_sha256": "5d624b621e3ec2c5ae6dc36853263dd5ca5227d44f80c49fe1e7f7664d9ca845",
+   "bin_sha256": "226428ac4f4a621ff61e1df83e596ec5f44ac7e921db5cb092397b653d5f9889",
+   "state_sha256": [
+    "ea638084d9882378aaf7489766341fad5a3a4b859d2113842e3ada815e02f6ee"
+   ]
+  },
+  {
+   "item": "connected",
+   "slot": 3,
+   "arm": "A",
+   "wall_s": 44.03,
+   "cpu_s": 40.2,
+   "out_sha256": "5d624b621e3ec2c5ae6dc36853263dd5ca5227d44f80c49fe1e7f7664d9ca845",
+   "bin_sha256": "cc2f2431a151a8a6f1b6e1c4ef224ee0f273b6a73de14bfdc8856639c7ea0aa0",
+   "state_sha256": [
+    "ea638084d9882378aaf7489766341fad5a3a4b859d2113842e3ada815e02f6ee"
+   ]
+  },
+  {
+   "item": "connected",
+   "slot": 4,
+   "arm": "A",
+   "wall_s": 43.69,
+   "cpu_s": 39.94,
+   "out_sha256": "5d624b621e3ec2c5ae6dc36853263dd5ca5227d44f80c49fe1e7f7664d9ca845",
+   "bin_sha256": "cc2f2431a151a8a6f1b6e1c4ef224ee0f273b6a73de14bfdc8856639c7ea0aa0",
+   "state_sha256": [
+    "ea638084d9882378aaf7489766341fad5a3a4b859d2113842e3ada815e02f6ee"
+   ]
+  },
+  {
+   "item": "connected",
+   "slot": 5,
+   "arm": "B",
+   "wall_s": 36.45,
+   "cpu_s": 36.23,
+   "out_sha256": "5d624b621e3ec2c5ae6dc36853263dd5ca5227d44f80c49fe1e7f7664d9ca845",
+   "bin_sha256": "226428ac4f4a621ff61e1df83e596ec5f44ac7e921db5cb092397b653d5f9889",
+   "state_sha256": [
+    "ea638084d9882378aaf7489766341fad5a3a4b859d2113842e3ada815e02f6ee"
+   ]
+  }
+ ],
+ "summary": {
+  "connected": {
+   "identical": true,
+   "wall_s_A": 44.03,
+   "wall_s_B": 48.05,
+   "cpu_s_A": 40.2,
+   "cpu_s_B": 40.61,
+   "state_identical": true
+  }
+ },
+ "all_identical": true,
+ "promotion": "none",
+ "identity_note": "out_sha256 = day_content_sha256 (wall times, peak RSS and executable hash excluded)"
+}

@@ -1,0 +1,47 @@
+{
+  "by_model": {
+    "dolphin-2.8-mistral-7b": {
+      "proposals": 1,
+      "unique_inputs": 0
+    },
+    "mechgpt-13b": {
+      "proposals": 1,
+      "unique_inputs": 0
+    },
+    "mistral-7b-v0.3-instruct": {
+      "proposals": 1,
+      "unique_inputs": 0
+    }
+  },
+  "deadline_reached": false,
+  "filtered_out": 0,
+  "inputs_per_minute": 0.0,
+  "map_elites": {
+    "cells": {
+      "M01:high": {
+        "candidate_id": "cand-8618c4cc0303",
+        "model_id": "mistral-7b-v0.3-instruct",
+        "quality": 1.1
+      }
+    },
+    "filled_cells": 1
+  },
+  "mean_structural_distance": 0.9858,
+  "metric_version": 2,
+  "model_coverage": 3,
+  "operator_coverage": 1,
+  "passed_g2": 3,
+  "reconstructed_count": 0,
+  "total_candidates": 3,
+  "total_tokens": 2142,
+  "total_wall_s": 460.569,
+  "trusted_state_mutated": false,
+  "unique_verifier_inputs": 0,
+  "unresolved_conjecture_count": 0,
+  "valid_construction_count": 0,
+  "verified_counterexample_count": 0,
+  "verified_theorem_count": 0,
+  "weighted_useful_discoveries": 0.0,
+  "yield_Y": 0.0,
+  "yield_note": "Y v2 counts unique verifier inputs per (wall second + 1k tokens). Reconstruction alone has zero credit. Proofs and counterexamples are separate."
+}

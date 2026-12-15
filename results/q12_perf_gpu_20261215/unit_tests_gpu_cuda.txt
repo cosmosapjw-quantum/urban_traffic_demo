@@ -1,0 +1,7 @@
+test fabric_eval::edt_q12_tests::edt_matches_brute_force_on_small_grids ... ok
+test fabric_eval::edt_q12_tests::edt_matches_reference_on_random_and_edge_shapes ... ok
+test fabric_eval::edt_q12_tests::edt_matches_reference_on_street_like_lines ... ok
+test gpu_edt::tests::cuda_edt_matches_cpu_on_a_full_size_street_raster ... ok
+test gpu_edt::tests::cuda_edt_matches_reference_bit_for_bit ... ok
+test v1_road::sum_q12_tests::fast_sum_is_bit_identical_to_the_expansion ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 588 filtered out; finished in 2.43s
