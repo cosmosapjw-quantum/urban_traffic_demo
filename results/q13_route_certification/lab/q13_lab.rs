@@ -720,6 +720,9 @@ fn r03_r04(mode: &str) {
     if let Some(e) = ex {
         println!("{mode} first_v151_f_tgt_violation {e}");
     }
+    if mode == "r04" {
+        r04_extra();
+    }
     if mode == "r03" {
         // stagnation: a positive free time below half an ulp leaves the time unchanged
         let t = 100_000.0f64;
@@ -743,6 +746,98 @@ fn r03_r04(mode: &str) {
         let big = f64::MAX;
         println!("r03 overflow fl(MAX+MAX)={} (rejected as non-finite by the contract)", big + big);
     }
+}
+
+/// R04 property checks: monotonicity of A_c inside a bin, monotonicity and validity of E_c,
+/// the per-step slack inequality, and the bound along the witness optimum.
+fn r04_extra() {
+    let mut r = Rng(0x2545f4914f6cdd1d);
+    let (mut mono_pairs, mut mono_bad) = (0u64, 0u64);
+    let (mut env_pairs, mut env_bad, mut env_valid, mut env_valid_bad) = (0u64, 0u64, 0u64, 0u64);
+    let (mut slack_n, mut slack_bad, mut slack_needed) = (0u64, 0u64, 0u64);
+    for _ in 0..2000 {
+        let inst = random_inst(&mut r);
+        let g = &inst.g;
+        for c in 0..g.n() {
+            let suf = suffix_starts(g, c);
+            for _ in 0..200 {
+                // two entry times in the same bin, including adjacent representable values
+                let b = bin_fl(inst.t0) + (r.next() % 4) as usize;
+                let lo = b as f64 * BIN_W;
+                let x1 = lo + r.unif() * 59.999;
+                let x2 = if r.next() % 3 == 0 { x1.next_up() } else { x1 + r.unif() * (lo + 60.0 - x1) };
+                if bin_fl(x2) == bin_fl(x1) && x2 >= x1 {
+                    mono_pairs += 1;
+                    if g.tft_fl(c, x1) > g.tft_fl(c, x2) {
+                        mono_bad += 1;
+                    }
+                }
+                // E monotone and E(x) <= A(y) for y >= x
+                let ya = inst.t0 + r.unif() * 200.0;
+                let yb = ya + r.unif() * 120.0;
+                env_pairs += 1;
+                if env_exact_suffix(g, c, ya, &suf) > env_exact_suffix(g, c, yb, &suf) {
+                    env_bad += 1;
+                }
+                env_valid += 1;
+                if env_exact_suffix(g, c, ya, &suf) > g.through_fl(c, yb) {
+                    env_valid_bad += 1;
+                }
+            }
+        }
+        // per-step slack: fl(t + f) >= t + f - delta with delta = ulp(2T), T bounding the exact sum
+        for _ in 0..500 {
+            let t = inst.t0 + r.unif() * 500.0;
+            let f = g.free[(r.next() % g.n() as u64) as usize];
+            let tmax = t + f;
+            let delta = ulp_at(2.0 * tmax);
+            let exact = Dy::from_f64(t).add(Dy::from_f64(f));
+            let fl = Dy::from_f64(t + f);
+            slack_n += 1;
+            if fl < exact {
+                slack_needed += 1;
+            }
+            if fl < exact.sub(Dy::from_f64(delta)) {
+                slack_bad += 1;
+            }
+        }
+    }
+    println!("r04 within_bin_monotone pairs={mono_pairs} decreasing={mono_bad}");
+    println!("r04 envelope_monotone pairs={env_pairs} decreasing={env_bad}; envelope_below_A pairs={env_valid} above={env_valid_bad}");
+    println!("r04 step_slack samples={slack_n} rounded_down={slack_needed} beyond_delta={slack_bad}");
+    // bound along the witness optimum
+    let (g, t0, target) = witness();
+    let p = witness_path(2, 5);
+    let mut tmax = t0;
+    {
+        let mut t = t0;
+        for &c in &p {
+            t = g.through_fl(c, t);
+            tmax = tmax.max(t);
+        }
+    }
+    let delta = ulp_at(2.0 * tmax);
+    let pre_lo = pre_lo_exact(&g, target, delta);
+    let suf = suffix_starts(&g, target);
+    let env = g.env_row(target);
+    let h = g.h_free(target);
+    let mut t = t0;
+    for (k, &u) in p.iter().enumerate() {
+        t = g.through_fl(u, t);
+        if u == target {
+            println!("r04 witness_optimum cost={:.17}", (t - t0).max(0.0));
+            break;
+        }
+        if k < 5 || u == 105 || u == 106 {
+            let gc = (t - t0).max(0.0);
+            let entry_lo = dy_floor_f64(Dy::from_f64(t).add(pre_lo[u].unwrap()));
+            let f_r04 = gc.max((env_exact_suffix(&g, target, entry_lo, &suf) - t0).max(0.0));
+            let pre = (h[u] - g.free[target]).max(0.0);
+            let f_v151 = next_down_pos((g.through_env_v151(target, next_down_pos(t + pre), &env) - t0).max(0.0));
+            println!("r04 witness prefix cell={u} entry_lo={entry_lo:.17} bin={} f_r04={f_r04:.17} v151_f_tgt={f_v151:.17}", bin_fl(entry_lo));
+        }
+    }
+    println!("r04 delta_used={delta:e} (ulp(2*Tmax), Tmax={tmax:.6})");
 }
 
 fn main() {

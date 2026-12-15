@@ -1,0 +1,24 @@
+{
+ "schema": "metroflow.q13.node_receipt.v1",
+ "node": "R04",
+ "attempt": 1,
+ "title": "순방향 하한",
+ "status": "VERIFIED",
+ "executed_at": "2026-12-15T15:56:00+09:00",
+ "source": {"head_before_commit": "65cb538397206d88860628ad2247247726061e29", "product_formulas": ["q10_tdsp.rs through_env, through_from_tin, open_exact, env_rows"]},
+ "tools": {"rustc": "1.100.1 (20ddd0171 2026-11-25)"},
+ "prior_receipts": [{"path": "results/q13_route_certification/R03/1/receipt.json", "commit": "65cb538397206d88860628ad2247247726061e29"}],
+ "inputs": [{"path": "results/q13_route_certification/lab/q13_lab.rs", "sha256": "d02ff223904735bfd585b767cb4873a7e465976fbc5c348d9b86b93471814405"}],
+ "command": "rustc --edition=2021 -O -D warnings lab/q13_lab.rs -o q13_lab && ./q13_lab r04 3000",
+ "exit": 0,
+ "propositions": [
+  {"id": "R04.1", "claim": "A0_c is non-decreasing inside a bin", "measured": "3,605,000 pairs, 0 decreasing"},
+  {"id": "R04.2", "claim": "E_c is non-decreasing and E_c(x) <= A_c(y) for y >= x", "measured": "3,605,000 pairs each, 0 violations"},
+  {"id": "R04.3", "claim": "fl(t+f) >= t+f-delta with delta = ulp(2*T_cap)", "measured": "1,000,000 additions (470,848 rounded down), 0 beyond delta"},
+  {"id": "R04.4", "claim": "f_R04 = max(g, fl(E_target(floor(t_u + P_lo(u))) - t0)) is a lower bound of every completion", "measured": "witness 424 prefixes 0 violations; random 279,899 prefixes 0 violations"}
+ ],
+ "witness_optimum_trace": {"delta_s": 1.4551915228366852e-11, "cell5_entry_lo": "39599.99999999863211997", "cell5_bin": 659, "cell5_f_r04": "76.49999999853025656", "cell106_f_r04": "76.49999999985448085", "optimum": "76.49999999985448085", "v151_f_tgt_cell5": "130.49999999998541966"},
+ "outputs": {"lab_r04.out": "713e3bff08c69b80889414327d022382c52d3e98402db90e0bfeb86039f9918c"},
+ "fallback": "R03 g when within-bin monotonicity or a finite T_cap is not available",
+ "unresolved": []
+}
