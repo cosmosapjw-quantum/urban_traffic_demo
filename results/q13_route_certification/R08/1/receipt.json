@@ -1,0 +1,29 @@
+{
+ "schema": "metroflow.q13.node_receipt.v1",
+ "node": "R08",
+ "attempt": 1,
+ "title": "계산량과 병렬화",
+ "status": "VERIFIED",
+ "executed_at": "2026-12-15T17:05:00+09:00",
+ "source": {"head_before_commit": "01408ee8d9e81f43284bea3e178c4038423edf36", "q10_tdsp_blob": "790911e71c23ad08f787bd9c7fc508f38f30f1f3", "product_unchanged": true},
+ "prior_receipts": [{"path": "results/q13_route_certification/R04/1/receipt.json", "commit": "ab53ab12"}, {"path": "results/q13_route_certification/R06/1/receipt.json", "commit": "930005c195351d70e498fed473ec72b0ad6e399f"}],
+ "tools": {"rustc": "1.100.1 (20ddd0171 2026-11-25)", "build": "git research cargo build --release --offline --manifest-path results/q13_route_certification/bench/Cargo.toml", "bench_binary_sha256": {"final": "384aee1a04dbf8c2da87b7f7e663ea927d9a9d4be213f8cba31d0ff38db3f19f", "first_runs_before_order_assertion": "e054dbbc925550088f5e71fcd6c49e42b26c88011c1107dc8f85af7365b36afe"}, "address_space_limit": "ulimit -v 8388608"},
+ "bench_sources": {"bench/Cargo.toml": "aafb8eff17c412d27c8603d4bc3e334c402ecea8aada59f2884cb0b5226196ed", "bench/Cargo.lock": "f6247dec84e597100d80d40818463778174ac9704d7e3c381ea82f5ac5483e57", "bench/src/main.rs": "dc2f0b8a325052f70f219e12faa1b81ef7aec931737ec99af528d20f3ba4d992"},
+ "inputs": {"manifest": "q09_prod.3k0VVuDW/input/connected/closure0.manifest.sparse.json", "arm": "q09_prod.3k0VVuDW/n04_route/runs/fixed/coarse", "n_cells": 5432, "non_fifo_cells": 3041, "outward_trips": 28613, "distinct_targets": 581, "max_trips_per_target": 1506},
+ "measurements": {
+  "full_fixed_t24": {"pass1_s": 5.985607702, "pass2_s": 62.773316414, "vmhwm_kb_after_pass2": 1215232},
+  "full_fixed_t12": {"pass1_s": 8.053134911, "pass2_s": 63.872545358, "vmhwm_kb_after_pass1_first_run": 214984, "vmhwm_kb_after_pass2_first_run": 709308},
+  "preprocessing_s": {"trips": 0.029174202, "expost": 0.269881131, "graph": 0.046270393},
+  "expansions": {"pass1_total": 129752027, "pass2_total": 878731073},
+  "status": {"Exact": 26177, "UnresolvedExpansionLimit": 2436},
+  "mean_regret": [4698.7005756931985, 4736.407903518971],
+  "matches_product_C06_2": true,
+  "replay_bit_mismatch": 0,
+  "stride10_threads": {"1": [7.053401934, 48.442464379], "6": [1.27224642, 10.591402147], "12": [0.824201433, 6.335760263], "24": [0.696555439, 5.252944695]},
+  "loadavg_range": "7-21 on 24 cores (other users)"
+ },
+ "determinism": {"stride10_pass1_digest_all_threads": "bb07e70e7e4c64f2", "stride10_final_digest_all_threads": "e7489229339085b9", "full_pass1_digest_t12_t24": "87b8c580488cc811", "full_final_digest_t12_t24": "8de251cfa2aaebf8", "ops_mode_full_final_digest": "8de251cfa2aaebf8", "time_limit_stops_observed": 0},
+ "findings": ["pass2 is 88-91% of certification time, dominated by trips exhausting 400k expansions", "RSS ~ 167 MB + threads x ~42 MB", "results independent of thread count with max_time_ms=0", "sort_unstable by trip_id needs unique IDs (C02 input check)", "wall-time budgets can change results under load: release numbers from fixed-expansion runs", "no fast-math, no FMA contraction, no RUSTFLAGS; sums keep order; RD sums via TwoSum"],
+ "outputs": {"R08.md": "f11364203579b81645d7dbd776ee918045e2277f1aa46ac1bb84f97235dae239", "bench_fixed_full_t12.json": "c8be3a2933cb8a3ae81cc0b6471a2092ce75dc3efab02c15551d934e0328d0fd", "bench_fixed_full_t24_t12.json": "a018b1e341de4e1ce0e3400e212f93a189c65c3a4023e395271653c44c55e90a", "bench_fixed_s10_threads.json": "c1265a4a3c4d86c498b1e67c5e84bd9a879a81ed26d12eb60d774c4139e8c4d3", "bench_ops_full_t12.json": "7937a6f9170572c95e0d5b1ec072634b516b913507c58d46d7c796b94ce781a1"},
+ "unresolved": ["simulation thread-count independence measured in C09"]
+}
