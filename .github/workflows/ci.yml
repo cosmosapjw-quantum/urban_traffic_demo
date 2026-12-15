@@ -219,7 +219,9 @@ jobs:
             --check
 
   ci-gate:
-    name: ci gate
+    # Renamed in Q11: `ci gate` is the product CI check that main requires (product-ci.yml);
+    # a manual run of this archival workflow must not report a second check of that name.
+    name: legacy oracle ci gate
     if: ${{ always() }}
     needs: [test-partition, test, v1-integration, oracle-parity, audit-gallery]
     runs-on: ubuntu-24.04

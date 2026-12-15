@@ -136,6 +136,22 @@ def main(argv):
     elong = rc["not_gating_observations"]["block_elongation_ratio_v20_v22_v21"]["gridiron"][1]
     need(s1019, "v22 gridiron elongation", f"gridiron elongation {f3(elong)}")
     assert k["K6"]["built"] == 50
+
+    # 5. Corrections after the independent review (section 10.19 item 8, SSOT Q11 correction).
+    s8 = section(s1019, "8. **Corrections after the independent review")
+    q11c = section(ssot, "**Q11 정정")
+    rising = []
+    for f in FAMS:
+        e = rep1["families"][f]["paired_against_base"]["18ff0987"]["elong_50"]
+        need(s8, f"paired {f}", f"{f3(e['median_ratio_change'])} ({e['pairs_lower']}/{e['pairs_higher']})")
+        need(q11c, f"paired ko {f}", f3(e["median_ratio_change"]))
+        if e["median_ratio_change"] > 1.01:
+            rising.append(f)
+    assert rising == ["gridiron"], rising
+    cities = [rep1["families"]["mixed"]["by_build"][b]["cities"] for b in ("7a203fc2", "18ff0987")]
+    need(s8, "mixed city sets", f"({cities[0]} and {cities[1]} cities)")
+    need(s8, "debias range", f"{f3(min(fac)).rstrip('0')}-{f3(max(fac))}")
+    need(notes, "unsigned ratio note", "부호 없는 거리 비")
     print(f"q11_check_release_docs OK: {checked} doc assertions against committed records")
     return 0
 
