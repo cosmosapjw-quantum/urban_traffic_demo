@@ -1,0 +1,24 @@
+{
+ "schema": "metroflow.q13.node_receipt.v1",
+ "node": "R03",
+ "attempt": 1,
+ "title": "기준 하한",
+ "status": "VERIFIED",
+ "executed_at": "2026-12-15T15:50:00+09:00",
+ "source": {"head_before_commit": "5fad19b58125d16dd3b15f22fcfd452b765df391"},
+ "tools": {"rustc": "1.100.1 (20ddd0171 2026-11-25)"},
+ "prior_receipts": [{"path": "results/q13_route_certification/R02/1/receipt.json", "commit": "5fad19b58125d16dd3b15f22fcfd452b765df391"}],
+ "inputs": [{"path": "results/q13_route_certification/lab/q13_lab.rs", "sha256": "c35a4066cb4940647d3f348adc4848b4039507590683c1563310028abdef6a97", "note": "rebuilt after removing one trailing space; rerun output byte-identical"}],
+ "command": "rustc --edition=2021 -O -D warnings lab/q13_lab.rs -o q13_lab && ./q13_lab r03 3000",
+ "exit": 0,
+ "propositions": [
+  {"id": "R03.1", "claim": "g = max(fl(t_u - t0), 0) is at most the cost of every completion", "proof": "each traversal is non-decreasing (open(x)>=x; fl monotone with fl(x)=x for representable x; f,d>=0); subtraction is monotone", "measured": "witness 424 prefixes 0 violations; random 3000 instances 279,899 prefixes 0 violations"},
+  {"id": "R03.2", "claim": "strict time increase is not guaranteed", "measured": "fl(100000 + 3.64e-12) == 100000"},
+  {"id": "R03.3", "claim": "a later label at the same cell can finish earlier (non-FIFO), so no absorption", "measured": "cell 106: (1,4) entry 39538.49999999996 -> exit 39655.0; (2,5) entry 39540.49999999996 -> exit 39600.99999999996"},
+  {"id": "R03.4", "claim": "v1.5.1 f_free and f_tgt are not lower bounds of the model", "measured": "f_free violations witness 100, random 37,540; f_tgt violations witness 88, random 92"}
+ ],
+ "random_instance_design": "6-12 cells, forward chain plus random extra edges, arrivals clustered at a 60 s boundary 60*B (B in 100..1299), start offset +-200 ulps, delay drops 54/100/2+6ulp/5/0.5 near the boundary, closures in 25% of instances, Rng seed 0x5851f42d4c957f2d",
+ "outputs": {"lab_r03.out": "8b5e361325ba0211fb3367907ed1411bb897845cb55e6593c8e8941b53d701e6"},
+ "consequence": "C02 baseline search uses g only; other terms return only in proven form",
+ "unresolved": []
+}

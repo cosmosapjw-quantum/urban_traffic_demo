@@ -485,13 +485,275 @@ fn r02() {
     println!("delay_100_0_100 A(550)={a_x} A(600)={interior} endpoint_only_bound={end_only} suffix_min_bound={true_env} endpoint_rule_misses={}", end_only > true_env);
 }
 
+// ---------- random adversarial instances (shared by R03-R06) ----------
+struct Inst {
+    g: G,
+    t0: f64,
+    target: usize,
+}
+
+/// Random small graph whose arrivals cluster near a 60 s boundary `60*B`.
+fn random_inst(r: &mut Rng) -> Inst {
+    let n = 6 + (r.next() % 7) as usize; // 6..12 cells
+    let target = n - 1;
+    let mut g = G::new(n);
+    let palette = [0.1f64, 0.3, 0.7, 1.0, 2.0, 0.2, 1.1, 0.35];
+    for c in 0..n {
+        g.free[c] = if r.next() % 3 == 0 { 0.05 + r.unif() * 4.0 } else { palette[(r.next() % palette.len() as u64) as usize] };
+    }
+    // forward chain plus random extra edges (some backward, giving cycles for Walk)
+    for c in 0..n - 1 {
+        g.succ[c].push(c + 1);
+        for _ in 0..2 {
+            let v = (r.next() % n as u64) as usize;
+            if v != c && !g.succ[c].contains(&v) && (v > c || r.next() % 4 == 0) {
+                g.succ[c].push(v);
+            }
+        }
+        g.succ[c].sort_unstable();
+    }
+    let b = 100 + (r.next() % 1200) as usize;
+    let mean_path: f64 = g.free.iter().sum::<f64>() * 0.6;
+    let base = 60.0 * b as f64 - mean_path;
+    let j = (r.next() % 400) as i64 - 200;
+    let t0 = f64::from_bits((base.to_bits() as i64 + j) as u64).max(0.0);
+    // non-FIFO delay drops around the boundary on a few cells, sometimes on the target
+    for _ in 0..(1 + r.next() % 3) {
+        let c = (r.next() % n as u64) as usize;
+        let k = b - 1 + (r.next() % 3) as usize;
+        let big = [54.0, 100.0, 2.0 + 6.0 * 2f64.powi(-37), 5.0, 0.5][(r.next() % 5) as usize];
+        g.delay[c].insert(k, big);
+        if r.next() % 2 == 0 {
+            g.delay[c].insert(k + 2, big * 0.5);
+        }
+    }
+    if r.next() % 4 == 0 {
+        let c = (r.next() % n as u64) as usize;
+        let a = 60.0 * b as f64 - 3.0 + r.unif() * 4.0;
+        g.clo[c] = vec![(a, a + 0.5 + r.unif() * 3.0)];
+    }
+    Inst { g, t0, target }
+}
+
+/// All simple paths start->target (cap), with the exit time after every prefix.
+fn enum_simple(inst: &Inst, cap: usize) -> Vec<(Vec<usize>, Vec<f64>)> {
+    let mut out = Vec::new();
+    let mut path = vec![0usize];
+    let mut times = vec![inst.g.through_fl(0, inst.t0)];
+    fn dfs(inst: &Inst, path: &mut Vec<usize>, times: &mut Vec<f64>, out: &mut Vec<(Vec<usize>, Vec<f64>)>, cap: usize) {
+        if out.len() >= cap {
+            return;
+        }
+        let u = *path.last().unwrap();
+        if u == inst.target {
+            out.push((path.clone(), times.clone()));
+            return;
+        }
+        for &v in &inst.g.succ[u] {
+            if path.contains(&v) {
+                continue;
+            }
+            let t = inst.g.through_fl(v, *times.last().unwrap());
+            path.push(v);
+            times.push(t);
+            dfs(inst, path, times, out, cap);
+            path.pop();
+            times.pop();
+        }
+    }
+    dfs(inst, &mut path, &mut times, &mut out, cap);
+    out
+}
+
+/// Exact reverse shortest sums of w(c)=max(free_c - delta, 0) over cells strictly between u and target,
+/// with each weight rounded down to the 2^-64 grid (a smaller weight keeps the bound valid).
+fn pre_lo_exact(g: &G, target: usize, delta: f64) -> Vec<Option<Dy>> {
+    let n = g.n();
+    let w: Vec<Dy> = (0..n)
+        .map(|c| {
+            let x = Dy::from_f64(g.free[c]).sub(Dy::from_f64(delta));
+            if x.0 < 0 { Dy(0) } else { x }
+        })
+        .collect();
+    // dist[v] = min over paths v..target of sum of w over cells from v (inclusive) to target (exclusive)
+    let mut dist: Vec<Option<Dy>> = vec![None; n];
+    dist[target] = Some(Dy(0));
+    // Bellman-Ford style relaxation (small graphs; weights >= 0)
+    for _ in 0..n {
+        for v in 0..n {
+            if v == target {
+                continue;
+            }
+            for &s in &g.succ[v] {
+                if let Some(ds) = dist[s] {
+                    let cand = w[v].add(ds);
+                    if dist[v].map_or(true, |d| cand < d) {
+                        dist[v] = Some(cand);
+                    }
+                }
+            }
+        }
+    }
+    (0..n)
+        .map(|u| g.succ[u].iter().filter_map(|&v| dist[v]).min())
+        .collect()
+}
+
+/// Largest f64 not above the exact dyadic value.
+fn dy_floor_f64(x: Dy) -> f64 {
+    let approx = x.0 as f64 / 2f64.powi(SH);
+    let mut f = approx;
+    while Dy::from_f64(f) > x {
+        f = f.next_down();
+    }
+    while Dy::from_f64(f.next_up()) <= x {
+        f = f.next_up();
+    }
+    f
+}
+
+/// Suffix minima of A_c at bin starts: suf[b] = min_{b' >= b} A_c(60 b'), suf[N_BINS] = inf.
+fn suffix_starts(g: &G, c: usize) -> Vec<f64> {
+    let mut suf = vec![f64::INFINITY; N_BINS + 1];
+    for b in (0..N_BINS).rev() {
+        suf[b] = suf[b + 1].min(g.tft_fl(c, b as f64 * BIN_W));
+    }
+    suf
+}
+
+/// R04 suffix-minimum envelope E_c(x) = min{A_c(y): y >= x}, evaluated at open(x) and all later bin starts.
+fn env_exact_suffix(g: &G, c: usize, x: f64, suf: &[f64]) -> f64 {
+    let tau = g.open_fl(c, x);
+    g.tft_fl(c, tau).min(suf[bin_fl(tau) + 1])
+}
+
+struct BoundStats {
+    checks: u64,
+    viol_g: u64,
+    viol_v151_free: u64,
+    viol_v151_tgt: u64,
+    viol_r04: u64,
+    stagnations: u64,
+}
+
+fn check_bounds(inst: &Inst, stats: &mut BoundStats, example: &mut Option<String>) {
+    let paths = enum_simple(inst, 4000);
+    if paths.is_empty() {
+        return;
+    }
+    let g = &inst.g;
+    let t0 = inst.t0;
+    let tmax = paths.iter().map(|(_, ts)| *ts.last().unwrap()).fold(0.0f64, f64::max);
+    let delta = ulp_at(2.0 * tmax.max(1.0)); // >= ulp(x)/2 for every exact sum x <= 2*tmax
+    let h = g.h_free(inst.target);
+    let env = g.env_row(inst.target);
+    let pre_lo = pre_lo_exact(g, inst.target, delta);
+    let suf = suffix_starts(g, inst.target);
+    let tgt_free = g.free[inst.target];
+    for (p, ts) in &paths {
+        let cost = (ts.last().unwrap() - t0).max(0.0);
+        for k in 0..p.len() {
+            let u = p[k];
+            let tu = ts[k];
+            stats.checks += 1;
+            let gc = (tu - t0).max(0.0);
+            if gc > cost {
+                stats.viol_g += 1;
+            }
+            if k > 0 && ts[k] == ts[k - 1] {
+                stats.stagnations += 1;
+            }
+            if u == inst.target {
+                continue;
+            }
+            // v1.5.1 terms
+            let f_free = next_down_pos(gc + h[u]);
+            let pre = (h[u] - tgt_free).max(0.0);
+            let t_in_lb = next_down_pos(tu + pre);
+            let f_tgt = next_down_pos((g.through_env_v151(inst.target, t_in_lb, &env) - t0).max(0.0));
+            if f_free > cost {
+                stats.viol_v151_free += 1;
+            }
+            if f_tgt > cost {
+                stats.viol_v151_tgt += 1;
+                if example.is_none() {
+                    *example = Some(format!(
+                        "t0={:.17} path={:?} prefix_cell={u} f_tgt={f_tgt:.17} completion_cost={cost:.17}",
+                        t0, p
+                    ));
+                }
+            }
+            // R04 safe forward bound
+            if let Some(pl) = pre_lo[u] {
+                let entry_lo = dy_floor_f64(Dy::from_f64(tu).add(pl));
+                let e = env_exact_suffix(g, inst.target, entry_lo, &suf);
+                let f_r04 = gc.max((e - t0).max(0.0));
+                if f_r04 > cost {
+                    stats.viol_r04 += 1;
+                }
+            }
+        }
+    }
+}
+
+fn r03_r04(mode: &str) {
+    let n_inst: u64 = std::env::args().nth(2).and_then(|s| s.parse().ok()).unwrap_or(3000);
+    let mut r = Rng(0x5851f42d4c957f2d);
+    let mut st = BoundStats { checks: 0, viol_g: 0, viol_v151_free: 0, viol_v151_tgt: 0, viol_r04: 0, stagnations: 0 };
+    let mut ex = None;
+    // the witness first
+    let (wg, wt0, wtarget) = witness();
+    let w = Inst { g: wg, t0: wt0, target: wtarget };
+    check_bounds(&w, &mut st, &mut ex);
+    println!(
+        "{mode} witness: checks={} viol_g={} viol_v151_f_free={} viol_v151_f_tgt={} viol_r04={}",
+        st.checks, st.viol_g, st.viol_v151_free, st.viol_v151_tgt, st.viol_r04
+    );
+    for _ in 0..n_inst {
+        let inst = random_inst(&mut r);
+        check_bounds(&inst, &mut st, &mut ex);
+    }
+    println!(
+        "{mode} random instances={n_inst} prefix_checks={} viol_g={} viol_v151_f_free={} viol_v151_f_tgt={} viol_r04={} zero_progress_steps={}",
+        st.checks, st.viol_g, st.viol_v151_free, st.viol_v151_tgt, st.viol_r04, st.stagnations
+    );
+    if let Some(e) = ex {
+        println!("{mode} first_v151_f_tgt_violation {e}");
+    }
+    if mode == "r03" {
+        // stagnation: a positive free time below half an ulp leaves the time unchanged
+        let t = 100_000.0f64;
+        let f = ulp_at(t) * 0.25;
+        println!("r03 stagnation t={t} free={f:e} fl(t+free)==t: {}", t + f == t);
+        // later label at the same cell can finish earlier (non-FIFO): witness cell 106
+        let (g, t0, _) = witness();
+        for (a, b) in [(1usize, 4usize), (2, 5)] {
+            let p = witness_path(a, b);
+            let mut t = t0;
+            let mut entry106 = 0.0;
+            for &c in &p {
+                if c == 106 {
+                    entry106 = t;
+                }
+                t = g.through_fl(c, t);
+            }
+            println!("r03 label_at_cell106 path=({a},{b}) entry={entry106:.17} final_exit={t:.17}");
+        }
+        // overflow: finite inputs can overflow to infinity; the bound then equals the (infinite) replay
+        let big = f64::MAX;
+        println!("r03 overflow fl(MAX+MAX)={} (rejected as non-finite by the contract)", big + big);
+    }
+}
+
 fn main() {
     let arg = std::env::args().nth(1).unwrap_or_default();
     match arg.as_str() {
         "r01" => r01(),
         "r02" => r02(),
+        "r03" => r03_r04("r03"),
+        "r04" => r03_r04("r04"),
         _ => {
-            eprintln!("usage: q13_lab r01|r02");
+            eprintln!("usage: q13_lab r01|r02|r03 [N]|r04 [N]");
             std::process::exit(2);
         }
     }
