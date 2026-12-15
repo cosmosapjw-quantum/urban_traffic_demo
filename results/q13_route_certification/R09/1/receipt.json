@@ -1,0 +1,21 @@
+{
+ "schema": "metroflow.q13.node_receipt.v1",
+ "node": "R09",
+ "attempt": 1,
+ "title": "정책 식별",
+ "status": "VERIFIED",
+ "executed_at": "2026-12-15T16:40:00+09:00",
+ "source": {"head_before_commit": "1c5bd7885b5718dfe9d6cdb8ae49e35cc99e6499", "q10_theory_blob": "d35478e207eaa1aa4e7e846847c9610deb74c0a1", "q10_gate_blob": "eb469d1c65a8be2f4714de63f91539c858a6898b"},
+ "prior_receipts": [{"path": "results/q13_route_certification/R07/1/receipt.json", "commit": "1c5bd7885b5718dfe9d6cdb8ae49e35cc99e6499"}],
+ "inputs": [{"path": "results/q10_release_recovery/C06/2/policy.json", "sha256": "8fa6651fdb0012eddeae663ab8bfd3c31d24a6825eb8e3ee467a641c1b6f781c"}],
+ "decision_rule": {"reduction": "U_imp < L_ctrl", "regression": "U_ctrl < L_imp", "touch_or_overlap": "INCONCLUSIVE", "upper_may_be_+inf": true, "invalid": "NaN, -inf, L>U, negative L"},
+ "structural_certificate_uncontrolled": {
+  "argument": "regret upper <= realized cost C for any L >= 0; control lower uses replayed U and capped C only",
+  "frozen_q09": {"on_mean_cost_s": [6899.343596134111, 9958.315823779836], "uncontrolled_mean_regret_lb_s": [34381.351783868566, 49498.67169535212], "margin_s": [27482.008187734456, 39540.35587157228]},
+  "fresh_q10_c04": {"on_mean_cost_s": [6897.13288795609, 9956.111499618168], "uncontrolled_mean_regret_lb_s": [34380.12841415615, 49498.56933588556], "margin_s": [27482.99552620006, 39542.45783626739]}
+ },
+ "existing_verdicts": {"on_vs_fixed": "INCONCLUSIVE (margins -24.228/-70.939 frozen, -22.433/-66.541 fresh)", "off_vs_fixed": "INCONCLUSIVE", "on_vs_uncontrolled": "PROVEN_REDUCTION (margins 29658.42/42202.67 frozen, 29658.41/42204.53 fresh)", "on_off_identical_realization": {"trips_csv_sha_equal": true, "link_traj_sha_equal": true, "enroute_switches": [0, 0]}},
+ "release_requirements": {"required": "ON vs uncontrolled PROVEN_REDUCTION overall and peak, interval and structural checks", "allowed": "ON/OFF vs fixed INCONCLUSIVE", "on_failure": "withdraw verdict, BLOCKED; no arm swap"},
+ "obligations": ["censored upper +inf", "compare with +inf upper", "remove 1e-12 and 1e-6 tolerances", "min of replayed incumbents across passes", "structural check in gate", "recheck ON/OFF identity"],
+ "outputs": {"R09.md": "519464c655eb75cb3dfb5c589ed5905247aa07f043d22d1a497084eec08b359a"}
+}
