@@ -1402,6 +1402,8 @@ pub mod atlas_fabric_prod;
 #[cfg(feature="native-cli")]
 pub mod fabric_eval;
 #[cfg(feature="native-cli")]
+pub mod gpu_edt;
+#[cfg(feature="native-cli")]
 pub mod qim_regime;
 #[cfg(feature="native-cli")]
 pub mod next_epoch;

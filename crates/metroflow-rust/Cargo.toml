@@ -27,6 +27,9 @@ native-cli = ["dep:csv", "dep:serde", "dep:serde_json", "dep:sha2", "dep:libc", 
 akm-research = ["native-cli", "dep:metroflow-headless"]
 # Diagnostic instrument only: counting allocator and observe-mode guards.
 budget_trace = []
+# Opt-in CUDA distance transform for `fabric_city` (Q12); needs nvcc, used only with
+# METROFLOW_EDT_BACKEND=cuda. The CPU path stays the default and is bit-identical.
+gpu-cuda = ["native-cli"]
 
 [[bin]]
 name = "metroflow-native-run"

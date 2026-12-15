@@ -498,9 +498,137 @@ fn rasterize(segments: &[&EdgeRec], half: f64) -> (Vec<bool>, usize) {
     (grid, n)
 }
 
+/// Largest grid side for which the i64 separator of `exact_edt_sq_2d` is exact: for
+/// w, h <= 2^20 every numerator satisfies |num| < w^2 + (w + h)^2 <= 5 * 2^40 < 2^63
+/// (bound certified with MathHarness `interval`, Q12 receipts). Larger grids use the reference.
+pub(crate) const EDT_I64_MAX_SIDE: usize = 1 << 20;
+/// Columns per Phase 1 block: one 64-byte line of `obs` and 256 bytes of distances per row.
+const EDT_BLOCK_COLS: usize = 64;
+
+/// Exact squared Euclidean distance transform, bit-identical to `exact_edt_sq_2d_reference`
+/// (Theorem R06.1) on every input (Q12). Phase 1 scans blocks of 64 columns row by row, so
+/// every read of `obs` and every write is contiguous; Phase 2 assembles each row of column
+/// distances into a per-thread buffer and builds the same lower envelope with i64 separators
+/// and reused scratch, instead of i128 divisions and strided reads across 6,000 column vectors.
+pub fn exact_edt_sq_2d(w: usize, h: usize, obs: &[bool]) -> Vec<u32> {
+    assert_eq!(obs.len(), w * h);
+    if w == 0 || h == 0 || w > EDT_I64_MAX_SIDE || h > EDT_I64_MAX_SIDE {
+        return exact_edt_sq_2d_reference(w, h, obs);
+    }
+    let inf_d = (w + h) as u32;
+    let nb = w.div_ceil(EDT_BLOCK_COLS);
+    // Phase 1: vertical 1D distances, block b holding columns [64 b, 64 b + bw) row-major.
+    let blocks: Vec<Vec<u32>> = (0..nb)
+        .into_par_iter()
+        .map(|b| {
+            let x0 = b * EDT_BLOCK_COLS;
+            let bw = EDT_BLOCK_COLS.min(w - x0);
+            let mut g = vec![inf_d; bw * h];
+            for (i, &o) in obs[x0..x0 + bw].iter().enumerate() {
+                if o {
+                    g[i] = 0;
+                }
+            }
+            for y in 1..h {
+                let o = &obs[y * w + x0..y * w + x0 + bw];
+                let (head, tail) = g.split_at_mut(y * bw);
+                let prev = &head[(y - 1) * bw..];
+                for (i, cur) in tail[..bw].iter_mut().enumerate() {
+                    *cur = if o[i] { 0 } else { (prev[i] + 1).min(inf_d) };
+                }
+            }
+            for y in (0..h - 1).rev() {
+                let (head, tail) = g.split_at_mut((y + 1) * bw);
+                let next = &tail[..bw];
+                for (i, cur) in head[y * bw..].iter_mut().enumerate() {
+                    let cand = next[i] + 1;
+                    if cand < *cur {
+                        *cur = cand;
+                    }
+                }
+            }
+            g
+        })
+        .collect();
+    // Phase 2: row-wise parabolic lower envelope, as in the reference.
+    let mut out = vec![u32::MAX; w * h];
+    out.par_chunks_mut(w).enumerate().for_each_init(
+        || (vec![0u32; w], vec![0usize; w], vec![0i64; w]),
+        |(row, s, t), (y, row_out)| {
+            for (b, blk) in blocks.iter().enumerate() {
+                let x0 = b * EDT_BLOCK_COLS;
+                let bw = EDT_BLOCK_COLS.min(w - x0);
+                row[x0..x0 + bw].copy_from_slice(&blk[y * bw..(y + 1) * bw]);
+            }
+            let row: &[u32] = row;
+            let sep = |v: usize, u: usize| -> i64 {
+                let dv = row[v] as i64;
+                let du = row[u] as i64;
+                let num = (u as i64 * u as i64 + du * du) - (v as i64 * v as i64 + dv * dv);
+                let den = 2 * (u as i64 - v as i64);
+                num.div_euclid(den)
+            };
+            let mut q: isize = -1;
+            for u in 0..w {
+                if row[u] >= inf_d {
+                    continue;
+                }
+                while q >= 0 {
+                    let v = s[q as usize];
+                    if sep(v, u) < t[q as usize] {
+                        q -= 1;
+                    } else {
+                        break;
+                    }
+                }
+                if q < 0 {
+                    q = 0;
+                    s[0] = u;
+                    t[0] = 0;
+                } else {
+                    let v = s[q as usize];
+                    let w_start = sep(v, u) + 1;
+                    if w_start < w as i64 {
+                        q += 1;
+                        s[q as usize] = u;
+                        t[q as usize] = w_start.max(0);
+                    }
+                }
+            }
+            if q < 0 {
+                return;
+            }
+            for x in (0..w).rev() {
+                while q > 0 && (x as i64) < t[q as usize] {
+                    q -= 1;
+                }
+                let u = s[q as usize];
+                let dx = (x as i64 - u as i64).unsigned_abs();
+                let dy = row[u] as u64;
+                row_out[x] = (dx * dx + dy * dy).min(u32::MAX as u64) as u32;
+            }
+        },
+    );
+    out
+}
+
+/// The distance transform used by `fabric_city`: the CPU `exact_edt_sq_2d` by default, the
+/// opt-in CUDA kernel when METROFLOW_EDT_BACKEND=cuda (feature `gpu-cuda`). Both are
+/// bit-identical to the reference; a CUDA request that cannot be met is an error, never a
+/// silent fallback.
+fn edt_sq_2d(w: usize, h: usize, obs: &[bool]) -> CoreResult<Vec<u32>> {
+    if crate::gpu_edt::edt_backend_is_cuda().map_err(bad)? {
+        #[cfg(feature = "gpu-cuda")]
+        return crate::gpu_edt::exact_edt_sq_2d_cuda(w, h, obs).map_err(bad);
+    }
+    Ok(exact_edt_sq_2d(w, h, obs))
+}
+
 /// Theorem R06.1: Exact O(N^2) Meijster-Roerdink-Hesselink separable parabolic L2^2 EDT,
 /// Rayon-parallelized across columns (Phase 1) and rows (Phase 2).
-pub fn exact_edt_sq_2d(w: usize, h: usize, obs: &[bool]) -> Vec<u32> {
+/// Kept unchanged (Q12) as the reference that `exact_edt_sq_2d` reproduces bit for bit, and as
+/// the path for grids with a side above `EDT_I64_MAX_SIDE`.
+pub fn exact_edt_sq_2d_reference(w: usize, h: usize, obs: &[bool]) -> Vec<u32> {
     assert_eq!(obs.len(), w * h);
     let inf_d = (w + h) as u32;
     // Phase 1: column-wise vertical 1D distance stored directly as Vec<Vec<u32>> (4*W*H bytes;
@@ -904,7 +1032,7 @@ pub fn fabric_city(city: &Value) -> CoreResult<Value> {
     // Rasterize all streets + exact Rayon EDT + 4-connected block components
     let all_seg_refs: Vec<&EdgeRec> = graph.segments.iter().collect();
     let (road_grid, n_hi) = rasterize(&all_seg_refs, half);
-    let d_sq = exact_edt_sq_2d(n_hi, n_hi, &road_grid);
+    let d_sq = edt_sq_2d(n_hi, n_hi, &road_grid)?;
     let factor = (GRID_M / CELL_M).round() as usize;
     // dist > 5.0 m <=> d_sq * 4 > 25 <=> d_sq >= 7
     let blocks_raw = extract_components(&d_sq, n_hi, 7, &mask, n_grid, factor, half, 200.0, 500_000.0);
@@ -937,7 +1065,7 @@ pub fn fabric_city(city: &Value) -> CoreResult<Value> {
         .collect();
     let main_cells_val = if !main_seg_refs.is_empty() {
         let (mgrid, mn) = rasterize(&main_seg_refs, half);
-        let md_sq = exact_edt_sq_2d(mn, mn, &mgrid);
+        let md_sq = edt_sq_2d(mn, mn, &mgrid)?;
         let cells = extract_components(&md_sq, mn, 26, &mask, n_grid, factor, half, 10_000.0, 2.0e7);
         if cells.is_empty() {
             None
@@ -2546,4 +2674,76 @@ fn calibration_rounds_exact_halfway_decimals_to_even() {
     assert_eq!(round_sig5(-0.140625), -0.14062);
     assert_eq!(round_sig5(1.03125), 1.0312);
     assert_eq!(round_sig5(1.09375), 1.0938);
+}
+
+#[cfg(test)]
+mod edt_q12_tests {
+    use super::{exact_edt_sq_2d, exact_edt_sq_2d_reference};
+
+    fn xorshift(state: &mut u64) -> u64 {
+        *state ^= *state << 13;
+        *state ^= *state >> 7;
+        *state ^= *state << 17;
+        *state
+    }
+
+    fn random_grid(w: usize, h: usize, per_million: u64, seed: u64) -> Vec<bool> {
+        let mut s = seed.max(1);
+        (0..w * h).map(|_| xorshift(&mut s) % 1_000_000 < per_million).collect()
+    }
+
+    fn brute(w: usize, h: usize, obs: &[bool]) -> Vec<u32> {
+        let pts: Vec<(i64, i64)> = (0..w * h).filter(|&i| obs[i]).map(|i| ((i % w) as i64, (i / w) as i64)).collect();
+        (0..w * h)
+            .map(|i| {
+                let (x, y) = ((i % w) as i64, (i / w) as i64);
+                pts.iter()
+                    .map(|&(u, v)| ((x - u) * (x - u) + (y - v) * (y - v)) as u64)
+                    .min()
+                    .map_or(u32::MAX, |d| d.min(u32::MAX as u64) as u32)
+            })
+            .collect()
+    }
+
+    #[test]
+    fn edt_matches_reference_on_random_and_edge_shapes() {
+        let shapes = [(1, 1), (1, 9), (9, 1), (2, 2), (63, 65), (64, 64), (65, 129), (130, 67), (257, 191)];
+        let densities = [0, 1_000, 50_000, 300_000, 1_000_000];
+        for (k, &(w, h)) in shapes.iter().enumerate() {
+            for (j, &d) in densities.iter().enumerate() {
+                let obs = random_grid(w, h, d, 0x9E37_79B9_7F4A_7C15 ^ ((k * 31 + j) as u64));
+                assert_eq!(exact_edt_sq_2d(w, h, &obs), exact_edt_sq_2d_reference(w, h, &obs), "{w}x{h} d={d}");
+            }
+        }
+    }
+
+    #[test]
+    fn edt_matches_brute_force_on_small_grids() {
+        for seed in 1..40u64 {
+            let (w, h) = (1 + (seed as usize * 7) % 23, 1 + (seed as usize * 11) % 19);
+            let obs = random_grid(w, h, 40_000 + seed * 9_000, seed);
+            let b = brute(w, h, &obs);
+            assert_eq!(exact_edt_sq_2d(w, h, &obs), b, "{w}x{h} seed={seed}");
+            assert_eq!(exact_edt_sq_2d_reference(w, h, &obs), b, "{w}x{h} seed={seed}");
+        }
+    }
+
+    #[test]
+    fn edt_matches_reference_on_street_like_lines() {
+        // Thin road lines at irregular spacing, the pattern `rasterize` produces.
+        let (w, h) = (700, 523);
+        let mut obs = vec![false; w * h];
+        let mut s = 7u64;
+        for _ in 0..40 {
+            let r = (xorshift(&mut s) as usize) % h;
+            let c = (xorshift(&mut s) as usize) % w;
+            for x in 0..w {
+                obs[r * w + x] = true;
+            }
+            for y in 0..h {
+                obs[y * w + c] = true;
+            }
+        }
+        assert_eq!(exact_edt_sq_2d(w, h, &obs), exact_edt_sq_2d_reference(w, h, &obs));
+    }
 }
