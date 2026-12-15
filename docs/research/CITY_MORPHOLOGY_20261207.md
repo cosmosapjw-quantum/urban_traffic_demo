@@ -1590,3 +1590,73 @@ elongation diagnosis, 6 validation reuse); Rust `--lib` 531 passed, 8 ignored; f
 `metroflow-morph-city feeder-platforms` splits long urban bridge decks along their original 3D centreline in a separately bound native snapshot. Build its manifest with `metroflow-native-city prepare` and use `arterial-feeder` with `metroflow-qim-mm-prepare`. Use the matching manifest, sidecar and checkpoint identity together. The original fabric remains the morphology reference.
 
 On the seed-11 fabric river city, the combined feeder and timetable candidate served all 642 doors within 900 walking seconds. All 30,020 requested transit trips completed; no trips were reassigned. Scheduled runs changed from 540 to 2,160. The mid-bridge stop on `b833-13394` recorded 84 boardings and 85 alightings among completed trips without replanning. These are joint-intervention results, not a platform-only effect. Counts, exposure, replay digests and inputs: `results/q08_release_candidate_20261209/s2_transit_validation.json`.
+
+### 10.19 First production release v1.5.1: density reading, Repair-1 direction, the v2.1 block-area regression and the withdrawn v2.2 correction (2026-12-15)
+
+This section records the release audit of 2026-12-15 and the Q11 work that followed it
+(`docs/qim/q11_first_production_release_20261215/`). The production generator stays v2.1
+(`atlas_fabric_prod.rs`, Q09-N07). Apart from the test fix of item 6, nothing under `crates/`
+differs from `37ef5a76`.
+
+1. **The own-tile density factor describes the generator, not the towns.** The own-tile factor of
+   §10.17 item 1 (`own_mask_weighted_face_over_measured`, family geometric means 1.215-1.457) is,
+   town by town, the exact product of three choices in how the generator represents a town
+   (`density_gap_split_7a203fc2.json`, all 109 towns, largest relative error 3.3e-16): the
+   20-level quantile cut of the town's face-area tail (`town_tail_over_q20`, GM 1.058-1.139); the
+   further loss when the town is described by its tiles' own 20-level means
+   (`q20_over_tile_block_mean`, GM 1.078-1.153); and weighting tiles by mask area rather than by
+   blocks (`tile_spatial_weighting`, GM 1.030-1.213, largest in estates). Where §10.17 says the
+   remaining gap "already lies in the town tile statistics", read: it lies in the generator's
+   representation of those statistics. Each of the three can be changed in the generator.
+2. **Repair 1 raised the median elongation in two families only.** In the table of §10.17 item 3
+   (`elongation_repair_18ff0987.json`) the generated 50% elongation level sat below the towns in
+   all five families. `18ff0987` moved it toward the towns in estates (1.750 to 1.762; towns
+   1.823) and gridiron (1.788 to 1.836; towns 2.235), and away from them in compact (1.738 to
+   1.725; 1.870), fine-grain (1.719 to 1.710; 1.871) and mixed (1.742 to 1.741; 1.891). In three
+   of five families the repair did not act in its intended direction, besides the ratio
+   regressions reported there.
+3. **Cause of the v2.1 block-area regression.** `fabric_calibrate_prod` (Q09-N07) multiplies every
+   donor-tile block-area quantile by a family `effective_area_debias_factor` of 1.94 (gridiron) to
+   2.592 (estates) and trims the result with hand-set caps. The density gate is met by moving the
+   whole block-area distribution. Held-out `block_face_m2` ratios (family medians; lower is
+   closer), v2.0 to v2.1: compact 1.351 to 3.781, fine-grain 1.162 to 2.159, estates 2.280 to
+   2.791, gridiron 1.315 to 1.644, mixed 1.367 to 2.537. The paired v2.1/v2.0 area W1 geometric
+   ratio [95% town-clustered CI] of Q10 C08/2 is 2.548 [1.871, 3.382] (compact), 1.575
+   [1.037, 2.346] (fine-grain), 2.482 [1.579, 3.852] (mixed), 1.250 [0.914, 1.679] (estates) and
+   1.227 [0.840, 1.775] (gridiron): a regression in three families, unresolved in two. In return
+   the v2.1 density medians are 0.890, 0.908, 1.163, 1.206 and 0.960 (compact, fine-grain,
+   estates, gridiron, mixed).
+4. **One pre-registered cause correction (v2.2), withdrawn.** As a user-authorised exception to
+   rule 8, one correction was pre-registered (`444dddbc`) before any run: expected-count planning
+   with a dealt strip (A), the measured tail restored and donor tiles weighted by expected face
+   area (B), and the open-land deficit taken from the measured base face share (C), with keep
+   criteria K1-K7. Build `377b2746` failed K1 (217 of 218 cities; estates `gb_harlow` seed 12 was
+   refused by the frozen check p95 block <= 120,000 m2) and K2 (density medians compact 0.981,
+   fine-grain 1.106, estates 1.403, gridiron 1.325, mixed 1.148 against [0.85, 1.25]). K3-K6
+   held: 60-ratio geometric mean 1.518 (v2.1 1.631, v2.0 1.848); held-out `block_face_m2` 1.501,
+   1.208, 1.527, 1.269 and 0.979 in the same family order; gridiron elongation 1.202; sweep 50 of
+   50. K7 was not run. The combined correction overshot density in the two families whose towns
+   have the lowest (estates, 0.543) and the highest (gridiron, 0.754) mask face share (GM), so the
+   face share alone does not explain the overshoot; A, B and C were not ablated separately, and
+   none is named as its sole cause. v2.2 was withdrawn as pre-registered (`99d105ac`; `git diff
+   37ef5a76 -- crates/` is empty after the restore). Its records stay in
+   `results/q11_first_production_release_20261215/v22_attempt/`. Block size and block shape are
+   closed; no second attempt follows.
+5. **What v1.5.1 ships.** The v2.1 generator: density medians in [0.85, 1.25], block areas larger
+   than the held-out towns (item 3). The v2.0 code is kept byte for byte, and both style
+   prefixes stay selectable (`fabric-prod-*` for v2.1, `fabric-*` for v2.0; `atlas_morph.rs`).
+   v2.0 is closer in block area (`block_face_m2` 1.162-2.280) but denser (density medians
+   1.537-2.607, outside the gate).
+6. **Release checks.** After the Q10 V03 promotion of `PLAN.json` to v1.5.1 (`APPROVED`,
+   `release_accepted: true`), `crates/metroflow-control/tests/cli.rs` still treated every version
+   other than 1.5.0 as unaccepted, so the sealed candidate `523d4a6c` failed its own workspace
+   suite. The test now treats the v1.5.x line as self-contained (`962f238f`). With that fix the
+   release-profile workspace suite passed 1,332 tests (0 failed, 22 ignored, 193 test binaries)
+   and the frontend 44 tests (3 skipped) against the native binary. The product CI workflow
+   (`.github/workflows/product-ci.yml`) ends in the job `ci gate` that `main` requires; its runs
+   are recorded in the Q11 receipts.
+7. **The `v1.5.0` tag.** The annotated tag `v1.5.0` (object `aefd9ffe`, created 2026-12-14 07:59,
+   message "Q09 zero-blocker production release") points at `01c80b43`, the 2026-08-24 merge of
+   PR #23 on `main`, which holds no Q09 or Q10 file and no `docs/qim/PLAN.json`. The Q09 release
+   state is `46287c81` (2026-12-14 07:32; `PLAN.json` = `PLAN_1_5_0.json`, `64da13b0...`). The
+   tag is left as it is. A rollback to the Q09 release means `46287c81`, not the tag.

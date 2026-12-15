@@ -9,6 +9,7 @@ v1.5.1 승인 검증은 `metroflow-q10-release-gate --root . --require-approved`
 원본 exact V03은 역사적 참조 모형으로 보존하며, 25,760 s의 미완주 기록과 이전 수용 계약은
 변경 없이 유지한다. QIM-KW는 100,000명 세 도시 실제 24h replay 기반의 개발 엔진이다.
 새 후보 수용과 제품 release는 별도 판정한다.
+v1.5.1 후보 정비 기록(Q11)은 [과학 정본 Q11](docs/qim/RESEARCH_SSOT_KO.md)과 [형태 기록 §10.19](docs/research/CITY_MORPHOLOGY_20261207.md)에 있다. 생산 생성기 v2.1(`fabric-prod-*`)의 블록은 held-out 도시보다 크며, 사전 등록한 v2.2 교정은 기준 미달로 철회했다. 기존 `v1.5.0` 태그는 Q09 코드가 없는 `01c80b43`을 가리키고, Q09 릴리스 상태는 `46287c81`이다.
 
 [교통 물리와 경로 선택 실험](docs/research/Q08_TRAFFIC_PHYSICS_KO.md) · [실험 결과](results/q08_release_candidate_20261209/s3/)
 
