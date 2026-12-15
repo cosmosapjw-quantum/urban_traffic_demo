@@ -1,0 +1,60 @@
+{
+  "schema": "metroflow-q04-plan-admission-scoped-review-v1",
+  "reviewer": "/root/donors_vigil_rkte",
+  "status": "scoped_review_complete_after_component_containment_repair",
+  "no_remaining_concrete_findings_in_reviewed_scope": true,
+  "source_files": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-control/src/q04_gate.rs": "718e92e360a88e7c7e40190c9fb54238be66ecdd78b64bfcfb9368e189b00ec1",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-control/src/qim_plan.rs": "7ba02fded2f6f9651cff259145e1075de41798db78870e8901f1268c3790ac1d",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-control/src/q03_gate.rs": "67690f8a8bcf9ea30affe412d3dd2424b7746d92571126f138aafe82ab690bee",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_completion.rs": "5a96e97cba17907f16da409b5f0bbff6e9c203e967725a2a3106bc05e7abb447",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/C09/PLAN_1_2.json": "861c9f5ee21ecda7ed6db85bf314b31693a661375b34d7457b9e4761d90a01a9"
+  },
+  "central_test_evidence": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c09_plan_containment_red1.log": {
+      "sha256": "418bd54fe58a5a719b39666230319fc3a7f392b098b98522374d65868aa6a05d",
+      "observed_result": "same-byte escaped component was accepted; one test failed"
+    },
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c09_plan_containment_red1.exit": {
+      "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+      "exit": 101
+    },
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c09_plan_test2.log": {
+      "sha256": "be652d189ff42114d987813f61295644e12ffa0c4dcb37570a71bcfe01372885",
+      "passed": 38,
+      "failed": 0,
+      "ignored": 0
+    },
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c09_plan_test2.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "exit": 0
+    }
+  },
+  "fixed_finding": {
+    "id": "C09-plan-component-containment",
+    "classification": "publication path containment; exact science bytes were not falsified",
+    "repair": "All eight component paths use canonical repository-relative containment before hashing.",
+    "same_consumer_control": "eight ordinary files accepted; identical-byte external resource_audit.json symlink rejected at escapes repository"
+  },
+  "checked_boundaries": [
+    "pinned historical PLAN1.2 and fixed archived Q03 producer sources",
+    "exact allowed PLAN1.3 delta and Coastal43200 horizon",
+    "strict duplicate JSON rejection",
+    "exact13 gates/8 reports/7 subjects/13 jobs/18 unique actual full-day processes for planned alias snapshot",
+    "C05 producer distinct from C07 validator",
+    "canonical retained inputs and complete execution/rusage attempt-set equality",
+    "separate science and final publication/backup closure"
+  ],
+  "pending": {
+    "actual_scientific_gate_sha256": null,
+    "compiled_scientific_sha256": "",
+    "positive_actual_plan_1_3_execution": false,
+    "publication_and_restore_closure": false
+  },
+  "reviewer_source_edits": false,
+  "reviewer_builds_or_tests": 0,
+  "reviewer_extra_physics_for_review": 0,
+  "scientific_q04_pass": false,
+  "full_q04_completion": false,
+  "assumption": "Declared immutable evidence snapshot; streaming hashes and directory enumeration are not transactional locks against arbitrary concurrent changes."
+}

@@ -1,0 +1,80 @@
+
+target/release/metroflow-akm4-e6-audit:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000c2110 <metroflow_headless::e6_audit::ring::avx2>:
+   c2110:	50                   	push   %rax
+   c2111:	b0 01                	mov    $0x1,%al
+   c2113:	48 85 f6             	test   %rsi,%rsi
+   c2116:	0f 84 03 01 00 00    	je     c221f <metroflow_headless::e6_audit::ring::avx2+0x10f>
+   c211c:	4c 8b 07             	mov    (%rdi),%r8
+   c211f:	4c 2b 47 08          	sub    0x8(%rdi),%r8
+   c2123:	41 0f 93 c1          	setae  %r9b
+   c2127:	49 39 d0             	cmp    %rdx,%r8
+   c212a:	41 0f 96 c0          	setbe  %r8b
+   c212e:	45 20 c8             	and    %r9b,%r8b
+   c2131:	41 80 f8 01          	cmp    $0x1,%r8b
+   c2135:	0f 85 e9 00 00 00    	jne    c2224 <metroflow_headless::e6_audit::ring::avx2+0x114>
+   c213b:	41 b8 01 00 00 00    	mov    $0x1,%r8d
+   c2141:	48 83 fe 03          	cmp    $0x3,%rsi
+   c2145:	72 7c                	jb     c21c3 <metroflow_headless::e6_audit::ring::avx2+0xb3>
+   c2147:	c4 e1 f9 6e c2       	vmovq  %rdx,%xmm0
+   c214c:	c4 e2 7d 59 c0       	vpbroadcastq %xmm0,%ymm0
+   c2151:	c4 e1 f9 6e c9       	vmovq  %rcx,%xmm1
+   c2156:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+   c215b:	4c 8d 46 fd          	lea    -0x3(%rsi),%r8
+   c215f:	49 83 e0 fe          	and    $0xfffffffffffffffe,%r8
+   c2163:	49 83 c0 03          	add    $0x3,%r8
+   c2167:	4c 8d 4f 10          	lea    0x10(%rdi),%r9
+   c216b:	41 ba 02 00 00 00    	mov    $0x2,%r10d
+   c2171:	66 66 66 66 66 66 2e 	data16 data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+   c2178:	0f 1f 84 00 00 00 00
+   c217f:	00
+   c2180:	c4 c1 7e 6f 11       	vmovdqu (%r9),%ymm2
+   c2185:	c4 c1 6d fb 59 f0    	vpsubq -0x10(%r9),%ymm2,%ymm3
+   c218b:	c5 fd 70 e2 44       	vpshufd $0x44,%ymm2,%ymm4
+   c2190:	c5 fd 70 d2 ee       	vpshufd $0xee,%ymm2,%ymm2
+   c2195:	c5 dd fb d2          	vpsubq %ymm2,%ymm4,%ymm2
+   c2199:	c4 e2 65 37 e1       	vpcmpgtq %ymm1,%ymm3,%ymm4
+   c219e:	c5 dd eb db          	vpor   %ymm3,%ymm4,%ymm3
+   c21a2:	c4 e2 6d 37 e0       	vpcmpgtq %ymm0,%ymm2,%ymm4
+   c21a7:	c5 dd eb d2          	vpor   %ymm2,%ymm4,%ymm2
+   c21ab:	c5 e5 eb d2          	vpor   %ymm2,%ymm3,%ymm2
+   c21af:	c4 e2 7d 0f d2       	vtestpd %ymm2,%ymm2
+   c21b4:	75 6e                	jne    c2224 <metroflow_headless::e6_audit::ring::avx2+0x114>
+   c21b6:	49 83 c2 02          	add    $0x2,%r10
+   c21ba:	49 83 c1 20          	add    $0x20,%r9
+   c21be:	49 39 f2             	cmp    %rsi,%r10
+   c21c1:	72 bd                	jb     c2180 <metroflow_headless::e6_audit::ring::avx2+0x70>
+   c21c3:	49 39 f0             	cmp    %rsi,%r8
+   c21c6:	73 57                	jae    c221f <metroflow_headless::e6_audit::ring::avx2+0x10f>
+   c21c8:	4d 89 c1             	mov    %r8,%r9
+   c21cb:	49 c1 e1 04          	shl    $0x4,%r9
+   c21cf:	4a 8b 04 0f          	mov    (%rdi,%r9,1),%rax
+   c21d3:	4e 8b 4c 0f 08       	mov    0x8(%rdi,%r9,1),%r9
+   c21d8:	49 89 c2             	mov    %rax,%r10
+   c21db:	4d 29 ca             	sub    %r9,%r10
+   c21de:	41 0f 93 c3          	setae  %r11b
+   c21e2:	49 39 d2             	cmp    %rdx,%r10
+   c21e5:	0f 96 c2             	setbe  %dl
+   c21e8:	44 20 da             	and    %r11b,%dl
+   c21eb:	80 fa 01             	cmp    $0x1,%dl
+   c21ee:	75 34                	jne    c2224 <metroflow_headless::e6_audit::ring::avx2+0x114>
+   c21f0:	49 ff c8             	dec    %r8
+   c21f3:	49 39 f0             	cmp    %rsi,%r8
+   c21f6:	73 33                	jae    c222b <metroflow_headless::e6_audit::ring::avx2+0x11b>
+   c21f8:	49 c1 e0 04          	shl    $0x4,%r8
+   c21fc:	4a 2b 04 07          	sub    (%rdi,%r8,1),%rax
+   c2200:	0f 93 c2             	setae  %dl
+   c2203:	48 39 c8             	cmp    %rcx,%rax
+   c2206:	40 0f 96 c6          	setbe  %sil
+   c220a:	4e 2b 4c 07 08       	sub    0x8(%rdi,%r8,1),%r9
+   c220f:	0f 93 c0             	setae  %al
+   c2212:	20 d0                	and    %dl,%al
+   c2214:	49 39 c9             	cmp    %rcx,%r9
+   c2217:	0f 96 c1             	setbe  %cl
+   c221a:	40 20 f0             	and    %sil,%al
+   c221d:	20 c8                	and    %cl,%al
+   c221f:	59                   	pop    %rcx

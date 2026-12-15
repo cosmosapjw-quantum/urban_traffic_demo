@@ -1,0 +1,50 @@
+{
+  "baseline": "917250eddca6b6fd99abd7625e609525dabaed86",
+  "checks": [
+    {
+      "path": "crates/metroflow-headless/src/akm4_footprint/midpoint.rs",
+      "sha256": "7e1651c23fcbdd0003590f158680decb2fe0c0cea98d602701d4ab2ac968eaca",
+      "baseline_byte_identity": true
+    },
+    {
+      "path": "crates/metroflow-headless/src/akm4_footprint/midpoint/affine.rs",
+      "sha256": "88d2aaf0f9fdbd9f99a9031eadff7a546784f703e7567aa0e06b9b536005c183",
+      "baseline_byte_identity": true
+    },
+    {
+      "path": "artifacts/akm4_e1_affine_flow_20261201/C07_MATRIX.json.gz",
+      "sha256": "fed2078636ab9e70371c47a8e21a34d62f6e58f7bc96ab6a2a6c67987dabe216",
+      "baseline_byte_identity": true
+    },
+    {
+      "path": "artifacts/akm3_k06_timetable_20261129/C09_independent.py",
+      "sha256": "a902aec0a1b43cef36d5bcd064525309e9aead35d7546abe3e38f9dca26d3526",
+      "baseline_byte_identity": true
+    },
+    {
+      "path": "artifacts/akm3_k06_timetable_20261129/C09_independent.json",
+      "sha256": "cb733607cb4ac42c8636d67a0e92c65b8351135d9ffbd4f1321b26cdc6d0853d",
+      "baseline_byte_identity": true
+    },
+    {
+      "path": "artifacts/akm2_g06_service_certificate_20261129/valley-original.manifest.json",
+      "sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "baseline_byte_identity": true
+    },
+    {
+      "path": "artifacts/akm2_g06_service_certificate_20261129/C07_service.json",
+      "sha256": "f1099411bba2b56e0c1672b2c5e6db162d5aeded9a4bbb125fbba7c9464f5175",
+      "baseline_byte_identity": true
+    },
+    {
+      "path": "artifacts/akm3_k05_owner_checkpoint_20261129/C07_matrix.json",
+      "sha256": "96e70c586082c3f9f29158f54fdc182319a01165785400b15defc5127dfbc7b6",
+      "baseline_byte_identity": true
+    },
+    {
+      "path": "artifacts/akm3_k06_timetable_20261129/C07_matrix.json",
+      "sha256": "a511ba481344f6dcaf27ff6f0517344a80ca4ddc386f942c29d44a76399c5fba",
+      "baseline_byte_identity": true
+    }
+  ]
+}

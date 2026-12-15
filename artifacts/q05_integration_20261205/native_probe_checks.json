@@ -1,0 +1,160 @@
+{
+  "schema": "metroflow-q05-native-probe-checks-v1",
+  "created_utc": "2026-12-05T02:39:44.525822+00:00",
+  "status": "IMPLEMENTATION_VERIFIED_SCOPED",
+  "scope": "existing departure-only dynamic routing admitted to native observer; bounded actual route decisions, cost information, and ex-post outcomes; no physical law or canonical codec change",
+  "basis_commit": "77aee635056a02ffac426663a5f7659135c3a965",
+  "source_files": {
+    "crates/metroflow-rust/src/v1_qim_stream.rs": "a6e1d5f2413c7dbcfc57a163e966a6cac065a2e18144e5ce777a69332a3920d2",
+    "crates/metroflow-rust/src/v1_qim_route.rs": "b89836aec5a731c858207cc570682dced9ead157ed0606e0351e186c67d2398d",
+    "crates/metroflow-rust/src/v1_qim_engine.rs": "064091a3228864251543160f069d61b550aed6df5513d9f9afe8d344e6b13148"
+  },
+  "input": {
+    "manifest": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a0/epoch_0/balanced/manifest.json",
+    "manifest_sha256": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b",
+    "mm": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a0/epoch_0/balanced/mm.json",
+    "mm_sha256": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56"
+  },
+  "red": {
+    "argv": [
+      "/home/cosmosapjw/metroflow_q05_replay_target_20261205/release/metroflow-qim-run",
+      "--stream",
+      "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a0/epoch_0/balanced/manifest.json",
+      "600",
+      "/tmp/metroflow-q05-route-red-20261205/day.json",
+      "300",
+      "600",
+      "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off;mm=/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a0/epoch_0/balanced/mm.json"
+    ],
+    "exit_code": 1,
+    "wall_s": 5.13,
+    "error": "stream requires fresh unit-replica anchors KW, fixed routing, multimodal and matched registry",
+    "successful_receipt_exists": false,
+    "binary_identity_note": "pre-edit existing source-d13ad87b release binary; its executable hash was not separately observed at RED time"
+  },
+  "green": {
+    "argv": [
+      "/home/cosmosapjw/metroflow_q05_replay_target_20261205/release/metroflow-qim-run",
+      "--stream",
+      "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a0/epoch_0/balanced/manifest.json",
+      "600",
+      "/tmp/metroflow-q05-route-green-20261205/day.json",
+      "300",
+      "600",
+      "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off;mm=/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a0/epoch_0/balanced/mm.json"
+    ],
+    "exit_code": 0,
+    "wall_s": 5.01,
+    "executable_sha256": "64e88eb2d034929d0858140606ed7c846abd7e66d95c6fcbc3781f9b6b6a58fc",
+    "receipt": "/tmp/metroflow-q05-route-green-20261205/day.json",
+    "receipt_sha256": "f0459bf6e0868371a62857ed465002f51373e0991e46b1d4e00fe57c93e9fddf",
+    "stream": "/tmp/metroflow-q05-route-green-20261205/stream.jsonl",
+    "stream_sha256": "810c3869da915f88a143227b6d936d4effb180c4d0c481b6db02f11f69987501",
+    "records": [
+      "header",
+      "frame",
+      "frame",
+      "end"
+    ],
+    "frame_times_s": [
+      300.0,
+      600.0
+    ],
+    "route_active": true,
+    "route_probe_coverage": {
+      "evaluations_seen": 0,
+      "hour_width_s": 3600,
+      "observed_through_s": 600.0,
+      "outside_supported_day": 0,
+      "path_cell_limit_per_path": 20000,
+      "record_count": 0,
+      "record_limit": 48,
+      "recording_started_s": 0.0,
+      "retained_path_cells": 0,
+      "switches_seen": 0
+    },
+    "state_sha256": "96a57e123a749ea48b7d20ad45b7e076383a5f661942534b88f6ce679a6d8cf6",
+    "scope": "600s no-traffic public CLI acceptance and complete stream terminator, not a traffic-time parity campaign"
+  },
+  "build": {
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "-p",
+      "metroflow-rust",
+      "--bin",
+      "metroflow-qim-run"
+    ],
+    "environment": {
+      "CARGO_TARGET_DIR": "/home/cosmosapjw/metroflow_q05_replay_target_20261205"
+    },
+    "exit_code": 0,
+    "wall_s": 64.35,
+    "warnings": 127,
+    "executable_sha256": "64e88eb2d034929d0858140606ed7c846abd7e66d95c6fcbc3781f9b6b6a58fc"
+  },
+  "focused_tests": {
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "metroflow-rust",
+      "--lib",
+      "qim_route_probe",
+      "--",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "passed": 4,
+    "failed": 0,
+    "ignored": 0,
+    "filtered_out": 494,
+    "test_runtime_s": 0.01,
+    "assertions": [
+      "canonical physical+routing bytes unchanged with probes on/off",
+      "fresh decoder omits diagnostic history and resumes identical state",
+      "actual 7.3s refresh/Offer fixture retains known40s incumbent vs38s candidate and legal crossing choice",
+      "future scheduled egress excluded from observed completion",
+      "no gain-bounded candidate represented as null, not fabricated path",
+      "one-hour deterministic selection <=48 records and explicit path truncation"
+    ]
+  },
+  "regression": {
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "metroflow-rust",
+      "--lib",
+      "qim",
+      "--",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "passed": 111,
+    "failed": 0,
+    "ignored": 4,
+    "filtered_out": 383,
+    "test_runtime_s": 158.26
+  },
+  "logs": {
+    "native_probe_targeted.log": {
+      "sha256": "fc0b8628efae3cc65ed22ca99a273c777d2b5b2b444fb3c58387d06971c5b585",
+      "source_log_sha256": "10a1800a477d9271d91b95b458c677ecaf796a1121583c2fa6921a2d3e81ec57"
+    },
+    "native_probe_regression.log": {
+      "sha256": "21d7b8d96884be411e107ba18e660e3f8ef876d4b7b95ab458ddd87ea3daa8bc",
+      "source_log_sha256": "d7f952bc6d572ecbdf68976cb8b454328eef4c75142d0f9f23a09049a2d262d0"
+    },
+    "native_probe_build.log": {
+      "sha256": "50c974e62a0e4fe059cee776049845cd32b291b7da94874f96f323468e788261",
+      "source_log_sha256": "4b429166c15d15f557369f668693f74e72ee05f3042128ea7b20df6582ff9b13"
+    }
+  },
+  "not_yet_claimed": [
+    "actual traffic-bearing full-day stream observer-on/off equality on the selected H0/H1 pair",
+    "actual new city restart under streaming with route diagnostics",
+    "Q05 integration completion or release"
+  ]
+}

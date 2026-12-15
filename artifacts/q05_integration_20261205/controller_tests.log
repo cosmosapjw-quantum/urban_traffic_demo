@@ -1,0 +1,57 @@
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_q05_replay_20261205/crates/metroflow-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.71s
+     Running unittests src/lib.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow_control-3a4bdd8497560499)
+
+running 49 tests
+test compare::tests::same_tolerance_and_shape_as_historical_comparator ... ok
+test q03_campaign::tests::composition_uses_whole_outward_mass_and_measured_work_correction ... ok
+test q03_campaign::tests::fate_closure_includes_every_outcome_and_stranded_subset ... ok
+test q03_campaign::tests::capacity_only_rejects_nonwork_or_mode_edits ... ok
+test q03_campaign::tests::fixed_sidecar_rejects_supply_drift_but_allows_policy_records ... ok
+test qim_acceptance::tests::refinement_validates_means_and_every_bin ... ok
+test q03_gate::tests::evidence_rejects_changed_bytes ... ok
+test qim_plan::acceptance_tests::q03_keeps_existing_coastal_observation_horizon ... ok
+test qim_plan::acceptance_tests::q04_revision_preserves_coastal_noon_and_weekday_horizons ... ok
+test qim_plan::acceptance_tests::q05_revision_preserves_coastal_noon_and_weekday_horizons ... ok
+test qim_plan::acceptance_tests::refinement_receipt_recomputes_means_and_curves ... ok
+test q03_gate::tests::promotion_preserves_historical_failure_and_other_nodes ... ok
+test qim_plan::acceptance_tests::status_only_or_incomplete_acceptance_is_rejected ... ok
+test qim_plan::q04_gate::strict_json::tests::duplicate_science_keys_fail_at_any_depth ... ok
+test qim_plan::q04_gate::tests::exact_promotion_rejects_unrelated_status_and_contract_changes ... ok
+test qim_plan::q04_gate::tests::recorded_attempt_set_rejects_added_or_removed_evidence ... ok
+test qim_plan::q05_gate::strict_json::tests::valid_serialization_controls_keep_exact_values ... ok
+test qim_plan::q04_gate::tests::recorded_attempt_set_rejects_hidden_symlink_evidence ... ok
+test qim_plan::q04_gate::strict_json::tests::valid_serialization_controls_keep_exact_values ... ok
+test qim_plan::q05_gate::strict_json::tests::duplicate_science_keys_fail_at_any_depth ... ok
+test qim_plan::q04_gate::tests::published_components_reject_external_same_byte_symlink ... ok
+test qim_acceptance::tests::supplied_inputs_reject_tamper_and_foreign_case_before_resealing ... ok
+test qim_replay::benchmark::actual_input_bench ... ignored, explicit actual-input performance experiment
+test qim_replay::benchmark::simd_candidate_bench ... ignored, explicit SIMD candidate experiment; not production
+test qim_plan::q04_gate::tests::content_admission_rejects_changed_missing_and_unfrozen_bytes ... ok
+test qim_spatial::spatial_benchmark::actual_sparse_scan ... ignored, explicit actual-data benchmark
+test terminal::tests::distinct_source_days_not_cumulative_counts ... ok
+test qim_review::tests::exact_interval_balance_and_units ... ok
+test terminal::tests::exact_partitions_and_merge ... ok
+test qim_acceptance::tests::supplied_regridding_preserves_calendar_policy_and_dt5_bytes ... ok
+test terminal::pin_tests::rejects_wrong_bytes_and_parent_traversal ... ok
+test qim_review::tests::sparse_order_and_initial_frame ... ok
+test q03_gate::tests::dense_inventory_rejects_missing_duplicate_or_foreign_inputs ... ok
+test q03_gate::tests::causal_chain_rejects_wrong_day_order_and_partial_acceptance ... ok
+test qim_plan::q05_gate::tests::missing_native_parity_and_failed_component_are_rejected ... ok
+test qim_plan::q05_gate::tests::promotion_preserves_numerical_contract_and_release_boundary ... ok
+test plan4::tests::cycle02_cannot_reuse_old_stage_or_unpin_parent ... ok
+test plan4::tests::cycle03_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle05_requires_immutable_parent_and_own_evidence ... ok
+test qim_plan::q05_gate::tests::component_hash_binding_and_browser_coverage_are_checked ... ok
+test plan4::tests::cycle06_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle07_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle04_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::cycle08_requires_immutable_parent_and_own_evidence ... ok
+test plan4::tests::rejects_promotion_skipped_stage_and_changed_targets ... ok
+test plan4::tests::cycle09_requires_immutable_parent_and_own_evidence ... ok
+test terminal::day_tests::actual_valley_and_negative_clock_or_replay ... ok
+test q03_gate::tests::recorded_q03_campaign_and_factor_evidence_bind ... ok
+test qim_plan::q04_gate::tests::exact_historical_q03_evidence_and_source_snapshot_still_validate ... ok
+
+test result: ok. 46 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 1.23s
+

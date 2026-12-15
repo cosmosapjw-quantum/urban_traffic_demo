@@ -1,0 +1,62 @@
+{
+  "schema": "q04-exact-delivery-copies-v1",
+  "files": [
+    {
+      "source": "/home/cosmosapjw/research_backups/metroflow_q04_entry_closure_20261204/SOURCE_C09_RESTORE.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C10/c09_restore/SOURCE_C09_RESTORE.json",
+      "sha256": "ea4ae90de7e5374b4249223d51167b3488b9ec41e4a82879a87e70bcfaf1e340",
+      "bytes": 772
+    },
+    {
+      "source": "/home/cosmosapjw/research_backups/metroflow_q04_entry_closure_20261204/RAW_C09_RESTORE.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C10/c09_restore/RAW_C09_RESTORE.json",
+      "sha256": "5e89c82cd77c6201f802f8225ea525cf1516d19a5edb17e80ac341bfd9da74e4",
+      "bytes": 846
+    },
+    {
+      "source": "/home/cosmosapjw/research_backups/metroflow_q04_entry_closure_20261204/SOURCE_CHAIN.C09.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C10/c09_restore/SOURCE_CHAIN.C09.json",
+      "sha256": "a1b259e9a95fe2a63f8c4cffdbcb2fc3efb527ae2de1be84000fd21ecc14b85f",
+      "bytes": 25690
+    },
+    {
+      "source": "/home/cosmosapjw/research_backups/metroflow_q04_entry_closure_20261204/RAW_CHAIN.C09.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C10/c09_restore/RAW_CHAIN.C09.json",
+      "sha256": "300cf38ef7433bec1ee95bd0e546f3ebe115639ecbaaa6da859e94272d85cb21",
+      "bytes": 1074
+    },
+    {
+      "source": "/home/cosmosapjw/research_backups/metroflow_q04_entry_closure_20261204/SOURCE_C09_HISTORICAL_COVERAGE.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C10/c09_restore/SOURCE_C09_HISTORICAL_COVERAGE.json",
+      "sha256": "06b4ab6eddc64d55bd457b8de632afbe56a94066d1427638a95cbc585ffcce78",
+      "bytes": 12577
+    },
+    {
+      "source": "/home/cosmosapjw/research_backups/metroflow_q04_entry_closure_20261204/RAW_C09_MANIFEST.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C10/c09_restore/RAW_C09_MANIFEST.json",
+      "sha256": "7145834d87a22ee8a2d0c85900750213939fc9bd4567d3677c57abbb2fe17c73",
+      "bytes": 1809059
+    },
+    {
+      "source": "/home/cosmosapjw/research_backups/metroflow_q04_entry_closure_20261204/BOOTSTRAP.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C10/c09_restore/BOOTSTRAP.json",
+      "sha256": "66db8c7ebe78620aaa14aefe675c862079f6d9e682f0fa9938a1ce4bbcf78ec2",
+      "bytes": 1614
+    },
+    {
+      "source": "/home/cosmosapjw/research_backups/metroflow_q04_entry_closure_20261204/OWNER.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C10/c09_restore/OWNER.json",
+      "sha256": "378795e0df5bfaf6a8eddaed925e077b99cb495add606eb4875c37fa3054eeb9",
+      "bytes": 258
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/push_receipts.jsonl",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C10/push_receipts_before_C10.jsonl",
+      "sha256": "0fc0599a879927526eff0de53307200d4d79a133b35090699ed5849895ce603a",
+      "bytes": 9148,
+      "scope": "exact historical nineteen-stage prefix; twentieth C10 commit recorded externally after publication"
+    }
+  ],
+  "full_q04_completion": false,
+  "publication_and_backup_pending": true
+}

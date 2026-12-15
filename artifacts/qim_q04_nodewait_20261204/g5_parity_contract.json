@@ -1,0 +1,34 @@
+{
+  "schema": "metroflow.g5_port.parity.v1",
+  "source_commit": "ea7aa2da05d2f1ae5001f806cbc8221217a76621",
+  "input": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/f3/g5_cases.json",
+  "input_sha256": "deb175397de92a1c856d31152c70834990beeb99fcfaaeb4d6d80f1b909adf37",
+  "binary": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+  "binary_sha256": "ec1790e0c5542b76e73905aaa8258c7a9e0e0548894ac8a7a242f715aeba9417",
+  "oracle_sha256": "13f7ae1bbaae51a575cbe3bcfebe2d6c692d6cba50bb0ede90978dbcaa4c4e12",
+  "structural_rule": "keys, arrays, counts, booleans, nulls, strings exact; object key order ignored",
+  "numerical_rule": "abs(native-reference) <= 64 * f64::EPSILON * max(1, abs(reference))",
+  "epsilon": 2.220446049250313e-16,
+  "native_worker_rule": "full JSON output bytes equal across worker counts and repeats",
+  "expected_scientific_exit": 1,
+  "expected_results": {
+    "corridor": false,
+    "merge": true,
+    "diverge": true,
+    "free_traversal": true,
+    "finite_storage": true
+  },
+  "benchmark": {
+    "repeats": 3,
+    "arms": [
+      "python",
+      "native1",
+      "native4"
+    ],
+    "output": "full report and results stdout for every arm",
+    "order": "repeat-major: python, native1, native4",
+    "per_process_wall_cap_s": 30,
+    "measurement": "GNU /usr/bin/time plus Bash EPOCHREALTIME boundaries",
+    "concurrency": "serial; parent confirms no city engine during measurements"
+  }
+}

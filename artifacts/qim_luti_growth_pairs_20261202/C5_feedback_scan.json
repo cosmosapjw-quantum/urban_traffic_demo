@@ -1,0 +1,497 @@
+{
+  "fill_with_no_fit": 8688,
+  "pooled_fill": {
+    "mean": -0.004023859315009276,
+    "n": 18947,
+    "se_if_iid": 0.00010133222000176856
+  },
+  "pooled_project": {
+    "mean": -0.0024114572779497354,
+    "n": 1365,
+    "se_if_iid": 0.00029358005379315606
+  },
+  "project_with_no_fit": 32,
+  "schema": "qim_feedback_control_v1",
+  "campaigns": [
+    {
+      "name": "c2_full_o24",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "c2_full_o24_birth",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "c2_legacy_o24",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "c3_full_o24",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "c3_full_o24_birth",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "full_A_o24",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "full_A_o24_birth",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "full_B_o24",
+      "transitions": 5,
+      "fits": [
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls"
+      ]
+    },
+    {
+      "name": "full_B_o24_birth",
+      "transitions": 5,
+      "fits": [
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls"
+      ]
+    },
+    {
+      "name": "full_C_o24",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "full_C_o24_birth",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "legacy_A_o24",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "legacy_A_o24_birth",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "legacy_B_o24",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "legacy_C_o24",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pA_ah",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pB_ah",
+      "transitions": 5,
+      "fits": [
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls"
+      ]
+    },
+    {
+      "name": "pB_ah_bridge",
+      "transitions": 5,
+      "fits": [
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls"
+      ]
+    },
+    {
+      "name": "pB_ah_thru10",
+      "transitions": 5,
+      "fits": [
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls"
+      ]
+    },
+    {
+      "name": "pB_ah_thru10_cross2",
+      "transitions": 5,
+      "fits": [
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls"
+      ]
+    },
+    {
+      "name": "pB_o24",
+      "transitions": 5,
+      "fits": [
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls"
+      ]
+    },
+    {
+      "name": "pB_prior_load",
+      "transitions": 5,
+      "fits": [
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls",
+        "no_controls"
+      ]
+    },
+    {
+      "name": "pC2_ah",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC2_ah_bridge",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC2_ah_thru10",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC2_ah_thru10_bypass",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC2_ah_thru10_cross2",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC2_ah_x5",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC2_o24_x5",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC2_prior_load",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC3_ah",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC3_ah_bridge",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC3_ah_thru10",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC3_ah_thru10_cross2",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC3_ah_x5",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC3_prior_load",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC_ah",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC_ah_bridge",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC_ah_thru10",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC_ah_thru10_bypass",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC_o24",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC_prior_load",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "pC_prior_marginal",
+      "transitions": 5,
+      "fits": [
+        "identified",
+        "identified",
+        "identified",
+        "identified",
+        "identified"
+      ]
+    },
+    {
+      "name": "smoke",
+      "transitions": 1,
+      "fits": [
+        "identified"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1266 @@
+{
+  "new_days": 8,
+  "campaign_elapsed_s": 90.97886029,
+  "max_day_wall_s": 21.335422816,
+  "max_day_rss_bytes": 657305600,
+  "rows": [
+    {
+      "mask": 0,
+      "epoch": 10,
+      "metrics": {
+        "car_vehicles": 102000,
+        "cargo_delivered_kg": 998.9069767441861,
+        "cargo_requested_kg": 998.9069767441862,
+        "completed": 64925.0,
+        "completion_fraction": 0.9999075942153979,
+        "freight_consignment_mean_s": 2228.092681239579,
+        "freight_legs": 394,
+        "freight_max_load_kg": 136.6325581395349,
+        "freight_trucks": 20,
+        "requested": 64931.0,
+        "road_wait_vehicle_s": 1994034.6484925058,
+        "school_completed": 5314.0,
+        "school_completion_fraction": 0.9996237772761475,
+        "school_full_denominator_cost_s": 745.381231707537,
+        "school_requested": 5316.0,
+        "school_requested_weighted_destination_coverage": 0.29292919138362467,
+        "service_completed": 16613.0,
+        "service_completion_fraction": 0.999879626843214,
+        "service_cost_s": 610.3781333936349,
+        "service_full_denominator_cost_s": 610.3781333936378,
+        "service_requested": 16615.0,
+        "service_requested_weighted_destination_coverage": 0.6283355191792229,
+        "stranded": 0.0,
+        "total_opportunities": 43000.0,
+        "unfinished": 0.0,
+        "unreachable": 6.0,
+        "unsupported": 0.0,
+        "work_completed": 42998.0,
+        "work_completion_fraction": 0.999953488372093,
+        "work_full_denominator_cost_s": 639.2576702670993,
+        "work_requested": 43000.0,
+        "work_requested_weighted_destination_coverage": 0.8402705008112494
+      },
+      "job_investment": {
+        "added": 0,
+        "eligible_blocks": 218,
+        "eligible_slot_budget": 12663,
+        "nominal_workers": 53000,
+        "projects": [],
+        "rule": "rank_completed_over_requested_exact_rational; cap100/block; budget1000/epoch",
+        "stock_after": 43000,
+        "stock_before": 43000
+      },
+      "service_investment": {
+        "added": 0,
+        "eligible_slot_budget": 23100,
+        "projects": [],
+        "synthetic_cap": "initial+200 per site; total44000"
+      },
+      "freight_response": {
+        "active": false,
+        "added_kg": 0.0,
+        "after_kg": 1000.0,
+        "before_kg": 1000.0,
+        "delay_margin_s": 1371.4598987590207,
+        "delivery_margin": 0.009999999999999898,
+        "gate": true,
+        "prior_delivered_kg": 998.9069767441861,
+        "prior_delivery_ratio": 0.9999999999999999,
+        "prior_mean_delay_s": 2228.5401012409793,
+        "prior_realized_requested_kg": 998.9069767441862
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_0/epoch_10/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_0/epoch_10/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_0/epoch_10/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 656875520,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 19.718509642
+      }
+    },
+    {
+      "mask": 0,
+      "epoch": 11,
+      "metrics": {
+        "car_vehicles": 102008,
+        "cargo_delivered_kg": 998.9069767441861,
+        "cargo_requested_kg": 998.9069767441862,
+        "completed": 64932.0,
+        "completion_fraction": 0.9998768093624885,
+        "freight_consignment_mean_s": 2230.3744684174853,
+        "freight_legs": 394,
+        "freight_max_load_kg": 136.6325581395349,
+        "freight_trucks": 20,
+        "requested": 64940.0,
+        "road_wait_vehicle_s": 2299006.903963743,
+        "school_completed": 5303.0,
+        "school_completion_fraction": 0.9998114630467572,
+        "school_full_denominator_cost_s": 736.8917134390346,
+        "school_requested": 5304.0,
+        "school_requested_weighted_destination_coverage": 0.2920177707039883,
+        "service_completed": 16643.0,
+        "service_completion_fraction": 0.9999399182888729,
+        "service_cost_s": 604.2516403639365,
+        "service_full_denominator_cost_s": 604.2516403639365,
+        "service_requested": 16644.0,
+        "service_requested_weighted_destination_coverage": 0.6283067185325527,
+        "stranded": 0.0,
+        "total_opportunities": 43000.0,
+        "unfinished": 0.0,
+        "unreachable": 8.0,
+        "unsupported": 0.0,
+        "work_completed": 42986.0,
+        "work_completion_fraction": 0.99986043915147,
+        "work_full_denominator_cost_s": 650.8823578997436,
+        "work_requested": 42992.0,
+        "work_requested_weighted_destination_coverage": 0.8391006812516767
+      },
+      "job_investment": {
+        "added": 0,
+        "eligible_blocks": 218,
+        "eligible_slot_budget": 12663,
+        "nominal_workers": 53000,
+        "projects": [],
+        "rule": "rank_completed_over_requested_exact_rational; cap100/block; budget1000/epoch",
+        "stock_after": 43000,
+        "stock_before": 43000
+      },
+      "service_investment": {
+        "added": 0,
+        "eligible_slot_budget": 23300,
+        "projects": [],
+        "synthetic_cap": "initial+200 per site; total44000"
+      },
+      "freight_response": {
+        "active": false,
+        "added_kg": 0.0,
+        "after_kg": 1000.0,
+        "before_kg": 1000.0,
+        "delay_margin_s": 1371.9073187604208,
+        "delivery_margin": 0.009999999999999898,
+        "gate": true,
+        "prior_delivered_kg": 998.9069767441861,
+        "prior_delivery_ratio": 0.9999999999999999,
+        "prior_mean_delay_s": 2228.092681239579,
+        "prior_realized_requested_kg": 998.9069767441862
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_0/epoch_11/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_0/epoch_11/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_0/epoch_11/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 656306176,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 20.560463928
+      }
+    },
+    {
+      "mask": 1,
+      "epoch": 10,
+      "metrics": {
+        "car_vehicles": 103586,
+        "cargo_delivered_kg": 998.9069767441861,
+        "cargo_requested_kg": 998.9069767441862,
+        "completed": 65919.0,
+        "completion_fraction": 0.9998331563779767,
+        "freight_consignment_mean_s": 2228.2827951590916,
+        "freight_legs": 394,
+        "freight_max_load_kg": 136.6325581395349,
+        "freight_trucks": 20,
+        "requested": 65930.0,
+        "road_wait_vehicle_s": 2802434.9408245143,
+        "school_completed": 5304.0,
+        "school_completion_fraction": 0.9998114985862394,
+        "school_full_denominator_cost_s": 766.3480171844358,
+        "school_requested": 5305.0,
+        "school_requested_weighted_destination_coverage": 0.2912511077166411,
+        "service_completed": 16637.0,
+        "service_completion_fraction": 0.9998798004687782,
+        "service_cost_s": 612.1402327279742,
+        "service_full_denominator_cost_s": 612.1402327279754,
+        "service_requested": 16639.0,
+        "service_requested_weighted_destination_coverage": 0.6236210951558894,
+        "stranded": 0.0,
+        "total_opportunities": 44000.0,
+        "unfinished": 0.0,
+        "unreachable": 11.0,
+        "unsupported": 0.0,
+        "work_completed": 43978.0,
+        "work_completion_fraction": 0.9998181239485291,
+        "work_full_denominator_cost_s": 668.663086683453,
+        "work_requested": 43986.0,
+        "work_requested_weighted_destination_coverage": 0.8454307961624155
+      },
+      "job_investment": {
+        "added": 1000,
+        "eligible_blocks": 218,
+        "eligible_slot_budget": 12663,
+        "nominal_workers": 53000,
+        "projects": [
+          {
+            "added": 78,
+            "block": "103",
+            "completed": 848,
+            "local_limit": 78,
+            "requested": 848
+          },
+          {
+            "added": 100,
+            "block": "104",
+            "completed": 1024,
+            "local_limit": 100,
+            "requested": 1024
+          },
+          {
+            "added": 100,
+            "block": "108",
+            "completed": 339,
+            "local_limit": 100,
+            "requested": 339
+          },
+          {
+            "added": 100,
+            "block": "115",
+            "completed": 937,
+            "local_limit": 100,
+            "requested": 937
+          },
+          {
+            "added": 36,
+            "block": "119",
+            "completed": 466,
+            "local_limit": 36,
+            "requested": 466
+          },
+          {
+            "added": 100,
+            "block": "120",
+            "completed": 361,
+            "local_limit": 100,
+            "requested": 361
+          },
+          {
+            "added": 96,
+            "block": "121",
+            "completed": 306,
+            "local_limit": 96,
+            "requested": 306
+          },
+          {
+            "added": 100,
+            "block": "123",
+            "completed": 264,
+            "local_limit": 100,
+            "requested": 264
+          },
+          {
+            "added": 15,
+            "block": "124",
+            "completed": 18,
+            "local_limit": 15,
+            "requested": 18
+          },
+          {
+            "added": 100,
+            "block": "125",
+            "completed": 359,
+            "local_limit": 100,
+            "requested": 359
+          },
+          {
+            "added": 13,
+            "block": "126",
+            "completed": 11,
+            "local_limit": 13,
+            "requested": 11
+          },
+          {
+            "added": 14,
+            "block": "127",
+            "completed": 16,
+            "local_limit": 14,
+            "requested": 16
+          },
+          {
+            "added": 14,
+            "block": "128",
+            "completed": 10,
+            "local_limit": 14,
+            "requested": 10
+          },
+          {
+            "added": 13,
+            "block": "129",
+            "completed": 14,
+            "local_limit": 13,
+            "requested": 14
+          },
+          {
+            "added": 100,
+            "block": "13",
+            "completed": 219,
+            "local_limit": 100,
+            "requested": 219
+          },
+          {
+            "added": 21,
+            "block": "130",
+            "completed": 1237,
+            "local_limit": 100,
+            "requested": 1237
+          }
+        ],
+        "rule": "rank_completed_over_requested_exact_rational; cap100/block; budget1000/epoch",
+        "stock_after": 44000,
+        "stock_before": 43000
+      },
+      "service_investment": {
+        "added": 500,
+        "eligible_slot_budget": 23100,
+        "projects": [
+          {
+            "added": 100,
+            "block": "1",
+            "completed": 165,
+            "local_limit": 100,
+            "requested": 165
+          },
+          {
+            "added": 100,
+            "block": "100",
+            "completed": 12,
+            "local_limit": 100,
+            "requested": 12
+          },
+          {
+            "added": 100,
+            "block": "101",
+            "completed": 15,
+            "local_limit": 100,
+            "requested": 15
+          },
+          {
+            "added": 100,
+            "block": "102",
+            "completed": 7,
+            "local_limit": 100,
+            "requested": 7
+          },
+          {
+            "added": 100,
+            "block": "103",
+            "completed": 366,
+            "local_limit": 100,
+            "requested": 366
+          }
+        ],
+        "synthetic_cap": "initial+200 per site; total44000"
+      },
+      "freight_response": {
+        "active": false,
+        "added_kg": 0.0,
+        "after_kg": 1000.0,
+        "before_kg": 1000.0,
+        "delay_margin_s": 1371.4598987590207,
+        "delivery_margin": 0.009999999999999898,
+        "gate": true,
+        "prior_delivered_kg": 998.9069767441861,
+        "prior_delivery_ratio": 0.9999999999999999,
+        "prior_mean_delay_s": 2228.5401012409793,
+        "prior_realized_requested_kg": 998.9069767441862
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_1/epoch_10/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_1/epoch_10/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_1/epoch_10/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 655941632,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 19.827217083
+      }
+    },
+    {
+      "mask": 1,
+      "epoch": 11,
+      "metrics": {
+        "car_vehicles": 105190,
+        "cargo_delivered_kg": 998.9069767441861,
+        "cargo_requested_kg": 998.9069767441862,
+        "completed": 66931.0,
+        "completion_fraction": 0.9998804882056798,
+        "freight_consignment_mean_s": 2228.5820704861385,
+        "freight_legs": 394,
+        "freight_max_load_kg": 136.6325581395349,
+        "freight_trucks": 20,
+        "requested": 66939.0,
+        "road_wait_vehicle_s": 2224658.2426380715,
+        "school_completed": 5308.0,
+        "school_completion_fraction": 0.9996233521657251,
+        "school_full_denominator_cost_s": 748.3261160279586,
+        "school_requested": 5310.0,
+        "school_requested_weighted_destination_coverage": 0.28988377418250294,
+        "service_completed": 16647.0,
+        "service_completion_fraction": 0.9999399327246516,
+        "service_cost_s": 603.5717380266386,
+        "service_full_denominator_cost_s": 603.5717380266414,
+        "service_requested": 16648.0,
+        "service_requested_weighted_destination_coverage": 0.6218647885631908,
+        "stranded": 0.0,
+        "total_opportunities": 45000.0,
+        "unfinished": 0.0,
+        "unreachable": 8.0,
+        "unsupported": 0.0,
+        "work_completed": 44976.0,
+        "work_completion_fraction": 0.9998888419554923,
+        "work_full_denominator_cost_s": 646.4099528491806,
+        "work_requested": 44981.0,
+        "work_requested_weighted_destination_coverage": 0.8478797798576683
+      },
+      "job_investment": {
+        "added": 1000,
+        "eligible_blocks": 210,
+        "eligible_slot_budget": 12156,
+        "nominal_workers": 53000,
+        "projects": [
+          {
+            "added": 100,
+            "block": "104",
+            "completed": 1108,
+            "local_limit": 100,
+            "requested": 1108
+          },
+          {
+            "added": 1,
+            "block": "108",
+            "completed": 446,
+            "local_limit": 1,
+            "requested": 446
+          },
+          {
+            "added": 100,
+            "block": "112",
+            "completed": 684,
+            "local_limit": 100,
+            "requested": 684
+          },
+          {
+            "added": 100,
+            "block": "115",
+            "completed": 1039,
+            "local_limit": 100,
+            "requested": 1039
+          },
+          {
+            "added": 17,
+            "block": "120",
+            "completed": 470,
+            "local_limit": 17,
+            "requested": 470
+          },
+          {
+            "added": 54,
+            "block": "123",
+            "completed": 363,
+            "local_limit": 54,
+            "requested": 363
+          },
+          {
+            "added": 100,
+            "block": "125",
+            "completed": 458,
+            "local_limit": 100,
+            "requested": 458
+          },
+          {
+            "added": 100,
+            "block": "13",
+            "completed": 339,
+            "local_limit": 100,
+            "requested": 339
+          },
+          {
+            "added": 100,
+            "block": "130",
+            "completed": 1252,
+            "local_limit": 100,
+            "requested": 1252
+          },
+          {
+            "added": 14,
+            "block": "131",
+            "completed": 10,
+            "local_limit": 14,
+            "requested": 10
+          },
+          {
+            "added": 16,
+            "block": "132",
+            "completed": 7,
+            "local_limit": 16,
+            "requested": 7
+          },
+          {
+            "added": 29,
+            "block": "133",
+            "completed": 25,
+            "local_limit": 29,
+            "requested": 25
+          },
+          {
+            "added": 32,
+            "block": "134",
+            "completed": 20,
+            "local_limit": 32,
+            "requested": 20
+          },
+          {
+            "added": 100,
+            "block": "135",
+            "completed": 322,
+            "local_limit": 100,
+            "requested": 322
+          },
+          {
+            "added": 16,
+            "block": "136",
+            "completed": 9,
+            "local_limit": 16,
+            "requested": 9
+          },
+          {
+            "added": 100,
+            "block": "137",
+            "completed": 474,
+            "local_limit": 100,
+            "requested": 474
+          },
+          {
+            "added": 21,
+            "block": "138",
+            "completed": 470,
+            "local_limit": 100,
+            "requested": 470
+          }
+        ],
+        "rule": "rank_completed_over_requested_exact_rational; cap100/block; budget1000/epoch",
+        "stock_after": 45000,
+        "stock_before": 44000
+      },
+      "service_investment": {
+        "added": 500,
+        "eligible_slot_budget": 23200,
+        "projects": [
+          {
+            "added": 100,
+            "block": "1",
+            "completed": 206,
+            "local_limit": 100,
+            "requested": 206
+          },
+          {
+            "added": 100,
+            "block": "100",
+            "completed": 61,
+            "local_limit": 100,
+            "requested": 61
+          },
+          {
+            "added": 100,
+            "block": "101",
+            "completed": 55,
+            "local_limit": 100,
+            "requested": 55
+          },
+          {
+            "added": 100,
+            "block": "102",
+            "completed": 55,
+            "local_limit": 100,
+            "requested": 55
+          },
+          {
+            "added": 100,
+            "block": "103",
+            "completed": 375,
+            "local_limit": 100,
+            "requested": 375
+          }
+        ],
+        "synthetic_cap": "initial+200 per site; total44000"
+      },
+      "freight_response": {
+        "active": false,
+        "added_kg": 0.0,
+        "after_kg": 1000.0,
+        "before_kg": 1000.0,
+        "delay_margin_s": 1371.7172048409084,
+        "delivery_margin": 0.009999999999999898,
+        "gate": true,
+        "prior_delivered_kg": 998.9069767441861,
+        "prior_delivery_ratio": 0.9999999999999999,
+        "prior_mean_delay_s": 2228.2827951590916,
+        "prior_realized_requested_kg": 998.9069767441862
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_1/epoch_11/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_1/epoch_11/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_1/epoch_11/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 656154624,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 21.335422816
+      }
+    },
+    {
+      "mask": 2,
+      "epoch": 10,
+      "metrics": {
+        "car_vehicles": 102000,
+        "cargo_delivered_kg": 10987.97674418605,
+        "cargo_requested_kg": 10987.976744186051,
+        "completed": 64925.0,
+        "completion_fraction": 0.9999075942153979,
+        "freight_consignment_mean_s": 2228.092681239579,
+        "freight_legs": 394,
+        "freight_max_load_kg": 1502.958139534884,
+        "freight_trucks": 20,
+        "requested": 64931.0,
+        "road_wait_vehicle_s": 1994034.6484925058,
+        "school_completed": 5314.0,
+        "school_completion_fraction": 0.9996237772761475,
+        "school_full_denominator_cost_s": 745.381231707537,
+        "school_requested": 5316.0,
+        "school_requested_weighted_destination_coverage": 0.29292919138362467,
+        "service_completed": 16613.0,
+        "service_completion_fraction": 0.999879626843214,
+        "service_cost_s": 610.3781333936349,
+        "service_full_denominator_cost_s": 610.3781333936378,
+        "service_requested": 16615.0,
+        "service_requested_weighted_destination_coverage": 0.6283355191792229,
+        "stranded": 0.0,
+        "total_opportunities": 43000.0,
+        "unfinished": 0.0,
+        "unreachable": 6.0,
+        "unsupported": 0.0,
+        "work_completed": 42998.0,
+        "work_completion_fraction": 0.999953488372093,
+        "work_full_denominator_cost_s": 639.2576702670993,
+        "work_requested": 43000.0,
+        "work_requested_weighted_destination_coverage": 0.8402705008112494
+      },
+      "job_investment": {
+        "added": 0,
+        "eligible_blocks": 218,
+        "eligible_slot_budget": 12663,
+        "nominal_workers": 53000,
+        "projects": [],
+        "rule": "rank_completed_over_requested_exact_rational; cap100/block; budget1000/epoch",
+        "stock_after": 43000,
+        "stock_before": 43000
+      },
+      "service_investment": {
+        "added": 0,
+        "eligible_slot_budget": 23100,
+        "projects": [],
+        "synthetic_cap": "initial+200 per site; total44000"
+      },
+      "freight_response": {
+        "active": true,
+        "added_kg": 10000.0,
+        "after_kg": 11000.0,
+        "before_kg": 1000.0,
+        "delay_margin_s": 1371.4598987590207,
+        "delivery_margin": 0.009999999999999898,
+        "gate": true,
+        "prior_delivered_kg": 998.9069767441861,
+        "prior_delivery_ratio": 0.9999999999999999,
+        "prior_mean_delay_s": 2228.5401012409793,
+        "prior_realized_requested_kg": 998.9069767441862
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_2/epoch_10/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_2/epoch_10/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_2/epoch_10/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 656244736,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 18.590142611
+      }
+    },
+    {
+      "mask": 2,
+      "epoch": 11,
+      "metrics": {
+        "car_vehicles": 102008,
+        "cargo_delivered_kg": 20977.046511627883,
+        "cargo_requested_kg": 20977.04651162791,
+        "completed": 64932.0,
+        "completion_fraction": 0.9998768093624885,
+        "freight_consignment_mean_s": 2254.716542530692,
+        "freight_legs": 394,
+        "freight_max_load_kg": 1912.8558139534882,
+        "freight_trucks": 21,
+        "requested": 64940.0,
+        "road_wait_vehicle_s": 2289900.030161117,
+        "school_completed": 5303.0,
+        "school_completion_fraction": 0.9998114630467572,
+        "school_full_denominator_cost_s": 736.8917134390346,
+        "school_requested": 5304.0,
+        "school_requested_weighted_destination_coverage": 0.2920177707039883,
+        "service_completed": 16643.0,
+        "service_completion_fraction": 0.9999399182888729,
+        "service_cost_s": 604.25565633746,
+        "service_full_denominator_cost_s": 604.2556563374596,
+        "service_requested": 16644.0,
+        "service_requested_weighted_destination_coverage": 0.6283067185325527,
+        "stranded": 0.0,
+        "total_opportunities": 43000.0,
+        "unfinished": 0.0,
+        "unreachable": 8.0,
+        "unsupported": 0.0,
+        "work_completed": 42986.0,
+        "work_completion_fraction": 0.99986043915147,
+        "work_full_denominator_cost_s": 650.8823578997436,
+        "work_requested": 42992.0,
+        "work_requested_weighted_destination_coverage": 0.8391006812516767
+      },
+      "job_investment": {
+        "added": 0,
+        "eligible_blocks": 218,
+        "eligible_slot_budget": 12663,
+        "nominal_workers": 53000,
+        "projects": [],
+        "rule": "rank_completed_over_requested_exact_rational; cap100/block; budget1000/epoch",
+        "stock_after": 43000,
+        "stock_before": 43000
+      },
+      "service_investment": {
+        "added": 0,
+        "eligible_slot_budget": 23300,
+        "projects": [],
+        "synthetic_cap": "initial+200 per site; total44000"
+      },
+      "freight_response": {
+        "active": true,
+        "added_kg": 10000.0,
+        "after_kg": 21000.0,
+        "before_kg": 11000.0,
+        "delay_margin_s": 1371.9073187604208,
+        "delivery_margin": 0.009999999999999898,
+        "gate": true,
+        "prior_delivered_kg": 10987.97674418605,
+        "prior_delivery_ratio": 0.9999999999999999,
+        "prior_mean_delay_s": 2228.092681239579,
+        "prior_realized_requested_kg": 10987.976744186051
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_2/epoch_11/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_2/epoch_11/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_2/epoch_11/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 656154624,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 18.490536874
+      }
+    },
+    {
+      "mask": 3,
+      "epoch": 10,
+      "metrics": {
+        "car_vehicles": 103586,
+        "cargo_delivered_kg": 10987.97674418605,
+        "cargo_requested_kg": 10987.976744186051,
+        "completed": 65919.0,
+        "completion_fraction": 0.9998331563779767,
+        "freight_consignment_mean_s": 2228.2827951590916,
+        "freight_legs": 394,
+        "freight_max_load_kg": 1502.958139534884,
+        "freight_trucks": 20,
+        "requested": 65930.0,
+        "road_wait_vehicle_s": 2802434.9408245143,
+        "school_completed": 5304.0,
+        "school_completion_fraction": 0.9998114985862394,
+        "school_full_denominator_cost_s": 766.3480171844358,
+        "school_requested": 5305.0,
+        "school_requested_weighted_destination_coverage": 0.2912511077166411,
+        "service_completed": 16637.0,
+        "service_completion_fraction": 0.9998798004687782,
+        "service_cost_s": 612.1402327279742,
+        "service_full_denominator_cost_s": 612.1402327279754,
+        "service_requested": 16639.0,
+        "service_requested_weighted_destination_coverage": 0.6236210951558894,
+        "stranded": 0.0,
+        "total_opportunities": 44000.0,
+        "unfinished": 0.0,
+        "unreachable": 11.0,
+        "unsupported": 0.0,
+        "work_completed": 43978.0,
+        "work_completion_fraction": 0.9998181239485291,
+        "work_full_denominator_cost_s": 668.663086683453,
+        "work_requested": 43986.0,
+        "work_requested_weighted_destination_coverage": 0.8454307961624155
+      },
+      "job_investment": {
+        "added": 1000,
+        "eligible_blocks": 218,
+        "eligible_slot_budget": 12663,
+        "nominal_workers": 53000,
+        "projects": [
+          {
+            "added": 78,
+            "block": "103",
+            "completed": 848,
+            "local_limit": 78,
+            "requested": 848
+          },
+          {
+            "added": 100,
+            "block": "104",
+            "completed": 1024,
+            "local_limit": 100,
+            "requested": 1024
+          },
+          {
+            "added": 100,
+            "block": "108",
+            "completed": 339,
+            "local_limit": 100,
+            "requested": 339
+          },
+          {
+            "added": 100,
+            "block": "115",
+            "completed": 937,
+            "local_limit": 100,
+            "requested": 937
+          },
+          {
+            "added": 36,
+            "block": "119",
+            "completed": 466,
+            "local_limit": 36,
+            "requested": 466
+          },
+          {
+            "added": 100,
+            "block": "120",
+            "completed": 361,
+            "local_limit": 100,
+            "requested": 361
+          },
+          {
+            "added": 96,
+            "block": "121",
+            "completed": 306,
+            "local_limit": 96,
+            "requested": 306
+          },
+          {
+            "added": 100,
+            "block": "123",
+            "completed": 264,
+            "local_limit": 100,
+            "requested": 264
+          },
+          {
+            "added": 15,
+            "block": "124",
+            "completed": 18,
+            "local_limit": 15,
+            "requested": 18
+          },
+          {
+            "added": 100,
+            "block": "125",
+            "completed": 359,
+            "local_limit": 100,
+            "requested": 359
+          },
+          {
+            "added": 13,
+            "block": "126",
+            "completed": 11,
+            "local_limit": 13,
+            "requested": 11
+          },
+          {
+            "added": 14,
+            "block": "127",
+            "completed": 16,
+            "local_limit": 14,
+            "requested": 16
+          },
+          {
+            "added": 14,
+            "block": "128",
+            "completed": 10,
+            "local_limit": 14,
+            "requested": 10
+          },
+          {
+            "added": 13,
+            "block": "129",
+            "completed": 14,
+            "local_limit": 13,
+            "requested": 14
+          },
+          {
+            "added": 100,
+            "block": "13",
+            "completed": 219,
+            "local_limit": 100,
+            "requested": 219
+          },
+          {
+            "added": 21,
+            "block": "130",
+            "completed": 1237,
+            "local_limit": 100,
+            "requested": 1237
+          }
+        ],
+        "rule": "rank_completed_over_requested_exact_rational; cap100/block; budget1000/epoch",
+        "stock_after": 44000,
+        "stock_before": 43000
+      },
+      "service_investment": {
+        "added": 500,
+        "eligible_slot_budget": 23100,
+        "projects": [
+          {
+            "added": 100,
+            "block": "1",
+            "completed": 165,
+            "local_limit": 100,
+            "requested": 165
+          },
+          {
+            "added": 100,
+            "block": "100",
+            "completed": 12,
+            "local_limit": 100,
+            "requested": 12
+          },
+          {
+            "added": 100,
+            "block": "101",
+            "completed": 15,
+            "local_limit": 100,
+            "requested": 15
+          },
+          {
+            "added": 100,
+            "block": "102",
+            "completed": 7,
+            "local_limit": 100,
+            "requested": 7
+          },
+          {
+            "added": 100,
+            "block": "103",
+            "completed": 366,
+            "local_limit": 100,
+            "requested": 366
+          }
+        ],
+        "synthetic_cap": "initial+200 per site; total44000"
+      },
+      "freight_response": {
+        "active": true,
+        "added_kg": 10000.0,
+        "after_kg": 11000.0,
+        "before_kg": 1000.0,
+        "delay_margin_s": 1371.4598987590207,
+        "delivery_margin": 0.009999999999999898,
+        "gate": true,
+        "prior_delivered_kg": 998.9069767441861,
+        "prior_delivery_ratio": 0.9999999999999999,
+        "prior_mean_delay_s": 2228.5401012409793,
+        "prior_realized_requested_kg": 998.9069767441862
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_3/epoch_10/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_3/epoch_10/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_3/epoch_10/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 656097280,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 18.603912621
+      }
+    },
+    {
+      "mask": 3,
+      "epoch": 11,
+      "metrics": {
+        "car_vehicles": 105190,
+        "cargo_delivered_kg": 20977.046511627883,
+        "cargo_requested_kg": 20977.04651162791,
+        "completed": 66931.0,
+        "completion_fraction": 0.9998804882056798,
+        "freight_consignment_mean_s": 2253.0911823406263,
+        "freight_legs": 394,
+        "freight_max_load_kg": 1912.8558139534882,
+        "freight_trucks": 21,
+        "requested": 66939.0,
+        "road_wait_vehicle_s": 2214743.6625401014,
+        "school_completed": 5308.0,
+        "school_completion_fraction": 0.9996233521657251,
+        "school_full_denominator_cost_s": 748.3261160279586,
+        "school_requested": 5310.0,
+        "school_requested_weighted_destination_coverage": 0.28988377418250294,
+        "service_completed": 16647.0,
+        "service_completion_fraction": 0.9999399327246516,
+        "service_cost_s": 603.5716874115978,
+        "service_full_denominator_cost_s": 603.5716874116005,
+        "service_requested": 16648.0,
+        "service_requested_weighted_destination_coverage": 0.6218647885631908,
+        "stranded": 0.0,
+        "total_opportunities": 45000.0,
+        "unfinished": 0.0,
+        "unreachable": 8.0,
+        "unsupported": 0.0,
+        "work_completed": 44976.0,
+        "work_completion_fraction": 0.9998888419554923,
+        "work_full_denominator_cost_s": 646.4099528491806,
+        "work_requested": 44981.0,
+        "work_requested_weighted_destination_coverage": 0.8478797798576683
+      },
+      "job_investment": {
+        "added": 1000,
+        "eligible_blocks": 210,
+        "eligible_slot_budget": 12156,
+        "nominal_workers": 53000,
+        "projects": [
+          {
+            "added": 100,
+            "block": "104",
+            "completed": 1108,
+            "local_limit": 100,
+            "requested": 1108
+          },
+          {
+            "added": 1,
+            "block": "108",
+            "completed": 446,
+            "local_limit": 1,
+            "requested": 446
+          },
+          {
+            "added": 100,
+            "block": "112",
+            "completed": 684,
+            "local_limit": 100,
+            "requested": 684
+          },
+          {
+            "added": 100,
+            "block": "115",
+            "completed": 1039,
+            "local_limit": 100,
+            "requested": 1039
+          },
+          {
+            "added": 17,
+            "block": "120",
+            "completed": 470,
+            "local_limit": 17,
+            "requested": 470
+          },
+          {
+            "added": 54,
+            "block": "123",
+            "completed": 363,
+            "local_limit": 54,
+            "requested": 363
+          },
+          {
+            "added": 100,
+            "block": "125",
+            "completed": 458,
+            "local_limit": 100,
+            "requested": 458
+          },
+          {
+            "added": 100,
+            "block": "13",
+            "completed": 339,
+            "local_limit": 100,
+            "requested": 339
+          },
+          {
+            "added": 100,
+            "block": "130",
+            "completed": 1252,
+            "local_limit": 100,
+            "requested": 1252
+          },
+          {
+            "added": 14,
+            "block": "131",
+            "completed": 10,
+            "local_limit": 14,
+            "requested": 10
+          },
+          {
+            "added": 16,
+            "block": "132",
+            "completed": 7,
+            "local_limit": 16,
+            "requested": 7
+          },
+          {
+            "added": 29,
+            "block": "133",
+            "completed": 25,
+            "local_limit": 29,
+            "requested": 25
+          },
+          {
+            "added": 32,
+            "block": "134",
+            "completed": 20,
+            "local_limit": 32,
+            "requested": 20
+          },
+          {
+            "added": 100,
+            "block": "135",
+            "completed": 322,
+            "local_limit": 100,
+            "requested": 322
+          },
+          {
+            "added": 16,
+            "block": "136",
+            "completed": 9,
+            "local_limit": 16,
+            "requested": 9
+          },
+          {
+            "added": 100,
+            "block": "137",
+            "completed": 474,
+            "local_limit": 100,
+            "requested": 474
+          },
+          {
+            "added": 21,
+            "block": "138",
+            "completed": 470,
+            "local_limit": 100,
+            "requested": 470
+          }
+        ],
+        "rule": "rank_completed_over_requested_exact_rational; cap100/block; budget1000/epoch",
+        "stock_after": 45000,
+        "stock_before": 44000
+      },
+      "service_investment": {
+        "added": 500,
+        "eligible_slot_budget": 23200,
+        "projects": [
+          {
+            "added": 100,
+            "block": "1",
+            "completed": 206,
+            "local_limit": 100,
+            "requested": 206
+          },
+          {
+            "added": 100,
+            "block": "100",
+            "completed": 61,
+            "local_limit": 100,
+            "requested": 61
+          },
+          {
+            "added": 100,
+            "block": "101",
+            "completed": 55,
+            "local_limit": 100,
+            "requested": 55
+          },
+          {
+            "added": 100,
+            "block": "102",
+            "completed": 55,
+            "local_limit": 100,
+            "requested": 55
+          },
+          {
+            "added": 100,
+            "block": "103",
+            "completed": 375,
+            "local_limit": 100,
+            "requested": 375
+          }
+        ],
+        "synthetic_cap": "initial+200 per site; total44000"
+      },
+      "freight_response": {
+        "active": true,
+        "added_kg": 10000.0,
+        "after_kg": 21000.0,
+        "before_kg": 11000.0,
+        "delay_margin_s": 1371.7172048409084,
+        "delivery_margin": 0.009999999999999898,
+        "gate": true,
+        "prior_delivered_kg": 10987.97674418605,
+        "prior_delivery_ratio": 0.9999999999999999,
+        "prior_mean_delay_s": 2228.2827951590916,
+        "prior_realized_requested_kg": 10987.976744186051
+      },
+      "execution": {
+        "args": [
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_3/epoch_11/balanced/manifest.json",
+          "86400",
+          "/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_3/epoch_11/day/day.json",
+          "0,28800,86400",
+          "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;mm=/home/cosmosapjw/metroflow_q04_dynamic_raw_20261203/campaign/arm_3/epoch_11/balanced/mm.json"
+        ],
+        "bin": "metroflow-qim-run",
+        "exit": 0,
+        "peak_rss_bytes": 657305600,
+        "sha256": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+        "wall_s": 18.882295047
+      }
+    }
+  ]
+}

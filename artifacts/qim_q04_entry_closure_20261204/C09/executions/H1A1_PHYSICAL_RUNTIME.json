@@ -1,0 +1,322 @@
+{
+  "schema": "metroflow-owned-physical-verification-readback-v1",
+  "subject": "witness_h1a1",
+  "update_index": 12,
+  "native_epoch": 3,
+  "actual_invocations_launched_by_owner": 1,
+  "wrapper_pid": 3388198,
+  "controller_pid": 3388206,
+  "wrapper_exit": 0,
+  "verification_receipt": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1/verification.json",
+    "sha256": "0a32f004d34f60565deee41eff1f91074ba38712f6936fe72b57ece2e9564a67",
+    "schema": "metroflow-full-q04-physical-verification-v1",
+    "passed": true,
+    "scope": "physical obligations for this contract-bound final city/arm input; not a standalone full-Q04 completion verdict"
+  },
+  "validator": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+    "sha256": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5"
+  },
+  "original_producer": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-luti",
+    "sha256": "7c9df1d27bda0bb954d637d7aa2590453fb0c57c6053422d0ebbaadd0ac099c9"
+  },
+  "engine": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-run",
+    "sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad"
+  },
+  "contract_sha256": "5d04d13a1bbb777b29f090d684650edff30b1f5e8dcd027ee866a3d2ddeb2556",
+  "epoch_binding": {
+    "checkpoint_sha256": "9e1f19d098c4486781e2692d5edda29e4643c4f4c6d21adda770ef417bff2de0",
+    "envelope_sha256": "8f563a481372f94c7216d05cebda2fa79fef82c8de59defaeabd7dd5c2bdc09c",
+    "epoch_dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12",
+    "job_id": "witness_h1a1",
+    "snapshot_sha256": "2cf6610ace6502402f18bceec802af0e3417c7c22b81c17beb3cd3b46d712395",
+    "source": {
+      "access_sha256": "26040f47d912e9e8a51181bdf641364944c021d0233070a6f011706e7f2e8c2e",
+      "day_sha256": "e0bbbe5d1192b3a89f3e6a68f12b39c0b1c2e441454ce9b6b8d97104a7066f85",
+      "manifest_sha256": "4ca08653c5857bbfddaca9a67012819ac77a541109f2f7a237847f5baa9b857e",
+      "mm_identity": "ad4785f5ed40500ae7fb8c8078882ef50cb5d40e2e8fdd8a8c3f6be10de27560",
+      "mm_sha256": "0f9e9180c0c26bcdb57cdc9404c1641bedbf5aad0f5697dd91ddde15a055ebf8",
+      "schedule_identity": "27f3e26a9c305cbf343de5d064c811c2fd7b4260e71be5cb59905894df0293ec",
+      "static_identity": "852fecbb991a2ff4f1de833ad8ad4124e7862c647512b1f8d8dec81cbb37226a"
+    },
+    "state_sha256": "442fe4e87068958da21182a9a503d53a1f7e9fe6fbe7211e5c2e7d1582471451",
+    "trips_sha256": "c9a5fbe22dac3847840ec5abb582864aeb3f1c87bd81026d08e1a0b3f3b1729e",
+    "update_index": 12
+  },
+  "three_original_and_fresh_recorded_processes": [
+    3367294,
+    3408791,
+    3466000
+  ],
+  "fresh_replays": [
+    {
+      "science_leaves": 218447,
+      "access_leaves": 375236,
+      "trips_sha256": "c9a5fbe22dac3847840ec5abb582864aeb3f1c87bd81026d08e1a0b3f3b1729e"
+    },
+    {
+      "science_leaves": 218447,
+      "access_leaves": 375236,
+      "trips_sha256": "c9a5fbe22dac3847840ec5abb582864aeb3f1c87bd81026d08e1a0b3f3b1729e"
+    }
+  ],
+  "refinement": {
+    "receipt_sha256": "3e6ce33c7f5ca470a532059e2e5ae411fde1c210cad3fd5e43d077dee1bd6164",
+    "passed": true,
+    "horizon_s": 28800,
+    "denominator_full_dt5": 109326,
+    "dt5_full_prefix": {
+      "checkpoint_s": 28800,
+      "compared": true,
+      "passed": true
+    },
+    "pairs": [
+      {
+        "passed": true,
+        "curve_pass": true,
+        "curve_max_difference_exact_vehicles": {
+          "integer_magnitude_hex": "0",
+          "power_of_two": -1074,
+          "sign": 0,
+          "value": 0
+        },
+        "means": {
+          "outward_release_to_completion": {
+            "passed": true,
+            "means_s": [
+              540.0604825079423,
+              540.0604825079423
+            ],
+            "difference_exact_s": {
+              "integer_magnitude_hex": "0",
+              "power_of_two": -1074,
+              "sign": 0,
+              "value": 0
+            }
+          },
+          "return_release_to_completion": {
+            "passed": true,
+            "status": "NA_NO_COMPLETION_IN_BOTH"
+          },
+          "road_offer_to_exit": {
+            "passed": true,
+            "means_s": [
+              333.59202736592266,
+              333.59202736592266
+            ],
+            "difference_exact_s": {
+              "integer_magnitude_hex": "0",
+              "power_of_two": -1074,
+              "sign": 0,
+              "value": 0
+            }
+          }
+        }
+      },
+      {
+        "passed": true,
+        "curve_pass": true,
+        "curve_max_difference_exact_vehicles": {
+          "integer_magnitude_hex": "0",
+          "power_of_two": -1074,
+          "sign": 0,
+          "value": 0
+        },
+        "means": {
+          "outward_release_to_completion": {
+            "passed": true,
+            "means_s": [
+              540.0604825079423,
+              540.0604825079423
+            ],
+            "difference_exact_s": {
+              "integer_magnitude_hex": "0",
+              "power_of_two": -1074,
+              "sign": 0,
+              "value": 0
+            }
+          },
+          "return_release_to_completion": {
+            "passed": true,
+            "status": "NA_NO_COMPLETION_IN_BOTH"
+          },
+          "road_offer_to_exit": {
+            "passed": true,
+            "means_s": [
+              333.59202736592266,
+              333.59202736592266
+            ],
+            "difference_exact_s": {
+              "integer_magnitude_hex": "0",
+              "power_of_two": -1074,
+              "sign": 0,
+              "value": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "restart": {
+    "passed": true,
+    "checkpoint_s": 28800,
+    "final_state_sha256": "133c0bfc360d4b786e3c04aff50b192d6b9d76f99e34bc36a0d84886a287bc5d",
+    "science": {
+      "active_routing_fields_excluded": [],
+      "inactive_routing_observer_exclusions": [],
+      "process_resource_diagnostic_exclusions": [
+        "/preview_workspace"
+      ],
+      "restart_output_scope": "all retained q.report scientific fields and canonical full-state bytes; standalone access/choice exports and pre-restart reporting history are not emitted by --resume",
+      "retained_fields": [
+        "model_identity",
+        "run_spec",
+        "replica_scale",
+        "road_law",
+        "admission",
+        "wave_speed_m_s",
+        "time_s",
+        "integerization",
+        "persons",
+        "vehicles",
+        "cargo_kg",
+        "freight",
+        "product",
+        "multimodal",
+        "road_ledger_by_class",
+        "road_totals",
+        "offer_entry_audit",
+        "car_travel_time_s",
+        "causal_event_audit",
+        "clock_event_audit",
+        "manifest_sha256",
+        "executable_sha256"
+      ],
+      "science_leaves": 786
+    }
+  },
+  "new_native_child_records": [
+    {
+      "role": "repeat_1",
+      "recorded_launcher_pid": 3408791,
+      "exit": 0,
+      "wall_s": 363.887682071,
+      "peak_rss_bytes": 654475264,
+      "queue_wait_s": 491.989374808,
+      "slot_index": 0,
+      "slot_limit": 2,
+      "engine_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad"
+    },
+    {
+      "role": "repeat_2",
+      "recorded_launcher_pid": 3466000,
+      "exit": 0,
+      "wall_s": 362.778346948,
+      "peak_rss_bytes": 654778368,
+      "queue_wait_s": 1009.108108188,
+      "slot_index": 1,
+      "slot_limit": 2,
+      "engine_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad"
+    },
+    {
+      "role": "dt10",
+      "recorded_launcher_pid": 3509994,
+      "exit": 0,
+      "wall_s": 58.537506604,
+      "peak_rss_bytes": 654401536,
+      "queue_wait_s": 655.86547824,
+      "slot_index": 1,
+      "slot_limit": 2,
+      "engine_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad"
+    },
+    {
+      "role": "dt5",
+      "recorded_launcher_pid": 3536274,
+      "exit": 0,
+      "wall_s": 63.022626006,
+      "peak_rss_bytes": 654487552,
+      "queue_wait_s": 441.029857066,
+      "slot_index": 0,
+      "slot_limit": 2,
+      "engine_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad"
+    },
+    {
+      "role": "dt2.5",
+      "recorded_launcher_pid": 3541036,
+      "exit": 0,
+      "wall_s": 63.047353452,
+      "peak_rss_bytes": 653426688,
+      "queue_wait_s": 42.240832919,
+      "slot_index": 1,
+      "slot_limit": 2,
+      "engine_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad"
+    },
+    {
+      "role": "restart_save",
+      "recorded_launcher_pid": 3551022,
+      "exit": 0,
+      "wall_s": 59.459957233,
+      "peak_rss_bytes": 653803520,
+      "queue_wait_s": 181.97932976,
+      "slot_index": 0,
+      "slot_limit": 2,
+      "engine_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad"
+    },
+    {
+      "role": "restart_resume",
+      "recorded_launcher_pid": 3553398,
+      "exit": 0,
+      "wall_s": 301.294997927,
+      "peak_rss_bytes": 654880768,
+      "queue_wait_s": 0.00001564,
+      "slot_index": 0,
+      "slot_limit": 2,
+      "engine_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad"
+    }
+  ],
+  "resource_readback": {
+    "per_child_wall_limit_s": 7200,
+    "per_child_address_space_and_rss_cap_bytes": 8589934592,
+    "thread_cap": 1,
+    "global_slots": 2,
+    "slot_mechanism": "frozen native Runner; Linux flock inherited via child stdin",
+    "max_new_child_peak_rss_bytes": 654880768,
+    "controller_elapsed_as_reported": "1:08:16",
+    "controller_user_s": 1267.04,
+    "controller_system_s": 6.24,
+    "controller_maxrss_KiB": 639532,
+    "queue_time_recorded_separately": true,
+    "global_all_attempt_census": "separate final aggregate responsibility"
+  },
+  "outside_controller_artifacts": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.launch.json": "c3e46c1b8452101bcbca1728866c7d8f792cc9bfa96085da430d39295cc72d4b",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.stdout": "1d7432ac5d7ad593f9a8fbe4841b02e3235fc02aeba75dbe39aa65a7977599cf",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.time": "3c46197c739a1490a6e75786ab1826c5749f5c3a0e0a4ee01a82c472bd89f83e",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "original_pins_unchanged": true,
+  "original_before_and_after_equal_pins": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-luti": "7c9df1d27bda0bb954d637d7aa2590453fb0c57c6053422d0ebbaadd0ac099c9",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-run": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/job.json": "8f563a481372f94c7216d05cebda2fa79fef82c8de59defaeabd7dd5c2bdc09c",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12/checkpoint.json": "9e1f19d098c4486781e2692d5edda29e4643c4f4c6d21adda770ef417bff2de0",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12/receipt.json": "f688924e3dc26c1cad4db603876e6ecdcc0bbf4d7493a084ff65e35f477e2855",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12/day/run.execution.json": "3d3c542d65e8716d6e4c9a7a4564bd81402b714c4721fb7c00bff60954acf642",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12/balanced/manifest.json": "4ca08653c5857bbfddaca9a67012819ac77a541109f2f7a237847f5baa9b857e",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12/balanced/mm.json": "0f9e9180c0c26bcdb57cdc9404c1641bedbf5aad0f5697dd91ddde15a055ebf8",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12/day/day.json": "e0bbbe5d1192b3a89f3e6a68f12b39c0b1c2e441454ce9b6b8d97104a7066f85",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12/day/access_0.json": "26040f47d912e9e8a51181bdf641364944c021d0233070a6f011706e7f2e8c2e",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12/snapshot.json": "2cf6610ace6502402f18bceec802af0e3417c7c22b81c17beb3cd3b46d712395",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12/state.json": "442fe4e87068958da21182a9a503d53a1f7e9fe6fbe7211e5c2e7d1582471451",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12/day/trips.csv": "c9a5fbe22dac3847840ec5abb582864aeb3f1c87bd81026d08e1a0b3f3b1729e"
+  },
+  "full_q04_completion_claim": false,
+  "aggregate_adverse_controls_executed": 0,
+  "pending_aggregate_controls": "Only after actual complete SCIENTIFIC_GATE and root signal; plan SHA484f027729c08b53c7ebd0bc1d3aacd5b5f98c3fa7a63de2e1ac6382df17c5af.",
+  "classification": "Readback summary; original native receipts retain exact integer timestamp tokens. This ordinary JSON is not an engine execution record."
+}

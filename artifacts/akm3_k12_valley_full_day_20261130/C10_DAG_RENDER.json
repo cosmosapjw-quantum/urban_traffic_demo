@@ -1,0 +1,18 @@
+{
+  "attempts_limit": 30,
+  "attempts_used": 13,
+  "automatic_restart": false,
+  "next": [
+    "K13"
+  ],
+  "nodes": 16,
+  "original_v03": "BLOCKED_UNCHANGED",
+  "ready": [
+    "K13"
+  ],
+  "release_accepted": false,
+  "scoped_or_accepted": 13,
+  "status": "VALID_SCIENCE_PLAN_NOT_RELEASE",
+  "terminal": 13,
+  "version": "3.0.0"
+}

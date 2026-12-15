@@ -1,0 +1,13 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "checkpoint_tick": 8704,
+  "checkpoint_seconds": 272,
+  "checkpoint_bytes": 15968,
+  "checkpoint_sha256": "90d22825b85841d7da645880b7f12347467812a924402e6aaed82a44c36f51ee",
+  "final_state_sha": "5893505befb46bc9a8f6d3000bd59c64960551741f9b22d081b1664b2e5218ad",
+  "fresh_process_exact": true,
+  "active_vehicles": 3,
+  "active_riders": 6,
+  "first_cargo_delivered": true,
+  "second_cargo_inflight": true
+}

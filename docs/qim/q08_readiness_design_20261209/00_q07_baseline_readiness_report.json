@@ -1,0 +1,443 @@
+{
+  "schema": "metroflow_q07_readiness_upgrade_final_report_v1",
+  "title_ko": "적대적 감사(P0#1–P2#12) 후속 U01–U06 수정·업그레이드 및 재검증 최종 보고서",
+  "summary_ko": "적대적 감사(readiness_audit_q06.md)의 전 항목(P0#1–P2#12)에 대한 U01–U06 수정·업그레이드, 신규 전체 벤치마크·ablation 재검증, 2차 독립 적대적 재감사(PASS), 원격 푸시 및 번들 백업 정리를 모두 마쳤습니다.",
+  "source_audit_artifact": {
+    "name": "readiness_audit_q06.md",
+    "uri": "file:///home/cosmosapjw/.gemini/antigravity/brain/6ebee9c1-00a8-4d65-8936-8707fe65c636/readiness_audit_q06.md",
+    "finding_range": "P0#1–P2#12",
+    "upgrade_stages": "U01–U06"
+  },
+  "section_1_git_bundle_and_hard_rules": {
+    "heading_ko": "1. 최종 Git·번들·하드 룰 상태",
+    "git_state": {
+      "branch": "research/city-generator-v2-20261207",
+      "local_head": "726f277b",
+      "remote_branch": "origin/research/city-generator-v2-20261207",
+      "remote_head": "726f277b",
+      "commit_range": "fec106c1..726f277b",
+      "stage_count": 6,
+      "sequential_commit_and_push_completed": true,
+      "working_tree_clean": true,
+      "commits": [
+        {
+          "sha": "fec106c1",
+          "stage_prefix": "q07(U01)",
+          "summary_ko": "예산 회계 압축 OD 선계산 + zero-copy QimSearchScratch"
+        },
+        {
+          "sha": "bf218f45",
+          "stage_prefix": "q07(U02)",
+          "summary_ko": "기본 1 스레드 고정, --threads N 및 C06/C07/C08 ablation 스위치"
+        },
+        {
+          "sha": "077ce4b0",
+          "stage_prefix": "q07(U03)",
+          "summary_ko": "diagnose-mm 도보 튜플 버그 수정·--manifest 귀속, 자급자족 이식 테스트, 경고 128 -> 0, plan validate-repo"
+        },
+        {
+          "sha": "6615319f",
+          "stage_prefix": "q07(U04)",
+          "summary_ko": "이식 벤치마크 하네스 + u04_verified_ablation_and_readiness.json"
+        },
+        {
+          "sha": "db68fdcd",
+          "stage_prefix": "q07(U05)",
+          "summary_ko": "추가 전용 인라인 정오표 포인터, U05_READINESS_UPGRADE.md, 커밋된 문서 검증기 및 CI 연동"
+        },
+        {
+          "sha": "726f277b",
+          "stage_prefix": "q07(U06)",
+          "summary_ko": "1차 독립 재감사 지적(MAJOR 3·MINOR 3·NIT 4) 전항 보정, 완전 ABLATE_C08 + 8군 N=5 재측정, 2차 재감사 PASS 종결"
+        }
+      ]
+    },
+    "hard_rule_protections": {
+      "origin_main": {
+        "sha": "01c80b43",
+        "unchanged": true
+      },
+      "plan_json": {
+        "path": "docs/qim/PLAN.json",
+        "acceptance_status": "FAILED",
+        "release_accepted": false,
+        "unchanged": true
+      },
+      "rule_8_generator": {
+        "protected_files": [
+          "atlas_fabric.rs",
+          "atlas_grow.rs"
+        ],
+        "reference_commit": "7a203fc2",
+        "diff_bytes": 0,
+        "pinned_sha256_verified": true
+      },
+      "frontend_src_scientific_python_imports": 0
+    },
+    "latest_verified_bundle": {
+      "path": "/home/cosmosapjw/metroflow_city_morphology_raw_20261207/backup_city_generator_v2_726f277b.bundle",
+      "size": "758M",
+      "git_bundle_verify": "OK",
+      "ancestor_82dc5a9c_included": true,
+      "sha256": "e91205b8d6d1f16efffa1588b8963e128dc376ac3ec65b720ee1a441598bb438",
+      "deleted_superseded_bundle": "backup_city_generator_v2_82dc5a9c.bundle",
+      "remaining_bundle_count": 1
+    }
+  },
+  "section_2_fixes_and_measured_results": {
+    "heading_ko": "2. 주요 수정 및 실측 결과",
+    "reference_files": [
+      {
+        "name": "u06_verified_ablation_and_readiness.json",
+        "uri": "file:///home/cosmosapjw/metroflow_city_morphology_20261207/results/q06_convergence_20261208/u06_verified_ablation_and_readiness.json"
+      },
+      {
+        "name": "U06_REAUDIT_CLOSEOUT.md",
+        "uri": "file:///home/cosmosapjw/metroflow_city_morphology_20261207/docs/qim/q06_convergence_20261208/U06_REAUDIT_CLOSEOUT.md"
+      }
+    ],
+    "budget_memory_and_thread_provenance": {
+      "stages": [
+        "U01",
+        "U02",
+        "U06"
+      ],
+      "od_precompute_fix": {
+        "files": [
+          "file:///home/cosmosapjw/metroflow_city_morphology_20261207/crates/metroflow-rust/src/v1_routing.rs",
+          "file:///home/cosmosapjw/metroflow_city_morphology_20261207/crates/metroflow-rust/src/v1_engine.rs"
+        ],
+        "structure": "(u32, u32) -> Box<[u32]>",
+        "grouping": "destination-grouped",
+        "accounting_rules_ko": [
+          "min_map_bytes 초기 회계",
+          "동적 청크 예산 상한",
+          "레그 루프 중 precomputed_bytes 합산",
+          "루프 종료 즉시 해제"
+        ],
+        "description_ko": "v1_routing.rs·v1_engine.rs에서 OD 선계산을 목적지 그룹화 (u32, u32) -> Box<[u32]>로 교체하고 min_map_bytes 초기 회계·동적 청크 예산 상한·레그 루프 중 precomputed_bytes 합산 및 루프 종료 즉시 해제를 적용."
+      },
+      "observer_scratch_and_thread_control": {
+        "files": [
+          "file:///home/cosmosapjw/metroflow_city_morphology_20261207/crates/metroflow-rust/src/v1_qim_route.rs",
+          "file:///home/cosmosapjw/metroflow_city_morphology_20261207/crates/metroflow-rust/src/v1_qim_mm.rs",
+          "file:///home/cosmosapjw/metroflow_city_morphology_20261207/crates/metroflow-control/src/main.rs"
+        ],
+        "replaced_symbol": "clone_for_observer",
+        "replacement_symbol": "QimSearchScratch",
+        "zero_copy": true,
+        "default_threads": 1,
+        "unrequested_rayon_pool_eliminated": true,
+        "cli_forwarding": "metroflow run --threads N (명시 --threads 1 포함)",
+        "truthful_receipt_threads_recorded": true,
+        "description_ko": "v1_qim_route.rs·v1_qim_mm.rs에서 clone_for_observer를 zero-copy QimSearchScratch로 교체하고 기본 1 스레드 실행(비요청 Rayon 풀 생성 제거), metroflow run --threads N(명시 --threads 1 포함) 전달 및 영수증 threads 진실 기록을 강제(main.rs)."
+      },
+      "exp_a_same_session_interleaved_ab": {
+        "repeats_n": 5,
+        "resource_limits": {
+          "wall_timeout_s": 7200,
+          "address_space_limit_gib": 8
+        },
+        "bit_identical_runs": "40/40",
+        "all_bit_identical": true,
+        "flagships": {
+          "composite_river_s11": {
+            "final_state_sha256_prefix": "549bca83...",
+            "cpu_pct": 99,
+            "arms": {
+              "pre_c06": {
+                "wall_median_s": 92.444,
+                "wall_min_s": 86.006,
+                "wall_max_s": 96.136,
+                "peak_rss_bytes": 1790078976
+              },
+              "threads_1_default": {
+                "threads": 1,
+                "is_default": true,
+                "wall_median_s": 37.631,
+                "wall_min_s": 35.789,
+                "wall_max_s": 41.366,
+                "wall_speedup_x": 2.46,
+                "registry_speedup_x": 6.61,
+                "simulation_speedup_x": 1.45,
+                "peak_rss_bytes": 1772048384,
+                "rss_below_pre_c06": true
+              },
+              "threads_8": {
+                "threads": 8,
+                "wall_median_s": 34.475,
+                "wall_speedup_x": 2.68
+              },
+              "threads_24": {
+                "threads": 24,
+                "wall_median_s": 34.593,
+                "wall_speedup_x": 2.67
+              }
+            }
+          },
+          "fabric_compact_river_s11": {
+            "final_state_sha256_prefix": "0ba19b5a...",
+            "note_ko": "r0–r2 일시 호스트 부하 포함",
+            "arms": {
+              "pre_c06": {
+                "wall_median_s": 61.151,
+                "wall_min_s": 50.328,
+                "wall_max_s": 141.539,
+                "cpu_pct": 94,
+                "peak_rss_bytes": 164507648
+              },
+              "threads_1_default": {
+                "threads": 1,
+                "is_default": true,
+                "wall_median_s": 36.286,
+                "wall_min_s": 30.324,
+                "wall_max_s": 54.462,
+                "wall_speedup_x": 1.69,
+                "peak_rss_bytes": 161808384
+              },
+              "threads_8": {
+                "threads": 8,
+                "wall_median_s": 38.162,
+                "wall_speedup_x": 1.60
+              },
+              "threads_24": {
+                "threads": 24,
+                "wall_median_s": 32.988,
+                "wall_speedup_x": 1.85
+              }
+            }
+          }
+        }
+      }
+    },
+    "exp_b_complete_8_arm_interleaved_ablation": {
+      "arms_count": 8,
+      "repeats_n": 5,
+      "bit_identical_runs": "40/40",
+      "all_bit_identical": true,
+      "cpu_pct": 99,
+      "ablation_completeness": {
+        "file": "file:///home/cosmosapjw/metroflow_city_morphology_20261207/crates/metroflow-rust/src/v1_qim_road.rs",
+        "method": "V1Road::qim_step_ablated",
+        "disabled_optimizations_ko": [
+          "스크래치 재사용",
+          "신호 경계 캐시",
+          "!bulk 유휴 Motion 생략",
+          "빈 셀/빈 창 단축 경로"
+        ],
+        "pre_c06_simulation_s": 36.921,
+        "all_ablated_t1_simulation_s": 38.421,
+        "unablated_residual_s": -1.500,
+        "hidden_unablated_speedup_pct": 0
+      },
+      "component_attribution": {
+        "C06": {
+          "mechanism_ko": "단일 스레드 목적지 그룹화 포텐셜 재사용",
+          "registry_saved_s": 6.996,
+          "registry_from_s": 8.104,
+          "registry_to_s": 1.108,
+          "cross_phase_simulation_shift_s": 0.038,
+          "parallel_24_threads_extra_saved_s": 0.648
+        },
+        "C08": {
+          "mechanism_ko": "도로 스텝 최적화",
+          "simulation_saved_s": 11.946,
+          "simulation_from_s": 38.358,
+          "simulation_to_s": 26.413
+        },
+        "C07": {
+          "context_ko": "비혼잡·비폐쇄 기본 fabric",
+          "cumulative_saved_s": 0.025,
+          "leave_one_out_saved_s": -1.290,
+          "effective_magnitude_ko": "~0 s (잡음 수준)",
+          "correction_ko": "U04/U05의 교란된 +4.285 s 서술을 정정"
+        }
+      },
+      "additive_closure": {
+        "c06_plus_c08_saved_s": 18.942,
+        "total_single_thread_saved_vs_all_ablated_t1_s": 19.086,
+        "total_single_thread_saved_vs_pre_c06_s": 17.582,
+        "explained_share_pct": 99.2,
+        "parallel_24_threads_extra_wall_saved_s": 1.441
+      }
+    },
+    "exp_c_to_e_signalized_multilaw_fabric_city_and_diagnose_mm": {
+      "exp_c1_signalized_24h_flagship": {
+        "signalized_links": 192,
+        "substeps": 69120,
+        "pre_c06_wall_s": 88.941,
+        "t1_wall_s": 67.810,
+        "t8_wall_s": 70.045,
+        "save_43200s_wall_s": 36.503,
+        "resume_86400s_wall_s": 37.014,
+        "historical_sha256": "1cd9068f1e38ba912ee180bbcf9531bc227ded9d27b5cf82dc73349378321065",
+        "bit_identical_all_including_save_resume": true
+      },
+      "exp_c2_multilaw_4h": {
+        "laws": [
+          "spatial-queue",
+          "point-queue",
+          "kinematic-wave;source=weighted",
+          "v03-bulk"
+        ],
+        "compared_arms": [
+          "pre_c06",
+          "t1",
+          "t8"
+        ],
+        "bit_identical_all": true
+      },
+      "exp_d_fabric_city": {
+        "repeats_n": 5,
+        "rust_release_cli_median_s": 0.272,
+        "rust_release_cli_min_s": 0.265,
+        "rust_release_cli_max_s": 0.283,
+        "python_cold_cli_median_s": 1.377,
+        "speedup_vs_python_cold_cli_x": 5.06,
+        "python_import_s": 0.287,
+        "python_warm_inprocess_median_s": 1.054,
+        "speedup_vs_python_warm_inprocess_x": 3.88,
+        "parity_mode": "tolerance-based",
+        "max_abs_diffs": [
+          3.64e-12,
+          2.75e-14
+        ]
+      },
+      "exp_e_diagnose_mm": {
+        "file": "file:///home/cosmosapjw/metroflow_city_morphology_20261207/crates/metroflow-control/src/qim_converge.rs",
+        "fixes_ko": [
+          "mm.walk[2](length_m) 오독 버그를 대칭 f32 walk[3](walk_time_s)으로 교정",
+          "calendar.destination_choice 스키마(ChoiceRow) 반영"
+        ],
+        "access_walk_threshold_s": 900,
+        "unreachable_doors": 60,
+        "total_doors": 642,
+        "unreachable_doors_pct": 9.3,
+        "unreachable_door_walk_s": {
+          "min_s": 909.43,
+          "max_s": 1398.70,
+          "median_s": 1079.72,
+          "p90_s": 1262.15
+        },
+        "bus_trips_requested": 30020,
+        "bus_outward_no_stop": 1220,
+        "bus_return_no_stop": 1220,
+        "bus_total_no_stop_within_access": 2440,
+        "exact_match_pct": 100
+      }
+    }
+  },
+  "section_3_verification_suite_and_independent_reaudit": {
+    "heading_ko": "3. 검증 스위트 및 독립 재감사 결과",
+    "compile_tests_and_doc_verification": {
+      "compiler_warnings": {
+        "default_target": 0,
+        "python_extension_target": 0
+      },
+      "cargo_test_workspace": {
+        "passed": 1122,
+        "failed": 0
+      },
+      "external_flagship_ignored_tests": {
+        "passed": 4,
+        "total": 4,
+        "coverage_note_ko": "--threads=1 대 4 CLI 및 solve_pairs_k1_compact_budgeted 포함"
+      },
+      "frontend_unittest": {
+        "passed": 42,
+        "skipped": 3
+      },
+      "pytest_tests_research": {
+        "passed": 36,
+        "collection_errors": 0
+      },
+      "ci_test_partition_files_verified": 333,
+      "q06_check_docs": {
+        "file": "file:///home/cosmosapjw/metroflow_city_morphology_20261207/tools/research/q06_check_docs.py",
+        "assertions_passed": 364,
+        "includes_non_git_shallow_tree_and_generator_tamper_test": true,
+        "docs_plus_ssot_to_code_ratio": 0.364
+      },
+      "raw_check_docs_r9_to_r13_all_passed": true,
+      "metroflow_plan_validate_repo_passed": true,
+      "metroflow_plan_validate_external_q04_fail_closed_preserved": true
+    },
+    "independent_adversarial_reaudit": {
+      "round_1": {
+        "verdict": "NEEDS_REMEDIATION",
+        "counts": {
+          "BLOCKER": 0,
+          "MAJOR": 3,
+          "MINOR": 3,
+          "NIT": 5
+        }
+      },
+      "round_2": {
+        "verdict": "PASS",
+        "counts": {
+          "BLOCKER": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "prior_q06_audit_items_range": "P0#1–P2#12",
+        "prior_q06_audit_items_statuses": [
+          "CLOSED",
+          "CLOSED_WITH_BOUNDARY"
+        ],
+        "open_items_count": 0
+      }
+    }
+  },
+  "section_4_updated_readiness_matrix": {
+    "heading_ko": "4. 갱신된 Readiness 매트릭스",
+    "rows": [
+      {
+        "target_ko": "내부 연구용",
+        "verdict": "READY",
+        "condition_ko": null,
+        "rationale_and_intentional_boundaries_ko": "24h 대표도시·192신호·4법칙·저장/재개·스레드 수 전건 비트 동일, RSS 기준선 이하, 진실 스레드 출처, 경고 0건, 이식성·회귀 테스트 완비."
+      },
+      {
+        "target_ko": "엔지니어링/성능 논문",
+        "verdict": "READY",
+        "condition_ko": "외부 데이터 패키지·툴체인 명시 조건",
+        "rationale_and_intentional_boundaries_ko": "동일 세션 N=5 교차 A/B, 비교란 8군 N=5 ablation(99.2% 가산 닫힘), 웜/콜드 fabric-city, 얕은 클론 안전 CI·검증기, 추가 전용 인라인 정오표 완비. OSM/플래그십 원시 코퍼스는 ODbL 정책상 외부 보충자료로 분리."
+      },
+      {
+        "target_ko": "과학적 보정/도시형태 논문",
+        "verdict": "NOT_READY",
+        "condition_ko": "규칙상 경계 유지",
+        "rationale_and_intentional_boundaries_ko": "PLAN.json FAILED/release_accepted: false, 블록 밀도 1.40–2.31×(§10.17, Rule 8), 합성 교통동역학(외부 데이터 학습 금지), 대중교통 완주율 89.0%, R01–R10 수기 유도+수치 점검."
+      },
+      {
+        "target_ko": "프로덕션/릴리스",
+        "verdict": "NOT_READY",
+        "condition_ko": null,
+        "rationale_and_intentional_boundaries_ko": "저장소 승인 게이트 FAILED(release_accepted: false), 외부 Q04 원시 아카이브 미마운트, anchor/causal 시계는 단위 테스트 수준."
+      }
+    ]
+  },
+  "key_documents": [
+    {
+      "name": "U05_READINESS_UPGRADE.md",
+      "uri": "file:///home/cosmosapjw/metroflow_city_morphology_20261207/docs/qim/q06_convergence_20261208/U05_READINESS_UPGRADE.md"
+    },
+    {
+      "name": "U06_REAUDIT_CLOSEOUT.md",
+      "uri": "file:///home/cosmosapjw/metroflow_city_morphology_20261207/docs/qim/q06_convergence_20261208/U06_REAUDIT_CLOSEOUT.md"
+    },
+    {
+      "name": "RESEARCH_SSOT_KO.md",
+      "uri": "file:///home/cosmosapjw/metroflow_city_morphology_20261207/docs/qim/RESEARCH_SSOT_KO.md#L282-L307",
+      "lines": "282-307"
+    },
+    {
+      "name": "akm3-native.yml",
+      "uri": "file:///home/cosmosapjw/metroflow_city_morphology_20261207/.github/workflows/akm3-native.yml"
+    },
+    {
+      "name": "q07_benchmark_and_ablation.py",
+      "uri": "file:///home/cosmosapjw/metroflow_city_morphology_20261207/tools/research/q07_benchmark_and_ablation.py"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# K14 원본 V03 계약과 연구 성과 분리
+판정: BLOCKED_TERMINAL, attempt 1/2. 연구 하루 3개 보존, 원본 0/9 및 0/3. K15만 다음 READY. 제품 승인과 자동 실행은 없다.
+
+## 이론
+R01–R10의 authority, typed finite evidence, candidate distinction, conjunction proof, rollback obstruction, 4096 Boolean / 64 binding exact checks, bounded experiment and immutable policy를 따른다. 원본 요구조건의 conjunction은 연구 모형의 완료 증거로 대체할 수 없다. 서로 다른 법칙, 시간격자, 서비스 registry가 동일한 source census를 가져도 상태 전이 동치가 성립하지 않는다. 유한 resource guard failure는 보편적 no-go나 물리적 gridlock의 증명이 아니다. V&V 문헌은 정의의 문맥이며 프로젝트의 새 수용조건이 아니다.
+
+## 실행
+C02 typed evidence predicate RED/GREEN; C03–C05 native crosswalk, original prefix and frontier checks and fail-closed review; C06 native-only rebuild and readonly frontend. C07 original checkpoint 25750s actual recovery, original exact 10s transition attempt at fixed thread1, internal6GiB/AS8GiB, original input and options unchanged; output Resource packet state budget. Retained checkpoint2159987994B, SHA3f9ce8a967d39c0110fe521f299100d71d2698b10a419cb2dfc0f47c443e54e0; expanded canonical bytes7756210098 SHAee99a686782d37785e585d7f6ce04b2b84326639268b7d37d01c0e1711d6564e. Initial, failure, independent reload agree exactly including ledger. Initial recovery32.517877447s RSS2392764416B. Attempt wall140.744180273s, advance106.591787182s, RSS4017897472B, no advance. Actual trace logical record limit94448066, rejected95601045, excess1152979, prior79793302. Trace byte checks zero exceeded, max ratio .9677454500810563 at entry interval split (4387280957/4533507191B). Cannot infer safety by relaxing guard. Historical adaptive candidate is distinct and separately blocked, not rerun here.
+Actual original river/coastal/valley 10s and5s pair through20s, six independent reloads, 18 initial ticks with no released demand. No original full-day or8h attempts here against unchanged diagnosed obstruction and distinct weighted model; no credit. Prefix checkpoints losslessly compressed, original source frontier preserved by immutable shared file reference. No output state substitution.
+
+## 검증 및 범위
+C08 native review and measured margins; C09 independent Python audit of integer/floating ledgers, SHA, source, clock, binary, registry, exact recovery and all nine+three noncredit slots. headless/control151, original native library/campaign308+2 ignored, frontend15 pass; crosswalk byte identical, original authority/source pins and theory pins unchanged. No independent dynamics integration or full workspace CI. C05 test compile signature error corrected and retained; C09 log trailing blank diff-check normalized. No native subagent exposed. Rust backend and native authority; Python frontend and independent oracle only. No changes to physical native transition, cap, original V1 PLAN, release matrix, original service registry, existing research receipts or earlier source. No release, no tag, no main merge.
+
+## 다음
+K15 terminal synthesis over all preceding scoped successes and bounded failures, original motivation Q1–Q5/A1–A7 and unported Python inventory. No automatic next or new epoch. Exact evidence: artifacts/akm3_k14_product_contract_20261130/C10_DISPOSITION.json.

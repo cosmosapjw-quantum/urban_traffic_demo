@@ -1,0 +1,7 @@
+{
+  "observed_rows": 32,
+  "baseline_visits": 64,
+  "fused_visits": 32,
+  "event_rows": 32,
+  "ticks": 360
+}

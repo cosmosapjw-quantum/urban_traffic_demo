@@ -1,0 +1,4 @@
+Actual Wolfram LanguageEvaluator input:
+FullSimplify[{D[lo+(hi-lo)/(1+Exp[(c-c0)/th]),c], (p1 r1-p0 r0)-((p1-p0)(r1+r0)/2+(r1-r0)(p1+p0)/2)},Assumptions->th>0&&hi>=lo]
+Actual response:
+Out[1]= {((-hi + lo)*Sech[(c - c0)/(2*th)]^2)/(4*th), 0}

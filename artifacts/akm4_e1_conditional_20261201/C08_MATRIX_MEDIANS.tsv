@@ -1,0 +1,4 @@
+threads	median_wall_s	median_RSS_KiB
+1	5.61	124296
+2	3.37	130688
+4	2.74	148360

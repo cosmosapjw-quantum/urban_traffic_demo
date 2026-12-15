@@ -1,0 +1,23 @@
+	Command being timed: "timeout 600 prlimit --as=8589934592 -- env -i PATH=/home/cosmosapjw/.elan/bin:/home/cosmosapjw/.local/bin:/home/cosmosapjw/.local/bin:/home/cosmosapjw/bin:/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/.bin:/home/cosmosapjw/node_modules/.bin:/home/node_modules/.bin:/node_modules/.bin:/home/cosmosapjw/.nvm/versions/node/v22.22.0/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/home/cosmosapjw/.opam/hol-light/bin:/home/cosmosapjw/.local/bin:/home/cosmosapjw/.nvm/versions/node/v22.22.0/bin:/home/cosmosapjw/.juliaup/bin:/home/cosmosapjw/.elan/bin:/home/cosmosapjw/.local/bin:/home/cosmosapjw/.cargo/bin:/home/cosmosapjw/.local/bin:/home/cosmosapjw/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin HOME=/home/cosmosapjw LC_ALL=C METROFLOW_BUDGET_TRACE=record METROFLOW_TRACE_SOURCE_ATTRIBUTION=off METROFLOW_NATIVE_EXACT_RESTART=1 METROFLOW_NATIVE_LINK_RESUME=1 METROFLOW_NATIVE_COMPACT_WIRE=1 METROFLOW_NATIVE_EVENT_WIRE=1 METROFLOW_EXPERIMENTAL_RECEIVING_LIFETIMES=1 METROFLOW_EXPERIMENTAL_EVENT_INDEX_INCOMING=1 METROFLOW_EXPERIMENTAL_ARC_PAIR_BUDGET=source_pair_only METROFLOW_NATIVE_STREAM_SINKS=1 METROFLOW_NATIVE_STREAM_SOURCE=1 METROFLOW_NATIVE_PACKED_REF=1 METROFLOW_NATIVE_PACKED_EVENTS=1 METROFLOW_NATIVE_MOMENT_DICT=1 METROFLOW_NATIVE_DICTIONARY_WIRE=1 METROFLOW_NATIVE_SEMANTIC_DIGEST=1 target/release/metroflow-native-run --migrate-time-bins artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json artifacts/akm4_e8_resident_20261201/VALLEY_RESIDENT.manifest.json artifacts/akm4_existing_e8_20261130/C01_recover.json /home/cosmosapjw/research_backups/metroflow_v03_adaptive_rank_20261128/original-v4-25750.bin /home/cosmosapjw/metroflow_e8_resident_raw_20261201/migrate.json /home/cosmosapjw/metroflow_e8_resident_raw_20261201/migrated25750.bin 1"
+	User time (seconds): 56.55
+	System time (seconds): 14.09
+	Percent of CPU this job got: 77%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:31.10
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2432804
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 672907
+	Voluntary context switches: 7586
+	Involuntary context switches: 3631
+	Swaps: 0
+	File system inputs: 9600032
+	File system outputs: 4219512
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

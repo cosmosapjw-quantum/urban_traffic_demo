@@ -1,0 +1,25 @@
+{
+  "schema": "q03_explicit_native_worker_parity_v1",
+  "cases": [
+    "river_weekday_s17",
+    "coastal_weekend_s41",
+    "valley_weekday_s7"
+  ],
+  "arms": [
+    {
+      "RAYON_NUM_THREADS": 1,
+      "METROFLOW_QIM_DEST_BLEND": "scalar"
+    },
+    {
+      "RAYON_NUM_THREADS": 4,
+      "METROFLOW_QIM_DEST_BLEND": "avx"
+    }
+  ],
+  "processes": 6,
+  "worker_byte_comparisons": 9,
+  "canonical_byte_comparisons": 9,
+  "passed": true,
+  "executable_sha256": "3f35710f8e445e870dc3b55584c2d29ff9efcf44a9441a3dcd7d44e3d32141c7",
+  "script_sha256": "858b6b4a20e2f564a7f1b94eedb6ed0009f55b1c776c5386dd6872523daf0292",
+  "speedup_claim": false
+}

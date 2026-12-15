@@ -1,0 +1,577 @@
+{
+  "schema": "metroflow-q04-backup-classification-v1",
+  "status": "READ_ONLY_PLAN_NOT_RESTORATION_PROOF",
+  "observed_utc": "2026-12-04T12:06:56.925587+00:00",
+  "records": [
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k15_terminal_synthesis_20261130/metroflow.bundle",
+      "class": "PROTECTED_EXACT_DICTIONARY_DEPENDENCY",
+      "sha256": "3fe55149f3c04022151abe7a94825eaf34915ad3efdc520b8916dbd2322d40fb",
+      "hash_basis": "recorded prior actual verification; heavy payload not rehashed in this plan",
+      "expected_bytes": 630609418,
+      "exists": true,
+      "delete_after_new_backup": false,
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k15_terminal_synthesis_20261130/metroflow.bundle",
+        "type": "file",
+        "bytes": 630609418,
+        "mode": 436
+      },
+      "observed_size_matches": true
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k15_terminal_synthesis_20261130/DELTA_DEPENDENCIES.json",
+      "class": "PROTECTED_EXACT_DICTIONARY_DEPENDENCY",
+      "sha256": "178ea2cb4986b44e7cc0da459e800790a2f7e878349b4fc2348942288aa6beb0",
+      "hash_basis": "recorded prior actual verification; heavy payload not rehashed in this plan",
+      "expected_bytes": 11551,
+      "exists": true,
+      "delete_after_new_backup": false,
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k15_terminal_synthesis_20261130/DELTA_DEPENDENCIES.json",
+        "type": "file",
+        "bytes": 11551,
+        "mode": 436
+      },
+      "observed_size_matches": true
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k05_owner_checkpoint_20261129/metroflow.bundle.k15.delta.zst",
+      "class": "PROTECTED_EXACT_DICTIONARY_DEPENDENCY",
+      "sha256": "16fdda82906457aa859461b3b96e7b50acfe421366053be4aaaa67f90ee1d863",
+      "hash_basis": "recorded prior actual verification; heavy payload not rehashed in this plan",
+      "expected_bytes": 33605773,
+      "exists": true,
+      "delete_after_new_backup": false,
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k05_owner_checkpoint_20261129/metroflow.bundle.k15.delta.zst",
+        "type": "file",
+        "bytes": 33605773,
+        "mode": 436
+      },
+      "observed_size_matches": true
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k06_timetable_20261129/metroflow.bundle.k15.delta.zst",
+      "class": "PROTECTED_EXACT_DICTIONARY_DEPENDENCY",
+      "sha256": "0b23fa2b674deb764770620063ccbce7932d152ad7a0b43b0f8387f7563eab01",
+      "hash_basis": "recorded prior actual verification; heavy payload not rehashed in this plan",
+      "expected_bytes": 33617307,
+      "exists": true,
+      "delete_after_new_backup": false,
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k06_timetable_20261129/metroflow.bundle.k15.delta.zst",
+        "type": "file",
+        "bytes": 33617307,
+        "mode": 436
+      },
+      "observed_size_matches": true
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k07_dynamic_carriers_20261129/metroflow.bundle.k15.delta.zst",
+      "class": "PROTECTED_EXACT_DICTIONARY_DEPENDENCY",
+      "sha256": "e089110fe779a403463dd35a37f44a08b44e7abb0c9fbfd2ef11fa6e38034c1c",
+      "hash_basis": "recorded prior actual verification; heavy payload not rehashed in this plan",
+      "expected_bytes": 33685147,
+      "exists": true,
+      "delete_after_new_backup": false,
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k07_dynamic_carriers_20261129/metroflow.bundle.k15.delta.zst",
+        "type": "file",
+        "bytes": 33685147,
+        "mode": 436
+      },
+      "observed_size_matches": true
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k08_passage_luti_20261129/metroflow.bundle.k15.delta.zst",
+      "class": "PROTECTED_EXACT_DICTIONARY_DEPENDENCY",
+      "sha256": "c87fa74a069b0152e13f3c00b71cf6c7992ef3d55850c9b745943aceaa06b40b",
+      "hash_basis": "recorded prior actual verification; heavy payload not rehashed in this plan",
+      "expected_bytes": 33803120,
+      "exists": true,
+      "delete_after_new_backup": false,
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k08_passage_luti_20261129/metroflow.bundle.k15.delta.zst",
+        "type": "file",
+        "bytes": 33803120,
+        "mode": 436
+      },
+      "observed_size_matches": true
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k09_connected_scale_20261129/metroflow.bundle.k15.delta.zst",
+      "class": "PROTECTED_EXACT_DICTIONARY_DEPENDENCY",
+      "sha256": "86d446013475bff5508c9e56f759dcccbed0270027822d35b539f424503863c5",
+      "hash_basis": "recorded prior actual verification; heavy payload not rehashed in this plan",
+      "expected_bytes": 1133157,
+      "exists": true,
+      "delete_after_new_backup": false,
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k09_connected_scale_20261129/metroflow.bundle.k15.delta.zst",
+        "type": "file",
+        "bytes": 1133157,
+        "mode": 436
+      },
+      "observed_size_matches": true
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k10_matched_economy_20261129/metroflow.bundle.k15.delta.zst",
+      "class": "PROTECTED_EXACT_DICTIONARY_DEPENDENCY",
+      "sha256": "e6fa0cf9af99b3fe746c39079e2e28977c69f9fe16a43be84c509cb399b3ec28",
+      "hash_basis": "recorded prior actual verification; heavy payload not rehashed in this plan",
+      "expected_bytes": 1194042,
+      "exists": true,
+      "delete_after_new_backup": false,
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k10_matched_economy_20261129/metroflow.bundle.k15.delta.zst",
+        "type": "file",
+        "bytes": 1194042,
+        "mode": 436
+      },
+      "observed_size_matches": true
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k11_original_preflight_20261130/metroflow.bundle.k15.delta.zst",
+      "class": "PROTECTED_EXACT_DICTIONARY_DEPENDENCY",
+      "sha256": "f3f3f751c2e944ff2372bef0705a5aca3cae24ca780a1359a779a64725ebc8d7",
+      "hash_basis": "recorded prior actual verification; heavy payload not rehashed in this plan",
+      "expected_bytes": 1355625,
+      "exists": true,
+      "delete_after_new_backup": false,
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k11_original_preflight_20261130/metroflow.bundle.k15.delta.zst",
+        "type": "file",
+        "bytes": 1355625,
+        "mode": 436
+      },
+      "observed_size_matches": true
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k12_valley_full_day_20261130/metroflow.bundle.k15.delta.zst",
+      "class": "PROTECTED_EXACT_DICTIONARY_DEPENDENCY",
+      "sha256": "b0b3b93f2a8539546299b241bbad48e26eef05002ed2ec01e4e482183deb1476",
+      "hash_basis": "recorded prior actual verification; heavy payload not rehashed in this plan",
+      "expected_bytes": 1326076,
+      "exists": true,
+      "delete_after_new_backup": false,
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k12_valley_full_day_20261130/metroflow.bundle.k15.delta.zst",
+        "type": "file",
+        "bytes": 1326076,
+        "mode": 436
+      },
+      "observed_size_matches": true
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k13_heldout_cities_20261130/metroflow.bundle.k15.delta.zst",
+      "class": "PROTECTED_EXACT_DICTIONARY_DEPENDENCY",
+      "sha256": "5fcef1c1d2d590e3c43e1852a2dac1e5127aefd2adbeaabae94da4f238cb5352",
+      "hash_basis": "recorded prior actual verification; heavy payload not rehashed in this plan",
+      "expected_bytes": 326807,
+      "exists": true,
+      "delete_after_new_backup": false,
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k13_heldout_cities_20261130/metroflow.bundle.k15.delta.zst",
+        "type": "file",
+        "bytes": 326807,
+        "mode": 436
+      },
+      "observed_size_matches": true
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k14_product_contract_20261130/metroflow.bundle.k15.delta.zst",
+      "class": "PROTECTED_EXACT_DICTIONARY_DEPENDENCY",
+      "sha256": "380f6a77a01cacd5e06afc5eb83e8d7e87c2afe37d6380678e4ae5dc225d1ad3",
+      "hash_basis": "recorded prior actual verification; heavy payload not rehashed in this plan",
+      "expected_bytes": 294974,
+      "exists": true,
+      "delete_after_new_backup": false,
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_akm3_k14_product_contract_20261130/metroflow.bundle.k15.delta.zst",
+        "type": "file",
+        "bytes": 294974,
+        "mode": 436
+      },
+      "observed_size_matches": true
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/source.C09.allrefs.bundle",
+      "class": "REQUIRED_CANONICAL_SOURCE_CHAIN",
+      "sha256": "948a18a5f9ad91ec2bb85e3ae60d95c3ddf4efb792071d93c0796e8e8e444ec7",
+      "hash_basis": "canonical chain/previous actual restore",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/source.C09.allrefs.bundle",
+        "type": "file",
+        "bytes": 747549927,
+        "mode": 436
+      },
+      "delete_after_new_backup": false,
+      "reason": "required by old restore pointers and the proposed new increment"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/source.C10.increment.bundle",
+      "class": "REQUIRED_CANONICAL_SOURCE_CHAIN",
+      "sha256": "ded499083c2164f9a4188a48f63b9ee912f3aa9d8a134ddace64b902f9dbfbad",
+      "hash_basis": "canonical chain/previous actual restore",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/source.C10.increment.bundle",
+        "type": "file",
+        "bytes": 54535,
+        "mode": 436
+      },
+      "delete_after_new_backup": false,
+      "reason": "required by old restore pointers and the proposed new increment"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/raw.C09.blobs.tar.zst",
+      "class": "REQUIRED_CANONICAL_RAW_CHAIN",
+      "sha256": "c950496c7ff078c13176b610dd5ee0f3bd014b2fda4d23e7c6dd05a8e7ca6a12",
+      "expected_bytes": 14542842,
+      "hash_basis": "recorded prior actual restore",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/raw.C09.blobs.tar.zst",
+        "type": "file",
+        "bytes": 14542842,
+        "mode": 436
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/raw.C10.delta.blobs.tar.zst",
+      "class": "REQUIRED_CANONICAL_RAW_CHAIN",
+      "sha256": "a8d5318e2ecc1fd91225b2dbda248f771d5fae176f30deb0bc1a664c7276f022",
+      "expected_bytes": 38918,
+      "hash_basis": "recorded prior actual restore",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/raw.C10.delta.blobs.tar.zst",
+        "type": "file",
+        "bytes": 38918,
+        "mode": 436
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/SOURCE_BUNDLE_CHAIN.json",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "8824e718a182638661cea0361bcf75333dd3ed1caa4c00701e85a4e9ad74b760",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/SOURCE_BUNDLE_CHAIN.json",
+        "type": "file",
+        "bytes": 650,
+        "mode": 420
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/SOURCE_C10_RESTORATION_RECEIPT.json",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "75da274e919e8e1cfaf66d2f1458037edf52c1a7f5e798b6a069798a303a4786",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/SOURCE_C10_RESTORATION_RECEIPT.json",
+        "type": "file",
+        "bytes": 1353,
+        "mode": 436
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/SOURCE_C10_COVERAGE.json",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "8ce9800eeef0430454439d6d91a2f95f2d4e58cab0ce982fca6c86aefc6736f9",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/SOURCE_C10_COVERAGE.json",
+        "type": "file",
+        "bytes": 12578,
+        "mode": 436
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/RAW_FINAL_RECEIPT.json",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "aac328160ba33e3f7d3a8d8f9559c53bc7b8b073934c4dc1f46ff4bf714621db",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/RAW_FINAL_RECEIPT.json",
+        "type": "file",
+        "bytes": 2829,
+        "mode": 420
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/RAW_FINAL_VERIFY.json",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "d5da51c16048458267e1f04acbefa17b9f0af0d11b5916acfa6c59da127d21bc",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/RAW_FINAL_VERIFY.json",
+        "type": "file",
+        "bytes": 1523,
+        "mode": 420
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/FINAL_CLOSEOUT.json",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "988593a7fb9069b74b30786f3a867aabd24078bf79b72ad7692b03d36b312d0a",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/FINAL_CLOSEOUT.json",
+        "type": "file",
+        "bytes": 12631,
+        "mode": 420
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/CLOSED.json",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "99a5ef52c6e4020b1c1d62d99d0115419f4c69560bdbd999210b52a71422cfca",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/CLOSED.json",
+        "type": "file",
+        "bytes": 803,
+        "mode": 420
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/PROTECTED_DICTIONARY.json",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "ecc41a412d63fcb2dbaa4ca3297e0a9742d625d38a93a3af7bd1939c829d5c4d",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/PROTECTED_DICTIONARY.json",
+        "type": "file",
+        "bytes": 4116,
+        "mode": 420
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/source_bundle_candidates.json",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "8e3bf4a247b3872a0736804fe0dd569441bd4a1bf016ad0409d16a593bf9f1d8",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/source_bundle_candidates.json",
+        "type": "file",
+        "bytes": 356273,
+        "mode": 436
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/HISTORICAL_METADATA.json",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "14f6cd102b77f61cd02540f8028b48c8d6944fef85abc9c8a245f8a3fb1e8ff4",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/HISTORICAL_METADATA.json",
+        "type": "file",
+        "bytes": 34614,
+        "mode": 420
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/CLEANUP.json",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "47db48f96cb5396aa7ac2702c8fbe520e29f71a6a0690fd033088a412d7e251a",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/CLEANUP.json",
+        "type": "file",
+        "bytes": 20039,
+        "mode": 420
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/TEMPORARY_RESTORE_CLEANUP.json",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "f7cd2e63cf547dfdfe932abbb57d30f6c205db6407962c2f6644c817fddebcb4",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/TEMPORARY_RESTORE_CLEANUP.json",
+        "type": "file",
+        "bytes": 479,
+        "mode": 436
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/restore_source.py",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "e3dd9658a1e5846b57f0c0071ee43c4ea2104abc272b2987d6ece56b5afefd60",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/restore_source.py",
+        "type": "file",
+        "bytes": 6555,
+        "mode": 436
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/verify_source_coverage.py",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "5a76ca2073fe23c34a3082dcbdf63ac54c64dc008489424dd0da97e39771e53d",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/verify_source_coverage.py",
+        "type": "file",
+        "bytes": 2474,
+        "mode": 436
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/consolidate_actual.py",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "32ff2dbe5bf23e53d828de753a163743ebd499d46ec435c067a870c2e7f60638",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/consolidate_actual.py",
+        "type": "file",
+        "bytes": 38720,
+        "mode": 493
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/finalize_raw_delta.py",
+      "class": "PROTECTED_RESTORE_METADATA_OR_HELPER",
+      "sha256": "199d4d2b5406fedbb406d3a636a714ea82ae50f3f0dfbc0c983b47701013df70",
+      "hash_basis": "fresh small-file readback",
+      "observed_stat": {
+        "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/finalize_raw_delta.py",
+        "type": "file",
+        "bytes": 21941,
+        "mode": 436
+      },
+      "delete_after_new_backup": false
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204",
+      "class": "PROTECTED_LIVE_OR_UNIQUE_EVIDENCE_TREE",
+      "delete_after_new_backup": false,
+      "reason": "new evidence, negative controls, active/dirty source or reproducibility references"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204",
+      "class": "PROTECTED_LIVE_OR_UNIQUE_EVIDENCE_TREE",
+      "delete_after_new_backup": false,
+      "reason": "new evidence, negative controls, active/dirty source or reproducibility references"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+      "class": "PROTECTED_LIVE_OR_UNIQUE_EVIDENCE_TREE",
+      "delete_after_new_backup": false,
+      "reason": "new evidence, negative controls, active/dirty source or reproducibility references"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_20261204",
+      "class": "PROTECTED_LIVE_OR_UNIQUE_EVIDENCE_TREE",
+      "delete_after_new_backup": false,
+      "reason": "new evidence, negative controls, active/dirty source or reproducibility references"
+    }
+  ],
+  "source_cleanup": {
+    "prior_candidates": 54,
+    "previous_regular_payloads_removed": 47,
+    "previous_aliases_removed": 6,
+    "present_old_candidate_paths": [
+      "/home/cosmosapjw/research_backups/metroflow_akm3_k15_terminal_synthesis_20261130/metroflow.bundle"
+    ],
+    "eligible_existing_bundle_deletions": []
+  },
+  "live_root_stats": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204",
+      "files": 515,
+      "directories": 119,
+      "logical_bytes": 495068246,
+      "basis": "stat-only live observation, not final C10 inventory"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204",
+      "files": 1184,
+      "directories": 233,
+      "logical_bytes": 948359257,
+      "basis": "stat-only live observation, not final C10 inventory"
+    }
+  ],
+  "absolute_symlinks": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/launcher_c04/metroflow-qim-work-balance",
+      "original_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-work-balance",
+      "resolved_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-work-balance",
+      "resolved_kind": "file"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/launcher_c04/metroflow",
+      "original_target": "/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/metroflow",
+      "resolved_target": "/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/metroflow",
+      "resolved_kind": "file"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/launcher_c04/metroflow-qim-run",
+      "original_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-run",
+      "resolved_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-run",
+      "resolved_kind": "file"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/launcher_c04/metroflow-qim-luti",
+      "original_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-luti",
+      "resolved_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-luti",
+      "resolved_kind": "file"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/launcher_c04/metroflow-qim-mode-next",
+      "original_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-mode-next",
+      "resolved_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c04/metroflow-qim-mode-next",
+      "resolved_kind": "file"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/launcher_c03/metroflow-qim-work-balance",
+      "original_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-work-balance",
+      "resolved_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-work-balance",
+      "resolved_kind": "file"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/launcher_c03/metroflow",
+      "original_target": "/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/metroflow",
+      "resolved_target": "/home/cosmosapjw/metroflow_q04_entry_control_target_20261204/release/metroflow",
+      "resolved_kind": "file"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/launcher_c03/metroflow-qim-run",
+      "original_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-run",
+      "resolved_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-run",
+      "resolved_kind": "file"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/launcher_c03/metroflow-qim-luti",
+      "original_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-luti",
+      "resolved_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-luti",
+      "resolved_kind": "file"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontend_impl/launcher_c03/metroflow-qim-mode-next",
+      "original_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-mode-next",
+      "resolved_target": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c03/metroflow-qim-mode-next",
+      "resolved_kind": "file"
+    }
+  ],
+  "heavy_payload_sha_readback": false,
+  "new_archive_written": false,
+  "deletions_performed": []
+}

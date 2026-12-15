@@ -1,0 +1,1 @@
+Initial independent oracle failure was caused by checking gap-displacement identity before all owner distances had been updated. Fixed only oracle update ordering; native trajectory unchanged. Re-execution independently verifies all ring states, event journals and thresholds.

@@ -1,0 +1,68 @@
+{
+  "schema": "metroflow_q08_agent_handoff_v1",
+  "status": "DESIGN_SPECIFIED",
+  "date_kst": "2026-12-09",
+  "first_reply_protocol": {
+    "must_run_before_any_edit": [
+      "Verify actual git branch, HEAD == origin, origin/main == 01c80b43, clean working tree, and latest verified bundle in raw_dir",
+      "Run python3 tools/research/q08_validate_design_package.py .",
+      "Run python3 tools/research/q06_check_docs.py .",
+      "Confirm Rule 8 generator SHA-256s and docs/qim/PLAN.json SHA-256"
+    ],
+    "must_reply_with": [
+      "Goal summary",
+      "Verified repository and bundle state",
+      "The 4 User Governance Decision questions (UGD-1..UGD-4) with recommended defaults",
+      "Notice that no gated implementation starts until the user answers UGD-1..UGD-4 (or confirms proceeding with autonomous tracks P2/P3/S2/S4 first)"
+    ],
+    "stop_on_state_mismatch": true
+  },
+  "state_to_verify": {
+    "worktree": "/home/cosmosapjw/metroflow_city_morphology_20261207",
+    "raw_dir": "/home/cosmosapjw/metroflow_city_morphology_raw_20261207",
+    "cargo_target_dir": "/home/cosmosapjw/metroflow_city_morphology_raw_20261207/scratch_target",
+    "branch": "research/city-generator-v2-20261207",
+    "required_ancestor_q07_commit": "726f277b",
+    "origin_main_immutable_sha": "01c80b43",
+    "plan_json_sha256": "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c",
+    "rule8_generator_sha256": {
+      "crates/metroflow-rust/src/atlas_fabric.rs": "82513ff8393b8037084da21f2007b2e2a4dc7fc492d40aefe179e10fc0266f18",
+      "crates/metroflow-rust/src/atlas_grow.rs": "caa5b64695ce1d962a62d4211223cb3d5fd9f0fd0c9ee664fbcf605a79f40453"
+    },
+    "single_latest_bundle_only": true
+  },
+  "protected_paths_do_not_touch": [
+    "/home/cosmosapjw/urban_traffic_demo",
+    "/home/cosmosapjw/vigilode*",
+    "/home/cosmosapjw/worktrees",
+    "/home/cosmosapjw/metroflow_q05_replay_20261205",
+    "/home/cosmosapjw/claude-science (only if re-confirmed by user)"
+  ],
+  "hard_rules": [
+    "Always cd /home/cosmosapjw/metroflow_city_morphology_20261207 and export CARGO_TARGET_DIR=/home/cosmosapjw/metroflow_city_morphology_raw_20261207/scratch_target",
+    "No merge to main, no force-push, no history rewrite, no autonomous release_accepted=true flip without explicit human sign-off",
+    "Never violate Rule 8 (block_size v2 is 2/2 closed; block_shape v2 has 1 of 2 remaining) without explicit UGD-1 authorization",
+    "Enforce AGENTS.md external-data learning prohibition unless explicitly authorized under UGD-2",
+    "Maintain Rust backend + zero-scientific-Python presentation frontend strictly",
+    "Run every simulation/generator benchmark under timeout --kill-after=5s 7200 prlimit --as=8589934592 --",
+    "Never use pkill -f; never delete unique raw OSM or historical experimental data (q07_u04, q07_u06, u04/u06 JSONs)",
+    "Push to research branch after every completed stage; refresh and verify superset --all bundle then delete superseded duplicate .bundle",
+    "Literature search must use OpenAlex"
+  ],
+  "documentation_and_claims_discipline": {
+    "append_only_docs": [
+      "docs/research/CITY_MORPHOLOGY_20261207.md",
+      "docs/qim/RESEARCH_SSOT_KO.md"
+    ],
+    "new_checker_required": "check_docs_r14.py (do not edit check_docs_r9..r13.py)",
+    "single_rounding_from_raw_json": true,
+    "no_causal_claim_without_ablation": true,
+    "exact_quantile_naming": true,
+    "pair_seeds_by_town_seed_bootstrap_over_towns": true,
+    "user_prose_language": "Korean conversational prose, no flattery, no exposed chain of thought",
+    "technical_deliverables_language": "English",
+    "banned_english_words_source": "tools/research/q06_check_docs.py::BANNED_WORDS (8 prohibited prose words)"
+  },
+  "design_package_dir": "docs/qim/q08_readiness_design_20261209",
+  "validator_command": "python3 tools/research/q08_validate_design_package.py ."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "metroflow-c07-frontier-consumer-byte-parity-v1",
+  "baseline": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontier_audit_v2_1/FRONTIER_AUDIT.json",
+  "candidate": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontier_audit_c07_1/FRONTIER_AUDIT.json",
+  "baseline_sha256": "98dc73325c7a99f6fead28f9be2b15b2efc8121ba6ba6f5dac27199d4e25385e",
+  "candidate_sha256": "98dc73325c7a99f6fead28f9be2b15b2efc8121ba6ba6f5dac27199d4e25385e",
+  "whole_receipt_bytes_equal": true,
+  "includes_all_raw_scientific_fields_and_consumed_file_identities": true,
+  "candidate_exit": 0,
+  "candidate_timing_file": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontier_audit_c07_1.time",
+  "candidate_timing_sha256": "3b5dfd417359a1ae318997f56db9a85555ea3ea0fa2dd846fca1c0be761ad21c",
+  "timing_comparison_not_isolated_from_cache_or_host_io": true,
+  "new_physical_processes": 0,
+  "full_q04_completion": false
+}

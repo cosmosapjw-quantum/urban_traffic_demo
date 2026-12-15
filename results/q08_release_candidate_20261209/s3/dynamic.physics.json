@@ -1,0 +1,2359 @@
+{
+  "accumulation": "Time-mean committed in-road vehicle leg count, from within-segment entry and exit times. Pending vehicles excluded.",
+  "area_convention": "Closed by last-to-first chord. Signed shoelace area in veh^2 m/s; clockwise negative. Winding alone does not identify a causal mechanism.",
+  "binding": {
+    "city_identity": "5950dcbac53046797da75ade26fb4aee37f7411567f2cb3181c8c909b7b3d542",
+    "manifest_static_identity": "575ed3d50219e4d1eb23d80b138a80e9c3b8d0305ae170160b680bf78faf433a",
+    "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+live-transfers-v1+route-dyn-u60-r0.15-a60-m2-g300+qim-mm-v3-e9dd1793e7d3",
+    "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;wait_clock=offer;transfers=live;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;mm=e9dd1793e7d391b5061f246cf18bf81154554912feac5567864f78940138605f"
+  },
+  "cell_checks": 375459840,
+  "cells": 5432,
+  "clockwise": true,
+  "committed_segments": 69120,
+  "conservation_violations": 0,
+  "fifo_checks": 1847831,
+  "fifo_scope": "Directed cell queues, committed discharges including sinks vs prior vehicle-ID/entry-time prefix, survivor order, entry and exit chronology. No source or across-path FIFO claim.",
+  "fifo_violations": 0,
+  "first_issue": null,
+  "intervals": [
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 300.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 0.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 600.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 300.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 900.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 600.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 1200.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 900.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 1500.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 1200.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 1800.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 1500.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 2100.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 1800.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 2400.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 2100.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 2700.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 2400.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 3000.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 2700.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 3300.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 3000.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 3600.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 3300.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 3900.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 3600.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 4200.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 3900.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 4500.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 4200.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 4800.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 4500.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 5100.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 4800.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 5400.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 5100.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 5700.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 5400.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 6000.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 5700.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 6300.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 6000.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 6600.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 6300.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 6900.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 6600.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 7200.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 6900.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 7500.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 7200.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 7800.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 7500.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 8100.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 7800.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 8400.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 8100.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 8700.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 8400.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 9000.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 8700.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 9300.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 9000.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 9600.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 9300.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 9900.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 9600.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 10200.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 9900.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 10500.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 10200.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 10800.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 10500.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 11100.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 10800.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 11400.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 11100.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 11700.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 11400.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 12000.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 11700.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 12300.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 12000.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 12600.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 12300.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 12900.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 12600.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 13200.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 12900.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 13500.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 13200.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 13800.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 13500.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 14100.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 13800.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 14400.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 14100.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 14700.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 14400.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 15000.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 14700.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 15300.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 15000.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 15600.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 15300.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 15900.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 15600.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 16200.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 15900.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 16500.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 16200.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 16800.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 16500.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 17100.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 16800.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 17400.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 17100.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 17700.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 17400.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 18000.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 17700.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 18300.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 18000.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 18600.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 18300.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 18900.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 18600.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 19200.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 18900.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 19500.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 19200.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 19800.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 19500.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 20100.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 19800.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 20400.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 20100.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 20700.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 20400.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 21000.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 20700.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 21300.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 21000.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 21600.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 21300.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 3.9410632539468256,
+      "end_s": 21900.0,
+      "exits": 204,
+      "production_veh_m_s": 36.03333818285699,
+      "start_s": 21600.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 2.1036553763721533,
+      "end_s": 22200.0,
+      "exits": 103,
+      "production_veh_m_s": 19.944905458567856,
+      "start_s": 21900.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 4.040775278456725,
+      "end_s": 22500.0,
+      "exits": 209,
+      "production_veh_m_s": 37.184335371537934,
+      "start_s": 22200.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 2.1036553763721533,
+      "end_s": 22800.0,
+      "exits": 103,
+      "production_veh_m_s": 19.944905458567856,
+      "start_s": 22500.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 4.040775278456725,
+      "end_s": 23100.0,
+      "exits": 209,
+      "production_veh_m_s": 37.184335371537934,
+      "start_s": 22800.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 2.1036553763721533,
+      "end_s": 23400.0,
+      "exits": 103,
+      "production_veh_m_s": 19.944905458567856,
+      "start_s": 23100.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 4.040775278456725,
+      "end_s": 23700.0,
+      "exits": 209,
+      "production_veh_m_s": 37.184335371537934,
+      "start_s": 23400.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 6.044718630318979,
+      "end_s": 24000.0,
+      "exits": 307,
+      "production_veh_m_s": 55.978243641424875,
+      "start_s": 23700.0,
+      "stock_end_veh": 6
+    },
+    {
+      "accumulation_veh": 6.144430654828878,
+      "end_s": 24300.0,
+      "exits": 312,
+      "production_veh_m_s": 57.12924083010582,
+      "start_s": 24000.0,
+      "stock_end_veh": 6
+    },
+    {
+      "accumulation_veh": 6.144430654828878,
+      "end_s": 24600.0,
+      "exits": 312,
+      "production_veh_m_s": 57.12924083010582,
+      "start_s": 24300.0,
+      "stock_end_veh": 6
+    },
+    {
+      "accumulation_veh": 6.144430654828878,
+      "end_s": 24900.0,
+      "exits": 312,
+      "production_veh_m_s": 57.12924083010582,
+      "start_s": 24600.0,
+      "stock_end_veh": 6
+    },
+    {
+      "accumulation_veh": 6.144430654828878,
+      "end_s": 25200.0,
+      "exits": 312,
+      "production_veh_m_s": 57.12924083010582,
+      "start_s": 24900.0,
+      "stock_end_veh": 6
+    },
+    {
+      "accumulation_veh": 196.85648527168243,
+      "end_s": 25500.0,
+      "exits": 8546,
+      "production_veh_m_s": 1718.329005334198,
+      "start_s": 25200.0,
+      "stock_end_veh": 466
+    },
+    {
+      "accumulation_veh": 528.5943337743518,
+      "end_s": 25800.0,
+      "exits": 23374,
+      "production_veh_m_s": 4698.323301562128,
+      "start_s": 25500.0,
+      "stock_end_veh": 531
+    },
+    {
+      "accumulation_veh": 562.4532464825581,
+      "end_s": 26100.0,
+      "exits": 24235,
+      "production_veh_m_s": 4870.1874559100115,
+      "start_s": 25800.0,
+      "stock_end_veh": 591
+    },
+    {
+      "accumulation_veh": 609.1097069034669,
+      "end_s": 26400.0,
+      "exits": 25688,
+      "production_veh_m_s": 5144.952995809066,
+      "start_s": 26100.0,
+      "stock_end_veh": 632
+    },
+    {
+      "accumulation_veh": 639.1267315785702,
+      "end_s": 26700.0,
+      "exits": 26548,
+      "production_veh_m_s": 5292.634046303225,
+      "start_s": 26400.0,
+      "stock_end_veh": 622
+    },
+    {
+      "accumulation_veh": 621.0993943913522,
+      "end_s": 27000.0,
+      "exits": 24707,
+      "production_veh_m_s": 4936.412784301259,
+      "start_s": 26700.0,
+      "stock_end_veh": 621
+    },
+    {
+      "accumulation_veh": 649.6796262352561,
+      "end_s": 27300.0,
+      "exits": 24954,
+      "production_veh_m_s": 5030.1395308623605,
+      "start_s": 27000.0,
+      "stock_end_veh": 658
+    },
+    {
+      "accumulation_veh": 668.3141202164662,
+      "end_s": 27600.0,
+      "exits": 24899,
+      "production_veh_m_s": 4970.6499847277755,
+      "start_s": 27300.0,
+      "stock_end_veh": 686
+    },
+    {
+      "accumulation_veh": 690.2289225730576,
+      "end_s": 27900.0,
+      "exits": 24722,
+      "production_veh_m_s": 4976.981608733741,
+      "start_s": 27600.0,
+      "stock_end_veh": 693
+    },
+    {
+      "accumulation_veh": 696.4699174069268,
+      "end_s": 28200.0,
+      "exits": 24334,
+      "production_veh_m_s": 4867.434634192014,
+      "start_s": 27900.0,
+      "stock_end_veh": 693
+    },
+    {
+      "accumulation_veh": 703.3198674504825,
+      "end_s": 28500.0,
+      "exits": 23744,
+      "production_veh_m_s": 4791.210983229471,
+      "start_s": 28200.0,
+      "stock_end_veh": 703
+    },
+    {
+      "accumulation_veh": 730.4258851341557,
+      "end_s": 28800.0,
+      "exits": 23989,
+      "production_veh_m_s": 4816.185726400547,
+      "start_s": 28500.0,
+      "stock_end_veh": 758
+    },
+    {
+      "accumulation_veh": 821.4228595871659,
+      "end_s": 29100.0,
+      "exits": 27080,
+      "production_veh_m_s": 5463.425232778043,
+      "start_s": 28800.0,
+      "stock_end_veh": 927
+    },
+    {
+      "accumulation_veh": 937.4014136370989,
+      "end_s": 29400.0,
+      "exits": 30683,
+      "production_veh_m_s": 6221.1322520066005,
+      "start_s": 29100.0,
+      "stock_end_veh": 953
+    },
+    {
+      "accumulation_veh": 980.7069541075712,
+      "end_s": 29700.0,
+      "exits": 32351,
+      "production_veh_m_s": 6458.535875089115,
+      "start_s": 29400.0,
+      "stock_end_veh": 985
+    },
+    {
+      "accumulation_veh": 954.4605725583473,
+      "end_s": 30000.0,
+      "exits": 30326,
+      "production_veh_m_s": 6071.368233968807,
+      "start_s": 29700.0,
+      "stock_end_veh": 933
+    },
+    {
+      "accumulation_veh": 982.046262662454,
+      "end_s": 30300.0,
+      "exits": 30453,
+      "production_veh_m_s": 6088.914983987417,
+      "start_s": 30000.0,
+      "stock_end_veh": 1015
+    },
+    {
+      "accumulation_veh": 1000.1565533915959,
+      "end_s": 30600.0,
+      "exits": 30333,
+      "production_veh_m_s": 6085.395261262436,
+      "start_s": 30300.0,
+      "stock_end_veh": 1009
+    },
+    {
+      "accumulation_veh": 1018.7004638748717,
+      "end_s": 30900.0,
+      "exits": 30344,
+      "production_veh_m_s": 6103.125043393174,
+      "start_s": 30600.0,
+      "stock_end_veh": 1023
+    },
+    {
+      "accumulation_veh": 1078.6358897524756,
+      "end_s": 31200.0,
+      "exits": 31747,
+      "production_veh_m_s": 6347.459212661934,
+      "start_s": 30900.0,
+      "stock_end_veh": 1118
+    },
+    {
+      "accumulation_veh": 1084.5274985616834,
+      "end_s": 31500.0,
+      "exits": 31516,
+      "production_veh_m_s": 6255.05044213199,
+      "start_s": 31200.0,
+      "stock_end_veh": 1035
+    },
+    {
+      "accumulation_veh": 1060.153688686751,
+      "end_s": 31800.0,
+      "exits": 29457,
+      "production_veh_m_s": 5880.623987714154,
+      "start_s": 31500.0,
+      "stock_end_veh": 1093
+    },
+    {
+      "accumulation_veh": 1110.265428398424,
+      "end_s": 32100.0,
+      "exits": 30791,
+      "production_veh_m_s": 6169.611288945225,
+      "start_s": 31800.0,
+      "stock_end_veh": 1150
+    },
+    {
+      "accumulation_veh": 1115.0114184443512,
+      "end_s": 32400.0,
+      "exits": 29864,
+      "production_veh_m_s": 5996.740753243494,
+      "start_s": 32100.0,
+      "stock_end_veh": 1132
+    },
+    {
+      "accumulation_veh": 937.6135529701288,
+      "end_s": 32700.0,
+      "exits": 21715,
+      "production_veh_m_s": 4366.783436707639,
+      "start_s": 32400.0,
+      "stock_end_veh": 638
+    },
+    {
+      "accumulation_veh": 535.1816772022954,
+      "end_s": 33000.0,
+      "exits": 2503,
+      "production_veh_m_s": 490.0858939701307,
+      "start_s": 32700.0,
+      "stock_end_veh": 492
+    },
+    {
+      "accumulation_veh": 493.95529358424034,
+      "end_s": 33300.0,
+      "exits": 339,
+      "production_veh_m_s": 63.779236016243615,
+      "start_s": 33000.0,
+      "stock_end_veh": 495
+    },
+    {
+      "accumulation_veh": 493.9256274478797,
+      "end_s": 33600.0,
+      "exits": 365,
+      "production_veh_m_s": 63.869005051822754,
+      "start_s": 33300.0,
+      "stock_end_veh": 493
+    },
+    {
+      "accumulation_veh": 494.179272209467,
+      "end_s": 33900.0,
+      "exits": 362,
+      "production_veh_m_s": 68.27975771797286,
+      "start_s": 33600.0,
+      "stock_end_veh": 490
+    },
+    {
+      "accumulation_veh": 493.1576625152568,
+      "end_s": 34200.0,
+      "exits": 315,
+      "production_veh_m_s": 57.288856109285774,
+      "start_s": 33900.0,
+      "stock_end_veh": 490
+    },
+    {
+      "accumulation_veh": 493.44465109512026,
+      "end_s": 34500.0,
+      "exits": 327,
+      "production_veh_m_s": 59.811798622582,
+      "start_s": 34200.0,
+      "stock_end_veh": 490
+    },
+    {
+      "accumulation_veh": 490.48279903910725,
+      "end_s": 34800.0,
+      "exits": 170,
+      "production_veh_m_s": 32.52058774234865,
+      "start_s": 34500.0,
+      "stock_end_veh": 489
+    },
+    {
+      "accumulation_veh": 491.5029633469246,
+      "end_s": 35100.0,
+      "exits": 230,
+      "production_veh_m_s": 41.83049260125725,
+      "start_s": 34800.0,
+      "stock_end_veh": 491
+    },
+    {
+      "accumulation_veh": 489.605447593291,
+      "end_s": 35400.0,
+      "exits": 125,
+      "production_veh_m_s": 24.554061599141324,
+      "start_s": 35100.0,
+      "stock_end_veh": 487
+    },
+    {
+      "accumulation_veh": 490.77846333781275,
+      "end_s": 35700.0,
+      "exits": 199,
+      "production_veh_m_s": 34.70735869912487,
+      "start_s": 35400.0,
+      "stock_end_veh": 491
+    },
+    {
+      "accumulation_veh": 489.4618006503497,
+      "end_s": 36000.0,
+      "exits": 119,
+      "production_veh_m_s": 23.226690401293197,
+      "start_s": 35700.0,
+      "stock_end_veh": 488
+    },
+    {
+      "accumulation_veh": 618.3228705671022,
+      "end_s": 36300.0,
+      "exits": 8103,
+      "production_veh_m_s": 2039.9989546511729,
+      "start_s": 36000.0,
+      "stock_end_veh": 756
+    },
+    {
+      "accumulation_veh": 798.3401569743213,
+      "end_s": 36600.0,
+      "exits": 21311,
+      "production_veh_m_s": 4682.982427608807,
+      "start_s": 36300.0,
+      "stock_end_veh": 767
+    },
+    {
+      "accumulation_veh": 733.262036458822,
+      "end_s": 36900.0,
+      "exits": 21933,
+      "production_veh_m_s": 4795.348462878663,
+      "start_s": 36600.0,
+      "stock_end_veh": 700
+    },
+    {
+      "accumulation_veh": 669.4293900766121,
+      "end_s": 37200.0,
+      "exits": 21963,
+      "production_veh_m_s": 4774.940687871339,
+      "start_s": 36900.0,
+      "stock_end_veh": 628
+    },
+    {
+      "accumulation_veh": 591.9338462429034,
+      "end_s": 37500.0,
+      "exits": 22076,
+      "production_veh_m_s": 4799.483227065338,
+      "start_s": 37200.0,
+      "stock_end_veh": 530
+    },
+    {
+      "accumulation_veh": 454.0863529947859,
+      "end_s": 37800.0,
+      "exits": 19546,
+      "production_veh_m_s": 4253.2643491321915,
+      "start_s": 37500.0,
+      "stock_end_veh": 419
+    },
+    {
+      "accumulation_veh": 408.0110971953538,
+      "end_s": 38100.0,
+      "exits": 18940,
+      "production_veh_m_s": 3843.143858208308,
+      "start_s": 37800.0,
+      "stock_end_veh": 388
+    },
+    {
+      "accumulation_veh": 412.26772921802467,
+      "end_s": 38400.0,
+      "exits": 19228,
+      "production_veh_m_s": 3880.8627434823825,
+      "start_s": 38100.0,
+      "stock_end_veh": 427
+    },
+    {
+      "accumulation_veh": 421.42596237374147,
+      "end_s": 38700.0,
+      "exits": 19595,
+      "production_veh_m_s": 3972.0664313220177,
+      "start_s": 38400.0,
+      "stock_end_veh": 414
+    },
+    {
+      "accumulation_veh": 410.50638326109134,
+      "end_s": 39000.0,
+      "exits": 18970,
+      "production_veh_m_s": 3877.8879591373457,
+      "start_s": 38700.0,
+      "stock_end_veh": 417
+    },
+    {
+      "accumulation_veh": 406.2684312736498,
+      "end_s": 39300.0,
+      "exits": 19029,
+      "production_veh_m_s": 3846.7332273734564,
+      "start_s": 39000.0,
+      "stock_end_veh": 387
+    },
+    {
+      "accumulation_veh": 408.19380756424795,
+      "end_s": 39600.0,
+      "exits": 18994,
+      "production_veh_m_s": 3831.6005028493028,
+      "start_s": 39300.0,
+      "stock_end_veh": 430
+    },
+    {
+      "accumulation_veh": 293.4721363166963,
+      "end_s": 39900.0,
+      "exits": 14143,
+      "production_veh_m_s": 2876.7391276377966,
+      "start_s": 39600.0,
+      "stock_end_veh": 91
+    },
+    {
+      "accumulation_veh": 28.03866113619845,
+      "end_s": 40200.0,
+      "exits": 1374,
+      "production_veh_m_s": 283.63578530347587,
+      "start_s": 39900.0,
+      "stock_end_veh": 3
+    },
+    {
+      "accumulation_veh": 3.4715380653254155,
+      "end_s": 40500.0,
+      "exits": 177,
+      "production_veh_m_s": 32.31198953511878,
+      "start_s": 40200.0,
+      "stock_end_veh": 3
+    },
+    {
+      "accumulation_veh": 3.085563917911592,
+      "end_s": 40800.0,
+      "exits": 149,
+      "production_veh_m_s": 28.995481442854487,
+      "start_s": 40500.0,
+      "stock_end_veh": 3
+    },
+    {
+      "accumulation_veh": 3.9382657681694155,
+      "end_s": 41100.0,
+      "exits": 211,
+      "production_veh_m_s": 36.89150965807459,
+      "start_s": 40800.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 3.0596487441031543,
+      "end_s": 41400.0,
+      "exits": 157,
+      "production_veh_m_s": 28.542863704478957,
+      "start_s": 41100.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 3.597897564741749,
+      "end_s": 41700.0,
+      "exits": 183,
+      "production_veh_m_s": 33.05099193368603,
+      "start_s": 41400.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 2.719920264218284,
+      "end_s": 42000.0,
+      "exits": 136,
+      "production_veh_m_s": 25.642962999673745,
+      "start_s": 41700.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 3.705014377888559,
+      "end_s": 42300.0,
+      "exits": 190,
+      "production_veh_m_s": 33.575851691155144,
+      "start_s": 42000.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 2.5792398030936843,
+      "end_s": 42600.0,
+      "exits": 129,
+      "production_veh_m_s": 24.947608275653128,
+      "start_s": 42300.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 3.998285219060975,
+      "end_s": 42900.0,
+      "exits": 209,
+      "production_veh_m_s": 36.54521564289358,
+      "start_s": 42600.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 2.0673230061300516,
+      "end_s": 43200.0,
+      "exits": 98,
+      "production_veh_m_s": 19.609142923316305,
+      "start_s": 42900.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 4.097165572043693,
+      "end_s": 43500.0,
+      "exits": 210,
+      "production_veh_m_s": 37.95973956986448,
+      "start_s": 43200.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 2.459233133572731,
+      "end_s": 43800.0,
+      "exits": 124,
+      "production_veh_m_s": 23.189328972745976,
+      "start_s": 43500.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 3.8876493892783035,
+      "end_s": 44100.0,
+      "exits": 207,
+      "production_veh_m_s": 35.76204075004755,
+      "start_s": 43800.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 2.3175214295676656,
+      "end_s": 44400.0,
+      "exits": 109,
+      "production_veh_m_s": 21.985189990752524,
+      "start_s": 44100.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 3.678820621268751,
+      "end_s": 44700.0,
+      "exits": 194,
+      "production_veh_m_s": 33.570526040259296,
+      "start_s": 44400.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 2.4656100335604667,
+      "end_s": 45000.0,
+      "exits": 118,
+      "production_veh_m_s": 23.558714789846494,
+      "start_s": 44700.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 3.7060758919282186,
+      "end_s": 45300.0,
+      "exits": 196,
+      "production_veh_m_s": 34.142970043575005,
+      "start_s": 45000.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 2.4059479322175807,
+      "end_s": 45600.0,
+      "exits": 114,
+      "production_veh_m_s": 22.51001605868752,
+      "start_s": 45300.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 3.7551493892783037,
+      "end_s": 45900.0,
+      "exits": 199,
+      "production_veh_m_s": 34.8595887041715,
+      "start_s": 45600.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 2.404281265550914,
+      "end_s": 46200.0,
+      "exits": 113,
+      "production_veh_m_s": 22.269652125934286,
+      "start_s": 45900.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 3.7993160559449706,
+      "end_s": 46500.0,
+      "exits": 200,
+      "production_veh_m_s": 34.77683018071666,
+      "start_s": 46200.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 2.256781265550914,
+      "end_s": 46800.0,
+      "exits": 107,
+      "production_veh_m_s": 21.710904568034938,
+      "start_s": 46500.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 119.17953105297197,
+      "end_s": 47100.0,
+      "exits": 5262,
+      "production_veh_m_s": 1061.6260418450963,
+      "start_s": 46800.0,
+      "stock_end_veh": 286
+    },
+    {
+      "accumulation_veh": 352.86770429792693,
+      "end_s": 47400.0,
+      "exits": 16271,
+      "production_veh_m_s": 3311.162516613314,
+      "start_s": 47100.0,
+      "stock_end_veh": 378
+    },
+    {
+      "accumulation_veh": 391.46070880146056,
+      "end_s": 47700.0,
+      "exits": 18201,
+      "production_veh_m_s": 3683.1076662840064,
+      "start_s": 47400.0,
+      "stock_end_veh": 415
+    },
+    {
+      "accumulation_veh": 427.1165156032994,
+      "end_s": 48000.0,
+      "exits": 19765,
+      "production_veh_m_s": 3998.9832737153606,
+      "start_s": 47700.0,
+      "stock_end_veh": 436
+    },
+    {
+      "accumulation_veh": 422.5425906995449,
+      "end_s": 48300.0,
+      "exits": 19483,
+      "production_veh_m_s": 3976.966379373375,
+      "start_s": 48000.0,
+      "stock_end_veh": 408
+    },
+    {
+      "accumulation_veh": 402.93289453153324,
+      "end_s": 48600.0,
+      "exits": 18779,
+      "production_veh_m_s": 3805.3086683646347,
+      "start_s": 48300.0,
+      "stock_end_veh": 398
+    },
+    {
+      "accumulation_veh": 402.8877531253304,
+      "end_s": 48900.0,
+      "exits": 18759,
+      "production_veh_m_s": 3809.111098629941,
+      "start_s": 48600.0,
+      "stock_end_veh": 431
+    },
+    {
+      "accumulation_veh": 409.38394710429816,
+      "end_s": 49200.0,
+      "exits": 19137,
+      "production_veh_m_s": 3857.111542983014,
+      "start_s": 48900.0,
+      "stock_end_veh": 416
+    },
+    {
+      "accumulation_veh": 408.9563574305979,
+      "end_s": 49500.0,
+      "exits": 18918,
+      "production_veh_m_s": 3857.289354503315,
+      "start_s": 49200.0,
+      "stock_end_veh": 397
+    },
+    {
+      "accumulation_veh": 410.0753282218226,
+      "end_s": 49800.0,
+      "exits": 19040,
+      "production_veh_m_s": 3847.1907517820696,
+      "start_s": 49500.0,
+      "stock_end_veh": 430
+    },
+    {
+      "accumulation_veh": 414.72429021158314,
+      "end_s": 50100.0,
+      "exits": 19447,
+      "production_veh_m_s": 3917.4444196315535,
+      "start_s": 49800.0,
+      "stock_end_veh": 428
+    },
+    {
+      "accumulation_veh": 419.1725295272241,
+      "end_s": 50400.0,
+      "exits": 19372,
+      "production_veh_m_s": 3954.052495008214,
+      "start_s": 50100.0,
+      "stock_end_veh": 413
+    },
+    {
+      "accumulation_veh": 293.4322431034502,
+      "end_s": 50700.0,
+      "exits": 13889,
+      "production_veh_m_s": 2846.571973578502,
+      "start_s": 50400.0,
+      "stock_end_veh": 113
+    },
+    {
+      "accumulation_veh": 34.451629695954274,
+      "end_s": 51000.0,
+      "exits": 1553,
+      "production_veh_m_s": 338.3862744958001,
+      "start_s": 50700.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 3.8971765404014636,
+      "end_s": 51300.0,
+      "exits": 195,
+      "production_veh_m_s": 36.877179170068366,
+      "start_s": 51000.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 2.9323865511125042,
+      "end_s": 51600.0,
+      "exits": 158,
+      "production_veh_m_s": 27.42547510425128,
+      "start_s": 51300.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 3.4109444682154573,
+      "end_s": 51900.0,
+      "exits": 162,
+      "production_veh_m_s": 31.340845220913945,
+      "start_s": 51600.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 3.1480231154079714,
+      "end_s": 52200.0,
+      "exits": 162,
+      "production_veh_m_s": 29.893204584842668,
+      "start_s": 51900.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 3.6463205091083606,
+      "end_s": 52500.0,
+      "exits": 184,
+      "production_veh_m_s": 33.52935563008104,
+      "start_s": 52200.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 2.3557255484424484,
+      "end_s": 52800.0,
+      "exits": 123,
+      "production_veh_m_s": 22.453981155940262,
+      "start_s": 52500.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 3.8586517405547056,
+      "end_s": 53100.0,
+      "exits": 198,
+      "production_veh_m_s": 35.70203963134982,
+      "start_s": 52800.0,
+      "stock_end_veh": 3
+    },
+    {
+      "accumulation_veh": 2.3967800107893464,
+      "end_s": 53400.0,
+      "exits": 119,
+      "production_veh_m_s": 22.562286896666702,
+      "start_s": 53100.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 3.8792245758211843,
+      "end_s": 53700.0,
+      "exits": 199,
+      "production_veh_m_s": 35.39152892021988,
+      "start_s": 53400.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 2.2642049824931987,
+      "end_s": 54000.0,
+      "exits": 112,
+      "production_veh_m_s": 21.560797383441443,
+      "start_s": 53700.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 45.13030501984637,
+      "end_s": 54300.0,
+      "exits": 2059,
+      "production_veh_m_s": 406.04457137375675,
+      "start_s": 54000.0,
+      "stock_end_veh": 95
+    },
+    {
+      "accumulation_veh": 117.46862042893582,
+      "end_s": 54600.0,
+      "exits": 5415,
+      "production_veh_m_s": 1114.1115710076788,
+      "start_s": 54300.0,
+      "stock_end_veh": 124
+    },
+    {
+      "accumulation_veh": 123.94949365763077,
+      "end_s": 54900.0,
+      "exits": 5955,
+      "production_veh_m_s": 1178.6240740123255,
+      "start_s": 54600.0,
+      "stock_end_veh": 122
+    },
+    {
+      "accumulation_veh": 145.39343571849875,
+      "end_s": 55200.0,
+      "exits": 6776,
+      "production_veh_m_s": 1370.6843463068847,
+      "start_s": 54900.0,
+      "stock_end_veh": 142
+    },
+    {
+      "accumulation_veh": 133.10798705244278,
+      "end_s": 55500.0,
+      "exits": 6217,
+      "production_veh_m_s": 1272.3856005613643,
+      "start_s": 55200.0,
+      "stock_end_veh": 122
+    },
+    {
+      "accumulation_veh": 131.23327193535738,
+      "end_s": 55800.0,
+      "exits": 6097,
+      "production_veh_m_s": 1237.1442602341074,
+      "start_s": 55500.0,
+      "stock_end_veh": 135
+    },
+    {
+      "accumulation_veh": 136.88539787615395,
+      "end_s": 56100.0,
+      "exits": 6373,
+      "production_veh_m_s": 1294.6404851141317,
+      "start_s": 55800.0,
+      "stock_end_veh": 139
+    },
+    {
+      "accumulation_veh": 138.39831890932658,
+      "end_s": 56400.0,
+      "exits": 6541,
+      "production_veh_m_s": 1313.206610566072,
+      "start_s": 56100.0,
+      "stock_end_veh": 153
+    },
+    {
+      "accumulation_veh": 144.55423812054676,
+      "end_s": 56700.0,
+      "exits": 6646,
+      "production_veh_m_s": 1374.1559890118324,
+      "start_s": 56400.0,
+      "stock_end_veh": 129
+    },
+    {
+      "accumulation_veh": 133.99107440394025,
+      "end_s": 57000.0,
+      "exits": 6211,
+      "production_veh_m_s": 1275.1573921421727,
+      "start_s": 56700.0,
+      "stock_end_veh": 144
+    },
+    {
+      "accumulation_veh": 148.28007248791255,
+      "end_s": 57300.0,
+      "exits": 7008,
+      "production_veh_m_s": 1405.5396554325366,
+      "start_s": 57000.0,
+      "stock_end_veh": 146
+    },
+    {
+      "accumulation_veh": 127.56756040835198,
+      "end_s": 57600.0,
+      "exits": 6049,
+      "production_veh_m_s": 1215.0354182339513,
+      "start_s": 57300.0,
+      "stock_end_veh": 111
+    },
+    {
+      "accumulation_veh": 106.33746821034947,
+      "end_s": 57900.0,
+      "exits": 4892,
+      "production_veh_m_s": 1018.1303845485197,
+      "start_s": 57600.0,
+      "stock_end_veh": 45
+    },
+    {
+      "accumulation_veh": 19.569168246732563,
+      "end_s": 58200.0,
+      "exits": 944,
+      "production_veh_m_s": 190.328977685013,
+      "start_s": 57900.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 9.214621211905664,
+      "end_s": 58500.0,
+      "exits": 441,
+      "production_veh_m_s": 80.809390419742,
+      "start_s": 58200.0,
+      "stock_end_veh": 8
+    },
+    {
+      "accumulation_veh": 10.845596295446885,
+      "end_s": 58800.0,
+      "exits": 514,
+      "production_veh_m_s": 95.4146966689806,
+      "start_s": 58500.0,
+      "stock_end_veh": 8
+    },
+    {
+      "accumulation_veh": 10.05393280890256,
+      "end_s": 59100.0,
+      "exits": 456,
+      "production_veh_m_s": 89.21143848548923,
+      "start_s": 58800.0,
+      "stock_end_veh": 9
+    },
+    {
+      "accumulation_veh": 9.148818066059054,
+      "end_s": 59400.0,
+      "exits": 428,
+      "production_veh_m_s": 81.70196464842964,
+      "start_s": 59100.0,
+      "stock_end_veh": 8
+    },
+    {
+      "accumulation_veh": 8.235759228474878,
+      "end_s": 59700.0,
+      "exits": 400,
+      "production_veh_m_s": 76.00502075981245,
+      "start_s": 59400.0,
+      "stock_end_veh": 7
+    },
+    {
+      "accumulation_veh": 7.541655104917857,
+      "end_s": 60000.0,
+      "exits": 371,
+      "production_veh_m_s": 70.09300101355245,
+      "start_s": 59700.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 6.732750697770461,
+      "end_s": 60300.0,
+      "exits": 332,
+      "production_veh_m_s": 61.45314992790779,
+      "start_s": 60000.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 6.35104783875989,
+      "end_s": 60600.0,
+      "exits": 321,
+      "production_veh_m_s": 58.78132783135227,
+      "start_s": 60300.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 6.634573483477361,
+      "end_s": 60900.0,
+      "exits": 328,
+      "production_veh_m_s": 60.834882838862974,
+      "start_s": 60600.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 6.158031587834412,
+      "end_s": 61200.0,
+      "exits": 316,
+      "production_veh_m_s": 57.636810189375595,
+      "start_s": 60900.0,
+      "stock_end_veh": 3
+    },
+    {
+      "accumulation_veh": 181.86220234213897,
+      "end_s": 61500.0,
+      "exits": 8076,
+      "production_veh_m_s": 1616.1511552484544,
+      "start_s": 61200.0,
+      "stock_end_veh": 410
+    },
+    {
+      "accumulation_veh": 505.00188305540934,
+      "end_s": 61800.0,
+      "exits": 22968,
+      "production_veh_m_s": 4704.745675041751,
+      "start_s": 61500.0,
+      "stock_end_veh": 538
+    },
+    {
+      "accumulation_veh": 538.6927387416459,
+      "end_s": 62100.0,
+      "exits": 24906,
+      "production_veh_m_s": 5033.338483401101,
+      "start_s": 61800.0,
+      "stock_end_veh": 556
+    },
+    {
+      "accumulation_veh": 570.5357195690664,
+      "end_s": 62400.0,
+      "exits": 26228,
+      "production_veh_m_s": 5330.074277919118,
+      "start_s": 62100.0,
+      "stock_end_veh": 552
+    },
+    {
+      "accumulation_veh": 554.272218088838,
+      "end_s": 62700.0,
+      "exits": 25360,
+      "production_veh_m_s": 5190.483255715568,
+      "start_s": 62400.0,
+      "stock_end_veh": 544
+    },
+    {
+      "accumulation_veh": 544.7102646192984,
+      "end_s": 63000.0,
+      "exits": 25273,
+      "production_veh_m_s": 5086.105081849377,
+      "start_s": 62700.0,
+      "stock_end_veh": 536
+    },
+    {
+      "accumulation_veh": 542.4304470999707,
+      "end_s": 63300.0,
+      "exits": 25044,
+      "production_veh_m_s": 5067.250794761679,
+      "start_s": 63000.0,
+      "stock_end_veh": 527
+    },
+    {
+      "accumulation_veh": 544.6124180139261,
+      "end_s": 63600.0,
+      "exits": 25094,
+      "production_veh_m_s": 5097.904270163606,
+      "start_s": 63300.0,
+      "stock_end_veh": 557
+    },
+    {
+      "accumulation_veh": 539.8019380347567,
+      "end_s": 63900.0,
+      "exits": 25133,
+      "production_veh_m_s": 5076.3776531952735,
+      "start_s": 63600.0,
+      "stock_end_veh": 511
+    },
+    {
+      "accumulation_veh": 533.353412586916,
+      "end_s": 64200.0,
+      "exits": 24540,
+      "production_veh_m_s": 4991.472024964132,
+      "start_s": 63900.0,
+      "stock_end_veh": 549
+    },
+    {
+      "accumulation_veh": 563.8646798019804,
+      "end_s": 64500.0,
+      "exits": 25977,
+      "production_veh_m_s": 5272.665759928639,
+      "start_s": 64200.0,
+      "stock_end_veh": 562
+    },
+    {
+      "accumulation_veh": 529.5877084896282,
+      "end_s": 64800.0,
+      "exits": 24501,
+      "production_veh_m_s": 4962.744094300564,
+      "start_s": 64500.0,
+      "stock_end_veh": 490
+    },
+    {
+      "accumulation_veh": 526.2840155109499,
+      "end_s": 65100.0,
+      "exits": 24533,
+      "production_veh_m_s": 4916.493065376668,
+      "start_s": 64800.0,
+      "stock_end_veh": 544
+    },
+    {
+      "accumulation_veh": 553.376260212155,
+      "end_s": 65400.0,
+      "exits": 25261,
+      "production_veh_m_s": 5183.240935303109,
+      "start_s": 65100.0,
+      "stock_end_veh": 544
+    },
+    {
+      "accumulation_veh": 536.4898537693856,
+      "end_s": 65700.0,
+      "exits": 24479,
+      "production_veh_m_s": 5013.7641786689055,
+      "start_s": 65400.0,
+      "stock_end_veh": 551
+    },
+    {
+      "accumulation_veh": 548.0434129770038,
+      "end_s": 66000.0,
+      "exits": 25426,
+      "production_veh_m_s": 5112.257325676985,
+      "start_s": 65700.0,
+      "stock_end_veh": 558
+    },
+    {
+      "accumulation_veh": 540.3598284841432,
+      "end_s": 66300.0,
+      "exits": 25031,
+      "production_veh_m_s": 5078.182760876381,
+      "start_s": 66000.0,
+      "stock_end_veh": 520
+    },
+    {
+      "accumulation_veh": 540.9834792081273,
+      "end_s": 66600.0,
+      "exits": 24995,
+      "production_veh_m_s": 5077.029244100694,
+      "start_s": 66300.0,
+      "stock_end_veh": 529
+    },
+    {
+      "accumulation_veh": 570.893781357649,
+      "end_s": 66900.0,
+      "exits": 26383,
+      "production_veh_m_s": 5306.175397730639,
+      "start_s": 66600.0,
+      "stock_end_veh": 580
+    },
+    {
+      "accumulation_veh": 557.7305475637369,
+      "end_s": 67200.0,
+      "exits": 25934,
+      "production_veh_m_s": 5232.184322881096,
+      "start_s": 66900.0,
+      "stock_end_veh": 550
+    },
+    {
+      "accumulation_veh": 546.6767652665262,
+      "end_s": 67500.0,
+      "exits": 25164,
+      "production_veh_m_s": 5103.502576315368,
+      "start_s": 67200.0,
+      "stock_end_veh": 541
+    },
+    {
+      "accumulation_veh": 557.5948129462422,
+      "end_s": 67800.0,
+      "exits": 25440,
+      "production_veh_m_s": 5174.629420404902,
+      "start_s": 67500.0,
+      "stock_end_veh": 543
+    },
+    {
+      "accumulation_veh": 554.6479198818521,
+      "end_s": 68100.0,
+      "exits": 25277,
+      "production_veh_m_s": 5199.752537866348,
+      "start_s": 67800.0,
+      "stock_end_veh": 569
+    },
+    {
+      "accumulation_veh": 542.6925482349228,
+      "end_s": 68400.0,
+      "exits": 25341,
+      "production_veh_m_s": 5087.609443052438,
+      "start_s": 68100.0,
+      "stock_end_veh": 532
+    },
+    {
+      "accumulation_veh": 387.24505126802705,
+      "end_s": 68700.0,
+      "exits": 18147,
+      "production_veh_m_s": 3719.8076146890735,
+      "start_s": 68400.0,
+      "stock_end_veh": 166
+    },
+    {
+      "accumulation_veh": 68.63014712524067,
+      "end_s": 69000.0,
+      "exits": 3421,
+      "production_veh_m_s": 686.7788327952036,
+      "start_s": 68700.0,
+      "stock_end_veh": 14
+    },
+    {
+      "accumulation_veh": 8.92547201590952,
+      "end_s": 69300.0,
+      "exits": 446,
+      "production_veh_m_s": 85.64451087012726,
+      "start_s": 69000.0,
+      "stock_end_veh": 3
+    },
+    {
+      "accumulation_veh": 7.116946438959179,
+      "end_s": 69600.0,
+      "exits": 361,
+      "production_veh_m_s": 66.19760763663565,
+      "start_s": 69300.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 6.868357379144969,
+      "end_s": 69900.0,
+      "exits": 345,
+      "production_veh_m_s": 64.04084083380077,
+      "start_s": 69600.0,
+      "stock_end_veh": 3
+    },
+    {
+      "accumulation_veh": 6.189710067383712,
+      "end_s": 70200.0,
+      "exits": 314,
+      "production_veh_m_s": 57.62488480284427,
+      "start_s": 69900.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 6.227876275524371,
+      "end_s": 70500.0,
+      "exits": 316,
+      "production_veh_m_s": 57.87058572626561,
+      "start_s": 70200.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 3.322514592566149,
+      "end_s": 70800.0,
+      "exits": 163,
+      "production_veh_m_s": 31.08543836117351,
+      "start_s": 70500.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 4.542308985978306,
+      "end_s": 71100.0,
+      "exits": 229,
+      "production_veh_m_s": 42.24573473315572,
+      "start_s": 70800.0,
+      "stock_end_veh": 3
+    },
+    {
+      "accumulation_veh": 2.4514461912661987,
+      "end_s": 71400.0,
+      "exits": 120,
+      "production_veh_m_s": 23.080675128755228,
+      "start_s": 71100.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 3.8516314065045543,
+      "end_s": 71700.0,
+      "exits": 199,
+      "production_veh_m_s": 35.52998859605429,
+      "start_s": 71400.0,
+      "stock_end_veh": 3
+    },
+    {
+      "accumulation_veh": 2.3086325816581668,
+      "end_s": 72000.0,
+      "exits": 113,
+      "production_veh_m_s": 21.599252234051484,
+      "start_s": 71700.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 4.235938043019705,
+      "end_s": 72300.0,
+      "exits": 221,
+      "production_veh_m_s": 39.30084011393405,
+      "start_s": 72000.0,
+      "stock_end_veh": 3
+    },
+    {
+      "accumulation_veh": 1.864158181961393,
+      "end_s": 72600.0,
+      "exits": 89,
+      "production_veh_m_s": 17.49496718305652,
+      "start_s": 72300.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 3.9286056464004893,
+      "end_s": 72900.0,
+      "exits": 205,
+      "production_veh_m_s": 36.435150731169394,
+      "start_s": 72600.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 2.244326104943854,
+      "end_s": 73200.0,
+      "exits": 109,
+      "production_veh_m_s": 21.02752363205161,
+      "start_s": 72900.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 4.152784845849965,
+      "end_s": 73500.0,
+      "exits": 214,
+      "production_veh_m_s": 38.085520407399585,
+      "start_s": 73200.0,
+      "stock_end_veh": 4
+    },
+    {
+      "accumulation_veh": 2.1058124756460894,
+      "end_s": 73800.0,
+      "exits": 103,
+      "production_veh_m_s": 19.998409745774257,
+      "start_s": 73500.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 4.0770569866712805,
+      "end_s": 74100.0,
+      "exits": 212,
+      "production_veh_m_s": 37.77250649977505,
+      "start_s": 73800.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 2.084529431129631,
+      "end_s": 74400.0,
+      "exits": 101,
+      "production_veh_m_s": 19.619349617520704,
+      "start_s": 74100.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 4.371838509488249,
+      "end_s": 74700.0,
+      "exits": 231,
+      "production_veh_m_s": 40.33661123091121,
+      "start_s": 74400.0,
+      "stock_end_veh": 3
+    },
+    {
+      "accumulation_veh": 2.059947738879273,
+      "end_s": 75000.0,
+      "exits": 95,
+      "production_veh_m_s": 19.24900743330173,
+      "start_s": 74700.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 4.801166256401678,
+      "end_s": 75300.0,
+      "exits": 242,
+      "production_veh_m_s": 44.056755578138386,
+      "start_s": 75000.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 1.3890977317610427,
+      "end_s": 75600.0,
+      "exits": 72,
+      "production_veh_m_s": 13.423677382987853,
+      "start_s": 75300.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 4.874499589735011,
+      "end_s": 75900.0,
+      "exits": 247,
+      "production_veh_m_s": 44.905861226389476,
+      "start_s": 75600.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 1.3132643984277093,
+      "end_s": 76200.0,
+      "exits": 67,
+      "production_veh_m_s": 12.456909679627861,
+      "start_s": 75900.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 4.837832923068345,
+      "end_s": 76500.0,
+      "exits": 244,
+      "production_veh_m_s": 44.60390314063566,
+      "start_s": 76200.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 1.3140977317610425,
+      "end_s": 76800.0,
+      "exits": 70,
+      "production_veh_m_s": 12.864448762005535,
+      "start_s": 76500.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 4.7936662564016785,
+      "end_s": 77100.0,
+      "exits": 241,
+      "production_veh_m_s": 44.049616449997146,
+      "start_s": 76800.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 1.3107643984277093,
+      "end_s": 77400.0,
+      "exits": 68,
+      "production_veh_m_s": 12.614525037810848,
+      "start_s": 77100.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 4.866999589735012,
+      "end_s": 77700.0,
+      "exits": 245,
+      "production_veh_m_s": 44.72989141039806,
+      "start_s": 77400.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 1.282431065094376,
+      "end_s": 78000.0,
+      "exits": 68,
+      "production_veh_m_s": 12.52533768947014,
+      "start_s": 77700.0,
+      "stock_end_veh": 2
+    },
+    {
+      "accumulation_veh": 4.828666256401678,
+      "end_s": 78300.0,
+      "exits": 243,
+      "production_veh_m_s": 44.388727522532534,
+      "start_s": 78000.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 1.4220826009935505,
+      "end_s": 78600.0,
+      "exits": 73,
+      "production_veh_m_s": 13.849211407928715,
+      "start_s": 78300.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 4.818672904214957,
+      "end_s": 78900.0,
+      "exits": 243,
+      "production_veh_m_s": 44.16350074281456,
+      "start_s": 78600.0,
+      "stock_end_veh": 5
+    },
+    {
+      "accumulation_veh": 1.6821534060806151,
+      "end_s": 79200.0,
+      "exits": 76,
+      "production_veh_m_s": 16.25967293128892,
+      "start_s": 78900.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 0.6023663985164603,
+      "end_s": 79500.0,
+      "exits": 29,
+      "production_veh_m_s": 5.480107662253161,
+      "start_s": 79200.0,
+      "stock_end_veh": 1
+    },
+    {
+      "accumulation_veh": 0.33778158693162064,
+      "end_s": 79800.0,
+      "exits": 23,
+      "production_veh_m_s": 3.3694211182810645,
+      "start_s": 79500.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 80100.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 79800.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 80400.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 80100.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 80700.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 80400.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 81000.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 80700.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 81300.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 81000.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 81600.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 81300.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 81900.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 81600.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 82200.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 81900.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 82500.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 82200.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 82800.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 82500.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 83100.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 82800.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 83400.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 83100.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 83700.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 83400.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 84000.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 83700.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 84300.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 84000.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 84600.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 84300.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 84900.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 84600.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 85200.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 84900.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 85500.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 85200.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 85800.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 85500.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 86100.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 85800.0,
+      "stock_end_veh": 0
+    },
+    {
+      "accumulation_veh": 0.0,
+      "end_s": 86400.0,
+      "exits": 0,
+      "production_veh_m_s": 0.0,
+      "start_s": 86100.0,
+      "stock_end_veh": 0
+    }
+  ],
+  "max_abs_cell_residual_veh": 0.0,
+  "negative_occupancy_cells": 0,
+  "production": "Exit proxy sum(length_m * directed cell exits) / window_s. No within-cell distance reconstruction.",
+  "readiness_scope": "New directed cell admissions and transfers, gap=max(committed segment end - FIFO-adjusted target,0). Diagnostic opportunity only, not identified delay.",
+  "ready_before_end": {
+    "count": 0,
+    "count_gt_2s": 0,
+    "max_gap_s": 0.0,
+    "sum_gap_s": 0.0,
+    "total_new": 1847831
+  },
+  "schema": "metroflow_qim_physics_v1",
+  "signed_area": -607339.1807331959,
+  "state_digests": [
+    {
+      "sha256": "3f830fc050a99e1c5b1cdc25e6d287427b31df9bd502f6eb5680cc0e40f07adb",
+      "time_s": 28800.0
+    },
+    {
+      "sha256": "23e576d4cc8a63fc6b41334482d8f71b9b77f9049355a13a416366be66223a55",
+      "time_s": 43200.0
+    },
+    {
+      "sha256": "77a0c6070c1be12c68c1b7b3728e90aeb398b8b504be4203243ac511bbca30c0",
+      "time_s": 64800.0
+    },
+    {
+      "sha256": "9568b9ea521286e073660460b7ec43ac87a397ddd2834ca881c0f384c650f0ad",
+      "time_s": 86400.0
+    }
+  ],
+  "step_s": 1.25,
+  "steps": 69120,
+  "time_s": 86400.0
+}

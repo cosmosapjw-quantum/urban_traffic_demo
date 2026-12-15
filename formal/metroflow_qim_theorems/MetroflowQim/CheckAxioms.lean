@@ -1,0 +1,21 @@
+import MetroflowQim.Theorems
+
+#print axioms MetroflowQim.r02_1_atom_hole_step_preserves_box
+#print axioms MetroflowQim.r02_1_atom_hole_departure_exact_sum
+#print axioms MetroflowQim.r02_1_atom_hole_trace_invariance
+#print axioms MetroflowQim.r02_1_ledger_step_conservation
+#print axioms MetroflowQim.r02_1_ledger_trace_conservation
+#print axioms MetroflowQim.r03_1_systematic_grand_total_discrepancy
+#print axioms MetroflowQim.r03_1_systematic_block_discrepancy
+#print axioms MetroflowQim.r03_1_fifo_within_link_order
+#print axioms MetroflowQim.r04_1_half_open_closure_zero_flux
+#print axioms MetroflowQim.r04_1_single_closure_open_monotone
+#print axioms MetroflowQim.r04_1_closure_list_open_monotone
+#print axioms MetroflowQim.r04_1_through_fifo_monotone
+#print axioms MetroflowQim.r05_2_anchor_epoch_cut_invariance
+#print axioms MetroflowQim.r05_2_monotone_signal_edge_horizon_soundness
+#print axioms MetroflowQim.r10_strict_no_sink_horizon_soundness
+#print axioms MetroflowQim.r08_2_bucket_partition_step
+#print axioms MetroflowQim.r08_2_bucket_partition_conservation
+#print axioms MetroflowQim.r08_2_lock_wait_for_cycle_exists
+#print axioms MetroflowQim.r09_1_luti_rank_margin_preservation

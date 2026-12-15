@@ -1,0 +1,22 @@
+{
+  "after": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-control/src/q04_gate.rs": "c96e83f4f34b66684fa53e042879cbefa5e2c08075d67cac52d19c04cebc2583",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/docs/qim/PLAN.json": "04a16989966b0f736a42d308666d4e2237a386868fbca7c3042724aecfe6e04f",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/docs/qim/RESEARCH_SSOT_KO.md": "69e96bd42e9c579d3c94bde08007ea9fc138e7b39e0b691c51ec499c1f837549"
+  },
+  "before": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-control/src/q04_gate.rs": "718e92e360a88e7c7e40190c9fb54238be66ecdd78b64bfcfb9368e189b00ec1",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/docs/qim/PLAN.json": "861c9f5ee21ecda7ed6db85bf314b31693a661375b34d7457b9e4761d90a01a9",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/docs/qim/RESEARCH_SSOT_KO.md": "4d865dbdd6b41be40c4127bd61ee99eebba29f036ed706eaa699a04573f19ca3"
+  },
+  "gate_delta": "one empty SCIENTIFIC_SHA literal",
+  "plan_delta": [
+    "version",
+    "nodes[3].status",
+    "q04_prior_plan",
+    "q04_prior_plan_sha256",
+    "q04_evidence",
+    "q04_evidence_sha256"
+  ],
+  "ssot_delta": "version title; Q03 historical tense; explicit scoped scientific admission with admin closure pending"
+}

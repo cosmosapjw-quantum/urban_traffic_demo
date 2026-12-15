@@ -1,0 +1,45 @@
+{
+  "address_space_limit_bytes": 8589934592,
+  "checkpoint_bytes": 1557,
+  "checkpoint_sha256": "33575fdea17fda9db722cdfd6b025500878eb196af5329c2a90e40e40d518925",
+  "executable_sha256": "04144ee8d19dc6803be07a8c590b2a45d4b3f9be8f766ae8869d06a1dec92af9",
+  "ledger": {
+    "cargo_kg": {
+      "active": 0.0,
+      "completed": 100.0,
+      "pending": 0.0,
+      "released": 100.0,
+      "released_intent_first_moment": 750.0,
+      "requested": 100.0
+    },
+    "persons": {
+      "active": 0.0,
+      "completed": 20.0,
+      "pending": 0.0,
+      "released": 20.0,
+      "released_intent_first_moment": 500.00000000000006,
+      "requested": 20.0
+    },
+    "vehicles": {
+      "active": 0.0,
+      "completed": 13.06,
+      "pending": 0.0,
+      "released": 13.06,
+      "released_intent_first_moment": 324.75000000000006,
+      "requested": 13.06
+    }
+  },
+  "manifest_sha256": "b5e784c4785f1c592160b7e7bd26a8bb8e90bc2321577cb0495e3369ba10af0e",
+  "native_identity": "native-whole-v1:rust-host-fixture-static:268435456:bounded_bytes_v1:retained_capacity_v3:mature-receipt-v1:10",
+  "peak_rss_bytes": 7651328,
+  "python_runtime_dependency": "none",
+  "research_receipt_period_s": 10,
+  "schema": "metroflow_mature_receipt_migration_v1",
+  "scope": "unchanged initial physical owners; future mature receipt summaries; not original acceptance",
+  "source_checkpoint_sha256": "2d52b8f7deabe82a77ddd358163ca8a4353635f8a622132d10b75e7343e97c03",
+  "source_manifest_sha256": "a21cee0416a23913a01790d5e61fcce50eab197d0cdb89454f8dd157503c94ce",
+  "source_native_identity": "native-whole-v1:rust-host-fixture-static:268435456:bounded_bytes_v1:retained_capacity_v3",
+  "status": "EXECUTED_FOR_REVIEW",
+  "time_s": 120.0,
+  "wall_s": 0.012734214
+}

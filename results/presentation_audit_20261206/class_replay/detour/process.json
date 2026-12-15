@@ -1,0 +1,44 @@
+{
+  "original": "/tmp/metroflow-adaptive-20261205/city/A11_M_H1_B2_PS7_DT5",
+  "argv": [
+    "/usr/bin/time",
+    "-o",
+    "/tmp/metroflow-review-class-20261206/replays/detour/usage.tsv",
+    "-f",
+    "%e\t%U\t%S\t%M",
+    "timeout",
+    "--kill-after=5s",
+    "7200",
+    "prlimit",
+    "--as=8589934592",
+    "--",
+    "/tmp/metroflow-review-class-20261206/replays/metroflow-qim-run",
+    "--stream",
+    "/tmp/metroflow-adaptive-20261205/inputs/detour/manifest.json",
+    "86400",
+    "/tmp/metroflow-review-class-20261206/replays/detour/day.json",
+    "1800",
+    "43200",
+    "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;mm=/tmp/metroflow-adaptive-20261205/inputs/detour/mm.json",
+    "43200",
+    "/tmp/metroflow-review-class-20261206/replays/detour/mid.bin"
+  ],
+  "env": {
+    "METROFLOW_QIM_TRIP_TABLE": "/tmp/metroflow-review-class-20261206/replays/detour/trips.csv",
+    "METROFLOW_QIM_ACCESS_OUT": "/tmp/metroflow-review-class-20261206/replays/detour/access_0.json",
+    "METROFLOW_QIM_CHOICE_OBSERVE": "1",
+    "METROFLOW_QIM_DEST_OBSERVE": "1",
+    "METROFLOW_QIM_TRIP_CELLS": "1586",
+    "METROFLOW_QIM_STREAM_CLASSES": "1"
+  },
+  "inputs": {
+    "/tmp/metroflow-adaptive-20261205/inputs/detour/manifest.json": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306",
+    "/tmp/metroflow-adaptive-20261205/inputs/detour/mm.json": "1c7d544e9b7afe6638a1172b1cea759b0cbe6f1ae95b3e62a09b09bce88f48d2"
+  },
+  "binary_sha256": "a71e883973362ed5213986c84418bf52d5476ba0cbfa60fd7387090045c465eb",
+  "original_launch_sha256": "b46c9a8eaa15e51950acebdc59f854a65950b29663716ee8fb76d3bdd23e4677",
+  "observer_source_sha256": "2f4d9b3d2a33ba160aaf2696c1319bfac5a8d5eb9f4c6ac1cdb48e112393555d",
+  "returncode": 0,
+  "binary_unchanged": true,
+  "inputs_unchanged": true
+}

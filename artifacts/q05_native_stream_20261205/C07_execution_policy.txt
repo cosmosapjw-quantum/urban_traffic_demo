@@ -1,0 +1,1 @@
+Two independent single-thread physical processes; full-day and checkpoint prefix may overlap. Wall times are not a controlled speed comparison.

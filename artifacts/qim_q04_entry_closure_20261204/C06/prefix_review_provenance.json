@@ -1,0 +1,56 @@
+{
+  "schema": "metroflow_q04_c06_prefix_independent_review_v1",
+  "date": "2026-12-04",
+  "reviewer": "donors_vigil_rkte",
+  "source_sha256": "9da795b13b5b280bec45a5e7999a0176908b72160ca43058768a532f55e70fc1",
+  "before_sha256": "d3c9b2870a00b5a6dc88c8bbf67bba1d4657794da0d8b1f09774e222a6da540c",
+  "intermediate_sha256": "0c44a088b121fa2b4ca4da7f34768cfb411f7644ba4bfd0197f588721fec6b64",
+  "observed_head": "488a97cccedb42629f1ac1c37a09f6ea19e32904",
+  "source_worktree_modified": true,
+  "complete_audit_none_path_preserved": true,
+  "canonical_jobs": 13,
+  "prefix_same_epoch_consumer": true,
+  "prefix_complete_horizon_claim": false,
+  "full_q04_completion": false,
+  "final_scope_fix_source_reviewed": true,
+  "final_scope_fix_rerun_by_reviewer": false,
+  "retained_prefix_reports": [
+    {
+      "job": "long_valley",
+      "sha256": "2a1fe8c80185873015060c16d227ebba178b039f9df540a5b7bd764713c10102",
+      "exit": 0,
+      "verified_through": 0,
+      "required": 26
+    },
+    {
+      "job": "long_river",
+      "sha256": "f419e22593e8a71f1613acf4029b09fc3689ea6c263bd380ddc8100a5c7b9451",
+      "exit": 0,
+      "verified_through": 0,
+      "required": 26
+    },
+    {
+      "job": "long_coastal",
+      "sha256": "ae077cea467b99acd1c680b3d29b6f49e9c9b5bf4761e58ec1a95c9fd044c5bd",
+      "exit": 0,
+      "verified_through": 0,
+      "required": 26
+    },
+    {
+      "job": "sensitivity_1",
+      "sha256": "5ea0c9aa5d7e3a699c6c8cbd341fb8622d0fb36ce936ef15ac7920a64e5db3d0",
+      "exit": 0,
+      "verified_through": 0,
+      "required": 3
+    },
+    {
+      "job": "witness_h0a0",
+      "sha256": "1a52a95f1994b3d217f2070da1da28e0628cc53fe272099ebfdaee980535bbd3",
+      "exit": 0,
+      "verified_through": 0,
+      "required": 12
+    }
+  ],
+  "separate_issue": "native_null_default_common_reference_in_alias_and_effects_consumers; root_owns_fix_and_validation",
+  "no_source_edits_builds_or_physical_runs_by_reviewer": true
+}

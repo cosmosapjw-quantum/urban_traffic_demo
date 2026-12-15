@@ -1,0 +1,81 @@
+{
+  "schema": "metroflow-owned-verification-launch-record-v1",
+  "subject": "witness_h1a1",
+  "update_index": 12,
+  "native_epoch": 3,
+  "observation_time_utc": "2026-12-04T14:16:17.866262808Z",
+  "observed_process_start_local": "Fri Dec 4 23:15:57 2026",
+  "wrapper_pid": 3388198,
+  "external_time_pid": 3388205,
+  "controller_pid": 3388206,
+  "argv": [
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+    "full-q04-verify",
+    "physical",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+    "valley_weekday_s7",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1",
+    "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off"
+  ],
+  "wrapper_command": "/bin/bash -c 'set -uo pipefail\nset -C\nfor output_candidate in '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1'\\'' '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.time'\\'' '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.stdout'\\'' '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.stderr'\\'' '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.exit'\\'' '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.launch.json'\\''; do\n  if test -e \"$output_candidate\"; then\n    printf '\\''Refusing existing path: %s\\n'\\'' \"$output_candidate\" >&2\n    exit 73\n  fi\ndone\n/usr/bin/time -v -o '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.time'\\'' '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti'\\'' '\\''full-q04-verify'\\'' '\\''physical'\\'' '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05'\\'' '\\''valley_weekday_s7'\\'' '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a1/epoch_12'\\'' '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1'\\'' '\\''kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off'\\'' > '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.stdout'\\'' 2> '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.stderr'\\''\nverification_status=$?\nprintf '\\''%s\\n'\\'' \"$verification_status\" > '\\''/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller.exit'\\''\nexit \"$verification_status\"'",
+  "validator": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+    "sha256": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5"
+  },
+  "original_producer": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-luti",
+    "sha256": "7c9df1d27bda0bb954d637d7aa2590453fb0c57c6053422d0ebbaadd0ac099c9"
+  },
+  "engine": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-run",
+    "sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad"
+  },
+  "contract_sha256": "5d04d13a1bbb777b29f090d684650edff30b1f5e8dcd027ee866a3d2ddeb2556",
+  "input_pins": {
+    "job_json": "8f563a481372f94c7216d05cebda2fa79fef82c8de59defaeabd7dd5c2bdc09c",
+    "checkpoint_json": "9e1f19d098c4486781e2692d5edda29e4643c4f4c6d21adda770ef417bff2de0",
+    "epoch_receipt_json": "f688924e3dc26c1cad4db603876e6ecdcc0bbf4d7493a084ff65e35f477e2855",
+    "original_execution_json": "3d3c542d65e8716d6e4c9a7a4564bd81402b714c4721fb7c00bff60954acf642",
+    "source": {
+      "access_sha256": "26040f47d912e9e8a51181bdf641364944c021d0233070a6f011706e7f2e8c2e",
+      "day_sha256": "e0bbbe5d1192b3a89f3e6a68f12b39c0b1c2e441454ce9b6b8d97104a7066f85",
+      "manifest_sha256": "4ca08653c5857bbfddaca9a67012819ac77a541109f2f7a237847f5baa9b857e",
+      "mm_identity": "ad4785f5ed40500ae7fb8c8078882ef50cb5d40e2e8fdd8a8c3f6be10de27560",
+      "mm_sha256": "0f9e9180c0c26bcdb57cdc9404c1641bedbf5aad0f5697dd91ddde15a055ebf8",
+      "schedule_identity": "27f3e26a9c305cbf343de5d064c811c2fd7b4260e71be5cb59905894df0293ec",
+      "static_identity": "852fecbb991a2ff4f1de833ad8ad4124e7862c647512b1f8d8dec81cbb37226a"
+    },
+    "snapshot_sha256": "2cf6610ace6502402f18bceec802af0e3417c7c22b81c17beb3cd3b46d712395",
+    "state_sha256": "442fe4e87068958da21182a9a503d53a1f7e9fe6fbe7211e5c2e7d1582471451",
+    "trips_sha256": "c9a5fbe22dac3847840ec5abb582864aeb3f1c87bd81026d08e1a0b3f3b1729e"
+  },
+  "original_completed_day": {
+    "recorded_launcher_pid": 3367294,
+    "exit": 0,
+    "wall_s": 370.682259392,
+    "peak_rss_bytes": 654393344,
+    "physical_slot": {
+      "file": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/physical_slots/slot_0.lock",
+      "index": 0,
+      "limit": 2,
+      "mechanism": "linux-flock-exclusive-inherited-stdin",
+      "queue_wait_s": 0.000017463,
+      "schema": "metroflow-physical-slot-v1"
+    }
+  },
+  "declared_child_limits": {
+    "wall_seconds": 7200,
+    "peak_rss_bytes": 8589934592,
+    "threads": 1,
+    "global_physical_slots": 2,
+    "slot_directory": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/physical_slots",
+    "enforced_by": "frozen native Runner; actual per-child records are generated by the native consumer"
+  },
+  "output_dir": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1",
+  "outside_log_prefix": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a1.controller",
+  "launch_only": true,
+  "physical_verification_result": "pending",
+  "full_q04_completion": false,
+  "classification": "Operational launch record; not an engine execution receipt or scientific acceptance result."
+}

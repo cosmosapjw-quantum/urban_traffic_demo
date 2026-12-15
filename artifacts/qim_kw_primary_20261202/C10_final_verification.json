@@ -1,0 +1,75 @@
+{
+  "plan": {
+    "acceptance_status": "FAILED",
+    "amended_acceptance_status": "VERIFIED_SCOPED",
+    "automatic_restart": false,
+    "historical_full_days": "0/9",
+    "historical_refinements": "0/3",
+    "next": [
+      "Q03"
+    ],
+    "nodes": 5,
+    "original_v03": "SUPERSEDED_HISTORICAL_BLOCKED",
+    "plan_authority": "docs/qim/PLAN.json",
+    "plan_id": "METROFLOW-QIM-KW-PRIMARY",
+    "release_accepted": false,
+    "status": "ACTIVE_CONTRACT_VALIDATED",
+    "version": "1.1.0"
+  },
+  "original_exact_plan_sha256": "80f64cb836782f1557f70eece21a1431e7e9f5aefdc0c208758ccef30b143313",
+  "amended_plan_sha256": "f05bdaf6cba62f4449d213692b5fd6a00f9009c93a003f89b10dbf0e576d9193",
+  "runner_sha256": "839c7c08083df451e02d134c8c8f9decfaa47496ad1c09520e79e5c43be2a45d",
+  "default_frontend_days": 3,
+  "access_bytes_equal": true,
+  "state_hashes_equal": 9,
+  "scoped_tests": {
+    "engine": 53,
+    "engine_ignored": 2,
+    "control_library": 17,
+    "control_cli": 13,
+    "mode_choice": 3,
+    "od": 1,
+    "python_frontend": 18
+  },
+  "city_days": [
+    {
+      "manifest_sha256": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+      "executable_sha256": "839c7c08083df451e02d134c8c8f9decfaa47496ad1c09520e79e5c43be2a45d",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+live-transfers-v1+qim-mm-v3-d8492ab14099",
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;wait_clock=offer;transfers=live;mm=d8492ab14099835cfa6d69589d4a3c9a889edf163c175c15600e1661d214b099",
+      "wall_s": 12.348403571,
+      "peak_rss_bytes": 641916928,
+      "state_digests": [
+        "78810bb89108a8676f8f3c74ec359256d7d72049ba0afa02323bb7f7d84cfe22",
+        "d2b2bcd782cf3df953c0aeeca58a01ac3d7a918b731dec025d72149192c41061",
+        "076c76f1df8f5a8c8d45f3dc84b0fccae06fa0e5625aa4f39f58b44a703ab285"
+      ]
+    },
+    {
+      "manifest_sha256": "62724c183fa2d6f78ca62e70ff02124b1bd4fb544697a82b0869170c76134410",
+      "executable_sha256": "839c7c08083df451e02d134c8c8f9decfaa47496ad1c09520e79e5c43be2a45d",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+live-transfers-v1+qim-mm-v3-6e27836023ec",
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;wait_clock=offer;transfers=live;mm=6e27836023ec9fca4308274a0d2259c6dfaabcd437bc3bd1ee335fa81c9282f2",
+      "wall_s": 56.845672773,
+      "peak_rss_bytes": 3365117952,
+      "state_digests": [
+        "e709fbf49135282e85be437ef258a05471442ddbbf8b499f0d13375700b3c827",
+        "6a58807937a015eabf1324769e463002d2f3516311f3b30e0b895d7276c05884",
+        "6b092127636033f1b0425eaecf2dd74d79318231c4ff8f657b3346ba0ee38c67"
+      ]
+    },
+    {
+      "manifest_sha256": "bff95759cb9160b9d1bf669242d028d1af2525e780d2c1415038731f4229319b",
+      "executable_sha256": "839c7c08083df451e02d134c8c8f9decfaa47496ad1c09520e79e5c43be2a45d",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+live-transfers-v1+qim-mm-v3-009463d8e97a",
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;wait_clock=offer;transfers=live;mm=009463d8e97a3d4c3f40cfb5498f109b825474f4ae57b2430c6166fb473fe8b2",
+      "wall_s": 35.568706597,
+      "peak_rss_bytes": 1671839744,
+      "state_digests": [
+        "2b23e6390387b8f7fb0ff9b68973b2cc8455aac053943d1f87ed07a330830746",
+        "9682774db985644e34d836fe4fb9dbf25f2af3ed308520d23ce748a8de9891cf",
+        "016f846a3e350f1e25fcfa7754afc801cc8fbd4c97641b6bf519ea6321305bed"
+      ]
+    }
+  ]
+}

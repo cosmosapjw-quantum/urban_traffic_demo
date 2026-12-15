@@ -1,0 +1,41 @@
+warning: unused imports: `BTreeMap`, `BTreeSet`, and `VecDeque`
+ --> crates/metroflow-headless/src/service_feasibility.rs:3:24
+  |
+3 | use std::collections::{BTreeMap, BTreeSet, VecDeque};
+  |                        ^^^^^^^^  ^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `add` is never used
+  --> crates/metroflow-headless/src/service_feasibility.rs:38:4
+   |
+38 | fn add(a: u64, b: u64) -> Result<u64> {
+   |    ^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `sum` is never used
+  --> crates/metroflow-headless/src/service_feasibility.rs:41:4
+   |
+41 | fn sum(xs: impl IntoIterator<Item=u64>) -> Result<u64> {
+   |    ^^^
+
+
+running 1 test
+service_feasibility::cut_tests::suffix_cut_is_constructive_and_sharp --- FAILED
+
+failures:
+
+---- service_feasibility::cut_tests::suffix_cut_is_constructive_and_sharp stdout ----
+
+thread 'service_feasibility::cut_tests::suffix_cut_is_constructive_and_sharp' (4146927) panicked at crates/metroflow-headless/src/service_feasibility.rs:55:41:
+called `Result::unwrap()` on an `Err` value: "not implemented"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    service_feasibility::cut_tests::suffix_cut_is_constructive_and_sharp
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 43 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

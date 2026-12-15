@@ -1,0 +1,169 @@
+{
+  "schema": "metroflow_q08_track_t1_design_v1",
+  "status": "DESIGN_SPECIFIED",
+  "track_id": "T1_SCIENTIFIC_AND_MORPHOLOGY_PAPER",
+  "target_row_ko": "과학적 보정/도시형태 논문",
+  "from_verdict": "NOT_READY",
+  "to_verdict": "READY",
+  "clusters": [
+    {
+      "id": "S1",
+      "name": "morphology_shape_and_band_prior_closure",
+      "addresses_blockers": [
+        "BLK-T1-01"
+      ],
+      "requires_decisions": [
+        "UGD-1"
+      ],
+      "target_files": [
+        "crates/metroflow-rust/src/atlas_fabric.rs",
+        "crates/metroflow-rust/src/atlas_grow.rs",
+        "crates/metroflow-rust/src/fabric_eval.rs",
+        "tools/research/fabric_elongation_diagnosis.py",
+        "tools/research/fabric_density_gap_split.py"
+      ],
+      "sub_tracks": {
+        "S1a_block_shape_rule8_slot_2_of_2": {
+          "rule8_cost": "uses final slot (2 of 2) for block_shape only; zero edits to block_size count rules",
+          "differentiation_from_withdrawn_18ff0987": [
+            "Decouple shape selection completely from plan_row block-count and continue_stem logic so made_over_mixture changes by 0.000",
+            "Gate aspect-ratio split strictly on unoriented elongation e(L, w) = max(L/w, w/L) relative to target quantile e_q, preventing the 4x oriented-ratio overshoot when L1/w >= 1"
+          ],
+          "acceptance_gates": {
+            "loto_cities_evaluated": 218,
+            "sweep_5x5x2_small_faces_max": 0,
+            "gridiron_log_w1_paired_ci95_upper_max": 1.0,
+            "other_families_log_w1_paired_ci95_lower_max": 1.0,
+            "blocks_per_km2_ratio_regression_allowed": false,
+            "made_over_mixture_regression_allowed": false
+          }
+        },
+        "S1b_density_closure_per_ugd1": {
+          "OPTION_A_BAND_PRIOR_CALIBRATION": {
+            "mechanism": "Replace fixed equal-area [1/3, 1/3, 1/3] radial-band land-use weights in tile-mixture selection with empirical 3-band land-use quantiles estimated strictly on each LOTO fold's 109 training towns (zero arbitrary free parameters)",
+            "rule8_v2_block_size_untouched": true,
+            "acceptance_gates": {
+              "heldout_family_median_blocks_per_km2_ratio_range": [
+                0.85,
+                1.25
+              ],
+              "own_band_use_over_town_geomean_range": [
+                0.90,
+                1.15
+              ]
+            }
+          },
+          "OPTION_B_AUTHORIZE_FABRIC_V3_BRANCH": {
+            "mechanism": "Combine LOTO empirical radial-band priors with unbiased plan_row area rounding and Mesh::fork cell-boundary clamp (closing the +0.6–1.5% fork residue) on a dedicated research/city-generator-v3-* branch",
+            "acceptance_gates": {
+              "heldout_family_median_blocks_per_km2_ratio_range": [
+                0.90,
+                1.15
+              ],
+              "made_over_mixture_median_range": [
+                0.95,
+                1.05
+              ]
+            }
+          },
+          "OPTION_C_V2_ELONGATION_ONLY_BOUNDED_SCOPE": {
+            "mechanism": "Execute S1a only; publish exact decomposed density theorem (own_band_use_over_town + geometry/raster factors) without altering v2 density",
+            "bounded_paper_claim_required": true
+          }
+        }
+      },
+      "public_tdd_red_green_tests": [
+        "crates/metroflow-rust/tests/q08_morphology_shape_invariants.rs (RED: unoriented elongation gate does not alter plan_row block count or induce 4x jump at L1/w >= 1)",
+        "tests/research/test_q08_band_prior_loto_20261209.py (RED: out-of-fold radial-band calibration uses zero held-out town leakage)"
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "multimodal_transit_access_and_horizon_closure",
+      "addresses_blockers": [
+        "BLK-T1-02"
+      ],
+      "requires_decisions": [],
+      "target_files": [
+        "crates/metroflow-rust/src/v1_qim_mm.rs",
+        "crates/metroflow-control/src/qim_converge.rs",
+        "crates/metroflow-rust/src/bin/metroflow-morph-city.rs"
+      ],
+      "mathematical_invariants": [
+        "Deterministic greedy set-cover feeder-stop synthesis on f32 walk graph G_W (matching MmNet::build ULP-for-ULP) with stop spacing bounded by empirical corridor prior [400 m, 600 m]",
+        "Accessibility-consistent mode-choice domain guard: P(transit | d_W(o, S) > access_walk_max_s or d_W(d, S) > access_walk_max_s) = 0 on physically disconnected islands",
+        "Return-trip service-span feasibility: t_return_release + T_line_95p + T_transfer <= T_service_end while preserving exact passenger conservation (requested == completed + unreachable + stranded + in_transit)"
+      ],
+      "public_tdd_red_green_tests": [
+        "crates/metroflow-control/tests/q08_transit_coverage_closure.rs (RED: connected-component doors have max nearest-stop walk <= 900 s and diagnose-mm --manifest matches receipt 100%)",
+        "crates/metroflow-rust/tests/q08_transit_horizon_conservation.rs (RED: 24h flagship stranded share <= 0.5%, exact person conservation residual == 0, deterministic replay bit-identical)"
+      ],
+      "acceptance_gates": {
+        "connected_component_no_stop_within_access": 0,
+        "overall_transit_completion_pct_min": 98.5,
+        "stranded_share_pct_max": 0.5,
+        "deterministic_replay_bit_identical": true,
+        "diagnose_mm_manifest_exact_match": true
+      }
+    },
+    {
+      "id": "S3",
+      "name": "first_principles_traffic_physics_and_dt_convergence",
+      "addresses_blockers": [
+        "BLK-T1-03"
+      ],
+      "requires_decisions": [
+        "UGD-2"
+      ],
+      "target_files": [
+        "crates/metroflow-control/src/qim_converge.rs",
+        "tools/research/q08_physics_convergence_campaign.py"
+      ],
+      "mathematical_invariants": [
+        "Zero external-data parameter learning (AGENTS.md invariant): triangular FD (v_f, w, k_j, q_max) derived strictly from explicit SI road-section geometry and signal green ratios",
+        "4-grid step refinement dt in {10.0, 5.0, 2.5, 1.25} s satisfies PLAN.json convergence tolerances on river_weekday_s17, coastal_weekend_s41 (12h/24h), valley_weekday_s7, and fabric_compact_river_s11",
+        "Emergent network MFD (production vs accumulation) exhibits non-negative density, zero FIFO violations, clockwise congestion hysteresis under peak demand + active bridge closure b833-13394, and lower travel-time regret under dynamic vs static routing",
+        "Literature comparison citations sourced via OpenAlex primary papers"
+      ],
+      "public_tdd_red_green_tests": [
+        "crates/metroflow-control/tests/q08_physics_audit_cli.rs (RED: metroflow qim-converge physics-audit computes MFD hysteresis area, FIFO residual == 0, and Cauchy dt convergence pass/fail)"
+      ],
+      "acceptance_gates": {
+        "external_data_learning_used": false,
+        "refinement_mean_abs_s_max": 1.0,
+        "refinement_mean_rel_max": 0.02,
+        "cumulative_completion_linf_max": 0.02,
+        "fifo_violations": 0,
+        "negative_occupancy_cells": 0,
+        "dynamic_vs_static_closure_regret_reduced": true
+      }
+    },
+    {
+      "id": "S4",
+      "name": "property_based_and_lean4_mechanized_theorems",
+      "addresses_blockers": [
+        "BLK-T1-04"
+      ],
+      "requires_decisions": [],
+      "target_files": [
+        "crates/metroflow-rust/tests/q08_property_invariants.rs",
+        "formal/metroflow_qim_theorems/Lakefile.toml",
+        "formal/metroflow_qim_theorems/MetroflowQim/Theorems.lean"
+      ],
+      "mathematical_invariants": [
+        "Seeded deterministic randomized property verification (>= 1,000 trials per theorem R01–R09) over arbitrary cyclic/acyclic graphs, non-dyadic dt, tied edge weights, closures, signal phases, and 2D rasters",
+        "Mechanized Lean 4 proofs (0 sorry, 0 custom axioms) covering core discrete theorems: R02.1 atom-hole conservation, R03.1 Kahan/systematic interval discrepancy, R04.1 FIFO closure-wait monotonicity, R05.2 monotone signal-edge horizon soundness, and R08.2/R09.1 bucket partition conservation"
+      ],
+      "public_tdd_red_green_tests": [
+        "crates/metroflow-rust/tests/q08_property_invariants.rs (RED->GREEN: 9 property clusters x >= 1,000 deterministic cases)",
+        "formal/metroflow_qim_theorems (lake build exits 0 with 0 sorry warnings)"
+      ],
+      "acceptance_gates": {
+        "min_property_trials_per_theorem": 1000,
+        "property_failures": 0,
+        "lean4_theorems_proved_min": 5,
+        "lean4_sorry_count": 0
+      }
+    }
+  ]
+}

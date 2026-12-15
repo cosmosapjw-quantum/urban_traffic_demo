@@ -1,0 +1,11 @@
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_q05_replay_20261205/crates/metroflow-control)
+    Finished `release` profile [optimized] target(s) in 3.98s
+     Running unittests src/lib.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/release/deps/metroflow_control-7524b684259872e4)
+
+running 1 test
+actual_pairs=3 links=1586 scalar_median_us=4.089947 rayon4_median_us=24.637824
+avx2_packing_included_median_us=15.649903
+test qim_spatial::spatial_benchmark::actual_sparse_scan ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 40 filtered out; finished in 0.30s
+

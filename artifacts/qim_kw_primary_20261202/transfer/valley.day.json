@@ -1,0 +1,93 @@
+{
+  "binary_sha256": {
+    "candidate": "839c7c08083df451e02d134c8c8f9decfaa47496ad1c09520e79e5c43be2a45d",
+    "legacy": "573223371d10814f2879f5777ad1a9726b108efd1a723edd3518a3a1fbe52077"
+  },
+  "day_sha256": {
+    "compatibility": "7a5135827f2627099a6b363ac548684bc6f72934c2cfa05df1a37762a479ed62",
+    "legacy": "2aa29d93e7ec0c4dcc23466fb4129d065aab2d4f4024d1cb205c75d32ed2fe80",
+    "live": "31c63173c521a2038b9a92d2b5384ef60242c8a262640cbdd855795df8a267f1"
+  },
+  "legacy_digests_with_new_binary": [
+    [
+      28800.0,
+      "db99ba3539f066fdc4cb4b1d15e6390d9e2d1f5659e9f7b4a8a00e344b1000ba"
+    ],
+    [
+      43200.0,
+      "d1a79bd85cfe51dc320a6114fc5288764d9e58d98989ae7f80ab836fff0b63d8"
+    ],
+    [
+      86400.0,
+      "096b312a23027e69841e818fa0f79d76fb950e0f01497ea57d3c1bacda70ba69"
+    ]
+  ],
+  "live_transfer_counter": {
+    "boarding_extensions": 6200,
+    "boardings_ready_after_open": 2975,
+    "door_checks": 22400,
+    "lag_max": 4.999953672726406,
+    "lag_sum": 42786.59695770417,
+    "road_exits": 16200
+  },
+  "manifest_sha256": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+  "metrics": {
+    "boardings": {
+      "legacy": 41700.0,
+      "live": 41699.0,
+      "live_minus_legacy": -1.0
+    },
+    "completed_transit_legs": {
+      "legacy": 27952.0,
+      "live": 27952.0,
+      "live_minus_legacy": 0.0
+    },
+    "denied_boardings": {
+      "legacy": 23559.0,
+      "live": 26952.0,
+      "live_minus_legacy": 3393.0
+    },
+    "replans": {
+      "legacy": 0.0,
+      "live": 0.0,
+      "live_minus_legacy": 0.0
+    },
+    "requested_transit_legs": {
+      "legacy": 30346.0,
+      "live": 30346.0,
+      "live_minus_legacy": 0.0
+    },
+    "transit_completed_mean_door_to_door_s": {
+      "legacy": 2209.828487324403,
+      "live": 2210.341923863186,
+      "live_minus_legacy": 0.5134365387830258
+    },
+    "transit_completed_mean_wait_s": {
+      "legacy": 650.1772050838363,
+      "live": 656.5415394678347,
+      "live_minus_legacy": 6.364334383998425
+    },
+    "transit_completed_wait_p95_s": {
+      "legacy": 2396.609587182247,
+      "live": 2452.7772156116043,
+      "live_minus_legacy": 56.16762842935714
+    },
+    "transit_legs_denied_at_least_once": {
+      "legacy": 9327.0,
+      "live": 10350.0,
+      "live_minus_legacy": 1023.0
+    },
+    "unfinished_transit_legs": {
+      "legacy": 0.0,
+      "live": 0.0,
+      "live_minus_legacy": 0.0
+    },
+    "unreachable_transit_legs": {
+      "legacy": 2394.0,
+      "live": 2394.0,
+      "live_minus_legacy": 0.0
+    }
+  },
+  "mm_identity": "d8492ab14099835cfa6d69589d4a3c9a889edf163c175c15600e1661d214b099",
+  "schema": "qim_matched_transfer_contrast_v1"
+}

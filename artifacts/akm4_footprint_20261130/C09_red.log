@@ -1,0 +1,32 @@
+   Compiling metroflow-headless v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-headless)
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.55s
+     Running unittests src/lib.rs (target/debug/deps/metroflow_headless-686820abf50f6775)
+
+running 1 test
+test akm4_footprint::tests::malformed_resealed_length_rejected_before_rank_arithmetic ... FAILED
+
+failures:
+
+---- akm4_footprint::tests::malformed_resealed_length_rejected_before_rank_arithmetic stdout ----
+
+thread 'akm4_footprint::tests::malformed_resealed_length_rejected_before_rank_arithmetic' (3993696) panicked at crates/metroflow-headless/src/akm4_footprint.rs:160:9:
+attempt to multiply with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    akm4_footprint::tests::malformed_resealed_length_rejected_before_rank_arithmetic
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 142 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`
+EXIT=101

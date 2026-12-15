@@ -1,0 +1,96 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "R09",
+  "title": "도시 표본",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "f1ba40ba81a992c0cb41386c05fa98bbb0768970",
+  "upstream_receipts": {
+    "R07": {
+      "path": "results/q10_release_recovery/R07/1/budget.json",
+      "sha256": "f37031a81667d8c9503a9d550b361be95f6e18458a14b10378ae401272fedb7d"
+    }
+  },
+  "morphology_loto_specification": {
+    "clustering_design": {
+      "unit_of_independence": "town (NOT seed realization)",
+      "total_towns_m": 109,
+      "seeds_per_town": 2,
+      "total_realizations_n": 218,
+      "rule": "Exclude 1 town (both seeds) per fold; NEVER count 218 realizations as 218 independent towns."
+    },
+    "leakage_prohibition": "Calibration, preprocessing, and model/parameter selection in fold i MUST exclude all records of held-out town i across every seed.",
+    "separated_estimands_and_ci_binding": {
+      "q09_mislabeling_corrected": {
+        "block_elongation_ratio_v21": {
+          "q09_value": 1.172299284114999,
+          "unit": "ratio_vs_reference_median",
+          "own_ci_note": "Distinct estimand; must NEVER be paired with paired_v21_vs_v20_elong_w1_log_ci95"
+        },
+        "paired_v21_vs_v20_elong_w1_log_ratio": {
+          "q09_value": 0.6406116132176418,
+          "unit": "geometric_mean_ratio_of_w1_log_distance",
+          "own_town_clustered_ci95": [0.5440162160014388, 0.7682715739423621]
+        }
+      },
+      "bootstrap_protocol": {
+        "resampling_unit": "town_mean_of_2_seeds",
+        "draws": 10000,
+        "deterministic_seed": 20261214,
+        "formula": "exp(mean_{m in boot_sample} (0.5 * (log_diff_{m,seed0} + log_diff_{m,seed1})))",
+        "quantiles": [0.025, 0.975]
+      },
+      "retained_thresholds": {
+        "density_ratio_median_interval": [0.85, 1.25],
+        "own_band_use_median_interval": [0.90, 1.15],
+        "target_elong_w1_ratio_ci95_upper_lt": 1.0,
+        "non_target_family_regression": false,
+        "small_faces_total": 0,
+        "corridor_violations_total": 0,
+        "failed_towns_denominator": "explicitly reported out of 109 towns (218 realizations)"
+      }
+    },
+    "expected_negative_test_outcomes_for_c08": {
+      "leakage_injection": "Injecting held-out town features into fold calibration MUST trigger leakage guard failure (non-zero delta / Err).",
+      "within_town_seed_permutation": "Swapping seed0 <-> seed1 inside any town MUST leave town-clustered point estimate and CI95 bit-identical.",
+      "held_out_town_swap": "Swapping held-out town identity with another town MUST alter out-of-fold error and fail exact town-ID alignment."
+    }
+  },
+  "tools": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "commands": [
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked -j3 -p metroflow-control --test q10_theory_suite",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "q09_mislabel_1_1723_with_0_544_ci95_rejected": {
+      "expected": true,
+      "measured": true,
+      "unit": "bool (Err returned)",
+      "tolerance": "exact"
+    },
+    "seed_permutation_invariance": {
+      "expected": true,
+      "measured": true,
+      "unit": "bool (bit-identical)",
+      "tolerance": "exact"
+    },
+    "unit_tests_passed": {
+      "expected": 11,
+      "measured": 11,
+      "unit": "tests",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "BoundMorphEstimand::validate rejects pairing block_elongation_ratio_v21=1.1723 with ci95=[0.5440, 0.7683] both on estimand_id mismatch and containment failure.",
+  "diff_identifier": "R09-town-clustered-loto-and-ci-binding-spec",
+  "resources": {
+    "test_wall_s": 4.0
+  },
+  "residual_risks": [
+    "C08 must re-run 50-city sweep, 109x2 town-clustered LOTO with leakage-injection negative test, and 24h flagship repeat/resume while keeping atlas_fabric.rs and atlas_grow.rs byte-identical."
+  ]
+}

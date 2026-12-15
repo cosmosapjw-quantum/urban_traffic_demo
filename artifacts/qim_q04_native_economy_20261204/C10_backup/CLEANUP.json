@@ -1,0 +1,492 @@
+{
+  "status": "EXACT_INVENTORY_SOURCE_PAYLOADS_REMOVED",
+  "completed_utc": "2026-12-04T08:32:42.654571+00:00",
+  "regular_payloads_removed": 47,
+  "aliases_removed": 6,
+  "regular_logical_bytes_removed": 2421643551,
+  "observed_free_bytes_change": 2420367360,
+  "disk_accounting": "logical removed bytes are exact; free-space delta may include concurrent activity and hardlink effects",
+  "protected": "K15 base, all recorded deltas, historical metadata and unique old raw archives untouched",
+  "pointer_directories_installed": 53,
+  "source_recheck": "SOURCE_PRECLEANUP_COVERAGE_20261204T083226978825.json",
+  "raw_recheck": "RAW_PRECLEANUP_VERIFY_20261204T083226978825.json",
+  "outcomes": [
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_ordinal_sweep_phase_20261126/project.bundle",
+      "kind": "alias",
+      "logical_bytes": 0,
+      "allocated_bytes_before": 0,
+      "nlink_before": 1,
+      "sha256": "b1f421fda6a53a09fd4d74aa8dd2eb5ad875c0496d2f0e13d3fa19fbf2982e27",
+      "link_target": "../metroflow_v03_owner_access_20261126/project.bundle"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_owner_access_20261126/project.bundle",
+      "kind": "alias",
+      "logical_bytes": 0,
+      "allocated_bytes_before": 0,
+      "nlink_before": 1,
+      "sha256": "b1f421fda6a53a09fd4d74aa8dd2eb5ad875c0496d2f0e13d3fa19fbf2982e27",
+      "link_target": "../metroflow_v03_rust_only_backend_20261126/project.bundle"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_receiving_spillback_20261126/project.bundle",
+      "kind": "alias",
+      "logical_bytes": 0,
+      "allocated_bytes_before": 4096,
+      "nlink_before": 1,
+      "sha256": "b1f421fda6a53a09fd4d74aa8dd2eb5ad875c0496d2f0e13d3fa19fbf2982e27",
+      "link_target": "../metroflow_v03_ordinal_sweep_phase_20261126/project.bundle"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_remainder_20261124/project.bundle",
+      "kind": "alias",
+      "logical_bytes": 0,
+      "allocated_bytes_before": 0,
+      "nlink_before": 1,
+      "sha256": "b1f421fda6a53a09fd4d74aa8dd2eb5ad875c0496d2f0e13d3fa19fbf2982e27",
+      "link_target": "../metroflow_v03_structural_reset_20261126/project.bundle"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_only_backend_20261126/project.bundle",
+      "kind": "alias",
+      "logical_bytes": 0,
+      "allocated_bytes_before": 0,
+      "nlink_before": 1,
+      "sha256": "b1f421fda6a53a09fd4d74aa8dd2eb5ad875c0496d2f0e13d3fa19fbf2982e27",
+      "link_target": "../metroflow_v03_pure_rust_core_20261127/project.bundle"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_structural_reset_20261126/project.bundle",
+      "kind": "alias",
+      "logical_bytes": 0,
+      "allocated_bytes_before": 4096,
+      "nlink_before": 1,
+      "sha256": "b1f421fda6a53a09fd4d74aa8dd2eb5ad875c0496d2f0e13d3fa19fbf2982e27",
+      "link_target": "../metroflow_v03_receiving_spillback_20261126/project.bundle"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_active_kinetic_meso_20261128/repo.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 93291350,
+      "allocated_bytes_before": 93298688,
+      "nlink_before": 1,
+      "sha256": "75f572dadb84640bb5b1835cd108d7677a109f52728fcedc621fb1ce77c70436",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm4_e8_coupled_rank_20261201/metroflow.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 72897347,
+      "allocated_bytes_before": 72904704,
+      "nlink_before": 1,
+      "sha256": "eebdb7c9a98225007cc82e3424477fda7ad5438c571e2682abd50a381e3f67a5",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm_d05_final_20261128/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 93695203,
+      "allocated_bytes_before": 93700096,
+      "nlink_before": 1,
+      "sha256": "ad2b7d1e2870f783e30162227f82a68f007b787322d5071baffcfb16a216809e",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm_d05_transport_20261128/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 93546869,
+      "allocated_bytes_before": 93552640,
+      "nlink_before": 1,
+      "sha256": "a3206f3629fecf72437fc6494165815743c037c16188604bc06aa279a9d3fbf3",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm_d07_causal_routing_20261128/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 94127710,
+      "allocated_bytes_before": 94134272,
+      "nlink_before": 1,
+      "sha256": "e06c93c4d3be98d0afccbc0d5832ef608c6c67cf633c81835a4d47c076bb128b",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm_d08_rust_luti_20261128/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 94478408,
+      "allocated_bytes_before": 94486528,
+      "nlink_before": 1,
+      "sha256": "2f19e8e075be9fba0547bc46fc246812a1ddfb7074ce2d7543a1fdd2b28d9382",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm_d09_city_pilot_20261128/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 94558864,
+      "allocated_bytes_before": 94564352,
+      "nlink_before": 1,
+      "sha256": "88e6384c99599ac8768fb1159a3215cc7180d5224b5307457c32c72adbb0531e",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm_d09_final_cohort_20261128/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 94625803,
+      "allocated_bytes_before": 94633984,
+      "nlink_before": 1,
+      "sha256": "4d071a8226392ae3ef9e149b9126d8ace22c8b6491fff3a02e9d24afc6a59378",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_akm_observables_owners_20261128/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 93387919,
+      "allocated_bytes_before": 93392896,
+      "nlink_before": 1,
+      "sha256": "ef2df8b655d0dbdfb2ec36c5cb7cf060af837ea38cbdde6df5a1c824d44823b2",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q03_closure_20261203/q03.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 1255981,
+      "allocated_bytes_before": 1257472,
+      "nlink_before": 1,
+      "sha256": "87c41a68c71bdf6be8b4da33223e8994767cecf4f55f0307055620d5230b87ba",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_dynamic_20261203/q04_dynamic.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 105439,
+      "allocated_bytes_before": 106496,
+      "nlink_before": 1,
+      "sha256": "2292e900335dca735c1e8640b50d350f29c5454c4d9486225bea84dba6a949cf",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_exchange_20261204/q04_exchange.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 99386,
+      "allocated_bytes_before": 102400,
+      "nlink_before": 1,
+      "sha256": "e0cab7253d1fc217384d31b44c015fd010c825303b90167b35aea3c554bd01f6",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_factorial_20261203/q04_factorial.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 66444,
+      "allocated_bytes_before": 69632,
+      "nlink_before": 1,
+      "sha256": "97618ff881198d5c6aebb1ce85a71cd85fc8c84a514b10953827ba22a2274b9d",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_gridrank_20261204/q04_gridrank.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 63309,
+      "allocated_bytes_before": 65536,
+      "nlink_before": 1,
+      "sha256": "519674d12ba10a91f1636d0614406033c0d486131f10e95340014edd6a29f34e",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_lagged_growth_20261203/q04.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 121923,
+      "allocated_bytes_before": 122880,
+      "nlink_before": 1,
+      "sha256": "158a1cfb534ad49cfe7b8e6b2138164e4bc1e0418accd9327cd20c8668107475",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_land_20261203/q04_land.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 81022,
+      "allocated_bytes_before": 81920,
+      "nlink_before": 1,
+      "sha256": "6dbce1cb405ff3e44a46a075df42b9984bb095a5e65f34983e59764f3aa63865",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_lexland_20261204/q04_lexland.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 71439,
+      "allocated_bytes_before": 73728,
+      "nlink_before": 1,
+      "sha256": "7165ddee27e8b5090a59eee08f76aacdff2aed9d841b577c9f1550bce4d7b162",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_pareto_20261204/q04_pareto.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 83834,
+      "allocated_bytes_before": 86016,
+      "nlink_before": 1,
+      "sha256": "d3100ba74025cbd2a2f6ddd63aa6f6e1edbd775a341224bb96908ab0ef29fa97",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_sector_20261203/q04_sector.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 79142,
+      "allocated_bytes_before": 81920,
+      "nlink_before": 1,
+      "sha256": "eab5aa4f16cc0979d6f32eaec7055d60db85493176d600f955b97b9ce0302b0c",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_supply_20261203/q04_supply.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 67889,
+      "allocated_bytes_before": 69632,
+      "nlink_before": 1,
+      "sha256": "0eab37b0e29460f984165507cc1815eda689a64c144badef78d85c155ec78f92",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_trajectory_20261203/q04_trajectory.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 65635,
+      "allocated_bytes_before": 69632,
+      "nlink_before": 1,
+      "sha256": "1048c1e0bc24d4899428eaa07c1fae647724317ab10cc37bd110a5fbfba26695",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_qim_audit_20261201/qim_audit_incremental.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 1412633,
+      "allocated_bytes_before": 1413120,
+      "nlink_before": 1,
+      "sha256": "7517ce95abaa118af1a8774117860729ad532df70c0d253f8b33b51fd86bd9db",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_qim_followup_20261202/qim_followup_incremental.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 158335,
+      "allocated_bytes_before": 159744,
+      "nlink_before": 1,
+      "sha256": "78264fa26fadda9a3f216294b72a9d050e943c4361055ef5f3e041b87b29dad9",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_qim_kw_primary_20261202/consolidated.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 2027406,
+      "allocated_bytes_before": 2027520,
+      "nlink_before": 1,
+      "sha256": "a8dc326edec37c7392851d435fa650be6dc279d5d8beaa1072d491a2417907ba",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_qim_multimodal_20261202/qim_multimodal_incremental.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 17659245,
+      "allocated_bytes_before": 17661952,
+      "nlink_before": 1,
+      "sha256": "4b7f0c1b914b44ac720efe70b52263b518fe5e8f85c987ee32439dc92d1e3972",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_qim_q03_destination_20261203/destination.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 156755,
+      "allocated_bytes_before": 159744,
+      "nlink_before": 1,
+      "sha256": "3428ac59f502870a8487cf1e64389be80ca2e0c30366ebc105d2bfd6a8f02a48",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_qim_q03_time_20261203/q03.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 134093,
+      "allocated_bytes_before": 135168,
+      "nlink_before": 1,
+      "sha256": "d5c211c0311a5bb79deaaa674dfbf29d03ccf7789ca754db134a453578094b24",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_qim_routing_20261202/qim_routing_incremental.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 16255511,
+      "allocated_bytes_before": 16261120,
+      "nlink_before": 1,
+      "sha256": "d5d93248791c3d166342bb4362f4a0813a41684843cf968574ee129e17d4c52e",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_qim_work_balance_20261203/work-balance.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 62126,
+      "allocated_bytes_before": 65536,
+      "nlink_before": 1,
+      "sha256": "8b2910d41582051315e73b827981d20adae32267e3b6ef5172ebb4923cda85ba",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_rust_backend_recovery_20261130/metroflow.increment.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 988737,
+      "allocated_bytes_before": 991232,
+      "nlink_before": 1,
+      "sha256": "c4ff44501e141ad09876a425a08401267dac6cd36a77e06be433500e4036ecc0",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_adaptive_rank_20261128/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 93255580,
+      "allocated_bytes_before": 93261824,
+      "nlink_before": 1,
+      "sha256": "c6befe7d67d79ca4c3fa0a7a5d59d37f9cc45c68a4687040ef673a649ff25199",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_causal_rank_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 91386898,
+      "allocated_bytes_before": 91394048,
+      "nlink_before": 1,
+      "sha256": "fe2e240983cfd5b8da11e5624524fe70186b1b53b9f0d04fe8f09121eba82f5e",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_causal_restart_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 90706236,
+      "allocated_bytes_before": 90714112,
+      "nlink_before": 1,
+      "sha256": "4414b6200802f0dfee7b523b8b328946d3a87dd02f112bac96f09013c6aaa309",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_delay_state_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 92953134,
+      "allocated_bytes_before": 92958720,
+      "nlink_before": 1,
+      "sha256": "366ee568e4059b5e41641c2b64eb5d2c829171499b5de1d8839286722406d2bc",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_direct_receiving_20261128/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 93141845,
+      "allocated_bytes_before": 93147136,
+      "nlink_before": 1,
+      "sha256": "249349408c58a875b403f0619f6fb9c00780bb1f1402732a72141265c5377e37",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_marked_owner_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 90805762,
+      "allocated_bytes_before": 90812416,
+      "nlink_before": 1,
+      "sha256": "823eec8960c856b254a85507941fe4bac8e700c18019c21c51ce33884df5b1a4",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_marked_payload_20261128/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 93049770,
+      "allocated_bytes_before": 93057024,
+      "nlink_before": 1,
+      "sha256": "90c69aea28c7e31f1130fd416ea4fa0a0a5dda66a93822579ff4f68bc5f1a059",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_observable_buckets_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 92787568,
+      "allocated_bytes_before": 92794880,
+      "nlink_before": 1,
+      "sha256": "0d2c176c945aa04083a59354bbea70ea300379acc8fdb39df9631b947777b59d",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_pure_rust_core_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 90118520,
+      "allocated_bytes_before": 90124288,
+      "nlink_before": 1,
+      "sha256": "b1f421fda6a53a09fd4d74aa8dd2eb5ad875c0496d2f0e13d3fa19fbf2982e27",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_receipt_closure_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 91519239,
+      "allocated_bytes_before": 91525120,
+      "nlink_before": 1,
+      "sha256": "aa187915e4c153ed589eea717da6c0f7a08923ab64aedd3f2d3ddc36b1488330",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_atlas_integration_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 90373442,
+      "allocated_bytes_before": 90378240,
+      "nlink_before": 1,
+      "sha256": "89dc3154a6e7c5760f98121fa9877472d647bd67d0c179c8a8684e368c0d5ecc",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_event_owner_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 90617267,
+      "allocated_bytes_before": 90624000,
+      "nlink_before": 1,
+      "sha256": "133449910ef758a782d3d568ba9fc2fa211f9617314a58fb9ab1b8c967196ccc",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_final_slices_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 90259870,
+      "allocated_bytes_before": 90263552,
+      "nlink_before": 1,
+      "sha256": "5c18e8e68d2e8ec1beeb9d2d083a131f42dd548483e02288af92b78e0c005560",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_phase_runtime_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 90458372,
+      "allocated_bytes_before": 90464256,
+      "nlink_before": 1,
+      "sha256": "34e9446f86a29ae785f851b6d34cd0aa1a85ec7374bddec1cbdc52cc6074910b",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_rust_span_owner_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 90546953,
+      "allocated_bytes_before": 90554368,
+      "nlink_before": 1,
+      "sha256": "776d354ea870c55c9e6d13be623322b97a0de6f962200061d35a4c629aff778a",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_span_measure_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 91107796,
+      "allocated_bytes_before": 91115520,
+      "nlink_before": 1,
+      "sha256": "fe8cf562a7ceb4612080b3ae41dd4d3540aad69fc96573734603c81198780c9d",
+      "link_target": null
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_v03_streaming_observer_20261127/project.bundle",
+      "kind": "regular_bundle",
+      "logical_bytes": 92929542,
+      "allocated_bytes_before": 92934144,
+      "nlink_before": 1,
+      "sha256": "9fcb7967042387a0ceabd0b7e479e5ac8ef908291e505b218689cf54fc4dca0b",
+      "link_target": null
+    }
+  ]
+}

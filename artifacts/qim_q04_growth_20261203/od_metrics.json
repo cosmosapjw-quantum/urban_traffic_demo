@@ -1,0 +1,31 @@
+{
+  "numeric_comparisons": 54,
+  "max_absolute_error": 0.0,
+  "worker_byte_parity": true,
+  "measurements": {
+    "od_rust1": [
+      0.29,
+      0.27,
+      0.01,
+      10768.0
+    ],
+    "od_rust4": [
+      0.1,
+      0.28,
+      0.02,
+      22780.0
+    ],
+    "od_python": [
+      4.23,
+      3.96,
+      0.26,
+      263632.0
+    ]
+  },
+  "columns": [
+    "wall_s",
+    "user_s",
+    "system_s",
+    "max_rss_kib"
+  ]
+}

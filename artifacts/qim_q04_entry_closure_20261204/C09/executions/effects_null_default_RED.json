@@ -1,0 +1,11 @@
+{
+  "schema": "metroflow-actual-null-default-red-v1",
+  "native_exit": 1,
+  "stderr": "Error: \"missing string\"",
+  "fine_input_directories": 0,
+  "physical_execution_records": 0,
+  "binary_sha256": "7c9df1d27bda0bb954d637d7aa2590453fb0c57c6053422d0ebbaadd0ac099c9",
+  "binary_unchanged": true,
+  "classification": "consumer schema/default defect, not numerical or physical-model failure",
+  "full_q04_completion": false
+}

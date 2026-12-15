@@ -1,0 +1,22 @@
+{
+  "schema": "metroflow_akm3_k04_disposition_v0",
+  "status": "VERIFIED_SCOPED",
+  "decision": "SCOPED_SUPPLY_SELECTED",
+  "selected_identity": "akm3-k04-aligned-footprint-rank-v0",
+  "general_kinetic_baseline": "akm2-p1-conditional-marked-clock-eta8-v0",
+  "attempt": 1,
+  "next": "K05",
+  "scope": "initially empty homogeneous aligned first-order footprint rank supply; not general kinetic closure",
+  "release_accepted": false,
+  "original_v03": "BLOCKED_UNCHANGED",
+  "original_transport_ticks": 0,
+  "source_head": "c17f8b27cbd8d08a712b6d5772bd44983100e48b",
+  "evidence_sha256": {
+    "C07_matrix.json": "e053d4fb1a44c26ee4e6a007abbc76363fbe341fc5b5cbe85e64a7c864c2bb56",
+    "C07_summary.json": "70c91152a9bbaf8ab038b869fe028b83c9ff9481a6440aea627751af7e549f67",
+    "C08_bench.json": "5abf6f2667988f914474c492c6e0fe9002eb001d03edc5ac7d248ab1a53ce9ce",
+    "C09_independent.json": "ccb1b0f9b9d8aef3e4256e6c8ae01d64e0bae24f63c554a28a899593c57280a5",
+    "C09_replay.log": "8cc0b4afb6bfefcea42fb4ba5c3fcbf4d7e4179cb54e465477d5a87b3a0ff375",
+    "C09_roundtrip_audit.json": "0390a75444139933f3182606cdb180aed7e787d6d2832dc9766de15be17ee111"
+  }
+}

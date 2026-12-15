@@ -1,0 +1,10 @@
+{
+  "initial_cmp_exit": 1,
+  "first_difference_byte": 11344,
+  "changed_keys": [
+    "wall_s"
+  ],
+  "baseline_wall_s": 0.004145892,
+  "post_wall_s": 0.004290602,
+  "semantic_identity_except_wall_s": true
+}

@@ -1,0 +1,672 @@
+{
+  "schema": "metroflow_q03_scientific_metrics_v1",
+  "adaptive_days": [
+    {
+      "case": "river_weekday_s17",
+      "epoch": 1,
+      "passed": true,
+      "before_fates": {
+        "completed": 52887,
+        "requested": 60000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 7113,
+        "unsupported": 0
+      },
+      "after_fates": {
+        "completed": 56395,
+        "requested": 60000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 3605,
+        "unsupported": 0
+      },
+      "fluid_people": 119999.99999999999,
+      "fluid_vehicles": 75796.61673028296,
+      "day_resource": {
+        "execution_sha256": "ffad3d3b335dbc6feb28c81ba36748dfa8644a1f59d8859fda15718f341709bc",
+        "peak_rss_bytes": 3378831360,
+        "wall_s": 102.834087386
+      },
+      "capacity": {
+        "absolute_tolerance_persons": 0.000004,
+        "after_excess_persons": 3.2294167340296553E-12,
+        "capacity": 40000.0,
+        "demand": 40000.0,
+        "l1_persons": 644.6488661791765,
+        "max_row_residual_persons": 1.9265280570834876E-12,
+        "moved_persons": 322.3244330895884,
+        "passed": true
+      },
+      "composition_certificate": {
+        "correction_joint_tv": 0.00537207388482647,
+        "l1_identity_residual": 8.673617379884035E-19,
+        "l1_identity_tolerance": 1E-12,
+        "l1_over_twice_outward": 0.0053720738848264706,
+        "moved_identity_residual": 3.469446951953614E-18,
+        "moved_identity_tolerance": 3.433333333333334E-11,
+        "moved_over_outward": 0.005372073884826473,
+        "nonwork_factors_unchanged": true,
+        "outward_persons": 60000.0,
+        "passed": true,
+        "total_joint_tv": 0.19673338577679103,
+        "triangle_roundoff_tolerance": 1E-10,
+        "triangle_upper": 0.20226750665909576
+      },
+      "provisional": {
+        "joint_tv": 0.1968954327742693,
+        "mode_tv": 0.18242928257139016,
+        "destination_tv": 0.03731004568978593,
+        "time_tv": 0.001820935530494042,
+        "terms": 340686,
+        "dense_terms": 3395472,
+        "row_count": 1524,
+        "normalization_residual_max": 6.683542608243442E-14,
+        "tv_bound_residual_max": 5.551115123125783E-17
+      },
+      "total": {
+        "joint_tv": 0.19673338577679103,
+        "mode_tv": 0.18242928257139016,
+        "destination_tv": 0.037287625934614425,
+        "time_tv": 0.001820935530494042,
+        "terms": 323856,
+        "dense_terms": 3395472,
+        "normalization_residual_max": 6.683542608243442E-14,
+        "tv_bound_residual_max": 5.551115123125783E-17
+      }
+    },
+    {
+      "case": "river_weekday_s17",
+      "epoch": 2,
+      "passed": true,
+      "before_fates": {
+        "completed": 56395,
+        "requested": 60000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 3605,
+        "unsupported": 0
+      },
+      "after_fates": {
+        "completed": 58038,
+        "requested": 59999,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 1961,
+        "unsupported": 0
+      },
+      "fluid_people": 119999.99999999999,
+      "fluid_vehicles": 85115.70119214215,
+      "day_resource": {
+        "execution_sha256": "56716c7bfba676e6815a8dc75a2cda585038042d0aa5079b26eeb06eadd70b42",
+        "peak_rss_bytes": 3383758848,
+        "wall_s": 66.305321852
+      },
+      "capacity": {
+        "absolute_tolerance_persons": 0.000004,
+        "after_excess_persons": 2.646771690706373E-12,
+        "capacity": 40000.0,
+        "demand": 40000.0,
+        "l1_persons": 326.2504658289283,
+        "max_row_residual_persons": 1.9199796952307225E-12,
+        "moved_persons": 163.12523291446428,
+        "passed": true
+      },
+      "composition_certificate": {
+        "correction_joint_tv": 0.002718753881907736,
+        "l1_identity_residual": 0.0,
+        "l1_identity_tolerance": 1E-12,
+        "l1_over_twice_outward": 0.002718753881907736,
+        "moved_identity_residual": 1.734723475976807E-18,
+        "moved_identity_tolerance": 3.433333333333334E-11,
+        "moved_over_outward": 0.0027187538819077378,
+        "nonwork_factors_unchanged": true,
+        "outward_persons": 60000.0,
+        "passed": true,
+        "total_joint_tv": 0.11207041857910557,
+        "triangle_roundoff_tolerance": 1E-10,
+        "triangle_upper": 0.11448885078583755
+      },
+      "provisional": {
+        "joint_tv": 0.11177009690392982,
+        "mode_tv": 0.1002099481845968,
+        "destination_tv": 0.0186965004707227,
+        "time_tv": 0.0034680900610959946,
+        "terms": 425196,
+        "dense_terms": 3395472,
+        "row_count": 1524,
+        "normalization_residual_max": 6.705747068735946E-14,
+        "tv_bound_residual_max": 8.326672684688674E-17
+      },
+      "total": {
+        "joint_tv": 0.11207041857910557,
+        "mode_tv": 0.1002099481845968,
+        "destination_tv": 0.01972284882576413,
+        "time_tv": 0.0034680900610959946,
+        "terms": 414072,
+        "dense_terms": 3395472,
+        "normalization_residual_max": 6.705747068735946E-14,
+        "tv_bound_residual_max": 8.326672684688674E-17
+      }
+    },
+    {
+      "case": "river_weekday_s17",
+      "epoch": 3,
+      "passed": true,
+      "before_fates": {
+        "completed": 58038,
+        "requested": 59999,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 1961,
+        "unsupported": 0
+      },
+      "after_fates": {
+        "completed": 58999,
+        "requested": 60000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 1001,
+        "unsupported": 0
+      },
+      "fluid_people": 120000.0,
+      "fluid_vehicles": 90175.94094946167,
+      "day_resource": {
+        "execution_sha256": "4d01bdd937c8f4fe5610e3ee67837eb414393766e5a84d400dc58a6bc667a6f7",
+        "peak_rss_bytes": 3385008128,
+        "wall_s": 63.9584448
+      },
+      "capacity": {
+        "absolute_tolerance_persons": 0.000004,
+        "after_excess_persons": 2.284394895468722E-12,
+        "capacity": 40000.0,
+        "demand": 40000.0,
+        "l1_persons": 229.45356743452737,
+        "max_row_residual_persons": 1.9225990399718287E-12,
+        "moved_persons": 114.72678371726371,
+        "passed": true
+      },
+      "composition_certificate": {
+        "correction_joint_tv": 0.001912113061954395,
+        "l1_identity_residual": 2.168404344971009E-19,
+        "l1_identity_tolerance": 1E-12,
+        "l1_over_twice_outward": 0.0019121130619543947,
+        "moved_identity_residual": 2.168404344971009E-19,
+        "moved_identity_tolerance": 3.433333333333334E-11,
+        "moved_over_outward": 0.0019121130619543952,
+        "nonwork_factors_unchanged": true,
+        "outward_persons": 60000.0,
+        "passed": true,
+        "total_joint_tv": 0.0623422580614606,
+        "triangle_roundoff_tolerance": 1E-10,
+        "triangle_upper": 0.0637881775045611
+      },
+      "provisional": {
+        "joint_tv": 0.06187606444260671,
+        "mode_tv": 0.05449160009335905,
+        "destination_tv": 0.010304230816511394,
+        "time_tv": 0.0020930599130796765,
+        "terms": 497328,
+        "dense_terms": 3395472,
+        "row_count": 1524,
+        "normalization_residual_max": 6.705747068735946E-14,
+        "tv_bound_residual_max": 4.85722573273506E-17
+      },
+      "total": {
+        "joint_tv": 0.0623422580614606,
+        "mode_tv": 0.05449160009335905,
+        "destination_tv": 0.011247697883626936,
+        "time_tv": 0.0020930599130796765,
+        "terms": 489150,
+        "dense_terms": 3395472,
+        "normalization_residual_max": 6.705747068735946E-14,
+        "tv_bound_residual_max": 4.85722573273506E-17
+      }
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "epoch": 1,
+      "passed": true,
+      "before_fates": {
+        "completed": 48285,
+        "requested": 50000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 1715,
+        "unsupported": 0
+      },
+      "after_fates": {
+        "completed": 48961,
+        "requested": 49999,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 1038,
+        "unsupported": 0
+      },
+      "fluid_people": 100000.0,
+      "fluid_vehicles": 55734.63442830888,
+      "day_resource": {
+        "execution_sha256": "f1c10f6aab7bddc4dc9ed846bf7dbed91afd445196abf7b5d036bf395478af24",
+        "peak_rss_bytes": 1657729024,
+        "wall_s": 36.363550753
+      },
+      "capacity": {
+        "absolute_tolerance_persons": 0.000001,
+        "after_excess_persons": 0.0,
+        "capacity": 40000.0,
+        "demand": 10000.0,
+        "l1_persons": 0.0,
+        "max_row_residual_persons": 3.115928848274052E-14,
+        "moved_persons": 0.0,
+        "passed": true
+      },
+      "composition_certificate": {
+        "correction_joint_tv": 0.0,
+        "l1_identity_residual": 0.0,
+        "l1_identity_tolerance": 1E-12,
+        "l1_over_twice_outward": 0.0,
+        "moved_identity_residual": 0.0,
+        "moved_identity_tolerance": 1.0999999999999999E-11,
+        "moved_over_outward": 0.0,
+        "nonwork_factors_unchanged": true,
+        "outward_persons": 50000.0,
+        "passed": true,
+        "total_joint_tv": 0.11316907528736529,
+        "triangle_roundoff_tolerance": 1E-10,
+        "triangle_upper": 0.11316907528736529
+      },
+      "provisional": {
+        "joint_tv": 0.11316907528736529,
+        "mode_tv": 0.10428956413354397,
+        "destination_tv": 0.021502015350838923,
+        "time_tv": 0.003346041859772853,
+        "terms": 299076,
+        "dense_terms": 1836954,
+        "row_count": 854,
+        "normalization_residual_max": 8.881784197001252E-16,
+        "tv_bound_residual_max": 5.551115123125783E-17
+      },
+      "total": {
+        "joint_tv": 0.11316907528736529,
+        "mode_tv": 0.10428956413354397,
+        "destination_tv": 0.021502015350838923,
+        "time_tv": 0.003346041859772853,
+        "terms": 299076,
+        "dense_terms": 1836954,
+        "normalization_residual_max": 8.881784197001252E-16,
+        "tv_bound_residual_max": 5.551115123125783E-17
+      }
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "epoch": 2,
+      "passed": true,
+      "before_fates": {
+        "completed": 48961,
+        "requested": 49999,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 1038,
+        "unsupported": 0
+      },
+      "after_fates": {
+        "completed": 49420,
+        "requested": 50000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 580,
+        "unsupported": 0
+      },
+      "fluid_people": 100000.0,
+      "fluid_vehicles": 59845.71448319413,
+      "day_resource": {
+        "execution_sha256": "0b36d4d18d152331e2dd1d399b0817c9701aab4b0ddee16fd06b4a4f0ea5daea",
+        "peak_rss_bytes": 1658675200,
+        "wall_s": 38.173782174
+      },
+      "capacity": {
+        "absolute_tolerance_persons": 0.000001,
+        "after_excess_persons": 0.0,
+        "capacity": 40000.0,
+        "demand": 10000.0,
+        "l1_persons": 0.0,
+        "max_row_residual_persons": 5.915353540331125E-14,
+        "moved_persons": 0.0,
+        "passed": true
+      },
+      "composition_certificate": {
+        "correction_joint_tv": 0.0,
+        "l1_identity_residual": 0.0,
+        "l1_identity_tolerance": 1E-12,
+        "l1_over_twice_outward": 0.0,
+        "moved_identity_residual": 0.0,
+        "moved_identity_tolerance": 1.0999999999999999E-11,
+        "moved_over_outward": 0.0,
+        "nonwork_factors_unchanged": true,
+        "outward_persons": 50000.0,
+        "passed": true,
+        "total_joint_tv": 0.06534358585913236,
+        "triangle_roundoff_tolerance": 1E-10,
+        "triangle_upper": 0.06534358585913236
+      },
+      "provisional": {
+        "joint_tv": 0.06534358585913236,
+        "mode_tv": 0.06013719896606122,
+        "destination_tv": 0.010723387579342306,
+        "time_tv": 0.0010207297847621762,
+        "terms": 374544,
+        "dense_terms": 1836954,
+        "row_count": 854,
+        "normalization_residual_max": 8.881784197001252E-16,
+        "tv_bound_residual_max": 2.7755575615628914E-17
+      },
+      "total": {
+        "joint_tv": 0.06534358585913236,
+        "mode_tv": 0.06013719896606122,
+        "destination_tv": 0.010723387579342306,
+        "time_tv": 0.0010207297847621762,
+        "terms": 374544,
+        "dense_terms": 1836954,
+        "normalization_residual_max": 8.881784197001252E-16,
+        "tv_bound_residual_max": 2.7755575615628914E-17
+      }
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "epoch": 3,
+      "passed": true,
+      "before_fates": {
+        "completed": 49420,
+        "requested": 50000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 580,
+        "unsupported": 0
+      },
+      "after_fates": {
+        "completed": 49634,
+        "requested": 50001,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 367,
+        "unsupported": 0
+      },
+      "fluid_people": 100000.0,
+      "fluid_vehicles": 62439.84045976839,
+      "day_resource": {
+        "execution_sha256": "17e01ef9de761ea4756183cac83af55b201a76b339975413a260796303cf2a16",
+        "peak_rss_bytes": 1662029824,
+        "wall_s": 37.051950884
+      },
+      "capacity": {
+        "absolute_tolerance_persons": 0.000001,
+        "after_excess_persons": 0.0,
+        "capacity": 40000.0,
+        "demand": 10000.0,
+        "l1_persons": 0.0,
+        "max_row_residual_persons": 4.0890881791710854E-14,
+        "moved_persons": 0.0,
+        "passed": true
+      },
+      "composition_certificate": {
+        "correction_joint_tv": 0.0,
+        "l1_identity_residual": 0.0,
+        "l1_identity_tolerance": 1E-12,
+        "l1_over_twice_outward": 0.0,
+        "moved_identity_residual": 0.0,
+        "moved_identity_tolerance": 1.0999999999999999E-11,
+        "moved_over_outward": 0.0,
+        "nonwork_factors_unchanged": true,
+        "outward_persons": 50000.0,
+        "passed": true,
+        "total_joint_tv": 0.03841721101866206,
+        "triangle_roundoff_tolerance": 1E-10,
+        "triangle_upper": 0.03841721101866206
+      },
+      "provisional": {
+        "joint_tv": 0.03841721101866206,
+        "mode_tv": 0.0349510000797806,
+        "destination_tv": 0.006743223635044058,
+        "time_tv": 0.00028377149819123186,
+        "terms": 433596,
+        "dense_terms": 1836954,
+        "row_count": 854,
+        "normalization_residual_max": 1.3322676295501878E-15,
+        "tv_bound_residual_max": 0.0
+      },
+      "total": {
+        "joint_tv": 0.03841721101866206,
+        "mode_tv": 0.0349510000797806,
+        "destination_tv": 0.006743223635044058,
+        "time_tv": 0.00028377149819123186,
+        "terms": 433596,
+        "dense_terms": 1836954,
+        "normalization_residual_max": 1.3322676295501878E-15,
+        "tv_bound_residual_max": 0.0
+      }
+    },
+    {
+      "case": "valley_weekday_s7",
+      "epoch": 1,
+      "passed": true,
+      "before_fates": {
+        "completed": 54726,
+        "requested": 59999,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 5273,
+        "unsupported": 0
+      },
+      "after_fates": {
+        "completed": 57225,
+        "requested": 60000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 2775,
+        "unsupported": 0
+      },
+      "fluid_people": 119999.99999999999,
+      "fluid_vehicles": 72040.48261873458,
+      "day_resource": {
+        "execution_sha256": "98310a268a60ff4b638a710d9e581ae5b140e9efdddc56d0dbabdbe9f09d5263",
+        "peak_rss_bytes": 650952704,
+        "wall_s": 13.376822542
+      },
+      "capacity": {
+        "absolute_tolerance_persons": 0.000004,
+        "after_excess_persons": 4.4426684553400264E-12,
+        "capacity": 40000.0,
+        "demand": 40000.0,
+        "l1_persons": 1620.0531551813974,
+        "max_row_residual_persons": 4.5965862227603796E-12,
+        "moved_persons": 810.0265775906989,
+        "passed": true
+      },
+      "composition_certificate": {
+        "correction_joint_tv": 0.013500442959844976,
+        "l1_identity_residual": 3.469446951953614E-18,
+        "l1_identity_tolerance": 1E-12,
+        "l1_over_twice_outward": 0.01350044295984498,
+        "moved_identity_residual": 6.938893903907228E-18,
+        "moved_identity_tolerance": 3.433333333333334E-11,
+        "moved_over_outward": 0.013500442959844983,
+        "nonwork_factors_unchanged": true,
+        "outward_persons": 60000.0,
+        "passed": true,
+        "total_joint_tv": 0.17368304890575106,
+        "triangle_roundoff_tolerance": 1E-10,
+        "triangle_upper": 0.18730710170074782
+      },
+      "provisional": {
+        "joint_tv": 0.17380665874090284,
+        "mode_tv": 0.1412464830124747,
+        "destination_tv": 0.07178143491801306,
+        "time_tv": 0.0007671891961097407,
+        "terms": 197160,
+        "dense_terms": 612144,
+        "row_count": 654,
+        "normalization_residual_max": 2.453592884421596E-14,
+        "tv_bound_residual_max": 5.551115123125783E-17
+      },
+      "total": {
+        "joint_tv": 0.17368304890575106,
+        "mode_tv": 0.1412464830124747,
+        "destination_tv": 0.07110204853005785,
+        "time_tv": 0.0007671891961097407,
+        "terms": 182790,
+        "dense_terms": 612144,
+        "normalization_residual_max": 2.453592884421596E-14,
+        "tv_bound_residual_max": 5.551115123125783E-17
+      }
+    },
+    {
+      "case": "valley_weekday_s7",
+      "epoch": 2,
+      "passed": true,
+      "before_fates": {
+        "completed": 57225,
+        "requested": 60000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 2775,
+        "unsupported": 0
+      },
+      "after_fates": {
+        "completed": 58490,
+        "requested": 60000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 1510,
+        "unsupported": 0
+      },
+      "fluid_people": 120000.0,
+      "fluid_vehicles": 80430.42169233313,
+      "day_resource": {
+        "execution_sha256": "a819fa25557802d2dcff12a6a022e38443b699447c48ec48b00679bd36ac913c",
+        "peak_rss_bytes": 653201408,
+        "wall_s": 13.863562072
+      },
+      "capacity": {
+        "absolute_tolerance_persons": 0.000004,
+        "after_excess_persons": 3.566924533515703E-12,
+        "capacity": 40000.0,
+        "demand": 40000.0,
+        "l1_persons": 997.3117225369142,
+        "max_row_residual_persons": 4.562025424093008E-12,
+        "moved_persons": 498.65586126845676,
+        "passed": true
+      },
+      "composition_certificate": {
+        "correction_joint_tv": 0.008310931021140954,
+        "l1_identity_residual": 1.734723475976807E-18,
+        "l1_identity_tolerance": 1E-12,
+        "l1_over_twice_outward": 0.008310931021140952,
+        "moved_identity_residual": 8.673617379884035E-18,
+        "moved_identity_tolerance": 3.433333333333334E-11,
+        "moved_over_outward": 0.008310931021140945,
+        "nonwork_factors_unchanged": true,
+        "outward_persons": 60000.0,
+        "passed": true,
+        "total_joint_tv": 0.11265070397049638,
+        "triangle_roundoff_tolerance": 1E-10,
+        "triangle_upper": 0.12198523646831824
+      },
+      "provisional": {
+        "joint_tv": 0.11367430544717728,
+        "mode_tv": 0.09002414347382513,
+        "destination_tv": 0.038795264224261224,
+        "time_tv": 0.0008826572873589608,
+        "terms": 225600,
+        "dense_terms": 612144,
+        "row_count": 654,
+        "normalization_residual_max": 2.398081733190338E-14,
+        "tv_bound_residual_max": 4.163336342344337E-17
+      },
+      "total": {
+        "joint_tv": 0.11265070397049638,
+        "mode_tv": 0.09002414347382513,
+        "destination_tv": 0.038433224098211406,
+        "time_tv": 0.0008826572873589608,
+        "terms": 213480,
+        "dense_terms": 612144,
+        "normalization_residual_max": 2.398081733190338E-14,
+        "tv_bound_residual_max": 4.163336342344337E-17
+      }
+    },
+    {
+      "case": "valley_weekday_s7",
+      "epoch": 3,
+      "passed": true,
+      "before_fates": {
+        "completed": 58490,
+        "requested": 60000,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 1510,
+        "unsupported": 0
+      },
+      "after_fates": {
+        "completed": 59131,
+        "requested": 60001,
+        "stranded": 0,
+        "unfinished": 0,
+        "unreachable": 870,
+        "unsupported": 0
+      },
+      "fluid_people": 119999.99999999997,
+      "fluid_vehicles": 85896.50631811559,
+      "day_resource": {
+        "execution_sha256": "2cd1e36260719766301500a5f4d1100e699721192f8e64e4ad37e61430b0d6e1",
+        "peak_rss_bytes": 653672448,
+        "wall_s": 14.222062355
+      },
+      "capacity": {
+        "absolute_tolerance_persons": 0.000004,
+        "after_excess_persons": 3.872457909892546E-12,
+        "capacity": 40000.0,
+        "demand": 40000.0,
+        "l1_persons": 756.6421001269465,
+        "max_row_residual_persons": 4.63114702142775E-12,
+        "moved_persons": 378.32105006347325,
+        "passed": true
+      },
+      "composition_certificate": {
+        "correction_joint_tv": 0.0063053508343912205,
+        "l1_identity_residual": 0.0,
+        "l1_identity_tolerance": 1E-12,
+        "l1_over_twice_outward": 0.0063053508343912205,
+        "moved_identity_residual": 0.0,
+        "moved_identity_tolerance": 3.433333333333334E-11,
+        "moved_over_outward": 0.0063053508343912205,
+        "nonwork_factors_unchanged": true,
+        "outward_persons": 60000.0,
+        "passed": true,
+        "total_joint_tv": 0.07557965696720806,
+        "triangle_roundoff_tolerance": 1E-10,
+        "triangle_upper": 0.08210890366842269
+      },
+      "provisional": {
+        "joint_tv": 0.07580355283403147,
+        "mode_tv": 0.05894440112221279,
+        "destination_tv": 0.0250053845257772,
+        "time_tv": 0.00011774691309914447,
+        "terms": 247722,
+        "dense_terms": 612144,
+        "row_count": 654,
+        "normalization_residual_max": 2.398081733190338E-14,
+        "tv_bound_residual_max": 6.938893903907228E-17
+      },
+      "total": {
+        "joint_tv": 0.07557965696720806,
+        "mode_tv": 0.05894440112221279,
+        "destination_tv": 0.025431610123721995,
+        "time_tv": 0.00011774691309914447,
+        "terms": 237876,
+        "dense_terms": 612144,
+        "normalization_residual_max": 2.398081733190338E-14,
+        "tv_bound_residual_max": 6.938893903907228E-17
+      }
+    }
+  ],
+  "passed": true
+}

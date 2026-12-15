@@ -1,0 +1,144 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "R02",
+  "title": "도착 순서",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "b6525432d72c2fce4aa87cb6d7febfd8be343ca6",
+  "upstream_receipts": {
+    "R01": {
+      "path": "results/q10_release_recovery/R01/1/domain.json",
+      "sha256": "7f28fb71af813dd20450ca22aafd77ca56b62f0a02b6c51a92d437505385e29c"
+    }
+  },
+  "lean_proofs": {
+    "file": "formal/metroflow_qim_theorems/MetroflowQim/Q10Theorems.lean",
+    "axioms_file": "formal/metroflow_qim_theorems/MetroflowQim/Q10CheckAxioms.lean",
+    "leanchecker_passed": true,
+    "sorry_count": 0,
+    "theorems": [
+      "MetroflowQimQ10.q10_r02_fifo_composition_monotone",
+      "MetroflowQimQ10.q10_r02_fifo_path_monotone",
+      "MetroflowQimQ10.q10_r02_delay_drop_non_fifo_counterexample",
+      "MetroflowQimQ10.q10_r02_minimal_59_60_merge_witness",
+      "MetroflowQimQ10.q10_r02_fixed_point_closure_open_monotone",
+      "MetroflowQimQ10.q10_r02_entry_exit_closure_fifo_monotone"
+    ],
+    "axioms_used": ["propext", "Classical.choice", "Quot.sound"],
+    "q09_pinned_lean_files_untouched": true
+  },
+  "literature_basis": [
+    "Dean, B. C. (2004). Shortest Paths in FIFO Time-Dependent Networks: Theory and Algorithms, MIT CSAIL, Section 3 (https://people.csail.mit.edu/bdean/tdsp.pdf)",
+    "Orda, A., & Rom, R. (1990). Shortest-Path and Minimum-Delay Algorithms in Networks with Time-Dependent Edge-Length, JACM 37(3), 607-625 (https://doi.org/10.1145/79147.214078)"
+  ],
+  "physical_vs_expost_fifo_separation": {
+    "physical_within_link_queue_fifo": {
+      "status": "HOLDS",
+      "proof": "MetroflowQim.r03_1_fifo_within_link_order (Lindley non-overtaking recursion)",
+      "q09_observed_violations": 0
+    },
+    "expost_60s_delay_table_fifo": {
+      "status": "VIOLATED_EXTENSIVELY",
+      "monotonized_or_voluntary_wait_injected": false,
+      "arms": {
+        "fixed": {
+          "n_cells": 5432,
+          "non_fifo_cells": 3041,
+          "fifo_cells": 2391,
+          "total_drop_boundaries": 346261,
+          "max_inversion_s": 10672.208999999995,
+          "worst_cell": 3117,
+          "worst_boundary_s": 36060.0,
+          "cell_2750_at_41339_s": 55356.73783108028,
+          "cell_2750_at_41340_s": 50175.18883108028
+        },
+        "spillback_enroute_on": {
+          "n_cells": 5432,
+          "non_fifo_cells": 1660,
+          "fifo_cells": 3772,
+          "total_drop_boundaries": 121421,
+          "max_inversion_s": 10678.14299999999,
+          "worst_cell": 3117,
+          "worst_boundary_s": 36060.0,
+          "cell_2750_at_41339_s": 55356.19783108028,
+          "cell_2750_at_41340_s": 51559.49883108028
+        },
+        "spillback_enroute_off": {
+          "n_cells": 5432,
+          "non_fifo_cells": 1660,
+          "fifo_cells": 3772,
+          "total_drop_boundaries": 121421,
+          "max_inversion_s": 10678.14299999999,
+          "worst_cell": 3117,
+          "worst_boundary_s": 36060.0,
+          "cell_2750_at_41339_s": 55356.19783108028,
+          "cell_2750_at_41340_s": 51559.49883108028
+        },
+        "uncontrolled_q08_enroute_on": {
+          "n_cells": 5432,
+          "non_fifo_cells": 1401,
+          "fifo_cells": 4031,
+          "total_drop_boundaries": 20856,
+          "max_inversion_s": 10568.738999999994,
+          "worst_cell": 3117,
+          "worst_boundary_s": 36060.0,
+          "cell_2750_at_41339_s": 55455.088831080284,
+          "cell_2750_at_41340_s": 55516.088831080284
+        }
+      }
+    },
+    "minimal_59_60_merge_graph": {
+      "fast_prefix_arrival_at_merge_s": 59.0,
+      "slow_prefix_arrival_at_merge_s": 60.0,
+      "fast_prefix_final_exit_s": 160.0,
+      "slow_prefix_final_exit_s": 61.0,
+      "inversion_s": 99.0
+    }
+  },
+  "tools": {
+    "lean": "Lean 4.36.0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "commands": [
+    {
+      "cmd": "cd formal/metroflow_qim_theorems && lake build MetroflowQim.Theorems MetroflowQim.Q10Theorems && lake env leanchecker MetroflowQim.Q10Theorems && lake env lean MetroflowQim/Q10CheckAxioms.lean",
+      "exit_code": 0
+    },
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked -j3 -p metroflow-control --test q10_theory_suite",
+      "exit_code": 0
+    },
+    {
+      "cmd": "target/release/metroflow-q10-theory r02 $RAW_ROOT/q09_prod.3k0VVuDW",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "cell_2750_inversion_spillback_s": {
+      "expected": 3796.699,
+      "measured": 3796.6990000000005,
+      "unit": "s",
+      "tolerance": "1e-6 s"
+    },
+    "minimal_59_60_merge_inversion_s": {
+      "expected": 99.0,
+      "measured": 99.0,
+      "unit": "s",
+      "tolerance": "exact"
+    },
+    "lean_r02_theorems_checked": {
+      "expected": 6,
+      "measured": 6,
+      "unit": "theorems",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "On the minimal 3-cell merge graph (59s vs 60s -> free 1s, delay 100->0 at 60s), single-label Dijkstra settles cell 2 via 59s -> 160s and misses the legal 60s -> 61s path.",
+  "diff_identifier": "R02-lean-and-rust-fifo-audit",
+  "resources": {
+    "lean_and_rust_wall_s": 22.0
+  },
+  "residual_risks": [
+    "Single-label earliest-arrival Dijkstra is mathematically unsound on any non-FIFO arm (1,401 to 3,041 non-FIFO cells per arm) and must be replaced by certified bounds/multi-label search in R03/C02."
+  ]
+}

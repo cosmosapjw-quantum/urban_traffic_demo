@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "numeric_fields": 14,
+  "scored_times": 1,
+  "exact_all_fields": true,
+  "archive_scored_subset_equal": true,
+  "archived_full_report_equal": false,
+  "archive_scope_difference": "archive additionally includes other receipt rows; only one source JSONL available in selected input",
+  "native_repeat_bytes_equal": true,
+  "samples": {
+    "python": [
+      [
+        0.03,
+        0.02,
+        0.01,
+        17376.0
+      ],
+      [
+        0.03,
+        0.02,
+        0.01,
+        17532.0
+      ],
+      [
+        0.03,
+        0.02,
+        0.0,
+        17348.0
+      ]
+    ],
+    "rust1": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        3436.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        3352.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        3532.0
+      ]
+    ],
+    "rust4": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        3460.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        3496.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        3468.0
+      ]
+    ]
+  },
+  "columns": [
+    "wall_s",
+    "user_s",
+    "system_s",
+    "max_rss_kib"
+  ],
+  "median": {
+    "python": [
+      0.03,
+      0.02,
+      0.01,
+      17376.0
+    ],
+    "rust1": [
+      0.0,
+      0.0,
+      0.0,
+      3436.0
+    ],
+    "rust4": [
+      0.0,
+      0.0,
+      0.0,
+      3468.0
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "comparison": "streamed exact bytes and independent SHA256",
+  "equal": true,
+  "first_difference_offset": null,
+  "left": {
+    "bytes": 22163878,
+    "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/consumed_inputs/prior_state.bin",
+    "sha256": "bd3dd93f0a10ecf7d569e2cb69d5e24d1ab140601dc06d0bbce0e589ea262d09"
+  },
+  "right": {
+    "bytes": 22163878,
+    "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/city_runs/save_reuse/state.bin",
+    "sha256": "bd3dd93f0a10ecf7d569e2cb69d5e24d1ab140601dc06d0bbce0e589ea262d09"
+  },
+  "schema": "metroflow_qim_bytes_compare_v1"
+}

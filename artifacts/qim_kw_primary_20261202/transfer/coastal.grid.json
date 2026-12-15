@@ -1,0 +1,37 @@
+{
+  "binary_sha256": "839c7c08083df451e02d134c8c8f9decfaa47496ad1c09520e79e5c43be2a45d",
+  "end_s": 28800,
+  "rows": [
+    {
+      "completed_by_8h": 0.0,
+      "day_sha256": "5a3c88f1a948348262ea737219b5c509adf55d58c59f53dc97e0bed010eb2996",
+      "denied_boardings": 0.0,
+      "door_to_door_s_mean_completed": null,
+      "manifest_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+      "requested": 25008.0,
+      "step_s": 10.0,
+      "wait_s_mean_completed": null
+    },
+    {
+      "completed_by_8h": 0.0,
+      "day_sha256": "c8f892430e76749014704e8db888df9ff4392a27a89f13b63c453f7e896cbffc",
+      "denied_boardings": 0.0,
+      "door_to_door_s_mean_completed": null,
+      "manifest_sha256": "bff95759cb9160b9d1bf669242d028d1af2525e780d2c1415038731f4229319b",
+      "requested": 25008.0,
+      "step_s": 5.0,
+      "wait_s_mean_completed": null
+    },
+    {
+      "completed_by_8h": 0.0,
+      "day_sha256": "ede62e7e6d3fb7904d135e67b910293e52eadab9cb9906689658ab1abf3cdcbf",
+      "denied_boardings": 0.0,
+      "door_to_door_s_mean_completed": null,
+      "manifest_sha256": "8a8d984ebfc8891fa9945167fff7f98f64f25818dd3c3b96cf6ebcf0b832e851",
+      "requested": 25008.0,
+      "step_s": 2.5,
+      "wait_s_mean_completed": null
+    }
+  ],
+  "schema": "qim_transit_grid_descriptive_v1"
+}

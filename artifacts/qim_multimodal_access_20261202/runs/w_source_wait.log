@@ -1,0 +1,30 @@
+== mm_arterial-high
+   car      n  57096 src mean      0.0 p90      0.0 p99      0.0 max      8.3 | early mean 2.41 max 5.00 | road delay after entry mean    121.1 | share at source 0.00
+       {'bank0': (28665, 0.0, 5.6), 'bank1': (28431, 0.0, 8.3)}
+   freight  n    394 src mean      0.5 p90      0.0 p99     14.0 max     18.0 | early mean 0.00 max 0.00 | road delay after entry mean     22.2 | share at source 0.02
+   bus_leg  n  16200 src mean      1.4 p90      4.3 p99      4.9 max      5.9 | early mean 0.00 max 0.00 | road delay after entry mean     17.5 | share at source 0.07
+== B_mm
+   car      n  57096 src mean    209.5 p90      0.0 p99   6874.8 max  12232.0 | early mean 2.29 max 5.00 | road delay after entry mean    764.4 | share at source 0.22
+       {'bank0': (28665, 6.3, 6388.8), 'bank1': (28431, 414.4, 12232.0), 'h07': (9141, 192.8, 12232.0), 'h08': (11726, 720.3, 11450.7), 'h09': (551, 1386.3, 7958.2), 'h10': (6823, 144.8, 4353.4)}
+   freight  n    394 src mean      3.0 p90      0.0 p99     16.0 max    848.7 | early mean 0.00 max 0.00 | road delay after entry mean     33.5 | share at source 0.08
+   bus_leg  n  16200 src mean      7.8 p90      4.3 p99      5.0 max  11289.2 | early mean 0.00 max 0.00 | road delay after entry mean     29.8 | share at source 0.21
+== C_mm
+   car      n  57096 src mean      0.0 p90      0.0 p99      0.1 max     19.8 | early mean 2.41 max 5.00 | road delay after entry mean    134.6 | share at source 0.00
+       {'bank0': (28665, 0.0, 19.8), 'bank1': (28431, 0.0, 8.3)}
+   freight  n    394 src mean      0.5 p90      0.0 p99     14.0 max     18.0 | early mean 0.00 max 0.00 | road delay after entry mean     22.2 | share at source 0.02
+   bus_leg  n  16200 src mean      1.4 p90      4.3 p99      4.9 max     18.1 | early mean 0.00 max 0.00 | road delay after entry mean     18.2 | share at source 0.07
+== D2_mm
+   car      n  57096 src mean      0.0 p90      0.0 p99      0.0 max    191.7 | early mean 2.41 max 5.00 | road delay after entry mean    123.2 | share at source 0.00
+       {'bank0': (28665, 0.0, 191.7), 'bank1': (28431, 0.0, 8.3)}
+   freight  n    394 src mean      0.5 p90      0.0 p99     14.0 max     18.0 | early mean 0.00 max 0.00 | road delay after entry mean     22.2 | share at source 0.02
+   bus_leg  n  16200 src mean      1.4 p90      4.3 p99      4.9 max      6.0 | early mean 0.00 max 0.00 | road delay after entry mean     17.6 | share at source 0.07
+== CLfix_mm
+   car      n  57096 src mean   2313.5 p90  12463.8 p99  19082.3 max  23133.2 | early mean 1.95 max 5.00 | road delay after entry mean   3928.0 | share at source 0.37
+       {'bank0': (28665, 2180.4, 23133.2), 'bank1': (28431, 2447.8, 21097.5), 'h07': (9141, 1395.2, 23133.2), 'h08': (11726, 5980.3, 21791.9), 'h09': (551, 9206.4, 18560.4), 'h10': (6823, 6143.3, 15029.9), 'h11': (307, 5474.7, 11675.4), 'h13': (1818, 292.3, 4262.8)}
+   freight  n    394 src mean     12.0 p90      0.0 p99     19.2 max   2972.5 | early mean 0.00 max 0.00 | road delay after entry mean    318.6 | share at source 0.04
+   bus_leg  n  16200 src mean     85.0 p90      4.6 p99   1747.7 max  20020.2 | early mean 0.00 max 0.00 | road delay after entry mean    143.2 | share at source 0.37
+== CLdyn_mm
+   car      n  57096 src mean     19.2 p90      0.0 p99      1.0 max  15123.4 | early mean 2.40 max 5.00 | road delay after entry mean    163.9 | share at source 0.10
+       {'bank0': (28665, 38.2, 15123.4), 'bank1': (28431, 0.1, 68.9), 'h08': (11726, 62.9, 14385.6), 'h09': (551, 39.2, 10741.9)}
+   freight  n    394 src mean     17.9 p90      0.0 p99     16.0 max   6882.2 | early mean 0.00 max 0.00 | road delay after entry mean    164.7 | share at source 0.10
+   bus_leg  n  16200 src mean     50.6 p90      4.3 p99      5.6 max  17953.6 | early mean 0.00 max 0.00 | road delay after entry mean     29.2 | share at source 0.63

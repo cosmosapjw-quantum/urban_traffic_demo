@@ -1,0 +1,23 @@
+	Command being timed: "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti full-q04-audit prefix /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05 7c9df1d27bda0bb954d637d7aa2590453fb0c57c6053422d0ebbaadd0ac099c9 26 /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_prefix_valley26/verified.json"
+	User time (seconds): 111.76
+	System time (seconds): 2.78
+	Percent of CPU this job got: 145%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:18.92
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 317576
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 157732
+	Voluntary context switches: 69792
+	Involuntary context switches: 841332
+	Swaps: 0
+	File system inputs: 1182320
+	File system outputs: 632
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

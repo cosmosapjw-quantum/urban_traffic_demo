@@ -1,0 +1,15 @@
+{
+  "schema": "q04-independent-CAS-check-v1",
+  "provider": "Wolfram Language evaluator",
+  "status": "symbolic/numeric fixtures only; not production or global-theorem proof",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Out[1]= <|\"theta_s\" -> 6553.72243171322923402252919329997040441098`30., \"stationary_targets_over_r0\" -> {5/4, 3/4}, \"heldout_phi_over_r0\" -> {7/5, 2 - Sqrt[3]/2, 1, Sqrt[3]/2, 3/5}, \"half_step_over_r0\" -> {9/8, 7/8}, \"memory26\" -> 2541865828329/4503599627370496, \"memory26_pass\" -> True, \"alpha_inverse\" -> al, \"causal_example\" -> {1/10, 1/4, 159/200}, \"ordered_rate_pair\" -> {13/80, 47/320}, \"growth_targets\" -> {1250, 750}, \"rounded_growth_theta_interval_s\" -> {6537.84250047195612011132591578185474264206`20., 6569.6583792182690589197149944720133764149`20.}, \"waiting_ambiguity\" -> 8|>"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

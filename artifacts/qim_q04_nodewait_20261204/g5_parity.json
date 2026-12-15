@@ -1,0 +1,328 @@
+{
+  "schema": "metroflow.g5_port.parity_result.v1",
+  "contract": "parity_contract.json",
+  "pass": true,
+  "native_all_workers_repeats_byte_identity": true,
+  "native_report_sha256": [
+    "196e971d3882544f548253ffd3d52a793e4c076a3dc1e58bf6f015de4a496d9d"
+  ],
+  "max_abs_diff": 0.0,
+  "max_relative_diff": 0.0,
+  "max_scaled_abs_diff": 0.0,
+  "benchmark": {
+    "python": {
+      "wall_samples_s": [
+        0.396161,
+        0.397419,
+        0.391768
+      ],
+      "median_wall_s": 0.396161,
+      "min_wall_s": 0.391768,
+      "max_wall_s": 0.397419,
+      "gnu_time_wall_samples_s": [
+        0.39,
+        0.39,
+        0.39
+      ],
+      "peak_rss_samples_kib": [
+        30948,
+        30728,
+        30988
+      ],
+      "median_peak_rss_kib": 30948
+    },
+    "native1": {
+      "wall_samples_s": [
+        0.077661,
+        0.076846,
+        0.077371
+      ],
+      "median_wall_s": 0.077371,
+      "min_wall_s": 0.076846,
+      "max_wall_s": 0.077661,
+      "gnu_time_wall_samples_s": [
+        0.07,
+        0.07,
+        0.07
+      ],
+      "peak_rss_samples_kib": [
+        17048,
+        16816,
+        16780
+      ],
+      "median_peak_rss_kib": 16816
+    },
+    "native4": {
+      "wall_samples_s": [
+        0.071367,
+        0.07223,
+        0.071967
+      ],
+      "median_wall_s": 0.071967,
+      "min_wall_s": 0.071367,
+      "max_wall_s": 0.07223,
+      "gnu_time_wall_samples_s": [
+        0.07,
+        0.07,
+        0.07
+      ],
+      "peak_rss_samples_kib": [
+        16832,
+        16900,
+        16664
+      ],
+      "median_peak_rss_kib": 16832
+    },
+    "speed_ratios_from_median_wall": {
+      "python_over_native1": 5.120277623398948,
+      "python_over_native4": 5.504759125710395,
+      "native1_over_native4": 1.075089971792627
+    }
+  },
+  "runs": [
+    {
+      "repeat": 1,
+      "arm": "python",
+      "report_sha256": "2d2e9d50e244b097dc6fd9bad4c5d951031a4902d698919a6b94fca13f5ed901",
+      "exit_code": 1,
+      "elapsed_wall_s": 0.396161,
+      "wall_s": 0.39,
+      "user_s": 0.37,
+      "system_s": 0.01,
+      "peak_rss_kib": 30948,
+      "exit": 1,
+      "parity": {
+        "pass": true,
+        "float_count": 2304,
+        "integer_count": 846,
+        "boolean_count": 537,
+        "null_count": 114,
+        "string_count": 384,
+        "array_count": 424,
+        "object_count": 199,
+        "max_abs_diff": 0.0,
+        "max_relative_diff": 0.0,
+        "max_scaled_abs_diff": 0.0,
+        "zero_reference_nonzero_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "repeat": 1,
+      "arm": "native1",
+      "report_sha256": "196e971d3882544f548253ffd3d52a793e4c076a3dc1e58bf6f015de4a496d9d",
+      "exit_code": 1,
+      "elapsed_wall_s": 0.077661,
+      "wall_s": 0.07,
+      "user_s": 0.03,
+      "system_s": 0.04,
+      "peak_rss_kib": 17048,
+      "exit": 1,
+      "parity": {
+        "pass": true,
+        "float_count": 2304,
+        "integer_count": 846,
+        "boolean_count": 537,
+        "null_count": 114,
+        "string_count": 384,
+        "array_count": 424,
+        "object_count": 199,
+        "max_abs_diff": 0.0,
+        "max_relative_diff": 0.0,
+        "max_scaled_abs_diff": 0.0,
+        "zero_reference_nonzero_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "repeat": 1,
+      "arm": "native4",
+      "report_sha256": "196e971d3882544f548253ffd3d52a793e4c076a3dc1e58bf6f015de4a496d9d",
+      "exit_code": 1,
+      "elapsed_wall_s": 0.071367,
+      "wall_s": 0.07,
+      "user_s": 0.04,
+      "system_s": 0.03,
+      "peak_rss_kib": 16832,
+      "exit": 1,
+      "parity": {
+        "pass": true,
+        "float_count": 2304,
+        "integer_count": 846,
+        "boolean_count": 537,
+        "null_count": 114,
+        "string_count": 384,
+        "array_count": 424,
+        "object_count": 199,
+        "max_abs_diff": 0.0,
+        "max_relative_diff": 0.0,
+        "max_scaled_abs_diff": 0.0,
+        "zero_reference_nonzero_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "repeat": 2,
+      "arm": "python",
+      "report_sha256": "2d2e9d50e244b097dc6fd9bad4c5d951031a4902d698919a6b94fca13f5ed901",
+      "exit_code": 1,
+      "elapsed_wall_s": 0.397419,
+      "wall_s": 0.39,
+      "user_s": 0.38,
+      "system_s": 0.01,
+      "peak_rss_kib": 30728,
+      "exit": 1,
+      "parity": {
+        "pass": true,
+        "float_count": 2304,
+        "integer_count": 846,
+        "boolean_count": 537,
+        "null_count": 114,
+        "string_count": 384,
+        "array_count": 424,
+        "object_count": 199,
+        "max_abs_diff": 0.0,
+        "max_relative_diff": 0.0,
+        "max_scaled_abs_diff": 0.0,
+        "zero_reference_nonzero_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "repeat": 2,
+      "arm": "native1",
+      "report_sha256": "196e971d3882544f548253ffd3d52a793e4c076a3dc1e58bf6f015de4a496d9d",
+      "exit_code": 1,
+      "elapsed_wall_s": 0.076846,
+      "wall_s": 0.07,
+      "user_s": 0.03,
+      "system_s": 0.04,
+      "peak_rss_kib": 16816,
+      "exit": 1,
+      "parity": {
+        "pass": true,
+        "float_count": 2304,
+        "integer_count": 846,
+        "boolean_count": 537,
+        "null_count": 114,
+        "string_count": 384,
+        "array_count": 424,
+        "object_count": 199,
+        "max_abs_diff": 0.0,
+        "max_relative_diff": 0.0,
+        "max_scaled_abs_diff": 0.0,
+        "zero_reference_nonzero_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "repeat": 2,
+      "arm": "native4",
+      "report_sha256": "196e971d3882544f548253ffd3d52a793e4c076a3dc1e58bf6f015de4a496d9d",
+      "exit_code": 1,
+      "elapsed_wall_s": 0.07223,
+      "wall_s": 0.07,
+      "user_s": 0.03,
+      "system_s": 0.04,
+      "peak_rss_kib": 16900,
+      "exit": 1,
+      "parity": {
+        "pass": true,
+        "float_count": 2304,
+        "integer_count": 846,
+        "boolean_count": 537,
+        "null_count": 114,
+        "string_count": 384,
+        "array_count": 424,
+        "object_count": 199,
+        "max_abs_diff": 0.0,
+        "max_relative_diff": 0.0,
+        "max_scaled_abs_diff": 0.0,
+        "zero_reference_nonzero_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "repeat": 3,
+      "arm": "python",
+      "report_sha256": "2d2e9d50e244b097dc6fd9bad4c5d951031a4902d698919a6b94fca13f5ed901",
+      "exit_code": 1,
+      "elapsed_wall_s": 0.391768,
+      "wall_s": 0.39,
+      "user_s": 0.37,
+      "system_s": 0.01,
+      "peak_rss_kib": 30988,
+      "exit": 1,
+      "parity": {
+        "pass": true,
+        "float_count": 2304,
+        "integer_count": 846,
+        "boolean_count": 537,
+        "null_count": 114,
+        "string_count": 384,
+        "array_count": 424,
+        "object_count": 199,
+        "max_abs_diff": 0.0,
+        "max_relative_diff": 0.0,
+        "max_scaled_abs_diff": 0.0,
+        "zero_reference_nonzero_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "repeat": 3,
+      "arm": "native1",
+      "report_sha256": "196e971d3882544f548253ffd3d52a793e4c076a3dc1e58bf6f015de4a496d9d",
+      "exit_code": 1,
+      "elapsed_wall_s": 0.077371,
+      "wall_s": 0.07,
+      "user_s": 0.03,
+      "system_s": 0.04,
+      "peak_rss_kib": 16780,
+      "exit": 1,
+      "parity": {
+        "pass": true,
+        "float_count": 2304,
+        "integer_count": 846,
+        "boolean_count": 537,
+        "null_count": 114,
+        "string_count": 384,
+        "array_count": 424,
+        "object_count": 199,
+        "max_abs_diff": 0.0,
+        "max_relative_diff": 0.0,
+        "max_scaled_abs_diff": 0.0,
+        "zero_reference_nonzero_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "repeat": 3,
+      "arm": "native4",
+      "report_sha256": "196e971d3882544f548253ffd3d52a793e4c076a3dc1e58bf6f015de4a496d9d",
+      "exit_code": 1,
+      "elapsed_wall_s": 0.071967,
+      "wall_s": 0.07,
+      "user_s": 0.03,
+      "system_s": 0.04,
+      "peak_rss_kib": 16664,
+      "exit": 1,
+      "parity": {
+        "pass": true,
+        "float_count": 2304,
+        "integer_count": 846,
+        "boolean_count": 537,
+        "null_count": 114,
+        "string_count": 384,
+        "array_count": 424,
+        "object_count": 199,
+        "max_abs_diff": 0.0,
+        "max_relative_diff": 0.0,
+        "max_scaled_abs_diff": 0.0,
+        "zero_reference_nonzero_count": 0,
+        "failures": []
+      }
+    }
+  ],
+  "scope": "This archived G5 input and diagnostic only; the original corridor failure remains."
+}

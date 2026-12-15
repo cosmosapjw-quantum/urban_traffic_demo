@@ -1,0 +1,213 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "V01",
+  "title": "격리 재현",
+  "attempt": 3,
+  "status": "VERIFIED",
+  "cleanroom_passed": true,
+  "input_commit": "5b9fd6d1d47ce09bf1dbec238007a98d01f5762b",
+  "prior_attempts": {
+    "attempt_1_failed": {
+      "path": "results/q10_release_recovery/V01/1/cleanroom.json",
+      "sha256": "25fcf47d8a1cacc0324219f800483629cfeea610306f2cd41d4cd37352ea6108"
+    },
+    "attempt_2_superseded": {
+      "path": "results/q10_release_recovery/V01/2/cleanroom.json",
+      "sha256": "7c4c305e3ba29ef9674b9d7e5a98c82b20b0283f9b67418ff80c3908980db614"
+    }
+  },
+  "upstream_receipts": {
+    "C10": {
+      "path": "results/q10_release_recovery/C10/2/gate.json",
+      "sha256": "e721217ad9d44a0fff0735e6f924f1d58f5203c793c8d80b0044f3a154fa82d1"
+    },
+    "V02_round1": {
+      "path": "results/q10_release_recovery/V02/1/audit.json",
+      "sha256": "9f092908c62ff79e4694d3ef0e1b2a1922b78de04b16609712a6b332c1f7a8d3"
+    }
+  },
+  "toolchain_and_environment": {
+    "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+    "cargo_version": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "python_version": "Python 3.12.3",
+    "rustup_toolchain_env_override_used": false,
+    "rust_toolchain_toml_resolved_natively": true,
+    "compile_flags": "CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings' --offline --locked",
+    "isolated_empty_home": true,
+    "compiler_warnings": 0
+  },
+  "rust_workspace_tests_disjoint": {
+    "accounting_note": "Single `cargo test --workspace --tests` + `cargo test --workspace --doc` parsed strictly by Cargo target header (zero overlap between unit_lib, unit_bins, integration_tests, and doc_tests).",
+    "unit_lib": {
+      "suites": 3,
+      "passed": 887,
+      "failed": 0,
+      "ignored": 12
+    },
+    "unit_bins": {
+      "suites": 143,
+      "passed": 315,
+      "failed": 0,
+      "ignored": 3
+    },
+    "integration_tests": {
+      "suites": 44,
+      "passed": 130,
+      "failed": 0,
+      "ignored": 7
+    },
+    "doc_tests": {
+      "suites": 3,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "total_unique_rust_tests_passed": 1332,
+    "total_unique_rust_tests_failed": 0,
+    "total_unique_rust_tests_ignored": 22,
+    "workspace_tests_wall_s": 160.317,
+    "workspace_doc_wall_s": 3.312
+  },
+  "property_trials_total": 16400,
+  "property_trials_breakdown": {
+    "q09_property_v2_trials": 14400,
+    "c04_positive_strict_elision_trials": 2000,
+    "total_failures": 0
+  },
+  "lean4_theorems_total": 40,
+  "lean4_verification": {
+    "lake_build_passed": true,
+    "leanchecker_q09_passed": true,
+    "leanchecker_q10_passed": true,
+    "sorry_count": 0,
+    "standard_axioms_only": true,
+    "q09_theorems": {
+      "count": 19,
+      "theorems": [
+        "MetroflowQim.r02_1_atom_hole_step_preserves_box",
+        "MetroflowQim.r02_1_atom_hole_departure_exact_sum",
+        "MetroflowQim.r02_1_atom_hole_trace_invariance",
+        "MetroflowQim.r02_1_ledger_step_conservation",
+        "MetroflowQim.r02_1_ledger_trace_conservation",
+        "MetroflowQim.r03_1_systematic_grand_total_discrepancy",
+        "MetroflowQim.r03_1_systematic_block_discrepancy",
+        "MetroflowQim.r03_1_fifo_within_link_order",
+        "MetroflowQim.r04_1_half_open_closure_zero_flux",
+        "MetroflowQim.r04_1_single_closure_open_monotone",
+        "MetroflowQim.r04_1_closure_list_open_monotone",
+        "MetroflowQim.r04_1_through_fifo_monotone",
+        "MetroflowQim.r05_2_anchor_epoch_cut_invariance",
+        "MetroflowQim.r05_2_monotone_signal_edge_horizon_soundness",
+        "MetroflowQim.r10_strict_no_sink_horizon_soundness",
+        "MetroflowQim.r08_2_bucket_partition_step",
+        "MetroflowQim.r08_2_bucket_partition_conservation",
+        "MetroflowQim.r08_2_lock_wait_for_cycle_exists",
+        "MetroflowQim.r09_1_luti_rank_margin_preservation"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "q10_theorems": {
+      "count": 21,
+      "theorems": [
+        "MetroflowQimQ10.q10_r02_fifo_composition_monotone",
+        "MetroflowQimQ10.q10_r02_fifo_path_monotone",
+        "MetroflowQimQ10.q10_r02_delay_drop_non_fifo_counterexample",
+        "MetroflowQimQ10.q10_r02_minimal_59_60_merge_witness",
+        "MetroflowQimQ10.q10_r02_fixed_point_closure_open_monotone",
+        "MetroflowQimQ10.q10_r02_entry_exit_closure_fifo_monotone",
+        "MetroflowQimQ10.q10_r03_fifo_lower_envelope_sound",
+        "MetroflowQimQ10.q10_r03_frontier_sound_bound",
+        "MetroflowQimQ10.q10_r03_positive_step_walk_length_bound",
+        "MetroflowQimQ10.q10_r03_backward_supremum_pruning_sound",
+        "MetroflowQimQ10.q10_r04_regret_interval_monotone",
+        "MetroflowQimQ10.q10_r04_sum_regret_outer_interval",
+        "MetroflowQimQ10.q10_r04_policy_dominance_strict_separation",
+        "MetroflowQimQ10.q10_r04_overlapping_intervals_inconclusive_witness",
+        "MetroflowQimQ10.q10_r05_systematic_grand_total_half_bound",
+        "MetroflowQimQ10.q10_r05_systematic_strict_block_bound",
+        "MetroflowQimQ10.q10_r05_half_minus_ulp_witness",
+        "MetroflowQimQ10.q10_r05_quantization_plus_systematic_error_split",
+        "MetroflowQimQ10.q10_r06_fifo_chain_lower_bound",
+        "MetroflowQimQ10.q10_r06_strict_no_sink_derived_from_fifo_debt_and_closure",
+        "MetroflowQimQ10.q10_r06_closed_endpoint_fires_at_next"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "release_builds_and_python_frontend": {
+    "release_binaries": {
+      "metroflow": {
+        "sha256": "25d86317948d054eba89fd06e5a83bab159dbe178bdeedc9427315c4198b1f3d",
+        "bytes": 3610592
+      },
+      "metroflow-qim-run": {
+        "sha256": "cc2f2431a151a8a6f1b6e1c4ef224ee0f273b6a73de14bfdc8856639c7ea0aa0",
+        "bytes": 5791672
+      },
+      "metroflow-q10-release-gate": {
+        "sha256": "29efd740bb3a20a2d6b9c4a95e7dc97f28a0c1224d9a4a82f87ab84fe1866817",
+        "bytes": 1456688
+      },
+      "metroflow-q08-validate-design": {
+        "sha256": "c94c0d50658cdbc2f00080bb4f85cd5abdd5369d999bcbd32b48d85146d90a74",
+        "bytes": 978472
+      },
+      "metroflow-morph-city": {
+        "sha256": "ba091d542baf45572c51116163f40c90eb7ba1a3555d083d4e504fb7a47a1f06",
+        "bytes": 11399336
+      },
+      "metroflow-qim-luti-step": {
+        "sha256": "0204cede6803b0867eb48a0bd07fa132ed008004f9dbaa90d6628071c655bc3d",
+        "bytes": 3621016
+      },
+      "lib_metroflow_rust.so": {
+        "sha256": "54f03db0f81cc90e550d7da0fdbc82f0a5439b9b15b00730348a236b9b371570",
+        "bytes": 3913104
+      }
+    },
+    "pyo3_no_default_features_build_passed": true,
+    "isolated_python_s_import": {
+      "pyo3_export_count": 25,
+      "sample_exports": [
+        "NativeCalendar",
+        "NativeJourneyCore",
+        "NativeKCMBCorridor",
+        "NativeReceiptHistory",
+        "NativeServiceCore",
+        "NativeStageQueue",
+        "NativeWholeEngine",
+        "NativeWholeState",
+        "V1Road",
+        "V1RoutingGraph",
+        "advance_active_agents_batch",
+        "advance_native_joint",
+        "allocate_kcmb_nodes",
+        "budget_trace_snapshot",
+        "compute_baseline_flow_arrays_batch"
+      ],
+      "frontend_ok": true,
+      "scientific_imports": 0
+    },
+    "frontend_unittests_ran": 44,
+    "frontend_unittests_wall_s": 0.757,
+    "frontend_unittests_passed": true
+  },
+  "cleanroom_governance_verdicts": {
+    "repo_only_plan_validate_repo": "REPO_ARTIFACTS_VALIDATED",
+    "repo_only_plan_validate_v1_5_1": "ACTIVE_CONTRACT_VALIDATED",
+    "q10_release_gate_candidate_mode": true,
+    "q10_release_gate_require_approved_rejected_candidate_ready": true,
+    "q06_check_docs": "q06_check_docs OK: 363 assertions passed; docs+ssot=116847 <= code=349153 (ratio=0.335); generator_sha256=OK (git_diff=False); PLAN.json(v1.5.1)=FAILED/unreleased",
+    "q08_validate_design_package": "q08_validate_design_package OK: 66 assertions passed across 7 JSON files (58299 <= 64000 B); blockers=8/8, ugds=4, dag_stages=11 acyclic"
+  },
+  "diff_identifier": "V01-attempt3-disjoint-workspace-tests-and-native-stable-toolchain"
+}

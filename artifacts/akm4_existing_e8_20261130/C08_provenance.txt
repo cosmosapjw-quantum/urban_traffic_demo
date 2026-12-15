@@ -1,0 +1,8 @@
+6ee762b049b3eb4f868cdaf7e058a30f9da987e3
+rustc 1.99.0 (b940084d7 2026-09-28)
+cargo 1.99.0 (5f94df478 2026-08-27)
+884e3c76ef73a73f21545c29674821a30ba6e3b1f96be93e2d41520c611cd4d6  target/release/metroflow-native-run
+991b4b316f68f56a0ee67117e034264c05c873b18b2a47637150c044bf6ac388  crates/metroflow-rust/src/v1_e8_prefix.rs
+1741df5d582ff1836497f7196da526b1315ff1712ff7808cf0411ee61265d6e5  artifacts/akm4_existing_e8_20261130/C08_product_extract.rs
+092a3e8ad4a6ea2143b46c86778d7fa5acfa4267975a64b2808ecba3ab30cb6c  artifacts/akm4_existing_e8_20261130/C08_independent.rs
+49c89a0515c0b319577a40307dc7e598c0809dd9dd051371403a06f00e923d71  artifacts/akm4_existing_e8_20261130/C08_independent.json

@@ -1,0 +1,11 @@
+usage: c09_admit_recovery1.py [-h] --scientific-sha SCIENTIFIC_SHA
+                              --reviewed-inputs-sha REVIEWED_INPUTS_SHA
+                              --recovery-inputs-sha RECOVERY_INPUTS_SHA
+
+One-use recovery of C09 admission cwd handling; --help performs no work.
+
+options:
+  -h, --help            show this help message and exit
+  --scientific-sha SCIENTIFIC_SHA
+  --reviewed-inputs-sha REVIEWED_INPUTS_SHA
+  --recovery-inputs-sha RECOVERY_INPUTS_SHA

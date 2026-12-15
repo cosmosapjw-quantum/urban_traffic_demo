@@ -1,0 +1,1044 @@
+{
+  "sha256": "d96f704edd85696c4412b54c1793eb02a42b1ea67d5ec4b296c5d27c91df201c",
+  "schema": "metroflow_akm3_k15_terminal_v1",
+  "status": "VERIFIED_SCOPED",
+  "scope": "finite evidence synthesis only, no new transport or independent full dynamics integration",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "release_accepted": false,
+  "original_transport_ticks": 0,
+  "research_full_days_passed": 3,
+  "original_full_days_passed": 0,
+  "original_8h_refinements_passed": 0,
+  "cases": [
+    {
+      "address_cap_bytes": 6442450944,
+      "cargo": {
+        "active_g": 0,
+        "completed_g": 998825,
+        "pending_g": 0,
+        "source_g": 1000000,
+        "supported_g": 998825,
+        "unreleased_g": 0,
+        "unsupported_g": 1175
+      },
+      "case": "valley_weekday_s7",
+      "checkpoint_sha": "680a78d7dcf4c76468b928869ddf7267bba063dd564f44dcd80926f18d799b0b",
+      "cohorts": 152220,
+      "executed_steps": 286450,
+      "key": {
+        "city": "e87e3defce20e14760d08ba405b84ebc033856a0ce630467c96761de2bcd8393",
+        "horizon_s": 86400,
+        "input_sha": "18440444f0f78f3435abff6360b36369917000dc9eee0847bb9de7fd4acc128d",
+        "model": "akm3-k11-valley-weighted-rank-v0",
+        "schedule": "61bf90204d22e3442c565f3f62b8ef4cba7d7be3e74b1d33e6c8bcf96208c920",
+        "source_sha": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3"
+      },
+      "links": 1586,
+      "links_used": 1212,
+      "logical_steps": 691200,
+      "modes": {
+        "bus": {
+          "active_q": 0,
+          "completed_chain_q": 1587025920000,
+          "completed_q": 3174051840000,
+          "pending_q": 0,
+          "source_q": 480000000000000,
+          "supported_q": 3174051840000,
+          "unreleased_q": 0,
+          "unsupported_q": 476825948160000
+        },
+        "car": {
+          "active_q": 0,
+          "completed_chain_q": 570959403264000,
+          "completed_q": 1141918806528000,
+          "pending_q": 0,
+          "source_q": 1152000000000000,
+          "supported_q": 1141918806528000,
+          "unreleased_q": 0,
+          "unsupported_q": 10081193472000
+        },
+        "noncar": {
+          "active_q": 0,
+          "completed_chain_q": 0,
+          "completed_q": 0,
+          "pending_q": 0,
+          "source_q": 288000000000000,
+          "supported_q": 0,
+          "unreleased_q": 0,
+          "unsupported_q": 288000000000000
+        }
+      },
+      "original_credit": 0,
+      "peak_as_bytes": 422346752,
+      "peak_rss_bytes": 355680256,
+      "rank": {
+        "delivered": 4581659038112000,
+        "dispatched": 4581659038112000,
+        "live": 0,
+        "pending": 0
+      },
+      "receipt_sha": "d28c8eb371920537f8f6ab32fb6761d8417ab9a41eae22e57c55c3f008097aee",
+      "runs": 304672,
+      "skipped_steps": 404750,
+      "source_completion": 0.5964025304,
+      "source_population": 100000,
+      "state_sha": "f828e1e7d67ae263504bc87cce598c21d0d68e35e59ec469c9d801d033390f4b",
+      "step_s": 0.125,
+      "supported_completion": 1.0,
+      "total": {
+        "active_q": 0,
+        "completed_chain_q": 572546429184000,
+        "completed_q": 1145092858368000,
+        "pending_q": 0,
+        "source_q": 1920000000000000,
+        "supported_q": 1145092858368000,
+        "unreleased_q": 0,
+        "unsupported_q": 774907141632000
+      },
+      "wall_s": 29.62448452
+    },
+    {
+      "address_cap_bytes": 6442450944,
+      "cargo": {
+        "active_g": 0,
+        "completed_g": 999850,
+        "pending_g": 0,
+        "source_g": 1000000,
+        "supported_g": 999850,
+        "unreleased_g": 0,
+        "unsupported_g": 150
+      },
+      "case": "river_weekday_s17",
+      "checkpoint_sha": "d8ab2d8c95c7671cc98bba1fd1796d345a2f7c44e5bbcd46cd9718f8eb4001b8",
+      "cohorts": 847041,
+      "executed_steps": 292265,
+      "key": {
+        "city": "85d1c4351f39ded22781779f16bbbbb454bc29e73c500b18c030cd523c7bb088",
+        "horizon_s": 86400,
+        "input_sha": "6e09362e9b8d8d33a2081c96a3b18f56bad0ca54f74b3cb0ef7e4eea07673baa",
+        "model": "akm3-k13-source-weighted-rank-v0",
+        "schedule": "0eb9a13b0878b39793c1d50033d9898c8728a0cb4446536607d8982aeba5f225",
+        "source_sha": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f"
+      },
+      "links": 3158,
+      "links_used": 2644,
+      "logical_steps": 691200,
+      "modes": {
+        "bus": {
+          "active_q": 0,
+          "completed_chain_q": 503070960000,
+          "completed_q": 1006141920000,
+          "pending_q": 0,
+          "source_q": 480000000000000,
+          "supported_q": 1006141920000,
+          "unreleased_q": 0,
+          "unsupported_q": 478993858080000
+        },
+        "car": {
+          "active_q": 0,
+          "completed_chain_q": 573399362736000,
+          "completed_q": 1146798725472000,
+          "pending_q": 0,
+          "source_q": 1152000000000000,
+          "supported_q": 1146798725472000,
+          "unreleased_q": 0,
+          "unsupported_q": 5201274528000
+        },
+        "noncar": {
+          "active_q": 0,
+          "completed_chain_q": 0,
+          "completed_q": 0,
+          "pending_q": 0,
+          "source_q": 288000000000000,
+          "supported_q": 0,
+          "unreleased_q": 0,
+          "unsupported_q": 288000000000000
+        }
+      },
+      "original_credit": 0,
+      "peak_as_bytes": 2534707200,
+      "peak_rss_bytes": 2030911488,
+      "rank": {
+        "delivered": 4599642877888000,
+        "dispatched": 4599642877888000,
+        "live": 0,
+        "pending": 0
+      },
+      "receipt_sha": "36cd55608a3342d91e34d6ebae47cb4ceb4311a4055a5549a50b79690569ffae",
+      "runs": 1694642,
+      "skipped_steps": 398935,
+      "source_completion": 0.5978150351,
+      "source_population": 100000,
+      "state_sha": "afedcd8697617e9274dce4f6ac9471dd7c3a3151633d42cefc26fd6c3be6f982",
+      "step_s": 0.125,
+      "supported_completion": 1.0,
+      "total": {
+        "active_q": 0,
+        "completed_chain_q": 573902433696000,
+        "completed_q": 1147804867392000,
+        "pending_q": 0,
+        "source_q": 1920000000000000,
+        "supported_q": 1147804867392000,
+        "unreleased_q": 0,
+        "unsupported_q": 772195132608000
+      },
+      "wall_s": 154.995870842
+    },
+    {
+      "address_cap_bytes": 6442450944,
+      "cargo": {
+        "active_g": 0,
+        "completed_g": 999600,
+        "pending_g": 0,
+        "source_g": 1000000,
+        "supported_g": 999600,
+        "unreleased_g": 0,
+        "unsupported_g": 400
+      },
+      "case": "coastal_weekend_s41",
+      "checkpoint_sha": "d8f4ae7f2f62c85f22457cea9bedd73d1adfe6599091c2090d048d00bce8870e",
+      "cohorts": 407158,
+      "executed_steps": 231895,
+      "key": {
+        "city": "dabc78e1c5c574f492dd8b009af0348b4c22bf5efc5f5c5983d8e6b16d7250d5",
+        "horizon_s": 86400,
+        "input_sha": "03d8fa48184c1b6191c23b8cbcbfda56a4e3cefec39adea3b5e1facd8bc0c12b",
+        "model": "akm3-k13-source-weighted-rank-v0",
+        "schedule": "c4e09dd03fa152304fd4d74ecd585e54299a513c0eae31873a67ed6a2f615fee",
+        "source_sha": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a"
+      },
+      "links": 2696,
+      "links_used": 2348,
+      "logical_steps": 691200,
+      "modes": {
+        "bus": {
+          "active_q": 0,
+          "completed_chain_q": 0,
+          "completed_q": 0,
+          "pending_q": 0,
+          "source_q": 400000000000000,
+          "supported_q": 0,
+          "unreleased_q": 0,
+          "unsupported_q": 400000000000000
+        },
+        "car": {
+          "active_q": 0,
+          "completed_chain_q": 478134986640000,
+          "completed_q": 956269973280000,
+          "pending_q": 0,
+          "source_q": 960000000000000,
+          "supported_q": 956269973280000,
+          "unreleased_q": 0,
+          "unsupported_q": 3730026720000
+        },
+        "noncar": {
+          "active_q": 0,
+          "completed_chain_q": 0,
+          "completed_q": 0,
+          "pending_q": 0,
+          "source_q": 240000000000000,
+          "supported_q": 0,
+          "unreleased_q": 0,
+          "unsupported_q": 240000000000000
+        }
+      },
+      "original_credit": 0,
+      "peak_as_bytes": 1238532096,
+      "peak_rss_bytes": 958263296,
+      "rank": {
+        "delivered": 3829847829120000,
+        "dispatched": 3829847829120000,
+        "live": 0,
+        "pending": 0
+      },
+      "receipt_sha": "19f57b50d4e9b3d8ee77687c7a7ddbdbfb7740e9ec93adfd43af931f857d28be",
+      "runs": 814817,
+      "skipped_steps": 459305,
+      "source_completion": 0.5976687333,
+      "source_population": 100000,
+      "state_sha": "b3474a4e992da40f58f2f9b7b12d791eadb6290afb02c0fdcc5a8f2230ca1510",
+      "step_s": 0.125,
+      "supported_completion": 1.0,
+      "total": {
+        "active_q": 0,
+        "completed_chain_q": 478134986640000,
+        "completed_q": 956269973280000,
+        "pending_q": 0,
+        "source_q": 1600000000000000,
+        "supported_q": 956269973280000,
+        "unreleased_q": 0,
+        "unsupported_q": 643730026720000
+      },
+      "wall_s": 73.606448363
+    }
+  ],
+  "epoch_terminal": true,
+  "research_decision": "CLOSE_AKM3_SCOPED_POSITIVE_AND_NEGATIVE",
+  "new_research_full_days_passed": 0,
+  "lock_sha256": "a75614bf459634515da5a619965a04f9f291410bf55bd909e465406b809b372e",
+  "verified_evidence_files": 417,
+  "verified_evidence_bytes": 662968728,
+  "predecessor_nodes": [
+    {
+      "decision": null,
+      "id": "K00",
+      "receipt": "artifacts/akm3_bootstrap_20261129/K00_RECEIPT.json",
+      "scope": "Rust-first active native bootstrap and scoped ports, not full legacy Python migration",
+      "selected": null,
+      "sha256": "10895d9de5e36f67d93df681b911839dd8b784b7a146660869f971ad02be7c85",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": null,
+      "id": "K01",
+      "receipt": "artifacts/akm3_k01_order_conditional_20261129/C10_DISPOSITION.json",
+      "scope": "fixed-order conditional ring, exact only equitable, no network or P1 feedback",
+      "selected": "akm3-k01-fixed-order-conditional-v0:Context",
+      "sha256": "d3af25f2c923fe35e33ae07a9865e1a81fcb9e39f20df581a560cfee6acee869",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": "BOUNDED_P1_FALLBACK",
+      "id": "K02",
+      "receipt": "artifacts/akm3_k02_coupled_clock_20261129/C10_DISPOSITION.json",
+      "scope": "coupled ring and authored open network discrimination; candidate rejected for open network; bounded original P1 reference",
+      "selected": "akm2-p1-conditional-marked-clock-eta8-v0",
+      "sha256": "a2cf377019ed6f0c5b63c81f86ad35034914d35fcb64cffb50f5c81001db1b6b",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": "BOUNDED_P1_FALLBACK",
+      "id": "K03",
+      "receipt": "artifacts/akm3_k03_velocity_transfer_20261129/C10_DISPOSITION.json",
+      "scope": "verified local velocity characteristic; rejected general-network mandatory-stop candidate; bounded P1 reference",
+      "selected": "akm2-p1-conditional-marked-clock-eta8-v0",
+      "sha256": "d65452f4e29d1672024f4a27c3cfbbbc7ac2050914cfe2587b38fdfda11410ca",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": "SCOPED_SUPPLY_SELECTED",
+      "id": "K04",
+      "receipt": "artifacts/akm3_k04_aligned_rank_supply_20261129/C10_DISPOSITION.json",
+      "scope": "initially empty homogeneous aligned first-order footprint rank supply; not general kinetic closure",
+      "selected": "akm3-k04-aligned-footprint-rank-v0",
+      "sha256": "541b0c5ecc0b6eb0d743eafadbe651004b581640a6e9b424ace17412625e0078",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": "SCOPED_OWNER_CHECKPOINT_SELECTED",
+      "id": "K05",
+      "receipt": "artifacts/akm3_k05_owner_checkpoint_20261129/C10_DISPOSITION.json",
+      "scope": "registered fixed directed K04 footprint-rank network; passive velocity mark, not continuous kinetic closure or person trajectory",
+      "selected": "akm3-k05-owner-span-checkpoint-v0",
+      "sha256": "491bdc37229529a5b9c905dc4ff2b74030bd9bc922f8bd3eb27ebaaadb13abde",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": "CONDITIONAL_DEDICATED_TIMETABLE_SELECTED",
+      "id": "K06",
+      "receipt": "artifacts/akm3_k06_timetable_20261129/C10_DISPOSITION.json",
+      "scope": "fixed dedicated schedules and legal Valley paths, K05 stress samples only; not actual Valley dynamics or unrestricted assignment",
+      "selected": "akm3-k06-timed-transfer-registry-v0",
+      "sha256": "f6bae3f61ee925676cc767c4e0f96d1e84dd26609830392769d1e1cdb933478b",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": "DYNAMIC_CARRIER_MANIFEST_SELECTED",
+      "id": "K07",
+      "receipt": "artifacts/akm3_k07_dynamic_carriers_20261129/C10_DISPOSITION.json",
+      "scope": "aligned rank footprint network, authored synthetic lab and original-derived two OD/two cargo subset; actual tail arrivals, no original city run",
+      "selected": "akm3-k07-carrier-manifest-rank-v0",
+      "sha256": "94142821101a20fea2d76fa1d44b43ff88228ab17cc15bf63317d4d3e34fcd11",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": "CAUSAL_PASSAGE_LUTI_SELECTED",
+      "id": "K08",
+      "receipt": "artifacts/akm3_k08_passage_luti_20261129/C10_DISPOSITION.json",
+      "scope": "actual K07 aligned authored connected roads, finite tail report and boundary route consumer, drained topology add/remove, lagged residential stock/demand; no original city",
+      "selected": "akm3-k08-causal-passage-luti-v0",
+      "sha256": "f2c013904a4f7bf70f1aa1b6d0db28998d8ae6fe869822e40442cae673f6ca88",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": "CONNECTED_OWNER_WINDOW_SELECTED",
+      "id": "K09",
+      "receipt": "artifacts/akm3_k09_connected_scale_20261129/C10_DISPOSITION.json",
+      "scope": "one authored connected 34-link graph, 16 districts, 1k/10k/30k/100k residents, 06:00–20:00 continuous window, fixed legal routes, road car/bus/truck and independent walking; no original city",
+      "selected": "akm3-k09-connected-owner-window-v0",
+      "sha256": "9f17c00e833006a5741edb502ecc564f4bea927fa55ba14cfddeae90bd134bf8",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": "EXACT_SCALAR_COMBINED_SELECTED_FOR_K11",
+      "id": "K10",
+      "receipt": "artifacts/akm3_k10_matched_economy_20261129/C10_DISPOSITION.json",
+      "scope": "K09 authored connected 34-link 100k 14h normal/stress, exact discrete states, not original V03",
+      "selected": "akm3-k10-matched-economy-v0",
+      "sha256": "c0f28d1b1987edf199570e58bb5a4206984504e37beb9c8a864efea95bea29f0",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": null,
+      "id": "K11",
+      "receipt": "artifacts/akm3_k11_original_preflight_20261130/C10_DISPOSITION.json",
+      "scope": "Actual original-derived weighted research prefix; not original V03 physical closure or release",
+      "selected": "akm3-k11-valley-weighted-rank-v0",
+      "sha256": "4fd4583a9da195fb7e0e7b0215cfa19a2491511e62387f585aaf56660485eb1f",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": "FIRST_ACTUAL_FULL_DAY_WEIGHTED_VALLEY_RESEARCH_ONLY",
+      "id": "K12",
+      "receipt": "artifacts/akm3_k12_valley_full_day_20261130/C10_DISPOSITION.json",
+      "scope": "one connected frozen Valley source-derived weighted model, 0 to 86400 s, exact registered ledger and deterministic replay, not original native product closure",
+      "selected": "akm3-k11-valley-weighted-rank-v0",
+      "sha256": "b801f820b318f99cdab3a86bcc3591954a860363ccc2991f0af660696e4c7a24",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": "HELDOUT_TWO_ACTUAL_FULL_DAYS_FIXED_LAW_RESEARCH_ONLY",
+      "id": "K13",
+      "receipt": "artifacts/akm3_k13_heldout_cities_20261130/C10_DISPOSITION.json",
+      "scope": "Two frozen original-derived connected cities, same K11 physics and K06 service construction, 0 to 86400s and independent suffix replays; new streaming checkpoint format only; not original native V03 product acceptance.",
+      "selected": "akm3-k13-source-weighted-rank-v0",
+      "sha256": "98a0c7c1e5ba09f20712d1a1d7111aa29a8a30b5b3c5cb63dd19f05b0b0eacf0",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "decision": "ORIGINAL_CONTRACT_UNSATISFIED_NO_PRODUCT_PROMOTION",
+      "id": "K14",
+      "receipt": "artifacts/akm3_k14_product_contract_20261130/C10_DISPOSITION.json",
+      "scope": "read-only product-contract evidence review; fixed research candidate is not original native, no repeat of unchanged blocked full matrix, no release authorization",
+      "selected": null,
+      "sha256": "fec6fe062dd0fbc50ddfd729144f5787487c38a2fee800a6d01a06f763e24b56",
+      "status": "BLOCKED_TERMINAL"
+    }
+  ],
+  "pooled": {
+    "bus_noncar_share_of_unsupported": 0.9913217936801146,
+    "cargo": {
+      "active_g": 0,
+      "completed_g": 2998275,
+      "pending_g": 0,
+      "source_g": 3000000,
+      "supported_g": 2998275,
+      "unreleased_g": 0,
+      "unsupported_g": 1725
+    },
+    "carrier_runs_across_scenarios": 2814131,
+    "executed_steps": 810610,
+    "logical_steps": 2073600,
+    "minimum_additional_support_q_for_full_source": 2190832300960000,
+    "mode_totals": {
+      "bus": {
+        "active_q": 0,
+        "completed_chain_q": 2090096880000,
+        "completed_q": 4180193760000,
+        "conditional_completion_fraction": 1.0,
+        "pending_q": 0,
+        "source_completion_fraction": 0.003073671882352941,
+        "source_q": 1360000000000000,
+        "support_fraction": 0.003073671882352941,
+        "supported_q": 4180193760000,
+        "unreleased_q": 0,
+        "unsupported_q": 1355819806240000
+      },
+      "car": {
+        "active_q": 0,
+        "completed_chain_q": 1622493752640000,
+        "completed_q": 3244987505280000,
+        "conditional_completion_fraction": 1.0,
+        "pending_q": 0,
+        "source_completion_fraction": 0.9941750935294118,
+        "source_q": 3264000000000000,
+        "support_fraction": 0.9941750935294118,
+        "supported_q": 3244987505280000,
+        "unreleased_q": 0,
+        "unsupported_q": 19012494720000
+      },
+      "noncar": {
+        "active_q": 0,
+        "completed_chain_q": 0,
+        "completed_q": 0,
+        "conditional_completion_fraction": null,
+        "pending_q": 0,
+        "source_completion_fraction": 0.0,
+        "source_q": 816000000000000,
+        "support_fraction": 0.0,
+        "supported_q": 0,
+        "unreleased_q": 0,
+        "unsupported_q": 816000000000000
+      }
+    },
+    "owner_cohorts_across_scenarios": 1406419,
+    "quanta_per_person": 16000000000,
+    "scope": "sum over three distinct synthetic scenario-days, not a single city or sample population inference",
+    "skipped_steps": 1262990,
+    "total": {
+      "active_q": 0,
+      "completed_chain_q": 1624583849520000,
+      "completed_q": 3249167699040000,
+      "conditional_completion_fraction": 1.0,
+      "pending_q": 0,
+      "source_completion_fraction": 0.5972734740882353,
+      "source_q": 5440000000000000,
+      "support_fraction": 0.5972734740882353,
+      "supported_q": 3249167699040000,
+      "unreleased_q": 0,
+      "unsupported_q": 2190832300960000
+    },
+    "unique_research_days": 3
+  },
+  "original": {
+    "frontier": {
+      "advance_s": 106.591787182,
+      "byte_trace_exceedances": 0,
+      "candidate_vs_old_fraction": "15807743/79793302",
+      "excess_fraction": "1152979/94448066",
+      "excess_rows": 1152979,
+      "failure": {
+        "kind": "Resource",
+        "message": "packet state budget"
+      },
+      "largest_measured_byte_ratio": 0.9677454500810563,
+      "largest_measured_byte_ratio_site": "road_work:entry interval split",
+      "logical_record_limit": 94448066,
+      "old_cell_parts": 79793302,
+      "peak_rss_bytes": 4017897472,
+      "rejected_logical_rows": 95601045,
+      "required_bytes": 4387280957,
+      "retained_s": 25750.0,
+      "rollback_exact": true,
+      "site_limit_bytes": 4533507191,
+      "start_s": 25750,
+      "target_s": 25760,
+      "wall_s": 140.744180273
+    },
+    "full_days": 0,
+    "historical_adaptive_failure": {
+      "all_junction_transfer_calls": 64791,
+      "all_junction_transfer_head_rows": 8091968,
+      "attempt_s": 25780,
+      "byte_guards_exceeded": 0,
+      "checkpoint_sha256": "65017b6f31149ac355609b45bab53510608359568a9f88a6d40729cf52ec183d",
+      "failure": {
+        "kind": "Resource",
+        "message": "packet junction budget"
+      },
+      "first_rejected_iteration": 20001,
+      "guard_source": "crates/metroflow-rust/src/v1_road.rs:4711-4718",
+      "junction_iterations_limit": 20000,
+      "next_measurement": "Per-junction ready-head count, retired heads, new-ready events, receiving/free-space exhaustion, clock steps and sub-ulp progress. Prove structural bound and batch only identical-rate causal spans with exact order/observables; do not remove guard.",
+      "note": "transfer calls are total across junctions, not per-junction iterations. Failed junction id, head count and retirement/future/exhaustion counts not recorded; cannot distinguish genuine event count from non-progress by this receipt alone. No cap change.",
+      "recovered_s": 25760,
+      "start_s": 25760,
+      "status": "BLOCKED_WORK_EVENT_COUNT"
+    },
+    "new_frontier_ticks": 0,
+    "original_active_prefix": {
+      "checkpoint_bytes": 145875782,
+      "checkpoint_sha256": "8ed19951eb37d31916542f6c6735ea0b193d2da5b430a440cb936efa7b054568",
+      "end_s": 25440,
+      "historical_next_blocker_not_resolved": true,
+      "logical_sha256": "97e4203d342d1a85d4a80d0f6ea05ea00a83575245beb147261a83940276be43",
+      "peak_rss_bytes": 782856192,
+      "recovery_exact": true,
+      "start_s": 25320,
+      "step_s": 10,
+      "wall_s": 12.069028433
+    },
+    "original_native_active_prefix_ticks": 12,
+    "original_native_preservice_ticks": 18,
+    "refinements": 0,
+    "release_accepted": false,
+    "required_full_days": 9,
+    "required_refinements": 3,
+    "status": "BLOCKED_UNCHANGED"
+  },
+  "scientific_claims": {
+    "axioms": [
+      {
+        "id": "A1",
+        "limit": "continuous characteristic local; city rank transport is first order",
+        "nodes": [
+          "K03"
+        ],
+        "status": "LOCAL_ONLY"
+      },
+      {
+        "id": "A2",
+        "limit": "cohort mass, not distinct individual population; unsupported modes remain",
+        "nodes": [
+          "K05",
+          "K06",
+          "K07",
+          "K12",
+          "K13"
+        ],
+        "status": "SCOPED"
+      },
+      {
+        "id": "A3",
+        "limit": "finite causal completed passages in authored lab; fixed routes in full days",
+        "nodes": [
+          "K08"
+        ],
+        "status": "LAB_ONLY"
+      },
+      {
+        "id": "A4",
+        "limit": "positive cone and integer rank partitions in registered domains",
+        "nodes": [
+          "K01",
+          "K04",
+          "K05"
+        ],
+        "status": "SCOPED_EXACT"
+      },
+      {
+        "id": "A5",
+        "limit": "pair-only nonclosure and open-network liveness defect",
+        "nodes": [
+          "K01",
+          "K02"
+        ],
+        "status": "PARTIAL_NEGATIVE"
+      },
+      {
+        "id": "A6",
+        "limit": "mechanical and behavioral separation; no calibrated value model",
+        "nodes": [
+          "K03",
+          "K08"
+        ],
+        "status": "LAB_ONLY"
+      },
+      {
+        "id": "A7",
+        "limit": "lagged small lab growth, not integrated with 100k full-day runs",
+        "nodes": [
+          "K08",
+          "K09"
+        ],
+        "status": "LAB_ONLY"
+      }
+    ],
+    "matched_economy": {
+      "allocation_trials": 2,
+      "baseline_requested_alloc_bytes": 1395413624,
+      "combined_requested_alloc_bytes": 979751409,
+      "confirmation": {
+        "baseline": {
+          "simulation_median_s": 0.524396749,
+          "total_median_s": 3.8867495549999997,
+          "window_median_s": 2.0985729969999998
+        },
+        "combined": {
+          "simulation_median_s": 0.4118298330000001,
+          "total_median_s": 3.561457164,
+          "window_median_s": 1.6370450650000001
+        },
+        "simd": {
+          "simulation_median_s": 0.4586369659999999,
+          "total_median_s": 3.73287226,
+          "window_median_s": 1.692276535
+        }
+      },
+      "confirmation_trials": 9,
+      "hot_loop_alloc_realloc_requested_bytes": [
+        300177,
+        8849,
+        52037576
+      ],
+      "main": [
+        {
+          "baseline_total_s": 3.887263873,
+          "baseline_window_s": 2.087886696,
+          "combined_total_s": 3.122320565,
+          "combined_window_s": 1.618858453,
+          "stress": false,
+          "total_speedup": 1.2449919193354833,
+          "window_speedup": 1.2897277659642303
+        },
+        {
+          "baseline_total_s": 3.634663022,
+          "baseline_window_s": 2.127521219,
+          "combined_total_s": 3.850296083,
+          "combined_window_s": 1.640856113,
+          "stress": true,
+          "total_speedup": 0.9439957197182646,
+          "window_speedup": 1.2965921887631109
+        }
+      ],
+      "main_trials": 60,
+      "scope": "same K09 authored 34-link workload; no original native speedup claim",
+      "selected": "combined_scalar_1",
+      "zero_heap_hot_loop": false
+    },
+    "questions": [
+      {
+        "evidence": {
+          "carry_local_gate": true,
+          "carry_network_drained": false,
+          "coupled_network_drained": false,
+          "coupled_ring_gate": true,
+          "ring_aggregates": [
+            {
+              "all_matched": true,
+              "arm": "OrderedAdjacent",
+              "errors": [
+                3.924222340376221e-06,
+                2.5710482042174774e-06,
+                4.771968797672491e-07,
+                3.1395592587188555e-06
+              ]
+            },
+            {
+              "all_matched": true,
+              "arm": "Annealed",
+              "errors": [
+                0.010335283090290685,
+                0.00038497874957388773,
+                0.0013232514493324882,
+                0.020371070694031657
+              ]
+            },
+            {
+              "all_matched": true,
+              "arm": "Local",
+              "errors": [
+                0.010615685833445842,
+                0.0003174720866488396,
+                0.0014331931093556013,
+                0.019267550963376606
+              ],
+              "gate": false
+            },
+            {
+              "all_matched": true,
+              "arm": "Context",
+              "errors": [
+                0.0039017454042802042,
+                5.7598733701880236e-05,
+                0.0005971273937236523,
+                0.004614207887551296
+              ],
+              "gate": true
+            }
+          ]
+        },
+        "id": "Q1",
+        "nodes": [
+          "K01",
+          "K02",
+          "K03"
+        ],
+        "remaining": "general interacting kinetic generator and liveness; no network closure promotion",
+        "status": "PARTIAL_LOCAL_POSITIVE_NETWORK_NEGATIVE"
+      },
+      {
+        "evidence": {
+          "aligned_spatial_exact": true,
+          "carrier_atom_transfers": 8924160,
+          "fv_runs": 36,
+          "network_runs": 60,
+          "original_full_chain_ceiling_q": 0,
+          "original_parent_aware_bus_ceiling_q": 8988060000,
+          "owner_arms": 18,
+          "owner_atom_transfers": 6445260
+        },
+        "id": "Q2",
+        "nodes": [
+          "K04",
+          "K05",
+          "K06",
+          "K07"
+        ],
+        "remaining": "general kinetic/rank bridge, heterogeneous moving junction and continuum convergence",
+        "status": "SCOPED_FIRST_ORDER"
+      },
+      {
+        "evidence": {
+          "recurring_fixed_s": 357.5,
+          "recurring_gain_fraction": 0.593006993006993,
+          "recurring_wide_s": 145.5,
+          "stale_fixed_s": 105.5,
+          "stale_harm_fraction": 0.3791469194312796,
+          "stale_wide_s": 145.5
+        },
+        "id": "Q3",
+        "nodes": [
+          "K08"
+        ],
+        "remaining": "dynamic routing at city scale, behavioral calibration and active topology edit",
+        "status": "SCOPED_CAUSAL_PAIRED"
+      },
+      {
+        "evidence": {
+          "add_remove_completed_legs": 44,
+          "control_completed_legs": 36
+        },
+        "id": "Q4",
+        "nodes": [
+          "K08"
+        ],
+        "remaining": "city-scale feedback and policy checkpoint/restart",
+        "status": "SCOPED_LAGGED_LAB"
+      },
+      {
+        "evidence": {
+          "authored_100k_windows": [
+            {
+              "active_runs": 0,
+              "bridges": [
+                {
+                  "completed_crossing_rank": 147525120,
+                  "completed_crossing_runs": 18578,
+                  "distinct_completed_origin_districts": 8,
+                  "edge": "bridge-01",
+                  "entered_rank": 147525120,
+                  "exited_rank": 147525120,
+                  "gross_cut_upper_rank": 322560000
+                },
+                {
+                  "completed_crossing_rank": 147525120,
+                  "completed_crossing_runs": 18578,
+                  "distinct_completed_origin_districts": 8,
+                  "edge": "bridge-10",
+                  "entered_rank": 147525120,
+                  "exited_rank": 147525120,
+                  "gross_cut_upper_rank": 322560000
+                }
+              ],
+              "completed": 120000,
+              "horizon_end_s": 72000,
+              "horizon_start_s": 21600,
+              "population": 100000,
+              "requested": 120000,
+              "residual": 0,
+              "stress": false
+            },
+            {
+              "active_runs": 4446,
+              "bridges": [
+                {
+                  "completed_crossing_rank": 138516480,
+                  "completed_crossing_runs": 17424,
+                  "distinct_completed_origin_districts": 8,
+                  "edge": "bridge-01",
+                  "entered_rank": 138873600,
+                  "exited_rank": 138582880,
+                  "gross_cut_upper_rank": 276480000
+                },
+                {
+                  "completed_crossing_rank": 138877440,
+                  "completed_crossing_runs": 17474,
+                  "distinct_completed_origin_districts": 8,
+                  "edge": "bridge-10",
+                  "entered_rank": 139158720,
+                  "exited_rank": 138948960,
+                  "gross_cut_upper_rank": 276480000
+                }
+              ],
+              "completed": 113885,
+              "horizon_end_s": 72000,
+              "horizon_start_s": 21600,
+              "population": 100000,
+              "requested": 120000,
+              "residual": 6115,
+              "stress": true
+            }
+          ]
+        },
+        "id": "Q5",
+        "nodes": [
+          "K09",
+          "K10",
+          "K11",
+          "K12",
+          "K13",
+          "K14"
+        ],
+        "remaining": "all-source support, dynamic LUTI at scale, full-day refinement, original native acceptance",
+        "status": "THREE_RESEARCH_DAYS_PRODUCT_BLOCKED"
+      }
+    ],
+    "refinement": {
+      "Coastal": {
+        "coarse": {
+          "bytes": 258902,
+          "canonical_bytes": 140094231,
+          "sha256": "511b593611acc68a52f8290ce4f91a9ac8fdd97d491c91b788693f039f271144",
+          "state_sha256": "306f22bd2e9dcaa9baa40e748ff6df4867f440b46a7ddccdefc36d6b1242d5f5"
+        },
+        "coarse_completed_q": 0,
+        "coarse_only_q": 0,
+        "conditional_time_defined": false,
+        "delta_completed_q": 0,
+        "fine": {
+          "bytes": 270975,
+          "canonical_bytes": 152376029,
+          "sha256": "8e7bc1bdc5fadacc240fbad2508e7f75b34be7859957964b6fa1bfb493eef0a8",
+          "state_sha256": "62a1622fb450a2f7c266a61e822154bb1c292af722fe84851843aa0817d09224"
+        },
+        "fine_completed_q": 0,
+        "fine_only_q": 0,
+        "fine_peak_as_bytes": 1238532096,
+        "fine_peak_rss_bytes": 957960192,
+        "fine_wall_s": 10.555653595,
+        "full_canonical_bytes": 419368412,
+        "full_checkpoint_bytes": 47232682,
+        "full_peak_rss_bytes": 958263296,
+        "full_wall_s": 73.606448363,
+        "matched_completed_legs": 0,
+        "matched_completed_q": 0,
+        "max_abs_delta_s": null,
+        "owners_checked": 407158,
+        "p95_abs_delta_s": null,
+        "scope": "8h matched prefix only; undefined completion-time differences if no completed legs",
+        "weighted_mean_abs_delta_s": null
+      },
+      "River": {
+        "coarse": {
+          "bytes": 10680260,
+          "canonical_bytes": 338446321,
+          "sha256": "37d53310e72ca769b54cc2752a54c3ac05427d6b0685c71f056b8f25133c9417",
+          "state_sha256": "98d10bbeea3f8a229260d938bfe4391f844e444bc781db61143ada0cbca78308"
+        },
+        "coarse_completed_q": 150942411936000,
+        "coarse_only_q": 0,
+        "conditional_time_defined": true,
+        "delta_completed_q": 19429344000,
+        "fine": {
+          "bytes": 11190949,
+          "canonical_bytes": 370397610,
+          "sha256": "d75895c45010e546c51b3dcb8f062be219d06d5f35498bb121320594b6a88cf7",
+          "state_sha256": "4bacfa2b1446c44736d248327f6416d2ac92713ac4cfb31a87f407bf8330cc64"
+        },
+        "fine_completed_q": 150961841280000,
+        "fine_only_q": 19429344000,
+        "fine_peak_as_bytes": 2534707200,
+        "fine_peak_rss_bytes": 2031173632,
+        "fine_wall_s": 33.775620333,
+        "full_canonical_bytes": 846042671,
+        "full_checkpoint_bytes": 98763249,
+        "full_peak_rss_bytes": 2030911488,
+        "full_wall_s": 154.995870842,
+        "matched_completed_legs": 111327,
+        "matched_completed_q": 150942411936000,
+        "max_abs_delta_s": 19.0,
+        "owners_checked": 847041,
+        "p95_abs_delta_s": 1.25,
+        "scope": "8h matched prefix only; undefined completion-time differences if no completed legs",
+        "weighted_mean_abs_delta_s": 0.6207806667600486
+      },
+      "Valley": {
+        "mass_weighted_mean_abs_delta_s": 0.6052734774312302,
+        "matched_completed_leg_records": 20852,
+        "matched_completed_person_equivalent": 9640.216482,
+        "max_abs_completion_time_delta_s": 15.4375,
+        "median_abs_delta_s": 0.5625,
+        "p95_abs_delta_s": 1.25,
+        "scope": "matched completed owner-leg only; censored remainder is not silently matched; no convergence tolerance"
+      },
+      "scope": "8h weighted research prefix only, not full-day convergence or original 10s/5s"
+    }
+  },
+  "migration": {
+    "active_backend": "Rust",
+    "frontend": "Python stdlib read-only",
+    "groups": [
+      {
+        "bytes": 498422,
+        "files": 74,
+        "language": "Python",
+        "newline_count": 9465,
+        "role": "archived_independent_oracle"
+      },
+      {
+        "bytes": 1378183,
+        "files": 183,
+        "language": "Python",
+        "newline_count": 30592,
+        "role": "historical_tool_or_oracle_needs_consumer_review"
+      },
+      {
+        "bytes": 15812,
+        "files": 3,
+        "language": "Python",
+        "newline_count": 264,
+        "role": "isolated_frontend"
+      },
+      {
+        "bytes": 17593,
+        "files": 3,
+        "language": "Python",
+        "newline_count": 380,
+        "role": "legacy_cli_adapter_with_oracle"
+      },
+      {
+        "bytes": 3722257,
+        "files": 249,
+        "language": "Python",
+        "newline_count": 92315,
+        "role": "legacy_science_or_support_not_certified_ported"
+      },
+      {
+        "bytes": 141301,
+        "files": 13,
+        "language": "Python",
+        "newline_count": 3787,
+        "role": "legacy_ui_needs_consumer_review"
+      },
+      {
+        "bytes": 21408,
+        "files": 1,
+        "language": "Python",
+        "newline_count": 388,
+        "role": "receipt_presentation"
+      },
+      {
+        "bytes": 2246277,
+        "files": 327,
+        "language": "Python",
+        "newline_count": 57629,
+        "role": "reference_or_regression_test"
+      },
+      {
+        "bytes": 9367,
+        "files": 1,
+        "language": "Rust",
+        "newline_count": 321,
+        "role": "historical_tool_or_oracle_needs_consumer_review"
+      },
+      {
+        "bytes": 2808809,
+        "files": 159,
+        "language": "Rust",
+        "newline_count": 69521,
+        "role": "rust_source"
+      }
+    ],
+    "inventory_scope": "tracked C01 source snapshot, not function parity or port percentage",
+    "inventory_snapshot_sha256": "92b8bbe24557bfe7754eff7bbd7c36875772a03663bb6f92696cddbca1e27c30",
+    "legacy_full_port": false,
+    "residual_consumer_families": [
+      "src/metroflow/v1 and native_cli legacy adapters",
+      "src/metroflow/city,terrain_city,map geometry",
+      "src/metroflow/active_suffix,traffic,flow,pure_traffic kinetic/reference",
+      "src/metroflow/demand,routing,learning,landuse,sim legacy behavior",
+      "tools/run_v1_acceptance.py and run_v1_local_acceptance.py historical acceptance",
+      "src/metroflow/benchmarks and metrics, legacy UI/viz"
+    ],
+    "source_file_inventory": "artifacts/akm3_k15_terminal_synthesis_20261130/C01_inventory.json"
+  },
+  "remaining_decisions": [
+    "Original exact lineage: differentiated order-preserving packet row reduction and measured same-physics recovery, no guard relaxation.",
+    "Separate product proposal for weighted rank: support gaps, scale causal routing/LUTI, active-window/full-day refinement, explicit model approval.",
+    "Scientific kinetic-to-rank bridge and network liveness: preserve K02/K03 negative witnesses."
+  ],
+  "no_new_epoch": true,
+  "automatic_next": false,
+  "next_node": null
+}

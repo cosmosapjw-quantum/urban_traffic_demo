@@ -1,0 +1,232 @@
+{
+  "schema": "metroflow_qim_economy_plan_v1",
+  "source_revision": "c7737a13fe6e3a6a6114b72783d4e954ea769286+patch:22dee8b3d961d8c7781119481477dbb6d5bd5f842412e350cc92852d07d9297b",
+  "output_root": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/paired_final_runs",
+  "runs": [
+    {
+      "id": "clone_1",
+      "executable": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/bin_c07/metroflow-qim-run",
+      "executable_sha256": "c304515ccbffd80239670afb349aa81dab3b5ee959eac05eb189136d89b9c004",
+      "args": [
+        "--resume",
+        "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+        "32400",
+        "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+        "{out}/report.json"
+      ],
+      "env": {
+        "METROFLOW_QIM_PREVIEW_STORAGE": "clone"
+      },
+      "pins": [
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+          "sha256": "7267eb4cadc37294ad8790235872c4d411a2119698aa49cf096af84efd8d0513"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+          "sha256": "aed3a25bbc18625c2313b44583c83a153267a529ec5b7f257525ced3a0ad7167"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+          "sha256": "bd3dd93f0a10ecf7d569e2cb69d5e24d1ab140601dc06d0bbce0e589ea262d09"
+        }
+      ],
+      "time_limit_s": 7200,
+      "address_limit_bytes": 8589934592
+    },
+    {
+      "id": "reuse_1",
+      "executable": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/bin_c07/metroflow-qim-run",
+      "executable_sha256": "c304515ccbffd80239670afb349aa81dab3b5ee959eac05eb189136d89b9c004",
+      "args": [
+        "--resume",
+        "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+        "32400",
+        "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+        "{out}/report.json"
+      ],
+      "env": {
+        "METROFLOW_QIM_PREVIEW_STORAGE": "reuse"
+      },
+      "pins": [
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+          "sha256": "7267eb4cadc37294ad8790235872c4d411a2119698aa49cf096af84efd8d0513"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+          "sha256": "aed3a25bbc18625c2313b44583c83a153267a529ec5b7f257525ced3a0ad7167"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+          "sha256": "bd3dd93f0a10ecf7d569e2cb69d5e24d1ab140601dc06d0bbce0e589ea262d09"
+        }
+      ],
+      "time_limit_s": 7200,
+      "address_limit_bytes": 8589934592
+    },
+    {
+      "id": "reuse_2",
+      "executable": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/bin_c07/metroflow-qim-run",
+      "executable_sha256": "c304515ccbffd80239670afb349aa81dab3b5ee959eac05eb189136d89b9c004",
+      "args": [
+        "--resume",
+        "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+        "32400",
+        "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+        "{out}/report.json"
+      ],
+      "env": {
+        "METROFLOW_QIM_PREVIEW_STORAGE": "reuse"
+      },
+      "pins": [
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+          "sha256": "7267eb4cadc37294ad8790235872c4d411a2119698aa49cf096af84efd8d0513"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+          "sha256": "aed3a25bbc18625c2313b44583c83a153267a529ec5b7f257525ced3a0ad7167"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+          "sha256": "bd3dd93f0a10ecf7d569e2cb69d5e24d1ab140601dc06d0bbce0e589ea262d09"
+        }
+      ],
+      "time_limit_s": 7200,
+      "address_limit_bytes": 8589934592
+    },
+    {
+      "id": "clone_2",
+      "executable": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/bin_c07/metroflow-qim-run",
+      "executable_sha256": "c304515ccbffd80239670afb349aa81dab3b5ee959eac05eb189136d89b9c004",
+      "args": [
+        "--resume",
+        "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+        "32400",
+        "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+        "{out}/report.json"
+      ],
+      "env": {
+        "METROFLOW_QIM_PREVIEW_STORAGE": "clone"
+      },
+      "pins": [
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+          "sha256": "7267eb4cadc37294ad8790235872c4d411a2119698aa49cf096af84efd8d0513"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+          "sha256": "aed3a25bbc18625c2313b44583c83a153267a529ec5b7f257525ced3a0ad7167"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+          "sha256": "bd3dd93f0a10ecf7d569e2cb69d5e24d1ab140601dc06d0bbce0e589ea262d09"
+        }
+      ],
+      "time_limit_s": 7200,
+      "address_limit_bytes": 8589934592
+    },
+    {
+      "id": "clone_3",
+      "executable": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/bin_c07/metroflow-qim-run",
+      "executable_sha256": "c304515ccbffd80239670afb349aa81dab3b5ee959eac05eb189136d89b9c004",
+      "args": [
+        "--resume",
+        "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+        "32400",
+        "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+        "{out}/report.json"
+      ],
+      "env": {
+        "METROFLOW_QIM_PREVIEW_STORAGE": "clone"
+      },
+      "pins": [
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+          "sha256": "7267eb4cadc37294ad8790235872c4d411a2119698aa49cf096af84efd8d0513"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+          "sha256": "aed3a25bbc18625c2313b44583c83a153267a529ec5b7f257525ced3a0ad7167"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+          "sha256": "bd3dd93f0a10ecf7d569e2cb69d5e24d1ab140601dc06d0bbce0e589ea262d09"
+        }
+      ],
+      "time_limit_s": 7200,
+      "address_limit_bytes": 8589934592
+    },
+    {
+      "id": "reuse_3",
+      "executable": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/bin_c07/metroflow-qim-run",
+      "executable_sha256": "c304515ccbffd80239670afb349aa81dab3b5ee959eac05eb189136d89b9c004",
+      "args": [
+        "--resume",
+        "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+        "32400",
+        "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+        "{out}/report.json"
+      ],
+      "env": {
+        "METROFLOW_QIM_PREVIEW_STORAGE": "reuse"
+      },
+      "pins": [
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+          "sha256": "7267eb4cadc37294ad8790235872c4d411a2119698aa49cf096af84efd8d0513"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+          "sha256": "aed3a25bbc18625c2313b44583c83a153267a529ec5b7f257525ced3a0ad7167"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+          "sha256": "bd3dd93f0a10ecf7d569e2cb69d5e24d1ab140601dc06d0bbce0e589ea262d09"
+        }
+      ],
+      "time_limit_s": 7200,
+      "address_limit_bytes": 8589934592
+    },
+    {
+      "id": "parallel_4",
+      "executable": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/bin_c07/metroflow-qim-run",
+      "executable_sha256": "c304515ccbffd80239670afb349aa81dab3b5ee959eac05eb189136d89b9c004",
+      "args": [
+        "--resume",
+        "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+        "32400",
+        "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;mm=/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+        "{out}/report.json"
+      ],
+      "env": {
+        "METROFLOW_QIM_PREVIEW_STORAGE": "parallel",
+        "RAYON_NUM_THREADS": "4"
+      },
+      "pins": [
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/manifest.json",
+          "sha256": "7267eb4cadc37294ad8790235872c4d411a2119698aa49cf096af84efd8d0513"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_gridrank_raw_20261204/checkpoint/pareto_16/balanced/mm.json",
+          "sha256": "aed3a25bbc18625c2313b44583c83a153267a529ec5b7f257525ced3a0ad7167"
+        },
+        {
+          "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/checkpoint_v6/state.bin",
+          "sha256": "bd3dd93f0a10ecf7d569e2cb69d5e24d1ab140601dc06d0bbce0e589ea262d09"
+        }
+      ],
+      "time_limit_s": 7200,
+      "address_limit_bytes": 8589934592
+    }
+  ]
+}

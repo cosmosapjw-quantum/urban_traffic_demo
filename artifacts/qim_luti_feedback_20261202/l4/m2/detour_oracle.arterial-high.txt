@@ -1,0 +1,4 @@
+schema qim_multimodal_input_v1+bus_detour closures [0, 1]
+art-01-f leg 26 cells 60 detour m 12030.2 scheduled m 427.4 inner True prev junction True next junction True avoids closed True
+art-01-b leg 2 cells 60 detour m 12030.2 scheduled m 427.4 inner True prev junction True next junction True avoids closed True
+violations 0

@@ -1,0 +1,45 @@
+{
+  "scope": "candidate not accepted; row pass at road proposal; capture failed",
+  "row": {
+    "after_packets": 169959,
+    "after_rows": 8020022,
+    "base_charge": 4019154915,
+    "before_packets": 1648696,
+    "before_rows": 95601045,
+    "candidate_s": 25760.0,
+    "entry_mass_delay_veh_s": 2.604964451305414,
+    "events_before_remap": 42767589,
+    "groups": 93889,
+    "max_birth_residual": 5.684341886080802E-14,
+    "max_entry_span_s": 10.0,
+    "max_group_mass": 0.019999768712805215,
+    "max_mass_residual": 3.469446951953614E-18,
+    "new_retained_charge": 79862610,
+    "phase_storage_limit": 4533507191,
+    "record_limit": 94448066,
+    "scope": "approximate resident closure before original validation, not accepted-state receipt",
+    "start_s": 25750.0
+  },
+  "capture": {
+    "calls": 1,
+    "exceeded": 1,
+    "limit_at_max": 6442450944,
+    "live_at_max": 3545610785,
+    "max_ratio": 1.026913042490681,
+    "max_required": 6615836900,
+    "terms_at_max": {
+      "call_binding": 82704900,
+      "event_charge": 1318887944,
+      "events": 728188048,
+      "fixed_base": 570490141,
+      "journey": 471320160,
+      "road": 1030363492,
+      "road_3max_without_credit": 3091090476,
+      "validation_scratch": 329935496,
+      "verified_future_capture_arc_credit": 108527637
+    }
+  },
+  "status": "BLOCKED",
+  "time_s": 25750.0,
+  "rollback": "498f194729a2aeacb78927c2011338b50c79333d0596bf4355342ae1c792ec8c"
+}

@@ -1,0 +1,611 @@
+2026-11-29 c98f290 S10 Seal terminal AKM reproducibility and preservation handoff
+2026-11-29 2b1d21e S09 Close finite AKM research DAG with scoped synthesis and no candidate
+2026-11-29 0d2f762 S08 Independently validate finite witness, owner contrasts and native regression
+2026-11-29 53265b9 S07 Present terminal scientific evidence through read-only Python frontend
+2026-11-29 9b5eb03 S06 Execute native Q1-Q5 terminal synthesis without promotion
+2026-11-29 9490a3b S05 Derive and recompute lagged LUTI factorial stock and activity contrasts
+2026-11-29 371ae41 S04 Recompute paired routing harms and gains from nine native owner receipts
+2026-11-29 54ca05d S03 Test marked-flux identifiability against reused Rust kinetic kernel
+2026-11-29 7fc3e88 S02 Derive marked transport identifiability and intervention contrasts
+2026-11-29 7ffce64 S01 Lock terminal D13 scope and source identities
+2026-11-28 5a4dcde S10 Seal reproducible D11 decision and preservation handoff
+2026-11-28 bdadb83 S09 Close D11 with no candidate, stop D12 and open terminal D13 synthesis
+2026-11-28 3e4b49d S08 Independently verify decision arithmetic, scope and backend regression
+2026-11-28 6b057dc S07 Present D11 native decision through Python without simulated clock or fallback
+2026-11-28 e1c7e28 S06 Execute reproducible native D11 decision matrix without cross-scope compensation
+2026-11-28 a195cd9 S05 Recompute D service deficit and nonvanishing cohort error from pinned receipts
+2026-11-28 9161ea1 S04 Recompute A refinement and matched B receiving diagnostics in Rust
+2026-11-28 6a64894 S03 Implement fail-closed noncompensatory candidate gate with behavior test
+2026-11-28 f1e5784 S02 Derive noncompensatory feasibility and conditional service and delay bounds
+2026-11-28 82aa0a7 S01 Bind D11 to AKM authority and immutable predecessor evidence
+2026-11-28 a0a8b2d S10 Close D09 final attempt, block dependent holdout and open candidate decision
+2026-11-28 385a5a8 S09 Audit finite-cohort city evidence and nonvanishing synchronization error
+2026-11-28 b63cce1 S08 Preserve Rust-first cohort frontend and explicit original service limits
+2026-11-28 94f6551 S07 Execute actual continuation toward 24h and independently recover city state
+2026-11-28 fe00618 S06 Execute matched original-city prefix with finite gated fluid cohorts
+2026-11-28 22d7655 S05 Run actual service fixture and same-identity partial checkpoint replay
+2026-11-28 e7a4fbb S04 Bind finite cohort progress and waiting stock to distinct native wire
+2026-11-28 90acc4a S03 Implement sealed mean-characteristic cohorts with finite quota drainage
+2026-11-28 d85fc3c S02 Derive finite local drainage and explicit sealed-batch synchronization error
+2026-11-28 2b9feb5 S01 Lock final D09 finite cohort closure and original city gates
+2026-11-28 786a3fd S10 Close D09 attempt one as blocked and preserve final-attempt gate
+2026-11-28 29becb6 S09 Audit actual failed city pilot, support ceilings and conserved tail representation
+2026-11-28 8e77381 S08 Expose Rust pilot and support frontend; classify failed step and positive tail census
+2026-11-28 fd8d639 S07 Compare matched AM owner state and recover both actual blocked city checkpoints
+2026-11-28 7e0b8f7 S06 Execute bounded fresh original-city pilot toward 24h with committed-state evidence
+2026-11-28 513fb3d S05 Validate pilot fixture, native interface compatibility and partial checkpoint replay
+2026-11-28 18b2f96 S04 Reuse guarded native delay calendar and receipt buckets in distinct AKM pilot identity
+2026-11-28 b8c20a7 S03 Measure structural support ceiling using actual original native calendar and admission
+2026-11-28 3e1077a S02 Derive structural completion ceiling and clock-cell observer quotient
+2026-11-28 7aa720e S01 Preregister original 100k D09 pilot and fixed resource/support gates
+2026-11-28 d8cff71 S10 Close scoped D08 lagged LUTI and lock Rust-first execution architecture
+2026-11-28 a30e987 S09 Audit actual lagged stock, native reuse and frontend boundary; preserve explicit oracle test
+2026-11-28 ffc1969 S08 Restore native-first manifest and city entrypoints with lazy Python reference facade
+2026-11-28 2a60b4d S07 Verify D08 slow-boundary replay and old D07 wire; correct native city receipt identity
+2026-11-28 b99c793 S06 Reconnect original Rust atlas and next-city calendar preparation in native executable
+2026-11-28 9076b66 S05 Execute native lagged accessibility growth and frozen versus endogenous demand epochs
+2026-11-28 0fcbc98 S04 Connect existing native M04 stock and completed accessibility to D07 demand
+2026-11-28 3138e2d S03 Reuse D07 native transport with explicit endogenous birth registry
+2026-11-28 02e1094 S02 Derive lagged stock conservation and demand exposure identities
+2026-11-28 e96e631 S01 Lock D08 scope and audit historical Rust runtime ownership
+2026-11-28 4c07fec S10 Close scoped D07 causal infrastructure node and open distinct D08 D09
+2026-11-28 822fa2d S09 Independently verify causal route and physical passage journals and paired distributional effects
+2026-11-28 9d40920 S08 Expose causal graph and reroute receipts through read-only Python frontend
+2026-11-28 0e14e33 S07 Verify actual partial-state replay and reject incompatible/future checkpoint controls
+2026-11-28 9c05e0f S06 Execute matched dynamic bridge bypass and ready-reroute experiment matrix
+2026-11-28 ea2b0ec S05 Couple actual completed link reports, delayed legal choices and ready-boundary suffix
+2026-11-28 5bae442 S04 Integrate D05 reserved interface and positive characteristic into finite network
+2026-11-28 4f33450 S03 Implement installed graph transaction with immutable live commitment ownership
+2026-11-28 c3bc1f4 S02 Derive fixed-choice sensitivity and delayed route response stability bounds
+2026-11-28 d6b1640 S01 Preregister D07 causal routing and paired infrastructure intervention
+2026-11-28 926cd15 S10 Close D05 final scoped selection and preserve Rust Python architecture and V1 gate
+2026-11-28 57bf01e S09 Independently audit final D05 candidate decision and actual interface recoveries
+2026-11-28 1a0351b S08 Add read-only Python frontend adapter preserving Rust research receipt identities
+2026-11-28 63b307b S07 Validate competing merge, exact slack, and partial entry and exit recovery
+2026-11-28 ae203f8 S06 Compare matched archived city congestion at seven observation boundaries
+2026-11-28 c1357c4 S05 Run factorial flux and joint spatial temporal diamond refinement
+2026-11-28 c677fdf S04 Couple reserved two-sided interface to original owner and distinct checkpoint wire
+2026-11-28 c24e213 S03 Implement bounded crossing increment with no carry of unused quota
+2026-11-28 e74d1d1 S02 Derive conservative two-sided interface occupancy and finite-slack bound
+2026-11-28 f900b71 S01 Lock final D05 comparison and Rust backend scope
+2026-11-28 d0f0239 S10 Seal first D05 attempt, retain negative convergence evidence and final bounded next route
+2026-11-28 a8678f2 S09 Verify active-track replay and classify D05 convergence and atomic quota counterexample
+2026-11-28 9f4127d S08 Test atomic service quota obstruction and matched no-bus original-city projection
+2026-11-28 976c1d1 S07 Execute same-manifest service hybrid fixture and independent restart/negative controls
+2026-11-28 ed01615 S06 Implement optional whole scheduled-vehicle mean-characteristic hybrid with independent wire
+2026-11-28 48498db S05 Record matched archived B peak-window mesh 1200 600 300 experiments
+2026-11-28 9f8b78e S04 Run full-day A policy refinement and matched overload completion curves
+2026-11-28 2bd11e7 S03 Add opt-in selective kinetic flux and one-pass feasible residual donor allocation
+2026-11-28 7f9b3d1 S02 Derive bounded residual allocation and positive finite characteristic service distance
+2026-11-28 dc0d21a S01 Preregister D05 paired closure and refinement matrix against AKM authority
+2026-11-28 8d111a0 S10 Update finite AKM research DAG and seal D04 D06 scoped evidence without V1 gate change
+2026-11-28 605fb27 S09 Independently verify sharp moment envelope, owner receipts, missed connection and recovery controls
+2026-11-28 891c489 S08 Execute preregistered original-owner AKM fixture and Valley migration horizon ladder
+2026-11-28 4221505 S07 Bind sparse AKM transport to original journey and service transactions and independent checkpoint wire
+2026-11-28 2ba8a2b S06 Evolve bounded sparse AKM route-position moments with conservative count and metre supply
+2026-11-28 eeb7ded S05 Add native sparse kinetic support projection with conserved route and birth ownership
+2026-11-28 90a4e9e S04 Run ballistic, active pulse, FIFO-order and multiclass supply discriminators
+2026-11-28 5711f37 S03 Implement realizable velocity-selective flux diagnostic with red-green proof
+2026-11-28 a73b32b S02 Derive spatial residence dispersion and sharp positive velocity flux closure
+2026-11-28 eb23923 S01 Lock AKM D04 and D06 bounded experiments against historical scientific intent
+2026-11-28 c5a57b3 C10 Establish finite AKM research SSOT, watchdog, verified receipts and unchanged V1 gates
+2026-11-28 d2edb3e C09 Independently compare microscopic event paths and mesoscopic kinetic moments
+2026-11-28 bb0484b C08 Run bounded active network lab with delayed policy replay and independent oracle
+2026-11-28 859e11f C07 Reuse finite-storage projected city queue with causal active mobility
+2026-11-28 6160f28 C06 Couple kinetic measures to bounded simultaneous multiclass network flux
+2026-11-28 32762b3 C01-C05 Implement positive local kinetic map and exact mean mobility in Rust
+2026-11-28 4bd91ee R01-R10 Recover original active kinetic design and derive realizable bounded transport bridge
+2026-11-28 f3e13c2 S10 Update V03 readiness and bind adaptive rank and exact restart evidence
+2026-11-28 c99f664 S09 Verify recovered adaptive city frontiers and exact wire and scatter parity
+2026-11-28 23a2987 S08 Verify native semantic campaign binding and warmed rank kernels
+2026-11-28 25da9cf S07 Replace large single-offset rank sorts by stable bounded scatter
+2026-11-28 ed35aa6 S06 Add native canonical logical digest and exhaustive adaptive rank verification
+2026-11-28 df40dfb S05 Add explicit MFWHOLE4 dictionary and ordinal reference wire
+2026-11-28 1ff25f1 S04 Bind adaptive rank to native engine and explicit identity migration
+2026-11-28 c6f8f2e S03 Implement minimal-bin causal delay partition and correct prefix bound diagnostic
+2026-11-28 c489614 S02 Derive causal marked transport cost and optimal adaptive partition
+2026-11-28 a702bc6 S01 Bind causal adaptive rank research to original scientific contract
+2026-11-28 3ed80b2 S10 Update V03 readiness and Rust scoped coverage, bind final research evidence
+2026-11-28 25dde18 S09 Verify progressive city runs, native phase and campaign evidence
+2026-11-28 b21849a S08 Independently verify marked refinement and code sharing; expose logical cap census
+2026-11-28 6f5f229 S07 Require independent native campaign recovery and add matched prefix diagnostic
+2026-11-28 0693475 S06 Port graph deletion drain review to native physical state
+2026-11-28 ce6faff S05 Share verified dictionary ordinal streams across adjacent intervals and restart
+2026-11-28 8afa5c4 S04 Couple opt-in causal en-route policy to actual ready FIFO head in native phase
+2026-11-28 9d215f9 S03 Emit receiving dictionaries directly from two identical ordered reductions
+2026-11-28 0d1c18d S02 Derive marked interval transport and direct exact dictionary emission
+2026-11-28 55cf6c7 S01 Bind direct receiving and Rust completion research to historical contract
+2026-11-28 615c728 S10 Bind original receiving blocker and recovered delay continuation to PLAN 1.1.52
+2026-11-28 fbb1545 S09 Track actual filtered key growth and validate exact source representation
+2026-11-28 590c437 S08 Verify dictionary and clock-scatter integration, legacy replay and warmed allocation
+2026-11-28 8d418d4 S07 Stable bounded clock scatter eliminates sorting for ordered generations
+2026-11-28 50f2b3e S06 Preserve rank remainder keys and dictionary codes and compact candidate payloads
+2026-11-28 1ce18f5 S05 Integrate exact dictionary packet decoding, observation, ownership and legacy wire
+2026-11-28 036b49d S04 Implement exact bounded bit-pair dictionary after real wire census
+2026-11-28 5f5a626 S03 Separate source-only admission from later guarded receiving workspace
+2026-11-28 660a9f4 S02 Derive marked rank restriction and bit-preserving payload factorization
+2026-11-28 6e67b9c S01 Bind marked payload research to source and historical contract
+2026-11-27 d73a75a S10 Publish PLAN 1.1.51 with recovered original frontier and delay state evidence
+2026-11-27 5fcc5f3 S09 Verify progressive delay calendar and exact original recovery evidence
+2026-11-27 c4853d2 S08 Verify native replay and multi-law delay fixture plus allocation-free cell kernel
+2026-11-27 9528587 S07 Integrate persistent entry and protected egress calendars under typed identity
+2026-11-27 a0f3fbf S06 Implement sparse persistent clock partition merge with protected observers
+2026-11-27 ff3a677 S05 Add immutable homogeneous clock partitions and shared block lifecycle
+2026-11-27 de3848f S04 Record recovered original 25750 and batch exact compact road wire
+2026-11-27 da13d72 S03 Replace large validation sort by stable bounded counting partition
+2026-11-27 abd29ed S02 Derive protected finite delay transport and sparse calendar realization
+2026-11-27 ffac2e7 S01 Bind delay state research to immutable original contract
+2026-11-27 3e5b8be S10 Update PLAN readiness and bind entry research and original guard evidence
+2026-11-27 988974e S09 Recover progressive entry-quotient runs and preserve exact-source timeout
+2026-11-27 f97f7e5 S08 Verify entry and original fixture replay plus allocation-free warmed access kernel
+2026-11-27 0f5ed55 S07 Bind service validation scratch to real observer support and adaptive exact sum
+2026-11-27 5f00c01 S06 Integrate bounded entry projection and periodic cross-generation closure under separate identity
+2026-11-27 23ae540 S05 Compact pending entry measures across generations with charged reference scratch
+2026-11-27 aa04c59 S04 Implement bounded per-proposal entry clock projection with red-green test
+2026-11-27 78467af S03 Fix postroad duplicate immutable payload charge with live Arc evidence
+2026-11-27 21d9e56 S02 Prove marked source-clock quotient and finite-memory boundary evolution
+2026-11-27 b3b8652 S01 Bind entry quotient study to original physics and verified frontier
+2026-11-27 1c89e0b S10 Publish observer research receipt and PLAN 1.1.49 without original gate promotion
+2026-11-27 6846514 S09 Recover actual 60 180 600 second observer continuations and preserve original failures
+2026-11-27 9fa8bd9 S08 Validate native integration, exact legacy replay and zero-heap observer kernels
+2026-11-27 655ada5 S07 Project outlet law products directly into protected retirement buckets
+2026-11-27 ecb8414 S06 Integrate transactional preappend receipt streaming with explicit migration
+2026-11-27 df4fd1b S05 Implement allocation-free positive receipt moment accumulator
+2026-11-27 c22f69a S04 Stream per-leg stage sums without sorting on bounded dense path
+2026-11-27 27e62a8 S03 Restrict service egress validation to its actual observer support
+2026-11-27 0643878 S02 Derive observable retirement pushforward and streaming moment closure
+2026-11-27 f06bea7 S01 Bind streaming observer research to original V03 contract and source
+2026-11-27 249b4f9 S10 Verify regenerated PLAN views under strict exit checking
+2026-11-27 a80ccef S10 Bind observable quotient results to V03 readiness and PLAN 1.1.48
+2026-11-27 5e2c594 S09 Run matched Valley schedule quotient and progressive 60 120 300 second checkpoints
+2026-11-27 4ed67ff S08 verify warmed zero-allocation kernel and fixture replay
+2026-11-27 9cc8cb0 S07 Add schedule-aware private-receipt closure as distinct research identity
+2026-11-27 7ce5c06 S06 Integrate reusable bucket sweep and actual allocation probe
+2026-11-27 2973502 S05 Implement bounded observable-clock buckets with sorted reference fallback
+2026-11-27 dc25e39 S04 Implement fixed inline exact expansion with explicit overflow
+2026-11-27 45be29f S03 Skip unobservable private and tolerance-covered eligibility queries
+2026-11-27 e6bdfff S02 Prove mixed-dwell observable-clock quotient and lazy release bound
+2026-11-27 bf8e48f S01 Bind observable-bucket study to original physics and V03 frontier
+2026-11-27 c854e4d S10 Record receipt closure readiness, scoped theory, and verified native evidence
+2026-11-27 7dfea08 S09 Verify matched observables and exact batched journey wire with zero-heap probe
+2026-11-27 0e329b7 S08 Recover matched receipt-grid trial and measure actual history reduction
+2026-11-27 2ab1083 S07 Quotient immature receipts by verified first eligible tick and preserve moments
+2026-11-27 c5ec481 S06 Group exact-clock outlet measures before egress law convolution
+2026-11-27 54ae203 S05 Measure actual mature receipt closure against matched congested baseline
+2026-11-27 aa1694a S04 Integrate fixed-dwell receipt closure in transactional native journey and identity
+2026-11-27 b7d6611 S03 Implement bounded mature receipt centroid with exact immature clocks
+2026-11-27 a999f30 S02 Derive future-dwell sufficient statistic and finite-memory receipt closure
+2026-11-27 27c6be6 S01 Identify completion receipt owner as new dominant structural bottleneck
+2026-11-27 bc88cbe S10 Record causal-rank readiness, original gates and integrated research receipt
+2026-11-27 b351f9b S09 Verify extended causal-rank execution, observable error and reusable workspace
+2026-11-27 9142cff S08 Recover 900-second causal-rank horizons and record ready-stock negative result
+2026-11-27 d90017b S07 Integrate opt-in mass-and-clock-bounded ready remap with zero-heap moment kernel
+2026-11-27 1753d2a S06 Construct bounded ready-stock rank coalescence and preserve manifest bytes
+2026-11-27 79f4bdf S05 Measure rank-1 and rank-4 on matched original nonzero demand horizons
+2026-11-27 4427931 S04 Integrate causal rank projection directly into receiving carriers with separate identity
+2026-11-27 6256d01 S03 Implement conservative all-atom rank projection with bounded exact-size output
+2026-11-27 5138bd6 S02 Derive causal marked projection and sharp FIFO prefix supply error bracket
+2026-11-27 cc5ea45 S01 Bind original intent and identify exact-fallback row amplification
+2026-11-27 8da61e9 S10 Update readiness, original and research identities, and integrated research receipt
+2026-11-27 518e0f9 S09 Compress exact event payload bits and verify zero-heap random access and loaded parity
+2026-11-27 a1c41bb S08 Escalate marked time-bin experiments through nonzero-demand horizons
+2026-11-27 4dd4fc7 S07 Compare bounded time-bin closures on original nonzero-demand source at 60 and 180 seconds
+2026-11-27 7c666ca S06 Implement separate bounded marked time-bin closure with explicit model migration and replay
+2026-11-27 8091a3f S05 Derive conservative marked time-bin measure closure and cardinality/error bounds
+2026-11-27 1c567c0 S04 Measure exact packed receiving carrier at original loaded congestion boundary
+2026-11-27 582f149 S03 Integrate packed rank blocks into exact native receiving preflight and indexed consumers
+2026-11-27 56a0e01 S02 Implement exact adaptive frame-of-reference rank blocks
+2026-11-27 d01a7c6 S01 Bind deep-research surgical revision to original traffic contract and trace
+2026-11-27 2eaafa0 S10 Update original V03 readiness, Rust census and marked owner research receipt
+2026-11-27 ba322ec S09 Bound phase expansion decoding and inline native validation sums
+2026-11-27 cbab731 S08 Measure nonzero-demand progressive horizons and verify next install blocker closure
+2026-11-27 63cc5d8 S07 Bound install alias charges and measure preallocated marked network
+2026-11-27 154fb07 S06 Implement conservative marked FIFO diverge and run progressive frozen-graph projections
+2026-11-27 2a1227c S05 Derive marked FIFO prefix, spillback, birth-residence and finite fragmentation bounds
+2026-11-27 7c89237 S04 Separate completed road owners from event-run decode working reserve
+2026-11-27 4045e6a S03 Reuse pointer-proved road pair charge at joint finish and checkpointability
+2026-11-27 b80d31f S02 Derive immutable road-pair charge bound and preserve red regression
+2026-11-27 6c840ff S01 Bind marked-flow research and prior exact checkpointability failure
+2026-11-27 6b47e8c S10 Verify event owner alias lifetime and close integrated readiness census
+2026-11-27 ea150ef S09 Bound per-head reductions by actual registered successor support and extend original matrix prefixes
+2026-11-27 78ea8a6 S08 Remove bounded hot scratch allocations and measure isolated zero-allocation kernels
+2026-11-27 832f240 S07 Bind all committed outlet ticks to a restartable causal observation window
+2026-11-27 537f1b8 S06 Test source-phase streaming scratch envelope on exact loaded tick
+2026-11-27 7c6e85a S05 Derive and execute monotone causal finite-storage link closure as shadow
+2026-11-27 8fe1a9c S04 Verify restart-qualified frontier and isolate next tick preflight
+2026-11-27 3937868 S03 Implement native sequential restart owner accounting; keep strict validation
+2026-11-27 cbce30e S02 Reproduce actual restart refusal and derive sequential owner admission
+2026-11-27 57c3b77 S01 Bind original motivation and ten-stage causal restart research
+2026-11-27 e29e2ca C10 Record computed versus recoverable V03 frontier and Rust census
+2026-11-27 45e7a5d C09 Verify canonical variant CLI replay and isolate strict checkpoint reload blocker
+2026-11-27 716ccb1 C08 Measure strict boundary clearance and compare optimized loaded tick
+2026-11-27 2967ac3 C07 Reuse exact per-event head masses and class midpoint marks; keep Rayon parity
+2026-11-27 01a1ed3 C06 Bind explicit car route variants to canonical journey and actual ready-head transaction
+2026-11-27 1235824 C04 Verify loaded event-run wire roundtrip; preserve baseline strict transfer refusal
+2026-11-27 c65f250 C05 Consume road outlets directly for service and journey; avoid sink copies
+2026-11-27 257529e C03 Encode exact service-event source/time runs in versioned native whole checkpoint
+2026-11-27 154c12f C02 Recover actual 25720 checkpoint and bind physical identity
+2026-11-27 dcc788d C01 Bind V03 event-owner continuation and original research scope
+2026-11-27 f299508 C10 Record parallel research and Rust conversion census with strict boundary evidence
+2026-11-27 f72552a C09 Complete scoped original blocker derivation and strict compact continuation through 25710
+2026-11-27 91f7e45 C08 Add checked road-owner boundary suffix transition with physical fixture
+2026-11-27 80792f8 C07 Preserve extended-real causal costs and closed-link phase checkpoint semantics
+2026-11-27 f92f1c0 C06 Derive compact decoder owner and streaming validation lifetime from actual codec
+2026-11-27 c2095ca C04 Verify compact wire by full legacy byte expansion on loaded original Valley
+2026-11-27 431babe C05 Validate road ledgers in one checked finite ordered scan with bounded scratch
+2026-11-27 be20fc1 C03 Add lossless native compact checkpoint wire with explicit ordered-key reuse
+2026-11-27 a8c2115 C02 Eliminate small exact expansion heap allocations without changing arithmetic
+2026-11-27 e1b2563 C01 Restore original V03 bottleneck research alongside Rust migration
+2026-11-27 40a5a1d C10 Record strict Rust phase and checkpoint results; preserve 13 of 15 scoped census
+2026-11-27 1a44217 C09 Preserve campaign failure and recovery evidence under original resource caps
+2026-11-27 e705103 C08 Batch exact wire rows and link immutable resume checkpoints without redundant serialization
+2026-11-27 6fbfd93 C07 Bind phase growth publication to durable wire identity and verify once-only restart
+2026-11-27 270e61b C06 Run actual native physical C01 phases, delayed decisions and exact restart
+2026-11-27 b9ada5c C05 Port immutable C01 medium/slow phase state and replayable routing cache
+2026-11-27 1a48c7d C04 Recover strict native checkpoint after interrupted execution without invented horizon
+2026-11-27 4916631 C03 Decode uniform wire rows directly into exact compact storage; mixed fallback bounded
+2026-11-27 d1f2c62 C02 Expose strict native guard trace without Python or observe bypass
+2026-11-27 90a3c74 C01 Bind original phase runtime and resource continuation contracts
+2026-11-27 fa34387 C10 Bind original atlas parity, next epoch and loaded Rust results; census 13 of 15
+2026-11-27 8c3c611 C09 Port restored interchange grammar and validate eight opt-in legacy comparisons
+2026-11-27 c376bcd C08 Serialize immutable native checkpoints without restore clone; matched loaded benchmarks
+2026-11-27 518ff42 C07 Bind actual completed accessibility to validated native next-epoch city and demand
+2026-11-27 23958f3 C06 Compare all 38 original maps and three portal patches; exact worker parity
+2026-11-27 91dce57 C05 Generate and physically validate new native city and registered entrances
+2026-11-27 a676db6 C04 Port deterministic planar faces and capped zoning stock apportionment
+2026-11-27 e710aa9 C03 Port original bridge, backbone, collector and infill graph synthesis
+2026-11-27 69281cc C02 Port original seeded terrain and all four substrate grammars
+2026-11-27 88b0fcb C01 Bind original generator and native continuation contracts
+2026-11-27 8405639 C10 Bind loaded Rust evidence and unchanged strict migration census
+2026-11-27 e78cb3d C09 Fence legacy scientific Python entrypoints and verify native refusal boundaries
+2026-11-27 a726f61 C08 Vectorize min-plus geometry kernel and verify original city manifest bytes
+2026-11-27 5f2a499 C07 Bind actual native completed route observations to causal and block accessibility calculations
+2026-11-27 0c0c024 C06 Read actual completed native outlet costs and preserve loaded checkpoint replay
+2026-11-27 2bcc603 C05 Port original terrain and crossing validation into frozen Rust compiler
+2026-11-27 043f29d C04 Port completed accessibility and lagged resident/capacity ledger to Rust
+2026-11-27 dac18af C03 Port causal K-path proposals and stable sparse path-size logit to Rust
+2026-11-27 850a8fb C02 Port causal information channels to indexed immutable Rust snapshots
+2026-11-27 4c0128a C01 Bind original contracts and remaining Rust-only slices
+2026-11-27 8519108 C10 Record 80 percent pure Rust census and preserve original release gates
+2026-11-27 78fc859 C09 Port isolated V03 campaign runner and validate Rust-only prefix
+2026-11-27 5a6464c C08 Add Rust segmented execution with durable checkpoints and route timing
+2026-11-27 453dd2a C07 Share immutable route potentials and compact visited node ranks
+2026-11-27 a12c193 C06 Execute three original 100k engines and check opt-in marginal semantic parity
+2026-11-27 121a4c8 C05 Prepare original frozen 100k activity, demand and fixed fleet declarations in Rust
+2026-11-27 7e42445 C04 Recompile and audit three original frozen road registries in Rust
+2026-11-27 9334454 C03 Port depth-zero polygon visibility and access laws to Rust
+2026-11-27 2bbbc73 C02 Separate typed Rust errors and remove PyO3 from native dependency graph
+2026-11-27 218ab2a C01 Bind prior Rust coverage and expose Python runtime dependency
+2026-11-26 0511a60 C10 Bind Rust-only functional census, opt-in tests and original acceptance boundary
+2026-11-26 97a933c C09 Verify archived projection parity in Rust and fence Python oracle entrypoints
+2026-11-26 55e8dc1 C08 Stream native reductions and benchmark opt-in AVX preflight
+2026-11-26 d4e2c9d C07 Add original-engine Rust host with checkpoint replay and native receipts
+2026-11-26 8be2241 C06 Extract direct Rust calendar and whole-engine entry methods from Python adapters
+2026-11-26 ba6b199 C05 Wire Rust-only declared input preparation through standalone execution
+2026-11-26 31135e2 C04 Port finite-response passage generation with deterministic Rayon route parallelism
+2026-11-26 0b5df56 C03 Port exact access-law coupling and its oracle checks to Rust
+2026-11-26 06eed31 C02 Port shared-access execution and receipts to standalone Rust
+2026-11-26 968572f C01 Restore Rust-only execution contract and freeze backend migration inventory
+2026-11-26 569633f S10 Bind exact owner-access results and original V03 checkpointability gate
+2026-11-26 fd593f0 S09 Verify four multiclass access horizons and three current native calendars
+2026-11-26 e0e2f16 S08 Record both native phase closures and exact future decoder workspace target
+2026-11-26 3e32f29 S07 Correct fixture parser and verify mixed class storage and rate invariants
+2026-11-26 29c2c4a S06 Implement shared-space multiclass access projection with conserved tick receiving
+2026-11-26 a7b3934 S05 Bind original finite access atoms and scheduled bus freight route sources
+2026-11-26 253464d S04 Charge actual service and journey phase owner sums after road proposal
+2026-11-26 d4b776f S03 Derive exact marginal access coupling and shared physical-space conservation
+2026-11-26 a644bc7 S02 Introduce guarded receiving phase owner accounting and ordered census
+2026-11-26 9f48e33 S01 Bind owner lifetime research and original city objectives
+2026-11-26 97395e3 S10 Advance authoritative V03 readiness and preserve original acceptance
+2026-11-26 1e8ab75 S09 Verify phase perturbations and three current whole-calendar prerequisites
+2026-11-26 869f650 S08 Bind loaded-state key reuse and cross-build regression evidence
+2026-11-26 157b60c S07 Validate byte-identical midpoint control and full-day phase refinement
+2026-11-26 29d64d0 S06 Stream canonical interval groups directly into exact shared key and moment carriers
+2026-11-26 7210556 S05 Measure cleared strict sweep preflight and phase-decorrelated Valley horizon ramp
+2026-11-26 818bbc5 S04 Implement optional antithetic source phases and exhaustive rank regression
+2026-11-26 c6644b3 S03 Prove mirrored rank measure moments and constructive cumulative queue stability
+2026-11-26 06ae158 S02 Replace redundant sweep endpoint copies with exact source ordinals
+2026-11-26 9733439 S01 Bind original V03 sweep refusal and phase-resolved transport research contract
+2026-11-26 8ae7e43 S10 Update authoritative V03 evidence and readiness without relaxing original acceptance
+2026-11-26 bb3234e S09 Verify cross-build multiclass parity, finer full-day projection and actual residual sweep blocker
+2026-11-26 a3396de S08 Measure finite storage activation, mesh sensitivity and capacity intervention on original Valley projection
+2026-11-26 798d144 S07 Compact exact receiving ordinals and charge actual distinct group census
+2026-11-26 6e1f5fe S06 Record actual 26-cell strict receiving progress and residual 76434-byte preflight blocker
+2026-11-26 7a80875 S05 Implement finite-storage staged FIFO service with blocked upstream heads
+2026-11-26 99f71e9 S04 Bind finite storage to original Valley road geometry and admissible batch masses
+2026-11-26 d2be783 S03 Charge exact local receiving combine and live packed input instead of inactive max-cell scratch
+2026-11-26 84a4fd0 S02 Stream original per-class latent and mass moments without storing raw row pairs
+2026-11-26 7f50755 S01 Derive conservative finite-storage traffic closure and bind measured receiving refusal
+2026-11-26 9e80bfe Prototype a 12-byte receiving reference into the exact native event owner
+2026-11-26 3277f9e C10 Publish native policy trials, staged full-day model and original V03 readiness
+2026-11-26 563c9d6 C09 Bind memory credits to the actual caller and decouple trace attribution
+2026-11-26 a4c3bcd C08 Bound temporary keyset grouping by a physical road cell
+2026-11-26 dacfb57 C07 Run a full day on the 100k Valley routed-car model
+2026-11-26 8f8077a C06 Verify retained event codec through engine and checkpoint APIs
+2026-11-26 c612f58 C05 Implement the exact ordered event run carrier in Rust
+2026-11-26 ad12acb C04 Add externally monitored matched checkpoint trials
+2026-11-26 ee629f9 C03 Verify the indexed event codec cost and design a lossless fallback domain
+2026-11-26 c5eb090 C02 Identify repeated owners at both sides of the road step
+2026-11-26 c012b0b C01 Bind the reference checkpoint and comparison endpoints
+2026-11-26 241331c R10 Freeze testable alternatives and criteria for reducing work
+2026-11-26 ac92116 R09 Map physical assumptions to code and observables
+2026-11-26 4637824 R08 Choose the physical and computational interventions
+2026-11-26 49d809a R07 Check transposed transport and delay cutoffs in exact arithmetic
+2026-11-26 e3e528e R06 Falsify unsafe reductions and qualify the memory contract
+2026-11-26 c67de43 R05 Derive an observer-preserving transport reduction
+2026-11-26 1162f2a R04 Compare three mechanisms for escaping the plateau
+2026-11-26 5abf729 R03 Distinguish policy refusal from physical exhaustion
+2026-11-26 48aa98a R02 Trace the historical plateau and cumulative-flow alternatives
+2026-11-26 1ebe3c8 theory(R01): fix scientific endpoints and original Valley baseline
+2026-11-24 5c8486c research(V03 L10): complete physical ramp, readiness and deduplicated restart handoff
+2026-11-24 2971071 research(V03 L09): verify exact Valley restore and prove junction sensitivity
+2026-11-24 f66adf1 fix(V03 L08): charge checkpoint validation owners during their actual lifetime
+2026-11-24 adb0bd2 theory(V03 L07): separate decoded checkpoint validation from installation lifetime
+2026-11-24 8020a60 experiment(V03 L06): continue original Valley traffic at increasing horizons
+2026-11-24 61db46a verify(V03 L05): bind direct-packing native and exact finite replay
+2026-11-24 e0ea606 code(V03 L04): direct immutable source-to-final remainder packing
+2026-11-24 e855bc2 theory(V03 L03): prove direct source-packing and marked network conservation
+2026-11-24 db4be57 research(V03 L02): isolate source remainder double-allocation and live guards
+2026-11-24 92282c6 research(V03 L01): freeze original motivation, resource baseline and verified backup
+2026-11-23 aae52d2 research(V03 S10): close ten-stage constructive loop and restore readiness SSOT
+2026-11-23 9a705e4 review(V03 S09): fix causal rank-model clocks and prepare all three cities
+2026-11-23 41e50eb science(V03 S08): implement exact-rational cumulative FIFO model shadow
+2026-11-23 2c120c4 theory(V03 S07): prove marked cumulative FIFO and residence identities
+2026-11-23 4aa38b1 research(V03 S06): execute graduated original-demand native horizons
+2026-11-23 36a8b64 verify(V03 S05): bind rebuilt native and exact finite replay
+2026-11-23 e51e63d code(V03 S04): repack sparse FIFO stage capacity with red-green evidence
+2026-11-23 425b91b theory(V03 S03): prove stable FIFO partition normal form and finite oracle
+2026-11-23 0192148 research(V03 S02): measure exact journey owner capacity at road admission
+2026-11-23 41f1e2a research(V03 S01): anchor new coupled theory/coding loop and verified backup
+2026-11-23 e81bdda research(v03): close C10 with exact readiness and constructive next action
+2026-11-23 25f30d1 research(v03): publish C9 independent native reconstruction review
+2026-11-23 0bbac14 research(v03): complete C8 prefix experiments and three-city preparation
+2026-11-23 bec506a fix(C8): bound keyset workspace by rows that allocate new payload
+2026-11-23 66128cd perf(C8): consume timed incoming directly through original ordered reductions
+2026-11-23 9c02161 perf(C8): share exact incoming time and class marks at the producer
+2026-11-23 7154fc7 research(C7): complete original full-demand 25710 tick and isolate next producer limit
+2026-11-23 70325da research(C6): verify exact retained-history native replay and regressions
+2026-11-23 6568887 feat(v03): C5 retain exact event pages through native history and checkpoints
+2026-11-23 9f199e6 research(v03): C4 recover baseline and prove retained-history resource failure
+2026-11-23 791ad4d research(v03): C3 specify lossless persistent events and live storage bounds
+2026-11-23 dbd4fb9 research(v03): C2 map exact event ownership and source-product consumers
+2026-11-23 90be3dd research(v03): C1 bind reconstruction to original full-demand baseline
+2026-11-23 cd77044 chore: preserve recovery data and remove 23 obsolete worktrees
+2026-11-23 e5beb6f theory(v03): R10 preserve divergent results and historical drift verdict
+2026-11-23 c19e4a0 theory(v03): R9 bind reconstruction proofs to complete consumer contracts
+2026-11-23 5b795a7 theory(v03): R8 classify route evidence and revise bottleneck assumptions
+2026-11-23 70466e6 theory(v03): R7 verify rational stability and analytic mark refinement
+2026-11-23 0f06b43 theory(v03): R6 repair jump stability and joint endpoint fibers
+2026-11-23 cd83c98 theory(v03): R5 derive coupled stability and constructive transport closures
+2026-11-23 f5a5646 theory(v03): R4 construct six distinct bottleneck relief routes
+2026-11-23 e0846a4 theory(v03): R3 state six reconstruction claims and validity domains
+2026-11-23 d321471 theory(v03): R2 reconstruct producer-consumer bottleneck evidence
+2026-11-23 b478d39 theory(v03): R1 pin divergent bottleneck reconstruction and original motives
+2026-11-23 492e276 research(v03): stage 10 bind readiness and preserve original-motivation watchdog
+2026-11-23 bdcc4c3 research(v03): stage 9 close independent proof and memory accounting findings
+2026-11-23 4644ad3 research(v03): stage 8 verify source-zero prefix and refresh all full calendars
+2026-11-23 e0c7a93 research(v03): stage 7 measure actual event savings and source rank scaling
+2026-11-23 03b76cc feat(v03): stage 6 share exact event times and integrate causal rank research
+2026-11-23 4509a4f science(v03): stage 5 prove causal rank and sharp conservative FIFO bounds
+2026-11-23 7896f90 research(v03): stage 4 execute original failure and select structural repair
+2026-11-23 9a2c39a fix(v03): stage 3 account actual source remainder buffer lifetimes
+2026-11-23 957bc54 research(v03): stage 2 diagnose remainder lifetime and restore constructive plan
+2026-11-23 936461c research(v03): stage 1 pin origin goals and causal FIFO continuation
+2026-11-21 606b3ac research(v03): R10 C10 preserve weighted FIFO theorem, 50s physics, V03 evidence
+2026-11-21 9a48554 research(v03): R9 C9 tie junction theorem to exact event source and verify 3-city V03 inputs
+2026-11-21 d5829bd research(v03): R8 C8 verify 50s original 100k continuous physics and locate next packing gate
+2026-11-21 fd89e75 science(v03): R7 C7 reproduce weighted FIFO node bottleneck prediction in original Rust rates
+2026-11-21 fe2afd3 research(v03): R6 C6 verify original 100k transfer blocker closed and preserve true later phase
+2026-11-21 edf1913 science(v03): R5 C5 prove constructive weighted FIFO node solution and remove nonlive transfer scratch
+2026-11-21 8504e6b research(v03): R4 C4 select constructive junction filling and source-only scratch TDD RED
+2026-11-21 be6dc2d research(v03): R3 C3 specify weighted FIFO max-min solution and exclusive transfer scratch
+2026-11-21 da9b643 research(v03): R2 C2 locate progressive node model and mutually exclusive transfer scratch
+2026-11-21 78b9a9b research(v03): R1 C1 lock weighted FIFO junction theorem and exact transfer blocker
+2026-11-21 78de153 research(v03): R10 C10 publish quantile theorems, verified 50s physics and V03 gate
+2026-11-21 e30ca50 research(v03): R9 C9 validate full original 3-city source readiness and FIFO observables
+2026-11-21 37043cc science(v03): R8 C8 prove finite FIFO quota probes cannot reconstruct arbitrary cohorts
+2026-11-21 d9b0bae research(v03): R7 C7 compare original 25710 failure across verified 50s and fresh call
+2026-11-21 702e899 research(v03): R6 C6 verify FIFO quantile theorem and real 50s continuous 100k physics
+2026-11-21 be06d2d science(v03): R5 C5 prove FIFO priority quantile theorem and correct capture Arc owner bound
+2026-11-21 c22c8b2 research(v03): R4 C4 falsify overbroad birth convexity and record RED capture ownership test
+2026-11-21 b7cfd18 research(v03): R3 C3 type FIFO priority quantiles and guaranteed captured Arc ownership
+2026-11-21 4f50637 research(v03): R2 C2 map FIFO priority physics to source capture ownership
+2026-11-21 fc6e1ca research(v03): R1 C1 pin FIFO quantile reconstruction and original capture blocker
+2026-11-21 b163536 research(v03): R10 C10 prove FIFO moment nonclosure and publish source-bound 100k evidence
+2026-11-21 eaa3e90 research(v03): R9 C9 validate actual 40s FIFO physics and refresh 3-city V03 source readiness
+2026-11-21 6663bd1 research(v03): R8 C8 verify exact default Arc backing removes old 100k guard phase
+2026-11-21 0951ab1 perf(v03): R7 C7 credit exact pointer-shared Arc backings once under default source
+2026-11-21 9b123ab research(v03): R6 C6 prove FIFO birth-moment counterexample using original Rust packet source
+2026-11-21 9bfe1ee research(v03): R5 C5 independently check FIFO nonclosure and rank with exact fractions
+2026-11-21 ebb2ea3 research(v03): R4 C4 prove all-finite-moment FIFO nonclosure with constructive measures
+2026-11-21 ceefb03 research(v03): R3 C3 prove sharp J-1 route composition closure obstruction
+2026-11-21 e8a21f8 research(v03): R2 C2 ground nonclosure targets in source FIFO and primary literature
+2026-11-21 76a8e5d research(v03): R1 C1 lock original FIFO nonclosure theorem and 25710 physical contract
+2026-11-21 e7cbd33 research(v03): preserve 10-stage cross-call physics receipts and original 3-city V03 handoff
+2026-11-21 a2026f5 fix(v03): source-bound transfer remainder exact descriptor lifetime after served source
+2026-11-21 8d2c9ba perf(v03): R10 C10 count actual pending-packet descriptor lifetime only during conversion
+2026-11-21 1c940e4 perf(v03): R9 C9 charge exact physically frozen Part Mark page descriptors
+2026-11-21 93ce4e1 research(v03): R8 C8 measure genuine 100k transfer success and bound later descriptor lifetime
+2026-11-21 7a9f0f0 perf(v03): R7 C7 preflight exact physically allocated per-destination Part Mark pages
+2026-11-21 d5d6161 research(v03): R6 C6 reproduce real original 100k next transfer blocker after exact page proof
+2026-11-21 2135862 perf(v03): R5 C5 bound candidate event pages by exact live fixed-capacity allocations
+2026-11-21 e88358f research(v03): R4 C4 record falsifiable exact page bounds and RED unit evidence
+2026-11-21 2241a12 research(v03): R3 C3 prove exact candidate page-capacity theorem and two falsifiable guard predictions
+2026-11-21 5e65f0c research(v03): R2 C2 trace exact 4096-row candidate allocations and FIFO source
+2026-11-21 0b3e652 research(v03): R1 C1 pin actual 25710 and continuous 25700 guards
+2026-11-21 4897ea4 research(v03): R10 C10 preserve exact 25700 state, 40s physics and 3-city V03 gate
+2026-11-21 f3b71d4 perf(v03): R9 C9 bound whole checkpointability by mutually exclusive live phases
+2026-11-21 93568bb research(v03): R8 C8 prove original 100k road and postroad pass; isolate checkpointability
+2026-11-21 345417f perf(v03): R7 C7 count three actual postroad state owners instead of fictitious 3max
+2026-11-21 e99de61 research(v03): R6 C6 prove 100k Part Mark release clears all within-road guards
+2026-11-21 a879189 perf(v03): R5 C5 drop consumed Part Mark buffers before lowering source live bound
+2026-11-21 9f836f3 research(v03): R4 C4 choose physically expired raw buffers and record RED invariants
+2026-11-21 058de53 research(v03): R3 C3 derive exact source-buffer lifetime release and resource bound
+2026-11-21 736fff0 research(v03): R2 C2 trace actual raw Part Mark lifetime and FIFO original source evidence
+2026-11-21 908ccfb research(v03): R1 C1 freeze exact original 25700 blocker and escalating horizon contract
+2026-11-21 555425e research(v03): R10 C10 preserve exact 40s 100k physics and V03 next-step gate
+2026-11-21 f718231 research(v03): R9 C9 measure genuine 10 20 30 40s native physics and 3-city current input
+2026-11-21 56a48b3 perf(v03): R8 C8 exactly compact incoming source Part buffers with wide fallback
+2026-11-21 2c3d555 perf(v03): R7 C7 losslessly pack source-bound candidate events to 48-byte pages
+2026-11-21 ce02828 research(v03): R6 C6 preserve 100k short-run blocker and derive compact event carrier
+2026-11-21 1ab34c1 perf(v03): R5 C5 page-align Part Mark 128 and continuously intern candidate keys
+2026-11-21 5fc8eb8 research(v03): R4 C4 select continuous exact keysets and B128 page change with RED tests
+2026-11-21 67a059c research(v03): R3 C3 prove exact page mapping and postroad keyset lifetime bound
+2026-11-21 e83dd5e research(v03): R2 C2 trace continuous keyset omission and model actual page allocation
+2026-11-21 ae004ac research(v03): R1 C1 lock original 25700 guard and escalating horizon contract
+2026-11-21 8575f8a research(v03): R10 C10 publish exact keyset 100k physics and V03 readiness handoff
+2026-11-21 e253f30 research(v03): R9 C9 validate current-native 3-city input and exact 25700 blocker
+2026-11-21 f43d745 research(v03): R8 C8 complete original 25690 tick and measure 175MB actual keyset savings
+2026-11-21 74d6cdb perf(v03): R7 C7 physically intern exact ordered route key arrays with independent moments
+2026-11-21 6d613dc research(v03): R6 C6 measure 23.9m genuinely repeated key rows in original Valley
+2026-11-21 11365c9 research(v03): R5 C5 implement exact ordered keyset source census and Rust oracles
+2026-11-21 38c01fa research(v03): R4 C4 choose exact ordered key census with RED counterexamples
+2026-11-21 540c623 research(v03): R3 C3 derive injective shared-key codec and exact memory crossover
+2026-11-21 e9b227e research(v03): R2 C2 reproduce exact next transfer blocker and map FIFO packet key metadata
+2026-11-21 eda377d research(v03): R1 C1 pin exact FIFO persistent keyset and 25680 original state
+2026-11-21 d134700 research(v03): R10 C10 publish two completed source-bound 100k ticks and V03 gate
+2026-11-21 60cf1d0 research(v03): R9 C9 complete original 25680 physics and revalidate current-native city inputs
+2026-11-21 1dbd28d perf(v03): R8 C8 materialize events only after road workspaces drop
+2026-11-21 8a4f54b research(v03): R7 C7 identify exact event-flatten work lifetime blocker
+2026-11-21 3e1553d research(v03): R6 C6 complete original Valley 100k 25670 tick and verify event pages
+2026-11-21 23e6fb9 perf(v03): R5 C5 build exact ordered event candidate pages with guarded flat output
+2026-11-21 fee2122 research(v03): R4 C4 choose exact event page carrier with failing bitwise oracles
+2026-11-21 6537ba6 research(v03): R3 C3 derive exact event-page memory and flattening bounds
+2026-11-21 b7a7330 research(v03): R2 C2 map ordered event source and exact FIFO literature constraints
+2026-11-21 c19ba14 research(v03): R1 C1 pin event candidate lifetime and original physical blocker
+2026-11-21 8e59a29 research(v03): R10 C10 preserve ten-stage source-bound exact FIFO evidence and handoff
+2026-11-21 152a36b research(v03): R9 C9 verify all three current-native original calendars and 0-of-9 gate
+2026-11-21 12c0f89 research(v03): R8 C8 reproduce exact matched Mark-buffer saving and 1079 cell splits
+2026-11-21 81d524d perf(v03): R7 C7 keep exact aligned Mark values in fixed pages
+2026-11-21 c7c5a27 research(v03): R6 C6 prove original transfer guard cleared with paged incoming rows
+2026-11-21 454e843 perf(v03): R5 C5 preserve FIFO incoming source order with fixed Part pages
+2026-11-21 2eaf167 research(v03): R4 C4 select exact segmented incoming with failing source-order tests
+2026-11-21 896e385 research(v03): R3 C3 derive ordered chunked incoming and actual allocation bound
+2026-11-21 2d123ca research(v03): R2 C2 trace exact incoming source order and FIFO representation literature
+2026-11-21 665b4d7 research(v03): R1 C1 bind source-locked 25660 transfer blocker and original V03 gate
+2026-11-21 8b30470 research(v03): R10 C10 publish exact 10-stage compact lineage and source-bound readiness
+2026-11-20 5526414 research(v03): R9 C9 verify compact native 100k city calendars and retain 0/9 release gate
+2026-11-20 e662495 research(v03): R8 C8 verify durable native restart and identify exact next transfer guard
+2026-11-20 741c115 research(v03): R7 C7 complete exact original Valley 100k physical tick and checkpoint
+2026-11-20 cc6a79a research(v03): R6 C6 prove original retained row savings and record second-tick blocker
+2026-11-20 96ff5a7 perf(v03): R5 C5 compact retained FIFO core row indices with wide fallback
+2026-11-20 167c610 research(v03): R4 C4 select reversible narrow index carrier and RED FIFO oracles
+2026-11-20 515bf56 research(v03): R3 C3 prove exact 32-bit lineage index roundtrip and 25-percent footprint
+2026-11-20 dcceb47 research(v03): R2 C2 trace exact CorePart representation to legacy checkpoint wire
+2026-11-20 37bfc79 research(v03): R1 C1 lock original checkpoint and compact lineage objective
+2026-11-20 81afd8e research(v03): R10 C10 preserve 10-stage exact sweep evidence and V03 gate
+2026-11-20 df790fe research(v03): R9 C9 verify original entry blocker cleared and 3-city current prep
+2026-11-20 dc4687f perf(v03): R8 C8 stream unique sorted interval edges with exact zero bits
+2026-11-20 d6ca969 research(v03): R7 C7 derive sorted unique-edge merge with signed-zero exactness
+2026-11-20 5db1c83 research(v03): R6 C6 prove reduced live sweep buffers and preserve new split blocker
+2026-11-20 499384b perf(v03): R5 C5 allocate exact source-classified sweep endpoints without overreservation
+2026-11-20 bf78ac0 research(v03): R4 C4 select exact row-kind sweep allocation with red oracles
+2026-11-20 7235112 research(v03): R3 C3 derive exact source-row partition scratch savings
+2026-11-20 641b8ec research(v03): R2 C2 isolate over-reserved sweep buffers and FIFO literature scope
+2026-11-20 8bf6e4a research(v03): R1 C1 pin original split-budget blocker and physical acceptance
+2026-11-20 a16f502 research(v03): R10 C10 publish exact FIFO evidence and V03 readiness handoff
+2026-11-20 e4047b3 research(v03): R9 C9 verify two guards cleared and reprepare full 100k city inputs
+2026-11-20 775a143 perf(v03): R8 C8 preserve point endpoint bits while packing uniform events directly
+2026-11-20 584f125 perf(v03): R7 C7 directly construct exact uniform CorePart interval packets
+2026-11-20 331f0ef research(v03): R6 C6 verify transfer guard cleared and preserve packing blocker
+2026-11-20 e646fa1 perf(v03): R5 C5 share immutable service events with exact per-tick alias accounting
+2026-11-20 9693411 research(v03): R4 C4 select immutable event alias with RED tests
+2026-11-20 946b0e5 research(v03): R3 C3 prove pointer-identical event payload lifetime bound
+2026-11-20 2bb65fc research(v03): R2 C2 map actual event ownership and FIFO literature scope
+2026-11-20 44bebda research(v03): R1 C1 lock event owner lifetime and source baseline
+2026-11-20 89eaa41 research(v03): record cross-binary exact wire pass and transfer-guard obstruction
+2026-11-20 a2d0e26 test(v03): add fail-closed historical checkpoint cross-binary probe
+2026-11-20 9004d62 research(v03): verify fresh 100k calendars for exact-view native and keep 0/9 gate
+2026-11-20 bd83579 perf(v03): replace interval split materialization with exact source-index view
+2026-11-20 409a94b research(v03): derive exact source-index interval view and compare alternatives
+2026-11-20 57432d4 research(v03): C10 prove FIFO moment no-go and validate synthetic KCMB 24h
+2026-11-20 2a95086 research(v03): C9 source-pin full original 100k three-city bitset-native preflight
+2026-11-20 6bd729e research(v03): C8 source-check bitset exact prefix and blocked later resource phases
+2026-11-20 4d8bb9d research(v03): C7 replace native interval active BTreeSet with exact bitmap sweep
+2026-11-20 3fccd06 research(v03): C6 preserve combined Mark and Arc indexed-sweep budget blocker
+2026-11-20 5a4b694 research(v03): C6 isolate indexed interval-sweep budget blocker after exact Mark compression
+2026-11-20 acadfdf research(v03): C5 source-pin current compressed Mark 100k three-city preflight
+2026-11-20 43d8623 research(v03): C4 compare microkinetic conservative shared and physical partial FIFO lanes
+2026-11-20 abf8e0a research(v03): C3 prove next original default 25700 structural blocker
+2026-11-20 a50e6c9 research(v03): C2 reach 25650 default budget with byte-equal physical checkpoint
+2026-11-20 9fe6b59 research(v03): C1 encode exact per-row Mark via aligned incoming Part
+2026-11-20 913b857 theory(v03): compare strict FIFO mark compression with radical kinetic alternatives
+2026-11-20 4464a26 research(v03): C10 finish exact Arc accounting audit and preserve 25700 blocker
+2026-11-20 1e88b40 research(v03): C9 verify current-native three-city 100k calendar preflight
+2026-11-20 7a2e6a0 research(v03): C8 reproduce opt-in 25650 exact physics twice under unchanged caps
+2026-11-20 7d622bb research(v03): C7 add conditional opt-in exact Arc-pair budget credit
+2026-11-20 ca5ab3a research(v03): C6 prepare source-verified three original 100k city calendars
+2026-11-20 d7d0f80 research(v03): C5 isolate exact 25650 event/incoming structural budget failure
+2026-11-20 2bddc4d research(v03): C4 source-measure 257MB exact Arc overlap across live snapshots
+2026-11-20 bc06e4a research(v03): C3 prove cross-snapshot Arc union and expose diagnostic only
+2026-11-20 9c1a5c0 research(v03): C2 measure 100k state Arc identity and falsify per-state alias hypothesis
+2026-11-20 dbc4f35 research(v03): C1 instrument exact unique Arc backing census without altering work budget
+2026-11-20 9e8a889 theory(v03): derive unique Arc backing identity and conditional budget bound
+2026-11-20 c76e471 research(v03): C10 audit 25650 native budget blocker and preserve original readiness
+2026-11-20 b7d84b4 research(v03): C9 prove Arc-native 25600 replay and measure RSS tradeoff
+2026-11-20 d0e6f8e research(v03): C8 verify new Arc-native three-city original 100k calendar
+2026-11-20 0524db3 research(v03): C7 verify Arc packet ABI and source-pinned native regressions
+2026-11-20 c0be9b5 research(v03): C6 share immutable packet compositions across native snapshots
+2026-11-20 66c3835 research(v03): C5 expose no RSS gain despite exact congestion checkpoint
+2026-11-20 6c91c6f research(v03): C4 verify byte-identical original 100k Valley prefix
+2026-11-20 2eb4a13 research(v03): C3 verify current native full 100k three-city calendar
+2026-11-20 557b837 research(v03): stream served Parts in actual native FIFO service step
+2026-11-20 3474f3a research(v03): prove exact lazy served Part iterator against original portion
+2026-11-20 5a278a0 research(v03): derive source-order-exact served-row streaming contract
+2026-11-20 b94670d research(v03-lineage): C10 source-pin 100k preflight and original-prefix identity
+2026-11-20 728e5a7 research(v03-lineage): C9 stream exact EventRow shadow and classify integration limits
+2026-11-19 34cdeeb research(v03-lineage): C8 measure shared storage and forced output costs
+2026-11-19 3f4004e research(v03-lineage): C7 adversarial exact IEEE and physical Part checks
+2026-11-19 d7e09a1 research(v03-lineage): C6 verify shadow and original V1 native regressions
+2026-11-19 9e820f9 research(v03-lineage): C5 implement bit-preserving indexed shadow DAG
+2026-11-19 cb01d68 research(v03-lineage): C4 freeze executable coding DAG and acceptance
+2026-11-19 350911e research(v03-lineage): C3 specify bit-ordered persistent evaluator
+2026-11-19 2836fbc research(v03-lineage): C2 trace native Part operations and source scope
+2026-11-19 8e0cb40 research(v03-lineage): C1 lock testable shadow FIFO source and gate
+2026-11-19 8e891b9 theory(v03): R10 publish research handoff and claim receipt
+2026-11-19 c1cc602 theory(v03): R9 specify later exact-code implementation contract
+2026-11-19 196d573 theory(v03): R8 decide evidence-supported virtual cohort architecture
+2026-11-19 1f9aba8 theory(v03): R7 publish exact rational and binary64 computation checks
+2026-11-19 a30be9c theory(v03): R6 adversarial proof audit and counterexamples
+2026-11-19 f5027c0 theory(v03): R5 prove ten conditional FIFO/complexity theorems
+2026-11-19 49d2f1a theory(v03): R4 explore causal lineage compression alternatives
+2026-11-19 8990223 theory(v03): R3 define marked measure and future-observation equality
+2026-11-19 ef1f2d8 theory(v03): R2 classify primary FIFO/cohort/LTM literature
+2026-11-19 5f31f3b theory(v03): R1 freeze lineage problem and exactness contract
+2026-11-19 3af9b8d research(v03): verify bit-exact congestion prefix and publish bounded readiness evidence
+2026-11-19 8c076bd research(v03): replace exact interval row scans with index event sweep
+2026-11-19 e868f1c research(v03): derive bit-exact interval sweep and record FIFO resource limits
+2026-11-19 15d7546 research(kcmb): verify original V03 100k prep and byte-identical native checkpoint replay
+2026-11-19 f8d2918 research(kcmb): implement sharp no-fit probe envelope and evidence-bound V03 readiness
+2026-11-19 e57c4c4 research(kcmb): derive no-fit affine probe envelope and V03 authority readiness
+2026-11-19 e7f03e4 research(kcmb): run real Chicago holdout under conditional probe-selection scenarios
+2026-11-19 9745c79 research(kcmb): implement exact affine probe-selection map and stationary moment oracle
+2026-11-19 96e5327 research(kcmb): derive exact affine probe-selection observation from kinetic six moments
+2026-11-19 916e512 research(kcmb): score actual Chicago speed holdout and verify OSM street candidate
+2026-11-19 0f9e7e0 research(kcmb): add real Chicago speed-only and OSM candidate observation adapter
+2026-11-19 915dc88 research(kcmb): derive speed-observation identifiability and freeze real Chicago source
+2026-11-19 0855fcc research(kcmb): validate physical turning pockets and record synthetic benchmarks
+2026-11-19 00bd29a research(kcmb): compile physical turning-pocket topology with lane resource tests
+2026-11-19 fdad9d9 research(kcmb): derive physical turn-pocket lane geometry and FIFO scope
+2026-11-19 6e691bd research(kcmb): validate adaptive FIFO costs and preserve reproducible bounded evidence
+2026-11-19 8dcff04 research(kcmb): implement partition-invariant FIFO head and certified adaptive coalescence
+2026-11-19 5e1b2c9 research(kcmb): derive partition-invariant eligible FIFO prefix compression
+2026-11-19 61c6c73 research(kcmb): add bounded ordered-route FIFO and verify capacity-preserving transit
+2026-11-19 53ccbee research(kcmb): prove node locality and implement route-conserving junction flows
+2026-11-19 55e50ae research(kcmb): implement opt-in Rust kinetic conservative corridor and tests
+2026-11-18 23b200d research(theory): derive bounded kinetic conservative traffic bridge and field validation plan
+2026-11-18 96e9c69 research(v1): audit physical model and benchmark isolated lightweight candidate
+2026-11-17 0b9caa8 [V03] Add external audit brief with results, evidence map and open options [skip ci]
+2026-11-17 0c55c97 [V03] Measure option 1 feasibility: exact proportional merges insufficient [skip ci]
+2026-11-17 6e6041a [V03] Attribute road row growth to partial-service interval copies [skip ci]
+2026-11-17 a828d4f [V03] Record lifetime accounting, short gates and physical road-row growth blocker [skip ci]
+2026-11-17 adde1a3 [V03] Charge interval packet slots and cell reservations; trace road components [skip ci]
+2026-11-17 7e3748a [V03] Charge native workspaces by lifetime (retained_capacity_v3) [skip ci]
+2026-11-17 0d1886f Record frozen Rust campaign, actual recovery and remaining V03 blockers [skip ci]
+2026-11-17 532effe Share native retained-capacity budget and guarantee checkpoint recovery [skip ci]
+2026-11-17 27e426f Pack native packet intervals and rebalance bounded owner storage [skip ci]
+2026-11-17 1d3de56 Implement bounded native storage and compensated event clocks [skip ci]
+2026-11-16 7b5e518 [V03] Debug queue lifecycle and add deterministic Rayon workers [skip ci]
+2026-11-16 92d13be [V03] Own whole calendar runtime in Rust and preserve exact checkpoints [skip ci]
+2026-11-16 83197dc [V03] Run calendar generation and coupled traffic core in Rust [skip ci]
+2026-11-16 b13c7d3 [V03] Add native Rust calendar and exact routing migration [skip ci]

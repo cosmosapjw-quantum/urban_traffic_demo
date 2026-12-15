@@ -1,0 +1,12 @@
+{
+  "administrative_only": true,
+  "full_q04_completion": false,
+  "helper_path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/c09_admit.py",
+  "helper_sha256": "aaae6eacdf745cb588b4371a7c499fb94cab2b9decc2e98049aa4d3019f10e8e",
+  "reviewed_inputs_path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/C09_REVIEWED_INPUTS.json",
+  "reviewed_inputs_sha256": "fc2a2eed24191268e696e37507711e3826c40702464be923c48ea1f6e5034028",
+  "schema": "metroflow-c09-one-use-admission-request-v1",
+  "scientific_gate_path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/completion_v2/SCIENTIFIC_GATE.json",
+  "scientific_gate_sha256": "f2b65e6149d8c852cdab5f8e2481e99c9203dbb2b1330ec2d82f416ca1220eca",
+  "target": "/home/cosmosapjw/metroflow_q04_native_economy_target_20261204"
+}

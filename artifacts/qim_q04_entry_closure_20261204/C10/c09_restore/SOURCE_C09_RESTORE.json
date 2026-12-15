@@ -1,0 +1,18 @@
+{
+  "schema": "q04-source-restore-v1",
+  "status": "SOURCE_CHAIN_ACTUALLY_RESTORED",
+  "source_chain_sha256": "a1b259e9a95fe2a63f8c4cffdbcb2fc3efb527ae2de1be84000fd21ecc14b85f",
+  "current": {
+    "ref": "refs/heads/research/q04-entry-closure-20261204",
+    "commit": "323057b6c1c93fc5979d7f8d172efdce9f658019",
+    "tree": "70666bc7c4ab1e4276f6bd5190163caca7893cb2"
+  },
+  "original_source_read_during_restore": false,
+  "destination": "/home/cosmosapjw/metroflow_q04_entry_closure_c09_source_restore_20261204",
+  "fsck_full_strict_exit": 0,
+  "alternates": false,
+  "current_ref_count": 124,
+  "historical_objects": 92,
+  "historical_coverage_sha256": "06b4ab6eddc64d55bd457b8de632afbe56a94066d1427638a95cbc585ffcce78",
+  "required_chain_payload_bytes_verified": true
+}

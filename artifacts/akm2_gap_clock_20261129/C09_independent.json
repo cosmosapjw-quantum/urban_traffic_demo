@@ -1,0 +1,1 @@
+{"status": "VERIFIED_SCOPED", "network_cases": 32, "overload_cases": 1, "sampled_ledger_checks": 1485, "local_response_cases": 24, "prior_successful_cases_unchanged": 31, "limits": "independent arithmetic and sampled ledgers, not independent generation of network trajectories or per-tick birth decode"}

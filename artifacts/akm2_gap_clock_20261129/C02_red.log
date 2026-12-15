@@ -1,0 +1,39 @@
+warning: unused imports: `Mobility` and `Rates`
+ --> crates/metroflow-headless/src/gap_clock.rs:2:29
+  |
+2 | use crate::active_kinetic::{Mobility, Rates};
+  |                             ^^^^^^^^  ^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `Deserialize` and `Serialize`
+ --> crates/metroflow-headless/src/gap_clock.rs:3:13
+  |
+3 | use serde::{Deserialize, Serialize};
+  |             ^^^^^^^^^^^  ^^^^^^^^^
+
+warning: unused import: `std::collections::VecDeque`
+ --> crates/metroflow-headless/src/gap_clock.rs:4:5
+  |
+4 | use std::collections::VecDeque;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+running 1 test
+gap_clock::local_tests::equal_gap_and_dispersion --- FAILED
+
+failures:
+
+---- gap_clock::local_tests::equal_gap_and_dispersion stdout ----
+
+thread 'gap_clock::local_tests::equal_gap_and_dispersion' (3714192) panicked at crates/metroflow-headless/src/gap_clock.rs:18:46:
+called `Result::unwrap()` on an `Err` value: "gap closure not implemented"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    gap_clock::local_tests::equal_gap_and_dispersion
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

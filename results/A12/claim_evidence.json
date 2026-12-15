@@ -1,0 +1,226 @@
+{
+  "plan": "docs/adaptive_routing/PLAN.proposed.json",
+  "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+  "planning_commit": "2cb38b2e434902e6f26a34f3347b6a3559bbe1f6",
+  "execution_status": "TERMINAL",
+  "automatic_next_node": null,
+  "nodes": {
+    "A01": {
+      "title": "원전·공리·carrier/개입/관측 계약",
+      "status": "VERIFIED_SCOPED",
+      "claim": "Frozen sources, carrier, exogenous demand and comparison contract",
+      "source": [
+        "docs/adaptive_routing/SOURCES.json",
+        "docs/adaptive_routing/CRITICAL_REVALIDATION_KO.md"
+      ],
+      "evidence": [
+        "results/A01/contracts.json"
+      ]
+    },
+    "A02": {
+      "title": "물질적 내부상태 생성자와 안전한 국소 참조",
+      "status": "VERIFIED_SCOPED",
+      "claim": "Local internal-state generator, braking and power reference",
+      "source": [
+        "crates/metroflow-rust/src/v1_qim_internal_reference.rs"
+      ],
+      "evidence": [
+        "results/A02/generator_reference.md",
+        "results/A02/reference_receipts.json"
+      ]
+    },
+    "A03": {
+      "title": "같은 characteristic의 출구속도·통과시간·비용",
+      "status": "RESTRICTED_RESULT",
+      "claim": "Continuous free characteristic in the road interior; queue boundary coarsened",
+      "source": [
+        "crates/metroflow-rust/src/v1_qim_adaptive_passage.rs",
+        "crates/metroflow-rust/src/v1_qim_road.rs"
+      ],
+      "evidence": [
+        "results/A03/continuation_witnesses.json",
+        "results/A03/passage_contract.md"
+      ]
+    },
+    "A04": {
+      "title": "차량별 가용 정보·활동도·기억",
+      "status": "VERIFIED_SCOPED",
+      "claim": "Causal release and sparse trip-specific activation",
+      "source": [
+        "crates/metroflow-rust/src/v1_qim_adaptive_information.rs"
+      ],
+      "evidence": [
+        "results/A04/information_contract.json",
+        "results/A04/rust_information_tests.log"
+      ]
+    },
+    "A05": {
+      "title": "합법 suffix·사건 순서·도시 양방향 결합",
+      "status": "VERIFIED_SCOPED",
+      "claim": "Legal realized turns change later observations and routing",
+      "source": [
+        "crates/metroflow-rust/src/v1_qim_adaptive_route.rs",
+        "crates/metroflow-rust/src/v1_qim_adaptive_route_tests.rs"
+      ],
+      "evidence": [
+        "results/A05/causal_proof.md",
+        "results/A05/city_source_readout_map.json",
+        "results/A05/decision_protocol.md",
+        "results/A05/decision_table.json",
+        "results/A05/feedback_witness.json"
+      ]
+    },
+    "A06": {
+      "title": "관측량별 축약·사건 오차·유한 실행비용",
+      "status": "RESTRICTED_RESULT",
+      "claim": "Routing-only city projection; counterexamples to exact material or mean-activity closure",
+      "source": [
+        "results/A06/projection_witness.rs"
+      ],
+      "evidence": [
+        "results/A06/projection_contract.json",
+        "results/A06/projection_witness.rs",
+        "results/A06/theorems_and_counterexamples.md",
+        "results/A06/witness_tests.txt",
+        "results/A06/work_memory_bound.json"
+      ]
+    },
+    "A07": {
+      "title": "Rust 내부상태 owner·canonical state·재시작",
+      "status": "VERIFIED_SCOPED",
+      "claim": "State ownership, model-off legacy prefix and separately resumed live native state",
+      "source": [
+        "crates/metroflow-rust/src/v1_qim_adaptive_information.rs",
+        "crates/metroflow-rust/src/v1_qim_engine.rs"
+      ],
+      "evidence": [
+        "results/A07/state_restart_receipts.json"
+      ]
+    },
+    "A08": {
+      "title": "실제 anchor-clock en-route 결합",
+      "status": "VERIFIED_SCOPED",
+      "claim": "Event-clock integration and actual next-link movement",
+      "source": [
+        "crates/metroflow-rust/src/v1_qim_adaptive_route.rs",
+        "crates/metroflow-rust/src/v1_qim_engine.rs"
+      ],
+      "evidence": [
+        "results/A08/anchor_contract.md",
+        "results/A08/event_order_review.md",
+        "results/A08/native_integration_receipts.json",
+        "results/A08/native_receipt.json",
+        "results/A08/route_probe.json"
+      ]
+    },
+    "A09": {
+      "title": "동일 모형·동일 오차에서 병렬화·벡터화·경량화",
+      "status": "VERIFIED_SCOPED",
+      "claim": "Equal-result batching on a frozen workload",
+      "source": [
+        "crates/metroflow-rust/src/bin/metroflow-adaptive-query-bench.rs",
+        "tools/adaptive_routing/campaign.py"
+      ],
+      "evidence": [
+        "results/A09/benchmark.jsonl",
+        "results/A09/kernel.sha256",
+        "results/A09/optimization_decision.md"
+      ]
+    },
+    "A10": {
+      "title": "작은 반례·기억 식별·지연 안정성·수렴",
+      "status": "RESTRICTED_RESULT",
+      "claim": "Native short campaigns; 4 unsupported production leader slots, 3 older predictor arms, 9 unmatched preparations",
+      "source": [
+        "tools/adaptive_a10_short.sh",
+        "tools/adaptive_a10_readout.rs"
+      ],
+      "evidence": [
+        "results/A10/SHORT_EXPERIMENTS.md",
+        "results/A10/case_receipts.jsonl",
+        "results/A10/input.sha256",
+        "results/A10/native_evidence.tar.gz",
+        "results/A10/readout.json",
+        "results/A10/restart_receipts.json",
+        "results/A10/stability_convergence.md"
+      ]
+    },
+    "A11": {
+      "title": "고정 수요 도시 비교와 느린 피드백",
+      "status": "VERIFIED_SCOPED",
+      "claim": "Two-topology city comparison, B2 timestep checks, exact restarts and zero-influx slow update",
+      "source": [
+        "crates/metroflow-control/src/bin/metroflow-adaptive-contrast.rs",
+        "crates/metroflow-control/src/bin/metroflow-adaptive-city-readout.rs",
+        "crates/metroflow-rust/src/bin/metroflow-adaptive-slow.rs",
+        "crates/metroflow-rust/src/bin/metroflow-adaptive-refine-input.rs"
+      ],
+      "evidence": [
+        "results/A11/binary_binding.json",
+        "results/A11/refinement_inputs.json",
+        "results/A11/refinement_readout.json",
+        "results/A11/refinement_readout_KO.md",
+        "results/A11/route_probe.json",
+        "results/A11/run_manifest.json",
+        "results/A11/slow_feedback.json",
+        "results/A11/slow_historical_check.json",
+        "results/A11/slow_input_preflight.json",
+        "results/A11/summary.json",
+        "results/A11/timeseries.jsonl"
+      ]
+    },
+    "A12": {
+      "title": "한 번의 terminal 결과 종합과 연구 종료",
+      "status": "VERIFIED_SCOPED",
+      "claim": "Terminal join, scoped scientific claims and decoded recorded media",
+      "source": [
+        "crates/metroflow-control/src/qim_review.rs",
+        "tools/adaptive_routing/city_review.py"
+      ],
+      "evidence": [
+        "results/A12/terminal_synthesis.md",
+        "results/A12/visual/review_manifest.json",
+        "results/A12/visual/browser_validation.json"
+      ]
+    }
+  },
+  "objective_axes": {
+    "ADAPTIVE_CITY": "Scoped closed-loop simulation under fixed exogenous demand. Completion selection and topology change measured conclusions.",
+    "MATERIAL_KINETIC_BRIDGE": "Restricted to local free passage and reference dynamics. City stop-line force, two-particle gap, power and exact kinetic equivalence unresolved.",
+    "EXECUTION_COST": "Equal-output query batching verified on immutable workload. Total city speedup not measured."
+  },
+  "campaign": {
+    "A09": {
+      "executed": 80,
+      "process_wall_sum_s": 3.68,
+      "process_peak_rss_bytes": 24977408
+    },
+    "A10": {
+      "executed": 158,
+      "blocked": 4,
+      "process_wall_sum_s": 4.179999999999987,
+      "process_peak_rss_bytes": 24420352
+    },
+    "A11": {
+      "executed": 16,
+      "inapplicable": 4,
+      "process_wall_sum_s": 19352.81,
+      "process_wall_max_s": 1581.72,
+      "process_peak_rss_bytes": 679612416
+    },
+    "registered_slots": 262,
+    "executed": 254,
+    "scope": "A09/A10/A11 registered native invocations only. Wall sum counts concurrent jobs separately."
+  },
+  "adopted_implementation_file_map": {
+    "proposed v1_qim_information.rs and v1_qim_internal.rs": "v1_qim_adaptive_information.rs for trip state, release and memory; v1_qim_internal_reference.rs for kinetic reference",
+    "planning input documents": "docs/adaptive_routing/"
+  },
+  "method_limits": [
+    "One demand seed, two linked deterministic topologies. No empirical calibration or sampling-based confidence interval.",
+    "24-hour end horizon; contingent return trip IDs unpaired.",
+    "B2-only three-step check; no log-ratio order when consecutive differences are zero.",
+    "Slow update has zero pre-existing influx and pending stock.",
+    "A10 F2, F5 and F6 limitations recorded per invocation."
+  ]
+}

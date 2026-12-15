@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "plan_id": "METROFLOW-QIM-KW-PRIMARY",
+  "version": "1.1.0",
+  "basis_commit": "174cffac10ac83b1ddcb0551d2b33ba12d190d61",
+  "theory_commit": "d36adbb73663fe1073a7dbc74996563fa4dcb839",
+  "scientific_authority": "docs/qim/RESEARCH_SSOT_KO.md",
+  "release_authority": "docs/qim/PLAN.json",
+  "historical_exact": {
+    "status": "SUPERSEDED",
+    "plan": "docs/v1/PLAN.json",
+    "plan_sha256": "80f64cb836782f1557f70eece21a1431e7e9f5aefdc0c208758ccef30b143313",
+    "last_exact_frontier_s": 25760,
+    "full_days": "0/9",
+    "refinements": "0/3"
+  },
+  "matrix": "scenarios/v1/release_matrix.json",
+  "matrix_sha256": "1eb90b60d260feff915b785ed4d425dde0bcc1601ad3ad8200640c73d765655a",
+  "cases": [
+    "river_weekday_s17",
+    "coastal_weekend_s41",
+    "valley_weekday_s7"
+  ],
+  "population": 100000,
+  "physical_horizon_s": 86400,
+  "repeat": 3,
+  "step_s": 5,
+  "wall_s": 7200,
+  "peak_rss_bytes": 8589934592,
+  "address_space_bytes": 8589934592,
+  "threads": 1,
+  "service": "arterial-high",
+  "default_spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live",
+  "candidate_spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live",
+  "refinement": {
+    "horizon_s": 28800,
+    "steps_s": [
+      10,
+      5,
+      2.5
+    ],
+    "mean_abs_s": 1,
+    "mean_rel": 0.02,
+    "cumulative_completion_demand_fraction": 0.02,
+    "mean_fields": [
+      "outward_release_to_completion",
+      "return_release_to_completion",
+      "road_offer_to_exit"
+    ],
+    "hourly_sink_bins": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "curve_denominator": "full_dt5_vehicle_trips_offered",
+    "undefined_mean_policy": "outward_required; empty_both_other_metrics_NA; one_empty_or_malformed_FAIL",
+    "case_horizon_overrides": {
+      "coastal_weekend_s41": {
+        "horizon_s": 43200,
+        "hourly_sink_bins": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    }
+  },
+  "checkpoint_s": 28800,
+  "acceptance_status": "FAILED",
+  "release_accepted": false,
+  "automatic_restart": false,
+  "nodes": [
+    {
+      "id": "Q01",
+      "status": "VERIFIED_SCOPED",
+      "title": "Native QIM acceptance contract and three-city candidate campaign"
+    },
+    {
+      "id": "Q02",
+      "status": "VERIFIED_SCOPED",
+      "title": "Causal live transfer pass and fresh-process restart"
+    },
+    {
+      "id": "Q03",
+      "status": "READY",
+      "title": "Endogenous mode, destination and departure choice"
+    },
+    {
+      "id": "Q04",
+      "status": "PLANNED",
+      "title": "Induced demand, calibrated growth and long LUTI feedback"
+    },
+    {
+      "id": "Q05",
+      "status": "PLANNED",
+      "title": "Interactive city and presentation integration"
+    }
+  ],
+  "acceptance_evidence": "artifacts/qim_kw_primary_20261202/acceptance/aggregate.json",
+  "initial_coastal_case_evidence": "artifacts/qim_kw_primary_20261202/acceptance/coastal_weekend_s41/case_receipt.json",
+  "refinement_extension_evidence": "artifacts/qim_kw_primary_20261202/coastal_extension.json",
+  "amended_acceptance_status": "VERIFIED_SCOPED",
+  "amended_acceptance_evidence": "artifacts/qim_kw_primary_20261202/acceptance/amended_1_1.json",
+  "development_status": "VERIFIED_SCOPED"
+}

@@ -1,0 +1,35 @@
+   Compiling metroflow-headless v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-headless)
+error[E0616]: field `arcs` of struct `Source` is private
+   --> crates/metroflow-headless/src/akm3/dynamic_carriers/akm4_service/shared.rs:103:15
+    |
+103 |     let a = s.arcs.get(&p[0]).ok_or("unknown arc")?;
+    |               ^^^^ private field
+
+error[E0616]: field `arcs` of struct `Source` is private
+   --> crates/metroflow-headless/src/akm3/dynamic_carriers/akm4_service/shared.rs:106:24
+    |
+106 |         let (a, b) = s.arcs.get(id).ok_or("unknown arc")?;
+    |                        ^^^^ private field
+
+error[E0616]: field `costs` of struct `Source` is private
+   --> crates/metroflow-headless/src/akm3/dynamic_carriers/akm4_service/shared.rs:153:47
+    |
+153 | ...   Ok::<_, String>(c + s.costs.get(x).ok_or("arc cost")?)
+    |                             ^^^^^ private field
+
+error[E0689]: can't call method `is_finite` on ambiguous numeric type `{float}`
+   --> crates/metroflow-headless/src/akm3/dynamic_carriers/akm4_service/shared.rs:157:41
+    |
+157 | ...iter().any(|&c| !c.is_finite() || c > R as f64 / 2.) {
+    |                 -     ^^^^^^^^^
+    |                 |
+    |                 you must specify a type for this binding
+    |
+help: specify the type in the closure argument list
+    |
+157 |             if costs.iter().any(|&c: &f32| !c.is_finite() || c > R as f64 / 2.) {
+    |                                    ++++++
+
+Some errors have detailed explanations: E0616, E0689.
+For more information about an error, try `rustc --explain E0616`.
+error: could not compile `metroflow-headless` (lib test) due to 4 previous errors

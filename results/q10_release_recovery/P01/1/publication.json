@@ -1,0 +1,59 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "P01",
+  "title": "원격 발행",
+  "attempt": 1,
+  "status": "RC_READY_AWAITING_AUTHORIZATION",
+  "target_version": "1.5.1",
+  "tag_candidate": "v1.5.1",
+  "rc_commit": "523d4a6cb606a26c62980e66d5b5d7096e9de5e4",
+  "research_branch": "research/city-generator-v2-20261207",
+  "remote_url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo.git",
+  "pr_number": 42,
+  "pr_url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/pull/42",
+  "pr_status_comment_url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/pull/42#issuecomment-7706018707",
+  "remote_refs_verified_before_and_after": {
+    "HEAD_symref": "refs/heads/main",
+    "refs_heads_main": "01c80b432344f94209daaa198bb1eb007839fc7f",
+    "refs_heads_research_city_generator_v2_20261207": "523d4a6cb606a26c62980e66d5b5d7096e9de5e4",
+    "refs_tags_v1_5_0_object": "aefd9ffea3604259f47d0d2cedca5b231deab561",
+    "refs_tags_v1_5_0_peeled": "01c80b432344f94209daaa198bb1eb007839fc7f",
+    "refs_tags_v1_5_1_present": false
+  },
+  "preserved_legacy_tag_intact": true,
+  "main_branch_protection": {
+    "required_status_checks_contexts": [
+      "ci gate"
+    ],
+    "required_status_checks_strict": true,
+    "enforce_admins_enabled": true,
+    "required_conversation_resolution_enabled": true
+  },
+  "publication_block": {
+    "sanctioned_pr_merge_error": "Pull request #42 is not mergeable: the base branch policy prohibits the merge.",
+    "sanctioned_fast_forward_push_error": "remote: error: GH006: Protected branch update failed for refs/heads/main. - Required status check \"ci gate\" is expected.",
+    "bypass_attempted": false,
+    "reason": "origin/main requires external GitHub status check \"ci gate\" with enforce_admins=true; no --admin, --force, or workflow-bypass workaround was attempted."
+  },
+  "external_rc_seal_sha256": "98667af53c56e4893d90c8540137d989d89591b00ed559f7e2fbaae81e1dc7a3",
+  "external_verified_backup_bundle": {
+    "filename": "urban_traffic_demo_q10_rc_523d4a6cb606.bundle",
+    "sha256": "178723cde203864213d63fd8a51c0231f8c71fc074e0436e8cffad4482e88d29",
+    "standalone_clone_verified": true,
+    "contains_rc_commit": true,
+    "contains_preserved_v1_5_0": true
+  },
+  "staged_distribution_v1_5_1_sha256sums": {
+    "metroflow-v1.5.1-x86_64-linux-cli.tar.zst": "86877ae6410dd0422c6b089501da9e107f7ec2e3caa1ec0462b566a1851d5d56",
+    "metroflow-v1.5.1-x86_64-linux-python-frontend.tar.zst": "fe613737bc226fb98b2f464a91f6c74bd6c24ca0c3fbd5ae3a5014a010f3fff3",
+    "Q10_RELEASE_MANIFEST.json": "7ff9c072b8cc96ddf210e1c985db4617131b0fbd753c23e146aab3b90d0c7fb1",
+    "RELEASE_NOTES_v1.5.1_KO.md": "b26461d23d1da13839373adbe07f038374218e57ee41d50b4be23f3d1854409f"
+  },
+  "required_operator_authorization_and_commands": [
+    "Satisfy or authorize the required GitHub status check \"ci gate\" on PR #42 (head RC 523d4a6cb606a26c62980e66d5b5d7096e9de5e4) and resolve any open review threads if present.",
+    "Merge PR #42 cleanly (or fast-forward origin/main to 523d4a6cb606a26c62980e66d5b5d7096e9de5e4 once \"ci gate\" passes).",
+    "Create annotated tag v1.5.1 on the published main commit (never moving v1.5.0) and push refs/tags/v1.5.1.",
+    "Create GitHub Release v1.5.1 attaching staged dist_v1.5.1 archives + SHA256SUMS + Q10_RELEASE_MANIFEST.json + RELEASE_NOTES_v1.5.1_KO.md, then re-run P02 against the published tag/release URL to promote status to RELEASED_VERIFIED."
+  ],
+  "diff_identifier": "P01-v1.5.1-rc-published-to-research-branch-awaiting-ci-gate-authorization"
+}

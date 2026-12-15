@@ -1,0 +1,77 @@
+{
+  "automatic_start": false,
+  "cycle_id": "01",
+  "plan_id": "METROFLOW-AKM4",
+  "ready": [],
+  "release_accepted": false,
+  "scoped_completed": 20,
+  "status": "LEDGER_VALIDATED_ONLY",
+  "total": 20,
+  "version": "4.0.0"
+}
+{
+  "automatic_start": false,
+  "cycle_id": "02",
+  "plan_id": "METROFLOW-AKM4",
+  "ready": [],
+  "release_accepted": false,
+  "scoped_completed": 20,
+  "status": "LEDGER_VALIDATED_ONLY",
+  "total": 20,
+  "version": "4.0.0"
+}
+{
+  "automatic_start": false,
+  "cycle_id": "03",
+  "plan_id": "METROFLOW-AKM4",
+  "ready": [],
+  "release_accepted": false,
+  "scoped_completed": 20,
+  "status": "LEDGER_VALIDATED_ONLY",
+  "total": 20,
+  "version": "4.0.0"
+}
+{
+  "automatic_start": false,
+  "cycle_id": "04",
+  "plan_id": "METROFLOW-AKM4",
+  "ready": [],
+  "release_accepted": false,
+  "scoped_completed": 20,
+  "status": "LEDGER_VALIDATED_ONLY",
+  "total": 20,
+  "version": "4.0.0"
+}
+{
+  "automatic_start": false,
+  "cycle_id": "05",
+  "plan_id": "METROFLOW-AKM4",
+  "ready": [],
+  "release_accepted": false,
+  "scoped_completed": 20,
+  "status": "LEDGER_VALIDATED_ONLY",
+  "total": 20,
+  "version": "4.0.0"
+}
+{
+  "automatic_start": false,
+  "cycle_id": "06",
+  "plan_id": "METROFLOW-AKM4",
+  "ready": [],
+  "release_accepted": false,
+  "scoped_completed": 20,
+  "status": "LEDGER_VALIDATED_ONLY",
+  "total": 20,
+  "version": "4.0.0"
+}
+{
+  "automatic_start": false,
+  "cycle_id": "07",
+  "plan_id": "METROFLOW-AKM4",
+  "ready": [],
+  "release_accepted": false,
+  "scoped_completed": 20,
+  "status": "LEDGER_VALIDATED_ONLY",
+  "total": 20,
+  "version": "4.0.0"
+}

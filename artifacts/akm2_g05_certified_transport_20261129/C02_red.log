@@ -1,0 +1,29 @@
+warning: function `delay` is never used
+  --> crates/metroflow-headless/src/marked_transport.rs:14:4
+   |
+14 | fn delay(num:u64,base:u64,v:u64)->Result<u64>{
+   |    ^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+
+running 1 test
+marked_transport::schedule_tests::certificate_is_not_mean_speed --- FAILED
+
+failures:
+
+---- marked_transport::schedule_tests::certificate_is_not_mean_speed stdout ----
+
+thread 'marked_transport::schedule_tests::certificate_is_not_mean_speed' (3851801) panicked at crates/metroflow-headless/src/marked_transport.rs:31:9:
+assertion `left == right` failed
+  left: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ right: [320, 107, 320, 107, 320, 107, 320, 107, 320, 107, 320, 107, 320, 107, 320, 107]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    marked_transport::schedule_tests::certificate_is_not_mean_speed
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

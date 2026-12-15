@@ -1,0 +1,153 @@
+{
+  "authorized_window_after": [
+    44,
+    21600.0,
+    86400.0,
+    0.1
+  ],
+  "authorized_window_before": [
+    44,
+    21600.0,
+    36000.0,
+    0.1
+  ],
+  "base_path": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.dt5.json",
+  "base_sha256": "adf06da234307ab75f83733aea18f05643b7beda20b17213c9015b5df4ff854c",
+  "complete_preparation_pass": true,
+  "gates": {
+    "calendar_and_all_other_fields_preserved": true,
+    "common_change_identical_in_h0_and_h1": true,
+    "exactly_one_window_end_plus_derived_identity": true,
+    "existing_native_apply_road_patch_matches": true,
+    "native_static_patch_binding_valid": true,
+    "original_geometric_contrast_preserved": true,
+    "original_hashes_valid": true,
+    "originals_preserved": true
+  },
+  "generator_executable": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/research_repair1/manifest_generator/generate",
+  "generator_executable_sha256": "d57a9cc40913f79131a671033a97e2088d102d0695381621e6708248f0c1c8f3",
+  "generator_source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/research_repair1/manifest_generator/generate.rs",
+  "generator_source_sha256": "be8d0afa3c77cf5c8a22bf45e4377427b8b84cc9fbdc7dfe63a0b9c0577b3afe",
+  "geometry_contrast": {
+    "artifact": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/research_repair1/manifest_generator/geometry_contrast.json",
+    "artifact_sha256": "145b835cbc00a3e0b7469752ece9a1c340717f6008f702e7554dcb8b3bfc4497",
+    "crossing_link": "b:g9:20>g9:22|0",
+    "delta_sha256": "ffe05de326b836413e42d11434ce2a2226871aa11f81d1fe2f0f3f6b3bccf836",
+    "h0_link_count": 1586,
+    "h1_link_count": 1587,
+    "original_and_new_exact_equal": true,
+    "path_count": 10
+  },
+  "manifests": [
+    {
+      "all_other_fields_exact_native_semantic_equality": true,
+      "changed_json_paths": [
+        "/static/identity",
+        "/static/windows/0/2"
+      ],
+      "delta": [
+        {
+          "after": "eccab1ce5643187bd03d18bb357291d6cf1765cd045aba65d21446fccce775de",
+          "after_present": true,
+          "before": "5f44227b7663dd4899bf314b1ee81e4cf7008a697a548937d34d9dfff47d3b9a",
+          "before_present": true,
+          "path": "/static/identity"
+        },
+        {
+          "after": 86400.0,
+          "after_present": true,
+          "before": 36000.0,
+          "before_present": true,
+          "path": "/static/windows/0/2"
+        }
+      ],
+      "label": "H0",
+      "link_count": 1586,
+      "native_apply_road_patch": {
+        "base_static_identity": "14c85f0e1785e91e2b248c89d99fef7bf140557ffcb6a33f8bababb5439d5ab4",
+        "patched_keys": [
+          "windows"
+        ],
+        "patched_static_identity": "eccab1ce5643187bd03d18bb357291d6cf1765cd045aba65d21446fccce775de",
+        "static_identity": "eccab1ce5643187bd03d18bb357291d6cf1765cd045aba65d21446fccce775de"
+      },
+      "native_roundtrip_exact": true,
+      "native_typed_spec_binding": {
+        "reason": "transfers=live requires the actual resealed MM input; this generator owns road manifests only",
+        "requested_law_without_future_mm": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off",
+        "static_patch_validation": "existing native qim_luti::apply_road_patch reproduced every new static field exactly",
+        "status": "deferred_until_campaign_sidecar_is_prepared"
+      },
+      "new_path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/research_repair1/manifest_generator/road_h0.json",
+      "new_sha256": "daf73a30e758772e8a4b51cd0a05bc96cb3bf906f88f8cab29d2ae7ebb2b72f7",
+      "new_static_identity": "eccab1ce5643187bd03d18bb357291d6cf1765cd045aba65d21446fccce775de",
+      "original_declared_identity_matches_native_reseal": false,
+      "original_path": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10.dt5.json",
+      "original_sha256": "373327e481fb2193c767f1fd237bcfcc6fc7fb86a34406c3925c46fcd0fe863e",
+      "original_static_identity": "5f44227b7663dd4899bf314b1ee81e4cf7008a697a548937d34d9dfff47d3b9a",
+      "original_static_native_reseal_identity": "ba6028dc650a8fa62d1ceed39e6d4b53719aa8b7494b11b83c2008fb5d08c1aa"
+    },
+    {
+      "all_other_fields_exact_native_semantic_equality": true,
+      "changed_json_paths": [
+        "/static/identity",
+        "/static/windows/0/2"
+      ],
+      "delta": [
+        {
+          "after": "2172fe8d7790d9fa4a460a6b726c97859fb0a25ecb9e9a676c7f98db2852d5cf",
+          "after_present": true,
+          "before": "f88526fa28d58e52f271765566cdfe0a17412901cedc3959ebf1fe7e1aca4d1d",
+          "before_present": true,
+          "path": "/static/identity"
+        },
+        {
+          "after": 86400.0,
+          "after_present": true,
+          "before": 36000.0,
+          "before_present": true,
+          "path": "/static/windows/0/2"
+        }
+      ],
+      "label": "H1",
+      "link_count": 1587,
+      "native_apply_road_patch": {
+        "base_static_identity": "14c85f0e1785e91e2b248c89d99fef7bf140557ffcb6a33f8bababb5439d5ab4",
+        "patched_keys": [
+          "allowed_turns",
+          "groups",
+          "incoming",
+          "link_ids",
+          "route_arcs",
+          "route_costs",
+          "signals",
+          "windows"
+        ],
+        "patched_static_identity": "2172fe8d7790d9fa4a460a6b726c97859fb0a25ecb9e9a676c7f98db2852d5cf",
+        "static_identity": "2172fe8d7790d9fa4a460a6b726c97859fb0a25ecb9e9a676c7f98db2852d5cf"
+      },
+      "native_roundtrip_exact": true,
+      "native_typed_spec_binding": {
+        "reason": "transfers=live requires the actual resealed MM input; this generator owns road manifests only",
+        "requested_law_without_future_mm": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=off",
+        "static_patch_validation": "existing native qim_luti::apply_road_patch reproduced every new static field exactly",
+        "status": "deferred_until_campaign_sidecar_is_prepared"
+      },
+      "new_path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/research_repair1/manifest_generator/road_h1.json",
+      "new_sha256": "13198469d23bcbbbcd915200d9304d0e53fbe04b229203a0704733920660f6f3",
+      "new_static_identity": "2172fe8d7790d9fa4a460a6b726c97859fb0a25ecb9e9a676c7f98db2852d5cf",
+      "original_declared_identity_matches_native_reseal": false,
+      "original_path": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10_crossing2.dt5.json",
+      "original_sha256": "320a5ff433e3b11345ab212c469c4c7a0e2f8f445eb59f1fcb5f4451d5d96514",
+      "original_static_identity": "f88526fa28d58e52f271765566cdfe0a17412901cedc3959ebf1fe7e1aca4d1d",
+      "original_static_native_reseal_identity": "45b988f4f73e6ca3624bc19630f7eaef5a8eada34321dfa4d48c4d0d04233b38"
+    }
+  ],
+  "native_library": "/home/cosmosapjw/metroflow_q04_native_economy_target_20261204/release/deps/lib_metroflow_rust.rlib",
+  "native_library_sha256": "954f4ec4a48ff60536686542a1b188c7350726950558eed83aebbce102074d7e",
+  "physical_runs_executed": 0,
+  "preparation_only": true,
+  "schema": "metroflow-q04-prospective-witness-window-end-v2",
+  "scope": "END-ONLY common bottleneck extension; no amplitude, geometry, calendar or response change",
+  "seal_algorithm": "set static.identity to empty string; sha256(serde_json::to_vec(static)); set identity to hex digest"
+}

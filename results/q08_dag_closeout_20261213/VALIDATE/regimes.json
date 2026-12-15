@@ -1,0 +1,157 @@
+{
+  "all_physics_observations": {
+    "dt_0_3125": {
+      "clockwise": false,
+      "closure_day": false,
+      "conservation_violations": 0,
+      "fifo_checks": 287447,
+      "fifo_violations": 0,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "signed_area": 25261.380045598373,
+      "step_s": 0.3125,
+      "time_s": 28800
+    },
+    "dt_0_625": {
+      "clockwise": false,
+      "closure_day": false,
+      "conservation_violations": 0,
+      "fifo_checks": 287442,
+      "fifo_violations": 0,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "signed_area": 25356.868488443317,
+      "step_s": 0.625,
+      "time_s": 28800
+    },
+    "dt_10": {
+      "clockwise": true,
+      "closure_day": false,
+      "conservation_violations": 0,
+      "fifo_checks": 269443,
+      "fifo_violations": 0,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "signed_area": -887525.4095400502,
+      "step_s": 10.0,
+      "time_s": 28800
+    },
+    "dt_1_25": {
+      "clockwise": false,
+      "closure_day": false,
+      "conservation_violations": 0,
+      "fifo_checks": 287453,
+      "fifo_violations": 0,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "signed_area": 26227.866399562685,
+      "step_s": 1.25,
+      "time_s": 28800
+    },
+    "dt_2_5": {
+      "clockwise": false,
+      "closure_day": false,
+      "conservation_violations": 0,
+      "fifo_checks": 287437,
+      "fifo_violations": 0,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "signed_area": 26450.852422871627,
+      "step_s": 2.5,
+      "time_s": 28800
+    },
+    "dt_5": {
+      "clockwise": false,
+      "closure_day": false,
+      "conservation_violations": 0,
+      "fifo_checks": 286526,
+      "fifo_violations": 0,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "signed_area": 26123.49070992833,
+      "step_s": 5.0,
+      "time_s": 28800
+    },
+    "dynamic": {
+      "clockwise": true,
+      "closure_day": true,
+      "conservation_violations": 0,
+      "fifo_checks": 1847831,
+      "fifo_violations": 0,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "signed_area": -607339.1807331981,
+      "step_s": 1.25,
+      "time_s": 86400
+    },
+    "static": {
+      "clockwise": true,
+      "closure_day": true,
+      "conservation_violations": 0,
+      "fifo_checks": 1845080,
+      "fifo_violations": 0,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "signed_area": -487647.69115910213,
+      "step_s": 1.25,
+      "time_s": 86400
+    }
+  },
+  "arterial_closure_s65_197_regimes": {
+    "adaptive_cost_reduction_supported": false,
+    "adaptive_enroute_off_locked_end": 13699,
+    "adaptive_enroute_off_outward_mean_s": 32931.923524180536,
+    "adaptive_enroute_on_locked_end": 16758,
+    "adaptive_enroute_on_outward_mean_s": 47175.88054707311,
+    "causal_outer_step_lock_detected_in_LOCK": {
+      "cell1233_locked_end": 11348,
+      "cell1281_locked_end": 11349,
+      "control_locked_end": 11348,
+      "cycle_classification": "permanent_storage_deadlock_under_fixed_route",
+      "first_sample_s": 39900.0
+    },
+    "fixed_anchors_locked_end": 0,
+    "fixed_anchors_outward_mean_s": 7133.5594993530185,
+    "lock_witness_sha256": "1c8167df5f7031d40fac0431c08d5b8a5f1d9d085ae1ef938bfce42479df31ea",
+    "route_grid_sha256": "6ede07722b1853895aceb3585fdf231c532c05fa7bd79840582781d3fcf4aca1",
+    "service_arms_sha256": "c9bf0fff0f498e3bcc251ed375f92f8d1cb2ccf5a51c8fa71ccd38dba92ecf8c",
+    "service_feeder_2160_locked_end": 11102,
+    "service_feeder_2160_transit_completion_pct": 16.032644903397735,
+    "service_feeder_540_locked_end": 0,
+    "service_orig_2160_locked_end": 0,
+    "service_orig_540_locked_end": 0
+  },
+  "bridge_closure_b833_13394_observations": {
+    "both_clockwise_hysteresis": true,
+    "dynamic": {
+      "clockwise": true,
+      "closure_day": true,
+      "conservation_violations": 0,
+      "fifo_checks": 1847831,
+      "fifo_violations": 0,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "signed_area": -607339.1807331981,
+      "step_s": 1.25,
+      "time_s": 86400
+    },
+    "static": {
+      "clockwise": true,
+      "closure_day": true,
+      "conservation_violations": 0,
+      "fifo_checks": 1845080,
+      "fifo_violations": 0,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "signed_area": -487647.69115910213,
+      "step_s": 1.25,
+      "time_s": 86400
+    }
+  },
+  "governance_status": "BLOCKED_ON_UGD_2",
+  "node": "VALIDATE",
+  "schema": "metroflow_q08_validate_regimes_v1",
+  "scope": "Cross-regime synthesis contrasting b833-13394 bridge closure (8h/24h MFD clockwise hysteresis) against s65-197 [07:00, 10:00) arterial closure under fixed routing (GRID3/LOCK), finite-horizon adaptive car rerouting (ROUTE), and 2x2 transit supply (SERVICE). Unilateral Wardrop regret is explicitly UNIDENTIFIED without single-agent counterfactual rollouts.",
+  "wardrop_unilateral_regret_reason": "Observed aggregate or herd-switched trajectories confound endogenous congestion feedback with individual best-response gain; unilateral deviation counterfactuals were not executed.",
+  "wardrop_unilateral_regret_status": "UNIDENTIFIED"
+}

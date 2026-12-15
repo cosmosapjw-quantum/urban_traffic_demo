@@ -1,0 +1,7 @@
+# rule B (smooth water filling) under the same policies: placement differences attributable to the policy
+pB_o24 full_B_original24.json 5 offer
+pB_ah full_B_arterial-high.json 5 offer
+pB_prior_load full_B_prior_load.json 5 offer
+pB_ah_bridge full_B_ah_bridge.json 5 offer
+pB_ah_thru10 full_B_ah_thru10.json 5 offer_dyn
+pB_ah_thru10_cross2 full_B_ah_thru10_cross2.json 5 offer_dyn

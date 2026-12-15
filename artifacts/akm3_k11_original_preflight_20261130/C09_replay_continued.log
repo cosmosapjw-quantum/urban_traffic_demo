@@ -1,0 +1,3 @@
+K09_1K_RAW_BYTE_IDENTICAL
+dict_keys(['allocation_instrumented', 'allocation_total_alloc_realloc_requested_bytes', 'checkpoint_bytes', 'checkpoint_sha256', 'config', 'economy', 'hash_io_s', 'index_work', 'input_sha256', 'model_identity', 'options', 'original_transport_ticks', 'original_v03', 'output_s', 'physical_sha256', 'preparation_s', 'raw_bytes', 'raw_sha256', 'release_accepted', 'road_work', 'same_physics', 'same_snapshots', 'schema', 'snapshots', 'status', 'threads', 'total_s', 'variant', 'window_s'])
+K10_SELECTED_EXACT f3bc0613a3307c351ce3e42a21e01de8231eceef302ca67ca4575d98a6913ead

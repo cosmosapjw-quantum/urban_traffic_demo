@@ -1,0 +1,37 @@
+{
+  "source_identity_equal": true,
+  "source_canonical_digest_equal": true,
+  "source_checkpoint_equal": true,
+  "source_ledger_equal": true,
+  "source_road_records_equal": true,
+  "wide_journey": {
+    "dynamic_bytes": 418410584,
+    "egress": 8012687,
+    "enter": 2322797,
+    "history": 3153839,
+    "history_bytes": 76495928,
+    "internal": 72502,
+    "nonempty_histories": 20297,
+    "stage_bytes": [
+      76348704,
+      263182272,
+      2383680
+    ]
+  },
+  "packed_journey": {
+    "dynamic_bytes": 377103336,
+    "egress": 8012687,
+    "enter": 2322797,
+    "history": 3153839,
+    "history_bytes": 76495928,
+    "internal": 72502,
+    "nonempty_histories": 20297,
+    "stage_bytes": [
+      67130032,
+      231381472,
+      2095904
+    ]
+  },
+  "actual_journey_reduction_bytes": 41307248,
+  "road_decoded_rows_unchanged": 79793302
+}

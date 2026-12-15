@@ -1,0 +1,945 @@
+{
+  "schema": "akm4-e1-balanced-quotient-disposition-v0",
+  "status": "PARTIAL",
+  "scoped_result": "EXACT_SUCCESSOR_BALANCED_RING_AND_OPEN_TRIAL_QUOTIENT_PASS",
+  "baseline": "a0fcf15d0231cd80984fb3beae3f8a2103478515",
+  "source_authority": "448c2c2984e72378dd79344b715c85f3801795f9",
+  "open": {
+    "same_den_receipts": 18,
+    "prior_frozen_256_digest_matches": 6,
+    "prior_fine_digest_matches": 12,
+    "finest_cdf_pass": 6,
+    "finest_raw_pass": 6,
+    "fine_vs_frozen_cdf_pass": 2,
+    "fine_vs_frozen_raw_pass": 6,
+    "max_finest_raw": 0.00004528985507246377,
+    "commits": 30395933,
+    "trials": 30400062,
+    "active_owner_trial_slots": 211737925,
+    "active_group_trial_slots": 59888721,
+    "stationary_owner_trial_slots": 151849204,
+    "nontrivial_live_sharing_trials": 0,
+    "cases": [
+      {
+        "case": "merge",
+        "finest": {
+          "capped_w1_s": 0.0,
+          "case": "merge",
+          "cdf_pass": true,
+          "cdf_sup_front_clear_sink": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "common_quarter_rank_flux_pass": true,
+          "common_quarter_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "den": 4096,
+          "matched_p95_s": 0.0,
+          "method": "rk4",
+          "p95_limit_s": 1.0,
+          "p95_pass": true,
+          "raw_rank_flux_pass": true,
+          "raw_rank_flux_sup": [
+            0.000022644927536231884,
+            0.000022644927536231884
+          ],
+          "reference_den": 16384,
+          "reference_method": "rk4",
+          "unmatched": 0
+        },
+        "fine_vs_frozen_d256": {
+          "capped_w1_s": 2.8312206268310547E-7,
+          "case": "merge",
+          "cdf_pass": false,
+          "cdf_sup_front_clear_sink": [
+            0.125,
+            0.125,
+            0.125
+          ],
+          "common_quarter_rank_flux_pass": true,
+          "common_quarter_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "den": 16384,
+          "matched_p95_s": 5.960464477539062E-7,
+          "method": "rk4",
+          "p95_limit_s": 1.0,
+          "p95_pass": true,
+          "raw_rank_flux_pass": true,
+          "raw_rank_flux_sup": [
+            0.00033967391304347825,
+            0.00033967391304347825
+          ],
+          "reference_den": 256,
+          "reference_method": "rk4",
+          "unmatched": 0
+        },
+        "quotient": {
+          "active_group_slots": 5727212,
+          "active_owner_slots": 6284400,
+          "frozen": 7,
+          "groups": 1,
+          "max_groups": 8,
+          "nontrivial_live_sharing_trials": 0,
+          "present_owner_slots": 11040520,
+          "retired_owner_slots": 4756120,
+          "rhs_scalar_evaluations": 22908848,
+          "stationary_owner_slots": 557188,
+          "trials": 1380065,
+          "zero_group_trials": 0
+        }
+      },
+      {
+        "case": "diverge",
+        "finest": {
+          "capped_w1_s": 0.0,
+          "case": "diverge",
+          "cdf_pass": true,
+          "cdf_sup_front_clear_sink": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "common_quarter_rank_flux_pass": true,
+          "common_quarter_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "den": 4096,
+          "matched_p95_s": 0.0,
+          "method": "rk4",
+          "p95_limit_s": 1.0,
+          "p95_pass": true,
+          "raw_rank_flux_pass": true,
+          "raw_rank_flux_sup": [
+            0.00004528985507246377,
+            0.00004528985507246377
+          ],
+          "reference_den": 16384,
+          "reference_method": "rk4",
+          "unmatched": 0
+        },
+        "fine_vs_frozen_d256": {
+          "capped_w1_s": 1.1920928955078125E-7,
+          "case": "diverge",
+          "cdf_pass": false,
+          "cdf_sup_front_clear_sink": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "common_quarter_rank_flux_pass": true,
+          "common_quarter_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "den": 16384,
+          "matched_p95_s": 2.384185791015625E-7,
+          "method": "rk4",
+          "p95_limit_s": 1.0,
+          "p95_pass": true,
+          "raw_rank_flux_pass": true,
+          "raw_rank_flux_sup": [
+            0.0006793478260869565,
+            0.0006793478260869565
+          ],
+          "reference_den": 256,
+          "reference_method": "rk4",
+          "unmatched": 0
+        },
+        "quotient": {
+          "active_group_slots": 1776664,
+          "active_owner_slots": 1776664,
+          "frozen": 7,
+          "groups": 1,
+          "max_groups": 4,
+          "nontrivial_live_sharing_trials": 0,
+          "present_owner_slots": 2725148,
+          "retired_owner_slots": 948484,
+          "rhs_scalar_evaluations": 7106656,
+          "stationary_owner_slots": 0,
+          "trials": 681287,
+          "zero_group_trials": 0
+        }
+      },
+      {
+        "case": "mixed",
+        "finest": {
+          "capped_w1_s": 0.0,
+          "case": "mixed",
+          "cdf_pass": true,
+          "cdf_sup_front_clear_sink": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "common_quarter_rank_flux_pass": true,
+          "common_quarter_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "den": 4096,
+          "matched_p95_s": 0.0,
+          "method": "rk4",
+          "p95_limit_s": 1.0,
+          "p95_pass": true,
+          "raw_rank_flux_pass": true,
+          "raw_rank_flux_sup": [
+            0.000022644927536231884,
+            0.000022644927536231884
+          ],
+          "reference_den": 16384,
+          "reference_method": "rk4",
+          "unmatched": 0
+        },
+        "fine_vs_frozen_d256": {
+          "capped_w1_s": 1.1920928955078125E-7,
+          "case": "mixed",
+          "cdf_pass": false,
+          "cdf_sup_front_clear_sink": [
+            0.125,
+            0.125,
+            0.125
+          ],
+          "common_quarter_rank_flux_pass": true,
+          "common_quarter_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "den": 16384,
+          "matched_p95_s": 2.384185791015625E-7,
+          "method": "rk4",
+          "p95_limit_s": 1.0,
+          "p95_pass": true,
+          "raw_rank_flux_pass": true,
+          "raw_rank_flux_sup": [
+            0.00033967391304347825,
+            0.00033967391304347825
+          ],
+          "reference_den": 256,
+          "reference_method": "rk4",
+          "unmatched": 0
+        },
+        "quotient": {
+          "active_group_slots": 4643167,
+          "active_owner_slots": 4970339,
+          "frozen": 7,
+          "groups": 1,
+          "max_groups": 8,
+          "nontrivial_live_sharing_trials": 0,
+          "present_owner_slots": 8425056,
+          "retired_owner_slots": 3454717,
+          "rhs_scalar_evaluations": 18572668,
+          "stationary_owner_slots": 327172,
+          "trials": 1053132,
+          "zero_group_trials": 0
+        }
+      },
+      {
+        "case": "reopening",
+        "finest": {
+          "capped_w1_s": 0.0,
+          "case": "reopening",
+          "cdf_pass": true,
+          "cdf_sup_front_clear_sink": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "common_quarter_rank_flux_pass": true,
+          "common_quarter_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "den": 4096,
+          "matched_p95_s": 0.0,
+          "method": "rk4",
+          "p95_limit_s": 1.0,
+          "p95_pass": true,
+          "raw_rank_flux_pass": true,
+          "raw_rank_flux_sup": [
+            0.000022644927536231884,
+            0.000033967391304347826
+          ],
+          "reference_den": 16384,
+          "reference_method": "rk4",
+          "unmatched": 0
+        },
+        "fine_vs_frozen_d256": {
+          "capped_w1_s": 1.2665987014770508E-7,
+          "case": "reopening",
+          "cdf_pass": false,
+          "cdf_sup_front_clear_sink": [
+            0.125,
+            0.125,
+            0.125
+          ],
+          "common_quarter_rank_flux_pass": true,
+          "common_quarter_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "den": 16384,
+          "matched_p95_s": 3.5762786865234375E-7,
+          "method": "rk4",
+          "p95_limit_s": 1.0,
+          "p95_pass": true,
+          "raw_rank_flux_pass": true,
+          "raw_rank_flux_sup": [
+            0.00033967391304347825,
+            0.0005208333333333333
+          ],
+          "reference_den": 256,
+          "reference_method": "rk4",
+          "unmatched": 0
+        },
+        "quotient": {
+          "active_group_slots": 5384457,
+          "active_owner_slots": 6513465,
+          "frozen": 7,
+          "groups": 1,
+          "max_groups": 7,
+          "nontrivial_live_sharing_trials": 0,
+          "present_owner_slots": 9937760,
+          "retired_owner_slots": 3424295,
+          "rhs_scalar_evaluations": 21537828,
+          "stationary_owner_slots": 1129008,
+          "trials": 1242220,
+          "zero_group_trials": 0
+        }
+      },
+      {
+        "case": "blocked",
+        "finest": {
+          "capped_w1_s": 0.0,
+          "case": "blocked",
+          "cdf_pass": true,
+          "cdf_sup_front_clear_sink": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "common_quarter_rank_flux_pass": true,
+          "common_quarter_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "den": 4096,
+          "matched_p95_s": 0.0,
+          "method": "rk4",
+          "p95_limit_s": 1.0,
+          "p95_pass": true,
+          "raw_rank_flux_pass": true,
+          "raw_rank_flux_sup": [
+            0.000022644927536231884,
+            0.000022644927536231884
+          ],
+          "reference_den": 16384,
+          "reference_method": "rk4",
+          "unmatched": 0
+        },
+        "fine_vs_frozen_d256": {
+          "capped_w1_s": 0.0,
+          "case": "blocked",
+          "cdf_pass": true,
+          "cdf_sup_front_clear_sink": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "common_quarter_rank_flux_pass": true,
+          "common_quarter_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "den": 16384,
+          "matched_p95_s": 0.0,
+          "method": "rk4",
+          "p95_limit_s": 1.0,
+          "p95_pass": true,
+          "raw_rank_flux_pass": true,
+          "raw_rank_flux_sup": [
+            0.00033967391304347825,
+            0.0003283514492753623
+          ],
+          "reference_den": 256,
+          "reference_method": "rk4",
+          "unmatched": 0
+        },
+        "quotient": {
+          "active_group_slots": 29778064,
+          "active_owner_slots": 69099808,
+          "frozen": 5,
+          "groups": 3,
+          "max_groups": 4,
+          "nontrivial_live_sharing_trials": 0,
+          "present_owner_slots": 78643488,
+          "retired_owner_slots": 9543680,
+          "rhs_scalar_evaluations": 119112256,
+          "stationary_owner_slots": 39321744,
+          "trials": 9830436,
+          "zero_group_trials": 0
+        }
+      },
+      {
+        "case": "closed",
+        "finest": {
+          "capped_w1_s": 0.0,
+          "case": "closed",
+          "cdf_pass": true,
+          "cdf_sup_front_clear_sink": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "common_quarter_rank_flux_pass": true,
+          "common_quarter_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "den": 4096,
+          "matched_p95_s": null,
+          "method": "rk4",
+          "p95_limit_s": null,
+          "p95_pass": null,
+          "raw_rank_flux_pass": true,
+          "raw_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "reference_den": 16384,
+          "reference_method": "rk4",
+          "unmatched": 0
+        },
+        "fine_vs_frozen_d256": {
+          "capped_w1_s": 0.0,
+          "case": "closed",
+          "cdf_pass": true,
+          "cdf_sup_front_clear_sink": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "common_quarter_rank_flux_pass": true,
+          "common_quarter_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "den": 16384,
+          "matched_p95_s": null,
+          "method": "rk4",
+          "p95_limit_s": null,
+          "p95_pass": null,
+          "raw_rank_flux_pass": true,
+          "raw_rank_flux_sup": [
+            0.0,
+            0.0
+          ],
+          "reference_den": 256,
+          "reference_method": "rk4",
+          "unmatched": 0
+        },
+        "quotient": {
+          "active_group_slots": 0,
+          "active_owner_slots": 78643200,
+          "frozen": 8,
+          "groups": 0,
+          "max_groups": 0,
+          "nontrivial_live_sharing_trials": 0,
+          "present_owner_slots": 78643200,
+          "retired_owner_slots": 0,
+          "rhs_scalar_evaluations": 0,
+          "stationary_owner_slots": 78643200,
+          "trials": 9830400,
+          "zero_group_trials": 9830400
+        }
+      }
+    ]
+  },
+  "rings": {
+    "sampled_runs": 21,
+    "large_ring_runs": 1,
+    "localized_runs": 21,
+    "periods": [
+      {
+        "name": "alternating",
+        "owners": 4,
+        "groups": 2,
+        "marked_groups": 4
+      },
+      {
+        "name": "clustered",
+        "owners": 4,
+        "groups": 4,
+        "marked_groups": 4
+      },
+      {
+        "name": "pulse",
+        "owners": 32,
+        "groups": 32,
+        "marked_groups": 32
+      },
+      {
+        "name": "mixed_periodic",
+        "owners": 32,
+        "groups": 4,
+        "marked_groups": 4
+      },
+      {
+        "name": "pair_a",
+        "owners": 32,
+        "groups": 4,
+        "marked_groups": 4
+      },
+      {
+        "name": "pair_b",
+        "owners": 32,
+        "groups": 8,
+        "marked_groups": 8
+      },
+      {
+        "name": "mixed_holdout",
+        "owners": 32,
+        "groups": 32,
+        "marked_groups": 32
+      }
+    ],
+    "initial_owner_phase_checks": 18616824,
+    "localized_owner_phase_checks": 111477240,
+    "localized_roots": 258,
+    "expanded_root_checks": 504,
+    "min_real_trial_slope_bound_mps": 1.7735521376196504,
+    "finest_localized_cdf_pass": 7,
+    "coarse_localized_cdf_pass": 6,
+    "max_finest_sample_error": [
+      4.304396838961111E-10,
+      4.1551606599909974E-10,
+      4.203908332556239E-10
+    ]
+  },
+  "finite": {
+    "binary_word_cases": 8190,
+    "class_acceleration_mps2": [
+      2.0,
+      1.0
+    ],
+    "pair_counts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "pair_product_derivative_m2_s": [
+      0.0,
+      1.0
+    ],
+    "successor_word_equivalence_checks": 1007610
+  },
+  "standalone": {
+    "compact": {
+      "commits": 512,
+      "final_marked_cell_stock": [
+        [
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ],
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ]
+        ],
+        [
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ],
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ]
+        ],
+        [
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ],
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ]
+        ],
+        [
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ],
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ]
+        ]
+      ],
+      "final_marked_face_counts": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "kinetic_groups": 4,
+      "marked_groups": 4,
+      "mode": "compact",
+      "owner_mark_state_sha256": "955ab57d9c7a8d352714e80737b62f811c682e48eabe9feab95b0de37f66c999",
+      "owners": 32768,
+      "schema": "akm4-e1-ring-standalone-v0",
+      "scope": "same-law primary ring compute and marked face/stock consumer; no expanded audit or sampled state histories; final owner digest streamed",
+      "stats": {
+        "expanded_dynamic_states_in_primary": 4,
+        "immutable_word_bytes": 262144,
+        "independent_reference": false,
+        "independent_root_checks": 0,
+        "localized_roots": 0,
+        "min_crossing_start_speed_mps": null,
+        "min_real_trial_slope_bound_mps": null,
+        "observer_sha256": "133780603f55f3764c9eca467992f32390749a92a9c01823a362e8f60a747df3",
+        "primary_flow_bytes": 608,
+        "primary_geometry_bytes": 32,
+        "primary_passage_bytes": 64
+      }
+    },
+    "expanded": {
+      "commits": 512,
+      "final_marked_cell_stock": [
+        [
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ],
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ]
+        ],
+        [
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ],
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ]
+        ],
+        [
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ],
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ]
+        ],
+        [
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ],
+          [
+            2048,
+            0
+          ],
+          [
+            0,
+            2048
+          ]
+        ]
+      ],
+      "final_marked_face_counts": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "kinetic_groups": 32768,
+      "marked_groups": 32768,
+      "mode": "expanded",
+      "owner_mark_state_sha256": "955ab57d9c7a8d352714e80737b62f811c682e48eabe9feab95b0de37f66c999",
+      "owners": 32768,
+      "schema": "akm4-e1-ring-standalone-v0",
+      "scope": "same-law primary ring compute and marked face/stock consumer; no expanded audit or sampled state histories; final owner digest streamed",
+      "stats": {
+        "expanded_dynamic_states_in_primary": 32768,
+        "immutable_word_bytes": 262144,
+        "independent_reference": false,
+        "independent_root_checks": 0,
+        "localized_roots": 0,
+        "min_crossing_start_speed_mps": null,
+        "min_real_trial_slope_bound_mps": null,
+        "observer_sha256": "133780603f55f3764c9eca467992f32390749a92a9c01823a362e8f60a747df3",
+        "primary_flow_bytes": 4980736,
+        "primary_geometry_bytes": 262144,
+        "primary_passage_bytes": 524288
+      }
+    },
+    "benchmark": [
+      {
+        "mode": "compact",
+        "measurements": [
+          3772571,
+          3327330,
+          3069774,
+          3392512,
+          3389788
+        ],
+        "median_ns": 3389788,
+        "min_ns": 3069774,
+        "max_ns": 3772571
+      },
+      {
+        "mode": "expanded",
+        "measurements": [
+          896673123,
+          715220218,
+          652921101,
+          561633435,
+          574829487
+        ],
+        "median_ns": 652921101,
+        "min_ns": 561633435,
+        "max_ns": 896673123
+      }
+    ],
+    "observations_and_final_digest_equal": true,
+    "primary_flow_reduction": 8192
+  },
+  "verification": {
+    "headless_passed": 246,
+    "failed": 0,
+    "ignored": 0,
+    "worker_matrix_byte_equal": true,
+    "original_gates_unchanged": true,
+    "native_subagent": "NOT_RUN_NO_TOOL",
+    "full_ci": false
+  },
+  "limitations": [
+    "open fixed scheduler retains all owner identities and positions; zero true moving-group sharing in original six cases",
+    "nonperiodic ring exact fallback has no state contraction",
+    "ring point-front counts are not full footprint/queue storage",
+    "localized RK4 trial crossing not a certified continuous ODE or global hybrid root",
+    "fine open ordered reference conflicts with frozen d256 at strict CDF; no replacement authorized",
+    "arbitrary evolving interacting mesoscopic closure and common full coupled-city integration not established",
+    "standalone timing special periodic ring only; no city performance claim"
+  ],
+  "remaining_nodes": [
+    "E1",
+    "E8",
+    "E9"
+  ],
+  "actionable_nodes": [
+    "E1",
+    "E8"
+  ],
+  "new_nodes": 0,
+  "release_accepted": false
+}

@@ -1,0 +1,23 @@
+// Behavioral RED reproduction against the unchanged historical kernel.
+// rustc --edition=2021 --test --crate-name c05_kernel_red C05_KERNEL_RED.txt -o /tmp/akm4_c05_kernel_red
+// /tmp/akm4_c05_kernel_red red_ --nocapture
+#[path = "../../crates/metroflow-headless/src/akm4_footprint/midpoint/conditional_kernel.rs"]
+mod old;
+
+#[test]
+fn red_old_plateau_must_move_at_positive_gap() {
+    let y = old::closed(0., 4., 2., 0., 0.25, 1.);
+    println!("old midpoint speed at h=2,v=0,eta=1: {y:.17e}");
+    assert!(y > 0., "positive-gap stopped vehicle must advance");
+}
+
+#[test]
+fn red_old_near_stop_must_equal_original_midpoint() {
+    let h = 1. / 128.;
+    let t = 0.25;
+    let expected = (t * h / 8.) / (1. + t / 2. + t * t / 16.);
+    let actual = old::closed(0., 4., h, 0., t, 1.);
+    println!("near-stop old={actual:.17e}, exact={expected:.17e}");
+    assert!((actual - expected).abs() <= 2e-12,
+        "exact first-bin response must recover the original midpoint");
+}

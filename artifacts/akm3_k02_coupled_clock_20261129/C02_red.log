@@ -1,0 +1,53 @@
+warning: fields `h1`, `v1`, `h2`, and `v2` are never read
+  --> crates/metroflow-headless/src/akm3/coupled.rs:30:5
+   |
+29 | pub struct Scratch {
+   |            ------- fields in this struct
+30 |     h1: Vec<f64>,
+   |     ^^
+31 |     v1: Vec<f64>,
+   |     ^^
+32 |     h2: Vec<f64>,
+   |     ^^
+33 |     v2: Vec<f64>,
+   |     ^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `gap` is never used
+  --> crates/metroflow-headless/src/akm3/coupled.rs:62:4
+   |
+62 | fn gap(h: &[f64], n: &[u64]) -> f64 {
+   |    ^^^
+
+warning: function `inspect` is never used
+  --> crates/metroflow-headless/src/akm3/coupled.rs:65:4
+   |
+65 | fn inspect(
+   |    ^^^^^^^
+
+warning: function `euler` is never used
+   --> crates/metroflow-headless/src/akm3/coupled.rs:117:4
+    |
+117 | fn euler(
+    |    ^^^^^
+
+
+running 1 test
+akm3::coupled::tests::active_target_changes_actual_velocity_once --- FAILED
+
+failures:
+
+---- akm3::coupled::tests::active_target_changes_actual_velocity_once stdout ----
+
+thread 'akm3::coupled::tests::active_target_changes_actual_velocity_once' (966665) panicked at crates/metroflow-headless/src/akm3/coupled.rs:168:81:
+called `Result::unwrap()` on an `Err` value: "coupled step not implemented"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    akm3::coupled::tests::active_target_changes_actual_velocity_once
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 72 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

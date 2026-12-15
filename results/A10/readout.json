@@ -1,0 +1,2457 @@
+{
+  "cases": [
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F1_NOMINAL",
+      "identical_trip_rows": false,
+      "max_paired_exit_difference_s": 1.1368683772161603e-13,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 2
+    },
+    {
+      "basis": "local_reference_only",
+      "id": "A10_F2_NOMINAL",
+      "minimum_gap_m": 1.0
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_NOMINAL",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F4_NOMINAL",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 32
+    },
+    {
+      "A_departure_enroute_switches": [
+        32,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F5_NOMINAL",
+      "identical_trip_rows": false,
+      "max_paired_exit_difference_s": 700.0056828498921,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "earlier_announced_closure_predictor_in_arm_A",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_NOMINAL",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU0_LAT0_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU0_LAT0_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU0_LAT0_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU0_LAT60_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU0_LAT60_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU0_LAT60_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU0_LAT300_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU0_LAT300_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU0_LAT300_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU120_LAT0_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU120_LAT0_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU120_LAT0_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU120_LAT60_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU120_LAT60_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU120_LAT300_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU120_LAT300_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU120_LAT300_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU600_LAT0_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU600_LAT0_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU600_LAT0_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU600_LAT60_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU600_LAT60_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU600_LAT60_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU600_LAT300_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU600_LAT300_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_STRESS_TAU600_LAT300_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        3,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU0_LAT0_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": false,
+      "scope": "preprobe_state_unmatched",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        3,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU0_LAT0_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": false,
+      "scope": "preprobe_state_unmatched",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        3,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU0_LAT0_K4",
+      "identical_trip_rows": false,
+      "max_paired_exit_difference_s": 20.000000257257398,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": false,
+      "scope": "preprobe_state_unmatched",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_STRESS_TAU0_LAT60_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_STRESS_TAU0_LAT60_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU0_LAT60_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_STRESS_TAU0_LAT300_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_STRESS_TAU0_LAT300_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU0_LAT300_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        3,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU120_LAT0_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": false,
+      "scope": "preprobe_state_unmatched",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        3,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU120_LAT0_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": false,
+      "scope": "preprobe_state_unmatched",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        3,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU120_LAT0_K4",
+      "identical_trip_rows": false,
+      "max_paired_exit_difference_s": 20.000000257257398,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": false,
+      "scope": "preprobe_state_unmatched",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_STRESS_TAU120_LAT60_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU120_LAT60_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_STRESS_TAU120_LAT300_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_STRESS_TAU120_LAT300_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU120_LAT300_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        3,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU600_LAT0_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": false,
+      "scope": "preprobe_state_unmatched",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        3,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU600_LAT0_K1",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": false,
+      "scope": "preprobe_state_unmatched",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        3,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU600_LAT0_K4",
+      "identical_trip_rows": false,
+      "max_paired_exit_difference_s": 20.000000257257398,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": false,
+      "scope": "preprobe_state_unmatched",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_STRESS_TAU600_LAT60_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_STRESS_TAU600_LAT60_K1",
+      "identical_trip_rows": false,
+      "max_paired_exit_difference_s": 20.000000257257398,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU600_LAT60_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_STRESS_TAU600_LAT300_K0",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_STRESS_TAU600_LAT300_K1",
+      "identical_trip_rows": false,
+      "max_paired_exit_difference_s": 20.000000257257398,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F6_STRESS_TAU600_LAT300_K4",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F1_DT0p25",
+      "identical_trip_rows": false,
+      "max_paired_exit_difference_s": 1.1368683772161603e-13,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 2
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F1_DT0p125",
+      "identical_trip_rows": false,
+      "max_paired_exit_difference_s": 1.1368683772161603e-13,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 2
+    },
+    {
+      "basis": "local_reference_only",
+      "id": "A10_F2_DT2p5",
+      "minimum_gap_m": 1.0
+    },
+    {
+      "basis": "local_reference_only",
+      "id": "A10_F2_DT1p25",
+      "minimum_gap_m": 1.0
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_DT2p5",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_DT1p25",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F4_DT2p5",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 32
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F4_DT1p25",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 32
+    },
+    {
+      "A_departure_enroute_switches": [
+        32,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F5_DT2p5",
+      "identical_trip_rows": false,
+      "max_paired_exit_difference_s": 700.0056828498921,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "earlier_announced_closure_predictor_in_arm_A",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        32,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F5_DT1p25",
+      "identical_trip_rows": false,
+      "max_paired_exit_difference_s": 700.0056828498921,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "earlier_announced_closure_predictor_in_arm_A",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_DT2p5",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_DT1p25",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_REFRESH30",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_F3_REFRESH15",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_REFRESH30",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 20,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_F6_REFRESH15",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 40,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_CTL_SPATIAL_SUPPORT",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 0,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "B_departure_enroute_switches": [
+        4,
+        0
+      ],
+      "id": "A10_CTL_UNRELEASED_INFORMATION",
+      "identical_trip_rows": false,
+      "max_paired_exit_difference_s": 20.000000257257398,
+      "preprobe_rows": 11,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 40
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "id": "A10_CTL_ZERO_COUPLING",
+      "identical_trip_rows": true,
+      "max_paired_exit_difference_s": 0.0,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    },
+    {
+      "A_departure_enroute_switches": [
+        0,
+        3
+      ],
+      "B_departure_enroute_switches": [
+        0,
+        0
+      ],
+      "id": "A10_CTL_FROZEN_STATE",
+      "identical_trip_rows": false,
+      "max_paired_exit_difference_s": 20.000000257257398,
+      "preprobe_rows": 10,
+      "same_recorded_preprobe": true,
+      "scope": "bound_fixture",
+      "trips_per_arm": 3
+    }
+  ],
+  "continuations": [
+    {
+      "id": "A10_F1_RESUME_NOMINAL_B",
+      "terminal_state_sha256": "49e4d627de95b7185a32495b0289d8a34333fcbc09cc3382b5ff7bda44d4f5b9"
+    },
+    {
+      "id": "A10_F3_RESUME_NOMINAL_B",
+      "terminal_state_sha256": "986c31a3501f2818b5a716d783c4b324ff369b64eaa3479046993f0032467012"
+    },
+    {
+      "id": "A10_F4_RESUME_NOMINAL_B",
+      "terminal_state_sha256": "e01216d031f40780bd71f2ce09995f48758f9a229267d60dab6a0872ab0bb386"
+    },
+    {
+      "id": "A10_F5_RESUME_NOMINAL_B",
+      "terminal_state_sha256": "bbf0a3319d29ece4ec30d3b868982208ccabaa2c303941099a9cf32c36ffebce"
+    },
+    {
+      "id": "A10_F6_RESUME_NOMINAL_B",
+      "terminal_state_sha256": "7b166327f6774eac2a19a7fcb0754eb5544a907752ad05f0292efc4747c258d6"
+    }
+  ],
+  "execution_binary_sha256": "a724ec833a9171193f91137cac48d7d189bf8b903faec026f868b44283ce536c",
+  "invocations": {
+    "A10_CTL_FROZEN_STATE_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23793664,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_CTL_FROZEN_STATE_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23556096,
+      "scope": "bound_fixture",
+      "wall_s": 0.04
+    },
+    "A10_CTL_SPATIAL_SUPPORT_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23793664,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_CTL_SPATIAL_SUPPORT_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23760896,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_CTL_UNRELEASED_INFORMATION_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24051712,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_CTL_UNRELEASED_INFORMATION_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24125440,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_CTL_ZERO_COUPLING_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23793664,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_CTL_ZERO_COUPLING_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23437312,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F1_DT0p125_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 22966272,
+      "scope": "bound_fixture",
+      "wall_s": 0.16
+    },
+    "A10_F1_DT0p125_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23879680,
+      "scope": "bound_fixture",
+      "wall_s": 0.19
+    },
+    "A10_F1_DT0p25_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24018944,
+      "scope": "bound_fixture",
+      "wall_s": 0.08
+    },
+    "A10_F1_DT0p25_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23572480,
+      "scope": "bound_fixture",
+      "wall_s": 0.11
+    },
+    "A10_F1_NOMINAL_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23384064,
+      "scope": "bound_fixture",
+      "wall_s": 0.09
+    },
+    "A10_F1_NOMINAL_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23232512,
+      "scope": "bound_fixture",
+      "wall_s": 0.06
+    },
+    "A10_F1_RESUME_NOMINAL_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23277568,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F2_DT1p25_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 11411456,
+      "scope": "local_delayed_braking_reference",
+      "wall_s": 0.0
+    },
+    "A10_F2_DT1p25_B": {
+      "execution": "not_run",
+      "reason": "missing delayed-leader history receiver or its required source checkpoint",
+      "scope": "BLOCKED_DEPENDENCY"
+    },
+    "A10_F2_DT2p5_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 11087872,
+      "scope": "local_delayed_braking_reference",
+      "wall_s": 0.0
+    },
+    "A10_F2_DT2p5_B": {
+      "execution": "not_run",
+      "reason": "missing delayed-leader history receiver or its required source checkpoint",
+      "scope": "BLOCKED_DEPENDENCY"
+    },
+    "A10_F2_NOMINAL_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 11415552,
+      "scope": "local_delayed_braking_reference",
+      "wall_s": 0.0
+    },
+    "A10_F2_NOMINAL_B": {
+      "execution": "not_run",
+      "reason": "missing delayed-leader history receiver or its required source checkpoint",
+      "scope": "BLOCKED_DEPENDENCY"
+    },
+    "A10_F2_RESUME_NOMINAL_B": {
+      "execution": "not_run",
+      "reason": "missing delayed-leader history receiver or its required source checkpoint",
+      "scope": "BLOCKED_DEPENDENCY"
+    },
+    "A10_F3_DT1p25_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 21987328,
+      "scope": "bound_fixture",
+      "wall_s": 0.06
+    },
+    "A10_F3_DT1p25_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23773184,
+      "scope": "bound_fixture",
+      "wall_s": 0.07
+    },
+    "A10_F3_DT2p5_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23629824,
+      "scope": "bound_fixture",
+      "wall_s": 0.04
+    },
+    "A10_F3_DT2p5_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23887872,
+      "scope": "bound_fixture",
+      "wall_s": 0.04
+    },
+    "A10_F3_NOMINAL_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23896064,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_NOMINAL_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23535616,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_REFRESH15_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23556096,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_REFRESH15_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23371776,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_REFRESH30_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23568384,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_REFRESH30_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23703552,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_RESUME_NOMINAL_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24117248,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F3_STRESS_TAU0_LAT0_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24068096,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT0_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23953408,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT0_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23883776,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT0_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23846912,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT0_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24068096,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT0_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24014848,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT300_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23343104,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT300_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23609344,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT300_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23670784,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT300_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23691264,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT300_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23240704,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT300_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24035328,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT60_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23539712,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT60_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23863296,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT60_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23891968,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT60_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23621632,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT60_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24133632,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU0_LAT60_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23785472,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT0_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24002560,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT0_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23560192,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT0_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23543808,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT0_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24064000,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT0_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23678976,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT0_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23838720,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT300_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23781376,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT300_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24268800,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT300_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23576576,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT300_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23785472,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT300_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23687168,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT300_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23662592,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT60_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23412736,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT60_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 21995520,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT60_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24158208,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU120_LAT60_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23728128,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT0_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23949312,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT0_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23736320,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT0_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23601152,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT0_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23928832,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT0_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23748608,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT0_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23752704,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT300_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23744512,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT300_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23465984,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT300_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23175168,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT300_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23703552,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT300_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23568384,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT300_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23842816,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT60_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 21975040,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT60_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 22036480,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT60_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 22249472,
+      "scope": "bound_fixture",
+      "wall_s": 0.08
+    },
+    "A10_F3_STRESS_TAU600_LAT60_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23957504,
+      "scope": "bound_fixture",
+      "wall_s": 0.04
+    },
+    "A10_F3_STRESS_TAU600_LAT60_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23937024,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F3_STRESS_TAU600_LAT60_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23769088,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F4_DT1p25_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23437312,
+      "scope": "bound_fixture",
+      "wall_s": 0.05
+    },
+    "A10_F4_DT1p25_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23826432,
+      "scope": "bound_fixture",
+      "wall_s": 0.05
+    },
+    "A10_F4_DT2p5_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23564288,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F4_DT2p5_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23867392,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F4_NOMINAL_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24141824,
+      "scope": "bound_fixture",
+      "wall_s": 0.02
+    },
+    "A10_F4_NOMINAL_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 22024192,
+      "scope": "bound_fixture",
+      "wall_s": 0.02
+    },
+    "A10_F4_RESUME_NOMINAL_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24117248,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F5_DT1p25_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23969792,
+      "scope": "earlier_closure_predictor_only",
+      "wall_s": 0.04
+    },
+    "A10_F5_DT1p25_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23662592,
+      "scope": "bound_fixture",
+      "wall_s": 0.05
+    },
+    "A10_F5_DT2p5_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24158208,
+      "scope": "earlier_closure_predictor_only",
+      "wall_s": 0.03
+    },
+    "A10_F5_DT2p5_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23846912,
+      "scope": "bound_fixture",
+      "wall_s": 0.04
+    },
+    "A10_F5_NOMINAL_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23859200,
+      "scope": "earlier_closure_predictor_only",
+      "wall_s": 0.02
+    },
+    "A10_F5_NOMINAL_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23732224,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F5_RESUME_NOMINAL_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 24420352,
+      "scope": "bound_fixture",
+      "wall_s": 0.02
+    },
+    "A10_F6_DT1p25_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23744512,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F6_DT1p25_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23662592,
+      "scope": "bound_fixture",
+      "wall_s": 0.03
+    },
+    "A10_F6_DT2p5_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23453696,
+      "scope": "bound_fixture",
+      "wall_s": 0.08
+    },
+    "A10_F6_DT2p5_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23404544,
+      "scope": "bound_fixture",
+      "wall_s": 0.02
+    },
+    "A10_F6_NOMINAL_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23552000,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_NOMINAL_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23650304,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_REFRESH15_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23605248,
+      "scope": "bound_fixture",
+      "wall_s": 0.02
+    },
+    "A10_F6_REFRESH15_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23351296,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_REFRESH30_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23560192,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_REFRESH30_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 22048768,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_RESUME_NOMINAL_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23764992,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT0_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23519232,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT0_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23638016,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT0_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23592960,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT0_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23777280,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT0_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23961600,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT0_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23310336,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT300_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23588864,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT300_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23216128,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT300_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23490560,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT300_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23416832,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT300_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23613440,
+      "scope": "bound_fixture",
+      "wall_s": 0.02
+    },
+    "A10_F6_STRESS_TAU0_LAT300_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23359488,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT60_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23740416,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT60_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23650304,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT60_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23228416,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT60_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23498752,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT60_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23797760,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU0_LAT60_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23482368,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT0_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23658496,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT0_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 22937600,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT0_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23908352,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT0_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23494656,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT0_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23904256,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT0_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 21553152,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT300_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23441408,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT300_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23707648,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT300_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23351296,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT300_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23887872,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT300_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23527424,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT300_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23289856,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT60_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23990272,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT60_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23429120,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT60_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23478272,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU120_LAT60_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23089152,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT0_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23818240,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT0_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23769088,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT0_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23420928,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT0_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23494656,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT0_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23601152,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT0_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23658496,
+      "scope": "executed_pair_unmatched_preprobe",
+      "wall_s": 0.05
+    },
+    "A10_F6_STRESS_TAU600_LAT300_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 21831680,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT300_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23748608,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT300_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23535616,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT300_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23617536,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT300_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23519232,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT300_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23445504,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT60_K0_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23482368,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT60_K0_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23269376,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT60_K1_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23339008,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT60_K1_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23195648,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT60_K4_A": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23506944,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    },
+    "A10_F6_STRESS_TAU600_LAT60_K4_B": {
+      "execution": "completed",
+      "exit_code": 0,
+      "peak_rss_bytes": 23375872,
+      "scope": "bound_fixture",
+      "wall_s": 0.01
+    }
+  },
+  "launched": 158,
+  "max_rss_bytes": 24420352,
+  "max_wall_s": 0.19,
+  "node_terminal": "RESTRICTED_RESULT",
+  "not_run_requires_production_leader_history": [
+    "A10_F2_NOMINAL_B",
+    "A10_F2_DT2p5_B",
+    "A10_F2_DT1p25_B",
+    "A10_F2_RESUME_NOMINAL_B"
+  ],
+  "sum_wall_s": 4.179999999999987,
+  "zero_exit": 158
+}

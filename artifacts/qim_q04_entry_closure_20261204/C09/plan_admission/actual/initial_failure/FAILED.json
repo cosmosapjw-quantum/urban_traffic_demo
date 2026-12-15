@@ -1,0 +1,7 @@
+{
+  "automatic_retry": false,
+  "error_type": "FileNotFoundError",
+  "full_q04_completion": false,
+  "message": "[Errno 2] No such file or directory: 'crates'",
+  "preserved_source_edits_and_outputs_require_explicit_review": true
+}

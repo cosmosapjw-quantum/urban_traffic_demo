@@ -1,0 +1,346 @@
+{
+  "scope": "Existing E4 finite-information and overlapping suffix discrimination on the E3 first-order reference; no new DAG",
+  "parent": "302052d13130029396d75d951ae59fe8d6dfbf50",
+  "normative_plan_sha256": "2bc404d879a912ebd9da25e2e1d7a6333a5f3c1163fdba9f9299ca892f282727",
+  "research_stages": {
+    "theory": 10,
+    "coding": 10,
+    "classification": "COMPLETED_SCOPED_EXECUTION_EVIDENCE_ONLY"
+  },
+  "node_count": {
+    "original_experiment_ids": [
+      "E0",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9"
+    ],
+    "total": 10,
+    "reference_experiment_fulfilled": [
+      "E0",
+      "E3",
+      "E4"
+    ],
+    "remaining": 7,
+    "remaining_ids": [
+      "E1",
+      "E2",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9"
+    ],
+    "actionable": 6,
+    "not_authorized": [
+      "E9"
+    ],
+    "new_experiment_nodes": 0,
+    "new_stage_nodes": 0,
+    "new_cycle_ledgers": 0,
+    "historical_stage_nodes": 180,
+    "historical_ready": 0,
+    "strict_final_integration_E3_revalidation_required_if_P_selected": true,
+    "strict_final_integration_E4_revalidation_required_if_final_model_selected": true
+  },
+  "evidence": {
+    "E0": {
+      "status": "REUSED",
+      "scope": "Prior unchanged identity evidence"
+    },
+    "E1": {
+      "status": "PARTIAL",
+      "scope": "Cycle09 exact lattice and joint refinement; strict CDF failed; common kinetic junction not established"
+    },
+    "E2": {
+      "status": "PARTIAL",
+      "scope": "Prior original-source service support evidence; remaining noncar and full service support"
+    },
+    "E3": {
+      "status": "FULFILLED_FIRST_ORDER_REFERENCE",
+      "scope": "All four arms at both specified scales, two lagged updates and following actual traffic; authored service opportunity and fixed routing, not final kinetic/city acceptance"
+    },
+    "E4": {
+      "status": "FULFILLED_FIRST_ORDER_REFERENCE",
+      "scope": "Same E3 day0 source, actual wide/narrow/stale and fixed/noPS/future controls. Exact PS 7/8 and 9/10, actual 3-choice overlap response, causal prefix and whole-span gate evidence; wide/narrow/stale physically equal and dynamic policy worse than fixed. No production selection; final integrated law and active routed restart remain open."
+    },
+    "E5": {
+      "status": "NOT_FULFILLED",
+      "scope": "No full four-scale ladder of same selected coupled law"
+    },
+    "E6": {
+      "status": "PARTIAL",
+      "scope": "Actual 100k full days and following traffic; 1k boundary restart and 100k fresh replay; final selected coupled law not yet integrated"
+    },
+    "E7": {
+      "status": "NOT_RUN",
+      "scope": "No frozen coupled-law River/Coastal and matched day-type holdout"
+    },
+    "E8": {
+      "status": "UNRESOLVED",
+      "scope": "Original 25750->25760 frontier remains blocked; no structural repair applied"
+    },
+    "E9": {
+      "status": "NOT_AUTHORIZED",
+      "scope": "Separate original release acceptance not authorized"
+    }
+  },
+  "decision_axes": {
+    "KINETIC_FOUNDATION": "PRIOR_PARTIAL_UNRESOLVED",
+    "COUPLED_CITY": "E3_E4_REFERENCE_EXPERIMENTS_FULFILLED_DYNAMIC_POLICY_NOT_SELECTED_FINAL_INTEGRATION_PARTIAL",
+    "ORIGINAL_V03": "BLOCKED_UNCHANGED"
+  },
+  "candidate_selected": false,
+  "selected_model_id": null,
+  "reference_model": "K09/K07 E3 connected first-order plus existing K08 causal route adapter",
+  "actual": {
+    "e3_prior_receipt": "artifacts/akm4_existing_e3_20261130/C10_DISPOSITION.json",
+    "e4_arms": 6,
+    "traffic_days": 6,
+    "owner_day_records": 6000,
+    "requested_legs": 7200,
+    "completed_legs": 7200,
+    "choices": 1880,
+    "link_observations": 67680,
+    "actual_passages": 22392,
+    "route_changes": 934,
+    "future_prefix_equal": {
+      "changes": 121,
+      "choices": 248,
+      "passages": 2868,
+      "physical_events": 4800
+    },
+    "wide_vs_no_ps_actual_different_runs": [
+      131,
+      415,
+      476
+    ],
+    "wide_narrow_stale_physical_equal": true,
+    "focused_tests": 231,
+    "prior_e3_k08_and_frontend_byte_parity": true
+  },
+  "original_V03": {
+    "last_valid_s": 25750,
+    "failed_next_s": 25760,
+    "full_days": "0/9",
+    "eight_hour_refinements": "0/3",
+    "row_count": 95601045,
+    "row_limit": 94448066
+  },
+  "limitations": [
+    "First-order authored E3 day0 context; no empirical calibration or general welfare guarantee",
+    "Dynamic route policy worsened elapsed; tail observation omits upstream receiving wait and wide/narrow/stale actual choices identical",
+    "No partial-span reroute and no active routed checkpoint; no independent traffic integration or full workspace CI",
+    "Original V03 and common kinetic law unresolved; final coupled-law validation still required"
+  ],
+  "remaining_obligations": "Only the original E1,E2,E5,E6,E7,E8,E9 and final integration revalidation already required by SSOT. No new nodes or automatic restart.",
+  "evidence_sha256": {
+    "C08_independent.json": "60cfe68d04f2bb8cf275cdb990f2ce259c86b9d033cacdb9ab851a264c6c16e0",
+    "C09_regression.log": "7feb052556a9d8b2b6f4c689e0299361bb25c4110fc9530befa0da9c7098c01c",
+    "C09_replay.sha256": "8c137da174be0d2f55da38fd90931062c7220b2e8e17635fb1ae1c17cafb8c13",
+    "PLAN_PINS.txt": "bd775b3d367b4005f287c68abef34986b0b012469cd9c8dc0c83dc4d0badb87c",
+    "CONTEXT_PINS.txt": "799955a8f032348d281b3172047d30cb290a30dae61daf2916ad0f3316d0c2d1",
+    "prior_E3_disposition": "1e68eab9f4b4edd0d7fbe646445697e8facc677615988e894a7b0fd6dc495bb2"
+  },
+  "e4_results": {
+    "arms": [
+      {
+        "all_delivered": 0,
+        "arm": "fixed",
+        "bridge_delivered": 0,
+        "bypass_probability_max": null,
+        "bypass_probability_min": null,
+        "bypass_selected": 0,
+        "changes": 0,
+        "choices": 0,
+        "completed": 1200,
+        "cost_difference_max_s": null,
+        "cost_difference_min_s": null,
+        "delivered_age_max_s": null,
+        "delivered_age_min_s": null,
+        "fast_access_good": 370,
+        "fast_access_total": 600,
+        "mean_elapsed_s": 436.6457291666667,
+        "mode_elapsed_ticks": {
+          "Bus": 4299612,
+          "Car": 10980304,
+          "Walk": 1487280
+        },
+        "partial_consider": 58521,
+        "requested": 1200,
+        "same_snapshot_ps_choice_changes": 0,
+        "state_sha256": "0c1a7eab5f53e40e3b620c352e36c87f451d0687d4754445162192988eb4bcd0",
+        "suffix_delivered": 0,
+        "truncated_ticks": 16767196
+      },
+      {
+        "all_delivered": 1350,
+        "arm": "narrow",
+        "bridge_delivered": 0,
+        "bypass_probability_max": 0.2745160693553852,
+        "bypass_probability_min": 0.2745160693553852,
+        "bypass_selected": 103,
+        "changes": 187,
+        "choices": 376,
+        "completed": 1200,
+        "cost_difference_max_s": 10.0,
+        "cost_difference_min_s": 10.0,
+        "delivered_age_max_s": 180.0,
+        "delivered_age_min_s": 2.0,
+        "fast_access_good": 323,
+        "fast_access_total": 600,
+        "mean_elapsed_s": 511.6273958333333,
+        "mode_elapsed_ticks": {
+          "Bus": 5115296,
+          "Car": 13043916,
+          "Walk": 1487280
+        },
+        "partial_consider": 59223,
+        "requested": 1200,
+        "same_snapshot_ps_choice_changes": 3,
+        "state_sha256": "c716b462d3fc5fa554a6d89d16954a76a99922878438e4ffbfdb76accb426e65",
+        "suffix_delivered": 0,
+        "truncated_ticks": 19646492
+      },
+      {
+        "all_delivered": 7086,
+        "arm": "stale",
+        "bridge_delivered": 385,
+        "bypass_probability_max": 0.34089033085104653,
+        "bypass_probability_min": 0.2745160693553852,
+        "bypass_selected": 103,
+        "changes": 187,
+        "choices": 376,
+        "completed": 1200,
+        "cost_difference_max_s": 10.0,
+        "cost_difference_min_s": 6.875,
+        "delivered_age_max_s": 1781.75,
+        "delivered_age_min_s": 600.375,
+        "fast_access_good": 323,
+        "fast_access_total": 600,
+        "mean_elapsed_s": 511.6273958333333,
+        "mode_elapsed_ticks": {
+          "Bus": 5115296,
+          "Car": 13043916,
+          "Walk": 1487280
+        },
+        "partial_consider": 59223,
+        "requested": 1200,
+        "same_snapshot_ps_choice_changes": 3,
+        "state_sha256": "c716b462d3fc5fa554a6d89d16954a76a99922878438e4ffbfdb76accb426e65",
+        "suffix_delivered": 581,
+        "truncated_ticks": 19646492
+      },
+      {
+        "all_delivered": 4383,
+        "arm": "wide",
+        "bridge_delivered": 182,
+        "bypass_probability_max": 0.3753508079167916,
+        "bypass_probability_min": 0.23652452083903874,
+        "bypass_selected": 103,
+        "changes": 187,
+        "choices": 376,
+        "completed": 1200,
+        "cost_difference_max_s": 12.0,
+        "cost_difference_min_s": 5.375,
+        "delivered_age_max_s": 180.0,
+        "delivered_age_min_s": 2.0,
+        "fast_access_good": 323,
+        "fast_access_total": 600,
+        "mean_elapsed_s": 511.6273958333333,
+        "mode_elapsed_ticks": {
+          "Bus": 5115296,
+          "Car": 13043916,
+          "Walk": 1487280
+        },
+        "partial_consider": 59223,
+        "requested": 1200,
+        "same_snapshot_ps_choice_changes": 3,
+        "state_sha256": "c716b462d3fc5fa554a6d89d16954a76a99922878438e4ffbfdb76accb426e65",
+        "suffix_delivered": 269,
+        "truncated_ticks": 19646492
+      },
+      {
+        "all_delivered": 4219,
+        "arm": "wide_future",
+        "bridge_delivered": 227,
+        "bypass_probability_max": 0.3753508079167916,
+        "bypass_probability_min": 0.23652452083903874,
+        "bypass_selected": 103,
+        "changes": 187,
+        "choices": 376,
+        "completed": 1200,
+        "cost_difference_max_s": 12.0,
+        "cost_difference_min_s": 5.375,
+        "delivered_age_max_s": 178.75,
+        "delivered_age_min_s": 2.125,
+        "fast_access_good": 323,
+        "fast_access_total": 600,
+        "mean_elapsed_s": 334.57177083333335,
+        "mode_elapsed_ticks": {
+          "Bus": 3423540,
+          "Car": 7936736,
+          "Walk": 1487280
+        },
+        "partial_consider": 58323,
+        "requested": 1200,
+        "same_snapshot_ps_choice_changes": 3,
+        "state_sha256": "70c604b52f5486951ce86e23d4421c712442b5a483ff1d9974b726cae099118f",
+        "suffix_delivered": 289,
+        "truncated_ticks": 12847556
+      },
+      {
+        "all_delivered": 4409,
+        "arm": "wide_no_ps",
+        "bridge_delivered": 181,
+        "bypass_probability_max": 0.36876933738359946,
+        "bypass_probability_min": 0.23147521650098238,
+        "bypass_selected": 100,
+        "changes": 186,
+        "choices": 376,
+        "completed": 1200,
+        "cost_difference_max_s": 12.0,
+        "cost_difference_min_s": 5.375,
+        "delivered_age_max_s": 179.375,
+        "delivered_age_min_s": 2.0,
+        "fast_access_good": 323,
+        "fast_access_total": 600,
+        "mean_elapsed_s": 513.3620833333333,
+        "mode_elapsed_ticks": {
+          "Bus": 5115880,
+          "Car": 13109944,
+          "Walk": 1487280
+        },
+        "partial_consider": 59157,
+        "requested": 1200,
+        "same_snapshot_ps_choice_changes": 0,
+        "state_sha256": "a931eefd8997fd516c78f87f8259430c5b5691dd646c94f0d5e25f2373997fd2",
+        "suffix_delivered": 269,
+        "truncated_ticks": 19713104
+      }
+    ],
+    "choices": 1880,
+    "future_prefix_equal": {
+      "changes": 121,
+      "choices": 248,
+      "passages": 2868,
+      "physical_events": 4800
+    },
+    "link_observations": 67680,
+    "owner_day_records": 6000,
+    "passages": 22392,
+    "route_changes": 934,
+    "scope": "independent raw causal history, path-size/logit, exact route/passages, manifest owner clocks, realized prefix audit; not independent full traffic integrator",
+    "wide_narrow_stale_physical_equal": true,
+    "wide_vs_no_ps_actual_different_runs": [
+      131,
+      415,
+      476
+    ]
+  }
+}

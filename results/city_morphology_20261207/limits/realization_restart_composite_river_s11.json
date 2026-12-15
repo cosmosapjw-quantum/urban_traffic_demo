@@ -1,0 +1,25 @@
+{
+ "continuous_final_sha256": "4de2a110207c74f529ad949db004516a2cfe2c1737d31fe68d781362ddd3de48",
+ "resumed_final_sha256": "4de2a110207c74f529ad949db004516a2cfe2c1737d31fe68d781362ddd3de48",
+ "equal": true,
+ "time_s": [
+  86400.0,
+  86400.0
+ ],
+ "persons_completed": [
+  [
+   71820,
+   218,
+   0,
+   47960
+  ],
+  [
+   71820,
+   218,
+   0,
+   47960
+  ]
+ ],
+ "schema": "metroflow_qim_restart_check_v1",
+ "note": "integer realization (systematic_integer_v1): save at 43200 s, resume to 86400 s, against the continuous run"
+}

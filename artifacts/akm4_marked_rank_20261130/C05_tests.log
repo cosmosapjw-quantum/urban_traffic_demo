@@ -1,0 +1,28 @@
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `value` is never used
+  --> crates/metroflow-headless/src/akm4_marked_rank.rs:35:4
+   |
+35 | fn value<T: Serialize>(v: T) -> Res<Value> {
+   |    ^^^^^
+
+warning: `metroflow-headless` (lib test) generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (target/debug/deps/metroflow_headless-686820abf50f6775)
+
+running 5 tests
+test akm4_marked_rank::tests::block_boundary_prefix ... ok
+test akm4_marked_rank::tests::rejects_nonfree_blocks ... ok
+test akm4_marked_rank::tests::event_root_bracket ... ok
+test akm4_marked_rank::tests::rank_exact_and_dense ... ok
+test akm4_marked_rank::tests::source_partition_and_refinement ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 143 filtered out; finished in 0.13s
+
+EXIT=0

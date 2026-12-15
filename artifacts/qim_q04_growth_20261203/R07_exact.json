@@ -1,0 +1,1 @@
+{"attribution_cases": 2592, "capacity_inequality_cases": 13041, "home_mixture_cases": 600, "max_sigmoid_slope_ratio": 0.9060423118484443, "passed": true, "scope": "finite exact rational enumerations plus sampled binary64 slope"}

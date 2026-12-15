@@ -1,0 +1,124 @@
+{
+  "grid_s": 1.25,
+  "mean_regret_comparison_s": {
+    "fixed": 4667.502144984794,
+    "spillback_enroute_off": 4655.946860423836,
+    "spillback_enroute_on": 4655.946860423836,
+    "spillback_reduces_regret_vs_fixed_and_uncontrolled": true,
+    "uncontrolled_q08_enroute_on": 34326.4058384576
+  },
+  "method": "Exact counterfactual single-agent time-dependent dynamic shortest path on realized 60 s link delay trajectories holding all other 63,883 vehicles fixed, evaluated across all 28,613 outward car trips and 8,433 peak s65-197-exposed outward car trips.",
+  "node": "N04_ROUTE_STORAGE",
+  "regimes": {
+    "fixed": {
+      "locked_end": 0,
+      "regret": {
+        "all_outward_28613": {
+          "max_unilateral_regret_s": 15558.771795514589,
+          "mean_realized_road_s": 6923.803655260007,
+          "mean_unilateral_regret_s": 4667.502144984794,
+          "median_unilateral_regret_s": 3698.944795595162,
+          "n": 28613,
+          "p90_unilateral_regret_s": 10690.201005735558,
+          "p95_unilateral_regret_s": 11598.546939404609,
+          "share_within_5pct_indifference": 0.29203508894558416,
+          "share_within_60s_indifference": 0.2931884108621955
+        },
+        "peak_exposed_8433": {
+          "max_unilateral_regret_s": 15223.454594439954,
+          "mean_realized_road_s": 9972.880300884794,
+          "mean_unilateral_regret_s": 7215.388816258032,
+          "median_unilateral_regret_s": 8338.89783205271,
+          "n": 8433,
+          "p90_unilateral_regret_s": 11282.806355733162,
+          "p95_unilateral_regret_s": 12249.18982392778,
+          "share_within_5pct_indifference": 0.07719672714336535,
+          "share_within_60s_indifference": 0.06308549745049212
+        }
+      }
+    },
+    "spillback_enroute_off": {
+      "locked_end": 0,
+      "regret": {
+        "all_outward_28613": {
+          "max_unilateral_regret_s": 16148.522929296854,
+          "mean_realized_road_s": 6899.343596134111,
+          "mean_unilateral_regret_s": 4655.946860423836,
+          "median_unilateral_regret_s": 3675.503948466612,
+          "n": 28613,
+          "p90_unilateral_regret_s": 10663.026185376777,
+          "p95_unilateral_regret_s": 11574.178664183502,
+          "share_within_5pct_indifference": 0.2771817006255898,
+          "share_within_60s_indifference": 0.2946213259707126
+        },
+        "peak_exposed_8433": {
+          "max_unilateral_regret_s": 15356.806561411991,
+          "mean_realized_road_s": 9958.315823779836,
+          "mean_unilateral_regret_s": 7214.273222423906,
+          "median_unilateral_regret_s": 8335.976951503868,
+          "n": 8433,
+          "p90_unilateral_regret_s": 11286.62315917974,
+          "p95_unilateral_regret_s": 12303.553919111848,
+          "share_within_5pct_indifference": 0.07778963595399027,
+          "share_within_60s_indifference": 0.06355982449899206
+        }
+      }
+    },
+    "spillback_enroute_on": {
+      "locked_end": 0,
+      "regret": {
+        "all_outward_28613": {
+          "max_unilateral_regret_s": 16148.522929296854,
+          "mean_realized_road_s": 6899.343596134111,
+          "mean_unilateral_regret_s": 4655.946860423836,
+          "median_unilateral_regret_s": 3675.503948466612,
+          "n": 28613,
+          "p90_unilateral_regret_s": 10663.026185376777,
+          "p95_unilateral_regret_s": 11574.178664183502,
+          "share_within_5pct_indifference": 0.2771817006255898,
+          "share_within_60s_indifference": 0.2946213259707126
+        },
+        "peak_exposed_8433": {
+          "max_unilateral_regret_s": 15356.806561411991,
+          "mean_realized_road_s": 9958.315823779836,
+          "mean_unilateral_regret_s": 7214.273222423906,
+          "median_unilateral_regret_s": 8335.976951503868,
+          "n": 8433,
+          "p90_unilateral_regret_s": 11286.62315917974,
+          "p95_unilateral_regret_s": 12303.553919111848,
+          "share_within_5pct_indifference": 0.07778963595399027,
+          "share_within_60s_indifference": 0.06355982449899206
+        }
+      }
+    },
+    "uncontrolled_q08_enroute_on": {
+      "locked_end": 16758,
+      "regret": {
+        "all_outward_28613": {
+          "max_unilateral_regret_s": 60829.191103486475,
+          "mean_realized_road_s": 47068.01160276285,
+          "mean_unilateral_regret_s": 34326.4058384576,
+          "median_unilateral_regret_s": 47300.88175817891,
+          "n": 28613,
+          "p90_unilateral_regret_s": 58561.04601261612,
+          "p95_unilateral_regret_s": 59481.44636256277,
+          "share_within_5pct_indifference": 0.2609652954950547,
+          "share_within_60s_indifference": 0.2736867857267676
+        },
+        "peak_exposed_8433": {
+          "max_unilateral_regret_s": 60829.191103486475,
+          "mean_realized_road_s": 56280.54548865188,
+          "mean_unilateral_regret_s": 49445.46260666522,
+          "median_unilateral_regret_s": 55200.37938598954,
+          "n": 8433,
+          "p90_unilateral_regret_s": 59790.36493200726,
+          "p95_unilateral_regret_s": 60211.02564713314,
+          "share_within_5pct_indifference": 0.05182023004861852,
+          "share_within_60s_indifference": 0.050397248903118703
+        }
+      }
+    }
+  },
+  "schema": "metroflow_q09_wardrop_regret_v1",
+  "wardrop_unilateral_regret_status": "IDENTIFIED"
+}

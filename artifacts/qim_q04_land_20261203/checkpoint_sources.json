@@ -1,0 +1,26 @@
+{
+  "basis": "142b6507774e6be1f83d66ef775443570a6de976",
+  "bins": {
+    "metroflow-qim-luti.reviewed-path": "f4ca3f3822f45344624146ede2c31db2aa91f5b3de1ebcfd5c388e6bb9539bf1",
+    "metroflow-qim-mode-next": "3f35710f8e445e870dc3b55584c2d29ff9efcf44a9441a3dcd7d44e3d32141c7",
+    "metroflow-qim-run": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+    "metroflow-qim-trip-report.r1-summary": "ca4c8f2730565392a58d7f93e7123b24960252b3e638ea653ae338f7a0e022a2",
+    "metroflow-qim-work-balance": "8501a2d7b2e6bd863af29cb1159d345e531f329cbdd20c7824173e922183a816",
+    "metroflow.final-control": "7bc14f9c657e1f3bb6abdf5a0dc7fcd2b4f76f810e78b440fae1b41612561731"
+  },
+  "files": {
+    "balanced/manifest.json": "71db4cde6914b2c52aad33e161451e6a52b5dcca1a0af0cc7c3e66c3fb86c0ce",
+    "balanced/mm.json": "22fbfb24c929db73ee2bff55883559a3af02a2bf14db0792d4e49d24bcf75f1e",
+    "baseline_manifest.json": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+    "campaign.json": "f0ff7214104171fcf2a42796b3caf9378a2d3525af9aa1f3d02da51210514f04",
+    "day/access_0.json": "8876af4ebbd25d22802a5ebb64b1f092ce3781ff748ec2190406cf7436693fb4",
+    "day/day.json": "65ee141ec04e06bb0e1e4732ca6eabf6733867c257cbe3072d78bf0ba6ef77c5",
+    "economic.json": "18c08597c81f51f5ad09211df009e5336ea74301e690210fca88bac403f87c18",
+    "receipt.json": "d273a67371e5e8255a5da7816d75211a41ca1569a2562423fd97017526aaacbf",
+    "reviewed_parity.json": "abed99f5ae3d970db7bf82b44846b3ad332378f9510f3bc7eda066a54e87c667",
+    "snapshot.json": "62c7022bb9c2b1861e40ebf7b1456ea953435d79386b59ae663cb71294c390af",
+    "state.json": "70a5bbd8c93a9bdf97683541c4872bca76063bdab6977896796c67018bed4232"
+  },
+  "prior_inventory_sha256": "e01640c970f72835ac474c56165760fe7ae0a2e1489760b0463a83b68d01f399",
+  "schema": "q04_land_checkpoint_v1"
+}

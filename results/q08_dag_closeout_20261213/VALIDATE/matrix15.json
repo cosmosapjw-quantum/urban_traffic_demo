@@ -1,0 +1,480 @@
+{
+  "cells": [
+    {
+      "case": "river_weekday_s17",
+      "curve_max_abs_fraction": 0.0001864975755315181,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.16597435322989895,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.1599097060599206,
+      "road_passed": true,
+      "step_pair_s": [
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "case": "river_weekday_s17",
+      "curve_max_abs_fraction": 0.00007992753237065061,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.15859058768535306,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.12524428785479813,
+      "road_passed": true,
+      "step_pair_s": [
+        5.0,
+        2.5
+      ]
+    },
+    {
+      "case": "river_weekday_s17",
+      "curve_max_abs_fraction": 0.00007992753237065061,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.005624445621606355,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.005624445620867391,
+      "road_passed": true,
+      "step_pair_s": [
+        2.5,
+        1.25
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "curve_max_abs_fraction": 0.0001287001287001287,
+      "curve_passed": true,
+      "horizon_s": 43200,
+      "outward_mean_diff_s": 0.015848645270807538,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.009491221769110325,
+      "road_passed": true,
+      "step_pair_s": [
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "curve_max_abs_fraction": 0.000016087516087516086,
+      "curve_passed": true,
+      "horizon_s": 43200,
+      "outward_mean_diff_s": 0.03227454507202765,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.02591712157169468,
+      "road_passed": true,
+      "step_pair_s": [
+        5.0,
+        2.5
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "curve_max_abs_fraction": 0.00003217503217503217,
+      "curve_passed": true,
+      "horizon_s": 43200,
+      "outward_mean_diff_s": 0.01679049165750257,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.016790491656536233,
+      "road_passed": true,
+      "step_pair_s": [
+        2.5,
+        1.25
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "curve_max_abs_fraction": 0.0002574002574002574,
+      "curve_passed": true,
+      "horizon_s": 86400,
+      "outward_mean_diff_s": 0.0017313323041889817,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0021794685067675346,
+      "road_passed": true,
+      "step_pair_s": [
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "curve_max_abs_fraction": 0.00008043758043758043,
+      "curve_passed": true,
+      "horizon_s": 86400,
+      "outward_mean_diff_s": 0.016134676342517196,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.013089292915537953,
+      "road_passed": true,
+      "step_pair_s": [
+        5.0,
+        2.5
+      ]
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "curve_max_abs_fraction": 0.00006435006435006435,
+      "curve_passed": true,
+      "horizon_s": 86400,
+      "outward_mean_diff_s": 0.011888641246059706,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.0018547508902884147,
+      "road_passed": true,
+      "step_pair_s": [
+        2.5,
+        1.25
+      ]
+    },
+    {
+      "case": "valley_weekday_s7",
+      "curve_max_abs_fraction": 0.00017641471027276428,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.11581892332708321,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.08064513687338604,
+      "road_passed": true,
+      "step_pair_s": [
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "case": "valley_weekday_s7",
+      "curve_max_abs_fraction": 0.0001085628986293934,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.04794135444365111,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.047941354443423734,
+      "road_passed": true,
+      "step_pair_s": [
+        5.0,
+        2.5
+      ]
+    },
+    {
+      "case": "valley_weekday_s7",
+      "curve_max_abs_fraction": 0.0000542814493146967,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.020740707977779493,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.00135361773141085,
+      "road_passed": true,
+      "step_pair_s": [
+        2.5,
+        1.25
+      ]
+    },
+    {
+      "case": "fabric_compact_river_s11",
+      "curve_max_abs_fraction": 0.01130173439358838,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 146.0386779606996,
+      "outward_passed": false,
+      "passed": false,
+      "road_mean_diff_s": 146.65874535933963,
+      "road_passed": false,
+      "step_pair_s": [
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "case": "fabric_compact_river_s11",
+      "curve_max_abs_fraction": 0.0008139753302861437,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 15.962527561189802,
+      "outward_passed": false,
+      "passed": false,
+      "road_mean_diff_s": 15.968360341126527,
+      "road_passed": false,
+      "step_pair_s": [
+        5.0,
+        2.5
+      ]
+    },
+    {
+      "case": "fabric_compact_river_s11",
+      "curve_max_abs_fraction": 0.00006261348694508798,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 0.20779131566359865,
+      "outward_passed": true,
+      "passed": true,
+      "road_mean_diff_s": 0.21489880536256578,
+      "road_passed": true,
+      "step_pair_s": [
+        2.5,
+        1.25
+      ]
+    }
+  ],
+  "courant_reference": [
+    {
+      "cfl_at_25m_vf14": 5.6,
+      "cfl_at_50m_vf14": 2.8,
+      "dt_s": 10.0,
+      "min_cell_for_vf14_cfl1_m": 140.0,
+      "min_cell_for_w5_cfl1_m": 50.0
+    },
+    {
+      "cfl_at_25m_vf14": 2.8,
+      "cfl_at_50m_vf14": 1.4,
+      "dt_s": 5.0,
+      "min_cell_for_vf14_cfl1_m": 70.0,
+      "min_cell_for_w5_cfl1_m": 25.0
+    },
+    {
+      "cfl_at_25m_vf14": 1.4,
+      "cfl_at_50m_vf14": 0.7,
+      "dt_s": 2.5,
+      "min_cell_for_vf14_cfl1_m": 35.0,
+      "min_cell_for_w5_cfl1_m": 12.5
+    },
+    {
+      "cfl_at_25m_vf14": 0.7,
+      "cfl_at_50m_vf14": 0.35,
+      "dt_s": 1.25,
+      "min_cell_for_vf14_cfl1_m": 17.5,
+      "min_cell_for_w5_cfl1_m": 6.25
+    },
+    {
+      "cfl_at_25m_vf14": 0.35,
+      "cfl_at_50m_vf14": 0.175,
+      "dt_s": 0.625,
+      "min_cell_for_vf14_cfl1_m": 8.75,
+      "min_cell_for_w5_cfl1_m": 3.125
+    },
+    {
+      "cfl_at_25m_vf14": 0.175,
+      "cfl_at_50m_vf14": 0.0875,
+      "dt_s": 0.3125,
+      "min_cell_for_vf14_cfl1_m": 4.375,
+      "min_cell_for_w5_cfl1_m": 1.5625
+    }
+  ],
+  "extended_fine_pairs_fabric_8h": [
+    {
+      "curve": {
+        "cumulative_sinks": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            393.0,
+            9686.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            394.0,
+            9685.0
+          ]
+        ],
+        "denominator_full_day_vehicles": 63884.0,
+        "max_absolute_fraction": 0.000015653371736271994,
+        "passed": true,
+        "tolerance": 0.02
+      },
+      "means": {
+        "outward_release_to_completion": {
+          "counts": [
+            8489,
+            8489
+          ],
+          "difference_s": 0.029952633399773276,
+          "means_s": [
+            384.1351480208022,
+            384.165100654202
+          ],
+          "passed": true,
+          "tolerance_s": 7.68330201308404
+        },
+        "return_release_to_completion": {
+          "counts": [
+            0,
+            0
+          ],
+          "passed": true,
+          "status": "NA_NO_COMPLETION_IN_BOTH"
+        },
+        "road_offer_to_exit": {
+          "counts": [
+            8489,
+            8489
+          ],
+          "difference_s": 0.02995263339983012,
+          "means_s": [
+            201.24156517716963,
+            201.27151781056946
+          ],
+          "passed": true,
+          "tolerance_s": 4.025430356211389
+        }
+      },
+      "passed": true,
+      "step_s": [
+        1.25,
+        0.625
+      ]
+    },
+    {
+      "curve": {
+        "cumulative_sinks": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            394.0,
+            9685.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            394.0,
+            9685.0
+          ]
+        ],
+        "denominator_full_day_vehicles": 63884.0,
+        "max_absolute_fraction": 0.0,
+        "passed": true,
+        "tolerance": 0.02
+      },
+      "means": {
+        "outward_release_to_completion": {
+          "counts": [
+            8489,
+            8488
+          ],
+          "difference_s": 0.014823587028729435,
+          "means_s": [
+            384.165100654202,
+            384.15027706717325
+          ],
+          "passed": true,
+          "tolerance_s": 7.683005541343465
+        },
+        "return_release_to_completion": {
+          "counts": [
+            0,
+            0
+          ],
+          "passed": true,
+          "status": "NA_NO_COMPLETION_IN_BOTH"
+        },
+        "road_offer_to_exit": {
+          "counts": [
+            8489,
+            8488
+          ],
+          "difference_s": 0.007716097330728644,
+          "means_s": [
+            201.27151781056946,
+            201.26380171323873
+          ],
+          "passed": true,
+          "tolerance_s": 4.025276034264775
+        }
+      },
+      "passed": true,
+      "step_s": [
+        0.625,
+        0.3125
+      ]
+    }
+  ],
+  "failing_cells_preserved": [
+    {
+      "case": "fabric_compact_river_s11",
+      "curve_max_abs_fraction": 0.01130173439358838,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 146.0386779606996,
+      "outward_passed": false,
+      "passed": false,
+      "road_mean_diff_s": 146.65874535933963,
+      "road_passed": false,
+      "step_pair_s": [
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "case": "fabric_compact_river_s11",
+      "curve_max_abs_fraction": 0.0008139753302861437,
+      "curve_passed": true,
+      "horizon_s": 28800,
+      "outward_mean_diff_s": 15.962527561189802,
+      "outward_passed": false,
+      "passed": false,
+      "road_mean_diff_s": 15.968360341126527,
+      "road_passed": false,
+      "step_pair_s": [
+        5.0,
+        2.5
+      ]
+    }
+  ],
+  "four_grid_steps_s": [
+    10.0,
+    5.0,
+    2.5,
+    1.25
+  ],
+  "governance_status": "BLOCKED_ON_UGD_2",
+  "grid3_full_day_s65_197": {
+    "refinement_0.625_vs_0.3125_passed": true,
+    "refinement_1.25_vs_0.625_passed": true,
+    "source_sha256": "9605ee24307bdd7ce7bc45ca64661704a6aa5ca7bf570809ea52a8490692445f",
+    "step_sequence_s": [
+      1.25,
+      0.625,
+      0.3125
+    ]
+  },
+  "matrix_pairs_failed": 2,
+  "matrix_pairs_passed": 13,
+  "matrix_pairs_total": 15,
+  "matrix_pass": false,
+  "node": "VALIDATE",
+  "physical_invariant_totals": {
+    "conservation_violations": 0,
+    "fifo_violations": 0,
+    "negative_occupancy_cells": 0
+  },
+  "physics_audit_sha256": "1dd37184c1b25b14ae05ee5ec5a6b4bd3120aa1e732bd952c7fe9f55ee066c6b",
+  "plan_json_mutated": false,
+  "plan_json_sha256": "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c",
+  "schema": "metroflow_q08_validate_matrix15_v1"
+}

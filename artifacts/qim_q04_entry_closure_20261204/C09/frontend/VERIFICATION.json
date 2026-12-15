@@ -1,0 +1,42 @@
+{
+  "schema": "metroflow-q04-frontend-admission-view-v1",
+  "date_utc": "2026-12-04T14:45:33.439244+00:00",
+  "red_native_test_exit": 1,
+  "green_test_exit": 0,
+  "tests_passed": 26,
+  "failures": 0,
+  "skips": 0,
+  "new_physical_processes": 0,
+  "scientific_computation_added_to_python": false,
+  "changes": [
+    "verbatim scientific versus publication/completion fields",
+    "reject duplicate JSON keys at any depth",
+    "document frozen original producer versus later validator and native1.3 admission"
+  ],
+  "scientific_q04_pass": false,
+  "full_q04_completion": false,
+  "source": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/frontend/src/metroflow_frontend/__init__.py",
+      "sha256": "9ecae4daa333587a93aa78a34c4a734783b20c156111ad1230ccdc19585caf3d"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/frontend/tests/test_frontend.py",
+      "sha256": "8ff5004df6b2857641c01ce4375dcabcea031917bcceac684aee899932d8ad08"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/frontend/README.md",
+      "sha256": "37a11d3fca96cfbfa79d6efd2df317b7be602993def12f07246793489b3870d9"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_frontend/red1.log",
+      "sha256": "5e2dd6e369649e53642868b2fec72359e5f31ccf252519d0dfe4870f8751943c"
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_frontend/green1.log",
+      "sha256": "03bd461eb84f85bf1efe930cb491867af65fb9acfd4400c980e15ca36d634487"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"case": "valley_weekday_s7", "rows": [{"purpose": "work", "segments": 2, "mass": "1"}, {"purpose": "school", "segments": 1, "mass": "1"}, {"purpose": "service", "segments": 1, "mass": "1"}]}
+{"case": "river_weekday_s17", "rows": [{"purpose": "work", "segments": 2, "mass": "1"}, {"purpose": "school", "segments": 1, "mass": "1"}, {"purpose": "service", "segments": 1, "mass": "1"}]}
+{"case": "coastal_weekend_s41", "rows": [{"purpose": "work", "segments": 1, "mass": "1"}, {"purpose": "service", "segments": 2, "mass": "1"}]}

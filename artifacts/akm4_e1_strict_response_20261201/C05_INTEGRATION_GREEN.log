@@ -1,0 +1,36 @@
+   Compiling metroflow-headless v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-headless)
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.63s
+     Running unittests src/lib.rs (target/debug/deps/metroflow_headless-b3f9ffb48017280c)
+
+running 14 tests
+test akm3::dynamic_carriers::state_tests::source_and_parent_strict ... ok
+test akm3::timetable::event_tests::same_stop_and_strict_lag ... ok
+test akm4_footprint::midpoint::strict::tests::worker_domain_is_explicit ... ok
+test akm4_footprint::midpoint::strict::tests::near_stop_continuous_error_is_second_order ... ok
+terminal smooth dt convergence errors: [1.4924753804284544e-6, 3.7275399040331836e-7, 9.316573900569093e-8]
+
+thread 'akm4_footprint::midpoint::strict_kernel::tests::unregistered_saturation_grid_is_rejected' (1994112) panicked at crates/metroflow-headless/src/akm4_footprint/midpoint/strict_kernel.rs:56:5:
+strict response requires a registered aligned finite grid
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test akm4_footprint::midpoint::strict_kernel::tests::exact_terminal_midpoint_sequence_and_second_order ... ok
+test akm4_footprint::midpoint::strict_kernel::tests::old_plateau_witness_now_advances ... ok
+test akm4_footprint::midpoint::strict_kernel::tests::first_bin_identity_and_triangular_values ... ok
+test akm4_footprint::midpoint::strict_kernel::tests::unregistered_saturation_grid_is_rejected - should panic ... ok
+test akm4_footprint::midpoint::strict_kernel::tests::exact_near_stop_zero_width_and_saturation ... ok
+test akm4_footprint::midpoint::strict_kernel::tests::fixed_map_duration_trials_are_monotone ... ok
+test akm4_footprint::midpoint::strict::tests::strict_junction_preserves_source_and_zero_ablation ... ok
+independent roots=40800; max_root=8.88178419700125232e-16; max_residual=6.52256066671948870e-16
+test akm4_footprint::midpoint::strict_kernel::tests::affine_roots_residual_speed_and_cone ... ok
+test akm4_footprint::midpoint::strict_kernel::tests::every_affine_knot_and_acceleration_cap_tie ... ok
+test akm3::dynamic_carriers::connected_scale::coupled_day::heldout::tests::actual_original_geometry_has_all_district_pairs ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 199 filtered out; finished in 0.36s

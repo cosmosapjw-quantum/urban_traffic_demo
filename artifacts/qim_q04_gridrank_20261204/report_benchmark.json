@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "numeric_fields": 132,
+  "reports": 4,
+  "archived_full_report_equal": true,
+  "native_repeat_bytes_equal": true,
+  "raw_network_passages_verified": false,
+  "scope": "archived report arithmetic only",
+  "samples": {
+    "python": [
+      [
+        0.03,
+        0.02,
+        0.0,
+        17416.0
+      ],
+      [
+        0.02,
+        0.02,
+        0.0,
+        17064.0
+      ],
+      [
+        0.03,
+        0.02,
+        0.0,
+        17688.0
+      ]
+    ],
+    "rust1": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        3632.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        3600.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        3604.0
+      ]
+    ],
+    "rust4": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        3664.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        3648.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        3544.0
+      ]
+    ]
+  },
+  "columns": [
+    "wall_s",
+    "user_s",
+    "system_s",
+    "max_rss_kib"
+  ],
+  "median": {
+    "python": [
+      0.03,
+      0.02,
+      0.0,
+      17416.0
+    ],
+    "rust1": [
+      0.0,
+      0.0,
+      0.0,
+      3604.0
+    ],
+    "rust4": [
+      0.0,
+      0.0,
+      0.0,
+      3648.0
+    ]
+  }
+}

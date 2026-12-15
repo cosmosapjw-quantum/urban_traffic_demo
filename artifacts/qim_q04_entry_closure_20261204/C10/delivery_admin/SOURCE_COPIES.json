@@ -1,0 +1,23 @@
+{
+  "schema": "q04-exact-delivery-copies-v1",
+  "files": [
+    {
+      "source": "/home/cosmosapjw/research_backups/metroflow_q04_entry_closure_20261204/C10_capacity_preflight.py",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C10/delivery_admin/C10_capacity_preflight.py",
+      "sha256": "ccb103079130159bee708d2ff61ab6642c02d990725894df02adab7ff93f55fa",
+      "bytes": 10235
+    },
+    {
+      "source": "/home/cosmosapjw/research_backups/metroflow_q04_entry_closure_20261204/C10_CAPACITY_PROCEDURE.md",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C10/delivery_admin/C10_CAPACITY_PROCEDURE.md",
+      "sha256": "1e88317e7a81d46962b3aea0cbc7b88c3040c1021ead9283304884a7060cd2df",
+      "bytes": 5569
+    },
+    {
+      "source": "/home/cosmosapjw/research_backups/metroflow_q04_entry_closure_20261204/C10_CAPACITY_PREPARATION.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C10/delivery_admin/C10_CAPACITY_PREPARATION.json",
+      "sha256": "7bf9018ef024b727276ffea69f740e5b41489e3f109b246c320a92b2b229f311",
+      "bytes": 819
+    }
+  ]
+}

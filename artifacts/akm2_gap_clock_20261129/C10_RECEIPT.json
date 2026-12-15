@@ -1,0 +1,71 @@
+{
+  "status": "AKM2_NEW_SCIENCE_EPOCH_SCOPED_PROTOTYPE",
+  "baseline": "c98f29078bc19611b43eeda03fdeddf0508042eb",
+  "branch": "research/akm2-gap-clock-20261129",
+  "theory_stages": 10,
+  "coding_stages": 10,
+  "milestone_commits_before_final": [
+    "b9a955a209eb12ce42d4b9340a51240bceb4caa4 R01 Recover original axiomatic foundations and freeze prior AKM terminal evidence",
+    "5e598c1926701db312451acbc95f6e97d4941748 R02-R10 Derive gap-conditioned closure and causal transport clock, choose finite discriminator",
+    "3cbd359ccb650ee897133392a92e1d1223ef7780 C01-C03 Implement gap law and integrated frozen mobility using existing Rust kinetic map",
+    "64498669c4d13e2bbda5f304cef11321b824ffca C04-C05 Construct finite-storage dynamic mean-clock meshless merge and causal route feedback",
+    "126da9784b355af9cc01b2d4a2b6e7de11183150 C06 Verify free-flow causality, positive mark transfer, actual overload and checkpoint continuation",
+    "a304ebc057279fe8457eaf84fcedd6147e982ac6 C07 Execute 32 coupled network cases and 24 nonlinear/linear response experiments in Rust",
+    "6734b41c99cccfd49f481b71a744fbe62a05dbe8 C08 Resolve sub-ULP quota underfill without mass pruning, measure matched refinement",
+    "f26afc2a694b7c1514fb9c514f50af18d5352061 C09 Generate native comparison diagnostics and independently verify scoped physical results",
+    "4cbafbc57e9a2b07b99c7f78835f7aaf29c1a63c C09 Keep Python read-only and verify Rust regressions and preserved predecessor identities",
+    "84333198eaa0c8d0f1140b49c29c4cea0427d6d3 C10 Establish AKM2 scientific SSOT with independent lanes and finite watchdog DAG"
+  ],
+  "final_commit": "this commit: verified scientific handoff",
+  "original_plan_sha256": "80f64cb836782f1557f70eece21a1431e7e9f5aefdc0c208758ccef30b143313",
+  "dag": {
+    "status": "VALID_SCIENCE_PLAN_NOT_RELEASE",
+    "nodes": 12,
+    "scoped_or_accepted": 4,
+    "terminal": 4,
+    "attempts_used": 4,
+    "attempts_limit": 20,
+    "ready": [
+      "G04",
+      "G05",
+      "G06",
+      "G07"
+    ],
+    "next": [
+      "G04",
+      "G05"
+    ]
+  },
+  "historical_akm": {
+    "status": "VALID_RESEARCH_PLAN_NOT_RELEASE",
+    "nodes": 14,
+    "scoped_or_accepted": 11,
+    "terminal": 14,
+    "attempts_used": 14,
+    "attempts_limit": 24,
+    "ready": [],
+    "next": []
+  },
+  "network_cases_reached": 32,
+  "local_response_cases": 24,
+  "independent": {
+    "status": "VERIFIED_SCOPED",
+    "network_cases": 32,
+    "overload_cases": 1,
+    "sampled_ledger_checks": 1485,
+    "local_response_cases": 24,
+    "prior_successful_cases_unchanged": 31,
+    "limits": "independent arithmetic and sampled ledgers, not independent generation of network trajectories or per-tick birth decode"
+  },
+  "gap_bound": {
+    "status": "PASS",
+    "cases": 2205,
+    "scope": "exact rational three-atom nonnegative gap grid; inequality derived analytically, no empirical hazard validation"
+  },
+  "new_original_city_runs": 0,
+  "original_v03": "BLOCKED_UNCHANGED",
+  "native_subagent": "NOT_RUN_NO_TOOL",
+  "backup_destination": "/home/cosmosapjw/research_backups/metroflow_akm2_gap_clock_20261129",
+  "backup_verification": "separate local receipt after final push",
+  "next_action": "G04 and G05 scientific alternatives; G06 and G07 independently ready."
+}

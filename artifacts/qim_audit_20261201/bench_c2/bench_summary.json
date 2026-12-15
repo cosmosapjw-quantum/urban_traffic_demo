@@ -1,0 +1,2075 @@
+{
+ "bench_dir": "bench_c2",
+ "sq": {
+  "valley_weekday_s7": {
+   "runs": [
+    {
+     "name": "sq_valley_weekday_s7_r1",
+     "time": {
+      "user_s": 12.43,
+      "sys_s": 0.55,
+      "wall_s": 12.99,
+      "max_rss_bytes": 517246976,
+      "exit": 0,
+      "loadavg_before": [
+       "25.63",
+       "24.40",
+       "19.45"
+      ]
+     },
+     "receipt": {
+      "model_identity": "qim-engine-v0+qim-road-v0+spatial-queue-finite-response",
+      "vehicles": {
+       "completed": [
+        57096,
+        464,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57096,
+        464,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 57584
+      },
+      "persons": {
+       "completed": [
+        71370,
+        746,
+        1,
+        0
+       ],
+       "modes": [
+        "car",
+        "internal",
+        "bus",
+        "unsupported_outward_tree"
+       ],
+       "released": [
+        71370,
+        746,
+        1,
+        0
+       ],
+       "requested": [
+        71370,
+        746,
+        2,
+        47884
+       ],
+       "unsupported": [
+        0,
+        0,
+        0,
+        47884
+       ]
+      },
+      "max_atoms_on_road": 1795,
+      "max_node_iterations_per_step": 24,
+      "car_travel_time_s": {
+       "outward_release_to_completion": {
+        "count": 28548,
+        "max": 1921.19947459998,
+        "mean": 801.439765753045,
+        "p50": 799.7745824727754,
+        "p95": 1295.8557943269043
+       },
+       "return_release_to_completion": {
+        "count": 28548,
+        "max": 1874.7884360360767,
+        "mean": 798.8257174313941,
+        "p50": 796.8482878960203,
+        "p95": 1294.3097228601255
+       },
+       "road_offer_to_exit": {
+        "count": 57096,
+        "max": 1374.432356617086,
+        "mean": 521.8299209555496,
+        "p50": 536.0387303909083,
+        "p95": 917.806929587925
+       }
+      },
+      "cargo_kg": {
+       "delivered": 998.8250000000011,
+       "requested": 998.825
+      },
+      "timing_s": {
+       "final_check_encode": 0.015407832,
+       "original_registry_build": 4.708622564,
+       "qim_integerize": 0.309755361,
+       "simulation": 7.5676090079999945
+      },
+      "wall_s_receipt": 12.834354454,
+      "peak_rss_bytes_receipt": 517246976,
+      "steps": 8640,
+      "step_s": 10.0,
+      "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+      "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "digests": {
+       "43200.0": "ec1cf171df8e17ecd681e41f994f15e0631dbe8b92af7d20deefa2093b1e0317",
+       "86400.0": "a38c9333324eef89abebbf62da68bd3645d5e83fdef09a06b50b33df03a77095"
+      }
+     }
+    },
+    {
+     "name": "sq_valley_weekday_s7_r2",
+     "time": {
+      "user_s": 14.14,
+      "sys_s": 0.59,
+      "wall_s": 14.76,
+      "max_rss_bytes": 517263360,
+      "exit": 0,
+      "loadavg_before": [
+       "20.22",
+       "22.53",
+       "19.29"
+      ]
+     },
+     "receipt": {
+      "model_identity": "qim-engine-v0+qim-road-v0+spatial-queue-finite-response",
+      "vehicles": {
+       "completed": [
+        57096,
+        464,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57096,
+        464,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 57584
+      },
+      "persons": {
+       "completed": [
+        71370,
+        746,
+        1,
+        0
+       ],
+       "modes": [
+        "car",
+        "internal",
+        "bus",
+        "unsupported_outward_tree"
+       ],
+       "released": [
+        71370,
+        746,
+        1,
+        0
+       ],
+       "requested": [
+        71370,
+        746,
+        2,
+        47884
+       ],
+       "unsupported": [
+        0,
+        0,
+        0,
+        47884
+       ]
+      },
+      "max_atoms_on_road": 1795,
+      "max_node_iterations_per_step": 24,
+      "car_travel_time_s": {
+       "outward_release_to_completion": {
+        "count": 28548,
+        "max": 1921.19947459998,
+        "mean": 801.439765753045,
+        "p50": 799.7745824727754,
+        "p95": 1295.8557943269043
+       },
+       "return_release_to_completion": {
+        "count": 28548,
+        "max": 1874.7884360360767,
+        "mean": 798.8257174313941,
+        "p50": 796.8482878960203,
+        "p95": 1294.3097228601255
+       },
+       "road_offer_to_exit": {
+        "count": 57096,
+        "max": 1374.432356617086,
+        "mean": 521.8299209555496,
+        "p50": 536.0387303909083,
+        "p95": 917.806929587925
+       }
+      },
+      "cargo_kg": {
+       "delivered": 998.8250000000011,
+       "requested": 998.825
+      },
+      "timing_s": {
+       "final_check_encode": 0.018890743,
+       "original_registry_build": 5.024255907,
+       "qim_integerize": 0.331078804,
+       "simulation": 8.953524126999996
+      },
+      "wall_s_receipt": 14.569361021,
+      "peak_rss_bytes_receipt": 517263360,
+      "steps": 8640,
+      "step_s": 10.0,
+      "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+      "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "digests": {
+       "43200.0": "ec1cf171df8e17ecd681e41f994f15e0631dbe8b92af7d20deefa2093b1e0317",
+       "86400.0": "a38c9333324eef89abebbf62da68bd3645d5e83fdef09a06b50b33df03a77095"
+      }
+     }
+    },
+    {
+     "name": "sq_valley_weekday_s7_r3",
+     "time": {
+      "user_s": 12.96,
+      "sys_s": 0.6,
+      "wall_s": 13.59,
+      "max_rss_bytes": 517001216,
+      "exit": 0,
+      "loadavg_before": [
+       "24.69",
+       "23.80",
+       "20.15"
+      ]
+     },
+     "receipt": {
+      "model_identity": "qim-engine-v0+qim-road-v0+spatial-queue-finite-response",
+      "vehicles": {
+       "completed": [
+        57096,
+        464,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57096,
+        464,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 57584
+      },
+      "persons": {
+       "completed": [
+        71370,
+        746,
+        1,
+        0
+       ],
+       "modes": [
+        "car",
+        "internal",
+        "bus",
+        "unsupported_outward_tree"
+       ],
+       "released": [
+        71370,
+        746,
+        1,
+        0
+       ],
+       "requested": [
+        71370,
+        746,
+        2,
+        47884
+       ],
+       "unsupported": [
+        0,
+        0,
+        0,
+        47884
+       ]
+      },
+      "max_atoms_on_road": 1795,
+      "max_node_iterations_per_step": 24,
+      "car_travel_time_s": {
+       "outward_release_to_completion": {
+        "count": 28548,
+        "max": 1921.19947459998,
+        "mean": 801.439765753045,
+        "p50": 799.7745824727754,
+        "p95": 1295.8557943269043
+       },
+       "return_release_to_completion": {
+        "count": 28548,
+        "max": 1874.7884360360767,
+        "mean": 798.8257174313941,
+        "p50": 796.8482878960203,
+        "p95": 1294.3097228601255
+       },
+       "road_offer_to_exit": {
+        "count": 57096,
+        "max": 1374.432356617086,
+        "mean": 521.8299209555496,
+        "p50": 536.0387303909083,
+        "p95": 917.806929587925
+       }
+      },
+      "cargo_kg": {
+       "delivered": 998.8250000000011,
+       "requested": 998.825
+      },
+      "timing_s": {
+       "final_check_encode": 0.017943065,
+       "original_registry_build": 4.837112742,
+       "qim_integerize": 0.359872507,
+       "simulation": 7.861253398000026
+      },
+      "wall_s_receipt": 13.382983981,
+      "peak_rss_bytes_receipt": 517001216,
+      "steps": 8640,
+      "step_s": 10.0,
+      "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+      "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "digests": {
+       "43200.0": "ec1cf171df8e17ecd681e41f994f15e0631dbe8b92af7d20deefa2093b1e0317",
+       "86400.0": "a38c9333324eef89abebbf62da68bd3645d5e83fdef09a06b50b33df03a77095"
+      }
+     }
+    }
+   ],
+   "end_to_end_wall_s": {
+    "n": 3,
+    "median": 13.59,
+    "min": 12.99,
+    "max": 14.76
+   },
+   "max_rss_bytes": {
+    "n": 3,
+    "median": 517246976,
+    "min": 517001216,
+    "max": 517263360
+   },
+   "solver_simulation_s": {
+    "n": 3,
+    "median": 7.861253398000026,
+    "min": 7.5676090079999945,
+    "max": 8.953524126999996
+   },
+   "registry_build_s": {
+    "n": 3,
+    "median": 4.837112742,
+    "min": 4.708622564,
+    "max": 5.024255907
+   },
+   "integerize_s": {
+    "n": 3,
+    "median": 0.331078804,
+    "min": 0.309755361,
+    "max": 0.359872507
+   },
+   "digests_identical_across_repeats": true
+  },
+  "river_weekday_s17": {
+   "runs": [
+    {
+     "name": "sq_river_weekday_s17_r1",
+     "time": {
+      "user_s": 52.57,
+      "sys_s": 2.41,
+      "wall_s": 55.04,
+      "max_rss_bytes": 2589495296,
+      "exit": 0,
+      "loadavg_before": [
+       "24.53",
+       "24.20",
+       "19.44"
+      ]
+     },
+     "receipt": {
+      "model_identity": "qim-engine-v0+qim-road-v0+spatial-queue-finite-response",
+      "vehicles": {
+       "completed": [
+        57340,
+        1112,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57340,
+        1112,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 58476
+      },
+      "persons": {
+       "completed": [
+        71676,
+        392,
+        0,
+        0
+       ],
+       "modes": [
+        "car",
+        "internal",
+        "bus",
+        "unsupported_outward_tree"
+       ],
+       "released": [
+        71676,
+        392,
+        0,
+        0
+       ],
+       "requested": [
+        71676,
+        392,
+        0,
+        47934
+       ],
+       "unsupported": [
+        0,
+        0,
+        0,
+        47934
+       ]
+      },
+      "max_atoms_on_road": 1856,
+      "max_node_iterations_per_step": 29,
+      "car_travel_time_s": {
+       "outward_release_to_completion": {
+        "count": 28670,
+        "max": 2234.587925531756,
+        "mean": 833.1245468237269,
+        "p50": 825.9948329109502,
+        "p95": 1308.193684931408
+       },
+       "return_release_to_completion": {
+        "count": 28670,
+        "max": 2254.859449062278,
+        "mean": 829.6093099965416,
+        "p50": 822.8786326395566,
+        "p95": 1294.8715852074383
+       },
+       "road_offer_to_exit": {
+        "count": 57340,
+        "max": 1540.8384519680912,
+        "mean": 539.5018800251739,
+        "p50": 538.2055278728876,
+        "p95": 965.6619444095195
+       }
+      },
+      "cargo_kg": {
+       "delivered": 999.8500000000046,
+       "requested": 999.8500000000031
+      },
+      "timing_s": {
+       "final_check_encode": 0.065099126,
+       "original_registry_build": 42.186531277,
+       "qim_integerize": 1.700413505,
+       "simulation": 9.335379926000034
+      },
+      "wall_s_receipt": 54.78287107,
+      "peak_rss_bytes_receipt": 2589495296,
+      "steps": 8640,
+      "step_s": 10.0,
+      "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+      "manifest_sha256": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+      "digests": {
+       "43200.0": "d315cd71673fc1478ca3603f7c0adc133569474ada5f284385e360910e7f2a3a",
+       "86400.0": "bce4c4d0cdbff5730178920b29853986da5dddf116b58a9d7a115b307afe67a3"
+      }
+     }
+    },
+    {
+     "name": "sq_river_weekday_s17_r2",
+     "time": {
+      "user_s": 61.4,
+      "sys_s": 2.66,
+      "wall_s": 64.23,
+      "max_rss_bytes": 2588536832,
+      "exit": 0,
+      "loadavg_before": [
+       "22.07",
+       "22.84",
+       "19.44"
+      ]
+     },
+     "receipt": {
+      "model_identity": "qim-engine-v0+qim-road-v0+spatial-queue-finite-response",
+      "vehicles": {
+       "completed": [
+        57340,
+        1112,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57340,
+        1112,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 58476
+      },
+      "persons": {
+       "completed": [
+        71676,
+        392,
+        0,
+        0
+       ],
+       "modes": [
+        "car",
+        "internal",
+        "bus",
+        "unsupported_outward_tree"
+       ],
+       "released": [
+        71676,
+        392,
+        0,
+        0
+       ],
+       "requested": [
+        71676,
+        392,
+        0,
+        47934
+       ],
+       "unsupported": [
+        0,
+        0,
+        0,
+        47934
+       ]
+      },
+      "max_atoms_on_road": 1856,
+      "max_node_iterations_per_step": 29,
+      "car_travel_time_s": {
+       "outward_release_to_completion": {
+        "count": 28670,
+        "max": 2234.587925531756,
+        "mean": 833.1245468237269,
+        "p50": 825.9948329109502,
+        "p95": 1308.193684931408
+       },
+       "return_release_to_completion": {
+        "count": 28670,
+        "max": 2254.859449062278,
+        "mean": 829.6093099965416,
+        "p50": 822.8786326395566,
+        "p95": 1294.8715852074383
+       },
+       "road_offer_to_exit": {
+        "count": 57340,
+        "max": 1540.8384519680912,
+        "mean": 539.5018800251739,
+        "p50": 538.2055278728876,
+        "p95": 965.6619444095195
+       }
+      },
+      "cargo_kg": {
+       "delivered": 999.8500000000046,
+       "requested": 999.8500000000031
+      },
+      "timing_s": {
+       "final_check_encode": 0.073696435,
+       "original_registry_build": 50.27955766,
+       "qim_integerize": 1.8629693189999998,
+       "simulation": 10.191040513999972
+      },
+      "wall_s_receipt": 63.932045807,
+      "peak_rss_bytes_receipt": 2588536832,
+      "steps": 8640,
+      "step_s": 10.0,
+      "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+      "manifest_sha256": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+      "digests": {
+       "43200.0": "d315cd71673fc1478ca3603f7c0adc133569474ada5f284385e360910e7f2a3a",
+       "86400.0": "bce4c4d0cdbff5730178920b29853986da5dddf116b58a9d7a115b307afe67a3"
+      }
+     }
+    },
+    {
+     "name": "sq_river_weekday_s17_r3",
+     "time": {
+      "user_s": 58.22,
+      "sys_s": 2.54,
+      "wall_s": 60.96,
+      "max_rss_bytes": 2589474816,
+      "exit": 0,
+      "loadavg_before": [
+       "23.09",
+       "23.50",
+       "20.11"
+      ]
+     },
+     "receipt": {
+      "model_identity": "qim-engine-v0+qim-road-v0+spatial-queue-finite-response",
+      "vehicles": {
+       "completed": [
+        57340,
+        1112,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57340,
+        1112,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 58476
+      },
+      "persons": {
+       "completed": [
+        71676,
+        392,
+        0,
+        0
+       ],
+       "modes": [
+        "car",
+        "internal",
+        "bus",
+        "unsupported_outward_tree"
+       ],
+       "released": [
+        71676,
+        392,
+        0,
+        0
+       ],
+       "requested": [
+        71676,
+        392,
+        0,
+        47934
+       ],
+       "unsupported": [
+        0,
+        0,
+        0,
+        47934
+       ]
+      },
+      "max_atoms_on_road": 1856,
+      "max_node_iterations_per_step": 29,
+      "car_travel_time_s": {
+       "outward_release_to_completion": {
+        "count": 28670,
+        "max": 2234.587925531756,
+        "mean": 833.1245468237269,
+        "p50": 825.9948329109502,
+        "p95": 1308.193684931408
+       },
+       "return_release_to_completion": {
+        "count": 28670,
+        "max": 2254.859449062278,
+        "mean": 829.6093099965416,
+        "p50": 822.8786326395566,
+        "p95": 1294.8715852074383
+       },
+       "road_offer_to_exit": {
+        "count": 57340,
+        "max": 1540.8384519680912,
+        "mean": 539.5018800251739,
+        "p50": 538.2055278728876,
+        "p95": 965.6619444095195
+       }
+      },
+      "cargo_kg": {
+       "delivered": 999.8500000000046,
+       "requested": 999.8500000000031
+      },
+      "timing_s": {
+       "final_check_encode": 0.054938817,
+       "original_registry_build": 48.813033323,
+       "qim_integerize": 1.670939621,
+       "simulation": 8.707706936000031
+      },
+      "wall_s_receipt": 60.648846894,
+      "peak_rss_bytes_receipt": 2589474816,
+      "steps": 8640,
+      "step_s": 10.0,
+      "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+      "manifest_sha256": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+      "digests": {
+       "43200.0": "d315cd71673fc1478ca3603f7c0adc133569474ada5f284385e360910e7f2a3a",
+       "86400.0": "bce4c4d0cdbff5730178920b29853986da5dddf116b58a9d7a115b307afe67a3"
+      }
+     }
+    }
+   ],
+   "end_to_end_wall_s": {
+    "n": 3,
+    "median": 60.96,
+    "min": 55.04,
+    "max": 64.23
+   },
+   "max_rss_bytes": {
+    "n": 3,
+    "median": 2589474816,
+    "min": 2588536832,
+    "max": 2589495296
+   },
+   "solver_simulation_s": {
+    "n": 3,
+    "median": 9.335379926000034,
+    "min": 8.707706936000031,
+    "max": 10.191040513999972
+   },
+   "registry_build_s": {
+    "n": 3,
+    "median": 48.813033323,
+    "min": 42.186531277,
+    "max": 50.27955766
+   },
+   "integerize_s": {
+    "n": 3,
+    "median": 1.700413505,
+    "min": 1.670939621,
+    "max": 1.8629693189999998
+   },
+   "digests_identical_across_repeats": true
+  },
+  "coastal_weekend_s41": {
+   "runs": [
+    {
+     "name": "sq_coastal_weekend_s41_r1",
+     "time": {
+      "user_s": 35.89,
+      "sys_s": 1.39,
+      "wall_s": 37.38,
+      "max_rss_bytes": 1295380480,
+      "exit": 0,
+      "loadavg_before": [
+       "19.63",
+       "22.82",
+       "19.24"
+      ]
+     },
+     "receipt": {
+      "model_identity": "qim-engine-v0+qim-road-v0+spatial-queue-finite-response",
+      "vehicles": {
+       "completed": [
+        47814,
+        954,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        47814,
+        954,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 48792
+      },
+      "persons": {
+       "completed": [
+        59768,
+        286,
+        0,
+        0
+       ],
+       "modes": [
+        "car",
+        "internal",
+        "bus",
+        "unsupported_outward_tree"
+       ],
+       "released": [
+        59768,
+        286,
+        0,
+        0
+       ],
+       "requested": [
+        59768,
+        286,
+        0,
+        39948
+       ],
+       "unsupported": [
+        0,
+        0,
+        0,
+        39948
+       ]
+      },
+      "max_atoms_on_road": 1498,
+      "max_node_iterations_per_step": 26,
+      "car_travel_time_s": {
+       "outward_release_to_completion": {
+        "count": 23907,
+        "max": 1913.68122053751,
+        "mean": 763.2551099920425,
+        "p50": 744.748775396678,
+        "p95": 1236.867323320941
+       },
+       "return_release_to_completion": {
+        "count": 23907,
+        "max": 1907.3193089293782,
+        "mean": 764.8082423268195,
+        "p50": 747.8525030169185,
+        "p95": 1233.1980945702235
+       },
+       "road_offer_to_exit": {
+        "count": 47814,
+        "max": 1385.1559236718022,
+        "mean": 475.0702277111724,
+        "p50": 453.4877067553243,
+        "p95": 912.2468141759018
+       }
+      },
+      "cargo_kg": {
+       "delivered": 999.5999999999995,
+       "requested": 999.6000000000021
+      },
+      "timing_s": {
+       "final_check_encode": 0.033755897,
+       "original_registry_build": 27.018999924,
+       "qim_integerize": 0.967574243,
+       "simulation": 8.236675186000006
+      },
+      "wall_s_receipt": 37.089416473,
+      "peak_rss_bytes_receipt": 1295380480,
+      "steps": 8640,
+      "step_s": 10.0,
+      "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+      "manifest_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+      "digests": {
+       "43200.0": "bbed7ac8b9868617a7b262fecb04804c58ab20b498038cb734dec62628ad146f",
+       "86400.0": "eaaebab8d32008c9746c0b09add594a0ec09249ebe0cc262fc0bd620854663c1"
+      }
+     }
+    },
+    {
+     "name": "sq_coastal_weekend_s41_r2",
+     "time": {
+      "user_s": 37.63,
+      "sys_s": 1.42,
+      "wall_s": 39.12,
+      "max_rss_bytes": 1294630912,
+      "exit": 0,
+      "loadavg_before": [
+       "25.74",
+       "23.73",
+       "19.96"
+      ]
+     },
+     "receipt": {
+      "model_identity": "qim-engine-v0+qim-road-v0+spatial-queue-finite-response",
+      "vehicles": {
+       "completed": [
+        47814,
+        954,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        47814,
+        954,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 48792
+      },
+      "persons": {
+       "completed": [
+        59768,
+        286,
+        0,
+        0
+       ],
+       "modes": [
+        "car",
+        "internal",
+        "bus",
+        "unsupported_outward_tree"
+       ],
+       "released": [
+        59768,
+        286,
+        0,
+        0
+       ],
+       "requested": [
+        59768,
+        286,
+        0,
+        39948
+       ],
+       "unsupported": [
+        0,
+        0,
+        0,
+        39948
+       ]
+      },
+      "max_atoms_on_road": 1498,
+      "max_node_iterations_per_step": 26,
+      "car_travel_time_s": {
+       "outward_release_to_completion": {
+        "count": 23907,
+        "max": 1913.68122053751,
+        "mean": 763.2551099920425,
+        "p50": 744.748775396678,
+        "p95": 1236.867323320941
+       },
+       "return_release_to_completion": {
+        "count": 23907,
+        "max": 1907.3193089293782,
+        "mean": 764.8082423268195,
+        "p50": 747.8525030169185,
+        "p95": 1233.1980945702235
+       },
+       "road_offer_to_exit": {
+        "count": 47814,
+        "max": 1385.1559236718022,
+        "mean": 475.0702277111724,
+        "p50": 453.4877067553243,
+        "p95": 912.2468141759018
+       }
+      },
+      "cargo_kg": {
+       "delivered": 999.5999999999995,
+       "requested": 999.6000000000021
+      },
+      "timing_s": {
+       "final_check_encode": 0.03932767,
+       "original_registry_build": 29.257678825,
+       "qim_integerize": 0.907844487,
+       "simulation": 7.750220717999997
+      },
+      "wall_s_receipt": 38.811047081,
+      "peak_rss_bytes_receipt": 1294630912,
+      "steps": 8640,
+      "step_s": 10.0,
+      "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+      "manifest_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+      "digests": {
+       "43200.0": "bbed7ac8b9868617a7b262fecb04804c58ab20b498038cb734dec62628ad146f",
+       "86400.0": "eaaebab8d32008c9746c0b09add594a0ec09249ebe0cc262fc0bd620854663c1"
+      }
+     }
+    },
+    {
+     "name": "sq_coastal_weekend_s41_r3",
+     "time": {
+      "user_s": 33.14,
+      "sys_s": 1.2,
+      "wall_s": 34.38,
+      "max_rss_bytes": 1295405056,
+      "exit": 0,
+      "loadavg_before": [
+       "21.12",
+       "22.99",
+       "20.15"
+      ]
+     },
+     "receipt": {
+      "model_identity": "qim-engine-v0+qim-road-v0+spatial-queue-finite-response",
+      "vehicles": {
+       "completed": [
+        47814,
+        954,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        47814,
+        954,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 48792
+      },
+      "persons": {
+       "completed": [
+        59768,
+        286,
+        0,
+        0
+       ],
+       "modes": [
+        "car",
+        "internal",
+        "bus",
+        "unsupported_outward_tree"
+       ],
+       "released": [
+        59768,
+        286,
+        0,
+        0
+       ],
+       "requested": [
+        59768,
+        286,
+        0,
+        39948
+       ],
+       "unsupported": [
+        0,
+        0,
+        0,
+        39948
+       ]
+      },
+      "max_atoms_on_road": 1498,
+      "max_node_iterations_per_step": 26,
+      "car_travel_time_s": {
+       "outward_release_to_completion": {
+        "count": 23907,
+        "max": 1913.68122053751,
+        "mean": 763.2551099920425,
+        "p50": 744.748775396678,
+        "p95": 1236.867323320941
+       },
+       "return_release_to_completion": {
+        "count": 23907,
+        "max": 1907.3193089293782,
+        "mean": 764.8082423268195,
+        "p50": 747.8525030169185,
+        "p95": 1233.1980945702235
+       },
+       "road_offer_to_exit": {
+        "count": 47814,
+        "max": 1385.1559236718022,
+        "mean": 475.0702277111724,
+        "p50": 453.4877067553243,
+        "p95": 912.2468141759018
+       }
+      },
+      "cargo_kg": {
+       "delivered": 999.5999999999995,
+       "requested": 999.6000000000021
+      },
+      "timing_s": {
+       "final_check_encode": 0.039871996,
+       "original_registry_build": 25.032266034,
+       "qim_integerize": 0.835021251,
+       "simulation": 7.461465168000029
+      },
+      "wall_s_receipt": 34.138463562,
+      "peak_rss_bytes_receipt": 1295405056,
+      "steps": 8640,
+      "step_s": 10.0,
+      "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+      "manifest_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+      "digests": {
+       "43200.0": "bbed7ac8b9868617a7b262fecb04804c58ab20b498038cb734dec62628ad146f",
+       "86400.0": "eaaebab8d32008c9746c0b09add594a0ec09249ebe0cc262fc0bd620854663c1"
+      }
+     }
+    }
+   ],
+   "end_to_end_wall_s": {
+    "n": 3,
+    "median": 37.38,
+    "min": 34.38,
+    "max": 39.12
+   },
+   "max_rss_bytes": {
+    "n": 3,
+    "median": 1295380480,
+    "min": 1294630912,
+    "max": 1295405056
+   },
+   "solver_simulation_s": {
+    "n": 3,
+    "median": 7.750220717999997,
+    "min": 7.461465168000029,
+    "max": 8.236675186000006
+   },
+   "registry_build_s": {
+    "n": 3,
+    "median": 27.018999924,
+    "min": 25.032266034,
+    "max": 29.257678825
+   },
+   "integerize_s": {
+    "n": 3,
+    "median": 0.907844487,
+    "min": 0.835021251,
+    "max": 0.967574243
+   },
+   "digests_identical_across_repeats": true
+  }
+ },
+ "bulk": {
+  "valley_weekday_s7": {
+   "time": {
+    "user_s": 13.87,
+    "sys_s": 0.9,
+    "wall_s": 14.79,
+    "max_rss_bytes": 516554752,
+    "exit": 0,
+    "loadavg_before": [
+     "21.42",
+     "22.76",
+     "20.17"
+    ]
+   },
+   "receipt": {
+    "model_identity": "qim-engine-v0+qim-road-v0+v03-bulk",
+    "vehicles": {
+     "completed": [
+      17311,
+      0,
+      9
+     ],
+     "modes": [
+      "car",
+      "freight",
+      "bus"
+     ],
+     "offered": [
+      44535,
+      464,
+      24
+     ],
+     "on_road": 13001,
+     "pending_entry": 14702,
+     "trips_created": 45023
+    },
+    "persons": {
+     "completed": [
+      21697,
+      746,
+      0,
+      0
+     ],
+     "modes": [
+      "car",
+      "internal",
+      "bus",
+      "unsupported_outward_tree"
+     ],
+     "released": [
+      55727,
+      746,
+      1,
+      0
+     ],
+     "requested": [
+      71370,
+      746,
+      2,
+      47884
+     ],
+     "unsupported": [
+      0,
+      0,
+      0,
+      47884
+     ]
+    },
+    "max_atoms_on_road": 13012,
+    "max_node_iterations_per_step": 22,
+    "car_travel_time_s": {
+     "outward_release_to_completion": {
+      "count": 15987,
+      "max": 1931.4699452405548,
+      "mean": 757.9962862284241,
+      "p50": 750.6574636272453,
+      "p95": 1259.5391868542465
+     },
+     "return_release_to_completion": {
+      "count": 1324,
+      "max": 1602.8902363216475,
+      "mean": 477.35517031685924,
+      "p50": 445.7185858945668,
+      "p95": 838.1597966168774
+     },
+     "road_offer_to_exit": {
+      "count": 17311,
+      "max": 1327.1897126993572,
+      "mean": 469.10883232779,
+      "p50": 455.45718297707936,
+      "p95": 915.5415649778042
+     }
+    },
+    "cargo_kg": {
+     "delivered": 0.0,
+     "requested": 998.825
+    },
+    "timing_s": {
+     "final_check_encode": 0.016682673,
+     "original_registry_build": 4.580292888,
+     "qim_integerize": 0.29325354,
+     "simulation": 8.974507186999954
+    },
+    "wall_s_receipt": 14.247344808,
+    "peak_rss_bytes_receipt": 516554752,
+    "steps": 8640,
+    "step_s": 10.0,
+    "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+    "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+    "digests": {
+     "25500.0": "b8ad2c6d02bc3b6d0e046d6efb7720ee7f8a78c079a2a4f81aca8504b23cfdd8",
+     "25600.0": "4b33cd19dec77197bac3d0e10674d5fcb78184ba7b6b0f71ff51862c51e546e3",
+     "25700.0": "d8003bcc0fbe51c19403833f150d82e8262699e60523fc840bbcb46cea4327a8",
+     "27000.0": "5af48146c019ba476669dbf0a67612b7d4e64e4ec864e4db561f8d123e2f5228",
+     "28800.0": "4654eac978da251250ff4d5d147b4318cb3e5e6f7269fa7189ee67fc15c392c1",
+     "30600.0": "1ba8d9d5a60e66d92bcb3a43fc08f6d5a591a4bd286e0d95b83ec5e07d73b334",
+     "43200.0": "8ca6b98c109f61bdb3c4d928418846fae90e08266e162aeee03a4b38373c4e02",
+     "86400.0": "e4b14033b582097b2755f8d9fa01c01609f6706ba20a2bbfdfec742277c8a893"
+    }
+   },
+   "cells_at": {
+    "25500.0": {
+     "mass_sum": 453,
+     "n": 1586
+    },
+    "25600.0": {
+     "mass_sum": 668,
+     "n": 1586
+    },
+    "25700.0": {
+     "mass_sum": 817,
+     "n": 1586
+    },
+    "27000.0": {
+     "mass_sum": 1393,
+     "n": 1586
+    },
+    "28800.0": {
+     "mass_sum": 1530,
+     "n": 1586
+    },
+    "30600.0": {
+     "mass_sum": 3112,
+     "n": 1586
+    },
+    "43200.0": {
+     "mass_sum": 9229,
+     "n": 1586
+    }
+   }
+  },
+  "river_weekday_s17": {
+   "time": {
+    "user_s": 66.48,
+    "sys_s": 3.71,
+    "wall_s": 70.28,
+    "max_rss_bytes": 2584121344,
+    "exit": 0,
+    "loadavg_before": [
+     "20.59",
+     "22.51",
+     "20.13"
+    ]
+   },
+   "receipt": {
+    "model_identity": "qim-engine-v0+qim-road-v0+v03-bulk",
+    "vehicles": {
+     "completed": [
+      13310,
+      0,
+      4
+     ],
+     "modes": [
+      "car",
+      "freight",
+      "bus"
+     ],
+     "offered": [
+      40667,
+      1112,
+      24
+     ],
+     "on_road": 18060,
+     "pending_entry": 10429,
+     "trips_created": 41803
+    },
+    "persons": {
+     "completed": [
+      16684,
+      392,
+      0,
+      0
+     ],
+     "modes": [
+      "car",
+      "internal",
+      "bus",
+      "unsupported_outward_tree"
+     ],
+     "released": [
+      50853,
+      392,
+      0,
+      0
+     ],
+     "requested": [
+      71676,
+      392,
+      0,
+      47934
+     ],
+     "unsupported": [
+      0,
+      0,
+      0,
+      47934
+     ]
+    },
+    "max_atoms_on_road": 18087,
+    "max_node_iterations_per_step": 23,
+    "car_travel_time_s": {
+     "outward_release_to_completion": {
+      "count": 11997,
+      "max": 2135.5725177478344,
+      "mean": 759.9249918884996,
+      "p50": 737.3388434432891,
+      "p95": 1255.8029151561386
+     },
+     "return_release_to_completion": {
+      "count": 1313,
+      "max": 1164.1713410363009,
+      "mean": 504.6536193792866,
+      "p50": 481.30611803464126,
+      "p95": 813.5783660651068
+     },
+     "road_offer_to_exit": {
+      "count": 13310,
+      "max": 1508.226423317643,
+      "mean": 450.93152219872076,
+      "p50": 418.9409552132129,
+      "p95": 923.3734804683154
+     }
+    },
+    "cargo_kg": {
+     "delivered": 0.0,
+     "requested": 999.8500000000031
+    },
+    "timing_s": {
+     "final_check_encode": 0.076525349,
+     "original_registry_build": 47.389593606,
+     "qim_integerize": 1.867035791,
+     "simulation": 17.406322655999997
+    },
+    "wall_s_receipt": 69.00537482,
+    "peak_rss_bytes_receipt": 2584121344,
+    "steps": 8640,
+    "step_s": 10.0,
+    "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+    "manifest_sha256": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+    "digests": {
+     "25500.0": "135256a00da22d3df5ac6986c5302032305963137bcbbdf20869e0e268d0cb8b",
+     "25600.0": "97460a3531865990c9f44e4da0c230c03d8843d95481b0cc17e0ac2ae3a4df60",
+     "25700.0": "aa5c9a698fe86792b5b18a006a118b00cc6a6cee40a929ec4a8ab0838b47b74d",
+     "27000.0": "df00ba5906b14f510c5d3677d5b64bebd8df418a09d35ac910ba6fb8e11f0aee",
+     "28800.0": "0e5d31b79f56bcda571c9a453ce2a445cdc05d615efd06b5983a5d546dc0de25",
+     "30600.0": "2225f86a55cfdca7d47ef5671d5b57e91aa1be63011ba42f39bc5a43457ce7d4",
+     "43200.0": "bf8d37aeacd8e8a73be219dce7f34a0d6bda5b7b311751b3b93f374af47615d8",
+     "86400.0": "d28eb3a2822af3ca45138f4790fc1c16706316d9a86e408d669cce2e906701f2"
+    }
+   },
+   "cells_at": {
+    "25500.0": {
+     "mass_sum": 398,
+     "n": 3158
+    },
+    "25600.0": {
+     "mass_sum": 621,
+     "n": 3158
+    },
+    "25700.0": {
+     "mass_sum": 810,
+     "n": 3158
+    },
+    "27000.0": {
+     "mass_sum": 1470,
+     "n": 3158
+    },
+    "28800.0": {
+     "mass_sum": 2350,
+     "n": 3158
+    },
+    "30600.0": {
+     "mass_sum": 4815,
+     "n": 3158
+    },
+    "43200.0": {
+     "mass_sum": 13516,
+     "n": 3158
+    }
+   }
+  },
+  "coastal_weekend_s41": {
+   "time": {
+    "user_s": 40.11,
+    "sys_s": 2.06,
+    "wall_s": 42.28,
+    "max_rss_bytes": 1296134144,
+    "exit": 0,
+    "loadavg_before": [
+     "24.09",
+     "22.87",
+     "20.41"
+    ]
+   },
+   "receipt": {
+    "model_identity": "qim-engine-v0+qim-road-v0+v03-bulk",
+    "vehicles": {
+     "completed": [
+      41723,
+      0,
+      12
+     ],
+     "modes": [
+      "car",
+      "freight",
+      "bus"
+     ],
+     "offered": [
+      47601,
+      954,
+      24
+     ],
+     "on_road": 5047,
+     "pending_entry": 1797,
+     "trips_created": 48579
+    },
+    "persons": {
+     "completed": [
+      52196,
+      286,
+      0,
+      0
+     ],
+     "modes": [
+      "car",
+      "internal",
+      "bus",
+      "unsupported_outward_tree"
+     ],
+     "released": [
+      59508,
+      286,
+      0,
+      0
+     ],
+     "requested": [
+      59768,
+      286,
+      0,
+      39948
+     ],
+     "unsupported": [
+      0,
+      0,
+      0,
+      39948
+     ]
+    },
+    "max_atoms_on_road": 5434,
+    "max_node_iterations_per_step": 22,
+    "car_travel_time_s": {
+     "outward_release_to_completion": {
+      "count": 23694,
+      "max": 1953.8013025105101,
+      "mean": 779.3914000272376,
+      "p50": 758.8068539686137,
+      "p95": 1274.3665203262062
+     },
+     "return_release_to_completion": {
+      "count": 18029,
+      "max": 1929.6263104441168,
+      "mean": 742.0113594587368,
+      "p50": 717.9835081636484,
+      "p95": 1225.3026454071442
+     },
+     "road_offer_to_exit": {
+      "count": 41723,
+      "max": 1442.8117651186985,
+      "mean": 476.2576306806583,
+      "p50": 450.5585818685213,
+      "p95": 933.784237400665
+     }
+    },
+    "cargo_kg": {
+     "delivered": 0.0,
+     "requested": 999.6000000000021
+    },
+    "timing_s": {
+     "final_check_encode": 0.037522951,
+     "original_registry_build": 29.815543099,
+     "qim_integerize": 0.936310964,
+     "simulation": 9.342002617000013
+    },
+    "wall_s_receipt": 41.304520293,
+    "peak_rss_bytes_receipt": 1296134144,
+    "steps": 8640,
+    "step_s": 10.0,
+    "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+    "manifest_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+    "digests": {
+     "25500.0": "badc8501ae9f9c321212b58638d0343216994a6d4346b6d39d2f897a51cc8e49",
+     "25600.0": "1a3671178965be87c591cb5198477dd6598cc1d256cf2c7f6c6dbf08b124486b",
+     "25700.0": "82db0d442ef5bcbab673b31a7fdfd0365c1b01bcba5d2af664105723d5fdba56",
+     "27000.0": "dadbf15d6333eaed57fde041ebc808dbcf78d4a80d097ed3b6e47d3d6ace97f5",
+     "28800.0": "67c72a197ae9d50e49208325195098c777bac31468240c44d827919f74a8874e",
+     "30600.0": "b00ff0c4caf303d10919f2811c67086461220f06f6cac8ddb81eda391f3168f6",
+     "43200.0": "05866bbc835f87ebc3dda039ada77c4176db75ccc053e5ceff4d5cd993372b4f",
+     "86400.0": "3ea4c41778c6a97cd9ffb07e4a05c064fab55d763c8200f707b1db948ccd3580"
+    }
+   },
+   "cells_at": {
+    "25500.0": {
+     "mass_sum": 0,
+     "n": 2696
+    },
+    "25600.0": {
+     "mass_sum": 0,
+     "n": 2696
+    },
+    "25700.0": {
+     "mass_sum": 0,
+     "n": 2696
+    },
+    "27000.0": {
+     "mass_sum": 0,
+     "n": 2696
+    },
+    "28800.0": {
+     "mass_sum": 0,
+     "n": 2696
+    },
+    "30600.0": {
+     "mass_sum": 0,
+     "n": 2696
+    },
+    "43200.0": {
+     "mass_sum": 1468,
+     "n": 2696
+    }
+   }
+  }
+ },
+ "dt5": {
+  "valley_weekday_s7": {
+   "time": {
+    "user_s": 16.58,
+    "sys_s": 0.65,
+    "wall_s": 17.35,
+    "max_rss_bytes": 517246976,
+    "exit": 0,
+    "loadavg_before": [
+     "26.63",
+     "23.72",
+     "20.82"
+    ]
+   },
+   "receipt": {
+    "model_identity": "qim-engine-v0+qim-road-v0+spatial-queue-finite-response",
+    "vehicles": {
+     "completed": [
+      57096,
+      464,
+      24
+     ],
+     "modes": [
+      "car",
+      "freight",
+      "bus"
+     ],
+     "offered": [
+      57096,
+      464,
+      24
+     ],
+     "on_road": 0,
+     "pending_entry": 0,
+     "trips_created": 57584
+    },
+    "persons": {
+     "completed": [
+      71370,
+      746,
+      1,
+      0
+     ],
+     "modes": [
+      "car",
+      "internal",
+      "bus",
+      "unsupported_outward_tree"
+     ],
+     "released": [
+      71370,
+      746,
+      1,
+      0
+     ],
+     "requested": [
+      71370,
+      746,
+      2,
+      47884
+     ],
+     "unsupported": [
+      0,
+      0,
+      0,
+      47884
+     ]
+    },
+    "max_atoms_on_road": 1576,
+    "max_node_iterations_per_step": 16,
+    "car_travel_time_s": {
+     "outward_release_to_completion": {
+      "count": 28548,
+      "max": 1806.19947459998,
+      "mean": 728.0856776686643,
+      "p50": 722.727406836635,
+      "p95": 1177.6422619109508
+     },
+     "return_release_to_completion": {
+      "count": 28548,
+      "max": 1741.8990830578987,
+      "mean": 726.3709997906043,
+      "p50": 721.6673229982698,
+      "p95": 1177.5767101352249
+     },
+     "road_offer_to_exit": {
+      "count": 57096,
+      "max": 1204.432356617086,
+      "mean": 451.43304926852727,
+      "p50": 462.8499389843346,
+      "p95": 793.5269682281323
+     }
+    },
+    "cargo_kg": {
+     "delivered": 998.8250000000012,
+     "requested": 998.825
+    },
+    "timing_s": {
+     "final_check_encode": 0.021874253,
+     "original_registry_build": 5.6243048,
+     "qim_integerize": 0.363685086,
+     "simulation": 10.860423000000038
+    },
+    "wall_s_receipt": 17.153314635,
+    "peak_rss_bytes_receipt": 517246976,
+    "steps": 17280,
+    "step_s": 5.0,
+    "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+    "manifest_sha256": "7c902e2c41893b0599c184803f22ede5010de2f90e9dcb2369952bbee920c8a9",
+    "digests": {
+     "43200.0": "f23f4cca5b0fc2c261b9207b4f3a8a6ab1c854e39fbb7e6a8ccde07c5ab378ed",
+     "86400.0": "182c443617a591b70020d09fb862a1f7fa19496c3da2ce4cc0518020ee8c3f7e"
+    }
+   }
+  },
+  "river_weekday_s17": {
+   "time": {
+    "user_s": 63.51,
+    "sys_s": 2.64,
+    "wall_s": 66.39,
+    "max_rss_bytes": 2590842880,
+    "exit": 0,
+    "loadavg_before": [
+     "29.44",
+     "24.49",
+     "21.12"
+    ]
+   },
+   "receipt": {
+    "model_identity": "qim-engine-v0+qim-road-v0+spatial-queue-finite-response",
+    "vehicles": {
+     "completed": [
+      57340,
+      1112,
+      24
+     ],
+     "modes": [
+      "car",
+      "freight",
+      "bus"
+     ],
+     "offered": [
+      57340,
+      1112,
+      24
+     ],
+     "on_road": 0,
+     "pending_entry": 0,
+     "trips_created": 58476
+    },
+    "persons": {
+     "completed": [
+      71676,
+      392,
+      0,
+      0
+     ],
+     "modes": [
+      "car",
+      "internal",
+      "bus",
+      "unsupported_outward_tree"
+     ],
+     "released": [
+      71676,
+      392,
+      0,
+      0
+     ],
+     "requested": [
+      71676,
+      392,
+      0,
+      47934
+     ],
+     "unsupported": [
+      0,
+      0,
+      0,
+      47934
+     ]
+    },
+    "max_atoms_on_road": 1618,
+    "max_node_iterations_per_step": 17,
+    "car_travel_time_s": {
+     "outward_release_to_completion": {
+      "count": 28670,
+      "max": 2073.678834622664,
+      "mean": 761.2616178543946,
+      "p50": 753.731996368846,
+      "p95": 1181.1862409544447
+     },
+     "return_release_to_completion": {
+      "count": 28670,
+      "max": 2074.859449062278,
+      "mean": 759.7791600264926,
+      "p50": 753.3517173921136,
+      "p95": 1176.1051560674387
+     },
+     "road_offer_to_exit": {
+      "count": 57340,
+      "max": 1336.469074896857,
+      "mean": 471.1456614484021,
+      "p50": 470.29472446809814,
+      "p95": 842.5873248293537
+     }
+    },
+    "cargo_kg": {
+     "delivered": 999.8500000000042,
+     "requested": 999.8500000000031
+    },
+    "timing_s": {
+     "final_check_encode": 0.078036486,
+     "original_registry_build": 50.516357291,
+     "qim_integerize": 1.765259145,
+     "simulation": 12.236484287000037
+    },
+    "wall_s_receipt": 66.096086263,
+    "peak_rss_bytes_receipt": 2590842880,
+    "steps": 17280,
+    "step_s": 5.0,
+    "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+    "manifest_sha256": "20d81334cccbd8e9821b8996db1d5618b60caedcf8bcce155e9e845570a989cd",
+    "digests": {
+     "43200.0": "31181e4808c26330789a7faa167cd1aeb920585064f4887508ce76326c486fb8",
+     "86400.0": "ba67400d8c6daa9e3c526d32ce75c0624778818c72771c6179adc7900836e5fc"
+    }
+   }
+  },
+  "coastal_weekend_s41": {
+   "time": {
+    "user_s": 42.47,
+    "sys_s": 1.46,
+    "wall_s": 44.38,
+    "max_rss_bytes": 1294237696,
+    "exit": 0,
+    "loadavg_before": [
+     "24.57",
+     "24.25",
+     "21.27"
+    ]
+   },
+   "receipt": {
+    "model_identity": "qim-engine-v0+qim-road-v0+spatial-queue-finite-response",
+    "vehicles": {
+     "completed": [
+      47814,
+      954,
+      24
+     ],
+     "modes": [
+      "car",
+      "freight",
+      "bus"
+     ],
+     "offered": [
+      47814,
+      954,
+      24
+     ],
+     "on_road": 0,
+     "pending_entry": 0,
+     "trips_created": 48792
+    },
+    "persons": {
+     "completed": [
+      59768,
+      286,
+      0,
+      0
+     ],
+     "modes": [
+      "car",
+      "internal",
+      "bus",
+      "unsupported_outward_tree"
+     ],
+     "released": [
+      59768,
+      286,
+      0,
+      0
+     ],
+     "requested": [
+      59768,
+      286,
+      0,
+      39948
+     ],
+     "unsupported": [
+      0,
+      0,
+      0,
+      39948
+     ]
+    },
+    "max_atoms_on_road": 1296,
+    "max_node_iterations_per_step": 18,
+    "car_travel_time_s": {
+     "outward_release_to_completion": {
+      "count": 23907,
+      "max": 1733.68122053751,
+      "mean": 696.6027708910851,
+      "p50": 680.7170336689451,
+      "p95": 1114.6231916635224
+     },
+     "return_release_to_completion": {
+      "count": 23907,
+      "max": 1767.3193089293782,
+      "mean": 698.5034942676648,
+      "p50": 685.0236619606367,
+      "p95": 1113.3288168572544
+     },
+     "road_offer_to_exit": {
+      "count": 47814,
+      "max": 1195.1559236718022,
+      "mean": 411.0716063296247,
+      "p50": 394.00049126220256,
+      "p95": 784.1477866769856
+     }
+    },
+    "cargo_kg": {
+     "delivered": 999.5999999999995,
+     "requested": 999.6000000000021
+    },
+    "timing_s": {
+     "final_check_encode": 0.031608825,
+     "original_registry_build": 30.752638794,
+     "qim_integerize": 1.050462904,
+     "simulation": 11.369789393999996
+    },
+    "wall_s_receipt": 44.066241737,
+    "peak_rss_bytes_receipt": 1294237696,
+    "steps": 17280,
+    "step_s": 5.0,
+    "executable_sha256": "088e4b231786beb4ecbfe9226af8ba0a85b9105a983ba916bf6f2ecbcbce7c1d",
+    "manifest_sha256": "019d527fcb591d544b28d48e665eb22e7091992102557a5666af2fb88fbda1b2",
+    "digests": {
+     "43200.0": "2c048318127b413721cede0c46c7dd35e423e81d5cfa90867faccd5fde6bf526",
+     "86400.0": "95f84a3b2470c86b19f1dc6fe1e579bb667a4af34bba99792eb6652c9713135c"
+    }
+   }
+  }
+ },
+ "restart": {
+  "valley_weekday_s7": {
+   "save_time": {
+    "user_s": 10.16,
+    "sys_s": 0.55,
+    "wall_s": 10.84,
+    "max_rss_bytes": 516415488,
+    "exit": 0,
+    "loadavg_before": [
+     "29.70",
+     "25.54",
+     "21.84"
+    ]
+   },
+   "resume_time": {
+    "user_s": 9.48,
+    "sys_s": 0.5,
+    "wall_s": 10.06,
+    "max_rss_bytes": 553897984,
+    "exit": 0,
+    "loadavg_before": [
+     "29.29",
+     "25.58",
+     "21.90"
+    ]
+   },
+   "save_receipt_keys": [
+    "executable_sha256",
+    "manifest_sha256",
+    "mode",
+    "peak_rss_bytes",
+    "schema",
+    "sha256",
+    "simulation_s",
+    "state_bytes",
+    "time_s",
+    "wall_s"
+   ],
+   "save_state_sha256": "ec1cf171df8e17ecd681e41f994f15e0631dbe8b92af7d20deefa2093b1e0317",
+   "resumed_state_sha256": "ec1cf171df8e17ecd681e41f994f15e0631dbe8b92af7d20deefa2093b1e0317",
+   "continuous_digest_43200": "ec1cf171df8e17ecd681e41f994f15e0631dbe8b92af7d20deefa2093b1e0317",
+   "continuous_digest_86400": "a38c9333324eef89abebbf62da68bd3645d5e83fdef09a06b50b33df03a77095",
+   "resumed_digest_86400": "a38c9333324eef89abebbf62da68bd3645d5e83fdef09a06b50b33df03a77095",
+   "resume_equals_continuous_86400": true
+  },
+  "river_weekday_s17": {
+   "save_time": {
+    "user_s": 60.71,
+    "sys_s": 3.27,
+    "wall_s": 64.95,
+    "max_rss_bytes": 2586173440,
+    "exit": 0,
+    "loadavg_before": [
+     "29.89",
+     "25.84",
+     "22.02"
+    ]
+   },
+   "resume_time": {
+    "user_s": 60.69,
+    "sys_s": 3.0,
+    "wall_s": 64.65,
+    "max_rss_bytes": 2769358848,
+    "exit": 0,
+    "loadavg_before": [
+     "33.59",
+     "27.47",
+     "22.83"
+    ]
+   },
+   "save_receipt_keys": [
+    "executable_sha256",
+    "manifest_sha256",
+    "mode",
+    "peak_rss_bytes",
+    "schema",
+    "sha256",
+    "simulation_s",
+    "state_bytes",
+    "time_s",
+    "wall_s"
+   ],
+   "save_state_sha256": "d315cd71673fc1478ca3603f7c0adc133569474ada5f284385e360910e7f2a3a",
+   "resumed_state_sha256": "d315cd71673fc1478ca3603f7c0adc133569474ada5f284385e360910e7f2a3a",
+   "continuous_digest_43200": "d315cd71673fc1478ca3603f7c0adc133569474ada5f284385e360910e7f2a3a",
+   "continuous_digest_86400": "bce4c4d0cdbff5730178920b29853986da5dddf116b58a9d7a115b307afe67a3",
+   "resumed_digest_86400": "bce4c4d0cdbff5730178920b29853986da5dddf116b58a9d7a115b307afe67a3",
+   "resume_equals_continuous_86400": true
+  },
+  "coastal_weekend_s41": {
+   "save_time": {
+    "user_s": 36.03,
+    "sys_s": 1.44,
+    "wall_s": 38.04,
+    "max_rss_bytes": 1294970880,
+    "exit": 0,
+    "loadavg_before": [
+     "34.34",
+     "28.85",
+     "23.62"
+    ]
+   },
+   "resume_time": {
+    "user_s": 35.42,
+    "sys_s": 1.39,
+    "wall_s": 37.12,
+    "max_rss_bytes": 1381507072,
+    "exit": 0,
+    "loadavg_before": [
+     "35.62",
+     "29.90",
+     "24.20"
+    ]
+   },
+   "save_receipt_keys": [
+    "executable_sha256",
+    "manifest_sha256",
+    "mode",
+    "peak_rss_bytes",
+    "schema",
+    "sha256",
+    "simulation_s",
+    "state_bytes",
+    "time_s",
+    "wall_s"
+   ],
+   "save_state_sha256": "bbed7ac8b9868617a7b262fecb04804c58ab20b498038cb734dec62628ad146f",
+   "resumed_state_sha256": "bbed7ac8b9868617a7b262fecb04804c58ab20b498038cb734dec62628ad146f",
+   "continuous_digest_43200": "bbed7ac8b9868617a7b262fecb04804c58ab20b498038cb734dec62628ad146f",
+   "continuous_digest_86400": "eaaebab8d32008c9746c0b09add594a0ec09249ebe0cc262fc0bd620854663c1",
+   "resumed_digest_86400": "eaaebab8d32008c9746c0b09add594a0ec09249ebe0cc262fc0bd620854663c1",
+   "resume_equals_continuous_86400": true
+  }
+ }
+}

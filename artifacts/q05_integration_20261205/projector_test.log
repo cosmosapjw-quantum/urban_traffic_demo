@@ -1,0 +1,64 @@
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_q05_replay_20261205/crates/metroflow-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.77s
+     Running unittests src/lib.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow_control-3a4bdd8497560499)
+
+running 2 tests
+test qim_review::tests::exact_interval_balance_and_units ... ok
+test qim_review::tests::sparse_order_and_initial_frame ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 41 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow-ad1db40c875b7326)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-akm3-k15.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow_akm3_k15-c5a0d24b6e728b43)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-qim-acceptance-merge.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow_qim_acceptance_merge-31717b83b90472a4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-qim-coastal-window.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow_qim_coastal_window-38e1e65b88522d97)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-qim-transfer-comparison.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/metroflow_qim_transfer_comparison-ff37199adf0b73b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/cli-01518a3ab6755a43)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+
+     Running tests/qim_replay.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/qim_replay-d56ca881baaca5b3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/qim_spatial.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/qim_spatial-7e013c5c1b58db25)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/qim_stream.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/qim_stream-e2e77bc4c30ad3ea)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+

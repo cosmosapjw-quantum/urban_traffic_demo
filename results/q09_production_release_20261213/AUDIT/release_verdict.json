@@ -1,0 +1,26 @@
+{
+  "schema": "metroflow_q09_release_verdict_v1",
+  "version": "1.5.0",
+  "node": "N10_ADVERSARIAL_RELEASE_GATE",
+  "verdict": "APPROVED",
+  "production_release_status": "APPROVED",
+  "release_accepted": true,
+  "all_9_blockers_resolved": true,
+  "all_10_dag_nodes_completed": true,
+  "rounds_completed": 2,
+  "max_rounds_budget": 5,
+  "class_a_engineering_defects_open": 0,
+  "class_b_protected_blockers_count": 0,
+  "prior_plan_snapshot_sha256": "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c",
+  "protected_generators_intact": {
+    "atlas_fabric_rs_sha256": "82513ff8393b8037084da21f2007b2e2a4dc7fc492d40aefe179e10fc0266f18",
+    "atlas_grow_rs_sha256": "caa5b64695ce1d962a62d4211223cb3d5fd9f0fd0c9ee664fbcf605a79f40453"
+  },
+  "ugd_decisions_honored": [
+    "UGD-1",
+    "UGD-2",
+    "UGD-3",
+    "UGD-4"
+  ],
+  "scope_note": "Initial 8h acceptance_status=FAILED and amended_acceptance_status=VERIFIED_SCOPED remain preserved in PLAN.json v1.5.0; opt-in production extensions pass all 9 Q09 release gates."
+}

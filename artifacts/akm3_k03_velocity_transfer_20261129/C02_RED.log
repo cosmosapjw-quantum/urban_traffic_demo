@@ -1,0 +1,26 @@
+
+running 2 tests
+akm3::velocity_transfer::characteristic_tests::exact_flow_composition_and_historical_kinetics --- FAILED
+akm3::velocity_transfer::characteristic_tests::rest_tiny_time_has_positive_distance_and_exact_scale --- FAILED
+
+failures:
+
+---- akm3::velocity_transfer::characteristic_tests::exact_flow_composition_and_historical_kinetics stdout ----
+
+thread 'akm3::velocity_transfer::characteristic_tests::exact_flow_composition_and_historical_kinetics' (1066519) panicked at crates/metroflow-headless/src/akm3/velocity_transfer.rs:30:48:
+called `Result::unwrap()` on an `Err` value: "K03 RED: characteristic not implemented"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- akm3::velocity_transfer::characteristic_tests::rest_tiny_time_has_positive_distance_and_exact_scale stdout ----
+
+thread 'akm3::velocity_transfer::characteristic_tests::rest_tiny_time_has_positive_distance_and_exact_scale' (1066520) panicked at crates/metroflow-headless/src/akm3/velocity_transfer.rs:21:46:
+called `Result::unwrap()` on an `Err` value: "K03 RED: characteristic not implemented"
+
+
+failures:
+    akm3::velocity_transfer::characteristic_tests::exact_flow_composition_and_historical_kinetics
+    akm3::velocity_transfer::characteristic_tests::rest_tiny_time_has_positive_distance_and_exact_scale
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 76 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

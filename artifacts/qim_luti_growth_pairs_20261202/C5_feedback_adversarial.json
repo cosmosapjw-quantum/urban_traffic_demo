@@ -1,0 +1,27 @@
+[
+  [
+    "integer exceeding exact person count",
+    false,
+    "Error: \"invalid person count 9007199254740993\""
+  ],
+  [
+    "omitted resident origin",
+    false,
+    "Error: \"incomplete resident-origin or request ledger\""
+  ],
+  [
+    "duplicate lexical alias",
+    false,
+    "Error: \"invalid or duplicate campaign pC3_ah/.\""
+  ],
+  [
+    "canonical lineage after JSON reformatting",
+    true,
+    ""
+  ],
+  [
+    "changed consumed score with valid city binding",
+    false,
+    "Error: \"growth step consumed a different access record\""
+  ]
+]

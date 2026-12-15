@@ -1,0 +1,35 @@
+{
+ "schema": "metroflow_qim_cross_machine_v1",
+ "commit": "e7ac5543",
+ "manifest": "artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json",
+ "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+ "machine": {"cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz", "kernel": "6.18.44-fc-v1045", "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)", "cores": 2},
+ "runs": {
+  "sq": {
+   "model_identity": "qim-engine-v1+qim-road-v3+spatial-queue-finite-response+whole-footprint",
+   "run_spec": "spatial-queue;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20",
+   "executable_sha256": "5c8e84368eff9540fad4eb4430e70a07afb2b0543c520ceae8cea26327ce7872",
+   "receipt_sha256": "2a333b931bfc2730651470f6df0499289d4eb06bf29a8bc655751faac3eb297c",
+   "state_digests": [
+    [25200.0, "86fa67b03009ecf0084044e708d0f627ea2010af2cdc3d826b5857bb9d0ed1db", 17704088],
+    [30000.0, "0bbb0a5bafb8c9d1ade3cea18ce8c05304944b20814d5fb541e77ef94a71c202", 18633448],
+    [43200.0, "96fdb8731e6c3ed89618b1c445ef843e0bdbab09064c48b5cbc45d3aee9ab91f", 20014000],
+    [86400.0, "8afd19897aa45ccea49a180bbf2a72e546b14c2052e4bc7889d68baba4944467", 19563000]
+   ],
+   "outward_mean_s": 658.1215718483229
+  },
+  "kw": {
+   "model_identity": "qim-engine-v1+qim-road-v3+kinematic-wave-holes-finite-response+whole-footprint+w5",
+   "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20",
+   "executable_sha256": "5c8e84368eff9540fad4eb4430e70a07afb2b0543c520ceae8cea26327ce7872",
+   "receipt_sha256": "298cc341349bbb267105a71279be7e59ff46f8157ac8b934b5f298ce10743ae7",
+   "state_digests": [
+    [25200.0, "ca80716a4249e88e72675b934b9c9f79ea850c8ca40b2facf67445c68480d9bc", 17704088],
+    [30000.0, "e9e0d17cb2bf93ea3f223ca39a3dd0b50cde88b706a4ff4a4500bffffa526457", 18670280],
+    [43200.0, "36897b1bcda0296c21c2d1c4b2a68a43eb0ce31375ae63c0a8e839aff8f8de40", 20014000],
+    [86400.0, "71f3fc119d97976ed39eff02c079db3dfd5900702dd6f2382148e4af3543442b", 19563000]
+   ],
+   "outward_mean_s": 658.1215718483229
+  }
+ }
+}

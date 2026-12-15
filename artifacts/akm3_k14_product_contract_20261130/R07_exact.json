@@ -1,0 +1,41 @@
+{
+  "matrix_boolean_cases": 4096,
+  "all_true": 1,
+  "binding_cases": 64,
+  "projection_counterexample": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "research": [
+    {
+      "case": "valley",
+      "source_q": 1920000000000000,
+      "supported_q": 1145092858368000,
+      "completed_q": 1145092858368000,
+      "ratio": "745503163/1250000000",
+      "original_credit": 0
+    },
+    {
+      "case": "river_weekday_s17",
+      "source_q": 1920000000000000,
+      "supported_q": 1147804867392000,
+      "completed_q": 1147804867392000,
+      "ratio": "5978150351/10000000000",
+      "original_credit": 0
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "source_q": 1600000000000000,
+      "supported_q": 956269973280000,
+      "completed_q": 956269973280000,
+      "ratio": "5976687333/10000000000",
+      "original_credit": 0
+    }
+  ]
+}

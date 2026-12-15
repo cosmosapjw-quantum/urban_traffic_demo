@@ -1,0 +1,44 @@
+[
+  {
+    "file": "partition_native_probe.log.gz",
+    "sha256": "bf035a2659afafa136d8d8c879473e2feb04471ac6329db20c31de6b8b50b676",
+    "raw_sha256": "bdd087c262618ffd3eb1ae989329b9d3e58791ce77dc0e4873424134ebb0b6ec",
+    "raw_bytes": 25533
+  },
+  {
+    "file": "repair5_road.log.gz",
+    "sha256": "d8286a8106ec038ad589ccb228fcdf958061dcd8e9e0853d7030629ff4318b1d",
+    "raw_sha256": "aa9659ee6814ff68fe0c0ff61ef13c3a35512cc43ba98bfc0f4350f436e460b9",
+    "raw_bytes": 5027
+  },
+  {
+    "file": "repair5_v2_anchors.log.gz",
+    "sha256": "7f1dba519c7f901fd3d24d2e4e1272674791f9afd6ffeb6c9ba717e3046cbbcb",
+    "raw_sha256": "7ee5e4313c00a438f2792ce176fe68f84f234391a2639a58cd81b6bd997089df",
+    "raw_bytes": 24839
+  },
+  {
+    "file": "repair5_v2_build.log.gz",
+    "sha256": "2e003124bd3daa2c094a8abac88c91e33cecebc18e65c7486dedbe26c2c44de9",
+    "raw_sha256": "fdf91ad21b0a409f07fdb6b30536f9c7110404e81e55100adb405bec9b733fe9",
+    "raw_bytes": 43377
+  },
+  {
+    "file": "repair5_v2_campaign.log.gz",
+    "sha256": "4c9778556f8e877ce4c20ab4e5b17fdb668863d3e419af3a0fa4d87df6663112",
+    "raw_sha256": "a2afe9a2853e8c5ff64cae4e54c717a3529c6c3075f7e84fb44ace9dd2e73abb",
+    "raw_bytes": 48188
+  },
+  {
+    "file": "repair5_v2_events.log.gz",
+    "sha256": "ec1bc60a91d170b0c3245f1abdc04554588e187efcc2d2e1e413ce14f0f198bb",
+    "raw_sha256": "d5b39cbf4e4203a26ad6c83b88d2b92bbc45fb363f649f79f3f85d80a09802d7",
+    "raw_bytes": 25275
+  },
+  {
+    "file": "repair5_v2_road.log.gz",
+    "sha256": "00fe8d3db2fc4695f6ec130e71e2cbbb5c4de371e6665a11c9e2cf6cfb4648ee",
+    "raw_sha256": "c2d3d1b8a243b0db0930fed2c09cebe13a5e1327abeb9c0b9ff4e1d596719fd9",
+    "raw_bytes": 26708
+  }
+]

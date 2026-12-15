@@ -1,0 +1,253 @@
+{
+  "arm_checks": [
+    {
+      "anchor_28800_sha256": "75b9d3826c208d0eb16c865f1a05741fbad0ba51f0eee8ba7e98c01644a7d848",
+      "complete_trip_csv_sha256": "8ec8494d8405660f27fe9418e12ab215542a746f3a41bdca083f603a28cf9024",
+      "final_state_sha256": "fe95cbc4c1b2eb165d4a5e0c62dd67dcd460e617f277b20995e5dc9267868569",
+      "horizon_s": 86400,
+      "name": "baseline",
+      "old_arm": "witness_h0a0",
+      "prior_resources": {
+        "execution_exit_code": "not read by this scientific consumer; caller retains process receipt",
+        "peak_rss_bytes": 655224832,
+        "peak_rss_limit_bytes": 8589934592,
+        "wall_limit_s": 7200,
+        "wall_s": 402.112436039
+      },
+      "probe_validation": {
+        "actual_trip_CSV_outcomes_checked": true,
+        "counter_coverage_checked": true,
+        "instantaneous_reference_cost_s": null,
+        "known_cost_gain_rule_checked": true,
+        "legal_paths_and_OD_checked": true,
+        "records_checked": 20,
+        "retained_path_cells": 1052,
+        "selection_validation_scope": "one consistent unique label per hourly slot; firstness follows the separately tested native selection implementation, not the outcome CSV"
+      },
+      "resources": {
+        "execution_exit_code": "not read by this scientific consumer; caller retains process receipt",
+        "peak_rss_bytes": 654925824,
+        "peak_rss_limit_bytes": 8589934592,
+        "wall_limit_s": 7200,
+        "wall_s": 532.95010177
+      },
+      "same_input_canonical_parity": true,
+      "scientific_comparisons": {
+        "hourly_excluded_fields": [
+          "wall_s"
+        ],
+        "hourly_rows_compared": 24,
+        "optional_fields_compared": [
+          "qim_choice_by_purpose_hour",
+          "qim_choice_by_purpose_od"
+        ],
+        "optional_fields_not_recorded": [],
+        "required_fields": [
+          "persons",
+          "vehicles",
+          "cargo_kg",
+          "product",
+          "freight",
+          "road_totals",
+          "road_ledger_by_class",
+          "car_travel_time_s",
+          "multimodal",
+          "multimodal_realized",
+          "multimodal_access_city",
+          "route_choice",
+          "series_per_minute",
+          "clock_event_audit",
+          "causal_event_audit",
+          "offer_entry_audit",
+          "integerization",
+          "calendar_legs",
+          "calendar_totals_fluid",
+          "unique_paths"
+        ]
+      }
+    },
+    {
+      "anchor_28800_sha256": "e613500cd07025383294fe3e58c58ab2418632008368a9a6484477bffbb11e2b",
+      "complete_trip_csv_sha256": "81c75e0f908a0a42a9982113caa0f54982ac9f4f43655b60971323cb5ba13f05",
+      "final_state_sha256": "8cc8761485528029c5af75a9445bf651135cfa1306fe998083e7730c9f046236",
+      "horizon_s": 86400,
+      "name": "detour",
+      "old_arm": "witness_h1a0",
+      "prior_resources": {
+        "execution_exit_code": "not read by this scientific consumer; caller retains process receipt",
+        "peak_rss_bytes": 654278656,
+        "peak_rss_limit_bytes": 8589934592,
+        "wall_limit_s": 7200,
+        "wall_s": 354.648426197
+      },
+      "probe_validation": {
+        "actual_trip_CSV_outcomes_checked": true,
+        "counter_coverage_checked": true,
+        "instantaneous_reference_cost_s": null,
+        "known_cost_gain_rule_checked": true,
+        "legal_paths_and_OD_checked": true,
+        "records_checked": 17,
+        "retained_path_cells": 762,
+        "selection_validation_scope": "one consistent unique label per hourly slot; firstness follows the separately tested native selection implementation, not the outcome CSV"
+      },
+      "resources": {
+        "execution_exit_code": "not read by this scientific consumer; caller retains process receipt",
+        "peak_rss_bytes": 654581760,
+        "peak_rss_limit_bytes": 8589934592,
+        "wall_limit_s": 7200,
+        "wall_s": 543.34310309
+      },
+      "same_input_canonical_parity": true,
+      "scientific_comparisons": {
+        "hourly_excluded_fields": [
+          "wall_s"
+        ],
+        "hourly_rows_compared": 24,
+        "optional_fields_compared": [
+          "qim_choice_by_purpose_hour",
+          "qim_choice_by_purpose_od"
+        ],
+        "optional_fields_not_recorded": [],
+        "required_fields": [
+          "persons",
+          "vehicles",
+          "cargo_kg",
+          "product",
+          "freight",
+          "road_totals",
+          "road_ledger_by_class",
+          "car_travel_time_s",
+          "multimodal",
+          "multimodal_realized",
+          "multimodal_access_city",
+          "route_choice",
+          "series_per_minute",
+          "clock_event_audit",
+          "causal_event_audit",
+          "offer_entry_audit",
+          "integerization",
+          "calendar_legs",
+          "calendar_totals_fluid",
+          "unique_paths"
+        ]
+      }
+    }
+  ],
+  "arms": 2,
+  "consumed_files": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a0/epoch_0/balanced/manifest.json": {
+      "bytes": 2735421,
+      "sha256": "944470572852ab1847728ffbf6bec9f74cd88d5d95c33e21d6ad28e509b3465b"
+    },
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a0/epoch_0/balanced/mm.json": {
+      "bytes": 167491,
+      "sha256": "94b76941b66514fa972d01fd042a2f5704593b9717291c2346fe6ddc38a20e56"
+    },
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a0/epoch_0/day/day.json": {
+      "bytes": 3750256,
+      "sha256": "bfea80cbc7c944eb59b26b4c781ffd24c6e403241ebf19803af423ce0637b65b"
+    },
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a0/epoch_0/day/trips.csv": {
+      "bytes": 16460504,
+      "sha256": "8ec8494d8405660f27fe9418e12ab215542a746f3a41bdca083f603a28cf9024"
+    },
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a0/epoch_0/balanced/manifest.json": {
+      "bytes": 2735746,
+      "sha256": "c2d64c14cbdf31109c7e550ba9b2cd68e1b2585077d20acceb1abe8234295306"
+    },
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a0/epoch_0/balanced/mm.json": {
+      "bytes": 167575,
+      "sha256": "1c7d544e9b7afe6638a1172b1cea759b0cbe6f1ae95b3e62a09b09bce88f48d2"
+    },
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a0/epoch_0/day/day.json": {
+      "bytes": 3749543,
+      "sha256": "f90e66c7e10745a737007ca4327b0c28802f4047b4ddb29a19bd0876e5d36c97"
+    },
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h1a0/epoch_0/day/trips.csv": {
+      "bytes": 16461307,
+      "sha256": "81c75e0f908a0a42a9982113caa0f54982ac9f4f43655b60971323cb5ba13f05"
+    },
+    "artifacts/q05_integration_20261205/runs/baseline/day.json": {
+      "bytes": 3912014,
+      "sha256": "8fef08673ea622332c3927ff6e5e79e95f742704d63b9104bba02bac59fc1a13"
+    },
+    "artifacts/q05_integration_20261205/runs/baseline/stream.jsonl": {
+      "bytes": 1854749,
+      "sha256": "6252e98cf30d8bba502eff9a72aaf135fb4c7c7c7b5bcc5d13183c6be93d167c"
+    },
+    "artifacts/q05_integration_20261205/runs/baseline/trips.csv": {
+      "bytes": 16460504,
+      "sha256": "8ec8494d8405660f27fe9418e12ab215542a746f3a41bdca083f603a28cf9024"
+    },
+    "artifacts/q05_integration_20261205/runs/detour/day.json": {
+      "bytes": 3902837,
+      "sha256": "e9650a2aeccf5fead7ec3ffaaedb8e50c77cd23e44d3dbb75860b25c795110be"
+    },
+    "artifacts/q05_integration_20261205/runs/detour/stream.jsonl": {
+      "bytes": 1807210,
+      "sha256": "452760ddab846af7a545a7e526631a8afe44297943afec598348546348e7fac9"
+    },
+    "artifacts/q05_integration_20261205/runs/detour/trips.csv": {
+      "bytes": 16461307,
+      "sha256": "81c75e0f908a0a42a9982113caa0f54982ac9f4f43655b60971323cb5ba13f05"
+    },
+    "artifacts/q05_integration_20261205/runs/restart_prefix/day.json": {
+      "bytes": 197302,
+      "sha256": "37009011f0d0be2c6f0a924f59725f9c58d748148c341c4cca345b17ec367b6e"
+    },
+    "artifacts/q05_integration_20261205/runs/restart_prefix/state.bin": {
+      "bytes": 20662198,
+      "sha256": "04b39df9c27d15d471d325f136f088abc6c3a899eccb31a05fa027624b316d4f"
+    },
+    "artifacts/q05_integration_20261205/runs/restart_prefix/stream.jsonl": {
+      "bytes": 149673,
+      "sha256": "83df4d81304d8398444266da9164ff22368ef508938f4a23d32477e644b9ee9b"
+    },
+    "artifacts/q05_integration_20261205/runs/restart_resume/day.json": {
+      "bytes": 30337,
+      "sha256": "d2290d2e6deda215f5815c7bbf6812a540397ebf868ed9129e3f7583a6aecdf9"
+    }
+  },
+  "consumed_inputs_unchanged": true,
+  "producer_executable_sha256": "64e88eb2d034929d0858140606ed7c846abd7e66d95c6fcbc3781f9b6b6a58fc",
+  "restart": {
+    "checkpoint_sha256": "04b39df9c27d15d471d325f136f088abc6c3a899eccb31a05fa027624b316d4f",
+    "prefix": {
+      "sha256": "04b39df9c27d15d471d325f136f088abc6c3a899eccb31a05fa027624b316d4f",
+      "state_bytes": 20662198,
+      "time_s": 27000.0
+    },
+    "prefix_resources": {
+      "execution_exit_code": "not read by this scientific consumer; caller retains process receipt",
+      "peak_rss_bytes": 654794752,
+      "peak_rss_limit_bytes": 8589934592,
+      "wall_limit_s": 7200,
+      "wall_s": 32.848502322
+    },
+    "remaining_model_fields_covered_by_canonical_state_identity": true,
+    "resume": {
+      "sha256": "75b9d3826c208d0eb16c865f1a05741fbad0ba51f0eee8ba7e98c01644a7d848",
+      "state_bytes": 21525550,
+      "time_s": 28800.0
+    },
+    "resume_resources": {
+      "execution_exit_code": "not read by this scientific consumer; caller retains process receipt",
+      "peak_rss_bytes": 654675968,
+      "peak_rss_limit_bytes": 8589934592,
+      "wall_limit_s": 7200,
+      "wall_s": 35.269111626
+    },
+    "road_totals_and_typed_ledger_exact": true,
+    "unavailable_intermediate_reports_not_fabricated": [
+      "persons",
+      "route_choice",
+      "car_travel_time_s"
+    ]
+  },
+  "restart_parity": true,
+  "same_input_canonical_parity": true,
+  "schema": "metroflow_q05_native_validation_v1",
+  "scope": "same-grid immutable-input observer and restart parity plus bounded actual decision observations; no new continuous-time convergence or future-cost oracle claim",
+  "status": "VERIFIED",
+  "validation_wall_s": 4.736830723
+}

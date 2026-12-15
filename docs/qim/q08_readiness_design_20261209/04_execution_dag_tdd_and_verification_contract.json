@@ -1,0 +1,195 @@
+{
+  "schema": "metroflow_q08_execution_dag_v1",
+  "status": "DESIGN_SPECIFIED",
+  "methodology_guardrails": {
+    "source_policy_files": [
+      "AGENTS.md",
+      "docs/harness/PROCESS_INFLATION_GUARDRAILS.md",
+      "docs/harness/RUNTIME_ACCELERATION_DECISION_GUARDRAILS.md"
+    ],
+    "behavior_cluster_tdd": true,
+    "private_helper_micro_commits_forbidden": true,
+    "inner_loop_full_suite_forbidden": true,
+    "single_serial_implementer": true,
+    "max_readonly_subagent_reviews_per_frozen_candidate": 3,
+    "metacognitive_flag_format": "Q08_METHOD_PILOT=PASS|SPLIT",
+    "meta_recursion_blocked": true,
+    "assurance_to_code_byte_ratio_max": 1.0,
+    "personal_research_threat_boundary": true,
+    "rust_backend_python_presentation_frontend_strict": true,
+    "resource_envelope": {
+      "design_wall_s": 600,
+      "design_ram_bytes": 4294967296,
+      "hard_wall_s": 7200,
+      "hard_address_space_bytes": 8589934592,
+      "enforce_command_prefix": "timeout --kill-after=5s 7200 prlimit --as=8589934592 --"
+    }
+  },
+  "stages": [
+    {
+      "id": "D00",
+      "title": "State Verification and User Governance Decisions (UGD-1..UGD-4)",
+      "depends_on": [],
+      "blocked_until_user_decisions": [
+        "UGD-1",
+        "UGD-2",
+        "UGD-3",
+        "UGD-4"
+      ],
+      "commit_prefix": null,
+      "push_after_stage": false,
+      "exit_criteria": [
+        "Git HEAD, origin/main=01c80b43, bundle verify, q06_check_docs.py, and q08_validate_design_package.py all verified",
+        "User answers UGD-1..UGD-4 explicitly; single Q08_METHOD_PILOT=PASS|SPLIT emitted once"
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Anchor/Causal 24h Clock Verification and Router::intern Strict Budget Fix",
+      "depends_on": [
+        "D00"
+      ],
+      "blocked_until_user_decisions": [],
+      "commit_prefix": "q08(P2)",
+      "push_after_stage": true,
+      "exit_criteria": [
+        "Router::intern checks estimated + precomputed_bytes <= budget (unit test GREEN)",
+        "24h anchor and causal clock runs pass threads=1 vs 8 and 43,200 s save/resume bit-identity under 7200 s / 8 GiB"
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Pinned Toolchain and External Corpus CLI Verifier",
+      "depends_on": [
+        "P2"
+      ],
+      "blocked_until_user_decisions": [],
+      "commit_prefix": "q08(P3)",
+      "push_after_stage": true,
+      "exit_criteria": [
+        "rust-toolchain.toml locked build compiles with 0 warnings (default + python-extension)",
+        "metroflow corpus verify passes fail-closed tests and verifies external ODbL manifest"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Multimodal Transit Access Coverage and Stranded Horizon Closure",
+      "depends_on": [
+        "P3"
+      ],
+      "blocked_until_user_decisions": [],
+      "commit_prefix": "q08(S2)",
+      "push_after_stage": true,
+      "exit_criteria": [
+        "Connected-component no_stop_within_access == 0 and stranded <= 0.5%",
+        "diagnose-mm --manifest matches receipt 100% with exact passenger conservation"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "First-Principles 4-Grid dt Convergence and MFD Physics Audit",
+      "depends_on": [
+        "S2"
+      ],
+      "blocked_until_user_decisions": [
+        "UGD-2"
+      ],
+      "commit_prefix": "q08(S3)",
+      "push_after_stage": true,
+      "exit_criteria": [
+        "4-grid dt refinement (10/5/2.5/1.25 s) passes PLAN.json tolerances on 3-city matrix and fabric flagship",
+        "physics-audit JSON records 0 FIFO/negative-occupancy violations, MFD hysteresis, and OpenAlex citations"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Property-Based Invariant Suites (>=1,000 cases) and Lean 4 Core Proofs",
+      "depends_on": [
+        "S3"
+      ],
+      "blocked_until_user_decisions": [],
+      "commit_prefix": "q08(S4)",
+      "push_after_stage": true,
+      "exit_criteria": [
+        "q08_property_invariants.rs passes >= 1,000 randomized trials per theorem R01–R09",
+        "Lean 4 core theorem module builds with 0 sorry"
+      ]
+    },
+    {
+      "id": "S1",
+      "title": "Morphology Block-Shape (Rule 8 Slot 2/2) and Band-Prior Density Closure",
+      "depends_on": [
+        "S4"
+      ],
+      "blocked_until_user_decisions": [
+        "UGD-1"
+      ],
+      "commit_prefix": "q08(S1)",
+      "push_after_stage": true,
+      "exit_criteria": [
+        "Full 218-town LOTO + 5x5x2 sweep passes shape non-regression and zero small faces",
+        "Density closure meets authorized UGD-1 option gates without unauthorized Rule 8 violations"
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "Portable PLAN v1.5.0 Gate and Q04 Archive Portability Closure",
+      "depends_on": [
+        "S1"
+      ],
+      "blocked_until_user_decisions": [
+        "UGD-3"
+      ],
+      "commit_prefix": "q08(P1)",
+      "push_after_stage": true,
+      "exit_criteria": [
+        "metroflow plan validate --root . exits 0 on clean checkout/CI with 0 host-absolute paths",
+        "Historical PLAN_1_4.json and q03/q04/q05 gate predicates remain intact"
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "Clean-Room Packaging Smoke and Release-Candidate Gate Receipt",
+      "depends_on": [
+        "P1"
+      ],
+      "blocked_until_user_decisions": [
+        "UGD-4"
+      ],
+      "commit_prefix": "q08(P4)",
+      "push_after_stage": true,
+      "exit_criteria": [
+        "Standalone CLI binaries, PyO3 wheel, and stdlib frontend pass clean-room smoke test",
+        "Q08_RELEASE_CANDIDATE_GATE.json reports technical_readiness=READY with release_accepted=false awaiting human sign-off"
+      ]
+    },
+    {
+      "id": "A01",
+      "title": "Frozen Candidate Full CI Gate and Independent Read-Only Adversarial Audit",
+      "depends_on": [
+        "P4"
+      ],
+      "blocked_until_user_decisions": [],
+      "commit_prefix": "q08(A01)",
+      "push_after_stage": true,
+      "exit_criteria": [
+        "0 warnings, workspace Rust tests + 4 ignored flagships + frontend + research pytest + ci_test_partition + q06_check_docs + q08_validate_design_package + check_docs_r9..r14 all pass",
+        "Independent read-only subagent audit returns PASS (0 BLOCKER, 0 MAJOR) within <= 3 rounds"
+      ]
+    },
+    {
+      "id": "B01",
+      "title": "Final Push, Superset Bundle Refresh, and Duplicate Bundle Cleanup",
+      "depends_on": [
+        "A01"
+      ],
+      "blocked_until_user_decisions": [],
+      "commit_prefix": null,
+      "push_after_stage": true,
+      "exit_criteria": [
+        "HEAD == origin/research/*, origin/main == 01c80b43, working tree clean",
+        "New superset --all bundle verified (verify, list-heads, ancestor check, sha256sum) and older duplicate bundles deleted"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "k06": {
+    "fresh_processes": 25,
+    "modes": [
+      {
+        "median_peak_rss_kib": 11380,
+        "median_wall_ns": 484524385,
+        "mode": "python_archival",
+        "peak_rss_kib": [
+          11576,
+          11188,
+          11380,
+          11604,
+          11380
+        ],
+        "python_over_mode_median": 1.0,
+        "repeats": 5,
+        "wall_ns": [
+          536679646,
+          442680095,
+          597247006,
+          484524385,
+          458086026
+        ]
+      },
+      {
+        "median_peak_rss_kib": 2560,
+        "median_wall_ns": 2502745,
+        "mode": "native_scalar_w1",
+        "peak_rss_kib": [
+          2424,
+          2660,
+          2444,
+          2640,
+          2560
+        ],
+        "python_over_mode_median": 193.59718429164778,
+        "repeats": 5,
+        "wall_ns": [
+          2523635,
+          2014718,
+          2502745,
+          2712910,
+          2321174
+        ]
+      },
+      {
+        "median_peak_rss_kib": 2648,
+        "median_wall_ns": 2220565,
+        "mode": "native_auto_w1",
+        "peak_rss_kib": [
+          2648,
+          2356,
+          2688,
+          2444,
+          2664
+        ],
+        "python_over_mode_median": 218.1986949267416,
+        "repeats": 5,
+        "wall_ns": [
+          2098916,
+          2121439,
+          2851060,
+          3197652,
+          2220565
+        ]
+      },
+      {
+        "median_peak_rss_kib": 2988,
+        "median_wall_ns": 2202581,
+        "mode": "native_auto_w2",
+        "peak_rss_kib": [
+          2548,
+          2708,
+          2988,
+          3068,
+          2992
+        ],
+        "python_over_mode_median": 219.98027995338197,
+        "repeats": 5,
+        "wall_ns": [
+          2207129,
+          2202581,
+          2317527,
+          2120196,
+          2170201
+        ]
+      },
+      {
+        "median_peak_rss_kib": 2804,
+        "median_wall_ns": 2088135,
+        "mode": "native_auto_w4",
+        "peak_rss_kib": [
+          2804,
+          2836,
+          2628,
+          2984,
+          2632
+        ],
+        "python_over_mode_median": 232.03690613873144,
+        "repeats": 5,
+        "wall_ns": [
+          2083587,
+          2073017,
+          2151705,
+          2088135,
+          2150443
+        ]
+      }
+    ],
+    "native_byte_matches": 20,
+    "scope": "same four compatibility output fields; native additionally verifies prefixes, strict lag and overflow; finite audit only",
+    "semantic_matches": 25,
+    "timing": "Rust Instant around /usr/bin/time child and complete output capture; includes process startup and wrapper"
+  },
+  "service": {
+    "cases": [
+      {
+        "cached_ns": [
+          23071438,
+          27996542,
+          26571950
+        ],
+        "case": "valid_before_nonproportional_first",
+        "dictionary_values": 66,
+        "median_cached_ns": 26571950,
+        "median_old_ns": 27145601,
+        "old_ns": [
+          27307713,
+          26167323,
+          27145601
+        ],
+        "provenance": "original valid 25750 decoded witness; dictionary reencoded for this kernel",
+        "ratio_of_medians": 1.0215885924819217,
+        "repeats_per_process": 7875,
+        "rows": 127,
+        "same_digest_across_processes": true
+      },
+      {
+        "cached_ns": [
+          23908063,
+          26444936,
+          27046981
+        ],
+        "case": "valid_before_nonproportional_second",
+        "dictionary_values": 66,
+        "median_cached_ns": 26444936,
+        "median_old_ns": 26762286,
+        "old_ns": [
+          24267822,
+          26762286,
+          27174185
+        ],
+        "provenance": "original valid 25750 decoded witness; dictionary reencoded for this kernel",
+        "ratio_of_medians": 1.0120004071857085,
+        "repeats_per_process": 7875,
+        "rows": 127,
+        "same_digest_across_processes": true
+      },
+      {
+        "cached_ns": [
+          25120539,
+          28175035,
+          28481021
+        ],
+        "case": "valid_before_proportional_first",
+        "dictionary_values": 54,
+        "median_cached_ns": 28175035,
+        "median_old_ns": 27787632,
+        "old_ns": [
+          24601703,
+          27787632,
+          28657350
+        ],
+        "provenance": "original valid 25750 decoded witness; dictionary reencoded for this kernel",
+        "ratio_of_medians": 0.9862501324310688,
+        "repeats_per_process": 10527,
+        "rows": 95,
+        "same_digest_across_processes": true
+      },
+      {
+        "cached_ns": [
+          25147821,
+          27949411,
+          33541145
+        ],
+        "case": "valid_before_proportional_second",
+        "dictionary_values": 54,
+        "median_cached_ns": 27949411,
+        "median_old_ns": 27297882,
+        "old_ns": [
+          24660015,
+          27297882,
+          27352187
+        ],
+        "provenance": "original valid 25750 decoded witness; dictionary reencoded for this kernel",
+        "ratio_of_medians": 0.9766889899754954,
+        "repeats_per_process": 10527,
+        "rows": 95,
+        "same_digest_across_processes": true
+      },
+      {
+        "cached_ns": [
+          24262042,
+          26796991,
+          27026211
+        ],
+        "case": "rejected_nonproportional_first",
+        "dictionary_values": 66,
+        "median_cached_ns": 26796991,
+        "median_old_ns": 26717369,
+        "old_ns": [
+          23397092,
+          26717369,
+          27063182
+        ],
+        "provenance": "actual rejected 25760 decoded witness; dictionary reencoded for this kernel",
+        "ratio_of_medians": 0.997028696244291,
+        "repeats_per_process": 7875,
+        "rows": 127,
+        "same_digest_across_processes": true
+      },
+      {
+        "cached_ns": [
+          24230041,
+          28015499,
+          32317326
+        ],
+        "case": "rejected_nonproportional_second",
+        "dictionary_values": 66,
+        "median_cached_ns": 28015499,
+        "median_old_ns": 27206467,
+        "old_ns": [
+          24055285,
+          27206467,
+          40563260
+        ],
+        "provenance": "actual rejected 25760 decoded witness; dictionary reencoded for this kernel",
+        "ratio_of_medians": 0.9711219850126531,
+        "repeats_per_process": 7875,
+        "rows": 127,
+        "same_digest_across_processes": true
+      },
+      {
+        "cached_ns": [
+          9589762,
+          7236037,
+          11175061
+        ],
+        "case": "rejected_proportional_first",
+        "dictionary_values": 11,
+        "median_cached_ns": 9589762,
+        "median_old_ns": 8842688,
+        "old_ns": [
+          6403040,
+          8842688,
+          11325390
+        ],
+        "provenance": "actual rejected 25760 decoded witness; dictionary reencoded for this kernel",
+        "ratio_of_medians": 0.9220967110549771,
+        "repeats_per_process": 20000,
+        "rows": 12,
+        "same_digest_across_processes": true
+      },
+      {
+        "cached_ns": [
+          7633530,
+          7323044,
+          11687524
+        ],
+        "case": "rejected_proportional_second",
+        "dictionary_values": 11,
+        "median_cached_ns": 7633530,
+        "median_old_ns": 7089846,
+        "old_ns": [
+          6592523,
+          7089846,
+          10900194
+        ],
+        "provenance": "actual rejected 25760 decoded witness; dictionary reencoded for this kernel",
+        "ratio_of_medians": 0.9287768568408062,
+        "repeats_per_process": 20000,
+        "rows": 12,
+        "same_digest_across_processes": true
+      },
+      {
+        "cached_ns": [
+          8268017,
+          9310826,
+          13614660
+        ],
+        "case": "synthetic_n16_k2",
+        "dictionary_values": 2,
+        "median_cached_ns": 9310826,
+        "median_old_ns": 10169904,
+        "old_ns": [
+          7824115,
+          10169904,
+          13472797
+        ],
+        "provenance": "synthetic repeated-value cost discriminator; no city interpretation",
+        "ratio_of_medians": 1.0922665722675948,
+        "repeats_per_process": 20000,
+        "rows": 16,
+        "same_digest_across_processes": true
+      },
+      {
+        "cached_ns": [
+          21170372,
+          24025586,
+          33915421
+        ],
+        "case": "synthetic_n128_k2",
+        "dictionary_values": 2,
+        "median_cached_ns": 24025586,
+        "median_old_ns": 23620308,
+        "old_ns": [
+          21017829,
+          24104087,
+          23620308
+        ],
+        "provenance": "synthetic repeated-value cost discriminator; no city interpretation",
+        "ratio_of_medians": 0.9831313999999833,
+        "repeats_per_process": 7813,
+        "rows": 128,
+        "same_digest_across_processes": true
+      },
+      {
+        "cached_ns": [
+          24045125,
+          25645984,
+          29444167
+        ],
+        "case": "synthetic_n4096_k8",
+        "dictionary_values": 8,
+        "median_cached_ns": 25645984,
+        "median_old_ns": 26186010,
+        "old_ns": [
+          25971481,
+          26186010,
+          39746203
+        ],
+        "provenance": "synthetic repeated-value cost discriminator; no city interpretation",
+        "ratio_of_medians": 1.0210569420927658,
+        "repeats_per_process": 245,
+        "rows": 4096,
+        "same_digest_across_processes": true
+      },
+      {
+        "cached_ns": [
+          51457599,
+          53382077,
+          79909336
+        ],
+        "case": "synthetic_n65536_k64",
+        "dictionary_values": 64,
+        "median_cached_ns": 53382077,
+        "median_old_ns": 55418903,
+        "old_ns": [
+          53029795,
+          55418903,
+          60978211
+        ],
+        "provenance": "synthetic repeated-value cost discriminator; no city interpretation",
+        "ratio_of_medians": 1.0381556154137652,
+        "repeats_per_process": 32,
+        "rows": 65536,
+        "same_digest_across_processes": true
+      },
+      {
+        "cached_ns": [
+          33858724,
+          29555382,
+          28771758
+        ],
+        "case": "synthetic_n256_k256",
+        "dictionary_values": 256,
+        "median_cached_ns": 29555382,
+        "median_old_ns": 28438458,
+        "old_ns": [
+          38952225,
+          28099149,
+          28438458
+        ],
+        "provenance": "synthetic repeated-value cost discriminator; no city interpretation",
+        "ratio_of_medians": 0.962209116430977,
+        "repeats_per_process": 3907,
+        "rows": 256,
+        "same_digest_across_processes": true
+      }
+    ],
+    "city_throughput_measured": false,
+    "construction_timed": true,
+    "fresh_processes": 3,
+    "scope": "same encoded packet and fraction; five serial consumer-shaped traversals; kernel only, not complete Road.step or city throughput",
+    "scratch_payload_bytes": 4096,
+    "scratch_reused_across_services": true,
+    "workspace_charge": 16384
+  }
+}

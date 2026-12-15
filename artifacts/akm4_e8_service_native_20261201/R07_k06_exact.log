@@ -1,0 +1,6 @@
+rustc 1.99.0 (b940084d7 2026-09-28)
+elapsed_s=0.00
+peak_rss_kib=1900
+exit=0
+8c5ed7147b7fad2922c627302ec719e4de27040b047c5f88a26bb58945ef0abb  artifacts/akm4_e8_service_native_20261201/R07_k06_exact.rs
+34eb1d355388accb29c4ba1255b2e901f74fec705ff10d32662ea3f953776c90  artifacts/akm4_e8_service_native_20261201/R07_k06_exact.json

@@ -1,0 +1,2 @@
+COMMAND: PYTHONPATH=frontend/src python3 -m metroflow_frontend artifacts/q05_integration_20261205/projection/baseline/spatial.json --html --compare artifacts/q05_integration_20261205/projection/detour/spatial.json
+EXIT_CODE: 0

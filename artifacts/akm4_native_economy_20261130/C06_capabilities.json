@@ -1,0 +1,1 @@
+{"avx2":true,"fma":false,"parallel_threads":[1,2,4],"stack_owners":8}

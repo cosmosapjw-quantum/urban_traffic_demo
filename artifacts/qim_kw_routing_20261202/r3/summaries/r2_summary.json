@@ -1,0 +1,256 @@
+{
+ "observation_only_equals_R1": true,
+ "dynamic_determinism_two_runs": true,
+ "dynamic_restart_end_equal": true,
+ "dynamic_baseline_valley_dt10": {
+  "route_choice": {
+   "active": true,
+   "car_trips": 57096,
+   "counters": {
+    "car_departures_seen": 57096,
+    "cost_refreshes": 1440,
+    "departure_evaluations": 0,
+    "departure_switches": 0,
+    "enroute_blocked_by_limits": 0,
+    "enroute_evaluations": 0,
+    "enroute_switches": 0,
+    "fifo_snapshot_violations": 0,
+    "routes_created": 0,
+    "settled_labels": 0
+   },
+   "dynamic_routes": 0,
+   "fifo_snapshot_violations": 0,
+   "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+   "max_fifo_snapshot_excess_s": 0.0,
+   "od_rows": 0,
+   "od_snapshots": 0,
+   "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on",
+   "switch_rate": 0.0,
+   "trips_switched": 0,
+   "trips_switched_at_departure": 0,
+   "trips_switched_en_route": 0
+  },
+  "outward_mean_s": 637.9614773947108,
+  "fixed_outward_mean_s": 637.9614773947108,
+  "wall_s": 10.911635138,
+  "fixed_wall_s": 11.023568219
+ },
+ "no_future_information": {
+  "window": "factor 0.3 on cell 50 during [50000, 60000) s",
+  "digests": [
+   {
+    "t": 21600.0,
+    "equal": true
+   },
+   {
+    "t": 30000.0,
+    "equal": true
+   },
+   {
+    "t": 36000.0,
+    "equal": true
+   },
+   {
+    "t": 43200.0,
+    "equal": true
+   },
+   {
+    "t": 49990.0,
+    "equal": true
+   },
+   {
+    "t": 86400.0,
+    "equal": false
+   }
+  ]
+ },
+ "announced_bridge_closure_0700_1200": {
+  "fix": {
+   "outward_s": {
+    "count": 28548,
+    "max": 25503.279111502547,
+    "mean": 12819.724949066578,
+    "p50": 15213.464209291975,
+    "p95": 20586.27553782553
+   },
+   "vehicles": {
+    "completed": [
+     57096,
+     394,
+     24
+    ],
+    "modes": [
+     "car",
+     "freight",
+     "bus"
+    ],
+    "offered": [
+     57096,
+     394,
+     24
+    ],
+    "on_road": 0,
+    "pending_entry": 0,
+    "trips_created": 57514
+   },
+   "route_choice": {
+    "active": false,
+    "car_trips": 57096,
+    "counters": {
+     "car_departures_seen": 0,
+     "cost_refreshes": 1440,
+     "departure_evaluations": 0,
+     "departure_switches": 0,
+     "enroute_blocked_by_limits": 0,
+     "enroute_evaluations": 0,
+     "enroute_switches": 0,
+     "fifo_snapshot_violations": 4847,
+     "routes_created": 0,
+     "settled_labels": 0
+    },
+    "dynamic_routes": 0,
+    "fifo_snapshot_violations": 4847,
+    "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+    "max_fifo_snapshot_excess_s": 8951.800646313202,
+    "od_rows": 0,
+    "od_snapshots": 0,
+    "spec": "fixed (observation only)",
+    "switch_rate": 0.0,
+    "trips_switched": 0,
+    "trips_switched_at_departure": 0,
+    "trips_switched_en_route": 0
+   }
+  },
+  "dyn": {
+   "outward_s": {
+    "count": 28548,
+    "max": 12336.898713592069,
+    "mean": 850.5205567655257,
+    "p50": 748.4796301432725,
+    "p95": 1509.790055596819
+   },
+   "vehicles": {
+    "completed": [
+     57096,
+     394,
+     24
+    ],
+    "modes": [
+     "car",
+     "freight",
+     "bus"
+    ],
+    "offered": [
+     57096,
+     394,
+     24
+    ],
+    "on_road": 0,
+    "pending_entry": 0,
+    "trips_created": 57514
+   },
+   "route_choice": {
+    "active": true,
+    "car_trips": 57096,
+    "counters": {
+     "car_departures_seen": 57096,
+     "cost_refreshes": 1440,
+     "departure_evaluations": 8950,
+     "departure_switches": 8826,
+     "enroute_blocked_by_limits": 127405,
+     "enroute_evaluations": 5454,
+     "enroute_switches": 56,
+     "fifo_snapshot_violations": 28,
+     "routes_created": 4526,
+     "settled_labels": 15396056
+    },
+    "dynamic_routes": 4526,
+    "fifo_snapshot_violations": 28,
+    "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+    "max_fifo_snapshot_excess_s": 1826.4036406952057,
+    "od_rows": 0,
+    "od_snapshots": 0,
+    "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on",
+    "switch_rate": 0.15493204427630658,
+    "trips_switched": 8846,
+    "trips_switched_at_departure": 8826,
+    "trips_switched_en_route": 56
+   }
+  }
+ },
+ "free_time_bias_first_build_r2a": {
+  "defect": "observed delays measured against length / link speed (the original router free time) instead of the class free traversal (class speed 10 m/s caps arterial speeds 14-16 m/s): every arterial traversal looked delayed in free flow",
+  "r2a_baseline_counters": {
+   "car_departures_seen": 57096,
+   "cost_refreshes": 1440,
+   "departure_evaluations": 42818,
+   "departure_switches": 10,
+   "enroute_blocked_by_limits": 531,
+   "enroute_evaluations": 525454,
+   "enroute_switches": 28,
+   "fifo_snapshot_violations": 0,
+   "routes_created": 29,
+   "settled_labels": 215141472
+  },
+  "r2a_wall_s": 18.892363633,
+  "r2_baseline_counters": {
+   "car_departures_seen": 57096,
+   "cost_refreshes": 1440,
+   "departure_evaluations": 0,
+   "departure_switches": 0,
+   "enroute_blocked_by_limits": 0,
+   "enroute_evaluations": 0,
+   "enroute_switches": 0,
+   "fifo_snapshot_violations": 0,
+   "routes_created": 0,
+   "settled_labels": 0
+  },
+  "r2_wall_s": 10.911635138
+ },
+ "thru10_dt10": {
+  "r2a_thru10_fixed": {
+   "outward_s": {
+    "count": 28548,
+    "max": 13238.35091522066,
+    "mean": 2302.8576033587215,
+    "p50": 764.4990704003685,
+    "p95": 8856.056351460938
+   },
+   "switched": 0,
+   "wall_s": 10.456641045
+  },
+  "r2a_thru10_dyn": {
+   "outward_s": {
+    "count": 28548,
+    "max": 3424.6904109921525,
+    "mean": 705.0592600702984,
+    "p50": 655.8728806858489,
+    "p95": 1275.4007825167282
+   },
+   "switched": 2318,
+   "wall_s": 18.625781761
+  },
+  "r2_thru10_fixed": {
+   "outward_s": {
+    "count": 28548,
+    "max": 13238.35091522066,
+    "mean": 2302.8576033587215,
+    "p50": 764.4990704003685,
+    "p95": 8856.056351460938
+   },
+   "switched": 0,
+   "wall_s": 10.946474095
+  },
+  "r2_thru10_dyn": {
+   "outward_s": {
+    "count": 28548,
+    "max": 3291.6623395350325,
+    "mean": 705.6266108787765,
+    "p50": 655.1375095567855,
+    "p95": 1300.6798349346755
+   },
+   "switched": 2132,
+   "wall_s": 11.190253658
+  }
+ }
+}

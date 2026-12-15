@@ -1,0 +1,62 @@
+[
+  {
+    "junction_index": 1,
+    "stats": {
+      "bypass": 0,
+      "equal_rate_previous": 2191,
+      "hits": 1702,
+      "max_key_words": 512,
+      "max_rate_run": 2188,
+      "max_sources": 8,
+      "misses": 496,
+      "positive_passes": 2194,
+      "stack_bytes": 8544
+    },
+    "time_s": 25760.0
+  },
+  {
+    "junction_index": 2,
+    "stats": {
+      "bypass": 0,
+      "equal_rate_previous": 5125,
+      "hits": 4060,
+      "max_key_words": 512,
+      "max_rate_run": 4213,
+      "max_sources": 8,
+      "misses": 1078,
+      "positive_passes": 5133,
+      "stack_bytes": 8544
+    },
+    "time_s": 25760.0
+  },
+  {
+    "junction_index": 3,
+    "stats": {
+      "bypass": 0,
+      "equal_rate_previous": 7444,
+      "hits": 730,
+      "max_key_words": 512,
+      "max_rate_run": 7442,
+      "max_sources": 8,
+      "misses": 6721,
+      "positive_passes": 7447,
+      "stack_bytes": 8544
+    },
+    "time_s": 25760.0
+  },
+  {
+    "junction_index": 4,
+    "stats": {
+      "bypass": 0,
+      "equal_rate_previous": 13796,
+      "hits": 264,
+      "max_key_words": 512,
+      "max_rate_run": 6146,
+      "max_sources": 8,
+      "misses": 13543,
+      "positive_passes": 13803,
+      "stack_bytes": 8544
+    },
+    "time_s": 25760.0
+  }
+]

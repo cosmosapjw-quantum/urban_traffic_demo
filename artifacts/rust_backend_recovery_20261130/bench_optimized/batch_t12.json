@@ -1,0 +1,35 @@
+{
+  "cases": 12,
+  "groups_per_case": 256,
+  "input_sha256": "f7e6c5b4d242d0fd2096d5f62d589e9223f4074f163aae28569f6d8601cf511d",
+  "kernel": "Cached",
+  "median_s": 0.161396899,
+  "ordered_state_sha256": [
+    "8bad95c108f701179176dd64cfafe5fb89ded522a2ff25b48aaac2f44ff2791a",
+    "d03cddd4f686bad7427de624fdbb3d25407798ef6ea86dc0f9a9281c4b61c359",
+    "423e52baa072d0ed757c7783d554ae50932f9ffcdb855781755496162188a862",
+    "2fb4c391b1708346b0709692c7cc4e87ebbc34b1987ca038ca2fb4dc353198e9",
+    "7d5d863a424f66f40f4f36f55e6e66eddd7159df1013973e1461b79b7049497e",
+    "62f5da1afd5f39a7132b81c5b008446ee12671e2a66964322fa071929575a4c3",
+    "94248f3dfc2df5b99e6606619b35fc345923b2998c2443def86cde16ec8480eb",
+    "3fad5b013f14f60e37eae4648c86e97a53aaa26d82e0d388d7655234af575508",
+    "df3c33bfd9f1bcce623b3faab7409bc7c9c35e3a869f736899999e07cbec7a53",
+    "3f2a799a4339b94776fea40838c7bdb3c150d158319dd648ef4c6597d405db86",
+    "0e6631db13a0d7c5234bec539e2d44ed2e0756d075dc3886e83105d7c98fca1b",
+    "ace7369f70ab4dfa0ed0ceb006ba006f39e6de2daf2c84e196b8b44b137edd32"
+  ],
+  "peak_rss_bytes": 17596416,
+  "python_runtime_dependency": "none",
+  "release_accepted": false,
+  "repeats": 3,
+  "schema": "metroflow_two_speed_batch_v1",
+  "scope": "independent physical experiments, indexed Rayon, no replicated city scaling claim",
+  "status": "MEASURED",
+  "threads": 12,
+  "ticks_per_case": 400,
+  "times_s": [
+    0.169766115,
+    0.161396899,
+    0.160447085
+  ]
+}

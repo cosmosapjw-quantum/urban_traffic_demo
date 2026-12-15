@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "old_day_sha256": "c28e55c398a483ccb0af64cdab59853cc2e3e622e3ab04bcd5d121c758bfd913",
+  "new_day_sha256": "03919bcca74f6224347523c2e37e341366f0f2e6d9d651b9d4b7d10931e0f65b",
+  "new_engine_sha256": "cd7a8c6cfb60b198c06db51cc5c077fca23c1a06d252f6dbbb316d5bdaa1d4d3",
+  "full_scientific_report_exact": true,
+  "access_report_exact": true,
+  "allowed_execution_metadata_differences": [
+    "executable_sha256",
+    "peak_rss_bytes",
+    "timing_s",
+    "wall_s"
+  ],
+  "differences": [],
+  "usage": {
+    "user_s": 16.02,
+    "system_s": 1.47,
+    "peak_rss_bytes": 657739776,
+    "wall_s": 17.51
+  },
+  "state_digests": [
+    {
+      "sha256": "6f5719b859f984bed10c61586de03bc339daa6c73074ea7769d316a813145ed4",
+      "state_bytes": 22156086,
+      "time_s": 28800.0
+    },
+    {
+      "sha256": "18ef27807cde5f36f0ef4e603b894417e6f331e72d7dde4c081c6141afae6230",
+      "state_bytes": 25208158,
+      "time_s": 86400.0
+    }
+  ],
+  "additional_execution_metadata_paths": [
+    "/hourly/*/wall_s"
+  ]
+}

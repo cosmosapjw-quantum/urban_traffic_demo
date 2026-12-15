@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "new_actual_days": 4,
+  "byte_equal_files": 20,
+  "final_state_digests_equal": 4,
+  "all_observations_equal": true,
+  "scope": "reviewed binary, first extension step only"
+}

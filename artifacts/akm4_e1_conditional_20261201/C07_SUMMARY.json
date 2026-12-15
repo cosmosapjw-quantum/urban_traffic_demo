@@ -1,0 +1,18 @@
+{
+  "groups": 6,
+  "arms": 78,
+  "executed": 78,
+  "cdf_pass": 26,
+  "raw_rank_pass": 13,
+  "common_quarter_rank_pass": 39,
+  "p95_pass": 62,
+  "p95_fail": 3,
+  "p95_undefined": 13,
+  "min_cone": -2.5137097507231825E-14,
+  "max_context_loss_m": 0.4999999999999982,
+  "max_response_loss_mps": 0.49998076761504073,
+  "root_checks": 6828742,
+  "max_root_error": 8.881784197001252E-16,
+  "max_residual": 6.885225896369196E-16,
+  "zero_identity": 6
+}

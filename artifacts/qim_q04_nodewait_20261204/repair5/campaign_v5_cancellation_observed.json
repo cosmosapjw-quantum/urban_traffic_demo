@@ -1,0 +1,21 @@
+{
+  "classification": "CANCELLED_SUPERSEDED",
+  "reason": "Repair5 actual native inert-cut counterexample; preserve partial v5 events data; require fresh clock=anchors v6 matrix. No city PASS or FAIL inferred from incomplete matrix.",
+  "completed_rows": 10,
+  "parent_pid": 1874622,
+  "engine_child_pids": [
+    1948262,
+    1948265
+  ],
+  "signals": [
+    {
+      "pid": 1948262,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1948265,
+      "signal": "SIGTERM"
+    }
+  ],
+  "processes_exited": true
+}

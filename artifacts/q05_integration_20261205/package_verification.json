@@ -1,0 +1,15 @@
+{
+  "schema": "metroflow_q05_package_verification_v1",
+  "status": "VERIFIED",
+  "zip_test_exit": 0,
+  "zip_test_method": "Python zipfile.testzip CRC pass plus every payload SHA256",
+  "manifest_hashes_verified": true,
+  "payload_files": 43,
+  "archive_entries": 44,
+  "archive": "/home/cosmosapjw/metroflow_q05_replay_20261205/artifacts/q05_integration_20261205/metroflow_v1_review.zip",
+  "archive_bytes": 33048865,
+  "archive_sha256": "374c1ad81912d7a52e1de8e633c856b1924245779206789a783091fd3277fa14",
+  "manifest_sha256": "178b662dc8d4e59eebc35e45128ac97000d712298004f4326c23680d729da159",
+  "source_commit": "99c01f8984bccb70fb6fda729f9fd711bc919aea",
+  "verification_scope": "all archived payload bytes, CRC, manifest bytes and exact member inventory"
+}

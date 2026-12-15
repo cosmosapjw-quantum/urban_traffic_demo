@@ -1,0 +1,408 @@
+{
+  "schema": "metroflow.adaptive.terminal-manifest.v1",
+  "scope": "SHA-256 of referenced file bytes. This manifest excludes itself. Source revision of compiled city model is distinguished from evidence readout revisions.",
+  "plan_sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb",
+  "actual_city_model_source": "c38a872762b5d3e941772e9a681d90b2d6cbaa45",
+  "binary_sha256": "43e5ec9d7efdf76991a54c7e77acb46ed427284a6cb3bdfd3d0b75e9b6b66d2f",
+  "input_identity": "results/A01/contracts.json and per-invocation inputs in results/A11/run_manifest.json",
+  "duration_s": 72.0,
+  "physical_step_s": 5,
+  "sampled_simulation_times_s": [
+    1800,
+    3600,
+    5400,
+    7200,
+    9000,
+    10800,
+    12600,
+    14400,
+    16200,
+    18000,
+    19800,
+    21600,
+    23400,
+    25200,
+    27000,
+    28800,
+    30600,
+    32400,
+    34200,
+    36000,
+    37800,
+    39600,
+    41400,
+    43200,
+    45000,
+    46800,
+    48600,
+    50400,
+    52200,
+    54000,
+    55800,
+    57600,
+    59400,
+    61200,
+    63000,
+    64800,
+    66600,
+    68400,
+    70200,
+    72000,
+    73800,
+    75600,
+    77400,
+    79200,
+    81000,
+    82800,
+    84600,
+    86400
+  ],
+  "playback": "Hold the last observed native sample between observations. No trajectory interpolation.",
+  "inventory": {
+    "Cargo.lock": {
+      "bytes": 17384,
+      "sha256": "d7ee04ca3f77da29b69841a41fa87a25d456060b766a7290a9eab480fb4d9049"
+    },
+    "crates/metroflow-control/src/bin/metroflow-adaptive-city-readout.rs": {
+      "bytes": 20586,
+      "sha256": "7bbeafdaa784ec9fbd6087b7dd19bf0d8295f94b6e99be010a6db1f2f596fdc8"
+    },
+    "crates/metroflow-control/src/bin/metroflow-adaptive-contrast.rs": {
+      "bytes": 15372,
+      "sha256": "6b37cb12cf2214154ae7ee7e85bd521a0bdbbf0c73700ac8c349a808784650b0"
+    },
+    "crates/metroflow-control/src/qim_review.rs": {
+      "bytes": 26003,
+      "sha256": "cad6f2d70fe1cbb78aaa9d234677a3cf3cf28ddda87e6a025bc86a50189c5218"
+    },
+    "crates/metroflow-rust/src/bin/metroflow-adaptive-query-bench.rs": {
+      "bytes": 8785,
+      "sha256": "4a067a5721f4cf808d0e33bb89ddb5cfc55ef065e24f4e21b01ce82eee55ebda"
+    },
+    "crates/metroflow-rust/src/bin/metroflow-adaptive-refine-input.rs": {
+      "bytes": 6310,
+      "sha256": "9c0cf4a3910b1749372e5c76a344b9d6b309591d503df8011ddf6ce22304c2a9"
+    },
+    "crates/metroflow-rust/src/bin/metroflow-adaptive-slow.rs": {
+      "bytes": 11573,
+      "sha256": "83c2ecc644585bab229a63ea345f9bb406123044ea7163f47b8e157ff8ebba7e"
+    },
+    "crates/metroflow-rust/src/v1_qim_adaptive_information.rs": {
+      "bytes": 22226,
+      "sha256": "65c4618d067b64af0450b5997ff5e10f71c30a62bbfcbd38f5186d392c3e32ad"
+    },
+    "crates/metroflow-rust/src/v1_qim_adaptive_passage.rs": {
+      "bytes": 4734,
+      "sha256": "926765c8efeed2ffc2a972e98a64e8e8ab26b44ab853d948997f9ca9b142944e"
+    },
+    "crates/metroflow-rust/src/v1_qim_adaptive_route.rs": {
+      "bytes": 17874,
+      "sha256": "5fc09a5a92de679025bdd3addad8ea9907e48dc2ed0b1d0543f6409cc40b8a5f"
+    },
+    "crates/metroflow-rust/src/v1_qim_adaptive_route_tests.rs": {
+      "bytes": 5315,
+      "sha256": "9cf347edecf515856c5140d820ad817767c17f4b4fcbcc2d8c70e283567e6bbf"
+    },
+    "crates/metroflow-rust/src/v1_qim_engine.rs": {
+      "bytes": 200721,
+      "sha256": "e87c4ecb29f4017fb1b5fd8e71373184fe2dbfd3b0b6e1b65d3cf6e3cbfe8619"
+    },
+    "crates/metroflow-rust/src/v1_qim_internal_reference.rs": {
+      "bytes": 8299,
+      "sha256": "4abe75c6791dac4422553be858c8bba0706bd2b5d74df79b5533c6504ea66038"
+    },
+    "crates/metroflow-rust/src/v1_qim_road.rs": {
+      "bytes": 249109,
+      "sha256": "27ff956f2e70ce1d1fc5ea9a0f3164988b118eeb741b782d0417885a9531351c"
+    },
+    "docs/adaptive_routing/CRITICAL_REVALIDATION_KO.md": {
+      "bytes": 33281,
+      "sha256": "0643ebf6581ff11eaaf240d249bb3ff1974e0209f0b0044ac0a585a4e1aeaaf0"
+    },
+    "docs/adaptive_routing/PLAN.proposed.json": {
+      "bytes": 176714,
+      "sha256": "b02d48b97619c05368cc8d2c875dde3909ffbaa593352d5cde1958e51e9519eb"
+    },
+    "docs/adaptive_routing/RESEARCH_PLAN_KO.md": {
+      "bytes": 57027,
+      "sha256": "ee6406f28fd797f3aa13355743a9a6d30b381ddd99142d1ecfdd9481e62a5f2c"
+    },
+    "docs/adaptive_routing/SOURCES.json": {
+      "bytes": 58119,
+      "sha256": "7a783a285535cb04470a74d841c1664f298eaf246d6556b77e522f6fc70b7d87"
+    },
+    "docs/adaptive_routing/execution/A01/contracts.json": {
+      "bytes": 25154,
+      "sha256": "b5daf452b8dfaf1c72955bcfc3d753add6c98c99d984b4e2cd4cdd94cdc77017"
+    },
+    "results/A01/contracts.json": {
+      "bytes": 25154,
+      "sha256": "b5daf452b8dfaf1c72955bcfc3d753add6c98c99d984b4e2cd4cdd94cdc77017",
+      "symlink_target": "../../docs/adaptive_routing/execution/A01/contracts.json"
+    },
+    "results/A02/generator_reference.md": {
+      "bytes": 5100,
+      "sha256": "990538ad10e4c62545f41665fe0537501747614861b6d2a44747639b8b401cdd"
+    },
+    "results/A02/reference_receipts.json": {
+      "bytes": 1399,
+      "sha256": "d4d2d24fa116c2e42f6fe757fdfc514f966157f2de61ac90c8ab5e67124617c6"
+    },
+    "results/A03/continuation_witnesses.json": {
+      "bytes": 1403,
+      "sha256": "b66b06348194fd1cd0c4303096154711eece70e55c06477d8cac8e2d774ed0cd"
+    },
+    "results/A03/passage_contract.md": {
+      "bytes": 3896,
+      "sha256": "7b1e7f328a2fc2eab341b1dede40879b78ee13e7ef31103cfc31eb9f030e83a2"
+    },
+    "results/A04/information_contract.json": {
+      "bytes": 3044,
+      "sha256": "b55de62de82304f84f198a4f6bc311a3ea3a0a5e8c2a74c49408c871ba68b4e0"
+    },
+    "results/A04/rust_information_tests.log": {
+      "bytes": 1448,
+      "sha256": "8bb60837b82e7043797f1186712bda9f315b75ec04441b2714809869e07a23cb"
+    },
+    "results/A05/causal_proof.md": {
+      "bytes": 3980,
+      "sha256": "4b1a90becb5d5a9161f6c41c09a619751dd5a007f0a18a8ab8a97a9bc20d777f"
+    },
+    "results/A05/city_source_readout_map.json": {
+      "bytes": 758,
+      "sha256": "4b241fc797e7e5e84dedf278c8f31b5987243663a693190f0dc2126bea426e09"
+    },
+    "results/A05/decision_protocol.md": {
+      "bytes": 3980,
+      "sha256": "4b1a90becb5d5a9161f6c41c09a619751dd5a007f0a18a8ab8a97a9bc20d777f",
+      "symlink_target": "causal_proof.md"
+    },
+    "results/A05/decision_table.json": {
+      "bytes": 755,
+      "sha256": "30cc3a3416308c5edfb9d6d79fbe7db49016c6446eff5ce589b556aa3382bf7b"
+    },
+    "results/A05/feedback_witness.json": {
+      "bytes": 20142,
+      "sha256": "9e001adbae0eab311002b31dc78cacb6470010e3bcfbde6a173660a8335eeeb2"
+    },
+    "results/A06/projection_contract.json": {
+      "bytes": 2576,
+      "sha256": "132ea910e690572b070fe4d9be61f9239504c40ee60cb038c67c62136b97a95b"
+    },
+    "results/A06/projection_witness.rs": {
+      "bytes": 4614,
+      "sha256": "27c71ad2f4216aefd2931d847390809afac84d070437323c55769d445a959d49"
+    },
+    "results/A06/theorems_and_counterexamples.md": {
+      "bytes": 7235,
+      "sha256": "f075c274c204938d06527a5d7500ff80b94440ecf04d571509404b895e1b3e51"
+    },
+    "results/A06/witness_tests.txt": {
+      "bytes": 484,
+      "sha256": "9ae77c049c14b65ffc091e13782fc358aed612ae6adf8e77d314424f78dbb094"
+    },
+    "results/A06/work_memory_bound.json": {
+      "bytes": 2055,
+      "sha256": "6a685e8a05b72a29d160e90fc9481ee00fd7fe32b5e48dcea41bc1b6c9a98e61"
+    },
+    "results/A07/state_restart_receipts.json": {
+      "bytes": 7139,
+      "sha256": "7657780c39d6231b909166813f14f176a23b90f3c8589f3ea53903fb1339274b"
+    },
+    "results/A08/anchor_contract.md": {
+      "bytes": 2330,
+      "sha256": "6113b230a575bbe68d065eb94f2e18473824b9b87cda60f2164a31eaa38912cd"
+    },
+    "results/A08/event_order_review.md": {
+      "bytes": 2707,
+      "sha256": "9366b68b460c38da647df1f195c34adee547a8c609fd4ac2089312369ee1e159"
+    },
+    "results/A08/native_integration_receipts.json": {
+      "bytes": 2743,
+      "sha256": "915040caa8521ae735f7ffe31e831f049ba2b9e66458ca35ffc40ebe927b28b4",
+      "symlink_target": "native_receipt.json"
+    },
+    "results/A08/native_receipt.json": {
+      "bytes": 2743,
+      "sha256": "915040caa8521ae735f7ffe31e831f049ba2b9e66458ca35ffc40ebe927b28b4"
+    },
+    "results/A08/route_probe.json": {
+      "bytes": 17805,
+      "sha256": "8364874f1f5fd4a3fbdfedea99a7a20b3be86c7fe469a3e8c11e0e45ffe6be35"
+    },
+    "results/A09/benchmark.jsonl": {
+      "bytes": 93391,
+      "sha256": "1210025769d6faa6d437cff9fc7ec3700054a1b498306d5ac7d916df8cd816fb"
+    },
+    "results/A09/kernel.sha256": {
+      "bytes": 375,
+      "sha256": "13b6732b91242dd69c70e980d9e2319d46bc35508f5e6f51536e9abee53135f8"
+    },
+    "results/A09/optimization_decision.md": {
+      "bytes": 2490,
+      "sha256": "cb219a0c15ec8f4acc2634f2bfc799643a844a055cafa13bfea1493f74afbc10"
+    },
+    "results/A10/SHORT_EXPERIMENTS.md": {
+      "bytes": 5979,
+      "sha256": "9687b12f25968d89a38170d96efc93a7461c98215a374535d0d6769903ecffcc"
+    },
+    "results/A10/case_receipts.jsonl": {
+      "bytes": 24672,
+      "sha256": "df6645ec6823e5fe7db671144838e828de98b5c94199cd6ebee65df2cf3f48e6"
+    },
+    "results/A10/input.sha256": {
+      "bytes": 221,
+      "sha256": "dff6bbd9721899c8fc95320306b005a2c253f9bd951cd5360bd518d74b4352ca"
+    },
+    "results/A10/native_evidence.tar.gz": {
+      "bytes": 84853,
+      "sha256": "336aa1aedf4958d75ed30348ca0a88eea2e7fa9c9cfba94143288791d81442b3"
+    },
+    "results/A10/readout.json": {
+      "bytes": 61773,
+      "sha256": "250eb66d3a8350fa66955ad50d160bb67793774c93b514135eedce13556e5445"
+    },
+    "results/A10/restart_receipts.json": {
+      "bytes": 1018,
+      "sha256": "232720f734fd3c016cd255f97867d1dc82a6b50c68afbfce5d44a2179afcfefc"
+    },
+    "results/A10/stability_convergence.md": {
+      "bytes": 5979,
+      "sha256": "9687b12f25968d89a38170d96efc93a7461c98215a374535d0d6769903ecffcc",
+      "symlink_target": "SHORT_EXPERIMENTS.md"
+    },
+    "results/A11/binary_binding.json": {
+      "bytes": 15806,
+      "sha256": "4baf294a71a3e2a7fddd0644f36082b614ec0b4a680aa32c710d48c29afbe6ca"
+    },
+    "results/A11/refinement_inputs.json": {
+      "bytes": 4052,
+      "sha256": "841e06c73473cb5aab0847e656281c780c9961121ceb91cccd2c5a5baaa14e24"
+    },
+    "results/A11/refinement_readout.json": {
+      "bytes": 105752,
+      "sha256": "487cbf4ea19b00fac6fe7ecb4223de6e5fbd564febb48865d4f10c4fc6e454ae"
+    },
+    "results/A11/refinement_readout_KO.md": {
+      "bytes": 4698,
+      "sha256": "115043902fd5955e9807a9088b7969a4995d165fba7b53af8c0aecb18b8bc79f"
+    },
+    "results/A11/route_probe.json": {
+      "bytes": 581243,
+      "sha256": "d44d211611bd387a3a62b9e54f7a75f0b3046136677b3ff21b698579843cbeeb"
+    },
+    "results/A11/run_manifest.json": {
+      "bytes": 42167,
+      "sha256": "1c49181c3894f849b617ad990a8a80b5dd2d4507930f57f24c37334ccbc48e67"
+    },
+    "results/A11/slow_feedback.json": {
+      "bytes": 78959,
+      "sha256": "2a8a907916f178dcaa77923751887b32e2faf8686c4dd95f83e848efc99808dd"
+    },
+    "results/A11/slow_historical_check.json": {
+      "bytes": 1062,
+      "sha256": "787f9eb1367138a4fbc83f0446188c5e082be40b74a6a043c0697aff25147e88"
+    },
+    "results/A11/slow_input_preflight.json": {
+      "bytes": 767,
+      "sha256": "13e63a3e5510cc2be60f6533a589a706a777b5cd8f3cf7d983e0aca1a3fca50e"
+    },
+    "results/A11/summary.json": {
+      "bytes": 72004,
+      "sha256": "44f559d7eaa9dd06507d30d7c3c0b2e5f81be34ddace6fe8a48dcb1a8e58eea0"
+    },
+    "results/A11/timeseries.jsonl": {
+      "bytes": 4288203,
+      "sha256": "e8d6a1443ae96f96bedd112ed0c7a01f5f5f6a1c9be412015636b0a49ec186b7"
+    },
+    "results/A12/claim_evidence.json": {
+      "bytes": 8807,
+      "sha256": "50c3b48504fd00e53e4809f43d3db607b0561b9fcfd24b87382770ff018f4c42"
+    },
+    "results/A12/terminal_synthesis.md": {
+      "bytes": 11998,
+      "sha256": "877dc4ba71a0f1ed12c412325760c85efd99a968ceec6a2b8446e6adf50bfa3d"
+    },
+    "results/A12/visual/baseline_route_probe.json.gz": {
+      "bytes": 4601,
+      "sha256": "7bf8bbe203466c2b0e6006ad219c7bd164a1296c7fc819854f8f10a5ad4c89aa"
+    },
+    "results/A12/visual/baseline_summary.json.gz": {
+      "bytes": 4165,
+      "sha256": "bc1070322ece7390648eeb9de54e876b3b37c9b72efc118847b4b91b9bc84274"
+    },
+    "results/A12/visual/baseline_timeseries.jsonl.gz": {
+      "bytes": 301766,
+      "sha256": "b3a40b4c5671b47adb5c14523a8472086af01d21f10fe0931658240489aacafb"
+    },
+    "results/A12/visual/browser_validation.json": {
+      "bytes": 9164,
+      "sha256": "85bd4d2928995064b2929266278a92e3a4991e8c6692edecb7d2935d9443078a"
+    },
+    "results/A12/visual/demo.mp4": {
+      "bytes": 3613380,
+      "sha256": "e72f4d802e931a895b1ae415ddddcc96fa3100e92169881d3ab5a95959974d3f",
+      "symlink_target": "metroflow_a12_review.mp4"
+    },
+    "results/A12/visual/detour_route_probe.json.gz": {
+      "bytes": 5030,
+      "sha256": "19d3ed69059c5b916a6b03357bd68a6f679151bbed9cd3c78170027643586df1"
+    },
+    "results/A12/visual/detour_summary.json.gz": {
+      "bytes": 4311,
+      "sha256": "5b47e66e994a3ce32285e180e085ba949f1774cf7a049a63af6cd830107d2a77"
+    },
+    "results/A12/visual/detour_timeseries.jsonl.gz": {
+      "bytes": 302520,
+      "sha256": "ee98758a058e47a7246071af38a6f9590922b789fcb69404f59483555fff83ea"
+    },
+    "results/A12/visual/matched_comparison.json": {
+      "bytes": 31044,
+      "sha256": "49a62d1209f0b618ba7ef2ecb1e7d73b25e81322d23e6d55c82159b71ec52037"
+    },
+    "results/A12/visual/metroflow_a12_peak_occupancy.png": {
+      "bytes": 275977,
+      "sha256": "744dc1cf356b4421d3c655328ca2d4462a806a11582cb3ab45e19fa8f1a5daeb"
+    },
+    "results/A12/visual/metroflow_a12_review.html.gz": {
+      "bytes": 1267845,
+      "sha256": "07ae5f502be5053cee6959374d45669ec9df0a45d57173605f7165d4cbe96d62"
+    },
+    "results/A12/visual/metroflow_a12_review.mp4": {
+      "bytes": 3613380,
+      "sha256": "e72f4d802e931a895b1ae415ddddcc96fa3100e92169881d3ab5a95959974d3f"
+    },
+    "results/A12/visual/overview.png": {
+      "bytes": 263897,
+      "sha256": "9b3edfba304788413dd1ff045f54b13e7838dcf127fbad8c830157ef9fa555fd"
+    },
+    "results/A12/visual/review_manifest.json": {
+      "bytes": 7467,
+      "sha256": "2fe9f5245289f07ccf8a40beec2c26ba52b2e6d64b62e6a09104e2e9feac4d5e"
+    },
+    "tools/adaptive_a10_readout.rs": {
+      "bytes": 4989,
+      "sha256": "1ea41a86584620cf42b124ed21907319d73e6acf8773b45d5263cfb4b19cae97"
+    },
+    "tools/adaptive_a10_short.sh": {
+      "bytes": 1716,
+      "sha256": "67cc2d0f897c221d68d171bd9711d5df00690e375b4b57086dc634d1b11f7743"
+    },
+    "tools/adaptive_routing/a11_assemble.sh": {
+      "bytes": 626,
+      "sha256": "c17760f6c0bf070588be1c5896735a0e7865b06cf8ef31447c3bf7e5637c290b"
+    },
+    "tools/adaptive_routing/a11_restore_slow_history.sh": {
+      "bytes": 993,
+      "sha256": "d1810fb7ab6e223f1647913a5b59c20fb253441c24102e1effde689fb9e74d0f"
+    },
+    "tools/adaptive_routing/campaign.py": {
+      "bytes": 5885,
+      "sha256": "a90a3c093f3a0688623b7aaa2c9e5ba54e480a111e37cd80878cb5a317716b81"
+    },
+    "tools/adaptive_routing/city_review.py": {
+      "bytes": 8186,
+      "sha256": "6fad483024e2eb37c3322d11b89ed0cd07090587306b26ee6baf1336c1f9607d"
+    }
+  }
+}

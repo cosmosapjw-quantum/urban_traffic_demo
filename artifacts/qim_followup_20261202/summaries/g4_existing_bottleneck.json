@@ -1,0 +1,287 @@
+{
+ "allday_dt10_sq": {
+  "left_on_road_24h": 0,
+  "pending_24h": 0,
+  "completed": [
+   57096,
+   394,
+   24
+  ],
+  "offered": [
+   57096,
+   394,
+   24
+  ],
+  "added_wait_veh_s": 2193829.5926408735,
+  "outward_mean_s": [
+   658.1215718483229,
+   685.7019440749754
+  ],
+  "outward_max_s": [
+   1676.0035759684324,
+   4937.641420159132
+  ],
+  "stuck_census_end": {
+   "admission": "whole-footprint",
+   "cells_in_physical_cycles": 0,
+   "cycles": [],
+   "heads_claimed_in_service": 0,
+   "heads_partly_served_unclaimed": 0,
+   "heads_waiting_physical": 0,
+   "heads_waiting_reservation": 0,
+   "held_total_m": 0.0,
+   "law": "spatial-queue-finite-response",
+   "physical_gridlock_cycles": 0,
+   "reservation_examples": [],
+   "t": 86400.0
+  },
+  "upstream_cells_watched": 9,
+  "upstream_cells_ever_full": 0,
+  "spillback_onset_s": null,
+  "first_full_by_hop": {},
+  "max_distance_full_m": 0.0,
+  "bottleneck_cell": 776,
+  "bottleneck_peak_atoms": 3.0,
+  "bottleneck_peak_ready_atoms": 2.0
+ },
+ "peak_dt10_sq": {
+  "left_on_road_24h": 0,
+  "pending_24h": 0,
+  "completed": [
+   57096,
+   394,
+   24
+  ],
+  "offered": [
+   57096,
+   394,
+   24
+  ],
+  "added_wait_veh_s": 764122.833676337,
+  "outward_mean_s": [
+   658.1215718483229,
+   684.8900230528435
+  ],
+  "outward_max_s": [
+   1676.0035759684324,
+   4843.438848631784
+  ],
+  "stuck_census_end": {
+   "admission": "whole-footprint",
+   "cells_in_physical_cycles": 0,
+   "cycles": [],
+   "heads_claimed_in_service": 0,
+   "heads_partly_served_unclaimed": 0,
+   "heads_waiting_physical": 0,
+   "heads_waiting_reservation": 0,
+   "held_total_m": 0.0,
+   "law": "spatial-queue-finite-response",
+   "physical_gridlock_cycles": 0,
+   "reservation_examples": [],
+   "t": 86400.0
+  },
+  "upstream_cells_watched": 9,
+  "upstream_cells_ever_full": 0,
+  "spillback_onset_s": null,
+  "first_full_by_hop": {},
+  "max_distance_full_m": 0.0,
+  "recovery_last_cell_s_after_removal": null,
+  "recovered_cells": [
+   0,
+   0
+  ],
+  "bottleneck_cell": 776,
+  "bottleneck_peak_atoms": 14.0,
+  "bottleneck_peak_ready_atoms": 1.0
+ },
+ "allday_dt10_kw": {
+  "left_on_road_24h": 0,
+  "pending_24h": 0,
+  "completed": [
+   57096,
+   394,
+   24
+  ],
+  "offered": [
+   57096,
+   394,
+   24
+  ],
+  "added_wait_veh_s": 2193829.5926408735,
+  "outward_mean_s": [
+   658.1215718483229,
+   685.7019440749754
+  ],
+  "outward_max_s": [
+   1676.0035759684324,
+   4937.641420159132
+  ],
+  "stuck_census_end": {
+   "admission": "whole-footprint",
+   "cells_in_physical_cycles": 0,
+   "cycles": [],
+   "heads_claimed_in_service": 0,
+   "heads_partly_served_unclaimed": 0,
+   "heads_waiting_physical": 0,
+   "heads_waiting_reservation": 0,
+   "held_total_m": 0.0,
+   "law": "kinematic-wave-holes-finite-response",
+   "physical_gridlock_cycles": 0,
+   "reservation_examples": [],
+   "t": 86400.0
+  },
+  "upstream_cells_watched": 9,
+  "upstream_cells_ever_full": 0,
+  "spillback_onset_s": null,
+  "first_full_by_hop": {},
+  "max_distance_full_m": 0.0,
+  "bottleneck_cell": 776,
+  "bottleneck_peak_atoms": 3.0,
+  "bottleneck_peak_ready_atoms": 2.0
+ },
+ "peak_dt10_kw": {
+  "left_on_road_24h": 0,
+  "pending_24h": 0,
+  "completed": [
+   57096,
+   394,
+   24
+  ],
+  "offered": [
+   57096,
+   394,
+   24
+  ],
+  "added_wait_veh_s": 764122.833676337,
+  "outward_mean_s": [
+   658.1215718483229,
+   684.8900230528435
+  ],
+  "outward_max_s": [
+   1676.0035759684324,
+   4843.438848631784
+  ],
+  "stuck_census_end": {
+   "admission": "whole-footprint",
+   "cells_in_physical_cycles": 0,
+   "cycles": [],
+   "heads_claimed_in_service": 0,
+   "heads_partly_served_unclaimed": 0,
+   "heads_waiting_physical": 0,
+   "heads_waiting_reservation": 0,
+   "held_total_m": 0.0,
+   "law": "kinematic-wave-holes-finite-response",
+   "physical_gridlock_cycles": 0,
+   "reservation_examples": [],
+   "t": 86400.0
+  },
+  "upstream_cells_watched": 9,
+  "upstream_cells_ever_full": 0,
+  "spillback_onset_s": null,
+  "first_full_by_hop": {},
+  "max_distance_full_m": 0.0,
+  "recovery_last_cell_s_after_removal": null,
+  "recovered_cells": [
+   0,
+   0
+  ],
+  "bottleneck_cell": 776,
+  "bottleneck_peak_atoms": 14.0,
+  "bottleneck_peak_ready_atoms": 1.0
+ },
+ "allday_dt10_pq": {
+  "left_on_road_24h": 0,
+  "pending_24h": 0,
+  "completed": [
+   57096,
+   394,
+   24
+  ],
+  "offered": [
+   57096,
+   394,
+   24
+  ],
+  "added_wait_veh_s": 2193829.5926408735,
+  "outward_mean_s": [
+   658.1215718483229,
+   685.7019440749754
+  ],
+  "outward_max_s": [
+   1676.0035759684324,
+   4937.641420159132
+  ],
+  "stuck_census_end": {
+   "admission": "whole-footprint",
+   "cells_in_physical_cycles": 0,
+   "cycles": [],
+   "heads_claimed_in_service": 0,
+   "heads_partly_served_unclaimed": 0,
+   "heads_waiting_physical": 0,
+   "heads_waiting_reservation": 0,
+   "held_total_m": 0.0,
+   "law": "point-queue-finite-response",
+   "physical_gridlock_cycles": 0,
+   "reservation_examples": [],
+   "t": 86400.0
+  },
+  "upstream_cells_watched": 9,
+  "upstream_cells_ever_full": 0,
+  "spillback_onset_s": null,
+  "first_full_by_hop": {},
+  "max_distance_full_m": 0.0,
+  "bottleneck_cell": 776,
+  "bottleneck_peak_atoms": 3.0,
+  "bottleneck_peak_ready_atoms": 2.0
+ },
+ "peak_dt10_pq": {
+  "left_on_road_24h": 0,
+  "pending_24h": 0,
+  "completed": [
+   57096,
+   394,
+   24
+  ],
+  "offered": [
+   57096,
+   394,
+   24
+  ],
+  "added_wait_veh_s": 764122.833676337,
+  "outward_mean_s": [
+   658.1215718483229,
+   684.8900230528435
+  ],
+  "outward_max_s": [
+   1676.0035759684324,
+   4843.438848631784
+  ],
+  "stuck_census_end": {
+   "admission": "whole-footprint",
+   "cells_in_physical_cycles": 0,
+   "cycles": [],
+   "heads_claimed_in_service": 0,
+   "heads_partly_served_unclaimed": 0,
+   "heads_waiting_physical": 0,
+   "heads_waiting_reservation": 0,
+   "held_total_m": 0.0,
+   "law": "point-queue-finite-response",
+   "physical_gridlock_cycles": 0,
+   "reservation_examples": [],
+   "t": 86400.0
+  },
+  "upstream_cells_watched": 9,
+  "upstream_cells_ever_full": 0,
+  "spillback_onset_s": null,
+  "first_full_by_hop": {},
+  "max_distance_full_m": 0.0,
+  "recovery_last_cell_s_after_removal": null,
+  "recovered_cells": [
+   0,
+   0
+  ],
+  "bottleneck_cell": 776,
+  "bottleneck_peak_atoms": 14.0,
+  "bottleneck_peak_ready_atoms": 1.0
+ }
+}

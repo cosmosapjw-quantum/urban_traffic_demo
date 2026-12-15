@@ -1,0 +1,140 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "C04",
+  "title": "사건 최적화",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "10b7ecadc87c0f1507d65b336405231f5a3b534f",
+  "upstream_receipts": {
+    "C03": {
+      "path": "results/q10_release_recovery/C03/1/counts.json",
+      "sha256": "946ec6fb2f5f152c97bbdf8d69849f1dd149fc5dcd80c2e854e3d04d20bfea93"
+    }
+  },
+  "implementation": {
+    "unified_predicate": "V1Road::qim_strict_elision_eligible + V1Road::qim_no_sink_decision_dt in crates/metroflow-rust/src/v1_qim_road.rs",
+    "engine_callsite": "crates/metroflow-rust/src/v1_qim_engine.rs::advance_event_clock (direct seg_dt = next - t; unified decision & observer update)",
+    "observer_counters": "crates/metroflow-rust/src/v1_event_fast.rs::Work::{strict_candidates, strict_holds, strict_extra_elisions, missed_sink_events}",
+    "audit_module": "crates/metroflow-rust/src/q10_event_skip.rs",
+    "tests": "crates/metroflow-rust/tests/q10_event_skip.rs",
+    "r06_soundness_hardening": [
+      "Forbids elision (strict_holds=false) whenever any R06 premise fails (!clock_events, !clock_anchors, V03Bulk, non-WholeFootprint, dt<=0, non-finite, or s.t+dt==s.t); removes legacy fallback to qim_no_sink_before.",
+      "Direct seg_dt = next - t parameterization matches qim_step_with_scratch end/mid arithmetic bit-for-bit.",
+      "Applies .next_down().max(origin) 1-ULP downward safety margin on both t_free and earliest to prevent IEEE-754 upward rounding past end at high t (e.g. t=86_000 s).",
+      "Tightens receiving-budget early break from 1e-13 to 1e-14 (< qim_step's 1e-13 threshold) and explicitly guards space_ub with waves_causal && dt * wave_speed < groups[j][0].",
+      "Preserves q09_proof_audit.rs untouched (historical Q09 R12 strict_extra_elisions==0 witness kept separate and NOT counted as C04 branch proof)."
+    ]
+  },
+  "q09_r12_root_cause_note": "In Q09 R12 (q09_proof_audit.rs:93-122), all offers were submitted at dt=0.0; weighted source admission admitted only the first non-sink vehicle and set src_debt=1.0, leaving the trailing sink vehicle in pending rather than cells[0].queue, so strict_extra_elisions was identically 0 across all 400 R12 trials.",
+  "verification_results": {
+    "positive_property_suite": {
+      "trials": 2000,
+      "strict_candidates": 2000,
+      "eligible_count": 2000,
+      "strict_holds_gt_500": true,
+      "strict_extra_elisions_gt_200": true,
+      "missed_sink_events": 0,
+      "basic_implies_strict_violations": 0,
+      "qim_check_failures": 0
+    },
+    "negative_premise_and_boundary_suite": {
+      "no_clock_events_rejected": true,
+      "no_clock_events_closed_endpoint_witness": {
+        "t_s": 10000.0,
+        "dt_s": 1.0000000000002,
+        "end_s": 10001.0,
+        "legacy_qim_no_sink_before_returned": true,
+        "actual_sinks_emitted_under_not_clock_events": 1,
+        "c04_strict_decision_eligible": false,
+        "c04_strict_decision_strict_holds": false,
+        "observer_fault_injection_caught_missed_sinks": 1
+      },
+      "no_clock_anchors_rejected": true,
+      "dt_zero_rejected": true,
+      "dt_neg_rejected": true,
+      "dt_nan_rejected": true,
+      "dt_sub_ulp_rejected": true,
+      "v03_bulk_rejected": true,
+      "fractional_v2_rejected": true,
+      "ulp_upward_rounding_guard_t86000_rejected_sink": true
+    },
+    "synthetic_86400s_cli_parity": {
+      "plain_t1_eq_fast_t1_state_and_ledger": true,
+      "fast_t1_eq_fast_t8_state_and_ledger": true,
+      "save_resume_43200s_bit_parity": true,
+      "interval_additivity_all_10_event_work_counters": true,
+      "engine_strict_extra_elisions_positive": true,
+      "engine_missed_sink_events": 0
+    },
+    "flagship_100k_3600s_smoke_parity": {
+      "manifest_sha256": "844fa3b71d2347240312e8d1db6bd01b2ecbdb9548dfb082cbbcc68bd2928b4e",
+      "mid_1800s_state_sha256": "e5f82509b8d64c28933f8d4639b3edb8d1fc46e524ba57d1a22fb269e7469747",
+      "end_3600s_state_sha256": "c2d44a2026a31bd49b6f54018508dd5e3c46d81f2ef79ce39527c01befd7d131",
+      "plain_t1_eq_fast_t1_eq_fast_t8_eq_resume": true,
+      "road_ledger_totals_persons_vehicles_freight_exact_match": true,
+      "plain_t1_wall_s": 4.579368,
+      "fast_t1_wall_s": 4.377204,
+      "fast_t8_wall_s": 3.206411,
+      "fast_t1_peak_rss_bytes": 139759616,
+      "event_work_visits": 2880,
+      "event_work_strict_candidates": 2880,
+      "event_work_strict_holds": 2880,
+      "event_work_missed_sink_events": 0,
+      "full_day_flagship_strict_extra_elisions_recorded_in": "C05"
+    }
+  },
+  "commands": [
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings' cargo test --offline --locked -j3 -p metroflow-rust --test q10_event_skip",
+      "exit_code": 0
+    },
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings' cargo test --offline --locked -j3 -p metroflow-rust --lib -- event_fast qim_no_sink",
+      "exit_code": 0
+    },
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings' cargo test --offline --locked -j3 -p metroflow-control --test q08_event_record --test q08_event_baseline --bin metroflow-event-compare",
+      "exit_code": 0
+    },
+    {
+      "cmd": "cargo build --offline --locked -j3 --release -p metroflow-control -p metroflow-rust --bin metroflow --bin metroflow-qim-run --bin metroflow-perf-crossover --bin metroflow-event-compare",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "q10_event_skip_tests_passed": {
+      "expected": 3,
+      "measured": 3,
+      "unit": "tests",
+      "tolerance": "exact"
+    },
+    "rust_lib_event_fast_tests_passed": {
+      "expected": 6,
+      "measured": 6,
+      "unit": "tests",
+      "tolerance": "exact"
+    },
+    "control_event_compare_regression_tests_passed": {
+      "expected": 9,
+      "measured": 9,
+      "unit": "tests",
+      "tolerance": "exact"
+    },
+    "missed_sink_events": {
+      "expected": 0,
+      "measured": 0,
+      "unit": "events",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "Under !clock_events at t=10000.0, dt=1.0+2e-13 (end=10001.0), legacy qim_no_sink_before(&s, 10001.0) returned true while qim_step emitted 1 sink at now=10001.0; unified qim_no_sink_decision_dt returns eligible=false, strict_holds=false.",
+  "diff_identifier": "C04-strict-event-skip-unification-and-observer",
+  "resources": {
+    "test_wall_s": 75.0,
+    "release_build_wall_s": 145.0,
+    "smoke_peak_rss_bytes": 139759616
+  },
+  "residual_risks": [
+    "Full-day 86,400 s flagship AB-BA-AB parity, 43,200 s save/resume, strict_extra_elisions counts, and strict <600 s / <4 GiB latency verification are executed next in C05 with this exact C04 release binary."
+  ]
+}

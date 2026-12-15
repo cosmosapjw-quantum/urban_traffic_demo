@@ -1,0 +1,37 @@
+pC3_ah 0 slope -0.021 ctrl 183 proj 0 mean resid x1e3 0.0 fill 35 -4.1 raw proj d x1e3 0.0
+pC3_ah 1 slope 0.01 ctrl 184 proj 4 mean resid x1e3 2.78 fill 30 -5.04 raw proj d x1e3 4.88
+pC3_ah 2 slope -0.035 ctrl 183 proj 2 mean resid x1e3 -8.01 fill 33 -2.46 raw proj d x1e3 -10.9
+pC3_ah 3 slope -0.036 ctrl 175 proj 10 mean resid x1e3 -3.03 fill 33 -2.51 raw proj d x1e3 -4.31
+pC3_ah 4 slope -0.037 ctrl 186 proj 10 mean resid x1e3 -1.41 fill 22 0.47 raw proj d x1e3 -3.37
+c3_full_o24 0 slope -0.045 ctrl 154 proj 2 mean resid x1e3 0.73 fill 62 -2.24 raw proj d x1e3 1.12
+c3_full_o24 1 slope -0.012 ctrl 164 proj 0 mean resid x1e3 0.0 fill 54 -4.53 raw proj d x1e3 0.0
+c3_full_o24 2 slope -0.006 ctrl 141 proj 2 mean resid x1e3 -4.97 fill 75 -3.17 raw proj d x1e3 -3.37
+c3_full_o24 3 slope -0.042 ctrl 152 proj 1 mean resid x1e3 3.66 fill 65 -3.71 raw proj d x1e3 3.06
+c3_full_o24 4 slope 0.004 ctrl 151 proj 4 mean resid x1e3 3.69 fill 63 -5.44 raw proj d x1e3 5.63
+pC3_prior_load 0 slope 0.21 ctrl 180 proj 0 mean resid x1e3 0.0 fill 38 -13.73 raw proj d x1e3 0.0
+pC3_prior_load 1 slope -0.017 ctrl 182 proj 4 mean resid x1e3 0.14 fill 32 -2.12 raw proj d x1e3 0.26
+pC3_prior_load 2 slope -0.023 ctrl 185 proj 1 mean resid x1e3 -7.48 fill 32 -4.26 raw proj d x1e3 -8.17
+pC3_prior_load 3 slope -0.02 ctrl 176 proj 7 mean resid x1e3 0.73 fill 35 -4.64 raw proj d x1e3 0.33
+pC3_prior_load 4 slope -0.001 ctrl 179 proj 10 mean resid x1e3 -2.25 fill 29 -5.86 raw proj d x1e3 -1.69
+pC3_ah_bridge 0 slope -0.017 ctrl 189 proj 0 mean resid x1e3 0.0 fill 29 -2.06 raw proj d x1e3 0.0
+pC3_ah_bridge 1 slope -0.018 ctrl 192 proj 4 mean resid x1e3 -5.45 fill 22 -3.05 raw proj d x1e3 -5.95
+pC3_ah_bridge 2 slope -0.024 ctrl 184 proj 7 mean resid x1e3 1.9 fill 27 -1.58 raw proj d x1e3 -0.94
+pC3_ah_bridge 3 slope -0.028 ctrl 185 proj 10 mean resid x1e3 -0.1 fill 23 -6.32 raw proj d x1e3 0.41
+pC3_ah_bridge 4 slope -0.038 ctrl 186 proj 10 mean resid x1e3 0.34 fill 22 -3.9 raw proj d x1e3 -0.6
+pC3_ah_thru10 0 slope -0.002 ctrl 177 proj 1 mean resid x1e3 12.48 fill 40 -4.96 raw proj d x1e3 12.54
+pC3_ah_thru10 1 slope -0.007 ctrl 186 proj 2 mean resid x1e3 -5.13 fill 30 -3.47 raw proj d x1e3 -4.51
+pC3_ah_thru10 2 slope -0.06 ctrl 188 proj 4 mean resid x1e3 3.32 fill 26 0.32 raw proj d x1e3 0.13
+pC3_ah_thru10 3 slope 0.0 ctrl 191 proj 10 mean resid x1e3 -3.53 fill 17 -6.74 raw proj d x1e3 -3.34
+pC3_ah_thru10 4 slope -0.003 ctrl 179 proj 10 mean resid x1e3 2.56 fill 29 -4.18 raw proj d x1e3 2.95
+pC3_ah_thru10_cross2 0 slope -0.018 ctrl 176 proj 1 mean resid x1e3 0.09 fill 41 -3.67 raw proj d x1e3 1.33
+pC3_ah_thru10_cross2 1 slope -0.014 ctrl 179 proj 1 mean resid x1e3 -3.75 fill 38 -5.82 raw proj d x1e3 -6.48
+pC3_ah_thru10_cross2 2 slope 0.015 ctrl 172 proj 2 mean resid x1e3 -6.09 fill 44 -3.36 raw proj d x1e3 -4.8
+pC3_ah_thru10_cross2 3 slope -0.057 ctrl 178 proj 6 mean resid x1e3 5.14 fill 34 -3.8 raw proj d x1e3 3.55
+pC3_ah_thru10_cross2 4 slope 0.014 ctrl 175 proj 5 mean resid x1e3 -7.1 fill 38 -8.1 raw proj d x1e3 -3.99
+pC3_ah_x5 0 slope 0.106 ctrl 4 proj 10 mean resid x1e3 -15.2 fill 204 -7.46 raw proj d x1e3 -4.05
+pC3_ah_x5 1 slope -0.381 ctrl 29 proj 10 mean resid x1e3 3.29 fill 179 -17.1 raw proj d x1e3 -1.35
+pC3_ah_x5 2 slope -0.622 ctrl 40 proj 10 mean resid x1e3 3.23 fill 168 -30.34 raw proj d x1e3 -3.24
+pC3_ah_x5 3 slope -0.417 ctrl 45 proj 10 mean resid x1e3 2.71 fill 163 -20.37 raw proj d x1e3 -0.99
+pC3_ah_x5 4 slope -0.278 ctrl 51 proj 10 mean resid x1e3 3.93 fill 157 -13.9 raw proj d x1e3 1.16
+ALL proj 180 mean residual x1e3 -0.582 se x1e3 0.624
+ALL fill 1969 mean residual x1e3 -10.046 se x1e3 0.361

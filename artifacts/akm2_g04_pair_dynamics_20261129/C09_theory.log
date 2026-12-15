@@ -1,0 +1,14 @@
+artifacts/akm2_g04_pair_dynamics_20261129/R01_DAG.json: OK
+artifacts/akm2_g04_pair_dynamics_20261129/R01_identity.txt: OK
+artifacts/akm2_g04_pair_dynamics_20261129/R01_pins.sha256: OK
+artifacts/akm2_g04_pair_dynamics_20261129/R01_scope.md: OK
+artifacts/akm2_g04_pair_dynamics_20261129/R02_literature.md: OK
+artifacts/akm2_g04_pair_dynamics_20261129/R03_model.md: OK
+artifacts/akm2_g04_pair_dynamics_20261129/R04_hierarchy.md: OK
+artifacts/akm2_g04_pair_dynamics_20261129/R05_invariance.md: OK
+artifacts/akm2_g04_pair_dynamics_20261129/R06_dispersion.md: OK
+artifacts/akm2_g04_pair_dynamics_20261129/R07_oracle.json: OK
+artifacts/akm2_g04_pair_dynamics_20261129/R07_oracle.py: OK
+artifacts/akm2_g04_pair_dynamics_20261129/R08_decision.md: OK
+artifacts/akm2_g04_pair_dynamics_20261129/R09_contract.md: OK
+artifacts/akm2_g04_pair_dynamics_20261129/R10_transition.md: OK

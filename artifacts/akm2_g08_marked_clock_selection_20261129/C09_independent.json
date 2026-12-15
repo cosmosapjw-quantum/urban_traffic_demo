@@ -1,0 +1,29 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "ticks": 604800,
+  "completion_records": 738273,
+  "sample_ledgers": 4956,
+  "old_reference_parity": 72,
+  "clock_updates": 3477600,
+  "clock_sample_checks": 24696,
+  "distance_checks": 328,
+  "censored_distance_refusals": 6,
+  "undrained": [
+    {
+      "arm": "P1Eta8",
+      "config": {
+        "geometry": "Merge",
+        "model": "Exact",
+        "segments": 4,
+        "step_ticks": 8
+      },
+      "released": 96000,
+      "completed": 95720,
+      "remaining": 280
+    }
+  ],
+  "max_sample_increment_difference_units": 0,
+  "independent_active_merge_replays": 1,
+  "independent_active_merge_completion_records": 4310,
+  "scope": "all archived exact marks, sampled clocks and quantile distances, one independent active coarse merge replay; not all trajectories independently generated"
+}

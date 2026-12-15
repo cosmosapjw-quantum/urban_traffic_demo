@@ -1,0 +1,190 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "B00",
+  "title": "권위와 백업",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "aa4c1ee38aa23c29ca962800916294019e3ed1ef",
+  "input_tree": "ee13a6a813429088e050a90ba6e6a565811f5eeb",
+  "q09_reference_commit": "46287c815894a3511b5bf8897d40b0e3c6b4f822",
+  "q09_reference_tree": "8ba3ed53d541173b7480f7dcce23d1a6ab8c6ade",
+  "upstream_receipts": {},
+  "authority": {
+    "remote_url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo.git",
+    "branch": "research/city-generator-v2-20261207",
+    "remote_research_head": "aa4c1ee38aa23c29ca962800916294019e3ed1ef",
+    "remote_main_head": "01c80b432344f94209daaa198bb1eb007839fc7f",
+    "remote_v1_5_0_tag_object": "aefd9ffea3604259f47d0d2cedca5b231deab561",
+    "remote_v1_5_0_peeled_commit": "01c80b432344f94209daaa198bb1eb007839fc7f",
+    "v1_5_0_tag_mutated": false,
+    "ancestor_46287c81_verified": true,
+    "file_sha256": {
+      "AGENTS.md": "b5dc13b8bcd82a26770875d88783347d776e0df78b9951c41fe2bcac01a54780",
+      "docs/qim/PLAN.json": "64da13b08f7a59edb1c1b57e1f5cd916435c9bf7773e42cb350ee99ca0918220",
+      "artifacts/q10_release_recovery_20261214/PLAN_1_5_0.json": "64da13b08f7a59edb1c1b57e1f5cd916435c9bf7773e42cb350ee99ca0918220",
+      "docs/qim/RESEARCH_SSOT_KO.md": "af2def33a4042f9be5cc93da6d673891dbf0e261509387241bdb634c6d6ce18c",
+      "docs/qim/q10_release_recovery_20261214/README.md": "f6b263adf536e1d9911c80b0655d377260008856b875aff26f99481ed078d231",
+      "docs/qim/q10_release_recovery_20261214/DAG.tsv": "3455551df3a90ff9e801e5c54cebec0bba37b21b55cea1fee3babebc8139e969",
+      "docs/qim/q10_release_recovery_20261214/HANDOFF_KO.md": "a132951977dcfdc7a18376b9feedfa5b3beb6ed8a8a05fda9c33d0a9a4ebc0b4",
+      "docs/qim/q10_release_recovery_20261214/check.rs": "63cceec3962a514a133f0410f901dad537b30f69a759744f4eaa4ab3ce06b225",
+      "docs/qim/q10_release_recovery_20261214/reproduce_q09.sh": "78515ab524e08faf055efa42d6139ef6453611f6eb455182fb9867db4a523d93"
+    },
+    "legacy_small_backup_final_receipt_sha256": "f5a5448e113dff52b05f9d84b8dc9251fff1ab714899259852740aaffc6abcc2",
+    "legacy_small_backup_relied_upon_alone": false
+  },
+  "dag_structure_check": {
+    "unit_tests_passed": 6,
+    "unit_tests_failed": 0,
+    "nodes": 27,
+    "edges": 32,
+    "first": "B00",
+    "terminal": "P02",
+    "c02_invalidation_closure": [
+      "C02",
+      "C06",
+      "C07",
+      "C09",
+      "C10",
+      "V01",
+      "V02",
+      "V03",
+      "P01",
+      "P02"
+    ]
+  },
+  "q04_inventory_gap": {
+    "distinction": "historical_q04_unlisted_archive_gap_separate_from_q10_required_inputs",
+    "paths_listed": 1965,
+    "paths_required": 3636,
+    "paths_unlisted": 1671,
+    "unique_listed": 1649,
+    "unique_required": 3059,
+    "unique_unlisted": 1410,
+    "inventory_unique": 16847,
+    "raw_verified": false,
+    "unlisted_sorted_lf_sha256": "0480ae3075241f04333149a27329321d7bfbafd940f5d94502a72a30a15f047f",
+    "q10_required_raw_inputs_present_ratio": "9/9 (100%)"
+  },
+  "backup_verification": {
+    "storage_class": "external_volume_q10_backup_dir",
+    "consolidated_git_bundle": {
+      "relative_name": "metroflow_q10_consolidated.bundle",
+      "bytes": 800809761,
+      "sha256": "caa09d0fc76e187c253535500a74da17b4f085e01904d9145fbdb666f7d0bb7d",
+      "ref_count": 1972,
+      "fsck_objects_checked": 37756,
+      "fsck_strict_passed": true,
+      "bundle_verify_passed": true,
+      "old_bundle_unique_oids_verified": 291,
+      "old_bundle_missing_oids": 0,
+      "independent_clone_head_ok": true,
+      "independent_clone_46287c81_tree_ok": true,
+      "independent_clone_v1_5_0_tag_and_peeled_ok": true,
+      "independent_clone_plan_and_ssot_sha256_ok": true
+    },
+    "raw_archives": {
+      "q09_prod_raw.tar.zst": {
+        "bytes": 154911138,
+        "sha256": "566e514a37005fac5892831211189a36d26e323d843ba2c66124e547f8fe6963",
+        "independent_extract_and_9_file_sha256_ok": true
+      },
+      "q08_replays.tar.zst": {
+        "bytes": 53867415,
+        "sha256": "12422d29aca5040fa04c732aeb6999ef4043bb535c4213f475cace34aed1a477",
+        "independent_extract_files": 269
+      },
+      "q08_runs.sha256": {
+        "sha256": "37bc043c8f75a2c7d0e057cedee6609e517330ce7193a2824923d828a2385497"
+      }
+    },
+    "regeneration_command": "git clone $Q10_BACKUP_DIR/metroflow_q10_consolidated.bundle restore_repo && git -C restore_repo checkout research/city-generator-v2-20261207 && tar --zstd -xf $Q10_BACKUP_DIR/q09_prod_raw.tar.zst -C restore_raw"
+  },
+  "cleanup": {
+    "duplicate_bundle_removed_after_independent_restore_verification": {
+      "relative_name": "q08_event_cost_20261212/metroflow.bundle",
+      "sha256": "5bce423959031fcf2e9cb0b26a34b28a38b92d470081b343876907da8fd562fb",
+      "bytes_removed": 799613538,
+      "superset_verified_before_delete": true,
+      "unique_files_preserved": [
+        "q08_event_cost_20261212/replays.tar.zst",
+        "q08_event_cost_20261212/runs.sha256",
+        "q08_event_cost_20261212/RESTORE.md",
+        "q08_event_cost_20261212/SHA256SUMS",
+        "MetroFlow_research_core.zip",
+        "adaptive_routing_20261205",
+        "presentation_audit_20261206",
+        "q08_queue_research_20261212",
+        "q08_s3_rust_20261212"
+      ],
+      "compact_backup_bytes_before": 1325932381,
+      "compact_backup_bytes_after": 526318843
+    },
+    "cargo_dev_profile_cleaned": {
+      "target_debug_bytes_before": 48364973527,
+      "target_release_preserved": true
+    }
+  },
+  "tools": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "python3": "Python 3.12.3",
+    "git": "git version 2.43.0"
+  },
+  "commands": [
+    {
+      "cmd": "rustc --edition=2021 -D warnings --test docs/qim/q10_release_recovery_20261214/check.rs -o $WORK/check && $WORK/check",
+      "exit_code": 0
+    },
+    {
+      "cmd": "target/release/metroflow-q04-inventory-gap $COMPACT_BACKUP --all-digests",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git bundle create $Q10_BACKUP/metroflow_q10_consolidated.bundle --all && git bundle verify && git fsck --full --strict && git clone + checkout + SHA checks",
+      "exit_code": 0
+    },
+    {
+      "cmd": "tar --zstd -cf $Q10_BACKUP/q09_prod_raw.tar.zst q09_prod.3k0VVuDW && tar --zstd -xf && sha256sum -c (9 files)",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "restore_demo_pass": {
+      "expected": true,
+      "measured": true,
+      "unit": "bool",
+      "tolerance": "exact"
+    },
+    "required_q10_raw_inputs_verified": {
+      "expected": 9,
+      "measured": 9,
+      "unit": "files",
+      "tolerance": "exact"
+    },
+    "old_bundle_missing_oids": {
+      "expected": 0,
+      "measured": 0,
+      "unit": "oids",
+      "tolerance": "exact"
+    },
+    "root_fs_free_kib_after_cleanup": {
+      "expected_min": 20000000,
+      "measured": 58542512,
+      "unit": "KiB",
+      "tolerance": ">= 20 GiB"
+    }
+  },
+  "failure_repro": "If an incomplete bundle omits refs/metroflow-history/* or refs/tags/v1.5.0, old_bundle_missing_oids > 0 or refs/tags/v1.5.0 verify fails immediately.",
+  "diff_identifier": "B00-snapshot-PLAN_1_5_0-and-baseline-receipt",
+  "resources": {
+    "bundle_verify_wall_s": 172.0,
+    "root_fs_avail_before_kib": 10447552,
+    "root_fs_avail_after_kib": 58542512,
+    "ext_volume_avail_tb": 1.4
+  },
+  "residual_risks": [
+    "Historical Q04 archive retains 1,671 unlisted paths (1,410 unique digests) outside Q10 candidate inputs; kept explicitly separated from Q10 9/9 required inputs.",
+    "origin/main remains at 01c80b432344f94209daaa198bb1eb007839fc7f with branch protection requiring PR + status check 'ci gate'; v1.5.0 tag remains untouched at aefd9ffea3604259f47d0d2cedca5b231deab561."
+  ]
+}

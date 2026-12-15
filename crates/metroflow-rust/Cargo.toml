@@ -5,8 +5,260 @@ edition = "2021"
 
 [lib]
 name = "_metroflow_rust"
-crate-type = ["cdylib"]
+crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-pyo3 = { version = "0.23", features = ["extension-module"] }
+csv = { version = "1.4", optional = true }
+pyo3 = { version = "0.23", optional = true }
+metroflow-headless = { path = "../metroflow-headless", optional = true }
 rayon = "1.10"
+smallvec = "1.15.1"
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", features = ["float_roundtrip"], optional = true }
+sha2 = { version = "0.10", optional = true }
+libc = { version = "0.2", optional = true }
+lzma-rust2 = { version = "0.25", default-features = false, features = ["std","xz"], optional = true }
+
+[features]
+# AKM3: native scientific development is the default; PyO3 is explicit legacy compatibility.
+default = ["akm-research"]
+python-extension = ["dep:pyo3", "pyo3/extension-module"]
+native-cli = ["dep:csv", "dep:serde", "dep:serde_json", "dep:sha2", "dep:libc", "dep:lzma-rust2"]
+akm-research = ["native-cli", "dep:metroflow-headless"]
+# Diagnostic instrument only: counting allocator and observe-mode guards.
+budget_trace = []
+
+[[bin]]
+name = "metroflow-native-run"
+path = "src/bin/metroflow-native-run.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-run"
+path = "src/bin/metroflow-qim-run.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-mm-prepare"
+path = "src/bin/metroflow-qim-mm-prepare.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-luti-step"
+path = "src/bin/metroflow-qim-luti-step.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-luti"
+path = "src/bin/metroflow-qim-luti.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-transit-plan"
+path = "src/bin/metroflow-qim-transit-plan.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-frozen-road-audit"
+path = "src/bin/metroflow-frozen-road-audit.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-frozen-prepare"
+path = "src/bin/metroflow-frozen-prepare.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-v03-campaign"
+path = "src/bin/metroflow-v03-campaign.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-feedback-audit"
+path = "src/bin/metroflow-feedback-audit.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-geometry-bench"
+path = "src/bin/metroflow-geometry-bench.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-atlas-generate"
+path = "src/bin/metroflow-atlas-generate.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-morph-city"
+path = "src/bin/metroflow-morph-city.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-regime"
+path = "src/bin/metroflow-qim-regime.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-atlas-parity"
+path = "src/bin/metroflow-atlas-parity.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-next-epoch"
+path = "src/bin/metroflow-next-epoch.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-restored-generate"
+path = "src/bin/metroflow-restored-generate.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-causal-bottleneck"
+path = "src/bin/metroflow-causal-bottleneck.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-zero-alloc-bench"
+path = "src/bin/metroflow-zero-alloc-bench.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-marked-diverge"
+path = "src/bin/metroflow-marked-diverge.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-akm-native"
+path = "src/bin/metroflow-akm-native.rs"
+required-features = ["akm-research"]
+
+[[bin]]
+name = "metroflow-akm-d07"
+path = "src/bin/metroflow-akm-d07.rs"
+required-features = ["akm-research"]
+
+[[bin]]
+name = "metroflow-akm-d08"
+path = "src/bin/metroflow-akm-d08.rs"
+required-features = ["akm-research"]
+
+[[bin]]
+name = "metroflow-native-city"
+path = "src/bin/metroflow-native-city.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-akm-support"
+path = "src/bin/metroflow-akm-support.rs"
+required-features = ["akm-research"]
+
+[[bin]]
+name = "metroflow-akm2-g07"
+path = "src/bin/metroflow-akm2-g07.rs"
+required-features = ["akm-research"]
+
+[[bin]]
+name = "metroflow-akm2-g09"
+path = "src/bin/metroflow-akm2-g09.rs"
+required-features = ["akm-research"]
+
+[[bin]]
+name = "metroflow-akm2-g10"
+path = "src/bin/metroflow-akm2-g10.rs"
+required-features = ["akm-research"]
+
+[[bin]]
+name = "metroflow-calendar-audit"
+path = "src/bin/metroflow-calendar-audit.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-akm3-k08"
+path = "src/bin/metroflow-akm3-k08.rs"
+required-features = ["akm-research"]
+
+[[bin]]
+name = "metroflow-akm4-e4"
+path = "src/bin/metroflow-akm4-e4.rs"
+required-features = ["akm-research"]
+
+[[bin]]
+name = "metroflow-e8-stage-audit"
+path = "src/bin/metroflow-e8-stage-audit.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-access-audit"
+path = "src/bin/metroflow-qim-access-audit.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-feedback-control"
+path = "src/bin/metroflow-qim-feedback-control.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-policy-compare"
+path = "src/bin/metroflow-qim-policy-compare.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-trip-report"
+path = "src/bin/metroflow-qim-trip-report.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-luti-report"
+path = "src/bin/metroflow-qim-luti-report.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-mode-next"
+path = "src/bin/metroflow-qim-mode-next.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-work-balance"
+path = "src/bin/metroflow-qim-work-balance.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-qim-economy"
+path = "src/bin/metroflow-qim-economy.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-adaptive-refine-input"
+path = "src/bin/metroflow-adaptive-refine-input.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-adaptive-query-bench"
+path = "src/bin/metroflow-adaptive-query-bench.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-adaptive-slow"
+path = "src/bin/metroflow-adaptive-slow.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-q08-matrix"
+path = "src/bin/metroflow-q08-matrix.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-proof-audit"
+path = "src/bin/metroflow-proof-audit.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-luti-fine"
+path = "src/bin/metroflow-luti-fine.rs"
+required-features = ["native-cli"]
+
+[[bin]]
+name = "metroflow-q09-proof-audit"
+path = "src/bin/metroflow-q09-proof-audit.rs"
+required-features = ["native-cli"]

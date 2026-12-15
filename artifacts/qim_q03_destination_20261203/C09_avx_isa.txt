@@ -1,0 +1,9 @@
+00000000000e7620 <metroflow_qim_mode_next::destination::blend_avx>:
+   e7690:	c5 3d 5e c5          	vdivpd %ymm5,%ymm8,%ymm8
+   e7694:	c5 3d 59 c4          	vmulpd %ymm4,%ymm8,%ymm8
+   e7698:	c5 c5 59 fe          	vmulpd %ymm6,%ymm7,%ymm7
+   e769c:	c5 bd 58 ff          	vaddpd %ymm7,%ymm8,%ymm7
+   e775d:	c5 c5 5e fb          	vdivpd %ymm3,%ymm7,%ymm7
+   e7767:	c5 ed 59 f7          	vmulpd %ymm7,%ymm2,%ymm6
+   e776b:	c5 d5 59 ec          	vmulpd %ymm4,%ymm5,%ymm5
+   e776f:	c5 d5 58 ee          	vaddpd %ymm6,%ymm5,%ymm5

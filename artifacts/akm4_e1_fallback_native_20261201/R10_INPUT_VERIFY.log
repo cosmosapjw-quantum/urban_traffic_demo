@@ -1,0 +1,9 @@
+crates/metroflow-headless/src/akm4_footprint/midpoint.rs: OK
+crates/metroflow-headless/src/akm4_footprint/midpoint/affine.rs: OK
+artifacts/akm4_e1_affine_flow_20261201/C07_MATRIX.json.gz: OK
+artifacts/akm3_k06_timetable_20261129/C09_independent.py: OK
+artifacts/akm3_k06_timetable_20261129/C09_independent.json: OK
+artifacts/akm2_g06_service_certificate_20261129/valley-original.manifest.json: OK
+artifacts/akm2_g06_service_certificate_20261129/C07_service.json: OK
+artifacts/akm3_k05_owner_checkpoint_20261129/C07_matrix.json: OK
+artifacts/akm3_k06_timetable_20261129/C07_matrix.json: OK

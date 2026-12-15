@@ -1,0 +1,72 @@
+{
+  "schema": "akm4-e1-strict-response-v0",
+  "release_accepted": false,
+  "cases": [
+    {
+      "case": "merge",
+      "arms": 13,
+      "statuses": [
+        {
+          "status": "executed",
+          "count": 13
+        }
+      ],
+      "failed": []
+    },
+    {
+      "case": "diverge",
+      "arms": 13,
+      "statuses": [
+        {
+          "status": "executed",
+          "count": 13
+        }
+      ],
+      "failed": []
+    },
+    {
+      "case": "mixed",
+      "arms": 13,
+      "statuses": [
+        {
+          "status": "executed",
+          "count": 13
+        }
+      ],
+      "failed": []
+    },
+    {
+      "case": "reopening",
+      "arms": 13,
+      "statuses": [
+        {
+          "status": "executed",
+          "count": 13
+        }
+      ],
+      "failed": []
+    },
+    {
+      "case": "blocked",
+      "arms": 13,
+      "statuses": [
+        {
+          "status": "executed",
+          "count": 13
+        }
+      ],
+      "failed": []
+    },
+    {
+      "case": "closed",
+      "arms": 13,
+      "statuses": [
+        {
+          "status": "executed",
+          "count": 13
+        }
+      ],
+      "failed": []
+    }
+  ]
+}

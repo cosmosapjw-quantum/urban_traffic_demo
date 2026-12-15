@@ -1,0 +1,12 @@
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_q05_replay_20261205/crates/metroflow-control)
+    Finished `release` profile [optimized] target(s) in 3.90s
+     Running tests/qim_replay.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/release/deps/qim_replay-2510f169dd8dcef8)
+
+running 4 tests
+test preserves_peak_and_native_ledger ... ok
+test empty_and_single_sample_boundaries ... ok
+test rejects_invalid_time_digest_and_duplicate_fields ... ok
+test rejects_schema_nonintegral_and_missing_grid ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

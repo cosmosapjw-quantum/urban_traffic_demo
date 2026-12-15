@@ -1,0 +1,229 @@
+{
+  "schema": "metroflow_q10_release_gate_v1",
+  "version": "1.5.1",
+  "production_release_status": "APPROVED",
+  "release_accepted": true,
+  "prior_plan": "artifacts/q10_release_recovery_20261214/PLAN_1_5_0.json",
+  "prior_plan_sha256": "64da13b08f7a59edb1c1b57e1f5cd916435c9bf7773e42cb350ee99ca0918220",
+  "verification_contract": "artifacts/q10_release_recovery_20261214/Q10_VERIFICATION_CONTRACT.json",
+  "verification_contract_sha256": "e97dfe8411593312357a895d5abb0c1a318b26851187320a57875e9f896eb15d",
+  "protected_pins": {
+    "q09_gate_rs_sha256": "a9b607b04107460d70d663acd35ad97d1abcf3b71070843e2cdd3d46f066c82c",
+    "atlas_fabric_rs_sha256": "82513ff8393b8037084da21f2007b2e2a4dc7fc492d40aefe179e10fc0266f18",
+    "atlas_grow_rs_sha256": "caa5b64695ce1d962a62d4211223cb3d5fd9f0fd0c9ee664fbcf605a79f40453",
+    "q09_theorems_lean_sha256": "48dcef043160d049c36d8dc9fe12797b510e5d32903d660589f7337242b14405",
+    "q10_theorems_lean_sha256": "316660f55042ec90de558bfe54937b38344b4fbb8cfe80efb457f0c644fcbed5"
+  },
+  "supported_flags": [
+    "default (kinematic-wave;admit=offer;wait_clock=offer;transfers=live)",
+    "cfl=dyadic",
+    "route_spillback=causal",
+    "transit_row=dedicated",
+    "combined (cfl=dyadic + route_spillback=causal + transit_row=dedicated)"
+  ],
+  "evidence": {
+    "B00": {
+      "path": "results/q10_release_recovery/B00/1/baseline.json",
+      "sha256": "f39318dfb034013a574bf4aa27ef994f86e751fa760d85817b77af3ffe9b1159"
+    },
+    "B01": {
+      "path": "results/q10_release_recovery/B01/1/witness.json",
+      "sha256": "0ce9c7c0732060e3a0a558c2a24e2c09eeae89ee475d1cdf5281e9303d935a80"
+    },
+    "R01": {
+      "path": "results/q10_release_recovery/R01/1/domain.json",
+      "sha256": "7f28fb71af813dd20450ca22aafd77ca56b62f0a02b6c51a92d437505385e29c"
+    },
+    "R02": {
+      "path": "results/q10_release_recovery/R02/1/fifo.json",
+      "sha256": "2c349d416ee20b376062484507d0b634c2d78d78e14b7c7f814f55766b4f728e"
+    },
+    "R03": {
+      "path": "results/q10_release_recovery/R03/1/bounds.json",
+      "sha256": "f2742785636401b04c96bd0549594313df1c2410d062b2df26323d3521a6fa60"
+    },
+    "R04": {
+      "path": "results/q10_release_recovery/R04/1/decision.json",
+      "sha256": "174434b9897033366aac05203bcc48976da4bf1c04b5555473f00ce2f0f840b4"
+    },
+    "R05": {
+      "path": "results/q10_release_recovery/R05/1/rounding.json",
+      "sha256": "dc818b8eb210f90f21d0e9271aea4b1628a9412d9140368b935e9e1c458bb530"
+    },
+    "R06": {
+      "path": "results/q10_release_recovery/R06/1/event.json",
+      "sha256": "f84e7bf531245e459ca424d42f7342404c34880807c5a1968ba46ed32dd6e747"
+    },
+    "R07": {
+      "path": "results/q10_release_recovery/R07/1/budget.json",
+      "sha256": "f37031a81667d8c9503a9d550b361be95f6e18458a14b10378ae401272fedb7d"
+    },
+    "R08": {
+      "path": "results/q10_release_recovery/R08/1/physics.json",
+      "sha256": "848e34196df982139c5c38e9b1bf69de99e4675e698051e8f9bfac9b84924d6d"
+    },
+    "R09": {
+      "path": "results/q10_release_recovery/R09/1/shape.json",
+      "sha256": "d67d5b766c3170b3c2dec58cde9693db511dd311d44507ac608689eb4bf3823e"
+    },
+    "R10": {
+      "path": "results/q10_release_recovery/R10/1/spec.json",
+      "sha256": "5b616871d7af9022dedbf54c89cd016ee7fb3c6f5c1a709c7603867c69d7ddc9"
+    },
+    "C01": {
+      "path": "results/q10_release_recovery/C01/1/oracle.json",
+      "sha256": "7a32c387a852c836f053cb42661c86d2f5069930d792ddc6ba2d1f528fd48041"
+    },
+    "C02": {
+      "path": "results/q10_release_recovery/C02/2/solver.json",
+      "sha256": "5e33113957b93aed996ef290db7fdaa710f83ceb5ff6c1fda6aa7bfe3529c969"
+    },
+    "C03": {
+      "path": "results/q10_release_recovery/C03/1/counts.json",
+      "sha256": "946ec6fb2f5f152c97bbdf8d69849f1dd149fc5dcd80c2e854e3d04d20bfea93"
+    },
+    "C04": {
+      "path": "results/q10_release_recovery/C04/1/skip.json",
+      "sha256": "17a940b6bfc5aa80a28cbb69e19b98bd427d13e0389d3a3c0ec04e4d698b5c34"
+    },
+    "C05_CSV": {
+      "path": "results/q10_release_recovery/C05/3/timing.csv",
+      "sha256": "8e163a8014b924afffb51f287e2c59e4f7115bc73bd908dc1a4cb51a17340f6c"
+    },
+    "C05": {
+      "path": "results/q10_release_recovery/C05/3/timing.json",
+      "sha256": "4033b024dd4d41e12dfc748bb49ff88be84649f847e70174ba77a9aabdcc449b"
+    },
+    "C06": {
+      "path": "results/q10_release_recovery/C06/2/policy.json",
+      "sha256": "8fa6651fdb0012eddeae663ab8bfd3c31d24a6825eb8e3ee467a641c1b6f781c"
+    },
+    "C07": {
+      "path": "results/q10_release_recovery/C07/2/matrix.json",
+      "sha256": "78e97c17ed6ec4f036a0fb42fe216e4108d7aaafbbba456b44756df0cd1be0a6"
+    },
+    "C08": {
+      "path": "results/q10_release_recovery/C08/2/loto.json",
+      "sha256": "7af72bd58b2efeaf45358785a637bc44d5f3f5b11f3863b0f80750a120c64550"
+    },
+    "C09": {
+      "path": "results/q10_release_recovery/C09/2/combined.json",
+      "sha256": "60679515afd82b8dd0d616319ed39a954cc4531d0ff95a2e98761903dcdac3e6"
+    }
+  },
+  "blockers_resolution": {
+    "B01_PLAN_V1_4_0_FAILED": {
+      "owner_node": "C10",
+      "status": "VERIFIED",
+      "verified_tests_count": 10,
+      "summary": "Retained PLAN_1_4.json and PLAN_1_5_0.json verbatim; separated v1.5.1 q10_gate.rs from untouched q09_gate.rs with unapproved CANDIDATE_READY start."
+    },
+    "B02_FOUR_GRID_13_OF_15": {
+      "owner_node": "C07",
+      "status": "VERIFIED",
+      "verified_tests_count": 15,
+      "summary": "15/15 4-city x 4-grid cfl=dyadic refinement pairs verified with 7,440,400 FIFO checks and 0 FIFO/negative/conservation violations."
+    },
+    "B03_Q04_ARCHIVE_MISSING_1671": {
+      "owner_node": "C10",
+      "status": "VERIFIED",
+      "verified_tests_count": 10,
+      "summary": "Repo-self-contained v1.5.1 plan validation runs with zero host paths under HOME=/nonexistent_cleanroom_home."
+    },
+    "B04_MORPHOLOGY_BLK_T1_01": {
+      "owner_node": "C08",
+      "status": "VERIFIED",
+      "verified_tests_count": 4,
+      "summary": "50/50 sweep, 109x2=218 town-clustered LOTO with bound estimands and leakage injection test, and 24h flagship parity verified with immutable v2.0 generators."
+    },
+    "B05_ADAPTIVE_HERD_GRIDLOCK": {
+      "owner_node": "C06",
+      "status": "VERIFIED",
+      "verified_tests_count": 12,
+      "summary": "Certified non-FIFO TDSP engine (C01+C02) and 3-grid routing (C06+C07) verify 0 locked_end, 63,884/63,884 vehicles completed, and honest R04 interval dominance (PROVEN_REDUCTION vs uncontrolled, INCONCLUSIVE vs fixed)."
+    },
+    "B06_FEEDER_MIXED_TRAFFIC_GRIDLOCK": {
+      "owner_node": "C07",
+      "status": "VERIFIED",
+      "verified_tests_count": 10,
+      "summary": "2x2 service factorial plus mandatory R08 dedicated_closed ablation verify 30,020/30,020 (100%) transit completion on dedicated ROW (coarse/fine + 43,200s restart with resume metadata) while preserving failed mixed_closure control."
+    },
+    "B07_FORMAL_PROOFS_0_OF_5": {
+      "owner_node": "C04",
+      "status": "VERIFIED",
+      "verified_tests_count": 40,
+      "summary": "19 Q09 + 21 Q10 = 40 Lean 4.36.0 theorems (0 sorry, standard axioms only), unified exact dyadic systematic (C03), and verified strict event elision with active positive branch and ULP guard (C04)."
+    },
+    "B08_PERF_600S_TARGET_FINE": {
+      "owner_node": "C05",
+      "status": "VERIFIED",
+      "verified_tests_count": 12,
+      "summary": "Independent raw-row re-aggregation verifies 1-thread NVMe AB-BA-AB fast medians under rustc 1.100.1 (273.081 s coarse, 323.091 s fine, max 325.121 s < 600 s, max RSS 161.4 MiB < 4 GiB), uncensored_trips=28613, and 100% bit-identical 86,400 s state parity."
+    },
+    "B09_PUBLIC_PACKAGING_UGD4": {
+      "owner_node": "C09",
+      "status": "VERIFIED",
+      "verified_tests_count": 47,
+      "summary": "Combined cfl=dyadic + route_spillback=causal + transit_row=dedicated integration verified end-to-end with spatial folding, LUTI next-demand coupling, and isolated python3 -S frontend."
+    }
+  },
+  "b01_witnesses_resolution": {
+    "W1_NON_FIFO_WARDROP": {
+      "owner_node": "C02",
+      "status": "VERIFIED",
+      "verified_tests_count": 12,
+      "summary": "Exact rational oracle (C01) and non-FIFO certified TDSP solver (C02) eliminate single-label non-FIFO optimality claims and enforce R04 interval dominance (C06).",
+      "contract_witness_id": "W1_NON_FIFO_TDSP_AND_FALSE_EXACT"
+    },
+    "W2_SYSTEMATIC_ROUNDING_OVERFLOW": {
+      "owner_node": "C03",
+      "status": "VERIFIED",
+      "verified_tests_count": 5,
+      "summary": "Unified exact 1152-bit dyadic accumulator fixes 0.5-1ULP -> [0] and eliminates u32::MAX saturation across engine, calendar, and converge.",
+      "contract_witness_id": "W2_SYSTEMATIC_ROUNDING_AND_U32_SATURATION"
+    },
+    "W3_R12_STRICT_ELISION_GAP": {
+      "owner_node": "C04",
+      "status": "VERIFIED",
+      "verified_tests_count": 3,
+      "summary": "Unified strict elision predicate with 1-ULP guard, closed-endpoint !clock_events protection, and verified positive strict_extra_elisions (125,331/139,580 on flagship, 0 missed sinks).",
+      "contract_witness_id": "W3_STRICT_NO_SINK_CLOSED_ENDPOINT_AND_ZERO_ELISIONS"
+    },
+    "W4_RESEALED_PERF_CSV": {
+      "owner_node": "C05",
+      "status": "VERIFIED",
+      "verified_tests_count": 12,
+      "summary": "Independent Rust raw CSV re-aggregator rejects resealed 920.534734 s rows, duplicates, NaNs, boundary equality, and mismatched summaries even with updated SHA-256.",
+      "contract_witness_id": "W4_RESEALED_920S_TIMING_CSV_AND_RAW_REAGGREGATION"
+    },
+    "W5_N07_ESTIMAND_MISLABEL": {
+      "owner_node": "C08",
+      "status": "VERIFIED",
+      "verified_tests_count": 4,
+      "summary": "BoundMorphEstimand enforces estimand_id == ci95_estimand_id, separating gridiron barycentre elongation 1.1723 from both R09 10,000-draw seed-20261214 geometric-mean ratio 0.6319 CI95 [0.5239, 0.7847] and retained Q09 arithmetic ratio 0.6406 CI95 [0.5440, 0.7683].",
+      "contract_witness_id": "W5_MORPHOLOGY_CI95_MISLABELING_AND_LOTO_LEAKAGE"
+    }
+  },
+  "release_manifest": {
+    "path": "artifacts/q10_release_recovery_20261214/Q10_RELEASE_MANIFEST.json",
+    "sha256": "7ff9c072b8cc96ddf210e1c985db4617131b0fbd753c23e146aab3b90d0c7fb1"
+  },
+  "approval_evidence": {
+    "C10": {
+      "path": "results/q10_release_recovery/C10/2/gate.json",
+      "sha256": "e721217ad9d44a0fff0735e6f924f1d58f5203c793c8d80b0044f3a154fa82d1"
+    },
+    "V01": {
+      "path": "results/q10_release_recovery/V01/3/cleanroom.json",
+      "sha256": "d5c2ce80cdb7deb0401b3704f9c93e9641e5be85ddc98f61eb0411e628ed030e"
+    },
+    "V02": {
+      "path": "results/q10_release_recovery/V02/2/audit.json",
+      "sha256": "05ef6336fe72c44830250f2d393241255538ff7e11af015ba1f3091aaebdf044"
+    },
+    "V03": {
+      "path": "results/q10_release_recovery/V03/1/candidate.json",
+      "sha256": "52c9017b2dec8e7d540d89b4e0ede498d7fae73978bad4114680dba389582261"
+    }
+  }
+}

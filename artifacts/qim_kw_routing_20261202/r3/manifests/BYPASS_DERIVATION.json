@@ -1,0 +1,174 @@
+[
+ {
+  "variant": "bypass",
+  "dt": 10.0,
+  "source": "/home/cosmosapjw/metroflow_qim_routing_20261202/artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json",
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bypass.dt10.json",
+  "output_sha256": "014b48aacfa8753eeaf790fffd93e165d3d51b08ecd9fa1b5b0b98b281b687f7",
+  "bypass_link": "s:g10:22>g10:24|0",
+  "bypass_cell": 1586,
+  "group_row": [
+   284.21660574057387,
+   7.966451325012115,
+   0.45,
+   0.45,
+   284.21660574057387,
+   1.0
+  ],
+  "free_time_s": 35.67668892273583,
+  "arterial_free_time_s": 18.35031598874,
+  "turns_in": [
+   "b:g10:20>g10:22|0",
+   "s:g10:22>g11:22|1",
+   "s:g10:22>g9:22|1"
+  ],
+  "turns_out": [
+   "s:g10:24>g10:25|0",
+   "s:g10:24>g11:24|0",
+   "s:g10:24>g9:24|0"
+  ],
+  "incoming_node_list": 10,
+  "changed_fields": [
+   "link_ids",
+   "groups",
+   "signals",
+   "route_arcs",
+   "route_costs",
+   "allowed_turns",
+   "incoming",
+   "identity"
+  ],
+  "old_identity": "b9ae726dc88fce21a5c51ec590a42c83c7dc8c317e97040b791dfdcbcdf9224d",
+  "new_identity": "37f35e4f85bea37b7c4ef53bbe4085cd82b83c6618ef54bf9d02cfe43c447ab3"
+ },
+ {
+  "variant": "bypass",
+  "dt": 5.0,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.dt5.json",
+  "source_sha256": "adf06da234307ab75f83733aea18f05643b7beda20b17213c9015b5df4ff854c",
+  "output": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bypass.dt5.json",
+  "output_sha256": "3ee97cc6b8235b545bdd026ca5a92968c70b0875a8229bd156f9d88f3053a6c7",
+  "bypass_link": "s:g10:22>g10:24|0",
+  "bypass_cell": 1586,
+  "group_row": [
+   284.21660574057387,
+   7.966451325012115,
+   0.45,
+   0.45,
+   284.21660574057387,
+   1.0
+  ],
+  "free_time_s": 35.67668892273583,
+  "arterial_free_time_s": 18.35031598874,
+  "turns_in": [
+   "b:g10:20>g10:22|0",
+   "s:g10:22>g11:22|1",
+   "s:g10:22>g9:22|1"
+  ],
+  "turns_out": [
+   "s:g10:24>g10:25|0",
+   "s:g10:24>g11:24|0",
+   "s:g10:24>g9:24|0"
+  ],
+  "incoming_node_list": 10,
+  "changed_fields": [
+   "link_ids",
+   "groups",
+   "signals",
+   "route_arcs",
+   "route_costs",
+   "allowed_turns",
+   "incoming",
+   "identity"
+  ],
+  "old_identity": "14c85f0e1785e91e2b248c89d99fef7bf140557ffcb6a33f8bababb5439d5ab4",
+  "new_identity": "4d50216b931ee58cd635dc82b406d25ac08b08c297e3da063e6a33205c5b802b"
+ },
+ {
+  "variant": "bottleneck_thru10_bypass",
+  "dt": 10.0,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10.dt10.json",
+  "source_sha256": "f5bf2225c6e27c6e5a1f722ce565d53de47c52202740babc8a3eff21ea8f2738",
+  "output": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10_bypass.dt10.json",
+  "output_sha256": "bc233606d68db482e74ab03f63542e590616fec475c16dbbf37565701b1e4b9a",
+  "bypass_link": "s:g10:22>g10:24|0",
+  "bypass_cell": 1586,
+  "group_row": [
+   284.21660574057387,
+   7.966451325012115,
+   0.45,
+   0.45,
+   284.21660574057387,
+   1.0
+  ],
+  "free_time_s": 35.67668892273583,
+  "arterial_free_time_s": 18.35031598874,
+  "turns_in": [
+   "b:g10:20>g10:22|0",
+   "s:g10:22>g11:22|1",
+   "s:g10:22>g9:22|1"
+  ],
+  "turns_out": [
+   "s:g10:24>g10:25|0",
+   "s:g10:24>g11:24|0",
+   "s:g10:24>g9:24|0"
+  ],
+  "incoming_node_list": 10,
+  "changed_fields": [
+   "link_ids",
+   "groups",
+   "signals",
+   "route_arcs",
+   "route_costs",
+   "allowed_turns",
+   "incoming",
+   "identity"
+  ],
+  "old_identity": "486a102532e354a18d99d24ffceae6457f66649e42e32177fed98ccefef206e8",
+  "new_identity": "6d9438b9e0b05ecd1b4e9abb856eba5883a292a3c87d55da550bb2248fad4c82"
+ },
+ {
+  "variant": "bottleneck_thru10_bypass",
+  "dt": 5.0,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10.dt5.json",
+  "source_sha256": "373327e481fb2193c767f1fd237bcfcc6fc7fb86a34406c3925c46fcd0fe863e",
+  "output": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10_bypass.dt5.json",
+  "output_sha256": "df8ae1bc94096a08a9dcd71d0f7ba4df8132c07d36ac23c37449d7593b8f80ab",
+  "bypass_link": "s:g10:22>g10:24|0",
+  "bypass_cell": 1586,
+  "group_row": [
+   284.21660574057387,
+   7.966451325012115,
+   0.45,
+   0.45,
+   284.21660574057387,
+   1.0
+  ],
+  "free_time_s": 35.67668892273583,
+  "arterial_free_time_s": 18.35031598874,
+  "turns_in": [
+   "b:g10:20>g10:22|0",
+   "s:g10:22>g11:22|1",
+   "s:g10:22>g9:22|1"
+  ],
+  "turns_out": [
+   "s:g10:24>g10:25|0",
+   "s:g10:24>g11:24|0",
+   "s:g10:24>g9:24|0"
+  ],
+  "incoming_node_list": 10,
+  "changed_fields": [
+   "link_ids",
+   "groups",
+   "signals",
+   "route_arcs",
+   "route_costs",
+   "allowed_turns",
+   "incoming",
+   "identity"
+  ],
+  "old_identity": "5f44227b7663dd4899bf314b1ee81e4cf7008a697a548937d34d9dfff47d3b9a",
+  "new_identity": "cfb038818ad35e0cc0f36c3fad26ebc47b421d7ebd3a77de8c04514d345f514f"
+ }
+]

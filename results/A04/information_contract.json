@@ -1,0 +1,29 @@
+{
+  "model": "metroflow-trip-information/v1",
+  "carrier": "vehicle trip, initialized at physical entry, absorbed at trip end",
+  "readout": "causal piecewise held activity and route propensity; no empirical driver-state identification",
+  "semantics": {
+    "source": "one report for (profile,cell,epoch), source=epoch*refresh_s, release=source+latency_s; no early, retroactive, duplicate or reversed source",
+    "prior": "free-time per declared suffix leg until the first report, then last released traversal per profile+cell",
+    "announcements": "static prior and previously published schedule can enter the external route predictor; the sparse report kernel carries realized cell traversals only",
+    "support": "only matching profile and a cell in the live suffix updates that trip; snapshots are shared, route and offset per trip",
+    "order": "finish prior driver to release/entry/commit time then change driver. Queue due reports before context. Producer supplies all same-tick reports before a decision. Tie order epoch/profile/cell.",
+    "driver": "r=max(T_known-T_free,0)/max(T_free,1 second), u=r/(1+r); suffix costs aggregate static free-time and released per-cell travel times; clinical/behavioral calibration not attempted",
+    "truth_boundary": "realized durations belong to physical source/deposit at source time; routing forward predictor is an estimate; only release makes observation public",
+    "forgetting": "last released sample per profile+cell and exponentially discounted held-input history; no inherited trip memory",
+    "activity": "a(t)=a0+(u-a0)*(-expm1(-dt/tau)); tau>0 finite. Instant uses current u; Frozen retains initial a0=0. Pure activity reads do not re-round the stored trajectory.",
+    "external_adapter": "on_context supplies an already causal suffix prediction. The caller owns all input-changing release and route callbacks. bind_suffix instead registers automatic updates.",
+    "bounds": "For H distinct profile-cell channels, refresh R>0, latency L>=0, at most H*(floor(L/R)+1) queued reports plus H released values. Trip columns use O(N_begun), tombstones included. Route library uses sum of interned path lengths. The reference scans live suffixes per due report. Production performance requires explicit measurement."
+  },
+  "result": "VERIFIED_SCOPED for causal information component",
+  "evidence": [
+    "adaptive_internal_unreleased_support_and_fixed_driver",
+    "adaptive_internal_all_driver_changing_events_have_left_trace",
+    "adaptive_internal_limit_frozen_and_bad_messages",
+    "adaptive_restart_pending_message_proposal_and_identity",
+    "adaptive_restart_all_attempts_and_no_observer_roundoff"
+  ],
+  "numeric_witness": "Two reports with source 0 and release 60 s predict 400 vs 100 s on the same 100-s free leg. Activities equal exactly through 60 s. At 180 s they are 0.75*(1-exp(-1)) vs 0 within 2e-16.",
+  "declaration": "Posterior sufficiency is unresolved. A07/A08 own integration and whole-model replay.",
+  "results": "results/A04/rust_information_tests.log"
+}

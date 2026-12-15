@@ -1,0 +1,14 @@
+{
+  "schema": "metroflow-c08-active-incomplete-campaign-refusal-v1",
+  "validator_sha256": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5",
+  "campaign": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2",
+  "positive_prefix": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/prefix_audit_v2/long_valley_n8.json",
+  "positive_prefix_sha256": "05eff14fa4fa5c81156b9ea19514db632b525befeb9e4f54bbea04b5929c3018",
+  "complete_consumer_exit": 1,
+  "exact_error": "complete all-epoch trajectory audit: partial epoch retained; use explicit resume into a fresh directory",
+  "scope": "expected refusal of an actually active incomplete campaign; not a mutant of a completed positive control, not a model failure, no resume action taken",
+  "new_physical_processes": 0,
+  "full_q04_completion": false,
+  "replay_scope": "Chronological observation of the live incomplete campaign. The evolving in-progress tree was not snapshotted. Completed prefix8 and exact validator/error/logs remain retained; this is not a fully frozen mutated-final control.",
+  "counts_as_completed_positive_control_mutation": false
+}

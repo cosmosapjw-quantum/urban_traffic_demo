@@ -1,0 +1,115 @@
+{
+  "schema": "q04-reviewed-delivery-admin-source-v1",
+  "actual_backup_restore_or_seal_claim": false,
+  "scope": "administrative source and completed focused verification only",
+  "files": [
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/closeout_preparation_c08/final_seal.py",
+      "copy": "final_seal.py",
+      "sha256": "bc46ffdd1dc5ba309d5fd75bf14105c5c0dbd0211fa6d23c1ae1e89d9d696435",
+      "bytes": 37283
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/closeout_preparation_c08/test_final_seal.py",
+      "copy": "test_final_seal.py",
+      "sha256": "0b1e4023a4e215937d5aa5f193ac4e9a9205a1af9d3ec472138d400fef173f29",
+      "bytes": 11610
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/closeout_preparation_c08/FINAL_SEAL_GUIDE.md",
+      "copy": "FINAL_SEAL_GUIDE.md",
+      "sha256": "5529243b7bf859b1de5adebf8e4b736f3bf9304d0234261f1fcc5657ac7da484",
+      "bytes": 9426
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/closeout_preparation_c08/final_seal_checks.json",
+      "copy": "final_seal_checks.json",
+      "sha256": "8d7ea69865b38c43e7884521731f5eab6f2f0ecd90e48ea1f61b640ac61ab071",
+      "bytes": 3847
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_review/FINAL_SEAL_INTEGRATION_REVIEW.md",
+      "copy": "FINAL_SEAL_INTEGRATION_REVIEW.md",
+      "sha256": "1fd9837c1e765c21a38740cec2af4cc5437348d774c78f6d253cad5038a7dea5",
+      "bytes": 13815
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_review/FINAL_SEAL_STORAGE_SNAPSHOT.json",
+      "copy": "FINAL_SEAL_STORAGE_SNAPSHOT.json",
+      "sha256": "46878a263d5fe7c971a7110091985467590ab1302e2591d0b60bf489b1628818",
+      "bytes": 2635
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/PLAN.md",
+      "copy": "backup_plan/PLAN.md",
+      "sha256": "84bf97911646c437b7cfb41eda266cc45a4844f139d272162f81533e1d6af6cb",
+      "bytes": 15281
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/source_chain.py",
+      "copy": "backup_plan/source_chain.py",
+      "sha256": "822c03db15b67d39f86a3f746961be91b216c44f23ec24acd72735cbd6eeba40",
+      "bytes": 9866
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/raw_chain.py",
+      "copy": "backup_plan/raw_chain.py",
+      "sha256": "33617c26c42706a51ac71fa80b6abee8598720b8c2a50561245005f6b5077d5f",
+      "bytes": 7701
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/manifest.py",
+      "copy": "backup_plan/manifest.py",
+      "sha256": "6d69d40ef2a40b0b6652feec2cae92ccf6feb8aa727882048463fd7f4ef698fc",
+      "bytes": 3950
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/run_phase.sh",
+      "copy": "backup_plan/run_phase.sh",
+      "sha256": "99e58f1d0b5169d9b8a02e005373ae07ec025b2962631532d73702a40565bc51",
+      "bytes": 1365
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/copy_consumed_inputs.py",
+      "copy": "backup_plan/copy_consumed_inputs.py",
+      "sha256": "d72bdbe83045841e7d143a5dea06bd924d207a47a95218767bd3672f542d4c3a",
+      "bytes": 5459
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/cleanup_candidates.py",
+      "copy": "backup_plan/cleanup_candidates.py",
+      "sha256": "b65879c767cca8443f257226261c9a28d784ec496af39de8260ae2c629f4964e",
+      "bytes": 3234
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/restore_prior_chain.sh",
+      "copy": "backup_plan/restore_prior_chain.sh",
+      "sha256": "f9b2c20e8147c3e6e127ca1bd2d91762e073308fb75dfa89ab287c09e98ceca5",
+      "bytes": 599
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/closure_inputs.json",
+      "copy": "backup_plan/closure_inputs.json",
+      "sha256": "b5b0a81f4918537658972e151599d6ddb9dcc877a2743f4014320559c21eeaed",
+      "bytes": 147566
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/classification.json",
+      "copy": "backup_plan/classification.json",
+      "sha256": "801c07efcbe33151f6c78be690fceca06b64b0738328fef71757e6be30a2ffa0",
+      "bytes": 26689
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/checks.json",
+      "copy": "backup_plan/checks.json",
+      "sha256": "12dff9ab9f75a4d8d4d6b6c1e4a88ec8816750bcb6ca4af63323ef6b98afec04",
+      "bytes": 1743
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/provenance.json",
+      "copy": "backup_plan/provenance.json",
+      "sha256": "7b4f29718c5e68faaf3011b234a9922733896bc9054adaed28d6a1bbcccc0734",
+      "bytes": 8341
+    }
+  ]
+}

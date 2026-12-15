@@ -1,0 +1,4 @@
+
+warning: `metroflow-rust` (lib) generated 126 warnings (run `cargo fix --lib -p metroflow-rust` to apply 14 suggestions)
+   Compiling metroflow-rust v0.1.0 (/home/cosmosapjw/metroflow_qim_work_balance_20261203/crates/metroflow-rust)
+    Finished `release` profile [optimized] target(s) in 1.46s

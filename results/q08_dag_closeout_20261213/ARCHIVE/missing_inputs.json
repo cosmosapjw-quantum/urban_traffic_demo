@@ -1,0 +1,166 @@
+{
+  "consumed_inventory_audit": {
+    "by_root": {
+      "metroflow_q04_entry_closure_20261204": {
+        "paths_listed": 8,
+        "paths_required": 10,
+        "paths_unlisted": 2,
+        "unique_listed": 8,
+        "unique_required": 10,
+        "unique_unlisted": 2
+      },
+      "metroflow_q04_entry_closure_raw_20261204": {
+        "paths_listed": 1822,
+        "paths_required": 3286,
+        "paths_unlisted": 1464,
+        "unique_listed": 1533,
+        "unique_required": 2764,
+        "unique_unlisted": 1231
+      },
+      "metroflow_q04_exchange_raw_20261204": {
+        "paths_listed": 2,
+        "paths_required": 2,
+        "paths_unlisted": 0,
+        "unique_listed": 2,
+        "unique_required": 2,
+        "unique_unlisted": 0
+      },
+      "metroflow_q04_gridrank_raw_20261204": {
+        "paths_listed": 43,
+        "paths_required": 81,
+        "paths_unlisted": 38,
+        "unique_listed": 43,
+        "unique_required": 78,
+        "unique_unlisted": 35
+      },
+      "metroflow_q04_lagged_growth_raw_20261203": {
+        "paths_listed": 22,
+        "paths_required": 45,
+        "paths_unlisted": 23,
+        "unique_listed": 22,
+        "unique_required": 45,
+        "unique_unlisted": 23
+      },
+      "metroflow_q04_native_economy_raw_20261204": {
+        "paths_listed": 0,
+        "paths_required": 1,
+        "paths_unlisted": 1,
+        "unique_listed": 0,
+        "unique_required": 1,
+        "unique_unlisted": 1
+      },
+      "metroflow_q04_nodewait_20261204": {
+        "paths_listed": 10,
+        "paths_required": 10,
+        "paths_unlisted": 0,
+        "unique_listed": 10,
+        "unique_required": 10,
+        "unique_unlisted": 0
+      },
+      "metroflow_q04_nodewait_raw_20261204": {
+        "paths_listed": 58,
+        "paths_required": 201,
+        "paths_unlisted": 143,
+        "unique_listed": 49,
+        "unique_required": 185,
+        "unique_unlisted": 136
+      }
+    },
+    "inputs": {
+      "adaptive": {
+        "sorted_digest_list_sha256": "3584d439da54e9cadbe1ae5243fc6845e7cafa6b6011d6418ac532e5819a2334",
+        "unique_digests": 488
+      },
+      "core_zip": {
+        "sorted_digest_list_sha256": "30af3a92d855d61bf1b55b68db0e2438416f20503d7fba5b35497eb504f01db1",
+        "unique_digests": 15609
+      },
+      "presentation": {
+        "sorted_digest_list_sha256": "7a3675ed22ed2165bb94a4ce916936c97fbe65a2d5390dd5656504d5f3b15de4",
+        "unique_digests": 19
+      },
+      "queue_runs": {
+        "sorted_digest_list_sha256": "568879b3b196f0273682e7bb258a2bca29dcb66821e62b71e91bf53c6d8f4704",
+        "unique_digests": 160
+      },
+      "s3_inputs": {
+        "sorted_digest_list_sha256": "25a510ce5c1177bf6c2238f44e624cbe0e60220ae249fb45435483b3ca479f51",
+        "unique_digests": 5
+      },
+      "s3_runs": {
+        "sorted_digest_list_sha256": "4008d3032c1b5dfc58d07d26b0227456984b2709099f4310fe5053f56810fc1c",
+        "unique_digests": 596
+      }
+    },
+    "inventory_unique_digests": 16847,
+    "listing_vs_verified_bytes_note": "Listing a SHA-256 in backup manifests does NOT verify extracted file payloads or original host path restoration.",
+    "matches_published_q04_gap": true,
+    "raw_payload_bytes_verified": false,
+    "scientific_gate_path": "artifacts/qim_q04_entry_closure_20261204/C09/completion/SCIENTIFIC_GATE.json",
+    "scientific_gate_sha256": "f2b65e6149d8c852cdab5f8e2481e99c9203dbb2b1330ec2d82f416ca1220eca",
+    "total": {
+      "paths_listed": 1965,
+      "paths_required": 3636,
+      "paths_unlisted": 1671,
+      "unique_listed": 1649,
+      "unique_required": 3059,
+      "unique_unlisted": 1410
+    },
+    "unlisted_sample": [
+      "00053620a192f89136c546dc4bb46220e590e1ab26916e0e5c82d3b14cab1bfc",
+      "00086d32e952f05a5e8200fc22988a9d74036dcacc312f529caab069c87f5550",
+      "0039a1285a2e0b47a9f39a187b6e754f40123c8a91abbba99b34ab2380a80a5e",
+      "0057c1ac590faf517cd131d327e9167103d8c53abea471a8b7aff8cf5467bd77",
+      "0079e734ed338cdd4b69f15480f7393c3a44017fa1c4749ca3c831218a2feae1",
+      "00886a407a955bcbb95271b14e21a4d17d4745fa2a2ae95dad4644a9fb3d9334",
+      "00e6a9bc3b60f41422233cbf6cdb5ee2ce6285bad6f353ba229cf263746da1b1",
+      "00e765d2ff7cb93f9dafbc0948d46701f33deb3475f3fceb874816678a8dc493"
+    ],
+    "unlisted_sorted_lf_sha256": "0480ae3075241f04333149a27329321d7bfbafd940f5d94502a72a30a15f047f"
+  },
+  "executables_sha256": {
+    "metroflow": "f465abe13b69abf8e7281327ca48c88d41f61fea63af0ffee220fffbf865105f",
+    "metroflow-q04-inventory-gap": "fb2c0b391d20b00b02dd3ee188cea01e11a394e50440eb276ffcc61b5227cec9"
+  },
+  "full_external_validation": {
+    "command": "metroflow plan validate --root .",
+    "exit_code": 2,
+    "first_missing_member": "artifacts/qim_q04_entry_closure_20261204/C03/C03_binary_receipt.json",
+    "raw_stderr_sha256": "3bd12f4836c4a70ddfc35082dd6b906526e9635bd94bb9d208129c9aff2a44bd",
+    "redacted_stderr": "Q04 external raw archive missing or non-canonical (<HOST_HOME>/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/C03/C03_binary_receipt.json): No such file or directory (os error 2)"
+  },
+  "governance_status": "BLOCKED_ON_UGD_3",
+  "node": "ARCHIVE",
+  "plan_authority": {
+    "acceptance_status": "FAILED",
+    "amended_acceptance_status": "VERIFIED_SCOPED",
+    "path": "docs/qim/PLAN.json",
+    "plan_promoted": false,
+    "release_accepted": false,
+    "sha256": "2281f74952378fdf2e8e0073a0799e1742b69387a6c79836c20f46931c110e0c",
+    "version": "1.4.0"
+  },
+  "repo_internal_validation": {
+    "command": "metroflow plan validate-repo --root .",
+    "exit_code": 0,
+    "result": {
+      "acceptance_status": "FAILED",
+      "amended_acceptance_status": "VERIFIED_SCOPED",
+      "automatic_restart": false,
+      "external_q04_raw_verified": false,
+      "historical_full_days": "0/9",
+      "historical_refinements": "0/3",
+      "next": [],
+      "nodes": 5,
+      "original_v03": "SUPERSEDED_HISTORICAL_BLOCKED",
+      "plan_authority": "docs/qim/PLAN.json",
+      "plan_id": "METROFLOW-QIM-KW-PRIMARY",
+      "release_accepted": false,
+      "scope": "committed_repo_artifacts_only",
+      "status": "REPO_ARTIFACTS_VALIDATED",
+      "version": "1.4.0"
+    }
+  },
+  "schema": "metroflow_q08_archive_missing_inputs_v1",
+  "stop_boundary": "Missing Q04 external raw paths and digests recorded without fabricating payloads or promoting PLAN.json prior to UGD-3."
+}

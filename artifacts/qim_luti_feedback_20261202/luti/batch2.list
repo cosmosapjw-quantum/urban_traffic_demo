@@ -1,0 +1,10 @@
+# policies on the same initial city, demand and growth budget (full adapter, rule C, offer law)
+pC_o24 full_C_original24.json 5 offer
+pC_ah full_C_arterial-high.json 5 offer
+pC_prior_load full_C_prior_load.json 5 offer
+pC_prior_marginal full_C_prior_marginal.json 5 offer
+pC_ah_bridge full_C_ah_bridge.json 5 offer
+pC_ah_thru10 full_C_ah_thru10.json 5 offer_dyn
+pC_ah_thru10_bypass full_C_ah_thru10_bypass.json 5 offer_dyn
+# existing rule A under the strong reference service
+pA_ah full_A_arterial-high.json 5 offer

@@ -1,0 +1,226 @@
+{
+  "schema": "metroflow.g5_port.contract_controls.v1",
+  "pass": true,
+  "tests": 17,
+  "source_input_sha256": "deb175397de92a1c856d31152c70834990beeb99fcfaaeb4d6d80f1b909adf37",
+  "source_input_unchanged": true,
+  "positive_control_provenance": "Archived input with corridor runs restricted to index 1 (already-passing KW); exit-contract test only, never used for archived parity/performance.",
+  "records": [
+    {
+      "name": "missing_argument",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "G5 reference: usage: metroflow-qim-trip-report g5-reference INPUT [OUTPUT]"
+    },
+    {
+      "name": "extra_argument",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference",
+        "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/f3/g5_cases.json",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/extra_argument_report.json",
+        "extra"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "G5 reference: usage: metroflow-qim-trip-report g5-reference INPUT [OUTPUT]"
+    },
+    {
+      "name": "missing_input",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/does_not_exist.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "G5 reference: No such file or directory (os error 2)"
+    },
+    {
+      "name": "malformed_json",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/malformed.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "G5 reference: EOF while parsing a value at line 1 column 12"
+    },
+    {
+      "name": "nonfinite_number",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/nonfinite.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "G5 reference: number out of range at line 1 column 279"
+    },
+    {
+      "name": "missing_field",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/missing_field.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "G5 reference: missing field `links` at line 1 column 2930624"
+    },
+    {
+      "name": "unknown_law",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/unknown_law.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "G5 reference: unsupported G5 law: unknown-road"
+    },
+    {
+      "name": "bad_count_width",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/bad_count_width.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "G5 reference: corridor history requires links+1 exact counts"
+    },
+    {
+      "name": "empty_corridor",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/empty_corridor.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "G5 reference: empty corridor run list"
+    },
+    {
+      "name": "zero_traversal_target",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/zero_traversal_target.json",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/invalid_input_report.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "G5 reference: free traversal speed limit must be finite and positive"
+    },
+    {
+      "name": "bad_merge_width",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/bad_merge_width.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "G5 reference: trailing characters at line 1 column 3414292"
+    },
+    {
+      "name": "existing_output",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference",
+        "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/f3/g5_cases.json",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/existing_output.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "G5 reference: File exists (os error 17)"
+    },
+    {
+      "name": "native_stdout_negative",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference",
+        "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/f3/g5_cases.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "pass": true,
+      "stderr_last_line": ""
+    },
+    {
+      "name": "frontend_negative",
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/cosmosapjw/metroflow_q04_nodewait_20261204/tools/research/qim_g5_reference.py",
+        "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/f3/g5_cases.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "pass": true,
+      "stderr_last_line": ""
+    },
+    {
+      "name": "frontend_extra_argument",
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/cosmosapjw/metroflow_q04_nodewait_20261204/tools/research/qim_g5_reference.py",
+        "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/f3/g5_cases.json",
+        "unused",
+        "extra"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "qim_g5_reference.py: error: unrecognized arguments: extra"
+    },
+    {
+      "name": "frontend_missing_native",
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/cosmosapjw/metroflow_q04_nodewait_20261204/tools/research/qim_g5_reference.py",
+        "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/f3/g5_cases.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "stderr_last_line": "cannot launch metroflow-qim-trip-report: [Errno 2] No such file or directory"
+    },
+    {
+      "name": "positive_exit",
+      "command": [
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/bin/metroflow-qim-trip-report",
+        "g5-reference",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/positive_exit_control.json",
+        "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204/g5_port/controls/positive_exit_report.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "stderr_last_line": ""
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "schema": "metroflow_explicit_python_oracle_v1",
+  "python": "3.12.3",
+  "oracle_path": "/home/cosmosapjw/metroflow_q04_native_economy_20261204/tools/research/oracles/qim_v4_invariants_python312.py",
+  "oracle_sha256": "ee3bb8394773d557ab91e4d96d397bbb0c62bd5e1012fa53ef6c0130bcca6efa",
+  "binary": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/bin_c07/metroflow-qim-trip-report",
+  "binary_sha256": "6dff850c266744a310bca3ccc241ee292b31d1f8c580e67b24ca4c60d42767e5",
+  "datasets": [
+    {
+      "name": "sq",
+      "input_path": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/ref_v4b/cases_v4_whole_sq.json",
+      "input_sha256": "11d70f08fb9f438f6046dc323cd5a779bb42d7f23a445f9f29d2b143ffb83d20",
+      "oracle": {
+        "cases": 48,
+        "events": 12815,
+        "violations": {
+          "storage": 0,
+          "fifo": 0,
+          "approach_capacity": 0,
+          "receive_capacity": 0,
+          "source_causality": 0,
+          "route_order": 0
+        },
+        "worst": {
+          "storage_m": 0.0,
+          "approach_excess_veh": 0.0,
+          "receive_excess_veh": 0.0
+        },
+        "pass": true
+      },
+      "variants": [
+        {
+          "mode": "serial",
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 686,
+              "capacity_streams": 742,
+              "certified_pairs": 641161,
+              "classification_pairs": 74215,
+              "maximum_pairs": 0,
+              "original_window_pairs": 715376,
+              "reference_streams": 56,
+              "signal_segments": 765336,
+              "signalled_streams": 56
+            },
+            "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": false,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 1
+          },
+          "exit": 0,
+          "exact_fields_match": true
+        },
+        {
+          "mode": "parallel",
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 686,
+              "capacity_streams": 742,
+              "certified_pairs": 641161,
+              "classification_pairs": 74215,
+              "maximum_pairs": 0,
+              "original_window_pairs": 715376,
+              "reference_streams": 56,
+              "signal_segments": 765336,
+              "signalled_streams": 56
+            },
+            "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": false,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 4
+          },
+          "exit": 0,
+          "exact_fields_match": true
+        },
+        {
+          "mode": "reference",
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 0,
+              "capacity_streams": 742,
+              "certified_pairs": 0,
+              "classification_pairs": 715376,
+              "maximum_pairs": 0,
+              "original_window_pairs": 715376,
+              "reference_streams": 742,
+              "signal_segments": 765336,
+              "signalled_streams": 56
+            },
+            "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": true,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 1
+          },
+          "exit": 0,
+          "exact_fields_match": true
+        }
+      ]
+    },
+    {
+      "name": "kw",
+      "input_path": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/ref_v4b/cases_v4_whole_kw.json",
+      "input_sha256": "b02a8896af1cc7687616c3a2b3a898c44caafb181f4cdbb6ef1fac07a64814a1",
+      "oracle": {
+        "cases": 48,
+        "events": 12546,
+        "violations": {
+          "storage": 0,
+          "fifo": 0,
+          "approach_capacity": 0,
+          "receive_capacity": 0,
+          "source_causality": 0,
+          "route_order": 0
+        },
+        "worst": {
+          "storage_m": 0.0,
+          "approach_excess_veh": 0.0,
+          "receive_excess_veh": 0.0
+        },
+        "pass": true
+      },
+      "variants": [
+        {
+          "mode": "serial",
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 686,
+              "capacity_streams": 742,
+              "certified_pairs": 596985,
+              "classification_pairs": 70210,
+              "maximum_pairs": 0,
+              "original_window_pairs": 667195,
+              "reference_streams": 56,
+              "signal_segments": 789703,
+              "signalled_streams": 56
+            },
+            "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": false,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 1
+          },
+          "exit": 0,
+          "exact_fields_match": true
+        },
+        {
+          "mode": "parallel",
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 686,
+              "capacity_streams": 742,
+              "certified_pairs": 596985,
+              "classification_pairs": 70210,
+              "maximum_pairs": 0,
+              "original_window_pairs": 667195,
+              "reference_streams": 56,
+              "signal_segments": 789703,
+              "signalled_streams": 56
+            },
+            "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": false,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 4
+          },
+          "exit": 0,
+          "exact_fields_match": true
+        },
+        {
+          "mode": "reference",
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 0,
+              "capacity_streams": 742,
+              "certified_pairs": 0,
+              "classification_pairs": 667195,
+              "maximum_pairs": 0,
+              "original_window_pairs": 667195,
+              "reference_streams": 742,
+              "signal_segments": 789703,
+              "signalled_streams": 56
+            },
+            "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": true,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 1
+          },
+          "exit": 0,
+          "exact_fields_match": true
+        }
+      ]
+    },
+    {
+      "name": "pq",
+      "input_path": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/ref_v4b/cases_v4_whole_pq.json",
+      "input_sha256": "39c36af8b8070d67709ee2f2eab2f2f4a62d228fae545e7675137ccde54469b0",
+      "oracle": {
+        "cases": 48,
+        "events": 14342,
+        "violations": {
+          "storage": 0,
+          "fifo": 0,
+          "approach_capacity": 0,
+          "receive_capacity": 0,
+          "source_causality": 0,
+          "route_order": 0
+        },
+        "worst": {
+          "storage_m": 0.0,
+          "approach_excess_veh": 0.0,
+          "receive_excess_veh": 0.0
+        },
+        "pass": true
+      },
+      "variants": [
+        {
+          "mode": "serial",
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 686,
+              "capacity_streams": 742,
+              "certified_pairs": 709718,
+              "classification_pairs": 83758,
+              "maximum_pairs": 0,
+              "original_window_pairs": 793476,
+              "reference_streams": 56,
+              "signal_segments": 547415,
+              "signalled_streams": 56
+            },
+            "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": false,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 1
+          },
+          "exit": 0,
+          "exact_fields_match": true
+        },
+        {
+          "mode": "parallel",
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 686,
+              "capacity_streams": 742,
+              "certified_pairs": 709718,
+              "classification_pairs": 83758,
+              "maximum_pairs": 0,
+              "original_window_pairs": 793476,
+              "reference_streams": 56,
+              "signal_segments": 547415,
+              "signalled_streams": 56
+            },
+            "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": false,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 4
+          },
+          "exit": 0,
+          "exact_fields_match": true
+        },
+        {
+          "mode": "reference",
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 0,
+              "capacity_streams": 742,
+              "certified_pairs": 0,
+              "classification_pairs": 793476,
+              "maximum_pairs": 0,
+              "original_window_pairs": 793476,
+              "reference_streams": 742,
+              "signal_segments": 547415,
+              "signalled_streams": 56
+            },
+            "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": true,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 1
+          },
+          "exit": 0,
+          "exact_fields_match": true
+        }
+      ]
+    },
+    {
+      "name": "adversarial",
+      "input_path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_cases_extra.json",
+      "input_sha256": "aa539faa0f4b472459986e79a9102ffd4615b0c6a2db93a3a0e47249183c4e29",
+      "oracle": {
+        "cases": 15,
+        "events": 55,
+        "violations": {
+          "storage": 4,
+          "fifo": 2,
+          "approach_capacity": 59,
+          "receive_capacity": 44,
+          "source_causality": 8,
+          "route_order": 2
+        },
+        "worst": {
+          "storage_m": 5.0,
+          "approach_excess_veh": 3.5,
+          "receive_excess_veh": 3.0
+        },
+        "pass": false
+      },
+      "variants": [
+        {
+          "mode": "serial",
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 58,
+              "capacity_streams": 60,
+              "certified_pairs": 206,
+              "classification_pairs": 65,
+              "maximum_pairs": 132,
+              "original_window_pairs": 271,
+              "reference_streams": 2,
+              "signal_segments": 86,
+              "signalled_streams": 2
+            },
+            "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": false,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 1
+          },
+          "exit": 1,
+          "exact_fields_match": true
+        },
+        {
+          "mode": "parallel",
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 58,
+              "capacity_streams": 60,
+              "certified_pairs": 206,
+              "classification_pairs": 65,
+              "maximum_pairs": 132,
+              "original_window_pairs": 271,
+              "reference_streams": 2,
+              "signal_segments": 86,
+              "signalled_streams": 2
+            },
+            "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": false,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 4
+          },
+          "exit": 1,
+          "exact_fields_match": true
+        },
+        {
+          "mode": "reference",
+          "native_work": {
+            "capacity": {
+              "accelerated_streams": 0,
+              "capacity_streams": 60,
+              "certified_pairs": 0,
+              "classification_pairs": 271,
+              "maximum_pairs": 0,
+              "original_window_pairs": 271,
+              "reference_streams": 60,
+              "signal_segments": 86,
+              "signalled_streams": 2
+            },
+            "input_numeric_schema": "consumed physical scalars require finite JSON float tokens; integer IDs/indices; typed footprints; integer lexemes limited to i64/u64",
+            "maximum_policy": "direct scan of every violating stream; all pairs charged",
+            "reference": true,
+            "schema": "qim-invariants-native-v1",
+            "storage_sum": "CPython3.12.3 typed Neumaier; exact integer storage domain",
+            "threads": 1
+          },
+          "exit": 1,
+          "exact_fields_match": true
+        }
+      ]
+    }
+  ],
+  "malformed": [
+    {
+      "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/duplicate_atom.json",
+      "expected_exit": 2,
+      "error_class": "MALFORMED_IDENTITY",
+      "run_python": false,
+      "actual_exit": 2,
+      "diagnostic": "QIM invariant audit: case 0: duplicate offered atom ID"
+    },
+    {
+      "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/unknown_atom.json",
+      "expected_exit": 2,
+      "error_class": "MALFORMED_IDENTITY",
+      "run_python": false,
+      "actual_exit": 2,
+      "diagnostic": "QIM invariant audit: case 0: event references unknown atom ID"
+    },
+    {
+      "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/invalid_cell.json",
+      "expected_exit": 2,
+      "error_class": "MALFORMED_INDEX",
+      "run_python": false,
+      "actual_exit": 2,
+      "diagnostic": "QIM invariant audit: case 0: event cell outside network"
+    },
+    {
+      "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/float_id.json",
+      "expected_exit": 2,
+      "error_class": "MALFORMED_TYPE",
+      "run_python": false,
+      "actual_exit": 2,
+      "diagnostic": "QIM invariant audit: invalid type: floating point `1.5`, expected u64"
+    },
+    {
+      "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/zero_dt.json",
+      "expected_exit": 2,
+      "error_class": "MALFORMED_COEFFICIENT",
+      "run_python": false,
+      "actual_exit": 2,
+      "diagnostic": "QIM invariant audit: unsupported numeric schema at case[0].dt: expected finite JSON float token; integer physical arithmetic is not silently converted"
+    },
+    {
+      "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/invalid_signal.json",
+      "expected_exit": 2,
+      "error_class": "MALFORMED_COEFFICIENT",
+      "run_python": false,
+      "actual_exit": 2,
+      "diagnostic": "QIM invariant audit: case 0: invalid signal green/offset"
+    },
+    {
+      "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/nan_event.json",
+      "expected_exit": 2,
+      "error_class": "NONFINITE_JSON",
+      "run_python": false,
+      "actual_exit": 2,
+      "diagnostic": "QIM invariant audit: expected value at line 1 column 404"
+    },
+    {
+      "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/inexact_integer_footprint.json",
+      "expected_exit": 2,
+      "error_class": "UNSUPPORTED_NUMERICAL_DOMAIN",
+      "run_python": false,
+      "actual_exit": 2,
+      "diagnostic": "QIM invariant audit: case 0: integer footprint exceeds exact binary64 domain"
+    },
+    {
+      "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/integer_sum_domain.json",
+      "expected_exit": 2,
+      "error_class": "UNSUPPORTED_NUMERICAL_DOMAIN",
+      "run_python": false,
+      "actual_exit": 2,
+      "diagnostic": "QIM invariant audit: case 0: integer footprint event sum exceeds supported exact storage domain"
+    },
+    {
+      "file": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/observer_malformed/signal_nonprogress.json",
+      "expected_exit": 2,
+      "error_class": "SIGNAL_TIME_NONPROGRESS",
+      "run_python": false,
+      "actual_exit": 2,
+      "diagnostic": "QIM invariant audit: case 0: signal integration made no time progress"
+    }
+  ],
+  "empty_top_level_exact": true,
+  "pass": true,
+  "scope": "Independent finite Python oracle, not production orchestration; native ordinary/reference/4-thread results use exact integer/type/float-bit equality."
+}

@@ -1,0 +1,28 @@
+id	depends	title	evidence
+B00	-	권위와 백업	baseline
+B01	B00	실패 재현	witness
+R01	B01	경로와 시계	domain
+R02	R01	도착 순서	fifo
+R03	R02	탐색 경계	bounds
+R04	R03	후회 판정	decision
+R05	B01	정수화	rounding
+R06	R05	사건 생략	event
+R07	B01	비용 측정	budget
+R08	R01,R06	물리와 서비스	physics
+R09	R07	도시 표본	shape
+R10	R04,R08,R09	검증 계약	spec
+C01	R10	경로 전수검사	oracle
+C02	C01	경로 엔진	solver
+C03	R10	누적량 구현	counts
+C04	C03	사건 최적화	skip
+C05	R10	성능 재집계	timing
+C06	C02,C04	정책 재평가	policy
+C07	C06,C05	도시와 교통	matrix
+C08	R10	형태 검산	loto
+C09	C07,C08	제품 통합	combined
+C10	C09	출시 판정기	gate
+V01	C10	격리 재현	cleanroom
+V02	V01	독립 반증	audit
+V03	V02	후보 확정	candidate
+P01	V03	원격 발행	publication
+P02	P01	배포본 재검증	installed

@@ -1,0 +1,76 @@
+{
+  "started_utc": "2026-12-04T15:06:15.054754+00:00",
+  "finished_utc": "2026-12-04T15:06:15.171541+00:00",
+  "active_snapshot_not_transactional": true,
+  "available_bytes": 64723329024,
+  "free_bytes": 114696609792,
+  "capacity_bytes": 982293172224,
+  "paths": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204",
+      "exists": true,
+      "logical_regular_bytes": 3391877171,
+      "allocated_unique_inode_bytes": 3398643712,
+      "regular_paths": 2482,
+      "symlink_paths_not_followed": 10,
+      "unstable_paths": 0
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204",
+      "exists": true,
+      "logical_regular_bytes": 948359257,
+      "allocated_unique_inode_bytes": 915304448,
+      "regular_paths": 1184,
+      "symlink_paths_not_followed": 0,
+      "unstable_paths": 0
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/target",
+      "exists": false,
+      "logical_regular_bytes": 0,
+      "allocated_unique_inode_bytes": 0,
+      "regular_paths": 0,
+      "symlink_paths_not_followed": 0,
+      "unstable_paths": 0
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_entry_closure_20261204",
+      "exists": false,
+      "logical_regular_bytes": 0,
+      "allocated_unique_inode_bytes": 0,
+      "regular_paths": 0,
+      "symlink_paths_not_followed": 0,
+      "unstable_paths": 0
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204",
+      "exists": true,
+      "logical_regular_bytes": 764476848,
+      "allocated_unique_inode_bytes": 765054976,
+      "regular_paths": 211,
+      "symlink_paths_not_followed": 0,
+      "unstable_paths": 0
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_consumed_inputs_20261204",
+      "exists": false,
+      "logical_regular_bytes": 0,
+      "allocated_unique_inode_bytes": 0,
+      "regular_paths": 0,
+      "symlink_paths_not_followed": 0,
+      "unstable_paths": 0
+    }
+  ],
+  "isolated_repository_target_scan": {
+    "measured_utc": "2026-12-04T15:09:20.971735+00:00",
+    "scope": "Only nested target directories within /home/cosmosapjw/metroflow_q04_entry_closure_20261204; symlinks not followed",
+    "targets": []
+  },
+  "prior_available_bytes": 76302524416,
+  "prior_additional_peak_budget_bytes": 56466792626,
+  "conservative_spare_bytes": 8256536398,
+  "prior_raw_allocated_bytes": 2974314496,
+  "observed_raw_allocated_growth_bytes": 424329216,
+  "remaining_budget_credit_for_observed_raw_growth_optional_bytes": 8680865614,
+  "no_original_archive_or_restore_mutation": true
+}

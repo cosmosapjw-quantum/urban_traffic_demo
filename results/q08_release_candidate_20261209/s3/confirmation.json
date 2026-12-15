@@ -1,0 +1,443 @@
+{
+  "horizon_s": 28800,
+  "observations": [
+    {
+      "area_tolerance": 0.000010267583885506912,
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 8489,
+          "max": 895.1527512337016,
+          "mean": 384.1351480208022,
+          "p50": 376.15996671363246,
+          "p95": 599.2050924440591
+        },
+        "return_release_to_completion": {
+          "count": 0
+        },
+        "road_offer_to_exit": {
+          "count": 8489,
+          "max": 556.1448067731908,
+          "mean": 201.24156517716963,
+          "p50": 194.20275963962922,
+          "p95": 372.1070699832235
+        }
+      },
+      "cell_checks": 125153280,
+      "clockwise": false,
+      "closure_day": false,
+      "conservation_violations": 0,
+      "execution_sha256": "49ef6ae9a7a7caab16974836aa39788e587b62e74afbe4dfd4aac27c0dff7f87",
+      "fifo_checks": 287453,
+      "fifo_violations": 0,
+      "first_issue": null,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "observer_area": 26227.86639956273,
+      "passed": true,
+      "peak_rss_bytes": 1761693696,
+      "physics_sha256": "2252865ad859a9ba416a8a7e9581963d8f0c5b1ef5a5a742751cb7dfeee05681",
+      "ready_before_end": {
+        "count": 0,
+        "count_gt_2s": 0,
+        "max_gap_s": 0.0,
+        "sum_gap_s": 0.0,
+        "total_new": 288002
+      },
+      "receipt_sha256": "a4fd52ccc129b5ed3483a9c75ea6d04f955b4d9ca0633ec737a525cb458c837e",
+      "signed_area": 26227.866399562685,
+      "state_digests": [
+        {
+          "sha256": "bb47bdea7f50e016848e10ae7dff4d318bd2439191e04283ec940b699c8f2bfb",
+          "time_s": 28800.0
+        }
+      ],
+      "step_s": 1.25,
+      "time_s": 28800,
+      "wall_s": 22.654384947
+    },
+    {
+      "area_tolerance": 0.000010268452890978135,
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 8489,
+          "max": 895.1527512337016,
+          "mean": 384.165100654202,
+          "p50": 376.10687402009717,
+          "p95": 599.2050924440591
+        },
+        "return_release_to_completion": {
+          "count": 0
+        },
+        "road_offer_to_exit": {
+          "count": 8489,
+          "max": 556.1448067731908,
+          "mean": 201.27151781056946,
+          "p50": 194.20275963962922,
+          "p95": 372.3097845285847
+        }
+      },
+      "cell_checks": 250306560,
+      "clockwise": false,
+      "closure_day": false,
+      "conservation_violations": 0,
+      "execution_sha256": "2a0e3548934d2636087ac7f28a97d649f11940070c5f3b0f772d3be24f5c362e",
+      "fifo_checks": 287442,
+      "fifo_violations": 0,
+      "first_issue": null,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "observer_area": 25356.86848844307,
+      "passed": true,
+      "peak_rss_bytes": 1761701888,
+      "physics_sha256": "5785104b14b5539ef1d3665e773b2611ed796497b5c00f7279f1ef7a6a1292d4",
+      "ready_before_end": {
+        "count": 0,
+        "count_gt_2s": 0,
+        "max_gap_s": 0.0,
+        "sum_gap_s": 0.0,
+        "total_new": 287992
+      },
+      "receipt_sha256": "043c9263994605e7344b891159ab6ace2567922f09c93a1b576896932d91bbfa",
+      "signed_area": 25356.868488443317,
+      "state_digests": [
+        {
+          "sha256": "e7d81795729589c5b373389ca0364b0691eb8191f1e66929eca04cd1f9c87146",
+          "time_s": 28800.0
+        }
+      ],
+      "step_s": 0.625,
+      "time_s": 28800,
+      "wall_s": 29.556063896
+    },
+    {
+      "area_tolerance": 0.000010268164479870769,
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 8488,
+          "max": 895.1527512337016,
+          "mean": 384.15027706717325,
+          "p50": 376.2424187304423,
+          "p95": 599.3739235065186
+        },
+        "return_release_to_completion": {
+          "count": 0
+        },
+        "road_offer_to_exit": {
+          "count": 8488,
+          "max": 556.1448067731908,
+          "mean": 201.26380171323873,
+          "p50": 194.22377422515274,
+          "p95": 372.22165711956404
+        }
+      },
+      "cell_checks": 500613120,
+      "clockwise": false,
+      "closure_day": false,
+      "conservation_violations": 0,
+      "execution_sha256": "08f566848e671bdc0aee0af744fd342955ce9ba156d585271fdd110fde780a54",
+      "fifo_checks": 287447,
+      "fifo_violations": 0,
+      "first_issue": null,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "observer_area": 25261.380045597834,
+      "passed": true,
+      "peak_rss_bytes": 1761882112,
+      "physics_sha256": "370af8f907b2745c78cd035ac5d13bde8b3f45fecb1cdfb3c5cb3432bcab4323",
+      "ready_before_end": {
+        "count": 0,
+        "count_gt_2s": 0,
+        "max_gap_s": 0.0,
+        "sum_gap_s": 0.0,
+        "total_new": 287997
+      },
+      "receipt_sha256": "81837bc31c3db927a68b64131ffaac2404d9d5aea56328f73861d0d5883022f3",
+      "signed_area": 25261.380045598373,
+      "state_digests": [
+        {
+          "sha256": "e804d701fde2f0389fb7fbd47743b8414132275fdd1d0bd84f6797b718c2f19c",
+          "time_s": 28800.0
+        }
+      ],
+      "step_s": 0.3125,
+      "time_s": 28800,
+      "wall_s": 47.116837489
+    },
+    {
+      "area_tolerance": 0.000010269258223611255,
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 8487,
+          "max": 895.1527512337016,
+          "mean": 384.1727195422959,
+          "p50": 376.2424187304423,
+          "p95": 599.3718642021231
+        },
+        "return_release_to_completion": {
+          "count": 0
+        },
+        "road_offer_to_exit": {
+          "count": 8487,
+          "max": 556.1448067731908,
+          "mean": 201.27456163903517,
+          "p50": 194.20275963962922,
+          "p95": 372.0807966086941
+        }
+      },
+      "cell_checks": 1001226240,
+      "clockwise": false,
+      "closure_day": false,
+      "conservation_violations": 0,
+      "execution_sha256": "1a991daf5f1e5359b4daf5c1aa7a08b8424d1bdfda3b892a4da7dfa582dc2223",
+      "fifo_checks": 287438,
+      "fifo_violations": 0,
+      "first_issue": null,
+      "max_abs_cell_residual_veh": 0.0,
+      "negative_occupancy_cells": 0,
+      "observer_area": 24834.395112601407,
+      "passed": true,
+      "peak_rss_bytes": 1761271808,
+      "physics_sha256": "4a441f32b2123d47fa297f84cfffcc32878ead154507e01e5ebf22ff81bf38bf",
+      "ready_before_end": {
+        "count": 0,
+        "count_gt_2s": 0,
+        "max_gap_s": 0.0,
+        "sum_gap_s": 0.0,
+        "total_new": 287988
+      },
+      "receipt_sha256": "ee79c30c58c1d6cf7a6f425f7b54983357827ad6939752db62f12fe02423cd13",
+      "signed_area": 24834.395112600643,
+      "state_digests": [
+        {
+          "sha256": "9750b497ccf530f9e26513e0252aa02cda5e8654c7c9d8b19de3e2f0177f23d4",
+          "time_s": 28800.0
+        }
+      ],
+      "step_s": 0.15625,
+      "time_s": 28800,
+      "wall_s": 83.724970936
+    }
+  ],
+  "pairs": [
+    {
+      "curve": {
+        "cumulative_sinks": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            393.0,
+            9686.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            394.0,
+            9685.0
+          ]
+        ],
+        "denominator_full_day_vehicles": 63884.0,
+        "max_absolute_fraction": 0.000015653371736271994,
+        "passed": true,
+        "tolerance": 0.02
+      },
+      "means": {
+        "outward_release_to_completion": {
+          "counts": [
+            8489,
+            8489
+          ],
+          "difference_s": 0.029952633399773276,
+          "means_s": [
+            384.1351480208022,
+            384.165100654202
+          ],
+          "passed": true,
+          "tolerance_s": 7.68330201308404
+        },
+        "return_release_to_completion": {
+          "counts": [
+            0,
+            0
+          ],
+          "passed": true,
+          "status": "NA_NO_COMPLETION_IN_BOTH"
+        },
+        "road_offer_to_exit": {
+          "counts": [
+            8489,
+            8489
+          ],
+          "difference_s": 0.02995263339983012,
+          "means_s": [
+            201.24156517716963,
+            201.27151781056946
+          ],
+          "passed": true,
+          "tolerance_s": 4.025430356211389
+        }
+      },
+      "passed": true
+    },
+    {
+      "curve": {
+        "cumulative_sinks": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            394.0,
+            9685.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            394.0,
+            9685.0
+          ]
+        ],
+        "denominator_full_day_vehicles": 63884.0,
+        "max_absolute_fraction": 0.0,
+        "passed": true,
+        "tolerance": 0.02
+      },
+      "means": {
+        "outward_release_to_completion": {
+          "counts": [
+            8489,
+            8488
+          ],
+          "difference_s": 0.014823587028729435,
+          "means_s": [
+            384.165100654202,
+            384.15027706717325
+          ],
+          "passed": true,
+          "tolerance_s": 7.683005541343465
+        },
+        "return_release_to_completion": {
+          "counts": [
+            0,
+            0
+          ],
+          "passed": true,
+          "status": "NA_NO_COMPLETION_IN_BOTH"
+        },
+        "road_offer_to_exit": {
+          "counts": [
+            8489,
+            8488
+          ],
+          "difference_s": 0.007716097330728644,
+          "means_s": [
+            201.27151781056946,
+            201.26380171323873
+          ],
+          "passed": true,
+          "tolerance_s": 4.025276034264775
+        }
+      },
+      "passed": true
+    },
+    {
+      "curve": {
+        "cumulative_sinks": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            394.0,
+            9685.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            394.0,
+            9685.0
+          ]
+        ],
+        "denominator_full_day_vehicles": 63884.0,
+        "max_absolute_fraction": 0.0,
+        "passed": true,
+        "tolerance": 0.02
+      },
+      "means": {
+        "outward_release_to_completion": {
+          "counts": [
+            8488,
+            8487
+          ],
+          "difference_s": 0.02244247512265929,
+          "means_s": [
+            384.15027706717325,
+            384.1727195422959
+          ],
+          "passed": true,
+          "tolerance_s": 7.6834543908459185
+        },
+        "return_release_to_completion": {
+          "counts": [
+            0,
+            0
+          ],
+          "passed": true,
+          "status": "NA_NO_COMPLETION_IN_BOTH"
+        },
+        "road_offer_to_exit": {
+          "counts": [
+            8488,
+            8487
+          ],
+          "difference_s": 0.010759925796435255,
+          "means_s": [
+            201.26380171323873,
+            201.27456163903517
+          ],
+          "passed": true,
+          "tolerance_s": 4.025491232780704
+        }
+      },
+      "passed": true
+    }
+  ],
+  "pass": true,
+  "policy": {
+    "halvings": 3,
+    "min_length_m": 13.970295033439852,
+    "physical_step_s": 1.25,
+    "requested_cap_s": 10.0,
+    "strict_upper_bound_s": 1.3970295033439852,
+    "travel_fraction_bound": 0.8947556204131341,
+    "upper_speed_m_s": 10.0,
+    "wave_speed_m_s": 5.0
+  },
+  "schema": "metroflow_fabric_confirm_v1",
+  "scope": "Three prior probes and one new held-out step. Separate from the original grid. No extrapolated limit.",
+  "step_s": [
+    1.25,
+    0.625,
+    0.3125,
+    0.15625
+  ]
+}

@@ -1,0 +1,6 @@
+.ss....................Rust backend metroflow unavailable; no Python fallback.
+..s.......
+----------------------------------------------------------------------
+Ran 33 tests in 0.394s
+
+OK (skipped=3)

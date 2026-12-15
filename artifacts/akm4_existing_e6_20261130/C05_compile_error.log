@@ -1,0 +1,14 @@
+   Compiling metroflow-headless v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-headless)
+error[E0507]: cannot move out of `p.topology_sha256` which is behind a shared reference
+   --> crates/metroflow-headless/src/akm3/dynamic_carriers/connected_scale/coupled_day.rs:569:30
+    |
+569 |             topology_sha256: p.topology_sha256,
+    |                              ^^^^^^^^^^^^^^^^^ move occurs because `p.topology_sha256` has type `std::string::String`, which does not implement the `Copy` trait
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+569 |             topology_sha256: p.topology_sha256.clone(),
+    |                                               ++++++++
+
+For more information about this error, try `rustc --explain E0507`.
+error: could not compile `metroflow-headless` (lib test) due to 1 previous error

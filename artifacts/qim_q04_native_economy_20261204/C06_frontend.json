@@ -1,0 +1,13 @@
+{
+  "canonical_entry": "tools/research/qim_v4_invariants.py",
+  "computation": "native Rust invariants",
+  "oracle": "tools/research/oracles/qim_v4_invariants_python312.py",
+  "preserved_oracle_sha256": "ee3bb8394773d557ab91e4d96d397bbb0c62bd5e1012fa53ef6c0130bcca6efa",
+  "oracle_byte_identity": true,
+  "frontend_exit": 0,
+  "frontend_result_matches_native": true,
+  "missing_native_exit": 2,
+  "missing_native_diagnostic": "cannot launch metroflow-qim-trip-report: [Errno 2] No such file or directory\n",
+  "python_fallback": false,
+  "redundant_launcher_removed": "tools/research/qim_v4_invariants_native.py"
+}

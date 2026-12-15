@@ -1,0 +1,17 @@
+{
+  "scope":"AKM4 first bounded theory/coding cycle; 4 ordered rods; no production solver change",
+  "research_stages":{"theory":10,"coding":10,"classification":"COMPLETED_SCOPED"},
+  "decision_axes":{
+    "KINETIC_FOUNDATION":"REFERENCE_ONLY_NO_CANDIDATE_SELECTED",
+    "COUPLED_CITY":"NOT_RUN_OPEN_OBLIGATIONS",
+    "ORIGINAL_V03":"BLOCKED_UNCHANGED"
+  },
+  "evidence":{"E0":"REUSED","E1":"PARTIAL_CDF_GATE_FAILED","E2_E8":"NOT_RUN","E9":"NOT_AUTHORIZED"},
+  "numerical":{"cdf_sup":0.25,"cdf_target":0.001,"cdf_pass":false,"matched_p95_error_max_s":0.25,"matched_p95_target_s":1.0,"matched_p95_pass":true},
+  "original_v03":{"full_days_accepted":0,"full_days_required":9,"refinements_accepted":0,"refinements_required":3,"last_frontier_s":25750,"next_failed_s":25760},
+  "release_accepted":false,
+  "automatic_restart":false,
+  "blockers":["atomic CDF topology mismatch at fixed four owners","no actual merge/diverge/reopening or mesoscopic closure","service/support and causal city coupling not executed","original structural representation repair not executed"],
+  "next_research":"Construct an order-aware noncompetitive merge/diverge/reopening primitive with explicit downstream reservation and renewal; derive empirical-CDF weak metric bound separately without changing original CDF gate; only then revisit candidate selection. S and X independent.",
+  "backup":"Perform post-push incremental bundle restore and dependency-aware dedup; report actual result separately."
+}

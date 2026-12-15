@@ -1,0 +1,1 @@
+Initial rustfmt error: float literal .01 requires integer part; corrected to 0.01 before compile.

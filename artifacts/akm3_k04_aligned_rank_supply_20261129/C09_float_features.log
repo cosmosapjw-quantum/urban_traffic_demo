@@ -1,0 +1,18 @@
+headless standalone:
+serde_json v1.0.154
+├── serde_json feature "default"
+│   └── metroflow-headless v0.1.0 (/home/cosmosapjw/urban_traffic_v03_bottleneck_theory_20261123/crates/metroflow-headless)
+│       └── metroflow-headless feature "default" (command-line)
+└── serde_json feature "std"
+    └── serde_json feature "default" (*)
+headless + control:
+serde_json v1.0.154
+├── serde_json feature "default"
+│   ├── metroflow-control v0.1.0 (/home/cosmosapjw/urban_traffic_v03_bottleneck_theory_20261123/crates/metroflow-control)
+│   │   └── metroflow-control feature "default" (command-line)
+│   └── metroflow-headless v0.1.0 (/home/cosmosapjw/urban_traffic_v03_bottleneck_theory_20261123/crates/metroflow-headless)
+│       └── metroflow-headless feature "default" (command-line)
+├── serde_json feature "float_roundtrip"
+│   └── metroflow-control v0.1.0 (/home/cosmosapjw/urban_traffic_v03_bottleneck_theory_20261123/crates/metroflow-control) (*)
+└── serde_json feature "std"
+    └── serde_json feature "default" (*)

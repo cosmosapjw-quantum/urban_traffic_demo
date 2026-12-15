@@ -1,0 +1,6 @@
+
+thread 'main' (2925652) panicked at artifacts/akm4_e8_service_native_20261201/C05_cli_contract.rs:6:5:
+K06 native audit missing: status=Some(1) stderr=Error: "usage: metroflow-akm3-k06 matrix|bench ORIGINAL_MANIFEST G06_RECEIPT; summary MATRIX"
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+exit=101

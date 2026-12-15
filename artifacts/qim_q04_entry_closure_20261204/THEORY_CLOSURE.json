@@ -1,0 +1,109 @@
+{
+  "schema": "q04-theory-closure-v1",
+  "theory_status": "INDEPENDENTLY_AUDITED_CONDITIONAL_THEORY",
+  "Q04_status": "PLANNED_NOT_EXECUTED",
+  "repairs_used": 3,
+  "max_repairs": 5,
+  "verified_files": {
+    "docs/qim/q04_entry_closure/R04.md": "3dae9ac9bdb685ac99b23436359ff781bff238e2d3973637f614b1f1936702a2",
+    "docs/qim/q04_entry_closure/R05.md": "08e3341cd39f5fd3149395a724806fed7fe07039d736bb07d73c6aa45891c181",
+    "docs/qim/q04_entry_closure/R06.md": "4545689a3e56a1ce9f2e3956e89680d377a99e9426e85bd3fd6ef389502ea3a0",
+    "artifacts/qim_q04_entry_closure_20261204/full_q04_contract.json": "8cb1e040df5197012ea4aa9868300670326aa78f6e1213aa0481c16b5533421a",
+    "artifacts/qim_q04_entry_closure_20261204/theory_audit/math_review.md": "85fbfb65bb985232b8df2b785f1c3c2a737e696ce2584160e1a17913cd03e951"
+  },
+  "parent_commit": "9a34662f450e4634be57a71c89bcc359420ea345",
+  "prior_stage_push_receipts": [
+    {
+      "stage": "R01",
+      "commit": "27ad2bf282f602b31b48c62b32ebd6cc7a170a49",
+      "remote": "27ad2bf282f602b31b48c62b32ebd6cc7a170a49",
+      "paths": [
+        "docs/qim/q04_entry_closure/R01.md"
+      ],
+      "verified_utc": "2026-12-04T09:35:18.179169+00:00"
+    },
+    {
+      "stage": "R02",
+      "commit": "cf385d7dc0f1fe5ba48355e954c95de965902e50",
+      "remote": "cf385d7dc0f1fe5ba48355e954c95de965902e50",
+      "paths": [
+        "docs/qim/q04_entry_closure/R02.md"
+      ],
+      "verified_utc": "2026-12-04T09:45:16.714281+00:00"
+    },
+    {
+      "stage": "R03",
+      "commit": "6a5f76c6870e610c0b2ec41782b61352e71cab1f",
+      "remote": "6a5f76c6870e610c0b2ec41782b61352e71cab1f",
+      "paths": [
+        "docs/qim/q04_entry_closure/R03.md",
+        "artifacts/qim_q04_entry_closure_20261204/full_q04_contract.json"
+      ],
+      "verified_utc": "2026-12-04T09:59:32.634505+00:00"
+    },
+    {
+      "stage": "R04",
+      "commit": "f4c0d9db8805d8d5f8d6892466ceb8286b53dcdc",
+      "remote": "f4c0d9db8805d8d5f8d6892466ceb8286b53dcdc",
+      "paths": [
+        "docs/qim/q04_entry_closure/R04.md"
+      ],
+      "verified_utc": "2026-12-04T10:00:02.635418+00:00"
+    },
+    {
+      "stage": "R05",
+      "commit": "7b7d2bea08eb75005025c36b97540f8af0e289cc",
+      "remote": "7b7d2bea08eb75005025c36b97540f8af0e289cc",
+      "paths": [
+        "docs/qim/q04_entry_closure/R05.md",
+        "artifacts/qim_q04_entry_closure_20261204/donor_vigil_rkte_provenance.json"
+      ],
+      "verified_utc": "2026-12-04T10:00:32.892329+00:00"
+    },
+    {
+      "stage": "R06",
+      "commit": "ea034e3c0733db8299d3897a58efeb980e961c7b",
+      "remote": "ea034e3c0733db8299d3897a58efeb980e961c7b",
+      "paths": [
+        "docs/qim/q04_entry_closure/R04.md",
+        "docs/qim/q04_entry_closure/R06.md",
+        "artifacts/qim_q04_entry_closure_20261204/full_q04_contract.json"
+      ],
+      "verified_utc": "2026-12-04T10:04:02.435818+00:00"
+    },
+    {
+      "stage": "R07",
+      "commit": "59eb64090e974a8245b91bcce19d927428d22fee",
+      "remote": "59eb64090e974a8245b91bcce19d927428d22fee",
+      "paths": [
+        "docs/qim/q04_entry_closure/R07.md",
+        "artifacts/qim_q04_entry_closure_20261204/R07_wolfram_result.json"
+      ],
+      "verified_utc": "2026-12-04T10:05:18.090488+00:00"
+    },
+    {
+      "stage": "R08",
+      "commit": "b4d6e6549b1d88784b1ba34817f5bcea39cca894",
+      "remote": "b4d6e6549b1d88784b1ba34817f5bcea39cca894",
+      "paths": [
+        "docs/qim/q04_entry_closure/R04.md",
+        "docs/qim/q04_entry_closure/R06.md",
+        "docs/qim/q04_entry_closure/R08.md",
+        "artifacts/qim_q04_entry_closure_20261204/theory_audit"
+      ],
+      "verified_utc": "2026-12-04T10:09:50.980127+00:00"
+    },
+    {
+      "stage": "R09",
+      "commit": "9a34662f450e4634be57a71c89bcc359420ea345",
+      "remote": "9a34662f450e4634be57a71c89bcc359420ea345",
+      "paths": [
+        "docs/qim/q04_entry_closure/R09.md"
+      ],
+      "verified_utc": "2026-12-04T10:10:20.135626+00:00"
+    }
+  ],
+  "production_changed": false,
+  "new_physical_outcomes": 0,
+  "verified_utc": "2026-12-04T10:10:51.017779+00:00"
+}

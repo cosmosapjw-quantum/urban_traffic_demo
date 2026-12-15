@@ -1,0 +1,180 @@
+{
+  "destination_preparation": [
+    {
+      "city": "coastal_weekend_s41",
+      "workers": 1,
+      "blend": "avx",
+      "wall_user_system_rss_kib_median": [
+        0.16,
+        0.11,
+        0.04,
+        66844.0
+      ],
+      "row_kernel_s_median": 0.001752059
+    },
+    {
+      "city": "coastal_weekend_s41",
+      "workers": 1,
+      "blend": "scalar",
+      "wall_user_system_rss_kib_median": [
+        0.16,
+        0.11,
+        0.04,
+        67252.0
+      ],
+      "row_kernel_s_median": 0.001818985
+    },
+    {
+      "city": "coastal_weekend_s41",
+      "workers": 2,
+      "blend": "avx",
+      "wall_user_system_rss_kib_median": [
+        0.18,
+        0.12,
+        0.04,
+        67164.0
+      ],
+      "row_kernel_s_median": 0.001311279
+    },
+    {
+      "city": "coastal_weekend_s41",
+      "workers": 2,
+      "blend": "scalar",
+      "wall_user_system_rss_kib_median": [
+        0.17,
+        0.12,
+        0.04,
+        67272.0
+      ],
+      "row_kernel_s_median": 0.001390758
+    },
+    {
+      "city": "river_weekday_s17",
+      "workers": 1,
+      "blend": "avx",
+      "wall_user_system_rss_kib_median": [
+        0.21,
+        0.15,
+        0.05,
+        80536.0
+      ],
+      "row_kernel_s_median": 0.002153534
+    },
+    {
+      "city": "river_weekday_s17",
+      "workers": 1,
+      "blend": "scalar",
+      "wall_user_system_rss_kib_median": [
+        0.2,
+        0.15,
+        0.05,
+        80876.0
+      ],
+      "row_kernel_s_median": 0.002240198
+    },
+    {
+      "city": "river_weekday_s17",
+      "workers": 2,
+      "blend": "avx",
+      "wall_user_system_rss_kib_median": [
+        0.21,
+        0.15,
+        0.05,
+        80568.0
+      ],
+      "row_kernel_s_median": 0.001483162
+    },
+    {
+      "city": "river_weekday_s17",
+      "workers": 2,
+      "blend": "scalar",
+      "wall_user_system_rss_kib_median": [
+        0.21,
+        0.15,
+        0.06,
+        80416.0
+      ],
+      "row_kernel_s_median": 0.00131201
+    },
+    {
+      "city": "valley_weekday_s7",
+      "workers": 1,
+      "blend": "avx",
+      "wall_user_system_rss_kib_median": [
+        0.13,
+        0.09,
+        0.03,
+        52644.0
+      ],
+      "row_kernel_s_median": 0.001270892
+    },
+    {
+      "city": "valley_weekday_s7",
+      "workers": 1,
+      "blend": "scalar",
+      "wall_user_system_rss_kib_median": [
+        0.13,
+        0.09,
+        0.03,
+        52180.0
+      ],
+      "row_kernel_s_median": 0.001426345
+    },
+    {
+      "city": "valley_weekday_s7",
+      "workers": 2,
+      "blend": "avx",
+      "wall_user_system_rss_kib_median": [
+        0.13,
+        0.09,
+        0.03,
+        52368.0
+      ],
+      "row_kernel_s_median": 0.00090295
+    },
+    {
+      "city": "valley_weekday_s7",
+      "workers": 2,
+      "blend": "scalar",
+      "wall_user_system_rss_kib_median": [
+        0.13,
+        0.09,
+        0.03,
+        52460.0
+      ],
+      "row_kernel_s_median": 0.000919341
+    }
+  ],
+  "routing_stats": [
+    {
+      "backend": "python",
+      "workers": 1,
+      "wall_user_system_rss_kib_median": [
+        1.48,
+        1.39,
+        0.08,
+        54976.0
+      ]
+    },
+    {
+      "backend": "rust",
+      "workers": 1,
+      "wall_user_system_rss_kib_median": [
+        0.05,
+        0.04,
+        0.0,
+        3096.0
+      ]
+    },
+    {
+      "backend": "rust",
+      "workers": 2,
+      "wall_user_system_rss_kib_median": [
+        0.03,
+        0.05,
+        0.0,
+        3464.0
+      ]
+    }
+  ]
+}

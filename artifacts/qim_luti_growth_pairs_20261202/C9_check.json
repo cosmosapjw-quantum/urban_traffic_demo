@@ -1,0 +1,29 @@
+{
+  "observed_positive_se_blocks": 218,
+  "requests": 60600,
+  "working_clusters": 53391,
+  "multi_occupant_car_trips": 7209,
+  "cluster_to_individual_se_ratio_unweighted_blocks": {
+    "minimum": 1.050144880566882,
+    "median": 1.072703164143297,
+    "maximum": 1.0998389604200254
+  },
+  "state_digests": [
+    {
+      "time_s": 28800.0,
+      "sha256": "f5699439e538697a479c18090274b14ca247f5d9a35fdb0074a9e8b1bda0667c",
+      "state_bytes": 21948878
+    },
+    {
+      "time_s": 43200.0,
+      "sha256": "9da2a6faaf96913c924cff5eb9f574d4e90ac5975a8a780f9d7d7f790f75632f",
+      "state_bytes": 25582350
+    },
+    {
+      "time_s": 86400.0,
+      "sha256": "449f60d208cf60b38e8505ce55f08c11b098b04be8fb9c0573453636d2ec7fdf",
+      "state_bytes": 25740382
+    }
+  ],
+  "existing_access_fields_equal": true
+}

@@ -1,0 +1,21 @@
+
+running 1 test
+pair_dynamics::tests::ordered_and_annealed_witness --- FAILED
+
+failures:
+
+---- pair_dynamics::tests::ordered_and_annealed_witness stdout ----
+
+thread 'pair_dynamics::tests::ordered_and_annealed_witness' (3786328) panicked at crates/metroflow-headless/src/pair_dynamics.rs:65:9:
+assertion `left == right` failed
+  left: [0.0, 0.0, 0.0, 0.0]
+ right: [-1.0, 1.0, -1.0, 1.0]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    pair_dynamics::tests::ordered_and_annealed_witness
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

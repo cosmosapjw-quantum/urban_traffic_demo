@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "inventory": "source_bundle_candidates.json",
+  "inventory_sha256": "8e3bf4a247b3872a0736804fe0dd569441bd4a1bf016ad0409d16a593bf9f1d8",
+  "bundles": [
+    {
+      "file": "source.C09.allrefs.bundle",
+      "sha256": "948a18a5f9ad91ec2bb85e3ae60d95c3ddf4efb792071d93c0796e8e8e444ec7"
+    }
+  ],
+  "current": {
+    "ref": "refs/heads/research/q04-native-economy-20261204",
+    "commit": "289c2a816f156e1c1429c8f7670bd437e99ca3fc",
+    "tree": "8b55b6bc4044860e64ccf1d66de3c9026de75592"
+  }
+}

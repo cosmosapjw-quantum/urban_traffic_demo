@@ -1,0 +1,25 @@
+{
+  "files": {
+    "route_probe.json": {
+      "bytes": 41477,
+      "sha256": "f28c89347ef7e701694d91d4a4cfba5062a04ea1b10673d403cba1000066f487"
+    },
+    "spatial.json": {
+      "bytes": 44682732,
+      "sha256": "d051e8f97d79ea8454796824b67473b466c78aa740afe60ee65a7b92800fa72d"
+    },
+    "summary.json": {
+      "bytes": 12073,
+      "sha256": "eedd1b81dced58e6a9a60693fa31745be8f8758f5a6f396fec4783972ba3e87a"
+    },
+    "timeseries.jsonl": {
+      "bytes": 11091148,
+      "sha256": "58a15d955910eccb4efbfac6095f0d34025937d99800a5e34515bf1b88a384c5"
+    }
+  },
+  "frames": 288,
+  "link_frame_checks": 456768,
+  "links": 1586,
+  "out": "artifacts/q05_integration_20261205/projection/baseline",
+  "status": "VERIFIED"
+}

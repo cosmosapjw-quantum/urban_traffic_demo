@@ -1,0 +1,17 @@
+{
+  "schema": "q04-exact-delivery-copies-v1",
+  "files": [
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_backup_capacity/PHASE_PLAN.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/delivery_admin/capacity/PHASE_PLAN.json",
+      "sha256": "f4c0d27f38058248226462d03a40e1b5791e18a5a685f81a04ab713b87bb8661",
+      "bytes": 7498
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_backup_capacity/PHASE_PLAN.md",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/delivery_admin/capacity/PHASE_PLAN.md",
+      "sha256": "0ffa256b20313d6e213c746262f10839b4833f3fc2cac98732586a85e2ffeb76",
+      "bytes": 3807
+    }
+  ]
+}

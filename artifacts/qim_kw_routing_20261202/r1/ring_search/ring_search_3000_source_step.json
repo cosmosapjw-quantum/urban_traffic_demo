@@ -1,0 +1,3234 @@
+{
+  "counts": {
+    "fractional-v2-legacy|kinematic-wave-holes-finite-response|drained": 2445,
+    "fractional-v2-legacy|kinematic-wave-holes-finite-response|physical-gridlock": 169,
+    "fractional-v2-legacy|kinematic-wave-holes-finite-response|reservation-deadlock": 382,
+    "fractional-v2-legacy|spatial-queue-finite-response|drained": 2475,
+    "fractional-v2-legacy|spatial-queue-finite-response|physical-gridlock": 172,
+    "fractional-v2-legacy|spatial-queue-finite-response|reservation-deadlock": 349,
+    "whole-footprint|kinematic-wave-holes-finite-response|drained": 2599,
+    "whole-footprint|kinematic-wave-holes-finite-response|physical-gridlock": 397,
+    "whole-footprint|spatial-queue-finite-response|drained": 2633,
+    "whole-footprint|spatial-queue-finite-response|physical-gridlock": 363
+  },
+  "examples": [
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 3,
+        "heads_waiting_physical": 5,
+        "heads_waiting_reservation": 1,
+        "held_total_m": 14.5,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [
+          {
+            "cell": 4,
+            "credit": 0.0,
+            "footprint_m": 5.0,
+            "held_m": 9.5,
+            "next": 1,
+            "physical_free_m": 9.5
+          }
+        ],
+        "t": 2080.0
+      },
+      "exited": 0,
+      "feeder_storage_m": 1000000.0,
+      "hops": 3,
+      "key": "fractional-v2-legacy|spatial-queue-finite-response|reservation-deadlock",
+      "len_m": 80.0,
+      "mixed": true,
+      "offered": 52,
+      "ring_cells": 3,
+      "ring_storage_m": 14.5,
+      "seed": 2,
+      "t": 2080.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 3,
+        "heads_waiting_physical": 5,
+        "heads_waiting_reservation": 1,
+        "held_total_m": 14.5,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [
+          {
+            "cell": 4,
+            "credit": 0.0,
+            "footprint_m": 5.0,
+            "held_m": 9.5,
+            "next": 1,
+            "physical_free_m": 9.5
+          }
+        ],
+        "t": 2080.0
+      },
+      "exited": 0,
+      "feeder_storage_m": 1000000.0,
+      "hops": 3,
+      "key": "fractional-v2-legacy|kinematic-wave-holes-finite-response|reservation-deadlock",
+      "len_m": 80.0,
+      "mixed": true,
+      "offered": 52,
+      "ring_cells": 3,
+      "ring_storage_m": 14.5,
+      "seed": 2,
+      "t": 2080.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 6,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2080.0
+      },
+      "exited": 0,
+      "feeder_storage_m": 1000000.0,
+      "hops": 3,
+      "key": "whole-footprint|spatial-queue-finite-response|physical-gridlock",
+      "len_m": 80.0,
+      "mixed": true,
+      "offered": 52,
+      "ring_cells": 3,
+      "ring_storage_m": 14.5,
+      "seed": 2,
+      "t": 2080.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 6,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2080.0
+      },
+      "exited": 0,
+      "feeder_storage_m": 1000000.0,
+      "hops": 3,
+      "key": "whole-footprint|kinematic-wave-holes-finite-response|physical-gridlock",
+      "len_m": 80.0,
+      "mixed": true,
+      "offered": 52,
+      "ring_cells": 3,
+      "ring_storage_m": 14.5,
+      "seed": 2,
+      "t": 2080.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 0,
+        "cycles": [],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 2,
+        "heads_waiting_physical": 1,
+        "heads_waiting_reservation": 2,
+        "held_total_m": 12.0,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 0,
+        "reservation_examples": [
+          {
+            "cell": 2,
+            "credit": 0.5,
+            "footprint_m": 12.0,
+            "held_m": 12.0,
+            "next": 0,
+            "physical_free_m": 12.0
+          },
+          {
+            "cell": 3,
+            "credit": 0.5,
+            "footprint_m": 12.0,
+            "held_m": 12.0,
+            "next": 0,
+            "physical_free_m": 12.0
+          }
+        ],
+        "t": 1960.0
+      },
+      "exited": 6,
+      "feeder_storage_m": 1000000.0,
+      "hops": 2,
+      "key": "fractional-v2-legacy|spatial-queue-finite-response|reservation-deadlock",
+      "len_m": 60.0,
+      "mixed": true,
+      "offered": 14,
+      "ring_cells": 3,
+      "ring_storage_m": 12.0,
+      "seed": 10,
+      "t": 1960.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 0,
+        "cycles": [],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 2,
+        "heads_waiting_physical": 1,
+        "heads_waiting_reservation": 2,
+        "held_total_m": 12.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 0,
+        "reservation_examples": [
+          {
+            "cell": 2,
+            "credit": 0.5,
+            "footprint_m": 12.0,
+            "held_m": 12.0,
+            "next": 0,
+            "physical_free_m": 12.0
+          },
+          {
+            "cell": 3,
+            "credit": 0.5,
+            "footprint_m": 12.0,
+            "held_m": 12.0,
+            "next": 0,
+            "physical_free_m": 12.0
+          }
+        ],
+        "t": 1960.0
+      },
+      "exited": 6,
+      "feeder_storage_m": 1000000.0,
+      "hops": 2,
+      "key": "fractional-v2-legacy|kinematic-wave-holes-finite-response|reservation-deadlock",
+      "len_m": 60.0,
+      "mixed": true,
+      "offered": 14,
+      "ring_cells": 3,
+      "ring_storage_m": 12.0,
+      "seed": 10,
+      "t": 1960.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 0,
+        "cycles": [],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 3,
+        "heads_waiting_physical": 5,
+        "heads_waiting_reservation": 1,
+        "held_total_m": 7.0,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 0,
+        "reservation_examples": [
+          {
+            "cell": 1,
+            "credit": 0.7058823529411764,
+            "footprint_m": 5.0,
+            "held_m": 5.0,
+            "next": 2,
+            "physical_free_m": 5.0
+          }
+        ],
+        "t": 2020.0
+      },
+      "exited": 2,
+      "feeder_storage_m": 1000000.0,
+      "hops": 2,
+      "key": "fractional-v2-legacy|spatial-queue-finite-response|reservation-deadlock",
+      "len_m": 100.0,
+      "mixed": true,
+      "offered": 42,
+      "ring_cells": 3,
+      "ring_storage_m": 17.0,
+      "seed": 20,
+      "t": 2020.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 0,
+        "cycles": [],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 4,
+        "heads_waiting_physical": 5,
+        "heads_waiting_reservation": 1,
+        "held_total_m": 11.999999999999998,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 0,
+        "reservation_examples": [
+          {
+            "cell": 1,
+            "credit": 0.7058823529411763,
+            "footprint_m": 5.0,
+            "held_m": 4.999999999999998,
+            "next": 2,
+            "physical_free_m": 5.0
+          }
+        ],
+        "t": 2020.0
+      },
+      "exited": 3,
+      "feeder_storage_m": 1000000.0,
+      "hops": 2,
+      "key": "fractional-v2-legacy|kinematic-wave-holes-finite-response|reservation-deadlock",
+      "len_m": 100.0,
+      "mixed": true,
+      "offered": 42,
+      "ring_cells": 3,
+      "ring_storage_m": 17.0,
+      "seed": 20,
+      "t": 2020.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 5,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2090.0
+      },
+      "exited": 23,
+      "feeder_storage_m": 1000000.0,
+      "hops": 2,
+      "key": "whole-footprint|spatial-queue-finite-response|physical-gridlock",
+      "len_m": 100.0,
+      "mixed": true,
+      "offered": 42,
+      "ring_cells": 3,
+      "ring_storage_m": 17.0,
+      "seed": 20,
+      "t": 2090.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 5,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2220.0
+      },
+      "exited": 23,
+      "feeder_storage_m": 1000000.0,
+      "hops": 2,
+      "key": "whole-footprint|kinematic-wave-holes-finite-response|physical-gridlock",
+      "len_m": 100.0,
+      "mixed": true,
+      "offered": 42,
+      "ring_cells": 3,
+      "ring_storage_m": 17.0,
+      "seed": 20,
+      "t": 2220.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 0,
+        "cycles": [],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 4,
+        "heads_waiting_physical": 6,
+        "heads_waiting_reservation": 2,
+        "held_total_m": 32.0,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 0,
+        "reservation_examples": [
+          {
+            "cell": 3,
+            "credit": 0.0,
+            "footprint_m": 5.0,
+            "held_m": 7.5,
+            "next": 0,
+            "physical_free_m": 7.5
+          },
+          {
+            "cell": 7,
+            "credit": 0.0,
+            "footprint_m": 5.0,
+            "held_m": 9.5,
+            "next": 3,
+            "physical_free_m": 9.5
+          }
+        ],
+        "t": 1960.0
+      },
+      "exited": 1,
+      "feeder_storage_m": 1000000.0,
+      "hops": 4,
+      "key": "fractional-v2-legacy|spatial-queue-finite-response|reservation-deadlock",
+      "len_m": 40.0,
+      "mixed": true,
+      "offered": 24,
+      "ring_cells": 4,
+      "ring_storage_m": 19.5,
+      "seed": 26,
+      "t": 1960.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 0,
+        "cycles": [],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 4,
+        "heads_waiting_physical": 6,
+        "heads_waiting_reservation": 2,
+        "held_total_m": 32.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 0,
+        "reservation_examples": [
+          {
+            "cell": 3,
+            "credit": 0.0,
+            "footprint_m": 5.0,
+            "held_m": 7.5,
+            "next": 0,
+            "physical_free_m": 7.5
+          },
+          {
+            "cell": 7,
+            "credit": 0.0,
+            "footprint_m": 5.0,
+            "held_m": 9.5,
+            "next": 3,
+            "physical_free_m": 9.5
+          }
+        ],
+        "t": 1960.0
+      },
+      "exited": 1,
+      "feeder_storage_m": 1000000.0,
+      "hops": 4,
+      "key": "fractional-v2-legacy|kinematic-wave-holes-finite-response|reservation-deadlock",
+      "len_m": 40.0,
+      "mixed": true,
+      "offered": 24,
+      "ring_cells": 4,
+      "ring_storage_m": 19.5,
+      "seed": 26,
+      "t": 1960.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 4,
+        "cycles": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 7,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 1960.0
+      },
+      "exited": 9,
+      "feeder_storage_m": 1000000.0,
+      "hops": 4,
+      "key": "whole-footprint|spatial-queue-finite-response|physical-gridlock",
+      "len_m": 40.0,
+      "mixed": true,
+      "offered": 24,
+      "ring_cells": 4,
+      "ring_storage_m": 19.5,
+      "seed": 26,
+      "t": 1960.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 4,
+        "cycles": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 6,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2010.0
+      },
+      "exited": 16,
+      "feeder_storage_m": 1000000.0,
+      "hops": 4,
+      "key": "whole-footprint|kinematic-wave-holes-finite-response|physical-gridlock",
+      "len_m": 40.0,
+      "mixed": true,
+      "offered": 24,
+      "ring_cells": 4,
+      "ring_storage_m": 19.5,
+      "seed": 26,
+      "t": 2010.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 3,
+        "heads_waiting_physical": 6,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 7.5,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 1950.0
+      },
+      "exited": 16,
+      "feeder_storage_m": 10.0,
+      "hops": 2,
+      "key": "fractional-v2-legacy|spatial-queue-finite-response|physical-gridlock",
+      "len_m": 40.0,
+      "mixed": false,
+      "offered": 57,
+      "ring_cells": 3,
+      "ring_storage_m": 12.5,
+      "seed": 39,
+      "t": 1950.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 3,
+        "heads_waiting_physical": 6,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 7.5,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 1950.0
+      },
+      "exited": 16,
+      "feeder_storage_m": 10.0,
+      "hops": 2,
+      "key": "fractional-v2-legacy|kinematic-wave-holes-finite-response|physical-gridlock",
+      "len_m": 40.0,
+      "mixed": false,
+      "offered": 57,
+      "ring_cells": 3,
+      "ring_storage_m": 12.5,
+      "seed": 39,
+      "t": 1950.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 3,
+        "heads_waiting_physical": 6,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 7.499999999999993,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2010.0
+      },
+      "exited": 3,
+      "feeder_storage_m": 1000000.0,
+      "hops": 3,
+      "key": "fractional-v2-legacy|spatial-queue-finite-response|physical-gridlock",
+      "len_m": 100.0,
+      "mixed": false,
+      "offered": 36,
+      "ring_cells": 3,
+      "ring_storage_m": 7.5,
+      "seed": 44,
+      "t": 2010.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 3,
+        "heads_waiting_physical": 6,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 7.500000000000007,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2010.0
+      },
+      "exited": 3,
+      "feeder_storage_m": 1000000.0,
+      "hops": 3,
+      "key": "fractional-v2-legacy|kinematic-wave-holes-finite-response|physical-gridlock",
+      "len_m": 100.0,
+      "mixed": false,
+      "offered": 36,
+      "ring_cells": 3,
+      "ring_storage_m": 7.5,
+      "seed": 44,
+      "t": 2010.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 6,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2010.0
+      },
+      "exited": 4,
+      "feeder_storage_m": 1000000.0,
+      "hops": 3,
+      "key": "whole-footprint|spatial-queue-finite-response|physical-gridlock",
+      "len_m": 100.0,
+      "mixed": false,
+      "offered": 36,
+      "ring_cells": 3,
+      "ring_storage_m": 7.5,
+      "seed": 44,
+      "t": 2010.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 6,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2010.0
+      },
+      "exited": 3,
+      "feeder_storage_m": 1000000.0,
+      "hops": 3,
+      "key": "whole-footprint|kinematic-wave-holes-finite-response|physical-gridlock",
+      "len_m": 100.0,
+      "mixed": false,
+      "offered": 36,
+      "ring_cells": 3,
+      "ring_storage_m": 7.5,
+      "seed": 44,
+      "t": 2010.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 2,
+        "cycles": [
+          [
+            0,
+            1
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 3,
+        "heads_waiting_physical": 4,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 5.0,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2080.0
+      },
+      "exited": 4,
+      "feeder_storage_m": 1000000.0,
+      "hops": 2,
+      "key": "fractional-v2-legacy|spatial-queue-finite-response|physical-gridlock",
+      "len_m": 80.0,
+      "mixed": false,
+      "offered": 60,
+      "ring_cells": 2,
+      "ring_storage_m": 17.5,
+      "seed": 47,
+      "t": 2080.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 2,
+        "cycles": [
+          [
+            0,
+            1
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 3,
+        "heads_waiting_physical": 4,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 5.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2080.0
+      },
+      "exited": 4,
+      "feeder_storage_m": 1000000.0,
+      "hops": 2,
+      "key": "fractional-v2-legacy|kinematic-wave-holes-finite-response|physical-gridlock",
+      "len_m": 80.0,
+      "mixed": false,
+      "offered": 60,
+      "ring_cells": 2,
+      "ring_storage_m": 17.5,
+      "seed": 47,
+      "t": 2080.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 2,
+        "cycles": [
+          [
+            0,
+            1
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 2,
+        "heads_waiting_physical": 4,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 17.0,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 1860.0
+      },
+      "exited": 1,
+      "feeder_storage_m": 17.0,
+      "hops": 2,
+      "key": "fractional-v2-legacy|spatial-queue-finite-response|physical-gridlock",
+      "len_m": 80.0,
+      "mixed": true,
+      "offered": 53,
+      "ring_cells": 2,
+      "ring_storage_m": 14.5,
+      "seed": 54,
+      "t": 1860.0
+    },
+    {
+      "census": {
+        "admission": "fractional-v2-legacy",
+        "cells_in_physical_cycles": 2,
+        "cycles": [
+          [
+            0,
+            1
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 2,
+        "heads_waiting_physical": 4,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 17.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 1860.0
+      },
+      "exited": 1,
+      "feeder_storage_m": 17.0,
+      "hops": 2,
+      "key": "fractional-v2-legacy|kinematic-wave-holes-finite-response|physical-gridlock",
+      "len_m": 80.0,
+      "mixed": true,
+      "offered": 53,
+      "ring_cells": 2,
+      "ring_storage_m": 14.5,
+      "seed": 54,
+      "t": 1860.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 6,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2050.0
+      },
+      "exited": 13,
+      "feeder_storage_m": 1000000.0,
+      "hops": 3,
+      "key": "kinematic-wave-holes-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 80.0,
+      "mixed": false,
+      "offered": 38,
+      "offers": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          18,
+          5
+        ],
+        [
+          19,
+          2
+        ],
+        [
+          19,
+          3
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          21,
+          8
+        ],
+        [
+          21,
+          4
+        ],
+        [
+          24,
+          8
+        ]
+      ],
+      "ring_cells": 3,
+      "ring_storage_m": 17.5,
+      "seed": 249,
+      "t": 2050.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 2,
+        "cycles": [
+          [
+            0,
+            1
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 4,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2010.0
+      },
+      "exited": 5,
+      "feeder_storage_m": 1000000.0,
+      "hops": 2,
+      "key": "kinematic-wave-holes-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 80.0,
+      "mixed": false,
+      "offered": 23,
+      "offers": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          20,
+          1
+        ]
+      ],
+      "ring_cells": 2,
+      "ring_storage_m": 12.5,
+      "seed": 632,
+      "t": 2010.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 4,
+        "cycles": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 7,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2000.0
+      },
+      "exited": 23,
+      "feeder_storage_m": 1000000.0,
+      "hops": 2,
+      "key": "kinematic-wave-holes-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 60.0,
+      "mixed": false,
+      "offered": 45,
+      "offers": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          17,
+          7
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          18,
+          5
+        ],
+        [
+          18,
+          5
+        ],
+        [
+          19,
+          6
+        ],
+        [
+          19,
+          2
+        ]
+      ],
+      "ring_cells": 4,
+      "ring_storage_m": 12.5,
+      "seed": 786,
+      "t": 2000.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 4,
+        "cycles": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 8,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 1970.0
+      },
+      "exited": 10,
+      "feeder_storage_m": 17.5,
+      "hops": 4,
+      "key": "spatial-queue-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 100.0,
+      "mixed": false,
+      "offered": 25,
+      "offers": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          16,
+          3
+        ]
+      ],
+      "ring_cells": 4,
+      "ring_storage_m": 12.5,
+      "seed": 1083,
+      "t": 1970.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 3,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 1930.0
+      },
+      "exited": 4,
+      "feeder_storage_m": 1000000.0,
+      "hops": 3,
+      "key": "kinematic-wave-holes-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 80.0,
+      "mixed": false,
+      "offered": 7,
+      "offers": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "ring_cells": 3,
+      "ring_storage_m": 7.5,
+      "seed": 1106,
+      "t": 1930.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 4,
+        "cycles": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 5,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 1980.0
+      },
+      "exited": 17,
+      "feeder_storage_m": 17.5,
+      "hops": 4,
+      "key": "spatial-queue-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 40.0,
+      "mixed": false,
+      "offered": 26,
+      "offers": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          13,
+          10
+        ]
+      ],
+      "ring_cells": 4,
+      "ring_storage_m": 12.5,
+      "seed": 1510,
+      "t": 1980.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 4,
+        "cycles": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 5,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 1980.0
+      },
+      "exited": 17,
+      "feeder_storage_m": 17.5,
+      "hops": 4,
+      "key": "kinematic-wave-holes-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 40.0,
+      "mixed": false,
+      "offered": 26,
+      "offers": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          13,
+          10
+        ]
+      ],
+      "ring_cells": 4,
+      "ring_storage_m": 12.5,
+      "seed": 1510,
+      "t": 1980.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 4,
+        "cycles": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 7,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2310.0
+      },
+      "exited": 42,
+      "feeder_storage_m": 14.5,
+      "hops": 3,
+      "key": "kinematic-wave-holes-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 60.0,
+      "mixed": true,
+      "offered": 55,
+      "offers": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          20
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          20
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          20
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          12,
+          21
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          14,
+          22
+        ],
+        [
+          14,
+          23
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          17,
+          5
+        ],
+        [
+          17,
+          5
+        ],
+        [
+          17,
+          23
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          19,
+          5
+        ],
+        [
+          19,
+          8
+        ],
+        [
+          21,
+          17
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          22,
+          10
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          0
+        ],
+        [
+          24,
+          5
+        ],
+        [
+          27,
+          17
+        ],
+        [
+          28,
+          8
+        ],
+        [
+          29,
+          0
+        ],
+        [
+          30,
+          16
+        ],
+        [
+          30,
+          17
+        ],
+        [
+          30,
+          0
+        ]
+      ],
+      "ring_cells": 4,
+      "ring_storage_m": 19.5,
+      "seed": 1724,
+      "t": 2310.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 2,
+        "cycles": [
+          [
+            0,
+            1
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 4,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2000.0
+      },
+      "exited": 17,
+      "feeder_storage_m": 1000000.0,
+      "hops": 2,
+      "key": "kinematic-wave-holes-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 80.0,
+      "mixed": true,
+      "offered": 31,
+      "offers": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          17,
+          7
+        ],
+        [
+          18,
+          5
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          18,
+          7
+        ],
+        [
+          19,
+          6
+        ]
+      ],
+      "ring_cells": 2,
+      "ring_storage_m": 27.0,
+      "seed": 1946,
+      "t": 2000.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 5,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2100.0
+      },
+      "exited": 25,
+      "feeder_storage_m": 1000000.0,
+      "hops": 3,
+      "key": "kinematic-wave-holes-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 80.0,
+      "mixed": false,
+      "offered": 39,
+      "offers": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          22,
+          5
+        ],
+        [
+          22,
+          5
+        ]
+      ],
+      "ring_cells": 3,
+      "ring_storage_m": 17.5,
+      "seed": 1984,
+      "t": 2100.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 2,
+        "cycles": [
+          [
+            0,
+            1
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 4,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2030.0
+      },
+      "exited": 19,
+      "feeder_storage_m": 1000000.0,
+      "hops": 2,
+      "key": "kinematic-wave-holes-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 80.0,
+      "mixed": true,
+      "offered": 39,
+      "offers": [
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          17,
+          2
+        ],
+        [
+          17,
+          0
+        ],
+        [
+          19,
+          7
+        ],
+        [
+          19,
+          6
+        ],
+        [
+          19,
+          4
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          22,
+          4
+        ],
+        [
+          22,
+          6
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "ring_cells": 2,
+      "ring_storage_m": 32.0,
+      "seed": 2403,
+      "t": 2030.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 4,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2030.0
+      },
+      "exited": 18,
+      "feeder_storage_m": 1000000.0,
+      "hops": 3,
+      "key": "kinematic-wave-holes-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 80.0,
+      "mixed": true,
+      "offered": 26,
+      "offers": [
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          18,
+          3
+        ]
+      ],
+      "ring_cells": 3,
+      "ring_storage_m": 29.5,
+      "seed": 2485,
+      "t": 2030.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 3,
+        "cycles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 5,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2050.0
+      },
+      "exited": 4,
+      "feeder_storage_m": 1000000.0,
+      "hops": 3,
+      "key": "spatial-queue-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 100.0,
+      "mixed": false,
+      "offered": 10,
+      "offers": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          20,
+          6
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          24,
+          3
+        ]
+      ],
+      "ring_cells": 3,
+      "ring_storage_m": 7.5,
+      "seed": 2664,
+      "t": 2050.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 2,
+        "cycles": [
+          [
+            0,
+            1
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 4,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "spatial-queue-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 1960.0
+      },
+      "exited": 8,
+      "feeder_storage_m": 24.5,
+      "hops": 2,
+      "key": "spatial-queue-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 60.0,
+      "mixed": true,
+      "offered": 20,
+      "offers": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          15,
+          4
+        ]
+      ],
+      "ring_cells": 2,
+      "ring_storage_m": 19.5,
+      "seed": 2771,
+      "t": 1960.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 2,
+        "cycles": [
+          [
+            0,
+            1
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 4,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 1950.0
+      },
+      "exited": 6,
+      "feeder_storage_m": 1000000.0,
+      "hops": 2,
+      "key": "kinematic-wave-holes-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 60.0,
+      "mixed": true,
+      "offered": 16,
+      "offers": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          14,
+          7
+        ]
+      ],
+      "ring_cells": 2,
+      "ring_storage_m": 24.5,
+      "seed": 2866,
+      "t": 1950.0
+    },
+    {
+      "census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 4,
+        "cycles": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 6,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 2040.0
+      },
+      "exited": 10,
+      "feeder_storage_m": 1000000.0,
+      "hops": 4,
+      "key": "kinematic-wave-holes-finite-response|v2:drained->whole:physical-gridlock",
+      "len_m": 80.0,
+      "mixed": false,
+      "offered": 20,
+      "offers": [
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          23,
+          7
+        ],
+        [
+          23,
+          8
+        ]
+      ],
+      "ring_cells": 4,
+      "ring_storage_m": 12.5,
+      "seed": 2902,
+      "t": 2040.0
+    }
+  ],
+  "seeds": 3000,
+  "transitions": {
+    "kinematic-wave-holes-finite-response|v2:drained->whole:drained": 2433,
+    "kinematic-wave-holes-finite-response|v2:drained->whole:physical-gridlock": 12,
+    "kinematic-wave-holes-finite-response|v2:physical-gridlock->whole:drained": 21,
+    "kinematic-wave-holes-finite-response|v2:physical-gridlock->whole:physical-gridlock": 148,
+    "kinematic-wave-holes-finite-response|v2:reservation-deadlock->whole:drained": 145,
+    "kinematic-wave-holes-finite-response|v2:reservation-deadlock->whole:physical-gridlock": 237,
+    "spatial-queue-finite-response|v2:drained->whole:drained": 2471,
+    "spatial-queue-finite-response|v2:drained->whole:physical-gridlock": 4,
+    "spatial-queue-finite-response|v2:physical-gridlock->whole:drained": 19,
+    "spatial-queue-finite-response|v2:physical-gridlock->whole:physical-gridlock": 153,
+    "spatial-queue-finite-response|v2:reservation-deadlock->whole:drained": 143,
+    "spatial-queue-finite-response|v2:reservation-deadlock->whole:physical-gridlock": 206
+  }
+}

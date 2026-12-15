@@ -1,0 +1,65 @@
+{
+  "bytes_verified": 662968728,
+  "cargo": {
+    "active_g": 0,
+    "completed_g": 2998275,
+    "pending_g": 0,
+    "source_g": 3000000,
+    "supported_g": 2998275,
+    "unreleased_g": 0,
+    "unsupported_g": 1725
+  },
+  "exact_completion_fraction": "20307298119/34000000000",
+  "files_verified": 417,
+  "mode_partitions": 9,
+  "mode_totals": {
+    "bus": {
+      "active_q": 0,
+      "completed_chain_q": 2090096880000,
+      "completed_q": 4180193760000,
+      "pending_q": 0,
+      "source_q": 1360000000000000,
+      "supported_q": 4180193760000,
+      "unreleased_q": 0,
+      "unsupported_q": 1355819806240000
+    },
+    "car": {
+      "active_q": 0,
+      "completed_chain_q": 1622493752640000,
+      "completed_q": 3244987505280000,
+      "pending_q": 0,
+      "source_q": 3264000000000000,
+      "supported_q": 3244987505280000,
+      "unreleased_q": 0,
+      "unsupported_q": 19012494720000
+    },
+    "noncar": {
+      "active_q": 0,
+      "completed_chain_q": 0,
+      "completed_q": 0,
+      "pending_q": 0,
+      "source_q": 816000000000000,
+      "supported_q": 0,
+      "unreleased_q": 0,
+      "unsupported_q": 816000000000000
+    }
+  },
+  "negative_candidate_witnesses": 2,
+  "original_day_credit": 0,
+  "original_frontier_excess": 1152979,
+  "original_refinement_credit": 0,
+  "pooled": {
+    "active_q": 0,
+    "completed_chain_q": 1624583849520000,
+    "completed_q": 3249167699040000,
+    "pending_q": 0,
+    "source_q": 5440000000000000,
+    "supported_q": 3249167699040000,
+    "unreleased_q": 0,
+    "unsupported_q": 2190832300960000
+  },
+  "predecessors": 15,
+  "scope": "independent hash, source/ledger/identity and numerical evidence audit; no independent whole-day integration",
+  "status": "PASS",
+  "unique_days": 3
+}

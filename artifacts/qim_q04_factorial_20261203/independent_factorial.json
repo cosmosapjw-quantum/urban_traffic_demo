@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "arms": {
+    "g0a0": {
+      "T_before": 8.0894778722862e-12,
+      "T_after": 7.0577302682672816e-12,
+      "L1": 6.937439612711297e-12,
+      "row_bound": 0.0,
+      "requested": 60541,
+      "completed": 60226,
+      "unreachable": 315,
+      "completion_fraction": "60226/60541"
+    },
+    "g0a1": {
+      "T_before": 189.13374384457973,
+      "T_after": 1.2095308261905746e-11,
+      "L1": 378.2674876891586,
+      "row_bound": 0.0,
+      "requested": 60700,
+      "completed": 60505,
+      "unreachable": 195,
+      "completion_fraction": "12101/12140"
+    },
+    "g1a0": {
+      "T_before": 6.735311613296608,
+      "T_after": 8.503306565821322e-12,
+      "L1": 13.47062322659119,
+      "row_bound": 88.39520274129069,
+      "requested": 60741,
+      "completed": 60439,
+      "unreachable": 302,
+      "completion_fraction": "60439/60741"
+    },
+    "g1a1": {
+      "T_before": 190.55864127949457,
+      "T_after": 1.2939766445840828e-11,
+      "L1": 381.11728255898964,
+      "row_bound": 88.39520274129069,
+      "requested": 60903,
+      "completed": 60704,
+      "unreachable": 199,
+      "completion_fraction": "60704/60903"
+    }
+  },
+  "physical_noop_equal": true,
+  "slow_restart_files_equal": 5,
+  "max_post_capacity_excess": 1.2939766445840828e-11,
+  "max_l1_residual": 9.241516131861102e-12
+}

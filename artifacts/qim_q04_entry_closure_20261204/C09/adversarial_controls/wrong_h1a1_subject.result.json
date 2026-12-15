@@ -1,0 +1,29 @@
+{
+  "name": "wrong_h1a1_subject",
+  "argv": [
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+    "full-q04-completion",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject.inputs.json",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_aggregate_controls/wrong_h1a1_subject"
+  ],
+  "started_utc": "2026-12-04T23:39:40.517962+00:00",
+  "finished_utc": "2026-12-04T23:45:26.591585+00:00",
+  "elapsed_wall_s": 346.0736020790064,
+  "exit_code": 1,
+  "expected_error": "physical verification bound to wrong city/arm/final epoch",
+  "expected_refusal_reached": true,
+  "stderr": "Error: \"physical verification bound to wrong city/arm/final epoch\"\n",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "84b63a9a61fa628ad26ecfddd85b6681aa32fb738db5222dcc95f98edd7a7d88",
+  "time_sha256": "6a72c2acbfba65a8a9bd6c7baf73427b55337073590d9c83bb6d99058cf06775",
+  "input_sha256": "1dd528f35d24e2952ad55da7ef04a08d2705d4ec2321ca40d6c4965b7cf3ce3a",
+  "native_output_files": {
+    "wrong_h1a1_subject/COMPLETION_FAILURE.json": "6b2ba8f250ac4bb299d145b51a928abf174e814936da78d15c08a2635604cc0e",
+    "wrong_h1a1_subject/all_epoch_audit.json": "ab5a3e312cb8de62099e5d2fbb2bed2e6e37dbe0f21b28150508cd809be50812",
+    "wrong_h1a1_subject/allocation_audit.json": "5ca6ca443ea11588d60570b273c70a6ebc5fe4ecb514bbf0ec3286a6c767cf37",
+    "wrong_h1a1_subject/entry_native/ENTRY_GATE.json": "21cd4d2eb7f66e314747b31e626af78b384eb00ce068c6237b1aef15fbd94d52",
+    "wrong_h1a1_subject/frontier_audit.json": "92dbe6537f4ad6e3a22d9a954bd078ec2a9ab550ce11b4b2a87541b72cb46bbe"
+  }
+}

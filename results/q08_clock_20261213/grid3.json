@@ -1,0 +1,789 @@
+{
+  "adjacent_refinement": {
+    "0.625_to_0.3125": {
+      "matched_outward_28613": {
+        "both_completed": 28613,
+        "censored_min_T_86400_minus_r_diff_s": {
+          "gt_0_3125_s_count": 0,
+          "gt_0_625_s_count": 0,
+          "gt_1e_9_count": 0,
+          "max_abs_s": 0.0,
+          "max_s": 0.0,
+          "mean_abs_s": 0.0,
+          "mean_signed_s": 0.0,
+          "min_s": 0.0,
+          "n": 28613,
+          "nonzero_count": 0,
+          "p01_s": 0.0,
+          "p05_s": 0.0,
+          "p50_abs_s": 0.0,
+          "p50_s": 0.0,
+          "p95_abs_s": 0.0,
+          "p95_s": 0.0,
+          "p99_abs_s": 0.0,
+          "p99_s": 0.0
+        },
+        "left_only_completed": 0,
+        "matched_outward_cars": 28613,
+        "neither_completed": 0,
+        "offer_to_exit_diff_left_minus_right_s": {
+          "gt_0_3125_s_count": 0,
+          "gt_0_625_s_count": 0,
+          "gt_1e_9_count": 0,
+          "max_abs_s": 0.0,
+          "max_s": 0.0,
+          "mean_abs_s": 0.0,
+          "mean_signed_s": 0.0,
+          "min_s": 0.0,
+          "n": 28613,
+          "nonzero_count": 0,
+          "p01_s": 0.0,
+          "p05_s": 0.0,
+          "p50_abs_s": 0.0,
+          "p50_s": 0.0,
+          "p95_abs_s": 0.0,
+          "p95_s": 0.0,
+          "p99_abs_s": 0.0,
+          "p99_s": 0.0
+        },
+        "release_to_complete_diff_left_minus_right_s": {
+          "gt_0_3125_s_count": 0,
+          "gt_0_625_s_count": 0,
+          "gt_1e_9_count": 0,
+          "max_abs_s": 0.0,
+          "max_s": 0.0,
+          "mean_abs_s": 0.0,
+          "mean_signed_s": 0.0,
+          "min_s": 0.0,
+          "n": 28613,
+          "nonzero_count": 0,
+          "p01_s": 0.0,
+          "p05_s": 0.0,
+          "p50_abs_s": 0.0,
+          "p50_s": 0.0,
+          "p95_abs_s": 0.0,
+          "p95_s": 0.0,
+          "p99_abs_s": 0.0,
+          "p99_s": 0.0
+        },
+        "right_only_completed": 0
+      },
+      "refinement": {
+        "curve": {
+          "cumulative_sinks": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              394.0,
+              2976.0,
+              3633.0,
+              3773.0,
+              17907.0,
+              29693.0,
+              31581.0,
+              38351.0,
+              39293.0,
+              41767.0,
+              42708.0,
+              51991.0,
+              61981.0,
+              63319.0,
+              63597.0,
+              63876.0,
+              63884.0,
+              63884.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              394.0,
+              2976.0,
+              3633.0,
+              3773.0,
+              17907.0,
+              29693.0,
+              31581.0,
+              38351.0,
+              39293.0,
+              41767.0,
+              42708.0,
+              51991.0,
+              61981.0,
+              63319.0,
+              63597.0,
+              63876.0,
+              63884.0,
+              63884.0
+            ]
+          ],
+          "denominator_full_day_vehicles": 63884.0,
+          "max_absolute_fraction": 0.0,
+          "passed": true,
+          "tolerance": 0.02
+        },
+        "means": {
+          "outward_release_to_completion": {
+            "counts": [
+              28613,
+              28613
+            ],
+            "difference_s": 0.0,
+            "means_s": [
+              7133.559499352978,
+              7133.559499352978
+            ],
+            "passed": true,
+            "tolerance_s": 142.67118998705956
+          },
+          "return_release_to_completion": {
+            "counts": [
+              28613,
+              28613
+            ],
+            "difference_s": 0.0,
+            "means_s": [
+              414.0425259062591,
+              414.0425259062591
+            ],
+            "passed": true,
+            "tolerance_s": 8.280850518125181
+          },
+          "road_offer_to_exit": {
+            "counts": [
+              57226,
+              57226
+            ],
+            "difference_s": 0.0,
+            "means_s": [
+              3564.107352216542,
+              3564.107352216542
+            ],
+            "passed": true,
+            "tolerance_s": 71.28214704433084
+          }
+        },
+        "passed": true
+      },
+      "road_stock_288": {
+        "different": 0,
+        "first_stock_diff_t_s": null,
+        "max_absolute_locked_vehicles": 0,
+        "max_absolute_on_road_vehicles": 0,
+        "samples": 288
+      }
+    },
+    "1.25_to_0.3125": {
+      "matched_outward_28613": {
+        "both_completed": 28613,
+        "censored_min_T_86400_minus_r_diff_s": {
+          "gt_0_3125_s_count": 0,
+          "gt_0_625_s_count": 0,
+          "gt_1e_9_count": 0,
+          "max_abs_s": 0.0,
+          "max_s": 0.0,
+          "mean_abs_s": 0.0,
+          "mean_signed_s": 0.0,
+          "min_s": 0.0,
+          "n": 28613,
+          "nonzero_count": 0,
+          "p01_s": 0.0,
+          "p05_s": 0.0,
+          "p50_abs_s": 0.0,
+          "p50_s": 0.0,
+          "p95_abs_s": 0.0,
+          "p95_s": 0.0,
+          "p99_abs_s": 0.0,
+          "p99_s": 0.0
+        },
+        "left_only_completed": 0,
+        "matched_outward_cars": 28613,
+        "neither_completed": 0,
+        "offer_to_exit_diff_left_minus_right_s": {
+          "gt_0_3125_s_count": 0,
+          "gt_0_625_s_count": 0,
+          "gt_1e_9_count": 0,
+          "max_abs_s": 0.0,
+          "max_s": 0.0,
+          "mean_abs_s": 0.0,
+          "mean_signed_s": 0.0,
+          "min_s": 0.0,
+          "n": 28613,
+          "nonzero_count": 0,
+          "p01_s": 0.0,
+          "p05_s": 0.0,
+          "p50_abs_s": 0.0,
+          "p50_s": 0.0,
+          "p95_abs_s": 0.0,
+          "p95_s": 0.0,
+          "p99_abs_s": 0.0,
+          "p99_s": 0.0
+        },
+        "release_to_complete_diff_left_minus_right_s": {
+          "gt_0_3125_s_count": 0,
+          "gt_0_625_s_count": 0,
+          "gt_1e_9_count": 0,
+          "max_abs_s": 0.0,
+          "max_s": 0.0,
+          "mean_abs_s": 0.0,
+          "mean_signed_s": 0.0,
+          "min_s": 0.0,
+          "n": 28613,
+          "nonzero_count": 0,
+          "p01_s": 0.0,
+          "p05_s": 0.0,
+          "p50_abs_s": 0.0,
+          "p50_s": 0.0,
+          "p95_abs_s": 0.0,
+          "p95_s": 0.0,
+          "p99_abs_s": 0.0,
+          "p99_s": 0.0
+        },
+        "right_only_completed": 0
+      },
+      "refinement": {
+        "curve": {
+          "cumulative_sinks": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              394.0,
+              2976.0,
+              3633.0,
+              3773.0,
+              17907.0,
+              29693.0,
+              31581.0,
+              38351.0,
+              39293.0,
+              41767.0,
+              42708.0,
+              51991.0,
+              61981.0,
+              63319.0,
+              63597.0,
+              63876.0,
+              63884.0,
+              63884.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              394.0,
+              2976.0,
+              3633.0,
+              3773.0,
+              17907.0,
+              29693.0,
+              31581.0,
+              38351.0,
+              39293.0,
+              41767.0,
+              42708.0,
+              51991.0,
+              61981.0,
+              63319.0,
+              63597.0,
+              63876.0,
+              63884.0,
+              63884.0
+            ]
+          ],
+          "denominator_full_day_vehicles": 63884.0,
+          "max_absolute_fraction": 0.0,
+          "passed": true,
+          "tolerance": 0.02
+        },
+        "means": {
+          "outward_release_to_completion": {
+            "counts": [
+              28613,
+              28613
+            ],
+            "difference_s": 0.0,
+            "means_s": [
+              7133.559499352978,
+              7133.559499352978
+            ],
+            "passed": true,
+            "tolerance_s": 142.67118998705956
+          },
+          "return_release_to_completion": {
+            "counts": [
+              28613,
+              28613
+            ],
+            "difference_s": 0.0,
+            "means_s": [
+              414.0425259062591,
+              414.0425259062591
+            ],
+            "passed": true,
+            "tolerance_s": 8.280850518125181
+          },
+          "road_offer_to_exit": {
+            "counts": [
+              57226,
+              57226
+            ],
+            "difference_s": 0.0,
+            "means_s": [
+              3564.107352216542,
+              3564.107352216542
+            ],
+            "passed": true,
+            "tolerance_s": 71.28214704433084
+          }
+        },
+        "passed": true
+      },
+      "road_stock_288": {
+        "different": 0,
+        "first_stock_diff_t_s": null,
+        "max_absolute_locked_vehicles": 0,
+        "max_absolute_on_road_vehicles": 0,
+        "samples": 288
+      }
+    },
+    "1.25_to_0.625": {
+      "matched_outward_28613": {
+        "both_completed": 28613,
+        "censored_min_T_86400_minus_r_diff_s": {
+          "gt_0_3125_s_count": 0,
+          "gt_0_625_s_count": 0,
+          "gt_1e_9_count": 0,
+          "max_abs_s": 0.0,
+          "max_s": 0.0,
+          "mean_abs_s": 0.0,
+          "mean_signed_s": 0.0,
+          "min_s": 0.0,
+          "n": 28613,
+          "nonzero_count": 0,
+          "p01_s": 0.0,
+          "p05_s": 0.0,
+          "p50_abs_s": 0.0,
+          "p50_s": 0.0,
+          "p95_abs_s": 0.0,
+          "p95_s": 0.0,
+          "p99_abs_s": 0.0,
+          "p99_s": 0.0
+        },
+        "left_only_completed": 0,
+        "matched_outward_cars": 28613,
+        "neither_completed": 0,
+        "offer_to_exit_diff_left_minus_right_s": {
+          "gt_0_3125_s_count": 0,
+          "gt_0_625_s_count": 0,
+          "gt_1e_9_count": 0,
+          "max_abs_s": 0.0,
+          "max_s": 0.0,
+          "mean_abs_s": 0.0,
+          "mean_signed_s": 0.0,
+          "min_s": 0.0,
+          "n": 28613,
+          "nonzero_count": 0,
+          "p01_s": 0.0,
+          "p05_s": 0.0,
+          "p50_abs_s": 0.0,
+          "p50_s": 0.0,
+          "p95_abs_s": 0.0,
+          "p95_s": 0.0,
+          "p99_abs_s": 0.0,
+          "p99_s": 0.0
+        },
+        "release_to_complete_diff_left_minus_right_s": {
+          "gt_0_3125_s_count": 0,
+          "gt_0_625_s_count": 0,
+          "gt_1e_9_count": 0,
+          "max_abs_s": 0.0,
+          "max_s": 0.0,
+          "mean_abs_s": 0.0,
+          "mean_signed_s": 0.0,
+          "min_s": 0.0,
+          "n": 28613,
+          "nonzero_count": 0,
+          "p01_s": 0.0,
+          "p05_s": 0.0,
+          "p50_abs_s": 0.0,
+          "p50_s": 0.0,
+          "p95_abs_s": 0.0,
+          "p95_s": 0.0,
+          "p99_abs_s": 0.0,
+          "p99_s": 0.0
+        },
+        "right_only_completed": 0
+      },
+      "refinement": {
+        "curve": {
+          "cumulative_sinks": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              394.0,
+              2976.0,
+              3633.0,
+              3773.0,
+              17907.0,
+              29693.0,
+              31581.0,
+              38351.0,
+              39293.0,
+              41767.0,
+              42708.0,
+              51991.0,
+              61981.0,
+              63319.0,
+              63597.0,
+              63876.0,
+              63884.0,
+              63884.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              394.0,
+              2976.0,
+              3633.0,
+              3773.0,
+              17907.0,
+              29693.0,
+              31581.0,
+              38351.0,
+              39293.0,
+              41767.0,
+              42708.0,
+              51991.0,
+              61981.0,
+              63319.0,
+              63597.0,
+              63876.0,
+              63884.0,
+              63884.0
+            ]
+          ],
+          "denominator_full_day_vehicles": 63884.0,
+          "max_absolute_fraction": 0.0,
+          "passed": true,
+          "tolerance": 0.02
+        },
+        "means": {
+          "outward_release_to_completion": {
+            "counts": [
+              28613,
+              28613
+            ],
+            "difference_s": 0.0,
+            "means_s": [
+              7133.559499352978,
+              7133.559499352978
+            ],
+            "passed": true,
+            "tolerance_s": 142.67118998705956
+          },
+          "return_release_to_completion": {
+            "counts": [
+              28613,
+              28613
+            ],
+            "difference_s": 0.0,
+            "means_s": [
+              414.0425259062591,
+              414.0425259062591
+            ],
+            "passed": true,
+            "tolerance_s": 8.280850518125181
+          },
+          "road_offer_to_exit": {
+            "counts": [
+              57226,
+              57226
+            ],
+            "difference_s": 0.0,
+            "means_s": [
+              3564.107352216542,
+              3564.107352216542
+            ],
+            "passed": true,
+            "tolerance_s": 71.28214704433084
+          }
+        },
+        "passed": true
+      },
+      "road_stock_288": {
+        "different": 0,
+        "first_stock_diff_t_s": null,
+        "max_absolute_locked_vehicles": 0,
+        "max_absolute_on_road_vehicles": 0,
+        "samples": 288
+      }
+    }
+  },
+  "derivation_and_invariance": {
+    "invariance_1_25_vs_0_3125": {
+      "closure_window_s65_197_identical": true,
+      "derived_step_s": 0.3125,
+      "multimodal_timetable_and_access_identical": true,
+      "od_and_calendar_identical": true,
+      "only_step_s_and_identities_changed": true,
+      "road_network_and_routes_identical": true,
+      "source_step_s": 1.25
+    },
+    "invariance_1_25_vs_0_625": {
+      "closure_window_s65_197_identical": true,
+      "derived_step_s": 0.625,
+      "multimodal_timetable_and_access_identical": true,
+      "od_and_calendar_identical": true,
+      "only_step_s_and_identities_changed": true,
+      "road_network_and_routes_identical": true,
+      "source_step_s": 1.25
+    },
+    "selfcheck_0_625_exact_file_sha_match": true,
+    "ufine_manifest_sha256": "f755abc4b061280ca59a9f548307a9411a168e497cc87cfa69ad67009a5c4c97",
+    "ufine_manifest_static_identity": "e008890648905fcc9e81ac289cbac670c64109c7df9dc384627bbcbf026b2061",
+    "ufine_mm_identity": "c93acfac068b4847784db0c13f577fb3c569ea07d9463aece5eeda1041f0d921",
+    "ufine_mm_sha256": "d318ed7ecb8784c60c6952f3c6e9075bd60acee788169ed6dae9eca44aeecf88"
+  },
+  "grids": {
+    "0.3125": {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 28613,
+          "max": 16423.511979865565,
+          "mean": 7133.559499352978,
+          "p50": 8403.311223102632,
+          "p95": 12854.941875199576
+        },
+        "return_release_to_completion": {
+          "count": 28613,
+          "max": 1023.1135685622139,
+          "mean": 414.0425259062591,
+          "p50": 401.8856164458339,
+          "p95": 669.9454099293798
+        },
+        "road_offer_to_exit": {
+          "count": 57226,
+          "max": 16076.825467543404,
+          "mean": 3564.107352216542,
+          "p50": 317.56857807083,
+          "p95": 11778.723947337778
+        }
+      },
+      "clock_event_audit": {
+        "boundary_visits": 577508,
+        "prefix_replays": 63882,
+        "preview_steps": 577508,
+        "road_segment_evaluations_3V_plus_R": 1796406,
+        "zero_settlements": 1155016
+      },
+      "executable_sha256": "ae81bf7e6f3399aa7da8508f8e6c30e0228eefc38347ca043a6d51ab6078a880",
+      "label": "ufine_0_3125",
+      "manifest_sha256": "f755abc4b061280ca59a9f548307a9411a168e497cc87cfa69ad67009a5c4c97",
+      "mm_sha256": "d318ed7ecb8784c60c6952f3c6e9075bd60acee788169ed6dae9eca44aeecf88",
+      "peak_rss_bytes": 178249728,
+      "queue_lock": {
+        "cycles_count": 0,
+        "first_sample_s": null,
+        "locked_end": 0
+      },
+      "state_sha256": [
+        "c339e8c50136608ff05236e02e7afc2ccc796c60d71f005e9dd9ccbcd57535e2",
+        "854a44883d0b08198c28199092c157c36b372dad5b76197977b2ea5d54d323d7",
+        "485ffc11484eaabd72ebc54c3a365284f9aa3c7abff0a0fa1874d7e363b6705a",
+        "f5ee54899cb4979a5c04a7b90f132ac7b058d9c278584d2a8e4056869932434a"
+      ],
+      "step_s": 0.3125,
+      "steps_outer": 276480,
+      "transit": {
+        "completed": 26718,
+        "requested": 30020,
+        "stranded": 862,
+        "unfinished": 862,
+        "unreachable": 2440
+      },
+      "vehicles": {
+        "completed_by_mode": [
+          57226,
+          448,
+          6210
+        ],
+        "completed_total": 63884,
+        "conservation_residual": 0,
+        "on_road_end": 0,
+        "pending_entry_end": 0,
+        "trips_created": 63884
+      },
+      "wall_s": 1479.462234691
+    },
+    "0.625": {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 28613,
+          "max": 16423.511979865565,
+          "mean": 7133.559499352978,
+          "p50": 8403.311223102632,
+          "p95": 12854.941875199576
+        },
+        "return_release_to_completion": {
+          "count": 28613,
+          "max": 1023.1135685622139,
+          "mean": 414.0425259062591,
+          "p50": 401.8856164458339,
+          "p95": 669.9454099293798
+        },
+        "road_offer_to_exit": {
+          "count": 57226,
+          "max": 16076.825467543404,
+          "mean": 3564.107352216542,
+          "p50": 317.56857807083,
+          "p95": 11778.723947337778
+        }
+      },
+      "clock_event_audit": {
+        "boundary_visits": 439268,
+        "prefix_replays": 63882,
+        "preview_steps": 439268,
+        "road_segment_evaluations_3V_plus_R": 1381686,
+        "zero_settlements": 878536
+      },
+      "executable_sha256": "b87cbfb542d3cf8775ef2e7d901d597a347db6ac79f009a4798cfa6e07f76d10",
+      "label": "fine_0_625",
+      "manifest_sha256": "918a0b0a79b10ad6be58c7b26b5259615fc2c314e44f5e39de30c0eadfc2b0bf",
+      "mm_sha256": "ce2c4efe291cbff828fb8c2508511b04d8b7efe8377b1d07f1285905b83f7d01",
+      "peak_rss_bytes": 718057472,
+      "queue_lock": {
+        "cycles_count": 0,
+        "first_sample_s": null,
+        "locked_end": 0
+      },
+      "state_sha256": [
+        "cc3d8e989d8f2f790904d07f90b70376f657c4f29c72075c991ab547ee3f444c",
+        "f80bfedea20442a9963b344635430cc3cc30f1bfa14ce3104e95204d80b1fece",
+        "a0e5f0a73f073571cb301c4f673dde61900f43229bf9eafd5931da2690fd2721",
+        "f4cb027c6073d886be01bd3020a4b739877b7106f4f7124baf2986d409cf907e"
+      ],
+      "step_s": 0.625,
+      "steps_outer": 138240,
+      "transit": {
+        "completed": 26718,
+        "requested": 30020,
+        "stranded": 862,
+        "unfinished": 862,
+        "unreachable": 2440
+      },
+      "vehicles": {
+        "completed_by_mode": [
+          57226,
+          448,
+          6210
+        ],
+        "completed_total": 63884,
+        "conservation_residual": 0,
+        "on_road_end": 0,
+        "pending_entry_end": 0,
+        "trips_created": 63884
+      },
+      "wall_s": 1215.350450452
+    },
+    "1.25": {
+      "car_travel_time_s": {
+        "outward_release_to_completion": {
+          "count": 28613,
+          "max": 16423.511979865565,
+          "mean": 7133.559499352978,
+          "p50": 8403.311223102632,
+          "p95": 12854.941875199576
+        },
+        "return_release_to_completion": {
+          "count": 28613,
+          "max": 1023.1135685622139,
+          "mean": 414.0425259062591,
+          "p50": 401.8856164458339,
+          "p95": 669.9454099293798
+        },
+        "road_offer_to_exit": {
+          "count": 57226,
+          "max": 16076.825467543404,
+          "mean": 3564.107352216542,
+          "p50": 317.56857807083,
+          "p95": 11778.723947337778
+        }
+      },
+      "clock_event_audit": {
+        "boundary_visits": 370148,
+        "prefix_replays": 63882,
+        "preview_steps": 370148,
+        "road_segment_evaluations_3V_plus_R": 1174326,
+        "zero_settlements": 740296
+      },
+      "executable_sha256": "b87cbfb542d3cf8775ef2e7d901d597a347db6ac79f009a4798cfa6e07f76d10",
+      "label": "coarse_1_25",
+      "manifest_sha256": "844fa3b71d2347240312e8d1db6bd01b2ecbdb9548dfb082cbbcc68bd2928b4e",
+      "mm_sha256": "089424e4f66ab3e85a1d237666cce7b269513d426e3f65902b7e500c477e07ff",
+      "peak_rss_bytes": 665079808,
+      "queue_lock": {
+        "cycles_count": 0,
+        "first_sample_s": null,
+        "locked_end": 0
+      },
+      "state_sha256": [
+        "c3964241d45347495119db9e9357a2127c908e6abd3f54af11b3b46623c7e79b",
+        "23c95e28776c62c07bbaa0f1e6840fae1d4509a4becfc7989ba151fefeeba4af",
+        "fc18211f780dff6943b15a97d413575c68b968f54f12bfe51bc91e54a3f87da5",
+        "e96dddd112cec0f520a3ec1896d12ea3abe988d1dee34f78be5a1594a4314e2e"
+      ],
+      "step_s": 1.25,
+      "steps_outer": 69120,
+      "transit": {
+        "completed": 26718,
+        "requested": 30020,
+        "stranded": 862,
+        "unfinished": 862,
+        "unreachable": 2440
+      },
+      "vehicles": {
+        "completed_by_mode": [
+          57226,
+          448,
+          6210
+        ],
+        "completed_total": 63884,
+        "conservation_residual": 0,
+        "on_road_end": 0,
+        "pending_entry_end": 0,
+        "trips_created": 63884
+      },
+      "wall_s": 1080.344465272
+    }
+  },
+  "matched_outward_csv_sha256": "4084bd5458e1e8de803b62d0f7d2531de3c86eb39593e7a444f0cf6a755e8e6e",
+  "schema": "metroflow_q08_grid3_v1",
+  "scope": "Third grid (0.3125 s, 276,480 outer steps) verification of fixed-route s65-197 closure under source=causal;clock=anchors with METROFLOW_QIM_EVENT_FAST unset. Stops after three grids without adding a 4th grid.",
+  "verdict": {
+    "both_adjacent_refinements_passed": true,
+    "grid3_passed": true,
+    "ufine_completed_63884_zero_end_stock_zero_locked": true
+  }
+}

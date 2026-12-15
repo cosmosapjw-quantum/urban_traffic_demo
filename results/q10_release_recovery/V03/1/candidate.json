@@ -1,0 +1,34 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "V03",
+  "title": "후보 확정",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "target_version": "1.5.1",
+  "tag_candidate": "v1.5.1",
+  "input_commit": "8ff1782aaf42596004b4371dbf76aba3b6e9918a",
+  "upstream_receipts": {
+    "C10": {
+      "path": "results/q10_release_recovery/C10/2/gate.json",
+      "sha256": "e721217ad9d44a0fff0735e6f924f1d58f5203c793c8d80b0044f3a154fa82d1"
+    },
+    "V01": {
+      "path": "results/q10_release_recovery/V01/3/cleanroom.json",
+      "sha256": "d5c2ce80cdb7deb0401b3704f9c93e9641e5be85ddc98f61eb0411e628ed030e"
+    },
+    "V02": {
+      "path": "results/q10_release_recovery/V02/2/audit.json",
+      "sha256": "05ef6336fe72c44830250f2d393241255538ff7e11af015ba1f3091aaebdf044"
+    }
+  },
+  "release_manifest": {
+    "path": "artifacts/q10_release_recovery_20261214/Q10_RELEASE_MANIFEST.json",
+    "sha256": "7ff9c072b8cc96ddf210e1c985db4617131b0fbd753c23e146aab3b90d0c7fb1"
+  },
+  "synchronized_documents": {
+    "readme_sha256": "5cc110b09b76d450b76d8cd0c657e55a17fc42ffbfe22957af2947b60d300c45",
+    "research_ssot_ko_sha256": "90a9515eb30e6f95cd6f3a786befc86d7c9bab9e38cce2dc75fc8e8ca627c40a"
+  },
+  "non_self_referential_seal_note": "Final RC commit SHA and post-RC cleanroom re-verification are sealed outside the tracked tree in external release evidence.",
+  "diff_identifier": "V03-v1.5.1-release-candidate-seal-and-approved-promotion"
+}

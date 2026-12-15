@@ -1,0 +1,24 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_terminal_synthesis_preserves_native_payload _______________
+
+    def test_terminal_synthesis_preserves_native_payload():
+        raw = PATH.read_bytes()
+        data = json.loads(raw)
+>       view = read_akm_terminal_synthesis(PATH, expected_sha256=hashlib.sha256(raw).hexdigest())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/v1/test_akm_terminal_frontend.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/cosmosapjw/urban_traffic_v03_bottleneck_theory_20261123/artifacts/akm_d13_synthesis_20261129/S06_synthesis.json')
+expected_sha256 = '661d725a7108e2bf8e326ef98d2fcad8e4635dcd6b21b1e994919537a58c8325'
+
+    def read_akm_terminal_synthesis(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+>       raise ValueError("terminal AKM synthesis not supported")
+E       ValueError: terminal AKM synthesis not supported
+
+src/metroflow/ui/akm_receipts.py:132: ValueError
+=========================== short test summary info ============================
+FAILED tests/v1/test_akm_terminal_frontend.py::test_terminal_synthesis_preserves_native_payload
+1 failed, 1 deselected in 0.24s

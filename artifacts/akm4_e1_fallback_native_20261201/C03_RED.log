@@ -1,0 +1,3 @@
+e1 status=exit status: 2 expected_marker=akm4-e1-affine-refine-probe-v0 accepted=false
+k06 status=exit status: 1 expected_marker=VERIFIED_SCOPED accepted=false
+failures=2

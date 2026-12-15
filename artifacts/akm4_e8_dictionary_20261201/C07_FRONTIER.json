@@ -1,0 +1,23 @@
+{
+  "previous_failure": {
+    "kind": "Resource",
+    "message": "packet state budget"
+  },
+  "previous_row_limit": 93789212,
+  "previous_max_journey": 429124528,
+  "current_failure": {
+    "kind": "Resource",
+    "message": "packet junction budget"
+  },
+  "current_row_limit": 102514821,
+  "current_road_allowance": 4920711423,
+  "current_max_journey": 289514792,
+  "input_rows": 95601045,
+  "input_guard_passed": true,
+  "event_budget": 20000,
+  "original_exact_accepted_steps": 0,
+  "frontier_s": 25760.0,
+  "rollback_checkpoint_equal": true,
+  "rollback_canonical_equal": true,
+  "rollback_ledger_equal": true
+}

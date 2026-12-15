@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "coastal_prefix_s": 43200,
+  "state_sha256": "6d42fd879e571b2354dce086f79b0b9cbb13b862ea07cbc43a9f1cd6cdefa853",
+  "full_report_sha256": "aaa3ba4202c6374c0efcbb67573bd38faa1a991ba839009cae97379b766de6a1",
+  "access_sha256": "a63c3e0a7e1152ec748e48f3926194b76c7acd8bea4d9765e06f4f88fce2c483",
+  "final_digest_equal": true,
+  "access_equal": true
+}

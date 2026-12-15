@@ -1,0 +1,47 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "checks": {
+    "trial_snapshot_hash_and_checkpoint": 71,
+    "snapshot_objects": 213,
+    "owner_states": 103020,
+    "carrier_states": 151496,
+    "events": 906309,
+    "fresh_100k_resume": 2
+  },
+  "selected_cases": [
+    {
+      "name": "n1000-dt4-stress0",
+      "state_sha": "f3bc0613a3307c351ce3e42a21e01de8231eceef302ca67ca4575d98a6913ead",
+      "physical_exact": true,
+      "raw_sha": "bcb9fd002f9315b06da7e101c693f564f489c528202e91aaaf2a4bccebfa17ff",
+      "checkpoint_sha": null,
+      "snapshot_exact": true
+    },
+    {
+      "name": "n100000-dt4-stress0",
+      "state_sha": "c14b1bc1b3f8f1f1cfe097a74887d5fa92d020ca707c37aa7e0de13ae0f04992",
+      "physical_exact": true,
+      "raw_sha": "dc9a454b742603ea1e2a06c44c705f8c185287673585317fe50de10ff93e94ad",
+      "checkpoint_sha": "e8e56662b2577316c5a39eb4e1d361593438519d9642580f2ef0a5cf7eee6ec1",
+      "snapshot_exact": true
+    },
+    {
+      "name": "n100000-dt4-stress1",
+      "state_sha": "d1a3e1b3de5985f733104bdd27452fbec3e8ab68c1922438aa4e456e5a633526",
+      "physical_exact": true,
+      "raw_sha": "137569d0b199f750b5b82f1940b56a0c5acf8b836b8689fe2e47e696e58482f7",
+      "checkpoint_sha": "3da406ed094d5d007b99aa634c2088bec94063aab1990fdc8c7f3023a8be8612",
+      "snapshot_exact": true
+    },
+    {
+      "name": "n1000-dt2-stress0",
+      "state_sha": "c6bde3348e9f3dd5afe8ab540ce7c3eff363003060f297d5c51e995bb949d5d9",
+      "physical_exact": true,
+      "raw_sha": "46184ce86d18253708122ed7beb1393550a196a3df27836206144274d48b2d9c",
+      "checkpoint_sha": null,
+      "snapshot_exact": true
+    }
+  ],
+  "predecessor_replay": true,
+  "scope": "exact physical objects and canonical state hashes; not a new continuum convergence theorem"
+}

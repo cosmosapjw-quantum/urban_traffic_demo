@@ -1,0 +1,80 @@
+[
+  {
+    "law": "sq",
+    "source": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/ref_v4b/cases_v4_whole_sq.json",
+    "sha256": "11d70f08fb9f438f6046dc323cd5a779bb42d7f23a445f9f29d2b143ffb83d20",
+    "wall_s": 0.3149635669833515,
+    "exit": 0,
+    "report": {
+      "cases": 48,
+      "events": 12815,
+      "violations": {
+        "storage": 0,
+        "fifo": 0,
+        "approach_capacity": 0,
+        "receive_capacity": 0,
+        "source_causality": 0,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 0.0,
+        "receive_excess_veh": 0.0
+      },
+      "pass": true
+    },
+    "stderr": ""
+  },
+  {
+    "law": "kw",
+    "source": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/ref_v4b/cases_v4_whole_kw.json",
+    "sha256": "b02a8896af1cc7687616c3a2b3a898c44caafb181f4cdbb6ef1fac07a64814a1",
+    "wall_s": 0.3163795590226073,
+    "exit": 0,
+    "report": {
+      "cases": 48,
+      "events": 12546,
+      "violations": {
+        "storage": 0,
+        "fifo": 0,
+        "approach_capacity": 0,
+        "receive_capacity": 0,
+        "source_causality": 0,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 0.0,
+        "receive_excess_veh": 0.0
+      },
+      "pass": true
+    },
+    "stderr": ""
+  },
+  {
+    "law": "pq",
+    "source": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/ref_v4b/cases_v4_whole_pq.json",
+    "sha256": "39c36af8b8070d67709ee2f2eab2f2f4a62d228fae545e7675137ccde54469b0",
+    "wall_s": 0.2272372900042683,
+    "exit": 0,
+    "report": {
+      "cases": 48,
+      "events": 14342,
+      "violations": {
+        "storage": 0,
+        "fifo": 0,
+        "approach_capacity": 0,
+        "receive_capacity": 0,
+        "source_causality": 0,
+        "route_order": 0
+      },
+      "worst": {
+        "storage_m": 0.0,
+        "approach_excess_veh": 0.0,
+        "receive_excess_veh": 0.0
+      },
+      "pass": true
+    },
+    "stderr": ""
+  }
+]

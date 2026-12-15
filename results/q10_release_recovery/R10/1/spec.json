@@ -1,0 +1,71 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "R10",
+  "title": "검증 계약",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "3491b6262000d0e0edd272cc5faab30b30d15993",
+  "upstream_receipts": {
+    "R04": {
+      "path": "results/q10_release_recovery/R04/1/decision.json",
+      "sha256": "174434b9897033366aac05203bcc48976da4bf1c04b5555473f00ce2f0f840b4"
+    },
+    "R08": {
+      "path": "results/q10_release_recovery/R08/1/physics.json",
+      "sha256": "848e34196df982139c5c38e9b1bf69de99e4675e698051e8f9bfac9b84924d6d"
+    },
+    "R09": {
+      "path": "results/q10_release_recovery/R09/1/shape.json",
+      "sha256": "d67d5b766c3170b3c2dec58cde9693db511dd311d44507ac608689eb4bf3823e"
+    }
+  },
+  "verification_contract_artifact": {
+    "path": "artifacts/q10_release_recovery_20261214/Q10_VERIFICATION_CONTRACT.json",
+    "all_b00_b01_r01_to_r09_verified_and_pinned": true,
+    "all_5_b01_witnesses_mapped": true,
+    "q09_blockers_b01_b09_namespace_separated_from_q10_nodes": true,
+    "q09_n02_to_n10_mapped_to_q10_nodes": true,
+    "no_threshold_relaxation": true,
+    "q09_immutable_files_preserved": true
+  },
+  "stage_ii_theory_gate": {
+    "all_10_theory_nodes_verified": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10"],
+    "lean_q10_theorems_verified": 21,
+    "lean_warnings": 0,
+    "lean_sorry_count": 0,
+    "rust_theory_tests_passed": 12,
+    "ready_to_enter_stage_iii_coding_c01_to_c10": true
+  },
+  "tools": {
+    "lean": "Lean 4.36.0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "commands": [
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked -j3 -p metroflow-control --test q10_theory_suite",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "theory_nodes_verified": {
+      "expected": 10,
+      "measured": 10,
+      "unit": "nodes",
+      "tolerance": "exact"
+    },
+    "rust_theory_tests_passed": {
+      "expected": 12,
+      "measured": 12,
+      "unit": "tests",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "Modifying any upstream R01..R09 receipt or weakening no_threshold_relaxation causes r10_verification_contract_binds_all_theory_receipts_and_witnesses to fail immediately.",
+  "diff_identifier": "R10-verification-contract-and-theory-gate",
+  "resources": {
+    "test_wall_s": 4.0
+  },
+  "residual_risks": [
+    "Stage II theory is complete and frozen; Stage III (C01..C10) will now implement and test every contract requirement in Rust with RED->GREEN TDD."
+  ]
+}

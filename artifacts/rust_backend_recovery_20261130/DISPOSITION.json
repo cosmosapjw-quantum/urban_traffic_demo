@@ -1,0 +1,225 @@
+{
+  "status": "VERIFIED_SCOPED_NATIVE_RECOVERY",
+  "scope": "ActiveMeso two-speed model, runtime packaging and dispatch, native independent batch execution; not all historical modules ported",
+  "authority_parent": "d72921f6380597f0d11995f0e5a0a934553e49ab",
+  "new_epoch": false,
+  "release_accepted": false,
+  "original_v03": "BLOCKED_UNCHANGED",
+  "oracle": {
+    "cases": 12,
+    "ticks": 6477,
+    "snapshots": 390,
+    "numeric_fields": 85664,
+    "max_abs_error": 4.547473508864641e-13
+  },
+  "same_input_python_vs_rust": [
+    {
+      "groups": 2,
+      "steps": 400,
+      "source": "actual original Python closure for migration test only",
+      "input_sha256": "25748e7860f4639b3e29679d731e334db9c7c00163a2f9618b88234da84943e5",
+      "python_times_s": [
+        0.09105067804921418,
+        0.09135313890874386,
+        0.09560117195360363
+      ],
+      "python_median_s": 0.09135313890874386,
+      "rust_cached_median_s": 0.000883589,
+      "final_state_checks": 310,
+      "max_abs_error": 0
+    },
+    {
+      "groups": 256,
+      "steps": 400,
+      "source": "actual original Python closure for migration test only",
+      "input_sha256": "781a5288999e538d5d6abc312de7289c48d63bee505cd8966bf8f8d5def0a18b",
+      "python_times_s": [
+        10.229133472079411,
+        10.370288130943663,
+        10.651050603948534
+      ],
+      "python_median_s": 10.370288130943663,
+      "rust_cached_median_s": 0.097546714,
+      "final_state_checks": 39172,
+      "max_abs_error": 1.8189894035458565e-12
+    }
+  ],
+  "batch": [
+    {
+      "threads": 1,
+      "cases": 12,
+      "ticks_per_case": 400,
+      "median_s": 1.2061770649999999,
+      "ordered_state_sha256": [
+        "8bad95c108f701179176dd64cfafe5fb89ded522a2ff25b48aaac2f44ff2791a",
+        "d03cddd4f686bad7427de624fdbb3d25407798ef6ea86dc0f9a9281c4b61c359",
+        "423e52baa072d0ed757c7783d554ae50932f9ffcdb855781755496162188a862",
+        "2fb4c391b1708346b0709692c7cc4e87ebbc34b1987ca038ca2fb4dc353198e9",
+        "7d5d863a424f66f40f4f36f55e6e66eddd7159df1013973e1461b79b7049497e",
+        "62f5da1afd5f39a7132b81c5b008446ee12671e2a66964322fa071929575a4c3",
+        "94248f3dfc2df5b99e6606619b35fc345923b2998c2443def86cde16ec8480eb",
+        "3fad5b013f14f60e37eae4648c86e97a53aaa26d82e0d388d7655234af575508",
+        "df3c33bfd9f1bcce623b3faab7409bc7c9c35e3a869f736899999e07cbec7a53",
+        "3f2a799a4339b94776fea40838c7bdb3c150d158319dd648ef4c6597d405db86",
+        "0e6631db13a0d7c5234bec539e2d44ed2e0756d075dc3886e83105d7c98fca1b",
+        "ace7369f70ab4dfa0ed0ceb006ba006f39e6de2daf2c84e196b8b44b137edd32"
+      ],
+      "peak_rss_bytes": 10039296,
+      "input_sha256": "f7e6c5b4d242d0fd2096d5f62d589e9223f4074f163aae28569f6d8601cf511d"
+    },
+    {
+      "threads": 4,
+      "cases": 12,
+      "ticks_per_case": 400,
+      "median_s": 0.318157669,
+      "ordered_state_sha256": [
+        "8bad95c108f701179176dd64cfafe5fb89ded522a2ff25b48aaac2f44ff2791a",
+        "d03cddd4f686bad7427de624fdbb3d25407798ef6ea86dc0f9a9281c4b61c359",
+        "423e52baa072d0ed757c7783d554ae50932f9ffcdb855781755496162188a862",
+        "2fb4c391b1708346b0709692c7cc4e87ebbc34b1987ca038ca2fb4dc353198e9",
+        "7d5d863a424f66f40f4f36f55e6e66eddd7159df1013973e1461b79b7049497e",
+        "62f5da1afd5f39a7132b81c5b008446ee12671e2a66964322fa071929575a4c3",
+        "94248f3dfc2df5b99e6606619b35fc345923b2998c2443def86cde16ec8480eb",
+        "3fad5b013f14f60e37eae4648c86e97a53aaa26d82e0d388d7655234af575508",
+        "df3c33bfd9f1bcce623b3faab7409bc7c9c35e3a869f736899999e07cbec7a53",
+        "3f2a799a4339b94776fea40838c7bdb3c150d158319dd648ef4c6597d405db86",
+        "0e6631db13a0d7c5234bec539e2d44ed2e0756d075dc3886e83105d7c98fca1b",
+        "ace7369f70ab4dfa0ed0ceb006ba006f39e6de2daf2c84e196b8b44b137edd32"
+      ],
+      "peak_rss_bytes": 12857344,
+      "input_sha256": "f7e6c5b4d242d0fd2096d5f62d589e9223f4074f163aae28569f6d8601cf511d"
+    },
+    {
+      "threads": 8,
+      "cases": 12,
+      "ticks_per_case": 400,
+      "median_s": 0.216556114,
+      "ordered_state_sha256": [
+        "8bad95c108f701179176dd64cfafe5fb89ded522a2ff25b48aaac2f44ff2791a",
+        "d03cddd4f686bad7427de624fdbb3d25407798ef6ea86dc0f9a9281c4b61c359",
+        "423e52baa072d0ed757c7783d554ae50932f9ffcdb855781755496162188a862",
+        "2fb4c391b1708346b0709692c7cc4e87ebbc34b1987ca038ca2fb4dc353198e9",
+        "7d5d863a424f66f40f4f36f55e6e66eddd7159df1013973e1461b79b7049497e",
+        "62f5da1afd5f39a7132b81c5b008446ee12671e2a66964322fa071929575a4c3",
+        "94248f3dfc2df5b99e6606619b35fc345923b2998c2443def86cde16ec8480eb",
+        "3fad5b013f14f60e37eae4648c86e97a53aaa26d82e0d388d7655234af575508",
+        "df3c33bfd9f1bcce623b3faab7409bc7c9c35e3a869f736899999e07cbec7a53",
+        "3f2a799a4339b94776fea40838c7bdb3c150d158319dd648ef4c6597d405db86",
+        "0e6631db13a0d7c5234bec539e2d44ed2e0756d075dc3886e83105d7c98fca1b",
+        "ace7369f70ab4dfa0ed0ceb006ba006f39e6de2daf2c84e196b8b44b137edd32"
+      ],
+      "peak_rss_bytes": 15781888,
+      "input_sha256": "f7e6c5b4d242d0fd2096d5f62d589e9223f4074f163aae28569f6d8601cf511d"
+    },
+    {
+      "threads": 12,
+      "cases": 12,
+      "ticks_per_case": 400,
+      "median_s": 0.161396899,
+      "ordered_state_sha256": [
+        "8bad95c108f701179176dd64cfafe5fb89ded522a2ff25b48aaac2f44ff2791a",
+        "d03cddd4f686bad7427de624fdbb3d25407798ef6ea86dc0f9a9281c4b61c359",
+        "423e52baa072d0ed757c7783d554ae50932f9ffcdb855781755496162188a862",
+        "2fb4c391b1708346b0709692c7cc4e87ebbc34b1987ca038ca2fb4dc353198e9",
+        "7d5d863a424f66f40f4f36f55e6e66eddd7159df1013973e1461b79b7049497e",
+        "62f5da1afd5f39a7132b81c5b008446ee12671e2a66964322fa071929575a4c3",
+        "94248f3dfc2df5b99e6606619b35fc345923b2998c2443def86cde16ec8480eb",
+        "3fad5b013f14f60e37eae4648c86e97a53aaa26d82e0d388d7655234af575508",
+        "df3c33bfd9f1bcce623b3faab7409bc7c9c35e3a869f736899999e07cbec7a53",
+        "3f2a799a4339b94776fea40838c7bdb3c150d158319dd648ef4c6597d405db86",
+        "0e6631db13a0d7c5234bec539e2d44ed2e0756d075dc3886e83105d7c98fca1b",
+        "ace7369f70ab4dfa0ed0ceb006ba006f39e6de2daf2c84e196b8b44b137edd32"
+      ],
+      "peak_rss_bytes": 17596416,
+      "input_sha256": "f7e6c5b4d242d0fd2096d5f62d589e9223f4074f163aae28569f6d8601cf511d"
+    }
+  ],
+  "optimized_256": {
+    "cached": {
+      "median_s": 0.097546714,
+      "state_values": 39173,
+      "base_cost_values": 8,
+      "uncompressed_base_cost_values": 1024,
+      "allocations": {
+        "calls_in_tick_window": 58,
+        "late_calls": 0,
+        "late_requested_bytes": 0,
+        "late_ticks": 200,
+        "requested_bytes_in_tick_window": 196032,
+        "scope": "allocator counter, separate same-state run, after state/workspace construction, includes worker allocations while enabled"
+      },
+      "state_sha256": "8bad95c108f701179176dd64cfafe5fb89ded522a2ff25b48aaac2f44ff2791a",
+      "peak_rss_bytes": 6836224
+    },
+    "avx2_work": {
+      "parallel_splits": 0,
+      "residual_calls": 387,
+      "simd_stage_lanes": 6963200,
+      "stage_updates": 7168000
+    },
+    "kernel_medians": {
+      "n256_cached_t1": 0.097546714,
+      "n256_parallel_t4": 0.101942356,
+      "n256_avx2_t1": 0.097077599,
+      "n256_parallel-avx2_t8": 0.106345814,
+      "n256_baseline_t1": 0.103971117,
+      "n256_parallel-avx2_t4": 0.106640761
+    }
+  },
+  "default_kernel": "cached",
+  "rust_tests_passed": 158,
+  "frontend_tests_passed": 18,
+  "wheel": {
+    "status": "PASS",
+    "wheel": "metroflow-0.0.2-py3-none-any.whl",
+    "python_files": [
+      "metroflow/__init__.py",
+      "metroflow/v1/__init__.py",
+      "metroflow/v1/__main__.py",
+      "metroflow_frontend/__init__.py",
+      "metroflow_frontend/__main__.py",
+      "metroflow_frontend/dispatch.py"
+    ],
+    "default_dependencies": [],
+    "all_files": [
+      "metroflow/__init__.py",
+      "metroflow/v1/__init__.py",
+      "metroflow/v1/__main__.py",
+      "metroflow_frontend/__init__.py",
+      "metroflow_frontend/__main__.py",
+      "metroflow_frontend/dispatch.py",
+      "metroflow-0.0.2.dist-info/METADATA",
+      "metroflow-0.0.2.dist-info/WHEEL",
+      "metroflow-0.0.2.dist-info/entry_points.txt",
+      "metroflow-0.0.2.dist-info/top_level.txt",
+      "metroflow-0.0.2.dist-info/RECORD"
+    ]
+  },
+  "akm3": {
+    "attempts_limit": 30,
+    "attempts_used": 16,
+    "automatic_restart": false,
+    "next": [],
+    "nodes": 16,
+    "original_v03": "BLOCKED_UNCHANGED",
+    "ready": [],
+    "release_accepted": false,
+    "scoped_or_accepted": 15,
+    "status": "VALID_SCIENCE_PLAN_NOT_RELEASE",
+    "terminal": 16,
+    "version": "3.0.0"
+  },
+  "limits": [
+    "legacy Python modules retained as explicit archive, not certified ported",
+    "native suite receipt schema not byte-identical to historical Python suite",
+    "benchmark binary identity recorded separately from final generic batch CLI binary",
+    "no full workspace CI, no original full-day rerun",
+    "legacy Python CI manual only, not executed"
+  ],
+  "evidence": {
+    "benchmark_binary": "bench_optimized/binaries.sha256",
+    "final_binary": "integration/final_binaries.sha256",
+    "parity": "parity_optimized.log",
+    "integration": "integration/rust_final.log"
+  }
+}

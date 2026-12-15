@@ -1,0 +1,9 @@
+# rule C3 (label-invariant tie band, review repair), m2 binaries: policies, twin, stress
+pC3_ah full_C3_arterial-high.json 5 offer
+c3_full_o24 full_C3_original24.json 5 offer
+c3_full_o24_birth full_C3_original24.json 5 birth
+pC3_prior_load full_C3_prior_load.json 5 offer
+pC3_ah_bridge full_C3_ah_bridge.json 5 offer
+pC3_ah_thru10 full_C3_ah_thru10.json 5 offer_dyn
+pC3_ah_thru10_cross2 full_C3_ah_thru10_cross2.json 5 offer_dyn
+pC3_ah_x5 full_C3_arterial-high_x5.json 5 offer

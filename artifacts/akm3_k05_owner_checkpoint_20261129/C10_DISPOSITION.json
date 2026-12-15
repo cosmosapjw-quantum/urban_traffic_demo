@@ -1,0 +1,83 @@
+{
+  "schema": "metroflow_akm3_k05_disposition_v0",
+  "status": "VERIFIED_SCOPED",
+  "decision": "SCOPED_OWNER_CHECKPOINT_SELECTED",
+  "selected_identity": "akm3-k05-owner-span-checkpoint-v0",
+  "supply_identity": "akm3-k04-aligned-footprint-rank-v0",
+  "general_kinetic_baseline": "akm2-p1-conditional-marked-clock-eta8-v0",
+  "attempt": 1,
+  "next": "K06",
+  "scope": "registered fixed directed K04 footprint-rank network; passive velocity mark, not continuous kinetic closure or person trajectory",
+  "release_accepted": false,
+  "original_v03": "BLOCKED_UNCHANGED",
+  "original_transport_ticks": 0,
+  "source_head": "be8cf82afe5e17aa06938178ed45dfdc2aceb492",
+  "registered_arms": 18,
+  "spatial_groups": 6,
+  "fresh_process_resumes": 72,
+  "independent_cell_ticks": 470400,
+  "independent_atom_transfers": 6445260,
+  "checkpoint_ring_slots": 27720,
+  "partition_checks": 90,
+  "ledger": [
+    {
+      "cargo_g": 14700,
+      "count": 5095,
+      "owners": 1,
+      "people": 0,
+      "rank": 1019
+    },
+    {
+      "cargo_g": 12300,
+      "count": 6655,
+      "owners": 1,
+      "people": 0,
+      "rank": 1331
+    },
+    {
+      "cargo_g": 172200,
+      "count": 343906,
+      "owners": 46,
+      "people": 80,
+      "rank": 44426
+    }
+  ],
+  "bench_median_seconds": {
+    "Atoms_1": 0.016282344,
+    "Compact_1": 0.00462011,
+    "Compact_2": 0.031600755
+  },
+  "queue_capacity_bytes": {
+    "Atoms": 2875392,
+    "Compact": 5376
+  },
+  "transfer_operations": {
+    "Atoms": 581531,
+    "Compact": 3366
+  },
+  "rust_tests": 109,
+  "frontend_tests": 7,
+  "k04_replay": "BYTE_IDENTICAL",
+  "native_subagent": "NOT_RUN_NO_EXPOSED_TOOL",
+  "remaining": [
+    "dynamic topology and continuous velocity coupling",
+    "actual whole-person/fleet/service trajectories and multimodal legality",
+    "general network and city scaling",
+    "overall allocator-call census and SIMD",
+    "original release and resource gates"
+  ],
+  "evidence_sha256": {
+    "R07_exact.json": "09fe84d76cd95c7b715f74da63f77dc81910926938829b1e22461a6176cf49f1",
+    "C07_matrix.json": "96e70c586082c3f9f29158f54fdc182319a01165785400b15defc5127dfbc7b6",
+    "C07_summary.json": "de3d72bb445fde18e9e190c0a69ba85c199ea5fce06b41e66fb7d4e862508d1f",
+    "C07_checkpoints.sha256": "9922480133eea824894e75d158ce0fd4fea64dd02dbe068f639555bdabdcb85e",
+    "C08_bench.json": "4bab9d8b9bf4c7c582d04630792903df18aea913e010b82733d1be8c3fdb4370",
+    "C08_host.txt": "af9dc34c18f08bcd84ff83ca76d6a3bb83d920489ff6f98dab42b949381ef41c",
+    "C09_independent.json": "cd8545e576c09517569dacd21976d9b23bd23a015508f17b80c7c79121a5add5",
+    "C09_rust_test.log": "888d289a5456d0724eb648f09e89555e49196acd58125b3abef26699ec6d532a",
+    "C09_frontend_test.log": "5ededeb609c7acdc121da6c97b87fb419910252a11342b3ca610b5e13a673a89",
+    "C09_release_pins.sha256": "98178b2f7823bef49cf481534fa5876cb7f66a8afbe0a730c951acb62388a338",
+    "C10_k04_regression.log": "21f65fe05930f21937bcb84c2e973cc3f4de2d8f357c01020300340fba145e39",
+    "C10_k04_regression_build.log": "56a36bb938275f4e61e07903b80564e887d21ced2e1fe62ee8cc565f50e20082"
+  }
+}

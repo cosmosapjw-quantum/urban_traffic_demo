@@ -1,0 +1,3 @@
+save exit 0
+resume exit 0
+{"continuous_final_sha256": "2e7635eeee8eed39e57a794498cf5c13abe39fe8c34794e8621cd5ff5d45b5f6", "resumed_final_sha256": "2e7635eeee8eed39e57a794498cf5c13abe39fe8c34794e8621cd5ff5d45b5f6", "equal": true, "time_s": [86400.0, 86400.0], "persons_completed": [[71648, 438, 0, 43996], [71648, 438, 0, 43996]]}

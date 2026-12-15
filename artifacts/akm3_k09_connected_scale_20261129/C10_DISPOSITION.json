@@ -1,0 +1,4330 @@
+{
+  "schema": "metroflow_akm3_k09_disposition_v0",
+  "status": "VERIFIED_SCOPED",
+  "decision": "CONNECTED_OWNER_WINDOW_SELECTED",
+  "selected_identity": "akm3-k09-connected-owner-window-v0",
+  "attempt": 1,
+  "next": "K10",
+  "scope": "one authored connected 34-link graph, 16 districts, 1k/10k/30k/100k residents, 06:00\u201320:00 continuous window, fixed legal routes, road car/bus/truck and independent walking; no original city",
+  "source_head": "58b2a74682db316ebfff559fad7328cee8f986c4",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "release_accepted": false,
+  "original_transport_ticks": 0,
+  "original_source": {
+    "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+    "source_calendar_legs": 918450,
+    "source_totals": [
+      120000.0,
+      58801.0,
+      1000.0
+    ],
+    "native_support_by_mode": {
+      "bus": 29999.999999995798,
+      "car": 71999.99999999312,
+      "freight": 0.0,
+      "noncar": 17999.99999999828
+    },
+    "native_audit_schema": "metroflow_akm3_calendar_audit_v1",
+    "native_audit_sha256": "6af87a8a470ff09bbf73811b91c1c71c61b0dacc575336f4235cdb033c8b8db2",
+    "original_geometry_links": 1586,
+    "original_transport_ticks": 0
+  },
+  "arms": [
+    {
+      "checkpoint_bytes": null,
+      "config": {
+        "population": 1000,
+        "step": 4,
+        "stress": false
+      },
+      "connected_crossing_gate": true,
+      "districts": 16,
+      "index_work": {
+        "cargo_checks": 234,
+        "egress_checks": 1020,
+        "rider_checks": 1020
+      },
+      "indexed": true,
+      "input_sha256": "ee6706f1894b7aeef730521251a42a950491b684eae0a270beb7f54256229852",
+      "links": 34,
+      "model_identity": "akm3-k09-connected-owner-window-v0",
+      "nodes": 18,
+      "original_manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "original_transport_ticks": 0,
+      "original_unassessed_cargo_g": 1000000,
+      "original_unassessed_person_legs": {
+        "bus": 30000,
+        "car": 72000,
+        "noncar": 18000
+      },
+      "original_v03": "BLOCKED_UNCHANGED",
+      "physical_sha256": "f3bc0613a3307c351ce3e42a21e01de8231eceef302ca67ca4575d98a6913ead",
+      "physical_vehicles": 744,
+      "release_accepted": false,
+      "resident_count": 1000,
+      "resumed_from": null,
+      "road_people": 510,
+      "road_runs": 1488,
+      "schema": "metroflow_akm3_k09_summary_v0",
+      "scope": "one authored connected graph, fixed legal routes and K07 actual road carrier dynamics; independent constant-speed pedestrian paths; not original V03",
+      "snapshots": [
+        {
+          "absolute_seconds": 36000,
+          "active_runs": 0,
+          "bridges": [
+            {
+              "completed_crossing_rank": 2304000,
+              "completed_crossing_runs": 168,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 2304000,
+              "exited_rank": 2304000,
+              "gross_cut_upper_rank": 92160000
+            },
+            {
+              "completed_crossing_rank": 936960,
+              "completed_crossing_runs": 96,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 936960,
+              "exited_rank": 936960,
+              "gross_cut_upper_rank": 92160000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 494700,
+          "cargo_loaded_g": 0,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 505300,
+          "completed_runs": 523,
+          "delivered_rank": 6501120,
+          "dispatched_rank": 6501120,
+          "dispatched_runs": 523,
+          "final_inclusive": false,
+          "live_rank": 0,
+          "modes": {
+            "Bus": {
+              "completed_chains": 0,
+              "completed_legs": 112,
+              "cross_bridge_completed_legs": 50,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 300,
+              "residents": 150,
+              "scheduled_legs_before_cutoff": 112,
+              "waiting": 150
+            },
+            "Car": {
+              "completed_chains": 0,
+              "completed_legs": 270,
+              "cross_bridge_completed_legs": 142,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 720,
+              "residents": 360,
+              "scheduled_legs_before_cutoff": 270,
+              "waiting": 360
+            },
+            "Walk": {
+              "completed_chains": 0,
+              "completed_legs": 68,
+              "cross_bridge_completed_legs": 34,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 180,
+              "residents": 90,
+              "scheduled_legs_before_cutoff": 68,
+              "waiting": 90
+            }
+          },
+          "pending_rank": 0,
+          "planned_runs": 965,
+          "road_totals": [
+            [
+              2960640,
+              2960640
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              253440,
+              253440
+            ],
+            [
+              430080,
+              430080
+            ],
+            [
+              253440,
+              253440
+            ],
+            [
+              430080,
+              430080
+            ],
+            [
+              253440,
+              253440
+            ],
+            [
+              430080,
+              430080
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              445440,
+              445440
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              453120,
+              453120
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              453120,
+              453120
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              426240,
+              426240
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              410880,
+              410880
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              395520,
+              395520
+            ],
+            [
+              222720,
+              222720
+            ],
+            [
+              395520,
+              395520
+            ],
+            [
+              222720,
+              222720
+            ],
+            [
+              395520,
+              395520
+            ],
+            [
+              222720,
+              222720
+            ],
+            [
+              395520,
+              395520
+            ],
+            [
+              222720,
+              222720
+            ],
+            [
+              395520,
+              395520
+            ],
+            [
+              230400,
+              230400
+            ],
+            [
+              395520,
+              395520
+            ],
+            [
+              230400,
+              230400
+            ],
+            [
+              410880,
+              410880
+            ],
+            [
+              2304000,
+              2304000
+            ],
+            [
+              936960,
+              936960
+            ]
+          ],
+          "state_sha256": "0442ee78369de7d97447e1e3910444c61985296964e45b2f0e5805d80cdd0c5e",
+          "stationary": 400,
+          "tick": 460800
+        },
+        {
+          "absolute_seconds": 57600,
+          "active_runs": 3,
+          "bridges": [
+            {
+              "completed_crossing_rank": 3912960,
+              "completed_crossing_runs": 287,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 3951360,
+              "exited_rank": 3912960,
+              "gross_cut_upper_rank": 230400000
+            },
+            {
+              "completed_crossing_rank": 3010560,
+              "completed_crossing_runs": 240,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 3010560,
+              "exited_rank": 3010560,
+              "gross_cut_upper_rank": 230400000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 980600,
+          "cargo_loaded_g": 19400,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 0,
+          "completed_runs": 1052,
+          "delivered_rank": 13900800,
+          "dispatched_rank": 13958400,
+          "dispatched_runs": 1055,
+          "final_inclusive": false,
+          "live_rank": 57600,
+          "modes": {
+            "Bus": {
+              "completed_chains": 50,
+              "completed_legs": 200,
+              "cross_bridge_completed_legs": 88,
+              "done": 50,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 300,
+              "residents": 150,
+              "scheduled_legs_before_cutoff": 200,
+              "waiting": 100
+            },
+            "Car": {
+              "completed_chains": 120,
+              "completed_legs": 480,
+              "cross_bridge_completed_legs": 248,
+              "done": 120,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 720,
+              "residents": 360,
+              "scheduled_legs_before_cutoff": 480,
+              "waiting": 240
+            },
+            "Walk": {
+              "completed_chains": 29,
+              "completed_legs": 119,
+              "cross_bridge_completed_legs": 64,
+              "done": 29,
+              "egress": 0,
+              "moving": 1,
+              "requested_legs": 180,
+              "residents": 90,
+              "scheduled_legs_before_cutoff": 120,
+              "waiting": 60
+            }
+          },
+          "pending_rank": 0,
+          "planned_runs": 433,
+          "road_totals": [
+            [
+              4938240,
+              4919040
+            ],
+            [
+              3137280,
+              3137280
+            ],
+            [
+              637440,
+              637440
+            ],
+            [
+              737280,
+              737280
+            ],
+            [
+              629760,
+              629760
+            ],
+            [
+              729600,
+              729600
+            ],
+            [
+              629760,
+              629760
+            ],
+            [
+              729600,
+              729600
+            ],
+            [
+              614400,
+              614400
+            ],
+            [
+              744960,
+              744960
+            ],
+            [
+              622080,
+              622080
+            ],
+            [
+              752640,
+              752640
+            ],
+            [
+              622080,
+              622080
+            ],
+            [
+              752640,
+              752640
+            ],
+            [
+              595200,
+              595200
+            ],
+            [
+              744960,
+              744960
+            ],
+            [
+              602880,
+              602880
+            ],
+            [
+              737280,
+              737280
+            ],
+            [
+              579840,
+              579840
+            ],
+            [
+              714240,
+              714240
+            ],
+            [
+              564480,
+              564480
+            ],
+            [
+              679680,
+              679680
+            ],
+            [
+              564480,
+              564480
+            ],
+            [
+              622080,
+              622080
+            ],
+            [
+              572160,
+              572160
+            ],
+            [
+              687360,
+              687360
+            ],
+            [
+              587520,
+              587520
+            ],
+            [
+              702720,
+              702720
+            ],
+            [
+              595200,
+              595200
+            ],
+            [
+              710400,
+              710400
+            ],
+            [
+              602880,
+              602880
+            ],
+            [
+              718080,
+              718080
+            ],
+            [
+              3951360,
+              3912960
+            ],
+            [
+              3010560,
+              3010560
+            ]
+          ],
+          "state_sha256": "1f7b373af6b1d34a2f86fdfa6e65bf1771ca2710b397c6edafe07b638629aff5",
+          "stationary": 400,
+          "tick": 1152000
+        },
+        {
+          "absolute_seconds": 72000,
+          "active_runs": 0,
+          "bridges": [
+            {
+              "completed_crossing_rank": 4830720,
+              "completed_crossing_runs": 378,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 4830720,
+              "exited_rank": 4830720,
+              "gross_cut_upper_rank": 322560000
+            },
+            {
+              "completed_crossing_rank": 4830720,
+              "completed_crossing_runs": 378,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 4830720,
+              "exited_rank": 4830720,
+              "gross_cut_upper_rank": 322560000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 1000000,
+          "cargo_loaded_g": 0,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 0,
+          "completed_runs": 1488,
+          "delivered_rank": 19123200,
+          "dispatched_rank": 19123200,
+          "dispatched_runs": 1488,
+          "final_inclusive": true,
+          "live_rank": 0,
+          "modes": {
+            "Bus": {
+              "completed_chains": 150,
+              "completed_legs": 300,
+              "cross_bridge_completed_legs": 136,
+              "done": 150,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 300,
+              "residents": 150,
+              "scheduled_legs_before_cutoff": 300,
+              "waiting": 0
+            },
+            "Car": {
+              "completed_chains": 360,
+              "completed_legs": 720,
+              "cross_bridge_completed_legs": 376,
+              "done": 360,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 720,
+              "residents": 360,
+              "scheduled_legs_before_cutoff": 720,
+              "waiting": 0
+            },
+            "Walk": {
+              "completed_chains": 90,
+              "completed_legs": 180,
+              "cross_bridge_completed_legs": 96,
+              "done": 90,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 180,
+              "residents": 90,
+              "scheduled_legs_before_cutoff": 180,
+              "waiting": 0
+            }
+          },
+          "pending_rank": 0,
+          "planned_runs": 0,
+          "road_totals": [
+            [
+              5145600,
+              5145600
+            ],
+            [
+              5145600,
+              5145600
+            ],
+            [
+              960000,
+              960000
+            ],
+            [
+              960000,
+              960000
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              960000,
+              960000
+            ],
+            [
+              960000,
+              960000
+            ],
+            [
+              960000,
+              960000
+            ],
+            [
+              960000,
+              960000
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              944640,
+              944640
+            ],
+            [
+              944640,
+              944640
+            ],
+            [
+              921600,
+              921600
+            ],
+            [
+              921600,
+              921600
+            ],
+            [
+              887040,
+              887040
+            ],
+            [
+              887040,
+              887040
+            ],
+            [
+              887040,
+              887040
+            ],
+            [
+              887040,
+              887040
+            ],
+            [
+              894720,
+              894720
+            ],
+            [
+              894720,
+              894720
+            ],
+            [
+              910080,
+              910080
+            ],
+            [
+              910080,
+              910080
+            ],
+            [
+              917760,
+              917760
+            ],
+            [
+              917760,
+              917760
+            ],
+            [
+              925440,
+              925440
+            ],
+            [
+              925440,
+              925440
+            ],
+            [
+              4830720,
+              4830720
+            ],
+            [
+              4830720,
+              4830720
+            ]
+          ],
+          "state_sha256": "f3bc0613a3307c351ce3e42a21e01de8231eceef302ca67ca4575d98a6913ead",
+          "stationary": 400,
+          "tick": 1612800
+        }
+      ],
+      "source_freight_rows": 234,
+      "status": "CONNECTED_WINDOW_EXECUTED_SCOPED",
+      "topology_sha256": "e2a05ad3cc20e01845b55e293d9995e31ea8eb2fa69307ee88ce92f792c636e8",
+      "work": {
+        "departure_checks": 375744,
+        "mixed_class_steps": 17723,
+        "peak_queue_slots": 336,
+        "steps": 403200,
+        "transfer_operations": 85632
+      }
+    },
+    {
+      "checkpoint_bytes": null,
+      "config": {
+        "population": 10000,
+        "step": 4,
+        "stress": false
+      },
+      "connected_crossing_gate": true,
+      "districts": 16,
+      "index_work": {
+        "cargo_checks": 234,
+        "egress_checks": 10200,
+        "rider_checks": 10200
+      },
+      "indexed": true,
+      "input_sha256": "d132df75ac6d938c8cbd3317b9c32f3021eea555f3099f651e362dd3f626ad39",
+      "links": 34,
+      "model_identity": "akm3-k09-connected-owner-window-v0",
+      "nodes": 18,
+      "original_manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "original_transport_ticks": 0,
+      "original_unassessed_cargo_g": 1000000,
+      "original_unassessed_person_legs": {
+        "bus": 30000,
+        "car": 72000,
+        "noncar": 18000
+      },
+      "original_v03": "BLOCKED_UNCHANGED",
+      "physical_sha256": "69531bf90b89b56d6dc4d1fa08005053c93fd784b6fcbf2d05a09379e71230fa",
+      "physical_vehicles": 4407,
+      "release_accepted": false,
+      "resident_count": 10000,
+      "resumed_from": null,
+      "road_people": 5100,
+      "road_runs": 8814,
+      "schema": "metroflow_akm3_k09_summary_v0",
+      "scope": "one authored connected graph, fixed legal routes and K07 actual road carrier dynamics; independent constant-speed pedestrian paths; not original V03",
+      "snapshots": [
+        {
+          "absolute_seconds": 36000,
+          "active_runs": 0,
+          "bridges": [
+            {
+              "completed_crossing_rank": 7956480,
+              "completed_crossing_runs": 840,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 7956480,
+              "exited_rank": 7956480,
+              "gross_cut_upper_rank": 92160000
+            },
+            {
+              "completed_crossing_rank": 6497280,
+              "completed_crossing_runs": 761,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 6497280,
+              "exited_rank": 6497280,
+              "gross_cut_upper_rank": 92160000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 494700,
+          "cargo_loaded_g": 0,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 505300,
+          "completed_runs": 3190,
+          "delivered_rank": 28803840,
+          "dispatched_rank": 28803840,
+          "dispatched_runs": 3190,
+          "final_inclusive": false,
+          "live_rank": 0,
+          "modes": {
+            "Bus": {
+              "completed_chains": 0,
+              "completed_legs": 1125,
+              "cross_bridge_completed_legs": 565,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 3000,
+              "residents": 1500,
+              "scheduled_legs_before_cutoff": 1125,
+              "waiting": 1500
+            },
+            "Car": {
+              "completed_chains": 0,
+              "completed_legs": 2700,
+              "cross_bridge_completed_legs": 1356,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 7200,
+              "residents": 3600,
+              "scheduled_legs_before_cutoff": 2700,
+              "waiting": 3600
+            },
+            "Walk": {
+              "completed_chains": 0,
+              "completed_legs": 675,
+              "cross_bridge_completed_legs": 335,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 1800,
+              "residents": 900,
+              "scheduled_legs_before_cutoff": 675,
+              "waiting": 900
+            }
+          },
+          "pending_rank": 0,
+          "planned_runs": 5624,
+          "road_totals": [
+            [
+              4343040,
+              4343040
+            ],
+            [
+              1628160,
+              1628160
+            ],
+            [
+              1635840,
+              1635840
+            ],
+            [
+              1820160,
+              1820160
+            ],
+            [
+              1635840,
+              1635840
+            ],
+            [
+              1812480,
+              1812480
+            ],
+            [
+              1635840,
+              1635840
+            ],
+            [
+              1812480,
+              1812480
+            ],
+            [
+              1635840,
+              1635840
+            ],
+            [
+              1812480,
+              1812480
+            ],
+            [
+              1635840,
+              1635840
+            ],
+            [
+              1812480,
+              1812480
+            ],
+            [
+              1635840,
+              1635840
+            ],
+            [
+              1835520,
+              1835520
+            ],
+            [
+              1635840,
+              1635840
+            ],
+            [
+              1800960,
+              1800960
+            ],
+            [
+              1635840,
+              1635840
+            ],
+            [
+              1808640,
+              1808640
+            ],
+            [
+              1620480,
+              1620480
+            ],
+            [
+              1808640,
+              1808640
+            ],
+            [
+              1620480,
+              1620480
+            ],
+            [
+              1808640,
+              1808640
+            ],
+            [
+              1620480,
+              1620480
+            ],
+            [
+              1808640,
+              1808640
+            ],
+            [
+              1628160,
+              1628160
+            ],
+            [
+              1808640,
+              1808640
+            ],
+            [
+              1628160,
+              1628160
+            ],
+            [
+              1808640,
+              1808640
+            ],
+            [
+              1628160,
+              1628160
+            ],
+            [
+              1808640,
+              1808640
+            ],
+            [
+              1628160,
+              1628160
+            ],
+            [
+              1808640,
+              1808640
+            ],
+            [
+              7956480,
+              7956480
+            ],
+            [
+              6497280,
+              6497280
+            ]
+          ],
+          "state_sha256": "26fc40bb10ab62dee6fdb5eb8e87c999cd709dcd127c82b09986cd6209bcc67c",
+          "stationary": 4000,
+          "tick": 460800
+        },
+        {
+          "absolute_seconds": 57600,
+          "active_runs": 7,
+          "bridges": [
+            {
+              "completed_crossing_rank": 15041280,
+              "completed_crossing_runs": 1551,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 15087360,
+              "exited_rank": 15041280,
+              "gross_cut_upper_rank": 230400000
+            },
+            {
+              "completed_crossing_rank": 14123520,
+              "completed_crossing_runs": 1503,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 14138880,
+              "exited_rank": 14123520,
+              "gross_cut_upper_rank": 230400000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 980600,
+          "cargo_loaded_g": 19400,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 0,
+          "completed_runs": 6090,
+          "delivered_rank": 58122240,
+          "dispatched_rank": 58225920,
+          "dispatched_runs": 6097,
+          "final_inclusive": false,
+          "live_rank": 103680,
+          "modes": {
+            "Bus": {
+              "completed_chains": 498,
+              "completed_legs": 1998,
+              "cross_bridge_completed_legs": 1007,
+              "done": 498,
+              "egress": 0,
+              "moving": 2,
+              "requested_legs": 3000,
+              "residents": 1500,
+              "scheduled_legs_before_cutoff": 2000,
+              "waiting": 1000
+            },
+            "Car": {
+              "completed_chains": 1197,
+              "completed_legs": 4797,
+              "cross_bridge_completed_legs": 2406,
+              "done": 1197,
+              "egress": 1,
+              "moving": 2,
+              "requested_legs": 7200,
+              "residents": 3600,
+              "scheduled_legs_before_cutoff": 4800,
+              "waiting": 2400
+            },
+            "Walk": {
+              "completed_chains": 297,
+              "completed_legs": 1197,
+              "cross_bridge_completed_legs": 597,
+              "done": 297,
+              "egress": 0,
+              "moving": 3,
+              "requested_legs": 1800,
+              "residents": 900,
+              "scheduled_legs_before_cutoff": 1200,
+              "waiting": 600
+            }
+          },
+          "pending_rank": 0,
+          "planned_runs": 2717,
+          "road_totals": [
+            [
+              7687680,
+              7668480
+            ],
+            [
+              5902080,
+              5902080
+            ],
+            [
+              3379200,
+              3379200
+            ],
+            [
+              3494400,
+              3494400
+            ],
+            [
+              3371520,
+              3371520
+            ],
+            [
+              3486720,
+              3486720
+            ],
+            [
+              3371520,
+              3371520
+            ],
+            [
+              3477760,
+              3471360
+            ],
+            [
+              3379200,
+              3379200
+            ],
+            [
+              3479040,
+              3479040
+            ],
+            [
+              3386880,
+              3386880
+            ],
+            [
+              3502080,
+              3502080
+            ],
+            [
+              3409920,
+              3409920
+            ],
+            [
+              3525120,
+              3525120
+            ],
+            [
+              3375360,
+              3366400
+            ],
+            [
+              3502080,
+              3502080
+            ],
+            [
+              3367680,
+              3367680
+            ],
+            [
+              3502080,
+              3502080
+            ],
+            [
+              3352320,
+              3352320
+            ],
+            [
+              3479040,
+              3479040
+            ],
+            [
+              3352320,
+              3352320
+            ],
+            [
+              3467520,
+              3467520
+            ],
+            [
+              3352320,
+              3344640
+            ],
+            [
+              3409920,
+              3409920
+            ],
+            [
+              3360000,
+              3360000
+            ],
+            [
+              3475200,
+              3475200
+            ],
+            [
+              3360000,
+              3360000
+            ],
+            [
+              3475200,
+              3475200
+            ],
+            [
+              3360000,
+              3360000
+            ],
+            [
+              3475200,
+              3475200
+            ],
+            [
+              3360000,
+              3360000
+            ],
+            [
+              3475200,
+              3475200
+            ],
+            [
+              15087360,
+              15041280
+            ],
+            [
+              14138880,
+              14123520
+            ]
+          ],
+          "state_sha256": "be42385746de679194051439b1eff6049d20b9b69011cfe35bdff1ce88ac7f05",
+          "stationary": 4000,
+          "tick": 1152000
+        },
+        {
+          "absolute_seconds": 72000,
+          "active_runs": 0,
+          "bridges": [
+            {
+              "completed_crossing_rank": 20574720,
+              "completed_crossing_runs": 2211,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 20574720,
+              "exited_rank": 20574720,
+              "gross_cut_upper_rank": 322560000
+            },
+            {
+              "completed_crossing_rank": 20574720,
+              "completed_crossing_runs": 2211,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 20574720,
+              "exited_rank": 20574720,
+              "gross_cut_upper_rank": 322560000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 1000000,
+          "cargo_loaded_g": 0,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 0,
+          "completed_runs": 8814,
+          "delivered_rank": 81884160,
+          "dispatched_rank": 81884160,
+          "dispatched_runs": 8814,
+          "final_inclusive": true,
+          "live_rank": 0,
+          "modes": {
+            "Bus": {
+              "completed_chains": 1500,
+              "completed_legs": 3000,
+              "cross_bridge_completed_legs": 1512,
+              "done": 1500,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 3000,
+              "residents": 1500,
+              "scheduled_legs_before_cutoff": 3000,
+              "waiting": 0
+            },
+            "Car": {
+              "completed_chains": 3600,
+              "completed_legs": 7200,
+              "cross_bridge_completed_legs": 3608,
+              "done": 3600,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 7200,
+              "residents": 3600,
+              "scheduled_legs_before_cutoff": 7200,
+              "waiting": 0
+            },
+            "Walk": {
+              "completed_chains": 900,
+              "completed_legs": 1800,
+              "cross_bridge_completed_legs": 896,
+              "done": 900,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 1800,
+              "residents": 900,
+              "scheduled_legs_before_cutoff": 1800,
+              "waiting": 0
+            }
+          },
+          "pending_rank": 0,
+          "planned_runs": 0,
+          "road_totals": [
+            [
+              9054720,
+              9054720
+            ],
+            [
+              9054720,
+              9054720
+            ],
+            [
+              4861440,
+              4861440
+            ],
+            [
+              4861440,
+              4861440
+            ],
+            [
+              4853760,
+              4853760
+            ],
+            [
+              4853760,
+              4853760
+            ],
+            [
+              4853760,
+              4853760
+            ],
+            [
+              4853760,
+              4853760
+            ],
+            [
+              4861440,
+              4861440
+            ],
+            [
+              4861440,
+              4861440
+            ],
+            [
+              4869120,
+              4869120
+            ],
+            [
+              4869120,
+              4869120
+            ],
+            [
+              4892160,
+              4892160
+            ],
+            [
+              4892160,
+              4892160
+            ],
+            [
+              4876800,
+              4876800
+            ],
+            [
+              4876800,
+              4876800
+            ],
+            [
+              4869120,
+              4869120
+            ],
+            [
+              4869120,
+              4869120
+            ],
+            [
+              4853760,
+              4853760
+            ],
+            [
+              4853760,
+              4853760
+            ],
+            [
+              4834560,
+              4834560
+            ],
+            [
+              4834560,
+              4834560
+            ],
+            [
+              4834560,
+              4834560
+            ],
+            [
+              4834560,
+              4834560
+            ],
+            [
+              4842240,
+              4842240
+            ],
+            [
+              4842240,
+              4842240
+            ],
+            [
+              4842240,
+              4842240
+            ],
+            [
+              4842240,
+              4842240
+            ],
+            [
+              4842240,
+              4842240
+            ],
+            [
+              4842240,
+              4842240
+            ],
+            [
+              4842240,
+              4842240
+            ],
+            [
+              4842240,
+              4842240
+            ],
+            [
+              20574720,
+              20574720
+            ],
+            [
+              20574720,
+              20574720
+            ]
+          ],
+          "state_sha256": "69531bf90b89b56d6dc4d1fa08005053c93fd784b6fcbf2d05a09379e71230fa",
+          "stationary": 4000,
+          "tick": 1612800
+        }
+      ],
+      "source_freight_rows": 234,
+      "status": "CONNECTED_WINDOW_EXECUTED_SCOPED",
+      "topology_sha256": "e2a05ad3cc20e01845b55e293d9995e31ea8eb2fa69307ee88ce92f792c636e8",
+      "work": {
+        "departure_checks": 383206,
+        "mixed_class_steps": 131753,
+        "peak_queue_slots": 344,
+        "steps": 403200,
+        "transfer_operations": 372440
+      }
+    },
+    {
+      "checkpoint_bytes": null,
+      "config": {
+        "population": 30000,
+        "step": 4,
+        "stress": false
+      },
+      "connected_crossing_gate": true,
+      "districts": 16,
+      "index_work": {
+        "cargo_checks": 234,
+        "egress_checks": 30600,
+        "rider_checks": 30600
+      },
+      "indexed": true,
+      "input_sha256": "07534fc444bf8b9c3dad490d8cb03d41c3976ec789c4c7dcb5e6da7db31fc3ba",
+      "links": 34,
+      "model_identity": "akm3-k09-connected-owner-window-v0",
+      "nodes": 18,
+      "original_manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "original_transport_ticks": 0,
+      "original_unassessed_cargo_g": 1000000,
+      "original_unassessed_person_legs": {
+        "bus": 30000,
+        "car": 72000,
+        "noncar": 18000
+      },
+      "original_v03": "BLOCKED_UNCHANGED",
+      "physical_sha256": "1bf1c33a7b69bdcdc263b8f40adc84e89ee34b4735e65cfcd829cd9787afc752",
+      "physical_vehicles": 11706,
+      "release_accepted": false,
+      "resident_count": 30000,
+      "resumed_from": null,
+      "road_people": 15300,
+      "road_runs": 23412,
+      "schema": "metroflow_akm3_k09_summary_v0",
+      "scope": "one authored connected graph, fixed legal routes and K07 actual road carrier dynamics; independent constant-speed pedestrian paths; not original V03",
+      "snapshots": [
+        {
+          "absolute_seconds": 36000,
+          "active_runs": 0,
+          "bridges": [
+            {
+              "completed_crossing_rank": 18677760,
+              "completed_crossing_runs": 2212,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 18677760,
+              "exited_rank": 18677760,
+              "gross_cut_upper_rank": 92160000
+            },
+            {
+              "completed_crossing_rank": 17264640,
+              "completed_crossing_runs": 2136,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 17264640,
+              "exited_rank": 17264640,
+              "gross_cut_upper_rank": 92160000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 494700,
+          "cargo_loaded_g": 0,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 505300,
+          "completed_runs": 8689,
+          "delivered_rank": 71796480,
+          "dispatched_rank": 71796480,
+          "dispatched_runs": 8689,
+          "final_inclusive": false,
+          "live_rank": 0,
+          "modes": {
+            "Bus": {
+              "completed_chains": 0,
+              "completed_legs": 3375,
+              "cross_bridge_completed_legs": 1692,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 9000,
+              "residents": 4500,
+              "scheduled_legs_before_cutoff": 3375,
+              "waiting": 4500
+            },
+            "Car": {
+              "completed_chains": 0,
+              "completed_legs": 8100,
+              "cross_bridge_completed_legs": 4052,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 21600,
+              "residents": 10800,
+              "scheduled_legs_before_cutoff": 8100,
+              "waiting": 10800
+            },
+            "Walk": {
+              "completed_chains": 0,
+              "completed_legs": 2025,
+              "cross_bridge_completed_legs": 1008,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 5400,
+              "residents": 2700,
+              "scheduled_legs_before_cutoff": 2025,
+              "waiting": 2700
+            }
+          },
+          "pending_rank": 0,
+          "planned_runs": 14723,
+          "road_totals": [
+            [
+              7031040,
+              7031040
+            ],
+            [
+              4316160,
+              4316160
+            ],
+            [
+              4323840,
+              4323840
+            ],
+            [
+              4508160,
+              4508160
+            ],
+            [
+              4323840,
+              4323840
+            ],
+            [
+              4508160,
+              4508160
+            ],
+            [
+              4323840,
+              4323840
+            ],
+            [
+              4508160,
+              4508160
+            ],
+            [
+              4316160,
+              4316160
+            ],
+            [
+              4508160,
+              4508160
+            ],
+            [
+              4316160,
+              4316160
+            ],
+            [
+              4508160,
+              4508160
+            ],
+            [
+              4316160,
+              4316160
+            ],
+            [
+              4508160,
+              4508160
+            ],
+            [
+              4316160,
+              4316160
+            ],
+            [
+              4488960,
+              4488960
+            ],
+            [
+              4316160,
+              4316160
+            ],
+            [
+              4496640,
+              4496640
+            ],
+            [
+              4316160,
+              4316160
+            ],
+            [
+              4488960,
+              4488960
+            ],
+            [
+              4316160,
+              4316160
+            ],
+            [
+              4488960,
+              4488960
+            ],
+            [
+              4316160,
+              4316160
+            ],
+            [
+              4488960,
+              4488960
+            ],
+            [
+              4316160,
+              4316160
+            ],
+            [
+              4488960,
+              4488960
+            ],
+            [
+              4316160,
+              4316160
+            ],
+            [
+              4496640,
+              4496640
+            ],
+            [
+              4316160,
+              4316160
+            ],
+            [
+              4496640,
+              4496640
+            ],
+            [
+              4316160,
+              4316160
+            ],
+            [
+              4496640,
+              4496640
+            ],
+            [
+              18677760,
+              18677760
+            ],
+            [
+              17264640,
+              17264640
+            ]
+          ],
+          "state_sha256": "32e6160221509748ed40e639da001bfb77bd8c6de3d1bbcf5331ad27d23ff6ef",
+          "stationary": 12000,
+          "tick": 460800
+        },
+        {
+          "absolute_seconds": 57600,
+          "active_runs": 17,
+          "bridges": [
+            {
+              "completed_crossing_rank": 34195200,
+              "completed_crossing_runs": 3996,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 34295040,
+              "exited_rank": 34218240,
+              "gross_cut_upper_rank": 230400000
+            },
+            {
+              "completed_crossing_rank": 33338880,
+              "completed_crossing_runs": 3953,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 33354240,
+              "exited_rank": 33346560,
+              "gross_cut_upper_rank": 230400000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 980600,
+          "cargo_loaded_g": 19400,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 0,
+          "completed_runs": 15878,
+          "delivered_rank": 134807040,
+          "dispatched_rank": 134995200,
+          "dispatched_runs": 15895,
+          "final_inclusive": false,
+          "live_rank": 186880,
+          "modes": {
+            "Bus": {
+              "completed_chains": 1494,
+              "completed_legs": 5994,
+              "cross_bridge_completed_legs": 3006,
+              "done": 1494,
+              "egress": 0,
+              "moving": 6,
+              "requested_legs": 9000,
+              "residents": 4500,
+              "scheduled_legs_before_cutoff": 6000,
+              "waiting": 3000
+            },
+            "Car": {
+              "completed_chains": 3589,
+              "completed_legs": 14389,
+              "cross_bridge_completed_legs": 7200,
+              "done": 3589,
+              "egress": 0,
+              "moving": 11,
+              "requested_legs": 21600,
+              "residents": 10800,
+              "scheduled_legs_before_cutoff": 14400,
+              "waiting": 7200
+            },
+            "Walk": {
+              "completed_chains": 884,
+              "completed_legs": 3584,
+              "cross_bridge_completed_legs": 1787,
+              "done": 884,
+              "egress": 0,
+              "moving": 16,
+              "requested_legs": 5400,
+              "residents": 2700,
+              "scheduled_legs_before_cutoff": 3600,
+              "waiting": 1800
+            }
+          },
+          "pending_rank": 1280,
+          "planned_runs": 7517,
+          "road_totals": [
+            [
+              12480000,
+              12460800
+            ],
+            [
+              10694400,
+              10686720
+            ],
+            [
+              8179200,
+              8179200
+            ],
+            [
+              8294400,
+              8294400
+            ],
+            [
+              8179200,
+              8179200
+            ],
+            [
+              8294400,
+              8286720
+            ],
+            [
+              8179200,
+              8179200
+            ],
+            [
+              8286720,
+              8286720
+            ],
+            [
+              8171520,
+              8171520
+            ],
+            [
+              8286720,
+              8286720
+            ],
+            [
+              8171520,
+              8171520
+            ],
+            [
+              8286720,
+              8286720
+            ],
+            [
+              8170240,
+              8163840
+            ],
+            [
+              8279040,
+              8279040
+            ],
+            [
+              8152320,
+              8152320
+            ],
+            [
+              8286720,
+              8286720
+            ],
+            [
+              8167680,
+              8160000
+            ],
+            [
+              8294400,
+              8294400
+            ],
+            [
+              8160000,
+              8160000
+            ],
+            [
+              8279040,
+              8279040
+            ],
+            [
+              8152320,
+              8136960
+            ],
+            [
+              8244480,
+              8244480
+            ],
+            [
+              8152320,
+              8152320
+            ],
+            [
+              8202240,
+              8202240
+            ],
+            [
+              8160000,
+              8160000
+            ],
+            [
+              8275200,
+              8259840
+            ],
+            [
+              8167680,
+              8160000
+            ],
+            [
+              8275200,
+              8267520
+            ],
+            [
+              8175360,
+              8175360
+            ],
+            [
+              8290560,
+              8282880
+            ],
+            [
+              8175360,
+              8175360
+            ],
+            [
+              8282880,
+              8282880
+            ],
+            [
+              34295040,
+              34218240
+            ],
+            [
+              33354240,
+              33346560
+            ]
+          ],
+          "state_sha256": "8b5bee461848b00591ad96cae2a36a358708a77bb335382a090499e59979e98e",
+          "stationary": 12000,
+          "tick": 1152000
+        },
+        {
+          "absolute_seconds": 72000,
+          "active_runs": 0,
+          "bridges": [
+            {
+              "completed_crossing_rank": 49006080,
+              "completed_crossing_runs": 5862,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 49006080,
+              "exited_rank": 49006080,
+              "gross_cut_upper_rank": 322560000
+            },
+            {
+              "completed_crossing_rank": 49006080,
+              "completed_crossing_runs": 5862,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 49006080,
+              "exited_rank": 49006080,
+              "gross_cut_upper_rank": 322560000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 1000000,
+          "cargo_loaded_g": 0,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 0,
+          "completed_runs": 23412,
+          "delivered_rank": 195517440,
+          "dispatched_rank": 195517440,
+          "dispatched_runs": 23412,
+          "final_inclusive": true,
+          "live_rank": 0,
+          "modes": {
+            "Bus": {
+              "completed_chains": 4500,
+              "completed_legs": 9000,
+              "cross_bridge_completed_legs": 4514,
+              "done": 4500,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 9000,
+              "residents": 4500,
+              "scheduled_legs_before_cutoff": 9000,
+              "waiting": 0
+            },
+            "Car": {
+              "completed_chains": 10800,
+              "completed_legs": 21600,
+              "cross_bridge_completed_legs": 10808,
+              "done": 10800,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 21600,
+              "residents": 10800,
+              "scheduled_legs_before_cutoff": 21600,
+              "waiting": 0
+            },
+            "Walk": {
+              "completed_chains": 2700,
+              "completed_legs": 5400,
+              "cross_bridge_completed_legs": 2694,
+              "done": 2700,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 5400,
+              "residents": 2700,
+              "scheduled_legs_before_cutoff": 5400,
+              "waiting": 0
+            }
+          },
+          "pending_rank": 0,
+          "planned_runs": 0,
+          "road_totals": [
+            [
+              16151040,
+              16151040
+            ],
+            [
+              16151040,
+              16151040
+            ],
+            [
+              11965440,
+              11965440
+            ],
+            [
+              11965440,
+              11965440
+            ],
+            [
+              11965440,
+              11965440
+            ],
+            [
+              11965440,
+              11965440
+            ],
+            [
+              11965440,
+              11965440
+            ],
+            [
+              11965440,
+              11965440
+            ],
+            [
+              11957760,
+              11957760
+            ],
+            [
+              11957760,
+              11957760
+            ],
+            [
+              11957760,
+              11957760
+            ],
+            [
+              11957760,
+              11957760
+            ],
+            [
+              11957760,
+              11957760
+            ],
+            [
+              11957760,
+              11957760
+            ],
+            [
+              11957760,
+              11957760
+            ],
+            [
+              11957760,
+              11957760
+            ],
+            [
+              11973120,
+              11973120
+            ],
+            [
+              11973120,
+              11973120
+            ],
+            [
+              11965440,
+              11965440
+            ],
+            [
+              11965440,
+              11965440
+            ],
+            [
+              11938560,
+              11938560
+            ],
+            [
+              11938560,
+              11938560
+            ],
+            [
+              11938560,
+              11938560
+            ],
+            [
+              11938560,
+              11938560
+            ],
+            [
+              11946240,
+              11946240
+            ],
+            [
+              11946240,
+              11946240
+            ],
+            [
+              11953920,
+              11953920
+            ],
+            [
+              11953920,
+              11953920
+            ],
+            [
+              11961600,
+              11961600
+            ],
+            [
+              11961600,
+              11961600
+            ],
+            [
+              11961600,
+              11961600
+            ],
+            [
+              11961600,
+              11961600
+            ],
+            [
+              49006080,
+              49006080
+            ],
+            [
+              49006080,
+              49006080
+            ]
+          ],
+          "state_sha256": "1bf1c33a7b69bdcdc263b8f40adc84e89ee34b4735e65cfcd829cd9787afc752",
+          "stationary": 12000,
+          "tick": 1612800
+        }
+      ],
+      "source_freight_rows": 234,
+      "status": "CONNECTED_WINDOW_EXECUTED_SCOPED",
+      "topology_sha256": "e2a05ad3cc20e01845b55e293d9995e31ea8eb2fa69307ee88ce92f792c636e8",
+      "work": {
+        "departure_checks": 397804,
+        "mixed_class_steps": 174811,
+        "peak_queue_slots": 452,
+        "steps": 403200,
+        "transfer_operations": 898244
+      }
+    },
+    {
+      "checkpoint_bytes": 26995489,
+      "config": {
+        "population": 100000,
+        "step": 4,
+        "stress": false
+      },
+      "connected_crossing_gate": true,
+      "districts": 16,
+      "index_work": {
+        "cargo_checks": 234,
+        "egress_checks": 102000,
+        "rider_checks": 102000
+      },
+      "indexed": true,
+      "input_sha256": "1a47acd4c544be5c236cff73fa3405299fda87a57d54c7a0a994678b54e1835f",
+      "links": 34,
+      "model_identity": "akm3-k09-connected-owner-window-v0",
+      "nodes": 18,
+      "original_manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "original_transport_ticks": 0,
+      "original_unassessed_cargo_g": 1000000,
+      "original_unassessed_person_legs": {
+        "bus": 30000,
+        "car": 72000,
+        "noncar": 18000
+      },
+      "original_v03": "BLOCKED_UNCHANGED",
+      "physical_sha256": "c14b1bc1b3f8f1f1cfe097a74887d5fa92d020ca707c37aa7e0de13ae0f04992",
+      "physical_vehicles": 37130,
+      "release_accepted": false,
+      "resident_count": 100000,
+      "resumed_from": null,
+      "road_people": 51000,
+      "road_runs": 74260,
+      "schema": "metroflow_akm3_k09_summary_v0",
+      "scope": "one authored connected graph, fixed legal routes and K07 actual road carrier dynamics; independent constant-speed pedestrian paths; not original V03",
+      "snapshots": [
+        {
+          "absolute_seconds": 36000,
+          "active_runs": 0,
+          "bridges": [
+            {
+              "completed_crossing_rank": 55818240,
+              "completed_crossing_runs": 6992,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 55818240,
+              "exited_rank": 55818240,
+              "gross_cut_upper_rank": 92160000
+            },
+            {
+              "completed_crossing_rank": 54435840,
+              "completed_crossing_runs": 6920,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 54435840,
+              "exited_rank": 54435840,
+              "gross_cut_upper_rank": 92160000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 494700,
+          "cargo_loaded_g": 0,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 505300,
+          "completed_runs": 27813,
+          "delivered_rank": 220389120,
+          "dispatched_rank": 220389120,
+          "dispatched_runs": 27813,
+          "final_inclusive": false,
+          "live_rank": 0,
+          "modes": {
+            "Bus": {
+              "completed_chains": 0,
+              "completed_legs": 11250,
+              "cross_bridge_completed_legs": 5632,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 30000,
+              "residents": 15000,
+              "scheduled_legs_before_cutoff": 11250,
+              "waiting": 15000
+            },
+            "Car": {
+              "completed_chains": 0,
+              "completed_legs": 27000,
+              "cross_bridge_completed_legs": 13504,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 72000,
+              "residents": 36000,
+              "scheduled_legs_before_cutoff": 27000,
+              "waiting": 36000
+            },
+            "Walk": {
+              "completed_chains": 0,
+              "completed_legs": 6750,
+              "cross_bridge_completed_legs": 3368,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 18000,
+              "residents": 9000,
+              "scheduled_legs_before_cutoff": 6750,
+              "waiting": 9000
+            }
+          },
+          "pending_rank": 0,
+          "planned_runs": 46447,
+          "road_totals": [
+            [
+              16316160,
+              16316160
+            ],
+            [
+              13608960,
+              13608960
+            ],
+            [
+              13608960,
+              13608960
+            ],
+            [
+              13800960,
+              13800960
+            ],
+            [
+              13608960,
+              13608960
+            ],
+            [
+              13800960,
+              13800960
+            ],
+            [
+              13608960,
+              13608960
+            ],
+            [
+              13800960,
+              13800960
+            ],
+            [
+              13608960,
+              13608960
+            ],
+            [
+              13800960,
+              13800960
+            ],
+            [
+              13608960,
+              13608960
+            ],
+            [
+              13800960,
+              13800960
+            ],
+            [
+              13608960,
+              13608960
+            ],
+            [
+              13800960,
+              13800960
+            ],
+            [
+              13608960,
+              13608960
+            ],
+            [
+              13781760,
+              13781760
+            ],
+            [
+              13601280,
+              13601280
+            ],
+            [
+              13774080,
+              13774080
+            ],
+            [
+              13601280,
+              13601280
+            ],
+            [
+              13774080,
+              13774080
+            ],
+            [
+              13601280,
+              13601280
+            ],
+            [
+              13774080,
+              13774080
+            ],
+            [
+              13601280,
+              13601280
+            ],
+            [
+              13774080,
+              13774080
+            ],
+            [
+              13601280,
+              13601280
+            ],
+            [
+              13774080,
+              13774080
+            ],
+            [
+              13601280,
+              13601280
+            ],
+            [
+              13774080,
+              13774080
+            ],
+            [
+              13601280,
+              13601280
+            ],
+            [
+              13774080,
+              13774080
+            ],
+            [
+              13601280,
+              13601280
+            ],
+            [
+              13774080,
+              13774080
+            ],
+            [
+              55818240,
+              55818240
+            ],
+            [
+              54435840,
+              54435840
+            ]
+          ],
+          "state_sha256": "5deb9a98f32121c129fe23e69c0db891ab8feeb4c06d1270f983de282adbaf1d",
+          "stationary": 40000,
+          "tick": 460800
+        },
+        {
+          "absolute_seconds": 57600,
+          "active_runs": 35,
+          "bridges": [
+            {
+              "completed_crossing_rank": 99575040,
+              "completed_crossing_runs": 12451,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 99690240,
+              "exited_rank": 99598080,
+              "gross_cut_upper_rank": 230400000
+            },
+            {
+              "completed_crossing_rank": 98672640,
+              "completed_crossing_runs": 12405,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 98726400,
+              "exited_rank": 98688000,
+              "gross_cut_upper_rank": 230400000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 980600,
+          "cargo_loaded_g": 19400,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 0,
+          "completed_runs": 49684,
+          "delivered_rank": 396172800,
+          "dispatched_rank": 396483840,
+          "dispatched_runs": 49719,
+          "final_inclusive": false,
+          "live_rank": 309760,
+          "modes": {
+            "Bus": {
+              "completed_chains": 4994,
+              "completed_legs": 19994,
+              "cross_bridge_completed_legs": 9994,
+              "done": 4994,
+              "egress": 0,
+              "moving": 6,
+              "requested_legs": 30000,
+              "residents": 15000,
+              "scheduled_legs_before_cutoff": 20000,
+              "waiting": 10000
+            },
+            "Car": {
+              "completed_chains": 11968,
+              "completed_legs": 47968,
+              "cross_bridge_completed_legs": 23994,
+              "done": 11968,
+              "egress": 1,
+              "moving": 31,
+              "requested_legs": 72000,
+              "residents": 36000,
+              "scheduled_legs_before_cutoff": 48000,
+              "waiting": 24000
+            },
+            "Walk": {
+              "completed_chains": 2949,
+              "completed_legs": 11949,
+              "cross_bridge_completed_legs": 5947,
+              "done": 2949,
+              "egress": 0,
+              "moving": 51,
+              "requested_legs": 18000,
+              "residents": 9000,
+              "scheduled_legs_before_cutoff": 12000,
+              "waiting": 6000
+            }
+          },
+          "pending_rank": 1280,
+          "planned_runs": 24541,
+          "road_totals": [
+            [
+              28830720,
+              28811520
+            ],
+            [
+              27045120,
+              27037440
+            ],
+            [
+              24529920,
+              24529920
+            ],
+            [
+              24645120,
+              24629760
+            ],
+            [
+              24528640,
+              24522240
+            ],
+            [
+              24637440,
+              24629760
+            ],
+            [
+              24529920,
+              24522240
+            ],
+            [
+              24636160,
+              24629760
+            ],
+            [
+              24529920,
+              24529920
+            ],
+            [
+              24622080,
+              24622080
+            ],
+            [
+              24529920,
+              24528640
+            ],
+            [
+              24637440,
+              24637440
+            ],
+            [
+              24529920,
+              24529920
+            ],
+            [
+              24629760,
+              24629760
+            ],
+            [
+              24510720,
+              24510720
+            ],
+            [
+              24629760,
+              24629760
+            ],
+            [
+              24495360,
+              24495360
+            ],
+            [
+              24614400,
+              24614400
+            ],
+            [
+              24495360,
+              24487680
+            ],
+            [
+              24606720,
+              24606720
+            ],
+            [
+              24495360,
+              24487680
+            ],
+            [
+              24595200,
+              24595200
+            ],
+            [
+              24495360,
+              24487680
+            ],
+            [
+              24545280,
+              24537600
+            ],
+            [
+              24495360,
+              24495360
+            ],
+            [
+              24602880,
+              24595200
+            ],
+            [
+              24495360,
+              24472320
+            ],
+            [
+              24602880,
+              24587520
+            ],
+            [
+              24495360,
+              24487680
+            ],
+            [
+              24602880,
+              24595200
+            ],
+            [
+              24495360,
+              24487680
+            ],
+            [
+              24602880,
+              24595200
+            ],
+            [
+              99690240,
+              99598080
+            ],
+            [
+              98726400,
+              98688000
+            ]
+          ],
+          "state_sha256": "f2f7e4901c2cb40b12df46e1f9d34bda501b7bdef4830936f20ba8dd1bcc57ee",
+          "stationary": 40000,
+          "tick": 1152000
+        },
+        {
+          "absolute_seconds": 72000,
+          "active_runs": 0,
+          "bridges": [
+            {
+              "completed_crossing_rank": 147525120,
+              "completed_crossing_runs": 18578,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 147525120,
+              "exited_rank": 147525120,
+              "gross_cut_upper_rank": 322560000
+            },
+            {
+              "completed_crossing_rank": 147525120,
+              "completed_crossing_runs": 18578,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 147525120,
+              "exited_rank": 147525120,
+              "gross_cut_upper_rank": 322560000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 1000000,
+          "cargo_loaded_g": 0,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 0,
+          "completed_runs": 74260,
+          "delivered_rank": 589470720,
+          "dispatched_rank": 589470720,
+          "dispatched_runs": 74260,
+          "final_inclusive": true,
+          "live_rank": 0,
+          "modes": {
+            "Bus": {
+              "completed_chains": 15000,
+              "completed_legs": 30000,
+              "cross_bridge_completed_legs": 15008,
+              "done": 15000,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 30000,
+              "residents": 15000,
+              "scheduled_legs_before_cutoff": 30000,
+              "waiting": 0
+            },
+            "Car": {
+              "completed_chains": 36000,
+              "completed_legs": 72000,
+              "cross_bridge_completed_legs": 36016,
+              "done": 36000,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 72000,
+              "residents": 36000,
+              "scheduled_legs_before_cutoff": 72000,
+              "waiting": 0
+            },
+            "Walk": {
+              "completed_chains": 9000,
+              "completed_legs": 18000,
+              "cross_bridge_completed_legs": 8976,
+              "done": 9000,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 18000,
+              "residents": 9000,
+              "scheduled_legs_before_cutoff": 18000,
+              "waiting": 0
+            }
+          },
+          "pending_rank": 0,
+          "planned_runs": 0,
+          "road_totals": [
+            [
+              40780800,
+              40780800
+            ],
+            [
+              40780800,
+              40780800
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              36579840,
+              36579840
+            ],
+            [
+              36579840,
+              36579840
+            ],
+            [
+              36579840,
+              36579840
+            ],
+            [
+              36579840,
+              36579840
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              147525120,
+              147525120
+            ],
+            [
+              147525120,
+              147525120
+            ]
+          ],
+          "state_sha256": "c14b1bc1b3f8f1f1cfe097a74887d5fa92d020ca707c37aa7e0de13ae0f04992",
+          "stationary": 40000,
+          "tick": 1612800
+        }
+      ],
+      "source_freight_rows": 234,
+      "status": "CONNECTED_WINDOW_EXECUTED_SCOPED",
+      "topology_sha256": "e2a05ad3cc20e01845b55e293d9995e31ea8eb2fa69307ee88ce92f792c636e8",
+      "work": {
+        "departure_checks": 448652,
+        "mixed_class_steps": 238480,
+        "peak_queue_slots": 11480,
+        "steps": 403200,
+        "transfer_operations": 2798414
+      }
+    },
+    {
+      "checkpoint_bytes": 25138312,
+      "config": {
+        "population": 100000,
+        "step": 4,
+        "stress": true
+      },
+      "connected_crossing_gate": true,
+      "districts": 16,
+      "index_work": {
+        "cargo_checks": 234,
+        "egress_checks": 95885,
+        "rider_checks": 102000
+      },
+      "indexed": true,
+      "input_sha256": "8faa14d6ec6c7862b71836bd482fdc8d966b70e21bd1c5aef3bc2f350253189d",
+      "links": 34,
+      "model_identity": "akm3-k09-connected-owner-window-v0",
+      "nodes": 18,
+      "original_manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "original_transport_ticks": 0,
+      "original_unassessed_cargo_g": 1000000,
+      "original_unassessed_person_legs": {
+        "bus": 30000,
+        "car": 72000,
+        "noncar": 18000
+      },
+      "original_v03": "BLOCKED_UNCHANGED",
+      "physical_sha256": "d1a3e1b3de5985f733104bdd27452fbec3e8ab68c1922438aa4e456e5a633526",
+      "physical_vehicles": 37130,
+      "release_accepted": false,
+      "resident_count": 100000,
+      "resumed_from": null,
+      "road_people": 51000,
+      "road_runs": 74260,
+      "schema": "metroflow_akm3_k09_summary_v0",
+      "scope": "one authored connected graph, fixed legal routes and K07 actual road carrier dynamics; independent constant-speed pedestrian paths; not original V03",
+      "snapshots": [
+        {
+          "absolute_seconds": 36000,
+          "active_runs": 7491,
+          "bridges": [
+            {
+              "completed_crossing_rank": 40742400,
+              "completed_crossing_runs": 5079,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 41052320,
+              "exited_rank": 40816800,
+              "gross_cut_upper_rank": 69120000
+            },
+            {
+              "completed_crossing_rank": 39759360,
+              "completed_crossing_runs": 5058,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 40036800,
+              "exited_rank": 39825760,
+              "gross_cut_upper_rank": 69120000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 494700,
+          "cargo_loaded_g": 0,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 505300,
+          "completed_runs": 20322,
+          "delivered_rank": 161305600,
+          "dispatched_rank": 220389120,
+          "dispatched_runs": 27813,
+          "final_inclusive": false,
+          "live_rank": 1784480,
+          "modes": {
+            "Bus": {
+              "completed_chains": 0,
+              "completed_legs": 8176,
+              "cross_bridge_completed_legs": 4175,
+              "done": 0,
+              "egress": 0,
+              "moving": 3074,
+              "requested_legs": 30000,
+              "residents": 15000,
+              "scheduled_legs_before_cutoff": 11250,
+              "waiting": 11926
+            },
+            "Car": {
+              "completed_chains": 0,
+              "completed_legs": 19710,
+              "cross_bridge_completed_legs": 9826,
+              "done": 0,
+              "egress": 3,
+              "moving": 7287,
+              "requested_legs": 72000,
+              "residents": 36000,
+              "scheduled_legs_before_cutoff": 27000,
+              "waiting": 28710
+            },
+            "Walk": {
+              "completed_chains": 0,
+              "completed_legs": 6750,
+              "cross_bridge_completed_legs": 3368,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 18000,
+              "residents": 9000,
+              "scheduled_legs_before_cutoff": 6750,
+              "waiting": 9000
+            }
+          },
+          "pending_rank": 57299040,
+          "planned_runs": 46447,
+          "road_totals": [
+            [
+              16316160,
+              16316160
+            ],
+            [
+              9431040,
+              9415680
+            ],
+            [
+              13608960,
+              13608960
+            ],
+            [
+              9638400,
+              9626720
+            ],
+            [
+              13608960,
+              13608960
+            ],
+            [
+              9600000,
+              9592320
+            ],
+            [
+              13608960,
+              13608960
+            ],
+            [
+              9630720,
+              9615360
+            ],
+            [
+              10668640,
+              10580320
+            ],
+            [
+              9960960,
+              9960960
+            ],
+            [
+              7841280,
+              7710720
+            ],
+            [
+              10414080,
+              10398720
+            ],
+            [
+              5176320,
+              5030400
+            ],
+            [
+              10780000,
+              10767360
+            ],
+            [
+              1733440,
+              1541440
+            ],
+            [
+              11324160,
+              11316480
+            ],
+            [
+              13601280,
+              13601280
+            ],
+            [
+              9527040,
+              9519360
+            ],
+            [
+              13601280,
+              13601280
+            ],
+            [
+              9626880,
+              9603840
+            ],
+            [
+              13601280,
+              13601280
+            ],
+            [
+              9596160,
+              9580800
+            ],
+            [
+              13601280,
+              13601280
+            ],
+            [
+              9528000,
+              9504000
+            ],
+            [
+              11335360,
+              11260960
+            ],
+            [
+              9962560,
+              9954880
+            ],
+            [
+              8304960,
+              8187840
+            ],
+            [
+              10379520,
+              10361440
+            ],
+            [
+              5015040,
+              4837280
+            ],
+            [
+              10817280,
+              10794240
+            ],
+            [
+              1466880,
+              1274880
+            ],
+            [
+              11308640,
+              11293440
+            ],
+            [
+              41052320,
+              40816800
+            ],
+            [
+              40036800,
+              39825760
+            ]
+          ],
+          "state_sha256": "bc8e4e695555730933ba2cc971f12e21f5fb98b9c2746bf7de8237f9fb8c004a",
+          "stationary": 40000,
+          "tick": 460800
+        },
+        {
+          "absolute_seconds": 57600,
+          "active_runs": 35,
+          "bridges": [
+            {
+              "completed_crossing_rank": 99575040,
+              "completed_crossing_runs": 12451,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 99690240,
+              "exited_rank": 99598080,
+              "gross_cut_upper_rank": 207360000
+            },
+            {
+              "completed_crossing_rank": 98672640,
+              "completed_crossing_runs": 12405,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 98726400,
+              "exited_rank": 98688000,
+              "gross_cut_upper_rank": 207360000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 980600,
+          "cargo_loaded_g": 19400,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 0,
+          "completed_runs": 49684,
+          "delivered_rank": 396172800,
+          "dispatched_rank": 396483840,
+          "dispatched_runs": 49719,
+          "final_inclusive": false,
+          "live_rank": 309760,
+          "modes": {
+            "Bus": {
+              "completed_chains": 4994,
+              "completed_legs": 19994,
+              "cross_bridge_completed_legs": 9994,
+              "done": 4994,
+              "egress": 0,
+              "moving": 6,
+              "requested_legs": 30000,
+              "residents": 15000,
+              "scheduled_legs_before_cutoff": 20000,
+              "waiting": 10000
+            },
+            "Car": {
+              "completed_chains": 11968,
+              "completed_legs": 47968,
+              "cross_bridge_completed_legs": 23994,
+              "done": 11968,
+              "egress": 1,
+              "moving": 31,
+              "requested_legs": 72000,
+              "residents": 36000,
+              "scheduled_legs_before_cutoff": 48000,
+              "waiting": 24000
+            },
+            "Walk": {
+              "completed_chains": 2949,
+              "completed_legs": 11949,
+              "cross_bridge_completed_legs": 5947,
+              "done": 2949,
+              "egress": 0,
+              "moving": 51,
+              "requested_legs": 18000,
+              "residents": 9000,
+              "scheduled_legs_before_cutoff": 12000,
+              "waiting": 6000
+            }
+          },
+          "pending_rank": 1280,
+          "planned_runs": 24541,
+          "road_totals": [
+            [
+              28830720,
+              28811520
+            ],
+            [
+              27045120,
+              27037440
+            ],
+            [
+              24529920,
+              24529920
+            ],
+            [
+              24645120,
+              24629760
+            ],
+            [
+              24528640,
+              24522240
+            ],
+            [
+              24637440,
+              24629760
+            ],
+            [
+              24529920,
+              24522240
+            ],
+            [
+              24636160,
+              24629760
+            ],
+            [
+              24529920,
+              24529920
+            ],
+            [
+              24622080,
+              24622080
+            ],
+            [
+              24529920,
+              24528640
+            ],
+            [
+              24637440,
+              24637440
+            ],
+            [
+              24529920,
+              24529920
+            ],
+            [
+              24629760,
+              24629760
+            ],
+            [
+              24510720,
+              24510720
+            ],
+            [
+              24629760,
+              24629760
+            ],
+            [
+              24495360,
+              24495360
+            ],
+            [
+              24614400,
+              24614400
+            ],
+            [
+              24495360,
+              24487680
+            ],
+            [
+              24606720,
+              24606720
+            ],
+            [
+              24495360,
+              24487680
+            ],
+            [
+              24595200,
+              24595200
+            ],
+            [
+              24495360,
+              24487680
+            ],
+            [
+              24545280,
+              24537600
+            ],
+            [
+              24495360,
+              24495360
+            ],
+            [
+              24602880,
+              24595200
+            ],
+            [
+              24495360,
+              24472320
+            ],
+            [
+              24602880,
+              24587520
+            ],
+            [
+              24495360,
+              24487680
+            ],
+            [
+              24602880,
+              24595200
+            ],
+            [
+              24495360,
+              24487680
+            ],
+            [
+              24602880,
+              24595200
+            ],
+            [
+              99690240,
+              99598080
+            ],
+            [
+              98726400,
+              98688000
+            ]
+          ],
+          "state_sha256": "afc4b9141748f6ea2030b4b489b1ba485c4abe7703bdba93cf3891c23f3b8203",
+          "stationary": 40000,
+          "tick": 1152000
+        },
+        {
+          "absolute_seconds": 72000,
+          "active_runs": 4446,
+          "bridges": [
+            {
+              "completed_crossing_rank": 138516480,
+              "completed_crossing_runs": 17424,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 138873600,
+              "exited_rank": 138582880,
+              "gross_cut_upper_rank": 276480000
+            },
+            {
+              "completed_crossing_rank": 138877440,
+              "completed_crossing_runs": 17474,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 139158720,
+              "exited_rank": 138948960,
+              "gross_cut_upper_rank": 276480000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 1000000,
+          "cargo_loaded_g": 0,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 0,
+          "completed_runs": 69814,
+          "delivered_rank": 554745760,
+          "dispatched_rank": 589470720,
+          "dispatched_runs": 74260,
+          "final_inclusive": true,
+          "live_rank": 1430560,
+          "modes": {
+            "Bus": {
+              "completed_chains": 13253,
+              "completed_legs": 28253,
+              "cross_bridge_completed_legs": 14086,
+              "done": 13253,
+              "egress": 0,
+              "moving": 1747,
+              "requested_legs": 30000,
+              "residents": 15000,
+              "scheduled_legs_before_cutoff": 30000,
+              "waiting": 0
+            },
+            "Car": {
+              "completed_chains": 31632,
+              "completed_legs": 67632,
+              "cross_bridge_completed_legs": 33799,
+              "done": 31632,
+              "egress": 1,
+              "moving": 4367,
+              "requested_legs": 72000,
+              "residents": 36000,
+              "scheduled_legs_before_cutoff": 72000,
+              "waiting": 0
+            },
+            "Walk": {
+              "completed_chains": 9000,
+              "completed_legs": 18000,
+              "cross_bridge_completed_legs": 8976,
+              "done": 9000,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 18000,
+              "residents": 9000,
+              "scheduled_legs_before_cutoff": 18000,
+              "waiting": 0
+            }
+          },
+          "pending_rank": 33294400,
+          "planned_runs": 0,
+          "road_totals": [
+            [
+              40780800,
+              40780800
+            ],
+            [
+              38300160,
+              38300160
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              34132320,
+              34122240
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              34152960,
+              34129600
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              34152960,
+              34137600
+            ],
+            [
+              36595200,
+              36595200
+            ],
+            [
+              34137600,
+              34106880
+            ],
+            [
+              36231360,
+              36138240
+            ],
+            [
+              34206720,
+              34206720
+            ],
+            [
+              30102720,
+              29982720
+            ],
+            [
+              35043840,
+              35036160
+            ],
+            [
+              26542080,
+              26357760
+            ],
+            [
+              35589120,
+              35581440
+            ],
+            [
+              36579840,
+              36579840
+            ],
+            [
+              34122240,
+              34099200
+            ],
+            [
+              36579840,
+              36579840
+            ],
+            [
+              34099200,
+              34083840
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              34126080,
+              34110720
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              34110720,
+              34102240
+            ],
+            [
+              36560640,
+              36560640
+            ],
+            [
+              34054240,
+              34046720
+            ],
+            [
+              36480320,
+              36414240
+            ],
+            [
+              34156800,
+              34156800
+            ],
+            [
+              30378560,
+              30277920
+            ],
+            [
+              35009280,
+              34993920
+            ],
+            [
+              26438080,
+              26274720
+            ],
+            [
+              35554080,
+              35531520
+            ],
+            [
+              138873600,
+              138582880
+            ],
+            [
+              139158720,
+              138948960
+            ]
+          ],
+          "state_sha256": "d1a3e1b3de5985f733104bdd27452fbec3e8ab68c1922438aa4e456e5a633526",
+          "stationary": 40000,
+          "tick": 1612800
+        }
+      ],
+      "source_freight_rows": 234,
+      "status": "CONNECTED_WINDOW_EXECUTED_SCOPED",
+      "topology_sha256": "e2a05ad3cc20e01845b55e293d9995e31ea8eb2fa69307ee88ce92f792c636e8",
+      "work": {
+        "departure_checks": 448652,
+        "mixed_class_steps": 281885,
+        "peak_queue_slots": 27784,
+        "steps": 403200,
+        "transfer_operations": 2652237
+      }
+    },
+    {
+      "checkpoint_bytes": null,
+      "config": {
+        "population": 1000,
+        "step": 2,
+        "stress": false
+      },
+      "connected_crossing_gate": true,
+      "districts": 16,
+      "index_work": {
+        "cargo_checks": 234,
+        "egress_checks": 1020,
+        "rider_checks": 1020
+      },
+      "indexed": true,
+      "input_sha256": "a600c03175d2955d6fa68f1097d95e9e18ebf42b5c4c9b547d18bcac4c380d7e",
+      "links": 34,
+      "model_identity": "akm3-k09-connected-owner-window-v0",
+      "nodes": 18,
+      "original_manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "original_transport_ticks": 0,
+      "original_unassessed_cargo_g": 1000000,
+      "original_unassessed_person_legs": {
+        "bus": 30000,
+        "car": 72000,
+        "noncar": 18000
+      },
+      "original_v03": "BLOCKED_UNCHANGED",
+      "physical_sha256": "c6bde3348e9f3dd5afe8ab540ce7c3eff363003060f297d5c51e995bb949d5d9",
+      "physical_vehicles": 744,
+      "release_accepted": false,
+      "resident_count": 1000,
+      "resumed_from": null,
+      "road_people": 510,
+      "road_runs": 1488,
+      "schema": "metroflow_akm3_k09_summary_v0",
+      "scope": "one authored connected graph, fixed legal routes and K07 actual road carrier dynamics; independent constant-speed pedestrian paths; not original V03",
+      "snapshots": [
+        {
+          "absolute_seconds": 36000,
+          "active_runs": 0,
+          "bridges": [
+            {
+              "completed_crossing_rank": 2304000,
+              "completed_crossing_runs": 168,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 2304000,
+              "exited_rank": 2304000,
+              "gross_cut_upper_rank": 92160000
+            },
+            {
+              "completed_crossing_rank": 936960,
+              "completed_crossing_runs": 96,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 936960,
+              "exited_rank": 936960,
+              "gross_cut_upper_rank": 92160000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 494700,
+          "cargo_loaded_g": 0,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 505300,
+          "completed_runs": 523,
+          "delivered_rank": 6501120,
+          "dispatched_rank": 6501120,
+          "dispatched_runs": 523,
+          "final_inclusive": false,
+          "live_rank": 0,
+          "modes": {
+            "Bus": {
+              "completed_chains": 0,
+              "completed_legs": 112,
+              "cross_bridge_completed_legs": 50,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 300,
+              "residents": 150,
+              "scheduled_legs_before_cutoff": 112,
+              "waiting": 150
+            },
+            "Car": {
+              "completed_chains": 0,
+              "completed_legs": 270,
+              "cross_bridge_completed_legs": 142,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 720,
+              "residents": 360,
+              "scheduled_legs_before_cutoff": 270,
+              "waiting": 360
+            },
+            "Walk": {
+              "completed_chains": 0,
+              "completed_legs": 68,
+              "cross_bridge_completed_legs": 34,
+              "done": 0,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 180,
+              "residents": 90,
+              "scheduled_legs_before_cutoff": 68,
+              "waiting": 90
+            }
+          },
+          "pending_rank": 0,
+          "planned_runs": 965,
+          "road_totals": [
+            [
+              2960640,
+              2960640
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              253440,
+              253440
+            ],
+            [
+              430080,
+              430080
+            ],
+            [
+              253440,
+              253440
+            ],
+            [
+              430080,
+              430080
+            ],
+            [
+              253440,
+              253440
+            ],
+            [
+              430080,
+              430080
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              445440,
+              445440
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              453120,
+              453120
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              453120,
+              453120
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              426240,
+              426240
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              410880,
+              410880
+            ],
+            [
+              238080,
+              238080
+            ],
+            [
+              395520,
+              395520
+            ],
+            [
+              222720,
+              222720
+            ],
+            [
+              395520,
+              395520
+            ],
+            [
+              222720,
+              222720
+            ],
+            [
+              395520,
+              395520
+            ],
+            [
+              222720,
+              222720
+            ],
+            [
+              395520,
+              395520
+            ],
+            [
+              222720,
+              222720
+            ],
+            [
+              395520,
+              395520
+            ],
+            [
+              230400,
+              230400
+            ],
+            [
+              395520,
+              395520
+            ],
+            [
+              230400,
+              230400
+            ],
+            [
+              410880,
+              410880
+            ],
+            [
+              2304000,
+              2304000
+            ],
+            [
+              936960,
+              936960
+            ]
+          ],
+          "state_sha256": "469a13a6e5e6187ccf968e17ce2ab4d9c672a4b21a6a95d623c6bec860cb65c8",
+          "stationary": 400,
+          "tick": 460800
+        },
+        {
+          "absolute_seconds": 57600,
+          "active_runs": 3,
+          "bridges": [
+            {
+              "completed_crossing_rank": 3912960,
+              "completed_crossing_runs": 287,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 3951360,
+              "exited_rank": 3912960,
+              "gross_cut_upper_rank": 230400000
+            },
+            {
+              "completed_crossing_rank": 3010560,
+              "completed_crossing_runs": 240,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 3010560,
+              "exited_rank": 3010560,
+              "gross_cut_upper_rank": 230400000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 980600,
+          "cargo_loaded_g": 19400,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 0,
+          "completed_runs": 1052,
+          "delivered_rank": 13900800,
+          "dispatched_rank": 13958400,
+          "dispatched_runs": 1055,
+          "final_inclusive": false,
+          "live_rank": 57600,
+          "modes": {
+            "Bus": {
+              "completed_chains": 50,
+              "completed_legs": 200,
+              "cross_bridge_completed_legs": 88,
+              "done": 50,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 300,
+              "residents": 150,
+              "scheduled_legs_before_cutoff": 200,
+              "waiting": 100
+            },
+            "Car": {
+              "completed_chains": 120,
+              "completed_legs": 480,
+              "cross_bridge_completed_legs": 248,
+              "done": 120,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 720,
+              "residents": 360,
+              "scheduled_legs_before_cutoff": 480,
+              "waiting": 240
+            },
+            "Walk": {
+              "completed_chains": 29,
+              "completed_legs": 119,
+              "cross_bridge_completed_legs": 64,
+              "done": 29,
+              "egress": 0,
+              "moving": 1,
+              "requested_legs": 180,
+              "residents": 90,
+              "scheduled_legs_before_cutoff": 120,
+              "waiting": 60
+            }
+          },
+          "pending_rank": 0,
+          "planned_runs": 433,
+          "road_totals": [
+            [
+              4938240,
+              4919040
+            ],
+            [
+              3137280,
+              3137280
+            ],
+            [
+              637440,
+              637440
+            ],
+            [
+              737280,
+              737280
+            ],
+            [
+              629760,
+              629760
+            ],
+            [
+              729600,
+              729600
+            ],
+            [
+              629760,
+              629760
+            ],
+            [
+              729600,
+              729600
+            ],
+            [
+              614400,
+              614400
+            ],
+            [
+              744960,
+              744960
+            ],
+            [
+              622080,
+              622080
+            ],
+            [
+              752640,
+              752640
+            ],
+            [
+              622080,
+              622080
+            ],
+            [
+              752640,
+              752640
+            ],
+            [
+              595200,
+              595200
+            ],
+            [
+              744960,
+              744960
+            ],
+            [
+              602880,
+              602880
+            ],
+            [
+              737280,
+              737280
+            ],
+            [
+              579840,
+              579840
+            ],
+            [
+              714240,
+              714240
+            ],
+            [
+              564480,
+              564480
+            ],
+            [
+              679680,
+              679680
+            ],
+            [
+              564480,
+              564480
+            ],
+            [
+              622080,
+              622080
+            ],
+            [
+              572160,
+              572160
+            ],
+            [
+              687360,
+              687360
+            ],
+            [
+              587520,
+              587520
+            ],
+            [
+              702720,
+              702720
+            ],
+            [
+              595200,
+              595200
+            ],
+            [
+              710400,
+              710400
+            ],
+            [
+              602880,
+              602880
+            ],
+            [
+              718080,
+              718080
+            ],
+            [
+              3951360,
+              3912960
+            ],
+            [
+              3010560,
+              3010560
+            ]
+          ],
+          "state_sha256": "0b794bc8f2a8acd7fa409970bfb0027881246409078ab4625ea7e106a0ede14f",
+          "stationary": 400,
+          "tick": 1152000
+        },
+        {
+          "absolute_seconds": 72000,
+          "active_runs": 0,
+          "bridges": [
+            {
+              "completed_crossing_rank": 4830720,
+              "completed_crossing_runs": 378,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-01",
+              "entered_rank": 4830720,
+              "exited_rank": 4830720,
+              "gross_cut_upper_rank": 322560000
+            },
+            {
+              "completed_crossing_rank": 4830720,
+              "completed_crossing_runs": 378,
+              "distinct_completed_origin_districts": 8,
+              "edge": "bridge-10",
+              "entered_rank": 4830720,
+              "exited_rank": 4830720,
+              "gross_cut_upper_rank": 322560000
+            }
+          ],
+          "cancelled_runs": 0,
+          "cargo_delivered_g": 1000000,
+          "cargo_loaded_g": 0,
+          "cargo_requested_g": 1000000,
+          "cargo_waiting_g": 0,
+          "completed_runs": 1488,
+          "delivered_rank": 19123200,
+          "dispatched_rank": 19123200,
+          "dispatched_runs": 1488,
+          "final_inclusive": true,
+          "live_rank": 0,
+          "modes": {
+            "Bus": {
+              "completed_chains": 150,
+              "completed_legs": 300,
+              "cross_bridge_completed_legs": 136,
+              "done": 150,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 300,
+              "residents": 150,
+              "scheduled_legs_before_cutoff": 300,
+              "waiting": 0
+            },
+            "Car": {
+              "completed_chains": 360,
+              "completed_legs": 720,
+              "cross_bridge_completed_legs": 376,
+              "done": 360,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 720,
+              "residents": 360,
+              "scheduled_legs_before_cutoff": 720,
+              "waiting": 0
+            },
+            "Walk": {
+              "completed_chains": 90,
+              "completed_legs": 180,
+              "cross_bridge_completed_legs": 96,
+              "done": 90,
+              "egress": 0,
+              "moving": 0,
+              "requested_legs": 180,
+              "residents": 90,
+              "scheduled_legs_before_cutoff": 180,
+              "waiting": 0
+            }
+          },
+          "pending_rank": 0,
+          "planned_runs": 0,
+          "road_totals": [
+            [
+              5145600,
+              5145600
+            ],
+            [
+              5145600,
+              5145600
+            ],
+            [
+              960000,
+              960000
+            ],
+            [
+              960000,
+              960000
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              960000,
+              960000
+            ],
+            [
+              960000,
+              960000
+            ],
+            [
+              960000,
+              960000
+            ],
+            [
+              960000,
+              960000
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              952320,
+              952320
+            ],
+            [
+              944640,
+              944640
+            ],
+            [
+              944640,
+              944640
+            ],
+            [
+              921600,
+              921600
+            ],
+            [
+              921600,
+              921600
+            ],
+            [
+              887040,
+              887040
+            ],
+            [
+              887040,
+              887040
+            ],
+            [
+              887040,
+              887040
+            ],
+            [
+              887040,
+              887040
+            ],
+            [
+              894720,
+              894720
+            ],
+            [
+              894720,
+              894720
+            ],
+            [
+              910080,
+              910080
+            ],
+            [
+              910080,
+              910080
+            ],
+            [
+              917760,
+              917760
+            ],
+            [
+              917760,
+              917760
+            ],
+            [
+              925440,
+              925440
+            ],
+            [
+              925440,
+              925440
+            ],
+            [
+              4830720,
+              4830720
+            ],
+            [
+              4830720,
+              4830720
+            ]
+          ],
+          "state_sha256": "c6bde3348e9f3dd5afe8ab540ce7c3eff363003060f297d5c51e995bb949d5d9",
+          "stationary": 400,
+          "tick": 1612800
+        }
+      ],
+      "source_freight_rows": 234,
+      "status": "CONNECTED_WINDOW_EXECUTED_SCOPED",
+      "topology_sha256": "e2a05ad3cc20e01845b55e293d9995e31ea8eb2fa69307ee88ce92f792c636e8",
+      "work": {
+        "departure_checks": 750000,
+        "mixed_class_steps": 35506,
+        "peak_queue_slots": 336,
+        "steps": 806400,
+        "transfer_operations": 170228
+      }
+    }
+  ],
+  "resource": [
+    {
+      "name": "n1000-dt4-stress0",
+      "wall": "0:00.34",
+      "max_rss_kib": 8420
+    },
+    {
+      "name": "n10000-dt4-stress0",
+      "wall": "0:00.45",
+      "max_rss_kib": 21960
+    },
+    {
+      "name": "n30000-dt4-stress0",
+      "wall": "0:00.68",
+      "max_rss_kib": 46272
+    },
+    {
+      "name": "n100000-dt4-stress0",
+      "wall": "0:01.93",
+      "max_rss_kib": 126912
+    },
+    {
+      "name": "n100000-dt4-stress1",
+      "wall": "0:01.85",
+      "max_rss_kib": 126028
+    },
+    {
+      "name": "n1000-dt2-stress0",
+      "wall": "0:00.61",
+      "max_rss_kib": 8420
+    }
+  ],
+  "independent": {
+    "source": {
+      "source_calendar_legs": 918450,
+      "person_legs": [
+        72000,
+        30000,
+        18000
+      ],
+      "vehicle_equivalent": 58801,
+      "cargo_g": 1000000,
+      "source_links": 1586
+    },
+    "checks": {
+      "road_owner_checks": 123420,
+      "walk_checks": 21780,
+      "path_checks": 183722,
+      "events": 1094097,
+      "cut_checks": 36,
+      "snapshot_checks": 18,
+      "rank_partition_checks": 332242,
+      "checkpoint_checks": 2,
+      "span_checks": 12012
+    },
+    "atom_reference": {
+      "name": "k09-authored-n1000-dt4-stressfalse",
+      "step": 4,
+      "atom_transfers": 67031040,
+      "active_steps": 203428,
+      "idle_steps": 199772,
+      "events": 6504,
+      "mixed_steps": 17723,
+      "checkpoint_checked": 0,
+      "state_sha": "f3bc0613a3307c351ce3e42a21e01de8231eceef302ca67ca4575d98a6913ead"
+    },
+    "refinement": {
+      "matched_road_person_leg_times": 1020,
+      "max_abs_tick_difference": 2,
+      "mean_abs_tick_difference": 0.5882352941176471,
+      "same_completion": true
+    }
+  },
+  "exact_finite_checks": {
+    "shared_receiver_cases": 1632,
+    "ordered_index_cases": 4096
+  },
+  "bench_median_seconds": {
+    "False": 0.708860525,
+    "True": 0.323687858
+  },
+  "rust_tests": 130,
+  "frontend_tests": 10,
+  "fresh_process_100k_resumes": 2,
+  "native_subagent": "NOT_RUN_NO_EXPOSED_TOOL",
+  "remaining": [
+    "original city 1586-link heterogeneous geometry and exact original OD/vehicle-equivalent realization",
+    "K08 adaptive route/growth policy at connected 100k scale NOT_RUN",
+    "general multimodal transfer and interacting pedestrian dynamics at scale",
+    "stress 6115 incomplete person legs and 4446 active runs at20:00 (preserved)",
+    "100k dt refinement and general continuum accuracy NOT_RUN",
+    "full original 24h runtime/CI and product acceptance",
+    "K10 measured dominant costs and resource/accuracy ablations"
+  ],
+  "evidence_sha256": {
+    "R07_exact.json": "b42b0f9a7f22a30894a8de8be226f371bd45940a99aed3ad946b0508fdfa3718",
+    "C01_original_identity.json": "d6fad92edca962922c81395fd4225a47f183f44b22c35f1c1c0d4be5d09fa040",
+    "C01_calendar_raw.json": "6af87a8a470ff09bbf73811b91c1c71c61b0dacc575336f4235cdb033c8b8db2",
+    "C07_matrix.json": "e3bd8eaf415dbb24ff810a62241231a6834ed422519e13db9fc1870718049fc1",
+    "C08_bench.json": "642e19dfccce56ff75ee01c305c3c8715b6fc9a446f40d02614e235f1031cba4",
+    "C08_host.txt": "af9dc34c18f08bcd84ff83ca76d6a3bb83d920489ff6f98dab42b949381ef41c",
+    "C09_independent.json": "7acf3a80f9512544d77cdb0d5e4e2f6c93fa848f820162acefa74ac7732aa70d",
+    "C09_replay.log": "f7fa6c6328c880bf976c6a2614a6bde2511c8e622c986011aceb58e7df7e7e2b",
+    "C09_headless_control.log": "d495d537a2e7d9bf998d6d61cb6f1bc9351359df96a7a976864c5c4795ac0add",
+    "C09_frontend_tests.log": "8c4b1532288f3c2237a75b4778a19116380135ed2658033225c3d1a1a8446867",
+    "C02_RED.log": "694833d0a93e90516b867357b1bf074d58cca395cd61482a1646086b1b7a4a96",
+    "C02_GREEN.log": "c36a228198d9cef985c65893b364bf07c0cd52fb8ed98d0f9e2a4e542fb78849"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "status": "ORIGINAL_JUNCTION_MULTIPLICITY_MEASURED",
+  "original_exact_accepted_steps": 0,
+  "frontier_s": 25760.0,
+  "guard": {
+    "kind": "Resource",
+    "message": "packet junction budget"
+  },
+  "clock_s": 7.317764339500782,
+  "junction_index": 5,
+  "processed_iterations": 20000,
+  "head_limited": 19996,
+  "retired": 19996,
+  "readiness_limited": 2,
+  "idle_jumps": 2,
+  "partials": 10158,
+  "subulp": 39,
+  "unchanged_clock": 0,
+  "source_positions": [
+    {
+      "next_head_rows": 208,
+      "next_ready_bits": 4618121740386735475,
+      "position": 1348,
+      "queue_len": 10401,
+      "source": 24
+    },
+    {
+      "next_head_rows": 92,
+      "next_ready_bits": 4617371944920101089,
+      "position": 9022,
+      "queue_len": 21335,
+      "source": 31
+    },
+    {
+      "next_head_rows": 125,
+      "next_ready_bits": 9218868437227405312,
+      "position": 6029,
+      "queue_len": 20169,
+      "source": 33
+    },
+    {
+      "next_head_rows": 215,
+      "next_ready_bits": 9218868437227405312,
+      "position": 3597,
+      "queue_len": 13603,
+      "source": 35
+    }
+  ],
+  "source_event_rows": 5232855,
+  "all_observed_rows": 8091968,
+  "all_fused_visits": 8091968,
+  "avoided_second_pass_rows": 8091968,
+  "all_event_rows": 8091968,
+  "wall_s": 71.720708093,
+  "advance_s": 23.824018355,
+  "peak_rss_bytes": 2921508864,
+  "rollback_checkpoint_equal": true,
+  "rollback_canonical_equal": true,
+  "rollback_ledger_equal": true,
+  "recorded_byte_guard_exceedances": 0
+}

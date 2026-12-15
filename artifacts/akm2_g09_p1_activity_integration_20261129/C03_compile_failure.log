@@ -1,0 +1,63 @@
+error[E0425]: cannot find type `BTreeSet` in this scope
+   --> crates/metroflow-headless/src/marked_transport/g09.rs:112:10
+    |
+112 |     ids: BTreeSet<u64>,
+    |          ^^^^^^^^ not found in this scope
+    |
+    = note: struct `crate::service_feasibility::paired_tests::BTreeSet` exists but is inaccessible
+help: consider importing this struct
+    |
+  3 + use std::collections::BTreeSet;
+    |
+
+error[E0433]: cannot find type `BTreeSet` in this scope
+   --> crates/metroflow-headless/src/marked_transport/g09.rs:145:18
+    |
+145 |             ids: BTreeSet::new(),
+    |                  ^^^^^^^^ use of undeclared type `BTreeSet`
+    |
+    = note: struct `crate::service_feasibility::paired_tests::BTreeSet` exists but is inaccessible
+help: consider importing this struct
+    |
+  3 + use std::collections::BTreeSet;
+    |
+
+error[E0433]: cannot find type `BTreeSet` in this scope
+   --> crates/metroflow-headless/src/marked_transport/g09.rs:180:24
+    |
+180 |         let mut seen = BTreeSet::new();
+    |                        ^^^^^^^^ use of undeclared type `BTreeSet`
+    |
+    = note: struct `crate::service_feasibility::paired_tests::BTreeSet` exists but is inaccessible
+help: consider importing this struct
+    |
+  3 + use std::collections::BTreeSet;
+    |
+
+error[E0433]: cannot find type `BTreeSet` in this scope
+   --> crates/metroflow-headless/src/marked_transport/g09.rs:220:22
+    |
+220 |         let mut ms = BTreeSet::new();
+    |                      ^^^^^^^^ use of undeclared type `BTreeSet`
+    |
+    = note: struct `crate::service_feasibility::paired_tests::BTreeSet` exists but is inaccessible
+help: consider importing this struct
+    |
+  3 + use std::collections::BTreeSet;
+    |
+
+error[E0433]: cannot find type `BTreeSet` in this scope
+   --> crates/metroflow-headless/src/marked_transport/g09.rs:221:23
+    |
+221 |         let mut ids = BTreeSet::new();
+    |                       ^^^^^^^^ use of undeclared type `BTreeSet`
+    |
+    = note: struct `crate::service_feasibility::paired_tests::BTreeSet` exists but is inaccessible
+help: consider importing this struct
+    |
+  3 + use std::collections::BTreeSet;
+    |
+
+Some errors have detailed explanations: E0425, E0433.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `metroflow-headless` (lib test) due to 5 previous errors

@@ -1,0 +1,341 @@
+{
+ "valley": {
+  "runs": [
+   {
+    "run": "r1",
+    "wall_s": 16.97,
+    "cpu_s": 14.32,
+    "peak_rss_bytes": 528257024,
+    "receipt_peak_rss": 528257024,
+    "timing": {
+     "final_check_encode": 0.019986295,
+     "original_registry_build": 6.580910023,
+     "qim_integerize": 0.603009117,
+     "simulation": 9.056104439999958
+    },
+    "digests": [
+     [
+      25200.0,
+      "ca80716a4249e88e",
+      17704088
+     ],
+     [
+      30000.0,
+      "e9e0d17cb2bf93ea",
+      18670280
+     ],
+     [
+      43200.0,
+      "36897b1bcda0296c",
+      20014000
+     ],
+     [
+      86400.0,
+      "71f3fc119d97976e",
+      19563000
+     ]
+    ],
+    "exe": "0324096ee049eae1"
+   },
+   {
+    "run": "r2",
+    "wall_s": 11.1,
+    "cpu_s": 11.1,
+    "peak_rss_bytes": 527462400,
+    "receipt_peak_rss": 527462400,
+    "timing": {
+     "final_check_encode": 0.017119601,
+     "original_registry_build": 3.7924860860000003,
+     "qim_integerize": 0.462681571,
+     "simulation": 6.319251222999962
+    },
+    "digests": [
+     [
+      25200.0,
+      "ca80716a4249e88e",
+      17704088
+     ],
+     [
+      30000.0,
+      "e9e0d17cb2bf93ea",
+      18670280
+     ],
+     [
+      43200.0,
+      "36897b1bcda0296c",
+      20014000
+     ],
+     [
+      86400.0,
+      "71f3fc119d97976e",
+      19563000
+     ]
+    ],
+    "exe": "0324096ee049eae1"
+   },
+   {
+    "run": "r3",
+    "wall_s": 12.13,
+    "cpu_s": 12.11,
+    "peak_rss_bytes": 527421440,
+    "receipt_peak_rss": 527421440,
+    "timing": {
+     "final_check_encode": 0.015159567,
+     "original_registry_build": 4.824164065,
+     "qim_integerize": 0.620856554,
+     "simulation": 6.141272365999979
+    },
+    "digests": [
+     [
+      25200.0,
+      "ca80716a4249e88e",
+      17704088
+     ],
+     [
+      30000.0,
+      "e9e0d17cb2bf93ea",
+      18670280
+     ],
+     [
+      43200.0,
+      "36897b1bcda0296c",
+      20014000
+     ],
+     [
+      86400.0,
+      "71f3fc119d97976e",
+      19563000
+     ]
+    ],
+    "exe": "0324096ee049eae1"
+   }
+  ],
+  "digests_equal": true
+ },
+ "river": {
+  "runs": [
+   {
+    "run": "r1",
+    "wall_s": 76.25,
+    "cpu_s": 67.38,
+    "peak_rss_bytes": 2639831040,
+    "receipt_peak_rss": 2639831040,
+    "timing": {
+     "final_check_encode": 0.109695769,
+     "original_registry_build": 57.925557428,
+     "qim_integerize": 4.058352257,
+     "simulation": 11.542288573000013
+    },
+    "digests": [
+     [
+      25200.0,
+      "b8b3f4aacfe79811",
+      84762424
+     ],
+     [
+      30000.0,
+      "42586bc1ba43e92e",
+      85741048
+     ],
+     [
+      43200.0,
+      "73b3bfe3a58d88d4",
+      87097456
+     ],
+     [
+      86400.0,
+      "4bf4420b450a09f0",
+      86669768
+     ]
+    ],
+    "exe": "0324096ee049eae1"
+   },
+   {
+    "run": "r2",
+    "wall_s": 52.11,
+    "cpu_s": 52.099999999999994,
+    "peak_rss_bytes": 2639826944,
+    "receipt_peak_rss": 2639826944,
+    "timing": {
+     "final_check_encode": 0.065072699,
+     "original_registry_build": 39.775984524,
+     "qim_integerize": 2.845742005,
+     "simulation": 7.505910569000018
+    },
+    "digests": [
+     [
+      25200.0,
+      "b8b3f4aacfe79811",
+      84762424
+     ],
+     [
+      30000.0,
+      "42586bc1ba43e92e",
+      85741048
+     ],
+     [
+      43200.0,
+      "73b3bfe3a58d88d4",
+      87097456
+     ],
+     [
+      86400.0,
+      "4bf4420b450a09f0",
+      86669768
+     ]
+    ],
+    "exe": "0324096ee049eae1"
+   },
+   {
+    "run": "r3",
+    "wall_s": 49.02,
+    "cpu_s": 49.01,
+    "peak_rss_bytes": 2640756736,
+    "receipt_peak_rss": 2640756736,
+    "timing": {
+     "final_check_encode": 0.05185004,
+     "original_registry_build": 37.515127123,
+     "qim_integerize": 2.419065643,
+     "simulation": 7.328733341999979
+    },
+    "digests": [
+     [
+      25200.0,
+      "b8b3f4aacfe79811",
+      84762424
+     ],
+     [
+      30000.0,
+      "42586bc1ba43e92e",
+      85741048
+     ],
+     [
+      43200.0,
+      "73b3bfe3a58d88d4",
+      87097456
+     ],
+     [
+      86400.0,
+      "4bf4420b450a09f0",
+      86669768
+     ]
+    ],
+    "exe": "0324096ee049eae1"
+   }
+  ],
+  "digests_equal": true
+ },
+ "coastal": {
+  "runs": [
+   {
+    "run": "r1",
+    "wall_s": 43.47,
+    "cpu_s": 40.83,
+    "peak_rss_bytes": 1305817088,
+    "receipt_peak_rss": 1305817088,
+    "timing": {
+     "final_check_encode": 0.036952454,
+     "original_registry_build": 31.567764157,
+     "qim_integerize": 2.119718684,
+     "simulation": 8.217114382000004
+    },
+    "digests": [
+     [
+      25200.0,
+      "ae467866788d9324",
+      41925400
+     ],
+     [
+      30000.0,
+      "31566b8b84cf10c2",
+      41925400
+     ],
+     [
+      43200.0,
+      "ec925dceb051e542",
+      43781976
+     ],
+     [
+      86400.0,
+      "8b1df66ebcf16206",
+      43517408
+     ]
+    ],
+    "exe": "0324096ee049eae1"
+   },
+   {
+    "run": "r2",
+    "wall_s": 31.48,
+    "cpu_s": 31.46,
+    "peak_rss_bytes": 1305145344,
+    "receipt_peak_rss": 1305145344,
+    "timing": {
+     "final_check_encode": 0.034724347,
+     "original_registry_build": 22.731367315,
+     "qim_integerize": 1.5166763049999998,
+     "simulation": 6.023526449999982
+    },
+    "digests": [
+     [
+      25200.0,
+      "ae467866788d9324",
+      41925400
+     ],
+     [
+      30000.0,
+      "31566b8b84cf10c2",
+      41925400
+     ],
+     [
+      43200.0,
+      "ec925dceb051e542",
+      43781976
+     ],
+     [
+      86400.0,
+      "8b1df66ebcf16206",
+      43517408
+     ]
+    ],
+    "exe": "0324096ee049eae1"
+   },
+   {
+    "run": "r3",
+    "wall_s": 31.03,
+    "cpu_s": 31.02,
+    "peak_rss_bytes": 1305903104,
+    "receipt_peak_rss": 1305903104,
+    "timing": {
+     "final_check_encode": 0.029672893,
+     "original_registry_build": 22.631155313,
+     "qim_integerize": 1.450482442,
+     "simulation": 5.680157769999993
+    },
+    "digests": [
+     [
+      25200.0,
+      "ae467866788d9324",
+      41925400
+     ],
+     [
+      30000.0,
+      "31566b8b84cf10c2",
+      41925400
+     ],
+     [
+      43200.0,
+      "ec925dceb051e542",
+      43781976
+     ],
+     [
+      86400.0,
+      "8b1df66ebcf16206",
+      43517408
+     ]
+    ],
+    "exe": "0324096ee049eae1"
+   }
+  ],
+  "digests_equal": true
+ }
+}

@@ -1,0 +1,1 @@
+{"fingerprint":"migration_fixture","nodes":[{"node_id":"s","x_m":0,"y_m":0},{"node_id":"t","x_m":100,"y_m":0}],"centres":[{"x_m":0,"y_m":0},{"x_m":100,"y_m":0}],"edges":[{"edge_id":"e","u":"s","v":"t","length_m":100,"hierarchy":"primary","role":"infill_chord"}]}

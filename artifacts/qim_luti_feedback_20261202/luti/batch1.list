@@ -1,0 +1,12 @@
+# rule x adapter, baseline city service (original24), offer law, 5 growth epochs (6 days)
+full_A_o24 full_A_original24.json 5 offer
+full_B_o24 full_B_original24.json 5 offer
+full_C_o24 full_C_original24.json 5 offer
+legacy_A_o24 legacy_A_original24.json 5 offer
+legacy_B_o24 legacy_B_original24.json 5 offer
+legacy_C_o24 legacy_C_original24.json 5 offer
+# perturbation twins: the same campaigns under the birth admission law
+full_A_o24_birth full_A_original24.json 5 birth
+full_B_o24_birth full_B_original24.json 5 birth
+full_C_o24_birth full_C_original24.json 5 birth
+legacy_A_o24_birth legacy_A_original24.json 5 birth

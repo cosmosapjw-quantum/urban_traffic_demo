@@ -1,0 +1,23 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_g06_native_payload ____________________________
+
+    def test_g06_native_payload():
+        raw=PATH.read_bytes()
+>       view=read_g06_service(PATH,expected_sha256=hashlib.sha256(raw).hexdigest())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/v1/test_g06_frontend.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/cosmosapjw/urban_traffic_v03_bottleneck_theory_20261123/artifacts/akm2_g06_service_certificate_20261129/C07_service.json')
+expected_sha256 = 'f1099411bba2b56e0c1672b2c5e6db162d5aeded9a4bbb125fbba7c9464f5175'
+
+    def read_g06_service(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+>       raise ValueError("G06 receipt unsupported")
+E       ValueError: G06 receipt unsupported
+
+src/metroflow/ui/akm_receipts.py:230: ValueError
+=========================== short test summary info ============================
+FAILED tests/v1/test_g06_frontend.py::test_g06_native_payload - ValueError: G...
+1 failed, 1 deselected in 0.26s

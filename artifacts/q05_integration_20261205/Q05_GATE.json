@@ -1,0 +1,36 @@
+{
+  "schema": "metroflow_q05_integration_v1",
+  "status": "VERIFIED_SCOPED",
+  "scope": "Q05_integrated_native_review",
+  "release_accepted": false,
+  "components": {
+    "native": {
+      "path": "artifacts/q05_integration_20261205/native_validation.json",
+      "sha256": "1328a538f2dc13d61bdfa5a99f778409d5129166caaf2941dd207263af04fecc"
+    },
+    "projection": {
+      "path": "artifacts/q05_integration_20261205/comparison.json",
+      "sha256": "3b660f4d5b8a693aebdb9a48cb7bad03cc00ac9893d3be0ecde641d21024b895"
+    },
+    "browser": {
+      "path": "artifacts/q05_integration_20261205/browser/browser_validation.json",
+      "sha256": "f71bb87b0847a04ee340dbad9f957a6e5eec4ce71d049339bc9a1ec8839419dd"
+    },
+    "media": {
+      "path": "artifacts/q05_integration_20261205/media_verification.json",
+      "sha256": "286eacf95ba9096ce2caaea04a481ca63221f009a6860974803e2352c522aeb0"
+    },
+    "package": {
+      "path": "artifacts/q05_integration_20261205/package_verification.json",
+      "sha256": "045a4d80d0a83de9b9b42c3b82f51c24d08b6f4a203817a29e516dc7109baee0"
+    }
+  },
+  "source_commit": "99c01f8984bccb70fb6fda729f9fd711bc919aea",
+  "scope_notes": [
+    "same immutable Q04 evolved103000-city OD pair;5s integration and300s observations",
+    "canonical,science,CSV,access-export andfresh-process restart parity",
+    "913824 directed-link/frame exact conservation checks",
+    "288 actual SVG frames and72s fullydecodedMP4",
+    "no new time-step refinement, instantaneous speed, true-cost oracle or release acceptance claim"
+  ]
+}

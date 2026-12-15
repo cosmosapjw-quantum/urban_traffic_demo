@@ -1,0 +1,105 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "C02",
+  "title": "경로 엔진",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "d54f05a9384b702b275e66f0c8be77f2238961ba",
+  "upstream_receipts": {
+    "C01": {
+      "path": "results/q10_release_recovery/C01/1/oracle.json",
+      "sha256": "7a32c387a852c836f053cb42661c86d2f5069930d792ddc6ba2d1f528fd48041"
+    }
+  },
+  "solver_implementation": {
+    "module": "crates/metroflow-control/src/q10_tdsp.rs",
+    "tests": "crates/metroflow-control/tests/q10_route_solver.rs",
+    "architecture": [
+      "Contiguous forward and reverse CSR adjacency arrays",
+      "Compact dense delay tables per delayed cell (O(1) bin lookup)",
+      "Merged disjoint half-open closure intervals (exact O(log w) fixed-point for >= 33 overlaps)",
+      "Closure-factored F(t_in) pointwise FIFO lower envelope with exact start-cell a0=through(start,t0) and +-1 ULP boundary guard",
+      "Lossless backward supremum pruning psi_w(T) factored through t_in",
+      "Verified-FIFO corridor fast path (single-label ONLY when proven FIFO)",
+      "Replay-verified 1-hop splice + 2-leg waypoint detour upper-bound tightening",
+      "Multi-label A* branch-and-bound with O(1) admissible target-envelope heuristic for SimpleCell and Walk",
+      "Sound anytime [L, U] brackets under expansion/frontier/time budgets (Unresolved* never coerced to Exact)",
+      "Destination-grouped ReverseHFree cache + Rayon per-thread reusable TdspScratch + deterministic trip_id merge"
+    ]
+  },
+  "full_network_smoke_benchmark": {
+    "arm": "frozen_q09_spillback_enroute_on_coarse",
+    "domain": "SimpleCell",
+    "threads": 8,
+    "budget": { "max_expansions": 25000, "max_frontier": 100000, "max_time_ms": 500 },
+    "n_trips": 28613,
+    "load_s": 0.194,
+    "preprocess_s": 0.021,
+    "solve_s": 10.140,
+    "max_rss_kib": 111208,
+    "exact_count": 26048,
+    "fifo_fast_path_count": 93,
+    "unresolved_expansion_limit_count": 2565,
+    "unresolved_frontier_limit_count": 0,
+    "unresolved_time_limit_count": 0,
+    "unreachable_count": 0,
+    "trip_13_certified": {
+      "status": "Exact",
+      "lower_s": 621.017748,
+      "upper_s": 621.017748,
+      "env_lower_s": 620.527094,
+      "expansions": 92
+    },
+    "mean_regret_interval_s": [4685.150062, 4724.148001],
+    "mean_regret_interval_width_s": 38.997939,
+    "censored_count": 0
+  },
+  "tools": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "commands": [
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings' cargo test --offline --locked -j3 -p metroflow-control --test q10_route_solver",
+      "exit_code": 0
+    },
+    {
+      "cmd": "RAYON_NUM_THREADS=8 bench_c02 $RAW_ROOT/q09_prod.3k0VVuDW",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "c01_oracle_parity_tests_passed": {
+      "expected": 7,
+      "measured": 7,
+      "unit": "tests",
+      "tolerance": "exact"
+    },
+    "trip_13_full_network_exact_s": {
+      "expected_le": 621.017749,
+      "measured": 621.017748,
+      "unit": "s",
+      "tolerance": "exact certified"
+    },
+    "batch_solve_wall_s": {
+      "expected_lt": 120.0,
+      "measured": 10.140,
+      "unit": "s",
+      "tolerance": "< 120 s"
+    },
+    "batch_max_rss_kib": {
+      "expected_lt": 4194304,
+      "measured": 111208,
+      "unit": "KiB",
+      "tolerance": "< 4 GiB"
+    }
+  },
+  "failure_repro": "On the 2-stage chained non-FIFO diamond graph, setting max_expansions=1 triggers UnresolvedExpansionLimit and max_frontier=1 triggers UnresolvedFrontierLimit, both bracketing exact b*=121s with L < U; disconnected queries return Unreachable with infinite bounds.",
+  "diff_identifier": "C02-certified-nonfifo-tdsp-solver",
+  "resources": {
+    "full_28613_wall_s": 10.40,
+    "full_28613_max_rss_kib": 111208
+  },
+  "residual_risks": [
+    "Under a 25k expansion budget, 2,565/28,613 trips remain UnresolvedExpansionLimit (mean regret width 39.0 s); C06 will run multi-arm evaluation with widest-gap-first refinement and report strict interval verdicts honestly."
+  ]
+}

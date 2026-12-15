@@ -1,0 +1,9 @@
+error: no rules expected `[`
+   --> crates/metroflow-headless/src/akm3/dynamic_carriers/original_preflight/terminal.rs:249:66
+    |
+249 |             "vehicle_equivalent_denominator_rank":[5*Q,12*Q,10*Q][i]}));
+    |                                                                  ^ no rules expected this token in macro call
+    |
+    = note: while trying to match end of macro
+
+error: could not compile `metroflow-headless` (lib test) due to 1 previous error

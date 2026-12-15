@@ -1,0 +1,24 @@
+{
+  "schema": "q04-raw-incremental-chain-v1",
+  "phase": "C09",
+  "roots": [
+    "metroflow_q04_entry_closure_raw_20261204",
+    "metroflow_q04_nodewait_raw_20261204",
+    "metroflow_q04_entry_closure_consumed_inputs_20261204"
+  ],
+  "archives": [
+    {
+      "file": "raw.C09.tar.zst",
+      "sha256": "0bc74a45deaf523e5be71cfd2925e292bc6d916e590a913bf0c98e3b694de184",
+      "bytes": 2185556450
+    }
+  ],
+  "snapshot_file": "raw.C09.snar",
+  "snapshot_sha256": "74e610c6b4a2e7f7a2c63d8abd857726da4f7adb1f1fb52ccedf67b0b190be6b",
+  "final_manifest": "RAW_C09_MANIFEST.json",
+  "final_manifest_sha256": "7145834d87a22ee8a2d0c85900750213939fc9bd4567d3677c57abbb2fe17c73",
+  "source_chain_file": "SOURCE_CHAIN.C09.json",
+  "source_chain_sha256": "a1b259e9a95fe2a63f8c4cffdbcb2fc3efb527ae2de1be84000fd21ecc14b85f",
+  "source_restore_sha256": "ea4ae90de7e5374b4249223d51167b3488b9ec41e4a82879a87e70bcfaf1e340",
+  "symlink_policy": "exact original target strings; never dereference during restore identity verification; explicit external payload copies are in the third root"
+}

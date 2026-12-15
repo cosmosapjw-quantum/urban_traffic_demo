@@ -1,0 +1,16 @@
+{
+  "schema": "metroflow-full-q04-v1-negative-witness-v1",
+  "contract_sha256": "8cb1e040df5197012ea4aa9868300670326aa78f6e1213aa0481c16b5533421a",
+  "status": "FAILED_BY_PROVED_QUANTIZED_FIXED_PHYSICAL_INPUT",
+  "complete_q04_pass": false,
+  "observed_witness_updates": 0,
+  "proof_scope": "all future witness indices under the frozen deterministic v1 model; no unexecuted physical day is claimed as executed",
+  "native_check_sha256": "ded26aa110804332f1d7996be1a2076a52e0a24954c9bded1c9073ac65243207",
+  "proof_sha256": "91a1d4eb26be970d6936a9e23facf12371aa238561a9935d2eeb99c6f7dc475b",
+  "service_request_factorial_interaction_exact": 0,
+  "road_offer_factorial_interaction_exact": 0,
+  "late_relief": "identical to initial relief, failing the strict upper inequality",
+  "original_contract_mutated": false,
+  "actual_raw_root": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v1",
+  "interruption_record_sha256": "5d077b8aed426c412215485aa8fcf0ed1f5f491febfccfe351227aa010ba1a6b"
+}

@@ -1,0 +1,435 @@
+{
+ "schema": "metroflow_fabric_tile_mixture_v1",
+ "procedure": "for every held-out city of seed 11: each built district (a zone with a donor tile) is expected to hold, for every tile of its band, its area over the tile's mean block area, weighted by the tile's share of the district's use (the generator's draw); blocks_made_over_expected: blocks made over that expectation, the median over towns; generated_over_mixture: the generated block-area quantiles over those of the expected mixture, the geometric mean over towns, at mid-mass levels 2.5, 22.5, 47.5, 72.5, 92.5 and 97.5%; mixture_over_family: the mixture over the family's block-area quantile function. Same procedure as raw scripts/tile_mixture_dir.py",
+ "levels_pct": [
+  2.5,
+  22.5,
+  47.5,
+  72.5,
+  92.5,
+  97.5
+ ],
+ "builds": {
+  "O": {
+   "commit": "5175fe68",
+   "families": {
+    "compact": {
+     "towns": 26,
+     "blocks_made_over_expected": 1.127,
+     "generated_over_mixture": [
+      0.941,
+      0.94,
+      0.879,
+      0.846,
+      0.714,
+      0.734
+     ],
+     "mixture_over_family": [
+      1.152,
+      0.876,
+      1.011,
+      1.06,
+      0.838,
+      0.607
+     ]
+    },
+    "finegrain": {
+     "towns": 23,
+     "blocks_made_over_expected": 1.054,
+     "generated_over_mixture": [
+      0.954,
+      0.947,
+      0.943,
+      0.902,
+      0.775,
+      0.771
+     ],
+     "mixture_over_family": [
+      1.044,
+      0.911,
+      0.844,
+      0.824,
+      0.855,
+      0.711
+     ]
+    },
+    "estates": {
+     "towns": 17,
+     "blocks_made_over_expected": 1.181,
+     "generated_over_mixture": [
+      0.946,
+      0.934,
+      0.822,
+      0.762,
+      0.676,
+      0.672
+     ],
+     "mixture_over_family": [
+      1.306,
+      0.834,
+      0.857,
+      0.837,
+      0.629,
+      0.564
+     ]
+    },
+    "gridiron": {
+     "towns": 24,
+     "blocks_made_over_expected": 1.073,
+     "generated_over_mixture": [
+      1.467,
+      0.914,
+      0.89,
+      0.811,
+      0.79,
+      0.703
+     ],
+     "mixture_over_family": [
+      0.823,
+      0.922,
+      0.945,
+      0.99,
+      0.85,
+      0.733
+     ]
+    },
+    "mixed": {
+     "towns": 17,
+     "blocks_made_over_expected": 1.093,
+     "generated_over_mixture": [
+      0.962,
+      0.93,
+      0.931,
+      0.923,
+      0.898,
+      0.812
+     ],
+     "mixture_over_family": [
+      1.142,
+      0.917,
+      0.852,
+      0.813,
+      0.675,
+      0.535
+     ]
+    }
+   }
+  },
+  "A": {
+   "commit": "f8b7d6af",
+   "families": {
+    "compact": {
+     "towns": 26,
+     "blocks_made_over_expected": 1.152,
+     "generated_over_mixture": [
+      0.964,
+      0.896,
+      0.849,
+      0.807,
+      0.689,
+      0.65
+     ],
+     "mixture_over_family": [
+      1.151,
+      0.877,
+      1.01,
+      1.06,
+      0.839,
+      0.609
+     ]
+    },
+    "finegrain": {
+     "towns": 24,
+     "blocks_made_over_expected": 1.14,
+     "generated_over_mixture": [
+      0.904,
+      0.922,
+      0.904,
+      0.853,
+      0.733,
+      0.715
+     ],
+     "mixture_over_family": [
+      1.043,
+      0.91,
+      0.844,
+      0.825,
+      0.855,
+      0.71
+     ]
+    },
+    "estates": {
+     "towns": 17,
+     "blocks_made_over_expected": 1.243,
+     "generated_over_mixture": [
+      0.905,
+      0.985,
+      0.885,
+      0.791,
+      0.706,
+      0.679
+     ],
+     "mixture_over_family": [
+      1.301,
+      0.834,
+      0.851,
+      0.835,
+      0.63,
+      0.564
+     ]
+    },
+    "gridiron": {
+     "towns": 24,
+     "blocks_made_over_expected": 1.117,
+     "generated_over_mixture": [
+      1.342,
+      0.883,
+      0.878,
+      0.8,
+      0.787,
+      0.694
+     ],
+     "mixture_over_family": [
+      0.823,
+      0.923,
+      0.945,
+      0.99,
+      0.851,
+      0.734
+     ]
+    },
+    "mixed": {
+     "towns": 17,
+     "blocks_made_over_expected": 1.143,
+     "generated_over_mixture": [
+      0.913,
+      0.872,
+      0.892,
+      0.883,
+      0.824,
+      0.771
+     ],
+     "mixture_over_family": [
+      1.142,
+      0.92,
+      0.852,
+      0.813,
+      0.67,
+      0.522
+     ]
+    }
+   }
+  },
+  "B": {
+   "commit": "3b47d067",
+   "families": {
+    "compact": {
+     "towns": 26,
+     "blocks_made_over_expected": 1.062,
+     "generated_over_mixture": [
+      0.884,
+      0.897,
+      0.866,
+      0.832,
+      0.755,
+      0.747
+     ],
+     "mixture_over_family": [
+      1.151,
+      0.877,
+      1.01,
+      1.06,
+      0.839,
+      0.609
+     ]
+    },
+    "finegrain": {
+     "towns": 24,
+     "blocks_made_over_expected": 1.043,
+     "generated_over_mixture": [
+      0.882,
+      0.92,
+      0.932,
+      0.913,
+      0.8,
+      0.794
+     ],
+     "mixture_over_family": [
+      1.043,
+      0.91,
+      0.844,
+      0.825,
+      0.855,
+      0.71
+     ]
+    },
+    "estates": {
+     "towns": 17,
+     "blocks_made_over_expected": 1.131,
+     "generated_over_mixture": [
+      0.912,
+      0.857,
+      0.802,
+      0.806,
+      0.778,
+      0.726
+     ],
+     "mixture_over_family": [
+      1.301,
+      0.834,
+      0.851,
+      0.835,
+      0.63,
+      0.564
+     ]
+    },
+    "gridiron": {
+     "towns": 23,
+     "blocks_made_over_expected": 1.048,
+     "generated_over_mixture": [
+      1.444,
+      0.895,
+      0.896,
+      0.844,
+      0.835,
+      0.757
+     ],
+     "mixture_over_family": [
+      0.823,
+      0.923,
+      0.946,
+      0.991,
+      0.852,
+      0.734
+     ]
+    },
+    "mixed": {
+     "towns": 18,
+     "blocks_made_over_expected": 1.082,
+     "generated_over_mixture": [
+      0.899,
+      0.889,
+      0.939,
+      0.954,
+      0.949,
+      0.878
+     ],
+     "mixture_over_family": [
+      1.141,
+      0.92,
+      0.852,
+      0.812,
+      0.669,
+      0.522
+     ]
+    }
+   }
+  },
+  "C": {
+   "commit": "33d716fb",
+   "families": {
+    "compact": {
+     "towns": 26,
+     "blocks_made_over_expected": 1.141,
+     "generated_over_mixture": [
+      0.878,
+      0.865,
+      0.837,
+      0.81,
+      0.687,
+      0.663
+     ],
+     "mixture_over_family": [
+      1.151,
+      0.877,
+      1.01,
+      1.06,
+      0.839,
+      0.609
+     ]
+    },
+    "finegrain": {
+     "towns": 24,
+     "blocks_made_over_expected": 1.101,
+     "generated_over_mixture": [
+      0.838,
+      0.877,
+      0.896,
+      0.883,
+      0.756,
+      0.74
+     ],
+     "mixture_over_family": [
+      1.043,
+      0.91,
+      0.844,
+      0.825,
+      0.855,
+      0.71
+     ]
+    },
+    "estates": {
+     "towns": 17,
+     "blocks_made_over_expected": 1.236,
+     "generated_over_mixture": [
+      0.883,
+      0.872,
+      0.814,
+      0.79,
+      0.748,
+      0.694
+     ],
+     "mixture_over_family": [
+      1.301,
+      0.834,
+      0.851,
+      0.835,
+      0.63,
+      0.564
+     ]
+    },
+    "gridiron": {
+     "towns": 24,
+     "blocks_made_over_expected": 1.093,
+     "generated_over_mixture": [
+      1.377,
+      0.887,
+      0.874,
+      0.821,
+      0.806,
+      0.718
+     ],
+     "mixture_over_family": [
+      0.823,
+      0.923,
+      0.945,
+      0.99,
+      0.851,
+      0.734
+     ]
+    },
+    "mixed": {
+     "towns": 16,
+     "blocks_made_over_expected": 1.13,
+     "generated_over_mixture": [
+      0.879,
+      0.851,
+      0.897,
+      0.905,
+      0.872,
+      0.796
+     ],
+     "mixture_over_family": [
+      1.141,
+      0.917,
+      0.851,
+      0.811,
+      0.668,
+      0.518
+     ]
+    }
+   }
+  }
+ },
+ "analysis_script": "\"\"\"Third-review analyses (raw side): per-seed ratios keyed by seed, block-elongation levels by build,\nand refine's block count against the tile mixture, for the builds O, A, B, C.\nusage: review3_analysis.py OUT_DIR\"\"\"\nimport json, glob, os, sys, collections\nimport numpy as np\n\nR = '/home/cosmosapjw/metroflow_city_morphology_raw_20261207'\nFV = f'{R}/fab_v2'\nBUILDS = {  # name: (commit, validation json, work dir)\n    'O': ('5175fe68', f'{FV}/loto.json', f'{FV}/loto'),\n    'A': ('f8b7d6af', f'{FV}/loto_a.json', f'{FV}/loto_a/e71c73d4ccb22f4d'),\n    'B': ('3b47d067', f'{FV}/loto_r2.json', f'{FV}/loto_r2/698e2109e97c7554'),\n    'C': ('33d716fb', f'{FV}/loto_r3.json', f'{FV}/loto_r3/aa0b1c08e21d688e'),\n}\nFAMS = ['compact', 'finegrain', 'estates', 'gridiron', 'mixed']\nFC = {'compact': ('kr', 'es', 'uy'), 'finegrain': ('jp', 'np', 'tn'), 'estates': ('gb',), 'gridiron': ('us',), 'mixed': ('de', 'nl', 'ee', 'lu', 'fr')}\nSTATS = ['block_face_m2', 'block_elongation', 'segment_length_m', 'dead_end_length_m', 'main_cell_face_ha', 'stem_off_perpendicular_deg',\n         'through_deflection_deg', 'dead_end_share', 'four_way_share', 'junctions_per_km2', 'street_km_per_km2', 'psi4']\nSEEDS = (11, 12)\nfam_of = lambda k: next((f for f, c in FC.items() if k.split('_')[0] in c), None)\nout_dir = sys.argv[1]\nos.makedirs(out_dir, exist_ok=True)\n\n\ndef seeds_of(h, r, work):\n    \"\"\"Seeds whose measured city is in r['generated'], in that order.\"\"\"\n    run = r.get('run') or {}\n    if run.get('identities') is not None:\n        ok = [int(s) for s in run['identities']]\n        how = 'run.identities'\n    else:\n        ok = [s for s in SEEDS if os.path.exists(f'{work}/{h}/fab_{s}.json')]\n        how = 'fab files in the work directory'\n    if len(ok) != len(r['generated']):\n        raise SystemExit(f'{h}: {len(ok)} seeds by {how} but {len(r[\"generated\"])} measured cities')\n    return ok, how\n\n\n# 1. per-seed ratios keyed by seed\nper_seed = {'schema': 'metroflow_fabric_per_seed_ratios_v2',\n            'note': ('ratio: as in the validation reports (per town the mean distance over seeds 11 and 12, then the median over towns, over the median '\n                     'spread); per_seed: the median over towns of the distance of that seed\\'s city alone, over the median spread, each measured city '\n                     'keyed by its seed (from run.identities, or for the build without them from the fab_<seed>.json files of its work directory); '\n                     'geometric_mean: of the 60 ratios (12 statistics, 5 families); version 1 of this file assigned the measured cities to seeds by '\n                     'position, which put seed 12 in place of seed 11 where seed 11 failed'),\n            'builds': {}}\nfor name, (commit, vpath, work) in BUILDS.items():\n    v = json.load(open(vpath))\n    b = {'commit': commit, 'families': {}, 'seed_assignment': set()}\n    logs = {s: [] for s in SEEDS}\n    comb = []\n    for f in FAMS:\n        F = v['families'][f]\n        rows = F['per_town']\n        keyed = {}\n        for h, r in rows.items():\n            ok, how = seeds_of(h, r, work)\n            b['seed_assignment'].add(how)\n            keyed[h] = dict(zip(ok, r['generated']))\n        b['families'][f] = {}\n        for s in STATS:\n            sp = np.median([r['spread'][s] for r in rows.values() if r['spread'][s] is not None])\n            ratio = F['summary'][s]['ratio_generated_to_spread']\n            comb.append(np.log(ratio))\n            ps = {}\n            for seed in SEEDS:\n                g = [keyed[h][seed][s] for h in rows if seed in keyed[h] and keyed[h][seed][s] is not None]\n                ps[str(seed)] = float(np.median(g) / sp) if g else None\n                if ps[str(seed)]:\n                    logs[seed].append(np.log(ps[str(seed)]))\n            b['families'][f][s] = {'ratio': round(ratio, 3), 'per_seed': {k: (round(x, 3) if x else None) for k, x in ps.items()}}\n    b['geometric_mean'] = round(float(np.exp(np.mean(comb))), 3)\n    b['geometric_mean_per_seed'] = {str(s): round(float(np.exp(np.mean(logs[s]))), 3) for s in SEEDS}\n    b['seed_assignment'] = sorted(b['seed_assignment'])\n    per_seed['builds'][name] = b\njson.dump(per_seed, open(f'{out_dir}/per_seed_ratios.json', 'w'), indent=1)\n\n# 2. block elongation, level by level\ntowns = collections.defaultdict(list)\nfor p in glob.glob(f'{R}/osm/fab2/*.json'):\n    t = json.load(open(p))\n    f = fam_of(t['key'])\n    if f:\n        towns[f].append(t['town']['blocks']['face_elong_q'])\nel = {'schema': 'metroflow_fabric_block_elongation_levels_v1',\n      'levels': 'mid-mass levels (k + 0.5) / 20, k = 0..19',\n      'note': ('towns: the median over the family towns of each level; a build: the median over its held-out cities (both seeds) of each level; '\n               'ratio: the block_elongation ratio of the build\\'s validation report; below_towns: the levels at which the build lies below the towns'),\n      'families': {}}\nfor f in FAMS:\n    tq = np.median(np.asarray(towns[f], float), axis=0)\n    e = {'towns': [round(float(x), 3) for x in tq], 'town_count': len(towns[f])}\n    for name, (commit, vpath, work) in BUILDS.items():\n        qs = [json.load(open(p))['town']['blocks']['face_elong_q'] for p in glob.glob(f'{work}/*/fab_*.json') if fam_of(p.split('/')[-2]) == f]\n        gq = np.median(np.asarray(qs, float), axis=0)\n        v = json.load(open(vpath))\n        e[name] = {'commit': commit, 'levels': [round(float(x), 3) for x in gq], 'cities': len(qs),\n                   'ratio': round(v['families'][f]['summary']['block_elongation']['ratio_generated_to_spread'], 3),\n                   'below_towns': [k for k in range(20) if gq[k] < tq[k]]}\n    el['families'][f] = e\njson.dump(el, open(f'{out_dir}/block_elongation_levels.json', 'w'), indent=1)\n\n# 3. blocks made by refine against the tile mixture of its districts (seed 11)\nBUILT_SKIP = {'open', 'forest', 'farm', 'water'}\n\n\ndef shoelace(r):\n    a = np.asarray(r, float)\n    x, y = a[:, 0], a[:, 1]\n    return abs(0.5 * np.sum(x * np.roll(y, -1) - np.roll(x, -1) * y))\n\n\ndef mid_q(x, w, K=20):\n    x, w = np.asarray(x, float), np.asarray(w, float)\n    o = np.argsort(x)\n    x, w = x[o], w[o]\n    c = (np.cumsum(w) - 0.5 * w) / w.sum()\n    return np.interp((np.arange(K) + 0.5) / K, c, x)\n\n\nLV = [0, 4, 9, 14, 18, 19]\ntm = {'schema': 'metroflow_fabric_tile_mixture_v1',\n      'procedure': ('for every held-out city of seed 11: each built district (a zone with a donor tile) is expected to hold, for every tile of its band, '\n                    'its area over the tile\\'s mean block area, weighted by the tile\\'s share of the district\\'s use (the generator\\'s draw); '\n                    'blocks_made_over_expected: blocks made over that expectation, the median over towns; generated_over_mixture: the generated '\n                    'block-area quantiles over those of the expected mixture, the geometric mean over towns, at mid-mass levels 2.5, 22.5, 47.5, '\n                    '72.5, 92.5 and 97.5%; mixture_over_family: the mixture over the family\\'s block-area quantile function. Same procedure as '\n                    'raw scripts/tile_mixture_dir.py'),\n      'levels_pct': [2.5, 22.5, 47.5, 72.5, 92.5, 97.5], 'builds': {}}\nfor name, (commit, vpath, work) in BUILDS.items():\n    acc = collections.defaultdict(lambda: {'rc': [], 'rg': [], 'cnt': []})\n    for d in sorted(glob.glob(work + '/*/')):\n        town = d.rstrip('/').split('/')[-1]\n        f = fam_of(town)\n        try:\n            cal = json.load(open(d + 'calibration.json'))['families'][f]\n            rc = json.load(open(d + 'receipt_11.json'))\n            gen = json.load(open(d + 'fab_11.json'))['town']['blocks']['face_q']\n            zones = rc['zones']\n        except (OSError, KeyError, ValueError):\n            continue\n        area_by = collections.defaultdict(float)\n        got = 0\n        for z in zones:\n            if z['class'] in BUILT_SKIP or not z.get('donor_town'):\n                continue\n            area_by[(min(z['band'], len(cal['tiles_by_band']) - 1), z['class'])] += shoelace(z['ring'])\n            got += z['blocks']\n        xs, ws, expn = [], [], 0.\n        for (b, cls), A in area_by.items():\n            pool = cal['tiles_by_band'][b] or next(p for p in cal['tiles_by_band'] if p)\n            wt = np.array([t['landuse'].get(cls, 0.) for t in pool])\n            wt = wt / wt.sum() if wt.sum() > 0 else np.ones(len(pool)) / len(pool)\n            for t, p in zip(pool, wt):\n                if p <= 0:\n                    continue\n                q = np.asarray(t['face_q'], float)\n                n = A / q.mean()\n                expn += p * n\n                xs.extend(q)\n                ws.extend([p * n / len(q)] * len(q))\n        mix = mid_q(xs, ws)\n        a = acc[f]\n        a['rc'].append(mix / np.asarray(cal['face_q'], float))\n        a['rg'].append(np.asarray(gen, float) / mix)\n        a['cnt'].append(got / expn)\n    res = {'commit': commit, 'families': {}}\n    for f in FAMS:\n        a = acc[f]\n        if not a['cnt']:\n            res['families'][f] = None\n            continue\n        rc_ = np.exp(np.mean(np.log(a['rc']), 0))\n        rg_ = np.exp(np.mean(np.log(a['rg']), 0))\n        res['families'][f] = {'towns': len(a['cnt']), 'blocks_made_over_expected': round(float(np.median(a['cnt'])), 3),\n                              'generated_over_mixture': [round(float(rg_[i]), 3) for i in LV],\n                              'mixture_over_family': [round(float(rc_[i]), 3) for i in LV]}\n    tm['builds'][name] = res\njson.dump(tm, open(f'{out_dir}/block_count_vs_tile_mixture.json', 'w'), indent=1)\n\n# summary\nfor name, b in per_seed['builds'].items():\n    print(name, b['commit'], 'gm', b['geometric_mean'], 'per seed', b['geometric_mean_per_seed'], b['seed_assignment'])\nfor f in ('estates', 'gridiron', 'finegrain'):\n    for s in ('main_cell_face_ha', 'psi4', 'four_way_share', 'block_elongation'):\n        print(f, s, {n: (b['families'][f][s]['ratio'], b['families'][f][s]['per_seed']) for n, b in per_seed['builds'].items()})\nfor f in FAMS:\n    e = el['families'][f]\n    print(f, 'elong ratio', {n: e[n]['ratio'] for n in BUILDS}, 'C below towns at', e['C']['below_towns'])\n    print('  l9/l14/l18/l19 towns', [e['towns'][k] for k in (9, 14, 18, 19)], {n: [e[n]['levels'][k] for k in (9, 14, 18, 19)] for n in BUILDS})\nfor name, r in tm['builds'].items():\n    print(name, {f: (x['blocks_made_over_expected'], x['generated_over_mixture'][2]) if x else None for f, x in r['families'].items()})\n"
+}

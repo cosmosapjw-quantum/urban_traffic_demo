@@ -1,0 +1,548 @@
+{
+  "schema": "metroflow-q04-donor-derivations-v1",
+  "created_utc": "2026-12-04T09:49:14Z",
+  "author_task": "/root/donors_vigil_rkte",
+  "authorized_device": {
+    "id": "edd1b263-56a0-4391-8a2a-677dd00eabf5",
+    "name": "cosmosapjw"
+  },
+  "scope": {
+    "research_stages": [
+      "R02",
+      "R03",
+      "R04",
+      "R05"
+    ],
+    "target": "Q04 synthetic prototype: induced demand, declared model-target calibration, finite long LUTI continuation",
+    "external_data_learning": false,
+    "production_implementation": false,
+    "production_builds": false,
+    "git_mutations": false,
+    "new_city_runs": false
+  },
+  "authorized_output_directory": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/donors_vigil_rkte",
+  "skill": {
+    "package": "skill://plugins_6acdfbba921881919e0c17843706aef4/physmath-research-loop",
+    "version": "1.3.0",
+    "read": [
+      "SKILL.md",
+      "references/POLICY_INTEGRATION.md",
+      "references/THEORY_LOOP.md",
+      "references/SUBAGENT_MODE.md"
+    ]
+  },
+  "repositories": {
+    "metroflow": {
+      "root": "/home/cosmosapjw/metroflow_q04_native_economy_20261204",
+      "head": "1494306f41ff97a7d9a724789f0cb6aeb5807722",
+      "branch": "research/q04-native-economy-20261204",
+      "porcelain_at_refresh": "",
+      "source_authority": "pinned commit blobs plus matching working bytes"
+    },
+    "vigilode": {
+      "root": "/home/cosmosapjw/worktrees/vigilode-coevolution-20261204",
+      "head": "eb23798283e6723ba22e7a1a414b71e26b387934",
+      "branch": "research/vigilode-coevolution-20261204-wave02",
+      "porcelain_at_refresh": " M crates/rodas5p-integrators/src/lib.rs\n?? crates/rodas5p-integrators/src/evo_wave02.rs\n?? crates/rodas5p-integrators/tests/evo_wave02_alloc_contracts.rs\n?? crates/rodas5p-integrators/tests/evo_wave02_contracts.rs\n?? research/vigilode_evolution/wave02/\n",
+      "source_authority": "pinned commit blobs plus matching working bytes; all listed dirty/untracked content excluded",
+      "older_checkout": {
+        "root": "/home/cosmosapjw/vigilode",
+        "head": "933922495045796c99c530b0f1f1efd8fec83ed0",
+        "branch": "research/switcher-v2-20261103",
+        "note": "Older events postprocessing observation must not be generalized to current transactional source."
+      }
+    },
+    "rkte": {
+      "root": "/home/cosmosapjw/Dropbox/RKTE_GENERAL_RKT_HARMONIC_HANDOFF_20261110/RKT_REFOUNDATION_07_20261127",
+      "git_repository": false,
+      "source_authority": "raw SHA256 matched selective SHA256SUMS entries; no Git SHA invented"
+    }
+  },
+  "sources": [
+    {
+      "id": "metroflow/crates/metroflow-rust/src/bin/qim_adaptive_growth/transfer.rs",
+      "root": "/home/cosmosapjw/metroflow_q04_native_economy_20261204",
+      "commit": "1494306f41ff97a7d9a724789f0cb6aeb5807722",
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/transfer.rs",
+      "blob": "4620925d58c951c2be9afa5998ed413d966ec7d4",
+      "commit_bytes_sha256": "cdcfda5aaa0167a2eea7c00c59e3da52b2f75a62c6bb0288b735267e25bbe0fc",
+      "working_bytes_sha256": "cdcfda5aaa0167a2eea7c00c59e3da52b2f75a62c6bb0288b735267e25bbe0fc",
+      "working_equals_commit": true
+    },
+    {
+      "id": "metroflow/crates/metroflow-rust/src/qim_luti.rs",
+      "root": "/home/cosmosapjw/metroflow_q04_native_economy_20261204",
+      "commit": "1494306f41ff97a7d9a724789f0cb6aeb5807722",
+      "path": "crates/metroflow-rust/src/qim_luti.rs",
+      "blob": "795b33c14645537656b353ac35a76ea951bf804d",
+      "commit_bytes_sha256": "278bd776d3a8f25d44c5f1fdac71507cd11fa9570ba27640df92c2809425326d",
+      "working_bytes_sha256": "278bd776d3a8f25d44c5f1fdac71507cd11fa9570ba27640df92c2809425326d",
+      "working_equals_commit": true
+    },
+    {
+      "id": "metroflow/crates/metroflow-rust/src/bin/qim_adaptive_growth/trajectory.rs",
+      "root": "/home/cosmosapjw/metroflow_q04_native_economy_20261204",
+      "commit": "1494306f41ff97a7d9a724789f0cb6aeb5807722",
+      "path": "crates/metroflow-rust/src/bin/qim_adaptive_growth/trajectory.rs",
+      "blob": "ffbf018de8477cf8f28ff9dedf33aef1e5a746c7",
+      "commit_bytes_sha256": "8f451f53b291cee73efb16843ac88eecb5868ba793d82cc2dcb0faab545c38fd",
+      "working_bytes_sha256": "8f451f53b291cee73efb16843ac88eecb5868ba793d82cc2dcb0faab545c38fd",
+      "working_equals_commit": true
+    },
+    {
+      "id": "metroflow/crates/metroflow-rust/src/bin/qim_feedback/fit.rs",
+      "root": "/home/cosmosapjw/metroflow_q04_native_economy_20261204",
+      "commit": "1494306f41ff97a7d9a724789f0cb6aeb5807722",
+      "path": "crates/metroflow-rust/src/bin/qim_feedback/fit.rs",
+      "blob": "0dd8a08c0cb3a625e4326a0158912fb1fe50a58d",
+      "commit_bytes_sha256": "208af3efff5a73ac799f07dffb9674cb4d4e91fc40bb66e5bc12366ae03d0333",
+      "working_bytes_sha256": "208af3efff5a73ac799f07dffb9674cb4d4e91fc40bb66e5bc12366ae03d0333",
+      "working_equals_commit": true
+    },
+    {
+      "id": "metroflow/crates/metroflow-rust/src/v1_qim_road.rs",
+      "root": "/home/cosmosapjw/metroflow_q04_native_economy_20261204",
+      "commit": "1494306f41ff97a7d9a724789f0cb6aeb5807722",
+      "path": "crates/metroflow-rust/src/v1_qim_road.rs",
+      "blob": "98bc9d5bab25f0432bff7ac7f0652815c49155ef",
+      "commit_bytes_sha256": "aae4120af8956c530ec3039c9d330cbb9f550037addeade069f5f69a0ba32d31",
+      "working_bytes_sha256": "aae4120af8956c530ec3039c9d330cbb9f550037addeade069f5f69a0ba32d31",
+      "working_equals_commit": true
+    },
+    {
+      "id": "metroflow/docs/qim/q04_land/R05.md",
+      "root": "/home/cosmosapjw/metroflow_q04_native_economy_20261204",
+      "commit": "1494306f41ff97a7d9a724789f0cb6aeb5807722",
+      "path": "docs/qim/q04_land/R05.md",
+      "blob": "9f34a8f11dc5fc7af0242c90a289b9689b0286ba",
+      "commit_bytes_sha256": "5dab96f0e89dae979c16376635e1e19c8bf775576aaa9d8e203a224775df256f",
+      "working_bytes_sha256": "5dab96f0e89dae979c16376635e1e19c8bf775576aaa9d8e203a224775df256f",
+      "working_equals_commit": true
+    },
+    {
+      "id": "vigilode/crates/rodas5p-integrators/src/causal_majorant.rs",
+      "root": "/home/cosmosapjw/worktrees/vigilode-coevolution-20261204",
+      "commit": "eb23798283e6723ba22e7a1a414b71e26b387934",
+      "path": "crates/rodas5p-integrators/src/causal_majorant.rs",
+      "blob": "464022bce219bb78aa8d0973c4a1959b12315b75",
+      "commit_bytes_sha256": "765e27db9f0ab5839ce0d213ad82f940a9e06394e2211fd678b51dc401649b91",
+      "working_bytes_sha256": "765e27db9f0ab5839ce0d213ad82f940a9e06394e2211fd678b51dc401649b91",
+      "working_equals_commit": true
+    },
+    {
+      "id": "vigilode/crates/rodas5p-integrators/src/physical_error_budget.rs",
+      "root": "/home/cosmosapjw/worktrees/vigilode-coevolution-20261204",
+      "commit": "eb23798283e6723ba22e7a1a414b71e26b387934",
+      "path": "crates/rodas5p-integrators/src/physical_error_budget.rs",
+      "blob": "72f18904e27c7441179ab461a15ab265b59cc150",
+      "commit_bytes_sha256": "064e08a5ab41fb1124fd6a281d0adb823678e52886f5668fa0e8282bf6a84b59",
+      "working_bytes_sha256": "064e08a5ab41fb1124fd6a281d0adb823678e52886f5668fa0e8282bf6a84b59",
+      "working_equals_commit": true
+    },
+    {
+      "id": "vigilode/crates/rodas5p-integrators/tests/frontier_physical_budget.rs",
+      "root": "/home/cosmosapjw/worktrees/vigilode-coevolution-20261204",
+      "commit": "eb23798283e6723ba22e7a1a414b71e26b387934",
+      "path": "crates/rodas5p-integrators/tests/frontier_physical_budget.rs",
+      "blob": "a27118c8dcf40baadb86033bbe5b2ea6a27d761a",
+      "commit_bytes_sha256": "0e2962750aceaa4ace771a126c2e5d3e388947a2b1e7466f1827c24d77e70ebb",
+      "working_bytes_sha256": "0e2962750aceaa4ace771a126c2e5d3e388947a2b1e7466f1827c24d77e70ebb",
+      "working_equals_commit": true
+    },
+    {
+      "id": "vigilode/crates/vigilode/src/events.rs",
+      "root": "/home/cosmosapjw/worktrees/vigilode-coevolution-20261204",
+      "commit": "eb23798283e6723ba22e7a1a414b71e26b387934",
+      "path": "crates/vigilode/src/events.rs",
+      "blob": "de7a233e7a2088140919cafaf4bab67ad6c7113b",
+      "commit_bytes_sha256": "98a7caba852a599278c36cde8bcb0ec18e9b485431cdce9c123422cacf88d05e",
+      "working_bytes_sha256": "98a7caba852a599278c36cde8bcb0ec18e9b485431cdce9c123422cacf88d05e",
+      "working_equals_commit": true
+    },
+    {
+      "id": "vigilode/crates/vigilode/tests/event_transaction_contracts.rs",
+      "root": "/home/cosmosapjw/worktrees/vigilode-coevolution-20261204",
+      "commit": "eb23798283e6723ba22e7a1a414b71e26b387934",
+      "path": "crates/vigilode/tests/event_transaction_contracts.rs",
+      "blob": "435b594e1f8eed1e20ffb1292a6c395cb5793feb",
+      "commit_bytes_sha256": "aff3ba7da6e857f9661ddce87222b2766e22cf5ad3ea56494b2d3365ea0af49b",
+      "working_bytes_sha256": "aff3ba7da6e857f9661ddce87222b2766e22cf5ad3ea56494b2d3365ea0af49b",
+      "working_equals_commit": true
+    },
+    {
+      "id": "vigilode/crates/vigilode/src/polynomial_events.rs",
+      "root": "/home/cosmosapjw/worktrees/vigilode-coevolution-20261204",
+      "commit": "eb23798283e6723ba22e7a1a414b71e26b387934",
+      "path": "crates/vigilode/src/polynomial_events.rs",
+      "blob": "e580e0074b2c981611c02561e27d087b881af979",
+      "commit_bytes_sha256": "84fbe10b66d8f962d27ba1939e144879a35d7beb8bdd0fb86ea6737114fd1a7f",
+      "working_bytes_sha256": "84fbe10b66d8f962d27ba1939e144879a35d7beb8bdd0fb86ea6737114fd1a7f",
+      "working_equals_commit": true
+    },
+    {
+      "id": "rkte/source/03_closure.md",
+      "root": "/home/cosmosapjw/Dropbox/RKTE_GENERAL_RKT_HARMONIC_HANDOFF_20261110/RKT_REFOUNDATION_07_20261127",
+      "path": "source/03_closure.md",
+      "sha256": "603f8ee2b1198d3b7c032f16a7a0fa6b59d4ad0d591c24e75e558a56d561917d",
+      "manifest_sha256": "603f8ee2b1198d3b7c032f16a7a0fa6b59d4ad0d591c24e75e558a56d561917d",
+      "manifest_match": true
+    },
+    {
+      "id": "rkte/source/03b_source_hierarchy.md",
+      "root": "/home/cosmosapjw/Dropbox/RKTE_GENERAL_RKT_HARMONIC_HANDOFF_20261110/RKT_REFOUNDATION_07_20261127",
+      "path": "source/03b_source_hierarchy.md",
+      "sha256": "8a04b5fecd0f471e86268553b13de4931e757f54121e6eb8a9f21416a54b235f",
+      "manifest_sha256": "8a04b5fecd0f471e86268553b13de4931e757f54121e6eb8a9f21416a54b235f",
+      "manifest_match": true
+    },
+    {
+      "id": "rkte/source/02b_transport.md",
+      "root": "/home/cosmosapjw/Dropbox/RKTE_GENERAL_RKT_HARMONIC_HANDOFF_20261110/RKT_REFOUNDATION_07_20261127",
+      "path": "source/02b_transport.md",
+      "sha256": "b765a3b649e1fd4a55fec3623435998a78f0a89ecc474362d4975314691c82db",
+      "manifest_sha256": "b765a3b649e1fd4a55fec3623435998a78f0a89ecc474362d4975314691c82db",
+      "manifest_match": true
+    },
+    {
+      "id": "rkte/source/03g_worldtube.md",
+      "root": "/home/cosmosapjw/Dropbox/RKTE_GENERAL_RKT_HARMONIC_HANDOFF_20261110/RKT_REFOUNDATION_07_20261127",
+      "path": "source/03g_worldtube.md",
+      "sha256": "81bc0f1d3940e7e8f3d2dcd193602735425501553b705c0e4938728885d77cd7",
+      "manifest_sha256": "81bc0f1d3940e7e8f3d2dcd193602735425501553b705c0e4938728885d77cd7",
+      "manifest_match": true
+    },
+    {
+      "id": "rkte/source/04_applications.md",
+      "root": "/home/cosmosapjw/Dropbox/RKTE_GENERAL_RKT_HARMONIC_HANDOFF_20261110/RKT_REFOUNDATION_07_20261127",
+      "path": "source/04_applications.md",
+      "sha256": "7c3427103f5b1a92285efb86c766023c88afccf3924ab59e3317a2b0f16f8574",
+      "manifest_sha256": "7c3427103f5b1a92285efb86c766023c88afccf3924ab59e3317a2b0f16f8574",
+      "manifest_match": true
+    },
+    {
+      "id": "rkte/source/01e_physical_constitutive.md",
+      "root": "/home/cosmosapjw/Dropbox/RKTE_GENERAL_RKT_HARMONIC_HANDOFF_20261110/RKT_REFOUNDATION_07_20261127",
+      "path": "source/01e_physical_constitutive.md",
+      "sha256": "216dbaaf3262d09f475458df9c1bbd88a92ec72e39575719446107776f0be411",
+      "manifest_sha256": "216dbaaf3262d09f475458df9c1bbd88a92ec72e39575719446107776f0be411",
+      "manifest_match": true
+    },
+    {
+      "id": "rkte/source/03h_coarse_matching.md",
+      "root": "/home/cosmosapjw/Dropbox/RKTE_GENERAL_RKT_HARMONIC_HANDOFF_20261110/RKT_REFOUNDATION_07_20261127",
+      "path": "source/03h_coarse_matching.md",
+      "sha256": "e128ae2873935fe9c80e3d25935e16411ec5d9fb323330b6e8c6db30e66a1d23",
+      "manifest_sha256": "e128ae2873935fe9c80e3d25935e16411ec5d9fb323330b6e8c6db30e66a1d23",
+      "manifest_match": true
+    },
+    {
+      "id": "rkte/SOURCE_LOCK.json",
+      "root": "/home/cosmosapjw/Dropbox/RKTE_GENERAL_RKT_HARMONIC_HANDOFF_20261110/RKT_REFOUNDATION_07_20261127",
+      "path": "SOURCE_LOCK.json",
+      "sha256": "f316ce6815fb79f0a6d1e889a8ca2a121b79afb43ebab0030d35f35f364b5cf8",
+      "manifest_sha256": "f316ce6815fb79f0a6d1e889a8ca2a121b79afb43ebab0030d35f35f364b5cf8",
+      "manifest_match": true
+    }
+  ],
+  "claims": [
+    {
+      "id": "causal_majorant",
+      "status": "derived_and_source_inspected",
+      "source": "vigilode/crates/rodas5p-integrators/src/causal_majorant.rs",
+      "preconditions": [
+        "finite nonnegative seeds and coefficients",
+        "strict lower triangular dependency",
+        "actual local error inequalities",
+        "outward arithmetic needed for computational enclosure"
+      ],
+      "limits": [
+        "no contraction required for finite existence",
+        "no global traffic coefficients supplied"
+      ]
+    },
+    {
+      "id": "finite_rate_budget",
+      "status": "derived",
+      "source": "metroflow/crates/metroflow-rust/src/bin/qim_adaptive_growth/transfer.rs",
+      "preconditions": [
+        "paired identical parameters and observation masks",
+        "bounded cost input discrepancies",
+        "separately bounded local arithmetic defects"
+      ],
+      "limits": [
+        "sampled discrepancy is not automatically exact-solution error",
+        "no universal Rust exp error claim"
+      ]
+    },
+    {
+      "id": "twelve_observed_memory",
+      "status": "derived_and_exact_rational_fixture_checked",
+      "result": "initial latent coefficient 2^-12 = 1/4096 after twelve alpha=1/2 observed updates",
+      "preconditions": [
+        "prescribed forcing sequence for direct initial contribution",
+        "count observed updates rather than missing/held updates"
+      ],
+      "limits": [
+        "not total derivative of endogenous closed loop",
+        "not whole-city convergence"
+      ]
+    },
+    {
+      "id": "synthetic_calibration",
+      "status": "derived_and_fixture_checked",
+      "targets": [
+        "baseline latent rate and full-denominator cost anchor",
+        "stationary sigmoid slope",
+        "held-constant-input slow half-life"
+      ],
+      "limits": [
+        "synthetic model-target calibration only",
+        "held-out sensitivity separate from tuning",
+        "capped counts cannot generally identify latent inverse"
+      ]
+    },
+    {
+      "id": "projectability",
+      "status": "source_inspected_and_discrete_adaptation_derived",
+      "sources": [
+        "rkte/source/03_closure.md"
+      ],
+      "limits": [
+        "F4 smooth freely admissible first jets",
+        "F5 fixed linear projection, finite independent coordinates, open convex domain, polynomial source",
+        "hybrid discrete Q04 uses direct commuting-map criterion instead"
+      ]
+    },
+    {
+      "id": "observer_ambiguity",
+      "status": "source_inspected_and_proof_reproduced",
+      "source": "rkte/source/03b_source_hierarchy.md",
+      "limits": [
+        "compact nonempty observation space and continuous observer",
+        "positive measure mass fixed",
+        "sharpness on full positive-measure class, not asserted for campaign reachable subset"
+      ]
+    },
+    {
+      "id": "conservative_exchange",
+      "status": "conditional_derived",
+      "limits": [
+        "nonnegative column-stochastic fixed transfer required for l1 nonexpansion",
+        "actual Q04 exchange not claimed to have a globally fixed transfer map"
+      ]
+    },
+    {
+      "id": "offset_target_calibration_proposal",
+      "status": "derived_and_fixture_checked_not_authoritative_contract",
+      "targets": {
+        "offset_seconds": 7200,
+        "low_cost_propensity": "5*r_b/4",
+        "high_cost_propensity": "3*r_b/4",
+        "half_life_seconds": 604800
+      },
+      "derived": {
+        "theta_seconds": "7200/log(3)",
+        "alpha": "1/2"
+      },
+      "heldout_offset_seconds": 3600,
+      "limits": [
+        "Parent selects authoritative contract.",
+        "Existing source theta=7200 is unchanged.",
+        "Exact latent observations required for structural identification.",
+        "Capped and rounded realized counts are not generally identifiable."
+      ]
+    },
+    {
+      "id": "twenty_six_observed_memory",
+      "status": "derived_and_exact_rational_fixture_checked",
+      "preconditions": [
+        "26 effective observations",
+        "each alpha >= 1/4 and alpha <= 1"
+      ],
+      "result": "direct initial coefficient <= (3/4)^26 < 1/1000",
+      "minimal_count_for_same_threshold": 25,
+      "limits": [
+        "26 chosen conservatively",
+        "not whole-city convergence",
+        "missing/held updates do not count"
+      ]
+    }
+  ],
+  "validation": {
+    "exact_source_comparison": {
+      "remote_process_pid": 2701842,
+      "git_files_checked": 12,
+      "git_working_equals_pinned_all": true,
+      "archive_files_checked": 8,
+      "archive_manifest_match_all": true
+    },
+    "constants_inspection": {
+      "remote_process_pid": 2700790,
+      "slow_epoch_seconds": 604800,
+      "trajectory_r0_literal": "0.15",
+      "theta_seconds": 7200,
+      "rate_alpha": "0.5"
+    },
+    "fixture_execution": {
+      "remote_process_pid": 2704248,
+      "language": "Python 3 standard library",
+      "methods": [
+        "fractions.Fraction exact arithmetic",
+        "math.exp/math.log floating illustrative inversion"
+      ],
+      "mutating": false,
+      "status": "ALL_ASSERTIONS_PASSED",
+      "scope": "tiny independent algebraic fixtures, no production wiring or libm certification",
+      "outputs": {
+        "memory": {
+          "observed_epochs": 12,
+          "alpha": "1/2",
+          "initial_weight": "1/4096",
+          "calendar_horizon_seconds_if_no_missing": 7257600,
+          "epoch_seconds": 604800
+        },
+        "synthetic_targets": {
+          "baseline_rate": "3/20",
+          "temperature_seconds": "7200",
+          "stationary_cost_slope_magnitude_per_second": "1/192000",
+          "one_step_cost_slope_magnitude_per_second": "1/384000",
+          "response_low_cost": "3/16",
+          "response_high_cost": "9/80",
+          "next_rate_low_cost": "27/160",
+          "next_rate_high_cost": "21/160"
+        },
+        "float_inversion_fixture": {
+          "synthetic_anchor_seconds": 12000,
+          "recovered_anchor_seconds": 12000,
+          "recovered_temperature_seconds": 7200,
+          "status": "PASS_fixture_only_not_libm_certification"
+        },
+        "reserve_counterexample": {
+          "base_capacity": [
+            10,
+            10
+          ],
+          "cumulative_use_A": [
+            10,
+            0
+          ],
+          "cumulative_use_B": [
+            0,
+            10
+          ],
+          "proposed_addition": [
+            5,
+            0
+          ],
+          "A_legal": false,
+          "B_legal": true
+        },
+        "finite_error": [
+          {
+            "epoch": 1,
+            "rate_error_majorant": "1/6400",
+            "population_106000_scalar_quota_bound": "281/16"
+          },
+          {
+            "epoch": 2,
+            "rate_error_majorant": "3/12800",
+            "population_106000_scalar_quota_bound": "827/32"
+          },
+          {
+            "epoch": 3,
+            "rate_error_majorant": "7/25600",
+            "population_106000_scalar_quota_bound": "1919/64"
+          },
+          {
+            "epoch": 4,
+            "rate_error_majorant": "3/10240",
+            "population_106000_scalar_quota_bound": "4103/128"
+          }
+        ],
+        "ordered_memory": {
+          "phi_sum": "5/16",
+          "rate_ab": "13/80",
+          "rate_ba": "47/320",
+          "difference": "1/64"
+        },
+        "block_counterexample": {
+          "allocation_A": [
+            75,
+            25
+          ],
+          "allocation_B": [
+            50,
+            50
+          ],
+          "l1_difference": 50
+        },
+        "observer_counterexample": {
+          "horizon_seconds": 10,
+          "wait_A_vehicle_seconds": "1",
+          "wait_B_vehicle_seconds": "9",
+          "difference": "8"
+        },
+        "causal_majorant_fixture": {
+          "a": [
+            "1/10",
+            "1/20",
+            "1/50"
+          ],
+          "E": [
+            "1/10",
+            "1/4",
+            "159/200"
+          ],
+          "contraction_assumed": false
+        },
+        "test_status": "ALL_ASSERTIONS_PASSED"
+      }
+    },
+    "not_run": [
+      "Rust donor test suites",
+      "Rust production test suites",
+      "production builds",
+      "new production city runs",
+      "integrated Q04 acceptance evaluator",
+      "historical RKTE numerical tests",
+      "external empirical fitting"
+    ],
+    "proposal_fixture_execution": {
+      "remote_process_pid": 2719049,
+      "status": "ALL_ASSERTIONS_PASSED",
+      "script": "python3 - <<'PY'\nfrom fractions import Fraction as F\nfrom math import exp, log, sqrt, isclose\nimport json\nr=0.15; d=7200.0; theta=d/log(3.0); alpha=0.5; anchor=12000.0\nphi=lambda c:r/2+r/(1+exp((c-anchor)/theta))\nassert isclose(phi(anchor-d),1.25*r,abs_tol=1e-15)\nassert isclose(phi(anchor+d),.75*r,abs_tol=1e-15)\nlow=r/2+r*sqrt(3)/(1+sqrt(3)); high=r/2+r/(1+sqrt(3))\nassert isclose(phi(anchor-d/2),low,abs_tol=1e-15)\nassert isclose(phi(anchor+d/2),high,abs_tol=1e-15)\nx=.1; y=(1-alpha)*x+alpha*r\nahat=(y-x)/(r-x)\nassert isclose(ahat,alpha,abs_tol=1e-15)\nc=anchor+d; y2=(1-alpha)*r+alpha*phi(c)\nu=(y2-(1-ahat)*r)/ahat; p=(u-r/2)/r\nth=(c-anchor)/log((1-p)/p)\nassert isclose(th,theta,rel_tol=1e-14)\nw=F(3,4)**26\nassert w<F(1,1000)\nassert F(3,4)**25<F(1,1000) and F(3,4)**24>=F(1,1000)\nprint(json.dumps({'status':'ALL_ASSERTIONS_PASSED','calibration_proposal':{'target_offset_seconds':d,'theta_seconds':theta,'anchor_fixture_seconds':anchor,'heldout_offset_seconds':d/2,'heldout_phi_low_cost':low,'heldout_phi_high_cost':high,'heldout_next_rate_low_cost':(r+low)/2,'heldout_next_rate_high_cost':(r+high)/2,'recovered_alpha':ahat,'recovered_theta_seconds':th},'horizon':{'effective_updates':26,'alpha_min':'1/4','initial_memory_upper_bound':str(w),'decimal_upper_bound':float(w),'threshold':'1/1000','minimal_integer_count_for_threshold':25,'predeclared_26_is_conservative':True,'calendar_days_if_all_observed_weekly':182}},indent=2))\nPY",
+      "outputs": {
+        "status": "ALL_ASSERTIONS_PASSED",
+        "calibration_proposal": {
+          "target_offset_seconds": 7200,
+          "theta_seconds": 6553.722431713229,
+          "anchor_fixture_seconds": 12000,
+          "heldout_offset_seconds": 3600,
+          "heldout_phi_low_cost": 0.17009618943233418,
+          "heldout_phi_high_cost": 0.12990381056766578,
+          "heldout_next_rate_low_cost": 0.1600480947161671,
+          "heldout_next_rate_high_cost": 0.1399519052838329,
+          "recovered_alpha": 0.5,
+          "recovered_theta_seconds": 6553.722431713222
+        },
+        "horizon": {
+          "effective_updates": 26,
+          "alpha_min": "1/4",
+          "initial_memory_upper_bound": "2541865828329/4503599627370496",
+          "decimal_upper_bound": 0.0005644075936237503,
+          "threshold": "1/1000",
+          "minimal_integer_count_for_threshold": 25,
+          "predeclared_26_is_conservative": true,
+          "calendar_days_if_all_observed_weekly": 182
+        }
+      },
+      "scope": "nonmutating independent synthetic algebraic fixtures"
+    }
+  },
+  "remaining_conditions": [
+    "Parent must bind synthetic targets and held-out sensitivity before outcome inspection.",
+    "Parent must supply any production arithmetic defect bound it wishes to call Bounded.",
+    "Parent must retain full required continuation information or prove projectability.",
+    "Complete-Q04 acceptance remains owned by parent campaign."
+  ]
+}

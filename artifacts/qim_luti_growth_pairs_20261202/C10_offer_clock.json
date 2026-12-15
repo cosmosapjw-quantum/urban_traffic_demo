@@ -1,0 +1,26 @@
+{
+  "schema": "qim_offer_clock_verification_v1",
+  "case": "valley_weekday_s7",
+  "rule": "B",
+  "epoch": 3,
+  "release_sha256": "573223371d10814f2879f5777ad1a9726b108efd1a723edd3518a3a1fbe52077",
+  "manifest_sha256": "8c44fecc0a31521413a8e5859f3f1dd5c3264463466a3ed1dcaa79d20d3e853e",
+  "clock_modes": [
+    "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;mm=2357a453759984a31f4d47b5faa76015fb9bd546293b6dc34ade0618899a4c69",
+    "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=event;merge=fair;admit=offer;wait_clock=offer;mm=2357a453759984a31f4d47b5faa76015fb9bd546293b6dc34ade0618899a4c69"
+  ],
+  "physical_rows_identical_csv_sha256": "e5b44c237dfe8cf1f4011bba2b2022025fde7768b6a1d1b7b8dbe818176e647b",
+  "vehicle_legs": [
+    57672,
+    394,
+    16200
+  ],
+  "bus_source_wait_pass_veh_s": 129.3095554840448,
+  "bus_source_wait_offer_veh_s": 22350.66013727119,
+  "sum_entry_minus_offer_bus_s": 22350.6601372712,
+  "total_wait_and_inherited_change_veh_s": -6.156915333122015e-08,
+  "checkpoint_sha256": "bbeaea1e65ca60987eaeb7707eb2a814b852086e163ecccc9290d7503c5cc44d",
+  "final_sha256": "1baad20c3be6ae151cab7ddbc75ebf340cf35834c0031314e5eff21c88cba2a9",
+  "resume_sha256": "1baad20c3be6ae151cab7ddbc75ebf340cf35834c0031314e5eff21c88cba2a9",
+  "wrong_mode_rejection": "Error: \"QIM state road modes differ from the engine specification\"\n"
+}

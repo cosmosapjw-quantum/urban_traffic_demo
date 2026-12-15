@@ -1,0 +1,25 @@
+{
+  "schema": "metroflow_akm2_g08_decision_v0",
+  "status": "SELECTED_FOR_SCOPED_INTEGRATION_NOT_RELEASE",
+  "selected_candidate": "P1",
+  "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+  "source_sha256": "cee9bdc139413898f5e93e29faccdf57a466f0fee0102bb66aefa35e0576bbb2",
+  "summary_sha256": "16d85f4bd8bf4bf1b15ca5535ca545665cc7c497f8bfd0c07e531ea68f9009a4",
+  "independent_sha256": "9fa57d95dbb1da7bc9669b11a15aa96b537fca31b793c4f629195777c66232ad",
+  "source_base": "ed59baf16197a7b3e0679f283d155c361eb605fb",
+  "scope": "conditional preferred-speed marked clock, eta=.8, G05 delayed footprint-credit boundary; same identity for G09 research",
+  "remaining_obligations": [
+    "no dynamic leader/pair closure",
+    "no intercell velocity continuity or strict entry FIFO",
+    "no common spatial continuum limit",
+    "no actual multimodal service/owner integration",
+    "coarse k4 dt.5 incomplete retained"
+  ],
+  "alternatives": {
+    "P2": "mean active comparator; speed mark not used for readiness",
+    "P3": "fixed velocity reference; active response absent"
+  },
+  "original_v03": "BLOCKED_UNCHANGED",
+  "next_node": "G09",
+  "release_accepted": false
+}

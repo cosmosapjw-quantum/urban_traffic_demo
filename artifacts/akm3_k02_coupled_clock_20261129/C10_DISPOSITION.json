@@ -1,0 +1,28 @@
+{
+  "schema": "metroflow_akm3_k02_disposition_v0",
+  "status": "VERIFIED_SCOPED",
+  "decision": "BOUNDED_P1_FALLBACK",
+  "model_identity": "akm3-k02-active-gap-group-clock-v0",
+  "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+  "candidate_selected": false,
+  "attempt": 1,
+  "ring_gate": true,
+  "all_fine_network_drained": false,
+  "network_discriminator": false,
+  "failure_classification": "OPEN_RENEWAL_READINESS_STORAGE_ABSORBING_STATE",
+  "raw_sha256": "855e47e2f06f23ee74b7ca91c3dfc2364654eb57740c68c3c0a08cb320b857a2",
+  "summary_sha256": "6b521c43ab39915ece3b75553bacb55c48092ef33136459f3e5d02cf6e4108bb",
+  "benchmark_sha256": "80b0218a90ee03d112a312ceaef0be663d0836b0c55e2d440322e037c8d019d0",
+  "independent_sha256": "7d861d27eb8d7d0fd9d58e7ae0954065e94652ef9487e909e5fcb0ecb536315e",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "original_transport_ticks": 0,
+  "release_accepted": false,
+  "scope": "coupled ring and authored open network discrimination; candidate rejected for open network; bounded original P1 reference",
+  "next": "K03",
+  "unresolved": [
+    "renewal and ready-front liveness",
+    "continuous velocity transfer",
+    "spatial refinement and shared supply",
+    "original city 24h"
+  ]
+}

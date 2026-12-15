@@ -1,0 +1,23 @@
+	Command being timed: "timeout --kill-after=10s 180s target/release/metroflow native k10 run artifacts/akm2_g06_service_certificate_20261129/valley-original.manifest.json artifacts/akm3_k08_passage_luti_20261129/C07_matrix.json artifacts/akm3_k09_connected_scale_20261129/C07_matrix.json 100000 4 true identity 1 /tmp/k10-trials.L2n3K4/r0-stresstrue-identity-1.raw /tmp/k10-trials.L2n3K4/r0-stresstrue-identity-1.cp"
+	User time (seconds): 1.73
+	System time (seconds): 0.29
+	Percent of CPU this job got: 40%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 126004
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 90950
+	Voluntary context switches: 118
+	Involuntary context switches: 284
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 199968
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

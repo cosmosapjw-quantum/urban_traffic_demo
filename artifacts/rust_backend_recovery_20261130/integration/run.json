@@ -1,0 +1,1028 @@
+{
+  "compile_s": 0.00003176,
+  "contract": "active_meso_two_speed_cohorts_v1",
+  "dt": 1.0,
+  "elapsed_s": 0.00003182,
+  "final": {
+    "active": 0.0,
+    "candidate_regret_s": 0.0,
+    "completed": 1.0,
+    "mass_error": 0.0,
+    "max_group_mass_error": 0.0,
+    "max_storage_excess": 0.0,
+    "moving": 0.0,
+    "occupancy": [
+      0.0
+    ],
+    "pending": 0.0,
+    "ready": [
+      0.0
+    ],
+    "released": 1.0,
+    "route_admissions": [
+      1.0
+    ],
+    "shares": [
+      1.0
+    ],
+    "state_values": 32,
+    "stopped": 0.0,
+    "tick": 32,
+    "time_s": 32.0,
+    "vehicle_seconds": 11.0
+  },
+  "final_state": {
+    "candidate_regret_s": 0.0,
+    "completed": [
+      1.0
+    ],
+    "moving": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pending": [
+      0.0
+    ],
+    "perceived_costs": [
+      10.0
+    ],
+    "ready": [
+      0.0
+    ],
+    "released": [
+      1.0
+    ],
+    "route_admissions": [
+      1.0
+    ],
+    "routing_updates": 4,
+    "shares": [
+      1.0
+    ],
+    "stopped": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tick": 32,
+    "vehicle_seconds": 11.0
+  },
+  "fingerprint": "76a1ca0798a425fcad9a51c49da2da433c863cd7497396d80a44b674dbaebccc",
+  "fingerprint_contract": "Rust flat state SHA256; not legacy Python JSON bytes",
+  "group_completed": [
+    1.0
+  ],
+  "history": [
+    {
+      "active": 1.0,
+      "candidate_regret_s": 0.0,
+      "completed": 0.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 1.0,
+      "occupancy": [
+        1.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 1,
+      "time_s": 1.0,
+      "vehicle_seconds": 1.0
+    },
+    {
+      "active": 1.0,
+      "candidate_regret_s": 0.0,
+      "completed": 0.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 1.0,
+      "occupancy": [
+        1.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 2,
+      "time_s": 2.0,
+      "vehicle_seconds": 2.0
+    },
+    {
+      "active": 1.0,
+      "candidate_regret_s": 0.0,
+      "completed": 0.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 1.0,
+      "occupancy": [
+        1.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 3,
+      "time_s": 3.0,
+      "vehicle_seconds": 3.0
+    },
+    {
+      "active": 1.0,
+      "candidate_regret_s": 0.0,
+      "completed": 0.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 1.0,
+      "occupancy": [
+        1.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 4,
+      "time_s": 4.0,
+      "vehicle_seconds": 4.0
+    },
+    {
+      "active": 1.0,
+      "candidate_regret_s": 0.0,
+      "completed": 0.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 1.0,
+      "occupancy": [
+        1.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 5,
+      "time_s": 5.0,
+      "vehicle_seconds": 5.0
+    },
+    {
+      "active": 1.0,
+      "candidate_regret_s": 0.0,
+      "completed": 0.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 1.0,
+      "occupancy": [
+        1.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 6,
+      "time_s": 6.0,
+      "vehicle_seconds": 6.0
+    },
+    {
+      "active": 1.0,
+      "candidate_regret_s": 0.0,
+      "completed": 0.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 1.0,
+      "occupancy": [
+        1.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 7,
+      "time_s": 7.0,
+      "vehicle_seconds": 7.0
+    },
+    {
+      "active": 1.0,
+      "candidate_regret_s": 0.0,
+      "completed": 0.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 1.0,
+      "occupancy": [
+        1.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 8,
+      "time_s": 8.0,
+      "vehicle_seconds": 8.0
+    },
+    {
+      "active": 1.0,
+      "candidate_regret_s": 0.0,
+      "completed": 0.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 1.0,
+      "occupancy": [
+        1.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 9,
+      "time_s": 9.0,
+      "vehicle_seconds": 9.0
+    },
+    {
+      "active": 1.0,
+      "candidate_regret_s": 0.0,
+      "completed": 0.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 1.0,
+      "occupancy": [
+        1.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 10,
+      "time_s": 10.0,
+      "vehicle_seconds": 10.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 11,
+      "time_s": 11.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 12,
+      "time_s": 12.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 13,
+      "time_s": 13.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 14,
+      "time_s": 14.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 15,
+      "time_s": 15.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 16,
+      "time_s": 16.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 17,
+      "time_s": 17.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 18,
+      "time_s": 18.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 19,
+      "time_s": 19.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 20,
+      "time_s": 20.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 21,
+      "time_s": 21.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 22,
+      "time_s": 22.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 23,
+      "time_s": 23.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 24,
+      "time_s": 24.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 25,
+      "time_s": 25.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 26,
+      "time_s": 26.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 27,
+      "time_s": 27.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 28,
+      "time_s": 28.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 29,
+      "time_s": 29.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 30,
+      "time_s": 30.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 31,
+      "time_s": 31.0,
+      "vehicle_seconds": 11.0
+    },
+    {
+      "active": 0.0,
+      "candidate_regret_s": 0.0,
+      "completed": 1.0,
+      "mass_error": 0.0,
+      "max_group_mass_error": 0.0,
+      "max_storage_excess": 0.0,
+      "moving": 0.0,
+      "occupancy": [
+        0.0
+      ],
+      "pending": 0.0,
+      "ready": [
+        0.0
+      ],
+      "released": 1.0,
+      "route_admissions": [
+        1.0
+      ],
+      "shares": [
+        1.0
+      ],
+      "state_values": 32,
+      "stopped": 0.0,
+      "tick": 32,
+      "time_s": 32.0,
+      "vehicle_seconds": 11.0
+    }
+  ],
+  "implementation": "rust_flat_soa_v1",
+  "input_sha256": "d05542428fca5ddcd656e9158a8ff0028c94d4ee3069606095a5843e7696c52f",
+  "kernel": "Cached",
+  "max_mass_error": 0.0,
+  "max_regular_share_jump": 0.0,
+  "name": "pulse",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "peak_rss_bytes": 3330048,
+  "peak_storage_ratio": 0.03333333333333333,
+  "python_runtime_dependency": "none",
+  "release_accepted": false,
+  "route_indices": [
+    [
+      0
+    ]
+  ],
+  "routes": [
+    {
+      "group": "normal",
+      "links": [
+        "a"
+      ]
+    }
+  ],
+  "schema": "metroflow_two_speed_native_v1",
+  "scope": "legacy two-speed residence-stage closure, not AKM3 rank or original V03",
+  "stage_count": 10,
+  "state_scalar_payload_bytes": 256,
+  "state_sha256": "76a1ca0798a425fcad9a51c49da2da433c863cd7497396d80a44b674dbaebccc",
+  "state_values": 32,
+  "status": "EXECUTED_SCOPED",
+  "steps": 32,
+  "sum_regular_share_changes": 0.0,
+  "wall_s": 0.000089489,
+  "work": {
+    "parallel_splits": 0,
+    "residual_calls": 0,
+    "simd_stage_lanes": 0,
+    "stage_updates": 320
+  }
+}

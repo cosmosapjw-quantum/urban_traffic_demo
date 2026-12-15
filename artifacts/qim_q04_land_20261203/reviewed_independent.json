@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "days": 4,
+  "children": 9,
+  "lp_max_flow": 1500.0,
+  "lp_max_score": 1500000000.0,
+  "dual_certificate": true,
+  "max_post_capacity": 1.1526546210560706e-11,
+  "max_L1_residual": 3.382183422218077e-12,
+  "max_request_error": 1.0,
+  "rows": [
+    {
+      "policy": "freeze",
+      "allocated": 0,
+      "score": 0,
+      "post_capacity": 1.11923317835938e-11,
+      "L1_residual": 2.1600499167107046e-12,
+      "saturated_T_residual": 0.0,
+      "mixture_residual": 0.0,
+      "request_error": 0.0
+    },
+    {
+      "policy": "job_first",
+      "allocated": 1500,
+      "score": 1500000000,
+      "post_capacity": 1.1526546210560706e-11,
+      "L1_residual": 3.382183422218077e-12,
+      "saturated_T_residual": 0.0,
+      "mixture_residual": 2.2737367544323206e-13,
+      "request_error": 0.0
+    },
+    {
+      "policy": "service_first",
+      "allocated": 1500,
+      "score": 1500000000,
+      "post_capacity": 1.1509750617866299e-11,
+      "L1_residual": 3.296918293926865e-12,
+      "saturated_T_residual": 0.0,
+      "mixture_residual": 2.2737367544323206e-13,
+      "request_error": -1.0
+    },
+    {
+      "policy": "optimal",
+      "allocated": 1500,
+      "score": 1500000000,
+      "post_capacity": 1.1526546210560706e-11,
+      "L1_residual": 3.382183422218077e-12,
+      "saturated_T_residual": 0.0,
+      "mixture_residual": 2.2737367544323206e-13,
+      "request_error": 0.0
+    }
+  ]
+}

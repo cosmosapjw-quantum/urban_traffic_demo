@@ -1,0 +1,1 @@
+Initial disassembly pipeline exited 141 (objdump SIGPIPE after awk early exit under pipefail); native build and receipt parity succeeded. Re-scan complete stream without early exit.

@@ -1,0 +1,257 @@
+{
+  "schema": "metroflow-c08-publication-v1",
+  "created_utc": "2026-12-04T14:11:33.050689+00:00",
+  "scientific_q04_pass": false,
+  "full_q04_completion": false,
+  "records": [
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/cycle_check.rs",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/cycle_certificate/cycle_check.rs",
+      "bytes": 18683,
+      "sha256": "038b5d4857442aa212ccd0f5d4dd60a946dd6c46a33e693e6bbd702a950f7923"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/MATHEMATICAL_NOTE.md",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/cycle_certificate/MATHEMATICAL_NOTE.md",
+      "bytes": 6570,
+      "sha256": "64f3b6fc6ab0654f52e17dcf7aa6c9c13f98477379323a4dc0e2a66847ff0859"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/result_n8.json",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/cycle_certificate/result_n8.json",
+      "bytes": 41854,
+      "sha256": "b3e045b745d6748a5b4bd5101f173e382af942dead6c4c78a991bdd549dadbdd"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/build_run1.json",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/cycle_certificate/build_run1.json",
+      "bytes": 3904,
+      "sha256": "c6762b6fff692b2834db328369661003debf62edd8dc6940970cd4ebf882e352"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/observed_input_pairs.json",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/cycle_certificate/observed_input_pairs.json",
+      "bytes": 27426,
+      "sha256": "9fff77910c3e75a9dc7b590c67c7ff249772a2573427ee4ed695a5c3f3780c1c"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/build1.exit",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/cycle_certificate/build1.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/build1.stdout",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/cycle_certificate/build1.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/build1.stderr",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/cycle_certificate/build1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/run1.exit",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/cycle_certificate/run1.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/run1.stderr",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/cycle_certificate/run1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/run1.time",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/cycle_certificate/run1.time",
+      "bytes": 819,
+      "sha256": "7cdbfa56357daec5153a00578fe3d227d416920daf193e28c3c7b1e28da708b3"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C08_review/local_two_cell_review.md",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/cycle_certificate/independent_review.md",
+      "bytes": 6618,
+      "sha256": "7b77605d02738980878b72d3f920ccdc829277b914d5dd5f49ca0977d3c7b46e"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/slow_restart_v2/verification.json",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/slow_restart.json",
+      "bytes": 13576,
+      "sha256": "bdfd03e2d8e21ded26128b4c30e89079f34789c403d954cac52b1bf33c1483ee"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a0/verification.json",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/witness_h1a0_physical.json",
+      "bytes": 51084,
+      "sha256": "9e1a3466e8386d3b29904c2c7d3601d62c1d33eb7ce746a340cf52637e1da48f"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/slow_restart_v2.controller.stdout",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/executions/slow_restart_v2.controller.stdout",
+      "bytes": 13577,
+      "sha256": "a9a39b7fb4c31ce94768b5ab8c1f30e27d479faefeca9d022110df3f1a3a7566"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/slow_restart_v2.controller.stderr",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/executions/slow_restart_v2.controller.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/slow_restart_v2.controller.time",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/executions/slow_restart_v2.controller.time",
+      "bytes": 1164,
+      "sha256": "0c7cd7a6d6bfab54f2105503e82767a1cc06a95a09aed563cc7572d9414bb486"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/slow_restart_v2.controller.exit",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/executions/slow_restart_v2.controller.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/slow_restart_v2.controller.launch.json",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/executions/slow_restart_v2.controller.launch.json",
+      "bytes": 2510,
+      "sha256": "7c12a8855556d201ff22b954609551df9efdd09a4ac8b510cf1cd7c93d10ea28"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a0.controller.stdout",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/executions/witness_h1a0.controller.stdout",
+      "bytes": 51085,
+      "sha256": "fb0f36f9f87a033f4833cea54263262cfa651cab944081a0639683696de70ea4"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a0.controller.stderr",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/executions/witness_h1a0.controller.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a0.controller.time",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/executions/witness_h1a0.controller.time",
+      "bytes": 1297,
+      "sha256": "460e127e7cad5c17aced997f2a890131aead18dd2b171af276d3124dc1ed1c94"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a0.controller.exit",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/executions/witness_h1a0.controller.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/target_epoch11.controller.time",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/target_epoch11.controller.time",
+      "bytes": 1138,
+      "sha256": "6ab27107482bf73aaf6ec5b8015de32c652bf42ea79c399216bb9bd0072f1b20"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/valid_alias.controller.stdout",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/valid_alias.controller.stdout",
+      "bytes": 2325,
+      "sha256": "b0bf18d2838f7fcbd8e919ddb53506291bf659531985fc6ca452940c3cdac5cc"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/wrong_reference_h1a0.controller.stdout",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/wrong_reference_h1a0.controller.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/recursive_alias_reference.controller.stderr",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/recursive_alias_reference.controller.stderr",
+      "bytes": 77,
+      "sha256": "268a9fd5ae2cfea2e638677b26f3612b2fcf53be9257264ae25ee93721769060"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/valid_alias.controller.exit",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/valid_alias.controller.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/recursive_alias_reference.controller.time",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/recursive_alias_reference.controller.time",
+      "bytes": 1154,
+      "sha256": "5c673a7bb869b9e7913b180b97d23b810c5245050bf38cf6997b1e598070b5c2"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/REPORT.md",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/REPORT.md",
+      "bytes": 3209,
+      "sha256": "478c92f90def0b152730005caf0419b18a2969756fc096aa766fd5bbfa937600"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/SUMMARY.json",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/SUMMARY.json",
+      "bytes": 15522,
+      "sha256": "f21c218dfae84bb8742e1f95e898bc29f00cfa4532ca670002b1b84c0438751c"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/wrong_reference_h1a0.controller.time",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/wrong_reference_h1a0.controller.time",
+      "bytes": 1144,
+      "sha256": "b65a27ae4301606af1bb07e0f576be58b74169e7a30fb9ea4cafcb699db2e6df"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/wrong_reference_h1a0.controller.exit",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/wrong_reference_h1a0.controller.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/wrong_reference_h1a0.controller.stderr",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/wrong_reference_h1a0.controller.stderr",
+      "bytes": 77,
+      "sha256": "268a9fd5ae2cfea2e638677b26f3612b2fcf53be9257264ae25ee93721769060"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/target_epoch11.controller.stderr",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/target_epoch11.controller.stderr",
+      "bytes": 43,
+      "sha256": "cf0d32e821ecd89894dec70a23f16e0b8591daf333836f3ea6c435dff4ae7bd7"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/recursive_alias_reference.controller.stdout",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/recursive_alias_reference.controller.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/valid_alias.controller.time",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/valid_alias.controller.time",
+      "bytes": 1095,
+      "sha256": "eb4e36f5bda9f54629090bf154508f2414b05b06fd41d59350715361fd86249d"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/target_epoch11.controller.stdout",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/target_epoch11.controller.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/recursive_alias_reference.controller.exit",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/recursive_alias_reference.controller.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/target_epoch11.controller.exit",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/target_epoch11.controller.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/valid_alias.controller.stderr",
+      "publication": "artifacts/qim_q04_entry_closure_20261204/C08/actual_alias_controls/valid_alias.controller.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "diagnostic_binary_retained_in_raw": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/cycle_diagnostic_c08/cycle_check",
+  "scientific_calculation_language": "Rust",
+  "python_role": "byte-preserving artifact publication only"
+}

@@ -1,0 +1,50 @@
+error[E0061]: this function takes 4 arguments but 3 arguments were supplied
+   --> crates/metroflow-headless/src/akm3/product_review.rs:835:9
+    |
+835 | ...   native_binding(&r, &m, r["executable_sha256"].as_str().unwrap()).un...
+    |       ^^^^^^^^^^^^^^-------------------------------------------------- argument #4 of type `&str` is missing
+    |
+note: function defined here
+   --> crates/metroflow-headless/src/akm3/product_review.rs:502:4
+    |
+502 | fn native_binding(v: &Value, m: &Value, h: &str, bin: &str) -> Result<(...
+    |    ^^^^^^^^^^^^^^                                ---------
+help: provide the argument
+    |
+835 |         native_binding(&r, &m, r["executable_sha256"].as_str().unwrap(), /* &str */).unwrap();
+    |                                                                        ++++++++++++
+
+error[E0061]: this function takes 4 arguments but 3 arguments were supplied
+   --> crates/metroflow-headless/src/akm3/product_review.rs:841:17
+    |
+841 | ...t!(native_binding(&a, &m, r["executable_sha256"].as_str().unwrap()).is...
+    |       ^^^^^^^^^^^^^^-------------------------------------------------- argument #4 of type `&str` is missing
+    |
+note: function defined here
+   --> crates/metroflow-headless/src/akm3/product_review.rs:502:4
+    |
+502 | fn native_binding(v: &Value, m: &Value, h: &str, bin: &str) -> Result<(...
+    |    ^^^^^^^^^^^^^^                                ---------
+help: provide the argument
+    |
+841 |         assert!(native_binding(&a, &m, r["executable_sha256"].as_str().unwrap(), /* &str */).is_err());
+    |                                                                                ++++++++++++
+
+error[E0061]: this function takes 4 arguments but 3 arguments were supplied
+   --> crates/metroflow-headless/src/akm3/product_review.rs:844:17
+    |
+844 | ...t!(native_binding(&a, &m, r["executable_sha256"].as_str().unwrap()).is...
+    |       ^^^^^^^^^^^^^^-------------------------------------------------- argument #4 of type `&str` is missing
+    |
+note: function defined here
+   --> crates/metroflow-headless/src/akm3/product_review.rs:502:4
+    |
+502 | fn native_binding(v: &Value, m: &Value, h: &str, bin: &str) -> Result<(...
+    |    ^^^^^^^^^^^^^^                                ---------
+help: provide the argument
+    |
+844 |         assert!(native_binding(&a, &m, r["executable_sha256"].as_str().unwrap(), /* &str */).is_err());
+    |                                                                                ++++++++++++
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `metroflow-headless` (lib test) due to 3 previous errors

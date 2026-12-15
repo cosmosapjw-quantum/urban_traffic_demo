@@ -1,0 +1,185 @@
+{
+  "original": {
+    "modes_q": {
+      "car": {
+        "completed_q": 3259994830512000,
+        "source_incomplete_q": 4005169488000,
+        "source_q": 3264000000000000,
+        "supported_incomplete_q": 0,
+        "supported_q": 3259994830512000,
+        "unsupported_q": 4005169488000
+      },
+      "bus": {
+        "completed_q": 11612040000,
+        "source_incomplete_q": 1359988387960000,
+        "source_q": 1360000000000000,
+        "supported_incomplete_q": 0,
+        "supported_q": 11612040000,
+        "unsupported_q": 1359988387960000
+      },
+      "noncar": {
+        "completed_q": 3751831308000,
+        "source_incomplete_q": 812248168692000,
+        "source_q": 816000000000000,
+        "supported_incomplete_q": 0,
+        "supported_q": 3751831308000,
+        "unsupported_q": 812248168692000
+      }
+    },
+    "total_q": {
+      "completed_q": 3263758273860000,
+      "source_incomplete_q": 2176241726140000,
+      "source_q": 5440000000000000,
+      "supported_incomplete_q": 0,
+      "supported_q": 3263758273860000,
+      "unsupported_q": 2176241726140000
+    },
+    "total_completed_fraction": 0.5999555650477941,
+    "person_leg_equiv": {
+      "car": {
+        "completed_q": 203749.676907,
+        "source_incomplete_q": 250.323093,
+        "source_q": 204000.0,
+        "supported_incomplete_q": 0.0,
+        "supported_q": 203749.676907,
+        "unsupported_q": 250.323093
+      },
+      "bus": {
+        "completed_q": 0.7257525,
+        "source_incomplete_q": 84999.2742475,
+        "source_q": 85000.0,
+        "supported_incomplete_q": 0.0,
+        "supported_q": 0.7257525,
+        "unsupported_q": 84999.2742475
+      },
+      "noncar": {
+        "completed_q": 234.48945675,
+        "source_incomplete_q": 50765.51054325,
+        "source_q": 51000.0,
+        "supported_incomplete_q": 0.0,
+        "supported_q": 234.48945675,
+        "unsupported_q": 50765.51054325
+      }
+    },
+    "total_person_leg_equiv": {
+      "completed_q": 203984.89211625,
+      "source_incomplete_q": 136015.10788375,
+      "source_q": 340000.0,
+      "supported_incomplete_q": 0.0,
+      "supported_q": 203984.89211625,
+      "unsupported_q": 136015.10788375
+    }
+  },
+  "residual": {
+    "modes_q": {
+      "car": {
+        "completed_q": 3259994830512000,
+        "source_incomplete_q": 4005169488000,
+        "source_q": 3264000000000000,
+        "supported_incomplete_q": 0,
+        "supported_q": 3259994830512000,
+        "unsupported_q": 4005169488000
+      },
+      "bus": {
+        "completed_q": 8295575660000,
+        "source_incomplete_q": 1351704424340000,
+        "source_q": 1360000000000000,
+        "supported_incomplete_q": 0,
+        "supported_q": 8295575660000,
+        "unsupported_q": 1351704424340000
+      },
+      "noncar": {
+        "completed_q": 3751831308000,
+        "source_incomplete_q": 812248168692000,
+        "source_q": 816000000000000,
+        "supported_incomplete_q": 0,
+        "supported_q": 3751831308000,
+        "unsupported_q": 812248168692000
+      }
+    },
+    "total_q": {
+      "completed_q": 3272042237480000,
+      "source_incomplete_q": 2167957762520000,
+      "source_q": 5440000000000000,
+      "supported_incomplete_q": 0,
+      "supported_q": 3272042237480000,
+      "unsupported_q": 2167957762520000
+    },
+    "total_completed_fraction": 0.6014783524779411,
+    "person_leg_equiv": {
+      "car": {
+        "completed_q": 203749.676907,
+        "source_incomplete_q": 250.323093,
+        "source_q": 204000.0,
+        "supported_incomplete_q": 0.0,
+        "supported_q": 203749.676907,
+        "unsupported_q": 250.323093
+      },
+      "bus": {
+        "completed_q": 518.47347875,
+        "source_incomplete_q": 84481.52652125,
+        "source_q": 85000.0,
+        "supported_incomplete_q": 0.0,
+        "supported_q": 518.47347875,
+        "unsupported_q": 84481.52652125
+      },
+      "noncar": {
+        "completed_q": 234.48945675,
+        "source_incomplete_q": 50765.51054325,
+        "source_q": 51000.0,
+        "supported_incomplete_q": 0.0,
+        "supported_q": 234.48945675,
+        "unsupported_q": 50765.51054325
+      }
+    },
+    "total_person_leg_equiv": {
+      "completed_q": 204502.6398425,
+      "source_incomplete_q": 135497.3601575,
+      "source_q": 340000.0,
+      "supported_incomplete_q": 0.0,
+      "supported_q": 204502.6398425,
+      "unsupported_q": 135497.3601575
+    }
+  },
+  "ground_completed_q": [
+    15007325232000,
+    3751831308000
+  ],
+  "original_q": 11612040000,
+  "audit_counts": {
+    "cohorts": 1410116,
+    "ground_rows": 3032,
+    "ground_atom_occurrences": 32852,
+    "road_car_cohorts": 1406353,
+    "road_rank_ledgers": 14880,
+    "fixed_original_allocations": 27,
+    "same_portal_car_q": 4005169488000,
+    "other_missing_car_q": 0
+  },
+  "times": {
+    "C07_coastal_weekend_s41_original.time": {
+      "wall_s": 63.18,
+      "rss_kib": 1327604
+    },
+    "C07_coastal_weekend_s41_residual.time": {
+      "wall_s": 70.07,
+      "rss_kib": 1327796
+    },
+    "C07_river_weekday_s17_original.time": {
+      "wall_s": 123.38,
+      "rss_kib": 2713240
+    },
+    "C07_river_weekday_s17_residual.time": {
+      "wall_s": 126.1,
+      "rss_kib": 2714392
+    },
+    "C07_valley_weekday_s7_original.time": {
+      "wall_s": 36.66,
+      "rss_kib": 498408
+    },
+    "C07_valley_weekday_s7_residual.time": {
+      "wall_s": 38.66,
+      "rss_kib": 502660
+    }
+  }
+}

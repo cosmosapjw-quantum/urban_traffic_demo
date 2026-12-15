@@ -1,0 +1,92 @@
+{
+  "schema": "metroflow-q04-assigned-physical-handoff-v1",
+  "case": "valley_weekday_s7",
+  "job": "long_valley",
+  "update_index": 26,
+  "native_epoch": 29,
+  "population": 129309,
+  "law": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors",
+  "verification_path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/long_valley/verification.json",
+  "verification_sha256": "a1104e27272eb559d6e80abd5404726429c154828b533e1520ddcd8272f84b9c",
+  "native_component_pass": true,
+  "controller_exit": 0,
+  "controller_stderr_empty": true,
+  "controller_wall": "39:45.57",
+  "controller_max_rss_kib": 647948,
+  "full_day_repetition": {
+    "horizon_s": 86400,
+    "step_s": 5,
+    "original_process": 3587939,
+    "fresh_processes": [
+      3609572,
+      3633950
+    ],
+    "science_leaves_each_fresh": 232431,
+    "access_leaves_each_fresh": 392736
+  },
+  "refinement": {
+    "horizon_s": 28800,
+    "steps_s": [
+      10,
+      5,
+      2.5
+    ],
+    "both_pairs_pass": true,
+    "available_mean_differences_s": 0,
+    "cumulative_curve_differences_vehicles": 0,
+    "return_mean_status": "NA_NO_COMPLETION_IN_BOTH at the predeclared 28800s refinement horizon",
+    "full_day_dt5_prefix_pass": true
+  },
+  "restart": {
+    "checkpoint_s": 28800,
+    "end_s": 86400,
+    "passed": true,
+    "retained_q_report_science_leaves": 743,
+    "final_state_sha256": "cdbaa919651fa23a42c40f51506689997974cd3f2915640539e41bdd620d7a5c",
+    "active_routing_fields_excluded": [],
+    "inactive_routing_observer_exclusions": [
+      "/route_choice/counters/cost_refreshes",
+      "/route_choice/counters/fifo_snapshot_violations",
+      "/route_choice/fifo_snapshot_violations",
+      "/route_choice/max_fifo_snapshot_excess_s"
+    ],
+    "process_resource_diagnostic_exclusions": [
+      "/preview_workspace"
+    ],
+    "scope": "All retained q.report scientific fields and canonical full-state bytes; standalone access/choice exports and pre-restart reporting history are not emitted by --resume."
+  },
+  "physical_admission": {
+    "all_native_children_exit": 0,
+    "all_native_children_within_declared_resources": true,
+    "global_slot_limit": 2,
+    "new_physical_processes": 7,
+    "description": "Two fresh full days, three prescribed 28800s refinement runs, one save and one resume; the original full day is separately retained."
+  },
+  "postrun_original_and_binary_hash_count": 14,
+  "postrun_original_and_binary_hashes": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/job.json": "21003caa23f2ef4399f4928ec203aecdf0aa761148110ae2d4c361a1b3075865",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_26/checkpoint.json": "ff54ee0d92c1a8f47054fc026f4333ccd0fee549d10edd5d00111c6a82901851",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_26/receipt.json": "bc186249ffa0ff0f6caeb148a3dced8c26e739e0d7afc92d111f11b8c29967f2",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_26/state.json": "0a76f1aa727ae6848cf2cd1bf529a0b532ed3533c0e70760a5310150d4b79c2a",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_26/snapshot.json": "4d1d59f6077e492172c86c8ef17fc958b981a8c82e9e98e641e1dbd6b25f6afd",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_26/balanced/manifest.json": "1c50207d3905cefb37888ccf600318ddf67af6c4a7d8e3abeaa42a6847d41fbd",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_26/balanced/mm.json": "f5721b63b5b21e3a9f2870f482806c6e8c06594abcee864724c9feabec076ca9",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_26/day/day.json": "efa88d1beb30abfa812a8cc9d527f71eec3181462528b470ea59bde72f416435",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/long_valley/epoch_26/day/access_0.json": "5edb9455cbbb9f947dc6395a152477cb2fb6e26bb92aea2452384a5572ca4b71",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-luti": "7c9df1d27bda0bb954d637d7aa2590453fb0c57c6053422d0ebbaadd0ac099c9",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-run": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-mode-next": "3c7f6b2cac03149a59d045489b9a7c489ac3de48a30e5e5fdf5a4c8f86f2a263",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05/metroflow-qim-work-balance": "f94ee81d951b6f9a4ac4eec4d926b2108851b4699c8bf220a32b11647ffa43ce"
+  },
+  "postrun_hashes_match_frozen_native_and_launch_bindings": true,
+  "source_or_law_changes": false,
+  "extra_physical_runs": false,
+  "scientific_q04_pass": false,
+  "full_q04_completion": false,
+  "remaining_assigned_subjects": [
+    "long_river epoch26 physical verification",
+    "long_coastal epoch26 physical verification"
+  ],
+  "scope": "Runtime handoff of this completed native component; the native verification receipt remains the scientific authority."
+}

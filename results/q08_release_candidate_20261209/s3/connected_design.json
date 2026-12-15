@@ -1,0 +1,23 @@
+{
+  "bins": {
+    "metroflow-qim-run": "59a511b8f1be0a37f1d592fe6a8839bfa5fe5c8bd8c068da9b786bf50bce0984"
+  },
+  "bridge_manifest": "844fa3b71d2347240312e8d1db6bd01b2ecbdb9548dfb082cbbcc68bd2928b4e",
+  "candidate_sections": 219,
+  "cells": [
+    3116,
+    3117
+  ],
+  "center_distance_m": 1081.1395808478615,
+  "checked_peak_cars": 21454,
+  "eligible_sections": 206,
+  "exposed": 8433,
+  "feasible": 8433,
+  "feasible_distinct_pairs": 6434,
+  "hierarchy": "arterial",
+  "mm": "089424e4f66ab3e85a1d237666cce7b269513d426e3f65902b7e500c477e07ff",
+  "mm_identity": "cc2638b22a8a52539bed91b7c5de96289d7715c4c2a8329a672cc9a3316210f4",
+  "rule": "Surface arterial/collector, endpoint-chord midpoint within 1500 m of b833-13394 midpoint. Maximize [25200,36000) outward cars whose nominal minimum-cost path uses the site and whose first and last cells remain connected under directed allowed turns with both directions deleted. Tie by ascending site ID. No observed travel times or dynamic outcomes used. Nominal free costs checked to CSV rounding.",
+  "site": "s65-197",
+  "source_csv": "f82f994a81dcf38ec20b09c497525e8d8623acfe660e743b1b5a65f31c056d1b"
+}

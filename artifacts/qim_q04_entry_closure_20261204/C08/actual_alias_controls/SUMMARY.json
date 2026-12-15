@@ -1,0 +1,250 @@
+{
+  "schema": "metroflow-c09-actual-alias-domain-controls-v1",
+  "date": "2026-12-04",
+  "scope": "bounded native alias identity/domain integration controls on actual retained receipts",
+  "validator_sha256": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5",
+  "original_bins": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+  "originals_before_after": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a0/verification.json",
+      "before_sha256": "8d8adddc92f69a40357bb663b8401f9255a4e515f4790ed6b92f15c6f3f59800",
+      "after_sha256": "8d8adddc92f69a40357bb663b8401f9255a4e515f4790ed6b92f15c6f3f59800",
+      "unchanged": true
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/verification.json",
+      "before_sha256": "fe8eb6f77a46cd0db08b2eb545011eff0cc6f6ae6e426638bae612a0d0ed88f8",
+      "after_sha256": "fe8eb6f77a46cd0db08b2eb545011eff0cc6f6ae6e426638bae612a0d0ed88f8",
+      "unchanged": true
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a0/verification.json",
+      "before_sha256": "9e1a3466e8386d3b29904c2c7d3601d62c1d33eb7ce746a340cf52637e1da48f",
+      "after_sha256": "9e1a3466e8386d3b29904c2c7d3601d62c1d33eb7ce746a340cf52637e1da48f",
+      "unchanged": true
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a1/epoch_11/checkpoint.json",
+      "before_sha256": "cff17c2bd20cef65ccf17f4c04b6050bf3ade65720a350906bec04ce8e4b0059",
+      "after_sha256": "cff17c2bd20cef65ccf17f4c04b6050bf3ade65720a350906bec04ce8e4b0059",
+      "unchanged": true
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+      "before_sha256": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5",
+      "after_sha256": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5",
+      "unchanged": true
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_verify.rs",
+      "before_sha256": "27b242cb60c98aa417afde59b366505de28c8ecdb4e82ab47259d01dbda61fca",
+      "after_sha256": "27b242cb60c98aa417afde59b366505de28c8ecdb4e82ab47259d01dbda61fca",
+      "unchanged": true
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_verify_alias.rs",
+      "before_sha256": "1cd71c59a4d3d8588735a8077c894de1394b1a9536e9ce3257d2e404a1ce3810",
+      "after_sha256": "1cd71c59a4d3d8588735a8077c894de1394b1a9536e9ce3257d2e404a1ce3810",
+      "unchanged": true
+    }
+  ],
+  "mutant_construction": {
+    "method": "lossless JSON token-preserving metadata edit; native Rust audit decides acceptance",
+    "original_serialization_roundtrip_exact": true,
+    "all_numeric_tokens_preserved": true,
+    "undeclared_value_changes": false,
+    "original_receipt_overwritten": false,
+    "fake_engine_execution_or_rusage_files_created": false
+  },
+  "controls": [
+    {
+      "name": "valid_alias",
+      "argv": [
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+        "full-q04-verify",
+        "audit",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/verification.json",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/valid_alias"
+      ],
+      "actual_gnu_time_command": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti full-q04-verify audit /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05 /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/verification.json /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/valid_alias",
+      "wrapper_pid": 3332049,
+      "input_receipt": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/verification.json",
+      "input_receipt_sha256": "fe8eb6f77a46cd0db08b2eb545011eff0cc6f6ae6e426638bae612a0d0ed88f8",
+      "input_kind": "actual_valid_original_alias",
+      "native_output": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/valid_alias/verification.json",
+      "native_output_sha256": "8a1623984789213a71226039f6592bb00448a0b94f774c26a17da0e8ea454f96",
+      "observed_exit": 0,
+      "expected_exit": 0,
+      "observed_error": null,
+      "reached_predicate": "full raw alias recomputation and exact saved receipt equality",
+      "expected_error": null,
+      "control_passed": true,
+      "wall": "0:05.41",
+      "max_rss_kib": 361900,
+      "wrapper_log_prefix": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/valid_alias.controller",
+      "wrapper_file_sha256": {
+        ".stdout": "b0bf18d2838f7fcbd8e919ddb53506291bf659531985fc6ca452940c3cdac5cc",
+        ".stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".time": "eb4e36f5bda9f54629090bf154508f2414b05b06fd41d59350715361fd86249d",
+        ".exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "stderr": "",
+      "mutation": null
+    },
+    {
+      "name": "wrong_reference_h1a0",
+      "argv": [
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+        "full-q04-verify",
+        "audit",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/c09_wrong_reference_h1a0.json",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/wrong_reference_h1a0"
+      ],
+      "actual_gnu_time_command": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti full-q04-verify audit /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05 /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/c09_wrong_reference_h1a0.json /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/wrong_reference_h1a0",
+      "wrapper_pid": 3338564,
+      "input_receipt": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/c09_wrong_reference_h1a0.json",
+      "input_receipt_sha256": "2f0d56053651e31440a952469b7d54471cc67f9b2bbeb45768a7bc0a3ab71620",
+      "input_kind": "deliberate_ordinary_json_mutant",
+      "native_output": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/wrong_reference_h1a0/verification_failed.json",
+      "native_output_sha256": "ff3534c6537ed1518de8b65d669913c5adf44d4801c84877483703661f9b13f1",
+      "observed_exit": 1,
+      "expected_exit": 1,
+      "observed_error": "alias reference must be a positive leaf H0A0 final physical receipt",
+      "reached_predicate": "full_verify::alias::leaf_epoch: wrong reference arm",
+      "expected_error": "alias reference must be a positive leaf H0A0 final physical receipt",
+      "control_passed": true,
+      "wall": "0:00.01",
+      "max_rss_kib": 8876,
+      "wrapper_log_prefix": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/wrong_reference_h1a0.controller",
+      "wrapper_file_sha256": {
+        ".stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".stderr": "268a9fd5ae2cfea2e638677b26f3612b2fcf53be9257264ae25ee93721769060",
+        ".time": "b65a27ae4301606af1bb07e0f576be58b74169e7a30fb9ea4cafcb699db2e6df",
+        ".exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "stderr": "Error: \"alias reference must be a positive leaf H0A0 final physical receipt\"",
+      "mutation": {
+        "label": "wrong_reference_h1a0",
+        "paths": [
+          "/reference_verification/path",
+          "/reference_verification/schema",
+          "/reference_verification/sha256"
+        ],
+        "replacement_reference": {
+          "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h1a0/verification.json",
+          "schema": "metroflow-full-q04-physical-verification-v1",
+          "sha256": "9e1a3466e8386d3b29904c2c7d3601d62c1d33eb7ce746a340cf52637e1da48f"
+        },
+        "expected_error": "alias reference must be a positive leaf H0A0 final physical receipt",
+        "predicate": "full_verify::alias::leaf_epoch: wrong reference arm"
+      }
+    },
+    {
+      "name": "recursive_alias_reference",
+      "argv": [
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+        "full-q04-verify",
+        "audit",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/c09_recursive_alias_reference.json",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/recursive_alias_reference"
+      ],
+      "actual_gnu_time_command": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti full-q04-verify audit /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05 /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/c09_recursive_alias_reference.json /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/recursive_alias_reference",
+      "wrapper_pid": 3339550,
+      "input_receipt": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/c09_recursive_alias_reference.json",
+      "input_receipt_sha256": "404c477eff5e1b86c182b229e394cc522e6333f0c9adc66014c554b5e6ff20ff",
+      "input_kind": "deliberate_ordinary_json_mutant",
+      "native_output": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/recursive_alias_reference/verification_failed.json",
+      "native_output_sha256": "ff3534c6537ed1518de8b65d669913c5adf44d4801c84877483703661f9b13f1",
+      "observed_exit": 1,
+      "expected_exit": 1,
+      "observed_error": "alias reference must be a positive leaf H0A0 final physical receipt",
+      "reached_predicate": "full_verify::alias::leaf_epoch: non-leaf/recursive alias reference",
+      "expected_error": "alias reference must be a positive leaf H0A0 final physical receipt",
+      "control_passed": true,
+      "wall": "0:00.01",
+      "max_rss_kib": 8504,
+      "wrapper_log_prefix": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/recursive_alias_reference.controller",
+      "wrapper_file_sha256": {
+        ".stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".stderr": "268a9fd5ae2cfea2e638677b26f3612b2fcf53be9257264ae25ee93721769060",
+        ".time": "5c673a7bb869b9e7913b180b97d23b810c5245050bf38cf6997b1e598070b5c2",
+        ".exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "stderr": "Error: \"alias reference must be a positive leaf H0A0 final physical receipt\"",
+      "mutation": {
+        "label": "recursive_alias_reference",
+        "paths": [
+          "/reference_verification/path",
+          "/reference_verification/schema",
+          "/reference_verification/sha256"
+        ],
+        "replacement_reference": {
+          "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/verification.json",
+          "schema": "metroflow-full-q04-physical-alias-v1",
+          "sha256": "fe8eb6f77a46cd0db08b2eb545011eff0cc6f6ae6e426638bae612a0d0ed88f8"
+        },
+        "expected_error": "alias reference must be a positive leaf H0A0 final physical receipt",
+        "predicate": "full_verify::alias::leaf_epoch: non-leaf/recursive alias reference"
+      }
+    },
+    {
+      "name": "target_epoch11",
+      "argv": [
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+        "full-q04-verify",
+        "audit",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/c09_target_epoch11.json",
+        "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/target_epoch11"
+      ],
+      "actual_gnu_time_command": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti full-q04-verify audit /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05 /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/c09_target_epoch11.json /home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/target_epoch11",
+      "wrapper_pid": 3341293,
+      "input_receipt": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/verify_v2/witness_h0a1/c09_target_epoch11.json",
+      "input_receipt_sha256": "b53223ca3cae0270043b0116ec4c97bd4e2fec35d29e66be67ccb6706bd53fb4",
+      "input_kind": "deliberate_ordinary_json_mutant",
+      "native_output": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/target_epoch11/verification_failed.json",
+      "native_output_sha256": "7105bc9e58185ba4b0cc1ed76eda5ae0443fb23557eb274ad2ce2f7b4c14853a",
+      "observed_exit": 1,
+      "expected_exit": 1,
+      "observed_error": "epoch/job/source contract binding",
+      "reached_predicate": "full_verify::bind_epoch: actual checkpoint update_index11 cannot satisfy required12",
+      "expected_error": "epoch/job/source contract binding",
+      "control_passed": true,
+      "wall": "0:00.37",
+      "max_rss_kib": 142300,
+      "wrapper_log_prefix": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_actual_alias_controls/target_epoch11.controller",
+      "wrapper_file_sha256": {
+        ".stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".stderr": "cf0d32e821ecd89894dec70a23f16e0b8591daf333836f3ea6c435dff4ae7bd7",
+        ".time": "6ab27107482bf73aaf6ec5b8015de32c652bf42ea79c399216bb9bd0072f1b20",
+        ".exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "stderr": "Error: \"epoch/job/source contract binding\"",
+      "mutation": {
+        "label": "target_epoch11",
+        "paths": [
+          "/epoch_binding/epoch_dir",
+          "/epoch_binding/checkpoint_sha256",
+          "/epoch_binding/update_index"
+        ],
+        "replacement_epoch": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/campaign_v2/witness_h0a1/epoch_11",
+        "expected_error": "epoch/job/source contract binding",
+        "predicate": "full_verify::bind_epoch: actual checkpoint update_index11 cannot satisfy required12",
+        "other_preindex_binding_fields_equal": true
+      }
+    }
+  ],
+  "native_audit_invocations": 4,
+  "positive_controls_passed": 1,
+  "expected_domain_rejections": 3,
+  "numerical_boundary_controls": 0,
+  "new_physical_processes": 0,
+  "control_suite_passed": true,
+  "concrete_defect_found": false,
+  "scientific_q04_pass": false,
+  "full_q04_completion": false,
+  "stop_condition": "one actual positive plus the three predeclared domain controls; no broader matrix or reruns"
+}

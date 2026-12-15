@@ -1,0 +1,300 @@
+{
+  "compared_leaves": 232616,
+  "difference_count": 0,
+  "differences": [],
+  "equal": true,
+  "execution_fields_excluded": [
+    {
+      "left": "499ad99fcc1fd5028a5e6799ec00e66e88c0b054e46a23928ae76824e76a868d",
+      "path": [
+        "executable_sha256"
+      ],
+      "right": "89f76b60af8ec470cd22080ac86c96b2a05ded2ed99535f099723c9b9d044eeb"
+    },
+    {
+      "left": 0.45549238400000025,
+      "path": [
+        "hourly",
+        "0",
+        "wall_s"
+      ],
+      "right": 0.30409283199999926
+    },
+    {
+      "left": 0.354895931,
+      "path": [
+        "hourly",
+        "1",
+        "wall_s"
+      ],
+      "right": 0.3024375469999999
+    },
+    {
+      "left": 0.34964291599999997,
+      "path": [
+        "hourly",
+        "2",
+        "wall_s"
+      ],
+      "right": 0.30184627599999947
+    },
+    {
+      "left": 0.3527054110000003,
+      "path": [
+        "hourly",
+        "3",
+        "wall_s"
+      ],
+      "right": 0.2943088569999999
+    },
+    {
+      "left": 0.3478716310000001,
+      "path": [
+        "hourly",
+        "4",
+        "wall_s"
+      ],
+      "right": 0.29398745400000015
+    },
+    {
+      "left": 0.3465371479999999,
+      "path": [
+        "hourly",
+        "5",
+        "wall_s"
+      ],
+      "right": 0.2942268969999999
+    },
+    {
+      "left": 1.0408627359999998,
+      "path": [
+        "hourly",
+        "6",
+        "wall_s"
+      ],
+      "right": 0.8452177509999997
+    },
+    {
+      "left": 83.52334980700009,
+      "path": [
+        "hourly",
+        "7",
+        "wall_s"
+      ],
+      "right": 56.41849401099996
+    },
+    {
+      "left": 93.62134398399996,
+      "path": [
+        "hourly",
+        "8",
+        "wall_s"
+      ],
+      "right": 66.637353168
+    },
+    {
+      "left": 14.548287049000033,
+      "path": [
+        "hourly",
+        "9",
+        "wall_s"
+      ],
+      "right": 10.079172730999993
+    },
+    {
+      "left": 46.31218925999991,
+      "path": [
+        "hourly",
+        "10",
+        "wall_s"
+      ],
+      "right": 28.795769306999993
+    },
+    {
+      "left": 6.858371754999995,
+      "path": [
+        "hourly",
+        "11",
+        "wall_s"
+      ],
+      "right": 4.2465509020000045
+    },
+    {
+      "left": 1.0992667369999987,
+      "path": [
+        "hourly",
+        "12",
+        "wall_s"
+      ],
+      "right": 0.7117492270000001
+    },
+    {
+      "left": 43.96874867199994,
+      "path": [
+        "hourly",
+        "13",
+        "wall_s"
+      ],
+      "right": 28.73338269100003
+    },
+    {
+      "left": 4.716608115999991,
+      "path": [
+        "hourly",
+        "14",
+        "wall_s"
+      ],
+      "right": 3.9578185720000034
+    },
+    {
+      "left": 9.666936242999997,
+      "path": [
+        "hourly",
+        "15",
+        "wall_s"
+      ],
+      "right": 7.839753701000006
+    },
+    {
+      "left": 2.454179209000003,
+      "path": [
+        "hourly",
+        "16",
+        "wall_s"
+      ],
+      "right": 2.069116031000002
+    },
+    {
+      "left": 80.14369412699988,
+      "path": [
+        "hourly",
+        "17",
+        "wall_s"
+      ],
+      "right": 48.860479266999995
+    },
+    {
+      "left": 79.42391969599991,
+      "path": [
+        "hourly",
+        "18",
+        "wall_s"
+      ],
+      "right": 54.32515959600001
+    },
+    {
+      "left": 10.585813693000004,
+      "path": [
+        "hourly",
+        "19",
+        "wall_s"
+      ],
+      "right": 6.961831683999993
+    },
+    {
+      "left": 0.8723933660000002,
+      "path": [
+        "hourly",
+        "20",
+        "wall_s"
+      ],
+      "right": 0.7101871599999996
+    },
+    {
+      "left": 0.8266611889999989,
+      "path": [
+        "hourly",
+        "21",
+        "wall_s"
+      ],
+      "right": 0.7075131909999994
+    },
+    {
+      "left": 0.3831561940000001,
+      "path": [
+        "hourly",
+        "22",
+        "wall_s"
+      ],
+      "right": 0.3275948439999999
+    },
+    {
+      "left": 0.33873502800000044,
+      "path": [
+        "hourly",
+        "23",
+        "wall_s"
+      ],
+      "right": 0.2896654849999998
+    },
+    {
+      "left": 658837504,
+      "path": [
+        "peak_rss_bytes"
+      ],
+      "right": 658341888
+    },
+    {
+      "left": {
+        "missing": true
+      },
+      "path": [
+        "preview_workspace"
+      ],
+      "right": {
+        "serialized_bytes": 518,
+        "type": "object"
+      }
+    },
+    {
+      "left": 0.188015142,
+      "path": [
+        "timing_s",
+        "final_check_encode"
+      ],
+      "right": 0.017692969
+    },
+    {
+      "left": 4.194180702,
+      "path": [
+        "timing_s",
+        "original_registry_build"
+      ],
+      "right": 3.322781227
+    },
+    {
+      "left": 0.875614342,
+      "path": [
+        "timing_s",
+        "qim_integerize"
+      ],
+      "right": 0.72793327
+    },
+    {
+      "left": 482.59166228199894,
+      "path": [
+        "timing_s",
+        "simulation"
+      ],
+      "right": 324.3077091820015
+    },
+    {
+      "left": 490.138162262,
+      "path": [
+        "wall_s"
+      ],
+      "right": 328.903221919
+    }
+  ],
+  "left": {
+    "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/consumed_inputs/prior_full.json",
+    "sha256": "7e7914e7cde4e4bdeca2e306977951ed8c37855b60bc2d43aacc0c95fc1cd9ae"
+  },
+  "number_equality": "integer versus float preserved; float bits exact; no tolerance",
+  "profile": "engine",
+  "right": {
+    "path": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/city_runs/full_reuse/report.json",
+    "sha256": "2ee46c8582623e2b646d5977c969ed091d78972b577d32f44760219998d73b9d"
+  },
+  "schema": "metroflow_qim_exact_compare_v1"
+}

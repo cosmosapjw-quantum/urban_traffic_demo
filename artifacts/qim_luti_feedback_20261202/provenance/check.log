@@ -1,0 +1,6 @@
+wrong_access expect=refused got=refused Error: "LUTI: the access record is not of this epoch's demand"
+right_access expect=ok got=ok 
+wrong_report expect=refused got=refused Error: "prior plan: the day report is not the completed day of epoch N"
+right_report expect=ok got=ok 
+forged_mm expect=refused rc=1 Error: "LUTI: the access record is not of this epoch's multimodal input"
+forged_spec expect=refused rc=1 Error: "LUTI: the day ran another engine spec than the campaign's days"

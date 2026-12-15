@@ -1,0 +1,36 @@
+{
+  "schema": "metroflow_q09_convergence_loop_v1",
+  "version": "1.5.0",
+  "node": "N10_ADVERSARIAL_RELEASE_GATE",
+  "max_rounds_budget": 5,
+  "rounds_completed": 2,
+  "independent_subagent_calls_used": 2,
+  "independent_subagent_calls_budget": 3,
+  "converged": true,
+  "final_verdict": "ZERO_DEFECTS_PASS",
+  "rounds": [
+    {
+      "round": 1,
+      "native_auditor_passed": true,
+      "independent_auditor_verdict": "FAIL_NEEDS_CLASS_A_FIXES",
+      "class_a_defects_found": 6,
+      "class_b_defects_found": 0,
+      "defects_closed_before_next_round": [
+        "CLASS_A-1: q09_gate.rs SHA256SUMS deduplication, tree-wide completeness, and explicit AUDIT/SYNTH coverage",
+        "CLASS_A-2: q09_gate.rs route_wardrop, service_ablation 3-arm, and lean4_verify Theorems.lean cross-binding predicates",
+        "CLASS_A-3: metroflow-q09-production-audit.rs removal of all silent-skip paths, SHA256SUMS path/duplicate checks, and direct release_verdict.json verification",
+        "CLASS_A-4: replay.sh CheckAxioms.lean standard-axiom verification (19 theorems) and fail-closed --check vs --pre-approval split",
+        "CLASS_A-5: alignment of candidate docs and N10 claims status with actual audit state prior to approval",
+        "CLASS_A-6: precision separation of N04 63,884/63,884 completion vs mean outward travel time reduction and N02 crossover 173 MB vs restart 190.1 MB RSS"
+      ]
+    },
+    {
+      "round": 2,
+      "native_auditor_passed": true,
+      "independent_auditor_verdict": "ZERO_DEFECTS_PASS",
+      "class_a_defects_found": 0,
+      "class_b_defects_found": 0,
+      "defects_closed_before_next_round": []
+    }
+  ]
+}

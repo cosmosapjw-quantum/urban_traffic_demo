@@ -1,0 +1,42 @@
+{
+  "authority": "AKM4.0.0",
+  "baseline": "917250eddca6b6fd99abd7625e609525dabaed86",
+  "production_changed": false,
+  "theorems": 7,
+  "independent_review": "PROOFS_ACCEPTED_WITH_IMPLEMENTATION_OBLIGATIONS",
+  "finite_checks": {
+    "status": "FINITE_EXACT_CHECKS_PASSED",
+    "lattice_queries": 737280,
+    "walk_commits": 231944,
+    "stream_states": 262144,
+    "exact_product_pairs": 65542,
+    "avx2_executed": true,
+    "cdf_shift_ticks": 1,
+    "cdf_sup": 0.25,
+    "tail_bound_exact_rational": [
+      "59521392",
+      "46643019599020503859200"
+    ],
+    "registered_step_bound": 2457634,
+    "elapsed_ms": 24.211151
+  },
+  "files": {
+    "R5.md": "d9748313f583030095a829e5f14ebb0a00da8aa1a1414abe87dfd3ed45755a8d",
+    "R06_REVIEW.md": "76fdec4fe770f6cc4eeccbbbc5bc83fc12d4225a5907dbc53f1195dcb0a22a83",
+    "R07_exact.rs": "6b2f69535a487320a55b1e47042b7b36cc9ef9c0033ea2ea755a4d4b5ae6e386",
+    "R07_EXACT.json": "4952501005438d8ca0931a9660adc7216014222bc3cf35010e3553f56403752b",
+    "R9.md": "ddba477f9c2b980b543d7b84b508d080418f2a3cac14d8d196fc42b7875c5bc6"
+  },
+  "remaining_nodes": [
+    "E1",
+    "E8",
+    "E9"
+  ],
+  "actionable": [
+    "E1",
+    "E8"
+  ],
+  "global_floating_event_monotonicity": "UNRESOLVED",
+  "cdf_improvement": "NOT_EXECUTED",
+  "K06_port": "NOT_IMPLEMENTED"
+}

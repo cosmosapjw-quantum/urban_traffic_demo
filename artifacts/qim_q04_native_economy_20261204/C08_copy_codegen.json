@@ -1,0 +1,25 @@
+{
+  "schema": "metroflow_copy_codegen_inspection_v1",
+  "binary_sha256": "c304515ccbffd80239670afb349aa81dab3b5ee959eac05eb189136d89b9c004",
+  "tool": "GNU objdump (GNU Binutils for Ubuntu) 2.42",
+  "symbols": [
+    {
+      "symbol": "<rayon::iter::for_each::ForEachConsumer<_metroflow_rust::v1_engine::v1_qim_engine::snapshot::refresh_state::{closure#0}> as rayon::iter::plumbing::Folder<(&mut _metroflow_rust::v1_road::v1_qim_road::QimCell, &_metroflow_rust::v1_road::v1_qim_road::QimCell)>>::consume_iter::<core::iter::adapters::zip::Zip<core::slice::iter::IterMut<_metroflow_rust::v1_road::v1_qim_road::QimCell>, core::slice::iter::Iter<_metroflow_rust::v1_road::v1_qim_road::QimCell>>>",
+      "start_hex": "00000000002aae60",
+      "size_bytes": 913,
+      "simd_move_instructions": 22,
+      "examples": [
+        "2aaf10:\t41 0f 10 85 df fe ff \tmovups -0x121(%r13),%xmm0",
+        "2aaf18:\t41 0f 10 8d ef fe ff \tmovups -0x111(%r13),%xmm1",
+        "2aaf20:\t41 0f 11 46 90       \tmovups %xmm0,-0x70(%r14)",
+        "2aaf25:\t41 0f 11 4e a0       \tmovups %xmm1,-0x60(%r14)",
+        "2aaf40:\t41 0f 10 45 e7       \tmovups -0x19(%r13),%xmm0",
+        "2aaf45:\t41 0f 11 86 98 00 00 \tmovups %xmm0,0x98(%r14)",
+        "2aaf4d:\t41 0f 10 85 07 ff ff \tmovups -0xf9(%r13),%xmm0",
+        "2aaf55:\t41 0f 10 8d 17 ff ff \tmovups -0xe9(%r13),%xmm1"
+      ],
+      "assembly_sha256": "cf1891a1dbcfbda4885743b98e95153fd0620751bab62b38987036a54cf21b5d"
+    }
+  ],
+  "scope": "static SIMD move instructions in the monomorphized Rayon cell-refresh closure; scalar helper inlined; no dynamic instruction census, arithmetic reassociation, or ISA-wide speed claim"
+}

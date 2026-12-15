@@ -1,26 +1,81 @@
+pub mod core_error;
+pub mod q10_systematic;
+pub mod adaptive_policy;
+pub mod osm_window_port;
+mod optional_binding;
+#[cfg(feature="python-extension")]
 use pyo3::exceptions::PyValueError;
+#[cfg(feature="python-extension")]
 use pyo3::prelude::*;
+#[cfg(any(test, feature = "python-extension"))]
 mod agent;
+#[cfg(any(test, feature = "python-extension"))]
 mod common;
+#[cfg(any(test, feature = "python-extension"))]
 mod edge;
+#[cfg(any(test, feature = "python-extension"))]
 mod flow;
+#[cfg(any(test, feature = "python-extension"))]
 mod reroute;
+#[cfg(any(test, feature = "python-extension"))]
+#[allow(dead_code)]
 mod routing;
+#[allow(dead_code)]
+mod v1_routing;
+#[allow(dead_code)]
+mod v1_calendar;
+#[allow(dead_code)]
+mod v1_area;
+#[allow(dead_code)]
+mod v1_road;
+#[allow(dead_code)]
+mod v1_kcmb;
+#[allow(dead_code)]
+mod v1_kcmb_node;
+#[allow(dead_code)]
+mod v1_journey;
+#[allow(dead_code)]
+mod v1_history;
+#[allow(dead_code)]
+mod v1_stage;
+#[allow(dead_code)]
+mod v1_engine;
+#[cfg(feature="akm-research")]
+mod v1_akm;
+#[cfg(feature="akm-research")]
+mod v1_akm_interface;
+#[cfg(feature="akm-research")]
+#[allow(dead_code)]
+pub mod akm_d07;
+#[cfg(feature="akm-research")]
+pub mod akm_d08;
+mod v1_parallel;
+mod v1_trace;
 
+#[cfg(any(test, feature = "python-extension"))]
 use agent::advance_active_agents_batch_impl;
 #[cfg(test)]
 use common::ROUTING_INF_COST;
+#[cfg(feature = "python-extension")]
 use common::{AgentBatchResult, FlowBatchResult};
+#[cfg(any(test, feature = "python-extension"))]
 use edge::evolve_edges_batch_impl;
+#[cfg(any(test, feature = "python-extension"))]
 use flow::compute_baseline_flow_arrays_batch_impl;
+#[cfg(any(test, feature = "python-extension"))]
 use reroute::compute_reroute_decision_batch_impl;
+#[cfg(any(test, feature = "python-extension"))]
 use routing::{
     compute_dynamic_potential_node_costs_impl, compute_greedy_route_candidate_impl,
-    compute_multi_destination_dynamic_potentials_impl, compute_next_link_action_costs_impl,
-    compute_ranked_route_candidates_batch_impl, compute_ranked_route_candidates_impl,
+    compute_next_link_action_costs_impl, compute_ranked_route_candidates_impl,
     compute_route_candidate_metadata_impl, select_route_candidate_index_impl,
 };
+#[cfg(feature = "python-extension")]
+use routing::{
+    compute_multi_destination_dynamic_potentials_impl, compute_ranked_route_candidates_batch_impl,
+};
 
+#[cfg(feature="python-extension")]
 #[pyfunction]
 fn evolve_edges_batch(
     queue: Vec<f64>,
@@ -34,6 +89,7 @@ fn evolve_edges_batch(
         .map_err(PyValueError::new_err)
 }
 
+#[cfg(feature="python-extension")]
 #[pyfunction]
 fn compute_baseline_flow_arrays_batch(
     queue_vehicles: Vec<f32>,
@@ -60,6 +116,7 @@ fn compute_baseline_flow_arrays_batch(
     .map_err(PyValueError::new_err)
 }
 
+#[cfg(feature="python-extension")]
 #[pyfunction]
 fn compute_dynamic_potential_node_costs(
     node_count: usize,
@@ -82,6 +139,7 @@ fn compute_dynamic_potential_node_costs(
     .map_err(PyValueError::new_err)
 }
 
+#[cfg(feature="python-extension")]
 #[pyfunction]
 fn compute_multi_destination_dynamic_potentials(
     node_count: usize,
@@ -104,6 +162,7 @@ fn compute_multi_destination_dynamic_potentials(
     .map_err(PyValueError::new_err)
 }
 
+#[cfg(feature="python-extension")]
 #[pyfunction]
 fn compute_next_link_action_costs(
     candidate_link_indices: Vec<i32>,
@@ -122,6 +181,7 @@ fn compute_next_link_action_costs(
     .map_err(PyValueError::new_err)
 }
 
+#[cfg(feature="python-extension")]
 #[pyfunction]
 #[allow(clippy::too_many_arguments)]
 fn compute_greedy_route_candidate(
@@ -161,6 +221,7 @@ fn compute_greedy_route_candidate(
     .map_err(PyValueError::new_err)
 }
 
+#[cfg(feature="python-extension")]
 #[pyfunction]
 #[allow(clippy::too_many_arguments)]
 fn compute_ranked_route_candidates(
@@ -202,6 +263,7 @@ fn compute_ranked_route_candidates(
     .map_err(PyValueError::new_err)
 }
 
+#[cfg(feature="python-extension")]
 #[pyfunction]
 #[allow(clippy::too_many_arguments)]
 fn compute_ranked_route_candidates_batch(
@@ -243,6 +305,7 @@ fn compute_ranked_route_candidates_batch(
     .map_err(PyValueError::new_err)
 }
 
+#[cfg(feature="python-extension")]
 #[pyfunction]
 fn compute_route_candidate_metadata(
     link_ids: Vec<i32>,
@@ -259,6 +322,7 @@ fn compute_route_candidate_metadata(
     .map_err(PyValueError::new_err)
 }
 
+#[cfg(feature="python-extension")]
 #[pyfunction]
 fn select_route_candidate_index(
     candidate_ids: Vec<i32>,
@@ -277,6 +341,7 @@ fn select_route_candidate_index(
     .map_err(PyValueError::new_err)
 }
 
+#[cfg(feature="python-extension")]
 #[pyfunction]
 fn compute_reroute_decision_batch(
     reroute_willingness: Vec<f32>,
@@ -295,6 +360,7 @@ fn compute_reroute_decision_batch(
     .map_err(PyValueError::new_err)
 }
 
+#[cfg(feature="python-extension")]
 #[pyfunction]
 #[allow(clippy::too_many_arguments)]
 fn advance_active_agents_batch(
@@ -328,8 +394,22 @@ fn advance_active_agents_batch(
     .map_err(PyValueError::new_err)
 }
 
+#[cfg(feature="python-extension")]
 #[pymodule]
 fn _metroflow_rust(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<v1_routing::V1RoutingGraph>()?;
+    m.add_class::<v1_calendar::NativeCalendar>()?;
+    m.add_class::<v1_road::V1Road>()?;
+    m.add_class::<v1_kcmb::NativeKCMBCorridor>()?;
+    m.add_function(wrap_pyfunction!(v1_kcmb_node::allocate_kcmb_nodes, m)?)?;
+    m.add_class::<v1_journey::NativeServiceCore>()?;
+    m.add_class::<v1_journey::NativeJourneyCore>()?;
+    m.add_class::<v1_history::NativeReceiptHistory>()?;
+    m.add_class::<v1_stage::NativeStageQueue>()?;
+    m.add_class::<v1_engine::NativeWholeEngine>()?;
+    m.add_class::<v1_engine::NativeWholeState>()?;
+    m.add_function(wrap_pyfunction!(v1_journey::advance_native_joint, m)?)?;
+    m.add_function(wrap_pyfunction!(v1_trace::budget_trace_snapshot, m)?)?;
     m.add_function(wrap_pyfunction!(evolve_edges_batch, m)?)?;
     m.add_function(wrap_pyfunction!(compute_baseline_flow_arrays_batch, m)?)?;
     m.add_function(wrap_pyfunction!(compute_dynamic_potential_node_costs, m)?)?;
@@ -1271,3 +1351,132 @@ mod tests {
         assert_eq!(error, "route_offsets contains out-of-range offsets");
     }
 }
+
+// Rust host interface for the existing original physical engine. The crate
+// still uses PyO3 error/binding types; no Python script participates.
+#[cfg(feature="native-cli")]
+pub use v1_engine::{run_native_declaration,run_native_declaration_with_plan,recover_native_checkpoint,run_native_phase,run_native_suffix,run_native_graph_edit,migrate_native_time_bins};
+#[cfg(feature="native-cli")]
+pub mod frozen_city;
+#[cfg(feature="native-cli")]
+pub mod v1_prepare_city;
+#[cfg(feature="native-cli")]
+pub mod qim_mm_prepare;
+#[cfg(feature="native-cli")]
+pub mod causal;
+#[cfg(feature="native-cli")]
+pub mod causal_routing;
+#[cfg(feature="native-cli")]
+pub mod lagged_growth;
+#[cfg(feature="native-cli")]
+pub mod qim_luti;
+#[cfg(feature="native-cli")]
+pub mod qim_access_audit;
+#[cfg(feature="native-cli")]
+pub mod transit_plan;
+#[cfg(feature="native-cli")]
+mod terrain_validation;
+#[cfg(feature="native-cli")]
+pub mod feedback_audit;
+#[allow(dead_code)]
+pub mod geometry_simd;
+#[cfg(feature="native-cli")]
+mod atlas_seed;
+#[cfg(feature="native-cli")]
+mod atlas_roads;
+#[cfg(feature="native-cli")]
+mod atlas_zoning;
+#[cfg(feature="native-cli")]
+mod atlas_portals;
+#[cfg(feature="native-cli")]
+pub mod atlas_generate;
+#[cfg(feature="native-cli")]
+pub mod atlas_morph;
+#[cfg(feature="native-cli")]
+#[allow(dead_code)]
+pub mod atlas_grow;
+#[cfg(feature="native-cli")]
+pub mod atlas_fabric;
+#[cfg(feature="native-cli")]
+pub mod atlas_fabric_prod;
+#[cfg(feature="native-cli")]
+pub mod fabric_eval;
+#[cfg(feature="native-cli")]
+pub mod qim_regime;
+#[cfg(feature="native-cli")]
+pub mod next_epoch;
+#[cfg(feature="native-cli")]
+pub mod restored_atlas;
+#[cfg(feature="native-cli")]
+pub mod phase_runtime;
+#[cfg(feature="native-cli")]
+mod extended_cost_wire;
+#[cfg(feature="native-cli")]
+pub mod causal_bottleneck;
+#[cfg(feature="native-cli")]
+pub mod phase_window;
+/// Diagnostic entry to the actual journey summation kernel.
+#[cfg(feature="native-cli")]
+pub fn allocation_probe_fsum(values:&[f64])->f64{v1_journey::fsum(values.iter().copied())}
+#[cfg(feature="native-cli")]
+pub mod marked_fifo;
+#[cfg(feature="native-cli")]
+pub use v1_road::PackedRankProbe;
+#[cfg(feature="native-cli")]
+pub use v1_road::{allocation_probe_rank_moments,allocation_probe_adaptive_rank,RankScatterProbe};
+#[cfg(feature="native-cli")]
+pub use v1_routing::V1RoutingGraph;
+#[cfg(feature="native-cli")]
+pub use v1_engine::compare_native_rank_states;
+#[cfg(feature="native-cli")]
+pub use v1_engine::{
+    active_ablation_flags, active_qim_threads, configure_qim_threads, qim_resume_state,
+    qim_save_state, qim_spec_binding, run_qim_native, run_qim_stream_checkpointed,
+    run_qim_stream_native,
+};
+#[cfg(feature="native-cli")]
+pub use v1_journey::allocation_probe_outlet_and_wire;
+
+#[cfg(feature="native-cli")]
+pub use v1_history::ReceiptBucketProbe;
+
+#[cfg(feature="native-cli")]
+pub use v1_history::allocation_probe_streaming_receipt;
+
+#[cfg(feature="native-cli")]
+pub use v1_journey::EgressBucketProbe;
+
+#[cfg(feature="native-cli")]
+pub use v1_journey::EntryBucketProbe;
+
+#[cfg(feature="native-cli")]
+pub use v1_journey::allocation_probe_delay_cell;
+
+#[cfg(feature="native-cli")]
+pub use v1_road::{allocation_probe_moment_dictionary,allocation_probe_direct_code_reuse};
+#[cfg(feature="akm-research")]
+pub use v1_engine::{run_akm_native,akm_support_audit};
+
+#[cfg(feature="akm-research")]
+pub mod akm_g09;
+
+#[cfg(feature="native-cli")]
+pub mod akm3_calendar_audit;
+
+#[cfg(feature = "akm-research")]
+pub mod akm_k08;
+
+#[cfg(feature = "akm-research")]
+pub mod akm_e4;
+
+#[cfg(feature="native-cli")]
+pub use v1_stage::e8_stage_probe;
+
+#[cfg(feature = "native-cli")]
+pub mod v1_qim_adaptive_information;
+#[cfg(feature = "native-cli")]
+pub mod q08_proof_audit;
+#[cfg(feature = "native-cli")]
+pub mod q10_event_skip;
+#[cfg(feature = "native-cli")]
+pub mod q09_proof_audit;

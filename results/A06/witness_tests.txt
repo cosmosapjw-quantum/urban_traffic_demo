@@ -1,0 +1,11 @@
+
+running 6 tests
+test birth_velocity_coupling_controls_counted_arrivals ... ok
+test delayed_message_and_review_bounds_require_all_attempts ... ok
+test driver_memory_tail_and_context_change ... ok
+test equal_activity_mean_distinct_switch_counts_and_zero_coupling ... ok
+test guard_bound_straddles_absolute_relative_kink ... ok
+test material_mode_and_gap_obstruct_the_projected_flow ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

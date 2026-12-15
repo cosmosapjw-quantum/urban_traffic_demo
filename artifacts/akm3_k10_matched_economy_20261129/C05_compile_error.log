@@ -1,0 +1,13 @@
+error[E0382]: borrow of moved value: `b.execution.snapshots`
+   --> crates/metroflow-headless/src/akm3/dynamic_carriers/connected_scale/economy.rs:334:38
+    |
+311 |                 serde_json::to_value(b.execution.snapshots).unwrap()
+    |                                      --------------------- value moved here
+...
+334 |                 serde_json::to_value(&b.execution.snapshots).unwrap(),
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^ value borrowed here after move
+    |
+    = note: move occurs because `b.execution.snapshots` has type `Vec<connected_scale::Snapshot>`, which does not implement the `Copy` trait
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `metroflow-headless` (lib test) due to 1 previous error

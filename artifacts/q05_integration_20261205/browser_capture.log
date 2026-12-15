@@ -1,0 +1,7 @@
+{"captured":1,"total":288}
+{"captured":49,"total":288}
+{"captured":97,"total":288}
+{"captured":145,"total":288}
+{"captured":193,"total":288}
+{"captured":241,"total":288}
+{"status":"VERIFIED_NATIVE_PRESENTATION","frames":288,"exceptions":0,"cleanup":"retained after browser exit: /tmp/metroflow-review-chrome-918gku","screenshots":{"overview":{"path":"overview.png","bytes":256767,"sha256":"be802edeab4938a3cdb44d1645806da8a1e48a701f86f20539c5ad8715a0f3b6","frame":95,"time_s":28800},"congestion":{"path":"congestion.png","bytes":263327,"sha256":"f4b8d33dc19b21762837298333ca729270d5eccb672db0f41e1df080a9693c72","frame":102,"time_s":30900,"selection":"native left review.peak_frame_index"},"late":{"path":"late.png","bytes":263855,"sha256":"1f0b8676af8665995a23620ee7a9a3337007b5f497851def266a891909b274e8","frame":227,"time_s":68400}}}

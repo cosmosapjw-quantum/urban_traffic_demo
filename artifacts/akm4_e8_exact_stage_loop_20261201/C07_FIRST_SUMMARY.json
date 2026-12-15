@@ -1,0 +1,75 @@
+{
+  "status": "EXECUTED_FOR_REVIEW",
+  "time_s": 25760.0,
+  "failure": null,
+  "wall_s": 190.974182359,
+  "advance_s": 154.043063007,
+  "peak_rss_bytes": 4038774784,
+  "checkpoint_sha256": "ea388708088a981f7ec39818bb1acd720c2e4d7e802e1ed3f2cdfe3f75f841e2",
+  "canonical_logical_sha256": "ba27bd20310cb1695750d716648151c31b3b6e572c66ea30a802e35104eebbf1",
+  "budget_trace": {
+    "road_allowance": {
+      "calls": 1,
+      "exceeded": 0,
+      "limit_at_max": 5789255799,
+      "live_at_max": 2335873255,
+      "max_ratio": 0.19765751311207522,
+      "max_required": 1144289904,
+      "terms_at_max": {}
+    },
+    "journey_owner": {
+      "calls": 1,
+      "exceeded": 0,
+      "limit_at_max": 5789255799,
+      "live_at_max": 2335872889,
+      "max_ratio": 0.19765751311207522,
+      "max_required": 1144289904,
+      "terms_at_max": {
+        "argmax_input0_current1_pending2": 2,
+        "clock_bits": 4672807320059641856,
+        "current": 377031288,
+        "current_egress": 231369728,
+        "current_enter": 67071552,
+        "current_internal": 2094080,
+        "history_bytes": 76495928,
+        "input": 377031288,
+        "max_owner": 381429968,
+        "pending": 381429968,
+        "pending_egress": 231369728,
+        "pending_enter": 71281568,
+        "pending_internal": 2282744,
+        "working_copies": 3
+      }
+    },
+    "capture": {
+      "calls": 1,
+      "exceeded": 0,
+      "limit_at_max": 6442450944,
+      "live_at_max": 3625361795,
+      "max_ratio": 0.9707212552117804,
+      "max_required": 6253824067,
+      "terms_at_max": {
+        "call_binding": 82704900,
+        "event_charge": 1318887944,
+        "events": 728188048,
+        "fixed_base": 570490245,
+        "journey": 440348960,
+        "resident_separate_owner_envelope": 0,
+        "road": 1236217079,
+        "road_3max_without_credit": 3708651237,
+        "road_current_owner": 1236217079,
+        "road_full_owner_charge": 3708651237,
+        "validation_scratch": 329935496,
+        "verified_future_capture_arc_credit": 995187735
+      }
+    },
+    "rejected_guards": []
+  },
+  "record_counters": {
+    "split.out_rows": [
+      1085,
+      42182450,
+      2496317
+    ]
+  }
+}

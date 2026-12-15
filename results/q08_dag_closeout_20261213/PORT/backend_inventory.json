@@ -1,0 +1,127 @@
+{
+  "active_rust_owners": {
+    "city_morphology_generator": "crates/metroflow-rust/src/bin/metroflow-morph-city.rs",
+    "external_corpus_verifier": "crates/metroflow-control/src/qim_corpus.rs",
+    "loto_fold_orchestrator_and_evaluator": "crates/metroflow-rust/src/bin/metroflow-fabric-report.rs",
+    "osm_window_projection_and_landuse_classifier": "crates/metroflow-rust/src/osm_window_port.rs",
+    "plan_and_acceptance_control": "crates/metroflow-control/src/main.rs",
+    "transport_physics_and_mm": "crates/metroflow-rust/src/bin/metroflow-qim-run.rs"
+  },
+  "archived_historical_python_extractors": [
+    {
+      "active_runtime_consumer": false,
+      "offline_container_dependency": "pyosmium PBF container decoding archived-only; not executed in runtime",
+      "path": "tools/research/osm_extract.py",
+      "ported_scientific_logic": "crates/metroflow-rust/src/osm_window_port.rs (WindowBox, select_place, is_retained_way, filter_way_tags, is_retained_point)",
+      "sha256": "77a00580b9ec64ea2164a6da590c86b6c100e6e1d56c9f1e1279453d09c07e48"
+    },
+    {
+      "active_runtime_consumer": false,
+      "offline_container_dependency": "pyosmium PBF multipolygon decoding archived-only; not executed in runtime",
+      "path": "tools/research/osm_landuse.py",
+      "ported_scientific_logic": "crates/metroflow-rust/src/osm_window_port.rs (classify_landuse, LANDUSE_ORDER, landuse_rank)",
+      "sha256": "e42e11acc9446025a146f29a6f30cab1322640ba8110a66f20d7372e2827e3cb"
+    }
+  ],
+  "executables_sha256": {
+    "metroflow": "f465abe13b69abf8e7281327ca48c88d41f61fea63af0ffee220fffbf865105f",
+    "metroflow-fabric-report": "c2f831b9f78bcb7b56570810c26b6ed75e6bfb317c613e406f53ef64fad846e5",
+    "metroflow-morph-city": "b69e13ae52dfca5e854b99007f5deaa7cb9a40aee8989b20246ecef8d31f1bb6"
+  },
+  "external_corpus_verification": {
+    "manifest_path": "results/q08_release_candidate_20261209/external_corpus_manifest.json",
+    "manifest_sha256": "050af91cf00b20f1a656042b429500a3ce6de3c76e3e23ce49adca288a099e37",
+    "result": {
+      "files_verified": 294,
+      "manifest_sha256": "050af91cf00b20f1a656042b429500a3ce6de3c76e3e23ce49adca288a099e37",
+      "status": "VERIFIED"
+    }
+  },
+  "frontend_python_boundary": {
+    "banned_scientific_imports_found": 0,
+    "directory": "frontend/src/metroflow_frontend",
+    "files": [
+      "__init__.py",
+      "__main__.py",
+      "detailed.py",
+      "dispatch.py",
+      "replay.py",
+      "spatial.py",
+      "stream_view.py",
+      "zones.py"
+    ],
+    "files_scanned": 8,
+    "role": "invocation_serialization_presentation_only"
+  },
+  "local_osm_window_schema_audit": {
+    "available": true,
+    "raw_geometry_committed": false,
+    "samples": [
+      {
+        "country_prefix": "de",
+        "key": "de_friedrichshafen",
+        "landuse_areas_count": 2973,
+        "landuse_gz_sha256": "582cf2956652213d7a8e0990658942a45c542bd6513ae754c3abb35f0cf4baff",
+        "points_count": 214,
+        "schema_and_class_order_verified": true,
+        "ways_count": 11971,
+        "window_gz_sha256": "0f9a694e9e9658ab3fdfe03a6721d545e85dd559d38d2897e5ee2f839675f4bc"
+      },
+      {
+        "country_prefix": "ee",
+        "key": "ee_narva",
+        "landuse_areas_count": 1879,
+        "landuse_gz_sha256": "e6b75c4050bede5272bf4fd92350366f473a7b395adcde6f6aaadd05759f95f9",
+        "points_count": 37,
+        "schema_and_class_order_verified": true,
+        "ways_count": 5128,
+        "window_gz_sha256": "5b1b17d3bbd09b3e285b8a575f1aa657ed9dbb02393c34425ff996e56fa96504"
+      },
+      {
+        "country_prefix": "es",
+        "key": "es_badajoz",
+        "landuse_areas_count": 4786,
+        "landuse_gz_sha256": "131ff335c0f8173caefdd77e51ef98ab649d5200f3e557a9c706c405c88f661b",
+        "points_count": 56,
+        "schema_and_class_order_verified": true,
+        "ways_count": 10359,
+        "window_gz_sha256": "343d20a2e722ad4d2497a0651a64dcaaa9ddc0b186df028cf7f1061a67aa143b"
+      },
+      {
+        "country_prefix": "fr",
+        "key": "fr_brive",
+        "landuse_areas_count": 991,
+        "landuse_gz_sha256": "7b8940e65e60a0e53b6c7223e046527201758b3a3a57443277939b894da67f6c",
+        "points_count": 315,
+        "schema_and_class_order_verified": true,
+        "ways_count": 6872,
+        "window_gz_sha256": "24df009ca3d95104d18284f31fbee7bb12745bd7b4b4f3dee94dc05062aae055"
+      },
+      {
+        "country_prefix": "gb",
+        "key": "gb_basildon",
+        "landuse_areas_count": 2299,
+        "landuse_gz_sha256": "a74f93031440eec1146796debc98a628f342113587ddbcde778c1415e7ec7223",
+        "points_count": 242,
+        "schema_and_class_order_verified": true,
+        "ways_count": 12620,
+        "window_gz_sha256": "a54c56d2558618ee711d958ef9c9275f7a89af40a9e5f4fbdc17df718daa4627"
+      },
+      {
+        "country_prefix": "jp",
+        "key": "jp_anan",
+        "landuse_areas_count": 577,
+        "landuse_gz_sha256": "181d73280b4b8187b08e1362bcadd3aceec9033aaf0159a291694fc6d59fb670",
+        "points_count": 86,
+        "schema_and_class_order_verified": true,
+        "ways_count": 5146,
+        "window_gz_sha256": "20d45d8ec4d79d2097846fbf7586d1643febe51fb5447421486f083f6af73245"
+      }
+    ],
+    "samples_verified": 6,
+    "total_window_files_on_host": 111
+  },
+  "node": "PORT",
+  "schema": "metroflow_q08_port_backend_inventory_v1",
+  "status": "VERIFIED_RUST_ACTIVE_PATH"
+}

@@ -1,0 +1,2 @@
+[ perf record: Woken up 1 times to write data ]
+[ perf record: Captured and wrote 0.040 MB /tmp/k10-profile-pair.8ixTDO/combined.data (983 samples) ]

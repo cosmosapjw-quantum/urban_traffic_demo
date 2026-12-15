@@ -1,0 +1,38 @@
+{
+  "schema": "metroflow_q04_c06_completion_independent_review_v1",
+  "date": "2026-12-04",
+  "reviewer": "donors_vigil_rkte",
+  "source_path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-rust/src/bin/qim_adaptive_growth/full_completion.rs",
+  "source_sha256": "ddb780797f42ab3941f9fee0199d2f485a9d31cef9d29ec0c88139c8886d91ef",
+  "initial_semantic_source_sha256": "286ef6c3e2aa12861e4a626707984f8ab719d06679ae98f318607c51b3f34ea0",
+  "conclusion": "no_remaining_concrete_defect_found_in_reviewed_scope",
+  "finding_g01": "closed_by_complete_consumed_modern_execution_census_join",
+  "required_job_count": 13,
+  "required_final_physical_subjects": 7,
+  "test_evidence": {
+    "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c06_complete_test3.log",
+    "sha256": "c8c7552e7f53fe9ab74463b18e0238931bd8912acd8a1d01444d2d5c8737ceb5",
+    "registered": 144,
+    "passed": 143,
+    "failed": 0,
+    "intentionally_ignored_helper": 1,
+    "completion_tests_passed": 12
+  },
+  "release_evidence": {
+    "log": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/build/c06_complete_release3.log",
+    "log_sha256": "3218c7273cd1273693dded0e8bc6e41aff9d0aab984387c58ae8be6d41e11a09",
+    "exit": 0,
+    "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "full_q04_completion": false,
+  "scientific_campaign_executed_by_reviewer": false,
+  "build_or_test_launched_by_reviewer": false,
+  "actual_frontier_diagnostic_outcome_read": false,
+  "scope_limits": [
+    "source_review_and_retained_central_test_evidence",
+    "joint_choice_structural_certificate_plus_invocation_not_private_optimizer_rerun",
+    "continuous_capacity_not_integer_purpose_cap",
+    "historical_partial_process_evidence_keeps_qualifications",
+    "actual_scientific_gate_and_publication_backup_are_separate"
+  ]
+}

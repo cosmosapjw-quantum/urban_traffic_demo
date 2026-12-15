@@ -1,0 +1,23 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_g10_native_summary ____________________________
+
+    def test_g10_native_summary():
+        raw=PATH.read_bytes()
+>       view=read_g10_summary(PATH,expected_sha256=hashlib.sha256(raw).hexdigest())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/v1/test_g10_frontend.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/cosmosapjw/urban_traffic_v03_bottleneck_theory_20261123/artifacts/akm2_g10_heldout_scale_20261129/C08_summary.json')
+expected_sha256 = '43a34e4d27e7f2cb029daeccccd5df1e474b96b3586a94235766f39b3271adc1'
+
+    def read_g10_summary(path: str | Path, *, expected_sha256: str | None = None) -> AKMDecisionView:
+>       raise ValueError("G10 summary unsupported")
+E       ValueError: G10 summary unsupported
+
+src/metroflow/ui/akm_receipts.py:338: ValueError
+=========================== short test summary info ============================
+FAILED tests/v1/test_g10_frontend.py::test_g10_native_summary - ValueError: G...
+1 failed, 1 deselected in 0.21s

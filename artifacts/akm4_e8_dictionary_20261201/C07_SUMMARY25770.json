@@ -1,0 +1,65 @@
+{
+  "status": "BLOCKED",
+  "time_s": 25760.0,
+  "segments": 0,
+  "failure": {
+    "kind": "Resource",
+    "message": "packet junction budget"
+  },
+  "wall_s": 61.127426901,
+  "advance_s": 21.287399528999998,
+  "peak_rss_bytes": 2920796160,
+  "checkpoint_sha256": "ea388708088a981f7ec39818bb1acd720c2e4d7e802e1ed3f2cdfe3f75f841e2",
+  "canonical_logical_sha256": "ba27bd20310cb1695750d716648151c31b3b6e572c66ea30a802e35104eebbf1",
+  "events": 42767589,
+  "road_base": {
+    "calls": 1,
+    "exceeded": 0,
+    "limit_at_max": 4920711423,
+    "live_at_max": 2586775515,
+    "max_ratio": 0.701525705178505,
+    "max_required": 3452005551,
+    "terms_at_max": {
+      "classes": 3,
+      "default_pointer_verified_credit": 1019555942,
+      "experimental_pointer_verified_credit": 1019555942,
+      "groups": 1586,
+      "input_retained": 1242888111,
+      "legacy_source_observation_bytes": 3059233440,
+      "max_cell_parts": 5606756,
+      "offers": 157071,
+      "paired_arc_credit": 1019555942,
+      "registered_successor_width": 4,
+      "rows": 95601045,
+      "source_observation_bytes": 159198720,
+      "state_retained": 1242888111
+    }
+  },
+  "journey_owner": {
+    "calls": 1,
+    "exceeded": 0,
+    "limit_at_max": 5789255799,
+    "live_at_max": 2586598785,
+    "max_ratio": 0.15002694753098092,
+    "max_required": 868544376,
+    "terms_at_max": {
+      "argmax_input0_current1_pending2": 2,
+      "clock_bits": 4672810068838711296,
+      "current": 280520488,
+      "current_egress": 156126752,
+      "current_enter": 36519320,
+      "current_internal": 1359184,
+      "history_bytes": 86515232,
+      "input": 280520488,
+      "max_owner": 289514792,
+      "pending": 289514792,
+      "pending_egress": 156126752,
+      "pending_enter": 45393328,
+      "pending_internal": 1479480,
+      "working_copies": 3
+    }
+  },
+  "capture": null,
+  "exceeded": [],
+  "record_counters": {}
+}

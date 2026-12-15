@@ -1,0 +1,7863 @@
+{
+ "campaigns": {
+  "pB_ah": {
+   "config": {
+    "adapter": "full",
+    "bridge_urban": false,
+    "case": "valley_weekday_s7",
+    "increment": 1000,
+    "road_patch": null,
+    "rule": "B",
+    "service": "arterial-high",
+    "tie_z": 1.0
+   },
+   "epochs": [
+    {
+     "epoch": 0,
+     "service": "arterial-high",
+     "population": 100000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 0,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135236,
+     "added_capacity_total": 0,
+     "occupancy": 0.7394480759561064,
+     "jobs": 40000.0,
+     "requested_outward": 60000.0,
+     "completed_outward": 54418.0,
+     "unreachable_outward": 5582.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71370,
+       746,
+       0,
+       36720
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36720,
+      "multimodal_released": 42302,
+      "multimodal_requested": 47884,
+      "multimodal_unreachable": 11164,
+      "requested_supported": [
+       71370,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41583333333333333,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20049.0,
+      24950.0,
+      0.0,
+      15001.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1276.1533961164012,
+       "persons": 2714.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.2854230840738,
+       "persons": 35685.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 122.46832713385241,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2265.867190902199,
+       "persons": 13976.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1047.9520848841107,
+       "persons": 1670.0
+      }
+     },
+     "car_outward_mean_s": 643.1627109842647,
+     "car_road_mean_s": 369.28174794816056,
+     "expected_composite_city": [
+      34768.4464515,
+      36170.4467475,
+      18598.46793338689
+     ],
+     "realized_completion_probability": 0.906970335139769,
+     "realized_p1800": 0.7561700769567977,
+     "realized_impedance_jobs": 17435.698023500405,
+     "transit": {
+      "requested": 30346,
+      "completed": 27952,
+      "stranded": 0,
+      "unreachable": 2394,
+      "wait_s": {
+       "max": 6031.662546568459,
+       "mean": 650.1772050838363,
+       "n": 27952,
+       "p50": 369.3537057069916,
+       "p90": 1594.171872032428,
+       "p95": 2396.609587182247,
+       "p99": 3759.8229609772898
+      },
+      "door_to_door_s": {
+       "max": 7879.0814883833955,
+       "mean": 2209.828487324403,
+       "n": 27952,
+       "p50": 2037.1896068348578,
+       "p90": 3445.9051117333656,
+       "p95": 4164.065587727877,
+       "p99": 5528.404130423987
+      },
+      "denied": 23559,
+      "passenger_km": 99114.83521278069,
+      "load_factor": 0.2503819885884825,
+      "peak_active_runs": 32
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57096,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57096,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 73690
+      }
+     },
+     "source_wait_total_veh_s": 3203.9322979942744,
+     "peak_on_road": 1318.0,
+     "day_wall_s": 13.45,
+     "day_rss_gib": 0.59796142578125,
+     "step_wall_s": 2.12,
+     "step_rss_gib": 0.05020904541015625,
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006344,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "36",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 1,
+     "service": "arterial-high",
+     "population": 101000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 1000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135263,
+     "added_capacity_total": 27,
+     "occupancy": 0.7466934786305198,
+     "jobs": 40000.0,
+     "requested_outward": 60200.0,
+     "completed_outward": 54444.0,
+     "unreachable_outward": 5756.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71610,
+       746,
+       0,
+       36532
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36532,
+      "multimodal_released": 42288,
+      "multimodal_requested": 48044,
+      "multimodal_unreachable": 11512,
+      "requested_supported": [
+       71610,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41523255813953486,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20059.0,
+      24997.0,
+      0.0,
+      15144.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1277.6926368968889,
+       "persons": 2682.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.9236568631047,
+       "persons": 35805.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 123.43911124990466,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2271.690954320539,
+       "persons": 13902.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1046.3036244168848,
+       "persons": 1682.0
+      }
+     },
+     "car_outward_mean_s": 643.3162252389263,
+     "car_road_mean_s": 369.8378224496709,
+     "expected_composite_city": [
+      34765.746571782176,
+      36169.76045544555,
+      18593.26563796204
+     ],
+     "realized_completion_probability": 0.9043926586241444,
+     "realized_p1800": 0.7544967772652992,
+     "realized_impedance_jobs": 17406.59231711199,
+     "transit": {
+      "requested": 30272,
+      "completed": 27804,
+      "stranded": 0,
+      "unreachable": 2468,
+      "wait_s": {
+       "max": 7258.1513203461,
+       "mean": 653.4760013367986,
+       "n": 27804,
+       "p50": 370.66916379371105,
+       "p90": 1618.509174453422,
+       "p95": 2355.2566812920777,
+       "p99": 4012.6723007932014
+      },
+      "door_to_door_s": {
+       "max": 8745.46095799045,
+       "mean": 2210.900364567335,
+       "n": 27804,
+       "p50": 2030.8048676881408,
+       "p90": 3472.005902197925,
+       "p95": 4184.280289094662,
+       "p99": 5697.1072719760705
+      },
+      "denied": 23033,
+      "passenger_km": 98459.23013356629,
+      "load_factor": 0.24872581165886332,
+      "peak_active_runs": 33
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57288,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57288,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 73882
+      }
+     },
+     "source_wait_total_veh_s": 3107.684717829682,
+     "peak_on_road": 1303.0,
+     "day_wall_s": 13.27,
+     "day_rss_gib": 0.5977859497070312,
+     "step_wall_s": 2.07,
+     "step_rss_gib": 0.051197052001953125,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "added_capacity": 27,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 2,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.0063620000000000005,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        19,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 2,
+     "service": "arterial-high",
+     "population": 102000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 2000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135320,
+     "added_capacity_total": 84,
+     "occupancy": 0.7537688442211056,
+     "jobs": 40000.0,
+     "requested_outward": 60400.0,
+     "completed_outward": 54751.0,
+     "unreachable_outward": 5649.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71850,
+       746,
+       0,
+       36906
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36906,
+      "multimodal_released": 42555,
+      "multimodal_requested": 48204,
+      "multimodal_unreachable": 11298,
+      "requested_supported": [
+       71850,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41663907284768215,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19913.0,
+      25165.0,
+      0.0,
+      15322.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1285.193479529568,
+       "persons": 2801.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.2042465713536,
+       "persons": 35925.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 123.187527998252,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2294.0325744602687,
+       "persons": 13942.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1045.0613817188214,
+       "persons": 1710.0
+      }
+     },
+     "car_outward_mean_s": 641.9520554325794,
+     "car_road_mean_s": 368.52911378597275,
+     "expected_composite_city": [
+      34763.18967254901,
+      36169.18737990196,
+      18585.19164471295
+     ],
+     "realized_completion_probability": 0.906471694033257,
+     "realized_p1800": 0.7544098672185197,
+     "realized_impedance_jobs": 17411.389616637574,
+     "transit": {
+      "requested": 30338,
+      "completed": 27884,
+      "stranded": 0,
+      "unreachable": 2454,
+      "wait_s": {
+       "max": 6624.158005638037,
+       "mean": 660.8165523980595,
+       "n": 27884,
+       "p50": 374.6439854540331,
+       "p90": 1696.750143668607,
+       "p95": 2360.732888995248,
+       "p99": 3939.147561449696
+      },
+      "door_to_door_s": {
+       "max": 8385.725563323525,
+       "mean": 2217.345672780963,
+       "n": 27884,
+       "p50": 2040.9976090822238,
+       "p90": 3480.9962731460837,
+       "p95": 4133.737619298074,
+       "p99": 5691.303062615963
+      },
+      "denied": 23334,
+      "passenger_km": 98635.96546295357,
+      "load_factor": 0.24917227704551131,
+      "peak_active_runs": 33
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57480,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57480,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74074
+      }
+     },
+     "source_wait_total_veh_s": 2969.9098678855594,
+     "peak_on_road": 1298.0,
+     "day_wall_s": 13.42,
+     "day_rss_gib": 0.5982398986816406,
+     "step_wall_s": 2.12,
+     "step_rss_gib": 0.052547454833984375,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 2,
+      "added_capacity": 57,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006348,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "36",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "141",
+        11,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 3,
+     "service": "arterial-high",
+     "population": 103000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 3000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135320,
+     "added_capacity_total": 84,
+     "occupancy": 0.7611587348507242,
+     "jobs": 40000.0,
+     "requested_outward": 60599.0,
+     "completed_outward": 54800.0,
+     "unreachable_outward": 5799.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72090,
+       744,
+       0,
+       36766
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36766,
+      "multimodal_released": 42565,
+      "multimodal_requested": 48364,
+      "multimodal_unreachable": 11598,
+      "requested_supported": [
+       72090,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41555141173946764,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19960.0,
+      25182.0,
+      0.0,
+      15457.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1278.7563118594862,
+       "persons": 2781.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.7466398430249,
+       "persons": 36045.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 127.03053070048321,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2254.556779867176,
+       "persons": 13894.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1048.264038863189,
+       "persons": 1708.0
+      }
+     },
+     "car_outward_mean_s": 643.0032742598812,
+     "car_road_mean_s": 368.7325380830173,
+     "expected_composite_city": [
+      34760.631315048544,
+      36168.62498300971,
+      18582.874393067224
+     ],
+     "realized_completion_probability": 0.9043128664931143,
+     "realized_p1800": 0.755963652599008,
+     "realized_impedance_jobs": 17429.036574250757,
+     "transit": {
+      "requested": 30256,
+      "completed": 27788,
+      "stranded": 0,
+      "unreachable": 2468,
+      "wait_s": {
+       "max": 6431.230685401315,
+       "mean": 638.6298386658925,
+       "n": 27788,
+       "p50": 361.3136809548341,
+       "p90": 1585.550243378595,
+       "p95": 2335.033931107362,
+       "p99": 3827.9013092899113
+      },
+      "door_to_door_s": {
+       "max": 8267.784638767407,
+       "mean": 2193.5027506577385,
+       "n": 27788,
+       "p50": 2020.3641371264202,
+       "p90": 3431.7542788953433,
+       "p95": 4137.985787561236,
+       "p99": 5630.779305993565
+      },
+      "denied": 21296,
+      "passenger_km": 97858.22695682263,
+      "load_factor": 0.247207569004088,
+      "peak_active_runs": 33
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57672,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57672,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74266
+      }
+     },
+     "source_wait_total_veh_s": 3190.162387132421,
+     "peak_on_road": 1338.0,
+     "day_wall_s": 13.65,
+     "day_rss_gib": 0.5981407165527344,
+     "step_wall_s": 2.12,
+     "step_rss_gib": 0.052883148193359375,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "added_capacity": 0,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006298,
+      "top_blocks": [
+       [
+        "20",
+        18,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 4,
+     "service": "arterial-high",
+     "population": 104000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 4000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135350,
+     "added_capacity_total": 114,
+     "occupancy": 0.7683782785371259,
+     "jobs": 40000.0,
+     "requested_outward": 60799.0,
+     "completed_outward": 54897.0,
+     "unreachable_outward": 5902.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72330,
+       744,
+       0,
+       36720
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36720,
+      "multimodal_released": 42622,
+      "multimodal_requested": 48524,
+      "multimodal_unreachable": 11804,
+      "requested_supported": [
+       72330,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41393772923896777,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20039.0,
+      25167.0,
+      0.0,
+      15593.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1275.5222266657047,
+       "persons": 2696.0
+      },
+      "car": {
+       "mean_door_to_door_s": 643.7020143752133,
+       "persons": 36165.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 127.51394184084631,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2322.1753037868293,
+       "persons": 13946.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1040.261321828656,
+       "persons": 1718.0
+      }
+     },
+     "car_outward_mean_s": 643.9722455156912,
+     "car_road_mean_s": 369.6594857347234,
+     "expected_composite_city": [
+      34758.01128509615,
+      36167.957396634614,
+      18575.8672834825
+     ],
+     "realized_completion_probability": 0.9029226002848201,
+     "realized_p1800": 0.7515449791946389,
+     "realized_impedance_jobs": 17348.4914415774,
+     "transit": {
+      "requested": 30364,
+      "completed": 27892,
+      "stranded": 0,
+      "unreachable": 2472,
+      "wait_s": {
+       "max": 7249.74822969086,
+       "mean": 678.2753099289272,
+       "n": 27892,
+       "p50": 387.74613146432966,
+       "p90": 1656.9416913407185,
+       "p95": 2456.2439668647276,
+       "p99": 4246.040752339246
+      },
+      "door_to_door_s": {
+       "max": 9185.111004082515,
+       "mean": 2238.4882380118197,
+       "n": 27892,
+       "p50": 2052.73326033169,
+       "p90": 3522.460331732611,
+       "p95": 4253.011664837388,
+       "p99": 5938.774836025237
+      },
+      "denied": 24156,
+      "passenger_km": 98950.23797413439,
+      "load_factor": 0.2499661862129858,
+      "peak_active_runs": 33
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57864,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57864,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74458
+      }
+     },
+     "source_wait_total_veh_s": 3037.8753553940014,
+     "peak_on_road": 1318.0,
+     "day_wall_s": 13.41,
+     "day_rss_gib": 0.5983924865722656,
+     "step_wall_s": 2.09,
+     "step_rss_gib": 0.053897857666015625,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "added_capacity": 30,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006344,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        19,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 5,
+     "service": "arterial-high",
+     "population": 105000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 5000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135350,
+     "added_capacity_total": 114,
+     "occupancy": 0.7757665312153675,
+     "jobs": 40000.0,
+     "requested_outward": 60999.0,
+     "completed_outward": 55188.0,
+     "unreachable_outward": 5811.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72570,
+       744,
+       0,
+       37062
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 37062,
+      "multimodal_released": 42873,
+      "multimodal_requested": 48684,
+      "multimodal_unreachable": 11622,
+      "requested_supported": [
+       72570,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.4123018410137871,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20088.0,
+      25150.0,
+      0.0,
+      15761.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1274.0666495547487,
+       "persons": 2716.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.2301409450022,
+       "persons": 36285.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 126.2434294244183,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2291.244391261704,
+       "persons": 14111.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1045.8289600188755,
+       "persons": 1704.0
+      }
+     },
+     "car_outward_mean_s": 642.3189978949717,
+     "car_road_mean_s": 368.81142154860004,
+     "expected_composite_city": [
+      34755.37652952381,
+      36167.30686190476,
+      18584.118456243035
+     ],
+     "realized_completion_probability": 0.9047369120133478,
+     "realized_p1800": 0.7521721529193206,
+     "realized_impedance_jobs": 17387.386320628953,
+     "transit": {
+      "requested": 30764,
+      "completed": 28222,
+      "stranded": 0,
+      "unreachable": 2542,
+      "wait_s": {
+       "max": 6312.564625145649,
+       "mean": 669.9138506487892,
+       "n": 28222,
+       "p50": 374.5962426997721,
+       "p90": 1709.467317845294,
+       "p95": 2460.617341004283,
+       "p99": 4002.87031223785
+      },
+      "door_to_door_s": {
+       "max": 8222.906937640488,
+       "mean": 2229.474413050892,
+       "n": 28222,
+       "p50": 2040.8574615721882,
+       "p90": 3514.9559697902514,
+       "p95": 4252.72155291387,
+       "p99": 5770.154057127016
+      },
+      "denied": 24079,
+      "passenger_km": 99897.03733884211,
+      "load_factor": 0.2523579725406421,
+      "peak_active_runs": 33
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        58056,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        58056,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74650
+      }
+     },
+     "source_wait_total_veh_s": 3074.09475346121,
+     "peak_on_road": 1316.0,
+     "day_wall_s": 13.84,
+     "day_rss_gib": 0.5982666015625,
+     "step_wall_s": null,
+     "step_rss_gib": null,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "added_capacity": 0,
+      "eligible_blocks": 218,
+      "offered": 1000
+     }
+    }
+   ],
+   "complete": true
+  },
+  "pB_o24": {
+   "config": {
+    "adapter": "full",
+    "bridge_urban": false,
+    "case": "valley_weekday_s7",
+    "increment": 1000,
+    "road_patch": null,
+    "rule": "B",
+    "service": "original24",
+    "tie_z": 1.0
+   },
+   "epochs": [
+    {
+     "epoch": 0,
+     "service": "original24",
+     "population": 100000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 0,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135236,
+     "added_capacity_total": 0,
+     "occupancy": 0.7394480759561064,
+     "jobs": 40000.0,
+     "requested_outward": 60000.0,
+     "completed_outward": 40652.0,
+     "unreachable_outward": 18456.0,
+     "unfinished_outward": 892.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71370,
+       746,
+       0,
+       8978
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 8978,
+      "multimodal_released": 28536,
+      "multimodal_requested": 47884,
+      "multimodal_unreachable": 37121,
+      "requested_supported": [
+       71370,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41583333333333333,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20049.0,
+      24950.0,
+      0.0,
+      15001.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1276.1533961164012,
+       "persons": 2714.0
+      },
+      "car": {
+       "mean_door_to_door_s": 641.9640769116547,
+       "persons": 35685.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 122.46832713385241,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 26390.08230855359,
+       "persons": 210.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1047.9520848841107,
+       "persons": 1670.0
+      }
+     },
+     "car_outward_mean_s": 642.8450557957945,
+     "car_road_mean_s": 369.0025398710684,
+     "expected_composite_city": [
+      26852.495303999996,
+      27057.505305,
+      15576.594472152783
+     ],
+     "realized_completion_probability": 0.6775335540414436,
+     "realized_p1800": 0.6687659905890699,
+     "realized_impedance_jobs": 15563.440975432677,
+     "transit": {
+      "requested": 30346,
+      "completed": 210,
+      "stranded": 893,
+      "unreachable": 28351,
+      "wait_s": {
+       "max": 45864.01285652054,
+       "mean": 24278.575764896537,
+       "n": 210,
+       "p50": 24320.458106180027,
+       "p90": 43355.731695064846,
+       "p95": 43998.25445641782,
+       "p99": 45256.5660080867
+      },
+      "door_to_door_s": {
+       "max": 48553.71721645068,
+       "mean": 26390.082308553603,
+       "n": 210,
+       "p50": 26403.227239150256,
+       "p90": 45692.99085255145,
+       "p95": 46405.23984233053,
+       "p99": 48108.26941919935
+      },
+      "denied": 3939,
+      "passenger_km": 4128.823385522191,
+      "load_factor": 0.8333333333333333,
+      "peak_active_runs": 4
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57096,
+        394,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57096,
+        394,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 57514
+      }
+     },
+     "source_wait_total_veh_s": 3015.1152512072854,
+     "peak_on_road": 1302.0,
+     "day_wall_s": 13.15,
+     "day_rss_gib": 0.5977249145507812,
+     "step_wall_s": 2.11,
+     "step_rss_gib": 0.050273895263671875,
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006306,
+      "top_blocks": [
+       [
+        "20",
+        18,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        16,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "230",
+        10,
+        0
+       ],
+       [
+        "41",
+        10,
+        0
+       ]
+      ],
+      "next_service": "original24",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 1,
+     "service": "original24",
+     "population": 101000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 1000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135263,
+     "added_capacity_total": 27,
+     "occupancy": 0.7466934786305198,
+     "jobs": 40000.0,
+     "requested_outward": 60200.0,
+     "completed_outward": 40716.0,
+     "unreachable_outward": 18589.0,
+     "unfinished_outward": 895.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71610,
+       746,
+       0,
+       8874
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 8874,
+      "multimodal_released": 28560,
+      "multimodal_requested": 48044,
+      "multimodal_unreachable": 37380,
+      "requested_supported": [
+       71610,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.414468438538206,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20112.0,
+      24951.0,
+      0.0,
+      15137.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1282.086223671724,
+       "persons": 2636.0
+      },
+      "car": {
+       "mean_door_to_door_s": 643.5976653829106,
+       "persons": 35805.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 123.13900247189378,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 26296.062737226785,
+       "persons": 202.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1052.4647875121002,
+       "persons": 1700.0
+      }
+     },
+     "car_outward_mean_s": 643.5628155607216,
+     "car_road_mean_s": 369.36826787447086,
+     "expected_composite_city": [
+      26851.645519306923,
+      27057.109915841585,
+      15567.230828626109
+     ],
+     "realized_completion_probability": 0.6763401238861607,
+     "realized_p1800": 0.6671238614857725,
+     "realized_impedance_jobs": 15528.985178080891,
+     "transit": {
+      "requested": 30174,
+      "completed": 202,
+      "stranded": 895,
+      "unreachable": 28182,
+      "wait_s": {
+       "max": 46126.36634395654,
+       "mean": 24223.4271916435,
+       "n": 202,
+       "p50": 24432.22875089137,
+       "p90": 43729.054498778205,
+       "p95": 45479.06021759688,
+       "p99": 46117.55266958058
+      },
+      "door_to_door_s": {
+       "max": 49511.81673551809,
+       "mean": 26296.06273722678,
+       "n": 202,
+       "p50": 26499.868045173556,
+       "p90": 46019.263543327994,
+       "p95": 47682.122824252,
+       "p99": 49139.78109774602
+      },
+      "denied": 3922,
+      "passenger_km": 4128.823385522191,
+      "load_factor": 0.8333333333333333,
+      "peak_active_runs": 4
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57288,
+        394,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57288,
+        394,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 57706
+      }
+     },
+     "source_wait_total_veh_s": 2958.8576200506423,
+     "peak_on_road": 1256.0,
+     "day_wall_s": 12.72,
+     "day_rss_gib": 0.5975990295410156,
+     "step_wall_s": 2.1,
+     "step_rss_gib": 0.05133819580078125,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "added_capacity": 27,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 2,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.0064080000000000005,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "36",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "80",
+        13,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "230",
+        10,
+        0
+       ],
+       [
+        "41",
+        10,
+        0
+       ]
+      ],
+      "next_service": "original24",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 2,
+     "service": "original24",
+     "population": 102000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 2000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135320,
+     "added_capacity_total": 84,
+     "occupancy": 0.7537688442211056,
+     "jobs": 40000.0,
+     "requested_outward": 60400.0,
+     "completed_outward": 40891.0,
+     "unreachable_outward": 18648.0,
+     "unfinished_outward": 861.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71850,
+       746,
+       0,
+       8977
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 8977,
+      "multimodal_released": 28695,
+      "multimodal_requested": 48204,
+      "multimodal_unreachable": 37505,
+      "requested_supported": [
+       71850,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41693708609271524,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19921.0,
+      25183.0,
+      0.0,
+      15296.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1266.1565417988497,
+       "persons": 2727.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.810410569542,
+       "persons": 35925.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 124.11485135984302,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 27214.787899599247,
+       "persons": 209.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1048.5782692472478,
+       "persons": 1657.0
+      }
+     },
+     "car_outward_mean_s": 642.7599264352235,
+     "car_road_mean_s": 369.04653675405973,
+     "expected_composite_city": [
+      26850.81530294117,
+      27056.73067647059,
+      15561.118247192255
+     ],
+     "realized_completion_probability": 0.6770051631089865,
+     "realized_p1800": 0.6681126121264671,
+     "realized_impedance_jobs": 15551.957078635416,
+     "transit": {
+      "requested": 30238,
+      "completed": 209,
+      "stranded": 861,
+      "unreachable": 28307,
+      "wait_s": {
+       "max": 49554.10090695375,
+       "mean": 25025.79293052921,
+       "n": 209,
+       "p50": 24110.907093371872,
+       "p90": 45920.458106180035,
+       "p95": 47043.9168419883,
+       "p99": 48681.25514747452
+      },
+      "door_to_door_s": {
+       "max": 51876.32429800507,
+       "mean": 27214.78789959921,
+       "n": 209,
+       "p50": 26190.381960140076,
+       "p90": 48553.71721645068,
+       "p95": 49632.78956908871,
+       "p99": 51430.55081308918
+      },
+      "denied": 3791,
+      "passenger_km": 4128.823385522191,
+      "load_factor": 0.8333333333333333,
+      "peak_active_runs": 4
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57480,
+        394,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57480,
+        394,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 57898
+      }
+     },
+     "source_wait_total_veh_s": 2881.390435647745,
+     "peak_on_road": 1271.0,
+     "day_wall_s": 12.83,
+     "day_rss_gib": 0.5971946716308594,
+     "step_wall_s": 2.19,
+     "step_rss_gib": 0.052577972412109375,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 2,
+      "added_capacity": 57,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006362,
+      "top_blocks": [
+       [
+        "64",
+        19,
+        0
+       ],
+       [
+        "20",
+        18,
+        0
+       ],
+       [
+        "146",
+        16,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "230",
+        10,
+        0
+       ]
+      ],
+      "next_service": "original24",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 3,
+     "service": "original24",
+     "population": 103000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 3000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135320,
+     "added_capacity_total": 84,
+     "occupancy": 0.7611587348507242,
+     "jobs": 40000.0,
+     "requested_outward": 60599.0,
+     "completed_outward": 41084.0,
+     "unreachable_outward": 18626.0,
+     "unfinished_outward": 889.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72090,
+       744,
+       0,
+       9132
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 9132,
+      "multimodal_released": 28849,
+      "multimodal_requested": 48364,
+      "multimodal_unreachable": 37454,
+      "requested_supported": [
+       72090,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41611247710358257,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19924.0,
+      25216.0,
+      0.0,
+      15459.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1280.8117357011815,
+       "persons": 2755.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.9788868076031,
+       "persons": 36045.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 128.19680482839317,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 26742.304274779617,
+       "persons": 202.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1045.550857767401,
+       "persons": 1710.0
+      }
+     },
+     "car_outward_mean_s": 642.8221807667609,
+     "car_road_mean_s": 368.74926802928064,
+     "expected_composite_city": [
+      26850.019577669907,
+      27056.359453883495,
+      15559.382845146214
+     ],
+     "realized_completion_probability": 0.6779654736126304,
+     "realized_p1800": 0.6689558047261064,
+     "realized_impedance_jobs": 15560.260975512996,
+     "transit": {
+      "requested": 30278,
+      "completed": 202,
+      "stranded": 889,
+      "unreachable": 28298,
+      "wait_s": {
+       "max": 48774.020708117634,
+       "mean": 24590.549112879264,
+       "n": 202,
+       "p50": 23720.859176675676,
+       "p90": 45374.39559178216,
+       "p95": 47043.9168419883,
+       "p99": 48681.25514747452
+      },
+      "door_to_door_s": {
+       "max": 51430.55081308918,
+       "mean": 26742.304274779628,
+       "n": 202,
+       "p50": 25766.64132329887,
+       "p90": 47637.89628254899,
+       "p95": 49664.92191998426,
+       "p99": 51254.25861652412
+      },
+      "denied": 3876,
+      "passenger_km": 4128.823385522191,
+      "load_factor": 0.8333333333333333,
+      "peak_active_runs": 4
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57672,
+        394,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57672,
+        394,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 58090
+      }
+     },
+     "source_wait_total_veh_s": 2842.0833924094245,
+     "peak_on_road": 1278.0,
+     "day_wall_s": 13.22,
+     "day_rss_gib": 0.5983009338378906,
+     "step_wall_s": 2.12,
+     "step_rss_gib": 0.05316162109375,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "added_capacity": 0,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006346,
+      "top_blocks": [
+       [
+        "64",
+        19,
+        0
+       ],
+       [
+        "20",
+        18,
+        0
+       ],
+       [
+        "146",
+        16,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        15,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "230",
+        10,
+        0
+       ],
+       [
+        "41",
+        10,
+        0
+       ]
+      ],
+      "next_service": "original24",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 4,
+     "service": "original24",
+     "population": 104000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 4000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135350,
+     "added_capacity_total": 114,
+     "occupancy": 0.7683782785371259,
+     "jobs": 40000.0,
+     "requested_outward": 60799.0,
+     "completed_outward": 41143.0,
+     "unreachable_outward": 18762.0,
+     "unfinished_outward": 894.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72330,
+       744,
+       0,
+       9002
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 9002,
+      "multimodal_released": 28868,
+      "multimodal_requested": 48524,
+      "multimodal_unreachable": 37734,
+      "requested_supported": [
+       72330,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.4142831296567378,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19995.0,
+      25188.0,
+      0.0,
+      15616.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1279.984435691609,
+       "persons": 2660.0
+      },
+      "car": {
+       "mean_door_to_door_s": 643.1407960457906,
+       "persons": 36165.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 125.79370778536526,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 26254.075625629586,
+       "persons": 210.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1046.110057323697,
+       "persons": 1736.0
+      }
+     },
+     "car_outward_mean_s": 642.7579883665024,
+     "car_road_mean_s": 369.02845680700693,
+     "expected_composite_city": [
+      26849.20287307693,
+      27055.99144230769,
+      15561.27129220747
+     ],
+     "realized_completion_probability": 0.676700151490921,
+     "realized_p1800": 0.6677041791051392,
+     "realized_impedance_jobs": 15540.260866468534,
+     "transit": {
+      "requested": 30636,
+      "completed": 210,
+      "stranded": 894,
+      "unreachable": 28638,
+      "wait_s": {
+       "max": 48964.7007756926,
+       "mean": 24185.615108831367,
+       "n": 210,
+       "p50": 24114.740650081934,
+       "p90": 43318.253460822016,
+       "p95": 46694.73377666036,
+       "p99": 48594.59265967482
+      },
+      "door_to_door_s": {
+       "max": 51919.50457886697,
+       "mean": 26254.07562562957,
+       "n": 210,
+       "p50": 26054.03925645438,
+       "p90": 45325.12071286989,
+       "p95": 48553.71721645068,
+       "p99": 51254.25861652412
+      },
+      "denied": 3919,
+      "passenger_km": 4128.823385522191,
+      "load_factor": 0.8333333333333333,
+      "peak_active_runs": 4
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57864,
+        394,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57864,
+        394,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 58282
+      }
+     },
+     "source_wait_total_veh_s": 2922.7746149973077,
+     "peak_on_road": 1300.0,
+     "day_wall_s": 13.18,
+     "day_rss_gib": 0.5982208251953125,
+     "step_wall_s": 2.26,
+     "step_rss_gib": 0.05341339111328125,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "added_capacity": 30,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006368,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        19,
+        0
+       ],
+       [
+        "146",
+        16,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        13,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "230",
+        10,
+        0
+       ],
+       [
+        "41",
+        10,
+        0
+       ]
+      ],
+      "next_service": "original24",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 5,
+     "service": "original24",
+     "population": 105000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 5000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135350,
+     "added_capacity_total": 114,
+     "occupancy": 0.7757665312153675,
+     "jobs": 40000.0,
+     "requested_outward": 60999.0,
+     "completed_outward": 41363.0,
+     "unreachable_outward": 18768.0,
+     "unfinished_outward": 868.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72570,
+       744,
+       0,
+       9205
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 9205,
+      "multimodal_released": 29048,
+      "multimodal_requested": 48684,
+      "multimodal_unreachable": 37742,
+      "requested_supported": [
+       72570,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.4146297480286562,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19951.0,
+      25292.0,
+      0.0,
+      15756.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1271.7327910314466,
+       "persons": 2796.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.240520010169,
+       "persons": 36285.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 129.82237005995884,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 26603.65285048493,
+       "persons": 207.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1040.2928211944748,
+       "persons": 1703.0
+      }
+     },
+     "car_outward_mean_s": 642.3050131959637,
+     "car_road_mean_s": 368.476515083648,
+     "expected_composite_city": [
+      26848.406087619045,
+      27055.624354761905,
+      15559.884151253047
+     ],
+     "realized_completion_probability": 0.6780863113095503,
+     "realized_p1800": 0.6696798567139332,
+     "realized_impedance_jobs": 15574.601423019512,
+     "transit": {
+      "requested": 30368,
+      "completed": 207,
+      "stranded": 869,
+      "unreachable": 28424,
+      "wait_s": {
+       "max": 49319.86728828035,
+       "mean": 24431.40337294069,
+       "n": 207,
+       "p50": 23773.2432080978,
+       "p90": 45842.63811011393,
+       "p95": 47640.91044799946,
+       "p99": 48965.96481520295
+      },
+      "door_to_door_s": {
+       "max": 51604.02414451567,
+       "mean": 26603.652850484963,
+       "n": 207,
+       "p50": 25892.940994391407,
+       "p90": 48318.08612421577,
+       "p95": 50249.88274936404,
+       "p99": 51463.94030763618
+      },
+      "denied": 3799,
+      "passenger_km": 4128.823385522191,
+      "load_factor": 0.8333333333333333,
+      "peak_active_runs": 4
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        58056,
+        394,
+        24
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        58056,
+        394,
+        24
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 58474
+      }
+     },
+     "source_wait_total_veh_s": 2888.0579260130226,
+     "peak_on_road": 1310.0,
+     "day_wall_s": 13.24,
+     "day_rss_gib": 0.5979804992675781,
+     "step_wall_s": null,
+     "step_rss_gib": null,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "added_capacity": 0,
+      "eligible_blocks": 218,
+      "offered": 1000
+     }
+    }
+   ],
+   "complete": true
+  },
+  "pB_prior_load": {
+   "config": {
+    "adapter": "full",
+    "bridge_urban": false,
+    "case": "valley_weekday_s7",
+    "increment": 1000,
+    "road_patch": null,
+    "rule": "B",
+    "service": "prior:load",
+    "tie_z": 1.0
+   },
+   "epochs": [
+    {
+     "epoch": 0,
+     "service": "arterial-base",
+     "population": 100000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 0,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135236,
+     "added_capacity_total": 0,
+     "occupancy": 0.7394480759561064,
+     "jobs": 40000.0,
+     "requested_outward": 60000.0,
+     "completed_outward": 53948.0,
+     "unreachable_outward": 5582.0,
+     "unfinished_outward": 470.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71370,
+       746,
+       0,
+       32761
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 32761,
+      "multimodal_released": 41832,
+      "multimodal_requested": 47884,
+      "multimodal_unreachable": 11319,
+      "requested_supported": [
+       71370,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41583333333333333,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20049.0,
+      24950.0,
+      0.0,
+      15001.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1276.1533961164012,
+       "persons": 2714.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.2238493857499,
+       "persons": 35685.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 122.46832713385241,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 9740.915953929009,
+       "persons": 13506.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1047.9520848841107,
+       "persons": 1670.0
+      }
+     },
+     "car_outward_mean_s": 643.1012468185426,
+     "car_road_mean_s": 369.19394827301045,
+     "expected_composite_city": [
+      33615.527493999994,
+      36113.00362,
+      18229.38261719017
+     ],
+     "realized_completion_probability": 0.8991378904538097,
+     "realized_p1800": 0.6943543741863388,
+     "realized_impedance_jobs": 16254.299907105391,
+     "transit": {
+      "requested": 30346,
+      "completed": 23993,
+      "stranded": 3334,
+      "unreachable": 2549,
+      "wait_s": {
+       "max": 49139.029224567494,
+       "mean": 6150.813437778675,
+       "n": 23993,
+       "p50": 2439.2929272694455,
+       "p90": 17832.67537136735,
+       "p95": 26739.037555519462,
+       "p99": 38790.02672481786
+      },
+      "door_to_door_s": {
+       "max": 51579.93871633528,
+       "mean": 7852.282606593954,
+       "n": 23993,
+       "p50": 4167.846830103052,
+       "p90": 19662.562206861563,
+       "p95": 28467.79724086498,
+       "p99": 40553.4459242751
+      },
+      "denied": 224640,
+      "passenger_km": 93482.78412404575,
+      "load_factor": 0.4758335117889302,
+      "peak_active_runs": 18
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57096,
+        394,
+        8040
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57096,
+        394,
+        8040
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 65530
+      }
+     },
+     "source_wait_total_veh_s": 3084.182990932596,
+     "peak_on_road": 1311.0,
+     "day_wall_s": 13.34,
+     "day_rss_gib": 0.5971412658691406,
+     "step_wall_s": 2.12,
+     "step_rss_gib": 0.050632476806640625,
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006346,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        16,
+        0
+       ],
+       [
+        "153",
+        15,
+        0
+       ],
+       [
+        "36",
+        15,
+        0
+       ],
+       [
+        "130",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "230",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-upgrade:1",
+      "transit_plan": [
+       1
+      ]
+     }
+    },
+    {
+     "epoch": 1,
+     "service": "arterial-upgrade:1",
+     "population": 101000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 1000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135263,
+     "added_capacity_total": 27,
+     "occupancy": 0.7466934786305198,
+     "jobs": 40000.0,
+     "requested_outward": 60200.0,
+     "completed_outward": 54449.0,
+     "unreachable_outward": 5751.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71610,
+       746,
+       0,
+       36542
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36542,
+      "multimodal_released": 42293,
+      "multimodal_requested": 48044,
+      "multimodal_unreachable": 11502,
+      "requested_supported": [
+       71610,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.4154651162790698,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20041.0,
+      25011.0,
+      0.0,
+      15148.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1275.8969583850787,
+       "persons": 2763.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.9073300384048,
+       "persons": 35805.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 122.0620259677806,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2329.6005255447194,
+       "persons": 13751.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1046.2371744274897,
+       "persons": 1757.0
+      }
+     },
+     "car_outward_mean_s": 643.0734347046719,
+     "car_road_mean_s": 369.3769403362243,
+     "expected_composite_city": [
+      34619.0838990099,
+      36155.73506930693,
+      18532.250350466442
+     ],
+     "realized_completion_probability": 0.9044741947730219,
+     "realized_p1800": 0.7494440622315355,
+     "realized_impedance_jobs": 17337.495860112074,
+     "transit": {
+      "requested": 29992,
+      "completed": 27502,
+      "stranded": 0,
+      "unreachable": 2490,
+      "wait_s": {
+       "max": 5975.63565409249,
+       "mean": 689.673038401402,
+       "n": 27502,
+       "p50": 392.0308532870913,
+       "p90": 1700.3380116555745,
+       "p95": 2511.0809510678664,
+       "p99": 3864.280707939848
+      },
+      "door_to_door_s": {
+       "max": 8933.82425464302,
+       "mean": 2282.6923026583822,
+       "n": 27502,
+       "p50": 2103.2938423697706,
+       "p90": 3578.7602640252226,
+       "p95": 4308.532923859559,
+       "p99": 5654.271751870663
+      },
+      "denied": 22841,
+      "passenger_km": 97852.03962124049,
+      "load_factor": 0.33060071008511965,
+      "peak_active_runs": 27
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57288,
+        394,
+        11984
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57288,
+        394,
+        11984
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 69666
+      }
+     },
+     "source_wait_total_veh_s": 3063.262443411454,
+     "peak_on_road": 1289.0,
+     "day_wall_s": 13.26,
+     "day_rss_gib": 0.5979652404785156,
+     "step_wall_s": 2.05,
+     "step_rss_gib": 0.0514373779296875,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "added_capacity": 27,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 2,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006334,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        16,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "141",
+        11,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-upgrade:1",
+      "transit_plan": [
+       1
+      ]
+     }
+    },
+    {
+     "epoch": 2,
+     "service": "arterial-upgrade:1",
+     "population": 102000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 2000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135320,
+     "added_capacity_total": 84,
+     "occupancy": 0.7537688442211056,
+     "jobs": 40000.0,
+     "requested_outward": 60399.0,
+     "completed_outward": 54679.0,
+     "unreachable_outward": 5720.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71850,
+       744,
+       0,
+       36764
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36764,
+      "multimodal_released": 42484,
+      "multimodal_requested": 48204,
+      "multimodal_unreachable": 11440,
+      "requested_supported": [
+       71850,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.4168115366148446,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19951.0,
+      25175.0,
+      0.0,
+      15273.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1268.6702078285714,
+       "persons": 2795.0
+      },
+      "car": {
+       "mean_door_to_door_s": 643.8014421312841,
+       "persons": 35925.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 123.5223275980379,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2352.951403621752,
+       "persons": 13892.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1033.4849284180864,
+       "persons": 1695.0
+      }
+     },
+     "car_outward_mean_s": 643.4718156107458,
+     "car_road_mean_s": 369.4683980068346,
+     "expected_composite_city": [
+      34615.78044999999,
+      36155.07997058824,
+      18522.58898579934
+     ],
+     "realized_completion_probability": 0.9053001894671229,
+     "realized_p1800": 0.7483795748107712,
+     "realized_impedance_jobs": 17308.587561781227,
+     "transit": {
+      "requested": 30210,
+      "completed": 27784,
+      "stranded": 0,
+      "unreachable": 2426,
+      "wait_s": {
+       "max": 6125.660777102581,
+       "mean": 692.9824583210711,
+       "n": 27784,
+       "p50": 403.95586088226264,
+       "p90": 1684.407679622287,
+       "p95": 2467.920446606244,
+       "p99": 3769.925863025179
+      },
+      "door_to_door_s": {
+       "max": 7940.065088368996,
+       "mean": 2288.1060867073547,
+       "n": 27784,
+       "p50": 2112.840093899231,
+       "p90": 3590.984986746844,
+       "p95": 4261.908159173996,
+       "p99": 5555.837192330284
+      },
+      "denied": 23242,
+      "passenger_km": 99317.17207231508,
+      "load_factor": 0.3355507737789261,
+      "peak_active_runs": 26
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57480,
+        394,
+        11984
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57480,
+        394,
+        11984
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 69858
+      }
+     },
+     "source_wait_total_veh_s": 3070.4488037888264,
+     "peak_on_road": 1278.0,
+     "day_wall_s": 13.16,
+     "day_rss_gib": 0.5981178283691406,
+     "step_wall_s": 2.16,
+     "step_rss_gib": 0.052623748779296875,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 2,
+      "added_capacity": 57,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006342,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        19,
+        0
+       ],
+       [
+        "146",
+        16,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-upgrade:1",
+      "transit_plan": [
+       1
+      ]
+     }
+    },
+    {
+     "epoch": 3,
+     "service": "arterial-upgrade:1",
+     "population": 103000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 3000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135320,
+     "added_capacity_total": 84,
+     "occupancy": 0.7611587348507242,
+     "jobs": 40000.0,
+     "requested_outward": 60599.0,
+     "completed_outward": 54795.0,
+     "unreachable_outward": 5804.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72090,
+       744,
+       0,
+       36756
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36756,
+      "multimodal_released": 42560,
+      "multimodal_requested": 48364,
+      "multimodal_unreachable": 11608,
+      "requested_supported": [
+       72090,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.4154193963596759,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19975.0,
+      25174.0,
+      0.0,
+      15450.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1275.306308964823,
+       "persons": 2736.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.4239142010787,
+       "persons": 36045.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 127.12313105251195,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2370.6308368804994,
+       "persons": 13913.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1047.9758120445226,
+       "persons": 1729.0
+      }
+     },
+     "car_outward_mean_s": 642.1876525298094,
+     "car_road_mean_s": 368.84597046949324,
+     "expected_composite_city": [
+      34612.468160679615,
+      36154.350652912624,
+      18519.778553103908
+     ],
+     "realized_completion_probability": 0.9042217462064849,
+     "realized_p1800": 0.7473334826854124,
+     "realized_impedance_jobs": 17294.68467529881,
+     "transit": {
+      "requested": 30308,
+      "completed": 27826,
+      "stranded": 0,
+      "unreachable": 2482,
+      "wait_s": {
+       "max": 6075.688294263746,
+       "mean": 714.531506968139,
+       "n": 27826,
+       "p50": 420.92659007670227,
+       "p90": 1741.4126751260046,
+       "p95": 2505.205526841444,
+       "p99": 3921.249945087209
+      },
+      "door_to_door_s": {
+       "max": 7734.247039894246,
+       "mean": 2309.0826425479545,
+       "n": 27826,
+       "p50": 2131.598092895423,
+       "p90": 3636.114494150461,
+       "p95": 4312.178865458758,
+       "p99": 5705.896231920866
+      },
+      "denied": 24420,
+      "passenger_km": 99085.71198474709,
+      "load_factor": 0.33476876790963067,
+      "peak_active_runs": 27
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57672,
+        394,
+        11984
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57672,
+        394,
+        11984
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 70050
+      }
+     },
+     "source_wait_total_veh_s": 3135.449096000851,
+     "peak_on_road": 1322.0,
+     "day_wall_s": 13.71,
+     "day_rss_gib": 0.5973854064941406,
+     "step_wall_s": 2.12,
+     "step_rss_gib": 0.05313873291015625,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "added_capacity": 0,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006316,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        16,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-upgrade:1",
+      "transit_plan": [
+       1
+      ]
+     }
+    },
+    {
+     "epoch": 4,
+     "service": "arterial-upgrade:1",
+     "population": 104000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 4000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135350,
+     "added_capacity_total": 114,
+     "occupancy": 0.7683782785371259,
+     "jobs": 40000.0,
+     "requested_outward": 60799.0,
+     "completed_outward": 54975.0,
+     "unreachable_outward": 5824.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72330,
+       744,
+       0,
+       36876
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36876,
+      "multimodal_released": 42700,
+      "multimodal_requested": 48524,
+      "multimodal_unreachable": 11648,
+      "requested_supported": [
+       72330,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41304955673613053,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20084.0,
+      25113.0,
+      0.0,
+      15602.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1273.3819560538539,
+       "persons": 2733.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.9672715404097,
+       "persons": 36165.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 125.43665665881873,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2394.4245023089848,
+       "persons": 13971.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1039.4220632934037,
+       "persons": 1734.0
+      }
+     },
+     "car_outward_mean_s": 643.1305322398645,
+     "car_road_mean_s": 369.19796667047507,
+     "expected_composite_city": [
+      34609.043984615375,
+      36153.62334615384,
+      18522.86543958192
+     ],
+     "realized_completion_probability": 0.9042092305741506,
+     "realized_p1800": 0.7442199552524342,
+     "realized_impedance_jobs": 17262.396383875428,
+     "transit": {
+      "requested": 30408,
+      "completed": 27942,
+      "stranded": 0,
+      "unreachable": 2466,
+      "wait_s": {
+       "max": 6133.02603163079,
+       "mean": 734.5608685155855,
+       "n": 27942,
+       "p50": 406.35362817932037,
+       "p90": 1884.7333394119123,
+       "p95": 2630.612071082036,
+       "p99": 3978.5521398934034
+      },
+      "door_to_door_s": {
+       "max": 7993.792479857984,
+       "mean": 2332.511893603202,
+       "n": 27942,
+       "p50": 2141.1177869520398,
+       "p90": 3711.972309155004,
+       "p95": 4432.231742639822,
+       "p99": 5726.173189004883
+      },
+      "denied": 26294,
+      "passenger_km": 100122.19650132624,
+      "load_factor": 0.3382706112896936,
+      "peak_active_runs": 26
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57864,
+        394,
+        11984
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57864,
+        394,
+        11984
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 70242
+      }
+     },
+     "source_wait_total_veh_s": 3087.7318651236046,
+     "peak_on_road": 1292.0,
+     "day_wall_s": 13.36,
+     "day_rss_gib": 0.5975494384765625,
+     "step_wall_s": 2.09,
+     "step_rss_gib": 0.053562164306640625,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "added_capacity": 30,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006358,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        19,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-upgrade:1",
+      "transit_plan": [
+       1
+      ]
+     }
+    },
+    {
+     "epoch": 5,
+     "service": "arterial-upgrade:1",
+     "population": 105000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 5000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135350,
+     "added_capacity_total": 114,
+     "occupancy": 0.7757665312153675,
+     "jobs": 40000.0,
+     "requested_outward": 60999.0,
+     "completed_outward": 55168.0,
+     "unreachable_outward": 5831.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72570,
+       744,
+       0,
+       37022
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 37022,
+      "multimodal_released": 42853,
+      "multimodal_requested": 48684,
+      "multimodal_unreachable": 11662,
+      "requested_supported": [
+       72570,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41385924359415727,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20027.0,
+      25245.0,
+      0.0,
+      15727.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1271.8762518356505,
+       "persons": 2753.0
+      },
+      "car": {
+       "mean_door_to_door_s": 643.3092330099753,
+       "persons": 36285.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 125.91874950100912,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2383.324038665829,
+       "persons": 14071.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1035.909530403707,
+       "persons": 1687.0
+      }
+     },
+     "car_outward_mean_s": 642.6974783728448,
+     "car_road_mean_s": 369.1613330911841,
+     "expected_composite_city": [
+      34605.63024095237,
+      36152.95852857143,
+      18521.396566401934
+     ],
+     "realized_completion_probability": 0.9044104234002813,
+     "realized_p1800": 0.7464044091047929,
+     "realized_impedance_jobs": 17282.782843190762,
+     "transit": {
+      "requested": 30640,
+      "completed": 28142,
+      "stranded": 0,
+      "unreachable": 2498,
+      "wait_s": {
+       "max": 6302.007995287051,
+       "mean": 743.3647999195294,
+       "n": 28142,
+       "p50": 418.6270551542111,
+       "p90": 1874.937292910181,
+       "p95": 2677.688205814731,
+       "p99": 4042.1454030014575
+      },
+      "door_to_door_s": {
+       "max": 8449.9332116277,
+       "mean": 2338.118304336046,
+       "n": 28142,
+       "p50": 2131.092096817454,
+       "p90": 3736.539664118325,
+       "p95": 4508.717413504855,
+       "p99": 5865.086204353516
+      },
+      "denied": 26601,
+      "passenger_km": 100571.3966338917,
+      "load_factor": 0.3397882687996576,
+      "peak_active_runs": 27
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        58056,
+        394,
+        11984
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        58056,
+        394,
+        11984
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 70434
+      }
+     },
+     "source_wait_total_veh_s": 2954.5421176186505,
+     "peak_on_road": 1303.0,
+     "day_wall_s": 13.79,
+     "day_rss_gib": 0.5969963073730469,
+     "step_wall_s": null,
+     "step_rss_gib": null,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "added_capacity": 0,
+      "eligible_blocks": 218,
+      "offered": 1000
+     }
+    }
+   ],
+   "complete": true
+  },
+  "pB_ah_bridge": {
+   "config": {
+    "adapter": "full",
+    "bridge_urban": true,
+    "case": "valley_weekday_s7",
+    "increment": 1000,
+    "road_patch": null,
+    "rule": "B",
+    "service": "arterial-high",
+    "tie_z": 1.0
+   },
+   "epochs": [
+    {
+     "epoch": 0,
+     "service": "arterial-high",
+     "population": 100000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 0,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135236,
+     "added_capacity_total": 0,
+     "occupancy": 0.7394480759561064,
+     "jobs": 40000.0,
+     "requested_outward": 60000.0,
+     "completed_outward": 58803.0,
+     "unreachable_outward": 1197.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71370,
+       746,
+       0,
+       45490
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 45490,
+      "multimodal_released": 46687,
+      "multimodal_requested": 47884,
+      "multimodal_unreachable": 2394,
+      "requested_supported": [
+       71370,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41583333333333333,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20049.0,
+      24950.0,
+      0.0,
+      15001.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1423.3758920604091,
+       "persons": 6174.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.2843034088162,
+       "persons": 35685.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 122.46832713385241,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2257.684474602134,
+       "persons": 13976.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1643.824854344923,
+       "persons": 2595.0
+      }
+     },
+     "car_outward_mean_s": 643.1624612909612,
+     "car_road_mean_s": 369.2834549445683,
+     "expected_composite_city": [
+      36711.77280149998,
+      38888.072969999994,
+      19376.351943523783
+     ],
+     "realized_completion_probability": 0.9800563313016949,
+     "realized_p1800": 0.8045239029219713,
+     "realized_impedance_jobs": 18209.053390698253,
+     "transit": {
+      "requested": 30346,
+      "completed": 27952,
+      "stranded": 0,
+      "unreachable": 2394,
+      "wait_s": {
+       "max": 6031.662546568459,
+       "mean": 642.8655679628032,
+       "n": 27952,
+       "p50": 366.9424198869747,
+       "p90": 1548.837791489379,
+       "p95": 2372.402832860651,
+       "p99": 3754.8271878737432
+      },
+      "door_to_door_s": {
+       "max": 7884.0814883833955,
+       "mean": 2202.483522055778,
+       "n": 27952,
+       "p50": 2032.7401182822214,
+       "p90": 3422.108919646882,
+       "p95": 4124.84900493874,
+       "p99": 5509.801858591534
+      },
+      "denied": 23301,
+      "passenger_km": 98993.09655480881,
+      "load_factor": 0.25007445473438633,
+      "peak_active_runs": 32
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57096,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57096,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 73690
+      }
+     },
+     "source_wait_total_veh_s": 3203.210341073494,
+     "peak_on_road": 1318.0,
+     "day_wall_s": 14.04,
+     "day_rss_gib": 0.5975456237792969,
+     "step_wall_s": 2.11,
+     "step_rss_gib": 0.050136566162109375,
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006354,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "36",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 1,
+     "service": "arterial-high",
+     "population": 101000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 1000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135263,
+     "added_capacity_total": 27,
+     "occupancy": 0.7466934786305198,
+     "jobs": 40000.0,
+     "requested_outward": 60200.0,
+     "completed_outward": 58964.0,
+     "unreachable_outward": 1236.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71610,
+       746,
+       0,
+       45572
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 45572,
+      "multimodal_released": 46808,
+      "multimodal_requested": 48044,
+      "multimodal_unreachable": 2472,
+      "requested_supported": [
+       71610,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41501661129568107,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20077.0,
+      24984.0,
+      0.0,
+      15139.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1432.4779165719026,
+       "persons": 6265.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.8483604237122,
+       "persons": 35805.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 123.19636695958411,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2245.8663197963233,
+       "persons": 13862.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1659.480113989135,
+       "persons": 2659.0
+      }
+     },
+     "car_outward_mean_s": 643.2617751028945,
+     "car_road_mean_s": 369.68547902864225,
+     "expected_composite_city": [
+      36707.8972678218,
+      38887.19978415842,
+      19363.205893553568
+     ],
+     "realized_completion_probability": 0.9794754691923051,
+     "realized_p1800": 0.8039814388868718,
+     "realized_impedance_jobs": 18200.470179098418,
+     "transit": {
+      "requested": 30196,
+      "completed": 27724,
+      "stranded": 0,
+      "unreachable": 2472,
+      "wait_s": {
+       "max": 5605.84827735139,
+       "mean": 631.0042921503206,
+       "n": 27724,
+       "p50": 359.2460551702243,
+       "p90": 1554.4709041515962,
+       "p95": 2284.5595437414304,
+       "p99": 3738.4767068957444
+      },
+      "door_to_door_s": {
+       "max": 7884.548784297629,
+       "mean": 2187.9607083369974,
+       "n": 27724,
+       "p50": 2022.4722017648382,
+       "p90": 3415.6230867123377,
+       "p95": 4084.8879038010928,
+       "p99": 5452.161382593105
+      },
+      "denied": 21647,
+      "passenger_km": 97963.56767219832,
+      "load_factor": 0.24747367869128542,
+      "peak_active_runs": 33
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57288,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57288,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 73882
+      }
+     },
+     "source_wait_total_veh_s": 3140.0556409109595,
+     "peak_on_road": 1299.0,
+     "day_wall_s": 13.85,
+     "day_rss_gib": 0.5979156494140625,
+     "step_wall_s": 2.19,
+     "step_rss_gib": 0.05150604248046875,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "added_capacity": 27,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 2,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006334,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 2,
+     "service": "arterial-high",
+     "population": 102000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 2000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135320,
+     "added_capacity_total": 84,
+     "occupancy": 0.7537688442211056,
+     "jobs": 40000.0,
+     "requested_outward": 60399.0,
+     "completed_outward": 59207.0,
+     "unreachable_outward": 1192.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71850,
+       744,
+       0,
+       45820
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 45820,
+      "multimodal_released": 47012,
+      "multimodal_requested": 48204,
+      "multimodal_unreachable": 2384,
+      "requested_supported": [
+       71850,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.4171592244904717,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19888.0,
+      25196.0,
+      0.0,
+      15315.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1429.2124481631363,
+       "persons": 6207.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.8603275936393,
+       "persons": 35925.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 123.68960124829283,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2262.11170881913,
+       "persons": 14043.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1641.0202788059194,
+       "persons": 2660.0
+      }
+     },
+     "car_outward_mean_s": 642.4045377199473,
+     "car_road_mean_s": 368.7957710404858,
+     "expected_composite_city": [
+      36704.119614215684,
+      38886.335871078445,
+      19364.866514054727
+     ],
+     "realized_completion_probability": 0.9802558670476016,
+     "realized_p1800": 0.8039113021230662,
+     "realized_impedance_jobs": 18197.6545915165,
+     "transit": {
+      "requested": 30470,
+      "completed": 28086,
+      "stranded": 0,
+      "unreachable": 2384,
+      "wait_s": {
+       "max": 6222.007867848464,
+       "mean": 648.5040577868695,
+       "n": 28086,
+       "p50": 360.3671594867337,
+       "p90": 1698.2630612988178,
+       "p95": 2383.0912431651595,
+       "p99": 3815.0245320261492
+      },
+      "door_to_door_s": {
+       "max": 8114.2816712745625,
+       "mean": 2206.0374473182746,
+       "n": 28086,
+       "p50": 2033.0046777083917,
+       "p90": 3457.096920214717,
+       "p95": 4163.2245600685055,
+       "p99": 5586.065208382141
+      },
+      "denied": 22690,
+      "passenger_km": 99245.77359350063,
+      "load_factor": 0.25071276260507475,
+      "peak_active_runs": 32
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57480,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57480,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74074
+      }
+     },
+     "source_wait_total_veh_s": 2962.9060599018667,
+     "peak_on_road": 1312.0,
+     "day_wall_s": 14.07,
+     "day_rss_gib": 0.5977745056152344,
+     "step_wall_s": 2.12,
+     "step_rss_gib": 0.052700042724609375,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 2,
+      "added_capacity": 57,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006296,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        16,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 3,
+     "service": "arterial-high",
+     "population": 103000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 3000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135320,
+     "added_capacity_total": 84,
+     "occupancy": 0.7611587348507242,
+     "jobs": 40000.0,
+     "requested_outward": 60599.0,
+     "completed_outward": 59399.0,
+     "unreachable_outward": 1200.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72090,
+       744,
+       0,
+       45964
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 45964,
+      "multimodal_released": 47164,
+      "multimodal_requested": 48364,
+      "multimodal_unreachable": 2400,
+      "requested_supported": [
+       72090,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.4146273040809254,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20018.0,
+      25126.0,
+      0.0,
+      15455.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1429.0795285072072,
+       "persons": 6341.0
+      },
+      "car": {
+       "mean_door_to_door_s": 643.4548603823745,
+       "persons": 36045.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 127.46383253523408,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2250.7819123307204,
+       "persons": 13939.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1681.8988963470838,
+       "persons": 2702.0
+      }
+     },
+     "car_outward_mean_s": 643.4157911688022,
+     "car_road_mean_s": 370.05133467949304,
+     "expected_composite_city": [
+      36700.4500708738,
+      38885.58564951455,
+      19356.95141535077
+     ],
+     "realized_completion_probability": 0.9801935650658956,
+     "realized_p1800": 0.8030137507106764,
+     "realized_impedance_jobs": 18191.84987252457,
+     "transit": {
+      "requested": 30278,
+      "completed": 27878,
+      "stranded": 0,
+      "unreachable": 2400,
+      "wait_s": {
+       "max": 5835.849751039343,
+       "mean": 629.1224816691612,
+       "n": 27878,
+       "p50": 356.19299533198136,
+       "p90": 1541.516001558277,
+       "p95": 2354.7013156873763,
+       "p99": 3899.2205259214315
+      },
+      "door_to_door_s": {
+       "max": 7519.800899838192,
+       "mean": 2188.559044419706,
+       "n": 27878,
+       "p50": 2022.87514766831,
+       "p90": 3396.998250175544,
+       "p95": 4118.473361480865,
+       "p99": 5639.767599172621
+      },
+      "denied": 21079,
+      "passenger_km": 98545.34774873065,
+      "load_factor": 0.24894336032038367,
+      "peak_active_runs": 33
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57672,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57672,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74266
+      }
+     },
+     "source_wait_total_veh_s": 3083.5743927595577,
+     "peak_on_road": 1319.0,
+     "day_wall_s": 14.1,
+     "day_rss_gib": 0.5979728698730469,
+     "step_wall_s": 2.25,
+     "step_rss_gib": 0.053501129150390625,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "added_capacity": 0,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006364,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        13,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "230",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 4,
+     "service": "arterial-high",
+     "population": 104000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 4000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135350,
+     "added_capacity_total": 114,
+     "occupancy": 0.7683782785371259,
+     "jobs": 40000.0,
+     "requested_outward": 60799.0,
+     "completed_outward": 59586.0,
+     "unreachable_outward": 1213.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72330,
+       744,
+       0,
+       46098
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 46098,
+      "multimodal_released": 47311,
+      "multimodal_requested": 48524,
+      "multimodal_unreachable": 2426,
+      "requested_supported": [
+       72330,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41344430007072486,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20059.0,
+      25137.0,
+      0.0,
+      15603.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1426.5255964893827,
+       "persons": 6379.0
+      },
+      "car": {
+       "mean_door_to_door_s": 642.3948491215577,
+       "persons": 36165.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 125.49092864089438,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2277.5596985171615,
+       "persons": 13923.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1684.4526053953377,
+       "persons": 2747.0
+      }
+     },
+     "car_outward_mean_s": 642.3944995411304,
+     "car_road_mean_s": 369.407408193438,
+     "expected_composite_city": [
+      36696.61056923076,
+      38884.69855913464,
+      19358.427531998404
+     ],
+     "realized_completion_probability": 0.9800522278198679,
+     "realized_p1800": 0.8028984135278574,
+     "realized_impedance_jobs": 18188.20377354824,
+     "transit": {
+      "requested": 30272,
+      "completed": 27846,
+      "stranded": 0,
+      "unreachable": 2426,
+      "wait_s": {
+       "max": 7268.173245236609,
+       "mean": 643.7581646688205,
+       "n": 27846,
+       "p50": 358.2455628491589,
+       "p90": 1604.189050879002,
+       "p95": 2361.221601844969,
+       "p99": 3912.3103812625814
+      },
+      "door_to_door_s": {
+       "max": 9125.111004082515,
+       "mean": 2206.3942456786153,
+       "n": 27846,
+       "p50": 2035.7157678128715,
+       "p90": 3440.1787186474394,
+       "p95": 4135.007546836063,
+       "p99": 5637.29510643844
+      },
+      "denied": 22095,
+      "passenger_km": 99068.77112277181,
+      "load_factor": 0.25026562237111266,
+      "peak_active_runs": 32
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57864,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57864,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74458
+      }
+     },
+     "source_wait_total_veh_s": 3112.8760770862223,
+     "peak_on_road": 1291.0,
+     "day_wall_s": 14.36,
+     "day_rss_gib": 0.5969810485839844,
+     "step_wall_s": 2.22,
+     "step_rss_gib": 0.053638458251953125,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "added_capacity": 30,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006348,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        19,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 5,
+     "service": "arterial-high",
+     "population": 105000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 5000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135350,
+     "added_capacity_total": 114,
+     "occupancy": 0.7757665312153675,
+     "jobs": 40000.0,
+     "requested_outward": 60999.0,
+     "completed_outward": 59796.0,
+     "unreachable_outward": 1203.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72570,
+       744,
+       0,
+       46278
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 46278,
+      "multimodal_released": 47481,
+      "multimodal_requested": 48684,
+      "multimodal_unreachable": 2406,
+      "requested_supported": [
+       72570,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.4146461417400285,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19965.0,
+      25293.0,
+      0.0,
+      15741.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1423.090261225503,
+       "persons": 6308.0
+      },
+      "car": {
+       "mean_door_to_door_s": 643.7964123768693,
+       "persons": 36285.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 126.85847293700473,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2274.1137879080875,
+       "persons": 14132.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1664.4458630485422,
+       "persons": 2699.0
+      }
+     },
+     "car_outward_mean_s": 643.2274829721546,
+     "car_road_mean_s": 369.42179587592625,
+     "expected_composite_city": [
+      36692.91480142855,
+      38883.904180476195,
+      19355.745571769025
+     ],
+     "realized_completion_probability": 0.9802943115144157,
+     "realized_p1800": 0.8023307573074773,
+     "realized_impedance_jobs": 18175.39280789708,
+     "transit": {
+      "requested": 30670,
+      "completed": 28264,
+      "stranded": 0,
+      "unreachable": 2406,
+      "wait_s": {
+       "max": 5766.929566831022,
+       "mean": 658.6562488055481,
+       "n": 28264,
+       "p50": 367.99799805392104,
+       "p90": 1709.0220392287956,
+       "p95": 2412.962447964812,
+       "p99": 3850.556942817675
+      },
+      "door_to_door_s": {
+       "max": 8448.142417852374,
+       "mean": 2218.3924367520667,
+       "n": 28264,
+       "p50": 2042.1993166091488,
+       "p90": 3484.9404087904986,
+       "p95": 4228.2322733534165,
+       "p99": 5706.415241102979
+      },
+      "denied": 23049,
+      "passenger_km": 100135.5576262733,
+      "load_factor": 0.252960517898837,
+      "peak_active_runs": 33
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        58056,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        58056,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74650
+      }
+     },
+     "source_wait_total_veh_s": 3062.758274589497,
+     "peak_on_road": 1314.0,
+     "day_wall_s": 14.61,
+     "day_rss_gib": 0.5975685119628906,
+     "step_wall_s": null,
+     "step_rss_gib": null,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "added_capacity": 0,
+      "eligible_blocks": 218,
+      "offered": 1000
+     }
+    }
+   ],
+   "complete": true
+  },
+  "pB_ah_thru10": {
+   "config": {
+    "adapter": "full",
+    "bridge_urban": false,
+    "case": "valley_weekday_s7",
+    "increment": 1000,
+    "road_patch": [
+     "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.dt5.json",
+     "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10.dt5.json"
+    ],
+    "rule": "B",
+    "service": "arterial-high",
+    "tie_z": 1.0
+   },
+   "epochs": [
+    {
+     "epoch": 0,
+     "service": "arterial-high",
+     "population": 100000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 0,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135236,
+     "added_capacity_total": 0,
+     "occupancy": 0.7394480759561064,
+     "jobs": 40000.0,
+     "requested_outward": 60000.0,
+     "completed_outward": 54418.0,
+     "unreachable_outward": 5582.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71370,
+       746,
+       0,
+       36720
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36720,
+      "multimodal_released": 42302,
+      "multimodal_requested": 47884,
+      "multimodal_unreachable": 11164,
+      "requested_supported": [
+       71370,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41583333333333333,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20049.0,
+      24950.0,
+      0.0,
+      15001.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1276.1533961164012,
+       "persons": 2714.0
+      },
+      "car": {
+       "mean_door_to_door_s": 687.9847706795267,
+       "persons": 35685.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 122.46832713385241,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2320.5027795212736,
+       "persons": 13976.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1047.9520848841107,
+       "persons": 1670.0
+      }
+     },
+     "car_outward_mean_s": 689.0377414580277,
+     "car_road_mean_s": 392.2127501757203,
+     "expected_composite_city": [
+      34768.4464515,
+      36170.4467475,
+      18060.754643831737
+     ],
+     "realized_completion_probability": 0.906970335139769,
+     "realized_p1800": 0.7527523956427119,
+     "realized_impedance_jobs": 16960.986511736937,
+     "transit": {
+      "requested": 30346,
+      "completed": 27952,
+      "stranded": 0,
+      "unreachable": 2394,
+      "wait_s": {
+       "max": 6056.662546568459,
+       "mean": 660.2099478366029,
+       "n": 27952,
+       "p50": 374.3503426185671,
+       "p90": 1627.8301346999651,
+       "p95": 2410.9549138414804,
+       "p99": 3901.6962009749914
+      },
+      "door_to_door_s": {
+       "max": 7913.0814883833955,
+       "mean": 2237.1011183886885,
+       "n": 27952,
+       "p50": 2063.850919236851,
+       "p90": 3506.5557508794955,
+       "p95": 4201.692935764091,
+       "p99": 5642.574886109469
+      },
+      "denied": 24295,
+      "passenger_km": 99115.27761988025,
+      "load_factor": 0.2503831061887803,
+      "peak_active_runs": 35
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57096,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57096,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 73690
+      }
+     },
+     "source_wait_total_veh_s": 3840.0078405639383,
+     "peak_on_road": 1538.0,
+     "day_wall_s": 15.21,
+     "day_rss_gib": 0.597991943359375,
+     "step_wall_s": 2.2,
+     "step_rss_gib": 0.05062103271484375,
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006326,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "64",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "36",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "141",
+        11,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 1,
+     "service": "arterial-high",
+     "population": 101000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 1000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135263,
+     "added_capacity_total": 27,
+     "occupancy": 0.7466934786305198,
+     "jobs": 40000.0,
+     "requested_outward": 60200.0,
+     "completed_outward": 54463.0,
+     "unreachable_outward": 5737.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71610,
+       746,
+       0,
+       36570
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36570,
+      "multimodal_released": 42307,
+      "multimodal_requested": 48044,
+      "multimodal_unreachable": 11474,
+      "requested_supported": [
+       71610,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.4177076411960133,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19916.0,
+      25146.0,
+      0.0,
+      15138.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1279.5637826438026,
+       "persons": 2726.0
+      },
+      "car": {
+       "mean_door_to_door_s": 686.7111822505921,
+       "persons": 35805.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 122.90304866175182,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2285.224537050426,
+       "persons": 13814.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1030.7496512131172,
+       "persons": 1745.0
+      }
+     },
+     "car_outward_mean_s": 687.1704610434163,
+     "car_road_mean_s": 391.6547448116298,
+     "expected_composite_city": [
+      34766.042975742566,
+      36170.1135940594,
+      18049.46185474113
+     ],
+     "realized_completion_probability": 0.9047005411374047,
+     "realized_p1800": 0.7516352644684452,
+     "realized_impedance_jobs": 16982.78117269382,
+     "transit": {
+      "requested": 30038,
+      "completed": 27628,
+      "stranded": 0,
+      "unreachable": 2410,
+      "wait_s": {
+       "max": 6063.169931273595,
+       "mean": 643.3906553452508,
+       "n": 27628,
+       "p50": 370.3919998458696,
+       "p90": 1526.382662312215,
+       "p95": 2218.0660906944395,
+       "p99": 3759.344945103854
+      },
+      "door_to_door_s": {
+       "max": 8006.809702879596,
+       "mean": 2213.750041128001,
+       "n": 27628,
+       "p50": 2051.8472071138385,
+       "p90": 3436.9027782728153,
+       "p95": 4079.1517895232173,
+       "p99": 5487.481401491212
+      },
+      "denied": 22203,
+      "passenger_km": 97865.68572522713,
+      "load_factor": 0.24722641120123767,
+      "peak_active_runs": 34
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57288,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57288,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 73882
+      }
+     },
+     "source_wait_total_veh_s": 3653.3176710743473,
+     "peak_on_road": 1522.0,
+     "day_wall_s": 14.98,
+     "day_rss_gib": 0.5974273681640625,
+     "step_wall_s": 2.44,
+     "step_rss_gib": 0.051143646240234375,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "added_capacity": 27,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 2,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006382,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        15,
+        0
+       ],
+       [
+        "36",
+        15,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 2,
+     "service": "arterial-high",
+     "population": 102000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 2000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135320,
+     "added_capacity_total": 84,
+     "occupancy": 0.7537688442211056,
+     "jobs": 40000.0,
+     "requested_outward": 60399.0,
+     "completed_outward": 54612.0,
+     "unreachable_outward": 5787.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71850,
+       744,
+       0,
+       36630
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36630,
+      "multimodal_released": 42417,
+      "multimodal_requested": 48204,
+      "multimodal_unreachable": 11574,
+      "requested_supported": [
+       71850,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41750691236609877,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19856.0,
+      25217.0,
+      0.0,
+      15326.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1272.4561333349882,
+       "persons": 2689.0
+      },
+      "car": {
+       "mean_door_to_door_s": 688.2649644204278,
+       "persons": 35925.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 123.81338829513078,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2299.166773736293,
+       "persons": 13942.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1048.4599431462436,
+       "persons": 1684.0
+      }
+     },
+     "car_outward_mean_s": 688.0653573680245,
+     "car_road_mean_s": 391.6177533739106,
+     "expected_composite_city": [
+      34763.62517941175,
+      36169.79569362745,
+      18026.235696324446
+     ],
+     "realized_completion_probability": 0.9041872916093391,
+     "realized_p1800": 0.7507724529039254,
+     "realized_impedance_jobs": 16935.828389005335,
+     "transit": {
+      "requested": 30436,
+      "completed": 27884,
+      "stranded": 0,
+      "unreachable": 2552,
+      "wait_s": {
+       "max": 6445.849751039343,
+       "mean": 644.1635491355481,
+       "n": 27884,
+       "p50": 363.50570719254756,
+       "p90": 1622.1146564651208,
+       "p95": 2325.893041339783,
+       "p99": 3723.0520002303674
+      },
+      "door_to_door_s": {
+       "max": 7463.878754902602,
+       "mean": 2217.0343379131746,
+       "n": 27884,
+       "p50": 2049.521309726908,
+       "p90": 3506.7835076586343,
+       "p95": 4134.1422501083725,
+       "p99": 5513.580674730001
+      },
+      "denied": 22366,
+      "passenger_km": 98513.68970862594,
+      "load_factor": 0.2488633863889413,
+      "peak_active_runs": 34
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57480,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57480,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74074
+      }
+     },
+     "source_wait_total_veh_s": 3716.2476559532815,
+     "peak_on_road": 1532.0,
+     "day_wall_s": 15.07,
+     "day_rss_gib": 0.5977363586425781,
+     "step_wall_s": 2.13,
+     "step_rss_gib": 0.0524139404296875,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 2,
+      "added_capacity": 57,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.00635,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "141",
+        11,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 3,
+     "service": "arterial-high",
+     "population": 103000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 3000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135320,
+     "added_capacity_total": 84,
+     "occupancy": 0.7611587348507242,
+     "jobs": 40000.0,
+     "requested_outward": 60599.0,
+     "completed_outward": 54783.0,
+     "unreachable_outward": 5816.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72090,
+       744,
+       0,
+       36732
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36732,
+      "multimodal_released": 42548,
+      "multimodal_requested": 48364,
+      "multimodal_unreachable": 11632,
+      "requested_supported": [
+       72090,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.4146933117708213,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19993.0,
+      25130.0,
+      0.0,
+      15476.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1281.9069103879922,
+       "persons": 2761.0
+      },
+      "car": {
+       "mean_door_to_door_s": 688.9105061587007,
+       "persons": 36045.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 125.86427388171963,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2300.801771106314,
+       "persons": 13833.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1046.7845279739427,
+       "persons": 1772.0
+      }
+     },
+     "car_outward_mean_s": 688.8362348700348,
+     "car_road_mean_s": 392.47452878109505,
+     "expected_composite_city": [
+      34761.36077524272,
+      36169.57400728155,
+      18060.403595665455
+     ],
+     "realized_completion_probability": 0.904032975122895,
+     "realized_p1800": 0.7514033656795213,
+     "realized_impedance_jobs": 16943.367675403704,
+     "transit": {
+      "requested": 30126,
+      "completed": 27666,
+      "stranded": 0,
+      "unreachable": 2460,
+      "wait_s": {
+       "max": 5740.263238462088,
+       "mean": 651.5647117793416,
+       "n": 27666,
+       "p50": 358.8419614524173,
+       "p90": 1682.8972676822232,
+       "p95": 2471.1683789919844,
+       "p99": 3776.1625557975713
+      },
+      "door_to_door_s": {
+       "max": 8061.555938375168,
+       "mean": 2226.1660129397255,
+       "n": 27666,
+       "p50": 2050.68322875422,
+       "p90": 3503.6189593862655,
+       "p95": 4245.53476751675,
+       "p99": 5604.223795838669
+      },
+      "denied": 22057,
+      "passenger_km": 98457.34229646405,
+      "load_factor": 0.24872104264111966,
+      "peak_active_runs": 35
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57672,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57672,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74266
+      }
+     },
+     "source_wait_total_veh_s": 3640.1438820262483,
+     "peak_on_road": 1538.0,
+     "day_wall_s": 15.11,
+     "day_rss_gib": 0.5981407165527344,
+     "step_wall_s": 2.16,
+     "step_rss_gib": 0.05298614501953125,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "added_capacity": 0,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006374,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        15,
+        0
+       ],
+       [
+        "36",
+        15,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 4,
+     "service": "arterial-high",
+     "population": 104000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 4000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135350,
+     "added_capacity_total": 114,
+     "occupancy": 0.7683782785371259,
+     "jobs": 40000.0,
+     "requested_outward": 60799.0,
+     "completed_outward": 54979.0,
+     "unreachable_outward": 5820.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72330,
+       744,
+       0,
+       36884
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36884,
+      "multimodal_released": 42704,
+      "multimodal_requested": 48524,
+      "multimodal_unreachable": 11640,
+      "requested_supported": [
+       72330,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41387193868320205,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20019.0,
+      25163.0,
+      0.0,
+      15617.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1264.1115923733294,
+       "persons": 2749.0
+      },
+      "car": {
+       "mean_door_to_door_s": 688.6115447075557,
+       "persons": 36165.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 125.42906561952803,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2294.723449562483,
+       "persons": 13927.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1044.543584830938,
+       "persons": 1766.0
+      }
+     },
+     "car_outward_mean_s": 688.3154474755281,
+     "car_road_mean_s": 391.6651008470519,
+     "expected_composite_city": [
+      34758.95796826924,
+      36169.2463125,
+      18020.100416726353
+     ],
+     "realized_completion_probability": 0.9042770480784835,
+     "realized_p1800": 0.7536132935728257,
+     "realized_impedance_jobs": 16970.27121535293,
+     "transit": {
+      "requested": 30394,
+      "completed": 27854,
+      "stranded": 0,
+      "unreachable": 2540,
+      "wait_s": {
+       "max": 5826.957527861785,
+       "mean": 655.5491023497905,
+       "n": 27854,
+       "p50": 362.0295119312068,
+       "p90": 1715.5774504497967,
+       "p95": 2481.548343474278,
+       "p99": 3929.4105384275026
+      },
+      "door_to_door_s": {
+       "max": 7824.8520478960345,
+       "mean": 2228.709573862145,
+       "n": 27854,
+       "p50": 2042.0115843621388,
+       "p90": 3523.7896651509363,
+       "p95": 4282.628482125598,
+       "p99": 5656.662812391834
+      },
+      "denied": 22512,
+      "passenger_km": 98986.40839082183,
+      "load_factor": 0.2500575592232807,
+      "peak_active_runs": 35
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57864,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57864,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74458
+      }
+     },
+     "source_wait_total_veh_s": 3626.9091754849815,
+     "peak_on_road": 1509.0,
+     "day_wall_s": 15.59,
+     "day_rss_gib": 0.5982742309570312,
+     "step_wall_s": 2.22,
+     "step_rss_gib": 0.053409576416015625,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "added_capacity": 30,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006376,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "36",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "141",
+        11,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 5,
+     "service": "arterial-high",
+     "population": 105000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 5000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135350,
+     "added_capacity_total": 114,
+     "occupancy": 0.7757665312153675,
+     "jobs": 40000.0,
+     "requested_outward": 60999.0,
+     "completed_outward": 55174.0,
+     "unreachable_outward": 5825.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72570,
+       744,
+       0,
+       37034
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 37034,
+      "multimodal_released": 42859,
+      "multimodal_requested": 48684,
+      "multimodal_unreachable": 11650,
+      "requested_supported": [
+       72570,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.4117116674043837,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20143.0,
+      25114.0,
+      0.0,
+      15742.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1273.080336521639,
+       "persons": 2773.0
+      },
+      "car": {
+       "mean_door_to_door_s": 688.5695434374211,
+       "persons": 36285.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 124.27885050656171,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2331.9967303036888,
+       "persons": 14084.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1040.463630909209,
+       "persons": 1660.0
+      }
+     },
+     "car_outward_mean_s": 688.0733261149987,
+     "car_road_mean_s": 391.67374355877877,
+     "expected_composite_city": [
+      34756.558642857155,
+      36168.85337380952,
+      17999.559039868782
+     ],
+     "realized_completion_probability": 0.9045186738357767,
+     "realized_p1800": 0.7492803376012654,
+     "realized_impedance_jobs": 16909.254386414006,
+     "transit": {
+      "requested": 30734,
+      "completed": 28168,
+      "stranded": 0,
+      "unreachable": 2566,
+      "wait_s": {
+       "max": 6624.162546568459,
+       "mean": 673.34351754481,
+       "n": 28168,
+       "p50": 375.2708909118446,
+       "p90": 1711.5052008347775,
+       "p95": 2432.8736983675262,
+       "p99": 4034.837446169877
+      },
+      "door_to_door_s": {
+       "max": 8666.769455958376,
+       "mean": 2252.989159348478,
+       "n": 28168,
+       "p50": 2070.683868988326,
+       "p90": 3545.658084559622,
+       "p95": 4249.833636323092,
+       "p99": 5821.474576609777
+      },
+      "denied": 24300,
+      "passenger_km": 100094.46473865025,
+      "load_factor": 0.25285670983723035,
+      "peak_active_runs": 34
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        58056,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        58056,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74650
+      }
+     },
+     "source_wait_total_veh_s": 3660.3820528928245,
+     "peak_on_road": 1497.0,
+     "day_wall_s": 15.05,
+     "day_rss_gib": 0.5977401733398438,
+     "step_wall_s": null,
+     "step_rss_gib": null,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "added_capacity": 0,
+      "eligible_blocks": 218,
+      "offered": 1000
+     }
+    }
+   ],
+   "complete": true
+  },
+  "pB_ah_thru10_cross2": {
+   "config": {
+    "adapter": "full",
+    "bridge_urban": false,
+    "case": "valley_weekday_s7",
+    "increment": 1000,
+    "road_patch": [
+     "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.dt5.json",
+     "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10_crossing2.dt5.json"
+    ],
+    "rule": "B",
+    "service": "arterial-high",
+    "tie_z": 1.0
+   },
+   "epochs": [
+    {
+     "epoch": 0,
+     "service": "arterial-high",
+     "population": 100000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 0,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135236,
+     "added_capacity_total": 0,
+     "occupancy": 0.7394480759561064,
+     "jobs": 40000.0,
+     "requested_outward": 60000.0,
+     "completed_outward": 54418.0,
+     "unreachable_outward": 5582.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71370,
+       746,
+       0,
+       36720
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36720,
+      "multimodal_released": 42302,
+      "multimodal_requested": 47884,
+      "multimodal_unreachable": 11164,
+      "requested_supported": [
+       71370,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41583333333333333,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20049.0,
+      24950.0,
+      0.0,
+      15001.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1276.1533961164012,
+       "persons": 2714.0
+      },
+      "car": {
+       "mean_door_to_door_s": 654.3825876165911,
+       "persons": 35685.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 122.46832713385241,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2279.9873925465477,
+       "persons": 13976.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1047.9520848841107,
+       "persons": 1670.0
+      }
+     },
+     "car_outward_mean_s": 655.4211798544596,
+     "car_road_mean_s": 375.40702386259807,
+     "expected_composite_city": [
+      34768.4464515,
+      36170.4467475,
+      18566.976622460923
+     ],
+     "realized_completion_probability": 0.906970335139769,
+     "realized_p1800": 0.7548684580556194,
+     "realized_impedance_jobs": 17304.98600368432,
+     "transit": {
+      "requested": 30346,
+      "completed": 27952,
+      "stranded": 0,
+      "unreachable": 2394,
+      "wait_s": {
+       "max": 6031.662546568459,
+       "mean": 650.9400729738995,
+       "n": 27952,
+       "p50": 372.29074556454725,
+       "p90": 1609.8169945628542,
+       "p95": 2402.308033852576,
+       "p99": 3825.315784522012
+      },
+      "door_to_door_s": {
+       "max": 7879.0814883833955,
+       "mean": 2216.6639562035775,
+       "n": 27952,
+       "p50": 2046.5065483960425,
+       "p90": 3451.8743988638635,
+       "p95": 4184.579268377856,
+       "p99": 5580.834084793176
+      },
+      "denied": 23589,
+      "passenger_km": 99114.83521278069,
+      "load_factor": 0.2503819885884825,
+      "peak_active_runs": 34
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57096,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57096,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 73690
+      }
+     },
+     "source_wait_total_veh_s": 4496.698557744166,
+     "peak_on_road": 1421.0,
+     "day_wall_s": 14.75,
+     "day_rss_gib": 0.5977287292480469,
+     "step_wall_s": 2.18,
+     "step_rss_gib": 0.051067352294921875,
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006354,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "36",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "141",
+        11,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 1,
+     "service": "arterial-high",
+     "population": 101000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 1000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135263,
+     "added_capacity_total": 27,
+     "occupancy": 0.7466934786305198,
+     "jobs": 40000.0,
+     "requested_outward": 60200.0,
+     "completed_outward": 54479.0,
+     "unreachable_outward": 5721.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71610,
+       746,
+       0,
+       36602
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36602,
+      "multimodal_released": 42323,
+      "multimodal_requested": 48044,
+      "multimodal_unreachable": 11442,
+      "requested_supported": [
+       71610,
+       746,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.4161295681063123,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20019.0,
+      25051.0,
+      0.0,
+      15130.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1276.9951904007744,
+       "persons": 2690.0
+      },
+      "car": {
+       "mean_door_to_door_s": 654.5907647190029,
+       "persons": 35805.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 123.43911124990466,
+       "persons": 373.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2265.05593117737,
+       "persons": 13889.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1037.0249814598724,
+       "persons": 1722.0
+      }
+     },
+     "car_outward_mean_s": 655.294806733079,
+     "car_road_mean_s": 375.8633594568362,
+     "expected_composite_city": [
+      34765.752785148514,
+      36169.846965346536,
+      18536.594241629024
+     ],
+     "realized_completion_probability": 0.9049786492898466,
+     "realized_p1800": 0.7535451784404213,
+     "realized_impedance_jobs": 17299.09247100199,
+     "transit": {
+      "requested": 30200,
+      "completed": 27778,
+      "stranded": 0,
+      "unreachable": 2422,
+      "wait_s": {
+       "max": 6086.324380573824,
+       "mean": 637.543296737988,
+       "n": 27778,
+       "p50": 365.2453414287156,
+       "p90": 1591.0816228989388,
+       "p95": 2420.604420355601,
+       "p99": 3601.1135481397287
+      },
+      "door_to_door_s": {
+       "max": 7884.548784297629,
+       "mean": 2198.687319149681,
+       "n": 27778,
+       "p50": 2028.778220841239,
+       "p90": 3440.007591521433,
+       "p95": 4189.441157886788,
+       "p99": 5429.859473660945
+      },
+      "denied": 21267,
+      "passenger_km": 98602.57166715077,
+      "load_factor": 0.2490879182814406,
+      "peak_active_runs": 34
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57288,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57288,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 73882
+      }
+     },
+     "source_wait_total_veh_s": 5939.159183581589,
+     "peak_on_road": 1404.0,
+     "day_wall_s": 14.82,
+     "day_rss_gib": 0.5974769592285156,
+     "step_wall_s": 2.16,
+     "step_rss_gib": 0.051738739013671875,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "added_capacity": 27,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 2,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.00638,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "36",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "80",
+        13,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 2,
+     "service": "arterial-high",
+     "population": 102000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 2000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135320,
+     "added_capacity_total": 84,
+     "occupancy": 0.7537688442211056,
+     "jobs": 40000.0,
+     "requested_outward": 60399.0,
+     "completed_outward": 54656.0,
+     "unreachable_outward": 5743.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       71850,
+       744,
+       0,
+       36718
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36718,
+      "multimodal_released": 42461,
+      "multimodal_requested": 48204,
+      "multimodal_unreachable": 11486,
+      "requested_supported": [
+       71850,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41729167701452013,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19892.0,
+      25204.0,
+      0.0,
+      15303.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1281.1298252781594,
+       "persons": 2682.0
+      },
+      "car": {
+       "mean_door_to_door_s": 655.265849005595,
+       "persons": 35925.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 123.01326330066512,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2279.160418036227,
+       "persons": 13954.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1051.992928274434,
+       "persons": 1723.0
+      }
+     },
+     "car_outward_mean_s": 655.3428221998652,
+     "car_road_mean_s": 375.5196858092262,
+     "expected_composite_city": [
+      34763.176231372534,
+      36169.35603921569,
+      18531.65913399517
+     ],
+     "realized_completion_probability": 0.9049039962597422,
+     "realized_p1800": 0.754640752581707,
+     "realized_impedance_jobs": 17278.760400608615,
+     "transit": {
+      "requested": 30370,
+      "completed": 27908,
+      "stranded": 0,
+      "unreachable": 2462,
+      "wait_s": {
+       "max": 5808.526290357899,
+       "mean": 653.2668823552823,
+       "n": 27908,
+       "p50": 361.3227542457389,
+       "p90": 1714.8344519118837,
+       "p95": 2440.9481025483474,
+       "p99": 3896.1533199004043
+      },
+      "door_to_door_s": {
+       "max": 8007.625049241484,
+       "mean": 2216.289435287605,
+       "n": 27908,
+       "p50": 2034.4935060611606,
+       "p90": 3505.2482168931747,
+       "p95": 4219.460443470787,
+       "p99": 5683.658764008222
+      },
+      "denied": 22391,
+      "passenger_km": 99109.85626954188,
+      "load_factor": 0.2503694108779256,
+      "peak_active_runs": 34
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57480,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57480,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74074
+      }
+     },
+     "source_wait_total_veh_s": 5601.592855170861,
+     "peak_on_road": 1482.0,
+     "day_wall_s": 14.79,
+     "day_rss_gib": 0.5978889465332031,
+     "step_wall_s": 2.28,
+     "step_rss_gib": 0.05242919921875,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 2,
+      "added_capacity": 57,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006318,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 3,
+     "service": "arterial-high",
+     "population": 103000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 3000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135320,
+     "added_capacity_total": 84,
+     "occupancy": 0.7611587348507242,
+     "jobs": 40000.0,
+     "requested_outward": 60599.0,
+     "completed_outward": 54823.0,
+     "unreachable_outward": 5776.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72090,
+       744,
+       0,
+       36812
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36812,
+      "multimodal_released": 42588,
+      "multimodal_requested": 48364,
+      "multimodal_unreachable": 11552,
+      "requested_supported": [
+       72090,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41527087905741017,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      19996.0,
+      25165.0,
+      0.0,
+      15438.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1277.5631698802235,
+       "persons": 2830.0
+      },
+      "car": {
+       "mean_door_to_door_s": 651.8901655180609,
+       "persons": 36045.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 126.24654525466237,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2258.6996184403915,
+       "persons": 13878.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1038.783617576126,
+       "persons": 1698.0
+      }
+     },
+     "car_outward_mean_s": 651.8082269194232,
+     "car_road_mean_s": 373.44028982191924,
+     "expected_composite_city": [
+      34760.567235922324,
+      36168.766383495145,
+      18536.031667844276
+     ],
+     "realized_completion_probability": 0.9046896274993302,
+     "realized_p1800": 0.7561429984485267,
+     "realized_impedance_jobs": 17332.046573365446,
+     "transit": {
+      "requested": 30252,
+      "completed": 27756,
+      "stranded": 0,
+      "unreachable": 2496,
+      "wait_s": {
+       "max": 6031.662546568459,
+       "mean": 634.5246130339261,
+       "n": 27756,
+       "p50": 362.67480358107423,
+       "p90": 1575.9550955850937,
+       "p95": 2347.055368418056,
+       "p99": 3787.4761805859307
+      },
+      "door_to_door_s": {
+       "max": 7617.312831475392,
+       "mean": 2193.6967611500027,
+       "n": 27756,
+       "p50": 2023.7089016691243,
+       "p90": 3444.2783483756502,
+       "p95": 4130.677953404032,
+       "p99": 5526.404130423987
+      },
+      "denied": 20876,
+      "passenger_km": 97456.80453091803,
+      "load_factor": 0.24619350339981963,
+      "peak_active_runs": 32
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57672,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57672,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74266
+      }
+     },
+     "source_wait_total_veh_s": 4444.478561316016,
+     "peak_on_road": 1361.0,
+     "day_wall_s": 14.78,
+     "day_rss_gib": 0.5981292724609375,
+     "step_wall_s": 2.36,
+     "step_rss_gib": 0.052703857421875,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "added_capacity": 0,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006352,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 4,
+     "service": "arterial-high",
+     "population": 104000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 4000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135350,
+     "added_capacity_total": 114,
+     "occupancy": 0.7683782785371259,
+     "jobs": 40000.0,
+     "requested_outward": 60799.0,
+     "completed_outward": 54954.0,
+     "unreachable_outward": 5845.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72330,
+       744,
+       0,
+       36834
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36834,
+      "multimodal_released": 42679,
+      "multimodal_requested": 48524,
+      "multimodal_unreachable": 11690,
+      "requested_supported": [
+       72330,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41365811937696345,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20051.0,
+      25150.0,
+      0.0,
+      15598.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1265.077786093009,
+       "persons": 2809.0
+      },
+      "car": {
+       "mean_door_to_door_s": 652.503536493731,
+       "persons": 36165.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 127.03429202738246,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2283.418376399774,
+       "persons": 13942.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1056.4352791355097,
+       "persons": 1666.0
+      }
+     },
+     "car_outward_mean_s": 652.6012210836734,
+     "car_road_mean_s": 374.1982654637245,
+     "expected_composite_city": [
+      34757.913412980764,
+      36168.12017067308,
+      18518.16422558971
+     ],
+     "realized_completion_probability": 0.9038658597535909,
+     "realized_p1800": 0.7525541989073838,
+     "realized_impedance_jobs": 17288.276921008735,
+     "transit": {
+      "requested": 30422,
+      "completed": 27884,
+      "stranded": 0,
+      "unreachable": 2538,
+      "wait_s": {
+       "max": 6690.6513203461,
+       "mean": 655.6249117899707,
+       "n": 27884,
+       "p50": 365.5293809243449,
+       "p90": 1650.4456167055978,
+       "p95": 2470.170088771116,
+       "p99": 3903.8475447381425
+      },
+      "door_to_door_s": {
+       "max": 8579.2658047976,
+       "mean": 2215.3037464335725,
+       "n": 27884,
+       "p50": 2040.272988567136,
+       "p90": 3477.8955502787067,
+       "p95": 4249.655654152484,
+       "p99": 5692.308466295603
+      },
+      "denied": 22337,
+      "passenger_km": 98992.10385728182,
+      "load_factor": 0.2500719470010047,
+      "peak_active_runs": 33
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        57864,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        57864,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74458
+      }
+     },
+     "source_wait_total_veh_s": 4407.502307699012,
+     "peak_on_road": 1368.0,
+     "day_wall_s": 15.32,
+     "day_rss_gib": 0.5973968505859375,
+     "step_wall_s": 2.24,
+     "step_rss_gib": 0.0543212890625,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 1,
+      "added_capacity": 30,
+      "eligible_blocks": 218,
+      "offered": 1000
+     },
+     "decision_next": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "eligible_blocks": 218,
+      "blocks_receiving": 218,
+      "herfindahl": 0.006338,
+      "top_blocks": [
+       [
+        "20",
+        19,
+        0
+       ],
+       [
+        "64",
+        18,
+        0
+       ],
+       [
+        "146",
+        17,
+        0
+       ],
+       [
+        "130",
+        15,
+        0
+       ],
+       [
+        "153",
+        14,
+        0
+       ],
+       [
+        "36",
+        14,
+        0
+       ],
+       [
+        "80",
+        12,
+        0
+       ],
+       [
+        "41",
+        11,
+        0
+       ],
+       [
+        "141",
+        10,
+        0
+       ],
+       [
+        "87",
+        10,
+        0
+       ]
+      ],
+      "next_service": "arterial-high",
+      "transit_plan": null
+     }
+    },
+    {
+     "epoch": 5,
+     "service": "arterial-high",
+     "population": 105000,
+     "persistent_residents": 100000,
+     "inmigrants_placed": 5000,
+     "pending_inmigrants": 0,
+     "housing_capacity": 135350,
+     "added_capacity_total": 114,
+     "occupancy": 0.7757665312153675,
+     "jobs": 40000.0,
+     "requested_outward": 60999.0,
+     "completed_outward": 55155.0,
+     "unreachable_outward": 5844.0,
+     "unfinished_outward": 0.0,
+     "unsupported_outward": 0.0,
+     "person_legs": {
+      "completed": [
+       72570,
+       744,
+       0,
+       36996
+      ],
+      "modes": [
+       "car",
+       "internal_no_road",
+       "bus",
+       "multimodal_layer"
+      ],
+      "multimodal_completed": 36996,
+      "multimodal_released": 42840,
+      "multimodal_requested": 48684,
+      "multimodal_unreachable": 11688,
+      "requested_supported": [
+       72570,
+       744,
+       0
+      ],
+      "unsupported_requested": 0,
+      "unsupported_return_legs_seen": 0
+     },
+     "requests_peak_hour_share": 0.41267889637535043,
+     "requests_by_hour": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20075.0,
+      25173.0,
+      0.0,
+      15751.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outward_by_mode": {
+      "bike": {
+       "mean_door_to_door_s": 1273.7622576933124,
+       "persons": 2786.0
+      },
+      "car": {
+       "mean_door_to_door_s": 657.9999522076423,
+       "persons": 36285.0
+      },
+      "intrazonal": {
+       "mean_door_to_door_s": 124.29327676559114,
+       "persons": 372.0
+      },
+      "transit": {
+       "mean_door_to_door_s": 2284.7630103466063,
+       "persons": 14031.0
+      },
+      "walk": {
+       "mean_door_to_door_s": 1058.9069566795572,
+       "persons": 1681.0
+      }
+     },
+     "car_outward_mean_s": 658.1584365693925,
+     "car_road_mean_s": 377.2051083587141,
+     "expected_composite_city": [
+      34755.2776152381,
+      36167.490985714285,
+      18544.723875321757
+     ],
+     "realized_completion_probability": 0.9042071260544361,
+     "realized_p1800": 0.753431885487019,
+     "realized_impedance_jobs": 17244.185774277204,
+     "transit": {
+      "requested": 30526,
+      "completed": 28062,
+      "stranded": 0,
+      "unreachable": 2464,
+      "wait_s": {
+       "max": 5776.1189199473665,
+       "mean": 650.5225050950568,
+       "n": 28062,
+       "p50": 359.8976414176068,
+       "p90": 1608.093548658744,
+       "p95": 2422.0540070137067,
+       "p99": 3909.6830142467625
+      },
+      "door_to_door_s": {
+       "max": 7884.548784297629,
+       "mean": 2216.568137097691,
+       "n": 28062,
+       "p50": 2038.0522752396173,
+       "p90": 3486.093613750556,
+       "p95": 4208.549863509295,
+       "p99": 5688.946717038554
+      },
+      "denied": 22226,
+      "passenger_km": 99120.1493979715,
+      "load_factor": 0.25039541318080455,
+      "peak_active_runs": 35
+     },
+     "road": {
+      "vehicles": {
+       "completed": [
+        58056,
+        394,
+        16200
+       ],
+       "modes": [
+        "car",
+        "freight",
+        "bus"
+       ],
+       "offered": [
+        58056,
+        394,
+        16200
+       ],
+       "on_road": 0,
+       "pending_entry": 0,
+       "trips_created": 74650
+      }
+     },
+     "source_wait_total_veh_s": 6433.865233681605,
+     "peak_on_road": 1510.0,
+     "day_wall_s": 14.96,
+     "day_rss_gib": 0.5973052978515625,
+     "step_wall_s": null,
+     "step_rss_gib": null,
+     "growth_in": {
+      "placed": 1000,
+      "pending": 0,
+      "projects": 0,
+      "added_capacity": 0,
+      "eligible_blocks": 218,
+      "offered": 1000
+     }
+    }
+   ],
+   "complete": true
+  }
+ },
+ "twins": {}
+}

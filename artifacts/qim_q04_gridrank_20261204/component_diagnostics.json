@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "step_s": 5.0,
+      "wait_plus_hold_rank": [
+        2,
+        0,
+        5,
+        3,
+        1,
+        4
+      ],
+      "hold_div_dt_range": [
+        866760.1700469783,
+        868387.7828019727
+      ],
+      "j25_gain_partition": {
+        "source_wait_vehicle_s": -29537.213904795237,
+        "node_wait_vehicle_s": -255772.2018009224,
+        "transfer_hold_vehicle_s": 418.60633867792785
+      }
+    },
+    {
+      "step_s": 2.5,
+      "wait_plus_hold_rank": [
+        1,
+        3,
+        2,
+        5,
+        4,
+        0
+      ],
+      "hold_div_dt_range": [
+        868383.537555707,
+        869407.5816917755
+      ],
+      "j25_gain_partition": {
+        "source_wait_vehicle_s": 83887.46927961288,
+        "node_wait_vehicle_s": 521796.4781240048,
+        "transfer_hold_vehicle_s": 1177.035235538613
+      }
+    },
+    {
+      "step_s": 1.25,
+      "wait_plus_hold_rank": [
+        1,
+        3,
+        2,
+        0,
+        5,
+        4
+      ],
+      "hold_div_dt_range": [
+        868498.5150546164,
+        869987.0546052335
+      ],
+      "j25_gain_partition": {
+        "source_wait_vehicle_s": -5061.561733706883,
+        "node_wait_vehicle_s": 218405.53823609138,
+        "transfer_hold_vehicle_s": 961.5684337774292
+      }
+    }
+  ],
+  "scope": "sampled ledger decomposition; no proof of wait convergence or root-cause attribution",
+  "all_sampled_hold_event_bounds": true
+}

@@ -1,0 +1,437 @@
+{
+  "attempt": 2,
+  "binaries": {
+    "metroflow_morph_city_sha256": "ba091d542baf45572c51116163f40c90eb7ba1a3555d083d4e504fb7a47a1f06",
+    "metroflow_qim_run_sha256": "cc2f2431a151a8a6f1b6e1c4ef224ee0f273b6a73de14bfdc8856639c7ea0aa0"
+  },
+  "diff_identifier": "C08-attempt2-r09-10k-geom-bootstrap-and-q09-ratio-separation",
+  "flagship_24h_prod_city": {
+    "city_blocks": 415,
+    "city_bridges": 3,
+    "city_identity": "bae69ed60dc89a6a73f5d454b3066b0980ca544caa67bdf84416a6684afbcdd7",
+    "city_sections": 1650,
+    "city_snapshot_sha256": "563031d39c5b27660c2afda33bfd31afc15bc5fb221f3d9054cb3d8dcf885afd",
+    "end_86400_sha256": "4bc1a97ed6d079e92a1b5b860ea34cba42fd6349c5c2397f1587691ffe6fe09c",
+    "gate_pass": true,
+    "mid_43200_sha256": "8c55f8e1992861f7567e988aecd6d43cc35018626c5bcbc6bba1dc83352ab878",
+    "mid_checkpoint_matches_save": true,
+    "on_road_end": 0,
+    "peak_rss_bytes_run1": 477442048,
+    "pending_entry_end": 0,
+    "population": 100000,
+    "repeat_bit_identical": true,
+    "restart_bit_identical": true,
+    "seed": 11,
+    "size_m": 12000.0,
+    "style": "fabric-prod-compact",
+    "terrain": "river",
+    "wall_s_resume": 85.998478242,
+    "wall_s_run1": 199.82394308,
+    "wall_s_run2": 138.766023864,
+    "wall_s_save": 90.769940688
+  },
+  "immutable_v20_generators": {
+    "atlas_fabric_rs_sha256": "82513ff8393b8037084da21f2007b2e2a4dc7fc492d40aefe179e10fc0266f18",
+    "atlas_grow_rs_sha256": "caa5b64695ce1d962a62d4211223cb3d5fd9f0fd0c9ee664fbcf605a79f40453",
+    "byte_intact": true
+  },
+  "input_commit": "f75c37a1057000cc630810e14ad16cd555cb43b8",
+  "leakage_injection_audit": {
+    "excluded_town_key": "de_friedrichshafen",
+    "leaked_all_towns_cal_sha256": "14f7a88150eb005d9b24606a65d07aa37109fd8a34e78a789ab2875bcf33ae63",
+    "loto_excluded_town_cal_sha256": "6c4017c0be6c161637724b0ee0dc0cbc36ad5b29403fb36b38e30880cf105341",
+    "strict_sensitivity_detected": true
+  },
+  "loto_109x2_town_clustered": {
+    "all_density_medians_in_0_85_1_25": true,
+    "all_own_band_use_medians_in_0_90_1_15": true,
+    "bound_estimands_by_family": {
+      "compact": {
+        "block_elongation_barycentre_ratio_v21": 1.1799997928430015,
+        "built_v20_realizations": 52,
+        "built_v21_realizations": 52,
+        "density_ratio_median_v21": 0.890217726236771,
+        "n_independent_towns": 26,
+        "n_paired_towns_both_seeds": 26,
+        "own_band_use_prod_median": 0.961582749983295,
+        "paired_area_w1_log_estimand": {
+          "ci95": [
+            1.8705272973537599,
+            3.381719397187353
+          ],
+          "ci95_estimand_id": "compact.r09_paired_v21_vs_v20_area_w1_log_geom_ratio",
+          "estimand_id": "compact.r09_paired_v21_vs_v20_area_w1_log_geom_ratio",
+          "n_seeds_per_town": 2,
+          "n_towns": 26,
+          "point_estimate": 2.548346015687906,
+          "unit": "dimensionless_ratio_exp_mean_log_w1"
+        },
+        "paired_elong_w1_log_estimand": {
+          "ci95": [
+            0.8843335362402531,
+            1.0710652986804288
+          ],
+          "ci95_estimand_id": "compact.r09_paired_v21_vs_v20_elong_w1_log_geom_ratio",
+          "estimand_id": "compact.r09_paired_v21_vs_v20_elong_w1_log_geom_ratio",
+          "n_seeds_per_town": 2,
+          "n_towns": 26,
+          "point_estimate": 0.9740947158189305,
+          "unit": "dimensionless_ratio_exp_mean_log_w1"
+        },
+        "q09_mislabel_rejected": true,
+        "r09_bootstrap_protocol": {
+          "bootstrap_draws": 10000,
+          "bootstrap_seed": 20261214,
+          "formula": "exp(mean_m(0.5*(log(d21_{m,0}/d20_{m,0}) + log(d21_{m,1}/d20_{m,1}))))",
+          "seed_permutation_bit_identical": true
+        },
+        "realizations_2seeds": 52,
+        "retained_q09_bootstrap_protocol": {
+          "bootstrap_draws": 2000,
+          "bootstrap_seed": 20261211,
+          "formula": "sum_m(mean_seed(d21_m)) / sum_m(mean_seed(d20_m))"
+        },
+        "retained_q09_town_mean_ratio_area_estimand": {
+          "ci95": [
+            1.8506555801437623,
+            3.2055438810582793
+          ],
+          "ci95_estimand_id": "compact.retained_q09_town_mean_ratio_area_w1_log",
+          "estimand_id": "compact.retained_q09_town_mean_ratio_area_w1_log",
+          "n_seeds_per_town": 2,
+          "n_towns": 26,
+          "point_estimate": 2.431547589050095,
+          "unit": "dimensionless_ratio_of_town_mean_w1_log"
+        },
+        "retained_q09_town_mean_ratio_elong_estimand": {
+          "ci95": [
+            0.9366158879017469,
+            1.0769045446914352
+          ],
+          "ci95_estimand_id": "compact.retained_q09_town_mean_ratio_elong_w1_log",
+          "estimand_id": "compact.retained_q09_town_mean_ratio_elong_w1_log",
+          "n_seeds_per_town": 2,
+          "n_towns": 26,
+          "point_estimate": 1.006518612863,
+          "unit": "dimensionless_ratio_of_town_mean_w1_log"
+        }
+      },
+      "estates": {
+        "block_elongation_barycentre_ratio_v21": 1.3044485043526346,
+        "built_v20_realizations": 34,
+        "built_v21_realizations": 34,
+        "density_ratio_median_v21": 1.1634962173051946,
+        "n_independent_towns": 17,
+        "n_paired_towns_both_seeds": 17,
+        "own_band_use_prod_median": 0.9616534356318994,
+        "paired_area_w1_log_estimand": {
+          "ci95": [
+            0.9144725214326371,
+            1.6792586551365896
+          ],
+          "ci95_estimand_id": "estates.r09_paired_v21_vs_v20_area_w1_log_geom_ratio",
+          "estimand_id": "estates.r09_paired_v21_vs_v20_area_w1_log_geom_ratio",
+          "n_seeds_per_town": 2,
+          "n_towns": 17,
+          "point_estimate": 1.2504812288500315,
+          "unit": "dimensionless_ratio_exp_mean_log_w1"
+        },
+        "paired_elong_w1_log_estimand": {
+          "ci95": [
+            0.9534566101955566,
+            1.0791279086691443
+          ],
+          "ci95_estimand_id": "estates.r09_paired_v21_vs_v20_elong_w1_log_geom_ratio",
+          "estimand_id": "estates.r09_paired_v21_vs_v20_elong_w1_log_geom_ratio",
+          "n_seeds_per_town": 2,
+          "n_towns": 17,
+          "point_estimate": 1.0118422258573678,
+          "unit": "dimensionless_ratio_exp_mean_log_w1"
+        },
+        "q09_mislabel_rejected": true,
+        "r09_bootstrap_protocol": {
+          "bootstrap_draws": 10000,
+          "bootstrap_seed": 20261214,
+          "formula": "exp(mean_m(0.5*(log(d21_{m,0}/d20_{m,0}) + log(d21_{m,1}/d20_{m,1}))))",
+          "seed_permutation_bit_identical": true
+        },
+        "realizations_2seeds": 34,
+        "retained_q09_bootstrap_protocol": {
+          "bootstrap_draws": 2000,
+          "bootstrap_seed": 20261211,
+          "formula": "sum_m(mean_seed(d21_m)) / sum_m(mean_seed(d20_m))"
+        },
+        "retained_q09_town_mean_ratio_area_estimand": {
+          "ci95": [
+            0.9509415724799629,
+            1.6241688576761102
+          ],
+          "ci95_estimand_id": "estates.retained_q09_town_mean_ratio_area_w1_log",
+          "estimand_id": "estates.retained_q09_town_mean_ratio_area_w1_log",
+          "n_seeds_per_town": 2,
+          "n_towns": 17,
+          "point_estimate": 1.241817547506803,
+          "unit": "dimensionless_ratio_of_town_mean_w1_log"
+        },
+        "retained_q09_town_mean_ratio_elong_estimand": {
+          "ci95": [
+            0.9594719247023741,
+            1.0633823195016878
+          ],
+          "ci95_estimand_id": "estates.retained_q09_town_mean_ratio_elong_w1_log",
+          "estimand_id": "estates.retained_q09_town_mean_ratio_elong_w1_log",
+          "n_seeds_per_town": 2,
+          "n_towns": 17,
+          "point_estimate": 1.0116052136795786,
+          "unit": "dimensionless_ratio_of_town_mean_w1_log"
+        }
+      },
+      "finegrain": {
+        "block_elongation_barycentre_ratio_v21": 1.0445207040923483,
+        "built_v20_realizations": 48,
+        "built_v21_realizations": 48,
+        "density_ratio_median_v21": 0.9079481205863494,
+        "n_independent_towns": 24,
+        "n_paired_towns_both_seeds": 24,
+        "own_band_use_prod_median": 0.9833996477076048,
+        "paired_area_w1_log_estimand": {
+          "ci95": [
+            1.0365633052592416,
+            2.3462186379301997
+          ],
+          "ci95_estimand_id": "finegrain.r09_paired_v21_vs_v20_area_w1_log_geom_ratio",
+          "estimand_id": "finegrain.r09_paired_v21_vs_v20_area_w1_log_geom_ratio",
+          "n_seeds_per_town": 2,
+          "n_towns": 24,
+          "point_estimate": 1.574775924710795,
+          "unit": "dimensionless_ratio_exp_mean_log_w1"
+        },
+        "paired_elong_w1_log_estimand": {
+          "ci95": [
+            0.5914652094119699,
+            1.07938810421818
+          ],
+          "ci95_estimand_id": "finegrain.r09_paired_v21_vs_v20_elong_w1_log_geom_ratio",
+          "estimand_id": "finegrain.r09_paired_v21_vs_v20_elong_w1_log_geom_ratio",
+          "n_seeds_per_town": 2,
+          "n_towns": 24,
+          "point_estimate": 0.7877691205081512,
+          "unit": "dimensionless_ratio_exp_mean_log_w1"
+        },
+        "q09_mislabel_rejected": true,
+        "r09_bootstrap_protocol": {
+          "bootstrap_draws": 10000,
+          "bootstrap_seed": 20261214,
+          "formula": "exp(mean_m(0.5*(log(d21_{m,0}/d20_{m,0}) + log(d21_{m,1}/d20_{m,1}))))",
+          "seed_permutation_bit_identical": true
+        },
+        "realizations_2seeds": 48,
+        "retained_q09_bootstrap_protocol": {
+          "bootstrap_draws": 2000,
+          "bootstrap_seed": 20261211,
+          "formula": "sum_m(mean_seed(d21_m)) / sum_m(mean_seed(d20_m))"
+        },
+        "retained_q09_town_mean_ratio_area_estimand": {
+          "ci95": [
+            0.9720759382104421,
+            2.0981630924118106
+          ],
+          "ci95_estimand_id": "finegrain.retained_q09_town_mean_ratio_area_w1_log",
+          "estimand_id": "finegrain.retained_q09_town_mean_ratio_area_w1_log",
+          "n_seeds_per_town": 2,
+          "n_towns": 24,
+          "point_estimate": 1.4361525815404015,
+          "unit": "dimensionless_ratio_of_town_mean_w1_log"
+        },
+        "retained_q09_town_mean_ratio_elong_estimand": {
+          "ci95": [
+            0.6303259070996982,
+            1.0312057099058893
+          ],
+          "ci95_estimand_id": "finegrain.retained_q09_town_mean_ratio_elong_w1_log",
+          "estimand_id": "finegrain.retained_q09_town_mean_ratio_elong_w1_log",
+          "n_seeds_per_town": 2,
+          "n_towns": 24,
+          "point_estimate": 0.8018610430278585,
+          "unit": "dimensionless_ratio_of_town_mean_w1_log"
+        }
+      },
+      "gridiron": {
+        "block_elongation_barycentre_ratio_v21": 1.172299284114999,
+        "built_v20_realizations": 48,
+        "built_v21_realizations": 48,
+        "density_ratio_median_v21": 1.2056148507312425,
+        "n_independent_towns": 24,
+        "n_paired_towns_both_seeds": 24,
+        "own_band_use_prod_median": 0.9945381395181444,
+        "paired_area_w1_log_estimand": {
+          "ci95": [
+            0.8398276694458615,
+            1.7754101653292305
+          ],
+          "ci95_estimand_id": "gridiron.r09_paired_v21_vs_v20_area_w1_log_geom_ratio",
+          "estimand_id": "gridiron.r09_paired_v21_vs_v20_area_w1_log_geom_ratio",
+          "n_seeds_per_town": 2,
+          "n_towns": 24,
+          "point_estimate": 1.227400118404315,
+          "unit": "dimensionless_ratio_exp_mean_log_w1"
+        },
+        "paired_elong_w1_log_estimand": {
+          "ci95": [
+            0.5239121839629479,
+            0.7846503407376274
+          ],
+          "ci95_estimand_id": "gridiron.r09_paired_v21_vs_v20_elong_w1_log_geom_ratio",
+          "estimand_id": "gridiron.r09_paired_v21_vs_v20_elong_w1_log_geom_ratio",
+          "n_seeds_per_town": 2,
+          "n_towns": 24,
+          "point_estimate": 0.6319402977818909,
+          "unit": "dimensionless_ratio_exp_mean_log_w1"
+        },
+        "q09_mislabel_rejected": true,
+        "r09_bootstrap_protocol": {
+          "bootstrap_draws": 10000,
+          "bootstrap_seed": 20261214,
+          "formula": "exp(mean_m(0.5*(log(d21_{m,0}/d20_{m,0}) + log(d21_{m,1}/d20_{m,1}))))",
+          "seed_permutation_bit_identical": true
+        },
+        "realizations_2seeds": 48,
+        "retained_q09_bootstrap_protocol": {
+          "bootstrap_draws": 2000,
+          "bootstrap_seed": 20261211,
+          "formula": "sum_m(mean_seed(d21_m)) / sum_m(mean_seed(d20_m))"
+        },
+        "retained_q09_town_mean_ratio_area_estimand": {
+          "ci95": [
+            0.8899200340566604,
+            1.6832577375114246
+          ],
+          "ci95_estimand_id": "gridiron.retained_q09_town_mean_ratio_area_w1_log",
+          "estimand_id": "gridiron.retained_q09_town_mean_ratio_area_w1_log",
+          "n_seeds_per_town": 2,
+          "n_towns": 24,
+          "point_estimate": 1.2244047990946787,
+          "unit": "dimensionless_ratio_of_town_mean_w1_log"
+        },
+        "retained_q09_town_mean_ratio_elong_estimand": {
+          "ci95": [
+            0.5440162160014388,
+            0.7682715739423621
+          ],
+          "ci95_estimand_id": "gridiron.retained_q09_town_mean_ratio_elong_w1_log",
+          "estimand_id": "gridiron.retained_q09_town_mean_ratio_elong_w1_log",
+          "n_seeds_per_town": 2,
+          "n_towns": 24,
+          "point_estimate": 0.6406116132176418,
+          "unit": "dimensionless_ratio_of_town_mean_w1_log"
+        }
+      },
+      "mixed": {
+        "block_elongation_barycentre_ratio_v21": 1.027494919669842,
+        "built_v20_realizations": 33,
+        "built_v21_realizations": 36,
+        "density_ratio_median_v21": 0.9600731378332594,
+        "n_independent_towns": 18,
+        "n_paired_towns_both_seeds": 15,
+        "own_band_use_prod_median": 0.9721057622676204,
+        "paired_area_w1_log_estimand": {
+          "ci95": [
+            1.5789279038230672,
+            3.8523371409311995
+          ],
+          "ci95_estimand_id": "mixed.r09_paired_v21_vs_v20_area_w1_log_geom_ratio",
+          "estimand_id": "mixed.r09_paired_v21_vs_v20_area_w1_log_geom_ratio",
+          "n_seeds_per_town": 2,
+          "n_towns": 15,
+          "point_estimate": 2.4824309044756463,
+          "unit": "dimensionless_ratio_exp_mean_log_w1"
+        },
+        "paired_elong_w1_log_estimand": {
+          "ci95": [
+            0.5402370421121954,
+            1.1157314562570393
+          ],
+          "ci95_estimand_id": "mixed.r09_paired_v21_vs_v20_elong_w1_log_geom_ratio",
+          "estimand_id": "mixed.r09_paired_v21_vs_v20_elong_w1_log_geom_ratio",
+          "n_seeds_per_town": 2,
+          "n_towns": 15,
+          "point_estimate": 0.7734369966421155,
+          "unit": "dimensionless_ratio_exp_mean_log_w1"
+        },
+        "q09_mislabel_rejected": true,
+        "r09_bootstrap_protocol": {
+          "bootstrap_draws": 10000,
+          "bootstrap_seed": 20261214,
+          "formula": "exp(mean_m(0.5*(log(d21_{m,0}/d20_{m,0}) + log(d21_{m,1}/d20_{m,1}))))",
+          "seed_permutation_bit_identical": true
+        },
+        "realizations_2seeds": 36,
+        "retained_q09_bootstrap_protocol": {
+          "bootstrap_draws": 2000,
+          "bootstrap_seed": 20261211,
+          "formula": "sum_m(mean_seed(d21_m)) / sum_m(mean_seed(d20_m))"
+        },
+        "retained_q09_town_mean_ratio_area_estimand": {
+          "ci95": [
+            1.2460250637073804,
+            2.8651951353542033
+          ],
+          "ci95_estimand_id": "mixed.retained_q09_town_mean_ratio_area_w1_log",
+          "estimand_id": "mixed.retained_q09_town_mean_ratio_area_w1_log",
+          "n_seeds_per_town": 2,
+          "n_towns": 18,
+          "point_estimate": 1.8545554578621886,
+          "unit": "dimensionless_ratio_of_town_mean_w1_log"
+        },
+        "retained_q09_town_mean_ratio_elong_estimand": {
+          "ci95": [
+            0.6394739147538054,
+            1.0519564478957144
+          ],
+          "ci95_estimand_id": "mixed.retained_q09_town_mean_ratio_elong_w1_log",
+          "estimand_id": "mixed.retained_q09_town_mean_ratio_elong_w1_log",
+          "n_seeds_per_town": 2,
+          "n_towns": 18,
+          "point_estimate": 0.8041107443987199,
+          "unit": "dimensionless_ratio_of_town_mean_w1_log"
+        }
+      }
+    },
+    "built_v21": 218,
+    "corridor_violations_total_v21": 0,
+    "failed_v21_count": 0,
+    "gate_pass": true,
+    "geometric_mean_60_v20": 1.8475758358407446,
+    "geometric_mean_60_v21": 1.6312874771263317,
+    "gridiron_elongation_pass": true,
+    "n_independent_towns": 109,
+    "no_other_family_elongation_regression": true,
+    "r09_10k_geom_gridiron_elongation_pass": true,
+    "r09_10k_geom_no_other_family_elongation_regression": true,
+    "seeds": [
+      11,
+      12
+    ],
+    "small_faces_total_v21": 0,
+    "total_realizations": 218
+  },
+  "negative_tests_suite": "crates/metroflow-control/tests/q10_morphology_loto.rs",
+  "node": "C08",
+  "schema": "metroflow.q10.node_receipt.v1",
+  "status": "VERIFIED",
+  "sweep_50_prod": {
+    "corridor_violations_total": 0,
+    "gate_pass": true,
+    "passed": 50,
+    "requested": 50,
+    "small_faces_total": 0,
+    "wall_s": 14.114350138
+  },
+  "title": "형태 검산",
+  "upstream_receipts": {
+    "R10": {
+      "path": "results/q10_release_recovery/R10/1/spec.json",
+      "sha256": "5b616871d7af9022dedbf54c89cd016ee7fb3c6f5c1a709c7603867c69d7ddc9"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "files_verified": 294,
+  "manifest_sha256": "050af91cf00b20f1a656042b429500a3ce6de3c76e3e23ce49adca288a099e37",
+  "status": "VERIFIED",
+  "schema": "metroflow_q08_p3_receipt_v1",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "bytes_verified": 3508282089,
+  "workspace_tests_passed": 1126,
+  "logs": {
+    "workspace": {
+      "sha256": "fadef963ef85f29f6add4a64491640357423b80d1e471067e215b63e0e610305",
+      "compiler_warnings": 0
+    },
+    "pyext": {
+      "sha256": "cb84a65e82f6d62adc8b1da607439b642fd2b0a628c9e1ea550e946ce7da6801",
+      "compiler_warnings": 0
+    }
+  }
+}

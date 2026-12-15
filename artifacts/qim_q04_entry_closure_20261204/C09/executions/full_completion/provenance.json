@@ -1,0 +1,41 @@
+{
+  "schema": "q04-actual-full-completion-invocation-v1",
+  "started_utc": "2026-12-04T19:52:23.488592+00:00",
+  "argv": [
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+    "full-q04-completion",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/completion_inputs_v2.json",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/completion_v2"
+  ],
+  "wrapper_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_full_completion_invocation/native.time",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c07/metroflow-qim-luti",
+    "full-q04-completion",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c05",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/completion_inputs_v2.json",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/completion_v2"
+  ],
+  "cwd": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+  "validator_sha256": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5",
+  "producer_sha256": "7c9df1d27bda0bb954d637d7aa2590453fb0c57c6053422d0ebbaadd0ac099c9",
+  "compiled_completion_module_sha256": "5a96e97cba17907f16da409b5f0bbff6e9c203e967725a2a3106bc05e7abb447",
+  "inputs_sha256": "812382ef91ce18756c25596d543dd487d9ddfd42667f097f8b30afac6b19ae1f",
+  "wrapper_source_sha256": "aa7d8f1e23c82ad88d06a0abb8fa56b5f35314a32b6c87b6c78e2ba95c3c2d69",
+  "scientific_evaluation": "unchanged native C07 only",
+  "finished_utc": "2026-12-04T19:58:38.503647+00:00",
+  "exit_code": 0,
+  "stdout_path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_full_completion_invocation/stdout",
+  "stdout_sha256": "733e6cc613767ed4800f55014d9243868465ba0d6117620f0ee3935ec5fbec92",
+  "stderr_path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_full_completion_invocation/stderr",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "time_path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_full_completion_invocation/native.time",
+  "time_sha256": "8feda4c1d87cf65cf2b8f7ec349996602fa8449ac5272bb3b736cd8407a39996",
+  "scientific_gate_path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/completion_v2/SCIENTIFIC_GATE.json",
+  "scientific_gate_sha256": "f2b65e6149d8c852cdab5f8e2481e99c9203dbb2b1330ec2d82f416ca1220eca"
+}

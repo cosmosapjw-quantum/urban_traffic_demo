@@ -1,4 +1,4 @@
-name: ci
+name: legacy Python oracle CI (manual)
 
 # This repository had no CI. Every pin in it — artifact fingerprints, the
 # morphology envelope, the replay contract — was enforced only by someone
@@ -14,14 +14,18 @@ name: ci
 # checked rather than asserted, and a job nobody triggers leaves that claim
 # exactly as unenforced as the assertion it replaced.
 
+# Defer automatic full CI for V1 implementation stacks until separate review.
+# Legacy Python oracle only. Never use it as the active backend CI.
 on:
-  push:
-    branches: ["**"]
-  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# Explicit archival parity test scope, never active production.
+env:
+  METROFLOW_ENABLE_PYTHON_ORACLE: "1"
+  PYTHONPATH: ${{ github.workspace }}/src
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -77,8 +81,8 @@ jobs:
         if: matrix.lint
         run: python -m ruff check src tests tools
 
-      # The NumPy path is authoritative; the Rust and JAX backends are optional
-      # and are not built here. A test that silently falls back to NumPy when an
+      # For this archival oracle suite only, NumPy is the reference;
+      # Rust and JAX backends are not built here. A test that silently falls back to NumPy when an
       # optional backend was explicitly selected is forbidden by the claim
       # ledger, so their absence must surface as a skip, never as a pass.
       - name: Verify partition and run tests
@@ -95,8 +99,43 @@ jobs:
           fi
           python -m pytest -q "${test_files[@]}"
 
+  v1-integration:
+    name: V1 integration (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12.14", "3.13.16"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build and install wheel
+        run: |
+          python -m pip install -c ci-constraints.txt pip setuptools
+          python -m pip wheel --no-deps --no-build-isolation -c ci-constraints.txt . --wheel-dir "$RUNNER_TEMP/wheels"
+          python -m pip install -c ci-constraints.txt "$RUNNER_TEMP"/wheels/metroflow-*.whl pytest numpy
+      - name: Installed API and CLI outside checkout
+        working-directory: ${{ runner.temp }}
+        env:
+          PYTHONPATH: ""
+          METROFLOW_ENABLE_PYTHON_ORACLE: "0"
+        run: |
+          python -c "import metroflow_frontend; import metroflow.v1; assert not hasattr(metroflow.v1, 'JourneyModel')"
+          python -m metroflow.v1 --bin-dir /nonexistent capabilities || test "$?" = 127
+          metroflow-v1 --bin-dir /nonexistent capabilities || test "$?" = 127
+      - name: Scientific dependency closure and V1 profile
+        run: |
+          PYTHONPATH=src python -S -c "import sys; import metroflow.v1; assert not ({'numpy','scipy','jax','torch'} & sys.modules.keys())"
+          python -m pytest -q tests/v1 tests/test_v1_access.py tests/test_v1_birth_contract.py tests/test_v1_journey.py tests/test_v1_plan.py tests/test_packet_quotient.py tests/test_area_observables.py
+          python tools/v1_plan.py validate
+          METROFLOW_ENABLE_PYTHON_ORACLE=1 PYTHONPATH=src python -m metroflow.v1 access-audit --matrix --out "$RUNNER_TEMP/m03-access-matrix.json"
+          METROFLOW_ENABLE_PYTHON_ORACLE=1 PYTHONPATH=src python -m metroflow.v1 validate-city --matrix --out "$RUNNER_TEMP/m02-city-matrix.json" > "$RUNNER_TEMP/m02-city-matrix.stdout.json"
+
   oracle-parity:
-    # Runs on every push and pull request, not on request.
+    # Historical oracle parity, explicitly dispatched.
     #
     # The morphology instrument's headline claim is that OSMnx parity is checked
     # rather than asserted. A job that only fires on manual dispatch leaves that
@@ -180,9 +219,11 @@ jobs:
             --check
 
   ci-gate:
-    name: ci gate
+    # Renamed in Q11: `ci gate` is the product CI check that main requires (product-ci.yml);
+    # a manual run of this archival workflow must not report a second check of that name.
+    name: legacy oracle ci gate
     if: ${{ always() }}
-    needs: [test-partition, test, oracle-parity, audit-gallery]
+    needs: [test-partition, test, v1-integration, oracle-parity, audit-gallery]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -190,12 +231,14 @@ jobs:
         env:
           PARTITION_RESULT: ${{ needs.test-partition.result }}
           TEST_RESULT: ${{ needs.test.result }}
+          V1_RESULT: ${{ needs.v1-integration.result }}
           ORACLE_RESULT: ${{ needs.oracle-parity.result }}
           GALLERY_RESULT: ${{ needs.audit-gallery.result }}
         run: |
           for result in \
             "$PARTITION_RESULT" \
             "$TEST_RESULT" \
+            "$V1_RESULT" \
             "$ORACLE_RESULT" \
             "$GALLERY_RESULT"
           do

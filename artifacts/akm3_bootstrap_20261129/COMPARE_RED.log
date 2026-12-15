@@ -1,0 +1,45 @@
+warning: unused imports: `Result`, `file_sha`, `read_json`, and `require`
+ --> crates/metroflow-control/src/compare.rs:1:13
+  |
+1 | use crate::{Result,require,read_json,file_sha};
+  |             ^^^^^^ ^^^^^^^ ^^^^^^^^^ ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::path::Path`
+ --> crates/metroflow-control/src/compare.rs:3:5
+  |
+3 | use std::path::Path;
+  |     ^^^^^^^^^^^^^^^
+
+warning: method `fail` is never used
+ --> crates/metroflow-control/src/compare.rs:9:8
+  |
+8 | impl Counts{
+  | ----------- method in this implementation
+9 |     fn fail(&mut self,p:&str){self.total_failures+=1;if self.failures.len...
+  |        ^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+
+running 1 test
+compare::tests::same_tolerance_and_shape_as_historical_comparator --- FAILED
+
+failures:
+
+---- compare::tests::same_tolerance_and_shape_as_historical_comparator stdout ----
+
+thread 'compare::tests::same_tolerance_and_shape_as_historical_comparator' (710219) panicked at crates/metroflow-control/src/compare.rs:20:9:
+assertion `left == right` failed
+  left: 0
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    compare::tests::same_tolerance_and_shape_as_historical_comparator
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-control --lib`

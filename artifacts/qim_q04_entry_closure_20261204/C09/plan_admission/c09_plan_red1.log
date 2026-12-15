@@ -1,0 +1,33 @@
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.229
+   Compiling generic-array v0.14.7
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling serde_json v1.0.154
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling serde v1.0.229
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_q04_entry_closure_20261204/crates/metroflow-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.94s
+     Running unittests src/lib.rs (/home/cosmosapjw/metroflow_q04_native_economy_target_20261204/debug/deps/metroflow_control-ee2eafb5fac33d76)
+
+running 1 test
+test qim_plan::acceptance_tests::q04_revision_preserves_coastal_noon_and_weekday_horizons ... FAILED
+
+failures:
+
+---- qim_plan::acceptance_tests::q04_revision_preserves_coastal_noon_and_weekday_horizons stdout ----
+
+thread 'qim_plan::acceptance_tests::q04_revision_preserves_coastal_noon_and_weekday_horizons' (3398805) panicked at crates/metroflow-control/src/qim_plan.rs:518:9:
+assertion `left == right` failed
+  left: 28800
+ right: 43200
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    qim_plan::acceptance_tests::q04_revision_preserves_coastal_noon_and_weekday_horizons
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 29 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

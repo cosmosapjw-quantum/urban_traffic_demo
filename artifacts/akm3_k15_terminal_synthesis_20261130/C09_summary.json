@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "rust_passed": 155,
+  "rust_ignored": 0,
+  "frontend_passed": 16,
+  "independent": "PASS",
+  "replay": "BYTE_IDENTICAL",
+  "original_native_rerun": "NOT_RUN_NO_SOLVER_CHANGE_K14_PRIOR_TESTS_RETAINED",
+  "full_workspace_ci": "NOT_RUN",
+  "final_inventory_scope": "C09 staged source snapshot before C09 commit, excludes generated docs and no claim functional parity",
+  "final_inventory_sha256": "de5f644cab915851f741b1020a24341f3f374b9976607aa6ce6a8820b86a9eaa",
+  "final_inventory_groups": [
+    {
+      "bytes": 508211,
+      "files": 76,
+      "language": "Python",
+      "newline_count": 9560,
+      "role": "archived_independent_oracle"
+    },
+    {
+      "bytes": 1378183,
+      "files": 183,
+      "language": "Python",
+      "newline_count": 30592,
+      "role": "historical_tool_or_oracle_needs_consumer_review"
+    },
+    {
+      "bytes": 16926,
+      "files": 3,
+      "language": "Python",
+      "newline_count": 278,
+      "role": "isolated_frontend"
+    },
+    {
+      "bytes": 17593,
+      "files": 3,
+      "language": "Python",
+      "newline_count": 380,
+      "role": "legacy_cli_adapter_with_oracle"
+    },
+    {
+      "bytes": 3722257,
+      "files": 249,
+      "language": "Python",
+      "newline_count": 92315,
+      "role": "legacy_science_or_support_not_certified_ported"
+    },
+    {
+      "bytes": 141301,
+      "files": 13,
+      "language": "Python",
+      "newline_count": 3787,
+      "role": "legacy_ui_needs_consumer_review"
+    },
+    {
+      "bytes": 21408,
+      "files": 1,
+      "language": "Python",
+      "newline_count": 388,
+      "role": "receipt_presentation"
+    },
+    {
+      "bytes": 2246277,
+      "files": 327,
+      "language": "Python",
+      "newline_count": 57629,
+      "role": "reference_or_regression_test"
+    },
+    {
+      "bytes": 9367,
+      "files": 1,
+      "language": "Rust",
+      "newline_count": 321,
+      "role": "historical_tool_or_oracle_needs_consumer_review"
+    },
+    {
+      "bytes": 2849733,
+      "files": 161,
+      "language": "Rust",
+      "newline_count": 70528,
+      "role": "rust_source"
+    }
+  ]
+}

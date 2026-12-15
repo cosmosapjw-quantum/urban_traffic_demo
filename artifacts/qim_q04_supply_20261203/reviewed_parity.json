@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "new_actual_days": 4,
+  "byte_equal_files": 18,
+  "compared_files": 24,
+  "final_state_digest_equal_days": 2,
+  "all_observations_equal": true,
+  "all_scientific_fields_equal": true,
+  "provenance_links_verified": true,
+  "rows": [
+    {
+      "arm": "s0",
+      "epoch": 7,
+      "byte_equal_files": 6,
+      "state_digests_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "arm": "s0",
+      "epoch": 8,
+      "byte_equal_files": 3,
+      "state_digests_equal": false,
+      "scientific_fields_equal": true
+    },
+    {
+      "arm": "s1",
+      "epoch": 7,
+      "byte_equal_files": 6,
+      "state_digests_equal": true,
+      "scientific_fields_equal": true
+    },
+    {
+      "arm": "s1",
+      "epoch": 8,
+      "byte_equal_files": 3,
+      "state_digests_equal": false,
+      "scientific_fields_equal": true
+    }
+  ],
+  "scope": "final reviewed binary; epoch8 identity differs through previous runtime-bearing day report SHA; exact physical fields equal"
+}

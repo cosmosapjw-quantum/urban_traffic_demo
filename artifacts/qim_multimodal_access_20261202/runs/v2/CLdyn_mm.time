@@ -1,0 +1,23 @@
+	Command being timed: "prlimit --as=8589934592 -- /home/cosmosapjw/metroflow_qim_multimodal_raw_20261202/bin/metroflow-qim-run.m2 /home/cosmosapjw/metroflow_qim_multimodal_raw_20261202/manifests/valley_weekday_s7.bridge_closure.dt5.json 86400 /home/cosmosapjw/metroflow_qim_multimodal_raw_20261202/v2/CLdyn_mm.json 28800,43200,86400 kinematic-wave;routing=dynamic;mm=/home/cosmosapjw/metroflow_qim_multimodal_raw_20261202/inputs_exp/closure.arterial-high.mm.json"
+	User time (seconds): 14.05
+	System time (seconds): 0.57
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.63
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 627592
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 230219
+	Voluntary context switches: 0
+	Involuntary context switches: 117
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 20464
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

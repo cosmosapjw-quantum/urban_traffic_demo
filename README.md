@@ -1,9 +1,51 @@
 # Metroflow Urban Traffic Research Simulator
 
 Metroflow는 결정론적 합성 도시, mesoscopic link/node flow, 동적 경로 탐색,
-active agents, replay, 정적 지도 진단, 그리고 optional Rust/JAX 실험 표면을
-결합하는 연구용 프로토타입이다. Python 3.12 + NumPy baseline이 권위 경로이며,
-현재 구현은 실도시 검증이나 완결된 100k 통합 시뮬레이션으로 간주하면 안 된다.
+active agents, replay 및 지연 도시발전 연구용 프로토타입이다.
+
+**현재 실행 권위 (QIM-KW Primary v1.5.1): Rust backend, Python frontend only.**
+[과학 정본](docs/qim/RESEARCH_SSOT_KO.md), [활성 수용 계획](docs/qim/PLAN.json), [Q10 릴리스 게이트](artifacts/q10_release_recovery_20261214/Q10_RELEASE_GATE.json), [Q10 릴리스 명세](artifacts/q10_release_recovery_20261214/Q10_RELEASE_MANIFEST.json)을 따른다.
+v1.5.1 승인 검증은 `metroflow-q10-release-gate --root . --require-approved` 및 `metroflow plan validate --root .`로 수행한다. 기존 `v1.5.0` 태그(`PLAN_1_5_0.json`)와 `v1.4.0`(`PLAN_1_4.json`) 및 초기 `FAILED`/`VERIFIED_SCOPED` 기록은 그대로 보존한다.
+원본 exact V03은 역사적 참조 모형으로 보존하며, 25,760 s의 미완주 기록과 이전 수용 계약은
+변경 없이 유지한다. QIM-KW는 100,000명 세 도시 실제 24h replay 기반의 개발 엔진이다.
+새 후보 수용과 제품 release는 별도 판정한다.
+v1.5.1 후보 정비 기록(Q11)은 [과학 정본 Q11](docs/qim/RESEARCH_SSOT_KO.md)과 [형태 기록 §10.19](docs/research/CITY_MORPHOLOGY_20261207.md)에 있다. 생산 생성기 v2.1(`fabric-prod-*`)의 블록은 held-out 도시보다 크며, 사전 등록한 v2.2 교정은 기준 미달로 철회했다. 기존 `v1.5.0` 태그는 Q09 코드가 없는 `01c80b43`을 가리키고, Q09 릴리스 상태는 `46287c81`이다.
+정정: 위 "블록이 held-out 도시보다 크다"는 기록이 뒷받침하지 않아 철회한다. v2.1은 v2.0보다 도시의 블록 면적 분포에서 멀다(부호 없는 거리 비). 블록 크기의 대소는 기록에 없다.
+
+[교통 물리와 경로 선택 실험](docs/research/Q08_TRAFFIC_PHYSICS_KO.md) · [실험 결과](results/q08_release_candidate_20261209/s3/)
+
+네 시간 간격 비교는 Rust 실행기 `metroflow-grid`와 `metroflow qim-converge physics-audit`로 수행한다.
+물리 관측은 선택 사항이며 경로 정책을 자동으로 바꾸지 않는다.
+
+```sh
+cargo build --release --workspace --bins
+export PATH="$PWD/target/release:$PATH"
+# Native prepare + multimodal sidecar (held-out growth trajectory).
+metroflow native prepare-frozen . scenarios/v1/release_matrix.json valley_weekday_s7 1 5 valley.json prep.json
+metroflow native qim-mm-prepare . scenarios/v1/release_matrix.json valley_weekday_s7 valley.json arterial-high mm.json
+metroflow plan validate --root .
+# Repeat scoped active-model acceptance on a fresh directory:
+# metroflow qim-acceptance --root . --out NEW_OUTPUT
+metroflow run --manifest valley.json --mm mm.json --until 86400 --out day.json --digest-times 28800,43200,86400
+python -m pip install ./frontend
+metroflow-ui day.json
+```
+
+QIM-KW with offer wait clock and live-transfer dispatch is the default run engine. Supply an explicit sidecar via `--mm`. QIM uses one simulation thread per process.
+`--checkpoint` writes a native saved state and checkpoint receipt; `--resume` requires `--prior-receipt` and verifies checkpoint, manifest and multimodal identity before continuing its saved law.
+The active contract preserves the v1.0.0 failed Coastal 8h empty-cohort result and validates a documented 12h weekend observation window, unchanged tolerances. All nine physical days and independent restarts passed. Product release remains a separate user decision.
+Use `--spec 'kinematic-wave;admit=offer;wait_clock=offer'` for the pass comparison law.
+Use `--engine exact` and `metroflow plan-akm4` for historical runs and plans.
+
+No native command calls Python or silently falls back to Python science. Missing
+backend binaries fail closed. Old Python/NumPy/JAX/Torch code in src/metroflow
+and tools is preserved for compatibility, reference comparisons and explicit
+oracles; root Python package is historical, not the new active frontend.
+Use `METROFLOW_ENABLE_PYTHON_ORACLE=1` for opted-in legacy CLI science.
+Historical extension build: `maturin develop --manifest-path crates/metroflow-rust/Cargo.toml --no-default-features --features python-extension`.
+Do not infer complete feature migration or Rust language share from native CLI coverage.
+
+## Historical implementation notes (2026-07 onward; not current backend authority)
 
 외부 감사용 전체 발전사, 알고리즘 설명, 실패한 실험, claim boundary, 재현
 절차는 `docs/audit/metroflow_external_audit_20260711/README.md`에서 시작한다.
@@ -17,13 +59,12 @@ active agents, replay, 정적 지도 진단, 그리고 optional Rust/JAX 실험 
 ## 로컬 Python / GPU 기준
 - Ubuntu 24.04 기본 Python 3.12를 기준으로 한다.
 - repo-local `.venv`를 사용한다.
-- 기본 설치는 NumPy baseline만 요구한다.
+- 역사적 Python oracle의 기본 설치는 NumPy만 요구한다.
 - NVIDIA RTX 3080 Ti 12GB는 optional `jax` extra의 JAX CUDA 13과 Optax를
   GPU benchmark/NN experiment에만 선택적으로 사용한다.
-- core loop 기본값은 항상 baseline이며, JAX/CUDA 경로는 명시적으로 요청한 경우에만 사용한다.
+- 당시 역사적 core loop 기본값은 NumPy baseline이었다. 현재 manifest 실행은 Rust다.
 - JAX/GPU와 NN surrogate는 route scoring, policy scoring, dense flow batch처럼 tensor-friendly stage의
-  후보 실험 표면으로 유지한다. Python/NumPy baseline만 replay와 validation authority이며 Rust는
-  parity-tested optional accelerator다.
+  후보 실험 표면으로 유지한다. 아래 Python/NumPy replay authority 및 optional Rust accelerator 설명은 역사적 상태이며 현재 native 실행 계약이 아니다.
 - cost-to-go NN 실험은 baseline Dijkstra label, ID-free versioned model inputs,
   target-independent destination-group split을 먼저 요구한다. Row-local v1은
   cross-city 일반화 증거가 아니며 runtime route legality를 소유하지 않는다.

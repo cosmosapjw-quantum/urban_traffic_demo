@@ -1,0 +1,41 @@
+{
+  "schema": "q04-exact-delivery-copies-v1",
+  "files": [
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/c09_admit_recovery1.py",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/delivery_admin/admission_recovery1/c09_admit_recovery1.py",
+      "sha256": "c6c1eef1ff5a7603e5549178a63c3a49cccc5d724471ad253f1c9e823952ecdd",
+      "bytes": 15058
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/C09_RECOVERY1_INPUTS.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/delivery_admin/admission_recovery1/C09_RECOVERY1_INPUTS.json",
+      "sha256": "b054feb6273172193850019474474c0c8146f0b97e83977b08ac6f796697fd78",
+      "bytes": 6311
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/C09_RECOVERY1_GUIDE.md",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/delivery_admin/admission_recovery1/C09_RECOVERY1_GUIDE.md",
+      "sha256": "be52641bced7d1270524bde2c72e8d703166ae14a7ecc9ef43761f7918ab7e55",
+      "bytes": 3898
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/C09_RECOVERY1_PREPARATION.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/delivery_admin/admission_recovery1/C09_RECOVERY1_PREPARATION.json",
+      "sha256": "1cb7ae13674b9eeb15af7f524f0a8ec616508310dac5cb547680c1c7fda958eb",
+      "bytes": 1942
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/c09_recovery1_help.txt",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/delivery_admin/admission_recovery1/c09_recovery1_help.txt",
+      "sha256": "b0f9e4ecf7c71d3b8d19de926d68bdee93a658ee44ca4036370aebfb94787a21",
+      "bytes": 473
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_publication/c09_recovery1_help.stderr",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/delivery_admin/admission_recovery1/c09_recovery1_help.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ]
+}

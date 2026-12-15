@@ -1,0 +1,81 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "R07",
+  "title": "비용 측정",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "130f80386f907102e4a2945bfeb12a53a1e9743b",
+  "upstream_receipts": {
+    "B01": {
+      "path": "results/q10_release_recovery/B01/1/witness.json",
+      "sha256": "0ce9c7c0732060e3a0a558c2a24e2c09eeae89ee475d1cdf5281e9303d935a80"
+    }
+  },
+  "budget_specification": {
+    "ab_ba_ab_crossover_protocol": {
+      "threads": 1,
+      "grids_s": [1.25, 0.625],
+      "pairs_per_grid": 3,
+      "pair_orders": ["AB", "BA", "AB"],
+      "arms": ["A_plain", "B_fast"],
+      "horizon_s": 86400.0,
+      "required_columns": [
+        "phase", "grid", "step_s", "pair_index", "pair_order", "slot_index",
+        "arm", "fast_active", "start_s", "end_s", "wall_s", "sim_wall_s",
+        "peak_rss_bytes", "rusage_maxrss_bytes", "copied_bytes", "state_end_sha256"
+      ],
+      "state_parity_requirement": "All 6 full-day rows per grid + 43,200 s save/resume end hash MUST match bit-for-bit on the same input/demand/binary."
+    },
+    "strict_target_bounds_for_designated_fast_runs": {
+      "wall_s_strict_lt": 600.0,
+      "peak_rss_bytes_strict_lt": 4294967296,
+      "boundary_equality_policy": "wall_s == 600.0 or peak_rss_bytes == 4294967296 MUST FAIL (strict <).",
+      "dual_check": "Both per-grid fast median (2 medians) AND all 6 individual fast rows must satisfy strict < 600.0 s and < 4 GiB.",
+      "no_regime_mixing": "Designated fast-path 600 s / 4 GiB budget is kept strictly separate from general single-thread simulation limit (7,200 s / 8 GiB) and separate clock experiments."
+    },
+    "independent_raw_reaggregation_rule": "C05/C10 verifier parses timing.csv directly from raw rows and rejects resealed-only tampering (such as B01 920.534734 s), duplicate/missing rows, NaN, bad units, mismatched hashes, fast_active=false on B_fast, and summary contradictions.",
+    "route_certification_separation": {
+      "separate_measurements": ["preprocess_csr_hfree_envelope_s", "parallel_search_s", "day_sim_s", "combined_latency_s"],
+      "rayon_scratch_bound_bytes_per_thread": "n_cells * 24 + max_frontier_entries * 32 (~3.33 MiB/thread at 5,432 cells, 100k frontier)",
+      "simd_and_parallel_determinism": "Independent per-trip scratch buffers merged strictly in ascending trip_id order; SIMD tail elements must match scalar exactly; floating-point reassociation absorbed by outward 1-ULP intervals.",
+      "budget_abort_status": "Any trip hitting step/time/memory cap is emitted strictly as Unresolved with sound [L, U] and NEVER promoted to Exact."
+    }
+  },
+  "tools": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "commands": [
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked -j3 -p metroflow-control --test q10_theory_suite",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "exact_600s_rejected": {
+      "expected": false,
+      "measured": false,
+      "unit": "bool (meets_budget)",
+      "tolerance": "exact"
+    },
+    "exact_4gib_rejected": {
+      "expected": false,
+      "measured": false,
+      "unit": "bool (meets_budget)",
+      "tolerance": "exact"
+    },
+    "unit_tests_passed": {
+      "expected": 9,
+      "measured": 9,
+      "unit": "tests",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "r07_meets_strict_fast_budget(600.0, 160_000_000) == false and r07_meets_strict_fast_budget(320.0, 4_294_967_296) == false.",
+  "diff_identifier": "R07-budget-and-raw-row-spec",
+  "resources": {
+    "test_wall_s": 5.0
+  },
+  "residual_risks": [
+    "Uncontended live C05 AB-BA-AB execution (~35-45 min total across 12 full-day + 4 restart runs) must be scheduled with zero competing CPU jobs on the final C04 engine binary."
+  ]
+}

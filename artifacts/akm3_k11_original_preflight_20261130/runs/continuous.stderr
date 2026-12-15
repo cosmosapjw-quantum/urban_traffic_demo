@@ -1,0 +1,9 @@
+K11 phase 21600s: advance 0.001s, state bytes 54187318, used links 0, active runs 0
+K11 phase 25200s: advance 0.216s, state bytes 54920149, used links 102, active runs 0
+K11 phase 28800s: advance 2.395s, state bytes 69995050, used links 1199, active runs 2091
+K11 phase 32400s: advance 3.683s, state bytes 93707289, used links 1202, active runs 6237
+K11 phase 39600s: advance 4.228s, state bytes 111394692, used links 1202, active runs 4132
+K11 phase 57600s: advance 6.290s, state bytes 142718028, used links 1212, active runs 4138
+K11 phase 61200s: advance 0.617s, state bytes 144196481, used links 1212, active runs 0
+K11 phase 64800s: advance 2.362s, state bytes 151456558, used links 1212, active runs 2073
+K11 phase 72000s: advance 3.119s, state bytes 159872311, used links 1212, active runs 0

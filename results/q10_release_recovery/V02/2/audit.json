@@ -1,0 +1,60 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "V02",
+  "title": "적대적 감사",
+  "attempt": 2,
+  "status": "VERIFIED",
+  "verdict": "PASS",
+  "independent_auditor_verified": true,
+  "auditor_subagent_id": "7cb975f8-50b2-4772-a193-cb5d745dcac1",
+  "input_commit": "b2bf97bdb801dc91922a324d74d05f417b121a33",
+  "prior_failed_attempt": {
+    "path": "results/q10_release_recovery/V02/1/audit.json",
+    "sha256": "9f092908c62ff79e4694d3ef0e1b2a1922b78de04b16609712a6b332c1f7a8d3",
+    "verdict": "FAIL"
+  },
+  "upstream_receipts": {
+    "C10": {
+      "path": "results/q10_release_recovery/C10/2/gate.json",
+      "sha256": "e721217ad9d44a0fff0735e6f924f1d58f5203c793c8d80b0044f3a154fa82d1"
+    },
+    "V01": {
+      "path": "results/q10_release_recovery/V01/3/cleanroom.json",
+      "sha256": "d5c2ce80cdb7deb0401b3704f9c93e9641e5be85ddc98f61eb0411e628ed030e"
+    }
+  },
+  "class_a_defects_open": 0,
+  "class_b_defects_open": 0,
+  "required_tests_executed": 505,
+  "audit_breakdown": {
+    "independent_python_crypto_numeric_schema_assertions": 490,
+    "git_diff_lean_hygiene_plan_boundary_checks": 15,
+    "failures": 0
+  },
+  "remediated_defects_verified": {
+    "A1": "VERIFIED_RESOLVED (C06/2 all 9 arms outward n=28613, peak n=8433, censored+uncensored==n)",
+    "A2": "VERIFIED_RESOLVED (C05/3 uncensored_trips=28613, censored_trips=0, q10_perf_verify enforced)",
+    "A3": "VERIFIED_RESOLVED (C06/2 Pass-2 <=1e-9 Exact coercion removed, 0 trips affected, regression test added)",
+    "A4": "VERIFIED_RESOLVED (C08/2 exact R09 10,000-draw seed-20261214 geometric-mean gridiron=0.6319 CI95 [0.5239,0.7847] < 1.0 + separate Q09 2k arithmetic ratio 0.6406 CI95 [0.5440,0.7683])",
+    "A5": "VERIFIED_RESOLVED (C10/2 tamper test #7 header-resolved wall_s col 10 & meets_600s_target col 24, both false/true fail citing 600.0/meets_600s_target)",
+    "A6": "VERIFIED_RESOLVED (C10/2 PROVEN_REGRESSION fixed + test #9 + full C06/C07/C08/C09 re-aggregation checks)",
+    "A7": "VERIFIED_RESOLVED (V01/3 disjoint workspace test accounting: 887 lib + 315 bins + 130 integration + 0 doc = 1332 unique passed, 0 overlap)",
+    "A8": "VERIFIED_RESOLVED (rust-toolchain.toml channel=stable committed, V01/3 native rustc 1.100.1 without override, C05/3 86,400s bit-parity across 1.99.0 and 1.100.1)",
+    "B1": "VERIFIED_RESOLVED (C07/2 dedicated_closed_ablation on s65_197 closure: distinct state_sha256, 30,020/30,020 completion, locked_end=0 on coarse & fine)",
+    "M1": "VERIFIED (C05/2 NTFS stall honestly preserved FAILED; C05/3 local NVMe 273.081 s coarse / 323.091 s fine, max 325.121 s << 600 s)",
+    "M2": "VERIFIED (C02/2 negative/NaN t0 rejected, admissible_f 1-ULP downward guard)",
+    "M3": "VERIFIED (qim_resume_state emits transit_row_orig_cells & transit_row_parent_links, verified live in C07/2 & C09/2 + unit test)",
+    "M4": "VERIFIED (5 contract_witness_id entries bijectively checked against Q10_VERIFICATION_CONTRACT.json)",
+    "M5": "VERIFIED (rust-toolchain.toml committed cleanly, local AGENTS.md left uncommitted)",
+    "M6": "VERIFIED (C09/2 records full 86,400 s TransitRowMode::Off bit-parity backed by C05/3)"
+  },
+  "protected_pins_and_hygiene": {
+    "protected_files_zero_diff": true,
+    "lean4_40_theorems_zero_sorry_standard_axioms": true,
+    "prior_attempts_and_failures_preserved": true,
+    "sha256sums_37_of_37_verified": true,
+    "host_path_leaks": 0,
+    "candidate_ready_non_self_approval_verified": true
+  },
+  "diff_identifier": "V02-round2-adversarial-falsification-pass"
+}

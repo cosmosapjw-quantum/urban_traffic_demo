@@ -1,0 +1,1 @@
+Debug suite deliberately interrupted during primary plan validate (after 12/13 CLI tests passed); SHA processing in unoptimized profile. Full optimized suite rerun below. Not a scientific failure.

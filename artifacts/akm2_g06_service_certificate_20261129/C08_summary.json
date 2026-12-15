@@ -1,0 +1,128 @@
+{
+  "alternative_added_seat_utilization_fraction": 0.206644,
+  "alternative_assigned_cohort_count": 36,
+  "alternative_max_nominal_route_cost_s": 556.6157413188625,
+  "alternative_min_end_of_day_slack_s": 6741,
+  "alternative_min_outward_slack_s": 3141,
+  "alternative_min_return_slack_s": 6750,
+  "alternative_pair_prefix_values": [
+    {
+      "conditional_trip_mass_q": 449143200000,
+      "conditional_trip_persons": 28.07145,
+      "optimal_activity_mass_q_under_restricted_contract": 224571600000,
+      "pair_budget": 1
+    },
+    {
+      "conditional_trip_mass_q": 746982000000,
+      "conditional_trip_persons": 46.686375,
+      "optimal_activity_mass_q_under_restricted_contract": 373491000000,
+      "pair_budget": 2
+    },
+    {
+      "conditional_trip_mass_q": 1318348080000,
+      "conditional_trip_persons": 82.396755,
+      "optimal_activity_mass_q_under_restricted_contract": 659174040000,
+      "pair_budget": 4
+    },
+    {
+      "conditional_trip_mass_q": 2294825760000,
+      "conditional_trip_persons": 143.42661,
+      "optimal_activity_mass_q_under_restricted_contract": 1147412880000,
+      "pair_budget": 8
+    },
+    {
+      "conditional_trip_mass_q": 3174051840000,
+      "conditional_trip_persons": 198.37824,
+      "optimal_activity_mass_q_under_restricted_contract": 1587025920000,
+      "pair_budget": 12
+    }
+  ],
+  "alternative_prefix_scope": "mathematical prefixes of the same one authored scenario, not additional executed service scenarios",
+  "alternative_unallocated_person_trips": 29801.62176,
+  "bus_uncompleted_lower_bound_person": 29999.43824625,
+  "ceiling_stages": [
+    {
+      "id": "demand",
+      "mass_q": 480000000000000,
+      "person_trips": 30000.0
+    },
+    {
+      "id": "aggregate_seats",
+      "mass_q": 15360000000000,
+      "person_trips": 960.0
+    },
+    {
+      "id": "od_only",
+      "mass_q": 26831400000,
+      "person_trips": 1.6769625
+    },
+    {
+      "id": "profile_start_only",
+      "mass_q": 26831400000,
+      "person_trips": 1.6769625
+    },
+    {
+      "id": "declared_ready_all_later",
+      "mass_q": 26831400000,
+      "person_trips": 1.6769625
+    },
+    {
+      "id": "native_fixed_assignment",
+      "mass_q": 26831400000,
+      "person_trips": 1.6769625
+    },
+    {
+      "id": "native_parent_aware",
+      "mass_q": 8988060000,
+      "person_trips": 0.56175375
+    }
+  ],
+  "nonoverlapping_loss_decomposition": [
+    {
+      "from": "demand",
+      "loss_person_trips": 29040.0,
+      "loss_q": 464640000000000,
+      "to": "aggregate_seats"
+    },
+    {
+      "from": "aggregate_seats",
+      "loss_person_trips": 958.3230375,
+      "loss_q": 15333168600000,
+      "to": "od_only"
+    },
+    {
+      "from": "od_only",
+      "loss_person_trips": 0.0,
+      "loss_q": 0,
+      "to": "profile_start_only"
+    },
+    {
+      "from": "profile_start_only",
+      "loss_person_trips": 0.0,
+      "loss_q": 0,
+      "to": "declared_ready_all_later"
+    },
+    {
+      "from": "declared_ready_all_later",
+      "loss_person_trips": 0.0,
+      "loss_q": 0,
+      "to": "native_fixed_assignment"
+    },
+    {
+      "from": "native_fixed_assignment",
+      "loss_person_trips": 1.11520875,
+      "loss_q": 17843340000,
+      "to": "native_parent_aware"
+    }
+  ],
+  "original_assigned_runs": 12,
+  "original_capacity_binding_runs": 0,
+  "original_direct_seat_utilization_fraction": 0.0017468359375,
+  "original_direct_supported_leg_count": 18,
+  "original_full_chain_ceiling_person": 0.0,
+  "original_parent_aware_seat_utilization_upper_fraction": 0.00058516015625,
+  "quanta_per_person": 16000000000,
+  "schema": "metroflow_akm2_g06_summary_v0",
+  "scope": "telescoping nested static upper bounds, separate authored paired certificate; not measured traffic completion",
+  "source_sha256": "f1099411bba2b56e0c1672b2c5e6db162d5aeded9a4bbb125fbba7c9464f5175"
+}

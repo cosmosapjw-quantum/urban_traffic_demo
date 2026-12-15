@@ -1,0 +1,1888 @@
+{
+  "schema": "metroflow_akm3_k13_disposition_v1",
+  "node": "K13",
+  "status": "VERIFIED_SCOPED",
+  "decision": "HELDOUT_TWO_ACTUAL_FULL_DAYS_FIXED_LAW_RESEARCH_ONLY",
+  "attempt": 1,
+  "source_head": "037bf0c4c8272a501d787f65b9115681260a5f16",
+  "law_identity": "akm3-k11-valley-weighted-rank-v0",
+  "selected": "akm3-k13-source-weighted-rank-v0",
+  "scope": "Two frozen original-derived connected cities, same K11 physics and K06 service construction, 0 to 86400s and independent suffix replays; new streaming checkpoint format only; not original native V03 product acceptance.",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "release_accepted": false,
+  "original_transport_ticks": 0,
+  "original_full_days_passed": 0,
+  "original_8h_refinements_passed": 0,
+  "research_full_days_passed": 3,
+  "new_research_full_days_passed": 2,
+  "full_run_attempts": 2,
+  "cases": {
+    "river_weekday_s17": {
+      "source_sha": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+      "input_sha": "6e09362e9b8d8d33a2081c96a3b18f56bad0ca54f74b3cb0ef7e4eea07673baa",
+      "source_census": {
+        "alternative_bus_runs": 40,
+        "bus_cohorts": 30,
+        "bus_supported_q": 1006141920000,
+        "bus_unassessed_q": 478993858080000,
+        "car_cohorts": 847011,
+        "car_intrazonal_q": 4268654784000,
+        "car_no_route_q": 932619744000,
+        "car_supported_q": 1146798725472000,
+        "car_unassessed_q": 5201274528000,
+        "cargo_supported_g": 999850,
+        "cargo_unassessed_g": 150,
+        "cargo_unassessed_rows": 1,
+        "noncar_unassessed_q": 288000000000000,
+        "original_empty_bus_runs": 24,
+        "source_bus_q": 480000000000000,
+        "source_calendar_legs": 5093765,
+        "source_car_q": 1152000000000000,
+        "source_cargo_g": 1000000,
+        "source_noncar_q": 288000000000000,
+        "source_population": 100000
+      },
+      "law_identity": "akm3-k11-valley-weighted-rank-v0",
+      "model_identity": "akm3-k13-source-weighted-rank-v0",
+      "full_wall_s": 154.995870842,
+      "campaign_wall_s": 232.712931276,
+      "peak_rss_bytes": 2030911488,
+      "peak_as_bytes": 2534707200,
+      "address_space_limit_bytes": 6442450944,
+      "logical_steps": 691200,
+      "executed_steps": 292265,
+      "skipped_steps": 398935,
+      "runs": 1694642,
+      "owners": 847041,
+      "links": 3158,
+      "links_used": 2644,
+      "max_sampled_active_runs": 48065,
+      "max_sampled_occupied_links": 2345,
+      "max_sampled_span_rows": 54649,
+      "terminal_ledger": {
+        "alternative_bus_run_counts": {
+          "active": 0,
+          "cancelled": 0,
+          "disabled": 0,
+          "done": 40,
+          "planned": 0
+        },
+        "cargo": {
+          "mass_g": {
+            "active": 0,
+            "completed": 999850,
+            "pending": 0,
+            "unreleased": 0
+          },
+          "source_g": 1000000,
+          "supported_g": 999850,
+          "supported_rows": {
+            "active": 0,
+            "completed": 556,
+            "pending": 0,
+            "unreleased": 0
+          },
+          "unsupported_g": 150
+        },
+        "carrier_by_class": {
+          "bus": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 12288000000000,
+              "planned": 0
+            },
+            "delivered_rank": 12288000000000,
+            "dispatched_rank": 12288000000000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 64,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 192000000000
+          },
+          "car": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 4587194901888000,
+              "planned": 0
+            },
+            "delivered_rank": 4587194901888000,
+            "dispatched_rank": 4587194901888000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 1694022,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 80000000000
+          },
+          "truck": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 159976000000,
+              "planned": 0
+            },
+            "delivered_rank": 159976000000,
+            "dispatched_rank": 159976000000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 556,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 160000000000
+          }
+        },
+        "horizon_s": 86400,
+        "original_bus_run_counts": {
+          "active": 0,
+          "cancelled": 0,
+          "disabled": 0,
+          "done": 24,
+          "planned": 0
+        },
+        "person_by_mode": {
+          "bus": {
+            "active_q": 0,
+            "completed_chain_q": 503070960000,
+            "completed_q": 1006141920000,
+            "owner_q": 503070960000,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 1006141920000,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 480000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 60,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 1006141920000,
+            "unreleased_q": 0,
+            "unsupported_q": 478993858080000
+          },
+          "car": {
+            "active_q": 0,
+            "completed_chain_q": 573399362736000,
+            "completed_q": 1146798725472000,
+            "owner_q": 573399362736000,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 1146798725472000,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 1152000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 1694022,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 1146798725472000,
+            "unreleased_q": 0,
+            "unsupported_q": 5201274528000
+          },
+          "noncar": {
+            "active_q": 0,
+            "completed_chain_q": 0,
+            "completed_q": 0,
+            "owner_q": 0,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 288000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 0,
+            "unreleased_q": 0,
+            "unsupported_q": 288000000000000
+          }
+        },
+        "person_total": {
+          "active_q": 0,
+          "completed_q": 1147804867392000,
+          "pending_q": 0,
+          "reason_q": {
+            "active_egress": 0,
+            "active_onboard": 0,
+            "completed": 1147804867392000,
+            "pending_first": 0,
+            "pending_transfer": 0,
+            "unreleased_access_dwell": 0,
+            "unreleased_future": 0,
+            "unreleased_parent": 0
+          },
+          "source_q": 1920000000000000,
+          "supported_q": 1147804867392000,
+          "unreleased_q": 0,
+          "unsupported_q": 772195132608000
+        },
+        "quanta_per_person": 16000000000,
+        "rank": {
+          "delivered": 4599642877888000,
+          "dispatched": 4599642877888000,
+          "live": 0,
+          "pending": 0
+        },
+        "rank_per_m": 16000000000,
+        "schema": "metroflow_akm3_k12_terminal_ledger_v0",
+        "scope": "person-leg q and vehicle-equivalent run rank are distinct; original unsupported demand is not simulated; source population is not unique simulated owner count",
+        "source_calendar_legs": 5093765,
+        "source_population": 100000,
+        "vehicle_groups": {
+          "active": 0,
+          "parked": 847611,
+          "total": 847611
+        }
+      },
+      "checkpoint_bytes": 98763249,
+      "canonical_bytes": 846042671,
+      "checkpoint_sha256": "d8ab2d8c95c7671cc98bba1fd1796d345a2f7c44e5bbcd46cd9718f8eb4001b8",
+      "state_sha256": "afedcd8697617e9274dce4f6ac9471dd7c3a3151633d42cefc26fd6c3be6f982",
+      "replay_wall_s": 33.812676041,
+      "checkpoint_bytes_equal": true,
+      "refinement": {
+        "coarse": {
+          "bytes": 10680260,
+          "canonical_bytes": 338446321,
+          "sha256": "37d53310e72ca769b54cc2752a54c3ac05427d6b0685c71f056b8f25133c9417",
+          "state_sha256": "98d10bbeea3f8a229260d938bfe4391f844e444bc781db61143ada0cbca78308"
+        },
+        "coarse_completed_q": 150942411936000,
+        "coarse_only_q": 0,
+        "conditional_time_defined": true,
+        "delta_completed_q": 19429344000,
+        "fine": {
+          "bytes": 11190949,
+          "canonical_bytes": 370397610,
+          "sha256": "d75895c45010e546c51b3dcb8f062be219d06d5f35498bb121320594b6a88cf7",
+          "state_sha256": "4bacfa2b1446c44736d248327f6416d2ac92713ac4cfb31a87f407bf8330cc64"
+        },
+        "fine_completed_q": 150961841280000,
+        "fine_only_q": 19429344000,
+        "fine_peak_as_bytes": 2534707200,
+        "fine_peak_rss_bytes": 2031173632,
+        "fine_wall_s": 33.775620333,
+        "full_canonical_bytes": 846042671,
+        "full_checkpoint_bytes": 98763249,
+        "full_peak_rss_bytes": 2030911488,
+        "full_wall_s": 154.995870842,
+        "matched_completed_legs": 111327,
+        "matched_completed_q": 150942411936000,
+        "max_abs_delta_s": 19.0,
+        "owners_checked": 847041,
+        "p95_abs_delta_s": 1.25,
+        "scope": "8h matched prefix only; undefined completion-time differences if no completed legs",
+        "weighted_mean_abs_delta_s": 0.6207806667600486
+      },
+      "independent": {
+        "status": "PASS",
+        "case": "river_weekday_s17",
+        "scope": "independent streaming source/graph/registry/plan and terminal state audit, not dynamics integration",
+        "source_census": {
+          "positive": 848868,
+          "source_bus_q": 480000000000000,
+          "source_car_q": 1152000000000000,
+          "source_noncar_q": 288000000000000,
+          "source_cargo_g": 1000000,
+          "cargo_supported_g": 999850,
+          "cargo_unassessed_g": 150,
+          "cargo_unassessed_rows": 1,
+          "car_intrazonal_q": 4268654784000,
+          "car_supported_q": 1146798725472000,
+          "car_cohorts": 847011,
+          "car_no_route_q": 932619744000,
+          "bus_supported_q": 1006141920000,
+          "bus_cohorts": 30,
+          "car_unassessed_q": 5201274528000,
+          "bus_unassessed_q": 478993858080000,
+          "noncar_unassessed_q": 288000000000000
+        },
+        "routes": 1694642,
+        "owners": 847041,
+        "events": 8472762,
+        "event_counts": {
+          "Dispatch": 1694642,
+          "Arrive": 1694642,
+          "Board": 1694142,
+          "Alight": 1694142,
+          "LegComplete": 1694082,
+          "Load": 556,
+          "Deliver": 556
+        },
+        "ring_entries": 976534,
+        "canonical_bytes": 846042671,
+        "terminal_ledger_exact": true,
+        "rank": {
+          "delivered": 4599642877888000,
+          "dispatched": 4599642877888000,
+          "live": 0,
+          "pending": 0
+        },
+        "person_times_conditional_completed": {
+          "car": {
+            "weight": 1146798725472000,
+            "weighted_mean_s": 756.7462076945258,
+            "weighted_p50_s": 741.75,
+            "weighted_p95_s": 1139.25,
+            "max_s": 1962.0
+          },
+          "bus": {
+            "weight": 1006141920000,
+            "weighted_mean_s": 13120.080219687099,
+            "weighted_p50_s": 12995.5,
+            "weighted_p95_s": 27504.125,
+            "max_s": 27572.25
+          }
+        },
+        "carrier_times_conditional_completed": {
+          "car": {
+            "weight": 4587194901888000,
+            "weighted_mean_s": 341.80119884706824,
+            "weighted_p50_s": 331.0,
+            "weighted_p95_s": 643.0,
+            "max_s": 1088.75
+          },
+          "bus": {
+            "weight": 12288000000000,
+            "weighted_mean_s": 198.783203125,
+            "weighted_p50_s": 216.375,
+            "weighted_p95_s": 509.125,
+            "max_s": 509.5
+          },
+          "truck": {
+            "weight": 159976000000,
+            "weighted_mean_s": 480.29637883182477,
+            "weighted_p50_s": 506.5,
+            "weighted_p95_s": 763.375,
+            "max_s": 914.875
+          }
+        },
+        "carrier_excess_over_discrete_free_delay_lower_bound": {
+          "car": {
+            "weight": 4587194901888000,
+            "weighted_mean_s": 1.4417778971553887,
+            "weighted_p50_s": 0.75,
+            "weighted_p95_s": 5.25,
+            "max_s": 33.375
+          },
+          "bus": {
+            "weight": 12288000000000,
+            "weighted_mean_s": 7.796875,
+            "weighted_p50_s": 5.375,
+            "weighted_p95_s": 21.375,
+            "max_s": 26.75
+          },
+          "truck": {
+            "weight": 159976000000,
+            "weighted_mean_s": 0.12824423663549533,
+            "weighted_p50_s": 0.125,
+            "weighted_p95_s": 0.125,
+            "max_s": 2.375
+          }
+        },
+        "independent_dynamics": false
+      },
+      "all_demand_completion_fraction": 0.5978150351,
+      "supported_completion_fraction": 1.0,
+      "service_registry": {
+        "considered_decisions": {
+          "ADMITTED": 12
+        },
+        "delay": {
+          "completed": 46,
+          "max_ticks": 846,
+          "red": true,
+          "trace_sha256": "74ced524d13c59258f0710c5fa35c1ed1ef368900757e1a9ab6edee8dda2ef7a"
+        },
+        "groups": [
+          {
+            "connections": [
+              {
+                "arrive": 1440846,
+                "cargo_g": 0,
+                "depart": 1382400,
+                "from": "14",
+                "id": "k06-g01-0",
+                "path": [
+                  "s:g8:18>g8:19|0",
+                  "s:g8:19>g9:19|0",
+                  "s:g9:18>g9:19|1",
+                  "s:g10:18>g9:18|1",
+                  "s:g10:18>g11:18|0",
+                  "s:g11:18>g12:18|0",
+                  "s:g12:18>g13:18|0",
+                  "s:g13:18>g14:18|0"
+                ],
+                "scheduled_arrive": 1440000,
+                "seat_q": 640000000000,
+                "to": "106",
+                "vehicle": "k06-g01-A"
+              },
+              {
+                "arrive": 1500366,
+                "cargo_g": 0,
+                "depart": 1441920,
+                "from": "106",
+                "id": "k06-g01-1",
+                "path": [
+                  "s:g14:18>g15:18|0",
+                  "s:g15:18>g16:18|0",
+                  "s:g16:18>g17:18|0",
+                  "b:g17:18>g19:18|0",
+                  "s:g19:18>g19:19|0",
+                  "s:g19:19>g19:20|0",
+                  "s:g19:20>g20:20|0",
+                  "s:g20:20>g21:20|0",
+                  "s:g21:20>g22:20|0",
+                  "s:g22:20>g22:21|0",
+                  "s:g22:21>g23:21|0"
+                ],
+                "scheduled_arrive": 1499520,
+                "seat_q": 640000000000,
+                "to": "270",
+                "vehicle": "k06-g01-B"
+              },
+              {
+                "arrive": 2477646,
+                "cargo_g": 0,
+                "depart": 2419200,
+                "from": "270",
+                "id": "k06-g01-2",
+                "path": [
+                  "s:g22:21>g23:21|1",
+                  "s:g22:20>g22:21|1",
+                  "s:g21:20>g22:20|1",
+                  "s:g20:20>g21:20|1",
+                  "s:g19:20>g20:20|1",
+                  "s:g19:19>g19:20|1",
+                  "s:g19:18>g19:19|1",
+                  "b:g17:18>g19:18|1",
+                  "s:g16:18>g17:18|1",
+                  "s:g15:18>g16:18|1",
+                  "s:g14:18>g15:18|1"
+                ],
+                "scheduled_arrive": 2476800,
+                "seat_q": 640000000000,
+                "to": "106",
+                "vehicle": "k06-g01-B"
+              },
+              {
+                "arrive": 2537166,
+                "cargo_g": 0,
+                "depart": 2478720,
+                "from": "106",
+                "id": "k06-g01-3",
+                "path": [
+                  "s:g13:18>g14:18|1",
+                  "s:g12:18>g13:18|1",
+                  "s:g11:18>g12:18|1",
+                  "s:g10:18>g11:18|1",
+                  "s:g10:18>g9:18|0",
+                  "s:g9:18>g9:19|0",
+                  "s:g8:19>g9:19|1",
+                  "s:g8:18>g8:19|1"
+                ],
+                "scheduled_arrive": 2536320,
+                "seat_q": 640000000000,
+                "to": "14",
+                "vehicle": "k06-g01-A"
+              }
+            ],
+            "hub": "106",
+            "od": [
+              "14",
+              "270"
+            ]
+          },
+          {
+            "connections": [
+              {
+                "arrive": 1440846,
+                "cargo_g": 0,
+                "depart": 1382400,
+                "from": "59",
+                "id": "k06-g02-0",
+                "path": [
+                  "s:g12:18>g13:18|0",
+                  "s:g13:18>g14:18|0"
+                ],
+                "scheduled_arrive": 1440000,
+                "seat_q": 640000000000,
+                "to": "106",
+                "vehicle": "k06-g02-A"
+              },
+              {
+                "arrive": 1500366,
+                "cargo_g": 0,
+                "depart": 1441920,
+                "from": "106",
+                "id": "k06-g02-1",
+                "path": [
+                  "s:g14:18>g15:18|0",
+                  "s:g15:18>g16:18|0",
+                  "s:g16:18>g17:18|0",
+                  "b:g17:18>g19:18|0",
+                  "s:g19:18>g19:19|0",
+                  "s:g19:19>g19:20|0",
+                  "s:g19:20>g20:20|0",
+                  "s:g20:20>g21:20|0",
+                  "s:g21:20>g22:20|0",
+                  "s:g22:20>g22:21|0",
+                  "s:g22:21>g23:21|0"
+                ],
+                "scheduled_arrive": 1499520,
+                "seat_q": 640000000000,
+                "to": "270",
+                "vehicle": "k06-g02-B"
+              },
+              {
+                "arrive": 2477646,
+                "cargo_g": 0,
+                "depart": 2419200,
+                "from": "270",
+                "id": "k06-g02-2",
+                "path": [
+                  "s:g22:21>g23:21|1",
+                  "s:g22:20>g22:21|1",
+                  "s:g21:20>g22:20|1",
+                  "s:g20:20>g21:20|1",
+                  "s:g19:20>g20:20|1",
+                  "s:g19:19>g19:20|1",
+                  "s:g19:18>g19:19|1",
+                  "b:g17:18>g19:18|1",
+                  "s:g16:18>g17:18|1",
+                  "s:g15:18>g16:18|1",
+                  "s:g14:18>g15:18|1"
+                ],
+                "scheduled_arrive": 2476800,
+                "seat_q": 640000000000,
+                "to": "106",
+                "vehicle": "k06-g02-B"
+              },
+              {
+                "arrive": 2537166,
+                "cargo_g": 0,
+                "depart": 2478720,
+                "from": "106",
+                "id": "k06-g02-3",
+                "path": [
+                  "s:g13:18>g14:18|1",
+                  "s:g12:18>g13:18|1"
+                ],
+                "scheduled_arrive": 2536320,
+                "seat_q": 640000000000,
+                "to": "59",
+                "vehicle": "k06-g02-A"
+              }
+            ],
+            "hub": "106",
+            "od": [
+              "59",
+              "270"
+            ]
+          },
+          {
+            "connections": [
+              {
+                "arrive": 1440846,
+                "cargo_g": 0,
+                "depart": 1382400,
+                "from": "59",
+                "id": "k06-g03-0",
+                "path": [
+                  "s:g11:18>g12:18|1",
+                  "s:g10:18>g11:18|1"
+                ],
+                "scheduled_arrive": 1440000,
+                "seat_q": 640000000000,
+                "to": "15",
+                "vehicle": "k06-g03-A"
+              },
+              {
+                "arrive": 1500366,
+                "cargo_g": 0,
+                "depart": 1441920,
+                "from": "15",
+                "id": "k06-g03-1",
+                "path": [
+                  "s:g10:18>g9:18|0",
+                  "s:g9:18>g9:19|0",
+                  "s:g8:19>g9:19|1",
+                  "s:g8:18>g8:19|1"
+                ],
+                "scheduled_arrive": 1499520,
+                "seat_q": 640000000000,
+                "to": "14",
+                "vehicle": "k06-g03-B"
+              },
+              {
+                "arrive": 2477646,
+                "cargo_g": 0,
+                "depart": 2419200,
+                "from": "14",
+                "id": "k06-g03-2",
+                "path": [
+                  "s:g8:18>g8:19|0",
+                  "s:g8:19>g9:19|0",
+                  "s:g9:18>g9:19|1",
+                  "s:g10:18>g9:18|1"
+                ],
+                "scheduled_arrive": 2476800,
+                "seat_q": 640000000000,
+                "to": "15",
+                "vehicle": "k06-g03-B"
+              },
+              {
+                "arrive": 2537166,
+                "cargo_g": 0,
+                "depart": 2478720,
+                "from": "15",
+                "id": "k06-g03-3",
+                "path": [
+                  "s:g10:18>g11:18|0",
+                  "s:g11:18>g12:18|0"
+                ],
+                "scheduled_arrive": 2536320,
+                "seat_q": 640000000000,
+                "to": "59",
+                "vehicle": "k06-g03-A"
+              }
+            ],
+            "hub": "15",
+            "od": [
+              "59",
+              "14"
+            ]
+          },
+          {
+            "connections": [
+              {
+                "arrive": 1440846,
+                "cargo_g": 0,
+                "depart": 1382400,
+                "from": "14",
+                "id": "k06-g04-0",
+                "path": [
+                  "s:g8:18>g8:19|0",
+                  "s:g8:19>g9:19|0",
+                  "s:g9:18>g9:19|1",
+                  "s:g10:18>g9:18|1"
+                ],
+                "scheduled_arrive": 1440000,
+                "seat_q": 640000000000,
+                "to": "15",
+                "vehicle": "k06-g04-A"
+              },
+              {
+                "arrive": 1500366,
+                "cargo_g": 0,
+                "depart": 1441920,
+                "from": "15",
+                "id": "k06-g04-1",
+                "path": [
+                  "s:g10:18>g11:18|0",
+                  "s:g11:18>g12:18|0"
+                ],
+                "scheduled_arrive": 1499520,
+                "seat_q": 640000000000,
+                "to": "59",
+                "vehicle": "k06-g04-B"
+              },
+              {
+                "arrive": 2477646,
+                "cargo_g": 0,
+                "depart": 2419200,
+                "from": "59",
+                "id": "k06-g04-2",
+                "path": [
+                  "s:g11:18>g12:18|1",
+                  "s:g10:18>g11:18|1"
+                ],
+                "scheduled_arrive": 2476800,
+                "seat_q": 640000000000,
+                "to": "15",
+                "vehicle": "k06-g04-B"
+              },
+              {
+                "arrive": 2537166,
+                "cargo_g": 0,
+                "depart": 2478720,
+                "from": "15",
+                "id": "k06-g04-3",
+                "path": [
+                  "s:g10:18>g9:18|0",
+                  "s:g9:18>g9:19|0",
+                  "s:g8:19>g9:19|1",
+                  "s:g8:18>g8:19|1"
+                ],
+                "scheduled_arrive": 2536320,
+                "seat_q": 640000000000,
+                "to": "14",
+                "vehicle": "k06-g04-A"
+              }
+            ],
+            "hub": "15",
+            "od": [
+              "14",
+              "59"
+            ]
+          },
+          {
+            "connections": [
+              {
+                "arrive": 1440846,
+                "cargo_g": 0,
+                "depart": 1382400,
+                "from": "58",
+                "id": "k06-g05-0",
+                "path": [
+                  "s:g12:15>g12:16|0",
+                  "s:g12:16>g12:17|0",
+                  "s:g12:17>g12:18|0",
+                  "s:g12:18>g13:18|0",
+                  "s:g13:18>g14:18|0"
+                ],
+                "scheduled_arrive": 1440000,
+                "seat_q": 640000000000,
+                "to": "106",
+                "vehicle": "k06-g05-A"
+              },
+              {
+                "arrive": 1500366,
+                "cargo_g": 0,
+                "depart": 1441920,
+                "from": "106",
+                "id": "k06-g05-1",
+                "path": [
+                  "s:g14:18>g15:18|0",
+                  "s:g15:18>g16:18|0",
+                  "s:g16:18>g17:18|0",
+                  "b:g17:18>g19:18|0",
+                  "s:g19:18>g19:19|0",
+                  "s:g19:19>g19:20|0",
+                  "s:g19:20>g20:20|0",
+                  "s:g20:20>g21:20|0",
+                  "s:g21:20>g22:20|0",
+                  "s:g22:20>g22:21|0",
+                  "s:g22:21>g23:21|0"
+                ],
+                "scheduled_arrive": 1499520,
+                "seat_q": 640000000000,
+                "to": "270",
+                "vehicle": "k06-g05-B"
+              },
+              {
+                "arrive": 2477646,
+                "cargo_g": 0,
+                "depart": 2419200,
+                "from": "270",
+                "id": "k06-g05-2",
+                "path": [
+                  "s:g22:21>g23:21|1",
+                  "s:g22:20>g22:21|1",
+                  "s:g21:20>g22:20|1",
+                  "s:g20:20>g21:20|1",
+                  "s:g19:20>g20:20|1",
+                  "s:g19:19>g19:20|1",
+                  "s:g19:18>g19:19|1",
+                  "b:g17:18>g19:18|1",
+                  "s:g16:18>g17:18|1",
+                  "s:g15:18>g16:18|1",
+                  "s:g14:18>g15:18|1"
+                ],
+                "scheduled_arrive": 2476800,
+                "seat_q": 640000000000,
+                "to": "106",
+                "vehicle": "k06-g05-B"
+              },
+              {
+                "arrive": 2537166,
+                "cargo_g": 0,
+                "depart": 2478720,
+                "from": "106",
+                "id": "k06-g05-3",
+                "path": [
+                  "s:g13:18>g14:18|1",
+                  "s:g12:18>g13:18|1",
+                  "s:g12:17>g12:18|1",
+                  "s:g12:16>g12:17|1",
+                  "s:g12:15>g12:16|1"
+                ],
+                "scheduled_arrive": 2536320,
+                "seat_q": 640000000000,
+                "to": "58",
+                "vehicle": "k06-g05-A"
+              }
+            ],
+            "hub": "106",
+            "od": [
+              "58",
+              "270"
+            ]
+          },
+          {
+            "connections": [
+              {
+                "arrive": 1440846,
+                "cargo_g": 0,
+                "depart": 1382400,
+                "from": "14",
+                "id": "k06-g06-0",
+                "path": [
+                  "s:g8:17>g8:18|1",
+                  "s:g8:16>g8:17|1",
+                  "s:g8:15>g8:16|1"
+                ],
+                "scheduled_arrive": 1440000,
+                "seat_q": 640000000000,
+                "to": "10",
+                "vehicle": "k06-g06-A"
+              },
+              {
+                "arrive": 1500366,
+                "cargo_g": 0,
+                "depart": 1441920,
+                "from": "10",
+                "id": "k06-g06-1",
+                "path": [
+                  "s:g8:15>g9:15|0",
+                  "s:g10:15>g9:15|1",
+                  "s:g10:15>g11:15|0",
+                  "s:g11:15>g12:15|0"
+                ],
+                "scheduled_arrive": 1499520,
+                "seat_q": 640000000000,
+                "to": "58",
+                "vehicle": "k06-g06-B"
+              },
+              {
+                "arrive": 2477646,
+                "cargo_g": 0,
+                "depart": 2419200,
+                "from": "58",
+                "id": "k06-g06-2",
+                "path": [
+                  "s:g11:15>g12:15|1",
+                  "s:g10:15>g11:15|1",
+                  "s:g10:15>g9:15|0",
+                  "s:g8:15>g9:15|1"
+                ],
+                "scheduled_arrive": 2476800,
+                "seat_q": 640000000000,
+                "to": "10",
+                "vehicle": "k06-g06-B"
+              },
+              {
+                "arrive": 2537166,
+                "cargo_g": 0,
+                "depart": 2478720,
+                "from": "10",
+                "id": "k06-g06-3",
+                "path": [
+                  "s:g8:15>g8:16|0",
+                  "s:g8:16>g8:17|0",
+                  "s:g8:17>g8:18|0"
+                ],
+                "scheduled_arrive": 2536320,
+                "seat_q": 640000000000,
+                "to": "14",
+                "vehicle": "k06-g06-A"
+              }
+            ],
+            "hub": "10",
+            "od": [
+              "14",
+              "58"
+            ]
+          },
+          {
+            "connections": [
+              {
+                "arrive": 1440846,
+                "cargo_g": 0,
+                "depart": 1382400,
+                "from": "58",
+                "id": "k06-g07-0",
+                "path": [
+                  "s:g11:15>g12:15|1",
+                  "s:g10:15>g11:15|1",
+                  "s:g10:15>g9:15|0",
+                  "s:g8:15>g9:15|1"
+                ],
+                "scheduled_arrive": 1440000,
+                "seat_q": 640000000000,
+                "to": "10",
+                "vehicle": "k06-g07-A"
+              },
+              {
+                "arrive": 1500366,
+                "cargo_g": 0,
+                "depart": 1441920,
+                "from": "10",
+                "id": "k06-g07-1",
+                "path": [
+                  "s:g8:15>g8:16|0",
+                  "s:g8:16>g8:17|0",
+                  "s:g8:17>g8:18|0"
+                ],
+                "scheduled_arrive": 1499520,
+                "seat_q": 640000000000,
+                "to": "14",
+                "vehicle": "k06-g07-B"
+              },
+              {
+                "arrive": 2477646,
+                "cargo_g": 0,
+                "depart": 2419200,
+                "from": "14",
+                "id": "k06-g07-2",
+                "path": [
+                  "s:g8:17>g8:18|1",
+                  "s:g8:16>g8:17|1",
+                  "s:g8:15>g8:16|1"
+                ],
+                "scheduled_arrive": 2476800,
+                "seat_q": 640000000000,
+                "to": "10",
+                "vehicle": "k06-g07-B"
+              },
+              {
+                "arrive": 2537166,
+                "cargo_g": 0,
+                "depart": 2478720,
+                "from": "10",
+                "id": "k06-g07-3",
+                "path": [
+                  "s:g8:15>g9:15|0",
+                  "s:g10:15>g9:15|1",
+                  "s:g10:15>g11:15|0",
+                  "s:g11:15>g12:15|0"
+                ],
+                "scheduled_arrive": 2536320,
+                "seat_q": 640000000000,
+                "to": "58",
+                "vehicle": "k06-g07-A"
+              }
+            ],
+            "hub": "10",
+            "od": [
+              "58",
+              "14"
+            ]
+          },
+          {
+            "connections": [
+              {
+                "arrive": 1440846,
+                "cargo_g": 0,
+                "depart": 1382400,
+                "from": "12",
+                "id": "k06-g08-0",
+                "path": [
+                  "s:g10:17>g9:17|1",
+                  "s:g10:17>g10:18|0",
+                  "s:g10:18>g11:18|0",
+                  "s:g11:18>g12:18|0",
+                  "s:g12:18>g13:18|0",
+                  "s:g13:18>g14:18|0"
+                ],
+                "scheduled_arrive": 1440000,
+                "seat_q": 640000000000,
+                "to": "106",
+                "vehicle": "k06-g08-A"
+              },
+              {
+                "arrive": 1500366,
+                "cargo_g": 0,
+                "depart": 1441920,
+                "from": "106",
+                "id": "k06-g08-1",
+                "path": [
+                  "s:g14:18>g15:18|0",
+                  "s:g15:18>g16:18|0",
+                  "s:g16:18>g17:18|0",
+                  "b:g17:18>g19:18|0",
+                  "s:g19:18>g19:19|0",
+                  "s:g19:19>g19:20|0",
+                  "s:g19:20>g20:20|0",
+                  "s:g20:20>g21:20|0",
+                  "s:g21:20>g22:20|0",
+                  "s:g22:20>g22:21|0",
+                  "s:g22:21>g23:21|0"
+                ],
+                "scheduled_arrive": 1499520,
+                "seat_q": 640000000000,
+                "to": "270",
+                "vehicle": "k06-g08-B"
+              },
+              {
+                "arrive": 2477646,
+                "cargo_g": 0,
+                "depart": 2419200,
+                "from": "270",
+                "id": "k06-g08-2",
+                "path": [
+                  "s:g22:21>g23:21|1",
+                  "s:g22:20>g22:21|1",
+                  "s:g21:20>g22:20|1",
+                  "s:g20:20>g21:20|1",
+                  "s:g19:20>g20:20|1",
+                  "s:g19:19>g19:20|1",
+                  "s:g19:18>g19:19|1",
+                  "b:g17:18>g19:18|1",
+                  "s:g16:18>g17:18|1",
+                  "s:g15:18>g16:18|1",
+                  "s:g14:18>g15:18|1"
+                ],
+                "scheduled_arrive": 2476800,
+                "seat_q": 640000000000,
+                "to": "106",
+                "vehicle": "k06-g08-B"
+              },
+              {
+                "arrive": 2537166,
+                "cargo_g": 0,
+                "depart": 2478720,
+                "from": "106",
+                "id": "k06-g08-3",
+                "path": [
+                  "s:g13:18>g14:18|1",
+                  "s:g12:18>g13:18|1",
+                  "s:g11:18>g12:18|1",
+                  "s:g10:18>g11:18|1",
+                  "s:g10:17>g10:18|1",
+                  "s:g10:17>g9:17|0"
+                ],
+                "scheduled_arrive": 2536320,
+                "seat_q": 640000000000,
+                "to": "12",
+                "vehicle": "k06-g08-A"
+              }
+            ],
+            "hub": "106",
+            "od": [
+              "12",
+              "270"
+            ]
+          },
+          {
+            "connections": [
+              {
+                "arrive": 1440846,
+                "cargo_g": 0,
+                "depart": 1382400,
+                "from": "14",
+                "id": "k06-g09-0",
+                "path": [
+                  "s:g8:18>g8:19|0",
+                  "s:g8:19>g8:20|0",
+                  "s:g8:20>g8:21|0",
+                  "s:g8:21>g8:22|0",
+                  "s:g8:22>g9:22|0",
+                  "s:g10:22>g9:22|1"
+                ],
+                "scheduled_arrive": 1440000,
+                "seat_q": 640000000000,
+                "to": "19",
+                "vehicle": "k06-g09-A"
+              },
+              {
+                "arrive": 1500366,
+                "cargo_g": 0,
+                "depart": 1441920,
+                "from": "19",
+                "id": "k06-g09-1",
+                "path": [
+                  "s:g10:22>g11:22|0",
+                  "s:g11:22>g11:23|0"
+                ],
+                "scheduled_arrive": 1499520,
+                "seat_q": 640000000000,
+                "to": "40",
+                "vehicle": "k06-g09-B"
+              },
+              {
+                "arrive": 2477646,
+                "cargo_g": 0,
+                "depart": 2419200,
+                "from": "40",
+                "id": "k06-g09-2",
+                "path": [
+                  "s:g11:22>g11:23|1",
+                  "s:g10:22>g11:22|1"
+                ],
+                "scheduled_arrive": 2476800,
+                "seat_q": 640000000000,
+                "to": "19",
+                "vehicle": "k06-g09-B"
+              },
+              {
+                "arrive": 2537166,
+                "cargo_g": 0,
+                "depart": 2478720,
+                "from": "19",
+                "id": "k06-g09-3",
+                "path": [
+                  "s:g10:21>g10:22|1",
+                  "s:g10:20>g10:21|1",
+                  "s:g10:20>g9:20|0",
+                  "s:g9:19>g9:20|1",
+                  "s:g8:19>g9:19|1",
+                  "s:g8:18>g8:19|1"
+                ],
+                "scheduled_arrive": 2536320,
+                "seat_q": 640000000000,
+                "to": "14",
+                "vehicle": "k06-g09-A"
+              }
+            ],
+            "hub": "19",
+            "od": [
+              "14",
+              "40"
+            ]
+          },
+          {
+            "connections": [
+              {
+                "arrive": 1440846,
+                "cargo_g": 0,
+                "depart": 1382400,
+                "from": "16",
+                "id": "k06-g10-0",
+                "path": [
+                  "s:g10:20>g9:20|1",
+                  "s:g10:20>g11:20|0",
+                  "s:g11:19>g11:20|1",
+                  "s:g11:19>g12:19|0",
+                  "s:g12:18>g12:19|1",
+                  "s:g12:18>g13:18|0",
+                  "s:g13:18>g14:18|0"
+                ],
+                "scheduled_arrive": 1440000,
+                "seat_q": 640000000000,
+                "to": "106",
+                "vehicle": "k06-g10-A"
+              },
+              {
+                "arrive": 1500366,
+                "cargo_g": 0,
+                "depart": 1441920,
+                "from": "106",
+                "id": "k06-g10-1",
+                "path": [
+                  "s:g14:18>g15:18|0",
+                  "s:g15:18>g16:18|0",
+                  "s:g16:18>g17:18|0",
+                  "b:g17:18>g19:18|0",
+                  "s:g19:18>g19:19|0",
+                  "s:g19:19>g19:20|0",
+                  "s:g19:20>g20:20|0",
+                  "s:g20:20>g21:20|0",
+                  "s:g21:20>g22:20|0",
+                  "s:g22:20>g22:21|0",
+                  "s:g22:21>g23:21|0"
+                ],
+                "scheduled_arrive": 1499520,
+                "seat_q": 640000000000,
+                "to": "270",
+                "vehicle": "k06-g10-B"
+              },
+              {
+                "arrive": 2477646,
+                "cargo_g": 0,
+                "depart": 2419200,
+                "from": "270",
+                "id": "k06-g10-2",
+                "path": [
+                  "s:g22:21>g23:21|1",
+                  "s:g22:20>g22:21|1",
+                  "s:g21:20>g22:20|1",
+                  "s:g20:20>g21:20|1",
+                  "s:g19:20>g20:20|1",
+                  "s:g19:19>g19:20|1",
+                  "s:g19:18>g19:19|1",
+                  "b:g17:18>g19:18|1",
+                  "s:g16:18>g17:18|1",
+                  "s:g15:18>g16:18|1",
+                  "s:g14:18>g15:18|1"
+                ],
+                "scheduled_arrive": 2476800,
+                "seat_q": 640000000000,
+                "to": "106",
+                "vehicle": "k06-g10-B"
+              },
+              {
+                "arrive": 2537166,
+                "cargo_g": 0,
+                "depart": 2478720,
+                "from": "106",
+                "id": "k06-g10-3",
+                "path": [
+                  "s:g13:18>g14:18|1",
+                  "s:g12:18>g13:18|1",
+                  "s:g11:18>g12:18|1",
+                  "s:g10:18>g11:18|1",
+                  "s:g10:18>g9:18|0",
+                  "s:g9:18>g9:19|0",
+                  "s:g9:19>g9:20|0"
+                ],
+                "scheduled_arrive": 2536320,
+                "seat_q": 640000000000,
+                "to": "16",
+                "vehicle": "k06-g10-A"
+              }
+            ],
+            "hub": "106",
+            "od": [
+              "16",
+              "270"
+            ]
+          }
+        ],
+        "law": "G06 rank then K06 RobustRed split; no replacements",
+        "positive_interzonal_groups": 282448,
+        "schema": "metroflow_akm3_k13_robust_transfer_v0",
+        "selected_before_split": 12,
+        "split_rejected": [
+          {
+            "od": [
+              "12",
+              "14"
+            ],
+            "reason": "no common legal transfer hub (\"12\", \"14\")"
+          },
+          {
+            "od": [
+              "14",
+              "12"
+            ],
+            "reason": "no common legal transfer hub (\"14\", \"12\")"
+          }
+        ]
+      }
+    },
+    "coastal_weekend_s41": {
+      "source_sha": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+      "input_sha": "03d8fa48184c1b6191c23b8cbcbfda56a4e3cefec39adea3b5e1facd8bc0c12b",
+      "source_census": {
+        "alternative_bus_runs": 0,
+        "bus_cohorts": 0,
+        "bus_supported_q": 0,
+        "bus_unassessed_q": 400000000000000,
+        "car_cohorts": 407158,
+        "car_intrazonal_q": 3352868400000,
+        "car_no_route_q": 377158320000,
+        "car_supported_q": 956269973280000,
+        "car_unassessed_q": 3730026720000,
+        "cargo_supported_g": 999600,
+        "cargo_unassessed_g": 400,
+        "cargo_unassessed_rows": 1,
+        "noncar_unassessed_q": 240000000000000,
+        "original_empty_bus_runs": 24,
+        "source_bus_q": 400000000000000,
+        "source_calendar_legs": 2449750,
+        "source_car_q": 960000000000000,
+        "source_cargo_g": 1000000,
+        "source_noncar_q": 240000000000000,
+        "source_population": 100000
+      },
+      "law_identity": "akm3-k11-valley-weighted-rank-v0",
+      "model_identity": "akm3-k13-source-weighted-rank-v0",
+      "full_wall_s": 73.606448363,
+      "campaign_wall_s": 111.587392099,
+      "peak_rss_bytes": 958263296,
+      "peak_as_bytes": 1238532096,
+      "address_space_limit_bytes": 6442450944,
+      "logical_steps": 691200,
+      "executed_steps": 231895,
+      "skipped_steps": 459305,
+      "runs": 814817,
+      "owners": 407158,
+      "links": 2696,
+      "links_used": 2348,
+      "max_sampled_active_runs": 10496,
+      "max_sampled_occupied_links": 1806,
+      "max_sampled_span_rows": 12055,
+      "terminal_ledger": {
+        "alternative_bus_run_counts": {
+          "active": 0,
+          "cancelled": 0,
+          "disabled": 0,
+          "done": 0,
+          "planned": 0
+        },
+        "cargo": {
+          "mass_g": {
+            "active": 0,
+            "completed": 999600,
+            "pending": 0,
+            "unreleased": 0
+          },
+          "source_g": 1000000,
+          "supported_g": 999600,
+          "supported_rows": {
+            "active": 0,
+            "completed": 477,
+            "pending": 0,
+            "unreleased": 0
+          },
+          "unsupported_g": 400
+        },
+        "carrier_by_class": {
+          "bus": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 4608000000000,
+              "planned": 0
+            },
+            "delivered_rank": 4608000000000,
+            "dispatched_rank": 4608000000000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 24,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 192000000000
+          },
+          "car": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 3825079893120000,
+              "planned": 0
+            },
+            "delivered_rank": 3825079893120000,
+            "dispatched_rank": 3825079893120000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 814316,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 80000000000
+          },
+          "truck": {
+            "declared_run_rank_by_status": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 159936000000,
+              "planned": 0
+            },
+            "delivered_rank": 159936000000,
+            "dispatched_rank": 159936000000,
+            "run_counts": {
+              "active": 0,
+              "cancelled": 0,
+              "disabled": 0,
+              "done": 477,
+              "planned": 0
+            },
+            "vehicle_equivalent_denominator_rank": 160000000000
+          }
+        },
+        "horizon_s": 86400,
+        "original_bus_run_counts": {
+          "active": 0,
+          "cancelled": 0,
+          "disabled": 0,
+          "done": 24,
+          "planned": 0
+        },
+        "person_by_mode": {
+          "bus": {
+            "active_q": 0,
+            "completed_chain_q": 0,
+            "completed_q": 0,
+            "owner_q": 0,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 400000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 0,
+            "unreleased_q": 0,
+            "unsupported_q": 400000000000000
+          },
+          "car": {
+            "active_q": 0,
+            "completed_chain_q": 478134986640000,
+            "completed_q": 956269973280000,
+            "owner_q": 478134986640000,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 956269973280000,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 960000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 814316,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 956269973280000,
+            "unreleased_q": 0,
+            "unsupported_q": 3730026720000
+          },
+          "noncar": {
+            "active_q": 0,
+            "completed_chain_q": 0,
+            "completed_q": 0,
+            "owner_q": 0,
+            "pending_q": 0,
+            "reason_q": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "source_q": 240000000000000,
+            "supported_leg_records": {
+              "active_egress": 0,
+              "active_onboard": 0,
+              "completed": 0,
+              "pending_first": 0,
+              "pending_transfer": 0,
+              "unreleased_access_dwell": 0,
+              "unreleased_future": 0,
+              "unreleased_parent": 0
+            },
+            "supported_q": 0,
+            "unreleased_q": 0,
+            "unsupported_q": 240000000000000
+          }
+        },
+        "person_total": {
+          "active_q": 0,
+          "completed_q": 956269973280000,
+          "pending_q": 0,
+          "reason_q": {
+            "active_egress": 0,
+            "active_onboard": 0,
+            "completed": 956269973280000,
+            "pending_first": 0,
+            "pending_transfer": 0,
+            "unreleased_access_dwell": 0,
+            "unreleased_future": 0,
+            "unreleased_parent": 0
+          },
+          "source_q": 1600000000000000,
+          "supported_q": 956269973280000,
+          "unreleased_q": 0,
+          "unsupported_q": 643730026720000
+        },
+        "quanta_per_person": 16000000000,
+        "rank": {
+          "delivered": 3829847829120000,
+          "dispatched": 3829847829120000,
+          "live": 0,
+          "pending": 0
+        },
+        "rank_per_m": 16000000000,
+        "schema": "metroflow_akm3_k12_terminal_ledger_v0",
+        "scope": "person-leg q and vehicle-equivalent run rank are distinct; original unsupported demand is not simulated; source population is not unique simulated owner count",
+        "source_calendar_legs": 2449750,
+        "source_population": 100000,
+        "vehicle_groups": {
+          "active": 0,
+          "parked": 407659,
+          "total": 407659
+        }
+      },
+      "checkpoint_bytes": 47232682,
+      "canonical_bytes": 419368412,
+      "checkpoint_sha256": "d8f4ae7f2f62c85f22457cea9bedd73d1adfe6599091c2090d048d00bce8870e",
+      "state_sha256": "b3474a4e992da40f58f2f9b7b12d791eadb6290afb02c0fdcc5a8f2230ca1510",
+      "replay_wall_s": 16.277074281,
+      "checkpoint_bytes_equal": true,
+      "refinement": {
+        "coarse": {
+          "bytes": 258902,
+          "canonical_bytes": 140094231,
+          "sha256": "511b593611acc68a52f8290ce4f91a9ac8fdd97d491c91b788693f039f271144",
+          "state_sha256": "306f22bd2e9dcaa9baa40e748ff6df4867f440b46a7ddccdefc36d6b1242d5f5"
+        },
+        "coarse_completed_q": 0,
+        "coarse_only_q": 0,
+        "conditional_time_defined": false,
+        "delta_completed_q": 0,
+        "fine": {
+          "bytes": 270975,
+          "canonical_bytes": 152376029,
+          "sha256": "8e7bc1bdc5fadacc240fbad2508e7f75b34be7859957964b6fa1bfb493eef0a8",
+          "state_sha256": "62a1622fb450a2f7c266a61e822154bb1c292af722fe84851843aa0817d09224"
+        },
+        "fine_completed_q": 0,
+        "fine_only_q": 0,
+        "fine_peak_as_bytes": 1238532096,
+        "fine_peak_rss_bytes": 957960192,
+        "fine_wall_s": 10.555653595,
+        "full_canonical_bytes": 419368412,
+        "full_checkpoint_bytes": 47232682,
+        "full_peak_rss_bytes": 958263296,
+        "full_wall_s": 73.606448363,
+        "matched_completed_legs": 0,
+        "matched_completed_q": 0,
+        "max_abs_delta_s": null,
+        "owners_checked": 407158,
+        "p95_abs_delta_s": null,
+        "scope": "8h matched prefix only; undefined completion-time differences if no completed legs",
+        "weighted_mean_abs_delta_s": null
+      },
+      "independent": {
+        "status": "PASS",
+        "case": "coastal_weekend_s41",
+        "scope": "independent streaming source/graph/registry/plan and terminal state audit, not dynamics integration",
+        "source_census": {
+          "positive": 408212,
+          "source_bus_q": 400000000000000,
+          "source_car_q": 960000000000000,
+          "source_noncar_q": 240000000000000,
+          "source_cargo_g": 1000000,
+          "cargo_supported_g": 999600,
+          "cargo_unassessed_g": 400,
+          "cargo_unassessed_rows": 1,
+          "car_intrazonal_q": 3352868400000,
+          "car_supported_q": 956269973280000,
+          "car_cohorts": 407158,
+          "car_no_route_q": 377158320000,
+          "car_unassessed_q": 3730026720000,
+          "bus_unassessed_q": 400000000000000,
+          "noncar_unassessed_q": 240000000000000
+        },
+        "routes": 814817,
+        "owners": 407158,
+        "events": 4073536,
+        "event_counts": {
+          "Dispatch": 814817,
+          "Arrive": 814817,
+          "Load": 477,
+          "Deliver": 477,
+          "Board": 814316,
+          "Alight": 814316,
+          "LegComplete": 814316
+        },
+        "ring_entries": 832518,
+        "canonical_bytes": 419368412,
+        "terminal_ledger_exact": true,
+        "rank": {
+          "delivered": 3829847829120000,
+          "dispatched": 3829847829120000,
+          "live": 0,
+          "pending": 0
+        },
+        "person_times_conditional_completed": {
+          "car": {
+            "weight": 956269973280000,
+            "weighted_mean_s": 715.2554335405013,
+            "weighted_p50_s": 696.875,
+            "weighted_p95_s": 1093.875,
+            "max_s": 1875.75
+          }
+        },
+        "carrier_times_conditional_completed": {
+          "car": {
+            "weight": 3825079893120000,
+            "weighted_mean_s": 302.93174537359346,
+            "weighted_p50_s": 287.125,
+            "weighted_p95_s": 595.625,
+            "max_s": 1065.5
+          },
+          "bus": {
+            "weight": 4608000000000,
+            "weighted_mean_s": 331.3125,
+            "weighted_p50_s": 304.25,
+            "weighted_p95_s": 528.75,
+            "max_s": 528.75
+          },
+          "truck": {
+            "weight": 159936000000,
+            "weighted_mean_s": 355.95190576230493,
+            "weighted_p50_s": 325.75,
+            "weighted_p95_s": 581.125,
+            "max_s": 837.75
+          }
+        },
+        "carrier_excess_over_discrete_free_delay_lower_bound": {
+          "car": {
+            "weight": 3825079893120000,
+            "weighted_mean_s": 1.3758698347258014,
+            "weighted_p50_s": 0.75,
+            "weighted_p95_s": 4.75,
+            "max_s": 32.5
+          },
+          "bus": {
+            "weight": 4608000000000,
+            "weighted_mean_s": 5.5,
+            "weighted_p50_s": 5.375,
+            "weighted_p95_s": 7.25,
+            "max_s": 7.75
+          },
+          "truck": {
+            "weight": 159936000000,
+            "weighted_mean_s": 0.12760416666666666,
+            "weighted_p50_s": 0.125,
+            "weighted_p95_s": 0.125,
+            "max_s": 0.5
+          }
+        },
+        "independent_dynamics": false
+      },
+      "all_demand_completion_fraction": 0.5976687333,
+      "supported_completion_fraction": 1.0,
+      "service_registry": {
+        "considered_decisions": {
+          "TIME_WINDOW_NOT_ADMITTED": 203679
+        },
+        "delay": {
+          "completed": 46,
+          "max_ticks": 846,
+          "red": true,
+          "trace_sha256": "74ced524d13c59258f0710c5fa35c1ed1ef368900757e1a9ab6edee8dda2ef7a"
+        },
+        "groups": [],
+        "law": "G06 rank then K06 RobustRed split; no replacements",
+        "positive_interzonal_groups": 203679,
+        "schema": "metroflow_akm3_k13_robust_transfer_v0",
+        "selected_before_split": 0,
+        "split_rejected": []
+      }
+    }
+  },
+  "tests": {
+    "original_campaign_binary_sha256": {
+      "metroflow": "95beec9f310f50e2e78c61bb184561ec6e774ca0b61dbb2798b05f9963f9f37c",
+      "metroflow-akm3-k12": "33cfb3f9616c21d963fd7ec868378df64f987b1f9eae43a00b284f33baececbb"
+    },
+    "rebuild_binary_sha256": {
+      "metroflow": "b19b2fb509a211d5e259c0acd1c2c4280823985c65391f03608754495ecabdd2",
+      "metroflow-akm3-k12": "f09997c673d952a835efdb34e089b74dcd9c26ed6ec8e9f04a0d8e0cdd8452f6"
+    },
+    "original_bytes_retained": true,
+    "binary_bytes_identical": false,
+    "scope": "Original executed campaign binary separately retained; rebuilt predecessor regression receipts verified, not a second heldout full day.",
+    "rust_tests": 147,
+    "frontend_tests": 14,
+    "independent_total": {
+      "owners": 1254199,
+      "routes": 2509459,
+      "events": 12546298,
+      "ring_entries": 1809052
+    }
+  },
+  "limitations": [
+    "One measured full-day run per heldout city, no performance scaling theorem or repeat timing claim.",
+    "All supported legs complete but bus and noncar source obligations remain unsupported; Coastal has zero admissible alternate groups under fixed time policy.",
+    "8h research refinement only; Coastal has no completed passenger legs by cutoff, so time statistic undefined.",
+    "No independent dynamics integration, no general continuum convergence theorem, no 100k distinct people, no calibrated mobility or growth dynamics.",
+    "New bounded zstd format has 512MiB encoded/2GiB decoded cap, distinct from historical 512MiB raw codec; 6GiB external address space cap maintained, no equivalence to original accounting claimed.",
+    "Original runtime product and original 10s/5s refinement contract untouched.",
+    "C02/C04 explicit red-green, C03/C05 focused tests after implementation; not full workspace CI.",
+    "No native subagent exposed; direct execution and independent audit.",
+    "R07 initial Fraction(float,int) failure corrected; symbolic floor inequality was not evaluated by CAS, direct integer proof and enumeration used.",
+    "GitHub warned about large plan blob, push accepted; River checkpoint split into tracked exact parts."
+  ],
+  "next_node": "K14",
+  "automatic_next": false,
+  "evidence_sha256": {
+    "C01_coastal_weekend_s41.json": "ed86d2d007243da5a07315fd6f44ed72420040996a6890acfbda17fb85e2e33b",
+    "C01_coastal_weekend_s41.time": "099857ed47a6c7279893762634907be13a311b4811f93b7b5491041d11b52704",
+    "C01_next.json": "1285c5c7fd4adc1798d8489fbb579720518984159edb106c789dcc710747d49d",
+    "C01_pins.log": "58d8f09fd62f11f055c273d8adb16ef12d23b4309368ea0085f63dc8516958ec",
+    "C01_river_weekday_s17.json": "ae1d61d48e4f158f546a4ae8c3f2687e3c39e7de35bb2024dc55a3ff312d89da",
+    "C01_river_weekday_s17.time": "f07073d554d4665bb658f9f8f7ef4ee1510b04fc650d32933a8417bcfbd2a45a",
+    "C01_theory.sha256": "1d66834d1d9d92a15693789f5cc916014a8268933c1725b21381866ac012120a",
+    "C02_GREEN.log": "f16c92a1c1089c7e48d265b6dc21a1fe75bc7482b0b56ff5235b823ce2839188",
+    "C02_RED.log": "dab4c177631ad98e8d64b37a11a7c835b79ee7c4e073387bc7bcc40de9a4b484",
+    "C03_tests.log": "036a752eba79df8cae2ed072c5cd492080479026ac73f11fc13ae983584752af",
+    "C03_valley_tests.log": "65cbac959f98629a7a544ee6bdd216d35a05e684bd1788e9f5ea98965fd1dab8",
+    "C04_GREEN.log": "27e1d56d2f59933f0465b571211310df2ed25532cd448108fa621cc286cde534",
+    "C04_RED.log": "53c7b132aebf91a389f06ce165b2a795a54804b94545624dcec37faa53e0a265",
+    "C05_tests.log": "83379ff7acdcce130006dd6f1c38982f3bb12821835b60de95d6248d93bcd7b4",
+    "C06_build.log": "8feca76e9ecd7209cad379876ab02847bb2a1256bebd8b4567d27ada6c71ea32",
+    "C06_frontend_tests.log": "21b2edaafb65a0502fab9b56b42580528e39a225900a579715d35a6e05729506",
+    "C07_binary.sha256": "e8220d7462eef54f2a0acbf489f7119e5526b8e882414110cc46d017e0416b1f",
+    "C07_checkpoint_files.json": "45c3f6deff6211c223286ecf17f6513adce9742d246689b594eb8669bd38445b",
+    "C07_host.txt": "af9dc34c18f08bcd84ff83ca76d6a3bb83d920489ff6f98dab42b949381ef41c",
+    "C08_compare.log": "21728ffb525e07118f0b9c03a0c029e1bfcfe5e391d52aeb255041fcb36dcaa3",
+    "C08_compare.py": "a702c339066ea3e8083d8cbd890142c88621577ef6137071b00d09f7d4aebdc5",
+    "C08_compare.time": "61ca6dbc1fa5e0a61353f1aa335db38320744d014a4e3146e29748f0cf1ea634",
+    "C08_comparison.json": "555837d1b993bb52558f7cd3b9fb73f6e106fa97141bf16fb1e20b5b1a6e11be",
+    "C09_build.log": "017c8f514d8440e38c34d7960a47aec0a61d995d26ca565ebef6364fa167730c",
+    "C09_coastal_weekend_s41.json": "40b92c826f28140c70ef8f0072c80072b8ce3c5a6f5b0e67e3ae8ef8a63afb4b",
+    "C09_coastal_weekend_s41.log": "3debe367e33de953fb6ad2804d6f0d0c33268cf286aa70ddef8a4989da3253db",
+    "C09_coastal_weekend_s41.time": "9d581c34090544400c80a1913a2c03c71e7be7233de341e9ba35fea2c36fc387",
+    "C09_frontend_tests.log": "31e6742ae2150dc0f316461dccbcb964de451177aa97b6363a1f9edffac0bdc3",
+    "C09_independent.py": "29c124f34b79c81eae8c23296a74c57617275619ee597749ef6113510e860c32",
+    "C09_rebuilt_binary.sha256": "f984368657f43addc6a6ce98e7bb1a04691bd940d07b82de6ee9f4c8dc8cd799",
+    "C09_regression.log": "a04a4c9beddb181661b53f41c7a3bf7044485876946c3ba85484e70fe6c47911",
+    "C09_river_weekday_s17.json": "7cbb8d3d29d02397e34040dc0ba1bf20ae64100567d62acba99a62c44a565b07",
+    "C09_river_weekday_s17.log": "368090f7f5d99eb578603711480206f6062e5d6f3b8bdaa4efdc1e72c8b6b241",
+    "C09_river_weekday_s17.time": "8d0f00c54a5419d65a304c881d45736c4d109d7375b4b77951782d6f750f926a",
+    "C09_summary.json": "7085580fc89d1103fea8869cfc249cf866bb6fc5e7f86c1841632b65654e8311",
+    "C09_tests.log": "32c9512714066950153dabdd6547506c732307a57d0d95319f9c5ce5cc7f0692",
+    "C09_theory_pins.log": "997a44ea5bf394f6c58b2d75492e48ae5c03b06b8b887414ac696f7d6991aea0",
+    "R01.md": "942fe60952f9fff232fbd4c348b0d6c3467ef4c5a547859abb1b0192129a434a",
+    "R01_pins.sha256": "58de635cbeeebde5969e988b203a235cd0b6e01e862ad22d8a39cc16cbf6490d",
+    "R02.md": "bfc9aef8844c8e5da53c47e49161d78ed028cf70222cdf82d46b0be66e4238b8",
+    "R03.md": "800664681883a7723bc48dc6ef36b88eb2545ffcb7321997dfeeaf432e0a5e52",
+    "R04.md": "49a917147d024cb73a8f74709c4a82449ad9a56a160b5ad08cd444d6118ec7f6",
+    "R05.md": "01ce3debb15db1918a6c8838d5a14bce4cb7dcceca5f28fab7b69254cd1b8205",
+    "R06.md": "92a78ab71acf67a7e04bfd9e2b8d8c0b8a32008708c0c1278389feec108e75c4",
+    "R07.md": "a47c322efc2711ccb2b49ce590ebe3a93c7049f75f1a05ff5e6177cd330166c3",
+    "R07_exact.json": "a648b692d00f6a2d664ff8e56ccf77d8daf1f8ad6b7b032fbfafbd1a700ac76a",
+    "R07_exact.py": "08e77fda0bfcaecfb705a4cfdc43f0be6a851ec3b1ba1686a9d26e0e8b81a9d4",
+    "R07_initial_error.log": "cd9da07dfaf4c62b58b64b0669f010806732747a814bd930e17e402c7f56250c",
+    "R08.md": "264daf414a6bf633ba95bfba4130368404935b0bc3c37a3625eb2253afea727f",
+    "R09.md": "11f138d77738864e00b350ffaa264abb453338ec4b8d921580bba55b9fb71baf",
+    "R10.md": "4f43103a496613871607eda366ca3fa708058eef6cdb457b0f66a8006a76294b",
+    "plans/coastal_weekend_s41.frontend.json": "9381bdf72f25325292b9b4b411f6bff0653bdd33ebe1bce83b1e515b237e53dc",
+    "plans/coastal_weekend_s41.json": "194dcacbb7494a62d932caa4f46c0936de7bb32a63fbd8acc16da4b666d8095d",
+    "plans/coastal_weekend_s41.json.zst": "79c3617d489e9d824849b7a95d1c09aeab73d39516fe77885e733b30d71d1786",
+    "plans/coastal_weekend_s41.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plans/coastal_weekend_s41.time": "1413467a9cedfaca3c6be452890bae6572cd106bc1b2673515bc004308382f2a",
+    "plans/river_weekday_s17.frontend.json": "c1072a5b52ab3caa727f329c768545c1a858d248241bc2118389d6176b358e05",
+    "plans/river_weekday_s17.json": "d567987906e111bcef07b487413260a6517d808f394095c970e96b8d626d987b",
+    "plans/river_weekday_s17.json.zst": "65c46e80d698ba9783dce0e9f9e587308408003b2ec5574b08b911d29a50f804",
+    "plans/river_weekday_s17.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plans/river_weekday_s17.time": "dfde28d46266624c678d66f6ebc9fcdc6e2ff66174b17e86be7a67115158816f",
+    "runs/coastal_weekend_s41/RECEIPT.json": "19f57b50d4e9b3d8ee77687c7a7ddbdbfb7740e9ec93adfd43af931f857d28be",
+    "runs/coastal_weekend_s41/cut20.bin": "8cf4cc54f73850ef75daf74174e9806b139839012f58703cd55e7b7504fa4710",
+    "runs/coastal_weekend_s41/cut8.bin": "511b593611acc68a52f8290ce4f91a9ac8fdd97d491c91b788693f039f271144",
+    "runs/coastal_weekend_s41/fine8.bin": "8e7bc1bdc5fadacc240fbad2508e7f75b34be7859957964b6fa1bfb493eef0a8",
+    "runs/coastal_weekend_s41/fine8.json": "73e9116d18a9b55c46abb6d054dd3765ecbe15412c92014ae4d3ef1c1ae92a2c",
+    "runs/coastal_weekend_s41/fine8.progress.jsonl": "c7e15fde5223a801bc378879e03af9e6d617ee06c00e4e6a3a59ab01ff8be1fb",
+    "runs/coastal_weekend_s41/fine8.stderr": "1610535ea35ebc7c68be55ac34b7582e04434ec4502ea03db7b0c8a3396fab06",
+    "runs/coastal_weekend_s41/full.bin": "d8f4ae7f2f62c85f22457cea9bedd73d1adfe6599091c2090d048d00bce8870e",
+    "runs/coastal_weekend_s41/full.json": "ecc9ad0919f91578dc79db72de8eeefc426c5d59ae04f03da5dd63d7181b4120",
+    "runs/coastal_weekend_s41/full.progress.jsonl": "7dc41d450f1d5147b536e682585c9f83bc360ca51beb264abc2aa9042b342214",
+    "runs/coastal_weekend_s41/full.stderr": "6393a2e5fcdcb3edeee74464d563f168b7e6762072e634b170251c2cffc4c941",
+    "runs/coastal_weekend_s41/recover-full.json": "15e05777f880cc140bedbeac79e5f68cb693ed98ac35fec8f6624bbee6e6d049",
+    "runs/coastal_weekend_s41/recover-full.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/coastal_weekend_s41/recover-replay.json": "0293d1b0a5efb04fe1d360cf8ab1bf363303a647c8c97d97d2fb0457637efe9f",
+    "runs/coastal_weekend_s41/recover-replay.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/coastal_weekend_s41/refine.json": "f129e785f0255149b933dfeec40ac64b7f7a431c71d096d23f862e525882b874",
+    "runs/coastal_weekend_s41/refine.stderr": "3bddbd8a3d3a660aeaaa36fc116ab84e0fe0e6fb1c7c8763d846dee63ac1c2cd",
+    "runs/coastal_weekend_s41/replay.json": "a694ad1d3f63d6ec621955307748b76f8ba9b2d96d05e68eb8abbf3bd7b4efe8",
+    "runs/coastal_weekend_s41/replay.progress.jsonl": "978e9e54779e01de7dd89dac1488f6a8fc82bdc76f0c60c9aec814dc068b8a41",
+    "runs/coastal_weekend_s41/replay.stderr": "71e3d7e06bb686c5f962219c02bcac4b268bf48968b7501437fab9d32b4ed73d",
+    "runs/coastal_weekend_s41.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "runs/coastal_weekend_s41.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/coastal_weekend_s41.stdout": "19f57b50d4e9b3d8ee77687c7a7ddbdbfb7740e9ec93adfd43af931f857d28be",
+    "runs/coastal_weekend_s41.time": "76f2c24955758f4fbb8b895cc03e6e40b011fd6a99d5f0756a8893e8463c3702",
+    "runs/river_weekday_s17/RECEIPT.json": "36cd55608a3342d91e34d6ebae47cb4ceb4311a4055a5549a50b79690569ffae",
+    "runs/river_weekday_s17/cut20.bin.part000": "c2dcff1b57ea95b5f3b8a838e14f98affdee6024f0569ef4497b80abcd48e1ac",
+    "runs/river_weekday_s17/cut20.bin.part001": "3f36305ae33722625491daff18b8d292f2efe2b28f4ec99d8ca2ab6c3ca8ea0f",
+    "runs/river_weekday_s17/cut8.bin": "37d53310e72ca769b54cc2752a54c3ac05427d6b0685c71f056b8f25133c9417",
+    "runs/river_weekday_s17/fine8.bin": "d75895c45010e546c51b3dcb8f062be219d06d5f35498bb121320594b6a88cf7",
+    "runs/river_weekday_s17/fine8.json": "961b7f613ccf44ca8cce927873e2a7cce8724211267985d0fda5ab858eae2302",
+    "runs/river_weekday_s17/fine8.progress.jsonl": "7fdbeb14c1babec5de1191f8c6c417596b1d14f6a7fb1cc5bfd85c16d2e267c9",
+    "runs/river_weekday_s17/fine8.stderr": "a38c828db0ded8a4c180e66a73d9ef26cd02a66edcf4b455683c6752fbcf4b4b",
+    "runs/river_weekday_s17/full.bin.part000": "6e8259459de8e1dec6a854eb25aa37cec4832ea9ae63e2d5a3e6478851c29d54",
+    "runs/river_weekday_s17/full.bin.part001": "7164f66ba8c3deb87cb1c777af2a0493b38ad68c1de85d56c73d3735ea4e9444",
+    "runs/river_weekday_s17/full.json": "6bcbab6b3c38090f1d374f63c4d84dbff77cbf1b02ce39d088c478b0fc439bce",
+    "runs/river_weekday_s17/full.progress.jsonl": "52bf0050af9254da69a93e299a490b583108123dd2926765131d1ea615f0dc2c",
+    "runs/river_weekday_s17/full.stderr": "dd2e88dff808812a759b79c0203acda27226c48459af731ce05280095e32b8be",
+    "runs/river_weekday_s17/recover-full.json": "cb74d975b4c48c0cd10328cb61d59f5a79e9a97075ee84fcfc821e113796cb6f",
+    "runs/river_weekday_s17/recover-full.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/river_weekday_s17/recover-replay.json": "e6818e4fc1039cc5e46cbc296a47074157a7e096d0a2c6f31c8dbc2060bdc49b",
+    "runs/river_weekday_s17/recover-replay.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/river_weekday_s17/refine.json": "963aac4f58ad4ca622ba6ef9927bb30c846ed676c442b0c85ab95b1c7eaada69",
+    "runs/river_weekday_s17/refine.stderr": "6a848418484d66e16ed6c7b3282bbff02ecf7125c15cb43ec27dab847fc8ae6b",
+    "runs/river_weekday_s17/replay.json": "f2edbd72d5904854b6fb04d24181c9131b00f560273fa7cef90654280cf0a71a",
+    "runs/river_weekday_s17/replay.progress.jsonl": "9407033f3e59606a8ba77deb2d1fb374c3decfb9b1f58dbaa35e989309185aec",
+    "runs/river_weekday_s17/replay.stderr": "8efd1c55c65cbaa885e9b99bafcca38518c428a3b1546d02f902987d9bf591ce",
+    "runs/river_weekday_s17.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "runs/river_weekday_s17.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/river_weekday_s17.stdout": "36cd55608a3342d91e34d6ebae47cb4ceb4311a4055a5549a50b79690569ffae",
+    "runs/river_weekday_s17.time": "c622baeecabef4a754db5b4e36d1374723f8cc7e9388dde689471506a287a97f"
+  }
+}

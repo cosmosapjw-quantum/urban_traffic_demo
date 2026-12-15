@@ -1,0 +1,193 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "full_history_replays": 20,
+  "native_spatial_arms_checked": 60,
+  "exact_fraction_fv_runs": 36,
+  "max_fv_density_error": 5.662137425588298e-15,
+  "cell_ticks": 3388320,
+  "mark_events": 950531,
+  "snapshot_checks": 788,
+  "internal_formula_checks": 2432640,
+  "cases": [
+    {
+      "case": "pulse",
+      "segments": 1,
+      "step_ticks": 1,
+      "cell_ticks": 1920,
+      "mark_events": 48,
+      "snapshot_checks": 13,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "pulse",
+      "segments": 8,
+      "step_ticks": 1,
+      "cell_ticks": 15360,
+      "mark_events": 48,
+      "snapshot_checks": 13,
+      "internal_formula_checks": 13440
+    },
+    {
+      "case": "pulse",
+      "segments": 1,
+      "step_ticks": 2,
+      "cell_ticks": 960,
+      "mark_events": 24,
+      "snapshot_checks": 13,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "pulse",
+      "segments": 1,
+      "step_ticks": 4,
+      "cell_ticks": 480,
+      "mark_events": 16,
+      "snapshot_checks": 13,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "merge_incident",
+      "segments": 1,
+      "step_ticks": 1,
+      "cell_ticks": 86400,
+      "mark_events": 85147,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "merge_incident",
+      "segments": 8,
+      "step_ticks": 1,
+      "cell_ticks": 691200,
+      "mark_events": 85147,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 604800
+    },
+    {
+      "case": "merge_incident",
+      "segments": 1,
+      "step_ticks": 2,
+      "cell_ticks": 43200,
+      "mark_events": 46059,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "merge_incident",
+      "segments": 1,
+      "step_ticks": 4,
+      "cell_ticks": 21600,
+      "mark_events": 28060,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "merge_clear",
+      "segments": 1,
+      "step_ticks": 1,
+      "cell_ticks": 86400,
+      "mark_events": 80984,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "merge_clear",
+      "segments": 8,
+      "step_ticks": 1,
+      "cell_ticks": 691200,
+      "mark_events": 80984,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 604800
+    },
+    {
+      "case": "merge_clear",
+      "segments": 1,
+      "step_ticks": 2,
+      "cell_ticks": 43200,
+      "mark_events": 43524,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "merge_clear",
+      "segments": 1,
+      "step_ticks": 4,
+      "cell_ticks": 21600,
+      "mark_events": 26267,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "diverge_red",
+      "segments": 1,
+      "step_ticks": 1,
+      "cell_ticks": 86400,
+      "mark_events": 82555,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "diverge_red",
+      "segments": 8,
+      "step_ticks": 1,
+      "cell_ticks": 691200,
+      "mark_events": 82555,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 604800
+    },
+    {
+      "case": "diverge_red",
+      "segments": 1,
+      "step_ticks": 2,
+      "cell_ticks": 43200,
+      "mark_events": 45115,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "diverge_red",
+      "segments": 1,
+      "step_ticks": 4,
+      "cell_ticks": 21600,
+      "mark_events": 26878,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "diverge_clear",
+      "segments": 1,
+      "step_ticks": 1,
+      "cell_ticks": 86400,
+      "mark_events": 82560,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "diverge_clear",
+      "segments": 8,
+      "step_ticks": 1,
+      "cell_ticks": 691200,
+      "mark_events": 82560,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 604800
+    },
+    {
+      "case": "diverge_clear",
+      "segments": 1,
+      "step_ticks": 2,
+      "cell_ticks": 43200,
+      "mark_events": 45120,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 0
+    },
+    {
+      "case": "diverge_clear",
+      "segments": 1,
+      "step_ticks": 4,
+      "cell_ticks": 21600,
+      "mark_events": 26880,
+      "snapshot_checks": 46,
+      "internal_formula_checks": 0
+    }
+  ]
+}

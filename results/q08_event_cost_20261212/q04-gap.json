@@ -1,0 +1,118 @@
+{
+  "by_root": {
+    "metroflow_q04_entry_closure_20261204": {
+      "paths_listed": 8,
+      "paths_required": 10,
+      "paths_unlisted": 2,
+      "unique_listed": 8,
+      "unique_required": 10,
+      "unique_unlisted": 2
+    },
+    "metroflow_q04_entry_closure_raw_20261204": {
+      "paths_listed": 1822,
+      "paths_required": 3286,
+      "paths_unlisted": 1464,
+      "unique_listed": 1533,
+      "unique_required": 2764,
+      "unique_unlisted": 1231
+    },
+    "metroflow_q04_exchange_raw_20261204": {
+      "paths_listed": 2,
+      "paths_required": 2,
+      "paths_unlisted": 0,
+      "unique_listed": 2,
+      "unique_required": 2,
+      "unique_unlisted": 0
+    },
+    "metroflow_q04_gridrank_raw_20261204": {
+      "paths_listed": 43,
+      "paths_required": 81,
+      "paths_unlisted": 38,
+      "unique_listed": 43,
+      "unique_required": 78,
+      "unique_unlisted": 35
+    },
+    "metroflow_q04_lagged_growth_raw_20261203": {
+      "paths_listed": 22,
+      "paths_required": 45,
+      "paths_unlisted": 23,
+      "unique_listed": 22,
+      "unique_required": 45,
+      "unique_unlisted": 23
+    },
+    "metroflow_q04_native_economy_raw_20261204": {
+      "paths_listed": 0,
+      "paths_required": 1,
+      "paths_unlisted": 1,
+      "unique_listed": 0,
+      "unique_required": 1,
+      "unique_unlisted": 1
+    },
+    "metroflow_q04_nodewait_20261204": {
+      "paths_listed": 10,
+      "paths_required": 10,
+      "paths_unlisted": 0,
+      "unique_listed": 10,
+      "unique_required": 10,
+      "unique_unlisted": 0
+    },
+    "metroflow_q04_nodewait_raw_20261204": {
+      "paths_listed": 58,
+      "paths_required": 201,
+      "paths_unlisted": 143,
+      "unique_listed": 49,
+      "unique_required": 185,
+      "unique_unlisted": 136
+    }
+  },
+  "gate_sha256": "f2b65e6149d8c852cdab5f8e2481e99c9203dbb2b1330ec2d82f416ca1220eca",
+  "inputs": {
+    "adaptive": {
+      "sorted_digest_list_sha256": "3584d439da54e9cadbe1ae5243fc6845e7cafa6b6011d6418ac532e5819a2334",
+      "unique_digests": 488
+    },
+    "core_zip": {
+      "sorted_digest_list_sha256": "30af3a92d855d61bf1b55b68db0e2438416f20503d7fba5b35497eb504f01db1",
+      "unique_digests": 15609
+    },
+    "presentation": {
+      "sorted_digest_list_sha256": "7a3675ed22ed2165bb94a4ce916936c97fbe65a2d5390dd5656504d5f3b15de4",
+      "unique_digests": 19
+    },
+    "queue_runs": {
+      "sorted_digest_list_sha256": "568879b3b196f0273682e7bb258a2bca29dcb66821e62b71e91bf53c6d8f4704",
+      "unique_digests": 160
+    },
+    "s3_inputs": {
+      "sorted_digest_list_sha256": "25a510ce5c1177bf6c2238f44e624cbe0e60220ae249fb45435483b3ca479f51",
+      "unique_digests": 5
+    },
+    "s3_runs": {
+      "sorted_digest_list_sha256": "4008d3032c1b5dfc58d07d26b0227456984b2709099f4310fe5053f56810fc1c",
+      "unique_digests": 596
+    }
+  },
+  "inventory_unique": 16847,
+  "raw_verified": false,
+  "schema": "metroflow_q04_inventory_gap_v1",
+  "scope": "SHA-256 inventory membership only. No payload validation, original path check or attempt census.",
+  "total": {
+    "paths_listed": 1965,
+    "paths_required": 3636,
+    "paths_unlisted": 1671,
+    "unique_listed": 1649,
+    "unique_required": 3059,
+    "unique_unlisted": 1410
+  },
+  "unlisted_sample": [
+    "00053620a192f89136c546dc4bb46220e590e1ab26916e0e5c82d3b14cab1bfc",
+    "00086d32e952f05a5e8200fc22988a9d74036dcacc312f529caab069c87f5550",
+    "0039a1285a2e0b47a9f39a187b6e754f40123c8a91abbba99b34ab2380a80a5e",
+    "0057c1ac590faf517cd131d327e9167103d8c53abea471a8b7aff8cf5467bd77",
+    "0079e734ed338cdd4b69f15480f7393c3a44017fa1c4749ca3c831218a2feae1",
+    "00886a407a955bcbb95271b14e21a4d17d4745fa2a2ae95dad4644a9fb3d9334",
+    "00e6a9bc3b60f41422233cbf6cdb5ee2ce6285bad6f353ba229cf263746da1b1",
+    "00e765d2ff7cb93f9dafbc0948d46701f33deb3475f3fceb874816678a8dc493"
+  ],
+  "unlisted_sorted_lf_sha256": "0480ae3075241f04333149a27329321d7bfbafd940f5d94502a72a30a15f047f"
+}

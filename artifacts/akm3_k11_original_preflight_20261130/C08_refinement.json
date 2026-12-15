@@ -1,0 +1,57 @@
+{
+  "scope": "distinct weighted closure, not original V03 refinement",
+  "coarse_step_s": 0.125,
+  "fine_step_s": 0.0625,
+  "time_s": 28800,
+  "car_completed_q_delta": 27380064000,
+  "car_scheduled_incomplete_q_delta": -27380064000,
+  "active_runs_delta": -1,
+  "same_source_census": true,
+  "continuous_vs_resume_logical_exact": true,
+  "checkpoint_bytes_equal": true,
+  "phase_hashes": 9,
+  "capacity_differences": [
+    {
+      "time_s": 32400.0,
+      "resumed_capacity": 639488,
+      "continuous_capacity": 459940
+    },
+    {
+      "time_s": 39600.0,
+      "resumed_capacity": 639488,
+      "continuous_capacity": 459940
+    },
+    {
+      "time_s": 57600.0,
+      "resumed_capacity": 639488,
+      "continuous_capacity": 459940
+    },
+    {
+      "time_s": 61200.0,
+      "resumed_capacity": 639488,
+      "continuous_capacity": 459940
+    },
+    {
+      "time_s": 64800.0,
+      "resumed_capacity": 639488,
+      "continuous_capacity": 459940
+    },
+    {
+      "time_s": 72000.0,
+      "resumed_capacity": 639488,
+      "continuous_capacity": 459940
+    }
+  ],
+  "checkpoint_economy": {
+    "morning": {
+      "bytes": 69995098,
+      "zstd_bytes": 2218525,
+      "recovery_s": 2.032234624
+    },
+    "evening_resume": {
+      "bytes": 159872359,
+      "zstd_bytes": 17505307,
+      "recovery_s": 3.622868353
+    }
+  }
+}

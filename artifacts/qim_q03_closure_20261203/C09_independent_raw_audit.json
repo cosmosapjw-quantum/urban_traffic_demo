@@ -1,0 +1,137 @@
+{
+  "cases": [
+    {
+      "case": "river_weekday_s17",
+      "epochs": [
+        {
+          "epoch": 1,
+          "work_T": 322.3244330895901,
+          "work_L1": 644.6488661791769,
+          "capacity_excess": 1.4645173962435365e-11,
+          "capacity_max_row_residual": 1.9296500397558706e-12,
+          "requested": 60000.0,
+          "completed": 56395.0
+        },
+        {
+          "epoch": 2,
+          "work_T": 163.12523291446473,
+          "work_L1": 326.25046582892855,
+          "capacity_excess": 1.4223289213077805e-11,
+          "capacity_max_row_residual": 1.9296183850769924e-12,
+          "requested": 59999.0,
+          "completed": 58038.0
+        },
+        {
+          "epoch": 3,
+          "work_T": 114.72678371726197,
+          "work_L1": 229.45356743452734,
+          "capacity_excess": 1.2068568366885302e-11,
+          "capacity_max_row_residual": 1.9291087127726317e-12,
+          "requested": 60000.0,
+          "completed": 58999.0
+        }
+      ],
+      "acceptance": {
+        "full_replays": 3,
+        "refinement_max_mean_error_over_tolerance": 0.01559003463293301,
+        "curve_max_fraction": 0.00013070430950780492,
+        "restart_equal": true,
+        "observed_vs_unobserved_same_state": true
+      },
+      "resources": {
+        "processes": 30,
+        "max_wall_s": 104.863437707,
+        "max_rss_bytes": 3385819136.0
+      }
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "epochs": [
+        {
+          "epoch": 1,
+          "work_T": 0.0,
+          "work_L1": 0.0,
+          "capacity_excess": 0.0,
+          "capacity_max_row_residual": 3.046702889974995e-14,
+          "requested": 49999.0,
+          "completed": 48961.0
+        },
+        {
+          "epoch": 2,
+          "work_T": 0.0,
+          "work_L1": 0.0,
+          "capacity_excess": 0.0,
+          "capacity_max_row_residual": 3.4290938977221685e-14,
+          "requested": 50000.0,
+          "completed": 49420.0
+        },
+        {
+          "epoch": 3,
+          "work_T": 0.0,
+          "work_L1": 0.0,
+          "capacity_excess": 0.0,
+          "capacity_max_row_residual": 3.407032878044447e-14,
+          "requested": 50001.0,
+          "completed": 49634.0
+        }
+      ],
+      "acceptance": {
+        "full_replays": 3,
+        "refinement_max_mean_error_over_tolerance": 0.003992875127080027,
+        "curve_max_fraction": 0.00010484927916120576,
+        "restart_equal": true,
+        "observed_vs_unobserved_same_state": true
+      },
+      "resources": {
+        "processes": 30,
+        "max_wall_s": 39.932242311,
+        "max_rss_bytes": 1662648320.0
+      }
+    },
+    {
+      "case": "valley_weekday_s7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "work_T": 810.0265775906994,
+          "work_L1": 1620.0531551813974,
+          "capacity_excess": 8.785860927673639e-12,
+          "capacity_max_row_residual": 4.598695646507167e-12,
+          "requested": 60000.0,
+          "completed": 57225.0
+        },
+        {
+          "epoch": 2,
+          "work_T": 498.65586126845636,
+          "work_L1": 997.311722536914,
+          "capacity_excess": 9.105605158765684e-12,
+          "capacity_max_row_residual": 4.595210878477473e-12,
+          "requested": 60000.0,
+          "completed": 58490.0
+        },
+        {
+          "epoch": 3,
+          "work_T": 378.32105006347433,
+          "work_L1": 756.6421001269467,
+          "capacity_excess": 1.0407674722046067e-11,
+          "capacity_max_row_residual": 4.6466301917291726e-12,
+          "requested": 60001.0,
+          "completed": 59131.0
+        }
+      ],
+      "acceptance": {
+        "full_replays": 3,
+        "refinement_max_mean_error_over_tolerance": 0.05060880356254994,
+        "curve_max_fraction": 0.0001287817248826105,
+        "restart_equal": true,
+        "observed_vs_unobserved_same_state": true
+      },
+      "resources": {
+        "processes": 30,
+        "max_wall_s": 15.63450344,
+        "max_rss_bytes": 654589952.0
+      }
+    }
+  ],
+  "complete": true
+}

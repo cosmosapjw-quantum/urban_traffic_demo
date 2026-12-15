@@ -1,0 +1,201 @@
+{
+ "outward_person_legs": 23942,
+ "note": "each outward person-leg implies one return person-leg of the same mode (requested = 2 x outward)",
+ "by_mode": {
+  "transit": 15173,
+  "bike": 6174,
+  "walk": 2595
+ },
+ "by_purpose": {
+  "work": 15950,
+  "school": 2000,
+  "service": 5992
+ },
+ "by_mode_purpose": {
+  "bike|school": 523,
+  "bike|service": 1517,
+  "bike|work": 4134,
+  "transit|school": 1250,
+  "transit|service": 3847,
+  "transit|work": 10076,
+  "walk|school": 227,
+  "walk|service": 628,
+  "walk|work": 1740
+ },
+ "by_mode_release_band": {
+  "bike|07-09": 4657,
+  "bike|09-11": 1517,
+  "transit|07-09": 11326,
+  "transit|09-11": 3847,
+  "walk|07-09": 1967,
+  "walk|09-11": 628
+ },
+ "by_mode_bank": {
+  "bike|crosses river": 3460,
+  "bike|same bank": 2714,
+  "transit|crosses river": 7601,
+  "transit|same bank": 7572,
+  "walk|crosses river": 925,
+  "walk|same bank": 1670
+ },
+ "crow_m_by_mode": {
+  "transit": {
+   "n": 15173,
+   "mean": 2450.5404837735505,
+   "p50": 2321.900435639444,
+   "max": 6930.494769829107
+  },
+  "bike": {
+   "n": 6174,
+   "mean": 3157.7674598093818,
+   "p50": 3002.580500386826,
+   "max": 7065.462028021451
+  },
+  "walk": {
+   "n": 2595,
+   "mean": 881.6441733756013,
+   "p50": 909.1189205903714,
+   "max": 1499.3630081764045
+  }
+ },
+ "top_origins": {
+  "transit": [
+   [
+    "130",
+    355
+   ],
+   [
+    "104",
+    228
+   ],
+   [
+    "85",
+    222
+   ],
+   [
+    "94",
+    219
+   ],
+   [
+    "230",
+    198
+   ]
+  ],
+  "walk": [
+   [
+    "130",
+    62
+   ],
+   [
+    "104",
+    54
+   ],
+   [
+    "85",
+    42
+   ],
+   [
+    "28",
+    39
+   ],
+   [
+    "94",
+    37
+   ]
+  ],
+  "bike": [
+   [
+    "130",
+    142
+   ],
+   [
+    "85",
+    98
+   ],
+   [
+    "104",
+    90
+   ],
+   [
+    "153",
+    87
+   ],
+   [
+    "94",
+    86
+   ]
+  ]
+ },
+ "top_destinations": {
+  "transit": [
+   [
+    "235",
+    610
+   ],
+   [
+    "130",
+    479
+   ],
+   [
+    "65",
+    395
+   ],
+   [
+    "104",
+    309
+   ],
+   [
+    "85",
+    303
+   ]
+  ],
+  "walk": [
+   [
+    "235",
+    107
+   ],
+   [
+    "130",
+    70
+   ],
+   [
+    "45",
+    62
+   ],
+   [
+    "65",
+    52
+   ],
+   [
+    "104",
+    48
+   ]
+  ],
+  "bike": [
+   [
+    "235",
+    250
+   ],
+   [
+    "130",
+    188
+   ],
+   [
+    "65",
+    167
+   ],
+   [
+    "85",
+    122
+   ],
+   [
+    "94",
+    122
+   ]
+  ]
+ },
+ "walk_graph_components": [
+  290,
+  259
+ ]
+}

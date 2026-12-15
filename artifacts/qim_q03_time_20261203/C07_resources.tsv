@@ -1,0 +1,9 @@
+coastal_weekend_s41	base	32.59 31.31 1.25 1633072
+coastal_weekend_s41	choice	0.05 0.04 0.01 29780
+coastal_weekend_s41	next	32.69 31.46 1.22 1607712
+river_weekday_s17	base	53.05 50.63 2.37 3286080
+river_weekday_s17	choice	0.06 0.05 0.01 36456
+river_weekday_s17	next	52.53 50.11 2.41 3286644
+valley_weekday_s7	base	12.66 12.10 0.54 627628
+valley_weekday_s7	choice	0.03 0.02 0.01 20800
+valley_weekday_s7	next	12.42 11.90 0.51 627700

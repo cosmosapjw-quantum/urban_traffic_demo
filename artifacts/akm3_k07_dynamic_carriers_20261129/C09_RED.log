@@ -1,0 +1,36 @@
+
+running 3 tests
+akm3::dynamic_carriers::checkpoint_adversarial_tests::unaligned_egress_rejected_at_input --- FAILED
+akm3::dynamic_carriers::checkpoint_adversarial_tests::malformed_interval_is_typed_error --- FAILED
+akm3::dynamic_carriers::checkpoint_adversarial_tests::completed_leg_requires_all_ride_manifests --- FAILED
+
+failures:
+
+---- akm3::dynamic_carriers::checkpoint_adversarial_tests::unaligned_egress_rejected_at_input stdout ----
+
+thread 'akm3::dynamic_carriers::checkpoint_adversarial_tests::unaligned_egress_rejected_at_input' (1877159) panicked at crates/metroflow-headless/src/akm3/dynamic_carriers.rs:1934:9:
+assertion failed: x.check().is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- akm3::dynamic_carriers::checkpoint_adversarial_tests::malformed_interval_is_typed_error stdout ----
+
+thread 'akm3::dynamic_carriers::checkpoint_adversarial_tests::malformed_interval_is_typed_error' (1877158) panicked at crates/metroflow-headless/src/akm3/owner_checkpoint.rs:12:9:
+attempt to subtract with overflow
+
+thread 'akm3::dynamic_carriers::checkpoint_adversarial_tests::malformed_interval_is_typed_error' (1877158) panicked at crates/metroflow-headless/src/akm3/dynamic_carriers.rs:1919:9:
+assertion failed: matches!(std::panic::catch_unwind(|| s.validate(&x)), Ok(Err(_)))
+
+---- akm3::dynamic_carriers::checkpoint_adversarial_tests::completed_leg_requires_all_ride_manifests stdout ----
+
+thread 'akm3::dynamic_carriers::checkpoint_adversarial_tests::completed_leg_requires_all_ride_manifests' (1877157) panicked at crates/metroflow-headless/src/akm3/dynamic_carriers.rs:1928:9:
+assertion failed: s.validate(&x).is_err()
+
+
+failures:
+    akm3::dynamic_carriers::checkpoint_adversarial_tests::completed_leg_requires_all_ride_manifests
+    akm3::dynamic_carriers::checkpoint_adversarial_tests::malformed_interval_is_typed_error
+    akm3::dynamic_carriers::checkpoint_adversarial_tests::unaligned_egress_rejected_at_input
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 104 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

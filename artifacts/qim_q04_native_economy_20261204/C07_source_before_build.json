@@ -1,0 +1,14 @@
+{
+  "source_base_commit": "c7737a13fe6e3a6a6114b72783d4e954ea769286",
+  "repair_patch_sha256": "22dee8b3d961d8c7781119481477dbb6d5bd5f842412e350cc92852d07d9297b",
+  "changed_source_files": [
+    {
+      "path": "crates/metroflow-rust/src/v1_qim_snapshot.rs",
+      "sha256": "a4080e9acbe31f2518825ef70417c4a9d8ab18f6f71313461a65129e798502ee"
+    },
+    {
+      "path": "crates/metroflow-rust/src/bin/qim_trip_report/invariants.rs",
+      "sha256": "2731c843e6d479d5c5c9115ccdfba296a83a2005fc79e45c2e7a421eaf0cf89e"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "background_sha": "9c5c191d5cf2d16604fa27fe66a0cc9b623a7f1865c38770c2e79e7fbac8f7cc",
+  "background_runs": 304624,
+  "car_cohorts": 152184,
+  "direct": {
+    "actual_all_link_exit_rank_m": 1.6305157113653289E+19,
+    "added_not_done": 0,
+    "added_runs": 24,
+    "all_active_runs": 0,
+    "all_cancelled_runs": 0,
+    "all_completed_runs": 304648,
+    "allowance_exceeded": 0,
+    "bus": {
+      "completed_chain_q": 1587025920000,
+      "completed_leg_q": 3174051840000,
+      "done_q": 1587025920000,
+      "egress_q": 0,
+      "onboard_q": 0,
+      "owner_q": 1587025920000,
+      "requested_leg_q": 3174051840000,
+      "waiting_q": 0
+    },
+    "car": {
+      "completed_chain_q": 570959403264000,
+      "completed_leg_q": 1141918806528000,
+      "done_q": 570959403264000,
+      "egress_q": 0,
+      "onboard_q": 0,
+      "owner_q": 570959403264000,
+      "requested_leg_q": 1141918806528000,
+      "waiting_q": 0
+    },
+    "cargo_g": {
+      "delivered": 998825,
+      "loaded": 0,
+      "requested": 998825,
+      "waiting": 0
+    },
+    "completed_leg_q": 3174051840000,
+    "executed_steps": 278903,
+    "logical_steps": 691200,
+    "max_added_ride_s": 571.375,
+    "physical_sha": "7d997f48b1b0c258936c34dcd6d792d43fa777cbf91ada02d6e85ea8daf963fb",
+    "planned_added_run_distance_m": 96839.07358918253,
+    "selected_incomplete_leg_q": 0,
+    "selected_leg_q": 3174051840000,
+    "skipped_steps": 412297,
+    "source_bus_q": 480000000000000,
+    "source_incomplete_leg_q": 476825948160000,
+    "unselected_leg_q": 476825948160000
+  },
+  "shared": {
+    "actual_all_link_exit_rank_m": 1.6301195467198534E+19,
+    "added_not_done": 0,
+    "added_runs": 24,
+    "all_active_runs": 0,
+    "all_cancelled_runs": 0,
+    "all_completed_runs": 304648,
+    "allowance_exceeded": 0,
+    "bus": {
+      "completed_chain_q": 2430295080000,
+      "completed_leg_q": 4860590160000,
+      "done_q": 2430295080000,
+      "egress_q": 0,
+      "onboard_q": 0,
+      "owner_q": 2430295080000,
+      "requested_leg_q": 4860590160000,
+      "waiting_q": 0
+    },
+    "car": {
+      "completed_chain_q": 570959403264000,
+      "completed_leg_q": 1141918806528000,
+      "done_q": 570959403264000,
+      "egress_q": 0,
+      "onboard_q": 0,
+      "owner_q": 570959403264000,
+      "requested_leg_q": 1141918806528000,
+      "waiting_q": 0
+    },
+    "cargo_g": {
+      "delivered": 998825,
+      "loaded": 0,
+      "requested": 998825,
+      "waiting": 0
+    },
+    "completed_leg_q": 4860590160000,
+    "executed_steps": 286790,
+    "logical_steps": 691200,
+    "max_added_ride_s": 474.25,
+    "physical_sha": "fb1f0e1347f1ebdaba699f2ed821ad07fa5396e5118739fca2dc3aa984049aae",
+    "planned_added_run_distance_m": 76205.49830397507,
+    "selected_incomplete_leg_q": 0,
+    "selected_leg_q": 4860590160000,
+    "skipped_steps": 404410,
+    "source_bus_q": 480000000000000,
+    "source_incomplete_leg_q": 475139409840000,
+    "unselected_leg_q": 475139409840000
+  }
+}

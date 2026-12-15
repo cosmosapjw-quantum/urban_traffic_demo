@@ -1,0 +1,750 @@
+{
+ "schema": "metroflow_osm_windows_v1",
+ "attribution": "(c) OpenStreetMap contributors, ODbL 1.0; regional extracts from download.geofabrik.de, fetched 2026-12-07",
+ "note": "8 km windows around place nodes; the windows and the extracts are not part of the repository; sha256 is of the window JSON before compression (first 16 hex digits)",
+ "extracts": {
+  "africa/tunisia": {
+   "bytes": 85087242
+  },
+  "asia/japan/shikoku": {
+   "bytes": 92677064
+  },
+  "asia/nepal": {
+   "bytes": 415422043
+  },
+  "asia/south-korea": {
+   "bytes": 293633816
+  },
+  "asia/sri-lanka": {
+   "bytes": 144900211
+  },
+  "europe/estonia": {
+   "bytes": 124953043
+  },
+  "europe/france/limousin": {
+   "bytes": 99483930
+  },
+  "europe/germany/baden-wuerttemberg/tuebingen-regbez": {
+   "bytes": 129375119
+  },
+  "europe/luxembourg": {
+   "bytes": 48104567
+  },
+  "europe/netherlands/zuid-holland": {
+   "bytes": 213387410
+  },
+  "europe/spain/extremadura": {
+   "bytes": 40445406
+  },
+  "europe/united-kingdom/england/cambridgeshire": {
+   "bytes": 35218025
+  },
+  "europe/united-kingdom/england/lincolnshire": {
+   "bytes": 43435916
+  },
+  "europe/united-kingdom/england/somerset": {
+   "bytes": 50415947
+  },
+  "north-america/us/colorado": {
+   "bytes": 390337256
+  },
+  "north-america/us/kansas": {
+   "bytes": 118535488
+  },
+  "north-america/us/new-hampshire": {
+   "bytes": 73057594
+  },
+  "north-america/us/new-mexico": {
+   "bytes": 137129370
+  },
+  "south-america/uruguay": {
+   "bytes": 56768670
+  }
+ },
+ "windows": [
+  {
+   "key": "de_reutlingen",
+   "place": {
+    "node": 31985630,
+    "lat": 48.4919508,
+    "lon": 9.2114144,
+    "place": "city",
+    "name": "Reutlingen",
+    "population": "112099",
+    "population_date": null,
+    "candidates": 1
+   },
+   "ways": 16711,
+   "highways": 15994,
+   "signals": 355,
+   "sha256": "f40a63f5fe2e1407",
+   "extract": "europe/germany/baden-wuerttemberg/tuebingen-regbez"
+  },
+  {
+   "key": "de_tuebingen",
+   "place": {
+    "node": 240087144,
+    "lat": 48.5203263,
+    "lon": 9.053596,
+    "place": "town",
+    "name": "Tübingen",
+    "population": "91239",
+    "population_date": null,
+    "candidates": 1
+   },
+   "ways": 22219,
+   "highways": 21284,
+   "signals": 247,
+   "sha256": "247d5c15bab6a11f",
+   "extract": "europe/germany/baden-wuerttemberg/tuebingen-regbez"
+  },
+  {
+   "key": "de_ulm",
+   "place": {
+    "node": 1699831958,
+    "lat": 48.3984968,
+    "lon": 9.9912458,
+    "place": "city",
+    "name": "Ulm",
+    "population": "121648",
+    "population_date": null,
+    "candidates": 1
+   },
+   "ways": 24358,
+   "highways": 23337,
+   "signals": 480,
+   "sha256": "9d1e96d6366f23c2",
+   "extract": "europe/germany/baden-wuerttemberg/tuebingen-regbez"
+  },
+  {
+   "key": "ee_tartu",
+   "place": {
+    "node": 293620554,
+    "lat": 58.3779528,
+    "lon": 26.7290023,
+    "place": "city",
+    "name": "Tartu",
+    "population": "102414",
+    "population_date": null,
+    "candidates": 1
+   },
+   "ways": 18512,
+   "highways": 18158,
+   "signals": 199,
+   "sha256": "1e2629dc07c5ed8c",
+   "extract": "europe/estonia"
+  },
+  {
+   "key": "es_badajoz",
+   "place": {
+    "node": 240423001,
+    "lat": 38.878187,
+    "lon": -6.9701115,
+    "place": "city",
+    "name": "Badajoz",
+    "population": "124459",
+    "population_date": "2025",
+    "candidates": 1
+   },
+   "ways": 10359,
+   "highways": 10164,
+   "signals": 36,
+   "sha256": "eb3a7d95eb11d19e",
+   "extract": "europe/spain/extremadura"
+  },
+  {
+   "key": "es_caceres",
+   "place": {
+    "node": 240357542,
+    "lat": 39.4745175,
+    "lon": -6.3716761,
+    "place": "city",
+    "name": "Cáceres",
+    "population": "95441",
+    "population_date": "2025",
+    "candidates": 1
+   },
+   "ways": 8282,
+   "highways": 8042,
+   "signals": 123,
+   "sha256": "a4bbf3694530d6fe",
+   "extract": "europe/spain/extremadura"
+  },
+  {
+   "key": "fr_limoges",
+   "place": {
+    "node": 26686524,
+    "lat": 45.8354243,
+    "lon": 1.2644847,
+    "place": "city",
+    "name": "Limoges",
+    "population": "129760",
+    "population_date": "2021",
+    "candidates": 1
+   },
+   "ways": 19008,
+   "highways": 18151,
+   "signals": 527,
+   "sha256": "4e67d5db0e05295f",
+   "extract": "europe/france/limousin"
+  },
+  {
+   "key": "gb_bath",
+   "place": {
+    "node": 1947201,
+    "lat": 51.3813864,
+    "lon": -2.3596963,
+    "place": "city",
+    "name": "Bath",
+    "population": "88859",
+    "population_date": null,
+    "candidates": 1
+   },
+   "ways": 12434,
+   "highways": 12058,
+   "signals": 125,
+   "sha256": "8c50db33063864fa",
+   "extract": "europe/united-kingdom/england/somerset"
+  },
+  {
+   "key": "gb_cambridge",
+   "place": {
+    "node": 20971094,
+    "lat": 52.2055314,
+    "lon": 0.1186637,
+    "place": "city",
+    "name": "Cambridge",
+    "population": "145818",
+    "population_date": null,
+    "candidates": 1
+   },
+   "ways": 22871,
+   "highways": 22239,
+   "signals": 311,
+   "sha256": "55aa4913b28fa5c4",
+   "extract": "europe/united-kingdom/england/cambridgeshire"
+  },
+  {
+   "key": "gb_lincoln",
+   "place": {
+    "node": 10671639,
+    "lat": 53.2293545,
+    "lon": -0.5404819,
+    "place": "city",
+    "name": "Lincoln",
+    "population": "97541",
+    "population_date": null,
+    "candidates": 1
+   },
+   "ways": 10589,
+   "highways": 10277,
+   "signals": 197,
+   "sha256": "343a2bb4d798b655",
+   "extract": "europe/united-kingdom/england/lincolnshire"
+  },
+  {
+   "key": "jp_marugame",
+   "place": {
+    "node": 1012320257,
+    "lat": 34.2888128,
+    "lon": 133.7982421,
+    "place": "city",
+    "name": "丸亀市",
+    "population": "426514",
+    "population_date": null,
+    "candidates": 2
+   },
+   "ways": 11209,
+   "highways": 10677,
+   "signals": 515,
+   "sha256": "739361914320e353",
+   "extract": "asia/japan/shikoku"
+  },
+  {
+   "key": "jp_niihama",
+   "place": {
+    "node": 634160985,
+    "lat": 33.9603497,
+    "lon": 133.2835899,
+    "place": "city",
+    "name": "新居浜市",
+    "population": "115938",
+    "population_date": null,
+    "candidates": 2
+   },
+   "ways": 5095,
+   "highways": 4803,
+   "signals": 153,
+   "sha256": "40a3a0cb9467c962",
+   "extract": "asia/japan/shikoku"
+  },
+  {
+   "key": "jp_saijo",
+   "place": {
+    "node": 636903845,
+    "lat": 33.9194466,
+    "lon": 133.1813268,
+    "place": "city",
+    "name": "西条市",
+    "population": "104791",
+    "population_date": null,
+    "candidates": 2
+   },
+   "ways": 3884,
+   "highways": 3673,
+   "signals": 33,
+   "sha256": "1e0c58dacaf76ae5",
+   "extract": "asia/japan/shikoku"
+  },
+  {
+   "key": "kr_gimcheon",
+   "place": {
+    "node": 415162581,
+    "lat": 36.1398035,
+    "lon": 128.1139534,
+    "place": "city",
+    "name": "김천시",
+    "population": "143056",
+    "population_date": "2017",
+    "candidates": 2
+   },
+   "ways": 2236,
+   "highways": 2101,
+   "signals": 17,
+   "sha256": "4432f0bc1f1bf39b",
+   "extract": "asia/south-korea"
+  },
+  {
+   "key": "kr_gongju",
+   "place": {
+    "node": 415161922,
+    "lat": 36.47257,
+    "lon": 127.09124,
+    "place": "city",
+    "name": "공주시",
+    "population": "110428",
+    "population_date": "2017",
+    "candidates": 2
+   },
+   "ways": 3116,
+   "highways": 3047,
+   "signals": 27,
+   "sha256": "5044e37e13cfda64",
+   "extract": "asia/south-korea"
+  },
+  {
+   "key": "kr_jeongeup",
+   "place": {
+    "node": 358015496,
+    "lat": 35.5697678,
+    "lon": 126.8559787,
+    "place": "city",
+    "name": "정읍시",
+    "population": "110194",
+    "population_date": "2015",
+    "candidates": 2
+   },
+   "ways": 2240,
+   "highways": 2114,
+   "signals": 2,
+   "sha256": "c3b562fb12b449a1",
+   "extract": "asia/south-korea"
+  },
+  {
+   "key": "kr_miryang",
+   "place": {
+    "node": 358015529,
+    "lat": 35.503839,
+    "lon": 128.7466992,
+    "place": "city",
+    "name": "밀양시",
+    "population": "110395",
+    "population_date": "2017",
+    "candidates": 2
+   },
+   "ways": 2267,
+   "highways": 2175,
+   "signals": 13,
+   "sha256": "715139eb4d87f65d",
+   "extract": "asia/south-korea"
+  },
+  {
+   "key": "kr_sokcho",
+   "place": {
+    "node": 415151931,
+    "lat": 38.2069574,
+    "lon": 128.5913424,
+    "place": "city",
+    "name": "속초시",
+    "population": "79586",
+    "population_date": "2026",
+    "candidates": 2
+   },
+   "ways": 2316,
+   "highways": 2249,
+   "signals": 102,
+   "sha256": "b2a4124a30827e3e",
+   "extract": "asia/south-korea"
+  },
+  {
+   "key": "kr_tongyeong",
+   "place": {
+    "node": 358015505,
+    "lat": 34.854254,
+    "lon": 128.433205,
+    "place": "city",
+    "name": "통영시",
+    "population": "139719",
+    "population_date": "2013",
+    "candidates": 2
+   },
+   "ways": 2000,
+   "highways": 1896,
+   "signals": 0,
+   "sha256": "88055438a1a168f7",
+   "extract": "asia/south-korea"
+  },
+  {
+   "key": "kr_yeongju",
+   "place": {
+    "node": 358015526,
+    "lat": 36.8141195,
+    "lon": 128.6188147,
+    "place": "city",
+    "name": "영주시",
+    "population": "109908",
+    "population_date": "2017",
+    "candidates": 2
+   },
+   "ways": 1957,
+   "highways": 1756,
+   "signals": 22,
+   "sha256": "8fc604a34a308426",
+   "extract": "asia/south-korea"
+  },
+  {
+   "key": "lk_galle",
+   "place": {
+    "node": 3639546887,
+    "lat": 6.0328139,
+    "lon": 80.214955,
+    "place": "city",
+    "name": "Galle",
+    "population": "120000",
+    "population_date": null,
+    "candidates": 1
+   },
+   "ways": 2624,
+   "highways": 2516,
+   "signals": 7,
+   "sha256": "40f2faa35a95c6fa",
+   "extract": "asia/sri-lanka"
+  },
+  {
+   "key": "lk_kandy",
+   "place": {
+    "node": 2908772560,
+    "lat": 7.2931208,
+    "lon": 80.6350358,
+    "place": "city",
+    "name": "Kandy",
+    "population": "125000",
+    "population_date": null,
+    "candidates": 1
+   },
+   "ways": 3057,
+   "highways": 2949,
+   "signals": 0,
+   "sha256": "088f8ec0361b4b59",
+   "extract": "asia/sri-lanka"
+  },
+  {
+   "key": "lu_luxembourg",
+   "place": {
+    "node": 52943358,
+    "lat": 49.6112768,
+    "lon": 6.129799,
+    "place": "city",
+    "name": "Luxembourg",
+    "population": "122273",
+    "population_date": "2020-01-03",
+    "candidates": 1
+   },
+   "ways": 20313,
+   "highways": 19122,
+   "signals": 927,
+   "sha256": "536121fa6cd45270",
+   "extract": "europe/luxembourg"
+  },
+  {
+   "key": "nl_delft",
+   "place": {
+    "node": 274247451,
+    "lat": 52.0114017,
+    "lon": 4.35839,
+    "place": "city",
+    "name": "Delft",
+    "population": "109435",
+    "population_date": "2023-11-01",
+    "candidates": 1
+   },
+   "ways": 31158,
+   "highways": 28058,
+   "signals": 1137,
+   "sha256": "ef855f58cb283d7c",
+   "extract": "europe/netherlands/zuid-holland"
+  },
+  {
+   "key": "nl_gouda",
+   "place": {
+    "node": 607388087,
+    "lat": 52.0114922,
+    "lon": 4.7106094,
+    "place": "town",
+    "name": "Gouda",
+    "population": "77818",
+    "population_date": "2026-01-01",
+    "candidates": 1
+   },
+   "ways": 20663,
+   "highways": 16984,
+   "signals": 335,
+   "sha256": "9580bae477dd2df8",
+   "extract": "europe/netherlands/zuid-holland"
+  },
+  {
+   "key": "nl_zoetermeer",
+   "place": {
+    "node": 868039529,
+    "lat": 52.0622531,
+    "lon": 4.4901218,
+    "place": "city",
+    "name": "Zoetermeer",
+    "population": "125267",
+    "population_date": "2021-01-01",
+    "candidates": 1
+   },
+   "ways": 24574,
+   "highways": 22171,
+   "signals": 295,
+   "sha256": "81ac4f4facf671a4",
+   "extract": "europe/netherlands/zuid-holland"
+  },
+  {
+   "key": "np_bhaktapur",
+   "place": {
+    "node": 2035862217,
+    "lat": 27.6711133,
+    "lon": 85.4261675,
+    "place": "city",
+    "name": "भक्तपुर",
+    "population": null,
+    "population_date": null,
+    "candidates": 2
+   },
+   "ways": 5295,
+   "highways": 5157,
+   "signals": 1,
+   "sha256": "ef077166cd04b8ed",
+   "extract": "asia/nepal"
+  },
+  {
+   "key": "tn_kairouan",
+   "place": {
+    "node": 287543904,
+    "lat": 35.6710101,
+    "lon": 10.10062,
+    "place": "city",
+    "name": "القيروان",
+    "population": "139070",
+    "population_date": null,
+    "candidates": 2
+   },
+   "ways": 3479,
+   "highways": 3461,
+   "signals": 0,
+   "sha256": "d40e7c67bf3a4244",
+   "extract": "africa/tunisia"
+  },
+  {
+   "key": "us_boulder",
+   "place": {
+    "node": 151932773,
+    "lat": 40.0149856,
+    "lon": -105.270545,
+    "place": "city",
+    "name": "Boulder",
+    "population": "107125",
+    "population_date": null,
+    "candidates": 1
+   },
+   "ways": 18468,
+   "highways": 18148,
+   "signals": 370,
+   "sha256": "da336c2dffded20a",
+   "extract": "north-america/us/colorado"
+  },
+  {
+   "key": "us_greeley",
+   "place": {
+    "node": 151437230,
+    "lat": 40.4233142,
+    "lon": -104.7091322,
+    "place": "city",
+    "name": "Greeley",
+    "population": "103990",
+    "population_date": "2016",
+    "candidates": 1
+   },
+   "ways": 13834,
+   "highways": 13668,
+   "signals": 191,
+   "sha256": "5125ee1fa8f50135",
+   "extract": "north-america/us/colorado"
+  },
+  {
+   "key": "us_las_cruces",
+   "place": {
+    "node": 151934445,
+    "lat": 32.3140354,
+    "lon": -106.779807,
+    "place": "city",
+    "name": "Las Cruces",
+    "population": "116998",
+    "population_date": "2024-07-01",
+    "candidates": 1
+   },
+   "ways": 9842,
+   "highways": 9694,
+   "signals": 188,
+   "sha256": "22705a9f6791b469",
+   "extract": "north-america/us/new-mexico"
+  },
+  {
+   "key": "us_lawrence",
+   "place": {
+    "node": 151399928,
+    "lat": 38.9719137,
+    "lon": -95.2359403,
+    "place": "city",
+    "name": "Lawrence",
+    "population": "95358",
+    "population_date": null,
+    "candidates": 1
+   },
+   "ways": 12350,
+   "highways": 12045,
+   "signals": 107,
+   "sha256": "fa74369632d30a40",
+   "extract": "north-america/us/kansas"
+  },
+  {
+   "key": "us_manchester_nh",
+   "place": {
+    "node": 158869903,
+    "lat": 42.9956397,
+    "lon": -71.4547891,
+    "place": "city",
+    "name": "Manchester",
+    "population": "109497",
+    "population_date": "2006",
+    "candidates": 1
+   },
+   "ways": 16191,
+   "highways": 15933,
+   "signals": 286,
+   "sha256": "3958085a4f5b978d",
+   "extract": "north-america/us/new-hampshire"
+  },
+  {
+   "key": "us_nashua",
+   "place": {
+    "node": 158811106,
+    "lat": 42.7656251,
+    "lon": -71.4677032,
+    "place": "city",
+    "name": "Nashua",
+    "population": "86494",
+    "population_date": null,
+    "candidates": 1
+   },
+   "ways": 12677,
+   "highways": 12339,
+   "signals": 231,
+   "sha256": "c9ed58c929b462ad",
+   "extract": "north-america/us/new-hampshire"
+  },
+  {
+   "key": "us_pueblo",
+   "place": {
+    "node": 151776380,
+    "lat": 38.263995,
+    "lon": -104.6141867,
+    "place": "city",
+    "name": "Pueblo",
+    "population": "111876",
+    "population_date": "2020",
+    "candidates": 1
+   },
+   "ways": 11007,
+   "highways": 10366,
+   "signals": 167,
+   "sha256": "b341e9a951b16b24",
+   "extract": "north-america/us/colorado"
+  },
+  {
+   "key": "us_santa_fe",
+   "place": {
+    "node": 151741916,
+    "lat": 35.6876096,
+    "lon": -105.938456,
+    "place": "city",
+    "name": "Santa Fe",
+    "population": "90551",
+    "population_date": "2024-07-01",
+    "candidates": 1
+   },
+   "ways": 17211,
+   "highways": 16729,
+   "signals": 157,
+   "sha256": "615f5871c6aa460a",
+   "extract": "north-america/us/new-mexico"
+  },
+  {
+   "key": "us_topeka",
+   "place": {
+    "node": 25141246,
+    "lat": 39.049011,
+    "lon": -95.677556,
+    "place": "city",
+    "name": "Topeka",
+    "population": "126587",
+    "population_date": "2020",
+    "candidates": 1
+   },
+   "ways": 9962,
+   "highways": 9500,
+   "signals": 171,
+   "sha256": "432ef092da0b19e3",
+   "extract": "north-america/us/kansas"
+  },
+  {
+   "key": "uy_salto",
+   "place": {
+    "node": 332268980,
+    "lat": -31.38889,
+    "lon": -57.9608876,
+    "place": "city",
+    "name": "Salto",
+    "population": "114043",
+    "population_date": null,
+    "candidates": 1
+   },
+   "ways": 1884,
+   "highways": 1754,
+   "signals": 90,
+   "sha256": "183ab7dd7f29de33",
+   "extract": "south-america/uruguay"
+  }
+ ]
+}

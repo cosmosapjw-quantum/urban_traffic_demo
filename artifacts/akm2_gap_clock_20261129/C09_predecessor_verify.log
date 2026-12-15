@@ -1,0 +1,10 @@
+docs/akm/RESEARCH_SSOT_KO.md: OK
+docs/v1/PLAN.json: OK
+artifacts/akm_d13_synthesis_20261129/S06_synthesis.json: OK
+artifacts/akm_d11_decision_20261128/S06_decision.json: OK
+artifacts/akm_d09_final_cohort_20261128/S09_audit.json: OK
+crates/metroflow-headless/src/active_kinetic.rs: OK
+crates/metroflow-headless/src/kinetics.rs: OK
+crates/metroflow-headless/src/queue.rs: OK
+docs/research/axiom_gap_20261024/DERIVATION_KO.md: OK
+docs/research/gap_viability_20261024/TRAFFIC_DERIVATION_KO.md: OK

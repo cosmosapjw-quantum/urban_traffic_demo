@@ -1,0 +1,87 @@
+{
+  "attempt": 2,
+  "diff_identifier": "C10-attempt2-hardened-release-gate-and-tamper-tests",
+  "gate_validation_report": {
+    "blockers_verified": 9,
+    "c05_reaggregated": {
+      "all_6_fast_under_4gib": true,
+      "all_6_fast_under_600s": true,
+      "coarse_fast_median_wall_s": 273.08129,
+      "fine_fast_median_wall_s": 323.091318
+    },
+    "c06_reaggregated": {
+      "arms_verified": 9,
+      "single_realization_disclosed": true,
+      "spillback_on_vs_fixed": "INCONCLUSIVE",
+      "spillback_vs_uncontrolled": "PROVEN_REDUCTION"
+    },
+    "c07_reaggregated": {
+      "cfl_pairs_passed": 15,
+      "dedicated_closed_ablation_verified": true,
+      "routing_regret_rows_verified": 9,
+      "service_denominator": 30020
+    },
+    "c08_reaggregated": {
+      "gridiron_elong_ci95_upper": 0.7846503407376274,
+      "leakage_audit_passed": true,
+      "loto_built": 218,
+      "sweep_passed": 50
+    },
+    "c09_reaggregated": {
+      "combined_t1_t8_and_restart_parity": true,
+      "frontend_scientific_imports": 0,
+      "luti_increment_conserved": 1000,
+      "transit_row_off_c04_parity": true
+    },
+    "core_evidence_verified": 22,
+    "gate_passed": true,
+    "production_release_status": "CANDIDATE_READY",
+    "q10_sha256sums_entries_verified": 0,
+    "release_accepted": false,
+    "require_approved": false,
+    "schema": "metroflow_q10_gate_validation_report_v1",
+    "version": "1.5.1",
+    "witnesses_verified": 5
+  },
+  "input_commit": "0385fcc93d4dedf58380027ebb5bf4b8fc3928a5",
+  "negative_tamper_classes_tested": [
+    "missing_receipt",
+    "duplicate_json_key",
+    "foreign_candidate_hash_mismatch",
+    "zero_empty_test_count",
+    "inherited_q09_approved_without_q10_v02",
+    "forced_proven_reduction_on_overlapping_r04_intervals",
+    "resealed_920s_timing_csv_with_updated_sha256",
+    "host_path_leak_home_or_mnt",
+    "require_approved_rejects_candidate_ready",
+    "r04_proven_regression_vs_proven_worsening_tamper"
+  ],
+  "negative_tamper_tests_suite": "crates/metroflow-control/tests/q10_release_gate.rs",
+  "node": "C10",
+  "schema": "metroflow.q10.node_receipt.v1",
+  "status": "VERIFIED",
+  "title": "출시 판정기",
+  "upstream_receipts": {
+    "C09": {
+      "path": "results/q10_release_recovery/C09/2/combined.json",
+      "sha256": "60679515afd82b8dd0d616319ed39a954cc4531d0ff95a2e98761903dcdac3e6"
+    }
+  },
+  "version_namespace": {
+    "active_plan_sha256": "79efec434f3189a68c7444d72461e60b6c3db057f017e609e32cc55b1a54b08c",
+    "active_plan_version": "1.5.1",
+    "candidate_starts_unapproved": true,
+    "cli_validator_binary": "metroflow-q10-release-gate",
+    "prior_plan_snapshot": "artifacts/q10_release_recovery_20261214/PLAN_1_5_0.json",
+    "prior_plan_snapshot_sha256": "64da13b08f7a59edb1c1b57e1f5cd916435c9bf7773e42cb350ee99ca0918220",
+    "prior_v1_5_0_reproduction_gate": "crates/metroflow-control/src/q09_gate.rs (byte-intact)",
+    "release_gate_sha256": "b3c4ad09f4f382b5d84ecda5d2a0b74ce52fc1daf3569df7ab688f4a1ba0b296",
+    "supported_flags": [
+      "default (kinematic-wave;admit=offer;wait_clock=offer;transfers=live)",
+      "cfl=dyadic",
+      "route_spillback=causal",
+      "transit_row=dedicated",
+      "combined (cfl=dyadic + route_spillback=causal + transit_row=dedicated)"
+    ]
+  }
+}

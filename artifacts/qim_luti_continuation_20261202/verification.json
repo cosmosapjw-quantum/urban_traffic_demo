@@ -1,0 +1,180 @@
+{
+  "base_commit": "f955f994fcfdb7e87f3d3b2cdf94b3736e3d5a7f",
+  "code_commit": "d5bf6361b93a27f0324b571a3f10268a8eabaa33",
+  "executables": {
+    "metroflow-qim-run": "9e22586a1759f9e139911c569109156ae51efc64c0c7cc4363cb2e049ee7b465",
+    "metroflow-qim-luti": "6c287eb6b5cb86fc9d7ab33468e9273b4caff18657fcbbf9a2098f57e5c6f5ea",
+    "metroflow-qim-mm-prepare": "519c514c6db0428931e23edac662fbaac90a981558cd234ae4e06847800c51bd",
+    "metroflow-qim-transit-plan": "62993a53f4957e001077da8f52ace3bf707febdc60e89ef14563ae959bb7128d"
+  },
+  "case": "valley_weekday_s7",
+  "luti": {
+    "campaign": "pC3_ah",
+    "input_epoch": 3,
+    "output_epoch": 4,
+    "byte_equal_outputs_sha256": {
+      "state_4.json": "270995ec841886c4501a8f99768aac775c3e46051c42ce914cb59b43a57f21fb",
+      "manifest_4.dt5.json": "6e5abae4e4494f2de1ad9372d98d2f564a54518ed91a6bf0a731fc6bbf4724ab",
+      "snapshot_4.json": "79a725a8c4712354fd5355f5bdd034fcaa1020d0d22625d5dcb2e3dd1eef2b3d",
+      "mm_4.json": "657a597db0c2a89f42f71d6587238f27fad21e5ceabda8a3af5024df94f19526"
+    },
+    "summary_keys_differing": [
+      "timing_s"
+    ],
+    "wrong_epoch_error": "Error: \"LUTI: the access record is not of this epoch's demand\""
+  },
+  "l4": {
+    "manifest_sha256": "3ca98c8e83008d57942b4a80bb851800fe401e86775b86d83e9157883ca21aba",
+    "detour_mm_sha256": "df63abf2e0391e9597be5bddc9e241c3e32797a358eddff4a62056e710749d24",
+    "archived_byte_equal": true,
+    "legs": 2
+  },
+  "l3": {
+    "manifest_sha256": "373327e481fb2193c767f1fd237bcfcc6fc7fb86a34406c3925c46fcd0fe863e",
+    "mm_sha256": "8ed9dec47ab052341860847a26e69794c121fc04deabb15d3a00b92b99c12bfb",
+    "spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=weighted;merge=fair;admit=offer;mm=925f663b8d76fd85d2296ae990809f464628668a6fa5df367f0cce6036fb9bda",
+    "split_s": 28800,
+    "end_s": 86400,
+    "split_state_sha256": "0304d2175d0f86ff3e38df498acb26db063c814a612f6ad2dfc113127c0d09fe",
+    "end_state_sha256": "af0dcdfb07bb8ab3ef159448aefd6585e28f097023906bbe18a7def58cccb2bb",
+    "matched_report_fields": [
+      "persons",
+      "vehicles",
+      "multimodal"
+    ],
+    "checkpoint_bytes": 21774702
+  },
+  "toolchain": {
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "baseline_same_l3_l4_luti_results": true,
+  "baseline_replay_executables": {
+    "metroflow-qim-run": "180310eddc5af4330e18bd41a4965b9efc260c0c1882b436e66f5ce8a74e0217",
+    "metroflow-qim-luti": "7f693712718c4b1f60a1aafe6d5ebd95e60479b4f1119581c8154fe4532b72e5",
+    "metroflow-qim-mm-prepare": "59e96fd88eadac1736e6b97e4a53c8e2983303c3cddb00dcec35148b9bb508bc"
+  },
+  "growth_chain_cli": {
+    "valid": {
+      "baseline_output_existed": true,
+      "exit": 0,
+      "stderr": "",
+      "produced_output": true,
+      "sha256": "0cd52132b461133372b51b4d87c04d355e1215be520cda4ed7235957c433e3bc"
+    },
+    "missing_transition": {
+      "baseline_output_existed": true,
+      "exit": 1,
+      "stderr": "Error: \"lineage: missing resulting city identity\"",
+      "produced_output": false
+    }
+  },
+  "detour_oracle": {
+    "l4m2/closure.arterial-high.detour.mm.json": {
+      "exit": 0,
+      "detours": 2,
+      "interrupted": 0,
+      "violations": []
+    },
+    "l4m2/closure.original24.detour.mm.json": {
+      "exit": 0,
+      "detours": 2,
+      "interrupted": 0,
+      "violations": []
+    },
+    "l4m2/closure.arterial-high.mm.json": {
+      "exit": 0,
+      "detours": 0,
+      "interrupted": 0,
+      "violations": []
+    },
+    "l4m2/closure.original24.mm.json": {
+      "exit": 0,
+      "detours": 0,
+      "interrupted": 0,
+      "violations": []
+    },
+    "l4/closure.arterial-high.detour.mm.json": {
+      "exit": 1,
+      "detours": 2,
+      "interrupted": 0,
+      "violations": [
+        "closure windows mismatch",
+        "art-01-f leg 26: previous junction",
+        "art-01-f leg 26: next junction",
+        "art-01-f: detour/interruption coverage mismatch",
+        "art-01-b leg 2: previous junction",
+        "art-01-b leg 2: next junction",
+        "art-01-b: detour/interruption coverage mismatch"
+      ]
+    }
+  },
+  "history_reconstruction": {
+    "pre_C1_bytes": 34843,
+    "pre_C1_sha256": "25a94792230007cd85f9b185f97c25dd99ab59c251e04a109d6725fb4581becc",
+    "reversed_archived_scripts": 7,
+    "C1_blob": "8e8238f92f49055454a5c27bc6157a86deeb27e0",
+    "final_blob": "6a0298ef9ecd3c429bf4cfe713c224e6091390cd",
+    "git_reverse_patch_count": 5,
+    "reconstructed_trees_and_commits": [
+      {
+        "commit": "26338a6d6a34f8266ca42e59ad501e7c776da625",
+        "tree": "df0203be95dcf204db1b3430ff619d6679480f7d"
+      },
+      {
+        "commit": "d808c1f9d50b920f94f0972b6787d7b86bfd6357",
+        "tree": "21871289c9f382176cdb9c54458684d3836d7899"
+      },
+      {
+        "commit": "f4b5e01af2abf5ac6e4953d835b95400571229a6",
+        "tree": "844558482d405aef5b216cb13f20433b50fb898d"
+      },
+      {
+        "commit": "17da76e4c981a2d2532eb101d6099796ed71e309",
+        "tree": "dcf20988def603bcf1e21cfafd464e0b6d5c99d6"
+      },
+      {
+        "commit": "66ad98f55897828be0eb4e410fd640627071d338",
+        "tree": "0f7af10c168b62a292030762d56ba963b2c94736"
+      },
+      {
+        "commit": "757b18c7541f0539ddab75910df95f093167aef9",
+        "tree": "ca224b59ce6eddbfde17179aead3dd02df3299e2"
+      },
+      {
+        "commit": "3b2a6adfd4b5b035ee1e4e9ecfed14f27a2c28c8",
+        "tree": "d006bd52c3dc0e4d167479c784a9385e557480f7"
+      },
+      {
+        "commit": "f348a78e10be95d64367b767952dfcd382238877",
+        "tree": "a828ae079be45aa3cc513429016d353902b21443"
+      },
+      {
+        "commit": "f955f994fcfdb7e87f3d3b2cdf94b3736e3d5a7f",
+        "tree": "ccd8ad873a28bc22330f3326686af717adde4d62"
+      }
+    ],
+    "byte_compared_crate_files": {
+      "d808c1f9": 112,
+      "f4b5e01a": 114,
+      "17da76e4": 114,
+      "66ad98f5": 114,
+      "757b18c7": 114,
+      "3b2a6adf": 114
+    }
+  },
+  "tests": {
+    "rust": {
+      "passed": 42,
+      "failed": 0,
+      "ignored": 2,
+      "filtered": 378
+    },
+    "oracle_cli_subcases": 5
+  },
+  "limits": {
+    "address_space_bytes": 8589934592,
+    "rayon_threads": 1,
+    "dt_s": 5
+  }
+}

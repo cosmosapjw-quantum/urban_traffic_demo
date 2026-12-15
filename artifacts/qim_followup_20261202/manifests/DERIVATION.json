@@ -1,0 +1,86 @@
+[
+ {
+  "case": "valley_weekday_s7",
+  "dt": 5.0,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_20261202/artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json",
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.dt5.json",
+  "output_sha256": "adf06da234307ab75f83733aea18f05643b7beda20b17213c9015b5df4ff854c",
+  "changed_fields": [
+   "static.step_s",
+   "static.identity"
+  ],
+  "old_identity": "b9ae726dc88fce21a5c51ec590a42c83c7dc8c317e97040b791dfdcbcdf9224d",
+  "new_identity": "14c85f0e1785e91e2b248c89d99fef7bf140557ffcb6a33f8bababb5439d5ab4"
+ },
+ {
+  "case": "valley_weekday_s7",
+  "dt": 2.5,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_20261202/artifacts/akm3_k11_original_preflight_20261130/manifests/valley_weekday_s7.dt10.json",
+  "source_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "output": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.dt2.5.json",
+  "output_sha256": "69eb2d52dc8d191c5205f80fb328b1a44093ed0f336b2b68707b6775dd7bed92",
+  "changed_fields": [
+   "static.step_s",
+   "static.identity"
+  ],
+  "old_identity": "b9ae726dc88fce21a5c51ec590a42c83c7dc8c317e97040b791dfdcbcdf9224d",
+  "new_identity": "0081c72e166f4a651a01d3e5fb0ce4a71ab61ea738def8f3bfb8dd45b77c1ba7"
+ },
+ {
+  "case": "river_weekday_s17",
+  "dt": 5.0,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_20261202/artifacts/akm3_k11_original_preflight_20261130/manifests/river_weekday_s17.dt10.json",
+  "source_sha256": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+  "output": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/river_weekday_s17.dt5.json",
+  "output_sha256": "c4b73311c6d6795b8fe7469ec987f5ca82681b94873b77d59a79d4784d7608d2",
+  "changed_fields": [
+   "static.step_s",
+   "static.identity"
+  ],
+  "old_identity": "7656ce9aaa3b70e53d0f39159d56a00f30fbf1d593659a344c468d72ad8f9a05",
+  "new_identity": "5d2a219c22b932e266b53cfae300e6520cce78400328e03542b3245d4f87ea4d"
+ },
+ {
+  "case": "river_weekday_s17",
+  "dt": 2.5,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_20261202/artifacts/akm3_k11_original_preflight_20261130/manifests/river_weekday_s17.dt10.json",
+  "source_sha256": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+  "output": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/river_weekday_s17.dt2.5.json",
+  "output_sha256": "c5acb9c3e4ae6a84e3aa11a27d6dc3aa41a0964176d283c5cc0c9f041c8cb345",
+  "changed_fields": [
+   "static.step_s",
+   "static.identity"
+  ],
+  "old_identity": "7656ce9aaa3b70e53d0f39159d56a00f30fbf1d593659a344c468d72ad8f9a05",
+  "new_identity": "9b2882a9738043cd5714c9e3da304faa9c2834c21954d22e3d818e8699fda07c"
+ },
+ {
+  "case": "coastal_weekend_s41",
+  "dt": 5.0,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_20261202/artifacts/akm3_k11_original_preflight_20261130/manifests/coastal_weekend_s41.dt10.json",
+  "source_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+  "output": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/coastal_weekend_s41.dt5.json",
+  "output_sha256": "826f1fd06fb0c4aa6132d5e32536050b46e93aaa8054467c87e097e84391e1e5",
+  "changed_fields": [
+   "static.step_s",
+   "static.identity"
+  ],
+  "old_identity": "031530f611731385c32bdc2b04a972304317121ce9a4915ed2d3aa36f2124cf9",
+  "new_identity": "96bccbb8c75faaa14f5633fd8f4d8d06f9041fe4df6a2b13960388be4f6981b3"
+ },
+ {
+  "case": "coastal_weekend_s41",
+  "dt": 2.5,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_20261202/artifacts/akm3_k11_original_preflight_20261130/manifests/coastal_weekend_s41.dt10.json",
+  "source_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+  "output": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/coastal_weekend_s41.dt2.5.json",
+  "output_sha256": "e7b6de0252720924f0025b4b79ccc654b41d7abc0b3ac592fbc40624aac91c47",
+  "changed_fields": [
+   "static.step_s",
+   "static.identity"
+  ],
+  "old_identity": "031530f611731385c32bdc2b04a972304317121ce9a4915ed2d3aa36f2124cf9",
+  "new_identity": "5d632f83b9efa46cfbf881d094f6d40a5994f48d03229632a9c9cf5e217871da"
+ }
+]

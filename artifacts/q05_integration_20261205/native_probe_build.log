@@ -1,0 +1,2 @@
+warning: `metroflow-rust` (lib) generated 127 warnings (run `cargo fix --lib -p metroflow-rust` to apply 14 suggestions)
+    Finished `release` profile [optimized] target(s) in 1m 04s

@@ -1,0 +1,183 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "B01",
+  "title": "실패 재현",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "dd27db053e6688a7e2678895413518120522ff8e",
+  "q09_reproduced_commit": "46287c815894a3511b5bf8897d40b0e3c6b4f822",
+  "q09_reproduced_tree": "8ba3ed53d541173b7480f7dcce23d1a6ab8c6ade",
+  "upstream_receipts": {
+    "B00": {
+      "path": "results/q10_release_recovery/B00/1/baseline.json",
+      "sha256": "f39318dfb034013a574bf4aa27ef994f86e751fa760d85817b77af3ffe9b1159"
+    }
+  },
+  "raw_input_sha256": {
+    "input/connected/closure0.manifest.sparse.json": "844fa3b71d2347240312e8d1db6bd01b2ecbdb9548dfb082cbbcc68bd2928b4e",
+    "n04_route/runs/fixed/coarse/trips.csv": "5f6b2bc9cc778452d42733e78ac53487950b490ca39876f60024d7b67bc68e39",
+    "n04_route/runs/spillback_enroute_off/coarse/trips.csv": "811a89e382711cd8bdca22a5c4013fe74691ead3b114ede8c6f0d64bbb20ad47",
+    "n04_route/runs/spillback_enroute_on/coarse/trips.csv": "811a89e382711cd8bdca22a5c4013fe74691ead3b114ede8c6f0d64bbb20ad47",
+    "n04_route/runs/uncontrolled_q08_enroute_on/coarse/trips.csv": "298faabd36a0bca797466a593fca08375f2188a6bfb531b64aa8841a06ead532",
+    "n04_route/runs/fixed/coarse/link_traj.json": "7bfb7d2ceac2c0f57e7d103ba2026a73b897ea677ee6099e68c2adfc102669b8",
+    "n04_route/runs/spillback_enroute_off/coarse/link_traj.json": "82e68a35defbf9255767c8f8d0eaa3e26b22395ad8113000e3d064957c1e045f",
+    "n04_route/runs/spillback_enroute_on/coarse/link_traj.json": "82e68a35defbf9255767c8f8d0eaa3e26b22395ad8113000e3d064957c1e045f",
+    "n04_route/runs/uncontrolled_q08_enroute_on/coarse/link_traj.json": "e7d01ec578aeb1a4776adda563f9b3af80e46be95dd851e31aad5c0402d4fc7d"
+  },
+  "witnesses": {
+    "route_non_fifo_and_false_exact": {
+      "cell_2750_exits_s": {
+        "entry_41339_s": 55356.19783108028,
+        "entry_41340_s": 51559.49883108028,
+        "inversion_s": -3796.699
+      },
+      "trip_13_spillback_enroute_on": {
+        "single_label_base_s": 627.2043538490398,
+        "legal_spliced_candidate_s": 621.0177479381891,
+        "improvement_s": 6.186605910850719
+      },
+      "on_and_off_inputs_byte_identical": true,
+      "arms": {
+        "fixed": {
+          "n": 28613,
+          "unreachable": 0,
+          "stored_q09_mean_s": 4667.502144984794,
+          "reproduced_orig_mean_s": 4667.502144984794,
+          "expanded_lower_mean_s": 4685.722834291231,
+          "better_paths": 1598,
+          "regret_grew": 1302,
+          "max_improvement_trip_id": 16461,
+          "max_improvement_s": 12927.66526872533
+        },
+        "spillback_enroute_on": {
+          "n": 28613,
+          "unreachable": 0,
+          "stored_q09_mean_s": 4655.946860423836,
+          "reproduced_orig_mean_s": 4655.946860423836,
+          "expanded_lower_mean_s": 4673.676811636645,
+          "better_paths": 1525,
+          "regret_grew": 1240,
+          "max_improvement_trip_id": 16461,
+          "max_improvement_s": 12909.492576502445
+        },
+        "spillback_enroute_off": {
+          "n": 28613,
+          "unreachable": 0,
+          "stored_q09_mean_s": 4655.946860423836,
+          "reproduced_orig_mean_s": 4655.946860423836,
+          "expanded_lower_mean_s": 4673.676811636645,
+          "better_paths": 1525,
+          "regret_grew": 1240,
+          "max_improvement_trip_id": 16461,
+          "max_improvement_s": 12909.492576502445
+        },
+        "uncontrolled_q08_enroute_on": {
+          "n": 28613,
+          "unreachable": 0,
+          "stored_q09_mean_s": 34326.4058384576,
+          "reproduced_orig_mean_s": 34326.4058384576,
+          "expanded_lower_mean_s": 34374.6556809354,
+          "better_paths": 678,
+          "regret_grew": 659,
+          "max_improvement_trip_id": 22292,
+          "max_improvement_s": 93646.71428100139
+        }
+      }
+    },
+    "timing_csv_920s_resealed_tamper": {
+      "target_file": "results/q09_production_release_20261213/N02_PERF/timing.csv",
+      "mutated_line": 3,
+      "original_wall_s": 320.534734,
+      "tampered_wall_s": 920.534734,
+      "original_sha256": "b5826746f02758e05e50b594b7e414f6f7ac3e9efd0bb3c15b8dfcd8d4915f16",
+      "tampered_sha256": "ab9e1c4ee524f63e1d1c526a16e1995cc56285e761348f550448d8352d30bd88",
+      "resealed_only_file": "results/q09_production_release_20261213/SHA256SUMS",
+      "q09_plan_validate_exit_code": 0,
+      "q09_production_audit_exit_code": 0,
+      "q09_production_audit_passed": true,
+      "defect_confirmed": "Q09 gate checked summary JSON and SHA256SUMS without re-aggregating raw timing.csv rows."
+    },
+    "systematic_integerization": {
+      "half_minus_1ulp": {
+        "value": 0.49999999999999994,
+        "ieee754_bits_hex": "0x3fdfffffffffffff",
+        "exact_expected": 0,
+        "q09_observed": 1
+      },
+      "two_pow_32_saturation": {
+        "value": 4294967296.0,
+        "exact_expected": 4294967296,
+        "q09_observed_u32": 4294967295,
+        "silent_loss": 1
+      }
+    },
+    "strict_no_sink_zero_extra_elisions": {
+      "source": "results/q09_production_release_20261213/N06_PROOF/property_results_v2.json",
+      "cluster": "R12_strict_no_sink_cfl_and_spillback",
+      "trials": 400,
+      "strict_extra_elisions": 0
+    },
+    "morphology_ci95_mislabeling": {
+      "source_data": "results/q09_production_release_20261213/N07_SHAPE/loto_218_prod.json",
+      "block_elongation_ratio_v21": 1.172299284114999,
+      "paired_v21_vs_v20_elong_w1_log_ratio": 0.6406116132176418,
+      "paired_v21_vs_v20_elong_w1_log_ci95": [
+        0.5440162160014388,
+        0.7682715739423621
+      ],
+      "mislabeled_locations": [
+        "docs/research/Q09_PRODUCTION_RELEASE_AUDIT_KO.md:18",
+        "results/q09_production_release_20261213/SYNTH/claims_v1_5.json:57"
+      ]
+    }
+  },
+  "tools": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)"
+  },
+  "commands": [
+    {
+      "cmd": "bash docs/qim/q10_release_recovery_20261214/reproduce_q09.sh $RAW_ROOT/q09_prod.3k0VVuDW",
+      "exit_code": 0
+    },
+    {
+      "cmd": "isolated 46287c81 archive -> sed timing.csv line 3 320.534734->920.534734 -> reseal SHA256SUMS -> metroflow plan validate && metroflow-q09-production-audit --require-approved",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "fixed_better_paths": {
+      "expected": 1598,
+      "measured": 1598,
+      "unit": "trips",
+      "tolerance": "exact"
+    },
+    "spillback_on_better_paths": {
+      "expected": 1525,
+      "measured": 1525,
+      "unit": "trips",
+      "tolerance": "exact"
+    },
+    "uncontrolled_better_paths": {
+      "expected": 678,
+      "measured": 678,
+      "unit": "trips",
+      "tolerance": "exact"
+    },
+    "resealed_920s_q09_audit_passed": {
+      "expected": true,
+      "measured": true,
+      "unit": "bool (defect reproduction)",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "Run docs/qim/q10_release_recovery_20261214/reproduce_q09.sh on the verified 9-file Q09 raw input set; mutate N02_PERF/timing.csv line 3 to 920.534734 and reseal SHA256SUMS in an isolated export of 46287c81.",
+  "diff_identifier": "B01-witness-receipt-only",
+  "resources": {
+    "reproduce_q09_wall_s": 36.25,
+    "reproduce_q09_max_rss_kib": 788656
+  },
+  "residual_risks": [
+    "All Q09 defects are confirmed live in commit 46287c81 and must be resolved in R01..R10 and C01..C10 before any v1.5.1 candidate is certified."
+  ]
+}

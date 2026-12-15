@@ -1,0 +1,108 @@
+{
+  "schema": "q04-two-phase-backup-capacity-plan-v1",
+  "status": "C09_PHASE_CAPACITY_SUPPORTED_C10_REQUIRES_POST_C09_OBSERVATION",
+  "created_utc": "2026-12-04T23:41:40.788873+00:00",
+  "scope": "administrative metadata and planning only; no backup, restore, delete, new physics, or Git mutation executed",
+  "method": {
+    "raw_sizes": "lstat recursion; no symlinks followed; files/directories/symlinks counted separately",
+    "consumed_closure": "unchanged prepared copy_consumed_inputs.collect(plan,[actual SCI,actual resource]); resolved original paths outside complete roots counted once per original-path copy key",
+    "source_sizes": "read-only bundle list-heads, rev-list --objects --all excluding all protected tips, and cat-file size; modified/untracked regular source bytes separately included",
+    "compression_credit": false,
+    "actual_content_hash_audit_repeated": false,
+    "space_is_reserved": false
+  },
+  "actual_observations": {
+    "root_measurement_utc": "2026-12-04T23:38:48.745761+00:00",
+    "root_measurement_available_bytes": 34678669312,
+    "current_raw": {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204",
+      "files": 4768,
+      "directories": 933,
+      "symlinks": 10,
+      "logical_file_bytes": 6171114784,
+      "allocated_bytes": 6188187648,
+      "tar_data_padded_bytes": 6172380160
+    },
+    "nodewait_raw": {
+      "path": "/home/cosmosapjw/metroflow_q04_nodewait_raw_20261204",
+      "files": 1184,
+      "directories": 233,
+      "symlinks": 0,
+      "logical_file_bytes": 948359257,
+      "allocated_bytes": 952754176,
+      "tar_data_padded_bytes": 948667904
+    },
+    "collector": {
+      "records": 3675,
+      "external_copy_files": 182,
+      "external_copy_logical_bytes": 274583145,
+      "external_copy_allocation_upper_without_final_map_bytes": 274997248,
+      "current_total_capture_logical_bytes_before_generated_copy_map": 7394057186
+    },
+    "source": {
+      "current_head": "fe2fd05849fe60a1c8ad944f04d25069578ed18e",
+      "protected_two_bundle_bytes": 747604462,
+      "protected_tip_count": 122,
+      "new_reachable_objects_beyond_protected_tips": 383,
+      "new_object_uncompressed_bytes": 7755176,
+      "new_object_current_disk_bytes": 2138711,
+      "pack_count": 9,
+      "current_git_pack_kib": 730326,
+      "pending_measurement_utc": "2026-12-04T23:40:20.773601+00:00",
+      "pending_regular_files": 129,
+      "pending_regular_bytes": 2877482,
+      "untracked_paths": 124,
+      "available_bytes_at_pending_measurement": 34449162240
+    }
+  },
+  "input_pins": {
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/copy_consumed_inputs.py": "d72bdbe83045841e7d143a5dea06bd924d207a47a95218767bd3672f542d4c3a",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/manifest.py": "6d69d40ef2a40b0b6652feec2cae92ccf6feb8aa727882048463fd7f4ef698fc",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/source_chain.py": "822c03db15b67d39f86a3f746961be91b216c44f23ec24acd72735cbd6eeba40",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/raw_chain.py": "33617c26c42706a51ac71fa80b6abee8598720b8c2a50561245005f6b5077d5f",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/run_phase.sh": "99e58f1d0b5169d9b8a02e005373ae07ec025b2962631532d73702a40565bc51",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/closure_inputs.json": "b5b0a81f4918537658972e151599d6ddb9dcc877a2743f4014320559c21eeaed",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/completion_v2/SCIENTIFIC_GATE.json": "f2b65e6149d8c852cdab5f8e2481e99c9203dbb2b1330ec2d82f416ca1220eca",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/completion_v2/resource_audit.json": "41e706cd7a3d7cdcce3786a52cb7351502789b975badb25bba2e7d862f250038"
+  },
+  "planning_allowances_bytes": {
+    "one_raw_archive_no_compression_credit": 8589934592,
+    "one_fresh_raw_restore": 8589934592,
+    "one_phase_source_increment_and_bare_restore_including_pack_temporaries": 3221225472,
+    "consumed_copy_root_including_maps": 536870912,
+    "held_free_reserve": 1073741824,
+    "admission_controller_logs_and_captured_raw_growth_allowance": 536870912,
+    "future_uncommitted_source_growth_allowance": 134217728
+  },
+  "phase_formulas": {
+    "C09": "8 GiB raw archive + 8 GiB fresh raw restore + 3 GiB source increment/restore/temporary allowance + 0.5 GiB external copies/maps + 1 GiB held-free reserve",
+    "C10_additional_after_C09": "8 GiB maximum full-data delta archive + 8 GiB second fresh raw restore + 3 GiB new source increment/second restore/temporary allowance + 1 GiB held-free reserve; observed C09 objects stay on disk",
+    "both_from_current": "2*(8+8+3) GiB + 0.5 GiB external copies + 1 GiB held-free reserve"
+  },
+  "required_available_bytes": {
+    "C09": 22011707392,
+    "C10_additional_after_C09": 21474836480,
+    "both_from_current": 42412802048
+  },
+  "latest_available_bytes": 34447863808,
+  "C09_margin_bytes_at_this_observation": 12436156416,
+  "both_phase_full_no_compression_allowance_fits_now": false,
+  "C09_phase_allowance_fits_now": true,
+  "continued_execution_conditions": [
+    "Finish admission/build and all intended C09 writes; quiesce owned writers, then recheck actual free bytes immediately before capture.",
+    "Current captured payload may grow by at most512MiB from this snapshot under these envelopes; if larger, recalculate. The8GiB per-archive/per-restore envelope also allows file/header/padding/input-map overhead.",
+    "Current pending source is2,877,482B; include it and at most128MiB additional source/artifact growth. The3GiB phase source allowance includes old747,604,462B chain content, new increment, fresh bare restore and pack temporaries; it is a conservative operating allowance, not a theorem about arbitrary future Git config or unrelated writes.",
+    "C09 requires at least22,011,707,392 available bytes under the stated envelopes. Do not count hypothetical compression savings.",
+    "After actual C09 archive and independent restore complete, measure their actual disk allocations and remaining free space. C10 full-data worst-delta envelope requires at least21,474,836,480 available bytes then.",
+    "If C10 has less than20GiB free, do not proceed on an assumed compression ratio. Inspect the actual C09 measurements and compute an exact C10 changed-file/data bound before authorizing capture, or use additional independently available storage with an explicitly reviewed transport change.",
+    "No existing bundle, RAW, worktree, cache, or verification restore is deleted to satisfy this preflight. Required archive layers and all unique failures remain protected.",
+    "Free space can change due to unrelated work; these observations do not reserve it. Parent must repeat free-space check at each phase and monitor the actual operation.",
+    "If a narrower C10 bound becomes necessary, root may compare actual added/changed files with the frozen C09 full manifest and the GNU incremental .snar metadata it consumes. No such extra measurement or experiment was performed by this capacity task."
+  ],
+  "performed_mutations": [
+    "created this owned two-file administrative capacity note only"
+  ],
+  "backup_created": false,
+  "restore_performed": false,
+  "deletion_performed": false
+}

@@ -1,0 +1,168 @@
+{
+  "schema": "q04-backup-planning-provenance-v1",
+  "created_utc": "2026-12-04T12:24:10.935844+00:00",
+  "status": "PLAN_ONLY_NOT_BACKUP_COMPLETION",
+  "owned_write_root": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan",
+  "device": "edd1b263-56a0-4391-8a2a-677dd00eabf5",
+  "source_repository": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+  "current_raw": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204",
+  "existing_archive": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204",
+  "metadata_pins": [
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/SOURCE_BUNDLE_CHAIN.json",
+      "sha256": "8824e718a182638661cea0361bcf75333dd3ed1caa4c00701e85a4e9ad74b760",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/source_bundle_candidates.json",
+      "sha256": "8e3bf4a247b3872a0736804fe0dd569441bd4a1bf016ad0409d16a593bf9f1d8",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/SOURCE_C10_RESTORATION_RECEIPT.json",
+      "sha256": "75da274e919e8e1cfaf66d2f1458037edf52c1a7f5e798b6a069798a303a4786",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/SOURCE_C10_COVERAGE.json",
+      "sha256": "8ce9800eeef0430454439d6d91a2f95f2d4e58cab0ce982fca6c86aefc6736f9",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/RAW_MANIFEST.json",
+      "sha256": "8e6b1e4a3cdd79f52666a3963790a5cfd97eeaee4b96f53ff45f91e2513b1c33",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/RAW_FINAL_MANIFEST.json",
+      "sha256": "8ca02c146a29768ae9ff164d1a9839ceddc00a5584469005f0601f01e4ecadfa",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/RAW_C10_DELTA.json",
+      "sha256": "7873a3035058d4fb3eef77ada64b3851d8bea2f2223c48cdac21f33c1330dcd0",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/RAW_FINAL_RECEIPT.json",
+      "sha256": "aac328160ba33e3f7d3a8d8f9559c53bc7b8b073934c4dc1f46ff4bf714621db",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/RAW_FINAL_VERIFY.json",
+      "sha256": "d5da51c16048458267e1f04acbefa17b9f0af0d11b5916acfa6c59da127d21bc",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/PROTECTED_DICTIONARY.json",
+      "sha256": "ecc41a412d63fcb2dbaa4ca3297e0a9742d625d38a93a3af7bd1939c829d5c4d",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/CLOSED.json",
+      "sha256": "99a5ef52c6e4020b1c1d62d99d0115419f4c69560bdbd999210b52a71422cfca",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/FINAL_CLOSEOUT.json",
+      "sha256": "988593a7fb9069b74b30786f3a867aabd24078bf79b72ad7692b03d36b312d0a",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/restore_source.py",
+      "sha256": "e3dd9658a1e5846b57f0c0071ee43c4ea2104abc272b2987d6ece56b5afefd60",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/verify_source_coverage.py",
+      "sha256": "5a76ca2073fe23c34a3082dcbdf63ac54c64dc008489424dd0da97e39771e53d",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/consolidate_actual.py",
+      "sha256": "32ff2dbe5bf23e53d828de753a163743ebd499d46ec435c067a870c2e7f60638",
+      "basis": "fresh small metadata/helper readback"
+    },
+    {
+      "path": "/home/cosmosapjw/research_backups/metroflow_q04_native_economy_20261204/finalize_raw_delta.py",
+      "sha256": "199d4d2b5406fedbb406d3a636a714ea82ae50f3f0dfbc0c983b47701013df70",
+      "basis": "fresh small metadata/helper readback"
+    }
+  ],
+  "plan_artifacts": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/PLAN.md",
+      "sha256": "84d37febf5650fa6d4d1fc751b66d2f42b1e8574ccc312c3098e757eaa889e32",
+      "bytes": 14632
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/checks.json",
+      "sha256": "12dff9ab9f75a4d8d4d6b6c1e4a88ec8816750bcb6ca4af63323ef6b98afec04",
+      "bytes": 1743
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/classification.json",
+      "sha256": "801c07efcbe33151f6c78be690fceca06b64b0738328fef71757e6be30a2ffa0",
+      "bytes": 26689
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/cleanup_candidates.py",
+      "sha256": "b65879c767cca8443f257226261c9a28d784ec496af39de8260ae2c629f4964e",
+      "bytes": 3234
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/closure_inputs.json",
+      "sha256": "b5b0a81f4918537658972e151599d6ddb9dcc877a2743f4014320559c21eeaed",
+      "bytes": 147566
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/copy_consumed_inputs.py",
+      "sha256": "e28bbef5432cb1d7acf6ea12a9ac2138c6d5ba8ba228348faf769d8b8ec5bc55",
+      "bytes": 4758
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/manifest.py",
+      "sha256": "6d69d40ef2a40b0b6652feec2cae92ccf6feb8aa727882048463fd7f4ef698fc",
+      "bytes": 3950
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/raw_chain.py",
+      "sha256": "33617c26c42706a51ac71fa80b6abee8598720b8c2a50561245005f6b5077d5f",
+      "bytes": 7701
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/restore_prior_chain.sh",
+      "sha256": "f9b2c20e8147c3e6e127ca1bd2d91762e073308fb75dfa89ab287c09e98ceca5",
+      "bytes": 599
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/run_phase.sh",
+      "sha256": "c6f8f96e918412078d707c9796e9815e3a42bf6ab51c667248a699fb4ed936ec",
+      "bytes": 1207
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/source_chain.py",
+      "sha256": "822c03db15b67d39f86a3f746961be91b216c44f23ec24acd72735cbd6eeba40",
+      "bytes": 9866
+    }
+  ],
+  "large_payload_hash_basis": "recorded prior verified receipt/chain only; not rehashed during planning",
+  "seed_inputs": {
+    "count": 389,
+    "expected_sha_pins": 388,
+    "unfixed_current_external_referents": 1
+  },
+  "existing_bundle_deletion_candidates": [],
+  "executed_checks": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/blocker_diagnosis/backup_plan/checks.json",
+  "executed_mutations": {
+    "own_plan_files_only": true,
+    "production_source": false,
+    "archive_creation": false,
+    "restoration": false,
+    "git": false,
+    "build": false,
+    "physical_campaign": false,
+    "deletions": []
+  },
+  "open_gate": "Root must finish scientific gates, freeze/push exact C09/C10 heads, quiesce writers, execute real backup+independent restores, and inspect final closeout before any cleanup. No final commit/hash or scientific verdict is invented."
+}

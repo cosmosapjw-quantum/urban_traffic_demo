@@ -1,0 +1,721 @@
+{
+  "schema": "q05-native-stream-actual-parity-v1",
+  "results": [
+    {
+      "case": "full",
+      "source_sha256": "280c53338dca17c8b64569d6c11d2793d8bbebfa50989d3d022a85c8f1ef2582",
+      "frames": [
+        {
+          "seq": 0,
+          "time_s": 1800.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 1586,
+          "encoding": "dense",
+          "dense_bytes": 15861,
+          "encoded_bytes": 15861
+        },
+        {
+          "seq": 1,
+          "time_s": 3600.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 2,
+          "time_s": 5400.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 3,
+          "time_s": 7200.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 4,
+          "time_s": 9000.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 5,
+          "time_s": 10800.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 6,
+          "time_s": 12600.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 7,
+          "time_s": 14400.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 8,
+          "time_s": 16200.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 9,
+          "time_s": 18000.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 10,
+          "time_s": 19800.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 11,
+          "time_s": 21600.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 12,
+          "time_s": 23400.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 3901
+        },
+        {
+          "seq": 13,
+          "time_s": 25200.0,
+          "atoms": 14,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 3901
+        },
+        {
+          "seq": 14,
+          "time_s": 27000.0,
+          "atoms": 1526,
+          "pending": 0,
+          "changes": 939,
+          "encoding": "delta",
+          "dense_bytes": 17677,
+          "encoded_bytes": 17093
+        },
+        {
+          "seq": 15,
+          "time_s": 28800.0,
+          "atoms": 1488,
+          "pending": 0,
+          "changes": 945,
+          "encoding": "delta",
+          "dense_bytes": 18391,
+          "encoded_bytes": 17900
+        },
+        {
+          "seq": 16,
+          "time_s": 30600.0,
+          "atoms": 2021,
+          "pending": 5,
+          "changes": 972,
+          "encoding": "delta",
+          "dense_bytes": 18725,
+          "encoded_bytes": 18671
+        },
+        {
+          "seq": 17,
+          "time_s": 32400.0,
+          "atoms": 2072,
+          "pending": 9,
+          "changes": 962,
+          "encoding": "delta",
+          "dense_bytes": 18966,
+          "encoded_bytes": 18756
+        },
+        {
+          "seq": 18,
+          "time_s": 34200.0,
+          "atoms": 22,
+          "pending": 0,
+          "changes": 804,
+          "encoding": "delta",
+          "dense_bytes": 18939,
+          "encoded_bytes": 15987
+        },
+        {
+          "seq": 19,
+          "time_s": 36000.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 18943,
+          "encoded_bytes": 5081
+        },
+        {
+          "seq": 20,
+          "time_s": 37800.0,
+          "atoms": 1266,
+          "pending": 2,
+          "changes": 935,
+          "encoding": "delta",
+          "dense_bytes": 19073,
+          "encoded_bytes": 18407
+        },
+        {
+          "seq": 21,
+          "time_s": 39600.0,
+          "atoms": 1284,
+          "pending": 0,
+          "changes": 956,
+          "encoding": "delta",
+          "dense_bytes": 19190,
+          "encoded_bytes": 18879
+        },
+        {
+          "seq": 22,
+          "time_s": 41400.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 773,
+          "encoding": "delta",
+          "dense_bytes": 19177,
+          "encoded_bytes": 15582
+        },
+        {
+          "seq": 23,
+          "time_s": 43200.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 19177,
+          "encoded_bytes": 5115
+        },
+        {
+          "seq": 24,
+          "time_s": 45000.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 19177,
+          "encoded_bytes": 5115
+        },
+        {
+          "seq": 25,
+          "time_s": 46800.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 19177,
+          "encoded_bytes": 5115
+        },
+        {
+          "seq": 26,
+          "time_s": 48600.0,
+          "atoms": 1251,
+          "pending": 1,
+          "changes": 926,
+          "encoding": "delta",
+          "dense_bytes": 19378,
+          "encoded_bytes": 18392
+        },
+        {
+          "seq": 27,
+          "time_s": 50400.0,
+          "atoms": 1235,
+          "pending": 0,
+          "changes": 948,
+          "encoding": "delta",
+          "dense_bytes": 19481,
+          "encoded_bytes": 18872
+        },
+        {
+          "seq": 28,
+          "time_s": 52200.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 752,
+          "encoding": "delta",
+          "dense_bytes": 19487,
+          "encoded_bytes": 15275
+        },
+        {
+          "seq": 29,
+          "time_s": 54000.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 19487,
+          "encoded_bytes": 5141
+        },
+        {
+          "seq": 30,
+          "time_s": 55800.0,
+          "atoms": 412,
+          "pending": 0,
+          "changes": 816,
+          "encoding": "delta",
+          "dense_bytes": 19513,
+          "encoded_bytes": 16525
+        },
+        {
+          "seq": 31,
+          "time_s": 57600.0,
+          "atoms": 466,
+          "pending": 0,
+          "changes": 864,
+          "encoding": "delta",
+          "dense_bytes": 19535,
+          "encoded_bytes": 17403
+        },
+        {
+          "seq": 32,
+          "time_s": 59400.0,
+          "atoms": 18,
+          "pending": 0,
+          "changes": 700,
+          "encoding": "delta",
+          "dense_bytes": 19539,
+          "encoded_bytes": 14345
+        },
+        {
+          "seq": 33,
+          "time_s": 61200.0,
+          "atoms": 15,
+          "pending": 0,
+          "changes": 417,
+          "encoding": "delta",
+          "dense_bytes": 19539,
+          "encoded_bytes": 8630
+        },
+        {
+          "seq": 34,
+          "time_s": 63000.0,
+          "atoms": 1384,
+          "pending": 1,
+          "changes": 946,
+          "encoding": "delta",
+          "dense_bytes": 19643,
+          "encoded_bytes": 18996
+        },
+        {
+          "seq": 35,
+          "time_s": 64800.0,
+          "atoms": 1469,
+          "pending": 0,
+          "changes": 958,
+          "encoding": "delta",
+          "dense_bytes": 19780,
+          "encoded_bytes": 19343
+        },
+        {
+          "seq": 36,
+          "time_s": 66600.0,
+          "atoms": 1374,
+          "pending": 0,
+          "changes": 944,
+          "encoding": "delta",
+          "dense_bytes": 19919,
+          "encoded_bytes": 19240
+        },
+        {
+          "seq": 37,
+          "time_s": 68400.0,
+          "atoms": 1481,
+          "pending": 2,
+          "changes": 932,
+          "encoding": "delta",
+          "dense_bytes": 20049,
+          "encoded_bytes": 19154
+        },
+        {
+          "seq": 38,
+          "time_s": 70200.0,
+          "atoms": 14,
+          "pending": 0,
+          "changes": 801,
+          "encoding": "delta",
+          "dense_bytes": 20021,
+          "encoded_bytes": 16631
+        },
+        {
+          "seq": 39,
+          "time_s": 72000.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 20021,
+          "encoded_bytes": 5297
+        },
+        {
+          "seq": 40,
+          "time_s": 73800.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 20021,
+          "encoded_bytes": 5297
+        },
+        {
+          "seq": 41,
+          "time_s": 75600.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 20021,
+          "encoded_bytes": 5297
+        },
+        {
+          "seq": 42,
+          "time_s": 77400.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 20021,
+          "encoded_bytes": 5297
+        },
+        {
+          "seq": 43,
+          "time_s": 79200.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 20021,
+          "encoded_bytes": 5297
+        },
+        {
+          "seq": 44,
+          "time_s": 81000.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 118,
+          "encoding": "delta",
+          "dense_bytes": 20021,
+          "encoded_bytes": 2582
+        },
+        {
+          "seq": 45,
+          "time_s": 82800.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 20021,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 46,
+          "time_s": 84600.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 20021,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 47,
+          "time_s": 86400.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 20021,
+          "encoded_bytes": 2
+        }
+      ],
+      "frame_count": 48,
+      "link_count": 1586,
+      "link_frame_rows": 76128,
+      "numeric_fields": 304512,
+      "stream_bytes": 434022,
+      "observer": {
+        "changed_index_capacity_bytes": 12688,
+        "delta_frames": 47,
+        "dense_payload_bytes": 884226,
+        "frames": 48,
+        "interval_s": 1800.0,
+        "link_count": 1586,
+        "link_ids_sha256": "ad984974793355c8ea971ef7489e4055fb6e0d5c3039a8c3e373927ed805960a",
+        "observer_wall_s": 0.015964006999999992,
+        "pending_application_frame_queue": 0,
+        "row_capacity_bytes": 101504,
+        "schema": "metroflow_qim_stream_v1",
+        "selected_payload_bytes": 422406
+      },
+      "final_state_sha256": "bbc818eb8ab70ba42e6c88234cb4410b40452762f756eaf29047510a083ebbf5",
+      "wall_s": 292.846976365,
+      "peak_rss_bytes": 657408000,
+      "matched_full_day_canonical_sha": "bbc818eb8ab70ba42e6c88234cb4410b40452762f756eaf29047510a083ebbf5",
+      "matched_physical_fields": [
+        "persons",
+        "vehicles",
+        "cargo_kg",
+        "product",
+        "freight",
+        "road_totals",
+        "road_ledger_by_class",
+        "car_travel_time_s",
+        "multimodal",
+        "multimodal_realized",
+        "multimodal_access_city",
+        "route_choice",
+        "series_per_minute",
+        "clock_event_audit",
+        "causal_event_audit",
+        "offer_entry_audit",
+        "integerization",
+        "calendar_legs",
+        "calendar_totals_fluid",
+        "unique_paths"
+      ],
+      "matched_hourly_without_wall": true,
+      "matched_anchor_28800": true
+    },
+    {
+      "case": "prefix",
+      "source_sha256": "280c53338dca17c8b64569d6c11d2793d8bbebfa50989d3d022a85c8f1ef2582",
+      "frames": [
+        {
+          "seq": 0,
+          "time_s": 1800.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 1586,
+          "encoding": "dense",
+          "dense_bytes": 15861,
+          "encoded_bytes": 15861
+        },
+        {
+          "seq": 1,
+          "time_s": 3600.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 2,
+          "time_s": 5400.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 3,
+          "time_s": 7200.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 4,
+          "time_s": 9000.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 5,
+          "time_s": 10800.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 6,
+          "time_s": 12600.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 7,
+          "time_s": 14400.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 8,
+          "time_s": 16200.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 9,
+          "time_s": 18000.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 10,
+          "time_s": 19800.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 11,
+          "time_s": 21600.0,
+          "atoms": 0,
+          "pending": 0,
+          "changes": 0,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 2
+        },
+        {
+          "seq": 12,
+          "time_s": 23400.0,
+          "atoms": 6,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 3901
+        },
+        {
+          "seq": 13,
+          "time_s": 25200.0,
+          "atoms": 14,
+          "pending": 0,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 15861,
+          "encoded_bytes": 3901
+        },
+        {
+          "seq": 14,
+          "time_s": 27000.0,
+          "atoms": 1526,
+          "pending": 0,
+          "changes": 939,
+          "encoding": "delta",
+          "dense_bytes": 17677,
+          "encoded_bytes": 17093
+        }
+      ],
+      "frame_count": 15,
+      "link_count": 1586,
+      "link_frame_rows": 23790,
+      "numeric_fields": 95160,
+      "stream_bytes": 45426,
+      "observer": {
+        "changed_index_capacity_bytes": 12688,
+        "delta_frames": 14,
+        "dense_payload_bytes": 239731,
+        "frames": 15,
+        "interval_s": 1800.0,
+        "link_count": 1586,
+        "link_ids_sha256": "ad984974793355c8ea971ef7489e4055fb6e0d5c3039a8c3e373927ed805960a",
+        "observer_wall_s": 0.000873936,
+        "pending_application_frame_queue": 0,
+        "row_capacity_bytes": 101504,
+        "schema": "metroflow_qim_stream_v1",
+        "selected_payload_bytes": 40778
+      },
+      "final_state_sha256": "2c5ce24209e0efcd615ba30747a7371092ebe474e5006e70f255632a54f4231e",
+      "wall_s": 27.563304922,
+      "peak_rss_bytes": 657874944,
+      "checkpoint_bytes": 20539798,
+      "checkpoint_sha256": "2c5ce24209e0efcd615ba30747a7371092ebe474e5006e70f255632a54f4231e",
+      "resumed_to_s": 28800.0,
+      "resumed_canonical_sha256": "9d5f8a2869f5431a67aeef5f28438afb18d0b42c0bd2a002606a81374e87643c",
+      "resumed_wall_s": 28.605177622
+    }
+  ]
+}

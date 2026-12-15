@@ -1,0 +1,20 @@
+   Compiling metroflow-headless v0.1.0 (/home/cosmosapjw/metroflow_akm4_execution_20261130/crates/metroflow-headless)
+warning: unused import: `std::collections::BTreeSet`
+ --> crates/metroflow-headless/src/akm4_footprint/midpoint.rs:3:5
+  |
+3 | use std::collections::BTreeSet;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib) generated 2 warnings (run `cargo fix --lib -p metroflow-headless` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 29.45s
+EXIT=0

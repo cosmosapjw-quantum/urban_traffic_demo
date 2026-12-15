@@ -1,0 +1,182 @@
+{
+ "mm_none": {
+  "digests_equal_earlier_lane": true,
+  "wall_s": 12.800924241,
+  "rss_gib": 0.5973091125488281,
+  "realized_conditional_cum30_cum45_exp": [
+   32913.5048,
+   32956.41918,
+   18783.207790635475
+  ],
+  "realized_unconditional_cum30_cum45": [
+   23099.3956903723,
+   23283.872783822837
+  ],
+  "coverage": 0.8239104795000001
+ },
+ "mm_original24": {
+  "digests_equal_earlier_lane": true,
+  "wall_s": 13.74641606,
+  "rss_gib": 0.5983848571777344,
+  "realized_conditional_cum30_cum45_exp": [
+   32542.25244,
+   32599.44473,
+   18583.096270800153
+  ],
+  "realized_unconditional_cum30_cum45": [
+   23099.3956903723,
+   23283.872783822837
+  ],
+  "coverage": 0.8252695052500001
+ },
+ "mm_k12paired48": {
+  "digests_equal_earlier_lane": true,
+  "wall_s": 13.2540042,
+  "rss_gib": 0.5980606079101562,
+  "realized_conditional_cum30_cum45_exp": [
+   31042.10849,
+   31407.68197,
+   17850.9695357012
+  ],
+  "realized_unconditional_cum30_cum45": [
+   23099.3956903723,
+   23283.872783822837
+  ],
+  "coverage": 0.827296582
+ },
+ "mm_arterial-base": {
+  "digests_equal_earlier_lane": true,
+  "wall_s": 13.327607596,
+  "rss_gib": 0.5975685119628906,
+  "realized_conditional_cum30_cum45_exp": [
+   19886.3418,
+   23416.87342,
+   10632.592224973263
+  ],
+  "realized_unconditional_cum30_cum45": [
+   23979.286170030853,
+   25501.707916108247
+  ],
+  "coverage": 0.8630670015
+ },
+ "mm_arterial-high": {
+  "digests_equal_earlier_lane": true,
+  "wall_s": 13.303537208,
+  "rss_gib": 0.5986709594726562,
+  "realized_conditional_cum30_cum45_exp": [
+   31620.02394,
+   34044.52649,
+   14994.46575085953
+  ],
+  "realized_unconditional_cum30_cum45": [
+   26248.511871161303,
+   29705.53598891167
+  ],
+  "coverage": 0.8642819715
+ },
+ "mm_arterial-base_bridge": {
+  "digests_equal_earlier_lane": true,
+  "wall_s": 12.987495986,
+  "rss_gib": 0.5981521606445312,
+  "realized_conditional_cum30_cum45_exp": [
+   20108.16454,
+   24099.59038,
+   10401.157751468281
+  ],
+  "realized_unconditional_cum30_cum45": [
+   25740.87883386371,
+   27981.74495058996
+  ],
+  "coverage": 0.87466871675
+ },
+ "mm_arterial-high_bridge": {
+  "digests_equal_earlier_lane": true,
+  "wall_s": 12.969671493,
+  "rss_gib": 0.5984535217285156,
+  "realized_conditional_cum30_cum45_exp": [
+   31465.15193,
+   34434.0786,
+   14565.111435562112
+  ],
+  "realized_unconditional_cum30_cum45": [
+   27984.010072822395,
+   32069.905146145225
+  ],
+  "coverage": 0.87552393325
+ },
+ "B_mm": {
+  "digests_equal_earlier_lane": true,
+  "wall_s": 13.086991472,
+  "rss_gib": 0.59808349609375,
+  "realized_conditional_cum30_cum45_exp": [
+   17179.38938,
+   20036.93229,
+   9115.991181727148
+  ],
+  "realized_unconditional_cum30_cum45": [
+   19628.745220120607,
+   22658.245160459624
+  ],
+  "coverage": 0.8642819715
+ },
+ "C_mm": {
+  "digests_equal_earlier_lane": true,
+  "wall_s": 13.428506098,
+  "rss_gib": 0.598480224609375,
+  "realized_conditional_cum30_cum45_exp": [
+   30877.18126,
+   33968.63836,
+   14479.267922737523
+  ],
+  "realized_unconditional_cum30_cum45": [
+   26082.354176326447,
+   29424.618001117582
+  ],
+  "coverage": 0.8642819715
+ },
+ "D2_mm": {
+  "digests_equal_earlier_lane": true,
+  "wall_s": 13.956639661,
+  "rss_gib": 0.5977210998535156,
+  "realized_conditional_cum30_cum45_exp": [
+   31462.69539,
+   34013.89291,
+   14862.972939679217
+  ],
+  "realized_unconditional_cum30_cum45": [
+   26187.04393824507,
+   29592.02061315958
+  ],
+  "coverage": 0.8642819715
+ },
+ "CLfix_mm": {
+  "digests_equal_earlier_lane": true,
+  "wall_s": 14.522242402,
+  "rss_gib": 0.598785400390625,
+  "realized_conditional_cum30_cum45_exp": [
+   2944.57151,
+   3118.84947,
+   1771.0497436367157
+  ],
+  "realized_unconditional_cum30_cum45": [
+   7581.867263104069,
+   7887.075418011869
+  ],
+  "coverage": 0.8642819715
+ },
+ "CLdyn_mm": {
+  "digests_equal_earlier_lane": true,
+  "wall_s": 14.624826688,
+  "rss_gib": 0.5987701416015625,
+  "realized_conditional_cum30_cum45_exp": [
+   18140.86747,
+   19573.08561,
+   9181.480343704117
+  ],
+  "realized_unconditional_cum30_cum45": [
+   24713.19093615272,
+   26016.300119962205
+  ],
+  "coverage": 0.8642819715
+ }
+}

@@ -1,0 +1,275 @@
+{
+  "status": "MEASURED_BLOCKER_AND_PREFIX_SCOPE",
+  "original_frontier": {
+    "start_s": 25750,
+    "target_s": 25760,
+    "retained_s": 25750.0,
+    "failure": {
+      "kind": "Resource",
+      "message": "packet state budget"
+    },
+    "logical_record_limit": 94448066,
+    "rejected_logical_rows": 95601045,
+    "excess_rows": 1152979,
+    "excess_fraction": "1152979/94448066",
+    "old_cell_parts": 79793302,
+    "candidate_vs_old_fraction": "15807743/79793302",
+    "byte_trace_exceedances": 0,
+    "largest_measured_byte_ratio_site": "road_work:entry interval split",
+    "largest_measured_byte_ratio": 0.9677454500810563,
+    "required_bytes": 4387280957,
+    "site_limit_bytes": 4533507191,
+    "wall_s": 140.744180273,
+    "advance_s": 106.591787182,
+    "peak_rss_bytes": 4017897472,
+    "rollback_exact": true
+  },
+  "native_short_prefixes": [
+    {
+      "canonical_logical_sha256": "e085af746d17aa0f8b81284ded3a271a4de71aa85613a5fe4b063932968eda09",
+      "case": "river_weekday_s17",
+      "checkpoint_sha256": "509ada590131356f9bc8b60c2223cd0286036e310478cc8c503dd2b3ac00f03b",
+      "independent_reload": true,
+      "ledger": {
+        "cargo_kg": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "persons": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "vehicles": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        }
+      },
+      "manifest_sha256": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+      "original_full_day_credit": 0,
+      "original_refinement_credit": 0,
+      "peak_rss_bytes": 2132926464,
+      "step_s": 10,
+      "tick_count": 2,
+      "time_s": 20,
+      "wall_s": 41.938471737
+    },
+    {
+      "canonical_logical_sha256": "ee7e46a2215c355a932b20229c0b4fca2a725387037b5c3dcde85340ecb9bb77",
+      "case": "river_weekday_s17",
+      "checkpoint_sha256": "d5b01773156769d32bb7ef51379030ca96c71ce5a5574bb83bbea403e7228c70",
+      "independent_reload": true,
+      "ledger": {
+        "cargo_kg": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "persons": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "vehicles": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        }
+      },
+      "manifest_sha256": "62724c183fa2d6f78ca62e70ff02124b1bd4fb544697a82b0869170c76134410",
+      "original_full_day_credit": 0,
+      "original_refinement_credit": 0,
+      "peak_rss_bytes": 2133598208,
+      "step_s": 5,
+      "tick_count": 4,
+      "time_s": 20,
+      "wall_s": 42.978584136
+    },
+    {
+      "canonical_logical_sha256": "7a584b7d03d31d9918b14f2d313b02191f7eb745f66db6fa78fb5bab99b071a5",
+      "case": "coastal_weekend_s41",
+      "checkpoint_sha256": "e3fbb716c01ebd2aff739314106f3637268791f9efdf446679b6a0bba57e3260",
+      "independent_reload": true,
+      "ledger": {
+        "cargo_kg": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "persons": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "vehicles": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        }
+      },
+      "manifest_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+      "original_full_day_credit": 0,
+      "original_refinement_credit": 0,
+      "peak_rss_bytes": 1079136256,
+      "step_s": 10,
+      "tick_count": 2,
+      "time_s": 20,
+      "wall_s": 23.556754058
+    },
+    {
+      "canonical_logical_sha256": "5788d0939c7696aecf1b2b4324796378098939b874b792c5ed24ee1ab32533f4",
+      "case": "coastal_weekend_s41",
+      "checkpoint_sha256": "948300df8c84698bd994d44f03e55caf173246ccba7ae7ddcaa3967ee88e9897",
+      "independent_reload": true,
+      "ledger": {
+        "cargo_kg": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "persons": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "vehicles": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        }
+      },
+      "manifest_sha256": "bff95759cb9160b9d1bf669242d028d1af2525e780d2c1415038731f4229319b",
+      "original_full_day_credit": 0,
+      "original_refinement_credit": 0,
+      "peak_rss_bytes": 1078751232,
+      "step_s": 5,
+      "tick_count": 4,
+      "time_s": 20,
+      "wall_s": 23.635851943
+    },
+    {
+      "canonical_logical_sha256": "ee3484990797531b93f63b12acf613860e31efa8f5a482e522f60623b5ab5dee",
+      "case": "valley_weekday_s7",
+      "checkpoint_sha256": "277037c51fccb180de556247674a82ddddb436358d0fe84c61fe39a87bc5c6f0",
+      "independent_reload": true,
+      "ledger": {
+        "cargo_kg": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "persons": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "vehicles": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        }
+      },
+      "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "original_full_day_credit": 0,
+      "original_refinement_credit": 0,
+      "peak_rss_bytes": 413474816,
+      "step_s": 10,
+      "tick_count": 2,
+      "time_s": 20,
+      "wall_s": 4.535483668
+    },
+    {
+      "canonical_logical_sha256": "038bc562a4ded11c750b8a3a51be916a6ab6946d0059d520885f3718279aa895",
+      "case": "valley_weekday_s7",
+      "checkpoint_sha256": "0d16d412cd4ac916ef1b1755ca6e77263e9564a60fdbb455e7e2c95fb50d79b8",
+      "independent_reload": true,
+      "ledger": {
+        "cargo_kg": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "persons": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        },
+        "vehicles": {
+          "active": 0.0,
+          "completed": 0.0,
+          "pending": 0.0,
+          "released": 0.0,
+          "released_intent_first_moment": 0.0,
+          "requested": 0.0
+        }
+      },
+      "manifest_sha256": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+      "original_full_day_credit": 0,
+      "original_refinement_credit": 0,
+      "peak_rss_bytes": 413085696,
+      "step_s": 5,
+      "tick_count": 4,
+      "time_s": 20,
+      "wall_s": 4.615241041
+    }
+  ],
+  "short_initial_native_ticks": 18,
+  "new_frontier_ticks": 0,
+  "original_8h_refinements": 0,
+  "original_full_days": 0,
+  "research_full_days": 3,
+  "interpretation": "Finite original logical-record admission blocker, not observed process OOM or universal physical gridlock. Byte traces passing does not establish safety of relaxed logical admission. Pre-service 20 s pairs do not test congested transport refinement. Full matrix not attempted against unchanged blocked original engine."
+}

@@ -1,0 +1,19 @@
+{
+  "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+  "source_calendar_legs": 918450,
+  "source_totals": [
+    120000.0,
+    58801.0,
+    1000.0
+  ],
+  "native_support_by_mode": {
+    "bus": 29999.999999995798,
+    "car": 71999.99999999312,
+    "freight": 0.0,
+    "noncar": 17999.99999999828
+  },
+  "native_audit_schema": "metroflow_akm3_calendar_audit_v1",
+  "native_audit_sha256": "6af87a8a470ff09bbf73811b91c1c71c61b0dacc575336f4235cdb033c8b8db2",
+  "original_geometry_links": 1586,
+  "original_transport_ticks": 0
+}

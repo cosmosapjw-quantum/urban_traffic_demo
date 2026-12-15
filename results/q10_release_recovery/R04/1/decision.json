@@ -1,0 +1,83 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "R04",
+  "title": "후회 판정",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "02acf0804e15cd7000763d66e3f244b57680c57c",
+  "upstream_receipts": {
+    "R03": {
+      "path": "results/q10_release_recovery/R03/1/bounds.json",
+      "sha256": "f2742785636401b04c96bd0549594313df1c2410d062b2df26323d3521a6fa60"
+    }
+  },
+  "lean_proofs": {
+    "file": "formal/metroflow_qim_theorems/MetroflowQim/Q10Theorems.lean",
+    "axioms_file": "formal/metroflow_qim_theorems/MetroflowQim/Q10CheckAxioms.lean",
+    "leanchecker_passed": true,
+    "sorry_count": 0,
+    "theorems": [
+      "MetroflowQimQ10.q10_r04_regret_interval_monotone",
+      "MetroflowQimQ10.q10_r04_sum_regret_outer_interval",
+      "MetroflowQimQ10.q10_r04_policy_dominance_strict_separation",
+      "MetroflowQimQ10.q10_r04_overlapping_intervals_inconclusive_witness"
+    ],
+    "axioms_used": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "decision_specification": {
+    "per_trip_regret_interval": "[max(0, C_lo - U), max(0, C_hi - L)] with 1-ULP outward rounding",
+    "aggregate_mean_regret": "Outward-directed sum/mean over exact matched trip IDs and equal/explicit weights, absorbing N * f64::EPSILON rounding outward",
+    "zero_coercion_ban": "Missing, duplicate, unreachable (L or U infinite), or non-finite trips return an error / InvalidOrIncomplete and are NEVER coerced to 0.0; horizon-censored trips are counted and disclosed explicitly.",
+    "policy_dominance_comparisons": [
+      "spillback_enroute_on < fixed requires U(on) < L(fixed)",
+      "spillback_enroute_off < fixed requires U(off) < L(fixed)",
+      "spillback_enroute_on < uncontrolled_q08_enroute_on requires U(on) < L(uncontrolled)"
+    ],
+    "inconclusive_rule": "Intervals with L_imp < L_ctrl but U_imp >= L_ctrl (e.g. [1, 5] vs [2, 3]) are strictly INCONCLUSIVE.",
+    "refinement_priority": "Re-search trips in descending order of bound width (U_i - L_i), breaking ties by trip_id.",
+    "exact_vs_ranking_separation": "Arm-level interval separation proves mean ranking ONLY and NEVER grants Exact status to an unresolved individual trip.",
+    "scientific_scope_limit": "Ex-post fixed-delay-table unilateral regret measures single-agent hindsight deviation holding the realized link delay table fixed; it does NOT claim dynamic user equilibrium or causal policy identification by itself."
+  },
+  "tools": {
+    "lean": "Lean 4.36.0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "commands": [
+    {
+      "cmd": "cd formal/metroflow_qim_theorems && lake build MetroflowQim.Theorems MetroflowQim.Q10Theorems && lake env leanchecker MetroflowQim.Q10Theorems && lake env lean MetroflowQim/Q10CheckAxioms.lean",
+      "exit_code": 0
+    },
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked -j3 -p metroflow-control --test q10_theory_suite",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "overlapping_1_5_vs_2_3_verdict": {
+      "expected": "Inconclusive",
+      "measured": "Inconclusive",
+      "unit": "enum",
+      "tolerance": "exact"
+    },
+    "unreachable_trip_coerced_to_zero": {
+      "expected": false,
+      "measured": false,
+      "unit": "bool",
+      "tolerance": "exact"
+    },
+    "unit_tests_passed": {
+      "expected": 6,
+      "measured": 6,
+      "unit": "tests",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "Compare [1, 5] vs [2, 3] -> compare_policy_intervals returns Inconclusive; pass unreachable trip (L=inf, U=inf) to outward_mean_regret -> returns Err instead of coercing to 0.",
+  "diff_identifier": "R04-lean-and-rust-regret-decision",
+  "resources": {
+    "lean_and_rust_wall_s": 16.0
+  },
+  "residual_risks": [
+    "In uncontrolled_q08_enroute_on, 24,535/28,613 trips are horizon-censored (exit=NaN), so C06 must report both horizon-capped regret intervals and the censored fraction."
+  ]
+}

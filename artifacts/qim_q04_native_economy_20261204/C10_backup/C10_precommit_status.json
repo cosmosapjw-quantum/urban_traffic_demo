@@ -1,0 +1,21 @@
+{
+  "status": "ACTUAL_C09_SOURCE_RAW_RESTORED_AND_EXACT_CLEANUP_COMPLETE",
+  "source_before_C10": "289c2a816f156e1c1429c8f7670bd437e99ca3fc",
+  "scientific_source": "f41dbf39184497cb2d4394a67e5502f4c2f743a9",
+  "stage_pushes_before_C10": 19,
+  "final_raw_helper_sha256": "199d4d2b5406fedbb406d3a636a714ea82ae50f3f0dfbc0c983b47701013df70",
+  "post_push_source_raw_closure": "Required after this commit; see canonical backup FINAL_CLOSEOUT.json",
+  "artifact_hashes": {
+    "CLEANUP.json": "47db48f96cb5396aa7ac2702c8fbe520e29f71a6a0690fd033088a412d7e251a",
+    "HISTORICAL_METADATA.json": "14f6cd102b77f61cd02540f8028b48c8d6944fef85abc9c8a245f8a3fb1e8ff4",
+    "PREPARED.json": "3a15b64bf45e756b7731ce0efedc12636107d83204750142bd4f16ae3e95bbac",
+    "PROTECTED_DICTIONARY.json": "ecc41a412d63fcb2dbaa4ca3297e0a9742d625d38a93a3af7bd1939c829d5c4d",
+    "RAW_C09_VERIFY.json": "649f21b2e2e6bd7c9a91d8e1786bfa5adde02478d021fc038d62a43d1274f00e",
+    "RAW_PRECLEANUP_VERIFY_20261204T083226978825.json": "cf690e9a06b56a1ad139691ac84c4407a6b265d75fa02d6aacdef1b73122885a",
+    "SOURCE_BUNDLE_CHAIN.C09.json": "79ecc8b9f6a59df8c5a8412893f3797fb25e19dafcd41f18f20579a9fe028e8b",
+    "SOURCE_C09_COVERAGE.json": "827ad40815b41d4cd06cf7f3e8025ef12fff4c9e70eda0760a6d6823561abfa6",
+    "SOURCE_POINTER_INSTALL_MANIFEST.json": "9db5fa3d82363e78219ccf60957805f4f1482ca0bc30cd636000062e6c21a3c5",
+    "SOURCE_PRECLEANUP_COVERAGE_20261204T083226978825.json": "827ad40815b41d4cd06cf7f3e8025ef12fff4c9e70eda0760a6d6823561abfa6",
+    "cleanup_journal.jsonl": "484832dd2fcad5789ae120e54ccbc6c028d63f824940484f07406bca814d04c3"
+  }
+}

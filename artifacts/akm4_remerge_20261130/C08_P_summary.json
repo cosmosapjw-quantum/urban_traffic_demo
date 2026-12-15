@@ -1,0 +1,455 @@
+{
+  "prior_fixed_q_parity_arms": 12,
+  "quantization": [
+    {
+      "case": "free",
+      "den": 4,
+      "fixed": [
+        0.0034065246586578724,
+        2.8610229483305716e-06
+      ],
+      "joint": [
+        0.0034065246586578724,
+        2.8610229483305716e-06
+      ],
+      "joint_split_only": {
+        "final": 1,
+        "merges": 0,
+        "peak": 1,
+        "splits": 0,
+        "visits": 4800
+      },
+      "joint_remerge": {
+        "final": 1,
+        "merges": 0,
+        "peak": 1,
+        "splits": 0,
+        "visits": 4800
+      }
+    },
+    {
+      "case": "free",
+      "den": 8,
+      "fixed": [
+        0.007954716682434082,
+        6.675720213067393e-06
+      ],
+      "joint": [
+        0.0019874870777130127,
+        1.6689300519345807e-06
+      ],
+      "joint_split_only": {
+        "final": 1,
+        "merges": 0,
+        "peak": 1,
+        "splits": 0,
+        "visits": 9600
+      },
+      "joint_remerge": {
+        "final": 1,
+        "merges": 0,
+        "peak": 1,
+        "splits": 0,
+        "visits": 9600
+      }
+    },
+    {
+      "case": "free",
+      "den": 16,
+      "fixed": [
+        0.017045199871972727,
+        1.4305114742541036e-05
+      ],
+      "joint": [
+        0.001064222306922602,
+        8.940696680781457e-07
+      ],
+      "joint_split_only": {
+        "final": 1,
+        "merges": 0,
+        "peak": 1,
+        "splits": 0,
+        "visits": 19200
+      },
+      "joint_remerge": {
+        "final": 1,
+        "merges": 0,
+        "peak": 1,
+        "splits": 0,
+        "visits": 19200
+      }
+    },
+    {
+      "case": "free",
+      "den": 32,
+      "fixed": [
+        0.03524816036406264,
+        2.9563903801488323e-05
+      ],
+      "joint": [
+        0.0005496684480021941,
+        4.6193598990385e-07
+      ],
+      "joint_split_only": {
+        "final": 1,
+        "merges": 0,
+        "peak": 1,
+        "splits": 0,
+        "visits": 38400
+      },
+      "joint_remerge": {
+        "final": 1,
+        "merges": 0,
+        "peak": 1,
+        "splits": 0,
+        "visits": 38400
+      }
+    },
+    {
+      "case": "reopen",
+      "den": 4,
+      "fixed": [
+        0.0033741405682121695,
+        3.844600609337334e-05
+      ],
+      "joint": [
+        0.0033741405682121695,
+        3.844600609337334e-05
+      ],
+      "joint_split_only": {
+        "final": 64,
+        "merges": 0,
+        "peak": 64,
+        "splits": 63,
+        "visits": 274894
+      },
+      "joint_remerge": {
+        "final": 1,
+        "merges": 63,
+        "peak": 27,
+        "splits": 63,
+        "visits": 33496
+      }
+    },
+    {
+      "case": "reopen",
+      "den": 8,
+      "fixed": [
+        0.007846380280170706,
+        0.00010847604532493449
+      ],
+      "joint": [
+        0.0019612560736277374,
+        2.723203606613822e-05
+      ],
+      "joint_split_only": {
+        "final": 64,
+        "merges": 0,
+        "peak": 64,
+        "splits": 63,
+        "visits": 549963
+      },
+      "joint_remerge": {
+        "final": 1,
+        "merges": 63,
+        "peak": 29,
+        "splits": 63,
+        "visits": 73098
+      }
+    },
+    {
+      "case": "reopen",
+      "den": 16,
+      "fixed": [
+        0.016799767032352975,
+        0.00024478944019534765
+      ],
+      "joint": [
+        0.001048353031364968,
+        1.556515987388707e-05
+      ],
+      "joint_split_only": {
+        "final": 64,
+        "merges": 0,
+        "peak": 64,
+        "splits": 63,
+        "visits": 1100114
+      },
+      "joint_remerge": {
+        "final": 1,
+        "merges": 63,
+        "peak": 31,
+        "splits": 63,
+        "visits": 156362
+      }
+    },
+    {
+      "case": "reopen",
+      "den": 32,
+      "fixed": [
+        0.03472322803190764,
+        0.0005218499446368874
+      ],
+      "joint": [
+        0.000541608037565311,
+        8.214364505487737e-06
+      ],
+      "joint_split_only": {
+        "final": 64,
+        "merges": 0,
+        "peak": 64,
+        "splits": 63,
+        "visits": 2200409
+      },
+      "joint_remerge": {
+        "final": 1,
+        "merges": 63,
+        "peak": 33,
+        "splits": 63,
+        "visits": 330830
+      }
+    },
+    {
+      "case": "slow",
+      "den": 4,
+      "fixed": [
+        0.0034093856811523438,
+        1.5475478284621147e-05
+      ],
+      "joint": [
+        0.0034093856811523438,
+        1.5475478284621147e-05
+      ],
+      "joint_split_only": {
+        "final": 49,
+        "merges": 0,
+        "peak": 49,
+        "splits": 47,
+        "visits": 216177
+      },
+      "joint_remerge": {
+        "final": 2,
+        "merges": 47,
+        "peak": 23,
+        "splits": 47,
+        "visits": 25369
+      }
+    },
+    {
+      "case": "slow",
+      "den": 8,
+      "fixed": [
+        0.007961392403103673,
+        4.592563223582147e-05
+      ],
+      "joint": [
+        0.001989156008221471,
+        1.1510427806449286e-05
+      ],
+      "joint_split_only": {
+        "final": 49,
+        "merges": 0,
+        "peak": 49,
+        "splits": 47,
+        "visits": 432568
+      },
+      "joint_remerge": {
+        "final": 2,
+        "merges": 47,
+        "peak": 25,
+        "splits": 47,
+        "visits": 54971
+      }
+    },
+    {
+      "case": "slow",
+      "den": 16,
+      "fixed": [
+        0.017059504985809326,
+        0.00010669702967902595
+      ],
+      "joint": [
+        0.0010651163756847382,
+        6.513884822201277e-06
+      ],
+      "joint_split_only": {
+        "final": 49,
+        "merges": 0,
+        "peak": 49,
+        "splits": 47,
+        "visits": 865350
+      },
+      "joint_remerge": {
+        "final": 2,
+        "merges": 47,
+        "peak": 27,
+        "splits": 47,
+        "visits": 117059
+      }
+    },
+    {
+      "case": "slow",
+      "den": 32,
+      "fixed": [
+        0.03527772426696174,
+        0.00022794927178626523
+      ],
+      "joint": [
+        0.0005501303830897086,
+        3.4508466137950222e-06
+      ],
+      "joint_split_only": {
+        "final": 49,
+        "merges": 0,
+        "peak": 49,
+        "splits": 47,
+        "visits": 1730907
+      },
+      "joint_remerge": {
+        "final": 2,
+        "merges": 47,
+        "peak": 28,
+        "splits": 47,
+        "visits": 246739
+      }
+    },
+    {
+      "case": "closed",
+      "den": 4,
+      "fixed": [
+        0.0007071495060699817,
+        1.9147972257105295e-05
+      ],
+      "joint": [
+        0.0007071495060699817,
+        1.9147972257105295e-05
+      ],
+      "joint_split_only": {
+        "final": 64,
+        "merges": 0,
+        "peak": 64,
+        "splits": 63,
+        "visits": 276259
+      },
+      "joint_remerge": {
+        "final": 1,
+        "merges": 63,
+        "peak": 28,
+        "splits": 63,
+        "visits": 30827
+      }
+    },
+    {
+      "case": "closed",
+      "den": 8,
+      "fixed": [
+        0.0016495692512421556,
+        5.03243443432666e-05
+      ],
+      "joint": [
+        0.00041119334906625227,
+        1.2582591854215508e-05
+      ],
+      "joint_split_only": {
+        "final": 64,
+        "merges": 0,
+        "peak": 64,
+        "splits": 63,
+        "visits": 552882
+      },
+      "joint_remerge": {
+        "final": 1,
+        "merges": 63,
+        "peak": 31,
+        "splits": 63,
+        "visits": 67892
+      }
+    },
+    {
+      "case": "closed",
+      "den": 16,
+      "fixed": [
+        0.003528359958806959,
+        0.0001143412150996781
+      ],
+      "joint": [
+        0.00021941927997204402,
+        7.103078622172632e-06
+      ],
+      "joint_split_only": {
+        "final": 64,
+        "merges": 0,
+        "peak": 64,
+        "splits": 63,
+        "visits": 1106129
+      },
+      "joint_remerge": {
+        "final": 1,
+        "merges": 63,
+        "peak": 33,
+        "splits": 63,
+        "visits": 146330
+      }
+    },
+    {
+      "case": "closed",
+      "den": 32,
+      "fixed": [
+        0.007307941217163716,
+        0.0002461645254316913
+      ],
+      "joint": [
+        0.00011310505885830935,
+        3.7409520032838373e-06
+      ],
+      "joint_split_only": {
+        "final": 64,
+        "merges": 0,
+        "peak": 64,
+        "splits": 63,
+        "visits": 2212625
+      },
+      "joint_remerge": {
+        "final": 1,
+        "merges": 63,
+        "peak": 34,
+        "splits": 63,
+        "visits": 311100
+      }
+    }
+  ],
+  "bench": [
+    {
+      "case": "reopen",
+      "n": 100000,
+      "horizon_s": 120,
+      "split_median_s": 0.001554338,
+      "remerge_median_s": 0.001554749,
+      "ratio": 0.9997356486481097
+    },
+    {
+      "case": "slow",
+      "n": 100000,
+      "horizon_s": 120,
+      "split_median_s": 0.000622406,
+      "remerge_median_s": 0.001379438,
+      "ratio": 0.45120259120018447
+    },
+    {
+      "case": "reopen",
+      "n": 1000,
+      "horizon_s": 1200,
+      "split_median_s": 0.005944958,
+      "remerge_median_s": 0.000885284,
+      "ratio": 6.715311696585503
+    },
+    {
+      "case": "fragmented",
+      "n": 1000,
+      "horizon_s": 120,
+      "split_median_s": 0.008145048,
+      "remerge_median_s": 3.4846e-05,
+      "ratio": 233.7441313206681
+    }
+  ]
+}

@@ -1,0 +1,597 @@
+{
+  "schema": "metroflow_q08_p2_fixed_route_parity_v1",
+  "executable_sha256": "26c3f739108104be4c10c898502f5cee84260d29c711ad2cb5c7ccfd5ffee1b5",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "cargo_lock_sha256": "d7ee04ca3f77da29b69841a41fa87a25d456060b766a7290a9eab480fb4d9049",
+  "limits": {
+    "wall_s": 7200,
+    "address_space_bytes": 8589934592,
+    "peak_rss_target_bytes": 4294967296
+  },
+  "rows": [
+    {
+      "case": "river_weekday_s17",
+      "clock": "events",
+      "manifest": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/river_weekday_s17/step10.manifest.json",
+      "manifest_source": "repository",
+      "manifest_sha256": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+      "mm_sha256": "f8401f5f58011c8f605acadad57adddbac5d20b1fa774a17042a341c81448d0b",
+      "spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=events;mm=e001eb9b0585bf4f15a7202d3d39d68499d32f28b819df59a0e1ec6aca583ad4",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+qim-mm-v3-e001eb9b0585",
+      "checkpoint_format": "QIMSTAT5",
+      "runs": {
+        "t1": {
+          "threads": 1,
+          "time_s": 86400.0,
+          "wall_s": 234.918458088,
+          "peak_rss_bytes": 3344322560,
+          "receipt_sha256": "6c357422472264f7cf2c1409290072a5bf1a9a3ada08028b8dcaec354402d4d1",
+          "digests": [
+            [
+              43200.0,
+              "5fed85327e5c446fde1e41aa64ecfe146a5f27b48c7a7381e32385011a80cfc6"
+            ],
+            [
+              86400.0,
+              "0e46ef162ccbca2d65f7a73b42a062c021f9646b3b4409f993439cfe5f01e7fe"
+            ]
+          ]
+        },
+        "t8": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 238.414842852,
+          "peak_rss_bytes": 3365134336,
+          "receipt_sha256": "9e410db0ab70dca6c37950ac77bf18df7e2b02ccf8db8ae20110c2fad32ff483",
+          "digests": [
+            [
+              43200.0,
+              "5fed85327e5c446fde1e41aa64ecfe146a5f27b48c7a7381e32385011a80cfc6"
+            ],
+            [
+              86400.0,
+              "0e46ef162ccbca2d65f7a73b42a062c021f9646b3b4409f993439cfe5f01e7fe"
+            ]
+          ]
+        },
+        "save": {
+          "threads": 1,
+          "time_s": 43200.0,
+          "wall_s": 138.805002703,
+          "peak_rss_bytes": 3344371712,
+          "receipt_sha256": "7cc733ab966c66889679b5dc00f83327ec2ce18ed41a97a9b19adbb77654508b",
+          "digests": [
+            [
+              43200.0,
+              "5fed85327e5c446fde1e41aa64ecfe146a5f27b48c7a7381e32385011a80cfc6"
+            ]
+          ]
+        },
+        "resume": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 111.998235701,
+          "peak_rss_bytes": 3365257216,
+          "receipt_sha256": "c20b23fb2629ff08422325496b29ae565171b5978e9a418c32566a32e9ca97ad",
+          "digests": [
+            [
+              86400.0,
+              "0e46ef162ccbca2d65f7a73b42a062c021f9646b3b4409f993439cfe5f01e7fe"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case": "river_weekday_s17",
+      "clock": "anchors",
+      "manifest": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/river_weekday_s17/step10.manifest.json",
+      "manifest_source": "repository",
+      "manifest_sha256": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f",
+      "mm_sha256": "f8401f5f58011c8f605acadad57adddbac5d20b1fa774a17042a341c81448d0b",
+      "spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;mm=e001eb9b0585bf4f15a7202d3d39d68499d32f28b819df59a0e1ec6aca583ad4",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+clock-anchors-v1+qim-mm-v3-e001eb9b0585",
+      "checkpoint_format": "QIMSTAT5",
+      "runs": {
+        "t1": {
+          "threads": 1,
+          "time_s": 86400.0,
+          "wall_s": 249.614835041,
+          "peak_rss_bytes": 3344334848,
+          "receipt_sha256": "da5c309f201d392334d8d63837a3402e40ad094c467db331cc1f1f23bd2b0a53",
+          "digests": [
+            [
+              43200.0,
+              "be6a011f8e665a81da31f01955139fde453c504a65a3db7051a36c03dec9f9ee"
+            ],
+            [
+              86400.0,
+              "06cc4d15bed113a1526ca1e707b84b8cd3c33e860898e7b50978a204146566c1"
+            ]
+          ]
+        },
+        "t8": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 248.719593676,
+          "peak_rss_bytes": 3365109760,
+          "receipt_sha256": "d0732c9929533f5a2ff87cc67cac3270bbc4581b0b87cd5d07c1da758c201509",
+          "digests": [
+            [
+              43200.0,
+              "be6a011f8e665a81da31f01955139fde453c504a65a3db7051a36c03dec9f9ee"
+            ],
+            [
+              86400.0,
+              "06cc4d15bed113a1526ca1e707b84b8cd3c33e860898e7b50978a204146566c1"
+            ]
+          ]
+        },
+        "save": {
+          "threads": 1,
+          "time_s": 43200.0,
+          "wall_s": 146.757596494,
+          "peak_rss_bytes": 3344633856,
+          "receipt_sha256": "4f5ffd4f504a60cca72d835c01318e93911c3f10e98cac6b56b3af3e06521e1a",
+          "digests": [
+            [
+              43200.0,
+              "be6a011f8e665a81da31f01955139fde453c504a65a3db7051a36c03dec9f9ee"
+            ]
+          ]
+        },
+        "resume": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 117.760454671,
+          "peak_rss_bytes": 3365867520,
+          "receipt_sha256": "b489d5fc15391e93b27cf2bf95bb4d710efc23d5380fad807f6fd693a6bfbb21",
+          "digests": [
+            [
+              86400.0,
+              "06cc4d15bed113a1526ca1e707b84b8cd3c33e860898e7b50978a204146566c1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "clock": "events",
+      "manifest": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/coastal_weekend_s41/step10.manifest.json",
+      "manifest_source": "repository",
+      "manifest_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+      "mm_sha256": "28c7f26fd7cfabb7b07601dc5a25e24e3db5e05b3436e31b6a4d5252293962be",
+      "spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=events;mm=55bf28e683a0110ebe8035efaff0e6f711d85af702d9289fbf0de72015f61176",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+qim-mm-v3-55bf28e683a0",
+      "checkpoint_format": "QIMSTAT5",
+      "runs": {
+        "t1": {
+          "threads": 1,
+          "time_s": 86400.0,
+          "wall_s": 167.904247848,
+          "peak_rss_bytes": 1660870656,
+          "receipt_sha256": "58e6aa2cc0dbf4a7016b87a15e51cd4070d6681d7d163fdc47b8e95cbb2cf699",
+          "digests": [
+            [
+              43200.0,
+              "21ccb9a9005e6dac91dfa04c342ce65ca7689cd6b002bc583b532af3e69ffd9e"
+            ],
+            [
+              86400.0,
+              "4010f6190777d3422cba42f53bb1ec8be01ed5d26e6fb78cd9ce751f1e0ca31b"
+            ]
+          ]
+        },
+        "t8": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 169.798370548,
+          "peak_rss_bytes": 1675112448,
+          "receipt_sha256": "5b1481467af2db5cc007472446625d8539a1e7dce116cef155e971dedf9f6648",
+          "digests": [
+            [
+              43200.0,
+              "21ccb9a9005e6dac91dfa04c342ce65ca7689cd6b002bc583b532af3e69ffd9e"
+            ],
+            [
+              86400.0,
+              "4010f6190777d3422cba42f53bb1ec8be01ed5d26e6fb78cd9ce751f1e0ca31b"
+            ]
+          ]
+        },
+        "save": {
+          "threads": 1,
+          "time_s": 43200.0,
+          "wall_s": 90.939843628,
+          "peak_rss_bytes": 1661370368,
+          "receipt_sha256": "ff0cffdb024fd20be93219e36b798f4e09d117a01528dfae2fa4e94e02c8b8df",
+          "digests": [
+            [
+              43200.0,
+              "21ccb9a9005e6dac91dfa04c342ce65ca7689cd6b002bc583b532af3e69ffd9e"
+            ]
+          ]
+        },
+        "resume": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 86.731326244,
+          "peak_rss_bytes": 1675079680,
+          "receipt_sha256": "0019f48799a69ef47b30f2aaeeced7b54d48867dad69eb65ae8b9638ab0106c0",
+          "digests": [
+            [
+              86400.0,
+              "4010f6190777d3422cba42f53bb1ec8be01ed5d26e6fb78cd9ce751f1e0ca31b"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "clock": "anchors",
+      "manifest": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/coastal_weekend_s41/step10.manifest.json",
+      "manifest_source": "repository",
+      "manifest_sha256": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a",
+      "mm_sha256": "28c7f26fd7cfabb7b07601dc5a25e24e3db5e05b3436e31b6a4d5252293962be",
+      "spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;mm=55bf28e683a0110ebe8035efaff0e6f711d85af702d9289fbf0de72015f61176",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+clock-anchors-v1+qim-mm-v3-55bf28e683a0",
+      "checkpoint_format": "QIMSTAT5",
+      "runs": {
+        "t1": {
+          "threads": 1,
+          "time_s": 86400.0,
+          "wall_s": 184.717411865,
+          "peak_rss_bytes": 1660870656,
+          "receipt_sha256": "5fafa16f61f19eff788ab868fc7e128cf8c0e4bd688d94cf2a84cffdad24fbb6",
+          "digests": [
+            [
+              43200.0,
+              "00244795f76960a2daf03ad586e87ea2b24b0f8bc1af342d637a212d65d870d5"
+            ],
+            [
+              86400.0,
+              "c6acb235a9ed741e2fdcc0e11e0504d6d323c289552de676b23e7d96820305dd"
+            ]
+          ]
+        },
+        "t8": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 184.218224818,
+          "peak_rss_bytes": 1675063296,
+          "receipt_sha256": "4ec5a9188278f4fe418e92c46351c32c538326b649d66a8741cd4060a35f4dbb",
+          "digests": [
+            [
+              43200.0,
+              "00244795f76960a2daf03ad586e87ea2b24b0f8bc1af342d637a212d65d870d5"
+            ],
+            [
+              86400.0,
+              "c6acb235a9ed741e2fdcc0e11e0504d6d323c289552de676b23e7d96820305dd"
+            ]
+          ]
+        },
+        "save": {
+          "threads": 1,
+          "time_s": 43200.0,
+          "wall_s": 97.182280678,
+          "peak_rss_bytes": 1660747776,
+          "receipt_sha256": "6dd7ef7faf66ae36dfbb8a18d14c7f03a67087f32df87f6f2f04ee119badc7b3",
+          "digests": [
+            [
+              43200.0,
+              "00244795f76960a2daf03ad586e87ea2b24b0f8bc1af342d637a212d65d870d5"
+            ]
+          ]
+        },
+        "resume": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 91.832412906,
+          "peak_rss_bytes": 1674973184,
+          "receipt_sha256": "33c00c7f7e205f6391057be4f77cdb15f8ea9ca7c922a1d7bb7a6ac6ddcd8538",
+          "digests": [
+            [
+              86400.0,
+              "c6acb235a9ed741e2fdcc0e11e0504d6d323c289552de676b23e7d96820305dd"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case": "valley_weekday_s7",
+      "clock": "events",
+      "manifest": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/valley_weekday_s7/step10.manifest.json",
+      "manifest_source": "repository",
+      "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "mm_sha256": "f37c192647f5834f0845a5ec9952fc83f5bb1938326c70e0ee4869f2a3d70b34",
+      "spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=events;mm=56cb3334bfde3108392b6b5d40878708ee6d56ae2362ae9d8fa5af8be7ac43ae",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+qim-mm-v3-56cb3334bfde",
+      "checkpoint_format": "QIMSTAT5",
+      "runs": {
+        "t1": {
+          "threads": 1,
+          "time_s": 86400.0,
+          "wall_s": 127.939127081,
+          "peak_rss_bytes": 640327680,
+          "receipt_sha256": "560a6d5f388466e777467b5f33259f49a1c1eb3b2909dc7d71851e3c110b6e32",
+          "digests": [
+            [
+              43200.0,
+              "21aa7b4bcceee48b0b5c926d9c2c3b8910471fa87973146c53c9cc1daa30572f"
+            ],
+            [
+              86400.0,
+              "f7f20235c6eaf091b7b69178b294167227ecfbfe951f159ce52e05605aed83c6"
+            ]
+          ]
+        },
+        "t8": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 127.793898959,
+          "peak_rss_bytes": 643874816,
+          "receipt_sha256": "45bb9ca4d84f4ee480ef7fc5786fe80084c2f9b743b88bab1a33594c743b7a1e",
+          "digests": [
+            [
+              43200.0,
+              "21aa7b4bcceee48b0b5c926d9c2c3b8910471fa87973146c53c9cc1daa30572f"
+            ],
+            [
+              86400.0,
+              "f7f20235c6eaf091b7b69178b294167227ecfbfe951f159ce52e05605aed83c6"
+            ]
+          ]
+        },
+        "save": {
+          "threads": 1,
+          "time_s": 43200.0,
+          "wall_s": 70.09532374,
+          "peak_rss_bytes": 639983616,
+          "receipt_sha256": "00d1579018ae2e77718ac2bc8c3486bbd61d571bf4d53e6b71df445a8c16b1a3",
+          "digests": [
+            [
+              43200.0,
+              "21aa7b4bcceee48b0b5c926d9c2c3b8910471fa87973146c53c9cc1daa30572f"
+            ]
+          ]
+        },
+        "resume": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 56.499338302,
+          "peak_rss_bytes": 643670016,
+          "receipt_sha256": "e4443e0ff8b072cd9af34812e2e73510651a44cc5ff5550f8360f0cea53638b9",
+          "digests": [
+            [
+              86400.0,
+              "f7f20235c6eaf091b7b69178b294167227ecfbfe951f159ce52e05605aed83c6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case": "valley_weekday_s7",
+      "clock": "anchors",
+      "manifest": "artifacts/akm3_k14_product_contract_20261130/runs/prefix/valley_weekday_s7/step10.manifest.json",
+      "manifest_source": "repository",
+      "manifest_sha256": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3",
+      "mm_sha256": "f37c192647f5834f0845a5ec9952fc83f5bb1938326c70e0ee4869f2a3d70b34",
+      "spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;mm=56cb3334bfde3108392b6b5d40878708ee6d56ae2362ae9d8fa5af8be7ac43ae",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+clock-anchors-v1+qim-mm-v3-56cb3334bfde",
+      "checkpoint_format": "QIMSTAT5",
+      "runs": {
+        "t1": {
+          "threads": 1,
+          "time_s": 86400.0,
+          "wall_s": 131.649530883,
+          "peak_rss_bytes": 640393216,
+          "receipt_sha256": "2e11b3e392a5e08e67d213965d0f989d87f0f6fea8c4fc4f09c45a60e1889d48",
+          "digests": [
+            [
+              43200.0,
+              "d6fb2a207b9f0c1426ee71e017bc7aaff0d710d9a5e9dbf886031d3803411931"
+            ],
+            [
+              86400.0,
+              "7a16507e9df6a19526ef9b8d76f8f24fdbebf8d44566bcebef260bce2276b9a9"
+            ]
+          ]
+        },
+        "t8": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 132.559311324,
+          "peak_rss_bytes": 643923968,
+          "receipt_sha256": "d2029f77509cc51d49319715b8a36eb133c52c4d69b897375c235071d31159e5",
+          "digests": [
+            [
+              43200.0,
+              "d6fb2a207b9f0c1426ee71e017bc7aaff0d710d9a5e9dbf886031d3803411931"
+            ],
+            [
+              86400.0,
+              "7a16507e9df6a19526ef9b8d76f8f24fdbebf8d44566bcebef260bce2276b9a9"
+            ]
+          ]
+        },
+        "save": {
+          "threads": 1,
+          "time_s": 43200.0,
+          "wall_s": 74.768637924,
+          "peak_rss_bytes": 639959040,
+          "receipt_sha256": "2d773c2482ba74ae528c16fc3513c97594ae583c2bbdc7ffb6c2d6bdee14d60b",
+          "digests": [
+            [
+              43200.0,
+              "d6fb2a207b9f0c1426ee71e017bc7aaff0d710d9a5e9dbf886031d3803411931"
+            ]
+          ]
+        },
+        "resume": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 60.135858587,
+          "peak_rss_bytes": 643674112,
+          "receipt_sha256": "682147f69310700f154142f286ab4df01a750ad415f70214f0997d2fd60b255e",
+          "digests": [
+            [
+              86400.0,
+              "7a16507e9df6a19526ef9b8d76f8f24fdbebf8d44566bcebef260bce2276b9a9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case": "fabric_compact_river_s11",
+      "clock": "events",
+      "manifest": "sim/fabric_compact_river_s11/signals.manifest.sparse.json",
+      "manifest_source": "external",
+      "manifest_sha256": "9eeafe3176307f4622d44378f635ec3fe6bea6f2b85a9fa4d96f88ff0e6ec440",
+      "mm_sha256": "c55f64f1dc6832bac35a41da7b96f605261f726c5aa8be85e1819edd114d8ce4",
+      "spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=events;mm=be1684c405468425c117f5eedb21ac08c9225ff9fb4d1786740fec24569630ee",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+qim-mm-v3-be1684c40546",
+      "checkpoint_format": "QIMSTAT5",
+      "runs": {
+        "t1": {
+          "threads": 1,
+          "time_s": 86400.0,
+          "wall_s": 480.92717651,
+          "peak_rss_bytes": 155463680,
+          "receipt_sha256": "6db9712cce482d258d8fd78672903973b510b1b95386b37e4bd4627b1116a6bf",
+          "digests": [
+            [
+              43200.0,
+              "427d24e55e3ed670d5c433b6d0428159af539f4b45f5d6221fee7bb23f60b7b1"
+            ],
+            [
+              86400.0,
+              "468949f9dfe1f8e22c75e2bb1bbba22ce49e555fd6f55682d5bfac9f144e7868"
+            ]
+          ]
+        },
+        "t8": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 528.20154731,
+          "peak_rss_bytes": 159940608,
+          "receipt_sha256": "54dfef4c65d6459dcef79f65826d4520796d5151fffdf72805245b44a7fa4a86",
+          "digests": [
+            [
+              43200.0,
+              "427d24e55e3ed670d5c433b6d0428159af539f4b45f5d6221fee7bb23f60b7b1"
+            ],
+            [
+              86400.0,
+              "468949f9dfe1f8e22c75e2bb1bbba22ce49e555fd6f55682d5bfac9f144e7868"
+            ]
+          ]
+        },
+        "save": {
+          "threads": 1,
+          "time_s": 43200.0,
+          "wall_s": 265.502256063,
+          "peak_rss_bytes": 154259456,
+          "receipt_sha256": "dd8b00a66d6a807ea67c1914d28d922a624737164ab5c19bb38b1d0663e66207",
+          "digests": [
+            [
+              43200.0,
+              "427d24e55e3ed670d5c433b6d0428159af539f4b45f5d6221fee7bb23f60b7b1"
+            ]
+          ]
+        },
+        "resume": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 213.6221153,
+          "peak_rss_bytes": 181727232,
+          "receipt_sha256": "0b044375f7e4895f2da00e9e60561f47cef1002f311735b32365c43a7918838f",
+          "digests": [
+            [
+              86400.0,
+              "468949f9dfe1f8e22c75e2bb1bbba22ce49e555fd6f55682d5bfac9f144e7868"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case": "fabric_compact_river_s11",
+      "clock": "anchors",
+      "manifest": "sim/fabric_compact_river_s11/signals.manifest.sparse.json",
+      "manifest_source": "external",
+      "manifest_sha256": "9eeafe3176307f4622d44378f635ec3fe6bea6f2b85a9fa4d96f88ff0e6ec440",
+      "mm_sha256": "c55f64f1dc6832bac35a41da7b96f605261f726c5aa8be85e1819edd114d8ce4",
+      "spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;mm=be1684c405468425c117f5eedb21ac08c9225ff9fb4d1786740fec24569630ee",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+clock-anchors-v1+qim-mm-v3-be1684c40546",
+      "checkpoint_format": "QIMSTAT5",
+      "runs": {
+        "t1": {
+          "threads": 1,
+          "time_s": 86400.0,
+          "wall_s": 580.448915961,
+          "peak_rss_bytes": 155205632,
+          "receipt_sha256": "c9fa3722f8fef673b12c9f558d67b878b4a13e1d78cb10d3c2416cf6d75fe02c",
+          "digests": [
+            [
+              43200.0,
+              "dda96af63802cdd00d440cefbb131fc8c3c80f0f75f1b3fbac6197283f6e4b13"
+            ],
+            [
+              86400.0,
+              "9c20dc5e1c10b19657b1b92906cc9f932e3d1f6d3a528380a11c0de38a78fddc"
+            ]
+          ]
+        },
+        "t8": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 551.496679084,
+          "peak_rss_bytes": 161103872,
+          "receipt_sha256": "8185285bce0e663dbd0022f542c56b97392ca19d6371009042104991e96fe6a7",
+          "digests": [
+            [
+              43200.0,
+              "dda96af63802cdd00d440cefbb131fc8c3c80f0f75f1b3fbac6197283f6e4b13"
+            ],
+            [
+              86400.0,
+              "9c20dc5e1c10b19657b1b92906cc9f932e3d1f6d3a528380a11c0de38a78fddc"
+            ]
+          ]
+        },
+        "save": {
+          "threads": 1,
+          "time_s": 43200.0,
+          "wall_s": 301.535624905,
+          "peak_rss_bytes": 154484736,
+          "receipt_sha256": "2022a8322f9462e6d8b89f54d3e3a947cb7d18ad9a97fee2b0e56a687f36e8fd",
+          "digests": [
+            [
+              43200.0,
+              "dda96af63802cdd00d440cefbb131fc8c3c80f0f75f1b3fbac6197283f6e4b13"
+            ]
+          ]
+        },
+        "resume": {
+          "threads": 8,
+          "time_s": 86400.0,
+          "wall_s": 251.828900483,
+          "peak_rss_bytes": 182657024,
+          "receipt_sha256": "330212b7e6bc866be65191070a4549862bcbe01decef3101d50c30b261ca506f",
+          "digests": [
+            [
+              86400.0,
+              "9c20dc5e1c10b19657b1b92906cc9f932e3d1f6d3a528380a11c0de38a78fddc"
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

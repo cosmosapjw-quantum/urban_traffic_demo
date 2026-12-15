@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "source_crosswalk": [
+    {
+      "case": "river_weekday_s17",
+      "source_q": 1920000000000000,
+      "completed_q": 1147804867392000,
+      "unsupported_q": 772195132608000,
+      "original_bus_runs": 24,
+      "weighted_bus_runs": 64,
+      "research_step_s": 0.125,
+      "original_step_s": 10,
+      "original_credit": 0
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "source_q": 1600000000000000,
+      "completed_q": 956269973280000,
+      "unsupported_q": 643730026720000,
+      "original_bus_runs": 24,
+      "weighted_bus_runs": 24,
+      "research_step_s": 0.125,
+      "original_step_s": 10,
+      "original_credit": 0
+    },
+    {
+      "case": "valley_weekday_s7",
+      "source_q": 1920000000000000,
+      "completed_q": 1145092858368000,
+      "unsupported_q": 774907141632000,
+      "original_bus_runs": 24,
+      "weighted_bus_runs": 72,
+      "research_step_s": 0.125,
+      "original_step_s": 10,
+      "original_credit": 0
+    }
+  ],
+  "prefixes": [
+    {
+      "case": "river_weekday_s17",
+      "dt": 10,
+      "ticks": 2,
+      "clock": 20.0,
+      "native_recovery": true,
+      "original_full_credit": 0,
+      "original_refinement_credit": 0
+    },
+    {
+      "case": "river_weekday_s17",
+      "dt": 5,
+      "ticks": 4,
+      "clock": 20.0,
+      "native_recovery": true,
+      "original_full_credit": 0,
+      "original_refinement_credit": 0
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "dt": 10,
+      "ticks": 2,
+      "clock": 20.0,
+      "native_recovery": true,
+      "original_full_credit": 0,
+      "original_refinement_credit": 0
+    },
+    {
+      "case": "coastal_weekend_s41",
+      "dt": 5,
+      "ticks": 4,
+      "clock": 20.0,
+      "native_recovery": true,
+      "original_full_credit": 0,
+      "original_refinement_credit": 0
+    },
+    {
+      "case": "valley_weekday_s7",
+      "dt": 10,
+      "ticks": 2,
+      "clock": 20.0,
+      "native_recovery": true,
+      "original_full_credit": 0,
+      "original_refinement_credit": 0
+    },
+    {
+      "case": "valley_weekday_s7",
+      "dt": 5,
+      "ticks": 4,
+      "clock": 20.0,
+      "native_recovery": true,
+      "original_full_credit": 0,
+      "original_refinement_credit": 0
+    }
+  ],
+  "original_slots": 9,
+  "original_refinement_slots": 3,
+  "original_days": 0,
+  "original_refinements": 0,
+  "frontier": {
+    "start_s": 25750.0,
+    "end_s": 25750.0,
+    "failure": {
+      "kind": "Resource",
+      "message": "packet state budget"
+    },
+    "rollback_exact": true,
+    "checkpoint_sha256": "3f9ce8a967d39c0110fe521f299100d71d2698b10a419cb2dfc0f47c443e54e0",
+    "canonical_sha256": "ee99a686782d37785e585d7f6ce04b2b84326639268b7d37d01c0e1711d6564e"
+  },
+  "scope": "independent evidence, integer/floating ledger and checkpoint binding audit; no independent dynamics integration"
+}

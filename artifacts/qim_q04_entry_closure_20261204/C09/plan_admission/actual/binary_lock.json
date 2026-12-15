@@ -1,0 +1,9 @@
+{
+  "administrative_control_only": true,
+  "executable_path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c09_plan_final/metroflow",
+  "executable_sha256": "06bc95572a794cc0d52d688c5ddb82c63a4d513353641de7e328a175b3289dfc",
+  "original_scientific_validator_unchanged": "a725384107743c1e4b0f5212d34f946f383d7e5ab73d281e328c0d8519d701c5",
+  "scientific_gate_sha256": "f2b65e6149d8c852cdab5f8e2481e99c9203dbb2b1330ec2d82f416ca1220eca",
+  "source_inventory_path": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_plan_admission/final_run_recovery1/source_inventory.json",
+  "source_inventory_sha256": "e5f55b2694797e504e2559b2a1f4d5fd036ea1447076a5dc4ba0b6da9badde39"
+}

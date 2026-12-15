@@ -1,0 +1,957 @@
+{
+ "schema": "metroflow_town_size_requirement_v1",
+ "note": "segments run from junction to junction inside the urban mask of an 8 km window; a directed link is one direction of a segment",
+ "attribution": "derived from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0",
+ "rows": [
+  {
+   "town": "de_reutlingen",
+   "mask_km2": 29.119999999999997,
+   "segments": {
+    "drive": 3241,
+    "street": 3367,
+    "access": 5071
+   },
+   "directed_links": {
+    "drive": 6482,
+    "street": 6734,
+    "access": 10142
+   },
+   "blocks": {
+    "drive": 821,
+    "street": 861,
+    "access": 1131
+   },
+   "street_km": {
+    "drive": 372.94381831554625,
+    "street": 378.8516643365866,
+    "access": 452.4823492363629
+   },
+   "signals_mapped": 344
+  },
+  {
+   "town": "de_tuebingen",
+   "mask_km2": 18.8375,
+   "segments": {
+    "drive": 1968,
+    "street": 2058,
+    "access": 2783
+   },
+   "directed_links": {
+    "drive": 3936,
+    "street": 4116,
+    "access": 5566
+   },
+   "blocks": {
+    "drive": 423,
+    "street": 448,
+    "access": 514
+   },
+   "street_km": {
+    "drive": 216.71607262907872,
+    "street": 221.8855532026721,
+    "access": 253.5739577773356
+   },
+   "signals_mapped": 216
+  },
+  {
+   "town": "de_ulm",
+   "mask_km2": 20.9275,
+   "segments": {
+    "drive": 2385,
+    "street": 2603,
+    "access": 3455
+   },
+   "directed_links": {
+    "drive": 4770,
+    "street": 5206,
+    "access": 6910
+   },
+   "blocks": {
+    "drive": 500,
+    "street": 573,
+    "access": 652
+   },
+   "street_km": {
+    "drive": 250.33030806112657,
+    "street": 260.01176284410434,
+    "access": 297.4799317898983
+   },
+   "signals_mapped": 381
+  },
+  {
+   "town": "ee_tartu",
+   "mask_km2": 28.845,
+   "segments": {
+    "drive": 2758,
+    "street": 2797,
+    "access": 4923
+   },
+   "directed_links": {
+    "drive": 5516,
+    "street": 5594,
+    "access": 9846
+   },
+   "blocks": {
+    "drive": 734,
+    "street": 754,
+    "access": 1056
+   },
+   "street_km": {
+    "drive": 340.55510874746386,
+    "street": 342.77224452038854,
+    "access": 437.7606387738863
+   },
+   "signals_mapped": 182
+  },
+  {
+   "town": "es_badajoz",
+   "mask_km2": 22.224999999999998,
+   "segments": {
+    "drive": 3542,
+    "street": 4136,
+    "access": 4562
+   },
+   "directed_links": {
+    "drive": 7084,
+    "street": 8272,
+    "access": 9124
+   },
+   "blocks": {
+    "drive": 1007,
+    "street": 1225,
+    "access": 1295
+   },
+   "street_km": {
+    "drive": 314.451603453276,
+    "street": 342.41441692688454,
+    "access": 360.61084950443103
+   },
+   "signals_mapped": 34
+  },
+  {
+   "town": "es_caceres",
+   "mask_km2": 21.1225,
+   "segments": {
+    "drive": 3092,
+    "street": 3805,
+    "access": 4067
+   },
+   "directed_links": {
+    "drive": 6184,
+    "street": 7610,
+    "access": 8134
+   },
+   "blocks": {
+    "drive": 913,
+    "street": 1124,
+    "access": 1147
+   },
+   "street_km": {
+    "drive": 294.35521329170604,
+    "street": 326.3594092311717,
+    "access": 339.21211982110304
+   },
+   "signals_mapped": 123
+  },
+  {
+   "town": "fr_limoges",
+   "mask_km2": 44.925,
+   "segments": {
+    "drive": 5436,
+    "street": 5548,
+    "access": 8535
+   },
+   "directed_links": {
+    "drive": 10872,
+    "street": 11096,
+    "access": 17070
+   },
+   "blocks": {
+    "drive": 1274,
+    "street": 1316,
+    "access": 1697
+   },
+   "street_km": {
+    "drive": 562.4218282207864,
+    "street": 568.861097046213,
+    "access": 716.6401610244449
+   },
+   "signals_mapped": 498
+  },
+  {
+   "town": "gb_bath",
+   "mask_km2": 24.237499999999997,
+   "segments": {
+    "drive": 2796,
+    "street": 2988,
+    "access": 4331
+   },
+   "directed_links": {
+    "drive": 5592,
+    "street": 5976,
+    "access": 8662
+   },
+   "blocks": {
+    "drive": 414,
+    "street": 470,
+    "access": 573
+   },
+   "street_km": {
+    "drive": 272.74779364331056,
+    "street": 281.6653036664455,
+    "access": 338.4918538726992
+   },
+   "signals_mapped": 117
+  },
+  {
+   "town": "gb_cambridge",
+   "mask_km2": 30.7425,
+   "segments": {
+    "drive": 3404,
+    "street": 3480,
+    "access": 5792
+   },
+   "directed_links": {
+    "drive": 6808,
+    "street": 6960,
+    "access": 11584
+   },
+   "blocks": {
+    "drive": 461,
+    "street": 488,
+    "access": 644
+   },
+   "street_km": {
+    "drive": 328.1782893060275,
+    "street": 333.14162046662676,
+    "access": 419.34607464675105
+   },
+   "signals_mapped": 249
+  },
+  {
+   "town": "gb_lincoln",
+   "mask_km2": 26.9075,
+   "segments": {
+    "drive": 3064,
+    "street": 3155,
+    "access": 4870
+   },
+   "directed_links": {
+    "drive": 6128,
+    "street": 6310,
+    "access": 9740
+   },
+   "blocks": {
+    "drive": 367,
+    "street": 391,
+    "access": 534
+   },
+   "street_km": {
+    "drive": 277.5789397318179,
+    "street": 282.9051848307819,
+    "access": 358.91554029529226
+   },
+   "signals_mapped": 192
+  },
+  {
+   "town": "jp_marugame",
+   "mask_km2": 47.7125,
+   "segments": {
+    "drive": 8833,
+    "street": 9560,
+    "access": 9902
+   },
+   "directed_links": {
+    "drive": 17666,
+    "street": 19120,
+    "access": 19804
+   },
+   "blocks": {
+    "drive": 2104,
+    "street": 2331,
+    "access": 2387
+   },
+   "street_km": {
+    "drive": 747.8040983726364,
+    "street": 777.9304370025651,
+    "access": 795.3918732686716
+   },
+   "signals_mapped": 472
+  },
+  {
+   "town": "jp_niihama",
+   "mask_km2": 36.3275,
+   "segments": {
+    "drive": 7326,
+    "street": 7351,
+    "access": 7665
+   },
+   "directed_links": {
+    "drive": 14652,
+    "street": 14702,
+    "access": 15330
+   },
+   "blocks": {
+    "drive": 2085,
+    "street": 2100,
+    "access": 2166
+   },
+   "street_km": {
+    "drive": 586.3079001920121,
+    "street": 588.0980165470636,
+    "access": 608.4520207013104
+   },
+   "signals_mapped": 144
+  },
+  {
+   "town": "jp_saijo",
+   "mask_km2": 30.275,
+   "segments": {
+    "drive": 5388,
+    "street": 5405,
+    "access": 5576
+   },
+   "directed_links": {
+    "drive": 10776,
+    "street": 10810,
+    "access": 11152
+   },
+   "blocks": {
+    "drive": 1226,
+    "street": 1236,
+    "access": 1259
+   },
+   "street_km": {
+    "drive": 438.88152232504154,
+    "street": 439.6650330455302,
+    "access": 448.78855705796695
+   },
+   "signals_mapped": 31
+  },
+  {
+   "town": "kr_gimcheon",
+   "mask_km2": 11.17,
+   "segments": {
+    "drive": 1272,
+    "street": 1298,
+    "access": 1575
+   },
+   "directed_links": {
+    "drive": 2544,
+    "street": 2596,
+    "access": 3150
+   },
+   "blocks": {
+    "drive": 434,
+    "street": 435,
+    "access": 512
+   },
+   "street_km": {
+    "drive": 147.35865658340336,
+    "street": 148.16903171109132,
+    "access": 165.23760702456966
+   },
+   "signals_mapped": 12
+  },
+  {
+   "town": "kr_gongju",
+   "mask_km2": 8.235,
+   "segments": {
+    "drive": 775,
+    "street": 872,
+    "access": 1078
+   },
+   "directed_links": {
+    "drive": 1550,
+    "street": 1744,
+    "access": 2156
+   },
+   "blocks": {
+    "drive": 227,
+    "street": 247,
+    "access": 296
+   },
+   "street_km": {
+    "drive": 89.34604487635548,
+    "street": 93.44602647047593,
+    "access": 107.74350369214118
+   },
+   "signals_mapped": 17
+  },
+  {
+   "town": "kr_jeongeup",
+   "mask_km2": 11.82,
+   "segments": {
+    "drive": 1581,
+    "street": 1626,
+    "access": 1772
+   },
+   "directed_links": {
+    "drive": 3162,
+    "street": 3252,
+    "access": 3544
+   },
+   "blocks": {
+    "drive": 596,
+    "street": 610,
+    "access": 656
+   },
+   "street_km": {
+    "drive": 156.1765850150888,
+    "street": 159.35176190010654,
+    "access": 167.9834000363082
+   },
+   "signals_mapped": 2
+  },
+  {
+   "town": "kr_miryang",
+   "mask_km2": 12.555,
+   "segments": {
+    "drive": 1537,
+    "street": 1540,
+    "access": 2011
+   },
+   "directed_links": {
+    "drive": 3074,
+    "street": 3080,
+    "access": 4022
+   },
+   "blocks": {
+    "drive": 480,
+    "street": 482,
+    "access": 614
+   },
+   "street_km": {
+    "drive": 151.59594631344132,
+    "street": 151.79966199666262,
+    "access": 180.8432767188825
+   },
+   "signals_mapped": 8
+  },
+  {
+   "town": "kr_sokcho",
+   "mask_km2": 13.4125,
+   "segments": {
+    "drive": 1516,
+    "street": 1543,
+    "access": 1995
+   },
+   "directed_links": {
+    "drive": 3032,
+    "street": 3086,
+    "access": 3990
+   },
+   "blocks": {
+    "drive": 472,
+    "street": 480,
+    "access": 572
+   },
+   "street_km": {
+    "drive": 158.5060135994562,
+    "street": 160.23491755447048,
+    "access": 184.5641762063669
+   },
+   "signals_mapped": 88
+  },
+  {
+   "town": "kr_tongyeong",
+   "mask_km2": 13.1175,
+   "segments": {
+    "drive": 1319,
+    "street": 1484,
+    "access": 1656
+   },
+   "directed_links": {
+    "drive": 2638,
+    "street": 2968,
+    "access": 3312
+   },
+   "blocks": {
+    "drive": 413,
+    "street": 455,
+    "access": 500
+   },
+   "street_km": {
+    "drive": 151.6559328754624,
+    "street": 161.81640715588114,
+    "access": 172.12995480336303
+   },
+   "signals_mapped": 0
+  },
+  {
+   "town": "kr_yeongju",
+   "mask_km2": 10.2625,
+   "segments": {
+    "drive": 1383,
+    "street": 1400,
+    "access": 1654
+   },
+   "directed_links": {
+    "drive": 2766,
+    "street": 2800,
+    "access": 3308
+   },
+   "blocks": {
+    "drive": 516,
+    "street": 519,
+    "access": 583
+   },
+   "street_km": {
+    "drive": 146.7661822176265,
+    "street": 147.24257873876905,
+    "access": 160.94623621569446
+   },
+   "signals_mapped": 18
+  },
+  {
+   "town": "lk_galle",
+   "mask_km2": 26.365,
+   "segments": {
+    "drive": 2766,
+    "street": 2791,
+    "access": 2989
+   },
+   "directed_links": {
+    "drive": 5532,
+    "street": 5582,
+    "access": 5978
+   },
+   "blocks": {
+    "drive": 382,
+    "street": 386,
+    "access": 401
+   },
+   "street_km": {
+    "drive": 287.7443229022748,
+    "street": 288.39399676145985,
+    "access": 297.7249313385269
+   },
+   "signals_mapped": 7
+  },
+  {
+   "town": "lk_kandy",
+   "mask_km2": 15.709999999999999,
+   "segments": {
+    "drive": 1183,
+    "street": 1206,
+    "access": 1923
+   },
+   "directed_links": {
+    "drive": 2366,
+    "street": 2412,
+    "access": 3846
+   },
+   "blocks": {
+    "drive": 180,
+    "street": 186,
+    "access": 225
+   },
+   "street_km": {
+    "drive": 177.60804786582148,
+    "street": 179.41549425682152,
+    "access": 218.47918461367956
+   },
+   "signals_mapped": 0
+  },
+  {
+   "town": "lu_luxembourg",
+   "mask_km2": 31.79,
+   "segments": {
+    "drive": 2914,
+    "street": 3105,
+    "access": 4071
+   },
+   "directed_links": {
+    "drive": 5828,
+    "street": 6210,
+    "access": 8142
+   },
+   "blocks": {
+    "drive": 742,
+    "street": 796,
+    "access": 924
+   },
+   "street_km": {
+    "drive": 372.96491244908145,
+    "street": 382.9051169550295,
+    "access": 433.96184944309226
+   },
+   "signals_mapped": 854
+  },
+  {
+   "town": "nl_delft",
+   "mask_km2": 40.0575,
+   "segments": {
+    "drive": 5751,
+    "street": 6110,
+    "access": 7769
+   },
+   "directed_links": {
+    "drive": 11502,
+    "street": 12220,
+    "access": 15538
+   },
+   "blocks": {
+    "drive": 1367,
+    "street": 1502,
+    "access": 1635
+   },
+   "street_km": {
+    "drive": 608.7138696593212,
+    "street": 627.174249477109,
+    "access": 694.0309148008243
+   },
+   "signals_mapped": 995
+  },
+  {
+   "town": "nl_gouda",
+   "mask_km2": 24.439999999999998,
+   "segments": {
+    "drive": 3371,
+    "street": 3528,
+    "access": 4409
+   },
+   "directed_links": {
+    "drive": 6742,
+    "street": 7056,
+    "access": 8818
+   },
+   "blocks": {
+    "drive": 707,
+    "street": 759,
+    "access": 847
+   },
+   "street_km": {
+    "drive": 329.46377025417297,
+    "street": 336.64697177209507,
+    "access": 370.85490849395376
+   },
+   "signals_mapped": 293
+  },
+  {
+   "town": "nl_zoetermeer",
+   "mask_km2": 29.0425,
+   "segments": {
+    "drive": 4207,
+    "street": 4473,
+    "access": 5660
+   },
+   "directed_links": {
+    "drive": 8414,
+    "street": 8946,
+    "access": 11320
+   },
+   "blocks": {
+    "drive": 971,
+    "street": 1050,
+    "access": 1166
+   },
+   "street_km": {
+    "drive": 420.992631225579,
+    "street": 433.35728956021916,
+    "access": 474.6792735546255
+   },
+   "signals_mapped": 275
+  },
+  {
+   "town": "np_bhaktapur",
+   "mask_km2": 32.0,
+   "segments": {
+    "drive": 4161,
+    "street": 4188,
+    "access": 4977
+   },
+   "directed_links": {
+    "drive": 8322,
+    "street": 8376,
+    "access": 9954
+   },
+   "blocks": {
+    "drive": 948,
+    "street": 954,
+    "access": 1100
+   },
+   "street_km": {
+    "drive": 395.95023955259325,
+    "street": 397.45828003951186,
+    "access": 438.69047150176135
+   },
+   "signals_mapped": 0
+  },
+  {
+   "town": "tn_kairouan",
+   "mask_km2": 27.0875,
+   "segments": {
+    "drive": 6872,
+    "street": 6990,
+    "access": 7212
+   },
+   "directed_links": {
+    "drive": 13744,
+    "street": 13980,
+    "access": 14424
+   },
+   "blocks": {
+    "drive": 2382,
+    "street": 2424,
+    "access": 2462
+   },
+   "street_km": {
+    "drive": 483.1489938673073,
+    "street": 490.6119259138181,
+    "access": 504.33522935320684
+   },
+   "signals_mapped": 0
+  },
+  {
+   "town": "us_boulder",
+   "mask_km2": 37.7875,
+   "segments": {
+    "drive": 3639,
+    "street": 4358,
+    "access": 6522
+   },
+   "directed_links": {
+    "drive": 7278,
+    "street": 8716,
+    "access": 13044
+   },
+   "blocks": {
+    "drive": 938,
+    "street": 1232,
+    "access": 1516
+   },
+   "street_km": {
+    "drive": 461.47329673281695,
+    "street": 506.79409635329256,
+    "access": 594.636452633606
+   },
+   "signals_mapped": 356
+  },
+  {
+   "town": "us_greeley",
+   "mask_km2": 35.2225,
+   "segments": {
+    "drive": 2983,
+    "street": 3561,
+    "access": 6012
+   },
+   "directed_links": {
+    "drive": 5966,
+    "street": 7122,
+    "access": 12024
+   },
+   "blocks": {
+    "drive": 868,
+    "street": 1095,
+    "access": 1559
+   },
+   "street_km": {
+    "drive": 406.07844221293976,
+    "street": 446.85220559746983,
+    "access": 552.7219540905879
+   },
+   "signals_mapped": 164
+  },
+  {
+   "town": "us_las_cruces",
+   "mask_km2": 42.3075,
+   "segments": {
+    "drive": 3932,
+    "street": 4563,
+    "access": 8787
+   },
+   "directed_links": {
+    "drive": 7864,
+    "street": 9126,
+    "access": 17574
+   },
+   "blocks": {
+    "drive": 1235,
+    "street": 1451,
+    "access": 2386
+   },
+   "street_km": {
+    "drive": 526.9950315335417,
+    "street": 562.9962562148878,
+    "access": 739.3357211687033
+   },
+   "signals_mapped": 150
+  },
+  {
+   "town": "us_lawrence",
+   "mask_km2": 28.5975,
+   "segments": {
+    "drive": 2233,
+    "street": 2678,
+    "access": 6422
+   },
+   "directed_links": {
+    "drive": 4466,
+    "street": 5356,
+    "access": 12844
+   },
+   "blocks": {
+    "drive": 641,
+    "street": 808,
+    "access": 1655
+   },
+   "street_km": {
+    "drive": 311.738487646742,
+    "street": 344.3762544463109,
+    "access": 500.97026856490106
+   },
+   "signals_mapped": 97
+  },
+  {
+   "town": "us_manchester_nh",
+   "mask_km2": 39.457499999999996,
+   "segments": {
+    "drive": 4015,
+    "street": 4664,
+    "access": 7503
+   },
+   "directed_links": {
+    "drive": 8030,
+    "street": 9328,
+    "access": 15006
+   },
+   "blocks": {
+    "drive": 1270,
+    "street": 1507,
+    "access": 2020
+   },
+   "street_km": {
+    "drive": 512.4234535084178,
+    "street": 549.2184794835316,
+    "access": 665.0277821109219
+   },
+   "signals_mapped": 245
+  },
+  {
+   "town": "us_nashua",
+   "mask_km2": 35.2575,
+   "segments": {
+    "drive": 3203,
+    "street": 3228,
+    "access": 5199
+   },
+   "directed_links": {
+    "drive": 6406,
+    "street": 6456,
+    "access": 10398
+   },
+   "blocks": {
+    "drive": 866,
+    "street": 870,
+    "access": 1260
+   },
+   "street_km": {
+    "drive": 404.71028079494533,
+    "street": 405.86653387618026,
+    "access": 498.34217024401875
+   },
+   "signals_mapped": 188
+  },
+  {
+   "town": "us_pueblo",
+   "mask_km2": 45.7275,
+   "segments": {
+    "drive": 4093,
+    "street": 6543,
+    "access": 10174
+   },
+   "directed_links": {
+    "drive": 8186,
+    "street": 13086,
+    "access": 20348
+   },
+   "blocks": {
+    "drive": 1513,
+    "street": 2564,
+    "access": 3467
+   },
+   "street_km": {
+    "drive": 559.52941200244,
+    "street": 727.0689499711917,
+    "access": 881.0852656787096
+   },
+   "signals_mapped": 148
+  },
+  {
+   "town": "us_santa_fe",
+   "mask_km2": 24.537499999999998,
+   "segments": {
+    "drive": 2187,
+    "street": 2396,
+    "access": 3565
+   },
+   "directed_links": {
+    "drive": 4374,
+    "street": 4792,
+    "access": 7130
+   },
+   "blocks": {
+    "drive": 558,
+    "street": 602,
+    "access": 788
+   },
+   "street_km": {
+    "drive": 283.54616416180005,
+    "street": 295.10711270333314,
+    "access": 354.21237735424404
+   },
+   "signals_mapped": 145
+  },
+  {
+   "town": "us_topeka",
+   "mask_km2": 45.887499999999996,
+   "segments": {
+    "drive": 3918,
+    "street": 5883,
+    "access": 9419
+   },
+   "directed_links": {
+    "drive": 7836,
+    "street": 11766,
+    "access": 18838
+   },
+   "blocks": {
+    "drive": 1449,
+    "street": 2287,
+    "access": 3262
+   },
+   "street_km": {
+    "drive": 541.1279598045212,
+    "street": 678.7935137200351,
+    "access": 827.492855986307
+   },
+   "signals_mapped": 148
+  },
+  {
+   "town": "uy_salto",
+   "mask_km2": 25.5475,
+   "segments": {
+    "drive": 3112,
+    "street": 3198,
+    "access": 3395
+   },
+   "directed_links": {
+    "drive": 6224,
+    "street": 6396,
+    "access": 6790
+   },
+   "blocks": {
+    "drive": 1187,
+    "street": 1205,
+    "access": 1245
+   },
+   "street_km": {
+    "drive": 344.49110432797573,
+    "street": 347.8667271266795,
+    "access": 358.1620121443908
+   },
+   "signals_mapped": 90
+  }
+ ]
+}

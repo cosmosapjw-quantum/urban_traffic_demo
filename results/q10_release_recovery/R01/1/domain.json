@@ -1,0 +1,159 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "R01",
+  "title": "경로와 시계",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "2aa48f03eef554b93595c0a721df1fcee494e49d",
+  "upstream_receipts": {
+    "B01": {
+      "path": "results/q10_release_recovery/B01/1/witness.json",
+      "sha256": "0ce9c7c0732060e3a0a558c2a24e2c09eeae89ee475d1cdf5281e9303d935a80"
+    }
+  },
+  "domain_specification": {
+    "vehicle_class": {
+      "index": 0,
+      "name": "car",
+      "v_car_mps": 10.0,
+      "free_time_formula": "length_m / min(v_car, cell_speed_limit_mps)",
+      "unit": "s"
+    },
+    "trip_clock_separation": {
+      "pre_offer_wait_s": "max(0, offer - release) [excluded from road traversal cost]",
+      "road_traversal_cost_s": "max(0, exit - offer) [uncensored]; horizon_capped = max(0, min(exit, 86400) - offer) with explicit censored indicator (exit is NaN or exit > 86400)",
+      "post_exit_s": "max(0, complete - exit) [excluded from road traversal cost]",
+      "fixed_departure_time": "t0 = offer (fixed per trip; voluntary waiting at origin or intermediate cells is forbidden in baseline through)"
+    },
+    "bin_and_horizon_rules": {
+      "bin_interval": "[60*k, 60*(k+1)) for k in 0..=1439",
+      "pre_zero_clamp": "t_in < 0 -> bin 0",
+      "post_horizon_extension": "t_in >= 86400 -> bin 1439 (constant last-bin delay extension)",
+      "horizon_censoring": "Realized trips with non-finite exit or exit > 86400 are flagged as horizon-censored (lower-bound cost 86400 - offer) and never coerced to 0"
+    },
+    "closure_wait_semantics": {
+      "window_rule": "half-open [start_s, end_s) where capacity factor <= 0.0; factor > 0.0 is not a closure",
+      "entry_and_exit_application": "t_in = open(c, t); a = t_in + car_free[c] + delay(c, bin(t_in)); t_out = open(c, a)",
+      "arbitrary_overlap_rule": "exact fixed point over all windows on cell c (terminates in <= windows.len() steps, fixing Q09's 32-iteration truncation on >= 33 overlaps)"
+    },
+    "path_domains": {
+      "SimpleCell": "Cell sequence [c_0..c_k] with c_0 = first, c_k = last, (c_i, c_{i+1}) in allowed_turns, all c_i distinct (matches online simulator no-revisit remainder rule; includes k=0 when first == last).",
+      "Walk": "Cell sequence [c_0..c_k] with c_0 = first, c_k = last, (c_i, c_{i+1}) in allowed_turns, cell revisits permitted (distinct optimization problem; finite optimum when all car_free[c] >= delta > 0 and U < inf)."
+    },
+    "sim_vs_expost_alignment": {
+      "sim_sources": [
+        "crates/metroflow-rust/src/v1_qim_route.rs",
+        "crates/metroflow-rust/src/v1_qim_adaptive_route.rs",
+        "crates/metroflow-rust/src/v1_qim_road.rs"
+      ],
+      "expost_reference": "crates/metroflow-control/src/bin/metroflow-q09-route-service.rs",
+      "verified_alignment": "Same class 0 free times, same allowed_turns, same half-open entry/exit closure windows, same first/last cell indices; online simulator uses causal lagged snapshot costs (FIFO within refresh) while ex-post evaluator uses realized 60 s bin trajectory (may be non-FIFO)."
+    }
+  },
+  "empirical_audit": {
+    "network": {
+      "n_cells": 5432,
+      "n_turns": 11088,
+      "n_closure_windows": 2,
+      "v_car_mps": 10.0,
+      "min_car_free_s": 1.4500080360486338,
+      "max_car_free_s": 72.50845496826145,
+      "nonpositive_free_cells": 0
+    },
+    "arms": {
+      "fixed": {
+        "n_outward_cars": 28613,
+        "n_peak_exposed": 8433,
+        "n_delay_entries": 593593,
+        "same_start_end_count": 84,
+        "offer_lt_release_count": 0,
+        "exit_lt_offer_count": 0,
+        "complete_lt_exit_count": 0,
+        "pre_offer_wait_positive_count": 28613,
+        "post_exit_positive_count": 28613,
+        "horizon_censored_ge_86400_count": 0,
+        "dep_switched_count": 0,
+        "enroute_switched_count": 0
+      },
+      "spillback_enroute_off": {
+        "n_outward_cars": 28613,
+        "n_peak_exposed": 8433,
+        "n_delay_entries": 294781,
+        "same_start_end_count": 84,
+        "horizon_censored_ge_86400_count": 0,
+        "dep_switched_count": 13,
+        "enroute_switched_count": 0
+      },
+      "spillback_enroute_on": {
+        "n_outward_cars": 28613,
+        "n_peak_exposed": 8433,
+        "n_delay_entries": 294781,
+        "same_start_end_count": 84,
+        "horizon_censored_ge_86400_count": 0,
+        "dep_switched_count": 13,
+        "enroute_switched_count": 0
+      },
+      "uncontrolled_q08_enroute_on": {
+        "n_outward_cars": 28613,
+        "n_peak_exposed": 8433,
+        "n_delay_entries": 1377412,
+        "same_start_end_count": 84,
+        "horizon_censored_ge_86400_count": 24535,
+        "dep_switched_count": 11813,
+        "enroute_switched_count": 5389
+      }
+    },
+    "boundary_checks": {
+      "bin_neg_1s": 0,
+      "bin_0s": 0,
+      "bin_59_999s": 0,
+      "bin_60s": 1,
+      "bin_86399_999s": 1439,
+      "bin_86400s_post_horizon_extension": 1439,
+      "overlapping_35_closures_legacy_32_wait_s": 32.0,
+      "overlapping_35_closures_exact_wait_s": 35.0
+    }
+  },
+  "tools": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)"
+  },
+  "commands": [
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked -j3 -p metroflow-control --test q10_theory_suite",
+      "exit_code": 0
+    },
+    {
+      "cmd": "target/release/metroflow-q10-theory r01 $RAW_ROOT/q09_prod.3k0VVuDW",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "nonpositive_free_cells": {
+      "expected": 0,
+      "measured": 0,
+      "unit": "cells",
+      "tolerance": "exact"
+    },
+    "overlapping_35_closures_exact_wait_s": {
+      "expected": 35.0,
+      "measured": 35.0,
+      "unit": "s",
+      "tolerance": "exact"
+    },
+    "unit_tests_passed": {
+      "expected": 3,
+      "measured": 3,
+      "unit": "tests",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "Pass 35 strictly overlapping half-open windows [max(0, i-0.1), i+1.0) at t=0 to closure_wait_legacy_32 -> returns 32.0 instead of 35.0; pass [0,1,0] to replay_path under SimpleCell -> rejected while accepted under Walk.",
+  "diff_identifier": "R01-q10_theory-domain-spec-and-tests",
+  "resources": {
+    "test_and_audit_wall_s": 21.0
+  },
+  "residual_risks": [
+    "uncontrolled_q08_enroute_on has 24,535/28,613 horizon-censored trips (exit=NaN), so R04/C06 must track censored trips explicitly and never treat horizon-capped cost as uncensored arrival."
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "scope": "independent source, exact rational law, route and checkpoint invariant audit; not independent dynamics",
+  "positive_source_cohorts": 153036,
+  "calendar_legs": 918450,
+  "links": 1586,
+  "turns": 3314,
+  "routes": 304672,
+  "source_census": {
+    "source_car_q": 1152000000000000,
+    "source_bus_q": 480000000000000,
+    "source_noncar_q": 288000000000000,
+    "car_intrazonal_q": 7385802048000,
+    "car_supported_q": 1141918806528000,
+    "car_cohorts": 152184,
+    "car_no_route_q": 2695391424000,
+    "bus_supported_q": 3174051840000,
+    "bus_cohorts": 36,
+    "source_cargo_g": 1000000,
+    "cargo_supported_g": 998825,
+    "cargo_unassessed_g": 1175,
+    "cargo_unassessed_rows": 2,
+    "car_unassessed_q": 10081193472000,
+    "bus_unassessed_q": 476825948160000,
+    "noncar_unassessed_q": 288000000000000
+  },
+  "checkpoints": [
+    {
+      "name": "morning",
+      "step": 4,
+      "sha256": "bed5836de8bbd329bd0970747e9651707ddc99ff2cce3b086124cc20c7b0b1c5",
+      "tick": 921600,
+      "runs": 304672,
+      "owners": 152220,
+      "events": 113294,
+      "event_counts": {
+        "Dispatch": 24158,
+        "Arrive": 22067,
+        "Board": 24154,
+        "Alight": 22063,
+        "LegComplete": 20852
+      },
+      "ring_entries": 459940,
+      "rank": {
+        "delivered": 655920584832000,
+        "dispatched": 715697852928000,
+        "live": 59562191488000,
+        "pending": 215076608000,
+        "road_entered": 12421289403232000,
+        "road_exited": 12361727211744000
+      }
+    },
+    {
+      "name": "fine_morning",
+      "step": 2,
+      "sha256": "3c34cc60cd1ee1faf52ffe162062de61502a5b523173fbd9818b7fbf1b8ee771",
+      "tick": 921600,
+      "runs": 304672,
+      "owners": 152220,
+      "events": 113302,
+      "event_counts": {
+        "Dispatch": 24158,
+        "Arrive": 22068,
+        "Board": 24154,
+        "Alight": 22064,
+        "LegComplete": 20858
+      },
+      "ring_entries": 917458,
+      "rank": {
+        "delivered": 655941743552000,
+        "dispatched": 715697852928000,
+        "live": 59541032768000,
+        "pending": 215076608000,
+        "road_entered": 12422466893040000,
+        "road_exited": 12362925860272000
+      }
+    },
+    {
+      "name": "evening_resume",
+      "step": 4,
+      "sha256": "fa712b574998b8ee2ba650c7442f04e685a06ee65c5ba58b13aa08054c8b628b",
+      "tick": 2304000,
+      "runs": 304672,
+      "owners": 152220,
+      "events": 1523036,
+      "event_counts": {
+        "Dispatch": 304644,
+        "Arrive": 304644,
+        "Board": 304440,
+        "Alight": 304440,
+        "LegComplete": 304404,
+        "Load": 232,
+        "Deliver": 232
+      },
+      "ring_entries": 459940,
+      "rank": {
+        "delivered": 4576283038112000,
+        "dispatched": 4576283038112000,
+        "live": 0,
+        "pending": 0,
+        "road_entered": 84201862589536000,
+        "road_exited": 84201862589536000
+      }
+    }
+  ],
+  "original_canonical_recovery": true,
+  "original_new_ticks": 12
+}

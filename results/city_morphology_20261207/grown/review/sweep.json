@@ -1,0 +1,1727 @@
+{
+ "schema": "metroflow_grown_sweep_v1",
+ "population": 100000,
+ "size_m": 12000,
+ "styles": [
+  "compact",
+  "finegrain",
+  "estates",
+  "gridiron",
+  "mixed"
+ ],
+ "terrains": [
+  "flat",
+  "river",
+  "valley",
+  "coast",
+  "lake"
+ ],
+ "seeds": [
+  3,
+  11,
+  29,
+  47
+ ],
+ "generated": 92,
+ "refused": 8,
+ "failed_check_counts": {
+  "directed_links_within_10000": 73,
+  "sections_longer_than_25_m": 92
+ },
+ "note": "sections_longer_than_25_m and directed_links_within_10000 belong to the 2.5 s frozen-city lane; grown cities declare a 1.25 s step and the 40,000-link snapshot bound",
+ "rows": [
+  {
+   "style": "compact",
+   "terrain": "coast",
+   "seed": 3,
+   "status": "ok",
+   "identity": "ce7f9937c01a4d4e5e9d5334a7fd91103d13a2a19714e0bb6870ad0bac890edb",
+   "sections": 4276,
+   "blocks": 1211,
+   "bridges": 0,
+   "footprint_km2": 14.01842828961827,
+   "door_rounds": 1,
+   "wall_s": 0.914107097,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 475.9256454505441
+  },
+  {
+   "style": "compact",
+   "terrain": "coast",
+   "seed": 11,
+   "status": "ok",
+   "identity": "b9fd4545202441d5da7ac4811c9e4302d12e5c664135aeda14ab961f8f367ce4",
+   "sections": 4557,
+   "blocks": 1268,
+   "bridges": 0,
+   "footprint_km2": 16.29858024624994,
+   "door_rounds": 1,
+   "wall_s": 0.997530439,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 519.5613103525976
+  },
+  {
+   "style": "compact",
+   "terrain": "coast",
+   "seed": 29,
+   "status": "ok",
+   "identity": "a5e3daae18fdbf3f78205071fb9f3620589e6aecb966d83ffb1da61e8bce2d8e",
+   "sections": 4406,
+   "blocks": 1203,
+   "bridges": 1,
+   "footprint_km2": 14.60762271465528,
+   "door_rounds": 1,
+   "wall_s": 1.124278688,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 620.3795586773235
+  },
+  {
+   "style": "compact",
+   "terrain": "coast",
+   "seed": 47,
+   "status": "ok",
+   "identity": "ee94349f25dd83775d65decc581107592e89fb5bcb89cfe22609e8bd8687818f",
+   "sections": 4917,
+   "blocks": 1439,
+   "bridges": 1,
+   "footprint_km2": 16.732973175971324,
+   "door_rounds": 1,
+   "wall_s": 1.1181188579999999,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 679.9937626887684
+  },
+  {
+   "style": "compact",
+   "terrain": "flat",
+   "seed": 3,
+   "status": "ok",
+   "identity": "6d9e3db60d73ecbbee40b3d20ee5f107972c6e5212fd7e0b4f8c72b9ca3d3ba1",
+   "sections": 4360,
+   "blocks": 1189,
+   "bridges": 0,
+   "footprint_km2": 13.665123768765573,
+   "door_rounds": 1,
+   "wall_s": 0.823526807,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 578.6438007792993
+  },
+  {
+   "style": "compact",
+   "terrain": "flat",
+   "seed": 11,
+   "status": "ok",
+   "identity": "50178df040fe6b62a9fd76cfb83a30c76c640980a2f1d645cf2f72a10804ae32",
+   "sections": 4954,
+   "blocks": 1301,
+   "bridges": 0,
+   "footprint_km2": 17.816686496281367,
+   "door_rounds": 1,
+   "wall_s": 0.841778782,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 569.1659323711225
+  },
+  {
+   "style": "compact",
+   "terrain": "flat",
+   "seed": 29,
+   "status": "ok",
+   "identity": "c6ea447572de088ba4af205166e2ee4be1e9e95cd7a26e65d065896ecf1edf13",
+   "sections": 4409,
+   "blocks": 1244,
+   "bridges": 0,
+   "footprint_km2": 13.193226129650366,
+   "door_rounds": 1,
+   "wall_s": 0.843545958,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 589.473037513522
+  },
+  {
+   "style": "compact",
+   "terrain": "flat",
+   "seed": 47,
+   "status": "ok",
+   "identity": "4339e551d3d7e93cbe2720abbc0e4016313675567ba70387cb864788d27adae2",
+   "sections": 4341,
+   "blocks": 1204,
+   "bridges": 0,
+   "footprint_km2": 14.645643269665475,
+   "door_rounds": 1,
+   "wall_s": 0.803767807,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 793.4654934902419
+  },
+  {
+   "style": "compact",
+   "terrain": "lake",
+   "seed": 3,
+   "status": "ok",
+   "identity": "97a119bac4e8108dcee491c6d554ee8005cdbb52b2dd29c5af6b7e400fe659e7",
+   "sections": 4771,
+   "blocks": 1315,
+   "bridges": 0,
+   "footprint_km2": 14.933359136396552,
+   "door_rounds": 1,
+   "wall_s": 1.344959857,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 624.9328818813735
+  },
+  {
+   "style": "compact",
+   "terrain": "lake",
+   "seed": 11,
+   "status": "ok",
+   "identity": "5c0b0c2a364b9c71601f5471be0455110bc922394cbf9f62a4d043eaa0bf0368",
+   "sections": 4071,
+   "blocks": 1174,
+   "bridges": 1,
+   "footprint_km2": 14.132789949517802,
+   "door_rounds": 1,
+   "wall_s": 0.863182694,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 495.4555386654325
+  },
+  {
+   "style": "compact",
+   "terrain": "lake",
+   "seed": 29,
+   "status": "ok",
+   "identity": "eaa14a9864e7a328c55b89347734fa973ee39969b14ce2b34a0adc5b9aab4e02",
+   "sections": 4175,
+   "blocks": 1145,
+   "bridges": 0,
+   "footprint_km2": 13.77833137607202,
+   "door_rounds": 1,
+   "wall_s": 0.758428454,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 760.1472694619653
+  },
+  {
+   "style": "compact",
+   "terrain": "lake",
+   "seed": 47,
+   "status": "ok",
+   "identity": "6043ffb8a3e5c2d9543cff88f8c5facb4acededae485ad7bccca9aedc6482659",
+   "sections": 5075,
+   "blocks": 1231,
+   "bridges": 0,
+   "footprint_km2": 18.702721541080777,
+   "door_rounds": 1,
+   "wall_s": 0.824488843,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 618.0326046707255
+  },
+  {
+   "style": "compact",
+   "terrain": "river",
+   "seed": 3,
+   "status": "ok",
+   "identity": "f287bf17322b2072215512d0bca9482c7146618728db5554fee605141fd53cf3",
+   "sections": 2923,
+   "blocks": 707,
+   "bridges": 3,
+   "footprint_km2": 11.531594204974796,
+   "door_rounds": 1,
+   "wall_s": 1.490122425,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 640.6127682380436
+  },
+  {
+   "style": "compact",
+   "terrain": "river",
+   "seed": 11,
+   "status": "ok",
+   "identity": "933845ebbf0d81f3830f0017c2a6dc125305a6168d2f2657100ab14612e9d58a",
+   "sections": 4318,
+   "blocks": 1119,
+   "bridges": 6,
+   "footprint_km2": 14.902141542134512,
+   "door_rounds": 1,
+   "wall_s": 1.783955305,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 631.9826310780297
+  },
+  {
+   "style": "compact",
+   "terrain": "river",
+   "seed": 29,
+   "status": "ok",
+   "identity": "f6bd05c9c07d65d1a5877ad2a2d33fe6fcb899b07a3a84792664cab1aa1dbee8",
+   "sections": 4802,
+   "blocks": 1313,
+   "bridges": 3,
+   "footprint_km2": 15.948101178393465,
+   "door_rounds": 1,
+   "wall_s": 1.878595759,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 570.1543677954342
+  },
+  {
+   "style": "compact",
+   "terrain": "river",
+   "seed": 47,
+   "status": "ok",
+   "identity": "4896b7f3b86239ae3433e4629aa55469580fa1027bbab1518c52282a2412fe42",
+   "sections": 3659,
+   "blocks": 998,
+   "bridges": 3,
+   "footprint_km2": 11.60785341562133,
+   "door_rounds": 1,
+   "wall_s": 1.693692773,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 522.3682199661296
+  },
+  {
+   "style": "compact",
+   "terrain": "valley",
+   "seed": 3,
+   "status": "ok",
+   "identity": "2b8c8abd9128a96e507754e99273d304c8d13c4bfd252d94847ffee0dc8e5fa5",
+   "sections": 5408,
+   "blocks": 1536,
+   "bridges": 6,
+   "footprint_km2": 21.06388059096126,
+   "door_rounds": 1,
+   "wall_s": 1.945941117,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 576.1794035442036
+  },
+  {
+   "style": "compact",
+   "terrain": "valley",
+   "seed": 11,
+   "status": "ok",
+   "identity": "79d7f851cf5d5d8e89c0334dad3a9bb52414965e250b57dffdaf614b180e55d9",
+   "sections": 5228,
+   "blocks": 1434,
+   "bridges": 2,
+   "footprint_km2": 18.171714907180867,
+   "door_rounds": 1,
+   "wall_s": 1.885172764,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 712.3545692267135
+  },
+  {
+   "style": "compact",
+   "terrain": "valley",
+   "seed": 29,
+   "status": "ok",
+   "identity": "da78a2850dc7b60aeb1de9336733b879fe342dc2b0f316a23f70c1854129b7d1",
+   "sections": 5262,
+   "blocks": 1432,
+   "bridges": 5,
+   "footprint_km2": 16.764488898846945,
+   "door_rounds": 1,
+   "wall_s": 1.898689149,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 668.2956038524576
+  },
+  {
+   "style": "compact",
+   "terrain": "valley",
+   "seed": 47,
+   "status": "ok",
+   "identity": "37f849571298fbf22560da9ac2fba372f564ca1c516208ece073f4674c2b0ebd",
+   "sections": 4727,
+   "blocks": 1354,
+   "bridges": 2,
+   "footprint_km2": 14.84128359842901,
+   "door_rounds": 1,
+   "wall_s": 2.032010477,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 612.7896169240722
+  },
+  {
+   "style": "estates",
+   "terrain": "coast",
+   "seed": 3,
+   "status": "ok",
+   "identity": "4ade43b3854f7941dfc9744dd47f288a8e0512d0fca5c93d59966b4e01ebb25f",
+   "sections": 8945,
+   "blocks": 1081,
+   "bridges": 0,
+   "footprint_km2": 34.368202815819906,
+   "door_rounds": 1,
+   "wall_s": 1.915497442,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 758.2421881506561
+  },
+  {
+   "style": "estates",
+   "terrain": "coast",
+   "seed": 11,
+   "status": "ok",
+   "identity": "94df64a074c2a3742f10a4170dedc0760bcca992cd6d91519730b63ded76cb5c",
+   "sections": 6808,
+   "blocks": 1038,
+   "bridges": 0,
+   "footprint_km2": 28.10052019002475,
+   "door_rounds": 1,
+   "wall_s": 1.418245025,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 764.2969599386672
+  },
+  {
+   "style": "estates",
+   "terrain": "coast",
+   "seed": 29,
+   "status": "ok",
+   "identity": "e1b24b7cbda22abb844b1d6e5d6277b6b09bf732d0eefdc2054057605bbb3344",
+   "sections": 8928,
+   "blocks": 1065,
+   "bridges": 0,
+   "footprint_km2": 33.718776853874026,
+   "door_rounds": 1,
+   "wall_s": 1.821510778,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 760.5174538900975
+  },
+  {
+   "style": "estates",
+   "terrain": "coast",
+   "seed": 47,
+   "status": "ok",
+   "identity": "91a53ed7fac8e70d1daedf99c689414874228670d394a9004ecf84cc54df71a6",
+   "sections": 8308,
+   "blocks": 1055,
+   "bridges": 0,
+   "footprint_km2": 29.057697547233797,
+   "door_rounds": 1,
+   "wall_s": 1.554839516,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 687.3110281555331
+  },
+  {
+   "style": "estates",
+   "terrain": "flat",
+   "seed": 3,
+   "status": "FAIL",
+   "error": "Error: CoreError { kind: Value, message: \"grown city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 1005 m)\" }"
+  },
+  {
+   "style": "estates",
+   "terrain": "flat",
+   "seed": 11,
+   "status": "ok",
+   "identity": "b76beeb594ba4e9248f9cfd74c82ec79e9c7fb9e94e66e41eacbc6e8fc62f44f",
+   "sections": 8887,
+   "blocks": 1093,
+   "bridges": 0,
+   "footprint_km2": 33.69783693057786,
+   "door_rounds": 1,
+   "wall_s": 1.984149537,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 705.1470016119598
+  },
+  {
+   "style": "estates",
+   "terrain": "flat",
+   "seed": 29,
+   "status": "ok",
+   "identity": "fd62e29adafd1a182dcf876a6af0714084d8bb0392f7ab77e95f0b277af9f697",
+   "sections": 10598,
+   "blocks": 1355,
+   "bridges": 0,
+   "footprint_km2": 34.467912809927945,
+   "door_rounds": 1,
+   "wall_s": 2.065919758,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 719.2720514305537
+  },
+  {
+   "style": "estates",
+   "terrain": "flat",
+   "seed": 47,
+   "status": "FAIL",
+   "error": "Error: CoreError { kind: Value, message: \"grown city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 871 m)\" }"
+  },
+  {
+   "style": "estates",
+   "terrain": "lake",
+   "seed": 3,
+   "status": "ok",
+   "identity": "045b17552ec0143975df78d63e422f334d81f1788206b560b9693ef0a52ed38f",
+   "sections": 8912,
+   "blocks": 956,
+   "bridges": 0,
+   "footprint_km2": 32.24089254159822,
+   "door_rounds": 1,
+   "wall_s": 1.850654193,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 658.4822762471141
+  },
+  {
+   "style": "estates",
+   "terrain": "lake",
+   "seed": 11,
+   "status": "ok",
+   "identity": "abc0aca1f100a0876563cf54bd8beb9e61fba1586dbd50ae284d1f097ac00feb",
+   "sections": 9852,
+   "blocks": 1151,
+   "bridges": 0,
+   "footprint_km2": 36.39537340628385,
+   "door_rounds": 1,
+   "wall_s": 1.838711021,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 680.7298051313146
+  },
+  {
+   "style": "estates",
+   "terrain": "lake",
+   "seed": 29,
+   "status": "ok",
+   "identity": "07d8c9ac0d29a8591ca9ab2414a736137a80257827a7565d4ee9c8a7b45a92e2",
+   "sections": 7714,
+   "blocks": 1002,
+   "bridges": 0,
+   "footprint_km2": 23.66497438331926,
+   "door_rounds": 1,
+   "wall_s": 1.7200808109999999,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 662.4502110244978
+  },
+  {
+   "style": "estates",
+   "terrain": "lake",
+   "seed": 47,
+   "status": "ok",
+   "identity": "251f338931aad8d7b1d466944e46dc2b1288826fe9b70c91b8033f14e475c2f4",
+   "sections": 9606,
+   "blocks": 1195,
+   "bridges": 0,
+   "footprint_km2": 32.196149378163774,
+   "door_rounds": 1,
+   "wall_s": 1.9886144030000001,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 783.2849992786358
+  },
+  {
+   "style": "estates",
+   "terrain": "river",
+   "seed": 3,
+   "status": "FAIL",
+   "error": "Error: CoreError { kind: Value, message: \"grown city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 926 m)\" }"
+  },
+  {
+   "style": "estates",
+   "terrain": "river",
+   "seed": 11,
+   "status": "ok",
+   "identity": "b68397d03675b6273ba99d1281919259aa0c74bb5241e089c1aca64418aa4c57",
+   "sections": 8461,
+   "blocks": 1058,
+   "bridges": 2,
+   "footprint_km2": 29.627574981874293,
+   "door_rounds": 1,
+   "wall_s": 2.613838975,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 792.631838326531
+  },
+  {
+   "style": "estates",
+   "terrain": "river",
+   "seed": 29,
+   "status": "ok",
+   "identity": "d862d3cb743cd87183588d4e5311eae29dab908d12edcf2c05bb34cd2d498106",
+   "sections": 7854,
+   "blocks": 1005,
+   "bridges": 5,
+   "footprint_km2": 29.63879474896036,
+   "door_rounds": 1,
+   "wall_s": 2.4932873620000002,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 715.5851290299782
+  },
+  {
+   "style": "estates",
+   "terrain": "river",
+   "seed": 47,
+   "status": "ok",
+   "identity": "905e21ff1aa483107e00aefb1c85ed2e5afda0a3e0b68acbffaf397735d40c31",
+   "sections": 8974,
+   "blocks": 1114,
+   "bridges": 3,
+   "footprint_km2": 29.449462277814902,
+   "door_rounds": 1,
+   "wall_s": 2.754667007,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 620.872102881061
+  },
+  {
+   "style": "estates",
+   "terrain": "valley",
+   "seed": 3,
+   "status": "ok",
+   "identity": "dc87bb7c7bb0b4d00a99c1d84b8a25f51279c2ca98d98849e022f23d59971970",
+   "sections": 8250,
+   "blocks": 1040,
+   "bridges": 5,
+   "footprint_km2": 30.800423917806754,
+   "door_rounds": 1,
+   "wall_s": 2.235523163,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 691.9589568507412
+  },
+  {
+   "style": "estates",
+   "terrain": "valley",
+   "seed": 11,
+   "status": "ok",
+   "identity": "449639100d46288e884dc6e42276057b7d40144bc91538c19f50503d4c40945c",
+   "sections": 9151,
+   "blocks": 1132,
+   "bridges": 6,
+   "footprint_km2": 32.36025327590175,
+   "door_rounds": 1,
+   "wall_s": 2.337288445,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 743.9626938906695
+  },
+  {
+   "style": "estates",
+   "terrain": "valley",
+   "seed": 29,
+   "status": "FAIL",
+   "error": "Error: CoreError { kind: Value, message: \"insufficient developable capacity inside the domain: housing 116895 of 133334, jobs 61603 of 53334 over 981 connected faces; all 1387 developable faces hold housing 157644 and jobs 80011\" }"
+  },
+  {
+   "style": "estates",
+   "terrain": "valley",
+   "seed": 47,
+   "status": "FAIL",
+   "error": "Error: CoreError { kind: Value, message: \"insufficient developable capacity inside the domain: housing 119666 of 133334, jobs 60754 of 53334 over 884 connected faces; all 1047 developable faces hold housing 142705 and jobs 63019\" }"
+  },
+  {
+   "style": "finegrain",
+   "terrain": "coast",
+   "seed": 3,
+   "status": "ok",
+   "identity": "95a8d8c9ff9286b458114ceeb6bf0749bb784e7e5ab62d82a1cf352ab93b61fe",
+   "sections": 8478,
+   "blocks": 1919,
+   "bridges": 0,
+   "footprint_km2": 24.64994433330215,
+   "door_rounds": 1,
+   "wall_s": 1.607783441,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 674.9311788611138
+  },
+  {
+   "style": "finegrain",
+   "terrain": "coast",
+   "seed": 11,
+   "status": "ok",
+   "identity": "11300c0c8a6dc6ff8eddd3cd7cc5c72d89b1ae3800d34f66a88acb870f8e0d7d",
+   "sections": 8064,
+   "blocks": 1741,
+   "bridges": 0,
+   "footprint_km2": 22.94553231172049,
+   "door_rounds": 1,
+   "wall_s": 1.6064773959999998,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 736.6967565437993
+  },
+  {
+   "style": "finegrain",
+   "terrain": "coast",
+   "seed": 29,
+   "status": "ok",
+   "identity": "522323728140fad6578015cde13a40f3ff70b9744f9c56be12e1caa8a839f9a3",
+   "sections": 8839,
+   "blocks": 1915,
+   "bridges": 0,
+   "footprint_km2": 22.333490296032338,
+   "door_rounds": 1,
+   "wall_s": 1.7084390520000001,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 717.8076962332402
+  },
+  {
+   "style": "finegrain",
+   "terrain": "coast",
+   "seed": 47,
+   "status": "ok",
+   "identity": "54b894b46bded3aac0c8dab2cacdf3bf6ebc94a2fe3f48d57c426f204ba0fb20",
+   "sections": 8959,
+   "blocks": 2085,
+   "bridges": 1,
+   "footprint_km2": 23.46718794084205,
+   "door_rounds": 1,
+   "wall_s": 1.701792339,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 538.7734072736574
+  },
+  {
+   "style": "finegrain",
+   "terrain": "flat",
+   "seed": 3,
+   "status": "ok",
+   "identity": "e312bd0f8d4e20a947630f469278a539d881264754b5ec74e4bcb8e95049749f",
+   "sections": 9132,
+   "blocks": 1979,
+   "bridges": 0,
+   "footprint_km2": 25.40022877452722,
+   "door_rounds": 1,
+   "wall_s": 1.92100919,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 769.0990686782754
+  },
+  {
+   "style": "finegrain",
+   "terrain": "flat",
+   "seed": 11,
+   "status": "ok",
+   "identity": "468a4ca2e6cc006a65081e1cd3947be60f2f84d54c03159934c813eee33c6bcc",
+   "sections": 7134,
+   "blocks": 1620,
+   "bridges": 0,
+   "footprint_km2": 19.10494241184437,
+   "door_rounds": 1,
+   "wall_s": 1.678539223,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 545.4547134555813
+  },
+  {
+   "style": "finegrain",
+   "terrain": "flat",
+   "seed": 29,
+   "status": "ok",
+   "identity": "0f088b879651512e8781b54e3efa72bd771482bed2f06de0db0bf202a847029a",
+   "sections": 7553,
+   "blocks": 1793,
+   "bridges": 0,
+   "footprint_km2": 18.598859780443938,
+   "door_rounds": 1,
+   "wall_s": 1.8236111670000001,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 613.0403618896354
+  },
+  {
+   "style": "finegrain",
+   "terrain": "flat",
+   "seed": 47,
+   "status": "ok",
+   "identity": "b895b36e02290f68858213fc2ad7270e333686f2fd6016b2f90f9256f2b457b6",
+   "sections": 7993,
+   "blocks": 1786,
+   "bridges": 0,
+   "footprint_km2": 20.52472715606714,
+   "door_rounds": 1,
+   "wall_s": 1.782534439,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 590.775951629514
+  },
+  {
+   "style": "finegrain",
+   "terrain": "lake",
+   "seed": 3,
+   "status": "ok",
+   "identity": "d68f6f8fca742a39ff3d7f020d509b6ce5b0aa6cf46217fe543899b5eb7e1273",
+   "sections": 8344,
+   "blocks": 1877,
+   "bridges": 0,
+   "footprint_km2": 25.12369604249497,
+   "door_rounds": 1,
+   "wall_s": 1.553234261,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 721.8821379440037
+  },
+  {
+   "style": "finegrain",
+   "terrain": "lake",
+   "seed": 11,
+   "status": "ok",
+   "identity": "18f7c791f449a0631de94826a91827c9726866b34c6c744aeef0d8352f43c48c",
+   "sections": 8716,
+   "blocks": 1848,
+   "bridges": 0,
+   "footprint_km2": 25.262011085103723,
+   "door_rounds": 1,
+   "wall_s": 1.705914562,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 620.6927809389489
+  },
+  {
+   "style": "finegrain",
+   "terrain": "lake",
+   "seed": 29,
+   "status": "ok",
+   "identity": "cc4a97cda205755a9e4a9afc0061bfb9bc595d10562879cc08f20ec5ab860380",
+   "sections": 8522,
+   "blocks": 1886,
+   "bridges": 0,
+   "footprint_km2": 25.46936220766198,
+   "door_rounds": 1,
+   "wall_s": 1.705002102,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 768.2623747707867
+  },
+  {
+   "style": "finegrain",
+   "terrain": "lake",
+   "seed": 47,
+   "status": "ok",
+   "identity": "0756c589e0aefa5762fadae11ff854eadf8ea25fdb5c6b020dc5ebcdfc1df5af",
+   "sections": 8332,
+   "blocks": 1800,
+   "bridges": 0,
+   "footprint_km2": 23.617345315908167,
+   "door_rounds": 1,
+   "wall_s": 1.583318475,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 630.0884787205949
+  },
+  {
+   "style": "finegrain",
+   "terrain": "river",
+   "seed": 3,
+   "status": "ok",
+   "identity": "3fe86a615ccb27d63b2f2503f680bc39d0dd284ea57749c45bd62787c8285a20",
+   "sections": 8501,
+   "blocks": 1756,
+   "bridges": 2,
+   "footprint_km2": 23.86593247410562,
+   "door_rounds": 1,
+   "wall_s": 2.764978095,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 689.5311881267583
+  },
+  {
+   "style": "finegrain",
+   "terrain": "river",
+   "seed": 11,
+   "status": "ok",
+   "identity": "4030431e120106a197bf3b3416da4663d8f59c2c68a8fa772a31cec1b55db672",
+   "sections": 9520,
+   "blocks": 2037,
+   "bridges": 4,
+   "footprint_km2": 25.123745919324012,
+   "door_rounds": 1,
+   "wall_s": 2.992485352,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 678.9648929428388
+  },
+  {
+   "style": "finegrain",
+   "terrain": "river",
+   "seed": 29,
+   "status": "ok",
+   "identity": "2366e5a4515caab71ebe79b9da0341816aed89e6cc4c7e56ee31683e410880b4",
+   "sections": 9104,
+   "blocks": 1854,
+   "bridges": 3,
+   "footprint_km2": 25.724974627980426,
+   "door_rounds": 1,
+   "wall_s": 2.8019775,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 577.8524919867789
+  },
+  {
+   "style": "finegrain",
+   "terrain": "river",
+   "seed": 47,
+   "status": "ok",
+   "identity": "a1ce4ef9b7d7473cc0fbfd82c47070de6d783307d7b474f8821b2290f163ff4c",
+   "sections": 8990,
+   "blocks": 1937,
+   "bridges": 3,
+   "footprint_km2": 23.11422864466428,
+   "door_rounds": 1,
+   "wall_s": 2.915701152,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 575.4144359290752
+  },
+  {
+   "style": "finegrain",
+   "terrain": "valley",
+   "seed": 3,
+   "status": "ok",
+   "identity": "fcc7865d1a051961974d146cb3e9a30397c3b0bddc9864bede1d097571f9ac94",
+   "sections": 8133,
+   "blocks": 1669,
+   "bridges": 4,
+   "footprint_km2": 20.82151112643448,
+   "door_rounds": 1,
+   "wall_s": 2.623926258,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 670.9960968602354
+  },
+  {
+   "style": "finegrain",
+   "terrain": "valley",
+   "seed": 11,
+   "status": "ok",
+   "identity": "fde1bf01db83b387fad5cc3a39334eaa62b048a9c9fbd530b62e9fcc01fc9f5a",
+   "sections": 8021,
+   "blocks": 1779,
+   "bridges": 3,
+   "footprint_km2": 22.881693530555435,
+   "door_rounds": 1,
+   "wall_s": 2.453858941,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 782.5995238586111
+  },
+  {
+   "style": "finegrain",
+   "terrain": "valley",
+   "seed": 29,
+   "status": "ok",
+   "identity": "88267b0004e0a1892464c51f130f702563ab4a575543cb1d536082d9aa39f12a",
+   "sections": 7129,
+   "blocks": 1550,
+   "bridges": 4,
+   "footprint_km2": 19.846232046881244,
+   "door_rounds": 1,
+   "wall_s": 2.412314679,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 766.193797943175
+  },
+  {
+   "style": "finegrain",
+   "terrain": "valley",
+   "seed": 47,
+   "status": "ok",
+   "identity": "486b7b283ae977085f96810e69e6d3c6b63df9b6bb3c10c2350a6e4421ba6c00",
+   "sections": 7507,
+   "blocks": 1743,
+   "bridges": 4,
+   "footprint_km2": 18.27330857089399,
+   "door_rounds": 1,
+   "wall_s": 2.5849781480000003,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 699.9170953696291
+  },
+  {
+   "style": "gridiron",
+   "terrain": "coast",
+   "seed": 3,
+   "status": "ok",
+   "identity": "c8b232642089c11ea5742312d8f43e727871202e256f612b04c3076060c06bbf",
+   "sections": 8067,
+   "blocks": 1957,
+   "bridges": 0,
+   "footprint_km2": 46.265021795217216,
+   "door_rounds": 1,
+   "wall_s": 1.295985342,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 741.937112684858
+  },
+  {
+   "style": "gridiron",
+   "terrain": "coast",
+   "seed": 11,
+   "status": "ok",
+   "identity": "c19f2d41ed4fe9108863f62edcfe6162e1bd59f3573f8597fd359ce3ecad2c19",
+   "sections": 6546,
+   "blocks": 1575,
+   "bridges": 0,
+   "footprint_km2": 37.17648518458511,
+   "door_rounds": 1,
+   "wall_s": 0.982361864,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 649.1963602240518
+  },
+  {
+   "style": "gridiron",
+   "terrain": "coast",
+   "seed": 29,
+   "status": "ok",
+   "identity": "c19859efb6f767dad0cbf2ffe5f814a6a152711d10dc30e6f86d29e04a442b91",
+   "sections": 7235,
+   "blocks": 1730,
+   "bridges": 0,
+   "footprint_km2": 40.3063364600944,
+   "door_rounds": 1,
+   "wall_s": 1.088397966,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 726.7672238076835
+  },
+  {
+   "style": "gridiron",
+   "terrain": "coast",
+   "seed": 47,
+   "status": "ok",
+   "identity": "c5d6e037e6c5968ec6127ef62d3fea47d87b6ec5d33493b8c6ea9d39fa9d94db",
+   "sections": 6634,
+   "blocks": 1740,
+   "bridges": 0,
+   "footprint_km2": 40.18747019693498,
+   "door_rounds": 1,
+   "wall_s": 1.059997897,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 651.413679848331
+  },
+  {
+   "style": "gridiron",
+   "terrain": "flat",
+   "seed": 3,
+   "status": "ok",
+   "identity": "4c11e1a6b8140aaa5d17086efff7b42f57eb4099cf98f7d87cd47084f7b09460",
+   "sections": 6193,
+   "blocks": 1562,
+   "bridges": 0,
+   "footprint_km2": 31.876634833020127,
+   "door_rounds": 1,
+   "wall_s": 1.091527891,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 710.4567932215684
+  },
+  {
+   "style": "gridiron",
+   "terrain": "flat",
+   "seed": 11,
+   "status": "ok",
+   "identity": "d4d9422012ab1f779eef26e3b06e13ca0a3b029a8f32c9428549cd575c257277",
+   "sections": 8446,
+   "blocks": 1972,
+   "bridges": 0,
+   "footprint_km2": 47.31049676197709,
+   "door_rounds": 1,
+   "wall_s": 1.346991547,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 744.0344522221735
+  },
+  {
+   "style": "gridiron",
+   "terrain": "flat",
+   "seed": 29,
+   "status": "ok",
+   "identity": "43db3e7512215c34c5e22e6dc1a85a414e10881f7d369302f6f3a9f85a7ec983",
+   "sections": 7031,
+   "blocks": 1750,
+   "bridges": 0,
+   "footprint_km2": 39.07070173084031,
+   "door_rounds": 1,
+   "wall_s": 1.2112396,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 792.0032726102937
+  },
+  {
+   "style": "gridiron",
+   "terrain": "flat",
+   "seed": 47,
+   "status": "ok",
+   "identity": "8867c3bf3c254f6ddd916f57a630dc2237708bf4b034cd0379c2d6acb40dcd8a",
+   "sections": 5500,
+   "blocks": 1504,
+   "bridges": 0,
+   "footprint_km2": 30.126125588525884,
+   "door_rounds": 1,
+   "wall_s": 0.996789285,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 638.132620055046
+  },
+  {
+   "style": "gridiron",
+   "terrain": "lake",
+   "seed": 3,
+   "status": "ok",
+   "identity": "563ad1d9a1a29f156c110946ec24e896210840024766a9424a949c2b543ec7fd",
+   "sections": 6735,
+   "blocks": 1661,
+   "bridges": 0,
+   "footprint_km2": 39.28145059303617,
+   "door_rounds": 1,
+   "wall_s": 1.053259684,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 585.7543510873991
+  },
+  {
+   "style": "gridiron",
+   "terrain": "lake",
+   "seed": 11,
+   "status": "ok",
+   "identity": "6e679c483d410c3e23aff1cce20b17f70249897064ec0df030d81064dbbe75b9",
+   "sections": 6916,
+   "blocks": 1707,
+   "bridges": 0,
+   "footprint_km2": 38.52104050288449,
+   "door_rounds": 1,
+   "wall_s": 1.123561035,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 745.0366772230491
+  },
+  {
+   "style": "gridiron",
+   "terrain": "lake",
+   "seed": 29,
+   "status": "ok",
+   "identity": "7eb623a082ef9ee9c1a25a9a44c9cb1fd2c2e1de2338226aa69f08c46e242622",
+   "sections": 8368,
+   "blocks": 1974,
+   "bridges": 0,
+   "footprint_km2": 48.582573480403475,
+   "door_rounds": 1,
+   "wall_s": 1.103155665,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 688.9017577162831
+  },
+  {
+   "style": "gridiron",
+   "terrain": "lake",
+   "seed": 47,
+   "status": "ok",
+   "identity": "1219f0f1a268f1d030961d1956eed1476435323cf23aad5c656b0b9339b4b606",
+   "sections": 7364,
+   "blocks": 1811,
+   "bridges": 1,
+   "footprint_km2": 40.66974980435991,
+   "door_rounds": 1,
+   "wall_s": 1.244422936,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 657.2683029907415
+  },
+  {
+   "style": "gridiron",
+   "terrain": "river",
+   "seed": 3,
+   "status": "ok",
+   "identity": "40d35809161079585f56ec09dbcdc2ce224c7622743cf3b737ddffbe2980754d",
+   "sections": 7969,
+   "blocks": 1985,
+   "bridges": 7,
+   "footprint_km2": 48.01458742073674,
+   "door_rounds": 1,
+   "wall_s": 1.930740363,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 777.4162249158592
+  },
+  {
+   "style": "gridiron",
+   "terrain": "river",
+   "seed": 11,
+   "status": "ok",
+   "identity": "b11c6b321ae6dec7bb249ebf10006a1067ebf7c25fb3f43c9fffb157a52e4660",
+   "sections": 7889,
+   "blocks": 1895,
+   "bridges": 8,
+   "footprint_km2": 43.26120868365441,
+   "door_rounds": 1,
+   "wall_s": 1.852241169,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 674.2880365091565
+  },
+  {
+   "style": "gridiron",
+   "terrain": "river",
+   "seed": 29,
+   "status": "ok",
+   "identity": "aabe3b9e42b18fd7c162b91de58e8d9df1c1b5e877188f97631e8e520b31a2fe",
+   "sections": 7170,
+   "blocks": 1851,
+   "bridges": 5,
+   "footprint_km2": 43.72074001575224,
+   "door_rounds": 1,
+   "wall_s": 1.830523852,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 766.0911574086324
+  },
+  {
+   "style": "gridiron",
+   "terrain": "river",
+   "seed": 47,
+   "status": "ok",
+   "identity": "f77bbac5f65fb82ec0e5e1037d1c1ac22f82b0eecd17199a12e033374f3b2d47",
+   "sections": 5690,
+   "blocks": 1446,
+   "bridges": 9,
+   "footprint_km2": 30.052071191675953,
+   "door_rounds": 1,
+   "wall_s": 1.778975687,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 686.6252376794841
+  },
+  {
+   "style": "gridiron",
+   "terrain": "valley",
+   "seed": 3,
+   "status": "FAIL",
+   "error": "Error: CoreError { kind: Value, message: \"insufficient developable capacity inside the domain: housing 130828 of 133334, jobs 117624 of 53334 over 1848 connected faces; all 1858 developable faces hold housing 130928 and jobs 117624\" }"
+  },
+  {
+   "style": "gridiron",
+   "terrain": "valley",
+   "seed": 11,
+   "status": "ok",
+   "identity": "d876c5ace2963969abbf11cf5fb59b056ce0c508d629c3c2fe59ef05b123daa9",
+   "sections": 5950,
+   "blocks": 1567,
+   "bridges": 8,
+   "footprint_km2": 35.05948005096797,
+   "door_rounds": 1,
+   "wall_s": 1.617071895,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 598.7858203984148
+  },
+  {
+   "style": "gridiron",
+   "terrain": "valley",
+   "seed": 29,
+   "status": "ok",
+   "identity": "70ae4c9b026cfbd533c001f0dee4fc62864bc5d7a0f4370e0498cdf71446e462",
+   "sections": 6236,
+   "blocks": 1596,
+   "bridges": 6,
+   "footprint_km2": 35.20093870934974,
+   "door_rounds": 1,
+   "wall_s": 1.7133324239999999,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 722.7391529649067
+  },
+  {
+   "style": "gridiron",
+   "terrain": "valley",
+   "seed": 47,
+   "status": "ok",
+   "identity": "ce28cd0bf776a7c05ca27d7aac2117e3ce68beb5b4cd3d202cc05afe6651680d",
+   "sections": 7099,
+   "blocks": 1777,
+   "bridges": 9,
+   "footprint_km2": 41.61591744685223,
+   "door_rounds": 1,
+   "wall_s": 1.841680368,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 674.5304400132839
+  },
+  {
+   "style": "mixed",
+   "terrain": "coast",
+   "seed": 3,
+   "status": "FAIL",
+   "error": "Error: CoreError { kind: Value, message: \"grown city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 939 m)\" }"
+  },
+  {
+   "style": "mixed",
+   "terrain": "coast",
+   "seed": 11,
+   "status": "ok",
+   "identity": "e00a292fd240711b46171250a2e20929c253251ef7b63ed69caed54fea59406e",
+   "sections": 6316,
+   "blocks": 1187,
+   "bridges": 0,
+   "footprint_km2": 24.502566593714484,
+   "door_rounds": 1,
+   "wall_s": 1.280741374,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 745.3295890269848
+  },
+  {
+   "style": "mixed",
+   "terrain": "coast",
+   "seed": 29,
+   "status": "ok",
+   "identity": "b0c0ada14c92b3e9c46c8afa97284f9f0283e821a0b91700427c8a3934eaf7f5",
+   "sections": 5684,
+   "blocks": 1070,
+   "bridges": 0,
+   "footprint_km2": 21.65059160051239,
+   "door_rounds": 1,
+   "wall_s": 1.168022855,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 613.9213159639014
+  },
+  {
+   "style": "mixed",
+   "terrain": "coast",
+   "seed": 47,
+   "status": "ok",
+   "identity": "513219a25eeb42b9265ccef5e7f00e81d68ecadce13f1f41b4c018a9064ab59c",
+   "sections": 8151,
+   "blocks": 1523,
+   "bridges": 0,
+   "footprint_km2": 34.82845785988209,
+   "door_rounds": 1,
+   "wall_s": 1.312423041,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 699.0704558484147
+  },
+  {
+   "style": "mixed",
+   "terrain": "flat",
+   "seed": 3,
+   "status": "ok",
+   "identity": "41863b31746501b6d43c99310f73cd28dd82aca03e86ba3f816526457835f3b2",
+   "sections": 4905,
+   "blocks": 975,
+   "bridges": 0,
+   "footprint_km2": 20.1865483949445,
+   "door_rounds": 1,
+   "wall_s": 1.10729152,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 677.1223728356504
+  },
+  {
+   "style": "mixed",
+   "terrain": "flat",
+   "seed": 11,
+   "status": "ok",
+   "identity": "9eefbebf4a9218877b89a5a08c0dfc6678b6264ea4e1191f62dfebf062452e16",
+   "sections": 5432,
+   "blocks": 1101,
+   "bridges": 0,
+   "footprint_km2": 19.97793457901869,
+   "door_rounds": 1,
+   "wall_s": 1.217433454,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 645.1596339822686
+  },
+  {
+   "style": "mixed",
+   "terrain": "flat",
+   "seed": 29,
+   "status": "ok",
+   "identity": "9fb64a756f9f098d958706d8d5d5a6817b0516f8b03f9ecf5788891cda661722",
+   "sections": 5813,
+   "blocks": 1137,
+   "bridges": 0,
+   "footprint_km2": 23.75850860236181,
+   "door_rounds": 1,
+   "wall_s": 1.386549234,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 703.7186754668817
+  },
+  {
+   "style": "mixed",
+   "terrain": "flat",
+   "seed": 47,
+   "status": "ok",
+   "identity": "527ae5c4d8daeb2f8738a6ce43a5bcad1e7ceda622274801074a2243aeff7805",
+   "sections": 5373,
+   "blocks": 1031,
+   "bridges": 0,
+   "footprint_km2": 23.505465633933515,
+   "door_rounds": 1,
+   "wall_s": 1.26914968,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 737.3004372600495
+  },
+  {
+   "style": "mixed",
+   "terrain": "lake",
+   "seed": 3,
+   "status": "ok",
+   "identity": "e811b8d360250bdb65ed730c0556cba2b1c7958d2aedac3b46b13a65348c6ed1",
+   "sections": 6183,
+   "blocks": 1160,
+   "bridges": 0,
+   "footprint_km2": 27.248468141479044,
+   "door_rounds": 1,
+   "wall_s": 1.173485593,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 527.6904225017588
+  },
+  {
+   "style": "mixed",
+   "terrain": "lake",
+   "seed": 11,
+   "status": "ok",
+   "identity": "0d42021cf663ef20561b1f18300495a9830db177070d6eae4aace664891bc358",
+   "sections": 4936,
+   "blocks": 1004,
+   "bridges": 0,
+   "footprint_km2": 18.520779165158537,
+   "door_rounds": 1,
+   "wall_s": 1.188168758,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 586.4619065997042
+  },
+  {
+   "style": "mixed",
+   "terrain": "lake",
+   "seed": 29,
+   "status": "ok",
+   "identity": "b835f2de2e06b68b41c5177858a87bbd7ea590d0d868cba9fc0b2a973554fa86",
+   "sections": 6940,
+   "blocks": 1305,
+   "bridges": 0,
+   "footprint_km2": 27.242225397895552,
+   "door_rounds": 1,
+   "wall_s": 1.334876083,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 655.1783940873657
+  },
+  {
+   "style": "mixed",
+   "terrain": "lake",
+   "seed": 47,
+   "status": "ok",
+   "identity": "e23b36a872f0414334f70b4d33942ca8d0e19ef624edbc6ba4456f777f88c7e8",
+   "sections": 7163,
+   "blocks": 1245,
+   "bridges": 0,
+   "footprint_km2": 31.841704559755733,
+   "door_rounds": 1,
+   "wall_s": 1.148515438,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 766.2887264579781
+  },
+  {
+   "style": "mixed",
+   "terrain": "river",
+   "seed": 3,
+   "status": "ok",
+   "identity": "51ea49e4233548d81c56df434976f3ad4c1157da5610380089f868291ac577fe",
+   "sections": 6763,
+   "blocks": 1267,
+   "bridges": 2,
+   "footprint_km2": 25.664767493908656,
+   "door_rounds": 1,
+   "wall_s": 2.25062414,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 599.8353625552932
+  },
+  {
+   "style": "mixed",
+   "terrain": "river",
+   "seed": 11,
+   "status": "ok",
+   "identity": "e53ecfe026bc5e84edc79ba6cc1abc52629cfdfa5edd82bae0e75cda1c11ef54",
+   "sections": 4681,
+   "blocks": 917,
+   "bridges": 3,
+   "footprint_km2": 18.859631698849086,
+   "door_rounds": 1,
+   "wall_s": 1.9349105469999999,
+   "failed_checks": [
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 797.1291861539946
+  },
+  {
+   "style": "mixed",
+   "terrain": "river",
+   "seed": 29,
+   "status": "ok",
+   "identity": "b704eb5a1b18159afd0eed33a238363689484edfa4f56915b7f70885125a75d9",
+   "sections": 6252,
+   "blocks": 1125,
+   "bridges": 6,
+   "footprint_km2": 27.336562754025273,
+   "door_rounds": 1,
+   "wall_s": 2.295535543,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 709.2807673944028
+  },
+  {
+   "style": "mixed",
+   "terrain": "river",
+   "seed": 47,
+   "status": "ok",
+   "identity": "0fb75393c6ceb8909c189a73c2d8c70dec408728b0ea9a19bdfa1e2c1d3c802e",
+   "sections": 5464,
+   "blocks": 1023,
+   "bridges": 6,
+   "footprint_km2": 25.79618376001853,
+   "door_rounds": 1,
+   "wall_s": 2.167319639,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 667.2664585335572
+  },
+  {
+   "style": "mixed",
+   "terrain": "valley",
+   "seed": 3,
+   "status": "FAIL",
+   "error": "Error: CoreError { kind: Value, message: \"grown city outside frozen checks [\\\"branch_free_corridor_at_most_800_m\\\"] (longest junction-free surface segment 813 m)\" }"
+  },
+  {
+   "style": "mixed",
+   "terrain": "valley",
+   "seed": 11,
+   "status": "ok",
+   "identity": "f9bcfe6cf09d385500df67fbfc0ea61d7c9623d50cfb90c3282ad5e8de1ee227",
+   "sections": 5767,
+   "blocks": 1074,
+   "bridges": 5,
+   "footprint_km2": 21.189046487408483,
+   "door_rounds": 1,
+   "wall_s": 1.8898585639999999,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 650.2579993476224
+  },
+  {
+   "style": "mixed",
+   "terrain": "valley",
+   "seed": 29,
+   "status": "ok",
+   "identity": "d0870a9c24cd0abed5dff0c988647e804167f14a06868a8aac9638722afe056a",
+   "sections": 6265,
+   "blocks": 1194,
+   "bridges": 8,
+   "footprint_km2": 29.02415289979663,
+   "door_rounds": 1,
+   "wall_s": 2.01583252,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 588.0169856096903
+  },
+  {
+   "style": "mixed",
+   "terrain": "valley",
+   "seed": 47,
+   "status": "ok",
+   "identity": "3f4c2482ab3047c0054c4c2196563e670b1c34ef0b74bcf2faab6b472c7281fb",
+   "sections": 5513,
+   "blocks": 1106,
+   "bridges": 6,
+   "footprint_km2": 22.73278609025429,
+   "door_rounds": 1,
+   "wall_s": 1.976089939,
+   "failed_checks": [
+    "directed_links_within_10000",
+    "sections_longer_than_25_m"
+   ],
+   "longest_junction_free_surface_segment_m": 588.0032050484135
+  }
+ ]
+}

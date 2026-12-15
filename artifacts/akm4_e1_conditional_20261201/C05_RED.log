@@ -1,0 +1,21 @@
+
+running 1 test
+test tests::actual_response_changes_implicit_root ... FAILED
+
+failures:
+
+---- tests::actual_response_changes_implicit_root stdout ----
+
+thread 'tests::actual_response_changes_implicit_root' (1626241) panicked at crates/metroflow-headless/src/akm4_footprint/midpoint/conditional_kernel.rs:9:5:
+assertion `left == right` failed
+  left: 0.05536332179930796
+ right: 0.0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::actual_response_changes_implicit_root
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit=101

@@ -1,0 +1,19 @@
+
+running 1 test
+akm3::coupled::tests::active_target_changes_actual_velocity_once --- FAILED
+
+failures:
+
+---- akm3::coupled::tests::active_target_changes_actual_velocity_once stdout ----
+
+thread 'akm3::coupled::tests::active_target_changes_actual_velocity_once' (966895) panicked at crates/metroflow-headless/src/akm3/coupled.rs:198:9:
+assertion failed: f.p < 1. && q.min_slack >= 0. && f.v[0] < 2.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    akm3::coupled::tests::active_target_changes_actual_velocity_once
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 72 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

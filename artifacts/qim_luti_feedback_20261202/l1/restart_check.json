@@ -1,0 +1,66 @@
+{
+ "continuous": "360d57bce002689799fa2c2e826d761592b4db05448fbe586934c9aac178b2b3",
+ "resumed_from_27000_in_a_fresh_process": "360d57bce002689799fa2c2e826d761592b4db05448fbe586934c9aac178b2b3",
+ "audit_continuous": {
+  "admission": "offer",
+  "rows": [
+   {
+    "entries_before_offer": 0.0,
+    "first_cell_entries": 57096.0,
+    "max_lead_s": 0.0,
+    "mean_lead_s": 0.0,
+    "mode": "car",
+    "releases_after_offer": 0.0
+   },
+   {
+    "entries_before_offer": 0.0,
+    "first_cell_entries": 394.0,
+    "max_lead_s": 0.0,
+    "mean_lead_s": 0.0,
+    "mode": "freight",
+    "releases_after_offer": 0.0
+   },
+   {
+    "entries_before_offer": 0.0,
+    "first_cell_entries": 16200.0,
+    "max_lead_s": 0.0,
+    "mean_lead_s": 0.0,
+    "mode": "bus_leg",
+    "releases_after_offer": 0.0
+   }
+  ],
+  "scope": "whole run (kept in the state)"
+ },
+ "audit_resumed": {
+  "admission": "offer",
+  "rows": [
+   {
+    "entries_before_offer": 0.0,
+    "first_cell_entries": 57096.0,
+    "max_lead_s": 0.0,
+    "mean_lead_s": 0.0,
+    "mode": "car",
+    "releases_after_offer": 0.0
+   },
+   {
+    "entries_before_offer": 0.0,
+    "first_cell_entries": 394.0,
+    "max_lead_s": 0.0,
+    "mean_lead_s": 0.0,
+    "mode": "freight",
+    "releases_after_offer": 0.0
+   },
+   {
+    "entries_before_offer": 0.0,
+    "first_cell_entries": 16200.0,
+    "max_lead_s": 0.0,
+    "mean_lead_s": 0.0,
+    "mode": "bus_leg",
+    "releases_after_offer": 0.0
+   }
+  ],
+  "scope": "whole run (kept in the state)"
+ },
+ "identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+route-dyn-u60-r0.15-a60-m2-g300+qim-mm-v3-1c633749532c",
+ "equal": true
+}

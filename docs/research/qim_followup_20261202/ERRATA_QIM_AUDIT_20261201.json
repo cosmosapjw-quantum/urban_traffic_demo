@@ -1,0 +1,32 @@
+{
+  "schema": "metroflow_qim_manifest_errata_v1",
+  "applies_to": "docs/research/qim_audit_20261201/EVIDENCE_MANIFEST.json (schema metroflow_qim_evidence_manifest_v1, commit 933c5b67)",
+  "policy": "The audited manifest is left unchanged. Each entry below states which field is wrong or over-broad, the corrected statement, and the evidence that supports the correction.",
+  "entries": [
+    {
+      "id": "ERR1",
+      "field": "identities[0]",
+      "recorded": "qim-engine-v0+qim-road-v1+spatial-queue-finite-response (primary); qim-road-v0 results kept as evidence",
+      "corrected": "qim-engine-v0+qim-road-v2+spatial-queue-finite-response (primary, commit 86e8d6fe, C4). qim-road-v1 (c4d3427e, C3) and qim-road-v0 (82f16ed9, C2) results are kept as evidence.",
+      "evidence": [
+        "crates/metroflow-rust/src/v1_qim_road.rs at 86e8d6fe: QIM_ROAD_ID = \"qim-road-v2\"",
+        "artifacts/qim_audit_20261201/bench_c4/bench_summary.json: every receipt identity is qim-engine-v0+qim-road-v2+spatial-queue-finite-response (12 occurrences) or the v03-bulk control",
+        "report sections E.4 (X7 v2 column, X8, X9: 10,433 events of 32 cases), E.5 and F.2 were produced with the C4 build"
+      ],
+      "affected_claims": ["claims whose evidence is bench_c4, step-size X7 v2 column, X9 32-case reference"],
+      "effect": "identity label only; no number in the report changes"
+    },
+    {
+      "id": "ERR2",
+      "field": "claims[C6]",
+      "recorded": "QIM state digests are bit-identical across three repeats, across fresh-process save/resume and across two machines.",
+      "corrected": "Repeat determinism (3 repeats) and fresh-process save/resume equality were verified on the workstation for qim-road-v0 (C2 build; restart at 43,200 s) and qim-road-v2 (C4 build; restart at 30,000 s) in all three cities. Cross-machine equality (sandbox and workstation) was verified only for qim-road-v0, Valley, at 43,200 s (ec1cf171df8e17ec...) and 86,400 s (a38c9333324eef89...). No cross-machine check exists for qim-road-v1 or qim-road-v2, nor for River or Coastal.",
+      "evidence": [
+        "artifacts/qim_audit_20261201/bench_c2/bench_summary.json lines 116-117 and 231-232",
+        "artifacts/qim_audit_20261201/scripts/manifest_claims.json line 149 (the evidence string itself names qim-road-v0)"
+      ],
+      "status_after_correction": "implementation-verified (repeat and restart, workstation, v0 and v2); implementation-verified (cross-machine, v0 Valley only); unresolved (cross-machine for v1, v2 and later builds)",
+      "effect": "scope of a determinism claim; the follow-up branch re-checks cross-machine equality for its own build"
+    }
+  ]
+}

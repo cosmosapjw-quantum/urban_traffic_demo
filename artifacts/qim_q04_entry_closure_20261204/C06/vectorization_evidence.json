@@ -1,0 +1,30 @@
+{
+  "schema": "metroflow-exact-cache-native-vector-path-v1",
+  "engine_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad",
+  "cache_function": {
+    "elf_start": "0x1468e0",
+    "elf_size": 864,
+    "assembly_sha256": "14387d6d351230e0cd6e382d362e077bfdbd9b771816baac01fcc1fc4210f314",
+    "comparison_call": "bcmp@GLIBC_2.2.5 with exact length48 bytes",
+    "vector_copy_instructions": [
+      "movups",
+      "movaps"
+    ]
+  },
+  "resolved_comparison": {
+    "libc_path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+    "libc_sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+    "relative_address": "0x188620",
+    "assembly_sha256": "6f9ae02441256735de8e7b2039e4d96a525b32fe3d1b8d1c1f041bf0b95ba09e",
+    "same_environment_as_runner": {
+      "PATH": "/usr/bin:/bin",
+      "LC_ALL": "C",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "comparison_controls": {
+      "equal_control": true,
+      "single_byte_mutants_rejected": 48
+    }
+  },
+  "scope": "Actual release cache path and same-host fresh-process libc dispatch; no claim of floating arithmetic vectorization, changed reductions, or separately measured SIMD speedup."
+}

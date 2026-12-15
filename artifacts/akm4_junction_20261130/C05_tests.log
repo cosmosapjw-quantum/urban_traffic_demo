@@ -1,0 +1,23 @@
+warning: constant `K14` is never used
+   --> crates/metroflow-headless/src/akm3/product_review.rs:139:7
+    |
+139 | const K14: &str = "artifacts/akm3_k14_product_contract_20261130";
+    |       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `metroflow-headless` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/bin/metroflow-akm4-junction.rs (target/debug/deps/metroflow_akm4_junction-c280c304361488bc)
+
+running 6 tests
+test tests::invalid_inputs ... ok
+test tests::metric_atom_and_censor ... ok
+test tests::merge_open_drain ... ok
+test tests::reopening_and_fifo_block ... ok
+test tests::checkpoint_replay_and_resealed_tamper ... ok
+test tests::diverge_and_mixed ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+EXIT=0

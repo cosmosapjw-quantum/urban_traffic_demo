@@ -1,0 +1,30 @@
+{
+  "status": "SYNTHETIC_ADMIN_PREPARE_CLEANUP_CLOSE_VERIFIED",
+  "directory": "/home/cosmosapjw/metroflow_q04_native_economy_raw_20261204/preservation_scout/admin_synthetic_5rlwl05v",
+  "script_sha256": "32ff2dbe5bf23e53d828de753a163743ebd499d46ec435c067a870c2e7f60638",
+  "checks": [
+    "dirty checkout fail closed before backup creation",
+    "standalone all-ref independent source restore",
+    "historical advertised source coverage without alternates",
+    "deduplicated raw blob tar.zst",
+    "all raw bytes/size/mode/type/relative-symlink restore",
+    "bad old payload rejected before pointer/deletion mutation",
+    "exact eligible fixture regular+alias deletion only",
+    "historical metadata/K15-style base/delta/unique raw unchanged",
+    "old alias pointer restores old revision after deletion",
+    "named-branch final increment independently restored",
+    "raw restoration remains usable after final chain closure"
+  ],
+  "raw_summary": {
+    "paths": 34,
+    "files": 23,
+    "directories": 10,
+    "symlinks": 1,
+    "logical_file_bytes": 110741,
+    "unique_blobs": 18,
+    "unique_blob_bytes": 94821
+  },
+  "fixture_regular_deleted": 3,
+  "fixture_aliases_deleted": 2,
+  "scope": "synthetic fixture only; no actual MetroFlow backups or old payloads changed"
+}

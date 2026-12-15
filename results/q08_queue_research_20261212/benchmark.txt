@@ -1,0 +1,33 @@
+rustc 1.99.0 (b940084d7 2026-09-28)
+Model name:                              AMD Ryzen 9 5900X 12-Core Processor
+cd33f1fa3260f4a4cc8443267a53ea28eff021f766e6ee4a90702c525666154f  crates/metroflow-rust/src/v1_queue_lock.rs
+31e444c5ac71f42e0229234b988df4b9cddbba74c439a6c848db4c022fe8bfc3  crates/metroflow-rust/src/v1_lock_graph.rs
+bad469234a8da39a675401fc6d59f6c5a3529c4b67e750b2735b816a134744dd  tools/research/queue_bench.rs
+build=no-autovec arch=x86_64 explicit_sse2=true trials=13 alternating_order single_thread warm_buffers
+Filter includes same u32 input reset for both. ref is scalar source, compiler vectorization allowed in default-O. Ratio is ref/production.
+filter n=512 kept=231 batch=15625 ref_ns=333.0 production_ns=107.7 median_paired_ratio=3.072
+filter n=2048 kept=912 batch=3906 ref_ns=1728.3 production_ns=481.8 median_paired_ratio=3.725
+filter n=5432 kept=2451 batch=1472 ref_ns=3955.2 production_ns=1181.6 median_paired_ratio=3.584
+filter n=5433 kept=2475 batch=1472 ref_ns=3720.5 production_ns=1014.0 median_paired_ratio=3.743
+Graph ratio is synchronous peel/production. Chain drains at the tail. Ring is already fixed and production additionally extracts cycle IDs.
+graph kind=chain n=512 rounds=513 peel_batch=15 graph_batch=1953 peel_ns=189859.2 production_ns=1907.7 median_paired_ratio=93.355
+graph kind=ring n=512 rounds=1 peel_batch=7812 graph_batch=1953 peel_ns=376.0 production_ns=2044.4 median_paired_ratio=0.179
+graph kind=chain n=2048 rounds=2049 peel_batch=1 graph_batch=488 peel_ns=3007830.0 production_ns=7744.4 median_paired_ratio=403.764
+graph kind=ring n=2048 rounds=1 peel_batch=1953 graph_batch=488 peel_ns=1450.3 production_ns=10102.2 median_paired_ratio=0.145
+graph kind=chain n=5432 rounds=5433 peel_batch=1 graph_batch=184 peel_ns=22269114.0 production_ns=20174.1 median_paired_ratio=1089.813
+graph kind=ring n=5432 rounds=1 peel_batch=736 graph_batch=184 peel_ns=3975.7 production_ns=26804.2 median_paired_ratio=0.151
+All checked masks and graph memberships agree. Synthetic kernel times do not estimate city solver speedup.
+build=default-O arch=x86_64 explicit_sse2=true trials=13 alternating_order single_thread warm_buffers
+Filter includes same u32 input reset for both. ref is scalar source, compiler vectorization allowed in default-O. Ratio is ref/production.
+filter n=512 kept=231 batch=15625 ref_ns=323.9 production_ns=124.8 median_paired_ratio=2.595
+filter n=2048 kept=912 batch=3906 ref_ns=1583.2 production_ns=508.0 median_paired_ratio=3.106
+filter n=5432 kept=2451 batch=1472 ref_ns=4426.5 production_ns=1387.7 median_paired_ratio=3.206
+filter n=5433 kept=2475 batch=1472 ref_ns=4427.7 production_ns=1383.8 median_paired_ratio=3.176
+Graph ratio is synchronous peel/production. Chain drains at the tail. Ring is already fixed and production additionally extracts cycle IDs.
+graph kind=chain n=512 rounds=513 peel_batch=15 graph_batch=1953 peel_ns=286318.4 production_ns=2306.6 median_paired_ratio=125.092
+graph kind=ring n=512 rounds=1 peel_batch=7812 graph_batch=1953 peel_ns=566.7 production_ns=2350.2 median_paired_ratio=0.240
+graph kind=chain n=2048 rounds=2049 peel_batch=1 graph_batch=488 peel_ns=4549194.0 production_ns=9091.4 median_paired_ratio=501.731
+graph kind=ring n=2048 rounds=1 peel_batch=1953 graph_batch=488 peel_ns=1833.9 production_ns=12238.0 median_paired_ratio=0.162
+graph kind=chain n=5432 rounds=5433 peel_batch=1 graph_batch=184 peel_ns=20808031.0 production_ns=20134.7 median_paired_ratio=1034.852
+graph kind=ring n=5432 rounds=1 peel_batch=736 graph_batch=184 peel_ns=3888.1 production_ns=25696.0 median_paired_ratio=0.151
+All checked masks and graph memberships agree. Synthetic kernel times do not estimate city solver speedup.

@@ -1,0 +1,89 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "R06",
+  "title": "사건 생략",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "0369689e5341641ccb48728966ebf95253db725f",
+  "upstream_receipts": {
+    "R05": {
+      "path": "results/q10_release_recovery/R05/1/rounding.json",
+      "sha256": "dc818b8eb210f90f21d0e9271aea4b1628a9412d9140368b935e9e1c458bb530"
+    }
+  },
+  "lean_proofs": {
+    "file": "formal/metroflow_qim_theorems/MetroflowQim/Q10Theorems.lean",
+    "axioms_file": "formal/metroflow_qim_theorems/MetroflowQim/Q10CheckAxioms.lean",
+    "leanchecker_passed": true,
+    "lean_warnings": 0,
+    "sorry_count": 0,
+    "theorems": [
+      "MetroflowQimQ10.q10_r06_fifo_chain_lower_bound",
+      "MetroflowQimQ10.q10_r06_strict_no_sink_derived_from_fifo_debt_and_closure",
+      "MetroflowQimQ10.q10_r06_closed_endpoint_fires_at_next"
+    ],
+    "axioms_used": ["propext", "Quot.sound"]
+  },
+  "elision_specification": {
+    "derived_premise_for_q09_r10": "max(t_head_target, t_debt_ready) + extra_predecessor_service_lb <= t_sink derived from FIFO queue non-overtaking, progressive-filling upper-bound send rate send_hi = cap_send * factor(mid) * scale * green(mid), debt_epoch.remaining(s.t), and pre-existing start_holes[j] downstream storage upper bound.",
+    "mandatory_eligibility_guard": "!v03_bulk && whole_footprint && clock_events && clock_anchors && dt > 0 && dt.is_finite() && (s.t + dt) > s.t",
+    "closed_endpoint_bug_resolved": "When !clock_events (or dt == 0 settle), v1_qim_road.rs:1784 does not break at now == end, so a sink with target == end fires inside [s.t, end]. Strict elision must return false whenever !clock_events or !(dt > 0).",
+    "dt_midpoint_parity_fix": "Pass dt = next - t directly (qim_no_sink_before_strict_dt) so end = s.t + dt and mid = s.t + dt / 2.0 match qim_step bit-for-bit, avoiding 1-ULP midpoint drift.",
+    "ulp_and_storage_safety": {
+      "debt_and_service_step_margin": "Multiply by (1 - 1e-12) and step down 1 ULP (next_down)",
+      "downstream_receive_cutoff": "Require rec_j * dt > 1e-14 (conservative vs 1e-13 runtime cutoff)",
+      "preexisting_hole_invariance": "v1_qim_road.rs:1517-1523 and 1827-1839 mature only start_holes[j] during [s.t, end); newly created holes never increase space[j] within the same step."
+    },
+    "regimes_covered": [
+      "positive_capacity_with_debt_and_predecessor",
+      "zero_capacity_closure_or_red",
+      "closure_reopen_active_sink_rejected",
+      "simultaneous_inflow_outflow_and_downstream_full_storage",
+      "zero_debt_boundary",
+      "closed_endpoint_non_event_clock_rejected"
+    ],
+    "c04_verification_bar": "Must observe strict_extra_elisions > 0 with missed_sink_events == 0 on active branch plus exact state/ledger/clock parity across plain vs fast, 1 vs 8 threads, and 43,200 s save/resume."
+  },
+  "tools": {
+    "lean": "Lean 4.36.0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "commands": [
+    {
+      "cmd": "cd formal/metroflow_qim_theorems && lake build MetroflowQim.Theorems MetroflowQim.Q10Theorems && lake env leanchecker MetroflowQim.Q10Theorems && lake env lean MetroflowQim/Q10CheckAxioms.lean",
+      "exit_code": 0
+    },
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked -j3 -p metroflow-control --test q10_theory_suite",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "lean_r06_theorems_checked": {
+      "expected": 3,
+      "measured": 3,
+      "unit": "theorems",
+      "tolerance": "exact"
+    },
+    "closed_endpoint_non_event_clock_rejected": {
+      "expected": true,
+      "measured": true,
+      "unit": "bool",
+      "tolerance": "exact"
+    },
+    "unit_tests_passed": {
+      "expected": 8,
+      "measured": 8,
+      "unit": "tests",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "With clock_events=false and sink target == end (11.25s), closed interval [10.0, 11.25] fires the sink; r06_cell_no_sink_strict rejects elision fail-closed.",
+  "diff_identifier": "R06-lean-and-rust-strict-elision-spec",
+  "resources": {
+    "lean_and_rust_wall_s": 10.0
+  },
+  "residual_risks": [
+    "Runtime engine wiring (qim_no_sink_before_strict_dt + observer counters proving strict_extra_elisions > 0) will be implemented and verified in C04."
+  ]
+}

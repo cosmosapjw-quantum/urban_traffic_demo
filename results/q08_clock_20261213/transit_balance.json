@@ -1,0 +1,335 @@
+{
+  "city_json_sha256": "7c2f17917573390cd0ef959e90b5a0ee807b92f889a21707095ac22da648bce3",
+  "coarse": {
+    "balance": {
+      "completed": 26718,
+      "double_counted_stranded_in_unfinished": 0,
+      "exact_sum_residual": 0,
+      "other_unfinished": 0,
+      "requested": 30020,
+      "stranded_no_itinerary_left": 862,
+      "stranded_replan_limit": 0,
+      "stranded_total": 862,
+      "unfinished_total_equals_stranded": 862,
+      "unreachable_outward": 1220,
+      "unreachable_paired_return": 1220,
+      "unreachable_total": 2440
+    },
+    "boarding_denials_overview": {
+      "completed_persons_denied_at_least_once": 16735,
+      "receipt_persons_denied_at_least_once": 17597,
+      "stranded_denials_max": 72,
+      "stranded_denials_median": 28,
+      "stranded_persons_denied_at_least_once": 862,
+      "stranded_persons_never_denied": 0
+    },
+    "bus_vehicle_legs_completed": 6210,
+    "bus_vehicle_legs_offered": 6210,
+    "by_direction_and_terminal": {
+      "outward:completed": 13790,
+      "outward:unreachable_outward": 1220,
+      "return:completed": 12928,
+      "return:stranded_no_itinerary_left": 862,
+      "return:unreachable_paired_return": 1220
+    },
+    "by_terminal_status": {
+      "completed": 26718,
+      "stranded_no_itinerary_left": 862,
+      "unreachable_outward": 1220,
+      "unreachable_paired_return": 1220
+    },
+    "completed_door_to_door_s": {
+      "max": 35249.17830392796,
+      "mean": 8668.123909858856,
+      "n": 26718,
+      "p50": 6334.232447959628,
+      "p90": 18505.97075197922,
+      "p95": 24074.460465599528,
+      "p99": 30623.53742562657
+    },
+    "diagnose_mm_900s_crosscheck": {
+      "doors_total": 642,
+      "doors_unreachable_active": 60,
+      "manifest_bus_attribution": {
+        "bus_outward_both_unreach": 15,
+        "bus_outward_dest_unreach_only": 144,
+        "bus_outward_no_door": 0,
+        "bus_outward_no_stop_within_access": 1220,
+        "bus_outward_origin_unreach_only": 1061,
+        "bus_outward_requested": 15010,
+        "bus_return_implied_unreachable": 1220,
+        "bus_return_requested": 15010,
+        "bus_total_no_stop_unreachable": 2440,
+        "bus_total_requested": 30020,
+        "matches_receipt_no_stop_outward": true,
+        "matches_receipt_requested": true,
+        "matches_receipt_unreachable_total": true,
+        "unreach_doors_carrying_any_bus_trips": 60,
+        "unreach_doors_carrying_dest_bus_trips": 2,
+        "unreach_doors_carrying_origin_bus_trips": 58
+      },
+      "unreachable_door_walk_s": {
+        "disconnected_count": 0,
+        "finite_count": 60,
+        "max_s": 1398.6968994140625,
+        "min_s": 909.4299926757812,
+        "p50_s": 1079.7246704101562,
+        "p90_s": 1262.1455810546875
+      }
+    },
+    "manifest_sha256": "844fa3b71d2347240312e8d1db6bd01b2ecbdb9548dfb082cbbcc68bd2928b4e",
+    "mm_sha256": "089424e4f66ab3e85a1d237666cce7b269513d426e3f65902b7e500c477e07ff",
+    "note_vehicle_vs_person": "Bus road-leg completion (6,210/6,210 = 100%) is strictly separate from transit person request completion (26,718/30,020 = 89.00%).",
+    "peak_rss_bytes": 497192960,
+    "state_sha256": [
+      "c3964241d45347495119db9e9357a2127c908e6abd3f54af11b3b46623c7e79b",
+      "23c95e28776c62c07bbaa0f1e6840fae1d4509a4becfc7989ba151fefeeba4af",
+      "fc18211f780dff6943b15a97d413575c68b968f54f12bfe51bc91e54a3f87da5",
+      "e96dddd112cec0f520a3ec1896d12ea3abe988d1dee34f78be5a1594a4314e2e"
+    ],
+    "step_s": 1.25,
+    "stranded_862_decomposition": {
+      "by_fail_hour": {
+        "21": 542,
+        "22": 320
+      },
+      "by_first_denied_line": {
+        "art-01-b": 179,
+        "art-01-f": 683
+      },
+      "by_purpose": {
+        "return_home": 862
+      },
+      "by_release_hour": {
+        "13": 11,
+        "14": 1,
+        "15": 9,
+        "16": 3,
+        "17": 171,
+        "18": 664,
+        "19": 3
+      },
+      "by_replan_fail_line": {
+        "art-01-b": 8,
+        "art-01-f": 852,
+        "art-02-b": 2
+      },
+      "by_ride_index_k": {
+        "0": 673,
+        "1": 189
+      },
+      "by_subcause": {
+        "denied_earlier_then_arrived_after_last_run": 10,
+        "denied_then_queued_when_last_run_left": 852
+      },
+      "top_replan_fail_stop_nodes": [
+        {
+          "count": 320,
+          "stop_node": 1094
+        },
+        {
+          "count": 313,
+          "stop_node": 1210
+        },
+        {
+          "count": 217,
+          "stop_node": 1193
+        },
+        {
+          "count": 12,
+          "stop_node": 144
+        }
+      ]
+    },
+    "unreachable_access_900s_split": {
+      "outward:both_gt_900s": 15,
+      "outward:dest_only_gt_900s": 144,
+      "outward:origin_only_gt_900s": 1061,
+      "return:both_gt_900s": 15,
+      "return:dest_only_gt_900s": 1061,
+      "return:origin_only_gt_900s": 144
+    },
+    "wait_incl_unfinished_s": {
+      "max": 33219.097797115,
+      "mean": 6452.8429595203625,
+      "n": 27580,
+      "p50": 3790.2075269521083,
+      "p90": 16157.65850935087,
+      "p95": 21581.092503000542,
+      "p99": 28781.87780609228
+    },
+    "wall_s": 748.263664895
+  },
+  "cross_grid_1_25_vs_0_625": {
+    "exact_stranded_subcause_match": 30020,
+    "exact_terminal_status_match": 30020,
+    "joined_requests": 30020,
+    "max_completed_time_abs_diff_s": 0.0,
+    "max_wait_abs_diff_s": 0.0,
+    "terminal_status_mismatches": 0,
+    "trip_causes_csv_sha256": "558467d7fa62d78312e4da64bfd798c0a854e9878805fd5b11db7531fea0d8be"
+  },
+  "executable_sha256": "ae81bf7e6f3399aa7da8508f8e6c30e0228eefc38347ca043a6d51ab6078a880",
+  "fine": {
+    "balance": {
+      "completed": 26718,
+      "double_counted_stranded_in_unfinished": 0,
+      "exact_sum_residual": 0,
+      "other_unfinished": 0,
+      "requested": 30020,
+      "stranded_no_itinerary_left": 862,
+      "stranded_replan_limit": 0,
+      "stranded_total": 862,
+      "unfinished_total_equals_stranded": 862,
+      "unreachable_outward": 1220,
+      "unreachable_paired_return": 1220,
+      "unreachable_total": 2440
+    },
+    "boarding_denials_overview": {
+      "completed_persons_denied_at_least_once": 16735,
+      "receipt_persons_denied_at_least_once": 17597,
+      "stranded_denials_max": 72,
+      "stranded_denials_median": 28,
+      "stranded_persons_denied_at_least_once": 862,
+      "stranded_persons_never_denied": 0
+    },
+    "bus_vehicle_legs_completed": 6210,
+    "bus_vehicle_legs_offered": 6210,
+    "by_direction_and_terminal": {
+      "outward:completed": 13790,
+      "outward:unreachable_outward": 1220,
+      "return:completed": 12928,
+      "return:stranded_no_itinerary_left": 862,
+      "return:unreachable_paired_return": 1220
+    },
+    "by_terminal_status": {
+      "completed": 26718,
+      "stranded_no_itinerary_left": 862,
+      "unreachable_outward": 1220,
+      "unreachable_paired_return": 1220
+    },
+    "completed_door_to_door_s": {
+      "max": 35249.17830392796,
+      "mean": 8668.123909858856,
+      "n": 26718,
+      "p50": 6334.232447959628,
+      "p90": 18505.97075197922,
+      "p95": 24074.460465599528,
+      "p99": 30623.53742562657
+    },
+    "diagnose_mm_900s_crosscheck": {
+      "doors_total": 642,
+      "doors_unreachable_active": 60,
+      "manifest_bus_attribution": {
+        "bus_outward_both_unreach": 15,
+        "bus_outward_dest_unreach_only": 144,
+        "bus_outward_no_door": 0,
+        "bus_outward_no_stop_within_access": 1220,
+        "bus_outward_origin_unreach_only": 1061,
+        "bus_outward_requested": 15010,
+        "bus_return_implied_unreachable": 1220,
+        "bus_return_requested": 15010,
+        "bus_total_no_stop_unreachable": 2440,
+        "bus_total_requested": 30020,
+        "matches_receipt_no_stop_outward": true,
+        "matches_receipt_requested": true,
+        "matches_receipt_unreachable_total": true,
+        "unreach_doors_carrying_any_bus_trips": 60,
+        "unreach_doors_carrying_dest_bus_trips": 2,
+        "unreach_doors_carrying_origin_bus_trips": 58
+      },
+      "unreachable_door_walk_s": {
+        "disconnected_count": 0,
+        "finite_count": 60,
+        "max_s": 1398.6968994140625,
+        "min_s": 909.4299926757812,
+        "p50_s": 1079.7246704101562,
+        "p90_s": 1262.1455810546875
+      }
+    },
+    "manifest_sha256": "918a0b0a79b10ad6be58c7b26b5259615fc2c314e44f5e39de30c0eadfc2b0bf",
+    "mm_sha256": "ce2c4efe291cbff828fb8c2508511b04d8b7efe8377b1d07f1285905b83f7d01",
+    "note_vehicle_vs_person": "Bus road-leg completion (6,210/6,210 = 100%) is strictly separate from transit person request completion (26,718/30,020 = 89.00%).",
+    "peak_rss_bytes": 506290176,
+    "state_sha256": [
+      "cc3d8e989d8f2f790904d07f90b70376f657c4f29c72075c991ab547ee3f444c",
+      "f80bfedea20442a9963b344635430cc3cc30f1bfa14ce3104e95204d80b1fece",
+      "a0e5f0a73f073571cb301c4f673dde61900f43229bf9eafd5931da2690fd2721",
+      "f4cb027c6073d886be01bd3020a4b739877b7106f4f7124baf2986d409cf907e"
+    ],
+    "step_s": 0.625,
+    "stranded_862_decomposition": {
+      "by_fail_hour": {
+        "21": 542,
+        "22": 320
+      },
+      "by_first_denied_line": {
+        "art-01-b": 179,
+        "art-01-f": 683
+      },
+      "by_purpose": {
+        "return_home": 862
+      },
+      "by_release_hour": {
+        "13": 11,
+        "14": 1,
+        "15": 9,
+        "16": 3,
+        "17": 171,
+        "18": 664,
+        "19": 3
+      },
+      "by_replan_fail_line": {
+        "art-01-b": 8,
+        "art-01-f": 852,
+        "art-02-b": 2
+      },
+      "by_ride_index_k": {
+        "0": 673,
+        "1": 189
+      },
+      "by_subcause": {
+        "denied_earlier_then_arrived_after_last_run": 10,
+        "denied_then_queued_when_last_run_left": 852
+      },
+      "top_replan_fail_stop_nodes": [
+        {
+          "count": 320,
+          "stop_node": 1094
+        },
+        {
+          "count": 313,
+          "stop_node": 1210
+        },
+        {
+          "count": 217,
+          "stop_node": 1193
+        },
+        {
+          "count": 12,
+          "stop_node": 144
+        }
+      ]
+    },
+    "unreachable_access_900s_split": {
+      "outward:both_gt_900s": 15,
+      "outward:dest_only_gt_900s": 144,
+      "outward:origin_only_gt_900s": 1061,
+      "return:both_gt_900s": 15,
+      "return:dest_only_gt_900s": 1061,
+      "return:origin_only_gt_900s": 144
+    },
+    "wait_incl_unfinished_s": {
+      "max": 33219.097797115,
+      "mean": 6452.8429595203625,
+      "n": 27580,
+      "p50": 3790.2075269521083,
+      "p90": 16157.65850935087,
+      "p95": 21581.092503000542,
+      "p99": 28781.87780609228
+    },
+    "wall_s": 843.612592216
+  },
+  "schema": "metroflow_q08_trip_balance_v1",
+  "scope": "Per-request decomposition of 30,020 transit requests on fixed-route s65-197 closure (source=causal;clock=anchors) across 1.25 s and 0.625 s. Strictly distinguishes road bus leg completion (6,210/6,210) from transit person completion (26,718/30,020), and does not conflate this closure run with the historical baseline 867 stranded count or s2_transit_validation bundled supply intervention."
+}

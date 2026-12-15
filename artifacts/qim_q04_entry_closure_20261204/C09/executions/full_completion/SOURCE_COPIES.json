@@ -1,0 +1,47 @@
+{
+  "schema": "q04-exact-delivery-copies-v1",
+  "files": [
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_full_completion_invocation/launch.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/executions/full_completion/launch.json",
+      "sha256": "9e8385dbf0c9aa17c80d3650f1a1f9b3c27e13ab159de5c386891f5b3d84934a",
+      "bytes": 1737
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_full_completion_invocation/stdout",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/executions/full_completion/stdout",
+      "sha256": "733e6cc613767ed4800f55014d9243868465ba0d6117620f0ee3935ec5fbec92",
+      "bytes": 638601
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_full_completion_invocation/stderr",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/executions/full_completion/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_full_completion_invocation/exit",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/executions/full_completion/exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_full_completion_invocation/native.time",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/executions/full_completion/native.time",
+      "sha256": "8feda4c1d87cf65cf2b8f7ec349996602fa8449ac5272bb3b736cd8407a39996",
+      "bytes": 1124
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_full_completion_invocation/provenance.json",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/executions/full_completion/provenance.json",
+      "sha256": "9d9d70c3a374596cc50bdf2c3bb05cedcc093285a37c7e1cc15eb5ed567c676a",
+      "bytes": 2637
+    },
+    {
+      "source": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_full_completion_invocation.py",
+      "destination": "artifacts/qim_q04_entry_closure_20261204/C09/executions/full_completion/C09_full_completion_invocation.py",
+      "sha256": "aa7d8f1e23c82ad88d06a0abb8fa56b5f35314a32b6c87b6c78e2ba95c3c2d69",
+      "bytes": 4123
+    }
+  ]
+}

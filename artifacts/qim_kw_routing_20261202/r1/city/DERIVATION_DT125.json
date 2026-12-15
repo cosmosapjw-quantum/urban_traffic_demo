@@ -1,0 +1,30 @@
+[
+ {
+  "variant": "thru10",
+  "dt": 1.25,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10.dt10.json",
+  "source_sha256": "f5bf2225c6e27c6e5a1f722ce565d53de47c52202740babc8a3eff21ea8f2738",
+  "output": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10.dt1.25.json",
+  "output_sha256": "5e78cdad8dbde9eb94a16105c3c4b58214fe7fcac5a33fa612a13650a5026b6f",
+  "changed_fields": [
+   "static.step_s",
+   "static.identity"
+  ],
+  "old_identity": "486a102532e354a18d99d24ffceae6457f66649e42e32177fed98ccefef206e8",
+  "new_identity": "d662b4b42219c5c6f96a91cb160b96d09ef40de97985306b7d8f3789cb1ec176"
+ },
+ {
+  "variant": "thru20",
+  "dt": 1.25,
+  "source": "/home/cosmosapjw/metroflow_qim_followup_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru20.dt10.json",
+  "source_sha256": "1eab59c2b45f9f19c00b1f30d4e6d0e4717b0cc01817561f5dea202c3ed5b050",
+  "output": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru20.dt1.25.json",
+  "output_sha256": "cdbcb0403fbaf5d151941a51c09d06e1feab6a989be37698e9fece12975c3e01",
+  "changed_fields": [
+   "static.step_s",
+   "static.identity"
+  ],
+  "old_identity": "31934e9eb0684281cce590ed0eb55d0486d0d191b57d8571d910c15360b8a9b1",
+  "new_identity": "c9ccf6e5ed881c5d5f0311c317054b27976a70b48a24e00ebb65759597427e2e"
+ }
+]

@@ -1,0 +1,17 @@
+{
+  "acceptance_status": "FAILED",
+  "amended_acceptance_status": "VERIFIED_SCOPED",
+  "automatic_restart": false,
+  "external_q04_raw_verified": false,
+  "historical_full_days": "0/9",
+  "historical_refinements": "0/3",
+  "next": [],
+  "nodes": 5,
+  "original_v03": "SUPERSEDED_HISTORICAL_BLOCKED",
+  "plan_authority": "docs/qim/PLAN.json",
+  "plan_id": "METROFLOW-QIM-KW-PRIMARY",
+  "release_accepted": false,
+  "scope": "committed_repo_artifacts_only",
+  "status": "REPO_ARTIFACTS_VALIDATED",
+  "version": "1.4.0"
+}

@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "scope": "diagnostic full day dt2.5 pair, not a global error bound",
+  "rows": [
+    {
+      "policy": "base",
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "wait_vehicle_s": 4609576.583933506,
+      "wall_s": 21.88,
+      "rss_bytes": 658169856,
+      "manifest_sha256": "24e6543a8f0a5f0103d4c492ea3540810ad7f5181fe8aed6690a9219d7545a40",
+      "mm_sha256": "88763c2de361d5d9b89047aaef15ca86cb23359f3eb8aadf7330e87e7efd401a",
+      "day_sha256": "b8a2ef4ed2d1f398542f5297289f6f8ba452545bbfa52baf81c0ba9a039d1a31",
+      "access_sha256": "c637485ee0aeec5ce85da08e356c1738333da1f30899a3ed0fe69cb5e0216856"
+    },
+    {
+      "policy": "selected",
+      "requested": 70955,
+      "completed": 70953,
+      "failures": 2,
+      "wait_vehicle_s": 4057917.516874913,
+      "wall_s": 21.98,
+      "rss_bytes": 657862656,
+      "manifest_sha256": "f45e5963c0fbd975632f3e9ba39054fc7b28de6ffe17f3c0dba8af63ec5bd07f",
+      "mm_sha256": "02e6547b872698780ef1cb999e3aff0c9c848b18e913a056a79a7459b7d238fc",
+      "day_sha256": "04ac4eef0ae4e301f11fe75e1499a2243055e127b1ed91dbb1c2fcb9cd376524",
+      "access_sha256": "6cdb6c76539fcd12e5d70295d96f805164fc6774ef0dc2b9e989f4e65e2c2855"
+    }
+  ],
+  "improvement_vehicle_s": 551659.067058593,
+  "completion_constraint": true,
+  "dt5_choice_reproduces_criterion": true
+}

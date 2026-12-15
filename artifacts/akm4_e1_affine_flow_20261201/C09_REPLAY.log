@@ -1,0 +1,26 @@
+ORIGINAL_E1_BYTE_MATCH
+PRIOR_STRICT_E1_BYTE_MATCH
+AFFINE_FRONTEND_NATIVE_BYTE_MATCH
+K05_NATIVE_BYTE_MATCH
+docs/akm4/ACTIVE_CYCLE: OK
+docs/akm4/PLAN.json: OK
+docs/akm4/cycles/02/PLAN.json: OK
+docs/akm4/cycles/03/PLAN.json: OK
+docs/akm4/cycles/04/PLAN.json: OK
+docs/akm4/cycles/05/PLAN.json: OK
+docs/akm4/cycles/06/PLAN.json: OK
+docs/akm4/cycles/07/PLAN.json: OK
+docs/akm4/cycles/08/PLAN.json: OK
+docs/akm4/cycles/09/PLAN.json: OK
+docs/akm4/PLAN.proposed.json: OK
+docs/akm4/RESEARCH_PLAN_KO.md: OK
+docs/v1/PLAN.json: OK
+scenarios/v1/release_matrix.json: OK
+docs/akm3/PLAN.json: OK
+docs/akm3/RESEARCH_SSOT_KO.md: OK
+artifacts/akm4_e1_affine_flow_20261201/C08_independent.rs: OK
+artifacts/akm4_e1_affine_flow_20261201/C08_benchmark.rs: OK
+artifacts/akm4_e1_affine_flow_20261201/C08_INDEPENDENT.json: OK
+artifacts/akm4_e1_affine_flow_20261201/C08_BENCHMARK.json: OK
+target/release/metroflow-akm4-e1: OK
+target/release/metroflow-akm3-k05: OK

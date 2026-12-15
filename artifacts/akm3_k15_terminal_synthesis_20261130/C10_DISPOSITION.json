@@ -1,0 +1,1151 @@
+{
+  "schema": "metroflow_akm3_k15_disposition_v1",
+  "node": "K15",
+  "status": "VERIFIED_SCOPED",
+  "decision": "CLOSE_AKM3_SCOPED_POSITIVE_AND_NEGATIVE",
+  "attempt": 1,
+  "source_head": "37bcca680259d5196a1c359ef3a1cd55e0ca33ed",
+  "epoch_terminal": true,
+  "original_v03": "BLOCKED_UNCHANGED",
+  "release_accepted": false,
+  "original_transport_ticks": 0,
+  "new_research_full_days_passed": 0,
+  "research_full_days_passed": 3,
+  "original_full_days_passed": 0,
+  "original_8h_refinements_passed": 0,
+  "original_native_active_prefix_ticks": 12,
+  "original_native_preservice_ticks": 18,
+  "scope": "finite evidence synthesis only, no new transport or independent full dynamics integration",
+  "verified_evidence_files": 417,
+  "verified_evidence_bytes": 662968728,
+  "lock_sha256": "a75614bf459634515da5a619965a04f9f291410bf55bd909e465406b809b372e",
+  "pooled": {
+    "bus_noncar_share_of_unsupported": 0.9913217936801146,
+    "cargo": {
+      "active_g": 0,
+      "completed_g": 2998275,
+      "pending_g": 0,
+      "source_g": 3000000,
+      "supported_g": 2998275,
+      "unreleased_g": 0,
+      "unsupported_g": 1725
+    },
+    "carrier_runs_across_scenarios": 2814131,
+    "executed_steps": 810610,
+    "logical_steps": 2073600,
+    "minimum_additional_support_q_for_full_source": 2190832300960000,
+    "mode_totals": {
+      "bus": {
+        "active_q": 0,
+        "completed_chain_q": 2090096880000,
+        "completed_q": 4180193760000,
+        "conditional_completion_fraction": 1.0,
+        "pending_q": 0,
+        "source_completion_fraction": 0.003073671882352941,
+        "source_q": 1360000000000000,
+        "support_fraction": 0.003073671882352941,
+        "supported_q": 4180193760000,
+        "unreleased_q": 0,
+        "unsupported_q": 1355819806240000
+      },
+      "car": {
+        "active_q": 0,
+        "completed_chain_q": 1622493752640000,
+        "completed_q": 3244987505280000,
+        "conditional_completion_fraction": 1.0,
+        "pending_q": 0,
+        "source_completion_fraction": 0.9941750935294118,
+        "source_q": 3264000000000000,
+        "support_fraction": 0.9941750935294118,
+        "supported_q": 3244987505280000,
+        "unreleased_q": 0,
+        "unsupported_q": 19012494720000
+      },
+      "noncar": {
+        "active_q": 0,
+        "completed_chain_q": 0,
+        "completed_q": 0,
+        "conditional_completion_fraction": null,
+        "pending_q": 0,
+        "source_completion_fraction": 0.0,
+        "source_q": 816000000000000,
+        "support_fraction": 0.0,
+        "supported_q": 0,
+        "unreleased_q": 0,
+        "unsupported_q": 816000000000000
+      }
+    },
+    "owner_cohorts_across_scenarios": 1406419,
+    "quanta_per_person": 16000000000,
+    "scope": "sum over three distinct synthetic scenario-days, not a single city or sample population inference",
+    "skipped_steps": 1262990,
+    "total": {
+      "active_q": 0,
+      "completed_chain_q": 1624583849520000,
+      "completed_q": 3249167699040000,
+      "conditional_completion_fraction": 1.0,
+      "pending_q": 0,
+      "source_completion_fraction": 0.5972734740882353,
+      "source_q": 5440000000000000,
+      "support_fraction": 0.5972734740882353,
+      "supported_q": 3249167699040000,
+      "unreleased_q": 0,
+      "unsupported_q": 2190832300960000
+    },
+    "unique_research_days": 3
+  },
+  "cases": [
+    {
+      "address_cap_bytes": 6442450944,
+      "cargo": {
+        "active_g": 0,
+        "completed_g": 998825,
+        "pending_g": 0,
+        "source_g": 1000000,
+        "supported_g": 998825,
+        "unreleased_g": 0,
+        "unsupported_g": 1175
+      },
+      "case": "valley_weekday_s7",
+      "checkpoint_sha": "680a78d7dcf4c76468b928869ddf7267bba063dd564f44dcd80926f18d799b0b",
+      "cohorts": 152220,
+      "executed_steps": 286450,
+      "key": {
+        "city": "e87e3defce20e14760d08ba405b84ebc033856a0ce630467c96761de2bcd8393",
+        "horizon_s": 86400,
+        "input_sha": "18440444f0f78f3435abff6360b36369917000dc9eee0847bb9de7fd4acc128d",
+        "model": "akm3-k11-valley-weighted-rank-v0",
+        "schedule": "61bf90204d22e3442c565f3f62b8ef4cba7d7be3e74b1d33e6c8bcf96208c920",
+        "source_sha": "2088b2df7a0bb0503adea24bfcdec196758171d5d52f64f42b03269dcb008bd3"
+      },
+      "links": 1586,
+      "links_used": 1212,
+      "logical_steps": 691200,
+      "modes": {
+        "bus": {
+          "active_q": 0,
+          "completed_chain_q": 1587025920000,
+          "completed_q": 3174051840000,
+          "pending_q": 0,
+          "source_q": 480000000000000,
+          "supported_q": 3174051840000,
+          "unreleased_q": 0,
+          "unsupported_q": 476825948160000
+        },
+        "car": {
+          "active_q": 0,
+          "completed_chain_q": 570959403264000,
+          "completed_q": 1141918806528000,
+          "pending_q": 0,
+          "source_q": 1152000000000000,
+          "supported_q": 1141918806528000,
+          "unreleased_q": 0,
+          "unsupported_q": 10081193472000
+        },
+        "noncar": {
+          "active_q": 0,
+          "completed_chain_q": 0,
+          "completed_q": 0,
+          "pending_q": 0,
+          "source_q": 288000000000000,
+          "supported_q": 0,
+          "unreleased_q": 0,
+          "unsupported_q": 288000000000000
+        }
+      },
+      "original_credit": 0,
+      "peak_as_bytes": 422346752,
+      "peak_rss_bytes": 355680256,
+      "rank": {
+        "delivered": 4581659038112000,
+        "dispatched": 4581659038112000,
+        "live": 0,
+        "pending": 0
+      },
+      "receipt_sha": "d28c8eb371920537f8f6ab32fb6761d8417ab9a41eae22e57c55c3f008097aee",
+      "runs": 304672,
+      "skipped_steps": 404750,
+      "source_completion": 0.5964025304,
+      "source_population": 100000,
+      "state_sha": "f828e1e7d67ae263504bc87cce598c21d0d68e35e59ec469c9d801d033390f4b",
+      "step_s": 0.125,
+      "supported_completion": 1.0,
+      "total": {
+        "active_q": 0,
+        "completed_chain_q": 572546429184000,
+        "completed_q": 1145092858368000,
+        "pending_q": 0,
+        "source_q": 1920000000000000,
+        "supported_q": 1145092858368000,
+        "unreleased_q": 0,
+        "unsupported_q": 774907141632000
+      },
+      "wall_s": 29.62448452
+    },
+    {
+      "address_cap_bytes": 6442450944,
+      "cargo": {
+        "active_g": 0,
+        "completed_g": 999850,
+        "pending_g": 0,
+        "source_g": 1000000,
+        "supported_g": 999850,
+        "unreleased_g": 0,
+        "unsupported_g": 150
+      },
+      "case": "river_weekday_s17",
+      "checkpoint_sha": "d8ab2d8c95c7671cc98bba1fd1796d345a2f7c44e5bbcd46cd9718f8eb4001b8",
+      "cohorts": 847041,
+      "executed_steps": 292265,
+      "key": {
+        "city": "85d1c4351f39ded22781779f16bbbbb454bc29e73c500b18c030cd523c7bb088",
+        "horizon_s": 86400,
+        "input_sha": "6e09362e9b8d8d33a2081c96a3b18f56bad0ca54f74b3cb0ef7e4eea07673baa",
+        "model": "akm3-k13-source-weighted-rank-v0",
+        "schedule": "0eb9a13b0878b39793c1d50033d9898c8728a0cb4446536607d8982aeba5f225",
+        "source_sha": "dfea9809dd226bf655fd2151959605b35bffa8c7179d5c1010bfc813fd2edb1f"
+      },
+      "links": 3158,
+      "links_used": 2644,
+      "logical_steps": 691200,
+      "modes": {
+        "bus": {
+          "active_q": 0,
+          "completed_chain_q": 503070960000,
+          "completed_q": 1006141920000,
+          "pending_q": 0,
+          "source_q": 480000000000000,
+          "supported_q": 1006141920000,
+          "unreleased_q": 0,
+          "unsupported_q": 478993858080000
+        },
+        "car": {
+          "active_q": 0,
+          "completed_chain_q": 573399362736000,
+          "completed_q": 1146798725472000,
+          "pending_q": 0,
+          "source_q": 1152000000000000,
+          "supported_q": 1146798725472000,
+          "unreleased_q": 0,
+          "unsupported_q": 5201274528000
+        },
+        "noncar": {
+          "active_q": 0,
+          "completed_chain_q": 0,
+          "completed_q": 0,
+          "pending_q": 0,
+          "source_q": 288000000000000,
+          "supported_q": 0,
+          "unreleased_q": 0,
+          "unsupported_q": 288000000000000
+        }
+      },
+      "original_credit": 0,
+      "peak_as_bytes": 2534707200,
+      "peak_rss_bytes": 2030911488,
+      "rank": {
+        "delivered": 4599642877888000,
+        "dispatched": 4599642877888000,
+        "live": 0,
+        "pending": 0
+      },
+      "receipt_sha": "36cd55608a3342d91e34d6ebae47cb4ceb4311a4055a5549a50b79690569ffae",
+      "runs": 1694642,
+      "skipped_steps": 398935,
+      "source_completion": 0.5978150351,
+      "source_population": 100000,
+      "state_sha": "afedcd8697617e9274dce4f6ac9471dd7c3a3151633d42cefc26fd6c3be6f982",
+      "step_s": 0.125,
+      "supported_completion": 1.0,
+      "total": {
+        "active_q": 0,
+        "completed_chain_q": 573902433696000,
+        "completed_q": 1147804867392000,
+        "pending_q": 0,
+        "source_q": 1920000000000000,
+        "supported_q": 1147804867392000,
+        "unreleased_q": 0,
+        "unsupported_q": 772195132608000
+      },
+      "wall_s": 154.995870842
+    },
+    {
+      "address_cap_bytes": 6442450944,
+      "cargo": {
+        "active_g": 0,
+        "completed_g": 999600,
+        "pending_g": 0,
+        "source_g": 1000000,
+        "supported_g": 999600,
+        "unreleased_g": 0,
+        "unsupported_g": 400
+      },
+      "case": "coastal_weekend_s41",
+      "checkpoint_sha": "d8f4ae7f2f62c85f22457cea9bedd73d1adfe6599091c2090d048d00bce8870e",
+      "cohorts": 407158,
+      "executed_steps": 231895,
+      "key": {
+        "city": "dabc78e1c5c574f492dd8b009af0348b4c22bf5efc5f5c5983d8e6b16d7250d5",
+        "horizon_s": 86400,
+        "input_sha": "03d8fa48184c1b6191c23b8cbcbfda56a4e3cefec39adea3b5e1facd8bc0c12b",
+        "model": "akm3-k13-source-weighted-rank-v0",
+        "schedule": "c4e09dd03fa152304fd4d74ecd585e54299a513c0eae31873a67ed6a2f615fee",
+        "source_sha": "dd7c954a970a740111beac441dfb840505fe25b4f8eb5300727a3aede4b4392a"
+      },
+      "links": 2696,
+      "links_used": 2348,
+      "logical_steps": 691200,
+      "modes": {
+        "bus": {
+          "active_q": 0,
+          "completed_chain_q": 0,
+          "completed_q": 0,
+          "pending_q": 0,
+          "source_q": 400000000000000,
+          "supported_q": 0,
+          "unreleased_q": 0,
+          "unsupported_q": 400000000000000
+        },
+        "car": {
+          "active_q": 0,
+          "completed_chain_q": 478134986640000,
+          "completed_q": 956269973280000,
+          "pending_q": 0,
+          "source_q": 960000000000000,
+          "supported_q": 956269973280000,
+          "unreleased_q": 0,
+          "unsupported_q": 3730026720000
+        },
+        "noncar": {
+          "active_q": 0,
+          "completed_chain_q": 0,
+          "completed_q": 0,
+          "pending_q": 0,
+          "source_q": 240000000000000,
+          "supported_q": 0,
+          "unreleased_q": 0,
+          "unsupported_q": 240000000000000
+        }
+      },
+      "original_credit": 0,
+      "peak_as_bytes": 1238532096,
+      "peak_rss_bytes": 958263296,
+      "rank": {
+        "delivered": 3829847829120000,
+        "dispatched": 3829847829120000,
+        "live": 0,
+        "pending": 0
+      },
+      "receipt_sha": "19f57b50d4e9b3d8ee77687c7a7ddbdbfb7740e9ec93adfd43af931f857d28be",
+      "runs": 814817,
+      "skipped_steps": 459305,
+      "source_completion": 0.5976687333,
+      "source_population": 100000,
+      "state_sha": "b3474a4e992da40f58f2f9b7b12d791eadb6290afb02c0fdcc5a8f2230ca1510",
+      "step_s": 0.125,
+      "supported_completion": 1.0,
+      "total": {
+        "active_q": 0,
+        "completed_chain_q": 478134986640000,
+        "completed_q": 956269973280000,
+        "pending_q": 0,
+        "source_q": 1600000000000000,
+        "supported_q": 956269973280000,
+        "unreleased_q": 0,
+        "unsupported_q": 643730026720000
+      },
+      "wall_s": 73.606448363
+    }
+  ],
+  "scientific_claims": {
+    "axioms": [
+      {
+        "id": "A1",
+        "limit": "continuous characteristic local; city rank transport is first order",
+        "nodes": [
+          "K03"
+        ],
+        "status": "LOCAL_ONLY"
+      },
+      {
+        "id": "A2",
+        "limit": "cohort mass, not distinct individual population; unsupported modes remain",
+        "nodes": [
+          "K05",
+          "K06",
+          "K07",
+          "K12",
+          "K13"
+        ],
+        "status": "SCOPED"
+      },
+      {
+        "id": "A3",
+        "limit": "finite causal completed passages in authored lab; fixed routes in full days",
+        "nodes": [
+          "K08"
+        ],
+        "status": "LAB_ONLY"
+      },
+      {
+        "id": "A4",
+        "limit": "positive cone and integer rank partitions in registered domains",
+        "nodes": [
+          "K01",
+          "K04",
+          "K05"
+        ],
+        "status": "SCOPED_EXACT"
+      },
+      {
+        "id": "A5",
+        "limit": "pair-only nonclosure and open-network liveness defect",
+        "nodes": [
+          "K01",
+          "K02"
+        ],
+        "status": "PARTIAL_NEGATIVE"
+      },
+      {
+        "id": "A6",
+        "limit": "mechanical and behavioral separation; no calibrated value model",
+        "nodes": [
+          "K03",
+          "K08"
+        ],
+        "status": "LAB_ONLY"
+      },
+      {
+        "id": "A7",
+        "limit": "lagged small lab growth, not integrated with 100k full-day runs",
+        "nodes": [
+          "K08",
+          "K09"
+        ],
+        "status": "LAB_ONLY"
+      }
+    ],
+    "matched_economy": {
+      "allocation_trials": 2,
+      "baseline_requested_alloc_bytes": 1395413624,
+      "combined_requested_alloc_bytes": 979751409,
+      "confirmation": {
+        "baseline": {
+          "simulation_median_s": 0.524396749,
+          "total_median_s": 3.8867495549999997,
+          "window_median_s": 2.0985729969999998
+        },
+        "combined": {
+          "simulation_median_s": 0.4118298330000001,
+          "total_median_s": 3.561457164,
+          "window_median_s": 1.6370450650000001
+        },
+        "simd": {
+          "simulation_median_s": 0.4586369659999999,
+          "total_median_s": 3.73287226,
+          "window_median_s": 1.692276535
+        }
+      },
+      "confirmation_trials": 9,
+      "hot_loop_alloc_realloc_requested_bytes": [
+        300177,
+        8849,
+        52037576
+      ],
+      "main": [
+        {
+          "baseline_total_s": 3.887263873,
+          "baseline_window_s": 2.087886696,
+          "combined_total_s": 3.122320565,
+          "combined_window_s": 1.618858453,
+          "stress": false,
+          "total_speedup": 1.2449919193354833,
+          "window_speedup": 1.2897277659642303
+        },
+        {
+          "baseline_total_s": 3.634663022,
+          "baseline_window_s": 2.127521219,
+          "combined_total_s": 3.850296083,
+          "combined_window_s": 1.640856113,
+          "stress": true,
+          "total_speedup": 0.9439957197182646,
+          "window_speedup": 1.2965921887631109
+        }
+      ],
+      "main_trials": 60,
+      "scope": "same K09 authored 34-link workload; no original native speedup claim",
+      "selected": "combined_scalar_1",
+      "zero_heap_hot_loop": false
+    },
+    "questions": [
+      {
+        "evidence": {
+          "carry_local_gate": true,
+          "carry_network_drained": false,
+          "coupled_network_drained": false,
+          "coupled_ring_gate": true,
+          "ring_aggregates": [
+            {
+              "all_matched": true,
+              "arm": "OrderedAdjacent",
+              "errors": [
+                3.924222340376221e-06,
+                2.5710482042174774e-06,
+                4.771968797672491e-07,
+                3.1395592587188555e-06
+              ]
+            },
+            {
+              "all_matched": true,
+              "arm": "Annealed",
+              "errors": [
+                0.010335283090290685,
+                0.00038497874957388773,
+                0.0013232514493324882,
+                0.020371070694031657
+              ]
+            },
+            {
+              "all_matched": true,
+              "arm": "Local",
+              "errors": [
+                0.010615685833445842,
+                0.0003174720866488396,
+                0.0014331931093556013,
+                0.019267550963376606
+              ],
+              "gate": false
+            },
+            {
+              "all_matched": true,
+              "arm": "Context",
+              "errors": [
+                0.0039017454042802042,
+                5.7598733701880236e-05,
+                0.0005971273937236523,
+                0.004614207887551296
+              ],
+              "gate": true
+            }
+          ]
+        },
+        "id": "Q1",
+        "nodes": [
+          "K01",
+          "K02",
+          "K03"
+        ],
+        "remaining": "general interacting kinetic generator and liveness; no network closure promotion",
+        "status": "PARTIAL_LOCAL_POSITIVE_NETWORK_NEGATIVE"
+      },
+      {
+        "evidence": {
+          "aligned_spatial_exact": true,
+          "carrier_atom_transfers": 8924160,
+          "fv_runs": 36,
+          "network_runs": 60,
+          "original_full_chain_ceiling_q": 0,
+          "original_parent_aware_bus_ceiling_q": 8988060000,
+          "owner_arms": 18,
+          "owner_atom_transfers": 6445260
+        },
+        "id": "Q2",
+        "nodes": [
+          "K04",
+          "K05",
+          "K06",
+          "K07"
+        ],
+        "remaining": "general kinetic/rank bridge, heterogeneous moving junction and continuum convergence",
+        "status": "SCOPED_FIRST_ORDER"
+      },
+      {
+        "evidence": {
+          "recurring_fixed_s": 357.5,
+          "recurring_gain_fraction": 0.593006993006993,
+          "recurring_wide_s": 145.5,
+          "stale_fixed_s": 105.5,
+          "stale_harm_fraction": 0.3791469194312796,
+          "stale_wide_s": 145.5
+        },
+        "id": "Q3",
+        "nodes": [
+          "K08"
+        ],
+        "remaining": "dynamic routing at city scale, behavioral calibration and active topology edit",
+        "status": "SCOPED_CAUSAL_PAIRED"
+      },
+      {
+        "evidence": {
+          "add_remove_completed_legs": 44,
+          "control_completed_legs": 36
+        },
+        "id": "Q4",
+        "nodes": [
+          "K08"
+        ],
+        "remaining": "city-scale feedback and policy checkpoint/restart",
+        "status": "SCOPED_LAGGED_LAB"
+      },
+      {
+        "evidence": {
+          "authored_100k_windows": [
+            {
+              "active_runs": 0,
+              "bridges": [
+                {
+                  "completed_crossing_rank": 147525120,
+                  "completed_crossing_runs": 18578,
+                  "distinct_completed_origin_districts": 8,
+                  "edge": "bridge-01",
+                  "entered_rank": 147525120,
+                  "exited_rank": 147525120,
+                  "gross_cut_upper_rank": 322560000
+                },
+                {
+                  "completed_crossing_rank": 147525120,
+                  "completed_crossing_runs": 18578,
+                  "distinct_completed_origin_districts": 8,
+                  "edge": "bridge-10",
+                  "entered_rank": 147525120,
+                  "exited_rank": 147525120,
+                  "gross_cut_upper_rank": 322560000
+                }
+              ],
+              "completed": 120000,
+              "horizon_end_s": 72000,
+              "horizon_start_s": 21600,
+              "population": 100000,
+              "requested": 120000,
+              "residual": 0,
+              "stress": false
+            },
+            {
+              "active_runs": 4446,
+              "bridges": [
+                {
+                  "completed_crossing_rank": 138516480,
+                  "completed_crossing_runs": 17424,
+                  "distinct_completed_origin_districts": 8,
+                  "edge": "bridge-01",
+                  "entered_rank": 138873600,
+                  "exited_rank": 138582880,
+                  "gross_cut_upper_rank": 276480000
+                },
+                {
+                  "completed_crossing_rank": 138877440,
+                  "completed_crossing_runs": 17474,
+                  "distinct_completed_origin_districts": 8,
+                  "edge": "bridge-10",
+                  "entered_rank": 139158720,
+                  "exited_rank": 138948960,
+                  "gross_cut_upper_rank": 276480000
+                }
+              ],
+              "completed": 113885,
+              "horizon_end_s": 72000,
+              "horizon_start_s": 21600,
+              "population": 100000,
+              "requested": 120000,
+              "residual": 6115,
+              "stress": true
+            }
+          ]
+        },
+        "id": "Q5",
+        "nodes": [
+          "K09",
+          "K10",
+          "K11",
+          "K12",
+          "K13",
+          "K14"
+        ],
+        "remaining": "all-source support, dynamic LUTI at scale, full-day refinement, original native acceptance",
+        "status": "THREE_RESEARCH_DAYS_PRODUCT_BLOCKED"
+      }
+    ],
+    "refinement": {
+      "Coastal": {
+        "coarse": {
+          "bytes": 258902,
+          "canonical_bytes": 140094231,
+          "sha256": "511b593611acc68a52f8290ce4f91a9ac8fdd97d491c91b788693f039f271144",
+          "state_sha256": "306f22bd2e9dcaa9baa40e748ff6df4867f440b46a7ddccdefc36d6b1242d5f5"
+        },
+        "coarse_completed_q": 0,
+        "coarse_only_q": 0,
+        "conditional_time_defined": false,
+        "delta_completed_q": 0,
+        "fine": {
+          "bytes": 270975,
+          "canonical_bytes": 152376029,
+          "sha256": "8e7bc1bdc5fadacc240fbad2508e7f75b34be7859957964b6fa1bfb493eef0a8",
+          "state_sha256": "62a1622fb450a2f7c266a61e822154bb1c292af722fe84851843aa0817d09224"
+        },
+        "fine_completed_q": 0,
+        "fine_only_q": 0,
+        "fine_peak_as_bytes": 1238532096,
+        "fine_peak_rss_bytes": 957960192,
+        "fine_wall_s": 10.555653595,
+        "full_canonical_bytes": 419368412,
+        "full_checkpoint_bytes": 47232682,
+        "full_peak_rss_bytes": 958263296,
+        "full_wall_s": 73.606448363,
+        "matched_completed_legs": 0,
+        "matched_completed_q": 0,
+        "max_abs_delta_s": null,
+        "owners_checked": 407158,
+        "p95_abs_delta_s": null,
+        "scope": "8h matched prefix only; undefined completion-time differences if no completed legs",
+        "weighted_mean_abs_delta_s": null
+      },
+      "River": {
+        "coarse": {
+          "bytes": 10680260,
+          "canonical_bytes": 338446321,
+          "sha256": "37d53310e72ca769b54cc2752a54c3ac05427d6b0685c71f056b8f25133c9417",
+          "state_sha256": "98d10bbeea3f8a229260d938bfe4391f844e444bc781db61143ada0cbca78308"
+        },
+        "coarse_completed_q": 150942411936000,
+        "coarse_only_q": 0,
+        "conditional_time_defined": true,
+        "delta_completed_q": 19429344000,
+        "fine": {
+          "bytes": 11190949,
+          "canonical_bytes": 370397610,
+          "sha256": "d75895c45010e546c51b3dcb8f062be219d06d5f35498bb121320594b6a88cf7",
+          "state_sha256": "4bacfa2b1446c44736d248327f6416d2ac92713ac4cfb31a87f407bf8330cc64"
+        },
+        "fine_completed_q": 150961841280000,
+        "fine_only_q": 19429344000,
+        "fine_peak_as_bytes": 2534707200,
+        "fine_peak_rss_bytes": 2031173632,
+        "fine_wall_s": 33.775620333,
+        "full_canonical_bytes": 846042671,
+        "full_checkpoint_bytes": 98763249,
+        "full_peak_rss_bytes": 2030911488,
+        "full_wall_s": 154.995870842,
+        "matched_completed_legs": 111327,
+        "matched_completed_q": 150942411936000,
+        "max_abs_delta_s": 19.0,
+        "owners_checked": 847041,
+        "p95_abs_delta_s": 1.25,
+        "scope": "8h matched prefix only; undefined completion-time differences if no completed legs",
+        "weighted_mean_abs_delta_s": 0.6207806667600486
+      },
+      "Valley": {
+        "mass_weighted_mean_abs_delta_s": 0.6052734774312302,
+        "matched_completed_leg_records": 20852,
+        "matched_completed_person_equivalent": 9640.216482,
+        "max_abs_completion_time_delta_s": 15.4375,
+        "median_abs_delta_s": 0.5625,
+        "p95_abs_delta_s": 1.25,
+        "scope": "matched completed owner-leg only; censored remainder is not silently matched; no convergence tolerance"
+      },
+      "scope": "8h weighted research prefix only, not full-day convergence or original 10s/5s"
+    }
+  },
+  "original": {
+    "frontier": {
+      "advance_s": 106.591787182,
+      "byte_trace_exceedances": 0,
+      "candidate_vs_old_fraction": "15807743/79793302",
+      "excess_fraction": "1152979/94448066",
+      "excess_rows": 1152979,
+      "failure": {
+        "kind": "Resource",
+        "message": "packet state budget"
+      },
+      "largest_measured_byte_ratio": 0.9677454500810563,
+      "largest_measured_byte_ratio_site": "road_work:entry interval split",
+      "logical_record_limit": 94448066,
+      "old_cell_parts": 79793302,
+      "peak_rss_bytes": 4017897472,
+      "rejected_logical_rows": 95601045,
+      "required_bytes": 4387280957,
+      "retained_s": 25750.0,
+      "rollback_exact": true,
+      "site_limit_bytes": 4533507191,
+      "start_s": 25750,
+      "target_s": 25760,
+      "wall_s": 140.744180273
+    },
+    "full_days": 0,
+    "historical_adaptive_failure": {
+      "all_junction_transfer_calls": 64791,
+      "all_junction_transfer_head_rows": 8091968,
+      "attempt_s": 25780,
+      "byte_guards_exceeded": 0,
+      "checkpoint_sha256": "65017b6f31149ac355609b45bab53510608359568a9f88a6d40729cf52ec183d",
+      "failure": {
+        "kind": "Resource",
+        "message": "packet junction budget"
+      },
+      "first_rejected_iteration": 20001,
+      "guard_source": "crates/metroflow-rust/src/v1_road.rs:4711-4718",
+      "junction_iterations_limit": 20000,
+      "next_measurement": "Per-junction ready-head count, retired heads, new-ready events, receiving/free-space exhaustion, clock steps and sub-ulp progress. Prove structural bound and batch only identical-rate causal spans with exact order/observables; do not remove guard.",
+      "note": "transfer calls are total across junctions, not per-junction iterations. Failed junction id, head count and retirement/future/exhaustion counts not recorded; cannot distinguish genuine event count from non-progress by this receipt alone. No cap change.",
+      "recovered_s": 25760,
+      "start_s": 25760,
+      "status": "BLOCKED_WORK_EVENT_COUNT"
+    },
+    "new_frontier_ticks": 0,
+    "original_active_prefix": {
+      "checkpoint_bytes": 145875782,
+      "checkpoint_sha256": "8ed19951eb37d31916542f6c6735ea0b193d2da5b430a440cb936efa7b054568",
+      "end_s": 25440,
+      "historical_next_blocker_not_resolved": true,
+      "logical_sha256": "97e4203d342d1a85d4a80d0f6ea05ea00a83575245beb147261a83940276be43",
+      "peak_rss_bytes": 782856192,
+      "recovery_exact": true,
+      "start_s": 25320,
+      "step_s": 10,
+      "wall_s": 12.069028433
+    },
+    "original_native_active_prefix_ticks": 12,
+    "original_native_preservice_ticks": 18,
+    "refinements": 0,
+    "release_accepted": false,
+    "required_full_days": 9,
+    "required_refinements": 3,
+    "status": "BLOCKED_UNCHANGED"
+  },
+  "migration": {
+    "active_backend": "Rust",
+    "frontend": "Python stdlib read-only",
+    "groups": [
+      {
+        "bytes": 498422,
+        "files": 74,
+        "language": "Python",
+        "newline_count": 9465,
+        "role": "archived_independent_oracle"
+      },
+      {
+        "bytes": 1378183,
+        "files": 183,
+        "language": "Python",
+        "newline_count": 30592,
+        "role": "historical_tool_or_oracle_needs_consumer_review"
+      },
+      {
+        "bytes": 15812,
+        "files": 3,
+        "language": "Python",
+        "newline_count": 264,
+        "role": "isolated_frontend"
+      },
+      {
+        "bytes": 17593,
+        "files": 3,
+        "language": "Python",
+        "newline_count": 380,
+        "role": "legacy_cli_adapter_with_oracle"
+      },
+      {
+        "bytes": 3722257,
+        "files": 249,
+        "language": "Python",
+        "newline_count": 92315,
+        "role": "legacy_science_or_support_not_certified_ported"
+      },
+      {
+        "bytes": 141301,
+        "files": 13,
+        "language": "Python",
+        "newline_count": 3787,
+        "role": "legacy_ui_needs_consumer_review"
+      },
+      {
+        "bytes": 21408,
+        "files": 1,
+        "language": "Python",
+        "newline_count": 388,
+        "role": "receipt_presentation"
+      },
+      {
+        "bytes": 2246277,
+        "files": 327,
+        "language": "Python",
+        "newline_count": 57629,
+        "role": "reference_or_regression_test"
+      },
+      {
+        "bytes": 9367,
+        "files": 1,
+        "language": "Rust",
+        "newline_count": 321,
+        "role": "historical_tool_or_oracle_needs_consumer_review"
+      },
+      {
+        "bytes": 2808809,
+        "files": 159,
+        "language": "Rust",
+        "newline_count": 69521,
+        "role": "rust_source"
+      }
+    ],
+    "inventory_scope": "tracked C01 source snapshot, not function parity or port percentage",
+    "inventory_snapshot_sha256": "92b8bbe24557bfe7754eff7bbd7c36875772a03663bb6f92696cddbca1e27c30",
+    "legacy_full_port": false,
+    "residual_consumer_families": [
+      "src/metroflow/v1 and native_cli legacy adapters",
+      "src/metroflow/city,terrain_city,map geometry",
+      "src/metroflow/active_suffix,traffic,flow,pure_traffic kinetic/reference",
+      "src/metroflow/demand,routing,learning,landuse,sim legacy behavior",
+      "tools/run_v1_acceptance.py and run_v1_local_acceptance.py historical acceptance",
+      "src/metroflow/benchmarks and metrics, legacy UI/viz"
+    ],
+    "source_file_inventory": "artifacts/akm3_k15_terminal_synthesis_20261130/C01_inventory.json"
+  },
+  "tests": {
+    "status": "PASS",
+    "rust_passed": 155,
+    "rust_ignored": 0,
+    "frontend_passed": 16,
+    "independent": "PASS",
+    "replay": "BYTE_IDENTICAL",
+    "original_native_rerun": "NOT_RUN_NO_SOLVER_CHANGE_K14_PRIOR_TESTS_RETAINED",
+    "full_workspace_ci": "NOT_RUN",
+    "final_inventory_scope": "C09 staged source snapshot before C09 commit, excludes generated docs and no claim functional parity",
+    "final_inventory_sha256": "de5f644cab915851f741b1020a24341f3f374b9976607aa6ce6a8820b86a9eaa",
+    "final_inventory_groups": [
+      {
+        "bytes": 508211,
+        "files": 76,
+        "language": "Python",
+        "newline_count": 9560,
+        "role": "archived_independent_oracle"
+      },
+      {
+        "bytes": 1378183,
+        "files": 183,
+        "language": "Python",
+        "newline_count": 30592,
+        "role": "historical_tool_or_oracle_needs_consumer_review"
+      },
+      {
+        "bytes": 16926,
+        "files": 3,
+        "language": "Python",
+        "newline_count": 278,
+        "role": "isolated_frontend"
+      },
+      {
+        "bytes": 17593,
+        "files": 3,
+        "language": "Python",
+        "newline_count": 380,
+        "role": "legacy_cli_adapter_with_oracle"
+      },
+      {
+        "bytes": 3722257,
+        "files": 249,
+        "language": "Python",
+        "newline_count": 92315,
+        "role": "legacy_science_or_support_not_certified_ported"
+      },
+      {
+        "bytes": 141301,
+        "files": 13,
+        "language": "Python",
+        "newline_count": 3787,
+        "role": "legacy_ui_needs_consumer_review"
+      },
+      {
+        "bytes": 21408,
+        "files": 1,
+        "language": "Python",
+        "newline_count": 388,
+        "role": "receipt_presentation"
+      },
+      {
+        "bytes": 2246277,
+        "files": 327,
+        "language": "Python",
+        "newline_count": 57629,
+        "role": "reference_or_regression_test"
+      },
+      {
+        "bytes": 9367,
+        "files": 1,
+        "language": "Rust",
+        "newline_count": 321,
+        "role": "historical_tool_or_oracle_needs_consumer_review"
+      },
+      {
+        "bytes": 2849733,
+        "files": 161,
+        "language": "Rust",
+        "newline_count": 70528,
+        "role": "rust_source"
+      }
+    ]
+  },
+  "verification_benchmark": {
+    "status": "MEASURED_MATCHED_EVIDENCE_ONLY",
+    "input_files": 417,
+    "input_bytes": 662968728,
+    "all_result_bytes_equal": true,
+    "rows": [
+      {
+        "repeat": 0,
+        "mode": "verify",
+        "elapsed_s": 0.37495021300856024,
+        "peak_rss_kib": 4236,
+        "result_sha256": "28d0030301b3737530d26f23bee23d5801cad9f70ff2450d2d9a4cec6a1a456a"
+      },
+      {
+        "repeat": 0,
+        "mode": "verify-memory-reference",
+        "elapsed_s": 0.793696739943698,
+        "peak_rss_kib": 90408,
+        "result_sha256": "28d0030301b3737530d26f23bee23d5801cad9f70ff2450d2d9a4cec6a1a456a"
+      },
+      {
+        "repeat": 1,
+        "mode": "verify-memory-reference",
+        "elapsed_s": 0.7796005220152438,
+        "peak_rss_kib": 90008,
+        "result_sha256": "28d0030301b3737530d26f23bee23d5801cad9f70ff2450d2d9a4cec6a1a456a"
+      },
+      {
+        "repeat": 1,
+        "mode": "verify",
+        "elapsed_s": 0.3637581649236381,
+        "peak_rss_kib": 4124,
+        "result_sha256": "28d0030301b3737530d26f23bee23d5801cad9f70ff2450d2d9a4cec6a1a456a"
+      },
+      {
+        "repeat": 2,
+        "mode": "verify",
+        "elapsed_s": 0.36453958903439343,
+        "peak_rss_kib": 4236,
+        "result_sha256": "28d0030301b3737530d26f23bee23d5801cad9f70ff2450d2d9a4cec6a1a456a"
+      },
+      {
+        "repeat": 2,
+        "mode": "verify-memory-reference",
+        "elapsed_s": 0.8024925870122388,
+        "peak_rss_kib": 89960,
+        "result_sha256": "28d0030301b3737530d26f23bee23d5801cad9f70ff2450d2d9a4cec6a1a456a"
+      }
+    ],
+    "medians": {
+      "verify": {
+        "median_s": 0.36453958903439343,
+        "median_rss_kib": 4236
+      },
+      "verify-memory-reference": {
+        "median_s": 0.793696739943698,
+        "median_rss_kib": 90008
+      }
+    },
+    "mode_diagnostics": {
+      "bus": {
+        "source_person_legs": 85000.0,
+        "completed_person_legs": 261.26211,
+        "unsupported_person_legs": 84738.73789,
+        "source_completion": 0.003073671882352941,
+        "conditional_completion": 1.0
+      },
+      "car": {
+        "source_person_legs": 204000.0,
+        "completed_person_legs": 202811.71908,
+        "unsupported_person_legs": 1188.28092,
+        "source_completion": 0.9941750935294118,
+        "conditional_completion": 1.0
+      },
+      "noncar": {
+        "source_person_legs": 51000.0,
+        "completed_person_legs": 0.0,
+        "unsupported_person_legs": 51000.0,
+        "source_completion": 0.0,
+        "conditional_completion": null
+      }
+    },
+    "scope": "three paired fresh verifier invocations; existing OS page cache not cleared; memory reference reads entire individual file; streaming uses 64KiB; not traffic speedup"
+  },
+  "remaining_decisions": [
+    "Original exact lineage: differentiated order-preserving packet row reduction and measured same-physics recovery, no guard relaxation.",
+    "Separate product proposal for weighted rank: support gaps, scale causal routing/LUTI, active-window/full-day refinement, explicit model approval.",
+    "Scientific kinetic-to-rank bridge and network liveness: preserve K02/K03 negative witnesses."
+  ],
+  "limitations": [
+    "All three actual days are distinct weighted research instances; original native product remains blocked.",
+    "No new dynamics integration in K15. Local A1/A5 and small lab A3/A7 evidence cannot establish integrated city-scale physics.",
+    "K02 and K03 open-network candidate rejections, K09 stress residual, K10 nonzero hot-loop allocations, incomplete all-mode support and K14 failure preserved.",
+    "Three synthetic scenario-days pooled by exact source weights; not a 300k city or empirical estimate.",
+    "8h research prefix refinement only; Coastal conditional time difference undefined.",
+    "Legacy Python inventory role classification, not complete callgraph or functional parity.",
+    "Native subagent unavailable; serial execution and independent Python audit. C02 observed RED-GREEN; C03/C04 tests after implementation. No original solver change, full workspace CI or independently integrated full day."
+  ],
+  "next_node": null,
+  "automatic_next": false,
+  "no_new_epoch": true,
+  "evidence_sha256": {
+    "C01_baseline.json": "1080275b3658038fac3ba56d87dd4563a74d5a7b84b4a13f909d66697c276238",
+    "C01_inventory.json": "92b8bbe24557bfe7754eff7bbd7c36875772a03663bb6f92696cddbca1e27c30",
+    "C01_next.json": "0820bbc0977ac7a923f703e18842795a8f27fd519a90b00fdf8bcb3e63efb1d1",
+    "C01_theory.log": "3781e867fef5616a079b754ab614521afec5ee24b8deb0edbd3b3a31b573859d",
+    "C01_theory.sha256": "34e3887e754bbe30a49268cf7612c91f43d911b4633a23f2362345d4118ee376",
+    "C02_GREEN.log": "cc5c6d63d9366e9d54a31edaf3d0fea1ebf047dada9d480a5132c0e6e7427b59",
+    "C02_RED.log": "9ffd5569350010d7e4bd7359475e68e7ca9f86ffcc49f56345670366e9397363",
+    "C03_tests.log": "4a548828612ce6e757cad864987f6f3044a91370c4f83b2030b5a1dce0c0cc45",
+    "C04_tests.log": "c91611b8ef9fc6c21be90a9822f0cb8b94f735fd280d691c369d248b25a86900",
+    "C05_build.log": "6109ea20517f90900adf723e1295a96a1fbc807de9db7cb87cff3e0a92f8e1fd",
+    "C05_tests.log": "9fee21b7014b7445830f6942892dda59374517b18610330d123a0184bfa684f0",
+    "C06_binaries.sha256": "bda4ed81b40d88c5ae045785d6d0175fa7a5f6a503483f02610a43aa9bb168ad",
+    "C06_build.log": "d44789032245c03f6d7d8234c4cd1c611ca130f1f4a2eadfc2342812520c8839",
+    "C06_dependency_tree.txt": "e7178fd06a22f047520d0dc22d586e7eaea5b467cd2894065080557a619fb8ab",
+    "C06_frontend_tests.log": "edecde55c6deed9a44f005853dbf1b80bb79f5daf63b49aa23fa401cf6e41cc0",
+    "C06_verify.json": "28d0030301b3737530d26f23bee23d5801cad9f70ff2450d2d9a4cec6a1a456a",
+    "C07_frontend.json": "ed9197415a44e6b9ba839b24e3883958d275b6c8fca8b18ede080d95dcd19c9d",
+    "C07_synthesis.json": "d96f704edd85696c4412b54c1793eb02a42b1ea67d5ec4b296c5d27c91df201c",
+    "C08_benchmark.json": "f23c3190e73db736000db81c41f7df79766cd3486c9c5631ebac20bc4ef33de7",
+    "C08_benchmark.log": "3072c7432f19bd2bf15cecb0cf940ef994120d67c46e14c355e5764e7d9f6244",
+    "C08_benchmark.py": "736a16c93242415469daaa2ee4ab3578e20fad12522c167e2b0cfcd5679425be",
+    "C09_binaries.log": "5d5637a763c14f75f53b19f68cdc200e50efea599f293deca7debf16e773979f",
+    "C09_frontend_tests.log": "a42ed1fcabaf49fbe34a76f451f5fbf63bd7afef4c8b3c3a6e93441ecba29163",
+    "C09_independent.json": "7144dfd0d027d490cbe1a37d03ea5519a9f03188a2d1f848c5bd4aa38769d0e8",
+    "C09_independent.py": "a8657c45a0529f7297e1961d00cbbafc9e2f51ad95c3c7ad98f387927d99ecc8",
+    "C09_inventory.json": "de5f644cab915851f741b1020a24341f3f374b9976607aa6ce6a8820b86a9eaa",
+    "C09_replay.json": "d96f704edd85696c4412b54c1793eb02a42b1ea67d5ec4b296c5d27c91df201c",
+    "C09_rust_tests.log": "75ca81aaf1738d144d8da1d38ad4857251b91afb0626c3f892bf183b7afbf511",
+    "C09_summary.json": "c8dda584afd9bd78684bfe08899d7a48eaac826943f360584c3420e4c2764741",
+    "C09_theory.log": "3781e867fef5616a079b754ab614521afec5ee24b8deb0edbd3b3a31b573859d",
+    "R01.md": "5530598e06cfef0b9ace813b69f22047b0c75153d648193cc9a50246c48834fb",
+    "R01_CONSTITUTION.md": "d725154b46073f4f3b3aa2faf912ef6103588eeaf9ee8f48463aa6a5e62b00e0",
+    "R01_LOCK.json": "a75614bf459634515da5a619965a04f9f291410bf55bd909e465406b809b372e",
+    "R01_PRD.md": "7a92057a44f8cb744ba76b56cba58d576a6d6b060c7dcd9c08cc08a81f96ee27",
+    "R01_lock.py": "5a2898773c2f9bdc38190f431c44a84499c2d0b75e3e3668e99513996bad1160",
+    "R01_parent_plan.json": "8486041045a8bc4608a838342bd5455dd86485e2b2e9e6217ad7f0dacae1cb12",
+    "R02.md": "479f09d52d75b9901e8301d549c11c3287cc3ceeb0e93e15ace4f9db0195ef27",
+    "R03.md": "1bdf4a7e9650908813df9e38dbe0d6b522a59734568d1dac54ffe9b67a10d7db",
+    "R04.md": "9561c25202a6dbc6bd56dd6974fd63bd26ddb84dbadc9b868ac7e007e9fbe345",
+    "R05.md": "9f1dbf41fa671efc33109b18110721dfee506af073facc9508fb71cadd2a1ee1",
+    "R06.md": "db55b7e305cfdae83ac0743207c90fc87d263fcd27359b474cae0263ee5e5673",
+    "R07.md": "64bc0be928c7f404aa9594aa2ddc333f6ee9cfa88b836fc25babcd06f77f9c3f",
+    "R07_exact.json": "3d340e2f876da85030a4555a6b5f8667e749a45b94a24f15c36fe90a2377b831",
+    "R07_exact.py": "3a9acd313c5e6e52bb0fcea7490d77d4eb711c20fb3395eb9d8a60880084c929",
+    "R08.md": "e2a74a3ee78b402326e0bd65c65554924358ea192c060d1a91135d28a603f1b7",
+    "R09.md": "30c7ea2db48f9084c92f41450ebba3cbe2c14128f0229632632f5f5b93012918",
+    "R10.md": "5718047d43fdfdc0c3f5ecdb260bc998cb0f9bec310efaf784dfe1f66b08217c",
+    "runs/synthesis.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/synthesis.time": "be7918706accf1cb683edeb94fbe730ebb4053616b7abccf932f0be59579c68b",
+    "runs/verify-0-verify-memory-reference.json": "28d0030301b3737530d26f23bee23d5801cad9f70ff2450d2d9a4cec6a1a456a",
+    "runs/verify-0-verify-memory-reference.time": "89324d4f0f94d896f5a49c5fcde9244600b70737f6a457137424bc3d7edc07b2",
+    "runs/verify-0-verify.json": "28d0030301b3737530d26f23bee23d5801cad9f70ff2450d2d9a4cec6a1a456a",
+    "runs/verify-0-verify.time": "9c107e237f91e595b88936dc4dcabc3f20db2b01e3cc62817c0a9c56f0c08df8",
+    "runs/verify-1-verify-memory-reference.json": "28d0030301b3737530d26f23bee23d5801cad9f70ff2450d2d9a4cec6a1a456a",
+    "runs/verify-1-verify-memory-reference.time": "8fc19010f6d95e9b84b3c33b08c373d4889eb37d5f7c2c83b1d52d7995ba6f67",
+    "runs/verify-1-verify.json": "28d0030301b3737530d26f23bee23d5801cad9f70ff2450d2d9a4cec6a1a456a",
+    "runs/verify-1-verify.time": "4113238985bc2d2723bfcdf1dcd382176de3dae06e9dc7642491f5116ccc7129",
+    "runs/verify-2-verify-memory-reference.json": "28d0030301b3737530d26f23bee23d5801cad9f70ff2450d2d9a4cec6a1a456a",
+    "runs/verify-2-verify-memory-reference.time": "5993317b3a721e31ba385fdedddc291729f38dc97a9be937a25b10b92f1729f2",
+    "runs/verify-2-verify.json": "28d0030301b3737530d26f23bee23d5801cad9f70ff2450d2d9a4cec6a1a456a",
+    "runs/verify-2-verify.time": "9c107e237f91e595b88936dc4dcabc3f20db2b01e3cc62817c0a9c56f0c08df8"
+  }
+}

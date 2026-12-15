@@ -1,0 +1,2 @@
+Error: "usage: metroflow-akm3-k04 matrix|summary RAW|bench"
+Observed exit=1; classification=FEATURE_ABSENCE (existing CLI lacks audit command), not a numerical assertion failure.

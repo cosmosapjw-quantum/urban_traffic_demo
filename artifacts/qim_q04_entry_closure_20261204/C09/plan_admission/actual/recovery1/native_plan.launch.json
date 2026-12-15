@@ -1,0 +1,44 @@
+{
+  "administrative_command": true,
+  "argv": [
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/bin_c09_plan_final/metroflow",
+    "plan",
+    "validate",
+    "--root",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_20261204"
+  ],
+  "cwd": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204",
+  "environment": {
+    "AR": null,
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_BUILD_TARGET": null,
+    "CARGO_ENCODED_RUSTDOCFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_INCREMENTAL": null,
+    "CARGO_TARGET_DIR": "/home/cosmosapjw/metroflow_q04_native_economy_target_20261204",
+    "CC": null,
+    "CFLAGS": null,
+    "CXX": null,
+    "CXXFLAGS": null,
+    "LD": null,
+    "LDFLAGS": null,
+    "PATH": "/home/cosmosapjw/.elan/bin:/home/cosmosapjw/.local/bin:/home/cosmosapjw/.local/bin:/home/cosmosapjw/bin:/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/.bin:/home/cosmosapjw/node_modules/.bin:/home/node_modules/.bin:/node_modules/.bin:/home/cosmosapjw/.nvm/versions/node/v22.22.0/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/home/cosmosapjw/.opam/hol-light/bin:/home/cosmosapjw/.local/bin:/home/cosmosapjw/.nvm/versions/node/v22.22.0/bin:/home/cosmosapjw/.juliaup/bin:/home/cosmosapjw/.elan/bin:/home/cosmosapjw/.local/bin:/home/cosmosapjw/.cargo/bin:/home/cosmosapjw/.local/bin:/home/cosmosapjw/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+    "PYTHONDONTWRITEBYTECODE": null,
+    "PYTHONNOUSERSITE": null,
+    "PYTHONPATH": null,
+    "RUSTC": null,
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTDOCFLAGS": null,
+    "RUSTFLAGS": null,
+    "RUSTUP_TOOLCHAIN": null
+  },
+  "measurement_argv_prefix": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/C09_plan_admission/final_run_recovery1/native_plan.time"
+  ],
+  "new_physical_processes": 0,
+  "started_utc": "2026-12-04T23:52:11.655180+00:00"
+}

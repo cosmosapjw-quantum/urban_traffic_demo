@@ -1,0 +1,82 @@
+{
+  "status": "PINNED_BASELINE",
+  "inventory_commit": "c594bcb7287b8c62f580d26735c7bc83ff5ef736",
+  "inventory_sha256": "92b8bbe24557bfe7754eff7bbd7c36875772a03663bb6f92696cddbca1e27c30",
+  "lock_sha256": "a75614bf459634515da5a619965a04f9f291410bf55bd909e465406b809b372e",
+  "nodes": 15,
+  "files": 417,
+  "bytes": 662968728,
+  "inventory_groups": [
+    {
+      "bytes": 498422,
+      "files": 74,
+      "language": "Python",
+      "newline_count": 9465,
+      "role": "archived_independent_oracle"
+    },
+    {
+      "bytes": 1378183,
+      "files": 183,
+      "language": "Python",
+      "newline_count": 30592,
+      "role": "historical_tool_or_oracle_needs_consumer_review"
+    },
+    {
+      "bytes": 15812,
+      "files": 3,
+      "language": "Python",
+      "newline_count": 264,
+      "role": "isolated_frontend"
+    },
+    {
+      "bytes": 17593,
+      "files": 3,
+      "language": "Python",
+      "newline_count": 380,
+      "role": "legacy_cli_adapter_with_oracle"
+    },
+    {
+      "bytes": 3722257,
+      "files": 249,
+      "language": "Python",
+      "newline_count": 92315,
+      "role": "legacy_science_or_support_not_certified_ported"
+    },
+    {
+      "bytes": 141301,
+      "files": 13,
+      "language": "Python",
+      "newline_count": 3787,
+      "role": "legacy_ui_needs_consumer_review"
+    },
+    {
+      "bytes": 21408,
+      "files": 1,
+      "language": "Python",
+      "newline_count": 388,
+      "role": "receipt_presentation"
+    },
+    {
+      "bytes": 2246277,
+      "files": 327,
+      "language": "Python",
+      "newline_count": 57629,
+      "role": "reference_or_regression_test"
+    },
+    {
+      "bytes": 9367,
+      "files": 1,
+      "language": "Rust",
+      "newline_count": 321,
+      "role": "historical_tool_or_oracle_needs_consumer_review"
+    },
+    {
+      "bytes": 2808809,
+      "files": 159,
+      "language": "Rust",
+      "newline_count": 69521,
+      "role": "rust_source"
+    }
+  ],
+  "scope": "current evidence snapshot before K15 implementation, file roles not semantic port percentage"
+}

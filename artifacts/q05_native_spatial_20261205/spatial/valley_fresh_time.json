@@ -1,0 +1,505 @@
+{
+  "bin_count": 24,
+  "bins": [
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 60.0,
+      "last_s": 1200.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 1260.0,
+      "last_s": 2400.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 2460.0,
+      "last_s": 3600.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 3660.0,
+      "last_s": 4800.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 4860.0,
+      "last_s": 6000.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 6060.0,
+      "last_s": 7200.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 7260.0,
+      "last_s": 8400.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 8460.0,
+      "last_s": 9600.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 9660.0,
+      "last_s": 10800.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 10860.0,
+      "last_s": 12000.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 12060.0,
+      "last_s": 13200.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 13260.0,
+      "last_s": 14400.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 14460.0,
+      "last_s": 15600.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 15660.0,
+      "last_s": 16800.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 16860.0,
+      "last_s": 18000.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 18060.0,
+      "last_s": 19200.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 19260.0,
+      "last_s": 20400.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 0,
+      "atoms_min": 0,
+      "first_s": 20460.0,
+      "last_s": 21600.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 10,
+      "atoms_min": 4,
+      "first_s": 21660.0,
+      "last_s": 22800.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 14,
+      "atoms_min": 6,
+      "first_s": 22860.0,
+      "last_s": 24000.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 20,
+      "atoms_min": 12,
+      "first_s": 24060.0,
+      "last_s": 25200.0,
+      "pending_max": 0,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 1612,
+      "atoms_min": 32,
+      "first_s": 25260.0,
+      "last_s": 26400.0,
+      "pending_max": 3,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 1596,
+      "atoms_min": 1473,
+      "first_s": 26460.0,
+      "last_s": 27600.0,
+      "pending_max": 3,
+      "pending_min": 0,
+      "samples": 20
+    },
+    {
+      "atoms_max": 1565,
+      "atoms_min": 1481,
+      "first_s": 27660.0,
+      "last_s": 28800.0,
+      "pending_max": 3,
+      "pending_min": 0,
+      "samples": 20
+    }
+  ],
+  "executable_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad",
+  "hourly": [
+    {
+      "admissions": 0.0,
+      "hour": 0,
+      "max_atoms_on_road": 0.0,
+      "max_node_iterations": 1.0,
+      "max_pending": 0.0,
+      "node_iterations": 1185840.0,
+      "sinks": 0.0,
+      "transfers": 0.0,
+      "wall_s": 0.32783717899999965
+    },
+    {
+      "admissions": 0.0,
+      "hour": 1,
+      "max_atoms_on_road": 0.0,
+      "max_node_iterations": 1.0,
+      "max_pending": 0.0,
+      "node_iterations": 1185840.0,
+      "sinks": 0.0,
+      "transfers": 0.0,
+      "wall_s": 0.3116790350000001
+    },
+    {
+      "admissions": 0.0,
+      "hour": 2,
+      "max_atoms_on_road": 0.0,
+      "max_node_iterations": 1.0,
+      "max_pending": 0.0,
+      "node_iterations": 1185840.0,
+      "sinks": 0.0,
+      "transfers": 0.0,
+      "wall_s": 0.32331691299999943
+    },
+    {
+      "admissions": 0.0,
+      "hour": 3,
+      "max_atoms_on_road": 0.0,
+      "max_node_iterations": 1.0,
+      "max_pending": 0.0,
+      "node_iterations": 1185840.0,
+      "sinks": 0.0,
+      "transfers": 0.0,
+      "wall_s": 0.32374076399999974
+    },
+    {
+      "admissions": 0.0,
+      "hour": 4,
+      "max_atoms_on_road": 0.0,
+      "max_node_iterations": 1.0,
+      "max_pending": 0.0,
+      "node_iterations": 1185840.0,
+      "sinks": 0.0,
+      "transfers": 0.0,
+      "wall_s": 0.3283330030000004
+    },
+    {
+      "admissions": 0.0,
+      "hour": 5,
+      "max_atoms_on_road": 0.0,
+      "max_node_iterations": 1.0,
+      "max_pending": 0.0,
+      "node_iterations": 1185840.0,
+      "sinks": 0.0,
+      "transfers": 0.0,
+      "wall_s": 0.331793929
+    },
+    {
+      "admissions": 911.0,
+      "hour": 6,
+      "max_atoms_on_road": 20.0,
+      "max_node_iterations": 3.0,
+      "max_pending": 0.0,
+      "node_iterations": 2665968.0,
+      "sinks": 897.0,
+      "transfers": 914.0,
+      "wall_s": 0.9141906000000004
+    },
+    {
+      "admissions": 17761.0,
+      "hour": 7,
+      "max_atoms_on_road": 1623.0,
+      "max_node_iterations": 5.0,
+      "max_pending": 6.0,
+      "node_iterations": 79565617.0,
+      "sinks": 16287.0,
+      "transfers": 232566.0,
+      "wall_s": 45.75899303900003
+    },
+    {
+      "admissions": 35.0,
+      "hour": 8,
+      "max_atoms_on_road": 1505.0,
+      "max_node_iterations": 3.0,
+      "max_pending": 1.0,
+      "node_iterations": 114244.0,
+      "sinks": 18.0,
+      "transfers": 347.0,
+      "wall_s": 0.061857106
+    }
+  ],
+  "ledger": {
+    "car_travel_time_s": {
+      "outward_release_to_completion": {
+        "count": 14329,
+        "max": 1496.4943585254696,
+        "mean": 525.0228541206911,
+        "p50": 510.6832130724906,
+        "p95": 911.2851413426979
+      },
+      "return_release_to_completion": {
+        "count": 0
+      },
+      "road_offer_to_exit": {
+        "count": 14329,
+        "max": 920.511325445008,
+        "mean": 316.59575073550474,
+        "p50": 299.418736394171,
+        "p95": 633.5373765165314
+      }
+    },
+    "cargo_kg": {
+      "delivered": 0.0,
+      "requested": 998.825
+    },
+    "persons": {
+      "completed": [
+        17892,
+        395,
+        0,
+        4
+      ],
+      "modes": [
+        "car",
+        "internal",
+        "bus",
+        "unsupported_outward_tree"
+      ],
+      "released": [
+        20406,
+        1527,
+        0,
+        9
+      ],
+      "requested": [
+        123312,
+        2264,
+        0,
+        64
+      ],
+      "unreachable": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "unsupported": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "product": {
+      "bus": {
+        "bus_road_legs_completed": 2336,
+        "bus_road_legs_offered": 2356,
+        "passenger_groups": 0,
+        "passengers_alighted": 9,
+        "passengers_boarded": 10,
+        "vehicle_runs_completed": 112,
+        "vehicle_runs_offered": 132
+      },
+      "note": "vehicle trips and person-legs are separate ledgers; bus vehicle runs are not passenger completions",
+      "person_legs": {
+        "completed": [
+          17892,
+          395,
+          0,
+          4
+        ],
+        "modes": [
+          "car",
+          "internal_no_road",
+          "bus",
+          "multimodal_layer"
+        ],
+        "multimodal_completed": 4,
+        "multimodal_released": 9,
+        "multimodal_requested": 64,
+        "multimodal_unreachable": 2,
+        "requested_supported": [
+          123312,
+          2264,
+          0
+        ],
+        "unsupported_requested": 0,
+        "unsupported_return_legs_seen": 0
+      },
+      "vehicle_trips": {
+        "classes": [
+          "car",
+          "freight_leg",
+          "bus_road_leg"
+        ],
+        "completed": [
+          14329,
+          0,
+          2336
+        ],
+        "offered": [
+          16352,
+          0,
+          2356
+        ]
+      }
+    },
+    "road_ledger_by_class": [
+      [
+        16352.0,
+        14866.0,
+        2843.212666426185,
+        89358.03629811165,
+        16724.654198539105
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        2356.0,
+        2336.0,
+        20.431481924002583,
+        184.17500387127075,
+        1789.229009037681
+      ]
+    ],
+    "road_totals": [
+      18708.0,
+      17202.0,
+      500880393.74725634,
+      464485735.6265595,
+      2863.6441483501876,
+      18513.883207576786,
+      1849378.3631868644
+    ],
+    "vehicles": {
+      "completed": [
+        14329,
+        0,
+        2336
+      ],
+      "modes": [
+        "car",
+        "freight",
+        "bus"
+      ],
+      "offered": [
+        16352,
+        0,
+        2356
+      ],
+      "on_road": 1505,
+      "pending_entry": 1,
+      "trips_created": 66010
+    }
+  },
+  "manifest_sha256": "280c53338dca17c8b64569d6c11d2793d8bbebfa50989d3d022a85c8f1ef2582",
+  "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+clock-anchors-v1+qim-mm-v3-790ff7cabe30",
+  "original_identity": "native-whole-v1:ad3395affc2e44f00c6a88757a2a5b788383e400788b678a57b629a39c7b58fc:6442450944:bounded_bytes_v1:retained_capacity_v3",
+  "peak_rss_bytes": 657022976,
+  "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;mm=790ff7cabe3093c17d3cd9661744bf9d6324d3dd7b96aa773f8086f087beff4a",
+  "sample_count": 480,
+  "schema": "metroflow_qim_replay_v1",
+  "scope": "read-only sampled atom envelopes and native hourly/terminal ledgers; not physical or release acceptance",
+  "source_schema": "metroflow_qim_receipt_v1",
+  "source_sha256": "6407d50121fe3a5850d9142ad1c5bed2caa25933a8a38cf75ce0cc11e3031729",
+  "step_s": 5.0,
+  "time_s": 28805.0,
+  "wall_s": 53.846360745
+}

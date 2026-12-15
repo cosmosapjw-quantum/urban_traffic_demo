@@ -1,0 +1,155 @@
+{
+  "schema": "q05-spatial-actual-parity-v1",
+  "actual_fresh_prefix_s": 28805.0,
+  "fresh_producer_sha256": "4f75bcf24ac8ce40366b31de65fee3f26dda9411d68a1b73c5bcd0a38e95b0ad",
+  "matched_28800_state_sha256": "9d5f8a2869f5431a67aeef5f28438afb18d0b42c0bd2a002606a81374e87643c",
+  "matched_raw_cells_ledgers_totals": true,
+  "case_results": [
+    {
+      "case": "river",
+      "links": 3158,
+      "sections": 1579,
+      "frames": [
+        {
+          "time_s": 28800.0,
+          "atoms": 1718,
+          "pending": 0,
+          "max_atoms": 27,
+          "nonempty_links": 605,
+          "changes": 3158,
+          "encoding": "dense",
+          "dense_bytes": 48192,
+          "encoded_bytes": 48192,
+          "max_local_residual": 0
+        }
+      ],
+      "checked_link_frame_rows": 3158,
+      "checked_raw_numeric_fields": 15790,
+      "unobserved": [
+        86400.0
+      ],
+      "projection_bytes": 2403115,
+      "projection_sha256": "eb76e3731157266149d7637a3d57c57bde7d4c1e6a692ba4d97be472f9832581",
+      "source_sha256": "26f6f8dc32b823764fdb7b2999f9e35400042b37ebfd8127c50ae19a71fd3db1"
+    },
+    {
+      "case": "coastal",
+      "links": 2696,
+      "sections": 1348,
+      "frames": [
+        {
+          "time_s": 28800.0,
+          "atoms": 8,
+          "pending": 0,
+          "max_atoms": 1,
+          "nonempty_links": 8,
+          "changes": 2696,
+          "encoding": "dense",
+          "dense_bytes": 38121,
+          "encoded_bytes": 38121,
+          "max_local_residual": 0
+        }
+      ],
+      "checked_link_frame_rows": 2696,
+      "checked_raw_numeric_fields": 13480,
+      "unobserved": [
+        86400.0
+      ],
+      "projection_bytes": 2058277,
+      "projection_sha256": "215352e5a828401e557a910f52cb152658e6afc49d30c6c27314f7a59ed4a742",
+      "source_sha256": "ac2a3be317bad6e0b17daee45d9d7919f95352c534a365e2922cf743cef8142c"
+    },
+    {
+      "case": "valley",
+      "links": 1586,
+      "sections": 793,
+      "frames": [
+        {
+          "time_s": 28800.0,
+          "atoms": 1488,
+          "pending": 0,
+          "max_atoms": 22,
+          "nonempty_links": 377,
+          "changes": 1586,
+          "encoding": "dense",
+          "dense_bytes": 24735,
+          "encoded_bytes": 24735,
+          "max_local_residual": 0
+        }
+      ],
+      "checked_link_frame_rows": 1586,
+      "checked_raw_numeric_fields": 7930,
+      "unobserved": [
+        86400.0
+      ],
+      "projection_bytes": 1228922,
+      "projection_sha256": "b32e6c0b29d9b23a1faae74166b3352c4e7a78c4da3d75dead93e2ad52eae67c",
+      "source_sha256": "a56b71b19dbe16f04275012197de63fa0bf8eccdc6509e85d10ee94155e6c64b"
+    },
+    {
+      "case": "valley_fresh",
+      "links": 1586,
+      "sections": 793,
+      "frames": [
+        {
+          "time_s": 21600.0,
+          "atoms": 0,
+          "pending": 0,
+          "max_atoms": 0,
+          "nonempty_links": 0,
+          "changes": 1586,
+          "encoding": "dense",
+          "dense_bytes": 22205,
+          "encoded_bytes": 22205,
+          "max_local_residual": 0
+        },
+        {
+          "time_s": 25200.0,
+          "atoms": 14,
+          "pending": 0,
+          "max_atoms": 1,
+          "nonempty_links": 14,
+          "changes": 242,
+          "encoding": "delta",
+          "dense_bytes": 22205,
+          "encoded_bytes": 4869,
+          "max_local_residual": 0
+        },
+        {
+          "time_s": 27000.0,
+          "atoms": 1526,
+          "pending": 0,
+          "max_atoms": 29,
+          "nonempty_links": 374,
+          "changes": 939,
+          "encoding": "delta",
+          "dense_bytes": 24021,
+          "encoded_bytes": 20849,
+          "max_local_residual": 0
+        },
+        {
+          "time_s": 28800.0,
+          "atoms": 1488,
+          "pending": 0,
+          "max_atoms": 22,
+          "nonempty_links": 377,
+          "changes": 945,
+          "encoding": "delta",
+          "dense_bytes": 24735,
+          "encoded_bytes": 21680,
+          "max_local_residual": 0
+        }
+      ],
+      "checked_link_frame_rows": 6344,
+      "checked_raw_numeric_fields": 31720,
+      "unobserved": [
+        28805.0
+      ],
+      "projection_bytes": 1521541,
+      "projection_sha256": "89a5edb0874565c4d3290bb72867268a2b0baf2fddba956c49fe345faed45a28",
+      "source_sha256": "6407d50121fe3a5850d9142ad1c5bed2caa25933a8a38cf75ce0cc11e3031729"
+    }
+  ],
+  "total_link_frame_rows": 13784,
+  "total_raw_numeric_fields": 68920
+}

@@ -1,0 +1,16 @@
+error[E0433]: too many leading `super` keywords within `crate`
+ --> crates/metroflow-headless/src/e6_audit/rank.rs:9:5
+  |
+9 | pub(super) fn reconstruct(_path: &[usize], _d:u64, _w:u64, _spans:&[Place...
+  |     ^^^^^ this `super` would go above the crate root
+
+error[E0433]: too many leading `super` keywords within `crate`
+ --> crates/metroflow-headless/src/e6_audit/rank.rs:2:5
+  |
+2 | pub(super) struct Placed {
+  |     ^^^^^ this `super` would go above the crate root
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0433`.
+exit=1

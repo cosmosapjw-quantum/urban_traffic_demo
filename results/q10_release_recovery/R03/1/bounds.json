@@ -1,0 +1,111 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "R03",
+  "title": "탐색 경계",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "988bd67f4cb196b905d6ed1553859fd09b8ad5e0",
+  "upstream_receipts": {
+    "R02": {
+      "path": "results/q10_release_recovery/R02/1/fifo.json",
+      "sha256": "2c349d416ee20b376062484507d0b634c2d78d78e14b7c7f814f55766b4f728e"
+    }
+  },
+  "lean_proofs": {
+    "file": "formal/metroflow_qim_theorems/MetroflowQim/Q10Theorems.lean",
+    "axioms_file": "formal/metroflow_qim_theorems/MetroflowQim/Q10CheckAxioms.lean",
+    "leanchecker_passed": true,
+    "sorry_count": 0,
+    "theorems": [
+      "MetroflowQimQ10.q10_r03_fifo_lower_envelope_sound",
+      "MetroflowQimQ10.q10_r03_frontier_sound_bound",
+      "MetroflowQimQ10.q10_r03_positive_step_walk_length_bound",
+      "MetroflowQimQ10.q10_r03_backward_supremum_pruning_sound"
+    ],
+    "axioms_used": ["propext", "Quot.sound"]
+  },
+  "bounds_specification": {
+    "reverse_h_free": {
+      "definition": "h(target) = 0; h(u) = min_{v in succ(u)} (car_free[v] + h(v))",
+      "no_double_counting": "Counts strictly remaining free travel time AFTER exiting cell u (excludes start and target duplication).",
+      "complexity_per_destination": "O((V + E) log V) using binary heap on reversed CSR adjacency"
+    },
+    "fifo_lower_envelope": {
+      "definition": "E_c(t) = inf_{tau >= t} through(c, tau) <= through(c, t), monotone non-decreasing",
+      "boundary_ulp_guard": "Evaluates both bin(t) and bin(next_up(t)) and steps down 1 ULP so IEEE-754 rounding near 60*k never overestimates E_c(t)",
+      "property": "Single-label Dijkstra on E_c yields sound global lower bound L_env <= b*_walk <= b*_simple; if U == L_env then Exact immediately."
+    },
+    "backward_supremum_pruning": {
+      "definition": "psi_w(T) = sup{tau : through(w, tau) <= T}, monotone in T and <= T - delta",
+      "property": "Single-label backward max-Dijkstra from (target, next_down(t0 + U)) gives exact latest_exit[u]; pruning t_u > latest_exit[u] is strictly lossless."
+    },
+    "anytime_frontier_bound": {
+      "formula": "L = min(U, min_{p in F_all}(g_p + h_p)) <= b* <= U",
+      "abort_and_spill_rule": "F_all MUST include queued frontier, in-flight parallel branches, and any spilled/deferred branches; if any unexplored branch is dropped, discard L and reset to conservative global lower bound (L_env or h_free(start)+through(start,t0)-t0)."
+    },
+    "termination_and_reachability": {
+      "SimpleCell": "Finite search space (path length <= |V|, worst-case exponential).",
+      "Walk": "For min_car_free delta > 0 and finite U, any improving walk has cell count k <= floor(U / delta). Zero-cost cycles or missing initial path require explicit reachability check (h_free[start] == inf => Unreachable)."
+    }
+  },
+  "empirical_audit": {
+    "arm": "spillback_enroute_on",
+    "envelope_build_ms": 109.919499,
+    "envelope_cells_with_suffix_table": 1660,
+    "cell_2750_envelope_samples": 4320,
+    "cell_2750_sound_violations": 0,
+    "cell_2750_monotonicity_violations": 0,
+    "cell_2750_env_at_41339_s": 41887.05883108028,
+    "cell_2750_actual_at_41339_s": 55356.19783108028,
+    "h_free_target_zero_check": 0.0,
+    "h_free_reachable_cells_to_2750": 5338,
+    "min_car_free_delta_s": 1.4500080360486338,
+    "walk_max_cells_for_U_1000s": 689
+  },
+  "tools": {
+    "lean": "Lean 4.36.0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "commands": [
+    {
+      "cmd": "cd formal/metroflow_qim_theorems && lake build MetroflowQim.Theorems MetroflowQim.Q10Theorems && lake env leanchecker MetroflowQim.Q10Theorems && lake env lean MetroflowQim/Q10CheckAxioms.lean",
+      "exit_code": 0
+    },
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked -j3 -p metroflow-control --test q10_theory_suite",
+      "exit_code": 0
+    },
+    {
+      "cmd": "target/release/metroflow-q10-theory r03 $RAW_ROOT/q09_prod.3k0VVuDW",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "cell_2750_sound_violations": {
+      "expected": 0,
+      "measured": 0,
+      "unit": "violations",
+      "tolerance": "exact"
+    },
+    "cell_2750_monotonicity_violations": {
+      "expected": 0,
+      "measured": 0,
+      "unit": "violations",
+      "tolerance": "exact"
+    },
+    "h_free_target_zero_check": {
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "s",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "If a frontier branch is discarded before computing L, L can exceed b*; if h_free includes car_free[start], h_free overestimates remaining cost on single-cell trips.",
+  "diff_identifier": "R03-lean-and-rust-search-bounds",
+  "resources": {
+    "lean_and_rust_wall_s": 33.0
+  },
+  "residual_risks": [
+    "In non-FIFO graphs where L_env < U, branch-and-bound worst-case complexity can grow exponentially unless capped by explicit step/time/memory budgets that emit sound [L, U] intervals."
+  ]
+}

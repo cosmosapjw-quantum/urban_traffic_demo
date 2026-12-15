@@ -1,0 +1,1532 @@
+{
+ "schema": "metroflow_grown_envelope_v1",
+ "terrain": "flat",
+ "seed": 11,
+ "size_m": 12000,
+ "population": 100000,
+ "note": "each generated city against the range of its group of mapped towns (min..max widened by 10 % of the range); group medians given; produced by tools/research/street_fabric.py and fabric_envelope.py",
+ "styles": {
+  "compact": {
+   "identity": "50178df040fe6b62a9fd76cfb83a30c76c640980a2f1d645cf2f72a10804ae32",
+   "group": "compact",
+   "towns": [
+    "es_badajoz",
+    "es_caceres",
+    "kr_gimcheon",
+    "kr_gongju",
+    "kr_jeongeup",
+    "kr_miryang",
+    "kr_sokcho",
+    "kr_tongyeong",
+    "kr_yeongju",
+    "uy_salto"
+   ],
+   "inside": 27,
+   "of": 27,
+   "rows": [
+    {
+     "statistic": "junctions per km2",
+     "generated": 95.7872340425532,
+     "group_min": 62.05221615057681,
+     "group_median": 71.14109796726092,
+     "group_max": 105.82677165354332,
+     "inside": true,
+     "position": 0.7706535795592541
+    },
+    {
+     "statistic": "street km per km2",
+     "generated": 14.197466480659529,
+     "group_min": 11.347422765085117,
+     "group_median": 13.373222688466695,
+     "group_max": 15.450794613855923,
+     "inside": true,
+     "position": 0.6945614047696317
+    },
+    {
+     "statistic": "segment median m",
+     "generated": 69.29886217968111,
+     "group_min": 57.9066213661554,
+     "group_median": 73.2636890355298,
+     "group_max": 107.28418781725807,
+     "inside": true,
+     "position": 0.23071693548946265
+    },
+    {
+     "statistic": "segment length CV",
+     "generated": 0.6939535642533012,
+     "group_min": 0.6370101214569415,
+     "group_median": 1.0339029654301015,
+     "group_max": 2.331107870233904,
+     "inside": true,
+     "position": 0.0336128436729637
+    },
+    {
+     "statistic": "segments under 26 m",
+     "generated": 0.056608606557377046,
+     "group_min": 0.0565978736710444,
+     "group_median": 0.08303355749888477,
+     "group_max": 0.14559789750328514,
+     "inside": true,
+     "position": 0.00012059419616422091
+    },
+    {
+     "statistic": "segments under 50 m",
+     "generated": 0.31531762295081966,
+     "group_min": 0.14946841776110067,
+     "group_median": 0.31251060205538517,
+     "group_max": 0.4134429400386847,
+     "inside": true,
+     "position": 0.6282773191850661
+    },
+    {
+     "statistic": "dead-end share",
+     "generated": 0.13323065075086638,
+     "group_min": 0.05120481927710843,
+     "group_median": 0.09988262910798122,
+     "group_max": 0.1650326797385621,
+     "inside": true,
+     "position": 0.7206129601419938
+    },
+    {
+     "statistic": "three-way share",
+     "generated": 0.6095494801694262,
+     "group_min": 0.45392311743022645,
+     "group_median": 0.6236966438447897,
+     "group_max": 0.6764705882352942,
+     "inside": true,
+     "position": 0.699295130949904
+    },
+    {
+     "statistic": "four-way share",
+     "generated": 0.24720831728917983,
+     "group_min": 0.2042483660130719,
+     "group_median": 0.20840064217207216,
+     "group_max": 0.45602948920484465,
+     "inside": true,
+     "position": 0.17062419426648942
+    },
+    {
+     "statistic": "block median m2",
+     "generated": 4546.0,
+     "group_min": 3560.0,
+     "group_median": 4829.0,
+     "group_max": 11128.0,
+     "inside": true,
+     "position": 0.13028541226215645
+    },
+    {
+     "statistic": "block p90 m2",
+     "generated": 24648.400000000005,
+     "group_min": 16161.60000000001,
+     "group_median": 21623.600000000013,
+     "group_max": 31617.600000000006,
+     "inside": true,
+     "position": 0.5490942028985506
+    },
+    {
+     "statistic": "block area Gini",
+     "generated": 0.6400845928904491,
+     "group_min": 0.4508759834666727,
+     "group_median": 0.6964864073727423,
+     "group_max": 0.7523797194171823,
+     "inside": true,
+     "position": 0.6275498007588007
+    },
+    {
+     "statistic": "block depth median m",
+     "generated": 28.635643005371094,
+     "group_min": 24.73863410949707,
+     "group_median": 28.98242473602295,
+     "group_max": 50.15974426269531,
+     "inside": true,
+     "position": 0.15329813971101253
+    },
+    {
+     "statistic": "block elongation median",
+     "generated": 2.1108915622965543,
+     "group_min": 1.3654546866233026,
+     "group_median": 2.0362678642628227,
+     "group_max": 2.3251893329151088,
+     "inside": true,
+     "position": 0.7767114363886396
+    },
+    {
+     "statistic": "block elongation p90",
+     "generated": 4.336421012155649,
+     "group_min": 2.7626817250224067,
+     "group_median": 5.020820776172233,
+     "group_max": 7.3607383265580735,
+     "inside": true,
+     "position": 0.3422618344036134
+    },
+    {
+     "statistic": "land to street p90 m",
+     "generated": 59.05929183959961,
+     "group_min": 48.66210174560547,
+     "group_median": 61.989118576049805,
+     "group_max": 76.15773010253906,
+     "inside": true,
+     "position": 0.37813975221891133
+    },
+    {
+     "statistic": "orientation order",
+     "generated": 0.029632657559719666,
+     "group_min": 0.02383472767197725,
+     "group_median": 0.07858323616569002,
+     "group_max": 0.7567852226781304,
+     "inside": true,
+     "position": 0.007910397669754954
+    },
+    {
+     "statistic": "local orientation order",
+     "generated": 0.3616291709569952,
+     "group_min": 0.318177753549107,
+     "group_median": 0.36437096450780615,
+     "group_max": 0.8432060010670231,
+     "inside": true,
+     "position": 0.08276015169337239
+    },
+    {
+     "statistic": "local four-fold order",
+     "generated": 0.5195521571601674,
+     "group_min": 0.329914177081384,
+     "group_median": 0.39675440563471237,
+     "group_max": 0.7831069733328379,
+     "inside": true,
+     "position": 0.4184487962901398
+    },
+    {
+     "statistic": "stroke median m",
+     "generated": 162.04449011766798,
+     "group_min": 144.89486680106378,
+     "group_median": 187.9845243844846,
+     "group_max": 264.79677203837656,
+     "inside": true,
+     "position": 0.1430304487877923
+    },
+    {
+     "statistic": "stroke p90 m",
+     "generated": 674.7093392894323,
+     "group_min": 620.1530007887195,
+     "group_median": 772.2707723733248,
+     "group_max": 1514.0727782206295,
+     "inside": true,
+     "position": 0.061030463670290934
+    },
+    {
+     "statistic": "length in strokes over 1 km",
+     "generated": 0.33622350033056786,
+     "group_min": 0.24761024121983274,
+     "group_median": 0.36508440495679306,
+     "group_max": 0.6209864232289964,
+     "inside": true,
+     "position": 0.2373297049477042
+    },
+    {
+     "statistic": "T junctions straight within 15 deg",
+     "generated": 0.8787113076437144,
+     "group_min": 0.8266666666666667,
+     "group_median": 0.8887699871693964,
+     "group_max": 0.931554524361949,
+     "inside": true,
+     "position": 0.4961931926214624
+    },
+    {
+     "statistic": "corners under 60 deg",
+     "generated": 0.05249731471535983,
+     "group_min": 0.039878768543627374,
+     "group_median": 0.08585622328690372,
+     "group_max": 0.1372310190824198,
+     "inside": true,
+     "position": 0.12961740588322898
+    },
+    {
+     "statistic": "segments with sinuosity over 1.05",
+     "generated": 0.051485655737704916,
+     "group_min": 0.04411764705882353,
+     "group_median": 0.11064143379318477,
+     "group_max": 0.16303099885189437,
+     "inside": true,
+     "position": 0.06196115547817502
+    },
+    {
+     "statistic": "main road share of length",
+     "generated": 0.3147037849133024,
+     "group_min": 0.18422646978578605,
+     "group_median": 0.36539256848046325,
+     "group_max": 0.46313557654351206,
+     "inside": true,
+     "position": 0.46781303287043724
+    },
+    {
+     "statistic": "main cell median ha",
+     "generated": 13.2528,
+     "group_min": 10.293,
+     "group_median": 12.2452,
+     "group_max": 69.0488,
+     "inside": true,
+     "position": 0.05037460131595521
+    }
+   ],
+   "city": {
+    "sections": 4954,
+    "directed_links": 9908,
+    "blocks": 1301,
+    "bridges": 0,
+    "footprint_km2": 17.816686496281367,
+    "home_blocks": 863,
+    "job_blocks": 199,
+    "door_rounds": 1,
+    "wall_s": 0.705441375,
+    "fabric": {
+     "corridor_access_streets": 120,
+     "dead_end_streets": 1436,
+     "dead_ends_continuing_a_street": 202,
+     "districts": 430,
+     "fabric_cells": 5509,
+     "large_blocks": 342,
+     "loop_streets": 153,
+     "main_cuts": 193,
+     "main_roads_extended": 222,
+     "streets_continued": 1209
+    },
+    "exit_sections_kept": {
+     "corridor_breaks": 0,
+     "main": 77
+    }
+   },
+   "checks": {
+    "block_access_bound_at_most_400_m": true,
+    "branch_free_corridor_at_most_800_m": true,
+    "directed_links_within_10000": true,
+    "directed_links_within_snapshot_bound": true,
+    "median_block_3000_to_30000_m2": true,
+    "median_segment_40_to_180_m": true,
+    "no_unplaced_residents": true,
+    "p95_block_at_most_120000_m2": true,
+    "sections_longer_than_12_5_m": true,
+    "sections_longer_than_25_m": false,
+    "segments_under_10_m_at_most_2_percent": true,
+    "single_component": true
+   },
+   "longest_junction_free_surface_segment_m": 569.1659323711225,
+   "shortest_section_m": 15.500000028764074
+  },
+  "finegrain": {
+   "identity": "468a4ca2e6cc006a65081e1cd3947be60f2f84d54c03159934c813eee33c6bcc",
+   "group": "finegrain",
+   "towns": [
+    "jp_marugame",
+    "jp_niihama",
+    "jp_saijo",
+    "np_bhaktapur",
+    "tn_kairouan"
+   ],
+   "inside": 24,
+   "of": 27,
+   "rows": [
+    {
+     "statistic": "junctions per km2",
+     "generated": 117.92245793708851,
+     "group_min": 75.1875,
+     "group_median": 111.62693214566414,
+     "group_max": 154.38855560682973,
+     "inside": true,
+     "position": 0.5395756105730913
+    },
+    {
+     "statistic": "street km per km2",
+     "generated": 15.534286751266949,
+     "group_min": 12.420571251234746,
+     "group_median": 16.188783058208344,
+     "group_max": 18.112115400602423,
+     "inside": true,
+     "position": 0.5470774570690333
+    },
+    {
+     "statistic": "segment median m",
+     "generated": 59.04109393497956,
+     "group_min": 53.231680853248555,
+     "group_median": 57.88406404211874,
+     "group_max": 70.72022996918992,
+     "inside": true,
+     "position": 0.33218382172341215
+    },
+    {
+     "statistic": "segment length CV",
+     "generated": 0.7127304487611936,
+     "group_min": 0.8712712357512957,
+     "group_median": 0.9888585097547626,
+     "group_max": 1.3210887438257857,
+     "inside": false,
+     "position": -0.3524557940591492
+    },
+    {
+     "statistic": "segments under 26 m",
+     "generated": 0.09335415582162068,
+     "group_min": 0.08070678127984718,
+     "group_median": 0.130866548768875,
+     "group_max": 0.15504162812210917,
+     "inside": true,
+     "position": 0.17014058788082448
+    },
+    {
+     "statistic": "segments under 50 m",
+     "generated": 0.4027416276245011,
+     "group_min": 0.3464660936007641,
+     "group_median": 0.425836820083682,
+     "group_max": 0.44620886981402,
+     "inside": true,
+     "position": 0.5642066138545875
+    },
+    {
+     "statistic": "dead-end share",
+     "generated": 0.22238301977809938,
+     "group_min": 0.05363204344874406,
+     "group_median": 0.24784634938567998,
+     "group_max": 0.2873423860329777,
+     "inside": true,
+     "position": 0.72205181192841
+    },
+    {
+     "statistic": "three-way share",
+     "generated": 0.5660877954655089,
+     "group_min": 0.5307953443258971,
+     "group_median": 0.5844181076355158,
+     "group_max": 0.7119257750622313,
+     "inside": true,
+     "position": 0.19484550992420413
+    },
+    {
+     "statistic": "four-way share",
+     "generated": 0.19802219006271105,
+     "group_min": 0.10454686050108258,
+     "group_median": 0.16755577109602326,
+     "group_max": 0.21158633174926453,
+     "inside": true,
+     "position": 0.8732790667929998
+    },
+    {
+     "statistic": "block median m2",
+     "generated": 4936.0,
+     "group_min": 2996.0,
+     "group_median": 5228.0,
+     "group_max": 5404.0,
+     "inside": true,
+     "position": 0.8056478405315615
+    },
+    {
+     "statistic": "block p90 m2",
+     "generated": 19888.0,
+     "group_min": 8406.000000000005,
+     "group_median": 33476.0,
+     "group_max": 42144.0,
+     "inside": true,
+     "position": 0.34032841306538614
+    },
+    {
+     "statistic": "block area Gini",
+     "generated": 0.5785394649487874,
+     "group_min": 0.6145324386465428,
+     "group_median": 0.6698968802761281,
+     "group_max": 0.7389499429784238,
+     "inside": false,
+     "position": -0.2892918797160968
+    },
+    {
+     "statistic": "block depth median m",
+     "generated": 28.284271240234375,
+     "group_min": 23.409399032592773,
+     "group_median": 29.73213768005371,
+     "group_max": 30.265491485595703,
+     "inside": true,
+     "position": 0.7110277816493614
+    },
+    {
+     "statistic": "block elongation median",
+     "generated": 2.2249386787047367,
+     "group_min": 2.01586613218851,
+     "group_median": 2.094370085358654,
+     "group_max": 2.2730833930231134,
+     "inside": true,
+     "position": 0.81282471416514
+    },
+    {
+     "statistic": "block elongation p90",
+     "generated": 4.3823718417547415,
+     "group_min": 4.4794948217616515,
+     "group_median": 4.934674657480808,
+     "group_max": 5.76451717381809,
+     "inside": true,
+     "position": -0.07558077091148085
+    },
+    {
+     "statistic": "land to street p90 m",
+     "generated": 47.53945541381836,
+     "group_min": 46.04345703125,
+     "group_median": 53.66563034057617,
+     "group_max": 62.0,
+     "inside": true,
+     "position": 0.09375454229015576
+    },
+    {
+     "statistic": "orientation order",
+     "generated": 0.1306397479894118,
+     "group_min": 0.05581306426241994,
+     "group_median": 0.16779104708572024,
+     "group_max": 0.3533648230914651,
+     "inside": true,
+     "position": 0.25147451327949516
+    },
+    {
+     "statistic": "local orientation order",
+     "generated": 0.2607554657067689,
+     "group_min": 0.25933236126571396,
+     "group_median": 0.3769715479625451,
+     "group_max": 0.47510754642298725,
+     "inside": true,
+     "position": 0.006595310948372756
+    },
+    {
+     "statistic": "local four-fold order",
+     "generated": 0.47757324319624,
+     "group_min": 0.3366514267372913,
+     "group_median": 0.4947648630740104,
+     "group_max": 0.5594987232590048,
+     "inside": true,
+     "position": 0.6323694236300403
+    },
+    {
+     "statistic": "stroke median m",
+     "generated": 102.3262017720204,
+     "group_min": 96.1984707953558,
+     "group_median": 112.00772561188953,
+     "group_max": 146.90987832404448,
+     "inside": true,
+     "position": 0.12083535589498255
+    },
+    {
+     "statistic": "stroke p90 m",
+     "generated": 558.3240252828707,
+     "group_min": 518.593638964562,
+     "group_median": 549.2576784341481,
+     "group_max": 583.1590108831164,
+     "inside": true,
+     "position": 0.6153513119761219
+    },
+    {
+     "statistic": "length in strokes over 1 km",
+     "generated": 0.2731517229567851,
+     "group_min": 0.24794987878115304,
+     "group_median": 0.36619665954909775,
+     "group_max": 0.38422084678472956,
+     "inside": true,
+     "position": 0.18493920271389427
+    },
+    {
+     "statistic": "T junctions straight within 15 deg",
+     "generated": 0.829995739241585,
+     "group_min": 0.7759882869692533,
+     "group_median": 0.8932845744680851,
+     "group_max": 0.9554990464081373,
+     "inside": true,
+     "position": 0.30085913758678634
+    },
+    {
+     "statistic": "corners under 60 deg",
+     "generated": 0.06665409635146602,
+     "group_min": 0.04146373568513887,
+     "group_median": 0.051414442585993744,
+     "group_max": 0.0589456205894562,
+     "inside": false,
+     "position": 1.4409407683553692
+    },
+    {
+     "statistic": "segments with sinuosity over 1.05",
+     "generated": 0.06576435884088148,
+     "group_min": 0.04420600858369099,
+     "group_median": 0.1431413612565445,
+     "group_max": 0.24235181644359466,
+     "inside": true,
+     "position": 0.10880043585092165
+    },
+    {
+     "statistic": "main road share of length",
+     "generated": 0.2306039512502961,
+     "group_min": 0.16565857882826449,
+     "group_median": 0.1951334638955023,
+     "group_max": 0.260974902642738,
+     "inside": true,
+     "position": 0.6813667357591675
+    },
+    {
+     "statistic": "main cell median ha",
+     "generated": 18.3532,
+     "group_min": 4.393800000000001,
+     "group_median": 24.412599999999998,
+     "group_max": 52.3408,
+     "inside": true,
+     "position": 0.2911423029595178
+    }
+   ],
+   "city": {
+    "sections": 7134,
+    "directed_links": 14268,
+    "blocks": 1620,
+    "bridges": 0,
+    "footprint_km2": 19.10494241184437,
+    "home_blocks": 1296,
+    "job_blocks": 297,
+    "door_rounds": 1,
+    "wall_s": 1.5468087449999999,
+    "fabric": {
+     "corridor_access_streets": 28,
+     "dead_end_streets": 6028,
+     "dead_ends_continuing_a_street": 1046,
+     "district_streets": 212,
+     "district_streets_extended": 187,
+     "districts": 774,
+     "fabric_cells": 9355,
+     "large_blocks": 1687,
+     "loop_streets": 110,
+     "main_cuts": 172,
+     "main_roads_extended": 189,
+     "streets_continued": 1560
+    },
+    "exit_sections_kept": {
+     "corridor_breaks": 0,
+     "main": 86
+    }
+   },
+   "checks": {
+    "block_access_bound_at_most_400_m": true,
+    "branch_free_corridor_at_most_800_m": true,
+    "directed_links_within_10000": false,
+    "directed_links_within_snapshot_bound": true,
+    "median_block_3000_to_30000_m2": true,
+    "median_segment_40_to_180_m": true,
+    "no_unplaced_residents": true,
+    "p95_block_at_most_120000_m2": true,
+    "sections_longer_than_12_5_m": true,
+    "sections_longer_than_25_m": false,
+    "segments_under_10_m_at_most_2_percent": true,
+    "single_component": true
+   },
+   "longest_junction_free_surface_segment_m": 545.4547134555813,
+   "shortest_section_m": 14.354391983797914
+  },
+  "estates": {
+   "identity": "b76beeb594ba4e9248f9cfd74c82ec79e9c7fb9e94e66e41eacbc6e8fc62f44f",
+   "group": "estates",
+   "towns": [
+    "gb_bath",
+    "gb_cambridge",
+    "gb_lincoln"
+   ],
+   "inside": 11,
+   "of": 27,
+   "rows": [
+    {
+     "statistic": "junctions per km2",
+     "generated": 83.03266124277798,
+     "group_min": 62.09644628771245,
+     "group_median": 64.25717736690514,
+     "group_max": 67.87003610108304,
+     "inside": false,
+     "position": 3.626204083043972
+    },
+    {
+     "statistic": "street km per km2",
+     "generated": 12.902032557845647,
+     "group_min": 10.513989959334085,
+     "group_median": 10.836516889212874,
+     "group_max": 11.621054302896153,
+     "inside": false,
+     "position": 2.1570946733121605
+    },
+    {
+     "statistic": "segment median m",
+     "generated": 65.1953000466402,
+     "group_min": 66.68795468448563,
+     "group_median": 69.36792943371319,
+     "group_max": 69.67812706109243,
+     "inside": false,
+     "position": -0.499186819302798
+    },
+    {
+     "statistic": "segment length CV",
+     "generated": 0.7845301779905909,
+     "group_min": 0.9002371893168146,
+     "group_median": 0.9563956457364446,
+     "group_max": 0.9841091522860095,
+     "inside": false,
+     "position": -1.3795672264010501
+    },
+    {
+     "statistic": "segments under 26 m",
+     "generated": 0.10840024706609018,
+     "group_min": 0.10207496653279786,
+     "group_median": 0.10373563218390805,
+     "group_max": 0.11251980982567353,
+     "inside": true,
+     "position": 0.6055888399595937
+    },
+    {
+     "statistic": "segments under 50 m",
+     "generated": 0.36210623841877704,
+     "group_min": 0.32155172413793104,
+     "group_median": 0.3296519410977242,
+     "group_max": 0.33977812995245643,
+     "inside": false,
+     "position": 2.225041771457014
+    },
+    {
+     "statistic": "dead-end share",
+     "generated": 0.3457822370865849,
+     "group_min": 0.33829444891391797,
+     "group_median": 0.35353877412800544,
+     "group_max": 0.3560521415270019,
+     "inside": true,
+     "position": 0.421664477239003
+    },
+    {
+     "statistic": "three-way share",
+     "generated": 0.5594574507617985,
+     "group_min": 0.5748189863234111,
+     "group_median": 0.5794107687097867,
+     "group_max": 0.5802607076350094,
+     "inside": false,
+     "position": -2.822918463110493
+    },
+    {
+     "statistic": "four-way share",
+     "generated": 0.0912300260126347,
+     "group_min": 0.05735567970204842,
+     "group_median": 0.06163223840162547,
+     "group_max": 0.08125502815768303,
+     "inside": false,
+     "position": 1.4173753051665277
+    },
+    {
+     "statistic": "block median m2",
+     "generated": 11340.0,
+     "group_min": 9096.0,
+     "group_median": 9138.0,
+     "group_max": 11664.0,
+     "inside": true,
+     "position": 0.8738317757009346
+    },
+    {
+     "statistic": "block p90 m2",
+     "generated": 57762.40000000003,
+     "group_min": 53616.0,
+     "group_median": 70777.6,
+     "group_max": 76184.00000000003,
+     "inside": true,
+     "position": 0.18372917405175582
+    },
+    {
+     "statistic": "block area Gini",
+     "generated": 0.5999849394248127,
+     "group_min": 0.6791278803829307,
+     "group_median": 0.6986638429756329,
+     "group_max": 0.7107478161047829,
+     "inside": false,
+     "position": -2.502944397303858
+    },
+    {
+     "statistic": "block depth median m",
+     "generated": 40.49691390991211,
+     "group_min": 36.715118408203125,
+     "group_median": 37.36308288574219,
+     "group_max": 40.0,
+     "inside": false,
+     "position": 1.151273005137543
+    },
+    {
+     "statistic": "block elongation median",
+     "generated": 2.083834210134286,
+     "group_min": 1.9376830230390771,
+     "group_median": 1.972110942379137,
+     "group_max": 1.9997885334795296,
+     "inside": false,
+     "position": 2.35327245615895
+    },
+    {
+     "statistic": "block elongation p90",
+     "generated": 4.1417444944573205,
+     "group_min": 3.579924483427956,
+     "group_median": 4.12621117427591,
+     "group_max": 4.3514123203197554,
+     "inside": true,
+     "position": 0.728229252832873
+    },
+    {
+     "statistic": "land to street p90 m",
+     "generated": 50.91168975830078,
+     "group_min": 50.11985778808594,
+     "group_median": 52.49761962890625,
+     "group_max": 53.851646423339844,
+     "inside": true,
+     "position": 0.2121856427597402
+    },
+    {
+     "statistic": "orientation order",
+     "generated": 0.00939952459575466,
+     "group_min": 0.012308937411006693,
+     "group_median": 0.018726308521766044,
+     "group_max": 0.027848394035183133,
+     "inside": false,
+     "position": -0.18722744852773934
+    },
+    {
+     "statistic": "local orientation order",
+     "generated": 0.1752385011936455,
+     "group_min": 0.18524054966223572,
+     "group_median": 0.28788076388544914,
+     "group_max": 0.3154034769001505,
+     "inside": true,
+     "position": -0.07684252867414569
+    },
+    {
+     "statistic": "local four-fold order",
+     "generated": 0.3885099903278212,
+     "group_min": 0.25623058221376943,
+     "group_median": 0.3859970332412907,
+     "group_max": 0.41026807581815,
+     "inside": true,
+     "position": 0.8587481204659769
+    },
+    {
+     "statistic": "stroke median m",
+     "generated": 94.99999999999969,
+     "group_min": 101.82568061687928,
+     "group_median": 114.04625591592702,
+     "group_max": 121.42189123733618,
+     "inside": false,
+     "position": -0.3483163530480797
+    },
+    {
+     "statistic": "stroke p90 m",
+     "generated": 472.2096086453879,
+     "group_min": 433.26552587764166,
+     "group_median": 495.91674027808716,
+     "group_max": 519.9936177606129,
+     "inside": true,
+     "position": 0.4490365453940395
+    },
+    {
+     "statistic": "length in strokes over 1 km",
+     "generated": 0.2902747396642325,
+     "group_min": 0.22564821603641128,
+     "group_median": 0.23905504232208608,
+     "group_max": 0.24965056408833852,
+     "inside": false,
+     "position": 2.6925083949289745
+    },
+    {
+     "statistic": "T junctions straight within 15 deg",
+     "generated": 0.839256061109266,
+     "group_min": 0.8016688061617459,
+     "group_median": 0.8217416715371128,
+     "group_max": 0.8327501749475158,
+     "inside": false,
+     "position": 1.2093178780700542
+    },
+    {
+     "statistic": "corners under 60 deg",
+     "generated": 0.05454381536242337,
+     "group_min": 0.035600335852225024,
+     "group_median": 0.036052778293997396,
+     "group_max": 0.05880077369439071,
+     "inside": true,
+     "position": 0.816513879568664
+    },
+    {
+     "statistic": "segments with sinuosity over 1.05",
+     "generated": 0.13279802347127856,
+     "group_min": 0.17346938775510204,
+     "group_median": 0.1877527440785673,
+     "group_max": 0.20436974789915965,
+     "inside": false,
+     "position": -1.3162100407313508
+    },
+    {
+     "statistic": "main road share of length",
+     "generated": 0.1712439243002822,
+     "group_min": 0.21729620299636063,
+     "group_median": 0.22055455326736517,
+     "group_max": 0.23211783136669423,
+     "inside": false,
+     "position": -3.1070998101838043
+    },
+    {
+     "statistic": "main cell median ha",
+     "generated": 50.0674,
+     "group_min": 26.443800000000003,
+     "group_median": 56.406,
+     "group_max": 57.6012,
+     "inside": true,
+     "position": 0.7582019038815819
+    }
+   ],
+   "city": {
+    "sections": 8887,
+    "directed_links": 17774,
+    "blocks": 1093,
+    "bridges": 0,
+    "footprint_km2": 33.69783693057786,
+    "home_blocks": 798,
+    "job_blocks": 168,
+    "door_rounds": 1,
+    "wall_s": 2.006644037,
+    "fabric": {
+     "corridor_access_streets": 44,
+     "dead_end_streets": 7400,
+     "dead_ends_continuing_a_street": 510,
+     "district_streets": 89,
+     "district_streets_extended": 60,
+     "districts": 275,
+     "fabric_cells": 2908,
+     "large_blocks": 675,
+     "loop_streets": 479,
+     "main_cuts": 58,
+     "main_roads_extended": 55,
+     "streets_continued": 255
+    },
+    "exit_sections_kept": {
+     "corridor_breaks": 2,
+     "main": 41
+    }
+   },
+   "checks": {
+    "block_access_bound_at_most_400_m": true,
+    "branch_free_corridor_at_most_800_m": true,
+    "directed_links_within_10000": false,
+    "directed_links_within_snapshot_bound": true,
+    "median_block_3000_to_30000_m2": true,
+    "median_segment_40_to_180_m": true,
+    "no_unplaced_residents": true,
+    "p95_block_at_most_120000_m2": true,
+    "sections_longer_than_12_5_m": true,
+    "sections_longer_than_25_m": false,
+    "segments_under_10_m_at_most_2_percent": true,
+    "single_component": true
+   },
+   "longest_junction_free_surface_segment_m": 705.1470016119598,
+   "shortest_section_m": 14.265823723992252
+  },
+  "gridiron": {
+   "identity": "d4d9422012ab1f779eef26e3b06e13ca0a3b029a8f32c9428549cd575c257277",
+   "group": "gridiron",
+   "towns": [
+    "us_boulder",
+    "us_greeley",
+    "us_las_cruces",
+    "us_lawrence",
+    "us_manchester_nh",
+    "us_nashua",
+    "us_pueblo",
+    "us_santa_fe",
+    "us_topeka"
+   ],
+   "inside": 23,
+   "of": 27,
+   "rows": [
+    {
+     "statistic": "junctions per km2",
+     "generated": 69.5699362366029,
+     "group_min": 52.73188215753125,
+     "group_median": 61.99846362938014,
+     "group_max": 78.26800065606037,
+     "inside": true,
+     "position": 0.6593818900096944
+    },
+    {
+     "statistic": "street km per km2",
+     "generated": 12.661675875445196,
+     "group_min": 11.511494969188973,
+     "group_median": 13.307244725282464,
+     "group_max": 15.900037176123597,
+     "inside": true,
+     "position": 0.26208723808984824
+    },
+    {
+     "statistic": "segment median m",
+     "generated": 84.51679591870398,
+     "group_min": 80.37306016321655,
+     "group_median": 94.29516864307276,
+     "group_max": 101.38622833047594,
+     "inside": true,
+     "position": 0.197197096720702
+    },
+    {
+     "statistic": "segment length CV",
+     "generated": 0.6656666387364104,
+     "group_min": 0.7206504527758195,
+     "group_median": 0.8041955126856613,
+     "group_max": 1.0791000015485162,
+     "inside": false,
+     "position": -0.15339345307497082
+    },
+    {
+     "statistic": "segments under 26 m",
+     "generated": 0.04327573253193088,
+     "group_min": 0.020021396912731162,
+     "group_median": 0.04120198265179678,
+     "group_max": 0.06493804497475907,
+     "inside": true,
+     "position": 0.5177219721980703
+    },
+    {
+     "statistic": "segments under 50 m",
+     "generated": 0.2018031555221638,
+     "group_min": 0.13377528471868094,
+     "group_median": 0.1678720140258602,
+     "group_max": 0.23027444253859347,
+     "inside": true,
+     "position": 0.704958181401303
+    },
+    {
+     "statistic": "dead-end share",
+     "generated": 0.17960750853242322,
+     "group_min": 0.06608054452637549,
+     "group_median": 0.15256588072122051,
+     "group_max": 0.20647058823529413,
+     "inside": true,
+     "position": 0.8086539544173932
+    },
+    {
+     "statistic": "three-way share",
+     "generated": 0.6245733788395904,
+     "group_min": 0.395112016293279,
+     "group_median": 0.5463272120200334,
+     "group_max": 0.6930648769574944,
+     "inside": true,
+     "position": 0.7701263952787081
+    },
+    {
+     "statistic": "four-way share",
+     "generated": 0.19496587030716722,
+     "group_min": 0.1597315436241611,
+     "group_median": 0.2833889816360601,
+     "group_max": 0.5073828920570265,
+     "inside": true,
+     "position": 0.10134960454442248
+    },
+    {
+     "statistic": "block median m2",
+     "generated": 11244.0,
+     "group_min": 6600.0,
+     "group_median": 9164.0,
+     "group_max": 13082.0,
+     "inside": true,
+     "position": 0.7164455414995372
+    },
+    {
+     "statistic": "block p90 m2",
+     "generated": 42594.40000000001,
+     "group_min": 16708.000000000022,
+     "group_median": 40768.0,
+     "group_max": 65751.99999999999,
+     "inside": true,
+     "position": 0.5278199168093958
+    },
+    {
+     "statistic": "block area Gini",
+     "generated": 0.5282690701412079,
+     "group_min": 0.5020335908840212,
+     "group_median": 0.5903214584527718,
+     "group_max": 0.6560382012434308,
+     "inside": true,
+     "position": 0.17035515492659242
+    },
+    {
+     "statistic": "block depth median m",
+     "generated": 38.62641525268555,
+     "group_min": 26.0,
+     "group_median": 38.0,
+     "group_max": 43.05794334411621,
+     "inside": true,
+     "position": 0.7402073625154096
+    },
+    {
+     "statistic": "block elongation median",
+     "generated": 2.2146563806045787,
+     "group_min": 2.109218313586924,
+     "group_median": 2.3619484755498905,
+     "group_max": 3.0925143278409353,
+     "inside": true,
+     "position": 0.10722922242052071
+    },
+    {
+     "statistic": "block elongation p90",
+     "generated": 4.044285940653524,
+     "group_min": 4.293118024998945,
+     "group_median": 5.207160944266914,
+     "group_max": 6.675871244171532,
+     "inside": false,
+     "position": -0.10443048921022033
+    },
+    {
+     "statistic": "land to street p90 m",
+     "generated": 60.530982971191406,
+     "group_min": 43.680660247802734,
+     "group_median": 55.31726837158203,
+     "group_max": 63.52952194213867,
+     "inside": true,
+     "position": 0.8489314391362338
+    },
+    {
+     "statistic": "orientation order",
+     "generated": 0.7202051484532446,
+     "group_min": 0.06571110538748504,
+     "group_median": 0.5020874653534735,
+     "group_max": 0.8012016247718554,
+     "inside": true,
+     "position": 0.8898742075065664
+    },
+    {
+     "statistic": "local orientation order",
+     "generated": 0.754814620922529,
+     "group_min": 0.3989300462070861,
+     "group_median": 0.697998927871828,
+     "group_max": 0.9034793696942622,
+     "inside": true,
+     "position": 0.7053514059948756
+    },
+    {
+     "statistic": "local four-fold order",
+     "generated": 0.8344839834308492,
+     "group_min": 0.44901045551088914,
+     "group_median": 0.690117120134234,
+     "group_max": 0.8463628896919136,
+     "inside": true,
+     "position": 0.9701048609767602
+    },
+    {
+     "statistic": "stroke median m",
+     "generated": 163.2834186921221,
+     "group_min": 200.06020601014308,
+     "group_median": 241.17117895950233,
+     "group_max": 403.24369150466526,
+     "inside": false,
+     "position": -0.18100283705888331
+    },
+    {
+     "statistic": "stroke p90 m",
+     "generated": 765.715654086778,
+     "group_min": 805.1504773567823,
+     "group_median": 1080.97492890495,
+     "group_max": 1713.5190807222598,
+     "inside": true,
+     "position": -0.043412798641321866
+    },
+    {
+     "statistic": "length in strokes over 1 km",
+     "generated": 0.41970218323983305,
+     "group_min": 0.3257191143819451,
+     "group_median": 0.482291183751765,
+     "group_max": 0.5665164340573562,
+     "inside": true,
+     "position": 0.39029948084378524
+    },
+    {
+     "statistic": "T junctions straight within 15 deg",
+     "generated": 0.9576502732240437,
+     "group_min": 0.8877755511022044,
+     "group_median": 0.931740614334471,
+     "group_max": 0.9711302211302212,
+     "inside": true,
+     "position": 0.8382820314489081
+    },
+    {
+     "statistic": "corners under 60 deg",
+     "generated": 0.015248796147672551,
+     "group_min": 0.0234064605285887,
+     "group_median": 0.032310416051932724,
+     "group_max": 0.07434106780806488,
+     "inside": false,
+     "position": -0.16015956177212418
+    },
+    {
+     "statistic": "segments with sinuosity over 1.05",
+     "generated": 0.07032306536438768,
+     "group_min": 0.03811468436277012,
+     "group_median": 0.08788332086761406,
+     "group_max": 0.12137757244855103,
+     "inside": true,
+     "position": 0.3868275739899285
+    },
+    {
+     "statistic": "main road share of length",
+     "generated": 0.2973245331071936,
+     "group_min": 0.2446210037259176,
+     "group_median": 0.28414936599551793,
+     "group_max": 0.3522049862000739,
+     "inside": true,
+     "position": 0.4898826774137718
+    },
+    {
+     "statistic": "main cell median ha",
+     "generated": 20.1872,
+     "group_min": 9.288,
+     "group_median": 14.878,
+     "group_max": 23.254,
+     "inside": true,
+     "position": 0.7804095660890734
+    }
+   ],
+   "city": {
+    "sections": 8446,
+    "directed_links": 16892,
+    "blocks": 1972,
+    "bridges": 0,
+    "footprint_km2": 47.31049676197709,
+    "home_blocks": 1320,
+    "job_blocks": 183,
+    "door_rounds": 1,
+    "wall_s": 1.039620024,
+    "fabric": {
+     "corridor_access_streets": 0,
+     "dead_end_streets": 2686,
+     "dead_ends_continuing_a_street": 243,
+     "district_streets": 123,
+     "district_streets_extended": 101,
+     "districts": 673,
+     "fabric_cells": 4831,
+     "large_blocks": 500,
+     "loop_streets": 381,
+     "main_cuts": 189,
+     "main_roads_extended": 256,
+     "streets_continued": 936
+    },
+    "exit_sections_kept": {
+     "corridor_breaks": 0,
+     "main": 115
+    }
+   },
+   "checks": {
+    "block_access_bound_at_most_400_m": true,
+    "branch_free_corridor_at_most_800_m": true,
+    "directed_links_within_10000": false,
+    "directed_links_within_snapshot_bound": true,
+    "median_block_3000_to_30000_m2": true,
+    "median_segment_40_to_180_m": true,
+    "no_unplaced_residents": true,
+    "p95_block_at_most_120000_m2": true,
+    "sections_longer_than_12_5_m": true,
+    "sections_longer_than_25_m": false,
+    "segments_under_10_m_at_most_2_percent": true,
+    "single_component": true
+   },
+   "longest_junction_free_surface_segment_m": 744.0344522221735,
+   "shortest_section_m": 15.500000206929368
+  },
+  "mixed": {
+   "identity": "9eefbebf4a9218877b89a5a08c0dfc6678b6264ea4e1191f62dfebf062452e16",
+   "group": "mixed",
+   "towns": [
+    "de_reutlingen",
+    "de_tuebingen",
+    "de_ulm",
+    "ee_tartu",
+    "fr_limoges",
+    "lu_luxembourg",
+    "nl_delft",
+    "nl_gouda",
+    "nl_zoetermeer"
+   ],
+   "inside": 26,
+   "of": 27,
+   "rows": [
+    {
+     "statistic": "junctions per km2",
+     "generated": 84.60977388767324,
+     "group_min": 55.19154099497313,
+     "group_median": 71.14079020589872,
+     "group_max": 89.31737970216062,
+     "inside": true,
+     "position": 0.8620515716879399
+    },
+    {
+     "statistic": "street km per km2",
+     "generated": 12.889866443655452,
+     "group_min": 11.77892784088505,
+     "group_median": 12.66246181516334,
+     "group_max": 15.656849515748837,
+     "inside": true,
+     "position": 0.28647783424079176
+    },
+    {
+     "statistic": "segment median m",
+     "generated": 69.60145165715284,
+     "group_min": 63.96920914004872,
+     "group_median": 74.61020986595301,
+     "group_max": 97.89777960269838,
+     "inside": true,
+     "position": 0.16600294207220972
+    },
+    {
+     "statistic": "segment length CV",
+     "generated": 0.7197800235179153,
+     "group_min": 0.7752128340096619,
+     "group_median": 1.0374165699635582,
+     "group_max": 1.3554726651473232,
+     "inside": true,
+     "position": -0.09553101475775895
+    },
+    {
+     "statistic": "segments under 26 m",
+     "generated": 0.07435770750988142,
+     "group_min": 0.06979506979506979,
+     "group_median": 0.10787172011661808,
+     "group_max": 0.11961451247165533,
+     "inside": true,
+     "position": 0.09158347564084679
+    },
+    {
+     "statistic": "segments under 50 m",
+     "generated": 0.32460474308300397,
+     "group_min": 0.20486235252055773,
+     "group_median": 0.3178396072013093,
+     "group_max": 0.339145987033311,
+     "inside": true,
+     "position": 0.8917124636738514
+    },
+    {
+     "statistic": "dead-end share",
+     "generated": 0.21222410865874364,
+     "group_min": 0.14546430488459475,
+     "group_median": 0.20107238605898123,
+     "group_max": 0.24906367041198502,
+     "inside": true,
+     "position": 0.6444035968202769
+    },
+    {
+     "statistic": "three-way share",
+     "generated": 0.6288624787775892,
+     "group_min": 0.5960669077757685,
+     "group_median": 0.6344253770150806,
+     "group_max": 0.674141876430206,
+     "inside": true,
+     "position": 0.4200523108369724
+    },
+    {
+     "statistic": "four-way share",
+     "generated": 0.1466893039049236,
+     "group_min": 0.11660561660561661,
+     "group_median": 0.1364329268292683,
+     "group_max": 0.2088030059044552,
+     "inside": true,
+     "position": 0.3262965201953496
+    },
+    {
+     "statistic": "block median m2",
+     "generated": 6040.0,
+     "group_min": 5244.0,
+     "group_median": 7910.0,
+     "group_max": 14608.0,
+     "inside": true,
+     "position": 0.08500640751815464
+    },
+    {
+     "statistic": "block p90 m2",
+     "generated": 36539.20000000001,
+     "group_min": 27099.60000000002,
+     "group_median": 42796.8,
+     "group_max": 53132.0,
+     "inside": true,
+     "position": 0.3626096710253376
+    },
+    {
+     "statistic": "block area Gini",
+     "generated": 0.6437824003047595,
+     "group_min": 0.5960184763804119,
+     "group_median": 0.6847199209113656,
+     "group_max": 0.7243687803095539,
+     "inside": true,
+     "position": 0.37213720935726424
+    },
+    {
+     "statistic": "block depth median m",
+     "generated": 32.31098937988281,
+     "group_min": 30.265491485595703,
+     "group_median": 36.715118408203125,
+     "group_max": 45.607017517089844,
+     "inside": true,
+     "position": 0.13333079708550313
+    },
+    {
+     "statistic": "block elongation median",
+     "generated": 2.005467691153502,
+     "group_min": 1.9178751470248394,
+     "group_median": 2.1205600721075673,
+     "group_max": 2.3027384806107714,
+     "inside": true,
+     "position": 0.2275938923890885
+    },
+    {
+     "statistic": "block elongation p90",
+     "generated": 3.8399261893235996,
+     "group_min": 3.9259828736764284,
+     "group_median": 4.950785315849047,
+     "group_max": 11.241064317267105,
+     "inside": true,
+     "position": -0.011764282464446087
+    },
+    {
+     "statistic": "land to street p90 m",
+     "generated": 53.66563034057617,
+     "group_min": 42.8018684387207,
+     "group_median": 54.0,
+     "group_max": 61.741397857666016,
+     "inside": true,
+     "position": 0.5736025252553736
+    },
+    {
+     "statistic": "orientation order",
+     "generated": 0.012210872773707804,
+     "group_min": 0.005136561970552789,
+     "group_median": 0.030090887909568154,
+     "group_max": 0.20945300574615244,
+     "inside": true,
+     "position": 0.0346242851159093
+    },
+    {
+     "statistic": "local orientation order",
+     "generated": 0.2256491376532472,
+     "group_min": 0.15583529042350094,
+     "group_median": 0.25327602991347853,
+     "group_max": 0.5295079090291657,
+     "inside": true,
+     "position": 0.18683158399524197
+    },
+    {
+     "statistic": "local four-fold order",
+     "generated": 0.44528500731212717,
+     "group_min": 0.2331983802574368,
+     "group_median": 0.3252228523272649,
+     "group_max": 0.6299904020228141,
+     "inside": true,
+     "position": 0.5345032546548957
+    },
+    {
+     "statistic": "stroke median m",
+     "generated": 125.78450234862987,
+     "group_min": 125.27862425953344,
+     "group_median": 155.37324228245743,
+     "group_max": 210.76513940230979,
+     "inside": true,
+     "position": 0.005917636111982443
+    },
+    {
+     "statistic": "stroke p90 m",
+     "generated": 562.6110727996232,
+     "group_min": 544.4965600824889,
+     "group_median": 675.2938347720185,
+     "group_max": 929.3610570530935,
+     "inside": true,
+     "position": 0.047067247978755104
+    },
+    {
+     "statistic": "length in strokes over 1 km",
+     "generated": 0.3250831659254292,
+     "group_min": 0.26723927165504385,
+     "group_median": 0.34686834696210495,
+     "group_max": 0.4119772518918364,
+     "inside": true,
+     "position": 0.39964558145520773
+    },
+    {
+     "statistic": "T junctions straight within 15 deg",
+     "generated": 0.8050755939524838,
+     "group_min": 0.7510431154381085,
+     "group_median": 0.8571428571428571,
+     "group_max": 0.9102005231037489,
+     "inside": true,
+     "position": 0.33949081796988895
+    },
+    {
+     "statistic": "corners under 60 deg",
+     "generated": 0.07568653717347622,
+     "group_min": 0.041106595811191,
+     "group_median": 0.08091762252346194,
+     "group_max": 0.10448335578218203,
+     "inside": true,
+     "position": 0.5456249479795628
+    },
+    {
+     "statistic": "segments with sinuosity over 1.05",
+     "generated": 0.09090909090909091,
+     "group_min": 0.11604584527220631,
+     "group_median": 0.1527165932452276,
+     "group_max": 0.2182602770838065,
+     "inside": false,
+     "position": -0.24592177364393134
+    },
+    {
+     "statistic": "main road share of length",
+     "generated": 0.31671744233613036,
+     "group_min": 0.20838646450345932,
+     "group_median": 0.2786104003610367,
+     "group_max": 0.41368155106295795,
+     "inside": true,
+     "position": 0.5276842210311475
+    },
+    {
+     "statistic": "main cell median ha",
+     "generated": 17.3484,
+     "group_min": 13.487400000000001,
+     "group_median": 17.3322,
+     "group_max": 46.9534,
+     "inside": true,
+     "position": 0.11537082412000241
+    }
+   ],
+   "city": {
+    "sections": 5432,
+    "directed_links": 10864,
+    "blocks": 1101,
+    "bridges": 0,
+    "footprint_km2": 19.97793457901869,
+    "home_blocks": 874,
+    "job_blocks": 224,
+    "door_rounds": 1,
+    "wall_s": 1.182333273,
+    "fabric": {
+     "corridor_access_streets": 28,
+     "dead_end_streets": 3872,
+     "dead_ends_continuing_a_street": 306,
+     "districts": 398,
+     "fabric_cells": 4210,
+     "large_blocks": 767,
+     "loop_streets": 316,
+     "main_cuts": 190,
+     "main_roads_extended": 193,
+     "streets_continued": 539
+    },
+    "exit_sections_kept": {
+     "corridor_breaks": 0,
+     "main": 71
+    }
+   },
+   "checks": {
+    "block_access_bound_at_most_400_m": true,
+    "branch_free_corridor_at_most_800_m": true,
+    "directed_links_within_10000": false,
+    "directed_links_within_snapshot_bound": true,
+    "median_block_3000_to_30000_m2": true,
+    "median_segment_40_to_180_m": true,
+    "no_unplaced_residents": true,
+    "p95_block_at_most_120000_m2": true,
+    "sections_longer_than_12_5_m": true,
+    "sections_longer_than_25_m": false,
+    "segments_under_10_m_at_most_2_percent": true,
+    "single_component": true
+   },
+   "longest_junction_free_surface_segment_m": 645.1596339822686,
+   "shortest_section_m": 15.47964772204334
+  }
+ }
+}

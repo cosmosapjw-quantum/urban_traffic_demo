@@ -1,0 +1,4 @@
+{"city": "coastal_weekend_s41", "homes": 427, "targets": [["work", 478, "40000", "10000"], ["service", 478, "40000", "40000"]]}
+{"city": "river_weekday_s17", "homes": 508, "targets": [["work", 557, "40000", "40000"], ["school", 557, "40000", "5000"], ["service", 557, "40000", "15000"]]}
+{"city": "valley_weekday_s7", "homes": 218, "targets": [["work", 234, "40000", "40000"], ["school", 234, "40000", "5000"], ["service", 234, "40000", "15000"]]}
+{"example": ["8/3", "7/3", "5"]}

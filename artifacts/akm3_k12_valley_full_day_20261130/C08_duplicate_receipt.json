@@ -1,0 +1,24 @@
+{
+  "status": "EXACT_DUPLICATES_VERIFIED",
+  "retained_full": "artifacts/akm3_k12_valley_full_day_20261130/runs/full.bin.zst",
+  "retained_cut": "artifacts/akm3_k11_original_preflight_20261130/runs/evening_resume.bin.zst",
+  "removed": [
+    {
+      "path": "artifacts/akm3_k12_valley_full_day_20261130/runs/full.bin",
+      "sha256": "680a78d7dcf4c76468b928869ddf7267bba063dd564f44dcd80926f18d799b0b",
+      "bytes": 159887163
+    },
+    {
+      "path": "artifacts/akm3_k12_valley_full_day_20261130/runs/replay.bin",
+      "sha256": "680a78d7dcf4c76468b928869ddf7267bba063dd564f44dcd80926f18d799b0b",
+      "bytes": 159887163
+    },
+    {
+      "path": "artifacts/akm3_k12_valley_full_day_20261130/runs/cut20.bin",
+      "sha256": "5f0ee4eab077cdfadfc03402412b799280cd5259fc8d32e5f002b2ec5d952035",
+      "bytes": 159872359
+    }
+  ],
+  "removed_raw_bytes": 479646685,
+  "unique_state_deleted": 0
+}

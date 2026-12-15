@@ -1,0 +1,2414 @@
+[
+  {
+    "name": "pulse",
+    "links": [
+      {
+        "key": "a",
+        "tail": "s",
+        "head": "t",
+        "length_m": 150,
+        "speed_mps": 15,
+        "capacity_vps": 1,
+        "storage_veh": 30
+      }
+    ],
+    "groups": [
+      {
+        "name": "normal",
+        "origin": "s",
+        "destination": "t",
+        "desired_speed_mps": 15.0,
+        "acceleration_rate": 0.2,
+        "braking_rate": 0
+      }
+    ],
+    "config": {
+      "dt": 1.0,
+      "route_every": 10,
+      "cost_tau_s": 30.0,
+      "choice_tau_s": 60.0,
+      "temperature_s": 10.0,
+      "max_paths": 3,
+      "max_state_values": 100000
+    },
+    "frames": [
+      {
+        "arrivals": [
+          1.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      }
+    ],
+    "sample_every": 1,
+    "initial": null
+  },
+  {
+    "name": "overload",
+    "links": [
+      {
+        "key": "a",
+        "tail": "s",
+        "head": "t",
+        "length_m": 150,
+        "speed_mps": 15,
+        "capacity_vps": 1,
+        "storage_veh": 30
+      }
+    ],
+    "groups": [
+      {
+        "name": "normal",
+        "origin": "s",
+        "destination": "t",
+        "desired_speed_mps": 15.0,
+        "acceleration_rate": 0.2,
+        "braking_rate": 0
+      }
+    ],
+    "config": {
+      "dt": 1.0,
+      "route_every": 10,
+      "cost_tau_s": 30.0,
+      "choice_tau_s": 60.0,
+      "temperature_s": 10.0,
+      "max_paths": 3,
+      "max_state_values": 100000
+    },
+    "frames": [
+      {
+        "arrivals": [
+          100000.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      }
+    ],
+    "sample_every": 5,
+    "initial": null
+  },
+  {
+    "name": "closure",
+    "links": [
+      {
+        "key": "a",
+        "tail": "s",
+        "head": "t",
+        "length_m": 150,
+        "speed_mps": 15,
+        "capacity_vps": 1,
+        "storage_veh": 30
+      }
+    ],
+    "groups": [
+      {
+        "name": "normal",
+        "origin": "s",
+        "destination": "t",
+        "desired_speed_mps": 15.0,
+        "acceleration_rate": 0.2,
+        "braking_rate": 0
+      }
+    ],
+    "config": {
+      "dt": 1.0,
+      "route_every": 10,
+      "cost_tau_s": 30.0,
+      "choice_tau_s": 60.0,
+      "temperature_s": 10.0,
+      "max_paths": 3,
+      "max_state_values": 100000
+    },
+    "frames": [
+      {
+        "arrivals": [
+          10.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          0.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0
+        ],
+        "scales": [
+          1.0
+        ],
+        "green": [
+          true
+        ]
+      }
+    ],
+    "sample_every": 1,
+    "initial": null
+  },
+  {
+    "name": "merge_residual",
+    "links": [
+      {
+        "key": "i1",
+        "tail": "s1",
+        "head": "j",
+        "length_m": 15,
+        "speed_mps": 15,
+        "capacity_vps": 10,
+        "storage_veh": 100
+      },
+      {
+        "key": "i2",
+        "tail": "s2",
+        "head": "j",
+        "length_m": 15,
+        "speed_mps": 15,
+        "capacity_vps": 10,
+        "storage_veh": 100
+      },
+      {
+        "key": "o1",
+        "tail": "j",
+        "head": "t1",
+        "length_m": 15,
+        "speed_mps": 15,
+        "capacity_vps": 10,
+        "storage_veh": 100
+      },
+      {
+        "key": "o2",
+        "tail": "j",
+        "head": "t2",
+        "length_m": 15,
+        "speed_mps": 15,
+        "capacity_vps": 10,
+        "storage_veh": 100
+      }
+    ],
+    "groups": [
+      {
+        "name": "a",
+        "origin": "s1",
+        "destination": "t1",
+        "desired_speed_mps": 15.0,
+        "acceleration_rate": 0.2,
+        "braking_rate": 0
+      },
+      {
+        "name": "b",
+        "origin": "s1",
+        "destination": "t2",
+        "desired_speed_mps": 15.0,
+        "acceleration_rate": 0.2,
+        "braking_rate": 0
+      },
+      {
+        "name": "c",
+        "origin": "s2",
+        "destination": "t1",
+        "desired_speed_mps": 15.0,
+        "acceleration_rate": 0.2,
+        "braking_rate": 0
+      }
+    ],
+    "config": {
+      "dt": 1.0,
+      "route_every": 10,
+      "cost_tau_s": 30.0,
+      "choice_tau_s": 60.0,
+      "temperature_s": 10.0,
+      "max_paths": 1,
+      "max_state_values": 100000
+    },
+    "frames": [
+      {
+        "arrivals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "green": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "green": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "green": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "green": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "arrivals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "green": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    ],
+    "sample_every": 1,
+    "initial": {
+      "ready": [
+        10.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0
+      ],
+      "released": [
+        10.0,
+        10.0,
+        10.0
+      ]
+    }
+  }
+]

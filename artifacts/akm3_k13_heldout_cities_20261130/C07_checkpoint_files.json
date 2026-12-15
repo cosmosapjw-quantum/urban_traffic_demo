@@ -1,0 +1,56 @@
+{
+  "coastal_weekend_s41": [
+    {
+      "name": "full.bin",
+      "sha256": "d8f4ae7f2f62c85f22457cea9bedd73d1adfe6599091c2090d048d00bce8870e",
+      "bytes": 47232682,
+      "parts": [
+        "artifacts/akm3_k13_heldout_cities_20261130/runs/coastal_weekend_s41/full.bin"
+      ]
+    },
+    {
+      "name": "cut8.bin",
+      "sha256": "511b593611acc68a52f8290ce4f91a9ac8fdd97d491c91b788693f039f271144",
+      "bytes": 258902,
+      "parts": [
+        "artifacts/akm3_k13_heldout_cities_20261130/runs/coastal_weekend_s41/cut8.bin"
+      ]
+    },
+    {
+      "name": "cut20.bin",
+      "sha256": "8cf4cc54f73850ef75daf74174e9806b139839012f58703cd55e7b7504fa4710",
+      "bytes": 47233593,
+      "parts": [
+        "artifacts/akm3_k13_heldout_cities_20261130/runs/coastal_weekend_s41/cut20.bin"
+      ]
+    }
+  ],
+  "river_weekday_s17": [
+    {
+      "name": "full.bin",
+      "sha256": "d8ab2d8c95c7671cc98bba1fd1796d345a2f7c44e5bbcd46cd9718f8eb4001b8",
+      "bytes": 98763249,
+      "parts": [
+        "artifacts/akm3_k13_heldout_cities_20261130/runs/river_weekday_s17/full.bin.part000",
+        "artifacts/akm3_k13_heldout_cities_20261130/runs/river_weekday_s17/full.bin.part001"
+      ]
+    },
+    {
+      "name": "cut8.bin",
+      "sha256": "37d53310e72ca769b54cc2752a54c3ac05427d6b0685c71f056b8f25133c9417",
+      "bytes": 10680260,
+      "parts": [
+        "artifacts/akm3_k13_heldout_cities_20261130/runs/river_weekday_s17/cut8.bin"
+      ]
+    },
+    {
+      "name": "cut20.bin",
+      "sha256": "3748c8cb69da695588e12393245b7749428af03a6eadf93d673cdaead07a6707",
+      "bytes": 98763374,
+      "parts": [
+        "artifacts/akm3_k13_heldout_cities_20261130/runs/river_weekday_s17/cut20.bin.part000",
+        "artifacts/akm3_k13_heldout_cities_20261130/runs/river_weekday_s17/cut20.bin.part001"
+      ]
+    }
+  ]
+}

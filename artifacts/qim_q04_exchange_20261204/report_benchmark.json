@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "numeric_fields": 12,
+  "exact_all_fields": true,
+  "archived_full_report_equal": true,
+  "native_repeat_bytes_equal": true,
+  "samples": {
+    "python": [
+      [
+        0.02,
+        0.01,
+        0.0,
+        12124.0
+      ],
+      [
+        0.02,
+        0.01,
+        0.0,
+        12376.0
+      ],
+      [
+        0.02,
+        0.01,
+        0.0,
+        12356.0
+      ]
+    ],
+    "rust": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        3156.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        3468.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        3472.0
+      ]
+    ]
+  },
+  "columns": [
+    "wall_s",
+    "user_s",
+    "system_s",
+    "max_rss_kib"
+  ],
+  "median": {
+    "python": [
+      0.02,
+      0.01,
+      0.0,
+      12356.0
+    ],
+    "rust": [
+      0.0,
+      0.0,
+      0.0,
+      3468.0
+    ]
+  }
+}

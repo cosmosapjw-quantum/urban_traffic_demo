@@ -1,0 +1,22 @@
+{
+  "schema": "metroflow_akm2_g10_disposition_v0",
+  "status": "HELDOUT_AND_SCALE_VERIFIED_SCOPED_NOT_RELEASE",
+  "selected_identity": "akm2-p1-conditional-marked-clock-eta8-v0",
+  "scenario_identity": "akm2-g10-compact-district-v0",
+  "summary_sha256": "43a34e4d27e7f2cb029daeccccd5df1e474b96b3586a94235766f39b3271adc1",
+  "independent_sha256": "3fdd0cedb0dd72f81c23d081e4d678f81d6804f914d2f8cf6afa2e250f52adce",
+  "cleanup_sha256": "afc6baf18bf1b77f013805175447abf02dc13e98e30e7cc5a333a5719511e15a",
+  "heldout_cases": 14,
+  "heldout_windows": 42,
+  "growth_updates": 28,
+  "stress_residual": {
+    "population": 3072,
+    "pending_carriers": 781,
+    "resident_carriers": 42,
+    "final_completed_person_legs": 1464
+  },
+  "product_scope": "2048 independent districts, 98304 residents, not connected city",
+  "original_v03": "BLOCKED_UNCHANGED",
+  "next_node": "G11",
+  "release_accepted": false
+}

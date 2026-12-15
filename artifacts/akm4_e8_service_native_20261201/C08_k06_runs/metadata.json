@@ -1,0 +1,31 @@
+{
+  "comparison_scope": "same four compatibility output fields; native additionally verifies prefixes, strict lag and overflow; finite audit only",
+  "host": {
+    "available_parallelism": 24,
+    "avx2": true,
+    "cpu": "model name\t: AMD Ryzen 9 5900X 12-Core Processor",
+    "python": "Python 3.12.3",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "uname": "Linux cosmosapjw 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64 x86_64 x86_64 GNU/Linux"
+  },
+  "input_sha256": {
+    "archival_python": "ff4ef3c43a89775fa17f439b72396edae986cfb052cd197b40325e30d830d9df",
+    "frozen_output": "e130f4eba4b762726fb9243a95c8ef307523f914fc22722d107fbed523dd15b6",
+    "native_binary": "493f7a0693b38c7a8146eae40827b0f2421a7c20ca877692b21d897b78f3f826"
+  },
+  "modes": [
+    "python_archival",
+    "native_scalar_w1",
+    "native_auto_w1",
+    "native_auto_w2",
+    "native_auto_w4"
+  ],
+  "order": "cyclic rotation; mode index = (repeat + slot) mod 5",
+  "output_directory": "/home/cosmosapjw/metroflow_akm4_execution_20261130/artifacts/akm4_e8_service_native_20261201/C08_k06_runs",
+  "repeats_per_mode": 5,
+  "root": "/home/cosmosapjw/metroflow_akm4_execution_20261130",
+  "rss": "GNU time max_rss_kib for measured child",
+  "schema": "metroflow_k06_fresh_process_benchmark_v1",
+  "start_unix_s": 1796088407,
+  "timing": "Rust Instant around /usr/bin/time child and complete output capture; includes process startup and wrapper"
+}

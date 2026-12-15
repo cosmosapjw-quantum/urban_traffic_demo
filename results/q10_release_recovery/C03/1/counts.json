@@ -1,0 +1,115 @@
+{
+  "schema": "metroflow.q10.node_receipt.v1",
+  "node": "C03",
+  "title": "누적량 구현",
+  "attempt": 1,
+  "status": "VERIFIED",
+  "input_commit": "f930b5044e57e38ac21244632f9b66d7f2de591f",
+  "upstream_receipts": {
+    "R10": {
+      "path": "results/q10_release_recovery/R10/1/spec.json",
+      "sha256": "5b616871d7af9022dedbf54c89cd016ee7fb3c6f5c1a709c7603867c69d7ddc9"
+    }
+  },
+  "implementation": {
+    "core_module": "crates/metroflow-rust/src/q10_systematic.rs",
+    "unified_sites": [
+      "crates/metroflow-rust/src/v1_qim_engine.rs::systematic",
+      "crates/metroflow-rust/src/v1_calendar.rs::Systematic",
+      "crates/metroflow-control/src/qim_converge.rs::SystematicSampler"
+    ],
+    "tests": "crates/metroflow-rust/tests/q10_systematic_counts.rs",
+    "representation": "Exact 1152-bit binary-rational (dyadic) fixed-point accumulator (int_sum: u128, frac: [u64; 18]) covering all IEEE-754 f64 values down to subnormal 2^-1074 with zero rounding error",
+    "lean_correspondence": "MetroflowQimQ10.q10_r05_systematic_strict_block_bound (strict < 1 block discrepancy, <= 1/2 grand total; 5 Q09-pinned Lean files untouched)",
+    "fail_closed_policy": "Explicit Err on negative (< 0), NaN, +-Inf, and single-step > u32::MAX (e.g., 2^32 = 4294967296.0); -0.0 and u32::MAX accepted"
+  },
+  "flagship_before_after_delta": {
+    "manifest_sha256": "844fa3b71d2347240312e8d1db6bd01b2ecbdb9548dfb082cbbcc68bd2928b4e",
+    "dense_legs": 2549085,
+    "kept_legs_before": 95081,
+    "kept_legs_after": 95081,
+    "category_fluid_totals": [28613.1945095961, 290.2064715000002, 23943.30039149248],
+    "category_integer_totals_before": [28613, 290, 23943],
+    "category_integer_totals_after": [28613, 290, 23943],
+    "persons_requested_before": [71532, 580, 0, 47886],
+    "persons_requested_after": [71532, 580, 0, 47886],
+    "freight_legs_before": 448,
+    "freight_legs_after": 448,
+    "car_outward_legs_before": 24812,
+    "car_outward_legs_after": 24812,
+    "car_vehicle_mass_fluid_before": 12753.148285200023,
+    "car_vehicle_mass_fluid_after": 12753.044302800023,
+    "car_person_mass_fluid_before": 15941.435356500042,
+    "car_person_mass_fluid_after": 15941.305378500041,
+    "outward_car_trips_total": 28613,
+    "outward_car_trips_identical_id_leg_od": 28612,
+    "outward_car_trips_changed": 1,
+    "od_multiset_l1_diff": 2,
+    "changed_trip_witness": {
+      "trip_id": 16321,
+      "leg": 51646,
+      "first_cell": 2676,
+      "old_last_cell_kahan": 1485,
+      "new_last_cell_exact_dyadic": 3761
+    },
+    "state_digest_t10_sha256": "d23b5037f992eadb3f64a007f0906cc9a043d8510da97dd0f38a00720f2a3ec3",
+    "downstream_rerun_required": true
+  },
+  "tools": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "commands": [
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings' cargo test --offline --locked -j3 -p metroflow-rust --test q10_systematic_counts",
+      "exit_code": 0
+    },
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings' cargo test --offline --locked -j3 -p metroflow-rust --lib -- running_sampler_equals_the_batch_one",
+      "exit_code": 0
+    },
+    {
+      "cmd": "CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings' cargo test --offline --locked -j3 -p metroflow-control --lib",
+      "exit_code": 0
+    },
+    {
+      "cmd": "target/release/metroflow-qim-run closure0.manifest.sparse.json 10 $WORK/q10_10s_trips.json 10 <SPEC>",
+      "exit_code": 0
+    }
+  ],
+  "expected_vs_measured": {
+    "q10_systematic_counts_tests_passed": {
+      "expected": 5,
+      "measured": 5,
+      "unit": "tests",
+      "tolerance": "exact"
+    },
+    "half_minus_1ulp_count": {
+      "expected": 0,
+      "measured": 0,
+      "unit": "count",
+      "tolerance": "exact"
+    },
+    "two_pow_32_rejected": {
+      "expected": true,
+      "measured": true,
+      "unit": "bool",
+      "tolerance": "exact"
+    },
+    "grand_total_preservation_outward_cars": {
+      "expected": 28613,
+      "measured": 28613,
+      "unit": "vehicles",
+      "tolerance": "exact"
+    }
+  },
+  "failure_repro": "systematic_checked(&[f64::from_bits(0.5f64.to_bits() - 1)]) returns Ok([0]) instead of Kahan's erroneous [1]; systematic_checked(&[4294967296.0]) returns Err instead of saturating to u32::MAX.",
+  "diff_identifier": "C03-exact-dyadic-systematic-unification",
+  "resources": {
+    "test_wall_s": 79.0,
+    "smoke_10s_wall_s": 3.99,
+    "smoke_10s_peak_rss_bytes": 140333056
+  },
+  "residual_risks": [
+    "Because exact dyadic accumulation shifts 1 outward car trip (id=16321, last_cell 1485 -> 3761) across a half-integer boundary, downstream full-day state digests differ from Q08/Q09 Kahan runs and must be regenerated consistently in C05..C09."
+  ]
+}

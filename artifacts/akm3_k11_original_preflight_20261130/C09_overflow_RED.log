@@ -1,0 +1,22 @@
+
+running 1 test
+akm3::finite_volume::weighted_law_tests::extreme_dyadic_projection_is_error_not_panic --- FAILED
+
+failures:
+
+---- akm3::finite_volume::weighted_law_tests::extreme_dyadic_projection_is_error_not_panic stdout ----
+
+thread 'akm3::finite_volume::weighted_law_tests::extreme_dyadic_projection_is_error_not_panic' (2704092) panicked at crates/metroflow-headless/src/akm3/finite_volume.rs:515:18:
+attempt to multiply with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'akm3::finite_volume::weighted_law_tests::extreme_dyadic_projection_is_error_not_panic' (2704092) panicked at crates/metroflow-headless/src/akm3/finite_volume.rs:550:9:
+assertion failed: result.is_ok_and(|r| r.is_err())
+
+
+failures:
+    akm3::finite_volume::weighted_law_tests::extreme_dyadic_projection_is_error_not_panic
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 122 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-headless --lib`

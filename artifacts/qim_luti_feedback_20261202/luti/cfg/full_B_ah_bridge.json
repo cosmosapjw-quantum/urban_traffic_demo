@@ -1,0 +1,1 @@
+{"case": "valley_weekday_s7", "adapter": "full", "increment": 1000, "bridge_urban": true, "tie_z": 1.0, "rule": "B", "service": "arterial-high"}

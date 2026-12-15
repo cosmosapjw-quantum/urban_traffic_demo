@@ -1,0 +1,7 @@
+docs/v1/PLAN.json: OK
+scenarios/v1/release_matrix.json: OK
+docs/akm/RESEARCH_SSOT_KO.md: OK
+docs/akm2/RESEARCH_SSOT_KO.md: OK
+artifacts/akm2_g11_terminal_synthesis_20261129/C07_terminal.json: OK
+artifacts/akm2_g11_terminal_synthesis_20261129/C08_summary.json: OK
+artifacts/akm2_g11_terminal_synthesis_20261129/C10_DISPOSITION.json: OK

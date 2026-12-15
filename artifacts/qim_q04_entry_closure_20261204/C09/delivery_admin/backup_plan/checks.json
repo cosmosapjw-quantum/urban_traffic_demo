@@ -1,0 +1,64 @@
+{
+  "schema": "q04-backup-plan-syntax-checks-v1",
+  "checked_utc": "2026-12-04T12:24:10.923957+00:00",
+  "checks": [
+    {
+      "file": "cleanup_candidates.py",
+      "check": "Python ast.parse; no imports/main execution",
+      "status": "PASS"
+    },
+    {
+      "file": "copy_consumed_inputs.py",
+      "check": "Python ast.parse; no imports/main execution",
+      "status": "PASS"
+    },
+    {
+      "file": "manifest.py",
+      "check": "Python ast.parse; no imports/main execution",
+      "status": "PASS"
+    },
+    {
+      "file": "raw_chain.py",
+      "check": "Python ast.parse; no imports/main execution",
+      "status": "PASS"
+    },
+    {
+      "file": "source_chain.py",
+      "check": "Python ast.parse; no imports/main execution",
+      "status": "PASS"
+    },
+    {
+      "file": "restore_prior_chain.sh",
+      "check": "bash -n; no shell commands executed",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "file": "run_phase.sh",
+      "check": "bash -n; no shell commands executed",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "file": "classification.json",
+      "check": "JSON parse",
+      "status": "PASS"
+    },
+    {
+      "file": "closure_inputs.json",
+      "check": "JSON parse",
+      "status": "PASS"
+    },
+    {
+      "file": "closure_inputs.json",
+      "check": "389 unique paths; 388 SHA pins and one explicitly unpinned current external launcher referent",
+      "status": "PASS"
+    }
+  ],
+  "new_archive_executed": false,
+  "restore_executed": false,
+  "git_mutation_executed": false,
+  "source_build_executed": false,
+  "deleted_paths": [],
+  "limitation": "Syntax and static consistency only. Future actual independent source/raw restoration remains mandatory."
+}

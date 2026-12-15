@@ -1,0 +1,75 @@
+{
+  "schema": "q04-backup-consumed-map-integration-review-v1",
+  "created_utc": "2026-12-04T13:07:17.513453+00:00",
+  "scope": "administrative discovery only; no new backup/restore/copy of external payloads or scientific execution",
+  "old_collector_sha256": "e28bbef5432cb1d7acf6ea12a9ac2138c6d5ba8ba228348faf769d8b8ec5bc55",
+  "new_collector_sha256": "d72bdbe83045841e7d143a5dea06bd924d207a47a95218767bd3672f542d4c3a",
+  "old_plan_sha256": "84d37febf5650fa6d4d1fc751b66d2f42b1e8574ccc312c3098e757eaa889e32",
+  "new_plan_sha256": "84bf97911646c437b7cfb41eda266cc45a4844f139d272162f81533e1d6af6cb",
+  "native_ledger": "/home/cosmosapjw/metroflow_q04_entry_closure_raw_20261204/frontier_audit_v2_1/FRONTIER_AUDIT.json",
+  "native_ledger_sha256": "98dc73325c7a99f6fead28f9be2b15b2efc8121ba6ba6f5dac27199d4e25385e",
+  "native_consumed_files": 339,
+  "before_records": 389,
+  "after_records": 427,
+  "added_records": 38,
+  "all_native_map_entries_covered_with_exact_pins": true,
+  "new_external_files": [
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/C05/binary_lock.json",
+      "sha256": "dd3a6e66874d75ae2063b70f9cfd4236ae29dfcbfecb7713eafa5992277a316e",
+      "actual_sha256_match": true
+    },
+    {
+      "path": "/home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/C05/source_inventory.json",
+      "sha256": "60b4446a84b17643539f20a23d64d2be9b52bc44ad23974895f5c40a343d6665",
+      "actual_sha256_match": true
+    }
+  ],
+  "new_raw_covered_files": 36,
+  "syntax_check": "ast.parse passed",
+  "discovery_controls": [
+    {
+      "name": "nested physical_execution_files map",
+      "passed": true
+    },
+    {
+      "name": "consumed_files non-object",
+      "passed": true,
+      "rejection": "consumed path/SHA map must be an object: consumed_files"
+    },
+    {
+      "name": "consumed_files null digest",
+      "passed": true,
+      "rejection": "consumed path/SHA map value must be a SHA string: consumed_files"
+    },
+    {
+      "name": "consumed_files invalid SHA",
+      "passed": true,
+      "rejection": "invalid expected SHA: /home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/C05/binary_lock.json"
+    },
+    {
+      "name": "consumed_files conflicting SHA",
+      "passed": true,
+      "rejection": "conflicting expected input SHA: /home/cosmosapjw/metroflow_q04_entry_closure_20261204/artifacts/qim_q04_entry_closure_20261204/C05/binary_lock.json"
+    },
+    {
+      "name": "physical_execution_files missing SHA",
+      "passed": true,
+      "rejection": "physical execution file entry must have a SHA string"
+    }
+  ],
+  "initial_control_harness_correction": "The first conflict control used a newly discovered file without loading its authoritative ledger; collect correctly records an unbound expected hash and defers actual hash checking to capture. The corrected conflict control first loads the actual authoritative ledger, then supplies a conflicting hash; it rejects. No collector change was required for this control correction.",
+  "scientific_gate_present": false,
+  "remaining_obligation": "At actual C09 and C10 supply final native SCIENTIFIC_GATE.json and, when not nested, resource_audit.json through --extra-ledger. Scientific gate consumed_files is the native merged closure including resource file pins; physical_execution_files is also supported explicitly. Future gate existence/pins cannot be checked before production. Archive restoration must actually run and pass.",
+  "backup_executed": false,
+  "restore_executed": false,
+  "source_build_executed": false,
+  "physics_executed": false,
+  "git_mutation_executed": false,
+  "deleted_paths": [],
+  "old_phase_runner_sha256": "c6f8f96e918412078d707c9796e9815e3a42bf6ab51c667248a699fb4ed936ec",
+  "new_phase_runner_sha256": "99e58f1d0b5169d9b8a02e005373ae07ec025b2962631532d73702a40565bc51",
+  "phase_runner_check": "bash -n exit 0; no phase commands run",
+  "extra_ledger_route": "run_phase.sh FINAL_NATIVE_RECEIPT_JSON [EXTRA_NATIVE_LEDGER_JSON ...] forwards all supplied ledgers to collect via repeatable --extra-ledger",
+  "resource_pin_source_basis": "full_completion.rs resource_census pins execution p before physical_execution_files insertion; the same mutable pins map is emitted as final consumed_files. Final resource_audit.json can also be supplied explicitly through the new optional positional argument."
+}

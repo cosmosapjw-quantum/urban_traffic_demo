@@ -1,0 +1,613 @@
+{
+  "river": {
+    "epochs": {
+      "b_river": [
+        {
+          "city_impedance": 0.41676511539120525,
+          "completed": 52497,
+          "epoch": 0,
+          "inmigrant_impedance": 0.4119700353660709,
+          "placed_score_coverage": 1000,
+          "population": 100000,
+          "project_blocks": [],
+          "requested": 60001,
+          "requested_per_resident": 0.60001,
+          "resident_score_coverage": 100000,
+          "unfinished": 0,
+          "unreachable": 7504
+        },
+        {
+          "city_impedance": 0.4164082303281189,
+          "completed": 52695,
+          "epoch": 1,
+          "inmigrant_impedance": 0.4117656893885948,
+          "placed_score_coverage": 1000,
+          "population": 101000,
+          "project_blocks": [],
+          "requested": 60201,
+          "requested_per_resident": 0.596049504950495,
+          "resident_score_coverage": 101000,
+          "unfinished": 0,
+          "unreachable": 7506
+        },
+        {
+          "city_impedance": 0.4163610811260333,
+          "completed": 52883,
+          "epoch": 2,
+          "inmigrant_impedance": 0.41148291551659816,
+          "placed_score_coverage": 1000,
+          "population": 102000,
+          "project_blocks": [],
+          "requested": 60401,
+          "requested_per_resident": 0.5921666666666666,
+          "resident_score_coverage": 102000,
+          "unfinished": 0,
+          "unreachable": 7518
+        },
+        {
+          "city_impedance": 0.4156609760105053,
+          "completed": 53059,
+          "epoch": 3,
+          "inmigrant_impedance": 0.41084286288811916,
+          "placed_score_coverage": 1000,
+          "population": 103000,
+          "project_blocks": [],
+          "requested": 60601,
+          "requested_per_resident": 0.5883592233009709,
+          "resident_score_coverage": 103000,
+          "unfinished": 0,
+          "unreachable": 7542
+        },
+        {
+          "city_impedance": 0.41612453276808775,
+          "completed": 53309,
+          "epoch": 4,
+          "inmigrant_impedance": 0.41097793345964523,
+          "placed_score_coverage": 1000,
+          "population": 104000,
+          "project_blocks": [],
+          "requested": 60800,
+          "requested_per_resident": 0.5846153846153846,
+          "resident_score_coverage": 104000,
+          "unfinished": 0,
+          "unreachable": 7491
+        },
+        {
+          "city_impedance": 0.4162667682221572,
+          "completed": 53486,
+          "epoch": 5,
+          "population": 105000,
+          "requested": 60999,
+          "requested_per_resident": 0.5809428571428571,
+          "resident_score_coverage": 105000,
+          "unfinished": 0,
+          "unreachable": 7513
+        }
+      ],
+      "c3_river": [
+        {
+          "city_impedance": 0.41676511539120525,
+          "completed": 52497,
+          "epoch": 0,
+          "inmigrant_impedance": 0.4867315659834873,
+          "placed_score_coverage": 1000,
+          "population": 100000,
+          "project_blocks": [],
+          "requested": 60001,
+          "requested_per_resident": 0.60001,
+          "resident_score_coverage": 100000,
+          "unfinished": 0,
+          "unreachable": 7504
+        },
+        {
+          "city_impedance": 0.4172489075313021,
+          "completed": 52869,
+          "epoch": 1,
+          "inmigrant_impedance": 0.48806113034383647,
+          "placed_score_coverage": 1000,
+          "population": 101000,
+          "project_blocks": [],
+          "requested": 60200,
+          "requested_per_resident": 0.596039603960396,
+          "resident_score_coverage": 101000,
+          "unfinished": 0,
+          "unreachable": 7331
+        },
+        {
+          "city_impedance": 0.41686932481782046,
+          "completed": 53087,
+          "epoch": 2,
+          "inmigrant_impedance": 0.48105911661782297,
+          "placed_score_coverage": 1000,
+          "population": 102000,
+          "project_blocks": [],
+          "requested": 60400,
+          "requested_per_resident": 0.592156862745098,
+          "resident_score_coverage": 102000,
+          "unfinished": 0,
+          "unreachable": 7313
+        },
+        {
+          "city_impedance": 0.41871428790127885,
+          "completed": 53238,
+          "epoch": 3,
+          "inmigrant_impedance": 0.4879264255147199,
+          "placed_score_coverage": 1000,
+          "population": 103000,
+          "project_blocks": [],
+          "requested": 60600,
+          "requested_per_resident": 0.5883495145631068,
+          "resident_score_coverage": 103000,
+          "unfinished": 0,
+          "unreachable": 7362
+        },
+        {
+          "city_impedance": 0.4191028757857138,
+          "completed": 53423,
+          "epoch": 4,
+          "inmigrant_impedance": 0.4880648177155762,
+          "placed_score_coverage": 1000,
+          "population": 104000,
+          "project_blocks": [],
+          "requested": 60799,
+          "requested_per_resident": 0.5846057692307692,
+          "resident_score_coverage": 104000,
+          "unfinished": 0,
+          "unreachable": 7376
+        },
+        {
+          "city_impedance": 0.41891669506857204,
+          "completed": 53555,
+          "epoch": 5,
+          "population": 105000,
+          "requested": 61000,
+          "requested_per_resident": 0.580952380952381,
+          "resident_score_coverage": 105000,
+          "unfinished": 0,
+          "unreachable": 7445
+        }
+      ]
+    },
+    "reference": "b_river",
+    "vs_reference": {
+      "c3_river": {
+        "inmigrants": 5000,
+        "inmigrants_placed_differently": 4143.0,
+        "placed_l1_exact": 8286,
+        "project_blocks": 0,
+        "project_blocks_shared_with_ref": 0,
+        "relocations_including_pending": 4143,
+        "share": 0.8286
+      }
+    }
+  },
+  "valley": {
+    "epochs": {
+      "b_valley": [
+        {
+          "city_impedance": 0.4358924505875102,
+          "completed": 54418,
+          "epoch": 0,
+          "feedback_impedance_change": {
+            "other_blocks": -0.0009349886855987338,
+            "project_blocks": 0.014313137049140723
+          },
+          "inmigrant_impedance": 0.43070760662331925,
+          "placed_score_coverage": 1000,
+          "population": 100000,
+          "project_blocks": [
+            "6"
+          ],
+          "requested": 60000,
+          "requested_per_resident": 0.6,
+          "resident_score_coverage": 100000,
+          "unfinished": 0,
+          "unreachable": 5582
+        },
+        {
+          "city_impedance": 0.43516480792779966,
+          "completed": 54444,
+          "epoch": 1,
+          "feedback_impedance_change": {
+            "other_blocks": -0.00013563415142243962,
+            "project_blocks": 0.005721061764920932
+          },
+          "inmigrant_impedance": 0.4294377149392836,
+          "placed_score_coverage": 1000,
+          "population": 101000,
+          "project_blocks": [
+            "97",
+            "168"
+          ],
+          "requested": 60200,
+          "requested_per_resident": 0.596039603960396,
+          "resident_score_coverage": 101000,
+          "unfinished": 0,
+          "unreachable": 5756
+        },
+        {
+          "city_impedance": 0.43528474041593934,
+          "completed": 54751,
+          "epoch": 2,
+          "inmigrant_impedance": 0.42906458142809695,
+          "placed_score_coverage": 1000,
+          "population": 102000,
+          "project_blocks": [],
+          "requested": 60400,
+          "requested_per_resident": 0.592156862745098,
+          "resident_score_coverage": 102000,
+          "unfinished": 0,
+          "unreachable": 5649
+        },
+        {
+          "city_impedance": 0.4357259143562693,
+          "completed": 54800,
+          "epoch": 3,
+          "feedback_impedance_change": {
+            "other_blocks": -0.0020708418159813015,
+            "project_blocks": -0.0033866722480193623
+          },
+          "inmigrant_impedance": 0.42974247999279913,
+          "placed_score_coverage": 1000,
+          "population": 103000,
+          "project_blocks": [
+            "160"
+          ],
+          "requested": 60599,
+          "requested_per_resident": 0.5883398058252427,
+          "resident_score_coverage": 103000,
+          "unfinished": 0,
+          "unreachable": 5799
+        },
+        {
+          "city_impedance": 0.43371228603943474,
+          "completed": 54897,
+          "epoch": 4,
+          "inmigrant_impedance": 0.4275570804184344,
+          "placed_score_coverage": 1000,
+          "population": 104000,
+          "project_blocks": [],
+          "requested": 60799,
+          "requested_per_resident": 0.5846057692307692,
+          "resident_score_coverage": 104000,
+          "unfinished": 0,
+          "unreachable": 5902
+        },
+        {
+          "city_impedance": 0.4346846580157236,
+          "completed": 55188,
+          "epoch": 5,
+          "population": 105000,
+          "requested": 60999,
+          "requested_per_resident": 0.5809428571428571,
+          "resident_score_coverage": 105000,
+          "unfinished": 0,
+          "unreachable": 5811
+        }
+      ],
+      "c3_valley": [
+        {
+          "city_impedance": 0.4358924505875102,
+          "completed": 54418,
+          "epoch": 0,
+          "inmigrant_impedance": 0.4866144485881704,
+          "placed_score_coverage": 1000,
+          "population": 100000,
+          "project_blocks": [],
+          "requested": 60000,
+          "requested_per_resident": 0.6,
+          "resident_score_coverage": 100000,
+          "unfinished": 0,
+          "unreachable": 5582
+        },
+        {
+          "city_impedance": 0.4352763152694173,
+          "completed": 54518,
+          "epoch": 1,
+          "feedback_impedance_change": {
+            "other_blocks": 0.0009329434474980681,
+            "project_blocks": 0.004876342212661394
+          },
+          "inmigrant_impedance": 0.48859913008034495,
+          "placed_score_coverage": 1000,
+          "population": 101000,
+          "project_blocks": [
+            "8",
+            "96",
+            "97",
+            "161"
+          ],
+          "requested": 60200,
+          "requested_per_resident": 0.596039603960396,
+          "resident_score_coverage": 101000,
+          "unfinished": 0,
+          "unreachable": 5682
+        },
+        {
+          "city_impedance": 0.437019266999689,
+          "completed": 54623,
+          "epoch": 2,
+          "feedback_impedance_change": {
+            "other_blocks": -0.0013997023349047496,
+            "project_blocks": -0.010902465501732739
+          },
+          "inmigrant_impedance": 0.4894957113508539,
+          "placed_score_coverage": 1000,
+          "population": 102000,
+          "project_blocks": [
+            "24",
+            "93"
+          ],
+          "requested": 60399,
+          "requested_per_resident": 0.5921470588235294,
+          "resident_score_coverage": 102000,
+          "unfinished": 0,
+          "unreachable": 5776
+        },
+        {
+          "city_impedance": 0.43603770697953737,
+          "completed": 54847,
+          "epoch": 3,
+          "feedback_impedance_change": {
+            "other_blocks": 0.00009370481744391732,
+            "project_blocks": -0.004308635669082922
+          },
+          "inmigrant_impedance": 0.48286665273675033,
+          "placed_score_coverage": 1000,
+          "population": 103000,
+          "project_blocks": [
+            "8",
+            "25",
+            "26",
+            "29",
+            "96",
+            "97",
+            "111",
+            "160",
+            "161",
+            "176"
+          ],
+          "requested": 60600,
+          "requested_per_resident": 0.5883495145631068,
+          "resident_score_coverage": 103000,
+          "unfinished": 0,
+          "unreachable": 5753
+        },
+        {
+          "city_impedance": 0.4362194826731376,
+          "completed": 55011,
+          "epoch": 4,
+          "feedback_impedance_change": {
+            "other_blocks": -0.00004220865679284185,
+            "project_blocks": -0.0033695614347304835
+          },
+          "inmigrant_impedance": 0.4844610574655158,
+          "placed_score_coverage": 1000,
+          "population": 104000,
+          "project_blocks": [
+            "15",
+            "24",
+            "66",
+            "67",
+            "91",
+            "93",
+            "109",
+            "120",
+            "161",
+            "176"
+          ],
+          "requested": 60800,
+          "requested_per_resident": 0.5846153846153846,
+          "resident_score_coverage": 104000,
+          "unfinished": 0,
+          "unreachable": 5789
+        },
+        {
+          "city_impedance": 0.4364500899701701,
+          "completed": 55177,
+          "epoch": 5,
+          "population": 105000,
+          "requested": 61001,
+          "requested_per_resident": 0.5809619047619048,
+          "resident_score_coverage": 105000,
+          "unfinished": 0,
+          "unreachable": 5824
+        }
+      ]
+    },
+    "reference": "b_valley",
+    "vs_reference": {
+      "c3_valley": {
+        "inmigrants": 5000,
+        "inmigrants_placed_differently": 4070.0,
+        "placed_l1_exact": 8140,
+        "project_blocks": 18,
+        "project_blocks_shared_with_ref": 2,
+        "relocations_including_pending": 4070,
+        "share": 0.814
+      }
+    }
+  },
+  "coastal": {
+    "epochs": {
+      "b_coastal": [
+        {
+          "city_impedance": 0.451671857798504,
+          "completed": 48223,
+          "epoch": 0,
+          "inmigrant_impedance": 0.447426034078364,
+          "placed_score_coverage": 1000,
+          "population": 100000,
+          "project_blocks": [],
+          "requested": 50001,
+          "requested_per_resident": 0.50001,
+          "resident_score_coverage": 100000,
+          "unfinished": 0,
+          "unreachable": 1778
+        },
+        {
+          "city_impedance": 0.45133193192619575,
+          "completed": 48315,
+          "epoch": 1,
+          "inmigrant_impedance": 0.4473086172981136,
+          "placed_score_coverage": 1000,
+          "population": 101000,
+          "project_blocks": [],
+          "requested": 50101,
+          "requested_per_resident": 0.49604950495049505,
+          "resident_score_coverage": 101000,
+          "unfinished": 0,
+          "unreachable": 1786
+        },
+        {
+          "city_impedance": 0.4513829707019325,
+          "completed": 48473,
+          "epoch": 2,
+          "inmigrant_impedance": 0.44751888043993715,
+          "placed_score_coverage": 1000,
+          "population": 102000,
+          "project_blocks": [],
+          "requested": 50201,
+          "requested_per_resident": 0.49216666666666664,
+          "resident_score_coverage": 102000,
+          "unfinished": 0,
+          "unreachable": 1728
+        },
+        {
+          "city_impedance": 0.4515454970175914,
+          "completed": 48542,
+          "epoch": 3,
+          "inmigrant_impedance": 0.4471814289399886,
+          "placed_score_coverage": 1000,
+          "population": 103000,
+          "project_blocks": [],
+          "requested": 50301,
+          "requested_per_resident": 0.48835922330097087,
+          "resident_score_coverage": 103000,
+          "unfinished": 0,
+          "unreachable": 1759
+        },
+        {
+          "city_impedance": 0.45049119921382974,
+          "completed": 48576,
+          "epoch": 4,
+          "inmigrant_impedance": 0.44627419380495514,
+          "placed_score_coverage": 1000,
+          "population": 104000,
+          "project_blocks": [],
+          "requested": 50401,
+          "requested_per_resident": 0.484625,
+          "resident_score_coverage": 104000,
+          "unfinished": 0,
+          "unreachable": 1825
+        },
+        {
+          "city_impedance": 0.4517806912782726,
+          "completed": 48698,
+          "epoch": 5,
+          "population": 105000,
+          "requested": 50501,
+          "requested_per_resident": 0.48096190476190476,
+          "resident_score_coverage": 105000,
+          "unfinished": 0,
+          "unreachable": 1803
+        }
+      ],
+      "c3_coastal": [
+        {
+          "city_impedance": 0.451671857798504,
+          "completed": 48223,
+          "epoch": 0,
+          "inmigrant_impedance": 0.5246585919915588,
+          "placed_score_coverage": 1000,
+          "population": 100000,
+          "project_blocks": [],
+          "requested": 50001,
+          "requested_per_resident": 0.50001,
+          "resident_score_coverage": 100000,
+          "unfinished": 0,
+          "unreachable": 1778
+        },
+        {
+          "city_impedance": 0.45303474388544807,
+          "completed": 48379,
+          "epoch": 1,
+          "inmigrant_impedance": 0.5177084264340654,
+          "placed_score_coverage": 1000,
+          "population": 101000,
+          "project_blocks": [],
+          "requested": 50101,
+          "requested_per_resident": 0.49604950495049505,
+          "resident_score_coverage": 101000,
+          "unfinished": 0,
+          "unreachable": 1722
+        },
+        {
+          "city_impedance": 0.4534932429622701,
+          "completed": 48519,
+          "epoch": 2,
+          "inmigrant_impedance": 0.5201008676189834,
+          "placed_score_coverage": 1000,
+          "population": 102000,
+          "project_blocks": [],
+          "requested": 50201,
+          "requested_per_resident": 0.49216666666666664,
+          "resident_score_coverage": 102000,
+          "unfinished": 0,
+          "unreachable": 1682
+        },
+        {
+          "city_impedance": 0.4541674511727758,
+          "completed": 48581,
+          "epoch": 3,
+          "inmigrant_impedance": 0.5199729367214527,
+          "placed_score_coverage": 1000,
+          "population": 103000,
+          "project_blocks": [],
+          "requested": 50299,
+          "requested_per_resident": 0.4883398058252427,
+          "resident_score_coverage": 103000,
+          "unfinished": 0,
+          "unreachable": 1718
+        },
+        {
+          "city_impedance": 0.45484836376032933,
+          "completed": 48695,
+          "epoch": 4,
+          "inmigrant_impedance": 0.5182989244455328,
+          "placed_score_coverage": 1000,
+          "population": 104000,
+          "project_blocks": [],
+          "requested": 50399,
+          "requested_per_resident": 0.48460576923076926,
+          "resident_score_coverage": 104000,
+          "unfinished": 0,
+          "unreachable": 1704
+        },
+        {
+          "city_impedance": 0.45539398312351514,
+          "completed": 48750,
+          "epoch": 5,
+          "population": 105000,
+          "requested": 50500,
+          "requested_per_resident": 0.48095238095238096,
+          "resident_score_coverage": 105000,
+          "unfinished": 0,
+          "unreachable": 1750
+        }
+      ]
+    },
+    "reference": "b_coastal",
+    "vs_reference": {
+      "c3_coastal": {
+        "inmigrants": 5000,
+        "inmigrants_placed_differently": 4046.0,
+        "placed_l1_exact": 8092,
+        "project_blocks": 0,
+        "project_blocks_shared_with_ref": 0,
+        "relocations_including_pending": 4046,
+        "share": 0.8092
+      }
+    }
+  }
+}

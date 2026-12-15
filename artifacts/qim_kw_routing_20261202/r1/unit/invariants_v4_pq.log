@@ -1,0 +1,1 @@
+{"cases": 48, "events": 14342, "violations": {"storage": 0, "fifo": 0, "approach_capacity": 0, "receive_capacity": 0, "source_causality": 0, "route_order": 0}, "worst": {"storage_m": 0.0, "approach_excess_veh": 0.0, "receive_excess_veh": 0.0}, "pass": true}

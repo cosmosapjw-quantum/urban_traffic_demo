@@ -1,0 +1,176 @@
+{
+  "mode": "baseline",
+  "runs": [
+    {
+      "birth": [
+        "783647",
+        "753416"
+      ],
+      "end_clock": "6145/3",
+      "end_rank": [
+        "3070",
+        "3074",
+        "3073",
+        "3072"
+      ],
+      "explicit_intervals": 2663,
+      "explicit_rows": 9013,
+      "free": [
+        "3856",
+        "3855"
+      ],
+      "length": [
+        "9218",
+        "9218"
+      ],
+      "mass": [
+        "6144",
+        "6145"
+      ],
+      "name": "varied-footprint-0",
+      "space": [
+        "20782",
+        "20782"
+      ],
+      "stream_sha256": "b166c5fe141e82f93f9897f811611089e8ece85851e3c4161e7bafc88a6f25f3",
+      "work": {
+        "allocator_calls": 2664,
+        "allocator_rounds": 2665,
+        "avx2_lanes": 0,
+        "idle_jumps": 0,
+        "index_bytes": 163968,
+        "integration_intervals": 2663,
+        "runs": 4096
+      }
+    },
+    {
+      "birth": [
+        "785165",
+        "754396"
+      ],
+      "end_clock": "2049",
+      "end_rank": [
+        "3074",
+        "3073",
+        "3072",
+        "3071"
+      ],
+      "explicit_intervals": 3075,
+      "explicit_rows": 10451,
+      "free": [
+        "3853",
+        "3857"
+      ],
+      "length": [
+        "9220",
+        "9215"
+      ],
+      "mass": [
+        "6147",
+        "6143"
+      ],
+      "name": "varied-footprint-1",
+      "space": [
+        "20780",
+        "20785"
+      ],
+      "stream_sha256": "1dc00112400cac89d11338f367d5c8cceb06318dcfe357ca586d644cb82a4601",
+      "work": {
+        "allocator_calls": 3076,
+        "allocator_rounds": 3077,
+        "avx2_lanes": 0,
+        "idle_jumps": 0,
+        "index_bytes": 163968,
+        "integration_intervals": 3075,
+        "runs": 4096
+      }
+    },
+    {
+      "birth": [
+        "453087/2",
+        "391481"
+      ],
+      "end_clock": "1111",
+      "end_rank": [
+        "1333/2",
+        "1333",
+        "1111",
+        "2222"
+      ],
+      "explicit_intervals": 1201,
+      "explicit_rows": 4090,
+      "free": [
+        "16001/2",
+        "6667"
+      ],
+      "length": [
+        "3000",
+        "5000"
+      ],
+      "mass": [
+        "3999/2",
+        "3333"
+      ],
+      "name": "varied-footprint-2",
+      "space": [
+        "0",
+        "0"
+      ],
+      "stream_sha256": "046ff04d5299ea31c9df2ab85724086fcd760607ac894780d56193223887b6e3",
+      "work": {
+        "allocator_calls": 1202,
+        "allocator_rounds": 1559,
+        "avx2_lanes": 0,
+        "idle_jumps": 0,
+        "index_bytes": 163968,
+        "integration_intervals": 1201,
+        "runs": 4096
+      }
+    },
+    {
+      "birth": [
+        "228563",
+        "784291/2"
+      ],
+      "end_clock": "6665/6",
+      "end_rank": [
+        "1335/2",
+        "1335",
+        "6665/6",
+        "6665/3"
+      ],
+      "explicit_intervals": 1155,
+      "explicit_rows": 3912,
+      "free": [
+        "15995/2",
+        "13335/2"
+      ],
+      "length": [
+        "3000",
+        "5000"
+      ],
+      "mass": [
+        "4005/2",
+        "6665/2"
+      ],
+      "name": "varied-footprint-3",
+      "space": [
+        "0",
+        "0"
+      ],
+      "stream_sha256": "2414b867517998042d387e93b2a34f71a9b285ee536d5175f9773b7e3517c72d",
+      "work": {
+        "allocator_calls": 1156,
+        "allocator_rounds": 1510,
+        "avx2_lanes": 0,
+        "idle_jumps": 0,
+        "index_bytes": 163968,
+        "integration_intervals": 1155,
+        "runs": 4096
+      }
+    }
+  ],
+  "scope": "exact rational certificate at every changed hydraulic signature, full marked stream; no original IEEE or cap equivalence",
+  "size": "varied",
+  "workers": 1
+}

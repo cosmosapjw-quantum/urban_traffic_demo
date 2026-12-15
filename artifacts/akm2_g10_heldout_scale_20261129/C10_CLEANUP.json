@@ -1,0 +1,21 @@
+{
+  "status": "VERIFIED_SCOPED_CLEANUP",
+  "scope": "old MetroFlow exact temporary duplicates, inactive reproducible debug incremental cache, and losslessly archived old temporary data; no unique backup/checkpoint or other project deletion",
+  "receipt_directory": "/home/cosmosapjw/research_backups/metroflow_cleanup_20261129",
+  "receipt_sha256": {
+    "CLEANUP_RECEIPT.json": "82e400dff1e7fee5b755ffdee4153e423684c7bfb0cceb6a0674d7eaa6e4ba84",
+    "CACHE_CLEANUP.json": "6c17a81a0e44a4fef3a274920b0a14e3a3d28d0a260003388cb689bf25efa811",
+    "COLD_ARCHIVE_RECEIPT.json": "9d5bf68952295822feb999bb8b18ad572c8b6bd14711862edf2a35612568d344"
+  },
+  "exact_duplicate_paths_removed": 602,
+  "exact_duplicate_allocated_bytes_released": 13727793152,
+  "cache_allocated_bytes_released": 4016631808,
+  "cold_archives": 21,
+  "cold_files_removed": 11089,
+  "compressed_archive_bytes": 10472229771,
+  "cold_net_allocated_bytes_released": 24881098752,
+  "attributed_estimated_net_bytes_released": 42625523712,
+  "observed_free_bytes_after": 199159300096,
+  "original_free_bytes_before": 21999611904,
+  "caution": "observed free-space change includes concurrent unrelated host activity and is not attributed to this task; archive bytes preserved, restore manifest maps exact historical paths; build cache can be regenerated; original invalid atomic-save stage evidence retained"
+}

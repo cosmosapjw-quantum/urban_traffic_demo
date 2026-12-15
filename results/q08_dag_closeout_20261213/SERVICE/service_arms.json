@@ -1,0 +1,1561 @@
+{
+  "arms": {
+    "feeder_2160": {
+      "grids": {
+        "coarse": {
+          "locked_end": 11102,
+          "peak_rss_bytes": 1789124608,
+          "state_sha256": [
+            "2d7b18496d1c0ad7791f65a0aea25f6a2c93595abdb19880f40facb49595e852",
+            "2a8f770bc29af765dac1c885e7150366e8a507c3791fadca9cdfe5279737d6ae",
+            "e834f4a70f655690a91584c30735248d6214c683fb84b93baa7792524220bed0",
+            "d5b9bb855219859fa77a855a14415c0674db244d15c434ac01cdb82e9a75f96d"
+          ],
+          "step_s": 1.25,
+          "transit": {
+            "alightings": 8201,
+            "boardings": 12509,
+            "completed": 4813,
+            "completion_pct": 16.032644903397735,
+            "conservation_residual": 0,
+            "denied_boardings": 14385,
+            "door_to_door_s": {
+              "max": 16533.007455558247,
+              "mean": 6158.346889725097,
+              "n": 4813,
+              "p50": 5043.242309530164,
+              "p90": 13054.539589669686,
+              "p95": 14400.112600090572,
+              "p99": 15639.679759346363
+            },
+            "persons_denied_at_least_once": 6866,
+            "requested": 30020,
+            "stranded": 0,
+            "stranded_pct": 0.0,
+            "terminal_status_counts": {
+              "completed": 4813,
+              "on_board_end": 4308,
+              "uncreated_return_of_unfinished_outward": 10734,
+              "waiting_end": 10165
+            },
+            "unfinished": 25207,
+            "unreachable": 0,
+            "wait_incl_unfinished_s": {
+              "max": 60750.924597146266,
+              "mean": 24774.49315358583,
+              "n": 19286,
+              "p50": 19139.174332295574,
+              "p90": 56283.959878807334,
+              "p95": 57496.43406908377,
+              "p99": 59480.95275420025
+            }
+          },
+          "transition_from_orig_540": {
+            "completed_to_completed": {
+              "count": 4527,
+              "mean_wait_s": 2458.947401425241,
+              "total_denied_boardings": 1328
+            },
+            "completed_to_other_unfinished": {
+              "count": 22191,
+              "mean_wait_s": 776.6432836300179,
+              "total_denied_boardings": 12711
+            },
+            "stranded_to_completed": {
+              "count": 32,
+              "mean_wait_s": 167.97398964830109,
+              "total_denied_boardings": 0
+            },
+            "stranded_to_other_unfinished": {
+              "count": 830,
+              "mean_wait_s": 3.8184023269927194,
+              "total_denied_boardings": 0
+            },
+            "unreachable_to_completed": {
+              "count": 254,
+              "mean_wait_s": 1120.5561504212594,
+              "total_denied_boardings": 41
+            },
+            "unreachable_to_other_unfinished": {
+              "count": 2186,
+              "mean_wait_s": 356.99072409095055,
+              "total_denied_boardings": 305
+            }
+          },
+          "vehicles": {
+            "car_travel_time_s": {
+              "outward_release_to_completion": {
+                "count": 20393,
+                "max": 14964.209653516802,
+                "mean": 6501.359662134231,
+                "p50": 7963.16709425985,
+                "p95": 11639.93534632388
+              },
+              "return_release_to_completion": {
+                "count": 2055,
+                "max": 834.4055871737437,
+                "mean": 311.90793212351133,
+                "p50": 289.81459588774305,
+                "p95": 564.5051670596222
+              },
+              "road_offer_to_exit": {
+                "count": 22448,
+                "max": 14630.63275038034,
+                "mean": 5728.465123413978,
+                "p50": 7186.669598538632,
+                "p95": 11375.271769499832
+              }
+            },
+            "completed_by_mode": [
+              22448,
+              5,
+              4151
+            ],
+            "conservation_residual": 0,
+            "offered_by_mode": [
+              49006,
+              29,
+              5598
+            ],
+            "offered_total": 54633,
+            "on_road_end": 11102,
+            "pending_entry_end": 16927
+          },
+          "wall_s": 1032.352301629
+        },
+        "fine": {
+          "locked_end": 11102,
+          "peak_rss_bytes": 1799278592,
+          "state_sha256": [
+            "04bd2aa300f77e36ab33f0fb2fed38313126f1b816d0b01f74448097b34400e1",
+            "97d6116f333f9ea0a9c102456093c2d54693d5b68e321da753f6a75f73b8c09a",
+            "645d50f82c8efeb0be67d02be47f01e4be51141d9acecb0b38a7ac20afea99d9",
+            "52da4461bf077c8aed64f4710b6dc187cc763902dc29b7cec8d2489e6d0c2700"
+          ],
+          "step_s": 0.625,
+          "transit": {
+            "alightings": 8201,
+            "boardings": 12509,
+            "completed": 4813,
+            "completion_pct": 16.032644903397735,
+            "conservation_residual": 0,
+            "denied_boardings": 14385,
+            "door_to_door_s": {
+              "max": 16533.007455558247,
+              "mean": 6158.346889725097,
+              "n": 4813,
+              "p50": 5043.242309530164,
+              "p90": 13054.539589669686,
+              "p95": 14400.112600090572,
+              "p99": 15639.679759346363
+            },
+            "persons_denied_at_least_once": 6866,
+            "requested": 30020,
+            "stranded": 0,
+            "stranded_pct": 0.0,
+            "terminal_status_counts": {
+              "completed": 4813,
+              "on_board_end": 4308,
+              "uncreated_return_of_unfinished_outward": 10734,
+              "waiting_end": 10165
+            },
+            "unfinished": 25207,
+            "unreachable": 0,
+            "wait_incl_unfinished_s": {
+              "max": 60750.924597146266,
+              "mean": 24774.49315358583,
+              "n": 19286,
+              "p50": 19139.174332295574,
+              "p90": 56283.959878807334,
+              "p95": 57496.43406908377,
+              "p99": 59480.95275420025
+            }
+          },
+          "transition_from_orig_540": {
+            "completed_to_completed": {
+              "count": 4527,
+              "mean_wait_s": 2458.947401425241,
+              "total_denied_boardings": 1328
+            },
+            "completed_to_other_unfinished": {
+              "count": 22191,
+              "mean_wait_s": 776.6432836300179,
+              "total_denied_boardings": 12711
+            },
+            "stranded_to_completed": {
+              "count": 32,
+              "mean_wait_s": 167.97398964830109,
+              "total_denied_boardings": 0
+            },
+            "stranded_to_other_unfinished": {
+              "count": 830,
+              "mean_wait_s": 3.8184023269927194,
+              "total_denied_boardings": 0
+            },
+            "unreachable_to_completed": {
+              "count": 254,
+              "mean_wait_s": 1120.5561504212594,
+              "total_denied_boardings": 41
+            },
+            "unreachable_to_other_unfinished": {
+              "count": 2186,
+              "mean_wait_s": 356.99072409095055,
+              "total_denied_boardings": 305
+            }
+          },
+          "vehicles": {
+            "car_travel_time_s": {
+              "outward_release_to_completion": {
+                "count": 20393,
+                "max": 14964.209653516802,
+                "mean": 6501.359662134231,
+                "p50": 7963.16709425985,
+                "p95": 11639.93534632388
+              },
+              "return_release_to_completion": {
+                "count": 2055,
+                "max": 834.4055871737437,
+                "mean": 311.90793212351133,
+                "p50": 289.81459588774305,
+                "p95": 564.5051670596222
+              },
+              "road_offer_to_exit": {
+                "count": 22448,
+                "max": 14630.63275038034,
+                "mean": 5728.465123413978,
+                "p50": 7186.669598538632,
+                "p95": 11375.271769499832
+              }
+            },
+            "completed_by_mode": [
+              22448,
+              5,
+              4151
+            ],
+            "conservation_residual": 0,
+            "offered_by_mode": [
+              49006,
+              29,
+              5598
+            ],
+            "offered_total": 54633,
+            "on_road_end": 11102,
+            "pending_entry_end": 16927
+          },
+          "wall_s": 1365.353590375
+        }
+      },
+      "refinement_1.25_vs_0.625": {
+        "denominator_offered_vehicles": 54633,
+        "result": {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                772.0,
+                3504.0,
+                4176.0,
+                4351.0,
+                18965.0,
+                23061.0,
+                23361.0,
+                24215.0,
+                24456.0,
+                24822.0,
+                25007.0,
+                25729.0,
+                26339.0,
+                26412.0,
+                26460.0,
+                26508.0,
+                26556.0,
+                26604.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                772.0,
+                3504.0,
+                4176.0,
+                4351.0,
+                18965.0,
+                23061.0,
+                23361.0,
+                24215.0,
+                24456.0,
+                24822.0,
+                25007.0,
+                25729.0,
+                26339.0,
+                26412.0,
+                26460.0,
+                26508.0,
+                26556.0,
+                26604.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 54633.0,
+            "max_absolute_fraction": 0.0,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                20393,
+                20393
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                6501.359662134231,
+                6501.359662134231
+              ],
+              "passed": true,
+              "tolerance_s": 130.02719324268463
+            },
+            "return_release_to_completion": {
+              "counts": [
+                2055,
+                2055
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                311.90793212351133,
+                311.90793212351133
+              ],
+              "passed": true,
+              "tolerance_s": 6.238158642470227
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                22448,
+                22448
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                5728.465123413978,
+                5728.465123413978
+              ],
+              "passed": true,
+              "tolerance_s": 114.56930246827957
+            }
+          },
+          "passed": true
+        }
+      },
+      "supply": {
+        "bus_km": 5601.7067579520335,
+        "coarse": {
+          "manifest_sha256": "a8856448e56f79b44083f49924ae6660c08cbbbf2186627e297a3d0121b11d55",
+          "mm_sha256": "964d25e2eb173670af8becdb8ded9da6c70c05df8eebcdc28cd9089c990217f7"
+        },
+        "fine": {
+          "manifest_sha256": "0db71c4324366a8217d692a8a3290dd66f067f193fb57f7f4ac7811626c18a7b",
+          "mm_sha256": "8b945ea585294d81d7d9531300a32892e75bb7918b48de62f563997713dd5cd4"
+        },
+        "lines": 10,
+        "residents_within_s": {
+          "300": 0.53329,
+          "600": 0.92244,
+          "900": 1.0,
+          "reachable": 1.0
+        },
+        "runs": 2160,
+        "seat_km": 336102.405477122,
+        "seat_runs": 129600,
+        "stops": 36
+      }
+    },
+    "feeder_540": {
+      "grids": {
+        "coarse": {
+          "locked_end": 0,
+          "peak_rss_bytes": 1793040384,
+          "state_sha256": [
+            "6a2bf62025bbc4868c5f0de16852047d6f9011f46f53b3532f0eb6ca04f6c019",
+            "15d8bbff421065a13f7f8389ef1b842161e22f57825460da9068dc3dff9da838",
+            "59333f0e460a4da1e5342d780b3bf41974beca0656a41b1aa3a8dfc49d022c1e",
+            "bee7f982e49f5d9f19db5c0957d708b917a0ba82a63fc400b957b4da955bb825"
+          ],
+          "step_s": 1.25,
+          "transit": {
+            "alightings": 27198,
+            "boardings": 27198,
+            "completed": 21293,
+            "completion_pct": 70.92938041305796,
+            "conservation_residual": 0,
+            "denied_boardings": 278793,
+            "door_to_door_s": {
+              "max": 53263.1486033267,
+              "mean": 10097.846922248893,
+              "n": 21293,
+              "p50": 7105.406940861023,
+              "p90": 20891.776224203815,
+              "p95": 33369.681561232566,
+              "p99": 48117.11939938266
+            },
+            "persons_denied_at_least_once": 18249,
+            "requested": 30020,
+            "stranded": 6058,
+            "stranded_pct": 20.179880079946702,
+            "terminal_status_counts": {
+              "completed": 21293,
+              "stranded_no_itinerary_left": 6058,
+              "uncreated_return_of_unfinished_outward": 2112,
+              "unreachable_outward": 557
+            },
+            "unfinished": 8170,
+            "unreachable": 557,
+            "wait_incl_unfinished_s": {
+              "max": 51563.73452108177,
+              "mean": 11233.444686997293,
+              "n": 27351,
+              "p50": 6078.184304827992,
+              "p90": 38640.323923015094,
+              "p95": 44208.1135496326,
+              "p99": 48344.99578921158
+            }
+          },
+          "transition_from_orig_540": {
+            "completed_to_completed": {
+              "count": 19258,
+              "mean_wait_s": 7430.428092421813,
+              "total_denied_boardings": 108486
+            },
+            "completed_to_other_unfinished": {
+              "count": 1747,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            },
+            "completed_to_stranded": {
+              "count": 5202,
+              "mean_wait_s": 26214.666455035705,
+              "total_denied_boardings": 144689
+            },
+            "completed_to_unreachable": {
+              "count": 511,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            },
+            "stranded_to_completed": {
+              "count": 403,
+              "mean_wait_s": 2495.5537187005116,
+              "total_denied_boardings": 811
+            },
+            "stranded_to_other_unfinished": {
+              "count": 125,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            },
+            "stranded_to_stranded": {
+              "count": 308,
+              "mean_wait_s": 12259.007998951178,
+              "total_denied_boardings": 3757
+            },
+            "stranded_to_unreachable": {
+              "count": 26,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            },
+            "unreachable_to_completed": {
+              "count": 1632,
+              "mean_wait_s": 4931.705033184385,
+              "total_denied_boardings": 5453
+            },
+            "unreachable_to_other_unfinished": {
+              "count": 240,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            },
+            "unreachable_to_stranded": {
+              "count": 548,
+              "mean_wait_s": 27284.74690627538,
+              "total_denied_boardings": 15597
+            },
+            "unreachable_to_unreachable": {
+              "count": 20,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            }
+          },
+          "vehicles": {
+            "car_travel_time_s": {
+              "outward_release_to_completion": {
+                "count": 28613,
+                "max": 16499.216889210453,
+                "mean": 7085.379583860061,
+                "p50": 8381.344927999118,
+                "p95": 12731.836794736832
+              },
+              "return_release_to_completion": {
+                "count": 28613,
+                "max": 1030.7251715923921,
+                "mean": 413.9818526052475,
+                "p50": 401.84051622689003,
+                "p95": 669.5520310998036
+              },
+              "road_offer_to_exit": {
+                "count": 57226,
+                "max": 16269.580367031362,
+                "mean": 3539.987057819517,
+                "p50": 316.8968276925589,
+                "p95": 11640.654078811673
+              }
+            },
+            "completed_by_mode": [
+              57226,
+              448,
+              3564
+            ],
+            "conservation_residual": 0,
+            "offered_by_mode": [
+              57226,
+              448,
+              3564
+            ],
+            "offered_total": 61238,
+            "on_road_end": 0,
+            "pending_entry_end": 0
+          },
+          "wall_s": 1025.085135276
+        },
+        "fine": {
+          "locked_end": 0,
+          "peak_rss_bytes": 1801752576,
+          "state_sha256": [
+            "799497d935727fae8545f02f9437db9ae9d7490faf3acbf2503d67200d1db20b",
+            "bfc1716553a3e9eac5461ed005a41a57db58e326b0f5464e6ad12688988dcc5c",
+            "1d425d3c746ac7eaf2b5b04febd2f6abd0bfae8af147e9b3a45ead1774226541",
+            "059c5cc0094170d1009f269945fecbaae6cfdaac2de0d1d7924a9ddfa5cfcac6"
+          ],
+          "step_s": 0.625,
+          "transit": {
+            "alightings": 27198,
+            "boardings": 27198,
+            "completed": 21293,
+            "completion_pct": 70.92938041305796,
+            "conservation_residual": 0,
+            "denied_boardings": 278793,
+            "door_to_door_s": {
+              "max": 53263.1486033267,
+              "mean": 10097.846922248893,
+              "n": 21293,
+              "p50": 7105.406940861023,
+              "p90": 20891.776224203815,
+              "p95": 33369.681561232566,
+              "p99": 48117.11939938266
+            },
+            "persons_denied_at_least_once": 18249,
+            "requested": 30020,
+            "stranded": 6058,
+            "stranded_pct": 20.179880079946702,
+            "terminal_status_counts": {
+              "completed": 21293,
+              "stranded_no_itinerary_left": 6058,
+              "uncreated_return_of_unfinished_outward": 2112,
+              "unreachable_outward": 557
+            },
+            "unfinished": 8170,
+            "unreachable": 557,
+            "wait_incl_unfinished_s": {
+              "max": 51563.73452108177,
+              "mean": 11233.444686997293,
+              "n": 27351,
+              "p50": 6078.184304827992,
+              "p90": 38640.323923015094,
+              "p95": 44208.1135496326,
+              "p99": 48344.99578921158
+            }
+          },
+          "transition_from_orig_540": {
+            "completed_to_completed": {
+              "count": 19258,
+              "mean_wait_s": 7430.428092421813,
+              "total_denied_boardings": 108486
+            },
+            "completed_to_other_unfinished": {
+              "count": 1747,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            },
+            "completed_to_stranded": {
+              "count": 5202,
+              "mean_wait_s": 26214.666455035705,
+              "total_denied_boardings": 144689
+            },
+            "completed_to_unreachable": {
+              "count": 511,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            },
+            "stranded_to_completed": {
+              "count": 403,
+              "mean_wait_s": 2495.5537187005116,
+              "total_denied_boardings": 811
+            },
+            "stranded_to_other_unfinished": {
+              "count": 125,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            },
+            "stranded_to_stranded": {
+              "count": 308,
+              "mean_wait_s": 12259.007998951178,
+              "total_denied_boardings": 3757
+            },
+            "stranded_to_unreachable": {
+              "count": 26,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            },
+            "unreachable_to_completed": {
+              "count": 1632,
+              "mean_wait_s": 4931.705033184385,
+              "total_denied_boardings": 5453
+            },
+            "unreachable_to_other_unfinished": {
+              "count": 240,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            },
+            "unreachable_to_stranded": {
+              "count": 548,
+              "mean_wait_s": 27284.74690627538,
+              "total_denied_boardings": 15597
+            },
+            "unreachable_to_unreachable": {
+              "count": 20,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            }
+          },
+          "vehicles": {
+            "car_travel_time_s": {
+              "outward_release_to_completion": {
+                "count": 28613,
+                "max": 16499.216889210453,
+                "mean": 7085.379583860061,
+                "p50": 8381.344927999118,
+                "p95": 12731.836794736832
+              },
+              "return_release_to_completion": {
+                "count": 28613,
+                "max": 1030.7251715923921,
+                "mean": 413.9818526052475,
+                "p50": 401.84051622689003,
+                "p95": 669.5520310998036
+              },
+              "road_offer_to_exit": {
+                "count": 57226,
+                "max": 16269.580367031362,
+                "mean": 3539.987057819517,
+                "p50": 316.8968276925589,
+                "p95": 11640.654078811673
+              }
+            },
+            "completed_by_mode": [
+              57226,
+              448,
+              3564
+            ],
+            "conservation_residual": 0,
+            "offered_by_mode": [
+              57226,
+              448,
+              3564
+            ],
+            "offered_total": 61238,
+            "on_road_end": 0,
+            "pending_entry_end": 0
+          },
+          "wall_s": 1038.374091516
+        }
+      },
+      "refinement_1.25_vs_0.625": {
+        "denominator_offered_vehicles": 61238,
+        "result": {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                253.0,
+                2743.0,
+                3292.0,
+                3355.0,
+                17618.0,
+                28875.0,
+                30410.0,
+                37115.0,
+                38019.0,
+                40430.0,
+                41071.0,
+                50044.0,
+                59698.0,
+                60803.0,
+                61026.0,
+                61232.0,
+                61238.0,
+                61238.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                253.0,
+                2743.0,
+                3292.0,
+                3355.0,
+                17618.0,
+                28875.0,
+                30410.0,
+                37115.0,
+                38019.0,
+                40430.0,
+                41071.0,
+                50044.0,
+                59698.0,
+                60803.0,
+                61026.0,
+                61232.0,
+                61238.0,
+                61238.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 61238.0,
+            "max_absolute_fraction": 0.0,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                7085.379583860061,
+                7085.379583860061
+              ],
+              "passed": true,
+              "tolerance_s": 141.7075916772012
+            },
+            "return_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                413.9818526052475,
+                413.9818526052475
+              ],
+              "passed": true,
+              "tolerance_s": 8.27963705210495
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                57226,
+                57226
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                3539.987057819517,
+                3539.987057819517
+              ],
+              "passed": true,
+              "tolerance_s": 70.79974115639034
+            }
+          },
+          "passed": true
+        }
+      },
+      "supply": {
+        "bus_km": 1400.4266894880084,
+        "coarse": {
+          "manifest_sha256": "a8856448e56f79b44083f49924ae6660c08cbbbf2186627e297a3d0121b11d55",
+          "mm_sha256": "f0f697f041cbdc5bf1aeb42492ef7c0da6cd28af07b64ed597da76f0a4124afd"
+        },
+        "fine": {
+          "manifest_sha256": "0db71c4324366a8217d692a8a3290dd66f067f193fb57f7f4ac7811626c18a7b",
+          "mm_sha256": "3ecec74230f5a8723f4647911aa52f3a8389d4ef39e7fd5f20209a9520352986"
+        },
+        "lines": 10,
+        "residents_within_s": {
+          "300": 0.53329,
+          "600": 0.92244,
+          "900": 1.0,
+          "reachable": 1.0
+        },
+        "runs": 540,
+        "seat_km": 84025.6013692805,
+        "seat_runs": 32400,
+        "stops": 36
+      }
+    },
+    "orig_2160": {
+      "grids": {
+        "coarse": {
+          "locked_end": 0,
+          "peak_rss_bytes": 502054912,
+          "state_sha256": [
+            "e7346a745e9e9d43d626a9d22ba7ddc760f8d5052b237804debdb15663fd6def",
+            "33a963d593db3c167514a55e9bbb081b9fba28fcaadbc82a9c863f22817feb58",
+            "53757c7969296d7195b73f612409a6f9610ffbdde0f20e7a811479d67034fee5",
+            "9676427b5b8355e9ca6009aaa72ecdc05f9aaa2a3b14ed4c41c3f319954435a7"
+          ],
+          "step_s": 1.25,
+          "transit": {
+            "alightings": 40760,
+            "boardings": 40760,
+            "completed": 27580,
+            "completion_pct": 91.87208527648235,
+            "conservation_residual": 0,
+            "denied_boardings": 131561,
+            "door_to_door_s": {
+              "max": 22359.289118933935,
+              "mean": 6169.465537925295,
+              "n": 27580,
+              "p50": 1869.3354765660915,
+              "p90": 15753.719520859697,
+              "p95": 16800.208090571206,
+              "p99": 18184.45400891776
+            },
+            "persons_denied_at_least_once": 10196,
+            "requested": 30020,
+            "stranded": 0,
+            "stranded_pct": 0.0,
+            "terminal_status_counts": {
+              "completed": 27580,
+              "unreachable_outward": 1220,
+              "unreachable_paired_return": 1220
+            },
+            "unfinished": 0,
+            "unreachable": 2440,
+            "wait_incl_unfinished_s": {
+              "max": 19712.815264030545,
+              "mean": 3664.117058933224,
+              "n": 27580,
+              "p50": 172.47212202649825,
+              "p90": 12275.04750510324,
+              "p95": 13583.098739234047,
+              "p99": 15832.904875079807
+            }
+          },
+          "transition_from_orig_540": {
+            "completed_to_completed": {
+              "count": 26718,
+              "mean_wait_s": 3779.414700073736,
+              "total_denied_boardings": 131477
+            },
+            "stranded_to_completed": {
+              "count": 862,
+              "mean_wait_s": 90.42520743528608,
+              "total_denied_boardings": 84
+            },
+            "unreachable_to_unreachable": {
+              "count": 2440,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            }
+          },
+          "vehicles": {
+            "car_travel_time_s": {
+              "outward_release_to_completion": {
+                "count": 28613,
+                "max": 16536.13961674372,
+                "mean": 7155.995973147401,
+                "p50": 8419.485389659269,
+                "p95": 12930.299733187654
+              },
+              "return_release_to_completion": {
+                "count": 28613,
+                "max": 1030.7251715923921,
+                "mean": 414.24058111663084,
+                "p50": 401.91142259247863,
+                "p95": 670.3124397014617
+              },
+              "road_offer_to_exit": {
+                "count": 57226,
+                "max": 16384.14460294199,
+                "mean": 3575.424616718879,
+                "p50": 319.574512249128,
+                "p95": 11830.2017596892
+              }
+            },
+            "completed_by_mode": [
+              57226,
+              448,
+              24758
+            ],
+            "conservation_residual": 0,
+            "offered_by_mode": [
+              57226,
+              448,
+              24772
+            ],
+            "offered_total": 82446,
+            "on_road_end": 14,
+            "pending_entry_end": 0
+          },
+          "wall_s": 964.467285849
+        },
+        "fine": {
+          "locked_end": 0,
+          "peak_rss_bytes": 506056704,
+          "state_sha256": [
+            "d751e176cc824ea58800fba20c0fcdece79e9cd679ab6b3ed64015b9603ffdf6",
+            "676be3996a00465222644368c71e7823013ff053b73d0a7d6f20a07218fbb941",
+            "307cd2627bab6424987823e100f5919ad539b4ec226798d24a9b6bb7c298f032",
+            "5a6e268f8812a4a439edf64bab17a36953125e7ac597aab066f6e3632f2e3196"
+          ],
+          "step_s": 0.625,
+          "transit": {
+            "alightings": 40760,
+            "boardings": 40760,
+            "completed": 27580,
+            "completion_pct": 91.87208527648235,
+            "conservation_residual": 0,
+            "denied_boardings": 131561,
+            "door_to_door_s": {
+              "max": 22359.289118933935,
+              "mean": 6169.465537925295,
+              "n": 27580,
+              "p50": 1869.3354765660915,
+              "p90": 15753.719520859697,
+              "p95": 16800.208090571206,
+              "p99": 18184.45400891776
+            },
+            "persons_denied_at_least_once": 10196,
+            "requested": 30020,
+            "stranded": 0,
+            "stranded_pct": 0.0,
+            "terminal_status_counts": {
+              "completed": 27580,
+              "unreachable_outward": 1220,
+              "unreachable_paired_return": 1220
+            },
+            "unfinished": 0,
+            "unreachable": 2440,
+            "wait_incl_unfinished_s": {
+              "max": 19712.815264030545,
+              "mean": 3664.117058933224,
+              "n": 27580,
+              "p50": 172.47212202649825,
+              "p90": 12275.04750510324,
+              "p95": 13583.098739234047,
+              "p99": 15832.904875079807
+            }
+          },
+          "transition_from_orig_540": {
+            "completed_to_completed": {
+              "count": 26718,
+              "mean_wait_s": 3779.414700073736,
+              "total_denied_boardings": 131477
+            },
+            "stranded_to_completed": {
+              "count": 862,
+              "mean_wait_s": 90.42520743528608,
+              "total_denied_boardings": 84
+            },
+            "unreachable_to_unreachable": {
+              "count": 2440,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            }
+          },
+          "vehicles": {
+            "car_travel_time_s": {
+              "outward_release_to_completion": {
+                "count": 28613,
+                "max": 16536.13961674372,
+                "mean": 7155.995973147401,
+                "p50": 8419.485389659269,
+                "p95": 12930.299733187654
+              },
+              "return_release_to_completion": {
+                "count": 28613,
+                "max": 1030.7251715923921,
+                "mean": 414.24058111663084,
+                "p50": 401.91142259247863,
+                "p95": 670.3124397014617
+              },
+              "road_offer_to_exit": {
+                "count": 57226,
+                "max": 16384.14460294199,
+                "mean": 3575.424616718879,
+                "p50": 319.574512249128,
+                "p95": 11830.2017596892
+              }
+            },
+            "completed_by_mode": [
+              57226,
+              448,
+              24758
+            ],
+            "conservation_residual": 0,
+            "offered_by_mode": [
+              57226,
+              448,
+              24772
+            ],
+            "offered_total": 82446,
+            "on_road_end": 14,
+            "pending_entry_end": 0
+          },
+          "wall_s": 1049.367653483
+        }
+      },
+      "refinement_1.25_vs_0.625": {
+        "denominator_offered_vehicles": 82446,
+        "result": {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1298.0,
+                4223.0,
+                5107.0,
+                5457.0,
+                20193.0,
+                34164.0,
+                38398.0,
+                46232.0,
+                48334.0,
+                51884.0,
+                53709.0,
+                63770.0,
+                74578.0,
+                76912.0,
+                78292.0,
+                79672.0,
+                81052.0,
+                82432.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1298.0,
+                4223.0,
+                5107.0,
+                5457.0,
+                20193.0,
+                34164.0,
+                38398.0,
+                46232.0,
+                48334.0,
+                51884.0,
+                53709.0,
+                63770.0,
+                74578.0,
+                76912.0,
+                78292.0,
+                79672.0,
+                81052.0,
+                82432.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 82446.0,
+            "max_absolute_fraction": 0.0,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                7155.995973147401,
+                7155.995973147401
+              ],
+              "passed": true,
+              "tolerance_s": 143.11991946294802
+            },
+            "return_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                414.24058111663084,
+                414.24058111663084
+              ],
+              "passed": true,
+              "tolerance_s": 8.284811622332617
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                57226,
+                57226
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                3575.424616718879,
+                3575.424616718879
+              ],
+              "passed": true,
+              "tolerance_s": 71.50849233437758
+            }
+          },
+          "passed": true
+        }
+      },
+      "supply": {
+        "bus_km": 9254.937014477138,
+        "coarse": {
+          "manifest_sha256": "a9b90a75d3e1347bbc5e8f34ab6574ad11c68410533630774b1746bbb0e45566",
+          "mm_sha256": "0a4d86210c617570af2ab6dc48af56c139f39daf38dacfe37b58555fdf4004ee"
+        },
+        "fine": {
+          "manifest_sha256": "e126c5a22adb85de626593fd726d67a7f978baedab88f14312691fbb89b66afc",
+          "mm_sha256": "9578b49168420c5d495f7bea53c750202578704872a1d695201eb07caf80ab19"
+        },
+        "lines": 4,
+        "residents_within_s": {
+          "300": 0.40597,
+          "600": 0.74746,
+          "900": 0.92951,
+          "reachable": 1.0
+        },
+        "runs": 2160,
+        "seat_km": 555296.2208686282,
+        "seat_runs": 129600,
+        "stops": 24
+      }
+    },
+    "orig_540": {
+      "grids": {
+        "coarse": {
+          "locked_end": 0,
+          "peak_rss_bytes": 497192960,
+          "state_sha256": [
+            "c3964241d45347495119db9e9357a2127c908e6abd3f54af11b3b46623c7e79b",
+            "23c95e28776c62c07bbaa0f1e6840fae1d4509a4becfc7989ba151fefeeba4af",
+            "fc18211f780dff6943b15a97d413575c68b968f54f12bfe51bc91e54a3f87da5",
+            "e96dddd112cec0f520a3ec1896d12ea3abe988d1dee34f78be5a1594a4314e2e"
+          ],
+          "step_s": 1.25,
+          "transit": {
+            "alightings": 39283,
+            "boardings": 39283,
+            "completed": 26718,
+            "completion_pct": 89.00066622251832,
+            "conservation_residual": 0,
+            "denied_boardings": 316949,
+            "door_to_door_s": {
+              "max": 35249.17830392796,
+              "mean": 8668.123909858856,
+              "n": 26718,
+              "p50": 6334.232447959628,
+              "p90": 18505.97075197922,
+              "p95": 24074.460465599528,
+              "p99": 30623.53742562657
+            },
+            "persons_denied_at_least_once": 17597,
+            "requested": 30020,
+            "stranded": 862,
+            "stranded_pct": 2.871419053964024,
+            "terminal_status_counts": {
+              "completed": 26718,
+              "stranded_no_itinerary_left": 862,
+              "unreachable_outward": 1220,
+              "unreachable_paired_return": 1220
+            },
+            "unfinished": 862,
+            "unreachable": 2440,
+            "wait_incl_unfinished_s": {
+              "max": 33219.097797115,
+              "mean": 6452.8429595203625,
+              "n": 27580,
+              "p50": 3790.2075269521083,
+              "p90": 16157.65850935087,
+              "p95": 21581.092503000542,
+              "p99": 28781.87780609228
+            }
+          },
+          "transition_from_orig_540": {
+            "completed_to_completed": {
+              "count": 26718,
+              "mean_wait_s": 6244.029165550963,
+              "total_denied_boardings": 291507
+            },
+            "stranded_to_stranded": {
+              "count": 862,
+              "mean_wait_s": 12925.101599050135,
+              "total_denied_boardings": 25442
+            },
+            "unreachable_to_unreachable": {
+              "count": 2440,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            }
+          },
+          "vehicles": {
+            "car_travel_time_s": {
+              "outward_release_to_completion": {
+                "count": 28613,
+                "max": 16423.511979865565,
+                "mean": 7133.559499352978,
+                "p50": 8403.311223102632,
+                "p95": 12854.941875199576
+              },
+              "return_release_to_completion": {
+                "count": 28613,
+                "max": 1023.1135685622139,
+                "mean": 414.0425259062591,
+                "p50": 401.8856164458339,
+                "p95": 669.9454099293798
+              },
+              "road_offer_to_exit": {
+                "count": 57226,
+                "max": 16076.825467543404,
+                "mean": 3564.107352216542,
+                "p50": 317.56857807083,
+                "p95": 11778.723947337778
+              }
+            },
+            "completed_by_mode": [
+              57226,
+              448,
+              6210
+            ],
+            "conservation_residual": 0,
+            "offered_by_mode": [
+              57226,
+              448,
+              6210
+            ],
+            "offered_total": 63884,
+            "on_road_end": 0,
+            "pending_entry_end": 0
+          },
+          "wall_s": 748.263664895
+        },
+        "fine": {
+          "locked_end": 0,
+          "peak_rss_bytes": 506290176,
+          "state_sha256": [
+            "cc3d8e989d8f2f790904d07f90b70376f657c4f29c72075c991ab547ee3f444c",
+            "f80bfedea20442a9963b344635430cc3cc30f1bfa14ce3104e95204d80b1fece",
+            "a0e5f0a73f073571cb301c4f673dde61900f43229bf9eafd5931da2690fd2721",
+            "f4cb027c6073d886be01bd3020a4b739877b7106f4f7124baf2986d409cf907e"
+          ],
+          "step_s": 0.625,
+          "transit": {
+            "alightings": 39283,
+            "boardings": 39283,
+            "completed": 26718,
+            "completion_pct": 89.00066622251832,
+            "conservation_residual": 0,
+            "denied_boardings": 316949,
+            "door_to_door_s": {
+              "max": 35249.17830392796,
+              "mean": 8668.123909858856,
+              "n": 26718,
+              "p50": 6334.232447959628,
+              "p90": 18505.97075197922,
+              "p95": 24074.460465599528,
+              "p99": 30623.53742562657
+            },
+            "persons_denied_at_least_once": 17597,
+            "requested": 30020,
+            "stranded": 862,
+            "stranded_pct": 2.871419053964024,
+            "terminal_status_counts": {
+              "completed": 26718,
+              "stranded_no_itinerary_left": 862,
+              "unreachable_outward": 1220,
+              "unreachable_paired_return": 1220
+            },
+            "unfinished": 862,
+            "unreachable": 2440,
+            "wait_incl_unfinished_s": {
+              "max": 33219.097797115,
+              "mean": 6452.8429595203625,
+              "n": 27580,
+              "p50": 3790.2075269521083,
+              "p90": 16157.65850935087,
+              "p95": 21581.092503000542,
+              "p99": 28781.87780609228
+            }
+          },
+          "transition_from_orig_540": {
+            "completed_to_completed": {
+              "count": 26718,
+              "mean_wait_s": 6244.029165550963,
+              "total_denied_boardings": 291507
+            },
+            "stranded_to_stranded": {
+              "count": 862,
+              "mean_wait_s": 12925.101599050135,
+              "total_denied_boardings": 25442
+            },
+            "unreachable_to_unreachable": {
+              "count": 2440,
+              "mean_wait_s": 0.0,
+              "total_denied_boardings": 0
+            }
+          },
+          "vehicles": {
+            "car_travel_time_s": {
+              "outward_release_to_completion": {
+                "count": 28613,
+                "max": 16423.511979865565,
+                "mean": 7133.559499352978,
+                "p50": 8403.311223102632,
+                "p95": 12854.941875199576
+              },
+              "return_release_to_completion": {
+                "count": 28613,
+                "max": 1023.1135685622139,
+                "mean": 414.0425259062591,
+                "p50": 401.8856164458339,
+                "p95": 669.9454099293798
+              },
+              "road_offer_to_exit": {
+                "count": 57226,
+                "max": 16076.825467543404,
+                "mean": 3564.107352216542,
+                "p50": 317.56857807083,
+                "p95": 11778.723947337778
+              }
+            },
+            "completed_by_mode": [
+              57226,
+              448,
+              6210
+            ],
+            "conservation_residual": 0,
+            "offered_by_mode": [
+              57226,
+              448,
+              6210
+            ],
+            "offered_total": 63884,
+            "on_road_end": 0,
+            "pending_entry_end": 0
+          },
+          "wall_s": 843.612592216
+        }
+      },
+      "refinement_1.25_vs_0.625": {
+        "denominator_offered_vehicles": 63884,
+        "result": {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                2976.0,
+                3633.0,
+                3773.0,
+                17907.0,
+                29693.0,
+                31581.0,
+                38351.0,
+                39293.0,
+                41767.0,
+                42708.0,
+                51991.0,
+                61981.0,
+                63319.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                2976.0,
+                3633.0,
+                3773.0,
+                17907.0,
+                29693.0,
+                31581.0,
+                38351.0,
+                39293.0,
+                41767.0,
+                42708.0,
+                51991.0,
+                61981.0,
+                63319.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 63884.0,
+            "max_absolute_fraction": 0.0,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                7133.559499352978,
+                7133.559499352978
+              ],
+              "passed": true,
+              "tolerance_s": 142.67118998705956
+            },
+            "return_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                414.0425259062591,
+                414.0425259062591
+              ],
+              "passed": true,
+              "tolerance_s": 8.280850518125181
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                57226,
+                57226
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                3564.107352216542,
+                3564.107352216542
+              ],
+              "passed": true,
+              "tolerance_s": 71.28214704433084
+            }
+          },
+          "passed": true
+        }
+      },
+      "supply": {
+        "bus_km": 2313.7342536192846,
+        "lines": 4,
+        "residents_within_s": {
+          "300": 0.40597,
+          "600": 0.74746,
+          "900": 0.92951,
+          "reachable": 1.0
+        },
+        "runs": 540,
+        "seat_km": 138824.05521715706,
+        "seat_runs": 32400,
+        "stops": 24
+      }
+    }
+  },
+  "candidate_gates": {
+    "candidate_arm": "feeder_2160",
+    "coarse_completion_ge_98_5_pct": false,
+    "coarse_stranded_le_0_5_pct": true,
+    "connected_component_no_stop_within_access_zero": true,
+    "conservation_residual_zero_both": true,
+    "fine_completion_ge_98_5_pct": false,
+    "fine_stranded_le_0_5_pct": true,
+    "refinement_1.25_vs_0.625_passed": true,
+    "repeat_parity_bit_identical_both": true
+  },
+  "diagnose_mm_feeder_2160": {
+    "bus_total_no_stop_unreachable": 0,
+    "doors_unreachable_active": 0
+  },
+  "diagnose_mm_orig_2160": {
+    "bus_total_no_stop_unreachable": 2440,
+    "doors_unreachable_active": 60
+  },
+  "feeder_2160_repeat_parity": {
+    "coarse": {
+      "run1_rss_bytes": 1789124608,
+      "run1_wall_s": 1032.352301629,
+      "run2_rss_bytes": 1789272064,
+      "run2_wall_s": 1172.491385542,
+      "state_sha256_bit_identical": true,
+      "transit_ledger_identical": true
+    },
+    "fine": {
+      "run1_rss_bytes": 1799278592,
+      "run1_wall_s": 1365.353590375,
+      "run2_rss_bytes": 1798946816,
+      "run2_wall_s": 1331.120336939,
+      "state_sha256_bit_identical": true,
+      "transit_ledger_identical": true
+    }
+  },
+  "node": "SERVICE",
+  "paired_passengers_csv_sha256": "2cc86104ea9306736aa180357cf9ca339cde1ed692307cdc9945d421ab996682",
+  "pre_post_split_invariance": {
+    "blocks_and_portals_identical": true,
+    "calendar_demand_keys_checked": [
+      "config",
+      "constants",
+      "freight",
+      "freight_profile",
+      "homes",
+      "labels",
+      "laws",
+      "modes",
+      "profiles",
+      "targets"
+    ],
+    "calendar_demand_keys_identical": true,
+    "s65_197_cells_orig": [
+      3116,
+      3117
+    ],
+    "s65_197_cells_platform": [
+      3122,
+      3123
+    ],
+    "s65_197_section_identical": true
+  },
+  "raw_paired_passengers_30020_csv_sha256": "cdc4731a16d24e1d072207f93322701356d936ebb774ae742be75172ba02de3d",
+  "schema": "metroflow_q08_service_arms_v1",
+  "scope": "2x2 factorial transit supply decomposition ({original 24-stop, split platform+feeder 36-stop} x {540 runs, 2,160 runs}) under identical s65-197 [07:00, 10:00) closure and source=causal;clock=anchors fixed car routing (zero forced mode change, METROFLOW_QIM_EVENT_FAST unset). Because spreading 540 runs over 10 lines changes per-stop frequency vs 4 lines, bus_km, seat_runs, seat_km, and induced road congestion are reported explicitly."
+}

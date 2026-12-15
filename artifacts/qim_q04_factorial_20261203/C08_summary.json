@@ -1,0 +1,23 @@
+{
+  "valley": {
+    "passed": true,
+    "horizon_s": 28800,
+    "max_mean_difference_s": 0.25315115109458475,
+    "max_curve_fraction": 0.00011842728564661298,
+    "fast_restart": true
+  },
+  "river": {
+    "passed": true,
+    "horizon_s": 28800,
+    "max_mean_difference_s": 0.06482991603911614,
+    "max_curve_fraction": 0.00013194701008075157,
+    "fast_restart": true
+  },
+  "coastal": {
+    "passed": true,
+    "horizon_s": 43200,
+    "max_mean_difference_s": 0.020230562328094948,
+    "max_curve_fraction": 9.924327006574867e-05,
+    "fast_restart": true
+  }
+}

@@ -1,0 +1,210 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/lib.rs (target/debug/deps/metroflow_headless-f46fdb7d9ae3b14e)
+
+running 65 tests
+test gap_clock::integral_tests::stationary_freeflow_and_vacuum ... ok
+test gap_clock::network_tests::positive_marks_and_quota ... ok
+test active_kinetic::tests::selective_velocity_flux_carries_moving_mass_not_stopped_mass ... ok
+test active_kinetic::tests::drive_switch_and_finite_speed_response_are_distinct ... ok
+test active_kinetic::tests::finite_characteristic_drift_distance_matches_integral ... ok
+test gap_clock::network_tests::quota_below_representable_split_retains_stock ... ok
+test gap_clock::local_tests::equal_gap_and_dispersion ... ok
+test gap_clock::network_tests::actual_freeflow_pulses_not_sealed ... ok
+test gap_clock::network_tests::causal_choice_does_not_use_hidden_observation ... ok
+test kinetics::tests::passage_residual_and_limiting_cases ... ok
+test marked_transport::g08::scientific_tests::refuse_wrong_reference_source ... ok
+test access::tests::repeated_atoms_invalid_and_dyadic ... ok
+test active_network::tests::residual_donor_recovers_stranded_receiving_capacity ... ok
+test marked_transport::g09::fleet_tests::reject_duplicate_carrier_before_mutation ... ok
+test marked_transport::g08::threshold_tests::vacuum_threshold_equals_g05_discrete_readiness ... ok
+test marked_transport::g09::gate_tests::atomic_bus_cannot_use_car_footprint_or_partial_credit ... ok
+test marked_transport::credit_tests::exact_marked_credit_delay ... ok
+test marked_transport::g08::clock_tests::stationary_vacuum_and_active_bound ... ok
+test marked_transport::g08::marked_tests::d13_birth_speed_and_credit_promotion ... ok
+test marked_transport::credit_tests::d13_fast_birth_mark_changes_exit ... ok
+test marked_transport::schedule_tests::certificate_is_not_mean_speed ... ok
+test marked_transport::reserve_tests::uniform_certified_and_budget ... ok
+test active_kinetic::tests::velocity_flux_cone_and_exact_first_two_outgoing_moments ... ok
+test active_kinetic::tests::conditional_means_and_cone ... ok
+test active_network::tests::refined_geometry_and_policy_identity ... ok
+test active_network::tests::physical_source_spillback_and_mixture ... ok
+test marked_transport::fixture_tests::source_identity_and_class_geometry ... ok
+test pair_dynamics::invariant_tests::exact_cone_boundary_and_reject_invalid_step ... ok
+test marked_transport::science_tests::class_footprint_not_vehicle_count ... ok
+test pair_dynamics::science_tests::actual_covariance_witness_and_hazard_derivative ... ok
+test pair_dynamics::fixture_tests::frozen_fixtures_and_mode_equation ... ok
+test preflight::tests::vector_matches_scalar ... ok
+test queue::tests::mirrored_ranks ... ok
+test pair_dynamics::science_tests::uniform_relaxation_matches_existing_frozen_characteristic ... ok
+test pair_dynamics::science_tests::physical_cone_including_saturated_target_and_invalid_input ... ok
+test pair_dynamics::tests::ordered_and_annealed_witness ... ok
+test service_feasibility::cut_tests::suffix_cut_is_constructive_and_sharp ... ok
+test service_feasibility::paired_tests::exact_cut_edge_cases ... ok
+test terminal_synthesis::chain_tests::empty_and_return_without_outward_rejected ... ok
+test marked_transport::g09::fleet_tests::two_carrier_classes_share_selected_clock_and_complete ... ok
+test terminal_synthesis::chain_tests::equal_leg_score_different_chain_and_exact_gap ... ok
+test terminal_synthesis::cut_tests::suffix_cut_distinguishes_total_seats_and_timing ... ok
+test terminal_synthesis::decomposition_tests::symmetric_change_does_not_impute_undefined_quality ... ok
+test pair_dynamics::science_tests::nonzero_mode_phase_distinguishes_ordered_and_mixed ... ok
+test gap_clock::integral_tests::frozen_clock_matches_independent_rk4 ... ok
+test input::tests::parser_fail_closed ... ok
+test prepare::tests::typed_fixture_roundtrip_and_budget ... ok
+test queue::tests::mixed_constraints_and_replay ... ok
+test queue::tests::active_zero_hazard_recovers_old_queue_and_positive_hazard_delays ... ok
+test active_network::tests::conservation_storage_clock_and_restart ... ok
+test marked_transport::science_tests::pulse_actual_first_passage_and_backend_identity ... ok
+test marked_transport::g08::scientific_tests::all_vacuum_pulse_arrivals_match_analytic_lattice_and_birth ... ok
+test gap_clock::network_tests::actual_checkpoint_continuation ... ok
+test marked_transport::g08::integration_tests::active_has_separate_marked_measure_and_exact_ledger ... ok
+test gap_clock::network_tests::actual_network_conservation_and_overload ... ok
+test marked_transport::g09::layout_tests::compact_subdivision_keeps_physical_length_and_macro_passage ... ok
+test marked_transport::g08::scientific_tests::full_clock_sample_and_invariant_at_positive_occupancy ... ok
+test kinetics::tests::indexed_route_parallel_replay ... ok
+test marked_transport::g08::integration_tests::vacuum_and_static_have_same_physics_at_shared_boundaries ... ok
+test marked_transport::science_tests::real_merge_exact_conservation_and_backend_identity ... ok
+test access::tests::exact_marginals_900_cases ... ok
+test service_feasibility::paired_tests::malformed_native_census_refused ... ok
+test service_feasibility::source_tests::frozen_factorized_source_and_invalid_identity ... ok
+test service_feasibility::original_tests::source_parent_and_temporal_ceiling ... ok
+test service_feasibility::paired_tests::alternate_paired_mass_and_legal_paths ... ok
+
+test result: ok. 65 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running unittests src/bin/metroflow-active-city.rs (target/debug/deps/metroflow_active_city-eb9c529c57be14d4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-active-city-observed.rs (target/debug/deps/metroflow_active_city_observed-d4ffa75479c93316)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-active-lab.rs (target/debug/deps/metroflow_active_lab-5b0c1e5873304e98)
+
+running 1 test
+test tests::delayed_closure_does_not_change_new_route_choice_before_delivery ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-active-micro.rs (target/debug/deps/metroflow_active_micro-2e4e0a55d3dbcc22)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-akm-d05-factorial.rs (target/debug/deps/metroflow_akm_d05_factorial-5e576e150a6128d5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-akm-d05-lab.rs (target/debug/deps/metroflow_akm_d05_lab-d8de08d31645c511)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-akm-d11.rs (target/debug/deps/metroflow_akm_d11-393b3532b57871d4)
+
+running 6 tests
+test tests::noncompensatory ... ok
+test archived_ab::b_raw_matched ... ok
+test archived_d::d_evidence_and_identity ... ok
+test decision_tests::pin_missing_fails ... ok
+test archived_ab::a_raw_matrix ... ok
+test decision_tests::archived_decision_has_no_candidate ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/bin/metroflow-akm-d13.rs (target/debug/deps/metroflow_akm_d13-75ece2507b1dd66e)
+
+running 5 tests
+test tests::identical_projection_different_mark_flux ... ok
+test marked_tests::existing_kernel_discriminator ... ok
+test luti_tests::actual_factorial_and_lag ... ok
+test route_tests::actual_owner_distribution ... ok
+test synthesis_tests::terminal_does_not_promote_any_candidate ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running unittests src/bin/metroflow-akm-discriminators.rs (target/debug/deps/metroflow_akm_discriminators-825202a5fa1d2186)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-akm2-g04.rs (target/debug/deps/metroflow_akm2_g04-87f2b8c10c8a1cde)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-akm2-g05.rs (target/debug/deps/metroflow_akm2_g05-9f557fc870e0373d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-akm2-g06.rs (target/debug/deps/metroflow_akm2_g06-a1ab9d5100d20f13)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-akm2-g08.rs (target/debug/deps/metroflow_akm2_g08-b8af957b7789eb0a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-akm2-g11.rs (target/debug/deps/metroflow_akm2_g11-ea2cbb2828dc1a8a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-backend-audit.rs (target/debug/deps/metroflow_backend_audit-90f46a0fe802a4a0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-gcm-lab.rs (target/debug/deps/metroflow_gcm_lab-4a46e3d37726c4f3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-headless.rs (target/debug/deps/metroflow_headless-b73124eeee8ff84d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-preflight-bench.rs (target/debug/deps/metroflow_preflight_bench-d71e6e618c815a52)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-prepare.rs (target/debug/deps/metroflow_prepare-99b9ecb99428d782)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/metroflow-verify.rs (target/debug/deps/metroflow_verify-90ca7a3a5b988c47)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests metroflow_headless
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

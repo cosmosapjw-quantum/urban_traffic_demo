@@ -1,0 +1,40 @@
+{
+  "basis": "13636cbc50ec514f8cc92a31cdefa65cbac23812",
+  "bins": {
+    "metroflow-qim-luti.reviewed-pareto": "bc3c9bd0541964edff5d6373c2d276d8bb839c313f90d32d9794cddd5ebbdeb2",
+    "metroflow-qim-mode-next": "3f35710f8e445e870dc3b55584c2d29ff9efcf44a9441a3dcd7d44e3d32141c7",
+    "metroflow-qim-run": "603cfce15997f60c01e3d6c25c6801e397af23e29340dc5495ef769133b197c9",
+    "metroflow-qim-trip-report.reviewed-phase": "a879fa2984e6a85cd0940cb86209eb42601976941588b01fc3b86ee019de9fe1",
+    "metroflow-qim-work-balance": "8501a2d7b2e6bd863af29cb1159d345e531f329cbdd20c7824173e922183a816",
+    "metroflow.final-control": "7bc14f9c657e1f3bb6abdf5a0dc7fcd2b4f76f810e78b440fae1b41612561731"
+  },
+  "files": {
+    "allocation.json": "8efd692a593d4e4873ae2d0952374dcea9f24a12113fd9c82f0bccc30b27ba14",
+    "balanced/manifest.json": "1d8d57a3bb9ef6645b3807596ffd696e9ffbe84a5986d23729d2df4b3be94bdb",
+    "balanced/mm.json": "615bebc78a1e2b95aa58c6550617bb9288bb6e0d7c603ee122f025d5afcf515b",
+    "baseline_manifest.json": "aeff65f650c1031eb152ff122e16f00536dd9c6d991ace4741d3a2bae2298848",
+    "campaign.json": "1ac352a12a7324ee0302c81a027d07fb6138ac2953f71cbe60ef94abd71cd3c4",
+    "day/access_0.json": "d964022b435ad8e83cb41a02f8d837e58fcb910e108714db61010ebc6a77dd27",
+    "day/day.json": "a2d2bf87b02243fbef0a7c62cdb9d16f2ab21bf058d2a93e27c4c76d8b01e199",
+    "economic.json": "8afe57441722b1253acdee0ab6ecf9193bfe869743f2c5fa118a50d7d6c935a4",
+    "receipt.json": "7bcc1a44c5ee95d15d287e6b6185b97e61b3bf3eb028fb39095100762cc21d81",
+    "reference/allocation.json": "ee53f01028e180452277707e6df7a7605e30fcb9ca66ba7d1dfbdb4bdc52db81",
+    "reference/balanced/manifest.json": "7267eb4cadc37294ad8790235872c4d411a2119698aa49cf096af84efd8d0513",
+    "reference/balanced/mm.json": "aed3a25bbc18625c2313b44583c83a153267a529ec5b7f257525ced3a0ad7167",
+    "reference/day/access_0.json": "a294ffccda6002f8e748a2cf942ca7b1042c374222b5f6a8d5655f013f2b25b6",
+    "reference/day/day.json": "d9908e293b3f08c9c7d4c9dbef70df6f4bcb81798b1a569ec2e57ba68c728153",
+    "reference/economic.json": "00415e9f035e71a044bd14fcb466caae2d94174df6fff8c4f3d4c655e4f3df5f",
+    "reference/receipt.json": "d215ef7fc1b58474ff9c693bcd26c172350dbb109467a8d8ca3d56aa36571336",
+    "reference/snapshot.json": "9a40288a0e68dba0ccbed697b448f39baa23dcee36740c1e59f9aa813bea6714",
+    "reference/state.json": "b0e79de597d23f7fcb7bc47ac19aab46bc7782b4987e38f92818839b8d9ebb6f",
+    "reference_campaign.json": "bb4d24dc7d8be1e2c62213fa00d6a211ab8a4c8a71c5a8b47f300351fc8c398c",
+    "reference_candidates.json": "2192c019c69f3f2110223e00fdd2c99ac355a4339d8714cfd3d189724fa7f740",
+    "reference_parity.json": "13fe7f435455c38d36107bec2031a3d17add96fccfb1dc7e43ad1c65c98b91c2",
+    "reserve_origin.json": "8819544431d014abb67a9cfac979a99dc275a04ce220d04e85f859348f03d6d2",
+    "reviewed_parity.json": "68c9d399f0d03109cc4261b47064f64b8865c16e0cf8ae0e958d3d7c8018b9af",
+    "snapshot.json": "d579478c946ab317b27c1f6847eecc0456dc94c93f027b7a08018b7b6f8df1f8",
+    "state.json": "6147b0678559985df84c0d03b832f19a0c66602a3a721009a97c73f9a2964156"
+  },
+  "prior_inventory_sha256": "d824fa0a1eefbe296593facfcfbd12a0673ca7cff7e24e4d08ae1422267f0da8",
+  "schema": "q04_exchange_checkpoint_v1"
+}

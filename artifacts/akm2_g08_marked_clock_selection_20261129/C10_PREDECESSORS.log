@@ -1,0 +1,16 @@
+docs/v1/PLAN.json: OK
+docs/akm/RESEARCH_SSOT_KO.md: OK
+docs/akm2/G04_PAIR_DYNAMICS_20261129_KO.md: OK
+docs/akm2/G05_CERTIFIED_MARKED_TRANSPORT_20261129_KO.md: OK
+docs/akm2/G06_SERVICE_CERTIFICATE_20261129_KO.md: OK
+docs/akm2/G07_FINITE_INFORMATION_LUTI_20261129_KO.md: OK
+crates/metroflow-headless/src/gap_clock.rs: OK
+crates/metroflow-headless/src/pair_dynamics.rs: OK
+crates/metroflow-headless/src/active_kinetic.rs: OK
+crates/metroflow-headless/src/kinetics.rs: OK
+artifacts/akm2_gap_clock_20261129/C09_lab.json: OK
+artifacts/akm2_g04_pair_dynamics_20261129/C08_lab.json: OK
+artifacts/akm2_g05_certified_transport_20261129/C07_lab.json: OK
+artifacts/akm2_g06_service_certificate_20261129/C07_service.json: OK
+artifacts/akm2_g07_finite_information_luti_20261129/C08_summary.json: OK
+artifacts/akm_d13_synthesis_20261129/S06_synthesis.json: OK

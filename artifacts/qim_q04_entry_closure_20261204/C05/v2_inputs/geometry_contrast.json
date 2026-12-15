@@ -1,0 +1,200 @@
+{
+  "exact_equal": true,
+  "new_h0_to_h1": [
+    {
+      "after": [
+        "s:g10:20>g9:20|0",
+        "b:g9:20>g9:22|0"
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/allowed_turns/3314"
+    },
+    {
+      "after": [
+        "s:g8:20>g9:20|0",
+        "b:g9:20>g9:22|0"
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/allowed_turns/3315"
+    },
+    {
+      "after": [
+        "b:g9:20>g9:22|0",
+        "s:g10:22>g9:22|1"
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/allowed_turns/3316"
+    },
+    {
+      "after": [
+        "b:g9:20>g9:22|0",
+        "s:g9:22>g9:23|0"
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/allowed_turns/3317"
+    },
+    {
+      "after": [
+        290.4321242165713,
+        8.11827498091381,
+        0.45,
+        0.45,
+        290.4321242165713,
+        1.0
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/groups/1586"
+    },
+    {
+      "after": 1586,
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/incoming/542/2"
+    },
+    {
+      "after": "b:g9:20>g9:22|0",
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/link_ids/1586"
+    },
+    {
+      "after": [
+        "b:g9:20>g9:22|0",
+        "g9:20",
+        "g9:22"
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/route_arcs/1586"
+    },
+    {
+      "after": [
+        "b:g9:20>g9:22|0",
+        35.77510307292888
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/route_costs/1586"
+    },
+    {
+      "after": null,
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/signals/1586"
+    }
+  ],
+  "original_h0_to_h1": [
+    {
+      "after": [
+        "s:g10:20>g9:20|0",
+        "b:g9:20>g9:22|0"
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/allowed_turns/3314"
+    },
+    {
+      "after": [
+        "s:g8:20>g9:20|0",
+        "b:g9:20>g9:22|0"
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/allowed_turns/3315"
+    },
+    {
+      "after": [
+        "b:g9:20>g9:22|0",
+        "s:g10:22>g9:22|1"
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/allowed_turns/3316"
+    },
+    {
+      "after": [
+        "b:g9:20>g9:22|0",
+        "s:g9:22>g9:23|0"
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/allowed_turns/3317"
+    },
+    {
+      "after": [
+        290.4321242165713,
+        8.11827498091381,
+        0.45,
+        0.45,
+        290.4321242165713,
+        1.0
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/groups/1586"
+    },
+    {
+      "after": 1586,
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/incoming/542/2"
+    },
+    {
+      "after": "b:g9:20>g9:22|0",
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/link_ids/1586"
+    },
+    {
+      "after": [
+        "b:g9:20>g9:22|0",
+        "g9:20",
+        "g9:22"
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/route_arcs/1586"
+    },
+    {
+      "after": [
+        "b:g9:20>g9:22|0",
+        35.77510307292888
+      ],
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/route_costs/1586"
+    },
+    {
+      "after": null,
+      "after_present": true,
+      "before": null,
+      "before_present": false,
+      "path": "/signals/1586"
+    }
+  ],
+  "scope": "static fields excluding derived identity; paths relative to static"
+}

@@ -1,0 +1,14 @@
+3ddbafa37ed3c30ee522422f63997c35e882c131
+rustc 1.99.0 (b940084d7 2026-09-28)
+binary: rustc
+commit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4
+commit-date: 2026-09-28
+host: x86_64-unknown-linux-gnu
+release: 1.99.0
+LLVM version: 23.1.1
+d01aa55092da9a2d5705eab15ac5979c6e81438565e45019d00d4ee5ecf1cf8f  crates/metroflow-headless/src/akm3/dynamic_carriers/akm4_service/shared/ready.rs
+6a97d2a52e74c284bd42e0b48dae29e5f461c584eab83406eddad48d6e150b1b  crates/metroflow-headless/src/akm3/dynamic_carriers.rs
+0aba0a671b266e3d71de31e5018bcbf27d92f031cacb5b9536d535a2c6e00891  target/release/metroflow-akm4-ready-dispatch
+14f239af6419ebc05e4a48aff88999c92f79582bb7b14cbe05a4741b40289fe9  artifacts/akm4_ready_dispatch_20261130/C07_matrix.json
+f07cce7d9d2980ce4a589fffa4bcfd71f81d3266b5a5dd2967545de550138f46  artifacts/akm4_ready_dispatch_20261130/C08_mixed_fixed.json
+04542f18377410003e9f4392e01d9a298d475fd2939b072b2f498ce097028869  artifacts/akm4_ready_dispatch_20261130/C08_mixed_causal.json

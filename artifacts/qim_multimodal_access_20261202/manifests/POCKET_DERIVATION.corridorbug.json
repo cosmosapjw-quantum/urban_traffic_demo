@@ -1,0 +1,84 @@
+[
+ {
+  "variant": "bottleneck_thru10_bypass_pocket",
+  "source": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10_bypass.dt5.json",
+  "source_sha256": "df8ae1bc94096a08a9dcd71d0f7ba4df8132c07d36ac23c37449d7593b8f80ab",
+  "output": "/home/cosmosapjw/metroflow_qim_multimodal_raw_20261202/manifests/valley_weekday_s7.bottleneck_thru10_bypass_pocket.dt5.json",
+  "output_sha256": "3a55875fbf5d82329e1dfb2b41d7bf9b74a523c812398ec0fdb6a3127b48269f",
+  "pocket_length_m": 75.0,
+  "bridge_lanes": 2,
+  "groups": {
+   "upstream(cell 0)": [
+    215.4321242165713,
+    14.21677484243998,
+    1.1,
+    1.1,
+    430.8642484331426,
+    3.0
+   ],
+   "main": [
+    75.0,
+    14.21677484243998,
+    0.55,
+    0.55,
+    75.0,
+    3.0
+   ],
+   "pocket": [
+    75.0,
+    14.21677484243998,
+    0.55,
+    0.55,
+    75.0,
+    3.0
+   ]
+  },
+  "cells": {
+   "main": 1587,
+   "pocket": 1588
+  },
+  "old_identity": "cfb038818ad35e0cc0f36c3fad26ebc47b421d7ebd3a77de8c04514d345f514f",
+  "new_identity": "9a25987074d36fa972a4d760422a9e7be470c1caa70f1aa59f16bfd13fd0afb3"
+ },
+ {
+  "variant": "bypass_pocket",
+  "source": "/home/cosmosapjw/metroflow_qim_routing_raw_20261202/manifests/valley_weekday_s7.bypass.dt5.json",
+  "source_sha256": "3ee97cc6b8235b545bdd026ca5a92968c70b0875a8229bd156f9d88f3053a6c7",
+  "output": "/home/cosmosapjw/metroflow_qim_multimodal_raw_20261202/manifests/valley_weekday_s7.bypass_pocket.dt5.json",
+  "output_sha256": "2d5abb7c590021e4e132afaa3f413e8d5cf0347a55587399b6239a9bf12c7ed8",
+  "pocket_length_m": 75.0,
+  "bridge_lanes": 2,
+  "groups": {
+   "upstream(cell 0)": [
+    215.4321242165713,
+    14.21677484243998,
+    1.1,
+    1.1,
+    430.8642484331426,
+    3.0
+   ],
+   "main": [
+    75.0,
+    14.21677484243998,
+    0.55,
+    0.55,
+    75.0,
+    3.0
+   ],
+   "pocket": [
+    75.0,
+    14.21677484243998,
+    0.55,
+    0.55,
+    75.0,
+    3.0
+   ]
+  },
+  "cells": {
+   "main": 1587,
+   "pocket": 1588
+  },
+  "old_identity": "4d50216b931ee58cd635dc82b406d25ac08b08c297e3da063e6a33205c5b802b",
+  "new_identity": "6d4efd6795238018d9acc9289acfe529041ff013959f9972eafabb2bafeb31da"
+ }
+]

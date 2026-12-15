@@ -1,0 +1,40 @@
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling typenum v1.20.1
+   Compiling quote v1.0.46
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling memchr v2.8.3
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.4
+   Compiling itoa v1.0.19
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.229
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_q05_replay_20261205/crates/metroflow-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.04s
+     Running tests/qim_replay.rs (/home/cosmosapjw/metroflow_q05_replay_target_20261205/debug/deps/qim_replay-36e491a8ce9d6711)
+
+running 1 test
+
+thread 'preserves_peak_and_native_ledger' (710019) panicked at crates/metroflow-control/tests/qim_replay.rs:32:5:
+native replay failed: unknown command; metroflow --help
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test preserves_peak_and_native_ledger ... FAILED
+
+failures:
+
+failures:
+    preserves_peak_and_native_ledger
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-control --test qim_replay`
