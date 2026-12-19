@@ -152,11 +152,14 @@ impl ExPostGraph {
         let n = links.len();
         let idx: HashMap<&str, usize> =
             links.iter().enumerate().map(|(i, s)| (s.as_str(), i)).collect();
+        require(n > 0 && idx.len() == n && groups.len() == n, "invalid link catalog")?;
+        require(classes.first().and_then(|c| c.first()).is_some_and(|v| *v > 0.)
+            && groups.iter().all(|g| g.len() >= 2 && g[0] > 0. && g[1] > 0.), "invalid car geometry")?;
         let mut succ = vec![Vec::<u32>::new(); n];
         for (a, b) in &turns {
-            if let (Some(&i), Some(&j)) = (idx.get(a.as_str()), idx.get(b.as_str())) {
-                succ[i].push(j as u32);
-            }
+            let i = *idx.get(a.as_str()).ok_or("unknown turn origin")?;
+            let j = *idx.get(b.as_str()).ok_or("unknown turn destination")?;
+            succ[i].push(j as u32);
         }
         let mut n_turns = 0usize;
         for s in &mut succ {
@@ -175,24 +178,27 @@ impl ExPostGraph {
         let mut windows = vec![Vec::new(); n];
         let mut n_windows = 0usize;
         for (c, a, b, f) in wins {
-            if c < n {
-                windows[c].push((a, b, f));
-                n_windows += 1;
-            }
+            require(c < n && a < b, "invalid closure window")?;
+            windows[c].push((a, b, f));
+            n_windows += 1;
         }
         let traj = read_json(traj_path)?;
         let mut bin_delays = vec![HashMap::new(); N_BINS];
         let mut n_delay_entries = 0usize;
-        if let Some(arr) = traj["entries"].as_array() {
-            for e in arr {
-                let b = e[0].as_f64().unwrap_or(0.0) as usize;
-                let c = e[1].as_f64().unwrap_or(0.0) as u32;
-                let d = e[2].as_f64().unwrap_or(0.0);
-                if b < N_BINS && (c as usize) < n && d > 0.0 {
-                    bin_delays[b].insert(c, d);
-                    n_delay_entries += 1;
-                }
-            }
+        for row in traj["entries"].as_array().ok_or("missing delay entries")? {
+            let e = row.as_array().ok_or("invalid delay row")?;
+            require(e.len() == 3, "invalid delay columns")?;
+            let b = e[0].as_f64().ok_or("invalid delay bin")?;
+            let c = e[1].as_f64().ok_or("invalid delay cell")?;
+            let d = e[2].as_f64().ok_or("invalid delay value")?;
+            require((0.0..N_BINS as f64).contains(&b) && b.fract() == 0.0
+                && (0.0..n as f64).contains(&c) && c.fract() == 0.0
+                && d.is_finite() && d >= 0.0, "invalid delay coordinates or value")?;
+            require(bin_delays[b as usize].insert(c as u32, d).is_none(), "duplicate delay")?;
+            n_delay_entries += usize::from(d > 0.0);
+        }
+        for bin in &mut bin_delays {
+            bin.retain(|_, d| *d > 0.0);
         }
         Ok(Self {
             n_cells: n,
