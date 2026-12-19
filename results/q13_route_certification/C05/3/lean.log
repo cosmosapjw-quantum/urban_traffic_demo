@@ -1,0 +1,53 @@
+Build completed successfully (6 jobs).
+Build completed successfully (5 jobs).
+'MetroflowQim.r02_1_atom_hole_step_preserves_box' depends on axioms: [propext, Quot.sound]
+'MetroflowQim.r02_1_atom_hole_departure_exact_sum' depends on axioms: [propext, Quot.sound]
+'MetroflowQim.r02_1_atom_hole_trace_invariance' depends on axioms: [propext, Quot.sound]
+'MetroflowQim.r02_1_ledger_step_conservation' depends on axioms: [propext, Quot.sound]
+'MetroflowQim.r02_1_ledger_trace_conservation' depends on axioms: [propext, Quot.sound]
+'MetroflowQim.r03_1_systematic_grand_total_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQim.r03_1_systematic_block_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQim.r03_1_fifo_within_link_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQim.r04_1_half_open_closure_zero_flux' depends on axioms: [propext]
+'MetroflowQim.r04_1_single_closure_open_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQim.r04_1_closure_list_open_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQim.r04_1_through_fifo_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQim.r05_2_anchor_epoch_cut_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQim.r05_2_monotone_signal_edge_horizon_soundness' depends on axioms: [propext, Quot.sound]
+'MetroflowQim.r10_strict_no_sink_horizon_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQim.r08_2_bucket_partition_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQim.r08_2_bucket_partition_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQim.r08_2_lock_wait_for_cycle_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQim.r09_1_luti_rank_margin_preservation' depends on axioms: [propext, Quot.sound]
+'MetroflowQimQ10.q10_r02_fifo_composition_monotone' does not depend on any axioms
+'MetroflowQimQ10.q10_r02_fifo_path_monotone' does not depend on any axioms
+'MetroflowQimQ10.q10_r02_delay_drop_non_fifo_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQimQ10.q10_r02_minimal_59_60_merge_witness' does not depend on any axioms
+'MetroflowQimQ10.q10_r02_fixed_point_closure_open_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQimQ10.q10_r02_entry_exit_closure_fifo_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQimQ10.q10_r03_fifo_lower_envelope_sound' depends on axioms: [propext]
+'MetroflowQimQ10.q10_r03_frontier_sound_bound' depends on axioms: [propext, Quot.sound]
+'MetroflowQimQ10.q10_r03_positive_step_walk_length_bound' depends on axioms: [propext]
+'MetroflowQimQ10.q10_r03_backward_supremum_pruning_sound' depends on axioms: [propext, Quot.sound]
+'MetroflowQimQ10.q10_r04_regret_interval_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQimQ10.q10_r04_sum_regret_outer_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQimQ10.q10_r04_policy_dominance_strict_separation' depends on axioms: [propext, Quot.sound]
+'MetroflowQimQ10.q10_r04_overlapping_intervals_inconclusive_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MetroflowQimQ10.q10_r05_systematic_grand_total_half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQimQ10.q10_r05_systematic_strict_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQimQ10.q10_r05_half_minus_ulp_witness' does not depend on any axioms
+'MetroflowQimQ10.q10_r05_quantization_plus_systematic_error_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MetroflowQimQ10.q10_r06_fifo_chain_lower_bound' depends on axioms: [propext, Quot.sound]
+'MetroflowQimQ10.q10_r06_strict_no_sink_derived_from_fifo_debt_and_closure' depends on axioms: [propext, Quot.sound]
+'MetroflowQimQ10.q10_r06_closed_endpoint_fires_at_next' depends on axioms: [propext, Quot.sound]
+'MetroflowQimQ13.prefix_cost' depends on axioms: [propext]
+'MetroflowQimQ13.envelope' does not depend on any axioms
+'MetroflowQimQ13.prune' depends on axioms: [propext, Quot.sound]
+'MetroflowQimQ13.interruption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetroflowQimQ13.exhausted' depends on axioms: [propext, Quot.sound]
+'MetroflowQimQ13.walk_suffix' does not depend on any axioms
+wall_s=4.81 rss_kib=467836
