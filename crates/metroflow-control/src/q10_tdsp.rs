@@ -45,7 +45,7 @@ impl SolveStatus {
     }
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
 pub struct SolveBudget {
     pub max_expansions: usize,
     pub max_frontier: usize,
@@ -83,6 +83,43 @@ pub struct TripQuery {
     pub start: usize,
     pub target: usize,
     pub t0: f64,
+}
+
+/// Restart one interrupted query from its original inputs. The search arena is
+/// thread-local and recycled. Its indices and bounds are never valid on disk.
+/// The caller binds the graph to the input manifest digest when saving/loading.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct TripRestart {
+    pub input_digest: String,
+    pub previous_budget: SolveBudget,
+    pub interrupted: TripSolveResult,
+    start: usize,
+    target: usize,
+    offer_bits: u64,
+}
+
+impl TripRestart {
+    pub fn capture(
+        input_digest: String,
+        q: TripQuery,
+        previous_budget: SolveBudget,
+        interrupted: TripSolveResult,
+    ) -> Result<Self> {
+        require(!input_digest.is_empty() && interrupted.trip_id == q.trip_id
+            && interrupted.status.is_unresolved(), "invalid interrupted query")?;
+        Ok(Self { input_digest, previous_budget, interrupted, start: q.start,
+            target: q.target, offer_bits: q.t0.to_bits() })
+    }
+
+    pub fn restart(&self, graph: &CertifiedTdspGraph, digest: &str, budget: SolveBudget)
+        -> Result<TripSolveResult>
+    {
+        require(self.input_digest == digest, "changed route inputs")?;
+        let q = TripQuery { trip_id: self.interrupted.trip_id, start: self.start,
+            target: self.target, t0: f64::from_bits(self.offer_bits) };
+        let mut rows = graph.solve_batch(&[q], self.interrupted.domain, budget)?;
+        Ok(rows.remove(0))
+    }
 }
 
 /// Reverse free-flow shortest-path remaining cost AFTER exiting cell `u` (`dist[target] = 0`)
@@ -721,7 +758,6 @@ impl CertifiedTdspGraph {
         false
     }
 
-    /// Certified non-FIFO solver for one trip under `domain` (`SimpleCell` or `Walk`).
     /// Lower bounds to target ENTRY. Each tick is 2^-28 s. Below 2^20 s the
     /// rounding loss on an addition is at most 2^-33 s, so dropping a whole
     /// tick from each floored free time covers even a stalled addition.
@@ -754,6 +790,7 @@ impl CertifiedTdspGraph {
         ticks.into_iter().map(|d| d.min(CAP) as f64 / SCALE).collect()
     }
 
+    /// Reference search with prefix costs for non-FIFO graphs.
     pub fn solve_trip(
         &self,
         q: TripQuery,
@@ -962,7 +999,11 @@ impl CertifiedTdspGraph {
         let mut walk_seen: HashSet<(u32, u64)> = HashSet::new();
 
         let f0 = admissible_f(q.start, a0);
-        if f0 < best_u {
+        let mut stop_reason = None;
+        if f0 < best_u && budget.max_frontier == 0 {
+            stop_reason = Some((SolveStatus::UnresolvedFrontierLimit, f0));
+        }
+        else if f0 < best_u {
             scratch.arena.push(LabelNode {
                 cell: q.start as u32,
                 parent: u32::MAX,
@@ -975,7 +1016,6 @@ impl CertifiedTdspGraph {
         }
 
         let mut expansions = 0usize;
-        let mut stop_reason: Option<(SolveStatus, f64)> = None;
 
         while let Some(Reverse((f_bits, _g_bits, node_idx))) = scratch.aheap.pop() {
             let f_val = f64::from_bits(f_bits);
