@@ -1,0 +1,28 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "R10",
+  "attempt": 1,
+  "source": "c18035d0ba3ff4404388a5a72c3413cba73a73a9",
+  "executed_at": "2026-12-19T14:01:06+09:00",
+  "tools": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "inputs_and_predecessors_sha256": "2be59d4e7b605d2bb586b2910c4e305b7cd3ca898eabbfbf10e151c6b19a1b7c",
+  "status": "VERIFIED",
+  "claim": "Freeze R01-R09 obligations before implementation. No release decision.",
+  "commands": [
+    "git research cargo test --locked -j2 -p metroflow-control --test metroflow_boundary -- --nocapture",
+    "check.rs --test; graph ready B00 B01 R01 R02 R03 R04 R05 R06 R07 R08 R09",
+    "jq -e '([.checks[][0]]==[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\"]) and all(.checks[];length==7 and all(.[];length>0)) and (.campaigns|length==5)' artifacts/q13_route_certification/contract.json"
+  ],
+  "exit": [
+    101,
+    0,
+    0
+  ],
+  "expected": "B01 replay green and containment red. Missing contract must fail. Nine complete bindings and five campaigns after freeze.",
+  "measured": "Exact 130.49999999989814 excludes 76.49999999985448 s. Graph 8/8, R10 only. test -s before exit 1, jq after true. Prior receipt commit links, recorded output digests and B00 bundle digest matched.",
+  "jq_wall_s_rounded": 0.00,
+  "jq_max_rss_kib": 3420,
+  "unresolved": [
+    "B01 fix and all experimental obligations pending. Closed windows may make a relaxed suffix minimum unattainable; use as lower bound only."
+  ]
+}

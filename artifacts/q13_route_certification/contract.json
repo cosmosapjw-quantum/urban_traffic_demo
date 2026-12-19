@@ -1,0 +1,28 @@
+{
+  "schema": "metroflow.q13.contract.v1",
+  "baseline": "7fc4e451556d13196a7656bb42f787ccfc0db650",
+  "candidate": "1.5.2",
+  "units": "sequential binary64 seconds, paths in cell IDs, counts in trips, memory in bytes",
+  "failure": "Preserve raw failure and input bits. Block promotion, repair first cause and invalidate descendants plus actual consumers. No threshold relaxation.",
+  "columns": ["claim","input","Rust function","independent reference","negative case","raw metric and acceptance","budget"],
+  "checks": [
+    ["R01","offer, windows, delays, SimpleCell or Walk","replay_path","sequential DFS including endpoints","33 closures, invalid time, repeated cell","zero bit differences, reject invalid input","all finite small fixtures"],
+    ["R02","60k and adjacent times","bin_index_clamped","dyadic diagnostics and sequential replay separately","B01 six ulps below 39600","four costs, minimum bits 4635083625866450944, no excluded optimum","offsets 0,+/-1,2,4,8,16 ulps, lengths 1,2,31,32,100,256"],
+    ["R03","prefix exit and offer","solve_trip_inner","monotone subtraction and exhaustive suffixes","absorbed increment, overflow","prefix cost <= all completions or reject nonfinite","C01 graphs, every prefix"],
+    ["R04","forced waits, positive free times","through_env","monotone suffix relaxation vs actual DFS","100/0/100 bins","zero overestimates, fall back to prefix if assumptions fail","C05 sweep"],
+    ["R05","target, incumbent and prefix","solve_trip_inner","independent optimum for each enabled configuration","B01 and non-FIFO inversion","zero false exclusions, replay each upper, no old f_free/f_tgt, approximate inverse or unproved FIFO exit","C01 and C05"],
+    ["R06","limits and live branches","solve_batch","exhaustive truth including zero-progress cycle","frontier full during expansion, time and depth","containment always, no false Exact/unreachable, restart affected trip from scratch","0,1,before/after completion, fixed 1/8 threads, time separately"],
+    ["R07","realized interval and [L,U]","trip_regret_interval / outward_mean_regret","directed endpoints, independent sums","censored, duplicate, missing, empty, inverted","no interval exclusion, censored completion upper unbounded, report counts vs 24535","all rows per arm"],
+    ["R08","fixed order and budgets","solve_batch","serial replay and state comparison","completion order and thread variation","identical fixed-budget costs/status, phase seconds, expansions, RSS, no reassociation","1/8 threads; 50000/100000 then 400000/400000 expansions/frontier, deterministic no timer, ops 2000/5000 ms"],
+    ["R09","ON OFF fixed uncontrolled","verify_c06_policy","reaggregate IDs, structural bound and strict interval separation","touching or changed realization","ON vs uncontrolled strict reduction both strata required; ON/OFF vs fixed overlap inconclusive; compare ON/OFF hashes","28613 outward and 8433 peak each"]
+  ],
+  "campaigns": [
+    "C06 frozen Q09, historical Q10 C04 and new engine separately; preserve active controls, record ID, path, bounds, status, contradictions and censoring",
+    "C07 Rust recurrence vs dyadic prefix minimum, five held cases, zero capacity, lag, pulse, long conservation",
+    "C08 low-load ABBAAB at each dt 1.25/0.625 s, A released Rust CPU B candidate, single thread; all six B <600 s and <4294967296 bytes, identical daily state and output; retain A on rejection and remeasure",
+    "C08 13 maps x 6 ABBAAB CPU baseline vs CPU EDT and separately CUDA including transfers, exact outputs, record load and RSS; exclude unsupported/unverified GPU and new CUDA C++",
+    "C09 100000 people 86400 s, restart 43200 s, 1/8 threads, individual/default/combined, 15 grid, 3 route, service 2x2, 50/218 morphology, 63884 vehicles and 30020 transit; retain Q10 thresholds and conservation; <=7200 s and <=8589934592 bytes RSS and address space"
+  ],
+  "proof_scope": "Lean conditional order and stopping invariants plus prior 40 theorems and axiom check. Rust rounding and model assumptions tested on finite fixtures, no universal implementation proof.",
+  "invalidation": "Graph, windows, delays, target or arithmetic change invalidates associated bounds. Input, domain, budget or executable change invalidates results. No stale frontier reuse."
+}
