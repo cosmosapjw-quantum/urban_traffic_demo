@@ -1,0 +1,11 @@
+{
+  "version": "1.5.2",
+  "candidate": "0e8423a50528e19e27a4820d70ebabb43cf8544db0a7f00f8c71041ba604de03",
+  "status": "APPROVED",
+  "receipts": {
+    "C10": "cd7501871888f590b4ed815b10cc22e57f37e644466fbcf2208a8550a586a240",
+    "V01": "eccbd831322b3fb5bce22e29bfac07cb890fb9ee0eec6c1fccf5211e5f22af4f",
+    "V02": "8db07cb92f2186d7599c98727fdfa7ba385dd38f0a808aeea3ead33451c999cf",
+    "V03": "cedc2e9698bbe130c76fa5bc4886fca455fd1d1213d36f04f78d2890022b3b12"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "V03",
+  "attempt": 1,
+  "source": "753a5c0ae70559e74b8110ace60d1542a1aa27ec",
+  "executed_at": "2026-12-19T20:00:30+09:00",
+  "tools": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "inputs_and_predecessors_sha256": "83a3e2ae2d495626ef1f66730bb6359166be58fd0e3a22d5160273cab2190979",
+  "status": "VERIFIED",
+  "candidate": "0e8423a50528e19e27a4820d70ebabb43cf8544db0a7f00f8c71041ba604de03",
+  "claim": "Approve corrected v1.5.2 scientific inputs and rollback after V02, subject to exact-tree checks recorded outside the production tree.",
+  "command": "gh release download v1.5.1; sha256sum -c SHA256SUMS; unpack both archives separately. Prior metroflow plan validate and metroflow-q10-release-gate --require-approved against 7fc4e451. Replay C06/1/witness.sh with prior binary, install old frontend and render V01 spatial and temporal JSON.",
+  "exit": 0,
+  "expected": "Prior plan passes its own gate, identical day state digests, trip CSVs and HTML.",
+  "measured": "All four prior assets verified, rollback reproduced two scenarios and exact display. V01/3 records isolated workspace costs and CI. No model or simulation clock changes.",
+  "units": "seconds and KiB per V01/3, hashes SHA256",
+  "before": "Rollback restores v1.5.1 with its known false Exact. Preserve case data; recompute certification on v1.5.2.",
+  "adopted": [
+    "Rust CPU blocked EDT"
+  ],
+  "excluded": [
+    "CUDA",
+    "alternative summation",
+    "Python computation"
+  ],
+  "unresolved": [
+    "P01 requires final CI, approved install, independent check, merge tree and main verification. P02 requires actual GitHub downloads."
+  ]
+}
